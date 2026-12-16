@@ -24,47 +24,60 @@ static void tickIdle(Command* command) {
 // ---- moving
 static void tickMoveTo(MoveCommand* command) {
     const Group* group = command->group.get();
-    if (!canMove(group)) return;
-    sendLeader(group, command->place);
+    if (!isMobile(frontMember(group))) return;                               // A124E0: front() twice, no count test
+    sendTo(frontMember(group), &command->place);
     keepShape(command);
 }
+// A126C0 as the exe: with two members or more, the followers (from the second node) are measured flat against the front member's place taken
+// once; if one is too far, the way goes a quarter of the way ahead of the middle of all nodes (nowhere + their places, divided by the nodes counted)
 static bool isTogether(const Group* group) {
-    const float most = tuning().leaveDistance;
-    for (Ref<Unit> unit : group->members) if (squareOfDistance(positionOf(unit.get()), leaderPoint(group)) > most * most) return false;
+    const Unit* front = frontMember(group);
+    const Vec3 lead = positionOf(front);
+    const float most = tuning().leaveDistance, square = most * most;
+    for (auto* node = group->firstNode()->next.get(); node != group->members.head.get(); node = node->next.get()) {
+        const Vec3& at = positionOf(node->value.get());
+        const float x = at.x - lead.x, z = at.z - lead.z;
+        if (x * x + z * z > square) return false;
+    }
     return true;
 }
 static Vec3 middleOf(const Group* group) {
-    Vec3 sum{};
-    for (Ref<Unit> unit : group->members) {
-        const Vec3& at = positionOf(unit.get());
+    Vec3 sum = nowhere();
+    s32 nodes = 0;
+    for (auto* node = group->firstNode(); node != group->members.head.get(); node = node->next.get(), ++nodes) {
+        const Vec3& at = positionOf(node->value.get());
         sum = {sum.x + at.x, sum.y + at.y, sum.z + at.z};
     }
-    const float share = 1.0f / static_cast<float>(group->members.count);
-    return {sum.x * share, sum.y * share, sum.z * share};
+    const float n = static_cast<float>(nodes);
+    return {sum.x / n, sum.y / n, sum.z / n};
 }
 static void tickRegroupingMove(MoveCommand* command) {                       // scattered members meet a quarter of the way ahead of their middle
     const Group* group = command->group.get();
-    if (!group->leader()) return;
-    if (isTogether(group)) sendLeader(group, command->place);
+    const Vec3& goal = command->place;
+    if (static_cast<u32>(group->members.count) <= 1 || isTogether(group)) sendTo(frontMember(group), &goal);
     else {
-        const Vec3 middle = middleOf(group), &goal = command->place;
-        sendLeader(group, {(goal.x + 3.0f * middle.x) / 4.0f, (goal.y + 3.0f * middle.y) / 4.0f, (goal.z + 3.0f * middle.z) / 4.0f});
+        const Vec3 middle = middleOf(group);
+        const Vec3 ahead{(goal.x + middle.x * 3.0f) * 0.25f, (goal.y + middle.y * 3.0f) * 0.25f, (goal.z + middle.z * 3.0f) * 0.25f};
+        sendTo(frontMember(group), &ahead);
     }
     keepShape(command);
-}
-static void tickCautiousMove(CautiousMoveCommand* command) {
+}static void tickCautiousMove(CautiousMoveCommand* command) {
     runRoute(&command->route, command->group.get(), &command->place);
     keepWedge(command);
 }
 
 // ---- attacks: the way to the target ends where the weapons begin
 static bool isFarFromTarget(const AttackCommand* command) {
-    return mapDistance(leaderPoint(command->group.get()), leaderPoint(command->target.get())) > tuning().closeAttackCollect;
+    const float collect = tuning().closeAttackCollect;                       // the exe's order: tuning, the target's place, the own place
+    const Vec3& target = leaderPoint(command->target.get());
+    const Vec3& own = leaderPoint(command->group.get());
+    return mapDistance(own, target) > collect;
 }
 static void attackFromHere(AttackCommand* command) { setCommand(command->group.get(), newCloseAttack(command->group.get(), command->target.get())); }        // command is gone afterwards
 static void tickMoveToAttack(AttackCommand* command) {
-    if (!canMove(command->group.get()) || !isFarFromTarget(command)) return attackFromHere(command);
-    sendLeader(command->group.get(), leaderPoint(command->target.get()));
+    const bool isFar = isFarFromTarget(command);                             // A12A90: the distance first, then front() without a count test
+    if (!isMobile(frontMember(command->group.get())) || !isFar) return attackFromHere(command);
+    sendTo(frontMember(command->group.get()), &leaderPoint(command->target.get()));
     keepShape(command);
 }
 static void tickCautiousAttack(CautiousAttackCommand* command) {

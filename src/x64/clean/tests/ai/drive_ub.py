@@ -11,7 +11,7 @@ def pack():
         for f in os.listdir(C + '/' + r):
             if f.endswith(('.h', '.cpp', '.inc', '.mk')) and (r != 'tests/writer' or f.startswith('harness')): d[r + '/' + f] = text(C + '/' + r + '/' + f)
     d = {k: v for k, v in d.items() if '#include <windows.h>' not in v or not k.endswith('.cpp')}   # Windows only (frame_jobs)
-    for f in ('own/hot.h', 'own/exe/addresses.h', 'own/weapons/parts/weapon_group_ids.h', 'own/exe/globals.h', 'entry.h', 'entry.cpp', 'clean.h', 'asmx64.h', 'call_check.h', 'guestfn.h', 'pre_x64.h'):
+    for f in ('own/hot.h', 'own/hot_node.h', 'own/exe/addresses.h', 'own/weapons/parts/weapon_group_ids.h', 'own/exe/globals.h', 'entry.h', 'entry.cpp', 'clean.h', 'asmx64.h', 'call_check.h', 'guestfn.h', 'pre_x64.h'):
         if os.path.exists(C + '/' + f): d[f] = text(C + '/' + f)
     d = {k: v.replace('"../runtime/', '"').replace('"../../runtime/', '"') for k, v in d.items()}
     d['guestfn.h'], k = re.subn(r'static const u64 base.*?\n\s*return a - base < size[^\n]*;', 'return a - 0x70000000u < 0x0F000000u;', d['guestfn.h'], flags=re.S); assert k == 1

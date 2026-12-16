@@ -37041,3 +37041,4 @@ var	0x122F000	ultra::ultra_122F000	-	-	? auto: no name
 var	0x122F004	ultra::ultra_122F004	-	-	? auto: no name
 var	0x122F132	ultra::ultra_122F132	-	-	? auto: no name
 var	0x122F361	ultra::ultra_122F361	-	-	? auto: no name
+fn	0xCB2CC0	eh::AiGroup_DescribeDebug_Unwind	-	-	? auto: exception handler of A2F6F0

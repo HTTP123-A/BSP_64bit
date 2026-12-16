@@ -206,7 +206,7 @@ PSOUT PS_OceanV5(DX9V IN) {
             }
         }
 #if V5_WAKE
-        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0, wkSpk = 0.0; float2 wkG = 0.0;
+        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0, wkSpk = 0.0, wkAo = 1.0; float2 wkG = 0.0;
         float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
         [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
@@ -260,7 +260,10 @@ PSOUT PS_OceanV5(DX9V IN) {
             [branch] if (fh.r > 0.01) ch = wkChurn(xz, fh.r, aChurn, wkAa);   // churn: the wash has relief
             wkG = clamp((hs.yz + 0.8 * ch.yz + wkArmF.yz) * wkHead.z, -0.3, 0.3) * wkFade;   // 18/12: churn x0.8 + arm ripples; tilt <= 0.3 (steeper = a white
             // sky-mirror sheet); the sea's own detail normal (Nv) and roughness stay: the wake is added on top, nothing is flattened
-            wkCrest = saturate((hs.x - 0.25 * hbMax) / (0.75 * hbMax)) * 0.5 * wkFade;   // thin raised crest (bow wave, Kelvin crests): translucent
+            wkCrest = saturate((hs.x - 0.25 * hbMax) / (0.75 * hbMax)) * 0.8 * wkFade;   // thin raised crest (bow wave, Kelvin crests): translucent (v8c 0.5 -> 0.8)
+            // v8c: under an overcast sky the wave normal hardly changes the colour, so the bow wave did not read as relief (c_bow_quarter):
+            // the trough beside the hull and behind the bow crest sees less sky (the wave walls) -> up to 30 % darker; crests keep the light
+            wkAo = 1.0 - 0.3 * saturate(-hs.x / (0.5 * hbMax)) * wkFade;
             Nv = normalize(Nv + float3(-wkG.x, 0.0, -wkG.y));
             // (16/12) the wake height is NOT added to h: crest SSS on the wake crests gave turquoise streaks in a rough sea
             [branch] if (max(max(fh.r, fh.g), max(wkNear, wkArmF.x)) * wkFade > 0.01) {
@@ -280,7 +283,7 @@ PSOUT PS_OceanV5(DX9V IN) {
                 float vn = max(wkLace(Fn * 0.9, s2, fpx, 0.75) * 0.85, wkLace(saturate(wkNear * wkLight.y * wkFade), s2, fpx, 0.5) * 0.95) * bub * (0.45 + 0.55 * dN);
                 vn = max(vn, wkLace(wkArmF.x * wkLight.y * wkFade, s2, fpx, 0.75) * 0.8 * (0.5 + 0.5 * s1));
                 wkFoam = min(max(vt, vn), 0.92);                           // translucent: only the fresh core near the hull / screws is ~opaque
-                wkAer = saturate(Ft * 1.6) * (1.0 - wkFoam);              // aerated water next to the foam (light, not turquoise: see body below)
+                wkAer = saturate(Ft * 1.0) * (1.0 - wkFoam);   // v8c: 1.6 -> 1.0 (beige sheet)              // aerated water next to the foam (light, not turquoise: see body below)
                 // foam relief: the foam is lumpy, not a decal (normal from the churn noise, x0.45 of the foam)
                 float3 fb = wkNoiseD(xz / 1.7 + 17.0);
                 Nv = normalize(Nv + float3(-fb.y, 0.0, -fb.z) * (0.45 * 0.5 / 1.7) * wkFoam);
@@ -390,6 +393,9 @@ PSOUT PS_OceanV5(DX9V IN) {
         wkFc *= min(1.0, wkDiff.w * max(lumW(lerp(water, refl * C[90].x, F)), 1e-4) / max(lumW(wkFc), 1e-4));
         cv = lerp(cv, wkFc, wkFoam);
         cv += sunC * pow(saturate(dot(Nv, H)), 300.0) * 0.25 * wkSpk * sunVis;   // v7: slight sun sparkle on the bubbles (foam otherwise matte)
+#endif
+#if V5_WAKE
+        cv *= wkAo;
 #endif
         cv = cv * s * C[90].y;
 #if V5_WAKE

@@ -1,6 +1,6 @@
-// hot_scene.h - the walk over the scene tree, for code that walks in its own way (one walk for several shadow cameras).
+// scene_walk.h (module hot_scene) - the walk over the scene tree, for code that walks in its own way (one walk for several shadow cameras).
 #pragma once
-#include "hot_entry.h"
+#include "../hot_entry.h"
 
 namespace hot {
 struct EntryList { Ref<Ref<DrawEntry>> entries; s32 count, capacity; };

@@ -158,8 +158,8 @@ void Profile::requestRead(const String& fileName, u32 function) {
 }
 // the same file name again is only written when always is set
 void Profile::requestWrite(const String& fileName, u32 function, bool always) {
-    const bool writes = always || !game::sameName(saveName, fileName);
-    saveName.assign(fileName.view());
+    const bool writes = always || game::differentNames(saveName, fileName);
+    saveName.assign(fileName);                                          // the game's String = (self test, length, then the bytes)
     game::global<u32>(exe::var::mission::whenDone) = function;
     if (writes) storage().writeAll(fileName, kOnFirstFileOpen);
 }

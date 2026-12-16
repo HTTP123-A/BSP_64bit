@@ -23330,6 +23330,7 @@ inline constexpr uint32_t BSP_VfsDeviceRouteVisitor_Destroy = 0xCC6038;   // ? a
 inline constexpr uint32_t Dyn_SAPRadixBroadPhaseManager_vslot3 = 0xCC8506;   // ? auto: exception handler of C5A8B0
 inline constexpr uint32_t Dyn_LCPSolver_PreStepGroup = 0xCC8564;   // ? auto: exception handler of C5C7A0
 inline constexpr uint32_t DYN_ConvexHull_BuildTriangles_00C5CAE0 = 0xCC85E8;   // ? auto: exception handler of C5CAE0
+inline constexpr uint32_t AiGroup_DescribeDebug_Unwind = 0xCB2CC0;   // ? auto: exception handler of A2F6F0
 }  // namespace eh
 namespace mixed {
 inline constexpr uint32_t Unwind_004010e0 = 0x4010E0;   // ? auto: row name

@@ -1,5 +1,5 @@
 // AI planner ports (modules/ai/planner/ports_ai*.h): the table names address, popped bytes, stack words, extra input registers, result kind.
-#include "portmem.h"
+#include "../../portmem.h"
 #include "gen_src/modules/ai/planner/ports_ai.h"
 namespace {
 struct Mem : x32::PortMem { using PortMem::PortMem; using PortMem::call;
@@ -10,7 +10,7 @@ using namespace aip;
 #define AIH(va, retn, nstack, regs, kind, f) {va, retn, nstack, regs, (int)kind, &f<Mem>, #f},
 const Row kRows[] = {
 #include "gen_src/modules/ai/planner/ai_hook_table.inc"
-#include "exe/addresses.h"
+#include "../../exe/addresses.h"
 };
 template <int I> void entry(x32::Cpu& c) {
     const Row& h = kRows[I]; const x32::u32 sp = c.esp, ax = c.eax, cx = c.ecx, dx = c.edx; uint32_t a[24], k = 0, r;

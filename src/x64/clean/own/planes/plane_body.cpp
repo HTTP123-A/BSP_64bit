@@ -156,13 +156,14 @@ void fadeOut(CountedObject* effect) {                                        // 
 void endEffects(Plane* p) {
     callVirtual(p, 4);
     call(::game::exe::fn::planes::endFire, p);
-    for (FireTrail& one : at<Vector<FireTrail>>(p, 0xA3C)) if (one.effect) { fadeOut(one.effect.get()); one.effect.set(nullptr); }
-    for (FireTrail& one : at<Vector<FireTrail>>(p, 0xA4C)) if (one.effect) fadeOut(one.effect.get());
+    // the two trail lists are walked with the checked iterator of the library, as the game: a broken list ends the game there, not later
+    at<Vector<FireTrail>>(p, 0xA3C).walkChecked([](FireTrail& one) { if (one.effect) { fadeOut(one.effect.get()); one.effect.set(nullptr); } });
+    at<Vector<FireTrail>>(p, 0xA4C).walkChecked([](FireTrail& one) { if (one.effect) fadeOut(one.effect.get()); });
     for (s32 i = 0; i < at<s32>(p->cls.get(), 0x5A0); ++i) if (const auto& effect = (&at<FireTrail>(p, 0xA5C))[i].effect) fadeOut(effect.get());
-    auto* loose = at<Ref<Counted<CountedObject>>>(p, 0xA30).get();
-    for (s32& count = at<s32>(p, 0xA34); count > 0; --count) {
-        if (loose[count - 1]) fadeOut(loose[count - 1].get());
-        loose[count - 1].set(nullptr);
+    for (s32& count = at<s32>(p, 0xA34); count != 0; --count) {             // the loose ones from the back; the game does not test them for null
+        auto& last = at<Ref<Counted<CountedObject>>>(p, 0xA30).get()[count - 1];
+        fadeOut(last.get());
+        last.set(nullptr);
     }
     call(::game::exe::fn::planes::releaseUnitEffects, p);
 }

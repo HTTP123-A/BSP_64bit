@@ -1,9 +1,9 @@
-// hot_scene.cpp - the walk over the scene tree of one view: which nodes can be seen, and one draw entry for every visible surface, sorted into its batch.
+// scene_walk.cpp (module hot_scene) - the walk over the scene tree of one view: which nodes can be seen, and one draw entry for every visible surface, sorted into its batch.
 // Every kind of node draws itself through its table; the kinds known here call each other directly.
-#include "hot_scene.h"
-#include "shared/mesh_levels.h"
+#include "scene_walk.h"
+#include "../shared/mesh_levels.h"
 #include <intrin.h>
-#include "exe/addresses.h"
+#include "../exe/addresses.h"
 
 namespace hot { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace hot {
@@ -15,10 +15,11 @@ struct EntryPool { u32 unknown00; Ref<DrawEntry> entries; s32 count; };
 
 // ---- the game
 constexpr int kDrawSlot = 8, kBoundsSlot = 18, kReadySlot = 22;
+constexpr s32 kBatchLeastEntries = 256;                                   // a batch list grows by at least this many entries
 constexpr float kFadeDistance = 200.0f, kInvisible = 0.03f, kNearest = 0.01f, kFaintest = 0.0035f;
-constexpr float kParticleOpacity = 1365.0f;                               // sic: the bits of kInsideAll as a number; counts as solid
-constexpr u32 kFadesInView = 0x17;                                        // bit set of view kinds
-constexpr u32 kInsideAll = 0x555;
+constexpr float kParticleOpacity = 1365.0f;                               // sic: the bits of kInsideAllMask as a number; counts as solid
+constexpr u32 kFadesInViewBits = 0x17;                                    // bit set of view kinds
+constexpr u32 kInsideAllMask = 0x555;                                    // 2 bits per plane of the view, 01 = inside
 
 inline float distance(const Vec3& a, const Vec3& b) {
     const __m128 d = _mm_sub_ps(load3(&a), load3(&b));
@@ -28,14 +29,14 @@ inline float distance(const Vec3& a, const Vec3& b) {
 }  // namespace
 
 const Sphere& boundsOf(Cpu& c, Node& node) {
-    constexpr u32 kReady = 0x30;
+    constexpr u32 kReadyFlags = 0x30;
     const u32 function = x32::m32(node.table + 4 * kBoundsSlot);
     const bool simple = function == exe::fn::hotScene::nodeBounds || (function == exe::fn::hotScene::groupBounds && !static_cast<Group&>(node).boundsFromChildren);
     if (!simple) return *x32::gp<Sphere>(callGame(c, function, {}, addressOf(&node)));
-    if ((node.boundsState & kReady) == 0) {
+    if ((node.boundsState & kReadyFlags) == 0) {
         refreshWorld(node);
         node.worldBounds = transformSphere(node.bounds, node.world);
-        node.boundsState |= kReady;
+        node.boundsState |= kReadyFlags;
     }
     return node.worldBounds;
 }
@@ -45,7 +46,7 @@ u32 sidesOf(Cpu& c, Camera& camera, const Sphere& sphere) {
 }
 // a node that lies wholly inside, or whose parent does, needs no test
 u32 sidesOf(Cpu& c, Camera& camera, Node& node, u32 sides) {
-    if ((sides & kInsideAll) == kInsideAll || (node.boundsState & 3) == 0) return sides;
+    if ((sides & kInsideAllMask) == kInsideAllMask || (node.boundsState & 3) == 0) return sides;
     return sidesOf(c, camera, boundsOf(c, node));
 }
 // 0 = fills the screen, 1 = a point: what the detail levels are chosen by
@@ -67,7 +68,7 @@ float fadeOf(const DrawEntry& entry, Camera& camera, float zoneShare) {
     refreshWorld(camera);
     refreshWorld(node);
     float byDistance = 1.0f;
-    if ((1u << (camera.kind & 31)) & kFadesInView) byDistance = limit((camera.farPlane - distance(node.place(), camera.place())) / kFadeDistance);
+    if ((1u << (camera.kind & 31)) & kFadesInViewBits) byDistance = limit((camera.farPlane - distance(node.place(), camera.place())) / kFadeDistance);
     return fadeBySize(*entry.mesh.get(), entry.size, zoneShare) * byDistance;
 }
 void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
@@ -83,7 +84,7 @@ void collect(Cpu& c, Renderer& renderer, DrawEntry& entry) {
         if (entry.opacity < kInvisible) return;
     }
     const bool solid = entry.opacity >= 1.0f;
-    if (!group) return append(c, renderer.batches[solid ? shader.batch : 1]->list, entry, exe::fn::hotScene::reserveBatch, 0x100);
+    if (!group) return append(c, renderer.batches[solid ? shader.batch : 1]->list, entry, exe::fn::hotScene::reserveBatch, kBatchLeastEntries);
     ++(solid ? group->solid : group->faded);
     append(c, solid ? group->solidList : group->fadedList, entry, exe::fn::hotScene::reserveGroup, 1);
 }
@@ -112,7 +113,7 @@ void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface
     collect(c, *walk.renderer.get(), entry);
 }
 void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look) {
-    const bool partly = (look.sides & kInsideAll) != kInsideAll;
+    const bool partly = (look.sides & kInsideAllMask) != kInsideAllMask;
     if (mesh.hasBounds && (partly || tooSmall)) {
         refreshWorld(*look.node);
         const Sphere sphere = transformSphere(mesh.bounds, look.node->world);

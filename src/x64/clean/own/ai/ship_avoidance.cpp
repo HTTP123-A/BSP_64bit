@@ -1,8 +1,8 @@
-// hot_ship_ai.cpp - the ship AI's hot, small functions (Linux server profile 16.12: the ship AI's update cluster is the largest piece of the
+// ship_avoidance.cpp (module hot_ship_ai) - the ship AI's hot, small functions (Linux server profile 16.12: the ship AI's update cluster is the largest piece of the
 // frame still in the exe's translation). Each is the exe's function as readable C++; the arithmetic keeps the exe's order and its float stores.
 // Game memory through views (Legacy32_ layouts, AT checks), the game's functions by their exe.tsv names (CONVENTIONS.md).
-#include "hot_node.h"
-#include "exe/addresses.h"
+#include "../hot_node.h"
+#include "../exe/addresses.h"
 #include <cstring>
 
 namespace {

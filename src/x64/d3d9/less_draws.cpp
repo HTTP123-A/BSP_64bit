@@ -1,10 +1,10 @@
-// less_draws.cpp - fewer draws for the same picture, decided before the game makes its draw entries (clean/own/hot_scene.h), so the walk, the binding and the renderer all save. Needs hot_scene=1 and less_draws=1 (replace.ini).
+// less_draws.cpp - fewer draws for the same picture, decided before the game makes its draw entries (clean/own/scene/scene_walk.h), so the walk, the binding and the renderer all save. Needs hot_scene=1 and less_draws=1 (replace.ini).
 //   less_small=1: a mesh whose sphere covers less than so many pixels of the picture it goes into is left out. Tenths of a pixel, 0 = keep all: less_main=10 less_reflection=20 less_shadow=30.
 //   less_cascades=1: the two far shadow pictures (100-300 m, 300-1000 m) take turns, one of them a frame. The other keeps its picture and the matrices it was drawn with.
 //     Both are drawn when the camera turned or moved much, the sun moved or frames were not consecutive.
 //   less_ab=60: off and on by turns, 60 frames each; frame time and draws of both at the end of the run.
 #define NOMINMAX
-#include "../clean/own/hot_scene.h"
+#include "../clean/own/scene/scene_walk.h"
 #include "facade.h"
 #include "ring.h"
 #include <windows.h>

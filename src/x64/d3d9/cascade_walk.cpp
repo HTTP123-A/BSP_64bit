@@ -1,8 +1,8 @@
-// cascade_walk.cpp - one walk over the scene tree for the four shadow cameras, on top of clean/own/hot_scene.h. Needs hot_scene=1, frame_packet=1 and [d3d9] packet_walk=1 (2 = compare).
+// cascade_walk.cpp - one walk over the scene tree for the four shadow cameras, on top of clean/own/scene/scene_walk.h. Needs hot_scene=1, frame_packet=1 and [d3d9] packet_walk=1 (2 = compare).
 // The game walks the whole scene once per shadow camera (four jobs, one after the other, on the main thread). Here the first of the four visits every node once, with the set of cameras
 // that still see it. A surface the renderer can draw goes into the frame packet once, with that set as a mask; everything else gets its entry in each camera's queue as before.
 #define NOMINMAX
-#include "../clean/own/hot_scene.h"
+#include "../clean/own/scene/scene_walk.h"
 #include "../clean/gen_src/dll/features/frame_packet_core.h"
 #include "facade.h"
 

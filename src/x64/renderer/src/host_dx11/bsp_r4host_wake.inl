@@ -142,7 +142,9 @@ static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     o.f[0] = smooth01(1.f, 6.f, V) * gate; o.f[1] = plane; o.f[2] = phi; o.f[3] = reach;
     o.h[0] = tanArm; o.h[1] = Fr; o.h[2] = gate; o.h[3] = 0.f;
     o.box[0] = cx - r; o.box[1] = cz - r; o.box[2] = cx + r; o.box[3] = cz + r;
-    o.D[0] = 0.025f * B * V + 0.2f; o.D[1] = 0.05f * B * V + 0.5f;   // spreading of thick foam and slick (m^2/s); 18/12: wash x2 (1 B at the transom -> 2-3 B at 2 L)
+    // spreading of thick foam and slick (m^2/s). v8c (Lenovo B10.45: a beige sheet 2-3 beams wide behind an Iowa at 31 kn): 0.025 B V was
+    // 13 m^2/s for the Iowa (+23 m of width in 10 s); now ~1.2 B at the transom -> ~2 B after ~3 L, as in the photos of real wakes
+    o.D[0] = 0.008f * B * V + 0.2f; o.D[1] = 0.02f * B * V + 0.5f;
     return true;
 }
 

@@ -18,6 +18,7 @@ namespace guns { inline unsigned pc_bits_now() { return 0; } }   // x86-only in 
 #include "../../own/weapons/missiles/cell_launch.h"
 #include "../../own/weapons/missiles/launch_style.h"
 #include "../../own/weapons/missiles/missile_reach.h"
+#include "../../own/weapons/object_kinds.h"
 #include "asset_missiles.inc"   // made by run.py from assets\tables: every device whose bullet is a DummyKamikazePlane
 #include <cstdio>
 #include <cstring>
@@ -1025,6 +1026,15 @@ int main(int argc, char** argv) {
         }
         expect(vls && canister && arm && neverLow, "launch style: VLS 88 deg, canisters at their tube (Harpoon 35, P-700 60, P-1000 15), arm >= 30, none below 10",
                vls + 2 * canister + 4 * arm + 8 * neverLow, 15);
+    }
+    // ---- our Missile kind (object_kinds.h): never a number the exe's isKindOf answers (lane E2 17/12: 56 was the exe's ClassId38)
+    {
+        // every own kind of an exe isKindOf answer (scene/kind_rows.inc, object_kinds.h): 0x37..0x60 scene classes, 1..68 world things
+        const int exeKinds[] = {1, 2, 4, 5, 6, 9, 13, 14, 15, 16, 17, 18, 23, 24, 25, 26, 27, 28, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,
+                                47, 49, 50, 51, 53, 55, 56, 57, 58, 60, 63, 64, 65, 68, 71, 73, 75, 76, 77, 79, 80, 81, 82, 83, 84, 85, 86, 96};
+        bool apart = weapons::kinds::kMissile > 255;
+        for (int k : exeKinds) apart = apart && k != weapons::kinds::kMissile;
+        expect(apart, "object kinds: our Missile kind is outside the exe's kind numbers (not 56 = ClassId38)", weapons::kinds::kMissile, 1 << 14);
     }
     // ---- fire gate (missile_reach.h, owner 17/12: fire only when the estimate meets the target inside the range / 1.1..1.2)
     {

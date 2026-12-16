@@ -28,6 +28,7 @@ template <class T> States<T>* newStates(u32 table) {
 }
 template <class T> void destroyArray(Array<T>* self) { self->destroy(); }
 template <class T> Array<T>* copyArray(Array<T>* self, const Array<T>* from) {
+    if (self->capacity < 0) self->reserve(0);                              // as B41CE0: resize(0) first makes room when the capacity is below 0 (the old elements move)
     self->count = 0;
     self->reserve(from->count);
     for (const T& value : *from) self->append(value);

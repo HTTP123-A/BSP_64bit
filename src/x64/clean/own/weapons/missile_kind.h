@@ -3,7 +3,7 @@
 // Everything here is data: the number, the name, where the class keeps its vehicle, and which crew of the launcher fires it.
 // No game calls in this file: the offline test (clean/tests/weapon_groups) includes it as it is.
 //
-// Users: racks/launch.cpp (the class row), parts/shot_values.cpp (the name), parts/kinds.cpp (isKindOf 56), shots/flight.cpp (range),
+// Users: racks/launch.cpp (the class row), parts/shot_values.cpp (the name), parts/kinds.cpp (isKindOf kinds::kMissile), shots/flight.cpp (range),
 //        gun.h (crewFor), parts/weapon_groups.h (groups 6 / 7 read the vehicle).
 #pragma once
 #include <cstdint>

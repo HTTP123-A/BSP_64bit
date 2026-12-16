@@ -53,11 +53,14 @@ Vec3* velocity(const HullBody* body, Vec3* out) {
 // ---- parts
 void detachAll(HullBody* body) {
     constexpr float kIsOff = -10000.0f;
-    for (float* strength = body->partStrength.get(); strength != body->partStrengthEnd.get(); ++strength)
-        if (*strength > 0.0f) {
-            *strength = kIsOff;
-            detachPart(body, static_cast<s32>(strength - body->partStrength.get()), {});
+    const auto count = [body] { return body->partStrength ? (body->partStrengthEnd.address - body->partStrength.address) >> 2 : 0u; };   // read again each step
+    for (u32 i = 0; i < count(); ++i) {                                  // by index, as the game: a part that goes may change the list
+        float& strength = body->partStrength.get()[i];
+        if (strength > 0.0f) {
+            strength = kIsOff;
+            detachPart(body, static_cast<s32>(i), {});
         }
+    }
 }
 void breakPeriscopeOf(HullBody* body) {
     if (!body->periscopeJoint) return;

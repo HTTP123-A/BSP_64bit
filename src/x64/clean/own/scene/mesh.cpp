@@ -77,12 +77,13 @@ void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the
 }
 void readPackedLayout(void*, Mesh* mesh, NodeFile* file) {                // how the numbers of the last stream were made smaller
     constexpr u32 kBytesOfElement = 32;
-    auto* stream = mesh->vertexStreams > 0 ? static_cast<Stream*>(mesh_streams::at(mesh, mesh->vertexStreams - 1)) : nullptr;
-    if (!stream) return file->skip();
-    const u32 bytes = call(::game::exe::fn::scene::elements, callVirtual(stream, kVertexLayout)) * kBytesOfElement;
-    void* packing = allocate(bytes);
-    call(::game::exe::fn::scene::readBytes, file, {packing, bytes});
-    call(::game::exe::fn::scene::setPacking, stream, {packing});                                 // the stream keeps it
+    // as the game: the last stream without a test (the count is the mesh's own), new[] of the 32-byte elements (an overflow asks for all), the stream read again
+    const auto lastStream = [mesh] { return call<Stream*>(::game::exe::fn::effects::vertexStream, mesh, {call(::game::exe::fn::scene::streamCount, mesh) - 1}); };
+    const u32 elements = call(::game::exe::fn::scene::elements, callVirtual(lastStream(), kVertexLayout));
+    const u64 wanted = static_cast<u64>(elements) * kBytesOfElement;
+    void* packing = call<void*>(::game::exe::fn::memory::takeBytes, 0, {wanted > 0xFFFFFFFFull ? 0xFFFFFFFFu : static_cast<u32>(wanted)});
+    call(::game::exe::fn::scene::readBytes, file, {packing, elements * kBytesOfElement});
+    call(::game::exe::fn::scene::setPacking, lastStream(), {packing});                           // the stream keeps it
 }
 
 // ---- materials

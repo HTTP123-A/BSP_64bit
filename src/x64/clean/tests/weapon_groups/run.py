@@ -31,8 +31,26 @@ def asset_missiles(to):
     open(to, 'w').write('// made by run.py from %s\\tables: do not edit\nstruct AssetMissile { int device, bullet, vehicle; const char* function; const char* name; const char* vehicleType; };\n'
                         'constexpr AssetMissile kAssetMissiles[] = {\n%s};\n' % (ASSETS, ''.join(rows)))
     return len(rows)
+def rocket_threads_without_lua():
+    """80A000 Rocket_AirStep and gun fire reach the Missile code only through missile_inbox.cpp (launched, afterAirStep), which must build without
+    the game's Lua header: the fault sim compiles every file with g++ for its x64 judge, and a file that does not build there turns the row into
+    a "file that does not build" abort (B10.39 gate: 80A000 crash 7 of 7, 'divides by zero near 4142E0'). Includes are followed inside own/."""
+    own = os.path.join(C, 'own'); seen = set()
+    def includes(path):
+        if path in seen or not os.path.exists(path): return
+        seen.add(path)
+        for inc in re.findall(r'^#include "([^"]+)"', open(path, encoding='utf-8').read(), re.M):
+            if 'lua51.h' in inc: raise AssertionError('%s includes %s' % (os.path.relpath(path, C), inc))
+            includes(os.path.normpath(os.path.join(os.path.dirname(path), inc)))
+    m = os.path.join(own, 'weapons', 'missiles')
+    for f in ('missile_inbox.cpp', 'rocket_step.cpp'): includes(os.path.join(m, f))
+    defs = [f for f in sorted(os.listdir(m)) if f.endswith('.cpp') and re.search(r'^void (launched|afterAirStep)\(', open(os.path.join(m, f), encoding='utf-8').read(), re.M)]
+    assert defs == ['missile_inbox.cpp'], 'launched / afterAirStep defined in %s' % defs
+    return len(seen)
 def main():
     out = os.path.join(C, 'obj', 't', 'weapon_groups'); os.makedirs(out, exist_ok=True)
+    try: print('rocket threads: %d files followed, no Lua header, entry points in missile_inbox.cpp' % rocket_threads_without_lua())
+    except AssertionError as e: print('FAIL rocket threads: %s' % e); return 1
     print('assets: %d missile devices' % asset_missiles(os.path.join(out, 'asset_missiles.inc')))
     exe = os.path.join(out, 'weapon_groups_test.exe')
     flags = ['/nologo', '/std:c++20', '/EHsc', '/O1', '/W4', '/WX', '/external:anglebrackets', '/external:W0'] + ['/external:I' + os.path.join(V, d) for d in EXTERNAL]

@@ -1,6 +1,6 @@
 # gpu_link.py: the last delivered build (obj/train3_rt of the main tree, read only) with this tree's d3d9/ring.cpp, device.cpp and renderer -> obj/gpu/boot.exe + bsp_r4.dll + analysis, as run_lock.new_run wants a frozen build
 import os,re,subprocess,sys,shutil
-OWN=['d3d9/ring.cpp','d3d9/device.cpp','d3d9/facade.cpp','d3d9/less_draws.cpp','clean/own/hot_scene.cpp']; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G=os.path.join(os.path.dirname(H),'guest64'); os.chdir(H); sys.path.insert(0,G+'/boot'); import run_lock
+OWN=['d3d9/ring.cpp','d3d9/device.cpp','d3d9/facade.cpp','d3d9/less_draws.cpp','clean/own/scene/scene_walk.cpp']; H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G=os.path.join(os.path.dirname(H),'guest64'); os.chdir(H); sys.path.insert(0,G+'/boot'); import run_lock
 if subprocess.run([sys.executable,'-B','build.py','--only',*OWN]).returncode: sys.exit(1)
 D=H+'/obj/gpu'; FR='obj/train3_rt'; os.makedirs(D,exist_ok=True); env=dict(l.rstrip('\n').split('=',1) for l in open('proto/env64.txt',errors='replace') if '=' in l); P=env[next(x for x in env if x.upper()=='PATH')].split(';')
 t=open(G+'/'+FR+'/link.rsp').read()

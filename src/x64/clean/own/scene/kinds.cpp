@@ -2,10 +2,12 @@
 #include "../shared/memory.h"
 #include "../shared/containers.h"
 #include "game_calls.h"
+#include "../weapons/object_kinds.h"   // the numbers of the kinds (one table for weapons and scene)
 
 namespace game {
 namespace {
 using namespace scene;
+using namespace ::weapons::kinds;
 constexpr int kIsKind = 23;
 
 struct UnitNode { Ref<void> list; Ref<UnitNode> next; Ref<void> object; };

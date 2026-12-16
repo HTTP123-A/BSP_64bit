@@ -1,12 +1,12 @@
-// hot_sea.cpp - the moving sea: wave spectrum at a moment -> heights and sideways shift of a 64 x 64 grid, and the smaller copies the height texture is made of.
+// sea_grid.cpp (module hot_sea) - the moving sea: wave spectrum at a moment -> heights and sideways shift of a 64 x 64 grid, and the smaller copies the height texture is made of.
 // The transform itself is modules/ocean (AVX2, about 0.1 ms), fast enough to run where the game asks for it.
-#include "hot.h"
+#include "../hot.h"
 #include "bsp_ocean.h"
-#include "exe/addresses.h"
+#include "../exe/addresses.h"
 
 namespace {
 using namespace hot;
-constexpr int kGrid = 64, kCells = kGrid * kGrid;
+constexpr u32 kGrid = 64;
 
 struct FloatArray { u32 allocator; Ref<float> begin, end, capacity; };
 struct SeaSpectrum {
@@ -44,19 +44,29 @@ void advance(Cpu& c) {
 inline void storeCell(SeaCell& cell, __m128 v) { _mm_storeu_ps(&cell.shiftX, v); }
 inline __m128 loadCell(const SeaCell& cell) { return _mm_loadu_ps(&cell.shiftX); }
 
-void fillFirstLevel(SeaField& field) {
-    const float* height = field.spectrum->height.begin.get();
-    const float* shift = field.spectrum->shift.begin.get();
-    SeaCell* cells = field.levels[0].cells.get();
+// the pairs (8 bytes) a spectrum vector holds; 0 when it has no block, as the checked library counts
+u32 pairsIn(const FloatArray& a) { return a.begin ? (a.end.address - a.begin.address) >> 3 : 0; }
+void fillFirstLevel(Cpu& c, SeaField& field) {
+    const FloatArray& heights = field.spectrum->height;
+    const FloatArray& shifts = field.spectrum->shift;
+    const float* height = heights.begin.get();
+    const float* shift = shifts.begin.get();
+    const SeaLevel& first = field.levels[0];
+    SeaCell* cells = first.cells.get();
+    const u32 shiftPairs = pairsIn(shifts), heightPairs = pairsIn(heights);
     __m128 largest = load3(field.largest);
-    for (int i = 0; i < kCells; ++i) {
-        const __m128 v = _mm_setr_ps(shift[2 * i], -height[2 * i], shift[2 * i + 1], 0.0f);
-        largest = _mm_max_ps(largest, magnitude(v));
-        storeCell(cells[i], v);
+    for (u32 y = 0; y < first.height; ++y) {                              // the level's own size; the grid repeats past 64 (index & 63), as the game
+        for (u32 x = 0; x < first.width; ++x) {
+            const u32 i = (y & (kGrid - 1)) * kGrid + (x & (kGrid - 1));
+            if (i >= shiftPairs || i >= heightPairs) callGame(c, ::game::exe::fn::crt::invalidParameter, {});   // the checked vectors of the game complain
+            const __m128 v = _mm_setr_ps(shift[2 * i], -height[2 * i], shift[2 * i + 1], 0.0f);
+            largest = _mm_max_ps(largest, magnitude(v));
+            const float wave = std::fabs(height[2 * i]) * field.heightScale;  // per cell, as the game: the highest scaled height so far
+            field.highestWave = field.highestWave > wave ? field.highestWave : wave;
+            storeCell(cells[y * first.width + x], v);
+        }
     }
     store3(field.largest, largest);
-    const float highest = field.largest[1] * field.heightScale;
-    if (highest > field.highestWave) field.highestWave = highest;
 }
 void halve(const SeaLevel& from, const SeaLevel& to) {
     const __m128 quarter = splat(0.25f);
@@ -73,7 +83,7 @@ void halve(const SeaLevel& from, const SeaLevel& to) {
 }
 void refreshTexture(Cpu& c) {
     SeaField& field = *self<SeaField>(c);
-    fillFirstLevel(field);
+    fillFirstLevel(c, field);
     for (u32 i = 1; i < field.levelCount; ++i) halve(field.levels[i - 1], field.levels[i]);
     callVirtual(c, &field, kUploadSlot);
     leave(c, 0);

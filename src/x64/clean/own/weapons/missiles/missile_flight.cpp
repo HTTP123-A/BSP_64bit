@@ -10,7 +10,8 @@
 #include "../../shared/game.h"
 #include "../../exe/addresses.h"
 #include "missile_flight.h"
-#include "shot_inbox.h"
+#include "missile_inbox.h"
+#include "rocket_object.h"
 #include "guest_text.h"
 #include "cell_launch.h"
 #include "launch_style.h"
@@ -26,8 +27,6 @@ namespace {
 using namespace weapons::shots;
 using GameVec3 = weapons::guns::Vec3;                                      // msl::Vec3 (doubles) is the law's, from missile_host.h
 namespace lua = ultra::lua;
-struct Rocket { u8 unknown000[0x54]; s32 side; u8 unknown058[0x310 - 0x58]; Flight flight; u8 unknown3E4[0x494 - 0x3E4]; u8 ignited; u8 unknown495[3]; };   // a rocket object (0x498 bytes)
-static_assert(offsetof(Rocket, side) == 0x54 && offsetof(Rocket, flight) == 0x310 && offsetof(Rocket, ignited) == 0x494 && sizeof(Rocket) == 0x498);
 struct GameLua { u8 unknown0000[0x1A0C]; u32 ownerTable; u32 state; };    // theGame: the mission's Lua owner at +1A0Ch, its lua_State after the table
 static_assert(offsetof(GameLua, state) == 0x1A10);
 constexpr s32 kEndsItself = 1;                                             // how a shot ends at its fuze (shots/impact.cpp: the same)
@@ -83,7 +82,7 @@ std::recursive_mutex g_listLock;                                           // re
 double g_nextId = kFirstId;
 bool g_fullLogged = false;
 // ---- what the rocket threads leave for the Lua thread
-ShotInbox<game::limits::kMissilesInFlight> g_inbox;
+MissileInbox& g_inbox = missileInbox();                                    // missile_inbox.cpp: the rocket threads fill it
 bool g_inboxFullLogged = false;
 u32 g_refusedLogged = 0;
 constexpr int kLaunchLogLines = 64;                                        // "MSL shot" lines in guest64.log (the gate counts them; luaSmartLog of a ship only renames it)
@@ -270,16 +269,7 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 
-// gun fire, a plane's rack: any thread (a FrameJobPool worker too)
-void launched(u32 flight, s32 ownerNumber, s32 targetNumber, bool outOfRange) { g_inbox.announce(flight, ownerNumber, targetNumber, outOfRange); }
-
-// the rocket's air step on its worker: no Lua, no list; only "this Missile shot wants its guidance in this fixed step"
-void afterAirStep(u32 rocket, float seconds) {
-    const Rocket* const self = reinterpret_cast<const Rocket*>(static_cast<uintptr_t>(rocket));
-    const ShotClass* const shotClass = self->flight.cls.get();
-    if (!shotClass || shotClass->kind != kMissileShot) return;             // a plain rocket
-    g_inbox.askStep(rocket, global<u32>(game::exe::var::stepNumber), seconds);
-}
+// launched() and afterAirStep(): missile_inbox.cpp (the rocket threads; it links without Lua)
 // ---- the list as data: for the map, the AA choice and Lua (M3)
 int missilesInFlight(ShotView* out, int max) {
     const std::lock_guard<std::recursive_mutex> guard(g_listLock);

@@ -48,6 +48,12 @@ inline int compareNames(const String& a, const String& b) {
     return compareNames(a.text(), b.text());
 }
 inline bool sameName(const String& a, const String& b) { return a.length == b.length && compareNames(a, b) == 0; }
+// String != of the game (449AF0): no length test, only empty against not empty, then stricmp of the texts
+inline bool differentNames(const String& a, const String& b) {
+    if (a.length == 0) return b.length != 0;
+    if (b.length == 0) return true;
+    return compareNames(a.text(), b.text()) != 0;
+}
 inline bool sameName(const String& a, const char* b) { return compareNames(a.text(), b ? b : "") == 0; }
 struct NameOrder { bool operator()(const String& a, const String& b) const { return compareNames(a, b) < 0; } };
 

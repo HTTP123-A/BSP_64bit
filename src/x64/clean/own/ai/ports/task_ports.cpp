@@ -1,5 +1,5 @@
 // pilot task ports (modules/ai/a3_tasks/ports_*.h) and the two coordinator passes (modules/ai/a4_s2)
-#include "portmem.h"
+#include "../../portmem.h"
 #include "gen_src/modules/ai/a3_tasks/ports_divebomb.h"
 #include "gen_src/modules/ai/a3_tasks/ports_torpedo.h"
 #include "gen_src/modules/ai/a3_tasks/ports_dogfight.h"
@@ -19,7 +19,7 @@ struct Port { uint32_t va; uint32_t (*fn)(PortMem&, uint32_t, const uint32_t*); 
 #define A3P(fid, name, kind, f) {fid, &a3::f<PortMem>},
 constexpr Port kPorts[] = {
 #include "gen_src/modules/ai/a3_tasks/ports_list.inc"
-#include "exe/addresses.h"
+#include "../../exe/addresses.h"
 };
 const A3Fn* row(uint32_t va) { for (const A3Fn& f : kA3Fn) if (f.va == va) return &f; return nullptr; }
 template <int I> void entry(x32::Cpu& c) {

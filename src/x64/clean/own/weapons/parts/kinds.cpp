@@ -24,6 +24,7 @@ struct ShotClassHead { u32 table, unknown04; s32 kind; };
 struct RocketThing { u8 unknown000[0xC4]; s32 kind; u8 unknown0C8[0x314 - 0xC8]; Ref<ShotClassHead> cls; };
 static_assert(offsetof(RocketThing, cls) == 0x314);
 constexpr u64 kRocketClass = kOrdnanceClass | setOf({kRocket}), kRocketThing = kOrdnanceThing | setOf({kRocket});
+static_assert(kMissile > 255, "kMissile must stay outside the exe's kind numbers (all below 0x100; 56 was the exe's ClassId38)");
 bool isMissileClass(const ShotClassHead* cls) { return cls != nullptr && cls->kind == missile::kMissileShot; }
 s32 rocketClassIs(const ShotClassHead* cls, s32 kind) { return holds(kRocketClass, kind) || (kind == kMissile && isMissileClass(cls)); }
 s32 rocketIs(const RocketThing* rocket, s32 kind) {

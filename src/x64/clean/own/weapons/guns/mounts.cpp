@@ -100,7 +100,7 @@ void destruct(Mount* mount) {
     mount->table = exe::vtable::Mount;
     game::release(mount->unknown8C.get());
     mount->unknown8C.address = 0;
-    mount->sectors.destroy();
+    game::release(mount->sectors.items.get());                           // 7F7300 only frees the block: count and capacity stay
     mount->unknown28.destroy();
     mount->unknown1C.destroy();
     mount->unknown10.destroy();

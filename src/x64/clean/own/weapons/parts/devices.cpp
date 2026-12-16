@@ -22,12 +22,14 @@ u32 lastLaunched(const void* ship) {
 bool isRocketPlane(const Unit* plane) {                                   // its class says so, or most of its many guns are rocket rails
     if (at<u8>(plane->cls.get(), 0x809)) return true;
     s32 guns = 0, rockets = 0;
-    for (const s32 category : {2, 3, 4, 6})
+    for (const s32 category : {2, 3, 4, 6}) {
+        if (plane->guns[category].count == 0) continue;                   // the game looks at the count before the nodes
         for (const GunNode* node = plane->guns[category].first.get(); node; node = node->next.get()) {
             const Shot* shot = node->gun->cls354->ammunition->shot.get();
-            rockets += at<game::String>(shot, 0x18).view().substr(0, 6) == "Rocket";
+            rockets += std::strncmp(at<game::String>(shot, 0x18).text(), "Rocket", 6) == 0;                    // strncmp of the C text, as the game
             ++guns;
         }
+    }
     return guns > 7 && 2 * rockets > guns;
 }
 bool hasNoFiringSector(const Mount* mount) { return static_cast<u32>(mount->sectors.count) <= 1 && !(mount->sectors[0].allows & kMayTurn); }           // ?

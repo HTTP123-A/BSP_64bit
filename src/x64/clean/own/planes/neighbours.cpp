@@ -101,7 +101,8 @@ bool isWayBlocked(const Neighbours* n, const Unit* except, const Vec3* from) {  
     const float length = flatLength(way);
     const u32 end = n->near.units.items.address + static_cast<u32>(n->near.units.count) * 4u;   // as 7DF360: runs until the address equals the end (32 bits)
     for (u32 place = n->near.units.items.address; place != end; place += 4u) {
-        const Ref<Unit>& one = *reinterpret_cast<const Ref<Unit>*>(static_cast<uintptr_t>(place));
+        Ref<Ref<Unit>> slot; slot.address = place;                           // a guest address: through Ref, never as a host pointer
+        const Ref<Unit>& one = *slot.get();
         if (!one || one.get() == except || !isKind(one.get(), kFlyingUnit)) continue;
         const Vec3 to = placeOf(one.get()) - *from;
         if (!(to.x * way.x + to.z * way.z > 0.0f)) continue;

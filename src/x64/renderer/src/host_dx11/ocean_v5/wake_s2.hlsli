@@ -175,7 +175,7 @@ float4 wkArm(int i, float2 p, float aa) {
     float x, y; float2 gx, gy; wkTrail(i, p, x, y, gx, gy);
     if (x <= 0.0 || x > min(wkF[i].w, 8.0 * L)) return 0.0;
     float B = wkB[i].y, ka = wkKa(i), ay = abs(y), dm = ay - tA * x;   // metres across the cusp line
-    float wl0 = 0.04 * B + 0.5 + 0.004 * x, wl = max(wl0, 2.5 * aa), wb = 0.5 * B + 0.03 * x;
+    float wl0 = 0.04 * B + 0.5 + 0.004 * x, wl = clamp(2.5 * aa, wl0, 2.0 * wl0), wb = 0.5 * B + 0.03 * x;   // v8c: at most 2x wider far away (grazing pixels are long: wide pale bands)
     float wq = dm / (dm < 0.0 ? 3.0 * wb : wb), lq = dm / wl;
     float win = exp(-wq * wq), lineW = exp(-lq * lq) * sqrt(wl0 / wl);
     float fx = smoothstep(0.05 * L, 0.2 * L, x) * exp(-x / (2.5 * L)) * (1.0 - smoothstep(5.0 * L, 8.0 * L, x));
@@ -242,7 +242,7 @@ float2 wkFarWash(int i, float2 p) {
     if (x < 0.9 * L || x > wkF[i].w) return 0.0;
     float t = max(x - 1.05 * L, 0.0) / max(V, 1.0), ramp = smoothstep(0.9 * L, 1.0 * L, x);   // as the CS seed: in from 0.9 L
     float Hs = wkLight.w, tauT = 30.0 / (1.0 + Hs / 2.0), tauS = 150.0 / (1.0 + Hs / 3.0);
-    float w0 = 0.6 * B * (1.0 + pl), wT = sqrt(w0 * w0 + 4.0 * (0.025 * B * V + 0.2) * t), wS = sqrt(w0 * w0 + 4.0 * (0.05 * B * V + 0.5) * t);
+    float w0 = 0.6 * B * (1.0 + pl), wT = sqrt(w0 * w0 + 4.0 * (0.008 * B * V + 0.2) * t), wS = sqrt(w0 * w0 + 4.0 * (0.02 * B * V + 0.5) * t);   // D as the host (v8c)
     float th = saturate(sw * (1.0 + 0.8 * pl)) * ramp * exp(-t / tauT) * (w0 / wT) * exp(-(y * y) / (wT * wT));
     float sl = saturate(1.2 * sw) * ramp * exp(-t / tauS) * (w0 / wS) * exp(-(y * y) / (wS * wS));
     float end = 1.0 - smoothstep(0.8 * wkF[i].w, wkF[i].w, x);
@@ -284,8 +284,9 @@ float wkBubbles(float2 p, float age, float core, float fp, float t, float2 dir) 
 // soft lace: wide threshold band (no hard-edged cow spots), solid only in the core; thin foam is translucent; fades with the pixel size
 float wkLace(float F, float n, float fp, float ex) {
     float Fe = pow(saturate(F), ex);
-    float vis = smoothstep(n - 0.30, n + 0.10, Fe) * smoothstep(0.02, 0.15, F);
+    // v8c (Lenovo B10.45: faint foam read as a uniform beige stain): faint foam breaks into sparse streaks and is more transparent
+    float vis = smoothstep(n - 0.30, n + 0.10, Fe) * smoothstep(0.06, 0.30, F);
     float core = smoothstep(0.65, 1.0, F) * (0.75 + 0.25 * n);
-    return max(vis * 0.9, core) * (0.55 + 0.45 * saturate(F * 1.5)) * (1.0 - 0.5 * smoothstep(1.5, 6.0, fp));
+    return max(vis * 0.9, core) * (0.35 + 0.65 * saturate(F * 1.5)) * (1.0 - 0.5 * smoothstep(1.5, 6.0, fp));
 }
 #endif

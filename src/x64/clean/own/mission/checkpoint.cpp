@@ -36,6 +36,7 @@ bool storageWorks() { return storage().result != Storage::kFailed; }
 
 // ---- from one table into another one, which may belong to another state. Functions and game objects cannot be saved
 void copyPair(ScriptValue& to, const ScriptValue& key, const ScriptValue& value) {
+    if (!key.is(ScriptValue::kText) && !key.is(ScriptValue::kNumber)) return;                  // as the game: other keys are not copied
     const ScriptKey name = key.key();
     switch (value.type()) {
     case ScriptValue::kYesNo: to.set(name, value.yesNo()); break;

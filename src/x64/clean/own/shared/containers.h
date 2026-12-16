@@ -11,6 +11,7 @@
 #pragma once
 #include "strings.h"
 #include "tree_core.h"
+#include "../exe/addresses.h"
 #include <intrin.h>
 
 namespace game {
@@ -86,7 +87,7 @@ template <class T> struct Array {
     }
     T& append(const T& item) {
         const T* from = &item;
-        const s32 inside = from >= begin() && from < end() ? static_cast<s32>(from - begin()) : -1;                     // an element of this array
+        const s32 inside = items && from >= begin() && from < end() ? static_cast<s32>(from - begin()) : -1;            // an element of this array (none without a block)
         if (count == capacity) reserve(2 * capacity);
         if (T* to = place(count)) Element<T>::copy(*to, inside >= 0 ? items[inside] : item);
         return items[count++];
@@ -109,6 +110,17 @@ template <class T> struct Vector {
 
     T* begin() const { return first.get(); }
     T* end() const { return first.get() + std::max(size(), 0); }        // the elements that size() counts, as the game's loops  for (i = 0; i < size(); ++i)
+    // the game's  for (it = v.begin(); it != v.end(); ++it)  of the checked library: it complains (invalid parameter: the game ends) when
+    // first lies behind last or a step reaches past last; last is read again at every step, as the iterator does
+    template <class F> void walkChecked(F each) {
+        const auto complain = [] { call(::game::exe::fn::crt::invalidParameter, 0); };
+        if (first.address > last.address) complain();
+        for (u32 at = first.address; at != last.address; at += sizeof(T)) {
+            if (at >= last.address) complain();
+            Ref<T> item; item.address = at;
+            each(*item.get());
+        }
+    }
     T& operator[](s32 i) const { return first.get()[i]; }
     s32 size() const { return first ? elementsBetween(first, last) : 0; }
     s32 capacity() const { return first ? elementsBetween(first, limit) : 0; }
@@ -137,7 +149,7 @@ template <class T> struct Vector {
     }
     T& append(const T& item) {
         const s32 count = size(), room = capacity();
-        const s32 inside = &item >= begin() && &item < end() ? static_cast<s32>(&item - begin()) : -1;
+        const s32 inside = first && &item >= begin() && &item < end() ? static_cast<s32>(&item - begin()) : -1;
         if (count == room) reserve(std::max(count + 1, room + room / 2));                                              // grows by half, as the library does
         Element<T>::copy(*last.get(), inside >= 0 ? (*this)[inside] : item);
         last.address += sizeof(T);

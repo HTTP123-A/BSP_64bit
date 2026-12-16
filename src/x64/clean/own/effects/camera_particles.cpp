@@ -1,7 +1,7 @@
-// hot_particle.cpp - one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer.
+// camera_particles.cpp (module hot_particle) - one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer.
 // Every property of a particle kind is a curve over the share of its life (0 .. 100).
-#include "hot_entry.h"
-#include "exe/addresses.h"
+#include "../hot_entry.h"
+#include "../exe/addresses.h"
 
 namespace {
 using namespace hot;
@@ -100,7 +100,7 @@ struct ViewAxis { u8 unknown00[0x10]; Vec3 towardsCamera; };
 struct Scenery { u8 unknown00[0x1C]; Ref<Camera> camera; };
 
 constexpr float kPi = 3.14159274f, kDegree = kPi / 180.0f, kFaintest = 0.004f, kNotWorthDrawing = 0.007f, kSmallestLight = 0.01f;
-constexpr u16 kHalfOne = 0x3C00;
+constexpr u16 kHalfFloatOneBits = 0x3C00;                               // 1.0 as a half float
 
 // the two pictures it fades between, and how far it is. Returns the step
 float advancePicture(Cpu& c, Particle& p) {
@@ -167,7 +167,7 @@ void writeCorners(Corner* corners, const Particle& p, const SpriteKind& kind, co
         const bool right = i & 1, top = i & 2;
         corners[i] = {p.place, look.turn + kAngle[i], look.colour, {1.0f, 1.0f, 1.0f}, mix,
                       right ? now.right : now.left, top ? now.top : now.bottom, right ? next.right : next.left, top ? next.top : next.bottom,
-                      look.size, look.turn, 0, look.additive ? kHalfOne : u16(0)};
+                      look.size, look.turn, 0, look.additive ? kHalfFloatOneBits : u16(0)};
     }
 }
 bool emit(Cpu& c, const SpriteKind& kind, Particle& p, float time, const ViewAxis& view, float scale) {

@@ -1,0 +1,34 @@
+# own/effects - particles, effects, weather
+
+One module per file (`particle_*`, `effect_*`, `weather_*` in `../modules.json`, switches in `switches.tsv`). `camera_particles.cpp` (module `hot_particle`) is the particle that faces the camera (was own/hot_particle.cpp). The vendor effect C++ adapter `effect_cpp.cpp` stays in own/ beside gui_cpp/anim_cpp/lua_cpp: gui_gen.py writes all four there. Gun rounds in the water and the ship wake are the feature modules of `../fx`.
+
+| file | module | what |
+|---|---|---|
+| `camera_particles.cpp` | `hot_particle` | one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer. |
+| `curves.cpp` | `particle_curves` | see curves.h: reading the points of a curve, making its pieces, and looking values up. |
+| `particle_text.cpp` | `particle_text` | see particle_text.h. |
+| `particle_files.cpp` | `particle_files` | reading of a particle file: the system, its layers, and the emitters in each other. The words of the files are explained in particle_kinds.h. |
+| `particle_looks.cpp` | `particle_looks` | the kinds of particles that are seen, as the particle files describe them: what all have in common, then sprites, streaks (axial), floating ones, models, tracer |
+| `particle_states.cpp` | `particle_states` | the life of one particle, by its kind: its chance values at birth, the way it flies, how large it is, its end. |
+| `particle_draw.cpp` | `particle_draw` | streaks and pictures on the water: four corners each in the vertex buffer of the model. Standing pictures are drawn by the module effect_cpp. |
+| `particle_births.cpp` | `particle_births` | where and how fast new particles and emitters begin (cone, sphere, area), and the pool of a model's flying emitters. |
+| `particle_layers.cpp` | `particle_layers` | the particles of a model, layer by layer: their places, their order from far to near, and what a model gives back at its end. |
+| `live_effects.cpp` | `effect_list` | the list of all effects in the world, how an effect is made, and how its parts are found and stopped. |
+| `part_kinds.cpp` | `effect_part_kinds` | the kinds of parts an effect can have: their beginning, their end, and the parts they make. |
+| `effect_running_parts.cpp` | `effect_running_parts` | the running parts of an effect: how each begins, goes on and ends. Models, sounds and trace lines are mostly in the module effect_cpp. |
+| `particle_tracers.cpp` | `particle_tracers` | how a tracer begins: a bullet with a glowing tail, chosen by chance from what its kind allows. |
+| `effect_library.cpp` | `effect_library` | the kinds of effects, read from the Lua table "Effects" when they are first wanted, and the particle files that stay loaded. |
+| `lightning.cpp` | `weather_lightning` | thunderstorms: a storm shows one of seven ready-made models of a flash now and then, with a light that flickers (Storm); |
+| `clouds.cpp` | `weather_clouds` | puffs of clouds: how they are laid out, lit, sorted and drawn; how clouds drift with the wind. |
+| `water_drops.cpp` | `weather_drops` | drops of water on the glass of the camera: they sit still, lose hold, run down and are pushed aside when the camera moves. |
+
+## One text per address (17/12, lane E2)
+
+Where a readable row of this folder and a generated text (auto_*, lanec_*) take over the same function, config/game/replace.ini pins one of them off.
+The readable one is used for these, by the fault-sim judge (equal on 40 cases or all the cases there are; section "two texts: the readable one is used" of the ini):
+
+* 0xB01350 loadPictures (particle_looks)
+* 0xBC4D20 sortForCamera (clouds)
+* 0xBC66B0 writeFlash (lightning)
+
+The readable rows that the judge still finds different stay off (section "two texts: the generated one is used"); the list is in MOD/agents/sub/laneC_status.txt (17.12 03:0x E2).

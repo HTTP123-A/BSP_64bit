@@ -13,15 +13,22 @@ struct TextWriter {                                                       // Fil
     s32 depth;
     u32 unknown08, file;
 };
-void send(u32 file, const std::string& text) {
+// the file the text goes to is a global of the game (0 = the storage); a writer to a file sets it around each of its writes (BD8D10)
+u32& textFile() { return game::global<u32>(exe::var::data::data_109CEE0); }
+class ToFile {
+public:
+    explicit ToFile(u32 file) { textFile() = file; }
+    ~ToFile() { textFile() = 0; }
+};
+void send(const std::string& text) {                                      // BD6BD0
     std::string out = text;
-    if (isScrambled()) {                                                  // without blanks, the halves of every byte exchanged
+    if (isScrambled()) {                                                  // without blanks, the halves of every byte exchanged (a signed shift: sar)
         out.clear();
-        for (const char c : text) if (c != ' ' && c != '\r' && c != '\n' && c != '\t') out += static_cast<char>(static_cast<u8>(c) >> 4 | static_cast<u8>(c) << 4);
+        for (const char c : text) if (c != ' ' && c != '\r' && c != '\n' && c != '\t') out += static_cast<char>(static_cast<signed char>(c) >> 4 | static_cast<u8>(c) << 4);
     }
     if (out.empty()) return;
     const OwnedString data(out);
-    if (file || isScrambled()) call(exe::fn::mission::writeToFile, 0, {data.text(), 1, data.length, file});
+    if (isScrambled() || textFile()) call(exe::fn::mission::writeToFile, 0, {data.text(), 1, data.length, textFile()});
     else call(exe::fn::mission::appendText, game::global<Ref<Storage>>(exe::var::mission::storage).get(), {&data});
 }
 
@@ -93,16 +100,16 @@ std::string keyText(const TextWriter& writer, u32 kind, u32 value) {
 std::string indent(const TextWriter& writer) { return std::string(static_cast<size_t>(std::max(writer.depth, 0)), '\t'); }
 const char* lineEnd(const TextWriter& writer) { return writer.depth == 0 ? "\n" : ",\n"; }
 
-void open(TextWriter* writer, u32 file, u32 keyKind, u32 key) {
-    send(file, indent(*writer) + keyText(*writer, keyKind, key) + "{\n");
+void open(TextWriter* writer, u32 keyKind, u32 key) {
+    send(indent(*writer) + keyText(*writer, keyKind, key) + "{\n");
     ++writer->depth;
 }
-void close(TextWriter* writer, u32 file) {
+void close(TextWriter* writer) {
     --writer->depth;
-    send(file, indent(*writer) + "}" + lineEnd(*writer));
+    send(indent(*writer) + "}" + lineEnd(*writer));
 }
-void write(TextWriter* writer, u32 file, u32 keyKind, u32 key, u32 kind, u32 value) {
-    send(file, indent(*writer) + keyText(*writer, keyKind, key) + valueText(kind, value) + lineEnd(*writer));
+void write(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) {
+    send(indent(*writer) + keyText(*writer, keyKind, key) + valueText(kind, value) + lineEnd(*writer));
 }
 class Scrambled {
 public:
@@ -110,13 +117,14 @@ public:
     ~Scrambled() { game::global<u8>(exe::var::mission::scrambled) = 0; }
 };
 
-void openInStorage(TextWriter* writer, u32 keyKind, u32 key) { open(writer, 0, keyKind, key); }
-void closeInStorage(TextWriter* writer) { close(writer, 0); }
-void writeInStorage(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { write(writer, 0, keyKind, key, kind, value); }
-void openInFile(TextWriter* writer, u32 keyKind, u32 key) { open(writer, writer->file, keyKind, key); }
-void closeInFile(TextWriter* writer) { close(writer, writer->file); }
-void writeInFile(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { write(writer, writer->file, keyKind, key, kind, value); }
-void writePlain(TextWriter* writer, const String* text) { send(writer->file, text->text()); }
+// "InStorage" writes go wherever textFile() points (0 = the storage); "InFile" ones set it to their file for the time of the write
+void openInStorage(TextWriter* writer, u32 keyKind, u32 key) { open(writer, keyKind, key); }
+void closeInStorage(TextWriter* writer) { close(writer); }
+void writeInStorage(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { write(writer, keyKind, key, kind, value); }
+void openInFile(TextWriter* writer, u32 keyKind, u32 key) { const ToFile to(writer->file); open(writer, keyKind, key); }
+void closeInFile(TextWriter* writer) { const ToFile to(writer->file); close(writer); }
+void writeInFile(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { const ToFile to(writer->file); write(writer, keyKind, key, kind, value); }
+void writePlain(TextWriter* writer, const String* text) { const ToFile to(writer->file); send(text->text()); }
 void openScrambled(TextWriter* writer, u32 keyKind, u32 key) { const Scrambled scrambled; openInFile(writer, keyKind, key); }
 void writeScrambled(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { const Scrambled scrambled; writeInFile(writer, keyKind, key, kind, value); }
 

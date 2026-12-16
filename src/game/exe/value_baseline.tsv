@@ -19,8 +19,8 @@
 0	1	src/x64/clean/own/hot.h
 0	1	src/x64/clean/own/hot_entry.h
 0	2	src/x64/clean/own/hot_node.h
-0	1	src/x64/clean/own/hot_particle.cpp
-0	4	src/x64/clean/own/hot_scene.cpp
+0	1	src/x64/clean/own/effects/camera_particles.cpp
+0	4	src/x64/clean/own/scene/scene_walk.cpp
 0	144	src/x64/clean/own/legacy/islands.cpp
 0	3	src/x64/clean/own/menu/hud/marker_drawing.cpp
 0	6	src/x64/clean/own/menu/hud/markers.cpp

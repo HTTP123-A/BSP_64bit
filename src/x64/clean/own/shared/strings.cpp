@@ -176,8 +176,15 @@ void replaceCharacter(String* s, char old, char now, s32 from) {
 }
 void trimRight(String* s, const char* set) {                              // the first character always stays
     if (!set || !*set || !s->characters || s->isEmpty()) return;
-    const size_t last = s->view().find_last_not_of(set, std::string_view::npos, std::strlen(set) + 1);                         // zeros at the end go, too
-    s->resize(last == std::string_view::npos ? 1 : static_cast<s32>(last) + 1, true);
+    const u32 first = s->characters.address;                              // 32-bit places as the game: a broken length wraps the same way
+    u32 at = first + static_cast<u32>(s->length) - 1;
+    const auto isTrimmed = [set](char c) { return c == 0 || std::strchr(set, c) != nullptr; };              // strchr finds the end zero, too
+    while (at > first) {
+        Ref<char> here; here.address = at;
+        if (!isTrimmed(*here.get())) break;
+        --at;
+    }
+    s->resize(static_cast<s32>(at - first + 1), true);
 }
 void trimLeft(String* s, const char* set) {
     if (!set || s->isEmpty()) return;

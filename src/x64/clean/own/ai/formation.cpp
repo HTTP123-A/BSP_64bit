@@ -9,23 +9,29 @@ namespace game::ai {
 void releaseStragglers(Command* command) {
     Group* group = command->group.get();
     if (group->mayMerge == 0) return;
-    const float most = tuning().leaveDistance;
-    const auto straggler = [&]() -> Unit* {
-        for (Ref<Unit> unit : group->members) if (squareOfDistance(positionOf(unit.get()), leaderPoint(group)) > most * most) return unit.get();
+    const auto straggler = [&]() -> Unit* {                                  // the followers only: the walk starts at the second node, as the exe
+        for (auto* node = group->firstNode()->next.get(); node != group->members.head.get(); node = node->next.get()) {
+            const Vec3& lead = leaderPoint(group);                          // first the leader's place, then the member's: both may be brought up to date
+            const float distance = squareOfDistance(positionOf(node->value.get()), lead);
+            const float most = tuning().leaveDistance;                      // asked per member, as A10EC0 (the tuning object is made on first use)
+            if (distance > most * most) return node->value.get();
+        }
         return nullptr;
     };
-    while (Unit* unit = group->members.count > 1 ? straggler() : nullptr) removeMember(group, unit, true);
+    while (Unit* unit = static_cast<u32>(group->members.count) > 1 ? straggler() : nullptr) removeMember(group, unit, true);   // unsigned count test (jbe)
 }
 template <class Use> static void forFollowers(const Group* group, Use use) { // everybody but the leader
     const Unit* leader = group->leader();
     for (Ref<Unit> unit : group->members) if (unit.get() != leader) use(unit.get());
 }
-void followLeader(Command* command) {
+void followLeader(Command* command) {                                       // as the exe: nothing below two members; the walk starts at the second node
     const Group* group = command->group.get();
-    forFollowers(group, [&](Unit* unit) {
-        if (isShip(unit)) joinFormation(unit, group->leader());
+    if (static_cast<u32>(group->members.count) <= 1) return;
+    for (auto* node = group->firstNode()->next.get(); node != group->members.head.get(); node = node->next.get()) {
+        Unit* unit = node->value.get();
+        if (isShip(unit)) joinFormation(unit, group->firstNode()->value.get());           // the leader read again: the first node
         else if (isKind(unit, kSquadron) && !sendHomeWhenEmpty(static_cast<Squadron*>(unit))) sendTo(unit, &leaderPoint(group));
-    });
+    }
 }
 
 // ---- places in a formation of ships
@@ -37,8 +43,8 @@ static void sendPlaces(Unit* leader, const Formation* formation) {
     release(message.members.get());
 }
 static Formation* shipFormation(const Group* group) {                        // null when no ship leads or nobody has joined it yet
-    const Unit* leader = group->leader();
-    return leader && isShip(leader) ? leader->formation.get() : nullptr;
+    // as A11070 / A11690: front() of the list without a count test (an empty ring makes the checked library complain), the leader read twice
+    return isShip(frontMember(group)) ? frontMember(group)->formation.get() : nullptr;
 }
 template <class NextPlace> static void placeShips(const Group* group, Formation* formation, NextPlace next) {         // next() = right and ahead of the leader, metres
     setFormationShape(formation, 0);
@@ -125,7 +131,7 @@ void standInWedge(Command* command) {
     if (!formation) return;
     // The game takes east and HEIGHT of the way to the danger, not east and north. So only its east part counts; kept, because the battles are tuned with it.
     const Point way{mostDangerousWay(group, dangerAt).x, 0.0f};
-    const Vec3 nose = noseOf(group->leader());
+    const Vec3 nose = noseOf(frontMember(group));
     const float heading = std::atan2(nose.x, nose.z), step = tuning().formationDistance;
     Point ahead = unitOf(turned(way, -heading)), aside = unitOf(turned(way, -heading + kPi / 2.0f));
     if (way.x == 0.0f) {                                                     // danger exactly in the north: the game sends all ships to the place of the leader
@@ -221,8 +227,8 @@ static void planRoute(Route* route, const Group* group, const Vec3& goal, Path* 
     route->isRunning = 1;
 }
 void runRoute(Route* route, const Group* group, const Vec3* goal) {
-    Unit* leader = group->leader();
-    if (!leader || !isMobile(leader)) return;
+    Unit* leader = frontMember(group);                                        // A14DD0: front(), no count test
+    if (!isMobile(leader)) return;
     Path* path = pathOf(leader);
     if (!path || !takesPoints(path) || route->attemptsLeft < 1) return sendTo(leader, goal);
     if (!isUnderWay(path)) route->isRunning = 0;
