@@ -1,0 +1,51 @@
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_ai\xaia27250e_calls.h:21	00A163D0	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\h4d6f30_calls.h:8	004D0E10	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\h525250_calls.h:13	00523130	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\h62b110_calls.h:13	00580940	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_menu\ha3f100_01.cpp:12	00BCCDC0	call through field_24 (set to 00BCCDC0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_menu\xmenu54b2e0e_calls.h:79	0054AED0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\xmenu599340e_calls.h:75	005885D0	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\xmenu8c8c20e_calls.h:25	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\xmenub9a030e_calls.h:27	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_mission\h6addc0_calls.h:19	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_mission\h6ae400_calls.h:15	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_mission\xmission4c5e00e_calls.h:38	004D0E10	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_mission\xmission4d7d50e_calls.h:71	00AEFF40	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_mission\xmission66e2b0e_calls.h:58	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_mission\xmission7f8180e_calls.h:43	00874C90	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_mixed\xshared94e2a0e_calls.h:24	0094E370	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_network\xnetwork774dc0e_01.cpp:107	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:11	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:11	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:58	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:58	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_ocean\xocean7cba50e_01.cpp:69	00BCCDC0	call through field_24 (set to 00BCCDC0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_ocean\xocean7cba50e_01.cpp:90	00BCCDC0	call through field_24 (set to 00BCCDC0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_ocean\xocean85eb20e_01.cpp:17	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_scene\xscene8e8ea0e_calls.h:27	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_script\h886e00_calls.h:20	006B85F0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_script\xscriptb68d70e_calls.h:22	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_script\xscriptbdef80e_calls.h:16	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_sound\xsound96edd0e_calls.h:11	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_ai\xaia03b20_calls.h:70	00BF9840	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_ai\xaia03b20_calls.h:71	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_camera_and_input\xcamera_and_input872520_calls.h:23	006B85F0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_effects\xeffectsbc04b0_01.cpp:108	00BCCDA0	call through field_20: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_effects\xeffectsbc04b0_01.cpp:152	00BCCDC0	call through field_24: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_menu\xmenu418540_calls.h:52	00420DD0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_scene\xscene8fa2a0_01.cpp:566	00BCCDC0	call through field_24: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_scene\xscene8fa2a0_01.cpp:567	00BCCDC0	call through field_24: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_scene\xscene8fa2a0_01.cpp:568	00BCCDC0	call through field_24: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_scene\xscene8fa2a0_01.cpp:736	00BCCDA0	call through field_20: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_script\xscript42d7e0_calls.h:27	00A6C870	callWith direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_script\xscript42d7e0_calls.h:31	00A6CC00	callWith direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_script\xscripta68870_calls.h:34	00A69B80	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_script\xscripta69580_calls.h:20	00A6BAA0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_script\xscripta6aa60_calls.h:36	00A6BAA0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_script\xscripta6aa60_calls.h:63	00BF9A50	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\lanec_shared\xshareda626b0_calls.h:62	00A69D00	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_shared\xshareda626b0_calls.h:76	00BFF1D0	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_ships\xships425500_calls.h:66	00427040	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_ships\xships425500_calls.h:78	005885D0	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_weapons\xweapons815340_calls.h:43	0082E060	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\menu\screens\screen_base.cpp:156	004C0890	call direct: the callee reads ecx before writing it, the call does not give it

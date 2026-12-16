@@ -1,6 +1,7 @@
 // ship_types.h - ships, submarines and what belongs to them: helm, leaks, repair, failures. On top of the types of the script functions (script/types.h):
 //   MORE(0x9C0, float, topSpeed);    one line per field, any order. Names come from what the functions do with the field; "?" = guessed.
 #pragma once
+#include "../shared/limits.h"
 #include "../script/calls.h"
 #include "../shared/containers.h"
 #include <algorithm>
@@ -40,7 +41,7 @@ struct HelmOrder {
 };
 static_assert(sizeof(HelmOrder) == 0x20);
 struct Helm {
-    static constexpr int kOrders = 10;
+    static constexpr int kOrders = game::limits::kHelmOrders;
     HelmOrder orders[kOrders];
     s32 current, newest;                                                     // the ship follows orders[current], orders[newest] is written
     float throttle, rudder;                                                  // where the levers are: they need time
@@ -99,7 +100,7 @@ struct Repair {
     HullSpot magazine, engine, rudder;                                       // ? which is which
 };
 static_assert(sizeof(Repair) == 0x78);
-constexpr int kFireEffects = 20, kRepairKinds = 6;
+constexpr int kFireEffects = game::limits::kFireEffects, kRepairKinds = game::limits::kRepairKinds;
 using RepairLevels = s32[kRepairKinds];
 
 // ---- classes
@@ -121,7 +122,8 @@ struct BuildingClass {                                                       // 
         FIELD(0x0D0, u8, canRepair);
         FIELD(0x500, float, topSpeed);
         FIELD(0x4F8, float, turnRate);
-        FIELD(0x508, float, acceleration);
+        FIELD(0x504, float, speedingUp);                                     // metres per second per second, when the engine gives more
+        FIELD(0x508, float, acceleration);                                   // the same when the ship has to lose speed (accelerationOf: with the crew's help)
         FIELD(0x510, float, shallowLimitA);                                  // ? one of them above 0: a wreck that keeps standing, a submarine that stays up
         FIELD(0x514, float, shallowLimitB);
         FIELD(0x520, float, turnRadius);
@@ -132,6 +134,7 @@ struct BuildingClass {                                                       // 
         FIELD(0x704, u32, piecesBEnd);
         FIELD(0x7A0, s32, torpedoStock);
         FIELD(0x824, float, diveAcceleration);                               // submarines, metres and seconds
+        FIELD(0x82C, float, diveSettleSeconds);                              // ? the vertical speed eases off within this time of the depth wanted
         FIELD(0x830, float, riseSpeed);
         FIELD(0x834, float, diveSpeed);
     };
@@ -140,13 +143,13 @@ struct BuildingClass {                                                       // 
 // ---- ships
 struct Watcher { u32 unknown00[5]; Ref<Unit> target; };                     // hears of the end of its target
 static_assert(sizeof(Watcher) == 0x18);
-constexpr int kLaunchSlots = 10;
+constexpr int kLaunchSlots = game::limits::kLaunchSlots;
 using LaunchSlots = Watcher[kLaunchSlots];
 struct Avoidance { float value[7]; u32 unknown1C; u8 isDefault; };          // ? first part of the driver: distances to others
 enum BorderState : s32 { kInside = 1, kWarned = 2, kMustLeave = 3 };
 struct Look { u32 unknown00[4]; };
 struct Contact { u8 isActive, unknown01[3]; float secondsLeft; u32 unknown08[4]; };
-constexpr int kContacts = 8, kOrderSlots = 2;
+constexpr int kContacts = game::limits::kShipContacts, kOrderSlots = 2;
 using Contacts = Contact[kContacts];
 struct OrderSlot { u32 unknown00[19]; u8 isNew, unknown4D[3]; u32 unknown50; };
 static_assert(sizeof(OrderSlot) == 0x54);
@@ -272,7 +275,9 @@ struct Submarine : Ship {
         MORE(0x1258, float, periscopeSeconds);                               // of the game, faster when the crew mends failures first
         MORE(0x125C, float, periscopeBrokenSeconds);
         MORE(0x1268, s32, depthLevel);
+        MORE(0x126C, u8, diveRestarts);                                      // ? once: the sinking speed starts again from the present one (hydro.cpp)
         MORE(0x1270, float, diveForce);                                      // ? "sullyesztoEro"
+        MORE(0x1278, u8, headsForSurface);                                   // ? set while its level is the surface (hydro.cpp)
         MORE(0x1274, float, unknown1274);
         MORE(0x1279, u8, hasCatapult);                                       // ?
         MORE(0x127C, float, air);                                            // 1 = full
@@ -285,8 +290,15 @@ struct Submarine : Ship {
 struct HullBody {                                                            // UnitParts of the scripts
     union {
         FIELD(0x1C, Ref<Submarine>, ship);                                   // of any kind
+        FIELD(0x14, u8, isHeld);                                             // no water forces: speed and spin are kept at 0 (hydro.cpp)
         FIELD(0x2C, Ref<void>, physics);
         FIELD(0x64, u8, isSolid);
+        FIELD(0x68, Vec3, floodForce);                                       // weight of the water in the hull, of the last step (hydro.cpp)
+        FIELD(0x74, Vec3, floodTorque);                                      // and its turn about the middle of the ship
+        FIELD(0x80, float, rudder);                                          // where the rudder stands, -1 .. 1; follows the helm at 0.5 per second
+        FIELD(0x378, Vec3, pendingForce);                                    // what the water gives in this step, before it goes to the body
+        FIELD(0x384, Vec3, pendingTorque);
+        FIELD(0x398, float, divePitch);                                      // of a submarine: nose up or down while it changes depth
         FIELD(0x310, Ref<float>, partStrength);                              // below 0: it is off
         FIELD(0x314, Ref<float>, partStrengthEnd);
         FIELD(0x354, Ref<void>, wreck);                                      // only of a piece that sinks on its own ?
@@ -315,6 +327,17 @@ struct Hit {
     };
 };
 
+// how the water brakes a hull that moves through it: per element, linear and square in its speed. One for each HullKind
+struct WaterDrag {
+    float downLinear, downSquare, upLinear, upSquare;                        // moving down, moving up
+    float sideLinear, sideSquare, aheadLinear;                               // sideways, along the hull
+    float unknown1C[4];
+    float depthPower;                                                        // the drag grows with (depth / height of the element) to this power: 0.5, 1 or 2
+    float unknown30[2];
+};
+static_assert(sizeof(WaterDrag) == 0x38);
+enum HullKind : s32 { kShipHull = 0, kBoatHull = 1, kSubmarineHull = 2, kHullKinds = 3 };        // a boat weighs less than 100 (tonnes)
+using WaterDrags = WaterDrag[kHullKinds];
 struct Settings {                                                            // the game's table of rules, filled from scripts\datatables
     union {
         FIELD(0x160, Distances, avoidance);
@@ -340,6 +363,8 @@ struct Settings {                                                            // 
         FIELD(0x3D4, float, hullFirst);
         FIELD(0x3D8, float, weaponsFirst);
         FIELD(0x404, float, floodedShare);                                   // of the displacement: so much water and the ship is gone
+        FIELD(0x4E0, WaterDrags, waterDrag);                                 // by HullKind
+        FIELD(0x588, float, boatTurnHeel);                                   // a torpedo boat leans into its turn this much
         FIELD(0x438, float, turnFastFactor);                                // of all ships; the end of the next curve
         FIELD(0x43C, float, turnFastSpeed);                                  // the radius grows with the speed: three points of a curve
         FIELD(0x440, float, turnSlowFactor);

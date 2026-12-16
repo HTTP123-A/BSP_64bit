@@ -1,5 +1,6 @@
 // gun_state.cpp - the state of one gun: its barrels, its kind, the order for its next shot, what happens when it fails or comes back.
 #include "guns_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::guns {
 namespace {
@@ -120,6 +121,17 @@ x32::Rep rows[] = {
     {0x72B5A0, "weapon_gun_state", "takeFailure", GAME_MEMBER(takeFailure)},
     {0x7B96F0, "weapon_gun_state", "findTarget", GAME_MEMBER(findTarget)},
 };
+extern "C" const x32::Fn k3a_00729700 = GAME_MEMBER(applyNodeFlags); extern "C" void k3_00729700(x32::Cpu& c) { k3a_00729700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00729F70 = GAME_MEMBER(releaseTrigger); extern "C" void k3_00729F70(x32::Cpu& c) { k3a_00729F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072AC20 = GAME_MEMBER(setShotOrder); extern "C" void k3_0072AC20(x32::Cpu& c) { k3a_0072AC20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B96F0 = GAME_MEMBER(findTarget); extern "C" void k3_007B96F0(x32::Cpu& c) { k3a_007B96F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005459B0 = GAME_MEMBER(isArtillery); extern "C" void k3_005459B0(x32::Cpu& c) { k3a_005459B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00727C30 = GAME_MEMBER(readiestBarrel); extern "C" void k3_00727C30(x32::Cpu& c) { k3a_00727C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00727D70 = GAME_MEMBER(barrelsReadyWithin); extern "C" void k3_00727D70(x32::Cpu& c) { k3a_00727D70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00728A90 = GAME_MEMBER(isAntiAir); extern "C" void k3_00728A90(x32::Cpu& c) { k3a_00728A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00729920 = GAME_MEMBER(shortestReload); extern "C" void k3_00729920(x32::Cpu& c) { k3a_00729920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00729A40 = GAME_MEMBER(hasAmmunitionLoaded); extern "C" void k3_00729A40(x32::Cpu& c) { k3a_00729A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072AB80 = GAME_MEMBER(muzzleCount); extern "C" void k3_0072AB80(x32::Cpu& c) { k3a_0072AB80(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::guns

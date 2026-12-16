@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "hbe1330_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hbe1330 {
 namespace {
@@ -35,6 +36,7 @@ Object_2* VFS_InsertMountDescendingPriority(VFS* self, Object_2* object, s32* to
 x32::Rep rows[] = {
     {0xBE1330, "auto_scene", "VFS_InsertMountDescendingPriority", GAME_MEMBER(VFS_InsertMountDescendingPriority)},
 };
+extern "C" const x32::Fn k3a_00BE1330 = GAME_MEMBER(VFS_InsertMountDescendingPriority); extern "C" void k3_00BE1330(x32::Cpu& c) { k3a_00BE1330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

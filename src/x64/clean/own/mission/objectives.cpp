@@ -1,5 +1,6 @@
 // objectives.cpp - see objectives.h. The marker of every target in the world has the same name, "SzurkeNyil" (Hungarian: grey arrow).
 #include "objectives.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -252,6 +253,12 @@ x32::Rep rows[] = {
     {0x8E2370, "mission_objectives", "Set::receiveFailed", GAME_METHOD(&Set::receiveFailed)},
     {0x8E2390, "mission_objectives", "ObjectiveMessage::apply", GAME_METHOD(&ObjectiveMessage::apply)},
 };
+extern "C" const x32::Fn k3a_008DC4A0 = GAME_METHOD(&Objective::hasUnit); extern "C" void k3_008DC4A0(x32::Cpu& c) { k3a_008DC4A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DDF00 = GAME_METHOD(&Set::isMarked); extern "C" void k3_008DDF00(x32::Cpu& c) { k3a_008DDF00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DF2B0 = GAME_METHOD(&Set::addUnit); extern "C" void k3_008DF2B0(x32::Cpu& c) { k3a_008DF2B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DF400 = GAME_METHOD(&Set::removeUnit); extern "C" void k3_008DF400(x32::Cpu& c) { k3a_008DF400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DF5D0 = GAME_METHOD(&Set::addPlace); extern "C" void k3_008DF5D0(x32::Cpu& c) { k3a_008DF5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E2390 = GAME_METHOD(&ObjectiveMessage::apply); extern "C" void k3_008E2390(x32::Cpu& c) { k3a_008E2390(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

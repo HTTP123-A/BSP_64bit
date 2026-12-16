@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "h5638f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5638f0 {
 namespace {
@@ -125,6 +126,7 @@ void LeaderboardsScreen_ReadTable() {
 x32::Rep rows[] = {
     {0x5638F0, "auto_network", "LeaderboardsScreen_ReadTable", GAME_STDCALL(LeaderboardsScreen_ReadTable)},
 };
+extern "C" const x32::Fn k3a_005638F0 = GAME_STDCALL(LeaderboardsScreen_ReadTable); extern "C" void k3_005638F0(x32::Cpu& c) { k3a_005638F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

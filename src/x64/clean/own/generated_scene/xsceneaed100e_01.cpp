@@ -1,6 +1,7 @@
 // xsceneaed100e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneaed100e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsceneaed100e {
@@ -261,6 +262,11 @@ x32::Rep rows[] = {
     {0xAEDAC0, "auto_scene", "TerrainFloatBlock_Construct", GAME_MEMBER(TerrainFloatBlock_Construct)},
     {0xAEDB60, "auto_scene", "TerrainFloatBlock_Destruct", GAME_MEMBER(TerrainFloatBlock_Destruct)},
 };
+extern "C" const x32::Fn k3a_00AED210 = GAME_MEMBER(TerrainGridU8_ResizeFill); extern "C" void k3_00AED210(x32::Cpu& c) { k3a_00AED210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AED2D0 = GAME_MEMBER(TerrainGridF32_Resize); extern "C" void k3_00AED2D0(x32::Cpu& c) { k3a_00AED2D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AED9A0 = GAME_MEMBER(TerrainBlock_ConstructBase); extern "C" void k3_00AED9A0(x32::Cpu& c) { k3a_00AED9A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AEDA80 = GAME_MEMBER(TerrainBlock_DestructGrid); extern "C" void k3_00AEDA80(x32::Cpu& c) { k3a_00AEDA80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AEDAC0 = GAME_MEMBER(TerrainFloatBlock_Construct); extern "C" void k3_00AEDAC0(x32::Cpu& c) { k3a_00AEDAC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h5019d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5019d0 {
 namespace {
@@ -23,6 +24,7 @@ void LoadingWorkItems_Resize(LoadingWorkItems* self, s32 count) {
 x32::Rep rows[] = {
     {0x5019D0, "auto_scene", "LoadingWorkItems_Resize", GAME_MEMBER(LoadingWorkItems_Resize)},
 };
+extern "C" const x32::Fn k3a_005019D0 = GAME_MEMBER(LoadingWorkItems_Resize); extern "C" void k3_005019D0(x32::Cpu& c) { k3a_005019D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

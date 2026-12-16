@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h56f320_types.h"
 
 namespace game::h56f320 {
@@ -14,10 +15,10 @@ inline s32 GuiText_SetLocalisedCString(Word self, Word text, Word resolve) { ret
 inline s32 strstr(Word a1, Word a2) { return call<s32>(0xBF9440, 0, {a1, a2}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
 inline String* NativeString_ConstructPrefixedHeader(Word self, Word prefix, Word text) { return callRegisters<String*>(0x43C130, self, prefix, {text}); }
-inline s32 NativeString_ReverseFindHeader(Word self, Word a1, Word a2) { return call<s32>(0x467CF0, self, {a1, a2}); }
+inline s32 NativeString_ReverseFindHeader(Word self, Word a1, Word a2) { return callVia<s32>(k3_00467CF0, 0x467CF0, self, {a1, a2}); }
 inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
 inline s32 MultiSessionBrowserScreen_BuildCreateOptions(Word self) { return call<s32>(0x5684D0, self); }
-inline s32 MultiSessionBrowserScreen_BuildFilterRows(Word self) { return call<s32>(0x56D9A0, self); }
+inline s32 MultiSessionBrowserScreen_BuildFilterRows(Word self) { return callVia<s32>(k3_0056D9A0, 0x56D9A0, self); }
 }
 }

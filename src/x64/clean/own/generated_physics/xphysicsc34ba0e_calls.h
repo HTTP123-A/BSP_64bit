@@ -1,6 +1,7 @@
 // xphysicsc34ba0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xphysicsc34ba0e_types.h"
 
 namespace game::xphysicsc34ba0e {
@@ -22,7 +23,7 @@ inline s32 DYN_ClipPolygon_UpperPlane_C33710(Word self, Word ebx_, Word esi_, Wo
 inline s32 DYN_ClipPolygon_LowerPlane(Word self, Word ebx_, Word esi_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(0xC33CA0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}, {&Cpu::esi, esi_}}, {a1, a2, a3, a4}); }
 inline s32 DYN_ClipPolygon_UpperPlane(Word self, Word ebx_, Word esi_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(0xC34240, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}, {&Cpu::esi, esi_}}, {a1, a2, a3, a4}); }
 inline s32 DYN_ClipQuad_LowerPlane(Word self, Word edx_, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xC347D0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 DYN_ProfileNode_DeleteTree(Word self) { return call<s32>(0xC35400, self); }
+inline s32 DYN_ProfileNode_DeleteTree(Word self) { return callVia<s32>(k3_00C35400, 0xC35400, self); }
 inline s32 DYN_TaskManager_WorkerLoop() { return call<s32>(0xC375F0, 0); }
 inline s32 DYN_TaskManager_SetWorkerCount(Word esi_, Word a1) { return callWith<s32>(0xC37690, {{&Cpu::esi, esi_}}, {a1}); }
 }

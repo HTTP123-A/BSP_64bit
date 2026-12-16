@@ -1,6 +1,6 @@
 # classes of my hand-written functions: good = equal and >= 80 % of the branch sides (best of both runs, or tested by my own worlds)
 import re,json,collections
-P='C:/Users/ngqua/AppData/Local/Temp/claude/s/815193330760/scratchpad/'; T='C:/BSP/Battlestation Pacifics/MOD/agents/sub/menu64/clean/tests/writer/'
+P='C:/BSP/scratch/'; T='C:/BSP/Battlestation Pacifics/MOD/agents/sub/menu64/clean/tests/writer/'
 def rd(f): return {l.split('\t')[0][2:]:l.rstrip('\n').split('\t') for l in open(P+f,encoding='utf8') if l.count('\t')>=5}
 a,b=rd('cov.tsv'),rd('covc.tsv'); h=set()
 for f in ('menu_test','menu_frame_test','menu_markers_test','menu_drawing_test','menu_text_test','menu_shapes_test'):

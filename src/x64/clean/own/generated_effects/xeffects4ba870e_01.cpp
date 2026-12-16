@@ -1,6 +1,7 @@
 // xeffects4ba870e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects4ba870e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects4ba870e {
 namespace {
@@ -484,6 +485,13 @@ x32::Rep rows[] = {
     {0x4E7220, "auto_effects", "SceneRecord_LoadCloudAreas", GAME_REGISTERS(SceneRecord_LoadCloudAreas)},
     {0x4E8510, "auto_effects", "SceneRecord_ApplyPostEffectProperties", GAME_REGISTERS(SceneRecord_ApplyPostEffectProperties)},
 };
+extern "C" const x32::Fn k3a_004BA870 = GAME_MEMBER(SceneRecord_ScatterClouds); extern "C" void k3_004BA870(x32::Cpu& c) { k3a_004BA870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C9550 = GAME_MEMBER(LiveEffectReferences_Resize); extern "C" void k3_004C9550(x32::Cpu& c) { k3a_004C9550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CAF50 = GAME_MEMBER(EffectHandleVector_PushBack); extern "C" void k3_004CAF50(x32::Cpu& c) { k3a_004CAF50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CB160 = GAME_MEMBER(EffectHandleVector_Resize); extern "C" void k3_004CB160(x32::Cpu& c) { k3a_004CB160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004DC410 = GAME_MEMBER(ParticleRecordArray_Resize); extern "C" void k3_004DC410(x32::Cpu& c) { k3a_004DC410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004DDA40 = GAME_MEMBER(ParticleRecordContainer_ReleaseAll); extern "C" void k3_004DDA40(x32::Cpu& c) { k3a_004DDA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BCA50 = GAME_MEMBER(Game_GetEffectiveGameMode); extern "C" void k3_004BCA50(x32::Cpu& c) { k3a_004BCA50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

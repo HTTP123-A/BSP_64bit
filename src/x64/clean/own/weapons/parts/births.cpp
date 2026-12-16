@@ -3,16 +3,19 @@
 #include <cstring>
 #include "../../shared/containers.h"
 #include "../../shared/memory.h"
+#include "../../exe/addresses.h"
+#include "../object_kinds.h"
 
 namespace weapons::births {
 using namespace game;
+namespace vt = game::exe::vtable;                                         // class tables (exe.tsv): Bomb, Bomb_at10 = the table at +0x10 ...
 namespace calls {
-constexpr u32 kNewOrdnance = 0x77EED0, kNewStep = 0x875890, kNewWeaponPart = 0x87B670, kNewGun = 0x72E510, kNewBullet = 0x6E7B00;
-constexpr u32 kNewPlane = 0x7CFD20, kNewShip = 0x81ED40, kSetVehicleClass = 0x9553D0;
-constexpr u32 kNewDeviceClass = 0x87C640, kNewShotClass = 0x6E8320, kNewPlaneClass = 0x7D1E50, kNewShipClass = 0x963380;
-constexpr u32 kRandomBetween = 0xBD2F10;
-constexpr u32 kWatcherTable = 0xCE75CC, kOwnerWatcherTable = 0xCF938C, kTargetWatcherTable = 0xCE3CF0, kSquadronWatcherTable = 0xCF6514, kShotTable = 0xCF93B0, kShotDecisionTable = 0xCFDEA0;
-constexpr u32 kNextDummy = 0xE19ABC;
+constexpr u32 kNewOrdnance = game::exe::fn::ordnance::construct, kNewStep = game::exe::fn::step::construct, kNewWeaponPart = game::exe::fn::weaponPart::construct, kNewGun = game::exe::fn::gun::construct, kNewBullet = game::exe::fn::bullet::construct;
+constexpr u32 kNewPlane = game::exe::fn::plane::construct, kNewShip = game::exe::fn::ship::construct, kSetVehicleClass = game::exe::fn::unit::setVehicleClass;
+constexpr u32 kNewDeviceClass = game::exe::fn::deviceClass::construct, kNewShotClass = game::exe::fn::shotClass::makeBullet, kNewPlaneClass = game::exe::fn::planeClass::construct, kNewShipClass = game::exe::fn::shipClass::construct;
+constexpr u32 kRandomBetween = game::exe::fn::random::between;
+constexpr u32 kWatcherTable = game::exe::vtable::EntityWatcherB, kOwnerWatcherTable = game::exe::vtable::TargetWatcher, kTargetWatcherTable = game::exe::vtable::EntityWatcherC, kSquadronWatcherTable = game::exe::vtable::SquadronWatcher, kShotTable = game::exe::vtable::ShotPart, kShotDecisionTable = game::exe::vtable::ShotDecision;
+constexpr u32 kNextDummy = game::exe::var::nextDummy;
 }  // namespace calls
 namespace {
 constexpr float kNever = 3.40282347e+38f;
@@ -81,7 +84,7 @@ Object* newBomb(Object* bomb, u32 parent) {
     call(calls::kNewOrdnance, bomb, {parent});
     newShotPart(&at<ShotPart>(bomb, 0x310));
     call(calls::kNewStep, &at<u8>(bomb, 0x3E4), {bomb, 0});
-    putShotTables(bomb, {{0xCF9438, 0xCF941C, 0xCF9414, 0xCF9410, 0xCF9408, 0xCF95E0}, 0xCF93F0}, 42);
+    putShotTables(bomb, {{vt::Bomb, vt::Bomb_at10, vt::Bomb_at24, vt::Bomb_at170, vt::Bomb_at1E4, vt::Bomb_at310}, vt::Bomb_step}, kinds::kBomb);
     at<u8>(bomb, 0x458) = 0;                                              // ?
     at<u8>(bomb, 0x459) = 1;                                              // visible
     at<float>(bomb, 0x45C) = -1.0f;
@@ -91,12 +94,12 @@ Object* newBomb(Object* bomb, u32 parent) {
 }
 Object* newDepthCharge(Object* charge, u32 parent) {
     newBomb(charge, parent);
-    putShotTables(charge, {{0xCFBA80, 0xCFBA64, 0xCFBA5C, 0xCFBA58, 0xCFBA50, 0xCFBA10}, 0xCFB9F8}, 44);
+    putShotTables(charge, {{vt::DepthCharge, vt::DepthCharge_at10, vt::DepthCharge_at24, vt::DepthCharge_at170, vt::DepthCharge_at1E4, vt::DepthCharge_at310}, vt::DepthCharge_step}, kinds::kDepthCharge);
     return charge;
 }
 Object* newTorpedo(Object* torpedo, u32 parent) {
     newBomb(torpedo, parent);
-    putShotTables(torpedo, {{0xD0C3E8, 0xD0C3CC, 0xD0C3C4, 0xD0C3C0, 0xD0C3B8, 0xD0C378}, 0xD0C35C}, 43);
+    putShotTables(torpedo, {{vt::Torpedo, vt::Torpedo_at10, vt::Torpedo_at24, vt::Torpedo_at170, vt::Torpedo_at1E4, vt::Torpedo_at310}, vt::Torpedo_step}, kinds::kTorpedo);
     at<Watcher>(torpedo, 0x4E4).construct(calls::kWatcherTable);
     at<Watcher>(torpedo, 0x4FC).construct(calls::kTargetWatcherTable);
     at<float>(torpedo, 0x514) = 1.0f;
@@ -113,26 +116,27 @@ Object* newTorpedo(Object* torpedo, u32 parent) {
 }
 Object* newDummy(Object* dummy, u32 parent) {                             // stands for another thing until that is there: a target, a mine ?
     newBomb(dummy, parent);
-    putShotTables(dummy, {{0xCFC910, 0xCFC8F4, 0xCFC8EC, 0xCFC8E8, 0xCFC8E0, 0xCFC8A0}, 0xCFC888}, 45);
+    putShotTables(dummy, {{vt::Dummy, vt::Dummy_at10, vt::Dummy_at24, vt::Dummy_at170, vt::Dummy_at1E4, vt::Dummy_at310}, vt::Dummy_step}, kinds::kDummy);
     at<Watcher>(dummy, 0x468).construct(calls::kOwnerWatcherTable);
     at<Watcher>(dummy, 0x488).construct(calls::kTargetWatcherTable);
-    s32& next = global<s32>(calls::kNextDummy);                           // numbers 0 .. 250, then again from 0
+    constexpr s32 kLastDummyNumber = 250;                                 // numbers 0 .. 250, then again from 0
+    s32& next = global<s32>(calls::kNextDummy);
     at<s32>(dummy, 0x484) = next;
-    next = next >= 250 ? 0 : next + 1;
+    next = next >= kLastDummyNumber ? 0 : next + 1;
     return dummy;
 }
 Object* newDummyKamikaze(Object* plane, u32 parent) {
     newDummy(plane, parent);
-    putShotTables(plane, {{0xCFC698, 0xCFC67C, 0xCFC674, 0xCFC670, 0xCFC668, 0xCFC628}, 0xCFC610}, 47);
+    putShotTables(plane, {{vt::DummyKamikaze, vt::DummyKamikaze_at10, vt::DummyKamikaze_at24, vt::DummyKamikaze_at170, vt::DummyKamikaze_at1E4, vt::DummyKamikaze_at310}, vt::DummyKamikaze_step}, kinds::kDummyKamikaze);
     return plane;
 }
 Object* newFlakShell(Object* shell) {
     call(calls::kNewBullet, shell);
-    at<u32>(shell, 0) = 0xCFD5D0;
-    at<u32>(shell, 0x10) = 0xCFD5B8;
-    at<u32>(shell, 0x24) = 0xCFD5B0;
-    at<u32>(shell, 0x170) = 0xCFD570;
-    at<u32>(shell, 0x244) = 0xCFD554;
+    at<u32>(shell, 0) = vt::FlakShell;
+    at<u32>(shell, 0x10) = vt::FlakShell_at10;
+    at<u32>(shell, 0x24) = vt::FlakShell_at24;
+    at<u32>(shell, 0x170) = vt::FlakShell_at170;
+    at<u32>(shell, 0x244) = vt::FlakShell_at244;
     at<s32>(shell, 0xC4) = 50;
     at<float>(shell, 0x284) = kNever;                                     // seconds until it bursts
     at<u8>(shell, 0x288) = 0;
@@ -143,12 +147,12 @@ Object* newFlakShell(Object* shell) {
 // ---- guns and racks
 Object* newGunBase(Object* gun, u32 parent) {
     call(calls::kNewWeaponPart, gun, {parent});
-    putTables(gun, {0xCFDC58, 0xCFDC40, 0xCFDC38, 0xCFDC34, 0xCFDC2C, 0xCFDC14}, 30);
+    putTables(gun, {vt::GunBase, vt::GunBase_at10, vt::GunBase_at24, vt::GunBase_at170, vt::GunBase_at1E4, vt::GunBase_at310}, kinds::kGunBase);
     return gun;
 }
 Object* newGun(Object* gun, u32 parent) {
     newGunBase(gun, parent);
-    putTables(gun, {0xCFE0A8, 0xCFE08C, 0xCFE084, 0xCFE080, 0xCFE078, 0xCFE060}, 32);
+    putTables(gun, {vt::Gun, vt::Gun_at10, vt::Gun_at24, vt::Gun_at170, vt::Gun_at1E4, vt::Gun_at310}, kinds::kGun);
     at<s32>(gun, 0x324) = 3;                                              // ?
     for (u32 offset : {0x358, 0x3A8, 0x3AC, 0x3B0, 0x3C0, 0x3D4, 0x3D8, 0x3DC, 0x3E4, 0x3E8, 0x3EC, 0x3F4, 0x414, 0x418, 0x41C, 0x420, 0x42C, 0x430, 0x434, 0x438, 0x444, 0x47C}) at<u32>(gun, offset) = 0;
     at<u32>(gun, 0x424) = calls::kShotDecisionTable;                      // the part that decides whether a shot is worth it
@@ -162,12 +166,12 @@ Object* newGun(Object* gun, u32 parent) {
 }
 Object* newFixedGun(Object* gun, u32 parent) {
     newGun(gun, parent);
-    putTables(gun, {0xCFE308, 0xCFE2F0, 0xCFE2E8, 0xCFE2E4, 0xCFE2DC, 0xCFE2C4}, 33);
+    putTables(gun, {vt::FixedGun, vt::FixedGun_at10, vt::FixedGun_at24, vt::FixedGun_at170, vt::FixedGun_at1E4, vt::FixedGun_at310}, kinds::kFixedGun);
     return gun;
 }
 Object* newTurningGun(Object* gun, u32 parent) {
     newGun(gun, parent);
-    putTables(gun, {0xCFBD20, 0xCFBD08, 0xCFBD00, 0xCFBCFC, 0xCFBCF4, 0xCFBCDC}, 34);
+    putTables(gun, {vt::TurningGun, vt::TurningGun_at10, vt::TurningGun_at24, vt::TurningGun_at170, vt::TurningGun_at1E4, vt::TurningGun_at310}, kinds::kTurningGun);
     at<u8>(gun, 0x490) = 0;
     for (u32 offset : {0x4BC, 0x4C0, 0x4C4, 0x4C8}) at<float>(gun, offset) = 0.0f;                                      // angles last heard from the other computer
     at<s32>(gun, 0x4CC) = -1;                                             // nothing heard yet
@@ -175,23 +179,23 @@ Object* newTurningGun(Object* gun, u32 parent) {
 }
 Object* newRapidTurningGun(Object* gun, u32 parent) {
     newTurningGun(gun, parent);
-    putTables(gun, {0xCFE548, 0xCFE530, 0xCFE528, 0xCFE524, 0xCFE51C, 0xCFE504}, 35);
+    putTables(gun, {vt::RapidTurningGun, vt::RapidTurningGun_at10, vt::RapidTurningGun_at24, vt::RapidTurningGun_at170, vt::RapidTurningGun_at1E4, vt::RapidTurningGun_at310}, kinds::kRapidTurningGun);
     return gun;
 }
 Object* newSingleTurningGun(Object* gun, u32 parent) {
     newTurningGun(gun, parent);
-    putTables(gun, {0xCFBF58, 0xCFBF3C, 0xCFBF34, 0xCFBF30, 0xCFBF28, 0xCFBF10}, 36);
+    putTables(gun, {vt::SingleTurningGun, vt::SingleTurningGun_at10, vt::SingleTurningGun_at24, vt::SingleTurningGun_at170, vt::SingleTurningGun_at1E4, vt::SingleTurningGun_at310}, kinds::kSingleTurningGun);
     return gun;
 }
 Object* newDepthChargeRack(Object* rack, u32 parent) {
     newSingleTurningGun(rack, parent);
-    putTables(rack, {0xCFC190, 0xCFC178, 0xCFC170, 0xCFC16C, 0xCFC164, 0xCFC14C}, 39);
+    putTables(rack, {vt::DepthChargeRack, vt::DepthChargeRack_at10, vt::DepthChargeRack_at24, vt::DepthChargeRack_at170, vt::DepthChargeRack_at1E4, vt::DepthChargeRack_at310}, kinds::kDepthChargeRack);
     at<u8>(rack, 0x4D8) = 0;
     return rack;
 }
 Object* newBombRack(Object* rack, u32 parent) {
     newGun(rack, parent);
-    putTables(rack, {0xCF96A8, 0xCF9690, 0xCF9688, 0xCF9684, 0xCF967C, 0xCF9664}, 37);
+    putTables(rack, {vt::BombRack, vt::BombRack_at10, vt::BombRack_at24, vt::BombRack_at170, vt::BombRack_at1E4, vt::BombRack_at310}, kinds::kBombRack);
     at<float>(rack, 0x480) = -1.0f;
     at<s32>(rack, 0x484) = at<s32>(rack, 0x488) = 1;                      // rounds, rounds when full
     at<float>(rack, 0x48C) = at<float>(rack, 0x490) = 30.0f;              // seconds to load
@@ -203,7 +207,7 @@ Object* newMultipleBombRack(Object* rack, u32 parent) {
     constexpr int kPlaces = 40;
     constexpr float kNotLoading = -99.0f;
     newBombRack(rack, parent);
-    putTables(rack, {0xCF9918, 0xCF9900, 0xCF98F8, 0xCF98F4, 0xCF98EC, 0xCF98D4}, 38);
+    putTables(rack, {vt::MultipleBombRack, vt::MultipleBombRack_at10, vt::MultipleBombRack_at24, vt::MultipleBombRack_at170, vt::MultipleBombRack_at1E4, vt::MultipleBombRack_at310}, kinds::kMultipleBombRack);
     for (int i = 0; i < kPlaces; ++i) {
         (&at<float>(rack, 0x5B4))[i] = kNotLoading;
         (&at<u8>(rack, 0x654))[i] = 0;
@@ -214,7 +218,7 @@ Object* newMultipleBombRack(Object* rack, u32 parent) {
 }
 Object* newCatapult(Object* catapult, u32 parent) {
     newGun(catapult, parent);
-    putTables(catapult, {0xCFAAB8, 0xCFAA9C, 0xCFAA94, 0xCFAA90, 0xCFAA88, 0xCFAA70}, 40);
+    putTables(catapult, {vt::Catapult, vt::Catapult_at10, vt::Catapult_at24, vt::Catapult_at170, vt::Catapult_at1E4, vt::Catapult_at310}, kinds::kCatapult);
     at<s32>(catapult, 0x480) = at<s32>(catapult, 0x484) = 0;              // planes in stock
     at<u8>(catapult, 0x488) = at<u8>(catapult, 0x489) = 0;
     at<float>(catapult, 0x48C) = 0.0f;
@@ -238,20 +242,20 @@ Object* newPlane(Object* plane, u32 parent, const UnitTables& tables, s32 kind, 
     return plane;
 }
 Object* newLevelBomber(Object* plane, u32 parent) {
-    return newPlane(plane, parent, {{0xD06638, 0xD06620, 0xD06618, 0xD06614, 0xD0660C, 0xD065F4}, 0xD065F0, 0xD065B0}, 16, 7);
+    return newPlane(plane, parent, {{vt::LevelBomber, vt::LevelBomber_at10, vt::LevelBomber_at24, vt::LevelBomber_at170, vt::LevelBomber_at1E4, vt::LevelBomber_at310}, vt::LevelBomber_at38C, vt::LevelBomber_at72C}, kinds::kLevelBomber, 7);
 }
 Object* newDiveBomber(Object* plane, u32 parent) {
-    return newPlane(plane, parent, {{0xD19D28, 0xD19D10, 0xD19D08, 0xD19D04, 0xD19CFC, 0xD19CE4}, 0xD19CE0, 0xD19CA0}, 18, 8);
+    return newPlane(plane, parent, {{vt::DiveBomber, vt::DiveBomber_at10, vt::DiveBomber_at24, vt::DiveBomber_at170, vt::DiveBomber_at1E4, vt::DiveBomber_at310}, vt::DiveBomber_at38C, vt::DiveBomber_at72C}, kinds::kDiveBomber, 8);
 }
 Object* newTorpedoBomber(Object* plane, u32 parent) {
-    return newPlane(plane, parent, {{0xD1A000, 0xD19FE8, 0xD19FE0, 0xD19FDC, 0xD19FD4, 0xD19FBC}, 0xD19FB8, 0xD19F78}, 17, 9);
+    return newPlane(plane, parent, {{vt::TorpedoBomber, vt::TorpedoBomber_at10, vt::TorpedoBomber_at24, vt::TorpedoBomber_at170, vt::TorpedoBomber_at1E4, vt::TorpedoBomber_at310}, vt::TorpedoBomber_at38C, vt::TorpedoBomber_at72C}, kinds::kTorpedoBomber, 9);
 }
 Object* newKamikaze(Object* plane, u32 parent) {
-    return newPlane(plane, parent, {{0xD1A2D8, 0xD1A2C0, 0xD1A2B8, 0xD1A2B4, 0xD1A2AC, 0xD1A294}, 0xD1A290, 0xD1A250}, 23, 12);
+    return newPlane(plane, parent, {{vt::Kamikaze, vt::Kamikaze_at10, vt::Kamikaze_at24, vt::Kamikaze_at170, vt::Kamikaze_at1E4, vt::Kamikaze_at310}, vt::Kamikaze_at38C, vt::Kamikaze_at72C}, kinds::kKamikaze, 12);
 }
 Object* newTorpedoBoat(Object* boat, u32 parent) {
     call(calls::kNewShip, boat, {parent});
-    putUnitTables(boat, {{0xD0C648, 0xD0C630, 0xD0C628, 0xD0C624, 0xD0C61C, 0xD0C604}, 0xD0C600, 0xD0C5FC}, 14);
+    putUnitTables(boat, {{vt::TorpedoBoat, vt::TorpedoBoat_at10, vt::TorpedoBoat_at24, vt::TorpedoBoat_at170, vt::TorpedoBoat_at1E4, vt::TorpedoBoat_at310}, vt::TorpedoBoat_at38C, vt::TorpedoBoat_at72C}, kinds::kTorpedoBoat);
     return boat;
 }
 
@@ -292,7 +296,7 @@ Object* makeTorpedoBoat(Class* cls, u32 parent) {
 // ---- new classes
 Object* newGunClass(Object* cls) {
     call(calls::kNewDeviceClass, cls);
-    at<u32>(cls, 0) = 0xCE4534;
+    at<u32>(cls, 0) = game::exe::vtable::GunClass;
     for (u32 offset : {0x70, 0x74, 0x78, 0x7C, 0x9C, 0xA0, 0xA4, 0xBC, 0xC0, 0xC4}) at<u32>(cls, offset) = 0;
     return cls;
 }
@@ -310,7 +314,7 @@ template <u32 TABLE, s32 SHOT_KIND, u32... EMPTY> Object* newShotClassWith(Objec
     ((at<u32>(cls, EMPTY) = 0), ...);
     return cls;
 }
-Object* newFlakClass(Object* cls) { newShotClassOf<0xCFA53C, 16>(cls); at<s32>(cls, 0xD4) = -1; return cls; }
+Object* newFlakClass(Object* cls) { newShotClassOf<game::exe::vtable::FlakClass, 16>(cls); at<s32>(cls, 0xD4) = -1; return cls; }
 template <u32 BASE, u32 TABLE, u32 TABLE6C> Object* newVehicleClassOf(Object* cls) {
     call(BASE, cls);
     at<u32>(cls, 0) = TABLE;

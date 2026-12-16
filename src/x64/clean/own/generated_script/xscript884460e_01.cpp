@@ -1,6 +1,7 @@
 // xscript884460e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript884460e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript884460e {
 namespace {
@@ -125,6 +126,10 @@ x32::Rep rows[] = {
     {0x884BE0, "auto_script", "MissionLuaHost_Initialize", GAME_MEMBER(MissionLuaHost_Initialize)},
     {0x884D90, "auto_script", "lua_key_construct_text", GAME_MEMBER(lua_key_construct_text)},
 };
+extern "C" const x32::Fn k3a_00884460 = GAME_MEMBER(lua_key_less); extern "C" void k3_00884460(x32::Cpu& c) { k3a_00884460(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008844F0 = GAME_MEMBER(MissionLuaHost_ReleaseMachine); extern "C" void k3_008844F0(x32::Cpu& c) { k3a_008844F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00884BE0 = GAME_MEMBER(MissionLuaHost_Initialize); extern "C" void k3_00884BE0(x32::Cpu& c) { k3a_00884BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008849B0 = GAME_MEMBER(MissionLuaVariant_InitializeRaw20); extern "C" void k3_008849B0(x32::Cpu& c) { k3a_008849B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

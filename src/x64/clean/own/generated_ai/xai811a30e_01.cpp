@@ -1,6 +1,7 @@
 // xai811a30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai811a30e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai811a30e {
 namespace {
@@ -221,6 +222,10 @@ x32::Rep rows[] = {
     {0x861D70, "auto_ai", "UnitGunneryAi_SetTorpedoGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetTorpedoGroupAllowed)},
     {0x862440, "auto_ai", "Entity_UnitAiSuppressesGunnery", GAME_MEMBER(Entity_UnitAiSuppressesGunnery)},
 };
+extern "C" const x32::Fn k3a_00811D80 = GAME_MEMBER(UnitAiOrder_TurnLimitAt); extern "C" void k3_00811D80(x32::Cpu& c) { k3a_00811D80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00862440 = GAME_MEMBER(Entity_UnitAiSuppressesGunnery); extern "C" void k3_00862440(x32::Cpu& c) { k3a_00862440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00811D10 = GAME_MEMBER(UnitAiOrderSlot_Copy); extern "C" void k3_00811D10(x32::Cpu& c) { k3a_00811D10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085C910 = GAME_REGISTERS(Math_BoxMeetsSegment2D); extern "C" void k3_0085C910(x32::Cpu& c) { k3a_0085C910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

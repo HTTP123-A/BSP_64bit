@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "ha9fc30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha9fc30 {
 namespace {
@@ -64,6 +65,7 @@ void* StringMap_InsertOrGet(StringMap* self, Object_2* object) {
 x32::Rep rows[] = {
     {0xA9FC30, "auto_scene", "StringMap_InsertOrGet", GAME_MEMBER(StringMap_InsertOrGet)},
 };
+extern "C" const x32::Fn k3a_00A9FC30 = GAME_MEMBER(StringMap_InsertOrGet); extern "C" void k3_00A9FC30(x32::Cpu& c) { k3a_00A9FC30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

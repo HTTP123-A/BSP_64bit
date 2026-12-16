@@ -62,7 +62,8 @@ DWORD path_miss(const std::wstring& guest) {                 // neither in the o
     const std::wstring rel = path_rel(guest); const DWORD e = base_miss(rel); if (!e) return 0; const std::wstring r = low(rel); std::shared_lock l(g_mx); if (g_may.count(r)) return 0;
     if (g_marks) return 0; const size_t k = r.rfind(L'\\'); return e == ERROR_PATH_NOT_FOUND && k != r.npos && g_may.count(r.substr(0, k)) ? 0 : e;
 }
-static void mkdirs(const std::wstring& f) { for (size_t k = g_over.size(); (k = f.find(L'\\', k + 1)) != f.npos;) CreateDirectoryW(f.substr(0, k).c_str(), nullptr); }
+// the folders ABOVE f (never f itself: "x\\" names the folder x, and CreateDirectory("x\\") of the guest must still make it and return 1, not 183)
+static void mkdirs(std::wstring f) { while (f.size() > g_over.size() && f.back() == L'\\') f.pop_back(); for (size_t k = g_over.size(); (k = f.find(L'\\', k + 1)) != f.npos;) CreateDirectoryW(f.substr(0, k).c_str(), nullptr); }
 void paths_init(const wchar_t* base, const wchar_t* overlay) { g_base = full(base); g_over = full(overlay); CreateDirectoryW(g_over.c_str(), nullptr); paths_rescan(); guest_chdir(g_base); glog("files: read %ls, write %ls", g_base.c_str(), g_over.c_str()); }
 const std::wstring& game_dir() { return g_base; } const std::wstring& overlay_dir() { return g_over; }
 std::wstring path_rel(const std::wstring& guest) {          // path inside the game folder ("" = the folder itself); other places: "_out\C\..." so that they stay apart

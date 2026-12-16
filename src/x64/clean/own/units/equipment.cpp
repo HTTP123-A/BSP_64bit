@@ -1,5 +1,6 @@
 // equipment.cpp - a new unit gets its guns, racks and boats; questions about what it carries.
 #include "units.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace units {
 namespace {
@@ -134,6 +135,11 @@ static x32::Rep rows[] = {
     {0x7B9140, "units_equipment", "has_bombs", GAME_MEMBER(hasBombs)},
     {0x9552E0, "units_equipment", "loadout_of", GAME_MEMBER(loadoutOf)},
 };
+extern "C" const x32::Fn k3a_007B9140 = GAME_MEMBER(hasBombs); extern "C" void k3_007B9140(x32::Cpu& c) { k3a_007B9140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C1DB0 = GAME_MEMBER(roundsLeft); extern "C" void k3_007C1DB0(x32::Cpu& c) { k3a_007C1DB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009552E0 = GAME_MEMBER(loadoutOf); extern "C" void k3_009552E0(x32::Cpu& c) { k3a_009552E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095A880 = GAME_MEMBER(mountDevices); extern "C" void k3_0095A880(x32::Cpu& c) { k3a_0095A880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BBBA0 = GAME_MEMBER(askToRelease); extern "C" void k3_007BBBA0(x32::Cpu& c) { k3a_007BBBA0(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_units_equipment() { return registered; }
 }  // namespace units

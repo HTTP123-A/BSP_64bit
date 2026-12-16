@@ -1,6 +1,7 @@
 // xai862820e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai862820e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai862820e {
 namespace {
@@ -306,6 +307,13 @@ x32::Rep rows[] = {
     {0x864500, "auto_ai", "function_864500", GAME_MEMBER(function_864500)},
     {0x864580, "auto_ai", "UnitGunneryAi_Construct", GAME_MEMBER(UnitGunneryAi_Construct)},
 };
+extern "C" const x32::Fn k3a_00862820 = GAME_MEMBER(UnitGunneryAi_TargetClassAllowed); extern "C" void k3_00862820(x32::Cpu& c) { k3a_00862820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008636A0 = GAME_MEMBER(UnitGunneryAi_InstallPolicies); extern "C" void k3_008636A0(x32::Cpu& c) { k3a_008636A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00863780 = GAME_MEMBER(UnitGunneryAi_SetFlag7DClearGunTargets); extern "C" void k3_00863780(x32::Cpu& c) { k3a_00863780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00863990 = GAME_MEMBER(UnitGunneryAi_ScoreCandidate); extern "C" void k3_00863990(x32::Cpu& c) { k3a_00863990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00863A80 = GAME_MEMBER(UnitGunneryAi_CreateDirectorBridge); extern "C" void k3_00863A80(x32::Cpu& c) { k3a_00863A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00864380 = GAME_MEMBER(UnitGunneryAi_Destruct); extern "C" void k3_00864380(x32::Cpu& c) { k3a_00864380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00864580 = GAME_MEMBER(UnitGunneryAi_Construct); extern "C" void k3_00864580(x32::Cpu& c) { k3a_00864580(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

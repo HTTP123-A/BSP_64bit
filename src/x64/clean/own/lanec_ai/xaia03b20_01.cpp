@@ -629,63 +629,43 @@ void function_A05F10(Object_6* self, u32, s32 arg2, u32 arg3, void* to) {
 }
 
 // A06680
+// vector<120-byte item>::insert(where, 1, value) with the exe's iterator checks (each failing check = _invalid_parameter_noinfo 0xBF6713, which ends
+// the program in the exe): without them a bad iterator went on into A05C40 and wrote past the block (fault sim, guarded heap 16.12).
 Object_20* function_A06680(Object_5* self, Object_20* object, Object_5* object2, s32 arg3, void* to) {
-    const s32 value_4 = self->field_4;
-    s32 value{};
-    s32 value2{};
-    s32 value_42{};
-    if (value_4 != 0) {
-        const s32 value_8 = self->field_8;
-        const s32 value3 = value_8 - value_4;
-        const s32 value4 = value3 / 120;
-        if (value4 != 0) {
-            const s32 value5 = arg3 - value_4;
-            const s32 value6 = value5 / 120;
-            value2 = value6;
-            exe::function_A05C40(self, object2, arg3, 1, to);
-            value_42 = self->field_4;
-            value = value_42 + value2 * 120;
-            object->field_4 = value;
-            object->field_0.address = addressOf(self);
-            return object;
-        }
+    const s32 first = self->field_4;
+    s32 index = 0;
+    if (first != 0 && (self->field_8 - first) / 120 != 0) {
+        if (u32(first) > u32(self->field_8)) call(0xBF6713u, 0);
+        if (object2 == nullptr || addressOf(object2) != addressOf(self)) call(0xBF6713u, 0);
+        index = (arg3 - first) / 120;
     }
-    value2 = 0;
     exe::function_A05C40(self, object2, arg3, 1, to);
-    value_42 = self->field_4;
-    value = value_42 + value2 * 120;
-    object->field_4 = value;
+    const s32 first2 = self->field_4;
+    if (u32(first2) > u32(self->field_8)) call(0xBF6713u, 0);
+    const s32 at = first2 + index * 120;
+    if (u32(at) > u32(self->field_8) || u32(at) < u32(self->field_4)) call(0xBF6713u, 0);
+    object->field_4 = at;
     object->field_0.address = addressOf(self);
     return object;
 }
 
 // A06740
+// vector<120-byte item>::insert(where, 1, value) with the exe's iterator checks (each failing check = _invalid_parameter_noinfo 0xBF6713, which ends
+// the program in the exe): without them a bad iterator went on into A05F10 and wrote past the block (fault sim, guarded heap 16.12).
 Object_21* function_A06740(Object_6* self, Object_21* object, Object_6* object2, s32 arg3, void* to) {
-    const s32 value_4 = self->field_4;
-    s32 value{};
-    s32 value_42{};
-    s32 value2{};
-    if (value_4 != 0) {
-        const s32 value_8 = self->field_8;
-        const s32 value3 = value_8 - value_4;
-        const s32 value4 = value3 / 120;
-        if (value4 != 0) {
-            const s32 value5 = arg3 - value_4;
-            const s32 value6 = value5 / 120;
-            value = value6;
-            exe::function_A05F10(self, object2, arg3, 1, to);
-            value_42 = self->field_4;
-            value2 = value_42 + value * 120;
-            object->field_4 = value2;
-            object->field_0.address = addressOf(self);
-            return object;
-        }
+    const s32 first = self->field_4;
+    s32 index = 0;
+    if (first != 0 && (self->field_8 - first) / 120 != 0) {
+        if (u32(first) > u32(self->field_8)) call(0xBF6713u, 0);
+        if (object2 == nullptr || addressOf(object2) != addressOf(self)) call(0xBF6713u, 0);
+        index = (arg3 - first) / 120;
     }
-    value = 0;
     exe::function_A05F10(self, object2, arg3, 1, to);
-    value_42 = self->field_4;
-    value2 = value_42 + value * 120;
-    object->field_4 = value2;
+    const s32 first2 = self->field_4;
+    if (u32(first2) > u32(self->field_8)) call(0xBF6713u, 0);
+    const s32 at = first2 + index * 120;
+    if (u32(at) > u32(self->field_8) || u32(at) < u32(self->field_4)) call(0xBF6713u, 0);
+    object->field_4 = at;
     object->field_0.address = addressOf(self);
     return object;
 }

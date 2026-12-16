@@ -1,6 +1,7 @@
 // xscene943ec0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene943ec0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene943ec0e {
 namespace {
@@ -270,6 +271,12 @@ x32::Rep rows[] = {
     {0x951220, "auto_scene", "TrafficRecordVector_CreateRecord", GAME_MEMBER(TrafficRecordVector_CreateRecord)},
     {0x9512F0, "auto_scene", "SceneFile_ReadTrafficItem", GAME_MEMBER(SceneFile_ReadTrafficItem)},
 };
+extern "C" const x32::Fn k3a_009467B0 = GAME_MEMBER(members_resource_usage); extern "C" void k3_009467B0(x32::Cpu& c) { k3a_009467B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00946870 = GAME_MEMBER(members_resource_usage_for_player); extern "C" void k3_00946870(x32::Cpu& c) { k3a_00946870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009469F0 = GAME_STDCALL(queued_resource_usage_for_team); extern "C" void k3_009469F0(x32::Cpu& c) { k3a_009469F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094CA10 = GAME_MEMBER(ordered_map_delete_subtree); extern "C" void k3_0094CA10(x32::Cpu& c) { k3a_0094CA10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094CA40 = GAME_MEMBER(ordered_map_destruct); extern "C" void k3_0094CA40(x32::Cpu& c) { k3a_0094CA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00951220 = GAME_MEMBER(TrafficRecordVector_CreateRecord); extern "C" void k3_00951220(x32::Cpu& c) { k3a_00951220(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

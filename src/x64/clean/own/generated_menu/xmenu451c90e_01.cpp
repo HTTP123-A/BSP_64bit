@@ -1,6 +1,7 @@
 // xmenu451c90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu451c90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu451c90e {
 namespace {
@@ -324,6 +325,9 @@ x32::Rep rows[] = {
     {0x4569A0, "auto_menu", "MovieList_Destroy", GAME_MEMBER(MovieList_Destroy)},
     {0x457F30, "auto_menu", "function_457F30", GAME_STDCALL(function_457F30)},
 };
+extern "C" const x32::Fn k3a_00455680 = GAME_STDCALL(function_455680); extern "C" void k3_00455680(x32::Cpu& c) { k3a_00455680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00456420 = GAME_MEMBER(ShakeChannel_Construct); extern "C" void k3_00456420(x32::Cpu& c) { k3a_00456420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00457F30 = GAME_STDCALL(function_457F30); extern "C" void k3_00457F30(x32::Cpu& c) { k3a_00457F30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

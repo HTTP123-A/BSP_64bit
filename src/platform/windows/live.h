@@ -12,5 +12,6 @@ namespace x32::input {
 void window(HWND h);                                                    // the guest's main window is shown
 void feed(const void* rawinput, bool inFront);                          // one RAWINPUT (listener thread; tests)
 bool take(int device, void* out, u32 bytes, bool inFront);              // DirectInput state: device 0 = 256 keys, 1 = DIMOUSESTATE2; movement since the last call
+void hold(bool on);                                                     // true: keys, mouse and pads reach nobody in the game (xlive profile screen)
 u32 pad_get(u32 i, void* state); u32 pad_set(u32 i, void* vibration); void pad_enable(bool on);
 }

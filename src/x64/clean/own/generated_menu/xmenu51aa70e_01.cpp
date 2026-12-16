@@ -1,6 +1,7 @@
 // xmenu51aa70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu51aa70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu51aa70e {
 namespace {
@@ -263,6 +264,8 @@ x32::Rep rows[] = {
     {0x51EE50, "auto_menu", "HudBinocularsScreen_Enter", GAME_MEMBER(HudBinocularsScreen_Enter)},
     {0x51F5E0, "auto_menu", "Singleton00E19AAC_GetOrCreate", GAME_STDCALL(Singleton00E19AAC_GetOrCreate)},
 };
+extern "C" const x32::Fn k3a_0051BA70 = GAME_STDCALL(function_51BA70); extern "C" void k3_0051BA70(x32::Cpu& c) { k3a_0051BA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0051BC10 = GAME_MEMBER(TMPL_DwordVector_ConstructN); extern "C" void k3_0051BC10(x32::Cpu& c) { k3a_0051BC10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -8,7 +8,10 @@
 # Result 16.12 (g2b): 302 of 304 members identical after masking; g_105.obj = same size, same instructions (dumpbin /disasm), same symbol set,
 # only the symbol table order (guest64's g_105.cpp has 8 'extern Fn' lines in another order); g_900.obj differs only by the object path LENGTH
 # (d16f compiled it in autotrain_x\core, 61 characters): core_d16f.py, which compiles at that length, gets it equal after masking.
-#   python -B tools/build/core_c.py [--jobs 6] [gen] [diff] [compile] [lib] [compare]      (no step = gen compile lib compare)
+#   python -B tools/build/core_c.py [--jobs 6] [gen] [k2] [diff] [compile] [lib] [compare]      (no step = gen k2 compile lib compare)
+# k2      : B10.16's K2 (src/x64/k2/k2gen.py): the 27,815 lifted functions of src/x64/k2/dead.txt are cut out of out/gen into out/k2gen,
+#           each address keeps a one-line entry into k2_dead_call (g_k2dead.cpp, /bigobj). compile/lib then use out/k2gen; the lib is compared
+#           with lane A's K2 lib (REF_K2). Without the k2 step (gen compile lib) the full d16f lib is built and compared as before.
 # Output: LIB below (tools/build/player.py links it).
 # diff    : out/gen/*.cpp against guest64 game_core\gen (TRAIN3 sources, 14.12) and g_900.cpp against autotrain_x\core (sha 11346390..)
 # compile : every out/gen/*.cpp with guest64 build.py's GEN flags (-O1 -GS- -EHsc -std:c++20 -Iruntime -w; g_table.cpp -Od), runtime = src/runtime/x32lift.h,
@@ -19,10 +22,13 @@ import concurrent.futures as F, glob, hashlib, os, re, shutil, subprocess, sys
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
 GUEST = os.environ.get('GUEST64', r'C:/BSP/Battlestation Pacifics/MOD/agents/sub/guest64')
 REF = REPO + '/out/prebuilt/game_core.lib'
+REF_K2 = os.environ.get('REF_K2', r'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_k2/game_core/game_core.lib')   # B10.16 / B10.17
+K2SRC = REPO + '/out/k2gen'
 W = (REPO + '/out/core_c_' + 'w' * 52)[:52] + '/'               # len('C:\BSP\Battlestation Pacifics\MOD\agents\sub\guest64') = 52
 assert len(W) == 53
 args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args else 6
-STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['gen', 'compile', 'lib', 'compare']
+STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['gen', 'k2', 'compile', 'lib', 'compare']
+SRC = REPO + ('/out/k2gen' if 'k2' in STEPS or ('gen' not in STEPS and os.path.exists(REPO + '/out/k2gen/STAMP')) else '/out/gen')   # what compile/lib take
 LIB = W + 'game_core/game_core.lib'
 IDLE = 0x40 | 0x08000000
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
@@ -60,18 +66,33 @@ def diff():
     print('g_900.cpp sha', sha(REPO + '/out/gen/g_900.cpp')[:16], '(class-42 g_900 of autotrain_x\\core = 113463905502e2c5)')
 
 
+def k2():
+    """out/gen -> out/k2gen with the committed dead list (k2gen.py checks it against what it computes now and reports both)"""
+    X = REPO + '/src/x64/k2/'
+    e = dict(os.environ, K2_LEAD_GEN=REPO + '/out/gen', K2_G900=REPO + '/out/gen/g_900.cpp', K2_IMAGE=REPO + '/out/bsp_guest.exe',
+             K2_UNREACH=REPO + '/docs/proposals/step10/unreachable_lifted.txt', K2_HITS=X + 'k1_hits.txt', K2_OUT=K2SRC,
+             K2_REPORT=REPO + '/out/k2report', K2_DEAD=X + 'dead.txt', K2_CPP_ROOT=REPO + '/src/x64')
+    if os.path.exists(K2SRC + '/STAMP'): os.remove(K2SRC + '/STAMP')
+    r = subprocess.run([sys.executable, '-B', X + 'k2gen.py'], cwd=REPO, env=e, capture_output=True, creationflags=IDLE)
+    out = (r.stdout + r.stderr).decode('mbcs', 'replace'); print(out.strip()[-1500:]); r.returncode and sys.exit('k2gen failed')
+    a, b = open(REPO + '/out/k2report/dead.txt').read(), open(X + 'dead.txt').read()
+    if a != b: sys.exit('k2: written dead list differs from src/x64/k2/dead.txt')
+    open(K2SRC + '/STAMP', 'w').write('k2gen from out/gen, dead list sha %s\n' % sha(X + 'dead.txt')[:16])
+
+
 def compile_():
     """objects are kept when source, header and flags are the same (key file next to each object)"""
     os.makedirs(W + 'game_core/obj', exist_ok=True); os.makedirs(W + 'runtime', exist_ok=True); os.makedirs(W + 'game_core/gen', exist_ok=True)
     shutil.copy(REPO + '/src/runtime/x32lift.h', W + 'runtime/x32lift.h'); head = sha(W + 'runtime/x32lift.h')
     for f in glob.glob(W + 'game_core/gen/*.cpp'):
-        if not os.path.exists(REPO + '/out/gen/' + os.path.basename(f)): os.remove(f)
-    for f in glob.glob(REPO + '/out/gen/*.cpp'):
+        if not os.path.exists(SRC + '/' + os.path.basename(f)): os.remove(f)
+    print('compile from', SRC)
+    for f in glob.glob(SRC + '/*.cpp'):
         d = W + 'game_core/gen/' + os.path.basename(f)
         if not os.path.exists(d) or open(d, 'rb').read() != open(f, 'rb').read(): shutil.copy(f, d)
     GEN = ['-O1', '-GS-', '-EHsc', '-std:c++20', '-Iruntime', '-w']
     def one(f):
-        o = 'game_core/obj/' + os.path.basename(f)[:-4] + '.obj'; c = [tool('cl.exe'), '/nologo', '/c', 'game_core/gen/' + os.path.basename(f), '/Fo' + o] + (['-Od'] + GEN[1:] if f.endswith('g_table.cpp') else GEN)
+        o = 'game_core/obj/' + os.path.basename(f)[:-4] + '.obj'; c = [tool('cl.exe'), '/nologo', '/c', 'game_core/gen/' + os.path.basename(f), '/Fo' + o] + (['-Od'] + GEN[1:] if f.endswith('g_table.cpp') else GEN) + (['/bigobj'] if f.endswith('g_k2dead.cpp') else [])
         key = hashlib.sha1(('\0'.join(c) + head + sha(f)).encode()).hexdigest()
         if os.path.exists(W + o) and os.path.exists(W + o + '.key') and open(W + o + '.key').read() == key: return f, 0, 'kept'
         r = subprocess.run(c, cwd=W, env=env, capture_output=True, creationflags=IDLE)
@@ -94,14 +115,15 @@ def lib():
 
 
 def compare():
-    if not os.path.exists(REF): print('no reference', REF); return
-    a, b = members(LIB), members(REF)
+    ref = REF_K2 if SRC.endswith('k2gen') else REF
+    if not os.path.exists(ref): print('no reference', ref); return
+    a, b = members(LIB), members(ref)
     same = [k for k in b if k in a and mask_obj(a[k]) == mask_obj(b[k])]
     differ = sorted(k for k in b if k in a and k not in same)
-    lines = ['game_core.lib from this repository vs d16f2960 (%s): %d members, %d identical after masking time stamp / object path / .chks64'
-             % (REF, len(b), len(same)), 'differ: ' + ' '.join(differ), 'only ours: ' + ' '.join(sorted(set(a) - set(b))), 'only d16f: ' + ' '.join(sorted(set(b) - set(a)))]
+    lines = ['game_core.lib from this repository (%s) vs %s (%s): %d members, %d identical after masking time stamp / object path / .chks64'
+             % (SRC[len(REPO) + 1:], 'the K2 lib of B10.16' if ref == REF_K2 else 'd16f2960', ref, len(b), len(same)), 'differ: ' + ' '.join(differ), 'only ours: ' + ' '.join(sorted(set(a) - set(b))), 'only reference: ' + ' '.join(sorted(set(b) - set(a)))]
     open(REPO + '/out/core_c_compare.txt', 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
 
 
 if __name__ == '__main__':
-    for s in STEPS: {'gen': gen, 'diff': diff, 'compile': compile_, 'lib': lib, 'compare': compare}[s]()
+    for s in STEPS: {'gen': gen, 'k2': k2, 'diff': diff, 'compile': compile_, 'lib': lib, 'compare': compare}[s]()

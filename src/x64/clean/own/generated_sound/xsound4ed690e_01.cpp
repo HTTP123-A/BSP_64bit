@@ -1,6 +1,7 @@
 // xsound4ed690e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound4ed690e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound4ed690e {
 namespace {
@@ -74,6 +75,7 @@ x32::Rep rows[] = {
     {0x4ED690, "auto_sound", "SceneRecord_ReadMusicAndAmbience", GAME_REGISTERS(SceneRecord_ReadMusicAndAmbience)},
     {0x5884A0, "auto_sound", "MainMenu_StartTitleMusic", GAME_STDCALL(MainMenu_StartTitleMusic)},
 };
+extern "C" const x32::Fn k3a_004ED690 = GAME_REGISTERS(SceneRecord_ReadMusicAndAmbience); extern "C" void k3_004ED690(x32::Cpu& c) { k3a_004ED690(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

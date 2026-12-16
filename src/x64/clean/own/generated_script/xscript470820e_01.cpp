@@ -1,6 +1,7 @@
 // xscript470820e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript470820e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript470820e {
 namespace {
@@ -336,6 +337,13 @@ x32::Rep rows[] = {
     {0x4A7D30, "auto_script", "PlanePartClass_ReadLuaFields", GAME_MEMBER(PlanePartClass_ReadLuaFields)},
     {0x4ACAB0, "auto_script", "ShipPartClass_ReadLuaFields", GAME_MEMBER(ShipPartClass_ReadLuaFields)},
 };
+extern "C" const x32::Fn k3a_00474200 = GAME_STDCALL(BuoyClass_ResetLuaTable); extern "C" void k3_00474200(x32::Cpu& c) { k3a_00474200(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00476410 = GAME_STDCALL(CloudClass_ResetLuaTable); extern "C" void k3_00476410(x32::Cpu& c) { k3a_00476410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00487770 = GAME_MEMBER(SoldierFakeEffect_ConstructFromLua); extern "C" void k3_00487770(x32::Cpu& c) { k3a_00487770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048F670 = GAME_MEMBER(NamedClassBase_ReadLua); extern "C" void k3_0048F670(x32::Cpu& c) { k3a_0048F670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0049D4C0 = GAME_MEMBER(TrafficRecord_ApplyFromLua); extern "C" void k3_0049D4C0(x32::Cpu& c) { k3a_0049D4C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A7120 = GAME_STDCALL(PlanePartClass_ClearLuaGlobal); extern "C" void k3_004A7120(x32::Cpu& c) { k3a_004A7120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00475A30 = GAME_MEMBER(function_475A30); extern "C" void k3_00475A30(x32::Cpu& c) { k3a_00475A30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

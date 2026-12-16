@@ -1,6 +1,7 @@
 // xai946fc0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xai946fc0e_types.h"
 
 namespace game::xai946fc0e {
@@ -18,11 +19,11 @@ inline float& g_F876A4 = global<float>(0xF876A4);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
-inline s32 SessionMessage66_Destroy(Word self) { return call<s32>(0x766DA0, self); }
-inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return call<s32>(0x770AF0, self, {a1}); }
-inline bool Unit_IsSquadronFlightLeader(Word self) { return call<bool>(0x7B8AD0, self); }
-inline float queued_resource_usage_for_team(Word a1) { return callFloat(0x9469F0, 0, {a1}); }
-inline s32 spawn_message_construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(0x947BC0, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 SessionMessage66_Destroy(Word self) { return callVia<s32>(k3_00766DA0, 0x766DA0, self); }
+inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, 0x770AF0, self, {a1}); }
+inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, 0x7B8AD0, self); }
+inline float queued_resource_usage_for_team(Word a1) { return callFloatVia(k3_009469F0, 0x9469F0, 0, {a1}); }
+inline s32 spawn_message_construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00947BC0, 0x947BC0, self, {a1, a2, a3, a4, a5, a6, a7}); }
 inline s32 spawn_manager_handle_message(Word self, Word a1, Word a2) { return call<s32>(0x94B600, self, {a1, a2}); }
 inline Object_16* function_96BA00() { return call<Object_16*>(0x96BA00, 0); }
 inline s32 function_971840(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x971840, self, {a1, a2, a3, a4, a5}); }

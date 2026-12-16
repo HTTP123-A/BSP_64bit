@@ -1,6 +1,7 @@
 // xocean4eb9b0f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xocean4eb9b0f_types.h"
 
 namespace game::xocean4eb9b0f {
@@ -84,14 +85,14 @@ inline float& g_109FF00 = global<float>(0x109FF00);
 inline float& g_109FF04 = global<float>(0x109FF04);
 namespace exe {
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return call<s32>(0x4772C0, self, {a1}); }
-inline Object_6* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return call<Object_6*>(0x4773A0, self, {a1}); }
-inline s32 Color_LinearizeRgbGamma22(Word self) { return call<s32>(0x4E5C00, self); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, 0x4772C0, self, {a1}); }
+inline Object_6* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_6*>(k3_004773A0, 0x4773A0, self, {a1}); }
+inline s32 Color_LinearizeRgbGamma22(Word self) { return callVia<s32>(k3_004E5C00, 0x4E5C00, self); }
 inline s32 Color_ScaleRgbaByScalar(Word self, Word a1) { return call<s32>(0x4E5D20, self, {a1}); }
-inline s32 SceneRecord_ReadAnimatedTextureFrames(Word self, Word edx_) { return callRegisters<s32>(0x4EB180, self, edx_); }
-inline s32 SceneRecord_ReadWaterBeamParticles(Word self, Word edx_) { return callRegisters<s32>(0x4EB5A0, self, edx_); }
-inline s32 SceneProperty_GetStringValue(Word self) { return call<s32>(0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
+inline s32 SceneRecord_ReadAnimatedTextureFrames(Word self, Word edx_) { return callRegistersVia<s32>(k3_004EB180, 0x4EB180, self, edx_); }
+inline s32 SceneRecord_ReadWaterBeamParticles(Word self, Word edx_) { return callRegistersVia<s32>(k3_004EB5A0, 0x4EB5A0, self, edx_); }
+inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, 0x8F0DF0, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
 }
 }

@@ -1,6 +1,7 @@
 // xmenu5f1930e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5f1930e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu5f1930e {
 namespace {
@@ -428,6 +429,8 @@ x32::Rep rows[] = {
     {0x5F4A20, "auto_menu", "OptionPage_Tidy", GAME_MEMBER(OptionPage_Tidy)},
     {0x5F4A60, "auto_menu", "function_5F4A60", GAME_STDCALL(function_5F4A60)},
 };
+extern "C" const x32::Fn k3a_005F1930 = GAME_MEMBER(NativeStringPairArray_RemoveSwapLast); extern "C" void k3_005F1930(x32::Cpu& c) { k3a_005F1930(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F3750 = GAME_REGISTERS(ControlBindingScreen_SetSliderRow); extern "C" void k3_005F3750(x32::Cpu& c) { k3a_005F3750(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

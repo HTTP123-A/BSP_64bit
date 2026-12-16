@@ -2,7 +2,7 @@
 # writes clean\wrap\<module>.cpp (adapter rows + registration) and compiles them to clean\obj.   port.py overlay | build [module ...] | list
 # gen_src and wrap are generated: never edit, never commit.
 import sys,os,re,json,subprocess,hashlib,concurrent.futures as F
-C=os.path.dirname(os.path.abspath(__file__)); H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC',r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\world_readers\wt\src'); G=C+r'\gen_src'
+C=os.path.dirname(os.path.abspath(__file__)); H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC',os.path.join(os.path.dirname(os.path.dirname(H)),'vendor','bsp_src','src')); G=C+r'\gen_src'   # BSP_SRC default: the copy in this repository (vendor/bsp_src = world_readers_x64 25d6bca)
 env=dict(l.rstrip('\n').split('=',1) for l in open(H+'/proto/env64.txt',errors='replace') if '=' in l); P=env[next(x for x in env if x.upper()=='PATH')].split(';')
 CL=next(p+'\\cl.exe' for p in P if os.path.exists(p+'\\cl.exe'))
 def blocks(s):                                                           # (start, end, text) of __asm { } and one-line __asm
@@ -135,6 +135,13 @@ def cl(a):
 def extra(f):                                                            # plain source files the modules need
     o=C+'\\obj\\x_'+os.path.basename(f)[:-4]+'.obj'; m={'inc':sorted({i for q in MOD.values() for i in q['inc']})}
     r=cl(flags(m)+['/Fo'+o,G+'\\'+f.replace('/','\\')]); return 'extra '+f,0,'' if not r.returncode else '\n'.join([l for l in r.stdout.decode('mbcs','replace').splitlines() if 'error' in l][:12])
+def moved(name,m):                                                       # "moved": {"own module": [addresses]}: rows of BSP_Source that our own C++ took over
+    out=[]                                                               # (vendor stays frozen: the wrap leaves them out). Each one must have its own row there.
+    for own,vas in m.get('moved',{}).items():
+        t=open(C+'\\own\\'+MOD[own]['own'].replace('/','\\'),encoding='utf-8').read()
+        for v in vas:
+            a=int(v,16); assert re.search(r'\{0x0*%X\s*,\s*"%s"'%(a,own),t,re.I),'%s: moved row %s has no row in %s'%(name,v,own); out.append(a)
+    return out
 def build(name):
     m=MOD[name]
     if 'own' in m:                                                       # clean\\own\\X.cpp: registration written by hand
@@ -147,8 +154,10 @@ def build(name):
     if E: s+='static const x32::Abi x64_abi[] = {\n'+''.join('    X64_ABI(%s, ::%s),\n'%e for e in E)+'};\n'
     for f in m.get('install',[]):                                         # Install() of dll\\features with the condition and the place it has in main.cpp
         ns=f.rsplit('::',1)[0]; L=[(i+1,l) for i,l in enumerate(open(G+'/dll/main.cpp',encoding='latin1')) if re.search(r'(?<![\w:])'+re.escape(f)+r'\(',l.split('//')[0]) and 'namespace' not in l]
-        assert L,f; i,l=L[0]; g=re.search(r'if \((.*?)\)\s*(?:\{|'+re.escape(f)+')',l); s+='namespace ultra { int IniInt(const char*, const char*, int); } namespace %s { void Install(); }\nstatic const bool x64_at_%d = (x32::at_install([] { %s%s(); }, %d), true);\n'%(ns,i,'if (%s) '%g[1] if g else '',f,i)
-    s+='static const bool x64_reg = [] { %s\n'%('x32::abi_add(x64_abi, (int)std::size(x64_abi));' if E else '')+''.join('    for (const auto& s : %s) x32::reg_site("%s", %s);\n'%(tb,m.get('module',name),f) for tb in m['tables'])+'    return true; }();\n'
+        assert L,f; i,l=L[0]; g=re.search(r'if \((.*?)\)\s*(?:\{|'+re.escape(f)+')',l); s+='namespace ultra { int IniInt(const char*, const char*, int); } namespace x32 { bool rep_switched_off(const char*); } namespace ultra { void Log(const char*, ...); } namespace %s { void Install(); }\nstatic const bool x64_at_%d = (x32::at_install([] { if (x32::rep_switched_off("%s")) { ultra::Log("install: %s=0 in replace.ini, its Install() is not run"); return; } %s%s(); }, %d), true);\n'%(ns,i,m.get('module',name),m.get('module',name),'if (%s) '%g[1] if g else '',f,i)   # 16/12: module=0 in replace.ini -> its Install() does not run, whatever bsp_ultra.ini says
+    mv=moved(name,m); skip=' if (x64_moved(%s)) x32::rep_came_from(%s, "%s"); else'%(f.split(',')[0],f.split(',')[0],m.get('module',name)) if mv else ''   # moved rows keep this module's switch
+    if mv: s+='static bool x64_moved(unsigned va) { static const unsigned moved[] = {%s}; for (unsigned a : moved) if (a == va) return true; return false; }\n'%', '.join('0x%X'%a for a in mv)
+    s+='static const bool x64_reg = [] { %s\n'%('x32::abi_add(x64_abi, (int)std::size(x64_abi));' if E else '')+''.join('    for (const auto& s : %s)%s x32::reg_site("%s", %s);\n'%(tb,skip,m.get('module',name),f) for tb in m['tables'])+'    return true; }();\n'
     s+='extern "C" int x64_keep_%s() { return x64_reg; }\n'%name; open(w,'w').write(s)
     r=cl(fl+['/Fo'+C+'\\obj\\'+name+'.obj',w]); o=r.stdout.decode('mbcs','replace'); return name,len(E),'' if not r.returncode else '\n'.join([l for l in o.splitlines() if 'error' in l][:12])
 MOD=json.load(open(C+'/modules.json')) if os.path.exists(C+'/modules.json') else {}

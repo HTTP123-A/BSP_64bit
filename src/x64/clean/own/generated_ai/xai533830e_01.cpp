@@ -1,6 +1,7 @@
 // xai533830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai533830e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xai533830e {
@@ -285,6 +286,13 @@ x32::Rep rows[] = {
     {0x536100, "auto_ai", "HudFormationScreen_OnListboxSelectionChanged", GAME_MEMBER(HudFormationScreen_OnListboxSelectionChanged)},
     {0x536310, "auto_ai", "HudFormationScreen_BuildQuadModel", GAME_MEMBER(HudFormationScreen_BuildQuadModel)},
 };
+extern "C" const x32::Fn k3a_00533830 = GAME_MEMBER(HudFormationScreen_ShowFormationWidgets); extern "C" void k3_00533830(x32::Cpu& c) { k3a_00533830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00533920 = GAME_MEMBER(HudFormationScreen_RefreshOrderWidgets); extern "C" void k3_00533920(x32::Cpu& c) { k3a_00533920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00533A30 = GAME_MEMBER(HudFormationScreen_HideAllWidgets); extern "C" void k3_00533A30(x32::Cpu& c) { k3a_00533A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00534C00 = GAME_STDCALL(HudFormationScreen_RestoreUnitInputContexts); extern "C" void k3_00534C00(x32::Cpu& c) { k3a_00534C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00535B20 = GAME_MEMBER(HudFormationScreen_IssueMoveToMarker); extern "C" void k3_00535B20(x32::Cpu& c) { k3a_00535B20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00536310 = GAME_MEMBER(HudFormationScreen_BuildQuadModel); extern "C" void k3_00536310(x32::Cpu& c) { k3a_00536310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00533D30 = GAME_MEMBER(Vec2f_Equal); extern "C" void k3_00533D30(x32::Cpu& c) { k3a_00533D30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

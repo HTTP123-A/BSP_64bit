@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h45d230_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h45d230 {
 namespace {
@@ -40,6 +41,7 @@ MovieRecord* MovieRecord_Assign(MovieRecord* self, String* string) {
 x32::Rep rows[] = {
     {0x45D230, "auto_menu", "MovieRecord_Assign", GAME_MEMBER(MovieRecord_Assign)},
 };
+extern "C" const x32::Fn k3a_0045D230 = GAME_MEMBER(MovieRecord_Assign); extern "C" void k3_0045D230(x32::Cpu& c) { k3a_0045D230(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

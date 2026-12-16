@@ -1,5 +1,6 @@
 // commands.cpp - making and ending the commands of groups, and what each one says about itself.
 #include "commands.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
 
 namespace game::ai {
@@ -157,6 +158,11 @@ x32::Rep rows[] = {
     {0xA11F80, "ai_rules", "nonControlAcceptsMerge", GAME_MEMBER(nonControlAcceptsMerge)},
     {0xA12450, "ai_rules", "idleAcceptsMerge", GAME_MEMBER(idleAcceptsMerge)},
 };
+extern "C" const x32::Fn k3a_00A10890 = GAME_MEMBER(constructMoveToAttack); extern "C" void k3_00A10890(x32::Cpu& c) { k3a_00A10890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A109B0 = GAME_MEMBER(constructCautiousAttack); extern "C" void k3_00A109B0(x32::Cpu& c) { k3a_00A109B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A10AE0 = GAME_MEMBER(constructCloseAttack); extern "C" void k3_00A10AE0(x32::Cpu& c) { k3a_00A10AE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A102D0 = GAME_MEMBER(constructCautiousMove); extern "C" void k3_00A102D0(x32::Cpu& c) { k3a_00A102D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A10370 = GAME_MEMBER(constructRegroupingMove); extern "C" void k3_00A10370(x32::Cpu& c) { k3a_00A10370(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

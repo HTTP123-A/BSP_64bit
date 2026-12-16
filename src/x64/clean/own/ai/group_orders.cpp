@@ -1,5 +1,6 @@
 // group_orders.cpp - giving a group its command, asking what it is busy with, and letting the command work from time to time.
 #include "commands.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
 
 namespace game::ai {
@@ -60,6 +61,11 @@ x32::Rep rows[] = {
     {0xA2CCF0, "ai_rules", "orderMove", GAME_MEMBER(orderMove)},
     {0xA2C790, "ai_rules", "updateGroup", GAME_MEMBER(updateGroup)},
 };
+extern "C" const x32::Fn k3a_00A2BD00 = GAME_MEMBER(setCommand); extern "C" void k3_00A2BD00(x32::Cpu& c) { k3a_00A2BD00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2BD90 = GAME_MEMBER(forwardOrder); extern "C" void k3_00A2BD90(x32::Cpu& c) { k3a_00A2BD90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2BE10 = GAME_MEMBER(isSelling); extern "C" void k3_00A2BE10(x32::Cpu& c) { k3a_00A2BE10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2BE20 = GAME_MEMBER(orderDefendPosition); extern "C" void k3_00A2BE20(x32::Cpu& c) { k3a_00A2BE20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2CB10 = GAME_MEMBER(isEngaged); extern "C" void k3_00A2CB10(x32::Cpu& c) { k3a_00A2CB10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

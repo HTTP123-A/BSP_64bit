@@ -1,6 +1,7 @@
 // xmenu4c53e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4c53e0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu4c53e0e {
 namespace {
@@ -322,6 +323,14 @@ x32::Rep rows[] = {
     {0x4CCE50, "auto_menu", "Game_BeginEngineMovie", GAME_MEMBER(Game_BeginEngineMovie)},
     {0x4CD390, "auto_menu", "Game_SetEndOfMissionMovie", GAME_MEMBER(Game_SetEndOfMissionMovie)},
 };
+extern "C" const x32::Fn k3a_004C53E0 = GAME_MEMBER(WideString_Resize); extern "C" void k3_004C53E0(x32::Cpu& c) { k3a_004C53E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C8950 = GAME_MEMBER(Game_SetCommandLineText); extern "C" void k3_004C8950(x32::Cpu& c) { k3a_004C8950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C8DD0 = GAME_MEMBER(WideString_CopyConstruct); extern "C" void k3_004C8DD0(x32::Cpu& c) { k3a_004C8DD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C9CA0 = GAME_MEMBER(Game_ApplyInGameInterface); extern "C" void k3_004C9CA0(x32::Cpu& c) { k3a_004C9CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CC3F0 = GAME_MEMBER(EndOfMissionMovie_Construct); extern "C" void k3_004CC3F0(x32::Cpu& c) { k3a_004CC3F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CC460 = GAME_MEMBER(FrontEndManager_PushInterfaceRequest); extern "C" void k3_004CC460(x32::Cpu& c) { k3a_004CC460(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CC650 = GAME_MEMBER(LocalisedEntryVector_Destruct); extern "C" void k3_004CC650(x32::Cpu& c) { k3a_004CC650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CD390 = GAME_MEMBER(Game_SetEndOfMissionMovie); extern "C" void k3_004CD390(x32::Cpu& c) { k3a_004CD390(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

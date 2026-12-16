@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h991d60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h991d60 {
 namespace {
@@ -41,6 +42,7 @@ Facet* std_use_facet(const Locale* locale) {
 x32::Rep rows[] = {
     {0x991D60, "auto_scene", "std_use_facet", GAME_CDECL(std_use_facet)},
 };
+extern "C" const x32::Fn k3a_00991D60 = GAME_CDECL(std_use_facet); extern "C" void k3_00991D60(x32::Cpu& c) { k3a_00991D60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // coast.cpp - lines of surf along a coast, and the trail of foam behind a ship.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ocean {
 namespace {
@@ -173,6 +174,8 @@ x32::Rep rows[] = {
     {0xBAC8A0, "ocean_coast", "destructTrailResource", GAME_MEMBER(destructTrailResource)},
     {0xBAE170, "ocean_coast", "destructSprayResource", GAME_MEMBER(destructSprayResource)},
 };
+extern "C" const x32::Fn k3a_00BAEC50 = GAME_MEMBER(setCoastTime); extern "C" void k3_00BAEC50(x32::Cpu& c) { k3a_00BAEC50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB0A90 = GAME_MEMBER(setCoastMeshTime); extern "C" void k3_00BB0A90(x32::Cpu& c) { k3a_00BB0A90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ocean

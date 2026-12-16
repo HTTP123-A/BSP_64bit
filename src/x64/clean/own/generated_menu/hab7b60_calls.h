@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hab7b60_types.h"
 
 namespace game::hab7b60 {
@@ -29,6 +30,6 @@ constexpr u32 kText_Top = 0xCE92D8;   // "Top"
 constexpr u32 kText_VerticalAlign = 0xD5C660;   // "VerticalAlign"
 namespace exe {
 inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(0xAAAED0, self, {a1}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return call<bool>(0xBD5680, self, {a1}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
 }
 }

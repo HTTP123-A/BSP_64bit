@@ -1,6 +1,7 @@
 // xrender4d2660e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrender4d2660e_types.h"
 
 namespace game::xrender4d2660e {
@@ -87,12 +88,12 @@ inline s32 SoundSystem_SetRetainedChannel(Word self, Word a1, Word a2) { return 
 inline Ref<Object_20>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<Ref<Object_20>*>(0xA83FD0, self, {a1, a2}); }
 inline s32 DirectionalShadowOwner_RenderGroundOrthoView(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(0xA8E860, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 Camera_SetGuiOrthoProjection(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0xAA2020, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 FoliageSystem_SetBushNormalAllowed(Word self, Word a1) { return call<s32>(0xAD5730, self, {a1}); }
+inline s32 FoliageSystem_SetBushNormalAllowed(Word self, Word a1) { return callVia<s32>(k3_00AD5730, 0xAD5730, self, {a1}); }
 inline s32 FoliageSystem_RefreshBushTextures(Word self) { return call<s32>(0xAD60D0, self); }
 inline s32 FoliageSystem_SetBushDiffuseFactor(Word self, Word a1) { return call<s32>(0xAD7140, self, {a1}); }
 inline s32 FoliageSystem_SetBushTextureName(Word self, Word a1, Word a2) { return call<s32>(0xAD7FE0, self, {a1, a2}); }
 inline s32 SceneRenderer_SubmitSceneRender(Word self, Word a1, Word a2) { return call<s32>(0xB101C0, self, {a1, a2}); }
-inline s32 WorldParameterTable_SetString(Word self, Word a1, Word a2) { return call<s32>(0xB1B830, self, {a1, a2}); }
+inline s32 WorldParameterTable_SetString(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B1B830, 0xB1B830, self, {a1, a2}); }
 inline s32 Matrix_BuildLookAt(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0xB63F10, self, edx_, {a1, a2, a3, a4}); }
 inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
 inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
@@ -111,33 +112,33 @@ inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Ge
 inline s32 NativeGeneratedModel_Render(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB748E0, self, {a1, a2, a3, a4}); }
 inline DirectionalShadowOwner* Light_GetShadowMapOwner(Word self) { return call<DirectionalShadowOwner*>(0xB7AAB0, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* VFS_AddAlias(Word self, Word a1, Word a2) { return call<char*>(0xBDF590, self, {a1, a2}); }
-inline s32 VFS_ClearAliases(Word self) { return call<s32>(0xBDF940, self); }
+inline char* VFS_AddAlias(Word self, Word a1, Word a2) { return callVia<char*>(k3_00BDF590, 0xBDF590, self, {a1, a2}); }
+inline s32 VFS_ClearAliases(Word self) { return callVia<s32>(k3_00BDF940, 0xBDF940, self); }
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
 inline Object_26* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<Object_26*>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline String* NativeString_Assign(Word self, Word a1) { return call<String*>(0x41E870, self, {a1}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
 inline s32 Geometry_NormalizeVectorWithFloor(Word self) { return call<s32>(0x42B260, self); }
 inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
-inline SceneProperty* ScenePropertyBag_FindByCString_A(Word self, Word a1) { return call<SceneProperty*>(0x4772C0, self, {a1}); }
-inline Object_15* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return call<Object_15*>(0x4773A0, self, {a1}); }
+inline SceneProperty* ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<SceneProperty*>(k3_004772C0, 0x4772C0, self, {a1}); }
+inline Object_15* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_15*>(k3_004773A0, 0x4773A0, self, {a1}); }
 inline s32 LightingConfiguration_ConstructDefault(Word self) { return call<s32>(0x4B6800, self); }
 inline Object_3* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return call<Object_3*>(0x4CE6F0, 0, {a1, a2, a3}); }
 inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return call<s32>(0x4CE780, self, {a1}); }
-inline s32 Game_TogglePauseMenu(Word self) { return call<s32>(0x4DB030, self); }
-inline s32 Color_LinearizeRgbGamma22(Word self) { return call<s32>(0x4E5C00, self); }
+inline s32 Game_TogglePauseMenu(Word self) { return callVia<s32>(k3_004DB030, 0x4DB030, self); }
+inline s32 Color_LinearizeRgbGamma22(Word self) { return callVia<s32>(k3_004E5C00, 0x4E5C00, self); }
 inline s32 SceneRecord_LoadCloudAreas(Word self, Word edx_) { return callRegisters<s32>(0x4E7220, self, edx_); }
 inline s32 SceneRecord_ReadSunLightProperties(Word self, Word edx_, Word ebx_) { return callWith<s32>(0x4EA870, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x4F9B30, self, edx_, {a1}); }
 inline s32 FishSchoolModel_UpdateCameraFade(Word self, Word a1) { return call<s32>(0x707B00, self, {a1}); }
-inline s32 NativeNode_SetHierarchyMask(Word self, Word a1) { return call<s32>(0x7099C0, self, {a1}); }
-inline s32 Session_RequestPlayerSurrender(Word self, Word a1, Word a2) { return call<s32>(0x771F20, self, {a1, a2}); }
+inline s32 NativeNode_SetHierarchyMask(Word self, Word a1) { return callVia<s32>(k3_007099C0, 0x7099C0, self, {a1}); }
+inline s32 Session_RequestPlayerSurrender(Word self, Word a1, Word a2) { return callVia<s32>(k3_00771F20, 0x771F20, self, {a1, a2}); }
 inline s32 Environment_ApplyToCamera(Word self, Word a1, Word a2) { return call<s32>(0x78CFF0, self, {a1, a2}); }
-inline s32 SceneProperty_GetStringValue(Word self) { return call<s32>(0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
+inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, 0x8F0DF0, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
 inline s32 Simple3dScene_SubmitRender(Word self, Word ebx_) { return callWith<s32>(0x93D250, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

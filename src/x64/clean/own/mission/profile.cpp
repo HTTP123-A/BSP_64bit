@@ -1,5 +1,6 @@
 // profile.cpp - a profile in memory: empty, new, gone, and the small questions about it. Reading and writing: profile_archive.cpp.
 #include "profile.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 Profile* Profile::construct() {
@@ -137,6 +138,13 @@ x32::Rep rows[] = {
     {0x7FBE10, "mission_profile", "eraseCheckpoint", GAME_MEMBER(eraseCheckpoint)},
     {0x7FC490, "mission_profile", "copyCheckpoint", GAME_MEMBER(copyCheckpoint)},
 };
+extern "C" const x32::Fn k3a_007F8CA0 = GAME_METHOD(&Profile::hasSaveName); extern "C" void k3_007F8CA0(x32::Cpu& c) { k3a_007F8CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F9290 = GAME_METHOD(&Profile::setName); extern "C" void k3_007F9290(x32::Cpu& c) { k3a_007F9290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F9340 = GAME_METHOD(&Profile::setDisplayName); extern "C" void k3_007F9340(x32::Cpu& c) { k3a_007F9340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F93F0 = GAME_METHOD(&Profile::hasNewUnlock); extern "C" void k3_007F93F0(x32::Cpu& c) { k3a_007F93F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FBED0 = GAME_MEMBER(checkpointIn); extern "C" void k3_007FBED0(x32::Cpu& c) { k3a_007FBED0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FC490 = GAME_MEMBER(copyCheckpoint); extern "C" void k3_007FC490(x32::Cpu& c) { k3a_007FC490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FDB20 = GAME_METHOD(&Profile::reset); extern "C" void k3_007FDB20(x32::Cpu& c) { k3a_007FDB20(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

@@ -1,6 +1,7 @@
 // xscene4f0eb0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene4f0eb0e_types.h"
 
 namespace game::xscene4f0eb0e {
@@ -53,46 +54,46 @@ namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline Entity5C* operator_new(Word a1) { return call<Entity5C*>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline bool ScenePropertyBag_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(0x48E9F0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline Object_5* FrameJobPool_GetSingleton(Word self) { return call<Object_5*>(0x4C1130, self); }
 inline s32 SceneRecordHeader_Destruct(Word self) { return call<s32>(0x4C6520, self); }
 inline s32 SceneEnvironmentBlock_ConstructDefault(Word self) { return call<s32>(0x4CB420, self); }
-inline s32 NativeStringVector_Append(Word self, Word a1) { return call<s32>(0x4CDC20, self, {a1}); }
+inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, 0x4CDC20, self, {a1}); }
 inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE520, self, edx_, {a1, a2}); }
 inline s32 Game_ApplyMapBounds(Word self, Word ebx_) { return callWith<s32>(0x4D5BD0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 CollisionNode_InitFields(Word self) { return call<s32>(0x4E6480, self); }
+inline s32 CollisionNode_InitFields(Word self) { return callVia<s32>(k3_004E6480, 0x4E6480, self); }
 inline s32 Map_ReadExtentPropertiesAndApply(Word self) { return call<s32>(0x4E6C00, self); }
 inline s32 SceneRecord_LoadCloudAreas(Word self, Word edx_) { return callRegisters<s32>(0x4E7220, self, edx_); }
 inline s32 function_4E79F0() { return call<s32>(0x4E79F0, 0); }
 inline Object_17* function_4E7AE0() { return call<Object_17*>(0x4E7AE0, 0); }
 inline Object_3* Entity5C_Construct(Word self, Word a1) { return call<Object_3*>(0x4E7F90, self, {a1}); }
 inline s32 function_4E8150(Word self) { return call<s32>(0x4E8150, self); }
-inline s32 SceneRecord_ReadPlayerSlot(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x4E82F0, self, edx_, {a1}); }
+inline s32 SceneRecord_ReadPlayerSlot(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_004E82F0, 0x4E82F0, self, edx_, {a1}); }
 inline s32 SceneRecord_ApplyPostEffectProperties(Word self, Word edx_) { return callRegisters<s32>(0x4E8510, self, edx_); }
 inline s32 SceneHeader_Assign(Word self, Word a1) { return call<s32>(0x4E8BF0, self, {a1}); }
 inline s32 SceneRecord_ReadWaterProperties(Word self, Word edx_) { return callRegisters<s32>(0x4EB9B0, self, edx_); }
 inline s32 SceneRecord_ReadWeatherFogAndCloudLights(Word self, Word edx_) { return callRegisters<s32>(0x4ECA30, self, edx_); }
-inline s32 SceneRecord_ReadMusicAndAmbience(Word self, Word edx_) { return callRegisters<s32>(0x4ED690, self, edx_); }
-inline s32 SceneRecord_ReadSkyAndLights(Word self, Word edx_) { return callRegisters<s32>(0x4EE450, self, edx_); }
+inline s32 SceneRecord_ReadMusicAndAmbience(Word self, Word edx_) { return callRegistersVia<s32>(k3_004ED690, 0x4ED690, self, edx_); }
+inline s32 SceneRecord_ReadSkyAndLights(Word self, Word edx_) { return callRegistersVia<s32>(k3_004EE450, 0x4EE450, self, edx_); }
 inline s32 SceneRecord_ReadStaticShadowAndShaderTextures(Word self, Word edx_) { return callRegisters<s32>(0x4EE9E0, self, edx_); }
 inline s32 function_4F02E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4F02E0, self, {a1, a2, a3, a4, a5}); }
 inline s32 SceneUnit_DeferHierarchyToProperties(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x4F03C0, self, edx_, {a1}); }
-inline Landscape* Landscape_Construct(Word self, Word a1) { return call<Landscape*>(0x4F11C0, self, {a1}); }
-inline SpawnPoint* SpawnPoint_ConstructBody(Word self, Word a1) { return call<SpawnPoint*>(0x4F1610, self, {a1}); }
-inline s32 SceneHeader_AppendUnquotedNames(Word self, Word edx_) { return callRegisters<s32>(0x4F1B60, self, edx_); }
+inline Landscape* Landscape_Construct(Word self, Word a1) { return callVia<Landscape*>(k3_004F11C0, 0x4F11C0, self, {a1}); }
+inline SpawnPoint* SpawnPoint_ConstructBody(Word self, Word a1) { return callVia<SpawnPoint*>(k3_004F1610, 0x4F1610, self, {a1}); }
+inline s32 SceneHeader_AppendUnquotedNames(Word self, Word edx_) { return callRegistersVia<s32>(k3_004F1B60, 0x4F1B60, self, edx_); }
 inline s32 IdleCamera_LoadShotPairs(Word self) { return call<s32>(0x551440, self); }
-inline s32 EntityNetworkId_FromNameStub(Word a1, Word a2) { return call<s32>(0x6AF3D0, 0, {a1, a2}); }
+inline s32 EntityNetworkId_FromNameStub(Word a1, Word a2) { return callVia<s32>(k3_006AF3D0, 0x6AF3D0, 0, {a1, a2}); }
 inline s32 UnitOwnerEntity_Destruct(Word self) { return call<s32>(0x77E380, self); }
 inline s32 UnitOwnerEntity_Construct(Word self, Word a1) { return call<s32>(0x77EED0, self, {a1}); }
-inline SceneHeader* SceneProperty_GetStringValue(Word self) { return call<SceneHeader*>(0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
-inline s32 GameEntity_Construct(Word self, Word a1, Word a2) { return call<s32>(0x928630, self, {a1, a2}); }
-inline s32 split_command_line(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x94EC70, self, edx_, {a1}); }
+inline SceneHeader* SceneProperty_GetStringValue(Word self) { return callVia<SceneHeader*>(k3_008F0DF0, 0x8F0DF0, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
+inline s32 GameEntity_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00928630, 0x928630, self, {a1, a2}); }
+inline s32 split_command_line(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_0094EC70, 0x94EC70, self, edx_, {a1}); }
 inline Object_11* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_11*>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

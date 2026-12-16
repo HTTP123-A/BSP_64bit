@@ -1,6 +1,7 @@
 // xnetwork5d4910e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork5d4910e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork5d4910e {
 namespace {
@@ -272,6 +273,16 @@ x32::Rep rows[] = {
     {0x5D5630, "auto_network", "LobbySettings_SlotForMenuRow", GAME_MEMBER(LobbySettings_SlotForMenuRow)},
     {0x5D5790, "auto_network", "MultiGameLobbyScreen_RefreshLocalReady", GAME_MEMBER(MultiGameLobbyScreen_RefreshLocalReady)},
 };
+extern "C" const x32::Fn k3a_005D5160 = GAME_MEMBER(function_5D5160); extern "C" void k3_005D5160(x32::Cpu& c) { k3a_005D5160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D5340 = GAME_STDCALL(MultiGameLobby_ResetSlotsOnEnter); extern "C" void k3_005D5340(x32::Cpu& c) { k3a_005D5340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D5490 = GAME_MEMBER(MultiGameLobby_IsSettingsOpen); extern "C" void k3_005D5490(x32::Cpu& c) { k3a_005D5490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D5500 = GAME_MEMBER(LobbySettings_MenuRowForSlot); extern "C" void k3_005D5500(x32::Cpu& c) { k3a_005D5500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D5630 = GAME_MEMBER(LobbySettings_SlotForMenuRow); extern "C" void k3_005D5630(x32::Cpu& c) { k3a_005D5630(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D4910 = GAME_MEMBER(LobbySlotSwap_HasPair); extern "C" void k3_005D4910(x32::Cpu& c) { k3a_005D4910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D49E0 = GAME_MEMBER(LobbySettings_CopyStoredOptions); extern "C" void k3_005D49E0(x32::Cpu& c) { k3a_005D49E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D51F0 = GAME_STDCALL(MultiLobby_IsLocalSlotValid); extern "C" void k3_005D51F0(x32::Cpu& c) { k3a_005D51F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D5220 = GAME_STDCALL(MultiLobby_IsLocalPlayerReady); extern "C" void k3_005D5220(x32::Cpu& c) { k3a_005D5220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D5790 = GAME_MEMBER(MultiGameLobbyScreen_RefreshLocalReady); extern "C" void k3_005D5790(x32::Cpu& c) { k3a_005D5790(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

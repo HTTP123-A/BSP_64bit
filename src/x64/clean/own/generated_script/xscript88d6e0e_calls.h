@@ -1,6 +1,7 @@
 // xscript88d6e0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript88d6e0e_types.h"
 
 namespace game::xscript88d6e0e {
@@ -26,11 +27,11 @@ inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 template <class... A> s32 sprintf(A... a) { return call<s32>(0xBF7A6A, 0, {Word(a)...}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x42D2E0, self, edx_, {a1, a2}); }
-inline Vec3* LuaObject_ReadVector3(Word self, Word edx_) { return callRegisters<Vec3*>(0x888760, self, edx_); }
-inline bool LuaValue_IsEntityHandle(Word self) { return call<bool>(0x8889C0, self); }
-inline Vec3* ObjectHandle_FromLuaTable(Word self) { return call<Vec3*>(0x888AA0, self); }
-inline bool LuaObject_IsVector3Table(Word self) { return call<bool>(0x88B840, self); }
+inline Vec3* LuaObject_ReadVector3(Word self, Word edx_) { return callRegistersVia<Vec3*>(k3_00888760, 0x888760, self, edx_); }
+inline bool LuaValue_IsEntityHandle(Word self) { return callVia<bool>(k3_008889C0, 0x8889C0, self); }
+inline Vec3* ObjectHandle_FromLuaTable(Word self) { return callVia<Vec3*>(k3_00888AA0, 0x888AA0, self); }
+inline bool LuaObject_IsVector3Table(Word self) { return callVia<bool>(k3_0088B840, 0x88B840, self); }
 }
 }

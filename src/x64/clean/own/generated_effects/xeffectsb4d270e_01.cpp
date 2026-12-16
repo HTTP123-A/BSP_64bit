@@ -1,6 +1,7 @@
 // xeffectsb4d270e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb4d270e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb4d270e {
 namespace {
@@ -702,6 +703,11 @@ x32::Rep rows[] = {
     {0xB51BD0, "auto_effects", "PostEffectDrawRecord_Construct", GAME_MEMBER(PostEffectDrawRecord_Construct)},
     {0xB52860, "auto_effects", "PostEffectState_InitializeDust", GAME_MEMBER(PostEffectState_InitializeDust)},
 };
+extern "C" const x32::Fn k3a_00B4D270 = GAME_MEMBER(PostEffectCapture_SetSurfaceIndex); extern "C" void k3_00B4D270(x32::Cpu& c) { k3a_00B4D270(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4DEF0 = GAME_MEMBER(PostEffect_SubmitCurrentEntry); extern "C" void k3_00B4DEF0(x32::Cpu& c) { k3a_00B4DEF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4E470 = GAME_MEMBER(PostEffect20h_Construct); extern "C" void k3_00B4E470(x32::Cpu& c) { k3a_00B4E470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B51BD0 = GAME_MEMBER(PostEffectDrawRecord_Construct); extern "C" void k3_00B51BD0(x32::Cpu& c) { k3a_00B51BD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4ED30 = GAME_MEMBER(PostEffectPass_GetExtent); extern "C" void k3_00B4ED30(x32::Cpu& c) { k3a_00B4ED30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

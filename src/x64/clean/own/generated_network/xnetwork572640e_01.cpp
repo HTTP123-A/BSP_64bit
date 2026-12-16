@@ -1,6 +1,7 @@
 // xnetwork572640e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork572640e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork572640e {
@@ -276,6 +277,14 @@ x32::Rep rows[] = {
     {0x573410, "auto_network", "function_573410", GAME_MEMBER(function_573410)},
     {0x573490, "auto_network", "function_573490", GAME_MEMBER(function_573490)},
 };
+extern "C" const x32::Fn k3a_00572640 = GAME_CDECL(function_572640); extern "C" void k3_00572640(x32::Cpu& c) { k3a_00572640(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00572670 = GAME_CDECL(TMPL_SessionRecord_CopyRet); extern "C" void k3_00572670(x32::Cpu& c) { k3a_00572670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00572790 = GAME_REGISTERS(TMPL_SessionRecord_Med3); extern "C" void k3_00572790(x32::Cpu& c) { k3a_00572790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00573030 = GAME_REGISTERS(TMPL_SessionRecord_Median); extern "C" void k3_00573030(x32::Cpu& c) { k3a_00573030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005730E0 = GAME_REGISTERS(TMPL_SessionRecordHeap_MakeHeap); extern "C" void k3_005730E0(x32::Cpu& c) { k3a_005730E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005732C0 = GAME_MEMBER(function_5732C0); extern "C" void k3_005732C0(x32::Cpu& c) { k3a_005732C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00573410 = GAME_MEMBER(function_573410); extern "C" void k3_00573410(x32::Cpu& c) { k3a_00573410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00573490 = GAME_MEMBER(function_573490); extern "C" void k3_00573490(x32::Cpu& c) { k3a_00573490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

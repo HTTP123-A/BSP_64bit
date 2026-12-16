@@ -1,6 +1,7 @@
 // xmenuad4500e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuad4500e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuad4500e {
 namespace {
@@ -340,6 +341,13 @@ x32::Rep rows[] = {
     {0xB64470, "auto_menu", "Matrix_ComposeEulerScaleTranslation", GAME_REGISTERS(Matrix_ComposeEulerScaleTranslation)},
     {0xB848C0, "auto_menu", "Camera_SaveScreenshotBmp_Provisional", GAME_REGISTERS(Camera_SaveScreenshotBmp_Provisional)},
 };
+extern "C" const x32::Fn k3a_00AD4500 = GAME_MEMBER(Font_HasGlyph); extern "C" void k3_00AD4500(x32::Cpu& c) { k3a_00AD4500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD51D0 = GAME_MEMBER(FontRegistry_ReplacePath); extern "C" void k3_00AD51D0(x32::Cpu& c) { k3a_00AD51D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD55C0 = GAME_MEMBER(FontDescriptor_Construct_Provisional); extern "C" void k3_00AD55C0(x32::Cpu& c) { k3a_00AD55C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF5660 = GAME_MEMBER(NativePooledText_Construct); extern "C" void k3_00AF5660(x32::Cpu& c) { k3a_00AF5660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF56C0 = GAME_MEMBER(NativePooledText_Assign); extern "C" void k3_00AF56C0(x32::Cpu& c) { k3a_00AF56C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B40860 = GAME_REGISTERS(SystemParameters_PublishSlot); extern "C" void k3_00B40860(x32::Cpu& c) { k3a_00B40860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B64470 = GAME_REGISTERS(Matrix_ComposeEulerScaleTranslation); extern "C" void k3_00B64470(x32::Cpu& c) { k3a_00B64470(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

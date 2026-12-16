@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h4dcdf0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4dcdf0 {
 namespace {
@@ -19,6 +20,7 @@ void Game_ApplyCameraDisplaySettings(Game* self) {
 x32::Rep rows[] = {
     {0x4DCDF0, "auto_camera_and_input", "Game_ApplyCameraDisplaySettings", GAME_MEMBER(Game_ApplyCameraDisplaySettings)},
 };
+extern "C" const x32::Fn k3a_004DCDF0 = GAME_MEMBER(Game_ApplyCameraDisplaySettings); extern "C" void k3_004DCDF0(x32::Cpu& c) { k3a_004DCDF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

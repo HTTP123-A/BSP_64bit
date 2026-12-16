@@ -1,5 +1,6 @@
 // widget_basics.cpp - what every widget has: place, size, flags, the area that answers to the pointer, fades; and the short functions of the GuiManager.
 #include "widget_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -127,7 +128,7 @@ void forgetPage(Manager* m, u32 page) {
         return;
     }
 }
-void languageChanged(Manager* m) { for (const Ref<Widget>& page : m->pages) call(0xAA40A0, m, {page}); }
+void languageChanged(Manager* m) { for (const Ref<Widget>& page : m->pages) callVia<u32>(k3_00AA40A0, 0xAA40A0, m, {page}); }
 void resetDrawing(void*) { call(0xB1C4B0, call<void*>(0x4C11F0, 0)); }
 
 x32::Rep rows[] = {

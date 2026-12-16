@@ -1,5 +1,6 @@
 // mounts.cpp - where a gun may turn and fire: the ring of sectors of a mount. Unit files describe single sectors; here they cut the full circle into pieces.
 #include "guns_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::guns {
 namespace {
@@ -117,6 +118,9 @@ x32::Rep rows[] = {
     {0x7F7110, "weapon_mounts", "construct", GAME_MEMBER(construct)},
     {0x7F7300, "weapon_mounts", "destruct", GAME_MEMBER(destruct)},
 };
+extern "C" const x32::Fn k3a_007F5A10 = GAME_MEMBER(cutSector); extern "C" void k3_007F5A10(x32::Cpu& c) { k3a_007F5A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F6B10 = GAME_MEMBER(addSector); extern "C" void k3_007F6B10(x32::Cpu& c) { k3a_007F6B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7110 = GAME_MEMBER(construct); extern "C" void k3_007F7110(x32::Cpu& c) { k3a_007F7110(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::guns

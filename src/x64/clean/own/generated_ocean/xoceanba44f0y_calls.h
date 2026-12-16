@@ -1,6 +1,7 @@
 // xoceanba44f0y_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xoceanba44f0y_types.h"
 
 namespace game::xoceanba44f0y {
@@ -43,9 +44,9 @@ inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>
 inline DrawSection* DrawSectionPool_AllocateStaticSlot() { return call<DrawSection*>(0xB85EE0, 0); }
 inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
 inline s32 DrawSection_SetVertexLayout(Word self, Word a1) { return call<s32>(0xB86650, self, {a1}); }
-inline Object_6* OceanHeightGenerator_GetCurrentStream(Word self) { return call<Object_6*>(0xBA7080, self); }
+inline Object_6* OceanHeightGenerator_GetCurrentStream(Word self) { return callVia<Object_6*>(k3_00BA7080, 0xBA7080, self); }
 inline s32 RandomState_Refill(Word self) { return call<s32>(0xBF0D20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
 inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
 }

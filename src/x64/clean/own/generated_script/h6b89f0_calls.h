@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h6b89f0_types.h"
 
 namespace game::h6b89f0 {
@@ -9,8 +10,8 @@ inline s32 function_A673E0(Word self, Word edx_) { return callRegisters<s32>(0xA
 inline s32 function_A67810(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67810, self, edx_, {a1}); }
 inline s32 function_A680E0(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xA680E0, self, edx_, {a1, a2}); }
 inline s32 function_A6A160(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xA6A160, self, edx_, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline s32 LuaVariantVectorHolder_Reset(Word self, Word a1) { return call<s32>(0x6B89C0, self, {a1}); }
-inline s32 MissionLua_CollectStackResults(Word self, Word a1, Word a2) { return call<s32>(0x887220, self, {a1, a2}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline s32 LuaVariantVectorHolder_Reset(Word self, Word a1) { return callVia<s32>(k3_006B89C0, 0x6B89C0, self, {a1}); }
+inline s32 MissionLua_CollectStackResults(Word self, Word a1, Word a2) { return callVia<s32>(k3_00887220, 0x887220, self, {a1, a2}); }
 }
 }

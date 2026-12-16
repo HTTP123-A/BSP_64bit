@@ -1,5 +1,6 @@
 // families.cpp - the kinds of ships and buildings as classes: what each one is (the same numbers name the lists of the world), how it begins and ends.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -91,9 +92,9 @@ template <u32 SIZE, u32 CONSTRUCTOR> void createBody(Ship* ship) {
 
 // ---- small differences between the classes
 u32 surfaceLayer(const Ship* ship) { return ship->shipClass->navigationLayers[kSurface]; }
-u32 surfaceGroup(const Ship* ship) { return thiscall<u32, 0x82ADA0>(ship->shipClass.get(), kSurface); }
+u32 surfaceGroup(const Ship* ship) { return thiscall<u32, ::game::exe::fn::ship::createBody>(ship->shipClass.get(), kSurface); }
 struct LandingShipState { union { FIELD(0x1200, Ref<void>, landingPlace); FIELD(0x1214, Vec3, rampDown); FIELD(0x1220, Vec3, rampUp); }; };
-bool boatLands(LandingShipState* boat) { return !boat->landingPlace && thiscall<bool, 0x8128E0>(boat, 0); }
+bool boatLands(LandingShipState* boat) { return !boat->landingPlace && thiscall<bool, ::game::exe::fn::landingShip::mayLand>(boat, 0); }
 s32 isFastBoat(Ship* boat) { return boat->shipClass->length < 80.0f && speed(boat) > 3.0f; }        // metres, metres per second
 Vec3* rampPoint(const LandingShipState* boat, Vec3* out, u8 isDown) { *out = isDown ? boat->rampDown : boat->rampUp; return out; }
 
@@ -157,6 +158,7 @@ x32::Rep rows[] = {
     {0x74BBD0, "ship_families", "isFastBoat", GAME_MEMBER(isFastBoat)},
     {0x74BCA0, "ship_families", "rampPoint", GAME_MEMBER(rampPoint)},
 };
+extern "C" const x32::Fn k3a_00853110 = GAME_MEMBER(destructSubmarine); extern "C" void k3_00853110(x32::Cpu& c) { k3a_00853110(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

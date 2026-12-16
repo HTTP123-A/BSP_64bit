@@ -1,5 +1,6 @@
 // clouds.cpp - puffs of clouds: how they are laid out, lit, sorted and drawn; how clouds drift with the wind.
 #include "clouds.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <algorithm>
 
 namespace effects {
@@ -96,7 +97,7 @@ void Cloud::light() {
     const Vec3 ways[2] = {kind->sky->sun->direction, {0.0f, -1.0f, 0.0f}};
     for (int which = 0; which < 2; ++which) brightness[which] = kind->computeLight(which, unit(turnedBy(unit(ways[which]), inverse)), density(), blurRadius());
     auto* to = callVirtual<PuffCorner*>(corners.get(), kOpen, {0, 0, 0});
-    if (to) call(0xBC33B0, kind, {to});
+    if (to) callVia<u32>(k3_00BC33B0, 0xBC33B0, kind, {to});
     callVirtual(corners.get(), kClose);
     hasLight = 1;
 }
@@ -228,6 +229,9 @@ x32::Rep rows[] = {
     {0xBC4D20, "weather_clouds", "sortForCamera", GAME_MEMBER(sortForCamera)},
     {0xBC64C0, "weather_clouds", "writePuff", GAME_MEMBER(writePuff)},
 };
+extern "C" const x32::Fn k3a_00BBE640 = GAME_MEMBER(lightCloud); extern "C" void k3_00BBE640(x32::Cpu& c) { k3a_00BBE640(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC3430 = GAME_MEMBER(sortPuffs); extern "C" void k3_00BC3430(x32::Cpu& c) { k3a_00BC3430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC40F0 = GAME_MEMBER(scatterPuffs); extern "C" void k3_00BC40F0(x32::Cpu& c) { k3a_00BC40F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

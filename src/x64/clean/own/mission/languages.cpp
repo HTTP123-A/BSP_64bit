@@ -1,5 +1,6 @@
 // languages.cpp - finds the language files. A modder who wants another language adds its file to kShipped.
 #include "languages.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -75,6 +76,7 @@ x32::Rep rows[] = {
     {0x8D59C0, "mission_languages", "reserveLanguages", GAME_MEMBER(reserveLanguages)},
     {0x8D6AF0, "mission_languages", "appendLanguage", GAME_MEMBER(appendLanguage)},
 };
+extern "C" const x32::Fn k3a_008D59C0 = GAME_MEMBER(reserveLanguages); extern "C" void k3_008D59C0(x32::Cpu& c) { k3a_008D59C0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

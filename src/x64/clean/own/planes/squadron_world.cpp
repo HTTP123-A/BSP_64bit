@@ -1,5 +1,6 @@
 // squadron_world.cpp - a squadron in the world: where its planes are put, how it loses them, orders that come by message, its way home.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <span>
 
 namespace game::planes {
@@ -323,6 +324,7 @@ x32::Rep rows[] = {
     {0x7F3A60, "planes_flock", "endControl", GAME_MEMBER(endControl)}, {0x7F3B10, "planes_flock", "onKilled", GAME_MEMBER(onKilled)}, {0x7F3BA0, "planes_flock", "step", GAME_MEMBER(step)},
     {0x7F44E0, "planes_flock", "appendPlanes", GAME_MEMBER(appendPlanes)},
 };
+extern "C" const x32::Fn k3a_007F16D0 = GAME_MEMBER(findWayHome); extern "C" void k3_007F16D0(x32::Cpu& c) { k3a_007F16D0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

@@ -1,6 +1,7 @@
 // xeffects95be70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects95be70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects95be70e {
 namespace {
@@ -539,6 +540,8 @@ x32::Rep rows[] = {
     {0xAF74A0, "auto_effects", "NativeParticleModel_Construct", GAME_MEMBER(NativeParticleModel_Construct)},
     {0xAF9F00, "auto_effects", "ParticleDefinition_AppendEmitter", GAME_MEMBER(ParticleDefinition_AppendEmitter)},
 };
+extern "C" const x32::Fn k3a_0095BE70 = GAME_MEMBER(function_95BE70); extern "C" void k3_0095BE70(x32::Cpu& c) { k3a_0095BE70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF2650 = GAME_STDCALL(ParticleSystem_DestroyLock); extern "C" void k3_00AF2650(x32::Cpu& c) { k3a_00AF2650(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

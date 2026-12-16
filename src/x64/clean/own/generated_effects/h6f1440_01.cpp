@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h6f1440_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6f1440 {
 namespace {
@@ -93,6 +94,7 @@ FogCloudModel* FogCloudModel_Create(float height, s32 color) {
 x32::Rep rows[] = {
     {0x6F1440, "auto_effects", "FogCloudModel_Create", GAME_STDCALL(FogCloudModel_Create)},
 };
+extern "C" const x32::Fn k3a_006F1440 = GAME_STDCALL(FogCloudModel_Create); extern "C" void k3_006F1440(x32::Cpu& c) { k3a_006F1440(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

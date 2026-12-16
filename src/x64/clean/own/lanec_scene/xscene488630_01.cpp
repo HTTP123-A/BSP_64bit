@@ -655,25 +655,11 @@ void STL_List_Sort(Length_error_std* self, Length_error_std* length_error_std, s
         auto* child_0 = child_4->field_0.get();
         auto* child_42 = length_error_std->field_4.get();
         auto* child_02 = child_42->field_0.get();
-        Object_62 local{};
+        // pred(*first2, *first1): both 64-byte values (node +8..+47) by value on the stack, cdecl (exe 499ECF..499FB1); ecx = first word of *first2, as the exe leaves it
+        const auto v = [](auto* node, int k) -> u32 { return at<u32>(node, 8 + 4 * k); };
         while (child_0 != child_4 && child_02 != child_42) {
-            local.field_0.address = child_0->field_8.address;
-            local.field_4 = child_0->field_C;
-            local.field_8 = child_0->field_10;
-            local.field_C = at<float>(child_0, 20);
-            local.field_10 = child_0->field_18;
-            local.field_14 = child_0->field_1C;
-            local.field_18 = child_0->field_20;
-            local.field_1C = child_0->field_24;
-            local.field_20 = child_0->field_28;
-            local.field_24 = child_0->field_2C;
-            local.field_28 = child_0->field_30;
-            local.field_2C = child_0->field_34;
-            local.field_30 = child_0->field_38;
-            local.field_34 = child_0->field_3C;
-            local.field_38 = child_0->field_40;
-            local.field_3C = child_0->field_44;
-            if (!call<bool>(u32(arg2), child_02->field_18)) {
+            if (!call<bool>(u32(arg2), v(child_02, 0), {v(child_02, 0), v(child_02, 1), v(child_02, 2), v(child_02, 3), v(child_02, 4), v(child_02, 5), v(child_02, 6), v(child_02, 7), v(child_02, 8), v(child_02, 9), v(child_02, 10), v(child_02, 11), v(child_02, 12), v(child_02, 13), v(child_02, 14), v(child_02, 15),
+                                 v(child_0, 0), v(child_0, 1), v(child_0, 2), v(child_0, 3), v(child_0, 4), v(child_0, 5), v(child_0, 6), v(child_0, 7), v(child_0, 8), v(child_0, 9), v(child_0, 10), v(child_0, 11), v(child_0, 12), v(child_0, 13), v(child_0, 14), v(child_0, 15)})) {
                 child_0 = child_0->field_0.get();
             }
             else {

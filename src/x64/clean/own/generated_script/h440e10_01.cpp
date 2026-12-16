@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "h440e10_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h440e10 {
 namespace {
@@ -21,6 +22,7 @@ void DeviceEntity_SetLuaClass(GunBase* self) {
 x32::Rep rows[] = {
     {0x440E10, "auto_script", "DeviceEntity_SetLuaClass", GAME_MEMBER(DeviceEntity_SetLuaClass)},
 };
+extern "C" const x32::Fn k3a_00440E10 = GAME_MEMBER(DeviceEntity_SetLuaClass); extern "C" void k3_00440E10(x32::Cpu& c) { k3a_00440E10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

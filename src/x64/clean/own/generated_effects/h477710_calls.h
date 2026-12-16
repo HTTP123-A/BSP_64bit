@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h477710_types.h"
 
 namespace game::h477710 {
@@ -38,38 +39,38 @@ inline float& g_E186D8 = global<float>(0xE186D8);
 inline Ref<Object_12>& g_E188A8 = global<Ref<Object_12>>(0xE188A8);
 inline Ref<ShadowTextureOwner>& g_F8D39C = global<Ref<ShadowTextureOwner>>(0xF8D39C);
 namespace exe {
-inline s32 ShadowTextureOwner_GetTexture(Word self) { return call<s32>(0xB0D130, self); }
-inline s32 NativeShadowTextureOwner_GetMapTexture(Word self) { return call<s32>(0xB0D140, self); }
+inline s32 ShadowTextureOwner_GetTexture(Word self) { return callVia<s32>(k3_00B0D130, 0xB0D130, self); }
+inline s32 NativeShadowTextureOwner_GetMapTexture(Word self) { return callVia<s32>(k3_00B0D140, 0xB0D140, self); }
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
 inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB18AC0, self, {a1, a2, a3}); }
 inline s32 Material_RegisterFloat3Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18AE0, self, {a1, a2}); }
 inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B00, self, {a1, a2}); }
 inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(0xB6DA70, self, {a1, a2}); }
 inline u32 MeshObject_GetCount58(Word self) { return call<u32>(0xB72B40, self); }
-inline s32 RenderableBounds_Reset_Provisional(Word self) { return call<s32>(0xB72B50, self); }
+inline s32 RenderableBounds_Reset_Provisional(Word self) { return callVia<s32>(k3_00B72B50, 0xB72B50, self); }
 inline Object_17* MeshObject_GetElement(Word self, Word a1) { return call<Object_17*>(0xB732C0, self, {a1}); }
 inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return call<s32>(0xB74390, self, {a1}); }
 inline RenderableBounds* GeneratedModel_GetGeometry(Word self, Word a1) { return call<RenderableBounds*>(0xB74640, self, {a1}); }
 inline s32 CloudManager_RegisterNode(Word self, Word a1) { return call<s32>(0xBBD470, self, {a1}); }
 inline CloudManager* Atmosphere_GetCloudManager(Word self) { return call<CloudManager*>(0xBBDDF0, self); }
-inline s32 CloudInstance_SetScale(Word self, Word a1) { return call<s32>(0xBBE470, self, {a1}); }
+inline s32 CloudInstance_SetScale(Word self, Word a1) { return callVia<s32>(k3_00BBE470, 0xBBE470, self, {a1}); }
 inline s32 CloudInstance_SetAlpha(Word self, Word a1) { return call<s32>(0xBBE490, self, {a1}); }
-inline s32 CloudInstance_SetAmbientColor(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBBE4B0, 0, {a1, a2, a3, a4}); }
-inline s32 CloudInstance_SetDiffuseColor(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBBE4E0, 0, {a1, a2, a3, a4}); }
-inline s32 CloudInstance_SetSpecularColor(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBBE510, 0, {a1, a2, a3, a4}); }
-inline s32 CloudInstance_SetInsideColor(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBBE540, 0, {a1, a2, a3, a4}); }
-inline s32 CloudInstance_SetDensity(Word a1) { return call<s32>(0xBBE570, 0, {a1}); }
-inline s32 CloudInstance_SetBlurRadius(Word a1) { return call<s32>(0xBBE590, 0, {a1}); }
-inline s32 CloudInstance_SetAffectedByWind(Word self, Word a1) { return call<s32>(0xBBE5C0, self, {a1}); }
-inline s32 NativeString_DestroyStorage(Word self) { return call<s32>(0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 CloudInstance_SetAmbientColor(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BBE4B0, 0xBBE4B0, 0, {a1, a2, a3, a4}); }
+inline s32 CloudInstance_SetDiffuseColor(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BBE4E0, 0xBBE4E0, 0, {a1, a2, a3, a4}); }
+inline s32 CloudInstance_SetSpecularColor(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BBE510, 0xBBE510, 0, {a1, a2, a3, a4}); }
+inline s32 CloudInstance_SetInsideColor(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BBE540, 0xBBE540, 0, {a1, a2, a3, a4}); }
+inline s32 CloudInstance_SetDensity(Word a1) { return callVia<s32>(k3_00BBE570, 0xBBE570, 0, {a1}); }
+inline s32 CloudInstance_SetBlurRadius(Word a1) { return callVia<s32>(k3_00BBE590, 0xBBE590, 0, {a1}); }
+inline s32 CloudInstance_SetAffectedByWind(Word self, Word a1) { return callVia<s32>(k3_00BBE5C0, 0xBBE5C0, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline Object_19* LogicalVertexStream_ReadColour(Word self, Word a1, Word a2) { return call<Object_19*>(0x476180, self, {a1, a2}); }
-inline s32 CloudParticleArray_Reserve(Word self, Word a1) { return call<s32>(0x476550, self, {a1}); }
+inline s32 CloudParticleArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00476550, 0x476550, self, {a1}); }
 inline Vec3* LogicalVertexStream_ReadPosition(Word self, Word a1, Word a2) { return call<Vec3*>(0x4768D0, self, {a1, a2}); }
-inline s32 CloudParticleArray_Clear(Word self) { return call<s32>(0x477020, self); }
-inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return call<s32>(0x4772C0, self, {a1}); }
-inline Object_8* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return call<Object_8*>(0x4773A0, self, {a1}); }
-inline s32 ClassEntity37_SEntityInitBase(Word self) { return call<s32>(0x48DBD0, self); }
-inline Object_10* ScenePropertyBag_Find(Word self, Word a1) { return call<Object_10*>(0x8F2260, self, {a1}); }
+inline s32 CloudParticleArray_Clear(Word self) { return callVia<s32>(k3_00477020, 0x477020, self); }
+inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, 0x4772C0, self, {a1}); }
+inline Object_8* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_8*>(k3_004773A0, 0x4773A0, self, {a1}); }
+inline s32 ClassEntity37_SEntityInitBase(Word self) { return callVia<s32>(k3_0048DBD0, 0x48DBD0, self); }
+inline Object_10* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_10*>(k3_008F2260, 0x8F2260, self, {a1}); }
 }
 }

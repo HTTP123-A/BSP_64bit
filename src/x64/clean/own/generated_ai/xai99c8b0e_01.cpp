@@ -1,6 +1,7 @@
 // xai99c8b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai99c8b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xai99c8b0e {
@@ -530,6 +531,13 @@ x32::Rep rows[] = {
     {0x9A1BF0, "auto_ai", "BotApproachCloseToShip_Destruct", GAME_MEMBER(BotApproachCloseToShip_Destruct)},
     {0x9A1C30, "auto_ai", "function_9A1C30", enter_9A1C30},
 };
+extern "C" const x32::Fn k3a_0099C8B0 = GAME_MEMBER(BotTask_ConstructBaseFromStream); extern "C" void k3_0099C8B0(x32::Cpu& c) { k3a_0099C8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099D060 = GAME_MEMBER(BotTask_SaveBase); extern "C" void k3_0099D060(x32::Cpu& c) { k3a_0099D060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099EBE0 = GAME_MEMBER(BotTaskFactory_Unregister); extern "C" void k3_0099EBE0(x32::Cpu& c) { k3a_0099EBE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A17D0 = GAME_MEMBER(PilotBot_UpdateAvoidance); extern "C" void k3_009A17D0(x32::Cpu& c) { k3a_009A17D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A1A20 = GAME_MEMBER(BotTask_CommandedHeading); extern "C" void k3_009A1A20(x32::Cpu& c) { k3a_009A1A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A1A90 = GAME_MEMBER(BotTask_DescribeAvoidFlags); extern "C" void k3_009A1A90(x32::Cpu& c) { k3a_009A1A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099EBB0 = GAME_MEMBER(BotTaskFactory_Register); extern "C" void k3_0099EBB0(x32::Cpu& c) { k3a_0099EBB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

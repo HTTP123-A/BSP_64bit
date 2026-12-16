@@ -71,7 +71,7 @@ public:
     virtual OnlineResult enumerateServers(const char* filter, uint32_t capacity, OnlineTicket& ticket) = 0;
     virtual OnlineResult nextItem(uint32_t& count, OnlineTicket& ticket) = 0;
     virtual ~IOnlineService() = default;
-    virtual OnlineResult signIn(OnlineTicket& ticket) = 0;
+    virtual OnlineResult signIn(const Identity& who, OnlineTicket& ticket) = 0;   // who = the profile chosen on the profile screen (picker.h)
     virtual OnlineResult identity(uint32_t user, Identity& value, OnlineTicket& ticket) = 0;
     virtual OnlineResult privilege(uint32_t user, uint32_t privilegeId, uint32_t& allowed, OnlineTicket& ticket) = 0;
     virtual OnlineResult nextEvent(OnlineEvent& event, OnlineTicket& ticket) = 0;

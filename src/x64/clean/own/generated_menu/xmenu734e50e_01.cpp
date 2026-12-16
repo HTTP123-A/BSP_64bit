@@ -1,6 +1,7 @@
 // xmenu734e50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu734e50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu734e50e {
 namespace {
@@ -404,6 +405,11 @@ x32::Rep rows[] = {
     {0x73C340, "auto_menu", "function_73C340", GAME_STDCALL(function_73C340)},
     {0x73C3B0, "auto_menu", "SystemOptions_ProbeHardware", GAME_STDCALL(SystemOptions_ProbeHardware)},
 };
+extern "C" const x32::Fn k3a_00734E50 = GAME_MEMBER(NarrativeList_ReplaceAll); extern "C" void k3_00734E50(x32::Cpu& c) { k3a_00734E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007361A0 = GAME_STDCALL(Singleton_Destroy_7361A0); extern "C" void k3_007361A0(x32::Cpu& c) { k3a_007361A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00736250 = GAME_STDCALL(Singleton_Destroy_736250); extern "C" void k3_00736250(x32::Cpu& c) { k3a_00736250(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00736300 = GAME_STDCALL(Singleton_Destroy_736300); extern "C" void k3_00736300(x32::Cpu& c) { k3a_00736300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0073C340 = GAME_STDCALL(function_73C340); extern "C" void k3_0073C340(x32::Cpu& c) { k3a_0073C340(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

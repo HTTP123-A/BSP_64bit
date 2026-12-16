@@ -1,6 +1,7 @@
 // xmenu5f4ad0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu5f4ad0e_types.h"
 
 namespace game::xmenu5f4ad0e {
@@ -55,25 +56,25 @@ inline Ref<Object_13>& g_F8A304 = global<Ref<Object_13>>(0xF8A304);
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(0xF8ABE8);
 inline Ref<Object_32>& g_F8BBF4 = global<Ref<Object_32>>(0xF8BBF4);
 namespace exe {
-inline s32 HardwareInfo_CpuSpeed(Word self) { return call<s32>(0x98C7F0, self); }
-inline s32 HardwareInfo_MemorySize(Word self) { return call<s32>(0x98C800, self); }
-inline char* function_98C810(Word self) { return call<char*>(0x98C810, self); }
+inline s32 HardwareInfo_CpuSpeed(Word self) { return callVia<s32>(k3_0098C7F0, 0x98C7F0, self); }
+inline s32 HardwareInfo_MemorySize(Word self) { return callVia<s32>(k3_0098C800, 0x98C800, self); }
+inline char* function_98C810(Word self) { return callVia<char*>(k3_0098C810, 0x98C810, self); }
 inline char* HardwareInfo_GpuModelName(Word self) { return call<char*>(0x98C820, self); }
-inline s32 HardwareInfo_GpuDeviceId(Word self) { return call<s32>(0x98C870, self); }
-inline char* HardwareInfo_SoundDeviceName() { return call<char*>(0x98D3D0, 0); }
-inline s32 HardwareInfo_Construct(Word self, Word a1) { return call<s32>(0x9927D0, self, {a1}); }
-inline s32 SystemOptions_ReadLanguageFromOptions() { return call<s32>(0x992830, 0); }
-inline bool XenonSystemManager_HasSelectedUser(Word self) { return call<bool>(0xA3E510, self); }
-inline u64 XenonSystemManager_GetActiveXuid(Word self) { call(0xA3EB00, self); return bothWords(); }
+inline s32 HardwareInfo_GpuDeviceId(Word self) { return callVia<s32>(k3_0098C870, 0x98C870, self); }
+inline char* HardwareInfo_SoundDeviceName() { return callVia<char*>(k3_0098D3D0, 0x98D3D0, 0); }
+inline s32 HardwareInfo_Construct(Word self, Word a1) { return callVia<s32>(k3_009927D0, 0x9927D0, self, {a1}); }
+inline s32 SystemOptions_ReadLanguageFromOptions() { return callVia<s32>(k3_00992830, 0x992830, 0); }
+inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, 0xA3E510, self); }
+inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, 0xA3EB00, self); return bothWords(); }
 inline s32 function_A4C2D0(Word a1) { return call<s32>(0xA4C2D0, 0, {a1}); }
-inline bool InputManager_ActionsShareBinding(Word self, Word a1, Word a2) { return call<bool>(0xA92910, self, {a1, a2}); }
-inline s32 GuiListbox_SetListener(Word self, Word a1) { return call<s32>(0xA9AC40, self, {a1}); }
+inline bool InputManager_ActionsShareBinding(Word self, Word a1, Word a2) { return callVia<bool>(k3_00A92910, 0xA92910, self, {a1, a2}); }
+inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, 0xA9AC40, self, {a1}); }
 inline ControlBindingScreen* STL_inst(Word self, Word a1) { return call<ControlBindingScreen*>(0xA9BE00, self, {a1}); }
-inline s32 GuiListbox_ClearRows(Word self) { return call<s32>(0xA9BEC0, self); }
+inline s32 GuiListbox_ClearRows(Word self) { return callVia<s32>(k3_00A9BEC0, 0xA9BEC0, self); }
 inline s32 GuiListbox_SelectIndex(Word self, Word a1) { return call<s32>(0xA9C7C0, self, {a1}); }
 inline s32 GuiListbox_ClearOtherTwo(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA9CDF0, self, edx_, {a1}); }
 inline s32 GuiListbox_ResetHighlight(Word self, Word a1, Word a2) { return call<s32>(0xA9CF30, self, {a1, a2}); }
-inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xA9D750, self, {a1, a2, a3}); }
+inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A9D750, 0xA9D750, self, {a1, a2, a3}); }
 inline s32 GuiManager_ResetScreens(Word self) { return call<s32>(0xAA0F70, self); }
 inline GuiListbox* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiListbox*>(0xAA7E00, self, {a1, a2}); }
 inline GuiText* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiText*>(0xAAB4C0, self, {a1}); }
@@ -83,50 +84,50 @@ inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 template <class... A> s32 sprintf(A... a) { return call<s32>(0xBF7A6A, 0, {Word(a)...}); }
 inline s32 malloc(Word a1) { return call<s32>(0xBF9F1A, 0, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline String* NativeString_Assign(Word self, Word a1) { return call<String*>(0x41E870, self, {a1}); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
 inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(0x425D10, self); }
 inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(0x4260B0, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
 inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(0x4263B0, self, {a1, a2}); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return call<s32>(0x427110, self, {a1}); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
 inline s32 STL_BitIterator_Advance(Word self, Word a1) { return call<s32>(0x48D3B0, self, {a1}); }
-inline s32 function_49E150(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x49E150, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_49E150(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0049E150, 0x49E150, self, {a1, a2, a3, a4, a5}); }
 inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
 inline s32 function_4C1710(Word self) { return call<s32>(0x4C1710, self); }
-inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return call<s32>(0x4CC460, self, {a1, a2}); }
+inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, 0x4CC460, self, {a1, a2}); }
 inline s32 Game_RequestReturnToTitle(Word self) { return call<s32>(0x4D7F90, self); }
 inline s32 FrontEndScreen_Construct(Word self) { return call<s32>(0x4F7180, self); }
 inline s32 FrontEndFrame_SetTitle(Word self, Word ebx_) { return callWith<s32>(0x5189B0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 FrontEndFrame_Select(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x518D60, self, edx_, {a1, a2}); }
 inline s32 ControlLayout_GetButtonFlags(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x527CB0, self, {a1, a2, a3, a4}); }
-inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return call<s32>(0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
+inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, 0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
 inline s32 MainMenuCommandOwner_SetHelpVariant(Word self, Word a1) { return call<s32>(0x549620, self, {a1}); }
 inline s32 OptionRow_Destruct(Word self) { return call<s32>(0x5EFDC0, self); }
 inline s32 function_5EFF10(Word a1, Word a2, Word a3) { return call<s32>(0x5EFF10, 0, {a1, a2, a3}); }
 inline s32 OptionRow_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x5EFFA0, self, {a1, a2, a3, a4}); }
-inline s32 OptionsScreen_SetRowValueText(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x5F0800, self, {a1, a2, a3, a4}); }
+inline s32 OptionsScreen_SetRowValueText(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_005F0800, 0x5F0800, self, {a1, a2, a3, a4}); }
 inline s32 OptionsScreen_RefreshHelpLine() { return call<s32>(0x5F0CD0, 0); }
-inline s32 NativeString_FromUnsigned(Word self, Word a1) { return call<s32>(0x5F1750, self, {a1}); }
-inline String* NativeString_ConstructSignedDecimal(Word self, Word a1) { return call<String*>(0x5F1840, self, {a1}); }
+inline s32 NativeString_FromUnsigned(Word self, Word a1) { return callVia<s32>(k3_005F1750, 0x5F1750, self, {a1}); }
+inline String* NativeString_ConstructSignedDecimal(Word self, Word a1) { return callVia<String*>(k3_005F1840, 0x5F1840, self, {a1}); }
 inline s32 OptionsScreen_BuildSettingsPage(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x5F24D0, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 ControlBindingScreen_SetSliderRow(Word self, Word edx_) { return callRegisters<s32>(0x5F3750, self, edx_); }
+inline s32 ControlBindingScreen_SetSliderRow(Word self, Word edx_) { return callRegistersVia<s32>(k3_005F3750, 0x5F3750, self, edx_); }
 inline s32 OptionsScreen_BuildControlPage(Word self, Word ebx_) { return callWith<s32>(0x5F40F0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 function_5F4B20(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x5F4B20, self, edx_, {a1, a2, a3, a4}); }
 inline s32 OptionsScreen_RefreshGameRows(Word self, Word ebx_) { return callWith<s32>(0x5F4C90, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 OptionsSettings_CopyAssign(Word self, Word a1) { return call<s32>(0x5F52C0, self, {a1}); }
 inline s32 OptionsScreen_BuildMainList(Word self, Word ebx_, Word edi_) { return callWith<s32>(0x5F54F0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}, {&Cpu::edi, edi_}}, {}); }
 inline s32 OptionsScreen_BuildGamePage(Word self, Word ebx_) { return callWith<s32>(0x5F58F0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 function_5F5F80(Word self) { return call<s32>(0x5F5F80, self); }
+inline s32 function_5F5F80(Word self) { return callVia<s32>(k3_005F5F80, 0x5F5F80, self); }
 inline s32 STL_BitVector_Clear(Word self) { return call<s32>(0x5F6190, self); }
 inline s32 function_5F6530(Word self, Word a1) { return call<s32>(0x5F6530, self, {a1}); }
 inline s32 InputConfiguration_Load(Word self, Word ebx_) { return callWith<s32>(0x698A10, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 MetricsSystem_SendHardware(Word self, Word a1) { return call<s32>(0x753570, self, {a1}); }
-inline u8 Settings_VideoModeDiffers(Word self, Word a1) { return call<u8>(0x8D4210, self, {a1}); }
-inline s32 Settings_SetXboxCompatibilityMode(Word self, Word a1) { return call<s32>(0x8D44C0, self, {a1}); }
-inline s32 function_8D45C0() { return call<s32>(0x8D45C0, 0); }
+inline u8 Settings_VideoModeDiffers(Word self, Word a1) { return callVia<u8>(k3_008D4210, 0x8D4210, self, {a1}); }
+inline s32 Settings_SetXboxCompatibilityMode(Word self, Word a1) { return callVia<s32>(k3_008D44C0, 0x8D44C0, self, {a1}); }
+inline s32 function_8D45C0() { return callVia<s32>(k3_008D45C0, 0x8D45C0, 0); }
 inline s32 Settings_ApplyAll(Word self, Word ebx_) { return callWith<s32>(0x8D5B50, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 Settings_SaveToProfile(Word a1) { return call<s32>(0x8D6C00, 0, {a1}); }
-inline s32 GameSettings_Construct(Word self) { return call<s32>(0x8D7710, self); }
+inline s32 GameSettings_Construct(Word self) { return callVia<s32>(k3_008D7710, 0x8D7710, self); }
 }
 }

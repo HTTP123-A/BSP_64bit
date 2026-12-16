@@ -1,6 +1,7 @@
 // xai99a830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai99a830e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai99a830e {
 namespace {
@@ -281,6 +282,14 @@ x32::Rep rows[] = {
     {0x99B6A0, "auto_ai", "BotTask_RequestOrdnanceReleaseBase", GAME_MEMBER(BotTask_RequestOrdnanceReleaseBase)},
     {0x99B740, "auto_ai", "BotTask_AbandonIfStale", GAME_MEMBER(BotTask_AbandonIfStale)},
 };
+extern "C" const x32::Fn k3a_0099A870 = GAME_MEMBER(PilotBot_RetireTaskThunk); extern "C" void k3_0099A870(x32::Cpu& c) { k3a_0099A870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099A9B0 = GAME_MEMBER(PilotPlan_SetObservedEndpoint); extern "C" void k3_0099A9B0(x32::Cpu& c) { k3a_0099A9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099A9E0 = GAME_MEMBER(PilotPlan_CopyEndpoint); extern "C" void k3_0099A9E0(x32::Cpu& c) { k3a_0099A9E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099B670 = GAME_MEMBER(PilotBot_AvoidVehicles); extern "C" void k3_0099B670(x32::Cpu& c) { k3a_0099B670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099B690 = GAME_MEMBER(BotTask_Retire); extern "C" void k3_0099B690(x32::Cpu& c) { k3a_0099B690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099B6A0 = GAME_MEMBER(BotTask_RequestOrdnanceReleaseBase); extern "C" void k3_0099B6A0(x32::Cpu& c) { k3a_0099B6A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099B740 = GAME_MEMBER(BotTask_AbandonIfStale); extern "C" void k3_0099B740(x32::Cpu& c) { k3a_0099B740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099B650 = GAME_MEMBER(BotTask_SetOwner25C); extern "C" void k3_0099B650(x32::Cpu& c) { k3a_0099B650(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

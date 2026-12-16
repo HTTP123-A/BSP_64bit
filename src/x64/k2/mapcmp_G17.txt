@@ -1,0 +1,57 @@
+objects with symbols: old 3270, new 3272
+only old: ['942d59a3e2dab12a.obj']
+only new: ['6a13c1daa44ecb75.obj', 'clean:ship_wake.obj', 'game_core:g_k2dead.obj']
+same object, other symbol count: 300
+  clean:water_rounds.obj 165 -> 164
+  game_core:g_000.obj 313 -> 186
+  game_core:g_001.obj 312 -> 83
+  game_core:g_002.obj 304 -> 174
+  game_core:g_003.obj 322 -> 252
+  game_core:g_004.obj 346 -> 300
+  game_core:g_005.obj 303 -> 281
+  game_core:g_006.obj 288 -> 262
+  game_core:g_007.obj 315 -> 283
+  game_core:g_008.obj 324 -> 276
+  game_core:g_009.obj 306 -> 246
+  game_core:g_010.obj 330 -> 270
+  game_core:g_011.obj 322 -> 292
+  game_core:g_012.obj 307 -> 257
+  game_core:g_013.obj 305 -> 265
+  game_core:g_014.obj 301 -> 277
+  game_core:g_015.obj 300 -> 287
+  game_core:g_016.obj 312 -> 294
+  game_core:g_017.obj 335 -> 293
+  game_core:g_018.obj 331 -> 293
+  game_core:g_019.obj 304 -> 290
+  game_core:g_020.obj 297 -> 270
+  game_core:g_021.obj 316 -> 294
+  game_core:g_022.obj 311 -> 292
+  game_core:g_023.obj 342 -> 296
+  game_core:g_024.obj 324 -> 294
+  game_core:g_025.obj 287 -> 281
+  game_core:g_026.obj 302 -> 277
+  game_core:g_027.obj 295 -> 279
+  game_core:g_028.obj 341 -> 307
+  game_core:g_029.obj 299 -> 269
+  game_core:g_030.obj 313 -> 290
+  game_core:g_031.obj 317 -> 297
+  game_core:g_032.obj 321 -> 295
+  game_core:g_033.obj 329 -> 275
+  game_core:g_034.obj 304 -> 280
+  game_core:g_035.obj 363 -> 229
+  game_core:g_036.obj 308 -> 298
+  game_core:g_037.obj 342 -> 278
+  game_core:g_038.obj 296 -> 285
+symbols: old 896003 new 916291
+  .text$mn                   88499968 ->     84713264  -3786704
+  .text$00                   15204352 ->     15204352  +0
+  .xdata                      3834344 ->      3907624  +73280
+  .rdata                      3112016 ->      3112656  +640
+  .bss                        3067548 ->      3067548  +0
+  .pdata                      2440092 ->      2683200  +243108
+  .data                       1183200 ->      1183200  +0
+  .text$di                    1142592 ->      1142592  +0
+  .tls$                        402080 ->       402080  +0
+  .rdata$voltmd                373604 ->       373600  -4
+  .text$x                      165552 ->       165584  +32
+  .text$yd                      69577 ->        69577  +0

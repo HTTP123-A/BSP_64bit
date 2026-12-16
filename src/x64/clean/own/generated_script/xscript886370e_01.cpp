@@ -1,6 +1,7 @@
 // xscript886370e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript886370e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript886370e {
 namespace {
@@ -228,6 +229,10 @@ x32::Rep rows[] = {
     {0x886A10, "auto_script", "variant_set_string", GAME_MEMBER(variant_set_string)},
     {0x886B30, "auto_script", "variant_set_pointer", GAME_MEMBER(variant_set_pointer)},
 };
+extern "C" const x32::Fn k3a_00886920 = GAME_MEMBER(variant_clear); extern "C" void k3_00886920(x32::Cpu& c) { k3a_00886920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008869D0 = GAME_MEMBER(variant_set_number); extern "C" void k3_008869D0(x32::Cpu& c) { k3a_008869D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00886A10 = GAME_MEMBER(variant_set_string); extern "C" void k3_00886A10(x32::Cpu& c) { k3a_00886A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00886B30 = GAME_MEMBER(variant_set_pointer); extern "C" void k3_00886B30(x32::Cpu& c) { k3a_00886B30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

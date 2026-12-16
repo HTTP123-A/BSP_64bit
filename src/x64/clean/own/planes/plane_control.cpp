@@ -1,5 +1,6 @@
 // plane_control.cpp - stick and throttle of a plane, what damage leaves of them, planes flown by another machine, and the angles other code reads.
 #include "planes_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 void Follower::step(float wanted, float seconds) {
@@ -263,6 +264,18 @@ x32::Rep rows[] = {
     {0x7C2810, "planes_control", "sentTo", GAME_STDCALL(sentTo)},
     {0x7C2AA0, "planes_control", "headingRaw", GAME_MEMBER(headingRaw)},
 };
+extern "C" const x32::Fn k3a_007B9740 = GAME_MEMBER(forgetTarget); extern "C" void k3_007B9740(x32::Cpu& c) { k3a_007B9740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BB170 = GAME_MEMBER(setCommandTime); extern "C" void k3_007BB170(x32::Cpu& c) { k3a_007BB170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BCCF0 = GAME_MEMBER(releasePoint); extern "C" void k3_007BCCF0(x32::Cpu& c) { k3a_007BCCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BD600 = GAME_MEMBER(reserveRecords); extern "C" void k3_007BD600(x32::Cpu& c) { k3a_007BD600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C07A0 = GAME_MEMBER(holdDirection); extern "C" void k3_007C07A0(x32::Cpu& c) { k3a_007C07A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C18B0 = GAME_MEMBER(updateAngles); extern "C" void k3_007C18B0(x32::Cpu& c) { k3a_007C18B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C2810 = GAME_STDCALL(sentTo); extern "C" void k3_007C2810(x32::Cpu& c) { k3a_007C2810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B8A90 = GAME_MEMBER(endTurbo); extern "C" void k3_007B8A90(x32::Cpu& c) { k3a_007B8A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B8C90 = GAME_MEMBER(setCommand); extern "C" void k3_007B8C90(x32::Cpu& c) { k3a_007B8C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B8E60 = GAME_MEMBER(speedOf); extern "C" void k3_007B8E60(x32::Cpu& c) { k3a_007B8E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B9770 = GAME_MEMBER(keepInput); extern "C" void k3_007B9770(x32::Cpu& c) { k3a_007B9770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BBC10 = GAME_MEMBER(pilotAimsAt); extern "C" void k3_007BBC10(x32::Cpu& c) { k3a_007BBC10(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

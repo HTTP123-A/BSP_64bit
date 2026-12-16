@@ -206,8 +206,7 @@ PSOUT PS_OceanV5(DX9V IN) {
             }
         }
 #if V5_WAKE
-        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0; float2 wkG = 0.0;
-        float2 wkUv = xz * 0.043 + float2(0.31, 0.17), wkDx = ddx(wkUv), wkDy = ddy(wkUv);   // noise texture coordinates (gradients outside the branch)
+        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0; float2 wkG = 0.0;
         float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
         [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
@@ -217,18 +216,29 @@ PSOUT PS_OceanV5(DX9V IN) {
             float3 fh = (all(fuv > 0.0) && all(fuv < 1.0)) ? tWakeFoam.SampleLevel(sWake, fuv, 0).rgb : 0.0;
             float3 ch = 0.0;
             [branch] if (fh.r > 0.01) ch = wkChurn(xz, fh.r, wkD[0].w, wkAa);   // churn: the wash has relief (a_churn of the nearest ship)
-            wkG = clamp((hs.yz + ch.yz) * wkHead.z, -0.8, 0.8) * wkFade;
+            wkG = clamp((hs.yz + 0.5 * ch.yz) * wkHead.z, -0.3, 0.3) * wkFade;   // 17/12: churn x0.5, tilt <= 0.3 (steeper = a white sky-mirror sheet); the sea's own
+            // detail normal (Nv) and roughness stay: the wake is added on top, nothing is flattened
+            float hb0 = max(wkC[0].z, 0.2);
+            wkCrest = saturate((hs.x - 0.25 * hb0) / (0.75 * hb0)) * 0.5 * wkFade;   // thin raised crest (bow wave, Kelvin crests): translucent
             Nv = normalize(Nv + float3(-wkG.x, 0.0, -wkG.y));
             // (16/12) the wake height is NOT added to h: crest SSS on the wake crests gave turquoise streaks in a rough sea
             [branch] if (max(fh.r, fh.g) * wkFade > 0.01) {
-                // lace: the game's detail normal map as a world-fixed noise texture (1 fetch) + the wave detail already read (d1, d2).
-                // README: visible = saturate((1.6 F - n) 2.6 + 0.35) smoothstep(0.03, 0.12, F); thin: saturate((F - n') 2.5) 0.7
-                float2 nt = T5.SampleGrad(S5, wkUv, wkDx, wkDy).xy - 0.5;
-                float nz = saturate(0.5 + 1.8 * (nt.x + nt.y) + 0.3 * (d1.x + d2.z));
-                float nz2 = saturate(0.5 + 1.8 * (nt.x - nt.y) + 0.3 * (d1.z - d2.x));
+                // 17/12 lace (owner: B10.16 one opaque white sheet). The detail-map noise of S1b was nearly flat (n ~ 0.5) -> every F > 0.23
+                // became solid white. Now: world-fixed value-noise fbm (cells 3.2 / 1.4 / 0.6 m x B/12), stretched x3 along the nearest ship's
+                // course (streaks), made ~uniform; foam where F^1.2 > n (dark water through the holes), solid only in the core F > 0.65..0.92
+                // (bow crest, the band right behind the stern); thin foam (cusp crests) as narrow lines; both fade with the pixel size.
+                float2 Fq = wkHead.x > 0.5 ? wkA[0].zw : float2(1, 0);
+                float2 sq = float2(dot(xz, Fq) * 0.32, dot(xz, float2(Fq.y, -Fq.x)));
+                float ns = clamp((wkHead.x > 0.5 ? wkB[0].y : 12.0) / 12.0, 0.5, 1.3), fp = wkAa / 0.6;
+                float n1 = wkNoiseD(sq / (3.2 * ns)).x, n2 = wkNoiseD(sq / (1.4 * ns) + 7.3).x, n3 = wkNoiseD(sq / (0.6 * ns) + 13.1).x;
+                float o2 = smoothstep(1.0 * fp, 3.0 * fp, 1.4 * ns), o3 = smoothstep(1.0 * fp, 3.0 * fp, 0.6 * ns);
+                float nf = (0.5 * n1 + 0.32 * lerp(0.5, n2, o2) + 0.18 * lerp(0.5, n3, o3));
+                float nz = saturate((nf - 0.5) * 2.98 + 0.5);
+                float nz2 = saturate((0.6 * n2 + 0.4 * lerp(0.5, wkNoiseD(sq / (0.9 * ns) + 3.7).x, o3) - 0.5) * 2.6 + 0.5);
                 float Ft = fh.r * wkLight.y * wkFade, Fn = fh.g * wkLight.y * wkFade;
-                float vt = saturate((1.6 * Ft - nz) * 2.6 + 0.35) * smoothstep(0.03, 0.12, Ft);
-                float vn = saturate((Fn - nz2) * 2.5) * 0.7 * smoothstep(0.03, 0.1, Fn);
+                float vt = max(smoothstep(nz - 0.06, nz + 0.06, pow(saturate(Ft), 0.6)) * 0.85 * smoothstep(0.04, 0.12, Ft), smoothstep(0.55, 0.82, Ft));   // 17/12b: tuned to WoWs refs (README 5)
+                float vn = smoothstep(nz2 - 0.04, nz2 + 0.04, Fn) * 0.6 * smoothstep(0.04, 0.12, Fn);
+                vt *= 1.0 - 0.5 * smoothstep(1.5, 6.0, fp); vn *= 1.0 - 0.7 * smoothstep(1.0, 4.0, fp);
                 wkFoam = max(vt, vn);
                 wkAer = saturate(Ft * 1.6) * (1.0 - wkFoam);              // aerated water next to the foam (light, not turquoise: see body below)
             }
@@ -326,7 +336,14 @@ PSOUT PS_OceanV5(DX9V IN) {
 #if V5_WAKE
         // wake foam: lit like the crest foam but shaded by the waves (N.L) and multiplied by the scene light, so it is not white at night
         float wkLum = lumW(skyIrr + sunC * saturate(L.y));
-        cv = lerp(cv, v5Foam.z * (sunC * (0.4 + 0.6 * nl) * saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr) * saturate(wkLum * wkLight.x), wkFoam);
+        // 17/12: translucent turquoise in thin raised crests, seen against the light; foam albedo x0.8 (B10.16 was over-exposed)
+        float wkBack = saturate(dot(V, -float3(L.x, 0.0, L.z))) * 0.6 + 0.4;
+        cv += float3(0.0, 0.20, 0.17) * lumW(sunC) * saturate(L.y + 0.1) * 0.33 * wkCrest * wkBack * (1.0 - wkFoam);
+        // 17/12b: foam is matte (it covers the sun specular) and at most wkDiff.w (ocean_v5_wake_foamlum / 10, default 6) x the luminance of the
+        // open sea at this pixel: WoWs references measure foam ~2.5x the sea in display values (~6x linear); B10.16 was a sky-bright sheet
+        float3 wkFc = 0.8 * v5Foam.z * (sunC * (0.4 + 0.6 * nl) * saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr) * saturate(wkLum * wkLight.x);
+        wkFc *= min(1.0, wkDiff.w * max(lumW(lerp(water, refl * C[90].x, F)), 1e-4) / max(lumW(wkFc), 1e-4));
+        cv = lerp(cv, wkFc, wkFoam);
 #endif
         cv = cv * s * C[90].y;
 #if V5_WAKE

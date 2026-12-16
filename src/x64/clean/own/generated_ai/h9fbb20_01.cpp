@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h9fbb20_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9fbb20 {
 namespace {
@@ -83,6 +84,7 @@ float BotApproach_CircleSteer(BotApproach* self, Circle2D* circle2D, float x2, s
 x32::Rep rows[] = {
     {0x9FBB20, "auto_ai", "BotApproach_CircleSteer", GAME_MEMBER(BotApproach_CircleSteer)},
 };
+extern "C" const x32::Fn k3a_009FBB20 = GAME_MEMBER(BotApproach_CircleSteer); extern "C" void k3_009FBB20(x32::Cpu& c) { k3a_009FBB20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

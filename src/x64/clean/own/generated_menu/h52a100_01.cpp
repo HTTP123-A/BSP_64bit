@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h52a100_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h52a100 {
 namespace {
@@ -90,6 +91,7 @@ void HudCounter_LayoutValue(HudCounter* self, s32 arg1, char* to, s32 arg3, char
 x32::Rep rows[] = {
     {0x52A100, "auto_menu", "HudCounter_LayoutValue", GAME_MEMBER(HudCounter_LayoutValue)},
 };
+extern "C" const x32::Fn k3a_0052A100 = GAME_MEMBER(HudCounter_LayoutValue); extern "C" void k3_0052A100(x32::Cpu& c) { k3a_0052A100(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

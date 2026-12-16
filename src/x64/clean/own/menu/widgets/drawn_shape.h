@@ -1,5 +1,6 @@
 // drawn_shape.h - what a widget is drawn with: a buffer of corners, a buffer of corner numbers, and the element that says how much of them is used.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "widget_parts.h"
 
 namespace menu {
@@ -47,7 +48,7 @@ constexpr s32 kTriangleList = 4;
 inline Geometry* geometryOfNode(const void* node) { return call<Geometry*>(kGeometry, node, {0}); }
 inline DrawnElement* elementOf(Geometry* g) { return call<DrawnElement*>(kElement, g, {0}); }
 inline void setPicture(Material* m, s32 slot, const void* texture) { call(kSetTexture, m, {slot, texture}); }
-inline void setShader(Material* m, const void* shader) { call(0xB19210, m, {shader}); }
+inline void setShader(Material* m, const void* shader) { callVia<u32>(k3_00B19210, 0xB19210, m, {shader}); }
 inline void layoutChanged(DrawnElement* e, Geometry* g) { call(0xB865A0, e, {g}); }
 // shader constants: the material remembers where the value lies and reads it whenever it is drawn
 inline void linkConstant(u32 function, Material* m, const char* name, const void* value) { const OwnedString key(name); call(function, m, {&key, value}); }

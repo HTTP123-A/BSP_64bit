@@ -1,5 +1,6 @@
 // render_types.h - what is drawn: nodes of a scene, models, their geometry in sections, materials, textures, cameras, the renderer.
 #pragma once
+#include "../shared/limits.h"
 #include "../shared/containers.h"
 #include "../shared/vectors.h"
 
@@ -72,10 +73,11 @@ struct Section : CountedObject {                                          // one
 AT(Section, material, 0x20); AT(Section, streams, 0x3C); AT(Section, layout, 0x50);
 struct Geometry : CountedObject {
     u8 a[0x4C]; Ref<Counted<Section>> sections; u32 sectionCount, sectionRoom;
-    Ref<IndexStream> indexes; Counted<VertexStream> streams[16];
-    u8 b[0x18];
+    Ref<IndexStream> indexes; Counted<VertexStream> streams[limits::kInlineVertexStreams];          // read them through mesh_streams (shared/mesh_streams.h)
+    s32 streamCount;
+    u8 b[0xBC - 0x80];
 };
-AT(Geometry, sections, 0x54); AT(Geometry, sectionCount, 0x58); AT(Geometry, indexes, 0x60); AT(Geometry, streams, 0x64);
+AT(Geometry, sections, 0x54); AT(Geometry, sectionCount, 0x58); AT(Geometry, indexes, 0x60); AT(Geometry, streams, 0x64); AT(Geometry, streamCount, 0x7C);
 static_assert(sizeof(Geometry) == 0xBC);
 
 // ---- the scene

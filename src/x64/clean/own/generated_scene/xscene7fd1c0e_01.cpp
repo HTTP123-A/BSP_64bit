@@ -1,6 +1,7 @@
 // xscene7fd1c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene7fd1c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7fd1c0e {
 namespace {
@@ -389,6 +390,9 @@ x32::Rep rows[] = {
     {0x865900, "auto_scene", "WorldAtmosphere_ApplyPreset", GAME_MEMBER(WorldAtmosphere_ApplyPreset)},
     {0x8713E0, "auto_scene", "construct_native_particle_resource_cache", GAME_MEMBER(construct_native_particle_resource_cache)},
 };
+extern "C" const x32::Fn k3a_007FFD60 = GAME_STDCALL(RaceRecords_DeleteAll); extern "C" void k3_007FFD60(x32::Cpu& c) { k3a_007FFD60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080D690 = GAME_MEMBER(EntityPath_Construct); extern "C" void k3_0080D690(x32::Cpu& c) { k3a_0080D690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082DF00 = GAME_MEMBER(TrafficRecord_Assign); extern "C" void k3_0082DF00(x32::Cpu& c) { k3a_0082DF00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xmenu4faa90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4faa90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu4faa90e {
 namespace {
@@ -209,6 +210,14 @@ x32::Rep rows[] = {
     {0x4FC7A0, "auto_menu", "TacticalLibraryCarousel_StepForward", GAME_MEMBER(TacticalLibraryCarousel_StepForward)},
     {0x4FC840, "auto_menu", "TacticalLibrary_OrderOfBattleContains", GAME_STDCALL(TacticalLibrary_OrderOfBattleContains)},
 };
+extern "C" const x32::Fn k3a_004FAAC0 = GAME_STDCALL(TacticalLibraryEntries_FindIndexById); extern "C" void k3_004FAAC0(x32::Cpu& c) { k3a_004FAAC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FAC50 = GAME_MEMBER(TacticalLibraryScreen_BuildEntryIndex); extern "C" void k3_004FAC50(x32::Cpu& c) { k3a_004FAC50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FB090 = GAME_MEMBER(TacticalLibrary_FindEntryById); extern "C" void k3_004FB090(x32::Cpu& c) { k3a_004FB090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FB150 = GAME_MEMBER(IconAtlas_ApplyById); extern "C" void k3_004FB150(x32::Cpu& c) { k3a_004FB150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FBE90 = GAME_MEMBER(TacticalLibraryScreen_SetMapsAvailable); extern "C" void k3_004FBE90(x32::Cpu& c) { k3a_004FBE90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FC070 = GAME_MEMBER(IconAtlas_ApplyByName); extern "C" void k3_004FC070(x32::Cpu& c) { k3a_004FC070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FC720 = GAME_MEMBER(TacticalLibraryCarousel_StepBack); extern "C" void k3_004FC720(x32::Cpu& c) { k3a_004FC720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FC7A0 = GAME_MEMBER(TacticalLibraryCarousel_StepForward); extern "C" void k3_004FC7A0(x32::Cpu& c) { k3a_004FC7A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

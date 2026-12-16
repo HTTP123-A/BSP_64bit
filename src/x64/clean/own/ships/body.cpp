@@ -1,5 +1,6 @@
 // body.cpp - the hull in the physics: what it collides with, the parts that come off, the spray where a wreck goes down.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -30,17 +31,17 @@ void setSolid(HullBody* body, u8 isSolid) {
 void clearShape(HullBody* body) {                                            // ? a sunk hull touches nothing
     if (!body->physics) return;
     forShapes(body, [](Shape* shape) {
-        thiscall<void, 0xC48020>(shape, 0);
-        thiscall<void, 0xC48050>(shape, 0);
+        thiscall<void, ::game::exe::fn::ship::clearShape>(shape, 0);
+        thiscall<void, ::game::exe::fn::shape::setFlag>(shape, 0);
     });
 }
 void releaseBody(HullBody* body) {
-    if (body->physics) thiscall<void, 0xC34F70>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x18)->get(), body->physics.get());
+    if (body->physics) thiscall<void, ::game::exe::fn::ship::releaseBody>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x18)->get(), body->physics.get());
     body->physics.address = 0;
 }
 Vec3* velocity(const HullBody* body, Vec3* out) {
     Vec3 room;
-    *out = *thiscall<const Vec3*, 0xC31F40>(body->physics.get(), &room);
+    *out = *thiscall<const Vec3*, ::game::exe::fn::ship::velocity>(body->physics.get(), &room);
     return out;
 }
 
@@ -61,15 +62,15 @@ void breakPeriscopeOf(HullBody* body) {
     ship->periscopeBrokenSeconds = 0.0f;
     ship->periscopeSeconds = gameTime();
     ship->periscopeMendTime = gameTime() + settings().periscopeMendSeconds;
-    thiscall<void, 0xC47FC0>(body->periscopeJoint.get(), 2);                 // ? it holds no longer
+    thiscall<void, ::game::exe::fn::ship::breakPeriscopeOf>(body->periscopeJoint.get(), 2);                 // ? it holds no longer
 }
 struct SeenBy { union { FIELD(0x6B8, s32, contactStep); }; };                // below 0: never
-bool heardLately(const SeenBy* unit) { return unit->contactStep >= 0 && thiscall<float, 0x779AD0>(unit) < 3.0f; }
+bool heardLately(const SeenBy* unit) { return unit->contactStep >= 0 && thiscall<float, ::game::exe::fn::seenBy::secondsSinceContact>(unit) < 3.0f; }
 
 // ---- a wreck under water: bubbles and foam above it, now and then
 struct BodyPose { Vec3 right, up, forward, place; };
 Vec3 onSurface(const HullBody* wreck, float x, float z, float& height) {
-    const auto* const pose = thiscall<const BodyPose*, 0xC32000>(wreck->wreck.get());
+    const auto* const pose = thiscall<const BodyPose*, ::game::exe::fn::object::fieldAt8Accessor>(wreck->wreck.get());
     const Vec3 at = plus(plus(pose->place, pose->right, x), pose->forward, z);
     height = at.y;
     return {at.x, 0.0f, at.z};
@@ -82,7 +83,7 @@ void startOnce(CountedObject* description, const Vec3& place) {
 void sprayAbove(const HullBody* wreck) {
     if (randomBits(1) % 10 != 0) return;
     Vec3 low, high;
-    thiscall<void, 0xC31F90>(wreck->wreck.get(), &low, &high);
+    thiscall<void, ::game::exe::fn::ship::sprayAbove>(wreck->wreck.get(), &low, &high);
     const float x = randomBetween(low.x, high.x), z = randomBetween(low.z, high.z);
     float height;
     const Vec3 place = onSurface(wreck, x, z, height);
@@ -91,7 +92,7 @@ void sprayAbove(const HullBody* wreck) {
 void sprayBeside(const HullBody* wreck) {
     if (randomBits(1) % 100 != 0) return;
     Vec3 low, high;
-    thiscall<void, 0xC31F90>(wreck->wreck.get(), &low, &high);
+    thiscall<void, ::game::exe::fn::ship::sprayAbove>(wreck->wreck.get(), &low, &high);
     const float choice = randomBetween(-1.0f, 1.0f), side = choice < 0.0f ? -1.0f : choice > 0.0f ? 1.0f : 0.0f;
     const float x = side * (high.x - low.x) * 0.5f, z = randomBetween(low.z, high.z);
     float height;
@@ -110,6 +111,9 @@ x32::Rep rows[] = {
     {0x92A6D0, "ship_body", "sprayAbove", GAME_MEMBER(sprayAbove)},
     {0x92A8C0, "ship_body", "sprayBeside", GAME_MEMBER(sprayBeside)},
 };
+extern "C" const x32::Fn k3a_0092BD30 = GAME_MEMBER(clearShape); extern "C" void k3_0092BD30(x32::Cpu& c) { k3a_0092BD30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092BD70 = GAME_MEMBER(setSolid); extern "C" void k3_0092BD70(x32::Cpu& c) { k3a_0092BD70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092D6A0 = GAME_MEMBER(velocity); extern "C" void k3_0092D6A0(x32::Cpu& c) { k3a_0092D6A0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

@@ -1,6 +1,7 @@
 // xrenderb2f910e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb2f910e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb2f910e {
 namespace {
@@ -162,6 +163,14 @@ x32::Rep rows[] = {
     {0xB33AD0, "auto_render", "Renderer_EnterOptionalGuard", GAME_MEMBER(Renderer_EnterOptionalGuard)},
     {0xB33B00, "auto_render", "Renderer_LeaveOptionalGuard", GAME_MEMBER(Renderer_LeaveOptionalGuard)},
 };
+extern "C" const x32::Fn k3a_00B2F910 = GAME_MEMBER(NativeDeclarationRecord_Destroy); extern "C" void k3_00B2F910(x32::Cpu& c) { k3a_00B2F910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B2F990 = GAME_MEMBER(RenderResourceRecord_DestroyStorage); extern "C" void k3_00B2F990(x32::Cpu& c) { k3a_00B2F990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B2FBB0 = GAME_MEMBER(NativeDeclarationRecord_CopyConstruct); extern "C" void k3_00B2FBB0(x32::Cpu& c) { k3a_00B2FBB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B2FC60 = GAME_MEMBER(NativeRenderResourceRecord_CopyConstruct); extern "C" void k3_00B2FC60(x32::Cpu& c) { k3a_00B2FC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33A70 = GAME_MEMBER(RendererPrimaryBase_Construct); extern "C" void k3_00B33A70(x32::Cpu& c) { k3a_00B33A70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33AD0 = GAME_MEMBER(Renderer_EnterOptionalGuard); extern "C" void k3_00B33AD0(x32::Cpu& c) { k3a_00B33AD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33AA0 = GAME_STDCALL(Renderer_SetOptionalSynchronization); extern "C" void k3_00B33AA0(x32::Cpu& c) { k3a_00B33AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33AC0 = GAME_STDCALL(Renderer_SetObservedSynchronizationMode); extern "C" void k3_00B33AC0(x32::Cpu& c) { k3a_00B33AC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

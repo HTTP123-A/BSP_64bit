@@ -1,5 +1,6 @@
 // failures.cpp - the named failures of a ship: "EngineJam", "SteeringJam", "Explosion", "Periscope". They are asked for by name, sent as messages and carried out by every machine.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -30,17 +31,17 @@ bool getPower(const Ship* ship, const String* name, u32, float* power) {
 }
 
 // ---- failures by name. arguments = what the script function got
-FailureNote* constructEngineJam(FailureNote* note) { return new (note) FailureNote(kEngineJamNote, 0xD0343C, kDefaultSeconds); }
+FailureNote* constructEngineJam(FailureNote* note) { return new (note) FailureNote(kEngineJamNote, ::game::exe::vtable::EngineJamNote, kDefaultSeconds); }
 bool start(Submarine* ship, const String* name, const void* arguments) {
     if (isNamed(name, "Explosion")) {
-        ExplosionNote note(kExplosionNote, 0xD03414, kDefaultSeconds);
+        ExplosionNote note(kExplosionNote, ::game::exe::vtable::ExplosionNote, kDefaultSeconds);
         note.part = luaInteger(arguments, 2);
         note.section = luaInteger(arguments, 3);
         note.valueA = luaNumber(arguments, 4);
         note.valueB = luaNumber(arguments, 5);
         note.valueC = luaInteger(arguments, 6);
         send(ship, note, kToAll);
-    } else if (isNamed(name, "SteeringJam")) send(ship, FailureNote(kSteeringJamNote, 0xD03428, kDefaultSeconds), kToAll);
+    } else if (isNamed(name, "SteeringJam")) send(ship, FailureNote(kSteeringJamNote, ::game::exe::vtable::SteeringJamNote, kDefaultSeconds), kToAll);
     else if (isNamed(name, "EngineJam")) {
         FailureNote note(0, 0, 0.0f);
         send(ship, *constructEngineJam(&note), kToAll);
@@ -56,8 +57,8 @@ bool get(const Submarine* ship, const String* name, u32 value, u8* answer) {
     return true;
 }
 bool isOver(Submarine* ship, const String* name, u32) {                      // mended, or the script ends it
-    if (isNamed(name, "SteeringJam")) send(ship, FailureNote(kSteeringFreeNote, 0xD03450, kDefaultSeconds), kToAll);
-    else if (isNamed(name, "EngineJam")) send(ship, FailureNote(kEngineFreeNote, 0xD03464, kDefaultSeconds), kToAll);
+    if (isNamed(name, "SteeringJam")) send(ship, FailureNote(kSteeringFreeNote, ::game::exe::vtable::SteeringFreeNote, kDefaultSeconds), kToAll);
+    else if (isNamed(name, "EngineJam")) send(ship, FailureNote(kEngineFreeNote, ::game::exe::vtable::EngineFreeNote, kDefaultSeconds), kToAll);
     else if (isNamed(name, "Periscope") && ship->is(Kind::Submarine) && ship->periscopeState == kPeriscopeBroken) mendPeriscope(ship->body.get());
     return true;
 }
@@ -95,6 +96,7 @@ x32::Rep rows[] = {
     {0x8198A0, "ship_failures", "startFromMessage", GAME_MEMBER(startFromMessage)},
     {0x8137B0, "ship_failures", "endFromMessage", GAME_MEMBER(endFromMessage)},
 };
+extern "C" const x32::Fn k3a_007619B0 = GAME_MEMBER(constructEngineJam); extern "C" void k3_007619B0(x32::Cpu& c) { k3a_007619B0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

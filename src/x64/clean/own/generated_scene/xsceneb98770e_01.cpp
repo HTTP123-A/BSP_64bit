@@ -1,6 +1,7 @@
 // xsceneb98770e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneb98770e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneb98770e {
 namespace {
@@ -207,6 +208,14 @@ x32::Rep rows[] = {
     {0xBB5590, "auto_scene", "FileProviderBase_Construct", GAME_MEMBER(FileProviderBase_Construct)},
     {0xBB5630, "auto_scene", "MpakCursor_ReadString", GAME_MEMBER(MpakCursor_ReadString)},
 };
+extern "C" const x32::Fn k3a_00B98770 = GAME_MEMBER(Vector20_PushBack); extern "C" void k3_00B98770(x32::Cpu& c) { k3a_00B98770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B98830 = GAME_MEMBER(Vector20_Assign); extern "C" void k3_00B98830(x32::Cpu& c) { k3a_00B98830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B988F0 = GAME_MEMBER(Vector0C_Reserve); extern "C" void k3_00B988F0(x32::Cpu& c) { k3a_00B988F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B989F0 = GAME_MEMBER(Vector0C_Resize); extern "C" void k3_00B989F0(x32::Cpu& c) { k3a_00B989F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB4A60 = GAME_MEMBER(MpakProvider_FindFileIndex); extern "C" void k3_00BB4A60(x32::Cpu& c) { k3a_00BB4A60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB5380 = GAME_MEMBER(FileProviderBase_Destroy); extern "C" void k3_00BB5380(x32::Cpu& c) { k3a_00BB5380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB5590 = GAME_MEMBER(FileProviderBase_Construct); extern "C" void k3_00BB5590(x32::Cpu& c) { k3a_00BB5590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB5630 = GAME_MEMBER(MpakCursor_ReadString); extern "C" void k3_00BB5630(x32::Cpu& c) { k3a_00BB5630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

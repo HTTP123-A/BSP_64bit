@@ -1,6 +1,7 @@
 // xai946fc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai946fc0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai946fc0e {
 namespace {
@@ -217,6 +218,10 @@ x32::Rep rows[] = {
     {0x996120, "auto_ai", "BotConditionTimed_DestructBody", GAME_MEMBER(BotConditionTimed_DestructBody)},
     {0x9961B0, "auto_ai", "BotConditionSimpleTimed_Test", GAME_MEMBER(BotConditionSimpleTimed_Test)},
 };
+extern "C" const x32::Fn k3a_0094C830 = GAME_MEMBER(spawn_manager_send_spawn_request); extern "C" void k3_0094C830(x32::Cpu& c) { k3a_0094C830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009523C0 = GAME_MEMBER(ShipAi_RangeCurvePeak); extern "C" void k3_009523C0(x32::Cpu& c) { k3a_009523C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00952530 = GAME_MEMBER(ShipAi_RangeCurveEffectiveRange); extern "C" void k3_00952530(x32::Cpu& c) { k3a_00952530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00954940 = GAME_MEMBER(ShipAi_RangeCurveClear); extern "C" void k3_00954940(x32::Cpu& c) { k3a_00954940(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

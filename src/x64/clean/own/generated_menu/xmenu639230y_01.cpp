@@ -1,6 +1,7 @@
 // xmenu639230y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu639230y_calls.h"
+#include "../weapons/parts/weapon_groups.h"
 
 namespace game::xmenu639230y {
 namespace {
@@ -183,6 +184,15 @@ void InGameHudRootScreen_UpdateUnitRowWidgets(InGameHudRootScreen* self) {
                             }
                             case 5: {
                                 exe::NativeString_AssignCString(advance(&string4, 16), kText_ingame_selector_depthcharge);
+                                value = 0u;
+                                assign = nullptr;
+                                leave = true;
+                                leave2 = true;
+                                break;
+                            }
+                            case 6:
+                            case 7: {   // missile groups (msl_groups 16/12): "^ANTI-SHIP  <type>" / "^SAM  <type>", shown as written
+                                if (const char* text = weapon_groups::missileHudText(addressOf(child_50))) exe::NativeString_AssignCString(advance(&string4, 16), addressOf(text));
                                 value = 0u;
                                 assign = nullptr;
                                 leave = true;

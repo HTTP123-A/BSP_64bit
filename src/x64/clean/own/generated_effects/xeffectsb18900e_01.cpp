@@ -1,6 +1,7 @@
 // xeffectsb18900e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb18900e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb18900e {
 namespace {
@@ -300,6 +301,11 @@ x32::Rep rows[] = {
     {0xB2FA10, "auto_effects", "MaterialEffectCacheEntry_DestroyStorage", GAME_MEMBER(MaterialEffectCacheEntry_DestroyStorage)},
     {0xB2FD10, "auto_effects", "MaterialEffectCacheEntry_CopyConstruct", GAME_MEMBER(MaterialEffectCacheEntry_CopyConstruct)},
 };
+extern "C" const x32::Fn k3a_00B18900 = GAME_MEMBER(Material_ConstructWithEffect); extern "C" void k3_00B18900(x32::Cpu& c) { k3a_00B18900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B18EB0 = GAME_MEMBER(MaterialEffectBase_Destroy); extern "C" void k3_00B18EB0(x32::Cpu& c) { k3a_00B18EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B18F70 = GAME_MEMBER(MaterialEffect_AssignName); extern "C" void k3_00B18F70(x32::Cpu& c) { k3a_00B18F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B2FA10 = GAME_MEMBER(MaterialEffectCacheEntry_DestroyStorage); extern "C" void k3_00B2FA10(x32::Cpu& c) { k3a_00B2FA10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B2FD10 = GAME_MEMBER(MaterialEffectCacheEntry_CopyConstruct); extern "C" void k3_00B2FD10(x32::Cpu& c) { k3a_00B2FD10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

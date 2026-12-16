@@ -1,6 +1,7 @@
 // xeffectsb84d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb84d40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb84d40e {
 namespace {
@@ -100,6 +101,11 @@ x32::Rep rows[] = {
     {0xB84E40, "auto_effects", "FogOwner_LoadScalar90_X87", GAME_MEMBER(FogOwner_LoadScalar90_X87)},
     {0xB84E50, "auto_effects", "SystemFogOwner_Construct", GAME_MEMBER(SystemFogOwner_Construct)},
 };
+extern "C" const x32::Fn k3a_00B84D40 = GAME_MEMBER(SystemFogOwner_SetScalar78); extern "C" void k3_00B84D40(x32::Cpu& c) { k3a_00B84D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84E20 = GAME_MEMBER(FogOwner_LoadScalar88_X87); extern "C" void k3_00B84E20(x32::Cpu& c) { k3a_00B84E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84E30 = GAME_MEMBER(FogOwner_LoadScalar8C_X87); extern "C" void k3_00B84E30(x32::Cpu& c) { k3a_00B84E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84E40 = GAME_MEMBER(FogOwner_LoadScalar90_X87); extern "C" void k3_00B84E40(x32::Cpu& c) { k3a_00B84E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84E50 = GAME_MEMBER(SystemFogOwner_Construct); extern "C" void k3_00B84E50(x32::Cpu& c) { k3a_00B84E50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

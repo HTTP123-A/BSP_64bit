@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h93b300_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h93b300 {
 namespace {
@@ -11,6 +12,7 @@ void function_93B300(s32 first, s32 end, u32, u32) {
 x32::Rep rows[] = {
     {0x93B300, "auto_ships", "function_93B300", GAME_REGISTERS(function_93B300)},
 };
+extern "C" const x32::Fn k3a_0093B300 = GAME_REGISTERS(function_93B300); extern "C" void k3_0093B300(x32::Cpu& c) { k3a_0093B300(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

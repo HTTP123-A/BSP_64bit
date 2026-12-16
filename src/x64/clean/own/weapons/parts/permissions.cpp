@@ -4,8 +4,8 @@
 namespace weapons::permissions {
 namespace calls {
 using namespace weapons::calls;
-constexpr u32 kSetCursor = 0x7AE060, kCurrentOrder = 0x71BE40, kMoveStep = 0x876020, kBuildBase = 0x721280, kApplyBase = 0x721890, kStateTable = 0xCFDBA8;
-constexpr u32 kTargetOrder = 0xE092C8, kTargetRank = 0xE19BF8;
+constexpr u32 kSetCursor = game::exe::fn::path::setCursor, kCurrentOrder = game::exe::fn::director::currentOrder, kMoveStep = game::exe::fn::step::move, kBuildBase = game::exe::fn::director::buildBase, kApplyBase = game::exe::fn::director::applyBase, kStateTable = game::exe::vtable::DirectorStateMessage;
+constexpr u32 kTargetOrder = game::exe::var::targetOrders, kTargetRank = game::exe::var::targetRanks;
 }  // namespace calls
 namespace {
 u32 setPathPoint(const Director* d, s32 point) { return call(calls::kSetCursor, d->paths[0]->cursor, {point}); }

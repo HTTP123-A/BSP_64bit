@@ -1,6 +1,7 @@
 // xnetwork859c60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork859c60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork859c60e {
 namespace {
@@ -252,6 +253,10 @@ x32::Rep rows[] = {
     {0x8DC6D0, "auto_network", "SessionMessage56_MatchesType", GAME_MEMBER(SessionMessage56_MatchesType)},
     {0x8DC700, "auto_network", "SessionMessage56_Write", GAME_MEMBER(SessionMessage56_Write)},
 };
+extern "C" const x32::Fn k3a_008869F0 = GAME_MEMBER(variant_set_int); extern "C" void k3_008869F0(x32::Cpu& c) { k3a_008869F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DC6A0 = GAME_MEMBER(SessionMessage56_Construct); extern "C" void k3_008DC6A0(x32::Cpu& c) { k3a_008DC6A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00859C60 = GAME_MEMBER(Unit_IsDamaged); extern "C" void k3_00859C60(x32::Cpu& c) { k3a_00859C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008849A0 = GAME_MEMBER(clear_four_dwords); extern "C" void k3_008849A0(x32::Cpu& c) { k3a_008849A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

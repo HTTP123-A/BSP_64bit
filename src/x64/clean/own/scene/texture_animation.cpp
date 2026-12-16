@@ -1,5 +1,6 @@
 // texture_animation.cpp - textures that change with time. shaderfx\animtextures.lua names their pictures:  AnimatedTexture = { Fire = { FPS = 15, Textures = { "fire1.dds", "fire2.dds" } } }
 #include "textures.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 
 namespace game {
@@ -10,7 +11,7 @@ constexpr u32 kTable = 0xD79B54, kBaseTable = 0xD5E554;
 // ---- values of a Lua script, in the game's own wrapper
 class LuaValue {
 public:
-    LuaValue() { call(0xB65F50, this); }
+    LuaValue() { callVia<u32>(k3_00B65F50, 0xB65F50, this); }
     LuaValue(const LuaValue& table, const char* name) { const OwnedString low{name}; call(0xB67800, &table, {this, low.text()}); }
     LuaValue(const LuaValue& table, const String& name) { call(0xB68100, &table, {this, &name}); }
     struct Globals { const void* script; };
@@ -21,8 +22,8 @@ public:
     float number() const { return callFloat(0xB66270, this); }
     bool isInteger() const { return call<bool>(0xB66A60, this); }
     const char* text() const { return call<const char*>(0xB662B0, this); }
-    bool isOver(const LuaValue& key) const { return call<bool>(0xB66420, this, {&key}); }      // after first() and next(): no more pair
-    void first(LuaValue& key, LuaValue& value) const { call(0xB67080, this, {&key, &value}); }
+    bool isOver(const LuaValue& key) const { return callVia<bool>(k3_00B66420, 0xB66420, this, {&key}); }      // after first() and next(): no more pair
+    void first(LuaValue& key, LuaValue& value) const { callVia<u32>(k3_00B67080, 0xB67080, this, {&key, &value}); }
     void next(LuaValue& key, LuaValue& value) const { call(0xB67190, this, {&key, &value}); }
 private:
     u32 fields_[5];

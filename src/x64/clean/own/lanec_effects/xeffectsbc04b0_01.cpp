@@ -105,7 +105,7 @@ s32 function_BC9770(Object_2* self, u8* to, s32 arg1) {
 s32 function_BC97B0(s32 extra, Object_4* object) {
     auto* child_1C = object->field_1C.get();
     if (child_1C->field_2C == 0) {
-        const s32 result = call<s32>(u32(object->field_20), object->field_28, {1});
+        const s32 result = callRegisters<s32>(u32(object->field_20), object->field_28, 1u << s32(child_1C->field_1C & 0x1Fu), {1});     // zalloc(opaque, 1 << wbits, 1): items in edx (was 0 -> malloc(0), the inflate window overran the heap)
         child_1C->field_2C = result;
         if (result == 0) return 1;
     }
@@ -149,7 +149,7 @@ s32 function_BCACB0(Object_2* self) {
         if (child_1C) {
             const s32 value_24 = self->field_24;
             if (value_24 != 0) {
-                if (child_1C->field_2C != 0) call(u32(value_24), self->field_28);
+                if (child_1C->field_2C != 0) callRegisters(u32(value_24), self->field_28, child_1C->field_2C);       // zfree(opaque, window): the block in edx
                 callRegisters(u32(self->field_24), self->field_28, self->field_1C);
                 self->field_1C.address = 0;
                 return 0;

@@ -1,6 +1,7 @@
 // xai9fb190e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9fb190e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9fb190e {
 namespace {
@@ -550,6 +551,16 @@ x32::Rep rows[] = {
     {0x9FD050, "auto_ai", "BotApproach_RefreshPathLeg", GAME_MEMBER(BotApproach_RefreshPathLeg)},
     {0x9FD0E0, "auto_ai", "PilotBot_OpportunisticRocketTick", GAME_MEMBER(PilotBot_OpportunisticRocketTick)},
 };
+extern "C" const x32::Fn k3a_009FB190 = GAME_MEMBER(BotApproachTargetRef_BindTarget); extern "C" void k3_009FB190(x32::Cpu& c) { k3a_009FB190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FB3E0 = GAME_MEMBER(BotApproachTargetRef_ConstructFromStream); extern "C" void k3_009FB3E0(x32::Cpu& c) { k3a_009FB3E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FB5E0 = GAME_MEMBER(BotApproachTargetRef_SetTarget); extern "C" void k3_009FB5E0(x32::Cpu& c) { k3a_009FB5E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FB700 = GAME_MEMBER(PilotBot_PitchForAltitude); extern "C" void k3_009FB700(x32::Cpu& c) { k3a_009FB700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FB800 = GAME_MEMBER(PilotBot_CommandPitchFromAltitude); extern "C" void k3_009FB800(x32::Cpu& c) { k3a_009FB800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FBA50 = GAME_MEMBER(PilotBot_CommandCruiseAltitude); extern "C" void k3_009FBA50(x32::Cpu& c) { k3a_009FBA50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FC1C0 = GAME_MEMBER(BotPathLegManager_Remove); extern "C" void k3_009FC1C0(x32::Cpu& c) { k3a_009FC1C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FD050 = GAME_MEMBER(BotApproach_RefreshPathLeg); extern "C" void k3_009FD050(x32::Cpu& c) { k3a_009FD050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FD0E0 = GAME_MEMBER(PilotBot_OpportunisticRocketTick); extern "C" void k3_009FD0E0(x32::Cpu& c) { k3a_009FD0E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FCEF0 = GAME_MEMBER(PilotBot_OpportunisticRocketConstruct); extern "C" void k3_009FCEF0(x32::Cpu& c) { k3a_009FCEF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

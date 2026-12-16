@@ -1,5 +1,6 @@
 // turrets.cpp - the angles of a turret: at the start of a mission, at rest, towards a place, and as another computer reports them.
 #include "guns_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::guns {
 namespace {
@@ -73,7 +74,7 @@ void setUp(Gun* gun) {
         const Vec3 forward = gun->yawNode->local.forward;
         const float yaw = std::atan2(-forward.x, forward.z), pitch = std::atan2(forward.y, forward.z);
         const Sector along{kMayTurn | kMayFire, {}, yaw, yaw, pitch, pitch};
-        call(0x7F5A10, mount, {&along});
+        callVia<u32>(k3_007F5A10, calls::kCutSector, mount, {&along});
     }
     const auto* saved = reinterpret_cast<const Ref<SavedState>*>(&gun->unknown61[0xC0 - 0x61])->get();
     if (saved && saved->kind == 2) jumpTo(gun, *reinterpret_cast<const Angles*>(saved->data.get() + 0x118));
@@ -143,6 +144,13 @@ x32::Rep rows[] = {
     {0x85C3F0, "weapon_turrets", "turnAround", GAME_REGISTERS(turnAround)},
     {0x955830, "weapon_turrets", "anglesTo", GAME_REGISTERS(anglesTo)},
 };
+extern "C" const x32::Fn k3a_0080E290 = GAME_MEMBER(aimAllToRest); extern "C" void k3_0080E290(x32::Cpu& c) { k3a_0080E290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00859830 = GAME_MEMBER(noteAim); extern "C" void k3_00859830(x32::Cpu& c) { k3a_00859830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085A9A0 = GAME_MEMBER(reaches); extern "C" void k3_0085A9A0(x32::Cpu& c) { k3a_0085A9A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085AD00 = GAME_MEMBER(aimToRest); extern "C" void k3_0085AD00(x32::Cpu& c) { k3a_0085AD00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085B0F0 = GAME_MEMBER(setAngles); extern "C" void k3_0085B0F0(x32::Cpu& c) { k3a_0085B0F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085C3F0 = GAME_REGISTERS(turnAround); extern "C" void k3_0085C3F0(x32::Cpu& c) { k3a_0085C3F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00955830 = GAME_REGISTERS(anglesTo); extern "C" void k3_00955830(x32::Cpu& c) { k3a_00955830(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::guns

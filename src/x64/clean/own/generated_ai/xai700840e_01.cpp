@@ -1,6 +1,7 @@
 // xai700840e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai700840e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai700840e {
 namespace {
@@ -264,6 +265,13 @@ x32::Rep rows[] = {
     {0x70D0C0, "auto_ai", "UnitGroup_SetLeader", GAME_MEMBER(UnitGroup_SetLeader)},
     {0x70D0F0, "auto_ai", "UnitGroup_GetSpeedCeiling", GAME_MEMBER(UnitGroup_GetSpeedCeiling)},
 };
+extern "C" const x32::Fn k3a_00700A20 = GAME_MEMBER(DummyTarget_Construct); extern "C" void k3_00700A20(x32::Cpu& c) { k3a_00700A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00701170 = GAME_MEMBER(DummyTargetVehicle_Create); extern "C" void k3_00701170(x32::Cpu& c) { k3a_00701170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D0C0 = GAME_MEMBER(UnitGroup_SetLeader); extern "C" void k3_0070D0C0(x32::Cpu& c) { k3a_0070D0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D030 = GAME_MEMBER(UnitGroup_IndexOfMember); extern "C" void k3_0070D030(x32::Cpu& c) { k3a_0070D030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D070 = GAME_MEMBER(UnitGroup_MemberRecordAt); extern "C" void k3_0070D070(x32::Cpu& c) { k3a_0070D070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D080 = GAME_MEMBER(UnitGroup_FindMemberRecord); extern "C" void k3_0070D080(x32::Cpu& c) { k3a_0070D080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D0F0 = GAME_MEMBER(UnitGroup_GetSpeedCeiling); extern "C" void k3_0070D0F0(x32::Cpu& c) { k3a_0070D0F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

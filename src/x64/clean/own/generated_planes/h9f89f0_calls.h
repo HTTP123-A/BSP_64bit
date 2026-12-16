@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h9f89f0_types.h"
 
 namespace game::h9f89f0 {
@@ -16,9 +17,9 @@ constexpr u32 kText_targetScript = 0xD21C3C;   // "Scripts\\datatables\\Squadron
 constexpr u32 kText_d = 0xCE3A34;   // "%d"
 inline Ref<char>* const classNames = &global<Ref<char>>(0xE0CD80);
 namespace exe {
-template <class... A> s32 FormatString4(A... a) { return call<s32>(0x9F6F40, 0, {Word(a)...}); }
+template <class... A> s32 FormatString4(A... a) { return callVia<s32>(k3_009F6F40, 0x9F6F40, 0, {Word(a)...}); }
 inline s32 ClassList_Add(Word self, Word a1) { return call<s32>(0x9F8960, self, {a1}); }
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
 inline bool LuaObject_IsString(Word self) { return call<bool>(0xB660A0, self); }
 inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }

@@ -1,5 +1,6 @@
 // by hand: like, 15.12.2026; the judge: proven
 #include "h9c8c70_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9c8c70 {
 namespace {
@@ -13,6 +14,7 @@ s32 BotTask_MakeTorpedo(BotTask* self, s32 extra) {
 x32::Rep rows[] = {
     {0x9C8C70, "auto_ai", "BotTask_MakeTorpedo", GAME_REGISTERS(BotTask_MakeTorpedo)},
 };
+extern "C" const x32::Fn k3a_009C8C70 = GAME_REGISTERS(BotTask_MakeTorpedo); extern "C" void k3_009C8C70(x32::Cpu& c) { k3a_009C8C70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

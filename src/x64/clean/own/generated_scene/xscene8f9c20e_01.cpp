@@ -1,6 +1,7 @@
 // xscene8f9c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8f9c20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene8f9c20e {
@@ -273,6 +274,11 @@ x32::Rep rows[] = {
     {0x9039D0, "auto_scene", "World_LandscapeAt", enter_9039D0},
     {0x903BC0, "auto_scene", "World_SegmentBlockedByGround", GAME_MEMBER(World_SegmentBlockedByGround)},
 };
+extern "C" const x32::Fn k3a_008F9C20 = GAME_REGISTERS(function_8F9C20); extern "C" void k3_008F9C20(x32::Cpu& c) { k3a_008F9C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F9C90 = GAME_REGISTERS(function_8F9C90); extern "C" void k3_008F9C90(x32::Cpu& c) { k3a_008F9C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FB890 = GAME_REGISTERS(Entity_IsLiveOtherParty); extern "C" void k3_008FB890(x32::Cpu& c) { k3a_008FB890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009035E0 = GAME_MEMBER(SceneNode_DestroySubtree); extern "C" void k3_009035E0(x32::Cpu& c) { k3a_009035E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00903BC0 = GAME_MEMBER(World_SegmentBlockedByGround); extern "C" void k3_00903BC0(x32::Cpu& c) { k3a_00903BC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

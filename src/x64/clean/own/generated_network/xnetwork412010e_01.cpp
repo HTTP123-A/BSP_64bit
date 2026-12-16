@@ -1,6 +1,7 @@
 // xnetwork412010e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork412010e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork412010e {
@@ -305,6 +306,10 @@ x32::Rep rows[] = {
     {0xCE09D7, "auto_network", "XLivePipeGlobals_CleanupFrameValue", GAME_STDCALL(XLivePipeGlobals_CleanupFrameValue)},
     {0xCE09E8, "auto_network", "XLivePipeGlobals_CleanupKey", GAME_STDCALL(XLivePipeGlobals_CleanupKey)},
 };
+extern "C" const x32::Fn k3a_0041FCF0 = GAME_STDCALL(function_41FCF0); extern "C" void k3_0041FCF0(x32::Cpu& c) { k3a_0041FCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043B9C0 = GAME_MEMBER(SurfaceProbe_Kind6AboveWater); extern "C" void k3_0043B9C0(x32::Cpu& c) { k3a_0043B9C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004EB5A0 = GAME_REGISTERS(SceneRecord_ReadWaterBeamParticles); extern "C" void k3_004EB5A0(x32::Cpu& c) { k3a_004EB5A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00412010 = GAME_REGISTERS(Grid_StepDirection8); extern "C" void k3_00412010(x32::Cpu& c) { k3a_00412010(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

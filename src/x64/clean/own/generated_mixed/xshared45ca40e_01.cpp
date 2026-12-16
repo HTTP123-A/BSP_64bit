@@ -1,6 +1,7 @@
 // xshared45ca40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared45ca40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared45ca40e {
 namespace {
@@ -130,6 +131,9 @@ x32::Rep rows[] = {
     {0x475D20, "auto_mixed", "function_475D20", GAME_MEMBER(function_475D20)},
     {0x47B0C0, "auto_mixed", "VehicleVisualClassRegistry_Index", GAME_MEMBER(VehicleVisualClassRegistry_Index)},
 };
+extern "C" const x32::Fn k3a_004704B0 = GAME_MEMBER(HitRecord_Destroy); extern "C" void k3_004704B0(x32::Cpu& c) { k3a_004704B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00470B80 = GAME_MEMBER(Memory_AllocZeroed); extern "C" void k3_00470B80(x32::Cpu& c) { k3a_00470B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047B0C0 = GAME_MEMBER(VehicleVisualClassRegistry_Index); extern "C" void k3_0047B0C0(x32::Cpu& c) { k3a_0047B0C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

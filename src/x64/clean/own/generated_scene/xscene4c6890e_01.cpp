@@ -1,6 +1,7 @@
 // xscene4c6890e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4c6890e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4c6890e {
 namespace {
@@ -243,6 +244,11 @@ x32::Rep rows[] = {
     {0x4CB220, "auto_scene", "GameReferenceSlots_ResizeActualStorage", GAME_MEMBER(GameReferenceSlots_ResizeActualStorage)},
     {0x4CCB00, "auto_scene", "function_4CCB00", GAME_MEMBER(function_4CCB00)},
 };
+extern "C" const x32::Fn k3a_004C6890 = GAME_MEMBER(Game_SelectSceneRecord); extern "C" void k3_004C6890(x32::Cpu& c) { k3a_004C6890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C80A0 = GAME_MEMBER(function_4C80A0); extern "C" void k3_004C80A0(x32::Cpu& c) { k3a_004C80A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C8900 = GAME_MEMBER(Game_ClearSceneRecords); extern "C" void k3_004C8900(x32::Cpu& c) { k3a_004C8900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CB220 = GAME_MEMBER(GameReferenceSlots_ResizeActualStorage); extern "C" void k3_004CB220(x32::Cpu& c) { k3a_004CB220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CCB00 = GAME_MEMBER(function_4CCB00); extern "C" void k3_004CCB00(x32::Cpu& c) { k3a_004CCB00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

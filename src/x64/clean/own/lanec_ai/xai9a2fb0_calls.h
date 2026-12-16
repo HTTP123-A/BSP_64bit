@@ -1,6 +1,7 @@
 // xai9a2fb0_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xai9a2fb0_types.h"
 
 namespace game::xai9a2fb0 {
@@ -44,13 +45,13 @@ inline float& g_F8A418 = global<float>(0xF8A418);
 inline u8& g_F8A41C = global<u8>(0xF8A41C);
 namespace exe {
 inline s32 function_99B6E0() { return call<s32>(0x99B6E0, 0); }
-inline s32 BotTaskCloseToShip_ConstructFromStream(Word self, Word a1, Word a2) { return call<s32>(0x9A2E50, self, {a1, a2}); }
+inline s32 BotTaskCloseToShip_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009A2E50, 0x9A2E50, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
 inline Object_16* DebugFeatureOwner_GetSingleton(Word self) { return call<Object_16*>(0x51F460, self); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline Unit* Unit_RequestOrdnanceRelease(Word self) { return call<Unit*>(0x7BBBA0, self); }
-inline Object_11* DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegisters<Object_11*>(0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline Unit* Unit_RequestOrdnanceRelease(Word self) { return callVia<Unit*>(k3_007BBBA0, 0x7BBBA0, self); }
+inline Object_11* DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegistersVia<Object_11*>(k3_0085F990, 0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline Object_11* DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<Object_11*>(0x860BE0, self, edx_, {a1, a2, a3}); }
 }
 }

@@ -1,0 +1,1 @@
+   Creating library C:\BSP\Battlestation Pacifics\MOD\agents\sub\k2b_wt\k3\link_b2\boot.lib and object C:\BSP\Battlestation Pacifics\MOD\agents\sub\k2b_wt\k3\link_b2\boot.exp

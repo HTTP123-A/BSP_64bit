@@ -1,5 +1,6 @@
 // hit_accuracy.cpp - how good a shooter hits: tables of the settings by kind of weapon, distance and skill. The place to tune the computer's aim.
 #include "shots_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::shots {
 namespace {
@@ -120,6 +121,12 @@ x32::Rep rows[] = {
     {0x901BA0, "weapon_accuracy", "torpedoAttackRange", GAME_MEMBER(torpedoAttackRange)},
     {0x95DC40, "weapon_accuracy", "stepSpread", GAME_MEMBER(stepSpread)},
 };
+extern "C" const x32::Fn k3a_00827F70 = GAME_MEMBER(isSmallCraft); extern "C" void k3_00827F70(x32::Cpu& c) { k3a_00827F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00828EC0 = GAME_MEMBER(isFastSmallCraft); extern "C" void k3_00828EC0(x32::Cpu& c) { k3a_00828EC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008386F0 = GAME_MEMBER(accuracyOf); extern "C" void k3_008386F0(x32::Cpu& c) { k3a_008386F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008527A0 = GAME_MEMBER(canUseDeckGun); extern "C" void k3_008527A0(x32::Cpu& c) { k3a_008527A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00901BA0 = GAME_MEMBER(torpedoAttackRange); extern "C" void k3_00901BA0(x32::Cpu& c) { k3a_00901BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00836EF0 = GAME_MEMBER(setDefaults); extern "C" void k3_00836EF0(x32::Cpu& c) { k3a_00836EF0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::shots

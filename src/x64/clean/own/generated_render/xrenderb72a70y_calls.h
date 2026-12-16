@@ -1,6 +1,7 @@
 // xrenderb72a70y_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrenderb72a70y_types.h"
 
 namespace game::xrenderb72a70y {
@@ -19,13 +20,13 @@ inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>
 inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
 inline s32 DrawSection_ClearVertexStreams(Word self) { return call<s32>(0xB86550, self); }
 inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
-inline s32 Material_ReadLightingSettingsField(Word a1, Word a2) { return call<s32>(0xB937A0, 0, {a1, a2}); }
+inline s32 Material_ReadLightingSettingsField(Word a1, Word a2) { return callVia<s32>(k3_00B937A0, 0xB937A0, 0, {a1, a2}); }
 inline s32 Material_ReadTextureField(Word a1, Word a2) { return call<s32>(0xB93D30, 0, {a1, a2}); }
-inline float StructuredNode_ReadFloat(Word self) { return callFloat(0xBE99D0, self); }
+inline float StructuredNode_ReadFloat(Word self) { return callFloatVia(k3_00BE99D0, 0xBE99D0, self); }
 inline s32 StructuredNode_ReadDwordSlot38(Word self) { return call<s32>(0xBE99F0, self); }
-inline s32 StructuredNode_SkipAndDetach(Word self) { return call<s32>(0xBE9C40, self); }
+inline s32 StructuredNode_SkipAndDetach(Word self) { return callVia<s32>(k3_00BE9C40, 0xBE9C40, self); }
 inline s32 StructuredNodeHandle_Release(Word self) { return call<s32>(0xBE9ED0, self); }
-inline s32 StructuredNodeHandle_ReadString(Word self, Word a1) { return call<s32>(0xBEA010, self, {a1}); }
+inline s32 StructuredNodeHandle_ReadString(Word self, Word a1) { return callVia<s32>(k3_00BEA010, 0xBEA010, self, {a1}); }
 inline s32 StructuredNode_CreateChild(Word self, Word a1) { return call<s32>(0xBEA680, self, {a1}); }
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }

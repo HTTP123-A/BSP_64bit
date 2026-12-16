@@ -1,5 +1,6 @@
 // director_run.cpp - how the orders of a unit run: the start of an order, the fixed step, and the life of a director.
 #include "director_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons {
 namespace {
@@ -206,6 +207,9 @@ x32::Rep rows[] = {
     {0x8366D0, "weapon_director", "construct", GAME_MEMBER(construct)},
     {0x836920, "weapon_director", "step", GAME_MEMBER(step)},
 };
+extern "C" const x32::Fn k3a_00835F10 = GAME_MEMBER(destruct); extern "C" void k3_00835F10(x32::Cpu& c) { k3a_00835F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008363E0 = GAME_MEMBER(constructBase); extern "C" void k3_008363E0(x32::Cpu& c) { k3a_008363E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008366D0 = GAME_MEMBER(construct); extern "C" void k3_008366D0(x32::Cpu& c) { k3a_008366D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace weapons

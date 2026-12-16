@@ -1,10 +1,11 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ha78ec0_types.h"
 
 namespace game::ha78ec0 {
 
 namespace exe {
 inline DialogChannelRecord* DialogChannelRecord_Construct(Word self) { return call<DialogChannelRecord*>(0xA77F80, self); }
-inline void DialogChannelRecords_Reserve(Word self, Word a1) { call(0xA78DC0, self, {a1}); }
+inline void DialogChannelRecords_Reserve(Word self, Word a1) { callVia<u32>(k3_00A78DC0, 0xA78DC0, self, {a1}); }
 }
 }

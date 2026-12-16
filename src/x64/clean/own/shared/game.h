@@ -84,7 +84,10 @@ inline float callVirtualFloat(const void* object, int slot, std::initializer_lis
 template <class T> void setRef(Ref<T>& place, T* to) { place.address = addressOf(to); }
 
 // ---- tables of replaced functions
-template <x32::Conv CONVENTION, auto FUNCTION> constexpr x32::Fn entryOf() { return &x32::FnT<decltype(FUNCTION)>::template adapt<CONVENTION, FUNCTION>; }
+template <x32::Conv CONVENTION, auto FUNCTION> constexpr x32::Fn entryOf() {
+    static_assert(!x32::FnT<decltype(FUNCTION)>::kStructByValue, "a structure larger than 8 bytes by value: take it by reference (const T&), see by_address in entry.h");
+    return &x32::FnT<decltype(FUNCTION)>::template adapt<CONVENTION, FUNCTION>;
+}
 // a member function of a C++ struct: references and structs by value are allowed.   {0x812090, "units", "velocity", GAME_METHOD(&Unit::velocity)}
 namespace detail {
 template <class P> using Passed = std::conditional_t<std::is_reference_v<P>, std::remove_reference_t<P>*, std::conditional_t<std::is_class_v<P>, P&, P>>;

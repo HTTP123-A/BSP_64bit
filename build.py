@@ -101,6 +101,9 @@ def main():
         want = {a.replace('\\', '/') for a in args[args.index('--only') + 1:]}; U = [u for u in program() + renderer() + films() if u.source in want]; [os.path.exists(u.object) and os.remove(u.object) for u in U]; return compile_all(U)
     for d in ('out/obj', 'out/bin/renderer'): os.makedirs(d, exist_ok=True)
     python('tools/build/exe_names.py', 'check')                            # names of the game program: headers up to date, no new raw address
+    python('tools/faultsim/abi/abi_check.py', '--out', 'out/abi_check.tsv', *(['--strict'] if os.environ.get('FS_ABI_STRICT') else []))   # fault sim B: 8-byte members in structs the exe reads, structs > 8 bytes by value (report; FS_ABI_STRICT=1 stops)
+    python('tools/faultsim/abi/regargs_check.py', 'out/ref/bsp_hybrid.exe', 'src/x64/clean/own') if os.path.exists('out/ref/bsp_hybrid.exe') and os.environ.get('FS_ABI_STRICT') else None   # fault sim B: indirect calls that drop edx (0xBCCB20 class)
+    python('tools/faultsim/abi/conv_check.py', 'out/ref/bsp_hybrid.exe', 'src/x64/clean/own') if os.path.exists('out/ref/bsp_hybrid.exe') and os.environ.get('FS_ABI_STRICT') else None   # fault sim B: convention of each call into the exe vs the callee's machine code
     game_code(); U = program(); R = renderer(); B = films(); compile_all(U + R + B)
     if max(mtime(u.object) for u in U) > mtime('out/bin/bsp64.exe'):
         link('out/bin/bsp64.exe', [u.object for u in U] + [l + '.lib' for l in LIBS], '/DEBUG', '/PDB:out/bin/bsp64.pdb', '/STACK:67108864', '/BASE:0x3F0000', '/FIXED', '/DYNAMICBASE:NO', '/MAP:out/obj/bsp64.map', '/INCREMENTAL:NO', '/OPT:NOREF,NOICF', rsp='out/obj/bsp64.rsp')

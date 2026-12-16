@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h48a6d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h48a6d0 {
 namespace {
@@ -271,6 +272,7 @@ void LandingTroop_TickFakeEffects(LandingTroop* self, float x1) {
 x32::Rep rows[] = {
     {0x48A6D0, "auto_effects", "LandingTroop_TickFakeEffects", GAME_MEMBER(LandingTroop_TickFakeEffects)},
 };
+extern "C" const x32::Fn k3a_0048A6D0 = GAME_MEMBER(LandingTroop_TickFakeEffects); extern "C" void k3_0048A6D0(x32::Cpu& c) { k3a_0048A6D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

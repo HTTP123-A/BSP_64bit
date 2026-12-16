@@ -1,6 +1,7 @@
 // xcamera_and_inputa95890e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa95890e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa95890e {
 namespace {
@@ -325,6 +326,10 @@ x32::Rep rows[] = {
     {0xA98030, "auto_camera_and_input", "InputDeviceManager_OnDeviceEnumerated", GAME_STDCALL(InputDeviceManager_OnDeviceEnumerated)},
     {0xA982B0, "auto_camera_and_input", "InputDeviceManager_EnumDevicesCallbackA", enter_A982B0},
 };
+extern "C" const x32::Fn k3a_00A95890 = GAME_MEMBER(GamepadForce_ClearRequests); extern "C" void k3_00A95890(x32::Cpu& c) { k3a_00A95890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A95CB0 = GAME_STDCALL(GamepadForce_ClearAllChannels); extern "C" void k3_00A95CB0(x32::Cpu& c) { k3a_00A95CB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A95D70 = GAME_MEMBER(GamepadInputDevice_Initialize_Provisional); extern "C" void k3_00A95D70(x32::Cpu& c) { k3a_00A95D70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A962F0 = GAME_MEMBER(KeyboardInputDevice_InitializeState_Provisional); extern "C" void k3_00A962F0(x32::Cpu& c) { k3a_00A962F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

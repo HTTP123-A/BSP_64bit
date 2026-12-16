@@ -1,6 +1,7 @@
 // xsound5b9050e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound5b9050e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound5b9050e {
 namespace {
@@ -199,6 +200,9 @@ x32::Rep rows[] = {
     {0x5B9490, "auto_sound", "VoicePanel_ResetRows", GAME_MEMBER(VoicePanel_ResetRows)},
     {0x5B94D0, "auto_sound", "VoicePanel_BeginRecord", GAME_MEMBER(VoicePanel_BeginRecord)},
 };
+extern "C" const x32::Fn k3a_005B9050 = GAME_MEMBER(VoiceManager_StartClip); extern "C" void k3_005B9050(x32::Cpu& c) { k3a_005B9050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005B9300 = GAME_MEMBER(VoiceManager_StartScheduledRecord); extern "C" void k3_005B9300(x32::Cpu& c) { k3a_005B9300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005B93D0 = GAME_MEMBER(VoiceManager_AdmitScheduledRecord); extern "C" void k3_005B93D0(x32::Cpu& c) { k3a_005B93D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

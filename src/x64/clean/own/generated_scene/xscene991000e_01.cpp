@@ -1,6 +1,7 @@
 // xscene991000e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene991000e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene991000e {
 namespace {
@@ -239,6 +240,15 @@ x32::Rep rows[] = {
     {0x9BE140, "auto_scene", "MoveToTargetEntity_GetEntity", GAME_MEMBER(MoveToTargetEntity_GetEntity)},
     {0x9FA510, "auto_scene", "GGame_WorldEdgeOverrun", GAME_MEMBER(GGame_WorldEdgeOverrun)},
 };
+extern "C" const x32::Fn k3a_00991000 = GAME_MEMBER(std_ios_base_clear); extern "C" void k3_00991000(x32::Cpu& c) { k3a_00991000(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00991150 = GAME_MEMBER(function_991150); extern "C" void k3_00991150(x32::Cpu& c) { k3a_00991150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009916C0 = GAME_MEMBER(std_facet_ctor); extern "C" void k3_009916C0(x32::Cpu& c) { k3a_009916C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009919D0 = GAME_CDECL(std_facet_Getcat); extern "C" void k3_009919D0(x32::Cpu& c) { k3a_009919D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00991A40 = GAME_MEMBER(std_basic_ostream_flush); extern "C" void k3_00991A40(x32::Cpu& c) { k3a_00991A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00992370 = GAME_MEMBER(std_basic_filebuf_open); extern "C" void k3_00992370(x32::Cpu& c) { k3a_00992370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00994770 = GAME_STDCALL(ContentPath_Compose); extern "C" void k3_00994770(x32::Cpu& c) { k3a_00994770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B1E30 = GAME_MEMBER(LandTarget_IsKind9); extern "C" void k3_009B1E30(x32::Cpu& c) { k3a_009B1E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FA510 = GAME_MEMBER(GGame_WorldEdgeOverrun); extern "C" void k3_009FA510(x32::Cpu& c) { k3a_009FA510(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

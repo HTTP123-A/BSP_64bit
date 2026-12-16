@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h59aa40_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h59aa40 {
 namespace {
@@ -16,6 +17,7 @@ float Math_PiecewiseLerp4(float k0, float k1, float k2, float k3, float t) {
 x32::Rep rows[] = {
     {0x59AA40, "auto_menu", "Math_PiecewiseLerp4", GAME_STDCALL(Math_PiecewiseLerp4)},
 };
+extern "C" const x32::Fn k3a_0059AA40 = GAME_STDCALL(Math_PiecewiseLerp4); extern "C" void k3_0059AA40(x32::Cpu& c) { k3a_0059AA40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

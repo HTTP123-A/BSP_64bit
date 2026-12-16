@@ -4,7 +4,7 @@
 
 namespace weapons::racks {
 namespace calls {
-constexpr u32 kEndLua = 0xB67700, kSavedData = 0x9238A0, kReaderTable = 0xCE44FC, kAppendLua = 0x442220, kEnterKey = 0xBD8E20, kReadField = 0xBD6830, kLeaveKey = 0xBD7A20, kEndReader = 0x441A20;
+constexpr u32 kEndLua = game::exe::fn::lua::end, kSavedData = game::exe::fn::saved::data, kReaderTable = game::exe::vtable::LuaReader, kAppendLua = game::exe::fn::saved::appendLua, kEnterKey = game::exe::fn::saved::enterKey, kReadField = game::exe::fn::saved::readField, kLeaveKey = game::exe::fn::saved::leaveKey, kEndReader = game::exe::fn::saved::endReader;
 }
 struct LuaValue {
     u32 words[5];

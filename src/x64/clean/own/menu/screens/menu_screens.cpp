@@ -1,5 +1,7 @@
 // menu_screens.cpp - the short functions of the screens outside a battle: main menu, options, controls, library, questions, errors; and the managers that run them.
 #include "../menu.h"
+#include "../../shared/limits.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -37,7 +39,7 @@ void movieStop(MoviePlayer* p) {
 void movieStopCurrent(void*) { movieStop(object<MoviePlayer>(calls::kMoviePlayer)); }
 void movieOnEnd(MoviePlayer* p, u32 callback) { for (const Ref<Widget>& m : p->completion) callVirtual(m.get(), 31, {callback}); }
 bool moviePlaysFile(MoviePlayer* p, const String* name) {
-    return p->movie && call<bool>(0x435C40, &field<String>(p->movie.get(), 0xFC), {name}) && moviePlays(p) != 0;
+    return p->movie && callVia<bool>(k3_00435C40, 0x435C40, &field<String>(p->movie.get(), 0xFC), {name}) && moviePlays(p) != 0;
 }
 void finishMovie(void* game) {                                            // the game goes on after a film
     field<u8>(game, 0x7184) = 0;
@@ -67,7 +69,7 @@ void readPageKeys(u8* a, u8* b, u8* c) { readThree(a, b, c, {0xF1, 0xF2, 0x4A});
 void readClick(u8* to) { *to = actionPressed(0x55); }
 void readClickRepeats(u8* to) { *to = actionRepeats(0x55); }
 bool anyButtonEdge(u8* devices) {                                         // a game pad button that was up before
-    const bool down = callRegisters<bool>(0xA91020, devices, 0);
+    const bool down = callRegistersVia<bool>(k3_00A91020, 0xA91020, devices, 0);
     const bool edge = down && !devices[0xDD];
     devices[0xDD] = down;
     return edge;
@@ -106,7 +108,7 @@ void libraryOpen(void*) {
 }
 void backgroundMovieDone(void*) { call(0x5845D0, mainScreen()); }
 void missionMovieDone(void*) { call(0x58BDF0, mainScreen()); }
-void textRequestDone(void*) { call(0x590A00, mainScreen(), {1}); }
+void textRequestDone(void*) { callVia<u32>(k3_00590A00, 0x590A00, mainScreen(), {1}); }
 void quitAnswer(s32 answer) { if (answer == kYes) global<u8>(0xE1AE75) = 1; }
 void missionDetailAnswer(s32 answer) {
     if (!answer) return;
@@ -123,18 +125,18 @@ void mainExit(u8* s) {
 }
 void removeFile(const String* name) { call(fn::kRemoveFile, call(fn::kFileStore, call(fn::kFiles, 0)), {name}); }
 void speechDone(void*, const String* file, u32) {                         // a speech was played from a file made for it
-    if (mainMenu() && mainScreen()) call(0x585C50, mainScreen(), {file});
+    if (mainMenu() && mainScreen()) callVia<u32>(k3_00585C50, 0x585C50, mainScreen(), {file});
     removeFile(file);
 }
 void rewardsSpeechDone(void*, const String* file, u32) {
-    call(0x61F9D0, menuScreen(kRewards), {file});
+    callVia<u32>(k3_0061F9D0, 0x61F9D0, menuScreen(kRewards), {file});
     removeFile(file);
 }
 void newProfileCancel(u8* s) {
     Widget* text = at(s, 0x24);
     setText(text, "FE.main_newprofile");
     call(0xAB95F0, text, {2});
-    call(0xA966E0, s, {0, 0});
+    callVia<u32>(k3_00A966E0, 0xA966E0, s, {0, 0});
     setActive(at(s, 0x1AC), true);
     at(s, 0x1AC)->isDisabled = 0;
 }
@@ -150,21 +152,21 @@ void missionTreeUpdate(Screen*, float) {
 }
 s32 missionIndex(void* s, u32 name) {
     s32 found[2];
-    call(0x5C3470, s, {found, name});
+    callVia<u32>(k3_005C3470, 0x5C3470, s, {found, name});
     return found[0];
 }
 void unitLibraryExit(u8* s) {
     deleteWidget(field<Ref<Widget>>(s, 0xE0));
     call(fn::kStopMovie, at(s, 0x94));
-    call(0x5884A0, mainScreen());                                         // music of the menu again
+    call<u32>(0x5884A0, mainScreen());                                         // music of the menu again
     if (!s[0x104]) return;
-    call(0x7FA1B0, &ofGame<u8>(0x650), {0, calls::kNothingToDo});
+    callVia<u32>(k3_007FA1B0, 0x7FA1B0, &ofGame<u8>(0x650), {0, calls::kNothingToDo});
     s[0x104] = 0;
 }
 void libraryResetOrder(u8* s) {
     field<u32>(s, 0x134) = 0;
     auto* places = reinterpret_cast<s32*>(call<u8*>(0x437F50, 0) + 0x10);
-    for (s32 i = 0; i < 0x800; ++i) places[i] = places[0x800 + i] = i;    // class -> place and back
+    for (s32 i = 0; i < game::limits::kUnitClasses; ++i) places[i] = places[game::limits::kUnitClasses + i] = i;    // class -> place and back (shared/limits.h)
     call(0x4F8FA0, s);
 }
 
@@ -184,14 +186,14 @@ void layoutSelected(u8* s, u32, Widget* list) {                           // one
 }
 void presetAnswer(s32 answer) {
     if (answer != kYes) return;
-    call(0x55F710, optionsPart(kControlScreen));
+    callVia<u32>(k3_0055F710, 0x55F710, optionsPart(kControlScreen));
     saveSettings();
 }
 void revertAnswer(s32 answer) {
     if (answer == kYes || answer == kThird) {
         u8* s = optionsPart(kControlScreen);
         if (answer == kYes) saveSettings();
-        else call(0x6AA2D0, call(fn::kControls, 0));                      // the controls as they were before
+        else callVia<u32>(k3_006AA2D0, 0x6AA2D0, call(fn::kControls, 0));                      // the controls as they were before
         ++field<s32>(s, 0x16C);
         call(0x55E3A0, s, {0});
     }
@@ -203,11 +205,11 @@ void sliderChanged(u8* s, Widget* slider) {
     const u32 row = slider->userData;
     if (!row || row >> 16) return;                                        // larger values are pointers
     if (static_cast<u32>(selectedRow(at(s, 0x14))) != (row & 0xFF)) return;
-    if (const u32 value = call(0x5F2290, slider)) call(0x55CCC0, s - 0xC, {value});
+    if (const u32 value = call(0x5F2290, slider)) callVia<u32>(k3_0055CCC0, 0x55CCC0, s - 0xC, {value});
 }
 
 // ---- options
-void defaultsAnswer(s32 answer) { if (optionsManager() && answer == kNo) call(0x5EFAB0, optionsPart(kOptionsScreen)); }
+void defaultsAnswer(s32 answer) { if (optionsManager() && answer == kNo) callVia<u32>(k3_005EFAB0, 0x5EFAB0, optionsPart(kOptionsScreen)); }
 void refreshOptionsHelp() { call(0x5F0CD0, optionsPart(kOptionsScreen)); }
 void applyAnswer(s32 answer) {
     if (!optionsManager()) return;
@@ -240,7 +242,7 @@ void soundAnswer(s32 answer) {                                            // kee
 }
 void optionsExit(void* s) {
     if (!ofGame<u8>(0x61F)) setHelpVariant(object<u8>(calls::kHelpBar), false);
-    call(0x5F6EF0, s);
+    callVia<u32>(k3_005F6EF0, 0x5F6EF0, s);
 }
 String* rowLabel(String* to, const u32* labels, s32 row) {
     to->construct();
@@ -295,7 +297,7 @@ void promptComplete(u8* s, s32 answer) {
     if (callback) call(callback, answer);
     call(calls::kUpdateInput, input(), {0.0f});
     u8* devices = object<u8>(calls::kInputDevices);
-    devices[0xDD] = callRegisters<bool>(0xA91020, devices, 0);            // the key that answered counts as pressed
+    devices[0xDD] = callRegistersVia<bool>(k3_00A91020, 0xA91020, devices, 0);            // the key that answered counts as pressed
 }
 void promptActivated(u8* part, u32 list, u32) {                           // four lists, four answers
     static constexpr s32 kAnswers[] = {1, 0, 2, 3};
@@ -353,7 +355,7 @@ void titleUpdate(Manager* m, float seconds) {
     updateScreen(field<Ref<Screen>>(m, 0x40).get(), seconds);
 }
 void titleSkip(void*) {
-    call(0xBD3450, object<void>(0x109CECC));
+    callVia<u32>(k3_00BD3450, 0xBD3450, object<void>(0x109CECC));
     if (ofGame<u32>(0x5E8)) return;
     call(fn::kRequestState, theGame(), {4});
     ofGame<u8>(0x5EC) = 0;
@@ -367,7 +369,7 @@ s32 deviceButtonHeld(Screen* s) { return callVirtual<bool>(s, 8, {0}) || callVir
 void logoMovieDone(void*) { if (void* logos = object<void>(0xE198A4)) call(0x685070, logos); }
 void restoreLevel(s32 level, u32 saved) {
     global<u8>(0xE18CDC) = 1;
-    call(0x4F81D0, 0xE18CE8 + 0x10 * level, {saved});
+    callVia<u32>(k3_004F81D0, 0x4F81D0, 0xE18CE8 + 0x10 * level, {saved});
     call(0x4F7620, 0);
 }
 

@@ -1,6 +1,7 @@
 // xcamera_and_inputa92840e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa92840e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa92840e {
 namespace {
@@ -320,6 +321,14 @@ x32::Rep rows[] = {
     {0xA93620, "auto_camera_and_input", "InputAction_AppendDescriptorBinding", GAME_MEMBER(InputAction_AppendDescriptorBinding)},
     {0xA93690, "auto_camera_and_input", "InputAction_RemoveMatchingBinding", GAME_MEMBER(InputAction_RemoveMatchingBinding)},
 };
+extern "C" const x32::Fn k3a_00A92B70 = GAME_MEMBER(InputAction_ReplaceListener); extern "C" void k3_00A92B70(x32::Cpu& c) { k3a_00A92B70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A92EE0 = GAME_MEMBER(NativeInputModifierVector_Assign); extern "C" void k3_00A92EE0(x32::Cpu& c) { k3a_00A92EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93070 = GAME_MEMBER(InputBinding_Destruct); extern "C" void k3_00A93070(x32::Cpu& c) { k3a_00A93070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93100 = GAME_MEMBER(InputBinding_CopyConstruct); extern "C" void k3_00A93100(x32::Cpu& c) { k3a_00A93100(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93220 = GAME_MEMBER(InputBindingVector_Reserve); extern "C" void k3_00A93220(x32::Cpu& c) { k3a_00A93220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93350 = GAME_MEMBER(InputBinding_ConstructFromDescriptor); extern "C" void k3_00A93350(x32::Cpu& c) { k3a_00A93350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93620 = GAME_MEMBER(InputAction_AppendDescriptorBinding); extern "C" void k3_00A93620(x32::Cpu& c) { k3a_00A93620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A92910 = GAME_MEMBER(InputManager_ActionsShareBinding); extern "C" void k3_00A92910(x32::Cpu& c) { k3a_00A92910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h928c80_types.h"
 
 namespace game::h928c80 {
@@ -19,7 +20,7 @@ inline s32 LuaObject_SetNewTable(Word self, Word a1) { return call<s32>(0xB67580
 inline s32 LuaObject_Destruct(Word self) { return call<s32>(0xB67700, self); }
 inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(0xB67800, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 function_4254B0(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x4254B0, 0, {a1, a2, a3, a4}); }
 inline LockHolder* MissionEntityLock_Get(Word self) { return call<LockHolder*>(0x4C1570, self); }
 inline s32 function_923050() { return call<s32>(0x923050, 0); }

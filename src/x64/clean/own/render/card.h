@@ -1,5 +1,6 @@
 // card.h - the renderer of the game as its own functions see it: what is bound in the graphics card, and all that was made on it.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/memory.h"
 #include "render_calls.h"
 
@@ -64,7 +65,7 @@ inline Device* device() { return global<Ref<Device>>(calls::kRenderer).get(); }
 
 class OptionalGuard {                                                     // the renderer is only locked when a second thread draws
 public:
-    explicit OptionalGuard(Device* owner) : owner_(owner) { if (isUsed()) entered_ = call(0xB33AD0, owner) & 0xFF; }
+    explicit OptionalGuard(Device* owner) : owner_(owner) { if (isUsed()) entered_ = callVia<u32>(k3_00B33AD0, 0xB33AD0, owner) & 0xFF; }
     ~OptionalGuard() { if (isUsed()) call(0xB33B00, owner_, {entered_}); }
     OptionalGuard(const OptionalGuard&) = delete;
     OptionalGuard& operator=(const OptionalGuard&) = delete;

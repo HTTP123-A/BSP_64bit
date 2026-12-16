@@ -1,6 +1,7 @@
 // xscene4180a0_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene4180a0_types.h"
 
 namespace game::xscene4180a0 {
@@ -10,14 +11,14 @@ constexpr u32 kText_TerrainGridLayer = 0xCE38D0;   // "TerrainGridLayer"
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 TerrainGridLayer_Serialize(Word self, Word a1) { return call<s32>(0x41EF90, self, {a1}); }
-inline s32 BitCursor_WriteBits(Word self, Word a1, Word a2) { return call<s32>(0x428F50, self, {a1, a2}); }
+inline s32 BitCursor_WriteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428F50, 0x428F50, self, {a1, a2}); }
 inline s32 function_429340(Word self) { return call<s32>(0x429340, self); }
-inline s32 function_429390(Word self) { return call<s32>(0x429390, self); }
+inline s32 function_429390(Word self) { return callVia<s32>(k3_00429390, 0x429390, self); }
 inline s32 STL_Pod10Range_UninitializedCopy(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x4299D0, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_Pod10Range_Fill(Word a1, Word a2, Word a3) { return call<s32>(0x429C80, 0, {a1, a2, a3}); }
 inline s32 function_429DB0(Word a1, Word a2, Word a3) { return call<s32>(0x429DB0, 0, {a1, a2, a3}); }
-inline s32 function_429EB0(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x429EB0, self, {a1, a2, a3}); }
+inline s32 function_429EB0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00429EB0, 0x429EB0, self, {a1, a2, a3}); }
 inline s32 function_429FA0(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x429FA0, self, {a1, a2, a3}); }
-inline s32 function_42A000() { return call<s32>(0x42A000, 0); }
+inline s32 function_42A000() { return callVia<s32>(k3_0042A000, 0x42A000, 0); }
 }
 }

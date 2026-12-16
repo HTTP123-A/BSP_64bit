@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h76fec0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h76fec0 {
 namespace {
@@ -25,6 +26,7 @@ void Session_BroadcastStartGateState(Session* self) {
 x32::Rep rows[] = {
     {0x76FEC0, "auto_network", "Session_BroadcastStartGateState", GAME_MEMBER(Session_BroadcastStartGateState)},
 };
+extern "C" const x32::Fn k3a_0076FEC0 = GAME_MEMBER(Session_BroadcastStartGateState); extern "C" void k3_0076FEC0(x32::Cpu& c) { k3a_0076FEC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

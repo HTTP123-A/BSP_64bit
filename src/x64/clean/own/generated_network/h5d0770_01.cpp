@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h5d0770_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5d0770 {
 namespace {
@@ -26,6 +27,7 @@ void MultiChatScreen_AddMessageUnlessMuted(MultiChatScreen* self, s32 arg1, u32,
 x32::Rep rows[] = {
     {0x5D0770, "auto_network", "MultiChatScreen_AddMessageUnlessMuted", GAME_MEMBER(MultiChatScreen_AddMessageUnlessMuted)},
 };
+extern "C" const x32::Fn k3a_005D0770 = GAME_MEMBER(MultiChatScreen_AddMessageUnlessMuted); extern "C" void k3_005D0770(x32::Cpu& c) { k3a_005D0770(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

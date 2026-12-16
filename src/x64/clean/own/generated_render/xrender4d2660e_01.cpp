@@ -1,6 +1,7 @@
 // xrender4d2660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender4d2660e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrender4d2660e {
 namespace {
@@ -828,6 +829,9 @@ x32::Rep rows[] = {
     {0x708120, "auto_render", "FishSchoolModel_Render", GAME_MEMBER(FishSchoolModel_Render)},
     {0x70AC00, "auto_render", "FlagModel_Render", GAME_MEMBER(FlagModel_Render)},
 };
+extern "C" const x32::Fn k3a_004D2660 = GAME_MEMBER(RenderAliasList_AppendCopiedString); extern "C" void k3_004D2660(x32::Cpu& c) { k3a_004D2660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004EB180 = GAME_REGISTERS(SceneRecord_ReadAnimatedTextureFrames); extern "C" void k3_004EB180(x32::Cpu& c) { k3a_004EB180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004EE450 = GAME_REGISTERS(SceneRecord_ReadSkyAndLights); extern "C" void k3_004EE450(x32::Cpu& c) { k3a_004EE450(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

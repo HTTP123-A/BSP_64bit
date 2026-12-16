@@ -1,6 +1,7 @@
 // xscenecd8550_lc3_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscenecd8550_lc3_types.h"
 
 namespace game::xscenecd8550_lc3 {
@@ -19,6 +20,6 @@ namespace exe {
 inline s32 TypeInfo_Initialize3dObject(Word self) { return call<s32>(0xB74F90, self); }
 inline s32 Mit_PoolAllocator_400_32_Construct(Word self) { return call<s32>(0xB90940, self); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
-inline Object_2* TypeId_GetCounterSingleton(Word self) { return call<Object_2*>(0x6FAC20, self); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, 0x6FAC20, self); }
 }
 }

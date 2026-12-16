@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h5ba1f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5ba1f0 {
 namespace {
@@ -90,6 +91,7 @@ void function_5BA1F0(Object_1* self, u32, s32 arg2, u32 arg3, s32 arg4) {
 x32::Rep rows[] = {
     {0x5BA1F0, "auto_menu", "function_5BA1F0", GAME_MEMBER(function_5BA1F0)},
 };
+extern "C" const x32::Fn k3a_005BA1F0 = GAME_MEMBER(function_5BA1F0); extern "C" void k3_005BA1F0(x32::Cpu& c) { k3a_005BA1F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

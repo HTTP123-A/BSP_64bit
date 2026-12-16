@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h496720_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h496720 {
 namespace {
@@ -16,6 +17,7 @@ BitIterator* function_496720(BitIterator* result) {
 x32::Rep rows[] = {
     {0x496720, "auto_scene", "function_496720", GAME_CDECL(function_496720)},
 };
+extern "C" const x32::Fn k3a_00496720 = GAME_CDECL(function_496720); extern "C" void k3_00496720(x32::Cpu& c) { k3a_00496720(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

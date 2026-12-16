@@ -1,6 +1,7 @@
 // xaia0a280_lc1g_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xaia0a280_lc1g_types.h"
 
 namespace game::xaia0a280_lc1g {
@@ -26,7 +27,7 @@ inline s32 AiDebug_NameOrEmpty(Word self) { return call<s32>(0xA02010, self); }
 inline s32 function_A04A10(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA04A10, self, edx_, {a1}); }
 inline s32 function_A07AB0(Word self, Word a1) { return call<s32>(0xA07AB0, self, {a1}); }
 inline float Ai_TargetWeight(Word self, Word edx_, Word a1, Word a2) { return callFloatRegisters(0xA08460, self, edx_, {a1, a2}); }
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline u8 LuaObject_IsTable(Word self) { return call<u8>(0xB661B0, self); }
 inline Object_17* LuaObject_Assign(Word self, Word a1) { return call<Object_17*>(0xB67690, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
@@ -51,10 +52,10 @@ inline s32 VehicleClassRegistry_ResizeCache(Word self, Word a1) { return call<s3
 inline Object_11* VehicleClassRegistry_GetSingleton(Word self) { return call<Object_11*>(0x437F50, self); }
 inline Object_17* function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_17*>(0x441F30, self, {a1, a2, a3, a4}); }
 inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
-inline Gun* DeviceClass_ResolveAndActivate(Word self, Word edx_) { return callRegisters<Gun*>(0x443490, self, edx_); }
-inline Object_21* Gun_CurrentBullet(Word self) { return call<Object_21*>(0x731040, self); }
-inline Object_16* function_951F10(Word self) { return call<Object_16*>(0x951F10, self); }
-inline Object_18* class_loadout_record(Word self, Word a1) { return call<Object_18*>(0x9552E0, self, {a1}); }
+inline Gun* DeviceClass_ResolveAndActivate(Word self, Word edx_) { return callRegistersVia<Gun*>(k3_00443490, 0x443490, self, edx_); }
+inline Object_21* Gun_CurrentBullet(Word self) { return callVia<Object_21*>(k3_00731040, 0x731040, self); }
+inline Object_16* function_951F10(Word self) { return callVia<Object_16*>(k3_00951F10, 0x951F10, self); }
+inline Object_18* class_loadout_record(Word self, Word a1) { return callVia<Object_18*>(k3_009552E0, 0x9552E0, self, {a1}); }
 inline AiDebug* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<AiDebug*>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

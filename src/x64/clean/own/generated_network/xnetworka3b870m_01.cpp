@@ -1,6 +1,7 @@
 // xnetworka3b870m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka3b870m_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka3b870m {
 namespace {
@@ -145,6 +146,7 @@ x32::Rep rows[] = {
     {0xA3B870, "auto_network", "NetworkConsoleSend_ResetForSocket", GAME_MEMBER(NetworkConsoleSend_ResetForSocket)},
     {0xA3D060, "auto_network", "NetworkConsoleSend_Construct", GAME_MEMBER(NetworkConsoleSend_Construct)},
 };
+extern "C" const x32::Fn k3a_00A3D060 = GAME_MEMBER(NetworkConsoleSend_Construct); extern "C" void k3_00A3D060(x32::Cpu& c) { k3a_00A3D060(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

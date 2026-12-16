@@ -1,6 +1,7 @@
 // xscript871d00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript871d00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript871d00e {
 namespace {
@@ -178,6 +179,8 @@ x32::Rep rows[] = {
     {0x87C380, "auto_script", "insert_native_damageable_fake_effect_vector", GAME_MEMBER(insert_native_damageable_fake_effect_vector)},
     {0x87C920, "auto_script", "resize_native_damageable_fake_effect_vector", GAME_MEMBER(resize_native_damageable_fake_effect_vector)},
 };
+extern "C" const x32::Fn k3a_0087C380 = GAME_MEMBER(insert_native_damageable_fake_effect_vector); extern "C" void k3_0087C380(x32::Cpu& c) { k3a_0087C380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087C920 = GAME_MEMBER(resize_native_damageable_fake_effect_vector); extern "C" void k3_0087C920(x32::Cpu& c) { k3a_0087C920(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

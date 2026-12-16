@@ -1,5 +1,6 @@
 // profile_archive.cpp - the profile as a file, and the requests to the storage that reads and writes it. Names and places are those of the installed game.
 #include "profile.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "storage.h"
 
 namespace mission {
@@ -182,6 +183,7 @@ x32::Rep rows[] = {
     {0x7FA710, "mission_profile_archive", "Profile::requestWrite", GAME_METHOD(&Profile::requestWrite)},
     {0x7FA1B0, "mission_profile_archive", "Profile::requestWriteAgain", GAME_METHOD(&Profile::requestWriteAgain)},
 };
+extern "C" const x32::Fn k3a_007FA1B0 = GAME_METHOD(&Profile::requestWriteAgain); extern "C" void k3_007FA1B0(x32::Cpu& c) { k3a_007FA1B0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

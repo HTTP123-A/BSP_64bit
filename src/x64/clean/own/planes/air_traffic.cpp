@@ -1,5 +1,6 @@
 // air_traffic.cpp - planes that come home: the runway, the circle where they wait, whose turn it is.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -321,6 +322,18 @@ x32::Rep rows[] = {
     {0x7C3C90, "planes_traffic", "requestRolling", GAME_MEMBER(requestRolling)}, {0x7C4D90, "planes_traffic", "isAtJumpHeight", GAME_MEMBER(isAtJumpHeight)}, {0x7C6760, "planes_traffic", "circleOfPlane", GAME_MEMBER(circleOfPlane)},
     {0x6CD240, "planes_traffic", "stepLandingQueue", GAME_MEMBER(stepLandingQueue)},
 };
+extern "C" const x32::Fn k3a_006BA620 = GAME_MEMBER(setback); extern "C" void k3_006BA620(x32::Cpu& c) { k3a_006BA620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BC530 = GAME_MEMBER(isOverRunway); extern "C" void k3_006BC530(x32::Cpu& c) { k3a_006BC530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BC5E0 = GAME_MEMBER(isNearTarget); extern "C" void k3_006BC5E0(x32::Cpu& c) { k3a_006BC5E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BCC90 = GAME_MEMBER(fromTouchdown); extern "C" void k3_006BCC90(x32::Cpu& c) { k3a_006BCC90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BCD80 = GAME_MEMBER(hold); extern "C" void k3_006BCD80(x32::Cpu& c) { k3a_006BCD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BCE60 = GAME_MEMBER(letGo); extern "C" void k3_006BCE60(x32::Cpu& c) { k3a_006BCE60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BF0D0 = GAME_MEMBER(setRunway); extern "C" void k3_006BF0D0(x32::Cpu& c) { k3a_006BF0D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C0D20 = GAME_MEMBER(addHolder); extern "C" void k3_006C0D20(x32::Cpu& c) { k3a_006C0D20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C4790 = GAME_MEMBER(isNotRefused); extern "C" void k3_006C4790(x32::Cpu& c) { k3a_006C4790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C54C0 = GAME_MEMBER(planLanding); extern "C" void k3_006C54C0(x32::Cpu& c) { k3a_006C54C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C8800 = GAME_MEMBER(retireEverywhere); extern "C" void k3_006C8800(x32::Cpu& c) { k3a_006C8800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C4D90 = GAME_MEMBER(isAtJumpHeight); extern "C" void k3_007C4D90(x32::Cpu& c) { k3a_007C4D90(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

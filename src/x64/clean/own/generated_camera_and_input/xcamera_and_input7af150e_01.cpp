@@ -1,6 +1,7 @@
 // xcamera_and_input7af150e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input7af150e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input7af150e {
 namespace {
@@ -387,6 +388,13 @@ x32::Rep rows[] = {
     {0x7F7CD0, "auto_camera_and_input", "PlayerRecord_HasRecentCameraState", GAME_MEMBER(PlayerRecord_HasRecentCameraState)},
     {0x872320, "auto_camera_and_input", "GamepadForce_ConstantRequestValue", GAME_MEMBER(GamepadForce_ConstantRequestValue)},
 };
+extern "C" const x32::Fn k3a_007AF150 = GAME_MEMBER(CameraPath_DeriveKnots); extern "C" void k3_007AF150(x32::Cpu& c) { k3a_007AF150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B03C0 = GAME_MEMBER(CameraPath_SampleWorld_7B03C0); extern "C" void k3_007B03C0(x32::Cpu& c) { k3a_007B03C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B0610 = GAME_MEMBER(function_7B0610); extern "C" void k3_007B0610(x32::Cpu& c) { k3a_007B0610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B3730 = GAME_MEMBER(CameraPath_LoadPathPoints); extern "C" void k3_007B3730(x32::Cpu& c) { k3a_007B3730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B28F0 = GAME_MEMBER(CameraPathComponent_Construct); extern "C" void k3_007B28F0(x32::Cpu& c) { k3a_007B28F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7C60 = GAME_MEMBER(PlayerRecord_SetCameraState); extern "C" void k3_007F7C60(x32::Cpu& c) { k3a_007F7C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7CD0 = GAME_MEMBER(PlayerRecord_HasRecentCameraState); extern "C" void k3_007F7CD0(x32::Cpu& c) { k3a_007F7CD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

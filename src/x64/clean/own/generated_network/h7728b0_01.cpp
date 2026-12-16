@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h7728b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7728b0 {
 namespace {
@@ -23,6 +24,7 @@ void Session_BroadcastGameClosed(Session* self, u8 reason) {
 x32::Rep rows[] = {
     {0x7728B0, "auto_network", "Session_BroadcastGameClosed", GAME_MEMBER(Session_BroadcastGameClosed)},
 };
+extern "C" const x32::Fn k3a_007728B0 = GAME_MEMBER(Session_BroadcastGameClosed); extern "C" void k3_007728B0(x32::Cpu& c) { k3a_007728B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

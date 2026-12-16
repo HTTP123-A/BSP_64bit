@@ -1,6 +1,7 @@
 // xrenderb29d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb29d40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb29d40e {
 namespace {
@@ -892,6 +893,8 @@ x32::Rep rows[] = {
     {0xB2F700, "auto_render", "RendererCapabilities_DestroyThunk", enter_B2F700},
     {0xB2F710, "auto_render", "Renderer_GetOrCreateHardwareLayout", GAME_STDCALL(Renderer_GetOrCreateHardwareLayout)},
 };
+extern "C" const x32::Fn k3a_00B29D40 = GAME_MEMBER(RendererCapabilityHeaders_Reserve); extern "C" void k3_00B29D40(x32::Cpu& c) { k3a_00B29D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B2AE20 = GAME_MEMBER(RendererCapabilityHeaders_Resize); extern "C" void k3_00B2AE20(x32::Cpu& c) { k3a_00B2AE20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xmenu4fc8c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4fc8c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu4fc8c0e {
 namespace {
@@ -420,6 +421,13 @@ x32::Rep rows[] = {
     {0x500640, "auto_menu", "TacticalLibraryScreen_BuildNoseArtList", GAME_MEMBER(TacticalLibraryScreen_BuildNoseArtList)},
     {0x500A90, "auto_menu", "TacticalLibraryScreen_FillOrderOfBattleRow", GAME_MEMBER(TacticalLibraryScreen_FillOrderOfBattleRow)},
 };
+extern "C" const x32::Fn k3a_004FC8C0 = GAME_STDCALL(TacticalLibraryScreen_SelectInitialEntry); extern "C" void k3_004FC8C0(x32::Cpu& c) { k3a_004FC8C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FCB30 = GAME_MEMBER(TacticalLibraryScreen_FindRowById); extern "C" void k3_004FCB30(x32::Cpu& c) { k3a_004FCB30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FD3A0 = GAME_MEMBER(TacticalLibrary_CountAvailableMaps); extern "C" void k3_004FD3A0(x32::Cpu& c) { k3a_004FD3A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FD500 = GAME_MEMBER(TacticalLibrary_CountAvailableMapsForSide); extern "C" void k3_004FD500(x32::Cpu& c) { k3a_004FD500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FF6F0 = GAME_MEMBER(FrontEnd_ShowDifficultySelect); extern "C" void k3_004FF6F0(x32::Cpu& c) { k3a_004FF6F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00500640 = GAME_MEMBER(TacticalLibraryScreen_BuildNoseArtList); extern "C" void k3_00500640(x32::Cpu& c) { k3a_00500640(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00500A90 = GAME_MEMBER(TacticalLibraryScreen_FillOrderOfBattleRow); extern "C" void k3_00500A90(x32::Cpu& c) { k3a_00500A90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

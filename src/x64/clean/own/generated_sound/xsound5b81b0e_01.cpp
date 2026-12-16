@@ -1,6 +1,7 @@
 // xsound5b81b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound5b81b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound5b81b0e {
 namespace {
@@ -42,6 +43,8 @@ x32::Rep rows[] = {
     {0x5B81B0, "auto_sound", "function_5B81B0", GAME_MEMBER(function_5B81B0)},
     {0x5B82C0, "auto_sound", "VoiceSlot_Assign", GAME_MEMBER(VoiceSlot_Assign)},
 };
+extern "C" const x32::Fn k3a_005B81B0 = GAME_MEMBER(function_5B81B0); extern "C" void k3_005B81B0(x32::Cpu& c) { k3a_005B81B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005B82C0 = GAME_MEMBER(VoiceSlot_Assign); extern "C" void k3_005B82C0(x32::Cpu& c) { k3a_005B82C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

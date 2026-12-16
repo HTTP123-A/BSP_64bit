@@ -1,6 +1,7 @@
 // xsave7e0d20e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsave7e0d20e_types.h"
 
 namespace game::xsave7e0d20e {
@@ -56,24 +57,24 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, 
 inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD5010, self, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 ArchiveWriterRef_Destroy(Word self) { return call<s32>(0x4107B0, self); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, 0x4107B0, self); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return call<bool>(0x443D00, 0, {a1, a2}); }
-inline s32 ProfileBonusRecord_DestroyStrings(Word self) { return call<s32>(0x61F630, self); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
+inline s32 ProfileBonusRecord_DestroyStrings(Word self) { return callVia<s32>(k3_0061F630, 0x61F630, self); }
 inline s32 function_71BDD0(Word a1) { return call<s32>(0x71BDD0, 0, {a1}); }
-inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return call<s32>(0x77C160, self, {a1}); }
-inline s32 PlaneLerpPair_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7E0960, self, {a1, a2, a3}); }
-inline s32 PlaneTimedFlag_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7E0AB0, self, {a1, a2, a3}); }
+inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, 0x77C160, self, {a1}); }
+inline s32 PlaneLerpPair_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0960, 0x7E0960, self, {a1, a2, a3}); }
+inline s32 PlaneTimedFlag_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0AB0, 0x7E0AB0, self, {a1, a2, a3}); }
 inline s32 PilotBotSettings_SaveToArchive(Word self, Word a1) { return call<s32>(0x7F0BF0, self, {a1}); }
 inline s32 STL_Tree_LowerBound(Word self, Word a1) { return call<s32>(0x7F8400, self, {a1}); }
-inline Object_14* function_7F8980(Word self, Word a1, Word a2) { return call<Object_14*>(0x7F8980, self, {a1, a2}); }
+inline Object_14* function_7F8980(Word self, Word a1, Word a2) { return callVia<Object_14*>(k3_007F8980, 0x7F8980, self, {a1, a2}); }
 inline s32 STL_ProfileBonusRange_UninitFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x7FA590, self, edx_, {a1, a2, a3, a4}); }
-inline Object_23* ProfileCheckpointMap_FindOrInsert(Word self, Word a1) { return call<Object_23*>(0x7FBED0, self, {a1}); }
+inline Object_23* ProfileCheckpointMap_FindOrInsert(Word self, Word a1) { return callVia<Object_23*>(k3_007FBED0, 0x7FBED0, self, {a1}); }
 inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x7FBFB0, self, {a1, a2, a3, a4}); }
-inline Object_24* function_7FC880(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_24*>(0x7FC880, self, {a1, a2, a3, a4}); }
+inline Object_24* function_7FC880(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_24*>(k3_007FC880, 0x7FC880, self, {a1, a2, a3, a4}); }
 inline s32 VehicleClass_GetRegistryId(Word self) { return call<s32>(0x95B9C0, self); }
 }
 }

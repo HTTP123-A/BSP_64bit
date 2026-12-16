@@ -40,12 +40,17 @@ using CallReader = bool (*)(unsigned long long&);
 void Log(const char* fmt, ...) { char b[2048]; va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof b, fmt, ap); va_end(ap); x32::glog("%s", b); }
 void LogExitMode() {}
 void LogSync() {}
-const char* PortIniPath() {                                               // the owner's settings: in our overlay folder, else in the game folder, else the ones of the sources
+const char* PortIniPath() {                                               // the owner's settings: in our overlay folder, else in the game folder, else the package's (bin\\bsp_ultra.ini), else the ones of the sources
     static const std::string p = [] {
         char b[MAX_PATH * 2] = {};
         if (GetEnvironmentVariableA("G64_INI", b, sizeof b)) return std::string(b);
         const std::wstring w = x32::path_map(L"bsp_ultra.ini", false);
         if (GetFileAttributesW(w.c_str()) != INVALID_FILE_ATTRIBUTES) { WideCharToMultiByte(CP_ACP, 0, w.c_str(), -1, b, sizeof b, nullptr, nullptr); return std::string(b); }
+        char e[MAX_PATH * 2] = {};                                         // 16/12: the package's own settings (pack_player.py: bin\\bsp_ultra.ini = config/game of its tree)
+        if (DWORD n = GetModuleFileNameA(nullptr, e, MAX_PATH); n && n < MAX_PATH) {
+            std::string d(e); d.resize(d.find_last_of("\\/") + 1);
+            for (const char* rel : {"bin\\bsp_ultra.ini", "bsp_ultra.ini"}) if (GetFileAttributesA((d + rel).c_str()) != INVALID_FILE_ATTRIBUTES) return d + rel;
+        }
         return std::string("C:\\BSP\\BSP_Source\\config\\game\\bsp_ultra.ini");
     }();
     static const bool said = (x32::glog("settings: %s", p.c_str()), true); (void)said;

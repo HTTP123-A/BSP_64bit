@@ -1,6 +1,7 @@
 // xmenu682150e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu682150e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu682150e {
 namespace {
@@ -240,6 +241,11 @@ x32::Rep rows[] = {
     {0x683320, "auto_menu", "GuiScroller_EndThumbDrag", GAME_MEMBER(GuiScroller_EndThumbDrag)},
     {0x683330, "auto_menu", "GuiScroller_SetWidgetAlphas", GAME_MEMBER(GuiScroller_SetWidgetAlphas)},
 };
+extern "C" const x32::Fn k3a_006821C0 = GAME_MEMBER(Unknown_VtCF7184_Construct); extern "C" void k3_006821C0(x32::Cpu& c) { k3a_006821C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00682BD0 = GAME_MEMBER(HudWarningScreen_SetWarning2Text); extern "C" void k3_00682BD0(x32::Cpu& c) { k3a_00682BD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683330 = GAME_MEMBER(GuiScroller_SetWidgetAlphas); extern "C" void k3_00683330(x32::Cpu& c) { k3a_00683330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683300 = GAME_MEMBER(GuiScroller_SetAutoScroll); extern "C" void k3_00683300(x32::Cpu& c) { k3a_00683300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683320 = GAME_MEMBER(GuiScroller_EndThumbDrag); extern "C" void k3_00683320(x32::Cpu& c) { k3a_00683320(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

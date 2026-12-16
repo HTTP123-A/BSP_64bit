@@ -1,6 +1,7 @@
 // xmenu682150e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu682150e_types.h"
 
 namespace game::xmenu682150e {
@@ -38,7 +39,7 @@ inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(
 inline AwardTracker* AwardTracker_GetSingleton(Word self) { return call<AwardTracker*>(0x4E1CA0, self); }
 inline s32 FrontEndScreen_Construct(Word self) { return call<s32>(0x4F7180, self); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
-inline s32 HudWarningScreen_PlayWarningSound(Word self, Word a1) { return call<s32>(0x682800, self, {a1}); }
+inline s32 HudWarningScreen_PlayWarningSound(Word self, Word a1) { return callVia<s32>(k3_00682800, 0x682800, self, {a1}); }
 inline s32 AwardTracker_TriggerHint(Word self, Word a1, Word a2) { return call<s32>(0x690FD0, self, {a1, a2}); }
 }
 }

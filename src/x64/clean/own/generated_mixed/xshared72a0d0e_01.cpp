@@ -1,6 +1,7 @@
 // xshared72a0d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared72a0d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared72a0d0e {
 namespace {
@@ -244,6 +245,9 @@ x32::Rep rows[] = {
     {0x737E20, "auto_mixed", "Application_ConstructLifetimeSingleton", GAME_MEMBER(Application_ConstructLifetimeSingleton)},
     {0x737F30, "auto_mixed", "Application_Shutdown", GAME_MEMBER(Application_Shutdown)},
 };
+extern "C" const x32::Fn k3a_00736930 = GAME_STDCALL(Singleton_Destroy); extern "C" void k3_00736930(x32::Cpu& c) { k3a_00736930(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007369E0 = GAME_STDCALL(Singleton_Destroy_01090490); extern "C" void k3_007369E0(x32::Cpu& c) { k3a_007369E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00737E20 = GAME_MEMBER(Application_ConstructLifetimeSingleton); extern "C" void k3_00737E20(x32::Cpu& c) { k3a_00737E20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

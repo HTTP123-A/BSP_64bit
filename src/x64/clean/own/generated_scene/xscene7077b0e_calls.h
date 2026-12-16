@@ -1,6 +1,7 @@
 // xscene7077b0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene7077b0e_types.h"
 
 namespace game::xscene7077b0e {
@@ -20,7 +21,7 @@ inline Ref<Object_31>& g_E188A8 = global<Ref<Object_31>>(0xE188A8);
 inline Ref<Object_38>& g_F8D394 = global<Ref<Object_38>>(0xF8D394);
 namespace exe {
 inline Material* Material_AllocateRawSlot() { return call<Material*>(0xB18780, 0); }
-inline Material* Material_ConstructWithEffect(Word self, Word a1) { return call<Material*>(0xB18900, self, {a1}); }
+inline Material* Material_ConstructWithEffect(Word self, Word a1) { return callVia<Material*>(k3_00B18900, 0xB18900, self, {a1}); }
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
 inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(0xB6D890, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
 inline s32 NativeParticleGeometry_SetBounds(Word self, Word a1) { return call<s32>(0xB72650, self, {a1}); }
@@ -43,19 +44,19 @@ inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 Geometry_NormalizeVectorWithFloor(Word self) { return call<s32>(0x42B260, self); }
-inline s32 FishSchoolModel_Destruct(Word self) { return call<s32>(0x707570, self); }
+inline s32 FishSchoolModel_Destruct(Word self) { return callVia<s32>(k3_00707570, 0x707570, self); }
 inline s32 FishSchoolPool_Free(Word self, Word a1) { return call<s32>(0x7079A0, self, {a1}); }
 inline GeneratedModel* FishSchoolPool_Allocate(Word self) { return call<GeneratedModel*>(0x708920, self); }
 inline FishSchoolParams* FishSchoolParams_InitDefaults(Word self, Word ebx_) { return callWith<FishSchoolParams*>(0x708B00, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 FishSchoolParams_Assign(Word self, Word a1) { return call<s32>(0x708C60, self, {a1}); }
+inline s32 FishSchoolParams_Assign(Word self, Word a1) { return callVia<s32>(k3_00708C60, 0x708C60, self, {a1}); }
 inline s32 FishSchoolModel_BuildGeometry(Word self, Word a1) { return call<s32>(0x708D20, self, {a1}); }
-inline s32 FishSchoolModel_Init(Word self, Word a1) { return call<s32>(0x709310, self, {a1}); }
-inline s32 NativeNode_SetHierarchyMask(Word self, Word a1) { return call<s32>(0x7099C0, self, {a1}); }
+inline s32 FishSchoolModel_Init(Word self, Word a1) { return callVia<s32>(k3_00709310, 0x709310, self, {a1}); }
+inline s32 NativeNode_SetHierarchyMask(Word self, Word a1) { return callVia<s32>(k3_007099C0, 0x7099C0, self, {a1}); }
 inline s32 FlagPool_Free(Word self, Word a1) { return call<s32>(0x70ACB0, self, {a1}); }
 inline s32 FlagModel_Destruct(Word self) { return call<s32>(0x70B2C0, self); }
-inline s32 FlagModel_BuildMaterial(Word self, Word a1, Word a2) { return call<s32>(0x70B9D0, self, {a1, a2}); }
+inline s32 FlagModel_BuildMaterial(Word self, Word a1, Word a2) { return callVia<s32>(k3_0070B9D0, 0x70B9D0, self, {a1, a2}); }
 }
 }

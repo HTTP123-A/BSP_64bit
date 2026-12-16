@@ -1,6 +1,7 @@
 // service.cpp - the render service: numbers that other parts of the game leave there for the next picture, the queue of scenes to draw,
 // and what vertices are made of.
 #include "render_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 namespace {
@@ -217,6 +218,19 @@ x32::Rep rows[] = {
     {0xAF0450, "render_fields", "setFoliageTime", GAME_MEMBER((setField<float, 0x2C>))},
     {0xBBCBC0, "render_fields", "setCausticsScale", GAME_MEMBER((setField<float, 0x30>))},
 };
+extern "C" const x32::Fn k3a_00B0D180 = GAME_MEMBER(forgetDistortion); extern "C" void k3_00B0D180(x32::Cpu& c) { k3a_00B0D180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D7B0 = GAME_MEMBER(setWatched); extern "C" void k3_00B0D7B0(x32::Cpu& c) { k3a_00B0D7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1C460 = GAME_MEMBER(setMode); extern "C" void k3_00B1C460(x32::Cpu& c) { k3a_00B1C460(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1C4A0 = GAME_STDCALL(startThread); extern "C" void k3_00B1C4A0(x32::Cpu& c) { k3a_00B1C4A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0CF30 = GAME_MEMBER(hdrOf); extern "C" void k3_00B0CF30(x32::Cpu& c) { k3a_00B0CF30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D0D0 = GAME_MEMBER(targetsOf); extern "C" void k3_00B0D0D0(x32::Cpu& c) { k3a_00B0D0D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D100 = GAME_MEMBER(systemMatrixOf); extern "C" void k3_00B0D100(x32::Cpu& c) { k3a_00B0D100(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D6A0 = GAME_MEMBER(setFade); extern "C" void k3_00B0D6A0(x32::Cpu& c) { k3a_00B0D6A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0E9B0 = GAME_MEMBER(setHdr); extern "C" void k3_00B0E9B0(x32::Cpu& c) { k3a_00B0E9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0EA20 = GAME_MEMBER(setMotionBlur); extern "C" void k3_00B0EA20(x32::Cpu& c) { k3a_00B0EA20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1BF50 = GAME_MEMBER(setLabel); extern "C" void k3_00B1BF50(x32::Cpu& c) { k3a_00B1BF50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1CB50 = GAME_MEMBER(setLastLabel); extern "C" void k3_00B1CB50(x32::Cpu& c) { k3a_00B1CB50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3CEB0 = GAME_MEMBER(setToldSize); extern "C" void k3_00B3CEB0(x32::Cpu& c) { k3a_00B3CEB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

@@ -1,6 +1,7 @@
 // xscene8f4c50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8f4c50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8f4c50e {
 namespace {
@@ -36,6 +37,7 @@ x32::Rep rows[] = {
     {0x8F4DD0, "auto_scene", "CEnum_ConstructStorage", GAME_MEMBER(CEnum_ConstructStorage)},
     {0x8F4E70, "auto_scene", "CEnum_DestroyOrdinary", GAME_MEMBER(CEnum_DestroyOrdinary)},
 };
+extern "C" const x32::Fn k3a_008F4DD0 = GAME_MEMBER(CEnum_ConstructStorage); extern "C" void k3_008F4DD0(x32::Cpu& c) { k3a_008F4DD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

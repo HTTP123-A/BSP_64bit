@@ -1,6 +1,7 @@
 // xscript87d7b0f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript87d7b0f_types.h"
 
 namespace game::xscript87d7b0f {
@@ -79,15 +80,15 @@ constexpr u32 kText_usAI = 0xD0E28C;   // "usAI"
 constexpr u32 kText_usTarget = 0xD0E268;   // "usTarget"
 inline float& g_F889B4 = global<float>(0xF889B4);
 namespace exe {
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
 inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
 inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloat(0xB66330, self, {a1}); }
-inline bool LuaObject_IsUnbound(Word a1) { return call<bool>(0xB66420, 0, {a1}); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
+inline bool LuaObject_IsUnbound(Word a1) { return callVia<bool>(k3_00B66420, 0xB66420, 0, {a1}); }
 inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
 inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(0xB66BD0, self); }
-inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return call<s32>(0xB67080, self, {a1, a2}); }
+inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, 0xB67080, self, {a1, a2}); }
 inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(0xB67190, self, {a1, a2}); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return call<s32>(0xB67690, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
@@ -103,6 +104,6 @@ inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(0x450540, self, {a1}); }
 inline s32 STL_CheckedFloatVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x45A120, self, {a1, a2, a3, a4}); }
-inline bool GlobalConfig_AssignObjectiveSound(Word self, Word a1, Word a2) { return call<bool>(0x8DBE90, self, {a1, a2}); }
+inline bool GlobalConfig_AssignObjectiveSound(Word self, Word a1, Word a2) { return callVia<bool>(k3_008DBE90, 0x8DBE90, self, {a1, a2}); }
 }
 }

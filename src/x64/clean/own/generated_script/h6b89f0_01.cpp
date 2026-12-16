@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h6b89f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6b89f0 {
 namespace {
@@ -38,6 +39,7 @@ s32 LuaMachine_RunChunk(LuaMachine* self, s32 arg1, s32 arg2, s32 arg3, LuaVaria
 x32::Rep rows[] = {
     {0x6B89F0, "auto_script", "LuaMachine_RunChunk", GAME_MEMBER(LuaMachine_RunChunk)},
 };
+extern "C" const x32::Fn k3a_006B89F0 = GAME_MEMBER(LuaMachine_RunChunk); extern "C" void k3_006B89F0(x32::Cpu& c) { k3a_006B89F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

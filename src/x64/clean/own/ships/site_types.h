@@ -3,7 +3,7 @@
 #include "ship_calls.h"
 
 namespace ships {
-inline bool isSameWord(const char* a, const char* b) { return fastcall<s32, 0x438E10>(a, game::addressOf(b)) == 0; }       // capitals do not matter
+inline bool isSameWord(const char* a, const char* b) { return fastcall<s32, ::game::exe::fn::cString::compareInsensitive>(a, game::addressOf(b)) == 0; }       // capitals do not matter
 
 // ---- the lift of a carrier
 enum LiftState : s32 { kLiftEmpty = 0, kLiftUp = 1, kLiftDown = 2 };         // ? where it goes
@@ -19,10 +19,10 @@ struct Lift {
     Counted<CountedObject> sound;
 };
 static_assert(sizeof(Lift) == 0x58);
-inline void carryPlane(Lift* lift) { thiscall<void, 0x6FC0D0>(lift); }
-inline void setOnLift(Unit* plane, void* lift) { thiscall<void, 0x951F40>(plane, lift); }
+inline void carryPlane(Lift* lift) { thiscall<void, ::game::exe::fn::ship::carryPlane>(lift); }
+inline void setOnLift(Unit* plane, void* lift) { thiscall<void, ::game::exe::fn::plane::setElevatorAttachment>(plane, lift); }
 inline void setVolume(CountedObject* sound, float share) { vcall<void, 0xC>(sound, share); }       // ?
-inline void endWatcher(void* watcher) { thiscall<void, 0x6CDD70>(watcher); }
+inline void endWatcher(void* watcher) { thiscall<void, ::game::exe::fn::followObserverMember::destroy>(watcher); }
 
 // ---- the planes of a carrier
 struct Runway { union { FIELD(0xB4, float, length); }; };
@@ -51,8 +51,8 @@ struct DeckTraffic {                                                         // 
         FIELD(0xBC, Counted<CountedObject>, liftSound);
     };
 };
-inline void stepAirBase(Carrier* ship, float seconds) { thiscall<void, 0x6BA670>(&ship->airBase, seconds); }
-inline Vec3 onRunway(const Runway* runway, const Vec3& place) { Vec3 out; thiscall<void, 0x6BEFF0>(runway, &out, &place); return out; }
+inline void stepAirBase(Carrier* ship, float seconds) { thiscall<void, ::game::exe::fn::ship::stepAirBase>(&ship->airBase, seconds); }
+inline Vec3 onRunway(const Runway* runway, const Vec3& place) { Vec3 out; thiscall<void, ::game::exe::fn::airOpsHolder::takeoffLocalPoint>(runway, &out, &place); return out; }
 
 // ---- landing craft
 struct LandingPlace;
@@ -100,11 +100,11 @@ struct Fort : Living {
     };
 };
 inline void releasePhysics(Ref<void> body) {
-    const auto* const simulation = global<Ref<const u8>>(0xE188A8).get();
-    if (body) thiscall<void, 0xC34F70>(reinterpret_cast<const Ref<void>*>(simulation + 0x18)->get(), body);
+    const auto* const simulation = global<Ref<const u8>>(::game::exe::var::theGame).get();
+    if (body) thiscall<void, ::game::exe::fn::ship::releaseBody>(reinterpret_cast<const Ref<void>*>(simulation + 0x18)->get(), body);
 }
 inline bool hasParts(const Unit* unit) { return reinterpret_cast<const u32*>(unit)[0x50 / 4] != 0; }       // ?
-inline s32 lastDamageLook(const Living* unit) { return thiscall<s32, 0x72AB10>(unit); }
+inline s32 lastDamageLook(const Living* unit) { return thiscall<s32, ::game::exe::fn::ship::lastDamageLook>(unit); }
 inline void showDamageLook(Unit* unit, s32 look) { vcall<void, 0x1B4>(unit, look); }
 
 // ---- who is whose enemy

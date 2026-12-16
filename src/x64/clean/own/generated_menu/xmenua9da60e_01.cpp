@@ -1,6 +1,7 @@
 // xmenua9da60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenua9da60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenua9da60e {
@@ -514,6 +515,12 @@ x32::Rep rows[] = {
     {0xA9F4B0, "auto_menu", "Localization_ResolveKey", GAME_MEMBER(Localization_ResolveKey)},
     {0xA9FD50, "auto_menu", "function_A9FD50", GAME_MEMBER(function_A9FD50)},
 };
+extern "C" const x32::Fn k3a_00A9EBA0 = GAME_MEMBER(Localization_UppercaseCodeUnit); extern "C" void k3_00A9EBA0(x32::Cpu& c) { k3a_00A9EBA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9EF60 = GAME_MEMBER(WideString_FindFirstOf); extern "C" void k3_00A9EF60(x32::Cpu& c) { k3a_00A9EF60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9F080 = GAME_CDECL(function_A9F080); extern "C" void k3_00A9F080(x32::Cpu& c) { k3a_00A9F080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9F400 = GAME_STDCALL(function_A9F400); extern "C" void k3_00A9F400(x32::Cpu& c) { k3a_00A9F400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9F060 = GAME_CDECL(function_A9F060); extern "C" void k3_00A9F060(x32::Cpu& c) { k3a_00A9F060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9F430 = GAME_STDCALL(function_A9F430); extern "C" void k3_00A9F430(x32::Cpu& c) { k3a_00A9F430(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xweapons952140e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xweapons952140e_types.h"
 
 namespace game::xweapons952140e {
@@ -16,19 +17,19 @@ inline float& g_F876A4 = global<float>(0xF876A4);
 namespace exe {
 inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 NativeString_DestroyStorage(Word self) { return call<s32>(0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x432050, self, edx_, {a1, a2}); }
-inline s32 LuaVariantVector_Resize(Word self, Word a1) { return call<s32>(0x6B88E0, self, {a1}); }
-inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return call<s32>(0x6EDF00, self, {a1}); }
+inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, 0x6B88E0, self, {a1}); }
+inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, 0x6EDF00, self, {a1}); }
 inline u8* STL_UnsignedByteMap_Subscript(Word self, Word a1) { return call<u8*>(0x77EDF0, self, {a1}); }
-inline s32 PlaneSquadron_AmmoType(Word self) { return call<s32>(0x7EDAD0, self); }
-inline s32 variant_construct_int(Word self, Word a1) { return call<s32>(0x884A00, self, {a1}); }
-inline s32 variant_construct_entity(Word self, Word a1) { return call<s32>(0x884A90, self, {a1}); }
-inline s32 variant_destruct(Word self) { return call<s32>(0x884AF0, self); }
+inline s32 PlaneSquadron_AmmoType(Word self) { return callVia<s32>(k3_007EDAD0, 0x7EDAD0, self); }
+inline s32 variant_construct_int(Word self, Word a1) { return callVia<s32>(k3_00884A00, 0x884A00, self, {a1}); }
+inline s32 variant_construct_entity(Word self, Word a1) { return callVia<s32>(k3_00884A90, 0x884A90, self, {a1}); }
+inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, 0x884AF0, self); }
 inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x887E50, self, {a1, a2, a3, a4, a5}); }
 inline bool Unit_IsCurrentPlayerUnit(Word self) { return call<bool>(0x965810, self); }
-inline s32 EntityWarning_ConstructWithId(Word self, Word a1, Word a2) { return call<s32>(0x974150, self, {a1, a2}); }
+inline s32 EntityWarning_ConstructWithId(Word self, Word a1, Word a2) { return callVia<s32>(k3_00974150, 0x974150, self, {a1, a2}); }
 inline s32 function_975EA0(Word self, Word a1) { return call<s32>(0x975EA0, self, {a1}); }
 inline s32 WarningManager_Report(Word self, Word a1) { return call<s32>(0x9763E0, self, {a1}); }
 inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return call<s32>(0x97B8C0, 0, {a1, a2, a3}); }

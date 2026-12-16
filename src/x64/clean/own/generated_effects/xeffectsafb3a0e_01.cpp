@@ -1,6 +1,7 @@
 // xeffectsafb3a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsafb3a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsafb3a0e {
 namespace {
@@ -303,6 +304,13 @@ x32::Rep rows[] = {
     {0xAFF410, "auto_effects", "named_list_array_clear", GAME_MEMBER(named_list_array_clear)},
     {0xAFF580, "auto_effects", "emitter_collect_percentages", GAME_MEMBER(emitter_collect_percentages)},
 };
+extern "C" const x32::Fn k3a_00AFECE0 = GAME_MEMBER(TMPL_PointerArray_Assign); extern "C" void k3_00AFECE0(x32::Cpu& c) { k3a_00AFECE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFEE90 = GAME_MEMBER(NamedPointerList_Destroy); extern "C" void k3_00AFEE90(x32::Cpu& c) { k3a_00AFEE90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFEF30 = GAME_MEMBER(NativeString_ConstructFromBuffer); extern "C" void k3_00AFEF30(x32::Cpu& c) { k3a_00AFEF30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFF010 = GAME_MEMBER(NamedPointerList_CopyConstruct); extern "C" void k3_00AFF010(x32::Cpu& c) { k3a_00AFF010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFF0B0 = GAME_MEMBER(NamedPointerListArray_Reserve); extern "C" void k3_00AFF0B0(x32::Cpu& c) { k3a_00AFF0B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFF190 = GAME_MEMBER(NamedPointerListArray_PushBack); extern "C" void k3_00AFF190(x32::Cpu& c) { k3a_00AFF190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFF290 = GAME_MEMBER(NamedPointerListArray_AddUnderName); extern "C" void k3_00AFF290(x32::Cpu& c) { k3a_00AFF290(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

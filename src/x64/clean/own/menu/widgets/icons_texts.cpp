@@ -1,5 +1,6 @@
 // icons_texts.cpp - icons, progress bars, texts and films: the short functions.
 #include "text_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -97,7 +98,7 @@ s32 stateIsStretched(IconState* s) {                                      // dra
 }
 struct TextureName { Counted<CountedObject> texture; String name; };
 void releaseTextureName(TextureName* t) { t->texture.set(nullptr); t->name.destroy(); }
-void iconFileLoaded(u32 a, u32 b) { call(0xAB51B0, call<void*>(0xAB5700, 0), {a, b}); }
+void iconFileLoaded(u32 a, u32 b) { callVia<u32>(k3_00AB51B0, 0xAB51B0, call<void*>(0xAB5700, 0), {a, b}); }
 
 // ---- progress bar
 struct ProgressBar : Icon { float value, defaultValue; };
@@ -175,14 +176,14 @@ void textSetCursorMode(TextWidget* w, s32 mode) {
     call(0xAB8910, w);
     call(0xB6DA70, w->cursor, {w->cursorMode != kNoCursor ? 1.0f : 0.0f, 0});
     if (w->cursorMode == kNoCursor) return;
-    call(0xAB9240, w, {w->cursorPlace});
+    callVia<u32>(k3_00AB9240, 0xAB9240, w, {w->cursorPlace});
     recolour(w);
 }
 float textHeight(const TextWidget* w) {                                   // as a share of the screen
     if (w->hasOwnHeight) return w->ownHeight / 720.0f;
     return static_cast<float>(w->font ? field<s16>(w->font.get(), 0x14) : 0) / 720.0f;
 }
-s32 textHasGlyph(const TextWidget* w, signed char character) { return character == ' ' || call<bool>(0xAD4500, w->font, {static_cast<s32>(character)}); }
+s32 textHasGlyph(const TextWidget* w, signed char character) { return character == ' ' || callVia<bool>(k3_00AD4500, 0xAD4500, w->font, {static_cast<s32>(character)}); }
 // The game wants to keep six marks (A2 A3 A5 A7 AA B2, as in Windows-1252) out of names, but compares them with a signed character, so it never finds one
 s32 textTakesCharacter(const TextWidget* w, signed char character) { return textHasGlyph(w, character); }
 
@@ -194,7 +195,7 @@ void filmRewind(Film* w) { if (w->player) callVirtual(w->player.get(), 4); }
 void filmPause(Film* w, u32 on) { if (w->player) callVirtual(w->player.get(), 5, {on}); }
 void filmStop(Film* w) { if (w->player) callVirtual(w->player.get(), 7, {0}); filmRewind(w); }
 s32 filmRuns(const Film* w) { return w->player && !callVirtual<bool>(w->player.get(), 8); }
-void filmShown(Film* w, bool on) { if (on) call(0xAB0EB0, w); else filmStop(w); }
+void filmShown(Film* w, bool on) { if (on) callVia<u32>(k3_00AB0EB0, 0xAB0EB0, w); else filmStop(w); }
 void filmSkip(Film* w) { callVirtual(w->player.get(), 9, {1}); call(0xAB00C0, w); }
 void filmSetFile(Film* w, const String* file, u8 isLoop) { if (&w->file != file) w->file.assign(file->view()); w->isLoop = isLoop; }
 void filmReset(Film* w) { const Vec3 corner{}; call(0xAA7DC0, w, {&corner}); }

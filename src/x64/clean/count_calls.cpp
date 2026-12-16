@@ -3,6 +3,7 @@
 // Each function gets a piece of machine code in front of it that adds one and jumps on; no frame, so stacks and exceptions stay as they are. Two threads at the same moment may lose a count.
 #include "clean.h"
 #include "../runtime/quit.h"
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -13,15 +14,22 @@
 #define NOMINMAX
 #include <windows.h>
 namespace x32 {
+bool k3_counting = false;                                                 // own/shared/k3_direct.h: direct C++ -> C++ calls (K3) count with k3_count() while this counts
 Rep* rep_list(); bool rep_on(const char* module, u32 va);
 namespace {
 struct Thunk { u8 code[24]; };
 u64* g_calls; std::vector<u32> g_counted;
+std::vector<std::pair<u32, u32>> g_index;                                 // address -> counter, sorted: for k3_count
 void write_calls() {
     FILE* f = _fsopen("boot\\calls.txt", "w", 0x20); if (!f) return;
     for (size_t i = 0; i < g_counted.size(); ++i) fprintf(f, "%08X %llu\n", g_counted[i], g_calls[i]);
     fclose(f);
 }
+}
+// a direct C++ -> C++ call (K3) skips the thunk at the dispatcher: it adds to the same counter here
+void k3_count(u32 va) {
+    const auto i = std::lower_bound(g_index.begin(), g_index.end(), std::pair<u32, u32>{va, 0u});
+    if (i != g_index.end() && i->first == va) ++g_calls[i->second];
 }
 void count_calls_install() {
     FILE* f = _fsopen("boot\\count_calls.txt", "r", 0x40); if (!f) return;
@@ -43,6 +51,8 @@ void count_calls_install() {
         memcpy(p, add, 3); memcpy(p + 3, &away, 4); memcpy(p + 7, jump, 6); memcpy(p + 13, &to, 8);
         g_counted.push_back(one);
     }
+    for (u32 i = 0; i < (u32)g_counted.size(); ++i) g_index.push_back({g_counted[i], i});
+    std::sort(g_index.begin(), g_index.end()); k3_counting = !g_counted.empty();
     quit_add("count of calls", write_calls); glog("count of calls: %zu functions", g_counted.size());
 }
 }

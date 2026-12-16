@@ -1,6 +1,7 @@
 // xmenuab5850e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuab5850e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuab5850e {
 namespace {
@@ -396,6 +397,8 @@ x32::Rep rows[] = {
     {0xAB87D0, "auto_menu", "GuiText_PropagateStateToArrowIcons", GAME_MEMBER(GuiText_PropagateStateToArrowIcons)},
     {0xAB8CE0, "auto_menu", "TextContext_EnsureFontShader", GAME_MEMBER(TextContext_EnsureFontShader)},
 };
+extern "C" const x32::Fn k3a_00AB64C0 = GAME_MEMBER(GuiIcon_AddState); extern "C" void k3_00AB64C0(x32::Cpu& c) { k3a_00AB64C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB80C0 = GAME_MEMBER(TextContext_ClearGlyphChildren); extern "C" void k3_00AB80C0(x32::Cpu& c) { k3a_00AB80C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

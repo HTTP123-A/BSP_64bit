@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "h792610_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h792610 {
 namespace {
@@ -23,6 +24,7 @@ float GameCameraModifier_ResolveRhoKey(GameCameraModifier* self, s32 key) {
 x32::Rep rows[] = {
     {0x792610, "auto_camera_and_input", "GameCameraModifier_ResolveRhoKey", GAME_MEMBER(GameCameraModifier_ResolveRhoKey)},
 };
+extern "C" const x32::Fn k3a_00792610 = GAME_MEMBER(GameCameraModifier_ResolveRhoKey); extern "C" void k3_00792610(x32::Cpu& c) { k3a_00792610(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

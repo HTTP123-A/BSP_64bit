@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "ha49070_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha49070 {
 namespace {
@@ -18,6 +19,7 @@ s32 XLiveVoice_UnregisterAllRemoteTalkers(XLiveVoice* self) {
 x32::Rep rows[] = {
     {0xA49070, "auto_network", "XLiveVoice_UnregisterAllRemoteTalkers", GAME_MEMBER(XLiveVoice_UnregisterAllRemoteTalkers)},
 };
+extern "C" const x32::Fn k3a_00A49070 = GAME_MEMBER(XLiveVoice_UnregisterAllRemoteTalkers); extern "C" void k3_00A49070(x32::Cpu& c) { k3a_00A49070(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

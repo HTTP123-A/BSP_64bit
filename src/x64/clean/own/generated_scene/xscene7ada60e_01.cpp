@@ -1,6 +1,7 @@
 // xscene7ada60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene7ada60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7ada60e {
 namespace {
@@ -334,6 +335,11 @@ x32::Rep rows[] = {
     {0x7B0900, "auto_scene", "ScenePath_NearestPointIndexWorld", enter_7B0900},
     {0x7B0B40, "auto_scene", "Path_SaveEntityAndPoints", GAME_MEMBER(Path_SaveEntityAndPoints)},
 };
+extern "C" const x32::Fn k3a_007ADB90 = GAME_MEMBER(PathCursor_PointAtIndex); extern "C" void k3_007ADB90(x32::Cpu& c) { k3a_007ADB90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ADC30 = GAME_MEMBER(EntityCommand_SlotHasNoLegs); extern "C" void k3_007ADC30(x32::Cpu& c) { k3a_007ADC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ADC60 = GAME_MEMBER(EntityCommand_IsOnFinalLeg); extern "C" void k3_007ADC60(x32::Cpu& c) { k3a_007ADC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007AED10 = GAME_MEMBER(Point3PtrArray_NearestPointIndex); extern "C" void k3_007AED10(x32::Cpu& c) { k3a_007AED10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007AF740 = GAME_MEMBER(ScenePath_PointToWorldCached); extern "C" void k3_007AF740(x32::Cpu& c) { k3a_007AF740(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xships81f980_lc1g_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships81f980_lc1g_types.h"
 
 namespace game::xships81f980_lc1g {
@@ -46,24 +47,24 @@ inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, se
 inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(0x413920, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 LuaReader_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4425C0, self, {a1, a2, a3, a4, a5}); }
-inline Vec3* GeomMeshElement_RootBoxCentre(Word self, Word a1) { return call<Vec3*>(0x723030, self, {a1}); }
-inline s32 LeakManager_ReadZones(Word self, Word a1) { return call<s32>(0x74EDC0, self, {a1}); }
-inline s32 UnitRepairZoneSlot_Load(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x809BC0, self, {a1, a2, a3}); }
-inline s32 UnitOrderRing_SetThrottleImmediate(Word self, Word a1) { return call<s32>(0x80D9B0, self, {a1}); }
-inline s32 UnitOrderRing_SetRudderImmediate(Word self, Word a1) { return call<s32>(0x80DA00, self, {a1}); }
+inline Vec3* GeomMeshElement_RootBoxCentre(Word self, Word a1) { return callVia<Vec3*>(k3_00723030, 0x723030, self, {a1}); }
+inline s32 LeakManager_ReadZones(Word self, Word a1) { return callVia<s32>(k3_0074EDC0, 0x74EDC0, self, {a1}); }
+inline s32 UnitRepairZoneSlot_Load(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00809BC0, 0x809BC0, self, {a1, a2, a3}); }
+inline s32 UnitOrderRing_SetThrottleImmediate(Word self, Word a1) { return callVia<s32>(k3_0080D9B0, 0x80D9B0, self, {a1}); }
+inline s32 UnitOrderRing_SetRudderImmediate(Word self, Word a1) { return callVia<s32>(k3_0080DA00, 0x80DA00, self, {a1}); }
 inline s32 UnitPoseHistoryRing_Fill(Word self, Word a1, Word a2) { return call<s32>(0x810020, self, {a1, a2}); }
-inline float Unit_TotalArtilleryBarrels(Word self) { return callFloat(0x812310, self); }
-inline float Unit_TotalAaBarrels(Word self) { return callFloat(0x8123A0, self); }
-inline float Unit_TotalTorpedoBarrels(Word self) { return callFloat(0x812430, self); }
-inline float Unit_TotalDepthChargeBarrels(Word self) { return callFloat(0x8124C0, self); }
+inline float Unit_TotalArtilleryBarrels(Word self) { return callFloatVia(k3_00812310, 0x812310, self); }
+inline float Unit_TotalAaBarrels(Word self) { return callFloatVia(k3_008123A0, 0x8123A0, self); }
+inline float Unit_TotalTorpedoBarrels(Word self) { return callFloatVia(k3_00812430, 0x812430, self); }
+inline float Unit_TotalDepthChargeBarrels(Word self) { return callFloatVia(k3_008124C0, 0x8124C0, self); }
 inline s32 Unit_RefreshFirepowerRatios(Word self) { return call<s32>(0x8127E0, self); }
 inline s32 HelmCommand_WriteThrustAndTurn(Word self, Word a1) { return call<s32>(0x815520, self, {a1}); }
-inline s32 UnitInstance_ApplyCamo(Word self, Word a1) { return call<s32>(0x81B7C0, self, {a1}); }
-inline s32 UnitInstance_SetTorpedoStock(Word self, Word a1) { return call<s32>(0x81F8B0, self, {a1}); }
-inline s32 WeaponDirector_VisitState(Word self, Word a1) { return call<s32>(0x8367F0, self, {a1}); }
-inline s32 SubmarineUnit_SetDepthLevel(Word self, Word a1) { return call<s32>(0x8528B0, self, {a1}); }
-inline Object_16* ScenePropertyBag_Find(Word self, Word a1) { return call<Object_16*>(0x8F2260, self, {a1}); }
-inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return call<s32>(0x9238A0, self, {a1}); }
+inline s32 UnitInstance_ApplyCamo(Word self, Word a1) { return callVia<s32>(k3_0081B7C0, 0x81B7C0, self, {a1}); }
+inline s32 UnitInstance_SetTorpedoStock(Word self, Word a1) { return callVia<s32>(k3_0081F8B0, 0x81F8B0, self, {a1}); }
+inline s32 WeaponDirector_VisitState(Word self, Word a1) { return callVia<s32>(k3_008367F0, 0x8367F0, self, {a1}); }
+inline s32 SubmarineUnit_SetDepthLevel(Word self, Word a1) { return callVia<s32>(k3_008528B0, 0x8528B0, self, {a1}); }
+inline Object_16* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_16*>(k3_008F2260, 0x8F2260, self, {a1}); }
+inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, 0x9238A0, self, {a1}); }
 inline s32 UnitController_SetAxialSpeed(Word self, Word a1) { return call<s32>(0x92D770, self, {a1}); }
 inline s32 Unit_ReadCommonLuaProperties(Word self) { return call<s32>(0x95E5B0, self); }
 }

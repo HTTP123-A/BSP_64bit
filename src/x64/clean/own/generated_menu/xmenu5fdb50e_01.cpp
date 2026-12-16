@@ -1,6 +1,7 @@
 // xmenu5fdb50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5fdb50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu5fdb50e {
 namespace {
@@ -521,6 +522,15 @@ x32::Rep rows[] = {
     {0x5FF980, "auto_menu", "HudPauseScreen_Destruct", GAME_MEMBER(HudPauseScreen_Destruct)},
     {0x5FFB20, "auto_menu", "function_5FFB20", GAME_MEMBER(function_5FFB20)},
 };
+extern "C" const x32::Fn k3a_005FDCA0 = GAME_MEMBER(IdNamePair_Construct); extern "C" void k3_005FDCA0(x32::Cpu& c) { k3a_005FDCA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FE010 = GAME_MEMBER(HintDefinition_CopyConstruct); extern "C" void k3_005FE010(x32::Cpu& c) { k3a_005FE010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FE370 = GAME_MEMBER(NamedValue_ConstructFromString); extern "C" void k3_005FE370(x32::Cpu& c) { k3a_005FE370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FE8B0 = GAME_MEMBER(function_5FE8B0); extern "C" void k3_005FE8B0(x32::Cpu& c) { k3a_005FE8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FEE90 = GAME_MEMBER(function_5FEE90); extern "C" void k3_005FEE90(x32::Cpu& c) { k3a_005FEE90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FF3B0 = GAME_MEMBER(function_5FF3B0); extern "C" void k3_005FF3B0(x32::Cpu& c) { k3a_005FF3B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FF5D0 = GAME_MEMBER(function_5FF5D0); extern "C" void k3_005FF5D0(x32::Cpu& c) { k3a_005FF5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FF6F0 = GAME_MEMBER(function_5FF6F0); extern "C" void k3_005FF6F0(x32::Cpu& c) { k3a_005FF6F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FFB20 = GAME_MEMBER(function_5FFB20); extern "C" void k3_005FFB20(x32::Cpu& c) { k3a_005FFB20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscene7b3920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene7b3920e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7b3920e {
 namespace {
@@ -206,6 +207,15 @@ x32::Rep rows[] = {
     {0x7F8890, "auto_scene", "Profile_OwnsContentId", GAME_MEMBER(Profile_OwnsContentId)},
     {0x7FC820, "auto_scene", "Profile_TestUnlockRequirements", GAME_MEMBER(Profile_TestUnlockRequirements)},
 };
+extern "C" const x32::Fn k3a_007D05E0 = GAME_REGISTERS(Node_AppendChildrenByNamePrefix); extern "C" void k3_007D05E0(x32::Cpu& c) { k3a_007D05E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007D06A0 = GAME_REGISTERS(Model_CollectNumberedNoteNodes); extern "C" void k3_007D06A0(x32::Cpu& c) { k3a_007D06A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F8390 = GAME_STDCALL(AllocateNativeFileblockGateNode); extern "C" void k3_007F8390(x32::Cpu& c) { k3a_007F8390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F8650 = GAME_CDECL(function_7F8650); extern "C" void k3_007F8650(x32::Cpu& c) { k3a_007F8650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F8890 = GAME_MEMBER(Profile_OwnsContentId); extern "C" void k3_007F8890(x32::Cpu& c) { k3a_007F8890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EF8F0 = GAME_MEMBER(World_ClampPointToMapBounds); extern "C" void k3_007EF8F0(x32::Cpu& c) { k3a_007EF8F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7460 = GAME_MEMBER(PlayerRecord_SetSceneCheckResult); extern "C" void k3_007F7460(x32::Cpu& c) { k3a_007F7460(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7470 = GAME_MEMBER(PlayerRecord_IsSceneCheckSet); extern "C" void k3_007F7470(x32::Cpu& c) { k3a_007F7470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7480 = GAME_MEMBER(PlayerRecord_IsSceneCheckClear); extern "C" void k3_007F7480(x32::Cpu& c) { k3a_007F7480(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

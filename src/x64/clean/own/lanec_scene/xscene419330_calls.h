@@ -1,6 +1,7 @@
 // xscene419330_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene419330_types.h"
 
 namespace game::xscene419330 {
@@ -21,8 +22,8 @@ inline s32 exception(Word self, Word a1) { return call<s32>(0xBF6340, self, {a1}
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415510, self, edx_); }
 inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415550, self, edx_); }
 inline s32 STL_Vector12_MoveForward(Word a1, Word a2, Word a3) { return call<s32>(0x419330, 0, {a1, a2, a3}); }

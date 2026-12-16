@@ -1,0 +1,5 @@
+16.12 00:31:27 clean.lib: 0 left out (not committed or no object):
+ 2516 objects
+16.12 00:31:30 link: exit 0 in 3 s Creating library C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain_k2\k2\freeze\boot.lib and object C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain_k2\k2\freeze\boot.exp
+16.12 00:31:36 K2 boot.exe bb97d01af426, 113039872 bytes
+16.12 00:31:36 step link done

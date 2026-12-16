@@ -148,7 +148,7 @@ static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick,
     const float tauT = 30.f / (1.f + Hs / 2.f), tauN = 8.f / (1.f + Hs / 2.f), tauS = 150.f / (1.f + Hs / 3.f);   // README: 20-40 s thick foam, faster in a rough sea
     c.decay[0] = expf(-dt / tauT); c.decay[1] = expf(-dt / tauN); c.decay[2] = expf(-dt / tauS); c.decay[3] = (float)kTex;
     const float k = dt / (kTexel * kTexel);
-    c.diff[0] = std::min(Dthick * k, 0.2f); c.diff[1] = std::min(0.3f * k, 0.2f); c.diff[2] = std::min(Dslick * k, 0.2f); c.diff[3] = 0.f;
+    c.diff[0] = std::min(Dthick * k, 0.2f); c.diff[1] = std::min(0.3f * k, 0.2f); c.diff[2] = std::min(Dslick * k, 0.2f);   // diff[3]: set by the caller (PS)
     D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return false;
     memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
     unbindFoam();
@@ -187,6 +187,7 @@ static void beforeOcean(const float eye[3]) {
         memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16);
         c.box[0] = std::min(c.box[0], p.box[0]); c.box[1] = std::min(c.box[1], p.box[1]); c.box[2] = std::max(c.box[2], p.box[2]); c.box[3] = std::max(c.box[3], p.box[3]);
     }
+    c.diff[3] = g_v.oceanV5WakeFoamLum / 10.f;   // PS: foam luminance at most this x the open sea (17/12b)
     float dt = PSC[34][0]; if (!(dt >= 0.f && dt < 0.1f)) dt = 0.f;   // cElapsedTime
     bool uploaded = false;
     if (g_foamOk && g_csFrame != g_frame) { g_csFrame = g_frame; uploaded = runFoam(c, eye, dt, Hs, n ? pick[0].D[0] : 0.5f, n ? pick[0].D[1] : 1.f); }

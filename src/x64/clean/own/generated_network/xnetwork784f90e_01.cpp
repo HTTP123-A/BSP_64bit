@@ -1,6 +1,7 @@
 // xnetwork784f90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork784f90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork784f90e {
 namespace {
@@ -424,6 +425,13 @@ x32::Rep rows[] = {
     {0x785CC0, "auto_network", "MNetworkClient_MergePendingHosts", GAME_MEMBER(MNetworkClient_MergePendingHosts)},
     {0x785EE0, "auto_network", "MNetworkClient_PushPendingHost", GAME_MEMBER(MNetworkClient_PushPendingHost)},
 };
+extern "C" const x32::Fn k3a_00785170 = GAME_MEMBER(MNetworkClient_ClearHostLists); extern "C" void k3_00785170(x32::Cpu& c) { k3a_00785170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00785790 = GAME_MEMBER(MNetwork_QueueIncomingPeer); extern "C" void k3_00785790(x32::Cpu& c) { k3a_00785790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007858C0 = GAME_MEMBER(MNetwork_ReceivePacket); extern "C" void k3_007858C0(x32::Cpu& c) { k3a_007858C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00785B80 = GAME_MEMBER(MNetworkClient_Construct); extern "C" void k3_00785B80(x32::Cpu& c) { k3a_00785B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00785C10 = GAME_MEMBER(MNetwork_AppendPeer); extern "C" void k3_00785C10(x32::Cpu& c) { k3a_00785C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00785CC0 = GAME_MEMBER(MNetworkClient_MergePendingHosts); extern "C" void k3_00785CC0(x32::Cpu& c) { k3a_00785CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00785EE0 = GAME_MEMBER(MNetworkClient_PushPendingHost); extern "C" void k3_00785EE0(x32::Cpu& c) { k3a_00785EE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

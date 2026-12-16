@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "ha8fa30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha8fa30 {
 namespace {
@@ -29,6 +30,7 @@ DirectionalShadowOwner* DirectionalShadowOwner_Construct(DirectionalShadowOwner*
 x32::Rep rows[] = {
     {0xA8FA30, "auto_render", "DirectionalShadowOwner_Construct", GAME_MEMBER(DirectionalShadowOwner_Construct)},
 };
+extern "C" const x32::Fn k3a_00A8FA30 = GAME_MEMBER(DirectionalShadowOwner_Construct); extern "C" void k3_00A8FA30(x32::Cpu& c) { k3a_00A8FA30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

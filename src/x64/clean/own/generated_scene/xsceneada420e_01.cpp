@@ -1,6 +1,7 @@
 // xsceneada420e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneada420e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsceneada420e {
@@ -242,6 +243,10 @@ x32::Rep rows[] = {
     {0xADC760, "auto_scene", "function_ADC760", GAME_MEMBER(function_ADC760)},
     {0xADC7B0, "auto_scene", "Singleton0109DBB4_Get", GAME_STDCALL(Singleton0109DBB4_Get)},
 };
+extern "C" const x32::Fn k3a_00ADA420 = GAME_MEMBER(Node_AccumulateModelBox); extern "C" void k3_00ADA420(x32::Cpu& c) { k3a_00ADA420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADA600 = GAME_REGISTERS(Aabb_BoundingSphere); extern "C" void k3_00ADA600(x32::Cpu& c) { k3a_00ADA600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADAF50 = GAME_MEMBER(TerrainGridU16_Resize); extern "C" void k3_00ADAF50(x32::Cpu& c) { k3a_00ADAF50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADC420 = GAME_MEMBER(TerrainU16Block_Construct); extern "C" void k3_00ADC420(x32::Cpu& c) { k3a_00ADC420(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

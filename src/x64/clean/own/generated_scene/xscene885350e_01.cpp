@@ -1,6 +1,7 @@
 // xscene885350e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene885350e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene885350e {
 namespace {
@@ -193,6 +194,15 @@ x32::Rep rows[] = {
     {0x8D8E50, "auto_scene", "SceneTokenizer_PeekBool", GAME_MEMBER(SceneTokenizer_PeekBool)},
     {0x8D8F10, "auto_scene", "SceneTokenizer_NextTokenIsInt", GAME_MEMBER(SceneTokenizer_NextTokenIsInt)},
 };
+extern "C" const x32::Fn k3a_00886280 = GAME_MEMBER(Vfs_EnumerateResourceList); extern "C" void k3_00886280(x32::Cpu& c) { k3a_00886280(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088B5A0 = GAME_MEMBER(named_pair_copy); extern "C" void k3_0088B5A0(x32::Cpu& c) { k3a_0088B5A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D43C0 = GAME_MEMBER(MemoryBacking_Construct); extern "C" void k3_008D43C0(x32::Cpu& c) { k3a_008D43C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D56C0 = GAME_MEMBER(GameSettings_SelectLanguageByName); extern "C" void k3_008D56C0(x32::Cpu& c) { k3a_008D56C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D76C0 = GAME_STDCALL(GameSettings_CollectLanguageNames); extern "C" void k3_008D76C0(x32::Cpu& c) { k3a_008D76C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D8A50 = GAME_MEMBER(SceneTokenizer_AdvanceByte); extern "C" void k3_008D8A50(x32::Cpu& c) { k3a_008D8A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D8E50 = GAME_MEMBER(SceneTokenizer_PeekBool); extern "C" void k3_008D8E50(x32::Cpu& c) { k3a_008D8E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D8900 = GAME_MEMBER(SceneTokenizer_PeekByte); extern "C" void k3_008D8900(x32::Cpu& c) { k3a_008D8900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D8960 = GAME_MEMBER(SceneTokenizer_ConsumeToken); extern "C" void k3_008D8960(x32::Cpu& c) { k3a_008D8960(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

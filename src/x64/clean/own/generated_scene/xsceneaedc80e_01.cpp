@@ -1,6 +1,7 @@
 // xsceneaedc80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneaedc80e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsceneaedc80e {
@@ -164,6 +165,9 @@ x32::Rep rows[] = {
     {0xB1B810, "auto_scene", "SamplerLoader_CreateFactoryResource", GAME_MEMBER(SamplerLoader_CreateFactoryResource)},
     {0xB1B830, "auto_scene", "WorldParameterTable_SetString", GAME_MEMBER(WorldParameterTable_SetString)},
 };
+extern "C" const x32::Fn k3a_00AF0950 = GAME_MEMBER(FoliageGroupManager_RegisterWeakModel); extern "C" void k3_00AF0950(x32::Cpu& c) { k3a_00AF0950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF0B10 = GAME_MEMBER(FoliageGroupManager_Ctor); extern "C" void k3_00AF0B10(x32::Cpu& c) { k3a_00AF0B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1B830 = GAME_MEMBER(WorldParameterTable_SetString); extern "C" void k3_00B1B830(x32::Cpu& c) { k3a_00B1B830(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

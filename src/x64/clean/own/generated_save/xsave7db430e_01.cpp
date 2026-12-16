@@ -1,6 +1,7 @@
 // xsave7db430e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave7db430e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave7db430e {
 namespace {
@@ -154,6 +155,14 @@ x32::Rep rows[] = {
     {0x7E0AB0, "auto_save", "PlaneTimedFlag_SaveToArchive", GAME_MEMBER(PlaneTimedFlag_SaveToArchive)},
     {0x7E0B80, "auto_save", "PlaneStateBlock_LoadFromArchive", GAME_MEMBER(PlaneStateBlock_LoadFromArchive)},
 };
+extern "C" const x32::Fn k3a_007DE880 = GAME_MEMBER(ActuatorChannel_LoadFromArchive); extern "C" void k3_007DE880(x32::Cpu& c) { k3a_007DE880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DE900 = GAME_MEMBER(ActuatorChannel_SaveToArchive); extern "C" void k3_007DE900(x32::Cpu& c) { k3a_007DE900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007E0740 = GAME_MEMBER(PlaneLerpValue_LoadFromArchive); extern "C" void k3_007E0740(x32::Cpu& c) { k3a_007E0740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007E07E0 = GAME_MEMBER(PlaneLerpValue_SaveToArchive); extern "C" void k3_007E07E0(x32::Cpu& c) { k3a_007E07E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007E08B0 = GAME_MEMBER(PlaneLerpPair_LoadFromArchive); extern "C" void k3_007E08B0(x32::Cpu& c) { k3a_007E08B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007E0960 = GAME_MEMBER(PlaneLerpPair_SaveToArchive); extern "C" void k3_007E0960(x32::Cpu& c) { k3a_007E0960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007E0A10 = GAME_MEMBER(PlaneTimedFlag_LoadFromArchive); extern "C" void k3_007E0A10(x32::Cpu& c) { k3a_007E0A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007E0AB0 = GAME_MEMBER(PlaneTimedFlag_SaveToArchive); extern "C" void k3_007E0AB0(x32::Cpu& c) { k3a_007E0AB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

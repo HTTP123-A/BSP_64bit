@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h41a200_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h41a200 {
 namespace {
@@ -59,6 +60,7 @@ bool AvoidZone_DeriveCornerGeometryAndWinding(AvoidZone* self, bool turnRound) {
 x32::Rep rows[] = {
     {0x41A200, "auto_ai", "AvoidZone_DeriveCornerGeometryAndWinding", GAME_MEMBER(AvoidZone_DeriveCornerGeometryAndWinding)},
 };
+extern "C" const x32::Fn k3a_0041A200 = GAME_MEMBER(AvoidZone_DeriveCornerGeometryAndWinding); extern "C" void k3_0041A200(x32::Cpu& c) { k3a_0041A200(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

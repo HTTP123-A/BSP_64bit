@@ -1,6 +1,7 @@
 // xai9e8450e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9e8450e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9e8450e {
 namespace {
@@ -1073,6 +1074,9 @@ x32::Rep rows[] = {
     {0x9EC280, "auto_ai", "ShipAiPathSearch_CostGraph", GAME_MEMBER(ShipAiPathSearch_CostGraph)},
     {0x9EC680, "auto_ai", "ShipAiPathSearch_Tick", GAME_MEMBER(ShipAiPathSearch_Tick)},
 };
+extern "C" const x32::Fn k3a_009E8C10 = GAME_MEMBER(ShipAiBrain_Destruct); extern "C" void k3_009E8C10(x32::Cpu& c) { k3a_009E8C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009EACA0 = GAME_MEMBER(ShipAi_ContactTrackConstruct_Provisional); extern "C" void k3_009EACA0(x32::Cpu& c) { k3a_009EACA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009EC680 = GAME_MEMBER(ShipAiPathSearch_Tick); extern "C" void k3_009EC680(x32::Cpu& c) { k3a_009EC680(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

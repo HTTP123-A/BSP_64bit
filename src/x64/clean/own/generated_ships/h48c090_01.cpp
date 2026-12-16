@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h48c090_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h48c090 {
 namespace {
@@ -23,6 +24,7 @@ void LandingTroop_KillAllMemberEntities(LandingTroop* self) {
 x32::Rep rows[] = {
     {0x48C090, "auto_ships", "LandingTroop_KillAllMemberEntities", GAME_MEMBER(LandingTroop_KillAllMemberEntities)},
 };
+extern "C" const x32::Fn k3a_0048C090 = GAME_MEMBER(LandingTroop_KillAllMemberEntities); extern "C" void k3_0048C090(x32::Cpu& c) { k3a_0048C090(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

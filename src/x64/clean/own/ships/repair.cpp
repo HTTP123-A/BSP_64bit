@@ -1,5 +1,6 @@
 // repair.cpp - the crew against damage: hull, broken weapons, failures, fire and water; the points a player gives to each; the dock that fills the torpedo tubes.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -11,8 +12,8 @@ void repairHull(Repair* r, float seconds) {
     Ship* const ship = r->ship.get();
     const float speed = repairSpeed(r, !r->hullIsRepaired ? 0.0f : r->first == kRepairHull ? settings().hullFirst : 1.0f);
     const float gain = r->hullRate * seconds * settings().hullRepair * ship->fullHealth * speed;
-    thiscall<void, 0x879070>(ship, -gain);
-    if (ship->fullHealth < ship->health) thiscall<void, 0x877B90>(ship, ship->fullHealth);
+    thiscall<void, ::game::exe::fn::ship::applyDamage>(ship, -gain);
+    if (ship->fullHealth < ship->health) thiscall<void, ::game::exe::fn::fort::setMasterHealth>(ship, ship->fullHealth);
 }
 void repairWeapons(Repair* r, float seconds) {
     const float speed = repairSpeed(r, r->first == kRepairWeapons ? settings().weaponsFirst : 1.0f);
@@ -20,9 +21,9 @@ void repairWeapons(Repair* r, float seconds) {
         next = part->nextPart.get();                                         // a part may leave while it is mended
         auto* const weapon = static_cast<Living*>(part);
         if (!part->is(Kind{4}) || part->is(Kind::Plane) || !weapon->repairs) continue;
-        thiscall<void, 0x879070>(weapon, -(settings().weaponRepair * seconds * weapon->fullHealth * speed));
+        thiscall<void, ::game::exe::fn::ship::applyDamage>(weapon, -(settings().weaponRepair * seconds * weapon->fullHealth * speed));
         if (weapon->health < weapon->fullHealth) continue;
-        thiscall<void, 0x877B90>(weapon, weapon->fullHealth);
+        thiscall<void, ::game::exe::fn::fort::setMasterHealth>(weapon, weapon->fullHealth);
         if (weapon->isDead) failureIsOver(weapon, game::OwnedString("destroyed"));
     }
 }
@@ -35,7 +36,7 @@ void repairFailures(Repair* r, float seconds) {
         struct Over : Note<s32> { s32 unknown24 = 0; u8 unknown28 = 0; using Note::Note; };
         const s32 kind = failure.kind;
         failureIsOver(r->ship.get(), failure.name);
-        send(r->ship.get(), Over(0x9B, 0xD03400, kind), kToAll);
+        send(r->ship.get(), Over(0x9B, ::game::exe::vtable::RepairOverMessage, kind), kToAll);
         if (i >= r->failures.size()) break;                                  // somebody cleared the list
         Failure& last = *(r->failures.end() - 1);
         Failure& hole = r->failures[i];
@@ -58,18 +59,18 @@ void suffer(Repair* r, float seconds, float& left, float& sum, float rate, float
 void burn(Repair* r, float seconds) { suffer(r, seconds, r->fire, r->fireSum, r->fireRate, repairSpeed(r, r->first == kRepairFire ? settings().fireFirst : 1.0f)); }
 void flood(Repair* r, float seconds) { suffer(r, seconds, r->water, r->waterSum, r->waterRate, repairSpeed(r, r->first == kRepairWater ? settings().waterFirst : 1.0f)); }
 void stepRepair(Repair* r, float seconds) {
-    thiscall<void, 0x93C770>(r, seconds);
-    thiscall<void, 0x93C860>(r, seconds);
-    thiscall<void, 0x93C520>(r, seconds);
-    thiscall<void, 0x93C120>(r, seconds);
-    thiscall<void, 0x93C210>(r, seconds);
+    thiscall<void, ::game::exe::fn::ship::stepRepair>(r, seconds);
+    thiscall<void, ::game::exe::fn::repair::stepA>(r, seconds);
+    thiscall<void, ::game::exe::fn::repair::stepB>(r, seconds);
+    thiscall<void, ::game::exe::fn::repair::stepC>(r, seconds);
+    thiscall<void, ::game::exe::fn::repair::stepD>(r, seconds);
     const bool fightsDanger = r->first == kRepairWater || r->first == kRepairFire;
     if (!fightsDanger || r->water != 0.0f || r->fire != 0.0f || r->isReported) return;
     r->isReported = 1;                                                       // the crew saved the ship: that counts
     countRepair(r->ship.get());
 }
 void stepRepairOfShip(Ship* ship, float seconds) {
-    if (ship->shipClass->canRepair && isAlive(ship)) thiscall<void, 0x93CA20>(&ship->repair, seconds);
+    if (ship->shipClass->canRepair && isAlive(ship)) thiscall<void, ::game::exe::fn::repairTask::update>(&ship->repair, seconds);
 }
 
 // ---- dangers and orders
@@ -145,7 +146,7 @@ void destructRepair(Repair* r) {
 struct PointsMessage : Message {
     u8 unknown1C[4];
     s32 levels[kRepairKinds];
-    explicit PointsMessage(const Ship* ship) : Message(0x6F, 0xD03478), unknown1C{} { std::memcpy(levels, ship->repairLevels, sizeof levels); }
+    explicit PointsMessage(const Ship* ship) : Message(0x6F, ::game::exe::vtable::RepairPointsMessage), unknown1C{} { std::memcpy(levels, ship->repairLevels, sizeof levels); }
 };
 static_assert(sizeof(PointsMessage) == 0x38);
 PointsMessage* constructPointsMessage(PointsMessage* message, const Ship* ship) { return new (message) PointsMessage(ship); }
@@ -172,11 +173,11 @@ void addPoint(Ship* ship, s32 kind) {
 void setPoints(Ship* ship, s32 kind, s32 count) {
     for (s32 before = -1; ship->repairLevels[kind] < count && ship->repairLevels[kind] != before;) {
         before = ship->repairLevels[kind];                                   // the most the settings allow: the game never came back
-        thiscall<void, 0x827960>(ship, kind);
+        thiscall<void, ::game::exe::fn::ship::setPoints>(ship, kind);
     }
     for (s32 before = -1; ship->repairLevels[kind] > count && ship->repairLevels[kind] != before;) {
         before = ship->repairLevels[kind];
-        thiscall<void, 0x812A70>(ship, kind);
+        thiscall<void, ::game::exe::fn::ship::repairDone>(ship, kind);
     }
 }
 s32 repairKindOf(u32 length, Ref<char> characters) {                         // the string belongs to us
@@ -240,6 +241,11 @@ x32::Rep rows[] = {
     {0x81AD40, "ship_repair", "repairKindOf", GAME_STDCALL(repairKindOf)},
     {0x825450, "ship_repair", "stepInDock", GAME_MEMBER(stepInDock)},
 };
+extern "C" const x32::Fn k3a_00825450 = GAME_MEMBER(stepInDock); extern "C" void k3_00825450(x32::Cpu& c) { k3a_00825450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093AA00 = GAME_MEMBER(failureRow); extern "C" void k3_0093AA00(x32::Cpu& c) { k3a_0093AA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093C120 = GAME_MEMBER(flood); extern "C" void k3_0093C120(x32::Cpu& c) { k3a_0093C120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093C210 = GAME_MEMBER(burn); extern "C" void k3_0093C210(x32::Cpu& c) { k3a_0093C210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093C770 = GAME_MEMBER(repairHull); extern "C" void k3_0093C770(x32::Cpu& c) { k3a_0093C770(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

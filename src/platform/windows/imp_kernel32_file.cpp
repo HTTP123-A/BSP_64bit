@@ -91,7 +91,16 @@ IMP(kernel32, GetFileTime, 4) { RETW(GetFileTime(h64(A(0)), AP(FILETIME, 1), AP(
 IMP(kernel32, SetFileTime, 4) { RETW(SetFileTime(h64(A(0)), AP(FILETIME, 1), AP(FILETIME, 2), AP(FILETIME, 3))); }
 IMP(kernel32, GetFileAttributesA, 1) { const auto g = file_in(A(0)); if (const DWORD e = miss(g)) FAIL(e, INVALID_FILE_ATTRIBUTES); const auto p = mapped(g, false); RETW(GetFileAttributesW(p.c_str())); }
 IMP(kernel32, GetFileAttributesExA, 3) { const auto g = file_in(A(0)); if (const DWORD e = miss(g)) FAIL(e, 0); const auto p = mapped(g, false); RETW(GetFileAttributesExW(p.c_str(), (GET_FILEEX_INFO_LEVELS)A(1), AP(void, 2))); }
-IMP(kernel32, GetDiskFreeSpaceExA, 4) { RETW(GetDiskFreeSpaceExA(AP(char, 0), AP(ULARGE_INTEGER, 1), AP(ULARGE_INTEGER, 2), AP(ULARGE_INTEGER, 3))); }
+// The folder is asked where it really is: a folder the game made (its save folder) exists only in the overlay. Unmapped, a fresh install's
+// <game>\user_folders\csidl_5\Battlestations-Pacific\save\ is "path not found", PcStorage_HasFreeSpace (0xBEB810) says no room,
+// PcStorage_CanCreateSlot (0xBEB190) says no, PressStartScreen_ApplySignIn (0x67CC60) neither reads nor writes a profile, no prompt
+// screen ever opens, and the press-start screen waits for it forever (16.12, new PC without a save).
+IMP(kernel32, GetDiskFreeSpaceExA, 4) {
+    if (!A(0)) RETW(GetDiskFreeSpaceExW(nullptr, AP(ULARGE_INTEGER, 1), AP(ULARGE_INTEGER, 2), AP(ULARGE_INTEGER, 3)));
+    std::wstring g = file_in(A(0)); while (g.size() > 3 && g.back() == L'\\') g.pop_back();   // "D:\" stays a root
+    std::wstring p = g.size() <= 3 ? g : mapped(g, false); if (p.back() != L'\\') p += L'\\';
+    RETW(GetDiskFreeSpaceExW(p.c_str(), AP(ULARGE_INTEGER, 1), AP(ULARGE_INTEGER, 2), AP(ULARGE_INTEGER, 3)));
+}
 // changes happen in the overlay only. Delete: the overlay's copy really, the original by a marker (path_delete), so it is gone for the guest and untouched on disk
 static DWORD attrs(const std::wstring& p) { return GetFileAttributesW(p.c_str()); }
 static bool in_base(const std::wstring& g) { return g.size() && !is_device(g) && !path_deleted(g) && attrs(g) != INVALID_FILE_ATTRIBUTES; }

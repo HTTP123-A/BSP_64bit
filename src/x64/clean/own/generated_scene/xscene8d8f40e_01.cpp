@@ -1,6 +1,7 @@
 // xscene8d8f40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8d8f40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene8d8f40e {
@@ -423,6 +424,9 @@ x32::Rep rows[] = {
     {0x8D9CF0, "auto_scene", "SceneTokenizer_Construct", GAME_MEMBER(SceneTokenizer_Construct)},
     {0x8DF9B0, "auto_scene", "ObjectiveSet_AddUnitExpandingGroups", GAME_MEMBER(ObjectiveSet_AddUnitExpandingGroups)},
 };
+extern "C" const x32::Fn k3a_008D9C30 = GAME_MEMBER(SceneTokenizer_Destroy); extern "C" void k3_008D9C30(x32::Cpu& c) { k3a_008D9C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D9CF0 = GAME_MEMBER(SceneTokenizer_Construct); extern "C" void k3_008D9CF0(x32::Cpu& c) { k3a_008D9CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DF9B0 = GAME_MEMBER(ObjectiveSet_AddUnitExpandingGroups); extern "C" void k3_008DF9B0(x32::Cpu& c) { k3a_008DF9B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

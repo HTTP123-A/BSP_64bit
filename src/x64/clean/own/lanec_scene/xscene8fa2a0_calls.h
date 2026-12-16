@@ -1,6 +1,7 @@
 // xscene8fa2a0_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene8fa2a0_types.h"
 
 namespace game::xscene8fa2a0 {
@@ -40,18 +41,18 @@ inline u32 function_4B9060(Word self) { return call<u32>(0x4B9060, self); }
 inline s32 TMPL_RefPtrRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE580, self, edx_, {a1, a2}); }
 inline s32 TMPL_RefPtrRange_Release_4CE5C0(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE5C0, self, edx_, {a1, a2}); }
 inline s32 TMPL_RefPtrRange_Release_4CE600(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE600, self, edx_, {a1, a2}); }
-inline s32 function_4D0490() { return call<s32>(0x4D0490, 0); }
-inline s32 function_4D0500() { return call<s32>(0x4D0500, 0); }
-inline s32 function_4D0570() { return call<s32>(0x4D0570, 0); }
+inline s32 function_4D0490() { return callVia<s32>(k3_004D0490, 0x4D0490, 0); }
+inline s32 function_4D0500() { return callVia<s32>(k3_004D0500, 0x4D0500, 0); }
+inline s32 function_4D0570() { return callVia<s32>(k3_004D0570, 0x4D0570, 0); }
 inline s32 STL_RefPtrRange_Fill(Word a1, Word a2, Word a3) { return call<s32>(0x8F9300, 0, {a1, a2, a3}); }
 inline s32 STL_RefPtrRange_Fill_8F9360(Word a1, Word a2, Word a3) { return call<s32>(0x8F9360, 0, {a1, a2, a3}); }
 inline s32 STL_RefPtrRange_Fill_8F93C0(Word a1, Word a2, Word a3) { return call<s32>(0x8F93C0, 0, {a1, a2, a3}); }
 inline s32 function_8F99D0(Word a1, Word a2, Word a3) { return call<s32>(0x8F99D0, 0, {a1, a2, a3}); }
 inline s32 function_8F9A20(Word a1, Word a2, Word a3) { return call<s32>(0x8F9A20, 0, {a1, a2, a3}); }
-inline u32 function_8F9AC0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<u32>(0x8F9AC0, self, edx_, {a1, a2, a3, a4}); }
+inline u32 function_8F9AC0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<u32>(k3_008F9AC0, 0x8F9AC0, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_8F9B30(Word a1, Word a2, Word a3) { return call<s32>(0x8F9B30, 0, {a1, a2, a3}); }
-inline u32 function_8F9C20(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<u32>(0x8F9C20, self, edx_, {a1, a2, a3, a4}); }
-inline u32 function_8F9C90(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<u32>(0x8F9C90, self, edx_, {a1, a2, a3, a4}); }
+inline u32 function_8F9C20(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<u32>(k3_008F9C20, 0x8F9C20, self, edx_, {a1, a2, a3, a4}); }
+inline u32 function_8F9C90(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<u32>(k3_008F9C90, 0x8F9C90, self, edx_, {a1, a2, a3, a4}); }
 inline u32 function_8F9EA0(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x8F9EA0, self, {a1, a2, a3}); }
 inline u32 function_8FA050(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x8FA050, self, {a1, a2, a3}); }
 inline u32 function_8FA090(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x8FA090, self, {a1, a2, a3}); }

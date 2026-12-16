@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h8346e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h8346e0 {
 namespace {
@@ -65,6 +66,7 @@ bool ShipUnit_BindScrewAndRudderNodes(ShipUnit* self) {
 x32::Rep rows[] = {
     {0x8346E0, "auto_ships", "ShipUnit_BindScrewAndRudderNodes", GAME_MEMBER(ShipUnit_BindScrewAndRudderNodes)},
 };
+extern "C" const x32::Fn k3a_008346E0 = GAME_MEMBER(ShipUnit_BindScrewAndRudderNodes); extern "C" void k3_008346E0(x32::Cpu& c) { k3a_008346E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

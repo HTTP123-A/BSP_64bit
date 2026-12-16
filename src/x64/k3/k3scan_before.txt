@@ -1,0 +1,74 @@
+K3 scan of C:/BSP/Battlestation Pacifics/MOD/agents/sub/gunbot_c (rows on with the B10.16 replace.ini: 24956 addresses; rows any: 29641; leaf game functions 7634)
+call sites by constant address in our C++: 96703; into C++ that is ON (C++ -> C++ through the dispatcher): 82009 sites, 10862 distinct targets
+by form: {'game.h': 25098, 'slot': 19405, 'env': 37506}
+batch 1 (game.h form, one row on, one row text in clean/own, leaf, not hooked): 1972 sites, 706 targets, 896 files
+not batch 1: {'not game.h form': 56911, 'game function not a leaf': 10078, 'row not written as GAME_*(F)': 9799, 'HOOKS.tsv': 2547, 'two or more rows on': 648, 'more than one row text': 36, 'template F': 9, 'site or row not in clean/own': 9}
+
+per module (C++ -> C++ sites: total game.h env slot):
+  ui_menu                                    9021      0      0   9021
+  lua_lift                                   7450      2   7448      0
+  physics_port                               6254      0     25   6229
+  render_rest                                4889      0   4889      0
+  generated_menu                             4675   4675      0      0
+  rest_lift3                                 4430      0   4430      0
+  camera_input                               3776      0    119   3657
+  frontend_ui_lift                           3683      0   3683      0
+  rest_lift                                  3382      0   3382      0
+  effect                                     3295      0   3295      0
+  net_lift                                   3137      0   3137      0
+  generated_network                          2755   2755      0      0
+  generated_ai                               2427   2427      0      0
+  generated_scene                            2401   2401      0      0
+  generated_script                           2052   2052      0      0
+  rest_lift2                                 1975      0   1975      0
+  model_anim                                 1599      0   1599      0
+  app_core_lift                              1376      0   1376      0
+  bot_ai_lift                                1191      0   1191      0
+  generated_ships                            1030   1030      0      0
+  generated_render                           1020   1020      0      0
+  ai                                          957    182    775      0
+  generated_effects                           952    952      0      0
+  generated_mixed                             804    804      0      0
+  generated_mission                           670    670      0      0
+  generated_camera_and_input                  645    645      0      0
+  generated_planes                            550    550      0      0
+  scene_data                                  507      0     18    489
+  lanec_scene                                 494    494      0      0
+  generated_sound                             442    442      0      0
+  lanec_shared                                410    410      0      0
+  generated_save                              389    389      0      0
+  generated_ocean                             364    364      0      0
+  generated_weapons                           332    332      0      0
+  lanec_ai                                    304    304      0      0
+  lanec_menu                                  303    303      0      0
+  lanec_weapons                               292    292      0      0
+  lanec_script                                259    259      0      0
+  lanec_network                               226    226      0      0
+  lanec_ships                                 205    205      0      0
+  lanec_planes                                198    198      0      0
+  menu                                        165    165      0      0
+  lanec_render                                114    114      0      0
+  lanec_mission                                93     93      0      0
+  lanec_camera_and_input                       84     84      0      0
+  dyn_physics_lift                             74      0     74      0
+  lanec_effects                                66     66      0      0
+  lanec_physics                                44     44      0      0
+  lanec_sound                                  43     43      0      0
+  game_world                                   32      0     32      0
+  generated_physics                            28     28      0      0
+  lanec_save                                   27     27      0      0
+  scene                                        17     17      0      0
+  render_core                                  15     13      2      0
+  render                                       12     12      0      0
+  vfs_asset                                    12      0     12      0
+  mission_rules                                11      0     11      0
+  legacy                                        9      0      0      9
+  world_geo                                     9      0      9      0
+  hard_lift                                     7      0      7      0
+  platform_core                                 5      0      5      0
+  effects                                       4      4      0      0
+  lanec_ocean                                   4      4      0      0
+  app_core                                      4      0      4      0
+  audio_port                                    4      0      4      0
+  unit_entity                                   4      0      4      0
+  weapons                                       1      1      0      0

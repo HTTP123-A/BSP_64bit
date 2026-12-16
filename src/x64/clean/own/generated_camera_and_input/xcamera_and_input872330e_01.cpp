@@ -1,6 +1,7 @@
 // xcamera_and_input872330e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input872330e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input872330e {
 namespace {
@@ -163,6 +164,9 @@ x32::Rep rows[] = {
     {0x96EA70, "auto_camera_and_input", "InputSubscription_Save", GAME_MEMBER(InputSubscription_Save)},
     {0x972750, "auto_camera_and_input", "InputSubscription_Load", GAME_MEMBER(InputSubscription_Load)},
 };
+extern "C" const x32::Fn k3a_0088B410 = GAME_MEMBER(named_pair_assign); extern "C" void k3_0088B410(x32::Cpu& c) { k3a_0088B410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008C89D0 = GAME_MEMBER(HackInputPress_Construct); extern "C" void k3_008C89D0(x32::Cpu& c) { k3a_008C89D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008CFC10 = GAME_MEMBER(function_8CFC10); extern "C" void k3_008CFC10(x32::Cpu& c) { k3a_008CFC10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

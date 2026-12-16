@@ -1,6 +1,7 @@
 // xsharedcd9120_lc4_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsharedcd9120_lc4_types.h"
 
 namespace game::xsharedcd9120_lc4 {
@@ -23,8 +24,8 @@ inline s32& g_109EA00 = global<s32>(0x109EA00);
 inline s32& g_109EA04 = global<s32>(0x109EA04);
 inline s32& g_109EA08 = global<s32>(0x109EA08);
 namespace exe {
-inline s32 TypeInfo_InitializeShaderDataSource(Word self) { return call<s32>(0xB19C70, self); }
+inline s32 TypeInfo_InitializeShaderDataSource(Word self) { return callVia<s32>(k3_00B19C70, 0xB19C70, self); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline Object_2* TypeId_GetCounterSingleton(Word self) { return call<Object_2*>(0x6FAC20, self); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, 0x6FAC20, self); }
 }
 }

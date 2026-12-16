@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h5d0050_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5d0050 {
 namespace {
@@ -213,6 +214,7 @@ void MultiChatScreen_AddMessage(MultiChatScreen* self, String* string, s32 arg2,
 x32::Rep rows[] = {
     {0x5D0050, "auto_network", "MultiChatScreen_AddMessage", GAME_MEMBER(MultiChatScreen_AddMessage)},
 };
+extern "C" const x32::Fn k3a_005D0050 = GAME_MEMBER(MultiChatScreen_AddMessage); extern "C" void k3_005D0050(x32::Cpu& c) { k3a_005D0050(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,14 +1,16 @@
 // trace.cpp - where a shot or a line of sight meets a thing of the battle. A node holds the box of a thing and its parts; a part knows how to look itself up.
 #include "node.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../exe/addresses.h"
 #include "../shared/geometry.h"
 
 namespace game::physics {
 namespace {
-constexpr u32 kTraceParts = 0x98AC20;                                     // bool (Node, start, end, hit, flags, 0)
+constexpr u32 kTraceParts = ::game::exe::fn::hit::traceInTree;                                     // bool (Node, start, end, hit, flags, 0)
 constexpr int kMeetsSphere = 1, kMeetsWay = 0x3C / 4;                     // functions in the tables of a part and of a drawn thing
 constexpr s32 kThing = 10;
-constexpr u32 kNodeInLand = 0x1E4, kMeetAll = 0x723840;                   // the second: of the solids of a unit part
-constexpr u32 kNodeTable = 0xCE89E8;
+constexpr u32 kNodeInLand = 0x1E4, kMeetAll = ::game::exe::fn::physics::meetAll;                   // the second: of the solids of a unit part
+constexpr u32 kNodeTable = ::game::exe::vtable::Node;
 
 struct Hit {
     Ref<void> thing;
@@ -105,6 +107,8 @@ static x32::Rep rows[] = {
     {0x87FF80, "physics_trace", "part_meets_way", GAME_MEMBER(drawnPartMeetsWay)},
     {0x929B80, "physics_trace", "fallen_part_meets_way", GAME_MEMBER(fallenPartMeetsWay)},
 };
+extern "C" const x32::Fn k3a_004E6480 = GAME_MEMBER(startNode); extern "C" void k3_004E6480(x32::Cpu& c) { k3a_004E6480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098A8E0 = GAME_MEMBER(boxOfNode); extern "C" void k3_0098A8E0(x32::Cpu& c) { k3a_0098A8E0(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_physics_trace() { return registered; }
 }  // namespace game::physics

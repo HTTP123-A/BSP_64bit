@@ -1,6 +1,7 @@
 // xnetwork5707a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork5707a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork5707a0e {
 namespace {
@@ -328,6 +329,15 @@ x32::Rep rows[] = {
     {0x571EA0, "auto_network", "SessionBrowserRow_Create", GAME_STDCALL(SessionBrowserRow_Create)},
     {0x5725A0, "auto_network", "SessionRecord_Swap", GAME_REGISTERS(SessionRecord_Swap)},
 };
+extern "C" const x32::Fn k3a_005707A0 = GAME_MEMBER(SessionRecord_Reset); extern "C" void k3_005707A0(x32::Cpu& c) { k3a_005707A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00570B10 = GAME_STDCALL(function_570B10); extern "C" void k3_00570B10(x32::Cpu& c) { k3a_00570B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00571A20 = GAME_MEMBER(SessionRecord_Assign); extern "C" void k3_00571A20(x32::Cpu& c) { k3a_00571A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00571AF0 = GAME_REGISTERS(SessionRecord_DestroyRange); extern "C" void k3_00571AF0(x32::Cpu& c) { k3a_00571AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00571B70 = GAME_CDECL(TMPL_SessionRecord_Copy); extern "C" void k3_00571B70(x32::Cpu& c) { k3a_00571B70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00571BF0 = GAME_CDECL(TMPL_SessionRecord_CopyBackward); extern "C" void k3_00571BF0(x32::Cpu& c) { k3a_00571BF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00571CE0 = GAME_REGISTERS(TMPL_SessionRecord_SortHelper); extern "C" void k3_00571CE0(x32::Cpu& c) { k3a_00571CE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00571E50 = GAME_MEMBER(SessionRecord_Construct); extern "C" void k3_00571E50(x32::Cpu& c) { k3a_00571E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005725A0 = GAME_REGISTERS(SessionRecord_Swap); extern "C" void k3_005725A0(x32::Cpu& c) { k3a_005725A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

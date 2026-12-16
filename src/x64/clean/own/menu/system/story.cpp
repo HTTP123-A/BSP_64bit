@@ -1,5 +1,6 @@
 // story.cpp - texts of a mission that fade in and out, hints, the weight of the single parts of a film camera.
 #include "../menu.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -143,7 +144,7 @@ struct WideString { s32 length; Ref<u16> characters; };
 WideString* widen(WideString* to, const char* from) {
     to->length = 0;
     to->characters.address = 0;
-    call(0x4C53E0, to, {std::strlen(from), 1});
+    callVia<u32>(k3_004C53E0, 0x4C53E0, to, {std::strlen(from), 1});
     if (to->characters) for (u16* at = to->characters.get(); (*at = static_cast<u8>(*from)) != 0; ++at) ++from;
     return to;
 }

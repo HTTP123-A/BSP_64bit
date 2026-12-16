@@ -1,6 +1,7 @@
 // xscript958910e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript958910e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript958910e {
 namespace {
@@ -29,6 +30,7 @@ float* copy_backward_14(Object_1* object, Object_1* object2, float* to) {
 x32::Rep rows[] = {
     {0x958910, "auto_script", "copy_backward_14", GAME_CDECL(copy_backward_14)},
 };
+extern "C" const x32::Fn k3a_00958910 = GAME_CDECL(copy_backward_14); extern "C" void k3_00958910(x32::Cpu& c) { k3a_00958910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

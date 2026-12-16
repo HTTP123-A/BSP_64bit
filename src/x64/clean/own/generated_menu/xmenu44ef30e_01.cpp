@@ -1,6 +1,7 @@
 // xmenu44ef30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu44ef30e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu44ef30e {
 namespace {
@@ -392,6 +393,13 @@ x32::Rep rows[] = {
     {0x451920, "auto_menu", "PanelSequenceMap_LookupOrInsert", GAME_MEMBER(PanelSequenceMap_LookupOrInsert)},
     {0x451B90, "auto_menu", "PanelSequenceMap_BreakDialog", GAME_MEMBER(PanelSequenceMap_BreakDialog)},
 };
+extern "C" const x32::Fn k3a_0044EF30 = GAME_MEMBER(function_44EF30); extern "C" void k3_0044EF30(x32::Cpu& c) { k3a_0044EF30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044F020 = GAME_MEMBER(function_44F020); extern "C" void k3_0044F020(x32::Cpu& c) { k3a_0044F020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044F380 = GAME_MEMBER(Record40_CE4B40_CopyConstruct); extern "C" void k3_0044F380(x32::Cpu& c) { k3a_0044F380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00450110 = GAME_MEMBER(PanelSequencePair_Destroy); extern "C" void k3_00450110(x32::Cpu& c) { k3a_00450110(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004503D0 = GAME_MEMBER(function_4503D0); extern "C" void k3_004503D0(x32::Cpu& c) { k3a_004503D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004512E0 = GAME_MEMBER(PanelSequenceMap_DestroySubtree); extern "C" void k3_004512E0(x32::Cpu& c) { k3a_004512E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00451920 = GAME_MEMBER(PanelSequenceMap_LookupOrInsert); extern "C" void k3_00451920(x32::Cpu& c) { k3a_00451920(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

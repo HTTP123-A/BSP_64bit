@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb8b0b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb8b0b0 {
 namespace {
@@ -27,6 +28,7 @@ void ReadNativeCameraItem(NativeCameraItem* self, StructuredNode* node) {
 x32::Rep rows[] = {
     {0xB8B0B0, "auto_camera_and_input", "ReadNativeCameraItem", GAME_MEMBER(ReadNativeCameraItem)},
 };
+extern "C" const x32::Fn k3a_00B8B0B0 = GAME_MEMBER(ReadNativeCameraItem); extern "C" void k3_00B8B0B0(x32::Cpu& c) { k3a_00B8B0B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

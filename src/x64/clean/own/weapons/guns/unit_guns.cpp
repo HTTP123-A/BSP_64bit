@@ -1,5 +1,6 @@
 // unit_guns.cpp - the guns of a unit as a whole: lists by category, how far and how hard it shoots, how many barrels and torpedoes it has.
 #include "guns_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::guns {
 // ---- lists of guns
@@ -196,15 +197,21 @@ float torpedoHitsToSink(const Unit* unit, const Shot* shot, float spared) {
 }
 struct DamageQuestion { float distance; u32 unknown04[4]; float angle; u32 unknown18[11]; Ref<float> results; u32 unknown48; };           // what is asked of ExpectedDamage, by value
 static_assert(sizeof(DamageQuestion) == 0x4C);
-void damageByDistance(Unit* unit, DamageQuestion question) {              // 60 steps of 50 m
+// The game passes the question by value: 0x4C bytes on its stack, which the function may change. Taken by reference, it is those stack
+// words under every compiler (a by-value struct of this size is a hidden pointer for MSVC x64 but a copy on the host stack for g++/SysV,
+// where the old by-value version read garbage: the harness fault of 16/12). As in the game, the place of the results and "prefers far"
+// are read once, and the distance grows by 50 m on what the question holds after each call.
+void damageByDistance(Unit* unit, DamageQuestion& question) {             // 60 steps of 50 m
     constexpr s32 kSteps = 60;
     constexpr float kStep = 50.0f;
+    float* const results = question.results.get();
     const bool prefersFar = (question.unknown48 & 0xFF) != 0;
+    question.distance = kStep;
     question.angle = wrapped(question.angle);
     for (s32 i = 0; i < kSteps; ++i) {
-        question.distance = kStep * static_cast<float>(i + 1);
         const float damage = callFloat(calls::kExpectedDamage, unit, {&question});
-        question.results.get()[i] = prefersFar ? damage - static_cast<float>(kSteps - i) : damage;
+        results[i] = prefersFar ? damage - static_cast<float>(kSteps - i) : damage;
+        question.distance += kStep;
     }
 }
 
@@ -230,6 +237,18 @@ x32::Rep rows[] = {
     {0x95E9A0, "weapon_unit_guns", "torpedoHitsToSink", GAME_MEMBER(torpedoHitsToSink)},
     {0x95F080, "weapon_unit_guns", "damageByDistance", GAME_MEMBER(damageByDistance)},
 };
+extern "C" const x32::Fn k3a_0080DF40 = GAME_MEMBER(readyTorpedoTubes); extern "C" void k3_0080DF40(x32::Cpu& c) { k3a_0080DF40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00812310 = GAME_MEMBER(artilleryBarrels); extern "C" void k3_00812310(x32::Cpu& c) { k3a_00812310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008123A0 = GAME_MEMBER(antiAirBarrels); extern "C" void k3_008123A0(x32::Cpu& c) { k3a_008123A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00812430 = GAME_MEMBER(torpedoBarrels); extern "C" void k3_00812430(x32::Cpu& c) { k3a_00812430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008124C0 = GAME_MEMBER(depthChargeBarrels); extern "C" void k3_008124C0(x32::Cpu& c) { k3a_008124C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00818300 = GAME_MEMBER(allTorpedoTubes); extern "C" void k3_00818300(x32::Cpu& c) { k3a_00818300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0081F8B0 = GAME_MEMBER(setTorpedoStock); extern "C" void k3_0081F8B0(x32::Cpu& c) { k3a_0081F8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00953B80 = GAME_MEMBER(findAntiAirReach); extern "C" void k3_00953B80(x32::Cpu& c) { k3a_00953B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00956C20 = GAME_MEMBER(rebuildGunLists); extern "C" void k3_00956C20(x32::Cpu& c) { k3a_00956C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B5BE0 = GAME_MEMBER(antiAirRange); extern "C" void k3_007B5BE0(x32::Cpu& c) { k3a_007B5BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00952080 = GAME_MEMBER(walkFirst); extern "C" void k3_00952080(x32::Cpu& c) { k3a_00952080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009520E0 = GAME_MEMBER(walkNext); extern "C" void k3_009520E0(x32::Cpu& c) { k3a_009520E0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::guns

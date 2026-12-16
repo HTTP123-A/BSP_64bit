@@ -1,6 +1,7 @@
 // xrenderbbcba0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrenderbbcba0e_types.h"
 
 namespace game::xrenderbbcba0e {
@@ -36,20 +37,20 @@ inline s32 Matrix_BuildRotationY(Word self, Word edx_) { return callRegisters<s3
 inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(0xB6D890, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
 inline s32 NativeParticleGeometry_SetBounds(Word self, Word a1) { return call<s32>(0xB72650, self, {a1}); }
 inline u32 MeshObject_GetCount58(Word self) { return call<u32>(0xB72B40, self); }
-inline s32 RenderableBounds_Reset_Provisional(Word self) { return call<s32>(0xB72B50, self); }
+inline s32 RenderableBounds_Reset_Provisional(Word self) { return callVia<s32>(k3_00B72B50, 0xB72B50, self); }
 inline Object_23* MeshObject_GetElement(Word self, Word a1) { return call<Object_23*>(0xB732C0, self, {a1}); }
 inline RenderableBounds* GeneratedModel_GetGeometry(Word self, Word a1) { return call<RenderableBounds*>(0xB74640, self, {a1}); }
 inline u32 GeneratedModel_HasGeometry(Word self) { return call<u32>(0xB74650, self); }
-inline Object_16* NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return call<Object_16*>(0xB80D70, self, {a1}); }
+inline Object_16* NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return callVia<Object_16*>(k3_00B80D70, 0xB80D70, self, {a1}); }
 inline s32 RandomState_NextU32(Word self) { return call<s32>(0xBA2C20, self); }
 inline SkyBox* SkyBox_Construct(Word self, Word a1, Word a2, Word a3) { return call<SkyBox*>(0xBBF8A0, self, {a1, a2, a3}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline RandomState* RandomThreads_GetState(Word self) { return call<RandomState*>(0xBD2ED0, self); }
-inline s32 RefCounted_DestroyBase(Word self) { return call<s32>(0xBD30F0, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
 inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 strstr(Word a1, Word a2) { return call<s32>(0xBF9440, 0, {a1, a2}); }
-inline s32 vector_constructor_iterator(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x403560, 0, {a1, a2, a3, a4}); }
+inline s32 vector_constructor_iterator(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00403560, 0x403560, 0, {a1, a2, a3, a4}); }
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }

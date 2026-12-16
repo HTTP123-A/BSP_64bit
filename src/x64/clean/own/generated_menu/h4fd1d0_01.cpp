@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h4fd1d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4fd1d0 {
 namespace {
@@ -29,6 +30,7 @@ void TacticalLibraryEntry_Destruct(TacticalLibraryEntry* self) {
 x32::Rep rows[] = {
     {0x4FD1D0, "auto_menu", "TacticalLibraryEntry_Destruct", GAME_MEMBER(TacticalLibraryEntry_Destruct)},
 };
+extern "C" const x32::Fn k3a_004FD1D0 = GAME_MEMBER(TacticalLibraryEntry_Destruct); extern "C" void k3_004FD1D0(x32::Cpu& c) { k3a_004FD1D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

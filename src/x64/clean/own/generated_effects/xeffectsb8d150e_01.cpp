@@ -1,6 +1,7 @@
 // xeffectsb8d150e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb8d150e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xeffectsb8d150e {
@@ -119,6 +120,15 @@ x32::Rep rows[] = {
     {0xBA9A40, "auto_effects", "RegisteredType4Tracer_SetHeightScale", GAME_MEMBER(RegisteredType4Tracer_SetHeightScale)},
     {0xBA9A60, "auto_effects", "RegisteredType4Tracer_SetLocalSpace", GAME_MEMBER(RegisteredType4Tracer_SetLocalSpace)},
 };
+extern "C" const x32::Fn k3a_00BA9900 = GAME_MEMBER(RegisteredType4Tracer_SetReciprocal); extern "C" void k3_00BA9900(x32::Cpu& c) { k3a_00BA9900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA9920 = GAME_MEMBER(RegisteredType4Tracer_SetTextureRate); extern "C" void k3_00BA9920(x32::Cpu& c) { k3a_00BA9920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA9940 = GAME_MEMBER(RegisteredType4Tracer_SetAlphaScale); extern "C" void k3_00BA9940(x32::Cpu& c) { k3a_00BA9940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA99C0 = GAME_MEMBER(RegisteredType4Tracer_SetWidthScale); extern "C" void k3_00BA99C0(x32::Cpu& c) { k3a_00BA99C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA99E0 = GAME_MEMBER(RegisteredType4Tracer_SetWidthScaler); extern "C" void k3_00BA99E0(x32::Cpu& c) { k3a_00BA99E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA9A00 = GAME_MEMBER(RegisteredType4Tracer_SetWidthOffset); extern "C" void k3_00BA9A00(x32::Cpu& c) { k3a_00BA9A00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA9A20 = GAME_MEMBER(RegisteredType4Tracer_SetBoneLength); extern "C" void k3_00BA9A20(x32::Cpu& c) { k3a_00BA9A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA9A40 = GAME_MEMBER(RegisteredType4Tracer_SetHeightScale); extern "C" void k3_00BA9A40(x32::Cpu& c) { k3a_00BA9A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA9A60 = GAME_MEMBER(RegisteredType4Tracer_SetLocalSpace); extern "C" void k3_00BA9A60(x32::Cpu& c) { k3a_00BA9A60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

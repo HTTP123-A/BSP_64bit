@@ -1,12 +1,15 @@
 // gun_setup.cpp - a gun before its first shot: its barrels, its first ammunition, the order in which guns of a group fire, what kinds of guns a plane has.
 #include <vector>
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "guns_types.h"
 
 namespace weapons::guns {
 namespace {
 namespace setup {
-constexpr u32 kPlaceDevice = 0x4426C0, kResizeModes = 0x72B6D0, kSelectMode = 0x72D5B0, kBaseMessage = 0x75B430, kBroadcast = 0x77C7B0, kModeMessageTable = 0xCFDE3C;
-constexpr u32 kLoadModel = 0x879590, kNeedModel = 0x43EBD0, kShotClass = 0x6EAFE0, kResetHit = 0x470470, kPredicateTable = 0xCFDC04, kHasOrdnance = 0x7B91C0;
+namespace fn = calls::fn;
+constexpr u32 kPlaceDevice = fn::device::place, kResizeModes = fn::gun::resizeModes, kSelectMode = fn::gun::selectMode, kBaseMessage = fn::message::construct, kBroadcast = fn::unit::sendToOthers;
+constexpr u32 kModeMessageTable = game::exe::vtable::GunModeMessage, kPredicateTable = game::exe::vtable::LineOfFirePredicate;
+constexpr u32 kLoadModel = fn::gunClass::loadModel, kNeedModel = fn::gunClass::needModel, kShotClass = fn::shot::classOf, kResetHit = fn::hit::reset, kHasOrdnance = fn::armedPlane::hasOrdnance;
 }  // namespace setup
 struct FireMode { u32 unknown00, unknown04; s32 barrels; Ref<u32> unknown0C, pattern; };                                             // one per ammunition
 static_assert(sizeof(FireMode) == 0x14);
@@ -123,7 +126,9 @@ bool hasEmptyRack(ArmedPlane* plane) {
     for (s32 i = 0; i < rackCount(plane); ++i) if (callVirtual<bool>(rackOf(plane, i), 131)) return true;
     return false;
 }
-enum OrdnanceKind : s32 { kTorpedo = 0x2B, kDepthCharge = 0x2C, kPilotedBomb = 0x2F, kParatrooper = 0x31, kRocket = 0x33 };
+enum OrdnanceKind : s32 {                                                 // ../object_kinds.h
+    kTorpedo = kinds::kTorpedo, kDepthCharge = kinds::kDepthCharge, kPilotedBomb = kinds::kDummyKamikaze, kParatrooper = kinds::kParatrooper, kRocket = kinds::kRocket
+};
 template <s32 KIND> bool carries(const ArmedPlane* plane, u32 which) { return call<bool>(setup::kHasOrdnance, plane, {KIND, which}); }
 s32 gunsAreBlocked(ArmedPlane* plane) { return plane->field<u8>(0xC3A) || plane->isDead; }
 bool hasGunners(const ArmedPlane* plane) {
@@ -160,6 +165,12 @@ x32::Rep rows[] = {
     {0x7BA760, "weapon_gun_setup", "gunsAreBlocked", GAME_MEMBER(gunsAreBlocked)},
     {0x7BD1F0, "weapon_gun_setup", "hasGunners", GAME_MEMBER(hasGunners)},
 };
+extern "C" const x32::Fn k3a_00729560 = GAME_MEMBER(installLineOfFire); extern "C" void k3_00729560(x32::Cpu& c) { k3a_00729560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072AA10 = GAME_MEMBER(setMix); extern "C" void k3_0072AA10(x32::Cpu& c) { k3a_0072AA10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072D5B0 = GAME_MEMBER(selectMode); extern "C" void k3_0072D5B0(x32::Cpu& c) { k3a_0072D5B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00729B90 = GAME_MEMBER(leastRangeAgainstPlanes); extern "C" void k3_00729B90(x32::Cpu& c) { k3a_00729B90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00731040 = GAME_MEMBER(firstShot); extern "C" void k3_00731040(x32::Cpu& c) { k3a_00731040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BA760 = GAME_MEMBER(gunsAreBlocked); extern "C" void k3_007BA760(x32::Cpu& c) { k3a_007BA760(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::guns

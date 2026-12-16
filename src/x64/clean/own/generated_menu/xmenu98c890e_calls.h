@@ -1,6 +1,7 @@
 // xmenu98c890e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu98c890e_types.h"
 
 namespace game::xmenu98c890e {
@@ -39,7 +40,7 @@ namespace exe {
 inline bool HardwareRegistry_WriteValue(Word self, Word edx_, Word a1, Word a2) { return callRegisters<bool>(0x98D470, self, edx_, {a1, a2}); }
 inline s32 HardwareInfo_RecommendDetailLevel(Word self) { return call<s32>(0x98DF90, self); }
 inline bool HardwareInfo_SupportsDisplayMode(Word self, Word a1, Word a2) { return call<bool>(0x98E0E0, self, {a1, a2}); }
-inline s32 function_98E340(Word self, Word a1, Word a2) { return call<s32>(0x98E340, self, {a1, a2}); }
+inline s32 function_98E340(Word self, Word a1, Word a2) { return callVia<s32>(k3_0098E340, 0x98E340, self, {a1, a2}); }
 template <class... A> s32 sprintf(A... a) { return call<s32>(0xBF7A6A, 0, {Word(a)...}); }
 inline s32 function_BFC87F(Word a1, Word a2) { return call<s32>(0xBFC87F, 0, {a1, a2}); }
 inline s32 function_BFCC1B(Word a1, Word a2) { return call<s32>(0xBFCC1B, 0, {a1, a2}); }

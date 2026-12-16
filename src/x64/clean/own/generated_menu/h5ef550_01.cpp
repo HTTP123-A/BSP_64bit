@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h5ef550_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5ef550 {
 namespace {
@@ -40,6 +41,7 @@ void OptionsScreen_ResetLanguageState(OptionsScreen* self) {
 x32::Rep rows[] = {
     {0x5EF550, "auto_menu", "OptionsScreen_ResetLanguageState", GAME_MEMBER(OptionsScreen_ResetLanguageState)},
 };
+extern "C" const x32::Fn k3a_005EF550 = GAME_MEMBER(OptionsScreen_ResetLanguageState); extern "C" void k3_005EF550(x32::Cpu& c) { k3a_005EF550(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

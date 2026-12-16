@@ -1,6 +1,7 @@
 // xscene7030d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene7030d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7030d0e {
 namespace {
@@ -212,6 +213,14 @@ x32::Rep rows[] = {
     {0x707480, "auto_scene", "MessageManager_Construct", GAME_MEMBER(MessageManager_Construct)},
     {0x707570, "auto_scene", "FishSchoolModel_Destruct", GAME_MEMBER(FishSchoolModel_Destruct)},
 };
+extern "C" const x32::Fn k3a_007030D0 = GAME_MEMBER(MessageRefMap_FindKeyByValue); extern "C" void k3_007030D0(x32::Cpu& c) { k3a_007030D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00703B90 = GAME_MEMBER(MessageTimedKeys_Destroy); extern "C" void k3_00703B90(x32::Cpu& c) { k3a_00703B90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00704060 = GAME_MEMBER(MessageRecord_Destroy); extern "C" void k3_00704060(x32::Cpu& c) { k3a_00704060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00704120 = GAME_MEMBER(MessageRecordPair_Destroy); extern "C" void k3_00704120(x32::Cpu& c) { k3a_00704120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007042B0 = GAME_MEMBER(MessageRecord_CopyConstruct); extern "C" void k3_007042B0(x32::Cpu& c) { k3a_007042B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007044A0 = GAME_MEMBER(MessageRecordPair_CopyConstruct_7044A0); extern "C" void k3_007044A0(x32::Cpu& c) { k3a_007044A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007065E0 = GAME_MEMBER(MessageManager_LoadMessages); extern "C" void k3_007065E0(x32::Cpu& c) { k3a_007065E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00707570 = GAME_MEMBER(FishSchoolModel_Destruct); extern "C" void k3_00707570(x32::Cpu& c) { k3a_00707570(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

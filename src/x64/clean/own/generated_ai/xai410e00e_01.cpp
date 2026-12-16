@@ -1,6 +1,7 @@
 // xai410e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai410e00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai410e00e {
 namespace {
@@ -139,6 +140,13 @@ x32::Rep rows[] = {
     {0x411810, "auto_ai", "BotStateRegistry_ScalarDelete", GAME_MEMBER(BotStateRegistry_ScalarDelete)},
     {0x4118D0, "auto_ai", "NativeLegacyLogicError_Copy", GAME_MEMBER(NativeLegacyLogicError_Copy)},
 };
+extern "C" const x32::Fn k3a_00410E00 = GAME_MEMBER(TimeFreqPair_Write); extern "C" void k3_00410E00(x32::Cpu& c) { k3a_00410E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00411350 = GAME_MEMBER(BotStateRegistry_IndexOf); extern "C" void k3_00411350(x32::Cpu& c) { k3a_00411350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004113C0 = GAME_MEMBER(BotStateRegistry_FindName); extern "C" void k3_004113C0(x32::Cpu& c) { k3a_004113C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00411430 = GAME_MEMBER(BotStateRegistry_NameOrUndefined); extern "C" void k3_00411430(x32::Cpu& c) { k3a_00411430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00411450 = GAME_MEMBER(BotStateRegistry_WriteCurrent); extern "C" void k3_00411450(x32::Cpu& c) { k3a_00411450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004116D0 = GAME_MEMBER(BotStateRegistry_Destroy); extern "C" void k3_004116D0(x32::Cpu& c) { k3a_004116D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004118D0 = GAME_MEMBER(NativeLegacyLogicError_Copy); extern "C" void k3_004118D0(x32::Cpu& c) { k3a_004118D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

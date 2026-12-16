@@ -1,6 +1,7 @@
 // xscenebb68f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebb68f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebb68f0e {
 namespace {
@@ -411,6 +412,11 @@ x32::Rep rows[] = {
     {0xBB82F0, "auto_scene", "MpakProvider_ReplaceCached", GAME_MEMBER(MpakProvider_ReplaceCached)},
     {0xBB83A0, "auto_scene", "MpakProviderFactory_Create", GAME_STDCALL(MpakProviderFactory_Create)},
 };
+extern "C" const x32::Fn k3a_00BB6A50 = GAME_CDECL(function_BB6A50); extern "C" void k3_00BB6A50(x32::Cpu& c) { k3a_00BB6A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB7020 = GAME_MEMBER(function_BB7020); extern "C" void k3_00BB7020(x32::Cpu& c) { k3a_00BB7020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB7120 = GAME_MEMBER(function_BB7120); extern "C" void k3_00BB7120(x32::Cpu& c) { k3a_00BB7120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB8240 = GAME_MEMBER(MpakProvider_Construct); extern "C" void k3_00BB8240(x32::Cpu& c) { k3a_00BB8240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB82F0 = GAME_MEMBER(MpakProvider_ReplaceCached); extern "C" void k3_00BB82F0(x32::Cpu& c) { k3a_00BB82F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

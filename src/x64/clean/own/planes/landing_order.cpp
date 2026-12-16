@@ -1,5 +1,6 @@
 // landing_order.cpp - squadrons that come home: the nearest place to land, how far each plane still has to fly, whose planes may come in. And the squadrons a base sends out: slots and stock.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -291,6 +292,7 @@ x32::Rep rows[] = {
     {0x6CC9F0, "planes_landing", "landingStep", GAME_MEMBER(landingStep)},
     {0x6CD350, "planes_landing", "setSlot", GAME_MEMBER(setSlot)},
 };
+extern "C" const x32::Fn k3a_006C4B30 = GAME_MEMBER(onSquadronEnded); extern "C" void k3_006C4B30(x32::Cpu& c) { k3a_006C4B30(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

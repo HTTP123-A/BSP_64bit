@@ -1,6 +1,7 @@
 // racks.cpp - what hangs below a plane or lies on the rails of a ship: how many rounds, when the next one comes, who lets it fall.
 // A rack for several rounds holds up to 40 as objects; the rest of its ammunition is only a number.
 #include "racks_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::racks {
 namespace {
@@ -53,7 +54,7 @@ struct LoadoutNode { u32 unknown00; Ref<LoadoutNode> next; Ref<LoadoutItem> item
 struct Loadout { u32 unknown00; Ref<LoadoutNode> first; };
 struct ArmedPlane : Unit { s32 loadout() const { return *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(this) + 0xC54); } };
 void init(Gun* rack) {
-    constexpr s32 kPlaneKind = 0xF;
+    constexpr s32 kPlaneKind = kinds::kPlane;
     call(calls::kInitGun, rack);
     const auto* plane = static_cast<const ArmedPlane*>(rack->unit.get());
     if (plane && plane->isKindOf(kPlaneKind) && plane->loadout() > 0) {
@@ -317,6 +318,10 @@ x32::Rep rows[] = {
     {0x6E5F10, "weapon_racks", "rackHandlesMessage", GAME_MEMBER(rackHandlesMessage)},
     {0x803330, "weapon_racks", "setUpRack", GAME_MEMBER(setUpRack)},
 };
+extern "C" const x32::Fn k3a_006E29C0 = GAME_MEMBER(leaveWorld); extern "C" void k3_006E29C0(x32::Cpu& c) { k3a_006E29C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E3500 = GAME_MEMBER(roundsLeft); extern "C" void k3_006E3500(x32::Cpu& c) { k3a_006E3500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E3790 = GAME_MEMBER(takeRound); extern "C" void k3_006E3790(x32::Cpu& c) { k3a_006E3790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E40F0 = GAME_MEMBER(loadedClass); extern "C" void k3_006E40F0(x32::Cpu& c) { k3a_006E40F0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::racks

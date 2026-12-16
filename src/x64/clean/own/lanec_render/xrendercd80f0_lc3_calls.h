@@ -1,6 +1,7 @@
 // xrendercd80f0_lc3_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrendercd80f0_lc3_types.h"
 
 namespace game::xrendercd80f0_lc3 {
@@ -28,6 +29,6 @@ inline Ref<TypeId>& g_10901BC = global<Ref<TypeId>>(0x10901BC);
 inline s32& g_10901C0 = global<s32>(0x10901C0);
 namespace exe {
 inline s32 TypeInfo_Initialize3dNode(Word self) { return call<s32>(0xB6F110, self); }
-inline Object_2* TypeId_GetCounterSingleton(Word self) { return call<Object_2*>(0x6FAC20, self); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, 0x6FAC20, self); }
 }
 }

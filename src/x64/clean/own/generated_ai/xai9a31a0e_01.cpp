@@ -1,6 +1,7 @@
 // xai9a31a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9a31a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9a31a0e {
 namespace {
@@ -247,6 +248,11 @@ x32::Rep rows[] = {
     {0x9A3AE0, "auto_ai", "BotStateDepthChargeTurnTo_Enter", GAME_MEMBER(BotStateDepthChargeTurnTo_Enter)},
     {0x9A3B70, "auto_ai", "BotStateDepthChargeTurnTo_Tick", GAME_MEMBER(BotStateDepthChargeTurnTo_Tick)},
 };
+extern "C" const x32::Fn k3a_009A31A0 = GAME_MEMBER(BotApproachDepthCharge_PickAimOffset); extern "C" void k3_009A31A0(x32::Cpu& c) { k3a_009A31A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A3290 = GAME_MEMBER(BotApproachDepthCharge_UpdateStickHalfLength); extern "C" void k3_009A3290(x32::Cpu& c) { k3a_009A3290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A3390 = GAME_MEMBER(BotApproachDepthCharge_Construct); extern "C" void k3_009A3390(x32::Cpu& c) { k3a_009A3390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A35D0 = GAME_MEMBER(BotApproachDepthCharge_ConstructFromStream); extern "C" void k3_009A35D0(x32::Cpu& c) { k3a_009A35D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A36A0 = GAME_MEMBER(BotStateDepthChargeAttackRun_Construct); extern "C" void k3_009A36A0(x32::Cpu& c) { k3a_009A36A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

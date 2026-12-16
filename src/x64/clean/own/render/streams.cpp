@@ -1,5 +1,6 @@
 // streams.cpp - streams of vertices and indexes in buffers of the graphics card: making them, keeping them while the card is lost, copies.
 #include "streams.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 namespace {
@@ -284,6 +285,8 @@ x32::Rep rows[] = {
     {0xB47640, "render_streams", "constructLayoutStream", GAME_MEMBER(constructLayoutStream)},
     {0xB4C700, "render_streams", "makeModel", GAME_REGISTERS(makeModel)},
 };
+extern "C" const x32::Fn k3a_00B4A9B0 = GAME_MEMBER(constructSharing); extern "C" void k3_00B4A9B0(x32::Cpu& c) { k3a_00B4A9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B600B0 = GAME_MEMBER(loseLayout); extern "C" void k3_00B600B0(x32::Cpu& c) { k3a_00B600B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

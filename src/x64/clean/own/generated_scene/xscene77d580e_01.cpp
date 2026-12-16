@@ -1,6 +1,7 @@
 // xscene77d580e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene77d580e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene77d580e {
 namespace {
@@ -301,6 +302,13 @@ x32::Rep rows[] = {
     {0x7AB0B0, "auto_scene", "MParatrooper_AnimClock", GAME_MEMBER(MParatrooper_AnimClock)},
     {0x7AC530, "auto_scene", "MParatrooper_LoadAnimations", GAME_MEMBER(MParatrooper_LoadAnimations)},
 };
+extern "C" const x32::Fn k3a_0077D600 = GAME_MEMBER(Entity_IssueCommand); extern "C" void k3_0077D600(x32::Cpu& c) { k3a_0077D600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077F7B0 = GAME_MEMBER(Unit_ApplyDelayedEntityMessage); extern "C" void k3_0077F7B0(x32::Cpu& c) { k3a_0077F7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00796BD0 = GAME_MEMBER(EntityObserver_CopyConstructBase); extern "C" void k3_00796BD0(x32::Cpu& c) { k3a_00796BD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007995F0 = GAME_MEMBER(KeyframeEventNoEntity_SetEntity); extern "C" void k3_007995F0(x32::Cpu& c) { k3a_007995F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079EE20 = GAME_MEMBER(function_79EE20); extern "C" void k3_0079EE20(x32::Cpu& c) { k3a_0079EE20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00793500 = GAME_REGISTERS(function_793500); extern "C" void k3_00793500(x32::Cpu& c) { k3a_00793500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00799FA0 = GAME_MEMBER(KeyframeEventNoEntity_Construct); extern "C" void k3_00799FA0(x32::Cpu& c) { k3a_00799FA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

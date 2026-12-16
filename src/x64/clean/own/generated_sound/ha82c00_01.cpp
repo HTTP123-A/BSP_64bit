@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "ha82c00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha82c00 {
 namespace {
@@ -23,6 +24,7 @@ void SoundSampleCache_ClearAndResetWord(SoundSampleCache* self) {
 x32::Rep rows[] = {
     {0xA82C00, "auto_sound", "SoundSampleCache_ClearAndResetWord", GAME_MEMBER(SoundSampleCache_ClearAndResetWord)},
 };
+extern "C" const x32::Fn k3a_00A82C00 = GAME_MEMBER(SoundSampleCache_ClearAndResetWord); extern "C" void k3_00A82C00(x32::Cpu& c) { k3a_00A82C00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

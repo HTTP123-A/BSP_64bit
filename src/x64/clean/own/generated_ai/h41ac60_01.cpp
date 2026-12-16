@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h41ac60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h41ac60 {
 namespace {
@@ -35,6 +36,7 @@ bool AvoidZone_CircleArcHit(AvoidZone* self, Geometry* center, float radius, flo
 x32::Rep rows[] = {
     {0x41AC60, "auto_ai", "AvoidZone_CircleArcHit", GAME_MEMBER(AvoidZone_CircleArcHit)},
 };
+extern "C" const x32::Fn k3a_0041AC60 = GAME_MEMBER(AvoidZone_CircleArcHit); extern "C" void k3_0041AC60(x32::Cpu& c) { k3a_0041AC60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

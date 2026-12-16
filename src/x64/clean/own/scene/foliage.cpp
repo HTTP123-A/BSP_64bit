@@ -1,5 +1,6 @@
 // foliage.cpp - what of the bushes and trees is in the picture. For every camera the visible cells become sections of a mesh, anew in every picture.
 #include "foliage.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include <span>
 
@@ -345,6 +346,7 @@ x32::Rep rows[] = {
     ROW(0xAE08E0, "endCells", endCells)
     ROW(0xAE1C80, "endBushes", endBushes)
 };
+extern "C" const x32::Fn k3a_00AE05E0 = GAME_REGISTERS(sideOf); extern "C" void k3_00AE05E0(x32::Cpu& c) { k3a_00AE05E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

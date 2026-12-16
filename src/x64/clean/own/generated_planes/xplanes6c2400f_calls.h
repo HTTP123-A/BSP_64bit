@@ -1,6 +1,7 @@
 // xplanes6c2400f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xplanes6c2400f_types.h"
 
 namespace game::xplanes6c2400f {
@@ -21,6 +22,6 @@ inline float& g_E19938 = global<float>(0xE19938);
 inline u8& g_E1993C = global<u8>(0xE1993C);
 namespace exe {
 inline Object_6* GameTuning_GetSingleton(Word self) { return call<Object_6*>(0x42E740, self); }
-inline s32 DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegisters<s32>(0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline s32 DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegistersVia<s32>(k3_0085F990, 0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 }
 }

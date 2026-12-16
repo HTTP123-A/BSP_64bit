@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb455c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb455c0 {
 namespace {
@@ -52,6 +53,7 @@ void MaterialPass_CopyStateAndAppendBindings(MaterialPass* self, const MaterialP
 x32::Rep rows[] = {
     {0xB455C0, "auto_render", "MaterialPass_CopyStateAndAppendBindings", GAME_MEMBER(MaterialPass_CopyStateAndAppendBindings)},
 };
+extern "C" const x32::Fn k3a_00B455C0 = GAME_MEMBER(MaterialPass_CopyStateAndAppendBindings); extern "C" void k3_00B455C0(x32::Cpu& c) { k3a_00B455C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

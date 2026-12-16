@@ -1,6 +1,7 @@
 // xai99ba10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai99ba10e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai99ba10e {
 namespace {
@@ -321,6 +322,13 @@ x32::Rep rows[] = {
     {0x99C2C0, "auto_ai", "BotTask_IsCommandStillValidBase", GAME_MEMBER(BotTask_IsCommandStillValidBase)},
     {0x99C6F0, "auto_ai", "BotTask_ConstructBase", GAME_MEMBER(BotTask_ConstructBase)},
 };
+extern "C" const x32::Fn k3a_0099BC00 = GAME_MEMBER(PilotBot_EvaluatePlanSlotAxes); extern "C" void k3_0099BC00(x32::Cpu& c) { k3a_0099BC00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099BE30 = GAME_MEMBER(PilotPlan_Construct_99BE30); extern "C" void k3_0099BE30(x32::Cpu& c) { k3a_0099BE30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099C6F0 = GAME_MEMBER(BotTask_ConstructBase); extern "C" void k3_0099C6F0(x32::Cpu& c) { k3a_0099C6F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099BB40 = GAME_MEMBER(PilotBot_SlewSlot); extern "C" void k3_0099BB40(x32::Cpu& c) { k3a_0099BB40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099C210 = GAME_MEMBER(BotTask_PilotRobotsRow); extern "C" void k3_0099C210(x32::Cpu& c) { k3a_0099C210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099C230 = GAME_MEMBER(BotTask_BreakOffAllowedForUnit); extern "C" void k3_0099C230(x32::Cpu& c) { k3a_0099C230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0099C270 = GAME_MEMBER(BotTask_TickGatePasses); extern "C" void k3_0099C270(x32::Cpu& c) { k3a_0099C270(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

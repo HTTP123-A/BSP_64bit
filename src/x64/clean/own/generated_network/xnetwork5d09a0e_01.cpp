@@ -1,6 +1,7 @@
 // xnetwork5d09a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork5d09a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork5d09a0e {
@@ -688,6 +689,9 @@ x32::Rep rows[] = {
     {0x5D18A0, "auto_network", "MultiChatScreen_Update", GAME_MEMBER(MultiChatScreen_Update)},
     {0x5D3410, "auto_network", "PromptResult_LeaveMultiMenu", GAME_MEMBER(PromptResult_LeaveMultiMenu)},
 };
+extern "C" const x32::Fn k3a_005D0C60 = GAME_MEMBER(MultiChatScreen_RebuildMessageRows); extern "C" void k3_005D0C60(x32::Cpu& c) { k3a_005D0C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D1000 = GAME_MEMBER(MultiChatScreen_SetTeamOnly); extern "C" void k3_005D1000(x32::Cpu& c) { k3a_005D1000(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D11F0 = GAME_MEMBER(MultiChatScreen_SetChatMode); extern "C" void k3_005D11F0(x32::Cpu& c) { k3a_005D11F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

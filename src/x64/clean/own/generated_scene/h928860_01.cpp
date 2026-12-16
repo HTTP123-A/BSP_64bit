@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h928860_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h928860 {
 namespace {
@@ -24,6 +25,7 @@ void GameEntity_PlaceInWorld(Landscape* self, s32 arg1, s32 arg2, s32 arg3) {
 x32::Rep rows[] = {
     {0x928860, "auto_scene", "GameEntity_PlaceInWorld", GAME_MEMBER(GameEntity_PlaceInWorld)},
 };
+extern "C" const x32::Fn k3a_00928860 = GAME_MEMBER(GameEntity_PlaceInWorld); extern "C" void k3_00928860(x32::Cpu& c) { k3a_00928860(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,0 +1,9 @@
+gen/
+cache/
+freeze/
+strict/
+compile.json
+compile.txt
+*.rsp
+link.txt
+build.out

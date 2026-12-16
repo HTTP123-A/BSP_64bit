@@ -46,4 +46,5 @@ template <class T, class V> inline T fn_cast(V v) { if constexpr (is_guest_fn<T>
 // ultra_x64.cpp. subst_guestfn.py writes port_protect for VirtualProtect: changes of the exe's code are logged, they do not reach the translation
 int port_protect(const char* file, int line, void* at, size_t n, unsigned long prot, unsigned long* old);
 void at_install(void (*fn)(), int order = 251);       // order = line of dll\main.cpp
+bool rep_switched_off(const char* module);             // replace.cpp: "module=0" written in clean\replace.ini
 }

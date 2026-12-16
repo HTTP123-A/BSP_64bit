@@ -1,6 +1,7 @@
 // xplanes74e230e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes74e230e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes74e230e {
 namespace {
@@ -107,6 +108,8 @@ x32::Rep rows[] = {
     {0x74E3F0, "auto_planes", "plane_observer_vector", GAME_MEMBER(plane_observer_vector)},
     {0x74E400, "auto_planes", "PlaneInstance_IsKindOf", GAME_MEMBER(PlaneInstance_IsKindOf)},
 };
+extern "C" const x32::Fn k3a_0074E2D0 = GAME_MEMBER(LargeReconPlaneUnitInstance_Construct); extern "C" void k3_0074E2D0(x32::Cpu& c) { k3a_0074E2D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074E230 = GAME_MEMBER(Plane_StateAdmitsAi); extern "C" void k3_0074E230(x32::Cpu& c) { k3a_0074E230(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

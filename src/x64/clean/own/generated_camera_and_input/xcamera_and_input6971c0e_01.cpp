@@ -1,6 +1,7 @@
 // xcamera_and_input6971c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input6971c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input6971c0e {
 namespace {
@@ -221,6 +222,13 @@ x32::Rep rows[] = {
     {0x69E500, "auto_camera_and_input", "InputBinding_GetDisplayName", GAME_STDCALL(InputBinding_GetDisplayName)},
     {0x69E750, "auto_camera_and_input", "function_69E750", GAME_MEMBER(function_69E750)},
 };
+extern "C" const x32::Fn k3a_00697220 = GAME_MEMBER(NativeInputModifierVector_Resize); extern "C" void k3_00697220(x32::Cpu& c) { k3a_00697220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00699B80 = GAME_MEMBER(InputConfiguration_SetDeviceFlags); extern "C" void k3_00699B80(x32::Cpu& c) { k3a_00699B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069D580 = GAME_CDECL(function_69D580); extern "C" void k3_0069D580(x32::Cpu& c) { k3a_0069D580(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069DD80 = GAME_CDECL(function_69DD80); extern "C" void k3_0069DD80(x32::Cpu& c) { k3a_0069DD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069E1F0 = GAME_MEMBER(function_69E1F0); extern "C" void k3_0069E1F0(x32::Cpu& c) { k3a_0069E1F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069E750 = GAME_MEMBER(function_69E750); extern "C" void k3_0069E750(x32::Cpu& c) { k3a_0069E750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00699BF0 = GAME_MEMBER(InputSettings_SuppressAlternateBinding); extern "C" void k3_00699BF0(x32::Cpu& c) { k3a_00699BF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

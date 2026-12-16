@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9f9e40_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9f9e40 {
 namespace {
@@ -17,6 +18,7 @@ void PilotBot_CommandHeadingToPoint(PilotBot* self, Vec3* to) {
 x32::Rep rows[] = {
     {0x9F9E40, "auto_ai", "PilotBot_CommandHeadingToPoint", GAME_MEMBER(PilotBot_CommandHeadingToPoint)},
 };
+extern "C" const x32::Fn k3a_009F9E40 = GAME_MEMBER(PilotBot_CommandHeadingToPoint); extern "C" void k3_009F9E40(x32::Cpu& c) { k3a_009F9E40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

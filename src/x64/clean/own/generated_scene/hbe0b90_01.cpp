@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "hbe0b90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hbe0b90 {
 namespace {
@@ -44,6 +45,7 @@ Object_2* VfsExtensionPrefixTree_InsertEqual(VfsExtensionPrefixTree* self, Objec
 x32::Rep rows[] = {
     {0xBE0B90, "auto_scene", "VfsExtensionPrefixTree_InsertEqual", GAME_MEMBER(VfsExtensionPrefixTree_InsertEqual)},
 };
+extern "C" const x32::Fn k3a_00BE0B90 = GAME_MEMBER(VfsExtensionPrefixTree_InsertEqual); extern "C" void k3_00BE0B90(x32::Cpu& c) { k3a_00BE0B90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

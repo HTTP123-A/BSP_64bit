@@ -1,6 +1,7 @@
 // xnetworka49220e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka49220e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka49220e {
 namespace {
@@ -228,6 +229,13 @@ x32::Rep rows[] = {
     {0xA49780, "auto_network", "XLiveVoice_SetTalkerMuteListFlag", GAME_MEMBER(XLiveVoice_SetTalkerMuteListFlag)},
     {0xA497E0, "auto_network", "XLiveVoice_SetTalkerGameMuteFlag", GAME_MEMBER(XLiveVoice_SetTalkerGameMuteFlag)},
 };
+extern "C" const x32::Fn k3a_00A49220 = GAME_MEMBER(XLiveVoice_IsLocalTalking); extern "C" void k3_00A49220(x32::Cpu& c) { k3a_00A49220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A49270 = GAME_MEMBER(XLiveVoice_Shutdown); extern "C" void k3_00A49270(x32::Cpu& c) { k3a_00A49270(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A492D0 = GAME_MEMBER(XLiveVoice_RegisterActiveLocalTalker); extern "C" void k3_00A492D0(x32::Cpu& c) { k3a_00A492D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A493A0 = GAME_MEMBER(XLiveVoice_Destroy); extern "C" void k3_00A493A0(x32::Cpu& c) { k3a_00A493A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A493C0 = GAME_MEMBER(XLiveVoice_Initialize); extern "C" void k3_00A493C0(x32::Cpu& c) { k3a_00A493C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A49530 = GAME_MEMBER(XLiveVoice_Update); extern "C" void k3_00A49530(x32::Cpu& c) { k3a_00A49530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A49340 = GAME_MEMBER(XLiveVoice_FindRemoteTalker); extern "C" void k3_00A49340(x32::Cpu& c) { k3a_00A49340(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

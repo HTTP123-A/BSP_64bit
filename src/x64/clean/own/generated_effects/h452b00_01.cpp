@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h452b00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h452b00 {
 namespace {
@@ -13,6 +14,7 @@ void LensFlare_PowResponse(LensFlare* self, float value) {
 x32::Rep rows[] = {
     {0x452B00, "auto_effects", "LensFlare_PowResponse", GAME_MEMBER(LensFlare_PowResponse)},
 };
+extern "C" const x32::Fn k3a_00452B00 = GAME_MEMBER(LensFlare_PowResponse); extern "C" void k3_00452B00(x32::Cpu& c) { k3a_00452B00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

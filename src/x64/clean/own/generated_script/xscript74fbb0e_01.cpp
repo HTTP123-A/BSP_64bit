@@ -1,6 +1,7 @@
 // xscript74fbb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript74fbb0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript74fbb0e {
 namespace {
@@ -95,6 +96,9 @@ x32::Rep rows[] = {
     {0x74FEE0, "auto_script", "ProximityTrigger_Construct", GAME_MEMBER(ProximityTrigger_Construct)},
     {0x74FFD0, "auto_script", "function_74FFD0", GAME_MEMBER(function_74FFD0)},
 };
+extern "C" const x32::Fn k3a_0074FC40 = GAME_MEMBER(LuaTrigger_Destruct); extern "C" void k3_0074FC40(x32::Cpu& c) { k3a_0074FC40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074FDD0 = GAME_MEMBER(LuaTrigger_FireCallback); extern "C" void k3_0074FDD0(x32::Cpu& c) { k3a_0074FDD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074FEE0 = GAME_MEMBER(ProximityTrigger_Construct); extern "C" void k3_0074FEE0(x32::Cpu& c) { k3a_0074FEE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

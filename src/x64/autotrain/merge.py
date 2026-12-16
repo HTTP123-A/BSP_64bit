@@ -114,7 +114,7 @@ def one_module_per_file():
 def package_settings():
     """what the package's start program writes into boot\\d3d9.ini at every start (it writes the file anew): the draw path the series of 15.12 chose, each key can be set in the player's boot.ini;
     less_draws=0 in boot.ini switches off the fewer far shadow pictures"""
-    path = os.path.join(TREE, 'package', 'start.cpp')
+    path = os.path.join(TREE, 'boot', 'launcher.cpp')   # G6: start.cpp is inside boot.exe
     text, old = read(path), ' + get("overlay", "1") + "\\r\\n");'
     if 'short_many' in text:
         return []

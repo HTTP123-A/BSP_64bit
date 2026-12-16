@@ -1,5 +1,6 @@
 // memory.cpp - the pool of small blocks. Every string of the game takes its memory here, some 10,000 times a second.
 #include "memory.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 
 namespace game {
@@ -145,6 +146,7 @@ x32::Rep rows[] = {
     {0xBD1730, "shared_memory", "deleteObject", GAME_MEMBER(deleteObject)},
     {0xBD1860, "shared_memory", "createLock", GAME_STDCALL(createLock)},
 };
+extern "C" const x32::Fn k3a_00BD1860 = GAME_STDCALL(createLock); extern "C" void k3_00BD1860(x32::Cpu& c) { k3a_00BD1860(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 

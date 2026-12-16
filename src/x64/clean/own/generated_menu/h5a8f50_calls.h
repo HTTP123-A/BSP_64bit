@@ -1,10 +1,11 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h5a8f50_types.h"
 
 namespace game::h5a8f50 {
 
 namespace exe {
-inline s32 Material_SetAlphaRef(Word self, Word a1) { return call<s32>(0xB17310, self, {a1}); }
+inline s32 Material_SetAlphaRef(Word self, Word a1) { return callVia<s32>(k3_00B17310, 0xB17310, self, {a1}); }
 inline s32 Node_PropagateRootRegistration(Word self, Word a1) { return call<s32>(0xB6D890, self, {a1}); }
 inline Object_8* MeshObject_GetElement(Word self, Word a1) { return call<Object_8*>(0xB732C0, self, {a1}); }
 inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(0xB74640, self, {a1}); }

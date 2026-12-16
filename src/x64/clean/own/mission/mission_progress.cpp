@@ -1,5 +1,6 @@
 // mission_progress.cpp - reading, writing and adding to the missions of a profile.
 #include "mission_progress.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -107,6 +108,8 @@ x32::Rep rows[] = {
     {0x90C560, "mission_progress", "MissionProgress::isCompleted", GAME_METHOD(&MissionProgress::isCompleted)},
     {0x594A70, "mission_progress", "sumOf", GAME_MEMBER(sumOf)},
 };
+extern "C" const x32::Fn k3a_00594A70 = GAME_MEMBER(sumOf); extern "C" void k3_00594A70(x32::Cpu& c) { k3a_00594A70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0090C560 = GAME_METHOD(&MissionProgress::isCompleted); extern "C" void k3_0090C560(x32::Cpu& c) { k3a_0090C560(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

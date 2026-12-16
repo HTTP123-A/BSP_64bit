@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h574550_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h574550 {
 namespace {
@@ -103,6 +104,7 @@ void SessionRecordVector_InsertN(SessionRecordVector* self, u32, SessionRecord* 
 x32::Rep rows[] = {
     {0x574550, "auto_network", "SessionRecordVector_InsertN", GAME_MEMBER(SessionRecordVector_InsertN)},
 };
+extern "C" const x32::Fn k3a_00574550 = GAME_MEMBER(SessionRecordVector_InsertN); extern "C" void k3_00574550(x32::Cpu& c) { k3a_00574550(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

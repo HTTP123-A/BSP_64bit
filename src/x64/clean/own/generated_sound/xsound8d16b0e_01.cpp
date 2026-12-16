@@ -1,6 +1,7 @@
 // xsound8d16b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound8d16b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound8d16b0e {
 namespace {
@@ -163,6 +164,8 @@ x32::Rep rows[] = {
     {0x8DD460, "auto_sound", "ObjectiveSounds_PlayThrottled", GAME_MEMBER(ObjectiveSounds_PlayThrottled)},
     {0x93F520, "auto_sound", "singleton_base_destruct", GAME_MEMBER(singleton_base_destruct)},
 };
+extern "C" const x32::Fn k3a_008DBE90 = GAME_MEMBER(GlobalConfig_AssignObjectiveSound); extern "C" void k3_008DBE90(x32::Cpu& c) { k3a_008DBE90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D41F0 = GAME_MEMBER(Settings_ResetAudioDefaults); extern "C" void k3_008D41F0(x32::Cpu& c) { k3a_008D41F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

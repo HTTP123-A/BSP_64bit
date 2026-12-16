@@ -1,6 +1,7 @@
 // xscene418140e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene418140e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene418140e {
 namespace {
@@ -154,6 +155,16 @@ x32::Rep rows[] = {
     {0x42B8F0, "auto_scene", "ClassId00_IsKindOf", GAME_MEMBER(ClassId00_IsKindOf)},
     {0x42D450, "auto_scene", "SpatialIndex_Construct", GAME_MEMBER(SpatialIndex_Construct)},
 };
+extern "C" const x32::Fn k3a_00418140 = GAME_MEMBER(function_418140); extern "C" void k3_00418140(x32::Cpu& c) { k3a_00418140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041F870 = GAME_STDCALL(function_41F870); extern "C" void k3_0041F870(x32::Cpu& c) { k3a_0041F870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041FD60 = GAME_STDCALL(function_41FD60); extern "C" void k3_0041FD60(x32::Cpu& c) { k3a_0041FD60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004200D0 = GAME_STDCALL(function_4200D0); extern "C" void k3_004200D0(x32::Cpu& c) { k3a_004200D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00423960 = GAME_MEMBER(TerrainGridLayer_SetDimension); extern "C" void k3_00423960(x32::Cpu& c) { k3a_00423960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004239E0 = GAME_MEMBER(TerrainGridLayer_Deserialize); extern "C" void k3_004239E0(x32::Cpu& c) { k3a_004239E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00424680 = GAME_MEMBER(TerrainGridLayer_Construct); extern "C" void k3_00424680(x32::Cpu& c) { k3a_00424680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042D450 = GAME_MEMBER(SpatialIndex_Construct); extern "C" void k3_0042D450(x32::Cpu& c) { k3a_0042D450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425560 = GAME_MEMBER(AutoTest_SelectMpakClasses); extern "C" void k3_00425560(x32::Cpu& c) { k3a_00425560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425570 = GAME_MEMBER(AutoTest_SelectMpakScenes); extern "C" void k3_00425570(x32::Cpu& c) { k3a_00425570(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

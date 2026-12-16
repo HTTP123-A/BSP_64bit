@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9c7710_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9c7710 {
 namespace {
@@ -22,6 +23,7 @@ BotTaskDiveBomb* BotTaskDiveBomb_Construct(BotTaskDiveBomb* self, s32 arg1, s32 
 x32::Rep rows[] = {
     {0x9C7710, "auto_ai", "BotTaskDiveBomb_Construct", GAME_MEMBER(BotTaskDiveBomb_Construct)},
 };
+extern "C" const x32::Fn k3a_009C7710 = GAME_MEMBER(BotTaskDiveBomb_Construct); extern "C" void k3_009C7710(x32::Cpu& c) { k3a_009C7710(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

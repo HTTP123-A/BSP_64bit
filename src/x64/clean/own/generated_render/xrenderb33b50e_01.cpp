@@ -1,6 +1,7 @@
 // xrenderb33b50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb33b50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb33b50e {
 namespace {
@@ -129,6 +130,11 @@ x32::Rep rows[] = {
     {0xB347E0, "auto_render", "ShaderDescriptor_FindSamplerByName", GAME_MEMBER(ShaderDescriptor_FindSamplerByName)},
     {0xB34890, "auto_render", "ShaderBinaryCache_FindNextName", GAME_MEMBER(ShaderBinaryCache_FindNextName)},
 };
+extern "C" const x32::Fn k3a_00B33BC0 = GAME_MEMBER(RenderWorker_Start); extern "C" void k3_00B33BC0(x32::Cpu& c) { k3a_00B33BC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33BF0 = GAME_MEMBER(RenderWorker_RequestStop); extern "C" void k3_00B33BF0(x32::Cpu& c) { k3a_00B33BF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B33D90 = GAME_MEMBER(RendererPrimaryBase_Destroy); extern "C" void k3_00B33D90(x32::Cpu& c) { k3a_00B33D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B347E0 = GAME_MEMBER(ShaderDescriptor_FindSamplerByName); extern "C" void k3_00B347E0(x32::Cpu& c) { k3a_00B347E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B34890 = GAME_MEMBER(ShaderBinaryCache_FindNextName); extern "C" void k3_00B34890(x32::Cpu& c) { k3a_00B34890(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // effect_library.cpp - the kinds of effects, read from the Lua table "Effects" when they are first wanted, and the particle files that stay loaded.
 //   Effects = { [12] = { Name = "Explosion", { Type = "Particle", ... }, smoke = { Type = "Particle", ... } }, ... }
 #include "../mission/script_value.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "effect_parts.h"
 
 namespace effects {
@@ -71,7 +72,7 @@ EffectKind* newEffectKind(const ScriptValue& table, s32 number) {
     kind->table = kEffectKindTable;
     kind->users = 1;
     callVirtual(kind, kRead, {&table});
-    call(0x86B870, kind, {number, &nameText});
+    callVia<u32>(k3_0086B870, 0x86B870, kind, {number, &nameText});
     return kind;
 }
 void tellMissing(s32 number) {                                            // in the log of the game, at most a few lines

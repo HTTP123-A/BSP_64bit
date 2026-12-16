@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h4294f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4294f0 {
 namespace {
@@ -11,6 +12,7 @@ void BitCursor_ReadNumericFloatArray(BitCursor* self, s32 values, u32 count, s32
 x32::Rep rows[] = {
     {0x4294F0, "auto_mixed", "BitCursor_ReadNumericFloatArray", GAME_MEMBER(BitCursor_ReadNumericFloatArray)},
 };
+extern "C" const x32::Fn k3a_004294F0 = GAME_MEMBER(BitCursor_ReadNumericFloatArray); extern "C" void k3_004294F0(x32::Cpu& c) { k3a_004294F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

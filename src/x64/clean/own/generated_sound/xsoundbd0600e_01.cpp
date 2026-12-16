@@ -1,6 +1,7 @@
 // xsoundbd0600e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsoundbd0600e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsoundbd0600e {
 namespace {
@@ -89,6 +90,8 @@ x32::Rep rows[] = {
     {0xBD0960, "auto_sound", "SingletonLifetime_Construct", GAME_MEMBER(SingletonLifetime_Construct)},
     {0xBD0D70, "auto_sound", "SingletonLifetime_MoveObjectAfter", GAME_MEMBER(SingletonLifetime_MoveObjectAfter)},
 };
+extern "C" const x32::Fn k3a_00BD0600 = GAME_MEMBER(PointerVector_Reserve); extern "C" void k3_00BD0600(x32::Cpu& c) { k3a_00BD0600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD0D70 = GAME_MEMBER(SingletonLifetime_MoveObjectAfter); extern "C" void k3_00BD0D70(x32::Cpu& c) { k3a_00BD0D70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

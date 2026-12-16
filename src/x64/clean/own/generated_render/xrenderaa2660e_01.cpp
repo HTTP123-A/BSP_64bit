@@ -1,6 +1,7 @@
 // xrenderaa2660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderaa2660e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderaa2660e {
 namespace {
@@ -216,6 +217,10 @@ x32::Rep rows[] = {
     {0xAD9F90, "auto_render", "TerrainRenderObject_ConstructSingleton_Provisional", GAME_MEMBER(TerrainRenderObject_ConstructSingleton_Provisional)},
     {0xAD9FD0, "auto_render", "Terrain_GetShaderName", GAME_STDCALL(Terrain_GetShaderName)},
 };
+extern "C" const x32::Fn k3a_00AB2690 = GAME_MEMBER(GUI_SetStateTextureAndUV); extern "C" void k3_00AB2690(x32::Cpu& c) { k3a_00AB2690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB44B0 = GAME_MEMBER(GUI_SetStateTexture); extern "C" void k3_00AB44B0(x32::Cpu& c) { k3a_00AB44B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD9F90 = GAME_MEMBER(TerrainRenderObject_ConstructSingleton_Provisional); extern "C" void k3_00AD9F90(x32::Cpu& c) { k3a_00AD9F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD57E0 = GAME_MEMBER(FoliageSystem_GetBushNormalTexture); extern "C" void k3_00AD57E0(x32::Cpu& c) { k3a_00AD57E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

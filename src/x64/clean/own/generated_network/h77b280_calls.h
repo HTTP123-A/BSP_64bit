@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h77b280_types.h"
 
 namespace game::h77b280 {
@@ -13,9 +14,9 @@ namespace exe {
 inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(0x415550, self, edx_); }
 inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
 inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(0x427EB0, self); }
-inline s32 Vector3f_DivideByScalarInPlace(Word self, Word a1) { return call<s32>(0x42AE80, self, {a1}); }
+inline s32 Vector3f_DivideByScalarInPlace(Word self, Word a1) { return callVia<s32>(k3_0042AE80, 0x42AE80, self, {a1}); }
 inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
-inline float function_7789D0(Word a1) { return callFloat(0x7789D0, 0, {a1}); }
-inline bool PlayerRecord_HasRecentCameraState(Word self) { return call<bool>(0x7F7CD0, self); }
+inline float function_7789D0(Word a1) { return callFloatVia(k3_007789D0, 0x7789D0, 0, {a1}); }
+inline bool PlayerRecord_HasRecentCameraState(Word self) { return callVia<bool>(k3_007F7CD0, 0x7F7CD0, self); }
 }
 }

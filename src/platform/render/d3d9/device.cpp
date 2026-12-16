@@ -4,6 +4,7 @@
 #include "ring.h"
 #include "../../windows/live.h"
 #include <algorithm>
+namespace x32 { extern bool (*g_ui_layer)(const void* frame, size_t bytes); }   // imports/imp_xlive.cpp: the profile screen draws through the renderer
 namespace x32::gfx {
 HRESULT caps(u32* o); using namespace r4;
 static u32 g_draws;
@@ -37,7 +38,7 @@ static void apply(Dev* d, GPresent* p) {
 }
 HRESULT create_device(Direct3D* d3d, u32 adapter, u32 type, u32 wnd, u32 flags, GPresent* pp, u32* out) {
     if (!d3d || !pp || !out) return D3DERR_INVALIDCALL; if (adapter || type != D3DDEVTYPE_HAL) return D3DERR_NOTAVAILABLE;
-    static bool once; if (!once) { once = true; char e[8]; if (const int m = GetEnvironmentVariableA("G64_RENDERER", e, sizeof e) ? atoi(e) : cfg("renderer", 2)) { ring::start(pp->wnd ? pp->wnd : wnd, m); if (m == 2 && ring::on) packet_start(); } }
+    static bool once; if (!once) { once = true; char e[8]; if (const int m = GetEnvironmentVariableA("G64_RENDERER", e, sizeof e) ? atoi(e) : cfg("renderer", 2)) { ring::start(pp->wnd ? pp->wnd : wnd, m); if (m == 2 && ring::on) { packet_start(); x32::g_ui_layer = &ring::ui; } } }
     auto* d = new Dev(d3d); add_ref(d3d); d->focus = wnd; d->flags = flags; d->sc = new Chain(d); d->sc->owner = d; apply(d, pp); *out = handle(d);
     glog("d3d9: device %08X, flags %X, renderer %s", *out, flags, ring::on ? "on" : "off (no picture)"); return D3D_OK;
 }

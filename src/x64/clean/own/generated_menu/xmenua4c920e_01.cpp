@@ -1,6 +1,7 @@
 // xmenua4c920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenua4c920e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenua4c920e {
@@ -143,6 +144,11 @@ x32::Rep rows[] = {
     {0xA4CC70, "auto_menu", "MovieDecoder_Seek", GAME_MEMBER(MovieDecoder_Seek)},
     {0xA4CCC0, "auto_menu", "MovieDecoderBase_SetAllTrackVolumes", GAME_MEMBER(MovieDecoderBase_SetAllTrackVolumes)},
 };
+extern "C" const x32::Fn k3a_00A4C980 = GAME_MEMBER(MovieDecoder_ApplyVolume); extern "C" void k3_00A4C980(x32::Cpu& c) { k3a_00A4C980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4CA00 = GAME_MEMBER(MovieFileBase_ScalarDelete); extern "C" void k3_00A4CA00(x32::Cpu& c) { k3a_00A4CA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4CA40 = GAME_MEMBER(MovieDecoder_Open); extern "C" void k3_00A4CA40(x32::Cpu& c) { k3a_00A4CA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4CBD0 = GAME_MEMBER(MovieDecoder_SetVolumeImmediate); extern "C" void k3_00A4CBD0(x32::Cpu& c) { k3a_00A4CBD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4C920 = GAME_MEMBER(MovieFileBase_Destruct); extern "C" void k3_00A4C920(x32::Cpu& c) { k3a_00A4C920(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

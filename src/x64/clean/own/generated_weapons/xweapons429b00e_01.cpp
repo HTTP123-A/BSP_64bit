@@ -1,6 +1,7 @@
 // xweapons429b00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons429b00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons429b00e {
 namespace {
@@ -147,6 +148,12 @@ x32::Rep rows[] = {
     {0x42A480, "auto_weapons", "VoiceDataPayload_ReadBits", GAME_MEMBER(VoiceDataPayload_ReadBits)},
     {0x42ECA0, "auto_weapons", "ObserverRef_Set", GAME_MEMBER(ObserverRef_Set)},
 };
+extern "C" const x32::Fn k3a_00429B00 = GAME_MEMBER(VoiceDataPayload_WriteBits); extern "C" void k3_00429B00(x32::Cpu& c) { k3a_00429B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429E50 = GAME_MEMBER(function_429E50); extern "C" void k3_00429E50(x32::Cpu& c) { k3a_00429E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429EB0 = GAME_MEMBER(function_429EB0); extern "C" void k3_00429EB0(x32::Cpu& c) { k3a_00429EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042A380 = GAME_MEMBER(function_42A380); extern "C" void k3_0042A380(x32::Cpu& c) { k3a_0042A380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042A480 = GAME_MEMBER(VoiceDataPayload_ReadBits); extern "C" void k3_0042A480(x32::Cpu& c) { k3a_0042A480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042ECA0 = GAME_MEMBER(ObserverRef_Set); extern "C" void k3_0042ECA0(x32::Cpu& c) { k3a_0042ECA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

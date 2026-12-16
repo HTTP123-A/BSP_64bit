@@ -1,6 +1,7 @@
 // xscene98a500e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene98a500e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene98a500e {
@@ -377,6 +378,14 @@ x32::Rep rows[] = {
     {0x98E560, "auto_scene", "function_98E560", GAME_STDCALL(function_98E560)},
     {0x98E5A0, "auto_scene", "function_98E5A0", GAME_MEMBER(function_98E5A0)},
 };
+extern "C" const x32::Fn k3a_0098A500 = GAME_MEMBER(SpatialIndex_DetachNode); extern "C" void k3_0098A500(x32::Cpu& c) { k3a_0098A500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098B130 = GAME_MEMBER(SpatialIndex_NearestUnitOnSegment); extern "C" void k3_0098B130(x32::Cpu& c) { k3a_0098B130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098B530 = GAME_MEMBER(SpatialNode_MergeChildBounds); extern "C" void k3_0098B530(x32::Cpu& c) { k3a_0098B530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098B920 = GAME_MEMBER(SpatialNode_AttachAsChild); extern "C" void k3_0098B920(x32::Cpu& c) { k3a_0098B920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098BA10 = GAME_MEMBER(SpatialIndex_AttachNode); extern "C" void k3_0098BA10(x32::Cpu& c) { k3a_0098BA10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098E210 = GAME_MEMBER(function_98E210); extern "C" void k3_0098E210(x32::Cpu& c) { k3a_0098E210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098A920 = GAME_MEMBER(SpatialNode_SetLocalBounds); extern "C" void k3_0098A920(x32::Cpu& c) { k3a_0098A920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098E250 = GAME_MEMBER(function_98E250); extern "C" void k3_0098E250(x32::Cpu& c) { k3a_0098E250(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

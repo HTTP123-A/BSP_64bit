@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h5cba50_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5cba50 {
 namespace {
@@ -17,6 +18,7 @@ void MovCam_ShowDumpMessage(MovCam* self, s32 quarterTurns) {
 x32::Rep rows[] = {
     {0x5CBA50, "auto_camera_and_input", "MovCam_ShowDumpMessage", GAME_MEMBER(MovCam_ShowDumpMessage)},
 };
+extern "C" const x32::Fn k3a_005CBA50 = GAME_MEMBER(MovCam_ShowDumpMessage); extern "C" void k3_005CBA50(x32::Cpu& c) { k3a_005CBA50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

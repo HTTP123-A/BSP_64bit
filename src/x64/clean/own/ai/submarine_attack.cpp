@@ -1,5 +1,6 @@
 // submarine_attack.cpp - how the computer attacks with a submarine: go near, then pass to and fro in front of the target and shoot from bow and stern.
 #include "ship_navigation.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
 // what this file needs to know about a torpedo tube
@@ -15,7 +16,7 @@ namespace {
 constexpr s32 kGun = 0x24, kTorpedoTube = 7;
 bool isReadyWithin(const Gun* gun, float seconds) { return call<bool>(0x727D30, gun, {seconds}); }
 bool isWorking(const Gun* gun) { return call<bool>(0x729F10, gun); }
-float secondsToReady(const Gun* gun) { return callFloat(0x729920, gun); }
+float secondsToReady(const Gun* gun) { return callFloatVia(k3_00729920, 0x729920, gun); }
 
 // ---- the tubes
 const Vec3& directionOf(const Gun* gun) {
@@ -86,7 +87,7 @@ float torpedoRange(AttackState* state) {
     }
     if (!watched.tube || !watched.tube->torpedo) return kUnknown;
     const Unit* target = state->task.brain->target.get();
-    return callFloat(0x901BA0, watched.tube->torpedo, {target && isKind(target, kShip) ? shipClassOf(target)->length : kUsualLength, 1});
+    return callFloatVia(k3_00901BA0, 0x901BA0, watched.tube->torpedo, {target && isKind(target, kShip) ? shipClassOf(target)->length : kUsualLength, 1});
 }
 
 // ---- depth and periscope
@@ -118,7 +119,7 @@ void preparePeriscope(const Ref<Submarine>* self, u32) {
     if (submarine->leadingParty != 8 && !call<bool>(0x927F10, 0, {submarine->leadingParty})) return;
     const void* bot = submarine->bridge->bot.get();
     if (bot && callVirtual<bool>(bot, 8)) setPeriscope(submarine, kScopeUp);                                          // it watches a target ?
-    else if (call<bool>(0x521E70, submarine, {0})) setPeriscope(submarine, kScopeDown);
+    else if (callVia<bool>(k3_00521E70, 0x521E70, submarine, {0})) setPeriscope(submarine, kScopeDown);
 }
 
 // ---- first state: go near, at depth 2
@@ -325,7 +326,7 @@ void chooseState(SubmarineAttack* attack, float seconds) {
     }
     attack->left += attack->period - seconds;
     const bool goesNear = attack->states.current.get() == &attack->approach;
-    if (goesNear ? isNearEnough(&attack->approach) : isTooFar(&attack->fire)) call(0x7B6EE0, &attack->states, {goesNear ? static_cast<AttackState*>(&attack->fire) : &attack->approach});
+    if (goesNear ? isNearEnough(&attack->approach) : isTooFar(&attack->fire)) callVia<u32>(k3_007B6EE0, 0x7B6EE0, &attack->states, {goesNear ? static_cast<AttackState*>(&attack->fire) : &attack->approach});
 }
 void stepAttack(SubmarineAttack* attack, float seconds) {
     if (!attack->task.brain->target) return;
@@ -356,6 +357,15 @@ x32::Rep rows[] = {
     {0x9EAA90, "ai_ships", "stepAttack", GAME_MEMBER(stepAttack)},
     {0x9EABE0, "ai_ships", "enterFire", GAME_MEMBER(enterFire)},
 };
+extern "C" const x32::Fn k3a_009DB8F0 = GAME_MEMBER(preparePeriscope); extern "C" void k3_009DB8F0(x32::Cpu& c) { k3a_009DB8F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E4A60 = GAME_MEMBER(rangeToTarget); extern "C" void k3_009E4A60(x32::Cpu& c) { k3a_009E4A60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E4D90 = GAME_MEMBER(raisePeriscope); extern "C" void k3_009E4D90(x32::Cpu& c) { k3a_009E4D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E4EE0 = GAME_MEMBER(comeUpToShoot); extern "C" void k3_009E4EE0(x32::Cpu& c) { k3a_009E4EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E97B0 = GAME_MEMBER(findTubes); extern "C" void k3_009E97B0(x32::Cpu& c) { k3a_009E97B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E9910 = GAME_MEMBER(countReadyBow); extern "C" void k3_009E9910(x32::Cpu& c) { k3a_009E9910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E9A50 = GAME_MEMBER(countReadyStern); extern "C" void k3_009E9A50(x32::Cpu& c) { k3a_009E9A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E9DE0 = GAME_MEMBER(countTubes); extern "C" void k3_009E9DE0(x32::Cpu& c) { k3a_009E9DE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E9E50 = GAME_MEMBER(chooseBand); extern "C" void k3_009E9E50(x32::Cpu& c) { k3a_009E9E50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

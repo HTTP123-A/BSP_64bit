@@ -1,6 +1,7 @@
 // xships853030e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships853030e_types.h"
 
 namespace game::xships853030e {
@@ -28,17 +29,17 @@ inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864
 inline s32 TaggedLeaf_ReadDword0030(Word self) { return call<s32>(0xBA7180, self); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 SceneNode_InvalidateSubtreePose(Word self) { return call<s32>(0x42ED50, self); }
 inline s32 Material_CreateForEffectName(Word self) { return call<s32>(0x535320, self); }
-inline Object_21* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return call<Object_21*>(0x718870, self, {a1, a2}); }
+inline Object_21* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_21*>(k3_00718870, 0x718870, self, {a1, a2}); }
 inline Node* Model_FindNoteNode(Word self, Word a1) { return call<Node*>(0x71AD50, self, {a1}); }
 inline s32 UnitInstance_SEntityInit(Word self) { return call<s32>(0x822C20, self); }
-inline s32 SubmarineUnit_Destruct(Word self) { return call<s32>(0x853110, self); }
+inline s32 SubmarineUnit_Destruct(Word self) { return callVia<s32>(k3_00853110, 0x853110, self); }
 inline s32 SubmarinePeriscopeDebris_Init(Word self, Word ebx_, Word a1) { return callWith<s32>(0x8533E0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline Object_16* ScenePropertyBag_Find(Word self, Word a1) { return call<Object_16*>(0x8F2260, self, {a1}); }
+inline Object_16* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_16*>(k3_008F2260, 0x8F2260, self, {a1}); }
 }
 }

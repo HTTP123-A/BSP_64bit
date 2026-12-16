@@ -1,6 +1,7 @@
 // xrenderb156c0f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrenderb156c0f_types.h"
 
 namespace game::xrenderb156c0f {
@@ -23,9 +24,9 @@ inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s3
 inline Camera* RenderCommand_GetCamera(Word self) { return call<Camera*>(0xB1BF40, self); }
 inline s32 FrameTargets_SetSrgbWriteByte(Word self, Word a1) { return call<s32>(0xB1F700, self, {a1}); }
 inline s32 FrameTargets_SetColorSurface(Word self, Word a1, Word a2) { return call<s32>(0xB1FAB0, self, {a1, a2}); }
-inline s32 FrameTargets_SetDepthSurface(Word self, Word a1) { return call<s32>(0xB1FB00, self, {a1}); }
+inline s32 FrameTargets_SetDepthSurface(Word self, Word a1) { return callVia<s32>(k3_00B1FB00, 0xB1FB00, self, {a1}); }
 inline bool CockpitHelper_IsNodeVisible(Word self) { return call<bool>(0xB3C550, self); }
-inline s32 CockpitHelper_DrawCockpit(Word self, Word a1, Word a2) { return call<s32>(0xB3C6E0, self, {a1, a2}); }
+inline s32 CockpitHelper_DrawCockpit(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B3C6E0, 0xB3C6E0, self, {a1, a2}); }
 inline s32 CockpitHelper_BeginFrame(Word self, Word a1, Word a2) { return call<s32>(0xB3C960, self, {a1, a2}); }
 inline s32 D3D9Surface_StretchFrom(Word self, Word a1) { return call<s32>(0xB3CDA0, self, {a1}); }
 inline s32 ShaderConstants_GatherAndUploadSystemPrefix(Word self, Word edx_) { return callRegisters<s32>(0xB46A70, self, edx_); }
@@ -38,7 +39,7 @@ inline RenderTextureSurfaceOwner* NativeShadowMap_GetTextureHolder(Word self) { 
 inline s32 PostEffect_DrawFullscreenPrimitive(Word self, Word a1) { return call<s32>(0xB4DCC0, self, {a1}); }
 inline s32 PostEffect20_AssignFrameTargetOwner(Word self, Word a1) { return call<s32>(0xB4E2B0, self, {a1}); }
 inline ShadowTextureHolder* PostEffectPass_GetRaw18(Word self) { return call<ShadowTextureHolder*>(0xB4EC50, self); }
-inline Object_26* PostEffectPass_GetExtent(Word self, Word a1) { return call<Object_26*>(0xB4ED30, self, {a1}); }
+inline Object_26* PostEffectPass_GetExtent(Word self, Word a1) { return callVia<Object_26*>(k3_00B4ED30, 0xB4ED30, self, {a1}); }
 inline s32 DistortionOwner_Render(Word self, Word a1) { return call<s32>(0xB4F1C0, self, {a1}); }
 inline ShadowTextureHolder* PostEffectOwner_GetRaw23C(Word self) { return call<ShadowTextureHolder*>(0xB4FFE0, self); }
 inline s32 LuminanceOwner_MeasureAndAdapt(Word self, Word a1) { return call<s32>(0xB50050, self, {a1}); }
@@ -49,12 +50,12 @@ inline ShadowTextureHolder* BloomOwner_GetOutputHolder(Word self) { return call<
 inline u32 Matrix4f_InvertGeneral(Word self, Word edx_) { return callRegisters<u32>(0xB632D0, self, edx_); }
 inline s32 Camera_SetNearPlane(Word self, Word a1) { return call<s32>(0xB6FBF0, self, {a1}); }
 inline s32 Camera_SetRenderModeAndMask(Word self, Word a1) { return call<s32>(0xB6FDF0, self, {a1}); }
-inline s32 Camera_SetClearFlags(Word self, Word a1) { return call<s32>(0xB6FE10, self, {a1}); }
-inline s32 Camera_SetClearColorWord(Word self, Word a1) { return call<s32>(0xB6FE50, self, {a1}); }
-inline s32 Camera_GetField190(Word self, Word a1) { return call<s32>(0xB6FE60, self, {a1}); }
-inline s32 Camera_SetField194(Word self, Word a1) { return call<s32>(0xB6FE70, self, {a1}); }
+inline s32 Camera_SetClearFlags(Word self, Word a1) { return callVia<s32>(k3_00B6FE10, 0xB6FE10, self, {a1}); }
+inline s32 Camera_SetClearColorWord(Word self, Word a1) { return callVia<s32>(k3_00B6FE50, 0xB6FE50, self, {a1}); }
+inline s32 Camera_GetField190(Word self, Word a1) { return callVia<s32>(k3_00B6FE60, 0xB6FE60, self, {a1}); }
+inline s32 Camera_SetField194(Word self, Word a1) { return callVia<s32>(k3_00B6FE70, 0xB6FE70, self, {a1}); }
 inline s32 Camera_SubmitViewToRenderer(Word self) { return call<s32>(0xB700A0, self); }
-inline s32 Camera_GetViewProjectionMatrix(Word self) { return call<s32>(0xB70490, self); }
+inline s32 Camera_GetViewProjectionMatrix(Word self) { return callVia<s32>(k3_00B70490, 0xB70490, self); }
 inline Vec3* Camera_GetProjectedYAxis(Word self) { return call<Vec3*>(0xB70EA0, self); }
 inline Vec3* Camera_GetProjectedXAxis(Word self) { return call<Vec3*>(0xB70FE0, self); }
 inline s32 Camera_ExecuteFrameCommand(Word self) { return call<s32>(0xB71360, self); }

@@ -1,5 +1,6 @@
 // coverage.cpp - where the sea is calm: coasts bring a grey picture of how high the waves may be (meshes whose effect is called "oceanwavedamp"), and the grids the heights are kept in.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <vector>
 
 namespace game::ocean {
@@ -159,6 +160,9 @@ x32::Rep rows[] = {
     {0xB9E7A0, "ocean_coverage", "reserveLevels", GAME_MEMBER(reserve<Level>)},
     {0xB9EF20, "ocean_coverage", "resizeLevels", GAME_MEMBER(resize<Level>)},
 };
+extern "C" const x32::Fn k3a_00B9D490 = GAME_MEMBER(resizeLevelRow); extern "C" void k3_00B9D490(x32::Cpu& c) { k3a_00B9D490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B9ED40 = GAME_MEMBER(copyCoverage); extern "C" void k3_00B9ED40(x32::Cpu& c) { k3a_00B9ED40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA1370 = GAME_MEMBER(addTerrain); extern "C" void k3_00BA1370(x32::Cpu& c) { k3a_00BA1370(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 

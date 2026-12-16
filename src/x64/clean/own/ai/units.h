@@ -1,6 +1,7 @@
 // units.h - the fields of units, ships and the world that the commander reads. The memory is the game's: AT checks the places. "?" = guessed from its use.
 #pragma once
 #include "../shared/containers.h"
+#include "../shared/limits.h"
 
 namespace game::ai {
 using s8 = int8_t;
@@ -86,8 +87,12 @@ struct ShipClass { u32 table; u8 unknown004[0x9C]; float length; u8 unknown0A4[0
 AT(ShipClass, length, 0xA0); AT(ShipClass, topSpeed, 0x500); AT(ShipClass, turnAngle, 0x524); AT(ShipClass, repairGoods, 0x804);
 struct SpeedOrder { u8 unknown00[0x24]; float speed, isSet; };                // ? isSet: below 0 = no order
 struct Bridge { u8 unknown0000[0x50]; Ref<Unit> unit; u8 unknown0054[0x2210]; Ref<void> bot; };        // ? who steers; bot = the computer, may be null
-struct Ship : Unit { u8 unknown30C[0x22C]; Ref<ShipClass> type; u8 unknown53C[0x1FC]; Ref<void> weaponSwitches; Ref<struct SpeedOrder> speedOrder; Ref<struct Bridge> bridge; u8 unknown744[0x240]; float unknown984; u8 unknown988[0xC]; float throttle, rudder; u8 unknown99C[0x2C]; float halfLength; u8 unknown9CC[0x64C]; Ref<void> controller; };
-AT(Ship, type, 0x538); AT(Ship, weaponSwitches, 0x738); AT(Ship, bridge, 0x740); AT(Ship, unknown984, 0x984); AT(Ship, throttle, 0x994); AT(Ship, halfLength, 0x9C8); AT(Ship, controller, 0x1018); AT(Bridge, bot, 0x2264);
+// the helm: what the captain wants, one order per step, in a ring (own/ships/ship_types.h has all of it)
+constexpr s32 kHelmOrders = ::game::limits::kHelmOrders;
+struct HelmOrder { float throttle, rudder; u8 unknown08[0x18]; };
+static_assert(sizeof(HelmOrder) == 0x20);
+struct Ship : Unit { u8 unknown30C[0x22C]; Ref<ShipClass> type; u8 unknown53C[0x1FC]; Ref<void> weaponSwitches; Ref<struct SpeedOrder> speedOrder; Ref<struct Bridge> bridge; u8 unknown744[0xF4]; HelmOrder helm[kHelmOrders]; s32 helmNow, helmNewest; float throttleLever; float unknown984; u8 unknown988[0xC]; float throttle, rudder; u8 unknown99C[0x2C]; float halfLength; float unknown9CC; u8 unknown9D0[0x648]; Ref<void> controller; };
+AT(Ship, type, 0x538); AT(Ship, weaponSwitches, 0x738); AT(Ship, bridge, 0x740); AT(Ship, helm, 0x838); AT(Ship, helmNewest, 0x97C); AT(Ship, throttleLever, 0x980); AT(Ship, unknown984, 0x984); AT(Ship, throttle, 0x994); AT(Ship, halfLength, 0x9C8); AT(Ship, controller, 0x1018); AT(Bridge, bot, 0x2264);
 enum Periscope : s32 { kScopeDown = 0, kScopeUp = 1, kScopeLocked = 2 };                                                // ? the last one: leave it alone
 struct Submarine : Ship {
     u8 unknown101C[0x1E8];

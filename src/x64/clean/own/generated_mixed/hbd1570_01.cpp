@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "hbd1570_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hbd1570 {
 namespace {
@@ -17,6 +18,7 @@ GameAllocator* GameAllocator_Construct(GameAllocator* self) {
 x32::Rep rows[] = {
     {0xBD1570, "auto_mixed", "GameAllocator_Construct", GAME_MEMBER(GameAllocator_Construct)},
 };
+extern "C" const x32::Fn k3a_00BD1570 = GAME_MEMBER(GameAllocator_Construct); extern "C" void k3_00BD1570(x32::Cpu& c) { k3a_00BD1570(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // turning.cpp - sums for weapons and their cameras: turning a matrix about an axis, the gap between two directions, a box of a scene node.
 #include "../racks/racks_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::parts {
 using namespace weapons::racks;
@@ -48,6 +49,8 @@ x32::Rep rows[] = {
     {0x605630, "weapon_turning", "gapOf", game::entryOf<x32::CC_FASTCALL, &gapOf>()},
     {0x98A710, "weapon_turning", "boxOf", GAME_MEMBER(boxOf)},
 };
+extern "C" const x32::Fn k3a_0085E880 = GAME_REGISTERS(turnInPlace); extern "C" void k3_0085E880(x32::Cpu& c) { k3a_0085E880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098A710 = GAME_MEMBER(boxOf); extern "C" void k3_0098A710(x32::Cpu& c) { k3a_0098A710(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::parts

@@ -1,5 +1,6 @@
 // settings_load.cpp - options.txt, the part of the options that the game needs before there is a profile; and the units of measure of the data files.
 #include "languages.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "settings.h"
 #include <string>
 
@@ -209,6 +210,8 @@ x32::Rep rows[] = {
     {0x8D46C0, "mission_settings_load", "findSize", GAME_MEMBER(findSize)},
     {0x8D9150, "mission_settings_load", "listUnits", GAME_CDECL(listUnits)},
 };
+extern "C" const x32::Fn k3a_008D4EA0 = GAME_MEMBER(copySizes); extern "C" void k3_008D4EA0(x32::Cpu& c) { k3a_008D4EA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D46C0 = GAME_MEMBER(findSize); extern "C" void k3_008D46C0(x32::Cpu& c) { k3a_008D46C0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

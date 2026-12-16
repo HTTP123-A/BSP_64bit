@@ -1,6 +1,7 @@
 // xsound93fd00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound93fd00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound93fd00e {
 namespace {
@@ -40,6 +41,7 @@ x32::Rep rows[] = {
     {0x93FD00, "auto_sound", "SoundSampleParameters_Assign", GAME_MEMBER(SoundSampleParameters_Assign)},
     {0x93FDB0, "auto_sound", "SoundSampleOptions_Destruct", GAME_MEMBER(SoundSampleOptions_Destruct)},
 };
+extern "C" const x32::Fn k3a_0093FD00 = GAME_MEMBER(SoundSampleParameters_Assign); extern "C" void k3_0093FD00(x32::Cpu& c) { k3a_0093FD00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

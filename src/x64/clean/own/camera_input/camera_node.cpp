@@ -1,5 +1,6 @@
 // camera_node.cpp - what the scene's camera sees: projection, view, axes of the picture; aiming it and its settings.
 #include "camera_node.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace camera_input {
 namespace {
@@ -132,6 +133,16 @@ x32::Rep rows[] = {
     {0xB71430, "camera_node", "setLocalMatrix", GAME_MEMBER(setLocalMatrix)},
     {0xB71990, "camera_node", "setViewport", GAME_MEMBER(setViewport)},
 };
+extern "C" const x32::Fn k3a_00B6FCF0 = GAME_MEMBER(projectionOf); extern "C" void k3_00B6FCF0(x32::Cpu& c) { k3a_00B6FCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B70490 = GAME_MEMBER(viewProjectionOf); extern "C" void k3_00B70490(x32::Cpu& c) { k3a_00B70490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FBD0 = GAME_MEMBER(setAspect); extern "C" void k3_00B6FBD0(x32::Cpu& c) { k3a_00B6FBD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FE10 = GAME_MEMBER(setClearFlags); extern "C" void k3_00B6FE10(x32::Cpu& c) { k3a_00B6FE10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FE20 = GAME_MEMBER(setClearDepth); extern "C" void k3_00B6FE20(x32::Cpu& c) { k3a_00B6FE20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FE50 = GAME_MEMBER(setClearColour); extern "C" void k3_00B6FE50(x32::Cpu& c) { k3a_00B6FE50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FE60 = GAME_MEMBER(clearColourOf); extern "C" void k3_00B6FE60(x32::Cpu& c) { k3a_00B6FE60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FE70 = GAME_MEMBER(setClearStencil); extern "C" void k3_00B6FE70(x32::Cpu& c) { k3a_00B6FE70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FEB0 = GAME_MEMBER(depthScaleOf); extern "C" void k3_00B6FEB0(x32::Cpu& c) { k3a_00B6FEB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FEC0 = GAME_MEMBER(setDepthScale); extern "C" void k3_00B6FEC0(x32::Cpu& c) { k3a_00B6FEC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace camera_input

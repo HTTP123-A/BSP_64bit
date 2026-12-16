@@ -1,6 +1,7 @@
 // xnetwork412010e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetwork412010e_types.h"
 
 namespace game::xnetwork412010e {
@@ -40,19 +41,19 @@ namespace exe {
 inline bool SpatialIndex_QuerySegment(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<bool>(0x98ADD0, self, {a1, a2, a3, a4, a5}); }
 inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABBE50, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline SpatialIndex* SpatialIndex_GetSingleton(Word self) { return call<SpatialIndex*>(0x42E630, self); }
 inline Object_17* STL_StringFloatMap_AllocateBlankNode() { return call<Object_17*>(0x443E20, 0); }
 inline s32 HitRecord_Reset(Word self) { return call<s32>(0x470470, self); }
-inline s32 HitRecord_Destroy(Word self) { return call<s32>(0x4704B0, self); }
-inline Object_30* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return call<Object_30*>(0x4773A0, self, {a1}); }
-inline s32 Color_LinearizeRgbGamma22(Word self) { return call<s32>(0x4E5C00, self); }
-inline s32 HudWarningScreen_PlayWarningSound(Word self, Word a1) { return call<s32>(0x682800, self, {a1}); }
+inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, 0x4704B0, self); }
+inline Object_30* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_30*>(k3_004773A0, 0x4773A0, self, {a1}); }
+inline s32 Color_LinearizeRgbGamma22(Word self) { return callVia<s32>(k3_004E5C00, 0x4E5C00, self); }
+inline s32 HudWarningScreen_PlayWarningSound(Word self, Word a1) { return callVia<s32>(k3_00682800, 0x682800, self, {a1}); }
 inline Ref<Object_23>* BulletClass_AcquireAndFinalise(Word self, Word edx_) { return callRegisters<Ref<Object_23>*>(0x6EAFE0, self, edx_); }
 inline float GameWorld_SampleWaterHeight(Word self, Word a1, Word a2) { return callFloat(0x78CF20, self, {a1, a2}); }
-inline s32 SceneProperty_GetStringValue(Word self) { return call<s32>(0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
+inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, 0x8F0DF0, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
 }
 }

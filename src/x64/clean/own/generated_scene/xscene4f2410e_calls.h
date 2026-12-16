@@ -1,6 +1,7 @@
 // xscene4f2410e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene4f2410e_types.h"
 
 namespace game::xscene4f2410e {
@@ -77,19 +78,19 @@ constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
 inline Ref<SceneClassMap>& g_E18680 = global<Ref<SceneClassMap>>(0xE18680);
 namespace exe {
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline float Geometry_AsinClamped(Word a1) { return callFloat(0x42CF10, 0, {a1}); }
 inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
 inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x492210, self, {a1, a2}); }
-inline s32 TrafficRecord_Construct(Word self) { return call<s32>(0x49F9B0, self); }
+inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, 0x49F9B0, self); }
 inline s32 SceneClassMap_RegisterClass(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(0x4EE250, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
-inline s32 Geometry_NormalizeVector2DWithCutoff(Word self) { return call<s32>(0x4F2F40, self); }
-inline float Geometry_NormalizedSignedAngle2D(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callFloat(0x4F4C60, 0, {a1, a2, a3, a4, a5, a6}); }
+inline s32 Geometry_NormalizeVector2DWithCutoff(Word self) { return callVia<s32>(k3_004F2F40, 0x4F2F40, self); }
+inline float Geometry_NormalizedSignedAngle2D(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callFloatVia(k3_004F4C60, 0x4F4C60, 0, {a1, a2, a3, a4, a5, a6}); }
 inline s32 PolygonPartition_ActiveChainOutsideTriangle(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4F4CD0, self, {a1, a2, a3, a4, a5}); }
 inline bool PolygonPartition_SelectAdmissibleSeed(Word self) { return call<bool>(0x4F4EC0, self); }
-inline s32 function_4F60E0(Word self, Word a1) { return call<s32>(0x4F60E0, self, {a1}); }
+inline s32 function_4F60E0(Word self, Word a1) { return callVia<s32>(k3_004F60E0, 0x4F60E0, self, {a1}); }
 inline s32 UnitOwnerEntity_Construct(Word self, Word a1) { return call<s32>(0x77EED0, self, {a1}); }
-inline s32 TickRegistration_Construct(Word self, Word a1, Word a2) { return call<s32>(0x875890, self, {a1, a2}); }
+inline s32 TickRegistration_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00875890, 0x875890, self, {a1, a2}); }
 }
 }

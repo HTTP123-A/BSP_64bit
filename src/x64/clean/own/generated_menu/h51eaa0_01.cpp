@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h51eaa0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h51eaa0 {
 namespace {
@@ -69,6 +70,7 @@ void HudBinoculars_StepInputAxes(HudBinoculars* self, float* wantedZoom, float m
 x32::Rep rows[] = {
     {0x51EAA0, "auto_menu", "HudBinoculars_StepInputAxes", GAME_REGISTERS(HudBinoculars_StepInputAxes)},
 };
+extern "C" const x32::Fn k3a_0051EAA0 = GAME_REGISTERS(HudBinoculars_StepInputAxes); extern "C" void k3_0051EAA0(x32::Cpu& c) { k3a_0051EAA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

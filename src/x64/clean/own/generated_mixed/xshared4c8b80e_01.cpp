@@ -1,6 +1,7 @@
 // xshared4c8b80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared4c8b80e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared4c8b80e {
@@ -197,6 +198,11 @@ x32::Rep rows[] = {
     {0x4D0EB0, "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
     {0x4D3A30, "auto_mixed", "ReferencePointerVector_Tidy", GAME_MEMBER(ReferencePointerVector_Tidy)},
 };
+extern "C" const x32::Fn k3a_004C8B80 = GAME_MEMBER(function_4C8B80); extern "C" void k3_004C8B80(x32::Cpu& c) { k3a_004C8B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C95D0 = GAME_MEMBER(LocalisedEntry_Construct); extern "C" void k3_004C95D0(x32::Cpu& c) { k3a_004C95D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CDC20 = GAME_MEMBER(NativeStringVector_Append); extern "C" void k3_004CDC20(x32::Cpu& c) { k3a_004CDC20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D05E0 = GAME_MEMBER(PooledStringList_ClearStorage); extern "C" void k3_004D05E0(x32::Cpu& c) { k3a_004D05E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D0760 = GAME_MEMBER(EnumTable_ClearCEnums); extern "C" void k3_004D0760(x32::Cpu& c) { k3a_004D0760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

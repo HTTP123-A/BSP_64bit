@@ -1,6 +1,7 @@
 // xnetwork7657c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork7657c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork7657c0e {
 namespace {
@@ -174,6 +175,8 @@ x32::Rep rows[] = {
     {0x765B70, "auto_network", "SessionMessage84_Destroy", GAME_MEMBER(SessionMessage84_Destroy)},
     {0x765BD0, "auto_network", "SessionMessage33_Construct", GAME_MEMBER(SessionMessage33_Construct)},
 };
+extern "C" const x32::Fn k3a_007657D0 = GAME_MEMBER(SessionMessage67_Destroy); extern "C" void k3_007657D0(x32::Cpu& c) { k3a_007657D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00765B70 = GAME_MEMBER(SessionMessage84_Destroy); extern "C" void k3_00765B70(x32::Cpu& c) { k3a_00765B70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

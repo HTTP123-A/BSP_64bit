@@ -1,6 +1,7 @@
 // xrenderb34920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb34920e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb34920e {
 namespace {
@@ -324,6 +325,12 @@ x32::Rep rows[] = {
     {0xB35340, "auto_render", "ShaderBinaryCache_LoadRecords", GAME_MEMBER(ShaderBinaryCache_LoadRecords)},
     {0xB354D0, "auto_render", "ShaderBuilder_ConstructNativeStorage", GAME_MEMBER(ShaderBuilder_ConstructNativeStorage)},
 };
+extern "C" const x32::Fn k3a_00B34E20 = GAME_MEMBER(ShaderField_ConstructNamed); extern "C" void k3_00B34E20(x32::Cpu& c) { k3a_00B34E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B34E90 = GAME_MEMBER(ShaderField_ConstructComponentSwizzle); extern "C" void k3_00B34E90(x32::Cpu& c) { k3a_00B34E90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B35030 = GAME_MEMBER(ShaderSource_AppendStringLine); extern "C" void k3_00B35030(x32::Cpu& c) { k3a_00B35030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B352B0 = GAME_MEMBER(ShaderBinaryCache_Destroy); extern "C" void k3_00B352B0(x32::Cpu& c) { k3a_00B352B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B35340 = GAME_MEMBER(ShaderBinaryCache_LoadRecords); extern "C" void k3_00B35340(x32::Cpu& c) { k3a_00B35340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B354D0 = GAME_MEMBER(ShaderBuilder_ConstructNativeStorage); extern "C" void k3_00B354D0(x32::Cpu& c) { k3a_00B354D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

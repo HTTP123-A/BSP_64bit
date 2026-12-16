@@ -1,6 +1,7 @@
 // xscene7b0ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene7b0ba0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7b0ba0e {
 namespace {
@@ -177,6 +178,9 @@ x32::Rep rows[] = {
     {0x7B1350, "auto_scene", "PathCursor_FollowModeLastPoint", GAME_MEMBER(PathCursor_FollowModeLastPoint)},
     {0x7B1560, "auto_scene", "function_7B1560", GAME_REGISTERS(function_7B1560)},
 };
+extern "C" const x32::Fn k3a_007B0BA0 = GAME_MEMBER(PathOwner_SaveEntityAndPoints); extern "C" void k3_007B0BA0(x32::Cpu& c) { k3a_007B0BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B1350 = GAME_MEMBER(PathCursor_FollowModeLastPoint); extern "C" void k3_007B1350(x32::Cpu& c) { k3a_007B1350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B1560 = GAME_REGISTERS(function_7B1560); extern "C" void k3_007B1560(x32::Cpu& c) { k3a_007B1560(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

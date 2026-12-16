@@ -1,0 +1,82 @@
+# pack_player.py - the player package from a player.py build (coordinator 16/12: player packages come from player.py, no hand links).
+#   python -B tools/build/pack_player.py LABEL --ini REPLACE_INI [--freeze out/player/freeze] [--out out/package]
+# Writes OUT/LABEL/BSP64 (+ SHA256.txt beside it). Installs nothing, starts nothing.
+#   layout (G6, docs/proposals/g6_one_exe.md):
+#       Battlestations Pacific x64.exe  = boot.exe (the launcher is inside it; bsp_guest is a resource of it)
+#       boot.ini, README.txt, setup\ (tools/setup), user\ (copy of the newest saves backup + xlive_stub.ini, as make_package.py)
+#       bin\boot.pdb, bin\build.txt, bin\clean\replace.ini, bin\bsp_ultra.ini, bin\renderer\analysis (local.json "shaders"; the renderer itself is linked into the exe),
+#       bin\imports\films\bink64\ (LGPL: bink64.dll + its source: the one file besides the exe)
+# --ini: the switches of the build (a train's switches.ini or a package's bin\clean\replace.ini); a key repeated inside one [section] keeps its last line
+# (autotrain obj/pack.py rule). Player check (autotrain obj/playercheck.py, class 45) on the result.
+import glob, hashlib, json, os, re, shutil, subprocess, sys, time, zipfile
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
+X = REPO + '/src/x64'
+a = sys.argv[1:]; opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
+if not a or a[0].startswith('--') or '--ini' not in a: sys.exit(open(__file__).read().split('\nimport')[0])
+LABEL = a[0]; LAYOUT = 'g6'; FZ = opt('--freeze', REPO + '/out/player/freeze'); OUT = opt('--out', REPO + '/out/package') + '/' + LABEL
+P = OUT + '/BSP64'; EXE = 'Battlestations Pacific x64.exe'
+SET = json.load(open(REPO + '/local.json')) if os.path.exists(REPO + '/local.json') else json.load(open('C:/BSP/BSP_Source/local.json'))
+sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+
+def put(src, dst): os.makedirs(os.path.dirname(P + '/' + dst), exist_ok=True); shutil.copy2(src, P + '/' + dst)
+
+
+def ini_text(path):
+    L = open(path, encoding='utf-8-sig', errors='replace').read().replace('\r\n', '\n').split('\n'); last = {}; sec = []; cur = ''
+    for i, l in enumerate(L):
+        if l.strip().startswith('[') and l.strip().endswith(']'): cur = l.strip().lower()
+        sec.append(cur)
+        if '=' in l and not l.lstrip().startswith(';'): last[(cur, l.split('=', 1)[0].strip())] = i
+    keep = [l for i, l in enumerate(L) if not ('=' in l and not l.lstrip().startswith(';')) or last[(sec[i], l.split('=', 1)[0].strip())] == i]
+    return '\n'.join(keep).rstrip('\n') + '\n'
+
+
+def text_file(src, dst, build):   # UTF-8 with BOM and CRLF, {BUILD} filled in (make_package.py)
+    os.makedirs(os.path.dirname(P + '/' + dst) or P, exist_ok=True)
+    open(P + '/' + dst, 'wb').write(b'\xef\xbb\xbf' + open(src, encoding='utf-8').read().replace('{BUILD}', build).replace('\r', '').replace('\n', '\r\n').encode())
+
+
+def player_check():   # autotrain obj/playercheck.py (class 45): no test hooks in a player package
+    bad = ['boot.ini: ' + l for l in open(P + '/boot.ini', encoding='utf-8-sig', errors='replace').read().split('\n') if re.match(r'\s*(mission|play|end|limit|dump|fixed|speed)\s*=', l)]
+    if os.path.isdir(P + '/bin/test'): bad.append('bin\\test is in the player package')
+    for exe in [EXE]:
+        b = open(P + '/' + exe, 'rb').read(); bad += ['%s contains %r' % (exe, w) for w in (b'autostart', b'MISSION quit', b'G64_ACT', b'MISSION RESULT', b'mission=') if w in b]
+    return bad
+
+
+def main():
+    for n in ('boot.exe', 'boot.pdb', 'bink64.dll'):
+        if not os.path.exists(FZ + '/' + n): sys.exit('missing %s/%s: run tools/build/player.py first' % (FZ, n))
+    if 'BSP_GUEST'.encode('utf-16-le') not in open(FZ + '/boot.exe', 'rb').read():
+        sys.exit('layout g6: boot.exe has no BSP_GUEST resource (G6.1); build with player.py from a tree that has boot/guest.rc')
+    if os.path.isdir(P): shutil.move(P, P + '.old_' + time.strftime('%H%M%S'))   # never deleted here: moved aside
+    os.makedirs(P); build = LABEL + time.strftime(', %d/%m/%Y %H:%M')
+    put(FZ + '/boot.exe', EXE); put(FZ + '/boot.pdb', 'bin/boot.pdb')
+    text_file(X + '/package/boot.ini', 'boot.ini', build); text_file(X + '/package/README.txt', 'README.txt', build)
+    open(P + '/bin/build.txt', 'w').write(LABEL + '\n')
+    os.makedirs(P + '/bin/clean', exist_ok=True); open(P + '/bin/clean/replace.ini', 'w', encoding='utf-8', newline='\r\n' if b'\r\n' in open(opt('--ini'), 'rb').read() else '\n').write(ini_text(opt('--ini')))   # line ends kept (make_package.py copies the file)
+    put(REPO + '/config/game/bsp_ultra.ini', 'bin/bsp_ultra.ini')         # 16/12: the settings of this source tree; boot.exe reads them when neither user\ nor the game folder has a bsp_ultra.ini
+    shutil.copytree(SET['shaders'], P + '/bin/renderer/analysis')
+    put(FZ + '/bink64.dll', 'bin/imports/films/bink64/bink64.dll')      # built by player.py films (bink64.dll is not in git)
+    for n in ('COPYING.LGPLv2.1', 'README.txt'): put(X + '/imports/films/bink64/' + n, 'bin/imports/films/bink64/' + n)
+    with zipfile.ZipFile(P + '/bin/imports/films/bink64/source.zip', 'w', zipfile.ZIP_DEFLATED) as z:   # LGPL: the source goes with the library
+        base = X + '/imports/films/bink64/'
+        for f in sorted(glob.glob(base + '**/*', recursive=True)):
+            if os.path.isfile(f): z.writestr(zipfile.ZipInfo(f[len(base):].replace('\\', '/'), (2026, 1, 1, 0, 0, 0)), open(f, 'rb').read(), zipfile.ZIP_DEFLATED)
+    for n in ('README.md', 'bsp64.vsconfig', 'requirements.txt', 'setup.cmd', 'setup.ps1', 'tools.json'): put(REPO + '/tools/setup/' + n, 'setup/' + n)
+    saves = max((d for d in glob.glob(r'D:\BSP_backup\saves\*') if os.path.isdir(d + r'\documents\save')), key=os.path.basename, default=None)   # as make_package.py
+    if saves: shutil.copytree(saves + r'\documents', P + '/user/user_folders/csidl_5/Battlestations-Pacific')
+    stub = next((f for f in (SET['game'] + '/xlive_stub.ini', SET['game'] + '/user/xlive_stub.ini') if os.path.exists(f)), None)
+    if stub: os.makedirs(P + '/user', exist_ok=True); open(P + '/user/xlive_stub.ini', 'wb').write(re.sub(rb'(?m)^log=\d', b'log=1', open(stub, 'rb').read()))
+    bad = player_check()
+    files = [EXE, 'bin/boot.pdb', 'bin/clean/replace.ini']
+    open(OUT + '/SHA256.txt', 'w').write(''.join('%s *%s\n' % (sha(P + '/' + f), f) for f in files))
+    size = sum(os.path.getsize(os.path.join(d, f)) for d, _, x in os.walk(P) for f in x)
+    print('package %s (%s layout) %.0f MB, saves from %s' % (P, LAYOUT, size / 1e6, saves)); print(open(OUT + '/SHA256.txt').read().strip())
+    print('PLAYERCHECK', 'ok' if not bad else 'FAIL', *bad, sep='\n  ')
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()

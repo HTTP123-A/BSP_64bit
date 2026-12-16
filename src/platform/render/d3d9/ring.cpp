@@ -21,7 +21,7 @@ std::string out_path(const std::string& name) { if (name.size() > 1 && name[1] =
 using namespace r4; using gfx::cfg; using gfx::cfg_text;
 bool on, drop; static int g_mode; static u32 g_id = kFirstId, g_max = 4u << 20, g_frame, g_draws; static FILE* g_trace;
 static u32 g_size, g_mask, g_w, g_pub, g_lead; static R4Header* H; static u8* g_data; static HANDLE g_evData, g_evSpace, g_host;                         // mode 1
-static u8* g_buf; static size_t g_cap, g_len; static DWORD g_owner; static size_t (*r4_submit)(const void*, size_t); static void (*r4_pump)(); static int (*r4_close)(); static u32 (*r4_lost)(); static void (*r4_sync)(u32); static int (*r4_savepng)(const char*);           // mode 2
+static u8* g_buf; static size_t g_cap, g_len; static DWORD g_owner; static size_t (*r4_submit)(const void*, size_t); static void (*r4_pump)(); static int (*r4_close)(); static u32 (*r4_lost)(); static void (*r4_sync)(u32); static int (*r4_savepng)(const char*); static void (*volatile r4_ui)(const void*, size_t);           // mode 2
 Bound bound{{}, {}, {}, {1, 1}}; Hooks hooks; static u32 g_noCaps; static volatile u32* g_caps = &g_noCaps;
 u32 frame() { return g_frame; } volatile u32* host_caps() { return g_caps; }
 void destroyed(u32 id) { if (hooks.retired) hooks.retired(id); put(OP_DESTROY, {id}); }
@@ -171,7 +171,7 @@ static bool start_lib(u32 window, u32 again = 0) {                              
     }
     HMODULE m = LoadLibraryExW(full, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);   // never a d3d11 / dxgi from the game folder
     if (!m) { glog("ring: cannot load %ls (%lu)", full, GetLastError()); return false; }
-    auto init = (int (*)(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned))GetProcAddress(m, "r4_init"); r4_submit = (decltype(r4_submit))GetProcAddress(m, "r4_submit"); r4_close = (decltype(r4_close))GetProcAddress(m, "r4_close"); r4_lost = (decltype(r4_lost))GetProcAddress(m, "r4_lost"); r4_sync = (decltype(r4_sync))GetProcAddress(m, "r4_sync"); r4_pump = (decltype(r4_pump))GetProcAddress(m, "r4_pump"); r4_savepng = (decltype(r4_savepng))GetProcAddress(m, "r4_savepng"); if (!init || !r4_submit || !r4_pump) return false;
+    auto init = (int (*)(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned))GetProcAddress(m, "r4_init"); r4_submit = (decltype(r4_submit))GetProcAddress(m, "r4_submit"); r4_close = (decltype(r4_close))GetProcAddress(m, "r4_close"); r4_lost = (decltype(r4_lost))GetProcAddress(m, "r4_lost"); r4_sync = (decltype(r4_sync))GetProcAddress(m, "r4_sync"); r4_pump = (decltype(r4_pump))GetProcAddress(m, "r4_pump"); r4_savepng = (decltype(r4_savepng))GetProcAddress(m, "r4_savepng"); r4_ui = (decltype(r4_ui))GetProcAddress(m, "r4_ui"); if (!init || !r4_submit || !r4_pump) return false;
     const auto begin_lib = [&] { return init((void*)(intptr_t)(s32)window, wide(an).c_str(), wide(out_path("bsp_r4lib.log")).c_str(), opt.c_str(), cfg("sync", 1), (unsigned)cfg("msaa", 4)); }; int ok = 0;
     if (cfg("render_thread", 0)) {                                 // the renderer starts on the thread it runs on: its window and COM belong to that thread
         g_evWork = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evDone = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evClosed = CreateEventA(nullptr, TRUE, FALSE, nullptr); static volatile long state; state = 0; on = true;
@@ -218,4 +218,5 @@ bool close(u32 ms) {
     if (first) glog("ring: renderer %s after %llu ms, %u frames", ok ? "closed" : "NOT closed", GetTickCount64() - t, g_frame); return ok;
 }
 void stop_renderer() { close(1900); }
+bool ui(const void* frame, size_t bytes) { const auto f = r4_ui; if (!f || g_mode != 2) return false; f(frame, bytes); return true; }   // imports/picker: the 2D layer (renderer/src/shared/ui_layer.h)
 }

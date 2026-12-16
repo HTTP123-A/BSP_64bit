@@ -1,5 +1,6 @@
 // unit_life.cpp - who may steer a unit, whose loss it is, and what the game does when a unit is destroyed.
 #include "units.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace units {
 namespace {
@@ -129,6 +130,10 @@ static x32::Rep rows[] = {
     {0x959450, "units_life", "destroyed", GAME_MEMBER(destroyed)},
     {0x877A50, "units_life", "show_worst_damage", GAME_MEMBER(showWorstDamage)},
 };
+extern "C" const x32::Fn k3a_009553D0 = GAME_MEMBER(setClass); extern "C" void k3_009553D0(x32::Cpu& c) { k3a_009553D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00959450 = GAME_MEMBER(destroyed); extern "C" void k3_00959450(x32::Cpu& c) { k3a_00959450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0059BBD0 = GAME_MEMBER(isOpenFor); extern "C" void k3_0059BBD0(x32::Cpu& c) { k3a_0059BBD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FFD20 = GAME_MEMBER(countsAsLossOf); extern "C" void k3_009FFD20(x32::Cpu& c) { k3a_009FFD20(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_units_life() { return registered; }
 }  // namespace units

@@ -1,5 +1,6 @@
 // heights.cpp - the height generator: small waves are drawn into one picture, then heights around the camera, then slopes; and the copy of the heights for the points of the grid.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ocean {
 namespace {
@@ -164,6 +165,9 @@ x32::Rep rows[] = {
     {0xBA70F0, "ocean_heights", "setWaveScale", GAME_MEMBER(setWaveScale)},
     {0xBA7120, "ocean_heights", "setViewportSize", GAME_MEMBER(setViewportSize)},
 };
+extern "C" const x32::Fn k3a_00BB3C60 = GAME_REGISTERS(create); extern "C" void k3_00BB3C60(x32::Cpu& c) { k3a_00BB3C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA7080 = GAME_MEMBER(shownStream); extern "C" void k3_00BA7080(x32::Cpu& c) { k3a_00BA7080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA7090 = GAME_MEMBER(target); extern "C" void k3_00BA7090(x32::Cpu& c) { k3a_00BA7090(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 

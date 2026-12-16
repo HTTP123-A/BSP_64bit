@@ -1,5 +1,6 @@
 // landing_ship.cpp - a landing craft: it asks the nearest base of the enemy for a place on the beach, lowers its ramp, lets the soldiers out and leaves the game.
 #include "site_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -11,13 +12,13 @@ enum Refusal : s32 { kHasPlace = -8, kBaseIsFull = -4, kAccepted = 1 };      // 
 s32 askForLanding(LandingShip* ship) {
     if (ship->landingPlace) return kHasPlace;
     s32 reason = 0;
-    Unit* const base = fastcall<Unit*, 0x6F2C30>(&ship->place(), static_cast<u32>(ship->side), 2, &reason);
+    Unit* const base = fastcall<Unit*, ::game::exe::fn::base::nearestLandingPlace>(&ship->place(), static_cast<u32>(ship->side), 2, &reason);
     if (!base) return reason - 8;
-    auto* const place = thiscall<LandingPlace*, 0x6F2A50>(base, ship);
+    auto* const place = thiscall<LandingPlace*, ::game::exe::fn::base::takeLandingPlace>(base, ship);
     if (!place) return kBaseIsFull;
     setRef(ship->landingPlace, place);
     u32 message[16];
-    send(ship, *thiscall<const Message*, 0x749D90>(message, place, base), kToAll);
+    send(ship, *thiscall<const Message*, ::game::exe::fn::sessionMessage::landAtPadConstruct>(message, place, base), kToAll);
     return kAccepted;
 }
 struct MoveTarget { u8 unknown00, hasPlace, unknown02[2]; Ref<Unit> unit; Vec3 place; float unknown14; };
@@ -27,13 +28,13 @@ void beginLanding(LandingShip* ship, Unit* landingPlace, Unit* base) {
     const game::Guard guard(lock);
     setRef(ship->landingBase, base);
     ship->landingPlace.address = game::addressOf(landingPlace);
-    thiscall<void, 0x6AC490>(landingPlace, ship);
+    thiscall<void, ::game::exe::fn::buildingPad::setOccupant>(landingPlace, ship);
     ship->landingDelay = (static_cast<float>(ship->number) + randomBetween(0.0f, 0.75f)) * kSecondsPerCraft;
-    thiscall<void, 0x4A4520>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0)->get(), landingPlace, base, ship);       // the soldiers
+    thiscall<void, ::game::exe::fn::landingTroopManager::launchTroops>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0)->get(), landingPlace, base, ship);       // the soldiers
     if (isGuestNow()) return;
     const MoveTarget target{0, 1, {}, {}, landingPlace->place(), 0.0f};
-    constexpr u32 kMoveCommand = 0xE08FA0;
-    thiscall<void, 0x77D600>(ship, kMoveCommand, &target, 1);
+    constexpr u32 kMoveCommand = ::game::exe::var::ship::moveCommand;
+    thiscall<void, ::game::exe::fn::unit::orderGiven>(ship, kMoveCommand, &target, 1);
 }
 struct LandingEntry { Ref<u8> unit, unknown04, otherUnit; };
 void leaveLandingPlace(const u8* place) {                                    // its craft is gone: the soldiers of every entry stop
@@ -44,13 +45,13 @@ void leaveLandingPlace(const u8* place) {                                    // 
     for (const Node* node = end->next.get(); node != end;) {
         const Node* const next = node->next.get();
         u8* const unit = node->entry->unit ? node->entry->unit.get() : node->entry->otherUnit.get();
-        thiscall<void, 0x48CB30>(soldiers, unit ? unit + 0x1E4 : nullptr);
+        thiscall<void, ::game::exe::fn::manager21D0::clearEntryActive>(soldiers, unit ? unit + 0x1E4 : nullptr);
         node = next;
     }
 }
 void isWrecked(LandingShip* ship) {
-    if (ship->landingPlace) thiscall<void, 0x6AC550>(ship->landingPlace.get());
-    thiscall<void, 0x824B60>(ship);
+    if (ship->landingPlace) thiscall<void, ::game::exe::fn::ship::isWrecked>(ship->landingPlace.get());
+    thiscall<void, ::game::exe::fn::landingShip::wreck>(ship);
 }
 
 // ---- on the beach
@@ -58,19 +59,19 @@ void lowerRamp(LandingShip* ship) {
     struct Node { union { FIELD(0x5C, u8, freshness); FIELD(0x120, Vec3, worldPlace); }; };
     ship->rampIsDown = ship->standsStill = 1;
     auto* const node = reinterpret_cast<Node*>(ship->ramps->node.get());
-    if (!(node->freshness & 2)) thiscall<void, 0xB6DB70>(node);
+    if (!(node->freshness & 2)) thiscall<void, ::game::exe::fn::node::refreshWorld>(node);
     ship->rampPlace = node->worldPlace;
     ship->standPose = ship->placeInParent;
 }
 void showPlace(u8* vehiclePart, float seconds) {
     auto* const ship = reinterpret_cast<LandingShip*>(vehiclePart - kVehiclePart);
-    if (!ship->standsStill) return thiscall<void, 0x811AB0>(vehiclePart, seconds);
+    if (!ship->standsStill) return thiscall<void, ::game::exe::fn::vehicle::showPlace>(vehiclePart, seconds);
     ship->placeInParent = ship->standPose;                                   // the waves do not move it
     ship->worldIsFresh = ship->inverseIsFresh = 0;
     for (Unit* part = ship->firstPart.get(); part; part = part->nextPart.get()) forgetPose(part);
 }
 void move(u8* vehiclePart, float seconds) {                                  // as a ship, and then: its soldiers fight the base
-    thiscall<void, 0x825F20>(vehiclePart, seconds);
+    thiscall<void, ::game::exe::fn::vehicle::move>(vehiclePart, seconds);
     auto* const ship = reinterpret_cast<LandingShip*>(vehiclePart - kVehiclePart);
     if (isGuestNow()) return;
     constexpr DeathWay kVanishes{2};
@@ -78,7 +79,7 @@ void move(u8* vehiclePart, float seconds) {                                  // 
     Unit* const base = ship->landingBase.get();
     if (!base) return;
     if (base->side == ship->side) return kill(ship, kVanishes);              // the base is taken
-    if (!ship->rampIsDown || fastcall<s32, 0x803CE0>(reinterpret_cast<const void*>(static_cast<uintptr_t>(ship->side)), game::addressOf(base)) != kEnemy) return;
+    if (!ship->rampIsDown || fastcall<s32, ::game::exe::fn::side::relation>(reinterpret_cast<const void*>(static_cast<uintptr_t>(ship->side)), game::addressOf(base)) != kEnemy) return;
     const s32 strength = *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(ship->shipClass.get()) + 0x80C);
     const float perSecond = static_cast<float>(strength) - static_cast<Living*>(base)->armour;
     if (perSecond > 0.0f) damage(base, perSecond * seconds);
@@ -88,10 +89,10 @@ void finishLanding(LandingShip* ship) {                                      // 
     const game::OwnedString key("LandingFinished");
     {
         lua_cpp::LuaValue self;
-        thiscall<void, 0xB673A0>(thiscall<const void*, 0x927B40>(ship, static_cast<lua_cpp::LuaObject*>(&self)), &key, 1);
+        thiscall<void, ::game::exe::fn::lua::setBool>(thiscall<const void*, ::game::exe::fn::scriptArgs::thisTableOf>(ship, static_cast<lua_cpp::LuaObject*>(&self)), &key, 1);
     }
     ship->isFinished = 1;
-    if (events()) thiscall<void, 0x986820>(events(), ship);
+    if (events()) thiscall<void, ::game::exe::fn::missionEvents::reportShipLanded>(events(), ship);
 }
 
 x32::Rep rows[] = {
@@ -104,6 +105,9 @@ x32::Rep rows[] = {
     {0x749B20, "ship_landing", "move", GAME_MEMBER(move)},
     {0x74AD90, "ship_landing", "finishLanding", GAME_MEMBER(finishLanding)},
 };
+extern "C" const x32::Fn k3a_0074A420 = GAME_MEMBER(lowerRamp); extern "C" void k3_0074A420(x32::Cpu& c) { k3a_0074A420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074A990 = GAME_MEMBER(beginLanding); extern "C" void k3_0074A990(x32::Cpu& c) { k3a_0074A990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074AD90 = GAME_MEMBER(finishLanding); extern "C" void k3_0074AD90(x32::Cpu& c) { k3a_0074AD90(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

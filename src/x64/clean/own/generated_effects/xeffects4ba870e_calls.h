@@ -1,6 +1,7 @@
 // xeffects4ba870e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xeffects4ba870e_types.h"
 
 namespace game::xeffects4ba870e {
@@ -54,25 +55,25 @@ constexpr u32 kText_VertSpeed = 0xCE8F64;   // "VertSpeed"
 inline Ref<SceneDatabase>& g_E18680 = global<Ref<SceneDatabase>>(0xE18680);
 inline Ref<SceneRenderer>& g_F8D39C = global<Ref<SceneRenderer>>(0xF8D39C);
 namespace exe {
-inline s32 SceneRenderer_SetHdrParams(Word self, Word a1) { return call<s32>(0xB0E9B0, self, {a1}); }
-inline s32 SceneRenderer_SetMotionBlurParams(Word self, Word a1) { return call<s32>(0xB0EA20, self, {a1}); }
-inline s32 SceneRenderer_SetUnderwaterWaveParams(Word self, Word a1) { return call<s32>(0xB0EA70, self, {a1}); }
+inline s32 SceneRenderer_SetHdrParams(Word self, Word a1) { return callVia<s32>(k3_00B0E9B0, 0xB0E9B0, self, {a1}); }
+inline s32 SceneRenderer_SetMotionBlurParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA20, 0xB0EA20, self, {a1}); }
+inline s32 SceneRenderer_SetUnderwaterWaveParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA70, 0xB0EA70, self, {a1}); }
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
 inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline Object_5* SceneDatabase_CreateEntityByName(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<Object_5*>(0x46D930, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline s32 SceneRecord_ScatterClouds(Word self) { return call<s32>(0x4BA870, self); }
+inline s32 SceneRecord_ScatterClouds(Word self) { return callVia<s32>(k3_004BA870, 0x4BA870, self); }
 inline s32 PooledStringList_AllocateSentinel() { return call<s32>(0x4C3020, 0); }
 inline s32 EffectDeletionList_CreateSentinel() { return call<s32>(0x4C3200, 0); }
 inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return call<s32>(0x4C5CE0, self, {a1}); }
 inline s32 EffectHandleVector_Reserve(Word self, Word a1) { return call<s32>(0x4C8310, self, {a1}); }
-inline s32 StringAliasRecord_Destroy(Word self) { return call<s32>(0x4D45A0, self); }
-inline s32 NativeResourceRecordVector_Reserve(Word self, Word a1) { return call<s32>(0x4DA180, self, {a1}); }
-inline s32 ParticleRecordArray_Resize(Word self, Word a1) { return call<s32>(0x4DC410, self, {a1}); }
-inline s32 ParticleRecordContainer_ReleaseAll(Word self) { return call<s32>(0x4DDA40, self); }
+inline s32 StringAliasRecord_Destroy(Word self) { return callVia<s32>(k3_004D45A0, 0x4D45A0, self); }
+inline s32 NativeResourceRecordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_004DA180, 0x4DA180, self, {a1}); }
+inline s32 ParticleRecordArray_Resize(Word self, Word a1) { return callVia<s32>(k3_004DC410, 0x4DC410, self, {a1}); }
+inline s32 ParticleRecordContainer_ReleaseAll(Word self) { return callVia<s32>(k3_004DDA40, 0x4DDA40, self); }
 template <class... A> s32 FormatString64(A... a) { return call<s32>(0x4E60E0, 0, {Word(a)...}); }
-inline s32 SceneProperty_GetStringValue(Word self) { return call<s32>(0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
+inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, 0x8F0DF0, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
 }
 }

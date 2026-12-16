@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h5b3470_types.h"
 
 namespace game::h5b3470 {
@@ -47,11 +48,11 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { 
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
 inline AwardTracker* AwardTracker_GetSingleton(Word self) { return call<AwardTracker*>(0x4E1CA0, self); }
-inline s32 HudCounters_HideUnderScreen54(Word self) { return call<s32>(0x5293B0, self); }
-inline s32 HudHintsScreen_Dismiss(Word self) { return call<s32>(0x54E610, self); }
+inline s32 HudCounters_HideUnderScreen54(Word self) { return callVia<s32>(k3_005293B0, 0x5293B0, self); }
+inline s32 HudHintsScreen_Dismiss(Word self) { return callVia<s32>(k3_0054E610, 0x54E610, self); }
 inline s32 PointerArray_Reserve(Word self, Word a1) { return call<s32>(0x59E5E0, self, {a1}); }
 inline Object_14* PointerArray_Resize(Word self, Word a1) { return call<Object_14*>(0x59FCE0, self, {a1}); }
 inline s32 function_5A0AC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x5A0AC0, self, {a1, a2, a3, a4, a5}); }

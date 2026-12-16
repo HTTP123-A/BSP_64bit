@@ -1,6 +1,7 @@
 // xscenebe79c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebe79c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebe79c0e {
 namespace {
@@ -138,6 +139,13 @@ x32::Rep rows[] = {
     {0xBE9B20, "auto_scene", "StructuredNode_GetControlWord", GAME_MEMBER(StructuredNode_GetControlWord)},
     {0xBE9C40, "auto_scene", "StructuredNode_SkipAndDetach", GAME_MEMBER(StructuredNode_SkipAndDetach)},
 };
+extern "C" const x32::Fn k3a_00BE7AB0 = GAME_MEMBER(FileStore_CacheFromVFS); extern "C" void k3_00BE7AB0(x32::Cpu& c) { k3a_00BE7AB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE80B0 = GAME_MEMBER(FileStoreFactory_GetOrCreate); extern "C" void k3_00BE80B0(x32::Cpu& c) { k3a_00BE80B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE99D0 = GAME_MEMBER(StructuredNode_ReadFloat); extern "C" void k3_00BE99D0(x32::Cpu& c) { k3a_00BE99D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9A40 = GAME_MEMBER(StructuredNode_ReadControlWord); extern "C" void k3_00BE9A40(x32::Cpu& c) { k3a_00BE9A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9A60 = GAME_MEMBER(StructuredNodeHandle_ReadFloat); extern "C" void k3_00BE9A60(x32::Cpu& c) { k3a_00BE9A60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9C40 = GAME_MEMBER(StructuredNode_SkipAndDetach); extern "C" void k3_00BE9C40(x32::Cpu& c) { k3a_00BE9C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9B20 = GAME_MEMBER(StructuredNode_GetControlWord); extern "C" void k3_00BE9B20(x32::Cpu& c) { k3a_00BE9B20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

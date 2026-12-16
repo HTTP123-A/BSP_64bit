@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h76b760_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h76b760 {
 namespace {
@@ -63,6 +64,7 @@ SessionMessage04* SessionMessage04_BuildAddPlayer(SessionMessage04* self, s32 ar
 x32::Rep rows[] = {
     {0x76B760, "auto_network", "SessionMessage04_BuildAddPlayer", GAME_MEMBER(SessionMessage04_BuildAddPlayer)},
 };
+extern "C" const x32::Fn k3a_0076B760 = GAME_MEMBER(SessionMessage04_BuildAddPlayer); extern "C" void k3_0076B760(x32::Cpu& c) { k3a_0076B760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

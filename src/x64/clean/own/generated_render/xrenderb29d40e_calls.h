@@ -1,6 +1,7 @@
 // xrenderb29d40e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrenderb29d40e_types.h"
 
 namespace game::xrenderb29d40e {
@@ -192,30 +193,30 @@ namespace exe {
 inline Object_27* HardwareVertexLayoutTree_AdvanceIterator(Word self) { return call<Object_27*>(0xB20DC0, self); }
 inline s32 RendererRecords16_Reserve(Word self, Word a1) { return call<s32>(0xB228B0, self, {a1}); }
 inline s32 RendererCapabilityRecords_Resize(Word self, Word a1) { return call<s32>(0xB23120, self, {a1}); }
-inline s32 D3D9Renderer_CaptureDefaultSurfaces(Word self) { return call<s32>(0xB238D0, self); }
+inline s32 D3D9Renderer_CaptureDefaultSurfaces(Word self) { return callVia<s32>(k3_00B238D0, 0xB238D0, self); }
 inline s32 D3D9Renderer_SetRenderStateCached(Word self, Word a1, Word a2) { return call<s32>(0xB24460, self, {a1, a2}); }
 inline s32 D3D9Renderer_SetStreamFrequencyCached(Word self, Word a1, Word a2) { return call<s32>(0xB24A40, self, {a1, a2}); }
-inline s32 RendererCapabilityRecords_CopyAssign(Word self, Word a1) { return call<s32>(0xB25E60, self, {a1}); }
-inline s32 HardwareLayoutPair_Copy(Word self, Word a1) { return call<s32>(0xB25EF0, self, {a1}); }
+inline s32 RendererCapabilityRecords_CopyAssign(Word self, Word a1) { return callVia<s32>(k3_00B25E60, 0xB25E60, self, {a1}); }
+inline s32 HardwareLayoutPair_Copy(Word self, Word a1) { return callVia<s32>(k3_00B25EF0, 0xB25EF0, self, {a1}); }
 inline s32 RendererCapabilityDwords_Resize(Word self, Word a1) { return call<s32>(0xB260B0, self, {a1}); }
-inline s32 D3D9Renderer_InitializeDefaultStates(Word self) { return call<s32>(0xB26170, self); }
+inline s32 D3D9Renderer_InitializeDefaultStates(Word self) { return callVia<s32>(k3_00B26170, 0xB26170, self); }
 inline s32 HardwareLayoutTree_Find(Word self, Word a1, Word a2) { return call<s32>(0xB28220, self, {a1, a2}); }
-inline s32 HardwareLayoutPair_Construct(Word self, Word a1, Word a2) { return call<s32>(0xB282B0, self, {a1, a2}); }
-inline s32 D3D9Renderer_RecreateDevice(Word self) { return call<s32>(0xB29670, self); }
-inline s32 RendererCapabilityHeaders_Reserve(Word self, Word a1) { return call<s32>(0xB29D40, self, {a1}); }
+inline s32 HardwareLayoutPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B282B0, 0xB282B0, self, {a1, a2}); }
+inline s32 D3D9Renderer_RecreateDevice(Word self) { return callVia<s32>(k3_00B29670, 0xB29670, self); }
+inline s32 RendererCapabilityHeaders_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B29D40, 0xB29D40, self, {a1}); }
 inline s32 D3D9Renderer_ProcessDeviceReset(Word self) { return call<s32>(0xB2ABD0, self); }
-inline s32 RendererCapabilityHeaders_Resize(Word self, Word a1) { return call<s32>(0xB2AE20, self, {a1}); }
+inline s32 RendererCapabilityHeaders_Resize(Word self, Word a1) { return callVia<s32>(k3_00B2AE20, 0xB2AE20, self, {a1}); }
 inline s32 D3D9Renderer_EndFrameAndPresent(Word self, Word a1) { return call<s32>(0xB2D8E0, self, {a1}); }
 inline Object_27* HardwareVertexLayoutTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return call<Object_27*>(0xB2EF00, self, {a1, a2, a3}); }
-inline s32 HardwareLayoutTree_InsertPair(Word self, Word a1, Word a2) { return call<s32>(0xB2F540, self, {a1, a2}); }
+inline s32 HardwareLayoutTree_InsertPair(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B2F540, 0xB2F540, self, {a1, a2}); }
 inline s32 RendererCapabilities_Destroy(Word self, Word ebx_) { return callWith<s32>(0xB2F690, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline u8 Renderer_EnterOptionalGuard(Word self) { return call<u8>(0xB33AD0, self); }
+inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, 0xB33AD0, self); }
 inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(0xB33B00, self, {a1}); }
 inline s32 ShaderConstants_GatherAndUploadSystemPrefix(Word self, Word edx_) { return callRegisters<s32>(0xB46A70, self, edx_); }
 inline s32 VertexDeclaration_GetElementCount(Word self) { return call<s32>(0xB47900, self); }
-inline s32 VertexDeclaration_AppendElement(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB48330, self, {a1, a2, a3}); }
+inline s32 VertexDeclaration_AppendElement(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B48330, 0xB48330, self, {a1, a2, a3}); }
 inline VertexDeclaration* NativeVertexDeclaration_AllocateRawSlot() { return call<VertexDeclaration*>(0xB488C0, 0); }
-inline VertexDeclaration* VertexDeclaration_Construct(Word self) { return call<VertexDeclaration*>(0xB48AF0, self); }
+inline VertexDeclaration* VertexDeclaration_Construct(Word self) { return callVia<VertexDeclaration*>(k3_00B48AF0, 0xB48AF0, self); }
 inline D3D9VertexBuffer* NativePhysicalIndexPool_AcquireSlot() { return call<D3D9VertexBuffer*>(0xB4B350, 0); }
 inline D3D9VertexBuffer* NativePhysicalVertexPool_AcquireSlot() { return call<D3D9VertexBuffer*>(0xB4B360, 0); }
 inline Object_12* D3D9IndexBuffer_Construct(Word self) { return call<Object_12*>(0xB4BB60, self); }
@@ -223,7 +224,7 @@ inline Object_11* D3D9VertexBuffer_Construct(Word self) { return call<Object_11*
 inline GeneratedModel* D3D9Renderer_CreateGeneratedModel(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5) { return callRegisters<GeneratedModel*>(0xB4C700, self, edx_, {a1, a2, a3, a4, a5}); }
 inline s32 RenderEntry_Initialize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(0xB51A20, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline D3D9VertexLayout* HardwareVertexLayout_AllocatePooledStorage() { return call<D3D9VertexLayout*>(0xB606F0, 0); }
-inline D3D9VertexLayout* D3D9VertexLayout_ConstructFromStreams(Word self, Word a1) { return call<D3D9VertexLayout*>(0xB60CB0, self, {a1}); }
+inline D3D9VertexLayout* D3D9VertexLayout_ConstructFromStreams(Word self, Word a1) { return callVia<D3D9VertexLayout*>(k3_00B60CB0, 0xB60CB0, self, {a1}); }
 inline Object_15* Geometry_GetVertexStream(Word self, Word a1) { return call<Object_15*>(0xB73260, self, {a1}); }
 inline Object_17* MeshObject_GetElement(Word self, Word a1) { return call<Object_17*>(0xB732C0, self, {a1}); }
 inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Geometry*>(0xB74640, self, {a1}); }
@@ -235,9 +236,9 @@ inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); 
 inline s32 function_1252783(Word self, Word a1) { return call<s32>(0x1252783, self, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return call<bool>(0x425850, self, {a1}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
 inline Object_22* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<Object_22*>(0x469840, self, {a1, a2, a3}); }
 }
 }

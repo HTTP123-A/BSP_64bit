@@ -1,6 +1,7 @@
 // xscript5fd360e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript5fd360e_types.h"
 
 namespace game::xscript5fd360e {
@@ -12,6 +13,6 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, 
 inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2}); }
-inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x6B8AD0, self, {a1, a2, a3, a4}); }
+inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, 0x6B8AD0, self, {a1, a2, a3, a4}); }
 }
 }

@@ -1,6 +1,7 @@
 // xmenu5efba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5efba0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu5efba0e {
@@ -376,6 +377,13 @@ x32::Rep rows[] = {
     {0x5F1750, "auto_menu", "NativeString_FromUnsigned", GAME_MEMBER(NativeString_FromUnsigned)},
     {0x5F1840, "auto_menu", "NativeString_ConstructSignedDecimal", GAME_MEMBER(NativeString_ConstructSignedDecimal)},
 };
+extern "C" const x32::Fn k3a_005EFBA0 = GAME_MEMBER(NativeStringVector_FindCaseInsensitive); extern "C" void k3_005EFBA0(x32::Cpu& c) { k3a_005EFBA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F0390 = GAME_REGISTERS(OptionsScreen_FindAutoControlGroup); extern "C" void k3_005F0390(x32::Cpu& c) { k3a_005F0390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F0800 = GAME_MEMBER(OptionsScreen_SetRowValueText); extern "C" void k3_005F0800(x32::Cpu& c) { k3a_005F0800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F0A80 = GAME_MEMBER(OptionsScreen_LeaveToMainMenu); extern "C" void k3_005F0A80(x32::Cpu& c) { k3a_005F0A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F1620 = GAME_STDCALL(OptionsScreen_ShowValueArrows); extern "C" void k3_005F1620(x32::Cpu& c) { k3a_005F1620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F1750 = GAME_MEMBER(NativeString_FromUnsigned); extern "C" void k3_005F1750(x32::Cpu& c) { k3a_005F1750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005F1840 = GAME_MEMBER(NativeString_ConstructSignedDecimal); extern "C" void k3_005F1840(x32::Cpu& c) { k3a_005F1840(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

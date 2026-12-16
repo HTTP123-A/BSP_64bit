@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "hbd1620_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hbd1620 {
 namespace {
@@ -23,6 +24,7 @@ void GameAllocator_ReturnBlock(GameAllocator* self, s32 arg1, s32 arg2) {
 x32::Rep rows[] = {
     {0xBD1620, "auto_mixed", "GameAllocator_ReturnBlock", GAME_MEMBER(GameAllocator_ReturnBlock)},
 };
+extern "C" const x32::Fn k3a_00BD1620 = GAME_MEMBER(GameAllocator_ReturnBlock); extern "C" void k3_00BD1620(x32::Cpu& c) { k3a_00BD1620(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // screen_base.cpp - what all screens of the menus and the HUD have in common. A screen has a number; the table kScreens finds it by that number.
 // Functions of its table: 0 number, 1 "opens and closes itself", 3 delete, 4 register, 5 load the layout, 6 enter, 7 exit, 8 update, 9 its pages.
 #include "../menu.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 void registerScreen(Screen* s) {
@@ -153,7 +154,7 @@ void forgetOverlayUnit(Observer* part, u32 gone) {                        // the
 void forgetControlledUnit(Observer* part, u32 gone) {
     if (gone != global<u32>(calls::kControlledUnit)) return;
     field<u32>(part, 0x14) = 0;
-    call(0x4C0890, 0);                                                    // the player controls nothing
+    callVia<u32>(k3_004C0890, 0x4C0890, 0);                                                    // the player controls nothing
     field<u8>(part, 0xBA) = 0;
     field<s16>(part, 0xBC) = -1;
 }
@@ -169,7 +170,7 @@ Observer* constructCommonOverlay(WatchingScreen* s) {
     return reinterpret_cast<Observer*>(s);
 }
 void destroyCommonOverlay(WatchingScreen* s) {
-    call(0x4B7EF0, &field<u32>(s, 0x1C));                                 // its second observer
+    callVia<u32>(k3_004B7EF0, 0x4B7EF0, &field<u32>(s, 0x1C));                                 // its second observer
     destroyWatching(s);
 }
 Screen* constructFrontEndFrame(Screen* s) { constructScreen(s, 0xCEC39C); field<u32>(s, 8) = 0xCEC398; return s; }

@@ -183,8 +183,9 @@ public:
     }
 
     // PLACEHOLDER(online): offline implementation of signIn.
-    OnlineResult signIn(OnlineTicket& ticket) override {
+    OnlineResult signIn(const Identity& who, OnlineTicket& ticket) override {
         std::lock_guard<std::mutex> guard(lock);
+        config.identity = who;   // onlineXuid = the profile's id: the game's save folder save\<id hex>
         signedIn = true;
         events.push({10, 1});
         return finish(ticket, OnlineResult::ok);

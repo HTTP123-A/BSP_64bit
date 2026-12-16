@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h4cc760_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4cc760 {
 namespace {
@@ -21,6 +22,7 @@ void ReferencePointerRange_Release(ReferencePointerRange* self, ReferencePointer
 x32::Rep rows[] = {
     {0x4CC760, "auto_mixed", "ReferencePointerRange_Release", GAME_REGISTERS(ReferencePointerRange_Release)},
 };
+extern "C" const x32::Fn k3a_004CC760 = GAME_REGISTERS(ReferencePointerRange_Release); extern "C" void k3_004CC760(x32::Cpu& c) { k3a_004CC760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

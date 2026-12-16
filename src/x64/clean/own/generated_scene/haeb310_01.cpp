@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "haeb310_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::haeb310 {
 namespace {
@@ -32,6 +33,7 @@ s32 vsub_iter_step_z(Object_1* self) {
 x32::Rep rows[] = {
     {0xAEB310, "auto_scene", "vsub_iter_step_z", GAME_MEMBER(vsub_iter_step_z)},
 };
+extern "C" const x32::Fn k3a_00AEB310 = GAME_MEMBER(vsub_iter_step_z); extern "C" void k3_00AEB310(x32::Cpu& c) { k3a_00AEB310(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

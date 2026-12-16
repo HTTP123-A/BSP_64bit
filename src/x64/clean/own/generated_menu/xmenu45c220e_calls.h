@@ -1,6 +1,7 @@
 // xmenu45c220e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu45c220e_types.h"
 
 namespace game::xmenu45c220e {
@@ -37,17 +38,17 @@ inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1,
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline u8 NativeString_EqualsInsensitive(Word self, Word a1) { return call<u8>(0x435C40, self, {a1}); }
-inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegisters<s32>(0x438E10, self, edx_); }
-inline s32 MovieTrack_InsertActionSorted(Word self, Word a1) { return call<s32>(0x45A210, self, {a1}); }
-inline s32 MovieEntityTrack_Construct(Word self) { return call<s32>(0x45B100, self); }
-inline s32 MovieEntityTrack_Destroy(Word self) { return call<s32>(0x45B220, self); }
+inline u8 NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<u8>(k3_00435C40, 0x435C40, self, {a1}); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, 0x438E10, self, edx_); }
+inline s32 MovieTrack_InsertActionSorted(Word self, Word a1) { return callVia<s32>(k3_0045A210, 0x45A210, self, {a1}); }
+inline s32 MovieEntityTrack_Construct(Word self) { return callVia<s32>(k3_0045B100, 0x45B100, self); }
+inline s32 MovieEntityTrack_Destroy(Word self) { return callVia<s32>(k3_0045B220, 0x45B220, self); }
 inline s32 MovieSpline_AddPoint(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14) { return call<s32>(0x45B420, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14}); }
-inline s32 MovieCameraTrack_Construct(Word self) { return call<s32>(0x45BD00, self); }
+inline s32 MovieCameraTrack_Construct(Word self) { return callVia<s32>(k3_0045BD00, 0x45BD00, self); }
 inline s32 MovieCameraTrack_Destroy(Word self) { return call<s32>(0x45BE40, self); }
-inline s32 EngineMovie_UpdateTracks(Word self) { return call<s32>(0x45C560, self); }
+inline s32 EngineMovie_UpdateTracks(Word self) { return callVia<s32>(k3_0045C560, 0x45C560, self); }
 inline Object_15* MovieAction_Create(Word a1, Word a2, Word a3, Word a4) { return call<Object_15*>(0x45DE50, 0, {a1, a2, a3, a4}); }
-inline s32 VoiceManager_BeginSoundFade(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x5B9760, self, {a1, a2, a3}); }
+inline s32 VoiceManager_BeginSoundFade(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B9760, 0x5B9760, self, {a1, a2, a3}); }
 inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(0x8D8A70, self); }
 inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(0x8D9930, self, {a1}); }
 inline s32 SceneTokenizer_ReadToken(Word self) { return call<s32>(0x8D9980, self); }

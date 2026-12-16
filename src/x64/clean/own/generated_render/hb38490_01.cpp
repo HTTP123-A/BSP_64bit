@@ -1,5 +1,6 @@
 // by hand: like, 15.12.2026; the judge: proven
 #include "hb38490_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb38490 {
 namespace {
@@ -21,6 +22,7 @@ void NativeSystemConstants_ResizeRecords_Provisional(Object_1* self, s32 arg1) {
 x32::Rep rows[] = {
     {0xB38490, "auto_render", "NativeSystemConstants_ResizeRecords_Provisional", GAME_MEMBER(NativeSystemConstants_ResizeRecords_Provisional)},
 };
+extern "C" const x32::Fn k3a_00B38490 = GAME_MEMBER(NativeSystemConstants_ResizeRecords_Provisional); extern "C" void k3_00B38490(x32::Cpu& c) { k3a_00B38490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

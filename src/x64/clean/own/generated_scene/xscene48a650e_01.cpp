@@ -1,6 +1,7 @@
 // xscene48a650e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene48a650e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene48a650e {
 namespace {
@@ -202,6 +203,11 @@ x32::Rep rows[] = {
     {0x48E840, "auto_scene", "EnumSymbol_ReadWord", GAME_MEMBER(EnumSymbol_ReadWord)},
     {0x48E9F0, "auto_scene", "ScenePropertyBag_Contains", GAME_MEMBER(ScenePropertyBag_Contains)},
 };
+extern "C" const x32::Fn k3a_0048CBB0 = GAME_MEMBER(Manager21D0_IsEntryActiveAndSet); extern "C" void k3_0048CBB0(x32::Cpu& c) { k3a_0048CBB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048D100 = GAME_MEMBER(function_48D100); extern "C" void k3_0048D100(x32::Cpu& c) { k3a_0048D100(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048D480 = GAME_MEMBER(EnumSymbol_FindNode); extern "C" void k3_0048D480(x32::Cpu& c) { k3a_0048D480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048D6C0 = GAME_MEMBER(SceneEntity_SetName); extern "C" void k3_0048D6C0(x32::Cpu& c) { k3a_0048D6C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048DBD0 = GAME_MEMBER(ClassEntity37_SEntityInitBase); extern "C" void k3_0048DBD0(x32::Cpu& c) { k3a_0048DBD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

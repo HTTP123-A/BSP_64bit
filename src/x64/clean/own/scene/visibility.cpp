@@ -1,5 +1,6 @@
 // visibility.cpp - showing and hiding: terrain nodes against a plane of the camera, units, distant soldiers, and the people and cars that exist only while the camera sees their place.
 #include "../shared/memory.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include "resources.h"
 #include <cmath>
@@ -148,6 +149,12 @@ x32::Rep rows[] = {
     {0x48A010, "scene_visibility", "updateSoldier", GAME_MEMBER(updateSoldier)},
     {0x8781F0, "scene_visibility", "showUnit", GAME_MEMBER(showUnit)},
 };
+extern "C" const x32::Fn k3a_00487940 = GAME_MEMBER(hideTraffic); extern "C" void k3_00487940(x32::Cpu& c) { k3a_00487940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048A010 = GAME_MEMBER(updateSoldier); extern "C" void k3_0048A010(x32::Cpu& c) { k3a_0048A010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00498C40 = GAME_MEMBER(refreshTraffic); extern "C" void k3_00498C40(x32::Cpu& c) { k3a_00498C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008781F0 = GAME_MEMBER(showUnit); extern "C" void k3_008781F0(x32::Cpu& c) { k3a_008781F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047BA40 = GAME_MEMBER(cellsOfBox); extern "C" void k3_0047BA40(x32::Cpu& c) { k3a_0047BA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B917D0 = GAME_MEMBER(sideOfPlane); extern "C" void k3_00B917D0(x32::Cpu& c) { k3a_00B917D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

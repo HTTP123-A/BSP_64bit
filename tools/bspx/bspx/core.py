@@ -45,6 +45,7 @@ P = {
     'mod': MOD,
     'build_py': j(SRC, 'build.py'),
     'package_py': j(SRC, 'tools', 'package.py'),
+    'pack_player_py': j(SRC, 'tools', 'build', 'pack_player.py'),   # player package from a player.py build (G6 layout; --layout old)
     'assets_py': j(SRC, 'tools', 'build', 'assets.py'),
     'playing_py': j(SRC, 'tools', 'build', 'playing.py'),
     'gate_py': j(SRC, 'tools', 'gate.py'),

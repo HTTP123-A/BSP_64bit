@@ -1,5 +1,6 @@
 // helm.cpp - orders to the engine and the rudder: the ring of orders, the levers that need time, and what they make of the speed and the course.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -52,7 +53,7 @@ void stepHelm(Helm* helm, float seconds) {
     helm->current = isGuest() ? (helm->current + 1) % Helm::kOrders : helm->newest;                  // only guests wait for late orders
     helm->newest = next;
 }
-struct HelmMessage : Message { u32 order[8]; HelmMessage() : Message(0x8E, 0xD02DA8) { importance = 0; } };
+struct HelmMessage : Message { u32 order[8]; HelmMessage() : Message(0x8E, ::game::exe::vtable::HelmMessage) { importance = 0; } };
 void steer(Ship* ship, float throttle, float rudder, u32 isEmergency) {
     const HelmOrder order = clampedOrder(throttle, rudder, isEmergency);
     giveOrder(ship, &order);
@@ -114,6 +115,8 @@ Vec3* placeAfter(Ship* ship, Vec3* out, float seconds) {                     // 
     *out = plus(ship->place(), way, seconds);
     return out;
 }
+}  // namespace
+// used by hydro.cpp as well (ship_calls.h)
 float assistedTurn(const Ship* ship, float turn) {                           // a good crew makes small turns stronger
     if (ship->turnAssist <= 0.0f) return turn;
     const float size = std::fabs(turn), limit = settings().turnAssistBelow;
@@ -125,6 +128,7 @@ float accelerationOf(const Ship* ship) {
     const float own = ship->shipClass->acceleration;
     return ship->accelerationAssist > 0.0f ? (ship->accelerationAssist * (settings().accelerationAssist - 1.0f) + 1.0f) * own : own;
 }
+namespace {
 void resetAvoidance(Ship* ship, u8 isWanted) {
     Avoidance* const driver = ship->driver.get();
     if (!isWanted || !driver) return;
@@ -153,6 +157,13 @@ x32::Rep rows[] = {
     {0x812600, "ship_helm", "flakMounts", GAME_MEMBER(flakMounts)},
     {0x812CD0, "ship_helm", "copyActiveTarget", GAME_MEMBER(copyActiveTarget)},
 };
+extern "C" const x32::Fn k3a_0080FC30 = GAME_MEMBER(topSpeedOf); extern "C" void k3_0080FC30(x32::Cpu& c) { k3a_0080FC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00811940 = GAME_MEMBER(turnRateNow); extern "C" void k3_00811940(x32::Cpu& c) { k3a_00811940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00813020 = GAME_MEMBER(stepHelm); extern "C" void k3_00813020(x32::Cpu& c) { k3a_00813020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00822B70 = GAME_MEMBER(resetAvoidance); extern "C" void k3_00822B70(x32::Cpu& c) { k3a_00822B70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00825DE0 = GAME_MEMBER(assistedTurn); extern "C" void k3_00825DE0(x32::Cpu& c) { k3a_00825DE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080DA00 = GAME_MEMBER(setRudderNow); extern "C" void k3_0080DA00(x32::Cpu& c) { k3a_0080DA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080E170 = GAME_MEMBER(setNextThrottle); extern "C" void k3_0080E170(x32::Cpu& c) { k3a_0080E170(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

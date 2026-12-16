@@ -1,6 +1,7 @@
 // xscenebd9200e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebd9200e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebd9200e {
 namespace {
@@ -191,6 +192,13 @@ x32::Rep rows[] = {
     {0xBDB2E0, "auto_scene", "VfsSearchGroup_SelectValueList", GAME_STDCALL(VfsSearchGroup_SelectValueList)},
     {0xBDB5E0, "auto_scene", "VfsNameProbeVisitor_Destruct", GAME_MEMBER(VfsNameProbeVisitor_Destruct)},
 };
+extern "C" const x32::Fn k3a_00BDA2C0 = GAME_MEMBER(VFS_ExtensionPrefixUpperBound); extern "C" void k3_00BDA2C0(x32::Cpu& c) { k3a_00BDA2C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDB120 = GAME_MEMBER(VFS_FindMountedSystemName); extern "C" void k3_00BDB120(x32::Cpu& c) { k3a_00BDB120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDB2E0 = GAME_STDCALL(VfsSearchGroup_SelectValueList); extern "C" void k3_00BDB2E0(x32::Cpu& c) { k3a_00BDB2E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDB5E0 = GAME_MEMBER(VfsNameProbeVisitor_Destruct); extern "C" void k3_00BDB5E0(x32::Cpu& c) { k3a_00BDB5E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD9210 = GAME_MEMBER(VfsProviderManager_SetBlockActiveByte); extern "C" void k3_00BD9210(x32::Cpu& c) { k3a_00BD9210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD9220 = GAME_MEMBER(VfsProviderManager_RecomputeBlockActiveByte); extern "C" void k3_00BD9220(x32::Cpu& c) { k3a_00BD9220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD9230 = GAME_MEMBER(FileManager_SetProviderPolicy); extern "C" void k3_00BD9230(x32::Cpu& c) { k3a_00BD9230(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

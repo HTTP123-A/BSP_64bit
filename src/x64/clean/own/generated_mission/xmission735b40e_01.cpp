@@ -1,6 +1,7 @@
 // xmission735b40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission735b40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission735b40e {
 namespace {
@@ -384,6 +385,8 @@ x32::Rep rows[] = {
     {0x77A020, "auto_mission", "CommandRegistry_FindByIdByte", GAME_MEMBER(CommandRegistry_FindByIdByte)},
     {0x7EF8B0, "auto_mission", "CommandRecord_InitWithTarget", GAME_MEMBER(CommandRecord_InitWithTarget)},
 };
+extern "C" const x32::Fn k3a_0076DB20 = GAME_MEMBER(GameEmbedded_ClearEntries); extern "C" void k3_0076DB20(x32::Cpu& c) { k3a_0076DB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077A020 = GAME_MEMBER(CommandRegistry_FindByIdByte); extern "C" void k3_0077A020(x32::Cpu& c) { k3a_0077A020(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xships7465e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships7465e0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships7465e0e {
 namespace {
@@ -72,6 +73,7 @@ void LandFort_StartDeathFire(LandFort* self) {
 x32::Rep rows[] = {
     {0x7465E0, "auto_ships", "LandFort_StartDeathFire", GAME_MEMBER(LandFort_StartDeathFire)},
 };
+extern "C" const x32::Fn k3a_007465E0 = GAME_MEMBER(LandFort_StartDeathFire); extern "C" void k3_007465E0(x32::Cpu& c) { k3a_007465E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xsounda894e0y_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsounda894e0y_types.h"
 
 namespace game::xsounda894e0y {
@@ -9,7 +10,7 @@ inline Ref<SoundSystem>& g_F8BBD8 = global<Ref<SoundSystem>>(0xF8BBD8);
 namespace exe {
 inline s32 SoundSystem_SelectDistanceBand(Word self, Word a1) { return call<s32>(0xA79A40, self, {a1}); }
 inline s32 SoundInstance_AdvanceFade(Word self, Word a1) { return call<s32>(0xA7A2E0, self, {a1}); }
-inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return call<s32>(0xA7A460, 0, {a1}); }
+inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return callVia<s32>(k3_00A7A460, 0xA7A460, 0, {a1}); }
 inline s32 SoundChannel_CreatePaused(Word self) { return call<s32>(0xA7A4C0, self); }
 inline float SoundInstance_GetMixedVolume(Word self) { return callFloat(0xA7AAA0, self); }
 inline s32 SoundSystem_GetTypeListenerGroup(Word self, Word ebx_, Word a1) { return callWith<s32>(0xA7BA40, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }

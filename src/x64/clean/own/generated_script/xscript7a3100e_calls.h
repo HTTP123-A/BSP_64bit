@@ -1,6 +1,7 @@
 // xscript7a3100e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript7a3100e_types.h"
 
 namespace game::xscript7a3100e {
@@ -13,7 +14,7 @@ constexpr u32 kText_theta = 0xD04F20;   // "theta"
 constexpr u32 kText_thetalinearblend = 0xD04EE8;   // "thetalinearblend"
 constexpr u32 kText_zoom = 0xD045FC;   // "zoom"
 namespace exe {
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline u8 LuaObject_IsNil(Word self) { return call<u8>(0xB65FB0, self); }
 inline u8 LuaObject_IsNumber(Word self) { return call<u8>(0xB66050, self); }
 inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }

@@ -1,6 +1,7 @@
 // xscenebf03e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebf03e0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebf03e0e {
 namespace {
@@ -207,6 +208,13 @@ x32::Rep rows[] = {
     {0xBF1040, "auto_scene", "Substream_WriteUnchecked", GAME_MEMBER(Substream_WriteUnchecked)},
     {0xBF1080, "auto_scene", "Substream_GetRelativePosition", GAME_MEMBER(Substream_GetRelativePosition)},
 };
+extern "C" const x32::Fn k3a_00BF03E0 = GAME_MEMBER(StreamReader_SkipRelative); extern "C" void k3_00BF03E0(x32::Cpu& c) { k3a_00BF03E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF0430 = GAME_MEMBER(StreamReader_AssignStream); extern "C" void k3_00BF0430(x32::Cpu& c) { k3a_00BF0430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF05D0 = GAME_MEMBER(ResourceReaderBuffer_Reserve); extern "C" void k3_00BF05D0(x32::Cpu& c) { k3a_00BF05D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF0780 = GAME_MEMBER(StreamWriter_EndChunk); extern "C" void k3_00BF0780(x32::Cpu& c) { k3a_00BF0780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF0810 = GAME_MEMBER(StreamWriterChunkStack_PushBack); extern "C" void k3_00BF0810(x32::Cpu& c) { k3a_00BF0810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF08A0 = GAME_MEMBER(StreamWriter_BeginChunk); extern "C" void k3_00BF08A0(x32::Cpu& c) { k3a_00BF08A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF09A0 = GAME_MEMBER(StreamReader_Construct); extern "C" void k3_00BF09A0(x32::Cpu& c) { k3a_00BF09A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

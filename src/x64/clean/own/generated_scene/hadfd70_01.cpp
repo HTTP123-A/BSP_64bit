@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "hadfd70_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hadfd70 {
 namespace {
@@ -19,6 +20,7 @@ void TerrainTile_ReadU16Block(TerrainTile* self, s32 node) {
 x32::Rep rows[] = {
     {0xADFD70, "auto_scene", "TerrainTile_ReadU16Block", GAME_MEMBER(TerrainTile_ReadU16Block)},
 };
+extern "C" const x32::Fn k3a_00ADFD70 = GAME_MEMBER(TerrainTile_ReadU16Block); extern "C" void k3_00ADFD70(x32::Cpu& c) { k3a_00ADFD70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

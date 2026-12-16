@@ -1,5 +1,6 @@
 // debug_lines.cpp - lines, arrows, circles and arcs drawn into the world to see what the game is thinking.
 #include "render_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 namespace {
@@ -72,6 +73,10 @@ x32::Rep rows[] = {
     {0x860AD0, "render_debug_lines", "arcAroundAxis", GAME_REGISTERS(arcAroundAxis)},
     {0x860BB0, "render_debug_lines", "circleAroundAxis", GAME_REGISTERS(circleAroundAxis)},
 };
+extern "C" const x32::Fn k3a_0085F990 = GAME_REGISTERS(line); extern "C" void k3_0085F990(x32::Cpu& c) { k3a_0085F990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085FB30 = GAME_REGISTERS(lineOfOneColour); extern "C" void k3_0085FB30(x32::Cpu& c) { k3a_0085FB30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00860AD0 = GAME_REGISTERS(arcAroundAxis); extern "C" void k3_00860AD0(x32::Cpu& c) { k3a_00860AD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00860BB0 = GAME_REGISTERS(circleAroundAxis); extern "C" void k3_00860BB0(x32::Cpu& c) { k3a_00860BB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

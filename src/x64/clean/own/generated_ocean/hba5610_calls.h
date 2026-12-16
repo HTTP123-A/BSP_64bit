@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hba5610_types.h"
 
 namespace game::hba5610 {
@@ -36,7 +37,7 @@ constexpr u32 kText_oceanunderwater_vertexsampler_mshd = 0xD63C68;   // "oceanun
 constexpr u32 kText_projocean_mvfm = 0xD5EDD0;   // "projocean.mvfm"
 inline Ref<Object_10>& g_F8D394 = global<Ref<Object_10>>(0xF8D394);
 namespace exe {
-inline s32 function_B17350(Word self, Word a1) { return call<s32>(0xB17350, self, {a1}); }
+inline s32 function_B17350(Word self, Word a1) { return callVia<s32>(k3_00B17350, 0xB17350, self, {a1}); }
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
 inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(0xB18A40, self, {a1, a2}); }
 inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18AA0, self, {a1, a2}); }
@@ -49,13 +50,13 @@ inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*
 inline Object_9* MeshObject_Construct(Word self) { return call<Object_9*>(0xB73D70, self); }
 inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
 inline bool TaggedLeaf_ReadByte0010(Word self) { return call<bool>(0xB9A500, self); }
-inline s32 OceanCellGrid_Resize(Word self, Word a1, Word a2) { return call<s32>(0xB9D490, self, {a1, a2}); }
+inline s32 OceanCellGrid_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B9D490, 0xB9D490, self, {a1, a2}); }
 inline s32 OceanVector12_Resize(Word self, Word a1) { return call<s32>(0xB9EF20, self, {a1}); }
 inline s32 OceanWaveField_BuildProjectedGridMesh(Word self) { return call<s32>(0xBA5240, self); }
-inline s32 OceanHeightGenerator_Create(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xBB3C60, self, edx_, {a1, a2}); }
+inline s32 OceanHeightGenerator_Create(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00BB3C60, 0xBB3C60, self, edx_, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD1510, self, {a1, a2, a3}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
 }
 }

@@ -1,6 +1,7 @@
 // xeffects42b570e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects42b570e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xeffects42b570e {
@@ -280,6 +281,8 @@ x32::Rep rows[] = {
     {0x476310, "auto_effects", "Cloud_IsKindOf", GAME_MEMBER(Cloud_IsKindOf)},
     {0x476360, "auto_effects", "CloudClass_CreateEntity", GAME_MEMBER(CloudClass_CreateEntity)},
 };
+extern "C" const x32::Fn k3a_00439950 = GAME_MEMBER(Vector3f_SetRandomUnitDirection); extern "C" void k3_00439950(x32::Cpu& c) { k3a_00439950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00452B80 = GAME_MEMBER(LensFlare_SetEnabled); extern "C" void k3_00452B80(x32::Cpu& c) { k3a_00452B80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

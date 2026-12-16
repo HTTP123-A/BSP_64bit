@@ -1,5 +1,6 @@
 // game_flow.cpp - the states of the game around a mission: start, pause, end, and what follows from them for sound, picture and input.
 #include "mission_game.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -264,6 +265,17 @@ x32::Rep rows[] = {
     {0x4C6BE0, "mission_flow", "createUnit", GAME_MEMBER(createUnit)},
     {0x4DC940, "mission_flow", "Flow::setView", GAME_METHOD(&Flow::setView)},
 };
+extern "C" const x32::Fn k3a_004C0890 = GAME_REGISTERS(controlUnit); extern "C" void k3_004C0890(x32::Cpu& c) { k3a_004C0890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C89A0 = GAME_MEMBER(setMission); extern "C" void k3_004C89A0(x32::Cpu& c) { k3a_004C89A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CD0F0 = GAME_MEMBER(setPaused); extern "C" void k3_004CD0F0(x32::Cpu& c) { k3a_004CD0F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CEB40 = GAME_REGISTERS(pauseForWindow); extern "C" void k3_004CEB40(x32::Cpu& c) { k3a_004CEB40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D7920 = GAME_MEMBER(requestState); extern "C" void k3_004D7920(x32::Cpu& c) { k3a_004D7920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D7940 = GAME_MEMBER(restart); extern "C" void k3_004D7940(x32::Cpu& c) { k3a_004D7940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D95F0 = GAME_METHOD(&Flow::setMenuOpen); extern "C" void k3_004D95F0(x32::Cpu& c) { k3a_004D95F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004DA6C0 = GAME_METHOD(&Flow::enterMission); extern "C" void k3_004DA6C0(x32::Cpu& c) { k3a_004DA6C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004DC940 = GAME_METHOD(&Flow::setView); extern "C" void k3_004DC940(x32::Cpu& c) { k3a_004DC940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BC890 = GAME_MEMBER(setMode); extern "C" void k3_004BC890(x32::Cpu& c) { k3a_004BC890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C88A0 = GAME_MEMBER(forgetStates); extern "C" void k3_004C88A0(x32::Cpu& c) { k3a_004C88A0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

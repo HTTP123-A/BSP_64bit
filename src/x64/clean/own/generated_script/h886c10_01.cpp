@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h886c10_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h886c10 {
 namespace {
@@ -60,6 +61,7 @@ MissionLuaVariant* variant_assign(MissionLuaVariant* self, MissionLuaVariant* mi
 x32::Rep rows[] = {
     {0x886C10, "auto_script", "variant_assign", GAME_MEMBER(variant_assign)},
 };
+extern "C" const x32::Fn k3a_00886C10 = GAME_MEMBER(variant_assign); extern "C" void k3_00886C10(x32::Cpu& c) { k3a_00886C10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

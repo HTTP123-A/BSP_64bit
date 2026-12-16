@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ha40110_types.h"
 
 namespace game::ha40110 {
@@ -19,13 +20,13 @@ inline s32 XNotifyGetNext(Word a1, Word a2, Word a3, Word a4) { return call<s32>
 inline s32 XInviteGetAcceptedInfo(Word a1, Word a2) { return call<s32>(0xA4D5A8, 0, {a1, a2}); }
 inline s32 XLiveUpdateSystem(Word a1) { return call<s32>(0xA4D5A2, 0, {a1}); }
 inline s32 XLiveManager_PollSigninDebounce_Provisional(Word self) { return call<s32>(0xA3F3E0, self); }
-inline s32 XLiveManager_ToggleSigninDebounce_Provisional(Word self) { return call<s32>(0xA3F440, self); }
-inline s32 XLiveManager_RefreshProfileName_Provisional(Word self, Word a1) { return call<s32>(0xA3E600, self, {a1}); }
+inline s32 XLiveManager_ToggleSigninDebounce_Provisional(Word self) { return callVia<s32>(k3_00A3F440, 0xA3F440, self); }
+inline s32 XLiveManager_RefreshProfileName_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A3E600, 0xA3E600, self, {a1}); }
 inline s32 XLiveSystem_GetTitleUpdatePath(Word self, Word a1) { return call<s32>(0xA3FF20, self, {a1}); }
-inline s32 XLiveSystem_GetSystemUpdatePath(Word self, Word a1) { return call<s32>(0xA3FDE0, self, {a1}); }
-inline s32 XLiveSystem_LaunchUpdate(Word self, Word a1, Word a2) { return call<s32>(0xA3E560, self, {a1, a2}); }
+inline s32 XLiveSystem_GetSystemUpdatePath(Word self, Word a1) { return callVia<s32>(k3_00A3FDE0, 0xA3FDE0, self, {a1}); }
+inline s32 XLiveSystem_LaunchUpdate(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A3E560, 0xA3E560, self, {a1, a2}); }
 inline s32 XLiveSystem_PumpAchievements(Word self, Word a1) { return call<s32>(0xA3FA70, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline s32 WideString_ConstructFromCString(Word self, Word a1) { return call<s32>(0x4C5E60, self, {a1}); }
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }

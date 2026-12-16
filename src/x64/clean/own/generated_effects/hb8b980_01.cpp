@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb8b980_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb8b980 {
 namespace {
@@ -41,6 +42,7 @@ void FlareGeometry_WriteDiscFan(Geometry* geometry, const Size* radius, u32 coun
 x32::Rep rows[] = {
     {0xB8B980, "auto_effects", "FlareGeometry_WriteDiscFan", GAME_STDCALL(FlareGeometry_WriteDiscFan)},
 };
+extern "C" const x32::Fn k3a_00B8B980 = GAME_STDCALL(FlareGeometry_WriteDiscFan); extern "C" void k3_00B8B980(x32::Cpu& c) { k3a_00B8B980(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

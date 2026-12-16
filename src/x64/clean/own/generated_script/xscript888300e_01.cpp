@@ -1,6 +1,7 @@
 // xscript888300e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript888300e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript888300e {
 namespace {
@@ -59,6 +60,7 @@ x32::Rep rows[] = {
     {0x888300, "auto_script", "MissionLuaHost_Destruct", GAME_MEMBER(MissionLuaHost_Destruct)},
     {0x888760, "auto_script", "LuaObject_ReadVector3", GAME_REGISTERS(LuaObject_ReadVector3)},
 };
+extern "C" const x32::Fn k3a_00888760 = GAME_REGISTERS(LuaObject_ReadVector3); extern "C" void k3_00888760(x32::Cpu& c) { k3a_00888760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscene8f29a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8f29a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene8f29a0e {
@@ -205,6 +206,8 @@ x32::Rep rows[] = {
     {0x8F3510, "auto_scene", "ScenePropertyBag_AddFloatArrayProperty", enter_8F3510},
     {0x8F3590, "auto_scene", "ScenePropertyBag_AddIntArrayProperty", enter_8F3590},
 };
+extern "C" const x32::Fn k3a_008F29A0 = GAME_MEMBER(SceneNameHash_InsertOrReplace); extern "C" void k3_008F29A0(x32::Cpu& c) { k3a_008F29A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F2E40 = GAME_MEMBER(SceneEnum_InsertID); extern "C" void k3_008F2E40(x32::Cpu& c) { k3a_008F2E40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -6,7 +6,7 @@ namespace weapons::parts {
 using namespace weapons::racks;
 namespace {
 namespace scene {
-constexpr u32 kNewAction = 0x465B60, kNewMessage = 0x75B430, kCatapultTable = 0xCE53AC;
+constexpr u32 kNewAction = game::exe::fn::movie::newAction, kNewMessage = game::exe::fn::message::construct, kCatapultTable = game::exe::vtable::CatapultAction;
 }
 template <class T> T& at(void* object, u32 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(object) + offset); }
 struct Action {                                                           // one line of a scene
@@ -19,7 +19,8 @@ struct Action {                                                           // one
     bool says(const char* text) const { return game::sameName(word, text); }
 };
 FIELD_AT(Action, gunNumber, 0x20); FIELD_AT(Action, word, 0x2C);
-constexpr s32 kUnitKind = 5, kPlaneKind = 0xF, kSquadronKind = 0x18, kDeviceKind = 0x1E, kShooterKind = 0x24;
+constexpr s32 kUnitKind = kinds::kUnit, kPlaneKind = kinds::kPlane, kSquadronKind = kinds::kSquadron, kDeviceKind = kinds::kGunBase;
+constexpr s32 kShooterKind = kinds::kSingleTurningGun;                    // turrets with one gun and depth charge racks (built on them)
 
 template <s32 KIND, u32 TABLE> Action* newAction(Action* action, float time) {
     call(scene::kNewAction, action, {time});
@@ -38,7 +39,8 @@ void planesFire(const Action* action, Entity* who) {
     const s32 will = action->says("OpenFire") ? 1 : -1;
     if (who->isKindOf(kSquadronKind)) {
         const auto* squadron = static_cast<const PlaneSquadron*>(who);
-        for (s32 i = 0; i < std::min(squadron->planeCount, 5); ++i) if (squadron->planes[i]) set(squadron->planes[i].get(), will);   // the game writes through null from the sixth on
+        constexpr s32 kPlanesOrdered = 5;                                 // the game stops here: it wrote through null from the sixth plane on
+        for (s32 i = 0; i < std::min(squadron->planeCount, kPlanesOrdered); ++i) if (squadron->planes[i]) set(squadron->planes[i].get(), will);
     } else if (who->isKindOf(kPlaneKind)) set(who, will);
 }
 void holdFire(const Action* action, Unit* unit) {

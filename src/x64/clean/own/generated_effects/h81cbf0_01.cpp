@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h81cbf0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h81cbf0 {
 namespace {
@@ -21,6 +22,7 @@ void function_81CBF0() {
 x32::Rep rows[] = {
     {0x81CBF0, "auto_effects", "function_81CBF0", GAME_STDCALL(function_81CBF0)},
 };
+extern "C" const x32::Fn k3a_0081CBF0 = GAME_STDCALL(function_81CBF0); extern "C" void k3_0081CBF0(x32::Cpu& c) { k3a_0081CBF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

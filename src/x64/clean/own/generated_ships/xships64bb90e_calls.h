@@ -1,6 +1,7 @@
 // xships64bb90e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships64bb90e_types.h"
 
 namespace game::xships64bb90e {
@@ -13,6 +14,6 @@ inline Ref<Object_10>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a
 inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(0xAA6750, self, {a1}); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline Ref<Object_7>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegisters<Ref<Object_7>*>(0x870CD0, self, edx_, {a1}); }
+inline Ref<Object_7>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_7>*>(k3_00870CD0, 0x870CD0, self, edx_, {a1}); }
 }
 }

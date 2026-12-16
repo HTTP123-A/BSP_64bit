@@ -3,7 +3,7 @@
 //   scroll by the snapped camera offset -> spread (D dt / texel^2 per channel) -> decay exp(-dt / tau) -> max with this frame's seeds.
 // tau: thick 30 s, thin 8 s, slick 150 s, divided by (1 + Hs/2) / (1 + Hs/3) by the host (rough sea = foam goes faster).
 // Seeds = foam_seed() of the offline study (README of MOD\agents\claude1\wake_viz_1612): bow cushion, bow ridge, side band, quarter,
-// stern wash, the outer band of a turn; thin foam where the wake slope breaks (|grad h| 0.20 .. 0.36). Stored with a dither so the slow
+// stern wash, the outer band of a turn; thin foam where the wake slope breaks (|grad h| 0.28 .. 0.45, 17/12: thin Kelvin lines). Stored with a dither so the slow
 // decay (0.9993 a frame) does not stall in 8 bits.
 #include "wake_s2.hlsli"
 Texture2D<float4> wkPrev : register(t0);
@@ -39,14 +39,14 @@ float3 wkSeed(int i, float2 p) {
         float thin = 0.0;
         [branch] if (u > 0.05 * L && V > 2.0) {
             float3 hs = wkShip(i, p, wkMap.z * 0.6);
-            thin = smoothstep(0.20, 0.36, length(hs.yz)) * smoothstep(2.0, 6.0, V) * smoothstep(0.05 * L, 0.25 * L, u) * 0.7;
+            thin = smoothstep(0.28, 0.45, length(hs.yz)) * smoothstep(2.0, 6.0, V) * smoothstep(0.05 * L, 0.25 * L, u) * 0.7;
         }
         return float3(thick, thin, slick);
     }
     float thin = 0.0;
     [branch] if (V > 2.0) {
         float3 hs = wkShip(i, p, wkMap.z * 0.6);
-        thin = smoothstep(0.20, 0.36, length(hs.yz)) * smoothstep(2.0, 6.0, V) * (1.0 - smoothstep(1.5 * L, 2.6 * L, u)) * 0.7;
+        thin = smoothstep(0.28, 0.45, length(hs.yz)) * smoothstep(2.0, 6.0, V) * (1.0 - smoothstep(1.5 * L, 2.6 * L, u)) * 0.7;
     }
     return float3(0.0, thin, 0.0);
 }

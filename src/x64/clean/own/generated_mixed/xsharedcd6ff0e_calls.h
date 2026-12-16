@@ -1,6 +1,7 @@
 // xsharedcd6ff0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsharedcd6ff0e_types.h"
 
 namespace game::xsharedcd6ff0e {
@@ -38,11 +39,11 @@ inline s32 GuiButtonPool_Construct(Word self) { return call<s32>(0xAABE00, self)
 inline s32 GuiMoviePool_Construct(Word self) { return call<s32>(0xAAD5F0, self); }
 inline s32 GuiIconPool_Construct(Word self) { return call<s32>(0xAB2850, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 TypeInfo_InitializeRoot(Word self) { return call<s32>(0xBEA780, self); }
+inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, 0xBEA780, self); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
 inline s32 EnumNodePool_Destroy14h(Word self) { return call<s32>(0x410A60, self); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline Object_3* TMPL_DList_EraseNode(Word self, Word a1) { return call<Object_3*>(0x522B70, self, {a1}); }
-inline Object_1* TypeId_GetCounterSingleton(Word self) { return call<Object_1*>(0x6FAC20, self); }
+inline Object_1* TypeId_GetCounterSingleton(Word self) { return callVia<Object_1*>(k3_006FAC20, 0x6FAC20, self); }
 }
 }

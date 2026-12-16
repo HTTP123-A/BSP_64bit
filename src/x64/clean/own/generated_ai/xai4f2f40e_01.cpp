@@ -1,6 +1,7 @@
 // xai4f2f40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai4f2f40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai4f2f40e {
 namespace {
@@ -253,6 +254,17 @@ x32::Rep rows[] = {
     {0x4F62C0, "auto_ai", "function_4F62C0", GAME_MEMBER(function_4F62C0)},
     {0x521E70, "auto_ai", "Unit_RoleIsAiHeld", GAME_MEMBER(Unit_RoleIsAiHeld)},
 };
+extern "C" const x32::Fn k3a_004F3630 = GAME_REGISTERS(Math_SegmentParameters2D); extern "C" void k3_004F3630(x32::Cpu& c) { k3a_004F3630(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F3BA0 = GAME_REGISTERS(Geometry_CircleSegmentIntersections); extern "C" void k3_004F3BA0(x32::Cpu& c) { k3a_004F3BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F47B0 = GAME_REGISTERS(Circle2f_Intersections); extern "C" void k3_004F47B0(x32::Cpu& c) { k3a_004F47B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F4840 = GAME_REGISTERS(Circle2D_TangentPointsFrom); extern "C" void k3_004F4840(x32::Cpu& c) { k3a_004F4840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F49F0 = GAME_REGISTERS(Segment2f_SegmentDistance); extern "C" void k3_004F49F0(x32::Cpu& c) { k3a_004F49F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F62C0 = GAME_MEMBER(function_4F62C0); extern "C" void k3_004F62C0(x32::Cpu& c) { k3a_004F62C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00521E70 = GAME_MEMBER(Unit_RoleIsAiHeld); extern "C" void k3_00521E70(x32::Cpu& c) { k3a_00521E70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F2F40 = GAME_MEMBER(Geometry_NormalizeVector2DWithCutoff); extern "C" void k3_004F2F40(x32::Cpu& c) { k3a_004F2F40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F3560 = GAME_STDCALL(Math_RelativeEqualFloat); extern "C" void k3_004F3560(x32::Cpu& c) { k3a_004F3560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F3970 = GAME_MEMBER(Circle2f_TangentChord); extern "C" void k3_004F3970(x32::Cpu& c) { k3a_004F3970(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F4130 = GAME_MEMBER(function_4F4130); extern "C" void k3_004F4130(x32::Cpu& c) { k3a_004F4130(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscript945450e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript945450e_types.h"
 
 namespace game::xscript945450e {
@@ -29,9 +30,9 @@ inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); 
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
 inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(0x413920, self, {a1, a2}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline Object_7* NativeString_Assign(Word self, Word a1) { return call<Object_7*>(0x41E870, self, {a1}); }
+inline Object_7* NativeString_Assign(Word self, Word a1) { return callVia<Object_7*>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 SceneDatabase_ResolveDeferredReferences(Word self, Word ebx_) { return callWith<s32>(0x46AAB0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline Object_7* Game_SpawnEntityByName(Word self, Word a1, Word a2, Word a3) { return call<Object_7*>(0x4C6BA0, self, {a1, a2, a3}); }
-inline Object_7* LuaObject_ReadVector3(Word self, Word edx_) { return callRegisters<Object_7*>(0x888760, self, edx_); }
+inline Object_7* LuaObject_ReadVector3(Word self, Word edx_) { return callRegistersVia<Object_7*>(k3_00888760, 0x888760, self, edx_); }
 }
 }

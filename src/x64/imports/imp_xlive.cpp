@@ -2,6 +2,12 @@
 // Changes: handles / pointers written to the guest are 4 bytes, log = guest64.log, AlterBSP's exe patches are not here (patches/).
 #include "imp.h"
 #include "online_service.h"
+#include "picker.h"
+#include <shlobj.h>
+#include <algorithm>
+#include <ctime>
+#include <vector>
+namespace x32 { bool (*g_ui_layer)(const void* frame, size_t bytes) = nullptr; std::string ansi_folder(const std::wstring& w, int csidl); namespace input { void hold(bool on); } }
 // B18 xlive_stub.dll (x86): minimal offline replacement for GFWL xlive.dll / AlterBSP, for Battlestations Pacific.
 // Exports the 106 ordinals the game imports (stub\xlive_stub.def), stdcall with the Microsoft argument byte counts
 // (stub\abi_expected.tsv, checked by tools\arity.py and test\xlive_test.exe). Behaviour = "no Live, no LAN":
@@ -104,7 +110,7 @@ void StubIniPath(char* ini) {   // XLIVE_STUB_INI (tests) or <folder of this DLL
     ini[0] = 0;
     const DWORD e = GetEnvironmentVariableA("XLIVE_STUB_INI", ini, MAX_PATH);
     if (e && e < MAX_PATH) return;
-    const std::wstring w = x32::path_map(std::wstring(L"xlive_stub.ini"), false); WideCharToMultiByte(CP_ACP, 0, w.c_str(), -1, ini, MAX_PATH, nullptr, nullptr);
+    const std::wstring w = ::x32::path_map(std::wstring(L"xlive_stub.ini"), false); WideCharToMultiByte(CP_ACP, 0, w.c_str(), -1, ini, MAX_PATH, nullptr, nullptr);
 }
 static bool g_log = false;
 static CRITICAL_SECTION g_cs;     // log + notification queues + handle table
@@ -678,6 +684,97 @@ DWORD __stdcall XGetOverlappedResult(XOVERLAPPED* ov, DWORD* pdwResult, BOOL bWa
 }
 DWORD __stdcall XCancelOverlapped(XOVERLAPPED*) { T(XCancelOverlapped); return 0; }
 
+// ================================================================ profiles + the profile screen (picker.h, 16.12)
+// XShowSigninUI opens the screen (GfWL showed its own sign-in UI there too); the game waits for XN_SYS_SIGNINCHANGED, sent when a profile is chosen.
+// Drawn by the renderer as a 2D layer (ring::ui), fed by the game window's messages (XLivePreTranslateMessage); the game's own input is held meanwhile.
+// No renderer layer or no game pictures: no screen, the last profile (or a first one named as [signin] name) signs in at once, as before.
+namespace prof {
+static picker::Store g_store; static picker::Art g_art; static picker::Ui g_ui;
+static bool g_loaded, g_artTried, g_artOk, g_open, g_holding, g_cleared = true; static int g_click, g_wheel, g_quiet; static HWND g_wnd;
+static std::wstring g_saveRoot;   // <folder 5>\Battlestations-Pacific\save as the game names it
+static std::wstring Wide(const char* s) { const int n = MultiByteToWideChar(CP_ACP, 0, s, -1, nullptr, 0); std::wstring w(n > 0 ? n : 1, 0); MultiByteToWideChar(CP_ACP, 0, s, -1, w.data(), n); w.resize(wcslen(w.c_str())); return w; }
+static std::string Utf8(const std::wstring& w) { const int n = WideCharToMultiByte(CP_UTF8, 0, w.c_str(), -1, nullptr, 0, nullptr, nullptr); std::string s(n > 0 ? n : 1, 0); WideCharToMultiByte(CP_UTF8, 0, w.c_str(), -1, s.data(), n, nullptr, nullptr); s.resize(strlen(s.c_str())); return s; }
+static bool Taken(uint32_t id) {   // the game's save folder of this id exists (overlay or real)
+    if (g_saveRoot.empty()) { wchar_t w[MAX_PATH] = L""; if (SHGetSpecialFolderPathW(nullptr, w, 5, FALSE)) g_saveRoot = Wide(::x32::ansi_folder(w, 5).c_str()) + L"\\Battlestations-Pacific\\save"; }
+    if (g_saveRoot.empty()) return false; wchar_t hex[20]; swprintf_s(hex, L"\\%x", id);
+    const DWORD a = GetFileAttributesW(::x32::path_map(g_saveRoot + hex, false).c_str()); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY);
+}
+static void Load() {
+    if (g_loaded) return; g_loaded = true;
+    const std::wstring f = Wide(Cfg().dir) + L"xlive_profiles.ini"; const bool had = GetFileAttributesW(f.c_str()) != INVALID_FILE_ATTRIBUTES;
+    g_store.load(f, Taken);
+    if (!had && g_store.list().empty() && Taken(0)) { g_store.adopt(Cfg().name); g_store.save(); LogLine("profile: save\\0 without a list: profile \"%s\" (id 0) made for it", g_store.list()[0].name.c_str()); }
+    LogLine("profile: %zu profiles in %ls, last %u", g_store.list().size(), f.c_str(), g_store.lastId());
+}
+static bool ReadGame(const std::string& rel, std::string& out) {
+    std::wstring w = ::x32::game_dir() + L"\\" + Wide(rel.c_str()); for (wchar_t& c : w) if (c == L'/') c = L'\\';
+    const HANDLE h = CreateFileW(::x32::path_map(w, false).c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr); if (h == INVALID_HANDLE_VALUE) return false;
+    LARGE_INTEGER n{}; GetFileSizeEx(h, &n); out.resize((size_t)n.QuadPart); DWORD got = 0; const BOOL ok = n.QuadPart < (1 << 26) && ReadFile(h, out.data(), (DWORD)out.size(), &got, nullptr) && got == out.size(); CloseHandle(h); return ok != FALSE;
+}
+static Identity IdentityOf(const picker::Profile& p) {
+    Identity i{}; i.onlineXuid = p.id; strncpy_s(i.name, p.name.c_str(), _TRUNCATE);
+    i.offlineXuid = p.id == 0 && !_stricmp(p.name.c_str(), Cfg().name) ? Cfg().xuid : picker::offlineXuid(p.name);   // the save made before profiles keeps its owner
+    return i;
+}
+static void SignInAs(uint32_t id) {
+    const picker::Profile* p = g_store.find(id); if (!p) return;
+    const Identity who = IdentityOf(*p); g_store.touch(id, (uint64_t)time(nullptr)); g_store.save();
+    OnlineTicket ticket{}; Service().signIn(who, ticket); OnlineEvent event{}; while (Service().nextEvent(event, ticket) == OnlineResult::ok) Notify(event.id, event.param);
+    LogLine("profile: signed in as \"%s\" (id %u, xuid %016llX, save folder save\\%x)", who.name, id, who.offlineXuid, id);
+}
+static bool CanShow() {
+    if (!::x32::g_ui_layer) return false;
+    if (!g_artTried) { g_artTried = true; g_artOk = g_art.load(ReadGame); if (!g_artOk) LogLine("profile: the game's pictures cannot be read (%s): no profile screen", g_art.error.c_str()); }
+    return g_artOk;
+}
+static void Clear() { if (!g_cleared && ::x32::g_ui_layer) ::x32::g_ui_layer(nullptr, 0); g_cleared = true; }
+static void Close() { g_open = false; Clear(); g_quiet = 0; }   // the input stays held until no key or button is down (see Frame)
+static bool Open(bool signedIn) {
+    Load(); if (!CanShow()) return false;
+    g_ui.open(g_store, signedIn); g_open = true; g_holding = true; ::x32::input::hold(true); g_click = g_wheel = 0;
+    LogLine("profile: screen open (%zu profiles%s)", g_store.list().size(), signedIn ? ", someone signed in" : ""); return true;
+}
+static void SignInWithoutScreen() {
+    Load(); uint32_t id = g_store.lastId();
+    if (!g_store.find(id)) { if (g_store.list().empty()) { const int n = g_store.add(Cfg().name); if (n < 0) g_store.add("Player"); g_store.save(); } id = g_store.list()[0].id; }
+    SignInAs(id);
+}
+static bool AnyDown() { for (int k : {VK_RETURN, VK_ESCAPE, VK_SPACE, VK_LBUTTON, VK_RBUTTON, VK_DELETE, VK_UP, VK_DOWN}) if (GetAsyncKeyState(k) & 0x8000) return true; return false; }
+static void Frame() {   // XLiveRender, the game's thread: once a frame
+    if (!g_open) { if (g_holding && (AnyDown() ? (g_quiet = 0, false) : ++g_quiet >= 3)) { g_holding = false; ::x32::input::hold(false); } return; }
+    float vx = -1, vy = -1;
+    if (g_wnd) { POINT pt; RECT rc; if (GetCursorPos(&pt) && ScreenToClient(g_wnd, &pt) && GetClientRect(g_wnd, &rc) && rc.right > 0 && rc.bottom > 0) {
+        const float W = (float)rc.right, H = (float)rc.bottom, S = std::min(H, W * 0.75f); vx = 0.5f + (pt.x - W / 2) / (S * 4 / 3); vy = 0.5f + (pt.y - H / 2) / S; } }
+    g_ui.mouse(vx, vy, g_click, g_wheel); g_click = 0; g_wheel = 0;
+    uint32_t id; if (g_ui.chosen(id)) { Close(); SignInAs(id); return; }
+    if (!g_ui.isOpen()) { Close(); LogLine("profile: screen closed, no change"); return; }
+    picker::Draw d; g_ui.build(g_art, d, GetTickCount64() / 1000.0);
+    std::vector<uint8_t> buf(sizeof(uilayer::Frame) + d.q.size() * sizeof(uilayer::Quad)); auto* f = (uilayer::Frame*)buf.data();
+    f->magic = uilayer::kMagic; f->flags = d.linear ? 1 : 0; f->quads = (uint32_t)std::min<size_t>(d.q.size(), uilayer::kMaxQuads);
+    for (size_t i = 0; i < d.tex.size() && i < uilayer::kMaxTex; ++i) { std::wstring w = ::x32::game_dir() + L"\\" + Wide(d.tex[i].c_str()); for (wchar_t& c : w) if (c == L'/') c = L'\\'; strncpy_s(f->tex[i], Utf8(::x32::path_map(w, false)).c_str(), _TRUNCATE); }
+    memcpy(buf.data() + sizeof *f, d.q.data(), f->quads * sizeof(uilayer::Quad));
+    if (::x32::g_ui_layer(buf.data(), buf.size())) g_cleared = false;
+}
+struct G_MSG { u32 hwnd, message, wParam, lParam, time; int32_t x, y; };   // MSG of the 32-bit game
+static_assert(sizeof(G_MSG) == 28, "MSG is 28 bytes on x86");
+static BOOL Message(const G_MSG* m) {   // XLivePreTranslateMessage: TRUE = the screen took it, the game does not see it
+    if (!m) return FALSE; const HWND h = (HWND)(intptr_t)(int32_t)m->hwnd; if (h) { const HWND r = GetAncestor(h, GA_ROOT); g_wnd = r ? r : h; }
+    if (!g_open) return FALSE;
+    switch (m->message) {
+    case WM_KEYDOWN: case WM_SYSKEYDOWN: {
+        if (m->message == WM_SYSKEYDOWN && m->wParam == VK_F4) return FALSE;   // Alt+F4 still ends the game
+        MSG w{h, m->message, (WPARAM)m->wParam, (LPARAM)(intptr_t)(int32_t)m->lParam, m->time, {m->x, m->y}}; TranslateMessage(&w);   // WM_CHAR for the name
+        g_ui.key((int)m->wParam); return TRUE; }
+    case WM_KEYUP: case WM_SYSKEYUP: case WM_SYSCHAR: case WM_DEADCHAR: return TRUE;
+    case WM_CHAR: g_ui.chr((wchar_t)m->wParam); return TRUE;
+    case WM_LBUTTONDOWN: case WM_LBUTTONDBLCLK: g_click = 1; return TRUE;
+    case WM_LBUTTONUP: case WM_RBUTTONDOWN: case WM_RBUTTONUP: case WM_MBUTTONDOWN: case WM_MBUTTONUP: return TRUE;
+    case WM_MOUSEWHEEL: g_wheel += (short)HIWORD(m->wParam) / WHEEL_DELTA; return TRUE;
+    }
+    return FALSE;
+}
+}  // namespace prof
+
 // ================================================================ XLive core / render
 HRESULT __stdcall XLiveInitializeEx(void* pPii, DWORD dwVersion) {
     T(XLiveInitializeEx);
@@ -688,7 +785,7 @@ void __stdcall XLiveUninitialize() {
     T(XLiveUninitialize);
     EnterCriticalSection(&g_cs); LogSummary("XLiveUninitialize"); LeaveCriticalSection(&g_cs);
 }
-HRESULT __stdcall XLiveRender() { T(XLiveRender); LimitFrame(); return S_OK; }
+HRESULT __stdcall XLiveRender() { T(XLiveRender); prof::Frame(); LimitFrame(); return S_OK; }
 HRESULT __stdcall XLiveOnCreateDevice(void*, void*) { T(XLiveOnCreateDevice); return S_OK; }
 HRESULT __stdcall XLiveOnDestroyDevice() { T(XLiveOnDestroyDevice); return S_OK; }
 HRESULT __stdcall XLiveOnResetDevice(void*) { T(XLiveOnResetDevice); t_next = 0; return S_OK; }
@@ -700,7 +797,7 @@ HRESULT __stdcall XHVCreateEngine(void*, GHandle* phWorkerThread, GPtr* ppEngine
 }
 HRESULT __stdcall XLiveGetUpdateInformation(void*) { T(XLiveGetUpdateInformation); return HrFromWin32(ERROR_NOT_FOUND); }
 HRESULT __stdcall XLiveUpdateSystem(const wchar_t*) { T(XLiveUpdateSystem); return S_FALSE; }
-BOOL __stdcall XLivePreTranslateMessage(const MSG*) { T(XLivePreTranslateMessage); return FALSE; }
+BOOL __stdcall XLivePreTranslateMessage(const prof::G_MSG* m) { T(XLivePreTranslateMessage); return prof::Message(m); }
 BOOL __stdcall XCloseHandle(HANDLE h) {
     const LONG n = T(XCloseHandle);
     EnterCriticalSection(&g_cs);
@@ -738,10 +835,7 @@ DWORD __stdcall XEnumerate(HANDLE hEnum, void* buffer, DWORD cbBuffer, DWORD* pc
 // ================================================================ UI (no Guide: complete at once)
 DWORD __stdcall XShowSigninUI(DWORD, DWORD) {
     T(XShowSigninUI);
-    OnlineTicket ticket{};
-    Service().signIn(ticket);
-    OnlineEvent event{};
-    while (Service().nextEvent(event, ticket) == OnlineResult::ok) Notify(event.id, event.param);   // AlterBSP: XLLNLogin then the same notification
+    if (!prof::g_open && !prof::Open(UserOk(0))) prof::SignInWithoutScreen();   // the screen ends with XN_SYS_SIGNINCHANGED (prof::SignInAs), as AlterBSP's login did
     return 0;
 }
 DWORD __stdcall XShowMessageBoxUI(DWORD, const wchar_t*, const wchar_t*, DWORD, const wchar_t**, DWORD, DWORD, DWORD* pResult,

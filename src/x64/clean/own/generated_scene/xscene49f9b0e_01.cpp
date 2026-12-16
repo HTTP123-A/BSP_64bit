@@ -1,6 +1,7 @@
 // xscene49f9b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene49f9b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene49f9b0e {
 namespace {
@@ -669,6 +670,14 @@ x32::Rep rows[] = {
     {0x4A5C60, "auto_scene", "UnitTraffic_KillInBox", GAME_MEMBER(UnitTraffic_KillInBox)},
     {0x4A6510, "auto_scene", "OwnedPathRuntime_Destruct", GAME_MEMBER(OwnedPathRuntime_Destruct)},
 };
+extern "C" const x32::Fn k3a_0049F9B0 = GAME_MEMBER(TrafficRecord_Construct); extern "C" void k3_0049F9B0(x32::Cpu& c) { k3a_0049F9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0049FA70 = GAME_MEMBER(TrafficRecord_Copy); extern "C" void k3_0049FA70(x32::Cpu& c) { k3a_0049FA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0049FB20 = GAME_MEMBER(PathRuntime_Destruct); extern "C" void k3_0049FB20(x32::Cpu& c) { k3a_0049FB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A5470 = GAME_MEMBER(UnitPathRuntime_Construct); extern "C" void k3_004A5470(x32::Cpu& c) { k3a_004A5470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A5620 = GAME_MEMBER(TrafficManager_BuildRuntime); extern "C" void k3_004A5620(x32::Cpu& c) { k3a_004A5620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A5750 = GAME_MEMBER(function_4A5750); extern "C" void k3_004A5750(x32::Cpu& c) { k3a_004A5750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A5B30 = GAME_MEMBER(function_4A5B30); extern "C" void k3_004A5B30(x32::Cpu& c) { k3a_004A5B30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A6510 = GAME_MEMBER(OwnedPathRuntime_Destruct); extern "C" void k3_004A6510(x32::Cpu& c) { k3a_004A6510(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

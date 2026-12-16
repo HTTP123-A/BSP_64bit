@@ -1,5 +1,6 @@
 // textures.h - textures as the game keeps them: the objects around the Direct3D textures, the cache of loaded files, the atlases (one picture with many small ones) and animated textures.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "resources.h"
 
 namespace game {
@@ -113,7 +114,7 @@ inline constexpr u32 kDeclarationCacheAt = 0x1A60, kTextureCacheAt = 0x1A74, kEf
 inline constexpr int kRendererLoadTexture = 25, kRendererForgetName = 27;                                                                     // functions in its table
 class RendererGuard {                                                     // holds the renderer, when the game draws in a thread of its own
 public:
-    RendererGuard() : isThreaded_(global<u8>(0x108D6DC) != 0) { if (isThreaded_) { renderer_ = renderer(); isHeld_ = call<bool>(0xB33AD0, renderer_); } }
+    RendererGuard() : isThreaded_(global<u8>(0x108D6DC) != 0) { if (isThreaded_) { renderer_ = renderer(); isHeld_ = callVia<bool>(k3_00B33AD0, 0xB33AD0, renderer_); } }
     ~RendererGuard() { if (isThreaded_) call(0xB33B00, renderer_, {isHeld_}); }
     RendererGuard(const RendererGuard&) = delete;
     RendererGuard& operator=(const RendererGuard&) = delete;

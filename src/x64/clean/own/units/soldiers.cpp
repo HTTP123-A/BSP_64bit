@@ -1,5 +1,6 @@
 // soldiers.cpp - the men on deck: their classes come from the script table SoldierClass, each is loaded when the first man of it appears.
 #include "units.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace units {
 namespace {
@@ -81,6 +82,8 @@ static x32::Rep rows[] = {
     {0x4B1120, "units_soldiers", "end_soldier_class", GAME_MEMBER(endSoldierClass)},
     {0x489E80, "units_soldiers", "end_named_class", GAME_MEMBER(endNamedClass)},
 };
+extern "C" const x32::Fn k3a_00489E80 = GAME_MEMBER(endNamedClass); extern "C" void k3_00489E80(x32::Cpu& c) { k3a_00489E80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B1400 = GAME_MEMBER(classOfName); extern "C" void k3_004B1400(x32::Cpu& c) { k3a_004B1400(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_units_soldiers() { return registered; }
 }  // namespace units

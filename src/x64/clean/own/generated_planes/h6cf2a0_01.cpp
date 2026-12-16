@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h6cf2a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6cf2a0 {
 namespace {
@@ -27,6 +28,7 @@ void AirOpsSite_WriteState(AirOpsSite* self, SaveWriter* writer) {
 x32::Rep rows[] = {
     {0x6CF2A0, "auto_planes", "AirOpsSite_WriteState", GAME_MEMBER(AirOpsSite_WriteState)},
 };
+extern "C" const x32::Fn k3a_006CF2A0 = GAME_MEMBER(AirOpsSite_WriteState); extern "C" void k3_006CF2A0(x32::Cpu& c) { k3a_006CF2A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

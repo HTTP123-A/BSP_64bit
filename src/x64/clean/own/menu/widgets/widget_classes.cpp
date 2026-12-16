@@ -1,6 +1,7 @@
 // widget_classes.cpp - the kinds of widgets: their numbers and names, how each is made, copied and deleted, and the pools their memory comes from.
 // The loader of the layout files asks createWidget for a kind; copies are made for rows of lists and for icons on the map.
 #include "../menu.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../scene/pools.h"
 
 namespace menu {
@@ -16,7 +17,7 @@ template <u32 FIRST, u32 COUNT> bool isKindOf(const Widget*, u32 type) {
     for (u32 i = 0; i < COUNT; ++i) if (global<u32>(FIRST + 4 * i) == type) return true;
     return false;
 }
-u32 newTypeNumber() { return field<u32>(call<u8*>(0x6FAC20, 0), 4)++; }
+u32 newTypeNumber() { return field<u32>(callVia<u8*>(k3_006FAC20, 0x6FAC20, 0), 4)++; }
 void nameBaseClass() { call(0xAA8200, 0xF8BC88); }
 struct TypeRecord { u32 type, base, root, name; };
 void nameClass(TypeRecord* record, u8& isNamed, u32 name) {               // type = own number, base = number of Widget
@@ -54,7 +55,7 @@ Widget* createNamedInScene(s32 kind, u32 name, const Widget* from) {      // and
     Widget* w = callRegisters<Widget*>(0xAA6560, kind, from);
     void* model = call<void*>(0xB74EB0, 0x184);
     if (model) model = call<void*>(0xB75030, model, {name});
-    call(0xAA6720, w, {model});
+    callVia<u32>(k3_00AA6720, 0xAA6720, w, {model});
     callVirtual(w, 29);
     return w;
 }
@@ -73,7 +74,7 @@ template <u32 DESTROY, u32 POOL, u32 GIVE, u32 TABLE = 0> Widget* deleteInto(Wid
     return w;
 }
 void destroyAnimated(Widget* w) { w->table = kAnimatedTable; call(kDestroyIcon, w); }
-void destroyCounted(u32* w) { *w = 0xD5C104; call(0xBD30F0, w); }
+void destroyCounted(u32* w) { *w = 0xD5C104; callVia<u32>(k3_00BD30F0, 0xBD30F0, w); }
 u32* deleteCounted(u32* w, u32 how) { destroyCounted(w); if (how & 1) game::release(w); return w; }
 
 // ---- group, clip box: nothing but their children
@@ -92,7 +93,7 @@ Line* constructLine(Line* w) {
 Line* copyLine(Line* w, const Line* from) {
     call(kCopyWidget, w, {from});
     w->table = kLineTable;
-    call(0x79EE20, &w->points, {&from->points});
+    callVia<u32>(k3_0079EE20, 0x79EE20, &w->points, {&from->points});
     return w;
 }
 Line* deleteLine(Line* w, u32 how) {                                      // its points are a std::vector at +EC

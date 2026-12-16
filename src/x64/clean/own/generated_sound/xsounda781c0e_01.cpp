@@ -1,6 +1,7 @@
 // xsounda781c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda781c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsounda781c0e {
 namespace {
@@ -55,6 +56,8 @@ x32::Rep rows[] = {
     {0xA781C0, "auto_sound", "StreamedDialogLogicalProfileB_Construct", GAME_MEMBER(StreamedDialogLogicalProfileB_Construct)},
     {0xA78230, "auto_sound", "LogicalDialogRecord_Assign", GAME_MEMBER(LogicalDialogRecord_Assign)},
 };
+extern "C" const x32::Fn k3a_00A78230 = GAME_MEMBER(LogicalDialogRecord_Assign); extern "C" void k3_00A78230(x32::Cpu& c) { k3a_00A78230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A781C0 = GAME_MEMBER(StreamedDialogLogicalProfileB_Construct); extern "C" void k3_00A781C0(x32::Cpu& c) { k3a_00A781C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

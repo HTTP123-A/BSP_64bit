@@ -1,6 +1,7 @@
 // xsounda77730e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda77730e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsounda77730e {
 namespace {
@@ -108,6 +109,12 @@ x32::Rep rows[] = {
     {0xA77BB0, "auto_sound", "LogicalDialogConfiguration_ClearReferences", GAME_MEMBER(LogicalDialogConfiguration_ClearReferences)},
     {0xA77C10, "auto_sound", "StreamedDialogManager_ClearChannels", GAME_MEMBER(StreamedDialogManager_ClearChannels)},
 };
+extern "C" const x32::Fn k3a_00A77760 = GAME_MEMBER(StreamedDialogManager_SetAllPaused); extern "C" void k3_00A77760(x32::Cpu& c) { k3a_00A77760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A77BB0 = GAME_MEMBER(LogicalDialogConfiguration_ClearReferences); extern "C" void k3_00A77BB0(x32::Cpu& c) { k3a_00A77BB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A77C10 = GAME_MEMBER(StreamedDialogManager_ClearChannels); extern "C" void k3_00A77C10(x32::Cpu& c) { k3a_00A77C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A77730 = GAME_MEMBER(StreamedDialogManager_IsDialogPlaying); extern "C" void k3_00A77730(x32::Cpu& c) { k3a_00A77730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A77840 = GAME_MEMBER(StreamedDialogManager_SetChannelByte4E); extern "C" void k3_00A77840(x32::Cpu& c) { k3a_00A77840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A77860 = GAME_MEMBER(StreamedDialogManager_SetTargetLevel); extern "C" void k3_00A77860(x32::Cpu& c) { k3a_00A77860(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

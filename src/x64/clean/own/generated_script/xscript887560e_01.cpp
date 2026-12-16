@@ -1,6 +1,7 @@
 // xscript887560e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript887560e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript887560e {
 namespace {
@@ -16,6 +17,7 @@ MissionLuaDeferredCall* MissionLuaDeferredCall_CopyArguments(MissionLuaDeferredC
 x32::Rep rows[] = {
     {0x887560, "auto_script", "MissionLuaDeferredCall_CopyArguments", GAME_MEMBER(MissionLuaDeferredCall_CopyArguments)},
 };
+extern "C" const x32::Fn k3a_00887560 = GAME_MEMBER(MissionLuaDeferredCall_CopyArguments); extern "C" void k3_00887560(x32::Cpu& c) { k3a_00887560(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // gun_ring.h - how a captain chooses its course in a gun fight: 60 headings round the ship, each with points for guns, distance, threats and room. "?" = guessed from use.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ship_navigation.h"
 
 namespace game::ai {
@@ -92,6 +93,6 @@ void scoreGuns(GunRing* ring);
 void scoreThreats(GunRing* ring, float seconds);
 void scoreCourse(GunRing* ring, float seconds);
 inline float damageOf(const Unit* unit, FireCase* fire) { return callFloat(0x95EB40, unit, {fire}); }
-inline bool isLedByPlayer(const Ship* ship) { return call<bool>(0x778890, ship); }                                     // ?
+inline bool isLedByPlayer(const Ship* ship) { return callVia<bool>(k3_00778890, 0x778890, ship); }                                     // ?
 inline void look(GunRing* ring, float seconds) { call(0x9F1BC0, ring, {seconds}); }                                    // where the target is, what kind of fight
 }  // namespace game::ai

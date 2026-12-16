@@ -1,6 +1,7 @@
 // xsave7e0d20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave7e0d20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave7e0d20e {
 namespace {
@@ -301,6 +302,12 @@ x32::Rep rows[] = {
     {0x7FC940, "auto_save", "ProfileBonusVector_PushBack", GAME_MEMBER(ProfileBonusVector_PushBack)},
     {0x805020, "auto_save", "ReconDetectionSet_WriteArchive", GAME_MEMBER(ReconDetectionSet_WriteArchive)},
 };
+extern "C" const x32::Fn k3a_007F8980 = GAME_MEMBER(function_7F8980); extern "C" void k3_007F8980(x32::Cpu& c) { k3a_007F8980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F9020 = GAME_MEMBER(ProfileBonusRecord_CopyConstruct); extern "C" void k3_007F9020(x32::Cpu& c) { k3a_007F9020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FA450 = GAME_STDCALL(function_7FA450); extern "C" void k3_007FA450(x32::Cpu& c) { k3a_007FA450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FC370 = GAME_MEMBER(PlayerProfile_CheckpointVehicleClassValid); extern "C" void k3_007FC370(x32::Cpu& c) { k3a_007FC370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FC880 = GAME_MEMBER(function_7FC880); extern "C" void k3_007FC880(x32::Cpu& c) { k3a_007FC880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00805020 = GAME_MEMBER(ReconDetectionSet_WriteArchive); extern "C" void k3_00805020(x32::Cpu& c) { k3a_00805020(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

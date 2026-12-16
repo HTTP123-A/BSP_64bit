@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h4bc580_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4bc580 {
 namespace {
@@ -28,6 +29,7 @@ void Game_BeginFriendsLeaderboardRead(Game* self, s32 view, u32, u32) {
 x32::Rep rows[] = {
     {0x4BC580, "auto_network", "Game_BeginFriendsLeaderboardRead", GAME_MEMBER(Game_BeginFriendsLeaderboardRead)},
 };
+extern "C" const x32::Fn k3a_004BC580 = GAME_MEMBER(Game_BeginFriendsLeaderboardRead); extern "C" void k3_004BC580(x32::Cpu& c) { k3a_004BC580(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

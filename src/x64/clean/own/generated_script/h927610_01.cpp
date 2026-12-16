@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h927610_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h927610 {
 namespace {
@@ -55,6 +56,7 @@ void SentityInitNow(BSP* self, s32 extra) {
 x32::Rep rows[] = {
     {0x927610, "auto_script", "SentityInitNow", GAME_REGISTERS(SentityInitNow)},
 };
+extern "C" const x32::Fn k3a_00927610 = GAME_REGISTERS(SentityInitNow); extern "C" void k3_00927610(x32::Cpu& c) { k3a_00927610(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

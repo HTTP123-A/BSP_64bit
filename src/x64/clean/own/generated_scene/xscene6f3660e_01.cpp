@@ -1,6 +1,7 @@
 // xscene6f3660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene6f3660e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene6f3660e {
 namespace {
@@ -606,6 +607,10 @@ x32::Rep rows[] = {
     {0x6F5460, "auto_scene", "CommandBuilding_HandleMessage", GAME_MEMBER(CommandBuilding_HandleMessage)},
     {0x6F5610, "auto_scene", "CommandBuilding_Construct", GAME_MEMBER(CommandBuilding_Construct)},
 };
+extern "C" const x32::Fn k3a_006F38E0 = GAME_MEMBER(CommandBuilding_RescaleGarrisonArmour); extern "C" void k3_006F38E0(x32::Cpu& c) { k3a_006F38E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F39B0 = GAME_MEMBER(CommandBuilding_AddGarrisonParatrooper); extern "C" void k3_006F39B0(x32::Cpu& c) { k3a_006F39B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F4BA0 = GAME_MEMBER(GarrisonVector_Resize); extern "C" void k3_006F4BA0(x32::Cpu& c) { k3a_006F4BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F5610 = GAME_MEMBER(CommandBuilding_Construct); extern "C" void k3_006F5610(x32::Cpu& c) { k3a_006F5610(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

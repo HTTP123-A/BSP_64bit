@@ -1,6 +1,10 @@
-// weapon_groups.cpp - the player's choice of weapons on a ship, bomber or boat: group 1 to 5 of the guns of his unit (and of the boats of a formation), and the screens that show them.
+// weapon_groups.cpp - the player's choice of weapons on a ship, bomber or boat: group 1 to 7 of the guns of his unit (and of the boats of a formation), and the screens that show them.
+// What a group is (keys, roles, sights, which guns) is the table of weapon_groups.h; this file puts its functions in the game's places.
 #include "../racks/racks_types.h"
 #include "../../shared/strings.h"
+#include "weapon_groups.h"
+#include "target_pick.h"
+#include <cstring>
 
 namespace weapons::groups {
 using namespace weapons::racks;
@@ -12,6 +16,29 @@ constexpr u32 kBomberTable = 0xCEC590, kBomberWatcherTable = 0xCEC578, kGui = 0x
 constexpr u32 kCollectPage = 0x4D6790, kBomberCamera = 0x5198F0;
 }  // namespace hud
 namespace {
+// the game's memory and calls for the functions of weapon_groups.h
+struct GameMemory {
+    struct Result { u32 eax; };
+    static u8 r8(u32 a) { return *reinterpret_cast<const u8*>(static_cast<uintptr_t>(a)); }
+    static u32 r32(u32 a) { return *reinterpret_cast<const u32*>(static_cast<uintptr_t>(a)); }
+    static float rf(u32 a) { return *reinterpret_cast<const float*>(static_cast<uintptr_t>(a)); }
+    static void w32(u32 a, u32 v) { *reinterpret_cast<u32*>(static_cast<uintptr_t>(a)) = v; }
+    static void w8(u32 a, u8 v) { *reinterpret_cast<u8*>(static_cast<uintptr_t>(a)) = v; }
+    static Result call(u32 function, u32 self, const u32* words, int count, int, u32 second = 0) {
+        x32::Cpu& c = *x32::cur();
+        const u32 stack = c.esp, edx = c.edx;
+        c.esp -= 4 + 4 * static_cast<u32>(count);
+        x32::m32(c.esp) = 0xC0DE;
+        for (int i = 0; i < count; ++i) x32::m32(c.esp + 4 + 4 * static_cast<u32>(i)) = words[i];
+        c.ecx = self;
+        c.edx = second;
+        x32::call(c, function);
+        c.esp = stack;
+        c.edx = edx;
+        return {c.eax};
+    }
+};
+GameMemory memory;
 template <class T> T& at(void* object, u32 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(object) + offset); }
 struct UnitWatcher { u32 table, links[3]; u8 isActive, unknown11[3]; Ref<Unit> unit; };
 static_assert(sizeof(UnitWatcher) == 0x18);
@@ -59,7 +86,6 @@ void resize(UnitList* list, s32 wanted) {
 }
 
 // ---- the screen
-constexpr int kGroups = 6;                                                // 0 = none
 struct Screen {
     u8 unknown00[5];
     u8 givesHints, unknown06[2];
@@ -86,39 +112,85 @@ bool hasMine(const Unit* unit, s32 role) { return call<bool>(hud::kIsMine, unit,
 void takeRoles(const Unit* unit, u32 roles, s32 player) { call(hud::kTakeRoles, unit, {roles, player}); }
 bool anyHasGroup(const Screen* s, s32 group) { return call<bool>(hud::kAnyHasGroup, s, {group}); }
 // the stations of a unit that a group needs
-u32 rolesOf(s32 group) {
-    constexpr u32 kRoles[kGroups] = {0, 4, 4 | 8, 0x10, 0x20, 0x80};
-    return group > 0 && group < kGroups ? kRoles[group] : 0;
-}
-bool iServe(const Screen* s, const Unit* unit) {
-    switch (s->group) {
-        case 0: return true;
-        case 1: return hasMine(unit, 2);
-        case 2: return hasMine(unit, 2) || hasMine(unit, 3);
-        case 3: return hasMine(unit, 4);
-        case 4: return hasMine(unit, 5);
-        case 5: return hasMine(unit, 7);
-        default: return false;
-    }
-}
+u32 rolesOf(s32 group) { const weapon_groups::GroupRow* r = weapon_groups::rowOf(group); return r ? r->roleBits : 0; }
+bool iServe(const Screen* s, const Unit* unit) { return weapon_groups::holdsOnUnit(memory, addressOf(unit), s->group); }
 bool iServeAny(const Screen* s, s32 role) {
     for (s32 i = 0; i < s->units.count; ++i) if (unitOf(s, i) && hasMine(unitOf(s, i), role)) return true;
     return false;
 }
-void change(Screen* s, s32 group) {
-    call(hud::kGiveAll, s, {0});
-    s->group = group;
-    call(hud::kGiveAll, s, {1});
-    call(hud::kHint, s);
-}
-void select(Screen* s, s32 group) { if (s->group != group && anyHasGroup(s, group)) change(s, group); }
+bool holdsGroup(const Screen* s) { return weapon_groups::holdsOnScreen(memory, addressOf(s)); }
+void select(Screen* s, s32 group) { weapon_groups::selectGroup(memory, addressOf(s), group); }
 void step(Screen* s, u32 forwards, u32) {                                 // to the next group that one of the units has
     if (s->units.count <= 0 || !unitOf(s, 0)) return;                     // the game reads the first unit of an empty list
-    bool has[kGroups] = {}, any = false;
-    for (s32 g = 1; g < kGroups; ++g) any |= has[g] = anyHasGroup(s, g);
-    s32 group = any ? s->group : 0;
-    if (any) do group = (group + ((forwards & 0xFF) ? 1 : kGroups - 1)) % kGroups; while (group < 0 || !has[group]);
-    if (group != s->group) change(s, group);
+    weapon_groups::stepGroup(memory, addressOf(s), forwards);
+}
+bool hasGroup(const Unit* unit, s32 group) { return weapon_groups::hasGroup(memory, addressOf(unit), static_cast<u32>(group)); }
+void setUnitRoles(const Screen* s, const Unit* unit, u32 on) { weapon_groups::setUnitGroupRoles(memory, addressOf(s), addressOf(unit), on); }
+void updateSight(const Screen* s) { weapon_groups::updateSight(memory, addressOf(s)); }
+
+// ---- the missile groups in the game's own functions (thiscall; x32::core_fn = the game's version)
+constexpr u32 kAcceptsGun = game::exe::fn::unit::gunAimAcceptsDevice, kApplyAim = game::exe::fn::unit::applyGunAim, kUpdateScreen = game::exe::fn::weaponGroups::update;
+// 00954210 Unit_GunAimMessageAcceptsDevice(type, gun), ret 8: a missile launcher answers only to its group, and there only for the chosen type
+void acceptsGun(x32::Cpu& c) {
+    if (const u32 gun = x32::m32(c.esp + 8))
+        if (const int answer = weapon_groups::missileAccepts(memory, gun); answer >= 0) {
+            c.eax = (c.eax & ~0xFFu) | static_cast<u32>(answer);
+            c.esp += 12;
+            return;
+        }
+    x32::core_fn(kAcceptsGun)(c);
+}
+// 00959C20 Unit_ApplyGunAimMessage(message), ret 4: group 6 / 7 = the game's function once per launcher kind (as 2, 3, 4)
+void applyAim(x32::Cpu& c) {
+    const u32 stack = c.esp, unit = c.ecx, edx = c.edx, message = x32::m32(c.esp + 4), group = x32::m32(message + 0x1C);
+    if (!weapon_groups::isMissileGroup(group)) { x32::core_fn(kApplyAim)(c); return; }
+    bool ran = false;
+    weapon_groups::applyMissileAim(memory, unit, message, group, [&] {
+        c.esp = stack;
+        c.ecx = unit;
+        c.edx = edx;
+        x32::core_fn(kApplyAim)(c);
+        ran = true;
+    });
+    if (!ran) c.esp = stack + 8;
+}
+// 005484F0 HudWeaponGroupScreen_Update: keys 5 / 6 choose group 6 / 7, the same key again or G the next missile type; then the game's update
+void missileKeys(u32 s) {
+    using weapon_groups::at::screenUnitCount;
+    if (!memory.r32(s + 0x40) || !memory.r32(s + screenUnitCount)) return;   // the first tests of 5484F0
+    const u32 lead = weapon_groups::unitAt(memory, s, 0);
+    if (!lead || !memory.r32(weapon_groups::calls::player) || !weapon_groups::callAl(memory, weapon_groups::calls::isMine, lead, {0})) return;
+    const u32 game = memory.r32(weapon_groups::calls::gameSession);
+    const auto pressed = [&](u32 action) { return weapon_groups::callAl(memory, weapon_groups::calls::wasPressed, game, {action}) != 0; };
+    const u32 current = memory.r32(s + weapon_groups::at::screenGroup);
+    for (const weapon_groups::GroupRow& r : weapon_groups::kGroups)
+        if (weapon_groups::isMissileGroup(static_cast<u32>(r.group)) && pressed(r.keyAction)) {
+            if (current == static_cast<u32>(r.group)) weapon_groups::cycleType(memory, s, current);
+            else weapon_groups::selectGroup(memory, s, static_cast<s32>(r.group));
+            x32::glog("weapon groups: key %u -> group %u, type %d", r.keyAction, memory.r32(s + weapon_groups::at::screenGroup),
+                      weapon_groups::chosenType(memory, lead, memory.r32(s + weapon_groups::at::screenGroup)));
+            return;
+        }
+    if (weapon_groups::isMissileGroup(current) && pressed(weapon_groups::kCycleMissileAction)) {
+        weapon_groups::cycleType(memory, s, current);
+        x32::glog("weapon groups: G -> group %u, type %d", current, weapon_groups::chosenType(memory, lead, current));
+    }
+}
+// key X: the unit under the crosshair becomes the target (target_pick.h; right click still cycles)
+void pickKey() {
+    const u32 game = memory.r32(weapon_groups::calls::gameSession);
+    if (!game || !weapon_groups::callAl(memory, weapon_groups::calls::wasPressed, game, {target_pick::kPickAction})) return;
+    target_pick::OrderRecord record{};
+    const u32 target = target_pick::pickUnderCrosshair(memory, addressOf(&record));
+    x32::glog("target pick: X -> %08X", target);
+}
+void updateScreen(x32::Cpu& c) {
+    const u32 ecx = c.ecx, edx = c.edx;
+    pickKey();
+    missileKeys(ecx);
+    c.ecx = ecx;
+    c.edx = edx;
+    x32::core_fn(kUpdateScreen)(c);
 }
 void release(Screen* s) {                                                 // the player leaves: the guns are the crew's again
     for (s32 i = 0; i < s->units.count; ++i)
@@ -243,11 +315,27 @@ x32::Rep rows[] = {
     ROW(0x5460A0, "beginPlain", beginPlain), ROW(0x546310, "beginUnit", beginUnit), ROW(0x545F50, "copyPlain", copyPlain), ROW(0x545600, "endUnit", end<hud::kGroupWatcherTable>), ROW(0x545550, "endCamera", end<hud::kCameraTable>),
     ROW(0x546370, "reserve", reserve), ROW(0x546730, "append", append), ROW(0x5467B0, "resize", resize),
     ROW(0x545370, "iServe", iServe), ROW(0x545B80, "iServeAny", iServeAny), ROW(0x5484B0, "select", select), ROW(0x548410, "step", step), ROW(0x5470C0, "release", release),
+    ROW(0x545E50, "holdsGroup", holdsGroup), ROW(0x9542B0, "hasGroup", hasGroup), ROW(0x545410, "setUnitRoles", setUnitRoles), ROW(0x548300, "updateSight", updateSight),
+    {kAcceptsGun, "weapon_groups", "acceptsGun", acceptsGun}, {kApplyAim, "weapon_groups", "applyAim", applyAim}, {kUpdateScreen, "weapon_groups", "missileKeys", updateScreen},
     ROW(0x549260, "bind", bind), ROW(0x549430, "rebind", rebind), ROW(0x549200, "onEvent", onEvent), ROW(0x5452B0, "turnCamera", turnCamera), ROW(0x545270, "resetCamera", resetCamera),
     ROW(0x545360, "suspend", suspend), ROW(0x545AC0, "resume", resume), {0x545750, "weapon_groups", "red", GAME_STDCALL(red)},
     ROW(0x519120, "enterBomber", enterBomber), ROW(0x519160, "leaveBomber", leaveBomber), ROW(0x519B00, "bindBomber", bindBomber), ROW(0x519830, "beginBomberScreen", beginBomberScreen),
     ROW(0x5193D0, "endBomberScreen", endBomberScreen), ROW(0x519D40, "collectPages", collectPages),
 };
 const bool installed = game::install(rows);
+// 545410 was auto_ai's (generated_ai/xai536800e_01.cpp, row removed there): a replace.ini that switches auto_ai switches this row too
+const bool movedFromAutoAi = (x32::rep_came_from(game::exe::fn::weaponGroups::setUnitGroupRoles, "auto_ai"), true);
 }  // namespace
 }  // namespace weapons::groups
+
+namespace weapon_groups {
+const char* missileHudText(u32 screen) {
+    const u32 group = weapons::groups::memory.r32(screen + at::screenGroup);
+    if (!isMissileGroup(group)) return nullptr;
+    const u32 unit = weapons::groups::memory.r32(screen + at::screenUnitCount) ? unitAt(weapons::groups::memory, screen, 0) : 0;
+    const char* line = missileLine(weapons::groups::memory, unit, group);
+    static char said[96];
+    if (line && std::strcmp(line, said) != 0) { strncpy_s(said, line, _TRUNCATE); x32::glog("weapon groups: HUD line \"%s\"", line); }
+    return line;
+}
+}  // namespace weapon_groups

@@ -1,6 +1,7 @@
 // xsharedbe2c50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsharedbe2c50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsharedbe2c50e {
 namespace {
@@ -207,6 +208,10 @@ x32::Rep rows[] = {
     {0xBE94F0, "auto_mixed", "DebugFeatureOwner_ConstructEmpty", GAME_MEMBER(DebugFeatureOwner_ConstructEmpty)},
     {0xBEA780, "auto_mixed", "TypeInfo_InitializeRoot", GAME_MEMBER(TypeInfo_InitializeRoot)},
 };
+extern "C" const x32::Fn k3a_00BE2DA0 = GAME_MEMBER(FrameJobPool_StopWorkers); extern "C" void k3_00BE2DA0(x32::Cpu& c) { k3a_00BE2DA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE3040 = GAME_MEMBER(FrameJobPool_Construct); extern "C" void k3_00BE3040(x32::Cpu& c) { k3a_00BE3040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE30C0 = GAME_MEMBER(FrameJobPool_Destroy); extern "C" void k3_00BE30C0(x32::Cpu& c) { k3a_00BE30C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BEA780 = GAME_MEMBER(TypeInfo_InitializeRoot); extern "C" void k3_00BEA780(x32::Cpu& c) { k3a_00BEA780(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

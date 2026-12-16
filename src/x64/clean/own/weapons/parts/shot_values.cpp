@@ -7,9 +7,9 @@ using namespace weapons::racks;
 using game::String; using game::u16;
 namespace calls {
 using namespace weapons::racks::calls;
-constexpr u32 kShow = 0xB6DA70, kSetTrigger = 0x72D2C0, kWorthAShot = 0x72F6E0, kIsLocalRole = 0x927F30, kRampThroughTwo = 0x419010, kCurrentOrder = 0x71BE40, kAppendMuzzle = 0x4215D0;
-constexpr u32 kShotKindNames = 0xE08E58, kTargetOrders = 0xE092C8, kTargetRanks = 0xE19BF8, kFlightWait = 0x9BE3E0, kRocketWait = 0x99B720, kTraceLine = 0x864680, kRoleOf = 0x927F30;
-constexpr u32 kSelectMode = 0x72D5B0, kSetAngles = 0x85B0F0, kFlakOrderTable = 0xCFE4F8, kFirstOnLine = 0x98ADD0, kSpatialIndex = 0x42E630, kTurnVector = 0x85C3F0;
+constexpr u32 kShow = game::exe::fn::node::setVisibility, kSetTrigger = game::exe::fn::gun::setTrigger, kWorthAShot = game::exe::fn::gun::worthAShot, kIsLocalRole = game::exe::fn::unit::isLocalPlayersRole, kRampThroughTwo = game::exe::fn::math::rampThroughTwo, kCurrentOrder = game::exe::fn::director::currentOrder, kAppendMuzzle = game::exe::fn::effect::appendMuzzle;
+constexpr u32 kShotKindNames = game::exe::var::shotKindNames, kTargetOrders = game::exe::var::targetOrders, kTargetRanks = game::exe::var::targetRanks, kFlightWait = game::exe::fn::shot::flightWait, kRocketWait = game::exe::fn::shot::rocketWait, kTraceLine = game::exe::fn::hit::traceLine, kRoleOf = game::exe::fn::unit::isLocalPlayersRole;
+constexpr u32 kSelectMode = game::exe::fn::gun::selectMode, kSetAngles = game::exe::fn::turningGun::setAngles, kFlakOrderTable = game::exe::vtable::FlakOrder, kFirstOnLine = game::exe::fn::hit::lineThroughTree, kSpatialIndex = game::exe::fn::hit::space, kTurnVector = game::exe::fn::turningGun::turnVector;
 }  // namespace calls
 namespace {
 template <class T> T& at(void* object, u32 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(object) + offset); }
@@ -60,7 +60,7 @@ void rocketLeaves(Bomb* rocket, const Entity* plane, u32) {               // sta
     rocket->flight.velocity = *callVirtual<const Vec3*>(plane, 13, {&room});
 }
 void bombLeaves(Bomb* bomb, Entity* carrier, Matrix* start) {             // a fast plane throws it down a little, and it points where it flies
-    constexpr s32 kPlaneKind = 15;
+    constexpr s32 kPlaneKind = kinds::kPlane;
     constexpr float kSlow = 1.38888896f;
     Vec3 room;
     const bool isFastPlane = carrier->isKindOf(kPlaneKind) && callVirtualFloat(carrier, 14) > kSlow;

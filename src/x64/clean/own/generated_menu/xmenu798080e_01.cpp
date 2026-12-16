@@ -1,6 +1,7 @@
 // xmenu798080e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu798080e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu798080e {
 namespace {
@@ -317,6 +318,12 @@ x32::Rep rows[] = {
     {0x79A190, "auto_menu", "MovieCameraTrack_Destruct", GAME_MEMBER(MovieCameraTrack_Destruct)},
     {0x79D020, "auto_menu", "HudMovieCamera_Construct", GAME_MEMBER(HudMovieCamera_Construct)},
 };
+extern "C" const x32::Fn k3a_00798080 = GAME_MEMBER(MovieCameraTrack_PairKeyframe); extern "C" void k3_00798080(x32::Cpu& c) { k3a_00798080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00798C40 = GAME_MEMBER(function_798C40); extern "C" void k3_00798C40(x32::Cpu& c) { k3a_00798C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00799B00 = GAME_MEMBER(MovieCameraKeyframe_Construct); extern "C" void k3_00799B00(x32::Cpu& c) { k3a_00799B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00799D70 = GAME_MEMBER(MovieCameraKeyframe_SetEntity); extern "C" void k3_00799D70(x32::Cpu& c) { k3a_00799D70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00799DE0 = GAME_MEMBER(MovieKeyframe_SetModifier); extern "C" void k3_00799DE0(x32::Cpu& c) { k3a_00799DE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079A190 = GAME_MEMBER(MovieCameraTrack_Destruct); extern "C" void k3_0079A190(x32::Cpu& c) { k3a_0079A190(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

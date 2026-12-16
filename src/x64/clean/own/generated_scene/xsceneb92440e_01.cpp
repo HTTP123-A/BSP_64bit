@@ -1,6 +1,7 @@
 // xsceneb92440e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneb92440e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneb92440e {
 namespace {
@@ -262,6 +263,14 @@ x32::Rep rows[] = {
     {0xB985D0, "auto_scene", "Vector20_Reserve", GAME_MEMBER(Vector20_Reserve)},
     {0xB986F0, "auto_scene", "Vector20_Resize", GAME_MEMBER(Vector20_Resize)},
 };
+extern "C" const x32::Fn k3a_00B92440 = GAME_MEMBER(ReserveNativeAnimationValues); extern "C" void k3_00B92440(x32::Cpu& c) { k3a_00B92440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B926E0 = GAME_MEMBER(AssignNativeAnimationValues); extern "C" void k3_00B926E0(x32::Cpu& c) { k3a_00B926E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B928B0 = GAME_MEMBER(DestroyNativeAnimationRecord); extern "C" void k3_00B928B0(x32::Cpu& c) { k3a_00B928B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B92A50 = GAME_MEMBER(CopyNativeAnimationRecord); extern "C" void k3_00B92A50(x32::Cpu& c) { k3a_00B92A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B92AE0 = GAME_MEMBER(ReserveNativeAnimationRecords); extern "C" void k3_00B92AE0(x32::Cpu& c) { k3a_00B92AE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B976A0 = GAME_MEMBER(Vector14_Assign); extern "C" void k3_00B976A0(x32::Cpu& c) { k3a_00B976A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B985D0 = GAME_MEMBER(Vector20_Reserve); extern "C" void k3_00B985D0(x32::Cpu& c) { k3a_00B985D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B986F0 = GAME_MEMBER(Vector20_Resize); extern "C" void k3_00B986F0(x32::Cpu& c) { k3a_00B986F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

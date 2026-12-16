@@ -1,6 +1,7 @@
 // xscene469300e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene469300e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene469300e {
 namespace {
@@ -335,6 +336,9 @@ x32::Rep rows[] = {
     {0x46AAB0, "auto_scene", "SceneDatabase_ResolveDeferredReferences", GAME_MEMBER(SceneDatabase_ResolveDeferredReferences)},
     {0x46B680, "auto_scene", "SceneDatabase_ClearHiddenRecords", GAME_MEMBER(SceneDatabase_ClearHiddenRecords)},
 };
+extern "C" const x32::Fn k3a_004693C0 = GAME_MEMBER(SceneHiddenEntityRecord_Construct); extern "C" void k3_004693C0(x32::Cpu& c) { k3a_004693C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0046A9F0 = GAME_MEMBER(SceneDatabase_ClearPendingReferences); extern "C" void k3_0046A9F0(x32::Cpu& c) { k3a_0046A9F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0046AAB0 = GAME_MEMBER(SceneDatabase_ResolveDeferredReferences); extern "C" void k3_0046AAB0(x32::Cpu& c) { k3a_0046AAB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

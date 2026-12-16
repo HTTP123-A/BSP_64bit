@@ -1,6 +1,7 @@
 // xshared657465m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared657465m_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared657465m {
@@ -39,6 +40,7 @@ x32::Rep rows[] = {
     {0x657465, "auto_mixed", "sub_657465", enter_657465},
     {0x65BE80, "auto_mixed", "HudSupportManagerScreen_SetTrackedUnitTarget", GAME_MEMBER(HudSupportManagerScreen_SetTrackedUnitTarget)},
 };
+extern "C" const x32::Fn k3a_0065BE80 = GAME_MEMBER(HudSupportManagerScreen_SetTrackedUnitTarget); extern "C" void k3_0065BE80(x32::Cpu& c) { k3a_0065BE80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

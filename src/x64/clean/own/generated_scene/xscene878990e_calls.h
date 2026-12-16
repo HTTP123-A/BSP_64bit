@@ -1,6 +1,7 @@
 // xscene878990e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene878990e_types.h"
 
 namespace game::xscene878990e {
@@ -27,27 +28,27 @@ inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return call<s32>(0x
 inline bool VFS_ResolveExistingName(Word self, Word a1) { return call<bool>(0xBDF4C0, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 strstr(Word a1, Word a2) { return call<s32>(0xBF9440, 0, {a1, a2}); }
-inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x408120, self, {a1, a2, a3}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline s32 NativeString_AssignHeader(Word self, Word a1) { return call<s32>(0x425F40, self, {a1}); }
+inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, 0x425F40, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
 inline s32 LuaObjectVector_Tidy(Word self) { return call<s32>(0x441210, self); }
 inline s32 LuaReader_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4425C0, self, {a1, a2, a3, a4, a5}); }
 inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(0x469840, self, {a1, a2, a3}); }
-inline s32 Resource_LoadWithGameFactory(Word self) { return call<s32>(0x7188A0, self); }
+inline s32 Resource_LoadWithGameFactory(Word self) { return callVia<s32>(k3_007188A0, 0x7188A0, self); }
 inline s32 DecalList_AddDecal(Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(0x7407C0, {{&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
-inline s32 UnitInstance_OnKilledLua(Word self) { return call<s32>(0x77D270, self); }
+inline s32 UnitInstance_OnKilledLua(Word self) { return callVia<s32>(k3_0077D270, 0x77D270, self); }
 inline s32 UnitOwnerEntity_Destruct(Word self) { return call<s32>(0x77E380, self); }
 inline s32 UnitOwnerEntity_Construct(Word self, Word a1) { return call<s32>(0x77EED0, self, {a1}); }
 inline s32 NetEntity_ReadReplicationState(Word self) { return call<s32>(0x77FAD0, self); }
 inline s32 UnitTickElement_Destruct(Word self) { return call<s32>(0x875490, self); }
-inline s32 TickRegistration_Construct(Word self, Word a1, Word a2) { return call<s32>(0x875890, self, {a1, a2}); }
+inline s32 TickRegistration_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00875890, 0x875890, self, {a1, a2}); }
 inline s32 UnitInstance_SetModelGroupState(Word self, Word a1) { return call<s32>(0x876EC0, self, {a1}); }
 inline s32 STL_DamageableFrameTree_Advance(Word self) { return call<s32>(0x8772B0, self); }
-inline s32 UnitTickableEntity_SetSceneNodesVisible(Word self, Word a1) { return call<s32>(0x8781F0, self, {a1}); }
+inline s32 UnitTickableEntity_SetSceneNodesVisible(Word self, Word a1) { return callVia<s32>(k3_008781F0, 0x8781F0, self, {a1}); }
 inline s32 DamageableClass_LoadModelResource(Word self, Word ebx_, Word a1) { return callWith<s32>(0x879590, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 DamageableClass_ReleaseOwnerRows(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x87AB30, self, edx_, {a1, a2}); }
+inline s32 DamageableClass_ReleaseOwnerRows(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0087AB30, 0x87AB30, self, edx_, {a1, a2}); }
 inline s32 function_87B840(Word self, Word a1) { return call<s32>(0x87B840, self, {a1}); }
-inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return call<s32>(0x9238A0, self, {a1}); }
+inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, 0x9238A0, self, {a1}); }
 }
 }

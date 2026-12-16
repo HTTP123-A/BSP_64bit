@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "h9bcb70_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9bcb70 {
 namespace {
@@ -16,6 +17,7 @@ void BotApproachMoveOnPath_Destroy(BotApproachMoveOnPath* self) {
 x32::Rep rows[] = {
     {0x9BCB70, "auto_ai", "BotApproachMoveOnPath_Destroy", GAME_MEMBER(BotApproachMoveOnPath_Destroy)},
 };
+extern "C" const x32::Fn k3a_009BCB70 = GAME_MEMBER(BotApproachMoveOnPath_Destroy); extern "C" void k3_009BCB70(x32::Cpu& c) { k3a_009BCB70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

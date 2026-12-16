@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h958f10_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h958f10 {
 namespace {
@@ -14,6 +15,7 @@ Object_2* function_958F10(Object_1* self, Object_2* object, s32 arg2, s32 arg3, 
 x32::Rep rows[] = {
     {0x958F10, "auto_effects", "function_958F10", GAME_MEMBER(function_958F10)},
 };
+extern "C" const x32::Fn k3a_00958F10 = GAME_MEMBER(function_958F10); extern "C" void k3_00958F10(x32::Cpu& c) { k3a_00958F10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

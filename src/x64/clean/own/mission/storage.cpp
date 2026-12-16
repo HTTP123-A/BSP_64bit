@@ -2,6 +2,7 @@
 // A file is a row of packed blocks: 4 bytes length and zlib data of at most 64 KB text; the first 6 bytes of each block are changed by a mask.
 // A file that starts with Opti, Play, BSP_ or Save is plain text: players may write such files by hand.
 #include "storage.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "files.h"
 
 namespace mission {
@@ -203,6 +204,10 @@ x32::Rep rows[] = {
     {0xBD3EC0, "mission_storage", "Storage::loadFile", GAME_METHOD(&Storage::loadFile)},
     {0xBD3470, "mission_storage", "Storage::runFile", GAME_METHOD(&Storage::runFile)},
 };
+extern "C" const x32::Fn k3a_00BD3450 = GAME_MEMBER(checkAgain); extern "C" void k3_00BD3450(x32::Cpu& c) { k3a_00BD3450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD3E10 = GAME_METHOD(&Storage::requestWrite); extern "C" void k3_00BD3E10(x32::Cpu& c) { k3a_00BD3E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD49B0 = GAME_MEMBER(appendText); extern "C" void k3_00BD49B0(x32::Cpu& c) { k3a_00BD49B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD3550 = GAME_METHOD(&Storage::setAnswer); extern "C" void k3_00BD3550(x32::Cpu& c) { k3a_00BD3550(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

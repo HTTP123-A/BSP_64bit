@@ -1,5 +1,6 @@
 // path_nodes.cpp - the planned way of a ship: linking its points, choosing at forks, cutting what is not needed.
 #include "ship_navigation.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <vector>
 
 namespace game::ai {
@@ -60,8 +61,8 @@ bool passesOnPositiveSide(const PathPlan* plan) { return passes(plan, 1); }
 namespace {
 void findCornerRecord(PathNode* node) {
     if (node->cornerRecord || !node->zone || node->corner < 0) return;
-    node->cornerRecord.address = call(0x417610, node->zone, {node->corner + (node->side < 0 ? 1 : 0)});
-    call(0x423190, node->zone, {node->cornerRecord});
+    node->cornerRecord.address = callVia<u32>(k3_00417610, 0x417610, node->zone, {node->corner + (node->side < 0 ? 1 : 0)});
+    callVia<u32>(k3_00423190, 0x423190, node->zone, {node->cornerRecord});
 }
 // a corner in a way without a fork moves away from its zone by the room that the ship needs there
 bool moveFromCorner(PathNode* node, float roomPositive, float roomNegative) {
@@ -70,7 +71,7 @@ bool moveFromCorner(PathNode* node, float roomPositive, float roomNegative) {
     const bool hasOneBefore = !node->before != !node->beforeOther, hasOneBehind = !node->next != !node->other;
     if (!node->zone || node->side == 0 || !hasOneBefore || !hasOneBehind) return false;
     Point room;
-    node->place = *call<const Point*>(0x423520, node->zone, {&room, node->corner + (node->side < 0 ? 1 : 0), node->side > 0 ? roomPositive : roomNegative});
+    node->place = *callVia<const Point*>(k3_00423520, 0x423520, node->zone, {&room, node->corner + (node->side < 0 ? 1 : 0), node->side > 0 ? roomPositive : roomNegative});
     return true;
 }
 
@@ -179,6 +180,15 @@ x32::Rep rows[] = {
     {0x9D9D40, "ai_ships", "clearPlan", GAME_MEMBER(clearPlan)},
     {0x9D9DE0, "ai_ships", "corridorChanged", GAME_MEMBER(corridorChanged)},
 };
+extern "C" const x32::Fn k3a_009D58F0 = GAME_MEMBER(findCornerRecord); extern "C" void k3_009D58F0(x32::Cpu& c) { k3a_009D58F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D5A20 = GAME_MEMBER(isComplete); extern "C" void k3_009D5A20(x32::Cpu& c) { k3a_009D5A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D9550 = GAME_MEMBER(keepBestWay); extern "C" void k3_009D9550(x32::Cpu& c) { k3a_009D9550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D96A0 = GAME_MEMBER(dropNeedless); extern "C" void k3_009D96A0(x32::Cpu& c) { k3a_009D96A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D9D40 = GAME_MEMBER(clearPlan); extern "C" void k3_009D9D40(x32::Cpu& c) { k3a_009D9D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D5930 = GAME_MEMBER(choose); extern "C" void k3_009D5930(x32::Cpu& c) { k3a_009D5930(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D9150 = GAME_MEMBER(constructNode); extern "C" void k3_009D9150(x32::Cpu& c) { k3a_009D9150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D9230 = GAME_MEMBER(linkNext); extern "C" void k3_009D9230(x32::Cpu& c) { k3a_009D9230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D9DE0 = GAME_MEMBER(corridorChanged); extern "C" void k3_009D9DE0(x32::Cpu& c) { k3a_009D9DE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

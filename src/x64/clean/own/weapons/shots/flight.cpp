@@ -1,5 +1,6 @@
 // flight.cpp - the way of bullets, bombs, torpedoes and rockets: the fixed steps, the places between two steps, trails and motors.
 #include <cstring>
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "shots_types.h"
 
 namespace weapons::shots {
@@ -205,7 +206,7 @@ float secondsToRange(const Bomb* rocket, float range) {
 struct Homing { Watcher target; Vec3 place; float seconds; };
 FIELD_AT(Homing, place, 0x18);
 void setHomingTarget(Homing* homing, Entity* target, const Vec3* place, float seconds) {
-    constexpr s32 kUnitKind = 5;
+    constexpr s32 kUnitKind = kinds::kUnit;
     if (target && target->isKindOf(kUnitKind)) {
         watch(&homing->target, target);
         homing->place = *place;
@@ -222,20 +223,22 @@ s32 deriveRange(ShotClass* cls) {
     if (cls->rangeIsKnown) return 1;
     cls->rangeIsKnown = 1;
     const s32 kind = cls->kind;
-    if (kind >= 4 && kind <= 7) {                                         // shells: thrown at 45 degrees they get exactly that far
+    constexpr float kMediumShellDamage = 75.0f, kHeavyShellDamage = 150.0f;   // the larger of least damage and least armour damage
+    constexpr float kDepthChargeRange = 240.0f, kOtherRange = 3000.0f;  // metres
+    if (kind >= kArtilleryShell && kind <= kHeavyShell) {                 // shells: thrown at 45 degrees they get exactly that far
         const float speed = std::sqrt(cls->givenRange * kGravity);
         cls->range = cls->givenRange;
         cls->timeScale = cls->speed / speed;
         cls->speed = speed;
-    } else if (kind == 1 || kind == 2 || kind == 3 || kind == 0x10) {
+    } else if (kind == kMachineGunShot || kind == kMachineGunShotAgainstShips || kind == kMachineGunShotAgainstPlanes || kind == kFlakShot) {
         if (cls->givenRange > 0.0f) cls->seconds = cls->givenRange / cls->speed;
         cls->range = cls->seconds * cls->speed;
-    } else cls->range = kind == 11 ? 240.0f : 3000.0f;
+    } else cls->range = kind == kDepthChargeShot ? kDepthChargeRange : kOtherRange;
 
-    if (kind == 1) cls->kind = cls->name && std::strstr(cls->name.get(), "AA") ? 3 : 2;                                              // machine guns: 3 = against aircraft, by the name
-    if (kind == 4) {                                                      // shells: light, medium, heavy, by what they do
+    if (kind == kMachineGunShot) cls->kind = cls->name && std::strstr(cls->name.get(), "AA") ? kMachineGunShotAgainstPlanes : kMachineGunShotAgainstShips;                                              // machine guns: 3 = against aircraft, by the name
+    if (kind == kArtilleryShell) {                                                      // shells: light, medium, heavy, by what they do
         const float damage = std::max(cls->damageMin, cls->armourMin);
-        cls->kind = damage < 75.0f ? 5 : damage < 150.0f ? 6 : 7;
+        cls->kind = damage < kMediumShellDamage ? kLightShell : damage < kHeavyShellDamage ? kMediumShell : kHeavyShell;
     }
     return 1;
 }
@@ -274,6 +277,18 @@ x32::Rep rows[] = {
     {0x855B30, "weapon_flight", "placeTorpedo", GAME_MEMBER(placeTorpedo)},
     {0x855C20, "weapon_flight", "isShorterThan", GAME_MEMBER(isShorterThan)},
 };
+extern "C" const x32::Fn k3a_006E0B40 = GAME_MEMBER(setVisible); extern "C" void k3_006E0B40(x32::Cpu& c) { k3a_006E0B40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E0CD0 = GAME_MEMBER(trailEnd); extern "C" void k3_006E0CD0(x32::Cpu& c) { k3a_006E0CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E1010 = GAME_MEMBER(settleBomb); extern "C" void k3_006E1010(x32::Cpu& c) { k3a_006E1010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E1CD0 = GAME_MEMBER(startMotor); extern "C" void k3_006E1CD0(x32::Cpu& c) { k3a_006E1CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E2220 = GAME_MEMBER(placeBomb); extern "C" void k3_006E2220(x32::Cpu& c) { k3a_006E2220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E6410 = GAME_MEMBER(leaveWater); extern "C" void k3_006E6410(x32::Cpu& c) { k3a_006E6410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E6900 = GAME_MEMBER(ageOwner); extern "C" void k3_006E6900(x32::Cpu& c) { k3a_006E6900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00809E10 = GAME_MEMBER(secondsToRange); extern "C" void k3_00809E10(x32::Cpu& c) { k3a_00809E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080AA20 = GAME_MEMBER(setHomingTarget); extern "C" void k3_0080AA20(x32::Cpu& c) { k3a_0080AA20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E2890 = GAME_MEMBER(bombSpeed); extern "C" void k3_006E2890(x32::Cpu& c) { k3a_006E2890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E7CD0 = GAME_MEMBER(bulletSpeed); extern "C" void k3_006E7CD0(x32::Cpu& c) { k3a_006E7CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00855C20 = GAME_MEMBER(isShorterThan); extern "C" void k3_00855C20(x32::Cpu& c) { k3a_00855C20(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::shots

@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h94ec70_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h94ec70 {
 namespace {
@@ -31,6 +32,7 @@ Object_1* split_command_line(Object_1* parts, Object_2* line, s32 separators) {
 x32::Rep rows[] = {
     {0x94EC70, "auto_mixed", "split_command_line", GAME_REGISTERS(split_command_line)},
 };
+extern "C" const x32::Fn k3a_0094EC70 = GAME_REGISTERS(split_command_line); extern "C" void k3_0094EC70(x32::Cpu& c) { k3a_0094EC70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

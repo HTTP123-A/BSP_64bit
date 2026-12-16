@@ -1,5 +1,6 @@
 // listbox.cpp - lists of rows: which row is chosen, which can be chosen, showing and moving rows. A row is a widget; its userData says what it stands for.
 #include "list_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -43,7 +44,7 @@ void enableRow(ListBox* w, s32 index, bool on) {
     Rows::Node* node = nodeAt(w, index);
     if (node != w->rows.head.get()) node->value->isDisabled = !on;
 }
-void addRow(ListBox* w, Widget* row, u32 data, u32 a, u32 b) { row->userData = data; call(0xA9D750, w, {row, a, b}); }
+void addRow(ListBox* w, Widget* row, u32 data, u32 a, u32 b) { row->userData = data; callVia<u32>(k3_00A9D750, 0xA9D750, w, {row, a, b}); }
 void moveUp(ListBox* w, s32 count) {                                      // the last rows go down by half their height each
     Rows::Node* node = w->rows.head.get();
     for (; count > 0; --count) {
@@ -70,7 +71,7 @@ void useOnly(ListBox* w, ListBox* a, ListBox* b) {                        // one
 }
 void setShare(ListBox* w, float share, bool layRows) {
     w->unknown124 = share;
-    if (layRows) for (const Ref<Widget>& row : w->rows) call(0xA9BB70, w, {row, 1});
+    if (layRows) for (const Ref<Widget>& row : w->rows) callVia<u32>(k3_00A9BB70, 0xA9BB70, w, {row, 1});
 }
 // in a list that is not in use all rows are drawn as out of use, but for the chosen one
 void setListActive(ListBox* w, u32 on) {
@@ -85,7 +86,7 @@ void showList(ListBox* w, u32 on) {
 }
 void applyState(void*, Widget* part, s32 state) {                         // how one part of a row looks
     if (kindOf(part) == kText) {
-        if (field<s32>(part, 0xEC) == 1 && call<bool>(0x425850, &field<String>(part, 0xF4), {Text("globals.live")})) setColour(part, {1, 1, 1, 1});
+        if (field<s32>(part, 0xEC) == 1 && callVia<bool>(k3_00425850, 0x425850, &field<String>(part, 0xF4), {Text("globals.live")})) setColour(part, {1, 1, 1, 1});
         else callVirtual(part, 32, {state});
     } else if (kindOf(part) == kIcon) setFrame(part, state);
 }

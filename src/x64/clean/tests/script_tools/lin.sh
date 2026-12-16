@@ -1,6 +1,6 @@
 #!/bin/bash
 # lin.sh "MODULES" "TESTS" "COMMANDS" : own/script/MODULE.cpp and tests/writer/TEST.cpp with g++ on the Ubuntu machine, linked with the translated exe (fn_ora). Folder ~/bsp_ci/agents/script_ub, 3 jobs
-S=/c/Users/ngqua/AppData/Local/Temp/claude/s/815193330760/scratchpad/script; M="/c/BSP/Battlestation Pacifics/MOD"; cd "$M/agents/sub/guest64_script/clean" || exit 1; L="$M/agents/sub/fn_tools/lib"
+S=/c/BSP/scratch/script; M="/c/BSP/Battlestation Pacifics/MOD"; cd "$M/agents/sub/guest64_script/clean" || exit 1; L="$M/agents/sub/fn_tools/lib"
 { echo own/gui_call.cpp; for m in $1; do echo own/script/$m.cpp; done; find own/shared -name '*.cpp'; for t in harness mission_world $2; do echo tests/writer/$t.cpp; done; } | sort -u > $S/linux_sources.txt
 mkdir -p $S/mk; sed 's#-Iclean$#-Iclean -Iclean/gen_src/modules/lua_cpp -Iclean/gen_src/modules/gui -Iclean/gen_src/modules#' "$L/linux_test.mk" | sed 's#-include $(R)/bodies/pre_gcc.h#-include deque -include iomanip -include sstream -include locale -include fstream -include functional -include map -include algorithm &#' > $S/mk/linux_test.mk
 tar -czf $S/linux_sources.tgz *.h own/shared own/script own/mission own/*.h own/gui_call.cpp tests/script_data.inc tests/writer gen_src/modules/lua_cpp gen_src/modules/gui

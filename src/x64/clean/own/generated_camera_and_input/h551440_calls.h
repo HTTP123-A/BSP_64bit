@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h551440_types.h"
 
 namespace game::h551440 {
@@ -21,9 +22,9 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { 
 template <class... A> s32 sprintf(A... a) { return call<s32>(0xBF7A6A, 0, {Word(a)...}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
 inline s32 IdleCameraShot_Destroy(Word self) { return call<s32>(0x550390, self); }
-inline s32 IdleCameraShotVector_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x550E70, self, {a1, a2, a3, a4, a5}); }
-inline s32 IdleCameraShotVector_PushBack(Word self, Word a1) { return call<s32>(0x551390, self, {a1}); }
-inline Object_12* SceneProperty_GetStringValue(Word self) { return call<Object_12*>(0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
+inline s32 IdleCameraShotVector_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00550E70, 0x550E70, self, {a1, a2, a3, a4, a5}); }
+inline s32 IdleCameraShotVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_00551390, 0x551390, self, {a1}); }
+inline Object_12* SceneProperty_GetStringValue(Word self) { return callVia<Object_12*>(k3_008F0DF0, 0x8F0DF0, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
 }
 }

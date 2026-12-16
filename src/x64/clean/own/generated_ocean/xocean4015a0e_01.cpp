@@ -1,6 +1,7 @@
 // xocean4015a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xocean4015a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xocean4015a0e {
@@ -547,6 +548,9 @@ x32::Rep rows[] = {
     {0xBA7190, "auto_ocean", "TaggedLeaf_ReadDword0044", GAME_MEMBER(TaggedLeaf_ReadDword0044)},
     {0xBAE2E0, "auto_ocean", "WaterSprayResource_Construct", GAME_MEMBER(WaterSprayResource_Construct)},
 };
+extern "C" const x32::Fn k3a_00BAE2E0 = GAME_MEMBER(WaterSprayResource_Construct); extern "C" void k3_00BAE2E0(x32::Cpu& c) { k3a_00BAE2E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0EA70 = GAME_MEMBER(SceneRenderer_SetUnderwaterWaveParams); extern "C" void k3_00B0EA70(x32::Cpu& c) { k3a_00B0EA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B17350 = GAME_MEMBER(function_B17350); extern "C" void k3_00B17350(x32::Cpu& c) { k3a_00B17350(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

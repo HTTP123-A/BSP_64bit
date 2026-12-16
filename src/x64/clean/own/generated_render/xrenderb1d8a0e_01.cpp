@@ -1,6 +1,7 @@
 // xrenderb1d8a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb1d8a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb1d8a0e {
 namespace {
@@ -469,6 +470,7 @@ x32::Rep rows[] = {
     {0xB1F1F0, "auto_render", "RenderCommand_ConstructWithSeparateOwner", GAME_MEMBER(RenderCommand_ConstructWithSeparateOwner)},
     {0xB1F280, "auto_render", "RenderCommandQueue_Construct", GAME_MEMBER(RenderCommandQueue_Construct)},
 };
+extern "C" const x32::Fn k3a_00B1DB30 = GAME_MEMBER(RenderQueueRows_Reserve); extern "C" void k3_00B1DB30(x32::Cpu& c) { k3a_00B1DB30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // ship_neighbours.cpp - who is near, on which side to pass him, and the points where a way touches a circle round him.
 #include "ship_navigation.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
 namespace {
@@ -24,7 +25,7 @@ bool tickAgreement(Neighbour* neighbour, const Unit* self, float seconds) {  // 
         neighbour->passSide = 0;
         return false;
     }
-    const bool isLedByPlayer = self && call<bool>(0x778890, self);           // ?
+    const bool isLedByPlayer = self && callVia<bool>(k3_00778890, ::game::exe::fn::entity::isOccupantOwner, self);           // ?
     if (isLedByPlayer && self->formation.address == neighbour->ship->formation.address) {                              // ships of one formation need none
         neighbour->agreementLeft = std::max(neighbour->agreementLeft, 0.5f);
         neighbour->passSide = 0;
@@ -39,19 +40,21 @@ void agreeOnSide(Neighbour* neighbour, Unit* self, s32 side) {               // 
     }
     if (!self || !neighbour->ship) return;
     UnitMessage message;
-    sendMessage(self, call<UnitMessage*>(0x9D66B0, &message, {neighbour->ship, side}), kHost);
+    sendMessage(self, callVia<UnitMessage*>(k3_009D66B0, ::game::exe::fn::passSideMessage::construct, &message, {neighbour->ship, side}), kHost);
 }
-float speedPast(const Neighbour* neighbour, const Point* from, s32 side) {   // its speed as seen from there when it is passed on this side
+}  // namespace
+float speedPast(const Neighbour* neighbour, const Point* from, s32 side) {
     if (!isAlive(neighbour) || neighbour->isObstacle) return 0.0f;
     const float speed = speedAhead(neighbour->ship.get());
     const bool isBeforeIt = dot(neighbour->ahead, *from - neighbour->centre) > 0.0f;
     return side == (isBeforeIt ? 1 : 2) ? -speed : speed;
 }
+namespace {
 
 // ---- circles
 bool tangentPoints(const Circle* circle, const Point* from, Point* first, Point* second) {
     Point middle, half;
-    if (!call<bool>(0x4F3970, circle, {from, &middle, &half})) return false;
+    if (!callVia<bool>(k3_004F3970, ::game::exe::fn::circle2f::tangentChord, circle, {from, &middle, &half})) return false;
     *first = middle + half;
     *second = middle - half;
     return true;
@@ -71,7 +74,7 @@ Point* passingPoint(Point* out, const Circle* circle, const Point* from, float l
     if (lengthOf(place - *from) < least) {
         const Circle reach{*from, least};
         Point crossings[2] = {place, place};                                 // they stay when the circles do not meet
-        callRegisters(0x4F47B0, &reach, circle, {&crossings[0], &crossings[1]});
+        callRegistersVia<u32>(k3_004F47B0, ::game::exe::fn::circle2f::intersections, &reach, circle, {&crossings[0], &crossings[1]});
         place = crossings[number];
     }
     *out = place;
@@ -96,6 +99,12 @@ x32::Rep rows[] = {
     {0x9D8C60, "ai_ships", "agreeOnSide", GAME_MEMBER(agreeOnSide)},
     {0x9DA690, "ai_ships", "neighbourOf", GAME_MEMBER(neighbourOf)},
 };
+extern "C" const x32::Fn k3a_009D6550 = GAME_MEMBER(tangentPoints); extern "C" void k3_009D6550(x32::Cpu& c) { k3a_009D6550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D8010 = GAME_MEMBER(tickAgreement); extern "C" void k3_009D8010(x32::Cpu& c) { k3a_009D8010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D8B90 = GAME_MEMBER(speedPast); extern "C" void k3_009D8B90(x32::Cpu& c) { k3a_009D8B90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D8C60 = GAME_MEMBER(agreeOnSide); extern "C" void k3_009D8C60(x32::Cpu& c) { k3a_009D8C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D8160 = GAME_MEMBER(isInItsBox); extern "C" void k3_009D8160(x32::Cpu& c) { k3a_009D8160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DA690 = GAME_MEMBER(neighbourOf); extern "C" void k3_009DA690(x32::Cpu& c) { k3a_009DA690(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

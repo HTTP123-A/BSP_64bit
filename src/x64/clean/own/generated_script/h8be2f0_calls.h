@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h8be2f0_types.h"
 
 namespace game::h8be2f0 {
@@ -19,6 +20,6 @@ inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
 inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(0xB66C00, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self) { return call<s32>(0xB67700, self); }
 inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 }
 }

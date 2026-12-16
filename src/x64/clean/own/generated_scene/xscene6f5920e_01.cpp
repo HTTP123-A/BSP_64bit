@@ -1,6 +1,7 @@
 // xscene6f5920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene6f5920e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene6f5920e {
@@ -674,6 +675,8 @@ x32::Rep rows[] = {
     {0x7021C0, "auto_scene", "MessageLoad_InitRecord", GAME_STDCALL(MessageLoad_InitRecord)},
     {0x702A80, "auto_scene", "MessageMap_BuildPath", GAME_STDCALL(MessageMap_BuildPath)},
 };
+extern "C" const x32::Fn k3a_00702A80 = GAME_STDCALL(MessageMap_BuildPath); extern "C" void k3_00702A80(x32::Cpu& c) { k3a_00702A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007021C0 = GAME_STDCALL(MessageLoad_InitRecord); extern "C" void k3_007021C0(x32::Cpu& c) { k3a_007021C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

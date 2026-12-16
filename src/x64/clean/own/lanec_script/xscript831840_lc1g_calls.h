@@ -1,6 +1,7 @@
 // xscript831840_lc1g_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript831840_lc1g_types.h"
 
 namespace game::xscript831840_lc1g {
@@ -78,18 +79,18 @@ inline Ref<EnumTable>& g_E1867C = global<Ref<EnumTable>>(0xE1867C);
 namespace exe {
 inline s32 ShipClass_ResizeIdleRecords_placed(Word self, const void* arguments) { return callPlaced<s32>(0x82F8E0, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 ShipClass_ResizeTrafficRecords_placed(Word self, Word a1, const void* arguments) { return callPlaced<s32>(0x82FD20, {{&Cpu::ecx, self}}, {a1}, arguments); }
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline u8 LuaObject_IsNil(Word self) { return call<u8>(0xB65FB0, self); }
 inline bool LuaObject_IsNumber(Word self) { return call<bool>(0xB66050, self); }
 inline u8 LuaObject_IsTable(Word self) { return call<u8>(0xB661B0, self); }
 inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
 inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
 inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloat(0xB66330, self, {a1}); }
-inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return call<s32>(0xB66380, self, {a1}); }
-inline u8 LuaObject_IsUnbound(Word a1) { return call<u8>(0xB66420, 0, {a1}); }
+inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, 0xB66330, self, {a1}); }
+inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<s32>(k3_00B66380, 0xB66380, self, {a1}); }
+inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, 0xB66420, 0, {a1}); }
 inline bool LuaObject_IsInteger(Word self) { return call<bool>(0xB66A60, self); }
-inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return call<s32>(0xB67080, self, {a1, a2}); }
+inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, 0xB67080, self, {a1, a2}); }
 inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(0xB67190, self, {a1, a2}); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return call<s32>(0xB67690, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
@@ -104,23 +105,23 @@ inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0
 inline Object_29* GameSettings_GetSingleton(Word self) { return call<Object_29*>(0x424C40, self); }
 inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x441F30, self, {a1, a2, a3, a4}); }
 inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
-inline float* WeatherFloatMap_LookupOrInsert(Word self, Word a1) { return call<float*>(0x444BE0, self, {a1}); }
+inline float* WeatherFloatMap_LookupOrInsert(Word self, Word a1) { return callVia<float*>(k3_00444BE0, 0x444BE0, self, {a1}); }
 inline s32 PodPointerArray_Reserve(Word self, Word a1) { return call<s32>(0x4674F0, self, {a1}); }
 inline VehicleClass* EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<VehicleClass*>(0x48E840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline bool EnumSymbol_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(0x48E8D0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline EnumSymbol* EnumTable_ReadWord(Word self, Word ebx_, Word a1) { return callWith<EnumSymbol*>(0x48E960, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline float* function_499030(Word self, Word a1) { return call<float*>(0x499030, self, {a1}); }
-inline s32 TrafficRecord_ApplyFromLua(Word self, Word a1) { return call<s32>(0x49D4C0, self, {a1}); }
-inline s32 TrafficRecord_Construct(Word self) { return call<s32>(0x49F9B0, self); }
-inline s32 SoldierClass_GetOrLoad(Word self) { return call<s32>(0x4B1400, self); }
-inline s32 function_4D17C0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4D17C0, self, {a1, a2, a3, a4, a5}); }
+inline float* function_499030(Word self, Word a1) { return callVia<float*>(k3_00499030, 0x499030, self, {a1}); }
+inline s32 TrafficRecord_ApplyFromLua(Word self, Word a1) { return callVia<s32>(k3_0049D4C0, 0x49D4C0, self, {a1}); }
+inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, 0x49F9B0, self); }
+inline s32 SoldierClass_GetOrLoad(Word self) { return callVia<s32>(k3_004B1400, 0x4B1400, self); }
+inline s32 function_4D17C0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004D17C0, 0x4D17C0, self, {a1, a2, a3, a4, a5}); }
 inline s32 RefCountedPointerVector_PushBack(Word self, Word a1) { return call<s32>(0x4D9C00, self, {a1}); }
 inline s32 NativeStringPair_Destruct(Word self) { return call<s32>(0x82AD20, self); }
-inline s32 NativeStringPair_Construct(Word self, Word a1, Word a2) { return call<s32>(0x82B170, self, {a1, a2}); }
-inline s32 function_82D7F0(Word self, Word a1, Word a2) { return call<s32>(0x82D7F0, self, {a1, a2}); }
+inline s32 NativeStringPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082B170, 0x82B170, self, {a1, a2}); }
+inline s32 function_82D7F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082D7F0, 0x82D7F0, self, {a1, a2}); }
 inline s32 function_82E160(Word self, Word a1) { return call<s32>(0x82E160, self, {a1}); }
-inline s32 ShipIdleRecord_Construct(Word self) { return call<s32>(0x82E1F0, self); }
-inline s32 EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x870CD0, self, edx_, {a1}); }
+inline s32 ShipIdleRecord_Construct(Word self) { return callVia<s32>(k3_0082E1F0, 0x82E1F0, self); }
+inline s32 EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00870CD0, 0x870CD0, self, edx_, {a1}); }
 inline s32 VehicleClass_ReadLuaFields(Word self, Word a1) { return call<s32>(0x960230, self, {a1}); }
 inline Object_25* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_25*>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }

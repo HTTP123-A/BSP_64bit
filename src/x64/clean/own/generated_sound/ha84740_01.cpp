@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "ha84740_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha84740 {
 namespace {
@@ -215,6 +216,7 @@ Object_9* SoundResourceCache_LoadOrClone_Provisional(SoundResourceCache* self, S
 x32::Rep rows[] = {
     {0xA84740, "auto_sound", "SoundResourceCache_LoadOrClone_Provisional", GAME_MEMBER(SoundResourceCache_LoadOrClone_Provisional)},
 };
+extern "C" const x32::Fn k3a_00A84740 = GAME_MEMBER(SoundResourceCache_LoadOrClone_Provisional); extern "C" void k3_00A84740(x32::Cpu& c) { k3a_00A84740(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

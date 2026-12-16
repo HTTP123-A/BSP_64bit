@@ -1,6 +1,7 @@
 // xscene66cf20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene66cf20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene66cf20e {
 namespace {
@@ -427,6 +428,14 @@ x32::Rep rows[] = {
     {0x696120, "auto_scene", "ObserverDispatch_Slot0C", GAME_MEMBER(ObserverDispatch_Slot0C)},
     {0x696330, "auto_scene", "ObserverEndpoint_NotifySlot04", GAME_MEMBER(ObserverEndpoint_NotifySlot04)},
 };
+extern "C" const x32::Fn k3a_0066CF20 = GAME_MEMBER(function_66CF20); extern "C" void k3_0066CF20(x32::Cpu& c) { k3a_0066CF20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0066D820 = GAME_MEMBER(function_66D820); extern "C" void k3_0066D820(x32::Cpu& c) { k3a_0066D820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0066E770 = GAME_MEMBER(function_66E770); extern "C" void k3_0066E770(x32::Cpu& c) { k3a_0066E770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00684340 = GAME_CDECL(function_684340); extern "C" void k3_00684340(x32::Cpu& c) { k3a_00684340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00694F60 = GAME_REGISTERS(ObserverEdgeArray_Erase); extern "C" void k3_00694F60(x32::Cpu& c) { k3a_00694F60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00695940 = GAME_STDCALL(function_695940); extern "C" void k3_00695940(x32::Cpu& c) { k3a_00695940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00696120 = GAME_MEMBER(ObserverDispatch_Slot0C); extern "C" void k3_00696120(x32::Cpu& c) { k3a_00696120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00696330 = GAME_MEMBER(ObserverEndpoint_NotifySlot04); extern "C" void k3_00696330(x32::Cpu& c) { k3a_00696330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

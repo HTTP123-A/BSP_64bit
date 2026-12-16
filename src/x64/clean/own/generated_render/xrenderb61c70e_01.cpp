@@ -1,6 +1,7 @@
 // xrenderb61c70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb61c70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb61c70e {
 namespace {
@@ -262,6 +263,12 @@ x32::Rep rows[] = {
     {0xBBC460, "auto_render", "ProceduralTextureFactory_ScalarDeletingDestructor", GAME_MEMBER(ProceduralTextureFactory_ScalarDeletingDestructor)},
     {0xBBC6F0, "auto_render", "CausticsTextureSource_Create", GAME_STDCALL(CausticsTextureSource_Create)},
 };
+extern "C" const x32::Fn k3a_00B61C70 = GAME_MEMBER(SingletonLifetimeClient_Construct); extern "C" void k3_00B61C70(x32::Cpu& c) { k3a_00B61C70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B61C90 = GAME_MEMBER(function_B61C90); extern "C" void k3_00B61C90(x32::Cpu& c) { k3a_00B61C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B850F0 = GAME_REGISTERS(Model_SetTextureSlotAll_Provisional); extern "C" void k3_00B850F0(x32::Cpu& c) { k3a_00B850F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B93390 = GAME_REGISTERS(StructuredReader_ReadLightingRecord); extern "C" void k3_00B93390(x32::Cpu& c) { k3a_00B93390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B937A0 = GAME_STDCALL(Material_ReadLightingSettingsField); extern "C" void k3_00B937A0(x32::Cpu& c) { k3a_00B937A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7C290 = GAME_MEMBER(AmbientLight_Construct); extern "C" void k3_00B7C290(x32::Cpu& c) { k3a_00B7C290(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

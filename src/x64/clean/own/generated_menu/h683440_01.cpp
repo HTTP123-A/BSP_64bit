@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h683440_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h683440 {
 namespace {
@@ -22,6 +23,7 @@ void GuiScroller_SyncThumbPosition(GuiScroller* self) {
 x32::Rep rows[] = {
     {0x683440, "auto_menu", "GuiScroller_SyncThumbPosition", GAME_MEMBER(GuiScroller_SyncThumbPosition)},
 };
+extern "C" const x32::Fn k3a_00683440 = GAME_MEMBER(GuiScroller_SyncThumbPosition); extern "C" void k3_00683440(x32::Cpu& c) { k3a_00683440(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

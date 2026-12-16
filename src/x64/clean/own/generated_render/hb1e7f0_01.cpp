@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb1e7f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb1e7f0 {
 namespace {
@@ -19,6 +20,7 @@ void RenderQueueRows_Resize(RenderQueueRows* self, s32 count) {
 x32::Rep rows[] = {
     {0xB1E7F0, "auto_render", "RenderQueueRows_Resize", GAME_MEMBER(RenderQueueRows_Resize)},
 };
+extern "C" const x32::Fn k3a_00B1E7F0 = GAME_MEMBER(RenderQueueRows_Resize); extern "C" void k3_00B1E7F0(x32::Cpu& c) { k3a_00B1E7F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

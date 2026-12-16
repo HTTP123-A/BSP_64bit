@@ -1,6 +1,7 @@
 // xscene4772c0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene4772c0e_types.h"
 
 namespace game::xscene4772c0e {
@@ -25,11 +26,11 @@ inline s32 function_47A440(Word self, Word a1) { return call<s32>(0x47A440, self
 inline Object_7* function_47A510() { return call<Object_7*>(0x47A510, 0); }
 inline s32 function_47ADF0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x47ADF0, self, {a1, a2, a3, a4, a5}); }
 inline Object_9* VehicleVisualClassRegistry_GetSingleton(Word self) { return call<Object_9*>(0x47B2F0, self); }
-inline s32 ClassEntity37_SEntityInitBase(Word self) { return call<s32>(0x48DBD0, self); }
+inline s32 ClassEntity37_SEntityInitBase(Word self) { return callVia<s32>(k3_0048DBD0, 0x48DBD0, self); }
 inline s32 PathComponent_Destruct(Word self) { return call<s32>(0x7B1BD0, self); }
-inline s32 PathComponent_Construct(Word self, Word a1) { return call<s32>(0x7B28C0, self, {a1}); }
-inline s32 ScenePropertyBag_Find(Word self, Word a1) { return call<s32>(0x8F2260, self, {a1}); }
-inline s32 GameEntity_Construct(Word self, Word a1, Word a2) { return call<s32>(0x928630, self, {a1, a2}); }
+inline s32 PathComponent_Construct(Word self, Word a1) { return callVia<s32>(k3_007B28C0, 0x7B28C0, self, {a1}); }
+inline s32 ScenePropertyBag_Find(Word self, Word a1) { return callVia<s32>(k3_008F2260, 0x8F2260, self, {a1}); }
+inline s32 GameEntity_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00928630, 0x928630, self, {a1, a2}); }
 inline s32 GameEntity_Destruct(Word self, Word ebx_) { return callWith<s32>(0x9287B0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

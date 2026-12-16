@@ -1,11 +1,12 @@
 // world_lists.cpp - the lists of the world: all ships, all planes, all torpedoes ... Whoever enters the world stands in the lists of all kinds he belongs to, and leaves them with it.
 #include "../../shared/game.h"
+#include "../../exe/addresses.h"
 
 namespace weapons::world_lists {
 using namespace game;
 namespace calls {
-constexpr u32 kEnterWorld = 0x928560, kAppend = 0x484540, kErase = 0x4837D0;
-constexpr u32 kOrdnanceLeaves = 0x6E29C0, kPlaneLeaves = 0x74E610, kShipLeaves = 0x6DFFC0;                         // what the basic kind does when it leaves
+constexpr u32 kEnterWorld = game::exe::fn::entity::enterWorld, kAppend = game::exe::fn::list::append, kErase = game::exe::fn::list::erase;
+constexpr u32 kOrdnanceLeaves = game::exe::fn::ordnance::leaves, kPlaneLeaves = game::exe::fn::plane::leaves, kShipLeaves = game::exe::fn::ship::leaves;                         // what the basic kind does when it leaves
 }  // namespace calls
 namespace {
 struct Thing;

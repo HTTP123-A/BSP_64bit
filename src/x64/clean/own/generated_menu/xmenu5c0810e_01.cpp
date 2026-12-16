@@ -1,6 +1,7 @@
 // xmenu5c0810e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5c0810e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu5c0810e {
 namespace {
@@ -376,6 +377,11 @@ x32::Rep rows[] = {
     {0x5CCA80, "auto_menu", "HudMovieCameraDebugScreen_BindWidgets", GAME_MEMBER(HudMovieCameraDebugScreen_BindWidgets)},
     {0x5CCE70, "auto_menu", "HudEngineMovieScreen_Register", GAME_MEMBER(HudEngineMovieScreen_Register)},
 };
+extern "C" const x32::Fn k3a_005C0810 = GAME_MEMBER(HudMinimapScreen_Construct); extern "C" void k3_005C0810(x32::Cpu& c) { k3a_005C0810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005C3470 = GAME_MEMBER(MissionTreeScreen_FindMissionByName); extern "C" void k3_005C3470(x32::Cpu& c) { k3a_005C3470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005C3BE0 = GAME_MEMBER(MissionTreeScreen_IsGroupCompleted); extern "C" void k3_005C3BE0(x32::Cpu& c) { k3a_005C3BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CBC30 = GAME_MEMBER(HudMovieScreen_ShowBlackBars); extern "C" void k3_005CBC30(x32::Cpu& c) { k3a_005CBC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CBCC0 = GAME_MEMBER(HudMovieScreen_HideBlackBars); extern "C" void k3_005CBCC0(x32::Cpu& c) { k3a_005CBCC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

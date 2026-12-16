@@ -1,6 +1,7 @@
 // xnetworka49df0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetworka49df0e_types.h"
 
 namespace game::xnetworka49df0e {
@@ -15,11 +16,11 @@ inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(0xF8A
 namespace exe {
 inline s32 function_4254B0_1(Word eax_, Word a1) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1}); }
 inline s32 function_4254B0_9(Word eax_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2, a3, a4, a5, a6, a7, a8, a9}); }
-inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return call<s32>(0xA3EAC0, self); }
-inline s32 XLiveMatchmaking_RemoveResultAt(Word self, Word a1) { return call<s32>(0xA49920, self, {a1}); }
-inline s32 XLiveHostQos_RemoveEntryAt(Word self, Word a1) { return call<s32>(0xA49990, self, {a1}); }
-inline s32 XLiveSession_End(Word self) { return call<s32>(0xA49B30, self); }
-inline s32 XLiveSession_SetUserProperties(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(0xA4A890, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, 0xA3EAC0, self); }
+inline s32 XLiveMatchmaking_RemoveResultAt(Word self, Word a1) { return callVia<s32>(k3_00A49920, 0xA49920, self, {a1}); }
+inline s32 XLiveHostQos_RemoveEntryAt(Word self, Word a1) { return callVia<s32>(k3_00A49990, 0xA49990, self, {a1}); }
+inline s32 XLiveSession_End(Word self) { return callVia<s32>(k3_00A49B30, 0xA49B30, self); }
+inline s32 XLiveSession_SetUserProperties(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_00A4A890, 0xA4A890, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline s32 function_A4D3F2(Word a1, Word a2, Word a3) { return call<s32>(0xA4D3F2, 0, {a1, a2, a3}); }
 inline s32 function_A4D416(Word a1) { return call<s32>(0xA4D416, 0, {a1}); }
 inline s32 function_A4D422(Word a1) { return call<s32>(0xA4D422, 0, {a1}); }

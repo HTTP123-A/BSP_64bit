@@ -19,7 +19,7 @@ int patches_gate(bool strict) {                                            // nu
     int bad = 0; u32 same = 0, first = 0; const u32 all = sizeof g_site / sizeof *g_site;
     for (const Site& s : g_site) { if (!memcmp(gp(s.va), s.b, s.n)) ++same; else if (!first) first = s.va; }
     if (same == all) glog("patches: the loaded exe is the image %s, %u places", IMAGE_MD5, all);
-    else { ++bad; glog("patches: WRONG EXE LOADED: %u of %u places of patches/image.py are there, first wrong one %08X. boot/paths.txt exe= must name obj/bsp_guest.exe", same, all, first); }
+    else { ++bad; glog("patches: WRONG EXE LOADED: %u of %u places of patches/image.py are there, first wrong one %08X. boot.exe must carry obj/bsp_guest.exe of patches/image.py as resource BSP_GUEST (boot/guest.rc)", same, all, first); }
     char l[1200]; FILE* f = _fsopen("game_core\\image.txt", "r", _SH_DENYNO);
     if (!f) glog("patches: game_core/image.txt is missing: not known which exe was translated");
     else { l[0] = 0; fgets(l, sizeof l, f); fclose(f); l[strcspn(l, "\r\n \t")] = 0; if (_stricmp(l, IMAGE_MD5)) { ++bad; glog("patches: THE TRANSLATION IS OF ANOTHER EXE (%s, now %s): run the lifter again", l, IMAGE_MD5); } }

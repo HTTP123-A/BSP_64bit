@@ -1,5 +1,6 @@
 // plane_steps.cpp - a plane changes its place in the world: on a deck, off it, out of the hangar, down on the runway, out of the map, dead. And the messages that say so.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <atomic>
 
 namespace game::planes {
@@ -489,6 +490,9 @@ x32::Rep rows[] = {
     {0x7CC820, "planes_steps", "enterStowed", GAME_MEMBER(enterStowed)}, {0x7CC8B0, "planes_steps", "returnToStock", GAME_MEMBER(returnToStock)}, {0x7CC8E0, "planes_steps", "mayDrop", GAME_MEMBER(mayDrop)},
     {0x7CCFA0, "planes_steps", "receive", GAME_MEMBER(receive)}, {0x7CDC70, "planes_steps", "publishStep", GAME_MEMBER(publishStep)},
 };
+extern "C" const x32::Fn k3a_007C7600 = GAME_MEMBER(mayDiveEntry); extern "C" void k3_007C7600(x32::Cpu& c) { k3a_007C7600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CC8E0 = GAME_MEMBER(mayDrop); extern "C" void k3_007CC8E0(x32::Cpu& c) { k3a_007CC8E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CDC70 = GAME_MEMBER(publishStep); extern "C" void k3_007CDC70(x32::Cpu& c) { k3a_007CDC70(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

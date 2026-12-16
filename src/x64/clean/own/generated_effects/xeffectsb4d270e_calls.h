@@ -1,6 +1,7 @@
 // xeffectsb4d270e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xeffectsb4d270e_types.h"
 
 namespace game::xeffectsb4d270e {
@@ -19,15 +20,15 @@ namespace exe {
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
 inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(0xB18A40, self, {a1, a2}); }
 inline Object_14* FrameTargets_GetColorSurface(Word self, Word a1) { return call<Object_14*>(0xB1F6D0, self, {a1}); }
-inline Viewport* Viewport_Construct(Word self) { return call<Viewport*>(0xB1F850, self); }
-inline s32 Viewport_SetDimensions(Word self, Word a1) { return call<s32>(0xB1F940, self, {a1}); }
-inline s32 FrameTargets_Construct(Word self) { return call<s32>(0xB1FBB0, self); }
+inline Viewport* Viewport_Construct(Word self) { return callVia<Viewport*>(k3_00B1F850, 0xB1F850, self); }
+inline s32 Viewport_SetDimensions(Word self, Word a1) { return callVia<s32>(k3_00B1F940, 0xB1F940, self, {a1}); }
+inline s32 FrameTargets_Construct(Word self) { return callVia<s32>(k3_00B1FBB0, 0xB1FBB0, self); }
 inline s32 D3D9Surface_SetSampleCount(Word self, Word a1) { return call<s32>(0xB3CE20, self, {a1}); }
 inline Material* PostEffect_GetMaterial(Word self) { return call<Material*>(0xB4CBF0, self); }
 inline float GaussianDistribution(Word a1, Word a2, Word a3) { return callFloat(0xB4CEA0, 0, {a1, a2, a3}); }
 inline PostEffect24h* PostEffect24h_Construct(Word self, Word a1, Word a2, Word a3) { return call<PostEffect24h*>(0xB4E840, self, {a1, a2, a3}); }
 inline s32 RenderEntry_Initialize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(0xB51A20, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
-inline PostEffectDrawRecord* PostEffectDrawRecord_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<PostEffectDrawRecord*>(0xB51BD0, self, {a1, a2, a3, a4, a5, a6}); }
+inline PostEffectDrawRecord* PostEffectDrawRecord_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<PostEffectDrawRecord*>(k3_00B51BD0, 0xB51BD0, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(0xB6DFA0, self); }
 inline Viewport* Camera_GetViewport(Word self) { return call<Viewport*>(0xB6FDE0, self); }
 inline Camera* CameraPool_AllocateStaticRawSlot() { return call<Camera*>(0xB71930, 0); }
@@ -45,10 +46,10 @@ inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word
 inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
 inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 RefCounted_DestroyBase(Word self) { return call<s32>(0xBD30F0, self); }
+inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 0xBD30F0, self); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<s32>(0x43C130, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
 inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }

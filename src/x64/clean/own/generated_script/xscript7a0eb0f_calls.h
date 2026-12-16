@@ -1,6 +1,7 @@
 // xscript7a0eb0f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript7a0eb0f_types.h"
 
 namespace game::xscript7a0eb0f {
@@ -54,7 +55,7 @@ inline float& g_F87574 = global<float>(0xF87574);
 inline float& g_F87578 = global<float>(0xF87578);
 inline float& g_F8757C = global<float>(0xF8757C);
 namespace exe {
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
 inline bool LuaObject_IsBoolean(Word self) { return call<bool>(0xB66000, self); }
 inline bool LuaObject_IsNumber(Word self) { return call<bool>(0xB66050, self); }
@@ -74,27 +75,27 @@ inline EntityHandleTable* function_BF8417(Word a1) { return call<EntityHandleTab
 inline EntityHandleTable* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<EntityHandleTable*>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline EntityHandleTable* NativeString_AssignCString(Word self, Word a1) { return call<EntityHandleTable*>(0x41E350, self, {a1}); }
-inline EntityHandleTable* NativeString_Assign(Word self, Word a1) { return call<EntityHandleTable*>(0x41E870, self, {a1}); }
-inline u8 NativeString_EqualsCStringInsensitive(Word self, Word a1) { return call<u8>(0x425850, self, {a1}); }
+inline EntityHandleTable* NativeString_AssignCString(Word self, Word a1) { return callVia<EntityHandleTable*>(k3_0041E350, 0x41E350, self, {a1}); }
+inline EntityHandleTable* NativeString_Assign(Word self, Word a1) { return callVia<EntityHandleTable*>(k3_0041E870, 0x41E870, self, {a1}); }
+inline u8 NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<u8>(k3_00425850, 0x425850, self, {a1}); }
 inline EntityPose* EntityHandleTable_Resolve(Word self) { return call<EntityPose*>(0x521E30, self); }
 inline EntityHandleTable* VehicleCameraArray_Resize(Word self, Word ebx_, Word a1) { return callWith<EntityHandleTable*>(0x5CD640, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
 inline Vec3* LuaTable_ReadXyz(Word self, Word edx_) { return callRegisters<Vec3*>(0x78FD70, self, edx_); }
-inline s32 KeyframeEventNoEntity_SetEntity(Word self, Word a1) { return call<s32>(0x7995F0, self, {a1}); }
+inline s32 KeyframeEventNoEntity_SetEntity(Word self, Word a1) { return callVia<s32>(k3_007995F0, 0x7995F0, self, {a1}); }
 inline s32 KeyframeEventKilled_SetEntity(Word self, Word a1) { return call<s32>(0x799620, self, {a1}); }
 inline s32 KeyframeEventSunk_SetEntity(Word self, Word a1) { return call<s32>(0x799650, self, {a1}); }
-inline bool MovieCameraKeyframe_SetEntity(Word self, Word a1) { return call<bool>(0x799D70, self, {a1}); }
-inline s32 MovieKeyframe_SetModifier(Word self, Word a1) { return call<s32>(0x799DE0, self, {a1}); }
-inline s32 KeyframeEventNoEntity_Construct(Word self) { return call<s32>(0x799FA0, self); }
-inline s32 KeyframeEventKilled_Construct(Word self) { return call<s32>(0x79A040, self); }
-inline s32 KeyframeEventSunk_Construct(Word self) { return call<s32>(0x79A0E0, self); }
+inline bool MovieCameraKeyframe_SetEntity(Word self, Word a1) { return callVia<bool>(k3_00799D70, 0x799D70, self, {a1}); }
+inline s32 MovieKeyframe_SetModifier(Word self, Word a1) { return callVia<s32>(k3_00799DE0, 0x799DE0, self, {a1}); }
+inline s32 KeyframeEventNoEntity_Construct(Word self) { return callVia<s32>(k3_00799FA0, 0x799FA0, self); }
+inline s32 KeyframeEventKilled_Construct(Word self) { return callVia<s32>(k3_0079A040, 0x79A040, self); }
+inline s32 KeyframeEventSunk_Construct(Word self) { return callVia<s32>(k3_0079A0E0, 0x79A0E0, self); }
 inline EntityHandleTable* KeyframeEvent_SetFunction(Word self, Word a1) { return call<EntityHandleTable*>(0x79C000, self, {a1}); }
-inline bool LuaObject_IsVector3Table(Word self) { return call<bool>(0x79C040, self); }
-inline EntityHandleTable* GoAroundModifier_Construct(Word self) { return call<EntityHandleTable*>(0x7A0650, self); }
+inline bool LuaObject_IsVector3Table(Word self) { return callVia<bool>(k3_0079C040, 0x79C040, self); }
+inline EntityHandleTable* GoAroundModifier_Construct(Word self) { return callVia<EntityHandleTable*>(k3_007A0650, 0x7A0650, self); }
 inline EntityHandleTable* GameCameraModifier_Construct(Word self, Word a1) { return call<EntityHandleTable*>(0x7A06D0, self, {a1}); }
-inline bool lua_object_is_kind2_entity(Word self) { return call<bool>(0x888C40, self); }
-inline EntityPose* LuaTable_GetPtrField(Word self) { return call<EntityPose*>(0x888D20, self); }
+inline bool lua_object_is_kind2_entity(Word self) { return callVia<bool>(k3_00888C40, 0x888C40, self); }
+inline EntityPose* LuaTable_GetPtrField(Word self) { return callVia<EntityPose*>(k3_00888D20, 0x888D20, self); }
 }
 }

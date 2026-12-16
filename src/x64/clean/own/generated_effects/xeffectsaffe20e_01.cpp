@@ -1,6 +1,7 @@
 // xeffectsaffe20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsaffe20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsaffe20e {
 namespace {
@@ -213,6 +214,13 @@ x32::Rep rows[] = {
     {0xB17DD0, "auto_effects", "MaterialEffect_RetainFinalizedPass", GAME_MEMBER(MaterialEffect_RetainFinalizedPass)},
     {0xB187A0, "auto_effects", "MaterialEffectBase_ReleaseOwners", GAME_MEMBER(MaterialEffectBase_ReleaseOwners)},
 };
+extern "C" const x32::Fn k3a_00B05210 = GAME_MEMBER(particle_group_collect_percentages); extern "C" void k3_00B05210(x32::Cpu& c) { k3a_00B05210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0F5E0 = GAME_MEMBER(RenderEffectBase_Destroy_D5E140); extern "C" void k3_00B0F5E0(x32::Cpu& c) { k3a_00B0F5E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B17DD0 = GAME_MEMBER(MaterialEffect_RetainFinalizedPass); extern "C" void k3_00B17DD0(x32::Cpu& c) { k3a_00B17DD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B187A0 = GAME_MEMBER(MaterialEffectBase_ReleaseOwners); extern "C" void k3_00B187A0(x32::Cpu& c) { k3a_00B187A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D020 = GAME_MEMBER(RenderService_SetLensEffect); extern "C" void k3_00B0D020(x32::Cpu& c) { k3a_00B0D020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D080 = GAME_MEMBER(RenderService_SetFilmEffect); extern "C" void k3_00B0D080(x32::Cpu& c) { k3a_00B0D080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B172B0 = GAME_MEMBER(MaterialPass_SetEffectOwner); extern "C" void k3_00B172B0(x32::Cpu& c) { k3a_00B172B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscript869d20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript869d20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript869d20e {
@@ -707,6 +708,8 @@ x32::Rep rows[] = {
     {0x86C240, "auto_script", "EffectFlare_ReadLua", GAME_MEMBER(EffectFlare_ReadLua)},
     {0x86F3B0, "auto_script", "EffectThunderStorm_ReadLua", enter_86F3B0},
 };
+extern "C" const x32::Fn k3a_00869D20 = GAME_STDCALL(Effects_ClearLuaTable); extern "C" void k3_00869D20(x32::Cpu& c) { k3a_00869D20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00869E40 = GAME_STDCALL(TracerParameterCurve_LoadLua); extern "C" void k3_00869E40(x32::Cpu& c) { k3a_00869E40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

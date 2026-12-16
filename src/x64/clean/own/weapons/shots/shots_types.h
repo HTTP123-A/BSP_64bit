@@ -2,6 +2,7 @@
 #pragma once
 #include "../guns/guns_types.h"
 #include "shots_calls.h"
+#include "../../shared/limits.h"
 
 namespace weapons::shots {
 using namespace weapons::guns;
@@ -13,7 +14,9 @@ struct ShotClass {                                                        // as 
     u8 unknown0C[8];
     Ref<const char> name;
     u8 unknown18[8];
-    u8 fliesStraight, unknown21[0x40 - 0x21];                             // no gravity
+    u8 fliesStraight, unknown21[3];                                       // no gravity
+    // where it ends: the effect for the surface (impact.cpp showImpact); on a unit also by how the shot moves (Flight::kMoves)
+    Counted<Effect> waterImpact, unitImpactInAir, unknown2C, unitImpactUnderWater, unitImpactOther, platformImpactInAir, planeImpact;
     Counted<Effect> airTrail;
     u32 unknown44;
     Counted<Effect> waterTrail;
@@ -23,7 +26,8 @@ struct ShotClass {                                                        // as 
     float timeScale, range;                                               // timeScale: high shells fly their long way in less time
     u8 rangeIsKnown, unknown65[3];
     float givenRange;
-    u8 unknown6C[0xAC - 0x6C];
+    u8 bursts, unknown6D[3];                                              // explodes where it ends (impact.cpp explode)
+    struct Burst { u32 unknown70; u8 staysInWater, unknown75[0xAC - 0x75]; } burst;   // what the game's burstDamage reads; staysInWater: ?
     float damageMin, damageMax, armourMin, armourMax, splash;
     u8 unknownC0[0xD8 - 0xC0];
     float topSpeed, acceleration;                                         // of rockets
@@ -33,9 +37,21 @@ struct ShotClass {                                                        // as 
     float entrySpeed;                                                     // torpedoes
     bool isHoming() const { return *reinterpret_cast<const u8*>(&swimSpeed) != 0; }
 };
-FIELD_AT(ShotClass, name, 0x14); FIELD_AT(ShotClass, fliesStraight, 0x20); FIELD_AT(ShotClass, airTrail, 0x40); FIELD_AT(ShotClass, speed, 0x50);
+FIELD_AT(ShotClass, name, 0x14); FIELD_AT(ShotClass, fliesStraight, 0x20); FIELD_AT(ShotClass, waterImpact, 0x24); FIELD_AT(ShotClass, planeImpact, 0x3C);
+FIELD_AT(ShotClass, bursts, 0x6C); FIELD_AT(ShotClass, burst, 0x70); FIELD_AT(ShotClass, armourMin, 0xB4); FIELD_AT(ShotClass, airTrail, 0x40); FIELD_AT(ShotClass, speed, 0x50);
 FIELD_AT(ShotClass, givenRange, 0x68); FIELD_AT(ShotClass, damageMin, 0xAC); FIELD_AT(ShotClass, topSpeed, 0xD8); FIELD_AT(ShotClass, entrySpeed, 0xEC);
-constexpr s32 kTorpedoShot = 10, kRocketShot = 0x12;
+// ShotClass::kind: what kind of shot (the same numbers as ShotKind in ../game_types.h)
+enum ShotKindNumber : s32 {
+    kMachineGunShot = 1,                                                  // as loaded; deriveRange makes it 2 or 3
+    kMachineGunShotAgainstShips = 2, kMachineGunShotAgainstPlanes = 3,   // 3: the class name has "AA"
+    kArtilleryShell = 4,                                                  // as loaded (Lua Type "Artillery"); deriveRange makes it 5, 6 or 7
+    kLightShell = 5, kMediumShell = 6, kHeavyShell = 7,
+    kTorpedoShot = 10,
+    kDepthChargeShot = 11,                                                // range 240 m; meets the belt below the water like a torpedo
+    kFlakShot = 0x10,                                                     // range from seconds x speed like the machine guns
+    kCrashingPlaneShot = 0x11,                                            // does not hit planes of its own squadron
+    kRocketShot = 0x12,
+};
 
 struct Watcher { u32 unknown00[5]; Ref<Entity> target; };                 // hears of the end of its target
 inline void watch(Watcher* watcher, Entity* target) {
@@ -52,7 +68,7 @@ struct Flight {                                                           // the
     Counted<Effect> waterTrail, airTrail;
     Vec3 trailPlace;                                                      // inside the shot
     Vec3 push;                                                            // of a motor: speed won per second
-    u8 isInWater, unknown45[0x60 - 0x45];
+    u8 isInWater, showsImpact, unknown46[0x60 - 0x46];                    // showsImpact: 1 from its birth
     Vec3 settledPlace, placeBefore;                                       // at the end of the last two fixed steps
     u8 unknown78[0x94 - 0x78];
     float ownerIsSafe;                                                    // seconds in which it does not hit who fired it
@@ -60,7 +76,11 @@ struct Flight {                                                           // the
     Watcher owner;
     Ref<Entity> entity;                                                   // the shot around this part
     u32 unknownD0;
-    bool swims() const { return callVirtual(this, 11) != 0; }
+    // functions of its class table
+    enum Slot { kComesOut = 9, kDivesIn = 10, kMoves = 11, kEndsAtWater = 12 };
+    enum Moves : s32 { kInAir = 0, kUnderWater = 1, kOther = 2 };          // kMoves: how it moves now (other: ?)
+    s32 moves() const { return callVirtual<s32>(this, kMoves); }
+    bool swims() const { return moves() != kInAir; }
 };
 FIELD_AT(Flight, waterTrail, 0x24); FIELD_AT(Flight, push, 0x38); FIELD_AT(Flight, isInWater, 0x44); FIELD_AT(Flight, settledPlace, 0x60); FIELD_AT(Flight, ownerIsSafe, 0x94);
 FIELD_AT(Flight, owner, 0xB4); FIELD_AT(Flight, entity, 0xCC);
@@ -82,16 +102,28 @@ inline float ramp(float x0, float y0, float x1, float y1, float x) {
 }
 
 // ---- planes and their squadrons
+struct PlaneOrder { u8 unknown00[0x7C]; Ref<Entity> target; };
+struct PlaneTask { u32 table; Ref<PlaneOrder> order; };
 struct Plane : Entity {
     u8 unknown150[0x538 - 0x150];
     Ref<UnitClass> cls;
-    u8 unknown53C[0x974 - 0x53C];
-    Ref<Gun> racks[8];                                                    // what hangs below the wings
+    u8 unknown53C[0x72C - 0x53C];
+    u32 steering;                                                         // the first word of its steering part (a class table)
+    u8 unknown730[0x908 - 0x730];
+    float taskSeconds;                                                    // since its task began ?
+    u8 unknown90C[0x974 - 0x90C];
+    Ref<Gun> racks[game::limits::kRacksPerPlane];                         // what hangs below the wings
     s32 rackCount;
-    u8 unknown998[0x9EC - 0x998];
+    u8 unknown998[0x9D4 - 0x998];
+    Ref<Entity> squadron;
+    u8 unknown9D8[0x9EC - 0x9D8];
     float shake;                                                          // ?
     u8 unknown9F0[0xA];
-    u8 isFiring, unknown9FB[0xC24 - 0x9FB];                               // ?
+    u8 isFiring, unknown9FB[0xBF4 - 0x9FB];                               // ?
+    Ref<PlaneTask> task;
+    u8 unknownBF8[0xC18 - 0xBF8];
+    s32 patience;                                                         // ? steps it may still pass through its own target
+    u8 unknownC1C[0xC24 - 0xC1C];
     u8 isCommitted, unknownC25[0xC40 - 0xC25];                            // ? a kamikaze on its last way
     u8 isListedAsFiring, unknownC41[0xC5C - 0xC41];
     float impactSeconds, impactHeight;                                    // of the last forecast for the bomb sight
@@ -100,12 +132,13 @@ struct Plane : Entity {
     Ref<u8> controls;                                                     // ?
     Vec3 velocity() const { Vec3 room; return *callVirtual<const Vec3*>(this, 13, {&room}); }
 };
+FIELD_AT(Plane, steering, 0x72C); FIELD_AT(Plane, taskSeconds, 0x908); FIELD_AT(Plane, squadron, 0x9D4); FIELD_AT(Plane, task, 0xBF4); FIELD_AT(Plane, patience, 0xC18);
 FIELD_AT(Plane, racks, 0x974); FIELD_AT(Plane, rackCount, 0x994); FIELD_AT(Plane, shake, 0x9EC); FIELD_AT(Plane, isFiring, 0x9FA); FIELD_AT(Plane, isCommitted, 0xC24);
 FIELD_AT(Plane, isListedAsFiring, 0xC40); FIELD_AT(Plane, impactSeconds, 0xC5C); FIELD_AT(Plane, pitch, 0xC64); FIELD_AT(Plane, controls, 0xDEC);
 struct PlaneSquadron : Entity {
     u8 unknown150[0x3CC - 0x150];
     s32 planeCount;
-    Ref<Plane> planes[7];                                                 // the first one leads
+    Ref<Plane> planes[game::limits::kPlanesPerSquadron];                  // the first one leads
     u8 racksAreFull;
 };
 FIELD_AT(PlaneSquadron, planes, 0x3D0); FIELD_AT(PlaneSquadron, racksAreFull, 0x3EC);

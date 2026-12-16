@@ -1,6 +1,7 @@
 // xscene98e640e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene98e640e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene98e640e {
 namespace {
@@ -178,6 +179,9 @@ x32::Rep rows[] = {
     {0x990910, "auto_scene", "std_runtime_error_ctor", GAME_MEMBER(std_runtime_error_ctor)},
     {0x990A70, "auto_scene", "std_basic_filebuf_dtor", GAME_MEMBER(std_basic_filebuf_dtor)},
 };
+extern "C" const x32::Fn k3a_0098F180 = GAME_MEMBER(function_98F180); extern "C" void k3_0098F180(x32::Cpu& c) { k3a_0098F180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00990910 = GAME_MEMBER(std_runtime_error_ctor); extern "C" void k3_00990910(x32::Cpu& c) { k3a_00990910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098E640 = GAME_MEMBER(function_98E640); extern "C" void k3_0098E640(x32::Cpu& c) { k3a_0098E640(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

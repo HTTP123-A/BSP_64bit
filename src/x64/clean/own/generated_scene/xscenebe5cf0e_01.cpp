@@ -1,6 +1,7 @@
 // xscenebe5cf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebe5cf0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebe5cf0e {
 namespace {
@@ -236,6 +237,14 @@ x32::Rep rows[] = {
     {0xBE7760, "auto_scene", "FileStore_AddFile", GAME_MEMBER(FileStore_AddFile)},
     {0xBE78B0, "auto_scene", "FileStore_CompletePendingRequest", GAME_MEMBER(FileStore_CompletePendingRequest)},
 };
+extern "C" const x32::Fn k3a_00BE5CF0 = GAME_MEMBER(DestroyNativeFileStoreResidentPair); extern "C" void k3_00BE5CF0(x32::Cpu& c) { k3a_00BE5CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE6090 = GAME_MEMBER(ConstructNativeFileStoreResidentPair); extern "C" void k3_00BE6090(x32::Cpu& c) { k3a_00BE6090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE6250 = GAME_MEMBER(CopyNativeFileStoreResidentPair_BE6250); extern "C" void k3_00BE6250(x32::Cpu& c) { k3a_00BE6250(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE6720 = GAME_MEMBER(FileStoreResidentTree_EraseSubtree); extern "C" void k3_00BE6720(x32::Cpu& c) { k3a_00BE6720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE7130 = GAME_MEMBER(FileStore_RemoveFile); extern "C" void k3_00BE7130(x32::Cpu& c) { k3a_00BE7130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE72C0 = GAME_MEMBER(FileStore_ClearStore); extern "C" void k3_00BE72C0(x32::Cpu& c) { k3a_00BE72C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE7760 = GAME_MEMBER(FileStore_AddFile); extern "C" void k3_00BE7760(x32::Cpu& c) { k3a_00BE7760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE78B0 = GAME_MEMBER(FileStore_CompletePendingRequest); extern "C" void k3_00BE78B0(x32::Cpu& c) { k3a_00BE78B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

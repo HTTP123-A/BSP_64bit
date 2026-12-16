@@ -1,6 +1,7 @@
 // xscript8ab850e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript8ab850e_types.h"
 
 namespace game::xscript8ab850e {
@@ -26,13 +27,13 @@ inline LuaTable* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call
 inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline u32 Game_GetEffectiveGameMode(Word self) { return call<u32>(0x4BCA50, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline u32 Game_GetEffectiveGameMode(Word self) { return callVia<u32>(k3_004BCA50, 0x4BCA50, self); }
 inline s32 Game_AssignPartyPlayerSlots(Word self, Word a1) { return call<s32>(0x4C3840, self, {a1}); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
 inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x77C2A0, self, {a1, a2, a3}); }
-inline Session* ObjectHandle_FromLuaTable(Word self) { return call<Session*>(0x888AA0, self); }
-inline Session* LuaTable_GetPtrField(Word self) { return call<Session*>(0x888D20, self); }
+inline Session* ObjectHandle_FromLuaTable(Word self) { return callVia<Session*>(k3_00888AA0, 0x888AA0, self); }
+inline Session* LuaTable_GetPtrField(Word self) { return callVia<Session*>(k3_00888D20, 0x888D20, self); }
 inline s32 RepairTask_SetFailureRepairEnabled(Word self, Word a1) { return call<s32>(0x939FE0, self, {a1}); }
 }
 }

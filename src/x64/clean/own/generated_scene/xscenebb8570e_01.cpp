@@ -1,6 +1,7 @@
 // xscenebb8570e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebb8570e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebb8570e {
 namespace {
@@ -307,6 +308,13 @@ x32::Rep rows[] = {
     {0xBBA650, "auto_scene", "MSARFile_FindFileIndex", GAME_MEMBER(MSARFile_FindFileIndex)},
     {0xBBA710, "auto_scene", "MSARFile_ContainsFile", GAME_MEMBER(MSARFile_ContainsFile)},
 };
+extern "C" const x32::Fn k3a_00BB8A90 = GAME_MEMBER(MPKG_ResolveEntryDataOffset); extern "C" void k3_00BB8A90(x32::Cpu& c) { k3a_00BB8A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB8BE0 = GAME_MEMBER(MPKG_OpenEntryStream); extern "C" void k3_00BB8BE0(x32::Cpu& c) { k3a_00BB8BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB8D60 = GAME_MEMBER(MPKG_OpenNamedEntry); extern "C" void k3_00BB8D60(x32::Cpu& c) { k3a_00BB8D60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBA090 = GAME_MEMBER(MsarProvider_ReadHeader); extern "C" void k3_00BBA090(x32::Cpu& c) { k3a_00BBA090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBA500 = GAME_MEMBER(MsarProvider_OpenEntryByIndex); extern "C" void k3_00BBA500(x32::Cpu& c) { k3a_00BBA500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBA650 = GAME_MEMBER(MSARFile_FindFileIndex); extern "C" void k3_00BBA650(x32::Cpu& c) { k3a_00BBA650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BB8850 = GAME_STDCALL(MPKG_ReadFixedHeaderFields); extern "C" void k3_00BB8850(x32::Cpu& c) { k3a_00BB8850(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

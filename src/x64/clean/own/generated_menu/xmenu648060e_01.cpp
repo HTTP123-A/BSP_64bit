@@ -1,6 +1,7 @@
 // xmenu648060e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu648060e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu648060e {
@@ -618,6 +619,13 @@ x32::Rep rows[] = {
     {0x651760, "auto_menu", "HudUnitView_BindUnitAndReset", GAME_MEMBER(HudUnitView_BindUnitAndReset)},
     {0x6529B0, "auto_menu", "function_6529B0", GAME_MEMBER(function_6529B0)},
 };
+extern "C" const x32::Fn k3a_006485A0 = GAME_MEMBER(InGameHudRoot_ForceSelectUnit); extern "C" void k3_006485A0(x32::Cpu& c) { k3a_006485A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0064A540 = GAME_MEMBER(HudWidgetQuadFade_Bind); extern "C" void k3_0064A540(x32::Cpu& c) { k3a_0064A540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0064B780 = GAME_MEMBER(Unknown_VtCF5E30_Construct); extern "C" void k3_0064B780(x32::Cpu& c) { k3a_0064B780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006506E0 = GAME_MEMBER(HudPeriscopeScreen_DetachUnit); extern "C" void k3_006506E0(x32::Cpu& c) { k3a_006506E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00651760 = GAME_MEMBER(HudUnitView_BindUnitAndReset); extern "C" void k3_00651760(x32::Cpu& c) { k3a_00651760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0064A4F0 = GAME_MEMBER(HudWidgetQuadFade_Construct); extern "C" void k3_0064A4F0(x32::Cpu& c) { k3a_0064A4F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006529B0 = GAME_MEMBER(function_6529B0); extern "C" void k3_006529B0(x32::Cpu& c) { k3a_006529B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

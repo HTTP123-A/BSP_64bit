@@ -422,14 +422,15 @@ void luaC_barrierback(Object_43* self, Object_44* object) {
 }
 
 // A6D020
-u8 function_A6D020(Object_46* self, Object_47* object, s32 arg1) {
+// luaC_link (void in Lua 5.1); eax as the exe leaves it: the global state with the white bits in the low byte
+u32 function_A6D020(Object_46* self, Object_47* object, s32 arg1) {
     auto* child_10 = self->field_10.get();
     object->field_0.address = child_10->field_1C.address;
     child_10->field_1C.address = addressOf(object);
-    const s32 value = child_10->field_14 & 3;
-    object->field_5 = u8(value);
+    const u8 white = u8(child_10->field_14 & 3);
+    object->field_5 = white;
     object->field_4 = u8(arg1);
-    return u8(value);
+    return (addressOf(child_10) & ~0xFFu) | white;
 }
 
 // A6D100

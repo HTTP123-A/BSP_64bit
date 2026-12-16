@@ -1,6 +1,7 @@
 // checkpoint.cpp - saved missions. The scripts hand over a table; it is kept in the global table BSP_Chk_Save under the name of the mission and written to the file
 // of the player:   BSP_Chk_Save = { mission = { __difficulty, __unlockFrom, __unlockTo, __unlockName, __playTime, what the script saved }, other missions ... }
 #include "archive.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "profile.h"
 #include "script_value.h"
 #include "scoring.h"
@@ -251,6 +252,10 @@ x32::Rep rows[] = {
     {0x436730, "mission_checkpoint", "copyPair (script)", GAME_MEMBER(copyPairFor)},
     {0x435D30, "mission_checkpoint", "writePair", GAME_MEMBER(writePairFor)},
 };
+extern "C" const x32::Fn k3a_004374F0 = GAME_METHOD(&Checkpoints::refresh); extern "C" void k3_004374F0(x32::Cpu& c) { k3a_004374F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004379C0 = GAME_MEMBER(load); extern "C" void k3_004379C0(x32::Cpu& c) { k3a_004379C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00437C70 = GAME_METHOD(&Checkpoints::clear); extern "C" void k3_00437C70(x32::Cpu& c) { k3a_00437C70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00438A00 = GAME_MEMBER(requestSave); extern "C" void k3_00438A00(x32::Cpu& c) { k3a_00438A00(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

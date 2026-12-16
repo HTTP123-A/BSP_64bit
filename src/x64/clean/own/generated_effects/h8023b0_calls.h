@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h8023b0_types.h"
 
 namespace game::h8023b0 {
@@ -17,14 +18,14 @@ inline u32& g_vertexCount = global<u32>(0xF87474);
 inline Ref<Game>& g_game = global<Ref<Game>>(0xE188A8);
 inline Ref<Device>& g_device = global<Ref<Device>>(0xF8D394);
 namespace exe {
-inline void NativeString_AssignText(Word self, Word text) { call(0x41E870, self, {text}); }
+inline void NativeString_AssignText(Word self, Word text) { callVia<u32>(k3_0041E870, 0x41E870, self, {text}); }
 inline Material* Material_CreateForEffectName(Word name) { return call<Material*>(0x535320, name); }
 inline void* RainModelPool_Allocate(Word pool) { return call<void*>(0x800EC0, pool); }
-inline void RainModelParams_Assign(Word self, Word other) { call(0x8019A0, self, {other}); }
-inline void Drops_Resize(Word self, Word count, float x, float y, float z, float length, float speed) { call(0x802170, self, {count, x, y, z, length, speed}); }
-inline RainModel* RainModel_Construct(Word self, Word name) { return call<RainModel*>(0x802250, self, {name}); }
-inline Ref<Effect>* EffectHandle_Acquire(Word result, Word number, Word a1) { return callRegisters<Ref<Effect>*>(0x870CD0, result, number, {a1}); }
-inline Ref<Effect>* EffectHandle_AcquireByName(Word result, Word name, Word a1) { return callRegisters<Ref<Effect>*>(0x871BA0, result, name, {a1}); }
+inline void RainModelParams_Assign(Word self, Word other) { callVia<u32>(k3_008019A0, 0x8019A0, self, {other}); }
+inline void Drops_Resize(Word self, Word count, float x, float y, float z, float length, float speed) { callVia<u32>(k3_00802170, 0x802170, self, {count, x, y, z, length, speed}); }
+inline RainModel* RainModel_Construct(Word self, Word name) { return callVia<RainModel*>(k3_00802250, 0x802250, self, {name}); }
+inline Ref<Effect>* EffectHandle_Acquire(Word result, Word number, Word a1) { return callRegistersVia<Ref<Effect>*>(k3_00870CD0, 0x870CD0, result, number, {a1}); }
+inline Ref<Effect>* EffectHandle_AcquireByName(Word result, Word name, Word a1) { return callRegistersVia<Ref<Effect>*>(k3_00871BA0, 0x871BA0, result, name, {a1}); }
 inline void Material_SetTextureSlot(Word self, Word slot, Word texture) { call(0xB189F0, self, {slot, texture}); }
 inline void Material_RegisterFloat3Parameter(Word self, Word name, Word values) { call(0xB18AE0, self, {name, values}); }
 inline void Material_RegisterFloatParameter(Word self, Word name, Word value) { call(0xB18B20, self, {name, value}); }

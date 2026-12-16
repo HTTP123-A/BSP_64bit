@@ -1,5 +1,6 @@
 // leaks.cpp - water in the hull: leaks let it in, it makes the ship heel, and it can fill no more of the hull than the share of the health that is lost.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -75,6 +76,8 @@ x32::Rep rows[] = {
     {0x74F930, "ship_leaks", "stepLeaks", GAME_MEMBER(stepLeaks)},
     {0x74FA80, "ship_leaks", "floodedShare", GAME_MEMBER(floodedShare)},
 };
+extern "C" const x32::Fn k3a_0074EDC0 = GAME_MEMBER(readLeaks); extern "C" void k3_0074EDC0(x32::Cpu& c) { k3a_0074EDC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0074FA80 = GAME_MEMBER(floodedShare); extern "C" void k3_0074FA80(x32::Cpu& c) { k3a_0074FA80(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

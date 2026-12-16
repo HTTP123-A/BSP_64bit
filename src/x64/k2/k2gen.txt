@@ -1,0 +1,10 @@
+K2 generator (live tables)
+lifted bodies in game_core (B10.11): 71415 in 303 files
+candidates unreachable_lifted.txt: 39878 (0 of them no body in game_core)
+K1 hits: 475 (475 in the candidate list)
+named by our C++ text: 585 candidates
+pointer blocks: 30268, live 6564; candidates in any table: 28461
+kept from the candidates: 12063  {'called by': 5901, 'table': 5569, 'K1 hit': 475, 'named in C++': 118}
+DELETED: 27815 functions, 303080 generated lines (of 2993539)
+deleted functions that still sit in some .rdata table (not named by live code): 22620
+k2/gen: 303 files written, 0 dropped (empty), + g_table.cpp (unchanged) + g_k2dead.cpp

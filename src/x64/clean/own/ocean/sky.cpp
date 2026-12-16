@@ -1,5 +1,6 @@
 // sky.cpp - colours of the sky, objects of the weather, and the pictures of moving light and surf that the game paints itself.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ocean {
 namespace {
@@ -109,6 +110,11 @@ x32::Rep rows[] = {
     {0xBC33B0, "ocean_sky", "drawLayers", GAME_MEMBER(drawLayers)},
     {0xBC3410, "ocean_sky", "layerNumber", GAME_MEMBER(layerNumber)},
 };
+extern "C" const x32::Fn k3a_00BBCB40 = GAME_STDCALL(createFactories); extern "C" void k3_00BBCB40(x32::Cpu& c) { k3a_00BBCB40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBF440 = GAME_REGISTERS(sampleStrip); extern "C" void k3_00BBF440(x32::Cpu& c) { k3a_00BBF440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC33B0 = GAME_MEMBER(drawLayers); extern "C" void k3_00BC33B0(x32::Cpu& c) { k3a_00BC33B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC3410 = GAME_MEMBER(layerNumber); extern "C" void k3_00BC3410(x32::Cpu& c) { k3a_00BC3410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBF280 = GAME_REGISTERS(mix); extern "C" void k3_00BBF280(x32::Cpu& c) { k3a_00BBF280(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ocean

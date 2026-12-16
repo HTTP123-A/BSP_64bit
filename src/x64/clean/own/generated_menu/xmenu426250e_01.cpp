@@ -1,6 +1,7 @@
 // xmenu426250e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu426250e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu426250e {
@@ -201,6 +202,10 @@ x32::Rep rows[] = {
     {0x43CC20, "auto_menu", "Text_FormatPlayTime", GAME_MEMBER(Text_FormatPlayTime)},
     {0x441440, "auto_menu", "function_441440", GAME_STDCALL(function_441440)},
 };
+extern "C" const x32::Fn k3a_00436490 = GAME_MEMBER(NativeStringAt0C_DestroyStorage); extern "C" void k3_00436490(x32::Cpu& c) { k3a_00436490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043A870 = GAME_REGISTERS(Camera_ProjectWorldToScreenXY); extern "C" void k3_0043A870(x32::Cpu& c) { k3a_0043A870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00441440 = GAME_STDCALL(function_441440); extern "C" void k3_00441440(x32::Cpu& c) { k3a_00441440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004356F0 = GAME_MEMBER(VehicleClassRegistry_ResetIndexTables); extern "C" void k3_004356F0(x32::Cpu& c) { k3a_004356F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

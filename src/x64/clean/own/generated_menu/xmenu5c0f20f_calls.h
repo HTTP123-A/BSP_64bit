@@ -1,6 +1,7 @@
 // xmenu5c0f20f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu5c0f20f_types.h"
 
 namespace game::xmenu5c0f20f {
@@ -35,7 +36,7 @@ inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<
 inline float CommandBuilding_CaptureRingFill(Word self) { return callFloat(0x6F1F90, self); }
 inline bool Objective_IsActive(Word self) { return call<bool>(0x8DA130, self); }
 inline bool Objective_IsShownInHud(Word self) { return call<bool>(0x8DA140, self); }
-inline s32 function_8DA180(Word self) { return call<s32>(0x8DA180, self); }
+inline s32 function_8DA180(Word self) { return callVia<s32>(k3_008DA180, 0x8DA180, self); }
 inline bool ObjectiveEntry_IsRevealedToLocalSide_Provisional(Word self) { return call<bool>(0x8DACD0, self); }
 inline s32 ObjectiveEntry_GetPosition(Word self, Word a1) { return call<s32>(0x8DAD30, self, {a1}); }
 inline s32 MapPingList_PruneExpired(Word self) { return call<s32>(0x8E2BF0, self); }

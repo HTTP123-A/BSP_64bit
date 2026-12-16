@@ -1,6 +1,7 @@
 // xmenu529a30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu529a30e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu529a30e {
 namespace {
@@ -373,6 +374,12 @@ x32::Rep rows[] = {
     {0x52B900, "auto_menu", "HudCounters_SendHideScore", enter_52B900},
     {0x52B9B0, "auto_menu", "HudCounters_ShowCountdown", GAME_MEMBER(HudCounters_ShowCountdown)},
 };
+extern "C" const x32::Fn k3a_00529A30 = GAME_MEMBER(HudCounters_Relayout); extern "C" void k3_00529A30(x32::Cpu& c) { k3a_00529A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00529C70 = GAME_MEMBER(TMPL_Rec18Array_Reserve); extern "C" void k3_00529C70(x32::Cpu& c) { k3a_00529C70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0052AB90 = GAME_MEMBER(HudCounters_CancelCountdown); extern "C" void k3_0052AB90(x32::Cpu& c) { k3a_0052AB90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0052AD50 = GAME_MEMBER(TMPL_Rec18Array_PushBack); extern "C" void k3_0052AD50(x32::Cpu& c) { k3a_0052AD50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0052AE60 = GAME_MEMBER(TMPL_Rec18Array_Resize); extern "C" void k3_0052AE60(x32::Cpu& c) { k3a_0052AE60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0052B9B0 = GAME_MEMBER(HudCounters_ShowCountdown); extern "C" void k3_0052B9B0(x32::Cpu& c) { k3a_0052B9B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

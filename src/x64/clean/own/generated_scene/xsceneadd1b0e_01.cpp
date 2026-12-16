@@ -1,6 +1,7 @@
 // xsceneadd1b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneadd1b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneadd1b0e {
 namespace {
@@ -601,6 +602,8 @@ x32::Rep rows[] = {
     {0xAE0A50, "auto_scene", "FoliageEntryNode_DrawBox", GAME_MEMBER(FoliageEntryNode_DrawBox)},
     {0xAE1680, "auto_scene", "BushGroupModel_ScalarDeletingDtor", GAME_MEMBER(BushGroupModel_ScalarDeletingDtor)},
 };
+extern "C" const x32::Fn k3a_00ADD290 = GAME_MEMBER(TerrainHeightField_Construct); extern "C" void k3_00ADD290(x32::Cpu& c) { k3a_00ADD290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE0A50 = GAME_MEMBER(FoliageEntryNode_DrawBox); extern "C" void k3_00AE0A50(x32::Cpu& c) { k3a_00AE0A50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

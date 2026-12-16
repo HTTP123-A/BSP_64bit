@@ -1,5 +1,6 @@
 // lights.cpp - lights of a scene: their colours, which models a point light reaches, and the light that comes from everywhere.
 #include "render_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 namespace {
@@ -207,6 +208,14 @@ x32::Rep rows[] = {
     {0xB7C770, "render_lights", "destructPoint", GAME_MEMBER(destructPoint)},
     {0xB7C450, "render_lights", "destructAmbient", GAME_MEMBER(destructAmbient)},
 };
+extern "C" const x32::Fn k3a_00B7C6B0 = GAME_MEMBER(constructSun); extern "C" void k3_00B7C6B0(x32::Cpu& c) { k3a_00B7C6B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B825D0 = GAME_MEMBER(setAmbient); extern "C" void k3_00B825D0(x32::Cpu& c) { k3a_00B825D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AA20 = GAME_MEMBER(ambientColour); extern "C" void k3_00B7AA20(x32::Cpu& c) { k3a_00B7AA20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AA40 = GAME_MEMBER(ambientFace); extern "C" void k3_00B7AA40(x32::Cpu& c) { k3a_00B7AA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AF20 = GAME_MEMBER(setAmbientColour); extern "C" void k3_00B7AF20(x32::Cpu& c) { k3a_00B7AF20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AF40 = GAME_MEMBER(setThirdColour); extern "C" void k3_00B7AF40(x32::Cpu& c) { k3a_00B7AF40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AF60 = GAME_MEMBER(setAmbientFace); extern "C" void k3_00B7AF60(x32::Cpu& c) { k3a_00B7AF60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7B010 = GAME_MEMBER(setSpecularStrength); extern "C" void k3_00B7B010(x32::Cpu& c) { k3a_00B7B010(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

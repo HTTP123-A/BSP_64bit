@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h794910_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h794910 {
 namespace {
@@ -48,6 +49,7 @@ Camera* CameraPosition_AimDeltaToTarget(CameraPosition* self, Camera* camera, En
 x32::Rep rows[] = {
     {0x794910, "auto_camera_and_input", "CameraPosition_AimDeltaToTarget", GAME_MEMBER(CameraPosition_AimDeltaToTarget)},
 };
+extern "C" const x32::Fn k3a_00794910 = GAME_MEMBER(CameraPosition_AimDeltaToTarget); extern "C" void k3_00794910(x32::Cpu& c) { k3a_00794910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

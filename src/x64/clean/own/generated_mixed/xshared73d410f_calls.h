@@ -1,6 +1,7 @@
 // xshared73d410f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xshared73d410f_types.h"
 
 namespace game::xshared73d410f {
@@ -74,83 +75,83 @@ inline Ref<VFS>& g_109CEEC = global<Ref<VFS>>(0x109CEEC);
 inline s32& g_109CF00 = global<s32>(0x109CF00);
 inline Ref<Object_20>& g_109CF04 = global<Ref<Object_20>>(0x109CF04);
 namespace exe {
-inline s32 NetworkConsoleSend_Construct(Word self) { return call<s32>(0xA3D060, self); }
+inline s32 NetworkConsoleSend_Construct(Word self) { return callVia<s32>(k3_00A3D060, 0xA3D060, self); }
 inline s32 XLiveSystem_Initialize(Word self, Word a1, Word a2) { return call<s32>(0xA40DF0, self, {a1, a2}); }
 inline s32 function_A4D356(Word a1, Word a2) { return call<s32>(0xA4D356, 0, {a1, a2}); }
 inline s32 StreamedDialogManager_Construct(Word self) { return call<s32>(0xA79230, self); }
-inline s32 SoundSystem_Initialize(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xA88770, self, {a1, a2, a3}); }
-inline s32 ShadowDepthTarget_Construct(Word self, Word a1, Word a2) { return call<s32>(0xA8FE30, self, {a1, a2}); }
-inline s32 InputDeviceTable_ResetSlots(Word self) { return call<s32>(0xA900F0, self); }
+inline s32 SoundSystem_Initialize(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A88770, 0xA88770, self, {a1, a2, a3}); }
+inline s32 ShadowDepthTarget_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A8FE30, 0xA8FE30, self, {a1, a2}); }
+inline s32 InputDeviceTable_ResetSlots(Word self) { return callVia<s32>(k3_00A900F0, 0xA900F0, self); }
 inline s32 InputDeviceManager_Construct(Word self) { return call<s32>(0xA982D0, self); }
 inline s32 Localization_ReloadTables(Word self, Word ebx_, Word a1) { return callWith<s32>(0xAA06D0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 Localization_SetLanguage(Word self, Word a1) { return call<s32>(0xAA09D0, self, {a1}); }
-inline s32 Localization_RegisterTableName(Word self, Word a1) { return call<s32>(0xAA0D30, self, {a1}); }
-inline s32 FoliageSystem_SetEnabled(Word self, Word a1) { return call<s32>(0xAD71C0, self, {a1}); }
-inline s32 FoliageSystem_LoadTypes(Word self) { return call<s32>(0xAD9AC0, self); }
-inline s32 TerrainRenderObject_ConstructSingleton_Provisional(Word self) { return call<s32>(0xAD9F90, self); }
+inline s32 Localization_SetLanguage(Word self, Word a1) { return callVia<s32>(k3_00AA09D0, 0xAA09D0, self, {a1}); }
+inline s32 Localization_RegisterTableName(Word self, Word a1) { return callVia<s32>(k3_00AA0D30, 0xAA0D30, self, {a1}); }
+inline s32 FoliageSystem_SetEnabled(Word self, Word a1) { return callVia<s32>(k3_00AD71C0, 0xAD71C0, self, {a1}); }
+inline s32 FoliageSystem_LoadTypes(Word self) { return callVia<s32>(k3_00AD9AC0, 0xAD9AC0, self); }
+inline s32 TerrainRenderObject_ConstructSingleton_Provisional(Word self) { return callVia<s32>(k3_00AD9F90, 0xAD9F90, self); }
 inline s32 TextureAtlas_Load(Word self, Word a1) { return call<s32>(0xAF0060, self, {a1}); }
-inline s32 FoliageGroupManager_Ctor(Word self) { return call<s32>(0xAF0B10, self); }
-inline s32 ParticleSystem_LoadShaders(Word self) { return call<s32>(0xAF1450, self); }
+inline s32 FoliageGroupManager_Ctor(Word self) { return callVia<s32>(k3_00AF0B10, 0xAF0B10, self); }
+inline s32 ParticleSystem_LoadShaders(Word self) { return callVia<s32>(k3_00AF1450, 0xAF1450, self); }
 inline s32 RenderResources_Construct(Word self) { return call<s32>(0xB14A10, self); }
 inline s32 D3D9Renderer_Construct(Word self) { return call<s32>(0xB32410, self); }
-inline s32 RenderSingleton0108FED8_Construct_Provisional(Word self) { return call<s32>(0xB3C4C0, self); }
-inline bool ResourceManager_RegisterTypeParser(Word self, Word a1) { return call<bool>(0xB80A50, self, {a1}); }
-inline s32 Threading_CreateGlobalLock() { return call<s32>(0xBB40B0, 0); }
-inline s32 WaterRenderer_RegisterTextureSources() { return call<s32>(0xBBCB40, 0); }
+inline s32 RenderSingleton0108FED8_Construct_Provisional(Word self) { return callVia<s32>(k3_00B3C4C0, 0xB3C4C0, self); }
+inline bool ResourceManager_RegisterTypeParser(Word self, Word a1) { return callVia<bool>(k3_00B80A50, 0xB80A50, self, {a1}); }
+inline s32 Threading_CreateGlobalLock() { return callVia<s32>(k3_00BB40B0, 0xBB40B0, 0); }
+inline s32 WaterRenderer_RegisterTextureSources() { return callVia<s32>(k3_00BBCB40, 0xBBCB40, 0); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 GameAllocator_Allocate(Word a1) { return call<s32>(0xBD1780, 0, {a1}); }
-inline s32 GameAllocator_Release(Word a1, Word a2) { return call<s32>(0xBD17A0, 0, {a1, a2}); }
-inline s32 FileManager_SetProviderPolicy(Word self, Word a1) { return call<s32>(0xBD9230, self, {a1}); }
+inline s32 GameAllocator_Release(Word a1, Word a2) { return callVia<s32>(k3_00BD17A0, 0xBD17A0, 0, {a1, a2}); }
+inline s32 FileManager_SetProviderPolicy(Word self, Word a1) { return callVia<s32>(k3_00BD9230, 0xBD9230, self, {a1}); }
 inline s32 FileManager_SetCachedLoad(Word self, Word a1) { return call<s32>(0xBD9F90, self, {a1}); }
-inline s32 VFS_RegisterProviderFactory(Word self, Word a1) { return call<s32>(0xBE0660, self, {a1}); }
-inline AllocationStats* FileBlock_Construct(Word self, Word a1, Word a2) { return call<AllocationStats*>(0xBE0A30, self, {a1, a2}); }
-inline s32 VFS_MountSystemPath(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBE1890, self, {a1, a2, a3, a4, a5}); }
-inline s32 AllocationStats_Construct(Word self) { return call<s32>(0xBE2900, self); }
-inline s32 FileStore_CacheFromVFS(Word self, Word a1, Word a2) { return call<s32>(0xBE7AB0, self, {a1, a2}); }
-inline FileStore* FileStoreFactory_GetOrCreate(Word self) { return call<FileStore*>(0xBE80B0, self); }
+inline s32 VFS_RegisterProviderFactory(Word self, Word a1) { return callVia<s32>(k3_00BE0660, 0xBE0660, self, {a1}); }
+inline AllocationStats* FileBlock_Construct(Word self, Word a1, Word a2) { return callVia<AllocationStats*>(k3_00BE0A30, 0xBE0A30, self, {a1, a2}); }
+inline s32 VFS_MountSystemPath(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00BE1890, 0xBE1890, self, {a1, a2, a3, a4, a5}); }
+inline s32 AllocationStats_Construct(Word self) { return callVia<s32>(k3_00BE2900, 0xBE2900, self); }
+inline s32 FileStore_CacheFromVFS(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BE7AB0, 0xBE7AB0, self, {a1, a2}); }
+inline FileStore* FileStoreFactory_GetOrCreate(Word self) { return callVia<FileStore*>(k3_00BE80B0, 0xBE80B0, self); }
 inline s32 SaveStorage_Initialize(Word self) { return call<s32>(0xBEB2C0, self); }
-inline s32 Win32Platform_Construct(Word self) { return call<s32>(0xBECDA0, self); }
-inline s32 VFS_ProviderManager_Construct(Word self) { return call<s32>(0xBEDA60, self); }
+inline s32 Win32Platform_Construct(Word self) { return callVia<s32>(k3_00BECDA0, 0xBECDA0, self); }
+inline s32 VFS_ProviderManager_Construct(Word self) { return callVia<s32>(k3_00BEDA60, 0xBEDA60, self); }
 inline s32 FrameClock_Construct(Word self) { return call<s32>(0xBEDFB0, self); }
 inline FileBlock* operator_new(Word a1) { return call<FileBlock*>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 strstr(Word a1, Word a2) { return call<s32>(0xBF9440, 0, {a1, a2}); }
 inline s32 function_BF97CB(Word a1, Word a2, Word a3) { return call<s32>(0xBF97CB, 0, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline String* NativeString_Duplicate(Word self) { return call<String*>(0x438E40, self); }
-inline s32 Application_CaptureModulePath() { return call<s32>(0x439040, 0); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline String* NativeString_Duplicate(Word self) { return callVia<String*>(k3_00438E40, 0x438E40, self); }
+inline s32 Application_CaptureModulePath() { return callVia<s32>(k3_00439040, 0x439040, 0); }
 inline ResourceManager* ResourceManager_GetSingleton(Word self) { return call<ResourceManager*>(0x4C1400, self); }
-inline s32 DiagnosticSink_GetOrCreate(Word self) { return call<s32>(0x4C14C0, self); }
+inline s32 DiagnosticSink_GetOrCreate(Word self) { return callVia<s32>(k3_004C14C0, 0x4C14C0, self); }
 inline s32 Trace_MessageStub() { return call<s32>(0x4C9C90, 0); }
 inline Game* Game_ConstructActualStorage(Word self, Word a1) { return call<Game*>(0x4DDB90, self, {a1}); }
 inline s32 Game_BeginStartupSequence(Word self) { return call<s32>(0x4E5540, self); }
-inline FileStoreFactory* FileStoreFactory_GetSingleton(Word self) { return call<FileStoreFactory*>(0x4FC150, self); }
+inline FileStoreFactory* FileStoreFactory_GetSingleton(Word self) { return callVia<FileStoreFactory*>(k3_004FC150, 0x4FC150, self); }
 inline InputSettings* InputSettings_GetSingleton(Word self) { return call<InputSettings*>(0x5547D0, self); }
 inline s32 InputSettings_LoadDataTables(Word self) { return call<s32>(0x6A7BE0, self); }
-inline s32 Application_InstallObjectHandleResolvers() { return call<s32>(0x6AD0D0, 0); }
+inline s32 Application_InstallObjectHandleResolvers() { return callVia<s32>(k3_006AD0D0, 0x6AD0D0, 0); }
 inline s32 Singleton_Register(Word self) { return call<s32>(0x7364A0, self); }
 inline s32 Singleton_Register_7366B0(Word self) { return call<s32>(0x7366B0, self); }
 inline s32 Singleton_Register_010909b0(Word self) { return call<s32>(0x7367F0, self); }
 inline FileStoreFactory* MpkgProviderFactory_GetSingleton(Word self) { return call<FileStoreFactory*>(0x736A90, self); }
 inline FileStoreFactory* MpakProviderFactory_GetSingleton(Word self) { return call<FileStoreFactory*>(0x736B60, self); }
-inline s32 PakArchiveRegistry_GetSingleton(Word self) { return call<s32>(0x736C30, self); }
+inline s32 PakArchiveRegistry_GetSingleton(Word self) { return callVia<s32>(k3_00736C30, 0x736C30, self); }
 inline s32 AnimationChannelsParser_GetSingleton(Word self) { return call<s32>(0x736DD0, self); }
 inline s32 BoneParser_GetSingleton(Word self) { return call<s32>(0x736EA0, self); }
 inline s32 FrameHook_ConstructAndRegister(Word self) { return call<s32>(0x7372A0, self); }
 inline s32 Application_CreateFileAccessLog(Word self, Word a1, Word a2) { return call<s32>(0x737C40, self, {a1, a2}); }
-inline s32 Application_ConstructLifetimeSingleton(Word self) { return call<s32>(0x737E20, self); }
+inline s32 Application_ConstructLifetimeSingleton(Word self) { return callVia<s32>(k3_00737E20, 0x737E20, self); }
 inline s32 Application_RegisterResourceSearchPaths() { return call<s32>(0x738360, 0); }
 inline s32 FontSystem_LoadDefinitions(Word ebx_) { return callWith<s32>(0x73BAE0, {{&Cpu::ebx, ebx_}}, {}); }
 inline s32 ShaderCache_PreloadFromScript(Word self) { return call<s32>(0x73BF80, self); }
 inline s32 SystemOptions_ProbeHardware() { return call<s32>(0x73C3B0, 0); }
-inline s32 LocaleTableManager_Construct(Word self) { return call<s32>(0x73C960, self); }
+inline s32 LocaleTableManager_Construct(Word self) { return callVia<s32>(k3_0073C960, 0x73C960, self); }
 inline s32 Application_MountPackages() { return call<s32>(0x73CB10, 0); }
 inline s32 Application_ParseCommandLine(Word self) { return call<s32>(0x73CE20, self); }
 inline s32 DecalSystem_LoadDefinitions(Word self) { return call<s32>(0x740840, self); }
 inline s32 MetricsSystem_Construct(Word self) { return call<s32>(0x757FE0, self); }
 inline s32 NetworkPacketStatistics_Construct(Word self) { return call<s32>(0x78C400, self); }
-inline String* GameSettings_GetLanguageName(Word self) { return call<String*>(0x8D4870, self); }
+inline String* GameSettings_GetLanguageName(Word self) { return callVia<String*>(k3_008D4870, 0x8D4870, self); }
 inline s32 Settings_ApplyAll(Word self, Word ebx_) { return callWith<s32>(0x8D5B50, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 GameSettings_Load(Word self) { return call<s32>(0x8D8190, self); }
 inline s32 function_8D88E0() { return call<s32>(0x8D88E0, 0); }

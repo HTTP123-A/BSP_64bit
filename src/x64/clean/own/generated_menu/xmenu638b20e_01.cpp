@@ -1,6 +1,7 @@
 // xmenu638b20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu638b20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu638b20e {
 namespace {
@@ -302,6 +303,8 @@ x32::Rep rows[] = {
     {0x63ED70, "auto_menu", "function_63ED70", GAME_STDCALL(function_63ED70)},
     {0x63EDE0, "auto_menu", "function_63EDE0", GAME_STDCALL(function_63EDE0)},
 };
+extern "C" const x32::Fn k3a_0063E1C0 = GAME_MEMBER(HudNameMarker_Construct); extern "C" void k3_0063E1C0(x32::Cpu& c) { k3a_0063E1C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00638B20 = GAME_MEMBER(HudMarker_GetEndpoints); extern "C" void k3_00638B20(x32::Cpu& c) { k3a_00638B20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

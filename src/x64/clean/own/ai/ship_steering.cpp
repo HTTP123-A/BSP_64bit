@@ -1,13 +1,10 @@
 // ship_steering.cpp - goal, heading, rudder and throttle of a ship that the computer steers.
 #include "group.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ship_navigation.h"
 
 namespace game::ai {
 namespace {
-// ---- the throttle: a price for every sixteenth from -2 to 2. Each thing on the way makes some of them dear; the nearest cheap one is taken
-constexpr s32 kPrices = 65, kMiddle = 32, kPerUnit = 16;
-struct ThrottlePrices { u8 price[kPrices]; u8 isEmpty; };
-AT(ThrottlePrices, isEmpty, 0x41);
 s32 priceIndex(float throttle, float rounding) { return static_cast<s32>(throttle * kPerUnit + kMiddle + rounding); }
 
 void addPrice(ThrottlePrices* prices, float from, float to, u8 price) {
@@ -40,6 +37,7 @@ s32 cheapest(const ThrottlePrices& prices, s32 start, s32 lowest, s32 highest) {
     const bool takesDown = hasNoWalls ? start - down.wall < up.wall - start : down.wall < kPrices - 1 - up.wall;
     return takesDown ? down.wall : up.wall;
 }
+}  // namespace
 void chooseThrottle(const ThrottlePrices* prices, float* throttle, float lowest, float highest) {
     if (!prices->isEmpty) {
         if (lowest >= highest) {
@@ -66,6 +64,7 @@ float rudderFor(const Navigation* navigation, float headingError) {          // 
     return isAstern != stillMovesOtherWay ? -rudder : rudder;
 }
 
+namespace {
 // ---- goal
 void clearWay(Navigation* navigation) {
     for (PathPlan& plan : navigation->plans) {
@@ -156,7 +155,7 @@ void holdHeadingAndStop(ShipTask* task) {
     Steering& steering = navigation->steering;
     const float heading = callVirtualFloat(brain->ship.get(), 20);
     if (steering.mode != kHoldHeading) {
-        navigation->unknown368 = navigation->unknown360 = 0.0f;
+        navigation->reversePause = navigation->unknown360 = 0.0f;
         steering.mode = kHoldHeading;
     }
     clearWay(navigation);
@@ -192,7 +191,7 @@ bool mayAvoidTorpedoes(const Navigation* navigation) {
     const Ship* ship = navigation->ship.get();
     if (!ship || isKind(ship, static_cast<UnitKind>(kTorpedoBoat)) || positionOf(ship).y < kDeep || !navigation->avoidsTorpedoes) return false;
     struct Director { u8 unknown000[0x240]; u8 avoidsTorpedoes; };           // ? the player's setting
-    const auto* director = call<const Director*>(0x80E160, ship);
+    const auto* director = call<const Director*>(::game::exe::fn::unitInstance::weaponDirectorDirect, ship);
     return director && director->avoidsTorpedoes;
 }
 void tickWarnings(ShipBrain* brain, float seconds) {
@@ -221,10 +220,10 @@ void refreshZones(ZoneSearch* search, const ZoneQuery* query) {
     const Point half{std::max({query->half.x * kLarger, old.x, kLeastHalf}), std::max({query->half.y * kLarger, old.y, kLeastHalf})};
     box = {query->centre - half, query->centre + half};
     search->depth = query->depth;
-    call(0x419FA0, search->zones, {query->depth});
-    call(0x4224C0, search->zones, {&box});
+    callVia<u32>(k3_00419FA0, ::game::exe::fn::avoidZoneSegmentList::setLayerAndClear, search->zones, {query->depth});
+    callVia<u32>(k3_004224C0, ::game::exe::fn::avoidZoneSegmentList::refillFromManager, search->zones, {&box});
 }
-bool crossesZone(const ZoneSearch* search, const void* arc, float from, float to, u32 unknown) { return search->isOn && call(0x415970, search->zones, {arc, from, to, unknown}) != 0; }
+bool crossesZone(const ZoneSearch* search, const void* arc, float from, float to, u32 unknown) { return search->isOn && call(::game::exe::fn::shipAi::refreshZones, search->zones, {arc, from, to, unknown}) != 0; }
 
 x32::Rep rows[] = {
     {0x9D56F0, "ai_ships", "addPrice", GAME_MEMBER(addPrice)},
@@ -249,6 +248,15 @@ x32::Rep rows[] = {
     {0x9DE050, "ai_ships", "setGoal", GAME_MEMBER(setGoal)},
     {0x9E00A0, "ai_ships", "holdHeadingAndStop", GAME_MEMBER(holdHeadingAndStop)},
 };
+extern "C" const x32::Fn k3a_009D67F0 = GAME_MEMBER(addUnitPrice); extern "C" void k3_009D67F0(x32::Cpu& c) { k3a_009D67F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DA1D0 = GAME_MEMBER(mayAvoidTorpedoes); extern "C" void k3_009DA1D0(x32::Cpu& c) { k3a_009DA1D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DA250 = GAME_MEMBER(rudderFor); extern "C" void k3_009DA250(x32::Cpu& c) { k3a_009DA250(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DA8D0 = GAME_MEMBER(tickWarnings); extern "C" void k3_009DA8D0(x32::Cpu& c) { k3a_009DA8D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DBCC0 = GAME_MEMBER(commandGoal); extern "C" void k3_009DBCC0(x32::Cpu& c) { k3a_009DBCC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D56F0 = GAME_MEMBER(addPrice); extern "C" void k3_009D56F0(x32::Cpu& c) { k3a_009D56F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DA0D0 = GAME_MEMBER(restoreSteering); extern "C" void k3_009DA0D0(x32::Cpu& c) { k3a_009DA0D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DA590 = GAME_MEMBER(isStillAtNode); extern "C" void k3_009DA590(x32::Cpu& c) { k3a_009DA590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DDBC0 = GAME_MEMBER(saveSteering); extern "C" void k3_009DDBC0(x32::Cpu& c) { k3a_009DDBC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

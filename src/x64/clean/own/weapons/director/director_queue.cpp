@@ -1,5 +1,6 @@
 // director_queue.cpp - what stands in the queue of orders and how orders get in and out of it.
 #include "director_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons {
 // ---- questions
@@ -270,7 +271,7 @@ Entity* nearestPartyUnit(const Vec3* place) {                             // on 
 // Orders from outside: for the whole group if the unit leads one, then to the unit's director on every computer
 void issue(Director* d, const OrderObject* order, OrderTarget* target) {
     const Entity* unit = callVirtual<Entity*>(d->unit.get(), 80);
-    const u32 group = unit && isKind(unit, kUnit) ? *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(unit) + 0x16C) : 0;
+    const u32 group = unit && isKind(unit, kEntity) ? *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(unit) + 0x16C) : 0;
     if (group && !isFollower(unit)) call(calls::kForwardToGroup, group, {order, target});
     makeRoom(d, order, target);
     RoomForMessage room;
@@ -317,6 +318,30 @@ x32::Rep rows[] = {
     {0x835E90, "weapon_director", "acceptsNewOrder", GAME_MEMBER(acceptsNewOrder)},
     {0x836040, "weapon_director", "cancelSelfTarget", GAME_MEMBER(cancelSelfTarget)},
 };
+extern "C" const x32::Fn k3a_0071BDE0 = GAME_MEMBER(userPathOfSlot); extern "C" void k3_0071BDE0(x32::Cpu& c) { k3a_0071BDE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071D6D0 = GAME_MEMBER(accepts); extern "C" void k3_0071D6D0(x32::Cpu& c) { k3a_0071D6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071D810 = GAME_MEMBER(finishQueued); extern "C" void k3_0071D810(x32::Cpu& c) { k3a_0071D810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071D880 = GAME_MEMBER(sendRemoveAll); extern "C" void k3_0071D880(x32::Cpu& c) { k3a_0071D880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071D900 = GAME_MEMBER(sendRemove); extern "C" void k3_0071D900(x32::Cpu& c) { k3a_0071D900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071D980 = GAME_MEMBER(sendOverride); extern "C" void k3_0071D980(x32::Cpu& c) { k3a_0071D980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071D9E0 = GAME_MEMBER(finishOverride); extern "C" void k3_0071D9E0(x32::Cpu& c) { k3a_0071D9E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071DEE0 = GAME_MEMBER(hasWork); extern "C" void k3_0071DEE0(x32::Cpu& c) { k3a_0071DEE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071DF70 = GAME_MEMBER(acceptsNewTarget); extern "C" void k3_0071DF70(x32::Cpu& c) { k3a_0071DF70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071E430 = GAME_MEMBER(endOrder); extern "C" void k3_0071E430(x32::Cpu& c) { k3a_0071E430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071E4C0 = GAME_MEMBER(placeOfCurrent); extern "C" void k3_0071E4C0(x32::Cpu& c) { k3a_0071E4C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071E550 = GAME_MEMBER(makeRoomForAttack); extern "C" void k3_0071E550(x32::Cpu& c) { k3a_0071E550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071E610 = GAME_MEMBER(clearOverride); extern "C" void k3_0071E610(x32::Cpu& c) { k3a_0071E610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071E7F0 = GAME_MEMBER(setOverride); extern "C" void k3_0071E7F0(x32::Cpu& c) { k3a_0071E7F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071EBF0 = GAME_MEMBER(newestAttackTarget); extern "C" void k3_0071EBF0(x32::Cpu& c) { k3a_0071EBF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071ECF0 = GAME_MEMBER(issue); extern "C" void k3_0071ECF0(x32::Cpu& c) { k3a_0071ECF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071F5D0 = GAME_MEMBER(clearPathPoints); extern "C" void k3_0071F5D0(x32::Cpu& c) { k3a_0071F5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007207C0 = GAME_MEMBER(addPathPoint); extern "C" void k3_007207C0(x32::Cpu& c) { k3a_007207C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071BE40 = GAME_MEMBER(currentOrder); extern "C" void k3_0071BE40(x32::Cpu& c) { k3a_0071BE40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071BE60 = GAME_MEMBER(filled); extern "C" void k3_0071BE60(x32::Cpu& c) { k3a_0071BE60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071BFC0 = GAME_MEMBER(pathOfSlot); extern "C" void k3_0071BFC0(x32::Cpu& c) { k3a_0071BFC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071C0C0 = GAME_MEMBER(hasFreeSlot); extern "C" void k3_0071C0C0(x32::Cpu& c) { k3a_0071C0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071C130 = GAME_MEMBER(restartStage); extern "C" void k3_0071C130(x32::Cpu& c) { k3a_0071C130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071C1B0 = GAME_MEMBER(setFollowMode); extern "C" void k3_0071C1B0(x32::Cpu& c) { k3a_0071C1B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace weapons

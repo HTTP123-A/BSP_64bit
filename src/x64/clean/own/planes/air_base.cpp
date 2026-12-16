@@ -1,5 +1,6 @@
 // air_base.cpp - stock and slots of a carrier or an airfield, and the squadrons that wait to leave the hangar.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -342,6 +343,20 @@ x32::Rep rows[] = {
     {0x6CC5C0, "planes_base", "cancelQueued", GAME_MEMBER(cancelQueued)}, {0x6CC690, "planes_base", "launch", GAME_MEMBER(launch)}, {0x6CC760, "planes_base", "pushReady", GAME_MEMBER(pushReady)},
     {0x6CC7B0, "planes_base", "pushReturned", GAME_MEMBER(pushReturned)}, {0x6CD160, "planes_base", "receiveSlotOrder", GAME_MEMBER(receiveSlotOrder)},
 };
+extern "C" const x32::Fn k3a_006BC890 = GAME_MEMBER(endOfDeck); extern "C" void k3_006BC890(x32::Cpu& c) { k3a_006BC890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BCD20 = GAME_REGISTERS(baseOf); extern "C" void k3_006BCD20(x32::Cpu& c) { k3a_006BCD20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BCF40 = GAME_MEMBER(registerPartyStock); extern "C" void k3_006BCF40(x32::Cpu& c) { k3a_006BCF40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BD360 = GAME_MEMBER(emptySlots); extern "C" void k3_006BD360(x32::Cpu& c) { k3a_006BD360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BEF30 = GAME_MEMBER(readTraffic); extern "C" void k3_006BEF30(x32::Cpu& c) { k3a_006BEF30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BF310 = GAME_MEMBER(allOf); extern "C" void k3_006BF310(x32::Cpu& c) { k3a_006BF310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BF650 = GAME_MEMBER(setOrders); extern "C" void k3_006BF650(x32::Cpu& c) { k3a_006BF650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C4F70 = GAME_MEMBER(setTarget); extern "C" void k3_006C4F70(x32::Cpu& c) { k3a_006C4F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C8840 = GAME_MEMBER(removeAllStock); extern "C" void k3_006C8840(x32::Cpu& c) { k3a_006C8840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006CA730 = GAME_MEMBER(refuse); extern "C" void k3_006CA730(x32::Cpu& c) { k3a_006CA730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006CA8E0 = GAME_MEMBER(startOrQueue); extern "C" void k3_006CA8E0(x32::Cpu& c) { k3a_006CA8E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006CD160 = GAME_MEMBER(receiveSlotOrder); extern "C" void k3_006CD160(x32::Cpu& c) { k3a_006CD160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BA690 = GAME_MEMBER(setDeck); extern "C" void k3_006BA690(x32::Cpu& c) { k3a_006BA690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BDC30 = GAME_MEMBER(freeSlots); extern "C" void k3_006BDC30(x32::Cpu& c) { k3a_006BDC30(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

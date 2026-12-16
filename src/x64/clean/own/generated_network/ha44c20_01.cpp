@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "ha44c20_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha44c20 {
 namespace {
@@ -37,6 +38,7 @@ void Heap_Adjust(Found* first, s32 top, s32 size, u32, u32, u32, u32, u32, u32, 
 x32::Rep rows[] = {
     {0xA44C20, "auto_network", "Heap_Adjust", GAME_REGISTERS(Heap_Adjust)},
 };
+extern "C" const x32::Fn k3a_00A44C20 = GAME_REGISTERS(Heap_Adjust); extern "C" void k3_00A44C20(x32::Cpu& c) { k3a_00A44C20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

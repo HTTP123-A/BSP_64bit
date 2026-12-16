@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h8d45d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h8d45d0 {
 namespace {
@@ -30,6 +31,7 @@ void Settings_RestoreSelectedUserControls(Settings* self) {
 x32::Rep rows[] = {
     {0x8D45D0, "auto_menu", "Settings_RestoreSelectedUserControls", GAME_MEMBER(Settings_RestoreSelectedUserControls)},
 };
+extern "C" const x32::Fn k3a_008D45D0 = GAME_MEMBER(Settings_RestoreSelectedUserControls); extern "C" void k3_008D45D0(x32::Cpu& c) { k3a_008D45D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

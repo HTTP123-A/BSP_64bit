@@ -1,6 +1,7 @@
 // xnetworka49840e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetworka49840e_types.h"
 
 namespace game::xnetworka49840e {
@@ -11,7 +12,7 @@ constexpr u32 kText_TRUE = 0xD24AB4;   // "TRUE"
 constexpr u32 kText_Warning_Failed_to_stop_QoS_listener_erro = 0xD24AE8;   // "Warning: Failed to stop QoS listener, error 0x%08x\n"
 namespace exe {
 inline s32 function_4254B0_2(Word eax_, Word a1, Word a2) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2}); }
-inline s32 XLiveVoice_FindRemoteTalker(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xA49340, self, {a1, a2, a3}); }
+inline s32 XLiveVoice_FindRemoteTalker(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A49340, 0xA49340, self, {a1, a2, a3}); }
 inline s32 function_A4D422(Word a1) { return call<s32>(0xA4D422, 0, {a1}); }
 inline s32 function_A4D45E(Word a1) { return call<s32>(0xA4D45E, 0, {a1}); }
 inline s32 XSessionStart(Word a1, Word a2, Word a3) { return call<s32>(0xA4D50C, 0, {a1, a2, a3}); }

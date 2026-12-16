@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "ha8bd20_types.h"
 
 namespace game::ha8bd20 {
@@ -18,7 +19,7 @@ inline void Transform_RefreshWorldMatrix(Word self) { call(0xB6DB70, self); }
 inline float Camera_GetFovAspectProduct(Word self) { return callFloat(0xB6FC30, self); }
 inline const Matrix* Camera_GetViewMatrix(Word self) { return call<const Matrix*>(0xB6FCB0, self); }
 inline void Camera_SetProjectionMatrix(Word self, Word matrix) { call(0xB6FD60, self, {matrix}); }
-inline void Camera_SetContextDepthScalePointer(Word self, Word scale) { call(0xB6FEC0, self, {scale}); }
+inline void Camera_SetContextDepthScalePointer(Word self, Word scale) { callVia<u32>(k3_00B6FEC0, 0xB6FEC0, self, {scale}); }
 inline void Camera_SetViewMatrix(Word self, Word matrix) { call(0xB71490, self, {matrix}); }
 }  // namespace exe
 }  // namespace game::ha8bd20

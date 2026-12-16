@@ -1,6 +1,7 @@
 // xnetwork7ef490e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork7ef490e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork7ef490e {
 namespace {
@@ -232,6 +233,14 @@ x32::Rep rows[] = {
     {0x80E2C0, "auto_network", "SessionMessage_SHIP_CREATE_ConstructForRead", GAME_MEMBER(SessionMessage_SHIP_CREATE_ConstructForRead)},
     {0x80E380, "auto_network", "SessionMessage_SHIP_CREATE_Destruct", GAME_MEMBER(SessionMessage_SHIP_CREATE_Destruct)},
 };
+extern "C" const x32::Fn k3a_007EF490 = GAME_MEMBER(SessionMessage_PLANESQUADRON_CREATE_Construct); extern "C" void k3_007EF490(x32::Cpu& c) { k3a_007EF490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F81C0 = GAME_MEMBER(NoseArt_SetSelection); extern "C" void k3_007F81C0(x32::Cpu& c) { k3a_007F81C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F8210 = GAME_MEMBER(Session_ReceiveMessageE3); extern "C" void k3_007F8210(x32::Cpu& c) { k3a_007F8210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F8690 = GAME_STDCALL(Session_SendMessageE3); extern "C" void k3_007F8690(x32::Cpu& c) { k3a_007F8690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007FBA30 = GAME_MEMBER(ByteListRecord_Assign); extern "C" void k3_007FBA30(x32::Cpu& c) { k3a_007FBA30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080E2C0 = GAME_MEMBER(SessionMessage_SHIP_CREATE_ConstructForRead); extern "C" void k3_0080E2C0(x32::Cpu& c) { k3a_0080E2C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080E380 = GAME_MEMBER(SessionMessage_SHIP_CREATE_Destruct); extern "C" void k3_0080E380(x32::Cpu& c) { k3a_0080E380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F7450 = GAME_MEMBER(function_7F7450); extern "C" void k3_007F7450(x32::Cpu& c) { k3a_007F7450(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

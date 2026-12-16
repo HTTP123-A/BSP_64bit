@@ -1,6 +1,7 @@
 // xmenu683380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu683380e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu683380e {
 namespace {
@@ -449,6 +450,16 @@ x32::Rep rows[] = {
     {0x685070, "auto_menu", "LogoSequence_AdvanceOrFinish", enter_685070},
     {0x686380, "auto_menu", "MainMenu_Init", enter_686380},
 };
+extern "C" const x32::Fn k3a_00683380 = GAME_MEMBER(GuiScroller_AttachScrollBar); extern "C" void k3_00683380(x32::Cpu& c) { k3a_00683380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006833F0 = GAME_MEMBER(GuiScroller_RecaptureBasePositions); extern "C" void k3_006833F0(x32::Cpu& c) { k3a_006833F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006834A0 = GAME_MEMBER(GuiScroller_SetScrollRange); extern "C" void k3_006834A0(x32::Cpu& c) { k3a_006834A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683680 = GAME_MEMBER(GuiScroller_ScrollTowardStart); extern "C" void k3_00683680(x32::Cpu& c) { k3a_00683680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683700 = GAME_MEMBER(GuiScroller_ScrollTowardEnd); extern "C" void k3_00683700(x32::Cpu& c) { k3a_00683700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683790 = GAME_MEMBER(GuiScroller_AttachContent); extern "C" void k3_00683790(x32::Cpu& c) { k3a_00683790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683A40 = GAME_MEMBER(GuiScroller_BeginThumbDrag); extern "C" void k3_00683A40(x32::Cpu& c) { k3a_00683A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00684600 = GAME_MEMBER(FrontEndManager_ApplyInterfaceRequest); extern "C" void k3_00684600(x32::Cpu& c) { k3a_00684600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00684E10 = GAME_MEMBER(FrontEndManager_ConstructBase); extern "C" void k3_00684E10(x32::Cpu& c) { k3a_00684E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00683610 = GAME_MEMBER(GuiScroller_Construct); extern "C" void k3_00683610(x32::Cpu& c) { k3a_00683610(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

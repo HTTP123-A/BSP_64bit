@@ -1,6 +1,7 @@
 // xphysics4080d0_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xphysics4080d0_types.h"
 
 namespace game::xphysics4080d0 {
@@ -16,18 +17,18 @@ inline s32& g_109ED5C = global<s32>(0x109ED5C);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 StructuredNodeHandle_SkipU32(Word self) { return call<s32>(0xBE9A10, self); }
-inline u32 StructuredNode_GetControlWord(Word self) { return call<u32>(0xBE9B20, self); }
+inline u32 StructuredNode_GetControlWord(Word self) { return callVia<u32>(k3_00BE9B20, 0xBE9B20, self); }
 inline s32 StreamReader_ReadDwordAndDebit(Word self, Word a1) { return call<s32>(0xBF02A0, self, {a1}); }
 inline Ref<Object_7>* operator_new(Word a1) { return call<Ref<Object_7>*>(0xBF55BE, 0, {a1}); }
 inline s32 exception(Word self, Word a1) { return call<s32>(0xBF6340, self, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 DYN_ConvexHull_Replace(Word self, Word a1, Word a2) { return call<s32>(0xC5DEB0, self, {a1, a2}); }
+inline s32 DYN_ConvexHull_Replace(Word self, Word a1, Word a2) { return callVia<s32>(k3_00C5DEB0, 0xC5DEB0, self, {a1, a2}); }
 inline s32 Mit_PoolAllocator_20_128_PageConstruct(Word eax_, Word edi_) { return callWith<s32>(0x40DA40, {{&Cpu::eax, eax_}, {&Cpu::edi, edi_}}, {}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x432050, self, edx_, {a1, a2}); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return call<bool>(0x443D00, 0, {a1, a2}); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
 inline Object_25* STL_StringFloatMap_AllocateBlankNode() { return call<Object_25*>(0x443E20, 0); }
 inline s32 STL_StringScalarTree_EraseRange_N1C(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x444B10, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_Tree_CopyConstruct(Word self, Word a1) { return call<s32>(0x49DEC0, self, {a1}); }
@@ -73,7 +74,7 @@ inline Object_65* STL_WordVectorMap_InsertHint(Word self, Word a1, Word a2, Word
 inline s32 ConvexObject_ComputeBounds(Word self, Word a1, Word a2) { return call<s32>(0x6F9EE0, self, {a1, a2}); }
 inline s32 Unknown_ConvexPayloadArrays_Read(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x6FA7F0, self, edx_, {a1}); }
 inline s32 Unknown_ConvexPayloadArrays_Read_6FA910(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x6FA910, self, edx_, {a1}); }
-inline s32 ConvexObject_ReadVec3Array(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x6FAA20, self, edx_, {a1}); }
+inline s32 ConvexObject_ReadVec3Array(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_006FAA20, 0x6FAA20, self, edx_, {a1}); }
 inline s32 ConvexObject_ReadRecord14Array(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x6FACE0, self, edx_, {a1}); }
 }
 }

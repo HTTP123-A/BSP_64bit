@@ -210,7 +210,8 @@ bool ScoreReplace(uint8_t* st, uint8_t* cand, int pc) {
     if (!WeaponOrig(st, p.owner, cand)) return true;                             // 0x9F5CDE
     Field<uint8_t*>(st, 0x18) = cand;                                            // 0x9F5CF1
     if (memcmp(st + 0x1C, &io.best, 4) != 0) memcpy(st + 0x1C, &io.best, 4);     // 0x9F5CF4
-    struct { uint8_t* st; uint8_t* entry; } it{st, p.b + 8 * hit};
+    struct { uint32_t st, entry; } it{Key(st), Key(p.b + 8 * hit)};             // the exe iterator {vector, element}, 4 bytes each (was the overlay subst_gunbot.py)
+    static_assert(sizeof(it) == 8, "0x9F5860 reads [it] and [it+4]");
     st[0x20] = *FlagOrig(&it);                                                   // 0x9F5CF9 / 0x9F5D02
     return true;
 }

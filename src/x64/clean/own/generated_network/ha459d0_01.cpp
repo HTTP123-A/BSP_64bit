@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "ha459d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha459d0 {
 namespace {
@@ -34,6 +35,7 @@ void XLiveStatRecords_InsertionSort(XLiveStatRecord* first, XLiveStatRecord* las
 x32::Rep rows[] = {
     {0xA459D0, "auto_network", "XLiveStatRecords_InsertionSort", GAME_REGISTERS(XLiveStatRecords_InsertionSort)},
 };
+extern "C" const x32::Fn k3a_00A459D0 = GAME_REGISTERS(XLiveStatRecords_InsertionSort); extern "C" void k3_00A459D0(x32::Cpu& c) { k3a_00A459D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

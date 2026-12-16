@@ -1,6 +1,7 @@
 // xshared42be90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared42be90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared42be90e {
 namespace {
@@ -157,6 +158,10 @@ x32::Rep rows[] = {
     {0x438E10, "auto_mixed", "CString_CompareInsensitive", GAME_REGISTERS(CString_CompareInsensitive)},
     {0x439750, "auto_mixed", "function_439750", GAME_MEMBER(function_439750)},
 };
+extern "C" const x32::Fn k3a_004312B0 = GAME_MEMBER(GlobalConfigStringFields_Destroy); extern "C" void k3_004312B0(x32::Cpu& c) { k3a_004312B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00436430 = GAME_MEMBER(WideString_Destruct); extern "C" void k3_00436430(x32::Cpu& c) { k3a_00436430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00438E10 = GAME_REGISTERS(CString_CompareInsensitive); extern "C" void k3_00438E10(x32::Cpu& c) { k3a_00438E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042BE90 = GAME_MEMBER(Math_AbsFloatByRef_Provisional); extern "C" void k3_0042BE90(x32::Cpu& c) { k3a_0042BE90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

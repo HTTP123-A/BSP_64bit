@@ -1,6 +1,7 @@
 // xmenu543bb0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu543bb0e_types.h"
 
 namespace game::xmenu543bb0e {
@@ -19,13 +20,13 @@ inline s32 GuiWidget_DeleteTimedEntry(Word self, Word ebx_, Word a1) { return ca
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x408120, self, {a1, a2, a3}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
-inline s32 NativeStringVector_Reserve(Word self, Word a1) { return call<s32>(0x426520, self, {a1}); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return call<s32>(0x427110, self, {a1}); }
+inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
+inline s32 NativeStringVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00426520, 0x426520, self, {a1}); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 NativeStringVector_Append(Word self, Word a1) { return call<s32>(0x4CDC20, self, {a1}); }
+inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, 0x4CDC20, self, {a1}); }
 inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
 inline u32 function_5416D0(Word self) { return call<u32>(0x5416D0, self); }
 inline u32 function_541730(Word self) { return call<u32>(0x541730, self); }
@@ -39,10 +40,10 @@ inline u32 function_5432F0(Word self, Word a1, Word a2, Word a3) { return call<u
 inline u32 function_543330(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x543330, self, {a1, a2, a3}); }
 inline u32 function_5438E0(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x5438E0, self, {a1, a2, a3}); }
 inline u32 function_543910(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x543910, self, {a1, a2, a3}); }
-inline s32 function_543AD0() { return call<s32>(0x543AD0, 0); }
-inline s32 function_543B40() { return call<s32>(0x543B40, 0); }
-inline s32 TMPL_ByteSboPair_DestroyRange(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x543C20, self, edx_, {a1, a2}); }
-inline Object_3* TMPL_ByteSboPair_Copy(Word a1, Word a2, Word a3) { return call<Object_3*>(0x543CA0, 0, {a1, a2, a3}); }
+inline s32 function_543AD0() { return callVia<s32>(k3_00543AD0, 0x543AD0, 0); }
+inline s32 function_543B40() { return callVia<s32>(k3_00543B40, 0x543B40, 0); }
+inline s32 TMPL_ByteSboPair_DestroyRange(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00543C20, 0x543C20, self, edx_, {a1, a2}); }
+inline Object_3* TMPL_ByteSboPair_Copy(Word a1, Word a2, Word a3) { return callVia<Object_3*>(k3_00543CA0, 0x543CA0, 0, {a1, a2, a3}); }
 inline s32 HudWeaponGroupEntryA_Destruct(Word self) { return call<s32>(0x545550, self); }
 inline s32 HudWeaponGroupEntryB_Destruct(Word self) { return call<s32>(0x545600, self); }
 inline s32 TMPL_PtrArray_Resize(Word self, Word a1) { return call<s32>(0x545FE0, self, {a1}); }

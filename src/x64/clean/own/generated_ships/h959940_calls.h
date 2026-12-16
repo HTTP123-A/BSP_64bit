@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h959940_types.h"
 
 namespace game::h959940 {
@@ -15,8 +16,8 @@ inline Ref<CountedObject>& g_E188DC = global<Ref<CountedObject>>(0xE188DC);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline bool function_BF7C6E(Word a1, Word a2, Word a3, Word a4) { return call<bool>(0xBF7C6E, 0, {a1, a2, a3, a4}); }
-inline s32 ControlledListener_Publish(Word self) { return call<s32>(0x4BCA80, self); }
-inline s32 UnitTickableEntity_Destruct(Word self) { return call<s32>(0x87A410, self); }
+inline s32 ControlledListener_Publish(Word self) { return callVia<s32>(k3_004BCA80, 0x4BCA80, self); }
+inline s32 UnitTickableEntity_Destruct(Word self) { return callVia<s32>(k3_0087A410, 0x87A410, self); }
 inline s32 GunCategoryList_Clear(Word self) { return call<s32>(0x955EB0, self); }
 }
 }

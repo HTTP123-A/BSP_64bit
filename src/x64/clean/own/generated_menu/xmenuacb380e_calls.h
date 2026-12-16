@@ -1,6 +1,7 @@
 // xmenuacb380e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenuacb380e_types.h"
 
 namespace game::xmenuacb380e {
@@ -32,16 +33,16 @@ inline s32 UIContext_RegisterClipParameters(Word self, Word a1) { return call<s3
 inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(0xAAA710, self, {a1}); }
 inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(0xAAAED0, self, {a1}); }
 inline s32 STL_inst(Word self) { return call<s32>(0xAC9F10, self); }
-inline s32 function_ACAFD0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0xACAFD0, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_ACB170(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xACB170, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_ACB550(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xACB550, self, {a1, a2, a3, a4}); }
-inline s32 function_ACB870(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0xACB870, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 function_ACAFD0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00ACAFD0, 0xACAFD0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_ACB170(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00ACB170, 0xACB170, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_ACB550(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00ACB550, 0xACB550, self, {a1, a2, a3, a4}); }
+inline s32 function_ACB870(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00ACB870, 0xACB870, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 GuiModel_SetTransformVectors(Word self, Word a1, Word a2) { return call<s32>(0xACBEC0, self, {a1, a2}); }
-inline s32 GuiModel_SetupMaterialConstants(Word self, Word a1) { return call<s32>(0xACC8A0, self, {a1}); }
+inline s32 GuiModel_SetupMaterialConstants(Word self, Word a1) { return callVia<s32>(k3_00ACC8A0, 0xACC8A0, self, {a1}); }
 inline bool GuiModel_LoadResource(Word self, Word a1) { return call<bool>(0xACCB90, self, {a1}); }
-inline s32 GuiModel_LoadModel(Word self, Word a1, Word a2) { return call<s32>(0xACCCF0, self, {a1, a2}); }
+inline s32 GuiModel_LoadModel(Word self, Word a1, Word a2) { return callVia<s32>(k3_00ACCCF0, 0xACCCF0, self, {a1, a2}); }
 inline Object_23* function_ACF0C0(Word self, Word a1, Word a2) { return call<Object_23*>(0xACF0C0, self, {a1, a2}); }
-inline s32 Effect_SetPriority(Word self, Word a1) { return call<s32>(0xB172E0, self, {a1}); }
+inline s32 Effect_SetPriority(Word self, Word a1) { return callVia<s32>(k3_00B172E0, 0xB172E0, self, {a1}); }
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
 inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18AA0, self, {a1, a2}); }
 inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B20, self, {a1, a2}); }
@@ -53,7 +54,7 @@ inline s32 GeneratedModel_GetCurrentType() { return call<s32>(0xB74310, 0); }
 inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(0xB74640, self, {a1}); }
 inline u32 GeneratedModel_HasGeometry(Word self) { return call<u32>(0xB74650, self); }
 inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return call<bool>(0xBD5680, self, {a1}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 function_5A5A80(Word self, Word a1, Word a2) { return call<s32>(0x5A5A80, self, {a1, a2}); }
 }

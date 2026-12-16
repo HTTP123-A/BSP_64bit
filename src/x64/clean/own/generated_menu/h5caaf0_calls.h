@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h5caaf0_types.h"
 
 namespace game::h5caaf0 {
@@ -28,11 +29,11 @@ inline s32 SizedStoragePool_GetSingleton(Word self) { return call<s32>(0x419CC0,
 inline s32 LuaObjectVector_Tidy(Word self) { return call<s32>(0x441210, self); }
 inline s32 STL_inst(Word self, Word a1) { return call<s32>(0x44DA70, self, {a1}); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
-inline s32 LoadingScreen_ReportProgress(Word a1) { return call<s32>(0x57BEC0, 0, {a1}); }
-inline s32 PlayerProfile_CopyMissionId68(Word self, Word a1) { return call<s32>(0x586150, self, {a1}); }
-inline MissionPlace* MissionTreeScreen_FindMissionByName(Word self, Word a1, Word a2) { return call<MissionPlace*>(0x5C3470, self, {a1, a2}); }
+inline s32 LoadingScreen_ReportProgress(Word a1) { return callVia<s32>(k3_0057BEC0, 0x57BEC0, 0, {a1}); }
+inline s32 PlayerProfile_CopyMissionId68(Word self, Word a1) { return callVia<s32>(k3_00586150, 0x586150, self, {a1}); }
+inline MissionPlace* MissionTreeScreen_FindMissionByName(Word self, Word a1, Word a2) { return callVia<MissionPlace*>(k3_005C3470, 0x5C3470, self, {a1, a2}); }
 inline s32 MissionTree_ReadMissionFromLua(Word self, Word a1) { return call<s32>(0x5C6A70, self, {a1}); }
-inline s32 MissionRecord_Construct_Provisional(Word self) { return call<s32>(0x5C89B0, self); }
+inline s32 MissionRecord_Construct_Provisional(Word self) { return callVia<s32>(k3_005C89B0, 0x5C89B0, self); }
 inline s32 MissionRecord_Destroy_Provisional(Word self) { return call<s32>(0x5C8AE0, self); }
 inline s32 MissionTree_DestroyGroup(Word self) { return call<s32>(0x5C9B60, self); }
 inline s32 MissionTree_PushBackMission(Word self, Word a1) { return call<s32>(0x5C9E30, self, {a1}); }

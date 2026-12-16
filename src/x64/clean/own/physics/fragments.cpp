@@ -1,5 +1,6 @@
 // fragments.cpp - pieces that fly off a broken unit: each gets a body of its own that falls, floats and sinks.
 #include "physics.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "physics_calls.h"
 #include "physics_entry.h"
 
@@ -114,6 +115,8 @@ static x32::Rep rows[] = {
     {0x447510, "physics", "add_fragment", GAME_MEMBER(addFragment)},
     {0x447060, "physics", "remove_fragments", GAME_MEMBER(removeFragments)},
 };
+extern "C" const x32::Fn k3a_00447060 = GAME_MEMBER(removeFragments); extern "C" void k3_00447060(x32::Cpu& c) { k3a_00447060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00447510 = GAME_MEMBER(addFragment); extern "C" void k3_00447510(x32::Cpu& c) { k3a_00447510(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_physics_fragments() { return registered; }
 }  // namespace game::physics

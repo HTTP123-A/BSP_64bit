@@ -1,5 +1,6 @@
 // reports.cpp - how a side comes to know a unit: observers add to the certainty of a sighting, the table of the side collects the reports, who is not seen again leaves it.
 #include "sight_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -13,7 +14,7 @@ private:
     s32 before_;
 };
 Sighting* constructSighting(Sighting* s) {
-    constexpr u32 kTable = 0xD08E74, kWatcherTable = 0xCE75CC;
+    constexpr u32 kTable = ::game::exe::vtable::Sighting, kWatcherTable = ::game::exe::vtable::EntityWatcherB;
     s->unknown00 = kTable;
     s->level = s->forcedLevel = 0;
     s->certainty = 0.0f;
@@ -63,14 +64,14 @@ void moveAll(ReportList* to, ReportList* from) {
 }
 s32 categoryOf(const SeenUnit* unit) { return vcall<s32, 4>(&unit->sensedPart); }
 Report* constructReport(Report* report, const SeenUnit* unit, s32 level) {
-    constexpr u32 kTable = 0xD08E78;
+    constexpr u32 kTable = ::game::exe::vtable::UnitReportA;
     *report = {kTable, {game::addressOf(unit)}, categoryOf(unit), level, 0, {}, {}};
     return report;
 }
 
 // ---- the table of one side
 SightTable* constructSightTable(SightTable* table, s32 side) {
-    constexpr u32 kTable = 0xD08E94, kObserverTable = 0xD08E88;
+    constexpr u32 kTable = ::game::exe::vtable::UnitReportB, kObserverTable = ::game::exe::vtable::UnitReportB_observer;
     table->vtable = kTable;
     table->observerTable = kObserverTable;
     table->unknown04 = table->unknown18 = {};
@@ -93,20 +94,20 @@ void seeUnit(SightTable* table, s32 category, SeenUnit* unit) {
         node->report->category = categoryOf(unit);
         moveReport(&listsFor(table, relation)[category], &old, node);
     } else if (void* const memory = game::allocate(sizeof(Report)))
-        thiscall<void, 0x804C30>(&listsFor(table, relation)[category], constructReport(static_cast<Report*>(memory), unit, level));
-    if (relation == kFriend) thiscall<void, 0x805AF0>(&sighting, 1.0f, 1, 0);                         // it knows its own ones
+        thiscall<void, ::game::exe::fn::reconList::pushBack>(&listsFor(table, relation)[category], constructReport(static_cast<Report*>(memory), unit, level));
+    if (relation == kFriend) thiscall<void, ::game::exe::fn::ship::seeUnit>(&sighting, 1.0f, 1, 0);                         // it knows its own ones
     if (node) return;
     table->isChanged = 1;
-    fastcall<void, 0x694A60>(unit, game::addressOf(table));
+    fastcall<void, ::game::exe::fn::entity::watch>(unit, game::addressOf(table));
 }
 void forgetOld(SightTable* table, s32 category) {                            // nobody saw them this time
     ReportList& old = table->old[category];
     for (const ReportNode* node = old.first.get(); node; node = node->next.get()) {
         const SeenUnit* const unit = node->report->unit.get();
         const u32 observer = game::addressOf(table);
-        if (fastcall<bool, 0x694AF0>(unit, observer)) fastcall<void, 0x6952A0>(unit, observer);
+        if (fastcall<bool, ::game::exe::fn::entity::isWatching>(unit, observer)) fastcall<void, ::game::exe::fn::entity::watchEnds>(unit, observer);
     }
-    thiscall<void, 0x804D20>(&old);
+    thiscall<void, ::game::exe::fn::reconList::destroyPayloads>(&old);
 }
 void tellLevel(const SightTable* table, const Report* report, s32 level) {
     Sighting& sighting = report->unit->sightings[table->side];
@@ -125,8 +126,8 @@ void tellLevels(const SightTable* table, const ReportList* list) {
     for (const ReportNode* node = list->first.get(); node; node = node->next.get()) tellLevel(table, node->report.get(), node->report->level);
 }
 void lookNow() {                                                             // not at the next turn
-    global<float>(0xF874B8) = -0.0001f;
-    cdecl_<void, 0x8079B0>(0.0f);
+    global<float>(::game::exe::var::ship::lookNow) = -0.0001f;
+    cdecl_<void, ::game::exe::fn::ship::lookNow>(0.0f);
 }
 
 // ---- what a unit sees by itself
@@ -163,7 +164,7 @@ s32 categoryOfSquadron(const u8* sensedPart) {                               // 
 }
 s32 categoryNamed(const String* name) {
     constexpr int kNames = 19;
-    const auto* const names = &global<Ref<const char>>(0xE0B590);
+    const auto* const names = &global<Ref<const char>>(::game::exe::var::ship::categoryNamed);
     return static_cast<s32>(std::find_if(names, names + kNames, [name](const Ref<const char>& n) { return game::sameName(*name, n.get()); }) - names);
 }
 
@@ -195,6 +196,11 @@ x32::Rep rows[] = {
     {0x85BCE0, "ship_reports", "categoryNamed", GAME_MEMBER(categoryNamed)},
     {0x968470, "ship_reports", "fits", GAME_MEMBER(fits)},
 };
+extern "C" const x32::Fn k3a_00804620 = GAME_REGISTERS(seesPoint); extern "C" void k3_00804620(x32::Cpu& c) { k3a_00804620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00805C60 = GAME_MEMBER(setLevel); extern "C" void k3_00805C60(x32::Cpu& c) { k3a_00805C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00805CF0 = GAME_MEMBER(forceLevel); extern "C" void k3_00805CF0(x32::Cpu& c) { k3a_00805CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00807A50 = GAME_MEMBER(lookNow); extern "C" void k3_00807A50(x32::Cpu& c) { k3a_00807A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085BCE0 = GAME_MEMBER(categoryNamed); extern "C" void k3_0085BCE0(x32::Cpu& c) { k3a_0085BCE0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

@@ -21,14 +21,15 @@ static unsigned long long guest_main(void*) {
 int main(int argc, char** argv) {
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
     if (argc < 2 && launcher_wanted()) return launcher_main();   // G6.2 (boot/launcher.cpp): opened by the player in the package root
-    const std::string here = home(), file = argc > 1 ? argv[1] : here + "boot\\paths.txt"; std::string v[7]; const char* const key[7] = {"exe=", "base=", "overlay=", "args=", "stop=", "strict=", "limit="};   // stop=VA: end the run when the guest enters this function
-    const char* why; if (const int r = start_high(why); r != -1) return r;   // high.cpp: once more, with the memory of the host above 4 GB
+    const std::string here = home(), file = argc > 1 ? argv[1] : here + "boot\\paths.txt"; std::string v[7]; const char* const key[7] = {"exe=",   /* exe= is ignored: the image is inside boot.exe */ "base=", "overlay=", "args=", "stop=", "strict=", "limit="};   // stop=VA: end the run when the guest enters this function
+    const char* why; if (const int r = start_high(why); r != -1) return r;   // launcher.cpp: once more, with the memory of the host above 4 GB
     glog("boot"); if (why) glog("boot: the host stays below 4 GB, %s failed", why);
     if (FILE* f = _fsopen(file.c_str(), "r", 0x40)) { char l[600]; while (fgets(l, sizeof l, f)) for (int k = 0; k < 7; ++k) if (!strncmp(l, key[k], strlen(key[k]))) { v[k] = l + strlen(key[k]); while (!v[k].empty() && (u8)v[k].back() <= ' ') v[k].pop_back(); } fclose(f); }
-    for (int k = 0; k < 3; ++k) { auto& s = v[k]; if (s.empty() && k == 0) continue; if (s.empty()) gstop(nullptr, "%s: base=, overlay= needed", file.c_str()); if (s[1] != ':') s = here + s; }   // exe= empty or absent: the image inside boot.exe (G6.1)
+    if (!v[0].empty()) glog("boot: exe=%s in %s is ignored, the image is inside boot.exe", v[0].c_str(), file.c_str());
+    for (int k = 1; k < 3; ++k) { auto& s = v[k]; if (s.empty()) gstop(nullptr, "%s: base=, overlay= needed", file.c_str()); if (s[1] != ':') s = here + s; }
     quit_watch((u32)atoi(v[6].c_str()), boot_report);                             // limit=SECONDS: a test run always ends by itself
     quit_add("memory report", gpages_report); quit_add("stack report", host_stacks_report); quit_add("sound and films", [] { sound_stop(1500); }); quit_add("renderer", [] { ring::close(6000); }, 7000);
-    load_image(v[0].c_str()); bind_imports(); patches_gate(v[5] == "1"); patches_args(v[3].c_str()); if (!v[4].empty()) boot_stop(strtoul(v[4].c_str(), nullptr, 16)); boot_hooks(); engine_log(); test_load(here, file); replace_install(); test_after();
+    load_image("");   /* the image inside boot.exe; a file path is only for the test programs of clean/tests, tests/d3d9 */ bind_imports(); patches_gate(v[5] == "1"); patches_args(v[3].c_str()); if (!v[4].empty()) boot_stop(strtoul(v[4].c_str(), nullptr, 16)); boot_hooks(); engine_log(); test_load(here, file); replace_install(); test_after();
     paths_init(std::wstring(v[1].begin(), v[1].end()).c_str(), std::wstring(v[2].begin(), v[2].end()).c_str());
     g_args = v[3]; g_exit = on_exit_;
     // the guest runs on a host stack below 4 GB, so clean code may hand addresses of its locals to translated code

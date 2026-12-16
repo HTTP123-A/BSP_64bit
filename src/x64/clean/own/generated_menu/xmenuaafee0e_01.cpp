@@ -1,6 +1,7 @@
 // xmenuaafee0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuaafee0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuaafee0e {
 namespace {
@@ -707,6 +708,12 @@ x32::Rep rows[] = {
     {0xAB3A70, "auto_menu", "GuiRecord_CopyConstruct", GAME_MEMBER(GuiRecord_CopyConstruct)},
     {0xAB3B30, "auto_menu", "GuiIconState_SetDelayedPlaceholder", GAME_MEMBER(GuiIconState_SetDelayedPlaceholder)},
 };
+extern "C" const x32::Fn k3a_00AB0220 = GAME_MEMBER(GuiMovie_ResizeSubtitles); extern "C" void k3_00AB0220(x32::Cpu& c) { k3a_00AB0220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB0350 = GAME_MEMBER(GuiMovie_ResizeExtratitles); extern "C" void k3_00AB0350(x32::Cpu& c) { k3a_00AB0350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB0EB0 = GAME_MEMBER(GuiMovie_Start); extern "C" void k3_00AB0EB0(x32::Cpu& c) { k3a_00AB0EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB3310 = GAME_MEMBER(GuiIcon_ReadProperties); extern "C" void k3_00AB3310(x32::Cpu& c) { k3a_00AB3310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB3840 = GAME_MEMBER(GuiIcon_ApplyDelayedTexture); extern "C" void k3_00AB3840(x32::Cpu& c) { k3a_00AB3840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB3A70 = GAME_MEMBER(GuiRecord_CopyConstruct); extern "C" void k3_00AB3A70(x32::Cpu& c) { k3a_00AB3A70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

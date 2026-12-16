@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "ha4d2f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha4d2f0 {
 namespace {
@@ -24,6 +25,7 @@ Object_2* MovieTextureBase_ScalarDelete(MovieTextureBase* self, u32 arg1) {
 x32::Rep rows[] = {
     {0xA4D2F0, "auto_menu", "MovieTextureBase_ScalarDelete", GAME_MEMBER(MovieTextureBase_ScalarDelete)},
 };
+extern "C" const x32::Fn k3a_00A4D2F0 = GAME_MEMBER(MovieTextureBase_ScalarDelete); extern "C" void k3_00A4D2F0(x32::Cpu& c) { k3a_00A4D2F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

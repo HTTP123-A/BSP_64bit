@@ -1,5 +1,6 @@
 // warnings.cpp - spoken reports: making them, leaving out what was just said, and the sound of an air raid.
 #include "warnings.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "objectives.h"
 
 namespace mission {
@@ -324,6 +325,13 @@ x32::Rep rows[] = {
     {0x96DC00, "mission_warnings", "constructEventText", GAME_MEMBER(constructEventText)},
     {0x96DCB0, "mission_warnings", "destructEventText", GAME_MEMBER(destructEventText)},
 };
+extern "C" const x32::Fn k3a_0096CE70 = GAME_METHOD(&Warnings::withdraw); extern "C" void k3_0096CE70(x32::Cpu& c) { k3a_0096CE70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0096DC00 = GAME_MEMBER(constructEventText); extern "C" void k3_0096DC00(x32::Cpu& c) { k3a_0096DC00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0096F170 = GAME_METHOD(&Warning::destruct); extern "C" void k3_0096F170(x32::Cpu& c) { k3a_0096F170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00976CB0 = GAME_MEMBER(reportText); extern "C" void k3_00976CB0(x32::Cpu& c) { k3a_00976CB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00977BA0 = GAME_METHOD(&Warnings::reportOrder); extern "C" void k3_00977BA0(x32::Cpu& c) { k3a_00977BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009789A0 = GAME_MEMBER(reportPowerup); extern "C" void k3_009789A0(x32::Cpu& c) { k3a_009789A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00973A90 = GAME_METHOD(&Warning::construct); extern "C" void k3_00973A90(x32::Cpu& c) { k3a_00973A90(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

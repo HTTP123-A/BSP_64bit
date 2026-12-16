@@ -1,6 +1,7 @@
 // xsave408200e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave408200e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave408200e {
 namespace {
@@ -234,6 +235,8 @@ x32::Rep rows[] = {
     {0xBEAA80, "auto_save", "PcStorage_GetZeroPair", GAME_STDCALL(PcStorage_GetZeroPair)},
     {0xBEAB30, "auto_save", "PcStorage_GetRootPath", GAME_MEMBER(PcStorage_GetRootPath)},
 };
+extern "C" const x32::Fn k3a_00414CD0 = GAME_REGISTERS(Vector3f_TransformAffinePointCopy); extern "C" void k3_00414CD0(x32::Cpu& c) { k3a_00414CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00414D10 = GAME_REGISTERS(Vector3f_TransformAffinePointViaScratch); extern "C" void k3_00414D10(x32::Cpu& c) { k3a_00414D10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

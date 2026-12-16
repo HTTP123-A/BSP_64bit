@@ -1,6 +1,7 @@
 // xscene925c90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene925c90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene925c90e {
 namespace {
@@ -290,6 +291,15 @@ x32::Rep rows[] = {
     {0x9285F0, "auto_scene", "EntityRegistry_DeleteSceneLock", GAME_MEMBER(EntityRegistry_DeleteSceneLock)},
     {0x928630, "auto_scene", "GameEntity_Construct", GAME_MEMBER(GameEntity_Construct)},
 };
+extern "C" const x32::Fn k3a_00925C90 = GAME_MEMBER(ObserverEndpoint_NotifySlot08IfAny); extern "C" void k3_00925C90(x32::Cpu& c) { k3a_00925C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00926420 = GAME_REGISTERS(EntityFullPathName); extern "C" void k3_00926420(x32::Cpu& c) { k3a_00926420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00926700 = GAME_STDCALL(DeferredEntityEventQueue_Drain); extern "C" void k3_00926700(x32::Cpu& c) { k3a_00926700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00926BE0 = GAME_MEMBER(SEntity_PushPending); extern "C" void k3_00926BE0(x32::Cpu& c) { k3a_00926BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00926D90 = GAME_MEMBER(MissionEntity_Kill); extern "C" void k3_00926D90(x32::Cpu& c) { k3a_00926D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00926E80 = GAME_REGISTERS(DeferredEntityEventQueue_Push); extern "C" void k3_00926E80(x32::Cpu& c) { k3a_00926E80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009277E0 = GAME_MEMBER(Entity_InheritRaceAndActivateThunk); extern "C" void k3_009277E0(x32::Cpu& c) { k3a_009277E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00928450 = GAME_MEMBER(GameEntity_SaveThinkTimingRoles); extern "C" void k3_00928450(x32::Cpu& c) { k3a_00928450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00928630 = GAME_MEMBER(GameEntity_Construct); extern "C" void k3_00928630(x32::Cpu& c) { k3a_00928630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

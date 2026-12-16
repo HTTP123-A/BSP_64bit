@@ -1,6 +1,7 @@
 // xweapons72d7e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons72d7e0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons72d7e0e {
 namespace {
@@ -155,6 +156,9 @@ x32::Rep rows[] = {
     {0x7323E0, "auto_weapons", "GunClassEffectRecord_Destruct", GAME_MEMBER(GunClassEffectRecord_Destruct)},
     {0x732560, "auto_weapons", "GunClass_CopyMuzzleOffsets", GAME_CDECL(GunClass_CopyMuzzleOffsets)},
 };
+extern "C" const x32::Fn k3a_0072DC90 = GAME_STDCALL(function_72DC90); extern "C" void k3_0072DC90(x32::Cpu& c) { k3a_0072DC90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0072E430 = GAME_MEMBER(function_72E430); extern "C" void k3_0072E430(x32::Cpu& c) { k3a_0072E430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00732560 = GAME_CDECL(GunClass_CopyMuzzleOffsets); extern "C" void k3_00732560(x32::Cpu& c) { k3a_00732560(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

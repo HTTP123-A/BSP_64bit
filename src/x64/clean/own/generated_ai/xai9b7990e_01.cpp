@@ -1,6 +1,7 @@
 // xai9b7990e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9b7990e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9b7990e {
 namespace {
@@ -160,6 +161,12 @@ x32::Rep rows[] = {
     {0x9B8260, "auto_ai", "BotTaskLevelBomb_DebugDraw", GAME_MEMBER(BotTaskLevelBomb_DebugDraw)},
     {0x9B83D0, "auto_ai", "BotTaskLevelBomb_OfferReleaseOrder", GAME_MEMBER(BotTaskLevelBomb_OfferReleaseOrder)},
 };
+extern "C" const x32::Fn k3a_009B7990 = GAME_MEMBER(BotTaskLevelBomb_Construct); extern "C" void k3_009B7990(x32::Cpu& c) { k3a_009B7990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B8100 = GAME_MEMBER(BotStateLevelBombPrepare_ArmReleaseTimer); extern "C" void k3_009B8100(x32::Cpu& c) { k3a_009B8100(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B7AB0 = GAME_MEMBER(BotStateLevelBombGoAway_IsClear); extern "C" void k3_009B7AB0(x32::Cpu& c) { k3a_009B7AB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B7B10 = GAME_MEMBER(BotStateLevelBombAim_ShouldRelease); extern "C" void k3_009B7B10(x32::Cpu& c) { k3a_009B7B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B7B40 = GAME_MEMBER(BotStateLevelBombAim_ShouldAbort); extern "C" void k3_009B7B40(x32::Cpu& c) { k3a_009B7B40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B7B70 = GAME_MEMBER(BotTaskLevelBomb_IsAttackState); extern "C" void k3_009B7B70(x32::Cpu& c) { k3a_009B7B70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

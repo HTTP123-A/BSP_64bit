@@ -1,6 +1,7 @@
 // xmenu4e7950e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu4e7950e_types.h"
 
 namespace game::xmenu4e7950e {
@@ -17,10 +18,10 @@ inline s32 GuiMovie_SetSource(Word self, Word a1, Word a2) { return call<s32>(0x
 inline s32 GuiMovie_Skip(Word self) { return call<s32>(0xAB04A0, self); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline bool AutoTest_Step(Word self, Word a1) { return call<bool>(0x427190, self, {a1}); }
-inline Object_4* UnitList_EraseNode(Word self, Word a1) { return call<Object_4*>(0x4837D0, self, {a1}); }
+inline Object_4* UnitList_EraseNode(Word self, Word a1) { return callVia<Object_4*>(k3_004837D0, 0x4837D0, self, {a1}); }
 inline s32 UnitList_PushBack(Word self, Word a1) { return call<s32>(0x484540, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
 inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return call<AutoTest*>(0x4C1E90, self); }
@@ -35,8 +36,8 @@ inline s32 function_4F7CC0(Word a1, Word a2, Word a3) { return call<s32>(0x4F7CC
 inline s32 function_4F7D70(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x4F7D70, self, {a1, a2, a3}); }
 inline s32 function_4F7E20(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x4F7E20, self, {a1, a2, a3}); }
 inline s32 function_4F7E80(Word self) { return call<s32>(0x4F7E80, self); }
-inline s32 function_4F7EC0() { return call<s32>(0x4F7EC0, 0); }
-inline bool function_4F7F30(Word self, Word a1) { return call<bool>(0x4F7F30, self, {a1}); }
+inline s32 function_4F7EC0() { return callVia<s32>(k3_004F7EC0, 0x4F7EC0, 0); }
+inline bool function_4F7F30(Word self, Word a1) { return callVia<bool>(k3_004F7F30, 0x4F7F30, self, {a1}); }
 inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
 inline s32 GameEntity_RegisterInParentEntityList(Word self) { return call<s32>(0x928560, self); }
 inline s32 game_entity_unlink_from_parent_list(Word self) { return call<s32>(0x928570, self); }

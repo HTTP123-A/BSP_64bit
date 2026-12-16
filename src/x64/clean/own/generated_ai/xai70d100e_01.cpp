@@ -1,6 +1,7 @@
 // xai70d100e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai70d100e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai70d100e {
 namespace {
@@ -335,6 +336,14 @@ x32::Rep rows[] = {
     {0x70E4C0, "auto_ai", "UnitGroup_DetachMember", GAME_MEMBER(UnitGroup_DetachMember)},
     {0x70ECA0, "auto_ai", "UnitGroup_RemoveEntity", GAME_MEMBER(UnitGroup_RemoveEntity)},
 };
+extern "C" const x32::Fn k3a_0070D7B0 = GAME_MEMBER(UnitGroup_InitWithLeader); extern "C" void k3_0070D7B0(x32::Cpu& c) { k3a_0070D7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070DA00 = GAME_MEMBER(UnitGroup_RefreshSpeedCeiling); extern "C" void k3_0070DA00(x32::Cpu& c) { k3a_0070DA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070DB20 = GAME_MEMBER(UnitGroup_CreateForLeader); extern "C" void k3_0070DB20(x32::Cpu& c) { k3a_0070DB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070E3C0 = GAME_MEMBER(UnitGroup_GetMaxFollowerTurnRadius); extern "C" void k3_0070E3C0(x32::Cpu& c) { k3a_0070E3C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D100 = GAME_MEMBER(UnitGroup_PublishMemberSpeed); extern "C" void k3_0070D100(x32::Cpu& c) { k3a_0070D100(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D140 = GAME_MEMBER(UnitGroup_ReduceMemberSpeeds); extern "C" void k3_0070D140(x32::Cpu& c) { k3a_0070D140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070D8D0 = GAME_MEMBER(UnitGroup_SelectSuccessor); extern "C" void k3_0070D8D0(x32::Cpu& c) { k3a_0070D8D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070DAB0 = GAME_MEMBER(UnitGroup_Construct); extern "C" void k3_0070DAB0(x32::Cpu& c) { k3a_0070DAB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

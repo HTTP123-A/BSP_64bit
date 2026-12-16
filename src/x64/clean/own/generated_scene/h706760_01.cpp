@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "h706760_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h706760 {
 namespace {
@@ -208,6 +209,7 @@ void MessageManager_LoadMessageMap(MessageManager* self, String* name, s32 side)
 x32::Rep rows[] = {
     {0x706760, "auto_scene", "MessageManager_LoadMessageMap", GAME_MEMBER(MessageManager_LoadMessageMap)},
 };
+extern "C" const x32::Fn k3a_00706760 = GAME_MEMBER(MessageManager_LoadMessageMap); extern "C" void k3_00706760(x32::Cpu& c) { k3a_00706760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

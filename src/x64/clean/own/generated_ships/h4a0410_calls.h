@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h4a0410_types.h"
 
 namespace game::h4a0410 {
@@ -28,21 +29,21 @@ inline void Matrix_Copy4x4X87(Word self, Word from) { call(0x4134F0, self, {from
 inline Matrix* Matrix_Multiply4x4(Word self, Word result, Word next) { return call<Matrix*>(0x413920, self, {result, next}); }
 inline void EntityPose_RefreshWorld(Word self) { call(0x414DB0, self); }
 inline void Aabb3_IncludePoint(Word self, Word point) { call(0x427D10, self, {point}); }
-inline u32 VehicleVisualClass_GetOrCreate(Word vehicleClass) { return call<u32>(0x47B3C0, vehicleClass); }
+inline u32 VehicleVisualClass_GetOrCreate(Word vehicleClass) { return callVia<u32>(k3_0047B3C0, 0x47B3C0, vehicleClass); }
 inline void PodPointerArray_Reserve(Word self, Word count) { call(0x482570, self, {count}); }
 inline void SoldierType_ConstructFromLua(Word self, Word visualClass, Word description) { call(0x48DC40, self, {visualClass, description}); }
-inline void ListChildNode_Construct(Word self, Word parent) { call(0x496920, self, {parent}); }
+inline void ListChildNode_Construct(Word self, Word parent) { callVia<u32>(k3_00496920, 0x496920, self, {parent}); }
 inline u32 SoldierType_ConstructWithAnims(Word self, Word soldierClass, Word description) { return call<u32>(0x49FC80, self, {soldierClass, description}); }
-inline u32 SoldierClass_GetOrLoad(Word name) { return call<u32>(0x4B1400, name); }
+inline u32 SoldierClass_GetOrLoad(Word name) { return callVia<u32>(k3_004B1400, 0x4B1400, name); }
 inline Entity* PathObject_GetEntity(Word path) { return call<Entity*>(0x7ACA30, path); }
 inline Vec3* ScenePath_TransformPointToWorld(Word self, Word result, Word index) { return call<Vec3*>(0x7AF800, self, {result, index}); }
 inline u32 VehicleClass_GetOrCreate(Word id, Word load) { return callRegisters<u32>(0x964790, id, load); }
-inline void LuaObject_Construct(Word self) { call(0xB65F50, self); }
+inline void LuaObject_Construct(Word self) { callVia<u32>(k3_00B65F50, 0xB65F50, self); }
 inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
 inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
 inline const char* LuaObject_GetString(Word self) { return call<const char*>(0xB662B0, self); }
-inline bool LuaObject_IsUnbound(Word self, Word value) { return call<bool>(0xB66420, self, {value}); }
-inline void LuaObject_IterateFirst(Word self, Word key, Word value) { call(0xB67080, self, {key, value}); }
+inline bool LuaObject_IsUnbound(Word self, Word value) { return callVia<bool>(k3_00B66420, 0xB66420, self, {value}); }
+inline void LuaObject_IterateFirst(Word self, Word key, Word value) { callVia<u32>(k3_00B67080, 0xB67080, self, {key, value}); }
 inline void LuaObject_IterateNext(Word self, Word key, Word value) { call(0xB67190, self, {key, value}); }
 inline void LuaObject_Destruct(Word self) { call(0xB67700, self); }
 inline LuaObject* LuaObject_GetByIndex(Word self, Word result, Word index) { return call<LuaObject*>(0xB67720, self, {result, index}); }

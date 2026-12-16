@@ -1,6 +1,7 @@
 // xmission6d6170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission6d6170e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission6d6170e {
 namespace {
@@ -338,6 +339,11 @@ x32::Rep rows[] = {
     {0x6DE3E0, "auto_mission", "function_6DE3E0", GAME_STDCALL(function_6DE3E0)},
     {0x6DE3F0, "auto_mission", "MarkerManager_DropUnitMarker", GAME_MEMBER(MarkerManager_DropUnitMarker)},
 };
+extern "C" const x32::Fn k3a_006DD590 = GAME_MEMBER(function_6DD590); extern "C" void k3_006DD590(x32::Cpu& c) { k3a_006DD590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006DDD00 = GAME_MEMBER(function_6DDD00); extern "C" void k3_006DDD00(x32::Cpu& c) { k3a_006DDD00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006DE150 = GAME_MEMBER(function_6DE150); extern "C" void k3_006DE150(x32::Cpu& c) { k3a_006DE150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006D6170 = GAME_STDCALL(Vec3_LexicographicLess); extern "C" void k3_006D6170(x32::Cpu& c) { k3a_006D6170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006D7880 = GAME_MEMBER(function_6D7880); extern "C" void k3_006D7880(x32::Cpu& c) { k3a_006D7880(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

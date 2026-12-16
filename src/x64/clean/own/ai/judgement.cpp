@@ -1,5 +1,6 @@
 // judgement.cpp - what a unit is worth to the commander, how dangerous a place is, what a powerup would bring. The numbers come from HighLvlAIGlobals.lua.
 #include "judgement.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "group.h"
 #include "unit_values.h"
 
@@ -110,7 +111,7 @@ float pairBonus(const VehicleClass* a, const VehicleClass* b) {              // 
 
 // ---- powerups: what is it worth to one unit, a party, a side
 enum PowerupEffect : s32 { kTwiceAsGood = 1, kRepairs = 2, kHeals = 3, kTorpedoA = 4, kTorpedoB = 5, kLessIsBetter = 7, kShipStores = 10, kForHeadquarters = 11 };     // ? words from use
-static bool isTorpedoProof(const Ship* ship) { return call<bool>(0x828EC0, ship->type); }                              // ? a small boat
+static bool isTorpedoProof(const Ship* ship) { return callVia<bool>(k3_00828EC0, 0x828EC0, ship->type); }                              // ? a small boat
 
 static float effectGain(const Unit* unit, s32 effect, float gain) {
     switch (effect) {
@@ -158,6 +159,7 @@ x32::Rep rows[] = {
     {0xA04860, "ai_rules", "powerupGainOfParty", GAME_REGISTERS(powerupGainOfParty)},
     {0xA04910, "ai_rules", "powerupGainOfSide", GAME_REGISTERS(powerupGainOfSide)},
 };
+extern "C" const x32::Fn k3a_009FFC80 = GAME_CDECL(tuningIndex); extern "C" void k3_009FFC80(x32::Cpu& c) { k3a_009FFC80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

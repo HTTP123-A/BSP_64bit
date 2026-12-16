@@ -1,6 +1,7 @@
 // xsceneae1a10y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneae1a10y_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneae1a10y {
 namespace {
@@ -181,6 +182,7 @@ x32::Rep rows[] = {
     {0xAE1A10, "auto_scene", "BushCell_CullAndEmitLod", GAME_MEMBER(BushCell_CullAndEmitLod)},
     {0xAE47E0, "auto_scene", "FoliageCell_CullAndEmit", GAME_MEMBER(FoliageCell_CullAndEmit)},
 };
+extern "C" const x32::Fn k3a_00AE47E0 = GAME_MEMBER(FoliageCell_CullAndEmit); extern "C" void k3_00AE47E0(x32::Cpu& c) { k3a_00AE47E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,23 +1,26 @@
 // guns_calls.h - addresses of the game that the guns of a unit need: functions they call, globals they read.
 #pragma once
 #include "../../shared/containers.h"
+#include "../../exe/addresses.h"
 
 namespace weapons::guns::calls {
 using game::u32;
+namespace fn = game::exe::fn; namespace var = game::exe::var;              // names from src/game/exe/exe.tsv
 // places
-constexpr u32 kRefreshWorld = 0x414DB0, kInvert = 0xB63D50, kRefreshNode = 0xB6DB70;
-constexpr u32 kSetNodeFlags = 0x475E60, kClearNodeFlags = 0x728340;       // (node, flags): the node and everything below it
+constexpr u32 kRefreshWorld = fn::entity::refreshWorld, kInvert = fn::math::invertAffine, kRefreshNode = fn::node::refreshWorld;
+constexpr u32 kSetNodeFlags = fn::node::setFlags, kClearNodeFlags = fn::node::clearFlags;   // (node, flags): the node and everything below it
 // one gun
-constexpr u32 kSetUpGun = 0x72E6D0, kOrderAngles = 0x85ABA0, kTurnModel = 0x859550, kIsLocalPlayer = 0x927F30;
-constexpr u32 kForgetTarget = 0x728000, kSetReload = 0x72CF00, kRearmBarrel = 0x72D520;
-constexpr u32 kStopEffect = 0x867B10, kStopLoopedEffect = 0x731EF0, kDeviceIsActive = 0x440F50;
+constexpr u32 kSetUpGun = fn::gun::setUp, kOrderAngles = fn::turningGun::orderAngles, kTurnModel = fn::turningGun::turnModel, kIsLocalPlayer = fn::unit::isLocalPlayersRole;
+constexpr u32 kForgetTarget = fn::gun::forgetTarget, kSetReload = fn::gun::setReload, kRearmBarrel = fn::gun::rearmBarrel;
+constexpr u32 kStopEffect = fn::pointEffect::stopAllParts, kStopLoopedEffect = fn::gun::stopLoopedEffect, kDeviceIsActive = fn::device::isActive;
+constexpr u32 kCutSector = fn::mount::cutSector;
 // guns of a unit
-constexpr u32 kRemoveGun = 0x956BA0, kLoadedTubes = 0x810E90, kExpectedDamage = 0x95EB40, kFindAmongNeighbours = 0x7E2090;
-constexpr u32 kRandomBetween = 0xBD2F10;
+constexpr u32 kRemoveGun = fn::unit::removeGun, kLoadedTubes = fn::unit::loadedTubes, kExpectedDamage = fn::unit::expectedDamage, kFindAmongNeighbours = fn::plane::findTarget;
+constexpr u32 kRandomBetween = fn::random::between;
 // basics of a mount
-constexpr u32 kMountTable = 0xD08BB0, kEndCounted = 0xBD30F0;
+constexpr u32 kMountTable = game::exe::vtable::Mount, kEndCounted = fn::counted::end;
 // globals
-constexpr u32 kSettings = 0x424C40;                                       // a function
-constexpr u32 kGameTime = 0xF876A8;
-constexpr u32 kArtillery = 0xE0A4F8, kAntiAir = 0xE0A510, kTorpedoes = 0xE0A520, kDepthCharges = 0xE0A528;                  // lists of categories, kNoCategory at the end
+constexpr u32 kSettings = fn::settings::get;                              // a function
+constexpr u32 kGameTime = var::clockA8;                                 // not var::gameTime (0xF876A4): what the exe reads here
+constexpr u32 kArtillery = var::categories::artillery, kAntiAir = var::categories::antiAir, kTorpedoes = var::categories::torpedoes, kDepthCharges = var::categories::depthCharges;   // lists of categories, kNoCategory at the end
 }  // namespace weapons::guns::calls

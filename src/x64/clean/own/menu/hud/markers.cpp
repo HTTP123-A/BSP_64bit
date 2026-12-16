@@ -5,9 +5,9 @@ namespace menu {
 namespace {
 constexpr char kModule[] = "menu_markers";
 namespace fn {
-constexpr u32 kIsLow = 0x852860, kProject = 0x638E50, kProjectArrow = 0x638C60, kBounds = 0x63A6C0, kAddUnitMarker = 0x6430C0, kFreeArrow = 0x640860, kShowArrow = 0x639230;
-constexpr u32 kEmitBox = 0x63C620, kEmitPointer = 0x63D1E0, kUpdateLead = 0x640A20, kPlayerUnit = 0x4B4B00, kNameFor = 0x803DC0, kRelation = 0x803CE0, kIsTarget = 0x8DDF90, kTargetOrder = 0x8DD240;
-constexpr u32 kHealth = 0x923BE0, kIsLeader = 0x7B8AD0, kIsInSight = 0x5220C0, kLength = 0x42B2F0, kFindChild = 0xAA7E00, kClone = 0xAAB4C0;
+constexpr u32 kIsLow = game::exe::fn::submarine::isLow, kProject = game::exe::fn::hud::project, kProjectArrow = game::exe::fn::hud::projectArrow, kBounds = game::exe::fn::hud::bounds, kAddUnitMarker = game::exe::fn::hud::addUnitMarker, kFreeArrow = game::exe::fn::hud::freeArrow, kShowArrow = game::exe::fn::hud::showArrow;
+constexpr u32 kEmitBox = game::exe::fn::hud::emitBox, kEmitPointer = game::exe::fn::hud::emitPointer, kUpdateLead = game::exe::fn::hud::updateLead, kPlayerUnit = game::exe::fn::hud::playerUnit, kNameFor = game::exe::fn::side::nameFor, kRelation = game::exe::fn::side::relation, kIsTarget = game::exe::fn::hud::isTarget, kTargetOrder = game::exe::fn::hud::targetOrder;
+constexpr u32 kHealth = game::exe::fn::entity::health, kIsLeader = game::exe::fn::plane::isLeader, kIsInSight = game::exe::fn::entity::isInSight, kLength = game::exe::fn::math::length, kFindChild = game::exe::fn::widget::findChild, kClone = game::exe::fn::widget::clone;
 }  // namespace fn
 // ---- making the widgets
 Widget* cloneOf(Widget* page, const char* name) {
@@ -15,11 +15,11 @@ Widget* cloneOf(Widget* page, const char* name) {
     return call<Widget*>(fn::kClone, call(fn::kFindChild, page, {&text, 1}), {0});
 }
 Marker* constructMarker(Marker* m, Widget* page) {
-    m->table = 0xCF5758;
+    m->table = game::exe::vtable::Marker;
     const OwnedString name("CLOSE_Group");
     auto* close = call<Widget*>(fn::kFindChild, page, {&name, 1});
-    for (u32 kind = 0; kind < 6; ++kind)
-        for (Ref<Widget>& part : m->closeParts[kind]) { setRef(part, cloneOf(close, object<char>(0xE08C90 + 4 * kind))); show(part, false); }
+    for (u32 kind = 0; kind < game::limits::kMarkerColours; ++kind)
+        for (Ref<Widget>& part : m->closeParts[kind]) { setRef(part, cloneOf(close, object<char>(game::exe::var::hud::markerColourNames + 4 * kind))); show(part, false); }
     setRef(m->health, cloneOf(page, "HPCsik_Icon"));
     setRef(m->healthBack, cloneOf(page, "HPCsikBack_Icon"));
     setRef(m->device, cloneOf(page, "DeviceMarker_Text"));
@@ -31,7 +31,7 @@ Marker* constructMarker(Marker* m, Widget* page) {
 }
 struct FogMarker { u32 table; Ref<Widget> icon; };
 FogMarker* constructFogMarker(FogMarker* m, Widget* page) {
-    m->table = 0xCF577C;
+    m->table = game::exe::vtable::FogMarker;
     setRef(m->icon, cloneOf(page, "BefogoMarker_Icon"));
     show(m->icon, true);
     return m;
@@ -73,9 +73,9 @@ void writeDistance(void*, String* to, const Unit* unit) {                 // "3.
     if (distance - static_cast<float>(all) > 0.5f) ++tenths;
     if (tenths == 10) { ++whole; tenths = 0; }
     to->appendNumber(whole);
-    to->append(&global<char>(0xCE3A70));
+    to->append(&global<char>(game::exe::var::strings::dot));
     to->appendNumber(tenths);
-    to->append(&global<char>(0xCF58FC));
+    to->append(&global<char>(game::exe::var::strings::bar));
     to->append(inMiles ? "globals.mile" : "globals.kilometer");
 }
 template <class T> T* ofPlayer(u32 table) { return ofGame<Ref<T>>(table + 4 * ofGame<u32>(0x18EC)).get(); }

@@ -1,6 +1,7 @@
 // xrenderb57680e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb57680e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb57680e {
 namespace {
@@ -403,6 +404,14 @@ x32::Rep rows[] = {
     {0xB5BC60, "auto_render", "NativeShaderConstantRecord_ConstructValues_Provisional", GAME_MEMBER(NativeShaderConstantRecord_ConstructValues_Provisional)},
     {0xB5E050, "auto_render", "RendererWorkerRecord_StopAndClose", GAME_MEMBER(RendererWorkerRecord_StopAndClose)},
 };
+extern "C" const x32::Fn k3a_00B57680 = GAME_MEMBER(ShaderConstantRow_Copy); extern "C" void k3_00B57680(x32::Cpu& c) { k3a_00B57680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B576F0 = GAME_MEMBER(ShaderConstantRows_Reserve); extern "C" void k3_00B576F0(x32::Cpu& c) { k3a_00B576F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B579B0 = GAME_STDCALL(ShaderDescriptor_ReadRenderStates); extern "C" void k3_00B579B0(x32::Cpu& c) { k3a_00B579B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B58050 = GAME_MEMBER(ShaderStateDefinitionArray_Append); extern "C" void k3_00B58050(x32::Cpu& c) { k3a_00B58050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B58200 = GAME_MEMBER(ShaderStateDefinitions_Register); extern "C" void k3_00B58200(x32::Cpu& c) { k3a_00B58200(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5BB40 = GAME_MEMBER(NativeShaderConstantRecord_DefaultConstruct_Provisional); extern "C" void k3_00B5BB40(x32::Cpu& c) { k3a_00B5BB40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5BC60 = GAME_MEMBER(NativeShaderConstantRecord_ConstructValues_Provisional); extern "C" void k3_00B5BC60(x32::Cpu& c) { k3a_00B5BC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5E050 = GAME_MEMBER(RendererWorkerRecord_StopAndClose); extern "C" void k3_00B5E050(x32::Cpu& c) { k3a_00B5E050(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

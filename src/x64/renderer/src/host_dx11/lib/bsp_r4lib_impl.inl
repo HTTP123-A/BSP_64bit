@@ -80,6 +80,7 @@ bool SavePNG(const char* path) { if (!s_on || !path) return false; Res* bb = res
 void Shutdown() {
     if (!s_on) return;
     r4perfh::shutdown(); hostExit(); g_wnd = nullptr;
+    if (oc::g_snapThread) { oc::g_snapStop = 1; WaitForSingleObject(oc::g_snapThread, 3000); CloseHandle(oc::g_snapThread); oc::g_snapThread = nullptr; }   // G6.3: no thread of the renderer may outlive a session (r4session.cpp reset)
     if (ctx) { ctx->ClearState(); ctx->Flush(); }
     Log("bsp_r4lib: shutdown, %llu records, %llu malformed batches", (unsigned long long)s_recs, (unsigned long long)s_bad);
     if (g_logf) fflush(g_logf);

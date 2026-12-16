@@ -1,6 +1,7 @@
 // xmenuab9240e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenuab9240e_types.h"
 
 namespace game::xmenuab9240e {
@@ -58,7 +59,7 @@ inline float& g_F8BE44 = global<float>(0xF8BE44);
 inline u8& g_F8BE48 = global<u8>(0xF8BE48);
 namespace exe {
 inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(0xAA7DC0, self, {a1}); }
-inline s32 UIContext_Construct(Word self, Word a1) { return call<s32>(0xAA9390, self, {a1}); }
+inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, 0xAA9390, self, {a1}); }
 inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return call<s32>(0xAA9520, self, {a1}); }
 inline s32 UIContext_RegisterClipParameters(Word self, Word a1) { return call<s32>(0xAA9F10, self, {a1}); }
 inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(0xAAA710, self, {a1}); }
@@ -68,7 +69,7 @@ inline s32 TextContext_EnsureDrawSections(Word self) { return call<s32>(0xAB8530
 inline s32 GuiText_EnsureCursorModel(Word self) { return call<s32>(0xAB8910, self); }
 inline s32 GuiText_SetFontByName(Word self, Word a1) { return call<s32>(0xAB8C30, self, {a1}); }
 inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABAED0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 GuiCurve_SetTexture(Word self, Word a1) { return call<s32>(0xABDD80, self, {a1}); }
+inline s32 GuiCurve_SetTexture(Word self, Word a1) { return callVia<s32>(k3_00ABDD80, 0xABDD80, self, {a1}); }
 inline s32 GuiWidget_SetQuadFloats(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xABE6E0, self, {a1, a2, a3, a4}); }
 inline Object_4* Font_SelectGlyph(Word self, Word a1) { return call<Object_4*>(0xAD4480, self, {a1}); }
 inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(0xB18A40, self, {a1, a2}); }
@@ -79,15 +80,15 @@ inline s32 MeshObject_AllocationContextEntry() { return call<s32>(0xB73B60, 0); 
 inline Object_31* MeshObject_Construct(Word self) { return call<Object_31*>(0xB73D70, self); }
 inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Geometry*>(0xB74640, self, {a1}); }
 inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return call<bool>(0xBD5680, self, {a1}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 function_4222C0(Word self, Word a1) { return call<s32>(0x4222C0, self, {a1}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return call<bool>(0x425850, self, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
 inline Object_20* STL_Pod8Range_Copy(Word a1, Word a2, Word a3) { return call<Object_20*>(0x43B920, 0, {a1, a2, a3}); }
 inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
-inline s32 FloatArray_Reserve(Word self, Word a1) { return call<s32>(0x8153E0, self, {a1}); }
-inline s32 FloatArray_Resize(Word self, Word a1) { return call<s32>(0x818030, self, {a1}); }
-inline s32 NativeQwordVector_Reserve(Word self, Word a1) { return call<s32>(0x86A350, self, {a1}); }
+inline s32 FloatArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_008153E0, 0x8153E0, self, {a1}); }
+inline s32 FloatArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00818030, 0x818030, self, {a1}); }
+inline s32 NativeQwordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_0086A350, 0x86A350, self, {a1}); }
 }
 }

@@ -1,6 +1,7 @@
 // xrenderb585a0f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrenderb585a0f_types.h"
 
 namespace game::xrenderb585a0f {
@@ -69,7 +70,7 @@ constexpr u32 kText_ZTEST = 0xD625D0;   // "ZTEST"
 constexpr u32 kText_ZWRITE = 0xD625D8;   // "ZWRITE"
 namespace exe {
 inline s32 ShaderStateDefinitionsBase_Construct(Word self) { return call<s32>(0xB56610, self); }
-inline s32 ShaderStateDefinitions_Register(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB58200, self, {a1, a2, a3}); }
+inline s32 ShaderStateDefinitions_Register(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B58200, 0xB58200, self, {a1, a2, a3}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }

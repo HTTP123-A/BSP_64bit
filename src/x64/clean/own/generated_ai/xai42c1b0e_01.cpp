@@ -1,6 +1,7 @@
 // xai42c1b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai42c1b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai42c1b0e {
 namespace {
@@ -153,6 +154,15 @@ x32::Rep rows[] = {
     {0x4B5510, "auto_ai", "ParticipantSlot_IsActiveAi", GAME_MEMBER(ParticipantSlot_IsActiveAi)},
     {0x4F2B00, "auto_ai", "function_4F2B00", GAME_MEMBER(function_4F2B00)},
 };
+extern "C" const x32::Fn k3a_0042C1B0 = GAME_MEMBER(RandomWander_Retarget); extern "C" void k3_0042C1B0(x32::Cpu& c) { k3a_0042C1B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042EDD0 = GAME_MEMBER(function_42EDD0); extern "C" void k3_0042EDD0(x32::Cpu& c) { k3a_0042EDD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042EE00 = GAME_MEMBER(function_42EE00); extern "C" void k3_0042EE00(x32::Cpu& c) { k3a_0042EE00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00431FE0 = GAME_STDCALL(function_431FE0); extern "C" void k3_00431FE0(x32::Cpu& c) { k3a_00431FE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00439000 = GAME_MEMBER(destroy_cstring_key); extern "C" void k3_00439000(x32::Cpu& c) { k3a_00439000(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043A610 = GAME_REGISTERS(compare_cstring_key_casefold); extern "C" void k3_0043A610(x32::Cpu& c) { k3a_0043A610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F2B00 = GAME_MEMBER(function_4F2B00); extern "C" void k3_004F2B00(x32::Cpu& c) { k3a_004F2B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00438F80 = GAME_MEMBER(construct_borrowed_cstring_key); extern "C" void k3_00438F80(x32::Cpu& c) { k3a_00438F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B5510 = GAME_MEMBER(ParticipantSlot_IsActiveAi); extern "C" void k3_004B5510(x32::Cpu& c) { k3a_004B5510(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

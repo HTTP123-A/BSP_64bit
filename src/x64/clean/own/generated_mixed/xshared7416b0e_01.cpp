@@ -1,6 +1,7 @@
 // xshared7416b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared7416b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared7416b0e {
 namespace {
@@ -147,6 +148,7 @@ x32::Rep rows[] = {
     {0x74CD90, "auto_mixed", "land_vehicle_handle_message", enter_74CD90},
     {0x74CDB0, "auto_mixed", "LandVehicle_SendCreateMessage", GAME_MEMBER(LandVehicle_SendCreateMessage)},
 };
+extern "C" const x32::Fn k3a_00749050 = GAME_MEMBER(VehicleClass_ConstructBase); extern "C" void k3_00749050(x32::Cpu& c) { k3a_00749050(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

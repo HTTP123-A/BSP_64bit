@@ -1,6 +1,7 @@
 // xrender98db80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender98db80e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xrender98db80e {
@@ -199,6 +200,12 @@ x32::Rep rows[] = {
     {0x990E40, "auto_render", "function_990E40", GAME_STDCALL(function_990E40)},
     {0x990E80, "auto_render", "function_990E80", GAME_STDCALL(function_990E80)},
 };
+extern "C" const x32::Fn k3a_0098DD80 = GAME_MEMBER(function_98DD80); extern "C" void k3_0098DD80(x32::Cpu& c) { k3a_0098DD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098F3B0 = GAME_MEMBER(function_98F3B0); extern "C" void k3_0098F3B0(x32::Cpu& c) { k3a_0098F3B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098FB50 = GAME_MEMBER(function_98FB50); extern "C" void k3_0098FB50(x32::Cpu& c) { k3a_0098FB50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00990B60 = GAME_MEMBER(std_Locinfo_ctor); extern "C" void k3_00990B60(x32::Cpu& c) { k3a_00990B60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00990C20 = GAME_MEMBER(std_runtime_error_copy_ctor); extern "C" void k3_00990C20(x32::Cpu& c) { k3a_00990C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00990C90 = GAME_MEMBER(std_ctype_char_ctor); extern "C" void k3_00990C90(x32::Cpu& c) { k3a_00990C90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

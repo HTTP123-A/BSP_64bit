@@ -1,6 +1,7 @@
 // xphysicsc34ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xphysicsc34ba0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xphysicsc34ba0e {
@@ -349,6 +350,8 @@ x32::Rep rows[] = {
     {0xC37740, "auto_physics", "DYN_TaskManager_Construct", GAME_STDCALL(DYN_TaskManager_Construct)},
     {0xC37860, "auto_physics", "DynMath_Barycentric", enter_C37860},
 };
+extern "C" const x32::Fn k3a_00C35400 = GAME_MEMBER(DYN_ProfileNode_DeleteTree); extern "C" void k3_00C35400(x32::Cpu& c) { k3a_00C35400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C36C30 = GAME_MEMBER(DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints); extern "C" void k3_00C36C30(x32::Cpu& c) { k3a_00C36C30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

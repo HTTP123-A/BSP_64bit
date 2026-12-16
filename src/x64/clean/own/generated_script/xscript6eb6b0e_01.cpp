@@ -1,6 +1,7 @@
 // xscript6eb6b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript6eb6b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript6eb6b0e {
 namespace {
@@ -58,6 +59,8 @@ x32::Rep rows[] = {
     {0x6EE040, "auto_script", "MissionLuaVariantMap_DestroyNode", GAME_MEMBER(MissionLuaVariantMap_DestroyNode)},
     {0x6EE150, "auto_script", "LuaVariantPair_CopyConstruct", GAME_MEMBER(LuaVariantPair_CopyConstruct)},
 };
+extern "C" const x32::Fn k3a_006EDF00 = GAME_MEMBER(LuaVariantVector_PushBack); extern "C" void k3_006EDF00(x32::Cpu& c) { k3a_006EDF00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006EE040 = GAME_MEMBER(MissionLuaVariantMap_DestroyNode); extern "C" void k3_006EE040(x32::Cpu& c) { k3a_006EE040(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

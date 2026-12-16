@@ -1,6 +1,7 @@
 // xshared4a6ba0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xshared4a6ba0e_types.h"
 
 namespace game::xshared4a6ba0e {
@@ -16,6 +17,6 @@ inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 PlanePart_Destruct(Word self) { return call<s32>(0x4A82C0, self); }
 inline s32 ShipPart_Destruct(Word self) { return call<s32>(0x4ACFA0, self); }
-inline u8 InputConfiguration_SetDeviceFlags(Word self, Word a1, Word a2, Word a3, Word a4) { return call<u8>(0x699B80, self, {a1, a2, a3, a4}); }
+inline u8 InputConfiguration_SetDeviceFlags(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<u8>(k3_00699B80, 0x699B80, self, {a1, a2, a3, a4}); }
 }
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hb4f1c0_types.h"
 
 namespace game::hb4f1c0 {
@@ -17,7 +18,7 @@ inline s32 PostEffect_DrawFullscreenPrimitive(Word self, Word a1) { return call<
 inline s32 DistortionOwner_ReleaseObjects(Word self) { return call<s32>(0xB4F030, self); }
 inline s32 RenderEntry_Initialize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(0xB51A20, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(0xB6DA70, self, {a1, a2}); }
-inline s32 Camera_SetClearFlags(Word self, Word a1) { return call<s32>(0xB6FE10, self, {a1}); }
+inline s32 Camera_SetClearFlags(Word self, Word a1) { return callVia<s32>(k3_00B6FE10, 0xB6FE10, self, {a1}); }
 inline s32 Camera_ExecuteFrameCommand(Word self) { return call<s32>(0xB71360, self); }
 inline Object_8* MeshObject_GetElement(Word self, Word a1) { return call<Object_8*>(0xB732C0, self, {a1}); }
 inline s32 GeneratedModel_GetCurrentType() { return call<s32>(0xB74310, 0); }

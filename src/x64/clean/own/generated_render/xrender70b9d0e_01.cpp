@@ -1,6 +1,7 @@
 // xrender70b9d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender70b9d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xrender70b9d0e {
@@ -731,6 +732,10 @@ x32::Rep rows[] = {
     {0x860710, "auto_render", "DebugDraw_Circle64", enter_860710},
     {0x8608B0, "auto_render", "DebugDraw_CircleWithHeading", GAME_MEMBER(DebugDraw_CircleWithHeading)},
 };
+extern "C" const x32::Fn k3a_0070B9D0 = GAME_MEMBER(FlagModel_BuildMaterial); extern "C" void k3_0070B9D0(x32::Cpu& c) { k3a_0070B9D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00711510 = GAME_REGISTERS(DrawSection_SetNumbering); extern "C" void k3_00711510(x32::Cpu& c) { k3a_00711510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00747560 = GAME_REGISTERS(GeneratedModel_RegisterShadowFactor); extern "C" void k3_00747560(x32::Cpu& c) { k3a_00747560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F9F70 = GAME_MEMBER(NoseArt_GetTexturePathRet); extern "C" void k3_007F9F70(x32::Cpu& c) { k3a_007F9F70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

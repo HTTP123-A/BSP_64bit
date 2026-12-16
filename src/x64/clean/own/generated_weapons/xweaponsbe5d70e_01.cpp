@@ -1,6 +1,7 @@
 // xweaponsbe5d70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweaponsbe5d70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweaponsbe5d70e {
 namespace {
@@ -49,6 +50,8 @@ x32::Rep rows[] = {
     {0xBE5D70, "auto_weapons", "FileStorePayload_Destroy", GAME_MEMBER(FileStorePayload_Destroy)},
     {0xBE9630, "auto_weapons", "FingerprintPayload_DecodeDefinedPrefix", GAME_STDCALL(FingerprintPayload_DecodeDefinedPrefix)},
 };
+extern "C" const x32::Fn k3a_00BE5D70 = GAME_MEMBER(FileStorePayload_Destroy); extern "C" void k3_00BE5D70(x32::Cpu& c) { k3a_00BE5D70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9630 = GAME_STDCALL(FingerprintPayload_DecodeDefinedPrefix); extern "C" void k3_00BE9630(x32::Cpu& c) { k3a_00BE9630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

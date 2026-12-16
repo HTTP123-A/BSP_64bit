@@ -1,5 +1,6 @@
 // tick_order.cpp - the tree of things that are called every frame: children stand in the order of their number, equal ones in the order of their coming.
 #include "memory.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game {
 namespace {

@@ -1,5 +1,6 @@
 // water_drops.cpp - drops of water on the glass of the camera: they sit still, lose hold, run down and are pushed aside when the camera moves.
 #include "effect_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace effects {
 namespace {
@@ -218,6 +219,7 @@ x32::Rep rows[] = {
     {0xBC2030, "weather_drops", "construct", GAME_MEMBER(construct)},
     {0xBC2340, "weather_drops", "draw", GAME_MEMBER(draw)},
 };
+extern "C" const x32::Fn k3a_00BC2030 = GAME_MEMBER(construct); extern "C" void k3_00BC2030(x32::Cpu& c) { k3a_00BC2030(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

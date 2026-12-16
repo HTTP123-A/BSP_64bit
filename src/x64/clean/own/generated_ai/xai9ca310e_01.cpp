@@ -1,6 +1,7 @@
 // xai9ca310e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9ca310e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9ca310e {
 namespace {
@@ -317,6 +318,11 @@ x32::Rep rows[] = {
     {0x9CB650, "auto_ai", "BotStateStrafeGoAway_ReplanPitch", GAME_MEMBER(BotStateStrafeGoAway_ReplanPitch)},
     {0x9CB8B0, "auto_ai", "BotStateStrafeGoAway_Enter", GAME_MEMBER(BotStateStrafeGoAway_Enter)},
 };
+extern "C" const x32::Fn k3a_009CA3B0 = GAME_MEMBER(BotApproachStrafe_SeedGlide); extern "C" void k3_009CA3B0(x32::Cpu& c) { k3a_009CA3B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009CA780 = GAME_MEMBER(BotApproachStrafe_RearmTargetPoint); extern "C" void k3_009CA780(x32::Cpu& c) { k3a_009CA780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009CAC80 = GAME_MEMBER(BotStateStrafeAttackRun_Construct); extern "C" void k3_009CAC80(x32::Cpu& c) { k3a_009CAC80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009CB500 = GAME_MEMBER(BotStateStrafeGoAway_Construct); extern "C" void k3_009CB500(x32::Cpu& c) { k3a_009CB500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009CB650 = GAME_MEMBER(BotStateStrafeGoAway_ReplanPitch); extern "C" void k3_009CB650(x32::Cpu& c) { k3a_009CB650(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

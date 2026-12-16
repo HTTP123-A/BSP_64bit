@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h7ed260_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7ed260 {
 namespace {
@@ -31,6 +32,7 @@ void PlaneSquadron_AssignFormationIndices(PlaneSquadron* self) {
 x32::Rep rows[] = {
     {0x7ED260, "auto_ai", "PlaneSquadron_AssignFormationIndices", GAME_MEMBER(PlaneSquadron_AssignFormationIndices)},
 };
+extern "C" const x32::Fn k3a_007ED260 = GAME_MEMBER(PlaneSquadron_AssignFormationIndices); extern "C" void k3_007ED260(x32::Cpu& c) { k3a_007ED260(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

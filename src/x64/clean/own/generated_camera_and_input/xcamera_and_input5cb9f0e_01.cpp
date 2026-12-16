@@ -1,6 +1,7 @@
 // xcamera_and_input5cb9f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input5cb9f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input5cb9f0e {
 namespace {
@@ -164,6 +165,12 @@ x32::Rep rows[] = {
     {0x6965A0, "auto_camera_and_input", "Game_InputDeadlineCallback", GAME_STDCALL(Game_InputDeadlineCallback)},
     {0x696DE0, "auto_camera_and_input", "NativeInputModifierVector_Reserve", GAME_MEMBER(NativeInputModifierVector_Reserve)},
 };
+extern "C" const x32::Fn k3a_005CD0F0 = GAME_MEMBER(MovCam_SpectateUnit); extern "C" void k3_005CD0F0(x32::Cpu& c) { k3a_005CD0F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CD160 = GAME_MEMBER(MovCam_EnsureTarget); extern "C" void k3_005CD160(x32::Cpu& c) { k3a_005CD160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00606250 = GAME_MEMBER(InputManager_IsActionEnabled); extern "C" void k3_00606250(x32::Cpu& c) { k3a_00606250(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00696DE0 = GAME_MEMBER(NativeInputModifierVector_Reserve); extern "C" void k3_00696DE0(x32::Cpu& c) { k3a_00696DE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CB9F0 = GAME_MEMBER(MovCam_SetLinearSpeedLimit); extern "C" void k3_005CB9F0(x32::Cpu& c) { k3a_005CB9F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CBA20 = GAME_MEMBER(MovCam_SetAngularSpeedLimit); extern "C" void k3_005CBA20(x32::Cpu& c) { k3a_005CBA20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscript79dd10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript79dd10e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript79dd10e {
 namespace {
@@ -55,6 +56,9 @@ x32::Rep rows[] = {
     {0x79DF50, "auto_script", "function_79DF50", GAME_STDCALL(function_79DF50)},
     {0x7A0650, "auto_script", "GoAroundModifier_Construct", GAME_MEMBER(GoAroundModifier_Construct)},
 };
+extern "C" const x32::Fn k3a_0079DD10 = GAME_MEMBER(function_79DD10); extern "C" void k3_0079DD10(x32::Cpu& c) { k3a_0079DD10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079DF50 = GAME_STDCALL(function_79DF50); extern "C" void k3_0079DF50(x32::Cpu& c) { k3a_0079DF50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007A0650 = GAME_MEMBER(GoAroundModifier_Construct); extern "C" void k3_007A0650(x32::Cpu& c) { k3a_007A0650(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xsavebb98f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsavebb98f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsavebb98f0e {
 namespace {
@@ -202,6 +203,11 @@ x32::Rep rows[] = {
     {0xBD3580, "auto_save", "StorageOperation_Update", GAME_MEMBER(StorageOperation_Update)},
     {0xBD4BF0, "auto_save", "Matrix4x4_Equals", GAME_MEMBER(Matrix4x4_Equals)},
 };
+extern "C" const x32::Fn k3a_00BB9920 = GAME_MEMBER(MPKG_OpenDecodedArchive); extern "C" void k3_00BB9920(x32::Cpu& c) { k3a_00BB9920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBB020 = GAME_REGISTERS(function_BBB020); extern "C" void k3_00BBB020(x32::Cpu& c) { k3a_00BBB020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBB5B0 = GAME_MEMBER(MsarProvider_Construct); extern "C" void k3_00BBB5B0(x32::Cpu& c) { k3a_00BBB5B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBB660 = GAME_MEMBER(MsarProvider_Destroy); extern "C" void k3_00BBB660(x32::Cpu& c) { k3a_00BBB660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD4BF0 = GAME_MEMBER(Matrix4x4_Equals); extern "C" void k3_00BD4BF0(x32::Cpu& c) { k3a_00BD4BF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

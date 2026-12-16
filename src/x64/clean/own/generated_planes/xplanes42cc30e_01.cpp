@@ -1,6 +1,7 @@
 // xplanes42cc30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes42cc30e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes42cc30e {
 namespace {
@@ -525,6 +526,11 @@ x32::Rep rows[] = {
     {0x43AB80, "auto_planes", "ScopedByteOverride_F8D394_Destruct", GAME_MEMBER(ScopedByteOverride_F8D394_Destruct)},
     {0x48CD50, "auto_planes", "function_48CD50", GAME_MEMBER(function_48CD50)},
 };
+extern "C" const x32::Fn k3a_0042CD50 = GAME_MEMBER(PlaneChaseCamera_CopyStateIfSameTarget); extern "C" void k3_0042CD50(x32::Cpu& c) { k3a_0042CD50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042E030 = GAME_MEMBER(PlaneCockpitCamera_SetPlane); extern "C" void k3_0042E030(x32::Cpu& c) { k3a_0042E030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042E180 = GAME_MEMBER(CameraMover_BuildFrustumPlanes); extern "C" void k3_0042E180(x32::Cpu& c) { k3a_0042E180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043AB50 = GAME_MEMBER(ScopedByteOverride_F8D394_Construct); extern "C" void k3_0043AB50(x32::Cpu& c) { k3a_0043AB50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043AB80 = GAME_MEMBER(ScopedByteOverride_F8D394_Destruct); extern "C" void k3_0043AB80(x32::Cpu& c) { k3a_0043AB80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

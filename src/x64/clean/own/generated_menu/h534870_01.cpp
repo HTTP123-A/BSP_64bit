@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h534870_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h534870 {
 namespace {
@@ -60,6 +61,7 @@ void Hud_UnitOrderIcon(HudUnitPanel* self) {
 x32::Rep rows[] = {
     {0x534870, "auto_menu", "Hud_UnitOrderIcon", GAME_MEMBER(Hud_UnitOrderIcon)},
 };
+extern "C" const x32::Fn k3a_00534870 = GAME_MEMBER(Hud_UnitOrderIcon); extern "C" void k3_00534870(x32::Cpu& c) { k3a_00534870(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

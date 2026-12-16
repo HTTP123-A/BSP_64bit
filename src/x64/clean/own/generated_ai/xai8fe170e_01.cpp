@@ -1,6 +1,7 @@
 // xai8fe170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai8fe170e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai8fe170e {
 namespace {
@@ -146,6 +147,12 @@ x32::Rep rows[] = {
     {0x8FEA40, "auto_ai", "GunBot_SetFireTargetTurretClass", GAME_MEMBER(GunBot_SetFireTargetTurretClass)},
     {0x8FF040, "auto_ai", "GunBot_AttachBallisticClass", GAME_MEMBER(GunBot_AttachBallisticClass)},
 };
+extern "C" const x32::Fn k3a_008FE170 = GAME_MEMBER(GunBot_ReadTargetTypeProperties); extern "C" void k3_008FE170(x32::Cpu& c) { k3a_008FE170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FE2A0 = GAME_MEMBER(GunBot_WriteTargetTypeProperties); extern "C" void k3_008FE2A0(x32::Cpu& c) { k3a_008FE2A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FE660 = GAME_MEMBER(GunBot_ReadBaseProperties); extern "C" void k3_008FE660(x32::Cpu& c) { k3a_008FE660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FE6D0 = GAME_MEMBER(GunBot_WriteBaseProperties); extern "C" void k3_008FE6D0(x32::Cpu& c) { k3a_008FE6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FE740 = GAME_MEMBER(GunBot_ConstructLeadClass); extern "C" void k3_008FE740(x32::Cpu& c) { k3a_008FE740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008FE9F0 = GAME_MEMBER(GunBot_ConstructTurretClass); extern "C" void k3_008FE9F0(x32::Cpu& c) { k3a_008FE9F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

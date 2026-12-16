@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h4f8670_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4f8670 {
 namespace {
@@ -19,6 +20,7 @@ void FrontEndScreens_SetLevel3Set(s32) {                                  // a l
 x32::Rep rows[] = {
     {0x4F8670, "auto_menu", "FrontEndScreens_SetLevel3Set", GAME_CDECL(FrontEndScreens_SetLevel3Set)},
 };
+extern "C" const x32::Fn k3a_004F8670 = GAME_CDECL(FrontEndScreens_SetLevel3Set); extern "C" void k3_004F8670(x32::Cpu& c) { k3a_004F8670(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

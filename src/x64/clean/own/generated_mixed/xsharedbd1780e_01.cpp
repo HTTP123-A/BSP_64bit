@@ -1,6 +1,7 @@
 // xsharedbd1780e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsharedbd1780e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsharedbd1780e {
 namespace {
@@ -144,6 +145,9 @@ x32::Rep rows[] = {
     {0xBD2FC0, "auto_mixed", "RandomThreads_NextU32", GAME_MEMBER(RandomThreads_NextU32)},
     {0xBD3050, "auto_mixed", "RandomThreads_UnregisterCurrent", GAME_STDCALL(RandomThreads_UnregisterCurrent)},
 };
+extern "C" const x32::Fn k3a_00BD17A0 = GAME_CDECL(GameAllocator_Release); extern "C" void k3_00BD17A0(x32::Cpu& c) { k3a_00BD17A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD2FC0 = GAME_MEMBER(RandomThreads_NextU32); extern "C" void k3_00BD2FC0(x32::Cpu& c) { k3a_00BD2FC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD3050 = GAME_STDCALL(RandomThreads_UnregisterCurrent); extern "C" void k3_00BD3050(x32::Cpu& c) { k3a_00BD3050(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

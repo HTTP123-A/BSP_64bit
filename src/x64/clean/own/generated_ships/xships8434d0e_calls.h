@@ -1,6 +1,7 @@
 // xships8434d0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships8434d0e_types.h"
 
 namespace game::xships8434d0e {
@@ -42,20 +43,20 @@ inline Entity* SceneUnit_CreateLandingShipGen(Word edx_, Word a1, Word a2, Word 
 inline Entity* SceneUnit_CreateMotherShipGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(0x4F0860, 0, edx_, {a1, a2, a3, a4}); }
 inline Entity* SceneUnit_CreatePlaneSquadronGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(0x4F0AD0, 0, edx_, {a1, a2, a3, a4}); }
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
-inline s32 SessionOwner_BroadcastMessage(Word self, Word a1, Word a2) { return call<s32>(0x77C7B0, self, {a1, a2}); }
-inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x77D600, self, {a1, a2, a3}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
+inline s32 SessionOwner_BroadcastMessage(Word self, Word a1, Word a2) { return callVia<s32>(k3_0077C7B0, 0x77C7B0, self, {a1, a2}); }
+inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, 0x77D600, self, {a1, a2, a3}); }
 inline float GameWorld_SampleWaterHeight(Word self, Word a1, Word a2) { return callFloat(0x78CF20, self, {a1, a2}); }
 inline Object_8* ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<Object_8*>(0x7AF800, self, {a1, a2}); }
-inline s32 function_843320(Word self, Word a1) { return call<s32>(0x843320, self, {a1}); }
-inline Object_22* Shipyard_FindFreeLiveHangar(Word self) { return call<Object_22*>(0x844CE0, self); }
+inline s32 function_843320(Word self, Word a1) { return callVia<s32>(k3_00843320, 0x843320, self, {a1}); }
+inline Object_22* Shipyard_FindFreeLiveHangar(Word self) { return callVia<Object_22*>(k3_00844CE0, 0x844CE0, self); }
 inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return call<s32>(0x85DC80, self); }
 inline s32 ScenePropertyBag_AddIntProperty(Word self, Word a1, Word a2) { return call<s32>(0x8F3710, self, {a1, a2}); }
 inline s32 ScenePropertyBag_AddFloatProperty(Word self, Word a1, Word a2) { return call<s32>(0x8F3770, self, {a1, a2}); }
 inline s32 ScenePropertyBag_AddBoolProperty(Word self, Word a1, Word a2) { return call<s32>(0x8F3940, self, {a1, a2}); }
-inline s32 ScenePropertyBag_Construct(Word self, Word a1) { return call<s32>(0x8F41A0, self, {a1}); }
-inline s32 ScenePropertyBag_DestroyOwnedRecords(Word self) { return call<s32>(0x8F5410, self); }
-inline s32 ScenePropertyBagRef_Construct(Word self, Word a1) { return call<s32>(0x922E20, self, {a1}); }
-inline s32 function_951F10(Word self) { return call<s32>(0x951F10, self); }
+inline s32 ScenePropertyBag_Construct(Word self, Word a1) { return callVia<s32>(k3_008F41A0, 0x8F41A0, self, {a1}); }
+inline s32 ScenePropertyBag_DestroyOwnedRecords(Word self) { return callVia<s32>(k3_008F5410, 0x8F5410, self); }
+inline s32 ScenePropertyBagRef_Construct(Word self, Word a1) { return callVia<s32>(k3_00922E20, 0x922E20, self, {a1}); }
+inline s32 function_951F10(Word self) { return callVia<s32>(k3_00951F10, 0x951F10, self); }
 }
 }

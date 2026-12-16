@@ -2117,6 +2117,7 @@ static ID3D11ShaderResourceView* v7Upscale(Res* bb) {
 namespace hh { static void onFrame(float ms); }
 // on-screen line: bsp_r4host_perf.inl (own process) or overlay_lib.inl (x64 program)
 namespace r4perfh { void frameStart(); void beforePresent(ID3D11RenderTargetView* rtv, int W, int H); void afterPresent(long long q0); long long now(); void shutdown(); }
+namespace r4ui { void draw(ID3D11RenderTargetView* rtv, int W, int H); }   // ui_layer.inl (library build)
 // DX11 13/12: OP_DESTROY is the first op that sends the batched buffer uploads (upFlush), so "op5" time is not release time alone.
 // One line per 3600 frames: both parts, ms per frame.
 namespace dsplit {
@@ -2209,6 +2210,9 @@ static void presentFrame(bool dropped) {
         D3D11_RECT sc{0, 0, cr.right, cr.bottom}; ctx->RSSetScissorRects(1, &sc);
         const float uv[4] = {0, 0, 1, 1}, col[4] = {};
         fsQuad(blitPS.Get(), v7Out ? v7Out : bbSrv, sampLinear.Get(), uv, col, 0);
+#ifdef BSP_R4_LIB
+        r4ui::draw(v, (int)cr.right, (int)cr.bottom);   // ui_layer.inl: the boot program's 2D layer (profile screen) over the picture
+#endif
         r4perfh::beforePresent(v, (int)cr.right, (int)cr.bottom);   // perf panel over the blit (restores the state it touches)
         // R5: the game's D3D9 Present waits for vsync. R5b null device: nothing else does, the host's Present paces the game.
         const UINT interval = H->nullDevice ? std::min(4u, (uint32_t)H->syncInterval) : g_benchVsync ? 1 : 0;
@@ -3246,6 +3250,9 @@ static long long g_opTime[OP_COUNT]; static uint32_t g_opCount[OP_COUNT], g_prof
 #include "bsp_r4host_perf.inl"   // claude3 perf_overlay (needs g_opTime above)
 #else
 #include "overlay_lib.inl"
+#endif
+#ifdef BSP_R4_LIB
+#include "ui_layer.inl"   // profile screen of the xlive replacement (16.12): the boot program's 2D layer
 #endif
 static void precompileAll() {
     fs::path dir = g_analysis / "shaders_sm5"; int ok = 0, bad = 0; std::error_code ec;

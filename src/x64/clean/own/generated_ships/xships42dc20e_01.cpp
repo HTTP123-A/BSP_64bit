@@ -1,6 +1,7 @@
 // xships42dc20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships42dc20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships42dc20e {
 namespace {
@@ -57,6 +58,7 @@ x32::Rep rows[] = {
     {0x42EA40, "auto_ships", "ShipCamera_FocusEntity", GAME_MEMBER(ShipCamera_FocusEntity)},
     {0x42EAC0, "auto_ships", "ShipCaptainCamera_CopyStateFromCamera", GAME_MEMBER(ShipCaptainCamera_CopyStateFromCamera)},
 };
+extern "C" const x32::Fn k3a_0042DC20 = GAME_MEMBER(ShipCamera_CopyState); extern "C" void k3_0042DC20(x32::Cpu& c) { k3a_0042DC20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

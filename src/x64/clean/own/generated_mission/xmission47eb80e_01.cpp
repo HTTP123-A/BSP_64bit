@@ -1,6 +1,7 @@
 // xmission47eb80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission47eb80e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission47eb80e {
 namespace {
@@ -190,6 +191,17 @@ x32::Rep rows[] = {
     {0x4B4740, "auto_mission", "Game_SetLocalPlayerSlot", GAME_MEMBER(Game_SetLocalPlayerSlot)},
     {0x4B4750, "auto_mission", "MissionScoring_GetCommitRecord", GAME_MEMBER(MissionScoring_GetCommitRecord)},
 };
+extern "C" const x32::Fn k3a_0047EB80 = GAME_MEMBER(function_47EB80); extern "C" void k3_0047EB80(x32::Cpu& c) { k3a_0047EB80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00484230 = GAME_REGISTERS(function_484230); extern "C" void k3_00484230(x32::Cpu& c) { k3a_00484230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00486980 = GAME_CDECL(function_486980); extern "C" void k3_00486980(x32::Cpu& c) { k3a_00486980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00486C60 = GAME_REGISTERS(function_486C60); extern "C" void k3_00486C60(x32::Cpu& c) { k3a_00486C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048D370 = GAME_MEMBER(function_48D370); extern "C" void k3_0048D370(x32::Cpu& c) { k3a_0048D370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048E190 = GAME_MEMBER(function_48E190); extern "C" void k3_0048E190(x32::Cpu& c) { k3a_0048E190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00490470 = GAME_STDCALL(function_490470); extern "C" void k3_00490470(x32::Cpu& c) { k3a_00490470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0049F2D0 = GAME_MEMBER(function_49F2D0); extern "C" void k3_0049F2D0(x32::Cpu& c) { k3a_0049F2D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A9AC0 = GAME_MEMBER(GameClassRegistry_ClearGlobals); extern "C" void k3_004A9AC0(x32::Cpu& c) { k3a_004A9AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B4740 = GAME_MEMBER(Game_SetLocalPlayerSlot); extern "C" void k3_004B4740(x32::Cpu& c) { k3a_004B4740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B4750 = GAME_MEMBER(MissionScoring_GetCommitRecord); extern "C" void k3_004B4750(x32::Cpu& c) { k3a_004B4750(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

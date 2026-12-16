@@ -1,6 +1,7 @@
 // xnetwork578580e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork578580e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork578580e {
 namespace {
@@ -727,6 +728,9 @@ x32::Rep rows[] = {
     {0x57B530, "auto_network", "MultiSessionBrowserScreen_PollSessionList", GAME_MEMBER(MultiSessionBrowserScreen_PollSessionList)},
     {0x57B600, "auto_network", "MultiSessionBrowserScreen_Update", GAME_MEMBER(MultiSessionBrowserScreen_Update)},
 };
+extern "C" const x32::Fn k3a_00578580 = GAME_MEMBER(SessionBrowserRow_UpdatePingIcons); extern "C" void k3_00578580(x32::Cpu& c) { k3a_00578580(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0057A910 = GAME_MEMBER(MultiSessionBrowserScreen_ApplyFilterEdit); extern "C" void k3_0057A910(x32::Cpu& c) { k3a_0057A910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0057B530 = GAME_MEMBER(MultiSessionBrowserScreen_PollSessionList); extern "C" void k3_0057B530(x32::Cpu& c) { k3a_0057B530(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

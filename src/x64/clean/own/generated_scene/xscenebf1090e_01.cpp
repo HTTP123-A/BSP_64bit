@@ -1,6 +1,7 @@
 // xscenebf1090e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebf1090e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscenebf1090e {
@@ -271,6 +272,11 @@ x32::Rep rows[] = {
     {0xBF3C10, "auto_scene", "PhysicalReadRequest_CopyConstruct", GAME_MEMBER(PhysicalReadRequest_CopyConstruct)},
     {0xBF3D00, "auto_scene", "PhysicalPendingRecord_Assign", GAME_MEMBER(PhysicalPendingRecord_Assign)},
 };
+extern "C" const x32::Fn k3a_00BF1130 = GAME_MEMBER(Substream_ConstructAdoptingSource); extern "C" void k3_00BF1130(x32::Cpu& c) { k3a_00BF1130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF2980 = GAME_MEMBER(ErrorContextMap_EraseSubtree); extern "C" void k3_00BF2980(x32::Cpu& c) { k3a_00BF2980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF34D0 = GAME_MEMBER(PhysicalProviderPool_AcquireSlot); extern "C" void k3_00BF34D0(x32::Cpu& c) { k3a_00BF34D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF3C10 = GAME_MEMBER(PhysicalReadRequest_CopyConstruct); extern "C" void k3_00BF3C10(x32::Cpu& c) { k3a_00BF3C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF3D00 = GAME_MEMBER(PhysicalPendingRecord_Assign); extern "C" void k3_00BF3D00(x32::Cpu& c) { k3a_00BF3D00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

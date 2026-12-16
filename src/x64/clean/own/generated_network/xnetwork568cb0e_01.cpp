@@ -1,6 +1,7 @@
 // xnetwork568cb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork568cb0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork568cb0e {
 namespace {
@@ -299,6 +300,16 @@ x32::Rep rows[] = {
     {0x56B0F0, "auto_network", "function_56B0F0", GAME_MEMBER(function_56B0F0)},
     {0x56B610, "auto_network", "MultiSessionBrowserScreen_MoveSelection", GAME_MEMBER(MultiSessionBrowserScreen_MoveSelection)},
 };
+extern "C" const x32::Fn k3a_00568CB0 = GAME_STDCALL(MultiSessionBrowserScreen_BackFromResults); extern "C" void k3_00568CB0(x32::Cpu& c) { k3a_00568CB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00568DF0 = GAME_MEMBER(MultiSessionBrowserScreen_SelectToggle); extern "C" void k3_00568DF0(x32::Cpu& c) { k3a_00568DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00569F30 = GAME_MEMBER(function_569F30); extern "C" void k3_00569F30(x32::Cpu& c) { k3a_00569F30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056A870 = GAME_MEMBER(SessionRecord_LessBySortKey); extern "C" void k3_0056A870(x32::Cpu& c) { k3a_0056A870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056AA70 = GAME_MEMBER(MultiSessionBrowserScreen_FocusList); extern "C" void k3_0056AA70(x32::Cpu& c) { k3a_0056AA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056AAD0 = GAME_MEMBER(MultiSessionBrowserScreen_ReturnToList); extern "C" void k3_0056AAD0(x32::Cpu& c) { k3a_0056AAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056AC40 = GAME_MEMBER(function_56AC40); extern "C" void k3_0056AC40(x32::Cpu& c) { k3a_0056AC40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056B610 = GAME_MEMBER(MultiSessionBrowserScreen_MoveSelection); extern "C" void k3_0056B610(x32::Cpu& c) { k3a_0056B610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00568CE0 = GAME_MEMBER(SessionSearchResult_CopyConstruct); extern "C" void k3_00568CE0(x32::Cpu& c) { k3a_00568CE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056B0F0 = GAME_MEMBER(function_56B0F0); extern "C" void k3_0056B0F0(x32::Cpu& c) { k3a_0056B0F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscripta68870_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscripta68870_types.h"
 
 namespace game::xscripta68870 {
@@ -47,7 +48,7 @@ inline Object_2* luaM_realloc(Word self, Word a1, Word a2) { return call<Object_
 inline s32 luaU_header(Word self) { return call<s32>(0xA759A0, self); }
 inline s32 SoundStream_DrawDebug(Word self, Word a1, Word a2) { return call<s32>(0xA869B0, self, {a1, a2}); }
 inline s32 GameAllocator_Allocate(Word a1) { return call<s32>(0xBD1780, 0, {a1}); }
-inline s32 GameAllocator_Release(Word a1, Word a2) { return call<s32>(0xBD17A0, 0, {a1, a2}); }
+inline s32 GameAllocator_Release(Word a1, Word a2) { return callVia<s32>(k3_00BD17A0, 0xBD17A0, 0, {a1, a2}); }
 inline s32 function_BF8081(Word a1) { return call<s32>(0xBF8081, 0, {a1}); }
 inline s32 fopen(Word a1, Word a2) { return call<s32>(0xBF838E, 0, {a1, a2}); }
 inline s32 function_BFC72E(Word a1) { return call<s32>(0xBFC72E, 0, {a1}); }

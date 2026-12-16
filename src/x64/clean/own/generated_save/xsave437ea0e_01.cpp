@@ -1,6 +1,7 @@
 // xsave437ea0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave437ea0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave437ea0e {
 namespace {
@@ -251,6 +252,10 @@ x32::Rep rows[] = {
     {0x6AD8D0, "auto_save", "MissionSave_EmitLuaGlobal", GAME_MEMBER(MissionSave_EmitLuaGlobal)},
     {0x6AEBF0, "auto_save", "MissionSave_EncodeEntityRefByStringKey", GAME_STDCALL(MissionSave_EncodeEntityRefByStringKey)},
 };
+extern "C" const x32::Fn k3a_0043EA80 = GAME_MEMBER(DownloadManager_FilterKnownNames); extern "C" void k3_0043EA80(x32::Cpu& c) { k3a_0043EA80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043FEA0 = GAME_MEMBER(DeviceEntity_SaveArchive); extern "C" void k3_0043FEA0(x32::Cpu& c) { k3a_0043FEA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00586150 = GAME_MEMBER(PlayerProfile_CopyMissionId68); extern "C" void k3_00586150(x32::Cpu& c) { k3a_00586150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061F630 = GAME_MEMBER(ProfileBonusRecord_DestroyStrings); extern "C" void k3_0061F630(x32::Cpu& c) { k3a_0061F630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h6f1440_types.h"
 
 namespace game::h6f1440 {
@@ -11,7 +12,7 @@ inline Ref<Game>& g_game = global<Ref<Game>>(0xE188A8);
 inline Ref<Device>& g_device = global<Ref<Device>>(0xF8D394);
 namespace exe {
 inline Material* Material_AllocateRawSlot() { return call<Material*>(0xB18780, 0); }
-inline Material* Material_ConstructWithEffect(Word self, Word a1) { return call<Material*>(0xB18900, self, {a1}); }
+inline Material* Material_ConstructWithEffect(Word self, Word a1) { return callVia<Material*>(k3_00B18900, 0xB18900, self, {a1}); }
 inline void Material_SetTextureSlot(Word self, Word a1, Word a2) { call(0xB189F0, self, {a1, a2}); }
 inline void Node_PropagateRootRegistration(Word self, Word a1) { call(0xB6D890, self, {a1}); }
 inline DrawSection* MeshObject_GetElement(Word self, Word a1) { return call<DrawSection*>(0xB732C0, self, {a1}); }
@@ -26,7 +27,7 @@ inline void GeneratedModel_SetGeometry(Word self, Word a1, Word a2, float a3, fl
 inline DrawSection* DrawSection_Construct(Word self) { return call<DrawSection*>(0xB857F0, self); }
 inline DrawSection* DrawSectionPool_AllocateStaticSlot() { return call<DrawSection*>(0xB85EE0, 0); }
 inline void DrawSection_SetMaterial(Word self, Word a1) { call(0xB864C0, self, {a1}); }
-inline void NativeString_AssignText(Word self, Word text) { call(0x41E870, self, {text}); }
+inline void NativeString_AssignText(Word self, Word text) { callVia<u32>(k3_0041E870, 0x41E870, self, {text}); }
 inline FogCloudModel* FogCloudModelPool_AllocateSlot(Word self) { return call<FogCloudModel*>(0x6F0960, self); }
 }
 }

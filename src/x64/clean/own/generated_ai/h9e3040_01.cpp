@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9e3040_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9e3040 {
 namespace {
@@ -55,6 +56,7 @@ bool ShipAiPathSearch_ProbeEdge(ShipAiPathSearch* self, s32 edge, Ref<ShipAiPath
 x32::Rep rows[] = {
     {0x9E3040, "auto_ai", "ShipAiPathSearch_ProbeEdge", GAME_MEMBER(ShipAiPathSearch_ProbeEdge)},
 };
+extern "C" const x32::Fn k3a_009E3040 = GAME_MEMBER(ShipAiPathSearch_ProbeEdge); extern "C" void k3_009E3040(x32::Cpu& c) { k3a_009E3040(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xmenu59d940e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu59d940e_types.h"
 
 namespace game::xmenu59d940e {
@@ -32,16 +33,16 @@ inline GeneratedModel* GeneratedModel_Construct(Word self, Word a1) { return cal
 inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
 inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
 inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 UnitPickRows_GetValue(Word self, Word a1) { return call<s32>(0x521F10, self, {a1}); }
 inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
 inline s32 function_535110(Word self) { return call<s32>(0x535110, self); }
 inline Object_36* Material_CreateForEffectName(Word self) { return call<Object_36*>(0x535320, self); }
 inline s32 HudMapIconArray_Reserve(Word self, Word a1) { return call<s32>(0x59E690, self, {a1}); }
-inline Material* GeneratedModel_FindMaterialByEffectName(Word self, Word edx_) { return callRegisters<Material*>(0x5A07B0, self, edx_); }
-inline Object_20* function_5A1800(Word self, Word a1, Word a2) { return call<Object_20*>(0x5A1800, self, {a1, a2}); }
+inline Material* GeneratedModel_FindMaterialByEffectName(Word self, Word edx_) { return callRegistersVia<Material*>(k3_005A07B0, 0x5A07B0, self, edx_); }
+inline Object_20* function_5A1800(Word self, Word a1, Word a2) { return callVia<Object_20*>(k3_005A1800, 0x5A1800, self, {a1, a2}); }
 inline s32 HudMapIcon_ReleaseWidgets(Word self, Word a1) { return call<s32>(0x5A1C60, self, {a1}); }
-inline Object_17* HudMapScreen_FindUnitIcon(Word self, Word a1) { return call<Object_17*>(0x5A22D0, self, {a1}); }
+inline Object_17* HudMapScreen_FindUnitIcon(Word self, Word a1) { return callVia<Object_17*>(k3_005A22D0, 0x5A22D0, self, {a1}); }
 template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(0x7788B0, self, {Word(a)...}); }
 inline bool SzurkeNyil_ContainsUnit(Word self, Word a1) { return call<bool>(0x8DDF90, self, {a1}); }
 }

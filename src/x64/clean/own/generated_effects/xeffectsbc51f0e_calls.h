@@ -1,6 +1,7 @@
 // xeffectsbc51f0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xeffectsbc51f0e_types.h"
 
 namespace game::xeffectsbc51f0e {
@@ -49,19 +50,19 @@ inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word
 inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(0xB85B80, self, {a1}); }
 inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
 inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
-inline s32 function_BBE2D0(Word self) { return call<s32>(0xBBE2D0, self); }
-inline s32 CloudInstance_Construct(Word self) { return call<s32>(0xBBE7D0, self); }
+inline s32 function_BBE2D0(Word self) { return callVia<s32>(k3_00BBE2D0, 0xBBE2D0, self); }
+inline s32 CloudInstance_Construct(Word self) { return callVia<s32>(k3_00BBE7D0, 0xBBE7D0, self); }
 inline float Raw_LoadF32_2C(Word self) { return callFloat(0xBC3010, self); }
 inline s32 NativeTaggedBCBD_ReadDword68(Word self) { return call<s32>(0xBC3080, self); }
 inline s32 NativeTaggedBCBD_ReadDword20(Word self) { return call<s32>(0xBC3100, self); }
-inline s32 CloudRenderModelPool_Free(Word self, Word a1) { return call<s32>(0xBC5070, self, {a1}); }
+inline s32 CloudRenderModelPool_Free(Word self, Word a1) { return callVia<s32>(k3_00BC5070, 0xBC5070, self, {a1}); }
 inline s32 CloudRenderModelPool_Allocate(Word self) { return call<s32>(0xBC53A0, self); }
 inline s32 CloudPlaneModelPool_Free(Word self, Word a1) { return call<s32>(0xBC5BE0, self, {a1}); }
 inline s32 CloudPlaneModelPool_Allocate(Word self) { return call<s32>(0xBC5F10, self); }
-inline s32 LightningModelPool_Free(Word self, Word a1) { return call<s32>(0xBC6DF0, self, {a1}); }
-inline s32 function_BC7BB0(Word self) { return call<s32>(0xBC7BB0, self); }
+inline s32 LightningModelPool_Free(Word self, Word a1) { return callVia<s32>(k3_00BC6DF0, 0xBC6DF0, self, {a1}); }
+inline s32 function_BC7BB0(Word self) { return callVia<s32>(k3_00BC7BB0, 0xBC7BB0, self); }
 inline s32 CloudPlaneModel_ConstructBase(Word self) { return call<s32>(0xBC7DB0, self); }
-inline s32 LightningModel_DestructBody(Word self) { return call<s32>(0xBC8380, self); }
+inline s32 LightningModel_DestructBody(Word self) { return callVia<s32>(k3_00BC8380, 0xBC8380, self); }
 inline s32 Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x4F9B30, self, edx_, {a1}); }
 inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }
 inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }

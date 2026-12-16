@@ -1,6 +1,7 @@
 // xscene71fc20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene71fc20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene71fc20e {
 namespace {
@@ -328,6 +329,13 @@ x32::Rep rows[] = {
     {0x725C50, "auto_scene", "function_725C50", GAME_STDCALL(function_725C50)},
     {0x725CC0, "auto_scene", "function_725CC0", GAME_STDCALL(function_725CC0)},
 };
+extern "C" const x32::Fn k3a_00722840 = GAME_MEMBER(function_722840); extern "C" void k3_00722840(x32::Cpu& c) { k3a_00722840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725620 = GAME_MEMBER(function_725620); extern "C" void k3_00725620(x32::Cpu& c) { k3a_00725620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725730 = GAME_MEMBER(function_725730); extern "C" void k3_00725730(x32::Cpu& c) { k3a_00725730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725B40 = GAME_MEMBER(function_725B40); extern "C" void k3_00725B40(x32::Cpu& c) { k3a_00725B40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725C50 = GAME_STDCALL(function_725C50); extern "C" void k3_00725C50(x32::Cpu& c) { k3a_00725C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00725CC0 = GAME_STDCALL(function_725CC0); extern "C" void k3_00725CC0(x32::Cpu& c) { k3a_00725CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00723030 = GAME_MEMBER(GeomMeshElement_RootBoxCentre); extern "C" void k3_00723030(x32::Cpu& c) { k3a_00723030(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

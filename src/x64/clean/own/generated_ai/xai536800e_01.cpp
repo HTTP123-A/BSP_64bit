@@ -1,6 +1,7 @@
 // xai536800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai536800e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai536800e {
 namespace {
@@ -441,12 +442,17 @@ x32::Rep rows[] = {
     {0x538CD0, "auto_ai", "HudFormationScreen_GetScreenId", GAME_STDCALL(HudFormationScreen_GetScreenId)},
     {0x538D60, "auto_ai", "HudFormationScreen_AddMemberMarker", GAME_MEMBER(HudFormationScreen_AddMemberMarker)},
     {0x53A4D0, "auto_ai", "HudFormationScreen_Enter", GAME_MEMBER(HudFormationScreen_Enter)},
-    {0x545410, "auto_ai", "HudWeaponGroupScreen_SetUnitGroupRoles", GAME_MEMBER(HudWeaponGroupScreen_SetUnitGroupRoles)},
+    // 545410 moved to weapons/parts/weapon_groups.cpp (setUnitRoles, the group table; it keeps the auto_ai switch through rep_came_from)
     {0x5A3830, "auto_ai", "HudMapArrowWidget_SetAiArrow", GAME_MEMBER(HudMapArrowWidget_SetAiArrow)},
     {0x64A610, "auto_ai", "ObservedOwnerBase_Destroy", GAME_MEMBER(ObservedOwnerBase_Destroy)},
     {0x66E590, "auto_ai", "SupportSites_CollectNonEmpty", GAME_REGISTERS(SupportSites_CollectNonEmpty)},
     {0x6AC5D0, "auto_ai", "ShipAi_LandPadApproachPoint", GAME_MEMBER(ShipAi_LandPadApproachPoint)},
 };
+extern "C" const x32::Fn k3a_00538910 = GAME_MEMBER(function_538910); extern "C" void k3_00538910(x32::Cpu& c) { k3a_00538910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00538D60 = GAME_MEMBER(HudFormationScreen_AddMemberMarker); extern "C" void k3_00538D60(x32::Cpu& c) { k3a_00538D60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005A3830 = GAME_MEMBER(HudMapArrowWidget_SetAiArrow); extern "C" void k3_005A3830(x32::Cpu& c) { k3a_005A3830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0064A610 = GAME_MEMBER(ObservedOwnerBase_Destroy); extern "C" void k3_0064A610(x32::Cpu& c) { k3a_0064A610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0066E590 = GAME_REGISTERS(SupportSites_CollectNonEmpty); extern "C" void k3_0066E590(x32::Cpu& c) { k3a_0066E590(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

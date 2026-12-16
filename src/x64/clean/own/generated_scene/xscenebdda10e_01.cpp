@@ -1,6 +1,7 @@
 // xscenebdda10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebdda10e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebdda10e {
 namespace {
@@ -258,6 +259,16 @@ x32::Rep rows[] = {
     {0xBE1130, "auto_scene", "VfsEnumerationVisitor_CollectMount", GAME_MEMBER(VfsEnumerationVisitor_CollectMount)},
     {0xBE1220, "auto_scene", "VFSRequestPayload_DestroyStorage", GAME_MEMBER(VFSRequestPayload_DestroyStorage)},
 };
+extern "C" const x32::Fn k3a_00BDEC00 = GAME_MEMBER(NativeVfsPairVector_PushBack); extern "C" void k3_00BDEC00(x32::Cpu& c) { k3a_00BDEC00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDEC70 = GAME_MEMBER(NativeVfsPairVector_Resize); extern "C" void k3_00BDEC70(x32::Cpu& c) { k3a_00BDEC70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDEEC0 = GAME_REGISTERS(NativeVfsPriorityRecord_ConstructConsumePayload); extern "C" void k3_00BDEEC0(x32::Cpu& c) { k3a_00BDEEC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDF590 = GAME_MEMBER(VFS_AddAlias); extern "C" void k3_00BDF590(x32::Cpu& c) { k3a_00BDF590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDF940 = GAME_MEMBER(VFS_ClearAliases); extern "C" void k3_00BDF940(x32::Cpu& c) { k3a_00BDF940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE0660 = GAME_MEMBER(VFS_RegisterProviderFactory); extern "C" void k3_00BE0660(x32::Cpu& c) { k3a_00BE0660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE0750 = GAME_MEMBER(UnmountNativeVfsName); extern "C" void k3_00BE0750(x32::Cpu& c) { k3a_00BE0750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE0980 = GAME_MEMBER(VFS_EnterFileBlock); extern "C" void k3_00BE0980(x32::Cpu& c) { k3a_00BE0980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE10A0 = GAME_MEMBER(VfsSearchGroupPayload_Construct); extern "C" void k3_00BE10A0(x32::Cpu& c) { k3a_00BE10A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE1220 = GAME_MEMBER(VFSRequestPayload_DestroyStorage); extern "C" void k3_00BE1220(x32::Cpu& c) { k3a_00BE1220(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

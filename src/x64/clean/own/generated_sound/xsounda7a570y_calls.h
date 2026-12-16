@@ -1,17 +1,18 @@
 // xsounda7a570y_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsounda7a570y_types.h"
 
 namespace game::xsounda7a570y {
 constexpr u32 kText_Out_of_sounjd_memory = 0xD5AB94;   // "Out of sounjd memory:"
 namespace exe {
 inline s32 SoundInstance_AdvanceFade(Word self, Word a1) { return call<s32>(0xA7A2E0, self, {a1}); }
-inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return call<s32>(0xA7A460, 0, {a1}); }
+inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return callVia<s32>(k3_00A7A460, 0xA7A460, 0, {a1}); }
 inline s32 SoundChannel_CreatePaused(Word self) { return call<s32>(0xA7A4C0, self); }
 inline float SoundInstance_GetMixedVolume(Word self) { return callFloat(0xA7AAA0, self); }
 inline Object_2* SoundSample_GetOptions(Word self) { return call<Object_2*>(0xA81860, self); }
-inline s32 SoundSample_GetPcmLength(Word self) { return call<s32>(0xA81870, self); }
+inline s32 SoundSample_GetPcmLength(Word self) { return callVia<s32>(k3_00A81870, 0xA81870, self); }
 inline s32 function_C2DDEE(Word a1, Word a2) { return call<s32>(0xC2DDEE, 0, {a1, a2}); }
 inline s32 function_C2DDF4(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9) { return call<s32>(0xC2DDF4, 0, {a1, a2, a3, a4, a5, a6, a7, a8, a9}); }
 inline s32 function_C2DDFA(Word a1, Word a2) { return call<s32>(0xC2DDFA, 0, {a1, a2}); }

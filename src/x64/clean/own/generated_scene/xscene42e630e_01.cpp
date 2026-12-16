@@ -1,6 +1,7 @@
 // xscene42e630e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene42e630e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene42e630e {
 namespace {
@@ -219,6 +220,12 @@ x32::Rep rows[] = {
     {0x444BE0, "auto_scene", "WeatherFloatMap_LookupOrInsert", GAME_MEMBER(WeatherFloatMap_LookupOrInsert)},
     {0x454340, "auto_scene", "function_454340", GAME_MEMBER(function_454340)},
 };
+extern "C" const x32::Fn k3a_00439040 = GAME_STDCALL(Application_CaptureModulePath); extern "C" void k3_00439040(x32::Cpu& c) { k3a_00439040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043B8B0 = GAME_MEMBER(PropertyMap_FindBorrowedKeyNode); extern "C" void k3_0043B8B0(x32::Cpu& c) { k3a_0043B8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043D2D0 = GAME_STDCALL(PropertyMapNode_Destroy); extern "C" void k3_0043D2D0(x32::Cpu& c) { k3a_0043D2D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043D4D0 = GAME_MEMBER(PropertyMap_Erase); extern "C" void k3_0043D4D0(x32::Cpu& c) { k3a_0043D4D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00444BE0 = GAME_MEMBER(WeatherFloatMap_LookupOrInsert); extern "C" void k3_00444BE0(x32::Cpu& c) { k3a_00444BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00438FE0 = GAME_MEMBER(transfer_cstring_key); extern "C" void k3_00438FE0(x32::Cpu& c) { k3a_00438FE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

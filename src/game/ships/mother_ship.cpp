@@ -98,7 +98,7 @@ bool handleMessage(Carrier* ship, const PlaneNote* note) {
     else if (isKind(note, kRunwayIsMended) || isKind(note, kHangarIsMended)) vcall<void, exe::slot::ship::endFromMessage>(ship, note);
     else if (isKind(note, kPlaneNote)) {
         const float late = static_cast<float>(stepNumber() - note->step);
-        vcall<void, exe::slot::deck::planeArrived>(ship->deck.get(), static_cast<u32>(note->slot), exe::deck::planeOfNote(note, late));
+        vcall<void, exe::slot::deck::planeArrived>(ship->deck.get(), static_cast<u32>(note->slot), exe::deck::planeOfNote(note), late);   // late: only a guest looks at it (src/x64 1b10bbcba)
     } else return exe::airBase::handleMessage(&ship->airBase, note) || handleShipMessage(ship, note);
     return true;
 }

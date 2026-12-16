@@ -1,6 +1,7 @@
 // xscene46b240m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene46b240m_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene46b240m {
@@ -121,6 +122,7 @@ x32::Rep rows[] = {
     {0x490D52, "auto_scene", "sub_490D52", enter_490D52},
     {0x494850, "auto_scene", "function_494850", GAME_CDECL(function_494850)},
 };
+extern "C" const x32::Fn k3a_00494850 = GAME_CDECL(function_494850); extern "C" void k3_00494850(x32::Cpu& c) { k3a_00494850(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

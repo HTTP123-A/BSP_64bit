@@ -1,6 +1,6 @@
 """cov.py: my hand-written rows through the oracle that counts branch sides. Own folder menu_ui/cov on Ubuntu; result cov.tsv (va, module, name, verdict, cases, detail, reached/all)"""
 import sys,re,io,tarfile,subprocess,os
-S='C:/BSP/Battlestation Pacifics/MOD/agents/sub/'; W=S+'menu64/clean/'; P='C:/Users/ngqua/AppData/Local/Temp/claude/s/815193330760/scratchpad/'
+S='C:/BSP/Battlestation Pacifics/MOD/agents/sub/'; W=S+'menu64/clean/'; P='C:/BSP/scratch/'
 sys.dont_write_bytecode=True; sys.path.insert(0,S+'autocpp_menu/autocpp'); import coverage_
 import json; V=json.load(open(P+'done.json')); ORA=S+'fn_tools/ora/'; text=lambda p:open(p,encoding='latin1',newline='').read().replace('\r\n','\n')
 d=dict(coverage_.sources(V)); subprocess.run([r'C:\Program Files\Git\bin\bash.exe','C:/BSP/Battlestation Pacifics/MOD/tools/autotest/ub.sh','big','menu_ui','get','../fn_ora/cmp.cpp',P+'cmp_ub.cpp'],creationflags=0x08000000,check=True)   # the version that belongs to the ready objects there

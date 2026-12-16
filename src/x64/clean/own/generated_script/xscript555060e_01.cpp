@@ -1,6 +1,7 @@
 // xscript555060e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript555060e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript555060e {
 namespace {
@@ -152,6 +153,10 @@ x32::Rep rows[] = {
     {0x5C5DA0, "auto_script", "MissionTree_ReadSideBlockFromLua", GAME_MEMBER(MissionTree_ReadSideBlockFromLua)},
     {0x5C8170, "auto_script", "function_5C8170", GAME_CDECL(function_5C8170)},
 };
+extern "C" const x32::Fn k3a_005578C0 = GAME_MEMBER(function_5578C0); extern "C" void k3_005578C0(x32::Cpu& c) { k3a_005578C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005765A0 = GAME_MEMBER(function_5765A0); extern "C" void k3_005765A0(x32::Cpu& c) { k3a_005765A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005C8170 = GAME_CDECL(function_5C8170); extern "C" void k3_005C8170(x32::Cpu& c) { k3a_005C8170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00555060 = GAME_REGISTERS(function_555060); extern "C" void k3_00555060(x32::Cpu& c) { k3a_00555060(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hba1400_types.h"
 
 namespace game::hba1400 {
@@ -31,13 +32,13 @@ namespace exe {
 inline void FoliageGroupManager_CreateFloatingParticles(Word self) { call(0xAF0F20, self); }
 inline void Material_RegisterFloat4ArrayParameter(Word self, Word name, Word values, Word count) { call(0xB18AC0, self, {name, values, count}); }
 inline void Material_RegisterMatrixParameter(Word self, Word name, Word matrix) { call(0xB18B40, self, {name, matrix}); }
-inline Viewport* Viewport_Construct(Word self) { return call<Viewport*>(0xB1F850, self); }
-inline void Viewport_SetDimensions(Word self, Word size) { call(0xB1F940, self, {size}); }
-inline FrameTargets* FrameTargets_Construct(Word self) { return call<FrameTargets*>(0xB1FBB0, self); }
+inline Viewport* Viewport_Construct(Word self) { return callVia<Viewport*>(k3_00B1F850, 0xB1F850, self); }
+inline void Viewport_SetDimensions(Word self, Word size) { callVia<u32>(k3_00B1F940, 0xB1F940, self, {size}); }
+inline FrameTargets* FrameTargets_Construct(Word self) { return callVia<FrameTargets*>(k3_00B1FBB0, 0xB1FBB0, self); }
 inline bool D3D9Renderer_CheckVertexTextureRenderTargetFormat(Word self, Word format) { return call<bool>(0xB20190, self, {format}); }
 inline Model* D3D9Renderer_CreateGeneratedModel(Word name, Word vertexFormat, Word shader, Word primitive, Word vertices, Word primitives, Word indices) { return callRegisters<Model*>(0xB4C700, name, vertexFormat, {shader, primitive, vertices, primitives, indices}); }
 inline void Node_PropagateRootRegistration(Word self, Word scene) { call(0xB6D890, self, {scene}); }
-inline void Camera_SetClearFlags(Word self, Word flags) { call(0xB6FE10, self, {flags}); }
+inline void Camera_SetClearFlags(Word self, Word flags) { callVia<u32>(k3_00B6FE10, 0xB6FE10, self, {flags}); }
 inline void* CameraPool_AllocateStaticRawSlot() { return call<void*>(0xB71930, 0); }
 inline void Camera_SetSystemFogOwner(Word self, Word fog) { call(0xB71940, self, {fog}); }
 inline void Camera_SetViewport(Word self, Word viewport) { call(0xB71990, self, {viewport}); }
@@ -53,9 +54,9 @@ inline Model* GeneratedModel_Construct(Word self, Word name) { return call<Model
 inline s32 Light_GetShadowMapOwner(Word self) { return call<s32>(0xB7AAB0, self); }
 inline void* DirectionalLightPool_AllocateStaticSlot() { return call<void*>(0xB7BD40, 0); }
 inline void DirectionalLight_SetShadowOwner(Word self, Word owner) { call(0xB7BDF0, self, {owner}); }
-inline DirectionalLight* DirectionalLight_Construct(Word self, Word name) { return call<DirectionalLight*>(0xB7C6B0, self, {name}); }
-inline SceneResource* SceneResource_Construct(Word self, Word name) { return call<SceneResource*>(0xB83C50, self, {name}); }
-inline FogOwner* SystemFogOwner_Construct(Word self) { return call<FogOwner*>(0xB84E50, self); }
-inline void WeakOwner_Construct(Word self) { call(0x925490, self); }
+inline DirectionalLight* DirectionalLight_Construct(Word self, Word name) { return callVia<DirectionalLight*>(k3_00B7C6B0, 0xB7C6B0, self, {name}); }
+inline SceneResource* SceneResource_Construct(Word self, Word name) { return callVia<SceneResource*>(k3_00B83C50, 0xB83C50, self, {name}); }
+inline FogOwner* SystemFogOwner_Construct(Word self) { return callVia<FogOwner*>(k3_00B84E50, 0xB84E50, self); }
+inline void WeakOwner_Construct(Word self) { callVia<u32>(k3_00925490, 0x925490, self); }
 }  // namespace exe
 }  // namespace game::hba1400

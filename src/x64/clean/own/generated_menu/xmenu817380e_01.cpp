@@ -1,6 +1,7 @@
 // xmenu817380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu817380e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu817380e {
 namespace {
@@ -282,6 +283,12 @@ x32::Rep rows[] = {
     {0x8855B0, "auto_menu", "variant_append_text", GAME_MEMBER(variant_append_text)},
     {0x89A390, "auto_menu", "Game_PlayNamedMovie", GAME_REGISTERS(Game_PlayNamedMovie)},
 };
+extern "C" const x32::Fn k3a_00846FD0 = GAME_MEMBER(function_846FD0); extern "C" void k3_00846FD0(x32::Cpu& c) { k3a_00846FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00851E90 = GAME_MEMBER(FixedStringBuilder_Construct); extern "C" void k3_00851E90(x32::Cpu& c) { k3a_00851E90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00851EC0 = GAME_MEMBER(FixedStringBuilder_Destruct); extern "C" void k3_00851EC0(x32::Cpu& c) { k3a_00851EC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00851F50 = GAME_MEMBER(FixedStringBuilder_AppendCString); extern "C" void k3_00851F50(x32::Cpu& c) { k3a_00851F50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00851FA0 = GAME_MEMBER(FixedStringBuilder_AppendInteger); extern "C" void k3_00851FA0(x32::Cpu& c) { k3a_00851FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00852140 = GAME_MEMBER(FixedStringBuilder_AppendNativeString); extern "C" void k3_00852140(x32::Cpu& c) { k3a_00852140(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

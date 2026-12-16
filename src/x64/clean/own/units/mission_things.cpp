@@ -1,5 +1,6 @@
 // mission_things.cpp - things of a mission that are no units: smoke and fire at a place, marks that the script can ask for, its events; and small questions.
 #include "units.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace units {
 namespace {
@@ -180,6 +181,7 @@ static x32::Rep rows[] = {
     {0x803C20, "units_mission_things", "colour_for", GAME_REGISTERS(colourFor)},
     {0x88B360, "units_mission_things", "after_end_scene", GAME_MEMBER(afterEndScene)},
 };
+extern "C" const x32::Fn k3a_00927A80 = GAME_MEMBER(skillOf); extern "C" void k3_00927A80(x32::Cpu& c) { k3a_00927A80(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_units_mission_things() { return registered; }
 }  // namespace units

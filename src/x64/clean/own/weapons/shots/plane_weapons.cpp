@@ -1,11 +1,16 @@
 // plane_weapons.cpp - what planes carry, when they may drop it, and where it would fall.
 #include "shots_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::shots {
 namespace {
 // ---- what hangs below the wings. Kinds of shot classes:
-enum OrdnanceKind : s32 { kBomb = 0x2A, kTorpedo = 0x2B, kDepthCharge = 0x2C, kPilotBomb = 0x2D, kParatrooper = 0x31, kRocket = 0x33 };
-constexpr s32 kRackKind = 0x25;
+enum OrdnanceKind : s32 {                                                 // ../object_kinds.h
+    kBomb = kinds::kBomb, kTorpedo = kinds::kTorpedo, kDepthCharge = kinds::kDepthCharge,
+    kDummy = kinds::kDummy,                                               // was "kPilotBomb": 45 is every dummy; the only one planes carry is the piloted bomb (47 is built on it)
+    kParatrooper = kinds::kParatrooper, kRocket = kinds::kRocket
+};
+constexpr s32 kRackKind = kinds::kBombRack;
 const ShotClass* ordnanceOf(const Gun* rack, u32 which) { return callVirtual<const ShotClass*>(rack, 136, {which}); }                // which: ? loaded now, or ever
 bool holds(const Gun* rack, s32 kind) { return callVirtual<bool>(rack, 132, {kind, 0}); }
 void* firstOf(const Gun* rack, s32 kind) { return callVirtual<void*>(rack, 134, {kind}); }
@@ -16,7 +21,7 @@ bool carriesBombs(const Plane* plane, u32 which) {                        // bom
     for (s32 i = 0; i < plane->rackCount; ++i) {
         const ShotClass* cls = ordnanceOf(plane->racks[i].get(), which);
         if (!cls || !isKind(cls, kBomb)) continue;
-        if (!isKind(cls, kDepthCharge) && !isKind(cls, kParatrooper) && !isKind(cls, kTorpedo) && !isKind(cls, kRocket) && !isKind(cls, kPilotBomb)) return true;
+        if (!isKind(cls, kDepthCharge) && !isKind(cls, kParatrooper) && !isKind(cls, kTorpedo) && !isKind(cls, kRocket) && !isKind(cls, kDummy)) return true;
     }
     return false;
 }
@@ -208,6 +213,22 @@ x32::Rep rows[] = {
     {0x7EDAD0, "weapon_planes", "squadronAmmunition", GAME_MEMBER(squadronAmmunition)},
     {0x809DE0, "weapon_planes", "dropBeforeIgnition", GAME_MEMBER(dropBeforeIgnition)},
 };
+extern "C" const x32::Fn k3a_007B3C00 = GAME_MEMBER(rocketDistanceIndex); extern "C" void k3_007B3C00(x32::Cpu& c) { k3a_007B3C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B9320 = GAME_MEMBER(carriesBombs); extern "C" void k3_007B9320(x32::Cpu& c) { k3a_007B9320(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B9510 = GAME_MEMBER(firstBomb); extern "C" void k3_007B9510(x32::Cpu& c) { k3a_007B9510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BC7A0 = GAME_MEMBER(bombClearsPlane); extern "C" void k3_007BC7A0(x32::Cpu& c) { k3a_007BC7A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BCC80 = GAME_MEMBER(secondsToFall); extern "C" void k3_007BCC80(x32::Cpu& c) { k3a_007BCC80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C1D80 = GAME_MEMBER(reloadRacks); extern "C" void k3_007C1D80(x32::Cpu& c) { k3a_007C1D80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C1DE0 = GAME_MEMBER(rocketsLeft); extern "C" void k3_007C1DE0(x32::Cpu& c) { k3a_007C1DE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C1EB0 = GAME_MEMBER(rocketToAim); extern "C" void k3_007C1EB0(x32::Cpu& c) { k3a_007C1EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C21D0 = GAME_MEMBER(bombImpact); extern "C" void k3_007C21D0(x32::Cpu& c) { k3a_007C21D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C7750 = GAME_MEMBER(isLevelEnough); extern "C" void k3_007C7750(x32::Cpu& c) { k3a_007C7750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C7800 = GAME_MEMBER(shakeCockpit); extern "C" void k3_007C7800(x32::Cpu& c) { k3a_007C7800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EDA90 = GAME_MEMBER(leaderWaitsForKamikaze); extern "C" void k3_007EDA90(x32::Cpu& c) { k3a_007EDA90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EDAD0 = GAME_MEMBER(squadronAmmunition); extern "C" void k3_007EDAD0(x32::Cpu& c) { k3a_007EDAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BB110 = GAME_MEMBER(canRelease); extern "C" void k3_007BB110(x32::Cpu& c) { k3a_007BB110(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BCE20 = GAME_MEMBER(leastTorpedoValue); extern "C" void k3_007BCE20(x32::Cpu& c) { k3a_007BCE20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00809DE0 = GAME_MEMBER(dropBeforeIgnition); extern "C" void k3_00809DE0(x32::Cpu& c) { k3a_00809DE0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::shots

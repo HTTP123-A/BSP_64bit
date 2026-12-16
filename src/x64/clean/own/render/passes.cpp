@@ -1,5 +1,6 @@
 // passes.cpp - a pass of a material: the states of the graphics card it wants, its shaders and textures; shaders and questions about hidden things.
 #include "render_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 namespace {
@@ -278,6 +279,17 @@ x32::Rep rows[] = {
     {0xB5FC60, "render_queries", "endQuery", GAME_MEMBER(endQuery)},
     {0xB5FCA0, "render_queries", "askQuery", GAME_MEMBER(askQuery)},
 };
+extern "C" const x32::Fn k3a_00B40CF0 = GAME_MEMBER(reservePairs); extern "C" void k3_00B40CF0(x32::Cpu& c) { k3a_00B40CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B44690 = GAME_MEMBER(constructBinding); extern "C" void k3_00B44690(x32::Cpu& c) { k3a_00B44690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B44B10 = GAME_MEMBER(constructPass); extern "C" void k3_00B44B10(x32::Cpu& c) { k3a_00B44B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B44CF0 = GAME_MEMBER(addBinding); extern "C" void k3_00B44CF0(x32::Cpu& c) { k3a_00B44CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B567B0 = GAME_MEMBER(addOnce); extern "C" void k3_00B567B0(x32::Cpu& c) { k3a_00B567B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5E750 = GAME_MEMBER(keepCode); extern "C" void k3_00B5E750(x32::Cpu& c) { k3a_00B5E750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5EC40 = GAME_MEMBER(setState); extern "C" void k3_00B5EC40(x32::Cpu& c) { k3a_00B5EC40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5ED60 = GAME_MEMBER(setSamplerState); extern "C" void k3_00B5ED60(x32::Cpu& c) { k3a_00B5ED60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5F080 = GAME_MEMBER(setPixelShader); extern "C" void k3_00B5F080(x32::Cpu& c) { k3a_00B5F080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5F0C0 = GAME_MEMBER(setVertexShader); extern "C" void k3_00B5F0C0(x32::Cpu& c) { k3a_00B5F0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5F100 = GAME_MEMBER(addTexture); extern "C" void k3_00B5F100(x32::Cpu& c) { k3a_00B5F100(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

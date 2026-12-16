@@ -1,6 +1,7 @@
 // xscene4c2ce0_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene4c2ce0_types.h"
 
 namespace game::xscene4c2ce0 {
@@ -27,11 +28,11 @@ inline Object_30* operator_new(Word a1) { return call<Object_30*>(0xBF55BE, 0, {
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline Object_15* NativeLegacyLogicError_Construct(Word self, Word a1) { return call<Object_15*>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline Object_15* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_15*>(k3_00411700, 0x411700, self, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return call<s32>(0x427110, self, {a1}); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return call<bool>(0x443D00, 0, {a1, a2}); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
 inline s32 STL_Vector_ThrowSubscript() { return call<s32>(0x504EA0, 0); }
 inline s32 STL_ControllerNamePair_Destroy(Word self) { return call<s32>(0x6A2BB0, self); }
 inline s32 STL_ControllerNameTree_DestroySubtree(Word self, Word a1) { return call<s32>(0x6A62D0, self, {a1}); }

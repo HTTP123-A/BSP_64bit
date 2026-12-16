@@ -1,6 +1,7 @@
 // xeffects6ebc10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects6ebc10e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects6ebc10e {
 namespace {
@@ -344,6 +345,9 @@ x32::Rep rows[] = {
     {0x710E10, "auto_effects", "UnitPartEffect_AttachAtPart", GAME_MEMBER(UnitPartEffect_AttachAtPart)},
     {0x711210, "auto_effects", "UnitPartEffect_StartByIndex", GAME_MEMBER(UnitPartEffect_StartByIndex)},
 };
+extern "C" const x32::Fn k3a_00709760 = GAME_MEMBER(GameGrid_ReleaseCpuArrays); extern "C" void k3_00709760(x32::Cpu& c) { k3a_00709760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00710E10 = GAME_MEMBER(UnitPartEffect_AttachAtPart); extern "C" void k3_00710E10(x32::Cpu& c) { k3a_00710E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00709C90 = GAME_MEMBER(GameGrid_CopyDescriptor); extern "C" void k3_00709C90(x32::Cpu& c) { k3a_00709C90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

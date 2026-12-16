@@ -1,6 +1,7 @@
 // xmenu50ce70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu50ce70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu50ce70e {
 namespace {
@@ -601,6 +602,11 @@ x32::Rep rows[] = {
     {0x515BC0, "auto_menu", "TacticalLibraryScreen_Leave", enter_515BC0},
     {0x516010, "auto_menu", "TacticalLibraryScreen_StepCarousel", GAME_MEMBER(TacticalLibraryScreen_StepCarousel)},
 };
+extern "C" const x32::Fn k3a_0050D900 = GAME_MEMBER(TacticalLibraryScreen_ClearList); extern "C" void k3_0050D900(x32::Cpu& c) { k3a_0050D900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0050DA40 = GAME_MEMBER(TMPL_Rec2CVector_InsertN); extern "C" void k3_0050DA40(x32::Cpu& c) { k3a_0050DA40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0050FC30 = GAME_MEMBER(AwardTable_FindRecord); extern "C" void k3_0050FC30(x32::Cpu& c) { k3a_0050FC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0050FD10 = GAME_MEMBER(TacticalLibrary_IsMapUnlocked); extern "C" void k3_0050FD10(x32::Cpu& c) { k3a_0050FD10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00511B40 = GAME_MEMBER(TacticalLibraryScreen_ToggleView); extern "C" void k3_00511B40(x32::Cpu& c) { k3a_00511B40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

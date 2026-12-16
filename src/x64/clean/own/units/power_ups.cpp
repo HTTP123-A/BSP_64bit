@@ -1,5 +1,6 @@
 // power_ups.cpp - the advantages that a player can call up: what happens when the building that brings them is lost, and how much they change a value.
 #include "units.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace units {
 namespace {
@@ -134,6 +135,8 @@ static x32::Rep rows[] = {
     {0x8E6CB0, "units_power_ups", "class_by_name", GAME_MEMBER(classByName)},
     {0x8E6430, "units_power_ups", "factor_for", GAME_MEMBER(factorFor)},
 };
+extern "C" const x32::Fn k3a_008E6430 = GAME_MEMBER(factorFor); extern "C" void k3_008E6430(x32::Cpu& c) { k3a_008E6430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E6CB0 = GAME_MEMBER(classByName); extern "C" void k3_008E6CB0(x32::Cpu& c) { k3a_008E6CB0(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_units_power_ups() { return registered; }
 }  // namespace units

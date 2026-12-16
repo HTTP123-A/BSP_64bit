@@ -1,6 +1,7 @@
 // xscriptb6d1b0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscriptb6d1b0e_types.h"
 
 namespace game::xscriptb6d1b0e {
@@ -20,10 +21,10 @@ inline s32 VfsManager_AppendLuaScriptOverrides(Word self, Word a1, Word a2) { re
 inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return call<s32>(0x427110, self, {a1}); }
-inline u32 NativeStringVector_Size(Word self) { return call<u32>(0x427AC0, self); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
+inline u32 NativeStringVector_Size(Word self) { return callVia<u32>(k3_00427AC0, 0x427AC0, self); }
 inline s32 NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x469840, self, {a1, a2, a3}); }
-inline s32 NativeStringVector_Append(Word self, Word a1) { return call<s32>(0x4CDC20, self, {a1}); }
-inline s32 StringVector_Assign(Word self, Word a1) { return call<s32>(0x506C80, self, {a1}); }
+inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, 0x4CDC20, self, {a1}); }
+inline s32 StringVector_Assign(Word self, Word a1) { return callVia<s32>(k3_00506C80, 0x506C80, self, {a1}); }
 }
 }

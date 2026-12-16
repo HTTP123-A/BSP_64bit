@@ -1,6 +1,7 @@
 // xsounda79930e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda79930e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsounda79930e {
 namespace {
@@ -58,6 +59,8 @@ x32::Rep rows[] = {
     {0xA7A3F0, "auto_sound", "SoundManager_DirtyClassEntries", GAME_MEMBER(SoundManager_DirtyClassEntries)},
     {0xA7A440, "auto_sound", "SoundManager_ApplyGlobalLevel", GAME_MEMBER(SoundManager_ApplyGlobalLevel)},
 };
+extern "C" const x32::Fn k3a_00A7A440 = GAME_MEMBER(SoundManager_ApplyGlobalLevel); extern "C" void k3_00A7A440(x32::Cpu& c) { k3a_00A7A440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A7A3F0 = GAME_MEMBER(SoundManager_DirtyClassEntries); extern "C" void k3_00A7A3F0(x32::Cpu& c) { k3a_00A7A3F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

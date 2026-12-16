@@ -1,6 +1,7 @@
 // xnetwork783f20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork783f20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork783f20e {
@@ -495,6 +496,13 @@ x32::Rep rows[] = {
     {0x784E00, "auto_network", "LanHostRecord_Destruct", GAME_MEMBER(LanHostRecord_Destruct)},
     {0x784F30, "auto_network", "function_784F30", GAME_MEMBER(function_784F30)},
 };
+extern "C" const x32::Fn k3a_00783F20 = GAME_MEMBER(function_783F20); extern "C" void k3_00783F20(x32::Cpu& c) { k3a_00783F20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00784790 = GAME_MEMBER(SessionTransport_BroadcastExcept); extern "C" void k3_00784790(x32::Cpu& c) { k3a_00784790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00784830 = GAME_MEMBER(SessionTransport_BroadcastMessage); extern "C" void k3_00784830(x32::Cpu& c) { k3a_00784830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007848F0 = GAME_MEMBER(SessionTransport_FlushPeerBuffers); extern "C" void k3_007848F0(x32::Cpu& c) { k3a_007848F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00784B10 = GAME_MEMBER(SessionTransport_KickPeer); extern "C" void k3_00784B10(x32::Cpu& c) { k3a_00784B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00784C40 = GAME_MEMBER(MNetworkServer_KickTimedOutPeers); extern "C" void k3_00784C40(x32::Cpu& c) { k3a_00784C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00784CD0 = GAME_MEMBER(MNetwork_ConsumeSinglePeerFlag1A); extern "C" void k3_00784CD0(x32::Cpu& c) { k3a_00784CD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

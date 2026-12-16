@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h5ab190_types.h"
 
 namespace game::h5ab190 {
@@ -79,7 +80,7 @@ inline float& g_F89AEC = global<float>(0xF89AEC);
 inline float& g_F89AF0 = global<float>(0xF89AF0);
 inline Ref<Object_29>& g_F8D394 = global<Ref<Object_29>>(0xF8D394);
 namespace exe {
-inline Object_12* DirectionalLight_CreateShadowOwner(Word self) { return call<Object_12*>(0xA8FD30, self); }
+inline Object_12* DirectionalLight_CreateShadowOwner(Word self) { return callVia<Object_12*>(k3_00A8FD30, 0xA8FD30, self); }
 inline s32 GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(0xAA5840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B00, self, {a1, a2}); }
 inline Object_15* Node_GetNameHeader(Word self) { return call<Object_15*>(0xB6D800, self); }
@@ -88,7 +89,7 @@ inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(0xB6E680, self,
 inline Object_25* MeshObject_GetElement(Word self, Word a1) { return call<Object_25*>(0xB732C0, self, {a1}); }
 inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(0xB74640, self, {a1}); }
 inline s32 DirectionalLight_SetShadowOwner(Word self, Word a1) { return call<s32>(0xB7BDF0, self, {a1}); }
-inline s32 NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return call<s32>(0xB80D70, self, {a1}); }
+inline s32 NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return callVia<s32>(k3_00B80D70, 0xB80D70, self, {a1}); }
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
 inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(0x413920, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }

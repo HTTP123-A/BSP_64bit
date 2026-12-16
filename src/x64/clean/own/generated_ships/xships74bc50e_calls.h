@@ -1,6 +1,7 @@
 // xships74bc50e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships74bc50e_types.h"
 
 namespace game::xships74bc50e {
@@ -27,15 +28,15 @@ inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return call<s32>(0x
 inline Object_11* operator_new(Word a1) { return call<Object_11*>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 LuaReader_DestroyStackInstance(Word self) { return call<s32>(0x441A20, self); }
+inline s32 LuaReader_DestroyStackInstance(Word self) { return callVia<s32>(k3_00441A20, 0x441A20, self); }
 inline s32 EntityHandleTable_Resolve(Word self) { return call<s32>(0x521E30, self); }
-inline s32 LandConvoy_OnMemberDamaged(Word self, Word a1) { return call<s32>(0x742330, self, {a1}); }
-inline ScenePropertyBag* LandingShip_BeginLandingAtPad(Word self, Word a1, Word a2) { return call<ScenePropertyBag*>(0x74A990, self, {a1, a2}); }
-inline s32 PointsArray_ReserveCapacity(Word self, Word a1) { return call<s32>(0x74D190, self, {a1}); }
+inline s32 LandConvoy_OnMemberDamaged(Word self, Word a1) { return callVia<s32>(k3_00742330, 0x742330, self, {a1}); }
+inline ScenePropertyBag* LandingShip_BeginLandingAtPad(Word self, Word a1, Word a2) { return callVia<ScenePropertyBag*>(k3_0074A990, 0x74A990, self, {a1, a2}); }
+inline s32 PointsArray_ReserveCapacity(Word self, Word a1) { return callVia<s32>(k3_0074D190, 0x74D190, self, {a1}); }
 inline s32 UnitVehicleBase_Destruct(Word self) { return call<s32>(0x81F3A0, self); }
 inline s32 ShipUnit_BindSectionPoints_Provisional(Word self) { return call<s32>(0x81F980, self); }
-inline ScenePropertyBag* ScenePropertyBag_Find(Word self, Word a1) { return call<ScenePropertyBag*>(0x8F2260, self, {a1}); }
-inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return call<s32>(0x9238A0, self, {a1}); }
+inline ScenePropertyBag* ScenePropertyBag_Find(Word self, Word a1) { return callVia<ScenePropertyBag*>(k3_008F2260, 0x8F2260, self, {a1}); }
+inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, 0x9238A0, self, {a1}); }
 inline s32 UnitInstance_AddDamage(Word self, Word a1) { return call<s32>(0x95DA00, self, {a1}); }
 }
 }

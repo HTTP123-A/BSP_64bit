@@ -1,10 +1,11 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h9a3300_types.h"
 
 namespace game::h9a3300 {
 
 namespace exe {
 inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
-inline float Weapon_DropFallTime(Word self, Word a1) { return callFloat(0x7BCC80, self, {a1}); }
+inline float Weapon_DropFallTime(Word self, Word a1) { return callFloatVia(k3_007BCC80, 0x7BCC80, self, {a1}); }
 }
 }

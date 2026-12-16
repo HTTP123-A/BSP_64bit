@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 #include "guns_calls.h"
+#include "../object_kinds.h"
 
 namespace weapons::guns {
 using game::Array; using game::Counted; using game::CountedObject; using game::List; using game::Ref; using game::Vec3; using game::Vector; using game::Word;
@@ -127,7 +128,7 @@ struct Entity {
     bool isKindOf(s32 kind) const { return callVirtual<bool>(this, 23, {kind}); }
 };
 FIELD_AT(Entity, firstChild, 0x48); FIELD_AT(Entity, isActive, 0x5C); FIELD_AT(Entity, world, 0xCC); FIELD_AT(Entity, inverse, 0x110);
-constexpr s32 kGunKind = 0x20, kTurretKind = 0x22;
+constexpr s32 kGunKind = kinds::kGun, kTurretKind = kinds::kTurningGun;
 inline Vec3 positionOf(Entity* e) {
     if (!e->worldIsFresh) call(calls::kRefreshWorld, e);
     return e->world.place;

@@ -1,6 +1,7 @@
 // xscripta69580_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscripta69580_types.h"
 
 namespace game::xscripta69580 {
@@ -41,13 +42,13 @@ inline Object_21* luaM_realloc(Word self, Word a1, Word a2) { return call<Object
 inline MaterialDiagnosticsRecord* MaterialDiagnosticsRecord_InitializeEmpty(Word self) { return call<MaterialDiagnosticsRecord*>(0xB106C0, self); }
 inline s32 RendererRecord_Destroy(Word self) { return call<s32>(0xB10740, self); }
 inline s32 MaterialRecordVector_Append(Word self, Word a1) { return call<s32>(0xB15610, self, {a1}); }
-inline s32 Effect_GetName(Word self) { return call<s32>(0xB172D0, self); }
+inline s32 Effect_GetName(Word self) { return callVia<s32>(k3_00B172D0, 0xB172D0, self); }
 inline s32 function_BFD998(Word a1) { return call<s32>(0xBFD998, 0, {a1}); }
 inline s32 CRT_PowDispatchCurrentControls() { return call<s32>(0xBFEB10, 0); }
 inline s32 function_C034AC(Word a1, Word a2, Word a3) { return call<s32>(0xC034AC, 0, {a1, a2, a3}); }
 inline float unmatched(Word a1, Word a2) { return callFloat(0xC0373C, 0, {a1, a2}); }
 inline s32 function_C037F3(Word a1, Word a2) { return call<s32>(0xC037F3, 0, {a1, a2}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return call<bool>(0x435C40, self, {a1}); }
+inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, 0x435C40, self, {a1}); }
 }
 }

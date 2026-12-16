@@ -1,6 +1,7 @@
 // xscene93de10y_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene93de10y_types.h"
 
 namespace game::xscene93de10y {
@@ -26,7 +27,7 @@ inline s32& g_CE2220 = global<s32>(0xCE2220);
 inline Ref<Object_14>& g_E188A8 = global<Ref<Object_14>>(0xE188A8);
 inline Ref<Object_21>& g_F8D394 = global<Ref<Object_21>>(0xF8D394);
 namespace exe {
-inline s32 Material_SetAlphaRef(Word self, Word a1) { return call<s32>(0xB17310, self, {a1}); }
+inline s32 Material_SetAlphaRef(Word self, Word a1) { return callVia<s32>(k3_00B17310, 0xB17310, self, {a1}); }
 inline Object_13* Material_GetDiffuseColor(Word self, Word a1) { return call<Object_13*>(0xB179F0, self, {a1}); }
 inline s32 Material_RegisterFloat3Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18AE0, self, {a1, a2}); }
 inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B20, self, {a1, a2}); }
@@ -42,8 +43,8 @@ inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864
 inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_DestroyStorage(Word self) { return call<s32>(0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(0x4260B0, self, {a1}); }
 inline s32 NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<s32>(0x43C130, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline DrawSection* DrawSection_Create() { return call<DrawSection*>(0x533FA0, 0); }

@@ -1,6 +1,7 @@
 // xeffectsba9a70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsba9a70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsba9a70e {
 namespace {
@@ -324,6 +325,14 @@ x32::Rep rows[] = {
     {0xBAD6F0, "auto_effects", "NativeTracer_Construct", GAME_MEMBER(NativeTracer_Construct)},
     {0xBBCD30, "auto_effects", "CloudManager_GetColour60", GAME_MEMBER(CloudManager_GetColour60)},
 };
+extern "C" const x32::Fn k3a_00BAC070 = GAME_MEMBER(NativeTracerPoints_Reserve); extern "C" void k3_00BAC070(x32::Cpu& c) { k3a_00BAC070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BAC310 = GAME_MEMBER(NativeTracerPoints_Resize); extern "C" void k3_00BAC310(x32::Cpu& c) { k3a_00BAC310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BAC660 = GAME_STDCALL(NativeTracerPool_AllocateStaticRawSlot); extern "C" void k3_00BAC660(x32::Cpu& c) { k3a_00BAC660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BAC670 = GAME_MEMBER(TracerParameterCurve_AppendPoint); extern "C" void k3_00BAC670(x32::Cpu& c) { k3a_00BAC670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BAC970 = GAME_MEMBER(NativeTracer_Destroy); extern "C" void k3_00BAC970(x32::Cpu& c) { k3a_00BAC970(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BACAA0 = GAME_MEMBER(TracerParameterCurve_Construct); extern "C" void k3_00BACAA0(x32::Cpu& c) { k3a_00BACAA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BAD6F0 = GAME_MEMBER(NativeTracer_Construct); extern "C" void k3_00BAD6F0(x32::Cpu& c) { k3a_00BAD6F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA9A70 = GAME_MEMBER(RegisteredType4Tracer_SetFadeIn); extern "C" void k3_00BA9A70(x32::Cpu& c) { k3a_00BA9A70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

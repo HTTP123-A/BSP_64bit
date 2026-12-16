@@ -1,5 +1,6 @@
 // buffers.cpp - vertex declarations, layouts and the buffers in the graphics card behind the streams.
 #include "streams.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 namespace {
@@ -136,6 +137,9 @@ x32::Rep rows[] = {
     {0xB4B850, "render_buffers", "lockBuffer", GAME_MEMBER(lockBuffer)},
     {0xB4B820, "render_buffers", "unlockBuffer", GAME_MEMBER(unlockBuffer)},
 };
+extern "C" const x32::Fn k3a_00B48330 = GAME_MEMBER(addPart); extern "C" void k3_00B48330(x32::Cpu& c) { k3a_00B48330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B48AF0 = GAME_MEMBER(constructDeclaration); extern "C" void k3_00B48AF0(x32::Cpu& c) { k3a_00B48AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B60CB0 = GAME_MEMBER(constructMadeLayout); extern "C" void k3_00B60CB0(x32::Cpu& c) { k3a_00B60CB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

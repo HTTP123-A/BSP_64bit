@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "hae2450_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hae2450 {
 namespace {
@@ -139,6 +140,7 @@ void BushGroup_Initialise(BushGroup* self, Object_3* object, s32 arg2, s32 arg3,
 x32::Rep rows[] = {
     {0xAE2450, "auto_scene", "BushGroup_Initialise", GAME_MEMBER(BushGroup_Initialise)},
 };
+extern "C" const x32::Fn k3a_00AE2450 = GAME_MEMBER(BushGroup_Initialise); extern "C" void k3_00AE2450(x32::Cpu& c) { k3a_00AE2450(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

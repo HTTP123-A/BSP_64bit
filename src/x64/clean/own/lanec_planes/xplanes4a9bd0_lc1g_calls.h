@@ -1,6 +1,7 @@
 // xplanes4a9bd0_lc1g_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xplanes4a9bd0_lc1g_types.h"
 
 namespace game::xplanes4a9bd0_lc1g {
@@ -54,13 +55,13 @@ inline Ref<Object_6>& g_E187B4 = global<Ref<Object_6>>(0xE187B4);
 inline s32& g_E187B8 = global<s32>(0xE187B8);
 inline s32& g_E188A8 = global<s32>(0xE188A8);
 namespace exe {
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
 inline float LuaObject_GetNumber(Word self) { return callFloat(0xB66270, self); }
 inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
 inline s32 LuaObject_GetString(Word self) { return call<s32>(0xB662B0, self); }
-inline u8 LuaObject_IsUnbound(Word a1) { return call<u8>(0xB66420, 0, {a1}); }
-inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return call<s32>(0xB67080, self, {a1, a2}); }
+inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, 0xB66420, 0, {a1}); }
+inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, 0xB67080, self, {a1, a2}); }
 inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(0xB67190, self, {a1, a2}); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return call<s32>(0xB67690, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
@@ -71,8 +72,8 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, 
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x441F30, self, {a1, a2, a3, a4}); }
-inline s32 function_45AFD0(Word self, Word a1) { return call<s32>(0x45AFD0, self, {a1}); }
-inline s32 TrafficWeights_Normalize(Word self) { return call<s32>(0x4809F0, self); }
+inline s32 function_45AFD0(Word self, Word a1) { return callVia<s32>(k3_0045AFD0, 0x45AFD0, self, {a1}); }
+inline s32 TrafficWeights_Normalize(Word self) { return callVia<s32>(k3_004809F0, 0x4809F0, self); }
 inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x492210, self, {a1, a2}); }
 inline s32 STL_CheckedFloatVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x4A8F10, self, {a1, a2}); }
 inline s32 STL_CheckedClassWordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x4A8FD0, self, {a1, a2}); }

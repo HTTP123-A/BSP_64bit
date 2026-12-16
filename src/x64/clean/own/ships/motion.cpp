@@ -27,7 +27,7 @@ void takeNewOrder(Ship* ship) {                                              // 
     if (!written.isNew) return;
     written.isNew = 0;
     ship->orderSlot = 1 - ship->orderSlot;
-    thiscall<void, 0x811D10>(&ship->orderSlots[1 - ship->orderSlot], &written);
+    thiscall<void, ::game::exe::fn::unitAiOrderSlot::copy>(&ship->orderSlots[1 - ship->orderSlot], &written);
 }
 
 // ---- a wreck. True: it is down and leaves the game
@@ -51,8 +51,8 @@ bool sink(Ship* ship, float seconds) {
     }
     if (bow < 0.0f && stern < 0.0f) ship->underWaterSeconds += seconds;
     else ship->underWaterSeconds = 0.0f;
-    if (ship->sinkingSeconds < 30.0f) thiscall<void, 0x933DA0>(body);        // bubbles all over it
-    if (ship->underWaterSeconds < 40.0f) thiscall<void, 0x933BB0>(body);     // spray
+    if (ship->sinkingSeconds < 30.0f) thiscall<void, ::game::exe::fn::shipSystems::sinkGridEffects>(body);        // bubbles all over it
+    if (ship->underWaterSeconds < 40.0f) thiscall<void, ::game::exe::fn::shipSystems::sinkSprayEffect>(body);     // spray
     return false;
 }
 
@@ -99,24 +99,24 @@ void drive(Ship* ship, float seconds) {
     vcall<void, 0>(body, seconds);
     if (ship->is(kFastBoat)) boost(static_cast<FastBoat*>(ship), speed, seconds);
     if (!isInWater) return;
-    thiscall<void, 0x92D300>(body, speed, seconds);
-    if (!ship->steeringIsJammed) thiscall<void, 0x92E8C0>(body, ship->helm.rudder, seconds);
+    thiscall<void, ::game::exe::fn::ship::drive>(body, speed, seconds);
+    if (!ship->steeringIsJammed) thiscall<void, ::game::exe::fn::unitController::applySteering>(body, ship->helm.rudder, seconds);
 }
 
 void stepShip(u8* vehiclePart, float seconds) {
     Ship* const ship = shipOf(vehiclePart);
     takeNewOrder(ship);
     runDown(ship->wakePause, seconds);
-    thiscall<void, 0x953CC0>(vehiclePart, seconds);
+    thiscall<void, ::game::exe::fn::ship::stepShip>(vehiclePart, seconds);
     stepAssist(ship->turnAssist, ship->turnAssistSeconds, seconds);
     stepAssist(ship->accelerationAssist, ship->accelerationAssistSeconds, seconds);
     runDown(ship->unknownPause, seconds);
-    thiscall<void, 0x813020>(&ship->helm, seconds);
+    thiscall<void, ::game::exe::fn::helm::step>(&ship->helm, seconds);
     if (ship->cheatSpeed > 0.0f) seconds *= ship->cheatSpeed;
     ship->landingPause = std::max(ship->landingPause - seconds, 0.0f);
-    thiscall<void, 0x825450>(ship, seconds);                                 // the dock
+    thiscall<void, ::game::exe::fn::ship::stepDock>(ship, seconds);                                 // the dock
     stepContacts(ship, seconds);
-    if (ship->stepsToLaunch != 0 && --ship->stepsToLaunch == 0) thiscall<void, 0x813830>(ship);
+    if (ship->stepsToLaunch != 0 && --ship->stepsToLaunch == 0) thiscall<void, ::game::exe::fn::ship::launchNow>(ship);
     if (!ship->isDead) ship->sinkingSeconds = 0.0f;
     else if (sink(ship, seconds)) return;
     if (isGuided(ship)) followEstimate(ship);
@@ -126,12 +126,12 @@ void stepShip(u8* vehiclePart, float seconds) {
     ship->heading = std::atan2(forward[0], forward[2]);
     const float turn = yawRateNow(ship, ship->helm.rudder);
     const Vec3& place = ship->place();
-    thiscall<void, 0x810190>(&ship->wake, &place, vcall<float, 0x50>(ship), turn);
-    if (thiscall<bool, 0x778890>(ship) && (ship->formationPause -= seconds) < 0.0f) {                 // it leads a formation
+    thiscall<void, ::game::exe::fn::unitWake::appendSample>(&ship->wake, &place, vcall<float, 0x50>(ship), turn);
+    if (thiscall<bool, ::game::exe::fn::entity::isOccupantOwner>(ship) && (ship->formationPause -= seconds) < 0.0f) {                 // it leads a formation
         ship->formationPause += settings().formationPause;
-        thiscall<void, 0x70DB60>(ship->formation.get());
+        thiscall<void, ::game::exe::fn::formation::step>(ship->formation.get());
     }
-    if (ship->endTime != 0.0f) thiscall<void, 0x77A650>(ship);
+    if (ship->endTime != 0.0f) thiscall<void, ::game::exe::fn::ship::stepEnd>(ship);
 }
 
 // ---- soundings of a submarine: one point of the ground around it per step, thirteen make a round
@@ -151,7 +151,7 @@ void sound(Submarine* s, float seconds, const Vec3& point, float height) {
     constexpr int kLands = 68;                                               // world list ?
     constexpr float kRoom = 3.0f;                                            // metres under the keel
     for (const UnitNode* node = world()->lists[kLands].last.get(); node; node = node->previous.get()) {
-        const float ground = thiscall<float, 0x87FA50>(node->unit.get(), point.x, point.z);
+        const float ground = thiscall<float, ::game::exe::fn::entity::groundHeight>(node->unit.get(), point.x, point.z);
         if (ground == 0.0f) continue;
         const float lowest = ground + s->shipClass->height + kRoom;
         s->nextLowestHeight = std::max(s->nextLowestHeight, lowest);
@@ -162,7 +162,7 @@ void sound(Submarine* s, float seconds, const Vec3& point, float height) {
 }
 void stepSubmarine(u8* vehiclePart, float seconds) {
     auto* const s = static_cast<Submarine*>(shipOf(vehiclePart));
-    thiscall<void, 0x825F20>(vehiclePart, seconds);
+    thiscall<void, ::game::exe::fn::vehicle::move>(vehiclePart, seconds);
     if (s->soundingStep == 0) {                                              // the round is over: its results count
         s->lowestHeight = s->nextLowestHeight;
         s->riseAhead = s->nextRiseAhead;
@@ -176,8 +176,8 @@ void stepSubmarine(u8* vehiclePart, float seconds) {
     const float height = s->place().y;
     sound(s, distance / std::max(std::fabs(speed), 1.0f), transformed(point, s->matrix()), height);
     s->soundingStep = (s->soundingStep + 1) % kSoundings;
-    thiscall<void, 0x855250>(s, seconds);                                    // air
-    thiscall<void, 0x8551C0>(s, seconds);                                    // what the depth does to the hull
+    thiscall<void, ::game::exe::fn::submarineUnit::stepAirSupply>(s, seconds);                                    // air
+    thiscall<void, ::game::exe::fn::submarineUnit::stepCrushDepthDamage>(s, seconds);                                    // what the depth does to the hull
 }
 
 x32::Rep rows[] = {

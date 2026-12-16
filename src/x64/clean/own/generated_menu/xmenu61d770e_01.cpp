@@ -1,6 +1,7 @@
 // xmenu61d770e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu61d770e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu61d770e {
 namespace {
@@ -523,6 +524,13 @@ x32::Rep rows[] = {
     {0x622360, "auto_menu", "RewardsScreen_CollectVehicleUnlocks", GAME_MEMBER(RewardsScreen_CollectVehicleUnlocks)},
     {0x622790, "auto_menu", "RewardsScoreRow_CopyConstruct", GAME_MEMBER(RewardsScoreRow_CopyConstruct)},
 };
+extern "C" const x32::Fn k3a_0061D8B0 = GAME_MEMBER(RewardsScreen_IsSelectedEntryFlagged); extern "C" void k3_0061D8B0(x32::Cpu& c) { k3a_0061D8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061E350 = GAME_MEMBER(function_61E350); extern "C" void k3_0061E350(x32::Cpu& c) { k3a_0061E350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061E610 = GAME_MEMBER(function_61E610); extern "C" void k3_0061E610(x32::Cpu& c) { k3a_0061E610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061F540 = GAME_MEMBER(RewardsScoreRow_Assign); extern "C" void k3_0061F540(x32::Cpu& c) { k3a_0061F540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061F9D0 = GAME_MEMBER(RewardsScreen_PlayTestSpeech); extern "C" void k3_0061F9D0(x32::Cpu& c) { k3a_0061F9D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00622790 = GAME_MEMBER(RewardsScoreRow_CopyConstruct); extern "C" void k3_00622790(x32::Cpu& c) { k3a_00622790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061EB80 = GAME_MEMBER(Profile_HasPendingAwards); extern "C" void k3_0061EB80(x32::Cpu& c) { k3a_0061EB80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

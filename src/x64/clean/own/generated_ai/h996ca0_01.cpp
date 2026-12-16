@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h996ca0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h996ca0 {
 namespace {
@@ -17,6 +18,7 @@ void BotTargetCondition_Save(BotCondition* self, BotTargetCondition* archive) {
 x32::Rep rows[] = {
     {0x996CA0, "auto_ai", "BotTargetCondition_Save", GAME_MEMBER(BotTargetCondition_Save)},
 };
+extern "C" const x32::Fn k3a_00996CA0 = GAME_MEMBER(BotTargetCondition_Save); extern "C" void k3_00996CA0(x32::Cpu& c) { k3a_00996CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

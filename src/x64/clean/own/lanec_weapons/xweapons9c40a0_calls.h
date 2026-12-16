@@ -1,6 +1,7 @@
 // xweapons9c40a0_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xweapons9c40a0_types.h"
 
 namespace game::xweapons9c40a0 {
@@ -35,12 +36,12 @@ inline float& g_F8A638 = global<float>(0xF8A638);
 inline float& g_F8A63C = global<float>(0xF8A63C);
 inline u32& g_F8A640 = global<u32>(0xF8A640);
 namespace exe {
-inline float PilotCommand_GetPitchTargetOrLive(Word self) { return callFloat(0x99B630, self); }
+inline float PilotCommand_GetPitchTargetOrLive(Word self) { return callFloatVia(k3_0099B630, 0x99B630, self); }
 inline s32 function_99B6E0() { return call<s32>(0x99B6E0, 0); }
-inline s32 BotStateFollow_Exit(Word self) { return call<s32>(0x9BDE40, self); }
+inline s32 BotStateFollow_Exit(Word self) { return callVia<s32>(k3_009BDE40, 0x9BDE40, self); }
 inline float BotDiveBomb_AimHeading(Word self) { return callFloat(0x9C4F80, self); }
 inline s32 PilotBot_CommandPitchToPoint_Provisional(Word self, Word a1, Word a2) { return call<s32>(0x9F9ED0, self, {a1, a2}); }
-inline s32 Bot_SetDirectionFromHeadingPitch(Word self, Word a1, Word a2) { return call<s32>(0x9FABE0, self, {a1, a2}); }
+inline s32 Bot_SetDirectionFromHeadingPitch(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FABE0, 0x9FABE0, self, {a1, a2}); }
 inline s32 Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { return callRegisters<s32>(0xB63D50, self, edx_); }
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
 inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(0x4142E0, self, {a1, a2}); }
@@ -51,9 +52,9 @@ inline Object_23* GameTuning_GetSingleton(Word self) { return call<Object_23*>(0
 inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(0x438AA0, 0, {a1, a2}); }
 inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(0x438B10, 0, {a1, a2}); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
-inline Unit* Unit_RequestOrdnanceRelease(Word self) { return call<Unit*>(0x7BBBA0, self); }
+inline Unit* Unit_RequestOrdnanceRelease(Word self) { return callVia<Unit*>(k3_007BBBA0, 0x7BBBA0, self); }
 inline s32 Bot_NearFieldUnitAvoidanceProbe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x7F0280, self, {a1, a2, a3, a4, a5, a6}); }
-inline Object_4* DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegisters<Object_4*>(0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline Object_4* DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegistersVia<Object_4*>(k3_0085F990, 0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline Object_4* DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<Object_4*>(0x860BE0, self, edx_, {a1, a2, a3}); }
 }
 }

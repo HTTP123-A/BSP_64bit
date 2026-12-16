@@ -1,6 +1,7 @@
 // game_calls.h - functions of the game that the scene code calls.
 #pragma once
 #include "../shared/game.h"
+#include "../exe/addresses.h"
 
 namespace game::scene {
 // files
@@ -29,6 +30,12 @@ inline constexpr u32 kLoad = 0xB80720;
 inline constexpr u32 kFactoryTreeHead = 0xB19C30, kFactoryFind = 0xB19D60, kFactoryPlace = 0xB1B2B0, kFactoryEraseAll = 0xB1A2F0;
 inline constexpr u32 kMeshParser = 0xB7E1D0, kSkinnedMeshParser = 0xB7E2A0, kSkinnedAnimationParser = 0xB7E530, kMatrixMeshParser = 0xB7E370, kCameraParser = 0xB7E460, kGroupParser = 0xB7E100;
 inline constexpr u32 kFileReadCount = 0xBE99F0;
+// a mesh (scene/mesh.cpp destructMesh, copyMesh): names from src/game/exe/exe.tsv (exe/addresses.h)
+inline constexpr u32 kMeshTable = exe::vtable::Mesh, kCountedTable = exe::vtable::CountedObject, kFreeMemory = exe::fn::crt::free;
+inline constexpr u32 kStringArrayResize = exe::fn::stringArray::resize, kStringArrayReserve = exe::fn::stringArray::reserve, kStringArrayAppend = exe::fn::stringArray::append;
+inline constexpr u32 kSectionArrayResize = exe::fn::sectionArray::resize, kSectionArrayReserve = exe::fn::sectionArray::reserve, kForgetMeshSections = exe::fn::mesh::forgetSections;
+inline constexpr u32 kTakeSection = exe::fn::section::take, kTakeMaterial = exe::fn::material::take, kCopyMaterial = exe::fn::material::copyConstruct, kSetSectionMaterial = exe::fn::section::setMaterial;
+enum MeshCopy : u32 { kCopyMaterials = 6, kCopyIndices = 8, kCopyVertices = 0x10 };                         // flags of copyMesh: else shared
 // what the camera sees
 inline constexpr u32 kGame = 0xE188A8, kGameSees = 0x4B48E0, kCameraAngle = 0xB6FC30, kRefreshPlace = 0x414DB0, kSoldierSettings = 0x485520;
 inline constexpr u32 kEndEntity = 0x926D90, kNodeVisible = 0xB6DA70, kWaterHeight = 0x78CF20;

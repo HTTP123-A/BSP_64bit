@@ -7,6 +7,7 @@
 // Size on the screen: 0 = fills it, 1 = a point. The first level that fits is drawn.
 #pragma once
 #include "game.h"
+#include "limits.h"
 #include <algorithm>
 #include <atomic>
 #include <cstring>
@@ -21,7 +22,7 @@ struct MeshLevel {
     bool operator==(const MeshLevel&) const = default;
 };
 static_assert(sizeof(MeshLevel) == 16);
-inline constexpr s32 kLevelsInMesh = 4;
+inline constexpr s32 kLevelsInMesh = limits::kLevelsInMesh;                 // shared/limits.h
 
 class LongLevelLists {
 public:

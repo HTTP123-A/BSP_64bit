@@ -1,6 +1,7 @@
 // xscript750550e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript750550e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript750550e {
 namespace {
@@ -138,6 +139,7 @@ x32::Rep rows[] = {
     {0x759590, "auto_script", "MothershipClass_ReadLuaFields", GAME_MEMBER(MothershipClass_ReadLuaFields)},
     {0x77CD80, "auto_script", "Unit_LuaThisTableEntry", GAME_MEMBER(Unit_LuaThisTableEntry)},
 };
+extern "C" const x32::Fn k3a_0077CD80 = GAME_MEMBER(Unit_LuaThisTableEntry); extern "C" void k3_0077CD80(x32::Cpu& c) { k3a_0077CD80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

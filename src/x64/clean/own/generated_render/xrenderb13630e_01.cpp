@@ -1,6 +1,7 @@
 // xrenderb13630e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb13630e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb13630e {
 namespace {
@@ -352,6 +353,7 @@ x32::Rep rows[] = {
     {0xB17E10, "auto_render", "Material_RegisterParameter", GAME_MEMBER(Material_RegisterParameter)},
     {0xB188A0, "auto_render", "ShaderOwner_UnloadTextureSlots", GAME_MEMBER(ShaderOwner_UnloadTextureSlots)},
 };
+extern "C" const x32::Fn k3a_00B14500 = GAME_MEMBER(RendererRecordVector_DestroyStorage); extern "C" void k3_00B14500(x32::Cpu& c) { k3a_00B14500(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

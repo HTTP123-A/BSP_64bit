@@ -1,6 +1,7 @@
 // xnetworka3e510e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka3e510e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka3e510e {
 namespace {
@@ -116,6 +117,17 @@ x32::Rep rows[] = {
     {0xA3EAE0, "auto_network", "XenonSystemManager_GetSelectedUsername", GAME_MEMBER(XenonSystemManager_GetSelectedUsername)},
     {0xA3EB00, "auto_network", "XenonSystemManager_GetActiveXuid", GAME_MEMBER(XenonSystemManager_GetActiveXuid)},
 };
+extern "C" const x32::Fn k3a_00A3E560 = GAME_STDCALL(XLiveSystem_LaunchUpdate); extern "C" void k3_00A3E560(x32::Cpu& c) { k3a_00A3E560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E600 = GAME_MEMBER(XLiveManager_RefreshProfileName_Provisional); extern "C" void k3_00A3E600(x32::Cpu& c) { k3a_00A3E600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E510 = GAME_MEMBER(XenonSystemManager_HasSelectedUser); extern "C" void k3_00A3E510(x32::Cpu& c) { k3a_00A3E510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E520 = GAME_MEMBER(XenonSystemManager_IsLiveEnabledAccount); extern "C" void k3_00A3E520(x32::Cpu& c) { k3a_00A3E520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E530 = GAME_MEMBER(XenonSystemManager_GetSlotState8C); extern "C" void k3_00A3E530(x32::Cpu& c) { k3a_00A3E530(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E6A0 = GAME_MEMBER(XLiveManager_RestartSignin_Provisional); extern "C" void k3_00A3E6A0(x32::Cpu& c) { k3a_00A3E6A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E700 = GAME_MEMBER(XLiveSystem_ResetUiSlots); extern "C" void k3_00A3E700(x32::Cpu& c) { k3a_00A3E700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3EAC0 = GAME_MEMBER(XenonSystemManager_GetActiveUserSlot); extern "C" void k3_00A3EAC0(x32::Cpu& c) { k3a_00A3EAC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3EAD0 = GAME_MEMBER(XenonSystemManager_GetSelectedSignInState); extern "C" void k3_00A3EAD0(x32::Cpu& c) { k3a_00A3EAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3EAE0 = GAME_MEMBER(XenonSystemManager_GetSelectedUsername); extern "C" void k3_00A3EAE0(x32::Cpu& c) { k3a_00A3EAE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3EB00 = GAME_MEMBER(XenonSystemManager_GetActiveXuid); extern "C" void k3_00A3EB00(x32::Cpu& c) { k3a_00A3EB00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

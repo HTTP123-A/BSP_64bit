@@ -1,5 +1,6 @@
 // unit_basics.cpp - what every unit has: its place in the world, its heading, and who may steer it.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -51,7 +52,7 @@ struct RoleNote : Message {                                                  // 
     s32 role, player, newPlayer;                                             // ? the last one
     u8 unknown30, unknown31[3];
     RoleNote(s32 role_, s32 player_, s32 newPlayer_)
-        : Message(0x4B, 0xD02C90), unknown1C{}, unknown20(0), unknown21{}, role(role_), player(player_), newPlayer(newPlayer_), unknown30(0), unknown31{} {}
+        : Message(0x4B, ::game::exe::vtable::RoleMessage), unknown1C{}, unknown20(0), unknown21{}, role(role_), player(player_), newPlayer(newPlayer_), unknown30(0), unknown31{} {}
 };
 static_assert(sizeof(RoleNote) == 0x34);
 void openRoles(Unit* unit, u32 roles, s32 who) {                             // roles: one bit each
@@ -64,7 +65,7 @@ void openRoles(Unit* unit, u32 roles, s32 who) {                             // 
     rolesChanged(unit);
 }
 void openRolesAndShow(Unit* unit, u32 roles, s32 who) {
-    thiscall<void, 0x927D20>(unit, roles, who);
+    thiscall<void, ::game::exe::fn::ship::openRolesAndShow>(unit, roles, who);
     constexpr Kind kFort{0x1B};
     if (!unit->is(Kind::WithHealth) || unit->is(Kind::CommandBuilding) || unit->is(kFort)) return;
     const s32 first = unit->roleAvailable[0], local = theGame()->localPlayer;
@@ -94,6 +95,10 @@ x32::Rep rows[] = {
     {0x77F360, "ship_unit_basics", "openRolesAndShow", GAME_MEMBER(openRolesAndShow)},
     {0x77C470, "ship_unit_basics", "askForRole", GAME_MEMBER(askForRole)},
 };
+extern "C" const x32::Fn k3a_0077C470 = GAME_MEMBER(askForRole); extern "C" void k3_0077C470(x32::Cpu& c) { k3a_0077C470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043F080 = GAME_MEMBER(isAliveAndHere); extern "C" void k3_0043F080(x32::Cpu& c) { k3a_0043F080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00778890 = GAME_MEMBER(leads); extern "C" void k3_00778890(x32::Cpu& c) { k3a_00778890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00927F30 = GAME_MEMBER(isLocalPlayersRole); extern "C" void k3_00927F30(x32::Cpu& c) { k3a_00927F30(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

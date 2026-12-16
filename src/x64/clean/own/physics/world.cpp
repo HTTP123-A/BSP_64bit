@@ -1,5 +1,6 @@
 // world.cpp - the step of the simulation, and bodies that come and go.
 #include "physics.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "physics_calls.h"
 #include "physics_entry.h"
 
@@ -184,6 +185,14 @@ static x32::Rep rows[] = {
     {0xC31F60, "physics", "set_box", GAME_MEMBER(setBox)},
     {0xC50470, "physics", "enter_broad_phase", PHYSICS_ENTRY(&enterBroadPhase, In::esi)},
 };
+extern "C" const x32::Fn k3a_00C31DC0 = GAME_MEMBER(firstShapeOf); extern "C" void k3_00C31DC0(x32::Cpu& c) { k3a_00C31DC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C31F90 = GAME_MEMBER(boxOf); extern "C" void k3_00C31F90(x32::Cpu& c) { k3a_00C31F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C35330 = GAME_MEMBER(addTorque); extern "C" void k3_00C35330(x32::Cpu& c) { k3a_00C35330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C37DE0 = GAME_MEMBER(setSpinDamping); extern "C" void k3_00C37DE0(x32::Cpu& c) { k3a_00C37DE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C37E00 = GAME_MEMBER(setSpeedDamping); extern "C" void k3_00C37E00(x32::Cpu& c) { k3a_00C37E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C37E20 = GAME_MEMBER(setSpin); extern "C" void k3_00C37E20(x32::Cpu& c) { k3a_00C37E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C37E50 = GAME_MEMBER(setSpeed); extern "C" void k3_00C37E50(x32::Cpu& c) { k3a_00C37E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C37E70 = GAME_MEMBER(setInertia); extern "C" void k3_00C37E70(x32::Cpu& c) { k3a_00C37E70(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_physics_world() { return registered; }
 }  // namespace game::physics

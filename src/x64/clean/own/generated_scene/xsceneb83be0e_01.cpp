@@ -1,6 +1,7 @@
 // xsceneb83be0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneb83be0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneb83be0e {
 namespace {
@@ -366,6 +367,12 @@ x32::Rep rows[] = {
     {0xB915A0, "auto_scene", "BoneModel_ScalarDelete", enter_B915A0},
     {0xB916C0, "auto_scene", "SkinModel_ScalarDelete", GAME_MEMBER(SkinModel_ScalarDelete)},
 };
+extern "C" const x32::Fn k3a_00B83BE0 = GAME_MEMBER(SceneRegistry_ClearAndReset); extern "C" void k3_00B83BE0(x32::Cpu& c) { k3a_00B83BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B83C50 = GAME_MEMBER(SceneResource_Construct); extern "C" void k3_00B83C50(x32::Cpu& c) { k3a_00B83C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B869C0 = GAME_MEMBER(InitializeSceneResource); extern "C" void k3_00B869C0(x32::Cpu& c) { k3a_00B869C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B86A00 = GAME_MEMBER(FallbackResourceType_InitializeDescriptor); extern "C" void k3_00B86A00(x32::Cpu& c) { k3a_00B86A00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B886B0 = GAME_STDCALL(function_B886B0); extern "C" void k3_00B886B0(x32::Cpu& c) { k3a_00B886B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8A1B0 = GAME_MEMBER(SkinItem_GetScalar); extern "C" void k3_00B8A1B0(x32::Cpu& c) { k3a_00B8A1B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

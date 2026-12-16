@@ -1,5 +1,6 @@
 // director_settings.cpp - what a unit may do: permissions, stances, switches of its weapons, and the target its guns shall fire at.
 #include "director_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons {
 namespace {
@@ -56,12 +57,12 @@ bool isCopiedCategory(int category) { return category == 0 || category == 2; }  
 bool isCopiedCategoryOfShip(int category) { return category == 0 || category == 2 || category == 3; }
 
 // ---- the target the guns shall fire at
-struct FireTargetMessage : Message { u16 id; u8 isUnit, isPrimary; };
+struct FireTargetMessage : Message { u16 id; u8 isEntity, isPrimary; };
 static_assert(sizeof(FireTargetMessage) == 0x24);
 FireTargetMessage* makeFireTargetMessage(FireTargetMessage* message, const Entity* target, bool isPrimary) {
     startMessage(*message, 0x5E, calls::kFireTargetTable);
     message->id = target ? target->id : 0;
-    message->isUnit = target && isKind(target, kUnit);
+    message->isEntity = target && isKind(target, kEntity);
     message->isPrimary = isPrimary;
     return message;
 }
@@ -163,6 +164,13 @@ x32::Rep rows[] = {
     {0x836790, "weapon_director", "isCopiedCategoryOfShip", GAME_STDCALL(isCopiedCategoryOfShip)},
     {0x8367F0, "weapon_director", "visitSettingsOfShip", GAME_MEMBER(visitSettingsOfShip)},
 };
+extern "C" const x32::Fn k3a_0071DD30 = GAME_MEMBER(sendFlags); extern "C" void k3_0071DD30(x32::Cpu& c) { k3a_0071DD30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00835860 = GAME_MEMBER(setFireTarget); extern "C" void k3_00835860(x32::Cpu& c) { k3a_00835860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00836240 = GAME_MEMBER(storeFireTarget); extern "C" void k3_00836240(x32::Cpu& c) { k3a_00836240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00836510 = GAME_MEMBER(visitSettings); extern "C" void k3_00836510(x32::Cpu& c) { k3a_00836510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008367F0 = GAME_MEMBER(visitSettingsOfShip); extern "C" void k3_008367F0(x32::Cpu& c) { k3a_008367F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0071C0A0 = GAME_MEMBER(setFlags); extern "C" void k3_0071C0A0(x32::Cpu& c) { k3a_0071C0A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080DC70 = GAME_MEMBER(mayFireAndMove); extern "C" void k3_0080DC70(x32::Cpu& c) { k3a_0080DC70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace weapons

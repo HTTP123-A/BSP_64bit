@@ -1,6 +1,7 @@
 // xrender44bcb0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrender44bcb0e_types.h"
 
 namespace game::xrender44bcb0e {
@@ -46,35 +47,35 @@ inline s32 RenderCommandQueue_DrawWorldLabels(Word self, Word a1) { return call<
 inline SceneResource* Scene_GetLightingOwner(Word self) { return call<SceneResource*>(0xB72110, self); }
 inline s32 Scene_SetSceneResource(Word self, Word a1) { return call<s32>(0xB723F0, self, {a1}); }
 inline ShadowMap* Light_GetShadowMapOwner(Word self) { return call<ShadowMap*>(0xB7AAB0, self); }
-inline s32 AmbientLight_SetAmbient(Word self, Word a1) { return call<s32>(0xB7AF20, self, {a1}); }
-inline s32 AmbientLight_SetMode3Ambient(Word self, Word a1) { return call<s32>(0xB7AF40, self, {a1}); }
-inline s32 AmbientLight_SetCubeFace(Word self, Word a1, Word a2) { return call<s32>(0xB7AF60, self, {a1, a2}); }
+inline s32 AmbientLight_SetAmbient(Word self, Word a1) { return callVia<s32>(k3_00B7AF20, 0xB7AF20, self, {a1}); }
+inline s32 AmbientLight_SetMode3Ambient(Word self, Word a1) { return callVia<s32>(k3_00B7AF40, 0xB7AF40, self, {a1}); }
+inline s32 AmbientLight_SetCubeFace(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B7AF60, 0xB7AF60, self, {a1, a2}); }
 inline s32 Light_SetDiffuseScale(Word self, Word a1) { return call<s32>(0xB7AF90, self, {a1}); }
-inline s32 Light_SetSpecularScale(Word self, Word a1) { return call<s32>(0xB7B010, self, {a1}); }
+inline s32 Light_SetSpecularScale(Word self, Word a1) { return callVia<s32>(k3_00B7B010, 0xB7B010, self, {a1}); }
 inline DirectionalLight* DirectionalLightPool_AllocateStaticSlot() { return call<DirectionalLight*>(0xB7BD40, 0); }
-inline Lighting* AmbientLight_Construct(Word self) { return call<Lighting*>(0xB7C290, self); }
-inline Light* DirectionalLight_Construct(Word self, Word a1) { return call<Light*>(0xB7C6B0, self, {a1}); }
-inline s32 SceneResource_SetAmbientLight(Word self, Word a1) { return call<s32>(0xB825D0, self, {a1}); }
-inline SceneResource* SceneResource_Construct(Word self, Word a1) { return call<SceneResource*>(0xB83C50, self, {a1}); }
+inline Lighting* AmbientLight_Construct(Word self) { return callVia<Lighting*>(k3_00B7C290, 0xB7C290, self); }
+inline Light* DirectionalLight_Construct(Word self, Word a1) { return callVia<Light*>(k3_00B7C6B0, 0xB7C6B0, self, {a1}); }
+inline s32 SceneResource_SetAmbientLight(Word self, Word a1) { return callVia<s32>(k3_00B825D0, 0xB825D0, self, {a1}); }
+inline SceneResource* SceneResource_Construct(Word self, Word a1) { return callVia<SceneResource*>(k3_00B83C50, 0xB83C50, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 Profiler_BeginCounter(Word self, Word a1) { return call<s32>(0xBE3640, self, {a1}); }
 inline s32 Profiler_EndCounter(Word self, Word a1) { return call<s32>(0xBE3660, self, {a1}); }
 inline s32 Profiler_DrawOverlay(Word self) { return call<s32>(0xBE3BF0, self); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegisters<s32>(0x44BCB0, self, edx_); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, 0x44BCB0, self, edx_); }
 inline Vec3* Lighting_DirectionFromAngles(Word self, Word a1, Word a2) { return call<Vec3*>(0x4B4D80, self, {a1, a2}); }
 inline s32 Light_SetBaseDiffuse(Word self, Word a1) { return call<s32>(0x4B62E0, self, {a1}); }
 inline s32 Lighting_ApplyConfiguration(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x4BACD0, self, edx_, {a1}); }
 inline Object_25* InputManager_GetSingleton(Word self) { return call<Object_25*>(0x4BEC00, self); }
-inline s32 Screenshot_BeginSequence() { return call<s32>(0x4BFBF0, 0); }
+inline s32 Screenshot_BeginSequence() { return callVia<s32>(k3_004BFBF0, 0x4BFBF0, 0); }
 inline s32 RenderWorldViewJob_GetSingleton(Word self) { return call<s32>(0x4C0960, self); }
 inline s32 RenderCameraUpdateJob_GetSingleton(Word self) { return call<s32>(0x4C0A30, self); }
 inline Object_23* FrameJobPool_GetSingleton(Word self) { return call<Object_23*>(0x4C1130, self); }
 inline RenderCommandQueue* RenderCommandQueue_GetSingleton(Word self) { return call<RenderCommandQueue*>(0x4C11F0, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 DiagnosticSink_GetOrCreate(Word self) { return call<s32>(0x4C14C0, self); }
+inline s32 DiagnosticSink_GetOrCreate(Word self) { return callVia<s32>(k3_004C14C0, 0x4C14C0, self); }
 inline Profiler* Profiler_GetInstance(Word self) { return call<Profiler*>(0x4C1DD0, self); }
 inline s32 Screenshot_NextFramePath(Word self, Word ebx_) { return callWith<s32>(0x4C9A00, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline Object_36* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return call<Object_36*>(0x4CE6F0, 0, {a1, a2, a3}); }
@@ -82,7 +83,7 @@ inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return call<s32>(0x4C
 inline s32 FrontEndPreview_Draw(Word self) { return call<s32>(0x503510, self); }
 inline s32 InterfaceView_DrawTargetOrtho(Word self) { return call<s32>(0x535430, self); }
 inline s32 InterfaceView_DrawGroundOrtho(Word self) { return call<s32>(0x59D7B0, self); }
-inline s32 SoundFrame_ServiceInline() { return call<s32>(0x735B50, 0); }
+inline s32 SoundFrame_ServiceInline() { return callVia<s32>(k3_00735B50, 0x735B50, 0); }
 inline s32 NetworkPacketStatistics_FrameUpdate(Word self) { return call<s32>(0x78A430, self); }
 }
 }

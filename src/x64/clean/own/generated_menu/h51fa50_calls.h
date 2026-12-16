@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h51fa50_types.h"
 
 namespace game::h51fa50 {
@@ -51,15 +52,15 @@ namespace exe {
 inline bool function_B0CF20() { return call<bool>(0xB0CF20, 0); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD1510, self, {a1, a2, a3}); }
 inline s32 DebugFeatureOwner_GetProfileCount(Word self) { return call<s32>(0xBE8200, self); }
-inline Object_8* DebugFeatureOwner_CopySelectedProfileName(Word self, Word a1) { return call<Object_8*>(0xBE8CA0, self, {a1}); }
+inline Object_8* DebugFeatureOwner_CopySelectedProfileName(Word self, Word a1) { return callVia<Object_8*>(k3_00BE8CA0, 0xBE8CA0, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline String* NativeString_Assign(Word self, Word a1) { return call<String*>(0x41E870, self, {a1}); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
 inline Object_12* NativeString_FromInt(Word self, Word a1) { return call<Object_12*>(0x4260B0, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 NativeStringVector_Resize(Word self, Word a1) { return call<s32>(0x427110, self, {a1}); }
+inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, 0x427110, self, {a1}); }
 inline String* NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<String*>(0x43C130, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 NativeStringVector_Append(Word self, Word a1) { return call<s32>(0x4CDC20, self, {a1}); }
+inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, 0x4CDC20, self, {a1}); }
 inline DebugFeatureOwner* DebugFeatureOwner_GetSingleton(Word self) { return call<DebugFeatureOwner*>(0x51F460, self); }
 inline Object_5* DebugRenderFlags_GetSingleton(Word self) { return call<Object_5*>(0x51F520, self); }
 inline Object_10* Singleton00E19AAC_GetOrCreate(Word self) { return call<Object_10*>(0x51F5E0, self); }

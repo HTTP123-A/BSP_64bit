@@ -1,6 +1,7 @@
 // xphysics401c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xphysics401c20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xphysics401c20e {
@@ -152,6 +153,8 @@ x32::Rep rows[] = {
     {0x407C70, "auto_physics", "Mit_PoolAllocator_532_128_Construct", GAME_STDCALL(Mit_PoolAllocator_532_128_Construct)},
     {0x407D70, "auto_physics", "Mit_PoolAllocator_532_128_DestroyGlobal", GAME_STDCALL(Mit_PoolAllocator_532_128_DestroyGlobal)},
 };
+extern "C" const x32::Fn k3a_00407C70 = GAME_STDCALL(Mit_PoolAllocator_532_128_Construct); extern "C" void k3_00407C70(x32::Cpu& c) { k3a_00407C70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00407D70 = GAME_STDCALL(Mit_PoolAllocator_532_128_DestroyGlobal); extern "C" void k3_00407D70(x32::Cpu& c) { k3a_00407D70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

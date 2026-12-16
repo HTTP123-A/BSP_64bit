@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h50e3c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h50e3c0 {
 namespace {
@@ -387,6 +388,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
 x32::Rep rows[] = {
     {0x50E3C0, "auto_menu", "TacticalLibraryScreen_OpenEntryAsUnlocks", GAME_MEMBER(TacticalLibraryScreen_OpenEntryAsUnlocks)},
 };
+extern "C" const x32::Fn k3a_0050E3C0 = GAME_MEMBER(TacticalLibraryScreen_OpenEntryAsUnlocks); extern "C" void k3_0050E3C0(x32::Cpu& c) { k3a_0050E3C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

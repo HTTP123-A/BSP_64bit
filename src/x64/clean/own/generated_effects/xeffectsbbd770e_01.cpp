@@ -1,6 +1,7 @@
 // xeffectsbbd770e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsbbd770e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsbbd770e {
 namespace {
@@ -198,6 +199,10 @@ x32::Rep rows[] = {
     {0xBBE2E0, "auto_effects", "CloudInstance_AcceptsRuntimeTypeToken", GAME_STDCALL(CloudInstance_AcceptsRuntimeTypeToken)},
     {0xBBE470, "auto_effects", "CloudInstance_SetScale", GAME_MEMBER(CloudInstance_SetScale)},
 };
+extern "C" const x32::Fn k3a_00BBD770 = GAME_MEMBER(CloudManager_CreateInstance); extern "C" void k3_00BBD770(x32::Cpu& c) { k3a_00BBD770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBE2D0 = GAME_MEMBER(function_BBE2D0); extern "C" void k3_00BBE2D0(x32::Cpu& c) { k3a_00BBE2D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBDD30 = GAME_MEMBER(Atmosphere_GetTimeOfDay); extern "C" void k3_00BBDD30(x32::Cpu& c) { k3a_00BBDD30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBE470 = GAME_MEMBER(CloudInstance_SetScale); extern "C" void k3_00BBE470(x32::Cpu& c) { k3a_00BBE470(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

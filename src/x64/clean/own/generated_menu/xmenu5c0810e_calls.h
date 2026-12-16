@@ -1,6 +1,7 @@
 // xmenu5c0810e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu5c0810e_types.h"
 
 namespace game::xmenu5c0810e {
@@ -49,15 +50,15 @@ inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(
 inline s32 FrontEndScreen_Construct(Word self) { return call<s32>(0x4F7180, self); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
 inline Object_3* function_5BDD40() { return call<Object_3*>(0x5BDD40, 0); }
-inline Object_5* MissionTreeScreen_FindMissionByName(Word self, Word a1, Word a2) { return call<Object_5*>(0x5C3470, self, {a1, a2}); }
+inline Object_5* MissionTreeScreen_FindMissionByName(Word self, Word a1, Word a2) { return callVia<Object_5*>(k3_005C3470, 0x5C3470, self, {a1, a2}); }
 inline s32 MissionTree_DestroyGroup(Word self) { return call<s32>(0x5C9B60, self); }
 inline s32 HudMovieScreen_EnsureMovCam(Word self) { return call<s32>(0x5CC000, self); }
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
-inline s32 function_76A9F0(Word self, Word a1, Word a2) { return call<s32>(0x76A9F0, self, {a1, a2}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
+inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, 0x76A9F0, self, {a1, a2}); }
 inline BSP* HudMovieCamera_Construct(Word self) { return call<BSP*>(0x79D020, self); }
 inline s32 HudMovieCamera_SeedFromMatrix(Word self, Word a1) { return call<s32>(0x7A0860, self, {a1}); }
-inline bool MissionProgress_IsCompleted(Word self, Word a1) { return call<bool>(0x90C560, self, {a1}); }
+inline bool MissionProgress_IsCompleted(Word self, Word a1) { return callVia<bool>(k3_0090C560, 0x90C560, self, {a1}); }
 inline s32 EntityPlaceAndCommit(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x923870, self, {a1, a2, a3}); }
 }
 }

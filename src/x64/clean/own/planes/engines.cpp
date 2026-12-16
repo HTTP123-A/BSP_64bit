@@ -1,5 +1,6 @@
 // engines.cpp - what one sees of the engines of a plane: propellers, the fire of a hit engine; and the parts of the model that the flight state moves (rudders, gear, doors, wings).
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <atomic>
 #include <cstdio>
 
@@ -250,6 +251,14 @@ x32::Rep rows[] = {
     {0x7EB270, "planes_engines", "onFlightState", GAME_MEMBER(onFlightState)}, {0x7EBF10, "planes_engines", "bindPropeller", GAME_MEMBER(bindPropeller)}, {0x7EC180, "planes_engines", "stepPropeller", GAME_MEMBER(stepPropeller)},
     {0x7EC1F0, "planes_engines", "turnPropeller", GAME_MEMBER(turnPropeller)}, {0x7EC3B0, "planes_engines", "blendPropeller", GAME_MEMBER(blendPropeller)},
 };
+extern "C" const x32::Fn k3a_007DDD60 = GAME_MEMBER(makeSurface); extern "C" void k3_007DDD60(x32::Cpu& c) { k3a_007DDD60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DE2E0 = GAME_MEMBER(stepSurface); extern "C" void k3_007DE2E0(x32::Cpu& c) { k3a_007DE2E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DE540 = GAME_MEMBER(turnAll); extern "C" void k3_007DE540(x32::Cpu& c) { k3a_007DE540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DE580 = GAME_MEMBER(blendAll); extern "C" void k3_007DE580(x32::Cpu& c) { k3a_007DE580(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DE600 = GAME_MEMBER(stopAll); extern "C" void k3_007DE600(x32::Cpu& c) { k3a_007DE600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EB0B0 = GAME_MEMBER(destroyOne); extern "C" void k3_007EB0B0(x32::Cpu& c) { k3a_007EB0B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EB160 = GAME_MEMBER(startLoops); extern "C" void k3_007EB160(x32::Cpu& c) { k3a_007EB160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DE5B0 = GAME_MEMBER(anyBurns); extern "C" void k3_007DE5B0(x32::Cpu& c) { k3a_007DE5B0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

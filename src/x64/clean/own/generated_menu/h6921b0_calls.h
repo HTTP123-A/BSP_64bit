@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h6921b0_types.h"
 
 namespace game::h6921b0 {
@@ -23,8 +24,8 @@ inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<Lua
 inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(0xB69D40, self, {a1, a2}); }
 inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, self, {a1}); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 function_4D7370(Word self, Word a1) { return call<s32>(0x4D7370, self, {a1}); }
-inline s32 function_4DCDB0(Word self, Word a1) { return call<s32>(0x4DCDB0, self, {a1}); }
-inline s32 AwardTracker_RebuildHintHistory(Word self) { return call<s32>(0x690CD0, self); }
+inline s32 function_4D7370(Word self, Word a1) { return callVia<s32>(k3_004D7370, 0x4D7370, self, {a1}); }
+inline s32 function_4DCDB0(Word self, Word a1) { return callVia<s32>(k3_004DCDB0, 0x4DCDB0, self, {a1}); }
+inline s32 AwardTracker_RebuildHintHistory(Word self) { return callVia<s32>(k3_00690CD0, 0x690CD0, self); }
 }
 }

@@ -5,7 +5,7 @@ namespace menu {
 namespace {
 constexpr char kModule[] = "menu_marker_drawing";
 namespace fn {
-constexpr u32 kClamp = 0x638B90, kSetLocalPlace = 0xAA7DC0, kSetPlace = 0xAA8240, kSetTextSource = 0xABAED0, kIconOfUnit = 0x59CB90, kIsNear = 0x639810, kFindChild = 0xAA7E00;
+constexpr u32 kClamp = game::exe::fn::hud::clamp, kSetLocalPlace = game::exe::fn::widget::setLocalPlace, kSetPlace = game::exe::fn::widget::setPlace, kSetTextSource = game::exe::fn::widget::setTextSource, kIconOfUnit = game::exe::fn::hud::iconOfUnit, kIsNear = game::exe::fn::hud::isNear, kFindChild = game::exe::fn::widget::findChild;
 }  // namespace fn
 constexpr Colour kWhite{1, 1, 1, 1}, kGrey{0.5f, 0.5f, 0.5f, 1};
 constexpr Vec2 kNormalCorner{0.035416f, 0.077778f}, kBigCorner{0.053124f, 0.116666995f}, kSmallCorner{0.017708f, 0.038889f};

@@ -1,6 +1,7 @@
 // xai9d4e30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9d4e30e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9d4e30e {
 namespace {
@@ -522,6 +523,14 @@ x32::Rep rows[] = {
     {0x9D91D0, "auto_ai", "function_9D91D0", GAME_MEMBER(function_9D91D0)},
     {0x9D98C0, "auto_ai", "ShipAiDebug_DrawPathTree", GAME_MEMBER(ShipAiDebug_DrawPathTree)},
 };
+extern "C" const x32::Fn k3a_009D4E30 = GAME_REGISTERS(BotTask_MakeTorpedo); extern "C" void k3_009D4E30(x32::Cpu& c) { k3a_009D4E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D5EB0 = GAME_MEMBER(ShipAiPathNode_ObserverDestructBody); extern "C" void k3_009D5EB0(x32::Cpu& c) { k3a_009D5EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D60F0 = GAME_MEMBER(ShipAiObserverMember_DestructBody); extern "C" void k3_009D60F0(x32::Cpu& c) { k3a_009D60F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D66B0 = GAME_MEMBER(PassSideMessage_Construct); extern "C" void k3_009D66B0(x32::Cpu& c) { k3a_009D66B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D98C0 = GAME_MEMBER(ShipAiDebug_DrawPathTree); extern "C" void k3_009D98C0(x32::Cpu& c) { k3a_009D98C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D5E10 = GAME_STDCALL(ShipAiDebug_ColourRecordA); extern "C" void k3_009D5E10(x32::Cpu& c) { k3a_009D5E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D8860 = GAME_MEMBER(ShipAi_ObstacleNodeSupportPoint); extern "C" void k3_009D8860(x32::Cpu& c) { k3a_009D8860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009D8A30 = GAME_MEMBER(ShipAi_ObstacleNodeClosestPoint); extern "C" void k3_009D8A30(x32::Cpu& c) { k3a_009D8A30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

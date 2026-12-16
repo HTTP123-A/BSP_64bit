@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h5cfb80_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5cfb80 {
 namespace {
@@ -28,6 +29,7 @@ void MultiChatScreen_ClearLogs(MultiChatScreen* self) {
 x32::Rep rows[] = {
     {0x5CFB80, "auto_network", "MultiChatScreen_ClearLogs", GAME_MEMBER(MultiChatScreen_ClearLogs)},
 };
+extern "C" const x32::Fn k3a_005CFB80 = GAME_MEMBER(MultiChatScreen_ClearLogs); extern "C" void k3_005CFB80(x32::Cpu& c) { k3a_005CFB80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

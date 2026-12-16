@@ -1,6 +1,7 @@
 // calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/generated.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h849f70_types.h"
 
 namespace game::h849f70 {
@@ -44,25 +45,25 @@ inline s32 LuaReader_ReadFieldOrDefault(Word self, Word a1, Word a2, Word a3, Wo
 inline s32 LuaReader_LeaveKeyThunk(Word self) { return call<s32>(0xBD7A20, self); }
 inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return call<s32>(0xBD8E20, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-template <class... A> s32 FormatToBuffer32(A... a) { return call<s32>(0x467310, 0, {Word(a)...}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+template <class... A> s32 FormatToBuffer32(A... a) { return callVia<s32>(k3_00467310, 0x467310, 0, {Word(a)...}); }
 inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE520, self, edx_, {a1, a2}); }
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
 inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
-inline s32 LandFort_SetMaster(Word self, Word a1, Word a2) { return call<s32>(0x744A20, self, {a1, a2}); }
-inline s32 Entity_PathInterfaceForKind(Word self) { return call<s32>(0x7AC9D0, self); }
-inline s32 WeaponDirector_VisitEnables(Word self, Word a1) { return call<s32>(0x836510, self, {a1}); }
-template <class... A> s32 FormatToBuffer16(A... a) { return call<s32>(0x843000, 0, {Word(a)...}); }
+inline s32 LandFort_SetMaster(Word self, Word a1, Word a2) { return callVia<s32>(k3_00744A20, 0x744A20, self, {a1, a2}); }
+inline s32 Entity_PathInterfaceForKind(Word self) { return callVia<s32>(k3_007AC9D0, 0x7AC9D0, self); }
+inline s32 WeaponDirector_VisitEnables(Word self, Word a1) { return callVia<s32>(k3_00836510, 0x836510, self, {a1}); }
+template <class... A> s32 FormatToBuffer16(A... a) { return callVia<s32>(k3_00843000, 0x843000, 0, {Word(a)...}); }
 inline s32 function_848150(Word self, Word a1) { return call<s32>(0x848150, self, {a1}); }
-inline s32 function_849170(Word self, Word a1) { return call<s32>(0x849170, self, {a1}); }
+inline s32 function_849170(Word self, Word a1) { return callVia<s32>(k3_00849170, 0x849170, self, {a1}); }
 inline s32 function_849280(Word self, Word a1) { return call<s32>(0x849280, self, {a1}); }
 inline s32 function_8499A0(Word self, Word a1) { return call<s32>(0x8499A0, self, {a1}); }
-inline Object_9* SceneProperty_GetStringValue(Word self) { return call<Object_9*>(0x8F0DF0, self); }
+inline Object_9* SceneProperty_GetStringValue(Word self) { return callVia<Object_9*>(k3_008F0DF0, 0x8F0DF0, self); }
 inline Object_9* SceneProperty_GetValueText(Word self) { return call<Object_9*>(0x8F0E20, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
-inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return call<s32>(0x9238A0, self, {a1}); }
-inline LandFort* EntityRegistry_FindEntityByName(Word self, Word a1) { return call<LandFort*>(0x925A90, self, {a1}); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
+inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, 0x9238A0, self, {a1}); }
+inline LandFort* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<LandFort*>(k3_00925A90, 0x925A90, self, {a1}); }
 inline s32 Unit_ReadCommonLuaProperties(Word self) { return call<s32>(0x95E5B0, self); }
 inline Shipyard* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Shipyard*>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }

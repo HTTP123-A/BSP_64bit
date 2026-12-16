@@ -12,9 +12,13 @@
 namespace x32 {
 void time_calls_install();                                                // time_calls.cpp
 void count_calls_install();                                               // count_calls.cpp
+void capture_calls_install();                                             // capture_calls.cpp (fault sim capture, off without boot\capture_calls.txt)
 void ship_wake_install();                                                 // own/fx/ship_wake.cpp: wraps 0x4C40A0 (ship list for the wake), off unless [ship_wake] enabled=1
 void ship_wake_none() {}
 #pragma comment(linker, "/alternatename:?ship_wake_install@x32@@YAXXZ=?ship_wake_none@x32@@YAXXZ")   // a clean.lib without the module still links
+void k3_check();                                                         // own/shared/k3_direct.cpp (k3/k3gen.py): K3_BYPASS lines for direct C++ -> C++ calls
+void k3_none() {}
+#pragma comment(linker, "/alternatename:?k3_check@x32@@YAXXZ=?k3_none@x32@@YAXXZ")   // a clean.lib without the module still links
 void hooks_to_table();                                                    // ultra_x64.cpp: runs the Install() functions of dll\features and registers what they hook
 static Rep* g_rep;                                                        // newest first
 Rep::Rep(u32 v, const char* m, const char* n, Fn f) : va(v), module(m), name(n), fn(f), next(g_rep) { g_rep = this; }
@@ -25,10 +29,18 @@ bool rep_has(u32 va) { for (Rep* r = g_rep; r; r = r->next) if (r->va == va) ret
 static const std::map<std::string, int>& switches() {
     static const auto all = [] { std::map<std::string, int> sw; if (FILE* f = _fsopen("clean\\replace.ini", "r", 0x40)) { char l[200], k[100]; int v; while (fgets(l, sizeof l, f)) if (l[0] != ';' && sscanf_s(l, " %99[^= ] = %d", k, 100u, &v) == 2) sw[k] = v; fclose(f); } return sw; }(); return all;
 }
+// A row that moved from a module of BSP_Source to our own C++ (modules.json "moved", written by port.py into the wrap of the old module) keeps the
+// switch of the module it came from: a replace.ini that never heard of the new module runs it as before. Its own lines (ADDRESS:new, new) still win.
+static std::map<u32, const char*>& came_from() { static std::map<u32, const char*> m; return m; }
+void rep_came_from(u32 va, const char* module) { came_from()[va] = module; }
+bool rep_switched_off(const char* module) { auto& sw = switches(); const auto i = sw.find(module); return i != sw.end() && i->second == 0; }   // "module=0" written in replace.ini (16/12: Install() of dll\\features follows it)
 bool rep_on(const char* module, u32 va) {
-    char h[16], one[100]; snprintf(h, sizeof h, "%08X", va); snprintf(one, sizeof one, "%s:%s", h, module); auto& sw = switches();
+    char h[16], one[100], old[100]; snprintf(h, sizeof h, "%08X", va); snprintf(one, sizeof one, "%s:%s", h, module); auto& sw = switches();
+    const auto from = va ? came_from().find(va) : came_from().end();
+    const char* before = from != came_from().end() ? from->second : "";
+    snprintf(old, sizeof old, "%s:%s", h, before);
     // "00B156C0:render_scene=0": two texts for one address, only the one of this module is meant
-    for (const char* k : {va ? (const char*)one : "", va ? (const char*)h : "", module, "all"}) if (auto i = sw.find(k); i != sw.end()) return i->second != 0;
+    for (const char* k : {va ? (const char*)one : "", va ? (const char*)h : "", module, *before ? (const char*)old : "", before, "all"}) if (*k) if (auto i = sw.find(k); i != sw.end()) return i->second != 0;
     return false;                                                         // no line, or no replace.ini at all: the translated function
 }
 // at a STOP: which of our functions are on the host stack, the innermost first. tests/boot/train.py reads this line and switches the first one off
@@ -76,8 +88,10 @@ void replace_install() {
     for (auto& [va, s] : seen) off += s == 1;
     std::string l; for (auto& [m, k] : per) l += m + " " + std::to_string(k) + "  ";
     if (on) glog("clean C++ on: %s", l.c_str());
+    k3_check();                                                           // after every row and hook is in, before time/count wraps
     time_calls_install();
     count_calls_install();
+    capture_calls_install();
     ship_wake_install();
     glog("clean C++: %u functions on, %u off, %u refused, %u older versions not used", on, off, failed, older);
 }

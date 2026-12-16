@@ -1,6 +1,7 @@
 // xai9c31b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9c31b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xai9c31b0e {
@@ -156,6 +157,10 @@ x32::Rep rows[] = {
     {0x9C3C40, "auto_ai", "BotTask_MakeMoveToForAttackMove", GAME_REGISTERS(BotTask_MakeMoveToForAttackMove)},
     {0x9C3DA0, "auto_ai", "BotTaskDiveBombApproach_RedrawAimError", GAME_MEMBER(BotTaskDiveBombApproach_RedrawAimError)},
 };
+extern "C" const x32::Fn k3a_009C33D0 = GAME_MEMBER(BotApproachMoveTo_Save); extern "C" void k3_009C33D0(x32::Cpu& c) { k3a_009C33D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009C3B10 = GAME_MEMBER(BotTaskMoveToForAttackMove_Construct); extern "C" void k3_009C3B10(x32::Cpu& c) { k3a_009C3B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009C3C40 = GAME_REGISTERS(BotTask_MakeMoveToForAttackMove); extern "C" void k3_009C3C40(x32::Cpu& c) { k3a_009C3C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009C3DA0 = GAME_MEMBER(BotTaskDiveBombApproach_RedrawAimError); extern "C" void k3_009C3DA0(x32::Cpu& c) { k3a_009C3DA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

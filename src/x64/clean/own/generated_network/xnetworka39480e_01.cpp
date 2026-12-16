@@ -1,6 +1,7 @@
 // xnetworka39480e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka39480e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka39480e {
 namespace {
@@ -310,6 +311,15 @@ x32::Rep rows[] = {
     {0xA39B10, "auto_network", "cNetworkClient_ResolvePacketSource", GAME_MEMBER(cNetworkClient_ResolvePacketSource)},
     {0xA39B80, "auto_network", "NetworkClient_Connect", GAME_MEMBER(NetworkClient_Connect)},
 };
+extern "C" const x32::Fn k3a_00A39480 = GAME_MEMBER(cNetworkConsole_RegisterKey); extern "C" void k3_00A39480(x32::Cpu& c) { k3a_00A39480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A394C0 = GAME_MEMBER(cNetworkConsole_UnregisterKey); extern "C" void k3_00A394C0(x32::Cpu& c) { k3a_00A394C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A39570 = GAME_MEMBER(cNetworkClient_Construct); extern "C" void k3_00A39570(x32::Cpu& c) { k3a_00A39570(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A39690 = GAME_MEMBER(cNetworkClient_StartSession); extern "C" void k3_00A39690(x32::Cpu& c) { k3a_00A39690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A396B0 = GAME_MEMBER(cNetworkClient_EndSession); extern "C" void k3_00A396B0(x32::Cpu& c) { k3a_00A396B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A396E0 = GAME_MEMBER(cNetworkClient_JoinRemotePlayer); extern "C" void k3_00A396E0(x32::Cpu& c) { k3a_00A396E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A39750 = GAME_MEMBER(cNetworkClient_PollCreateResult); extern "C" void k3_00A39750(x32::Cpu& c) { k3a_00A39750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A39870 = GAME_MEMBER(cNetworkClient_SendConnect); extern "C" void k3_00A39870(x32::Cpu& c) { k3a_00A39870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A39B80 = GAME_MEMBER(NetworkClient_Connect); extern "C" void k3_00A39B80(x32::Cpu& c) { k3a_00A39B80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

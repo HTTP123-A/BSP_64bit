@@ -1,6 +1,7 @@
 // xships82b970e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships82b970e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships82b970e {
 namespace {
@@ -273,6 +274,11 @@ x32::Rep rows[] = {
     {0x82D040, "auto_ships", "ShipClass_BuildBuoyancyElements", GAME_MEMBER(ShipClass_BuildBuoyancyElements)},
     {0x82D700, "auto_ships", "ShipClass_AppendModelType54Pointers_Provisional", GAME_MEMBER(ShipClass_AppendModelType54Pointers_Provisional)},
 };
+extern "C" const x32::Fn k3a_0082B970 = GAME_STDCALL(function_82B970); extern "C" void k3_0082B970(x32::Cpu& c) { k3a_0082B970(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082C790 = GAME_CDECL(function_82C790); extern "C" void k3_0082C790(x32::Cpu& c) { k3a_0082C790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082CDE0 = GAME_CDECL(function_82CDE0); extern "C" void k3_0082CDE0(x32::Cpu& c) { k3a_0082CDE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082D040 = GAME_MEMBER(ShipClass_BuildBuoyancyElements); extern "C" void k3_0082D040(x32::Cpu& c) { k3a_0082D040(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082D700 = GAME_MEMBER(ShipClass_AppendModelType54Pointers_Provisional); extern "C" void k3_0082D700(x32::Cpu& c) { k3a_0082D700(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xmission4d7d50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission4d7d50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission4d7d50e {
 namespace {
@@ -400,6 +401,9 @@ x32::Rep rows[] = {
     {0x543410, "auto_mission", "CommandBar_SetButton", GAME_MEMBER(CommandBar_SetButton)},
     {0x5828D0, "auto_mission", "identity", GAME_MEMBER(identity)},
 };
+extern "C" const x32::Fn k3a_004D7D50 = GAME_MEMBER(Game_ShowGameClosed); extern "C" void k3_004D7D50(x32::Cpu& c) { k3a_004D7D50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F1830 = GAME_MEMBER(CommandTarget_InitializeRawStorage); extern "C" void k3_004F1830(x32::Cpu& c) { k3a_004F1830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00521EA0 = GAME_MEMBER(CommandTarget_ResolveObject); extern "C" void k3_00521EA0(x32::Cpu& c) { k3a_00521EA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

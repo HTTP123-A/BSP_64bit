@@ -1,6 +1,7 @@
 // xshared425b80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared425b80e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared425b80e {
@@ -104,6 +105,12 @@ x32::Rep rows[] = {
     {0x42B0F0, "auto_mixed", "function_42B0F0", GAME_MEMBER(function_42B0F0)},
     {0x42B490, "auto_mixed", "Matrix_SetRotationYNegated", GAME_MEMBER(Matrix_SetRotationYNegated)},
 };
+extern "C" const x32::Fn k3a_00427110 = GAME_MEMBER(NativeStringVector_Resize); extern "C" void k3_00427110(x32::Cpu& c) { k3a_00427110(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00428D10 = GAME_MEMBER(BitCursor_ReadUnsignedDword); extern "C" void k3_00428D10(x32::Cpu& c) { k3a_00428D10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00428D70 = GAME_MEMBER(BitCursor_ReadBoolean); extern "C" void k3_00428D70(x32::Cpu& c) { k3a_00428D70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042B490 = GAME_MEMBER(Matrix_SetRotationYNegated); extern "C" void k3_0042B490(x32::Cpu& c) { k3a_0042B490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00427AC0 = GAME_MEMBER(NativeStringVector_Size); extern "C" void k3_00427AC0(x32::Cpu& c) { k3a_00427AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042AE80 = GAME_MEMBER(Vector3f_DivideByScalarInPlace); extern "C" void k3_0042AE80(x32::Cpu& c) { k3a_0042AE80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

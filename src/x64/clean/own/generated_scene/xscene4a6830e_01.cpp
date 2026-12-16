@@ -1,6 +1,7 @@
 // xscene4a6830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4a6830e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4a6830e {
 namespace {
@@ -325,6 +326,10 @@ x32::Rep rows[] = {
     {0x4BF930, "auto_scene", "SceneRecordList_DestroyAll", GAME_MEMBER(SceneRecordList_DestroyAll)},
     {0x4C5820, "auto_scene", "Library_CaseInsensitiveStringIntMapLowerBound", GAME_MEMBER(Library_CaseInsensitiveStringIntMapLowerBound)},
 };
+extern "C" const x32::Fn k3a_004B01E0 = GAME_MEMBER(SoldierRegistryNode_Initialize); extern "C" void k3_004B01E0(x32::Cpu& c) { k3a_004B01E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BC120 = GAME_MEMBER(World_FirstBoxEdgeCrossing); extern "C" void k3_004BC120(x32::Cpu& c) { k3a_004BC120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BF930 = GAME_MEMBER(SceneRecordList_DestroyAll); extern "C" void k3_004BF930(x32::Cpu& c) { k3a_004BF930(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BE940 = GAME_MEMBER(LinkedList_NthNode); extern "C" void k3_004BE940(x32::Cpu& c) { k3a_004BE940(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

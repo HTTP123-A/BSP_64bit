@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "h9a2440_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9a2440 {
 namespace {
@@ -17,6 +18,7 @@ void BotApproachCloseToShip_DestructBody(BotApproachCloseToShip* self) {
 x32::Rep rows[] = {
     {0x9A2440, "auto_ai", "BotApproachCloseToShip_DestructBody", GAME_MEMBER(BotApproachCloseToShip_DestructBody)},
 };
+extern "C" const x32::Fn k3a_009A2440 = GAME_MEMBER(BotApproachCloseToShip_DestructBody); extern "C" void k3_009A2440(x32::Cpu& c) { k3a_009A2440(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

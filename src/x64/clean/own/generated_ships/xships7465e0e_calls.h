@@ -1,6 +1,7 @@
 // xships7465e0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships7465e0e_types.h"
 
 namespace game::xships7465e0e {
@@ -8,10 +9,10 @@ constexpr u32 kImport_InterlockedDecrement = 0xCE2220;   // import
 namespace exe {
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
 inline s32 RetainedReference_Assign(Word self, Word a1) { return call<s32>(0x4845D0, self, {a1}); }
-inline s32 SessionMessage_LANDFORT_EFFECT_ConstructWithPoint(Word self, Word a1, Word a2) { return call<s32>(0x7448B0, self, {a1, a2}); }
+inline s32 SessionMessage_LANDFORT_EFFECT_ConstructWithPoint(Word self, Word a1, Word a2) { return callVia<s32>(k3_007448B0, 0x7448B0, self, {a1, a2}); }
 inline s32 function_744C40(Word self, Word a1) { return call<s32>(0x744C40, self, {a1}); }
 inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x77C2A0, self, {a1, a2, a3}); }
 inline s32 PointEffect_StopChildren(Word self) { return call<s32>(0x867B10, self); }
-inline s32 PointEffect_Create(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5) { return callRegisters<s32>(0x8689C0, self, edx_, {a1, a2, a3, a4, a5}); }
+inline s32 PointEffect_Create(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5) { return callRegistersVia<s32>(k3_008689C0, 0x8689C0, self, edx_, {a1, a2, a3, a4, a5}); }
 }
 }

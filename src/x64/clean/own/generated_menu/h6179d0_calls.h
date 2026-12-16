@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h6179d0_types.h"
 
 namespace game::h6179d0 {
@@ -15,7 +16,7 @@ inline Ref<Object_4>& g_E198C4 = global<Ref<Object_4>>(0xE198C4);
 namespace exe {
 inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(0xAA7E00, self, {a1, a2}); }
 inline GuiWidget* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiWidget*>(0xAAB4C0, self, {a1}); }
-inline s32 GuiIcon_AddState(Word self, Word a1, Word a2) { return call<s32>(0xAB64C0, self, {a1, a2}); }
+inline s32 GuiIcon_AddState(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AB64C0, 0xAB64C0, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD1510, self, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
@@ -24,6 +25,6 @@ inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(0
 inline String* NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<String*>(0x43C130, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32* STL_Map_Subscript(Word self, Word a1) { return call<s32*>(0x6170F0, self, {a1}); }
 inline u16* STL_StringMapCI_Subscript(Word self, Word a1) { return call<u16*>(0x617870, self, {a1}); }
-inline s32 HudRadialIcon_SetLargeIconAlpha(Word a1, Word a2) { return call<s32>(0x65E870, 0, {a1, a2}); }
+inline s32 HudRadialIcon_SetLargeIconAlpha(Word a1, Word a2) { return callVia<s32>(k3_0065E870, 0x65E870, 0, {a1, a2}); }
 }
 }

@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9ac0b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9ac0b0 {
 namespace {
@@ -20,6 +21,7 @@ float BotApproachKamikaze_DistanceToAimPoint(BotApproachKamikaze* self) {
 x32::Rep rows[] = {
     {0x9AC0B0, "auto_ai", "BotApproachKamikaze_DistanceToAimPoint", GAME_MEMBER(BotApproachKamikaze_DistanceToAimPoint)},
 };
+extern "C" const x32::Fn k3a_009AC0B0 = GAME_MEMBER(BotApproachKamikaze_DistanceToAimPoint); extern "C" void k3_009AC0B0(x32::Cpu& c) { k3a_009AC0B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

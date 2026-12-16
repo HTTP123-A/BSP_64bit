@@ -1,6 +1,7 @@
 // xsave410730e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave410730e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsave410730e {
@@ -139,6 +140,8 @@ x32::Rep rows[] = {
     {0x437490, "auto_save", "ProfileCheckpointRecord_CopyConstruct", GAME_MEMBER(ProfileCheckpointRecord_CopyConstruct)},
     {0x437E10, "auto_save", "VehicleClassRegistry_Construct", GAME_MEMBER(VehicleClassRegistry_Construct)},
 };
+extern "C" const x32::Fn k3a_004107B0 = GAME_MEMBER(ArchiveWriterRef_Destroy); extern "C" void k3_004107B0(x32::Cpu& c) { k3a_004107B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00437490 = GAME_MEMBER(ProfileCheckpointRecord_CopyConstruct); extern "C" void k3_00437490(x32::Cpu& c) { k3a_00437490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

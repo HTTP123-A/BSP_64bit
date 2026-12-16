@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h540d50_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h540d50 {
 namespace {
@@ -78,6 +79,7 @@ void HudFreeCameraScreen_BindSettings(HudFreeCameraScreen* self) {
 x32::Rep rows[] = {
     {0x540D50, "auto_menu", "HudFreeCameraScreen_BindSettings", GAME_MEMBER(HudFreeCameraScreen_BindSettings)},
 };
+extern "C" const x32::Fn k3a_00540D50 = GAME_MEMBER(HudFreeCameraScreen_BindSettings); extern "C" void k3_00540D50(x32::Cpu& c) { k3a_00540D50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

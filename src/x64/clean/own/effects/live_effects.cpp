@@ -1,5 +1,6 @@
 // live_effects.cpp - the list of all effects in the world, how an effect is made, and how its parts are found and stopped.
 #include "effect_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace effects {
 namespace {
@@ -202,6 +203,12 @@ x32::Rep rows[] = {
     {0x8685E0, "effect_list", "createAt", GAME_REGISTERS(createAt)},
     {0x8689C0, "effect_list", "createOn", GAME_REGISTERS(createOn)},
 };
+extern "C" const x32::Fn k3a_00866A10 = GAME_MEMBER(addJob); extern "C" void k3_00866A10(x32::Cpu& c) { k3a_00866A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00866B00 = GAME_MEMBER(removeJob); extern "C" void k3_00866B00(x32::Cpu& c) { k3a_00866B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00866CD0 = GAME_MEMBER(partNamed); extern "C" void k3_00866CD0(x32::Cpu& c) { k3a_00866CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008673B0 = GAME_MEMBER(endEffect); extern "C" void k3_008673B0(x32::Cpu& c) { k3a_008673B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008685E0 = GAME_REGISTERS(createAt); extern "C" void k3_008685E0(x32::Cpu& c) { k3a_008685E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008689C0 = GAME_REGISTERS(createOn); extern "C" void k3_008689C0(x32::Cpu& c) { k3a_008689C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

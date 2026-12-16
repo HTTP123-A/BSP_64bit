@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "hb24510_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb24510 {
 namespace {
@@ -26,6 +27,7 @@ void FUN(Renderer* self, s32 arg1, s32 arg2, s32 arg3) {
 x32::Rep rows[] = {
     {0xB24510, "auto_render", "FUN", GAME_MEMBER(FUN)},
 };
+extern "C" const x32::Fn k3a_00B24510 = GAME_MEMBER(FUN); extern "C" void k3_00B24510(x32::Cpu& c) { k3a_00B24510(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

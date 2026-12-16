@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h920690_types.h"
 
 namespace game::h920690 {
@@ -12,7 +13,7 @@ inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(0x4260B0,
 inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(0x4261A0, self, {a1, a2}); }
 inline s32 NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<s32>(0x4263B0, self, {a1, a2}); }
 inline s32 NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x469840, self, {a1, a2, a3}); }
-inline u8 NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return call<u8>(0x553C80, self, {a1, a2}); }
-inline Object_5* STL_MissionScoreMap_Index(Word self, Word a1) { return call<Object_5*>(0x594A70, self, {a1}); }
+inline u8 NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<u8>(k3_00553C80, 0x553C80, self, {a1, a2}); }
+inline Object_5* STL_MissionScoreMap_Index(Word self, Word a1) { return callVia<Object_5*>(k3_00594A70, 0x594A70, self, {a1}); }
 }
 }

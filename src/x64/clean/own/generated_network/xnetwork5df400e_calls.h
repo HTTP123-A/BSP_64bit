@@ -1,6 +1,7 @@
 // xnetwork5df400e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetwork5df400e_types.h"
 
 namespace game::xnetwork5df400e {
@@ -43,35 +44,35 @@ inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, s
 inline LuaObject* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<LuaObject*>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline GuiListbox* NativeString_DestroyStorage(Word self) { return call<GuiListbox*>(0x41DD20, self); }
+inline GuiListbox* NativeString_DestroyStorage(Word self) { return callVia<GuiListbox*>(k3_0041DD20, 0x41DD20, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline s32 NativeString_Append(Word self, Word a1) { return call<s32>(0x425E10, self, {a1}); }
-inline s32 NativeString_CopyConstruct(Word self, Word a1) { return call<s32>(0x426060, self, {a1}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, 0x425E10, self, {a1}); }
+inline s32 NativeString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00426060, 0x426060, self, {a1}); }
 inline LuaObject* STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<LuaObject*>(0x450540, self, {a1}); }
-inline Object_17* function_4B4E60(Word self, Word a1) { return call<Object_17*>(0x4B4E60, self, {a1}); }
+inline Object_17* function_4B4E60(Word self, Word a1) { return callVia<Object_17*>(k3_004B4E60, 0x4B4E60, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
 inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return call<s32>(0x557BC0, self, {a1}); }
-inline s32* function_5732C0(Word self, Word a1) { return call<s32*>(0x5732C0, self, {a1}); }
-inline s32 function_575E80(Word self, Word a1) { return call<s32>(0x575E80, self, {a1}); }
+inline s32* function_5732C0(Word self, Word a1) { return callVia<s32*>(k3_005732C0, 0x5732C0, self, {a1}); }
+inline s32 function_575E80(Word self, Word a1) { return callVia<s32>(k3_00575E80, 0x575E80, self, {a1}); }
 inline s32 MultiLobbyOptionRegistry_GetSingleton(Word self) { return call<s32>(0x576B10, self); }
 inline s32 function_5D4AD0(Word self) { return call<s32>(0x5D4AD0, self); }
 inline LobbyMapEntry* function_5D4E70(Word self) { return call<LobbyMapEntry*>(0x5D4E70, self); }
-inline s32 MenuRecords_FindForEntryKind(Word self) { return call<s32>(0x5D7070, self); }
-inline s32 function_5D86B0() { return call<s32>(0x5D86B0, 0); }
-inline s32 function_5DA4C0() { return call<s32>(0x5DA4C0, 0); }
-inline s32 LobbyMapEntry_Destruct(Word self) { return call<s32>(0x5DACA0, self); }
+inline s32 MenuRecords_FindForEntryKind(Word self) { return callVia<s32>(k3_005D7070, 0x5D7070, self); }
+inline s32 function_5D86B0() { return callVia<s32>(k3_005D86B0, 0x5D86B0, 0); }
+inline s32 function_5DA4C0() { return callVia<s32>(k3_005DA4C0, 0x5DA4C0, 0); }
+inline s32 LobbyMapEntry_Destruct(Word self) { return callVia<s32>(k3_005DACA0, 0x5DACA0, self); }
 inline s32 LobbyMapEntry_CopyConstruct(Word self, Word a1) { return call<s32>(0x5DAF10, self, {a1}); }
-inline s32 function_5DEF80(Word a1, Word a2, Word a3) { return call<s32>(0x5DEF80, 0, {a1, a2, a3}); }
-inline LobbyMapEntry* function_5DF0F0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<LobbyMapEntry*>(0x5DF0F0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 function_5DEF80(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005DEF80, 0x5DEF80, 0, {a1, a2, a3}); }
+inline LobbyMapEntry* function_5DF0F0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<LobbyMapEntry*>(k3_005DF0F0, 0x5DF0F0, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_5DF3D0(Word a1, Word a2, Word a3) { return call<s32>(0x5DF3D0, 0, {a1, a2, a3}); }
-inline s32 function_5DF400(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x5DF400, self, edx_, {a1, a2, a3, a4}); }
-inline LobbyMapEntry* function_5E09A0(Word self, Word a1, Word a2, Word a3) { return call<LobbyMapEntry*>(0x5E09A0, self, {a1, a2, a3}); }
-inline s32 function_5E09E0(Word a1, Word a2) { return call<s32>(0x5E09E0, 0, {a1, a2}); }
+inline s32 function_5DF400(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_005DF400, 0x5DF400, self, edx_, {a1, a2, a3, a4}); }
+inline LobbyMapEntry* function_5E09A0(Word self, Word a1, Word a2, Word a3) { return callVia<LobbyMapEntry*>(k3_005E09A0, 0x5E09A0, self, {a1, a2, a3}); }
+inline s32 function_5E09E0(Word a1, Word a2) { return callVia<s32>(k3_005E09E0, 0x5E09E0, 0, {a1, a2}); }
 inline LobbyMapEntry* function_5E0A90(Word self, Word a1, Word a2, Word a3) { return call<LobbyMapEntry*>(0x5E0A90, self, {a1, a2, a3}); }
 inline s32 function_5E11F0(Word self, Word a1) { return call<s32>(0x5E11F0, self, {a1}); }
-inline s32 MultiGameLobby_LoadWeatherTable(Word self) { return call<s32>(0x5E12A0, self); }
+inline s32 MultiGameLobby_LoadWeatherTable(Word self) { return callVia<s32>(k3_005E12A0, 0x5E12A0, self); }
 }
 }

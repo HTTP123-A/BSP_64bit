@@ -1,7 +1,7 @@
 # gui_pops.py : the bytes every adapter of gui_cpp / effect_cpp / anim_cpp / lua_cpp takes from the guest stack = the "ret N" of the exe's function (read from its code)
 import os, subprocess, sys
 T = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(T); N = ['gui_cpp', 'effect_cpp', 'anim_cpp', 'lua_cpp', 'weapon_cpp', 'camera64', 'gui_call']
-H = os.environ.get('GUI_HARNESS', r'C:\Users\ngqua\AppData\Local\Temp\claude\s\815193330760\scratchpad\wt_gui\tools\harness'); sys.path[:0] = [H, C]
+H = os.environ.get('GUI_HARNESS', r'C:\BSP\scratch\wt_gui\tools\harness'); sys.path[:0] = [H, C]
 import gui_fuzz as F
 r = subprocess.run([sys.executable, T + '/build.py', 'gui_reg', C + '/entry.cpp', C + '/replace.cpp'] + sys.argv[1:] + [C + f'/obj/{n}.obj' for n in N], capture_output=True, text=True)
 if r.returncode: sys.exit(r.stdout + r.stderr)

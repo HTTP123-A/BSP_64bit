@@ -1,6 +1,7 @@
 // xscene972f00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene972f00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene972f00e {
 namespace {
@@ -251,6 +252,12 @@ x32::Rep rows[] = {
     {0x98A3D0, "auto_scene", "SpatialIndex_UnregisterNodeCells", GAME_REGISTERS(SpatialIndex_UnregisterNodeCells)},
     {0x98A4C0, "auto_scene", "SpatialIndex_RemoveLooseNode", GAME_REGISTERS(SpatialIndex_RemoveLooseNode)},
 };
+extern "C" const x32::Fn k3a_00973BA0 = GAME_MEMBER(EntityWarning_ConstructBase); extern "C" void k3_00973BA0(x32::Cpu& c) { k3a_00973BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00974150 = GAME_MEMBER(EntityWarning_ConstructWithId); extern "C" void k3_00974150(x32::Cpu& c) { k3a_00974150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098A2C0 = GAME_MEMBER(SpatialNode_DetachFromParent); extern "C" void k3_0098A2C0(x32::Cpu& c) { k3a_0098A2C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098A310 = GAME_REGISTERS(SpatialIndex_RegisterNodeCells); extern "C" void k3_0098A310(x32::Cpu& c) { k3a_0098A310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098A3D0 = GAME_REGISTERS(SpatialIndex_UnregisterNodeCells); extern "C" void k3_0098A3D0(x32::Cpu& c) { k3a_0098A3D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098A4C0 = GAME_REGISTERS(SpatialIndex_RemoveLooseNode); extern "C" void k3_0098A4C0(x32::Cpu& c) { k3a_0098A4C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

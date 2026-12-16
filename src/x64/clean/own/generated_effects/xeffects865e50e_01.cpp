@@ -1,6 +1,7 @@
 // xeffects865e50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects865e50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects865e50e {
 namespace {
@@ -274,6 +275,10 @@ x32::Rep rows[] = {
     {0x8788D0, "auto_effects", "copy_backward_native_damageable_fake_effect_rows", GAME_CDECL(copy_backward_native_damageable_fake_effect_rows)},
     {0x878C40, "auto_effects", "fill_native_damageable_fake_effect_rows", GAME_CDECL(fill_native_damageable_fake_effect_rows)},
 };
+extern "C" const x32::Fn k3a_00871BD0 = GAME_STDCALL(ParticleResourceCache_GetSingleton); extern "C" void k3_00871BD0(x32::Cpu& c) { k3a_00871BD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00878820 = GAME_CDECL(copy_native_damageable_fake_effect_rows); extern "C" void k3_00878820(x32::Cpu& c) { k3a_00878820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008788D0 = GAME_CDECL(copy_backward_native_damageable_fake_effect_rows); extern "C" void k3_008788D0(x32::Cpu& c) { k3a_008788D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00878C40 = GAME_CDECL(fill_native_damageable_fake_effect_rows); extern "C" void k3_00878C40(x32::Cpu& c) { k3a_00878C40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

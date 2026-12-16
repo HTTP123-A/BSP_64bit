@@ -1,12 +1,14 @@
 // convex_file.cpp - the solid of a unit part, read from its model file: the corners, and around them the box.
 #include "physics.h"
+#include "../exe/addresses.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::physics {
 namespace {
-constexpr u32 kReadNumber = 0xBE9A80, kReadFloat = 0xBE9A60;              // File* (File, u32* / float*)
-constexpr u32 kStartResource = 0xB868B0, kEndResource = 0xB86890, kEndHull = 0xC37450;
-constexpr u32 kCornerTable = 0xCFB69C, kSideTable = 0xCFB6A0, kSolidTable = 0xCFB6A4, kKinds = 0xE19A98, kKindsEnd = 0xE19AA4;
-constexpr u32 kParserInUse = 0xE19A90, kParserTable = 0xCFD7D0, kParserBaseTable = 0xCE3818;
+constexpr u32 kReadNumber = ::game::exe::fn::physics::readNumber, kReadFloat = ::game::exe::fn::physics::readFloat;              // File* (File, u32* / float*)
+constexpr u32 kStartResource = ::game::exe::fn::physics::startResource, kEndResource = ::game::exe::fn::physics::endResource, kEndHull = ::game::exe::fn::physics::endHull;
+constexpr u32 kCornerTable = ::game::exe::vtable::Corner, kSideTable = ::game::exe::vtable::Side, kSolidTable = ::game::exe::vtable::Solid, kKinds = ::game::exe::var::physics::kinds, kKindsEnd = ::game::exe::var::physics::kindsEnd;
+constexpr u32 kParserInUse = ::game::exe::var::physics::parserInUse, kParserTable = ::game::exe::vtable::Parser, kParserBaseTable = ::game::exe::vtable::NoTable;
 
 using Shorts = Ref<u16>;
 struct Corner { u32 table; Vec3 place; Shorts sides, edges, corners; u16 count, unused; };
@@ -154,6 +156,7 @@ static x32::Rep rows[] = {
     {0x7163C0, "convex_file", "delete_parser", GAME_MEMBER(deleteParser)},
     {0x716220, "convex_file", "delete_parser_from_base", GAME_MEMBER(deleteParserFromBase)},
 };
+extern "C" const x32::Fn k3a_006FAA20 = GAME_REGISTERS(readVectors); extern "C" void k3_006FAA20(x32::Cpu& c) { k3a_006FAA20(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_physics_convex_file() { return registered; }
 }  // namespace game::physics

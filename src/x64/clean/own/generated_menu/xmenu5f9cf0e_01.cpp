@@ -1,6 +1,7 @@
 // xmenu5f9cf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5f9cf0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu5f9cf0e {
 namespace {
@@ -487,6 +488,15 @@ x32::Rep rows[] = {
     {0x5FD790, "auto_menu", "HintDefinition_CopyConstruct", GAME_MEMBER(HintDefinition_CopyConstruct)},
     {0x5FD890, "auto_menu", "HudPauseScreen_ShowPage", GAME_MEMBER(HudPauseScreen_ShowPage)},
 };
+extern "C" const x32::Fn k3a_005F9CF0 = GAME_STDCALL(HudOrder_ResolveReturnToBase); extern "C" void k3_005F9CF0(x32::Cpu& c) { k3a_005F9CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FA9F0 = GAME_STDCALL(HudOrder_Regroup); extern "C" void k3_005FA9F0(x32::Cpu& c) { k3a_005FA9F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FAAE0 = GAME_STDCALL(HudOrder_Attack); extern "C" void k3_005FAAE0(x32::Cpu& c) { k3a_005FAAE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FACB0 = GAME_STDCALL(HudOrder_LeaveUnit); extern "C" void k3_005FACB0(x32::Cpu& c) { k3a_005FACB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FCF50 = GAME_MEMBER(function_5FCF50); extern "C" void k3_005FCF50(x32::Cpu& c) { k3a_005FCF50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FD4B0 = GAME_MEMBER(function_5FD4B0); extern "C" void k3_005FD4B0(x32::Cpu& c) { k3a_005FD4B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FD650 = GAME_MEMBER(function_5FD650); extern "C" void k3_005FD650(x32::Cpu& c) { k3a_005FD650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FD890 = GAME_MEMBER(HudPauseScreen_ShowPage); extern "C" void k3_005FD890(x32::Cpu& c) { k3a_005FD890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FD220 = GAME_MEMBER(function_5FD220); extern "C" void k3_005FD220(x32::Cpu& c) { k3a_005FD220(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

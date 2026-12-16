@@ -1,3 +1,4 @@
 ai_rules	on	tested, 172 functions; equal in made-up battles; three recorded campaign missions had no call of them, they belong to skirmish
 ai_ships	on	tested, 106 functions; flown in five missions (TRAIN3); all differences examined by hand, no real fault found; 19 functions without a usable random state
+ai_ship_drive	off	0x9F3F80 (lane E step 4): replaces the vendor module shipdrive; proof tests/ai/drive_test.cpp
 ai_targets	on	tested, 18 functions; on in the configuration of TRAIN3; 2 differ only in the number of questions to the game

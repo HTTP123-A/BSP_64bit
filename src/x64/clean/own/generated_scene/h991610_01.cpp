@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h991610_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h991610 {
 namespace {
@@ -22,6 +23,7 @@ char function_991610(s32 ios, s32 letter) {
 x32::Rep rows[] = {
     {0x991610, "auto_scene", "function_991610", GAME_MEMBER(function_991610)},
 };
+extern "C" const x32::Fn k3a_00991610 = GAME_MEMBER(function_991610); extern "C" void k3_00991610(x32::Cpu& c) { k3a_00991610(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h4d8c00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4d8c00 {
 namespace {
@@ -18,6 +19,7 @@ void GameInputContexts_SetLevel4Set(GameInputContexts* self, s32) {             
 x32::Rep rows[] = {
     {0x4D8C00, "auto_camera_and_input", "GameInputContexts_SetLevel4Set", GAME_CDECL(GameInputContexts_SetLevel4Set)},
 };
+extern "C" const x32::Fn k3a_004D8C00 = GAME_CDECL(GameInputContexts_SetLevel4Set); extern "C" void k3_004D8C00(x32::Cpu& c) { k3a_004D8C00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

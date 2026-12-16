@@ -1,6 +1,7 @@
 // xsave7db430e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsave7db430e_types.h"
 
 namespace game::xsave7db430e {
@@ -32,16 +33,16 @@ constexpr u32 kText_wings = 0xD06B54;   // "wings"
 namespace exe {
 inline s32 ArchiveReaderRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD4FE0, self, {a1, a2, a3}); }
 inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD5010, self, {a1, a2, a3}); }
-inline s32 ArchiveReaderRef_Destroy(Word self) { return call<s32>(0x410630, self); }
-inline s32 ArchiveWriterRef_Destroy(Word self) { return call<s32>(0x4107B0, self); }
-inline s32 PlaneFlightController_RefreshBodyFrame(Word self) { return call<s32>(0x7D9C10, self); }
-inline s32 PlaneFlightController_BodyToWorldVelocity(Word self) { return call<s32>(0x7D9C80, self); }
-inline s32 ActuatorChannel_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7DE880, self, {a1, a2, a3}); }
-inline s32 ActuatorChannel_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7DE900, self, {a1, a2, a3}); }
+inline s32 ArchiveReaderRef_Destroy(Word self) { return callVia<s32>(k3_00410630, 0x410630, self); }
+inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, 0x4107B0, self); }
+inline s32 PlaneFlightController_RefreshBodyFrame(Word self) { return callVia<s32>(k3_007D9C10, 0x7D9C10, self); }
+inline s32 PlaneFlightController_BodyToWorldVelocity(Word self) { return callVia<s32>(k3_007D9C80, 0x7D9C80, self); }
+inline s32 ActuatorChannel_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007DE880, 0x7DE880, self, {a1, a2, a3}); }
+inline s32 ActuatorChannel_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007DE900, 0x7DE900, self, {a1, a2, a3}); }
 inline s32 ActuatorBlock_PushPartAnimFrame(Word self) { return call<s32>(0x7DE9A0, self); }
-inline s32 PlaneLerpValue_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7E0740, self, {a1, a2, a3}); }
-inline s32 PlaneLerpValue_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7E07E0, self, {a1, a2, a3}); }
-inline s32 PlaneLerpPair_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7E08B0, self, {a1, a2, a3}); }
-inline s32 PlaneTimedFlag_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7E0A10, self, {a1, a2, a3}); }
+inline s32 PlaneLerpValue_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0740, 0x7E0740, self, {a1, a2, a3}); }
+inline s32 PlaneLerpValue_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E07E0, 0x7E07E0, self, {a1, a2, a3}); }
+inline s32 PlaneLerpPair_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E08B0, 0x7E08B0, self, {a1, a2, a3}); }
+inline s32 PlaneTimedFlag_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0A10, 0x7E0A10, self, {a1, a2, a3}); }
 }
 }

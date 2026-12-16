@@ -1,6 +1,7 @@
 // xeffectsbc0350e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xeffectsbc0350e_types.h"
 
 namespace game::xeffectsbc0350e {
@@ -33,18 +34,18 @@ inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return call<s32>(
 inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(0xB74640, self, {a1}); }
 inline s32 NativeModelPool_ReturnCanonicalSlot(Word self) { return call<s32>(0xB748C0, self); }
 inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xB75170, self, {a1, a2, a3, a4}); }
-inline Object_9* NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return call<Object_9*>(0xB80D70, self, {a1}); }
+inline Object_9* NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return callVia<Object_9*>(k3_00B80D70, 0xB80D70, self, {a1}); }
 inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(0xB864C0, self, {a1}); }
 inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(0xB865A0, self, {a1}); }
-inline s32 WaterdropVector_Reserve(Word self, Word a1) { return call<s32>(0xBC1860, self, {a1}); }
+inline s32 WaterdropVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BC1860, 0xBC1860, self, {a1}); }
 inline s32 Waterdrops_DestructBody(Word self) { return call<s32>(0xBC1F30, self); }
-inline s32 Waterdrops_Construct(Word self) { return call<s32>(0xBC2030, self); }
+inline s32 Waterdrops_Construct(Word self) { return callVia<s32>(k3_00BC2030, 0xBC2030, self); }
 inline s32 WaterdropsPool_Free(Word self, Word a1) { return call<s32>(0xBC2880, self, {a1}); }
 inline Waterdrops* WaterdropsPool_Allocate(Word self) { return call<Waterdrops*>(0xBC2BB0, self); }
-inline CloudPlaneModel* CloudPlaneModelPool_AllocateThunk() { return call<CloudPlaneModel*>(0xBC6050, 0); }
-inline s32 CloudPlaneModel_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBC6060, self, {a1, a2, a3, a4}); }
-inline LightningModel* LightningModelPool_AllocateThunk() { return call<LightningModel*>(0xBC7450, 0); }
-inline s32 LightningModel_Construct(Word self, Word a1, Word a2) { return call<s32>(0xBC7460, self, {a1, a2}); }
+inline CloudPlaneModel* CloudPlaneModelPool_AllocateThunk() { return callVia<CloudPlaneModel*>(k3_00BC6050, 0xBC6050, 0); }
+inline s32 CloudPlaneModel_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BC6060, 0xBC6060, self, {a1, a2, a3, a4}); }
+inline LightningModel* LightningModelPool_AllocateThunk() { return callVia<LightningModel*>(k3_00BC7450, 0xBC7450, 0); }
+inline s32 LightningModel_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BC7460, 0xBC7460, self, {a1, a2}); }
 inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(0xBD2F10, self, {a1, a2}); }
 inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }

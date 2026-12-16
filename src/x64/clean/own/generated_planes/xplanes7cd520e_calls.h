@@ -1,6 +1,7 @@
 // xplanes7cd520e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xplanes7cd520e_types.h"
 
 namespace game::xplanes7cd520e {
@@ -48,8 +49,8 @@ inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
 inline float function_BFA66C(Word a1) { return callFloat(0xBFA66C, 0, {a1}); }
-inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x408120, self, {a1, a2, a3}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
+inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
 inline Matrix* Matrix_Copy4x4X87(Word self, Word a1) { return call<Matrix*>(0x4134F0, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline float Math_ClampFloatByRef(Word self, Word edx_, Word a1) { return callFloatRegisters(0x415620, self, edx_, {a1}); }
@@ -60,45 +61,45 @@ inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Wo
 inline Matrix* EntityPose_GetWorldMatrix(Word self) { return call<Matrix*>(0x42D7E0, self); }
 inline s32 SceneNode_InvalidateSubtreePose(Word self) { return call<s32>(0x42ED50, self); }
 inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(0x438B10, 0, {a1, a2}); }
-inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CC760, self, edx_, {a1, a2}); }
+inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CC760, 0x4CC760, self, edx_, {a1, a2}); }
 inline s32 STL_LegacySboString_ConstructSubstring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x4CDBE0, self, {a1, a2, a3}); }
 inline s32 STL_CheckedDwordVector_Append(Word self, Word a1) { return call<s32>(0x506DD0, self, {a1}); }
 inline s32 ProjectileShotBase_Construct(Word self) { return call<s32>(0x6E22D0, self); }
 inline s32 STL_LegacySboString_FindFirstOf(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x70F900, self, {a1, a2, a3}); }
-inline s32 PartNamedRecord_CopyLegacyName(Word self, Word a1) { return call<s32>(0x711C30, self, {a1}); }
+inline s32 PartNamedRecord_CopyLegacyName(Word self, Word a1) { return callVia<s32>(k3_00711C30, 0x711C30, self, {a1}); }
 inline s32 Model_FindNoteNode(Word self, Word a1) { return call<s32>(0x71AD50, self, {a1}); }
-inline s32 VehicleClass_ConstructBase(Word self) { return call<s32>(0x749050, self); }
-inline s32 function_77C6B0(Word self, Word a1) { return call<s32>(0x77C6B0, self, {a1}); }
+inline s32 VehicleClass_ConstructBase(Word self) { return callVia<s32>(k3_00749050, 0x749050, self); }
+inline s32 function_77C6B0(Word self, Word a1) { return callVia<s32>(k3_0077C6B0, 0x77C6B0, self, {a1}); }
 inline s32 PlaneControlState_Copy(Word self, Word a1) { return call<s32>(0x7BAAF0, self, {a1}); }
 inline s32 PlaneUnitInstance_InitControlBlock(Word self, Word a1) { return call<s32>(0x7BAF90, self, {a1}); }
-inline s32 PodArray64_Reserve(Word self, Word a1) { return call<s32>(0x7BD600, self, {a1}); }
+inline s32 PodArray64_Reserve(Word self, Word a1) { return callVia<s32>(k3_007BD600, 0x7BD600, self, {a1}); }
 inline Matrix* PlaneControlState_InitIdentity(Word self, Word a1) { return call<Matrix*>(0x7BDF50, self, {a1}); }
-inline s32 Plane_UpdatePoseDerivedState(Word self, Word a1) { return call<s32>(0x7C18B0, self, {a1}); }
-inline s32 PlaneStateRecord_Serialize(Word self, Word a1, Word a2) { return call<s32>(0x7C2AF0, self, {a1, a2}); }
-inline s32 EffectVector_Construct(Word self) { return call<s32>(0x7C4470, self); }
+inline s32 Plane_UpdatePoseDerivedState(Word self, Word a1) { return callVia<s32>(k3_007C18B0, 0x7C18B0, self, {a1}); }
+inline s32 PlaneStateRecord_Serialize(Word self, Word a1, Word a2) { return callVia<s32>(k3_007C2AF0, 0x7C2AF0, self, {a1, a2}); }
+inline s32 EffectVector_Construct(Word self) { return callVia<s32>(k3_007C4470, 0x7C4470, self); }
 inline s32 PlaneWanderer_Construct(Word self, Word a1) { return call<s32>(0x7C4560, self, {a1}); }
 inline s32 Plane_SetFlightStateUnguarded(Word self, Word edi_, Word a1, Word a2) { return callWith<s32>(0x7C78A0, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1, a2}); }
-inline s32 PlaneEngineEffectVector_Resize(Word self, Word a1) { return call<s32>(0x7C9290, self, {a1}); }
-inline s32 function_7C93B0(Word a1, Word a2, Word a3) { return call<s32>(0x7C93B0, 0, {a1, a2, a3}); }
-inline s32 PlaneEngineEffectVector_DestroyRecords(Word self) { return call<s32>(0x7CCD30, self); }
+inline s32 PlaneEngineEffectVector_Resize(Word self, Word a1) { return callVia<s32>(k3_007C9290, 0x7C9290, self, {a1}); }
+inline s32 function_7C93B0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007C93B0, 0x7C93B0, 0, {a1, a2, a3}); }
+inline s32 PlaneEngineEffectVector_DestroyRecords(Word self) { return callVia<s32>(k3_007CCD30, 0x7CCD30, self); }
 inline s32 STL_UninitFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x7CD370, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_DestroyRange_7CD3F0(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x7CD3F0, self, edx_, {a1, a2}); }
 inline s32 STL_DestroyRange(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x7CD430, self, edx_, {a1, a2}); }
-inline PlaneFxComponent* PlaneFxComponent_Construct(Word self) { return call<PlaneFxComponent*>(0x7CD520, self); }
+inline PlaneFxComponent* PlaneFxComponent_Construct(Word self) { return callVia<PlaneFxComponent*>(k3_007CD520, 0x7CD520, self); }
 inline s32 function_7CF380(Word self, Word a1) { return call<s32>(0x7CF380, self, {a1}); }
 inline PlaneUnitInstance* PlaneUnitInstance_Construct(Word self, Word a1, Word a2) { return call<PlaneUnitInstance*>(0x7CFD20, self, {a1, a2}); }
-inline s32 Node_AppendChildrenByNamePrefix(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x7D05E0, self, edx_, {a1}); }
-inline s32 Model_CollectNumberedNoteNodes(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x7D06A0, self, edx_, {a1}); }
+inline s32 Node_AppendChildrenByNamePrefix(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_007D05E0, 0x7D05E0, self, edx_, {a1}); }
+inline s32 Model_CollectNumberedNoteNodes(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_007D06A0, 0x7D06A0, self, edx_, {a1}); }
 inline s32 PlaneFlightController_Construct(Word self, Word a1) { return call<s32>(0x7D7EA0, self, {a1}); }
-inline s32 PlaneFlightController_SetGravityTerm94(Word self, Word a1) { return call<s32>(0x7D8180, self, {a1}); }
-inline s32 PlaneFlightController_ApplyStateRecord(Word self, Word a1) { return call<s32>(0x7DB1F0, self, {a1}); }
-inline s32 PartRecordRef_Construct(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7DDD60, self, {a1, a2, a3}); }
-inline s32 Vector3_FillOne(Word self) { return call<s32>(0x7DDDE0, self); }
+inline s32 PlaneFlightController_SetGravityTerm94(Word self, Word a1) { return callVia<s32>(k3_007D8180, 0x7D8180, self, {a1}); }
+inline s32 PlaneFlightController_ApplyStateRecord(Word self, Word a1) { return callVia<s32>(k3_007DB1F0, 0x7DB1F0, self, {a1}); }
+inline s32 PartRecordRef_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007DDD60, 0x7DDD60, self, {a1, a2, a3}); }
+inline s32 Vector3_FillOne(Word self) { return callVia<s32>(k3_007DDDE0, 0x7DDDE0, self); }
 inline s32 PlaneSubRecord_InitDefaults(Word self) { return call<s32>(0x7DDE00, self); }
 inline s32 PlaneControlSurface_IndexFromName(Word self, Word ebx_) { return callWith<s32>(0x7E1D80, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 SimObject_RunFixedSteps_Provisional(Word self, Word a1) { return call<s32>(0x8746A0, self, {a1}); }
-inline bool UnitInstance_IsLocalPlayerRole(Word self, Word a1) { return call<bool>(0x927F30, self, {a1}); }
-inline s32 UnitGameObject_Construct(Word self, Word a1, Word a2) { return call<s32>(0x95CC90, self, {a1, a2}); }
-inline s32 VehicleClass_DestructBase(Word self) { return call<s32>(0x95F1C0, self); }
+inline s32 SimObject_RunFixedSteps_Provisional(Word self, Word a1) { return callVia<s32>(k3_008746A0, 0x8746A0, self, {a1}); }
+inline bool UnitInstance_IsLocalPlayerRole(Word self, Word a1) { return callVia<bool>(k3_00927F30, 0x927F30, self, {a1}); }
+inline s32 UnitGameObject_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0095CC90, 0x95CC90, self, {a1, a2}); }
+inline s32 VehicleClass_DestructBase(Word self) { return callVia<s32>(k3_0095F1C0, 0x95F1C0, self); }
 }
 }

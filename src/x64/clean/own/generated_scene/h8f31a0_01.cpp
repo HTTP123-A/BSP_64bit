@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h8f31a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h8f31a0 {
 namespace {
@@ -20,6 +21,7 @@ void SceneEnum_ReadSymbols(SceneEnum* self, SceneTokenizer* tokens) {
 x32::Rep rows[] = {
     {0x8F31A0, "auto_scene", "SceneEnum_ReadSymbols", GAME_MEMBER(SceneEnum_ReadSymbols)},
 };
+extern "C" const x32::Fn k3a_008F31A0 = GAME_MEMBER(SceneEnum_ReadSymbols); extern "C" void k3_008F31A0(x32::Cpu& c) { k3a_008F31A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

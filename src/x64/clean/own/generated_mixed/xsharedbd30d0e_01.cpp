@@ -1,6 +1,7 @@
 // xsharedbd30d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsharedbd30d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsharedbd30d0e {
 namespace {
@@ -136,6 +137,13 @@ x32::Rep rows[] = {
     {0xBE2BA0, "auto_mixed", "FrameJobPool_ThreadEntry", GAME_STDCALL(FrameJobPool_ThreadEntry)},
     {0xBE2C30, "auto_mixed", "FrameJobPool_UnwindBase", GAME_MEMBER(FrameJobPool_UnwindBase)},
 };
+extern "C" const x32::Fn k3a_00BD5680 = GAME_MEMBER(TaggedValue_Equals); extern "C" void k3_00BD5680(x32::Cpu& c) { k3a_00BD5680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDCB30 = GAME_MEMBER(FileBlock_Destroy); extern "C" void k3_00BDCB30(x32::Cpu& c) { k3a_00BDCB30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE0A30 = GAME_MEMBER(FileBlock_Construct); extern "C" void k3_00BE0A30(x32::Cpu& c) { k3a_00BE0A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE2900 = GAME_MEMBER(AllocationStats_Construct); extern "C" void k3_00BE2900(x32::Cpu& c) { k3a_00BE2900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE2AC0 = GAME_MEMBER(WindowPlatformBase_Construct); extern "C" void k3_00BE2AC0(x32::Cpu& c) { k3a_00BE2AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE2B10 = GAME_MEMBER(WindowPlatformBase_Destroy); extern "C" void k3_00BE2B10(x32::Cpu& c) { k3a_00BE2B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD30F0 = GAME_MEMBER(RefCounted_DestroyBase); extern "C" void k3_00BD30F0(x32::Cpu& c) { k3a_00BD30F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

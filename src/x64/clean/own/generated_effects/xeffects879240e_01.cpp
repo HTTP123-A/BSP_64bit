@@ -1,6 +1,7 @@
 // xeffects879240e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects879240e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects879240e {
 namespace {
@@ -199,6 +200,14 @@ x32::Rep rows[] = {
     {0x8DBDB0, "auto_effects", "GlobalConfigEffectState_Destroy", GAME_MEMBER(GlobalConfigEffectState_Destroy)},
     {0x8EA4E0, "auto_effects", "PowerUpManager_OnPowerupEffectMessage", GAME_MEMBER(PowerUpManager_OnPowerupEffectMessage)},
 };
+extern "C" const x32::Fn k3a_00879240 = GAME_MEMBER(DamageableClass_DestroyEffectVector); extern "C" void k3_00879240(x32::Cpu& c) { k3a_00879240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00879870 = GAME_CDECL(copy_backward_native_damageable_fake_effect_rows); extern "C" void k3_00879870(x32::Cpu& c) { k3a_00879870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008799F0 = GAME_REGISTERS(uninitialized_copy_native_damageable_fake_effect_rows); extern "C" void k3_008799F0(x32::Cpu& c) { k3a_008799F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087AB30 = GAME_REGISTERS(DamageableClass_ReleaseOwnerRows); extern "C" void k3_0087AB30(x32::Cpu& c) { k3a_0087AB30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087B5D0 = GAME_MEMBER(uninitialized_fill_native_damageable_fake_effect_rows_87B5D0); extern "C" void k3_0087B5D0(x32::Cpu& c) { k3a_0087B5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DBCD0 = GAME_MEMBER(GlobalConfigEffectState_Construct); extern "C" void k3_008DBCD0(x32::Cpu& c) { k3a_008DBCD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008DBDB0 = GAME_MEMBER(GlobalConfigEffectState_Destroy); extern "C" void k3_008DBDB0(x32::Cpu& c) { k3a_008DBDB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EA4E0 = GAME_MEMBER(PowerUpManager_OnPowerupEffectMessage); extern "C" void k3_008EA4E0(x32::Cpu& c) { k3a_008EA4E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

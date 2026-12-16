@@ -1,5 +1,6 @@
 // widget_parts.h - for the files of the single widget classes: geometry of a widget, and how properties are read from a layout file and written back.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../menu.h"
 
 namespace menu {
@@ -34,7 +35,7 @@ inline void readProperty(void* reader, const char* name, Property place, Propert
     const Text text(name);
     callVirtual(reader, 3, {kTextProperty, text.characters, place.type, place.word, otherwise.type, otherwise.word});
 }
-inline bool sameProperty(const Property& a, const Property& b) { return call<bool>(0xBD5680, &a, {&b}); }
+inline bool sameProperty(const Property& a, const Property& b) { return callVia<bool>(k3_00BD5680, 0xBD5680, &a, {&b}); }
 inline void writeProperty(void* writer, const char* name, const Property& value, const Property& otherwise) {
     if (sameProperty(value, otherwise)) return;                           // the usual value is not written
     const Text text(name);

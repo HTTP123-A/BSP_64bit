@@ -1,6 +1,7 @@
 // xai418170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai418170e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai418170e {
 namespace {
@@ -194,6 +195,12 @@ x32::Rep rows[] = {
     {0xA371C0, "auto_ai", "AiGlobals_Reload", GAME_MEMBER(AiGlobals_Reload)},
     {0xBD2F90, "auto_ai", "RandomThreads_NormalSample", GAME_MEMBER(RandomThreads_NormalSample)},
 };
+extern "C" const x32::Fn k3a_00418170 = GAME_MEMBER(function_418170); extern "C" void k3_00418170(x32::Cpu& c) { k3a_00418170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A330F0 = GAME_STDCALL(function_A330F0); extern "C" void k3_00A330F0(x32::Cpu& c) { k3a_00A330F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A371A0 = GAME_STDCALL(Ai_ActiveModeTuning); extern "C" void k3_00A371A0(x32::Cpu& c) { k3a_00A371A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A371C0 = GAME_MEMBER(AiGlobals_Reload); extern "C" void k3_00A371C0(x32::Cpu& c) { k3a_00A371C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD2F90 = GAME_MEMBER(RandomThreads_NormalSample); extern "C" void k3_00BD2F90(x32::Cpu& c) { k3a_00BD2F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042A920 = GAME_MEMBER(CameraMover_SetCameraNode); extern "C" void k3_0042A920(x32::Cpu& c) { k3a_0042A920(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

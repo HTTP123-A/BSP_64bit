@@ -1,6 +1,7 @@
 // xnetwork428df0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork428df0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork428df0e {
 namespace {
@@ -188,6 +189,17 @@ x32::Rep rows[] = {
     {0x429540, "auto_network", "BitCursor_AppendMsbPackedBits", GAME_MEMBER(BitCursor_AppendMsbPackedBits)},
     {0x429AC0, "auto_network", "BitCursor_WriteOwnedString", GAME_MEMBER(BitCursor_WriteOwnedString)},
 };
+extern "C" const x32::Fn k3a_00428DF0 = GAME_MEMBER(BitCursor_ReadByteLengthString); extern "C" void k3_00428DF0(x32::Cpu& c) { k3a_00428DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00428E50 = GAME_MEMBER(BitCursor_ReadWordArray); extern "C" void k3_00428E50(x32::Cpu& c) { k3a_00428E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00428E90 = GAME_MEMBER(BitCursor_ReadQword); extern "C" void k3_00428E90(x32::Cpu& c) { k3a_00428E90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00428FF0 = GAME_MEMBER(BitCursor_WriteByteBits); extern "C" void k3_00428FF0(x32::Cpu& c) { k3a_00428FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004290D0 = GAME_MEMBER(BitCursor_WriteByteLengthString); extern "C" void k3_004290D0(x32::Cpu& c) { k3a_004290D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429140 = GAME_MEMBER(BitCursor_WriteWordArray); extern "C" void k3_00429140(x32::Cpu& c) { k3a_00429140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429180 = GAME_MEMBER(BitCursor_WriteQword); extern "C" void k3_00429180(x32::Cpu& c) { k3a_00429180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429390 = GAME_MEMBER(function_429390); extern "C" void k3_00429390(x32::Cpu& c) { k3a_00429390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429AC0 = GAME_MEMBER(BitCursor_WriteOwnedString); extern "C" void k3_00429AC0(x32::Cpu& c) { k3a_00429AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00428EC0 = GAME_MEMBER(BitCursor_CopyAbsoluteMsbSlice); extern "C" void k3_00428EC0(x32::Cpu& c) { k3a_00428EC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00429540 = GAME_MEMBER(BitCursor_AppendMsbPackedBits); extern "C" void k3_00429540(x32::Cpu& c) { k3a_00429540(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

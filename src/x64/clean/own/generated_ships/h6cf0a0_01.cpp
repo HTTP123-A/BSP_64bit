@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h6cf0a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6cf0a0 {
 namespace {
@@ -19,6 +20,7 @@ void SaveReader_ReadObserverRef(SaveReader* self, Object_2* object, s32 arg1, s3
 x32::Rep rows[] = {
     {0x6CF0A0, "auto_ships", "SaveReader_ReadObserverRef", GAME_REGISTERS(SaveReader_ReadObserverRef)},
 };
+extern "C" const x32::Fn k3a_006CF0A0 = GAME_REGISTERS(SaveReader_ReadObserverRef); extern "C" void k3_006CF0A0(x32::Cpu& c) { k3a_006CF0A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

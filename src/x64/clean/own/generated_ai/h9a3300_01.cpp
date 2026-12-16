@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9a3300_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9a3300 {
 namespace {
@@ -18,6 +19,7 @@ void BotApproachDepthCharge_UpdateFallLead(BotApproachDepthCharge* self) {
 x32::Rep rows[] = {
     {0x9A3300, "auto_ai", "BotApproachDepthCharge_UpdateFallLead", GAME_MEMBER(BotApproachDepthCharge_UpdateFallLead)},
 };
+extern "C" const x32::Fn k3a_009A3300 = GAME_MEMBER(BotApproachDepthCharge_UpdateFallLead); extern "C" void k3_009A3300(x32::Cpu& c) { k3a_009A3300(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

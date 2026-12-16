@@ -1,6 +1,7 @@
 // xmenu910570e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu910570e_types.h"
 
 namespace game::xmenu910570e {
@@ -14,21 +15,21 @@ namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 GlobalConfig_GetSingleton(Word self) { return call<s32>(0x432650, self); }
 inline s32 function_442190(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
-inline Object_20* function_4C8B80(Word self, Word a1, Word a2) { return call<Object_20*>(0x4C8B80, self, {a1, a2}); }
+inline Object_20* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_20*>(k3_004C8B80, 0x4C8B80, self, {a1, a2}); }
 inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return call<s32*>(0x5070C0, self, {a1}); }
-inline Object_18* AwardTable_FindRecord(Word self, Word a1) { return call<Object_18*>(0x50FC30, self, {a1}); }
+inline Object_18* AwardTable_FindRecord(Word self, Word a1) { return callVia<Object_18*>(k3_0050FC30, 0x50FC30, self, {a1}); }
 inline Object_7* function_582840() { return call<Object_7*>(0x582840, 0); }
 inline s32 STL_MissionFloatTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x58AE10, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_58D540(Word self, Word a1) { return call<s32>(0x58D540, self, {a1}); }
-inline float* function_90E740(Word self, Word a1) { return call<float*>(0x90E740, self, {a1}); }
+inline float* function_90E740(Word self, Word a1) { return callVia<float*>(k3_0090E740, 0x90E740, self, {a1}); }
 inline s32 MissionScoring_GrantAward(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x90EDE0, self, {a1, a2, a3, a4}); }
 inline Object_8* function_9116A0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_8*>(0x9116A0, self, {a1, a2, a3, a4}); }
-inline u32 function_9119E0(Word self, Word a1) { return call<u32>(0x9119E0, self, {a1}); }
+inline u32 function_9119E0(Word self, Word a1) { return callVia<u32>(k3_009119E0, 0x9119E0, self, {a1}); }
 inline s32 function_947FD0(Word self, Word a1) { return call<s32>(0x947FD0, self, {a1}); }
-inline s32 spawn_manager_send_spawn_request(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(0x94C830, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
-inline s32 scene_text_writer_write_indent(Word self) { return call<s32>(0x94FDC0, self); }
+inline s32 spawn_manager_send_spawn_request(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_0094C830, 0x94C830, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline s32 scene_text_writer_write_indent(Word self) { return callVia<s32>(k3_0094FDC0, 0x94FDC0, self); }
 }
 }

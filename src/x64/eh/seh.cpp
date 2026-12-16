@@ -22,6 +22,7 @@ static LONG CALLBACK fault(EXCEPTION_POINTERS* p) {
     if (top < t->stack + 0x3000) top = t->stack + 0x9000;
     const u32 r = top, x = r + sizeof(G_Rec); auto* q = gp<G_Rec>(r); memset(q, 0, sizeof *q); q->code = code; q->addr = m32(old.esp);       // nearest known guest address: where the last call came from
     if (code == EXCEPTION_ACCESS_VIOLATION || code == EXCEPTION_IN_PAGE_ERROR) { q->n = 2; q->info[0] = (u32)e.ExceptionInformation[0]; q->info[1] = (u32)at; }
+    saves_off("guest fault");                                                                                      // a handled fault may still have broken the heap: the profile stays as it is
     static long shown; if (InterlockedIncrement(&shown) <= 40) glog("guest fault %08X at address %08X, host %p, last guest call from %08X", code, (u32)at, (void*)ip, q->addr);
     ctx_fill(c, gp<G_Ctx>(x), q->addr, c.esp); G_Ctx was = *gp<G_Ctx>(x); c.esp = r;
     if (!dispatch(c, r, x)) unhandled(c, r, x);

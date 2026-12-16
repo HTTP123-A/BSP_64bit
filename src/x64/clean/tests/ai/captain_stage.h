@@ -43,7 +43,7 @@ struct Bridgehead : Stage {                                                  // 
         brain->goal = random.chance(60) ? Vec3{ship->place.x + random.number(-300, 300), 0, ship->place.z + random.number(-300, 300)} : *place(3000);
         brain->knowsGoal = random.chance(50); brain->mostThrottle = 0.3f;
         Navigation& n = brain->navigation;
-        n.steering.mode = random.below(4); n.steering.goal = mapPoint(brain->goal); n.isAtGoal = random.chance(50); n.avoids = 7; n.avoidsShips = 5; n.unknown3F5 = 5;
+        n.steering.mode = random.below(4); n.steering.goal = mapPoint(brain->goal); n.isAtGoal = random.chance(50); n.avoids = 7; n.avoidsShips = 5; n.isSteeredByPlayer = 5;
         if (target) { setRef(director->target.unit, target); director->target.isUnit = random.chance(80); director->target.unitId = target->id; }
         state = fresh<u32>(0x600);
         attackAt = addressOf(state);
@@ -129,7 +129,7 @@ struct Bridgehead : Stage {                                                  // 
     std::string show(int words) const {
         const Navigation& n = brain->navigation;
         const Steering& s = n.steering;
-        std::string t = written + say("helm %d %d %d ", s.mode, s.throttleMode, s.unknown08) + number(s.throttle) + " " + number(s.unknown10) + " " + number(s.heading) + " " + point(s.goal) + say(" %d at %d avoid %d %d %d %d ", s.stopsThere, n.isAtGoal, n.avoidsShips, n.avoids, n.avoidsTorpedoes, n.unknown3F5);
+        std::string t = written + say("helm %d %d %d ", s.mode, s.throttleMode, s.unknown08) + number(s.throttle) + " " + number(s.rudder) + " " + number(s.heading) + " " + point(s.goal) + say(" %d at %d avoid %d %d %d %d ", s.stopsThere, n.isAtGoal, n.avoidsShips, n.avoids, n.avoidsTorpedoes, n.isSteeredByPlayer);
         t += say("way %g most ", n.unknown300) + number(brain->mostThrottle) + say(" %d plans %g %g set %g\nstation", brain->unknownB38, n.plans[0].unknown10, n.plans[1].unknown10, ship->speedOrder->isSet);
         for (float f : n.station.values) t += " " + number(f);
         t += say(" %d%d%d\nstate", n.station.flags[0], n.station.flags[1], n.station.flags[2]);

@@ -3,6 +3,7 @@
 // is still awake needs no system call, only as many are woken as there are jobs, and the game thread waits for the jobs and not for the workers.
 // The jobs, their order (last one first) and the rule that all are done when start() returns are the exe's.
 #include "game.h"
+#include "limits.h"
 #define NOMINMAX
 #include <windows.h>
 #include <intrin.h>
@@ -15,7 +16,7 @@ namespace game {
 namespace {
 constexpr u32 kResumeThread = 0xCE22CC, kScopeCount = 0x109DBE4;             // entry of the import table; starts that are running, nobody reads it
 constexpr u32 kThreadBegins = 0xBD2FE0, kThreadEnds = 0xBD3050;              // the number of the thread for the random streams
-constexpr s32 kMostJobs = 10000;
+constexpr s32 kMostJobs = limits::kMostFrameJobs;                            // shared/limits.h: fixed by the game's JobList
 constexpr s32 kAwakeMicroseconds = 40, kWaitMicroseconds = 60;               // how long a worker looks for new jobs, the game thread for the last ones, before they sleep
 constexpr u32 kLookAgainMilliseconds = 50;                                   // nobody relies on being woken: a sleeper looks again by itself. A job that a worker has begun is waited for, as in the exe: it cannot be done twice
 

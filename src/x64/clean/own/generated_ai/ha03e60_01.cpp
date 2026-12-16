@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "ha03e60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha03e60 {
 namespace {
@@ -12,6 +13,7 @@ Object_A03E60* function_A03E60(void*, Object_A03E60* first, s32 count, const Obj
 x32::Rep rows[] = {
     {0xA03E60, "auto_ai", "function_A03E60", GAME_MEMBER(function_A03E60)},
 };
+extern "C" const x32::Fn k3a_00A03E60 = GAME_MEMBER(function_A03E60); extern "C" void k3_00A03E60(x32::Cpu& c) { k3a_00A03E60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscript951af0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript951af0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript951af0e {
 namespace {
@@ -39,6 +40,8 @@ x32::Rep rows[] = {
     {0x951F30, "auto_script", "thunk_BSP_MissionEntity_SetPartyRaceLuaMirror", GAME_MEMBER(thunk_BSP_MissionEntity_SetPartyRaceLuaMirror)},
     {0x9588A0, "auto_script", "copy_14", GAME_CDECL(copy_14)},
 };
+extern "C" const x32::Fn k3a_00951AF0 = GAME_MEMBER(VehicleClass_ConstructFighter); extern "C" void k3_00951AF0(x32::Cpu& c) { k3a_00951AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009588A0 = GAME_CDECL(copy_14); extern "C" void k3_009588A0(x32::Cpu& c) { k3a_009588A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

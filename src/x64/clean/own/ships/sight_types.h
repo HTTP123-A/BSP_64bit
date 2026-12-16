@@ -1,9 +1,10 @@
 // sight_types.h - what the sides know of each other: sightings (one per unit and side) and the tables of reports (one per side).
 #pragma once
+#include "../shared/limits.h"
 #include "site_types.h"
 
 namespace ships {
-constexpr int kSides = 3;
+constexpr int kSides = game::limits::kSides;
 enum Knowledge : s32 { kNothing = 0, kSeen = 1, kRecognised = 2 };
 struct Sighting {                                                            // of one unit by one side
     u32 unknown00;
@@ -42,7 +43,7 @@ struct Report {                                                              // 
     Ref<ObservationNode> observations, observationsEnd;
 };
 static_assert(sizeof(Report) == 0x1C);
-constexpr int kCategories = 97;                                              // of units: what a sensor can tell apart
+constexpr int kCategories = game::limits::kSightCategories;                                              // of units: what a sensor can tell apart
 using ReportLists = ReportList[kCategories];
 struct SightTable {
     union {

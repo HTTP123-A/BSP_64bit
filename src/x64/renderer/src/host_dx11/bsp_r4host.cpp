@@ -178,7 +178,7 @@ struct VCfg { bool magenta = true; int preset = 0; uint32_t aniso = 0; bool soft
                     bool dbgShadowOff = false; int dbgShadowBias = 0; float dbgShadowSlope = 0.f; float dbgShadowZBias = 0.f;
                     int upscaler = 0; int cas = 0; int oceanB2 = 0; int dof = 1; int lodbias = 0; int texhd = 0;
                     int oceanV5 = 0, oceanV5Preset = 1, oceanV5Mix = 100, oceanV5Dbg = 0, oceanV5Foam = -1, oceanV5Sun = 100, oceanV5Haze = 1, oceanV5Macro = 45, oceanV5FoamCov = -1, oceanV5SunVis = 0, oceanV5Foam2 = 0;
-                    int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeLight = 50, oceanV5WakeFoam = 100, oceanV5WakeVs = 1;   // ship wake S2/S3 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
+                    int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeLight = 50, oceanV5WakeFoam = 100, oceanV5WakeVs = 1, oceanV5WakeFoamLum = 60;   // ship wake S2/S3 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
                     int sceneCull = 0; bool cullAll = false, cullStat = false; float sceneCullPx = 0.f, sceneCullShadowPx = 1.f, sceneCullDist = 0.f; } g_v;   // B1 R7.3/R7.4 scene cull (scull below)   // V7 08/12: upscaler 1 = AMD FSR1 (EASU + RCAS); cas N = AMD CAS sharpen at native size   // debug 08/12 (acne test): off by default
 static int g_lean;                  // see resC()
 static uint64_t g_hiddenSkipped;   // GPU ops skipped on frames not shown (present_every > 1)
@@ -256,7 +256,7 @@ static void parseV(const std::string& s) {
     //   S2/S3 (16/12): ocean_v5_wake_vs=0|1 = the water is lifted by the wake height in the ocean VS (1); the game's ship trails are stopped at their source by the
     //   module ship_wake, so oldtrail now defaults to 100 (it only scales what is left: torpedo and periscope trails); gain is the normal gain of the exact gradient (100)
     g_v.oceanV5Wake = g_v.oceanV5 && get("ocean_v5_wake", 0) != 0; g_v.oceanV5WakeOld = std::clamp(get("ocean_v5_wake_oldtrail", 100), 0, 100);
-    g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 100), 0, 2000); g_v.oceanV5WakeVs = get("ocean_v5_wake_vs", 1) != 0; g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);
+    g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 100), 0, 2000); g_v.oceanV5WakeVs = get("ocean_v5_wake_vs", 1) != 0; g_v.oceanV5WakeFoamLum = std::clamp(get("ocean_v5_wake_foamlum", 60), 5, 1000); g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);   // WakeFoamLum: foam <= N/10 x the open sea luminance
     g_v.oceanV5WakeLight = std::clamp(get("ocean_v5_wake_light", 50), 1, 1000); g_v.oceanV5WakeFoam = std::clamp(get("ocean_v5_wake_foam", 100), 0, 300);
     if (g_v.oceanV5Wake) Log("ship wake (S2/S3): on, %d ships, old trail %d%%, normal gain %d%%, light %d, foam %d%%, vertex height %d", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam, g_v.oceanV5WakeVs);
     if (g_v.oceanV5) { if (g_v.ocean) Log("V5 ocean pass on: overlay %s not used (same shaders)", kOcean[g_v.ocean]); g_v.ocean = 0;
@@ -2176,6 +2176,7 @@ static ID3D11ShaderResourceView* v7Upscale(Res* bb) {
 namespace hh { static void onFrame(float ms); }
 // on-screen line: bsp_r4host_perf.inl (own process) or overlay_lib.inl (x64 program)
 namespace r4perfh { void frameStart(); void beforePresent(ID3D11RenderTargetView* rtv, int W, int H); void afterPresent(long long q0); long long now(); void shutdown(); }
+namespace r4ui { void draw(ID3D11RenderTargetView* rtv, int W, int H); }   // ui_layer.inl (library build)
 // DX11 13/12: OP_DESTROY is the first op that sends the batched buffer uploads (upFlush), so "op5" time is not release time alone.
 // One line per 3600 frames: both parts, ms per frame.
 namespace dsplit {
@@ -2268,6 +2269,9 @@ static void presentFrame(bool dropped) {
         D3D11_RECT sc{0, 0, cr.right, cr.bottom}; ctx->RSSetScissorRects(1, &sc);
         const float uv[4] = {0, 0, 1, 1}, col[4] = {};
         fsQuad(blitPS.Get(), v7Out ? v7Out : bbSrv, sampLinear.Get(), uv, col, 0);
+#ifdef BSP_R4_LIB
+        r4ui::draw(v, (int)cr.right, (int)cr.bottom);   // ui_layer.inl: the boot program's 2D layer (profile screen) over the picture
+#endif
         r4perfh::beforePresent(v, (int)cr.right, (int)cr.bottom);   // perf panel over the blit (restores the state it touches)
         // R5: the game's D3D9 Present waits for vsync. R5b null device: nothing else does, the host's Present paces the game.
         const UINT interval = H->nullDevice ? std::min(4u, (uint32_t)H->syncInterval) : g_benchVsync ? 1 : 0;
@@ -3331,6 +3335,9 @@ static long long g_opTime[OP_COUNT]; static uint32_t g_opCount[OP_COUNT], g_prof
 #else
 #include "overlay_lib.inl"
 #endif
+#ifdef BSP_R4_LIB
+#include "ui_layer.inl"   // profile screen of the xlive replacement (16.12): the boot program's 2D layer
+#endif
 static void precompileAll() {
     fs::path dir = g_analysis / "shaders_sm5"; int ok = 0, bad = 0; std::error_code ec;
     for (auto& e : fs::directory_iterator(dir, ec)) {
@@ -3534,7 +3541,7 @@ static int hostMain(int argc, char** argv) {
             //   08/12 18:25: also V7 (scale, sharp, upscaler, cas), deck blur (lodbias, dof), shipmetal, shadow_cull: the DLL
             //   passes only preset/aniso/soft/tonemap/a2c/msaa/aa, so these did nothing in the game before (replay passes --v itself)
             thd::g_dir = fs::path(gexe).parent_path() / "_ultra_tools" / "texhd";
-            // [v] host keys + [r7] groups through the shared reader (shared4_vini.h: same keys, order and parsing as native64;
+            // [v] host keys + [r7] groups through the shared reader (shared4_vini.h: same keys, order and parsing as native64;
             // [r7] values parsed by the DLL's rule r7g::ParseMode). Same log lines as before, one per entry taken
             const std::string hostV = r4vini::R4VHostPart(ini.c_str(), [&](const char* k, int x, const char* raw) {
                 if (raw) Log("r7g: from %s: [r7] %s=%s", ini.c_str(), k, raw); else Log("V: from %s: %s=%d", ini.c_str(), k, x); });

@@ -1,0 +1,361 @@
+// hydro.cpp - the water and the ship: buoyancy, drag, flooding and lean (water forces), the dive of a submarine, the engine and the rudder.
+// One module for what was three ways before (the translation, own/motion.cpp motion_ships, BSP_Source modules/physics [shipphys]).
+//
+//   force function of a controller (slot 0 of its table), void thiscall(HullBody*, float seconds), once per fixed step of a ship:
+//     0x9329C0  waterForces           every ship: per element of the hull buoyancy and drag, then the water in the hull, then lean and wave roll
+//     0x937440  torpedoBoatForces     leans into its turn, then waterForces
+//     0x936DC0  submarineForces       waterForces, then the dive towards the depth of its level
+//     0x937630  landingShipForces     waterForces, or held still while it lands its troops
+//   0x92D300  drive(HullBody*, float speed wanted, float seconds)      the engine: the speed along the hull goes towards the one wanted
+//   0x92E8C0  applySteering(HullBody*, float rudder wanted, float seconds)   the rudder follows the helm, the ship turns at the rate its class allows
+//
+// Heel laws and wave roll: heel.cpp. Turn loss ([turnloss] enabled=1, off unless set): a ship that turns hard aims at a lower speed (turn_loss.h).
+// Precision: plain float; the exe computes in x87 (24 or 53 bits). Proof: tests/ships/hydro_test.cpp against the exe, within a small tolerance.
+#include "hydro.h"
+#include "site_types.h"
+#include "turn_loss.h"
+
+namespace ultra { int IniInt(const char*, const char*, int); float IniFloat(const char*, const char*, float); void Log(const char*, ...); }
+
+namespace ships::hydro {
+namespace {
+constexpr u32 kBodyHeld = 4;                                                 // body flag: held by its owner (no water forces)
+constexpr float kBoatMass = 100.0f;                                          // lighter than this: a boat (planes on the water, square depth power)
+constexpr float kWaterWeight = 10.0f;                                        // force per unit of water in the hull (and per tonne in the drag)
+constexpr float kRudderSpeed = 0.5f;                                         // per second
+constexpr float kTurnChange = 2.0f;                                          // radians per second per second: how fast the turn rate follows
+constexpr float kBoatMostPitch = 0.2617994f;                                 // 15 degrees: a torpedo boat is pushed back beyond this nose up or down
+constexpr float kBoatPitchSpring = 10.0f;
+constexpr float kSlowSpeed = 3.0f;                                           // m/s: below it a ship that is too fast stops with twice its acceleration
+
+void setSpeed(Body* body, const Vec3& v) { thiscall<void, ::game::exe::fn::physics::setSpeed>(body, &v); }
+void setSpin(Body* body, const Vec3& v) { thiscall<void, ::game::exe::fn::physics::setSpin>(body, &v); }
+void addForce(Body* body, const Vec3& v) { thiscall<void, ::game::exe::fn::physics::addForce>(body, &v); }
+void addTorque(Body* body, const Vec3& v) { thiscall<void, ::game::exe::fn::physics::addTorque>(body, &v); }
+float healthOf(Ship* ship) { return thiscall<float, ::game::exe::fn::entity::health>(ship); }
+float towards(float now, float wanted, float step) {                        // math::stepTowards 0x42AC60
+    if (step > std::fabs(now - wanted)) return wanted;
+    return wanted > now ? now + step : now - step;
+}
+template <class T> T* rowsOf(const Ref<T>& first, const Ref<T>& end, s32& count) { count = first ? static_cast<s32>(end.get() - first.get()) : 0; return first.get(); }
+
+// ---- the water in the hull (0x74F930 and 0x74F2E0). Returns the torque of its weight
+Vec3 flood(Ship* ship, float seconds) {
+    Leaks& leaks = ship->leaks;
+    float* const rate = leaks.leak.get();
+    float* const water = leaks.water.get();
+    float rateSum = 0.0f, total = 0.0f;
+    for (s32 i = 0; i < leaks.count; ++i) {
+        if (0.001f > rate[i]) rate[i] = 0.0f;                                // a leak this small has closed
+        rateSum += rate[i];
+        water[i] += std::min(rate[i], leaks.mostPerSecond) * seconds;
+    }
+    for (s32 i = 0; i < leaks.count; ++i) total += water[i];
+    if (total > 0.0f && !ship->isDead) {                                     // the hull holds only so much: the more damaged, the more
+        const float room = (1.0f - healthOf(ship)) * settings().floodedShare * leaks.displacement / total;
+        if (1.0f > room) {
+            for (s32 i = 0; i < leaks.count; ++i) { water[i] *= room; rate[i] = 0.0f; }
+            total *= room;
+        }
+    }
+    leaks.waterSum = total;
+    leaks.leakSum = rateSum;
+    leaks.hasWater = total > 0.01f;
+    Vec3 torque{};
+    if (leaks.count == 0) return torque;
+    const Matrix& m = ship->matrix();
+    const Vec3* const places = leaks.places.get();
+    for (s32 i = 0; i < leaks.count; ++i) {                                  // the weight of the water where it came in, turned with the ship
+        const Vec3& p = places[i];
+        const float x = m.up[0] * p.y + m.right[0] * p.x + m.forward[0] * p.z, z = m.right[2] * p.x + m.up[2] * p.y + m.forward[2] * p.z;
+        torque.x += water[i] * z * kWaterWeight;
+        torque.z -= water[i] * x * kWaterWeight;
+    }
+    return torque;
+}
+
+// ---- turn loss: state per ship
+struct TurnLossState { float factor, logSeconds; turn_loss::Ship ship; };
+ShipMemory<TurnLossState> turnLossStates;
+struct TurnLossSetup { bool isOn; bool log; turn_loss::Tune tune; };
+const TurnLossSetup& turnLossSetup() {
+    static const TurnLossSetup s = [] {
+        TurnLossSetup t{ultra::IniInt("turnloss", "enabled", 0) != 0, ultra::IniInt("turnloss", "log", 0) != 0, {}};
+        t.tune.c_scale = ultra::IniFloat("turnloss", "c_scale", t.tune.c_scale);
+        t.tune.drift = ultra::IniFloat("turnloss", "drift", t.tune.drift);
+        t.tune.pt = ultra::IniFloat("turnloss", "pt", t.tune.pt);
+        t.tune.floor = ultra::IniFloat("turnloss", "floor", t.tune.floor);
+        t.tune.tau_ratio = ultra::IniFloat("turnloss", "recover", t.tune.tau_ratio);
+        if (t.isOn) ultra::Log("turnloss: on: c x %.2f (PT x %.2f), out x %.2f, floor %.1f m/s, drift %.2f", t.tune.c_scale, t.tune.pt, t.tune.tau_ratio, t.tune.floor, t.tune.drift);
+        return t;
+    }();
+    return s;
+}
+float afterTurnLoss(HullBody* controller, Ship* ship, float wanted, float seconds) {
+    const TurnLossSetup& setup = turnLossSetup();
+    if (controller->isHeld || ship->isDead) return wanted;
+    bool isNew;
+    TurnLossState& state = turnLossStates.of(controller, ship, isNew);
+    const BuildingClass& kind = *ship->shipClass.get();
+    if (isNew) state = {1.0f, 0.0f, turn_loss::ShipOf(kind.length, kind.width, kind.topSpeed, static_cast<u32>(kindOf(ship)), setup.tune)};
+    const Body* const body = bodyOf(controller);
+    const Turn& axes = body->pose.turn;
+    const Vec3 v = body->motion->speed, w = body->motion->spin;
+    const float flat = std::sqrt(axes.front.x * axes.front.x + axes.front.z * axes.front.z);
+    const float fx = flat > 1e-6f ? axes.front.x / flat : 0.0f, fz = flat > 1e-6f ? axes.front.z / flat : 0.0f;
+    const float forward = v.x * fx + v.z * fz, turn = std::fabs(dot(w, axes.up));
+    float share = 0.0f, drift = 0.0f;
+    if (wanted >= setup.tune.floor && forward >= 0.0f) {                     // slow, stopped, astern: no loss, the factor recovers
+        const float hardest = std::fabs(yawRateNow(ship, 1.0f));
+        share = hardest > 1e-5f ? turn_loss::Clamp(turn / hardest, 0.0f, 1.0f) : 0.0f;
+        if (setup.tune.drift > 0.0f) {
+            const float sx = v.x - fx * forward, sz = v.z - fz * forward, side = sx * sx + sz * sz, all = side + forward * forward;
+            drift = all > 1e-4f ? side / all : 0.0f;
+        }
+    }
+    state.factor = turn_loss::Step(state.factor, state.ship, share, drift, seconds, setup.tune);
+    const float aim = turn_loss::Target(wanted, state.factor, setup.tune);
+    if (setup.log && (state.logSeconds += seconds) >= 0.5f) {
+        state.logSeconds = 0.0f;
+        if (share > 0.05f || state.factor < 0.995f)
+            ultra::Log("turnloss: ship %08X L %.0f B %.0f c %.2f: forward %.1f kn, wanted %.1f -> %.1f kn, share %.2f, factor %.3f", addressOf(ship), kind.length, kind.width,
+                       state.ship.c, forward * 1.943844f, wanted * 1.943844f, aim * 1.943844f, share, state.factor);
+    }
+    return aim;
+}
+
+// ---- the dive of a submarine (after its water forces): towards the depth of its level, nose down or up while it goes
+float curve(float x0, float y0, float x1, float y1, float x) {               // 0x419010: y0 .. y1 between x0 and x1, never beyond
+    if (x1 == x0) return y0;
+    const float y = (y1 - y0) * ((x - x0) / (x1 - x0)) + y0;
+    return std::clamp(y, std::min(y0, y1), std::max(y0, y1));
+}
+bool needsTheSurface(Submarine* sub) {                                       // out of air, or carries a plane that it must launch on the surface
+    return sub->needsAir || thiscall<bool, ::game::exe::fn::sceneFile::catapultNeedsSurface>(sub);
+}
+bool knowsTheGround(Submarine* sub) {                                        // ? a pilot whose leader is of kind 8 or a computer player keeps away from the sea floor
+    const u8* const pilot = static_cast<const u8*>(sub->pilot.get());
+    if (!pilot) return false;
+    const u32 leader = *reinterpret_cast<const u32*>(pilot + 0x50);
+    const u32 kind = *x32::gp<const u32>(leader + 0x1B0);
+    return kind == 8 || thiscall<bool, ::game::exe::fn::entity::isComputerPlayer>(x32::gp<void>(leader), kind);
+}
+void dive(HullBody* controller, Submarine* sub, const Vec3& speedBefore, const Vec3& spinBefore, float seconds) {
+    Body* const body = bodyOf(controller);
+    const BuildingClass& kind = *sub->shipClass.get();
+    const Turn& axes = body->pose.turn;
+    HelmOrder& order = sub->helm.orders[sub->helm.newest];
+    order.throttleMax = 2.0f;                                                // no limits on the engine, unless the floor is near
+    order.throttleMin = -1.0f;
+    s32 level = sub->depthLevel;
+    const bool mustSurface = needsTheSurface(sub);
+    if (mustSurface && !(kind.shallowLimitA > 0.0f) && !(kind.shallowLimitB > 0.0f)) level = kSurface;
+    if (sub->isDead) level = kDeepest;
+    if (sub->headsForSurface && level != kSurface) sub->headsForSurface = 0;
+    float target = sub->depths[level & 3], gain = 1.0f;
+    const float height = sub->place().y;
+    if (knowsTheGround(sub) && sub->lowestHeight > target) {                 // the floor is higher than the depth of its level
+        target = sub->lowestHeight > 0.0f ? 0.0f : sub->lowestHeight;
+        gain = 1.5f;
+    }
+    const float vy = speedBefore.y, error = target - height;
+    float rise;                                                              // the vertical speed it aims at
+    if (level == kSurface && error > 1.0f) rise = 0.0f;
+    else {
+        sub->headsForSurface = level == kSurface;
+        const float v = error >= 0.0f ? std::max(vy, 0.05f) : std::min(vy, -0.05f);
+        const float closeness = curve(0.5f, 0.0f, kind.diveSettleSeconds, 1.0f, error * gain / v);
+        const float goal = error >= 0.0f ? vy - kind.riseSpeed : vy + kind.diveSpeed;
+        rise = (goal - vy) * closeness + vy;
+    }
+    if (gain > 1.0f) {                                                       // near the floor: dive planes limit the engine
+        order.throttleMax = curve(0.5f, 1.0f, 3.0f, 0.0f, sub->riseAhead);
+        order.throttleMin = -curve(0.5f, 1.0f, 3.0f, 0.0f, sub->riseBehind);
+    }
+    if (sub->diveRestarts) {
+        rise = -vy;
+        sub->diveForce = rise;
+        sub->unknown1274 = 0.0f;
+        sub->diveRestarts = 0;
+    }
+    const s32 way = std::fabs(error) < 2.0f ? 0 : error < 0.0f ? -1 : error > 0.0f ? 1 : 0;
+    const Vec3 nowSpeed = body->motion->speed;
+    const float forwardShare = dot(nowSpeed, axes.front) / referenceSpeed(sub) / 10.0f * static_cast<float>(way);
+    controller->divePitch = towards(controller->divePitch, forwardShare * -1.5f, seconds * 0.5f);
+    const float k = seconds * -2.0f;
+    Vec3 spin = spinBefore;
+    spin = spin - axes.right * ((axes.front.y + controller->divePitch) * k);  // pitch towards divePitch
+    spin = axes.front * (k * axes.right.y) + spin;                           // and no roll
+    if (0.0f > rise) rise = 0.0f;
+    const float sinking = sub->diveForce;
+    if (sinking >= rise) sub->diveForce = std::max(rise, sinking - seconds * kind.diveAcceleration * gain);
+    else sub->diveForce = std::min(rise, sinking + seconds * kind.diveAcceleration);
+    Vec3 speed = speedBefore;
+    speed.y -= sub->diveForce;
+    setSpeed(body, speed);
+    setSpin(body, spin);
+}
+}  // namespace
+
+// ---- 0x9329C0
+void waterForces(HullBody* controller, float seconds) {
+    Ship* const ship = shipOf(controller);
+    Body* const body = bodyOf(controller);
+    if (controller->isHeld) {
+        setSpeed(body, {});
+        setSpin(body, {});
+        body->flags |= kBodyHeld;
+        controller->pendingForce = controller->pendingTorque = {};
+        return;
+    }
+    const BuildingClass& kind = *ship->shipClass.get();
+    s32 count;
+    const HullElement* const elements = rowsOf(reinterpret_cast<const HullList&>(kind).first, reinterpret_cast<const HullList&>(kind).end, count);
+    const bool isSub = ship->is(Kind::Submarine);
+    const HullKind hull = isSub ? kSubmarineHull : kind.mass < kBoatMass ? kBoatHull : kShipHull;
+    const WaterDrag& drag = settings().waterDrag[hull];
+    const float power = hull == kBoatHull ? 2.0f : drag.depthPower;
+    const float waterInside = ship->leaks.waterSum, mixing = isSub ? 0.0f : 0.5f;
+    float weight = kind.mass + waterInside;
+    if (1.0f > weight) weight = 1.0f;
+    const Pose& pose = body->pose;
+    const Turn& axes = pose.turn;
+    const Vec3 speed = body->motion->speed, spin = body->motion->spin;
+    const float perElement = 1.0f / static_cast<float>(count), mostBack = -perElement;
+    thread_local std::vector<float> heights;
+    heights.resize(static_cast<size_t>(count));
+    Vec3 force = controller->pendingForce, torque = controller->pendingTorque;
+    float sumAbove = 0.0f, sumHeight = 0.0f, share = 0.0f;
+    for (s32 i = 0; i < count; ++i) {
+        const HullElement& e = elements[i];
+        const Vec3 at = pose.toWorld(e.place), arm = axes.apply({e.place.x, 0.0f, e.place.z});
+        const float water = heights[i] = waterHeight(at.x, at.z);
+        const float above = at.y - water, height = e.deck - e.keel;
+        sumAbove += above; sumHeight += height;
+        float dry = above > height ? height : above;
+        if (0.0f > dry) dry = 0.0f;
+        const float depth = height - dry, full = e.waterline - e.keel;
+        const float lift = e.strength * (depth * (depth / full * mixing + (1.0f - mixing)));
+        const Vec3 moving = cross(spin, arm) + speed;                        // the speed of this point of the hull
+        const float speed2 = dot(moving, moving), pointSpeed = std::sqrt(speed2);
+        Vec3 push{};
+        if (depth > 0.0f && speed2 != 0.0f) {                                // drag: the deeper, the more
+            const float part = depth / height;
+            if (power == 1.0f) share = part; else if (power == 2.0f) share = part * part; else if (power == 0.5f) share = std::sqrt(part);
+            const float tonnes = kind.mass * perElement * share * kWaterWeight;
+            const float length = speed2 > 1.0842022e-10f ? pointSpeed : 1.0e-5f;
+            const Vec3 way{moving.x / length, moving.y / length, moving.z / length};
+            const bool down = 0.0f > way.y;
+            const float side = (speed2 * drag.sideSquare + pointSpeed * drag.sideLinear) * tonnes, ahead = pointSpeed * drag.aheadLinear * tonnes;
+            const float vertical = (down ? speed2 * drag.downSquare + pointSpeed * drag.downLinear : speed2 * drag.upSquare + pointSpeed * drag.upLinear) * tonnes;
+            push = Vec3{} - axes.right * (dot(axes.right, way) * side) - axes.front * (dot(axes.front, way) * ahead) - axes.up * (dot(axes.up, way) * vertical);
+        }
+        // no element may turn its own movement round within this step: its change of speed along each axis is at most 1 / count of that speed
+        const float stepShare = seconds / weight;
+        const Vec3 change = push * stepShare;
+        float ahead = dot(axes.front, change), side = dot(axes.right, change), up = dot(axes.up, change);
+        const float aheadNow = dot(axes.front, moving), sideNow = dot(axes.right, moving), upNow = dot(axes.up, moving);
+        if (mostBack > ahead / aheadNow) ahead = mostBack * aheadNow;
+        if (mostBack > side / sideNow) side = mostBack * sideNow;
+        if (mostBack > up / upNow) up = mostBack * upNow;
+        const Vec3 f = axes.front * (ahead / stepShare) + axes.right * (side / stepShare) + axes.up * (up / stepShare) + Vec3{0.0f, lift, 0.0f};
+        if (!ship->isDead && i == count - 1 && hull == kBoatHull && dot(axes.front, speed) > 0.0f) {   // a boat planes: its bow rises with speed
+            const Vec3 rise = axes.up * (kind.width * kind.length * depth / height * dot(axes.front, speed)), half = axes.front * (kind.length * 0.5f);
+            torque = torque - cross(rise, half);
+        }
+        force += f;
+        torque += cross(arm, f);
+    }
+    controller->floodTorque = flood(ship, seconds) + Vec3{0.0f, 0.0f, 0.0f};
+    controller->floodForce = {0.0f, 0.0f - waterInside * kWaterWeight, 0.0f};                  // 0 - x: no -0 when the hull is dry, as the exe
+    force += controller->floodForce;
+    const HullInWater inWater{&pose, speed, spin, kind.mass, kind.length, kind.width, seconds, isSub, elements, heights.data(), count, sumAbove * perElement, sumHeight * perElement};
+    const HeelLaw& law = heelLaw();
+    if (!law.isOn) torque += oldHeel(inWater);
+    torque += waveRoll(inWater, addressOf(controller) >> 6 & 255, law.isOn && law.subFade);
+    torque += controller->floodTorque;
+    if (law.isOn) torque += heel2(controller, ship, inWater);
+    addForce(body, force);
+    addTorque(body, torque);
+    controller->pendingForce = controller->pendingTorque = {};
+}
+
+// ---- 0x937440
+void torpedoBoatForces(HullBody* controller, float seconds) {
+    Ship* const ship = shipOf(controller);
+    if (!ship->isDead) {                                                     // leans into the turn, more the faster it goes
+        Body* const body = bodyOf(controller);
+        const float speedShare = dot(body->motion->speed, body->pose.turn.front) / referenceSpeed(ship);
+        const float mass = ship->shipClass->mass;
+        const Matrix& m = ship->matrix();
+        const float lean = (1.0f - std::fabs(m.right[1])) * std::fabs(speedShare) * ship->helm.rudder * settings().boatTurnHeel;
+        addTorque(body, axis(m.forward) * (lean * (mass * mass) / 10000.0f));
+    }
+    waterForces(controller, seconds);
+}
+
+// ---- 0x936DC0
+void submarineForces(HullBody* controller, float seconds) {
+    const Vec3 speed = motionOf(controller)->speed, spin = motionOf(controller)->spin;
+    waterForces(controller, seconds);
+    dive(controller, static_cast<Submarine*>(static_cast<Ship*>(shipOf(controller))), speed, spin, seconds);
+}
+
+// ---- 0x937630
+void landingShipForces(HullBody* controller, float seconds) {
+    Ship* const ship = shipOf(controller);
+    if (!static_cast<LandingShip*>(ship)->standsStill) return waterForces(controller, seconds);   // held at the beach while the troops land
+    Body* const body = bodyOf(controller);
+    setSpeed(body, {});
+    setSpin(body, {});
+    ship->helm.orders[ship->helm.newest].throttle = 0.0f;
+}
+
+// ---- 0x92D300
+void drive(HullBody* controller, float wanted, float seconds) {
+    Ship* const ship = shipOf(controller);
+    if (turnLossSetup().isOn) wanted = afterTurnLoss(controller, ship, wanted, seconds);
+    Body* const body = bodyOf(controller);
+    const Vec3& front = body->pose.turn.front;
+    const Vec3 speed = body->motion->speed;
+    const float flat = std::sqrt(front.x * front.x + front.z * front.z);
+    const Vec3 along{front.x / flat, 0.0f / flat, front.z / flat};           // the hull's direction on the water (0 / flat: as the exe, no number when it points straight up)
+    const float now = dot(speed, along), aim = (1.0f - std::fabs(front.y)) * wanted;
+    const Vec3 aside = speed - along * now;
+    const BuildingClass& kind = *ship->shipClass.get();
+    float rate = accelerationOf(ship);                                       // losing speed
+    if (now > aim) { if (kSlowSpeed > std::fabs(now)) rate = kind.speedingUp + kind.speedingUp; else if (!(now > 0.0f)) rate = kind.speedingUp; }
+    else if (!(0.0f > now)) rate = kind.speedingUp;
+    setSpeed(body, along * towards(now, aim, rate * seconds) + aside);
+}
+
+// ---- 0x92E8C0
+void applySteering(HullBody* controller, float wanted, float seconds) {
+    Ship* const ship = shipOf(controller);
+    Body* const body = bodyOf(controller);
+    controller->rudder = towards(controller->rudder, wanted, seconds * kRudderSpeed);
+    const float turnWanted = assistedTurn(ship, -yawRateNow(ship, controller->rudder));
+    const Turn& axes = body->pose.turn;
+    const Vec3 spin = body->motion->spin;
+    float turn = dot(axes.up, spin), nod = dot(axes.right, spin);
+    const float roll = dot(axes.front, spin);
+    if (ship->is(kTorpedoBoat)) {                                            // not more than 15 degrees nose up or down
+        const float pitch = std::asin(std::clamp(axes.front.y, -1.0f, 1.0f));
+        if (std::fabs(pitch) > kBoatMostPitch) nod -= ((pitch < 0.0f ? -kBoatMostPitch : kBoatMostPitch) - pitch) * (seconds * kBoatPitchSpring);
+    }
+    turn = towards(turn, turnWanted, seconds * kTurnChange);
+    setSpin(body, axes.up * turn + axes.front * roll + axes.right * nod);
+}
+
+namespace {
+x32::Rep rows[] = {
+    {0x9329C0, "ship_hydro", "waterForces", GAME_MEMBER(waterForces)},
+    {0x937440, "ship_hydro", "torpedoBoatForces", GAME_MEMBER(torpedoBoatForces)},
+    {0x936DC0, "ship_hydro", "submarineForces", GAME_MEMBER(submarineForces)},
+    {0x937630, "ship_hydro", "landingShipForces", GAME_MEMBER(landingShipForces)},
+    {0x92D300, "ship_hydro", "drive", GAME_MEMBER(drive)},
+    {0x92E8C0, "ship_hydro", "applySteering", GAME_MEMBER(applySteering)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace ships::hydro

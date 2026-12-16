@@ -22,6 +22,11 @@ inline void update(const void* unit, float seconds) { return script::thiscall<vo
 inline void setPlace(const void* unit, const void* place) { return script::thiscall<void, 0x9583C0>(unit, place); }   // port; ue32_unit_set_world_position_9583c0
 inline void setMatrix(const void* unit, const void* matrix) { return script::thiscall<void, 0x9585B0>(unit, matrix); }   // cpp; ships/unit_basics.cpp setMatrixOf(Ship*, ...): it is called for any unit, so its type must become Unit first
 inline void sendToOthers(const void* unit, const void* message, u32 zero) { return script::thiscall<void, 0x77C7B0>(unit, message, zero); }   // lifted
+inline bool gunAimAcceptsDevice(const void* unit, u32 group, const void* gun) { return script::thiscall<bool, 0x954210>(unit, group, gun); }   // lifted; Unit_GunAimMessageAcceptsDevice (weapon_groups.cpp filters missiles first)
+inline void applyGunAim(const void* unit, const void* message) { return script::thiscall<void, 0x959C20>(unit, message); }   // lifted; Unit_ApplyGunAimMessage (weapon_groups.cpp: groups 6 / 7 = passes as 2, 3, 4)
+inline bool hasWeaponGroup(const void* unit, s32 group) { return script::thiscall<bool, 0x9542B0>(unit, group); }   // port; Unit_HasWeaponGroup (weapon_more5_h.h); now weapons/weapon_groups.h
+inline bool roleOpenToSlot(const void* unit, u32 role, u32 slot) { return script::thiscall<bool, 0x59BBD0>(unit, role, slot); }   // lifted; Unit_IsRoleOpenToSlot
+inline bool directorAllows(u32 what, const void* unit) { return script::fastcall<bool, 0x71C060>(reinterpret_cast<const void*>(static_cast<uintptr_t>(what)), unit); }   // lifted; Unit_DirectorFlagsAllow (2 = may be given an attack order; HudUnitPickScreen_CycleTarget asks it)
 }  // namespace unit
 namespace vehicle {
 inline void move(const void* vehiclePart, float seconds) { return script::thiscall<void, 0x825F20>(vehiclePart, seconds); }   // lifted; the ship part at +0x310 of a ship
@@ -42,7 +47,7 @@ namespace body {
 inline float axisSpeed(const void* body) { return script::thiscall<float, 0x92D730>(body); }   // port; UnitController_GetBodyAxisSpeed; metres per second ?
 }  // namespace body
 namespace deck {
-inline void* planeOfNote(const void* note, float late) { return script::thiscall<void*, 0x758CF0>(note, late); }   // lifted; argcount.inc says 0 arguments: "late" belongs to slot::deck::planeArrived (src/x64 has it so)
+inline void* planeOfNote(const void* note) { return script::thiscall<void*, 0x758CF0>(note); }   // lifted; the plane a PlaneNote names
 inline ships::DeckTraffic* construct(void* memory, const void* ship) { return script::thiscall<ships::DeckTraffic*, 0x6CFAF0>(memory, ship); }   // lifted
 inline void destructBase(const void* deck) { return script::thiscall<void, 0x6CEB70>(deck); }   // lifted
 inline float distanceToLift(const void* deck, const void* plane) { return script::thiscall<float, 0x6CFE90>(deck, plane); }   // lifted; metres
@@ -62,4 +67,47 @@ inline const ships::StationRow* stationOf(const void* formation, const void* shi
 namespace message {
 inline void constructPlace(void* message, const void* place, s32 shape) { return script::thiscall<void, 0x7EDF00>(message, place, shape); }   // lifted
 }  // namespace message
+namespace crt {
+inline void free(u32 memory) { return script::cdecl_<void, 0xBF6989>(memory); }   // lifted; the game's free (CRT); a guest address
+}  // namespace crt
+namespace stringArray {
+inline void resize(void* array, s32 count) { return script::thiscall<void, 0x427110>(array, count); }   // lifted; Array<String> of the game
+inline void reserve(void* array, s32 count) { return script::thiscall<void, 0x426520>(array, count); }   // lifted
+inline void append(void* array, const void* text) { return script::thiscall<void, 0x4CDC20>(array, text); }   // lifted
+}  // namespace stringArray
+namespace sectionArray {
+inline void resize(void* array, s32 count) { return script::thiscall<void, 0xB73840>(array, count); }   // lifted; Array<Ref<Section>> of a mesh
+inline void reserve(void* array, s32 count) { return script::thiscall<void, 0xB72E10>(array, count); }   // lifted
+}  // namespace sectionArray
+namespace mesh {
+inline void forgetSections(void* mesh) { return script::thiscall<void, 0xB73C10>(mesh); }   // cpp; src/x64 render/geometry.cpp forgetSections
+}  // namespace mesh
+namespace section {
+inline void* take(u32 size) { return script::thiscall<void*, 0xB85EE0>(reinterpret_cast<const void*>(static_cast<uintptr_t>(size))); }   // lifted; memory for a Section (0x60) from its pool; the size in ecx
+inline void setMaterial(void* section, void* material) { return script::thiscall<void, 0xB864C0>(section, material); }   // cpp; src/x64 render/geometry.cpp setMaterial
+}  // namespace section
+namespace material {
+inline void* take(u32 size) { return script::thiscall<void*, 0xB18780>(reinterpret_cast<const void*>(static_cast<uintptr_t>(size))); }   // lifted; memory for a Material (0x110); the size in ecx
+inline void* copyConstruct(void* memory, const void* from) { return script::thiscall<void*, 0xB18B60>(memory, from); }   // lifted
+}  // namespace material
+namespace weaponGroups {
+inline bool anyUnitHasGroup(const void* screen, s32 group) { return script::thiscall<bool, 0x545B30>(screen, group); }   // port; HudWeaponGroupScreen_AnyUnitHasGroup (weapon_more3.h); now weapons/weapon_groups.h
+inline void setAllGroupRoles(const void* screen, u32 on) { return script::thiscall<void, 0x545BD0>(screen, on); }   // port; HudWeaponGroupScreen_SetAllGroupRoles (weapon_more3.h)
+inline void setUnitGroupRoles(const void* screen, const void* unit, u32 on) { return script::thiscall<void, 0x545410>(screen, unit, on); }   // lifted; HudWeaponGroupScreen_SetUnitGroupRoles; now weapons/weapon_groups.h
+inline void showAaHint(const void* screen) { return script::thiscall<void, 0x548360>(screen); }   // lifted; HudWeaponGroupScreen_TriggerAAHint
+inline void layoutSights(const void* screen, s32 sight) { return script::thiscall<void, 0x547A20>(screen, sight); }   // port; HudWeaponGroup_LayoutSightsForKind (weapon_more4.h)
+inline void stepGroup(const void* screen, u32 forward, u32 unused) { return script::thiscall<void, 0x548410>(screen, forward, unused); }   // lifted; HudWeaponGroupScreen_StepGroup; now weapons/weapon_groups.h
+inline void selectGroup(const void* screen, s32 group) { return script::thiscall<void, 0x5484B0>(screen, group); }   // lifted; HudWeaponGroupScreen_SelectGroup; now weapons/weapon_groups.h
+inline void updateSight(const void* screen) { return script::thiscall<void, 0x548300>(screen); }   // port; HudWeaponGroupScreen_UpdateGroupSight (weapon_more3.h); now weapons/weapon_groups.h
+inline bool servesUnit(const void* screen, const void* unit) { return script::thiscall<bool, 0x545370>(screen, unit); }   // cpp; weapons/parts/weapon_groups.cpp iServe (table)
+inline bool servesAnyUnit(const void* screen, u32 role) { return script::thiscall<bool, 0x545B80>(screen, role); }   // cpp; weapons/parts/weapon_groups.cpp iServeAny
+inline bool holdsGroup(const void* screen) { return script::thiscall<bool, 0x545E50>(screen); }   // cpp; HudWeaponGroup_HoldsKindRole; weapons/parts/weapon_groups.cpp (table)
+}  // namespace weaponGroups
+namespace gun {
+inline bool isAntiAir(const void* gun) { return script::thiscall<bool, 0x728A90>(gun); }   // lifted; Gun_IsAntiAirKind
+inline bool isArtillery(const void* gun) { return script::thiscall<bool, 0x5459B0>(gun); }   // lifted; Gun_IsArtilleryKind
+}  // namespace gun
+namespace unitPick {
+inline void cycleTarget(const void* screen) { return script::thiscall<void, 0x526720>(screen); }   // port; HudUnitPickScreen_CycleTarget (right click): the attack order that weapons/parts/target_pick.h gives for X
+}  // namespace unitPick
 }  // namespace exe

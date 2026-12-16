@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9cb780_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9cb780 {
 namespace {
@@ -23,6 +24,7 @@ void BotStateStrafeGoAway_ReplanBank(BotStateStrafeGoAway* self) {
 x32::Rep rows[] = {
     {0x9CB780, "auto_ai", "BotStateStrafeGoAway_ReplanBank", GAME_MEMBER(BotStateStrafeGoAway_ReplanBank)},
 };
+extern "C" const x32::Fn k3a_009CB780 = GAME_MEMBER(BotStateStrafeGoAway_ReplanBank); extern "C" void k3_009CB780(x32::Cpu& c) { k3a_009CB780(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

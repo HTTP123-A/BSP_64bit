@@ -1,5 +1,6 @@
 // environment.cpp - the sea of a mission: the waves, light beams, dust and the fog under water, made from the settings of the scene file.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ocean {
 namespace {
@@ -156,6 +157,8 @@ x32::Rep rows[] = {
     {0x78DBA0, "ocean_environment", "initializeDust", GAME_MEMBER(initializeDust)},
     {0x78DCF0, "ocean_environment", "initializeBeams", GAME_MEMBER(initializeBeams)},
 };
+extern "C" const x32::Fn k3a_0078C9B0 = GAME_MEMBER(applySettings); extern "C" void k3_0078C9B0(x32::Cpu& c) { k3a_0078C9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078DAA0 = GAME_MEMBER(construct); extern "C" void k3_0078DAA0(x32::Cpu& c) { k3a_0078DAA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ocean

@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h992830_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h992830 {
 namespace {
@@ -37,6 +38,7 @@ s32 SystemOptions_ReadLanguageFromOptions() {
 x32::Rep rows[] = {
     {0x992830, "auto_menu", "SystemOptions_ReadLanguageFromOptions", GAME_STDCALL(SystemOptions_ReadLanguageFromOptions)},
 };
+extern "C" const x32::Fn k3a_00992830 = GAME_STDCALL(SystemOptions_ReadLanguageFromOptions); extern "C" void k3_00992830(x32::Cpu& c) { k3a_00992830(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

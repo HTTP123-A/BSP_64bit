@@ -1,6 +1,7 @@
 // xmenuaa4550_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenuaa4550_types.h"
 
 namespace game::xmenuaa4550 {
@@ -46,7 +47,7 @@ inline s32 STL_sort_loop_AAA480(Word self, Word edx_, Word a1, Word a2) { return
 inline s32 GuiWidget_CloneSubtree(Word self, Word a1) { return call<s32>(0xAAB4C0, self, {a1}); }
 inline s32 GuiFrameBox_GetBorderIconLayout(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xAB6CB0, self, {a1, a2, a3, a4}); }
 inline s32 GuiFrameBox_PlaceBorderIcon(Word self, Word a1, Word a2) { return call<s32>(0xAC0610, self, {a1, a2}); }
-inline s32 GuiWidget_MeasurePaddedRelativeBounds(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0xAC06C0, self, edx_, {a1, a2, a3}); }
+inline s32 GuiWidget_MeasurePaddedRelativeBounds(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00AC06C0, 0xAC06C0, self, edx_, {a1, a2, a3}); }
 inline s32 GuiFrameBox_SetIconExtent(Word a1, Word a2, Word a3) { return call<s32>(0xAC0970, 0, {a1, a2, a3}); }
 inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(0xB6DA70, self, {a1, a2}); }
 inline s32 Geometry_GetVertexStreamCount(Word self) { return call<s32>(0xB72B20, self); }
@@ -57,12 +58,12 @@ inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline Object_67* LogicalVertexStream_ReadPosition(Word self, Word a1, Word a2) { return call<Object_67*>(0x4768D0, self, {a1, a2}); }
 inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x492210, self, {a1, a2}); }
 inline u32 function_519D50(Word self) { return call<u32>(0x519D50, self); }
 inline s32 function_51A520(Word self) { return call<s32>(0x51A520, self); }
-inline s32 function_51BA70() { return call<s32>(0x51BA70, 0); }
+inline s32 function_51BA70() { return callVia<s32>(k3_0051BA70, 0x51BA70, 0); }
 inline s32 function_52EB90(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x52EB90, self, {a1, a2, a3, a4}); }
 }
 }

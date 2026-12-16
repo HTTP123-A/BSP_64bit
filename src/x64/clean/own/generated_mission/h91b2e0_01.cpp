@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h91b2e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h91b2e0 {
 namespace {
@@ -107,6 +108,7 @@ void MissionPlayerRecords_LoadScoring(MissionPlayerRecords* self) {
 x32::Rep rows[] = {
     {0x91B2E0, "auto_mission", "MissionPlayerRecords_LoadScoring", GAME_MEMBER(MissionPlayerRecords_LoadScoring)},
 };
+extern "C" const x32::Fn k3a_0091B2E0 = GAME_MEMBER(MissionPlayerRecords_LoadScoring); extern "C" void k3_0091B2E0(x32::Cpu& c) { k3a_0091B2E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h992180_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h992180 {
 namespace {
@@ -36,6 +37,7 @@ bool Hardware_QueryProcessorInfo(Hardware* self) {
 x32::Rep rows[] = {
     {0x992180, "auto_menu", "Hardware_QueryProcessorInfo", GAME_MEMBER(Hardware_QueryProcessorInfo)},
 };
+extern "C" const x32::Fn k3a_00992180 = GAME_MEMBER(Hardware_QueryProcessorInfo); extern "C" void k3_00992180(x32::Cpu& c) { k3a_00992180(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

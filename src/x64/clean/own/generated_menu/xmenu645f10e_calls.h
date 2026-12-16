@@ -1,6 +1,7 @@
 // xmenu645f10e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu645f10e_types.h"
 
 namespace game::xmenu645f10e {
@@ -37,12 +38,12 @@ inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline char* memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<char*>(0xBF67A7, 0, {a1, a2, a3, a4}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 TargetObserver_Destruct(Word self) { return call<s32>(0x42BCA0, self); }
+inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, 0x42BCA0, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return call<s32>(0x4CC460, self, {a1, a2}); }
+inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, 0x4CC460, self, {a1, a2}); }
 inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
 inline bool Unit_IsSelectableForControl(Word self, Word edx_, Word a1) { return callRegisters<bool>(0x645060, self, edx_, {a1}); }
@@ -50,7 +51,7 @@ inline s32 InGameHudRoot_SetControlledUnit(Word self, Word a1) { return call<s32
 inline s32 NativeStringPair_DestroyStorage(Word self) { return call<s32>(0x645FC0, self); }
 inline s32 InGameHudRoot_PushControlledUnitInterface() { return call<s32>(0x647040, 0); }
 inline s32 function_647540(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x647540, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_647AD0(Word self) { return call<s32>(0x647AD0, self); }
+inline s32 function_647AD0(Word self) { return callVia<s32>(k3_00647AD0, 0x647AD0, self); }
 inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(0x6952A0, self, edx_); }
 inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(0x695870, self); }
 }

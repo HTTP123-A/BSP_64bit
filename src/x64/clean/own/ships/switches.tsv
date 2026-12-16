@@ -19,3 +19,4 @@ ship_updates	on	tested equal: frames of submarine, landing ship, fort (400 round
 ship_hits	on	tested equal: 826F10 a ship is hit
 ship_setup	on	tested equal, except 955420
 00955420	off	initModel: untested, no made-up object gets through
+ship_hydro	on	tested within 1e-4 of the exe on Ubuntu (tests/ships/hydro_test.cpp, 1000 rounds each, x87 24 and 53 bits); replay of a game recording: as the game where the exe is

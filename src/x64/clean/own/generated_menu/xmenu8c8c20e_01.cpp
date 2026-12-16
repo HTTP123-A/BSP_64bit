@@ -1,6 +1,7 @@
 // xmenu8c8c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu8c8c20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu8c8c20e {
 namespace {
@@ -247,6 +248,14 @@ x32::Rep rows[] = {
     {0x8D48C0, "auto_menu", "Settings_GetLanguageLockitId", GAME_MEMBER(Settings_GetLanguageLockitId)},
     {0x8D5340, "auto_menu", "StringBuilder_CopyConstruct", GAME_MEMBER(StringBuilder_CopyConstruct)},
 };
+extern "C" const x32::Fn k3a_008D4820 = GAME_MEMBER(Settings_ResetControlDefaults); extern "C" void k3_008D4820(x32::Cpu& c) { k3a_008D4820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D41C0 = GAME_MEMBER(Settings_ResetGameDefaults); extern "C" void k3_008D41C0(x32::Cpu& c) { k3a_008D41C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D4210 = GAME_MEMBER(Settings_VideoModeDiffers); extern "C" void k3_008D4210(x32::Cpu& c) { k3a_008D4210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D4260 = GAME_MEMBER(Settings_GetUnitLabelKey); extern "C" void k3_008D4260(x32::Cpu& c) { k3a_008D4260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D4520 = GAME_MEMBER(Settings_ResetVideoDefaults); extern "C" void k3_008D4520(x32::Cpu& c) { k3a_008D4520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D45C0 = GAME_STDCALL(function_8D45C0); extern "C" void k3_008D45C0(x32::Cpu& c) { k3a_008D45C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D4890 = GAME_MEMBER(GameSettings_GetLanguageFontPath); extern "C" void k3_008D4890(x32::Cpu& c) { k3a_008D4890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008D48C0 = GAME_MEMBER(Settings_GetLanguageLockitId); extern "C" void k3_008D48C0(x32::Cpu& c) { k3a_008D48C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscript8875f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript8875f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript8875f0e {
 namespace {
@@ -72,6 +73,9 @@ x32::Rep rows[] = {
     {0x887AF0, "auto_script", "function_887AF0", GAME_MEMBER(function_887AF0)},
     {0x887B30, "auto_script", "MissionLuaHost_CallNamedForced", GAME_MEMBER(MissionLuaHost_CallNamedForced)},
 };
+extern "C" const x32::Fn k3a_008875F0 = GAME_MEMBER(LuaScriptOverrideList_Construct); extern "C" void k3_008875F0(x32::Cpu& c) { k3a_008875F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00887670 = GAME_MEMBER(LuaVariantVector_Tidy); extern "C" void k3_00887670(x32::Cpu& c) { k3a_00887670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00887B30 = GAME_MEMBER(MissionLuaHost_CallNamedForced); extern "C" void k3_00887B30(x32::Cpu& c) { k3a_00887B30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

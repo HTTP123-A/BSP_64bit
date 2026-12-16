@@ -1,6 +1,7 @@
 // xshared408720e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xshared408720e_types.h"
 
 namespace game::xshared408720e {
@@ -16,7 +17,7 @@ inline s32 AllocatorExceptionBase_DefaultConstruct(Word self) { return call<s32>
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF672C, 0, {a1, a2, a3, a4}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline CharacterString* LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return call<CharacterString*>(0x408120, self, {a1, a2, a3}); }
-inline s32 LegacySboString_GrowAllocation(Word self, Word a1, Word a2) { return call<s32>(0x4089E0, self, {a1, a2}); }
+inline CharacterString* LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<CharacterString*>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
+inline s32 LegacySboString_GrowAllocation(Word self, Word a1, Word a2) { return callVia<s32>(k3_004089E0, 0x4089E0, self, {a1, a2}); }
 }
 }

@@ -1,5 +1,7 @@
 // particle_layers.cpp - the particles of a model, layer by layer: their places, their order from far to near, and what a model gives back at its end.
 #include "particle_model.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../shared/limits.h"
 #include "../scene/pools.h"
 
 namespace effects {
@@ -128,7 +130,7 @@ void goForward(ParticleWorld* world, s32 corners) {
 CountedObject* floatingMeshOf(const ParticleWorld* world) { return world->floatingMesh.get(); }
 
 // ---- one picture: all corners go into the buffers of the model
-constexpr s32 kMostSprites = 10000;                                       // places in a buffer
+constexpr s32 kMostSprites = game::limits::kMostSpritesPerBuffer;               // places in a buffer, shared/limits.h
 constexpr int kLockStream = 4, kUnlockStream = 5;
 void* openBuffer(CountedObject* mesh, s32 sprites) { return callVirtual<void*>(call<void*>(calls::kVertexStream, mesh, {0}), kLockStream, {sprites * 4, 0, 0}); }
 void closeBuffer(CountedObject* mesh) { callVirtual(call<void*>(calls::kVertexStream, mesh, {0}), kUnlockStream); }
@@ -254,6 +256,8 @@ x32::Rep rows[] = {
     {0xB05550, "particle_layers", "drawStore", GAME_MEMBER(drawStore)},
     {0xB05730, "particle_layers", "destroyStore", GAME_MEMBER(destroyStore)},
 };
+extern "C" const x32::Fn k3a_00AF10F0 = GAME_MEMBER(materialFor); extern "C" void k3_00AF10F0(x32::Cpu& c) { k3a_00AF10F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF1130 = GAME_MEMBER(floatingMeshOf); extern "C" void k3_00AF1130(x32::Cpu& c) { k3a_00AF1130(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

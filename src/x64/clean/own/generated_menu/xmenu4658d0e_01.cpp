@@ -1,6 +1,7 @@
 // xmenu4658d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4658d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu4658d0e {
 namespace {
@@ -172,6 +173,8 @@ x32::Rep rows[] = {
     {0x465E40, "auto_menu", "MovieAction_TogglePeriscope_Construct", GAME_MEMBER(MovieAction_TogglePeriscope_Construct)},
     {0x465FC0, "auto_menu", "MovieAction_SetDepth_Construct", GAME_MEMBER(MovieAction_SetDepth_Construct)},
 };
+extern "C" const x32::Fn k3a_004658D0 = GAME_MEMBER(MovieTimedFlag_Construct); extern "C" void k3_004658D0(x32::Cpu& c) { k3a_004658D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00465B60 = GAME_MEMBER(MovieAction_ConstructBase); extern "C" void k3_00465B60(x32::Cpu& c) { k3a_00465B60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

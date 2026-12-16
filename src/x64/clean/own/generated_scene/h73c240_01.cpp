@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h73c240_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h73c240 {
 namespace {
@@ -33,6 +34,7 @@ void StringMap_Clear(StringMap* self) {
 x32::Rep rows[] = {
     {0x73C240, "auto_scene", "StringMap_Clear", GAME_MEMBER(StringMap_Clear)},
 };
+extern "C" const x32::Fn k3a_0073C240 = GAME_MEMBER(StringMap_Clear); extern "C" void k3_0073C240(x32::Cpu& c) { k3a_0073C240(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

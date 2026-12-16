@@ -1,6 +1,7 @@
 // xsharedbea800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsharedbea800e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsharedbea800e {
 namespace {
@@ -276,6 +277,9 @@ x32::Rep rows[] = {
     {0xBEDAE0, "auto_mixed", "FrameClock_Pause", GAME_MEMBER(FrameClock_Pause)},
     {0xBEDB20, "auto_mixed", "FrameClock_EnableFixedMilliseconds", GAME_MEMBER(FrameClock_EnableFixedMilliseconds)},
 };
+extern "C" const x32::Fn k3a_00BEA970 = GAME_MEMBER(ApplicationLoop_Construct); extern "C" void k3_00BEA970(x32::Cpu& c) { k3a_00BEA970(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BEA990 = GAME_MEMBER(function_BEA990); extern "C" void k3_00BEA990(x32::Cpu& c) { k3a_00BEA990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BED950 = GAME_MEMBER(PhysicalDirectoryFactory_Delete); extern "C" void k3_00BED950(x32::Cpu& c) { k3a_00BED950(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

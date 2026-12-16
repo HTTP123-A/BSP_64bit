@@ -5,12 +5,12 @@ namespace ships {
 namespace {
 constexpr MessageWay kToOthers{4};                                           // ?
 const Matrix& worldOf(SceneNode* node) {
-    if (!(node->flags & 2)) thiscall<void, 0xB6DB70>(node);
+    if (!(node->flags & 2)) thiscall<void, ::game::exe::fn::node::refreshWorld>(node);
     return node->world;
 }
 Matrix multiplied(const Matrix& a, const Matrix& b) {
     Matrix out;
-    thiscall<void*, 0x413920>(&a, &out, &b);
+    thiscall<void*, ::game::exe::fn::ship::multiplied>(&a, &out, &b);
     return out;
 }
 void setPose(void* node, const Matrix& pose) { vcall<void, 0x34>(node, &pose); }
@@ -68,7 +68,7 @@ void showPeriscopeWake(Submarine* s) {                                       // 
         stateOf(s->periscopeWake.get()).isOver = 1;
     } else if (isCut) {
         stateOf(wake).size = vcall<float, 0x38>(s);
-        thiscall<void, 0x4842C0>(wake, &place);
+        thiscall<void, ::game::exe::fn::shot::touchWater>(wake, &place);
         stateOf(wake).slowness = 1.0f / referenceSpeed(s);
         stateOf(wake).direction = axis(s->matrix().forward);
         stateOf(wake).unknown2C = 0;
@@ -93,28 +93,28 @@ void movePeriscope(Submarine* s, float seconds) {
     void* const node = s->periscopeNode.get();
     const bool goesUp = s->periscopeState == kPeriscopeUp;
     const float top = goesUp ? classOf(s).periscopeRise + s->periscopeHeight : 0.0f;
-    Vec3 place = thiscall<const Matrix*, 0xB6DB60>(node)->place;             // on the hull
+    Vec3 place = thiscall<const Matrix*, ::game::exe::fn::ship::movePeriscope>(node)->place;             // on the hull
     place.y = stepped(place.y, goesUp ? top : s->periscopeHeight, seconds * (goesUp ? 5.0f : 3.0f));
     if (void* const joint = s->periscopeJoint.get()) {
-        Vec3 anchor = goesUp ? *reinterpret_cast<const Vec3*>(thiscall<const u8*, 0xC32430>(joint) + 0x24) : *thiscall<const Vec3*, 0xC357D0>(joint);
+        Vec3 anchor = goesUp ? *reinterpret_cast<const Vec3*>(thiscall<const u8*, ::game::exe::fn::joint::frameA>(joint) + 0x24) : *thiscall<const Vec3*, ::game::exe::fn::joint::anchor>(joint);
         anchor.y = place.y - s->periscopeHeight + bodyOf(s)->periscopeBase;
-        thiscall<void, 0xC357B0>(joint, &anchor);
+        thiscall<void, ::game::exe::fn::joint::setAnchor>(joint, &anchor);
     }
     vcall<void, 0x2C>(node, &place);
     if (goesUp && place.y >= top - 1.0f) s->periscopeIsOut = 1;
 }
 void updateSubmarine(Submarine* s, float seconds) {
-    thiscall<void, 0x8255B0>(s, seconds);
+    thiscall<void, ::game::exe::fn::unit::update>(s, seconds);
     const Vec3 place = s->place();
-    if (place.y > -15.0f && place.y < -3.0f && s->lastPlace.y < place.y && randomBits(1) % 15 == 0) thiscall<void, 0x933BB0>(s->body.get());         // spray
+    if (place.y > -15.0f && place.y < -3.0f && s->lastPlace.y < place.y && randomBits(1) % 15 == 0) thiscall<void, ::game::exe::fn::shipSystems::sinkSprayEffect>(s->body.get());         // spray
     auto* const camera = reinterpret_cast<SceneNode*>(theGame()->sceneCamera.get());
     const Vec3 eye = worldOf(camera).place;
-    if (eye.y < 0.0f && s->lastCamera.y > 0.0f) thiscall<void, 0xB0D180>(global<Ref<void>>(0xF8D39C).get());        // ? the camera dived: sounds change
+    if (eye.y < 0.0f && s->lastCamera.y > 0.0f) thiscall<void, ::game::exe::fn::ship::updateSubmarine>(global<Ref<void>>(::game::exe::var::ship::updateSubmarine).get());        // ? the camera dived: sounds change
     showFoam(s, seconds);
     s->lastPlace = s->place();
     s->lastCamera = eye;
     s->foamShare = std::clamp(s->foamShare + 2.0f * seconds, 0.0f, 1.0f);
-    if (s->periscopeDebris) thiscall<void, 0x852970>(s->periscopeDebris.get(), seconds);
+    if (s->periscopeDebris) thiscall<void, ::game::exe::fn::submarinePeriscopeDebris::step>(s->periscopeDebris.get(), seconds);
     s->periscopeIsOut = 0;
     if (!s->periscopeNode) return;
     showPeriscopeWake(s);
@@ -132,41 +132,41 @@ void waitOnBeach(LandingShip* ship, float seconds) {
     if (ship->rampPause <= 0.0f) return;
     ship->rampPause -= seconds;
     if (ship->rampPause > 0.0f || ship->rampIsDown || !touches) return;
-    thiscall<void, 0x74A420>(ship);                                          // lower it
+    thiscall<void, ::game::exe::fn::ship::waitOnBeach>(ship);                                          // lower it
     u32 message[16];
-    send(ship, *thiscall<const Message*, 0x749AA0>(message), kToOthers);
+    send(ship, *thiscall<const Message*, ::game::exe::fn::sessionMessage::landingshipopenConstruct>(message), kToOthers);
 }
 void land(LandingShip* ship) {
     ship->hasLanded = 1;
     if (ship->landingPlace) {
         const Vec3 bow = plus(ship->place(), axis(ship->matrix().forward), ship->shipClass->length * 0.5f);
-        thiscall<void, 0x6AC370>(ship->landingPlace.get(), &bow);            // the ways inland begin there
+        thiscall<void, ::game::exe::fn::landingPoint::updatePaths>(ship->landingPlace.get(), &bow);            // the ways inland begin there
         const bool keepsSoldiers = reinterpret_cast<const u8*>(ship->shipClass.get())[0x808] != 0;
         if (!keepsSoldiers)
-            if (void* const soldiers = thiscall<void*, 0x71AD50>(thiscall<const void*, 0x476B90>(ship), "soldiers")) showNode(soldiers, 0.0f);
+            if (void* const soldiers = thiscall<void*, ::game::exe::fn::node::find>(thiscall<const void*, ::game::exe::fn::entity::getVisualClassField160>(ship), "soldiers")) showNode(soldiers, 0.0f);
     }
     const game::Guard guard(unitsLock());
     const game::OwnedString key("LandingStarted");
     lua_cpp::LuaValue self;
-    thiscall<void, 0xB673A0>(thiscall<const void*, 0x927B40>(ship, static_cast<lua_cpp::LuaObject*>(&self)), &key, 1);
-    thiscall<void, 0x74AD90>(ship);
+    thiscall<void, ::game::exe::fn::lua::setBool>(thiscall<const void*, ::game::exe::fn::scriptArgs::thisTableOf>(ship, static_cast<lua_cpp::LuaObject*>(&self)), &key, 1);
+    thiscall<void, ::game::exe::fn::ship::land>(ship);
 }
 void moveRamps(LandingShip* ship) {
     for (Ramp* ramp = ship->ramps.get(); ramp != ship->rampsEnd.get(); ++ramp) {
         ramp->angle += (ramp->lowAngle - ramp->angle) * ship->rampShare;
         const float turn = -ramp->angle;
         Matrix rotation;
-        fastcall<void*, 0xB64640>(&rotation, game::addressOf(&turn));
+        fastcall<void*, ::game::exe::fn::ship::moveRamps>(&rotation, game::addressOf(&turn));
         const Matrix pose = multiplied(rotation, ramp->pose);
         vcall<void, 0x38>(ramp->node.get(), &pose);
     }
 }
 void updateLandingShip(LandingShip* ship, float seconds) {
-    thiscall<void, 0x8255B0>(ship, seconds);
+    thiscall<void, ::game::exe::fn::unit::update>(ship, seconds);
     if (!isAlive(ship)) return;
     if (!isGuest() && ship->landingPlace) waitOnBeach(ship, seconds);
     if (!ship->rampIsDown && !ship->landingPlace && vcall<bool, 0x240>(ship))
-        if (const void* const base = vcall<const void*, 0x174>(ship); base && !vcall<bool, 8>(base)) thiscall<void, 0x977DA0>(events(), 0, ship);      // warning: go and take it
+        if (const void* const base = vcall<const void*, 0x174>(ship); base && !vcall<bool, 8>(base)) thiscall<void, ::game::exe::fn::warningManager::reportCaptureShip>(events(), 0, ship);      // warning: go and take it
     const float before = ship->rampShare;
     if (!ship->rampIsDown) ship->rampShare = before > 0.0f ? std::max(before - seconds / ship->rampSeconds, 0.0f) : before;
     else if (before < 1.0f) ship->rampShare = std::min(before + seconds / ship->rampSeconds, 1.0f);
@@ -198,15 +198,15 @@ void mayCatchFire(Fort* fort) {
     s32 where = 0;
     if (kind->firePlaceCount > 0) {
         where = static_cast<s32>(randomForShow(0.0f, static_cast<float>(kind->firePlaceCount)));
-        thiscall<void, 0x745130>(started, &kind->firePlaces.get()[where]);
+        thiscall<void, ::game::exe::fn::landFort::setEffectAnchor>(started, &kind->firePlaces.get()[where]);
     }
     fort->firePause = std::min(fort->firePause - randomForShow(5.0f, 15.0f), -1.0f);
     u32 message[16];
-    send(fort, *thiscall<const Message*, 0x744870>(message, which, where), kToOthers);
+    send(fort, *thiscall<const Message*, ::game::exe::fn::sessionMessage::landforteffectConstruct>(message, which, where), kToOthers);
 }
 void updateFort(Fort* fort, float seconds) {
-    thiscall<void, 0x956600>(fort, seconds);
-    thiscall<void, 0x809C10>(&fort->repairZone, seconds);
+    thiscall<void, ::game::exe::fn::ship::updateFort>(fort, seconds);
+    thiscall<void, ::game::exe::fn::base::stepDock>(&fort->repairZone, seconds);
     const bool burns = static_cast<bool>(fort->fire);                        // only a fort that burns catches another fire
     stepFire(fort, fort->fire, seconds);
     if (burns) mayCatchFire(fort);

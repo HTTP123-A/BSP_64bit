@@ -563,9 +563,9 @@ s32 function_BCB690(Vtable_D65570* self) {
             if (value_4 == 42 || value_4 == 113 || value_4 == 666) {
                 auto* child_8 = child_1C->field_8.get();
                 if (child_8) callRegisters(u32(self->field_24), self->field_28, child_8);
-                if (self->field_1C->field_3C) call(u32(self->field_24), self->field_28);
-                if (self->field_1C->field_38 != 0) call(u32(self->field_24), self->field_28);
-                if (self->field_1C->field_30 != 0) call(u32(self->field_24), self->field_28);
+                if (self->field_1C->field_3C) callRegisters(u32(self->field_24), self->field_28, self->field_1C->field_3C);          // zfree(opaque, head/prev/window): the block in edx
+                if (self->field_1C->field_38 != 0) callRegisters(u32(self->field_24), self->field_28, self->field_1C->field_38);
+                if (self->field_1C->field_30 != 0) callRegisters(u32(self->field_24), self->field_28, self->field_1C->field_30);
                 callRegisters(u32(self->field_24), self->field_28, self->field_1C);
                 self->field_1C.address = 0;
                 return ((value_4 != 113) - 1) & 0xFFFFFFFDu;
@@ -733,7 +733,7 @@ s32 function_BCCB20(Vtable_D65570* self, s32 extra, s32 arg1, s32 arg2, s32 arg3
             result->field_38 = callRegisters<s32>(u32(self->field_20), self->field_28, result->field_24, {2});
             result->field_3C.address = addressOf(callRegisters<Object_22*>(u32(self->field_20), self->field_28, result->field_44, {2}));
             result->field_1694 = 1u << s32((arg3 + 6) & 0x1Fu);
-            auto* result2 = call<Object_21*>(u32(self->field_20), self->field_28, {4});
+            auto* result2 = callRegisters<Object_21*>(u32(self->field_20), self->field_28, result->field_1694, {4});      // zalloc(opaque, lit_bufsize, 4): items in edx (lane C 16.12: was 0 -> malloc(0), the deflate overlay overran the heap)
             const u32 value_1694 = result->field_1694;
             result->field_8.address = addressOf(result2);
             result->field_C = value_1694 * 4;

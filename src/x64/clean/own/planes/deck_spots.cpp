@@ -1,5 +1,6 @@
 // deck_spots.cpp - who uses the deck of a carrier or the runway of an airfield: which plane has to wait for which, the place where the next one gets ready, the elevator.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -312,6 +313,9 @@ x32::Rep rows[] = {
     {0x6FC720, "planes_spots", "bringDown", GAME_MEMBER(bringDown)},
     {0x6FC810, "planes_spots", "bringUp", GAME_MEMBER(bringUp)},
 };
+extern "C" const x32::Fn k3a_006CE910 = GAME_MEMBER(appendUser); extern "C" void k3_006CE910(x32::Cpu& c) { k3a_006CE910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FC0D0 = GAME_MEMBER(carry); extern "C" void k3_006FC0D0(x32::Cpu& c) { k3a_006FC0D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FC720 = GAME_MEMBER(bringDown); extern "C" void k3_006FC720(x32::Cpu& c) { k3a_006FC720(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

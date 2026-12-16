@@ -1,6 +1,7 @@
 // xnetwork5e1cf0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetwork5e1cf0e_types.h"
 
 namespace game::xnetwork5e1cf0e {
@@ -37,7 +38,7 @@ inline s32& g_E19900 = global<s32>(0xE19900);
 inline Ref<GuiListbox>& g_F8A2FC = global<Ref<GuiListbox>>(0xF8A2FC);
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(0xF8ABE8);
 namespace exe {
-inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return call<s32>(0xA3EAC0, self); }
+inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, 0xA3EAC0, self); }
 inline s32 function_A4D440(Word a1, Word a2, Word a3) { return call<s32>(0xA4D440, 0, {a1, a2, a3}); }
 inline s32 function_A4D452(Word a1, Word a2, Word a3) { return call<s32>(0xA4D452, 0, {a1, a2, a3}); }
 inline s32 function_A4D458(Word a1, Word a2, Word a3) { return call<s32>(0xA4D458, 0, {a1, a2, a3}); }
@@ -62,61 +63,61 @@ inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<char
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<LuaObject*>(0xB67980, self, {a1}); }
 inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<char*>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, 0x41E350, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline AwardRecord* NativeString_Concat(Word self, Word a1, Word a2) { return call<AwardRecord*>(0x4261A0, self, {a1, a2}); }
-inline s32 NativeStringVector_Size(Word self) { return call<s32>(0x427AC0, self); }
-inline Object_13* function_4B4E60(Word self, Word a1) { return call<Object_13*>(0x4B4E60, self, {a1}); }
-inline s32 Game_SetGameMode(Word self, Word a1, Word a2) { return call<s32>(0x4BC890, self, {a1, a2}); }
-inline u32 Game_GetEffectiveGameMode(Word self) { return call<u32>(0x4BCA50, self); }
+inline s32 NativeStringVector_Size(Word self) { return callVia<s32>(k3_00427AC0, 0x427AC0, self); }
+inline Object_13* function_4B4E60(Word self, Word a1) { return callVia<Object_13*>(k3_004B4E60, 0x4B4E60, self, {a1}); }
+inline s32 Game_SetGameMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BC890, 0x4BC890, self, {a1, a2}); }
+inline u32 Game_GetEffectiveGameMode(Word self) { return callVia<u32>(k3_004BCA50, 0x4BCA50, self); }
 inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
 inline s32 FrontEndScreen_Construct(Word self) { return call<s32>(0x4F7180, self); }
 inline s32 AwardRecord_DestroyActualStorage(Word self) { return call<s32>(0x501FA0, self); }
-inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return call<s32>(0x50A210, self, {a1}); }
-inline s32 AwardTable_FindRecord(Word self, Word a1) { return call<s32>(0x50FC30, self, {a1}); }
+inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, 0x50A210, self, {a1}); }
+inline s32 AwardTable_FindRecord(Word self, Word a1) { return callVia<s32>(k3_0050FC30, 0x50FC30, self, {a1}); }
 inline s32 TacticalLibraryScreen_Leave(Word self, Word ebx_) { return callWith<s32>(0x515BC0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 BriefingScreen_SetMissionData(Word self, Word a1, Word a2) { return call<s32>(0x51DCE0, self, {a1, a2}); }
-inline s32* function_573410(Word self, Word a1) { return call<s32*>(0x573410, self, {a1}); }
-inline Object_10* function_575E80(Word self, Word a1) { return call<Object_10*>(0x575E80, self, {a1}); }
-inline s32 function_575FD0(Word self, Word a1) { return call<s32>(0x575FD0, self, {a1}); }
+inline s32 BriefingScreen_SetMissionData(Word self, Word a1, Word a2) { return callVia<s32>(k3_0051DCE0, 0x51DCE0, self, {a1, a2}); }
+inline s32* function_573410(Word self, Word a1) { return callVia<s32*>(k3_00573410, 0x573410, self, {a1}); }
+inline Object_10* function_575E80(Word self, Word a1) { return callVia<Object_10*>(k3_00575E80, 0x575E80, self, {a1}); }
+inline s32 function_575FD0(Word self, Word a1) { return callVia<s32>(k3_00575FD0, 0x575FD0, self, {a1}); }
 inline Object_11* MultiLobbyOptionRegistry_GetSingleton(Word self) { return call<Object_11*>(0x576B10, self); }
 inline u8* function_5C49C0(Word self, Word a1) { return call<u8*>(0x5C49C0, self, {a1}); }
 inline s32 function_5C6850(Word self, Word a1) { return call<s32>(0x5C6850, self, {a1}); }
-inline s32 MultiChatScreen_SetTeamOnly(Word self, Word a1) { return call<s32>(0x5D1000, self, {a1}); }
-inline s32 MultiChatScreen_SetChatMode(Word self, Word a1) { return call<s32>(0x5D11F0, self, {a1}); }
-inline bool LobbySlotSwap_HasPair(Word self) { return call<bool>(0x5D4910, self); }
+inline s32 MultiChatScreen_SetTeamOnly(Word self, Word a1) { return callVia<s32>(k3_005D1000, 0x5D1000, self, {a1}); }
+inline s32 MultiChatScreen_SetChatMode(Word self, Word a1) { return callVia<s32>(k3_005D11F0, 0x5D11F0, self, {a1}); }
+inline bool LobbySlotSwap_HasPair(Word self) { return callVia<bool>(k3_005D4910, 0x5D4910, self); }
 inline bool Game_IsStandardGameMode(Word self) { return call<bool>(0x5D4A10, self); }
 inline s32* function_5D4AF0(Word self, Word a1) { return call<s32*>(0x5D4AF0, self, {a1}); }
-inline GuiListbox* Game_GetLocalSlotRecord(Word self) { return call<GuiListbox*>(0x5D5130, self); }
-inline s32 function_5D5160(Word self) { return call<s32>(0x5D5160, self); }
-inline s32 MultiGameLobby_ResetSlotsOnEnter() { return call<s32>(0x5D5340, 0); }
-inline bool MultiGameLobby_IsSettingsOpen(Word self) { return call<bool>(0x5D5490, self); }
-inline s32 LobbySettings_MenuRowForSlot(Word self) { return call<s32>(0x5D5500, self); }
-inline MultiGameLobby* LobbySettings_SlotForMenuRow(Word self) { return call<MultiGameLobby*>(0x5D5630, self); }
-inline s32 MultiGameLobbyScreen_SetEditable(Word self, Word a1) { return call<s32>(0x5D5870, self, {a1}); }
+inline GuiListbox* Game_GetLocalSlotRecord(Word self) { return callVia<GuiListbox*>(k3_005D5130, 0x5D5130, self); }
+inline s32 function_5D5160(Word self) { return callVia<s32>(k3_005D5160, 0x5D5160, self); }
+inline s32 MultiGameLobby_ResetSlotsOnEnter() { return callVia<s32>(k3_005D5340, 0x5D5340, 0); }
+inline bool MultiGameLobby_IsSettingsOpen(Word self) { return callVia<bool>(k3_005D5490, 0x5D5490, self); }
+inline s32 LobbySettings_MenuRowForSlot(Word self) { return callVia<s32>(k3_005D5500, 0x5D5500, self); }
+inline MultiGameLobby* LobbySettings_SlotForMenuRow(Word self) { return callVia<MultiGameLobby*>(k3_005D5630, 0x5D5630, self); }
+inline s32 MultiGameLobbyScreen_SetEditable(Word self, Word a1) { return callVia<s32>(k3_005D5870, 0x5D5870, self, {a1}); }
 inline s32 MultiGameLobby_SetFocus(Word self, Word a1) { return call<s32>(0x5D67E0, self, {a1}); }
-inline s32 MultiGameLobbyScreen_RefreshMapAvailabilityIcon(Word self) { return call<s32>(0x5D6C10, self); }
-inline s32 MenuRecords_FindForEntryKind(Word self) { return call<s32>(0x5D7070, self); }
-inline u8 MultiGameLobby_CheckClientCompatibility(Word self) { return call<u8>(0x5D71B0, self); }
+inline s32 MultiGameLobbyScreen_RefreshMapAvailabilityIcon(Word self) { return callVia<s32>(k3_005D6C10, 0x5D6C10, self); }
+inline s32 MenuRecords_FindForEntryKind(Word self) { return callVia<s32>(k3_005D7070, 0x5D7070, self); }
+inline u8 MultiGameLobby_CheckClientCompatibility(Word self) { return callVia<u8>(k3_005D71B0, 0x5D71B0, self); }
 inline s32 MultiGameLobby_ConfirmKickPlayer(Word self, Word ebx_) { return callWith<s32>(0x5D8530, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 function_5D8650() { return call<s32>(0x5D8650, 0); }
-inline s32 MultiGameLobbyScreen_StepSelectedSlotAi(Word self, Word a1, Word a2) { return call<s32>(0x5D9660, self, {a1, a2}); }
-inline s32 MultiGameLobby_RefreshMapAvailability(Word self) { return call<s32>(0x5D98E0, self); }
-inline s32 MultiGameLobby_ApplyLocalMap() { return call<s32>(0x5D9F90, 0); }
+inline s32 function_5D8650() { return callVia<s32>(k3_005D8650, 0x5D8650, 0); }
+inline s32 MultiGameLobbyScreen_StepSelectedSlotAi(Word self, Word a1, Word a2) { return callVia<s32>(k3_005D9660, 0x5D9660, self, {a1, a2}); }
+inline s32 MultiGameLobby_RefreshMapAvailability(Word self) { return callVia<s32>(k3_005D98E0, 0x5D98E0, self); }
+inline s32 MultiGameLobby_ApplyLocalMap() { return callVia<s32>(k3_005D9F90, 0x5D9F90, 0); }
 inline s32 MultiGameLobby_ConfirmLeave(Word self, Word ebx_) { return callWith<s32>(0x5DA210, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 MultiGameLobby_ApplySelectedMap(Word self) { return call<s32>(0x5DA530, self); }
-inline u32 LobbySettings_GetOptionTable() { return call<u32>(0x5E1990, 0); }
+inline u32 LobbySettings_GetOptionTable() { return callVia<u32>(k3_005E1990, 0x5E1990, 0); }
 inline s32 MultiGameLobby_StepMapIndex(Word self, Word a1) { return call<s32>(0x5E1BF0, self, {a1}); }
 inline s32 MultiGameLobby_StepSetting(Word self, Word a1) { return call<s32>(0x5E1CF0, self, {a1}); }
 inline s32 LobbySettings_FormatOptionLabel(Word self, Word edx_) { return callRegisters<s32>(0x5E2320, self, edx_); }
 inline s32 MultiGameLobbyScreen_RefreshSettingRows(Word self) { return call<s32>(0x5E3580, self); }
-inline s32 GuiScroller_SetAutoScroll(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x683300, self, {a1, a2, a3}); }
-inline s32 GuiScroller_Construct(Word self) { return call<s32>(0x683610, self); }
-inline s32 GuiScroller_BeginThumbDrag(Word self) { return call<s32>(0x683A40, self); }
-inline bool MenuManager_HasScreen(Word self, Word a1, Word a2) { return call<bool>(0x687860, self, {a1, a2}); }
-inline s32 MultiMenu_PushRequestInterfaceLogged(Word self, Word a1) { return call<s32>(0x688AD0, self, {a1}); }
+inline s32 GuiScroller_SetAutoScroll(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00683300, 0x683300, self, {a1, a2, a3}); }
+inline s32 GuiScroller_Construct(Word self) { return callVia<s32>(k3_00683610, 0x683610, self); }
+inline s32 GuiScroller_BeginThumbDrag(Word self) { return callVia<s32>(k3_00683A40, 0x683A40, self); }
+inline bool MenuManager_HasScreen(Word self, Word a1, Word a2) { return callVia<bool>(k3_00687860, 0x687860, self, {a1, a2}); }
+inline s32 MultiMenu_PushRequestInterfaceLogged(Word self, Word a1) { return callVia<s32>(k3_00688AD0, 0x688AD0, self, {a1}); }
 inline s32 Session_SetSlotAiSkillLevel(Word self, Word a1, Word a2) { return call<s32>(0x76CC40, self, {a1, a2}); }
-inline s32 Session_RequestPlayerReady(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x771DD0, self, {a1, a2, a3}); }
+inline s32 Session_RequestPlayerReady(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00771DD0, 0x771DD0, self, {a1, a2, a3}); }
 inline s32 Session_RequestSlotAiEnable(Word self, Word a1, Word a2) { return call<s32>(0x771E80, self, {a1, a2}); }
 }
 }

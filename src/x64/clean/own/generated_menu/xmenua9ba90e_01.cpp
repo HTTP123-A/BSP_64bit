@@ -1,6 +1,7 @@
 // xmenua9ba90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenua9ba90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenua9ba90e {
@@ -282,6 +283,12 @@ x32::Rep rows[] = {
     {0xA9D750, "auto_menu", "GuiListbox_InsertRow", GAME_MEMBER(GuiListbox_InsertRow)},
     {0xA9D9D0, "auto_menu", "PointerList_AssignRange", GAME_MEMBER(PointerList_AssignRange)},
 };
+extern "C" const x32::Fn k3a_00A9BA90 = GAME_STDCALL(GuiListbox_ApplyRowState); extern "C" void k3_00A9BA90(x32::Cpu& c) { k3a_00A9BA90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9BB70 = GAME_MEMBER(GuiListbox_LayoutItem); extern "C" void k3_00A9BB70(x32::Cpu& c) { k3a_00A9BB70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9BEC0 = GAME_MEMBER(GuiListbox_ClearRows); extern "C" void k3_00A9BEC0(x32::Cpu& c) { k3a_00A9BEC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9D360 = GAME_MEMBER(GuiListbox_ScrollToItem); extern "C" void k3_00A9D360(x32::Cpu& c) { k3a_00A9D360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9D6C0 = GAME_MEMBER(function_A9D6C0); extern "C" void k3_00A9D6C0(x32::Cpu& c) { k3a_00A9D6C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9D750 = GAME_MEMBER(GuiListbox_InsertRow); extern "C" void k3_00A9D750(x32::Cpu& c) { k3a_00A9D750(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

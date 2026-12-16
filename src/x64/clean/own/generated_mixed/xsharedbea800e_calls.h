@@ -1,6 +1,7 @@
 // xsharedbea800e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsharedbea800e_types.h"
 
 namespace game::xsharedbea800e {
@@ -26,15 +27,15 @@ inline Ref<Object_14>& g_109CF04 = global<Ref<Object_14>>(0x109CF04);
 inline s32& g_109DBE8 = global<s32>(0x109DBE8);
 namespace exe {
 inline s32 function_A4C2D0(Word a1) { return call<s32>(0xA4C2D0, 0, {a1}); }
-inline s32 function_A7A480(Word self) { return call<s32>(0xA7A480, self); }
-inline s32 function_A7A4A0(Word self) { return call<s32>(0xA7A4A0, self); }
-inline s32 function_AA33A0(Word self, Word a1) { return call<s32>(0xAA33A0, self, {a1}); }
-inline s32 function_B0D1E0(Word self) { return call<s32>(0xB0D1E0, self); }
-inline s32 Renderer_ReloadChangedResources(Word self) { return call<s32>(0xB24FB0, self); }
+inline s32 function_A7A480(Word self) { return callVia<s32>(k3_00A7A480, 0xA7A480, self); }
+inline s32 function_A7A4A0(Word self) { return callVia<s32>(k3_00A7A4A0, 0xA7A4A0, self); }
+inline s32 function_AA33A0(Word self, Word a1) { return callVia<s32>(k3_00AA33A0, 0xAA33A0, self, {a1}); }
+inline s32 function_B0D1E0(Word self) { return callVia<s32>(k3_00B0D1E0, 0xB0D1E0, self); }
+inline s32 Renderer_ReloadChangedResources(Word self) { return callVia<s32>(k3_00B24FB0, 0xB24FB0, self); }
 inline s32 ApplicationSingleton_Construct(Word self) { return call<s32>(0xBEA810, self); }
 inline s32 Platform_DestructBase(Word self) { return call<s32>(0xBEA8B0, self); }
-inline s32 TextQueue_Append(Word self, Word a1) { return call<s32>(0xBED370, self, {a1}); }
-inline PhysicalDirectoryFactory* PhysicalDirectoryFactory_Delete(Word self, Word a1) { return call<PhysicalDirectoryFactory*>(0xBED950, self, {a1}); }
+inline s32 TextQueue_Append(Word self, Word a1) { return callVia<s32>(k3_00BED370, 0xBED370, self, {a1}); }
+inline PhysicalDirectoryFactory* PhysicalDirectoryFactory_Delete(Word self, Word a1) { return callVia<PhysicalDirectoryFactory*>(k3_00BED950, 0xBED950, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 function_C2DDD0(Word a1, Word a2, Word a3) { return call<s32>(0xC2DDD0, 0, {a1, a2, a3}); }
 inline s32 function_C2F172(Word a1) { return call<s32>(0xC2F172, 0, {a1}); }

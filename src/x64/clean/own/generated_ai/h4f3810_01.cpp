@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h4f3810_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4f3810 {
 namespace {
@@ -26,6 +27,7 @@ bool Circle2D_TangentChord(Circle2D* self, Object_2* point, Object_3* middle, Ob
 x32::Rep rows[] = {
     {0x4F3810, "auto_ai", "Circle2D_TangentChord", GAME_MEMBER(Circle2D_TangentChord)},
 };
+extern "C" const x32::Fn k3a_004F3810 = GAME_MEMBER(Circle2D_TangentChord); extern "C" void k3_004F3810(x32::Cpu& c) { k3a_004F3810(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xnetwork785f90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork785f90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork785f90e {
 namespace {
@@ -466,6 +467,15 @@ x32::Rep rows[] = {
     {0x7868C0, "auto_network", "GamePeerRows_Reset", GAME_MEMBER(GamePeerRows_Reset)},
     {0x786A80, "auto_network", "GamePeerRows_Construct", GAME_MEMBER(GamePeerRows_Construct)},
 };
+extern "C" const x32::Fn k3a_00786150 = GAME_MEMBER(GamePeerRow_SendConnTestProbes); extern "C" void k3_00786150(x32::Cpu& c) { k3a_00786150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00786390 = GAME_MEMBER(SessionMessage_CONNSTATE_ConstructFromRows); extern "C" void k3_00786390(x32::Cpu& c) { k3a_00786390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007865D0 = GAME_MEMBER(GamePeerRow_UpdateQuality); extern "C" void k3_007865D0(x32::Cpu& c) { k3a_007865D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00786A80 = GAME_MEMBER(GamePeerRows_Construct); extern "C" void k3_00786A80(x32::Cpu& c) { k3a_00786A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00785F90 = GAME_MEMBER(GamePeerRows_EnableProbes); extern "C" void k3_00785F90(x32::Cpu& c) { k3a_00785F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00786010 = GAME_MEMBER(GamePeerRows_GetRowQuality); extern "C" void k3_00786010(x32::Cpu& c) { k3a_00786010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00786030 = GAME_MEMBER(Session_AveragePeerQuality); extern "C" void k3_00786030(x32::Cpu& c) { k3a_00786030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007862C0 = GAME_MEMBER(SmoothedRemainderTriplet_Update); extern "C" void k3_007862C0(x32::Cpu& c) { k3a_007862C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007868C0 = GAME_MEMBER(GamePeerRows_Reset); extern "C" void k3_007868C0(x32::Cpu& c) { k3a_007868C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

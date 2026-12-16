@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h617470_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h617470 {
 namespace {
@@ -55,6 +56,7 @@ void HudPowerupManagerScreen_UpdatePowerupBars(HudPowerupManagerScreen* self) {
 x32::Rep rows[] = {
     {0x617470, "auto_menu", "HudPowerupManagerScreen_UpdatePowerupBars", GAME_MEMBER(HudPowerupManagerScreen_UpdatePowerupBars)},
 };
+extern "C" const x32::Fn k3a_00617470 = GAME_MEMBER(HudPowerupManagerScreen_UpdatePowerupBars); extern "C" void k3_00617470(x32::Cpu& c) { k3a_00617470(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

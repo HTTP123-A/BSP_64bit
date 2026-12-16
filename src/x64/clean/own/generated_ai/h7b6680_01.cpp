@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h7b6680_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7b6680 {
 namespace {
@@ -23,6 +24,7 @@ void BotTaskRocket_DestroyStates(BotTaskRocket* self) {
 x32::Rep rows[] = {
     {0x7B6680, "auto_ai", "BotTaskRocket_DestroyStates", GAME_MEMBER(BotTaskRocket_DestroyStates)},
 };
+extern "C" const x32::Fn k3a_007B6680 = GAME_MEMBER(BotTaskRocket_DestroyStates); extern "C" void k3_007B6680(x32::Cpu& c) { k3a_007B6680(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

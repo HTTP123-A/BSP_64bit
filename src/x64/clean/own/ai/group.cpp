@@ -1,5 +1,6 @@
 // group.cpp - members of a group: the strongest one leads; groups of the same kind join, mixed ones split.
 #include "commands.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
 #include <vector>
 
@@ -169,6 +170,12 @@ x32::Rep rows[] = {
     {0xA2D440, "ai_rules", "destroyGroup", GAME_MEMBER(destroyGroup)},
     {0xA2D570, "ai_rules", "deleteByObserver", GAME_MEMBER(deleteByObserver)},
 };
+extern "C" const x32::Fn k3a_00A10C20 = GAME_MEMBER(leaderPointOf); extern "C" void k3_00A10C20(x32::Cpu& c) { k3a_00A10C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2C3D0 = GAME_MEMBER(knownShare); extern "C" void k3_00A2C3D0(x32::Cpu& c) { k3a_00A2C3D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2D8E0 = GAME_MEMBER(addMember); extern "C" void k3_00A2D8E0(x32::Cpu& c) { k3a_00A2D8E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2D9D0 = GAME_MEMBER(removeMember); extern "C" void k3_00A2D9D0(x32::Cpu& c) { k3a_00A2D9D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2DB80 = GAME_MEMBER(mergeGroups); extern "C" void k3_00A2DB80(x32::Cpu& c) { k3a_00A2DB80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A2E1E0 = GAME_MEMBER(countClasses); extern "C" void k3_00A2E1E0(x32::Cpu& c) { k3a_00A2E1E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

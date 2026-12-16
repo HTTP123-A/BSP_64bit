@@ -1,6 +1,7 @@
 // xsceneae1e00e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsceneae1e00e_types.h"
 
 namespace game::xsceneae1e00e {
@@ -18,9 +19,9 @@ inline s32& g_CE2220 = global<s32>(0xCE2220);
 inline Ref<Object_35>& g_F8D394 = global<Ref<Object_35>>(0xF8D394);
 namespace exe {
 inline s32 Shadow_ClearNodeArray(Word self) { return call<s32>(0xAE1C20, self); }
-inline bool GeneratedModelFinder_Visit(Word self, Word a1) { return call<bool>(0xAE2CB0, self, {a1}); }
+inline bool GeneratedModelFinder_Visit(Word self, Word a1) { return callVia<bool>(k3_00AE2CB0, 0xAE2CB0, self, {a1}); }
 inline bool TMPL_PointerArray_EraseValueSwapLast(Word self, Word a1) { return call<bool>(0xAE4DD0, self, {a1}); }
-inline s32 function_AE4E70(Word self, Word a1) { return call<s32>(0xAE4E70, self, {a1}); }
+inline s32 function_AE4E70(Word self, Word a1) { return callVia<s32>(k3_00AE4E70, 0xAE4E70, self, {a1}); }
 inline s32 TreeQuadNode_DestroyChildren(Word self) { return call<s32>(0xAE4F70, self); }
 inline TreeQuadNode* FoliageQuadNode_Read(Word self, Word a1, Word a2) { return call<TreeQuadNode*>(0xAE5550, self, {a1, a2}); }
 inline s32 FoliageTypeRecord_Assign(Word self, Word a1) { return call<s32>(0xAE6840, self, {a1}); }
@@ -43,11 +44,11 @@ inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(0x535320, self); }
 }
 }

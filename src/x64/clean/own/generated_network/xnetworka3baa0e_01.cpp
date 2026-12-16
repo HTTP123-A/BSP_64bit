@@ -1,6 +1,7 @@
 // xnetworka3baa0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka3baa0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka3baa0e {
 namespace {
@@ -392,6 +393,14 @@ x32::Rep rows[] = {
     {0xA3C140, "auto_network", "NetworkConsoleSend_SendToLocked", GAME_MEMBER(NetworkConsoleSend_SendToLocked)},
     {0xA3C1A0, "auto_network", "NetworkConsoleSend_EnqueuePacket", GAME_MEMBER(NetworkConsoleSend_EnqueuePacket)},
 };
+extern "C" const x32::Fn k3a_00A3BB30 = GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4); extern "C" void k3_00A3BB30(x32::Cpu& c) { k3a_00A3BB30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3BBB0 = GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4); extern "C" void k3_00A3BBB0(x32::Cpu& c) { k3a_00A3BBB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3BC60 = GAME_MEMBER(NetworkConsoleSend_RemoveChannelByIpv4); extern "C" void k3_00A3BC60(x32::Cpu& c) { k3a_00A3BC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3BDA0 = GAME_MEMBER(NetworkConsoleSend_EstimateLatencyByIpv4); extern "C" void k3_00A3BDA0(x32::Cpu& c) { k3a_00A3BDA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3BE60 = GAME_MEMBER(NetworkConsoleSend_GetProfileValueByIpv4); extern "C" void k3_00A3BE60(x32::Cpu& c) { k3a_00A3BE60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3BEE0 = GAME_MEMBER(NetworkConsoleSend_GetPendingCountByIpv4); extern "C" void k3_00A3BEE0(x32::Cpu& c) { k3a_00A3BEE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3C080 = GAME_MEMBER(NetworkConsoleSend_RecvFromLocked); extern "C" void k3_00A3C080(x32::Cpu& c) { k3a_00A3C080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3C140 = GAME_MEMBER(NetworkConsoleSend_SendToLocked); extern "C" void k3_00A3C140(x32::Cpu& c) { k3a_00A3C140(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xnetworka3d740e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka3d740e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka3d740e {
 namespace {
@@ -176,6 +177,15 @@ x32::Rep rows[] = {
     {0xA3E470, "auto_network", "XenonSystemManager_FindSlotForInvitee", GAME_MEMBER(XenonSystemManager_FindSlotForInvitee)},
     {0xA3E4B0, "auto_network", "XenonSystemManager_FindSlotForInviter", GAME_MEMBER(XenonSystemManager_FindSlotForInviter)},
 };
+extern "C" const x32::Fn k3a_00A3DC80 = GAME_MEMBER(cNetworkServer_Construct); extern "C" void k3_00A3DC80(x32::Cpu& c) { k3a_00A3DC80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3DCF0 = GAME_MEMBER(cNetworkServer_Destruct); extern "C" void k3_00A3DCF0(x32::Cpu& c) { k3a_00A3DCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3DFC0 = GAME_MEMBER(function_A3DFC0); extern "C" void k3_00A3DFC0(x32::Cpu& c) { k3a_00A3DFC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E3B0 = GAME_MEMBER(XenonSystemManager_IsProfileChangePending); extern "C" void k3_00A3E3B0(x32::Cpu& c) { k3a_00A3E3B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E420 = GAME_MEMBER(XenonSystemManager_TakeStorageRemoved); extern "C" void k3_00A3E420(x32::Cpu& c) { k3a_00A3E420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E440 = GAME_MEMBER(XenonSystemManager_TakeInviteAccepted); extern "C" void k3_00A3E440(x32::Cpu& c) { k3a_00A3E440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E460 = GAME_MEMBER(XenonSystemManager_GetAcceptedInviteInfo); extern "C" void k3_00A3E460(x32::Cpu& c) { k3a_00A3E460(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E470 = GAME_MEMBER(XenonSystemManager_FindSlotForInvitee); extern "C" void k3_00A3E470(x32::Cpu& c) { k3a_00A3E470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E4B0 = GAME_MEMBER(XenonSystemManager_FindSlotForInviter); extern "C" void k3_00A3E4B0(x32::Cpu& c) { k3a_00A3E4B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

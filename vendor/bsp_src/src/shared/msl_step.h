@@ -97,6 +97,15 @@ template <class H> int MissileFuze(H& h, Ent unit, Ent spec, Ent t, const Vec3& 
     return 1;
 }
 
+// BURKE_MSL 16/12 (Lua luaMslTurn): a turn at once keeps the engine's world velocity; SquadronSetSpeed at the commanded speed
+// puts the velocity back on the nose, so body and flight path stay one. key = "MslSpeed" (anti-ship) / "SmSpeed" (SAM).
+template <class H> bool MslTurn(H& h, Ent unit, const Vec3& v, const char* key) {
+    if (!h.Turn(unit, v)) return false;
+    double s = 0;
+    if (h.Num(unit, key, s) && s > 1) h.Speed(unit, s);
+    return true;
+}
+
 // luaMissileGuide with the C++ math (SmartGuide.native = true path): false = Lua error (GetPosition / EntityTurnToPosition)
 template <class H> bool MissileGuide(H& h, Ent unit, Ent spec, Ent t, double now) {
     Vec3 p, tp;
@@ -116,7 +125,7 @@ template <class H> bool MissileGuide(H& h, Ent unit, Ent spec, Ent t, double now
     GuideOut out;
     GuideStep(h.GuideFor(h.KeyNum(unit, "ID"), now), in, cfg, out);   // Lua: Ultra.MslGuide(unit.ID or 0, ...) -> lua_tonumber
     if (!out.steer) return true;
-    if (!h.Turn(unit, Vec3{out.ax, out.ay, out.az})) return false;
+    if (!MslTurn(h, unit, Vec3{out.ax, out.ay, out.az}, "MslSpeed")) return false;
     h.SetNum(unit, "MgAlign", out.dot);
     return true;
 }
@@ -272,7 +281,7 @@ template <class H> bool MissileBoost(H& h, Ent unit, Ent spec) {
             h.Num(unit, "MslDropHeading", hd);
             h.GN("SmartAirDrop", "ahead", d);
             h.GN("SmartAirDrop", "angle", ang);
-            return h.Turn(unit, Vec3{p.x + std::sin(hd) * d, p.y - d * std::tan(ang * kRadPerDeg), p.z + std::cos(hd) * d});
+            return MslTurn(h, unit, Vec3{p.x + std::sin(hd) * d, p.y - d * std::tan(ang * kRadPerDeg), p.z + std::cos(hd) * d}, "MslSpeed");
         }
         if (h.GB("SmartGuide", "enabled") && t && !h.Truthy(t, "Dead") && !selected) return MissileGuide(h, unit, spec, t, h.Now());
         return true;
@@ -281,7 +290,7 @@ template <class H> bool MissileBoost(H& h, Ent unit, Ent spec) {
     if (h.Num(unit, "MslVertical", vert) && age < vert && !selected) {
         Vec3 pv;
         if (!h.Pos(unit, pv)) return false;
-        return h.Turn(unit, Vec3{pv.x, pv.y + 300, pv.z});
+        return MslTurn(h, unit, Vec3{pv.x, pv.y + 300, pv.z}, "MslSpeed");
     }
     double specBoost = 0;
     h.Num(spec, "boost", specBoost);
@@ -298,7 +307,7 @@ template <class H> bool MissileBoost(H& h, Ent unit, Ent spec) {
     if (el < 1) return true;
     const double a = h.Lerp("SmartBoostPitch", age * specBoost / LuaMax(bt, 0.1)) * kRadPerDeg;
     const double hh = 300 * std::cos(a);
-    return h.Turn(unit, Vec3{p.x + ex / el * hh, p.y + 300 * std::sin(a), p.z + ez / el * hh});
+    return MslTurn(h, unit, Vec3{p.x + ex / el * hh, p.y + 300 * std::sin(a), p.z + ez / el * hh}, "MslSpeed");
 }
 
 // luaMissileControl for one missile that is already launched: step (when full) then boost.

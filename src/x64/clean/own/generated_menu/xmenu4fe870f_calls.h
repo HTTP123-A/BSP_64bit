@@ -1,6 +1,7 @@
 // xmenu4fe870f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu4fe870f_types.h"
 
 namespace game::xmenu4fe870f {
@@ -32,11 +33,11 @@ constexpr u32 kText_textx_scroll_Framebox = 0xCEB1A0;   // "textx_scroll_Framebo
 constexpr u32 kText_tutorial_Group = 0xCEB2A4;   // "tutorial_Group"
 constexpr u32 kText_units_Group = 0xCEB298;   // "units_Group"
 namespace exe {
-inline s32 GuiListbox_SetListener(Word self, Word a1) { return call<s32>(0xA9AC40, self, {a1}); }
-inline s32 GuiListbox_SetInputFilter(Word self, Word a1) { return call<s32>(0xA9AC70, self, {a1}); }
-inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return call<s32>(0xAA6BC0, self, {a1, a2}); }
+inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, 0xA9AC40, self, {a1}); }
+inline s32 GuiListbox_SetInputFilter(Word self, Word a1) { return callVia<s32>(k3_00A9AC70, 0xA9AC70, self, {a1}); }
+inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, 0xAA6BC0, self, {a1, a2}); }
 inline GuiListbox* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiListbox*>(0xAA7E00, self, {a1, a2}); }
-inline s32 GuiScroller_AttachScrollBar(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x683380, self, {a1, a2, a3, a4}); }
-inline s32 GuiScroller_AttachContent(Word self, Word a1) { return call<s32>(0x683790, self, {a1}); }
+inline s32 GuiScroller_AttachScrollBar(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00683380, 0x683380, self, {a1, a2, a3, a4}); }
+inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, 0x683790, self, {a1}); }
 }
 }

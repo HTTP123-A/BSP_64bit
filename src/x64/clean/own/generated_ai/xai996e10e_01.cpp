@@ -1,6 +1,7 @@
 // xai996e10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai996e10e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai996e10e {
 namespace {
@@ -175,6 +176,10 @@ x32::Rep rows[] = {
     {0x999B70, "auto_ai", "PilotBot_ThrowMul", GAME_MEMBER(PilotBot_ThrowMul)},
     {0x999E40, "auto_ai", "PilotBot_RetireAllActiveTasks", GAME_MEMBER(PilotBot_RetireAllActiveTasks)},
 };
+extern "C" const x32::Fn k3a_009998A0 = GAME_MEMBER(PilotBot_Update); extern "C" void k3_009998A0(x32::Cpu& c) { k3a_009998A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00999AE0 = GAME_MEMBER(PilotBot_FirstTaskWaitValue); extern "C" void k3_00999AE0(x32::Cpu& c) { k3a_00999AE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00999B70 = GAME_MEMBER(PilotBot_ThrowMul); extern "C" void k3_00999B70(x32::Cpu& c) { k3a_00999B70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00999E40 = GAME_MEMBER(PilotBot_RetireAllActiveTasks); extern "C" void k3_00999E40(x32::Cpu& c) { k3a_00999E40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

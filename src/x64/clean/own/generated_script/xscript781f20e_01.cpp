@@ -1,6 +1,7 @@
 // xscript781f20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript781f20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript781f20e {
 namespace {
@@ -25,6 +26,7 @@ x32::Rep rows[] = {
     {0x781F20, "auto_script", "function_781F20", GAME_MEMBER(function_781F20)},
     {0x78E450, "auto_script", "movcam_description", GAME_MEMBER(movcam_description)},
 };
+extern "C" const x32::Fn k3a_00781F20 = GAME_MEMBER(function_781F20); extern "C" void k3_00781F20(x32::Cpu& c) { k3a_00781F20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

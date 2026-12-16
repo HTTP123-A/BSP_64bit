@@ -1,6 +1,7 @@
 // xscript8af020e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript8af020e_types.h"
 
 namespace game::xscript8af020e {
@@ -38,28 +39,28 @@ inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline EntityPose* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<EntityPose*>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(0x425D10, self); }
-inline Object_10* function_489C40(Word self, Word a1) { return call<Object_10*>(0x489C40, self, {a1}); }
-inline s32 function_4C0FD0(Word self) { return call<s32>(0x4C0FD0, self); }
+inline Object_10* function_489C40(Word self, Word a1) { return callVia<Object_10*>(k3_00489C40, 0x489C40, self, {a1}); }
+inline s32 function_4C0FD0(Word self) { return callVia<s32>(k3_004C0FD0, 0x4C0FD0, self); }
 inline s32 function_4C1F70(Word self) { return call<s32>(0x4C1F70, self); }
-inline s32 SessionMessageE4_BuildSessionManager(Word self, Word a1, Word a2) { return call<s32>(0x4C9780, self, {a1, a2}); }
+inline s32 SessionMessageE4_BuildSessionManager(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C9780, 0x4C9780, self, {a1, a2}); }
 inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(0x4D7970, self, {a1}); }
 inline s32 FrontEndPrompt_FocusFirstNavigation(Word self) { return call<s32>(0x530670, self); }
 inline s32 FrontEndPrompt_FocusLastNavigation(Word self) { return call<s32>(0x530C20, self); }
-inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return call<s32>(0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
-inline s32 LuaStateHolder_Construct(Word self, Word a1) { return call<s32>(0x6B7E30, self, {a1}); }
-inline s32 LuaStateHolder_Destruct(Word self) { return call<s32>(0x6B7E50, self); }
-inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return call<s32>(0x6EDF00, self, {a1}); }
-inline bool Game_PointOutsideMapBounds(Word self, Word a1) { return call<bool>(0x71C4F0, self, {a1}); }
-inline s32 NarrativeList_PushFrontUnlessSame(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x7349C0, self, {a1, a2, a3}); }
-inline s32 function_76A9F0(Word self, Word a1, Word a2) { return call<s32>(0x76A9F0, self, {a1, a2}); }
-inline bool function_7F8D60(Word self, Word a1) { return call<bool>(0x7F8D60, self, {a1}); }
-inline s32 result_sink_collect(Word self, Word a1, Word a2) { return call<s32>(0x887120, self, {a1, a2}); }
-inline s32 LuaScriptOverrideList_Construct(Word self, Word a1) { return call<s32>(0x8875F0, self, {a1}); }
-inline s32 LuaVariantVector_Tidy(Word self) { return call<s32>(0x887670, self); }
-inline EntityPose* LuaObject_ReadVector3(Word self, Word edx_) { return callRegisters<EntityPose*>(0x888760, self, edx_); }
-inline bool LuaValue_IsEntityHandle(Word self) { return call<bool>(0x8889C0, self); }
-inline EntityPose* ObjectHandle_FromLuaTable(Word self) { return call<EntityPose*>(0x888AA0, self); }
+inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, 0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
+inline s32 LuaStateHolder_Construct(Word self, Word a1) { return callVia<s32>(k3_006B7E30, 0x6B7E30, self, {a1}); }
+inline s32 LuaStateHolder_Destruct(Word self) { return callVia<s32>(k3_006B7E50, 0x6B7E50, self); }
+inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, 0x6EDF00, self, {a1}); }
+inline bool Game_PointOutsideMapBounds(Word self, Word a1) { return callVia<bool>(k3_0071C4F0, 0x71C4F0, self, {a1}); }
+inline s32 NarrativeList_PushFrontUnlessSame(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007349C0, 0x7349C0, self, {a1, a2, a3}); }
+inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, 0x76A9F0, self, {a1, a2}); }
+inline bool function_7F8D60(Word self, Word a1) { return callVia<bool>(k3_007F8D60, 0x7F8D60, self, {a1}); }
+inline s32 result_sink_collect(Word self, Word a1, Word a2) { return callVia<s32>(k3_00887120, 0x887120, self, {a1, a2}); }
+inline s32 LuaScriptOverrideList_Construct(Word self, Word a1) { return callVia<s32>(k3_008875F0, 0x8875F0, self, {a1}); }
+inline s32 LuaVariantVector_Tidy(Word self) { return callVia<s32>(k3_00887670, 0x887670, self); }
+inline EntityPose* LuaObject_ReadVector3(Word self, Word edx_) { return callRegistersVia<EntityPose*>(k3_00888760, 0x888760, self, edx_); }
+inline bool LuaValue_IsEntityHandle(Word self) { return callVia<bool>(k3_008889C0, 0x8889C0, self); }
+inline EntityPose* ObjectHandle_FromLuaTable(Word self) { return callVia<EntityPose*>(k3_00888AA0, 0x888AA0, self); }
 }
 }

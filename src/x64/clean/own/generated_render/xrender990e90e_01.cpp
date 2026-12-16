@@ -1,6 +1,7 @@
 // xrender990e90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender990e90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrender990e90e {
 namespace {
@@ -484,6 +485,10 @@ x32::Rep rows[] = {
     {0xA8AEB0, "auto_render", "DirectionalShadow_FitSingleView_Provisional", GAME_MEMBER(DirectionalShadow_FitSingleView_Provisional)},
     {0xA8DDB0, "auto_render", "ShadowJob_Secondary_DeletingDestructor", GAME_MEMBER(ShadowJob_Secondary_DeletingDestructor)},
 };
+extern "C" const x32::Fn k3a_00990F90 = GAME_CDECL(std_ctype_char_Getcat); extern "C" void k3_00990F90(x32::Cpu& c) { k3a_00990F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8A980 = GAME_MEMBER(ShadowTargetExtents_Construct); extern "C" void k3_00A8A980(x32::Cpu& c) { k3a_00A8A980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8A9D0 = GAME_MEMBER(ShadowTargetExtents_Destroy); extern "C" void k3_00A8A9D0(x32::Cpu& c) { k3a_00A8A9D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8AAA0 = GAME_MEMBER(ShadowOwner_BuildViewportMatrix); extern "C" void k3_00A8AAA0(x32::Cpu& c) { k3a_00A8AAA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

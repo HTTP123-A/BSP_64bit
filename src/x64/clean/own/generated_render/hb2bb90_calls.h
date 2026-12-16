@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "hb2bb90_types.h"
 
 namespace game::hb2bb90 {
@@ -15,6 +16,6 @@ inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(0xB6DFA0, self); 
 inline Object_9* Geometry_GetVertexStream(Word self, Word a1) { return call<Object_9*>(0xB73260, self, {a1}); }
 inline Object_11* MeshObject_GetElement(Word self, Word a1) { return call<Object_11*>(0xB732C0, self, {a1}); }
 inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Geometry*>(0xB74640, self, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 }
 }

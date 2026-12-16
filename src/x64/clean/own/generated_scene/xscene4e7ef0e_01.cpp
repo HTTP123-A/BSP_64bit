@@ -1,6 +1,7 @@
 // xscene4e7ef0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4e7ef0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4e7ef0e {
 namespace {
@@ -473,6 +474,10 @@ x32::Rep rows[] = {
     {0x4F03C0, "auto_scene", "SceneUnit_DeferHierarchyToProperties", GAME_REGISTERS(SceneUnit_DeferHierarchyToProperties)},
     {0x4F04C0, "auto_scene", "SceneUnit_PlaceOrDefer", GAME_REGISTERS(SceneUnit_PlaceOrDefer)},
 };
+extern "C" const x32::Fn k3a_004E82F0 = GAME_REGISTERS(SceneRecord_ReadPlayerSlot); extern "C" void k3_004E82F0(x32::Cpu& c) { k3a_004E82F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004EE1A0 = GAME_MEMBER(SceneClassMap_Insert); extern "C" void k3_004EE1A0(x32::Cpu& c) { k3a_004EE1A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F01F0 = GAME_MEMBER(ScenePropertyBag_RemoveRecord); extern "C" void k3_004F01F0(x32::Cpu& c) { k3a_004F01F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F04C0 = GAME_REGISTERS(SceneUnit_PlaceOrDefer); extern "C" void k3_004F04C0(x32::Cpu& c) { k3a_004F04C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

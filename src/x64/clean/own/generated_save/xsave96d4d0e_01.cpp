@@ -1,6 +1,7 @@
 // xsave96d4d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave96d4d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave96d4d0e {
 namespace {
@@ -349,6 +350,12 @@ x32::Rep rows[] = {
     {0x976C60, "auto_save", "EntityWarning_LoadArchive", GAME_MEMBER(EntityWarning_LoadArchive)},
     {0x976E40, "auto_save", "ReconWarning_LoadArchive", GAME_MEMBER(ReconWarning_LoadArchive)},
 };
+extern "C" const x32::Fn k3a_0096E3A0 = GAME_REGISTERS(ArchiveWriter_SaveEntitySet); extern "C" void k3_0096E3A0(x32::Cpu& c) { k3a_0096E3A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0096E460 = GAME_REGISTERS(ArchiveWriter_SaveIntSet); extern "C" void k3_0096E460(x32::Cpu& c) { k3a_0096E460(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0096E520 = GAME_REGISTERS(ArchiveWriter_SaveBoolSet); extern "C" void k3_0096E520(x32::Cpu& c) { k3a_0096E520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0096F6A0 = GAME_MEMBER(function_96F6A0); extern "C" void k3_0096F6A0(x32::Cpu& c) { k3a_0096F6A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00971310 = GAME_MEMBER(function_971310); extern "C" void k3_00971310(x32::Cpu& c) { k3a_00971310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00976C60 = GAME_MEMBER(EntityWarning_LoadArchive); extern "C" void k3_00976C60(x32::Cpu& c) { k3a_00976C60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

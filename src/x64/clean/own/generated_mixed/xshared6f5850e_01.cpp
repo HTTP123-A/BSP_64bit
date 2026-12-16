@@ -1,6 +1,7 @@
 // xshared6f5850e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared6f5850e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared6f5850e {
 namespace {
@@ -147,6 +148,9 @@ x32::Rep rows[] = {
     {0x6FE8B0, "auto_mixed", "Dummy2D_Destruct", GAME_MEMBER(Dummy2D_Destruct)},
     {0x6FEB00, "auto_mixed", "Dummy2D_GetName", GAME_MEMBER(Dummy2D_GetName)},
 };
+extern "C" const x32::Fn k3a_006FAC20 = GAME_STDCALL(TypeId_GetCounterSingleton); extern "C" void k3_006FAC20(x32::Cpu& c) { k3a_006FAC20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FB9F0 = GAME_MEMBER(UnitDebugInspector_Destruct); extern "C" void k3_006FB9F0(x32::Cpu& c) { k3a_006FB9F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FE8B0 = GAME_MEMBER(Dummy2D_Destruct); extern "C" void k3_006FE8B0(x32::Cpu& c) { k3a_006FE8B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xweapons72adc0_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xweapons72adc0_types.h"
 
 namespace game::xweapons72adc0 {
@@ -44,16 +45,16 @@ constexpr u32 kText_type = 0xCE4AD0;   // "type"
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
 inline s32 MSVC_Vector12_PushBack(Word self, Word a1) { return call<s32>(0x4215D0, self, {a1}); }
-inline s32 DeviceEntity_SaveArchive(Word self, Word a1) { return call<s32>(0x43FEA0, self, {a1}); }
-inline Object_15* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return call<Object_15*>(0x718870, self, {a1, a2}); }
-inline s32 TickSubnodeOwner_DestructBase(Word self) { return call<s32>(0x7293D0, self); }
+inline s32 DeviceEntity_SaveArchive(Word self, Word a1) { return callVia<s32>(k3_0043FEA0, 0x43FEA0, self, {a1}); }
+inline Object_15* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_15*>(k3_00718870, 0x718870, self, {a1, a2}); }
+inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, 0x7293D0, self); }
 inline s32 Gun_Destruct(Word self) { return call<s32>(0x72D950, self); }
-inline s32 GunClass_CopyMuzzleOffsets(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(0x732560, 0, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 GunClass_CopyMuzzleOffsets(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00732560, 0x732560, 0, {a1, a2, a3, a4, a5, a6, a7}); }
 inline s32 NarrativeEntry_Destruct(Word self) { return call<s32>(0x733DC0, self); }
 inline s32 STL_NarrativeList_Incsize(Word self, Word a1) { return call<s32>(0x7341B0, self, {a1}); }
-inline Object_23* NarrativeList_BuyNode(Word a1, Word a2, Word a3) { return call<Object_23*>(0x7342B0, 0, {a1, a2, a3}); }
+inline Object_23* NarrativeList_BuyNode(Word a1, Word a2, Word a3) { return callVia<Object_23*>(k3_007342B0, 0x7342B0, 0, {a1, a2, a3}); }
 inline s32 DamageableClass_BindModelPoints(Word self) { return call<s32>(0x879AD0, self); }
 }
 }

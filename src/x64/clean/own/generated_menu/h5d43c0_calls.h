@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h5d43c0_types.h"
 
 namespace game::h5d43c0 {
@@ -31,19 +32,19 @@ inline Ref<Object_12>& g_E198B8 = global<Ref<Object_12>>(0xE198B8);
 inline Ref<Object_4>& g_E198C4 = global<Ref<Object_4>>(0xE198C4);
 namespace exe {
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
-inline s32 NativeString_DestroyStorage(Word self) { return call<s32>(0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return call<bool>(0x425850, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
 inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(0x425D10, self); }
-inline s32 NativeString_Append(Word self, Word a1) { return call<s32>(0x425E10, self, {a1}); }
-inline bool Game_SessionLocalSideCheck(Word self) { return call<bool>(0x4BB8A0, self); }
-inline s32 Game_TogglePauseMenu(Word self) { return call<s32>(0x4DB030, self); }
+inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, 0x425E10, self, {a1}); }
+inline bool Game_SessionLocalSideCheck(Word self) { return callVia<bool>(k3_004BB8A0, 0x4BB8A0, self); }
+inline s32 Game_TogglePauseMenu(Word self) { return callVia<s32>(k3_004DB030, 0x4DB030, self); }
 inline s32 FrontEndPrompt_FocusLastNavigation(Word self) { return call<s32>(0x530C20, self); }
-inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return call<s32>(0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
+inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, 0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
 inline s32 HudPauseMultiScreen_BuildMenuRows(Word self, Word edx_) { return callRegisters<s32>(0x5D39A0, self, edx_); }
-inline s32 HudPauseScreen_ShowPage(Word self, Word a1, Word a2) { return call<s32>(0x5FD890, self, {a1, a2}); }
-inline s32 HudPauseScreen_BuildHintList(Word self) { return call<s32>(0x601200, self); }
-inline s32 MultiMenu_PushRequestInterfaceLogged(Word self, Word a1) { return call<s32>(0x688AD0, self, {a1}); }
-inline s32 Session_RequestPlayerSurrender(Word self, Word a1, Word a2) { return call<s32>(0x771F20, self, {a1, a2}); }
+inline s32 HudPauseScreen_ShowPage(Word self, Word a1, Word a2) { return callVia<s32>(k3_005FD890, 0x5FD890, self, {a1, a2}); }
+inline s32 HudPauseScreen_BuildHintList(Word self) { return callVia<s32>(k3_00601200, 0x601200, self); }
+inline s32 MultiMenu_PushRequestInterfaceLogged(Word self, Word a1) { return callVia<s32>(k3_00688AD0, 0x688AD0, self, {a1}); }
+inline s32 Session_RequestPlayerSurrender(Word self, Word a1, Word a2) { return callVia<s32>(k3_00771F20, 0x771F20, self, {a1, a2}); }
 }
 }

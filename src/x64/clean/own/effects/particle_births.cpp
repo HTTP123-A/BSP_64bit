@@ -1,5 +1,6 @@
 // particle_births.cpp - where and how fast new particles and emitters begin (cone, sphere, area), and the pool of a model's flying emitters.
 #include "particle_model.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace effects {
 // ---- a flying emitter
@@ -154,6 +155,7 @@ x32::Rep rows[] = {
     {0xB03970, "particle_births", "newConeEmitter", GAME_MEMBER(newEmitter)},
     {0xB03B60, "particle_births", "startFromCone", GAME_MEMBER(startFromCone)},
 };
+extern "C" const x32::Fn k3a_00AFD2E0 = GAME_MEMBER(constructPool); extern "C" void k3_00AFD2E0(x32::Cpu& c) { k3a_00AFD2E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

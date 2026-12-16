@@ -1,6 +1,7 @@
 // xshared849170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared849170e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared849170e {
 namespace {
@@ -183,6 +184,9 @@ x32::Rep rows[] = {
     {0x869290, "auto_mixed", "AlternatingForceEventDefinition_Create", GAME_MEMBER(AlternatingForceEventDefinition_Create)},
     {0x86A350, "auto_mixed", "NativeQwordVector_Reserve", GAME_MEMBER(NativeQwordVector_Reserve)},
 };
+extern "C" const x32::Fn k3a_00849170 = GAME_MEMBER(function_849170); extern "C" void k3_00849170(x32::Cpu& c) { k3a_00849170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0086A350 = GAME_MEMBER(NativeQwordVector_Reserve); extern "C" void k3_0086A350(x32::Cpu& c) { k3a_0086A350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0084FA30 = GAME_MEMBER(function_84FA30); extern "C" void k3_0084FA30(x32::Cpu& c) { k3a_0084FA30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "hb83d90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb83d90 {
 namespace {
@@ -27,6 +28,7 @@ ListPlace* SceneRegistry_EraseRange(SceneRegistry* self, ListPlace* result, List
 x32::Rep rows[] = {
     {0xB83D90, "auto_scene", "SceneRegistry_EraseRange", GAME_MEMBER(SceneRegistry_EraseRange)},
 };
+extern "C" const x32::Fn k3a_00B83D90 = GAME_MEMBER(SceneRegistry_EraseRange); extern "C" void k3_00B83D90(x32::Cpu& c) { k3a_00B83D90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

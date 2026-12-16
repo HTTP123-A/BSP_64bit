@@ -1,6 +1,7 @@
 // xscene874bc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene874bc0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene874bc0e {
 namespace {
@@ -206,6 +207,12 @@ x32::Rep rows[] = {
     {0x8782A0, "auto_scene", "UnitTickableEntity_FindDamageSection", GAME_MEMBER(UnitTickableEntity_FindDamageSection)},
     {0x878350, "auto_scene", "Entity_HandleMessageFallback", GAME_MEMBER(Entity_HandleMessageFallback)},
 };
+extern "C" const x32::Fn k3a_00875A80 = GAME_MEMBER(FixedStepCallback_Register); extern "C" void k3_00875A80(x32::Cpu& c) { k3a_00875A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00875AE0 = GAME_MEMBER(FixedStepCallback_Unregister); extern "C" void k3_00875AE0(x32::Cpu& c) { k3a_00875AE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008776E0 = GAME_MEMBER(UnitTickableEntity_WriteState); extern "C" void k3_008776E0(x32::Cpu& c) { k3a_008776E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008782A0 = GAME_MEMBER(UnitTickableEntity_FindDamageSection); extern "C" void k3_008782A0(x32::Cpu& c) { k3a_008782A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00878350 = GAME_MEMBER(Entity_HandleMessageFallback); extern "C" void k3_00878350(x32::Cpu& c) { k3a_00878350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00874E60 = GAME_MEMBER(TickSubList_UnlinkNode); extern "C" void k3_00874E60(x32::Cpu& c) { k3a_00874E60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

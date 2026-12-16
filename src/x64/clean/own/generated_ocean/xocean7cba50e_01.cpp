@@ -1,6 +1,7 @@
 // xocean7cba50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xocean7cba50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xocean7cba50e {
 namespace {
@@ -519,6 +520,11 @@ x32::Rep rows[] = {
     {0x815E20, "auto_ocean", "UnitWake_HandoffPoseAndTrail", enter_815E20},
     {0x834820, "auto_ocean", "UnitInstance_UpdateBowWave", GAME_MEMBER(UnitInstance_UpdateBowWave)},
 };
+extern "C" const x32::Fn k3a_007CCD80 = GAME_CDECL(function_7CCD80); extern "C" void k3_007CCD80(x32::Cpu& c) { k3a_007CCD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CD2F0 = GAME_REGISTERS(PlaneBowWaveDefinition_FillRetainedCopies); extern "C" void k3_007CD2F0(x32::Cpu& c) { k3a_007CD2F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007CDDB0 = GAME_MEMBER(PlaneBowWave_FillCopiesAt); extern "C" void k3_007CDDB0(x32::Cpu& c) { k3a_007CDDB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0080FA50 = GAME_MEMBER(UnitMessage_SetFireOrWaterDamage_Construct); extern "C" void k3_0080FA50(x32::Cpu& c) { k3a_0080FA50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00815680 = GAME_MEMBER(UnitWake_CopySamples); extern "C" void k3_00815680(x32::Cpu& c) { k3a_00815680(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

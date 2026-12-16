@@ -1,8 +1,8 @@
 # renderer/build.py: the Direct3D 11 renderer of BSP_Source (read only there) as bsp_r4lib.lib and as bsp_r4.dll (the same library behind six C functions, loaded by d3d9/ring.cpp when renderer=2),
 # and replay/replay.exe. One compiler at a time, idle priority. Why a DLL: the renderer and the hand-written modules of clean/ share sources (ocean) and global names, and boot.exe loads no Direct3D until a picture is wanted.
-import os,sys,subprocess,glob
+import os,sys,subprocess,glob,re
 _h=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); _m=os.path.join(os.path.dirname(_h),'guest64'); sys.path.insert(0,os.path.join(_m if os.path.isdir(_m) else _h,'boot')); import run_lock   # a worktree uses the locks of the main tree
-H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); S=os.environ.get('BSP_SRC32','C:/BSP/Battlestation Pacifics/MOD/agents/sub/src32')+'/src'; R='renderer/src'; O='obj/renderer'; os.makedirs(O+'/gen/ocean_v5',exist_ok=True)
+H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); S=os.environ.get('BSP_SRC32',os.path.join(os.path.dirname(H),'..','vendor','src32').replace(chr(92),'/'))+'/src'; R='renderer/src'; O='obj/renderer'; os.makedirs(O+'/gen/ocean_v5',exist_ok=True)
 env=dict(l.rstrip('\n').split('=',1) for l in open('proto/env64.txt',errors='replace') if '=' in l); P=env[next(x for x in env if x.upper()=='PATH')].split(';')
 def tool(n): return next(p+'/'+n for p in P if os.path.exists(p+'/'+n))
 mt=lambda p:os.path.getmtime(p) if os.path.exists(p) else 0
@@ -23,10 +23,26 @@ def cc(src,flags,dep=()):
     if mt(o)<max([mt(src)]+[mt(d) for d in dep]): print('cl',src,flush=True); run([tool('cl.exe'),'/nologo','/c',src,'/Fo'+o]+flags)
     return o
 F=['/Z7','/Brepro','/O2','/EHsc','/W3','/utf-8','/MT']; oc=S+'/modules/ocean'; hs=glob.glob(R+'/host_dx11/**/*.*',recursive=True)+glob.glob(S+'/shared/*.h')+glob.glob('d3d9/*.h')
-ocean=[cc('%s/src/ocean_%s.cpp'%(oc,n),F+['/std:c++17','/fp:precise','/D_CRT_SECURE_NO_WARNINGS','/I'+oc+'/include']+(['/arch:AVX2'] if n=='avx2' else [])) for n in('scalar','sse2','avx2','foam','host')]
-host=cc('renderer/r4core.cpp',F+['/std:c++17','/DBSP_R4_LIB','/I'+R,'/I'+S,'/I'+oc+'/include','/I'+O+'/gen'],hs)
-run([tool('lib.exe'),'/nologo','/OUT:renderer/bsp_r4lib.lib',host]+ocean)
+SES=['/FI'+os.path.abspath('renderer/r4session.h')]; hs=hs+['renderer/r4session.h']   # G6.3: the renderer's globals in .r4d/.r4b, its initialisers run by r4session.cpp (reset without a second load)
+ocean=[cc('%s/src/ocean_%s.cpp'%(oc,n),F+SES+['/std:c++17','/fp:precise','/D_CRT_SECURE_NO_WARNINGS','/I'+oc+'/include']+(['/arch:AVX2'] if n=='avx2' else []),['renderer/r4session.h']) for n in('scalar','sse2','avx2','foam','host')]
+host=cc('renderer/r4core.cpp',F+SES+['/std:c++17','/DBSP_R4_LIB','/I'+R,'/I'+S,'/I'+oc+'/include','/I'+O+'/gen'],hs)
+ses=cc('renderer/r4session.cpp',F+['/std:c++20'])
+run([tool('lib.exe'),'/nologo','/OUT:renderer/bsp_r4lib.lib',host,ses]+ocean)
 dll=cc('renderer/r4dll.cpp',F+['/std:c++20','/I'+R,'/I'+S],hs)
 run([tool('link.exe'),'/nologo','/DLL','/DEBUG','/OPT:REF','/OPT:ICF','/PDB:'+O+'/bsp_r4.pdb','/PDBALTPATH:bsp_r4.pdb','/OUT:renderer/bsp_r4.dll','/IMPLIB:'+O+'/bsp_r4.lib',dll,'renderer/bsp_r4lib.lib'])
-rp=[cc(f,F+['/std:c++20'],hs) for f in('renderer/replay/replay.cpp','d3d9/ring.cpp')]
-run([tool('link.exe'),'/nologo','/OUT:renderer/replay/replay.exe',*rp]); print('renderer/bsp_r4lib.lib, bsp_r4.dll, replay/replay.exe')
+# G6.3 static renderer for boot.exe: the same objects without the three ocean kernels (boot.exe has them once already: clean module hot_sea, extras
+# modules/ocean/src/ocean_{scalar,sse2,avx2}.cpp; one copy, so they must be the same text) + the API without dllexport
+for n in ('src/ocean_scalar.cpp','src/ocean_sse2.cpp','src/ocean_avx2.cpp','src/ocean_internal.h','src/ocean_simd_impl.h'):
+    g='clean/gen_src/modules/ocean/'+n
+    if os.path.exists(g) and open(g,'rb').read()!=open(oc+'/'+n,'rb').read(): sys.exit('renderer: %s differs from %s/%s: the static renderer would use the clean copy (one copy per name)'%(g,oc,n))
+api=O+'/r4api_static.obj'
+if mt(api)<max([mt('renderer/r4dll.cpp')]+[mt(d) for d in hs]): print('cl r4dll.cpp (static)',flush=True); run([tool('cl.exe'),'/nologo','/c','renderer/r4dll.cpp','/Fo'+api,'/DR4_STATIC']+F+['/std:c++20','/I'+R,'/I'+S])
+run([tool('lib.exe'),'/nologo','/OUT:renderer/bsp_r4static.lib',host,ses,api]+[o for o in ocean if os.path.basename(o) in ('ocean_foam.obj','ocean_host.obj')])
+# tests/r4test.exe = bsp_r4static.lib as boot.exe links it (+ the three kernels boot.exe takes from clean). Its map must show both r4session markers in .r4i
+# around .r4i$m: otherwise no initialiser of the renderer runs and its first call crashes (B10.18 first build)
+tt=cc('renderer/tests/r4test.cpp',F+['/std:c++20'])
+run([tool('link.exe'),'/nologo','/DEBUG','/MAP:'+O+'/r4test.map','/OUT:renderer/tests/r4test.exe',tt,'renderer/bsp_r4static.lib']+ocean[:3]+['delayimp.lib']+['/DELAYLOAD:'+x for x in ('d3d11.dll','D3DCOMPILER_47.dll','Cabinet.dll','pdh.dll')])
+_m=open(O+'/r4test.map',errors='replace').read(); _s=lambda n: (re.search(r'^ (\w{4}):\w+\s+'+re.escape(n)+r'\s',_m,re.M) or [None,None])[1]; _r=re.search(r'^ (\w{4}):\w+ \w+H \.r4i\$m ',_m,re.M)
+if not _r or _s('r4_init_first')!=_r[1] or _s('r4_init_last')!=_r[1]: sys.exit('renderer: r4session markers not in the section of .r4i$m (first %s, last %s, .r4i$m %s): no renderer initialiser would run'%(_s('r4_init_first'),_s('r4_init_last'),_r and _r[1]))
+rp=[cc(f,F+['/std:c++20'],hs) for f in('renderer/replay/replay.cpp','d3d9/ring.cpp','runtime/home.cpp')]   # home.cpp: x32::home() of ring.cpp (G6.2)
+run([tool('link.exe'),'/nologo','/OUT:renderer/replay/replay.exe',*rp]); print('renderer/bsp_r4lib.lib, bsp_r4.dll, bsp_r4static.lib, replay/replay.exe')

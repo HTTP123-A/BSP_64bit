@@ -1,6 +1,7 @@
 // xweapons4739f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons4739f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons4739f0e {
 namespace {
@@ -131,6 +132,8 @@ x32::Rep rows[] = {
     {0x519120, "auto_weapons", "HudBomberScreen_Enter", GAME_MEMBER(HudBomberScreen_Enter)},
     {0x519160, "auto_weapons", "HudBomberScreen_Exit", GAME_MEMBER(HudBomberScreen_Exit)},
 };
+extern "C" const x32::Fn k3a_00473BC0 = GAME_MEMBER(BulletVisualClass_GetOrCreate); extern "C" void k3_00473BC0(x32::Cpu& c) { k3a_00473BC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00500860 = GAME_MEMBER(TacticalLibraryScreen_BuildUnitsWeaponsList); extern "C" void k3_00500860(x32::Cpu& c) { k3a_00500860(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

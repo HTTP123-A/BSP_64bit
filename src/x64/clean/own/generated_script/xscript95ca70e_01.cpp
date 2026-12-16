@@ -1,6 +1,7 @@
 // xscript95ca70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript95ca70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript95ca70e {
 namespace {
@@ -183,6 +184,9 @@ x32::Rep rows[] = {
     {0x95D510, "auto_script", "function_95D510", GAME_MEMBER(function_95D510)},
     {0x95D850, "auto_script", "function_95D850", GAME_MEMBER(function_95D850)},
 };
+extern "C" const x32::Fn k3a_0095CA70 = GAME_STDCALL(VehicleClassRegistry_ClearLuaClassTables); extern "C" void k3_0095CA70(x32::Cpu& c) { k3a_0095CA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095D510 = GAME_MEMBER(function_95D510); extern "C" void k3_0095D510(x32::Cpu& c) { k3a_0095D510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095D850 = GAME_MEMBER(function_95D850); extern "C" void k3_0095D850(x32::Cpu& c) { k3a_0095D850(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

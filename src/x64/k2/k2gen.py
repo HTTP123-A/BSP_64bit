@@ -1,0 +1,188 @@
+# k2gen.py - K2 (BSP_Source docs/proposals/step10_fast.md lane A, round 2): really delete the translated functions nobody calls.
+#
+#   python -B k2/k2gen.py [--strict-tables]          (run from the worktree root; reads only, writes only k2/gen and k2/*.txt)
+#
+# Dead set = step10/unreachable_lifted.txt  -  K1 hits (obj/k1_hits.txt, 475)  -  everything a kept function, a C++ text or a live table can reach:
+#   kept   = every translated function NOT in the candidate list (reachable ones, the 24.5k with C++ that stay as fallback/core_fn, K1 hits,
+#            the function holding a K1 hit that is no function start), the 30 landing owners, entry 00BFD2BD;
+#   roots  = every 8-digit hex address named in our C++ text (clean/own incl. legacy/islands.cpp, clean/gen_src, clean/*.cpp|h|inc, runtime, eh, imports,
+#            d3d9, patches, boot: covers the 4 islands, the 24 core_fn sites, call<>/GuestFn/enter by address, argcount tables);
+#   tables = pointer blocks in the guest image (bsp_guest.exe of G17): every .data/.ultra2 block is live; an .rdata block (vtable + RTTI locator, pointer
+#            table) is live once a kept body or our C++ names an address inside it; --strict-tables: every .rdata block is live.
+#   closure over: s_XXXXXXXX slots and constant function addresses in the bodies, and blocks named by their data constants.
+# Output: k2/gen = the lifted sources with the dead bodies cut out (files left empty are dropped -> fewer objects in game_core.lib),
+#         k2/gen/g_k2dead.cpp = ONE shared stub x32::k2_dead_call + a one-line entry per deleted address (keeps f_XXXXXXXX for exe_table/s_ slots,
+#         so g_table.cpp stays byte-identical); k2/dead.txt (addr lines), k2/kept.txt (candidate kept + why), k2/k2gen.txt (counts).
+import bisect, collections, ctypes, glob, os, re, struct, sys
+ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x40)            # idle
+W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/')                   # worktree root
+SUB = os.path.dirname(W)
+E = lambda k, d: os.environ.get(k, d).replace('\\', '/')     # BSP_Source tools/build/core_c.py sets these (all inputs inside the repository)
+LEAD_GEN = E('K2_LEAD_GEN', SUB + '/guest64/game_core/gen')                    # the lead's lift (14.12) = game_core.lib of B10.11 ...
+G900 = E('K2_G900', SUB + '/autotrain_x/core/game_core/gen/g_900.cpp')         # ... with g_900 of autotrain_x/core (class 42 entries)
+IMAGE = E('K2_IMAGE', SUB + '/autotrain/obj/trains/G17/freeze/bsp_guest.exe')
+UNREACH = E('K2_UNREACH', 'C:/BSP/BSP_Source/docs/proposals/step10/unreachable_lifted.txt')
+HITS = E('K2_HITS', SUB + '/autotrain/obj/k1_hits.txt')                       # copy: k2/k1_hits.txt
+OUT = E('K2_OUT', W + '/k2/gen')
+REP = E('K2_REPORT', W + '/k2')                                                # dead.txt, kept.txt, k2gen.txt
+FIXED = os.environ.get('K2_DEAD')                                              # a dead list to apply as it is (the B10.16 decision, k2/dead.txt); the computed one is reported beside it
+STRICT = '--strict-tables' in sys.argv
+CPP_ROOT = os.environ.get('K2_CPP_ROOT', W).replace('\\', '/')   # B10.16: the tree whose C++ is linked (gunbot_c holds the generated gen_src/wrap)
+CPP_DIRS = ['clean', 'runtime', 'eh', 'imports', 'd3d9', 'patches', 'boot']
+CPP_SKIP = ('/clean/tests/', '/clean/changes/', '/.git/')
+
+# ---- 1. the lifted bodies: (file, start line, end line) per f_/b_
+fn_re = re.compile(r'^(static )?void ([fb])_([0-9A-F]{8})\(Cpu& c')
+files = sorted(f.replace('\\', '/') for f in glob.glob(LEAD_GEN + '/g_*.cpp') if not f.endswith(('g_900.cpp', 'g_table.cpp'))) + [G900]
+text, spans = {}, collections.defaultdict(list)      # va -> [(file, a, b, kind)]
+for f in files:
+    L = open(f, encoding='latin1', newline='').read().split('\n'); text[f] = L; i = 0
+    while i < len(L):
+        m = fn_re.match(L[i])
+        if not m: i += 1; continue
+        a = i
+        if L[i].rstrip().endswith('}') and L[i].count('{') == L[i].count('}'): b = i
+        else:
+            b = i + 1
+            while L[b] != '}': b += 1
+        spans[int(m[3], 16)].append((f, a, b, m[2])); i = b + 1
+F = {v for v, s in spans.items() if any(k == 'f' for *_, k in s)}
+starts = sorted(F)
+slot_re, k_re = re.compile(r'\bs_([0-9A-F]{8})\b'), re.compile(r'0x([0-9A-Fa-f]{6,8})u')
+edges, dk, size = {}, {}, {}
+for v, ss in spans.items():
+    e, d, n = set(), set(), 0
+    for f, a, b, _ in ss:
+        for line in text[f][a:b + 1]:
+            n += 1
+            for x in slot_re.findall(line): e.add(int(x, 16))
+            for x in k_re.findall(line):
+                w = int(x, 16)
+                if w in F and w != v: e.add(w)
+                elif 0xCE2000 <= w < 0x1270000: d.add(w)
+    edges[v], dk[v], size[v] = e, d, n
+print('lifted bodies', len(F), 'in', len(files), 'files')
+
+# ---- 2. pointer blocks of the guest image (as step10/reach_refine.py)
+d = open(IMAGE, 'rb').read(); o = struct.unpack_from('<I', d, 0x3c)[0]; n = struct.unpack_from('<H', d, o + 6)[0]; so = o + 24 + struct.unpack_from('<H', d, o + 20)[0]
+blocks = []
+for i in range(n):
+    s = d[so + 40 * i:so + 40 * i + 40]; name = s[:8].rstrip(b'\0').decode(); va = 0x400000 + struct.unpack_from('<I', s, 12)[0]; rs = struct.unpack_from('<I', s, 16)[0]; ra = struct.unpack_from('<I', s, 20)[0]
+    if name not in ('.rdata', '.data', '.ultra2'): continue
+    blob = d[ra:ra + rs]; k = 0
+    while k + 4 <= len(blob):
+        v = struct.unpack_from('<I', blob, k)[0]
+        if 0x400000 <= v < 0x1270000:
+            st = k; fns = []
+            while k + 4 <= len(blob):
+                v = struct.unpack_from('<I', blob, k)[0]
+                if not (0x400000 <= v < 0x1270000): break
+                if v in F: fns.append(v)
+                k += 4
+            if fns: blocks.append((va + st, va + k, fns, name))
+        else: k += 4
+bstart = [b[0] for b in blocks]
+def blocks_hit(consts):
+    out = set()
+    for v in consts:
+        j = bisect.bisect_right(bstart, v) - 1
+        if j >= 0 and blocks[j][0] <= v < blocks[j][1] + 4: out.add(j)
+    return out
+in_table = {v for b in blocks for v in b[2]}
+
+# ---- 3. C++ text: every 8-digit address our code names
+cpp = set(); hexw = re.compile(r'(?:0x|_)([0-9A-Fa-f]{6,8})\b')
+for top in CPP_DIRS:
+    for dp, _, fs in os.walk(CPP_ROOT + '/' + top):
+        p0 = dp.replace('\\', '/') + '/'
+        if any(x in p0 for x in CPP_SKIP): continue
+        for fn in fs:
+            if fn.endswith(('.cpp', '.h', '.hpp', '.inc', '.inl', '.asm')):
+                for x in hexw.findall(open(p0 + fn, encoding='latin1').read()):
+                    w = int(x, 16)
+                    if 0x400000 <= w < 0x1270000: cpp.add(w)
+
+# ---- 4. candidate and closure
+cand = {int(l.split()[0], 16) for l in open(UNREACH) if l.strip()}
+hits = {int(l.split()[0], 16) for l in open(HITS) if l.strip()}
+why = {}
+for h in hits:
+    if h in cand: why[h] = 'K1 hit'
+    elif h not in F:                                   # K1 hit in the middle of a function: keep the function around it
+        j = bisect.bisect_right(starts, h) - 1
+        if j >= 0 and starts[j] in cand: why[starts[j]] = 'K1 hit inside %08X' % h
+cand_f = cand & F
+not_lifted = cand - F
+landing = {int(a, 16): int(b, 16) for a, b in re.findall(r'^\{0x([0-9A-F]{8})u, 0x([0-9A-F]{8})u, \d\},', open(LEAD_GEN + '/g_table.cpp').read(), re.M)}
+keep0 = (F - cand_f) | {v for v in why} | (set(landing.values()) & F) | ({0x00BFD2BD} & F)
+for v in set(landing.values()) & cand_f: why.setdefault(v, 'landing owner')
+for v in cpp & cand_f: why.setdefault(v, 'named in C++')
+keep0 |= cpp & F
+live, live_blocks, stack = set(), set(), [(v, why.get(v, 'kept')) for v in keep0]
+def add_block(j, reason):
+    if j in live_blocks: return
+    live_blocks.add(j)
+    for w in blocks[j][2]: stack.append((w, reason))
+for j in blocks_hit(cpp): add_block(j, 'table %08X named in C++' % blocks[j][0])
+for j, b in enumerate(blocks):
+    if b[3] != '.rdata' or STRICT: add_block(j, '%s table %08X' % (b[3], b[0]))
+while stack:
+    v, r = stack.pop()
+    if v in live or v not in F: continue
+    live.add(v)
+    if v in cand_f: why.setdefault(v, r)
+    for w in edges.get(v, ()):
+        if w not in live: stack.append((w, 'called by %08X' % v))
+    for j in blocks_hit(dk.get(v, ())): add_block(j, 'table %08X named by %08X' % (blocks[j][0], v))
+dead = sorted(cand_f - live)
+kept = sorted(cand_f & live)
+if FIXED:
+    fixed = sorted(int(l.split()[0], 16) for l in open(FIXED) if l.strip())
+    print('K2_DEAD %s: %d functions; computed now: %d (only computed %d, only fixed %d)' % (FIXED, len(fixed), len(dead), len(set(dead) - set(fixed)), len(set(fixed) - set(dead))))
+    missing = [v for v in fixed if v not in F]
+    if missing: sys.exit('K2 STOP: %d functions of %s have no lifted body here, e.g. %08X' % (len(missing), FIXED, missing[0]))
+    dead = fixed; kept = sorted(cand_f - set(dead))
+
+# ---- 5. write k2/gen
+os.makedirs(OUT, exist_ok=True)
+for f in glob.glob(OUT + '/*.cpp'): os.remove(f)
+D = set(dead); cut = collections.defaultdict(list)
+for v in dead:
+    for f, a, b, _ in spans[v]: cut[f].append((a, b))
+written = dropped = 0; dead_lines = 0
+for f in files:
+    L = text[f]; rm = sorted(cut.get(f, []))
+    if rm:
+        out, i = [], 0
+        for a, b in rm:
+            out += L[i:a]; i = b + 1; dead_lines += b - a + 1
+        out += L[i:]
+    else: out = L
+    body = [l for l in out if fn_re.match(l)]
+    name = os.path.basename(f)
+    if not body: dropped += 1; continue                     # nothing left but externs: no object at all
+    open(OUT + '/' + name, 'w', encoding='latin1', newline='').write('\n'.join(out)); written += 1
+open(OUT + '/g_table.cpp', 'wb').write(open(LEAD_GEN + '/g_table.cpp', 'rb').read())      # unchanged: entries and s_ slots keep pointing at f_XXXXXXXX
+s = ['// generated by k2/k2gen.py: K2 - the %d translated functions nobody calls are deleted; each address keeps a one-line entry into ONE shared stub.' % len(dead),
+     '#include "x32lift.h"', '#include <windows.h>', 'namespace x32 {', 'void glog(const char* fmt, ...); [[noreturn]] void gstop(Cpu* c, const char* fmt, ...);',
+     '// a deleted function was called after all: say which, then end the game through the usual STOP path (exit 3 -> the launcher\'s error box shows the line)',
+     '[[noreturn]] __declspec(noinline) void k2_dead_call(Cpu& c, u32 va) {',
+     '    glog("K2_DEAD_CALL %08X", va); char b[96]; wsprintfA(b, "K2_DEAD_CALL %08X: a deleted translated function was called (K2 build)", va); OutputDebugStringA(b);',
+     '    gstop(&c, "K2_DEAD_CALL %08X: a deleted translated function was called (K2 build, roll back to B10.11)", va);', '}']
+s += ['void f_%08X(Cpu& c) { k2_dead_call(c, 0x%08Xu); }' % (v, v) for v in dead]
+s += ['}', '']
+open(OUT + '/g_k2dead.cpp', 'w', newline='\n').write('\n'.join(s))
+os.makedirs(REP, exist_ok=True); open(REP + '/dead.txt', 'w').write(''.join('%08X %d\n' % (v, size[v]) for v in dead))
+open(REP + '/kept.txt', 'w').write(''.join('%08X %s\n' % (v, why.get(v, '?')) for v in kept))
+kinds = collections.Counter(re.sub(r' [0-9A-F]{8}.*', '', why.get(v, '?')) for v in kept)
+rep = ['K2 generator %s' % ('--strict-tables' if STRICT else '(live tables)'),
+       'lifted bodies in game_core (B10.11): %d in %d files' % (len(F), len(files)),
+       'candidates unreachable_lifted.txt: %d (%d of them no body in game_core)' % (len(cand), len(not_lifted)),
+       'K1 hits: %d (%d in the candidate list)' % (len(hits), len(hits & cand)),
+       'named by our C++ text: %d candidates' % len(cpp & cand_f),
+       'pointer blocks: %d, live %d; candidates in any table: %d' % (len(blocks), len(live_blocks), len(cand_f & in_table)),
+       'kept from the candidates: %d  %s' % (len(kept), dict(kinds.most_common())),
+       'DELETED: %d functions, %d generated lines (of %d)' % (len(dead), dead_lines, sum(size.values())),
+       'deleted functions that still sit in some .rdata table (not named by live code): %d' % len(D & in_table),
+       'k2/gen: %d files written, %d dropped (empty), + g_table.cpp (unchanged) + g_k2dead.cpp' % (written, dropped)]
+open(REP + '/k2gen.txt', 'w').write('\n'.join(rep) + '\n'); print('\n'.join(rep))

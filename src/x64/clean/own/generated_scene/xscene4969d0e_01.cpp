@@ -1,6 +1,7 @@
 // xscene4969d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4969d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene4969d0e {
@@ -676,6 +677,9 @@ x32::Rep rows[] = {
     {0x49F260, "auto_scene", "Traffic_RefreshCurrentLayersIfSet", GAME_MEMBER(Traffic_RefreshCurrentLayersIfSet)},
     {0x49F910, "auto_scene", "TrafficRecord_Destruct", GAME_MEMBER(TrafficRecord_Destruct)},
 };
+extern "C" const x32::Fn k3a_00498D60 = GAME_MEMBER(TempAddedAnim_Construct); extern "C" void k3_00498D60(x32::Cpu& c) { k3a_00498D60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00499320 = GAME_MEMBER(function_499320); extern "C" void k3_00499320(x32::Cpu& c) { k3a_00499320(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0049F910 = GAME_MEMBER(TrafficRecord_Destruct); extern "C" void k3_0049F910(x32::Cpu& c) { k3a_0049F910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

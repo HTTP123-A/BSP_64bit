@@ -139,8 +139,8 @@ effects\particles\smoke_building.pes	particles\smoke_building.pes	3963
 effects\particles\smoke_giant.pes	particles\smoke_giant.pes	3875
 effects\particles\smoke_giant_v2.pes	particles\smoke_giant_v2.pes	4079
 effects\particles\smoke_giant_v3.pes	particles\smoke_giant_v3.pes	3997
-effects\particles\smokescreen_300m.pes	particles\smokescreen_300m.pes	3590
-effects\particles\smokescreen_release.pes	particles\smokescreen_release.pes	3754
+effects\particles\smokescreen_300m.pes	particles\smokescreen_300m.pes	3630
+effects\particles\smokescreen_release.pes	particles\smokescreen_release.pes	3973
 effects\particles\splash_big.pes	particles\splash_big.pes	11133
 effects\particles\splash_big_float.pes	particles\splash_big_float.pes	4682
 effects\particles\splash_big_main.pes	particles\splash_big_main.pes	9879
@@ -27088,6 +27088,8 @@ textures\models\BGT555_21in_Quad_Torpedo_Tube_Black_a.dds	models\textures\BGT555
 textures\models\BGT555_21in_Quad_Torpedo_Tube_Black_dead_a.dds	models\textures\BGT555_21in_Quad_Torpedo_Tube_Black_dead_a.dds	174904
 textures\models\BGT555_21in_Quad_Torpedo_Tube_Black_mg.dds	models\textures\BGT555_21in_Quad_Torpedo_Tube_Black_mg.dds	174904
 textures\models\big_landingcamu_green.dds	models\textures\big_landingcamu_green.dds	699192
+textures\models\BigLandingHD_camo.dds	models\textures\BigLandingHD_camo.dds	11184952
+textures\models\BigLandingHD_light.dds	models\textures\BigLandingHD_light.dds	11184952
 textures\models\biglandingshadow.dds	models\textures\biglandingshadow.dds	699192
 textures\models\Bismarck_turret_bump.dds	models\textures\Bismarck_turret_bump.dds	524416
 textures\models\Bismarck_turret_specular.dds	models\textures\Bismarck_turret_specular.dds	524416
@@ -28535,6 +28537,10 @@ textures\models\camo_darkgrey_5d.tga	models\textures\camo_darkgrey_5d.tga	104859
 textures\models\camo_navygrey_5.tga	models\textures\camo_navygrey_5.tga	1048594
 textures\models\camo_syntheticblackpaint_s.dds	models\textures\camo_syntheticblackpaint_s.dds	131200
 textures\models\cannon_ns4_a.dds	models\textures\cannon_ns4_a.dds	8320
+textures\models\Cargo0HD_camo.dds	models\textures\Cargo0HD_camo.dds	11184952
+textures\models\Cargo0HD_light.dds	models\textures\Cargo0HD_light.dds	11184952
+textures\models\Cargo1HD_camo.dds	models\textures\Cargo1HD_camo.dds	11184952
+textures\models\Cargo1HD_light.dds	models\textures\Cargo1HD_light.dds	11184952
 textures\models\cargo_camo_01.dds	models\textures\cargo_camo_01.dds	1048704
 textures\models\cargo_camo_02.dds	models\textures\cargo_camo_02.dds	1048704
 textures\models\cargo_camo_03.dds	models\textures\cargo_camo_03.dds	1048704
@@ -29557,6 +29563,8 @@ textures\models\d520_inside_a.dds	models\textures\d520_inside_a.dds	131200
 textures\models\d520_inside_n_s.dds	models\textures\d520_inside_n_s.dds	131200
 textures\models\d520_n_s.dds	models\textures\d520_n_s.dds	524416
 textures\models\dai_shadow.dds	models\textures\dai_shadow.dds	174904
+textures\models\DaihatsuHD_camo.dds	models\textures\DaihatsuHD_camo.dds	11184952
+textures\models\DaihatsuHD_light.dds	models\textures\DaihatsuHD_light.dds	11184952
 textures\models\Daring_1952_Hull.dds	models\textures\Daring_1952_Hull.dds	2796368
 textures\models\dauntles2.dds	models\textures\dauntles2.dds	1048704
 textures\models\dauntles3.dds	models\textures\dauntles3.dds	1048704
@@ -33557,6 +33565,8 @@ textures\models\Hood_1941_Deckhouse_Specular.dds	models\textures\Hood_1941_Deckh
 textures\models\Hood_1941_Specular.dds	models\textures\Hood_1941_Specular.dds	11184952
 textures\models\hospital_ship_camo.dds	models\textures\hospital_ship_camo.dds	699192
 textures\models\hospital_ship_shadow.dds	models\textures\hospital_ship_shadow.dds	699192
+textures\models\HospitalHD_camo.dds	models\textures\HospitalHD_camo.dds	11184952
+textures\models\HospitalHD_light.dds	models\textures\HospitalHD_light.dds	11184952
 textures\models\hosszu_hinar_1024x512.dds	models\textures\hosszu_hinar_1024x512.dds	699216
 textures\models\HRS003_LW_02_a.dds	models\textures\HRS003_LW_02_a.dds	87528
 textures\models\HRS003_LW_02_mg.dds	models\textures\HRS003_LW_02_mg.dds	87528
@@ -37877,6 +37887,8 @@ textures\models\kikka_jet_fightercockpit_shadow.dds	models\textures\kikka_jet_fi
 textures\models\kikot.dds	models\textures\kikot.dds	2872
 textures\models\KilDark.dds	models\textures\KilDark.dds	174904
 textures\models\KilDeck.dds	models\textures\KilDeck.dds	174904
+textures\models\KilmuirHD.dds	models\textures\KilmuirHD.dds	11184952
+textures\models\KilmuirHD_spec.dds	models\textures\KilmuirHD_spec.dds	11184952
 textures\models\KiloUltra.dds	models\textures\KiloUltra.dds	699192
 textures\models\KilPal.dds	models\textures\KilPal.dds	174904
 textures\models\KilRed.dds	models\textures\KilRed.dds	174904
@@ -37961,6 +37973,8 @@ textures\models\Kongo_1942_Hull_Bump.dds	models\textures\Kongo_1942_Hull_Bump.dd
 textures\models\Kongo_1942_Hull_Camo.dds	models\textures\Kongo_1942_Hull_Camo.dds	11184952
 textures\models\Kongo_1942_Hull_Specular.dds	models\textures\Kongo_1942_Hull_Specular.dds	11184952
 textures\models\Kongo_1942_Rangefinder_10m_Camo.dds	models\textures\Kongo_1942_Rangefinder_10m_Camo.dds	32896
+textures\models\KongoHD.dds	models\textures\KongoHD.dds	11184952
+textures\models\KongoHD_spec.dds	models\textures\KongoHD_spec.dds	11184952
 textures\models\KongoPal.dds	models\textures\KongoPal.dds	43832
 textures\models\korall alfa.dds	models\textures\korall alfa.dds	11064
 textures\models\korall.dds	models\textures\korall.dds	1398256
@@ -38203,10 +38217,14 @@ textures\models\lodszine2.dds	models\textures\lodszine2.dds	1520
 textures\models\lodszine3.dds	models\textures\lodszine3.dds	1520
 textures\models\lodszinek.dds	models\textures\lodszinek.dds	824
 textures\models\Louisiana_1945_Hull.dds	models\textures\Louisiana_1945_Hull.dds	8388736
+textures\models\LSMHD_camo.dds	models\textures\LSMHD_camo.dds	11184952
+textures\models\LSMHD_light.dds	models\textures\LSMHD_light.dds	11184952
 textures\models\lsmr_camo.dds	models\textures\lsmr_camo.dds	174904
 textures\models\lsmr_shadow.dds	models\textures\lsmr_shadow.dds	699192
 textures\models\lst_mark5_01.dds	models\textures\lst_mark5_01.dds	524416
 textures\models\lst_mark5_shadow.dds	models\textures\lst_mark5_shadow.dds	1048704
+textures\models\LSTHD_camo.dds	models\textures\LSTHD_camo.dds	11184952
+textures\models\LSTHD_light.dds	models\textures\LSTHD_light.dds	11184952
 textures\models\lvi037_a.dds	models\textures\lvi037_a.dds	174904
 textures\models\lvi037_alpha_a.dds	models\textures\lvi037_alpha_a.dds	43856
 textures\models\lvi037_alpha_mg.dds	models\textures\lvi037_alpha_mg.dds	21992
@@ -39931,6 +39949,8 @@ textures\models\skyboxdummy_b.dds	models\textures\skyboxdummy_b.dds	824
 textures\models\skyboxdummy_c.dds	models\textures\skyboxdummy_c.dds	824
 textures\models\SlavaBoot.dds	models\textures\SlavaBoot.dds	174904
 textures\models\SlavaDeck.dds	models\textures\SlavaDeck.dds	2796344
+textures\models\SlavaHD.dds	models\textures\SlavaHD.dds	11184952
+textures\models\SlavaHD_spec.dds	models\textures\SlavaHD_spec.dds	11184952
 textures\models\SlavaHull.dds	models\textures\SlavaHull.dds	2796344
 textures\models\SlavaPal.dds	models\textures\SlavaPal.dds	174904
 textures\models\SlavaSteel.dds	models\textures\SlavaSteel.dds	699192
@@ -40003,6 +40023,8 @@ textures\models\super_yamato_shadow.dds	models\textures\super_yamato_shadow.dds	
 textures\models\super_yamato_turret.dds	models\textures\super_yamato_turret.dds	43832
 textures\models\super_yamato_turret_bump.dds	models\textures\super_yamato_turret_bump.dds	11064
 textures\models\super_yamato_turret_spec.dds	models\textures\super_yamato_turret_spec.dds	11064
+textures\models\SurcoufHD.dds	models\textures\SurcoufHD.dds	11184952
+textures\models\SurcoufHD_spec.dds	models\textures\SurcoufHD_spec.dds	11184952
 textures\models\SurcoufPal.dds	models\textures\SurcoufPal.dds	174904
 textures\models\SurcoufRed.dds	models\textures\SurcoufRed.dds	174904
 textures\models\SurcoufSteel.dds	models\textures\SurcoufSteel.dds	699192
@@ -40028,6 +40050,8 @@ textures\models\sziklasziget_oldala.dds	models\textures\sziklasziget_oldala.dds	
 textures\models\sziklasziget_oldala_alpha.dds	models\textures\sziklasziget_oldala_alpha.dds	699280
 textures\models\sziklasziget_teteje.dds	models\textures\sziklasziget_teteje.dds	174904
 textures\models\T055Deck.dds	models\textures\T055Deck.dds	699192
+textures\models\T055HD.dds	models\textures\T055HD.dds	11184952
+textures\models\T055HD_spec.dds	models\textures\T055HD_spec.dds	11184952
 textures\models\T055Heli.dds	models\textures\T055Heli.dds	699192
 textures\models\T055Pal.dds	models\textures\T055Pal.dds	174904
 textures\models\T055Red.dds	models\textures\T055Red.dds	174904
@@ -40073,6 +40097,10 @@ textures\models\Tanjo_1945_Deck.dds	models\textures\Tanjo_1945_Deck.dds	4194432
 textures\models\Tanjo_1945_Hull.dds	models\textures\Tanjo_1945_Hull.dds	8388736
 textures\models\Tanjo_1945_Hull1.dds	models\textures\Tanjo_1945_Hull1.dds	8388736
 textures\models\Tanjo_Turret.dds	models\textures\Tanjo_Turret.dds	524416
+textures\models\Tanker0HD_camo.dds	models\textures\Tanker0HD_camo.dds	11184952
+textures\models\Tanker0HD_light.dds	models\textures\Tanker0HD_light.dds	11184952
+textures\models\Tanker1HD_camo.dds	models\textures\Tanker1HD_camo.dds	11184952
+textures\models\Tanker1HD_light.dds	models\textures\Tanker1HD_light.dds	11184952
 textures\models\tanker_camo_01.dds	models\textures\tanker_camo_01.dds	1048704
 textures\models\tanker_camo_02.dds	models\textures\tanker_camo_02.dds	1048704
 textures\models\tanker_camo_03.dds	models\textures\tanker_camo_03.dds	1048704
@@ -40234,6 +40262,10 @@ textures\models\transparent_glass_alpha_a.dds	models\textures\transparent_glass_
 textures\models\TrawlerUltra.dds	models\textures\TrawlerUltra.dds	699192
 textures\models\tree1.dds	models\textures\tree1.dds	7623504
 textures\models\tree2.dds	models\textures\tree2.dds	1341488
+textures\models\TroopIJNHD_camo.dds	models\textures\TroopIJNHD_camo.dds	11184952
+textures\models\TroopIJNHD_light.dds	models\textures\TroopIJNHD_light.dds	11184952
+textures\models\TroopUSHD_camo.dds	models\textures\TroopUSHD_camo.dds	11184952
+textures\models\TroopUSHD_light.dds	models\textures\TroopUSHD_light.dds	11184952
 textures\models\truk1_vizszinezes.dds	models\textures\truk1_vizszinezes.dds	1048704
 textures\models\truk2_vizszinezes.dds	models\textures\truk2_vizszinezes.dds	1048704
 textures\models\truk3_vizszinezes.dds	models\textures\truk3_vizszinezes.dds	1048704

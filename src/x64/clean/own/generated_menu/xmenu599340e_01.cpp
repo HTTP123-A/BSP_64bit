@@ -1,6 +1,7 @@
 // xmenu599340e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu599340e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu599340e {
 namespace {
@@ -879,6 +880,8 @@ x32::Rep rows[] = {
     {0x59D410, "auto_menu", "HudMap_IsPointInsideMapArea", GAME_STDCALL(HudMap_IsPointInsideMapArea)},
     {0x59D4A0, "auto_menu", "HudMapIcon_PlaceWidget", GAME_MEMBER(HudMapIcon_PlaceWidget)},
 };
+extern "C" const x32::Fn k3a_00599340 = GAME_MEMBER(MainMenuScreen_ReturnToSelectedMissionList); extern "C" void k3_00599340(x32::Cpu& c) { k3a_00599340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0059D2A0 = GAME_MEMBER(HudMapIcon_RefreshSideTexture); extern "C" void k3_0059D2A0(x32::Cpu& c) { k3a_0059D2A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

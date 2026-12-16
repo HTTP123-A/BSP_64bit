@@ -28,7 +28,7 @@ fn	0x812B00	ship::knowsCommand	bool thiscall(const void* ship, const char* comma
 fn	0x815870	ship::getProperty	void thiscall(const void* ship, const void* name, void* answer)	port	Ship_GetPropertyTorpedoStock
 fn	0x827B90	ship::startFailureAtOnce	bool thiscall(const void* ship, const void* name, const void* arguments)	lifted
 fn	0x92D730	body::axisSpeed	float thiscall(const void* body)	port	UnitController_GetBodyAxisSpeed; metres per second ?
-fn	0x758CF0	deck::planeOfNote	void* thiscall(const void* note, float late)	lifted	argcount.inc says 0 arguments: "late" belongs to slot::deck::planeArrived (src/x64 has it so)
+fn	0x758CF0	deck::planeOfNote	void* thiscall(const void* note)	lifted	the plane a PlaneNote names
 fn	0x6CFAF0	deck::construct	ships::DeckTraffic* thiscall(void* memory, const void* ship)	lifted
 fn	0x6CEB70	deck::destructBase	void thiscall(const void* deck)	lifted
 fn	0x6CFE90	deck::distanceToLift	float thiscall(const void* deck, const void* plane)	lifted	metres
@@ -45,10 +45,204 @@ fn	0x810630	ship::pointOnWake	void thiscall(const void* wake, float distance, vo
 fn	0x70D080	formation::stationOf	const ships::StationRow* thiscall(const void* formation, const void* ship)	lifted
 fn	0x7EDF00	message::constructPlace	void thiscall(void* message, const void* place, s32 shape)	lifted
 fn	0x77C7B0	unit::sendToOthers	void thiscall(const void* unit, const void* message, u32 zero)	lifted
+fn	0xBF6989	crt::free	void cdecl(u32 memory)	lifted	the game's free (CRT); a guest address
+fn	0x427110	stringArray::resize	void thiscall(void* array, s32 count)	lifted	Array<String> of the game
+fn	0x426520	stringArray::reserve	void thiscall(void* array, s32 count)	lifted
+fn	0x4CDC20	stringArray::append	void thiscall(void* array, const void* text)	lifted
+fn	0xB73840	sectionArray::resize	void thiscall(void* array, s32 count)	lifted	Array<Ref<Section>> of a mesh
+fn	0xB72E10	sectionArray::reserve	void thiscall(void* array, s32 count)	lifted
+fn	0xB73C10	mesh::forgetSections	void thiscall(void* mesh)	cpp	src/x64 render/geometry.cpp forgetSections
+fn	0xB85EE0	section::take	void* thiscall(u32 size)	lifted	memory for a Section (0x60) from its pool; the size in ecx
+fn	0xB18780	material::take	void* thiscall(u32 size)	lifted	memory for a Material (0x110); the size in ecx
+fn	0xB18B60	material::copyConstruct	void* thiscall(void* memory, const void* from)	lifted
+fn	0xB864C0	section::setMaterial	void thiscall(void* section, void* material)	cpp	src/x64 render/geometry.cpp setMaterial
+fn	0x414DB0	entity::refreshWorld	-	lifted	its world matrix, when worldIsFresh is 0 (weapons/guns)
+fn	0xB63D50	math::invertAffine	-	cpp	hot_math invertAffine; registers
+fn	0xB6DB70	node::refreshWorld	-	cpp	hot_math refreshWorld (scene node, state bit 2)
+fn	0x475E60	node::setFlags	-	lifted	(node, flags): the node and everything below it
+fn	0x728340	node::clearFlags	-	lifted	(node, flags): the node and everything below it
+fn	0x72E6D0	gun::setUp	-	lifted
+fn	0x728000	gun::forgetTarget	-	lifted
+fn	0x72CF00	gun::setReload	-	port	Gun_SetBarrelReloadTimer
+fn	0x72D520	gun::rearmBarrel	-	port	Gun_RearmBarrel
+fn	0x731EF0	gun::stopLoopedEffect	-	lifted
+fn	0x72B6D0	gun::resizeModes	-	lifted	Array of fire modes
+fn	0x72D5B0	gun::selectMode	-	cpp	weapons/guns/gun_setup.cpp selectMode
+fn	0x85ABA0	turningGun::orderAngles	-	port	TurningGun_SetTargetAngles
+fn	0x859550	turningGun::turnModel	-	port	TurningGun_ApplyAnglesToNodes
+fn	0x7F5A10	mount::cutSector	-	cpp	weapons/guns/mounts.cpp cutSector
+fn	0x927F30	unit::isLocalPlayersRole	-	cpp	ships/unit_basics.cpp
+fn	0x956BA0	unit::removeGun	-	lifted
+fn	0x810E90	unit::loadedTubes	-	lifted
+fn	0x95EB40	unit::expectedDamage	-	lifted
+fn	0x7E2090	plane::findTarget	-	cpp	planes/neighbours findTarget (among neighbours)
+fn	0x867B10	pointEffect::stopAllParts	-	port	PointEffect_StopChildren; src/game calls it startEffect
+fn	0x440F50	device::isActive	-	lifted
+fn	0x4426C0	device::place	-	lifted
+fn	0xBD2F10	random::between	-	lifted
+fn	0xBD30F0	counted::end	-	lifted	what a CountedObject destructor ends with
+fn	0x424C40	settings::get	-	lifted	the game's settings object
+fn	0x75B430	message::construct	-	lifted	the base of every message
+fn	0x879590	gunClass::loadModel	-	lifted
+fn	0x43EBD0	gunClass::needModel	-	lifted
+fn	0x6EAFE0	shot::classOf	-	lifted	registers
+fn	0x470470	hit::reset	-	lifted
+fn	0x7B91C0	armedPlane::hasOrdnance	-	lifted	(plane, kind, which)
+var	0xF876A4	gameTime	float		seconds of the mission (mission, AI, weapons)
+var	0xF876A8	clockA8	float		? the float after gameTime; turret noteAim (859830) stores it as the time of an aim
+var	0xE0A4F8	categories::artillery	u32		a list of categories, kNoCategory at the end; the C++ uses its address
+var	0xE0A510	categories::antiAir	u32		as artillery
+var	0xE0A520	categories::torpedoes	u32		as artillery
+var	0xE0A528	categories::depthCharges	u32		as artillery
 var	0xF876B0	stepNumber	s32		fixed steps since the start (ai/ai/game_calls.h reads it as volatile uint32_t)
 var	0xE0B51C	helmDelay	s32		steps between an order and its effect
 var	0xF87574	nowhere	game::Vec3		the place of a unit that has none
 var	0xE08FC8	liftRoom	float		metres ? around the lift where no plane may stand
+vtable	0xD62D60	Mesh	-	-	scene/mesh.h Mesh = render Geometry
+vtable	0xD5C104	CountedObject	-	-	what an ending counted object has last
+vtable	0xD08BB0	Mount	-	-	weapons/guns mount
+vtable	0xCFDE3C	GunModeMessage	-	-	the message that tells the others a gun changed its fire mode
+vtable	0xCFDC04	LineOfFirePredicate	-	-	weapons/guns installLineOfFire
+vtable	0xCF9438	Bomb	-	-	weapons/parts/births.cpp
+vtable	0xCF941C	Bomb_at10	-	-	weapons/parts/births.cpp
+vtable	0xCF9414	Bomb_at24	-	-	weapons/parts/births.cpp
+vtable	0xCF9410	Bomb_at170	-	-	weapons/parts/births.cpp
+vtable	0xCF9408	Bomb_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCF95E0	Bomb_at310	-	-	weapons/parts/births.cpp
+vtable	0xCF93F0	Bomb_step	-	-	weapons/parts/births.cpp
+vtable	0xCFBA80	DepthCharge	-	-	weapons/parts/births.cpp
+vtable	0xCFBA64	DepthCharge_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFBA5C	DepthCharge_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFBA58	DepthCharge_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFBA50	DepthCharge_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFBA10	DepthCharge_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFB9F8	DepthCharge_step	-	-	weapons/parts/births.cpp
+vtable	0xD0C3E8	Torpedo	-	-	weapons/parts/births.cpp
+vtable	0xD0C3CC	Torpedo_at10	-	-	weapons/parts/births.cpp
+vtable	0xD0C3C4	Torpedo_at24	-	-	weapons/parts/births.cpp
+vtable	0xD0C3C0	Torpedo_at170	-	-	weapons/parts/births.cpp
+vtable	0xD0C3B8	Torpedo_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xD0C378	Torpedo_at310	-	-	weapons/parts/births.cpp
+vtable	0xD0C35C	Torpedo_step	-	-	weapons/parts/births.cpp
+vtable	0xCFC910	Dummy	-	-	weapons/parts/births.cpp
+vtable	0xCFC8F4	Dummy_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFC8EC	Dummy_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFC8E8	Dummy_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFC8E0	Dummy_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFC8A0	Dummy_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFC888	Dummy_step	-	-	weapons/parts/births.cpp
+vtable	0xCFC698	DummyKamikaze	-	-	weapons/parts/births.cpp
+vtable	0xCFC67C	DummyKamikaze_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFC674	DummyKamikaze_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFC670	DummyKamikaze_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFC668	DummyKamikaze_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFC628	DummyKamikaze_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFC610	DummyKamikaze_step	-	-	weapons/parts/births.cpp
+vtable	0xCFD5D0	FlakShell	-	-	weapons/parts/births.cpp
+vtable	0xCFD5B8	FlakShell_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFD5B0	FlakShell_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFD570	FlakShell_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFD554	FlakShell_at244	-	-	weapons/parts/births.cpp
+vtable	0xCFDC58	GunBase	-	-	weapons/parts/births.cpp
+vtable	0xCFDC40	GunBase_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFDC38	GunBase_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFDC34	GunBase_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFDC2C	GunBase_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFDC14	GunBase_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFE0A8	Gun	-	-	weapons/parts/births.cpp
+vtable	0xCFE08C	Gun_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFE084	Gun_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFE080	Gun_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFE078	Gun_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFE060	Gun_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFE308	FixedGun	-	-	weapons/parts/births.cpp
+vtable	0xCFE2F0	FixedGun_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFE2E8	FixedGun_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFE2E4	FixedGun_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFE2DC	FixedGun_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFE2C4	FixedGun_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFBD20	TurningGun	-	-	weapons/parts/births.cpp
+vtable	0xCFBD08	TurningGun_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFBD00	TurningGun_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFBCFC	TurningGun_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFBCF4	TurningGun_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFBCDC	TurningGun_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFE548	RapidTurningGun	-	-	weapons/parts/births.cpp
+vtable	0xCFE530	RapidTurningGun_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFE528	RapidTurningGun_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFE524	RapidTurningGun_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFE51C	RapidTurningGun_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFE504	RapidTurningGun_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFBF58	SingleTurningGun	-	-	weapons/parts/births.cpp
+vtable	0xCFBF3C	SingleTurningGun_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFBF34	SingleTurningGun_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFBF30	SingleTurningGun_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFBF28	SingleTurningGun_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFBF10	SingleTurningGun_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFC190	DepthChargeRack	-	-	weapons/parts/births.cpp
+vtable	0xCFC178	DepthChargeRack_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFC170	DepthChargeRack_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFC16C	DepthChargeRack_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFC164	DepthChargeRack_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFC14C	DepthChargeRack_at310	-	-	weapons/parts/births.cpp
+vtable	0xCF96A8	BombRack	-	-	weapons/parts/births.cpp
+vtable	0xCF9690	BombRack_at10	-	-	weapons/parts/births.cpp
+vtable	0xCF9688	BombRack_at24	-	-	weapons/parts/births.cpp
+vtable	0xCF9684	BombRack_at170	-	-	weapons/parts/births.cpp
+vtable	0xCF967C	BombRack_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCF9664	BombRack_at310	-	-	weapons/parts/births.cpp
+vtable	0xCF9918	MultipleBombRack	-	-	weapons/parts/births.cpp
+vtable	0xCF9900	MultipleBombRack_at10	-	-	weapons/parts/births.cpp
+vtable	0xCF98F8	MultipleBombRack_at24	-	-	weapons/parts/births.cpp
+vtable	0xCF98F4	MultipleBombRack_at170	-	-	weapons/parts/births.cpp
+vtable	0xCF98EC	MultipleBombRack_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCF98D4	MultipleBombRack_at310	-	-	weapons/parts/births.cpp
+vtable	0xCFAAB8	Catapult	-	-	weapons/parts/births.cpp
+vtable	0xCFAA9C	Catapult_at10	-	-	weapons/parts/births.cpp
+vtable	0xCFAA94	Catapult_at24	-	-	weapons/parts/births.cpp
+vtable	0xCFAA90	Catapult_at170	-	-	weapons/parts/births.cpp
+vtable	0xCFAA88	Catapult_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xCFAA70	Catapult_at310	-	-	weapons/parts/births.cpp
+vtable	0xD06638	LevelBomber	-	-	weapons/parts/births.cpp
+vtable	0xD06620	LevelBomber_at10	-	-	weapons/parts/births.cpp
+vtable	0xD06618	LevelBomber_at24	-	-	weapons/parts/births.cpp
+vtable	0xD06614	LevelBomber_at170	-	-	weapons/parts/births.cpp
+vtable	0xD0660C	LevelBomber_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xD065F4	LevelBomber_at310	-	-	weapons/parts/births.cpp
+vtable	0xD065F0	LevelBomber_at38C	-	-	weapons/parts/births.cpp
+vtable	0xD065B0	LevelBomber_at72C	-	-	weapons/parts/births.cpp
+vtable	0xD19D28	DiveBomber	-	-	weapons/parts/births.cpp
+vtable	0xD19D10	DiveBomber_at10	-	-	weapons/parts/births.cpp
+vtable	0xD19D08	DiveBomber_at24	-	-	weapons/parts/births.cpp
+vtable	0xD19D04	DiveBomber_at170	-	-	weapons/parts/births.cpp
+vtable	0xD19CFC	DiveBomber_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xD19CE4	DiveBomber_at310	-	-	weapons/parts/births.cpp
+vtable	0xD19CE0	DiveBomber_at38C	-	-	weapons/parts/births.cpp
+vtable	0xD19CA0	DiveBomber_at72C	-	-	weapons/parts/births.cpp
+vtable	0xD1A000	TorpedoBomber	-	-	weapons/parts/births.cpp
+vtable	0xD19FE8	TorpedoBomber_at10	-	-	weapons/parts/births.cpp
+vtable	0xD19FE0	TorpedoBomber_at24	-	-	weapons/parts/births.cpp
+vtable	0xD19FDC	TorpedoBomber_at170	-	-	weapons/parts/births.cpp
+vtable	0xD19FD4	TorpedoBomber_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xD19FBC	TorpedoBomber_at310	-	-	weapons/parts/births.cpp
+vtable	0xD19FB8	TorpedoBomber_at38C	-	-	weapons/parts/births.cpp
+vtable	0xD19F78	TorpedoBomber_at72C	-	-	weapons/parts/births.cpp
+vtable	0xD1A2D8	Kamikaze	-	-	weapons/parts/births.cpp
+vtable	0xD1A2C0	Kamikaze_at10	-	-	weapons/parts/births.cpp
+vtable	0xD1A2B8	Kamikaze_at24	-	-	weapons/parts/births.cpp
+vtable	0xD1A2B4	Kamikaze_at170	-	-	weapons/parts/births.cpp
+vtable	0xD1A2AC	Kamikaze_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xD1A294	Kamikaze_at310	-	-	weapons/parts/births.cpp
+vtable	0xD1A290	Kamikaze_at38C	-	-	weapons/parts/births.cpp
+vtable	0xD1A250	Kamikaze_at72C	-	-	weapons/parts/births.cpp
+vtable	0xD0C648	TorpedoBoat	-	-	weapons/parts/births.cpp
+vtable	0xD0C630	TorpedoBoat_at10	-	-	weapons/parts/births.cpp
+vtable	0xD0C628	TorpedoBoat_at24	-	-	weapons/parts/births.cpp
+vtable	0xD0C624	TorpedoBoat_at170	-	-	weapons/parts/births.cpp
+vtable	0xD0C61C	TorpedoBoat_at1E4	-	-	weapons/parts/births.cpp
+vtable	0xD0C604	TorpedoBoat_at310	-	-	weapons/parts/births.cpp
+vtable	0xD0C600	TorpedoBoat_at38C	-	-	weapons/parts/births.cpp
+vtable	0xD0C5FC	TorpedoBoat_at72C	-	-	weapons/parts/births.cpp
 vtable	0xCF8B40	RunwayBreaksNote	-	-
 vtable	0xCF8B54	RunwayIsMendedNote	-	-
 vtable	0xCF8B68	HangarBreaksNote	-	-
@@ -63,3 +257,900 @@ slot	0x50	deck::planeArrived	-	-	DeckTraffic: (slot, plane, late seconds)
 slot	0xD8	unit::afterPlacing	-	-
 slot	0x220	ship::startFromMessage	-	-	the failure functions
 slot	0x224	ship::endFromMessage	-	-
+fn	0x545B30	weaponGroups::anyUnitHasGroup	bool thiscall(const void* screen, s32 group)	port	HudWeaponGroupScreen_AnyUnitHasGroup (weapon_more3.h); now weapons/weapon_groups.h
+fn	0x545BD0	weaponGroups::setAllGroupRoles	void thiscall(const void* screen, u32 on)	port	HudWeaponGroupScreen_SetAllGroupRoles (weapon_more3.h)
+fn	0x545410	weaponGroups::setUnitGroupRoles	void thiscall(const void* screen, const void* unit, u32 on)	lifted	HudWeaponGroupScreen_SetUnitGroupRoles; now weapons/weapon_groups.h
+fn	0x548360	weaponGroups::showAaHint	void thiscall(const void* screen)	lifted	HudWeaponGroupScreen_TriggerAAHint
+fn	0x547A20	weaponGroups::layoutSights	void thiscall(const void* screen, s32 sight)	port	HudWeaponGroup_LayoutSightsForKind (weapon_more4.h)
+fn	0x548410	weaponGroups::stepGroup	void thiscall(const void* screen, u32 forward, u32 unused)	lifted	HudWeaponGroupScreen_StepGroup; now weapons/weapon_groups.h
+fn	0x5484B0	weaponGroups::selectGroup	void thiscall(const void* screen, s32 group)	lifted	HudWeaponGroupScreen_SelectGroup; now weapons/weapon_groups.h
+fn	0x548300	weaponGroups::updateSight	void thiscall(const void* screen)	port	HudWeaponGroupScreen_UpdateGroupSight (weapon_more3.h); now weapons/weapon_groups.h
+fn	0x545370	weaponGroups::servesUnit	bool thiscall(const void* screen, const void* unit)	cpp	weapons/parts/weapon_groups.cpp iServe (table)
+fn	0x545B80	weaponGroups::servesAnyUnit	bool thiscall(const void* screen, u32 role)	cpp	weapons/parts/weapon_groups.cpp iServeAny
+fn	0x545E50	weaponGroups::holdsGroup	bool thiscall(const void* screen)	cpp	HudWeaponGroup_HoldsKindRole; weapons/parts/weapon_groups.cpp (table)
+fn	0x954210	unit::gunAimAcceptsDevice	bool thiscall(const void* unit, u32 group, const void* gun)	lifted	Unit_GunAimMessageAcceptsDevice (weapon_groups.cpp filters missiles first)
+fn	0x959C20	unit::applyGunAim	void thiscall(const void* unit, const void* message)	lifted	Unit_ApplyGunAimMessage (weapon_groups.cpp: groups 6 / 7 = passes as 2, 3, 4)
+fn	0x9542B0	unit::hasWeaponGroup	bool thiscall(const void* unit, s32 group)	port	Unit_HasWeaponGroup (weapon_more5_h.h); now weapons/weapon_groups.h
+fn	0x59BBD0	unit::roleOpenToSlot	bool thiscall(const void* unit, u32 role, u32 slot)	lifted	Unit_IsRoleOpenToSlot
+fn	0x728A90	gun::isAntiAir	bool thiscall(const void* gun)	lifted	Gun_IsAntiAirKind
+fn	0x5459B0	gun::isArtillery	bool thiscall(const void* gun)	lifted	Gun_IsArtilleryKind
+var	0xE188A8	theGame	u32		the Game object (pointer)
+var	0xE188D8	playerObject	u32		what the local player steers (pointer)
+fn	0x4BEC00	input::get	-	lifted	the Input object
+fn	0xBD2F90	random::bell	-	lifted	
+fn	0xBD2FC0	random::bits	-	lifted	
+fn	0xBF681B	crt::newMemory	-	lifted	
+fn	0x414E10	entity::inverseOf	-	lifted	
+fn	0x926D90	entity::remove	-	lifted	
+fn	0x696350	entity::runsOut	-	lifted	
+fn	0x803510	entity::areHostile	-	lifted	
+fn	0x8053C0	entity::knowledgeOf	-	lifted	
+fn	0x927F10	entity::isComputerPlayer	-	lifted	
+fn	0x521E70	entity::computerHolds	-	lifted	
+fn	0x72B990	entity::asSubmarine	-	lifted	
+fn	0x72B9B0	entity::asShip	-	lifted	
+fn	0x465060	entity::castSubmarine	-	lifted	
+fn	0x852820	entity::isAtTorpedoDepth	-	lifted	
+fn	0x852410	entity::depthInFuture	-	lifted	
+fn	0x87FA50	entity::groundHeight	-	lifted	
+fn	0x6952A0	entity::watchEnds	-	lifted	
+fn	0x694A60	entity::watch	-	lifted	
+fn	0xB6E010	node::addChild	-	lifted	
+fn	0xB6DA70	node::setVisibility	-	lifted	
+fn	0xB6D800	node::nameOf	-	lifted	
+fn	0x78CF20	sea::waveHeight	-	lifted	
+fn	0x78D1B0	sea::meetWave	-	lifted	
+var	0xF88C30	modifiers	u32		the Modifiers object (pointer)
+var	0xE0C978	modifiersOn	u8		
+fn	0x8E6430	sea::modifierProduct	-	lifted	
+fn	0x470440	sea::scatterModifier	-	lifted	
+fn	0x5471B0	mountArray::resize	-	lifted	PtrArray<Mount> of a unit class
+fn	0x729A80	gun::baseCanFire	-	lifted	
+fn	0x72AC20	gun::giveOrder	-	lifted	
+fn	0x72C970	gun::torpedoDepthFor	-	lifted	
+fn	0x72F830	gun::spawnShot	-	lifted	
+fn	0x72BF10	gun::createShot	-	lifted	
+fn	0x43FF40	gun::syncAnimation	-	lifted	
+fn	0x72B2D0	gun::updateRecoil	-	lifted	
+fn	0x7297B0	gun::showState	-	lifted	
+fn	0x729870	gun::showWreck	-	lifted	
+fn	0x72D130	gun::fixedStep	-	lifted	
+fn	0x84C5B0	gun::fixedStepOfTurret	-	lifted	
+fn	0x72B4C0	gun::stopFiringEffects	-	lifted	
+fn	0x732210	gun::startFeel	-	lifted	
+fn	0x836EB0	gun::torpedoPauseFor	-	lifted	
+fn	0x442AE0	gun::damageDevice	-	lifted	
+fn	0x8781F0	gun::showParts	-	lifted	
+fn	0x925A00	gun::cancelRemoval	-	lifted	
+fn	0x956C20	gun::listWeaponsAgain	-	lifted	
+fn	0x443490	gun::loadedClass	-	lifted	
+fn	0x521EA0	crew::orderedTarget	-	lifted	
+fn	0x8FBCE0	crew::rest	-	lifted	
+fn	0x8FEF40	crew::holdTrigger	-	lifted	
+fn	0x8FDBE0	crew::newError	-	lifted	
+var	0xE19998	skills::bullet	u32		SkillTable<BulletSkill> (pointer)
+var	0xE19988	skills::depthCharge	u32		SkillTable<DepthChargeSkill> (pointer)
+var	0xE1998C	skills::torpedo	u32		SkillTable<TorpedoSkill> (pointer)
+var	0xE199A0	skills::spot	u32		SkillTable<SpotSkill> (pointer)
+var	0xE0B588	torpedoYawSearch	float		how far beside the course a tube may point
+fn	0x951FC0	crew::nextTorpedoSpread	-	lifted	
+fn	0x4120D0	zones::ofKind	-	lifted	(zones, kind) 5 = zones torpedoes avoid
+fn	0x4218E0	zones::all	-	lifted	the zone list of the map
+fn	0x417940	zones::lineIsFree	-	lifted	(zones, from, to)
+fn	0x901C20	crew::leadTarget	-	lifted	
+vtable	0xCFE4F8	FlakOrder	-	-	a ShotOrder for flak
+fn	0x7311B0	shotOrder::torpedoOrder	-	lifted	
+var	0xCE4AD0	strings::type	u8		"Type"
+fn	0x9555A0	shot::addShot	-	lifted	
+fn	0x6E6900	shot::spareOwner	-	lifted	
+fn	0x856BB0	shot::steer	-	lifted	
+fn	0x6E6BB0	shot::setOwner	-	lifted	
+fn	0x6E6490	shot::shellStep	-	lifted	
+fn	0x70C210	shot::flakBursts	-	lifted	
+fn	0x84B6F0	shot::endEffect	-	lifted	
+fn	0x84BAD0	shot::burstDamage	-	lifted	
+fn	0x4842C0	shot::touchWater	-	lifted	
+fn	0x53D9C0	shot::splash	-	lifted	
+fn	0x470350	hit::setShot	-	lifted	
+fn	0x4704B0	hit::letGo	-	lifted	
+fn	0x84B380	hit::meetSea	-	lifted	
+fn	0x84B4B0	hit::meetSeaFloor	-	lifted	
+fn	0x428420	hit::widen	-	lifted	
+fn	0x98B370	hit::meetsObject	-	lifted	(space, lines, notThese, found)
+fn	0x42E630	hit::space	-	lifted	the collision space
+fn	0x84AFD0	hit::tellHit	-	lifted	
+fn	0x84BC60	hit::shotHits	-	lifted	
+fn	0x7BC4E0	hit::planeHitsWater	-	lifted	
+fn	0x84BF00	hit::testLines	-	lifted	
+fn	0x84C430	hit::testHit	-	lifted	
+vtable	0xCF9628	FireOnceMessage	-	-	-
+vtable	0xCFDE50	TriggerMessage	-	-	-
+vtable	0xCE4974	Message	-	-	the base of every message
+fn	0x7290D0	message::shotMessage	-	lifted	
+fn	0x77C2A0	message::sendToHost	-	lifted	
+var	0xCE221C	imports::interlockedIncrement	u32		import slot
+var	0xCE2220	imports::interlockedDecrement	u32		import slot
+fn	0x8687C0	effect::startOnNode	-	lifted	(out, parent, description, place, 1, 0, 0) fastcall
+fn	0x868420	effect::startAtMatrix	-	lifted	fastcall
+fn	0x8685E0	effect::startAtPlace	-	lifted	fastcall
+fn	0x4845D0	effect::keepEffect	-	lifted	
+fn	0x72AA10	effect::setLoudness	-	lifted	? also weapons/guns/gun_setup.cpp setMix (our C++)
+fn	0x72AA80	effect::moveEffect	-	lifted	
+fn	0x42C3D0	effect::shakeCamera	-	lifted	
+fn	0x72B740	effect::lockOwner	-	lifted	the critical section of the effects
+var	0xCE2218	imports::enterCriticalSection	u32		import slot
+var	0xCE2210	imports::leaveCriticalSection	u32		import slot
+fn	0x42ED50	entity::forgetWorld	-	lifted	(entity): its world place and that of its parts is out of date
+fn	0x85DC80	math::makeSquare	-	lifted	(matrix): axes at right angles again, forward kept
+fn	0x866B70	effect::stop	-	lifted	
+fn	0x8746A0	shot::runSteps	-	lifted	
+fn	0x6E0EA0	shot::launchMatrix	-	lifted	
+fn	0x7B93F0	armedPlane::carriesTorpedo	-	lifted	cpp weapons/guns/gun_setup.cpp
+fn	0x7B94F0	armedPlane::carriesDepthCharge	-	lifted	cpp weapons/guns/gun_setup.cpp
+fn	0x7B9400	armedPlane::carriesRocket	-	lifted	cpp weapons/guns/gun_setup.cpp
+fn	0x7B9500	armedPlane::carriesMen	-	lifted	cpp weapons/guns/gun_setup.cpp
+fn	0x7B93E0	armedPlane::carriesPilotedBomb	-	lifted	cpp weapons/guns/gun_setup.cpp
+fn	0x7B9320	armedPlane::carriesBombs	-	lifted	
+fn	0x7B9480	armedPlane::carriesDrivenRockets	-	lifted	
+fn	0x7BA340	plane::groundHeight	-	lifted	
+fn	0x7C2EC0	plane::firingPlanes	-	lifted	
+fn	0x42C1B0	camera::retarget	-	lifted	?
+fn	0x42E740	settings::tuning	-	lifted	
+fn	0x838530	settings::accuracyOf	-	lifted	
+var	0xF876AC	stepSeconds	float		length of a fixed step
+var	0xF876B8	pictureParity	u32		
+var	0xE08E54	releaseSpeed	float		
+var	0xF87278	firingPlaneList	u32		list head
+var	0xF874FD	anyHoming	u8		
+var	0xE198C4	view	u32		the view / HUD root (pointer)
+fn	0x84B000	hit::message	-	lifted	
+fn	0x926E80	entity::queueHit	-	lifted	
+fn	0x480BF0	soldier::stops	-	lifted	
+fn	0x4B0F80	soldier::plays	-	lifted	
+fn	0x480C20	soldier::tellGroup	-	lifted	
+fn	0x427EB0	entity::worldPosition	-	lifted	
+fn	0x43F080	entity::isAliveAndVisible	-	lifted	
+fn	0x5457C0	entity::isHostileTo	-	lifted	
+fn	0x9229F0	entity::kindOrFakedKind	-	lifted	
+fn	0x7AC9D0	entity::pathOf	-	lifted	
+fn	0x778890	entity::isOccupantOwner	-	lifted	
+fn	0x82E850	ship::turnRadius	-	lifted	
+fn	0x822B70	ship::resetNavigator	-	lifted	
+fn	0xA2BD90	group::forwardOrder	-	lifted	
+fn	0x6F7DD0	orderTarget::position	-	lifted	
+fn	0x7B22A0	path::sourceFromEntity	-	lifted	
+fn	0x7B2250	path::sourceFromPoints	-	lifted	
+fn	0x71F3B0	path::releaseSource	-	lifted	
+fn	0x7B1D30	path::start	-	lifted	
+fn	0x7ADD70	path::follow	-	lifted	
+fn	0x7B1350	path::lastPoint	-	lifted	
+fn	0x71FDE0	path::addPoint	-	lifted	
+fn	0x71F570	path::clearPoints	-	lifted	
+fn	0x71C730	message::clearOrder	-	lifted	
+fn	0x71C830	message::setOrder	-	lifted	
+vtable	0xCFD9C4	DirectorSettingMessage	-	-	-
+vtable	0xCFD9D8	ClearOrdersMessage	-	-	-
+vtable	0xD02E98	FireTargetMessage	-	-	-
+fn	0x6E38E0	session::decides	-	lifted	
+fn	0x984300	missionScript::reportOrder	-	lifted	
+fn	0x984800	missionScript::reportTarget	-	lifted	
+var	0xF8A0C4	missionEvents	u32		(pointer)
+fn	0x720850	director::clearQueued	-	lifted	
+fn	0x71EDD0	director::stillValid	-	lifted	
+fn	0x835AC0	director::latchCruise	-	lifted	
+fn	0x720180	director::constructBase	-	lifted	
+fn	0x71D480	director::destructBase	-	lifted	
+fn	0x720450	director::copyBase	-	lifted	
+fn	0x9F6A20	director::constructAutoTarget	-	lifted	
+fn	0x6E0860	director::destructTargetWatcher	-	lifted	
+vtable	0xD09EC0	DirectorBase	-	-	-
+vtable	0xD09EA8	DirectorBaseWatcher	-	-	-
+vtable	0xD09F58	Director	-	-	-
+vtable	0xD09F40	DirectorWatcher	-	-	-
+vtable	0xCF938C	TargetWatcher	-	-	-
+var	0xE08EF8	orders	u32		the order objects, 8 bytes each, in the order of enum Order
+fn	0x6E3A60	rack::reloadMessage	-	lifted	
+fn	0x6E47E0	rack::fireMessage	-	lifted	
+fn	0x6E3940	rack::gunFireMessage	-	lifted	
+fn	0x6EB9C0	rack::planeAddedMessage	-	lifted	
+fn	0x6EBA90	rack::takeOffMessage	-	lifted	
+vtable	0xCF963C	ReloadRoundMessage	-	-	-
+vtable	0xCF9650	MakeRoundMessage	-	-	-
+fn	0x72D7E0	gun::init	-	lifted	cpp weapons/guns/gun_setup.cpp init
+fn	0x727E30	gun::fires	-	lifted	
+fn	0x72D830	gun::handleMessage	-	lifted	
+fn	0x9552E0	rack::loadoutOf	-	lifted	
+fn	0x6E3FE0	rack::hasRound	-	lifted	
+fn	0x6E4060	rack::loadedClass	-	lifted	
+fn	0x6E56F0	rack::step	-	lifted	
+fn	0x6E5D70	rack::makeRounds	-	lifted	
+fn	0x472520	rack::bombClass	-	lifted	
+fn	0x521E30	entity::ofHandle	-	lifted	
+fn	0x42B260	math::normalize	-	lifted	
+fn	0x928560	entity::enterWorld	-	lifted	
+fn	0x928570	entity::leaveWorld	-	lifted	
+fn	0x484540	list::append	-	lifted	
+fn	0x4837D0	list::erase	-	lifted	
+var	0xE08178	reloadSpeed	float		
+fn	0x6ED000	launch::heading	-	lifted	
+fn	0x7B8A80	plane::classOf	-	lifted	
+fn	0x4F0AD0	squadron::create	-	lifted	
+fn	0x42D0D0	entity::intoWorld	-	lifted	
+fn	0x8F41A0	bag::make	-	lifted	a message bag of values
+fn	0x8F3710	bag::addInt	-	lifted	
+fn	0x8F3770	bag::addFloat	-	lifted	
+fn	0x8F5410	bag::end	-	lifted	
+fn	0x922E20	bag::keep	-	lifted	
+fn	0x4BCA50	session::gameMode	-	lifted	
+fn	0x946F00	mission::supportPoints	-	lifted	
+fn	0xB67700	lua::end	-	lifted	
+fn	0x9238A0	saved::data	-	lifted	
+vtable	0xCE44FC	LuaReader	-	-	the reader of a saved Lua table
+fn	0x442220	saved::appendLua	-	lifted	
+fn	0xBD8E20	saved::enterKey	-	lifted	
+fn	0xBD6830	saved::readField	-	lifted	
+fn	0xBD7A20	saved::leaveKey	-	lifted	
+fn	0x441A20	saved::endReader	-	lifted	
+fn	0x923870	entity::enterScene	-	lifted	
+fn	0x923810	entity::ancestor	-	lifted	
+fn	0x77FAD0	entity::readState	-	lifted	
+fn	0x6E0B40	shot::setVisible	-	lifted	
+fn	0x6E1300	bomb::step	-	lifted	
+fn	0x6E2E10	bomb::activate	-	lifted	
+fn	0x856050	launch::makeTorpedo	-	lifted	
+fn	0x70CAE0	launch::makeFlak	-	lifted	
+fn	0x6FE950	launch::makeFlyingBomb	-	lifted	
+fn	0x6FF800	launch::makeDummySubmarine	-	lifted	
+fn	0x8F37E0	bag::addVector	-	lifted	
+fn	0x6FE910	launch::setSquadron	-	lifted	
+fn	0xB67980	lua::globals	-	lifted	(state, out)
+fn	0xB67800	lua::byName	-	lifted	
+fn	0xB67720	lua::byIndex	-	lifted	
+fn	0xB662B0	lua::text	-	lifted	
+fn	0xB673A0	lua::setBool	-	lifted	
+fn	0x6E9B70	shotClass::cache	-	lifted	the loaded shot classes by Bullets id
+fn	0x6E86F0	shotClass::resizeCache	-	lifted	
+fn	0x7188A0	effect::load	-	lifted	
+fn	0x72F060	gun::load	-	lifted	
+fn	0x729700	gun::applyNodeFlags	-	lifted	
+fn	0x98AC20	hit::traceInTree	-	lifted	
+fn	0x915F20	score::hit	-	lifted	
+fn	0x779AA0	plane::isKamikaze	-	lifted	
+fn	0x80FF30	message::kamikaze	-	lifted	
+fn	0x6E8320	shotClass::makeBullet	-	lifted	Lua Type Bullet and Artillery (0xD4 bytes)
+vtable	0xCFA440	ArtilleryClass	-	-	a Bullet class made as Artillery
+fn	0x6EA200	shotClass::makeKamikaze	-	lifted	0xD4 bytes
+fn	0x6EA260	shotClass::makeBomb	-	lifted	0xD8 bytes
+fn	0x6EA4F0	shotClass::makeTorpedo	-	lifted	0xFC bytes
+fn	0x6EA3A0	shotClass::makeDepthCharge	-	lifted	0xF8 bytes
+fn	0x6EA6B0	shotClass::makeDummyTarget	-	lifted	0xE4 bytes
+fn	0x6EA7F0	shotClass::makeDummyKamikazePlane	-	lifted	0xE0 bytes
+fn	0x6EA870	shotClass::makeDummySubmarine	-	lifted	0xE0 bytes
+fn	0x6EA720	shotClass::makeParatrooper	-	lifted	0x100 bytes
+fn	0x6EA470	shotClass::makeFlak	-	lifted	0xDC bytes
+fn	0x6EA330	shotClass::makeRocket	-	lifted	0xE8 bytes
+fn	0x6EA5E0	shotClass::makeWaterMine	-	lifted	0xEC bytes
+fn	0x77EED0	ordnance::construct	-	lifted	
+fn	0x875890	step::construct	-	lifted	the fixed-step part of an object
+fn	0x87B670	weaponPart::construct	-	lifted	
+fn	0x72E510	gun::construct	-	lifted	
+fn	0x6E7B00	bullet::construct	-	lifted	
+fn	0x7CFD20	plane::construct	-	lifted	
+fn	0x81ED40	ship::construct	-	lifted	
+fn	0x9553D0	unit::setVehicleClass	-	lifted	
+fn	0x87C640	deviceClass::construct	-	lifted	
+fn	0x7D1E50	planeClass::construct	-	lifted	
+fn	0x963380	shipClass::construct	-	lifted	
+vtable	0xCE75CC	EntityWatcherB	-	-	a watcher of an entity (torpedo target, messages)
+vtable	0xCE3CF0	EntityWatcherC	-	-	a watcher of a target (births)
+vtable	0xCF6514	SquadronWatcher	-	-	-
+vtable	0xCF93B0	ShotPart	-	-	-
+vtable	0xCFDEA0	ShotDecision	-	-	-
+var	0xE19ABC	nextDummy	s32		numbers 0 .. 250, then again from 0
+vtable	0xCE4534	GunClass	-	-	-
+vtable	0xCFA53C	FlakClass	-	-	-
+fn	0x43F7B0	device::setUp	-	lifted	
+fn	0x72C6A0	gun::createBots	-	lifted	
+fn	0x72DD20	gun::mountFrame	-	lifted	
+fn	0xB6ED70	node::memory	-	lifted	
+fn	0xB6F5A0	node::construct	-	lifted	
+fn	0xB6E680	node::putBelow	-	lifted	
+fn	0x71AD50	node::find	-	lifted	
+fn	0x647300	unit::show	-	lifted	
+var	0xF87152	showsAll	u8		
+fn	0x822C20	ship::init	-	lifted	
+fn	0x71DD30	director::orderFlags	-	lifted	
+fn	0x864680	hit::traceLine	-	lifted	
+fn	0x98ADD0	hit::lineThroughTree	-	lifted	the first object on a line
+fn	0x6E9890	shotClass::rangeOf	-	lifted	
+fn	0x9BE3E0	shot::flightWait	-	lifted	
+fn	0x866E60	effect::childOfKind	-	lifted	
+fn	0x8679D0	effect::retireChild	-	lifted	
+fn	0x90E740	score::ofKind	-	lifted	
+fn	0x432650	score::settings	-	lifted	
+fn	0x75B4C0	message::readHeader	-	lifted	
+fn	0x428D30	reader::word	-	lifted	
+fn	0x6E06F0	message::readBombCreate	-	lifted	
+fn	0x4293F0	reader::float32	-	lifted	
+fn	0x428E30	reader::bits	-	lifted	
+fn	0x84B8C0	shot::impactEffect	-	lifted	
+fn	0x6E16D0	bomb::launch	-	lifted	
+fn	0x924D90	saved::writeEntity	-	lifted	
+fn	0x6E6E80	saved::writeFlight	-	lifted	
+fn	0x6E0F40	saved::writeBomb	-	lifted	
+fn	0x85A130	saved::writeTurningGun	-	lifted	
+fn	0x9721C0	saved::loadEntities	-	lifted	
+fn	0x9722D0	saved::loadNumbers	-	lifted	
+vtable	0xCF9348	OwnerWatcher	-	-	-
+vtable	0xCE74FC	EntityWatcher	-	-	-
+vtable	0xCF4378	PlaneBombMessage	-	-	-
+vtable	0xD033B0	TorpedoStockMessage	-	-	-
+vtable	0xD0348C	KamikazeMessage	-	-	-
+vtable	0xCFE740	TorpedoOrder	-	-	-
+fn	0x779BB0	entity::property	-	lifted	
+fn	0xB67910	lua::byText	-	lifted	
+fn	0xB678E0	lua::byString	-	lifted	
+fn	0xB663D0	lua::push	-	lifted	
+fn	0xB66430	lua::pushNil	-	lifted	
+fn	0x6EC070	catapult::beginLaunch	-	lifted	
+fn	0x465B60	movie::newAction	-	lifted	
+vtable	0xCE53AC	CatapultAction	-	-	a cut-scene action
+fn	0x7AE060	path::setCursor	-	lifted	
+fn	0x71BE40	director::currentOrder	-	lifted	
+fn	0x876020	step::move	-	lifted	
+fn	0x721280	director::buildBase	-	lifted	
+fn	0x721890	director::applyBase	-	lifted	
+vtable	0xCFDBA8	DirectorStateMessage	-	-	-
+var	0xE092C8	targetOrders	u32		table
+var	0xE19BF8	targetRanks	u32		table
+fn	0x72D2C0	gun::setTrigger	-	lifted	
+fn	0x72F6E0	gun::worthAShot	-	lifted	
+fn	0x419010	math::rampThroughTwo	-	lifted	
+fn	0x4215D0	effect::appendMuzzle	-	lifted	
+var	0xE08E58	shotKindNames	u32		table
+fn	0x99B720	shot::rocketWait	-	lifted	
+fn	0x85B0F0	turningGun::setAngles	-	lifted	cpp weapons/guns/turrets.cpp
+fn	0x85C3F0	turningGun::turnVector	-	lifted	cpp weapons/guns/turrets.cpp turnAround
+fn	0x6E29C0	ordnance::leaves	-	lifted	what the basic kind does when it leaves the world
+fn	0x74E610	plane::leaves	-	lifted	
+fn	0x6DFFC0	ship::leaves	-	lifted	
+fn	0x98B130	hit::nearestUnitOnLine	-	lifted	
+fn	0x904400	hit::firstInWorld	-	lifted	
+fn	0x4B4D80	math::direction	-	lifted	
+fn	0x862C00	sight::hasPoints	-	lifted	
+fn	0x7BD120	plane::rocketDrop	-	lifted	
+fn	0x8527A0	submarine::deckGunCanFire	-	lifted	
+fn	0x8527E0	submarine::tubesCanFire	-	lifted	
+fn	0x7788D0	entity::leaderOf	-	lifted	
+fn	0x861D70	commander::allowTorpedoes	-	lifted	
+fn	0x861CD0	commander::allowArtillery	-	lifted	
+fn	0x861D20	commander::allowAntiAir	-	lifted	
+fn	0x861DC0	commander::allowDepthCharges	-	lifted	
+vtable	0xD0D2FC	AimErrorTable	-	-	-
+var	0xE19994	skills::aimErrors	u32		(pointer)
+var	0xE198AC	menus::main	u32		(pointer)
+var	0xE198B4	menus::network	u32		(pointer)
+var	0xE198B8	menus::options	u32		(pointer)
+var	0xE18D48	moviePlayer	u32		(pointer)
+var	0xE1930C	helpBar	u32		(pointer)
+var	0xF8A2FC	networkSession	u32		(pointer)
+var	0xF8ABE8	users	u32		(pointer)
+var	0xF8BBF4	inputDevices	u32		(pointer)
+var	0xF88980	settingsObject	u32		(pointer)
+var	0xE18B60	screens::table	u32		number of a screen -> screen
+var	0xE18CDC	screens::tableEnd	u32		
+var	0xCE3A0C	strings::empty	u8		""
+vtable	0xCEAE54	Screen	-	-	-
+vtable	0xCE3CD4	Observer	-	-	-
+vtable	0xCEB0FC	ListListener	-	-	-
+vtable	0xCEB110	WidgetListener	-	-	-
+vtable	0xCE3818	NoTable	-	-	an empty class table
+fn	0xABBE50	widget::setText	-	lifted	
+fn	0xAA6750	widget::place	-	lifted	
+fn	0xA9C920	listbox::selectedRow	-	lifted	
+fn	0xA9C7C0	listbox::selectRow	-	lifted	
+fn	0xA9C990	listbox::rowData	-	lifted	
+fn	0xAA7220	widget::recompose	-	lifted	
+fn	0xAA70E0	widget::refreshBounds	-	lifted	
+fn	0x4C12B0	gui::managerOf	-	lifted	
+fn	0xAA31F0	gui::removePage	-	lifted	
+fn	0x4F83B0	screen::commitVisibility	-	lifted	
+fn	0x4D6790	gui::addPage	-	lifted	
+fn	0x4CC460	screen::open	-	lifted	
+fn	0x6833F0	screen::recaptureScroller	-	lifted	
+fn	0x694AF0	entity::isWatching	-	lifted	
+fn	0x695870	observer::end	-	lifted	
+fn	0x4D6410	gui::setMenuInput	-	lifted	
+fn	0x4C43C0	input::actionPressed	-	lifted	
+fn	0x4D92B0	input::actionRepeats	-	lifted	
+fn	0xA933F0	input::setContext	-	lifted	
+fn	0xA92C40	input::update	-	lifted	
+fn	0x4CD0F0	session::setCinematic	-	lifted	
+fn	0x4D94F0	game::setHintPause	-	lifted	
+fn	0x4D95F0	game::setPause	-	lifted	
+fn	0x4C1B90	sound::requests	-	lifted	
+fn	0x77C470	message::sendRole	-	lifted	
+fn	0x8D6C00	settings::save	-	lifted	
+fn	0xBD53C0	session::nothingToDo	-	lifted	a function: what to do after saving
+fn	0x852860	submarine::isLow	-	lifted	? near the surface
+fn	0x638E50	hud::project	-	lifted	
+fn	0x638C60	hud::projectArrow	-	lifted	
+fn	0x63A6C0	hud::bounds	-	lifted	
+fn	0x6430C0	hud::addUnitMarker	-	lifted	
+fn	0x640860	hud::freeArrow	-	lifted	
+fn	0x639230	hud::showArrow	-	lifted	
+fn	0x63C620	hud::emitBox	-	lifted	
+fn	0x63D1E0	hud::emitPointer	-	lifted	
+fn	0x640A20	hud::updateLead	-	lifted	
+fn	0x4B4B00	hud::playerUnit	-	lifted	
+fn	0x803DC0	side::nameFor	-	lifted	
+fn	0x803CE0	side::relation	-	lifted	
+fn	0x8DDF90	hud::isTarget	-	lifted	
+fn	0x8DD240	hud::targetOrder	-	lifted	
+fn	0x923BE0	entity::health	-	lifted	
+fn	0x7B8AD0	plane::isLeader	-	lifted	
+fn	0x5220C0	entity::isInSight	-	lifted	
+fn	0x42B2F0	math::length	-	lifted	
+fn	0xAA7E00	widget::findChild	-	lifted	
+fn	0xAAB4C0	widget::clone	-	lifted	
+vtable	0xCF5758	Marker	-	-	a HUD marker of a unit
+var	0xE08C90	hud::markerColourNames	u32		6 texts: Red_Icon, Blue_Icon, Yellow_Icon, White_Icon, Coffe_Icon, Unknown_Icon
+vtable	0xCF577C	FogMarker	-	-	a HUD marker in the fog
+var	0xCE3A70	strings::dot	u8		"."
+var	0xCF58FC	strings::bar	u8		" |"
+fn	0x638B90	hud::clamp	-	lifted	
+fn	0xAA7DC0	widget::setLocalPlace	-	lifted	
+fn	0xAA8240	widget::setPlace	-	lifted	
+fn	0xABAED0	widget::setTextSource	-	lifted	
+fn	0x59CB90	hud::iconOfUnit	-	lifted	
+fn	0x639810	hud::isNear	-	lifted	
+fn	0x51F330	binoculars::update	-	lifted	
+fn	0x51E8E0	binoculars::reset	-	lifted	
+fn	0x609BD0	plane::instruments	-	lifted	the HUD of a plane
+fn	0x5454B0	weaponGroups::centre	-	lifted	msl_groups area
+fn	0x5484F0	weaponGroups::update	-	lifted	msl_groups area (their port)
+fn	0x549260	weaponGroups::bind	-	lifted	
+fn	0x5470C0	weaponGroups::release	-	lifted	
+fn	0x545360	weaponGroups::suspend	-	lifted	
+fn	0x4E1CA0	hud::awards	-	lifted	
+fn	0x68EA00	hints::clear	-	lifted	
+fn	0x68AB30	hud::stopBeforeLeaving	-	lifted	
+fn	0x68AB80	hud::collapseOverlays	-	lifted	
+fn	0x7027B0	voice::state	-	lifted	
+fn	0x7026F0	voice::stop	-	lifted	
+fn	0x77D600	unit::orderGiven	-	lifted	
+fn	0x565D80	limbo::askReturnKey	-	lifted	asks for the key that brings him back
+var	0xE19476	strings::limboMessage	u8		the text shown when the settings have none (? guessed from its one use in hud_screens.cpp)
+fn	0x4DC940	session::setUnitView	-	lifted	(game, 1.0f, 1): sets game+0x1A04; ? guessed from its one use in hud_screens.cpp
+fn	0x6506E0	periscope::releaseUnit	-	lifted	lets the unit go
+fn	0x452B80	sky::sunFlares	-	lifted	the flares of the sun
+var	0xE081A0	sky::sunFlareState	u32		? guessed from its one use in hud_screens.cpp
+fn	0x5464E0	weaponGroups::leaveView	-	lifted	msl_groups area; ? guessed from its one use in hud_screens.cpp
+fn	0x71C060	unit::directorAllows	bool fastcall(u32 what, const void* unit)	lifted	Unit_DirectorFlagsAllow (2 = may be given an attack order; HudUnitPickScreen_CycleTarget asks it)
+fn	0x526720	unitPick::cycleTarget	void thiscall(const void* screen)	port	HudUnitPickScreen_CycleTarget (right click): the attack order that weapons/parts/target_pick.h gives for X
+var	0xCECCA8	strings::attackMove	u8		"attackmove" (the order name slot 91 of a unit is asked with)
+fn	0x4F8670	screens::showOnLevel3	-	lifted	a 0-ended list of screens shown on level 3
+fn	0x4D8B70	screens::openList	-	lifted	(game, screens ..., 0); ? guessed from its one use in hud_screens.cpp
+var	0xE08F98	returnToBaseOrder	u32		the order object for "return to base" (orders + 20 x 8)
+fn	0x61B0F0	powerups::refresh	-	lifted	
+fn	0x8E45D0	powerups::targetOf	-	lifted	
+fn	0x8EADA0	powerups::use	-	lifted	
+fn	0x652B60	support::hide	-	lifted	
+fn	0x611BF0	powerups::hide	-	lifted	
+fn	0x5CD1A0	movieCamera::follow	-	lifted	(screen, unit)
+fn	0x5CC170	movieCamera::make	-	lifted	makes the camera
+fn	0xB6FBB0	camera::setValue1C4	-	lifted	writes camera+0x1C4 (a float) and clears state bits; ? guessed from its one use in hud_screens.cpp
+var	0xF889B4	settings::debugCameraValue	float		? guessed from its one use in hud_screens.cpp
+fn	0xB6FBF0	camera::setValue1D4	-	lifted	writes camera+0x1D4 (a float) and clears state bits; ? guessed from its one use in hud_screens.cpp
+fn	0x4F85D0	screens::clearLevel3	-	lifted	? guessed from its one use in hud_screens.cpp
+fn	0x4D8AE0	screens::closeList	-	lifted	(game, 0); ? guessed from its one use in hud_screens.cpp
+fn	0x59DA80	hud::pushScreen54	-	lifted	hud screen 0x54; ? guessed from its one use in hud_screens.cpp
+fn	0x5251C0	unitPick::push	-	lifted	
+fn	0x645060	entity::isSelectable	-	lifted	(unit, 1); ? guessed from its one use in hud_screens.cpp
+fn	0x6485A0	hud::makeSelectable	-	lifted	? guessed from its one use in hud_screens.cpp
+var	0xE08F78	attackMoveOrder	u32		orders + 16 x 8; attackMoveColour reads a colour there
+fn	0x4F8390	screens::restoreLevel	-	lifted	(level in ecx, list in edx): table 0xE18CE8 + 16 x level
+var	0xE19664	screens::savedList	u32		the screens that were there before the pause
+var	0xE19674	screens::savedInput	u32		
+fn	0x4F81D0	screenList::assign	-	lifted	
+var	0xE18D18	screens::level3List	u32		0xE18CE8 + 16 x 3
+fn	0x4D3740	byteList::assign	-	lifted	
+fn	0x4C9680	pause::leave	-	lifted	
+var	0xE19550	pause::networkRow	s32		the row chosen in the network pause
+fn	0x5FD890	hud::closeScreenD8	-	lifted	(screen 0xD8, 0, 1); ? guessed from its one use in hud_screens.cpp
+fn	0x67AFD0	tacticalSheet::turnPage	-	lifted	on the page actions 0x4A / 0x4B
+fn	0xA94C50	input::setPadShaking	-	lifted	cl = on
+fn	0xAA0F70	gui::beginWait	-	lifted	? guessed from its one use in hud_screens.cpp
+fn	0xAA0E00	gui::setWaitInput	-	lifted	? guessed from its one use in hud_screens.cpp
+var	0xF889C0	settings::padShaking	u8		
+var	0x1090AB0	timer	u32		the high-resolution clock object (slot 8: ticks and ticks per second)
+fn	0xAA2B80	gui::endWait	-	lifted	? guessed from its one use in hud_screens.cpp
+fn	0xAA4040	gui::addWorker	-	lifted	(manager, worker, function, worker, 0x19)
+fn	0x60D650	hud::waitWorker	-	lifted	the function the wait screen hands to gui::addWorker
+var	0xF8BBF8	input::manager	u32		(pointer) the InputManager: actions, contexts (own/input/input.h)
+var	0xF8BBFC	input::afterUpdate	u32		a function called after every input::update, or 0
+var	0xE12F2C	input::shakesPads	u8		0: pads do not shake (own/input/shaking.cpp)
+var	0xF8BC04	input::mouseInverted	u8		
+var	0xE12FB0	input::mouseSpeed	float		percent
+var	0xE12F20	input::tapSeconds	float		shorter than this: a tap; longer: a hold
+var	0xE12F24	input::repeatSeconds	float		held this long: repeats begin
+var	0xE12F28	input::repeatStepSeconds	float		then one repeat every this many seconds
+var	0xD5B6FC	input::keyboardName	char		"Keyboard"
+var	0x109CF04	application	u32		(pointer) the application object
+var	0xCE230C	imports::getSystemMetrics	u32		import slot
+var	0xCE2308	imports::getDoubleClickTime	u32		import slot
+fn	0xA922A0	input::bindAgain	-	lifted	(manager): bindings find their devices again
+fn	0xA91620	inputDevices::takeInUse	-	lifted	(devices, class, place)
+fn	0xBEC230	application::window	-	lifted	(application) -> HWND
+fn	0xC2F166	xinput::getState	-	lifted	stdcall(user, XINPUT_STATE*)
+fn	0xC2F16C	xinput::setState	-	lifted	stdcall(user, XINPUT_VIBRATION*)
+fn	0xA94E90	input::eraseShake	-	lifted	std::map::erase(iterator) of the shake requests of a pad
+fn	0xA95680	input::insertShake	-	lifted	std::map::insert of the shake requests of a pad
+fn	0xA99E90	mouse::updateButtonHistory	-	lifted	(mouse): double clicks
+fn	0xA931A0	binding::assign	-	lifted	(binding, from)
+fn	0xA93070	binding::end	-	lifted	(binding): destructor
+fn	0xA93100	binding::copy	-	lifted	(place, from): copy constructor
+fn	0xA93220	binding::reserve	-	lifted	(array of bindings, capacity)
+fn	0x696E70	words::resize	-	lifted	(array of u32, count)
+fn	0x696D80	words::reserve	-	lifted	(array of u32, capacity)
+fn	0xBF6713	crt::invalidParameter	-	lifted	_invalid_parameter_noinfo: a checked iterator of the CRT complains
+fn	0xA97880	guids::put	-	lifted	fastcall(place, 1; from, vector, from, tag): std::vector<GUID> construct in place
+fn	0xA97F10	guids::insert	-	lifted	(vector; out where, vector, at, from): std::vector<GUID>::_Insert_n
+fn	0x55C110	inputSettings::ofDevice	-	lifted	(map of the settings, device) -> the settings of a device
+fn	0x983780	events::reportFire	-	lifted	
+fn	0x9832F0	events::reportWater	-	lifted	
+fn	0x983C10	events::reportRepairChoice	-	lifted	
+fn	0x986B00	events::reportHealth	-	lifted	
+fn	0x982120	events::reportBorder	-	lifted	
+fn	0x914100	events::countRepair	-	lifted	
+fn	0x7265E0	u16Vector::pushBack	-	lifted	(vector of u16, const u16*)
+fn	0x90EBF0	events::countLeaving	-	lifted	
+var	0xE188DC	shipUnit::controlledUnit	u32		
+fn	0x4BCA80	shipUnit::endControl	-	lifted	
+fn	0x878F80	shipUnit::releaseModel	-	lifted	
+fn	0x74F090	hullBody::leakAt	-	lifted	
+fn	0x92D620	hullBody::movePart	-	lifted	
+fn	0x92D6A0	hullBody::bodyVelocity	-	lifted	
+fn	0x934150	hullBody::detachPart	-	lifted	
+fn	0x935C70	hullBody::detachAllParts	-	lifted	
+fn	0x935D30	hullBody::breakInTwo	-	lifted	
+fn	0x92BD30	hullBody::clearHullShape	-	lifted	
+fn	0x9373C0	hullBody::breakPeriscope	-	lifted	
+fn	0x92BEC0	hullBody::mendPeriscope	-	lifted	
+fn	0x4A5AA0	hullBody::forgetPieces	-	lifted	
+fn	0xC31DC0	hullBody::firstShape	-	lifted	
+fn	0xC47F90	hullBody::addGroups	-	lifted	
+fn	0xC47F60	hullBody::removeGroups	-	lifted	
+fn	0x80FC30	hullBody::referenceSpeed	-	lifted	
+fn	0x42AC60	math::stepTowards	-	lifted	(float* value, target, most step)
+fn	0x82ECB0	helm::yawRate	-	lifted	
+fn	0x6F2C30	base::nearestLandingPlace	-	lifted	
+fn	0x6F2A50	base::takeLandingPlace	-	lifted	
+fn	0x809C10	base::stepDock	-	lifted	
+fn	0x809C50	base::dockAround	-	lifted	
+fn	0x80FE10	base::sendTorpedoStock	-	lifted	
+fn	0x59C9B0	border::isFarOutside	-	lifted	
+fn	0x811F50	border::leavesOnItsOwn	-	lifted	
+fn	0x489C40	border::exitAt	-	lifted	
+fn	0x953E60	failure::unitHasFailure	-	lifted	
+fn	0x93BD80	failure::jamEngine	-	lifted	
+fn	0x876E20	failure::sectionOf	-	lifted	
+fn	0x818110	failure::startExplosionTask	-	lifted	(task, vehicle part, node, x, y, z, a, b, c)
+fn	0x8782A0	failure::explosionNode	-	lifted	(ship, part, section) -> the node the explosion task follows
+fn	0x818340	sceneFile::writeShip	-	lifted	
+fn	0x821E80	sceneFile::handleShipMessage	-	lifted	
+fn	0x8522C0	sceneFile::catapultNeedsSurface	-	lifted	
+fn	0x952080	gunGroups::first	-	lifted	(unit, categories, place): the first gun of these categories
+fn	0x952140	gunGroups::atEnd	-	lifted	(unit, categories, place)
+fn	0x9520E0	gunGroups::next	-	lifted	(unit, categories, place)
+fn	0x6D3620	worldList::leaveListsOfBuilding	-	lifted	
+fn	0xB66290	scriptArgs::toInteger	-	lifted	(LuaObject)
+fn	0xB677E0	scriptArgs::argument	-	lifted	(arguments, out LuaObject, i)
+fn	0xB66270	scriptArgs::toNumber	-	lifted	(LuaObject)
+fn	0xB67460	scriptArgs::setField	-	lifted	(table, key, value)
+fn	0x927B40	scriptArgs::thisTableOf	-	lifted	(unit, out LuaObject): the script table of the unit
+fn	0x81F3A0	unitLife::destructShip	-	lifted	
+fn	0x95CC90	unitLife::constructBuilding	-	lifted	
+fn	0x6CAC00	unitLife::constructAirBase	-	lifted	
+vtable	0xD015C4	AirBasePart	-	-	-
+fn	0x6CA410	unitLife::destructAirBase	-	lifted	
+fn	0x926C80	unitLife::removeUnit	-	lifted	
+fn	0x77C980	unitLife::leaveGroup	-	lifted	
+fn	0x986480	unitLife::reportDeath	-	lifted	
+var	0xE0AF20	unitLife::deathsAreSent	u8		
+fn	0x4C1570	unitLife::unitsLock	-	lifted	
+vtable	0xD0BF80	Submarine	-	-	-
+vtable	0xD0BF68	Submarine_at010	-	-	base-class table of a Submarine
+vtable	0xD0BF60	Submarine_at024	-	-	base-class table of a Submarine
+vtable	0xD0BF5C	Submarine_at170	-	-	base-class table of a Submarine
+vtable	0xD0BF54	Submarine_at1E4	-	-	base-class table of a Submarine
+vtable	0xD0BF3C	Submarine_at310	-	-	base-class table of a Submarine
+vtable	0xD0BF38	Submarine_at38C	-	-	base-class table of a Submarine
+vtable	0xD0BF34	Submarine_at72C	-	-	base-class table of a Submarine
+vtable	0xCF90B0	Battleship	-	-	-
+vtable	0xCF9094	Battleship_at010	-	-	base-class table of a Battleship
+vtable	0xCF908C	Battleship_at024	-	-	base-class table of a Battleship
+vtable	0xCF9088	Battleship_at170	-	-	base-class table of a Battleship
+vtable	0xCF9080	Battleship_at1E4	-	-	base-class table of a Battleship
+vtable	0xCF9068	Battleship_at310	-	-	base-class table of a Battleship
+vtable	0xCF9064	Battleship_at38C	-	-	base-class table of a Battleship
+vtable	0xCF9060	Battleship_at72C	-	-	base-class table of a Battleship
+vtable	0xCFA778	Cargo	-	-	-
+vtable	0xCFA75C	Cargo_at010	-	-	base-class table of a Cargo
+vtable	0xCFA754	Cargo_at024	-	-	base-class table of a Cargo
+vtable	0xCFA750	Cargo_at170	-	-	base-class table of a Cargo
+vtable	0xCFA748	Cargo_at1E4	-	-	base-class table of a Cargo
+vtable	0xCFA730	Cargo_at310	-	-	base-class table of a Cargo
+vtable	0xCFA72C	Cargo_at38C	-	-	base-class table of a Cargo
+vtable	0xCFA728	Cargo_at72C	-	-	base-class table of a Cargo
+vtable	0xCFB738	Cruiser	-	-	-
+vtable	0xCFB71C	Cruiser_at010	-	-	base-class table of a Cruiser
+vtable	0xCFB714	Cruiser_at024	-	-	base-class table of a Cruiser
+vtable	0xCFB710	Cruiser_at170	-	-	base-class table of a Cruiser
+vtable	0xCFB708	Cruiser_at1E4	-	-	base-class table of a Cruiser
+vtable	0xCFB6F0	Cruiser_at310	-	-	base-class table of a Cruiser
+vtable	0xCFB6EC	Cruiser_at38C	-	-	base-class table of a Cruiser
+vtable	0xCFB6E8	Cruiser_at72C	-	-	base-class table of a Cruiser
+vtable	0xCFC3D0	Destroyer	-	-	-
+vtable	0xCFC3B8	Destroyer_at010	-	-	base-class table of a Destroyer
+vtable	0xCFC3B0	Destroyer_at024	-	-	base-class table of a Destroyer
+vtable	0xCFC3AC	Destroyer_at170	-	-	base-class table of a Destroyer
+vtable	0xCFC3A4	Destroyer_at1E4	-	-	base-class table of a Destroyer
+vtable	0xCFC38C	Destroyer_at310	-	-	base-class table of a Destroyer
+vtable	0xCFC388	Destroyer_at38C	-	-	base-class table of a Destroyer
+vtable	0xCFC384	Destroyer_at72C	-	-	base-class table of a Destroyer
+vtable	0xCFFA30	LandingShip	-	-	-
+vtable	0xCFFA18	LandingShip_at010	-	-	base-class table of a LandingShip
+vtable	0xCFFA10	LandingShip_at024	-	-	base-class table of a LandingShip
+vtable	0xCFFA0C	LandingShip_at170	-	-	base-class table of a LandingShip
+vtable	0xCFFA04	LandingShip_at1E4	-	-	base-class table of a LandingShip
+vtable	0xCFF9EC	LandingShip_at310	-	-	base-class table of a LandingShip
+vtable	0xCFF9E8	LandingShip_at38C	-	-	base-class table of a LandingShip
+vtable	0xCFF9E4	LandingShip_at72C	-	-	base-class table of a LandingShip
+vtable	0xD01630	MotherShip	-	-	-
+vtable	0xD01614	MotherShip_at010	-	-	base-class table of a MotherShip
+vtable	0xD0160C	MotherShip_at024	-	-	base-class table of a MotherShip
+vtable	0xD01608	MotherShip_at170	-	-	base-class table of a MotherShip
+vtable	0xD01600	MotherShip_at1E4	-	-	base-class table of a MotherShip
+vtable	0xD015E8	MotherShip_at310	-	-	base-class table of a MotherShip
+vtable	0xD015E4	MotherShip_at38C	-	-	base-class table of a MotherShip
+vtable	0xD015E0	MotherShip_at72C	-	-	base-class table of a MotherShip
+vtable	0xD0B770	Shipyard	-	-	-
+vtable	0xD0B754	Shipyard_at010	-	-	base-class table of a Shipyard
+vtable	0xD0B74C	Shipyard_at024	-	-	base-class table of a Shipyard
+vtable	0xD0B748	Shipyard_at170	-	-	base-class table of a Shipyard
+vtable	0xD0B740	Shipyard_at1E4	-	-	base-class table of a Shipyard
+vtable	0xD0B728	Shipyard_at310	-	-	base-class table of a Shipyard
+vtable	0xD0B724	Shipyard_at38C	-	-	base-class table of a Shipyard
+vtable	0xD0B718	Shipyard_at72C	-	-	base-class table of a Shipyard
+fn	0x939CB0	unitLife::shipBody	-	lifted	
+fn	0x939F20	unitLife::submarineBody	-	lifted	
+fn	0x939F40	unitLife::landingShipBody	-	lifted	
+fn	0x958A30	unitLife::showDamage	-	lifted	
+fn	0x92BEA0	unitLife::hasBreakPointsA	-	lifted	? first of the two tests of hasBreakPoints
+fn	0x92BE90	unitLife::hasBreakPointsB	-	lifted	? second of the two tests of hasBreakPoints
+fn	0x761310	unitLife::sendBreakUp	-	lifted	
+fn	0x47F200	place::turnTo	-	lifted	
+fn	0x7EDEB0	place::sendHeading	-	lifted	
+fn	0x77EDF0	role::toBeShown	-	lifted	
+fn	0x8141E0	shipPlanes::launchPlane	-	lifted	
+fn	0xC47FF0	submarine::setJointState	-	lifted	
+fn	0x9E0040	shipAi::setDesiredHeading	-	lifted	name from the decompile
+fn	0x9DFF40	shipAi::setHeadingAndDropPath	-	lifted	name from the decompile
+fn	0x9DFFB0	shipAi::setDesiredSteering	-	lifted	name from the decompile
+fn	0x82ADC0	shipClass::navigationGroup570	-	lifted	name from the decompile
+fn	0x4178F0	avoidZoneGroup::zoneContainingPoint	-	lifted	name from the decompile
+fn	0x8528B0	shipAi::setDepthLevel	-	lifted	
+fn	0x977690	shipAi::torpedoWarning	-	lifted	
+fn	0x977820	shipAi::collisionWarning	-	lifted	
+fn	0x9D66B0	passSideMessage::construct	-	lifted	name from the decompile
+fn	0x4F3970	circle2f::tangentChord	-	lifted	name from the decompile
+fn	0x4F47B0	circle2f::intersections	-	lifted	name from the decompile
+fn	0x80E160	unitInstance::weaponDirectorDirect	-	lifted	name from the decompile
+fn	0x419FA0	avoidZoneSegmentList::setLayerAndClear	-	lifted	name from the decompile
+fn	0x4224C0	avoidZoneSegmentList::refillFromManager	-	lifted	name from the decompile
+fn	0x415970	shipAi::refreshZones	-	lifted	
+fn	0x923840	physics::wakeThing	-	lifted	
+fn	0xB6E0D0	physics::matrixToPart	-	lifted	
+fn	0x98A920	physics::setLocalBox	-	lifted	
+fn	0x98BA10	physics::putInTree	-	lifted	
+fn	0xBE9A80	physics::readNumber	-	lifted	
+fn	0xBE9A60	physics::readFloat	-	lifted	
+fn	0xB868B0	physics::startResource	-	lifted	
+fn	0xB86890	physics::endResource	-	lifted	
+fn	0xC37450	physics::endHull	-	lifted	
+vtable	0xCFB69C	Corner	-	-	-
+vtable	0xCFB6A0	Side	-	-	-
+vtable	0xCFB6A4	Solid	-	-	-
+var	0xE19A98	physics::kinds	u32		
+var	0xE19AA4	physics::kindsEnd	u32		
+var	0x109FF00	weather::waveHeight	float		sea state of the mission: wave height (ship_wake, ship hydro WAVEROLL)
+var	0x109FF04	weather::choppiness	float		sea state: choppiness
+var	0x109FF08	weather::isRaining	u8		1 while it rains
+var	0xE19A90	physics::parserInUse	u32		
+vtable	0xCFD7D0	Parser	-	-	-
+var	0x109E9FC	physics::engine	u32		
+fn	0xC41550	physics::moveSpeeds	-	lifted	
+fn	0xC5B1B0	physics::movePlaces	-	lifted	
+fn	0xC37E50	physics::setSpeed	-	port	physics world.cpp set_speed; wakes the body
+fn	0xC37E20	physics::setSpin	-	port	physics world.cpp set_spin; wakes the body
+fn	0xC35360	physics::addForce	-	port	physics world.cpp add_force; wakes the body
+fn	0xC35330	physics::addTorque	-	port	physics world.cpp add_torque; wakes the body
+vtable	0xD7A058	Ball	-	-	-
+vtable	0xD7A0C8	Brick	-	-	-
+vtable	0xD7A098	Cylinder	-	-	-
+vtable	0xD7A0AC	Hull	-	-	-
+vtable	0xD7A194	Terrain	-	-	-
+vtable	0xD7A160	BroadPhase	-	-	-
+var	0x109E9F4	physics::convexTestInUse	u32		
+var	0x109EA48	physics::convexTest	u32		
+var	0xE174EC	physics::ballRay	u32		
+var	0xE174E8	physics::brickRay	u32		
+var	0xE17448	physics::convexRay	u32		
+fn	0x723840	physics::meetAll	-	lifted	
+vtable	0xCE89E8	Node	-	-	-
+fn	0xC48020	ship::clearShape	-	lifted	
+fn	0xC48050	shape::setFlag	-	lifted	? (shape, 0) when the hull shape is cleared
+fn	0xC34F70	ship::releaseBody	-	lifted	
+fn	0xC31F40	ship::velocity	-	lifted	
+fn	0xC47FC0	ship::breakPeriscopeOf	-	lifted	
+fn	0x779AD0	seenBy::secondsSinceContact	-	lifted	? heardLately: < 3 s
+fn	0xC32000	object::fieldAt8Accessor	-	lifted	name from the decompile
+fn	0xC31F90	ship::sprayAbove	-	lifted	
+vtable	0xCFF3F8	Fort	-	-	-
+vtable	0xCFF3E0	Fort_at010	-	-	base-class table of a Fort
+vtable	0xCFF3D8	Fort_at024	-	-	base-class table of a Fort
+vtable	0xCFF3D4	Fort_at170	-	-	base-class table of a Fort
+vtable	0xCFF3CC	Fort_at1E4	-	-	base-class table of a Fort
+vtable	0xCFF3B4	Fort_at310	-	-	base-class table of a Fort
+vtable	0xCFF3B0	Fort_at38C	-	-	base-class table of a Fort
+vtable	0xCFF3AC	Fort_at72C	-	-	base-class table of a Fort
+fn	0x877B90	fort::setMasterHealth	-	lifted	(master, health)
+fn	0x467170	commandRegistry::findByName	-	lifted	name from the decompile
+fn	0x95ABE0	ship::handleMessage	-	lifted	
+fn	0x809270	ship::constructFort	-	lifted	
+fn	0x809650	ship::destructFort	-	lifted	
+fn	0x959940	unitGameObject::destruct	-	lifted	name from the decompile
+fn	0x925780	ship::destructProp	-	lifted	
+fn	0x748A40	stationaryProp::construct	-	lifted	name from the decompile
+fn	0x84F7F0	ship::createProp	-	lifted	
+fn	0x742210	entityGroup::killMembersVector	-	lifted	name from the decompile
+fn	0x845750	shipyard::firstLiveHangarObject	-	lifted	name from the decompile
+fn	0x8468F0	stl::vectorShipyardSlotsTidy	-	lifted	name from the decompile
+fn	0x8468A0	stl::vectorShipyardHangarsTidy	-	lifted	name from the decompile
+fn	0x846850	stl::vectorShipyardStockTidy	-	lifted	name from the decompile
+fn	0x844D60	shipyard::changeSlotClass	-	lifted	name from the decompile
+fn	0x8436F0	shipyard::changeSlotEquipment	-	lifted	name from the decompile
+fn	0x846D90	shipyard::launchSlot	-	lifted	name from the decompile
+fn	0x8437D0	shipyard::applySpawnMessage	-	lifted	name from the decompile
+vtable	0xD09004	Slot	-	-	-
+fn	0xBF65AC	ship::deleteSlot	-	lifted	
+fn	0x809880	ship::loadSlot	-	lifted	
+var	0xF874F0	ship::zoneAround	u32		
+var	0xF874F4	buoys::count	s32		? buoys counted in buildings.cpp
+fn	0x809A80	repairZoneArea::contains	-	lifted	name from the decompile
+fn	0x489F30	ship::createBuoy	-	lifted	
+vtable	0xCE5CF0	Buoy	-	-	-
+vtable	0xCE5CD8	Buoy_at010	-	-	base-class table of a Buoy
+vtable	0xCE5CD0	Buoy_at024	-	-	base-class table of a Buoy
+fn	0x47B9E0	classEntity::setClass	-	lifted	name from the decompile
+vtable	0xD032A0	HealthMessage	-	-	-
+fn	0x879070	ship::applyDamage	-	lifted	
+fn	0x93A570	ship::pickAim	-	lifted	
+vtable	0xD0343C	EngineJamNote	-	-	-
+vtable	0xD03414	ExplosionNote	-	-	-
+vtable	0xD03428	SteeringJamNote	-	-	failure message
+vtable	0xD03450	SteeringFreeNote	-	-	-
+vtable	0xD03464	EngineFreeNote	-	-	failure message
+fn	0x82ADA0	ship::createBody	-	lifted	
+fn	0x8128E0	landingShip::mayLand	-	lifted	(boat, 0)
+vtable	0xD02DA8	HelmMessage	-	-	-
+fn	0x92D1F0	ship::hitPiece	-	lifted	
+fn	0x4142E0	ship::showImpact	-	lifted	
+fn	0x80FF80	unitMessage::hullImpactEffectConstruct	-	lifted	name from the decompile
+fn	0x470510	ship::rollFromTorpedo	-	lifted	
+fn	0x80FFD0	unitMessage::addHullTorqueConstruct	-	lifted	name from the decompile
+fn	0x80FA50	unitMessage::setFireOrWaterDamageConstruct	-	lifted	name from the decompile
+fn	0x93BED0	shipSystems::rollComponentFailure	-	lifted	name from the decompile
+fn	0x4704E0	ship::hitHull	-	lifted	
+fn	0x64B170	hitMarks::add	-	lifted	(marks, attacker place)
+fn	0x4705C0	ship::hitParts	-	lifted	
+fn	0x8777D0	unitInstance::applyHitRecord	-	lifted	name from the decompile
+fn	0x749D90	sessionMessage::landAtPadConstruct	-	lifted	name from the decompile
+fn	0x6AC490	buildingPad::setOccupant	-	lifted	name from the decompile
+fn	0x4A4520	landingTroopManager::launchTroops	-	lifted	name from the decompile
+var	0xE08FA0	ship::moveCommand	u32		
+fn	0x48CB30	manager21D0::clearEntryActive	-	lifted	name from the decompile
+fn	0x6AC550	ship::isWrecked	-	lifted	
+fn	0x824B60	landingShip::wreck	-	lifted	?
+fn	0x986820	missionEvents::reportShipLanded	-	lifted	name from the decompile
+fn	0x813660	ship::failureIsMended	-	lifted	
+fn	0x8135C0	ship::getFailure	-	lifted	
+fn	0x80E410	ship::mendAll	-	lifted	
+fn	0x8198A0	ship::startFromMessage	-	lifted	
+fn	0x8137B0	ship::endFromMessage	-	lifted	
+fn	0x6FC2E0	ship::destructDeck	-	lifted	
+fn	0x811D10	unitAiOrderSlot::copy	-	lifted	name from the decompile
+fn	0x933DA0	shipSystems::sinkGridEffects	-	lifted	name from the decompile
+fn	0x933BB0	shipSystems::sinkSprayEffect	-	lifted	name from the decompile
+fn	0x92D300	ship::drive	-	lifted	
+fn	0x92E8C0	unitController::applySteering	-	lifted	name from the decompile
+fn	0x953CC0	ship::stepShip	-	lifted	
+fn	0x813020	helm::step	-	lifted	(ship, seconds): own row ship_helm stepHelm
+fn	0x825450	ship::stepDock	-	lifted	(ship, seconds)
+fn	0x813830	ship::launchNow	-	lifted	? when stepsToLaunch reaches 0
+fn	0x810190	unitWake::appendSample	-	lifted	name from the decompile
+fn	0x70DB60	formation::step	-	lifted	
+fn	0x77A650	ship::stepEnd	-	lifted	? when endTime is set
+fn	0x855250	submarineUnit::stepAirSupply	-	lifted	name from the decompile
+fn	0x8551C0	submarineUnit::stepCrushDepthDamage	-	lifted	name from the decompile
+vtable	0xD03400	RepairOverMessage	-	-	-
+fn	0x93C770	ship::stepRepair	-	lifted	
+fn	0x93C860	repair::stepA	-	lifted	? first of the four repair steps
+fn	0x93C520	repair::stepB	-	lifted	?
+fn	0x93C120	repair::stepC	-	lifted	?
+fn	0x93C210	repair::stepD	-	lifted	?
+fn	0x93CA20	repairTask::update	-	lifted	name from the decompile
+vtable	0xD03478	RepairPointsMessage	-	-	-
+fn	0x827960	ship::setPoints	-	lifted	
+fn	0x812A70	ship::repairDone	-	lifted	? (ship, kind)
+vtable	0xD08E74	Sighting	-	-	-
+vtable	0xD08E78	UnitReportA	-	-	? reports.cpp
+vtable	0xD08E94	UnitReportB	-	-	? reports.cpp
+vtable	0xD08E88	UnitReportB_observer	-	-	? reports.cpp
+fn	0x804C30	reconList::pushBack	-	lifted	name from the decompile
+fn	0x805AF0	ship::seeUnit	-	lifted	
+fn	0x804D20	reconList::destroyPayloads	-	lifted	name from the decompile
+var	0xF874B8	ship::lookNow	float		
+fn	0x8079B0	ship::lookNow	-	lifted	
+var	0xE0B590	ship::categoryNamed	u32		
+fn	0x8F2260	scenePropertyBag::find	-	lifted	name from the decompile
+fn	0x711BE0	modelInstance::setNumbering	-	lifted	name from the decompile
+fn	0x7135C0	ship::makeModel	-	lifted	
+fn	0x876EC0	unit::setLook	-	lifted	(unit, look)
+fn	0x8761E0	unit::setNumber	-	lifted	(unit, number)
+fn	0x77F0E0	unitOwnerEntity::activateAndRegister	-	lifted	name from the decompile
+fn	0x87B460	ship::initHealth	-	lifted	
+fn	0x87BCC0	unitInstance::initHealthAndParts	-	lifted	name from the decompile
+fn	0xB6D890	ship::initModel	-	lifted	
+fn	0x9292B0	unit::bindLuaClass	-	lifted	name from the decompile
+fn	0x740FE0	decals::newSet	-	lifted	? (decal manager)
+var	0xE1AEA0	ship::initModel	u32		
+fn	0x8F41F0	scenePropertyBag::clone	-	lifted	name from the decompile
+fn	0x747560	generatedModel::registerShadowFactor	-	lifted	name from the decompile
+vtable	0xD02CE0	LeaveMapMessage	-	-	-
+fn	0x811E80	ship::watchBorder	-	lifted	
+fn	0x927C50	ship::leaveMission	-	lifted	
+vtable	0xD033D8	HealthChangedMessage	-	-	-
+vtable	0xD02F38	DeathMessage	-	-	-
+vtable	0xD03310	LeaveShipyardMessage	-	-	-
+vtable	0xCE4180	UnknownText	-	-	-
+var	0xF874BC	ship::tables	u32		
+fn	0x438E10	cString::compareInsensitive	-	lifted	name from the decompile
+fn	0x6FC0D0	ship::carryPlane	-	lifted	
+fn	0x951F40	plane::setElevatorAttachment	-	lifted	name from the decompile
+fn	0x6CDD70	followObserverMember::destroy	-	lifted	name from the decompile
+fn	0x6BA670	ship::stepAirBase	-	lifted	
+fn	0x6BEFF0	airOpsHolder::takeoffLocalPoint	-	lifted	name from the decompile
+fn	0x72AB10	ship::lastDamageLook	-	lifted	
+vtable	0xD02E70	DepthLevelMessage	-	-	-
+vtable	0xD02C90	RoleMessage	-	-	-
+fn	0x927D20	ship::openRolesAndShow	-	lifted	
+fn	0x413920	ship::multiplied	-	lifted	
+fn	0xB6DB60	ship::movePeriscope	-	lifted	
+fn	0xC32430	joint::frameA	-	lifted	? +0x24: anchor when it goes up
+fn	0xC357D0	joint::anchor	-	lifted	
+fn	0xC357B0	joint::setAnchor	-	lifted	
+fn	0xB0D180	ship::updateSubmarine	-	lifted	
+var	0xF8D39C	ship::updateSubmarine	u32		
+fn	0x852970	submarinePeriscopeDebris::step	-	lifted	name from the decompile
+fn	0x74A420	ship::waitOnBeach	-	lifted	
+fn	0x749AA0	sessionMessage::landingshipopenConstruct	-	lifted	name from the decompile
+fn	0x6AC370	landingPoint::updatePaths	-	lifted	name from the decompile
+fn	0x476B90	entity::getVisualClassField160	-	lifted	name from the decompile
+fn	0x74AD90	ship::land	-	lifted	
+fn	0xB64640	ship::moveRamps	-	lifted	
+fn	0x977DA0	warningManager::reportCaptureShip	-	lifted	name from the decompile
+fn	0x745130	landFort::setEffectAnchor	-	lifted	name from the decompile
+fn	0x744870	sessionMessage::landforteffectConstruct	-	lifted	name from the decompile
+fn	0x956600	ship::updateFort	-	lifted	

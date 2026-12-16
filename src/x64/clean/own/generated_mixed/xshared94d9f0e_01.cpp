@@ -1,6 +1,7 @@
 // xshared94d9f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared94d9f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared94d9f0e {
 namespace {
@@ -308,6 +309,16 @@ x32::Rep rows[] = {
     {0x94DFE0, "auto_mixed", "function_94DFE0", GAME_MEMBER(function_94DFE0)},
     {0x94E0C0, "auto_mixed", "function_94E0C0", GAME_MEMBER(function_94E0C0)},
 };
+extern "C" const x32::Fn k3a_0094D9F0 = GAME_MEMBER(function_94D9F0); extern "C" void k3_0094D9F0(x32::Cpu& c) { k3a_0094D9F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DA50 = GAME_MEMBER(function_94DA50); extern "C" void k3_0094DA50(x32::Cpu& c) { k3a_0094DA50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DAA0 = GAME_MEMBER(function_94DAA0); extern "C" void k3_0094DAA0(x32::Cpu& c) { k3a_0094DAA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DC40 = GAME_MEMBER(function_94DC40); extern "C" void k3_0094DC40(x32::Cpu& c) { k3a_0094DC40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DDE0 = GAME_MEMBER(function_94DDE0); extern "C" void k3_0094DDE0(x32::Cpu& c) { k3a_0094DDE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DE50 = GAME_MEMBER(function_94DE50); extern "C" void k3_0094DE50(x32::Cpu& c) { k3a_0094DE50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DF30 = GAME_MEMBER(function_94DF30); extern "C" void k3_0094DF30(x32::Cpu& c) { k3a_0094DF30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DFE0 = GAME_MEMBER(function_94DFE0); extern "C" void k3_0094DFE0(x32::Cpu& c) { k3a_0094DFE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094E0C0 = GAME_MEMBER(function_94E0C0); extern "C" void k3_0094E0C0(x32::Cpu& c) { k3a_0094E0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094DC10 = GAME_MEMBER(function_94DC10); extern "C" void k3_0094DC10(x32::Cpu& c) { k3a_0094DC10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

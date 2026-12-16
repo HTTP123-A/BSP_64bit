@@ -1,5 +1,6 @@
 // spawn_choice.cpp - which units a party should buy against given targets, and how badly a headquarters needs help.
 #include "group.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
 #include "unit_values.h"
 #include <cstdio>
@@ -123,6 +124,8 @@ x32::Rep rows[] = {
     {0xA0D1D0, "ai_rules", "composeAttackers", GAME_REGISTERS(composeAttackers)},
     {0xA243D0, "ai_rules", "defenceNeed", GAME_REGISTERS(defenceNeed)},
 };
+extern "C" const x32::Fn k3a_00A0D1D0 = GAME_REGISTERS(composeAttackers); extern "C" void k3_00A0D1D0(x32::Cpu& c) { k3a_00A0D1D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A243D0 = GAME_REGISTERS(defenceNeed); extern "C" void k3_00A243D0(x32::Cpu& c) { k3a_00A243D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

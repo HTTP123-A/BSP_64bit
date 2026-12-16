@@ -1,6 +1,7 @@
 // xeffects4b2030e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects4b2030e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects4b2030e {
 namespace {
@@ -425,6 +426,12 @@ x32::Rep rows[] = {
     {0x4B6980, "auto_effects", "CloudLightColours_ConstructDefault", GAME_MEMBER(CloudLightColours_ConstructDefault)},
     {0x4B7F50, "auto_effects", "LiveEffectManager_UnwindBase", GAME_MEMBER(LiveEffectManager_UnwindBase)},
 };
+extern "C" const x32::Fn k3a_004B2590 = GAME_MEMBER(Wreck_Destruct); extern "C" void k3_004B2590(x32::Cpu& c) { k3a_004B2590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B2760 = GAME_MEMBER(Wreck_PlaceOnSurface); extern "C" void k3_004B2760(x32::Cpu& c) { k3a_004B2760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B3D20 = GAME_MEMBER(WreckClass_GetOrCreate); extern "C" void k3_004B3D20(x32::Cpu& c) { k3a_004B3D20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B3E60 = GAME_MEMBER(WreckClassRegistry_Clear); extern "C" void k3_004B3E60(x32::Cpu& c) { k3a_004B3E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B3F10 = GAME_MEMBER(WreckClass_GetOrCreateActivated); extern "C" void k3_004B3F10(x32::Cpu& c) { k3a_004B3F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B6980 = GAME_MEMBER(CloudLightColours_ConstructDefault); extern "C" void k3_004B6980(x32::Cpu& c) { k3a_004B6980(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

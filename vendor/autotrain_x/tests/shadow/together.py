@@ -1,4 +1,4 @@
-r"""together.py TREE [--rows ROWS.tsv] [--out FOLDER] [--name NAME] [--jobs N]: runs functions of ours together on recorded battles, for a whole tree. Runs on big (140.118.115.15), nothing runs on this PC.
+r"""together.py TREE [--rows ROWS.tsv] [--out FOLDER] [--name NAME] [--jobs N]: runs functions of ours together on recorded battles, for a whole tree. Runs on the Ubuntu build box ("big", host in your local ssh config), nothing runs on this PC.
   TREE        folder with clean\ (for example agents\sub\autotrain_wt), only read
   --rows      rows.tsv of a train (address, switch, name, on): functions that are not in it or have on = 0 stay the exe's
   --out       default obj\shadow\together: together.tsv (address, switch, name, chains in which it was named, size of the group, where, what differs, reason if known), together_new.txt (addresses, one a line, named in a chain that begins with a call recorded in a battle, not in intended.tsv). 'made-up' in the column chains = named only in chains that begin with a call made up on real objects: a hint, no verdict

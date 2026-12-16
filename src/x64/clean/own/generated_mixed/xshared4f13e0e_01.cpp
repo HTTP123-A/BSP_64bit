@@ -1,6 +1,7 @@
 // xshared4f13e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared4f13e0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared4f13e0e {
 namespace {
@@ -172,6 +173,8 @@ x32::Rep rows[] = {
     {0x519360, "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor24", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor24)},
     {0x519370, "auto_mixed", "CG_scalar_deleting_dtor_005193b0_Adjustor10", GAME_MEMBER(CG_scalar_deleting_dtor_005193b0_Adjustor10)},
 };
+extern "C" const x32::Fn k3a_004F60E0 = GAME_MEMBER(function_4F60E0); extern "C" void k3_004F60E0(x32::Cpu& c) { k3a_004F60E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00506C80 = GAME_MEMBER(StringVector_Assign); extern "C" void k3_00506C80(x32::Cpu& c) { k3a_00506C80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

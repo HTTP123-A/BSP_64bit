@@ -1,6 +1,7 @@
 // xnetworka4aed0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetworka4aed0e_types.h"
 
 namespace game::xnetworka4aed0e {
@@ -25,17 +26,17 @@ inline s32& g_F8AEFC = global<s32>(0xF8AEFC);
 namespace exe {
 inline s32 function_4254B0_2(Word eax_, Word a1, Word a2) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2}); }
 inline s32 function_4254B0_3(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return call<s32>(0xA3EAC0, self); }
-inline u64 XenonSystemManager_GetActiveXuid(Word self) { call(0xA3EB00, self); return bothWords(); }
-inline s32 XLiveSession_FlagRestart_Provisional(Word self) { return call<s32>(0xA49A00, self); }
-inline s32 XLiveSession_StopQosListen(Word self) { return call<s32>(0xA49C80, self); }
-inline s32 XLiveSession_TerminateXNet(Word self) { return call<s32>(0xA4A790, self); }
+inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, 0xA3EAC0, self); }
+inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, 0xA3EB00, self); return bothWords(); }
+inline s32 XLiveSession_FlagRestart_Provisional(Word self) { return callVia<s32>(k3_00A49A00, 0xA49A00, self); }
+inline s32 XLiveSession_StopQosListen(Word self) { return callVia<s32>(k3_00A49C80, 0xA49C80, self); }
+inline s32 XLiveSession_TerminateXNet(Word self) { return callVia<s32>(k3_00A4A790, 0xA4A790, self); }
 inline s32 XLiveSession_JoinLocalPlayer(Word self) { return call<s32>(0xA4AE70, self); }
 inline s32 XLiveSession_LeaveLocalPlayer(Word self) { return call<s32>(0xA4AED0, self); }
-inline s32 XLiveSession_CompleteDelete(Word self) { return call<s32>(0xA4AF20, self); }
-inline s32 XLiveMatchmaking_CancelSearch(Word self) { return call<s32>(0xA4AF70, self); }
-inline s32 XLiveSession_CompleteCreate(Word self) { return call<s32>(0xA4B030, self); }
-inline s32 XLiveMatchmaking_Reset(Word self) { return call<s32>(0xA4B250, self); }
+inline s32 XLiveSession_CompleteDelete(Word self) { return callVia<s32>(k3_00A4AF20, 0xA4AF20, self); }
+inline s32 XLiveMatchmaking_CancelSearch(Word self) { return callVia<s32>(k3_00A4AF70, 0xA4AF70, self); }
+inline s32 XLiveSession_CompleteCreate(Word self) { return callVia<s32>(k3_00A4B030, 0xA4B030, self); }
+inline s32 XLiveMatchmaking_Reset(Word self) { return callVia<s32>(k3_00A4B250, 0xA4B250, self); }
 inline s32 function_A4D416(Word a1) { return call<s32>(0xA4D416, 0, {a1}); }
 inline s32 function_A4D422(Word a1) { return call<s32>(0xA4D422, 0, {a1}); }
 inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return call<s32>(0xA4D42E, 0, {a1, a2, a3}); }
@@ -49,10 +50,10 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, 
 inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_DestroyStorage(Word self) { return call<s32>(0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 function_4254B0(Word eax_, Word a1) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1}); }
-inline s32 NativeString_Append(Word self, Word a1) { return call<s32>(0x425E10, self, {a1}); }
-inline bool NativeString_MatchesAtOffset(Word self, Word a1, Word a2) { return call<bool>(0x43E9A0, self, {a1, a2}); }
+inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, 0x425E10, self, {a1}); }
+inline bool NativeString_MatchesAtOffset(Word self, Word a1, Word a2) { return callVia<bool>(k3_0043E9A0, 0x43E9A0, self, {a1, a2}); }
 }
 }

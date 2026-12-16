@@ -1,6 +1,7 @@
 // xmenu603120e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu603120e_types.h"
 
 namespace game::xmenu603120e {
@@ -39,14 +40,14 @@ inline Ref<Object_27>& g_E198B8 = global<Ref<Object_27>>(0xE198B8);
 inline Ref<Object_6>& g_E198C4 = global<Ref<Object_6>>(0xE198C4);
 namespace exe {
 inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(0xA92C40, self, {a1}); }
-inline s32 GuiListbox_SetListener(Word self, Word a1) { return call<s32>(0xA9AC40, self, {a1}); }
-inline s32 GuiListbox_ClearRows(Word self) { return call<s32>(0xA9BEC0, self); }
+inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, 0xA9AC40, self, {a1}); }
+inline s32 GuiListbox_ClearRows(Word self) { return callVia<s32>(k3_00A9BEC0, 0xA9BEC0, self); }
 inline s32 GuiListbox_ClearItems(Word self) { return call<s32>(0xA9BF90, self); }
 inline s32 GuiListControl_SetItemVisible(Word self, Word a1, Word a2) { return call<s32>(0xA9C380, self, {a1, a2}); }
 inline s32 GuiListbox_SelectIndex(Word self, Word a1) { return call<s32>(0xA9C7C0, self, {a1}); }
 inline s32 GuiListbox_GetSelectedIndex(Word self) { return call<s32>(0xA9C920, self); }
 inline s32 GuiListbox_ResetHighlight(Word self, Word a1, Word a2) { return call<s32>(0xA9CF30, self, {a1, a2}); }
-inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xA9D750, self, {a1, a2, a3}); }
+inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A9D750, 0xA9D750, self, {a1, a2, a3}); }
 inline s32 GuiListbox_RebuildPage(Word self) { return call<s32>(0xA9D870, self); }
 inline s32 GuiManager_UpdatePageList(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xAA3F70, self, {a1, a2, a3, a4, a5}); }
 inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(0xAA5840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
@@ -59,48 +60,48 @@ inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_DestroyStorage(Word self) { return call<s32>(0x41DD20, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(0x425D10, self); }
-inline s32 NativeString_CopyConstruct(Word self, Word a1) { return call<s32>(0x426060, self, {a1}); }
+inline s32 NativeString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00426060, 0x426060, self, {a1}); }
 inline bool AutoTest_Step(Word self, Word a1) { return call<bool>(0x427190, self, {a1}); }
-inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return call<bool>(0x435C40, self, {a1}); }
+inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, 0x435C40, self, {a1}); }
 inline s32 function_4B7DE0(Word self) { return call<s32>(0x4B7DE0, self); }
 inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
 inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return call<AutoTest*>(0x4C1E90, self); }
 inline bool InputAction_WasPressedThisFrame(Word a1) { return call<bool>(0x4C43C0, 0, {a1}); }
-inline bool Game_TryBeginRenderFrame(Word self) { return call<bool>(0x4C6C30, self); }
+inline bool Game_TryBeginRenderFrame(Word self) { return callVia<bool>(k3_004C6C30, 0x4C6C30, self); }
 inline s32 FrontEndFrame_SelectDefault() { return call<s32>(0x4C9680, 0); }
 inline s32 Game_FinishRenderFrame(Word self) { return call<s32>(0x4CA1F0, self); }
 inline s32 Game_Render(Word self, Word ebx_) { return callWith<s32>(0x4CA440, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline OptionsMenu* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return call<OptionsMenu*>(0x4CE6F0, 0, {a1, a2, a3}); }
 inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return call<s32>(0x4CE780, self, {a1}); }
-inline s32 PooledStringList_ClearStorage(Word self) { return call<s32>(0x4D05E0, self); }
-inline s32 function_4D35D0(Word self, Word a1) { return call<s32>(0x4D35D0, self, {a1}); }
-inline Object_21* PooledStringList_CopyConstruct(Word self, Word a1) { return call<Object_21*>(0x4D48A0, self, {a1}); }
+inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, 0x4D05E0, self); }
+inline s32 function_4D35D0(Word self, Word a1) { return callVia<s32>(k3_004D35D0, 0x4D35D0, self, {a1}); }
+inline Object_21* PooledStringList_CopyConstruct(Word self, Word a1) { return callVia<Object_21*>(k3_004D48A0, 0x4D48A0, self, {a1}); }
 inline s32 function_4D6790(Word self, Word a1) { return call<s32>(0x4D6790, self, {a1}); }
 inline Object_12* AwardTracker_GetSingleton(Word self) { return call<Object_12*>(0x4E1CA0, self); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return call<s32>(0x4F83B0, self); }
 inline s32 FrontEndFrame_Select(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x518D60, self, edx_, {a1, a2}); }
 inline s32 FrontEndPrompt_FocusLastNavigation(Word self) { return call<s32>(0x530C20, self); }
-inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return call<s32>(0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
+inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, 0x531B00, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
 inline s32 MainMenuCommandBar_SetHelpLine(Word self, Word a1) { return call<s32>(0x54A0C0, self, {a1}); }
 inline s32 MainMenuCommandBar_Rebuild(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15) { return call<s32>(0x54B530, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15}); }
 inline s32 HudOrderScreen_Close(Word self) { return call<s32>(0x5F9520, self); }
-inline Object_29* function_5FD220(Word self, Word a1, Word a2) { return call<Object_29*>(0x5FD220, self, {a1, a2}); }
+inline Object_29* function_5FD220(Word self, Word a1, Word a2) { return callVia<Object_29*>(k3_005FD220, 0x5FD220, self, {a1, a2}); }
 inline s32 HudPauseScreen_Resume(Word self) { return call<s32>(0x5FD440, self); }
-inline s32 HudPauseScreen_ShowPage(Word self, Word a1, Word a2) { return call<s32>(0x5FD890, self, {a1, a2}); }
-inline s32 function_5FE8B0(Word self, Word a1) { return call<s32>(0x5FE8B0, self, {a1}); }
-inline s32 HudPauseScreen_BuildHintList(Word self) { return call<s32>(0x601200, self); }
+inline s32 HudPauseScreen_ShowPage(Word self, Word a1, Word a2) { return callVia<s32>(k3_005FD890, 0x5FD890, self, {a1, a2}); }
+inline s32 function_5FE8B0(Word self, Word a1) { return callVia<s32>(k3_005FE8B0, 0x5FE8B0, self, {a1}); }
+inline s32 HudPauseScreen_BuildHintList(Word self) { return callVia<s32>(k3_00601200, 0x601200, self); }
 inline s32 HudPauseScreen_UpdateHints(Word self) { return call<s32>(0x6037D0, self); }
 inline s32 Math_WrapAngleInPlace_Provisional(Word self) { return call<s32>(0x605070, self); }
-inline s32 HudShipScreen_CloseOrderMenu(Word self) { return call<s32>(0x64A2F0, self); }
-inline s32 GuiScroller_Update(Word self, Word a1) { return call<s32>(0x683820, self, {a1}); }
+inline s32 HudShipScreen_CloseOrderMenu(Word self) { return callVia<s32>(k3_0064A2F0, 0x64A2F0, self); }
+inline s32 GuiScroller_Update(Word self, Word a1) { return callVia<s32>(k3_00683820, 0x683820, self, {a1}); }
 inline s32 MultiMenu_PopRequestInterface(Word self) { return call<s32>(0x6881F0, self); }
 inline Object_27* OptionsMenu_Construct(Word self) { return call<Object_27*>(0x689800, self); }
 inline bool Objective_IsActive(Word self) { return call<bool>(0x8DA130, self); }
-inline Object_17* function_8DA180(Word self) { return call<Object_17*>(0x8DA180, self); }
+inline Object_17* function_8DA180(Word self) { return callVia<Object_17*>(k3_008DA180, 0x8DA180, self); }
 }
 }

@@ -1,6 +1,7 @@
 // xmission9085d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission9085d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission9085d0e {
 namespace {
@@ -901,6 +902,12 @@ x32::Rep rows[] = {
     {0x9105F0, "auto_mission", "ObjectiveListsMessage_Apply", GAME_MEMBER(ObjectiveListsMessage_Apply)},
     {0x910920, "auto_mission", "function_910920", GAME_MEMBER(function_910920)},
 };
+extern "C" const x32::Fn k3a_009085D0 = GAME_REGISTERS(function_9085D0); extern "C" void k3_009085D0(x32::Cpu& c) { k3a_009085D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0090C430 = GAME_REGISTERS(function_90C430); extern "C" void k3_0090C430(x32::Cpu& c) { k3a_0090C430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0090D220 = GAME_REGISTERS(function_90D220); extern "C" void k3_0090D220(x32::Cpu& c) { k3a_0090D220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0090E290 = GAME_MEMBER(function_90E290); extern "C" void k3_0090E290(x32::Cpu& c) { k3a_0090E290(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00910210 = GAME_MEMBER(function_910210); extern "C" void k3_00910210(x32::Cpu& c) { k3a_00910210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00910920 = GAME_MEMBER(function_910920); extern "C" void k3_00910920(x32::Cpu& c) { k3a_00910920(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

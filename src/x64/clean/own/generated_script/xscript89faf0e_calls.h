@@ -1,6 +1,7 @@
 // xscript89faf0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript89faf0e_types.h"
 
 namespace game::xscript89faf0e {
@@ -22,18 +23,18 @@ inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67
 inline ObjectHandle* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return call<ObjectHandle*>(0xB677E0, self, {a1, a2}); }
 inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 function_C336C0(Word self, Word a1) { return call<s32>(0xC336C0, self, {a1}); }
-inline s32 function_C56CF0(Word self, Word a1) { return call<s32>(0xC56CF0, self, {a1}); }
+inline s32 function_C336C0(Word self, Word a1) { return callVia<s32>(k3_00C336C0, 0xC336C0, self, {a1}); }
+inline s32 function_C56CF0(Word self, Word a1) { return callVia<s32>(k3_00C56CF0, 0xC56CF0, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline s32 AirOpsBlock_PushBackB8List(Word self, Word a1) { return call<s32>(0x6CA730, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline s32 AirOpsBlock_PushBackB8List(Word self, Word a1) { return callVia<s32>(k3_006CA730, 0x6CA730, self, {a1}); }
 template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(0x7788B0, self, {Word(a)...}); }
 inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x77C2A0, self, {a1, a2, a3}); }
-inline float Vector3_CompassHeading(Word self) { return callFloat(0x7B4E90, self); }
-inline s32 SessionMessage_ENTITY_RELOCATE_ConstructHeading(Word self, Word a1, Word a2) { return call<s32>(0x7EDEB0, self, {a1, a2}); }
+inline float Vector3_CompassHeading(Word self) { return callFloatVia(k3_007B4E90, 0x7B4E90, self); }
+inline s32 SessionMessage_ENTITY_RELOCATE_ConstructHeading(Word self, Word a1, Word a2) { return callVia<s32>(k3_007EDEB0, 0x7EDEB0, self, {a1, a2}); }
 inline Object_12* UnitInstance_GetPartsObject(Word self) { return call<Object_12*>(0x80E490, self); }
 inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return call<s32>(0x85DC80, self); }
-inline EntityPose* ObjectHandle_FromLuaTable(Word self) { return call<EntityPose*>(0x888AA0, self); }
+inline EntityPose* ObjectHandle_FromLuaTable(Word self) { return callVia<EntityPose*>(k3_00888AA0, 0x888AA0, self); }
 }
 }

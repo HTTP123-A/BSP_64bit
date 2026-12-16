@@ -1,6 +1,7 @@
 // xweapons6eb600e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons6eb600e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons6eb600e {
 namespace {
@@ -153,6 +154,7 @@ x32::Rep rows[] = {
     {0x6EC7F0, "auto_weapons", "MCatapult_DestructBody", GAME_MEMBER(MCatapult_DestructBody)},
     {0x6ECBE0, "auto_weapons", "MCatapult_InitDevice", GAME_MEMBER(MCatapult_InitDevice)},
 };
+extern "C" const x32::Fn k3a_006EC7F0 = GAME_MEMBER(MCatapult_DestructBody); extern "C" void k3_006EC7F0(x32::Cpu& c) { k3a_006EC7F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

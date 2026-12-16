@@ -1,6 +1,7 @@
 // xscene951450e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene951450e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene951450e {
 namespace {
@@ -214,6 +215,14 @@ x32::Rep rows[] = {
     {0x9598D0, "auto_scene", "VehicleClass_ActivateModelResourceAndEntries", GAME_MEMBER(VehicleClass_ActivateModelResourceAndEntries)},
     {0x95B860, "auto_scene", "function_95B860", GAME_MEMBER(function_95B860)},
 };
+extern "C" const x32::Fn k3a_00951450 = GAME_MEMBER(traffic_record_vector_destroy); extern "C" void k3_00951450(x32::Cpu& c) { k3a_00951450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00951660 = GAME_MEMBER(EntityIdTable_Construct); extern "C" void k3_00951660(x32::Cpu& c) { k3a_00951660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00951E30 = GAME_MEMBER(VehicleClass_ConstructCommandBuilding); extern "C" void k3_00951E30(x32::Cpu& c) { k3a_00951E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009598D0 = GAME_MEMBER(VehicleClass_ActivateModelResourceAndEntries); extern "C" void k3_009598D0(x32::Cpu& c) { k3a_009598D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095B860 = GAME_MEMBER(function_95B860); extern "C" void k3_0095B860(x32::Cpu& c) { k3a_0095B860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00951560 = GAME_MEMBER(EntityIdTable_Reset); extern "C" void k3_00951560(x32::Cpu& c) { k3a_00951560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009516D0 = GAME_MEMBER(EntityIdTable_Release); extern "C" void k3_009516D0(x32::Cpu& c) { k3a_009516D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00955FA0 = GAME_REGISTERS(function_955FA0); extern "C" void k3_00955FA0(x32::Cpu& c) { k3a_00955FA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

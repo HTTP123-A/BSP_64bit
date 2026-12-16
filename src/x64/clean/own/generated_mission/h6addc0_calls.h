@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h6addc0_types.h"
 
 namespace game::h6addc0 {
@@ -18,7 +19,7 @@ inline LuaObject* LuaObject_GetByNativeString(Word self, Word result, Word key) 
 inline s32 stricmp(Word a, Word b) { return call<s32>(0xBF7FBF, 0, {a, b}); }
 inline s32 strcspn(Word text, Word characters) { return call<s32>(0xBF9A50, 0, {text, characters}); }
 inline float atof(Word text) { return callFloat(0xBFA66C, 0, {text}); }
-inline String* NativeString_Assign(Word self, Word text) { return call<String*>(0x41E870, self, {text}); }
+inline String* NativeString_Assign(Word self, Word text) { return callVia<String*>(k3_0041E870, 0x41E870, self, {text}); }
 inline String* NativeString_Substring(Word self, Word result, Word first, Word count) { return call<String*>(0x469840, self, {result, first, count}); }
 }
 }

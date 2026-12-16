@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h44c7c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h44c7c0 {
 namespace {
@@ -18,6 +19,7 @@ PanelSequenceSlot* PanelSequenceSlot_Assign(PanelSequenceSlot* self, Object_3* o
 x32::Rep rows[] = {
     {0x44C7C0, "auto_menu", "PanelSequenceSlot_Assign", GAME_MEMBER(PanelSequenceSlot_Assign)},
 };
+extern "C" const x32::Fn k3a_0044C7C0 = GAME_MEMBER(PanelSequenceSlot_Assign); extern "C" void k3_0044C7C0(x32::Cpu& c) { k3a_0044C7C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

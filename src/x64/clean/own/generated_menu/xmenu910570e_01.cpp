@@ -1,6 +1,7 @@
 // xmenu910570e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu910570e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu910570e {
 namespace {
@@ -287,6 +288,13 @@ x32::Rep rows[] = {
     {0x94FDC0, "auto_menu", "scene_text_writer_write_indent", GAME_MEMBER(scene_text_writer_write_indent)},
     {0x94FF10, "auto_menu", "scene_text_writer_write_string", GAME_MEMBER(scene_text_writer_write_string)},
 };
+extern "C" const x32::Fn k3a_00910570 = GAME_MEMBER(ScoreTable_SuicidePoints); extern "C" void k3_00910570(x32::Cpu& c) { k3a_00910570(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009119E0 = GAME_MEMBER(function_9119E0); extern "C" void k3_009119E0(x32::Cpu& c) { k3a_009119E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00911C00 = GAME_MEMBER(ScoreTable_KillPoints); extern "C" void k3_00911C00(x32::Cpu& c) { k3a_00911C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094C900 = GAME_MEMBER(spawn_manager_send_single); extern "C" void k3_0094C900(x32::Cpu& c) { k3a_0094C900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0094FDC0 = GAME_MEMBER(scene_text_writer_write_indent); extern "C" void k3_0094FDC0(x32::Cpu& c) { k3a_0094FDC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00939FB0 = GAME_MEMBER(function_939FB0); extern "C" void k3_00939FB0(x32::Cpu& c) { k3a_00939FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00939FC0 = GAME_MEMBER(function_939FC0); extern "C" void k3_00939FC0(x32::Cpu& c) { k3a_00939FC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

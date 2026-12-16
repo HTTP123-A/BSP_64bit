@@ -1,6 +1,7 @@
 // xnetwork778590e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork778590e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork778590e {
 namespace {
@@ -196,6 +197,14 @@ x32::Rep rows[] = {
     {0x77A080, "auto_network", "SessionMessage_FORMATION_SET_Construct", GAME_MEMBER(SessionMessage_FORMATION_SET_Construct)},
     {0x77A220, "auto_network", "SessionMessage_FORMATION_SET_Read", GAME_MEMBER(SessionMessage_FORMATION_SET_Read)},
 };
+extern "C" const x32::Fn k3a_00778610 = GAME_MEMBER(GamePeerPairs_Construct); extern "C" void k3_00778610(x32::Cpu& c) { k3a_00778610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007789D0 = GAME_STDCALL(function_7789D0); extern "C" void k3_007789D0(x32::Cpu& c) { k3a_007789D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007796F0 = GAME_MEMBER(SessionMessage_ROLEOWNER_Construct); extern "C" void k3_007796F0(x32::Cpu& c) { k3a_007796F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00779780 = GAME_MEMBER(SessionMessage_ConstructEntityRelease); extern "C" void k3_00779780(x32::Cpu& c) { k3a_00779780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00779F90 = GAME_MEMBER(Session_SendMessageToHost); extern "C" void k3_00779F90(x32::Cpu& c) { k3a_00779F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077A080 = GAME_MEMBER(SessionMessage_FORMATION_SET_Construct); extern "C" void k3_0077A080(x32::Cpu& c) { k3a_0077A080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00778590 = GAME_MEMBER(GamePeerPairs_Reset); extern "C" void k3_00778590(x32::Cpu& c) { k3a_00778590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00779F80 = GAME_STDCALL(NetEntityHolder_StampSyncTick); extern "C" void k3_00779F80(x32::Cpu& c) { k3a_00779F80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

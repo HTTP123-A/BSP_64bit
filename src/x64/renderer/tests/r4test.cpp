@@ -1,0 +1,22 @@
+// r4test.cpp - the static renderer as boot.exe links it (renderer/build.py links it and checks its map: the r4session markers bracket .r4i$m).
+// Run by hand only (it makes a Direct3D 11 device on a hidden window): r4test.exe <analysis folder> <absolute log path> -> init, close, r4_reset, init, close, DONE.
+#include <windows.h>
+#include <cstdio>
+extern "C" { int r4_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned); int r4_close(); int r4_reset(); unsigned r4_lost(); }
+static LONG WINAPI seh(EXCEPTION_POINTERS* e) {
+    HMODULE m = nullptr; GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCWSTR)e->ExceptionRecord->ExceptionAddress, &m);
+    printf("EXCEPTION %08lX at %p (module base %p, rva %llX) info %llX %llX\n", e->ExceptionRecord->ExceptionCode, e->ExceptionRecord->ExceptionAddress, m,
+           (unsigned long long)((char*)e->ExceptionRecord->ExceptionAddress - (char*)m), (unsigned long long)e->ExceptionRecord->ExceptionInformation[0], (unsigned long long)e->ExceptionRecord->ExceptionInformation[1]);
+    fflush(stdout); TerminateProcess(GetCurrentProcess(), 9); return 0;
+}
+int wmain(int argc, wchar_t** argv) {
+    SetUnhandledExceptionFilter(seh); AddVectoredExceptionHandler(1, [](EXCEPTION_POINTERS* e) -> LONG { if (e->ExceptionRecord->ExceptionCode == 0xC0000005) seh(e); return EXCEPTION_CONTINUE_SEARCH; });
+    WNDCLASSW wc{}; wc.lpfnWndProc = DefWindowProcW; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"r4test"; RegisterClassW(&wc);
+    HWND w = CreateWindowExW(0, L"r4test", L"r4test", WS_POPUP, -2000, -2000, 640, 480, nullptr, nullptr, wc.hInstance, nullptr);   // never shown
+    for (int round = 0; round < 2; ++round) {
+        int ok = r4_init(w, argv[1], argv[2], "", 0, 1); printf("round %d: r4_init %d lost %u\n", round, ok, r4_lost()); fflush(stdout);
+        printf("round %d: r4_close %d\n", round, r4_close()); fflush(stdout);
+        if (round == 0) { printf("r4_reset %d\n", r4_reset()); fflush(stdout); }
+    }
+    printf("DONE\n"); return 0;
+}

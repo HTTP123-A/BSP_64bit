@@ -1,5 +1,6 @@
 // awards.cpp - the list of medals, badges and achievements, read from Scripts\datatables\Achievements.lua when the game starts.
 #include "scoring.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "script_value.h"
 
 namespace mission {
@@ -62,6 +63,7 @@ Awards* loadAwards(Awards* awards) {
 x32::Rep rows[] = {
     {0x6B9450, "mission_awards", "loadAwards", GAME_MEMBER(loadAwards)},
 };
+extern "C" const x32::Fn k3a_006B9450 = GAME_MEMBER(loadAwards); extern "C" void k3_006B9450(x32::Cpu& c) { k3a_006B9450(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

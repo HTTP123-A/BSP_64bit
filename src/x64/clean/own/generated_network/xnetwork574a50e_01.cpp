@@ -1,6 +1,7 @@
 // xnetwork574a50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork574a50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork574a50e {
 namespace {
@@ -966,6 +967,12 @@ x32::Rep rows[] = {
     {0x577650, "auto_network", "MultiSessionBrowserScreen_RefreshRowDetails", enter_577650},
     {0x578320, "auto_network", "SessionBrowserRow_SetConnectionIcons", GAME_REGISTERS(SessionBrowserRow_SetConnectionIcons)},
 };
+extern "C" const x32::Fn k3a_00574BA0 = GAME_MEMBER(function_574BA0); extern "C" void k3_00574BA0(x32::Cpu& c) { k3a_00574BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00575940 = GAME_MEMBER(function_575940); extern "C" void k3_00575940(x32::Cpu& c) { k3a_00575940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005759B0 = GAME_MEMBER(function_5759B0); extern "C" void k3_005759B0(x32::Cpu& c) { k3a_005759B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00575E80 = GAME_MEMBER(function_575E80); extern "C" void k3_00575E80(x32::Cpu& c) { k3a_00575E80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00575FD0 = GAME_MEMBER(function_575FD0); extern "C" void k3_00575FD0(x32::Cpu& c) { k3a_00575FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00578320 = GAME_REGISTERS(SessionBrowserRow_SetConnectionIcons); extern "C" void k3_00578320(x32::Cpu& c) { k3a_00578320(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

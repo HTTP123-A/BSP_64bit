@@ -1,5 +1,6 @@
 // sight.cpp - what one side knows of a unit of the other: nothing, seen, recognised, and how old the report is.
 #include "sight_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -11,7 +12,7 @@ s32 knownLevel(const SeenUnit* unit) {                                       // 
 }
 s32 relationAsSeen(s32 side, const SeenUnit* unit) { return unit->sightings[side].now() < kRecognised ? kUnknown : relationOf(side, unit->side); }
 const char* nameAsSeen(s32 side, Unit* unit) {
-    constexpr u32 kUnknownText = 0xCE4180, kName = 0x14;                     // "globals.unknown"
+    constexpr u32 kUnknownText = ::game::exe::vtable::UnknownText, kName = 0x14;                     // "globals.unknown"
     if (reinterpret_cast<const SeenUnit*>(unit)->sightings[side].now() < kRecognised) return &global<const char>(kUnknownText);
     return vcall<const char*, kName>(unit);
 }
@@ -32,7 +33,7 @@ s32 indexInOwn(const SightTable* reports, u32 unit) { return indexIn(reports->ow
 s32 indexInEnemy(const SightTable* reports, u32 unit) { return indexIn(reports->enemy, unit); }
 s32 indexInNeutral(const SightTable* reports, u32 unit) { return indexIn(reports->neutral, unit); }
 
-constexpr u32 kTables = 0xF874BC;                                            // what each of three sides sees, one object per side
+constexpr u32 kTables = ::game::exe::var::ship::tables;                                            // what each of three sides sees, one object per side
 void deleteTables() {
     for (int i = 0; i < 3; ++i)
         if (void* const table = global<Ref<void>>(kTables + 4 * i).get()) vcall<void, 0>(table, 1);
@@ -56,6 +57,13 @@ x32::Rep rows[] = {
     {0x8034E0, "ship_sight", "deleteTables", GAME_MEMBER(deleteTables)},
     {0x803BA0, "ship_sight", "tableIsOld", GAME_MEMBER(tableIsOld)},
 };
+extern "C" const x32::Fn k3a_008034E0 = GAME_MEMBER(deleteTables); extern "C" void k3_008034E0(x32::Cpu& c) { k3a_008034E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00779D00 = GAME_MEMBER(knownLevel); extern "C" void k3_00779D00(x32::Cpu& c) { k3a_00779D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00793610 = GAME_MEMBER(indexInOwn); extern "C" void k3_00793610(x32::Cpu& c) { k3a_00793610(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00793670 = GAME_MEMBER(indexInEnemy); extern "C" void k3_00793670(x32::Cpu& c) { k3a_00793670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007936D0 = GAME_MEMBER(indexInNeutral); extern "C" void k3_007936D0(x32::Cpu& c) { k3a_007936D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00803BA0 = GAME_MEMBER(tableIsOld); extern "C" void k3_00803BA0(x32::Cpu& c) { k3a_00803BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00803CE0 = GAME_REGISTERS(relationAsSeen); extern "C" void k3_00803CE0(x32::Cpu& c) { k3a_00803CE0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

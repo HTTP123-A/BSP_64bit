@@ -1,6 +1,7 @@
 // xships665cc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships665cc0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships665cc0e {
 namespace {
@@ -91,6 +92,11 @@ x32::Rep rows[] = {
     {0x689FC0, "auto_ships", "InGameInterface_SetSubmarineInputContexts", GAME_STDCALL(InGameInterface_SetSubmarineInputContexts)},
     {0x6AC370, "auto_ships", "LandingPoint_UpdatePaths", GAME_MEMBER(LandingPoint_UpdatePaths)},
 };
+extern "C" const x32::Fn k3a_00665CC0 = GAME_CDECL(function_665CC0); extern "C" void k3_00665CC0(x32::Cpu& c) { k3a_00665CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006680B0 = GAME_MEMBER(function_6680B0); extern "C" void k3_006680B0(x32::Cpu& c) { k3a_006680B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00669490 = GAME_MEMBER(function_669490); extern "C" void k3_00669490(x32::Cpu& c) { k3a_00669490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00689FA0 = GAME_STDCALL(InGameInterface_SetShipInputContexts); extern "C" void k3_00689FA0(x32::Cpu& c) { k3a_00689FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00689FC0 = GAME_STDCALL(InGameInterface_SetSubmarineInputContexts); extern "C" void k3_00689FC0(x32::Cpu& c) { k3a_00689FC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

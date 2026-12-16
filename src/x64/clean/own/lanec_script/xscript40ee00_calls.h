@@ -1,6 +1,7 @@
 // xscript40ee00_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript40ee00_types.h"
 
 namespace game::xscript40ee00 {
@@ -42,13 +43,13 @@ inline Object_21* EntityPose_RefreshWorld(Word self, Word eax_) { return callWit
 inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
-inline Object_21* Vector3f_TransformDirectionOptionalNormalize(Word self, Word edx_, Word a1, Word a2) { return callRegisters<Object_21*>(0x42D0D0, self, edx_, {a1, a2}); }
+inline Object_21* Vector3f_TransformDirectionOptionalNormalize(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<Object_21*>(k3_0042D0D0, 0x42D0D0, self, edx_, {a1, a2}); }
 inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(0x438AA0, 0, {a1, a2}); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return call<bool>(0x443D00, 0, {a1, a2}); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
 inline Vec3* Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegisters<Vec3*>(0x4F9B30, self, edx_, {a1}); }
 inline s32 function_63AD10(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x63AD10, self, {a1, a2, a3, a4, a5}); }
-inline Object_21* Vector3f_RotateAboutAxis(Word self, Word edx_, Word a1, Word a2) { return callRegisters<Object_21*>(0x85C3F0, self, edx_, {a1, a2}); }
+inline Object_21* Vector3f_RotateAboutAxis(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<Object_21*>(k3_0085C3F0, 0x85C3F0, self, edx_, {a1, a2}); }
 }
 }

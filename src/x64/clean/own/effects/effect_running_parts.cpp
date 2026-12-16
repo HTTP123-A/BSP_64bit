@@ -1,5 +1,6 @@
 // effect_running_parts.cpp - the running parts of an effect: how each begins, goes on and ends. Models, sounds and trace lines are mostly in the module effect_cpp.
 #include "effect_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace effects {
 void Part::construct(u32 itsTable, const PartKind* from, Effect* owner, Type itsType) {
@@ -35,7 +36,7 @@ Part* deletePart(Part* part, u32 flags) {
 struct ModelPart : Part { Ref<ParticleModel> model; };
 u32 stopModel(ModelPart* part) { return call(calls::kStopModel, part->model); }
 u32 isModelDone(ModelPart* part) { return call(calls::kModelIsDone, part->model); }
-void leaveJobs(Part* part) { call(0x866B00, call<void*>(calls::kAllEffects, 0), {part}); }
+void leaveJobs(Part* part) { callVia<u32>(k3_00866B00, 0x866B00, call<void*>(calls::kAllEffects, 0), {part}); }
 void destroyModelPart(ModelPart* part) {
     useTable(part, kModelTable);
     leaveJobs(part);
@@ -49,7 +50,7 @@ WaterTracerPart* constructWaterTracer(WaterTracerPart* part, const PartKind* kin
     part->isOn = 1;
     part->unknown24 = part->unknown28 = part->unknown2C = part->unknown30 = 0.0f;
     part->trail.address = part->material.address = 0;
-    call(0x866A10, call<void*>(calls::kAllEffects, 0), {part});
+    callVia<u32>(k3_00866A10, 0x866A10, call<void*>(calls::kAllEffects, 0), {part});
     return part;
 }
 void stopWaterTracer(WaterTracerPart* part) {
@@ -248,6 +249,9 @@ x32::Rep rows[] = {
     {0x8744A0, "effect_running_parts", "constructWaterTracer", GAME_MEMBER(constructWaterTracer)},
     {0x874540, "effect_running_parts", "destroyWaterTracer", GAME_MEMBER(destroyWaterTracer)},
 };
+extern "C" const x32::Fn k3a_00873450 = GAME_MEMBER(constructConstantForce); extern "C" void k3_00873450(x32::Cpu& c) { k3a_00873450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00873560 = GAME_MEMBER(constructFadingForce); extern "C" void k3_00873560(x32::Cpu& c) { k3a_00873560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00873750 = GAME_MEMBER(constructAlternatingForce); extern "C" void k3_00873750(x32::Cpu& c) { k3a_00873750(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

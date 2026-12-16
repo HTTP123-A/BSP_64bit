@@ -1,6 +1,7 @@
 // xai9ddcc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9ddcc0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9ddcc0e {
 namespace {
@@ -1531,6 +1532,10 @@ x32::Rep rows[] = {
     {0x9E4330, "auto_ai", "ShipAi_NavigationBlockConstruct", GAME_MEMBER(ShipAi_NavigationBlockConstruct)},
     {0x9E4920, "auto_ai", "function_9E4920", GAME_MEMBER(function_9E4920)},
 };
+extern "C" const x32::Fn k3a_009DFCB0 = GAME_MEMBER(ShipAi_NavigationBlockSeedDefaults); extern "C" void k3_009DFCB0(x32::Cpu& c) { k3a_009DFCB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E0130 = GAME_MEMBER(Unknown_Dtor); extern "C" void k3_009E0130(x32::Cpu& c) { k3a_009E0130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E0270 = GAME_MEMBER(ShipAi_HullPreStep); extern "C" void k3_009E0270(x32::Cpu& c) { k3a_009E0270(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E3330 = GAME_MEMBER(ShipAiPathSearch_ExpandEdge); extern "C" void k3_009E3330(x32::Cpu& c) { k3a_009E3330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

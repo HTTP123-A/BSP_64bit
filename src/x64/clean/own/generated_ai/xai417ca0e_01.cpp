@@ -1,6 +1,7 @@
 // xai417ca0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai417ca0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai417ca0e {
 namespace {
@@ -534,6 +535,18 @@ x32::Rep rows[] = {
     {0x41B120, "auto_ai", "AvoidZone_DistanceWithinSlack", GAME_MEMBER(AvoidZone_DistanceWithinSlack)},
     {0x41B4E0, "auto_ai", "AvoidZoneGroup_SegmentHitThunk", GAME_MEMBER(AvoidZoneGroup_SegmentHitThunk)},
 };
+extern "C" const x32::Fn k3a_00417CA0 = GAME_MEMBER(AvoidZoneManager_GroupForLayerOrCreate); extern "C" void k3_00417CA0(x32::Cpu& c) { k3a_00417CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00417E40 = GAME_MEMBER(AvoidZoneManager_ZoneContainingPoint); extern "C" void k3_00417E40(x32::Cpu& c) { k3a_00417E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00417E60 = GAME_MEMBER(AvoidZoneManager_PushOutForLayer); extern "C" void k3_00417E60(x32::Cpu& c) { k3a_00417E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00417E90 = GAME_MEMBER(AvoidZoneManager_SegmentHit); extern "C" void k3_00417E90(x32::Cpu& c) { k3a_00417E90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00417EF0 = GAME_MEMBER(AvoidZoneManager_SegmentHitPoint); extern "C" void k3_00417EF0(x32::Cpu& c) { k3a_00417EF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004192E0 = GAME_REGISTERS(Vector2f_Normalize); extern "C" void k3_004192E0(x32::Cpu& c) { k3a_004192E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00419AB0 = GAME_REGISTERS(Segment2f_PointDistance); extern "C" void k3_00419AB0(x32::Cpu& c) { k3a_00419AB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00419FA0 = GAME_MEMBER(AvoidZoneSegmentList_SetLayerAndClear); extern "C" void k3_00419FA0(x32::Cpu& c) { k3a_00419FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041A540 = GAME_MEMBER(AvoidZone_ClipWorldBoundsAndRebuildCorners); extern "C" void k3_0041A540(x32::Cpu& c) { k3a_0041A540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041B120 = GAME_MEMBER(AvoidZone_DistanceWithinSlack); extern "C" void k3_0041B120(x32::Cpu& c) { k3a_0041B120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041B4E0 = GAME_MEMBER(AvoidZoneGroup_SegmentHitThunk); extern "C" void k3_0041B4E0(x32::Cpu& c) { k3a_0041B4E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004195D0 = GAME_CDECL(function_4195D0); extern "C" void k3_004195D0(x32::Cpu& c) { k3a_004195D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

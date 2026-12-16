@@ -1,6 +1,7 @@
 // xships519340e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships519340e_types.h"
 
 namespace game::xships519340e {
@@ -22,8 +23,8 @@ inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self)
 inline s32 HudWeaponGroupScreen_HideSlotWidgets(Word self) { return call<s32>(0x5452F0, self); }
 inline s32 HudWeaponGroupScreen_Suspend(Word self) { return call<s32>(0x545360, self); }
 inline s32 HudShipScreen45_ApplyUnit(Word self) { return call<s32>(0x64AE20, self); }
-inline s32 InGameInterface_LeaveUnitRequestLevel(Word self) { return call<s32>(0x68AB30, self); }
-inline s32 InGameInterface_CollapseOverlays(Word self, Word a1, Word a2) { return call<s32>(0x68AB80, self, {a1, a2}); }
-inline s32 WarningManager_DispatchRepairChannel(Word self, Word a1, Word a2) { return call<s32>(0x983C10, self, {a1, a2}); }
+inline s32 InGameInterface_LeaveUnitRequestLevel(Word self) { return callVia<s32>(k3_0068AB30, 0x68AB30, self); }
+inline s32 InGameInterface_CollapseOverlays(Word self, Word a1, Word a2) { return callVia<s32>(k3_0068AB80, 0x68AB80, self, {a1, a2}); }
+inline s32 WarningManager_DispatchRepairChannel(Word self, Word a1, Word a2) { return callVia<s32>(k3_00983C10, 0x983C10, self, {a1, a2}); }
 }
 }

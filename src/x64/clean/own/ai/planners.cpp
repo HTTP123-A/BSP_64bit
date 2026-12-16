@@ -1,5 +1,6 @@
 // planners.cpp - what all planners have in common: their groups, how they begin and end, the simple ones, and asking for new units.
 #include "judgement.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "planners.h"
 #include <vector>
 
@@ -214,6 +215,8 @@ x32::Rep rows[] = {
     {0xA25B90, "ai_rules", "quickSpawn", GAME_MEMBER(quickSpawn)},
     {0xA26510, "ai_rules", "planSiege", GAME_MEMBER(planSiege)},
 };
+extern "C" const x32::Fn k3a_00A1A720 = GAME_MEMBER(orderCapture); extern "C" void k3_00A1A720(x32::Cpu& c) { k3a_00A1A720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A22750 = GAME_MEMBER(claimGroup); extern "C" void k3_00A22750(x32::Cpu& c) { k3a_00A22750(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

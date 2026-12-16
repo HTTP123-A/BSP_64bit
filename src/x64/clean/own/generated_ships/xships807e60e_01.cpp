@@ -1,6 +1,7 @@
 // xships807e60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships807e60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships807e60e {
 namespace {
@@ -67,6 +68,8 @@ x32::Rep rows[] = {
     {0x808230, "auto_ships", "SensorTableRow_Destruct", GAME_MEMBER(SensorTableRow_Destruct)},
     {0x808C20, "auto_ships", "TMPL_RefPtrArray_Resize", GAME_MEMBER(TMPL_RefPtrArray_Resize)},
 };
+extern "C" const x32::Fn k3a_00807E60 = GAME_MEMBER(SensorGuiRangeList_Resize); extern "C" void k3_00807E60(x32::Cpu& c) { k3a_00807E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00808C20 = GAME_MEMBER(TMPL_RefPtrArray_Resize); extern "C" void k3_00808C20(x32::Cpu& c) { k3a_00808C20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

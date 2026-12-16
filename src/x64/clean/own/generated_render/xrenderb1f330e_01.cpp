@@ -1,6 +1,7 @@
 // xrenderb1f330e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb1f330e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb1f330e {
 namespace {
@@ -204,6 +205,10 @@ x32::Rep rows[] = {
     {0xB22360, "auto_render", "RendererRecordGuard_DestroyBase", GAME_MEMBER(RendererRecordGuard_DestroyBase)},
     {0xB22940, "auto_render", "RendererRecords20_Reserve", GAME_MEMBER(RendererRecords20_Reserve)},
 };
+extern "C" const x32::Fn k3a_00B1F850 = GAME_MEMBER(Viewport_Construct); extern "C" void k3_00B1F850(x32::Cpu& c) { k3a_00B1F850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F9F0 = GAME_MEMBER(FrameTargets_ResizeRecords); extern "C" void k3_00B1F9F0(x32::Cpu& c) { k3a_00B1F9F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B20C50 = GAME_MEMBER(Platform_IsActiveAndFocused); extern "C" void k3_00B20C50(x32::Cpu& c) { k3a_00B20C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B22940 = GAME_MEMBER(RendererRecords20_Reserve); extern "C" void k3_00B22940(x32::Cpu& c) { k3a_00B22940(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

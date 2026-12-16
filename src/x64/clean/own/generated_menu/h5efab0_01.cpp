@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h5efab0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5efab0 {
 namespace {
@@ -37,6 +38,7 @@ void OptionsScreen_ResetToDefaults(OptionsScreen* self) {
 x32::Rep rows[] = {
     {0x5EFAB0, "auto_menu", "OptionsScreen_ResetToDefaults", GAME_MEMBER(OptionsScreen_ResetToDefaults)},
 };
+extern "C" const x32::Fn k3a_005EFAB0 = GAME_MEMBER(OptionsScreen_ResetToDefaults); extern "C" void k3_005EFAB0(x32::Cpu& c) { k3a_005EFAB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

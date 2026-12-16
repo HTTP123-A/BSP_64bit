@@ -1,6 +1,7 @@
 // xnetwork5e1cf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork5e1cf0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xnetwork5e1cf0e {
@@ -1597,6 +1598,8 @@ x32::Rep rows[] = {
     {0x5E9BE0, "auto_network", "MultiMainMenuScreen_UpdateSessionList", GAME_MEMBER(MultiMainMenuScreen_UpdateSessionList)},
     {0x5EA810, "auto_network", "MultiSessionBrowser_ReleaseQos", GAME_MEMBER(MultiSessionBrowser_ReleaseQos)},
 };
+extern "C" const x32::Fn k3a_005E21B0 = GAME_MEMBER(LobbySettings_StepOption); extern "C" void k3_005E21B0(x32::Cpu& c) { k3a_005E21B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005E3290 = GAME_MEMBER(MultiGameLobbyScreen_Construct); extern "C" void k3_005E3290(x32::Cpu& c) { k3a_005E3290(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

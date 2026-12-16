@@ -1,6 +1,7 @@
 // xnetwork772020e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork772020e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork772020e {
 namespace {
@@ -293,6 +294,12 @@ x32::Rep rows[] = {
     {0x772990, "auto_network", "Session_ReceiveEndScene", GAME_MEMBER(Session_ReceiveEndScene)},
     {0x772A40, "auto_network", "Session_ClientSendLocalScore", GAME_MEMBER(Session_ClientSendLocalScore)},
 };
+extern "C" const x32::Fn k3a_007722E0 = GAME_MEMBER(Session_ReceiveChat); extern "C" void k3_007722E0(x32::Cpu& c) { k3a_007722E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00772390 = GAME_MEMBER(Session_BroadcastSceneIndex); extern "C" void k3_00772390(x32::Cpu& c) { k3a_00772390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00772430 = GAME_MEMBER(Session_BroadcastSubScene); extern "C" void k3_00772430(x32::Cpu& c) { k3a_00772430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00772710 = GAME_MEMBER(Session_ClientCheckSceneLoad); extern "C" void k3_00772710(x32::Cpu& c) { k3a_00772710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00772990 = GAME_MEMBER(Session_ReceiveEndScene); extern "C" void k3_00772990(x32::Cpu& c) { k3a_00772990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00772A40 = GAME_MEMBER(Session_ClientSendLocalScore); extern "C" void k3_00772A40(x32::Cpu& c) { k3a_00772A40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,13 +1,13 @@
 # player.py - G2 prototype (docs/proposals/g2_one_tree.md): builds the PLAYER boot.exe and bsp_r4.dll from this repository alone, with exactly the commands,
 # flags and link order that autotrain's xbuild (autotrain/compile_tree.py + autotrain/build.py link) used for B10.11, then compares with the freeze of the same tree (B10.13 = train G20).
-#   python -B tools/build/player.py [--jobs 8] [guest] [core] [stage] [overlay] [modules] [runtime] [lib] [link] [renderer] [compare]   (no step = all)
+#   python -B tools/build/player.py [--jobs 8] [guest] [core] [stage] [overlay] [modules] [runtime] [lib] [renderer] [link] [compare]   (no step = all)
 # Inputs (all inside the repository; out/prebuilt only holds env64.txt, the MSVC environment):
 #   src/x64             = auto/B1013 3754c05f9 (B10.13) merged with history (step B, g2b); holds clean/own, clean/port.py, runtime, eh, imports, d3d9,
 #                         patches, boot, renderer. G2_TREE=vendor/autotrain_x G2_REF=G17 rebuilds B10.11 from the old archive copy (auto/X 207a4e870)
 #   vendor/bsp_src/src  = world_readers_x64 25d6bca (the BSP_SRC that port.py turns into clean/gen_src)
 #   vendor/src32/src    = 05203d8 (BSP_SRC32: ocean + shared, read by renderer/build.py)
 #   guest               = tools/lifter/patches/image.py -> out/bsp_guest.exe (= 0d5fa0cd..); reads the game's exe BSP_GAME_EXE (default assets/ref/bsp_hybrid.exe)
-#   core                = tools/build/core_c.py gen compile lib -> game_core.lib (= d16f2960.. member by member: TRAIN3 files + the class-42 g_900)
+#   core                = tools/build/core_c.py gen k2 compile lib -> game_core.lib (d16f2960.. sources minus the 27,815 K2 dead functions = the K2 lib of B10.16/B10.17)
 #   out/prebuilt        = env64.txt (MSVC 14.44.35207, SDK 10.0.26100.0)
 # Everything is written under out/player. The staged tree has a path of the same length as the reference tree, so the one __FILE__ string that ends up in
 # boot.exe (gen_src/dll/features/subai.cpp) has the same length and every later byte keeps its place.
@@ -23,7 +23,7 @@ def ref_pdb():
 OUT = REPO + '/out/player'; T = OUT + '/tree'; T += '_' * (len(REF_TREE) - len(T)); assert len(T) == len(REF_TREE)
 FREEZE = OUT + '/freeze'
 args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args else 8; J = min(J, 8)
-STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'link', 'renderer', 'compare']
+STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['names', 'abi', 'guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link', 'compare']
 HIDDEN, IDLE, LOW = 0x08000000, 0x40, 0x4000
 SLOTS = threading.Semaphore(J)
 def log(*a):
@@ -56,7 +56,7 @@ def guest():
 
 def core():
     """game_core.lib from tools/lifter (tools/build/core_c.py: gen_all + gen_more, compile with the GEN flags, lib); objects are kept when unchanged"""
-    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/core_c.py', '--jobs', str(J), 'gen', 'compile', 'lib', 'compare'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/core_c.py', '--jobs', str(J), 'gen', 'k2', 'compile', 'lib', 'compare'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('core', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-900:]); r.returncode and sys.exit('core_c.py failed')
 
 def port_module():
@@ -66,6 +66,21 @@ def port_module():
     return port
 
 # ---- the compiler, as autotrain/cache.py ran it (command unchanged, /sourceDependencies added in front) but without the shared cache
+_fsha = {}
+def file_sha(p):
+    """sha1 of a file, remembered per (path, size, mtime) for this run"""
+    try: st = os.stat(p)
+    except OSError: return 'missing'
+    k = (p.lower(), st.st_size, st.st_mtime_ns)
+    if k not in _fsha: _fsha[k] = hashlib.sha1(open(p, 'rb').read()).hexdigest()
+    return _fsha[k]
+def deps_sha(note):
+    """the headers (and pch) one compile read, from cl's /sourceDependencies note: their contents now"""
+    try: d = json.load(open(note))['Data']
+    except (OSError, ValueError, KeyError): return None
+    files = sorted(set(d.get('Includes', [])) | ({d['PCH']} if d.get('PCH') else set()))
+    return hashlib.sha1('\0'.join(f + '=' + file_sha(f) for f in files).encode()).hexdigest()
+STATS = {'cached': 0, 'ran': 0}                                        # compile_cmd: cl runs saved / done
 class Result:
     def __init__(s, code, out=b'', err=b''): s.returncode, s.stdout, s.stderr = code, out, err
 def compile_cmd(command, cwd, env):
@@ -76,11 +91,27 @@ def compile_cmd(command, cwd, env):
         src = next(c for c in command[1:] if c.lower().endswith(('.cpp', '.asm')) and c[0] != '/'); src = src if os.path.isabs(src) else os.path.join(cwd, src)
         key = hashlib.sha1((key + '\0' + hashlib.sha1(open(src, 'rb').read()).hexdigest()).encode()).hexdigest()
         o = obj if os.path.isabs(obj) else os.path.join(cwd, obj)
-        if os.path.exists(o) and os.path.exists(o + '.key') and open(o + '.key').read() == key: return Result(0)
-    real = command[:1] + (['/sourceDependencies', os.path.join(OUT, 'notes', key + '.json')] if command[0].lower().endswith('cl.exe') and not text_only else []) + command[1:]
+        # .key = command + source text, then the headers the last compile read (a header-only change, e.g. K3's *_calls.h, must recompile)
+        if os.path.exists(o) and os.path.exists(o + '.key'):
+            old = open(o + '.key').read().split('\n')
+            if old[0] == key and len(old) > 1 and old[1] == (deps_sha(os.path.join(OUT, 'notes', key + '.json')) or 'no-notes'): STATS['cached'] += 1; return Result(0)
+    pre = None                                                           # 16/12: the /E text of a module (port.py entries) is kept too: same command + source + headers = no cl run
+    if text_only and command[0].lower().endswith('cl.exe'):
+        src = next((c for c in command[1:] if c.lower().endswith('.cpp') and c[0] != '/'), None)
+        if src:
+            src = src if os.path.isabs(src) else os.path.join(cwd, src)
+            key = hashlib.sha1((key + '\0E\0' + hashlib.sha1(open(src, 'rb').read()).hexdigest()).encode()).hexdigest(); pre = os.path.join(OUT, 'pre', key)
+            if os.path.exists(pre + '.txt') and os.path.exists(pre + '.key') and open(pre + '.key').read() == (deps_sha(os.path.join(OUT, 'notes', key + '.json')) or 'none'):
+                STATS['cached'] += 1; return Result(0, open(pre + '.txt', 'rb').read())
+    real = command[:1] + (['/sourceDependencies', os.path.join(OUT, 'notes', key + '.json')] if command[0].lower().endswith('cl.exe') else []) + command[1:]
     os.makedirs(OUT + '/notes', exist_ok=True)
     with SLOTS: r = subprocess.run(real, cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, creationflags=HIDDEN | IDLE)
-    if not text_only and obj and not r.returncode: open((obj if os.path.isabs(obj) else os.path.join(cwd, obj)) + '.key', 'w').write(key)
+    STATS['ran'] += 1
+    if not text_only and obj and not r.returncode:
+        open((obj if os.path.isabs(obj) else os.path.join(cwd, obj)) + '.key', 'w').write(key + '\n' + (deps_sha(os.path.join(OUT, 'notes', key + '.json')) or 'no-notes'))
+    d = deps_sha(os.path.join(OUT, 'notes', key + '.json')) if pre else None   # kept only with a header list: without it a header change could not be seen
+    if pre and d and not r.returncode and r.stdout:
+        os.makedirs(os.path.dirname(pre), exist_ok=True); open(pre + '.txt', 'wb').write(r.stdout); open(pre + '.key', 'w').write(d)
     return Result(r.returncode, r.stdout, r.stderr)
 
 def modules(port):
@@ -111,7 +142,7 @@ def modules(port):
             if error: bad[name] = error; log('FAILED', name, error[:400])
             if n % 200 == 0: log('modules %d / %d, %.0f s' % (n, len(names), time.time() - t))
     json.dump({'bad': bad, 'pch': [p[1] for p in heads.values() if p]}, open(OUT + '/modules.json', 'w'), indent=1)
-    log('modules', len(port.MOD), 'units', len(names), 'failed', len(bad), 'pch', len(heads))
+    log('modules', len(port.MOD), 'units', len(names), 'failed', len(bad), 'pch', len(heads), 'cl runs', STATS['ran'], 'kept', STATS['cached'])
 
 def build_space():
     """the head of the vendored build.py (flags, tool, rt list, link line), as compile_tree.runtime() reads it"""
@@ -155,7 +186,35 @@ def link():
 def renderer():
     os.chdir(T); r = subprocess.run([sys.executable, '-B', 'renderer/build.py'], cwd=T, env=dict(os.environ, BSP_SRC32=OUT + '/src32'), capture_output=True, creationflags=HIDDEN | IDLE)
     log('renderer code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace')[-600:])
-    if not r.returncode: shutil.copy2(T + '/renderer/bsp_r4.dll', FREEZE + '/bsp_r4.dll')
+    if r.returncode: sys.exit('renderer failed')
+    os.makedirs(FREEZE, exist_ok=True); shutil.copy2(T + '/renderer/bsp_r4.dll', FREEZE + '/bsp_r4.dll')
+
+def abi():
+    """fault sim B (tools/faultsim/abi): abi_check.py, strict by default (FS_ABI_STRICT=0 = report only): a CERTAIN layout row not in baseline.tsv stops the build"""
+    strict = os.environ.get('FS_ABI_STRICT', '1') != '0'
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/faultsim/abi/abi_check.py', '--out', REPO + '/out/abi_check.tsv'] + (['--strict'] if strict else []), cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('abi code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('abi_check.py --strict failed: see out/abi_check.tsv')
+
+def names():
+    """tools/build/exe_names.py check (lane E): headers made from exe.tsv are current, no new raw game addresses in src/game or src/x64/clean/own"""
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/exe_names.py', 'check'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('names code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])
+    if r.returncode: sys.exit('exe_names.py check failed')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/inputs_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('inputs code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # IC_ numbers once each, ours match Inputs.lua
+    if r.returncode: sys.exit('inputs_check.py failed')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/k3_names_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('k3 names', r.returncode, r.stdout.decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('k3_names_check.py failed')
+
+def films():
+    """bink64.dll (LGPL, the film decoder) from imports/films/bink64 (ffmpeg files + glue): build_bink64.py in the staged tree -> freeze"""
+    d = T + '/imports/films/bink64'; dll = FREEZE + '/bink64.dll'
+    src = [f for f in glob.glob(d + '/**/*', recursive=True) if os.path.isfile(f) and not f.endswith('.dll')]
+    if os.path.exists(dll) and os.path.getmtime(dll) > max(os.path.getmtime(f) for f in src): log('films: bink64.dll up to date'); return
+    r = subprocess.run([sys.executable, '-B', d + '/build_bink64.py'], cwd=T, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('films code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace')[-400:])
+    if r.returncode: sys.exit('bink64 failed')
+    os.makedirs(FREEZE, exist_ok=True); shutil.copy2(d + '/bink64.dll', dll)
 
 # ---- comparison with the B10.11 freeze
 def pe_mask(b):
@@ -199,6 +258,8 @@ def compare():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); log('steps', STEPS, 'jobs', J)
+    if 'names' in STEPS: names()
+    if 'abi' in STEPS: abi()
     if 'guest' in STEPS: guest()
     if 'core' in STEPS: core()
     if 'stage' in STEPS: stage()
@@ -207,6 +268,7 @@ if __name__ == '__main__':
     if 'modules' in STEPS: modules(port)
     if 'runtime' in STEPS: runtime()
     if 'lib' in STEPS: lib(port)
+    if 'renderer' in STEPS: renderer()     # before the link: boot.exe links renderer/bsp_r4static.lib (G6.3)
+    if 'films' in STEPS: films()
     if 'link' in STEPS: link()
-    if 'renderer' in STEPS: renderer()
     if 'compare' in STEPS: compare()

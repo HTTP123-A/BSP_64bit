@@ -1,6 +1,7 @@
 // xnetwork6e1930e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetwork6e1930e_types.h"
 
 namespace game::xnetwork6e1930e {
@@ -22,8 +23,8 @@ inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(
 inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x42D2E0, self, edx_, {a1, a2}); }
 inline s32 Projectile_BindOwner(Word self, Word a1) { return call<s32>(0x6E6BB0, self, {a1}); }
 inline Ref<Object_5>* BulletClass_AcquireAndFinalise(Word self, Word edx_) { return callRegisters<Ref<Object_5>*>(0x6EAFE0, self, edx_); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
-inline s32 Transform_SetIdentity(Word self, Word a1) { return call<s32>(0x75B500, self, {a1}); }
-inline s32 SimObject_RunFixedSteps_Provisional(Word self, Word a1) { return call<s32>(0x8746A0, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
+inline s32 Transform_SetIdentity(Word self, Word a1) { return callVia<s32>(k3_0075B500, 0x75B500, self, {a1}); }
+inline s32 SimObject_RunFixedSteps_Provisional(Word self, Word a1) { return callVia<s32>(k3_008746A0, 0x8746A0, self, {a1}); }
 }
 }

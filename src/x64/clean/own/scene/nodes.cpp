@@ -1,5 +1,6 @@
 // nodes.cpp - the tree of the scene: nodes with place and size, their groups and animation, looking them up by name, copying them, and the roots of a scene.
 #include "nodes.h"
+#include "../shared/mesh_streams.h"
 #include "game_calls.h"
 #include <cmath>
 
@@ -187,7 +188,7 @@ void setBindingRoom(SkinModel* self, s32 count) { call(kSetBindingRoom, &self->b
 
 // ---- size of a mesh, found from its vertices when it is first asked for
 struct VertexStream { u32 table; };
-struct MeshParts { u8 a[0x64]; Ref<VertexStream> streams[6]; s32 streamCount; u8 b[0x14]; u8 sizeKnown; u8 c[3]; Box size; };
+struct MeshParts { u8 a[0x64]; Ref<VertexStream> streams[limits::kInlineVertexStreams]; s32 streamCount; u8 b[0x14]; u8 sizeKnown; u8 c[3]; Box size; };   // streams: mesh_streams
 static_assert(offsetof(MeshParts, streamCount) == 0x7C && offsetof(MeshParts, size) == 0x98);
 void findMeshSize(MeshParts* self) {
     constexpr int kPosition = 0, kThreeFloats = 2;
@@ -195,7 +196,8 @@ void findMeshSize(MeshParts* self) {
     constexpr float kFarOut = 1.0e11f;
     Box size{{kFarOut, kFarOut, kFarOut}, {-kFarOut, -kFarOut, -kFarOut}};
     for (s32 i = 0; i < self->streamCount; ++i) {
-        VertexStream* stream = self->streams[i].get();
+        auto* stream = reinterpret_cast<VertexStream*>(mesh_streams::at(self, i));
+        if (!stream) continue;
         const u32 layout = callVirtual(stream, 9);
         if (call(kVertexPartType, layout, {kPosition, 0}) != kThreeFloats) continue;
         const s32 bytes = *x32::gp<s32>(layout + 0xCC), offset = call<s32>(kStreamPartOffset, layout, {kPosition, 0});

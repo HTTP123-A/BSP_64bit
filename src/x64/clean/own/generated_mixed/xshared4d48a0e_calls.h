@@ -1,6 +1,7 @@
 // xshared4d48a0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xshared4d48a0e_types.h"
 
 namespace game::xshared4d48a0e {
@@ -28,6 +29,6 @@ inline s32 RenderAliasList_InsertRange(Word self, Word a1, Word a2, Word a3, Wor
 inline s32 STL_ParticipantPairList_InsertCopiesAtBegin(Word self, Word a1, Word a2) { return call<s32>(0x4D2920, self, {a1, a2}); }
 inline Object_10* function_4D3CD0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_10*>(0x4D3CD0, self, {a1, a2, a3, a4}); }
 inline s32 Game_SetUserPresenceContextForMode(Word self) { return call<s32>(0x4D8000, self); }
-inline s32 Session_BroadcastGameClosed(Word self, Word a1) { return call<s32>(0x7728B0, self, {a1}); }
+inline s32 Session_BroadcastGameClosed(Word self, Word a1) { return callVia<s32>(k3_007728B0, 0x7728B0, self, {a1}); }
 }
 }

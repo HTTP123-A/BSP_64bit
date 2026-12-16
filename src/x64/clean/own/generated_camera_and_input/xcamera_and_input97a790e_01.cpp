@@ -1,6 +1,7 @@
 // xcamera_and_input97a790e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input97a790e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input97a790e {
 namespace {
@@ -487,6 +488,11 @@ x32::Rep rows[] = {
     {0xA91570, "auto_camera_and_input", "NativeInputBackendGroups_Construct", GAME_MEMBER(NativeInputBackendGroups_Construct)},
     {0xA91620, "auto_camera_and_input", "InputBackend_ActivateDeviceSlot_Provisional", GAME_MEMBER(InputBackend_ActivateDeviceSlot_Provisional)},
 };
+extern "C" const x32::Fn k3a_00A900F0 = GAME_MEMBER(InputDeviceTable_ResetSlots); extern "C" void k3_00A900F0(x32::Cpu& c) { k3a_00A900F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A904E0 = GAME_MEMBER(InputDeviceTable_AttachDevice); extern "C" void k3_00A904E0(x32::Cpu& c) { k3a_00A904E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A90E00 = GAME_MEMBER(NativeInputBackendGroups_Destroy); extern "C" void k3_00A90E00(x32::Cpu& c) { k3a_00A90E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A91570 = GAME_MEMBER(NativeInputBackendGroups_Construct); extern "C" void k3_00A91570(x32::Cpu& c) { k3a_00A91570(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A91620 = GAME_MEMBER(InputBackend_ActivateDeviceSlot_Provisional); extern "C" void k3_00A91620(x32::Cpu& c) { k3a_00A91620(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

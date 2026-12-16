@@ -1,6 +1,7 @@
 // xeffectsb2ffe0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb2ffe0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb2ffe0e {
 namespace {
@@ -367,6 +368,10 @@ x32::Rep rows[] = {
     {0xB46950, "auto_effects", "MaterialEffect_LoadShaderVariants", GAME_MEMBER(MaterialEffect_LoadShaderVariants)},
     {0xB469A0, "auto_effects", "MaterialEffect_Reload", GAME_MEMBER(MaterialEffect_Reload)},
 };
+extern "C" const x32::Fn k3a_00B407A0 = GAME_MEMBER(MaterialEffect_Construct); extern "C" void k3_00B407A0(x32::Cpu& c) { k3a_00B407A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B41B10 = GAME_MEMBER(MaterialEffect_ReleaseOwnedMembers); extern "C" void k3_00B41B10(x32::Cpu& c) { k3a_00B41B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B45E00 = GAME_MEMBER(MaterialEffect_BuildSecondaryPass); extern "C" void k3_00B45E00(x32::Cpu& c) { k3a_00B45E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B46950 = GAME_MEMBER(MaterialEffect_LoadShaderVariants); extern "C" void k3_00B46950(x32::Cpu& c) { k3a_00B46950(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h498790_types.h"
 
 namespace game::h498790 {
@@ -10,6 +11,6 @@ inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, se
 inline s32 NumberList_Append(Word self, Word a1) { return call<s32>(0x442190, self, {a1}); }
 inline s32 Matrix_SetRotationFromEuler(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x467050, self, {a1, a2, a3}); }
 inline s32 WeightedIndex_PickBySeed(Word self, Word edx_) { return callRegisters<s32>(0x480A90, self, edx_); }
-inline s32 NumberList_Hash(Word self) { return call<s32>(0x484660, self); }
+inline s32 NumberList_Hash(Word self) { return callVia<s32>(k3_00484660, 0x484660, self); }
 }
 }

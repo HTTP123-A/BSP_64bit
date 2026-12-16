@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h7d03a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7d03a0 {
 namespace {
@@ -67,6 +68,7 @@ void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
 x32::Rep rows[] = {
     {0x7D03A0, "auto_planes", "PlaneUnitInstance_Destruct", GAME_MEMBER(PlaneUnitInstance_Destruct)},
 };
+extern "C" const x32::Fn k3a_007D03A0 = GAME_MEMBER(PlaneUnitInstance_Destruct); extern "C" void k3_007D03A0(x32::Cpu& c) { k3a_007D03A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

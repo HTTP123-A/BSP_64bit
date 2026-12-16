@@ -1,6 +1,7 @@
 // xeffectsbc51f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsbc51f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xeffectsbc51f0e {
@@ -542,6 +543,11 @@ x32::Rep rows[] = {
     {0xBC6F60, "auto_effects", "LightningModelPool_FreeThunk", GAME_MEMBER(LightningModelPool_FreeThunk)},
     {0xBC6F70, "auto_effects", "LightningModel_DeletingDestructor", GAME_MEMBER(LightningModel_DeletingDestructor)},
 };
+extern "C" const x32::Fn k3a_00BC54E0 = GAME_STDCALL(CloudRenderModelPool_AllocateThunk); extern "C" void k3_00BC54E0(x32::Cpu& c) { k3a_00BC54E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC54F0 = GAME_MEMBER(CloudRenderModel_Construct); extern "C" void k3_00BC54F0(x32::Cpu& c) { k3a_00BC54F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC6050 = GAME_STDCALL(CloudPlaneModelPool_AllocateThunk); extern "C" void k3_00BC6050(x32::Cpu& c) { k3a_00BC6050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC6060 = GAME_MEMBER(CloudPlaneModel_Construct); extern "C" void k3_00BC6060(x32::Cpu& c) { k3a_00BC6060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC6DF0 = GAME_MEMBER(LightningModelPool_Free); extern "C" void k3_00BC6DF0(x32::Cpu& c) { k3a_00BC6DF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

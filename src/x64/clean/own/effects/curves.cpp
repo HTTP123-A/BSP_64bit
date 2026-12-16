@@ -1,5 +1,6 @@
 // curves.cpp - see curves.h: reading the points of a curve, making its pieces, and looking values up.
 #include "curves.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../scene/pools.h"
 
 namespace effects {
@@ -279,6 +280,8 @@ x32::Rep rows[] = {
     {0x9242F0, "particle_curves", "takeFrom", GAME_MEMBER(takeFrom)},
     {0x924420, "particle_curves", "giveTo", GAME_MEMBER(giveTo)},
 };
+extern "C" const x32::Fn k3a_009242F0 = GAME_MEMBER(takeFrom); extern "C" void k3_009242F0(x32::Cpu& c) { k3a_009242F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00924420 = GAME_MEMBER(giveTo); extern "C" void k3_00924420(x32::Cpu& c) { k3a_00924420(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

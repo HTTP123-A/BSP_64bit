@@ -1,6 +1,7 @@
 // xaia0b420_lc1g_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xaia0b420_lc1g_types.h"
 
 namespace game::xaia0b420_lc1g {
@@ -22,7 +23,7 @@ inline s32 AiDebug_NameOrEmpty(Word self) { return call<s32>(0xA02010, self); }
 inline s32 function_A04B40(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA04B40, self, edx_, {a1}); }
 inline s32 function_A07B60(Word self, Word a1) { return call<s32>(0xA07B60, self, {a1}); }
 inline float Ai_TargetWeight(Word self, Word edx_, Word a1, Word a2) { return callFloatRegisters(0xA08460, self, edx_, {a1, a2}); }
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline u8 LuaObject_IsTable(Word self) { return call<u8>(0xB661B0, self); }
 inline Object_10* LuaObject_Assign(Word self, Word a1) { return call<Object_10*>(0xB67690, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67700, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }

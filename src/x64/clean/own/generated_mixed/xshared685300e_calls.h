@@ -1,6 +1,7 @@
 // xshared685300e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xshared685300e_types.h"
 
 namespace game::xshared685300e {
@@ -38,7 +39,7 @@ inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, s
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 CriticalSection_DestroyOwned(Word self) { return call<s32>(0x41CC80, self); }
+inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, 0x41CC80, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline s32 Win32_GetUserGeographyRegion() { return call<s32>(0x439100, 0); }
 inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(0x450540, self, {a1}); }
@@ -46,7 +47,7 @@ inline char* STL_CheckedFloatVector_InsertOne(Word self, Word a1, Word a2, Word 
 inline s32 String_ReplaceSubstrings(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x4CAD40, self, {a1, a2, a3}); }
 inline s32 Game_OnInitOnce(Word self, Word ebx_, Word a1) { return callWith<s32>(0x4DD5B0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline char* LogoSequence_AdvanceOrFinish(Word self) { return call<char*>(0x685070, self); }
-inline s32 ObserverDispatch_Slot0C(Word self, Word a1, Word a2) { return call<s32>(0x696120, self, {a1, a2}); }
+inline s32 ObserverDispatch_Slot0C(Word self, Word a1, Word a2) { return callVia<s32>(k3_00696120, 0x696120, self, {a1, a2}); }
 inline s32 GuiElement_ApplyHighlightPulse(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0x6DBAC0, self, edx_, {a1, a2, a3}); }
 }
 }

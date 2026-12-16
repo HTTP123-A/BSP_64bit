@@ -1,5 +1,6 @@
 // captain_gun_fight.cpp - a gun fight of the computer's captain: from the points of the gun ring to heading and throttle. A landing on the enemy's beach begins here too.
 #include "gun_ring.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
 namespace {
@@ -19,7 +20,7 @@ float roomAhead(RingSlot* slot, float seconds, float heading, bool passesRight, 
         const Point from = nearestWater(zones, mapPoint(positionOf(ship)), kClearance);
         const Point to = from + mapPoint(slot->direction) * (ramp(std::fabs(turn), 0.34906587f, 0.0f, 2.09439516f, 1.0f) * reach);
         Point hit;
-        if (call<bool>(0x41B4E0, zones, {&from, &to, &hit})) {
+        if (callVia<bool>(k3_0041B4E0, 0x41B4E0, zones, {&from, &to, &hit})) {
             slot->isBlocked = 1;
             slot->room = lengthOf(from - hit);
         }
@@ -141,7 +142,7 @@ void enterGunFight(GunFightState* state) {
     resetRing(&state->ring);
     state->untilLanding = 1.0f;
 }
-void leaveGunFight(GunFightState* state) { call(0x863780, fighting(state->task.brain->ship.get())->gunnery, {1}); }      // the gunners forget their targets
+void leaveGunFight(GunFightState* state) { callVia<u32>(k3_00863780, 0x863780, fighting(state->task.brain->ship.get())->gunnery, {1}); }      // the gunners forget their targets
 void steer(GunFightState* state) {
     ShipBrain* brain = state->task.brain.get();
     Navigation& navigation = brain->navigation;
@@ -149,7 +150,7 @@ void steer(GunFightState* state) {
     const float room = std::clamp((fighting(brain->ship.get())->range + 500.0f - ring.distance) * 2.0f, 0.0f, 1000.0f), heading = ring.steer;
     const Point goal = mapPoint(ring.goal);
     setGoal(&navigation, &goal, true, 0);
-    if (navigation.steering.mode != kGoToPointDirectly) navigation.unknown360 = navigation.unknown368 = 0.0f;
+    if (navigation.steering.mode != kGoToPointDirectly) navigation.unknown360 = navigation.reversePause = 0.0f;
     navigation.steering.heading = angleBetween(heading, 0.0f);
     navigation.steering.unknown08 = 0;
     navigation.steering.mode = kGoToPointDirectly;
@@ -157,11 +158,11 @@ void steer(GunFightState* state) {
 }
 void landTroops(Ship* ship, const Headquarters* base) {                      // a slow ship near the beach sends its boats
     constexpr float kSlow = 0.4f;                                            // of its speed
-    if (!carriesTroops(ship) || speedAhead(ship) >= kSlow * callFloat(0x80FC30, ship)) return;
+    if (!carriesTroops(ship) || speedAhead(ship) >= kSlow * callFloatVia(k3_0080FC30, 0x80FC30, ship)) return;
     const float reach = static_cast<float>(base->gunRange);
     if (squareOf(mapPoint(positionOf(ship)), mapPoint(positionOf(base))) >= reach * reach || !callVirtual<bool>(ship, 141, {base})) return;
     UnitMessage message;
-    sendMessage(ship, call<UnitMessage*>(0x64A820, &message), kHost);
+    sendMessage(ship, callVia<UnitMessage*>(k3_0064A820, 0x64A820, &message), kHost);
 }
 void landFormation(Ship* ship, const Headquarters* base) {
     const Formation* formation = ship->formation.get();
@@ -202,7 +203,7 @@ float wayHeading(Navigation* navigation, const Point* place, u8* passesRight, u8
     const Ship* ship = navigation->ship.get();
     Director* director = ship ? directorOf(ship) : nullptr;
     if (!director) return 0.0f;
-    const Target* target = call<const Target*>(0x71EB60, director);
+    const Target* target = callVia<const Target*>(k3_0071EB60, 0x71EB60, director);
     const Point way = mapPoint(target->isPlace ? target->place : nowhere()) - mapPoint(positionOf(ship));
     return dot(way, way) > kThere ? headingOf(way) : 0.0f;
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h89bef0_types.h"
 
 namespace game::h89bef0 {
@@ -23,9 +24,9 @@ inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Mat
 inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 Entity_SetWorldPoseMatrix(Word self, Word a1) { return call<s32>(0x741E90, self, {a1}); }
-inline Object_5* ObjectHandle_FromLuaTable(Word self) { return call<Object_5*>(0x888AA0, self); }
-inline s32 MissionEntity_Kill(Word self, Word a1) { return call<s32>(0x926D90, self, {a1}); }
+inline Object_5* ObjectHandle_FromLuaTable(Word self) { return callVia<Object_5*>(k3_00888AA0, 0x888AA0, self); }
+inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, 0x926D90, self, {a1}); }
 }
 }

@@ -1,5 +1,7 @@
 // resource_manager.cpp - the list of loaded model files and of the parsers that read them, the registry of generated resources.
 #include "../shared/memory.h"
+#include "../shared/mesh_streams.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include "resources.h"
 
@@ -85,7 +87,10 @@ void forgetAllNames(ResourceManager* self) {
     setRef(head->left, head); setRef(head->parent, head); setRef(head->right, head);
     tree.count = 0;
 }
-u32 loadWithOwnFiles(ResourceManager* self, u32 name) { return call(kLoad, self, {name, self->files}); }
+u32 loadWithOwnFiles(ResourceManager* self, u32 name) {                 // name: a String; the mesh code names it in its log lines
+    const mesh_streams::ReadingFile reading(x32::gp<const String>(name) ? x32::gp<const String>(name)->text() : nullptr);
+    return call(kLoad, self, {name, self->files});
+}
 
 // ---- registry of generated resources: a name and the object that makes the resource
 struct Registry { u32 table; NameTree factories; };
@@ -152,6 +157,9 @@ x32::Rep rows[] = {
     SINGLETON(0x928240, 0xF899FC, 8, 0x928080)
     SINGLETON(0xB3E730, 0x108FEDC, 8, 0xB61D50)
 };
+extern "C" const x32::Fn k3a_00B19E90 = GAME_MEMBER(createResource); extern "C" void k3_00B19E90(x32::Cpu& c) { k3a_00B19E90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B80A50 = GAME_MEMBER(registerParser); extern "C" void k3_00B80A50(x32::Cpu& c) { k3a_00B80A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B80D70 = GAME_MEMBER(loadWithOwnFiles); extern "C" void k3_00B80D70(x32::Cpu& c) { k3a_00B80D70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

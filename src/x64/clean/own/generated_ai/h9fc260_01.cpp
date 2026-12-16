@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9fc260_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9fc260 {
 namespace {
@@ -78,6 +79,7 @@ float BotPathLegManager_Altitude(BotPathLegManager* self, Plane* plane, Vec3* po
 x32::Rep rows[] = {
     {0x9FC260, "auto_ai", "BotPathLegManager_Altitude", GAME_MEMBER(BotPathLegManager_Altitude)},
 };
+extern "C" const x32::Fn k3a_009FC260 = GAME_MEMBER(BotPathLegManager_Altitude); extern "C" void k3_009FC260(x32::Cpu& c) { k3a_009FC260(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // strings.cpp - the functions of the game's string. A string owns a block of length + 1 bytes of the small block pool.
 #include "containers.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -289,6 +290,32 @@ x32::Rep rows[] = {
     {0xBD1CA0, "shared_strings", "buildUnsigned", GAME_MEMBER(buildInteger)},
     {0xBD1D90, "shared_strings", "buildFloat", GAME_MEMBER(buildFloat)},
 };
+extern "C" const x32::Fn k3a_0041DD20 = GAME_MEMBER(destroy); extern "C" void k3_0041DD20(x32::Cpu& c) { k3a_0041DD20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041E350 = GAME_MEMBER(assignText); extern "C" void k3_0041E350(x32::Cpu& c) { k3a_0041E350(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041E870 = GAME_MEMBER(constructText); extern "C" void k3_0041E870(x32::Cpu& c) { k3a_0041E870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425850 = GAME_MEMBER(equalsText); extern "C" void k3_00425850(x32::Cpu& c) { k3a_00425850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425BD0 = GAME_MEMBER(toInteger); extern "C" void k3_00425BD0(x32::Cpu& c) { k3a_00425BD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425E10 = GAME_MEMBER(append); extern "C" void k3_00425E10(x32::Cpu& c) { k3a_00425E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425F40 = GAME_MEMBER(assignString); extern "C" void k3_00425F40(x32::Cpu& c) { k3a_00425F40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425F80 = GAME_MEMBER(destroyBuilder); extern "C" void k3_00425F80(x32::Cpu& c) { k3a_00425F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00426060 = GAME_MEMBER(constructCopy); extern "C" void k3_00426060(x32::Cpu& c) { k3a_00426060(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00426500 = GAME_MEMBER(constructBuilder); extern "C" void k3_00426500(x32::Cpu& c) { k3a_00426500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00435C40 = GAME_MEMBER(equals); extern "C" void k3_00435C40(x32::Cpu& c) { k3a_00435C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00438E40 = GAME_MEMBER(duplicate); extern "C" void k3_00438E40(x32::Cpu& c) { k3a_00438E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00443D00 = GAME_STDCALL(isBefore); extern "C" void k3_00443D00(x32::Cpu& c) { k3a_00443D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00449AF0 = GAME_MEMBER(differs); extern "C" void k3_00449AF0(x32::Cpu& c) { k3a_00449AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00467CF0 = GAME_MEMBER(findLast); extern "C" void k3_00467CF0(x32::Cpu& c) { k3a_00467CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CACA0 = GAME_MEMBER(appendInteger); extern "C" void k3_004CACA0(x32::Cpu& c) { k3a_004CACA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005558F0 = GAME_MEMBER(erase); extern "C" void k3_005558F0(x32::Cpu& c) { k3a_005558F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00584110 = GAME_MEMBER(trimRight); extern "C" void k3_00584110(x32::Cpu& c) { k3a_00584110(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00585EB0 = GAME_MEMBER(trimLeft); extern "C" void k3_00585EB0(x32::Cpu& c) { k3a_00585EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006AF2B0 = GAME_MEMBER(concatFloat); extern "C" void k3_006AF2B0(x32::Cpu& c) { k3a_006AF2B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00781740 = GAME_MEMBER(appendFloat); extern "C" void k3_00781740(x32::Cpu& c) { k3a_00781740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD1A20 = GAME_MEMBER(buildString); extern "C" void k3_00BD1A20(x32::Cpu& c) { k3a_00BD1A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD1BB0 = GAME_MEMBER(buildInteger); extern "C" void k3_00BD1BB0(x32::Cpu& c) { k3a_00BD1BB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD1CA0 = GAME_MEMBER(buildInteger); extern "C" void k3_00BD1CA0(x32::Cpu& c) { k3a_00BD1CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043E9A0 = GAME_MEMBER(hasAt); extern "C" void k3_0043E9A0(x32::Cpu& c) { k3a_0043E9A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BCB80 = GAME_MEMBER(findLastOf); extern "C" void k3_004BCB80(x32::Cpu& c) { k3a_004BCB80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

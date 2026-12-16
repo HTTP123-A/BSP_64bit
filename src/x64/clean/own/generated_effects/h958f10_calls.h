@@ -1,9 +1,10 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h958f10_types.h"
 
 namespace game::h958f10 {
 
 namespace exe {
-inline s32 function_955030(Word a1, Word a2, Word a3) { return call<s32>(0x955030, 0, {a1, a2, a3}); }
+inline s32 function_955030(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00955030, 0x955030, 0, {a1, a2, a3}); }
 }
 }

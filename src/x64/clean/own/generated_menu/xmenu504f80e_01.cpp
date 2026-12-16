@@ -1,6 +1,7 @@
 // xmenu504f80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu504f80e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu504f80e {
@@ -260,6 +261,14 @@ x32::Rep rows[] = {
     {0x506270, "auto_menu", "AwardRecord_Construct", GAME_MEMBER(AwardRecord_Construct)},
     {0x506550, "auto_menu", "TacticalLibraryScreen_ShowCurrentEntryDetail", enter_506550},
 };
+extern "C" const x32::Fn k3a_00504F80 = GAME_STDCALL(function_504F80); extern "C" void k3_00504F80(x32::Cpu& c) { k3a_00504F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00504FF0 = GAME_STDCALL(function_504FF0); extern "C" void k3_00504FF0(x32::Cpu& c) { k3a_00504FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00505AA0 = GAME_STDCALL(function_505AA0); extern "C" void k3_00505AA0(x32::Cpu& c) { k3a_00505AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00505DE0 = GAME_MEMBER(function_505DE0); extern "C" void k3_00505DE0(x32::Cpu& c) { k3a_00505DE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00505EB0 = GAME_MEMBER(function_505EB0); extern "C" void k3_00505EB0(x32::Cpu& c) { k3a_00505EB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00505F10 = GAME_MEMBER(TMPL_Rec2C_CopyConstruct); extern "C" void k3_00505F10(x32::Cpu& c) { k3a_00505F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00506140 = GAME_MEMBER(TMPL_Rec2C_Assign); extern "C" void k3_00506140(x32::Cpu& c) { k3a_00506140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00506270 = GAME_MEMBER(AwardRecord_Construct); extern "C" void k3_00506270(x32::Cpu& c) { k3a_00506270(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

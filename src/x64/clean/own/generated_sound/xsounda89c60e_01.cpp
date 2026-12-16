@@ -1,6 +1,7 @@
 // xsounda89c60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda89c60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsounda89c60e {
 namespace {
@@ -72,6 +73,7 @@ x32::Rep rows[] = {
     {0xA89D00, "auto_sound", "SoundEvent_GetAudibility", GAME_MEMBER(SoundEvent_GetAudibility)},
     {0xA89DC0, "auto_sound", "SpatialSoundEvent_Construct", GAME_MEMBER(SpatialSoundEvent_Construct)},
 };
+extern "C" const x32::Fn k3a_00A89DC0 = GAME_MEMBER(SpatialSoundEvent_Construct); extern "C" void k3_00A89DC0(x32::Cpu& c) { k3a_00A89DC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

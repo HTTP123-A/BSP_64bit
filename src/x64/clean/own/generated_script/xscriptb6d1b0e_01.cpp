@@ -1,6 +1,7 @@
 // xscriptb6d1b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscriptb6d1b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscriptb6d1b0e {
 namespace {
@@ -116,6 +117,7 @@ x32::Rep rows[] = {
     {0xBD20A0, "auto_script", "String_SplitNonemptyOnByte", GAME_REGISTERS(String_SplitNonemptyOnByte)},
     {0xBD4270, "auto_script", "LuaStateOwner_Destruct", GAME_MEMBER(LuaStateOwner_Destruct)},
 };
+extern "C" const x32::Fn k3a_00BD20A0 = GAME_REGISTERS(String_SplitNonemptyOnByte); extern "C" void k3_00BD20A0(x32::Cpu& c) { k3a_00BD20A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

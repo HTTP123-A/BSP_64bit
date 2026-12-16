@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "haeafa0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::haeafa0 {
 namespace {
@@ -18,6 +19,7 @@ float function_AEAFA0(Object_1* self, const Object_2* first, const Object_2* sec
 x32::Rep rows[] = {
     {0xAEAFA0, "auto_scene", "function_AEAFA0", GAME_MEMBER(function_AEAFA0)},
 };
+extern "C" const x32::Fn k3a_00AEAFA0 = GAME_MEMBER(function_AEAFA0); extern "C" void k3_00AEAFA0(x32::Cpu& c) { k3a_00AEAFA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

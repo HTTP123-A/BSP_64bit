@@ -1,6 +1,7 @@
 // xshared43b2c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared43b2c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared43b2c0e {
 namespace {
@@ -170,6 +171,9 @@ x32::Rep rows[] = {
     {0x440580, "auto_mixed", "function_440580", GAME_MEMBER(function_440580)},
     {0x4407D0, "auto_mixed", "function_4407D0", GAME_STDCALL(function_4407D0)},
 };
+extern "C" const x32::Fn k3a_0043BF10 = GAME_MEMBER(function_43BF10); extern "C" void k3_0043BF10(x32::Cpu& c) { k3a_0043BF10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00440490 = GAME_MEMBER(function_440490); extern "C" void k3_00440490(x32::Cpu& c) { k3a_00440490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00440580 = GAME_MEMBER(function_440580); extern "C" void k3_00440580(x32::Cpu& c) { k3a_00440580(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

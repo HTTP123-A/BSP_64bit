@@ -1,21 +1,17 @@
 // kinds.cpp - "are you a ...?": every object and every class of the game answers for its own kind and for all kinds it is built on. Also names and numbers of kinds.
 // The game asks this more often than anything else, so each answer is one look into a set of bits.
 #include "../../shared/game.h"
+#include "../object_kinds.h"
 
 namespace weapons::kinds {
 using namespace game;
-enum Kind : s32 {
-    kEntity0, kEntity1, kEntity2, kDevice = 4, kUnit, kShip, kTorpedoBoat = 14, kPlane, kLevelBomber, kTorpedoBomber, kDiveBomber, kKamikaze = 23,
-    kGunBase = 30, kGun = 32, kFixedGun, kTurningGun, kRapidTurningGun, kSingleTurningGun, kBombRack, kMultipleBombRack, kDepthChargeRack, kCatapult,
-    kShot, kOrdnance, kTorpedo, kDepthCharge, kDummy, kDummyKamikaze = 47, kFlakShell = 50, kRocket
-};
 namespace {
 constexpr u64 setOf(std::initializer_list<s32> kinds) { u64 bits = 0; for (s32 kind : kinds) bits |= u64(1) << kind; return bits; }
 constexpr bool holds(u64 kinds, s32 kind) { return static_cast<u32>(kind) < 64 && (kinds >> kind & 1) != 0; }
 
 // what all guns, planes, ... are besides their own kind
-constexpr u64 kGunClass = setOf({kGun, kGunBase, kDevice}), kPlaneClass = setOf({kPlane, kUnit, kDevice}), kOrdnanceClass = setOf({kOrdnance, kShot});
-constexpr u64 kInWorld = setOf({kEntity2, kEntity1, kEntity0}), kOrdnanceThing = setOf({kOrdnance}) | kInWorld, kPlaneThing = kPlaneClass | kInWorld;
+constexpr u64 kGunClass = setOf({kGun, kGunBase, kDevice}), kPlaneClass = setOf({kPlane, kUnit, kDevice}), kOrdnanceClass = setOf({kBomb, kShot});
+constexpr u64 kInWorld = setOf({kInWorld2, kInWorld1, kInWorld0}), kOrdnanceThing = setOf({kBomb}) | kInWorld, kPlaneThing = kPlaneClass | kInWorld;
 
 struct Thing { u8 unknown00[0xC4]; s32 kind; };
 template <u64 KINDS> s32 classIs(s32 kind) { return holds(KINDS, kind); }
@@ -50,7 +46,7 @@ x32::Rep rows[] = {
     THING(0x6FCA80, "depthChargeIs", kOrdnanceThing | setOf({kDepthCharge})),
     THING(0x6FE050, "depthChargeRackIs", kGunClass | kInWorld | setOf({kTurningGun, kSingleTurningGun, kDepthChargeRack})),
     THING(0x6FEA30, "dummyKamikazeIs", kOrdnanceThing | setOf({kDummy, kDummyKamikaze})),
-    THING(0x70CB80, "flakShellIs", setOf({kFlakShell, kShot, kEntity0})),
+    THING(0x70CB80, "flakShellIs", setOf({kFlakShell, kShot, kInWorld0})),
     THING(0x80ACB0, "rocketIs", kOrdnanceThing | setOf({kRocket})),
     THING(0x856260, "torpedoIs", kOrdnanceThing | setOf({kTorpedo})),
     THING(0x857DC0, "torpedoBoatIs", kInWorld | setOf({kTorpedoBoat, kShip, kUnit, kDevice})),

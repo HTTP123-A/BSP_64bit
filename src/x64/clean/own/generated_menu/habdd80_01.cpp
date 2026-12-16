@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "habdd80_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::habdd80 {
 namespace {
@@ -24,6 +25,7 @@ void GuiCurve_SetTexture(GuiCurve* self, String* name) {
 x32::Rep rows[] = {
     {0xABDD80, "auto_menu", "GuiCurve_SetTexture", GAME_MEMBER(GuiCurve_SetTexture)},
 };
+extern "C" const x32::Fn k3a_00ABDD80 = GAME_MEMBER(GuiCurve_SetTexture); extern "C" void k3_00ABDD80(x32::Cpu& c) { k3a_00ABDD80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

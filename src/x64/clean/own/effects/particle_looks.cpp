@@ -1,5 +1,6 @@
 // particle_looks.cpp - the kinds of particles that are seen, as the particle files describe them: what all have in common, then sprites, streaks (axial), floating ones, models, tracers.
 #include "particle_kinds.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/geometry.h"
 #include <cstdio>
 
@@ -417,6 +418,10 @@ x32::Rep rows[] = {
     {0xB0A920, "particle_looks", "loadTracerPictures", GAME_MEMBER(loadTracerPictures)},
     {0xB0AD50, "particle_looks", "readTracer", GAME_MEMBER(readKind<TracerKind>)},
 };
+extern "C" const x32::Fn k3a_00AF3B50 = GAME_REGISTERS(nameOfPicture); extern "C" void k3_00AF3B50(x32::Cpu& c) { k3a_00AF3B50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B00880 = GAME_MEMBER(constructPicture); extern "C" void k3_00B00880(x32::Cpu& c) { k3a_00B00880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B00EE0 = GAME_MEMBER(appendPicture); extern "C" void k3_00B00EE0(x32::Cpu& c) { k3a_00B00EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B00F30 = GAME_MEMBER(clearPictures); extern "C" void k3_00B00F30(x32::Cpu& c) { k3a_00B00F30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

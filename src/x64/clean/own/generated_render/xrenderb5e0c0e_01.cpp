@@ -1,6 +1,7 @@
 // xrenderb5e0c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb5e0c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb5e0c0e {
 namespace {
@@ -356,6 +357,13 @@ x32::Rep rows[] = {
     {0xB5FD70, "auto_render", "function_B5FD70", GAME_MEMBER(function_B5FD70)},
     {0xB60F60, "auto_render", "VertexShader_CompileWithDiagnostics", enter_B60F60},
 };
+extern "C" const x32::Fn k3a_00B5E0C0 = GAME_MEMBER(RendererSurfaceSave_RunWorker); extern "C" void k3_00B5E0C0(x32::Cpu& c) { k3a_00B5E0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5E270 = GAME_MEMBER(RendererWorkerRecord_Construct); extern "C" void k3_00B5E270(x32::Cpu& c) { k3a_00B5E270(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5E2F0 = GAME_MEMBER(RendererWorkerRecord_Destroy); extern "C" void k3_00B5E2F0(x32::Cpu& c) { k3a_00B5E2F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5E380 = GAME_MEMBER(RendererSurfaceSave_AcquireProducerSurface); extern "C" void k3_00B5E380(x32::Cpu& c) { k3a_00B5E380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5E490 = GAME_MEMBER(RendererSurfaceSave_PublishFilename); extern "C" void k3_00B5E490(x32::Cpu& c) { k3a_00B5E490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5F9B0 = GAME_MEMBER(construct_native_pixel_shader); extern "C" void k3_00B5F9B0(x32::Cpu& c) { k3a_00B5F9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5FAF0 = GAME_MEMBER(construct_native_vertex_shader); extern "C" void k3_00B5FAF0(x32::Cpu& c) { k3a_00B5FAF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

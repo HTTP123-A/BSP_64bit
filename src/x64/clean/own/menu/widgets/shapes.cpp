@@ -1,5 +1,6 @@
 // shapes.cpp - lines, curves, sections of a circle, frames, models, layers, grids, clip boxes, buttons: making, deleting, properties and other short functions.
 #include "text_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -22,7 +23,7 @@ void lineAddPoint(Line* w, float x, float y) { const Vec2 point{x, y}; call(0x42
 struct Curve : Widget { GAP(EC, F8); Array<float> widths; GAP(104, 10C); Array<Vec2> points; GAP(118, 124); float unknown124, unknown128; GAP(12C, 140); };
 AT_OFFSET(Curve, points, 0x10C); AT_OFFSET(Curve, unknown124, 0x124);
 void curveLoaded(Curve* w) { widgetLoaded(w); w->isActive = 1; }
-void curveClear(Curve* w) { w->points.count = 0; call(0x818030, &w->widths, {0}); }
+void curveClear(Curve* w) { w->points.count = 0; callVia<u32>(k3_00818030, 0x818030, &w->widths, {0}); }
 void curveAdd(Curve* w, const Vec2* point, float width) { w->points.append(*point); w->widths.append(width); }
 void curveStart(Curve* w) {
     w->table = 0xD5C7F8;
@@ -101,7 +102,7 @@ void modelSetTransform(ModelWidget* w, const Vec3* turn, const Vec3* place) {
     w->place = *place;
     alignas(16) float matrix[16];
     const Vec3 position = w->place, zero{};
-    const u32 made = callRegisters(0xB64470, matrix, &zero, {&position, &w->turn});
+    const u32 made = callRegistersVia<u32>(k3_00B64470, 0xB64470, matrix, &zero, {&position, &w->turn});
     callVirtual(w->model.get(), 14, {made});
 }
 
@@ -159,7 +160,7 @@ Grid* gridConstruct(Grid* w) {
 }
 void gridDestroy(Grid* w) {
     w->table = 0xD5CE60;
-    call(0xACB9B0, w, {0});                                               // no cells
+    callVia<u32>(k3_00ACB9B0, 0xACB9B0, w, {0});                                               // no cells
     if (w->columns.first) {
         callRegisters(0xACA730, w->columns.first, w->columns.last, {&w->columns, w});
         game::release(w->columns.first.get());

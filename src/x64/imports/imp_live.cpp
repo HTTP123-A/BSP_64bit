@@ -64,7 +64,10 @@ DWORD WINAPI listener(void*) {   // own thread with a message-only window: the g
 }
 }
 void feed(const void* raw, bool inFront) { const RAWINPUT& r = *(const RAWINPUT*)raw; std::lock_guard l(g_mx); active(inFront); if (!inFront) return; ++g_events; if (r.header.dwType == RIM_TYPEKEYBOARD) { if (const u32 k = code(r.data.keyboard)) g_key[k].set(!(r.data.keyboard.Flags & RI_KEY_BREAK)); } else if (r.header.dwType == RIM_TYPEMOUSE) mouse(r.data.mouse); }
+static volatile bool g_hold;                                    // the profile screen of xlive has the keys and the mouse: the game sees nobody touch them
+void hold(bool on) { g_hold = on; }
 bool take(int device, void* out, u32 bytes, bool inFront) {
+    if (g_hold) inFront = false;
     std::lock_guard l(g_mx); active(inFront); u8* o = (u8*)out; memset(o, 0, bytes);
     if (device == 0) { for (u32 i = 0; i < 256; ++i) { const bool d = inFront && g_key[i].take(); if (!inFront) g_key[i].idle(); if (i < bytes) o[i] = d ? 0x80 : 0; } return inFront; }
     if (bytes < 16) return false; s32* p = (s32*)o; if (inFront) { p[0] = g_x; p[1] = g_y; p[2] = g_wheel; } g_x = g_y = g_wheel = 0;
@@ -88,7 +91,7 @@ std::mutex g_px; u64 g_next[4]; bool g_there[4];
 static_assert(sizeof(XINPUT_STATE) == 16 && sizeof(XINPUT_VIBRATION) == 4);   // the same in 32 bits
 u32 pad_get(u32 i, void* state) {
     if (!xi().get) return ERROR_DEVICE_NOT_CONNECTED; std::lock_guard l(g_px); const u64 t = GetTickCount64(); if (!g_there[i] && t < g_next[i]) return ERROR_DEVICE_NOT_CONNECTED;
-    const DWORD r = xi().get(i, (XINPUT_STATE*)state); const bool on = r == ERROR_SUCCESS; if (on != g_there[i]) glog("input: controller %u %s", i, on ? "connected" : "gone"); g_there[i] = on; if (!on) g_next[i] = t + 1000; return r;
+    const DWORD r = xi().get(i, (XINPUT_STATE*)state); const bool on = r == ERROR_SUCCESS; if (on && g_hold) memset(&((XINPUT_STATE*)state)->Gamepad, 0, sizeof(XINPUT_GAMEPAD)); if (on != g_there[i]) glog("input: controller %u %s", i, on ? "connected" : "gone"); g_there[i] = on; if (!on) g_next[i] = t + 1000; return r;
 }
 u32 pad_set(u32 i, void* vibration) { return xi().set && g_there[i] ? xi().set(i, (XINPUT_VIBRATION*)vibration) : ERROR_DEVICE_NOT_CONNECTED; }
 void pad_enable(bool on) { if (xi().enable) xi().enable(on); }

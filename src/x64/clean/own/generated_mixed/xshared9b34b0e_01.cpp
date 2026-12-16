@@ -1,6 +1,7 @@
 // xshared9b34b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared9b34b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared9b34b0e {
 namespace {
@@ -130,6 +131,8 @@ x32::Rep rows[] = {
     {0xAF0840, "auto_mixed", "function_AF0840", GAME_MEMBER(function_AF0840)},
     {0xAFF210, "auto_mixed", "NamedPointerListArray_Resize", GAME_MEMBER(NamedPointerListArray_Resize)},
 };
+extern "C" const x32::Fn k3a_00AA85B0 = GAME_MEMBER(function_AA85B0); extern "C" void k3_00AA85B0(x32::Cpu& c) { k3a_00AA85B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFF210 = GAME_MEMBER(NamedPointerListArray_Resize); extern "C" void k3_00AFF210(x32::Cpu& c) { k3a_00AFF210(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

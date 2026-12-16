@@ -1,6 +1,7 @@
 // xships92ca60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships92ca60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships92ca60e {
 namespace {
@@ -246,6 +247,10 @@ x32::Rep rows[] = {
     {0x92E250, "auto_ships", "transform_box", GAME_MEMBER(transform_box)},
     {0x92E5B0, "auto_ships", "UnitController_ApplyNetworkCorrection", GAME_MEMBER(UnitController_ApplyNetworkCorrection)},
 };
+extern "C" const x32::Fn k3a_0092E5B0 = GAME_MEMBER(UnitController_ApplyNetworkCorrection); extern "C" void k3_0092E5B0(x32::Cpu& c) { k3a_0092E5B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092CA60 = GAME_CDECL(function_92CA60); extern "C" void k3_0092CA60(x32::Cpu& c) { k3a_0092CA60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092CBA0 = GAME_CDECL(function_92CBA0); extern "C" void k3_0092CBA0(x32::Cpu& c) { k3a_0092CBA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092CD30 = GAME_CDECL(function_92CD30); extern "C" void k3_0092CD30(x32::Cpu& c) { k3a_0092CD30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

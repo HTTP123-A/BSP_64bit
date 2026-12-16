@@ -1,6 +1,7 @@
 // xscene8f0700e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8f0700e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8f0700e {
 namespace {
@@ -402,6 +403,15 @@ x32::Rep rows[] = {
     {0x8F2850, "auto_scene", "EnumSymbolMap_InsertWord", GAME_MEMBER(EnumSymbolMap_InsertWord)},
     {0x8F28F0, "auto_scene", "PropertyMap_InsertOrReplaceNode_Provisional", GAME_MEMBER(PropertyMap_InsertOrReplaceNode_Provisional)},
 };
+extern "C" const x32::Fn k3a_008F0700 = GAME_MEMBER(SceneProperty_AssignValueFrom); extern "C" void k3_008F0700(x32::Cpu& c) { k3a_008F0700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F0D80 = GAME_MEMBER(SceneEnumDecl_FindNameByValue); extern "C" void k3_008F0D80(x32::Cpu& c) { k3a_008F0D80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F0DF0 = GAME_MEMBER(SceneProperty_GetStringValue); extern "C" void k3_008F0DF0(x32::Cpu& c) { k3a_008F0DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F17E0 = GAME_MEMBER(EnumTable_InsertOrReplaceCEnum); extern "C" void k3_008F17E0(x32::Cpu& c) { k3a_008F17E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F18B0 = GAME_MEMBER(PropertyMap_RenameKey); extern "C" void k3_008F18B0(x32::Cpu& c) { k3a_008F18B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F2260 = GAME_MEMBER(ScenePropertyBag_Find); extern "C" void k3_008F2260(x32::Cpu& c) { k3a_008F2260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F23E0 = GAME_MEMBER(ScenePropertyBag_AssignExistingFrom); extern "C" void k3_008F23E0(x32::Cpu& c) { k3a_008F23E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F2850 = GAME_MEMBER(EnumSymbolMap_InsertWord); extern "C" void k3_008F2850(x32::Cpu& c) { k3a_008F2850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F28F0 = GAME_MEMBER(PropertyMap_InsertOrReplaceNode_Provisional); extern "C" void k3_008F28F0(x32::Cpu& c) { k3a_008F28F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

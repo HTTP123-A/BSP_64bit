@@ -1,6 +1,7 @@
 // xscript9426d0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript9426d0e_types.h"
 
 namespace game::xscript9426d0e {
@@ -13,10 +14,10 @@ inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(
 inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline s32 LuaTable_CopyIntoPropertyBag(Word self, Word edx_) { return callRegisters<s32>(0x43D8F0, self, edx_); }
-inline s32 World_FirstBoxEdgeCrossing(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x4BC120, self, {a1, a2, a3, a4, a5, a6}); }
-inline bool Game_PointOutsideMapBounds(Word self, Word a1) { return call<bool>(0x71C4F0, self, {a1}); }
-inline s32 SceneProperty_GetStringValue(Word self) { return call<s32>(0x8F0DF0, self); }
-inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return call<SceneProperty*>(0x8F2260, self, {a1}); }
+inline s32 World_FirstBoxEdgeCrossing(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_004BC120, 0x4BC120, self, {a1, a2, a3, a4, a5, a6}); }
+inline bool Game_PointOutsideMapBounds(Word self, Word a1) { return callVia<bool>(k3_0071C4F0, 0x71C4F0, self, {a1}); }
+inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, 0x8F0DF0, self); }
+inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, 0x8F2260, self, {a1}); }
 inline bool World_GroundHeightAt(Word self, Word a1, Word a2) { return call<bool>(0x903860, self, {a1, a2}); }
 inline s32 LuaSpawn_ClearMaskInSphere(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x941C20, self, edx_, {a1, a2, a3, a4}); }
 inline bool SpawnRequest_MemberPlacementLegal(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<bool>(0x941D30, self, edx_, {a1, a2, a3, a4}); }

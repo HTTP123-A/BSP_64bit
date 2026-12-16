@@ -1,6 +1,6 @@
 # br.py VA..: the translated function with branch numbers; marks sides not reached. N=lines before each missing branch
 import sys,re,os
-sys.path.insert(0,r'C:/Users/ngqua/AppData/Local/Temp/claude/s/815193330760/scratchpad/rnd'); import cov_core as K
+sys.path.insert(0,r'C:/BSP/scratch/rnd'); import cov_core as K
 hit={}
 for l in open('cov.txt'):
     m=re.match(r'([0-9A-F]{8}) ([01]+)$',l.strip())

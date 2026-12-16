@@ -1,5 +1,6 @@
 // submarine.cpp - depth levels of a submarine, what it can do at which depth, and its place in saved games.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -10,14 +11,14 @@ void setDepthLevel(Submarine* s, s32 level) {
     if (s->shipClass->shallowLimitA > 0.0f || s->shipClass->shallowLimitB > 0.0f) level = kPeriscopeDepth;                           // midget submarines ?
     if (s->depthLevel == level) return;
     s->depthLevel = level;
-    sendToOthers(s, Note<s32>(0xA2, 0xD02E70, level));
+    sendToOthers(s, Note<s32>(0xA2, ::game::exe::vtable::DepthLevelMessage, level));
 }
 struct DepthNote { union { FIELD(0x10, u8, kind); FIELD(0x20, s32, level); FIELD(0x20, u8, isUp); }; };
 bool handleMessage(Submarine* s, const DepthNote* note) {
     constexpr u8 kOneStep = 0xA1, kLevel = 0xA2;
-    if (note->kind == kLevel) thiscall<void, 0x8528B0>(s, note->level);
+    if (note->kind == kLevel) thiscall<void, ::game::exe::fn::shipAi::setDepthLevel>(s, note->level);
     else if (note->kind != kOneStep) return handleShipMessage(s, note);
-    else if (note->isUp ? s->depthLevel > kSurface : s->depthLevel < kDeepest) thiscall<void, 0x8528B0>(s, s->depthLevel + (note->isUp ? -1 : 1));
+    else if (note->isUp ? s->depthLevel > kSurface : s->depthLevel < kDeepest) thiscall<void, ::game::exe::fn::shipAi::setDepthLevel>(s, s->depthLevel + (note->isUp ? -1 : 1));
     return true;
 }
 // the computer's attack
@@ -25,7 +26,7 @@ struct AttackPlan { u32 unknown00; Ref<u8> bot; };
 void setDepthOfAttack(const AttackPlan* plan) {
     const auto& driver = *reinterpret_cast<const Ref<ShipDriver>*>(plan->bot.get() + 0xAB0);
     const auto& submarine = *reinterpret_cast<const Ref<Submarine>*>(plan->bot.get() + 0xAB4);
-    thiscall<void, 0x8528B0>(submarine.get(), driver->mayDiveDeep ? kDeepest : kDeep);
+    thiscall<void, ::game::exe::fn::shipAi::setDepthLevel>(submarine.get(), driver->mayDiveDeep ? kDeepest : kDeep);
 }
 
 // ---- what it can do at this depth
@@ -131,6 +132,10 @@ x32::Rep rows[] = {
     {0x92BEC0, "ship_submarine", "periscopeIsMended", GAME_MEMBER(periscopeIsMended)},
     {0x852D30, "ship_submarine", "write", GAME_MEMBER(write)},
 };
+extern "C" const x32::Fn k3a_0082ADA0 = GAME_MEMBER(navigationGroupAt); extern "C" void k3_0082ADA0(x32::Cpu& c) { k3a_0082ADA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008527E0 = GAME_MEMBER(canSeeAndShoot); extern "C" void k3_008527E0(x32::Cpu& c) { k3a_008527E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008528B0 = GAME_MEMBER(setDepthLevel); extern "C" void k3_008528B0(x32::Cpu& c) { k3a_008528B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E4C70 = GAME_MEMBER(setDepthOfAttack); extern "C" void k3_009E4C70(x32::Cpu& c) { k3a_009E4C70(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

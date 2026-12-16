@@ -16,13 +16,28 @@
 #include <vector>
 namespace x32 { const std::string& home(); }   // runtime/home.cpp: the exe's folder or G64_HOME
 namespace x32::gfx { int cfg(const char* key, int def); std::string cfg_text(const char* key); }
+// G6.3: the renderer linked into boot.exe (renderer/bsp_r4static.lib, r4dll.cpp with R4_STATIC). Where it is not linked (replay.exe) the names fall back to
+// r4x_absent_*, so start_lib sees that and takes the DLL as before.
+extern "C" { int r4_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned); size_t r4_submit(const void*, size_t); void r4_pump(); int r4_close(); unsigned r4_lost(); void r4_sync(unsigned); int r4_savepng(const char*); volatile unsigned* r4_hostcaps(); int r4_reset(); void r4_ui(const void*, size_t);
+    int r4x_absent_init(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned) { return 0; } size_t r4x_absent_submit(const void*, size_t) { return 0; } void r4x_absent_pump() {} int r4x_absent_close() { return 0; } unsigned r4x_absent_lost() { return 0; }
+    void r4x_absent_sync(unsigned) {} int r4x_absent_savepng(const char*) { return 0; } volatile unsigned* r4x_absent_hostcaps() { return nullptr; } int r4x_absent_reset() { return 1; } void r4x_absent_ui(const void*, size_t) {} }
+#pragma comment(linker, "/alternatename:r4_init=r4x_absent_init")
+#pragma comment(linker, "/alternatename:r4_submit=r4x_absent_submit")
+#pragma comment(linker, "/alternatename:r4_pump=r4x_absent_pump")
+#pragma comment(linker, "/alternatename:r4_close=r4x_absent_close")
+#pragma comment(linker, "/alternatename:r4_lost=r4x_absent_lost")
+#pragma comment(linker, "/alternatename:r4_sync=r4x_absent_sync")
+#pragma comment(linker, "/alternatename:r4_savepng=r4x_absent_savepng")
+#pragma comment(linker, "/alternatename:r4_hostcaps=r4x_absent_hostcaps")
+#pragma comment(linker, "/alternatename:r4_reset=r4x_absent_reset")
+#pragma comment(linker, "/alternatename:r4_ui=r4x_absent_ui")
 namespace x32::ring {
 // files we write go beside the exe, never to the current folder: the game sets that to the owner's game folder
 std::string out_path(const std::string& name) { if (name.size() > 1 && name[1] == ':') return name; return x32::home() + name; }   // runtime/home.cpp
 using namespace r4; using gfx::cfg; using gfx::cfg_text;
 bool on, drop; static int g_mode; static u32 g_id = kFirstId, g_max = 4u << 20, g_frame, g_draws; static FILE* g_trace;
 static u32 g_size, g_mask, g_w, g_pub, g_lead; static R4Header* H; static u8* g_data; static HANDLE g_evData, g_evSpace, g_host;                         // mode 1
-static u8* g_buf; static size_t g_cap, g_len; static DWORD g_owner; static size_t (*r4_submit)(const void*, size_t); static void (*r4_pump)(); static int (*r4_close)(); static u32 (*r4_lost)(); static void (*r4_sync)(u32); static int (*r4_savepng)(const char*);           // mode 2
+static u8* g_buf; static size_t g_cap, g_len; static DWORD g_owner; static size_t (*r4_submit)(const void*, size_t); static void (*r4_pump)(); static int (*r4_close)(); static u32 (*r4_lost)(); static void (*r4_sync)(u32); static int (*r4_savepng)(const char*); static void (*volatile r4_ui)(const void*, size_t);           // mode 2
 Bound bound{{}, {}, {}, {1, 1}}; Hooks hooks; static u32 g_noCaps; static volatile u32* g_caps = &g_noCaps;
 u32 frame() { return g_frame; } volatile u32* host_caps() { return g_caps; }
 void destroyed(u32 id) { if (hooks.retired) hooks.retired(id); put(OP_DESTROY, {id}); }
@@ -48,6 +63,7 @@ static void run(const u8* p, size_t len, bool end) {
 template <class Done> static void wait_renderer(Done done) {
     const double t = now(); double said = t; long seen = g_batchesDone;
     while (on && !done()) {                                        // 5 ms at most: two threads may wait for the one event
+        if (g_worker && g_evClosed && WaitForSingleObject(g_evClosed, 0) == WAIT_OBJECT_0) { stop("the renderer thread has ended"); break; }   // never wait for a thread that is gone
         MsgWaitForMultipleObjectsEx(1, &g_evDone, 5, QS_SENDMESSAGE, 0); MSG m; PeekMessageW(&m, nullptr, 0, 0, PM_NOREMOVE | (QS_SENDMESSAGE << 16)); if (seen != g_batchesDone) { seen = g_batchesDone; said = now(); }
         else if (now() - said > 5000) { said = now(); glog("ring: thread %lu waits %.0f s for the renderer, which has finished no batch for 5 s (frame %u, %u done)", GetCurrentThreadId(), (now() - t) / 1000, g_frame, g_framesDone); }
     }
@@ -166,20 +182,29 @@ static bool start_lib(u32 window, u32 again = 0) {                              
     // nothing set: renderer\bsp_r4.dll and renderer\analysis beside the exe, the owner's picture settings of the hybrid ([v] in bsp_ultra.ini, 14/12). white_guard=0: the guard takes the menu logo for a fault and saves PNGs (0.2 - 0.3 s each)
     static const char* const OPT = "lean=2,white_guard=0,ocean_v5_foam2=1,ocean_v5_preset=3,ocean_v5=1,ocean_v5_wake=1,aniso=16,msaa=4,a2c=0,aa=0,tonemap=4,shadow_zbias=20,scene_cull=2,post_native=1";
     const std::string here = out_path(""); std::string dll = cfg_text("lib"), an = cfg_text("analysis"), opt = cfg_text("options");
-    if (dll.empty()) dll = here + "renderer\\bsp_r4.dll"; if (an.empty()) an = here + "renderer\\analysis"; if (opt.empty()) opt = OPT; wchar_t full[MAX_PATH]; GetFullPathNameW(wide(dll).c_str(), MAX_PATH, full, nullptr);
+    if (an.empty()) an = here + "renderer\\analysis"; if (opt.empty()) opt = OPT;
+    // boot.exe: the renderer is linked in (renderer/bsp_r4static.lib). Only a program without it (replay.exe) loads bsp_r4.dll (lib= or renderer\\bsp_r4.dll)
+    const bool use_static = (void*)&::r4_init != (void*)&::r4x_absent_init;
+    if (dll.empty()) dll = here + "renderer\\bsp_r4.dll"; wchar_t full[MAX_PATH]; GetFullPathNameW(wide(dll).c_str(), MAX_PATH, full, nullptr);
+    decltype(&::r4_init) init = nullptr; decltype(&::r4_hostcaps) caps_fn = nullptr; HMODULE m = nullptr;
+    if (use_static) {
+        if (again && ::r4_reset() != 0) { glog("ring: the linked renderer cannot be reset (r4_reset), no new renderer"); return false; }   // the old session was closed by restart()
+        init = ::r4_init; r4_submit = ::r4_submit; r4_close = ::r4_close; r4_lost = ::r4_lost; r4_sync = ::r4_sync; r4_pump = ::r4_pump; r4_savepng = ::r4_savepng; r4_ui = ::r4_ui; caps_fn = ::r4_hostcaps; wcscpy_s(full, L"(linked into boot.exe)");
+    } else {
     if (again) {                                                   // the renderer lives once per loaded DLL: a copy under another name is a new one
         const std::wstring copy = wide(out_path("bsp_r4_again" + std::to_string(again) + ".dll")); if (!CopyFileW(full, copy.c_str(), FALSE)) { glog("ring: cannot copy %ls (%lu)", full, GetLastError()); return false; } wcscpy_s(full, copy.c_str());
     }
-    HMODULE m = LoadLibraryExW(full, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);   // never a d3d11 / dxgi from the game folder
+    m = LoadLibraryExW(full, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);   // never a d3d11 / dxgi from the game folder
     if (!m) { glog("ring: cannot load %ls (%lu)", full, GetLastError()); return false; }
-    auto init = (int (*)(void*, const wchar_t*, const wchar_t*, const char*, int, unsigned))GetProcAddress(m, "r4_init"); r4_submit = (decltype(r4_submit))GetProcAddress(m, "r4_submit"); r4_close = (decltype(r4_close))GetProcAddress(m, "r4_close"); r4_lost = (decltype(r4_lost))GetProcAddress(m, "r4_lost"); r4_sync = (decltype(r4_sync))GetProcAddress(m, "r4_sync"); r4_pump = (decltype(r4_pump))GetProcAddress(m, "r4_pump"); r4_savepng = (decltype(r4_savepng))GetProcAddress(m, "r4_savepng"); if (!init || !r4_submit || !r4_pump) return false;
+    init = (decltype(init))GetProcAddress(m, "r4_init"); r4_submit = (decltype(r4_submit))GetProcAddress(m, "r4_submit"); r4_close = (decltype(r4_close))GetProcAddress(m, "r4_close"); r4_ui = (decltype(r4_ui))GetProcAddress(m, "r4_ui"); r4_lost = (decltype(r4_lost))GetProcAddress(m, "r4_lost"); r4_sync = (decltype(r4_sync))GetProcAddress(m, "r4_sync"); r4_pump = (decltype(r4_pump))GetProcAddress(m, "r4_pump"); r4_savepng = (decltype(r4_savepng))GetProcAddress(m, "r4_savepng"); caps_fn = (decltype(caps_fn))GetProcAddress(m, "r4_hostcaps"); if (!init || !r4_submit || !r4_pump) return false;
+    }
     const auto begin_lib = [&] { return init((void*)(intptr_t)(s32)window, wide(an).c_str(), wide(out_path("bsp_r4lib.log")).c_str(), opt.c_str(), cfg("sync", 1), (unsigned)cfg("msaa", 4)); }; int ok = 0;
     if (cfg("render_thread", 0)) {                                 // the renderer starts on the thread it runs on: its window and COM belong to that thread
         g_evWork = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evDone = CreateEventA(nullptr, FALSE, FALSE, nullptr); g_evClosed = CreateEventA(nullptr, TRUE, FALSE, nullptr); static volatile long state; state = 0; on = true;
         std::thread([&] { ok = begin_lib(); const bool go = ok; InterlockedExchange(&state, 1); SetEvent(g_evDone); if (go) { render_loop(); if (r4_close) r4_close(); SetEvent(g_evClosed); } }).detach(); wait_renderer([] { return state != 0; }); g_worker = ok; g_waiting = 0;
     } else ok = begin_lib();
     if (!ok) { glog("ring: the renderer did not start, see bsp_r4lib.log beside the exe"); return false; }
-    if (auto caps = (volatile u32* (*)())GetProcAddress(m, "r4_hostcaps")) g_caps = caps(); g_owner = GetCurrentThreadId(); if (GetWindowThreadProcessId((HWND)(intptr_t)(s32)window, nullptr) != g_owner) glog("ring: window %08X belongs to another thread", window);
+    if (caps_fn) g_caps = (volatile u32*)caps_fn(); g_owner = GetCurrentThreadId(); if (GetWindowThreadProcessId((HWND)(intptr_t)(s32)window, nullptr) != g_owner) glog("ring: window %08X belongs to another thread", window);
     if (!again) quit_add("renderer", stop_renderer); glog("ring: renderer in this process, %ls", full); return true;
 }
 static bool start_host(u32 window) {                               // boot\d3d9.ini: host=<bsp_r4host.exe>, options=<more arguments>
@@ -203,7 +228,7 @@ bool start(u32 window, int mode) {
 bool restart(u32 window) {                                         // the game's thread, inside Reset
     static u32 times; if (g_mode != 2 || times >= 9) return false;
     if (g_worker) { if (WaitForSingleObject(g_evClosed, 5000)) { glog("ring: the old renderer does not end"); return false; } } else if (r4_close) { r4_close(); r4_close = nullptr; }
-    for (Batch& b : g_queue) free(b.p); g_queue.clear(); g_waitingBytes = 0; g_len = 0; g_idle = true; g_framesDone = g_frame; g_worker = false; on = start_lib(window, ++times); if (on) g_gone = false; glog("ring: new renderer %u: %s", times, on ? "works" : "did NOT start"); return on;
+    for (Batch& b : g_queue) free(b.p); g_queue.clear(); g_waitingBytes = 0; g_len = 0; g_idle = true; g_framesDone = g_frame; g_worker = false; g_gone = false; on = start_lib(window, ++times); if (!on) g_gone = true; glog("ring: new renderer %u: %s", times, on ? "works" : "did NOT start"); return on;
 }
 // ---- the way out. From any thread (the game's own one too), several times too; true = closed, false = not within ms
 bool close(u32 ms) {
@@ -219,4 +244,5 @@ bool close(u32 ms) {
     if (first) glog("ring: renderer %s after %llu ms, %u frames", ok ? "closed" : "NOT closed", GetTickCount64() - t, g_frame); return ok;
 }
 void stop_renderer() { close(1900); }
+bool ui(const void* frame, size_t bytes) { const auto f = r4_ui; if (!f || g_mode != 2) return false; f(frame, bytes); return true; }   // imports/picker: the 2D layer (renderer/src/shared/ui_layer.h)
 }

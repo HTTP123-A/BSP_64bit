@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "ha48f60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha48f60 {
 namespace {
@@ -34,6 +35,7 @@ void XLiveVoice_ApplyMuteListToRemoteTalkers(XLiveVoice* self) {
 x32::Rep rows[] = {
     {0xA48F60, "auto_network", "XLiveVoice_ApplyMuteListToRemoteTalkers", GAME_MEMBER(XLiveVoice_ApplyMuteListToRemoteTalkers)},
 };
+extern "C" const x32::Fn k3a_00A48F60 = GAME_MEMBER(XLiveVoice_ApplyMuteListToRemoteTalkers); extern "C" void k3_00A48F60(x32::Cpu& c) { k3a_00A48F60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

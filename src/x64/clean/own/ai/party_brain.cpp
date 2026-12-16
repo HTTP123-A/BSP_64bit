@@ -1,5 +1,6 @@
 // party_brain.cpp - a party that the computer leads: which planners it has in which game mode and when it thinks next.
 #include "planners.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
 static PlannerSlot slotOfMode(s32 mode) {                                    // these modes have one planner for everything
@@ -90,6 +91,9 @@ x32::Rep rows[] = {
     {0xA182C0, "ai_rules", "updateParties", GAME_CDECL(updateParties)},
     {0xA16B20, "ai_rules", "destroyParties", GAME_CDECL(destroyParties)},
 };
+extern "C" const x32::Fn k3a_00A163D0 = GAME_CDECL(beginParties); extern "C" void k3_00A163D0(x32::Cpu& c) { k3a_00A163D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A16B20 = GAME_CDECL(destroyParties); extern "C" void k3_00A16B20(x32::Cpu& c) { k3a_00A16B20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A182C0 = GAME_CDECL(updateParties); extern "C" void k3_00A182C0(x32::Cpu& c) { k3a_00A182C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

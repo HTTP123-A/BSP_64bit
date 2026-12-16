@@ -1,5 +1,6 @@
 // widget_update.cpp - what runs in every frame: widgets with their fades and the pointer, lists with their highlight, the layers that are drawn.
 #include "list_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -148,7 +149,7 @@ void setFlatProjection(void* camera, float left, float right, float bottom, floa
     call(0xB6FD60, camera, {call(0xB62A10, matrix, {left * across, right * across, bottom * upright, top * upright, nearest, farthest})});
     const auto* screen = callVirtual<const ScreenSize*>(object<void>(0xF8D394), 12);
     const s32 size[2] = {screen->width, screen->height};
-    call(0xB1F940, call<void*>(0xB6FDE0, camera), {size});
+    callVia<u32>(k3_00B1F940, 0xB1F940, call<void*>(0xB6FDE0, camera), {size});
 }
 
 x32::Rep rows[] = {

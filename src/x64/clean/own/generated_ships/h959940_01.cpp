@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h959940_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h959940 {
 namespace {
@@ -55,6 +56,7 @@ void UnitGameObject_Destruct(UnitGameObject* self) {
 x32::Rep rows[] = {
     {0x959940, "auto_ships", "UnitGameObject_Destruct", GAME_MEMBER(UnitGameObject_Destruct)},
 };
+extern "C" const x32::Fn k3a_00959940 = GAME_MEMBER(UnitGameObject_Destruct); extern "C" void k3_00959940(x32::Cpu& c) { k3a_00959940(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

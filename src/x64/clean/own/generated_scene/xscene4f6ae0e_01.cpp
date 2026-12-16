@@ -1,6 +1,7 @@
 // xscene4f6ae0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4f6ae0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4f6ae0e {
 namespace {
@@ -248,6 +249,12 @@ x32::Rep rows[] = {
     {0x504790, "auto_scene", "LoadingJob_EnsureFileBlock", GAME_MEMBER(LoadingJob_EnsureFileBlock)},
     {0x504850, "auto_scene", "LoadingQueue_OnFileStoreReady", GAME_MEMBER(LoadingQueue_OnFileStoreReady)},
 };
+extern "C" const x32::Fn k3a_004F6AE0 = GAME_MEMBER(function_4F6AE0); extern "C" void k3_004F6AE0(x32::Cpu& c) { k3a_004F6AE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FC150 = GAME_STDCALL(FileStoreFactory_GetSingleton); extern "C" void k3_004FC150(x32::Cpu& c) { k3a_004FC150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FE700 = GAME_MEMBER(LoadingWork_ConstructByValue); extern "C" void k3_004FE700(x32::Cpu& c) { k3a_004FE700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00501720 = GAME_MEMBER(LoadingWork_CopyConstruct); extern "C" void k3_00501720(x32::Cpu& c) { k3a_00501720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005018A0 = GAME_MEMBER(ReserveNativeLoadingWorkItems); extern "C" void k3_005018A0(x32::Cpu& c) { k3a_005018A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004FBA10 = GAME_MEMBER(PointGroup_CountPoints); extern "C" void k3_004FBA10(x32::Cpu& c) { k3a_004FBA10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xnetwork770940e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork770940e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork770940e {
 namespace {
@@ -230,6 +231,15 @@ x32::Rep rows[] = {
     {0x771190, "auto_network", "SessionMessage09_BuildSceneIndex", GAME_MEMBER(SessionMessage09_BuildSceneIndex)},
     {0x771240, "auto_network", "SessionMessage_COUNTDOWN_ConstructText", GAME_MEMBER(SessionMessage_COUNTDOWN_ConstructText)},
 };
+extern "C" const x32::Fn k3a_00770940 = GAME_MEMBER(Session_BroadcastCountdownStop); extern "C" void k3_00770940(x32::Cpu& c) { k3a_00770940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007709C0 = GAME_STDCALL(Session_ReceiveCountdown); extern "C" void k3_007709C0(x32::Cpu& c) { k3a_007709C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00770AF0 = GAME_MEMBER(Session_SendMessageToSecondaryFirstPeer); extern "C" void k3_00770AF0(x32::Cpu& c) { k3a_00770AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00770B50 = GAME_MEMBER(Session_SendMessageToNonlocalPeer); extern "C" void k3_00770B50(x32::Cpu& c) { k3a_00770B50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00770C50 = GAME_MEMBER(Session_SendToUnmutedPlayers); extern "C" void k3_00770C50(x32::Cpu& c) { k3a_00770C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00770E40 = GAME_MEMBER(Session_SetModeHost); extern "C" void k3_00770E40(x32::Cpu& c) { k3a_00770E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007710E0 = GAME_MEMBER(SessionMessage18_BuildSubScene); extern "C" void k3_007710E0(x32::Cpu& c) { k3a_007710E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00771190 = GAME_MEMBER(SessionMessage09_BuildSceneIndex); extern "C" void k3_00771190(x32::Cpu& c) { k3a_00771190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00771240 = GAME_MEMBER(SessionMessage_COUNTDOWN_ConstructText); extern "C" void k3_00771240(x32::Cpu& c) { k3a_00771240(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

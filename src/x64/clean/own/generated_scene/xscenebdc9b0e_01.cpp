@@ -1,6 +1,7 @@
 // xscenebdc9b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebdc9b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebdc9b0e {
 namespace {
@@ -268,6 +269,17 @@ x32::Rep rows[] = {
     {0xBDD850, "auto_scene", "VFS_SelectDeviceInMounts", GAME_MEMBER(VFS_SelectDeviceInMounts)},
     {0xBDD990, "auto_scene", "VFS_EnumerateResources", GAME_MEMBER(VFS_EnumerateResources)},
 };
+extern "C" const x32::Fn k3a_00BDC9B0 = GAME_MEMBER(VFS_LeaveFileBlock); extern "C" void k3_00BDC9B0(x32::Cpu& c) { k3a_00BDC9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDCBB0 = GAME_MEMBER(VfsExtensionPrefixPair_Construct); extern "C" void k3_00BDCBB0(x32::Cpu& c) { k3a_00BDCBB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDCC60 = GAME_MEMBER(NativeVfsStringPair_CopyConstruct); extern "C" void k3_00BDCC60(x32::Cpu& c) { k3a_00BDCC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDCD10 = GAME_MEMBER(NativeVfsPairVector_Reserve); extern "C" void k3_00BDCD10(x32::Cpu& c) { k3a_00BDCD10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDCE40 = GAME_MEMBER(NativeVfsMountRecord_CopyConstruct); extern "C" void k3_00BDCE40(x32::Cpu& c) { k3a_00BDCE40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDCEA0 = GAME_MEMBER(VfsExtensionPrefixPair_CopyConstruct); extern "C" void k3_00BDCEA0(x32::Cpu& c) { k3a_00BDCEA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDD020 = GAME_MEMBER(VFS_RemoveContentPackageName); extern "C" void k3_00BDD020(x32::Cpu& c) { k3a_00BDD020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDD340 = GAME_MEMBER(VFS_GetFileDate); extern "C" void k3_00BDD340(x32::Cpu& c) { k3a_00BDD340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDD600 = GAME_MEMBER(VFS_ProbeAndReplaceFileName); extern "C" void k3_00BDD600(x32::Cpu& c) { k3a_00BDD600(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDD850 = GAME_MEMBER(VFS_SelectDeviceInMounts); extern "C" void k3_00BDD850(x32::Cpu& c) { k3a_00BDD850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDD990 = GAME_MEMBER(VFS_EnumerateResources); extern "C" void k3_00BDD990(x32::Cpu& c) { k3a_00BDD990(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

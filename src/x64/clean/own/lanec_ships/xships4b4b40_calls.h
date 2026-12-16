@@ -1,6 +1,7 @@
 // xships4b4b40_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships4b4b40_types.h"
 
 namespace game::xships4b4b40 {
@@ -12,7 +13,7 @@ inline bool function_A53210(Word self) { return call<bool>(0xA53210, self); }
 inline s32 function_A53330(Word self, Word a1) { return call<s32>(0xA53330, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return call<bool>(0x443D00, 0, {a1, a2}); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
 inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE520, self, edx_, {a1, a2}); }
 inline Object_11* function_582E10() { return call<Object_11*>(0x582E10, 0); }
 inline s32 STL_MissionObjectivePair_DestroyStrings(Word self) { return call<s32>(0x585FF0, self); }
@@ -26,7 +27,7 @@ inline s32 STL_MakeHeap_Int(Word self, Word edx_, Word a1, Word a2) { return cal
 inline s32 STL_InsertionSort_Int(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x61EAB0, self, edx_, {a1}); }
 inline s32 STL_UnguardedPartition_Int(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x61EF80, self, edx_, {a1}); }
 inline s32 STL_SortHeap_Int(Word self, Word edx_) { return callRegisters<s32>(0x61F7E0, self, edx_); }
-inline s32 NativeStringPairInt_Construct(Word self, Word a1, Word a2) { return call<s32>(0x622F90, self, {a1, a2}); }
+inline s32 NativeStringPairInt_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00622F90, 0x622F90, self, {a1, a2}); }
 inline s32 STL_IntroSortLoop(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x623170, self, edx_, {a1}); }
 inline Object_31* function_625AB0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_31*>(0x625AB0, self, {a1, a2, a3, a4}); }
 inline Object_12* function_62BFB0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_12*>(0x62BFB0, self, {a1, a2, a3, a4}); }
@@ -41,14 +42,14 @@ inline s32 STL_inst_7534D0(Word self, Word a1, Word a2, Word a3, Word a4, Word a
 inline s32 STL_inst_754220(Word self) { return call<s32>(0x754220, self); }
 inline s32 STL_xlen_throw() { return call<s32>(0x754260, 0); }
 inline bool STL_inst_754330(Word self, Word a1) { return call<bool>(0x754330, self, {a1}); }
-inline s32 function_843020(Word self) { return call<s32>(0x843020, self); }
+inline s32 function_843020(Word self) { return callVia<s32>(k3_00843020, 0x843020, self); }
 inline s32 STL_DestroyRangeShipyardStock(Word a1, Word a2) { return call<s32>(0x845A00, 0, {a1, a2}); }
-inline s32 function_8470C0() { return call<s32>(0x8470C0, 0); }
-inline s32 function_8484A0(Word self, Word a1) { return call<s32>(0x8484A0, self, {a1}); }
+inline s32 function_8470C0() { return callVia<s32>(k3_008470C0, 0x8470C0, 0); }
+inline s32 function_8484A0(Word self, Word a1) { return callVia<s32>(k3_008484A0, 0x8484A0, self, {a1}); }
 inline s32 STL_UninitializedCopyShipyardStock(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x8490C0, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_FillShipyardStock(Word a1, Word a2, Word a3) { return call<s32>(0x8493F0, 0, {a1, a2, a3}); }
-inline u32 function_849570(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x849570, self, {a1, a2, a3}); }
-inline s32 function_8495B0(Word a1, Word a2, Word a3) { return call<s32>(0x8495B0, 0, {a1, a2, a3}); }
+inline u32 function_849570(Word self, Word a1, Word a2, Word a3) { return callVia<u32>(k3_00849570, 0x849570, self, {a1, a2, a3}); }
+inline s32 function_8495B0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_008495B0, 0x8495B0, 0, {a1, a2, a3}); }
 inline s32 function_849630(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x849630, self, {a1, a2, a3}); }
 }
 }

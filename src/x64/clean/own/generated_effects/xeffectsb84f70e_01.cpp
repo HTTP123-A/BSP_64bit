@@ -1,6 +1,7 @@
 // xeffectsb84f70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb84f70e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xeffectsb84f70e {
@@ -505,6 +506,10 @@ x32::Rep rows[] = {
     {0xB8C6B0, "auto_effects", "Flare_WriteQuadColour", GAME_MEMBER(Flare_WriteQuadColour)},
     {0xB8C8A0, "auto_effects", "Flare_WriteQuadProjected", enter_B8C8A0},
 };
+extern "C" const x32::Fn k3a_00B85310 = GAME_REGISTERS(Model_SetTextureSlotByEffect_Provisional); extern "C" void k3_00B85310(x32::Cpu& c) { k3a_00B85310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B85B30 = GAME_MEMBER(RefChain_UnlinkAndRelease); extern "C" void k3_00B85B30(x32::Cpu& c) { k3a_00B85B30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B84FA0 = GAME_MEMBER(SystemFogOwner_SetDirectionalColor28); extern "C" void k3_00B84FA0(x32::Cpu& c) { k3a_00B84FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B8C520 = GAME_MEMBER(Color32_Scale); extern "C" void k3_00B8C520(x32::Cpu& c) { k3a_00B8C520(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // resources.cpp - a loaded model file (Resource) and its use in the scene (ResourceInstance): making, reading the hierarchy, finding the items of a node, ending.
 #include "resources.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 
 namespace game {
@@ -235,6 +236,12 @@ x32::Rep rows[] = {
     {0xB866C0, "scene_resources", "newNode", GAME_MEMBER(newNode)},
     {0xB86720, "scene_resources", "newModel", GAME_MEMBER(newModel)},
 };
+extern "C" const x32::Fn k3a_00B87260 = GAME_MEMBER(boundItem); extern "C" void k3_00B87260(x32::Cpu& c) { k3a_00B87260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B87AA0 = GAME_MEMBER(appendItem); extern "C" void k3_00B87AA0(x32::Cpu& c) { k3a_00B87AA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B88260 = GAME_MEMBER(constructResource); extern "C" void k3_00B88260(x32::Cpu& c) { k3a_00B88260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B88430 = GAME_MEMBER(destroyResource); extern "C" void k3_00B88430(x32::Cpu& c) { k3a_00B88430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B76510 = GAME_MEMBER(nodeCount); extern "C" void k3_00B76510(x32::Cpu& c) { k3a_00B76510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B783E0 = GAME_MEMBER(findType); extern "C" void k3_00B783E0(x32::Cpu& c) { k3a_00B783E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

@@ -1,6 +1,7 @@
 // xscene9287b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene9287b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene9287b0e {
 namespace {
@@ -446,6 +447,8 @@ x32::Rep rows[] = {
     {0x93CC20, "auto_scene", "Simple3dScene_Release", GAME_MEMBER(Simple3dScene_Release)},
     {0x93CCC0, "auto_scene", "Simple3dScene_Init", GAME_MEMBER(Simple3dScene_Init)},
 };
+extern "C" const x32::Fn k3a_00929D70 = GAME_MEMBER(EntityDetachAndKill); extern "C" void k3_00929D70(x32::Cpu& c) { k3a_00929D70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093CB10 = GAME_MEMBER(Simple3dScene_Construct); extern "C" void k3_0093CB10(x32::Cpu& c) { k3a_0093CB10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

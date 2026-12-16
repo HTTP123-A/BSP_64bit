@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "had53a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::had53a0 {
 namespace {
@@ -47,6 +48,7 @@ void Font_Destroy(Font* self) {
 x32::Rep rows[] = {
     {0xAD53A0, "auto_menu", "Font_Destroy", GAME_MEMBER(Font_Destroy)},
 };
+extern "C" const x32::Fn k3a_00AD53A0 = GAME_MEMBER(Font_Destroy); extern "C" void k3_00AD53A0(x32::Cpu& c) { k3a_00AD53A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

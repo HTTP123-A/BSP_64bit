@@ -4,10 +4,10 @@
 
 namespace game::physics {
 namespace {
-constexpr u32 kSettings = 0x424C40, kTree = 0x42E630;                     // one-of-a-kind objects: pointer ()
-constexpr u32 kWakeThing = 0x923840, kUpdateMatrix = 0x414DB0;            // of the thing
-constexpr u32 kMatrixToPart = 0xB6E0D0;                                   // Matrix* of a drawn part: world to part
-constexpr u32 kSetLocalBox = 0x98A920, kPutInTree = 0x98BA10;             // of a node; (tree, node, 0, 0, 0)
+constexpr u32 kSettings = ::game::exe::fn::settings::get, kTree = ::game::exe::fn::hit::space;                     // one-of-a-kind objects: pointer ()
+constexpr u32 kWakeThing = ::game::exe::fn::physics::wakeThing, kUpdateMatrix = ::game::exe::fn::entity::refreshWorld;            // of the thing
+constexpr u32 kMatrixToPart = ::game::exe::fn::physics::matrixToPart;                                   // Matrix* of a drawn part: world to part
+constexpr u32 kSetLocalBox = ::game::exe::fn::physics::setLocalBox, kPutInTree = ::game::exe::fn::physics::putInTree;             // of a node; (tree, node, 0, 0, 0)
 constexpr int kSpeedOfUnit = 0x34 / 4;                                    // Vec3* (Vec3* room)
 constexpr float kTopSpeed = 1000.0f, kSpinDamping = 1.0f, kTurnOver = 2.0f;
 constexpr float kShareOfMass = 0.5f, kInertiaParts = 5.0f;

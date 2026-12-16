@@ -1,6 +1,7 @@
 // xscript733d50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript733d50e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript733d50e {
 namespace {
@@ -65,6 +66,7 @@ x32::Rep rows[] = {
     {0x733D50, "auto_script", "LuaArgsHolder_Destroy", GAME_MEMBER(LuaArgsHolder_Destroy)},
     {0x73BF80, "auto_script", "ShaderCache_PreloadFromScript", GAME_MEMBER(ShaderCache_PreloadFromScript)},
 };
+extern "C" const x32::Fn k3a_00733D50 = GAME_MEMBER(LuaArgsHolder_Destroy); extern "C" void k3_00733D50(x32::Cpu& c) { k3a_00733D50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

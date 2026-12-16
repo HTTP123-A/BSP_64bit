@@ -1,6 +1,7 @@
 // mesh.h - a mesh and its sections. The LOD levels have their own header, shared/mesh_levels.h.
 #pragma once
 #include "nodes.h"
+#include "../shared/mesh_streams.h"
 
 namespace game {
 struct Section {                                                          // a run of triangles with one material
@@ -29,8 +30,8 @@ struct Mesh : CountedObject {
     float lodValue;
     u8 levels[0x44];
     Array<Ref<Section>> sections;
-    Counted<Stream> indices, vertices[6];
-    s32 vertexStreams;
+    Counted<Stream> indices, vertices[limits::kInlineVertexStreams];      // the first streams; read and change them all through mesh_streams
+    s32 vertexStreams;                                                    // all of them, limits::kMaxVertexStreams at most
     u8 sphereKnown;
     u8 a[3];
     Sphere sphere;
@@ -40,6 +41,8 @@ struct Mesh : CountedObject {
     Array<String> weightMaps;                                             // names of the bones
 };
 static_assert(offsetof(Mesh, sections) == 0x54 && offsetof(Mesh, vertexStreams) == 0x7C && offsetof(Mesh, box) == 0x98 && sizeof(Mesh) == 0xBC);
+static_assert(offsetof(Mesh, vertices) == offsetof(mesh_streams::Slots, inside) && offsetof(Mesh, vertexStreams) == offsetof(mesh_streams::Slots, count));
+static_assert(offsetof(Mesh, sphereKnown) == 0x80 && offsetof(Mesh, sphere) == 0x84 && offsetof(Mesh, boxKnown) == 0x94 && offsetof(Mesh, weightMaps) == 0xB0);
 
 inline constexpr u32 kTriangleList = 4;
 inline constexpr u32 kNewSection = 0x533FA0, kAppendSection = 0xB73C60, kClearSections = 0xB73C10, kSetMeshStream = 0xB73BB0, kMeshMemory = 0xB73B60, kMeshConstruct = 0xB73D70;

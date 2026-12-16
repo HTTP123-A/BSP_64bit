@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h5638f0_types.h"
 
 namespace game::h5638f0 {
@@ -14,7 +15,7 @@ constexpr u32 kText_TableDesc = 0xCEE9FC;   // "TableDesc"
 inline auto& g_E19434 = global<IntegerVector[3]>(0xE19434);
 inline RowVector& g_E19464 = global<RowVector>(0xE19464);
 namespace exe {
-inline s32 LuaObject_Construct(Word self) { return call<s32>(0xB65F50, self); }
+inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, 0xB65F50, self); }
 inline bool LuaObject_IsNil(Word self) { return call<bool>(0xB65FB0, self); }
 inline s32 LuaObject_GetInteger(Word self) { return call<s32>(0xB66290, self); }
 inline const char* LuaObject_GetString(Word self) { return call<const char*>(0xB662B0, self); }
@@ -28,7 +29,7 @@ inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return call<Lua
 inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(0xB69D40, self, {a1, a2}); }
 inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, self, {a1}); }
 inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x441F30, self, {a1, a2, a3, a4}); }
-inline s32 LeaderboardRow_Destroy(Word self) { return call<s32>(0x5617C0, self); }
+inline s32 LeaderboardRow_Destroy(Word self) { return callVia<s32>(k3_005617C0, 0x5617C0, self); }
 inline s32 STL_LeaderboardRowVector_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x562F80, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_5636D0(Word self, Word a1) { return call<s32>(0x5636D0, self, {a1}); }
 }

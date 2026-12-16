@@ -1,5 +1,6 @@
 // observers.cpp - who wants to hear of whom. A link joins a watched object and a watcher; both keep a list of their links, and either may go first.
 #include "containers.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "memory.h"
 
 namespace game {

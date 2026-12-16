@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h53e460_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h53e460 {
 namespace {
@@ -43,6 +44,7 @@ Object_1* TMPL_Rec30_Assign(Object_1* self, Object_3* object) {
 x32::Rep rows[] = {
     {0x53E460, "auto_menu", "TMPL_Rec30_Assign", GAME_MEMBER(TMPL_Rec30_Assign)},
 };
+extern "C" const x32::Fn k3a_0053E460 = GAME_MEMBER(TMPL_Rec30_Assign); extern "C" void k3_0053E460(x32::Cpu& c) { k3a_0053E460(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

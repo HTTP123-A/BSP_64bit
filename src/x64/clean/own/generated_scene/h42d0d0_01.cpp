@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h42d0d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h42d0d0 {
 namespace {
@@ -25,6 +26,7 @@ Vector3f* Vector3f_TransformDirectionOptionalNormalize(Vector3f* self, const Vec
 x32::Rep rows[] = {
     {0x42D0D0, "auto_scene", "Vector3f_TransformDirectionOptionalNormalize", GAME_REGISTERS(Vector3f_TransformDirectionOptionalNormalize)},
 };
+extern "C" const x32::Fn k3a_0042D0D0 = GAME_REGISTERS(Vector3f_TransformDirectionOptionalNormalize); extern "C" void k3_0042D0D0(x32::Cpu& c) { k3a_0042D0D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

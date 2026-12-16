@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9ab370_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9ab370 {
 namespace {
@@ -13,6 +14,7 @@ void BotTaskDogfight_DestructBody(BotTaskDogfight* self) {
 x32::Rep rows[] = {
     {0x9AB370, "auto_ai", "BotTaskDogfight_DestructBody", GAME_MEMBER(BotTaskDogfight_DestructBody)},
 };
+extern "C" const x32::Fn k3a_009AB370 = GAME_MEMBER(BotTaskDogfight_DestructBody); extern "C" void k3_009AB370(x32::Cpu& c) { k3a_009AB370(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

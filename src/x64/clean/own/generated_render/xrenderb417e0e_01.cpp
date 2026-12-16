@@ -1,6 +1,7 @@
 // xrenderb417e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb417e0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xrenderb417e0e {
@@ -1176,6 +1177,10 @@ x32::Rep rows[] = {
     {0xB48D50, "auto_render", "LogicalVertexStream_GetBaseVertex", GAME_MEMBER(LogicalVertexStream_GetBaseVertex)},
     {0xB4CD30, "auto_render", "Downscale2x2_WriteSampleOffsets", GAME_STDCALL(Downscale2x2_WriteSampleOffsets)},
 };
+extern "C" const x32::Fn k3a_00B417E0 = GAME_MEMBER(DrawSection_SetInstanceGeneratorBinding); extern "C" void k3_00B417E0(x32::Cpu& c) { k3a_00B417E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B43700 = GAME_MEMBER(ShaderDescriptor_Construct); extern "C" void k3_00B43700(x32::Cpu& c) { k3a_00B43700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B44C00 = GAME_MEMBER(MaterialSection_ApplyInstanceGeneratorModes); extern "C" void k3_00B44C00(x32::Cpu& c) { k3a_00B44C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4CD30 = GAME_STDCALL(Downscale2x2_WriteSampleOffsets); extern "C" void k3_00B4CD30(x32::Cpu& c) { k3a_00B4CD30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

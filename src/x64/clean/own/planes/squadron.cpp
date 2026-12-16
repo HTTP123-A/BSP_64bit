@@ -1,5 +1,6 @@
 // squadron.cpp - the planes of a squadron: who belongs to it, who leads, what all of them can do, what they can still drop.
 #include "planes_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -187,6 +188,16 @@ x32::Rep rows[] = {
     {0x7EEF30, "planes_squadron", "release", GAME_MEMBER(release)},
     {0x7EFB30, "planes_squadron", "letLeaderDropToo", GAME_MEMBER(letLeaderDropToo)},
 };
+extern "C" const x32::Fn k3a_007ED3C0 = GAME_MEMBER(clearRelease); extern "C" void k3_007ED3C0(x32::Cpu& c) { k3a_007ED3C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ED790 = GAME_MEMBER(anyCanDrop); extern "C" void k3_007ED790(x32::Cpu& c) { k3a_007ED790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EE620 = GAME_MEMBER(removeStowed); extern "C" void k3_007EE620(x32::Cpu& c) { k3a_007EE620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EE8B0 = GAME_MEMBER(hasLeftTheMap); extern "C" void k3_007EE8B0(x32::Cpu& c) { k3a_007EE8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EFB30 = GAME_MEMBER(letLeaderDropToo); extern "C" void k3_007EFB30(x32::Cpu& c) { k3a_007EFB30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ED0D0 = GAME_MEMBER(addPlane); extern "C" void k3_007ED0D0(x32::Cpu& c) { k3a_007ED0D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ED160 = GAME_MEMBER(indexOf); extern "C" void k3_007ED160(x32::Cpu& c) { k3a_007ED160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ED3F0 = GAME_MEMBER(setReleaseMode); extern "C" void k3_007ED3F0(x32::Cpu& c) { k3a_007ED3F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007ED5D0 = GAME_MEMBER(renewTravelSpeed); extern "C" void k3_007ED5D0(x32::Cpu& c) { k3a_007ED5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EDAC0 = GAME_MEMBER(leaderIsCommitted); extern "C" void k3_007EDAC0(x32::Cpu& c) { k3a_007EDAC0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

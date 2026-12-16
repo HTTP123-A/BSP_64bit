@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h7eb380_types.h"
 
 namespace game::h7eb380 {
@@ -23,10 +24,10 @@ inline s32 Math_StepTowards(Word self, Word a1, Word a2) { return call<s32>(0x42
 inline GameTuning* GameTuning_GetSingleton() { return call<GameTuning*>(0x42E740, 0); }
 inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
 inline s32 PlaneFxComponent_StopAllEffects(Word self) { return call<s32>(0x7EB0E0, self); }
-inline s32 PlaneFxComponent_StartClassLoops(Word self) { return call<s32>(0x7EB160, self); }
-inline s32 EffectHolder_StopEffectC(Word self) { return call<s32>(0x7E1B30, self); }
+inline s32 PlaneFxComponent_StartClassLoops(Word self) { return callVia<s32>(k3_007EB160, 0x7EB160, self); }
+inline s32 EffectHolder_StopEffectC(Word self) { return callVia<s32>(k3_007E1B30, 0x7E1B30, self); }
 inline s32 EffectHolder_EnsureStarted(Word self, Word a1) { return call<s32>(0x7EAE30, self, {a1}); }
-inline s32 PlaneEngineSound_StepParams(Word self, Word a1) { return call<s32>(0x7DE490, self, {a1}); }
+inline s32 PlaneEngineSound_StepParams(Word self, Word a1) { return callVia<s32>(k3_007DE490, 0x7DE490, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
 inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(0x413920, self, {a1, a2}); }
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }

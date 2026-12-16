@@ -33,8 +33,10 @@ void glog(const char* fmt, ...) {
 void (*g_stop_note)(void** pc, u32 n) = nullptr;                          // clean/replace.cpp: names our own functions on the host stack
 static bool text(u32 v) { return v - T0 < 0x8E1000u; }
 static bool readable(u32 a) { MEMORY_BASIC_INFORMATION m; return VirtualQuery(gp(a), &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }
+volatile long g_saves_off;
+void saves_off(const char* why) { if (!InterlockedExchange(&g_saves_off, 1)) glog("saves: no profile or save is written from now on (%s)", why); }
 [[noreturn]] void gstop(Cpu* c, const char* fmt, ...) {
-    char b[2048]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a); glog("STOP: %s", b);
+    char b[2048]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a); saves_off("STOP"); glog("STOP: %s", b);
     if (c) {
         glog("  eax %08X ecx %08X edx %08X ebx %08X esp %08X ebp %08X esi %08X edi %08X cw %04X", c->eax, c->ecx, c->edx, c->ebx, c->esp, c->ebp, c->esi, c->edi, c->cw);
         std::string s; char n[16]; u32 k = 0;
@@ -121,7 +123,7 @@ namespace x32 {
 void load_image(const char* path) {
     const u64 lo = (u64)&guest_space; if (lo > 0x400000 || lo + 0xE80000 < 0x400000 + 0xE70000) gstop(nullptr, "space.asm lies at %llX, not around 0x400000", lo);
     DWORD old; if (!VirtualProtect(gp(0x400000), 0xE70000, PAGE_READWRITE, &old)) gstop(nullptr, "guest image range: error %lu", GetLastError());
-    std::vector<u8> file; const u8* pe = nullptr;                   // G6.1: path "" = resource BSP_GUEST of boot.exe (boot/guest.rc), else the file as before
+    std::vector<u8> file; const u8* pe = nullptr;                   // "" = resource BSP_GUEST of boot.exe (boot/guest.rc: the game); a file: the test programs (clean/tests, tests/d3d9)
     if (!*path) { HRSRC r = FindResourceW(nullptr, L"BSP_GUEST", MAKEINTRESOURCEW(10)); HGLOBAL g = r ? LoadResource(nullptr, r) : nullptr; pe = g ? (const u8*)LockResource(g) : nullptr; if (!pe || SizeofResource(nullptr, r) < 0x400) gstop(nullptr, "exe image: no resource BSP_GUEST in boot.exe"); path = "<resource BSP_GUEST>"; }
     else { FILE* f = _fsopen(path, "rb", 0x40); if (!f) gstop(nullptr, "exe image %s?", path); fseek(f, 0, SEEK_END); file.resize(ftell(f)); rewind(f); fread(file.data(), 1, file.size(), f); fclose(f); pe = file.data(); }
     auto d = [&](u32 o) { return *(const u32*)&pe[o]; }; const u32 h = d(60), ns = *(const u16*)&pe[h + 6], opt = h + 24, tab = opt + *(const u16*)&pe[h + 20];

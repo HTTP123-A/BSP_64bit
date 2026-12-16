@@ -1,6 +1,7 @@
 // xscene4772c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4772c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4772c0e {
 namespace {
@@ -242,6 +243,12 @@ x32::Rep rows[] = {
     {0x47C240, "auto_scene", "Transform_InitTranslation", GAME_REGISTERS(Transform_InitTranslation)},
     {0x47EA00, "auto_scene", "function_47EA00", GAME_MEMBER(function_47EA00)},
 };
+extern "C" const x32::Fn k3a_004772C0 = GAME_MEMBER(ScenePropertyBag_FindByCString_A); extern "C" void k3_004772C0(x32::Cpu& c) { k3a_004772C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004773A0 = GAME_MEMBER(ScenePropertyBag_FindByCString_B); extern "C" void k3_004773A0(x32::Cpu& c) { k3a_004773A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047B4E0 = GAME_MEMBER(VehicleVisualClassRegistry_DeleteAllClasses); extern "C" void k3_0047B4E0(x32::Cpu& c) { k3a_0047B4E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047B660 = GAME_MEMBER(Path_Construct); extern "C" void k3_0047B660(x32::Cpu& c) { k3a_0047B660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047EA00 = GAME_MEMBER(function_47EA00); extern "C" void k3_0047EA00(x32::Cpu& c) { k3a_0047EA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0047B9E0 = GAME_MEMBER(ClassEntity_SetClass); extern "C" void k3_0047B9E0(x32::Cpu& c) { k3a_0047B9E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

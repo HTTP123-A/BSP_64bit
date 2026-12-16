@@ -1,6 +1,7 @@
 // xweapons4407a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons4407a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xweapons4407a0e {
 namespace {
@@ -105,6 +106,9 @@ x32::Rep rows[] = {
     {0x4420D0, "auto_weapons", "DeviceClass_Destruct", GAME_MEMBER(DeviceClass_Destruct)},
     {0x4427A0, "auto_weapons", "GunRecord_Construct", GAME_MEMBER(GunRecord_Construct)},
 };
+extern "C" const x32::Fn k3a_00441780 = GAME_STDCALL(DeviceClassRegistry_GetSingleton); extern "C" void k3_00441780(x32::Cpu& c) { k3a_00441780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004420D0 = GAME_MEMBER(DeviceClass_Destruct); extern "C" void k3_004420D0(x32::Cpu& c) { k3a_004420D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004427A0 = GAME_MEMBER(GunRecord_Construct); extern "C" void k3_004427A0(x32::Cpu& c) { k3a_004427A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

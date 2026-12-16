@@ -1,5 +1,6 @@
 // powerups.cpp - supports of the players: their classes, what they change and for whom, and when they are ready again.
 #include "powerups.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -282,6 +283,19 @@ x32::Rep rows[] = {
     {0x8EA250, "mission_powerups", "Powerups::addModifier", GAME_METHOD(&Powerups::addModifier)},
     {0x8EDC60, "mission_powerups", "Powerups::construct", GAME_METHOD(&Powerups::construct)},
 };
+extern "C" const x32::Fn k3a_008E35F0 = GAME_REGISTERS(acceptsUnit); extern "C" void k3_008E35F0(x32::Cpu& c) { k3a_008E35F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E45D0 = GAME_MEMBER(targetNow); extern "C" void k3_008E45D0(x32::Cpu& c) { k3a_008E45D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E6230 = GAME_METHOD(&PowerupItem::releaseModifiers); extern "C" void k3_008E6230(x32::Cpu& c) { k3a_008E6230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E6720 = GAME_METHOD(&PowerupClass::construct); extern "C" void k3_008E6720(x32::Cpu& c) { k3a_008E6720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E67B0 = GAME_METHOD(&PowerupClass::destruct); extern "C" void k3_008E67B0(x32::Cpu& c) { k3a_008E67B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E6A80 = GAME_METHOD(&PowerupItem::construct); extern "C" void k3_008E6A80(x32::Cpu& c) { k3a_008E6A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E6AC0 = GAME_METHOD(&Modifier::construct); extern "C" void k3_008E6AC0(x32::Cpu& c) { k3a_008E6AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E72B0 = GAME_METHOD(&Modifier::copyFrom); extern "C" void k3_008E72B0(x32::Cpu& c) { k3a_008E72B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E79D0 = GAME_METHOD(&PowerupClass::copyFrom); extern "C" void k3_008E79D0(x32::Cpu& c) { k3a_008E79D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E87C0 = GAME_METHOD(&Powerups::removeItem); extern "C" void k3_008E87C0(x32::Cpu& c) { k3a_008E87C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EA0C0 = GAME_MEMBER(listReady); extern "C" void k3_008EA0C0(x32::Cpu& c) { k3a_008EA0C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E4B00 = GAME_METHOD(&PowerupSlot::start); extern "C" void k3_008E4B00(x32::Cpu& c) { k3a_008E4B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E4BB0 = GAME_METHOD(&PowerupSlot::waiting); extern "C" void k3_008E4BB0(x32::Cpu& c) { k3a_008E4BB0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

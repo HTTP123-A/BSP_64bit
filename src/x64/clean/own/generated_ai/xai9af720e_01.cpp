@@ -1,6 +1,7 @@
 // xai9af720e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9af720e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xai9af720e {
@@ -393,6 +394,10 @@ x32::Rep rows[] = {
     {0x9B0240, "auto_ai", "BotStateLandStandby_Exit", GAME_MEMBER(BotStateLandStandby_Exit)},
     {0x9B0980, "auto_ai", "BotStateLandAbort_Enter", GAME_MEMBER(BotStateLandAbort_Enter)},
 };
+extern "C" const x32::Fn k3a_009AF720 = GAME_REGISTERS(BotTask_MakeKamikaze); extern "C" void k3_009AF720(x32::Cpu& c) { k3a_009AF720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009AF9A0 = GAME_MEMBER(LandApproach_RegisterStates); extern "C" void k3_009AF9A0(x32::Cpu& c) { k3a_009AF9A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009AFA50 = GAME_MEMBER(BotTaskLand_PickCruiseState); extern "C" void k3_009AFA50(x32::Cpu& c) { k3a_009AFA50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009AFE70 = GAME_MEMBER(BotApproachLand_ConstructLower); extern "C" void k3_009AFE70(x32::Cpu& c) { k3a_009AFE70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

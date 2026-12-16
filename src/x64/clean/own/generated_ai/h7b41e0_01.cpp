@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h7b41e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7b41e0 {
 namespace {
@@ -30,6 +31,7 @@ BotApproachRocket* BotApproachRocket_ConstructBase(BotApproachRocket* self, u32 
 x32::Rep rows[] = {
     {0x7B41E0, "auto_ai", "BotApproachRocket_ConstructBase", GAME_MEMBER(BotApproachRocket_ConstructBase)},
 };
+extern "C" const x32::Fn k3a_007B41E0 = GAME_MEMBER(BotApproachRocket_ConstructBase); extern "C" void k3_007B41E0(x32::Cpu& c) { k3a_007B41E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

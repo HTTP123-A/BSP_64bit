@@ -1,6 +1,7 @@
 // xmenu44a4c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu44a4c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu44a4c0e {
 namespace {
@@ -229,6 +230,14 @@ x32::Rep rows[] = {
     {0x44E770, "auto_menu", "function_44E770", GAME_MEMBER(function_44E770)},
     {0x44EC00, "auto_menu", "PanelPalette_ValueForKey", GAME_MEMBER(PanelPalette_ValueForKey)},
 };
+extern "C" const x32::Fn k3a_0044BA00 = GAME_MEMBER(PanelSequenceMap_Find); extern "C" void k3_0044BA00(x32::Cpu& c) { k3a_0044BA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044C620 = GAME_MEMBER(PanelSequenceSlot_CopyConstruct); extern "C" void k3_0044C620(x32::Cpu& c) { k3a_0044C620(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044D1E0 = GAME_STDCALL(function_44D1E0); extern "C" void k3_0044D1E0(x32::Cpu& c) { k3a_0044D1E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044D250 = GAME_STDCALL(function_44D250); extern "C" void k3_0044D250(x32::Cpu& c) { k3a_0044D250(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044D8D0 = GAME_CDECL(function_44D8D0); extern "C" void k3_0044D8D0(x32::Cpu& c) { k3a_0044D8D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044DC40 = GAME_MEMBER(function_44DC40); extern "C" void k3_0044DC40(x32::Cpu& c) { k3a_0044DC40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044E770 = GAME_MEMBER(function_44E770); extern "C" void k3_0044E770(x32::Cpu& c) { k3a_0044E770(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0044EC00 = GAME_MEMBER(PanelPalette_ValueForKey); extern "C" void k3_0044EC00(x32::Cpu& c) { k3a_0044EC00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -7,11 +7,11 @@ using namespace weapons::racks;
 using game::u16;
 namespace calls {
 using namespace weapons::racks::calls;
-constexpr u32 kSetUpDevice = 0x43F7B0, kCreateBots = 0x72C6A0, kMountFrame = 0x72DD20, kNodeMemory = 0xB6ED70, kNewNode = 0xB6F5A0, kPutBelow = 0xB6E680, kFindNode = 0x71AD50, kApplyNodeFlags = 0x729700;
-constexpr u32 kWatched = 0xE198C4, kShowUnit = 0x647300, kShowsAll = 0xF87152, kSetVisible = 0x6E0B40, kInitShip = 0x822C20, kOrderFlags = 0x71DD30;
-constexpr u32 kTraceLine = 0x864680, kLineThroughTree = 0x98ADD0, kTreeOfWorld = 0x42E630, kRangeOfClass = 0x6E9890, kFollowWait = 0x9BE3E0;
-constexpr u32 kEffectOnNode = 0x8687C0, kSetEffectPlace = 0x4842C0, kChildOfKind = 0x866E60, kRetireChild = 0x8679D0, kStopEffectSoon = 0x866B70;
-constexpr u32 kScoreOfKind = 0x90E740, kScoreSettings = 0x432650;
+constexpr u32 kSetUpDevice = game::exe::fn::device::setUp, kCreateBots = game::exe::fn::gun::createBots, kMountFrame = game::exe::fn::gun::mountFrame, kNodeMemory = game::exe::fn::node::memory, kNewNode = game::exe::fn::node::construct, kPutBelow = game::exe::fn::node::putBelow, kFindNode = game::exe::fn::node::find, kApplyNodeFlags = game::exe::fn::gun::applyNodeFlags;
+constexpr u32 kWatched = game::exe::var::view, kShowUnit = game::exe::fn::unit::show, kShowsAll = game::exe::var::showsAll, kSetVisible = game::exe::fn::shot::setVisible, kInitShip = game::exe::fn::ship::init, kOrderFlags = game::exe::fn::director::orderFlags;
+constexpr u32 kTraceLine = game::exe::fn::hit::traceLine, kLineThroughTree = game::exe::fn::hit::lineThroughTree, kTreeOfWorld = game::exe::fn::hit::space, kRangeOfClass = game::exe::fn::shotClass::rangeOf, kFollowWait = game::exe::fn::shot::flightWait;
+constexpr u32 kEffectOnNode = game::exe::fn::effect::startOnNode, kSetEffectPlace = game::exe::fn::shot::touchWater, kChildOfKind = game::exe::fn::effect::childOfKind, kRetireChild = game::exe::fn::effect::retireChild, kStopEffectSoon = game::exe::fn::effect::stop;
+constexpr u32 kScoreOfKind = game::exe::fn::score::ofKind, kScoreSettings = game::exe::fn::score::settings;
 }  // namespace calls
 namespace {
 template <class T> T& at(void* object, u32 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(object) + offset); }

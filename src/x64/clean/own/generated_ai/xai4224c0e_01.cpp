@@ -1,6 +1,7 @@
 // xai4224c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai4224c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai4224c0e {
 namespace {
@@ -1077,6 +1078,12 @@ x32::Rep rows[] = {
     {0x424D00, "auto_ai", "AvoidZoneManager_RebuildFromScene", GAME_MEMBER(AvoidZoneManager_RebuildFromScene)},
     {0x42BCA0, "auto_ai", "TargetObserver_Destruct", GAME_MEMBER(TargetObserver_Destruct)},
 };
+extern "C" const x32::Fn k3a_004224C0 = GAME_MEMBER(AvoidZoneSegmentList_RefillFromManager); extern "C" void k3_004224C0(x32::Cpu& c) { k3a_004224C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00423190 = GAME_MEMBER(AvoidZone_EnsureCornerClearanceScale); extern "C" void k3_00423190(x32::Cpu& c) { k3a_00423190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00423520 = GAME_MEMBER(AvoidZone_CornerOffsetPoint); extern "C" void k3_00423520(x32::Cpu& c) { k3a_00423520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004235A0 = GAME_MEMBER(AvoidZoneDraftScratch_Destruct); extern "C" void k3_004235A0(x32::Cpu& c) { k3a_004235A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00423AF0 = GAME_MEMBER(AvoidZoneRegistry_ResetLayers); extern "C" void k3_00423AF0(x32::Cpu& c) { k3a_00423AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042BCA0 = GAME_MEMBER(TargetObserver_Destruct); extern "C" void k3_0042BCA0(x32::Cpu& c) { k3a_0042BCA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

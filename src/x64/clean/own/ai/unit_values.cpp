@@ -1,5 +1,6 @@
 // unit_values.cpp - see unit_values.h
 #include "unit_values.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "group.h"
 #include "judgement.h"
 
@@ -24,7 +25,7 @@ float hintWeight(const Unit* unit) {
 }
 static void setIn(Hints& hints, const Unit* unit, float factor) {            // makes the entry when there is none
     const Ref<const Unit> key{addressOf(unit)};
-    *call<float*>(0x975C40, &hints, {&key}) = factor;
+    *callVia<float*>(k3_00975C40, 0x975C40, &hints, {&key}) = factor;
 }
 static void setHint(const Unit* unit, float factor) { setIn(hintsForAll(), unit, factor); }
 static void setHintOfParty(const Unit* unit, s32 party, float factor) { if (party >= 0 && party < kParties) setIn(hintsOfParty(party), unit, factor); }
@@ -190,6 +191,10 @@ x32::Rep rows[] = {
     {0xA0F680, "ai_rules", "supportValue", GAME_REGISTERS(supportValue)},
     {0xA0F810, "ai_rules", "wishForTarget", GAME_REGISTERS(wishForTarget)},
 };
+extern "C" const x32::Fn k3a_00A07C10 = GAME_MEMBER(slowestSpeed); extern "C" void k3_00A07C10(x32::Cpu& c) { k3a_00A07C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A07E40 = GAME_REGISTERS(addGroupValues); extern "C" void k3_00A07E40(x32::Cpu& c) { k3a_00A07E40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A07F80 = GAME_REGISTERS(setHintOfParty); extern "C" void k3_00A07F80(x32::Cpu& c) { k3a_00A07F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A08420 = GAME_REGISTERS(collectCandidateValues); extern "C" void k3_00A08420(x32::Cpu& c) { k3a_00A08420(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

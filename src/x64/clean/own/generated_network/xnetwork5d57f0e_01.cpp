@@ -1,6 +1,7 @@
 // xnetwork5d57f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork5d57f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork5d57f0e {
 namespace {
@@ -369,6 +370,12 @@ x32::Rep rows[] = {
     {0x5D6CD0, "auto_network", "Session_DismissLoadPrompt", GAME_MEMBER(Session_DismissLoadPrompt)},
     {0x5D6E30, "auto_network", "MultiGameLobbyScreen_BuildMapPreview", GAME_MEMBER(MultiGameLobbyScreen_BuildMapPreview)},
 };
+extern "C" const x32::Fn k3a_005D5870 = GAME_MEMBER(MultiGameLobbyScreen_SetEditable); extern "C" void k3_005D5870(x32::Cpu& c) { k3a_005D5870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D62B0 = GAME_STDCALL(MultiGameLobby_ApplySettings); extern "C" void k3_005D62B0(x32::Cpu& c) { k3a_005D62B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D63A0 = GAME_MEMBER(MultiGameLobby_SelectedPlayerSlot); extern "C" void k3_005D63A0(x32::Cpu& c) { k3a_005D63A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D6BA0 = GAME_MEMBER(MultiGameLobby_SlotsMeetContentMasks); extern "C" void k3_005D6BA0(x32::Cpu& c) { k3a_005D6BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D6C10 = GAME_MEMBER(MultiGameLobbyScreen_RefreshMapAvailabilityIcon); extern "C" void k3_005D6C10(x32::Cpu& c) { k3a_005D6C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005D6CD0 = GAME_MEMBER(Session_DismissLoadPrompt); extern "C" void k3_005D6CD0(x32::Cpu& c) { k3a_005D6CD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

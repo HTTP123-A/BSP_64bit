@@ -1,6 +1,7 @@
 // xsave706060e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave706060e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsave706060e {
@@ -1136,6 +1137,8 @@ x32::Rep rows[] = {
     {0x7C9860, "auto_save", "Plane_SaveToArchive", enter_7C9860},
     {0x7D9B70, "auto_save", "PlaneFlightController_SaveToArchive", GAME_MEMBER(PlaneFlightController_SaveToArchive)},
 };
+extern "C" const x32::Fn k3a_00736C30 = GAME_STDCALL(PakArchiveRegistry_GetSingleton); extern "C" void k3_00736C30(x32::Cpu& c) { k3a_00736C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C2AF0 = GAME_MEMBER(PlaneStateRecord_Serialize); extern "C" void k3_007C2AF0(x32::Cpu& c) { k3a_007C2AF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

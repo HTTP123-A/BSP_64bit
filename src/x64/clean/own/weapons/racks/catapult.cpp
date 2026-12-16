@@ -12,7 +12,7 @@ struct CatapultShip : Unit {                                              // fie
     template <class T> T& field(u32 offset) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(this) + offset); }
     s32& planeType() { return field<s32>(0x530); }                        // below 0: what the class says
     s32& planeEquipment() { return field<s32>(0x534); }
-    Launched* launched() { return &field<Launched>(0x550); }              // ten, in no order
+    Launched* launched() { return &field<Launched>(0x550); }              // kLaunchedPerShip of them, in no order
     s32& stock() { return field<s32>(0x638); }
     const ShipClass* shipClass() { return reinterpret_cast<const ShipClass*>(cls.get()); }
 };
@@ -22,7 +22,7 @@ bool canStart(const Gun* catapult) { return callVirtual<bool>(catapult, 116, {1}
 // ---- the ship
 s32 planesOut(CatapultShip* ship) {
     s32 planes = 0;
-    for (int i = 0; i < 10; ++i) planes += ship->launched()[i].squadron != 0;
+    for (int i = 0; i < game::limits::kLaunchedPerShip; ++i) planes += ship->launched()[i].squadron != 0;
     return planes;
 }
 void setStock(CatapultShip* ship, s32 planes) {

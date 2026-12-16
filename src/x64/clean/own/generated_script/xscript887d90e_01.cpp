@@ -1,6 +1,7 @@
 // xscript887d90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript887d90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript887d90e {
 namespace {
@@ -151,6 +152,7 @@ x32::Rep rows[] = {
     {0x887E50, "auto_script", "MissionLuaHost_CallNamedThreadSafe", GAME_MEMBER(MissionLuaHost_CallNamedThreadSafe)},
     {0x8882B0, "auto_script", "call_queue_destroy", GAME_MEMBER(call_queue_destroy)},
 };
+extern "C" const x32::Fn k3a_00887D90 = GAME_MEMBER(MissionLuaCallQueue_Clear); extern "C" void k3_00887D90(x32::Cpu& c) { k3a_00887D90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

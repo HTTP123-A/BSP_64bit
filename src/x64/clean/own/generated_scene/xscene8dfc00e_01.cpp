@@ -1,6 +1,7 @@
 // xscene8dfc00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8dfc00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8dfc00e {
 namespace {
@@ -282,6 +283,14 @@ x32::Rep rows[] = {
     {0x8E4110, "auto_scene", "function_8E4110", GAME_MEMBER(function_8E4110)},
     {0x8E5ED0, "auto_scene", "function_8E5ED0", GAME_MEMBER(function_8E5ED0)},
 };
+extern "C" const x32::Fn k3a_008DFC00 = GAME_MEMBER(ObjectiveSet_RemoveUnitExpandingGroups); extern "C" void k3_008DFC00(x32::Cpu& c) { k3a_008DFC00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E2B40 = GAME_STDCALL(function_8E2B40); extern "C" void k3_008E2B40(x32::Cpu& c) { k3a_008E2B40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E2D60 = GAME_MEMBER(function_8E2D60); extern "C" void k3_008E2D60(x32::Cpu& c) { k3a_008E2D60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E2DA0 = GAME_MEMBER(MapPing_HandleReceived); extern "C" void k3_008E2DA0(x32::Cpu& c) { k3a_008E2DA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E4070 = GAME_MEMBER(function_8E4070); extern "C" void k3_008E4070(x32::Cpu& c) { k3a_008E4070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E4110 = GAME_MEMBER(function_8E4110); extern "C" void k3_008E4110(x32::Cpu& c) { k3a_008E4110(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E5ED0 = GAME_MEMBER(function_8E5ED0); extern "C" void k3_008E5ED0(x32::Cpu& c) { k3a_008E5ED0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E35D0 = GAME_MEMBER(CommandBuildingPowerupBinding_Construct); extern "C" void k3_008E35D0(x32::Cpu& c) { k3a_008E35D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

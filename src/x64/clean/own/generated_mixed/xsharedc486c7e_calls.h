@@ -1,6 +1,7 @@
 // xsharedc486c7e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsharedc486c7e_types.h"
 
 namespace game::xsharedc486c7e {
@@ -51,14 +52,14 @@ inline s32& g_F8999C = global<s32>(0xF8999C);
 inline s32& g_1090210 = global<s32>(0x1090210);
 inline Ref<TypeId>& g_1090214 = global<Ref<TypeId>>(0x1090214);
 namespace exe {
-inline s32 InitializeSceneResource(Word self) { return call<s32>(0xB869C0, self); }
+inline s32 InitializeSceneResource(Word self) { return callVia<s32>(k3_00B869C0, 0xB869C0, self); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
 inline float Math_AbsFloat(Word a1) { return callFloat(0x401170, 0, {a1}); }
 inline s32 EnumNodePool_Construct14h(Word self) { return call<s32>(0x411050, self); }
 inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
 inline s32 CommandList_Append(Word self, Word a1) { return call<s32>(0x6F7D40, self, {a1}); }
-inline Object_7* TypeId_GetCounterSingleton(Word self) { return call<Object_7*>(0x6FAC20, self); }
-inline s32 GameSettings_Construct(Word self) { return call<s32>(0x8D7710, self); }
+inline Object_7* TypeId_GetCounterSingleton(Word self) { return callVia<Object_7*>(k3_006FAC20, 0x6FAC20, self); }
+inline s32 GameSettings_Construct(Word self) { return callVia<s32>(k3_008D7710, 0x8D7710, self); }
 inline Object_9* function_8FDFD0() { return call<Object_9*>(0x8FDFD0, 0); }
 }
 }

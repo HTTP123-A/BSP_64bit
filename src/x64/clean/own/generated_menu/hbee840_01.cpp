@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "hbee840_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hbee840 {
 namespace {
@@ -22,6 +23,7 @@ u8 TextScanner_PeekByte(TextScanner* self) {
 x32::Rep rows[] = {
     {0xBEE840, "auto_menu", "TextScanner_PeekByte", GAME_MEMBER(TextScanner_PeekByte)},
 };
+extern "C" const x32::Fn k3a_00BEE840 = GAME_MEMBER(TextScanner_PeekByte); extern "C" void k3_00BEE840(x32::Cpu& c) { k3a_00BEE840(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

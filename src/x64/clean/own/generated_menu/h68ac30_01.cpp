@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h68ac30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h68ac30 {
 namespace {
@@ -24,6 +25,7 @@ Object_2* InGameInterface_RestoreHudScreenSet(InGameInterface* self) {
 x32::Rep rows[] = {
     {0x68AC30, "auto_menu", "InGameInterface_RestoreHudScreenSet", GAME_MEMBER(InGameInterface_RestoreHudScreenSet)},
 };
+extern "C" const x32::Fn k3a_0068AC30 = GAME_MEMBER(InGameInterface_RestoreHudScreenSet); extern "C" void k3_0068AC30(x32::Cpu& c) { k3a_0068AC30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

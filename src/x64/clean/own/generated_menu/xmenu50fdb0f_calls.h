@@ -1,6 +1,7 @@
 // xmenu50fdb0f_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu50fdb0f_types.h"
 
 namespace game::xmenu50fdb0f {
@@ -36,15 +37,15 @@ inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0
 inline Object_13* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<Object_13*>(0x469840, self, {a1, a2, a3}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
-inline s32 TacticalLibraryEntry_Destruct(Word self) { return call<s32>(0x4FD1D0, self); }
+inline s32 TacticalLibraryEntry_Destruct(Word self) { return callVia<s32>(k3_004FD1D0, 0x4FD1D0, self); }
 inline s32 TacticalLibraryPreview_SetupEnvironment(Word self) { return call<s32>(0x502480, self); }
 inline s32 TacticalLibraryScreen_LoadClassTables(Word self) { return call<s32>(0x504130, self); }
 inline s32 function_50AD00(Word self, Word a1) { return call<s32>(0x50AD00, self, {a1}); }
 inline s32 TacticalLibraryScreen_LoadPowerUpLib(Word self) { return call<s32>(0x50B8E0, self); }
 inline s32 TacticalLibraryScreen_LoadNoseArt(Word self) { return call<s32>(0x50BF00, self); }
-inline s32 TacticalLibraryScreen_LoadMovieList(Word self) { return call<s32>(0x50C300, self); }
+inline s32 TacticalLibraryScreen_LoadMovieList(Word self) { return callVia<s32>(k3_0050C300, 0x50C300, self); }
 inline s32 TacticalLibraryScreen_LoadTutorialLib(Word self) { return call<s32>(0x50C760, self); }
 inline s32 TacticalLibraryScreen_LoadUnitLib(Word self) { return call<s32>(0x50CE70, self); }
-inline Object_10* AwardTable_FindRecord(Word self, Word a1) { return call<Object_10*>(0x50FC30, self, {a1}); }
+inline Object_10* AwardTable_FindRecord(Word self, Word a1) { return callVia<Object_10*>(k3_0050FC30, 0x50FC30, self, {a1}); }
 }
 }

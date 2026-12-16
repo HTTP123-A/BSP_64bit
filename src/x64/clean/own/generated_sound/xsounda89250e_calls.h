@@ -1,6 +1,7 @@
 // xsounda89250e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsounda89250e_types.h"
 
 namespace game::xsounda89250e {
@@ -10,11 +11,11 @@ inline s32& g_F8BBDC = global<s32>(0xF8BBDC);
 namespace exe {
 inline s32 SoundInstance_AdvanceFade(Word self, Word a1) { return call<s32>(0xA7A2E0, self, {a1}); }
 inline float SoundInstance_GetMixedVolume(Word self) { return callFloat(0xA7AAA0, self); }
-inline float SoundEvent_MaxGroupAudibility(Word self, Word a1) { return callFloat(0xA89250, self, {a1}); }
+inline float SoundEvent_MaxGroupAudibility(Word self, Word a1) { return callFloatVia(k3_00A89250, 0xA89250, self, {a1}); }
 inline s32 SoundEventParameters_Reserve(Word self, Word a1) { return call<s32>(0xA893D0, self, {a1}); }
 inline s32 SoundEvent_CreateAndStart(Word self) { return call<s32>(0xA894E0, self); }
 inline s32 SoundEvent_UpdateParameters(Word self) { return call<s32>(0xA89560, self); }
-inline s32 CriticalSection_Create() { return call<s32>(0xBD1860, 0); }
+inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, 0xBD1860, 0); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 function_C2DE1E(Word a1, Word a2) { return call<s32>(0xC2DE1E, 0, {a1, a2}); }
 inline s32 function_C2DF26(Word a1, Word a2, Word a3) { return call<s32>(0xC2DF26, 0, {a1, a2, a3}); }
@@ -24,6 +25,6 @@ inline s32 function_C2DF38(Word a1, Word a2) { return call<s32>(0xC2DF38, 0, {a1
 inline s32 function_C2DF98(Word a1, Word a2) { return call<s32>(0xC2DF98, 0, {a1, a2}); }
 inline s32 function_C2DFB0(Word a1, Word a2) { return call<s32>(0xC2DFB0, 0, {a1, a2}); }
 inline s32 function_C2DFB6(Word a1, Word a2, Word a3) { return call<s32>(0xC2DFB6, 0, {a1, a2, a3}); }
-inline s32 CriticalSection_DestroyOwned(Word self) { return call<s32>(0x41CC80, self); }
+inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, 0x41CC80, self); }
 }
 }

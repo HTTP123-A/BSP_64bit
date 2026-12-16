@@ -1,6 +1,7 @@
 // xsharedcd4c70e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsharedcd4c70e_types.h"
 
 namespace game::xsharedcd4c70e {
@@ -53,7 +54,7 @@ inline s32& g_F8A4E8 = global<s32>(0xF8A4E8);
 inline s32& g_F8A4F8 = global<s32>(0xF8A4F8);
 inline s32& g_F8A534 = global<s32>(0xF8A534);
 namespace exe {
-inline s32 BotTaskFactory_Register(Word self, Word a1) { return call<s32>(0x99EBB0, self, {a1}); }
+inline s32 BotTaskFactory_Register(Word self, Word a1) { return callVia<s32>(k3_0099EBB0, 0x99EBB0, self, {a1}); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
 }
 }

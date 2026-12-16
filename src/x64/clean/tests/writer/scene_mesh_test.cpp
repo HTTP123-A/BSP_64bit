@@ -70,6 +70,7 @@ void replaceFile(World& w) {
     w.fakes.replace<2>(0xBE9A20, FAKE { for (u32 i = 0; i < a[1] / 4; ++i) x32::m32(a[0] + 4 * i) = i * 77; note(say("bytes %d ", a[1])); return 0; });
     w.fakes.replace<0>(0xBE9C40, FAKE { (void)a; note("skip "); return 0; });
 }
+std::vector<MeshLevel> manyLevels(Random& r, int n);
 void parts() {
     compare("setLodValue", 0xB72710, 2, [](Run& go, Random& r) { World w(r); u32* m = mesh(); go(0xB72710, m, {2.5f}); return sayMesh(m); });
     compare("copyIndices", 0xB729A0, 12, [](Run& go, Random& r) { MeshWorld w(r); const u32 s = stream(false, 0, 5 + r.below(20), 101 + static_cast<u32>(r.below(3)), r.below(3)); fill(s, r); const u32 n = go(0xB729A0, x32::gp<u32>(s)); return sayContent(n) + fakeLog; });
@@ -117,6 +118,40 @@ void parts() {
         for (int i = 0; i < n; ++i) { const u32 s = stream(true, MeshWorld::layout(20, i && r.chance(30) ? 1 : 2), 1 + r.below(20), 0, 0); fill(s, r); plain(0xB73BB0, m, {i, s}); }
         if (!n) return std::string("no vertices");                        // then the sphere is as large as numbers go
         go(0xB734D0, m); const std::string first = sayMesh(m); go(0xB734D0, m); return first + sayMesh(m) + fakeLog; });
+    // a mesh with every part: indices, 0..6 vertex streams, sections, weight maps, a sphere, a box and 0..4 levels; the test drops its own hold on some streams
+    struct Filled { u32* mesh; std::vector<u32> parts; };
+    auto filled = [=](Random& r) {
+        Filled f{mesh(), {}};
+        u32* m = f.mesh;
+        if (r.chance(70)) { const u32 s = stream(false, 0, 3 + r.below(9), 101, 0); fill(s, r); plain(0xB73B70, m, {s}); f.parts.push_back(s); }
+        for (int i = 0, n = r.below(7); i < n; ++i) { const u32 s = stream(true, MeshWorld::layout(20), 1 + r.below(9), 0, 0); fill(s, r); plain(0xB73BB0, m, {i, s}); f.parts.push_back(s); }
+        for (int i = r.below(3); i > 0; --i) plain(0xB73D50, m, {&keep(r.chance(50) ? "arm" : "leg")});
+        if (r.chance(50)) { m[0x20] = (m[0x20] & ~0xFFu) | 1; for (int i = 0x21; i < 0x25; ++i) reinterpret_cast<float*>(m)[i] = r.number(-9, 9); }
+        if (r.chance(50)) { m[0x25] = (m[0x25] & ~0xFFu) | 1; for (int i = 0x26; i < 0x2C; ++i) reinterpret_cast<float*>(m)[i] = r.number(-9, 9); }
+        for (const MeshLevel& l : manyLevels(r, r.below(5))) { auto* low = fresh<MeshLevel>(); *low = l; plain(0xB73270, m, {low}); }
+        for (const u32 part : f.parts) if (r.chance(40)) x32::m32(part + 4) -= 1;   // then the mesh holds the last reference to a stream
+        for (int i = r.below(4); i > 0; --i) { u32* s = sectionOf(r); plain(0xB73C60, m, {s}); f.parts.push_back(addressOf(s)); }   // sections stay held: a made-up one cannot end
+        return f; };
+    auto users = [](const std::vector<u32>& parts) { std::string t; for (const u32 p : parts) t += nameOf(p) + say("*%d ", x32::m32(p + 4)); return t; };
+    auto sameMaterials = [](World& w) {                                    // a Material is not made up here: taking and copying one are note takers
+        w.fakes.replace<0>(0xB85EE0, FAKE { (void)a; return addressOf(fresh<u32>(24)); });
+        w.fakes.replace<0>(0xB18780, FAKE { (void)a; return addressOf(fresh<u32>(0x44)); });
+        w.fakes.replace<1>(0xB18B60, FAKE { note("copy material " + nameOf(a[0]) + " "); const u32 c = counted("material copy"); return c; }); };
+    compare("destructMesh", 0xB73E60, 40, [=](Run& go, Random& r) {
+        MeshWorld w(r); Filled f = filled(r); const std::string before = sayMesh(f.mesh);
+        go(0xB73E60, f.mesh);
+        return before + say("table %X ", f.mesh[0]) + users(f.parts) + fakeLog; });
+    compare("copyMesh", 0xB73F50, 60, [=](Run& go, Random& r) {
+        MeshWorld w(r); sameMaterials(w); Filled f = filled(r);
+        u32* to = mesh(); if (r.chance(30)) { const u32 s = stream(false, 0, 2, 101, 0); plain(0xB73B70, to, {s}); f.parts.push_back(s); plain(0xB73D50, to, {&keep("old")}); }
+        static const u32 flags[] = {0, 6, 8, 0x10, 0x1E, 0x18, 2};
+        go(0xB73F50, f.mesh, {to, flags[r.below(7)]});
+        std::string t = sayMesh(to) + sayMesh(f.mesh) + users(f.parts) + say("box %d ", to[0x25] & 0xFF);
+        if (to[0x25] & 0xFF) for (int i = 0x26; i < 0x2C; ++i) t += about(reinterpret_cast<const float*>(to)[i]);
+        t += "levels ";
+        for (const MeshLevel& l : levelsOf(to)) t += about(l.from) + about(l.to) + say("%d %d ", l.firstSection, l.lastSection);
+        for (s32 i = 0; i < x32::gp<Array<u32>>(addressOf(to) + 0x54)->count; ++i) { const u32 s = (*x32::gp<Array<u32>>(addressOf(to) + 0x54))[i]; t += "section " + nameOf(x32::m32(s + 0x20)) + say(" %X %d ", x32::m32(s), x32::m32(s + 4)); }
+        return t + fakeLog; });
     for (u32 va : {0xB93980u, 0xB93A00u}) compare("constructItem", va, 2, [va](Run& go, Random& r) { World w(r); u32* i = fresh<u32>(4); const u32 m = counted("mesh"); go(va, i, {m, 5}); return say("%X %d %d ", i[0], i[1], i[3]) + nameOf(i[2]) + say(" %d", x32::m32(m + 4)); });
     static const u32 kinds[][2] = {{0xB939C0, 0x1090454}, {0xB93A40, 0x1090468}};
     for (const auto& k : kinds) compare("isItemKind", k[0], 8, [k](Run& go, Random& r) { for (u32 i = 0; i < 5; ++i) x32::m32(k[1] + 4 * i) = 100 + i; return say("%d", go(k[0], 0, {98 + r.below(9)}) & 0xFF); });

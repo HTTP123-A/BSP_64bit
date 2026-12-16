@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h5c3870_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5c3870 {
 namespace {
@@ -52,6 +53,7 @@ Object_7* MissionTreeScreen_GetSelectedMission(MissionTreeScreen* self) {
 x32::Rep rows[] = {
     {0x5C3870, "auto_menu", "MissionTreeScreen_GetSelectedMission", GAME_MEMBER(MissionTreeScreen_GetSelectedMission)},
 };
+extern "C" const x32::Fn k3a_005C3870 = GAME_MEMBER(MissionTreeScreen_GetSelectedMission); extern "C" void k3_005C3870(x32::Cpu& c) { k3a_005C3870(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

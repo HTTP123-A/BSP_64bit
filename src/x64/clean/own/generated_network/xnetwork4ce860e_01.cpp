@@ -1,6 +1,7 @@
 // xnetwork4ce860e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork4ce860e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork4ce860e {
 namespace {
@@ -260,6 +261,15 @@ x32::Rep rows[] = {
     {0x4D7B50, "auto_network", "PromptResult_LeaveSession_4D7B50", GAME_STDCALL(PromptResult_LeaveSession_4D7B50)},
     {0x4D7BA0, "auto_network", "Game_ShowSessionLostMessage", GAME_MEMBER(Game_ShowSessionLostMessage)},
 };
+extern "C" const x32::Fn k3a_004CE860 = GAME_REGISTERS(function_4CE860); extern "C" void k3_004CE860(x32::Cpu& c) { k3a_004CE860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CF790 = GAME_STDCALL(function_4CF790); extern "C" void k3_004CF790(x32::Cpu& c) { k3a_004CF790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D0B80 = GAME_REGISTERS(function_4D0B80); extern "C" void k3_004D0B80(x32::Cpu& c) { k3a_004D0B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D0BC0 = GAME_REGISTERS(function_4D0BC0); extern "C" void k3_004D0BC0(x32::Cpu& c) { k3a_004D0BC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D17C0 = GAME_MEMBER(function_4D17C0); extern "C" void k3_004D17C0(x32::Cpu& c) { k3a_004D17C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D19C0 = GAME_MEMBER(function_4D19C0); extern "C" void k3_004D19C0(x32::Cpu& c) { k3a_004D19C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D4580 = GAME_MEMBER(function_4D4580); extern "C" void k3_004D4580(x32::Cpu& c) { k3a_004D4580(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D46E0 = GAME_MEMBER(function_4D46E0); extern "C" void k3_004D46E0(x32::Cpu& c) { k3a_004D46E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D7BA0 = GAME_MEMBER(Game_ShowSessionLostMessage); extern "C" void k3_004D7BA0(x32::Cpu& c) { k3a_004D7BA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

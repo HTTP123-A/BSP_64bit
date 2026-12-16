@@ -1,6 +1,7 @@
 // xnetwork656670e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetwork656670e_types.h"
 
 namespace game::xnetwork656670e {
@@ -20,21 +21,21 @@ inline Ref<Object_16>& g_F8A2FC = global<Ref<Object_16>>(0xF8A2FC);
 namespace exe {
 inline s32 function_4254B0_0(Word eax_) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {}); }
 inline s32 GuiManager_SetEnabled(Word self, Word a1) { return call<s32>(0xAA0E00, self, {a1}); }
-inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return call<s32>(0xBCFCA0, self, {a1}); }
+inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, 0xBCFCA0, self, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x408120, self, {a1, a2, a3}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, 0x408120, self, {a1, a2, a3}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(0x415350, 0); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0x4254B0, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return call<s32>(0x4CC460, self, {a1, a2}); }
+inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, 0x4CC460, self, {a1, a2}); }
 inline s32 STL_WString_AssignN(Word self, Word a1, Word a2) { return call<s32>(0x67D5A0, self, {a1, a2}); }
 inline s32 FrontEndManager_Deactivate(Word self) { return call<s32>(0x683AA0, self); }
-inline s32 FrontEndManager_ConstructBase(Word self) { return call<s32>(0x684E10, self); }
+inline s32 FrontEndManager_ConstructBase(Word self) { return callVia<s32>(k3_00684E10, 0x684E10, self); }
 inline s32 MultiMenu_PopRequestInterface(Word self) { return call<s32>(0x6881F0, self); }
 inline s32 function_688830(Word self, Word a1) { return call<s32>(0x688830, self, {a1}); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
 inline s32 Session_SetMode(Word self, Word a1) { return call<s32>(0x76FAD0, self, {a1}); }
 }
 }

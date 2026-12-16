@@ -1,6 +1,7 @@
 // xmission4bcaa0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission4bcaa0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmission4bcaa0e {
@@ -429,6 +430,10 @@ x32::Rep rows[] = {
     {0x4C3A80, "auto_mission", "Game_UpdatePlayerSlotUnitFlags", GAME_MEMBER(Game_UpdatePlayerSlotUnitFlags)},
     {0x4C4A50, "auto_mission", "GamePointerBlocks_DestroyActualStorage", GAME_MEMBER(GamePointerBlocks_DestroyActualStorage)},
 };
+extern "C" const x32::Fn k3a_004BCE50 = GAME_MEMBER(function_4BCE50); extern "C" void k3_004BCE50(x32::Cpu& c) { k3a_004BCE50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C2DF0 = GAME_CDECL(CommandLine_MatchesToken); extern "C" void k3_004C2DF0(x32::Cpu& c) { k3a_004C2DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C3A80 = GAME_MEMBER(Game_UpdatePlayerSlotUnitFlags); extern "C" void k3_004C3A80(x32::Cpu& c) { k3a_004C3A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C4A50 = GAME_MEMBER(GamePointerBlocks_DestroyActualStorage); extern "C" void k3_004C4A50(x32::Cpu& c) { k3a_004C4A50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

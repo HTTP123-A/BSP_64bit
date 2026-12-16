@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hbbab40_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hbbab40 {
 namespace {
@@ -18,6 +19,7 @@ void function_BBAB40(NamedRecord* first, NamedRecord* last, const NamedRecord* v
 x32::Rep rows[] = {
     {0xBBAB40, "auto_scene", "function_BBAB40", GAME_CDECL(function_BBAB40)},
 };
+extern "C" const x32::Fn k3a_00BBAB40 = GAME_CDECL(function_BBAB40); extern "C" void k3_00BBAB40(x32::Cpu& c) { k3a_00BBAB40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

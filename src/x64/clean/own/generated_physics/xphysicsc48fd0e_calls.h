@@ -1,6 +1,7 @@
 // xphysicsc48fd0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xphysicsc48fd0e_types.h"
 
 namespace game::xphysicsc48fd0e {
@@ -92,7 +93,7 @@ inline s32* operator_new(Word a1) { return call<s32*>(0xBF55BE, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 Dyn_LCPSolver_SizeConstraintRowBlock(Word esi_, Word edi_) { return callWith<s32>(0xC31C30, {{&Cpu::esi, esi_}, {&Cpu::edi, edi_}}, {}); }
 inline s32 DYN_BoxBox_ClipQuadToRectangle(Word self, Word edx_, Word edi_, Word a1, Word a2, Word a3) { return callWith<s32>(0xC34BA0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::edi, edi_}}, {a1, a2, a3}); }
-inline s32 DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints(Word self, Word a1, Word a2) { return call<s32>(0xC36C30, self, {a1, a2}); }
+inline s32 DYN_SAPBroadPhaseManager2_AllocateAxisEndpoints(Word self, Word a1, Word a2) { return callVia<s32>(k3_00C36C30, 0xC36C30, self, {a1, a2}); }
 inline s32 DYN_SAPBroadPhaseManager2_InsertAxisEndpoints(Word self, Word eax_, Word a1) { return callWith<s32>(0xC36E20, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
 inline Object_17* DYN_SAPProxy_FindPair(Word eax_, Word a1) { return callWith<Object_17*>(0xC37300, {{&Cpu::eax, eax_}}, {a1}); }
 inline s32 DYN_SAPBroadPhaseManager2_CreatePair(Word edi_, Word a1, Word a2) { return callWith<s32>(0xC3FFE0, {{&Cpu::edi, edi_}}, {a1, a2}); }

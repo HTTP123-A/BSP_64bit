@@ -27,4 +27,5 @@ bool gone(); bool restart(u32 window);
 // and not while the caller holds the loader lock. true = closed; false = not within ms (then the process should end anyway, but say so in the log)
 bool close(u32 ms = 8000);
 void stop_renderer();                              // close(1900): what ring.cpp gives to quit_add
+bool ui(const void* frame, size_t bytes);          // the 2D layer over every present (shared/ui_layer.h), any thread; false = this renderer has none (host process, old DLL)
 }

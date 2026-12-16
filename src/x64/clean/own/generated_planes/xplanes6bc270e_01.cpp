@@ -1,6 +1,7 @@
 // xplanes6bc270e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes6bc270e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes6bc270e {
 namespace {
@@ -150,6 +151,11 @@ x32::Rep rows[] = {
     {0x6C4FA0, "auto_planes", "AirOpsCallbackList_Construct", GAME_MEMBER(AirOpsCallbackList_Construct)},
     {0x6C5020, "auto_planes", "function_6C5020", GAME_MEMBER(function_6C5020)},
 };
+extern "C" const x32::Fn k3a_006C4780 = GAME_MEMBER(thunk_BSP_AirOps_FillSlot); extern "C" void k3_006C4780(x32::Cpu& c) { k3a_006C4780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C4FA0 = GAME_MEMBER(AirOpsCallbackList_Construct); extern "C" void k3_006C4FA0(x32::Cpu& c) { k3a_006C4FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006BECB0 = GAME_REGISTERS(function_6BECB0); extern "C" void k3_006BECB0(x32::Cpu& c) { k3a_006BECB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C0210 = GAME_CDECL(function_6C0210); extern "C" void k3_006C0210(x32::Cpu& c) { k3a_006C0210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006C03B0 = GAME_REGISTERS(function_6C03B0); extern "C" void k3_006C03B0(x32::Cpu& c) { k3a_006C03B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

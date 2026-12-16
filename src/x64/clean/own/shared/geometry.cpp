@@ -1,5 +1,6 @@
 // geometry.cpp - see geometry.h; below, the functions of the game that stand for the same.
 #include "geometry.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "containers.h"
 
 namespace game {
@@ -194,6 +195,10 @@ static x32::Rep rows[] = {
     {0x605070, "shared_geometry", "wrap_angle", GAME_MEMBER(wrapAngleEntry)},
     {0x480A90, "shared_geometry", "pick_by_seed", GAME_REGISTERS(pickBySeed)},
 };
+extern "C" const x32::Fn k3a_0046F440 = GAME_REGISTERS(distanceFromLine); extern "C" void k3_0046F440(x32::Cpu& c) { k3a_0046F440(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0046F550 = GAME_REGISTERS(nearestOnLineEntry); extern "C" void k3_0046F550(x32::Cpu& c) { k3a_0046F550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085BF20 = GAME_REGISTERS(boxesOverlap); extern "C" void k3_0085BF20(x32::Cpu& c) { k3a_0085BF20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C33650 = GAME_MEMBER(matrixOf); extern "C" void k3_00C33650(x32::Cpu& c) { k3a_00C33650(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_shared_geometry() { return registered; }
 }  // namespace game

@@ -1,6 +1,7 @@
 // xmenu5b9d40e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu5b9d40e_types.h"
 
 namespace game::xmenu5b9d40e {
@@ -40,8 +41,8 @@ inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1,
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xBF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
 inline s32 FrontEndScreen_Construct(Word self) { return call<s32>(0x4F7180, self); }
 inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
@@ -49,15 +50,15 @@ inline s32 function_5B7550() { return call<s32>(0x5B7550, 0); }
 inline s32 function_5B7570(Word self) { return call<s32>(0x5B7570, self); }
 inline s32 function_5B77F0(Word self) { return call<s32>(0x5B77F0, self); }
 inline s32 OwnedObjectList_Clear(Word self) { return call<s32>(0x5B7840, self); }
-inline s32 function_5B8E10(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x5B8E10, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_5B8E10(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_005B8E10, 0x5B8E10, self, {a1, a2, a3, a4, a5}); }
 inline s32 EffectSoundSamples_Resize(Word self, Word a1) { return call<s32>(0x5B8FA0, self, {a1}); }
-inline s32 EffectSoundSamples_AppendRetained(Word self, Word a1) { return call<s32>(0x5B9AF0, self, {a1}); }
-inline s32 function_5BA1F0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x5BA1F0, self, {a1, a2, a3, a4}); }
+inline s32 EffectSoundSamples_AppendRetained(Word self, Word a1) { return callVia<s32>(k3_005B9AF0, 0x5B9AF0, self, {a1}); }
+inline s32 function_5BA1F0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_005BA1F0, 0x5BA1F0, self, {a1, a2, a3, a4}); }
 inline bool function_5BCC00(Word self, Word a1) { return call<bool>(0x5BCC00, self, {a1}); }
 inline s32 function_5BCF70(Word self) { return call<s32>(0x5BCF70, self); }
-inline s32 function_5BD050(Word self) { return call<s32>(0x5BD050, self); }
+inline s32 function_5BD050(Word self) { return callVia<s32>(k3_005BD050, 0x5BD050, self); }
 inline Object_30* function_5BFB90(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_30*>(0x5BFB90, self, {a1, a2, a3, a4}); }
-inline Object_29* function_5BFF00(Word self, Word a1, Word a2) { return call<Object_29*>(0x5BFF00, self, {a1, a2}); }
-inline s32 VoiceSlot_Stop(Word self) { return call<s32>(0x7026F0, self); }
+inline Object_29* function_5BFF00(Word self, Word a1, Word a2) { return callVia<Object_29*>(k3_005BFF00, 0x5BFF00, self, {a1, a2}); }
+inline s32 VoiceSlot_Stop(Word self) { return callVia<s32>(k3_007026F0, 0x7026F0, self); }
 }
 }

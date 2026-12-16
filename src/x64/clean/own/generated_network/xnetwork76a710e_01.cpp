@@ -1,6 +1,7 @@
 // xnetwork76a710e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork76a710e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork76a710e {
 namespace {
@@ -154,6 +155,12 @@ x32::Rep rows[] = {
     {0x76B400, "auto_network", "SessionStartGate_TickCounter", GAME_MEMBER(SessionStartGate_TickCounter)},
     {0x76B670, "auto_network", "SessionMessage05_BuildServerInfo", GAME_MEMBER(SessionMessage05_BuildServerInfo)},
 };
+extern "C" const x32::Fn k3a_0076A7A0 = GAME_MEMBER(function_76A7A0); extern "C" void k3_0076A7A0(x32::Cpu& c) { k3a_0076A7A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076A870 = GAME_STDCALL(Session_ReceiveMovCamPathPointProperty); extern "C" void k3_0076A870(x32::Cpu& c) { k3a_0076A870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076A8A0 = GAME_STDCALL(Session_ReceiveMovCamAddInterpolator); extern "C" void k3_0076A8A0(x32::Cpu& c) { k3a_0076A8A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076A940 = GAME_STDCALL(Session_ReceiveMovCamDeviationFactor); extern "C" void k3_0076A940(x32::Cpu& c) { k3a_0076A940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076A970 = GAME_STDCALL(Session_ReceiveMovCamBlackBar); extern "C" void k3_0076A970(x32::Cpu& c) { k3a_0076A970(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076B670 = GAME_MEMBER(SessionMessage05_BuildServerInfo); extern "C" void k3_0076B670(x32::Cpu& c) { k3a_0076B670(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

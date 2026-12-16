@@ -1,6 +1,7 @@
 // xscene6f1f20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene6f1f20e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene6f1f20e {
@@ -242,6 +243,9 @@ x32::Rep rows[] = {
     {0x6F32B0, "auto_scene", "PointerArray_EraseValue", GAME_MEMBER(PointerArray_EraseValue)},
     {0x6F34B0, "auto_scene", "CommandBuilding_RemoveGarrisonParatrooper", GAME_MEMBER(CommandBuilding_RemoveGarrisonParatrooper)},
 };
+extern "C" const x32::Fn k3a_006F29D0 = GAME_MEMBER(CommandBuilding_HandleMessageD5); extern "C" void k3_006F29D0(x32::Cpu& c) { k3a_006F29D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F2E60 = GAME_MEMBER(CommandBuilding_FindPadForUnit); extern "C" void k3_006F2E60(x32::Cpu& c) { k3a_006F2E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F32B0 = GAME_MEMBER(PointerArray_EraseValue); extern "C" void k3_006F32B0(x32::Cpu& c) { k3a_006F32B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

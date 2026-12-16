@@ -1,6 +1,7 @@
 // xscenebf3da0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebf3da0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebf3da0e {
 namespace {
@@ -216,6 +217,10 @@ x32::Rep rows[] = {
     {0xBF4F20, "auto_scene", "PhysicalStream_Seek", GAME_MEMBER(PhysicalStream_Seek)},
     {0xBF4F40, "auto_scene", "PhysicalStream_GetPosition", GAME_MEMBER(PhysicalStream_GetPosition)},
 };
+extern "C" const x32::Fn k3a_00BF3DA0 = GAME_MEMBER(PhysicalPendingQueue_Reserve); extern "C" void k3_00BF3DA0(x32::Cpu& c) { k3a_00BF3DA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF3ED0 = GAME_MEMBER(PhysicalPendingQueue_Resize); extern "C" void k3_00BF3ED0(x32::Cpu& c) { k3a_00BF3ED0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF4C70 = GAME_MEMBER(PhysicalDirectory_Destroy); extern "C" void k3_00BF4C70(x32::Cpu& c) { k3a_00BF4C70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF4D30 = GAME_MEMBER(NativePhysicalProvider_Construct); extern "C" void k3_00BF4D30(x32::Cpu& c) { k3a_00BF4D30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

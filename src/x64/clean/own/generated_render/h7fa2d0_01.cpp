@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h7fa2d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7fa2d0 {
 namespace {
@@ -20,6 +21,7 @@ void NoseArt_LoadTextures(NoseArt* self) {
 x32::Rep rows[] = {
     {0x7FA2D0, "auto_render", "NoseArt_LoadTextures", GAME_MEMBER(NoseArt_LoadTextures)},
 };
+extern "C" const x32::Fn k3a_007FA2D0 = GAME_MEMBER(NoseArt_LoadTextures); extern "C" void k3_007FA2D0(x32::Cpu& c) { k3a_007FA2D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

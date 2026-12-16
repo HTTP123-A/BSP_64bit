@@ -1,6 +1,7 @@
 // xscenead5730e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenead5730e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenead5730e {
 namespace {
@@ -223,6 +224,14 @@ x32::Rep rows[] = {
     {0xAD8C30, "auto_scene", "FoliageTypeRecord_DestroyRange", GAME_STDCALL(FoliageTypeRecord_DestroyRange)},
     {0xAD8C60, "auto_scene", "FoliageSystem_FindOrCreateTreeGroup", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroup)},
 };
+extern "C" const x32::Fn k3a_00AD7030 = GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroupType); extern "C" void k3_00AD7030(x32::Cpu& c) { k3a_00AD7030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD71C0 = GAME_MEMBER(FoliageSystem_SetEnabled); extern "C" void k3_00AD71C0(x32::Cpu& c) { k3a_00AD71C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD7880 = GAME_MEMBER(FoliageRefObject_Destroy_Provisional); extern "C" void k3_00AD7880(x32::Cpu& c) { k3a_00AD7880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD83D0 = GAME_STDCALL(function_AD83D0); extern "C" void k3_00AD83D0(x32::Cpu& c) { k3a_00AD83D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD8C30 = GAME_STDCALL(FoliageTypeRecord_DestroyRange); extern "C" void k3_00AD8C30(x32::Cpu& c) { k3a_00AD8C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD8C60 = GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroup); extern "C" void k3_00AD8C60(x32::Cpu& c) { k3a_00AD8C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD5730 = GAME_MEMBER(FoliageSystem_SetBushNormalAllowed); extern "C" void k3_00AD5730(x32::Cpu& c) { k3a_00AD5730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD5740 = GAME_MEMBER(Foliage_GetByte11); extern "C" void k3_00AD5740(x32::Cpu& c) { k3a_00AD5740(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

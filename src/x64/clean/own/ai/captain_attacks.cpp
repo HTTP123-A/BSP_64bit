@@ -1,5 +1,6 @@
 // captain_attacks.cpp - attacks in which the ship itself goes to the target: ramming, depth charges, and the choice between the ways to attack.
 #include "ship_navigation.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
 namespace {
@@ -107,7 +108,7 @@ void dropDepthCharges(const CaptainState* state) {
 void enterSearch(SearchState* state) {
     constexpr float kNear = 200.0f;
     state->distance = distanceToGoal(state);
-    if (state->distance < kNear) call(0x9E2B60, state);
+    if (state->distance < kNear) callVia<u32>(k3_009E2B60, 0x9E2B60, state);
     state->chargesLeft = ramp(state->distance, 500.0f, 1.0f, 1000.0f, 0.0f) * randomBetween(30.0f, 40.0f);
     state->elapsed = 0.0f;
 }
@@ -160,7 +161,7 @@ struct AttackState : CaptainState {
     StateMachine states;
 };
 AT(AttackState, shoot, 8); AT(AttackState, ram, 0x14C0); AT(AttackState, circle, 0x14CC); AT(AttackState, search, 0x14E0); AT(AttackState, period, 0x14FC); AT(AttackState, states, 0x1504);
-void setState(AttackState* attack, CaptainState* state) { call(0x7B6EE0, &attack->states, {state}); }
+void setState(AttackState* attack, CaptainState* state) { callVia<u32>(k3_007B6EE0, 0x7B6EE0, &attack->states, {state}); }
 bool canRam(const AttackState* attack) {                                     // ? a ship with something for it, the goal near and not on land
     constexpr float kNear = 2000.0f;
     struct Loads { u8 unknown000[0x510]; float first, second; };
@@ -188,7 +189,7 @@ void chooseAttack(AttackState* attack, float seconds) {
     attack->left += attack->period - seconds;
     const Unit* target = attack->task.brain->target.get();
     setState(attack, target ? bestState(attack, target) : &attack->shoot);
-    if (target && attack->states.current.get() == &attack->shoot && call<bool>(0x9E85B0, attack)) setState(attack, &attack->ram);
+    if (target && attack->states.current.get() == &attack->shoot && callVia<bool>(k3_009E85B0, 0x9E85B0, attack)) setState(attack, &attack->ram);
 }
 bool hasOtherCarrier(const Formation* formation, const Ship* self) {
     for (s32 i = 0; formation && i < formation->count; ++i) {
@@ -200,7 +201,7 @@ bool hasOtherCarrier(const Formation* formation, const Ship* self) {
 void stepAttack(AttackState* attack, float seconds) {
     const Ship* ship = attack->task.brain->ship.get();
     if (ship && isKind(ship, static_cast<UnitKind>(kMotherShip)) && !hasOtherCarrier(ship->formation.get(), ship)) return endOrder(directorOf(ship), kAttackOrder);              // ? the only carrier does not go near
-    call(0x9E86F0, attack, {seconds});
+    callVia<u32>(k3_009E86F0, 0x9E86F0, attack, {seconds});
     callVirtual(attack->states.current.get(), 3, {seconds});
 }
 void enterAttack(AttackState* attack) {
@@ -225,6 +226,9 @@ x32::Rep rows[] = {
     {0x9F3670, "ai_ships", "stepSearch", GAME_MEMBER(stepSearch)},
     {0x9E8820, "ai_ships", "stepAttack", GAME_MEMBER(stepAttack)},
 };
+extern "C" const x32::Fn k3a_009E2B60 = GAME_MEMBER(dropDepthCharges); extern "C" void k3_009E2B60(x32::Cpu& c) { k3a_009E2B60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E85B0 = GAME_MEMBER(canRam); extern "C" void k3_009E85B0(x32::Cpu& c) { k3a_009E85B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E86F0 = GAME_MEMBER(chooseAttack); extern "C" void k3_009E86F0(x32::Cpu& c) { k3a_009E86F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

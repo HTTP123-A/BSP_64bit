@@ -1,6 +1,7 @@
 // xscenebbaad0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebbaad0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebbaad0e {
 namespace {
@@ -389,6 +390,12 @@ x32::Rep rows[] = {
     {0xBBC140, "auto_scene", "RawInflateStream_Read", GAME_MEMBER(RawInflateStream_Read)},
     {0xBBC1D0, "auto_scene", "RawInflateStream_Construct", GAME_MEMBER(RawInflateStream_Construct)},
 };
+extern "C" const x32::Fn k3a_00BBAAD0 = GAME_STDCALL(function_BBAAD0); extern "C" void k3_00BBAAD0(x32::Cpu& c) { k3a_00BBAAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBAC80 = GAME_REGISTERS(function_BBAC80); extern "C" void k3_00BBAC80(x32::Cpu& c) { k3a_00BBAC80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBAF40 = GAME_REGISTERS(function_BBAF40); extern "C" void k3_00BBAF40(x32::Cpu& c) { k3a_00BBAF40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBB170 = GAME_MEMBER(function_BBB170); extern "C" void k3_00BBB170(x32::Cpu& c) { k3a_00BBB170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBBE10 = GAME_MEMBER(RawInflateStream_ResetDecoderAndCounters); extern "C" void k3_00BBBE10(x32::Cpu& c) { k3a_00BBBE10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBC1D0 = GAME_MEMBER(RawInflateStream_Construct); extern "C" void k3_00BBC1D0(x32::Cpu& c) { k3a_00BBC1D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

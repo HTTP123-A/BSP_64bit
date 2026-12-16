@@ -1,6 +1,6 @@
 """d.py [-a|-c] VA...|@NamePrefix|lo-hi : compact view; -a asm always, -c C always"""
 import sys,re,pickle,io,contextlib,json
-F='C:/BSP/Battlestation Pacifics/MOD/agents/sub/fn_tools'; S='C:/Users/ngqua/AppData/Local/Temp/claude/s/815193330760/scratchpad/'
+F='C:/BSP/Battlestation Pacifics/MOD/agents/sub/fn_tools'; S='C:/BSP/scratch/'
 args=sys.argv[1:]; sys.dont_write_bytecode=True
 sys.path[:0]=[F,F+'/ctx_src',F+'/lifter']; sys.argv=['ctx.py']
 _o=sys.stdout

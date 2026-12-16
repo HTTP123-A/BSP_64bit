@@ -293,11 +293,11 @@ template <class H> bool SamStepBody(H& h, Ent unit, bool vls = false, const SamF
         const double hl = std::sqrt(ax * ax + az * az);
         const double fx = hl > 1 ? ax / hl : 0, fz = hl > 1 ? az / hl : 0;
         h.TravelAlt(unit, p.y + 300);
-        if (!h.Turn(unit, Vec3{p.x + fx * kVlsLean, p.y + 300, p.z + fz * kVlsLean})) return false;
+        if (!MslTurn(h, unit, Vec3{p.x + fx * kVlsLean, p.y + 300, p.z + fz * kVlsLean}, "SmSpeed")) return false;
     } else if (!(sel && h.Same(sel, unit)) && adist > 1) {
         h.TravelAlt(unit, aimY);
         if (age >= boost) h.AttackAlt(unit, aimY);
-        if (!h.Turn(unit, Vec3{p.x + ax / adist * 300, aimY, p.z + az / adist * 300})) return false;
+        if (!MslTurn(h, unit, Vec3{p.x + ax / adist * 300, p.y + ay / adist * 300, p.z + az / adist * 300}, "SmSpeed")) return false;
     }
     // slower through big angles and close in: smaller turn radius
     double want = cruise;

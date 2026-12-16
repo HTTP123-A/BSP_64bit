@@ -1,6 +1,6 @@
 # makes cov_fns.cpp + harness_cov.cpp in the worktree's tests/writer (not in git); cov.py read FILES: sides reached for each function
 import sys,re,glob,os
-sys.path.insert(0,r'C:/Users/ngqua/AppData/Local/Temp/claude/s/815193330760/scratchpad/rnd'); import cov_core as K
+sys.path.insert(0,r'C:/BSP/scratch/rnd'); import cov_core as K
 W=r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\render64\clean'
 V={}
 for f in glob.glob(W+r'\own\render\*.cpp')+glob.glob(W+r'\own\ocean\*.cpp'):

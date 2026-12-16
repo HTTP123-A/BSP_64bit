@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h94edc0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h94edc0 {
 namespace {
@@ -27,6 +28,7 @@ void String_SplitQuoted(void* parts, Object_2* line, s32 separators) {
 x32::Rep rows[] = {
     {0x94EDC0, "auto_ships", "String_SplitQuoted", GAME_REGISTERS(String_SplitQuoted)},
 };
+extern "C" const x32::Fn k3a_0094EDC0 = GAME_REGISTERS(String_SplitQuoted); extern "C" void k3_0094EDC0(x32::Cpu& c) { k3a_0094EDC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

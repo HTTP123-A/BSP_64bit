@@ -1,6 +1,7 @@
 // xmenu5b9d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5b9d40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu5b9d40e {
@@ -459,6 +460,9 @@ x32::Rep rows[] = {
     {0x5BFF00, "auto_menu", "function_5BFF00", GAME_MEMBER(function_5BFF00)},
     {0x5C01D0, "auto_menu", "function_5C01D0", GAME_MEMBER(function_5C01D0)},
 };
+extern "C" const x32::Fn k3a_005BA7B0 = GAME_MEMBER(Unknown_VtCF0ED8_Construct); extern "C" void k3_005BA7B0(x32::Cpu& c) { k3a_005BA7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005BD050 = GAME_MEMBER(function_5BD050); extern "C" void k3_005BD050(x32::Cpu& c) { k3a_005BD050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005BFF00 = GAME_MEMBER(function_5BFF00); extern "C" void k3_005BFF00(x32::Cpu& c) { k3a_005BFF00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

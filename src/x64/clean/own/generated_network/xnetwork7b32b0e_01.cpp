@@ -1,6 +1,7 @@
 // xnetwork7b32b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork7b32b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork7b32b0e {
 namespace {
@@ -197,6 +198,11 @@ x32::Rep rows[] = {
     {0x7BA8D0, "auto_network", "SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane", GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane)},
     {0x7BA990, "auto_network", "SessionMessage_PLANE_HIT_Construct", GAME_MEMBER(SessionMessage_PLANE_HIT_Construct)},
 };
+extern "C" const x32::Fn k3a_007BA170 = GAME_MEMBER(SessionMessage_ENGINEFIREFAILURE_Construct); extern "C" void k3_007BA170(x32::Cpu& c) { k3a_007BA170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BA1C0 = GAME_MEMBER(SessionMessage_ENGINESLOSTFAILURE_Construct); extern "C" void k3_007BA1C0(x32::Cpu& c) { k3a_007BA1C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BA200 = GAME_MEMBER(SessionMessage_SPINNINGFAILURE_Construct); extern "C" void k3_007BA200(x32::Cpu& c) { k3a_007BA200(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007BA8D0 = GAME_MEMBER(SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane); extern "C" void k3_007BA8D0(x32::Cpu& c) { k3a_007BA8D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B8550 = GAME_MEMBER(IndexBlock_DecrementAll); extern "C" void k3_007B8550(x32::Cpu& c) { k3a_007B8550(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

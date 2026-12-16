@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h66dd00_types.h"
 
 namespace game::h66dd00 {
@@ -11,7 +12,7 @@ inline s32 function_5A0B80(Word self) { return call<s32>(0x5A0B80, self); }
 inline s32 function_5A5880(Word self, Word a1) { return call<s32>(0x5A5880, self, {a1}); }
 inline s32 function_663CC0(Word self, Word a1) { return call<s32>(0x663CC0, self, {a1}); }
 inline s32 STL_List_ClearNested(Word self) { return call<s32>(0x6654C0, self); }
-inline s32 function_665D20(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x665D20, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_665D20(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00665D20, 0x665D20, self, {a1, a2, a3, a4, a5}); }
 inline Object_11* STL_List_BuyNode(Word self, Word a1, Word a2, Word a3) { return call<Object_11*>(0x66B260, self, {a1, a2, a3}); }
 }
 }

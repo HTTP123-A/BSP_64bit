@@ -1,6 +1,7 @@
 // xeffects4087f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects4087f0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects4087f0e {
 namespace {
@@ -179,6 +180,9 @@ x32::Rep rows[] = {
     {0xC37F10, "auto_effects", "function_C37F10", GAME_MEMBER(function_C37F10)},
     {0xCDEB00, "auto_effects", "GameplayEffectNameIndex_AtExit", GAME_STDCALL(GameplayEffectNameIndex_AtExit)},
 };
+extern "C" const x32::Fn k3a_004256F0 = GAME_MEMBER(ClockTimestamp_AddInto); extern "C" void k3_004256F0(x32::Cpu& c) { k3a_004256F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00425780 = GAME_MEMBER(ClockTimestamp_Less); extern "C" void k3_00425780(x32::Cpu& c) { k3a_00425780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00414130 = GAME_REGISTERS(Math_Lerp); extern "C" void k3_00414130(x32::Cpu& c) { k3a_00414130(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

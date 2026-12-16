@@ -1,6 +1,7 @@
 // xeffects495d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects495d40e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xeffects495d40e {
@@ -1085,6 +1086,10 @@ x32::Rep rows[] = {
     {0x4B1F30, "auto_effects", "function_4B1F30", GAME_MEMBER(function_4B1F30)},
     {0x4B1F40, "auto_effects", "Wreck_IsKindOf", GAME_MEMBER(Wreck_IsKindOf)},
 };
+extern "C" const x32::Fn k3a_00495D40 = GAME_MEMBER(function_495D40); extern "C" void k3_00495D40(x32::Cpu& c) { k3a_00495D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00498E60 = GAME_MEMBER(PlaneDebrisSpawner_Construct); extern "C" void k3_00498E60(x32::Cpu& c) { k3a_00498E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00498F80 = GAME_MEMBER(PlaneDebrisSpawner_Create); extern "C" void k3_00498F80(x32::Cpu& c) { k3a_00498F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004AF290 = GAME_STDCALL(ShipExplosion_LoadGlobals); extern "C" void k3_004AF290(x32::Cpu& c) { k3a_004AF290(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

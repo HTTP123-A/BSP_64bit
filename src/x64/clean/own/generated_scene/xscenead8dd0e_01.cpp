@@ -1,6 +1,7 @@
 // xscenead8dd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenead8dd0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenead8dd0e {
 namespace {
@@ -328,6 +329,11 @@ x32::Rep rows[] = {
     {0xAD9A40, "auto_scene", "FoliageTypeTable_Destroy", GAME_MEMBER(FoliageTypeTable_Destroy)},
     {0xAD9AC0, "auto_scene", "FoliageSystem_LoadTypes", GAME_MEMBER(FoliageSystem_LoadTypes)},
 };
+extern "C" const x32::Fn k3a_00AD9050 = GAME_MEMBER(FoliageSystem_LoadBushes); extern "C" void k3_00AD9050(x32::Cpu& c) { k3a_00AD9050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD91C0 = GAME_MEMBER(FoliageSystem_LoadTrees); extern "C" void k3_00AD91C0(x32::Cpu& c) { k3a_00AD91C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD9520 = GAME_MEMBER(FoliageTypeRecordVector_DestroyElements); extern "C" void k3_00AD9520(x32::Cpu& c) { k3a_00AD9520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD9880 = GAME_REGISTERS(FoliageTypeRecordVector_EraseAll); extern "C" void k3_00AD9880(x32::Cpu& c) { k3a_00AD9880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD9AC0 = GAME_MEMBER(FoliageSystem_LoadTypes); extern "C" void k3_00AD9AC0(x32::Cpu& c) { k3a_00AD9AC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

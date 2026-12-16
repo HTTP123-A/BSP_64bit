@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h43b760_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h43b760 {
 namespace {
@@ -17,6 +18,7 @@ s32 PropertyKey_ComputeBucket(const String* name) {
 x32::Rep rows[] = {
     {0x43B760, "auto_scene", "PropertyKey_ComputeBucket", GAME_STDCALL(PropertyKey_ComputeBucket)},
 };
+extern "C" const x32::Fn k3a_0043B760 = GAME_STDCALL(PropertyKey_ComputeBucket); extern "C" void k3_0043B760(x32::Cpu& c) { k3a_0043B760(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

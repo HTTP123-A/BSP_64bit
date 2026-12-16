@@ -58,6 +58,7 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 | `setup [--check]` | `tools\setup\setup.ps1` (`-CheckOnly`) |
 | `pack [--to F] [--compare F]` | `tools\package.py` |
 | `pack --train NAME LABEL` | autotrain `obj\pack.py` |
+| `pack --player LABEL --ini FILE` | `tools\build\pack_player.py`: player package from a `player.py` build (the exe in the root, data in bin\, bink64.dll beside) |
 | `check player TRAIN [log]`, `check twice INI` | autotrain `obj\playercheck.py`, `obj\twicecheck.py` |
 | `install [--game DIR] [--snapshot] [--sh] FOLDER NAME "NOTE"` | `save_guard.py take`, optionally `snapshot.py take`, then the Python install (see below). `--sh`: the old `install_pkg.sh`. Options go before FOLDER. |
 | `install --package NAME [bsptool args]` | `bsptool.py install NAME` |

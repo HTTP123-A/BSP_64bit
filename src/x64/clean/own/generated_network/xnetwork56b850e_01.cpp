@@ -1,6 +1,7 @@
 // xnetwork56b850e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork56b850e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork56b850e {
 namespace {
@@ -878,6 +879,11 @@ x32::Rep rows[] = {
     {0x56EFB0, "auto_network", "MultiSessionBrowserScreen_FilterValueUp", GAME_MEMBER(MultiSessionBrowserScreen_FilterValueUp)},
     {0x570300, "auto_network", "MultiSessionBrowserScreen_PrepareEnter", GAME_MEMBER(MultiSessionBrowserScreen_PrepareEnter)},
 };
+extern "C" const x32::Fn k3a_0056D9A0 = GAME_MEMBER(MultiSessionBrowserScreen_BuildFilterRows); extern "C" void k3_0056D9A0(x32::Cpu& c) { k3a_0056D9A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056E360 = GAME_MEMBER(MultiSessionBrowserScreen_BeginFilterEdit); extern "C" void k3_0056E360(x32::Cpu& c) { k3a_0056E360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056ED20 = GAME_MEMBER(MultiSessionBrowserScreen_SetFilterValueText); extern "C" void k3_0056ED20(x32::Cpu& c) { k3a_0056ED20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056B850 = GAME_MEMBER(SessionBrowser_FindSessionById); extern "C" void k3_0056B850(x32::Cpu& c) { k3a_0056B850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056B8C0 = GAME_MEMBER(function_56B8C0); extern "C" void k3_0056B8C0(x32::Cpu& c) { k3a_0056B8C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

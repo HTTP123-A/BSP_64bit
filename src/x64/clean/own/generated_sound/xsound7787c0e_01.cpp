@@ -1,6 +1,7 @@
 // xsound7787c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsound7787c0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsound7787c0e {
 namespace {
@@ -26,6 +27,8 @@ x32::Rep rows[] = {
     {0x7787C0, "auto_sound", "VoiceMuteTable_ClearMuted", GAME_MEMBER(VoiceMuteTable_ClearMuted)},
     {0x7DE490, "auto_sound", "PlaneEngineSound_StepParams", GAME_MEMBER(PlaneEngineSound_StepParams)},
 };
+extern "C" const x32::Fn k3a_007787C0 = GAME_MEMBER(VoiceMuteTable_ClearMuted); extern "C" void k3_007787C0(x32::Cpu& c) { k3a_007787C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DE490 = GAME_MEMBER(PlaneEngineSound_StepParams); extern "C" void k3_007DE490(x32::Cpu& c) { k3a_007DE490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9a86f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9a86f0 {
 namespace {
@@ -29,6 +30,7 @@ void BotStateDogfightManeuver_Expire(BotStateDogfightManeuver* self) {
 x32::Rep rows[] = {
     {0x9A86F0, "auto_ai", "BotStateDogfightManeuver_Expire", GAME_MEMBER(BotStateDogfightManeuver_Expire)},
 };
+extern "C" const x32::Fn k3a_009A86F0 = GAME_MEMBER(BotStateDogfightManeuver_Expire); extern "C" void k3_009A86F0(x32::Cpu& c) { k3a_009A86F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

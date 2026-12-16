@@ -1,6 +1,7 @@
 // xscene9041a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene9041a0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscene9041a0e {
@@ -255,6 +256,13 @@ x32::Rep rows[] = {
     {0x922F30, "auto_scene", "SceneNode_Enable", GAME_MEMBER(SceneNode_Enable)},
     {0x922F80, "auto_scene", "SceneNode_Disable", GAME_MEMBER(SceneNode_Disable)},
 };
+extern "C" const x32::Fn k3a_009229F0 = GAME_REGISTERS(Entity_KindOrFakedKind); extern "C" void k3_009229F0(x32::Cpu& c) { k3a_009229F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00922DC0 = GAME_MEMBER(Entity_IsSurfaceTargetThunk); extern "C" void k3_00922DC0(x32::Cpu& c) { k3a_00922DC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00922E20 = GAME_MEMBER(ScenePropertyBagRef_Construct); extern "C" void k3_00922E20(x32::Cpu& c) { k3a_00922E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00922E90 = GAME_MEMBER(Entity_FindAncestorOfKind); extern "C" void k3_00922E90(x32::Cpu& c) { k3a_00922E90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00922F30 = GAME_MEMBER(SceneNode_Enable); extern "C" void k3_00922F30(x32::Cpu& c) { k3a_00922F30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00922F80 = GAME_MEMBER(SceneNode_Disable); extern "C" void k3_00922F80(x32::Cpu& c) { k3a_00922F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009064D0 = GAME_MEMBER(ScoreTable_MapUsagePoints); extern "C" void k3_009064D0(x32::Cpu& c) { k3a_009064D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

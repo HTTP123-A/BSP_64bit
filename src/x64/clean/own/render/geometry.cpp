@@ -1,5 +1,7 @@
 // geometry.cpp - sections (one draw call each) and geometry: what they are made of; materials and their numbers; targets of a camera.
 #include "render_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../shared/mesh_streams.h"
 
 namespace game::render {
 namespace {
@@ -25,7 +27,12 @@ Section* createSection() {
 void setMaterial(Section* self, Material* material) { self->material.set(material); }
 void setLayout(Section* self, VertexLayout* layout) { self->layout.set(layout); }
 void setSectionStream(Section* self, s32 i, VertexStream* stream) { self->streams[i].set(stream); }
-void addStream(Section* self, VertexStream* stream) {
+void addStream(Section* self, VertexStream* stream) {                    // a missing stream (mesh_streams logged it) or a fifth one is left out
+    if (!stream) return;
+    if (self->streamCount < 0 || self->streamCount >= limits::kMaxSectionStreams) {
+        x32::glog("mesh streams: a drawn part names more than %d streams; the stream is left out", limits::kMaxSectionStreams);
+        return;
+    }
     Counted<VertexStream>& place = self->streams[self->streamCount++];
     place.address = 0;                                                    // the game does not let go of what stood here
     place.set(stream);
@@ -52,7 +59,7 @@ void rebuildLayout(Section* self, Geometry* from) {                       // aft
         clearStreams(self);
         self->layout.set(nullptr);
     }
-    if (self->streamCount == 0) addStream(self, from->streams[0].get());
+    if (self->streamCount == 0 && mesh_streams::count(from) > 0) addStream(self, static_cast<VertexStream*>(mesh_streams::at(from, 0)));
     u32 declarations[5] = {};
     for (u32 i = 0; i < self->streamCount; ++i) declarations[i] = callVirtual(self->streams[i].get(), kDeclarationOf);
     declarations[4] = self->streamCount;                                  // the renderer reads the count behind the four declarations
@@ -62,16 +69,12 @@ u8 isIndexed(WholeSection* self) { return self->isIndexed; }
 
 // ---- geometry
 struct WholeGeometry : Geometry {
-    s32& streamCount() { return *reinterpret_cast<s32*>(&streams[6]); }
     struct Bounds { u8 isKnown, a[3]; Vec4 sphere; };
     Bounds& bounds() { return *reinterpret_cast<Bounds*>(reinterpret_cast<u8*>(this) + 0x80); }
 };
-void setStream(WholeGeometry* self, s32 i, VertexStream* stream) {
-    for (s32& count = self->streamCount(); count <= i; ++count) self->streams[count].address = 0;
-    self->streams[i].set(stream);
-}
-VertexStream* streamOf(Geometry* self, s32 i) { return self->streams[i].get(); }
-s32 streamCountOf(WholeGeometry* self) { return self->streamCount(); }
+void setStream(WholeGeometry* self, s32 i, VertexStream* stream) { mesh_streams::put(self, i, stream); }
+VertexStream* streamOf(Geometry* self, s32 i) { return static_cast<VertexStream*>(mesh_streams::at(self, i)); }      // the game read the count as a pointer at i = 6
+s32 streamCountOf(WholeGeometry* self) { return mesh_streams::count(self); }
 void forgetBounds(WholeGeometry* self) {
     self->bounds().isKnown = 0;
     self->bounds().sphere = {0, 0, 0, 0};
@@ -176,6 +179,18 @@ x32::Rep rows[] = {
     {0xB1F760, "render_targets", "setFarthest", GAME_MEMBER(setFarthest)},
     {0xB1F7D0, "render_targets", "isCut", GAME_MEMBER(isCut)},
 };
+extern "C" const x32::Fn k3a_00B1FB00 = GAME_MEMBER(setDepthTarget); extern "C" void k3_00B1FB00(x32::Cpu& c) { k3a_00B1FB00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B172D0 = GAME_MEMBER(effectName); extern "C" void k3_00B172D0(x32::Cpu& c) { k3a_00B172D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B172E0 = GAME_MEMBER(setEffectOrder); extern "C" void k3_00B172E0(x32::Cpu& c) { k3a_00B172E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B17310 = GAME_MEMBER(setAlphaLimit); extern "C" void k3_00B17310(x32::Cpu& c) { k3a_00B17310(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B179C0 = GAME_MEMBER(textureCountOf); extern "C" void k3_00B179C0(x32::Cpu& c) { k3a_00B179C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B179D0 = GAME_MEMBER(setLighting); extern "C" void k3_00B179D0(x32::Cpu& c) { k3a_00B179D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F750 = GAME_MEMBER(setNearest); extern "C" void k3_00B1F750(x32::Cpu& c) { k3a_00B1F750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F760 = GAME_MEMBER(setFarthest); extern "C" void k3_00B1F760(x32::Cpu& c) { k3a_00B1F760(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F920 = GAME_MEMBER(setCorner); extern "C" void k3_00B1F920(x32::Cpu& c) { k3a_00B1F920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F940 = GAME_MEMBER(setSize); extern "C" void k3_00B1F940(x32::Cpu& c) { k3a_00B1F940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1FBB0 = GAME_MEMBER(constructTargets); extern "C" void k3_00B1FBB0(x32::Cpu& c) { k3a_00B1FBB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B72B50 = GAME_MEMBER(forgetBounds); extern "C" void k3_00B72B50(x32::Cpu& c) { k3a_00B72B50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

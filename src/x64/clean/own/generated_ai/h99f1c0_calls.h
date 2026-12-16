@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h99f1c0_types.h"
 
 namespace game::h99f1c0 {
@@ -13,10 +14,10 @@ inline float AvoidZoneLayer_SampleBilinear(Word self, Word a1, Word a2) { return
 inline Object_9* GameTuning_GetSingleton(Word self) { return call<Object_9*>(0x42E740, self); }
 inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(0x438AA0, 0, {a1, a2}); }
 inline Vec3* Math_HeadingToDirectionXZ(Word self, Word a1) { return call<Vec3*>(0x7BA2E0, self, {a1}); }
-inline float PlaneClass_MinControlSpeed(Word self) { return callFloat(0x7C4810, self); }
-inline float PlaneClass_StallRangeSpeed(Word self) { return callFloat(0x7C4830, self); }
-inline float PlaneFlight_ForwardSpeed(Word self) { return callFloat(0x7D99C0, self); }
+inline float PlaneClass_MinControlSpeed(Word self) { return callFloatVia(k3_007C4810, 0x7C4810, self); }
+inline float PlaneClass_StallRangeSpeed(Word self) { return callFloatVia(k3_007C4830, 0x7C4830, self); }
+inline float PlaneFlight_ForwardSpeed(Word self) { return callFloatVia(k3_007D99C0, 0x7D99C0, self); }
 inline bool World_GroundHeightAt(Word self, Word a1, Word a2) { return call<bool>(0x903860, self, {a1, a2}); }
-inline bool World_SegmentBlockedByGround(Word self, Word a1, Word a2) { return call<bool>(0x903BC0, self, {a1, a2}); }
+inline bool World_SegmentBlockedByGround(Word self, Word a1, Word a2) { return callVia<bool>(k3_00903BC0, 0x903BC0, self, {a1, a2}); }
 }
 }

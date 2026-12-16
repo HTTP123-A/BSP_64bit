@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h53dce0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h53dce0 {
 namespace {
@@ -21,6 +22,7 @@ void FreeCameraEffectEntry_Destruct(FreeCameraEffectEntry* self) {
 x32::Rep rows[] = {
     {0x53DCE0, "auto_effects", "FreeCameraEffectEntry_Destruct", GAME_MEMBER(FreeCameraEffectEntry_Destruct)},
 };
+extern "C" const x32::Fn k3a_0053DCE0 = GAME_MEMBER(FreeCameraEffectEntry_Destruct); extern "C" void k3_0053DCE0(x32::Cpu& c) { k3a_0053DCE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

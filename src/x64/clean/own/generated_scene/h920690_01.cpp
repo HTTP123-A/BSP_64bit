@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h920690_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h920690 {
 namespace {
@@ -94,6 +95,7 @@ bool ScoreMap_SumCampaignBestScores(ScoreMap* self, u32, s32* to, s32* to2) {
 x32::Rep rows[] = {
     {0x920690, "auto_scene", "ScoreMap_SumCampaignBestScores", GAME_MEMBER(ScoreMap_SumCampaignBestScores)},
 };
+extern "C" const x32::Fn k3a_00920690 = GAME_MEMBER(ScoreMap_SumCampaignBestScores); extern "C" void k3_00920690(x32::Cpu& c) { k3a_00920690(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

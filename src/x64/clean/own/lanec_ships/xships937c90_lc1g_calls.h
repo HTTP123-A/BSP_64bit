@@ -1,6 +1,7 @@
 // xships937c90_lc1g_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships937c90_lc1g_types.h"
 
 namespace game::xships937c90_lc1g {
@@ -31,9 +32,9 @@ inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 strstr(Word a1, Word a2) { return call<s32>(0xBF9440, 0, {a1, a2}); }
-inline s32 function_C31F90(Word self, Word a1, Word a2) { return call<s32>(0xC31F90, self, {a1, a2}); }
-inline s32 function_C336C0(Word self, Word a1) { return call<s32>(0xC336C0, self, {a1}); }
-inline s32 Dyn_Body_SetInertia(Word self, Word a1) { return call<s32>(0xC37E70, self, {a1}); }
+inline s32 function_C31F90(Word self, Word a1, Word a2) { return callVia<s32>(k3_00C31F90, 0xC31F90, self, {a1, a2}); }
+inline s32 function_C336C0(Word self, Word a1) { return callVia<s32>(k3_00C336C0, 0xC336C0, self, {a1}); }
+inline s32 Dyn_Body_SetInertia(Word self, Word a1) { return callVia<s32>(k3_00C37E70, 0xC37E70, self, {a1}); }
 inline Dyn* Dyn_World_CreateBody(Word self, Word a1) { return call<Dyn*>(0xC5D580, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
@@ -45,10 +46,10 @@ template <class... A> s32 FormatString128(A... a) { return call<s32>(0x4F9A80, 0
 inline s32 STL_CheckedDwordVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x505D50, self, {a1, a2, a3, a4}); }
 inline s32 Model_FindNoteNode(Word self, Word a1) { return call<s32>(0x71AD50, self, {a1}); }
 inline s32 GameResource_Type54List_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x71B2C0, self, {a1, a2, a3, a4}); }
-inline s32 Node_CollectChildrenByNamePrefix(Word self, Word a1, Word a2) { return call<s32>(0x71BA20, self, {a1, a2}); }
+inline s32 Node_CollectChildrenByNamePrefix(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071BA20, 0x71BA20, self, {a1, a2}); }
 inline s32 UnitController_NodePtrVector_Resize(Word self, Word a1, Word a2) { return call<s32>(0x931300, self, {a1, a2}); }
 inline s32 UnitController_NodePtrVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x9313C0, self, {a1, a2, a3, a4}); }
-inline s32 UnitController_PartNodeEntryVector_Resize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x931450, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 UnitController_PartNodeEntryVector_Resize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00931450, 0x931450, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 UnitController_DebrisNodeEntryVector_Resize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x931530, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 DynShapeDescVector_ResizeWithDefault(Word self, Word a1) { return call<s32>(0x931A10, self, {a1}); }
 inline s32 UnitController_PartGroupVector_PushBack(Word self, Word a1) { return call<s32>(0x937B70, self, {a1}); }

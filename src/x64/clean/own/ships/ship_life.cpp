@@ -1,5 +1,6 @@
 // ship_life.cpp - what happens to a ship as a whole: it is placed, leaves the map, breaks apart, sinks, launches planes.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -44,7 +45,7 @@ void placeLike(Ship* ship, const Matrix* matrix) {
 void leaveMap(Ship* ship, const BorderExit* exit) {
     const bool guest = isGuest();
     const bool decides = !guest && (isSteeredByHand(ship) || !ship->formation || ship->formation->leader.get() == ship);
-    if (isLocalPlayer(ship) || decides) send(ship, Note<s32>(0x50, 0xD02CE0, exit->number), guest ? kToHost : kToAll);
+    if (isLocalPlayer(ship) || decides) send(ship, Note<s32>(0x50, ::game::exe::vtable::LeaveMapMessage, exit->number), guest ? kToHost : kToAll);
 }
 void watchBorder(Ship* ship, float seconds) {
     if (ship->isDead) return;
@@ -69,12 +70,12 @@ void watchBorder(Ship* ship, float seconds) {
         }
     }
     ship->borderState = state;
-    if (ship->borderSeconds < 0.0f) thiscall<void, 0x811E80>(ship, exitAt(ship->place()));
+    if (ship->borderSeconds < 0.0f) thiscall<void, ::game::exe::fn::ship::watchBorder>(ship, exitAt(ship->place()));
 }
 void leaveMission(Ship* ship, s32 party) {                                   // the message of leaveMap() arrives
     constexpr s32 kNoExit = 9;                                               // ? mode of the game
     if (gameMode() == kNoExit) return;
-    if (events() && theGame() && thiscall<bool, 0x927C50>(ship, theGame()->localPlayer)) thiscall<void, 0x982120>(events(), ship, 1);
+    if (events() && theGame() && thiscall<bool, ::game::exe::fn::ship::leaveMission>(ship, theGame()->localPlayer)) thiscall<void, ::game::exe::fn::events::reportBorder>(events(), ship, 1);
     const game::Guard guard(unitsLock());
     kill(ship, DeathWay{4});
     clearHullShape(ship->body.get());
@@ -109,7 +110,7 @@ void sinkNow(Ship* ship, u32) {
 void healthHasChanged(Ship* ship) {
     showDamage(ship);
     if (ship->health > 0.0f) return;
-    if (ship->shipClass->mass < 100.0f) { send(ship, Message(0x9A, 0xD033D8), kToAll); return; }
+    if (ship->shipClass->mass < 100.0f) { send(ship, Message(0x9A, ::game::exe::vtable::HealthChangedMessage), kToAll); return; }
     const auto* const body = reinterpret_cast<const UnitParts*>(ship->body.get());
     if (hasBreakPoints(body) && settings().breakUpChance > randomBetween(0.0f, 1.0f)) sendBreakUp(ship);
 }
@@ -117,7 +118,7 @@ void dropPart(Ship* ship, s32 part) { detachPart(ship->body.get(), part, {0.0f, 
 void destroyAndTell(Unit* unit, s32 way) {
     if (deathsAreSent() && theGame()->sessionMode <= 1) {
         struct DeathNote : Message { u8 unknown1C[4]; u8 way, unknown21[3]; u32 key; };
-        DeathNote note{Message(0x4E, 0xD02F38), {}, static_cast<u8>(way), {}, reinterpret_cast<const u32*>(unit)[0x70 / 4]};
+        DeathNote note{Message(0x4E, ::game::exe::vtable::DeathMessage), {}, static_cast<u8>(way), {}, reinterpret_cast<const u32*>(unit)[0x70 / 4]};
         sendToOthers(unit, note);
         leaveGroup(unit);
     }
@@ -136,7 +137,7 @@ void addLaunched(Ship* ship, Unit* plane) {
     }
     if (ship->catapultStock > 0) --ship->catapultStock;
 }
-void leaveShipyard(const Ship* ship) { send(ship, Note<s32>(0x7A, 0xD03310, 0), kUsual); }
+void leaveShipyard(const Ship* ship) { send(ship, Note<s32>(0x7A, ::game::exe::vtable::LeaveShipyardMessage, 0), kUsual); }
 
 // ---- bases to land at
 Unit* landingPlaceOf(Ship* ship) {                                           // where its orders send it, else the nearest
@@ -184,6 +185,11 @@ x32::Rep rows[] = {
     {0x8128E0, "ship_life", "landAt", GAME_MEMBER(landAt)},
     {0x953CC0, "ship_life", "stepUnit", GAME_MEMBER(stepUnit)},
 };
+extern "C" const x32::Fn k3a_0077A650 = GAME_MEMBER(leaveInTime); extern "C" void k3_0077A650(x32::Cpu& c) { k3a_0077A650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00812960 = GAME_MEMBER(landingPlaceOf); extern "C" void k3_00812960(x32::Cpu& c) { k3a_00812960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00813830 = GAME_MEMBER(leaveShipyard); extern "C" void k3_00813830(x32::Cpu& c) { k3a_00813830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00827A90 = GAME_MEMBER(healthHasChanged); extern "C" void k3_00827A90(x32::Cpu& c) { k3a_00827A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00953CC0 = GAME_MEMBER(stepUnit); extern "C" void k3_00953CC0(x32::Cpu& c) { k3a_00953CC0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

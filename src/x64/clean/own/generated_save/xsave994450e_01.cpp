@@ -1,6 +1,7 @@
 // xsave994450e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave994450e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave994450e {
 namespace {
@@ -444,6 +445,13 @@ x32::Rep rows[] = {
     {0xA3E540, "auto_save", "function_A3E540", GAME_MEMBER(function_A3E540)},
     {0xBB4610, "auto_save", "PakArchiveRegistryLifetimeBase_Destructor", GAME_MEMBER(PakArchiveRegistryLifetimeBase_Destructor)},
 };
+extern "C" const x32::Fn k3a_00994850 = GAME_MEMBER(ContentPackageRecord_CopyConstruct); extern "C" void k3_00994850(x32::Cpu& c) { k3a_00994850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00994920 = GAME_MEMBER(ContentPackageArray_Reserve); extern "C" void k3_00994920(x32::Cpu& c) { k3a_00994920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00994A00 = GAME_MEMBER(ContentPackageArray_PushBack); extern "C" void k3_00994A00(x32::Cpu& c) { k3a_00994A00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00994A80 = GAME_MEMBER(ContentPackageArray_Resize); extern "C" void k3_00994A80(x32::Cpu& c) { k3a_00994A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009955F0 = GAME_MEMBER(DownloadManager_Construct); extern "C" void k3_009955F0(x32::Cpu& c) { k3a_009955F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009968D0 = GAME_MEMBER(BotCondition_CreateFromArchive); extern "C" void k3_009968D0(x32::Cpu& c) { k3a_009968D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3E540 = GAME_MEMBER(function_A3E540); extern "C" void k3_00A3E540(x32::Cpu& c) { k3a_00A3E540(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xmission7f8180e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmission7f8180e_types.h"
 
 namespace game::xmission7f8180e {
@@ -47,10 +48,10 @@ inline Object_32* StepJobInterpolation_GetDescriptor(Word self) { return call<Ob
 inline s32 StepJobWave2_GetDescriptor(Word self) { return call<s32>(0x875750, self); }
 inline s32 MissionLuaHost_DrainQueuedCalls(Word self) { return call<s32>(0x888230, self); }
 inline s32 World_ReleaseExpiredObjects(Word self) { return call<s32>(0x903610, self); }
-inline UnitInstance* EntityAncestor(Word self, Word a1) { return call<UnitInstance*>(0x923810, self, {a1}); }
+inline UnitInstance* EntityAncestor(Word self, Word a1) { return callVia<UnitInstance*>(k3_00923810, 0x923810, self, {a1}); }
 inline float UnitInstance_GetHealth(Word self) { return callFloat(0x923BE0, self); }
 inline s32 SEntity_InitAll(Word self, Word ebx_) { return callWith<s32>(0x925F20, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 DeferredEntityEventQueue_Drain() { return call<s32>(0x926700, 0); }
+inline s32 DeferredEntityEventQueue_Drain() { return callVia<s32>(k3_00926700, 0x926700, 0); }
 inline s32 EntityEventQueues_FlushPending() { return call<s32>(0x9273A0, 0); }
 inline s32 EntityThinkList_RunDue(Word a1) { return call<s32>(0x929460, 0, {a1}); }
 inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloat(0x92D730, self); }

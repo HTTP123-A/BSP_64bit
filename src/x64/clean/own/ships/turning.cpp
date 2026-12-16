@@ -1,5 +1,6 @@
 // turning.cpp - how fast a class of ships turns: the radius grows with the speed along a curve of three points from the settings.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -36,6 +37,7 @@ x32::Rep rows[] = {
     {0x82ECB0, "ship_turning", "yawRateOf", GAME_MEMBER(yawRateOf)},
     {0x82A920, "ship_turning", "heightOfKeel", GAME_STDCALL(heightOfKeel)},
 };
+extern "C" const x32::Fn k3a_0082E850 = GAME_MEMBER(turnRadius); extern "C" void k3_0082E850(x32::Cpu& c) { k3a_0082E850(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

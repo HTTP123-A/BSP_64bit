@@ -1,6 +1,7 @@
 // xeffects74d780e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects74d780e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects74d780e {
 namespace {
@@ -834,6 +835,12 @@ x32::Rep rows[] = {
     {0x7C9170, "auto_effects", "PlaneEngineEffectVector_Reserve", GAME_MEMBER(PlaneEngineEffectVector_Reserve)},
     {0x7C9290, "auto_effects", "PlaneEngineEffectVector_Resize", GAME_MEMBER(PlaneEngineEffectVector_Resize)},
 };
+extern "C" const x32::Fn k3a_0074D780 = GAME_MEMBER(LiveEffectReferences_Append); extern "C" void k3_0074D780(x32::Cpu& c) { k3a_0074D780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078D6C0 = GAME_MEMBER(function_78D6C0); extern "C" void k3_0078D6C0(x32::Cpu& c) { k3a_0078D6C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C34B0 = GAME_MEMBER(PlaneEngineEffectRecord_CopyConstruct); extern "C" void k3_007C34B0(x32::Cpu& c) { k3a_007C34B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C4470 = GAME_MEMBER(EffectVector_Construct); extern "C" void k3_007C4470(x32::Cpu& c) { k3a_007C4470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C9170 = GAME_MEMBER(PlaneEngineEffectVector_Reserve); extern "C" void k3_007C9170(x32::Cpu& c) { k3a_007C9170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C9290 = GAME_MEMBER(PlaneEngineEffectVector_Resize); extern "C" void k3_007C9290(x32::Cpu& c) { k3a_007C9290(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // flight_model.cpp - how a plane flies: thrust, drag, how fast the stick turns it, stall, rolling on the ground, and one step of its movement.
 // The numbers come from the class of the plane and from the table PlaneGlobals of the Lua files (calls::k... read through tuned()).
 #include "planes_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -165,6 +166,10 @@ x32::Rep rows[] = {
     {0x7D98F0, "planes_flight", "steepestClimb", GAME_MEMBER(steepestClimb)},
     {0x7DB4D0, "planes_flight", "leaderTurnRadius", GAME_MEMBER(leaderTurnRadius)},
 };
+extern "C" const x32::Fn k3a_007C47F0 = GAME_MEMBER(levelFlightSpeed); extern "C" void k3_007C47F0(x32::Cpu& c) { k3a_007C47F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C4810 = GAME_MEMBER(leastControlSpeed); extern "C" void k3_007C4810(x32::Cpu& c) { k3a_007C4810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007C4830 = GAME_MEMBER(stallRangeSpeed); extern "C" void k3_007C4830(x32::Cpu& c) { k3a_007C4830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007D7D70 = GAME_MEMBER(touchGround); extern "C" void k3_007D7D70(x32::Cpu& c) { k3a_007D7D70(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

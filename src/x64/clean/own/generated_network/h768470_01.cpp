@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h768470_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h768470 {
 namespace {
@@ -20,6 +21,7 @@ void SessionMessage_MNETTABLESYNCENTITY_SYNC_Destruct(SessionMessage* self) {
 x32::Rep rows[] = {
     {0x768470, "auto_network", "SessionMessage_MNETTABLESYNCENTITY_SYNC_Destruct", GAME_MEMBER(SessionMessage_MNETTABLESYNCENTITY_SYNC_Destruct)},
 };
+extern "C" const x32::Fn k3a_00768470 = GAME_MEMBER(SessionMessage_MNETTABLESYNCENTITY_SYNC_Destruct); extern "C" void k3_00768470(x32::Cpu& c) { k3a_00768470(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // scoring.cpp - the scores while the mission runs: what Lua scripts and units report for each player.
 #include "scoring.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -132,6 +133,9 @@ x32::Rep rows[] = {
     {0x916980, "mission_scoring", "Scoring::clear", GAME_METHOD(&Scoring::clear)},
     {0x91C560, "mission_scoring", "Scoring::startMission", GAME_METHOD(&Scoring::startMission)},
 };
+extern "C" const x32::Fn k3a_0090BDA0 = GAME_MEMBER(setConditionText); extern "C" void k3_0090BDA0(x32::Cpu& c) { k3a_0090BDA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0090E670 = GAME_METHOD(&Scoring::recordDropInterval); extern "C" void k3_0090E670(x32::Cpu& c) { k3a_0090E670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00916980 = GAME_METHOD(&Scoring::clear); extern "C" void k3_00916980(x32::Cpu& c) { k3a_00916980(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

@@ -1,5 +1,6 @@
 // by hand: autocpp, 15.12.2026; Bink writes 60 bytes into the record
 #include "ha4cc10_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha4cc10 {
 namespace {
@@ -20,6 +21,7 @@ void MovieDecoder_EnsureFrameSeconds(MovieDecoder* self) {
 x32::Rep rows[] = {
     {0xA4CC10, "auto_menu", "MovieDecoder_EnsureFrameSeconds", GAME_MEMBER(MovieDecoder_EnsureFrameSeconds)},
 };
+extern "C" const x32::Fn k3a_00A4CC10 = GAME_MEMBER(MovieDecoder_EnsureFrameSeconds); extern "C" void k3_00A4CC10(x32::Cpu& c) { k3a_00A4CC10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

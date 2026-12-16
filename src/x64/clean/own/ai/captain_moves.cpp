@@ -1,5 +1,6 @@
 // captain_moves.cpp - what the computer's captain does in the states that are not an attack: cruise, stop, follow, go to a place or along a path.
 #include "ship_navigation.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ai {
 namespace {
@@ -18,7 +19,7 @@ void copyPlayer(CruiseState* state) {
     ShipBrain* brain = state->task.brain.get();
     Ship* ship = brain->ship.get();
     avoid(brain, kAvoidNobody, false);
-    brain->navigation.unknown3F5 = brain->unknownB38 = 1;
+    brain->navigation.isSteeredByPlayer = brain->unknownB38 = 1;
     ship->speedOrder->isSet = -1.0f;
     state->throttle = state->rudder = kNotKnown;
     setRudder(&state->task, ship->rudder);
@@ -47,8 +48,8 @@ void stepCruise(CruiseState* state, float) {
     const Director* director = brain->director.get();
     float throttle = callFloat(0x8356F0, director);
     const float speed = std::fabs(speedAhead(ship));
-    if (ship->speedOrder->isSet >= 0.0f) throttle = ship->speedOrder->speed / callFloat(0x80FC30, ship);
-    avoid(brain, kAvoidAll, call<bool>(0x521E70, ship, {0}));
+    if (ship->speedOrder->isSet >= 0.0f) throttle = ship->speedOrder->speed / callFloatVia(k3_0080FC30, 0x80FC30, ship);
+    avoid(brain, kAvoidAll, callVia<bool>(k3_00521E70, 0x521E70, ship, {0}));
     if (!call<bool>(0x8356C0, director)) setRudder(&state->task, callFloat(0x8356D0, director));                      // the order is a rudder, not a heading
     else if (std::fabs(throttle) > kLeastThrottle || speed > kLeastSpeed) holdHeading(&state->task, callFloat(0x8356E0, director));
     else setRudder(&state->task, 0.0f);
@@ -105,10 +106,10 @@ void updateStation(FollowState* state) {
     }
     state->heading = headingOf(state->direction);
     // near its place the ship goes as fast as the turn asks; far away as the order of the turn says
-    const float near = turnSpeedShare(callFloat(0x811940, leader), speed, point.aside), far = turnSpeedShare(point.turnRate, speed, point.aside);
+    const float near = turnSpeedShare(callFloatVia(k3_00811940, 0x811940, leader), speed, point.aside), far = turnSpeedShare(point.turnRate, speed, point.aside);
     const float share = ramp(point.distance, 0.0f, near, 400.0f, far);
     state->speed = share * speed;
-    call(0x70D100, formation, {ship, callFloat(0x80FC30, ship) * 1.25f / std::max(share, 0.25f)});                    // the formation waits for its slowest ship
+    callVia<u32>(k3_0070D100, 0x70D100, formation, {ship, callFloatVia(k3_0080FC30, 0x80FC30, ship) * 1.25f / std::max(share, 0.25f)});                    // the formation waits for its slowest ship
 }
 void noticeDistance(FollowState* state, const Point& place) {                // in two steps, so that it does not change all the time
     const float near = turnRadius(state->task.brain->type.get()) * 2.5f, square = squareOf(place, state->goal);
@@ -143,7 +144,7 @@ void stepFollow(FollowState* state, float) {
 // ---- go to a place, or along a path
 struct PathCursor;
 const PathCursor* pathOf(const ShipBrain* brain) { return call<const PathCursor*>(0x71BFF0, brain->director, {0}); }
-bool isOnLastLeg(const ShipBrain* brain) { return call<bool>(0x7ADC60, pathOf(brain)); }
+bool isOnLastLeg(const ShipBrain* brain) { return callVia<bool>(k3_007ADC60, 0x7ADC60, pathOf(brain)); }
 bool isInsideTargetBase(const ShipBrain* brain, u32 order) {                 // the order was: to a headquarters
     const Director* director = brain->director.get();
     const Unit* target = director->order == order ? unitOf(&director->target) : nullptr;
@@ -155,7 +156,7 @@ void finishOrder(ShipTask* task, u32 order) {
     const ShipBrain* brain = task->brain.get();
     const OwnedString result("finished");                                    // for the mission script
     const Target nothing{0, 0, 0, {}, nowhere(), 0.0f};
-    call(0x984300, global<Ref<void>>(0xF8A0C4), {brain->ship, &nothing, order, &result});
+    callVia<u32>(k3_00984300, 0x984300, global<Ref<void>>(0xF8A0C4), {brain->ship, &nothing, order, &result});
     endOrder(brain->director.get(), order);
     holdHeadingAndStop(task);
 }
@@ -169,7 +170,7 @@ void stepGoTo(CaptainState* state, float) {
 struct PathState : CaptainState { u8 isDone; };
 void stepPath(PathState* state, float) {
     ShipBrain* brain = state->task.brain.get();
-    if (state->isDone || call<bool>(0x7ADC30, pathOf(brain))) {              // without points it counts as done
+    if (state->isDone || callVia<bool>(k3_007ADC30, 0x7ADC30, pathOf(brain))) {              // without points it counts as done
         if (isOnLastLeg(brain)) return holdHeadingAndStop(&state->task);
         state->isDone = 0;
     }

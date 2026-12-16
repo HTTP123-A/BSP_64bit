@@ -1,6 +1,7 @@
 // xnetwork77a5d0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetwork77a5d0e_types.h"
 
 namespace game::xnetwork77a5d0e {
@@ -26,21 +27,21 @@ inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
 inline s32 ObserverMember_WriteRef(Word self, Word a1) { return call<s32>(0x70E890, self, {a1}); }
 inline s32 SessionMessageRoot_StoreVtable(Word self) { return call<s32>(0x75B420, self); }
-inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
-inline s32 SessionMessage_CAMERA_Construct(Word self, Word a1, Word a2) { return call<s32>(0x764960, self, {a1, a2}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, 0x75B430, self, {a1}); }
+inline s32 SessionMessage_CAMERA_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00764960, 0x764960, self, {a1, a2}); }
 inline s32 Session_EnqueueIncomingMessage(Word self, Word a1, Word a2) { return call<s32>(0x76E520, self, {a1, a2}); }
-inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return call<s32>(0x770AF0, self, {a1}); }
-inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return call<s32>(0x770B50, self, {a1, a2}); }
-inline s32 Session_SendMessageToHost(Word self, Word a1) { return call<s32>(0x779F90, self, {a1}); }
+inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, 0x770AF0, self, {a1}); }
+inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, 0x770B50, self, {a1, a2}); }
+inline s32 Session_SendMessageToHost(Word self, Word a1) { return callVia<s32>(k3_00779F90, 0x779F90, self, {a1}); }
 inline bool SessionMessage_IsPrivilegedKind(Word a1) { return call<bool>(0x779FF0, 0, {a1}); }
-inline Object_6* NetEntityPeerHolder_BuyNode(Word a1, Word a2, Word a3) { return call<Object_6*>(0x77BA60, 0, {a1, a2, a3}); }
+inline Object_6* NetEntityPeerHolder_BuyNode(Word a1, Word a2, Word a3) { return callVia<Object_6*>(k3_0077BA60, 0x77BA60, 0, {a1, a2, a3}); }
 inline Object_31* STL_List_BuyNode(Word a1, Word a2, Word a3) { return call<Object_31*>(0x77BB00, 0, {a1, a2, a3}); }
-inline Object_29* function_77D980(Word self, Word a1, Word a2, Word a3) { return call<Object_29*>(0x77D980, self, {a1, a2, a3}); }
-inline s32 NetEntity_RemovePeerHolder(Word self, Word a1) { return call<s32>(0x77DA20, self, {a1}); }
+inline Object_29* function_77D980(Word self, Word a1, Word a2, Word a3) { return callVia<Object_29*>(k3_0077D980, 0x77D980, self, {a1, a2, a3}); }
+inline s32 NetEntity_RemovePeerHolder(Word self, Word a1) { return callVia<s32>(k3_0077DA20, 0x77DA20, self, {a1}); }
 inline s32 STL_xlen_throw(Word self, Word a1) { return call<s32>(0x77DD00, self, {a1}); }
 inline s32 STL_xlen_throw_77DE40(Word self, Word a1) { return call<s32>(0x77DE40, self, {a1}); }
-inline s32 ReconDetectionSet_WriteArchive(Word self, Word a1) { return call<s32>(0x805020, self, {a1}); }
-inline bool UnitInstance_IsLocalPlayerRole(Word self, Word a1) { return call<bool>(0x927F30, self, {a1}); }
-inline s32 GameEntity_SaveThinkTimingRoles(Word self, Word a1) { return call<s32>(0x928450, self, {a1}); }
+inline s32 ReconDetectionSet_WriteArchive(Word self, Word a1) { return callVia<s32>(k3_00805020, 0x805020, self, {a1}); }
+inline bool UnitInstance_IsLocalPlayerRole(Word self, Word a1) { return callVia<bool>(k3_00927F30, 0x927F30, self, {a1}); }
+inline s32 GameEntity_SaveThinkTimingRoles(Word self, Word a1) { return callVia<s32>(k3_00928450, 0x928450, self, {a1}); }
 }
 }

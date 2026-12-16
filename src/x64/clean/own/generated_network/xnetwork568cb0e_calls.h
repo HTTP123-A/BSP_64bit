@@ -1,6 +1,7 @@
 // xnetwork568cb0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xnetwork568cb0e_types.h"
 
 namespace game::xnetwork568cb0e {
@@ -26,11 +27,11 @@ inline GuiWidget* STL_inst_425E50(Word self) { return call<GuiWidget*>(0x425E50,
 inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(0x4BEC00, self); }
 inline s32 MultiSessionBrowserScreen_GetSelectedSessionIndex(Word self) { return call<s32>(0x5661C0, self); }
 inline Object_6* function_5663B0(Word self, Word a1) { return call<Object_6*>(0x5663B0, self, {a1}); }
-inline Object_23* function_567EE0(Word self) { return call<Object_23*>(0x567EE0, self); }
+inline Object_23* function_567EE0(Word self) { return callVia<Object_23*>(k3_00567EE0, 0x567EE0, self); }
 inline s32 function_56A090(Word self, Word a1) { return call<s32>(0x56A090, self, {a1}); }
-inline s32 MultiSessionBrowserScreen_FocusList(Word self, Word a1) { return call<s32>(0x56AA70, self, {a1}); }
-inline s32 GuiScroller_ScrollTowardStart(Word self, Word a1) { return call<s32>(0x683680, self, {a1}); }
-inline s32 GuiScroller_ScrollTowardEnd(Word self, Word a1) { return call<s32>(0x683700, self, {a1}); }
+inline s32 MultiSessionBrowserScreen_FocusList(Word self, Word a1) { return callVia<s32>(k3_0056AA70, 0x56AA70, self, {a1}); }
+inline s32 GuiScroller_ScrollTowardStart(Word self, Word a1) { return callVia<s32>(k3_00683680, 0x683680, self, {a1}); }
+inline s32 GuiScroller_ScrollTowardEnd(Word self, Word a1) { return callVia<s32>(k3_00683700, 0x683700, self, {a1}); }
 inline s32 MultiMenu_PopRequestInterface(Word self) { return call<s32>(0x6881F0, self); }
 inline s32 Session_SetMode(Word self, Word a1) { return call<s32>(0x76FAD0, self, {a1}); }
 }

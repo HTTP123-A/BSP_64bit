@@ -1,6 +1,7 @@
 // xrender70b9d0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xrender70b9d0e_types.h"
 
 namespace game::xrender70b9d0e {
@@ -38,7 +39,7 @@ namespace exe {
 inline Object_14* TextureAtlas_FindItem(Word self, Word a1) { return call<Object_14*>(0xAEFB20, self, {a1}); }
 inline Object_27* Material_GetDiffuseColor(Word self, Word a1) { return call<Object_27*>(0xB179F0, self, {a1}); }
 inline Material* Material_AllocateRawSlot() { return call<Material*>(0xB18780, 0); }
-inline Material* Material_ConstructWithEffect(Word self, Word a1) { return call<Material*>(0xB18900, self, {a1}); }
+inline Material* Material_ConstructWithEffect(Word self, Word a1) { return callVia<Material*>(k3_00B18900, 0xB18900, self, {a1}); }
 inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(0xB189F0, self, {a1, a2}); }
 inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B20, self, {a1, a2}); }
 inline Object_10* LogicalTextureBase_GetNameAddress(Word self) { return call<Object_10*>(0xB33E40, self); }
@@ -62,10 +63,10 @@ inline s32 Profiler_BeginCounter(Word self, Word a1) { return call<s32>(0xBE3640
 inline s32 Profiler_EndCounter(Word self, Word a1) { return call<s32>(0xBE3660, self, {a1}); }
 inline s32 strstr(Word a1, Word a2) { return call<s32>(0xBF9440, 0, {a1, a2}); }
 inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(0x4142E0, self, {a1, a2}); }
-inline float Vector2f_LengthWithCutoff(Word self) { return callFloat(0x414C60, self); }
+inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, 0x414C60, self); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 NativeString_DestroyStorage(Word self) { return call<s32>(0x41DD20, self); }
-inline String* NativeString_Assign(Word self, Word a1) { return call<String*>(0x41E870, self, {a1}); }
+inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, 0x41DD20, self); }
+inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, 0x41E870, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
 inline s32 Geometry_NormalizeVectorWithFloor(Word self) { return call<s32>(0x42B260, self); }
 inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
@@ -80,11 +81,11 @@ inline Vec3* LogicalVertexStream_ReadNormal(Word self, Word a1, Word a2) { retur
 inline Object_17* LogicalVertexStream_ReadUV(Word self, Word a1, Word a2) { return call<Object_17*>(0x7100A0, self, {a1, a2}); }
 inline s32 RefPtr_Release(Word self) { return call<s32>(0x710630, self); }
 inline String* NativeString_FromUnsigned(Word self, Word a1) { return call<String*>(0x711370, self, {a1}); }
-inline s32 GeneratedModel_RegisterShadowFactor(Word self, Word edx_) { return callRegisters<s32>(0x747560, self, edx_); }
-inline s32 NoseArt_GetTexturePath(Word self, Word edx_) { return callRegisters<s32>(0x7F9CB0, self, edx_); }
+inline s32 GeneratedModel_RegisterShadowFactor(Word self, Word edx_) { return callRegistersVia<s32>(k3_00747560, 0x747560, self, edx_); }
+inline s32 NoseArt_GetTexturePath(Word self, Word edx_) { return callRegistersVia<s32>(k3_007F9CB0, 0x7F9CB0, self, edx_); }
 inline UnitWake* UnitWake_CopySample24_Provisional(Word self, Word a1) { return call<UnitWake*>(0x810160, self, {a1}); }
 inline s32 UnitWake_SampleAtDistance(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x810630, self, {a1, a2, a3, a4}); }
-inline s32 DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegisters<s32>(0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline s32 DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegistersVia<s32>(k3_0085F990, 0x85F990, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline s32 DebugDraw_Circle64(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x860710, self, edx_, {a1}); }
 }
 }

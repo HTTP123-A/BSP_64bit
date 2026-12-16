@@ -1,6 +1,7 @@
 // xplanes953740e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes953740e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes953740e {
 namespace {
@@ -278,6 +279,9 @@ x32::Rep rows[] = {
     {0x999A60, "auto_planes", "PilotParkPredicate_PlaneByte184IsZero", GAME_MEMBER(PilotParkPredicate_PlaneByte184IsZero)},
     {0x99A940, "auto_planes", "PilotParkPredicate_ReadPlaneID", GAME_MEMBER(PilotParkPredicate_ReadPlaneID)},
 };
+extern "C" const x32::Fn k3a_00955D60 = GAME_MEMBER(list_clear_free_values); extern "C" void k3_00955D60(x32::Cpu& c) { k3a_00955D60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095F1C0 = GAME_MEMBER(VehicleClass_DestructBase); extern "C" void k3_0095F1C0(x32::Cpu& c) { k3a_0095F1C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095FEE0 = GAME_MEMBER(VehicleClass_ConstructAirField); extern "C" void k3_0095FEE0(x32::Cpu& c) { k3a_0095FEE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

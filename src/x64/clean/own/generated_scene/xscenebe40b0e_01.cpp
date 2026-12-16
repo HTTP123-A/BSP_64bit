@@ -1,6 +1,7 @@
 // xscenebe40b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebe40b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebe40b0e {
 namespace {
@@ -162,6 +163,9 @@ x32::Rep rows[] = {
     {0xBE5750, "auto_scene", "DistanceNativeFileStorePendingIterators", GAME_CDECL(DistanceNativeFileStorePendingIterators)},
     {0xBE5C80, "auto_scene", "FileStore_GetFileDateSentinel", GAME_MEMBER(FileStore_GetFileDateSentinel)},
 };
+extern "C" const x32::Fn k3a_00BE5630 = GAME_MEMBER(UpperBoundNativeFileStorePendingName); extern "C" void k3_00BE5630(x32::Cpu& c) { k3a_00BE5630(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE5750 = GAME_CDECL(DistanceNativeFileStorePendingIterators); extern "C" void k3_00BE5750(x32::Cpu& c) { k3a_00BE5750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE5320 = GAME_MEMBER(FileStoreFactory_Construct); extern "C" void k3_00BE5320(x32::Cpu& c) { k3a_00BE5320(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

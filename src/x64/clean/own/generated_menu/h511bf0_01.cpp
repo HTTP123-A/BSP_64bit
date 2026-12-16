@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h511bf0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h511bf0 {
 namespace {
@@ -61,6 +62,7 @@ void TacticalLibraryScreen_SelectOrderOfBattleSide(TacticalLibraryScreen* self, 
 x32::Rep rows[] = {
     {0x511BF0, "auto_menu", "TacticalLibraryScreen_SelectOrderOfBattleSide", GAME_MEMBER(TacticalLibraryScreen_SelectOrderOfBattleSide)},
 };
+extern "C" const x32::Fn k3a_00511BF0 = GAME_MEMBER(TacticalLibraryScreen_SelectOrderOfBattleSide); extern "C" void k3_00511BF0(x32::Cpu& c) { k3a_00511BF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

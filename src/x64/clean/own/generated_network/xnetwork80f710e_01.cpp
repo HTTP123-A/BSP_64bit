@@ -1,6 +1,7 @@
 // xnetwork80f710e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork80f710e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork80f710e {
 namespace {
@@ -374,6 +375,13 @@ x32::Rep rows[] = {
     {0x816C80, "auto_network", "UnitInstance_ApplyShipSyncMessage", GAME_MEMBER(UnitInstance_ApplyShipSyncMessage)},
     {0x859410, "auto_network", "SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun)},
 };
+extern "C" const x32::Fn k3a_0080FCF0 = GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Construct); extern "C" void k3_0080FCF0(x32::Cpu& c) { k3a_0080FCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00813950 = GAME_MEMBER(UnitInstance_ApplyGunSyncMessage); extern "C" void k3_00813950(x32::Cpu& c) { k3a_00813950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00813A20 = GAME_MEMBER(SessionMessage_SHIP_CREATE_Construct); extern "C" void k3_00813A20(x32::Cpu& c) { k3a_00813A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00813B10 = GAME_MEMBER(SessionMessage_SHIP_CREATE_Write); extern "C" void k3_00813B10(x32::Cpu& c) { k3a_00813B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00813BD0 = GAME_MEMBER(SessionMessage_SHIP_CREATE_Read); extern "C" void k3_00813BD0(x32::Cpu& c) { k3a_00813BD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00813CA0 = GAME_MEMBER(UnitStateMessage_Build); extern "C" void k3_00813CA0(x32::Cpu& c) { k3a_00813CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00859410 = GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_ConstructFromGun); extern "C" void k3_00859410(x32::Cpu& c) { k3a_00859410(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

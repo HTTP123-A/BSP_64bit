@@ -1,6 +1,7 @@
 // xeffects53f250e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects53f250e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects53f250e {
 namespace {
@@ -435,6 +436,12 @@ x32::Rep rows[] = {
     {0x608C00, "auto_effects", "BitFlagSet_TestFlag", GAME_MEMBER(BitFlagSet_TestFlag)},
     {0x6515B0, "auto_effects", "HudUnitView_UpdateLensEffect", GAME_MEMBER(HudUnitView_UpdateLensEffect)},
 };
+extern "C" const x32::Fn k3a_0053F250 = GAME_MEMBER(function_53F250); extern "C" void k3_0053F250(x32::Cpu& c) { k3a_0053F250(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005401F0 = GAME_MEMBER(HudFreeCameraScreen_ConstructEffectLists); extern "C" void k3_005401F0(x32::Cpu& c) { k3a_005401F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00540260 = GAME_MEMBER(HudFreeCameraScreen_ReleaseEffects); extern "C" void k3_00540260(x32::Cpu& c) { k3a_00540260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005A07B0 = GAME_REGISTERS(GeneratedModel_FindMaterialByEffectName); extern "C" void k3_005A07B0(x32::Cpu& c) { k3a_005A07B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00606470 = GAME_MEMBER(HudPlaneEffectsScreen_Construct); extern "C" void k3_00606470(x32::Cpu& c) { k3a_00606470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006515B0 = GAME_MEMBER(HudUnitView_UpdateLensEffect); extern "C" void k3_006515B0(x32::Cpu& c) { k3a_006515B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

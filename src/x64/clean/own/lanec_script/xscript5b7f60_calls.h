@@ -1,6 +1,7 @@
 // xscript5b7f60_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript5b7f60_types.h"
 
 namespace game::xscript5b7f60 {
@@ -33,13 +34,13 @@ inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return call<s32>(0x
 inline s32 exception(Word self, Word a1) { return call<s32>(0xBF6340, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
-inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
-inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, 0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, 0x411700, self, {a1}); }
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
-inline s32 LuaReader_DestroyStackInstance(Word self) { return call<s32>(0x441A20, self); }
-inline Object_40* SceneEntity_SetName(Word self, Word a1) { return call<Object_40*>(0x48D6C0, self, {a1}); }
+inline s32 LuaReader_DestroyStackInstance(Word self) { return callVia<s32>(k3_00441A20, 0x441A20, self); }
+inline Object_40* SceneEntity_SetName(Word self, Word a1) { return callVia<Object_40*>(k3_0048D6C0, 0x48D6C0, self, {a1}); }
 inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4D49B0, self, edx_, {a1, a2}); }
 inline s32 STL_CheckedWordVector_CopyConstruct(Word self, Word a1) { return call<s32>(0x557590, self, {a1}); }
 inline s32 STL_StringVectorRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x55A3A0, self, edx_, {a1, a2}); }
@@ -57,24 +58,24 @@ inline s32 STL_TagDispatch(Word self, Word a1, Word a2, Word a3) { return call<s
 inline s32 STL_TagDispatch_698380(Word a1, Word a2, Word a3) { return call<s32>(0x698380, 0, {a1, a2, a3}); }
 inline Object_9* STL_Tree_InsertHint_IntKey_N18B(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_9*>(0x6A0BA0, self, {a1, a2, a3, a4}); }
 inline s32 BulletBase_ReadState(Word self, Word a1) { return call<s32>(0x6E7850, self, {a1}); }
-inline s32 UnitOwnerEntity_ActivateAndRegister(Word self) { return call<s32>(0x77F0E0, self); }
+inline s32 UnitOwnerEntity_ActivateAndRegister(Word self) { return callVia<s32>(k3_0077F0E0, 0x77F0E0, self); }
 inline float GameWorld_SampleWaterHeight(Word self, Word a1, Word a2) { return callFloat(0x78CF20, self, {a1, a2}); }
 inline s32 STL_ProfileTransientPair_DestroyStrings(Word self) { return call<s32>(0x7F89F0, self); }
 inline s32 STL_ProfileTransientTree_EraseSubtree(Word self, Word a1) { return call<s32>(0x7FA880, self, {a1}); }
 inline s32 function_8288D0(Word self) { return call<s32>(0x8288D0, self); }
 inline s32 NativeStringPair_Destruct(Word self) { return call<s32>(0x82AD20, self); }
 inline s32 function_82B0E0(Word a1, Word a2, Word a3) { return call<s32>(0x82B0E0, 0, {a1, a2, a3}); }
-inline s32 NativeStringPair_CopyConstruct(Word self, Word a1) { return call<s32>(0x82B270, self, {a1}); }
+inline s32 NativeStringPair_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0082B270, 0x82B270, self, {a1}); }
 inline s32 function_82B380(Word a1, Word a2, Word a3) { return call<s32>(0x82B380, 0, {a1, a2, a3}); }
 inline s32 function_82B720(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x82B720, self, edx_, {a1, a2, a3, a4}); }
-inline s32 function_82B9E0() { return call<s32>(0x82B9E0, 0); }
+inline s32 function_82B9E0() { return callVia<s32>(k3_0082B9E0, 0x82B9E0, 0); }
 inline s32 function_82BAC0(Word a1, Word a2, Word a3) { return call<s32>(0x82BAC0, 0, {a1, a2, a3}); }
-inline s32 function_82C6A0(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x82C6A0, self, {a1, a2, a3}); }
-inline s32 function_82C6E0(Word a1, Word a2) { return call<s32>(0x82C6E0, 0, {a1, a2}); }
+inline s32 function_82C6A0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0082C6A0, 0x82C6A0, self, {a1, a2, a3}); }
+inline s32 function_82C6E0(Word a1, Word a2) { return callVia<s32>(k3_0082C6E0, 0x82C6E0, 0, {a1, a2}); }
 inline s32 function_82CE40(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x82CE40, self, {a1, a2, a3}); }
-inline s32 TrafficRecord_Assign(Word self, Word a1) { return call<s32>(0x82DF00, self, {a1}); }
+inline s32 TrafficRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_0082DF00, 0x82DF00, self, {a1}); }
 inline s32 STL_CopyTrafficRecords(Word a1, Word a2, Word a3) { return call<s32>(0x82E700, 0, {a1, a2, a3}); }
-inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return call<s32>(0x9238A0, self, {a1}); }
+inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, 0x9238A0, self, {a1}); }
 inline LuaObject* MissionEntity_LuaSelfObject(Word self, Word a1) { return call<LuaObject*>(0x927B40, self, {a1}); }
 }
 }

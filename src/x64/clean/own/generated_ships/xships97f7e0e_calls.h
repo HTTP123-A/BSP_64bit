@@ -1,6 +1,7 @@
 // xships97f7e0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships97f7e0e_types.h"
 
 namespace game::xships97f7e0e {
@@ -21,16 +22,16 @@ inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
-inline s32 LuaVariantVector_Resize(Word self, Word a1) { return call<s32>(0x6B88E0, self, {a1}); }
-inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return call<s32>(0x6EDF00, self, {a1}); }
-inline bool Aabb_Overlaps(Word self, Word edx_, Word a1, Word a2) { return callRegisters<bool>(0x85BF20, self, edx_, {a1, a2}); }
-inline s32 variant_construct_int(Word self, Word a1) { return call<s32>(0x884A00, self, {a1}); }
-inline s32 variant_construct_entity(Word self, Word a1) { return call<s32>(0x884A90, self, {a1}); }
-inline s32 variant_destruct(Word self) { return call<s32>(0x884AF0, self); }
+inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, 0x6B88E0, self, {a1}); }
+inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, 0x6EDF00, self, {a1}); }
+inline bool Aabb_Overlaps(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<bool>(k3_0085BF20, 0x85BF20, self, edx_, {a1, a2}); }
+inline s32 variant_construct_int(Word self, Word a1) { return callVia<s32>(k3_00884A00, 0x884A00, self, {a1}); }
+inline s32 variant_construct_entity(Word self, Word a1) { return callVia<s32>(k3_00884A90, 0x884A90, self, {a1}); }
+inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, 0x884AF0, self); }
 inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x887E50, self, {a1, a2, a3, a4, a5}); }
-inline s32 PowerupRandomNameMap_LookupOrInsert(Word self, Word a1) { return call<s32>(0x8EC460, self, {a1}); }
+inline s32 PowerupRandomNameMap_LookupOrInsert(Word self, Word a1) { return callVia<s32>(k3_008EC460, 0x8EC460, self, {a1}); }
 inline s32 function_975EA0(Word self, Word a1) { return call<s32>(0x975EA0, self, {a1}); }
 inline s32 Warning_AddMessage(Word self, Word a1) { return call<s32>(0x976B00, self, {a1}); }
 inline String* WarningMessageTable_PickVariant(Word self, Word a1) { return call<String*>(0x979B50, self, {a1}); }

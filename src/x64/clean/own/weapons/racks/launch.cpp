@@ -1,18 +1,19 @@
 // launch.cpp - how shots and flying bombs come into the world: their classes from the Lua table Bullets, the objects themselves, planes that are bombs.
 #include "../../shared/strings.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "saved_table.h"
 
 namespace weapons::racks {
 namespace {
 namespace start {
-constexpr u32 kEnterScene = 0x923870, kAncestor = 0x923810, kReadState = 0x77FAD0, kSetVisible = 0x6E0B40, kStepBomb = 0x6E1300, kActivateBomb = 0x6E2E10;
-constexpr u32 kMakeTorpedo = 0x856050, kMakeFlak = 0x70CAE0, kMakeFlyingBomb = 0x6FE950, kMakeDummySubmarine = 0x6FF800;
-constexpr u32 kAddVector = 0x8F37E0, kSetSquadron = 0x6FE910;
-constexpr u32 kGlobals = 0xB67980, kByName = 0xB67800, kByIndex = 0xB67720, kText = 0xB662B0, kSetBool = 0xB673A0;
-constexpr u32 kClassCache = 0x6E9B70, kResizeCache = 0x6E86F0, kLoadEffect = 0x7188A0;
-constexpr u32 kLoadGun = 0x72F060, kApplyNodeFlags = 0x729700;
-constexpr u32 kTraceInTree = 0x98AC20, kEndHit = 0x4704B0, kSetShotOfHit = 0x470350, kQueueHit = 0x926E80, kExplode = 0x84BAD0, kScoreHit = 0x915F20;
-constexpr u32 kRelationOfParties = 0x803510, kIsKamikaze = 0x779AA0, kKamikazeMessage = 0x80FF30;
+constexpr u32 kEnterScene = game::exe::fn::entity::enterScene, kAncestor = game::exe::fn::entity::ancestor, kReadState = game::exe::fn::entity::readState, kSetVisible = game::exe::fn::shot::setVisible, kStepBomb = game::exe::fn::bomb::step, kActivateBomb = game::exe::fn::bomb::activate;
+constexpr u32 kMakeTorpedo = game::exe::fn::launch::makeTorpedo, kMakeFlak = game::exe::fn::launch::makeFlak, kMakeFlyingBomb = game::exe::fn::launch::makeFlyingBomb, kMakeDummySubmarine = game::exe::fn::launch::makeDummySubmarine;
+constexpr u32 kAddVector = game::exe::fn::bag::addVector, kSetSquadron = game::exe::fn::launch::setSquadron;
+constexpr u32 kGlobals = game::exe::fn::lua::globals, kByName = game::exe::fn::lua::byName, kByIndex = game::exe::fn::lua::byIndex, kText = game::exe::fn::lua::text, kSetBool = game::exe::fn::lua::setBool;
+constexpr u32 kClassCache = game::exe::fn::shotClass::cache, kResizeCache = game::exe::fn::shotClass::resizeCache, kLoadEffect = game::exe::fn::effect::load;
+constexpr u32 kLoadGun = game::exe::fn::gun::load, kApplyNodeFlags = game::exe::fn::gun::applyNodeFlags;
+constexpr u32 kTraceInTree = game::exe::fn::hit::traceInTree, kEndHit = game::exe::fn::hit::letGo, kSetShotOfHit = game::exe::fn::hit::setShot, kQueueHit = game::exe::fn::entity::queueHit, kExplode = game::exe::fn::shot::burstDamage, kScoreHit = game::exe::fn::score::hit;
+constexpr u32 kRelationOfParties = game::exe::fn::entity::areHostile, kIsKamikaze = game::exe::fn::plane::isKamikaze, kKamikazeMessage = game::exe::fn::message::kamikaze;
 }  // namespace start
 u32 gameField(u32 offset) { return global<u32>(global<u32>(calls::kGame) + offset); }
 template <class T> T& fieldOf(Entity* e, u32 offset) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(e) + offset); }
@@ -78,11 +79,13 @@ Flight* makeFlakShell(const ShotClass* cls, u32, u32 party, const Vec3* place, c
 
 // ---- the classes: made when the first gun asks for them
 struct ShotKind { const char* name; u32 size, constructor; };
-constexpr u32 kMakeBulletClass = 0x6E8320, kArtilleryTable = 0xCFA440;
-constexpr ShotKind kShotKinds[] = {                                       // the field Type in Bullets
-    {"Bullet", 0xD4, kMakeBulletClass}, {"Artillery", 0xD4, kMakeBulletClass}, {"Kamikaze", 0xD4, 0x6EA200}, {"Bomb", 0xD8, 0x6EA260}, {"Torpedo", 0xFC, 0x6EA4F0},
-    {"DepthCharge", 0xF8, 0x6EA3A0}, {"DummyTarget", 0xE4, 0x6EA6B0}, {"DummyKamikazePlane", 0xE0, 0x6EA7F0}, {"DummySubmarine", 0xE0, 0x6EA870},
-    {"Paratrooper", 0x100, 0x6EA720}, {"Flak", 0xDC, 0x6EA470}, {"Rocket", 0xE8, 0x6EA330}, {"WaterMine", 0xEC, 0x6EA5E0}};
+namespace make = game::exe::fn::shotClass;                               // the constructors of the shot classes
+constexpr u32 kArtilleryTable = game::exe::vtable::ArtilleryClass;
+constexpr ShotKind kShotKinds[] = {                                       // the field Type in Bullets: name, bytes, constructor
+    {"Bullet", 0xD4, make::makeBullet}, {"Artillery", 0xD4, make::makeBullet}, {"Kamikaze", 0xD4, make::makeKamikaze}, {"Bomb", 0xD8, make::makeBomb},
+    {"Torpedo", 0xFC, make::makeTorpedo}, {"DepthCharge", 0xF8, make::makeDepthCharge}, {"DummyTarget", 0xE4, make::makeDummyTarget},
+    {"DummyKamikazePlane", 0xE0, make::makeDummyKamikazePlane}, {"DummySubmarine", 0xE0, make::makeDummySubmarine}, {"Paratrooper", 0x100, make::makeParatrooper},
+    {"Flak", 0xDC, make::makeFlak}, {"Rocket", 0xE8, make::makeRocket}, {"WaterMine", 0xEC, make::makeWaterMine}};
 using CountedClass = Counted<CountedObject>;
 CountedClass& cachedClass(s32 id) {
     auto& cache = global<Array<CountedClass>>(call(start::kClassCache, 0) + 4);
@@ -193,7 +196,7 @@ void stepFlyingBomb(u8* step, float seconds) {
     if (global<float>(calls::kSeconds) - bomb->releasedAt > bomb->flight.cls->topSpeed) createSquadron(bomb);                        // ? seconds in this kind of class
 }
 void initFlyingBomb(FlyingBomb* bomb) {
-    constexpr s32 kUnitKind = 5;
+    constexpr s32 kUnitKind = kinds::kUnit;
     call(start::kReadState, bomb);
     call(start::kSetVisible, bomb, {1});
     Entity* carrier = hangsBelow(bomb);
@@ -301,6 +304,7 @@ x32::Rep rows[] = {
     {0x819A20, "weapon_launch", "detonate", GAME_MEMBER(detonate)},
     {0x856420, "weapon_launch", "makeTorpedo", GAME_MEMBER(makeTorpedo)},
 };
+extern "C" const x32::Fn k3a_006EA910 = GAME_REGISTERS(classOfId); extern "C" void k3_006EA910(x32::Cpu& c) { k3a_006EA910(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::racks

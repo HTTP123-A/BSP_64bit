@@ -1,6 +1,7 @@
 // xeffects4b2030e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xeffects4b2030e_types.h"
 
 namespace game::xeffects4b2030e {
@@ -40,28 +41,28 @@ inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 SceneNode_InvalidateSubtreePose(Word self) { return call<s32>(0x42ED50, self); }
 inline Vec3* Vector3f_TransformProjectPoint(Word self, Word edx_, Word a1, Word a2) { return callRegisters<Vec3*>(0x439820, self, edx_, {a1, a2}); }
-inline s32 LuaReader_DestroyStackInstance(Word self) { return call<s32>(0x441A20, self); }
-inline s32 ClassEntity_SetClass(Word self, Word a1) { return call<s32>(0x47B9E0, self, {a1}); }
+inline s32 LuaReader_DestroyStackInstance(Word self) { return callVia<s32>(k3_00441A20, 0x441A20, self); }
+inline s32 ClassEntity_SetClass(Word self, Word a1) { return callVia<s32>(k3_0047B9E0, 0x47B9E0, self, {a1}); }
 inline s32 ClassEntity37_DestructBase(Word self, Word ebx_) { return callWith<s32>(0x487380, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 NamedClassBase_Construct(Word self) { return call<s32>(0x489E60, self); }
+inline s32 NamedClassBase_Construct(Word self) { return callVia<s32>(k3_00489E60, 0x489E60, self); }
 inline s32 ClassEntity37_ConstructBase(Word self) { return call<s32>(0x489F30, self); }
-inline s32 ClassEntity37_SEntityInitBase(Word self) { return call<s32>(0x48DBD0, self); }
+inline s32 ClassEntity37_SEntityInitBase(Word self) { return callVia<s32>(k3_0048DBD0, 0x48DBD0, self); }
 inline s32 function_4B1B70(Word self) { return call<s32>(0x4B1B70, self); }
 inline Object_21* function_4B1DD0() { return call<Object_21*>(0x4B1DD0, 0); }
-inline s32 Wreck_PlaceOnSurface(Word self) { return call<s32>(0x4B2760, self); }
+inline s32 Wreck_PlaceOnSurface(Word self) { return callVia<s32>(k3_004B2760, 0x4B2760, self); }
 inline s32 function_4B29B0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4B29B0, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_4B2DD0(Word self, Word a1) { return call<s32>(0x4B2DD0, self, {a1}); }
 inline s32 function_4B3170(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4B3170, self, {a1, a2, a3, a4, a5}); }
 inline Ref<NamedClassBase>* function_4B39B0(Word self, Word a1) { return call<Ref<NamedClassBase>*>(0x4B39B0, self, {a1}); }
 inline Object_25* WreckClassRegistry_GetSingleton(Word self) { return call<Object_25*>(0x4B3C50, self); }
-inline NamedClassBase* WreckClass_GetOrCreate(Word self) { return call<NamedClassBase*>(0x4B3D20, self); }
+inline NamedClassBase* WreckClass_GetOrCreate(Word self) { return callVia<NamedClassBase*>(k3_004B3D20, 0x4B3D20, self); }
 inline s32 Matrix_OrthonormalizeFromRowYThenZ(Word self) { return call<s32>(0x85DAD0, self); }
 inline s32 PointEffect_StopChildren(Word self) { return call<s32>(0x867B10, self); }
-inline float Landscape_ForwardLocalHeight(Word self, Word a1, Word a2) { return callFloat(0x87FA20, self, {a1, a2}); }
-inline Vec3* Landscape_ForwardLocalNormal(Word self, Word a1, Word a2, Word a3) { return call<Vec3*>(0x87FB90, self, {a1, a2, a3}); }
-inline Object_16* ScenePropertyBag_Find(Word self, Word a1) { return call<Object_16*>(0x8F2260, self, {a1}); }
+inline float Landscape_ForwardLocalHeight(Word self, Word a1, Word a2) { return callFloatVia(k3_0087FA20, 0x87FA20, self, {a1, a2}); }
+inline Vec3* Landscape_ForwardLocalNormal(Word self, Word a1, Word a2, Word a3) { return callVia<Vec3*>(k3_0087FB90, 0x87FB90, self, {a1, a2, a3}); }
+inline Object_16* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_16*>(k3_008F2260, 0x8F2260, self, {a1}); }
 inline EntityPose* World_LandscapeAt(Word self, Word a1) { return call<EntityPose*>(0x9039D0, self, {a1}); }
-inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return call<s32>(0x9238A0, self, {a1}); }
-inline s32 SEntity_PushPending(Word self) { return call<s32>(0x926BE0, self); }
+inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, 0x9238A0, self, {a1}); }
+inline s32 SEntity_PushPending(Word self) { return callVia<s32>(k3_00926BE0, 0x926BE0, self); }
 }
 }

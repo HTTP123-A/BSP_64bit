@@ -1,6 +1,7 @@
 // xmenuaa5b40e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenuaa5b40e_types.h"
 
 namespace game::xmenuaa5b40e {
@@ -49,7 +50,7 @@ inline Object_7* STL_GuiManagerTree_AllocateNode() { return call<Object_7*>(0xAA
 inline s32 STL_GuiTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0xAA49E0, self, {a1, a2, a3, a4, a5}); }
 inline s32 GuiStringList_Clear_Provisional(Word self) { return call<s32>(0xAA51D0, self); }
 inline s32 STL_WidgetList_CopyConstruct(Word self, Word a1) { return call<s32>(0xAA57C0, self, {a1}); }
-inline s32 GuiWidget_CollectSortedChildren(Word self, Word edx_) { return callRegisters<s32>(0xAA5A00, self, edx_); }
+inline s32 GuiWidget_CollectSortedChildren(Word self, Word edx_) { return callRegistersVia<s32>(k3_00AA5A00, 0xAA5A00, self, edx_); }
 inline GeneratedModel* GuiLayout_CreateWidgetOfType(Word self, Word edx_) { return callRegisters<GeneratedModel*>(0xAA6560, self, edx_); }
 inline Object_17* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Object_17*>(0xAA6750, self, {a1}); }
 inline s32 GuiWidget_RecomposeLocalTransform(Word self) { return call<s32>(0xAA7220, self); }
@@ -62,12 +63,12 @@ inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(0xB6E680, self,
 inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(0xB74EB0, 0); }
 inline Node* GeneratedModel_Construct(Word self, Word a1) { return call<Node*>(0xB75030, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return call<bool>(0xBD5680, self, {a1}); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
 inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
-inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return call<bool>(0x425850, self, {a1}); }
+inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, 0x425850, self, {a1}); }
 inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
 inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return call<s32>(0x557BC0, self, {a1}); }
 }

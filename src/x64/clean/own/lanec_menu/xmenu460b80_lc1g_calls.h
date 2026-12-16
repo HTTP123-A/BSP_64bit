@@ -1,6 +1,7 @@
 // xmenu460b80_lc1g_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu460b80_lc1g_types.h"
 
 namespace game::xmenu460b80_lc1g {
@@ -84,7 +85,7 @@ constexpr u32 kText_uTogglePeriscope = 0xCE5290;   // "uTogglePeriscope"
 inline s32& g_E18554 = global<s32>(0xE18554);
 inline s32& g_E18558 = global<s32>(0xE18558);
 namespace exe {
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
 inline s32 SceneRecord_DestroyEightStrings(Word self) { return call<s32>(0x45CFC0, self); }
 inline s32 MovieActionType_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22) { return call<s32>(0x45D480, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22}); }
 inline s32 function_460AD0(Word self, Word a1) { return call<s32>(0x460AD0, self, {a1}); }

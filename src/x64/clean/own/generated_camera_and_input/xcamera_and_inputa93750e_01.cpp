@@ -1,6 +1,7 @@
 // xcamera_and_inputa93750e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa93750e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa93750e {
 namespace {
@@ -225,6 +226,11 @@ x32::Rep rows[] = {
     {0xA93C10, "auto_camera_and_input", "NativeInputActionVector_Resize", GAME_MEMBER(NativeInputActionVector_Resize)},
     {0xA93C80, "auto_camera_and_input", "InputAction_Configure", enter_A93C80},
 };
+extern "C" const x32::Fn k3a_00A937E0 = GAME_MEMBER(NativeInputBindingVector_Assign); extern "C" void k3_00A937E0(x32::Cpu& c) { k3a_00A937E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93A80 = GAME_MEMBER(NativeInputActionRecord_CopyConstruct); extern "C" void k3_00A93A80(x32::Cpu& c) { k3a_00A93A80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93B30 = GAME_MEMBER(NativeInputActionVector_Reserve); extern "C" void k3_00A93B30(x32::Cpu& c) { k3a_00A93B30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93C10 = GAME_MEMBER(NativeInputActionVector_Resize); extern "C" void k3_00A93C10(x32::Cpu& c) { k3a_00A93C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93940 = GAME_MEMBER(NativeInputActionRecord_Construct); extern "C" void k3_00A93940(x32::Cpu& c) { k3a_00A93940(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

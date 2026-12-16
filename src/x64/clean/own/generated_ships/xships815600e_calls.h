@@ -1,6 +1,7 @@
 // xships815600e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xships815600e_types.h"
 
 namespace game::xships815600e {
@@ -44,20 +45,20 @@ inline float& g_F8757C = global<float>(0xF8757C);
 inline Ref<Object_19>& g_F8D394 = global<Ref<Object_19>>(0xF8D394);
 namespace exe {
 inline s32 function_9D5E00(Word a1) { return call<s32>(0x9D5E00, 0, {a1}); }
-inline s32 Model_SetTextureSlotAll_Provisional(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xB850F0, self, edx_, {a1}); }
+inline s32 Model_SetTextureSlotAll_Provisional(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B850F0, 0xB850F0, self, edx_, {a1}); }
 inline s32 Model_GetDiffuseColorByEffect_Provisional(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xB85200, self, edx_, {a1}); }
-inline s32 CriticalSection_Create() { return call<s32>(0xBD1860, 0); }
-inline bool TaggedValue_Equals(Word self, Word a1) { return call<bool>(0xBD5680, self, {a1}); }
+inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, 0xBD1860, 0); }
+inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, 0xBD5680, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline Object_22* Entity_GetVisualClassField160(Word self) { return call<Object_22*>(0x476B90, self); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline Object_22* Entity_GetVisualClassField160(Word self) { return callVia<Object_22*>(k3_00476B90, 0x476B90, self); }
 inline s32 LeakManager_WriteZones(Word self, Word a1) { return call<s32>(0x74EF20, self, {a1}); }
-inline s32 NetEntityCreateMessage_Destruct(Word self) { return call<s32>(0x7668E0, self); }
-inline bool UnitInstance_IsOccupantOwner(Word self) { return call<bool>(0x778890, self); }
-inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return call<s32>(0x779FC0, self, {a1, a2}); }
+inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, 0x7668E0, self); }
+inline bool UnitInstance_IsOccupantOwner(Word self) { return callVia<bool>(k3_00778890, 0x778890, self); }
+inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, 0x779FC0, self, {a1, a2}); }
 inline s32 UnitPoseHistoryRing_Fill(Word self, Word a1, Word a2) { return call<s32>(0x810020, self, {a1, a2}); }
-inline s32 SessionMessage_SHIP_CREATE_Construct(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x813A20, self, {a1, a2, a3}); }
-inline s32 WeaponDirector_DumpProperties(Word self, Word a1) { return call<s32>(0x8362A0, self, {a1}); }
+inline s32 SessionMessage_SHIP_CREATE_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00813A20, 0x813A20, self, {a1, a2, a3}); }
+inline s32 WeaponDirector_DumpProperties(Word self, Word a1) { return callVia<s32>(k3_008362A0, 0x8362A0, self, {a1}); }
 inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloat(0x92D730, self); }
 inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(0x95BB10, self, {a1}); }
 }

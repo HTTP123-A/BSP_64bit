@@ -1,6 +1,7 @@
 // xscenebe13e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebe13e0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebe13e0e {
 namespace {
@@ -471,6 +472,12 @@ x32::Rep rows[] = {
     {0xBE25E0, "auto_scene", "VFS_RegisterSearchExtension", GAME_MEMBER(VFS_RegisterSearchExtension)},
     {0xBE2600, "auto_scene", "VFS_RegisterSearchDirectory", GAME_MEMBER(VFS_RegisterSearchDirectory)},
 };
+extern "C" const x32::Fn k3a_00BE1740 = GAME_MEMBER(VFS_RegisterPrioritizedMount); extern "C" void k3_00BE1740(x32::Cpu& c) { k3a_00BE1740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE1890 = GAME_MEMBER(VFS_MountSystemPath); extern "C" void k3_00BE1890(x32::Cpu& c) { k3a_00BE1890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE19E0 = GAME_MEMBER(VFSRequestList_ClearStorage); extern "C" void k3_00BE19E0(x32::Cpu& c) { k3a_00BE19E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE1AC0 = GAME_MEMBER(VfsSearchGroupList_EraseNode); extern "C" void k3_00BE1AC0(x32::Cpu& c) { k3a_00BE1AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE1DC0 = GAME_MEMBER(NativeVfsManager_ConstructStorage); extern "C" void k3_00BE1DC0(x32::Cpu& c) { k3a_00BE1DC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE2310 = GAME_MEMBER(VFS_RegisterSearchGroupValue); extern "C" void k3_00BE2310(x32::Cpu& c) { k3a_00BE2310(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

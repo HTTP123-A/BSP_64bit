@@ -1,6 +1,7 @@
 // xsceneae1e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneae1e00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneae1e00e {
 namespace {
@@ -453,6 +454,17 @@ x32::Rep rows[] = {
     {0xAE69D0, "auto_scene", "function_AE69D0", GAME_STDCALL(function_AE69D0)},
     {0xAE6A40, "auto_scene", "function_AE6A40", GAME_CDECL(function_AE6A40)},
 };
+extern "C" const x32::Fn k3a_00AE1E00 = GAME_MEMBER(function_AE1E00); extern "C" void k3_00AE1E00(x32::Cpu& c) { k3a_00AE1E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE1E10 = GAME_MEMBER(BushGroupType_Construct); extern "C" void k3_00AE1E10(x32::Cpu& c) { k3a_00AE1E10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE2CB0 = GAME_MEMBER(GeneratedModelFinder_Visit); extern "C" void k3_00AE2CB0(x32::Cpu& c) { k3a_00AE2CB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE4C20 = GAME_MEMBER(TreeGroup_Destruct); extern "C" void k3_00AE4C20(x32::Cpu& c) { k3a_00AE4C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE4E70 = GAME_MEMBER(function_AE4E70); extern "C" void k3_00AE4E70(x32::Cpu& c) { k3a_00AE4E70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE4F30 = GAME_MEMBER(function_AE4F30); extern "C" void k3_00AE4F30(x32::Cpu& c) { k3a_00AE4F30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE5070 = GAME_MEMBER(TreeGroupInstance_Construct); extern "C" void k3_00AE5070(x32::Cpu& c) { k3a_00AE5070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE6590 = GAME_MEMBER(FoliageTypeRecord_Construct); extern "C" void k3_00AE6590(x32::Cpu& c) { k3a_00AE6590(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE6720 = GAME_MEMBER(FoliageTypeRecord_CopyConstruct); extern "C" void k3_00AE6720(x32::Cpu& c) { k3a_00AE6720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE69D0 = GAME_STDCALL(function_AE69D0); extern "C" void k3_00AE69D0(x32::Cpu& c) { k3a_00AE69D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE6A40 = GAME_CDECL(function_AE6A40); extern "C" void k3_00AE6A40(x32::Cpu& c) { k3a_00AE6A40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

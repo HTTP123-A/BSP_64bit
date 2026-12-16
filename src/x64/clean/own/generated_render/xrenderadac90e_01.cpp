@@ -1,6 +1,7 @@
 // xrenderadac90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderadac90e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xrenderadac90e {
@@ -204,6 +205,14 @@ x32::Rep rows[] = {
     {0xB0D3B0, "auto_render", "MaterialRecords_Allocate", GAME_MEMBER(MaterialRecords_Allocate)},
     {0xB0D580, "auto_render", "RenderService_SetMotionBlurAndSamples", GAME_MEMBER(RenderService_SetMotionBlurAndSamples)},
 };
+extern "C" const x32::Fn k3a_00AE0710 = GAME_MEMBER(TerrainRenderObject_SetFlag40); extern "C" void k3_00AE0710(x32::Cpu& c) { k3a_00AE0710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE2C80 = GAME_MEMBER(TerrainRenderObject_SetFlag38); extern "C" void k3_00AE2C80(x32::Cpu& c) { k3a_00AE2C80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0CCE0 = GAME_MEMBER(RenderFrameCounters_Construct); extern "C" void k3_00B0CCE0(x32::Cpu& c) { k3a_00B0CCE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D130 = GAME_MEMBER(ShadowTextureOwner_GetTexture); extern "C" void k3_00B0D130(x32::Cpu& c) { k3a_00B0D130(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D140 = GAME_MEMBER(NativeShadowTextureOwner_GetMapTexture); extern "C" void k3_00B0D140(x32::Cpu& c) { k3a_00B0D140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D3B0 = GAME_MEMBER(MaterialRecords_Allocate); extern "C" void k3_00B0D3B0(x32::Cpu& c) { k3a_00B0D3B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADF6B0 = GAME_MEMBER(TerrainRenderBlock_Construct); extern "C" void k3_00ADF6B0(x32::Cpu& c) { k3a_00ADF6B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0CD80 = GAME_MEMBER(RenderService_InitializeParameters); extern "C" void k3_00B0CD80(x32::Cpu& c) { k3a_00B0CD80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

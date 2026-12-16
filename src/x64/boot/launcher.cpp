@@ -1,7 +1,12 @@
-// launcher.cpp - G6.2 (docs/proposals/g6_one_exe.md): package/start.cpp moved into boot.exe, merged with boot/high.cpp. When the player opens the exe in
-// the package root (boot.ini beside it, no paths file given), this process is the launcher; it starts the same exe once more as the game, with the
-// host memory above 4 GB (high.cpp's switches), G64_HOME=<root>bin\ (runtime/home.cpp) and the image inside boot.exe (no exe= line, G6.1). 3 processes -> 2.
-// Old text of start.cpp: "Battlestations Pacific x64.exe", the one file the player opens. Reads boot.ini, checks that everything is there, writes the settings of bin\boot.exe, starts it without a console, waits and says in
+// launcher.cpp - the first of the two processes of boot.exe ("Battlestations Pacific x64.exe"). It always starts the same exe once more as the game, with
+// two creation-time switches of Windows so that everything the host allocates (heaps, DLL memory, graphics driver, stacks) lies above 4 GB: boot.exe has a
+// fixed base and Windows hands out addresses from the bottom, so 6 s after the renderer started the 4 GB of the guest were full. (SetProcessMitigationPolicy
+// inside the running process has no effect: tested.) The first process waits and returns the second one's exit code; when it is gone, the second one notices
+// (runtime/quit.cpp) and leaves in order.
+//  - opened by the player (boot.ini beside the exe, no paths file): checks the folder and boot.ini, writes bin\boot\*.ini and paths.txt, keeps 5 logs, starts
+//    the game with stdout to logs\out.txt and G64_HOME=<root>bin\ (runtime/home.cpp), says what is wrong in a message box (launcher_main)
+//  - started with a paths file (tests: autotrain, probe, farm): only the second start (start_high)
+// The image of the game is inside boot.exe (resource BSP_GUEST). Was package/start.cpp + boot/high.cpp + bin\bsp_guest.exe until G6 was proven. Reads boot.ini, checks that everything is there, writes the settings of bin\boot.exe, starts it without a console, waits and says in
 // Vietnamese what is wrong when it does not work. Writes only inside its own folder.
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
@@ -40,17 +45,31 @@ static std::map<std::string, std::string> ini(std::string t) {
 static S last_stop(const std::string& log) { size_t k = log.rfind("STOP: "); if (k == log.npos) return L""; std::string l = log.substr(k + 6, 300); l.resize(std::min(l.size(), l.find_first_of("\r\n"))); return wide(l); }
 }
 namespace x32 {
+// the attribute list of the second process: host memory above 4 GB
+static LPPROC_THREAD_ATTRIBUTE_LIST high_attributes() {
+    static DWORD64 f = PROCESS_CREATION_MITIGATION_POLICY_BOTTOM_UP_ASLR_ALWAYS_ON | PROCESS_CREATION_MITIGATION_POLICY_HIGH_ENTROPY_ASLR_ALWAYS_ON; SIZE_T z = 0;
+    InitializeProcThreadAttributeList(nullptr, 1, 0, &z); auto* l = (LPPROC_THREAD_ATTRIBUTE_LIST)malloc(z);
+    return l && InitializeProcThreadAttributeList(l, 1, 0, &z) && UpdateProcThreadAttribute(l, 0, PROC_THREAD_ATTRIBUTE_MITIGATION_POLICY, &f, sizeof f, nullptr, nullptr) ? l : nullptr;
+}
+// -1: go on in this process (it is the second one, or it could not be started: why says so). Otherwise the exit code of the second one.
+int start_high(const char*& why) {
+    why = nullptr; char b[16]; if (GetEnvironmentVariableA("G64_HIGH", b, sizeof b)) { SetEnvironmentVariableA("G64_HIGH", nullptr); return -1; }
+    LPPROC_THREAD_ATTRIBUTE_LIST l = high_attributes(); if (!l) { why = "attribute list"; return -1; }
+    char exe[MAX_PATH]; GetModuleFileNameA(nullptr, exe, MAX_PATH); std::string c = GetCommandLineA(); STARTUPINFOEXA si{}; GetStartupInfoA(&si.StartupInfo); si.StartupInfo.cb = sizeof si; si.lpAttributeList = l; PROCESS_INFORMATION p;
+    char me[16]; _ultoa_s(GetCurrentProcessId(), me, 10); SetEnvironmentVariableA("G64_FIRST", me); SetEnvironmentVariableA("G64_HIGH", "1"); const BOOL ok = CreateProcessA(exe, c.data(), nullptr, nullptr, TRUE, EXTENDED_STARTUPINFO_PRESENT | GetPriorityClass(GetCurrentProcess()), nullptr, nullptr, &si.StartupInfo, &p);
+    SetEnvironmentVariableA("G64_HIGH", nullptr); if (!ok) { why = "CreateProcess"; return -1; }
+    CloseHandle(p.hThread); WaitForSingleObject(p.hProcess, INFINITE); DWORD r = 0; GetExitCodeProcess(p.hProcess, &r); return r == 0xFFFFFFFF ? 1 : (int)r;
+}
 bool launcher_wanted() {   // the package root: boot.ini beside the exe, and not the game process of a launcher
     char b[8]; if (GetEnvironmentVariableA("G64_HIGH", b, sizeof b)) return false; wchar_t me[2048]; GetModuleFileNameW(nullptr, me, 2048); S r = me; r.resize(r.rfind(L'\\') + 1); return file(r + L"boot.ini");
 }
 int launcher_main() {
-    FreeConsole();   // until boot.exe links /SUBSYSTEM:WINDOWS (after the proof): no console window behind the game
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     wchar_t me[2048]; GetModuleFileNameW(nullptr, me, 2048); root = me; root.resize(root.rfind(L'\\') + 1);
     box = ini(read(root + L"boot.ini"))["box"] != "0"; DeleteFileW((root + L"logs\\start.txt").c_str());
     only = CreateMutexW(nullptr, TRUE, L"Local\\BSP_x64_package"); if (GetLastError() == ERROR_ALREADY_EXISTS) fail(L"The game is already running.");
     if (plain(root).empty()) fail(L"The path of this folder has accented or non-English characters:\n" + root + L"\n\nMove it to a path with plain English letters only, for example C:\\Games\\BSP64.");
-    const S need[] = {L"boot.ini", L"bin\\renderer\\bsp_r4.dll", L"bin\\imports\\films\\bink64\\bink64.dll", L"bin\\renderer\\analysis\\shfx_report.csv"};
+    const S need[] = {L"boot.ini", L"bin\\imports\\films\\bink64\\bink64.dll", L"bin\\renderer\\analysis\\shfx_report.csv"};
     for (const S& f : need) if (!file(root + f)) fail(L"File missing:\n" + root + f + L"\n\nThe game was not copied completely; copy the whole folder again.");
     if (!dir(root + L"bin\\renderer\\analysis\\shaders_sm5")) fail(L"Folder missing:\n" + root + L"bin\\renderer\\analysis\\shaders_sm5");
     auto k = ini(read(root + L"boot.ini")); const auto get = [&](const char* n, const char* d) { const auto i = k.find(n); return i == k.end() || i->second.empty() ? std::string(d) : i->second; };
@@ -69,14 +88,13 @@ int launcher_main() {
     const std::string r = plain(root), g = plain(game); std::string live = "own_folders=1\r\n"; for (const char* n : {"window", "input", "pad", "sound", "films"}) { std::string v = get(n, "1"); if (!strcmp(n, "sound") && v == "0") v = "2"; live += std::string(n) + "=" + v + "\r\n"; }   // sound=0: the game needs its sound data to start, so it is loaded and mixed without a sound card
     write(root + L"bin\\boot\\live.ini", live);
     std::string p = "base=" + g + "\r\noverlay=" + r + "user\r\nargs=" + get("args", "") + "\r\n"; for (const char* n : {"limit"}) if (k.count(n)) p += std::string(n) + "=" + k[n] + "\r\n"; write(root + L"bin\\boot\\paths.txt", p);
-    write(root + L"bin\\boot\\d3d9.ini", "[d3d9]\r\nrenderer=" + get("renderer", "2") + "\r\nsync=" + get("sync", "1") + "\r\nmsaa=" + get("msaa", "4") + "\r\nrender_thread=" + get("render_thread", "1") + "\r\noverlay=" + get("overlay", "1") + "\r\n" + "packet=" + get("packet", "0") + "\r\nshort_path=" + get("short_path", "1") + "\r\nshort_many=" + get("short_many", "5") + "\r\n" + (k.count("same_sets") ? "same_sets=" + k["same_sets"] + "\r\n" : "") + (k.count("options") ? "options=" + k["options"] + "\r\n" : ""));   // options=: renderer test switches (ship_wake_s1_test.md), only when boot.ini has the line
+    write(root + L"bin\\boot\\d3d9.ini", "[d3d9]\r\nrenderer=" + get("renderer", "2") + "\r\nsync=" + get("sync", "1") + "\r\nmsaa=" + get("msaa", "4") + "\r\nrender_thread=" + get("render_thread", "1") + "\r\noverlay=" + get("overlay", "1") + "\r\n" + "packet=" + get("packet", "0") + "\r\nshort_path=" + get("short_path", "1") + "\r\nshort_many=" + get("short_many", "5") + "\r\n" + [&] { std::string t; for (const char* n : {"same_sets", "options", "lose_frame"}) if (k.count(n)) t += std::string(n) + "=" + k[n] + "\r\n"; return t; }());   // only when boot.ini has the line: options= renderer test switches (ship_wake_s1_test.md), lose_frame=N device loss at frame N (G6.3 r4_reset test)
     for (const wchar_t* n : {L"guest64.log", L"engine.log", L"out.txt"}) { const S f = root + L"logs\\" + n; for (int i = 4; i > 1; --i) MoveFileExW((f + L".previous" + std::to_wstring(i - 1)).c_str(), (f + L".previous" + std::to_wstring(i)).c_str(), MOVEFILE_REPLACE_EXISTING);
         MoveFileExW(f.c_str(), (f + L".previous1").c_str(), MOVEFILE_REPLACE_EXISTING); }   // the logs of the last 5 runs stay: this one and .previous1 (the one before) to .previous4
     CreateDirectoryW((root + L"logs\\clean").c_str(), nullptr); CopyFileW((root + L"bin\\clean\\replace.ini").c_str(), (root + L"logs\\clean\\replace.ini").c_str(), FALSE); if (k.count("less_draws")) write(root + L"logs\\clean\\replace.ini", read(root + L"bin\\clean\\replace.ini") + "\r\nless_draws=" + k["less_draws"] + "\r\n");   // boot.exe looks for its module switches in its current folder
     SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE}; const HANDLE out = CreateFileW((root + L"logs\\out.txt").c_str(), GENERIC_WRITE, 3, &sa, CREATE_ALWAYS, 0, nullptr);
     // the game: this exe once more, host memory above 4 GB (as boot/high.cpp), stdout/stderr to logs\out.txt, current folder logs
-    SIZE_T z = 0; InitializeProcThreadAttributeList(nullptr, 1, 0, &z); auto* al = (LPPROC_THREAD_ATTRIBUTE_LIST)malloc(z); DWORD64 mit = PROCESS_CREATION_MITIGATION_POLICY_BOTTOM_UP_ASLR_ALWAYS_ON | PROCESS_CREATION_MITIGATION_POLICY_HIGH_ENTROPY_ASLR_ALWAYS_ON;
-    if (!al || !InitializeProcThreadAttributeList(al, 1, 0, &z) || !UpdateProcThreadAttribute(al, 0, PROC_THREAD_ATTRIBUTE_MITIGATION_POLICY, &mit, sizeof mit, nullptr, nullptr)) fail(L"Cannot prepare the start of the game (attribute list).");
+    LPPROC_THREAD_ATTRIBUTE_LIST al = high_attributes(); if (!al) fail(L"Cannot prepare the start of the game (attribute list).");
     const S self = me; STARTUPINFOEXW si{}; si.StartupInfo.cb = sizeof si; si.StartupInfo.dwFlags = STARTF_USESTDHANDLES; si.StartupInfo.hStdOutput = si.StartupInfo.hStdError = out; si.lpAttributeList = al; PROCESS_INFORMATION pi{};
     S cmd = L"\"" + self + L"\" \"" + root + L"bin\\boot\\paths.txt\"";
     SetEnvironmentVariableW(L"G64_HIGH", L"1"); SetEnvironmentVariableW(L"G64_FIRST", std::to_wstring(GetCurrentProcessId()).c_str()); SetEnvironmentVariableW(L"G64_HOME", (root + L"bin\\").c_str());

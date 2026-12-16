@@ -1,5 +1,6 @@
 // damage.cpp - what a hit costs, and the health of everything that has health.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -43,7 +44,7 @@ bool isHeavyShell(const void*, const HitSource* source) {
 // ---- health
 struct HealthMessage : Message {
     s32 value;                                                               // 0 .. 255
-    explicit HealthMessage(s32 v) : Message(0xD2, 0xD032A0), value(v) {}
+    explicit HealthMessage(s32 v) : Message(0xD2, ::game::exe::vtable::HealthMessage), value(v) {}
 };
 HealthMessage* constructHealthMessage(HealthMessage* message, s32 value) { return new (message) HealthMessage(value); }
 void setHealth(Living* unit, float value) {
@@ -58,8 +59,8 @@ void setHealth(Living* unit, float value) {
     unit->healthSent = sent;
     send(unit, HealthMessage(sent), MessageWay{4});
 }
-void setHealthOf255(Living* unit, u32 value) { thiscall<void, 0x877B90>(unit, static_cast<float>(value) / 255.0f * unit->fullHealth); }
-void heal(Living* unit) { thiscall<void, 0x877B90>(unit, unit->fullHealth); }
+void setHealthOf255(Living* unit, u32 value) { thiscall<void, ::game::exe::fn::fort::setMasterHealth>(unit, static_cast<float>(value) / 255.0f * unit->fullHealth); }
+void heal(Living* unit) { thiscall<void, ::game::exe::fn::fort::setMasterHealth>(unit, unit->fullHealth); }
 // below 0: a repair. A share of the health can be protected by the mission
 void applyDamage(Living* unit, float amount) {
     if (isGuest() || unit->isRemoved) return;
@@ -72,10 +73,10 @@ void applyDamage(Living* unit, float amount) {
             amount = std::min(amount, before - safe);
         }
     }
-    thiscall<void, 0x877B90>(unit, before - amount);
+    thiscall<void, ::game::exe::fn::fort::setMasterHealth>(unit, before - amount);
     if (before != unit->health) reportHealth(unit, unit->health < before ? "damage" : "repair", before / unit->fullHealth, unit->health / unit->fullHealth);
 }
-void repairBy(Living* unit, float amount) { thiscall<void, 0x879070>(unit, -amount); }
+void repairBy(Living* unit, float amount) { thiscall<void, ::game::exe::fn::ship::applyDamage>(unit, -amount); }
 void resetCondition(Ship* ship) {
     heal(ship);
     ship->enginePower = ship->steeringPower = 1.0f;
@@ -108,7 +109,7 @@ Vec3* clampToHull(Ship* ship, Vec3* out, const Vec3* point) {
 Vec3* pickAim(const Ship* ship, Vec3* out, const Vec3* spread, const Vec3* middle, float chance, float rudder, float magazine, float engine) {
     const Repair& r = ship->repair;
     if (chance > 0.0f && chance > randomBetween(0.0f, 1.0f)) {
-        const auto weight = [&](float value, const HullSpot& spot, HullPart part) { return value > 0.0f && spot.isKnown && !thiscall<bool, 0x93A570>(&r, part) ? value : 0.0f; };
+        const auto weight = [&](float value, const HullSpot& spot, HullPart part) { return value > 0.0f && spot.isKnown && !thiscall<bool, ::game::exe::fn::ship::pickAim>(&r, part) ? value : 0.0f; };
         const float untilRudder = weight(rudder, r.rudder, kRudder);
         const float untilMagazine = untilRudder + weight(magazine, r.magazine, kMagazine);
         const float all = untilMagazine + weight(engine, r.engine, kEngine);
@@ -142,6 +143,12 @@ x32::Rep rows[] = {
     {0x816410, "ship_damage", "clampToHull", GAME_MEMBER(clampToHull)},
     {0x816650, "ship_damage", "pickAim", GAME_MEMBER(pickAim)},
 };
+extern "C" const x32::Fn k3a_00470510 = GAME_MEMBER(hullDamage); extern "C" void k3_00470510(x32::Cpu& c) { k3a_00470510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004706D0 = GAME_MEMBER(worstPart); extern "C" void k3_004706D0(x32::Cpu& c) { k3a_004706D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00816410 = GAME_MEMBER(clampToHull); extern "C" void k3_00816410(x32::Cpu& c) { k3a_00816410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00877B90 = GAME_MEMBER(setHealth); extern "C" void k3_00877B90(x32::Cpu& c) { k3a_00877B90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00877CD0 = GAME_MEMBER(setHealthOf255); extern "C" void k3_00877CD0(x32::Cpu& c) { k3a_00877CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008797B0 = GAME_MEMBER(releaseModels); extern "C" void k3_008797B0(x32::Cpu& c) { k3a_008797B0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

@@ -1,6 +1,7 @@
 // xnetwork77a5d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork77a5d0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork77a5d0e {
 namespace {
@@ -325,6 +326,17 @@ x32::Rep rows[] = {
     {0x77E4C0, "auto_network", "function_77E4C0", GAME_MEMBER(function_77E4C0)},
     {0x77EB50, "auto_network", "NetEntity_AddPeerHolder", GAME_MEMBER(NetEntity_AddPeerHolder)},
 };
+extern "C" const x32::Fn k3a_0077A5D0 = GAME_MEMBER(Unit_ApplyRoleOwnerSlots); extern "C" void k3_0077A5D0(x32::Cpu& c) { k3a_0077A5D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077BA60 = GAME_STDCALL(NetEntityPeerHolder_BuyNode); extern "C" void k3_0077BA60(x32::Cpu& c) { k3a_0077BA60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077C160 = GAME_MEMBER(NetEntity_WriteReplicationState); extern "C" void k3_0077C160(x32::Cpu& c) { k3a_0077C160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077C710 = GAME_MEMBER(Session_DeliverEntitySyncMessage); extern "C" void k3_0077C710(x32::Cpu& c) { k3a_0077C710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077C7B0 = GAME_MEMBER(SessionOwner_BroadcastMessage); extern "C" void k3_0077C7B0(x32::Cpu& c) { k3a_0077C7B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077CCC0 = GAME_MEMBER(SessionMessage_SETGUINAME_Construct); extern "C" void k3_0077CCC0(x32::Cpu& c) { k3a_0077CCC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077D7F0 = GAME_STDCALL(Replication_StepLocalPlayerRecord); extern "C" void k3_0077D7F0(x32::Cpu& c) { k3a_0077D7F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077D980 = GAME_MEMBER(function_77D980); extern "C" void k3_0077D980(x32::Cpu& c) { k3a_0077D980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077DA20 = GAME_MEMBER(NetEntity_RemovePeerHolder); extern "C" void k3_0077DA20(x32::Cpu& c) { k3a_0077DA20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077E4C0 = GAME_MEMBER(function_77E4C0); extern "C" void k3_0077E4C0(x32::Cpu& c) { k3a_0077E4C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0077EB50 = GAME_MEMBER(NetEntity_AddPeerHolder); extern "C" void k3_0077EB50(x32::Cpu& c) { k3a_0077EB50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

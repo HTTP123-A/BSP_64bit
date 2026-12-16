@@ -1,6 +1,7 @@
 // xscene8ef030e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8ef030e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8ef030e {
 namespace {
@@ -207,6 +208,16 @@ x32::Rep rows[] = {
     {0x8EF360, "auto_scene", "SceneProperty_ConstructFourByteArrayRawStorage", GAME_MEMBER(SceneProperty_ConstructFourByteArrayRawStorage)},
     {0x8EF3E0, "auto_scene", "SceneProperty_ConstructType10RawStorage", GAME_MEMBER(SceneProperty_ConstructType10RawStorage)},
 };
+extern "C" const x32::Fn k3a_008EF1B0 = GAME_MEMBER(SceneProperty_ConstructType2StringRawStorage); extern "C" void k3_008EF1B0(x32::Cpu& c) { k3a_008EF1B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF2B0 = GAME_MEMBER(SceneProperty_ConstructType5RawStorage); extern "C" void k3_008EF2B0(x32::Cpu& c) { k3a_008EF2B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF2F0 = GAME_MEMBER(SceneProperty_ConstructType8RawStorage); extern "C" void k3_008EF2F0(x32::Cpu& c) { k3a_008EF2F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF360 = GAME_MEMBER(SceneProperty_ConstructFourByteArrayRawStorage); extern "C" void k3_008EF360(x32::Cpu& c) { k3a_008EF360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF3E0 = GAME_MEMBER(SceneProperty_ConstructType10RawStorage); extern "C" void k3_008EF3E0(x32::Cpu& c) { k3a_008EF3E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF140 = GAME_MEMBER(ScenePropertyRecord_ConstructType0); extern "C" void k3_008EF140(x32::Cpu& c) { k3a_008EF140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF170 = GAME_MEMBER(SceneFloatProperty_Construct); extern "C" void k3_008EF170(x32::Cpu& c) { k3a_008EF170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF1F0 = GAME_MEMBER(ScenePropertyRecord_ConstructType3Byte); extern "C" void k3_008EF1F0(x32::Cpu& c) { k3a_008EF1F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF230 = GAME_MEMBER(SceneProperty_ConstructType4RawStorage); extern "C" void k3_008EF230(x32::Cpu& c) { k3a_008EF230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EF270 = GAME_MEMBER(SceneProperty_ConstructType7RawStorage); extern "C" void k3_008EF270(x32::Cpu& c) { k3a_008EF270(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

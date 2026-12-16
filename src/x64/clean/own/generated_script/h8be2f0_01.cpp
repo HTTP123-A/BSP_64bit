@@ -1,5 +1,6 @@
-// by hand: fix_network, 15.12.2026; the judge: proven
+// by hand: fix_network, 15.12.2026; the judge: proven. msl_groups 16/12: names from the weapon group table
 #include "h8be2f0_calls.h"
+#include "../weapons/parts/weapon_groups.h"
 
 namespace game::h8be2f0 {
 namespace {
@@ -30,7 +31,9 @@ s32 LuaBinding_GetPlayerActWeapon(void* state) {
     exe::LuaStateOwner_ConstructBorrowed(&lua, state);
     LuaObject frame{};
     exe::LuaObject_OpenCallFrame(&lua, &frame);
-    const u32 weapon = table_E0CFC4[g_E198C4->field_50->field_44];
+    // the names of groups 0..7 are the table of weapons/parts/weapon_groups.h (6, 7 ours); another number reads the game's table as before
+    const s32 group = g_E198C4->field_50->field_44;
+    const u32 weapon = group >= 0 && group < weapon_groups::kWeaponGroupCount ? addressOf(weapon_groups::luaRoleName(group)) : table_E0CFC4[group];
     exe::LuaObject_PushCString(&frame, planeIsAiming() ? kText_planeaim : weapon);
     const s32 count = exe::LuaObject_ResultCount(&frame);
     exe::LuaObject_Destruct(&frame);

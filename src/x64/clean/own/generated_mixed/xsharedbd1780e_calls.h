@@ -1,6 +1,7 @@
 // xsharedbd1780e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xsharedbd1780e_types.h"
 
 namespace game::xsharedbd1780e {
@@ -29,10 +30,10 @@ inline s32& g_1090AE8 = global<s32>(0x1090AE8);
 inline s32& g_1090AEC = global<s32>(0x1090AEC);
 namespace exe {
 inline s32 RandomState_NextU32(Word self) { return call<s32>(0xBA2C20, self); }
-inline s32 GameAllocator_AllocateBlock(Word self, Word a1) { return call<s32>(0xBD11F0, self, {a1}); }
-inline s32 GameAllocator_ReturnBlock(Word self, Word a1, Word a2) { return call<s32>(0xBD1620, self, {a1, a2}); }
-inline GameAllocator* GameAllocator_GetSingleton(Word self) { return call<GameAllocator*>(0xBD1680, self); }
-inline Object_4* CriticalSection_Create() { return call<Object_4*>(0xBD1860, 0); }
+inline s32 GameAllocator_AllocateBlock(Word self, Word a1) { return callVia<s32>(k3_00BD11F0, 0xBD11F0, self, {a1}); }
+inline s32 GameAllocator_ReturnBlock(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BD1620, 0xBD1620, self, {a1, a2}); }
+inline GameAllocator* GameAllocator_GetSingleton(Word self) { return callVia<GameAllocator*>(k3_00BD1680, 0xBD1680, self); }
+inline Object_4* CriticalSection_Create() { return callVia<Object_4*>(k3_00BD1860, 0xBD1860, 0); }
 inline RandomState* RandomThreads_GetState(Word self) { return call<RandomState*>(0xBD2ED0, self); }
 inline s32 RandomState_Seed(Word self, Word a1) { return call<s32>(0xBF0CF0, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }

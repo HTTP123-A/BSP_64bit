@@ -1,6 +1,7 @@
 // xscene878990e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene878990e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene878990e {
 namespace {
@@ -285,6 +286,11 @@ x32::Rep rows[] = {
     {0x87FA50, "auto_scene", "Landscape_ForwardHeightAt", GAME_MEMBER(Landscape_ForwardHeightAt)},
     {0x87FA90, "auto_scene", "Landscape_DilateMaskToBlocks", GAME_STDCALL(Landscape_DilateMaskToBlocks)},
 };
+extern "C" const x32::Fn k3a_00878990 = GAME_MEMBER(UnitTickableEntity_OnKilled); extern "C" void k3_00878990(x32::Cpu& c) { k3a_00878990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00879A70 = GAME_MEMBER(PointGroup_CopyCategoryString); extern "C" void k3_00879A70(x32::Cpu& c) { k3a_00879A70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087A410 = GAME_MEMBER(UnitTickableEntity_Destruct); extern "C" void k3_0087A410(x32::Cpu& c) { k3a_0087A410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087B670 = GAME_MEMBER(UnitTickableEntity_Construct); extern "C" void k3_0087B670(x32::Cpu& c) { k3a_0087B670(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087FA20 = GAME_MEMBER(Landscape_ForwardLocalHeight); extern "C" void k3_0087FA20(x32::Cpu& c) { k3a_0087FA20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // batches.cpp - every frame: entries of what is to be drawn, their order, and the states that are told to the graphics card when they change.
 #include "entries.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 void setCardState(Device* self, u32 state, u32 value) { call(0xB24460, self, {state, value}); }
@@ -188,6 +189,7 @@ x32::Rep rows[] = {
     {0xB232B0, "render_states", "rewind", GAME_MEMBER(rewind)},
     {0xB49980, "render_states", "lockStream", GAME_MEMBER(lockStream)},
 };
+extern "C" const x32::Fn k3a_00B51D20 = GAME_MEMBER(constructBatch); extern "C" void k3_00B51D20(x32::Cpu& c) { k3a_00B51D20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

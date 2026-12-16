@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "hacb550_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hacb550 {
 namespace {
@@ -106,6 +107,7 @@ void function_ACB550(Object_1* self, u32, Object_2* object, u32 arg3, Object_3* 
 x32::Rep rows[] = {
     {0xACB550, "auto_menu", "function_ACB550", GAME_MEMBER(function_ACB550)},
 };
+extern "C" const x32::Fn k3a_00ACB550 = GAME_MEMBER(function_ACB550); extern "C" void k3_00ACB550(x32::Cpu& c) { k3a_00ACB550(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

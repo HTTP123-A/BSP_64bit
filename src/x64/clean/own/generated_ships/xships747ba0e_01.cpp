@@ -1,6 +1,7 @@
 // xships747ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships747ba0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships747ba0e {
 namespace {
@@ -288,6 +289,8 @@ x32::Rep rows[] = {
     {0x748B00, "auto_ships", "function_748B00", GAME_MEMBER(function_748B00)},
     {0x748B20, "auto_ships", "function_748B20", enter_748B20},
 };
+extern "C" const x32::Fn k3a_00747CC0 = GAME_MEMBER(function_747CC0); extern "C" void k3_00747CC0(x32::Cpu& c) { k3a_00747CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00748A40 = GAME_MEMBER(StationaryProp_Construct); extern "C" void k3_00748A40(x32::Cpu& c) { k3a_00748A40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

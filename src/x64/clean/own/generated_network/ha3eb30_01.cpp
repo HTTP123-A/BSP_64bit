@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; read against the exe, the judge cannot show it
 #include "ha3eb30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha3eb30 {
 namespace {
@@ -33,6 +34,7 @@ bool XenonSystemManager_GetCommunicationPrivilege(XenonSystemManager* self, u8* 
 x32::Rep rows[] = {
     {0xA3EB30, "auto_network", "XenonSystemManager_GetCommunicationPrivilege", GAME_MEMBER(XenonSystemManager_GetCommunicationPrivilege)},
 };
+extern "C" const x32::Fn k3a_00A3EB30 = GAME_MEMBER(XenonSystemManager_GetCommunicationPrivilege); extern "C" void k3_00A3EB30(x32::Cpu& c) { k3a_00A3EB30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -20,13 +20,20 @@ struct ArgReader { Cpu& c; Conv cc; u32 sp, next = 0; int reg = 0;
         else if constexpr (inreg) { T v; memcpy(&v, &w, sizeof(T)); return v; } else return T{}; }
     } };
 // A structure the x64 convention hands over by address (size not 1, 2, 4, 8) is NOT copied: the function gets the caller's own stack words, as in 32 bits.
-// LuaObject counts on it: it hangs in a list of its Lua state by its address.
+// LuaObject counts on it: it hangs in a list of its Lua state by its address. Only MSVC x64 passes such a structure as a hidden pointer; g++ / SysV
+// (the Ubuntu harness) copies it onto the stack, so there the function would read garbage (damageByDistance 16/12). Hence:
+//  - rows of our own C++ (game::entryOf: GAME_MEMBER, GAME_REGISTERS, GAME_STDCALL, GAME_CDECL) must take such a structure by reference: build error;
+//  - the rows of BSP_Source (X64_ABI, X64_GUI_ROW: vendor code, frozen) keep the hidden pointer, and only build where it is the convention.
 template <class T> constexpr bool by_address = std::is_class_v<T> && sizeof(T) != 1 && sizeof(T) != 2 && sizeof(T) != 4 && sizeof(T) != 8;
 template <class T> using Passed = std::conditional_t<by_address<T>, T&, T>;
 template <class F> struct FnT;
 template <class R, class... P> struct FnT<R (*)(P...)> {
-    template <Conv CC> static constexpr u32 stack_bytes() { u32 reg = CC == CC_FASTCALL ? 2 : CC == CC_THISCALL ? 1 : 0, n = 0; ((reg && !std::is_floating_point_v<P> && !std::is_class_v<P> && (std::is_pointer_v<P> || sizeof(P) <= 4) ? (void)--reg : (void)(n += ((std::is_pointer_v<P> ? 4 : sizeof(P)) + 3) & ~3u)), ...); return n; }
+    static constexpr bool kStructByValue = (by_address<P> || ...);
+    template <Conv CC> static constexpr u32 stack_bytes() { u32 reg = CC == CC_FASTCALL ? 2 : CC == CC_THISCALL ? 1 : 0, n = 0; ((reg && !std::is_floating_point_v<P> && !std::is_class_v<P> && !std::is_reference_v<P> && (std::is_pointer_v<P> || sizeof(P) <= 4) ? (void)--reg : (void)(n += ((std::is_pointer_v<P> ? 4 : sizeof(P)) + 3) & ~3u)), ...); return n; }
     template <Conv CC, auto F> static void adapt(Cpu& c) {
+#if !(defined(_MSC_VER) && defined(_M_X64)) || defined(BSP_LIST_STRUCTS_BY_VALUE)   // /DBSP_LIST_STRUCTS_BY_VALUE lists the vendor rows that rely on it
+        static_assert(!kStructByValue, "a structure larger than 8 bytes by value: only MSVC x64 hands it over by address (see by_address)");
+#endif
         const u32 sp = c.esp, ecx = c.ecx, edx = c.edx; ArgReader a{c, CC, sp + 4};
         std::tuple<Passed<P>...> v{a.template get<Passed<P>>()...};                            // braces: left to right
         const auto run = [&]() -> R {

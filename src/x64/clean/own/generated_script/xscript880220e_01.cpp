@@ -1,6 +1,7 @@
 // xscript880220e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript880220e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript880220e {
 namespace {
@@ -37,6 +38,7 @@ x32::Rep rows[] = {
     {0x880220, "auto_script", "forward_handle", GAME_MEMBER(forward_handle)},
     {0x8840B0, "auto_script", "native_string_compare", GAME_MEMBER(native_string_compare)},
 };
+extern "C" const x32::Fn k3a_008840B0 = GAME_MEMBER(native_string_compare); extern "C" void k3_008840B0(x32::Cpu& c) { k3a_008840B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscene470ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene470ba0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene470ba0e {
 namespace {
@@ -201,6 +202,10 @@ x32::Rep rows[] = {
     {0x476B90, "auto_scene", "Entity_GetVisualClassField160", GAME_MEMBER(Entity_GetVisualClassField160)},
     {0x476BB0, "auto_scene", "cloud_animation", GAME_MEMBER(cloud_animation)},
 };
+extern "C" const x32::Fn k3a_004722D0 = GAME_MEMBER(AnimClass_GetOrCreate); extern "C" void k3_004722D0(x32::Cpu& c) { k3a_004722D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00472420 = GAME_MEMBER(AnimClassRegistry_DeleteAllClasses); extern "C" void k3_00472420(x32::Cpu& c) { k3a_00472420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00475E60 = GAME_MEMBER(Node_OrFlagsRecursive); extern "C" void k3_00475E60(x32::Cpu& c) { k3a_00475E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00476B90 = GAME_MEMBER(Entity_GetVisualClassField160); extern "C" void k3_00476B90(x32::Cpu& c) { k3a_00476B90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xscript74fbb0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript74fbb0e_types.h"
 
 namespace game::xscript74fbb0e {
@@ -12,18 +13,18 @@ inline Ref<Object_9>& g_E188A8 = global<Ref<Object_9>>(0xE188A8);
 namespace exe {
 inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
-inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return call<bool>(0x435C40, self, {a1}); }
-inline Observer* CommandTarget_ResolveObject(Word self) { return call<Observer*>(0x521EA0, self); }
+inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, 0x435C40, self, {a1}); }
+inline Observer* CommandTarget_ResolveObject(Word self) { return callVia<Observer*>(k3_00521EA0, 0x521EA0, self); }
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 LuaVariantVector_Resize(Word self, Word a1) { return call<s32>(0x6B88E0, self, {a1}); }
-inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return call<s32>(0x6EDF00, self, {a1}); }
+inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, 0x6B88E0, self, {a1}); }
+inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, 0x6EDF00, self, {a1}); }
 inline s32 ProximityTrigger_DestructBody(Word self) { return call<s32>(0x750090, self); }
-inline s32 TickSubnode_BaseCleanup(Word self) { return call<s32>(0x875B30, self); }
-inline s32 MissionLuaVariant_InitializeRaw20(Word self) { return call<s32>(0x8849B0, self); }
-inline MissionLuaVariant* variant_construct_entity(Word self, Word a1) { return call<MissionLuaVariant*>(0x884A90, self, {a1}); }
-inline s32 variant_destruct(Word self) { return call<s32>(0x884AF0, self); }
-inline s32 variant_clear(Word self) { return call<s32>(0x886920, self); }
-inline s32 variant_set_string(Word self, Word a1) { return call<s32>(0x886A10, self, {a1}); }
+inline s32 TickSubnode_BaseCleanup(Word self) { return callVia<s32>(k3_00875B30, 0x875B30, self); }
+inline s32 MissionLuaVariant_InitializeRaw20(Word self) { return callVia<s32>(k3_008849B0, 0x8849B0, self); }
+inline MissionLuaVariant* variant_construct_entity(Word self, Word a1) { return callVia<MissionLuaVariant*>(k3_00884A90, 0x884A90, self, {a1}); }
+inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, 0x884AF0, self); }
+inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, 0x886920, self); }
+inline s32 variant_set_string(Word self, Word a1) { return callVia<s32>(k3_00886A10, 0x886A10, self, {a1}); }
 inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x887E50, self, {a1, a2, a3, a4, a5}); }
 }
 }

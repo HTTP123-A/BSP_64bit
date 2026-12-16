@@ -1,6 +1,6 @@
 # mksw.py: classes.json + slow.tsv -> clean/own/menu/switches.tsv
 import json,collections,re
-P='C:/Users/ngqua/AppData/Local/Temp/claude/s/815193330760/scratchpad/'; C=json.load(open(P+'classes.json')); slow={}
+P='C:/BSP/scratch/'; C=json.load(open(P+'classes.json')); slow={}
 for l in open(P+'slow.tsv',encoding='utf8'):
     f=l.rstrip('\n').split('\t')
     if len(f)>5: slow[f[0][2:]]=f

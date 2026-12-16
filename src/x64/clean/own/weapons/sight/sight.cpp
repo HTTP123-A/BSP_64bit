@@ -1,15 +1,16 @@
 // sight.cpp - what a gun crew sees and where it aims: free line of fire, aiming error, the mark of the player's guns, the permissions of the commander.
 #include "../racks/racks_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::sight {
 using namespace weapons::racks;
 namespace calls {
 using namespace weapons::racks::calls;
-constexpr u32 kSpatialIndex = 0x42E630, kFirstOnLine = 0x98ADD0, kNearestUnitOnLine = 0x98B130, kFirstInWorld = 0x904400, kEndHit = 0x4704B0;
-constexpr u32 kIntercept = 0x901C20, kDirection = 0x4B4D80, kTurnAbout = 0x85C3F0, kSightSettings = 0x432650, kSeesPlace = 0x864680, kHasPoints = 0x862C00;
-constexpr u32 kRocketDrop = 0x7BD120, kDeckGunCanFire = 0x8527A0, kTubesCanFire = 0x8527E0, kLeaderOf = 0x7788D0;
-constexpr u32 kAllowTorpedoes = 0x861D70, kAllowArtillery = 0x861CD0, kAllowAntiAir = 0x861D20, kAllowDepthCharges = 0x861DC0;
-constexpr u32 kAimErrorTable = 0xD0D2FC, kAimErrors = 0xE19994;
+constexpr u32 kSpatialIndex = game::exe::fn::hit::space, kFirstOnLine = game::exe::fn::hit::lineThroughTree, kNearestUnitOnLine = game::exe::fn::hit::nearestUnitOnLine, kFirstInWorld = game::exe::fn::hit::firstInWorld, kEndHit = game::exe::fn::hit::letGo;
+constexpr u32 kIntercept = game::exe::fn::crew::leadTarget, kDirection = game::exe::fn::math::direction, kTurnAbout = game::exe::fn::turningGun::turnVector, kSightSettings = game::exe::fn::score::settings, kSeesPlace = game::exe::fn::hit::traceLine, kHasPoints = game::exe::fn::sight::hasPoints;
+constexpr u32 kRocketDrop = game::exe::fn::plane::rocketDrop, kDeckGunCanFire = game::exe::fn::submarine::deckGunCanFire, kTubesCanFire = game::exe::fn::submarine::tubesCanFire, kLeaderOf = game::exe::fn::entity::leaderOf;
+constexpr u32 kAllowTorpedoes = game::exe::fn::commander::allowTorpedoes, kAllowArtillery = game::exe::fn::commander::allowArtillery, kAllowAntiAir = game::exe::fn::commander::allowAntiAir, kAllowDepthCharges = game::exe::fn::commander::allowDepthCharges;
+constexpr u32 kAimErrorTable = game::exe::vtable::AimErrorTable, kAimErrors = game::exe::var::skills::aimErrors;
 }  // namespace calls
 namespace {
 u32 worldOfGame() { return global<u32>(global<u32>(calls::kGame) + 0x19CC); }
@@ -49,7 +50,7 @@ Vec3* rocketImpact(const Plane* plane, Vec3* out) {                       // str
     return out;
 }
 // Looking from `eye`: at a target the lead is worked out; else it is the first thing on the line, or the end of the gun's range on that line.
-void aimPoint(Unit* unit, Gun* gun, Vec3 eye, float pitch, float yaw, Entity* target, Vec3* out) {
+void aimPoint(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Entity* target, Vec3* out) {
     const Shot* shot = gun->ammunition->shot.get();
     const Vec3& nowhere = global<Vec3>(calls::kNowhere);
     *out = nowhere;
@@ -121,7 +122,7 @@ bool mayShootAt(LineOfFire* line, Entity* target) {
 struct Lookout { u32 table; Array<Seen> memory; float seconds; };
 struct MastModel { u8 unknown00[0x2C]; float low; u8 unknown30[8]; float high; };
 float heightOf(const Entity* target) {                                    // of the part that is seen first
-    constexpr s32 kUnitKind = 5;
+    constexpr s32 kUnitKind = kinds::kUnit;
     const SightSettings& s = settings();
     const UnitClass* cls = target->isKindOf(kUnitKind) ? static_cast<const Unit*>(target)->cls.get() : nullptr;
     if (!cls) return s.eyeHeight;
@@ -201,7 +202,7 @@ struct Crews {
     u8 unknown08[0x48];
     Ref<Entity> owner;                                                    // ?
     u8 unknown54[0x1C];
-    u8 mayFire[12], isStill;                                              // by guns::Category
+    u8 mayFire[kNoCategory], isStill;                                     // by guns::Category, 0 .. 11
 };
 FIELD_AT(Crews, mayFire, 0x70);
 struct Commander { u8 unknown00[0x3C]; u8 fireIsFree, isStill, unknown3E[0x220 - 0x3E]; u8 artillery, antiAir, torpedoes, depthCharges; };
@@ -257,6 +258,12 @@ x32::Rep rows[] = {
     {0x864D90, "weapon_sight", "sees", GAME_MEMBER(sees)},
     {0x957BD0, "weapon_sight", "aimPoint", GAME_REGISTERS(aimPoint)},
 };
+extern "C" const x32::Fn k3a_007C2450 = GAME_MEMBER(rocketImpact); extern "C" void k3_007C2450(x32::Cpu& c) { k3a_007C2450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008624C0 = GAME_MEMBER(passPermissions); extern "C" void k3_008624C0(x32::Cpu& c) { k3a_008624C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00864D90 = GAME_MEMBER(sees); extern "C" void k3_00864D90(x32::Cpu& c) { k3a_00864D90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00957BD0 = GAME_REGISTERS(aimPoint); extern "C" void k3_00957BD0(x32::Cpu& c) { k3a_00957BD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00862660 = GAME_MEMBER(useAimError); extern "C" void k3_00862660(x32::Cpu& c) { k3a_00862660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00862C30 = GAME_MEMBER(forgetOld); extern "C" void k3_00862C30(x32::Cpu& c) { k3a_00862C30(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::sight

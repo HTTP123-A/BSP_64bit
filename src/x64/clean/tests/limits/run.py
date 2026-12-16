@@ -1,0 +1,27 @@
+# run.py - builds and runs the tests of shared/limits.h, each with the default value and with a raised one. No game, no install.
+#   python -B src/x64/clean/tests/limits/run.py            all;  run.py mesh_streams   one
+# A test = TEST_test.cpp + the module sources it lists in TESTS below, compiled with the flags of the modules (port.py) and -D<macro>=<value>.
+import os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); C = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(os.path.dirname(C)))
+sys.path.insert(0, os.path.join(REPO, 'tools', 'build')); import toolchain
+TESTS = {                                                                   # name: (sources besides the test, macro, values)
+    'mesh_streams': (['own/shared/mesh_streams.cpp'], 'BSP_MAX_VERTEX_STREAMS', [6, 16]),
+}
+FLAGS = ['/nologo', '/c', '/O2', '/GS-', '/EHs', '/std:c++20', '/bigobj', '/fp:precise', '/w', '/FI' + C + r'\pre_x64.h', '/DBSP_LIFT_PLAIN_COUNTER=1', '/DDCALL_ENABLE=0',
+         '/DX64_PORT=1', '/D_CRT_SECURE_NO_WARNINGS', '/I' + C]
+def run(name):
+    sources, macro, values = TESTS[name]; failed = 0
+    for value in values:
+        out = os.path.join(C, 'obj', 't', 'limits_%s_%d' % (name, value)); os.makedirs(out, exist_ok=True); objects = []
+        for s in [os.path.join(HERE, name + '_test.cpp')] + [os.path.join(C, x) for x in sources]:
+            o = os.path.join(out, os.path.basename(s)[:-4] + '.obj'); objects.append(o)
+            r = subprocess.run([toolchain.tool('cl.exe')] + FLAGS + ['/D%s=%d' % (macro, value), '/Fo' + o, s], env=toolchain.env(), capture_output=True)
+            if r.returncode: print(r.stdout.decode('mbcs', 'replace')[-2500:]); return 1
+        exe = os.path.join(out, name + '_test.exe')
+        r = subprocess.run([toolchain.tool('link.exe'), '/nologo', '/OUT:' + exe, '/BASE:0x02000000', '/FIXED', '/DYNAMICBASE:NO', '/INCREMENTAL:NO', *objects], env=toolchain.env(), capture_output=True)
+        if r.returncode: print(r.stdout.decode('mbcs', 'replace')[-2500:]); return 1
+        r = subprocess.run([exe], capture_output=True, text=True); print(r.stdout.strip().splitlines()[-1]); failed += r.returncode != 0
+        if r.returncode: print(r.stdout[-2000:])
+    return failed
+if __name__ == '__main__':
+    sys.exit(sum(run(n) for n in (sys.argv[1:] or TESTS)))

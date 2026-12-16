@@ -4,6 +4,7 @@
 //   0 tension / continuity / bias   1, 2 slopes given (curve[0] before, curve[1] after)   3 straight line   4 step   5 Bezier handles
 // Outside the keys (AnimationTrack::before / after): 0 zero   1 hold the end value   2 repeat   3 there and back   4 repeat and go on from the end   5 straight on
 #include "resources.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include <cmath>
 
@@ -358,6 +359,7 @@ x32::Rep rows[] = {
     {0xB8A8A0, "scene_animation", "destroyBone", GAME_MEMBER(destroyBone)},
     {0xB8A330, "scene_animation", "registerNames", GAME_MEMBER(registerNames)},
 };
+extern "C" const x32::Fn k3a_00B8A330 = GAME_MEMBER(registerNames); extern "C" void k3_00B8A330(x32::Cpu& c) { k3a_00B8A330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

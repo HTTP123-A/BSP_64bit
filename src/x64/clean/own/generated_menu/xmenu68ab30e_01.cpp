@@ -1,6 +1,7 @@
 // xmenu68ab30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu68ab30e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu68ab30e {
 namespace {
@@ -1194,6 +1195,11 @@ x32::Rep rows[] = {
     {0x690C30, "auto_menu", "AwardTracker_RemoveStoredHint", GAME_MEMBER(AwardTracker_RemoveStoredHint)},
     {0x690CA0, "auto_menu", "AwardTracker_ClearNewHintHistory", GAME_MEMBER(AwardTracker_ClearNewHintHistory)},
 };
+extern "C" const x32::Fn k3a_0068AB30 = GAME_MEMBER(InGameInterface_LeaveUnitRequestLevel); extern "C" void k3_0068AB30(x32::Cpu& c) { k3a_0068AB30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0068EA70 = GAME_MEMBER(AwardTracker_TouchRecentHint); extern "C" void k3_0068EA70(x32::Cpu& c) { k3a_0068EA70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00690B00 = GAME_MEMBER(AwardTracker_IsActiveHintBlocking); extern "C" void k3_00690B00(x32::Cpu& c) { k3a_00690B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00690C30 = GAME_MEMBER(AwardTracker_RemoveStoredHint); extern "C" void k3_00690C30(x32::Cpu& c) { k3a_00690C30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00690CA0 = GAME_MEMBER(AwardTracker_ClearNewHintHistory); extern "C" void k3_00690CA0(x32::Cpu& c) { k3a_00690CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

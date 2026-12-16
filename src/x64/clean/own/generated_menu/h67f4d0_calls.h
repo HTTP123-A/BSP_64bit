@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h67f4d0_types.h"
 
 namespace game::h67f4d0 {
@@ -36,9 +37,9 @@ constexpr u32 kText_UnitNamePrev_Text = 0xCF7000;   // "UnitNamePrev_Text"
 constexpr u32 kText_UnitName_Text = 0xCF7014;   // "UnitName_Text"
 inline Ref<MainMenuCommandBar>& g_E1930C = global<Ref<MainMenuCommandBar>>(0xE1930C);
 namespace exe {
-inline s32 GuiListbox_SetListener(Word self, Word a1) { return call<s32>(0xA9AC40, self, {a1}); }
+inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, 0xA9AC40, self, {a1}); }
 inline s32 GuiListbox_SelectIndex(Word self, Word a1) { return call<s32>(0xA9C7C0, self, {a1}); }
-inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return call<s32>(0xAA6BC0, self, {a1, a2}); }
+inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, 0xAA6BC0, self, {a1, a2}); }
 inline GuiListbox* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiListbox*>(0xAA7E00, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xBD1510, self, {a1, a2, a3}); }
 inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
@@ -46,7 +47,7 @@ inline s32 SceneRecordHeader_Destruct(Word self) { return call<s32>(0x4C6520, se
 inline s32 SceneEnvironmentBlock_ConstructDefault(Word self) { return call<s32>(0x4CB420, self); }
 inline s32 FrontEndFrame_Select(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x518D60, self, edx_, {a1, a2}); }
 inline s32 MainMenuCommandBar_SetHelpLine(Word self, Word a1) { return call<s32>(0x54A0C0, self, {a1}); }
-inline s32 FUN(Word self, Word a1) { return call<s32>(0x78C9B0, self, {a1}); }
-inline s32 OceanEnvironment_Construct(Word self, Word a1, Word a2) { return call<s32>(0x78DAA0, self, {a1, a2}); }
+inline s32 FUN(Word self, Word a1) { return callVia<s32>(k3_0078C9B0, 0x78C9B0, self, {a1}); }
+inline s32 OceanEnvironment_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0078DAA0, 0x78DAA0, self, {a1, a2}); }
 }
 }

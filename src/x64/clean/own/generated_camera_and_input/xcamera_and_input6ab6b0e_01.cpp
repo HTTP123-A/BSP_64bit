@@ -1,6 +1,7 @@
 // xcamera_and_input6ab6b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input6ab6b0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input6ab6b0e {
 namespace {
@@ -195,6 +196,12 @@ x32::Rep rows[] = {
     {0x78E9E0, "auto_camera_and_input", "function_78E9E0", GAME_MEMBER(function_78E9E0)},
     {0x78FC60, "auto_camera_and_input", "MovCam_GetPathPointPair", GAME_MEMBER(MovCam_GetPathPointPair)},
 };
+extern "C" const x32::Fn k3a_0078E480 = GAME_MEMBER(MovCam_SetZoom); extern "C" void k3_0078E480(x32::Cpu& c) { k3a_0078E480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078E9E0 = GAME_MEMBER(function_78E9E0); extern "C" void k3_0078E9E0(x32::Cpu& c) { k3a_0078E9E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078FC60 = GAME_MEMBER(MovCam_GetPathPointPair); extern "C" void k3_0078FC60(x32::Cpu& c) { k3a_0078FC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078E230 = GAME_MEMBER(VehicleCameraLimits_Initialize); extern "C" void k3_0078E230(x32::Cpu& c) { k3a_0078E230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078E2B0 = GAME_MEMBER(MovCam_AngleWindowContains); extern "C" void k3_0078E2B0(x32::Cpu& c) { k3a_0078E2B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078E790 = GAME_MEMBER(OrbitInputModifier_Construct); extern "C" void k3_0078E790(x32::Cpu& c) { k3a_0078E790(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

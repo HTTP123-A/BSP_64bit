@@ -1,6 +1,7 @@
 // xsounda85c00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsounda85c00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsounda85c00e {
 namespace {
@@ -30,6 +31,9 @@ x32::Rep rows[] = {
     {0xA85C20, "auto_sound", "SoundStream_RequestFadeIn", GAME_MEMBER(SoundStream_RequestFadeIn)},
     {0xA864F0, "auto_sound", "SoundStream_SetGain", GAME_MEMBER(SoundStream_SetGain)},
 };
+extern "C" const x32::Fn k3a_00A85C00 = GAME_MEMBER(SoundStream_RequestFade); extern "C" void k3_00A85C00(x32::Cpu& c) { k3a_00A85C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A85C20 = GAME_MEMBER(SoundStream_RequestFadeIn); extern "C" void k3_00A85C20(x32::Cpu& c) { k3a_00A85C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A864F0 = GAME_MEMBER(SoundStream_SetGain); extern "C" void k3_00A864F0(x32::Cpu& c) { k3a_00A864F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

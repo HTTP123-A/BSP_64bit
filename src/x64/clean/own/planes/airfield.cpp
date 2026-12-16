@@ -1,5 +1,6 @@
 // airfield.cpp - an airfield: a runway and its hangars, each a building of its own with one path out of it and one into it. It is destroyed when no hangar is left.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -201,6 +202,9 @@ x32::Rep rows[] = {
     {0x6D40F0, "planes_airfield", "checkLosses", GAME_MEMBER(checkLosses)},
     {0x6D4DD0, "planes_airfield", "listHangars", GAME_MEMBER(listHangars)},
 };
+extern "C" const x32::Fn k3a_006D1990 = GAME_MEMBER(makeRunway); extern "C" void k3_006D1990(x32::Cpu& c) { k3a_006D1990(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006D2560 = GAME_MEMBER(healthOf); extern "C" void k3_006D2560(x32::Cpu& c) { k3a_006D2560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006D2730 = GAME_MEMBER(usableHangar); extern "C" void k3_006D2730(x32::Cpu& c) { k3a_006D2730(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

@@ -56,11 +56,36 @@ u32 process32(Cpu& c, BOOL (WINAPI* f)(HANDLE, PROCESSENTRY32W*)) {
 }
 // ---- files
 static DWORD miss(const std::wstring& g) { return g.empty() || is_device(g) ? 0 : path_miss(g); }   // known to be absent: the error code, no question to the disk (runtime/paths.cpp)
+// 16/12 (lane C's quit crash): a profile / save is written to NAME.g64new and renamed over NAME when the guest closes it, and not at all once a
+// guest fault or a STOP happened (g_saves_off): a crash during the write, or a heap broken before it, can no longer leave a profile that hangs the next start.
+static bool save_file(const std::wstring& real) { std::wstring l = real; for (auto& ch : l) ch = towlower(ch); return l.find(L"\\battlestations-pacific\\") != l.npos; }
+static std::mutex g_newmx; static std::map<HANDLE, std::pair<std::wstring, std::wstring>> g_new;   // open handle -> (NAME.g64new, NAME)
+static u32 create_save(Cpu& c, const std::wstring& p) {
+    const u32 acc = A(1), disp = A(4);
+    if (g_saves_off) { glog("saves: %ls NOT written (guest fault / STOP before)", p.c_str()); set_err(ERROR_ACCESS_DENIED); return 0xFFFFFFFFu; }
+    const bool there = GetFileAttributesW(p.c_str()) != INVALID_FILE_ATTRIBUTES;
+    if (disp == CREATE_NEW && there) { set_err(ERROR_FILE_EXISTS); return 0xFFFFFFFFu; }
+    if ((disp == OPEN_EXISTING || disp == TRUNCATE_EXISTING) && !there) { set_err(ERROR_FILE_NOT_FOUND); return 0xFFFFFFFFu; }
+    const std::wstring t = p + L".g64new"; const bool keep = disp == OPEN_EXISTING || disp == OPEN_ALWAYS;
+    if (keep && there && !CopyFileW(p.c_str(), t.c_str(), FALSE)) { set_err(GetLastError()); return 0xFFFFFFFFu; }
+    SECURITY_ATTRIBUTES s; const HANDLE h = CreateFileW(writable(t), acc, A(2), sec(A(3), s), keep ? OPEN_ALWAYS : CREATE_ALWAYS, A(5), h64(A(6)));
+    if (h == INVALID_HANDLE_VALUE) { set_err(GetLastError()); return 0xFFFFFFFFu; }
+    set_err(there && (disp == CREATE_ALWAYS || disp == OPEN_ALWAYS) ? ERROR_ALREADY_EXISTS : 0);
+    std::lock_guard<std::mutex> l(g_newmx); g_new[h] = {t, p}; return h32(h);
+}
+static BOOL close_save(HANDLE h) {
+    std::pair<std::wstring, std::wstring> f; { std::lock_guard<std::mutex> l(g_newmx); const auto i = g_new.find(h); if (i == g_new.end()) return w32([&] { return CloseHandle(h); }); f = i->second; g_new.erase(i); }
+    const BOOL r = w32([&] { return CloseHandle(h); });
+    if (g_saves_off) glog("saves: %ls kept as it was (guest fault / STOP during the write; the new one stays in .g64new)", f.second.c_str());
+    else if (!MoveFileExW(f.first.c_str(), f.second.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) glog("saves: rename to %ls failed (%lu)", f.second.c_str(), GetLastError());
+    return r;
+}
 static u32 create_file(Cpu& c, const std::wstring& g) {
     const u32 acc = A(1), disp = A(4); const bool wr = (acc & (GENERIC_WRITE | GENERIC_ALL | DELETE | FILE_WRITE_DATA | FILE_APPEND_DATA | FILE_WRITE_ATTRIBUTES)) || disp != OPEN_EXISTING;
     if (wr && !is_device(g) && !dir_ok(g)) { set_err(ERROR_PATH_NOT_FOUND); return 0xFFFFFFFFu; }
     if (!wr) if (const DWORD e = miss(g)) { set_err(e); return 0xFFFFFFFFu; }
-    const std::wstring p = mapped(g, wr); SECURITY_ATTRIBUTES s; return w32([&] { return h32(CreateFileW(wr && !is_device(g) ? writable(p) : p.c_str(), acc, A(2), sec(A(3), s), disp, A(5), h64(A(6)))); });
+    const std::wstring p = mapped(g, wr); if (wr && !is_device(g) && save_file(p)) return create_save(c, p);
+    SECURITY_ATTRIBUTES s; return w32([&] { return h32(CreateFileW(wr && !is_device(g) ? writable(p) : p.c_str(), acc, A(2), sec(A(3), s), disp, A(5), h64(A(6)))); });
 }
 IMP(kernel32, CreateFileA, 7) { RET32(create_file(c, file_in(A(0)))); }
 IMP(kernel32, CreateFileW, 7) { const std::wstring g = A(0) ? AP(wchar_t, 0) : L""; RET32(create_file(c, is_device(g) ? g : path_full(g))); }
@@ -79,7 +104,7 @@ IMP(kernel32, GetOverlappedResult, 4) {
     g.bytes = n; g.status = nt_status(e); *AP(DWORD, 2) = n; { std::lock_guard l(g_mx); g_ops.erase(A(1)); } delete op; FAIL(e, !e);
 }
 IMP(kernel32, CancelIo, 1) { RETW(CancelIo(h64(A(0)))); }
-IMP(kernel32, CloseHandle, 1) { RETW(CloseHandle(h64(A(0)))); }
+IMP(kernel32, CloseHandle, 1) { c.eax = (u32)close_save(h64(A(0))); }
 IMP(kernel32, DuplicateHandle, 7) { HANDLE o = nullptr; const BOOL r = w32([&] { return DuplicateHandle(h64(A(0)), h64(A(1)), h64(A(2)), A(3) ? &o : nullptr, A(4), (BOOL)A(5), A(6)); }); if (A(3)) *AP(u32, 3) = h32(o); RET32(r); }
 IMP(kernel32, FlushFileBuffers, 1) { RETW(FlushFileBuffers(h64(A(0)))); }
 IMP(kernel32, SetFilePointer, 4) { RETW(SetFilePointer(h64(A(0)), (LONG)A(1), AP(LONG, 2), A(3))); }
@@ -91,7 +116,16 @@ IMP(kernel32, GetFileTime, 4) { RETW(GetFileTime(h64(A(0)), AP(FILETIME, 1), AP(
 IMP(kernel32, SetFileTime, 4) { RETW(SetFileTime(h64(A(0)), AP(FILETIME, 1), AP(FILETIME, 2), AP(FILETIME, 3))); }
 IMP(kernel32, GetFileAttributesA, 1) { const auto g = file_in(A(0)); if (const DWORD e = miss(g)) FAIL(e, INVALID_FILE_ATTRIBUTES); const auto p = mapped(g, false); RETW(GetFileAttributesW(p.c_str())); }
 IMP(kernel32, GetFileAttributesExA, 3) { const auto g = file_in(A(0)); if (const DWORD e = miss(g)) FAIL(e, 0); const auto p = mapped(g, false); RETW(GetFileAttributesExW(p.c_str(), (GET_FILEEX_INFO_LEVELS)A(1), AP(void, 2))); }
-IMP(kernel32, GetDiskFreeSpaceExA, 4) { RETW(GetDiskFreeSpaceExA(AP(char, 0), AP(ULARGE_INTEGER, 1), AP(ULARGE_INTEGER, 2), AP(ULARGE_INTEGER, 3))); }
+// The folder is asked where it really is: a folder the game made (its save folder) exists only in the overlay. Unmapped, a fresh install's
+// <game>\user_folders\csidl_5\Battlestations-Pacific\save\ is "path not found", PcStorage_HasFreeSpace (0xBEB810) says no room,
+// PcStorage_CanCreateSlot (0xBEB190) says no, PressStartScreen_ApplySignIn (0x67CC60) neither reads nor writes a profile, no prompt
+// screen ever opens, and the press-start screen waits for it forever (16.12, new PC without a save).
+IMP(kernel32, GetDiskFreeSpaceExA, 4) {
+    if (!A(0)) RETW(GetDiskFreeSpaceExW(nullptr, AP(ULARGE_INTEGER, 1), AP(ULARGE_INTEGER, 2), AP(ULARGE_INTEGER, 3)));
+    std::wstring g = file_in(A(0)); while (g.size() > 3 && g.back() == L'\\') g.pop_back();   // "D:\" stays a root
+    std::wstring p = g.size() <= 3 ? g : mapped(g, false); if (p.back() != L'\\') p += L'\\';
+    RETW(GetDiskFreeSpaceExW(p.c_str(), AP(ULARGE_INTEGER, 1), AP(ULARGE_INTEGER, 2), AP(ULARGE_INTEGER, 3)));
+}
 // changes happen in the overlay only. Delete: the overlay's copy really, the original by a marker (path_delete), so it is gone for the guest and untouched on disk
 static DWORD attrs(const std::wstring& p) { return GetFileAttributesW(p.c_str()); }
 static bool in_base(const std::wstring& g) { return g.size() && !is_device(g) && !path_deleted(g) && attrs(g) != INVALID_FILE_ATTRIBUTES; }

@@ -1,6 +1,7 @@
 // xcamera_and_input42aa00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input42aa00e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_input42aa00e {
 namespace {
@@ -141,6 +142,14 @@ x32::Rep rows[] = {
     {0x42E3D0, "auto_camera_and_input", "CameraMover_FrustumContainsPoint", GAME_MEMBER(CameraMover_FrustumContainsPoint)},
     {0x42F650, "auto_camera_and_input", "CameraMover_SetTarget", GAME_MEMBER(CameraMover_SetTarget)},
 };
+extern "C" const x32::Fn k3a_0042B450 = GAME_MEMBER(Matrix_SetRotationXNegated); extern "C" void k3_0042B450(x32::Cpu& c) { k3a_0042B450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042B680 = GAME_MEMBER(Matrix_Assign); extern "C" void k3_0042B680(x32::Cpu& c) { k3a_0042B680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042F650 = GAME_MEMBER(CameraMover_SetTarget); extern "C" void k3_0042F650(x32::Cpu& c) { k3a_0042F650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042AA00 = GAME_MEMBER(Camera_SetAngles); extern "C" void k3_0042AA00(x32::Cpu& c) { k3a_0042AA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042AE20 = GAME_MEMBER(Vector3f_DivideScalarTo); extern "C" void k3_0042AE20(x32::Cpu& c) { k3a_0042AE20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042C450 = GAME_MEMBER(CameraMover_ClampZoom); extern "C" void k3_0042C450(x32::Cpu& c) { k3a_0042C450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042C4C0 = GAME_MEMBER(CameraMover_SetShake); extern "C" void k3_0042C4C0(x32::Cpu& c) { k3a_0042C4C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042CD00 = GAME_MEMBER(Camera_GetEyeOffset); extern "C" void k3_0042CD00(x32::Cpu& c) { k3a_0042CD00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

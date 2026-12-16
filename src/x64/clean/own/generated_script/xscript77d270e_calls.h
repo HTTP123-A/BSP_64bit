@@ -1,6 +1,7 @@
 // xscript77d270e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript77d270e_types.h"
 
 namespace game::xscript77d270e {
@@ -16,10 +17,10 @@ inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(0xB67
 inline bool PropertyMap_EraseByName(Word self, Word ebx_, Word a1) { return callWith<bool>(0x43D870, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline float ScenePropertyBag_GetFloatOrDefault(Word self, Word a1, Word a2) { return callFloat(0x48F5D0, self, {a1, a2}); }
 inline Object_8* MissionEntityLock_Get(Word self) { return call<Object_8*>(0x4C1570, self); }
-inline s32 Unit_LuaThisTableEntry(Word self, Word a1) { return call<s32>(0x77CD80, self, {a1}); }
-inline s32 Recon_MarkSlotDirty(Word self) { return call<s32>(0x803BA0, self); }
-inline s32 lua_key_copy(Word self, Word a1) { return call<s32>(0x884EF0, self, {a1}); }
-inline s32 variant_copy_construct(Word self, Word a1) { return call<s32>(0x886DA0, self, {a1}); }
+inline s32 Unit_LuaThisTableEntry(Word self, Word a1) { return callVia<s32>(k3_0077CD80, 0x77CD80, self, {a1}); }
+inline s32 Recon_MarkSlotDirty(Word self) { return callVia<s32>(k3_00803BA0, 0x803BA0, self); }
+inline s32 lua_key_copy(Word self, Word a1) { return callVia<s32>(k3_00884EF0, 0x884EF0, self, {a1}); }
+inline s32 variant_copy_construct(Word self, Word a1) { return callVia<s32>(k3_00886DA0, 0x886DA0, self, {a1}); }
 inline LuaObject* MissionEntity_LuaSelfObject(Word self, Word a1) { return call<LuaObject*>(0x927B40, self, {a1}); }
 inline s32 MissionEntity_CreateLuaSelfTable(Word self) { return call<s32>(0x928A00, self); }
 inline s32 MissionEntity_OnKilledLua(Word self, Word ebx_) { return callWith<s32>(0x929B60, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }

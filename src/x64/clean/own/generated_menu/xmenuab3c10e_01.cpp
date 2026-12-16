@@ -1,6 +1,7 @@
 // xmenuab3c10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuab3c10e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuab3c10e {
 namespace {
@@ -294,6 +295,15 @@ x32::Rep rows[] = {
     {0xAB56C0, "auto_menu", "function_AB56C0", GAME_MEMBER(function_AB56C0)},
     {0xAB57E0, "auto_menu", "function_AB57E0", GAME_STDCALL(function_AB57E0)},
 };
+extern "C" const x32::Fn k3a_00AB3C10 = GAME_MEMBER(GuiRecord40_Assign); extern "C" void k3_00AB3C10(x32::Cpu& c) { k3a_00AB3C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB4690 = GAME_MEMBER(GuiNamedValue_CopyConstruct); extern "C" void k3_00AB4690(x32::Cpu& c) { k3a_00AB4690(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB4720 = GAME_MEMBER(GuiNamedValueArray_Reserve); extern "C" void k3_00AB4720(x32::Cpu& c) { k3a_00AB4720(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB4A70 = GAME_STDCALL(function_AB4A70); extern "C" void k3_00AB4A70(x32::Cpu& c) { k3a_00AB4A70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB4AF0 = GAME_CDECL(function_AB4AF0); extern "C" void k3_00AB4AF0(x32::Cpu& c) { k3a_00AB4AF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB51B0 = GAME_MEMBER(GuiIconDelayedLoads_Deliver); extern "C" void k3_00AB51B0(x32::Cpu& c) { k3a_00AB51B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB5650 = GAME_CDECL(function_AB5650); extern "C" void k3_00AB5650(x32::Cpu& c) { k3a_00AB5650(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB56C0 = GAME_MEMBER(function_AB56C0); extern "C" void k3_00AB56C0(x32::Cpu& c) { k3a_00AB56C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB57E0 = GAME_STDCALL(function_AB57E0); extern "C" void k3_00AB57E0(x32::Cpu& c) { k3a_00AB57E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

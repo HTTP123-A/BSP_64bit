@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h93d2d0_types.h"
 
 namespace game::h93d2d0 {
@@ -35,13 +36,13 @@ inline float& g_F89B1C = global<float>(0xF89B1C);
 inline u8& g_F89B20 = global<u8>(0xF89B20);
 inline Ref<Object_13>& g_F8D394 = global<Ref<Object_13>>(0xF8D394);
 namespace exe {
-inline Object_9* Effect_GetName(Word self) { return call<Object_9*>(0xB172D0, self); }
+inline Object_9* Effect_GetName(Word self) { return callVia<Object_9*>(k3_00B172D0, 0xB172D0, self); }
 inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18AA0, self, {a1, a2}); }
 inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xB18AC0, self, {a1, a2, a3}); }
 inline s32 Material_RegisterFloat3Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18AE0, self, {a1, a2}); }
 inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B00, self, {a1, a2}); }
 inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(0xB18B20, self, {a1, a2}); }
-inline s32 Material_SetShaderAndClearParameters(Word self, Word a1) { return call<s32>(0xB19210, self, {a1}); }
+inline s32 Material_SetShaderAndClearParameters(Word self, Word a1) { return callVia<s32>(k3_00B19210, 0xB19210, self, {a1}); }
 inline s32 MeshObject_GetCount58(Word self) { return call<s32>(0xB72B40, self); }
 inline Object_7* MeshObject_GetElement(Word self, Word a1) { return call<Object_7*>(0xB732C0, self, {a1}); }
 inline s32 GeneratedModel_GetCurrentType() { return call<s32>(0xB74310, 0); }

@@ -1,6 +1,7 @@
 // xai9bc960e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9bc960e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9bc960e {
 namespace {
@@ -223,6 +224,12 @@ x32::Rep rows[] = {
     {0x9BD150, "auto_ai", "BotTaskMoveOnPath_StateRule", GAME_MEMBER(BotTaskMoveOnPath_StateRule)},
     {0x9BD1D0, "auto_ai", "BotTaskMoveOnPath_DebugDraw", GAME_MEMBER(BotTaskMoveOnPath_DebugDraw)},
 };
+extern "C" const x32::Fn k3a_009BC960 = GAME_MEMBER(BotStateMoveOnPathCircle_Construct); extern "C" void k3_009BC960(x32::Cpu& c) { k3a_009BC960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009BCC60 = GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStates); extern "C" void k3_009BCC60(x32::Cpu& c) { k3a_009BCC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009BCD50 = GAME_MEMBER(BotApproachMoveOnPath_ConstructWithStatesFromStream); extern "C" void k3_009BCD50(x32::Cpu& c) { k3a_009BCD50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009BCE50 = GAME_MEMBER(BotTaskMoveOnPath_Construct); extern "C" void k3_009BCE50(x32::Cpu& c) { k3a_009BCE50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009BD0B0 = GAME_MEMBER(BotApproachMoveOnPath_PathEntity); extern "C" void k3_009BD0B0(x32::Cpu& c) { k3a_009BD0B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009BD150 = GAME_MEMBER(BotTaskMoveOnPath_StateRule); extern "C" void k3_009BD150(x32::Cpu& c) { k3a_009BD150(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

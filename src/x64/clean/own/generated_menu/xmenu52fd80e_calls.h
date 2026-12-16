@@ -1,6 +1,7 @@
 // xmenu52fd80e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmenu52fd80e_types.h"
 
 namespace game::xmenu52fd80e {
@@ -44,7 +45,7 @@ inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return
 inline s32 GuiManager_ResetScreens(Word self) { return call<s32>(0xAA0F70, self); }
 inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(0xAA31F0, self, {a1}); }
 inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(0xAA5840, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return call<s32>(0xAA6BC0, self, {a1, a2}); }
+inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, 0xAA6BC0, self, {a1, a2}); }
 inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(0xAA7E00, self, {a1, a2}); }
 inline s32 LuaStateOwner_Close(Word self) { return call<s32>(0xB669A0, self); }
 inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(0xB66BD0, self); }
@@ -69,17 +70,17 @@ inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<St
 inline s32 LuaObjectVector_Tidy(Word self) { return call<s32>(0x441210, self); }
 inline s32 STL_inst(Word self, Word a1) { return call<s32>(0x44DA70, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return call<GuiManager*>(0x4C12B0, self); }
-inline s32 WideString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x4C53E0, self, {a1, a2}); }
+inline s32 WideString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004C53E0, 0x4C53E0, self, {a1, a2}); }
 inline s32 WideString_ConstructFromCString(Word self, Word a1) { return call<s32>(0x4C5E60, self, {a1}); }
 inline s32 FrontEndScreen_Destruct(Word self) { return call<s32>(0x4F71A0, self); }
 inline s32 FrontEndScreen_Register(Word self) { return call<s32>(0x4F71D0, self); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return call<s32>(0x4F83B0, self); }
 inline s32 CreditsScreen_ReadItemStyle(Word self, Word a1) { return call<s32>(0x52D9C0, self, {a1}); }
-inline s32 function_52EB00(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x52EB00, self, edx_, {a1, a2}); }
+inline s32 function_52EB00(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0052EB00, 0x52EB00, self, edx_, {a1, a2}); }
 inline s32 function_52FF10(Word self, Word a1) { return call<s32>(0x52FF10, self, {a1}); }
 inline s32 MenuPromptRecord_Destroy(Word self) { return call<s32>(0x530F90, self); }
-inline String* NativeString_ConstructByte(Word self, Word a1) { return call<String*>(0x531030, self, {a1}); }
-inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x531130, self, {a1, a2, a3}); }
+inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, 0x531030, self, {a1}); }
+inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00531130, 0x531130, self, {a1, a2, a3}); }
 inline s32 MenuPromptScreen_Refresh(Word self) { return call<s32>(0x532360, self); }
 inline s32 MenuPromptScreen_DismissSlot(Word self, Word a1) { return call<s32>(0x532A20, self, {a1}); }
 }

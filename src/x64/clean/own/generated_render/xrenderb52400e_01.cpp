@@ -1,6 +1,7 @@
 // xrenderb52400e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb52400e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb52400e {
 namespace {
@@ -434,6 +435,8 @@ x32::Rep rows[] = {
     {0xB56DE0, "auto_render", "ShaderStateList_DestroyAndReturn", GAME_MEMBER(ShaderStateList_DestroyAndReturn)},
     {0xB56EA0, "auto_render", "ShaderSampler_Destroy", GAME_MEMBER(ShaderSampler_Destroy)},
 };
+extern "C" const x32::Fn k3a_00B52550 = GAME_MEMBER(RenderServiceTextureHelper_Construct); extern "C" void k3_00B52550(x32::Cpu& c) { k3a_00B52550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B56DE0 = GAME_MEMBER(ShaderStateList_DestroyAndReturn); extern "C" void k3_00B56DE0(x32::Cpu& c) { k3a_00B56DE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

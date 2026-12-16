@@ -1,6 +1,7 @@
 // xmission8f8610e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xmission8f8610e_types.h"
 
 namespace game::xmission8f8610e {
@@ -55,16 +56,16 @@ inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(0xB6A020, s
 inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
 inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(0x4134F0, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 NativeString_Duplicate(Word self) { return call<s32>(0x438E40, self); }
-inline s32 construct_borrowed_cstring_key(Word self, Word a1) { return call<s32>(0x438F80, self, {a1}); }
-inline s32 transfer_cstring_key(Word self, Word a1) { return call<s32>(0x438FE0, self, {a1}); }
-inline s32 destroy_cstring_key(Word self) { return call<s32>(0x439000, self); }
+inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, 0x438E40, self); }
+inline s32 construct_borrowed_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438F80, 0x438F80, self, {a1}); }
+inline s32 transfer_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438FE0, 0x438FE0, self, {a1}); }
+inline s32 destroy_cstring_key(Word self) { return callVia<s32>(k3_00439000, 0x439000, self); }
 inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(0x694A60, self, edx_); }
-inline s32 find_robot_config(Word self) { return call<s32>(0x900AF0, self); }
+inline s32 find_robot_config(Word self) { return callVia<s32>(k3_00900AF0, 0x900AF0, self); }
 inline s32 STL_robot_registry_insert_unique(Word self, Word a1, Word a2) { return call<s32>(0x901210, self, {a1, a2}); }
 inline s32 register_robot_config(Word self, Word edx_) { return callRegisters<s32>(0x9013D0, self, edx_); }
-inline s32 function_9063C0(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x9063C0, self, edx_, {a1, a2}); }
-inline s32 function_9076B0(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x9076B0, self, edx_, {a1}); }
-inline s32 function_907750(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x907750, self, edx_, {a1, a2}); }
+inline s32 function_9063C0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009063C0, 0x9063C0, self, edx_, {a1, a2}); }
+inline s32 function_9076B0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_009076B0, 0x9076B0, self, edx_, {a1}); }
+inline s32 function_907750(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00907750, 0x907750, self, edx_, {a1, a2}); }
 }
 }

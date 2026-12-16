@@ -1,5 +1,6 @@
 // part_kinds.cpp - the kinds of parts an effect can have: their beginning, their end, and the parts they make.
 #include "effect_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace effects {
 void PartKind::construct(u32 itsTable) {
@@ -211,6 +212,11 @@ x32::Rep rows[] = {
     {0x871BA0, "effect_part_kinds", "effectByName", GAME_REGISTERS(effectByName)},
     {0x871CA0, "effect_part_kinds", "destroyLoadedSystem", GAME_MEMBER(destroyLoadedSystem)},
 };
+extern "C" const x32::Fn k3a_0086B7E0 = GAME_MEMBER(destroyPartKind); extern "C" void k3_0086B7E0(x32::Cpu& c) { k3a_0086B7E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0086B870 = GAME_MEMBER(setIdentity); extern "C" void k3_0086B870(x32::Cpu& c) { k3a_0086B870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0086CDB0 = GAME_MEMBER(copyLightning); extern "C" void k3_0086CDB0(x32::Cpu& c) { k3a_0086CDB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00870CD0 = GAME_REGISTERS(effectByNumber); extern "C" void k3_00870CD0(x32::Cpu& c) { k3a_00870CD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00871BA0 = GAME_REGISTERS(effectByName); extern "C" void k3_00871BA0(x32::Cpu& c) { k3a_00871BA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

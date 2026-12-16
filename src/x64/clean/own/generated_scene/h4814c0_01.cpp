@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h4814c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4814c0 {
 namespace {
@@ -15,6 +16,7 @@ void SceneEntityLayers_ResetAll(SceneEntityLayers* self) {
 x32::Rep rows[] = {
     {0x4814C0, "auto_scene", "SceneEntityLayers_ResetAll", GAME_MEMBER(SceneEntityLayers_ResetAll)},
 };
+extern "C" const x32::Fn k3a_004814C0 = GAME_MEMBER(SceneEntityLayers_ResetAll); extern "C" void k3_004814C0(x32::Cpu& c) { k3a_004814C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

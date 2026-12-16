@@ -1,6 +1,8 @@
 // director_types.h - the orders of a ship, plane or fort ("weapon director" in the game's files): a queue of up to ten, and one that goes before the queue.
 #pragma once
 #include "director_calls.h"
+#include "../../shared/limits.h"
+#include "../object_kinds.h"
 #include <cmath>
 #include <cstddef>
 
@@ -54,7 +56,8 @@ FIELD_AT(Entity, side, 0x54); FIELD_AT(Entity, isDead, 0x5D); FIELD_AT(Entity, i
 FIELD_AT(Entity, isSteeredByHand, 0x184); FIELD_AT(Entity, formation, 0x284); FIELD_AT(Entity, unitClass, 0x538); FIELD_AT(Entity, navigator, 0x73C);
 FIELD_AT(Entity, pathFinder, 0x740); FIELD_AT(Entity, cruiseThrust, 0x980); FIELD_AT(Entity, length, 0x9C8);
 
-enum Kind { kUnit = 2, kShip = 6, kMayNotMove = 9, kMayNotFire = 11, kBase = 0x1C, kAlwaysATarget = 0x41 };                  // the last four: ?
+enum Kind { kEntity = kinds::kInWorld2, kShip = kinds::kShip, kMayNotMove = 9, kMayNotFire = 11, kBase = 0x1C, kAlwaysATarget = 0x41 };   // the last four: ?
+// kEntity was "kUnit": every thing in the world answers 2 (bombs too, ../object_kinds.h); units are 5
 inline bool isKind(const Entity* e, Kind kind) { return callVirtual<bool>(e, 23, {kind}); }
 inline float speedOf(const Entity* e) { return callVirtualFloat(e, 20); }
 inline const Vec3& positionOf(Entity* e) { return *call<const Vec3*>(calls::kWorldPosition, e); }
@@ -105,7 +108,7 @@ struct TargetWatcher { u32 table, unknown04[3]; u8 unknown10, unknown11[3]; Ref<
 enum Active { kNothing = 0, kQueue = 1, kOverride = 2 };
 enum Stage { kRuns = 0, kWaitsForNext = 1, kDone = 2 };
 struct Director {
-    static constexpr int kSlots = 10;
+    static constexpr int kSlots = game::limits::kOrdersInQueue;
 
     u32 table;
     u8 unknown04[0x18];

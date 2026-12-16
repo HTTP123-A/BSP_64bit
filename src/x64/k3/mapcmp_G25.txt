@@ -1,0 +1,25 @@
+objects with symbols: old 3900, new 3901
+only old: ['clean:actuator.obj', 'clean:ai_captain_attacks.obj', 'clean:ai_captain_gun_fight.obj', 'clean:ai_captain_landing.obj', 'clean:ai_captain_moves.obj', 'clean:ai_clean.obj', 'clean:ai_clean_flight.obj', 'clean:ai_command_ticks.obj', 'clean:ai_commands.obj', 'clean:ai_formation.obj', 'clean:ai_group.obj', 'clean:ai_group_orders.obj', 'clean:ai_gun_ring.obj', 'clean:ai_judgement.obj', 'clean:ai_party_brain.obj', 'clean:ai_path_nodes.obj', 'clean:ai_planner.obj', 'clean:ai_planners.obj', 'clean:ai_powerup_choice.obj', 'clean:ai_score_list.obj', 'clean:ai_ship_neighbours.obj', 'clean:ai_ship_steering.obj', 'clean:ai_spawn_choice.obj', 'clean:ai_squadron_targets.obj', 'clean:ai_submarine_attack.obj', 'clean:ai_tasks.obj', 'clean:ai_unit_values.obj', 'clean:anim_cpp.obj', 'clean:app_core.obj', 'clean:audio_port.obj', 'clean:b8_entry.obj', 'clean:b8_entry2.obj', 'clean:b8_fixed.obj', 'clean:b8_jobs.obj', 'clean:b8_patched.obj', 'clean:b8_ported.obj', 'clean:ballistic.obj', 'clean:camera64.obj', 'clean:camera_input.obj', 'clean:camera_node.obj']
+only new: ['clean_k3:actuator.obj', 'clean_k3:ai_captain_attacks.obj', 'clean_k3:ai_captain_gun_fight.obj', 'clean_k3:ai_captain_landing.obj', 'clean_k3:ai_captain_moves.obj', 'clean_k3:ai_clean.obj', 'clean_k3:ai_clean_flight.obj', 'clean_k3:ai_command_ticks.obj', 'clean_k3:ai_commands.obj', 'clean_k3:ai_formation.obj', 'clean_k3:ai_group.obj', 'clean_k3:ai_group_orders.obj', 'clean_k3:ai_gun_ring.obj', 'clean_k3:ai_judgement.obj', 'clean_k3:ai_party_brain.obj', 'clean_k3:ai_path_nodes.obj', 'clean_k3:ai_planner.obj', 'clean_k3:ai_planners.obj', 'clean_k3:ai_powerup_choice.obj', 'clean_k3:ai_score_list.obj', 'clean_k3:ai_ship_neighbours.obj', 'clean_k3:ai_ship_steering.obj', 'clean_k3:ai_spawn_choice.obj', 'clean_k3:ai_squadron_targets.obj', 'clean_k3:ai_submarine_attack.obj', 'clean_k3:ai_tasks.obj', 'clean_k3:ai_unit_values.obj', 'clean_k3:anim_cpp.obj', 'clean_k3:app_core.obj', 'clean_k3:audio_port.obj', 'clean_k3:b8_entry.obj', 'clean_k3:b8_entry2.obj', 'clean_k3:b8_fixed.obj', 'clean_k3:b8_jobs.obj', 'clean_k3:b8_patched.obj', 'clean_k3:b8_ported.obj', 'clean_k3:ballistic.obj', 'clean_k3:camera64.obj', 'clean_k3:camera_input.obj', 'clean_k3:camera_node.obj']
+same object, other symbol count: 8
+  libucrt:acosf.obj 31 -> 37
+  libucrt:asinf.obj 31 -> 25
+  libucrt:atan.obj 32 -> 34
+  libucrt:atan2.obj 65 -> 58
+  libucrt:atan2f.obj 31 -> 36
+  libucrt:atof.obj 80 -> 127
+  libucrt:strtod.obj 133 -> 86
+  replace.obj 899 -> 900
+symbols: old 1026762 new 1034828
+  .text$mn                   89438496 ->     89966768  +528272
+  .text$00                   15204352 ->     15204352  +0
+  .xdata                      4226272 ->      4354688  +128416
+  .bss                        3274236 ->      3274252  +16
+  .rdata                      3227568 ->      3230528  +2960
+  .pdata                      2932968 ->      2982744  +49776
+  .text$di                    1400272 ->      1400272  +0
+  .data                       1240800 ->      1240736  -64
+  .tls$                        402032 ->       402096  +64
+  .rdata$voltmd                374568 ->       374580  +12
+  .text$x                      166032 ->       166064  +32
+  .text$yd                      69678 ->        69669  -9

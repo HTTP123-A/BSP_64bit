@@ -1,6 +1,7 @@
 // xcamera_and_input432750e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_input432750e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xcamera_and_input432750e {
@@ -795,6 +796,9 @@ x32::Rep rows[] = {
     {0x4B4820, "auto_camera_and_input", "RenderCameraUpdateJob_Run", GAME_STDCALL(RenderCameraUpdateJob_Run)},
     {0x4BC410, "auto_camera_and_input", "Game_SetCameraMover", enter_4BC410},
 };
+extern "C" const x32::Fn k3a_00432E60 = GAME_MEMBER(CameraMover_SetTargetAndMode); extern "C" void k3_00432E60(x32::Cpu& c) { k3a_00432E60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00445790 = GAME_MEMBER(WeatherConfig_ApplyCameraShake); extern "C" void k3_00445790(x32::Cpu& c) { k3a_00445790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0048E330 = GAME_MEMBER(function_48E330); extern "C" void k3_0048E330(x32::Cpu& c) { k3a_0048E330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

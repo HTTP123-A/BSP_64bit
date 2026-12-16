@@ -1,6 +1,7 @@
 // xmenuacb380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuacb380e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuacb380e {
 namespace {
@@ -426,6 +427,12 @@ x32::Rep rows[] = {
     {0xAD0290, "auto_menu", "GuiFrameBox_DescribeProperties", GAME_MEMBER(GuiFrameBox_DescribeProperties)},
     {0xAD0C60, "auto_menu", "GuiRecord2C_CopyConstruct", GAME_MEMBER(GuiRecord2C_CopyConstruct)},
 };
+extern "C" const x32::Fn k3a_00ACB380 = GAME_MEMBER(function_ACB380); extern "C" void k3_00ACB380(x32::Cpu& c) { k3a_00ACB380(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ACB870 = GAME_MEMBER(function_ACB870); extern "C" void k3_00ACB870(x32::Cpu& c) { k3a_00ACB870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ACB9B0 = GAME_MEMBER(GuiGrid_SetCellCount); extern "C" void k3_00ACB9B0(x32::Cpu& c) { k3a_00ACB9B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ACC8A0 = GAME_MEMBER(GuiModel_SetupMaterialConstants); extern "C" void k3_00ACC8A0(x32::Cpu& c) { k3a_00ACC8A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ACCCF0 = GAME_MEMBER(GuiModel_LoadModel); extern "C" void k3_00ACCCF0(x32::Cpu& c) { k3a_00ACCCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD0C60 = GAME_MEMBER(GuiRecord2C_CopyConstruct); extern "C" void k3_00AD0C60(x32::Cpu& c) { k3a_00AD0C60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

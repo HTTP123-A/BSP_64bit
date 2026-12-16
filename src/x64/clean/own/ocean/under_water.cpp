@@ -1,5 +1,6 @@
 // under_water.cpp - what the camera sees below the surface: shafts of light that come and go, and floating dust.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ocean {
 namespace {
@@ -317,6 +318,7 @@ x32::Rep rows[] = {
     {0xBA42A0, "ocean_under_water", "destructDust", GAME_MEMBER(destructDust)},
     {0xBA44F0, "ocean_under_water", "initializeDust", GAME_MEMBER(initializeDust)},
 };
+extern "C" const x32::Fn k3a_004C62A0 = GAME_MEMBER(constructSettings); extern "C" void k3_004C62A0(x32::Cpu& c) { k3a_004C62A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ocean

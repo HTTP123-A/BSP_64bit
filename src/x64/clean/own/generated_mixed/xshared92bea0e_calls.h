@@ -1,6 +1,7 @@
 // xshared92bea0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xshared92bea0e_types.h"
 
 namespace game::xshared92bea0e {
@@ -15,7 +16,7 @@ inline s32 function_A51E70(Word a1) { return call<s32>(0xA51E70, 0, {a1}); }
 inline s32 function_A529D0(Word self, Word a1) { return call<s32>(0xA529D0, self, {a1}); }
 inline bool function_A53210(Word self) { return call<bool>(0xA53210, self); }
 inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
-inline float members_resource_usage_for_player(Word self, Word a1) { return callFloat(0x946870, self, {a1}); }
-inline s32 function_94CC50(Word self) { return call<s32>(0x94CC50, self); }
+inline float members_resource_usage_for_player(Word self, Word a1) { return callFloatVia(k3_00946870, 0x946870, self, {a1}); }
+inline s32 function_94CC50(Word self) { return callVia<s32>(k3_0094CC50, 0x94CC50, self); }
 }
 }

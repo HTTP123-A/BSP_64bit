@@ -1,6 +1,7 @@
 // xscenebef590e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebef590e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebef590e {
 namespace {
@@ -174,6 +175,14 @@ x32::Rep rows[] = {
     {0xBF0360, "auto_scene", "StreamWriter_WriteFloatAndDebit", GAME_MEMBER(StreamWriter_WriteFloatAndDebit)},
     {0xBF03B0, "auto_scene", "StreamWriter_WriteBytesAndDebit", GAME_MEMBER(StreamWriter_WriteBytesAndDebit)},
 };
+extern "C" const x32::Fn k3a_00BEF6D0 = GAME_MEMBER(MemoryStream_CreateFromBacking); extern "C" void k3_00BEF6D0(x32::Cpu& c) { k3a_00BEF6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BEF750 = GAME_MEMBER(Stream_ConvertToMemory); extern "C" void k3_00BEF750(x32::Cpu& c) { k3a_00BEF750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BEF840 = GAME_MEMBER(Stream_CopyRangeToMemory); extern "C" void k3_00BEF840(x32::Cpu& c) { k3a_00BEF840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF02C0 = GAME_MEMBER(StreamWrapper_ReadFloatAndAccount); extern "C" void k3_00BF02C0(x32::Cpu& c) { k3a_00BF02C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF0340 = GAME_MEMBER(StreamWriter_WriteDwordAndDebit); extern "C" void k3_00BF0340(x32::Cpu& c) { k3a_00BF0340(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF0360 = GAME_MEMBER(StreamWriter_WriteFloatAndDebit); extern "C" void k3_00BF0360(x32::Cpu& c) { k3a_00BF0360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF03B0 = GAME_MEMBER(StreamWriter_WriteBytesAndDebit); extern "C" void k3_00BF03B0(x32::Cpu& c) { k3a_00BF03B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BEF610 = GAME_MEMBER(MemoryStream_GetData); extern "C" void k3_00BEF610(x32::Cpu& c) { k3a_00BEF610(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

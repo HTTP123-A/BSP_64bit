@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h992180_types.h"
 
 namespace game::h992180 {
@@ -12,7 +13,7 @@ constexpr u32 kText_s = 0xCEB484;   // "%s"
 constexpr u32 kImport_RegQueryValueExA = 0xCE200C;   // import
 constexpr u32 kLocalMachine = 0x80000002;   // HKEY_LOCAL_MACHINE
 namespace exe {
-inline s32 function_991910(Word self, Word a1, Word a2) { return call<s32>(0x991910, self, {a1, a2}); }
+inline s32 function_991910(Word self, Word a1, Word a2) { return callVia<s32>(k3_00991910, 0x991910, self, {a1, a2}); }
 template <class... A> s32 sprintf(A... a) { return call<s32>(0xBF7A6A, 0, {Word(a)...}); }
 inline s32 strstr(Word a1, Word a2) { return call<s32>(0xBF9440, 0, {a1, a2}); }
 inline bool function_54AA40(Word self) { return call<bool>(0x54AA40, self); }

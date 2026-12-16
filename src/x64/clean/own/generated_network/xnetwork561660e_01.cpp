@@ -1,6 +1,7 @@
 // xnetwork561660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork561660e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork561660e {
 namespace {
@@ -340,6 +341,15 @@ x32::Rep rows[] = {
     {0x562C10, "auto_network", "function_562C10", GAME_CDECL(function_562C10)},
     {0x562C50, "auto_network", "function_562C50", GAME_CDECL(function_562C50)},
 };
+extern "C" const x32::Fn k3a_005617C0 = GAME_MEMBER(LeaderboardRow_Destroy); extern "C" void k3_005617C0(x32::Cpu& c) { k3a_005617C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00561860 = GAME_MEMBER(LeaderboardsScreen_MoveSelection); extern "C" void k3_00561860(x32::Cpu& c) { k3a_00561860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00561AD0 = GAME_MEMBER(LeaderboardsScreen_SyncSelection); extern "C" void k3_00561AD0(x32::Cpu& c) { k3a_00561AD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00561BE0 = GAME_MEMBER(LeaderboardsScreen_RefreshFilterLabel); extern "C" void k3_00561BE0(x32::Cpu& c) { k3a_00561BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00562490 = GAME_MEMBER(LeaderboardRow_CopyConstruct); extern "C" void k3_00562490(x32::Cpu& c) { k3a_00562490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005625A0 = GAME_MEMBER(LeaderboardRow_Assign); extern "C" void k3_005625A0(x32::Cpu& c) { k3a_005625A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00562BA0 = GAME_STDCALL(function_562BA0); extern "C" void k3_00562BA0(x32::Cpu& c) { k3a_00562BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00562C10 = GAME_CDECL(function_562C10); extern "C" void k3_00562C10(x32::Cpu& c) { k3a_00562C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00562C50 = GAME_CDECL(function_562C50); extern "C" void k3_00562C50(x32::Cpu& c) { k3a_00562C50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

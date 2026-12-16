@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h78d3d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h78d3d0 {
 namespace {
@@ -27,6 +28,7 @@ Vec3* water_surface_normal(GameWorld* self, Vec3* to, float x, float z) {
 x32::Rep rows[] = {
     {0x78D3D0, "auto_render", "water_surface_normal", GAME_MEMBER(water_surface_normal)},
 };
+extern "C" const x32::Fn k3a_0078D3D0 = GAME_MEMBER(water_surface_normal); extern "C" void k3_0078D3D0(x32::Cpu& c) { k3a_0078D3D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

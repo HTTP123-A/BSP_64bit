@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h689310_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h689310 {
 namespace {
@@ -59,6 +60,7 @@ void MultiMenu_RefreshOnlinePlayerList() {
 x32::Rep rows[] = {
     {0x689310, "auto_network", "MultiMenu_RefreshOnlinePlayerList", GAME_STDCALL(MultiMenu_RefreshOnlinePlayerList)},
 };
+extern "C" const x32::Fn k3a_00689310 = GAME_STDCALL(MultiMenu_RefreshOnlinePlayerList); extern "C" void k3_00689310(x32::Cpu& c) { k3a_00689310(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

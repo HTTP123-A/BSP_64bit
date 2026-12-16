@@ -1,6 +1,7 @@
 // calls_setup.h - the functions of the game behind setup.cpp: loading, classes, light and weather, message maps, powerups, saved scores.
 #pragma once
 #include "calls_screens.h"
+#include "../shared/limits.h"
 
 namespace script {
 // ---- loading
@@ -28,7 +29,7 @@ inline void showSafeZone() {
 inline const char* region() { return cdecl_<const char*, 0x439100>(); }
 
 // ---- classes of units
-using PerClass = int32_t[0x800];
+using PerClass = int32_t[game::limits::kUnitClasses];                                                   // shared/limits.h
 struct ClassList {                                                                                        // each loaded class has a place in the list
     union {
         FIELD(0x04, Ref<game::Counted<game::CountedObject>>, loaded);
@@ -37,6 +38,7 @@ struct ClassList {                                                              
         FIELD(0x2010, PerClass, usedInstead);                                                               // by number of the class: itself, or the class that replaces it
     };
 };
+static_assert(0x10 + sizeof(PerClass) == 0x2010, "ClassList layout of the game: limits::kUnitClasses is fixed by it");
 inline ClassList* classList() { return cdecl_<ClassList*, 0x437F50>(); }
 inline void growClassList(ClassList* list, int32_t count) { thiscall<void, 0x437BD0>(&list->loaded, count); }
 inline void needClassFor(int32_t number, int32_t side) { fastcall<void, 0x95BA60>(ptr<void>(static_cast<uint32_t>(number)), static_cast<uint32_t>(side)); }

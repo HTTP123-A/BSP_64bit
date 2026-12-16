@@ -1,5 +1,6 @@
 // list_parts.h - a list of rows (GuiListbox). A row is a widget; its userData says what it stands for.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "widget_parts.h"
 
 namespace menu {
@@ -33,6 +34,6 @@ inline void choose(ListBox* w, Rows::Node* node) { setRef(w->chosenIn, &w->rows)
 inline void chooseNone(ListBox* w) { choose(w, w->rows.head.get()); }
 inline Widget* chosenRow(const ListBox* w) { return w->chosen.address == w->rows.head.address ? nullptr : w->chosen->value.get(); }
 inline void redrawRows(ListBox* w) { callVirtual(w, 32, {0}); }
-inline void lookOfRow(ListBox* w, Rows::Node* node, RowLook look) { call(0xA9BA90, w, {&w->rows, node, look}); }
+inline void lookOfRow(ListBox* w, Rows::Node* node, RowLook look) { callVia<u32>(k3_00A9BA90, 0xA9BA90, w, {&w->rows, node, look}); }
 inline Widget* highlightOf(const ListBox* w) { return call<Widget*>(0xAA0F50, guiManager(), {w->highlightNumber}); }
 }  // namespace menu

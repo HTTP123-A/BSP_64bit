@@ -51,3 +51,13 @@ Order: G6.1, then G6.2 (independent, both small), G6.3 last (blockers below).
   (pulled renderer members: r4core.obj, ocean_host.obj). Most are the ocean code `bspo::` (x_ocean_scalar/sse2/avx2 of clean, from BSP_SRC 25d6bca,
   vs the renderer's from src32 05203d8) plus `r4::AlignUp`, `fp::SlotOffset`, CRT-like inlines. Before G6.3: one copy of the ocean code (same
   version and flags for both users) or the renderer's code in its own namespace; plus the device-lost reset above.
+
+## Cleanup after the proof (branch `g6clean`, on top of g2d; merge only after the Lenovo gate of the G6 package)
+One path, no switches:
+- `package/start.cpp` and `boot/high.cpp` removed. Their work lives in `boot/launcher.cpp`: one helper `high_attributes()` for the second process; player start
+  = `launcher_main` (checks, ini files, logs, message box), test start with a paths file = `start_high` (only the second start, as high.cpp did).
+- `exe=`: ignored by boot.exe (one log line if a test still writes it); the game image always comes from the resource. `load_image(path)` keeps a file path
+  only for the test programs (clean/tests, tests/d3d9) that link runtime/rt.cpp without boot.exe.
+- `/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup` (build.py): no console window; `FreeConsole()` removed. Tests that redirect stdout keep their output.
+- Renderer: linked only; `static_renderer=` and `lib=` no longer apply to boot.exe. `bsp_r4.dll` is still built for replay.exe (tools), not packaged.
+- Packages: `tools/build/pack_player.py` / `bspx pack --player` only the G6 layout; `src/x64/package/make_package.py` makes the same layout.

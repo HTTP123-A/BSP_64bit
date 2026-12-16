@@ -1,6 +1,7 @@
 // xscene4f2410e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4f2410e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4f2410e {
 namespace {
@@ -259,6 +260,11 @@ x32::Rep rows[] = {
     {0x4F6900, "auto_scene", "function_4F6900", GAME_CDECL(function_4F6900)},
     {0x4F6A70, "auto_scene", "function_4F6A70", GAME_CDECL(function_4F6A70)},
 };
+extern "C" const x32::Fn k3a_004F2410 = GAME_MEMBER(LandConvoy_Construct); extern "C" void k3_004F2410(x32::Cpu& c) { k3a_004F2410(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F4C60 = GAME_STDCALL(Geometry_NormalizedSignedAngle2D); extern "C" void k3_004F4C60(x32::Cpu& c) { k3a_004F4C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F5D10 = GAME_STDCALL(function_4F5D10); extern "C" void k3_004F5D10(x32::Cpu& c) { k3a_004F5D10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F6900 = GAME_CDECL(function_4F6900); extern "C" void k3_004F6900(x32::Cpu& c) { k3a_004F6900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F6A70 = GAME_CDECL(function_4F6A70); extern "C" void k3_004F6A70(x32::Cpu& c) { k3a_004F6A70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

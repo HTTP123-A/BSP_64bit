@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h7b9590_types.h"
 
 namespace game::h7b9590 {
@@ -9,6 +10,6 @@ inline u32& g_modState = global<u32>(0x1230100);
 inline u8& g_modFlag = global<u8>(0x1230120);
 namespace exe {
 inline s32 Mod_unitGone() { return call<s32>(0x12527F3, 0); }
-inline s32 UnitGameObject_OnKilledClearSceneHandle(Word self) { return call<s32>(0x951FB0, self); }
+inline s32 UnitGameObject_OnKilledClearSceneHandle(Word self) { return callVia<s32>(k3_00951FB0, 0x951FB0, self); }
 }
 }

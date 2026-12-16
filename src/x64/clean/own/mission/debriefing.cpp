@@ -1,5 +1,6 @@
 // debriefing.cpp - the lists of objectives that the screen after a mission shows, read from the table Mission.Objectives of the scripts.
 #include "script_value.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -80,6 +81,7 @@ x32::Rep rows[] = {
     {0x627960, "mission_debriefing", "listObjectives", GAME_CDECL(listObjectives)},
     {0x626930, "mission_debriefing", "startFresh", GAME_MEMBER(startFresh)},
 };
+extern "C" const x32::Fn k3a_00626930 = GAME_MEMBER(startFresh); extern "C" void k3_00626930(x32::Cpu& c) { k3a_00626930(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

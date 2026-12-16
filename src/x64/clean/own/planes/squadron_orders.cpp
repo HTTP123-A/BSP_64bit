@@ -1,5 +1,6 @@
 // squadron_orders.cpp - a squadron and the world around it: which orders it takes, leaving the map, its ship or airfield, the way out of the hangar.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -237,6 +238,9 @@ x32::Rep rows[] = {
     {0x7F1CA0, "planes_orders", "returnPlane", GAME_MEMBER(returnPlane)},
     {0x7F1F00, "planes_orders", "stepLaunch", GAME_MEMBER(stepLaunch)},
 };
+extern "C" const x32::Fn k3a_007EEE50 = GAME_MEMBER(askForLeader); extern "C" void k3_007EEE50(x32::Cpu& c) { k3a_007EEE50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EFB60 = GAME_MEMBER(endLanding); extern "C" void k3_007EFB60(x32::Cpu& c) { k3a_007EFB60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007F1C00 = GAME_MEMBER(setHome); extern "C" void k3_007F1C00(x32::Cpu& c) { k3a_007F1C00(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

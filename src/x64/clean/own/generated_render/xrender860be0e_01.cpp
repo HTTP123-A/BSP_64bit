@@ -1,6 +1,7 @@
 // xrender860be0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender860be0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrender860be0e {
 namespace {
@@ -313,6 +314,9 @@ x32::Rep rows[] = {
     {0x98D9C0, "auto_render", "function_98D9C0", GAME_MEMBER(function_98D9C0)},
     {0x98DAF0, "auto_render", "function_98DAF0", GAME_MEMBER(function_98DAF0)},
 };
+extern "C" const x32::Fn k3a_008D4750 = GAME_MEMBER(IntPairVector_Reserve); extern "C" void k3_008D4750(x32::Cpu& c) { k3a_008D4750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098D9C0 = GAME_MEMBER(function_98D9C0); extern "C" void k3_0098D9C0(x32::Cpu& c) { k3a_0098D9C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0098DAF0 = GAME_MEMBER(function_98DAF0); extern "C" void k3_0098DAF0(x32::Cpu& c) { k3a_0098DAF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

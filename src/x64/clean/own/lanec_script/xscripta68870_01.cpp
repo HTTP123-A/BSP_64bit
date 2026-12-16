@@ -536,7 +536,7 @@ s32 luaU_dump(s32 value, Object_29* object, s32 arg1, s32 arg2, s32 arg3) {
     local.field_C = arg3;
     local.field_10 = 0;
     exe::luaU_header(&local.field_14);
-    if (local.field_10 == 0) local.field_10 = call<s32>(u32(local.field_4), local.field_0, {12, local.field_8});
+    if (local.field_10 == 0) local.field_10 = callRegisters<s32>(u32(local.field_4), local.field_0, &local.field_14, {12, local.field_8});     // lua_Writer(L, p, size, ud) is __fastcall: the header in edx
     exe::DumpFunction(object, 0, &local);
     return local.field_10;
 }

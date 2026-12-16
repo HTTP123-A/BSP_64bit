@@ -59,7 +59,7 @@ Stream* copyVertices(Stream* self) {
 }
 void setIndices(Mesh* self, Stream* stream) { if (self->indices.get() != stream) self->indices.set(stream); }
 void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the count, the name of the layout, the bytes
-    constexpr u32 kReadBytes = 0xBE9A20, kSetStream = 0xB73BB0, kOftenWritten = 1;
+    constexpr u32 kReadBytes = 0xBE9A20, kOftenWritten = 1;
     const s32 count = static_cast<s32>(readCount(file));
     OwnedString name;
     file->readText(name);
@@ -72,12 +72,12 @@ void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the
     if (!place || sameName(name, "rope.mvfm")) file->skip();              // a rope has more bytes than its layout says
     if (!stream) return;
     callVirtual(stream, kUnlockVertices);
-    if (mesh->vertexStreams < static_cast<s32>(std::size(mesh->vertices))) call(kSetStream, mesh, {mesh->vertexStreams, stream});                                      // the exe wrote over the count
+    mesh_streams::put(mesh, mesh->vertexStreams, stream);                 // past limits::kMaxVertexStreams: logged and left out (the exe wrote over the count)
     letGo(reinterpret_cast<ResourceItem*>(stream));
 }
 void readPackedLayout(void*, Mesh* mesh, NodeFile* file) {                // how the numbers of the last stream were made smaller
     constexpr u32 kElements = 0xB47900, kReadBytes = 0xBE9A20, kSetPacking = 0xB61D90, kBytesOfElement = 32;
-    Stream* stream = mesh->vertexStreams > 0 ? mesh->vertices[mesh->vertexStreams - 1].get() : nullptr;
+    auto* stream = mesh->vertexStreams > 0 ? static_cast<Stream*>(mesh_streams::at(mesh, mesh->vertexStreams - 1)) : nullptr;
     if (!stream) return file->skip();
     const u32 bytes = call(kElements, callVirtual(stream, kVertexLayout)) * kBytesOfElement;
     void* packing = allocate(bytes);
@@ -159,7 +159,8 @@ void findSphere(Mesh* self) {                                             // aro
     if (self->sphereKnown) return;
     Box size{{kFarOut, kFarOut, kFarOut}, {-kFarOut, -kFarOut, -kFarOut}};
     for (s32 i = 0; i < self->vertexStreams; ++i) {
-        Stream* stream = self->vertices[i].get();
+        auto* stream = static_cast<Stream*>(mesh_streams::at(self, i));
+        if (!stream) continue;
         const u32 layout = callVirtual(stream, kVertexLayout);
         if (call(kVertexPartType, layout, {kPosition, 0}) != kThreeFloats) continue;
         const s32 offset = call<s32>(kStreamPartOffset, layout, {kPosition, 0}), bytes = bytesOfVertex(layout);
@@ -172,6 +173,60 @@ void findSphere(Mesh* self) {                                             // aro
     const Vec3 half{(size.high.x - size.low.x) * 0.5f, (size.high.y - size.low.y) * 0.5f, (size.high.z - size.low.z) * 0.5f};
     self->sphere = {{size.low.x + half.x, size.low.y + half.y, size.low.z + half.z}, std::sqrt(half.x * half.x + half.y * half.y + half.z * half.z)};
     self->sphereKnown = 1;
+}
+
+// ---- end and copy (0xB73E60, 0xB73F50: they walked the stream slots by the count, so they had to become C++ for limits::kMaxVertexStreams)
+template <class T> void release(Counted<T>& place) { place.set(nullptr); }
+void destructMesh(Mesh* self) {
+    self->table = kMeshTable;
+    release(self->indices);
+    mesh_streams::releaseAll(self);
+    call(kForgetMeshSections, self);
+    call(kStringArrayResize, &self->weightMaps, {0});
+    call(kFreeMemory, 0, {self->weightMaps.items});
+    call(kSectionArrayResize, &self->sections, {0});
+    call(kFreeMemory, 0, {self->sections.items});
+    self->table = kCountedTable;
+    call(kEndCounted, self);
+}
+void copyMesh(const Mesh* self, Mesh* to, u32 flags) {                    // into a mesh just made; flags: MeshCopy, a part that is not copied is shared
+    to->lodValue = self->lodValue;
+    copyLevels(&MeshLevels::of(to), &MeshLevels::of(const_cast<Mesh*>(self)));
+    if (flags & kCopyIndices) {
+        if (self->indices) {
+            Stream* copy = copyIndices(self->indices.get());
+            setIndices(to, copy);
+            letGo(copy);
+        } else release(to->indices);
+    } else to->indices.set(self->indices.get());
+    for (s32 i = 0; i < self->vertexStreams; ++i) {
+        auto* stream = static_cast<Stream*>(mesh_streams::at(self, i));
+        if (flags & kCopyVertices) {
+            Stream* copy = stream ? copyVertices(stream) : nullptr;
+            mesh_streams::put(to, i, copy);
+            letGo(copy);
+        } else mesh_streams::put(to, i, stream);
+    }
+    for (s32 k = 0; k < self->sections.count; ++k) {
+        void* memory = call<void*>(kTakeSection, 0x60);
+        Section* section = memory ? copySection(static_cast<Section*>(memory), self->sections[k].get()) : nullptr;
+        if (!section) continue;                                           // the exe went on with a null section and crashed
+        if (flags & kCopyMaterials) {
+            void* place = call<void*>(kTakeMaterial, 0x110);
+            auto* material = place ? call<CountedObject*>(kCopyMaterial, place, {section->material.get()}) : nullptr;
+            call(kSetSectionMaterial, section, {material});
+            letGo(material);
+        }
+        appendSection(to, section);
+        letGo(reinterpret_cast<CountedObject*>(section));
+    }
+    to->sphereKnown = self->sphereKnown;
+    if (self->sphereKnown) to->sphere = self->sphere;
+    to->boxKnown = self->boxKnown;
+    if (self->boxKnown) to->box = self->box;
+    call(kStringArrayResize, &to->weightMaps, {0});
+    call(kStringArrayReserve, &to->weightMaps, {self->weightMaps.count});
+    for (s32 i = 0; i < self->weightMaps.count; ++i) call(kStringArrayAppend, &to->weightMaps, {&self->weightMaps[i]});
 }
 
 // ---- the item of a model file that holds a mesh
@@ -208,6 +263,8 @@ x32::Rep rows[] = {
     ROW(0xB73C60, "appendSection", appendSection)
     ROW(0xB73D50, "appendWeightMap", appendWeightMap)
     ROW(0xB734D0, "findSphere", findSphere)
+    ROW(0xB73E60, "destructMesh", destructMesh)
+    ROW(0xB73F50, "copyMesh", copyMesh)
     ROW(0xB93980, "constructItem", constructItem<0xD6375C>)
     ROW(0xB93A00, "constructItem", constructItem<0xD63780>)
     ROW(0xB939C0, "isItemKind", isItemKind<0x1090454>)

@@ -7,11 +7,11 @@ using namespace weapons::racks;
 using game::u16;
 namespace calls {
 using namespace weapons::racks::calls;
-constexpr u32 kReadHeader = 0x75B4C0, kReadWord = 0x428D30, kReadBombCreate = 0x6E06F0, kReadFloat = 0x4293F0, kReadBits = 0x428E30, kImpactEffect = 0x84B8C0, kLaunchBomb = 0x6E16D0;
-constexpr u32 kWriteEntity = 0x924D90, kWriteFlight = 0x6E6E80, kWriteBomb = 0x6E0F40, kWriteTurningGun = 0x85A130, kEndWatcher = 0x6E0860, kLoadEntities = 0x9721C0, kLoadNumbers = 0x9722D0;
-constexpr u32 kOwnerWatcherTable = 0xCF9348, kEntityWatcherTable = 0xCE74FC, kTargetWatcherTable = 0xCE75CC;
-constexpr u32 kFireTable = 0xCF9628, kPlaneBombTable = 0xCF4378, kTorpedoStockTable = 0xD033B0, kKamikazeTable = 0xD0348C, kTorpedoPermissionTable = 0xCFD9C4, kTorpedoOrderTable = 0xCFE740;
-constexpr u32 kPropertyOfEntity = 0x779BB0, kLuaByText = 0xB67910, kLuaByString = 0xB678E0, kLuaPush = 0xB663D0, kLuaPushNil = 0xB66430;
+constexpr u32 kReadHeader = game::exe::fn::message::readHeader, kReadWord = game::exe::fn::reader::word, kReadBombCreate = game::exe::fn::message::readBombCreate, kReadFloat = game::exe::fn::reader::float32, kReadBits = game::exe::fn::reader::bits, kImpactEffect = game::exe::fn::shot::impactEffect, kLaunchBomb = game::exe::fn::bomb::launch;
+constexpr u32 kWriteEntity = game::exe::fn::saved::writeEntity, kWriteFlight = game::exe::fn::saved::writeFlight, kWriteBomb = game::exe::fn::saved::writeBomb, kWriteTurningGun = game::exe::fn::saved::writeTurningGun, kEndWatcher = game::exe::fn::director::destructTargetWatcher, kLoadEntities = game::exe::fn::saved::loadEntities, kLoadNumbers = game::exe::fn::saved::loadNumbers;
+constexpr u32 kOwnerWatcherTable = game::exe::vtable::OwnerWatcher, kEntityWatcherTable = game::exe::vtable::EntityWatcher, kTargetWatcherTable = game::exe::vtable::EntityWatcherB;
+constexpr u32 kFireTable = game::exe::vtable::FireOnceMessage, kPlaneBombTable = game::exe::vtable::PlaneBombMessage, kTorpedoStockTable = game::exe::vtable::TorpedoStockMessage, kKamikazeTable = game::exe::vtable::KamikazeMessage, kTorpedoPermissionTable = game::exe::vtable::DirectorSettingMessage, kTorpedoOrderTable = game::exe::vtable::TorpedoOrder;
+constexpr u32 kPropertyOfEntity = game::exe::fn::entity::property, kLuaByText = game::exe::fn::lua::byText, kLuaByString = game::exe::fn::lua::byString, kLuaPush = game::exe::fn::lua::push, kLuaPushNil = game::exe::fn::lua::pushNil;
 }  // namespace calls
 namespace {
 template <class T> T& at(void* object, u32 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(object) + offset); }
@@ -94,7 +94,7 @@ void bombFalls(Gun* rack, const BombFallsMessage* message) {
 }
 struct LaunchMessage { u8 unknown00[0xC]; s32 step; u8 unknown10[0x10]; u16 squadron, unknown22; float yaw; };
 FIELD_AT(LaunchMessage, squadron, 0x20);
-constexpr u32 kBeginLaunch = 0x6EC070;
+constexpr u32 kBeginLaunch = game::exe::fn::catapult::beginLaunch;
 void catapultLaunches(Gun* catapult, const LaunchMessage* message) {
     watch(&catapultOf(catapult).squadron, callRegisters<Entity*>(calls::kEntityOfHandle, message->squadron, 0));
     catapultOf(catapult).orderedYaw = message->yaw;
@@ -188,7 +188,7 @@ void writeSingleTurningGun(Gun* gun, void* archive) {
     out.write("singleShot", at<u8>(gun, 0x4D4));
 }
 void loadTurningGun(Gun* gun) {
-    constexpr u32 kLoadGun = 0x72F060;
+    constexpr u32 kLoadGun = game::exe::fn::gun::load;
     call(kLoadGun, gun);
     if (!isFromSavedGame(gun)) return;
     SavedTable saved(gun, "_turningGun");

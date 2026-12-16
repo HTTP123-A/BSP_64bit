@@ -1,6 +1,7 @@
 // xscene43ec30_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscene43ec30_types.h"
 
 namespace game::xscene43ec30 {
@@ -44,9 +45,9 @@ inline s32 free_BF65AC(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
 inline s32 STL_FloatVector_Allocate(Word self) { return call<s32>(0x412FD0, self); }
 inline CString* NativeString_DataOrEmpty(Word self) { return call<CString*>(0x419CA0, self); }
-inline s32 function_41FCF0() { return call<s32>(0x41FCF0, 0); }
-inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegisters<s32>(0x438E10, self, edx_); }
-inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return call<bool>(0x443D00, 0, {a1, a2}); }
+inline s32 function_41FCF0() { return callVia<s32>(k3_0041FCF0, 0x41FCF0, 0); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, 0x438E10, self, edx_); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, 0x443D00, 0, {a1, a2}); }
 inline s32 STL_StringFloatMap_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x444150, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_FloatRange_Fill(Word a1, Word a2, Word a3) { return call<s32>(0x455830, 0, {a1, a2, a3}); }
 inline s32 STL_FloatRange_CopyBackward(Word a1, Word a2, Word a3) { return call<s32>(0x455850, 0, {a1, a2, a3}); }

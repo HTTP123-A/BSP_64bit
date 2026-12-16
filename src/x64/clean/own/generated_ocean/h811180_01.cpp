@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h811180_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h811180 {
 namespace {
@@ -45,6 +46,7 @@ void Unit_DecomposeAgainstWake(const Unit* self, const Vec3* point, float* acros
 x32::Rep rows[] = {
     {0x811180, "auto_ocean", "Unit_DecomposeAgainstWake", GAME_MEMBER(Unit_DecomposeAgainstWake)},
 };
+extern "C" const x32::Fn k3a_00811180 = GAME_MEMBER(Unit_DecomposeAgainstWake); extern "C" void k3_00811180(x32::Cpu& c) { k3a_00811180(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

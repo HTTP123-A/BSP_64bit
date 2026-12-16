@@ -1,6 +1,7 @@
 // xmenua97140e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenua97140e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenua97140e {
 namespace {
@@ -333,6 +334,15 @@ x32::Rep rows[] = {
     {0xA9AC70, "auto_menu", "GuiListbox_SetInputFilter", GAME_MEMBER(GuiListbox_SetInputFilter)},
     {0xA9B7F0, "auto_menu", "GuiListbox_DescribeProperties", GAME_MEMBER(GuiListbox_DescribeProperties)},
 };
+extern "C" const x32::Fn k3a_00A97140 = GAME_MEMBER(TextListenerBase_Destroy); extern "C" void k3_00A97140(x32::Cpu& c) { k3a_00A97140(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A97260 = GAME_MEMBER(TextListenerBase_Construct); extern "C" void k3_00A97260(x32::Cpu& c) { k3a_00A97260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A97A20 = GAME_MEMBER(function_A97A20); extern "C" void k3_00A97A20(x32::Cpu& c) { k3a_00A97A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A972E0 = GAME_REGISTERS(InputInstanceGuid_Equals); extern "C" void k3_00A972E0(x32::Cpu& c) { k3a_00A972E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A97790 = GAME_REGISTERS(function_A97790); extern "C" void k3_00A97790(x32::Cpu& c) { k3a_00A97790(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A97850 = GAME_CDECL(function_A97850); extern "C" void k3_00A97850(x32::Cpu& c) { k3a_00A97850(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A97880 = GAME_REGISTERS(function_A97880); extern "C" void k3_00A97880(x32::Cpu& c) { k3a_00A97880(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9AC40 = GAME_MEMBER(GuiListbox_SetListener); extern "C" void k3_00A9AC40(x32::Cpu& c) { k3a_00A9AC40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A9AC70 = GAME_MEMBER(GuiListbox_SetInputFilter); extern "C" void k3_00A9AC70(x32::Cpu& c) { k3a_00A9AC70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

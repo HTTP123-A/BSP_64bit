@@ -1,6 +1,7 @@
 // xnetwork76e710e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork76e710e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork76e710e {
 namespace {
@@ -236,6 +237,14 @@ x32::Rep rows[] = {
     {0x76F4C0, "auto_network", "Session_ReceiveBlackout", GAME_STDCALL(Session_ReceiveBlackout)},
     {0x76F560, "auto_network", "Session_ReceiveMovCamRefPosPolar", GAME_STDCALL(Session_ReceiveMovCamRefPosPolar)},
 };
+extern "C" const x32::Fn k3a_0076F0E0 = GAME_MEMBER(Session_RefreshFromOnlineSession); extern "C" void k3_0076F0E0(x32::Cpu& c) { k3a_0076F0E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076F280 = GAME_MEMBER(function_76F280); extern "C" void k3_0076F280(x32::Cpu& c) { k3a_0076F280(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076F2B0 = GAME_STDCALL(Session_ReassignPeerUnits); extern "C" void k3_0076F2B0(x32::Cpu& c) { k3a_0076F2B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076F360 = GAME_MEMBER(Session_CollectIncompatibleClients); extern "C" void k3_0076F360(x32::Cpu& c) { k3a_0076F360(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076F400 = GAME_MEMBER(Session_AllPeersSceneChecked); extern "C" void k3_0076F400(x32::Cpu& c) { k3a_0076F400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076F4C0 = GAME_STDCALL(Session_ReceiveBlackout); extern "C" void k3_0076F4C0(x32::Cpu& c) { k3a_0076F4C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076F560 = GAME_STDCALL(Session_ReceiveMovCamRefPosPolar); extern "C" void k3_0076F560(x32::Cpu& c) { k3a_0076F560(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076EB40 = GAME_REGISTERS(function_76EB40); extern "C" void k3_0076EB40(x32::Cpu& c) { k3a_0076EB40(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

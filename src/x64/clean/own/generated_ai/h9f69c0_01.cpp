@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h9f69c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9f69c0 {
 namespace {
@@ -18,6 +19,7 @@ AutoTarget* AutoTarget_SearchStateInit(AutoTarget* self, s32 arg1) {
 x32::Rep rows[] = {
     {0x9F69C0, "auto_ai", "AutoTarget_SearchStateInit", GAME_MEMBER(AutoTarget_SearchStateInit)},
 };
+extern "C" const x32::Fn k3a_009F69C0 = GAME_MEMBER(AutoTarget_SearchStateInit); extern "C" void k3_009F69C0(x32::Cpu& c) { k3a_009F69C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // card.cpp - the life of the graphics card: what is made on it, lists of all that, a new picture, losing the card and getting it back.
 #include "card.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 u32 cardUsage(u32 flags, u32 kind, u32* memory) {       // flags of the game: 4 bits of memory, 1 bit of target, then three numbers of 4 bits
@@ -471,6 +472,17 @@ x32::Rep rows[] = {
     {0xB2B200, "render_frame", "beginPicture", GAME_MEMBER(beginPicture)},
     {0xB2D8E0, "render_frame", "endPicture", GAME_MEMBER(endPicture)},
 };
+extern "C" const x32::Fn k3a_00B1FF70 = GAME_MEMBER(readTarget); extern "C" void k3_00B1FF70(x32::Cpu& c) { k3a_00B1FF70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B238D0 = GAME_MEMBER(takeScreens); extern "C" void k3_00B238D0(x32::Cpu& c) { k3a_00B238D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B23B10 = GAME_MEMBER(restoreCard); extern "C" void k3_00B23B10(x32::Cpu& c) { k3a_00B23B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B24BF0 = GAME_MEMBER(unbindAll); extern "C" void k3_00B24BF0(x32::Cpu& c) { k3a_00B24BF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B24FB0 = GAME_MEMBER(readAllChanged); extern "C" void k3_00B24FB0(x32::Cpu& c) { k3a_00B24FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B26170 = GAME_MEMBER(setFirstStates); extern "C" void k3_00B26170(x32::Cpu& c) { k3a_00B26170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B26920 = GAME_MEMBER(stopPipeline); extern "C" void k3_00B26920(x32::Cpu& c) { k3a_00B26920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B29430 = GAME_MEMBER(constructKnown); extern "C" void k3_00B29430(x32::Cpu& c) { k3a_00B29430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B295C0 = GAME_MEMBER(findSampleCounts); extern "C" void k3_00B295C0(x32::Cpu& c) { k3a_00B295C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B20220 = GAME_MEMBER(isBusy); extern "C" void k3_00B20220(x32::Cpu& c) { k3a_00B20220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B20A80 = GAME_REGISTERS(translateUsage); extern "C" void k3_00B20A80(x32::Cpu& c) { k3a_00B20A80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

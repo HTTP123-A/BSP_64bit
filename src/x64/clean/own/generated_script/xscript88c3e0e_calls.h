@@ -1,6 +1,7 @@
 // xscript88c3e0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "xscript88c3e0e_types.h"
 
 namespace game::xscript88c3e0e {
@@ -39,11 +40,11 @@ inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return cal
 inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return call<s32>(0xB679B0, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(0x419CC0, self); }
-inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
-inline s32 HudSupportManagerScreen_ListRemove(Word self, Word a1) { return call<s32>(0x65BBA0, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, 0x41E870, self, {a1}); }
+inline s32 HudSupportManagerScreen_ListRemove(Word self, Word a1) { return callVia<s32>(k3_0065BBA0, 0x65BBA0, self, {a1}); }
 inline s32 STL_List_PushBack(Word self, Word a1) { return call<s32>(0x665EF0, self, {a1}); }
-inline s32 ObjectHandle_FromLuaTable(Word self) { return call<s32>(0x888AA0, self); }
+inline s32 ObjectHandle_FromLuaTable(Word self) { return callVia<s32>(k3_00888AA0, 0x888AA0, self); }
 inline s32 WatchList_Add(Word self, Word a1, Word a2) { return call<s32>(0x922240, self, {a1, a2}); }
-inline s32 WatchRegistryRemove(Word self, Word a1, Word a2) { return call<s32>(0x9222E0, self, {a1, a2}); }
+inline s32 WatchRegistryRemove(Word self, Word a1, Word a2) { return callVia<s32>(k3_009222E0, 0x9222E0, self, {a1, a2}); }
 }
 }
