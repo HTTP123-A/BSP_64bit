@@ -286,3 +286,4 @@ extern "C" const x32::Fn k3a_00452B80 = GAME_MEMBER(LensFlare_SetEnabled); exter
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00475990 = &::game::xeffects42b570e::enter_475990; extern "C" void k3_00475990(x32::Cpu& c) { k3a_00475990(c); }   // K3 direct target (batch 6: adapter of this module)

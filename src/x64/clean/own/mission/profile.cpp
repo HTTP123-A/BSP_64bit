@@ -102,7 +102,7 @@ void Profile::setCheckpoint(const String& mission, const Checkpoint& to) {
     checkpoint.difficulty = to.difficulty;
     checkpoint.unlockFrom = to.unlockFrom;
     checkpoint.unlockTo = to.unlockTo;
-    checkpoint.unlockName.assign(to.unlockName.view());
+    checkpoint.unlockName.assign(to.unlockName);                         // 7FC309: resize to its length, copy that many bytes (also when the text is unset)
 }
 void Profile::eraseCheckpoint(const String& mission) {
     auto* node = checkpoints.find(mission, NamedCheckpointOrder());

@@ -18,18 +18,18 @@ inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSl
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
 inline s32 LuaMachine_GetTop(Word self) { return callVia<s32>(k3_006B7E70, game::exe::fn::script::BSP_LuaMachine_GetTop, self); }
-inline s32 LuaMachine_SetTop(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_SetTop, self, {a1}); }
+inline s32 LuaMachine_SetTop(Word self, Word a1) { return callVia<s32>(k3_006B7E80, game::exe::fn::script::BSP_LuaMachine_SetTop, self, {a1}); }
 inline s32 LuaMachine_PushValue(Word self, Word a1) { return callVia<s32>(k3_006B7E90, game::exe::fn::script::BSP_LuaMachine_PushValue, self, {a1}); }
 inline s32 LuaMachine_Remove(Word self, Word a1) { return callVia<s32>(k3_006B7EA0, game::exe::fn::script::BSP_LuaMachine_Remove, self, {a1}); }
-inline s32 LuaMachine_PushString(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_PushString, self, {a1}); }
+inline s32 LuaMachine_PushString(Word self, Word a1) { return callVia<s32>(k3_006B8120, game::exe::fn::script::BSP_LuaMachine_PushString, self, {a1}); }
 inline s32 LuaMachine_GetGlobal(Word self, Word a1) { return callVia<s32>(k3_006B8460, game::exe::fn::script::BSP_LuaMachine_GetGlobal, self, {a1}); }
-inline s32 LuaMachine_GetTable(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_GetTable, self, {a1}); }
+inline s32 LuaMachine_GetTable(Word self, Word a1) { return callVia<s32>(k3_006B8470, game::exe::fn::script::BSP_LuaMachine_GetTable, self, {a1}); }
 inline s32 LuaMachine_ProtectedCall(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_006B8530, game::exe::fn::script::BSP_LuaMachine_ProtectedCall, self, {a1, a2, a3}); }
 inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, game::exe::fn::script::BSP_LuaVariantVector_Resize, self, {a1}); }
 inline s32 VfsFileBlockScope_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::files::BSP_VfsFileBlockScope_Destruct, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 MissionLua_PushArgumentRecord(Word self, Word a1) { return callVia<s32>(k3_00885DA0, game::exe::fn::script::BSP_MissionLua_PushArgumentRecord, self, {a1}); }
 inline s32 MissionLua_CollectStackResults(Word self, Word a1, Word a2) { return callVia<s32>(k3_00887220, game::exe::fn::script::BSP_MissionLua_CollectStackResults, self, {a1, a2}); }
 inline s32 MissionLuaDeferredCall_CopyArguments(Word self, Word a1) { return callVia<s32>(k3_00887560, game::exe::fn::script::BSP_MissionLuaDeferredCall_CopyArguments, self, {a1}); }
-inline s32 MissionLuaHost_CallNamed(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(game::exe::fn::script::BSP_MissionLuaHost_CallNamed, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 MissionLuaHost_CallNamed(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00887750, game::exe::fn::script::BSP_MissionLuaHost_CallNamed, self, {a1, a2, a3, a4, a5, a6, a7}); }
 }
 }

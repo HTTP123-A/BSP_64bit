@@ -1,6 +1,7 @@
 // xshared419ca0o_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared419ca0o_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared419ca0o {
@@ -270,3 +271,7 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00419CA0 = &::game::xshared419ca0o::enter_419CA0; extern "C" void k3_00419CA0(x32::Cpu& c) { k3a_00419CA0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0041DD40 = &::game::xshared419ca0o::enter_41DD40; extern "C" void k3_0041DD40(x32::Cpu& c) { k3a_0041DD40(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_004260B0 = &::game::xshared419ca0o::enter_4260B0; extern "C" void k3_004260B0(x32::Cpu& c) { k3a_004260B0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_004261A0 = &::game::xshared419ca0o::enter_4261A0; extern "C" void k3_004261A0(x32::Cpu& c) { k3a_004261A0(c); }   // K3 direct target (batch 6: adapter of this module)

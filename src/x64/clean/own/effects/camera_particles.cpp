@@ -1,6 +1,7 @@
 // camera_particles.cpp (module hot_particle) - one particle that always faces the camera: where it is by now, how it looks, and its four corners in the vertex buffer.
 // Every property of a particle kind is a curve over the share of its life (0 .. 100).
 #include "../hot_entry.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 
 namespace {
@@ -199,3 +200,5 @@ x32::Rep replaced[] = {
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
 }  // namespace
 extern "C" int x64_keep_hot_particle() { return registered; }
+extern "C" const x32::Fn k3a_00AFFA70 = &::curveAlone<&Curve::straightAt>; extern "C" void k3_00AFFA70(x32::Cpu& c) { k3a_00AFFA70(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AFFAE0 = &::curveAlone<&Curve::cubicAt>; extern "C" void k3_00AFFAE0(x32::Cpu& c) { k3a_00AFFAE0(c); }   // K3 direct target (batch 6: adapter of this module)

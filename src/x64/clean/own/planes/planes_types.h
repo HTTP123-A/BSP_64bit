@@ -322,7 +322,8 @@ inline u32 ownedByGame(u32 offset) { return x32::m32(x32::m32(::game::exe::var::
 inline bool isGuest() { return theGame() && theGame()->sessionMode == 2; }                         // another machine decides
 inline u32 currentStep() { return global<u16>(::game::exe::var::pictureParity); }                               // 0 or 1: which half of the double fields is valid ?
 inline bool isComputer(const Unit* unit, s32 player) { return call<bool>(::game::exe::fn::entity::isComputerPlayer, unit, {player}); }
-inline const Vec3 kNoVector{0.0f, 0.0f, 0.0f};
+struct NoVector { operator Vec3() const { return global<Vec3>(::game::exe::var::nowhere); } };   // the game's zero vector (F87574): the exe reads it each time
+inline constexpr NoVector kNoVector{};
 
 // ---- messages: what changes goes through them, so that a replay or another machine can follow. The receiver does the work
 enum Receivers : s32 { kEverybody = 7, kHost = 2, kOthers = 5 };             // ?

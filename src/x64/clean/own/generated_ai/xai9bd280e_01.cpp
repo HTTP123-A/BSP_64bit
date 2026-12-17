@@ -202,3 +202,4 @@ extern "C" const x32::Fn k3a_009BDE80 = GAME_MEMBER(BotStateMoveTo_SetRanges); e
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009BD4D0 = &::game::xai9bd280e::enter_9BD4D0; extern "C" void k3_009BD4D0(x32::Cpu& c) { k3a_009BD4D0(c); }   // K3 direct target (batch 6: adapter of this module)

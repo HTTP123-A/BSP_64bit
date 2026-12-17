@@ -19,10 +19,10 @@ inline Object_4* SceneProperty_ConstructType5RawStorage(Word self, Word a1, Word
 inline Object_4* SceneProperty_ConstructType8RawStorage(Word self, Word a1, Word a2, Word a3) { return callVia<Object_4*>(k3_008EF2F0, game::exe::fn::other::BSP_SceneProperty_ConstructType8RawStorage, self, {a1, a2, a3}); }
 inline Object_4* SceneProperty_ConstructFourByteArrayRawStorage(Word self, Word a1, Word a2, Word a3) { return callVia<Object_4*>(k3_008EF360, game::exe::fn::other::BSP_SceneProperty_ConstructFourByteArrayRawStora, self, {a1, a2, a3}); }
 inline Object_4* SceneProperty_ConstructType10RawStorage(Word self, Word a1, Word a2, Word a3) { return callVia<Object_4*>(k3_008EF3E0, game::exe::fn::other::BSP_SceneProperty_ConstructType10RawStorage, self, {a1, a2, a3}); }
-inline Object_4* SceneProperty_ConstructType11RawStorage(Word self, Word a1, Word a2, Word a3) { return call<Object_4*>(game::exe::fn::other::BSP_SceneProperty_ConstructType11RawStorage, self, {a1, a2, a3}); }
+inline Object_4* SceneProperty_ConstructType11RawStorage(Word self, Word a1, Word a2, Word a3) { return callVia<Object_4*>(k3_008EF460, game::exe::fn::other::BSP_SceneProperty_ConstructType11RawStorage, self, {a1, a2, a3}); }
 inline Object_4* ScenePropertyRecord_Type6ConstructRawStorage(Word self, Word a1) { return callVia<Object_4*>(k3_008EF780, game::exe::fn::other::BSP_ScenePropertyRecord_Type6ConstructRawStorage, self, {a1}); }
 inline s32 SceneProperty_ArrayElementCount(Word self) { return callVia<s32>(k3_008EF7F0, game::exe::fn::other::BSP_SceneProperty_ArrayElementCount, self); }
-inline s32 ScenePropertyRecordMap_ClearOwnedValues(Word self) { return call<s32>(game::exe::fn::scenePropertyRecordMap::clearOwnedValues, self); }
-inline s32 ScenePropertyBag_Clone(Word self) { return call<s32>(game::exe::fn::scenePropertyBag::clone, self); }
+inline s32 ScenePropertyRecordMap_ClearOwnedValues(Word self) { return callVia<s32>(k3_008F3F30, game::exe::fn::scenePropertyRecordMap::clearOwnedValues, self); }
+inline s32 ScenePropertyBag_Clone(Word self) { return callVia<s32>(k3_008F41F0, game::exe::fn::scenePropertyBag::clone, self); }
 }
 }

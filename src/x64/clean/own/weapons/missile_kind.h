@@ -43,6 +43,7 @@ constexpr int64_t vehicleFieldOf(int32_t shotKind) {                    // -1: t
 //     1000 AGM-109, 1001 Kh-55, 1013 AGM-109 (low85), 1014 AGM-109 (low58), 1015 Kh-55 (low61)
 // - Air-launched AAMs (BombPlatform -> racks.cpp fireIfReady, guided via SmartAamFlights / msl::AamStepBody):
 //     1010 AIM-9, 1011 R-33, 1029 AIM-120C
+//     the AAM row of each (lock of the player's jet, reticle colours, lock tone): missiles/aam_lock.h kAirToAir
 // Left as DummyKamikazePlane / SpawnNew:
 // - Stock piloted bombs: 156 Ohka, 370 Funryu
 // - AIM-54 Phoenix (1026, Bullet 1008): no SmartAamFlights guidance profile yet (user control code; bullet has V0=5, no VMax/Acceleration)

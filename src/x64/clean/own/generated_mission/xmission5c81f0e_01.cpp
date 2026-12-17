@@ -248,6 +248,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_IntStringIntRecord_CopyConstruct_00660540), "auto_mission", "IntStringIntRecord_CopyConstruct", GAME_MEMBER(IntStringIntRecord_CopyConstruct)},
     {EXE_ROW(fn::mission::fn_66AFA0), "auto_mission", "function_66AFA0", GAME_STDCALL(function_66AFA0)},
 };
+extern "C" const x32::Fn k3a_005C8AE0 = GAME_MEMBER(MissionRecord_Destroy_Provisional); extern "C" void k3_005C8AE0(x32::Cpu& c) { k3a_005C8AE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C89B0 = GAME_MEMBER(MissionRecord_Construct_Provisional); extern "C" void k3_005C89B0(x32::Cpu& c) { k3a_005C89B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00623F30 = GAME_STDCALL(function_623F30); extern "C" void k3_00623F30(x32::Cpu& c) { k3a_00623F30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0065D070 = GAME_MEMBER(SpawnRequest_OrderMembers); extern "C" void k3_0065D070(x32::Cpu& c) { k3a_0065D070(c); }   // K3 direct target
@@ -257,3 +258,4 @@ extern "C" const x32::Fn k3a_005D5130 = GAME_MEMBER(Game_GetLocalSlotRecord); ex
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005CF3D0 = &::game::xmission5c81f0e::enter_5CF3D0; extern "C" void k3_005CF3D0(x32::Cpu& c) { k3a_005CF3D0(c); }   // K3 direct target (batch 6: adapter of this module)

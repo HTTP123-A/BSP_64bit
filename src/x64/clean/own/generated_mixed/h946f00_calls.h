@@ -8,7 +8,7 @@ inline Ref<SpawnManager>& g_F89B3C = global<Ref<SpawnManager>>(game::exe::var::u
 namespace exe {
 inline s32 Unit_LossCountingSlot(Word self) { return callVia<s32>(k3_009FFD20, game::exe::fn::mission::lossSlot, self); }
 inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
-inline float team_support_points_cap(Word self) { return callFloat(game::exe::fn::units::highestPoints, self); }
+inline float team_support_points_cap(Word self) { return callFloatVia(k3_00942130, game::exe::fn::units::highestPoints, self); }
 inline float SpawnManager_SumRequestValue(Word self, Word a1) { return callFloatVia(k3_00946970, game::exe::fn::spawnManager::sumRequestValue, self, {a1}); }
 }
 }

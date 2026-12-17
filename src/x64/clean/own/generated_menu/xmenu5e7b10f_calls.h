@@ -35,18 +35,18 @@ constexpr u32 kText_text_Group = game::exe::var::text::text_Group;   // "text_Gr
 inline s32& g_E19900 = global<s32>(game::exe::var::mission::awards);
 namespace exe {
 inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline Object_9* GuiWidget_GetSize(Word self) { return call<Object_9*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
-inline Vec3* GuiWidget_GetLocalPosition(Word self) { return call<Vec3*>(game::exe::fn::hud::BSP_GuiWidget_GetLocalPosition, self); }
+inline Object_9* GuiWidget_GetSize(Word self) { return callVia<Object_9*>(k3_00AA6740, game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline Vec3* GuiWidget_GetLocalPosition(Word self) { return callVia<Vec3*>(k3_00AA67F0, game::exe::fn::hud::BSP_GuiWidget_GetLocalPosition, self); }
 inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, game::exe::fn::menu::setListener, self, {a1, a2}); }
-inline s32 GuiWidget_SetLocalZ(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_SetLocalZ, self, {a1}); }
-inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setLocalPlace, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline GUI* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GUI*>(game::exe::fn::widget::clone, self, {a1}); }
+inline s32 GuiWidget_SetLocalZ(Word self, Word a1) { return callVia<s32>(k3_00AA7910, game::exe::fn::hud::BSP_GuiWidget_SetLocalZ, self, {a1}); }
+inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return callVia<s32>(k3_00AA7DC0, game::exe::fn::widget::setLocalPlace, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline GUI* GuiWidget_CloneSubtree(Word self, Word a1) { return callVia<GUI*>(k3_00AAB4C0, game::exe::fn::widget::clone, self, {a1}); }
 inline s32 GUI_SetStateTexture(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB44B0, game::exe::fn::render::BSP_GUI_SetStateTexture, self, {a1, a2, a3}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 function_4FBE20(Word self) { return callVia<s32>(k3_004FBE20, game::exe::fn::other::fn_4FBE20, self); }
-inline s32 AwardRecord_DestroyActualStorage(Word self) { return call<s32>(game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, self); }
+inline s32 AwardRecord_DestroyActualStorage(Word self) { return callVia<s32>(k3_00501FA0, game::exe::fn::other::BSP_AwardRecord_DestroyActualStorage, self); }
 inline s32 AwardRecord_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0050A210, game::exe::fn::other::BSP_AwardRecord_CopyConstruct, self, {a1}); }
 inline s32 GuiScroller_AttachScrollBar(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00683380, game::exe::fn::hud::BSP_GuiScroller_AttachScrollBar, self, {a1, a2, a3, a4}); }
 inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, game::exe::fn::hud::BSP_GuiScroller_AttachContent, self, {a1}); }

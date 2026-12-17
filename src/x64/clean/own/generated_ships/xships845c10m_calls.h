@@ -24,9 +24,9 @@ constexpr u32 kText_stockVec = game::exe::var::text::stockVec;   // "stockVec"
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 WeaponDirector_VisitProperties(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_WeaponDirector_VisitProperties, self, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 WeaponDirector_VisitProperties(Word self, Word a1) { return callVia<s32>(k3_008360C0, game::exe::fn::weapons::BSP_WeaponDirector_VisitProperties, self, {a1}); }
 template <class... A> s32 FormatToBuffer16(A... a) { return callVia<s32>(k3_00843000, game::exe::fn::other::BSP_FormatToBuffer16, 0, {Word(a)...}); }
-inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
+inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return callVia<s32>(k3_0095BB10, game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
 }
 }

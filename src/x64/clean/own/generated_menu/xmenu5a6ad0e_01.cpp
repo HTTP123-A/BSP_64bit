@@ -1328,6 +1328,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_HudMapScreen_UpdateMarkerModels), "auto_menu", "HudMapScreen_UpdateMarkerModels", GAME_MEMBER(HudMapScreen_UpdateMarkerModels)},
     {EXE_ROW(fn::hud::BSP_HudMapScreen_GetOrCreateLayer), "auto_menu", "HudMapScreen_GetOrCreateLayer", GAME_MEMBER(HudMapScreen_GetOrCreateLayer)},
 };
+extern "C" const x32::Fn k3a_005A6AD0 = GAME_MEMBER(HudMap_CreateUnitMarkerModel); extern "C" void k3_005A6AD0(x32::Cpu& c) { k3a_005A6AD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005A7550 = GAME_MEMBER(HudMapArrowWidget_SetWaypointPath); extern "C" void k3_005A7550(x32::Cpu& c) { k3a_005A7550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005A7AF0 = GAME_MEMBER(function_5A7AF0); extern "C" void k3_005A7AF0(x32::Cpu& c) { k3a_005A7AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005A91E0 = GAME_MEMBER(HudMap_BuildCaptureRadiusModel); extern "C" void k3_005A91E0(x32::Cpu& c) { k3a_005A91E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005AAAF0 = GAME_MEMBER(function_5AAAF0); extern "C" void k3_005AAAF0(x32::Cpu& c) { k3a_005AAAF0(c); }   // K3 direct target

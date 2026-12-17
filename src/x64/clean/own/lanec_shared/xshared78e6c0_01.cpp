@@ -446,6 +446,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::GoAroundModifier_WriteBits), "lanec_shared", "GoAroundModifier_WriteBits", GAME_MEMBER(GoAroundModifier_WriteBits)},
     {EXE_ROW(fn::weapons::BSP_ReconList_PayloadAt), "lanec_shared", "ReconList_PayloadAt", GAME_MEMBER(ReconList_PayloadAt)},
 };
+extern "C" const x32::Fn k3a_007906E0 = GAME_REGISTERS(Camera_DebugDrawOrbitSector); extern "C" void k3_007906E0(x32::Cpu& c) { k3a_007906E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078F540 = GAME_MEMBER(function_78F540); extern "C" void k3_0078F540(x32::Cpu& c) { k3a_0078F540(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007905B0 = GAME_REGISTERS(Camera_OrbitPointFromAngles); extern "C" void k3_007905B0(x32::Cpu& c) { k3a_007905B0(c); }   // K3 direct target
 const bool installed = install(rows);

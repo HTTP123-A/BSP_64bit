@@ -17,20 +17,20 @@ inline Ref<Object_15>& g_F8BBD8 = global<Ref<Object_15>>(game::exe::var::mission
 inline Ref<SoundSampleCache>& g_F8BBE8 = global<Ref<SoundSampleCache>>(game::exe::var::data::soundSamples);
 namespace exe {
 inline s32 StreamedDialogManager_SetSlotRecord(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A79480, game::exe::fn::files::BSP_StreamedDialogManager_SetSlotRecord, self, {a1, a2, a3}); }
-inline s32 SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
-inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::input::setContext, self, {a1, a2}); }
+inline s32 SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A83FD0, game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
+inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A933F0, game::exe::fn::input::setContext, self, {a1, a2}); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline InputManager* InputManager_GetSingleton(Word self) { return callVia<InputManager*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline s32 RefCountedPointerSlot_Destroy(Word self) { return callVia<s32>(k3_004C3810, game::exe::fn::other::BSP_RefCountedPointerSlot_Destroy_004c3810, self); }
 inline s32 Game_SetCinematicMode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CD0F0, game::exe::fn::session::setCinematic, self, {a1, a2, a3}); }
 inline s32 SoundSampleReference_Assign(Word self, Word a1) { return callVia<s32>(k3_004E7BB0, game::exe::fn::sound::BSP_SoundSampleReference_Assign, self, {a1}); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return callVia<s32>(k3_004F83B0, game::exe::fn::screen::commitVisibility, self); }
-inline s32 Interface_GetSoundListener(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::gameInterface::getSoundListener, self, {a1, a2}); }
+inline s32 Interface_GetSoundListener(Word self, Word a1, Word a2) { return callVia<s32>(k3_0068A670, game::exe::fn::gameInterface::getSoundListener, self, {a1, a2}); }
 inline Object_11* SceneProperty_GetStringValue(Word self) { return callVia<Object_11*>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
 inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 }

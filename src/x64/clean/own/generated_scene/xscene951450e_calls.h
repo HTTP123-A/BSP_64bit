@@ -20,12 +20,12 @@ inline s32 TrafficManager_BuildRuntime(Word self) { return callVia<s32>(k3_004A5
 inline s32 RefCountedPointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_005471B0, game::exe::fn::mountArray::resize, self, {a1}); }
 inline s32 VehicleClass_ConstructLandFort(Word self) { return callVia<s32>(k3_00749180, game::exe::fn::other::BSP_VehicleClass_ConstructLandFort, self); }
 inline s32 STL_StringArrayPair_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::STL_StringArrayPair_Destruct_0079d220, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 GunPlatform_ActivateDeviceClassesAndPruneArcs(Word self) { return call<s32>(game::exe::fn::weapons::BSP_GunPlatform_ActivateDeviceClassesAndPruneArc, self); }
-inline s32 DamageableClass_ActivateModelResource(Word self, Word a1) { return call<s32>(game::exe::fn::models::BSP_DamageableClass_ActivateModelResource, self, {a1}); }
+inline s32 GunPlatform_ActivateDeviceClassesAndPruneArcs(Word self) { return callVia<s32>(k3_007F6E50, game::exe::fn::weapons::BSP_GunPlatform_ActivateDeviceClassesAndPruneArc, self); }
+inline s32 DamageableClass_ActivateModelResource(Word self, Word a1) { return callVia<s32>(k3_00879AA0, game::exe::fn::models::BSP_DamageableClass_ActivateModelResource, self, {a1}); }
 inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
-inline s32 TrafficRecordVector_Clear(Word self) { return call<s32>(game::exe::fn::other::BSP_TrafficRecordVector_Clear, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
+inline s32 TrafficRecordVector_Clear(Word self) { return callVia<s32>(k3_00951160, game::exe::fn::other::BSP_TrafficRecordVector_Clear, self); }
 inline s32 SceneFile_ReadTrafficItem(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::files::BSP_SceneFile_ReadTrafficItem, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 EntityIdTable_Reset(Word self) { return callVia<s32>(k3_00951560, game::exe::fn::other::BSP_EntityIdTable_Reset, self); }
 inline s32 function_95B860(Word self, Word a1) { return callVia<s32>(k3_0095B860, game::exe::fn::scene::fn_95B860, self, {a1}); }

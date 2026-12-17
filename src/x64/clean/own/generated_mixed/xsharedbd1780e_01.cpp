@@ -151,3 +151,4 @@ extern "C" const x32::Fn k3a_00BD3050 = GAME_STDCALL(RandomThreads_UnregisterCur
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BD1780 = &::game::xsharedbd1780e::enter_BD1780; extern "C" void k3_00BD1780(x32::Cpu& c) { k3a_00BD1780(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -17,13 +17,13 @@ inline s32 AllocatorExceptionBase_Cleanup(Word self) { return callVia<s32>(k3_00
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 inline s32 function_446080(Word self) { return callVia<s32>(k3_00446080, game::exe::fn::physics::fn_446080, self); }
 inline s32 STL_Pod32Range_UninitializedCopy(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00446860, game::exe::fn::app::STL_Pod32Range_UninitializedCopy_00446860, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_Pod32Range_Fill(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00446A90, game::exe::fn::other::STL_Pod32Range_Fill_00446A90, 0, {a1, a2, a3}); }
-inline s32 STL_Pod32Range_UninitializedFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::app::STL_Pod32Range_UninitializedFillN_00446AE0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 STL_Pod32Range_UninitializedFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00446AE0, game::exe::fn::app::STL_Pod32Range_UninitializedFillN_00446AE0, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_Pod32Range_CopyBackward(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00446D10, game::exe::fn::other::STL_Pod32Range_CopyBackward_00446D10, 0, {a1, a2, a3}); }
 inline s32 function_446E40(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00446E40, game::exe::fn::physics::fn_446E40, self, {a1, a2, a3}); }
 inline s32 function_446FB0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00446FB0, game::exe::fn::other::fn_446FB0, self, {a1, a2, a3}); }

@@ -20,17 +20,17 @@ inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game:
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline const char* LuaObject_GetString(Word self) { return callVia<const char*>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return callVia<s32>(k3_00B66BD0, game::exe::fn::mission::constructScripts, self); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self) { return call<s32>(game::exe::fn::lua::end, self); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_Destruct(Word self) { return callVia<s32>(k3_00B67700, game::exe::fn::lua::end, self); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
-inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B69D40, game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A020, game::exe::fn::mission::openScripts, self, {a1}); }
+inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00441F30, game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
 inline s32 LeaderboardRow_Destroy(Word self) { return callVia<s32>(k3_005617C0, game::exe::fn::other::BSP_LeaderboardRow_Destroy, self); }
 inline s32 STL_LeaderboardRowVector_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_LeaderboardRowVector_EraseRange_00562f80, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_5636D0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_5636D0, self, {a1}); }
+inline s32 function_5636D0(Word self, Word a1) { return callVia<s32>(k3_005636D0, game::exe::fn::other::fn_5636D0, self, {a1}); }
 }
 }

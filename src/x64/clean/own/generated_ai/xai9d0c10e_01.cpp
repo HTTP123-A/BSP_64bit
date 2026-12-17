@@ -378,3 +378,5 @@ extern "C" const x32::Fn k3a_009D1500 = GAME_MEMBER(BotApproachTorpedo_TimeToTar
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009D1360 = &::game::xai9d0c10e::enter_9D1360; extern "C" void k3_009D1360(x32::Cpu& c) { k3a_009D1360(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_009D2390 = &::game::xai9d0c10e::enter_9D2390; extern "C" void k3_009D2390(x32::Cpu& c) { k3a_009D2390(c); }   // K3 direct target (batch 6: adapter of this module)

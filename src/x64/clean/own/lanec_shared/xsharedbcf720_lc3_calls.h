@@ -7,7 +7,7 @@
 namespace game::xsharedbcf720_lc3 {
 
 namespace exe {
-inline s32 init_block(Word edx_) { return callRegisters<s32>(game::exe::fn::app::init_block, 0, edx_); }
+inline s32 init_block(Word edx_) { return callRegistersVia<s32>(k3_00BCDE20, game::exe::fn::app::init_block, 0, edx_); }
 inline s32 function_BCE780(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::shared::fn_BCE780, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 function_BCEA80(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::shared::fn_BCEA80, {{&Cpu::eax, eax_}}, {a1, a2}); }
 inline s32 set_data_type(Word self) { return call<s32>(game::exe::fn::other::set_data_type, self); }

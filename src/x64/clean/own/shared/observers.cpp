@@ -50,9 +50,38 @@ Link* findEntry(const Endpoint* watched, const Endpoint* watcher) {
     return find(*watched, *watcher);
 }
 bool isWatchedBy(const Endpoint* watched, const Endpoint* watcher) { return findEntry(watched, watcher) != nullptr; }
+// as the exe (696120): the links of self go on the end of the shared telling list, each watcher on it hears (slot 3) in turn, and the
+// list is cut back. A watcher that goes away meanwhile is cleared from the list (detach), so it is skipped
+void tellAll(Endpoint* self, u32 what, u32 detail) {
+    using Telling = Vector<Ref<Link>>;
+    const auto telling = [] { return global<Ref<Telling>>(::game::exe::var::shared::telling).get(); };
+    const auto complain = [] { call(::game::exe::fn::crt::invalidParameter, 0); };
+    const Guard guard(lockOfLinks());
+    const s32 start = telling()->size();
+    for (s32 i = 0; i < self->links.count; ++i) {
+        Telling* list = telling();
+        Ref<Link> link = self->links[i];
+        if (list->first && list->size() < list->capacity()) {
+            *list->last.get() = link;
+            list->last.address += 4;
+        } else {
+            if (list->first.address > list->last.address) complain();
+            u32 spot[2];
+            call(::game::exe::fn::other::STL_inst_00695bc0, list, {spot, list, list->last, &link});
+        }
+    }
+    const s32 end = telling()->size();
+    for (s32 i = start; i != end; ++i) {
+        if (!telling()->first || i >= telling()->size()) complain();
+        if (Link* link = (*telling())[i].get()) callVirtual(link->watcher.get(), 3, {self, what, detail});
+    }
+    call(::game::exe::fn::other::fn_695D00, telling(), {start, 0});
+}
 }  // namespace
 
 static x32::Rep rows[] = {
+    {EXE_ROW(fn::other::BSP_ObserverDispatch_Slot0C), "shared_observers", "tell_all", GAME_MEMBER(tellAll)},
+    {EXE_ROW(fn::entity::runsOut), "shared_observers", "tell_all_2", GAME_REGISTERS(tellAll)},           // 696350: the same, what in edx
     {EXE_ROW(fn::entity::isWatching), "shared_observers", "is_watched_by", GAME_REGISTERS(isWatchedBy)},
     {EXE_ROW(fn::other::BSP_Observer_FindPair), "shared_observers", "find", GAME_REGISTERS(findEntry)},
     {EXE_ROW(fn::other::BSP_ObservedEndpoint_DetachAll), "shared_observers", "detach_watched", GAME_MEMBER(detach<&Link::watched>)},
@@ -63,3 +92,5 @@ static x32::Rep rows[] = {
 static const bool registered = install(rows);
 extern "C" int x64_keep_shared_observers() { return registered; }
 }  // namespace game
+extern "C" const x32::Fn k3a_00696120 = GAME_MEMBER((::game::tellAll)); extern "C" void k3_00696120(x32::Cpu& c) { k3a_00696120(c); }   // K3 direct target (17/12 lane B: rebound from generated_scene/xscene66cf20e_01.cpp)
+extern "C" const x32::Fn k3a_00696350 = GAME_REGISTERS((::game::tellAll)); extern "C" void k3_00696350(x32::Cpu& c) { k3a_00696350(c); }   // K3 direct target (17/12 lane B: rebound from generated_mixed/xshared685300e_01.cpp)

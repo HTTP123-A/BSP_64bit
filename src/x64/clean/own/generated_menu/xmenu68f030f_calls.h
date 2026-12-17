@@ -34,20 +34,20 @@ inline Object_5* LuaObject_GetInteger(Word self) { return callVia<Object_5*>(k3_
 inline Object_7* LuaObject_GetString(Word self) { return callVia<Object_7*>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline Object_5* LuaObject_Destruct(Word self, Word eax_) { return callWith<Object_5*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
-inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
+inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return callVia<char*>(k3_00BD1120, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
 inline Object_5* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<Object_5*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 HintDefinitionRecord_Destruct(Word self) { return callVia<s32>(k3_004C5720, game::exe::fn::menu::endPart, self); }
-inline s32 HintDefinition_Destruct(Word self) { return call<s32>(game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00, self); }
+inline s32 HintDefinition_Destruct(Word self) { return callVia<s32>(k3_004C8F00, game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00, self); }
 inline Object_9* function_5FD0C0(Word self, Word a1) { return callVia<Object_9*>(k3_005FD0C0, game::exe::fn::other::fn_5FD0C0, self, {a1}); }
 inline s32 function_5FD650(Word self) { return callVia<s32>(k3_005FD650, game::exe::fn::menu::fn_5FD650, self); }
 inline s32 HintDefinition_Assign(Word self, Word a1) { return callVia<s32>(k3_005FD6F0, game::exe::fn::menu::copyPart, self, {a1}); }
-inline Object_5* HintDefinition_AssignFull(Word self, Word a1) { return call<Object_5*>(game::exe::fn::app::BSP_HintDefinition_AssignFull, self, {a1}); }
+inline Object_5* HintDefinition_AssignFull(Word self, Word a1) { return callVia<Object_5*>(k3_005FDD90, game::exe::fn::app::BSP_HintDefinition_AssignFull, self, {a1}); }
 inline HintDefinition* function_5FFB20(Word self, Word a1) { return callVia<HintDefinition*>(k3_005FFB20, game::exe::fn::menu::fn_5FFB20, self, {a1}); }
 }
 }

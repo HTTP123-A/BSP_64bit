@@ -259,6 +259,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_TextureSurfaceCache_Reserve), "auto_render", "TextureSurfaceCache_Reserve", GAME_MEMBER(TextureSurfaceCache_Reserve)},
     {EXE_ROW(fn::render::TextureSurfaceCache_Resize), "auto_render", "TextureSurfaceCache_Resize", GAME_MEMBER(TextureSurfaceCache_Resize)},
 };
+extern "C" const x32::Fn k3a_00B3C960 = GAME_MEMBER(CockpitHelper_BeginFrame); extern "C" void k3_00B3C960(x32::Cpu& c) { k3a_00B3C960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3CDA0 = GAME_MEMBER(D3D9Surface_StretchFrom); extern "C" void k3_00B3CDA0(x32::Cpu& c) { k3a_00B3CDA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3C4C0 = GAME_MEMBER(RenderSingleton0108FED8_Construct_Provisional); extern "C" void k3_00B3C4C0(x32::Cpu& c) { k3a_00B3C4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3C6E0 = GAME_MEMBER(CockpitHelper_DrawCockpit); extern "C" void k3_00B3C6E0(x32::Cpu& c) { k3a_00B3C6E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3C800 = GAME_MEMBER(CockpitHelper_Construct); extern "C" void k3_00B3C800(x32::Cpu& c) { k3a_00B3C800(c); }   // K3 direct target

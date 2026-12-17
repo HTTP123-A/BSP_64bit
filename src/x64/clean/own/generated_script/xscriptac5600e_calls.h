@@ -10,7 +10,7 @@ constexpr u32 kText_lua = game::exe::var::text::lua;   // ".lua"
 inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 }
 }

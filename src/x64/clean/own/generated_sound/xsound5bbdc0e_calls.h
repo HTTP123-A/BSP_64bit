@@ -21,15 +21,15 @@ inline Ref<SoundManager>& g_F8BBD8 = global<Ref<SoundManager>>(game::exe::var::m
 namespace exe {
 inline s32 SoundManager_FindClassByName(Word self, Word a1) { return callVia<s32>(k3_00A7ACF0, game::exe::fn::mission::findSoundClass, self, {a1}); }
 inline s32 SoundManager_FindTypeByName(Word self, Word a1) { return callVia<s32>(k3_00A7B0A0, game::exe::fn::sound::BSP_SoundManager_FindTypeByName, self, {a1}); }
-inline s32 SoundManager_CreateTrackedSound(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::sound::BSP_SoundManager_CreateTrackedSound, self, {a1, a2, a3, a4, a5}); }
-inline Object_2* Transform_RefreshWorldMatrix(Word self) { return call<Object_2*>(game::exe::fn::node::refreshWorld, self); }
+inline s32 SoundManager_CreateTrackedSound(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A7E490, game::exe::fn::sound::BSP_SoundManager_CreateTrackedSound, self, {a1, a2, a3, a4, a5}); }
+inline Object_2* Transform_RefreshWorldMatrix(Word self) { return callVia<Object_2*>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
-inline s32 function_5BB020(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_5BB020, self, {a1}); }
-inline s32 VoiceManager_PlayLine(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::mission::playVoice, self, {a1, a2, a3}); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloatVia(k3_0042B2F0, game::exe::fn::math::length, self); }
+inline s32 function_5BB020(Word self, Word a1) { return callVia<s32>(k3_005BB020, game::exe::fn::other::fn_5BB020, self, {a1}); }
+inline s32 VoiceManager_PlayLine(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_005BBC10, game::exe::fn::mission::playVoice, self, {a1, a2, a3}); }
 }
 }

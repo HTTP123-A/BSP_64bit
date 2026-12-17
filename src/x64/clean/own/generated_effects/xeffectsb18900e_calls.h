@@ -26,7 +26,7 @@ inline s32& g_F8D420 = global<s32>(game::exe::var::data::data_F8D420);
 inline Ref<RendererLua>& g_F8D434 = global<Ref<RendererLua>>(game::exe::var::data::data_F8D434);
 inline Ref<VFS>& g_109CEEC = global<Ref<VFS>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 LightingRecord_Initialize(Word self) { return call<s32>(game::exe::fn::scene::beginLight, self); }
+inline s32 LightingRecord_Initialize(Word self) { return callVia<s32>(k3_00B17840, game::exe::fn::scene::beginLight, self); }
 inline s32 MaterialEffectBase_ReleaseOwners(Word self) { return callVia<s32>(k3_00B187A0, game::exe::fn::render::BSP_MaterialEffectBase_ReleaseOwners, self); }
 inline s32 MaterialEffect_AssignName(Word self, Word a1) { return callVia<s32>(k3_00B18F70, game::exe::fn::render::BSP_MaterialEffect_AssignName, self, {a1}); }
 inline s32 RendererLua_ResolveStringOverride(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::render::BSP_RendererLua_ResolveStringOverride, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
@@ -34,16 +34,16 @@ inline MaterialEffect* MaterialEffect_Construct(Word self) { return callVia<Mate
 inline bool MaterialEffect_LoadShaderVariants(Word self, Word a1) { return callVia<bool>(k3_00B46950, game::exe::fn::render::BSP_MaterialEffect_LoadShaderVariants, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
-inline u8 VFS_ResolveExistingName(Word self, Word a1) { return call<u8>(game::exe::fn::effects::resolveName, self, {a1}); }
+inline u8 VFS_ResolveExistingName(Word self, Word a1) { return callVia<u8>(k3_00BDF4C0, game::exe::fn::effects::resolveName, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline String* NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<String*>(game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 String_ReplaceSubstrings(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_String_ReplaceSubstrings, self, {a1, a2, a3}); }
+inline s32 String_ReplaceSubstrings(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CAD40, game::exe::fn::other::BSP_String_ReplaceSubstrings, self, {a1, a2, a3}); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
 inline s32 PooledStringList_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_004D48A0, game::exe::fn::other::BSP_PooledStringList_CopyConstruct, self, {a1}); }
 inline s32 ParticleRecordContainer_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::effects::BSP_ParticleRecordContainer_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }

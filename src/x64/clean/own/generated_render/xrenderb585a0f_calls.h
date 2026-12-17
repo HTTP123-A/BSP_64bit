@@ -69,10 +69,10 @@ constexpr u32 kText_ZFUNC = game::exe::var::text::ZFUNC;   // "ZFUNC"
 constexpr u32 kText_ZTEST = game::exe::var::text::ZTEST;   // "ZTEST"
 constexpr u32 kText_ZWRITE = game::exe::var::text::ZWRITE;   // "ZWRITE"
 namespace exe {
-inline s32 ShaderStateDefinitionsBase_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderStateDefinitionsBase_Construct, self); }
+inline s32 ShaderStateDefinitionsBase_Construct(Word self) { return callVia<s32>(k3_00B56610, game::exe::fn::render::BSP_ShaderStateDefinitionsBase_Construct, self); }
 inline s32 ShaderStateDefinitions_Register(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B58200, game::exe::fn::render::BSP_ShaderStateDefinitions_Register, self, {a1, a2, a3}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 }
 }

@@ -456,6 +456,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderBatch_GetCount), "lanec_script", "RenderBatch_GetCount", GAME_MEMBER(RenderBatch_GetCount)},
     {EXE_ROW(fn::files::BSP_FileStore_FindNativeName), "lanec_script", "FileStore_FindNativeName", GAME_MEMBER(FileStore_FindNativeName)},
 };
+extern "C" const x32::Fn k3a_00B13030 = GAME_MEMBER(RenderDiagnostics_SetCommandLabel); extern "C" void k3_00B13030(x32::Cpu& c) { k3a_00B13030(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B51B20 = GAME_MEMBER(RenderBatch_GetCount); extern "C" void k3_00B51B20(x32::Cpu& c) { k3a_00B51B20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0063BCD0 = GAME_MEMBER(function_63BCD0); extern "C" void k3_0063BCD0(x32::Cpu& c) { k3a_0063BCD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE5A50 = GAME_MEMBER(FileStore_FindNativeName); extern "C" void k3_00BE5A50(x32::Cpu& c) { k3a_00BE5A50(c); }   // K3 direct target
 const bool installed = install(rows);

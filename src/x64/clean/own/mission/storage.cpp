@@ -235,7 +235,7 @@ void Storage::runFile() {
 
 namespace {
 void checkAgain(Storage* storage) {
-    storage->canWrite = 1;                                                // on a PC there is always a place
+    storage->canWrite = callVirtual<u8>(storage, 2);                       // BD3450: the storage's own "is there a place" (vtable +8)
     storage->result = storage->hasFailed ? Storage::kFailed : Storage::kReady;
 }
 void appendText(Storage* storage, const String* text) {                  // BD49B0: one block at most is filled up; the rest goes to the new block in one copy

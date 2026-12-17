@@ -17,17 +17,17 @@ inline Ref<TRIV>& g_F8ABE8 = global<Ref<TRIV>>(game::exe::var::users);
 namespace exe {
 inline s32 TRIV_body(Word self) { return callVia<s32>(k3_00A3E500, game::exe::fn::other::TRIV_body_00a3e500, self); }
 inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
-inline GuiWidget* GuiManager_FindPageByName(Word self, Word a1) { return call<GuiWidget*>(game::exe::fn::hud::BSP_GuiManager_FindPageByName, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline GuiWidget* GuiManager_FindPageByName(Word self, Word a1) { return callVia<GuiWidget*>(k3_00AA3140, game::exe::fn::hud::BSP_GuiManager_FindPageByName, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 TextScanner_AcceptToken(Word self) { return callVia<s32>(k3_00BEE800, game::exe::fn::mission::takeWord, self); }
 inline CString* TextScanner_PeekToken(Word self) { return callVia<CString*>(k3_00BEE8E0, game::exe::fn::mission::peekWord, self); }
-inline s32 strcspn(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strcspn, 0, {a1, a2}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 strcspn(Word a1, Word a2) { return callVia<s32>(k3_00BF9A50, game::exe::fn::other::strcspn, 0, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 Settings_RestoreSelectedUserControls(Word self) { return callVia<s32>(k3_008D45D0, game::exe::fn::other::BSP_Settings_RestoreSelectedUserControls, self); }
 }

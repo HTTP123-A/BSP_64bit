@@ -82,6 +82,7 @@ x32::Rep rows[] = {
     {0x627960, "mission_debriefing", "listObjectives", GAME_CDECL(listObjectives)},
     {0x626930, "mission_debriefing", "startFresh", GAME_MEMBER(startFresh)},
 };
+extern "C" const x32::Fn k3a_00627960 = GAME_CDECL(listObjectives); extern "C" void k3_00627960(x32::Cpu& c) { k3a_00627960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00626930 = GAME_MEMBER(startFresh); extern "C" void k3_00626930(x32::Cpu& c) { k3a_00626930(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace

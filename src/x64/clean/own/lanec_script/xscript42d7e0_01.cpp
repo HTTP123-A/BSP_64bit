@@ -584,6 +584,8 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::callTM), "lanec_script", "callTM", enter_A6D380},
     {EXE_ROW(fn::sound::BSP_SoundSample_GetOptions), "lanec_script", "SoundSample_GetOptions", GAME_MEMBER(SoundSample_GetOptions)},
 };
+extern "C" const x32::Fn k3a_00A6CEE0 = GAME_MEMBER(function_A6CEE0); extern "C" void k3_00A6CEE0(x32::Cpu& c) { k3a_00A6CEE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A81860 = GAME_MEMBER(SoundSample_GetOptions); extern "C" void k3_00A81860(x32::Cpu& c) { k3a_00A81860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A68BE0 = GAME_REGISTERS(correctstack); extern "C" void k3_00A68BE0(x32::Cpu& c) { k3a_00A68BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A68C70 = GAME_REGISTERS(luaD_reallocstack); extern "C" void k3_00A68C70(x32::Cpu& c) { k3a_00A68C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A693B0 = GAME_REGISTERS(function_A693B0); extern "C" void k3_00A693B0(x32::Cpu& c) { k3a_00A693B0(c); }   // K3 direct target

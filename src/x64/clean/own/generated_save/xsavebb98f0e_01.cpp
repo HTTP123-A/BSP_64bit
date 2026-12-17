@@ -211,3 +211,5 @@ extern "C" const x32::Fn k3a_00BD4BF0 = GAME_MEMBER(Matrix4x4_Equals); extern "C
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BB9C10 = &::game::xsavebb98f0e::enter_BB9C10; extern "C" void k3_00BB9C10(x32::Cpu& c) { k3a_00BB9C10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00BBBB90 = &::game::xsavebb98f0e::enter_BBBB90; extern "C" void k3_00BBBB90(x32::Cpu& c) { k3a_00BBBB90(c); }   // K3 direct target (batch 6: adapter of this module)

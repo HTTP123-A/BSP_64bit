@@ -200,6 +200,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::RenderCommandQueueBase_DestroyBody), "auto_render", "RenderCommandQueueBase_DestroyBody", GAME_MEMBER(RenderCommandQueueBase_DestroyBody)},
     {EXE_ROW(fn::render::RenderLabelLock_DestroyBase), "auto_render", "RenderLabelLock_DestroyBase", GAME_MEMBER(RenderLabelLock_DestroyBase)},
 };
+extern "C" const x32::Fn k3a_00B18B60 = GAME_MEMBER(Material_CloneConstruct); extern "C" void k3_00B18B60(x32::Cpu& c) { k3a_00B18B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18FB0 = GAME_MEMBER(MaterialEffect_SetTextureName); extern "C" void k3_00B18FB0(x32::Cpu& c) { k3a_00B18FB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19210 = GAME_MEMBER(Material_SetShaderAndClearParameters); extern "C" void k3_00B19210(x32::Cpu& c) { k3a_00B19210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19C70 = GAME_MEMBER(TypeInfo_InitializeShaderDataSource); extern "C" void k3_00B19C70(x32::Cpu& c) { k3a_00B19C70(c); }   // K3 direct target

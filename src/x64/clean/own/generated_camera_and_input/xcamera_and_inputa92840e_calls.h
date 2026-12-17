@@ -15,7 +15,7 @@ inline s32 InputBinding_Destruct(Word self) { return callVia<s32>(k3_00A93070, g
 inline InputBinding* InputBinding_CopyConstruct(Word self, Word a1) { return callVia<InputBinding*>(k3_00A93100, game::exe::fn::binding::copy, self, {a1}); }
 inline s32 InputBindingVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00A93220, game::exe::fn::binding::reserve, self, {a1}); }
 inline InputBinding* InputBinding_ConstructFromDescriptor(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<InputBinding*>(k3_00A93350, game::exe::fn::camera::BSP_InputBinding_ConstructFromDescriptor, self, {a1, a2, a3, a4}); }
-inline s32 NativeInputBindingVector_AppendCopy(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_NativeInputBindingVector_AppendCopy, self, {a1}); }
+inline s32 NativeInputBindingVector_AppendCopy(Word self, Word a1) { return callVia<s32>(k3_00A93440, game::exe::fn::camera::BSP_NativeInputBindingVector_AppendCopy, self, {a1}); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 NativeInputModifierVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00696DE0, game::exe::fn::camera::BSP_NativeInputModifierVector_Reserve, self, {a1}); }

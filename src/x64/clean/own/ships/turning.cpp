@@ -45,6 +45,9 @@ x32::Rep rows[] = {
     {0x82A920, "ship_turning", "heightOfKeel", GAME_STDCALL(heightOfKeel)},
     {0x92D730, "ship_turning", "speedAhead", GAME_MEMBER(speedAhead)},
 };
+extern "C" const x32::Fn k3a_0082A920 = GAME_STDCALL(heightOfKeel); extern "C" void k3_0082A920(x32::Cpu& c) { k3a_0082A920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0082E890 = GAME_MEMBER(radiusFactor); extern "C" void k3_0082E890(x32::Cpu& c) { k3a_0082E890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092D730 = GAME_MEMBER(speedAhead); extern "C" void k3_0092D730(x32::Cpu& c) { k3a_0092D730(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082E850 = GAME_MEMBER(turnRadius); extern "C" void k3_0082E850(x32::Cpu& c) { k3a_0082E850(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace

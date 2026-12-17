@@ -73,3 +73,4 @@ extern "C" const x32::Fn k3a_006B87F0 = GAME_MEMBER(LuaVariantVector_Reserve); e
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_006B85F0 = &::game::xscript6b85f0e::enter_6B85F0; extern "C" void k3_006B85F0(x32::Cpu& c) { k3a_006B85F0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -21,17 +21,17 @@ constexpr u32 kText_Vel3D = game::exe::var::text::Vel3D;   // "Vel3D"
 inline Ref<BSP>& g_E188A8 = global<Ref<BSP>>(game::exe::var::theGame);
 inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
-inline Object_11* SceneUnit_CreateSubmarineGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Object_11*>(game::exe::fn::ships::BSP_SceneUnit_CreateSubmarineGen, 0, edx_, {a1, a2, a3, a4}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloatVia(k3_0042B2F0, game::exe::fn::math::length, self); }
+inline Object_11* SceneUnit_CreateSubmarineGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Object_11*>(k3_004F05F0, game::exe::fn::ships::BSP_SceneUnit_CreateSubmarineGen, 0, edx_, {a1, a2, a3, a4}); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 BombProjectile_TickAdvance(Word self, Word a1) { return callVia<s32>(k3_006E1300, game::exe::fn::bomb::step, self, {a1}); }
 inline s32 SessionMessage_VEHICLE_ADD_LAUNCHED_Construct(Word self, Word a1) { return callVia<s32>(k3_006EB9C0, game::exe::fn::rack::planeAddedMessage, self, {a1}); }
 inline s32 ObserverMember_SetTarget(Word self, Word a1) { return callVia<s32>(k3_006FF7C0, game::exe::fn::ai::BSP_ObserverMember_SetTarget_006ff7c0, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
-inline s32 ScenePropertyBag_AddIntProperty(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::bag::addInt, self, {a1, a2}); }
-inline s32 ScenePropertyBag_AddFloatProperty(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::bag::addFloat, self, {a1, a2}); }
-inline s32 ScenePropertyBag_AddVector3PropertyXYZ(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::bag::addVector, self, {a1, a2, a3, a4}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 ScenePropertyBag_AddIntProperty(Word self, Word a1, Word a2) { return callVia<s32>(k3_008F3710, game::exe::fn::bag::addInt, self, {a1, a2}); }
+inline s32 ScenePropertyBag_AddFloatProperty(Word self, Word a1, Word a2) { return callVia<s32>(k3_008F3770, game::exe::fn::bag::addFloat, self, {a1, a2}); }
+inline s32 ScenePropertyBag_AddVector3PropertyXYZ(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_008F37E0, game::exe::fn::bag::addVector, self, {a1, a2, a3, a4}); }
 inline s32 ScenePropertyBag_Construct(Word self, Word a1) { return callVia<s32>(k3_008F41A0, game::exe::fn::bag::make, self, {a1}); }
 inline BSP* ScenePropertyBag_DestroyOwnedRecords(Word self) { return callVia<BSP*>(k3_008F5410, game::exe::fn::bag::end, self); }
 inline s32 ScenePropertyBagRef_Construct(Word self, Word a1) { return callVia<s32>(k3_00922E20, game::exe::fn::bag::keep, self, {a1}); }

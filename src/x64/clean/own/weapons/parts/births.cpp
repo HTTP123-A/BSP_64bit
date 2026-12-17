@@ -1,6 +1,7 @@
 // births.cpp - new shots, guns, racks, planes and boats, and the classes that describe them.
 // A thing of the game has several tables of functions, one for each part it is built from. A birth runs the birth of the kind below it, then puts in its own tables and first values.
 #include <cstring>
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/containers.h"
 #include "../../shared/memory.h"
 #include "../../shared/views.h"
@@ -413,6 +414,21 @@ x32::Rep rows[] = {
     ROW(0x951C20, "newTorpedoBomberClass", newVehicleClassOf<exe::fn::planeClass::construct, 0xD19F4C, 0xD19F48>), ROW(0x951D00, "newKamikazeClassOfPlanes", newVehicleClassOf<exe::fn::planeClass::construct, 0xD1A224, 0xD1A220>),
     ROW(0x963E40, "newTorpedoBoatClass", newVehicleClassOf<exe::fn::shipClass::construct, 0xD1AE78, 0xD1AE74>),
 };
+extern "C" const x32::Fn k3a_00442B90 = (entryOf<x32::CC_THISCALL, &newGunClass>()); extern "C" void k3_00442B90(x32::Cpu& c) { k3a_00442B90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00442EC0 = (entryOf<x32::CC_THISCALL, &newGunClassOf<::game::exe::var::rdata::rdata_CE4648>>()); extern "C" void k3_00442EC0(x32::Cpu& c) { k3a_00442EC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E22D0 = (entryOf<x32::CC_THISCALL, &newShotPart>()); extern "C" void k3_006E22D0(x32::Cpu& c) { k3a_006E22D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FE950 = (entryOf<x32::CC_THISCALL, &newDummyKamikaze>()); extern "C" void k3_006FE950(x32::Cpu& c) { k3a_006FE950(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007D7720 = (entryOf<x32::CC_THISCALL, &newLevelBomber>()); extern "C" void k3_007D7720(x32::Cpu& c) { k3a_007D7720(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::births
+extern "C" const x32::Fn k3a_006E2670 = &x32::FnT<decltype(&::weapons::births::newBomb)>::adapt<x32::CC_THISCALL, &::weapons::births::newBomb>; extern "C" void k3_006E2670(x32::Cpu& c) { k3a_006E2670(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006FF3F0 = &x32::FnT<decltype(&::weapons::births::newDummy)>::adapt<x32::CC_THISCALL, &::weapons::births::newDummy>; extern "C" void k3_006FF3F0(x32::Cpu& c) { k3a_006FF3F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00442C50 = &x32::FnT<decltype(&::weapons::births::newRackClassOf<13518176>)>::adapt<x32::CC_THISCALL, &::weapons::births::newRackClassOf<13518176>>; extern "C" void k3_00442C50(x32::Cpu& c) { k3a_00442C50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00442CE0 = &x32::FnT<decltype(&::weapons::births::newRackClassOf<13518236>)>::adapt<x32::CC_THISCALL, &::weapons::births::newRackClassOf<13518236>>; extern "C" void k3_00442CE0(x32::Cpu& c) { k3a_00442CE0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00442F50 = &x32::FnT<decltype(&::weapons::births::newGunClassOf<13518460>)>::adapt<x32::CC_THISCALL, &::weapons::births::newGunClassOf<13518460>>; extern "C" void k3_00442F50(x32::Cpu& c) { k3a_00442F50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00951B40 = &x32::FnT<decltype(&::weapons::births::newVehicleClassOf<8199760,13737072,13737068>)>::adapt<x32::CC_THISCALL, &::weapons::births::newVehicleClassOf<8199760,13737072,13737068>>; extern "C" void k3_00951B40(x32::Cpu& c) { k3a_00951B40(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00951C20 = &x32::FnT<decltype(&::weapons::births::newVehicleClassOf<8199760,13737804,13737800>)>::adapt<x32::CC_THISCALL, &::weapons::births::newVehicleClassOf<8199760,13737804,13737800>>; extern "C" void k3_00951C20(x32::Cpu& c) { k3a_00951C20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00951D00 = &x32::FnT<decltype(&::weapons::births::newVehicleClassOf<8199760,13738532,13738528>)>::adapt<x32::CC_THISCALL, &::weapons::births::newVehicleClassOf<8199760,13738532,13738528>>; extern "C" void k3_00951D00(x32::Cpu& c) { k3a_00951D00(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00951DE0 = &x32::FnT<decltype(&::weapons::births::newVehicleClassOf<8199760,13739256,13739252>)>::adapt<x32::CC_THISCALL, &::weapons::births::newVehicleClassOf<8199760,13739256,13739252>>; extern "C" void k3_00951DE0(x32::Cpu& c) { k3a_00951DE0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00963E40 = &x32::FnT<decltype(&::weapons::births::newVehicleClassOf<9843584,13741688,13741684>)>::adapt<x32::CC_THISCALL, &::weapons::births::newVehicleClassOf<9843584,13741688,13741684>>; extern "C" void k3_00963E40(x32::Cpu& c) { k3a_00963E40(c); }   // K3 direct target (batch 6: adapter of this module)

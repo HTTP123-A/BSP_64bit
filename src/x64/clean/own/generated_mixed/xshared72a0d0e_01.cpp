@@ -245,6 +245,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_Application_ConstructLifetimeSingleton), "auto_mixed", "Application_ConstructLifetimeSingleton", GAME_MEMBER(Application_ConstructLifetimeSingleton)},
     {EXE_ROW(fn::app::BSP_Application_Shutdown), "auto_mixed", "Application_Shutdown", GAME_MEMBER(Application_Shutdown)},
 };
+extern "C" const x32::Fn k3a_00737C40 = GAME_MEMBER(Application_CreateFileAccessLog); extern "C" void k3_00737C40(x32::Cpu& c) { k3a_00737C40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00736930 = GAME_STDCALL(Singleton_Destroy); extern "C" void k3_00736930(x32::Cpu& c) { k3a_00736930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007369E0 = GAME_STDCALL(Singleton_Destroy_01090490); extern "C" void k3_007369E0(x32::Cpu& c) { k3a_007369E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00737E20 = GAME_MEMBER(Application_ConstructLifetimeSingleton); extern "C" void k3_00737E20(x32::Cpu& c) { k3a_00737E20(c); }   // K3 direct target

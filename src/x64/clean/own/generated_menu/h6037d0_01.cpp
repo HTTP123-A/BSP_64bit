@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h6037d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6037d0 {
 namespace {
@@ -112,6 +113,7 @@ void HudPauseScreen_UpdateHints(HudPauseScreen* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_HudPauseScreen_UpdateHints), "auto_menu", "HudPauseScreen_UpdateHints", GAME_MEMBER(HudPauseScreen_UpdateHints)},
 };
+extern "C" const x32::Fn k3a_006037D0 = GAME_MEMBER(HudPauseScreen_UpdateHints); extern "C" void k3_006037D0(x32::Cpu& c) { k3a_006037D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

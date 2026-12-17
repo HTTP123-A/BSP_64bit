@@ -353,6 +353,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::addParameter), "auto_render", "Material_RegisterParameter", GAME_MEMBER(Material_RegisterParameter)},
     {EXE_ROW(fn::render::ShaderOwner_UnloadTextureSlots), "auto_render", "ShaderOwner_UnloadTextureSlots", GAME_MEMBER(ShaderOwner_UnloadTextureSlots)},
 };
+extern "C" const x32::Fn k3a_00B13630 = GAME_CDECL(RendererRecords_CopyTail); extern "C" void k3_00B13630(x32::Cpu& c) { k3a_00B13630(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B14480 = GAME_MEMBER(RendererRecords_Erase); extern "C" void k3_00B14480(x32::Cpu& c) { k3a_00B14480(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B14A10 = GAME_MEMBER(RenderResources_Construct); extern "C" void k3_00B14A10(x32::Cpu& c) { k3a_00B14A10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B17840 = GAME_MEMBER(LightingRecord_Initialize); extern "C" void k3_00B17840(x32::Cpu& c) { k3a_00B17840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B14500 = GAME_MEMBER(RendererRecordVector_DestroyStorage); extern "C" void k3_00B14500(x32::Cpu& c) { k3a_00B14500(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

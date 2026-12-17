@@ -9,6 +9,6 @@ constexpr u32 kTable_VehicleClass = game::exe::var::rdata::rdata_D19C30;   // ta
 constexpr u32 kTable_VehicleClass_ = game::exe::var::rdata::rdata_D19C2C;   // table of functions
 namespace exe {
 inline s32 plane_class_construct_base(Word self) { return callVia<s32>(k3_007D1E50, game::exe::fn::planeClass::construct, self); }
-inline s32 MissionEntity_SetPartyRaceLuaMirror(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::script::BSP_MissionEntity_SetPartyRaceLuaMirror, self, {a1, a2, a3}); }
+inline s32 MissionEntity_SetPartyRaceLuaMirror(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00928F50, game::exe::fn::script::BSP_MissionEntity_SetPartyRaceLuaMirror, self, {a1, a2, a3}); }
 }
 }

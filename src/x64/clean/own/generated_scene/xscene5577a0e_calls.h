@@ -10,7 +10,7 @@ constexpr u32 kText_invalid_map_set_T_iterator = game::exe::var::text::invalid_m
 inline Ref<LoadingProgress>& g_E194B4 = global<Ref<LoadingProgress>>(game::exe::var::data::loadingScreen);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline Object_6* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_6*>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
@@ -40,6 +40,6 @@ inline s32 STL_CheckedWordVector_CopyConstruct(Word self, Word a1) { return call
 inline Object_2* function_557820(Word self, Word a1) { return callVia<Object_2*>(k3_00557820, game::exe::fn::scene::fn_557820, self, {a1}); }
 inline s32 function_5578C0(Word self, Word a1) { return callVia<s32>(k3_005578C0, game::exe::fn::script::fn_5578C0, self, {a1}); }
 inline s32 STL_StringVectorRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0055A3A0, game::exe::fn::other::STL_StringVectorRange_Destroy_0055A3A0, self, edx_, {a1, a2}); }
-inline s32 LoadingProgress_ComputeFraction(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_LoadingProgress_ComputeFraction, self, {a1, a2}); }
+inline s32 LoadingProgress_ComputeFraction(Word self, Word a1, Word a2) { return callVia<s32>(k3_0057BF10, game::exe::fn::other::BSP_LoadingProgress_ComputeFraction, self, {a1, a2}); }
 }
 }

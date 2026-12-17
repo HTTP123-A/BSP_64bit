@@ -705,6 +705,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_TaggedLeaf_ReadByte0010_00b9a500), "lanec_render", "TaggedLeaf_ReadByte0010", GAME_MEMBER(TaggedLeaf_ReadByte0010)},
     {EXE_ROW(fn::planes::BSP_Plane_IntersectSegmentCrossingHeight), "lanec_render", "Plane_IntersectSegmentCrossingHeight", GAME_MEMBER(Plane_IntersectSegmentCrossingHeight)},
 };
+extern "C" const x32::Fn k3a_00B13F80 = GAME_REGISTERS(RenderStats_UnguardedPartition); extern "C" void k3_00B13F80(x32::Cpu& c) { k3a_00B13F80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13D00 = GAME_REGISTERS(RenderStats_InsertionSort); extern "C" void k3_00B13D00(x32::Cpu& c) { k3a_00B13D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B151E0 = GAME_MEMBER(SceneRenderer_DrawStatsOverlay); extern "C" void k3_00B151E0(x32::Cpu& c) { k3a_00B151E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1D910 = GAME_MEMBER(RenderCommand_SetDiagnosticName); extern "C" void k3_00B1D910(x32::Cpu& c) { k3a_00B1D910(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4D170 = GAME_MEMBER(NativeShadowMap_GetTextureHolder); extern "C" void k3_00B4D170(x32::Cpu& c) { k3a_00B4D170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B9A500 = GAME_MEMBER(TaggedLeaf_ReadByte0010); extern "C" void k3_00B9A500(x32::Cpu& c) { k3a_00B9A500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00480690 = GAME_MEMBER(ScenePropertyBag_IteratorBegin); extern "C" void k3_00480690(x32::Cpu& c) { k3a_00480690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0DAA0 = GAME_MEMBER(RenderRecord_NameLess); extern "C" void k3_00B0DAA0(x32::Cpu& c) { k3a_00B0DAA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B13310 = GAME_CDECL(MaterialRecords_AssignBackward); extern "C" void k3_00B13310(x32::Cpu& c) { k3a_00B13310(c); }   // K3 direct target

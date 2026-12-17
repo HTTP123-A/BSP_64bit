@@ -368,6 +368,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_AE5FA0), "lanec_shared", "function_AE5FA0", GAME_MEMBER(function_AE5FA0)},
     {EXE_ROW(fn::other::BSP_NativeTaggedB6_ReadDword0C_00b663f0), "lanec_shared", "NativeTaggedB6_ReadDword0C", GAME_MEMBER(NativeTaggedB6_ReadDword0C)},
 };
+extern "C" const x32::Fn k3a_0051B9E0 = GAME_MEMBER(TMPL_Rec1C_Construct); extern "C" void k3_0051B9E0(x32::Cpu& c) { k3a_0051B9E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429070 = GAME_MEMBER(BitCursor_WriteUnsignedDwordBits); extern "C" void k3_00429070(x32::Cpu& c) { k3a_00429070(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00432090 = GAME_MEMBER(STL_NativeStringVector_Buy); extern "C" void k3_00432090(x32::Cpu& c) { k3a_00432090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048F400 = GAME_CDECL(STL_NativeStringRange_AssignDispatch); extern "C" void k3_0048F400(x32::Cpu& c) { k3a_0048F400(c); }   // K3 direct target

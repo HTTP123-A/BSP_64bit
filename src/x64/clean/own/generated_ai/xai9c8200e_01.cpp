@@ -368,3 +368,5 @@ extern "C" const x32::Fn k3a_009C91B0 = GAME_MEMBER(BotApproachZone_Construct); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009C8D40 = &::game::xai9c8200e::enter_9C8D40; extern "C" void k3_009C8D40(x32::Cpu& c) { k3a_009C8D40(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_009C8F40 = &::game::xai9c8200e::enter_9C8F40; extern "C" void k3_009C8F40(x32::Cpu& c) { k3a_009C8F40(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -37,7 +37,7 @@ inline s32 MessageTimedKey_Destroy(Word self) { return callVia<s32>(k3_007029B0,
 inline s32 MessageTimedKey_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00703170, game::exe::fn::other::BSP_MessageTimedKey_CopyConstruct, self, {a1}); }
 inline s32 MessageTimedKey_Assign(Word self, Word a1) { return callVia<s32>(k3_00703230, game::exe::fn::other::BSP_MessageTimedKey_Assign, self, {a1}); }
 inline MessageTimedKey* STL_Copy_MessageTimedKeys(Word a1, Word a2, Word a3) { return callVia<MessageTimedKey*>(k3_007034A0, game::exe::fn::other::STL_Copy_MessageTimedKeys_007034a0, 0, {a1, a2, a3}); }
-inline s32 STL_UninitCopy_MessageTimedKeys(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::app::STL_UninitCopy_MessageTimedKeys_00703680, self, edx_, {a1, a2, a3, a4}); }
+inline s32 STL_UninitCopy_MessageTimedKeys(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00703680, game::exe::fn::app::STL_UninitCopy_MessageTimedKeys_00703680, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_703710() { return callVia<s32>(k3_00703710, game::exe::fn::mission::fn_703710, 0); }
 inline s32 function_7037B0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007037B0, game::exe::fn::mission::fn_7037B0, 0, {a1, a2, a3}); }
 inline s32 STL_UninitFillN_MessageTimedKeys(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00703860, game::exe::fn::app::STL_UninitFillN_MessageTimedKeys_00703860, self, edx_, {a1, a2, a3, a4}); }

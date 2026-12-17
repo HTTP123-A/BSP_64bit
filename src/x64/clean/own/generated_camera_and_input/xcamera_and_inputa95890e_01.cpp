@@ -326,6 +326,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_InputDeviceManager_OnDeviceEnumerated), "auto_camera_and_input", "InputDeviceManager_OnDeviceEnumerated", GAME_STDCALL(InputDeviceManager_OnDeviceEnumerated)},
     {s32(game::exe::fn::camera::BSP_InputDeviceManager_EnumDevicesCallbackA), "auto_camera_and_input", "InputDeviceManager_EnumDevicesCallbackA", enter_A982B0},
 };
+extern "C" const x32::Fn k3a_00A95A80 = GAME_MEMBER(GamepadForce_DestroyState); extern "C" void k3_00A95A80(x32::Cpu& c) { k3a_00A95A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A95890 = GAME_MEMBER(GamepadForce_ClearRequests); extern "C" void k3_00A95890(x32::Cpu& c) { k3a_00A95890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A95CB0 = GAME_STDCALL(GamepadForce_ClearAllChannels); extern "C" void k3_00A95CB0(x32::Cpu& c) { k3a_00A95CB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A95D70 = GAME_MEMBER(GamepadInputDevice_Initialize_Provisional); extern "C" void k3_00A95D70(x32::Cpu& c) { k3a_00A95D70(c); }   // K3 direct target

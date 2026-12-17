@@ -231,6 +231,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionMessage09_BuildSceneIndex), "auto_network", "SessionMessage09_BuildSceneIndex", GAME_MEMBER(SessionMessage09_BuildSceneIndex)},
     {EXE_ROW(fn::hud::BSP_SessionMessage_COUNTDOWN_ConstructText), "auto_network", "SessionMessage_COUNTDOWN_ConstructText", GAME_MEMBER(SessionMessage_COUNTDOWN_ConstructText)},
 };
+extern "C" const x32::Fn k3a_00770D40 = GAME_MEMBER(Session_SendToTeamUnmuted); extern "C" void k3_00770D40(x32::Cpu& c) { k3a_00770D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00770FF0 = GAME_MEMBER(SessionMessage08_BuildSceneName); extern "C" void k3_00770FF0(x32::Cpu& c) { k3a_00770FF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00770940 = GAME_MEMBER(Session_BroadcastCountdownStop); extern "C" void k3_00770940(x32::Cpu& c) { k3a_00770940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007709C0 = GAME_STDCALL(Session_ReceiveCountdown); extern "C" void k3_007709C0(x32::Cpu& c) { k3a_007709C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00770AF0 = GAME_MEMBER(Session_SendMessageToSecondaryFirstPeer); extern "C" void k3_00770AF0(x32::Cpu& c) { k3a_00770AF0(c); }   // K3 direct target

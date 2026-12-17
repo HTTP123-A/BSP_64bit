@@ -23,13 +23,13 @@ inline s32 NativeInputBackendGroups_Destroy(Word self) { return callVia<s32>(k3_
 inline s32 function_A94230(Word self) { return callVia<s32>(k3_00A94230, game::exe::fn::other::fn_A94230, self); }
 inline s32 function_A94730(Word self, Word a1) { return callVia<s32>(k3_00A94730, game::exe::fn::other::fn_A94730, self, {a1}); }
 inline Object_13* function_A948C0() { return callVia<Object_13*>(k3_00A948C0, game::exe::fn::other::fn_A948C0, 0); }
-inline s32 GamepadForce_RefreshChannel(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_GamepadForce_RefreshChannel, self, {a1}); }
+inline s32 GamepadForce_RefreshChannel(Word self, Word a1) { return callVia<s32>(k3_00A949A0, game::exe::fn::camera::BSP_GamepadForce_RefreshChannel, self, {a1}); }
 inline s32 function_A95330(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A95330, game::exe::fn::other::fn_A95330, self, {a1, a2, a3, a4, a5}); }
-inline s32 GamepadForce_PumpRequests(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_GamepadForce_PumpRequests, self, {a1}); }
-inline s32 function_A95680(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::input::insertShake, self, {a1, a2}); }
+inline s32 GamepadForce_PumpRequests(Word self, Word a1) { return callVia<s32>(k3_00A954C0, game::exe::fn::camera::BSP_GamepadForce_PumpRequests, self, {a1}); }
+inline s32 function_A95680(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A95680, game::exe::fn::input::insertShake, self, {a1, a2}); }
 inline s32 GamepadForce_ClearRequests(Word self) { return callVia<s32>(k3_00A95890, game::exe::fn::camera::BSP_GamepadForce_ClearRequests, self); }
 inline s32 InputInstanceGuid_Equals(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A972E0, game::exe::fn::camera::BSP_InputInstanceGuid_Equals, self, edx_); }
-inline s32 InputGuidVector_Append_Provisional(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_InputGuidVector_Append_Provisional, self, {a1}); }
+inline s32 InputGuidVector_Append_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A97FA0, game::exe::fn::camera::BSP_InputGuidVector_Append_Provisional, self, {a1}); }
 inline s32 InputDeviceManager_OnDeviceEnumerated(Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::camera::BSP_InputDeviceManager_OnDeviceEnumerated, {{&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 JoystickInputDevice_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A99940, game::exe::fn::camera::BSP_JoystickInputDevice_Construct, self, {a1, a2}); }
 inline s32 MouseInputDevice_Construct(Word self, Word a1) { return callVia<s32>(k3_00A9A290, game::exe::fn::camera::BSP_MouseInputDevice_Construct, self, {a1}); }
@@ -37,8 +37,8 @@ inline s32 KeyboardInputDevice_Construct(Word self, Word a1) { return callVia<s3
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 strstr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strstr, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 strstr(Word a1, Word a2) { return callVia<s32>(k3_00BF9440, game::exe::fn::other::strstr, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 }
 }

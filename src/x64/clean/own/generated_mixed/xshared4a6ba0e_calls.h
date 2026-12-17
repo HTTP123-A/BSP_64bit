@@ -13,10 +13,10 @@ inline s32& g_E187F0 = global<s32>(game::exe::var::data::data_E187F0);
 inline s32& g_F8A71C = global<s32>(game::exe::var::data::data_F8A71C);
 namespace exe {
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 PlanePart_Destruct(Word self) { return call<s32>(game::exe::fn::planes::BSP_PlanePart_Destruct, self); }
-inline s32 ShipPart_Destruct(Word self) { return call<s32>(game::exe::fn::ships::BSP_ShipPart_Destruct, self); }
+inline s32 PlanePart_Destruct(Word self) { return callVia<s32>(k3_004A82C0, game::exe::fn::planes::BSP_PlanePart_Destruct, self); }
+inline s32 ShipPart_Destruct(Word self) { return callVia<s32>(k3_004ACFA0, game::exe::fn::ships::BSP_ShipPart_Destruct, self); }
 inline u8 InputConfiguration_SetDeviceFlags(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<u8>(k3_00699B80, game::exe::fn::camera::BSP_InputConfiguration_SetDeviceFlags, self, {a1, a2, a3, a4}); }
 }
 }

@@ -15,8 +15,8 @@ inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegiste
 inline u32 STL_UnsignedByteSequence_Compare(Word a1, Word a2, Word a3) { return callVia<u32>(k3_004B3FC0, game::exe::fn::other::STL_UnsignedByteSequence_Compare_004b3fc0, 0, {a1, a2, a3}); }
 inline Object_7* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_00718870, game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, self, {a1, a2}); }
 inline s32 PointsArray_ReserveCapacity(Word self, Word a1) { return callVia<s32>(k3_0074D190, game::exe::fn::other::BSP_PointsArray_ReserveCapacity, self, {a1}); }
-inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return call<s32>(game::exe::fn::math::makeSquare, self); }
-inline Object_14* DamageableClass_FindFirstEffectRow(Word self, Word a1, Word a2) { return call<Object_14*>(game::exe::fn::other::BSP_DamageableClass_FindFirstEffectRow, self, {a1, a2}); }
+inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return callVia<s32>(k3_0085DC80, game::exe::fn::math::makeSquare, self); }
+inline Object_14* DamageableClass_FindFirstEffectRow(Word self, Word a1, Word a2) { return callVia<Object_14*>(k3_00876DA0, game::exe::fn::other::BSP_DamageableClass_FindFirstEffectRow, self, {a1, a2}); }
 inline s32 STL_DamageableFrameTree_Advance(Word self) { return callVia<s32>(k3_008772B0, game::exe::fn::app::STL_DamageableFrameTree_Advance_008772b0, self); }
 inline Object_12* PointGroup_CopyCategoryString(Word self, Word a1) { return callVia<Object_12*>(k3_00879A70, game::exe::fn::other::BSP_PointGroup_CopyCategoryString, self, {a1}); }
 }

@@ -570,6 +570,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::identity), "auto_menu", "identity", GAME_MEMBER(identity)},
     {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_TickLabelFade), "auto_menu", "HudPowerupManagerScreen_TickLabelFade", GAME_MEMBER(HudPowerupManagerScreen_TickLabelFade)},
 };
+extern "C" const x32::Fn k3a_006113A0 = GAME_MEMBER(HudPowerupCarousel_AnimateScroll); extern "C" void k3_006113A0(x32::Cpu& c) { k3a_006113A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00611770 = GAME_MEMBER(HudPowerupManagerScreen_TickSlide); extern "C" void k3_00611770(x32::Cpu& c) { k3a_00611770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00611AE0 = GAME_MEMBER(HudPowerupManagerScreen_TickResetFade); extern "C" void k3_00611AE0(x32::Cpu& c) { k3a_00611AE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00612B70 = GAME_MEMBER(HudPowerupManagerScreen_TickLabelFade); extern "C" void k3_00612B70(x32::Cpu& c) { k3a_00612B70(c); }   // K3 direct target

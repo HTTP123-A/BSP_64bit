@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "h879ad0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h879ad0 {
 namespace {
@@ -246,6 +247,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_DamageableClass_BindModelPoints_00879ad0), "auto_scene", "DamageableClass_BindModelPoints", GAME_MEMBER(DamageableClass_BindModelPoints)},
 };
+extern "C" const x32::Fn k3a_00879AD0 = GAME_MEMBER(DamageableClass_BindModelPoints); extern "C" void k3_00879AD0(x32::Cpu& c) { k3a_00879AD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

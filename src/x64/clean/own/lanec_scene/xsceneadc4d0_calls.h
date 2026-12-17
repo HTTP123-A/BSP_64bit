@@ -16,7 +16,7 @@ inline s32 StreamWriter_EndChunk(Word self, Word a1) { return callVia<s32>(k3_00
 inline s32 StreamWriter_BeginChunk(Word self, Word a1) { return callVia<s32>(k3_00BF08A0, game::exe::fn::models::BSP_StreamWriter_BeginChunk, self, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline Vec3* Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegisters<Vec3*>(game::exe::fn::other::BSP_Vector3f_Cross, self, edx_, {a1}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline Vec3* Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegistersVia<Vec3*>(k3_004F9B30, game::exe::fn::other::BSP_Vector3f_Cross, self, edx_, {a1}); }
 }
 }

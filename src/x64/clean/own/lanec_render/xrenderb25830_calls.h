@@ -8,6 +8,6 @@ namespace game::xrenderb25830 {
 
 namespace exe {
 inline s32 RendererCapabilityRecords_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B22B30, game::exe::fn::render::BSP_RendererCapabilityRecords_Reserve, self, {a1}); }
-inline s32 RendererIndexPointerArray_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RendererIndexPointerArray_Resize, self, {a1}); }
+inline s32 RendererIndexPointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00B259D0, game::exe::fn::render::BSP_RendererIndexPointerArray_Resize, self, {a1}); }
 }
 }

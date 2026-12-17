@@ -990,3 +990,4 @@ extern "C" const x32::Fn k3a_005251C0 = GAME_MEMBER(HudUnitPickScreen_ResetSelec
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00526180 = &::game::xmenu524dc0e::enter_526180; extern "C" void k3_00526180(x32::Cpu& c) { k3a_00526180(c); }   // K3 direct target (batch 6: adapter of this module)

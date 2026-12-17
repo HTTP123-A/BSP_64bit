@@ -581,6 +581,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::function_9589D0), "lanec_weapons", "function_9589D0", GAME_MEMBER(function_9589D0)},
     {EXE_ROW(fn::sound::BSP_SoundSamplePointers_Assign), "lanec_weapons", "SoundSamplePointers_Assign", GAME_MEMBER(SoundSamplePointers_Assign)},
 };
+extern "C" const x32::Fn k3a_004914E0 = GAME_CDECL(STL_BitVector_CopyRange); extern "C" void k3_004914E0(x32::Cpu& c) { k3a_004914E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00485880 = GAME_STDCALL(function_485880); extern "C" void k3_00485880(x32::Cpu& c) { k3a_00485880(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F7990 = GAME_REGISTERS(function_4F7990); extern "C" void k3_004F7990(x32::Cpu& c) { k3a_004F7990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005B5D70 = GAME_MEMBER(function_5B5D70); extern "C" void k3_005B5D70(x32::Cpu& c) { k3a_005B5D70(c); }   // K3 direct target
@@ -602,3 +603,4 @@ extern "C" const x32::Fn k3a_00955180 = GAME_MEMBER(function_955180); extern "C"
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007FA3A0 = &::game::xweapons485880::enter_7FA3A0; extern "C" void k3_007FA3A0(x32::Cpu& c) { k3a_007FA3A0(c); }   // K3 direct target (batch 6: adapter of this module)

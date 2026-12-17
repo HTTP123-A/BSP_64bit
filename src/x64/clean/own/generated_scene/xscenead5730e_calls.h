@@ -11,14 +11,14 @@ inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement
 inline u8& g_F8C20C = global<u8>(game::exe::var::data::data_F8C20C);
 namespace exe {
 inline s32 PointerArray_SetCapacity(Word self, Word a1) { return callVia<s32>(k3_00AD62A0, game::exe::fn::other::BSP_PointerArray_SetCapacity_00ad62a0, self, {a1}); }
-inline s32 FoliageTypeRecord_Destroy(Word self) { return call<s32>(game::exe::fn::ocean::BSP_FoliageTypeRecord_Destroy, self); }
-inline s32 STL_TreeGroupVector_InsertAt(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::STL_TreeGroupVector_InsertAt, self, {a1, a2, a3, a4}); }
+inline s32 FoliageTypeRecord_Destroy(Word self) { return callVia<s32>(k3_00AD77E0, game::exe::fn::ocean::BSP_FoliageTypeRecord_Destroy, self); }
+inline s32 STL_TreeGroupVector_InsertAt(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00AD8A90, game::exe::fn::other::STL_TreeGroupVector_InsertAt, self, {a1, a2, a3, a4}); }
 inline s32 TerrainRenderObject_SetFlag40(Word self, Word a1) { return callVia<s32>(k3_00AE0710, game::exe::fn::render::BSP_TerrainRenderObject_SetFlag40, self, {a1}); }
 inline s32 TerrainRenderObject_SetFlag38(Word self, Word a1) { return callVia<s32>(k3_00AE2C80, game::exe::fn::render::BSP_TerrainRenderObject_SetFlag38, self, {a1}); }
 inline TreeGroupInstance* TreeGroupInstance_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<TreeGroupInstance*>(k3_00AE5070, game::exe::fn::other::BSP_TreeGroupInstance_Construct, self, {a1, a2, a3, a4}); }
-inline Object_8* TreeGroupType_Construct(Word self, Word a1) { return call<Object_8*>(game::exe::fn::other::BSP_TreeGroupType_Construct, self, {a1}); }
+inline Object_8* TreeGroupType_Construct(Word self, Word a1) { return callVia<Object_8*>(k3_00AE5160, game::exe::fn::other::BSP_TreeGroupType_Construct, self, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 }

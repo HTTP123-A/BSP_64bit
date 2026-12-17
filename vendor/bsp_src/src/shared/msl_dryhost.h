@@ -228,6 +228,8 @@ template <class Inner> struct DryHost {
     void TravelSpeed(Ent, double v) { Record(kCmdTravelSpeed, 0, v); }
     void Speed(Ent, double v) { Record(kCmdSpeed, 0, v); }
     void Effect(const char* name, const Vec3& v) { Record(kCmdEffect, 0, v.x, v.y, v.z, name); }
+    void Burst(Ent, const Vec3& v) { Effect("Impact5InchFlak", v); }   // as msl_luahost.h
+    void Blast(Ent, const Vec3& v) { Effect("ExplosionKamikazeArmour", v); }
     void AddDamage(Ent t, double v) { Record(kCmdDamage, t, v); }
     void Log(const std::string& text) { Record(kCmdLog, 0, 0, 0, 0, text); }
     void Impact(Ent, const Vec3& hit, Ent plane) { Record(kCmdImpact, plane, hit.x, hit.y, hit.z); }

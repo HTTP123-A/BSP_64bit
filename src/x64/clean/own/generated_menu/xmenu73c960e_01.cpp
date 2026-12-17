@@ -238,6 +238,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_793400), "auto_menu", "function_793400", GAME_MEMBER(function_793400)},
     {EXE_ROW(fn::menu::MovieCameraKeyframe_SetFixedPosition), "auto_menu", "MovieCameraKeyframe_SetFixedPosition", GAME_MEMBER(MovieCameraKeyframe_SetFixedPosition)},
 };
+extern "C" const x32::Fn k3a_007911E0 = GAME_MEMBER(MovieCameraKeyframe_Step); extern "C" void k3_007911E0(x32::Cpu& c) { k3a_007911E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0073C960 = GAME_MEMBER(LocaleTableManager_Construct); extern "C" void k3_0073C960(x32::Cpu& c) { k3a_0073C960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E540 = GAME_MEMBER(MovieKeyframe_SetEvent); extern "C" void k3_0078E540(x32::Cpu& c) { k3a_0078E540(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E630 = GAME_MEMBER(MovieKeyframe_Tick); extern "C" void k3_0078E630(x32::Cpu& c) { k3a_0078E630(c); }   // K3 direct target

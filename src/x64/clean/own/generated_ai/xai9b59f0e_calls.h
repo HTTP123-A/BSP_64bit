@@ -19,31 +19,31 @@ inline u16& g_F876B8 = global<u16>(game::exe::var::pictureParity);
 namespace exe {
 inline s32 BotTaskLevelBomb_RegisterStateNames(Word self) { return callVia<s32>(k3_009B42D0, game::exe::fn::weapons::BSP_BotTaskLevelBomb_RegisterStateNames, self); }
 inline s32 BotApproachLevelBomb_RedrawAimError(Word self) { return callVia<s32>(k3_009B4400, game::exe::fn::render::BSP_BotApproachLevelBomb_RedrawAimError, self); }
-inline s32 BotApproachLevelBomb_ConstructFromStream(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::weapons::BSP_BotApproachLevelBomb_ConstructFromStream, self, {a1, a2}); }
+inline s32 BotApproachLevelBomb_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009B4690, game::exe::fn::weapons::BSP_BotApproachLevelBomb_ConstructFromStream, self, {a1, a2}); }
 inline s32 BotStateLevelBombAttackRun_Construct(Word self, Word a1) { return callVia<s32>(k3_009B49B0, game::exe::fn::weapons::BSP_BotStateLevelBombAttackRun_Construct, self, {a1}); }
 inline BotStateLevelBombRun* BotStateLevelBombRun_ConstructFromStream(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<BotStateLevelBombRun*>(k3_009B7480, game::exe::fn::weapons::BSP_BotStateLevelBombRun_ConstructFromStream, self, {a1, a2, a3, a4}); }
 inline s32 BotStateFollow_Enter_Provisional(Word self) { return callVia<s32>(k3_009BED80, game::exe::fn::other::BSP_BotStateFollow_Enter_Provisional, self); }
-inline s32 BotStateFollow_Tick(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotStateFollow_Tick, self, {a1}); }
+inline s32 BotStateFollow_Tick(Word self, Word a1) { return callVia<s32>(k3_009C1FD0, game::exe::fn::other::BSP_BotStateFollow_Tick, self, {a1}); }
 inline s32 BotStateFollow_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009C2980, game::exe::fn::other::BSP_BotStateFollow_Construct, self, {a1, a2}); }
 inline s32 BotStateMoveTo_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_009C2AC0, game::exe::fn::other::BSP_BotStateMoveTo_Construct, self, {a1, a2, a3, a4, a5}); }
 inline s32 BotState_ConstructBase(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_009C2B80, game::exe::fn::other::BSP_BotState_ConstructBase, self, {a1, a2, a3, a4}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
-inline s32 ArchiveReaderRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveReaderRef_Open, self, {a1, a2, a3}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 ArchiveReaderRef_Open(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD4FE0, game::exe::fn::files::BSP_ArchiveReaderRef_Open, self, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 ArchiveReaderRef_Destroy(Word self) { return callVia<s32>(k3_00410630, game::exe::fn::files::BSP_ArchiveReaderRef_Destroy, self); }
 inline s32 BotStateRegistry_Destroy(Word self) { return callVia<s32>(k3_004116D0, game::exe::fn::other::BSP_BotStateRegistry_Destroy, self); }
 inline s32 BotStateRegistry_Construct(Word self) { return callVia<s32>(k3_00411E20, game::exe::fn::other::BSP_BotStateRegistry_Construct, self); }
 inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, self); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Geometry_HeadingAngle(Word self) { return callFloat(game::exe::fn::other::BSP_Geometry_HeadingAngle, self); }
-inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
-inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline float Geometry_HeadingAngle(Word self) { return callFloatVia(k3_00414EB0, game::exe::fn::other::BSP_Geometry_HeadingAngle, self); }
+inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegistersVia(k3_00415510, game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
+inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegistersVia(k3_00415550, game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloatVia(k3_00419010, game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438B10, game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, game::exe::fn::followObserverMember::destroy, self); }
 inline s32 LandSharedState_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_LandSharedState_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 LandMoveToState_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_LandMoveToState_Destroy, self); }
+inline s32 LandMoveToState_Destroy(Word self) { return callVia<s32>(k3_007B65E0, game::exe::fn::other::BSP_LandMoveToState_Destroy, self); }
 inline s32 Unit_RequestOrdnanceRelease(Word self) { return callVia<s32>(k3_007BBBA0, game::exe::fn::planes::releaseOrdnance, self); }
 inline float PlaneClass_LevelFlightSpeed(Word self) { return callFloatVia(k3_007C47F0, game::exe::fn::planes::levelSpeed, self); }
 template <class... A> s32 PlaneSquadron_AssignFormationIndices(Word self, A... a) { return callVia<s32>(k3_007ED260, game::exe::fn::planes::numberPlanes, self, {Word(a)...}); }

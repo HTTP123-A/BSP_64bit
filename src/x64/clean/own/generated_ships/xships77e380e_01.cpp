@@ -116,3 +116,4 @@ extern "C" const x32::Fn k3a_0078E830 = GAME_MEMBER(ShipyardCamera_Construct); e
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0077E380 = &::game::xships77e380e::enter_77E380; extern "C" void k3_0077E380(x32::Cpu& c) { k3a_0077E380(c); }   // K3 direct target (batch 6: adapter of this module)

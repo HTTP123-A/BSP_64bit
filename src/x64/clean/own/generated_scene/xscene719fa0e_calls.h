@@ -21,12 +21,12 @@ inline s32 STL_CheckedDwordVector_Append(Word self, Word a1) { return callVia<s3
 inline s32 GameResource_Type54Token() { return callVia<s32>(k3_006F9A80, game::exe::fn::files::BSP_GameResource_Type54Token, 0); }
 inline bool ModelNoteNameEquals_Predicate(Word self, Word a1) { return callVia<bool>(k3_00718C70, game::exe::fn::models::BSP_ModelNoteNameEquals_Predicate, self, {a1}); }
 inline GameResource* GameResource_Construct(Word self, Word a1) { return callVia<GameResource*>(k3_0071B810, game::exe::fn::files::BSP_GameResource_Construct, self, {a1}); }
-inline Object_11* GameResource_Type44List_AppendRawPointer(Word self, Word a1) { return call<Object_11*>(game::exe::fn::render::BSP_GameResource_Type44List_AppendRawPointer, self, {a1}); }
+inline Object_11* GameResource_Type44List_AppendRawPointer(Word self, Word a1) { return callVia<Object_11*>(k3_0071B8D0, game::exe::fn::render::BSP_GameResource_Type44List_AppendRawPointer, self, {a1}); }
 inline Object_11* GameResource_Type54List_AppendRawPointer(Word self, Word a1) { return callVia<Object_11*>(k3_0071B940, game::exe::fn::render::BSP_GameResource_Type54List_AppendRawPointer, self, {a1}); }
-inline Object_11* GameResource_Type64List_AppendRawPointer(Word self, Word a1) { return call<Object_11*>(game::exe::fn::render::BSP_GameResource_Type64List_AppendRawPointer, self, {a1}); }
+inline Object_11* GameResource_Type64List_AppendRawPointer(Word self, Word a1) { return callVia<Object_11*>(k3_0071B9B0, game::exe::fn::render::BSP_GameResource_Type64List_AppendRawPointer, self, {a1}); }
 inline s32 GameResource_Type44Token() { return callVia<s32>(k3_00721C90, game::exe::fn::files::BSP_GameResource_Type44Token, 0); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline s32 PathCursor_PointAtIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_007ADB90, game::exe::fn::other::BSP_PathCursor_PointAtIndex, self, {a1, a2}); }
 }
 }

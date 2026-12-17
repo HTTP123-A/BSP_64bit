@@ -253,6 +253,8 @@ x32::Rep rows[] = {
     {0x8E2370, "mission_objectives", "Set::receiveFailed", GAME_METHOD(&Set::receiveFailed)},
     {0x8E2390, "mission_objectives", "ObjectiveMessage::apply", GAME_METHOD(&ObjectiveMessage::apply)},
 };
+extern "C" const x32::Fn k3a_008DDD30 = GAME_METHOD(&Set::removePlace); extern "C" void k3_008DDD30(x32::Cpu& c) { k3a_008DDD30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008E1F80 = GAME_METHOD(&Set::add); extern "C" void k3_008E1F80(x32::Cpu& c) { k3a_008E1F80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DC4A0 = GAME_METHOD(&Objective::hasUnit); extern "C" void k3_008DC4A0(x32::Cpu& c) { k3a_008DC4A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DDF00 = GAME_METHOD(&Set::isMarked); extern "C" void k3_008DDF00(x32::Cpu& c) { k3a_008DDF00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DF2B0 = GAME_METHOD(&Set::addUnit); extern "C" void k3_008DF2B0(x32::Cpu& c) { k3a_008DF2B0(c); }   // K3 direct target

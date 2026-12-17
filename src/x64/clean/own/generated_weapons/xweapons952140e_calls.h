@@ -27,12 +27,12 @@ inline s32 PlaneSquadron_AmmoType(Word self) { return callVia<s32>(k3_007EDAD0, 
 inline s32 variant_construct_int(Word self, Word a1) { return callVia<s32>(k3_00884A00, game::exe::fn::other::variant_construct_int_00884a00, self, {a1}); }
 inline s32 variant_construct_entity(Word self, Word a1) { return callVia<s32>(k3_00884A90, game::exe::fn::other::variant_construct_entity_00884a90, self, {a1}); }
 inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, game::exe::fn::other::variant_destruct_00884af0, self); }
-inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
-inline bool Unit_IsCurrentPlayerUnit(Word self) { return call<bool>(game::exe::fn::other::BSP_Unit_IsCurrentPlayerUnit, self); }
+inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00887E50, game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
+inline bool Unit_IsCurrentPlayerUnit(Word self) { return callVia<bool>(k3_00965810, game::exe::fn::other::BSP_Unit_IsCurrentPlayerUnit, self); }
 inline s32 EntityWarning_ConstructWithId(Word self, Word a1, Word a2) { return callVia<s32>(k3_00974150, game::exe::fn::other::BSP_EntityWarning_ConstructWithId, self, {a1, a2}); }
-inline s32 function_975EA0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_975EA0, self, {a1}); }
-inline s32 WarningManager_Report(Word self, Word a1) { return call<s32>(game::exe::fn::mission::reportWarning, self, {a1}); }
-inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::script::BSP_WarningChannel_Evaluate, 0, {a1, a2, a3}); }
-inline Object_8* WarningManager_ChannelIndex(Word self, Word a1) { return call<Object_8*>(game::exe::fn::mission::listenersOf, self, {a1}); }
+inline s32 function_975EA0(Word self, Word a1) { return callVia<s32>(k3_00975EA0, game::exe::fn::other::fn_975EA0, self, {a1}); }
+inline s32 WarningManager_Report(Word self, Word a1) { return callVia<s32>(k3_009763E0, game::exe::fn::mission::reportWarning, self, {a1}); }
+inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0097B8C0, game::exe::fn::script::BSP_WarningChannel_Evaluate, 0, {a1, a2, a3}); }
+inline Object_8* WarningManager_ChannelIndex(Word self, Word a1) { return callVia<Object_8*>(k3_00980150, game::exe::fn::mission::listenersOf, self, {a1}); }
 }
 }

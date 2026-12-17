@@ -811,6 +811,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_UnitInstance_ApplyCamo), "auto_ships", "UnitInstance_ApplyCamo", GAME_MEMBER(UnitInstance_ApplyCamo)},
     {EXE_ROW(fn::ships::fn_81C460), "auto_ships", "function_81C460", GAME_REGISTERS(function_81C460)},
 };
+extern "C" const x32::Fn k3a_00818340 = GAME_MEMBER(ShipUnit_DescribeState); extern "C" void k3_00818340(x32::Cpu& c) { k3a_00818340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0081B7C0 = GAME_MEMBER(UnitInstance_ApplyCamo); extern "C" void k3_0081B7C0(x32::Cpu& c) { k3a_0081B7C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0081C460 = GAME_REGISTERS(function_81C460); extern "C" void k3_0081C460(x32::Cpu& c) { k3a_0081C460(c); }   // K3 direct target
 const bool installed = install(rows);

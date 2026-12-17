@@ -288,6 +288,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::scene_text_writer_write_indent_0094fdc0), "auto_menu", "scene_text_writer_write_indent", GAME_MEMBER(scene_text_writer_write_indent)},
     {EXE_ROW(fn::menu::scene_text_writer_write_string), "auto_menu", "scene_text_writer_write_string", GAME_MEMBER(scene_text_writer_write_string)},
 };
+extern "C" const x32::Fn k3a_00911CE0 = GAME_MEMBER(ScoreTable_DamagePoints); extern "C" void k3_00911CE0(x32::Cpu& c) { k3a_00911CE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00910570 = GAME_MEMBER(ScoreTable_SuicidePoints); extern "C" void k3_00910570(x32::Cpu& c) { k3a_00910570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009119E0 = GAME_MEMBER(function_9119E0); extern "C" void k3_009119E0(x32::Cpu& c) { k3a_009119E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00911C00 = GAME_MEMBER(ScoreTable_KillPoints); extern "C" void k3_00911C00(x32::Cpu& c) { k3a_00911C00(c); }   // K3 direct target

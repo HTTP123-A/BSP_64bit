@@ -17,17 +17,17 @@ inline s32 EntityTrack_FindActionBefore(Word self, Word a1, Word a2) { return ca
 inline s32 ShakeChannel_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00456420, game::exe::fn::other::BSP_ShakeChannel_Construct, self, {a1, a2, a3, a4, a5}); }
 inline Object_16* function_457F30(Word a1, Word a2, Word a3) { return callVia<Object_16*>(k3_00457F30, game::exe::fn::menu::fn_457F30, 0, {a1, a2, a3}); }
 inline s32 function_457FF0(Word self, Word a1) { return callVia<s32>(k3_00457FF0, game::exe::fn::scene::fn_457FF0, self, {a1}); }
-inline Vec3* EntityTrack_EvalPosition(Word self, Word a1, Word a2, Word a3) { return call<Vec3*>(game::exe::fn::other::BSP_EntityTrack_EvalPosition, self, {a1, a2, a3}); }
-inline s32 MovieEntityTrack_Update(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_MovieEntityTrack_Update, self, {a1}); }
+inline Vec3* EntityTrack_EvalPosition(Word self, Word a1, Word a2, Word a3) { return callVia<Vec3*>(k3_004581E0, game::exe::fn::other::BSP_EntityTrack_EvalPosition, self, {a1, a2, a3}); }
+inline s32 MovieEntityTrack_Update(Word self, Word a1) { return callVia<s32>(k3_00459020, game::exe::fn::other::BSP_MovieEntityTrack_Update, self, {a1}); }
 inline s32 function_459900(Word self, Word a1) { return callVia<s32>(k3_00459900, game::exe::fn::other::fn_459900, self, {a1}); }
 inline s32 function_4599A0(Word self, Word a1) { return callVia<s32>(k3_004599A0, game::exe::fn::other::fn_4599A0, self, {a1}); }
 inline s32 function_459AE0(Word self, Word a1) { return callVia<s32>(k3_00459AE0, game::exe::fn::other::fn_459AE0, self, {a1}); }
 inline Object_7* function_459EA0(Word a1, Word a2, Word a3) { return callVia<Object_7*>(k3_00459EA0, game::exe::fn::menu::fn_459EA0, 0, {a1, a2, a3}); }
-inline s32 MovieNamedList_Clear(Word self) { return call<s32>(game::exe::fn::other::BSP_MovieNamedList_Clear, self); }
+inline s32 MovieNamedList_Clear(Word self) { return callVia<s32>(k3_00459F40, game::exe::fn::other::BSP_MovieNamedList_Clear, self); }
 inline Object_8* function_459FE0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_8*>(k3_00459FE0, game::exe::fn::menu::fn_459FE0, self, {a1, a2, a3, a4}); }
 inline s32 CameraTrack_UpdateShakes(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::camera::BSP_CameraTrack_UpdateShakes, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline MovieEntityTrack* MovieEntityTrack_Construct(Word self) { return callVia<MovieEntityTrack*>(k3_0045B100, game::exe::fn::other::BSP_MovieEntityTrack_Construct, self); }
-inline s32 MovieAction_DestructBase(Word self) { return call<s32>(game::exe::fn::other::BSP_MovieAction_DestructBase, self); }
+inline s32 MovieAction_DestructBase(Word self) { return callVia<s32>(k3_00465610, game::exe::fn::other::BSP_MovieAction_DestructBase, self); }
 inline s32 MovieTimedFlag_Construct(Word self, Word a1) { return callVia<s32>(k3_004658D0, game::exe::fn::other::BSP_MovieTimedFlag_Construct, self, {a1}); }
 }
 }

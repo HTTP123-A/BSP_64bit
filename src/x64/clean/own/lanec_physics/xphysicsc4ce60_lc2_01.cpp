@@ -1,6 +1,7 @@
 // xphysicsc4ce60_lc2_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xphysicsc4ce60_lc2_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xphysicsc4ce60_lc2 {
 namespace {
@@ -33,6 +34,7 @@ Object_2* DynSap_InitializeEndpoint(DynSap* self, s32 extra, Object_2* object, O
 x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_DynSap_InitializeEndpoint_00C4CE60), "lanec_physics", "DynSap_InitializeEndpoint", GAME_REGISTERS(DynSap_InitializeEndpoint)},
 };
+extern "C" const x32::Fn k3a_00C4CE60 = GAME_REGISTERS(DynSap_InitializeEndpoint); extern "C" void k3_00C4CE60(x32::Cpu& c) { k3a_00C4CE60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

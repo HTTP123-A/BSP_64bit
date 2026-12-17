@@ -378,8 +378,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotStateDogfightManeuver_Enter), "auto_ai", "BotStateDogfightManeuver_Enter", GAME_MEMBER(BotStateDogfightManeuver_Enter)},
     {EXE_ROW(fn::ai::thunk_BSP_LandMoveToState_Destroy), "auto_ai", "thunk_BSP_LandMoveToState_Destroy", GAME_MEMBER(thunk_BSP_LandMoveToState_Destroy)},
 };
+extern "C" const x32::Fn k3a_009A85B0 = GAME_MEMBER(BotStateDogfightManeuver_IsThreatened); extern "C" void k3_009A85B0(x32::Cpu& c) { k3a_009A85B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A84E0 = GAME_MEMBER(BotStateDogfightManeuver_Construct); extern "C" void k3_009A84E0(x32::Cpu& c) { k3a_009A84E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A8560 = GAME_MEMBER(BotStateDogfightManeuver_ArmFromAim); extern "C" void k3_009A8560(x32::Cpu& c) { k3a_009A8560(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009A7A50 = &::game::xai9a76e0e::enter_9A7A50; extern "C" void k3_009A7A50(x32::Cpu& c) { k3a_009A7A50(c); }   // K3 direct target (batch 6: adapter of this module)

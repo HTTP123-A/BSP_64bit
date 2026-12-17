@@ -19,10 +19,10 @@ inline Ref<Object_3>& g_F8A2FC = global<Ref<Object_3>>(game::exe::var::networkSe
 namespace exe {
 inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, game::exe::fn::shared::forgetSingleton, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
 inline s32 STL_LegacySboString_CompareSubstring(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_004BEB60, game::exe::fn::other::STL_LegacySboString_CompareSubstring_004beb60, self, {a1, a2, a3, a4}); }
 inline s32 InGameHud_GetControlledUnit() { return callVia<s32>(k3_00644230, game::exe::fn::hud::BSP_InGameHud_GetControlledUnit, 0); }
-inline bool Unit_IsSelectableForControl(Word self, Word edx_, Word a1) { return callRegisters<bool>(game::exe::fn::entity::isSelectable, self, edx_, {a1}); }
+inline bool Unit_IsSelectableForControl(Word self, Word edx_, Word a1) { return callRegistersVia<bool>(k3_00645060, game::exe::fn::entity::isSelectable, self, edx_, {a1}); }
 inline bool Unit_IsSelectableForCurrentPlayer(Word self, Word edx_) { return callRegistersVia<bool>(k3_00645160, game::exe::fn::unit::isSelectableForCurrentPlayer, self, edx_); }
 inline s32 InGameHudRoot_SetSpectatedUnit(Word self, Word a1) { return callVia<s32>(k3_00647300, game::exe::fn::unit::show, self, {a1}); }
 inline s32 InGameHudRoot_EnsureSelectableControlledUnit(Word self) { return callVia<s32>(k3_00648930, game::exe::fn::hud::BSP_InGameHudRoot_EnsureSelectableControlledUnit, self); }

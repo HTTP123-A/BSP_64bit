@@ -16,9 +16,9 @@ namespace exe {
 inline s32 GuiWidget_SetSceneNode(Word self, Word a1) { return callVia<s32>(k3_00AA6720, game::exe::fn::menu::setNode, self, {a1}); }
 inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, game::exe::fn::menu::constructWidget, self, {a1}); }
 inline s32 GuiScreen_ComposeScriptPath(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AC5600, game::exe::fn::script::BSP_GuiScreen_ComposeScriptPath, self, {a1, a2}); }
-inline s32 GuiLayer_ComposeScriptPath(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_GuiLayer_ComposeScriptPath, self, {a1}); }
-inline s32 RendererLuaBase_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_RendererLuaBase_Construct, self); }
-inline s32 RendererLuaBase_Destruct(Word self) { return call<s32>(game::exe::fn::render::BSP_RendererLuaBase_Destruct, self); }
+inline s32 GuiLayer_ComposeScriptPath(Word self, Word a1) { return callVia<s32>(k3_00AC5770, game::exe::fn::script::BSP_GuiLayer_ComposeScriptPath, self, {a1}); }
+inline s32 RendererLuaBase_Construct(Word self) { return callVia<s32>(k3_00B1BA30, game::exe::fn::render::BSP_RendererLuaBase_Construct, self); }
+inline s32 RendererLuaBase_Destruct(Word self) { return callVia<s32>(k3_00B1BAD0, game::exe::fn::render::BSP_RendererLuaBase_Destruct, self); }
 inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
 inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
 inline bool LuaObject_IsString(Word self) { return callVia<bool>(k3_00B660A0, game::exe::fn::script::BSP_LuaObject_IsString, self); }
@@ -28,24 +28,24 @@ inline String* LuaReference_GetIntegerOrDefault(Word self, Word a1) { return cal
 inline bool LuaObject_IsUnbound(Word a1) { return callVia<bool>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
 inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return callVia<s32>(k3_00B66BD0, game::exe::fn::mission::constructScripts, self); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline s32 LuaObject_SetStringField(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B674C0, game::exe::fn::script::BSP_LuaObject_SetStringField, self, {a1, a2}); }
 inline String* LuaObject_Destruct(Word self, Word eax_) { return callWith<String*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline String* LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::units::valueAtString, self, {a1, a2}); }
+inline String* LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return callVia<String*>(k3_00B68100, game::exe::fn::units::valueAtString, self, {a1, a2}); }
 inline String* LuaObject_ConstructStringOrDefault(Word self, Word ebx_, Word a1, Word a2) { return callWith<String*>(game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B69D40, game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A020, game::exe::fn::mission::openScripts, self, {a1}); }
 inline s32 Node_PropagateRootRegistration(Word self, Word eax_, Word a1) { return callWith<s32>(game::exe::fn::ship::initModel, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1}); }
 inline String* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<String*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline String* free(Word a1) { return call<String*>(game::exe::fn::crt::free, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
-inline s32 LuaObjectVector_Tidy(Word self) { return call<s32>(game::exe::fn::script::BSP_LuaObjectVector_Tidy, self); }
+inline s32 LuaObjectVector_Tidy(Word self) { return callVia<s32>(k3_00441210, game::exe::fn::script::BSP_LuaObjectVector_Tidy, self); }
 inline s32 LuaReader_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004425C0, game::exe::fn::script::BSP_LuaReader_Construct, self, {a1, a2, a3, a4, a5}); }
 inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, game::exe::fn::stringArray::append, self, {a1}); }
 }

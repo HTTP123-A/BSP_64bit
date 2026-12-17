@@ -1,12 +1,11 @@
 // B4 lua-cpp S1 (08/12): luaSmartAutoControl(now) of scripts\global\smartweapons.lua (~line 1175, called by luaSmartTick
-// every 0.25 s under pcall) in C++, 1:1: automatic missile salvos of the player's missile ships.
+// every 0.25 s under pcall) in C++, 1:1: automatic missile salvos of the player's missile ships. Since 17/12, with our missile code
+// (Ultra.SalvoRoom) the salvo size comes from the salvo plan and the targets from each launch tick: not 1:1 there; without it 1:1.
 // Ported (as C++ copies; the Lua functions stay for their other callers): luaSmartAutoControl, luaSmartAutoShip,
-// luaSmartAutoShot, luaSmartPickTargets, luaSmartShipList, luaSmartSelected, luaSmartParty, luaSmartDist, luaSmartHoldFire.
-// Called back through their Lua globals (same order, same arguments): luaSmartLocked, luaSmartInFlight, luaFcManualOk,
+// luaSmartAutoShot, luaSmartShipList, luaSmartSelected, luaSmartParty, luaSmartDist, luaSmartHoldFire.
+// Called back through their Lua globals (same order, same arguments): luaSmartPickTargets (or Ultra.SalvoRoom), luaFcManualOk,
 // luaTomahawkTargetAllowed, luaSmartLog, GetSelectedUnit, UnitGetFireStance, GetPosition, GetRotation, GetGun,
 // GunForceFireWithAngle, tostring, math.rad / math.tan / math.deg, string.format (Lua's own: exact in every build).
-// table.sort(cands, a.score > b.score): Lua 5.1's auxsort (ltablib.c) replayed on the scores; the result order depends
-// only on the comparisons, so it is the same permutation (ties included).
 // Assumes nobody replaces the ported Lua globals (luaSmartAutoShip, luaSmartParty...) at run time.
 // Lua shim: luaSmartAutoControl = function(now) local e = Ultra.SmartAutoControl(now) if e then error(e, 0) end end
 #pragma once
@@ -18,44 +17,6 @@
 namespace luasys {
 
 namespace auto_detail {
-// ltablib.c auxsort (Lua 5.1.5) on an array a[1..n]; lt(x, y) = sort_comp = "x before y"
-template <class T, class Lt> void AuxSort(std::vector<T>& a, int l, int u, Lt lt) {
-    const int n = static_cast<int>(a.size()) - 1;   // Lua would read nil past the ends and fail in the comparator
-    while (l < u) {
-        int i, j;
-        if (lt(a[u], a[l])) std::swap(a[l], a[u]);
-        if (u - l == 1) break;
-        i = (l + u) / 2;
-        if (lt(a[i], a[l])) std::swap(a[i], a[l]);
-        else if (lt(a[u], a[i])) std::swap(a[i], a[u]);
-        if (u - l == 2) break;
-        const T p = a[i];
-        std::swap(a[i], a[u - 1]);
-        i = l;
-        j = u - 1;
-        for (;;) {
-            while (++i <= n && lt(a[i], p)) {
-                if (i > u) throw LuaErr{"invalid order function for sorting"};
-            }
-            while (--j >= 1 && lt(p, a[j])) {
-                if (j < l) throw LuaErr{"invalid order function for sorting"};
-            }
-            if (j < i) break;
-            std::swap(a[i], a[j]);
-        }
-        std::swap(a[u - 1], a[i]);
-        if (i - l < u - i) {
-            j = l;
-            i = i - 1;
-            l = i + 2;
-        } else {
-            j = i + 1;
-            i = u;
-            u = j - 2;
-        }
-        AuxSort(a, j, i, lt);
-    }
-}
 inline bool IsFalse(int type, bool truthy) { return type == 1 && !truthy; }   // value == false (boolean false only)
 }  // namespace auto_detail
 
@@ -117,71 +78,12 @@ template <class A> int SmartShipList(Ctx<A>& c) {
     return out;
 }
 
-// luaSmartPickTargets(ship, cls, n, p): new table of targets (pushed)
-template <class A> int SmartPickTargets(Ctx<A>& c, int ship, int cls, int n, int p) {
-    using M = typename A::Arith;
-    const int out = c.NewTable();
-    const int spec = c.Index(c.Global("SmartMissile"), cls);
-    const int side = SmartParty(c);
-    const int locked = c.Call("luaSmartLocked", {ship}, 1);
-    int cats = c.Global("MissileShipTypes");
-    if (c.Truthy(c.Field(spec, "land"))) {
-        const int src = cats;
-        const int nt = c.Getn(src);                 // { unpack(MissileShipTypes) }
-        const int copy = c.NewTable(nt, 0);
-        for (int k = 1; k <= nt; ++k) {
-            c.RawGeti(src, k);
-            A::rawseti(c.L, copy, k);
-        }
-        c.Insert(copy, c.PushStr("landfort"));      // table.insert(cats, "landfort")
-        cats = copy;
-    }
-    struct Cand { double score, left; int slot; };   // slot = index in the anchor table (keeps e alive)
-    std::vector<Cand> cands(1);                      // 1-based like the Lua table
-    const int anchor = c.NewTable();
-    const bool tomahawk = c.Type(cls) == Ctx<A>::kNumber && A::tonumber(c.L, cls) == 972;
-    c.Pairs(cats, [&](int, int cat) {
-        const int list = c.Index(c.Field(c.Index(c.Global("recon"), side), "enemy"), cat);   // recon[side].enemy[cat]
-        if (!c.Truthy(list)) return true;
-        c.Pairs(list, [&](int, int e) {
-            if (c.Truthy(c.Field(e, "Dead"))) return true;
-            if (tomahawk && !c.Truthy(c.Call("luaTomahawkTargetAllowed", {e}, 1))) return true;
-            const int a = c.Call("GetPosition", {e}, 1);                 // luaSmartDist(GetPosition(e), p)
-            const double dx = M::Sub(c.Num(c.Field(a, "x")), c.Num(c.Field(p, "x")));
-            const double dz = M::Sub(c.Num(c.Field(a, "z")), c.Num(c.Field(p, "z")));
-            const double d = M::Sqrt(M::Add(M::Mul(dx, dx), M::Mul(dz, dz)));
-            if (!(d <= c.Num(c.Field(spec, "range")) && d >= c.Num(c.Field(c.Global("SmartAuto"), "minRange")))) return true;
-            const int w = c.Index(c.Global("SmartAutoWeight"), cat);
-            double score = M::Sub(c.Truthy(w) ? c.Num(w) : 1, M::Div(d, c.Num(c.Field(spec, "range"))));
-            if (c.Eq(e, locked)) score = M::Add(score, 10);
-            const int cap = c.Index(c.Global("SmartAutoCap"), cat);
-            const double capv = c.Truthy(cap) ? c.Num(cap) : 1;
-            const double left = M::Sub(capv, c.Num(c.Call("luaSmartInFlight", {e}, 1)));
-            const int slot = static_cast<int>(cands.size());
-            c.Push(e);
-            A::rawseti(c.L, anchor, slot);
-            cands.push_back({score, left, slot});
-            return true;
-        });
-        return true;
-    });
-    const int nc = static_cast<int>(cands.size()) - 1;
-    if (nc > 1) auto_detail::AuxSort(cands, 1, nc, [](const Cand& x, const Cand& y) { return x.score > y.score; });
-    const double want = c.Num(n);
-    bool again = true;
-    while (c.Getn(out) < want && again) {
-        again = false;
-        for (int k = 1; k <= nc; ++k) {
-            if (c.Getn(out) < want && cands[k].left > 0) {
-                c.Insert(out, c.RawGeti(anchor, cands[k].slot));
-                c.SetTop(c.Top() - 1);
-                cands[k].left = M::Sub(cands[k].left, 1);
-                again = true;
-            }
-        }
-    }
-    c.SetTop(out);
-    return out;
+// Ultra.SalvoRoom (own/weapons/missiles/missile_flight.cpp), or 0 when this build has no such function
+template <class A> int SalvoRoomFn(Ctx<A>& c) {
+    const int ultra = c.Global("Ultra");
+    if (c.Type(ultra) != Ctx<A>::kTable) return 0;
+    const int f = c.Field(ultra, "SalvoRoom");
+    return c.Type(f) == Ctx<A>::kFunction ? f : 0;
 }
 
 // luaSmartAutoShot(ship, now): true when one missile of the salvo left
@@ -285,13 +187,34 @@ template <class A> void SmartAutoShip(Ctx<A>& c, int ship, int nowIdx, bool sele
     const int ns = c.Getn(slots);
     const int first = c.IndexNum(slots, 1);
     const int cls1 = c.IndexNum(first, 2), cnt = c.Field(cfg, "count");
-    int targets = SmartPickTargets(c, ship, cls1, cnt, c.Call("GetPosition", {ship}, 1));
+    if (const int room = SalvoRoomFn(c)) {
+        // the salvo plan (shared/salvo_plan.h, owner 17/12): Ultra.SalvoRoom says how many (what the ship may still guide and what its
+        // targets in reach still need); each launch tick picks the target (missile_host.h planTargets), so no target is planned twice
+        auto size = [&](int cls) { const double k = c.Num(c.CallAt(room, {ship, cls}, 1)), n = c.Num(cnt); return static_cast<int>(k < n ? k : n); };
+        int nt = size(cls1);
+        if (nt == 0 && ns > 1) {
+            const int last = c.IndexNum(slots, ns);
+            const int lastCls = c.IndexNum(last, 2);
+            if (!c.Eq(lastCls, c.IndexNum(first, 2))) nt = size(lastCls);
+        }
+        c.SetFieldNum(ship, "SmartNext", M::Add(now, 3));
+        if (nt == 0) return;
+        c.SetFieldNil(ship, "SmartQueue");
+        c.SetFieldNum(ship, "SmartLeft", nt);
+        c.SetField(ship, "SmartFireAt", nowIdx);
+        c.SetFieldNum(ship, "SmartSlot", 1);
+        c.SetFieldNum(ship, "SmartNext", M::Add(now, c.Num(c.Field(cfg, "cooldown"))));
+        c.Call("luaSmartLog", {c.PushStr("AUTO " + c.ToString(c.Field(ship, "Name")) + " salvo " + Ctx<A>::NumStr(nt) + " (targets chosen at launch)")}, 0);
+        return;
+    }
+    // a build without our missile code: the Lua's own choice, 1:1 (luaSmartPickTargets, the queue the Lua launch tick reads)
+    int targets = c.Call("luaSmartPickTargets", {ship, cls1, cnt, c.Call("GetPosition", {ship}, 1)}, 1);
     if (c.Getn(targets) == 0 && ns > 1) {
         const int last = c.IndexNum(slots, ns);
         const int lastCls = c.IndexNum(last, 2);
         if (!c.Eq(lastCls, c.IndexNum(first, 2))) {
             const int cnt2 = c.Field(cfg, "count");
-            targets = SmartPickTargets(c, ship, lastCls, cnt2, c.Call("GetPosition", {ship}, 1));
+            targets = c.Call("luaSmartPickTargets", {ship, lastCls, cnt2, c.Call("GetPosition", {ship}, 1)}, 1);
         }
     }
     c.SetFieldNum(ship, "SmartNext", M::Add(now, 3));

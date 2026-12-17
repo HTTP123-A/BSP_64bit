@@ -1,5 +1,6 @@
 // mesh.cpp - a mesh: sections (triangles with one material), streams of vertices and indices, LOD levels. Reading it from a model file, copying it, its size.
 #include "../shared/mesh_levels.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "game_calls.h"
 #include "mesh.h"
 #include "textures.h"
@@ -278,6 +279,9 @@ x32::Rep rows[] = {
     ROW(0xB939C0, "isItemKind", isItemKind<0x1090454>)
     ROW(0xB93A40, "isItemKind", isItemKind<0x1090468>)
 };
+extern "C" const x32::Fn k3a_00B73B70 = (GAME_MEMBER((setIndices))); extern "C" void k3_00B73B70(x32::Cpu& c) { k3a_00B73B70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B73C60 = (GAME_MEMBER((appendSection))); extern "C" void k3_00B73C60(x32::Cpu& c) { k3a_00B73C60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B93D30 = (GAME_MEMBER((readTexture))); extern "C" void k3_00B93D30(x32::Cpu& c) { k3a_00B93D30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game

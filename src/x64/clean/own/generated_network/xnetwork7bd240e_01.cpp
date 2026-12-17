@@ -554,6 +554,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::exitMessage), "auto_network", "SessionMessage_UNITEXITED_Construct", GAME_MEMBER(SessionMessage_UNITEXITED_Construct)},
     {EXE_ROW(fn::network::SessionMessage_PLANESQUADRON_CREATE_IsType), "auto_network", "SessionMessage_PLANESQUADRON_CREATE_IsType", GAME_STDCALL(SessionMessage_PLANESQUADRON_CREATE_IsType)},
 };
+extern "C" const x32::Fn k3a_007BDD30 = GAME_MEMBER(SessionMessage_PLANE_SYNC_Construct); extern "C" void k3_007BDD30(x32::Cpu& c) { k3a_007BDD30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007BD3E0 = GAME_MEMBER(SessionMessage_PLANE_CREATE_Construct); extern "C" void k3_007BD3E0(x32::Cpu& c) { k3a_007BD3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007EDEB0 = GAME_MEMBER(SessionMessage_ENTITY_RELOCATE_ConstructHeading); extern "C" void k3_007EDEB0(x32::Cpu& c) { k3a_007EDEB0(c); }   // K3 direct target
 const bool installed = install(rows);

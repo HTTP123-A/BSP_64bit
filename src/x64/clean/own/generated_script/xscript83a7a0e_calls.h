@@ -7,7 +7,7 @@
 namespace game::xscript83a7a0e {
 
 namespace exe {
-inline s32 STL_UninitializedFillNSettingsKeyedStrings(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::app::STL_UninitializedFillNSettingsKeyedStrings_00839, self, edx_, {a1, a2, a3, a4}); }
+inline s32 STL_UninitializedFillNSettingsKeyedStrings(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00839FD0, game::exe::fn::app::STL_UninitializedFillNSettingsKeyedStrings_00839, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_UninitializedFillNSettingsRecords30(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0083A0C0, game::exe::fn::app::STL_UninitializedFillNSettingsRecords30_0083A0C0, self, edx_, {a1, a2, a3, a4}); }
 }
 }

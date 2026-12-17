@@ -397,6 +397,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_Enter), "auto_ai", "BotStateKamikazeGoTowards_Enter", GAME_MEMBER(BotStateKamikazeGoTowards_Enter)},
     {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_Tick), "auto_ai", "BotStateKamikazeGoTowards_Tick", GAME_MEMBER(BotStateKamikazeGoTowards_Tick)},
 };
+extern "C" const x32::Fn k3a_009ABF60 = GAME_MEMBER(BotApproachKamikaze_RedrawAimError); extern "C" void k3_009ABF60(x32::Cpu& c) { k3a_009ABF60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AB500 = GAME_REGISTERS(BotTaskDogfight_Create); extern "C" void k3_009AB500(x32::Cpu& c) { k3a_009AB500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AB570 = GAME_REGISTERS(BotTask_MakeDogfight); extern "C" void k3_009AB570(x32::Cpu& c) { k3a_009AB570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AB740 = GAME_MEMBER(BotTaskDropKamikaze_RegisterStateNames); extern "C" void k3_009AB740(x32::Cpu& c) { k3a_009AB740(c); }   // K3 direct target

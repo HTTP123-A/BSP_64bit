@@ -10,9 +10,9 @@ constexpr u32 kTable_LineOfSightTrigger = game::exe::var::rdata::rdata_D005AC;  
 constexpr u32 kTable_LineOfSightTrigger_ = game::exe::var::rdata::rdata_D00594;   // table of functions
 namespace exe {
 inline Object_5* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<Object_5*>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 HitRecord_Reset(Word self) { return call<s32>(game::exe::fn::hit::reset, self); }
+inline s32 HitRecord_Reset(Word self) { return callVia<s32>(k3_00470470, game::exe::fn::hit::reset, self); }
 inline Object_5* HitRecord_Destroy(Word self) { return callVia<Object_5*>(k3_004704B0, game::exe::fn::hit::letGo, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline s32 LuaTrigger_FireCallback(Word self) { return callVia<s32>(k3_0074FDD0, game::exe::fn::script::BSP_LuaTrigger_FireCallback, self); }
 inline bool function_84B6B0(Word self, Word edx_, Word a1) { return callRegistersVia<bool>(k3_0084B6B0, game::exe::fn::script::fn_84B6B0, self, edx_, {a1}); }
 }

@@ -26,16 +26,16 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, 
 inline StringBuilder* StringBuilder_AppendHeader(Word self, Word a1) { return callVia<StringBuilder*>(k3_00BD1A20, game::exe::fn::other::BSP_StringBuilder_AppendHeader, self, {a1}); }
 inline StringBuilder* StringBuilder_AppendCString(Word self, Word ebx_, Word a1) { return callWith<StringBuilder*>(game::exe::fn::other::BSP_StringBuilder_AppendCString, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 StringBuilder_AppendUnsignedBits(Word self, Word a1) { return callVia<s32>(k3_00BD1CA0, game::exe::fn::other::BSP_StringBuilder_AppendUnsignedBits, self, {a1}); }
-inline bool VFS_ResolveExistingName(Word self, Word a1) { return call<bool>(game::exe::fn::effects::resolveName, self, {a1}); }
+inline bool VFS_ResolveExistingName(Word self, Word a1) { return callVia<bool>(k3_00BDF4C0, game::exe::fn::effects::resolveName, self, {a1}); }
 inline s32 function_C2DE00(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_C2DE00, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_C2DED2(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_C2DED2, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_C2DEDE(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_C2DEDE, 0, {a1, a2, a3}); }
 inline s32 function_C2DEE4(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_C2DEE4, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_C2DEEA(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DEEA, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 StringBuilder_Destroy(Word self) { return callVia<s32>(k3_00425F80, game::exe::fn::other::BSP_StringBuilder_Destroy, self); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline StringBuilder* StringBuilder_Construct(Word self) { return callVia<StringBuilder*>(k3_00426500, game::exe::fn::other::BSP_StringBuilder_Construct, self); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

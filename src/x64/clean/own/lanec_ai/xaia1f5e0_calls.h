@@ -39,7 +39,7 @@ inline float& g_F8AAF0 = global<float>(game::exe::var::data::data_F8AAF0);
 inline float& g_F8AAF4 = global<float>(game::exe::var::data::data_F8AAF4);
 inline u8& g_F8AAF8 = global<u8>(game::exe::var::data::data_F8AAF8);
 namespace exe {
-inline float Ai_NetDangerAtPoint(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::ai::BSP_Ai_NetDangerAtPoint, self, edx_); }
+inline float Ai_NetDangerAtPoint(Word self, Word edx_) { return callFloatRegistersVia(k3_00A01230, game::exe::fn::ai::BSP_Ai_NetDangerAtPoint, self, edx_); }
 inline Object_7* AiCommand_MoveToAttack_Construct(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_00A10890, game::exe::fn::ai::BSP_AiCommand_MoveToAttack_Construct, self, {a1, a2}); }
 inline Object_7* AiCommand_CautiousAttack_Construct(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_00A109B0, game::exe::fn::ai::BSP_AiCommand_CautiousAttack_Construct, self, {a1, a2}); }
 inline Vec3* AiGroup_LeaderPoint(Word self) { return callVia<Vec3*>(k3_00A10C20, game::exe::fn::other::BSP_AiGroup_LeaderPoint, self); }
@@ -56,22 +56,22 @@ inline s32 function_A27350(Word self, Word edx_) { return callRegistersVia<s32>(
 inline s32 STL_IntroSortLoop52(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A28300, game::exe::fn::other::STL_IntroSortLoop52_00a28300, self, edx_, {a1}); }
 inline s32 AiDebug_DefaultTextStyle() { return callVia<s32>(k3_00A2C050, game::exe::fn::hud::BSP_AiDebug_DefaultTextStyle, 0); }
 inline bool AiGroup_ShouldRouteCautiously(Word self, Word a1) { return call<bool>(game::exe::fn::aiGroup::shouldRouteCautiously, self, {a1}); }
-inline s32 AiDebug_GroupTargetText(Word self) { return call<s32>(game::exe::fn::ai::BSP_AiDebug_GroupTargetText, self); }
+inline s32 AiDebug_GroupTargetText(Word self) { return callVia<s32>(k3_00A2CDD0, game::exe::fn::ai::BSP_AiDebug_GroupTargetText, self); }
 inline Object_9* Ai_ActiveModeTuning() { return callVia<Object_9*>(k3_00A371A0, game::exe::fn::ai::activeModeTuning, 0); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline float RandomThreads_DrawUnsignedFraction(Word self) { return callFloatVia(k3_00BD2F40, game::exe::fn::effects::randomFraction, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }
 inline AiDebug* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<AiDebug*>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 NativeString_FromInt(Word self, Word a1) { return callVia<s32>(k3_004260B0, game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline String* NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<String*>(game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline AiGroup* TargetDescriptor_ResolvePosition(Word self, Word a1) { return call<AiGroup*>(game::exe::fn::orderTarget::position, self, {a1}); }
+inline AiGroup* TargetDescriptor_ResolvePosition(Word self, Word a1) { return callVia<AiGroup*>(k3_006F7DD0, game::exe::fn::orderTarget::position, self, {a1}); }
 inline AiGroup* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<AiGroup*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
-template <class... A> u8 Unit_IsFormationFollower(Word self, A... a) { return call<u8>(game::exe::fn::unit::isFormationFollower, self, {Word(a)...}); }
+template <class... A> u8 Unit_IsFormationFollower(Word self, A... a) { return callVia<u8>(k3_007788B0, game::exe::fn::unit::isFormationFollower, self, {Word(a)...}); }
 }
 }

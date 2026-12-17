@@ -474,6 +474,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionRecord_HasRequiredContent), "auto_network", "SessionRecord_HasRequiredContent", GAME_MEMBER(SessionRecord_HasRequiredContent)},
     {EXE_ROW(fn::network::MultiSessionBrowserScreen_OnWidgetHover), "auto_network", "MultiSessionBrowserScreen_OnWidgetHover", GAME_MEMBER(MultiSessionBrowserScreen_OnWidgetHover)},
 };
+extern "C" const x32::Fn k3a_005661C0 = GAME_MEMBER(MultiSessionBrowserScreen_GetSelectedSessionIndex); extern "C" void k3_005661C0(x32::Cpu& c) { k3a_005661C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00566370 = GAME_MEMBER(function_566370); extern "C" void k3_00566370(x32::Cpu& c) { k3a_00566370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00567BA0 = GAME_MEMBER(function_567BA0); extern "C" void k3_00567BA0(x32::Cpu& c) { k3a_00567BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00567EE0 = GAME_MEMBER(function_567EE0); extern "C" void k3_00567EE0(x32::Cpu& c) { k3a_00567EE0(c); }   // K3 direct target

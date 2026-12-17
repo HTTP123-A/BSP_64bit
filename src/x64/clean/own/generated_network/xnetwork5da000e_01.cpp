@@ -345,6 +345,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_5DEF80), "auto_network", "function_5DEF80", GAME_CDECL(function_5DEF80)},
     {EXE_ROW(fn::network::fn_5DF0F0), "auto_network", "function_5DF0F0", GAME_REGISTERS(function_5DF0F0)},
 };
+extern "C" const x32::Fn k3a_005DAF10 = GAME_MEMBER(LobbyMapEntry_CopyConstruct); extern "C" void k3_005DAF10(x32::Cpu& c) { k3a_005DAF10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005DECA0 = GAME_MEMBER(MultiGameLobby_RefreshMapIfChanged); extern "C" void k3_005DECA0(x32::Cpu& c) { k3a_005DECA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DA4C0 = GAME_STDCALL(function_5DA4C0); extern "C" void k3_005DA4C0(x32::Cpu& c) { k3a_005DA4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DA670 = GAME_MEMBER(function_5DA670); extern "C" void k3_005DA670(x32::Cpu& c) { k3a_005DA670(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005DACA0 = GAME_MEMBER(LobbyMapEntry_Destruct); extern "C" void k3_005DACA0(x32::Cpu& c) { k3a_005DACA0(c); }   // K3 direct target

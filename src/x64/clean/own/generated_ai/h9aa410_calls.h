@@ -11,6 +11,6 @@ constexpr u32 kText_targetfindweight = game::exe::var::text::targetfindweight;  
 constexpr u32 kText_washittimer = game::exe::var::text::washittimer;   // "washittimer"
 namespace exe {
 inline s32 BotApproachTargetRef_Save(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009FACC0, game::exe::fn::ai::BSP_BotApproachTargetRef_Save, self, {a1, a2, a3}); }
-inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
+inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD5010, game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
 }
 }

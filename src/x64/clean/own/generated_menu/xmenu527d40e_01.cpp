@@ -306,3 +306,4 @@ extern "C" const x32::Fn k3a_00529650 = GAME_MEMBER(TMPL_PtrArray_IndexOf); exte
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00529060 = &::game::xmenu527d40e::enter_529060; extern "C" void k3_00529060(x32::Cpu& c) { k3a_00529060(c); }   // K3 direct target (batch 6: adapter of this module)

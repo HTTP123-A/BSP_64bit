@@ -23,14 +23,14 @@ inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::ot
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return callVia<s32>(k3_004290B0, game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
 inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
 inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004295C0, game::exe::fn::other::BSP_BitCursor_WriteNumericFloat, self, {a1, a2, a3, a4, a5}); }
 inline Object_20* CommandTarget_ResolveObject(Word self) { return callVia<Object_20*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 MessageTimedKey_Destroy(Word self) { return callVia<s32>(k3_007029B0, game::exe::fn::other::BSP_MessageTimedKey_Destroy, self); }
 inline MessageTimedKey* MessageTimedKey_Assign(Word self, Word a1) { return callVia<MessageTimedKey*>(k3_00703230, game::exe::fn::other::BSP_MessageTimedKey_Assign, self, {a1}); }
 inline s32 STL_MessageTimedKeys_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_MessageTimedKeys_Erase_00703b10, self, {a1, a2, a3, a4, a5}); }

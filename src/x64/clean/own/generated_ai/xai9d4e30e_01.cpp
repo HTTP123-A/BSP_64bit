@@ -523,6 +523,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::function_9D91D0), "auto_ai", "function_9D91D0", GAME_MEMBER(function_9D91D0)},
     {EXE_ROW(fn::render::BSP_ShipAiDebug_DrawPathTree), "auto_ai", "ShipAiDebug_DrawPathTree", GAME_MEMBER(ShipAiDebug_DrawPathTree)},
 };
+extern "C" const x32::Fn k3a_009D7AF0 = GAME_MEMBER(ShipAi_ObstacleNodePassCorner); extern "C" void k3_009D7AF0(x32::Cpu& c) { k3a_009D7AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D4E30 = GAME_REGISTERS(BotTask_MakeTorpedo); extern "C" void k3_009D4E30(x32::Cpu& c) { k3a_009D4E30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D5EB0 = GAME_MEMBER(ShipAiPathNode_ObserverDestructBody); extern "C" void k3_009D5EB0(x32::Cpu& c) { k3a_009D5EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D60F0 = GAME_MEMBER(ShipAiObserverMember_DestructBody); extern "C" void k3_009D60F0(x32::Cpu& c) { k3a_009D60F0(c); }   // K3 direct target

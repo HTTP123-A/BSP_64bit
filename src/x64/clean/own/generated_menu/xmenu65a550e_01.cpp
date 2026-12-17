@@ -430,3 +430,5 @@ extern "C" const x32::Fn k3a_0065C9A0 = GAME_MEMBER(HudSupportManagerScreen_Sele
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0065A550 = &::game::xmenu65a550e::enter_65A550; extern "C" void k3_0065A550(x32::Cpu& c) { k3a_0065A550(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0065BBC0 = &::game::xmenu65a550e::enter_65BBC0; extern "C" void k3_0065BBC0(x32::Cpu& c) { k3a_0065BBC0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -9,9 +9,9 @@ constexpr u32 kTable_RenderEffectBase = game::exe::var::rdata::rdata_D5E140;   /
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 namespace exe {
 inline s32 NamedPointerListArray_AddUnderName(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AFF290, game::exe::fn::other::BSP_NamedPointerListArray_AddUnderName, self, {a1, a2, a3}); }
-inline s32 ParticleRows_SortDescending(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::effects::BSP_ParticleRows_SortDescending, self, edx_, {a1}); }
-inline Matrix* Node_GetLocalMatrix(Word self) { return call<Matrix*>(game::exe::fn::ship::movePeriscope, self); }
+inline s32 ParticleRows_SortDescending(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B05420, game::exe::fn::effects::BSP_ParticleRows_SortDescending, self, edx_, {a1}); }
+inline Matrix* Node_GetLocalMatrix(Word self) { return callVia<Matrix*>(k3_00B6DB60, game::exe::fn::ship::movePeriscope, self); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
-inline Object_9* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Object_9*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline Object_9* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<Object_9*>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }
 }
 }

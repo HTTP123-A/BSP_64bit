@@ -879,6 +879,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_FilterValueUp), "auto_network", "MultiSessionBrowserScreen_FilterValueUp", GAME_MEMBER(MultiSessionBrowserScreen_FilterValueUp)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_PrepareEnter), "auto_network", "MultiSessionBrowserScreen_PrepareEnter", GAME_MEMBER(MultiSessionBrowserScreen_PrepareEnter)},
 };
+extern "C" const x32::Fn k3a_0056D660 = GAME_MEMBER(MultiSessionBrowserScreen_FillSessionSettings); extern "C" void k3_0056D660(x32::Cpu& c) { k3a_0056D660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056DD80 = GAME_MEMBER(MultiSessionBrowserScreen_RefreshFilterRows); extern "C" void k3_0056DD80(x32::Cpu& c) { k3a_0056DD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0056E3E0 = GAME_MEMBER(MultiSessionBrowserScreen_UpdateCommandBar); extern "C" void k3_0056E3E0(x32::Cpu& c) { k3a_0056E3E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00570300 = GAME_MEMBER(MultiSessionBrowserScreen_PrepareEnter); extern "C" void k3_00570300(x32::Cpu& c) { k3a_00570300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056D9A0 = GAME_MEMBER(MultiSessionBrowserScreen_BuildFilterRows); extern "C" void k3_0056D9A0(x32::Cpu& c) { k3a_0056D9A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056E360 = GAME_MEMBER(MultiSessionBrowserScreen_BeginFilterEdit); extern "C" void k3_0056E360(x32::Cpu& c) { k3a_0056E360(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0056ED20 = GAME_MEMBER(MultiSessionBrowserScreen_SetFilterValueText); extern "C" void k3_0056ED20(x32::Cpu& c) { k3a_0056ED20(c); }   // K3 direct target

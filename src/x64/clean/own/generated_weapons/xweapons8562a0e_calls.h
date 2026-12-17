@@ -20,8 +20,8 @@ inline Ref<Object_8>& g_F89AA8 = global<Ref<Object_8>>(game::exe::var::data::sec
 namespace exe {
 inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
 inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, game::exe::fn::mission::endLink, self); }
-inline Observer* Observer_RegisterPair(Word self, Word edx_) { return callRegisters<Observer*>(game::exe::fn::entity::watch, self, edx_); }
-inline Observer* Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<Observer*>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline Observer* Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<Observer*>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline Observer* Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<Observer*>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 BombProjectile_Destruct(Word self) { return callVia<s32>(k3_006E2A20, game::exe::fn::weapons::BSP_BombProjectile_Destruct, self); }
 }
 }

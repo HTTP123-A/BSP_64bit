@@ -15,6 +15,6 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, game::exe::fn::mission::endLink, self); }
 inline s32 TMPL_IntArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00804090, game::exe::fn::other::TMPL_IntArray_Resize_00804090, self, {a1}); }
-inline s32 Recon_DestroySlot(Word self) { return call<s32>(game::exe::fn::other::BSP_Recon_DestroySlot, self); }
+inline s32 Recon_DestroySlot(Word self) { return callVia<s32>(k3_00805240, game::exe::fn::other::BSP_Recon_DestroySlot, self); }
 }
 }

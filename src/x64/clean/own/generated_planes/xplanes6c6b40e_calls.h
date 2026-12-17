@@ -22,7 +22,7 @@ inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return c
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 inline s32 function_4870F0() { return callVia<s32>(k3_004870F0, game::exe::fn::other::makeRowListHead, 0); }
 inline s32 function_659350() { return callVia<s32>(k3_00659350, game::exe::fn::other::fn_659350, 0); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 STL_List_BuyHeadNode() { return callVia<s32>(k3_006BFA20, game::exe::fn::other::STL_List_BuyHeadNode_006bfa20, 0); }
 inline s32 STL_List_Clear(Word self) { return callVia<s32>(k3_006BFB90, game::exe::fn::other::STL_List_Clear_006bfb90, self); }
 inline Object_17* function_6BFD60() { return callVia<Object_17*>(k3_006BFD60, game::exe::fn::other::fn_6BFD60, 0); }
@@ -31,11 +31,11 @@ inline s32 AirOpsSquadronKillObserver_OnNotify(Word self, Word a1) { return call
 inline s32 AirOpsCallbackList_Construct(Word self) { return callVia<s32>(k3_006C4FA0, game::exe::fn::other::BSP_AirOpsCallbackList_Construct, self); }
 inline s32 function_6C6BB0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_006C6BB0, game::exe::fn::planes::fn_6C6BB0, self, {a1, a2, a3, a4, a5}); }
 inline u32 function_6C6C10(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<u32>(k3_006C6C10, game::exe::fn::planes::fn_6C6C10, self, {a1, a2, a3, a4, a5}); }
-inline s32 AirOpsCallbackList8888_OnNotify(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_AirOpsCallbackList8888_OnNotify, self, {a1}); }
+inline s32 AirOpsCallbackList8888_OnNotify(Word self, Word a1) { return callVia<s32>(k3_006C88D0, game::exe::fn::other::BSP_AirOpsCallbackList8888_OnNotify, self, {a1}); }
 inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006C97B0, game::exe::fn::other::STL_Vector_InsertN_006c97b0, self, {a1, a2, a3, a4}); }
 inline u32 STL_Vector_InsertN_6C9A50(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<u32>(k3_006C9A50, game::exe::fn::other::STL_Vector_InsertN_006c9a50, self, {a1, a2, a3, a4}); }
 inline s32 function_6CA010(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006CA010, game::exe::fn::planes::fn_6CA010, self, {a1, a2, a3, a4}); }
 inline u32 function_6CA0F0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<u32>(k3_006CA0F0, game::exe::fn::planes::fn_6CA0F0, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 VehicleClass_GetRegistryId(Word self) { return call<s32>(game::exe::fn::other::BSP_VehicleClass_GetRegistryId, self); }
+inline s32 VehicleClass_GetRegistryId(Word self) { return callVia<s32>(k3_0095B9C0, game::exe::fn::other::BSP_VehicleClass_GetRegistryId, self); }
 }
 }

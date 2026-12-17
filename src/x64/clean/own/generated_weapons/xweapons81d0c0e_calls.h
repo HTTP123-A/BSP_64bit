@@ -24,7 +24,7 @@ inline u32 function_80F110(Word self) { return callVia<u32>(k3_0080F110, game::e
 inline s32 STL_UninitializedCopy8(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00815340, game::exe::fn::app::STL_UninitializedCopy8_00815340, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_81CB10() { return callVia<s32>(k3_0081CB10, game::exe::fn::weapons::fn_81CB10, 0); }
 inline s32 ShipWeaponDirector_Destruct(Word self) { return callVia<s32>(k3_00835F10, game::exe::fn::weapons::BSP_ShipWeaponDirector_Destruct, self); }
-inline s32 WeaponDirector_VisitProperties(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_WeaponDirector_VisitProperties, self, {a1}); }
+inline s32 WeaponDirector_VisitProperties(Word self, Word a1) { return callVia<s32>(k3_008360C0, game::exe::fn::weapons::BSP_WeaponDirector_VisitProperties, self, {a1}); }
 inline TorpedoCreateMessage* TorpedoCreateMessage_Construct(Word self, Word a1, Word a2) { return callVia<TorpedoCreateMessage*>(k3_00855CC0, game::exe::fn::weapons::BSP_TorpedoCreateMessage_Construct, self, {a1, a2}); }
 inline s32 TurningGun_SetAnglesImmediate(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0085B0F0, game::exe::fn::turningGun::setAngles, self, {a1, a2, a3, a4}); }
 }

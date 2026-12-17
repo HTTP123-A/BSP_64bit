@@ -326,6 +326,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneRecordList_DestroyAll), "auto_scene", "SceneRecordList_DestroyAll", GAME_MEMBER(SceneRecordList_DestroyAll)},
     {EXE_ROW(fn::scene::Library_CaseInsensitiveStringIntMapLowerBound), "auto_scene", "Library_CaseInsensitiveStringIntMapLowerBound", GAME_MEMBER(Library_CaseInsensitiveStringIntMapLowerBound)},
 };
+extern "C" const x32::Fn k3a_004A6830 = GAME_MEMBER(UnitTraffic_Create); extern "C" void k3_004A6830(x32::Cpu& c) { k3a_004A6830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B01E0 = GAME_MEMBER(SoldierRegistryNode_Initialize); extern "C" void k3_004B01E0(x32::Cpu& c) { k3a_004B01E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BC120 = GAME_MEMBER(World_FirstBoxEdgeCrossing); extern "C" void k3_004BC120(x32::Cpu& c) { k3a_004BC120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BF930 = GAME_MEMBER(SceneRecordList_DestroyAll); extern "C" void k3_004BF930(x32::Cpu& c) { k3a_004BF930(c); }   // K3 direct target

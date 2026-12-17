@@ -66,6 +66,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::endArguments), "auto_script", "LuaArgsHolder_Destroy", GAME_MEMBER(LuaArgsHolder_Destroy)},
     {EXE_ROW(fn::render::BSP_ShaderCache_PreloadFromScript), "auto_script", "ShaderCache_PreloadFromScript", GAME_MEMBER(ShaderCache_PreloadFromScript)},
 };
+extern "C" const x32::Fn k3a_0073BF80 = GAME_MEMBER(ShaderCache_PreloadFromScript); extern "C" void k3_0073BF80(x32::Cpu& c) { k3a_0073BF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00733D50 = GAME_MEMBER(LuaArgsHolder_Destroy); extern "C" void k3_00733D50(x32::Cpu& c) { k3a_00733D50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

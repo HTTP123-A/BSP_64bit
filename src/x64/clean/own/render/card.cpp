@@ -406,7 +406,26 @@ void endPicture(Device* self, CountedObject* unknown) {
     }
 }
 
+// B2F4C0: takes one vertex layout out of the game's map of hardware layouts (the first entry that holds it). The exe walks with an iterator
+// {map, node} in its own frame (entry esp - 8) and answers with that iterator's address, or with the first node when the map is empty;
+// the iterator is kept in the same guest place here so the answer is the same word.
+u32 forgetVertexLayout(u32 layout) {
+    constexpr u32 kLayoutAt = 32;                                         // in a node of the map
+    auto& c = cpu();
+    const u32 keep = c.esp, end = x32::m32(::game::exe::var::render::vertexLayouts + 4), spot = keep - 8;   // the map: head node at +4
+    c.esp = spot;                                                         // the frame: what the game's functions push goes below the iterator
+    u32 node = x32::m32(end), answer = node;
+    x32::m32(spot) = ::game::exe::var::render::vertexLayouts; x32::m32(spot + 4) = node;
+    while (node != end) {
+        if (x32::m32(node + kLayoutAt) == layout) { answer = call(::game::exe::fn::render::BSP_HardwareVertexLayoutTree_EraseIterator, ::game::exe::var::render::vertexLayouts, {spot, ::game::exe::var::render::vertexLayouts, node}); break; }
+        answer = call(::game::exe::fn::render::BSP_HardwareVertexLayoutTree_AdvanceIterator, spot);
+        node = x32::m32(spot + 4);
+    }
+    c.esp = keep;
+    return answer;
+}
 x32::Rep rows[] = {
+    {EXE_ROW(fn::render::HardwareVertexLayoutTree_RemoveFirstValue), "render_card", "forgetVertexLayout", GAME_STDCALL(forgetVertexLayout)},
     {0xB268C0, "render_card", "forgetPixelShader", GAME_MEMBER(forget<&Device::pixelShaders>)},
     {0xB268A0, "render_card", "forgetVertexShader", GAME_MEMBER(forget<&Device::vertexShaders>)},
     {0xB268E0, "render_card", "forgetVertexStream", GAME_MEMBER(forget<&Device::vertexStreams>)},
@@ -465,6 +484,11 @@ x32::Rep rows[] = {
     {0xB2B200, "render_frame", "beginPicture", GAME_MEMBER(beginPicture)},
     {0xB2D8E0, "render_frame", "endPicture", GAME_MEMBER(endPicture)},
 };
+extern "C" const x32::Fn k3a_00B20240 = GAME_MEMBER(canDraw); extern "C" void k3_00B20240(x32::Cpu& c) { k3a_00B20240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B241C0 = GAME_MEMBER(forgetKnown); extern "C" void k3_00B241C0(x32::Cpu& c) { k3a_00B241C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B262C0 = GAME_MEMBER(loseCard); extern "C" void k3_00B262C0(x32::Cpu& c) { k3a_00B262C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B27D80 = GAME_MEMBER(findSizes); extern "C" void k3_00B27D80(x32::Cpu& c) { k3a_00B27D80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B2D8E0 = GAME_MEMBER(endPicture); extern "C" void k3_00B2D8E0(x32::Cpu& c) { k3a_00B2D8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1FF70 = GAME_MEMBER(readTarget); extern "C" void k3_00B1FF70(x32::Cpu& c) { k3a_00B1FF70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B238D0 = GAME_MEMBER(takeScreens); extern "C" void k3_00B238D0(x32::Cpu& c) { k3a_00B238D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B23B10 = GAME_MEMBER(restoreCard); extern "C" void k3_00B23B10(x32::Cpu& c) { k3a_00B23B10(c); }   // K3 direct target
@@ -479,3 +503,5 @@ extern "C" const x32::Fn k3a_00B20A80 = GAME_REGISTERS(translateUsage); extern "
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B20160 = &x32::FnT<decltype(&::game::render::canBeTarget<524289>)>::adapt<x32::CC_THISCALL, &::game::render::canBeTarget<524289>>; extern "C" void k3_00B20160(x32::Cpu& c) { k3a_00B20160(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B20190 = &x32::FnT<decltype(&::game::render::canBeTarget<1048577>)>::adapt<x32::CC_THISCALL, &::game::render::canBeTarget<1048577>>; extern "C" void k3_00B20190(x32::Cpu& c) { k3a_00B20190(c); }   // K3 direct target (batch 6: adapter of this module)

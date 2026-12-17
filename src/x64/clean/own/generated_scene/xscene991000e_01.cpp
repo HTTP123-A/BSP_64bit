@@ -252,3 +252,4 @@ extern "C" const x32::Fn k3a_009FA510 = GAME_MEMBER(GGame_WorldEdgeOverrun); ext
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009BE0F0 = &::game::xscene991000e::enter_9BE0F0; extern "C" void k3_009BE0F0(x32::Cpu& c) { k3a_009BE0F0(c); }   // K3 direct target (batch 6: adapter of this module)

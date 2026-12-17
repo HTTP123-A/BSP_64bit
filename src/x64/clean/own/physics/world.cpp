@@ -188,6 +188,10 @@ static x32::Rep rows[] = {
     {0xC31F60, "physics", "set_box", GAME_MEMBER(setBox)},
     {0xC50470, "physics", "enter_broad_phase", PHYSICS_ENTRY(&enterBroadPhase, In::esi)},
 };
+extern "C" const x32::Fn k3a_00C31FC0 = GAME_MEMBER(massOf); extern "C" void k3_00C31FC0(x32::Cpu& c) { k3a_00C31FC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C34F70 = GAME_MEMBER(leave); extern "C" void k3_00C34F70(x32::Cpu& c) { k3a_00C34F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C5C540 = GAME_MEMBER(simulate); extern "C" void k3_00C5C540(x32::Cpu& c) { k3a_00C5C540(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C5D580 = GAME_MEMBER(createBody); extern "C" void k3_00C5D580(x32::Cpu& c) { k3a_00C5D580(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C31DC0 = GAME_MEMBER(firstShapeOf); extern "C" void k3_00C31DC0(x32::Cpu& c) { k3a_00C31DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C31F90 = GAME_MEMBER(boxOf); extern "C" void k3_00C31F90(x32::Cpu& c) { k3a_00C31F90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C35330 = GAME_MEMBER(addTorque); extern "C" void k3_00C35330(x32::Cpu& c) { k3a_00C35330(c); }   // K3 direct target

@@ -17,7 +17,7 @@ inline u16* const table_E12F40 = &global<u16>(game::exe::var::data::data_E12F40)
 inline s32* const table_E12F60 = &global<s32>(game::exe::var::data::data_E12F60);
 inline Ref<Platform>& g_109CF04 = global<Ref<Platform>>(game::exe::var::application);
 namespace exe {
-inline s32 GamepadForce_DestroyState(Word self) { return call<s32>(game::exe::fn::camera::BSP_GamepadForce_DestroyState, self); }
+inline s32 GamepadForce_DestroyState(Word self) { return callVia<s32>(k3_00A95A80, game::exe::fn::camera::BSP_GamepadForce_DestroyState, self); }
 inline s32 GamepadInputDevice_Initialize_Provisional(Word self) { return callVia<s32>(k3_00A95D70, game::exe::fn::camera::BSP_GamepadInputDevice_Initialize_Provisional, self); }
 inline s32 CG_adjustor_thunk(Word self) { return callVia<s32>(k3_00A95E60, game::exe::fn::other::CG_adjustor_thunk_00a95e60, self); }
 inline s32 KeyboardInputDevice_InitializeState_Provisional(Word self) { return callVia<s32>(k3_00A962F0, game::exe::fn::camera::BSP_KeyboardInputDevice_InitializeState_Provisio, self); }

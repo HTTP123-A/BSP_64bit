@@ -329,6 +329,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_725C50), "auto_scene", "function_725C50", GAME_STDCALL(function_725C50)},
     {EXE_ROW(fn::scene::fn_725CC0), "auto_scene", "function_725CC0", GAME_STDCALL(function_725CC0)},
 };
+extern "C" const x32::Fn k3a_007240E0 = GAME_MEMBER(GeomMeshPart_BuildTreeNode); extern "C" void k3_007240E0(x32::Cpu& c) { k3a_007240E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00722840 = GAME_MEMBER(function_722840); extern "C" void k3_00722840(x32::Cpu& c) { k3a_00722840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00725620 = GAME_MEMBER(function_725620); extern "C" void k3_00725620(x32::Cpu& c) { k3a_00725620(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00725730 = GAME_MEMBER(function_725730); extern "C" void k3_00725730(x32::Cpu& c) { k3a_00725730(c); }   // K3 direct target

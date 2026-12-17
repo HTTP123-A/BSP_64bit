@@ -447,6 +447,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotStateMoveToTask_Tick), "auto_ai", "BotStateMoveToTask_Tick", GAME_MEMBER(BotStateMoveToTask_Tick)},
     {EXE_ROW(fn::other::BSP_BotStateMoveToCircle_Construct), "auto_ai", "BotStateMoveToCircle_Construct", GAME_MEMBER(BotStateMoveToCircle_Construct)},
 };
+extern "C" const x32::Fn k3a_009BE150 = GAME_MEMBER(BotFollowParameters_Copy); extern "C" void k3_009BE150(x32::Cpu& c) { k3a_009BE150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009C1C30 = GAME_MEMBER(BotApproachMoveTo_Construct); extern "C" void k3_009C1C30(x32::Cpu& c) { k3a_009C1C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BE3E0 = GAME_MEMBER(BotStateFollow_WaitValue); extern "C" void k3_009BE3E0(x32::Cpu& c) { k3a_009BE3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BEAA0 = GAME_MEMBER(BotApproach_SaveAltitudeLeg); extern "C" void k3_009BEAA0(x32::Cpu& c) { k3a_009BEAA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BEBA0 = GAME_MEMBER(BotApproach_RefreshTarget); extern "C" void k3_009BEBA0(x32::Cpu& c) { k3a_009BEBA0(c); }   // K3 direct target

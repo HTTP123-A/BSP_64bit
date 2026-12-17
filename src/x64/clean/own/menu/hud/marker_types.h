@@ -1,5 +1,6 @@
 // marker_types.h - units as the HUD sees them, and the sets of widgets that mark them.
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../menu.h"
 #include "../../shared/limits.h"
 
@@ -20,7 +21,7 @@ struct Unit {
 };
 AT_OFFSET(Unit, isPoseFresh, 0xC8); AT_OFFSET(Unit, place, 0xFC); AT_OFFSET(Unit, unitClass, 0x538); AT_OFFSET(Unit, squadron, 0x9D4);
 inline bool is(const Unit* unit, Kind kind) { return callVirtual<bool>(unit, 23, {kind}); }
-inline const Unit* posed(const Unit* unit) { if (!unit->isPoseFresh) call(game::exe::fn::entity::refreshWorld, unit); return unit; }
+inline const Unit* posed(const Unit* unit) { if (!unit->isPoseFresh) callVia<u32>(k3_00414DB0, game::exe::fn::entity::refreshWorld, unit); return unit; }
 inline const Vec3& placeOfUnit(const Unit* unit) { return posed(unit)->place; }
 inline const Unit* partyOf(const Unit* unit) { return callVirtual<const Unit*>(unit, 80); }                       // the unit that counts for names and health
 

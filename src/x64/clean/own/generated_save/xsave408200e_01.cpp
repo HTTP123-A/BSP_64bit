@@ -240,3 +240,4 @@ extern "C" const x32::Fn k3a_00414D10 = GAME_REGISTERS(Vector3f_TransformAffineP
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00414E10 = &::game::xsave408200e::enter_414E10; extern "C" void k3_00414E10(x32::Cpu& c) { k3a_00414E10(c); }   // K3 direct target (batch 6: adapter of this module)

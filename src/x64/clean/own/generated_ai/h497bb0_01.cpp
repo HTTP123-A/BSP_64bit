@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h497bb0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h497bb0 {
 namespace {
@@ -120,6 +121,7 @@ void LandingLane_UpdateFormation(LandingLane* self, float time, bool always) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_LandingLane_UpdateFormation), "auto_ai", "LandingLane_UpdateFormation", GAME_MEMBER(LandingLane_UpdateFormation)},
 };
+extern "C" const x32::Fn k3a_00497BB0 = GAME_MEMBER(LandingLane_UpdateFormation); extern "C" void k3_00497BB0(x32::Cpu& c) { k3a_00497BB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

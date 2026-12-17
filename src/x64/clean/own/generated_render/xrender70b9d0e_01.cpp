@@ -732,6 +732,10 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::render::BSP_DebugDraw_Circle64), "auto_render", "DebugDraw_Circle64", enter_860710},
     {EXE_ROW(fn::render::BSP_DebugDraw_CircleWithHeading), "auto_render", "DebugDraw_CircleWithHeading", GAME_MEMBER(DebugDraw_CircleWithHeading)},
 };
+extern "C" const x32::Fn k3a_00810160 = GAME_MEMBER(UnitWake_CopySample24_Provisional); extern "C" void k3_00810160(x32::Cpu& c) { k3a_00810160(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00810190 = GAME_MEMBER(UnitWake_AppendSample); extern "C" void k3_00810190(x32::Cpu& c) { k3a_00810190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00811150 = GAME_MEMBER(Unit_WakePointAtDistance); extern "C" void k3_00811150(x32::Cpu& c) { k3a_00811150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008608B0 = GAME_MEMBER(DebugDraw_CircleWithHeading); extern "C" void k3_008608B0(x32::Cpu& c) { k3a_008608B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070B9D0 = GAME_MEMBER(FlagModel_BuildMaterial); extern "C" void k3_0070B9D0(x32::Cpu& c) { k3a_0070B9D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00711510 = GAME_REGISTERS(DrawSection_SetNumbering); extern "C" void k3_00711510(x32::Cpu& c) { k3a_00711510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00747560 = GAME_REGISTERS(GeneratedModel_RegisterShadowFactor); extern "C" void k3_00747560(x32::Cpu& c) { k3a_00747560(c); }   // K3 direct target

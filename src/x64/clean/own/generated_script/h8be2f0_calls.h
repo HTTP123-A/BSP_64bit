@@ -15,10 +15,10 @@ inline s32& g_askedFrame = global<s32>(game::exe::var::ultra::ultra_1255200);
 inline u32& g_asked = global<u32>(game::exe::var::ultra::ultra_1255204);
 namespace exe {
 inline s32 LuaObject_ResultCount(Word self) { return callVia<s32>(k3_00B66400, game::exe::fn::script::BSP_LuaObject_ResultCount, self); }
-inline s32 LuaObject_PushCString(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaObject_PushCString, self, {a1}); }
+inline s32 LuaObject_PushCString(Word self, Word a1) { return callVia<s32>(k3_00B66710, game::exe::fn::script::BSP_LuaObject_PushCString, self, {a1}); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
-inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self) { return call<s32>(game::exe::fn::lua::end, self); }
+inline s32 LuaStateOwner_ConstructBorrowed(Word self, Word a1) { return callVia<s32>(k3_00B66C00, game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, self, {a1}); }
+inline s32 LuaObject_Destruct(Word self) { return callVia<s32>(k3_00B67700, game::exe::fn::lua::end, self); }
 inline s32 LuaObject_OpenCallFrame(Word self, Word a1) { return callVia<s32>(k3_00B679B0, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, self, {a1}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 }

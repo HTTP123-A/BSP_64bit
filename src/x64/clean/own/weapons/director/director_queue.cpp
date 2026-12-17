@@ -55,10 +55,11 @@ bool hasWork(const Director* d, u32 slot) {
     if (order != orderOf(Order::moveOnPath)) return true;
     return d->paths[slot] && d->paths[slot]->pointCount() > 0;
 }
-UserPath* pathOfSlot(const Director* d, u32 slot) { return slot < Director::kSlots ? d->paths[slot].get() : nullptr; }
+UserPath* pathOfSlot(const Director* d, u32 slot) { return global<Ref<UserPath>>(addressOf(&d->paths[0]) + slot * 4).get(); }   // no range check in the exe (71BFC0)
 UserPath* userPathOfSlot(const Director* d, u32 slot) {
-    UserPath* path = pathOfSlot(d, slot);
-    return path && d->slots[slot].order.get() == orderOf(Order::moveOnPath) && path->isUserMade() ? path : nullptr;
+    if (slot >= Director::kSlots || d->slots[slot].order.get() != orderOf(Order::moveOnPath)) return nullptr;   // as the exe (71BDE0)
+    UserPath* path = d->paths[slot].get();
+    return path && path->isUserMade() ? path : nullptr;
 }
 bool attackMayBeRemoved(const OrderObject* order, s32 slot) { return isAttack(order) && slot > 0; }
 // The target of the newest attack: what a new attack order would replace
@@ -268,6 +269,77 @@ Entity* nearestPartyUnit(const Vec3* place) {                             // on 
     }
     return best;
 }
+// a point more on a path the player draws (as the exe, 71FDE0). restart: the path begins again here. At most 8 points lie ahead of
+// the one the unit heads for; a point off the map is drawn from the last point (or the unit) to the edge. The small objects sit
+// where the exe has them in its frame (entry esp - 78h is its esp after the pushes), since what the game answers writes there
+struct DrawnPath { u32 table; Ref<Director> director; u8 unknown08[56]; Vector<Vec3> points; };          // points at +40h
+struct PathCursor { u32 unknown00[2]; s32 headsFor; };                                                     // UserPath::cursor: the point the unit heads for
+void addPoint(DrawnPath* path, const Vec3* point, u32 restart, u32 slot) {
+    constexpr s32 kMostAhead = 8, kMostOffMap = 7;
+    constexpr u32 kPlace = 16, kStart = 28, kFrom = 40, kLast = 52, kFollow = 52, kMessage = 76;              // exe esp+10h, +1Ch, +28h, +34h, +4Ch
+    auto& c = game::cpu();
+    const u32 keep = c.esp, frame = keep - 120;
+    struct Restore { x32::Cpu& c; u32 esp; ~Restore() { c.esp = esp; } } restore{c, keep};
+    c.esp = frame;
+    const auto complain = [] { call(exe::fn::crt::invalidParameter, 0); };
+    const auto cursorOf = [&]() -> const PathCursor& {
+        const Director* d = path->director.get();
+        const UserPath* own = slot <= 9 && d->paths[slot] ? d->paths[slot].get() : d->paths[0].get();
+        return *reinterpret_cast<const PathCursor*>(own->cursor);
+    };
+    Vector<Vec3>* points = &path->points;
+    Vec3& place = global<Vec3>(frame + kPlace);
+    Vec3& start = global<Vec3>(frame + kStart);
+    Vec3& from = global<Vec3>(frame + kFrom);
+    if (static_cast<u8>(restart)) {
+        const u32 last = points->last.address;
+        if (points->first.address > last) complain();
+        const u32 first = points->first.address;
+        if (first > points->last.address) complain();
+        call(exe::fn::other::STL_CheckedVector12_Erase_004C82B0, points, {frame + kPlace, points, first, points, last});
+    } else if (points->size() - cursorOf().headsFor >= kMostAhead) return;
+    start = global<Vec3>(exe::var::nowhere);
+    if (points->size() > 0) start = *call<const Vec3*>(exe::fn::shared::fn_59CAE0, points, {frame + kFrom, 0});
+    call(exe::fn::other::BSP_Point3Vector_ClipToWorldBounds, points);
+    const u32 game = global<u32>(exe::var::theGame);
+    if (call<u8>(exe::fn::planes::isOutsideMap, game, {point}) != 0 && !(points->first && points->size() >= kMostOffMap)) {
+        from = *point;
+        if (!static_cast<u8>(restart) && points->size() != 0) {
+            const s32 count = call<s32>(exe::fn::planes::countPoints, points);
+            place = *call<const Vec3*>(exe::fn::shared::fn_59CAE0, points, {frame + kLast, count - 1});
+        } else if (Entity* unit = path->director->unit.get()) {
+            place = positionOf(unit);
+        } else {
+            place = start;
+        }
+        call(exe::fn::other::BSP_Game_ClipSegmentToWorldBounds, game, {&place, &from, &start});
+        call(exe::fn::effect::appendMuzzle, points, {&from});                    // 4215D0: push_back of a Vec3
+        call(exe::fn::effect::appendMuzzle, points, {&start});
+    } else {
+        call(exe::fn::effect::appendMuzzle, points, {point});
+    }
+    call(exe::fn::other::BSP_Point3Vector_PruneFromIndex, points, {cursorOf().headsFor});
+    if (static_cast<u8>(restart)) {                                             // the order to follow the path, without a target
+        const u32 follow = frame + kFollow;
+        global<Vec3>(follow + 8) = global<Vec3>(exe::var::nowhere);
+        global<u16>(follow + 0) = 0;
+        global<u32>(follow + 4) = 0;
+        global<u16>(follow + 2) = 0;
+        global<float>(follow + 20) = 0.0f;
+        callVirtual(path->director.get(), 24, {exe::var::ai::followPath, follow});
+    }
+    if (isGuest()) return;
+    call(exe::fn::message::sendRole, callVirtual<void*>(path->director->unit.get(), 79), {2, 0});
+    Entity* unit = path->director->unit.get();
+    const u32 message = frame + kMessage;
+    call(exe::fn::message::construct, message, {87});
+    global<u16>(message + 24) = 0;
+    global<u8>(message + 26) = 0;
+    global<u32>(message + 4) = 1;
+    global<u8>(message + 28) = 0;
+    global<u32>(message + 0) = exe::var::planes::landedMessage;
+    call(exe::fn::message::sendToHost, callVirtual<void*>(unit, 79), {message, 0, 0});
+}
 }  // namespace
 // Orders from outside: for the whole group if the unit leads one, then to the unit's director on every computer
 void issue(Director* d, const OrderObject* order, OrderTarget* target) {
@@ -298,6 +370,7 @@ x32::Rep rows[] = {
     {0x71DB50, "weapon_director", "copyTarget", GAME_MEMBER(copyTarget)},
     {0x71DB90, "weapon_director", "nearestPartyUnit", GAME_MEMBER(nearestPartyUnit)},
     {0x71DC80, "weapon_director", "needsNewPath", GAME_MEMBER(needsNewPath)},
+    {EXE_ROW(fn::path::addPoint), "weapon_director", "addPoint", GAME_MEMBER(addPoint)},
     {0x71DDB0, "weapon_director", "targetIsGone", GAME_MEMBER(targetIsGone)},
     {0x71DEB0, "weapon_director", "attackMayBeRemoved", GAME_STDCALL(attackMayBeRemoved)},
     {0x71DEE0, "weapon_director", "hasWork", GAME_MEMBER(hasWork)},

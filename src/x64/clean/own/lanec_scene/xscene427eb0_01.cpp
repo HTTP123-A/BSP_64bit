@@ -524,6 +524,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_RandomThreads_GetState), "lanec_scene", "RandomThreads_GetState", GAME_MEMBER(RandomThreads_GetState)},
     {EXE_ROW(fn::random::between), "lanec_scene", "Random_UniformFloatRange", GAME_MEMBER(Random_UniformFloatRange)},
 };
+extern "C" const x32::Fn k3a_00A6F460 = GAME_REGISTERS(luaH_getnum); extern "C" void k3_00A6F460(x32::Cpu& c) { k3a_00A6F460(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FCB0 = GAME_MEMBER(Camera_GetViewMatrix); extern "C" void k3_00B6FCB0(x32::Cpu& c) { k3a_00B6FCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A6BAD0 = GAME_REGISTERS(luaO_rawequalObj); extern "C" void k3_00A6BAD0(x32::Cpu& c) { k3a_00A6BAD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A6F4F0 = GAME_REGISTERS(luaH_getstr); extern "C" void k3_00A6F4F0(x32::Cpu& c) { k3a_00A6F4F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A6F530 = GAME_REGISTERS(luaH_get); extern "C" void k3_00A6F530(x32::Cpu& c) { k3a_00A6F530(c); }   // K3 direct target

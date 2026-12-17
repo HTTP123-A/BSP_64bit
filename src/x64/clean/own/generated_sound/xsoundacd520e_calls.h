@@ -8,8 +8,8 @@ namespace game::xsoundacd520e {
 constexpr u32 kText_Category = game::exe::var::text::Category;   // "Category"
 constexpr u32 kText_SoundEfx = game::exe::var::text::SoundEfx;   // "SoundEfx"
 namespace exe {
-inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(game::exe::fn::menu::writeWidget, self, {a1}); }
+inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return callVia<s32>(k3_00AAAED0, game::exe::fn::menu::writeWidget, self, {a1}); }
 inline s32 GuiSoundPool_Free(Word self, Word a1) { return callVia<s32>(k3_00ACD3B0, game::exe::fn::hud::BSP_GuiSoundPool_Free, self, {a1}); }
-inline s32 GuiSoundPool_Allocate(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiSoundPool_Allocate, self); }
+inline s32 GuiSoundPool_Allocate(Word self) { return callVia<s32>(k3_00ACD6B0, game::exe::fn::hud::BSP_GuiSoundPool_Allocate, self); }
 }
 }

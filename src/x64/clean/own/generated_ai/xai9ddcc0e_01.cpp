@@ -1532,10 +1532,14 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_NavigationBlockConstruct), "auto_ai", "ShipAi_NavigationBlockConstruct", GAME_MEMBER(ShipAi_NavigationBlockConstruct)},
     {EXE_ROW(fn::ai::function_9E4920), "auto_ai", "function_9E4920", GAME_MEMBER(function_9E4920)},
 };
+extern "C" const x32::Fn k3a_009E04E0 = GAME_MEMBER(ShipAi_BuildThrottleCostProfile); extern "C" void k3_009E04E0(x32::Cpu& c) { k3a_009E04E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E3780 = GAME_MEMBER(ShipAi_RequestPathPlan); extern "C" void k3_009E3780(x32::Cpu& c) { k3a_009E3780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E3C00 = GAME_MEMBER(ShipAiPathPlan_NextPathPoint); extern "C" void k3_009E3C00(x32::Cpu& c) { k3a_009E3C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E4330 = GAME_MEMBER(ShipAi_NavigationBlockConstruct); extern "C" void k3_009E4330(x32::Cpu& c) { k3a_009E4330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DFCB0 = GAME_MEMBER(ShipAi_NavigationBlockSeedDefaults); extern "C" void k3_009DFCB0(x32::Cpu& c) { k3a_009DFCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E0130 = GAME_MEMBER(Unknown_Dtor); extern "C" void k3_009E0130(x32::Cpu& c) { k3a_009E0130(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009E0270 = GAME_MEMBER(ShipAi_HullPreStep); extern "C" void k3_009E0270(x32::Cpu& c) { k3a_009E0270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E3330 = GAME_MEMBER(ShipAiPathSearch_ExpandEdge); extern "C" void k3_009E3330(x32::Cpu& c) { k3a_009E3330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009DE2F0 = &::game::xai9ddcc0e::enter_9DE2F0; extern "C" void k3_009DE2F0(x32::Cpu& c) { k3a_009DE2F0(c); }   // K3 direct target (batch 6: adapter of this module)

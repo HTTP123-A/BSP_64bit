@@ -26,10 +26,10 @@ inline s32 BitCursor_Rewind(Word self, Word a1) { return callVia<s32>(k3_00428B8
 inline s32 BitCursor_CopyAbsoluteMsbSlice(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00428EC0, game::exe::fn::other::BSP_BitCursor_CopyAbsoluteMsbSlice, self, {a1, a2, a3}); }
 inline s32 BitCursor_WriteSignedWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429030, game::exe::fn::other::BSP_BitCursor_WriteSignedWordBits, self, {a1, a2}); }
 inline s32 BitCursor_AppendMsbPackedBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429540, game::exe::fn::other::BSP_BitCursor_AppendMsbPackedBits, self, {a1, a2}); }
-inline s32 SessionTargetHistory_Initialize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ai::BSP_SessionTargetHistory_Initialize, self, {a1, a2}); }
+inline s32 SessionTargetHistory_Initialize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00782F40, game::exe::fn::ai::BSP_SessionTargetHistory_Initialize, self, {a1, a2}); }
 inline s32 SessionTransportBuffers_Construct(Word self) { return callVia<s32>(k3_00783080, game::exe::fn::network::BSP_SessionTransportBuffers_Construct, self); }
-inline s32 SessionTargetHistory_AppendSigned(Word self, Word a1) { return call<s32>(game::exe::fn::ai::BSP_SessionTargetHistory_AppendSigned, self, {a1}); }
-inline s32 SessionTargetHistory_Reset(Word self, Word a1) { return call<s32>(game::exe::fn::ai::BSP_SessionTargetHistory_Reset, self, {a1}); }
+inline s32 SessionTargetHistory_AppendSigned(Word self, Word a1) { return callVia<s32>(k3_007831E0, game::exe::fn::ai::BSP_SessionTargetHistory_AppendSigned, self, {a1}); }
+inline s32 SessionTargetHistory_Reset(Word self, Word a1) { return callVia<s32>(k3_00783230, game::exe::fn::ai::BSP_SessionTargetHistory_Reset, self, {a1}); }
 inline s32 SessionTransport_SerializeMessage(Word self, Word a1, Word a2) { return callVia<s32>(k3_00783C80, game::exe::fn::network::BSP_SessionTransport_SerializeMessage, self, {a1, a2}); }
 inline s32 function_786CA0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00786CA0, game::exe::fn::network::fn_786CA0, 0, {a1, a2, a3}); }
 }

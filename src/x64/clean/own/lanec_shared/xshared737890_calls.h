@@ -11,16 +11,16 @@ constexpr u32 kTable_RefCountedCFF21C = game::exe::var::rdata::rdata_CFF21C;   /
 constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table of functions
 inline Ref<Object_26>& g_F8D394 = global<Ref<Object_26>>(game::exe::var::mission::renderer);
 namespace exe {
-inline Material* Material_AllocateRawSlot() { return call<Material*>(game::exe::fn::material::take, 0); }
+inline Material* Material_AllocateRawSlot() { return callVia<Material*>(k3_00B18780, game::exe::fn::material::take, 0); }
 inline Material* Material_ConstructWithEffect(Word self, Word a1) { return callVia<Material*>(k3_00B18900, game::exe::fn::render::BSP_Material_ConstructWithEffect, self, {a1}); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
 inline s32 DrawSection_SetIndexed(Word self, Word a1) { return callVia<s32>(k3_00B85600, game::exe::fn::render::BSP_DrawSection_SetIndexed, self, {a1}); }
-inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return call<s32>(game::exe::fn::render::addStream, self, {a1}); }
-inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(game::exe::fn::section::setMaterial, self, {a1}); }
-inline s32 DrawSection_ClearVertexStreams(Word self) { return call<s32>(game::exe::fn::render::clearStreams, self); }
+inline s32 DrawSection_AppendVertexStream(Word self, Word a1) { return callVia<s32>(k3_00B85B80, game::exe::fn::render::addStream, self, {a1}); }
+inline s32 DrawSection_SetMaterial(Word self, Word a1) { return callVia<s32>(k3_00B864C0, game::exe::fn::section::setMaterial, self, {a1}); }
+inline s32 DrawSection_ClearVertexStreams(Word self) { return callVia<s32>(k3_00B86550, game::exe::fn::render::clearStreams, self); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline DrawSection* DrawSection_Create() { return call<DrawSection*>(game::exe::fn::menu::createSection, 0); }
+inline DrawSection* DrawSection_Create() { return callVia<DrawSection*>(k3_00533FA0, game::exe::fn::menu::createSection, 0); }
 inline s32 NativeDwordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_0073E8A0, game::exe::fn::other::BSP_NativeDwordVector_Reserve_0073e8a0, self, {a1}); }
 inline s32 STL_List_BuyHeadNode() { return callVia<s32>(k3_0073FC50, game::exe::fn::other::STL_List_BuyHeadNode_0073fc50, 0); }
 inline s32 List_Clear(Word self) { return callVia<s32>(k3_00740140, game::exe::fn::other::BSP_List_Clear_00740140, self); }

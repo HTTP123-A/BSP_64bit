@@ -31,15 +31,15 @@ constexpr u32 kText_volume = game::exe::var::text::volume;   // "volume"
 constexpr u32 kText_windSound = game::exe::var::text::windSound;   // "windSound"
 constexpr u32 kText_wings = game::exe::var::text::wings;   // "wings"
 namespace exe {
-inline s32 ArchiveReaderRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveReaderRef_Open, self, {a1, a2, a3}); }
-inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
+inline s32 ArchiveReaderRef_Open(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD4FE0, game::exe::fn::files::BSP_ArchiveReaderRef_Open, self, {a1, a2, a3}); }
+inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD5010, game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
 inline s32 ArchiveReaderRef_Destroy(Word self) { return callVia<s32>(k3_00410630, game::exe::fn::files::BSP_ArchiveReaderRef_Destroy, self); }
 inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, game::exe::fn::files::BSP_ArchiveWriterRef_Destroy, self); }
 inline s32 PlaneFlightController_RefreshBodyFrame(Word self) { return callVia<s32>(k3_007D9C10, game::exe::fn::planes::refreshLocal, self); }
 inline s32 PlaneFlightController_BodyToWorldVelocity(Word self) { return callVia<s32>(k3_007D9C80, game::exe::fn::planes::toWorldVelocity, self); }
 inline s32 ActuatorChannel_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007DE880, game::exe::fn::models::BSP_ActuatorChannel_LoadFromArchive, self, {a1, a2, a3}); }
 inline s32 ActuatorChannel_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007DE900, game::exe::fn::models::BSP_ActuatorChannel_SaveToArchive, self, {a1, a2, a3}); }
-inline s32 ActuatorBlock_PushPartAnimFrame(Word self) { return call<s32>(game::exe::fn::planes::movePartsOfModel, self); }
+inline s32 ActuatorBlock_PushPartAnimFrame(Word self) { return callVia<s32>(k3_007DE9A0, game::exe::fn::planes::movePartsOfModel, self); }
 inline s32 PlaneLerpValue_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0740, game::exe::fn::planes::BSP_PlaneLerpValue_LoadFromArchive, self, {a1, a2, a3}); }
 inline s32 PlaneLerpValue_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E07E0, game::exe::fn::planes::BSP_PlaneLerpValue_SaveToArchive, self, {a1, a2, a3}); }
 inline s32 PlaneLerpPair_LoadFromArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E08B0, game::exe::fn::planes::BSP_PlaneLerpPair_LoadFromArchive, self, {a1, a2, a3}); }

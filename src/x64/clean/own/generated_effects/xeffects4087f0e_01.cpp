@@ -186,3 +186,4 @@ extern "C" const x32::Fn k3a_00414130 = GAME_REGISTERS(Math_Lerp); extern "C" vo
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004087F0 = &::game::xeffects4087f0e::enter_4087F0; extern "C" void k3_004087F0(x32::Cpu& c) { k3a_004087F0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -265,6 +265,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::PlaneChaseCamera_GetModeName), "auto_planes", "PlaneChaseCamera_GetModeName", GAME_STDCALL(PlaneChaseCamera_GetModeName)},
     {EXE_ROW(fn::weapons::BSP_HudPlaneScreen_UpdatePayloadIcon), "auto_planes", "HudPlaneScreen_UpdatePayloadIcon", GAME_MEMBER(HudPlaneScreen_UpdatePayloadIcon)},
 };
+extern "C" const x32::Fn k3a_00519520 = GAME_MEMBER(PlanePilotView_BuildPlayerCommand); extern "C" void k3_00519520(x32::Cpu& c) { k3a_00519520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005176F0 = GAME_MEMBER(AirfieldCamera_Construct); extern "C" void k3_005176F0(x32::Cpu& c) { k3a_005176F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00604CF0 = GAME_MEMBER(HudPlaneScreen_PulseAlpha); extern "C" void k3_00604CF0(x32::Cpu& c) { k3a_00604CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00604DF0 = GAME_MEMBER(PlaneHudScreen_ReleasePlaneView); extern "C" void k3_00604DF0(x32::Cpu& c) { k3a_00604DF0(c); }   // K3 direct target
@@ -274,3 +275,4 @@ extern "C" const x32::Fn k3a_00604C80 = GAME_MEMBER(HudPlaneScreen_GetPayloadFra
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004F0AD0 = &::game::xplanes4f0ad0e::enter_4F0AD0; extern "C" void k3_004F0AD0(x32::Cpu& c) { k3a_004F0AD0(c); }   // K3 direct target (batch 6: adapter of this module)

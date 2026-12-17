@@ -1,6 +1,7 @@
 // xphysics40d810e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xphysics40d810e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xphysics40d810e {
 namespace {
@@ -292,6 +293,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::Unknown_ConvexPayloadArrays_Read_006fa7f0), "auto_physics", "Unknown_ConvexPayloadArrays_Read_6FA7F0", GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA7F0)},
     {EXE_ROW(fn::weapons::Unknown_ConvexPayloadArrays_Read_006fa910), "auto_physics", "Unknown_ConvexPayloadArrays_Read_6FA910", GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA910)},
 };
+extern "C" const x32::Fn k3a_006F9AC0 = GAME_REGISTERS(ConvexObject_ReadU16Array); extern "C" void k3_006F9AC0(x32::Cpu& c) { k3a_006F9AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F9B20 = GAME_REGISTERS(ConvexObject_ReadRecord14); extern "C" void k3_006F9B20(x32::Cpu& c) { k3a_006F9B20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006F9EE0 = GAME_MEMBER(ConvexObject_ComputeBounds); extern "C" void k3_006F9EE0(x32::Cpu& c) { k3a_006F9EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FA7F0 = GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA7F0); extern "C" void k3_006FA7F0(x32::Cpu& c) { k3a_006FA7F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006FA910 = GAME_REGISTERS(Unknown_ConvexPayloadArrays_Read_6FA910); extern "C" void k3_006FA910(x32::Cpu& c) { k3a_006FA910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

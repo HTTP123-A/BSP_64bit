@@ -224,6 +224,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_GameResource_LookupNamedPointGroup), "auto_scene", "GameResource_LookupNamedPointGroup", GAME_MEMBER(GameResource_LookupNamedPointGroup)},
     {EXE_ROW(fn::effect::load), "auto_scene", "Resource_LoadWithGameFactory", GAME_MEMBER(Resource_LoadWithGameFactory)},
 };
+extern "C" const x32::Fn k3a_00711A20 = GAME_REGISTERS(SceneNode_SetNumberingRecursive); extern "C" void k3_00711A20(x32::Cpu& c) { k3a_00711A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00711BE0 = GAME_MEMBER(ModelInstance_SetNumbering); extern "C" void k3_00711BE0(x32::Cpu& c) { k3a_00711BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00717F20 = GAME_MEMBER(GameResource_ContainsNamedPointGroup); extern "C" void k3_00717F20(x32::Cpu& c) { k3a_00717F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00718870 = GAME_MEMBER(GameResource_LookupNamedPointGroup); extern "C" void k3_00718870(x32::Cpu& c) { k3a_00718870(c); }   // K3 direct target

@@ -1093,3 +1093,4 @@ extern "C" const x32::Fn k3a_004AF290 = GAME_STDCALL(ShipExplosion_LoadGlobals);
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0049A760 = &::game::xeffects495d40e::enter_49A760; extern "C" void k3_0049A760(x32::Cpu& c) { k3a_0049A760(c); }   // K3 direct target (batch 6: adapter of this module)

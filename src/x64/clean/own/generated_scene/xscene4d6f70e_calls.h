@@ -26,22 +26,22 @@ namespace exe {
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline s32 SceneDatabase_QueueEntityCommand(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_SceneDatabase_QueueEntityCommand, self, {a1, a2, a3}); }
-inline s32 LightingConfiguration_ConstructDefault(Word self) { return call<s32>(game::exe::fn::render::BSP_LightingConfiguration_ConstructDefault, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 SceneDatabase_QueueEntityCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00469610, game::exe::fn::other::BSP_SceneDatabase_QueueEntityCommand, self, {a1, a2, a3}); }
+inline s32 LightingConfiguration_ConstructDefault(Word self) { return callVia<s32>(k3_004B6800, game::exe::fn::render::BSP_LightingConfiguration_ConstructDefault, self); }
 inline s32 CloudLightColours_ConstructDefault(Word self) { return callVia<s32>(k3_004B6980, game::exe::fn::render::BSP_CloudLightColours_ConstructDefault, self); }
 inline s32 SceneRecordList_DestroyAll(Word self) { return callVia<s32>(k3_004BF930, game::exe::fn::other::BSP_SceneRecordList_DestroyAll, self); }
 inline Object_10* RawTreeNode_Allocate18() { return callVia<Object_10*>(k3_004C26B0, game::exe::fn::other::BSP_RawTreeNode_Allocate18_004c26b0, 0); }
 inline s32 SceneRecordTextureLayer_ConstructDefaultA(Word self) { return callVia<s32>(k3_004C62A0, game::exe::fn::ocean::firstSettingsDust, self); }
-inline s32 SceneRecordTextureLayer_ConstructDefaultB(Word self) { return call<s32>(game::exe::fn::ocean::firstSettingsBeams, self); }
+inline s32 SceneRecordTextureLayer_ConstructDefaultB(Word self) { return callVia<s32>(k3_004C63E0, game::exe::fn::ocean::firstSettingsBeams, self); }
 inline s32 Game_SelectSceneRecord(Word self, Word a1) { return callVia<s32>(k3_004C6890, game::exe::fn::other::BSP_Game_SelectSceneRecord, self, {a1}); }
-inline s32 SceneEnvironmentBlock_ConstructDefault(Word self) { return call<s32>(game::exe::fn::other::BSP_SceneEnvironmentBlock_ConstructDefault, self); }
+inline s32 SceneEnvironmentBlock_ConstructDefault(Word self) { return callVia<s32>(k3_004CB420, game::exe::fn::other::BSP_SceneEnvironmentBlock_ConstructDefault, self); }
 inline s32 function_4CCB00(Word self) { return callVia<s32>(k3_004CCB00, game::exe::fn::scene::fn_4CCB00, self); }
 inline s32 StringAliasRecord_Destroy(Word self) { return callVia<s32>(k3_004D45A0, game::exe::fn::other::BSP_StringAliasRecord_Destroy, self); }
 inline s32 PooledStringList_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_004D48A0, game::exe::fn::other::BSP_PooledStringList_CopyConstruct, self, {a1}); }
 inline StringAliasRecord* StringAliasRecord_CopyConstruct(Word self, Word a1) { return callVia<StringAliasRecord*>(k3_004D6F70, game::exe::fn::other::BSP_StringAliasRecord_CopyConstruct, self, {a1}); }
 inline bool Game_BuildSceneRecord(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<bool>(game::exe::fn::other::BSP_Game_BuildSceneRecord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
-inline Object_30* EnumNodePage_Construct64x14h(Word self, Word a1) { return call<Object_30*>(game::exe::fn::other::BSP_EnumNodePage_Construct64x14h, self, {a1}); }
+inline Object_30* EnumNodePage_Construct64x14h(Word self, Word a1) { return callVia<Object_30*>(k3_004E6370, game::exe::fn::other::BSP_EnumNodePage_Construct64x14h, self, {a1}); }
 inline u8* SceneProperty_GetStringValue(Word self) { return callVia<u8*>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
 inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 }

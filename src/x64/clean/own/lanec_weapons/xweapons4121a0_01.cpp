@@ -1835,6 +1835,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar84_X87), "lanec_weapons", "FogOwner_LoadScalar84_X87", GAME_MEMBER(FogOwner_LoadScalar84_X87)},
     {EXE_ROW(fn::render::BSP_DrawSection_SetInstanceCount), "lanec_weapons", "DrawSection_SetInstanceCount", GAME_MEMBER(DrawSection_SetInstanceCount)},
 };
+extern "C" const x32::Fn k3a_00AF0460 = GAME_MEMBER(FoliageGroupManager_GetShaderTime); extern "C" void k3_00AF0460(x32::Cpu& c) { k3a_00AF0460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004121A0 = GAME_STDCALL(TRIV_body); extern "C" void k3_004121A0(x32::Cpu& c) { k3a_004121A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048F2E0 = GAME_MEMBER(STL_CheckedBitIterator_CopyAdvance); extern "C" void k3_0048F2E0(x32::Cpu& c) { k3a_0048F2E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005A16F0 = GAME_MEMBER(function_5A16F0); extern "C" void k3_005A16F0(x32::Cpu& c) { k3a_005A16F0(c); }   // K3 direct target

@@ -22,9 +22,9 @@ namespace exe {
 inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_BF94C6(Word a1) { return call<s32>(game::exe::fn::other::fn_BF94C6, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
 inline s32 CutscenePlayer_Destruct(Word self) { return callVia<s32>(k3_0045D930, game::exe::fn::other::BSP_CutscenePlayer_Destruct, self); }
-template <class... A> s32 FormatString512(A... a) { return call<s32>(game::exe::fn::other::BSP_FormatString512, 0, {Word(a)...}); }
+template <class... A> s32 FormatString512(A... a) { return callVia<s32>(k3_004B7F70, game::exe::fn::other::BSP_FormatString512, 0, {Word(a)...}); }
 inline s32 FrontEndFrame_Construct(Word self) { return callVia<s32>(k3_00517D10, game::exe::fn::app::BSP_FrontEndFrame_Construct, self); }
 inline MultiMenu* MultiMenu_Construct(Word self) { return callVia<MultiMenu*>(k3_006887E0, game::exe::fn::hud::BSP_MultiMenu_Construct, self); }
 inline s32 MultiMenu_PushRequestInterfaceLogged(Word self, Word a1) { return callVia<s32>(k3_00688AD0, game::exe::fn::menu::pushNetworkScreen, self, {a1}); }

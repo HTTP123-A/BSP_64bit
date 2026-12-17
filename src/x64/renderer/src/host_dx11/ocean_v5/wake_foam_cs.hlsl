@@ -29,7 +29,9 @@ float3 wkSeed(int i, float2 p) {
         // turning: the outer side (away from the turn, -sign(Rs) n) gets a thicker band and the skid of the stern
         float outer = (wkD[i].y != 0.0 && (v >= 0.0 ? 1.0 : -1.0) != (wkD[i].y > 0.0 ? 1.0 : -1.0)) ? 1.0 : 0.0;
         side *= outer > 0.5 ? 1.0 + 1.5 * tf : 1.0 - 0.6 * tf;
-        float sk = 0.25 * B + 0.5;
+        // v11 (references: a broad foam fan outside a hard turn): the hull turns about its pivot point (~0.3 L from the bow) at a drift angle
+        // beta ~ 0.3 L / R = 0.15 turn, so the after body sweeps outward by beta (u - 0.3 L): the skid band is that wide
+        float sk = 0.25 * B + 0.5 + min(0.15 * tf, 0.25) * max(u - 0.3 * L, 0.0);
         float skid = tf * sw * exp(-(out_ * out_) / (sk * sk)) * smoothstep(0.25 * L, 0.5 * L, u) * (1.0 - smoothstep(0.95 * L, 1.1 * L, u)) * outer;
         float vw = v / (0.6 * B * (1.0 + pl));
         float wash = sw * (1.0 + 0.8 * pl) * smoothstep(0.9 * L, 1.0 * L, u) * (1.0 - smoothstep(1.06 * L, 1.15 * L, u)) * exp(-vw * vw * vw * vw);

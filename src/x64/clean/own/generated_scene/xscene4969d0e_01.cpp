@@ -683,3 +683,4 @@ extern "C" const x32::Fn k3a_0049F910 = GAME_MEMBER(TrafficRecord_Destruct); ext
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0049CF80 = &::game::xscene4969d0e::enter_49CF80; extern "C" void k3_0049CF80(x32::Cpu& c) { k3a_0049CF80(c); }   // K3 direct target (batch 6: adapter of this module)

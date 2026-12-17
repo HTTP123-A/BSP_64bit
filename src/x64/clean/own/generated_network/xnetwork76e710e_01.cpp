@@ -237,6 +237,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_ReceiveBlackout), "auto_network", "Session_ReceiveBlackout", GAME_STDCALL(Session_ReceiveBlackout)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveMovCamRefPosPolar), "auto_network", "Session_ReceiveMovCamRefPosPolar", GAME_STDCALL(Session_ReceiveMovCamRefPosPolar)},
 };
+extern "C" const x32::Fn k3a_0076F210 = GAME_MEMBER(Session_StepEntityReplication); extern "C" void k3_0076F210(x32::Cpu& c) { k3a_0076F210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F0E0 = GAME_MEMBER(Session_RefreshFromOnlineSession); extern "C" void k3_0076F0E0(x32::Cpu& c) { k3a_0076F0E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F280 = GAME_MEMBER(function_76F280); extern "C" void k3_0076F280(x32::Cpu& c) { k3a_0076F280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F2B0 = GAME_STDCALL(Session_ReassignPeerUnits); extern "C" void k3_0076F2B0(x32::Cpu& c) { k3a_0076F2B0(c); }   // K3 direct target
@@ -248,3 +249,4 @@ extern "C" const x32::Fn k3a_0076EB40 = GAME_REGISTERS(function_76EB40); extern 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0076E710 = &::game::xnetwork76e710e::enter_76E710; extern "C" void k3_0076E710(x32::Cpu& c) { k3a_0076E710(c); }   // K3 direct target (batch 6: adapter of this module)

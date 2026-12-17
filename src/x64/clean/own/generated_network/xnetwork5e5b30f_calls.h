@@ -37,13 +37,13 @@ inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game:
 inline Ref<InputBackend>& g_F8BBF4 = global<Ref<InputBackend>>(game::exe::var::inputDevices);
 namespace exe {
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
-inline s32 function_A4D440(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::showGamerCard, 0, {a1, a2, a3}); }
-inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(game::exe::fn::input::update, self, {a1}); }
-inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::input::setContext, self, {a1, a2}); }
-inline s32 GuiListbox_GetSelectedIndex(Word self) { return call<s32>(game::exe::fn::listbox::selectedRow, self); }
-inline Object_11* GuiWidget_GetSize(Word self) { return call<Object_11*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
-inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(game::exe::fn::widget::place, self, {a1}); }
-inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setPlace, self, {a1}); }
+inline s32 function_A4D440(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D440, game::exe::fn::network::showGamerCard, 0, {a1, a2, a3}); }
+inline s32 InputManager_Update(Word self, Word a1) { return callVia<s32>(k3_00A92C40, game::exe::fn::input::update, self, {a1}); }
+inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A933F0, game::exe::fn::input::setContext, self, {a1, a2}); }
+inline s32 GuiListbox_GetSelectedIndex(Word self) { return callVia<s32>(k3_00A9C920, game::exe::fn::listbox::selectedRow, self); }
+inline Object_11* GuiWidget_GetSize(Word self) { return callVia<Object_11*>(k3_00AA6740, game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return callVia<Vec3*>(k3_00AA6750, game::exe::fn::widget::place, self, {a1}); }
+inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA8240, game::exe::fn::widget::setPlace, self, {a1}); }
 inline s32 function_AA83F0(Word self) { return callVia<s32>(k3_00AA83F0, game::exe::fn::network::fn_AA83F0, self); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
@@ -54,43 +54,43 @@ inline bool AutoTest_Step(Word self, Word a1) { return callVia<bool>(k3_00427190
 inline Object_15* function_427AE0(Word self, Word a1) { return callVia<Object_15*>(k3_00427AE0, game::exe::fn::menu::fn_427AE0, self, {a1}); }
 inline bool XenonSystemManager_IsSignedIntoLive(Word self) { return callVia<bool>(k3_004B44F0, game::exe::fn::other::BSP_XenonSystemManager_IsSignedIntoLive, self); }
 inline bool NetworkSession_CountsMissionStart(Word self) { return callVia<bool>(k3_004B6260, game::exe::fn::script::BSP_NetworkSession_CountsMissionStart, self); }
-inline Object_23* InputBackend_GetDeviceByClassAndIndex_Provisional(Word self, Word a1, Word a2) { return call<Object_23*>(game::exe::fn::menu::device, self, {a1, a2}); }
+inline Object_23* InputBackend_GetDeviceByClassAndIndex_Provisional(Word self, Word a1, Word a2) { return callVia<Object_23*>(k3_004BA6D0, game::exe::fn::menu::device, self, {a1, a2}); }
 inline s32 Game_SetGameMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BC890, game::exe::fn::menu::setGameMode, self, {a1, a2}); }
 inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
-inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return call<AutoTest*>(game::exe::fn::mission::hintsOwner, self); }
+inline InputManager* InputManager_GetSingleton(Word self) { return callVia<InputManager*>(k3_004BEC00, game::exe::fn::input::get, self); }
+inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return callVia<AutoTest*>(k3_004C1E90, game::exe::fn::mission::hintsOwner, self); }
 inline s32 Game_SelectSceneRecord(Word self, Word a1) { return callVia<s32>(k3_004C6890, game::exe::fn::other::BSP_Game_SelectSceneRecord, self, {a1}); }
 inline s32 Game_SetCommandLineText(Word self, Word a1) { return callVia<s32>(k3_004C8950, game::exe::fn::hud::BSP_Game_SetCommandLineText, self, {a1}); }
 inline s32 Game_RequestMissionReload(Word self) { return callVia<s32>(k3_004D7940, game::exe::fn::script::BSP_Game_RequestMissionReload, self); }
-inline u8 FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return call<u8>(game::exe::fn::input::actionRepeats, self, {a1}); }
-inline s32 MainMenuCommandBar_Rebuild(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15) { return call<s32>(game::exe::fn::hud::BSP_MainMenuCommandBar_Rebuild, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15}); }
+inline u8 FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return callVia<u8>(k3_004D92B0, game::exe::fn::input::actionRepeats, self, {a1}); }
+inline s32 MainMenuCommandBar_Rebuild(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15) { return callVia<s32>(k3_0054B530, game::exe::fn::hud::BSP_MainMenuCommandBar_Rebuild, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15}); }
 inline s32 MultiChatScreen_ClearLogs(Word self) { return callVia<s32>(k3_005CFB80, game::exe::fn::other::BSP_MultiChatScreen_ClearLogs, self); }
 inline bool MultiChatScreen_RebuildMessageRows(Word self, Word a1, Word a2) { return callVia<bool>(k3_005D0C60, game::exe::fn::other::BSP_MultiChatScreen_RebuildMessageRows, self, {a1, a2}); }
 inline s32 MultiChatScreen_SetChatMode(Word self, Word a1) { return callVia<s32>(k3_005D11F0, game::exe::fn::other::BSP_MultiChatScreen_SetChatMode, self, {a1}); }
-inline bool Game_IsStandardGameMode(Word self) { return call<bool>(game::exe::fn::other::BSP_Game_IsStandardGameMode, self); }
+inline bool Game_IsStandardGameMode(Word self) { return callVia<bool>(k3_005D4A10, game::exe::fn::other::BSP_Game_IsStandardGameMode, self); }
 inline MultiGameLobby* Game_GetLocalSlotRecord(Word self) { return callVia<MultiGameLobby*>(k3_005D5130, game::exe::fn::other::BSP_Game_GetLocalSlotRecord, self); }
 inline s32 function_5D5160(Word self) { return callVia<s32>(k3_005D5160, game::exe::fn::network::fn_5D5160, self); }
 inline u8 MultiLobby_IsLocalSlotValid() { return callVia<u8>(k3_005D51F0, game::exe::fn::network::BSP_MultiLobby_IsLocalSlotValid, 0); }
 inline bool MultiLobby_IsLocalPlayerReady() { return callVia<bool>(k3_005D5220, game::exe::fn::network::BSP_MultiLobby_IsLocalPlayerReady, 0); }
-inline bool Lobby_CountUnreadyPlayers() { return call<bool>(game::exe::fn::network::BSP_Lobby_CountUnreadyPlayers, 0); }
+inline bool Lobby_CountUnreadyPlayers() { return callVia<bool>(k3_005D5260, game::exe::fn::network::BSP_Lobby_CountUnreadyPlayers, 0); }
 inline bool MultiGameLobby_IsSettingsOpen(Word self) { return callVia<bool>(k3_005D5490, game::exe::fn::network::BSP_MultiGameLobby_IsSettingsOpen, self); }
 inline s32 MultiGameLobbyScreen_SetEditable(Word self, Word a1) { return callVia<s32>(k3_005D5870, game::exe::fn::network::BSP_MultiGameLobbyScreen_SetEditable, self, {a1}); }
 inline s32 MultiGameLobby_ApplySettings() { return callVia<s32>(k3_005D62B0, game::exe::fn::network::BSP_MultiGameLobby_ApplySettings, 0); }
-inline s32 MultiGameLobby_SetFocus(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobby_SetFocus, self, {a1}); }
+inline s32 MultiGameLobby_SetFocus(Word self, Word a1) { return callVia<s32>(k3_005D67E0, game::exe::fn::network::BSP_MultiGameLobby_SetFocus, self, {a1}); }
 inline u8 MultiGameLobby_CheckClientCompatibility(Word self) { return callVia<u8>(k3_005D71B0, game::exe::fn::network::BSP_MultiGameLobby_CheckClientCompatibility, self); }
-inline s32 MultiGameLobbyScreen_RefreshPlayerRows(Word self) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobbyScreen_RefreshPlayerRows, self); }
+inline s32 MultiGameLobbyScreen_RefreshPlayerRows(Word self) { return callVia<s32>(k3_005D73A0, game::exe::fn::network::BSP_MultiGameLobbyScreen_RefreshPlayerRows, self); }
 inline s32 MultiGameLobby_LeaveToMenu(Word self) { return callVia<s32>(k3_005D8410, game::exe::fn::hud::BSP_MultiGameLobby_LeaveToMenu, self); }
 inline s32 MultiGameLobby_ConfirmKickPlayer(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::network::BSP_MultiGameLobby_ConfirmKickPlayer, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 MultiGameLobbyScreen_StepSelectedSlotAi(Word self, Word a1, Word a2) { return callVia<s32>(k3_005D9660, game::exe::fn::network::BSP_MultiGameLobbyScreen_StepSelectedSlotAi, self, {a1, a2}); }
 inline u64 MultiGameLobby_SelectedMapNumberMask(Word a1) { callVia<u32>(k3_005D9C50, game::exe::fn::network::BSP_MultiGameLobby_SelectedMapNumberMask, 0, {a1}); return bothWords(); }
-inline s32 MultiGameLobby_RequestSelectedSlot(Word self) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobby_RequestSelectedSlot, self); }
+inline s32 MultiGameLobby_RequestSelectedSlot(Word self) { return callVia<s32>(k3_005D9F50, game::exe::fn::network::BSP_MultiGameLobby_RequestSelectedSlot, self); }
 inline s32 MultiGameLobby_ApplyLocalMap() { return callVia<s32>(k3_005D9F90, game::exe::fn::network::BSP_MultiGameLobby_ApplyLocalMap, 0); }
 inline s32 MultiGameLobby_ConfirmLeave(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::network::BSP_MultiGameLobby_ConfirmLeave, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 MultiGameLobby_ApplySelectedMap(Word self) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobby_ApplySelectedMap, self); }
-inline s32 MultiGameLobby_RefreshMapIfChanged(Word self) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobby_RefreshMapIfChanged, self); }
-inline s32 MultiGameLobby_StepSetting(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobby_StepSetting, self, {a1}); }
-inline s32 MultiGameLobbyScreen_RefreshSettingRows(Word self) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobbyScreen_RefreshSettingRows, self); }
-inline s32 MultiGameLobbyScreen_UpdatePlayersTitle(Word self) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobbyScreen_UpdatePlayersTitle, self); }
+inline s32 MultiGameLobby_ApplySelectedMap(Word self) { return callVia<s32>(k3_005DA530, game::exe::fn::network::BSP_MultiGameLobby_ApplySelectedMap, self); }
+inline s32 MultiGameLobby_RefreshMapIfChanged(Word self) { return callVia<s32>(k3_005DECA0, game::exe::fn::network::BSP_MultiGameLobby_RefreshMapIfChanged, self); }
+inline s32 MultiGameLobby_StepSetting(Word self, Word a1) { return callVia<s32>(k3_005E1CF0, game::exe::fn::network::BSP_MultiGameLobby_StepSetting, self, {a1}); }
+inline s32 MultiGameLobbyScreen_RefreshSettingRows(Word self) { return callVia<s32>(k3_005E3580, game::exe::fn::network::BSP_MultiGameLobbyScreen_RefreshSettingRows, self); }
+inline s32 MultiGameLobbyScreen_UpdatePlayersTitle(Word self) { return callVia<s32>(k3_005E4FC0, game::exe::fn::network::BSP_MultiGameLobbyScreen_UpdatePlayersTitle, self); }
 inline s32 GuiScroller_SyncThumbPosition(Word self) { return callVia<s32>(k3_00683440, game::exe::fn::hud::BSP_GuiScroller_SyncThumbPosition, self); }
 inline s32 GuiScroller_SetScrollRange(Word self, Word a1) { return callVia<s32>(k3_006834A0, game::exe::fn::hud::BSP_GuiScroller_SetScrollRange, self, {a1}); }
 inline s32 GuiScroller_AttachContent(Word self, Word a1) { return callVia<s32>(k3_00683790, game::exe::fn::hud::BSP_GuiScroller_AttachContent, self, {a1}); }

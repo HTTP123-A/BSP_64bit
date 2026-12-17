@@ -8,25 +8,25 @@ namespace game::xeffects904470e {
 constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   // table of functions
 constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
-inline s32 SpatialIndex_QuerySphere(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_SpatialIndex_QuerySphere, self, {a1, a2, a3, a4}); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 SpatialIndex_QuerySphere(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0098C630, game::exe::fn::other::BSP_SpatialIndex_QuerySphere, self, {a1, a2, a3, a4}); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline Object_16* function_C31DC0(Word self) { return callVia<Object_16*>(k3_00C31DC0, game::exe::fn::hullBody::firstShape, self); }
 inline s32 function_C31F90(Word self, Word a1, Word a2) { return callVia<s32>(k3_00C31F90, game::exe::fn::ship::sprayAbove, self, {a1, a2}); }
-inline float Dyn_Body_GetMass(Word self) { return callFloat(game::exe::fn::other::Dyn_Body_GetMass, self); }
-inline Dyn* Object_FieldAt8Accessor(Word self) { return call<Dyn*>(game::exe::fn::object::fieldAt8Accessor, self); }
+inline float Dyn_Body_GetMass(Word self) { return callFloatVia(k3_00C31FC0, game::exe::fn::other::Dyn_Body_GetMass, self); }
+inline Dyn* Object_FieldAt8Accessor(Word self) { return callVia<Dyn*>(k3_00C32000, game::exe::fn::object::fieldAt8Accessor, self); }
 inline s32 Dyn_Transform_Expand3x4To4x4(Word self, Word a1) { return callVia<s32>(k3_00C33650, game::exe::fn::other::Dyn_Transform_Expand3x4To4x4, self, {a1}); }
 inline s32 function_C47F60(Word self, Word edi_, Word a1) { return callWith<s32>(game::exe::fn::hullBody::removeGroups, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline Object_15* GameSettings_GetSingleton(Word self) { return call<Object_15*>(game::exe::fn::settings::get, self); }
-inline SpatialIndex* SpatialIndex_GetSingleton(Word self) { return call<SpatialIndex*>(game::exe::fn::hit::space, self); }
-inline s32 HitRecord_SetShot(Word self, Word a1) { return call<s32>(game::exe::fn::hit::setShot, self, {a1}); }
-inline s32 PointEffect_StopChildren(Word self) { return call<s32>(game::exe::fn::pointEffect::stopAllParts, self); }
+inline Object_15* GameSettings_GetSingleton(Word self) { return callVia<Object_15*>(k3_00424C40, game::exe::fn::settings::get, self); }
+inline SpatialIndex* SpatialIndex_GetSingleton(Word self) { return callVia<SpatialIndex*>(k3_0042E630, game::exe::fn::hit::space, self); }
+inline s32 HitRecord_SetShot(Word self, Word a1) { return callVia<s32>(k3_00470350, game::exe::fn::hit::setShot, self, {a1}); }
+inline s32 PointEffect_StopChildren(Word self) { return callVia<s32>(k3_00867B10, game::exe::fn::pointEffect::stopAllParts, self); }
 inline s32 EntityDetachAndKill(Word self) { return callVia<s32>(k3_00929D70, game::exe::fn::other::BSP_EntityDetachAndKill, self); }
-inline s32 HullSurfaceSpray(Word self) { return call<s32>(game::exe::fn::render::BSP_HullSurfaceSpray, self); }
-inline s32 HullSideSpray(Word self) { return call<s32>(game::exe::fn::ships::BSP_HullSideSpray, self); }
+inline s32 HullSurfaceSpray(Word self) { return callVia<s32>(k3_0092A6D0, game::exe::fn::render::BSP_HullSurfaceSpray, self); }
+inline s32 HullSideSpray(Word self) { return callVia<s32>(k3_0092A8C0, game::exe::fn::ships::BSP_HullSideSpray, self); }
 inline Bad_alloc_std* function_92C0C0(Word self) { return callVia<Bad_alloc_std*>(k3_0092C0C0, game::exe::fn::other::fn_92C0C0, self); }
 inline Object_19* function_92C7B0(Word self) { return callVia<Object_19*>(k3_0092C7B0, game::exe::fn::effects::fn_92C7B0, self); }
 inline s32 function_92C870(Word self) { return callVia<s32>(k3_0092C870, game::exe::fn::other::fn_92C870, self); }
@@ -47,10 +47,10 @@ inline Object_19* vector20_assign(Word self, Word a1) { return callVia<Object_19
 inline s32 function_931760(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00931760, game::exe::fn::ships::fn_931760, self, edx_, {a1, a2}); }
 inline s32 function_931B40(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00931B40, game::exe::fn::effects::fn_931B40, 0, {a1, a2, a3}); }
 inline s32 uninit_fill_n_vectors(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00931C10, game::exe::fn::app::uninit_fill_n_vectors_00931c10, self, edx_, {a1, a2, a3, a4}); }
-inline Object_19* uninit_swap_move_vectors(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Object_19*>(game::exe::fn::app::uninit_swap_move_vectors_00931de0, self, edx_, {a1, a2, a3, a4}); }
+inline Object_19* uninit_swap_move_vectors(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Object_19*>(k3_00931DE0, game::exe::fn::app::uninit_swap_move_vectors_00931de0, self, edx_, {a1, a2, a3, a4}); }
 inline Object_19* function_932150(Word self, Word a1, Word a2, Word a3) { return callVia<Object_19*>(k3_00932150, game::exe::fn::effects::fn_932150, self, {a1, a2, a3}); }
 inline Object_19* function_932200(Word self, Word a1, Word a2, Word a3) { return callVia<Object_19*>(k3_00932200, game::exe::fn::other::fn_932200, self, {a1, a2, a3}); }
 inline s32 function_932230(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00932230, game::exe::fn::effects::fn_932230, 0, {a1, a2, a3}); }
-inline s32 UnitInstance_SpawnSinkingWreckDebris(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::ships::BSP_UnitInstance_SpawnSinkingWreckDebris, self, edx_, {a1, a2, a3, a4}); }
+inline s32 UnitInstance_SpawnSinkingWreckDebris(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00935540, game::exe::fn::ships::BSP_UnitInstance_SpawnSinkingWreckDebris, self, edx_, {a1, a2, a3, a4}); }
 }
 }

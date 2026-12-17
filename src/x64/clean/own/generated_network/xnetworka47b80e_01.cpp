@@ -741,6 +741,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::sound::BSP_XLiveVoice_ApplyTalkerPriority), "auto_network", "XLiveVoice_ApplyTalkerPriority", GAME_MEMBER(XLiveVoice_ApplyTalkerPriority)},
     {EXE_ROW(fn::sound::BSP_XLiveVoice_SetMuteAllAndReapply), "auto_network", "XLiveVoice_SetMuteAllAndReapply", GAME_MEMBER(XLiveVoice_SetMuteAllAndReapply)},
 };
+extern "C" const x32::Fn k3a_00A47EE0 = GAME_MEMBER(XLiveSystem_Construct); extern "C" void k3_00A47EE0(x32::Cpu& c) { k3a_00A47EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A49000 = GAME_MEMBER(XLiveVoice_GetLocalChatData); extern "C" void k3_00A49000(x32::Cpu& c) { k3a_00A49000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A48450 = GAME_MEMBER(XLiveSystem_RefreshSessionRecords); extern "C" void k3_00A48450(x32::Cpu& c) { k3a_00A48450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49040 = GAME_MEMBER(XLiveVoice_SubmitIncomingChatData); extern "C" void k3_00A49040(x32::Cpu& c) { k3a_00A49040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49110 = GAME_MEMBER(XLiveVoice_ApplyTalkerPriority); extern "C" void k3_00A49110(x32::Cpu& c) { k3a_00A49110(c); }   // K3 direct target

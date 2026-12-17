@@ -21,7 +21,7 @@ inline float& g_E19934 = global<float>(game::exe::var::data::data_E19934);
 inline float& g_E19938 = global<float>(game::exe::var::data::data_E19938);
 inline u8& g_E1993C = global<u8>(game::exe::var::data::data_E1993C);
 namespace exe {
-inline Object_6* GameTuning_GetSingleton(Word self) { return call<Object_6*>(game::exe::fn::settings::tuning, self); }
+inline Object_6* GameTuning_GetSingleton(Word self) { return callVia<Object_6*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline s32 DebugDraw_LineRgbaFloats(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callRegistersVia<s32>(k3_0085F990, game::exe::fn::render::BSP_DebugDraw_LineRgbaFloats, self, edx_, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 }
 }

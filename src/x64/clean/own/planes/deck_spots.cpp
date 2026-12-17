@@ -317,6 +317,7 @@ x32::Rep rows[] = {
     {0x6FC720, "planes_spots", "bringDown", GAME_MEMBER(bringDown)},
     {0x6FC810, "planes_spots", "bringUp", GAME_MEMBER(bringUp)},
 };
+extern "C" const x32::Fn k3a_006FC810 = GAME_MEMBER(bringUp); extern "C" void k3_006FC810(x32::Cpu& c) { k3a_006FC810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006CE910 = GAME_MEMBER(appendUser); extern "C" void k3_006CE910(x32::Cpu& c) { k3a_006CE910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FC0D0 = GAME_MEMBER(carry); extern "C" void k3_006FC0D0(x32::Cpu& c) { k3a_006FC0D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FC720 = GAME_MEMBER(bringDown); extern "C" void k3_006FC720(x32::Cpu& c) { k3a_006FC720(c); }   // K3 direct target

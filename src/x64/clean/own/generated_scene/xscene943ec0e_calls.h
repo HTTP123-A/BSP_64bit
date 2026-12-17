@@ -25,16 +25,16 @@ inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
 inline bool ScenePropertyBag_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(game::exe::fn::other::BSP_ScenePropertyBag_Contains, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 TrafficRecord_ApplyProperties(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_TrafficRecord_ApplyProperties, self, {a1}); }
+inline s32 TrafficRecord_ApplyProperties(Word self, Word a1) { return callVia<s32>(k3_0049CF80, game::exe::fn::other::BSP_TrafficRecord_ApplyProperties, self, {a1}); }
 inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, game::exe::fn::other::BSP_TrafficRecord_Construct, self); }
 inline TrafficRecord* Entity_PathInterfaceForKind(Word self) { return callVia<TrafficRecord*>(k3_007AC9D0, game::exe::fn::entity::pathOf, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
-inline u8* SceneTokenizer_ReadToken(Word self) { return call<u8*>(game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
+inline u8* SceneTokenizer_ReadToken(Word self) { return callVia<u8*>(k3_008D9980, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
 inline Object_10* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_10*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 ScenePropertyBag_Construct(Word self, Word a1) { return callVia<s32>(k3_008F41A0, game::exe::fn::bag::make, self, {a1}); }
 inline s32 ScenePropertyBag_DestroyOwnedRecords(Word self) { return callVia<s32>(k3_008F5410, game::exe::fn::bag::end, self); }
-inline s32 ScenePropertyBag_Parse(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_ScenePropertyBag_Parse, self, {a1, a2, a3}); }
+inline s32 ScenePropertyBag_Parse(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_008F5A00, game::exe::fn::other::BSP_ScenePropertyBag_Parse, self, {a1, a2, a3}); }
 inline Entity* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<Entity*>(k3_00925A90, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, self, {a1}); }
 inline s32 function_9439B0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009439B0, game::exe::fn::scene::fn_9439B0, self, {a1, a2, a3}); }
 inline Object_6* function_943B90() { return callVia<Object_6*>(k3_00943B90, game::exe::fn::other::fn_943B90, 0); }
@@ -42,7 +42,7 @@ inline s32 function_9442A0(Word self) { return callVia<s32>(k3_009442A0, game::e
 inline float members_resource_usage(Word self) { return callFloatVia(k3_009467B0, game::exe::fn::scene::members_resource_usage_009467b0, self); }
 inline s32 spawn_request_destroy(Word self) { return callVia<s32>(k3_00948BB0, game::exe::fn::other::spawn_request_destroy_00948bb0, self); }
 inline s32 ordered_map_delete_subtree(Word self, Word a1) { return callVia<s32>(k3_0094CA10, game::exe::fn::other::ordered_map_delete_subtree_0094ca10, self, {a1}); }
-inline s32 function_950FC0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_950FC0, self, {a1}); }
+inline s32 function_950FC0(Word self, Word a1) { return callVia<s32>(k3_00950FC0, game::exe::fn::other::fn_950FC0, self, {a1}); }
 inline TrafficRecord* TrafficRecordVector_CreateRecord(Word self, Word a1, Word a2) { return callVia<TrafficRecord*>(k3_00951220, game::exe::fn::other::BSP_TrafficRecordVector_CreateRecord, self, {a1, a2}); }
 }
 }

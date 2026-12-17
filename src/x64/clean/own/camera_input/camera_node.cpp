@@ -67,8 +67,8 @@ void lookFromTo(CameraNode* camera, const Vec3* place, const Vec3* target) {
     callVirtual(camera, kSetPlace, {place});
     camera->target = *target;
     const Vec3 way = camera->target - *place;
-    const float distance = length(way);
-    camera->direction = distance > 0.0f ? way * (1.0f / distance) : Vec3{0.0f, 0.0f, 0.0f};
+    const float distance = lengthAsExe(way);                                 // B700E0: 419440
+    camera->direction = way * (distance > 0.0f ? 1.0f / distance : 0.0f);     // NaN stays NaN, as in the exe
     camera->turnTo(*place);
 }
 void lookFromAlong(CameraNode* camera, const Vec3* place, const Vec3* direction) {
@@ -133,6 +133,15 @@ x32::Rep rows[] = {
     {0xB71430, "camera_node", "setLocalMatrix", GAME_MEMBER(setLocalMatrix)},
     {0xB71990, "camera_node", "setViewport", GAME_MEMBER(setViewport)},
 };
+extern "C" const x32::Fn k3a_00B6FBB0 = GAME_MEMBER(setFieldOfView); extern "C" void k3_00B6FBB0(x32::Cpu& c) { k3a_00B6FBB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FC30 = GAME_MEMBER(widthOfView); extern "C" void k3_00B6FC30(x32::Cpu& c) { k3a_00B6FC30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FD60 = GAME_MEMBER(setProjection); extern "C" void k3_00B6FD60(x32::Cpu& c) { k3a_00B6FD60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6FDE0 = GAME_MEMBER(viewportOf); extern "C" void k3_00B6FDE0(x32::Cpu& c) { k3a_00B6FDE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B700A0 = GAME_MEMBER(clearPicture); extern "C" void k3_00B700A0(x32::Cpu& c) { k3a_00B700A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B70510 = GAME_MEMBER(inverseOf); extern "C" void k3_00B70510(x32::Cpu& c) { k3a_00B70510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B70EA0 = GAME_MEMBER(upOf); extern "C" void k3_00B70EA0(x32::Cpu& c) { k3a_00B70EA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B70FE0 = GAME_MEMBER(rightOf); extern "C" void k3_00B70FE0(x32::Cpu& c) { k3a_00B70FE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B71990 = GAME_MEMBER(setViewport); extern "C" void k3_00B71990(x32::Cpu& c) { k3a_00B71990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B6FCF0 = GAME_MEMBER(projectionOf); extern "C" void k3_00B6FCF0(x32::Cpu& c) { k3a_00B6FCF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B70490 = GAME_MEMBER(viewProjectionOf); extern "C" void k3_00B70490(x32::Cpu& c) { k3a_00B70490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B6FBD0 = GAME_MEMBER(setAspect); extern "C" void k3_00B6FBD0(x32::Cpu& c) { k3a_00B6FBD0(c); }   // K3 direct target

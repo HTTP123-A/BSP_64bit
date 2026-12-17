@@ -697,6 +697,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderBuilder_AddDescriptorSamplers), "auto_render", "ShaderBuilder_AddDescriptorSamplers", GAME_MEMBER(ShaderBuilder_AddDescriptorSamplers)},
     {EXE_ROW(fn::render::BSP_ShaderBuilder_CreateMaterialProgram), "auto_render", "ShaderBuilder_CreateMaterialProgram", GAME_REGISTERS(ShaderBuilder_CreateMaterialProgram)},
 };
+extern "C" const x32::Fn k3a_00B38FF0 = GAME_MEMBER(ShaderBuilder_AppendSystemConstantHeader); extern "C" void k3_00B38FF0(x32::Cpu& c) { k3a_00B38FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3A7E0 = GAME_MEMBER(ShaderBuilder_DestroyNativeStorage); extern "C" void k3_00B3A7E0(x32::Cpu& c) { k3a_00B3A7E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3B280 = GAME_MEMBER(ShaderBuilder_AddDescriptorSamplers); extern "C" void k3_00B3B280(x32::Cpu& c) { k3a_00B3B280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B38C60 = GAME_MEMBER(ShaderBuilder_AppendSystemConstant); extern "C" void k3_00B38C60(x32::Cpu& c) { k3a_00B38C60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B39110 = GAME_MEMBER(ShaderBuilder_GenerateVertexSource); extern "C" void k3_00B39110(x32::Cpu& c) { k3a_00B39110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3A600 = GAME_STDCALL(ShaderBinaryCache_CreatePublished); extern "C" void k3_00B3A600(x32::Cpu& c) { k3a_00B3A600(c); }   // K3 direct target

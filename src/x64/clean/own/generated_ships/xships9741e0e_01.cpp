@@ -201,6 +201,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_WarningManager_ReportSubmarineAirLow), "auto_ships", "WarningManager_ReportSubmarineAirLow", GAME_MEMBER(WarningManager_ReportSubmarineAirLow)},
     {EXE_ROW(fn::ships::BSP_WarningManager_ReportSubmarineAirCritical), "auto_ships", "WarningManager_ReportSubmarineAirCritical", GAME_MEMBER(WarningManager_ReportSubmarineAirCritical)},
 };
+extern "C" const x32::Fn k3a_009771E0 = GAME_MEMBER(WarningManager_ReportSubmarineAirCritical); extern "C" void k3_009771E0(x32::Cpu& c) { k3a_009771E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00977050 = GAME_MEMBER(WarningManager_ReportSubmarineAirLow); extern "C" void k3_00977050(x32::Cpu& c) { k3a_00977050(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

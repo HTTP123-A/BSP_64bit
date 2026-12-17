@@ -12,7 +12,7 @@ constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;
 namespace exe {
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
@@ -24,7 +24,7 @@ inline s32 function_581010(Word self, Word a1) { return callVia<s32>(k3_00581010
 inline s32 function_5811F0(Word self) { return callVia<s32>(k3_005811F0, game::exe::fn::scene::fn_5811F0, self); }
 inline s32 function_581290(Word self) { return callVia<s32>(k3_00581290, game::exe::fn::shared::fn_581290, self); }
 inline s32 function_589620() { return callVia<s32>(k3_00589620, game::exe::fn::scene::fn_589620, 0); }
-inline Object_5* STL_Tree_Buynode_MissionScorePair(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<Object_5*>(game::exe::fn::script::STL_Tree_Buynode_MissionScorePair_005944a0, 0, {a1, a2, a3, a4, a5}); }
+inline Object_5* STL_Tree_Buynode_MissionScorePair(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_5*>(k3_005944A0, game::exe::fn::script::STL_Tree_Buynode_MissionScorePair_005944a0, 0, {a1, a2, a3, a4, a5}); }
 inline Object_4* function_594540(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_4*>(k3_00594540, game::exe::fn::scene::fn_594540, self, {a1, a2, a3, a4}); }
 inline Object_15* function_594740(Word self, Word a1, Word a2) { return callVia<Object_15*>(k3_00594740, game::exe::fn::scene::fn_594740, self, {a1, a2}); }
 inline s32 MissionTreeScreen_FindMissionByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_005C3470, game::exe::fn::missionTreeScreen::findMissionByName, self, {a1, a2}); }

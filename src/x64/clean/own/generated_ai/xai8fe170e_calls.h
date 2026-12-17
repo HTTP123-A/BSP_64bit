@@ -24,7 +24,7 @@ inline s32& g_E19998 = global<s32>(game::exe::var::skills::bullet);
 inline s32& g_E199A0 = global<s32>(game::exe::var::skills::spot);
 namespace exe {
 inline s32 GunBot_SetFireTarget(Word self, Word a1) { return callVia<s32>(k3_006DF170, game::exe::fn::weapons::BSP_GunBot_SetFireTarget, self, {a1}); }
-inline s32 GunBot_ConstructBase(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
+inline s32 GunBot_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0072BBD0, game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
 inline s32 GunBot_ClearFireTarget(Word self) { return callVia<s32>(k3_0072BD50, game::exe::fn::weapons::BSP_GunBot_ClearFireTarget, self); }
 inline s32 function_8746F0(Word a1) { return callVia<s32>(k3_008746F0, game::exe::fn::AI::fn_8746F0, 0, {a1}); }
 inline s32 function_874700(Word a1) { return callVia<s32>(k3_00874700, game::exe::fn::AI::fn_874700, 0, {a1}); }

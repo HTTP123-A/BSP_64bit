@@ -191,6 +191,7 @@ x32::Rep rows[] = {
     {0xA0F680, "ai_rules", "supportValue", GAME_REGISTERS(supportValue)},
     {0xA0F810, "ai_rules", "wishForTarget", GAME_REGISTERS(wishForTarget)},
 };
+extern "C" const x32::Fn k3a_00A07F60 = GAME_MEMBER(setHint); extern "C" void k3_00A07F60(x32::Cpu& c) { k3a_00A07F60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A07C10 = GAME_MEMBER(slowestSpeed); extern "C" void k3_00A07C10(x32::Cpu& c) { k3a_00A07C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A07E40 = GAME_REGISTERS(addGroupValues); extern "C" void k3_00A07E40(x32::Cpu& c) { k3a_00A07E40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A07F80 = GAME_REGISTERS(setHintOfParty); extern "C" void k3_00A07F80(x32::Cpu& c) { k3a_00A07F80(c); }   // K3 direct target

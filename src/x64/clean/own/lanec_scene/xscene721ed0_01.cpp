@@ -493,6 +493,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_72ACE0), "lanec_scene", "function_72ACE0", GAME_MEMBER(function_72ACE0)},
     {EXE_ROW(fn::scene::function_72AD00), "lanec_scene", "function_72AD00", GAME_MEMBER(function_72AD00)},
 };
+extern "C" const x32::Fn k3a_00726EB0 = GAME_MEMBER(STL_Vector_InsertN_GeomMeshElements); extern "C" void k3_00726EB0(x32::Cpu& c) { k3a_00726EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00721ED0 = GAME_MEMBER(STL_Vector_Size6); extern "C" void k3_00721ED0(x32::Cpu& c) { k3a_00721ED0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00724890 = GAME_CDECL(STL_Fill6); extern "C" void k3_00724890(x32::Cpu& c) { k3a_00724890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00724A20 = GAME_MEMBER(GeomMesh_DebugDrawWireframe); extern "C" void k3_00724A20(x32::Cpu& c) { k3a_00724A20(c); }   // K3 direct target

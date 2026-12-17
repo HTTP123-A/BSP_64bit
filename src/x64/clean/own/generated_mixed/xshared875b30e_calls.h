@@ -13,7 +13,7 @@ constexpr u32 kTable_MissionLua = game::exe::var::rdata::rdata_D0E6F4;   // tabl
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 TickSubList_UnlinkNode(Word self, Word a1) { return callVia<s32>(k3_00874E60, game::exe::fn::other::BSP_TickSubList_UnlinkNode, self, {a1}); }
-inline Object_2* PendingRegistry_Get(Word self) { return call<Object_2*>(game::exe::fn::shared::lockOfTree, self); }
+inline Object_2* PendingRegistry_Get(Word self) { return callVia<Object_2*>(k3_00875280, game::exe::fn::shared::lockOfTree, self); }
 inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, game::exe::fn::other::variant_clear_00886920, self); }
 }
 }

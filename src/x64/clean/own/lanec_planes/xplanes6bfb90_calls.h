@@ -9,7 +9,7 @@ constexpr u32 kTable_CG = game::exe::vtable::NoOwner;   // table of functions
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 function_6BA790(Word self) { return callVia<s32>(k3_006BA790, game::exe::fn::other::fn_6BA790, self); }
 inline s32 function_6BA830(Word self) { return callVia<s32>(k3_006BA830, game::exe::fn::other::fn_6BA830, self); }
 inline s32 function_6BA890(Word self) { return callVia<s32>(k3_006BA890, game::exe::fn::other::fn_6BA890, self); }

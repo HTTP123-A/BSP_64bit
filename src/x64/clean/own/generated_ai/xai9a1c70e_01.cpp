@@ -263,6 +263,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_AttackModeCountdown), "auto_ai", "BotTaskCloseToShip_AttackModeCountdown", GAME_MEMBER(BotTaskCloseToShip_AttackModeCountdown)},
     {EXE_ROW(fn::ai::BotTaskCloseToShip_CommandClass), "auto_ai", "BotTaskCloseToShip_CommandClass", GAME_STDCALL(BotTaskCloseToShip_CommandClass)},
 };
+extern "C" const x32::Fn k3a_009A1FC0 = GAME_MEMBER(BotStateCloseToShipStayClose_TryDropOrdnance); extern "C" void k3_009A1FC0(x32::Cpu& c) { k3a_009A1FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A1CA0 = GAME_MEMBER(PointObserverElement_Construct); extern "C" void k3_009A1CA0(x32::Cpu& c) { k3a_009A1CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A1D60 = GAME_MEMBER(BotApproachCloseToShip_Construct); extern "C" void k3_009A1D60(x32::Cpu& c) { k3a_009A1D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A1F00 = GAME_MEMBER(BotStateCloseToShipStayClose_Construct); extern "C" void k3_009A1F00(x32::Cpu& c) { k3a_009A1F00(c); }   // K3 direct target

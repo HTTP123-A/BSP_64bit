@@ -319,6 +319,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::RendererBase_Destroy), "auto_render", "RendererBase_Destroy", GAME_MEMBER(RendererBase_Destroy)},
     {EXE_ROW(fn::render::D3D9Renderer_EndStructuredRoot), "auto_render", "D3D9Renderer_EndStructuredRoot", GAME_STDCALL(D3D9Renderer_EndStructuredRoot)},
 };
+extern "C" const x32::Fn k3a_00B25FE0 = GAME_MEMBER(RendererSingletonSubobject_Destroy); extern "C" void k3_00B25FE0(x32::Cpu& c) { k3a_00B25FE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B283F0 = GAME_MEMBER(RendererBase_Construct); extern "C" void k3_00B283F0(x32::Cpu& c) { k3a_00B283F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B282B0 = GAME_MEMBER(HardwareLayoutPair_Construct); extern "C" void k3_00B282B0(x32::Cpu& c) { k3a_00B282B0(c); }   // K3 direct target
 const bool installed = install(rows);

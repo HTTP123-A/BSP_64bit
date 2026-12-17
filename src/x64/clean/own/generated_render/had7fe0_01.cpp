@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "had7fe0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::had7fe0 {
 namespace {
@@ -34,6 +35,7 @@ void FoliageSystem_SetBushTextureName(FoliageSystem* self, s32 length, char* cha
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_FoliageSystem_SetBushTextureName), "auto_render", "FoliageSystem_SetBushTextureName", GAME_MEMBER(FoliageSystem_SetBushTextureName)},
 };
+extern "C" const x32::Fn k3a_00AD7FE0 = GAME_MEMBER(FoliageSystem_SetBushTextureName); extern "C" void k3_00AD7FE0(x32::Cpu& c) { k3a_00AD7FE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

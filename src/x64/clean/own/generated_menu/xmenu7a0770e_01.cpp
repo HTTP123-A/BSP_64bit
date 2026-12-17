@@ -441,6 +441,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_7FAE60), "auto_menu", "function_7FAE60", GAME_MEMBER(function_7FAE60)},
     {EXE_ROW(fn::other::BSP_AwardTracker_RecordAtLeast), "auto_menu", "AwardTracker_RecordAtLeast", GAME_MEMBER(AwardTracker_RecordAtLeast)},
 };
+extern "C" const x32::Fn k3a_007A0860 = GAME_MEMBER(HudMovieCamera_SeedFromMatrix); extern "C" void k3_007A0860(x32::Cpu& c) { k3a_007A0860(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007A2370 = GAME_MEMBER(MovieKeyframe_ReadBits); extern "C" void k3_007A2370(x32::Cpu& c) { k3a_007A2370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007A2D30 = GAME_MEMBER(MovieCameraKeyframe_ShiftStartTime); extern "C" void k3_007A2D30(x32::Cpu& c) { k3a_007A2D30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007A0770 = GAME_MEMBER(MovieCameraTrack_Append); extern "C" void k3_007A0770(x32::Cpu& c) { k3a_007A0770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007A2CD0 = GAME_MEMBER(HudMovieCamera_InsertKeyframe); extern "C" void k3_007A2CD0(x32::Cpu& c) { k3a_007A2CD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007FAE20 = GAME_MEMBER(AwardTracker_StoredHintList_PushBack); extern "C" void k3_007FAE20(x32::Cpu& c) { k3a_007FAE20(c); }   // K3 direct target

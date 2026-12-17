@@ -1,0 +1,13 @@
+// 746E65
+// to be polished: plain form, because: esp from ebp
+void enter_746E65(Cpu& c) {
+    using namespace plain;
+    u32 &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    edi = pop(c);
+    esi = pop(c);
+    esp = ebp;
+    ebp = pop(c);
+    c.esp = esp + 4; return;
+}
+

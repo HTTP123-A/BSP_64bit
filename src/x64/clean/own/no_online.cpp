@@ -4,6 +4,7 @@
 // handle 0 when there is no helper on the PC. No thread, no socket, no event is made, so there is nothing to wait for.
 // Switches in clean\replace.ini: no_statistics, no_xlive_pipe. Reports go before every return value: all of them are void functions.
 #include "x64/reg_common.inc"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "exe/addresses.h"
 namespace {
 using x32::Cpu; using x32::u32; using x32::u8; using x32::m32; using x32::m8;
@@ -61,3 +62,4 @@ static const bool g_reg = [] {
     return true;
 }();
 extern "C" int x64_keep_no_online() { return g_reg; }
+extern "C" const x32::Fn k3a_00753570 = &::nothing<4>; extern "C" void k3_00753570(x32::Cpu& c) { k3a_00753570(c); }   // K3 direct target (batch 6: adapter of this module)

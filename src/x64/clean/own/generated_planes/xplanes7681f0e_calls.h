@@ -16,11 +16,11 @@ inline u32& g_F8728C = global<u32>(game::exe::var::data::data_F8728C);
 inline Ref<Object_34>& g_F8D394 = global<Ref<Object_34>>(game::exe::var::mission::renderer);
 namespace exe {
 inline bool Model_SetTextureSlotByEffect_Provisional(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<bool>(k3_00B85310, game::exe::fn::render::BSP_Model_SetTextureSlotByEffect_Provisional, self, edx_, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloatVia(k3_00419010, game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline Object_23* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Object_23*>(game::exe::fn::entity::worldPosition, self); }
+inline Object_23* EntityPose_GetWorldPositionRefreshed(Word self) { return callVia<Object_23*>(k3_00427EB0, game::exe::fn::entity::worldPosition, self); }
 inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, self, {a1, a2}); }
 inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, self, {a1, a2}); }
 inline s32 BitCursor_ReadSignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D30, game::exe::fn::reader::word, self, {a1, a2}); }
@@ -33,16 +33,16 @@ inline s32 RefPtrSlot_Release(Word self) { return callVia<s32>(k3_00440A30, game
 inline s32 function_489370(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00489370, game::exe::fn::other::fn_489370, self, {a1, a2, a3, a4, a5}); }
 inline s32 WreckClass_GetOrCreateActivated(Word self) { return callVia<s32>(k3_004B3F10, game::exe::fn::other::BSP_WreckClass_GetOrCreateActivated, self); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
-inline s32 NetEntityCreateMessage_Read(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Read, self, {a1}); }
+inline s32 NetEntityCreateMessage_Read(Word self, Word a1) { return callVia<s32>(k3_00767E30, game::exe::fn::other::BSP_NetEntityCreateMessage_Read, self, {a1}); }
 inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, game::exe::fn::planes::sendBySecondWay, self, {a1}); }
 inline s32 NetEntityHolder_StampSyncTick(Word a1) { return callVia<s32>(k3_00779F80, game::exe::fn::other::BSP_NetEntityHolder_StampSyncTick, 0, {a1}); }
 inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
 inline bool MovieCameraTrack_HasActiveKeyForEntity(Word self, Word a1) { return callVia<bool>(k3_00797980, game::exe::fn::camera::MovieCameraTrack_HasActiveKeyForEntity, self, {a1}); }
-inline s32 SessionMessage_PLANE_SYNC_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23, Word a24, Word a25) { return call<s32>(game::exe::fn::planes::BSP_SessionMessage_PLANE_SYNC_Construct, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25}); }
+inline s32 SessionMessage_PLANE_SYNC_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23, Word a24, Word a25) { return callVia<s32>(k3_007BDD30, game::exe::fn::planes::BSP_SessionMessage_PLANE_SYNC_Construct, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25}); }
 inline Object_18* PlaneStateRecord_GetOrCreate(Word a1) { return callVia<Object_18*>(k3_007C2810, game::exe::fn::planes::recordOf, 0, {a1}); }
 inline s32 STL_UninitCopy(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::app::STL_UninitCopy_007c3200, 0, {a1, a2, a3}); }
 inline u8 function_7D7A80(Word self) { return callVia<u8>(k3_007D7A80, game::exe::fn::shared::fn_7D7A80, self); }
-inline s32 PlaneFlightController_WriteStateRecord(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_PlaneFlightController_WriteStateRecord, self, {a1}); }
+inline s32 PlaneFlightController_WriteStateRecord(Word self, Word a1) { return callVia<s32>(k3_007D8330, game::exe::fn::render::BSP_PlaneFlightController_WriteStateRecord, self, {a1}); }
 inline float PlaneFlight_ForwardSpeed(Word self) { return callFloatVia(k3_007D99C0, game::exe::fn::planes::forwardSpeed, self); }
 inline String* NoseArt_GetTexturePathRet(Word self, Word a1, Word a2) { return callVia<String*>(k3_007F9F70, game::exe::fn::render::BSP_NoseArt_GetTexturePathRet, self, {a1, a2}); }
 inline Ref<Object_26>* PointEffect_CreateFromPosition(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Ref<Object_26>*>(k3_008685E0, game::exe::fn::effect::startAtPlace, self, edx_, {a1, a2, a3, a4}); }

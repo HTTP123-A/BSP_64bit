@@ -10,12 +10,12 @@ constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table
 constexpr u32 kTable_vtable_CFB978 = game::exe::var::rdata::rdata_CFB978;   // table of functions
 constexpr u32 kText_r = game::exe::var::rdata::rdata_CFDBFC;   // "`{r"
 namespace exe {
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline DebugDraw* Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<DebugDraw*>(game::exe::fn::ship::showImpact, self, {a1, a2}); }
+inline DebugDraw* Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return callVia<DebugDraw*>(k3_004142E0, game::exe::fn::ship::showImpact, self, {a1, a2}); }
 inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, self, {a1, a2}); }
 inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return callVia<s32>(k3_004290B0, game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
 inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, game::exe::fn::hit::letGo, self); }
 inline s32 STL_VectorU16_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0058AAC0, game::exe::fn::other::STL_VectorU16_CopyConstruct_0058aac0, self, {a1}); }
 inline s32 function_637640(Word self) { return callVia<s32>(k3_00637640, game::exe::fn::other::fn_637640, self); }
@@ -28,7 +28,7 @@ inline s32 GeomMesh_DebugDrawWireframe(Word self, Word a1, Word a2) { return cal
 inline s32 function_725260(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00725260, game::exe::fn::other::fn_725260, 0, {a1, a2, a3}); }
 inline s32 STL_DestroyRange_GeomMeshElement(Word a1, Word a2) { return callVia<s32>(k3_00725670, game::exe::fn::models::STL_DestroyRange_GeomMeshElement_00725670, 0, {a1, a2}); }
 inline s32 function_725730(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00725730, game::exe::fn::scene::fn_725730, self, {a1, a2, a3}); }
-inline s32 GeomMeshElement_Destruct(Word self) { return call<s32>(game::exe::fn::models::BSP_GeomMeshElement_Destruct, self); }
+inline s32 GeomMeshElement_Destruct(Word self) { return callVia<s32>(k3_00725830, game::exe::fn::models::BSP_GeomMeshElement_Destruct, self); }
 inline s32 function_725A10(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00725A10, game::exe::fn::other::fn_725A10, self, {a1, a2, a3}); }
 inline s32 function_725C50() { return callVia<s32>(k3_00725C50, game::exe::fn::scene::fn_725C50, 0); }
 inline s32 function_725CC0() { return callVia<s32>(k3_00725CC0, game::exe::fn::scene::fn_725CC0, 0); }

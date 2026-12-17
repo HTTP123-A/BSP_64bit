@@ -1,0 +1,9 @@
+00B93D30
+00B93710
+start=boot
+per=8
+bytes=4096
+depth=4
+objects=96
+mb=256
+reads=512

@@ -1,0 +1,8 @@
+// 876B78
+// to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
+void enter_876B78(Cpu& c) {
+    using namespace plain;
+    const u32 entry = c.esp;
+    c.esp = entry + 4; return;
+}
+

@@ -587,6 +587,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_A9AF90), "lanec_scene", "function_A9AF90", GAME_MEMBER(function_A9AF90)},
     {EXE_ROW(fn::scene::parserFind), "lanec_scene", "ResourceParserMap_Find", GAME_MEMBER(ResourceParserMap_Find)},
 };
+extern "C" const x32::Fn k3a_006A20D0 = GAME_MEMBER(STL_StringBitVectorPair_Construct); extern "C" void k3_006A20D0(x32::Cpu& c) { k3a_006A20D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00839DF0 = GAME_REGISTERS(STL_UninitializedCopySettingsKeyedStrings); extern "C" void k3_00839DF0(x32::Cpu& c) { k3a_00839DF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00900A30 = GAME_MEMBER(STL_robot_registry_find); extern "C" void k3_00900A30(x32::Cpu& c) { k3a_00900A30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00413330 = GAME_MEMBER(STL_allocate_48B); extern "C" void k3_00413330(x32::Cpu& c) { k3a_00413330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A4CA0 = GAME_MEMBER(STL_BitVectorMap_Index_N2C); extern "C" void k3_006A4CA0(x32::Cpu& c) { k3a_006A4CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00787790 = GAME_REGISTERS(function_787790); extern "C" void k3_00787790(x32::Cpu& c) { k3a_00787790(c); }   // K3 direct target

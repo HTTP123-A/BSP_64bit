@@ -9,6 +9,6 @@ constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline Object_5* UnitList_EraseNode(Word self, Word a1) { return callVia<Object_5*>(k3_004837D0, game::exe::fn::list::erase, self, {a1}); }
-inline s32 UnitInstance_DetachFromMidWorldLists(Word self) { return call<s32>(game::exe::fn::ship::leaves, self); }
+inline s32 UnitInstance_DetachFromMidWorldLists(Word self) { return callVia<s32>(k3_006DFFC0, game::exe::fn::ship::leaves, self); }
 }
 }

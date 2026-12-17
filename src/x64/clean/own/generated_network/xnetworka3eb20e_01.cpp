@@ -305,6 +305,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_XLiveSystem_PumpAchievements), "auto_network", "XLiveSystem_PumpAchievements", GAME_MEMBER(XLiveSystem_PumpAchievements)},
     {EXE_ROW(fn::network::BSP_XLiveSystem_GetSystemUpdatePath), "auto_network", "XLiveSystem_GetSystemUpdatePath", GAME_STDCALL(XLiveSystem_GetSystemUpdatePath)},
 };
+extern "C" const x32::Fn k3a_00A3ED60 = GAME_MEMBER(XLiveSystem_DownloadStorage); extern "C" void k3_00A3ED60(x32::Cpu& c) { k3a_00A3ED60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3EF20 = GAME_MEMBER(XLiveSystem_UploadStorage); extern "C" void k3_00A3EF20(x32::Cpu& c) { k3a_00A3EF20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3FA70 = GAME_MEMBER(XLiveSystem_PumpAchievements); extern "C" void k3_00A3FA70(x32::Cpu& c) { k3a_00A3FA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3ED10 = GAME_MEMBER(XLiveSystem_BuildStoragePath); extern "C" void k3_00A3ED10(x32::Cpu& c) { k3a_00A3ED10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3F440 = GAME_MEMBER(XLiveManager_ToggleSigninDebounce_Provisional); extern "C" void k3_00A3F440(x32::Cpu& c) { k3a_00A3F440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3F4A0 = GAME_MEMBER(XLiveSystem_RequestUploadStorage); extern "C" void k3_00A3F4A0(x32::Cpu& c) { k3a_00A3F4A0(c); }   // K3 direct target

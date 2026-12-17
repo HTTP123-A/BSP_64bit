@@ -163,6 +163,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::renderer::enterOptionalGuard), "auto_render", "Renderer_EnterOptionalGuard", GAME_MEMBER(Renderer_EnterOptionalGuard)},
     {EXE_ROW(fn::renderer::leaveOptionalGuard), "auto_render", "Renderer_LeaveOptionalGuard", GAME_MEMBER(Renderer_LeaveOptionalGuard)},
 };
+extern "C" const x32::Fn k3a_00B33B00 = GAME_MEMBER(Renderer_LeaveOptionalGuard); extern "C" void k3_00B33B00(x32::Cpu& c) { k3a_00B33B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2F910 = GAME_MEMBER(NativeDeclarationRecord_Destroy); extern "C" void k3_00B2F910(x32::Cpu& c) { k3a_00B2F910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2F990 = GAME_MEMBER(RenderResourceRecord_DestroyStorage); extern "C" void k3_00B2F990(x32::Cpu& c) { k3a_00B2F990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2FBB0 = GAME_MEMBER(NativeDeclarationRecord_CopyConstruct); extern "C" void k3_00B2FBB0(x32::Cpu& c) { k3a_00B2FBB0(c); }   // K3 direct target

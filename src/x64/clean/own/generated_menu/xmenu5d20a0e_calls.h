@@ -53,34 +53,34 @@ inline Ref<Object_19>& g_F8A2FC = global<Ref<Object_19>>(game::exe::var::network
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
-inline GuiWidget* function_A4D446(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<GuiWidget*>(game::exe::fn::menu::fn_A4D446, 0, {a1, a2, a3, a4, a5}); }
+inline GuiWidget* function_A4D446(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<GuiWidget*>(k3_00A4D446, game::exe::fn::menu::fn_A4D446, 0, {a1, a2, a3, a4, a5}); }
 inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, game::exe::fn::hud::BSP_GuiListbox_SetListener, self, {a1}); }
 inline s32 GuiListbox_SetInputFilter(Word self, Word a1) { return callVia<s32>(k3_00A9AC70, game::exe::fn::camera::BSP_GuiListbox_SetInputFilter, self, {a1}); }
-inline s32 GuiListbox_ClearItems(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiListbox_ClearItems, self); }
-inline s32 GuiListbox_SelectIndex(Word self, Word a1) { return call<s32>(game::exe::fn::listbox::selectRow, self, {a1}); }
+inline s32 GuiListbox_ClearItems(Word self) { return callVia<s32>(k3_00A9BF90, game::exe::fn::hud::BSP_GuiListbox_ClearItems, self); }
+inline s32 GuiListbox_SelectIndex(Word self, Word a1) { return callVia<s32>(k3_00A9C7C0, game::exe::fn::listbox::selectRow, self, {a1}); }
 inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A9D750, game::exe::fn::guiListbox::insertRow, self, {a1, a2, a3}); }
-inline s32 GuiManager_ResetScreens(Word self) { return call<s32>(game::exe::fn::guiManager::resetScreens, self); }
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline s32 GuiManager_ResetScreens(Word self) { return callVia<s32>(k3_00AA0F70, game::exe::fn::guiManager::resetScreens, self); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
 inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline float* GuiWidget_GetSize(Word self) { return call<float*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline float* GuiWidget_GetSize(Word self) { return callVia<float*>(k3_00AA6740, game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
 inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, game::exe::fn::menu::setListener, self, {a1, a2}); }
-inline s32 GuiWidget_SetLocalX(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_SetLocalX, self, {a1}); }
-inline GuiText* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiText*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline s32 GuiText_SubmitUtf16(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiText_SubmitUtf16, self, {a1}); }
+inline s32 GuiWidget_SetLocalX(Word self, Word a1) { return callVia<s32>(k3_00AA78D0, game::exe::fn::hud::BSP_GuiWidget_SetLocalX, self, {a1}); }
+inline GuiText* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiText*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiText_SubmitUtf16(Word self, Word a1) { return callVia<s32>(k3_00AB6AB0, game::exe::fn::hud::BSP_GuiText_SubmitUtf16, self, {a1}); }
 inline s32 TextContext_ClearGlyphChildren(Word self) { return callVia<s32>(k3_00AB80C0, game::exe::fn::menu::removeButtons, self); }
 inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setText, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 STL_inst(Word self) { return callVia<s32>(k3_00425E50, game::exe::fn::other::STL_inst_00425e50, self); }
-inline Object_11* NativeString_Concat(Word self, Word a1, Word a2) { return call<Object_11*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline Object_11* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<Object_11*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 WideString_Destruct(Word self) { return callVia<s32>(k3_00436430, game::exe::fn::other::BSP_WideString_Destruct, self); }
-inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
+inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_00450540, game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 WideString_ConstructFromCString(Word self, Word a1) { return callVia<s32>(k3_004C5E60, game::exe::fn::other::BSP_WideString_ConstructFromCString, self, {a1}); }
-inline bool FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return call<bool>(game::exe::fn::input::actionRepeats, self, {a1}); }
+inline bool FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return callVia<bool>(k3_004D92B0, game::exe::fn::input::actionRepeats, self, {a1}); }
 inline u8* Game_TogglePauseMenu(Word self) { return callVia<u8*>(k3_004DB030, game::exe::fn::hud::BSP_Game_TogglePauseMenu, self); }
 inline s32 FrontEndScreen_Construct(Word self) { return callVia<s32>(k3_004F7180, game::exe::fn::other::BSP_FrontEndScreen_Construct, self); }
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
@@ -91,7 +91,7 @@ inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) {
 inline s32 WideString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_005CF570, game::exe::fn::other::BSP_WideString_Concat, self, {a1, a2}); }
 inline s32 MultiErrorScreen_Dismiss() { return callVia<s32>(k3_005D2010, game::exe::fn::other::BSP_MultiErrorScreen_Dismiss, 0); }
 inline s32 MultiErrorScreen_LayoutButtons(Word self) { return callVia<s32>(k3_005D20A0, game::exe::fn::other::BSP_MultiErrorScreen_LayoutButtons, self); }
-inline s32 MultiErrorScreen_ShowMessage(Word self) { return call<s32>(game::exe::fn::multiErrorScreen::showMessage, self); }
-inline GuiWidget* Session_SetMode(Word self, Word a1) { return call<GuiWidget*>(game::exe::fn::menu::setSession, self, {a1}); }
+inline s32 MultiErrorScreen_ShowMessage(Word self) { return callVia<s32>(k3_005D24F0, game::exe::fn::multiErrorScreen::showMessage, self); }
+inline GuiWidget* Session_SetMode(Word self, Word a1) { return callVia<GuiWidget*>(k3_0076FAD0, game::exe::fn::menu::setSession, self, {a1}); }
 }
 }

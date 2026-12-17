@@ -20,14 +20,14 @@ inline bool LuaObject_IsTable(Word self) { return callVia<bool>(k3_00B661B0, gam
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline void LuaObject_Assign(Word self, Word a1) { callVia<u32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
-inline void LuaObject_Destruct(Word self) { call(game::exe::fn::lua::end, self); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline void LuaObject_Destruct(Word self) { callVia<u32>(k3_00B67700, game::exe::fn::lua::end, self); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline void LuaStateOwner_GetGlobals(Word self, Word a1) { callVia<u32>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }
 // the two kinds of pointers have an own copy each
-inline void PointerVector_Insert(PointerVector<ShipPart>& list, Word result, Word value) { call(game::exe::fn::other::fn_4AE230, &list, {result, &list, list.end, value}); }
-inline void PointerVector_Insert(PointerVector<ShipPartsTable>& list, Word result, Word value) { call(game::exe::fn::other::fn_4AE1A0, &list, {result, &list, list.end, value}); }
+inline void PointerVector_Insert(PointerVector<ShipPart>& list, Word result, Word value) { callVia<u32>(k3_004AE230, game::exe::fn::other::fn_4AE230, &list, {result, &list, list.end, value}); }
+inline void PointerVector_Insert(PointerVector<ShipPartsTable>& list, Word result, Word value) { callVia<u32>(k3_004AE1A0, game::exe::fn::other::fn_4AE1A0, &list, {result, &list, list.end, value}); }
 inline s32 ShipPartClass_LoadFromGlobals(Word self) { return callVia<s32>(k3_004AEC00, game::exe::fn::ships::BSP_ShipPartClass_LoadFromGlobals, self); }
 }
 }

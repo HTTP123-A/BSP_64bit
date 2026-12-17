@@ -34,17 +34,17 @@ inline s32 function_A32CF0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline s32 function_A32D70(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A32D70, game::exe::fn::AI::fn_A32D70, self, {a1, a2, a3}); }
 inline s32 function_A32FC0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A32FC0, game::exe::fn::other::fn_A32FC0, self, {a1, a2, a3}); }
 inline s32 function_A330F0() { return callVia<s32>(k3_00A330F0, game::exe::fn::AI::fn_A330F0, 0); }
-inline s32 Ai_LoadHighLevelGlobals(Word self) { return call<s32>(game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals, self); }
-inline RandomState* RandomThreads_GetState(Word self) { return call<RandomState*>(game::exe::fn::other::BSP_RandomThreads_GetState, self); }
-inline float RandomState_NormalFloat(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::other::BSP_RandomState_NormalFloat_00bf0df0, self, {a1, a2}); }
+inline s32 Ai_LoadHighLevelGlobals(Word self) { return callVia<s32>(k3_00A335D0, game::exe::fn::ai::BSP_Ai_LoadHighLevelGlobals, self); }
+inline RandomState* RandomThreads_GetState(Word self) { return callVia<RandomState*>(k3_00BD2ED0, game::exe::fn::other::BSP_RandomThreads_GetState, self); }
+inline float RandomState_NormalFloat(Word self, Word a1, Word a2) { return callFloatVia(k3_00BF0DF0, game::exe::fn::other::BSP_RandomState_NormalFloat_00bf0df0, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline Ai* GameSingleton_00f8aafc_GetOrCreate(Word self) { return call<Ai*>(game::exe::fn::gameSingleton::classPairsGetOrCreate, self); }
-inline s32 UnitTickElement_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_UnitTickElement_Destruct, self); }
-inline s32 Entity_DestructBase(Word self) { return call<s32>(game::exe::fn::ship::destructProp, self); }
+inline Ai* GameSingleton_00f8aafc_GetOrCreate(Word self) { return callVia<Ai*>(k3_004C1C50, game::exe::fn::gameSingleton::classPairsGetOrCreate, self); }
+inline s32 UnitTickElement_Destruct(Word self) { return callVia<s32>(k3_00875490, game::exe::fn::other::BSP_UnitTickElement_Destruct, self); }
+inline s32 Entity_DestructBase(Word self) { return callVia<s32>(k3_00925780, game::exe::fn::ship::destructProp, self); }
 }
 }

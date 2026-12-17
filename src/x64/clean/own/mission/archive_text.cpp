@@ -1,5 +1,6 @@
 // archive_text.cpp - writes an archive as Lua text: [...] = value lines in tables. It goes to the storage (saves) or to an open file (other archives).
 #include "archive.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "storage.h"
 
 namespace mission {
@@ -162,3 +163,4 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission
+extern "C" const x32::Fn k3a_00BD5010 = &x32::FnT<decltype(&::mission::partOf<13514644>)>::adapt<x32::CC_THISCALL, &::mission::partOf<13514644>>; extern "C" void k3_00BD5010(x32::Cpu& c) { k3a_00BD5010(c); }   // K3 direct target (batch 6: adapter of this module)

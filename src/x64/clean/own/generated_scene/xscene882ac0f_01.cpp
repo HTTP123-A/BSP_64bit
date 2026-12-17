@@ -1,6 +1,7 @@
 // xscene882ac0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene882ac0f_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene882ac0f {
 namespace {
@@ -409,6 +410,7 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_Landscape_LoadTerrain), "auto_scene", "Landscape_LoadTerrain", GAME_MEMBER(Landscape_LoadTerrain)},
 };
+extern "C" const x32::Fn k3a_00882AC0 = GAME_MEMBER(Landscape_LoadTerrain); extern "C" void k3_00882AC0(x32::Cpu& c) { k3a_00882AC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

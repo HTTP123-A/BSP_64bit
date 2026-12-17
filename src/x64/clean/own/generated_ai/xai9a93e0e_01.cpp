@@ -234,3 +234,4 @@ extern "C" const x32::Fn k3a_009A9810 = GAME_MEMBER(BotTaskDogfight_Construct); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009A93E0 = &::game::xai9a93e0e::enter_9A93E0; extern "C" void k3_009A93E0(x32::Cpu& c) { k3a_009A93E0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -1,6 +1,7 @@
 // xocean4eb9b0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xocean4eb9b0f_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xocean4eb9b0f {
 namespace {
@@ -396,6 +397,7 @@ void SceneRecord_ReadWaterProperties(SceneRecord* self, Object_2* record) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_SceneRecord_ReadWaterProperties), "auto_ocean", "SceneRecord_ReadWaterProperties", GAME_REGISTERS(SceneRecord_ReadWaterProperties)},
 };
+extern "C" const x32::Fn k3a_004EB9B0 = GAME_REGISTERS(SceneRecord_ReadWaterProperties); extern "C" void k3_004EB9B0(x32::Cpu& c) { k3a_004EB9B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

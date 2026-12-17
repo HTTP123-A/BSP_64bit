@@ -25416,6 +25416,7 @@ inline constexpr uint32_t Dyn_SAPRadixBroadPhaseManager_vslot3 = 0xCC8506;   // 
 inline constexpr uint32_t Dyn_LCPSolver_PreStepGroup = 0xCC8564;   // ? auto: exception handler of C5C7A0
 inline constexpr uint32_t DYN_ConvexHull_BuildTriangles_00C5CAE0 = 0xCC85E8;   // ? auto: exception handler of C5CAE0
 inline constexpr uint32_t AiGroup_DescribeDebug_Unwind = 0xCB2CC0;   // ? auto: exception handler of A2F6F0
+inline constexpr uint32_t BSP_MissionTree_ReadGroupFromLua = 0xC732FB;   // ? auto: exception handler of 5C9F70
 }  // namespace eh
 namespace mixed {
 inline constexpr uint32_t Unwind_004010e0 = 0x4010E0;   // ? auto: row name
@@ -28290,6 +28291,7 @@ inline constexpr uint32_t numbers = 0x108FEE0;   // lifted
 inline constexpr uint32_t constructBatchValue = 0xD62064;   // lifted; ? named after where it is used
 inline constexpr uint32_t sizeOfTypeValue = 0xD61CC0;   // lifted; ? named after where it is used
 inline constexpr uint32_t guardFlag = 0x108D6DC;   // lifted; from src/game/core/vfs_asset/src/vfsa_common.h
+inline constexpr uint32_t vertexLayouts = 0x108D530;   // the map of hardware vertex layouts (head node at +4; B2F4C0 takes one out)
 }  // namespace render
 namespace scene {
 inline constexpr uint32_t tableOfCamera = 0xD62CF0;   // lifted
@@ -40692,7 +40694,6 @@ inline constexpr uint32_t data_108D520 = 0x108D520;   // ? auto: no name
 inline constexpr uint32_t data_108D524 = 0x108D524;   // ? auto: no name
 inline constexpr uint32_t data_108D528 = 0x108D528;   // ? auto: no name
 inline constexpr uint32_t data_108D52C = 0x108D52C;   // ? auto: no name
-inline constexpr uint32_t data_108D530 = 0x108D530;   // ? auto: no name
 inline constexpr uint32_t data_108D534 = 0x108D534;   // ? auto: no name
 inline constexpr uint32_t data_108D538 = 0x108D538;   // ? auto: no name
 inline constexpr uint32_t data_108D540 = 0x108D540;   // ? auto: no name

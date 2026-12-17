@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "h46b730_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h46b730 {
 namespace {
@@ -212,6 +213,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneDatabase_KillPass), "auto_scene", "SceneDatabase_KillPass", GAME_MEMBER(SceneDatabase_KillPass)},
 };
+extern "C" const x32::Fn k3a_0046B730 = GAME_MEMBER(SceneDatabase_KillPass); extern "C" void k3_0046B730(x32::Cpu& c) { k3a_0046B730(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

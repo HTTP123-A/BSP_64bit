@@ -203,3 +203,4 @@ extern "C" const x32::Fn k3a_007B6830 = GAME_MEMBER(BotApproachRocket_Construct)
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007B65E0 = &::game::xai7b5780e::enter_7B65E0; extern "C" void k3_007B65E0(x32::Cpu& c) { k3a_007B65E0(c); }   // K3 direct target (batch 6: adapter of this module)

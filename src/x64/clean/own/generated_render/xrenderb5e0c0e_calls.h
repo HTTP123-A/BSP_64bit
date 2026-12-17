@@ -28,10 +28,10 @@ inline s32& g_CE2218 = global<s32>(game::exe::var::imports::enterCriticalSection
 inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(game::exe::var::mission::renderer);
 inline Ref<Object_19>& g_109CEEC = global<Ref<Object_19>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 D3D9Renderer_GetDevice(Word self) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_GetDevice, self); }
+inline s32 D3D9Renderer_GetDevice(Word self) { return callVia<s32>(k3_00B1FEF0, game::exe::fn::render::BSP_D3D9Renderer_GetDevice, self); }
 inline s32 register_native_vertex_shader(Word self, Word edi_, Word a1) { return callWith<s32>(game::exe::fn::render::register_native_vertex_shader_00b289a0, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
 inline s32 register_native_pixel_shader(Word self, Word edi_, Word a1) { return callWith<s32>(game::exe::fn::render::register_native_pixel_shader_00b289f0, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
-inline s32 bsp_resource_support_get_singleton(Word self) { return call<s32>(game::exe::fn::files::bsp_resource_support_get_singleton, self); }
+inline s32 bsp_resource_support_get_singleton(Word self) { return callVia<s32>(k3_00B3E730, game::exe::fn::files::bsp_resource_support_get_singleton, self); }
 inline s32 RendererWorkerRecord_StopAndClose(Word self) { return callVia<s32>(k3_00B5E050, game::exe::fn::render::BSP_RendererWorkerRecord_StopAndClose, self); }
 inline s32 RendererSurfaceSave_RunWorker(Word self) { return callVia<s32>(k3_00B5E0C0, game::exe::fn::render::BSP_RendererSurfaceSave_RunWorker, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
@@ -43,9 +43,9 @@ inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return
 inline s32 function_C2DFF8(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::scene::saveSurface, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_C2E004(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_C2E004, 0, {a1, a2, a3, a4}); }
 inline s32 function_C2E00A(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10) { return call<s32>(game::exe::fn::other::fn_C2E00A, 0, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 }
 }

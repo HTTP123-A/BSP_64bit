@@ -26,22 +26,22 @@ namespace exe {
 inline Object_14* LuaObject_GetInteger(Word self) { return callVia<Object_14*>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline u32 RandomThreads_NextU32(Word self) { return callVia<u32>(k3_00BD2FC0, game::exe::fn::random::bits, self); }
 inline Object_39* operator_new(Word a1) { return call<Object_39*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
-inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
-inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ship::showImpact, self, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<Matrix*>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return callVia<s32>(k3_004142E0, game::exe::fn::ship::showImpact, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline Object_14* PointEffect_SetWorldPoint(Word self, Word a1) { return call<Object_14*>(game::exe::fn::shot::touchWater, self, {a1}); }
-inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_LiveEffectReferences_Reserve, self, {a1}); }
+inline Object_14* PointEffect_SetWorldPoint(Word self, Word a1) { return callVia<Object_14*>(k3_004842C0, game::exe::fn::shot::touchWater, self, {a1}); }
+inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return callVia<s32>(k3_004C5CE0, game::exe::fn::other::BSP_LiveEffectReferences_Reserve, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline SessionMessage* SessionMessage100_Construct(Word self) { return callVia<SessionMessage*>(k3_0075C450, game::exe::fn::network::BSP_SessionMessage100_Construct, self); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
-inline float GameWorld_SampleWaterHeight(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::sea::waveHeight, self, {a1, a2}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline float GameWorld_SampleWaterHeight(Word self, Word a1, Word a2) { return callFloatVia(k3_0078CF20, game::exe::fn::sea::waveHeight, self, {a1, a2}); }
 inline Vec3* GameWorld_BisectWaterCrossing(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<Vec3*>(k3_0078D1B0, game::exe::fn::sea::meetWave, self, {a1, a2, a3, a4, a5, a6, a7}); }
 inline SessionMessage* SessionMessage_ENGINEFIREFAILURE_Construct(Word self, Word a1, Word a2) { return callVia<SessionMessage*>(k3_007BA170, game::exe::fn::planes::BSP_SessionMessage_ENGINEFIREFAILURE_Construct, self, {a1, a2}); }
 inline SessionMessage* SessionMessage_ENGINESLOSTFAILURE_Construct(Word self, Word a1) { return callVia<SessionMessage*>(k3_007BA1C0, game::exe::fn::planes::BSP_SessionMessage_ENGINESLOSTFAILURE_Construct, self, {a1}); }
@@ -50,9 +50,9 @@ inline SessionMessage* SessionMessage_PLANE_DEADMEATROT_ConstructFromPlane(Word 
 inline PlaneEngineEffectRecord* PlaneEngineEffectRecord_CopyConstruct(Word self, Word a1) { return callVia<PlaneEngineEffectRecord*>(k3_007C34B0, game::exe::fn::planes::BSP_PlaneEngineEffectRecord_CopyConstruct, self, {a1}); }
 inline s32 PlaneEngineEffectVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_007C9170, game::exe::fn::planes::BSP_PlaneEngineEffectVector_Reserve, self, {a1}); }
 inline s32 Vector3_FillOne(Word self) { return callVia<s32>(k3_007DDDE0, game::exe::fn::other::BSP_Vector3_FillOne_007ddde0, self); }
-inline Object_19* Effect_SpawnOrientedPointEffect(Word self, Word edx_, Word a1) { return callRegisters<Object_19*>(game::exe::fn::shot::endEffect, self, edx_, {a1}); }
-inline s32 PointEffect_FindChildByType(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effect::childOfKind, self, {a1, a2}); }
-inline s32 PointEffect_StopChildren(Word self) { return call<s32>(game::exe::fn::pointEffect::stopAllParts, self); }
-inline Ref<PointEffect>* PointEffect_CreateFromMatrix(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Ref<PointEffect>*>(game::exe::fn::effect::startAtMatrix, self, edx_, {a1, a2, a3, a4}); }
+inline Object_19* Effect_SpawnOrientedPointEffect(Word self, Word edx_, Word a1) { return callRegistersVia<Object_19*>(k3_0084B6F0, game::exe::fn::shot::endEffect, self, edx_, {a1}); }
+inline s32 PointEffect_FindChildByType(Word self, Word a1, Word a2) { return callVia<s32>(k3_00866E60, game::exe::fn::effect::childOfKind, self, {a1, a2}); }
+inline s32 PointEffect_StopChildren(Word self) { return callVia<s32>(k3_00867B10, game::exe::fn::pointEffect::stopAllParts, self); }
+inline Ref<PointEffect>* PointEffect_CreateFromMatrix(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Ref<PointEffect>*>(k3_00868420, game::exe::fn::effect::startAtMatrix, self, edx_, {a1, a2, a3, a4}); }
 }
 }

@@ -189,6 +189,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::manager21D0::clearEntryActive), "auto_ships", "Manager21D0_ClearEntryActive", GAME_MEMBER(Manager21D0_ClearEntryActive)},
     {EXE_ROW(fn::ships::function_490050), "auto_ships", "function_490050", GAME_STDCALL(function_490050)},
 };
+extern "C" const x32::Fn k3a_0048AF00 = GAME_MEMBER(LandingTroop_SpawnMissingMemberEntities); extern "C" void k3_0048AF00(x32::Cpu& c) { k3a_0048AF00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00489AF0 = GAME_MEMBER(function_489AF0); extern "C" void k3_00489AF0(x32::Cpu& c) { k3a_00489AF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048C190 = GAME_MEMBER(LandingTroop_OnShipLeft); extern "C" void k3_0048C190(x32::Cpu& c) { k3a_0048C190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048CA60 = GAME_MEMBER(Manager21D0_CountEntryEvent); extern "C" void k3_0048CA60(x32::Cpu& c) { k3a_0048CA60(c); }   // K3 direct target

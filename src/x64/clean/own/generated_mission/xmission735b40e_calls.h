@@ -45,7 +45,7 @@ inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe
 inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 function_BF8417(Word a1) { return call<s32>(game::exe::fn::other::fn_BF8417, 0, {a1}); }
+inline s32 function_BF8417(Word a1) { return callVia<s32>(k3_00BF8417, game::exe::fn::other::fn_BF8417, 0, {a1}); }
 inline s32 LegacySboString_Destroy(Word self) { return callVia<s32>(k3_004072D0, game::exe::fn::other::BSP_LegacySboString_Destroy, self); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 LegacySboString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_004116A0, game::exe::fn::other::BSP_LegacySboString_CopyConstruct, self, {a1}); }
@@ -61,14 +61,14 @@ inline s32 function_4BCDF0(Word self) { return callVia<s32>(k3_004BCDF0, game::e
 inline Object_9* function_4BCE20(Word self) { return call<Object_9*>(game::exe::fn::other::fn_4BCE20, self); }
 inline s32 function_4BCE50(Word self) { return callVia<s32>(k3_004BCE50, game::exe::fn::mission::fn_4BCE50, self); }
 inline s32 STL_LegacySboString_CompareSubstring(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_004BEB60, game::exe::fn::other::STL_LegacySboString_CompareSubstring_004beb60, self, {a1, a2, a3, a4}); }
-inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return call<AutoTest*>(game::exe::fn::mission::hintsOwner, self); }
+inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return callVia<AutoTest*>(k3_004C1E90, game::exe::fn::mission::hintsOwner, self); }
 inline bool CommandLine_MatchesToken(Word a1, Word a2) { return callVia<bool>(k3_004C2DF0, game::exe::fn::other::BSP_CommandLine_MatchesToken, 0, {a1, a2}); }
 inline s32 function_4C44D0(Word self, Word a1) { return callVia<s32>(k3_004C44D0, game::exe::fn::menu::fn_4C44D0, self, {a1}); }
 inline LegacySboString* STL_LegacySboString_ConstructSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<LegacySboString*>(k3_004CDBE0, game::exe::fn::other::STL_LegacySboString_ConstructSubstring_004cdbe0, self, {a1, a2, a3}); }
 inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE520, game::exe::fn::other::STL_StringRange_Destroy_1C, self, edx_, {a1, a2}); }
 inline s32 GameEmbedded_ClearEntries(Word self) { return callVia<s32>(k3_0076DB20, game::exe::fn::other::BSP_GameEmbedded_ClearEntries, self); }
 inline s32 GamePeerPairs_Construct(Word self) { return callVia<s32>(k3_00778610, game::exe::fn::network::BSP_GamePeerPairs_Construct_00778610, self); }
-inline s32 GamePeer_FlushMatchingRecords(Word self) { return call<s32>(game::exe::fn::network::BSP_GamePeer_FlushMatchingRecords, self); }
+inline s32 GamePeer_FlushMatchingRecords(Word self) { return callVia<s32>(k3_007849C0, game::exe::fn::network::BSP_GamePeer_FlushMatchingRecords, self); }
 inline s32 GamePeerRows_Construct(Word self) { return callVia<s32>(k3_00786A80, game::exe::fn::network::BSP_GamePeerRows_Construct_00786A80, self); }
 inline s32 split_command_line(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_0094EC70, game::exe::fn::other::split_command_line_0094ec70, self, edx_, {a1}); }
 }

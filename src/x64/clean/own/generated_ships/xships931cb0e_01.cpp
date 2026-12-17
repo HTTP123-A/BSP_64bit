@@ -49,6 +49,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::fn_9320D0), "auto_ships", "function_9320D0", GAME_MEMBER(function_9320D0)},
     {EXE_ROW(fn::ships::fn_9321C0), "auto_ships", "function_9321C0", GAME_CDECL(function_9321C0)},
 };
+extern "C" const x32::Fn k3a_00931CB0 = GAME_REGISTERS(uninit_swap_move_vectors); extern "C" void k3_00931CB0(x32::Cpu& c) { k3a_00931CB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009320D0 = GAME_MEMBER(function_9320D0); extern "C" void k3_009320D0(x32::Cpu& c) { k3a_009320D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009321C0 = GAME_CDECL(function_9321C0); extern "C" void k3_009321C0(x32::Cpu& c) { k3a_009321C0(c); }   // K3 direct target
 const bool installed = install(rows);

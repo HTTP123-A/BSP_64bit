@@ -410,6 +410,55 @@ int main(int argc, char** argv) {
         w.w32(session + 0x1FE4, 2);
         expect(fire(7, 1) == 0 && w.fired.empty(), "7: a guest does not fire (the host does)", 0, 7);
         w.w32(session + 0x1FE4, 0);
+        // B10.49 Lenovo: the SAM's one cell is reloaded every 8 s and its crew fires it at once, so every press found it empty.
+        // A press with no loaded cell holds that missile on this unit for the player: nobody else fires it, and his shot leaves as soon as
+        // a cell is loaded (any frame, without a new press); the hold ends with his shot, after kHoldSeconds, or with another type / group.
+        namespace msl = weapons::missile;
+        auto setTime = [&](float t) { u32 b; std::memcpy(&b, &t, 4); w.w32(game::exe::var::gameTime, b); };
+        w.w32(message + 0x1C, 7);
+        setTime(100.0f);
+        w.ready[gunAt[2]] = false;
+        expect(fire(7, 1) == 0 && w.fired.empty() && msl::isHeld(ship, 973, 100.0f), "7: press with the cell empty: held for the player", 0, 7);
+        expect(msl::heldFromOthers(gunAt[2], ship, 973, 101.0f) && !msl::heldFromOthers(gunAt[2], ship, 972, 101.0f) &&
+               !msl::heldFromOthers(gunAt[2], ship + 1, 973, 101.0f), "7: gun fire of others refused for that missile on that unit only", 0, 7);
+        setTime(104.0f);
+        expect(fire(7, 0) == 0 && w.fired.empty() && msl::isHeld(ship, 973, 104.0f), "7: still reloading: no shot, still held", 0, 7);
+        w.ready[gunAt[2]] = true;
+        setTime(108.0f);
+        expect(fire(7, 0) == gunAt[2] && w.fired.size() == 1 && w.fired[0].orderGun == gunAt[2] && !msl::isHeld(ship, 973, 108.0f),
+               "7: cell loaded: the player's SAM leaves without a new press, hold released", (int)w.fired.size(), 7);
+        expect(!msl::heldFromOthers(gunAt[2], ship, 973, 108.0f), "7: crews fire again after the player's shot", 0, 7);
+        expect(fire(7, 0) == 0 && w.fired.empty(), "7: no press, no hold: no second shot", 0, 7);
+        w.ready[gunAt[2]] = false;
+        setTime(200.0f);
+        fire(7, 1);
+        w.ready[gunAt[2]] = true;
+        setTime(210.5f);
+        expect(fire(7, 0) == 0 && w.fired.empty() && msl::playerHold().unit.load() == 0, "7: the hold runs out after kHoldSeconds", 0, 7);
+        w.ready[gunAt[2]] = false;
+        fire(7, 1);
+        wg::leaveMissileGroups(e, ship);
+        expect(!msl::isHeld(ship, 973, 211.0f), "7: a stock group's message ends the hold", 0, 7);
+        fire(7, 1);
+        w.w32(message + 0x1C, 6);
+        w.ready[gunAt[0]] = false;
+        fire(6, 0);                                                   // group 6, Tomahawk chosen: the SAM hold is not this type
+        expect(!msl::isHeld(ship, 973, 211.0f), "another type chosen: the hold ends", 0, 6);
+        // SAM target without an order: the aircraft under the crosshair (pick screen +4Ch); not a ship, not for group 6
+        {
+            const u32 view = object(), pick = object(), plane = object(), enemyShip = object();
+            w.w32(game::exe::var::view, view); w.w32(view + 0xCC, pick);
+            w.kinds[plane] = {5, 15}; w.kinds[enemyShip] = {5, 6};
+            w.w32(pick + 0x4C, plane);
+            expect(wg::missileTarget(e, ship, 7) == plane && wg::missileTarget(e, ship, 6) == 0, "7: the aircraft under the crosshair is the SAM's target", 0, 7);
+            w.w32(pick + 0x4C, enemyShip);
+            expect(wg::missileTarget(e, ship, 7) == 0, "7: a ship under the crosshair is no SAM target", 0, 7);
+            w.w32(pick + 0x4C, plane); w.mem[plane + 0x5D] = 1;
+            expect(wg::missileTarget(e, ship, 7) == 0, "7: a dead aircraft is no target", 0, 7);
+            w.w32(game::exe::var::view, 0);
+        }
+        w.w32(message + 0x1C, 6);
+        msl::releaseHold();
         expect(std::string(wg::luaRoleName(6)) == "asmrole" && std::string(wg::luaRoleName(7)) == "samrole", "Lua names", 0, 6);
         w.w32(screen + 0x44, 6);
         expect(wg::holdsOnScreen(e, screen) && wg::holdsOnUnit(e, ship, 7), "groups 6 / 7 need no role (local)", 0, 6);
@@ -662,6 +711,10 @@ int main(int argc, char** argv) {
             void steer(const msl::Vec3& d) { f = d; }
             void setSpeed(double s) { v = s; }
             void end() { ended = true; }
+            const char* why = nullptr;                                    // how its law ended it (missile_flight.cpp "MSL ... end:")
+            bool airBurstEfx = false, armorEfx = false, bursted = false, blasted = false;   // the class's ExplAirEfx / ExplArmorEfx (missile_flight.cpp RocketBody)
+            bool hasEffect(int how) const { return how == wm::kEndsInAir ? airBurstEfx : how == wm::kEndsOnShip && armorEfx; }
+            void endWith(int how, const msl::Vec3&) { (how == wm::kEndsInAir ? bursted : blasted) = true; }
             void fly(double dt) { if (!ended) { p.x += f.x * v * dt; p.y += f.y * v * dt; p.z += f.z * v * dt; } }
         };
         static std::map<double, msl::GuideState> guideMap;
@@ -799,6 +852,14 @@ int main(int argc, char** argv) {
             G["SmartAamReleaseCfg"] = Val{sarc};
         };
 
+        auto flyOut = [&](MockState& L, ShotBody& body, const char* key, int steps) {   // steps of 0.1 s until it ends; false = Lua error
+            MockLua::settop(&L, 0);
+            for (int k = 0; k < steps && !body.ended; ++k) {
+                L.now += 0.1; body.fly(0.1);
+                if (!wm::stepShot<MockLua>(&L, guideFor, body, key, nullptr)) return false;
+            }
+            return MockLua::gettop(&L) == 0;
+        };
         // 1) Ship SAM 973: locks squadron member via luaStandardGetPlane, guides via SamStepBody, triggers luaStandardImpact
         {
             MockState L; initLua(L);
@@ -819,7 +880,7 @@ int main(int argc, char** argv) {
                 ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000000", nullptr);
                 if (!ok) break;
             }
-            expect(ok && body.ended && L.impacts == 1 && MockLua::gettop(&L) == 0, "M5 SAM 973: guides via SamStepBody to proximity impact", L.impacts, 973);
+            expect(ok && body.ended && L.impacts == 1 && MockLua::gettop(&L) == 0 && body.why && std::string(body.why) == "hit", "M5 SAM 973: guides via SamStepBody to proximity impact (end: hit)", L.impacts, 973);
         }
         // 2) Ship SAM 997 without lock: airbursts cleanly; SAM 973 past flightTime enters fuel-cutoff coast (MoveTo ignored on shot) and ends at water
         {
@@ -828,8 +889,24 @@ int main(int argc, char** argv) {
             ShotBody body{{0, 15, 0}, {0, 0, 1}, 0, false};
             L.stack.push_back(Val{ship});
             wm::Launch launch{997.0, 1e7 + 1, MockLua::gettop(&L), 0};
-            const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000001", &launch);
-            expect(ok && body.ended && L.lastEffect == "Impact5InchFlak", "M5 SAM 997: no-lock airbursts immediately", L.effects, 997);
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000001", &launch);
+            const bool climbs = ok && !body.ended && body.f.y > 0.5;
+            ok = ok && flyOut(L, body, "s10000001", 80);
+            // B10.50 owner: a missile without a target blew up at mast height; now it climbs and bursts above msl::kBurstHeight (150 m)
+            expect(climbs && ok && body.ended && L.lastEffect == "Impact5InchFlak" && body.p.y >= msl::kBurstHeight && L.effects == 1,
+                   "M5 SAM 997: no-lock climbs from the cell and airbursts above 150 m (stock burst: its class has no ExplAirEfx)", static_cast<int>(body.p.y), 997);
+        }
+        {   // the same with an ExplAirEfx in its class: the shot shows that one (no Lua Effect by name)
+            MockState L; initLua(L);
+            auto ship = mkUnit(11, "Slava", 1, 0, 10, 0);
+            ShotBody body{{0, 15, 0}, {0, 0, 1}, 0, false};
+            body.airBurstEfx = true;
+            L.stack.push_back(Val{ship});
+            wm::Launch launch{997.0, 1e7 + 9, MockLua::gettop(&L), 0};
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000009", &launch);
+            ok = ok && flyOut(L, body, "s10000009", 80);
+            expect(ok && body.ended && body.bursted && L.effects == 0 && body.p.y >= msl::kBurstHeight && body.why && std::string(body.why) == "lost",
+                   "M5 SAM 997: no-lock burst uses its class's own ExplAirEfx", L.effects, 997);
         }
         {
             MockState L; initLua(L);
@@ -848,7 +925,7 @@ int main(int argc, char** argv) {
                 if (!ok) break;
                 L.now += 0.2; body.fly(0.2);
             }
-            expect(ok && body.ended && L.lastEffect == "KamikazeImpactWater", "M5 SAM 973: fuel-cutoff coast ends at water without MoveTo error", L.effects, 973);
+            expect(ok && body.ended && L.lastEffect == "KamikazeImpactWater" && body.why && std::string(body.why) == "miss", "M5 SAM 973: fuel-cutoff coast ends at water without MoveTo error (end: miss)", L.effects, 973);
         }
         // 2b) B10.42: SAM 973 at a formation 8.6 km out (gun range 18000 > reach 7200): no flight to fuel-out and a dive into the sea;
         //     luaStandardFindTarget takes no group beyond SmartStandard.acquireRange, so the launch tick bursts it in the air at once
@@ -860,12 +937,16 @@ int main(int argc, char** argv) {
             L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
             L.stack.push_back(Val{squad}); const int tIdx = MockLua::gettop(&L);
             wm::Launch launch{973.0, 1e7 + 7, oIdx, tIdx};
-            const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000007", &launch);
-            expect(ok && body.ended && L.lastEffect == "Impact5InchFlak" && body.p.y > 30.0 && launch.targetId == 23.0,
-                   "M5 SAM 973: target beyond acquireRange (8.6 km) bursts in the air at launch, no fuel-out dive", L.effects, 973);
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000007", &launch);
+            const bool chosen = launch.targetId == 23.0;
+            ok = ok && flyOut(L, body, "s10000007", 80);
+            expect(ok && chosen && body.ended && L.lastEffect == "Impact5InchFlak" && body.p.y >= msl::kBurstHeight,
+                   "M5 SAM 973: target beyond acquireRange (8.6 km) climbs and bursts high in the air, no fuel-out dive", L.effects, 973);
         }
-        // 2c) B10.42: Tomahawk 972 from a ship gun with no target (log "target 0", killed in pairs right after launch): the launch tick picks
-        //     like luaMissileFindTarget (luaSmartPickTargets: lock, else best enemy ship in range); with none it still ends (Tomahawk no-lock)
+        // 2c) B10.42: Tomahawk 972 from a ship gun with no target (log "target 0"): the launch tick takes the salvo plan's target
+        //     (missile_host.h planTargets over recon[side].enemy); with none it climbs and bursts high (Tomahawk no-lock)
+        // 2d) salvo plan (owner 17/12 on B10.50, B10.53 TRN9 "4 Tomahawks + 1 Harpoon at target 15"): each launch takes the best target that
+        //     still needs missiles, by kind and health; the side's count is the list of launched missiles; the player's own shot keeps his
         {
             auto addTomahawk = [&](MockState& L) {
                 auto tom = mkTab();
@@ -874,25 +955,136 @@ int main(int argc, char** argv) {
                 tom->fields["range"] = Val{14000.0}; tom->fields["land"] = Val{true};
                 std::get<TablePtr>(L.globals->fields["SmartMissile"].v)->items[972] = Val{tom};
             };
+            // recon[0].enemy[kind] = { units }, the globals planTargets reads, and Lua's next over a mock table (items, then fields)
+            auto addWorld = [&](MockState& L, std::vector<std::pair<std::string, TablePtr>> units) {
+                auto G = L.globals;
+                G->fields["next"] = Val{Fn{[](MockState* st, int a) {
+                    auto t = std::get<TablePtr>(st->at(a).v);
+                    const Val k = st->at(a + 1);
+                    std::vector<std::pair<Val, Val>> all;
+                    for (auto& [i, v] : t->items) all.push_back({Val{static_cast<double>(i)}, v});
+                    for (auto& [f, v] : t->fields) all.push_back({Val{f}, v});
+                    size_t at = 0;
+                    if (!std::holds_alternative<Nil>(k.v)) {
+                        for (; at < all.size(); ++at) {
+                            const auto& kv = all[at].first.v;
+                            if (kv.index() == k.v.index() && ((std::holds_alternative<double>(kv) && std::get<double>(kv) == std::get<double>(k.v)) ||
+                                                              (std::holds_alternative<std::string>(kv) && std::get<std::string>(kv) == std::get<std::string>(k.v)))) break;
+                        }
+                        ++at;
+                    }
+                    if (at >= all.size()) { MockLua::pushnil(st); return 1; }
+                    st->stack.push_back(all[at].first); st->stack.push_back(all[at].second); return 2;
+                }}};
+                G->fields["GetHpPercentage"] = Val{Fn{[](MockState* s2, int a) {
+                    MockLua::getfield(s2, a, "_hp");
+                    if (MockLua::type(s2, -1) != 3) { MockLua::settop(s2, -2); MockLua::pushnumber(s2, 1.0); }
+                    return 1;
+                }}};
+                auto types = mkTab(); int i = 1;
+                for (const char* k : {"battleship", "cruiser", "destroyer", "mothership", "cargo", "landingship", "torpedoboat"}) types->items[i++] = Val{std::string(k)};
+                G->fields["MissileShipTypes"] = Val{types};
+                auto sa = mkTab(); sa->fields["minRange"] = Val{1200.0}; G->fields["SmartAuto"] = Val{sa};
+                auto w = mkTab(); w->fields["battleship"] = Val{3.0}; w->fields["cruiser"] = Val{2.0}; w->fields["destroyer"] = Val{1.0};
+                G->fields["SmartAutoWeight"] = Val{w};
+                auto enemy = mkTab();
+                auto tt = std::get<TablePtr>(G->fields["thisTable"].v);
+                for (auto& [kind, u] : units) {
+                    if (!enemy->fields.count(kind)) enemy->fields[kind] = Val{mkTab()};
+                    auto list = std::get<TablePtr>(enemy->fields[kind].v);
+                    list->items[static_cast<int>(list->items.size()) + 1] = Val{u};
+                    tt->fields[msl::LuaNum(std::get<double>(u->fields["ID"].v))] = Val{u};
+                }
+                auto side0 = mkTab(); side0->fields["enemy"] = Val{enemy};
+                auto recon = mkTab(); recon->items[0] = Val{side0};
+                G->fields["recon"] = Val{recon};
+            };
+            static std::map<int32_t, int> flying;                          // the side's launched missiles per target (missile_flight.cpp committedOn)
+            static std::vector<std::string> planLines;
+            wm::planEnv().committedOn = [](int32_t t, int32_t) { auto it = flying.find(t); return it == flying.end() ? 0 : it->second; };
+            wm::planEnv().log = [](const char* line) { planLines.push_back(line); };
             int picked = 0, none = 0;
             for (int withEnemy = 1; withEnemy >= 0; --withEnemy) {
                 MockState L; initLua(L); addTomahawk(L);
+                flying.clear();
                 auto ship = mkUnit(14, "Burke4", 0, 0, 10, 0);
                 auto enemy = mkUnit(32, "Kongo", 1, 0, 0, 9000);
-                auto list = mkTab();
-                if (withEnemy) list->items[1] = Val{enemy};
-                L.globals->fields["luaSmartPickTargets"] = Val{Fn{[list](MockState* st, int a) {
-                    if (MockLua::tonumber(st, a + 1) != 972.0 || MockLua::tonumber(st, a + 2) != 1.0) { MockLua::pushnil(st); return 1; }
-                    st->stack.push_back(Val{list}); return 1;
-                }}};
+                if (withEnemy) addWorld(L, {{"battleship", enemy}}); else addWorld(L, {});
                 ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
                 L.stack.push_back(Val{ship});
                 wm::Launch launch{972.0, 1e7 + 8, MockLua::gettop(&L), 0};
                 const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000008", &launch);
                 if (withEnemy) picked = ok && !body.ended && launch.targetId == 32.0;
-                else none = ok && body.ended && launch.targetId == 0.0;
+                else none = ok && !body.ended && launch.targetId == 0.0 && flyOut(L, body, "s10000008", 80) && body.ended && body.p.y >= msl::kBurstHeight;
             }
-            expect(picked && none, "M5 Tomahawk 972 fired with gun target 0: picks the enemy ship from its launcher, ends in the air if none", picked + 2 * none, 972);
+            expect(picked && none, "M5 Tomahawk 972 fired with gun target 0: the plan picks the enemy ship, climbs and bursts high if none", picked + 2 * none, 972);
+            {   // 5 launches of one Burke: a full cruiser (weight 2) wants 3, a destroyer 1, a far one beyond 0.85 x range none; the 5th has no
+                // room: its launcher's target. A cruiser at 40 % wants 2. The player's shot keeps his target.
+                int got[64] = {}, fifth = 0, ordered = 0, stackOk = 1;
+                planLines.clear();
+                for (int round = 0; round < 2; ++round) {
+                    MockState L; initLua(L); addTomahawk(L);
+                    flying.clear();
+                    auto ship = mkUnit(15, "Burke5", 0, 0, 10, 0);
+                    auto dd = mkUnit(34, "Fubuki", 1, 0, 0, 6000), ca = mkUnit(35, "Myoko", 1, 500, 0, 9000), far = mkUnit(37, "Yamato", 1, 0, 0, 13000);
+                    auto gunTarget = mkUnit(36, "Kongo", 1, 0, 0, 7000);
+                    if (round == 1) ca->fields["_hp"] = Val{0.4};
+                    addWorld(L, {{"destroyer", dd}, {"cruiser", ca}, {"battleship", far}});
+                    for (int k = 0; k < 5; ++k) {
+                        ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
+                        L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+                        L.stack.push_back(Val{gunTarget}); const int tIdx = MockLua::gettop(&L);
+                        wm::Launch launch{972.0, 1e7 + 20 + k + 10 * round, oIdx, tIdx};
+                        const std::string key = "s1000" + std::to_string(20 + k + 10 * round);
+                        const bool ok = wm::stepShot<MockLua>(&L, guideFor, body, key.c_str(), &launch);
+                        stackOk = stackOk && ok && MockLua::gettop(&L) == 2;
+                        MockLua::settop(&L, 0);
+                        const int t = static_cast<int>(launch.targetId);
+                        ++flying[t];
+                        if (round == 0) { ++got[t]; if (k == 4) fifth = t; }
+                    }
+                    if (round == 1) ordered = flying[35] == 2 && flying[34] == 1 && flying[36] == 2;
+                }
+                {
+                    MockState L; initLua(L); addTomahawk(L);
+                    flying.clear();
+                    auto ship = mkUnit(15, "Burke5", 0, 0, 10, 0);
+                    auto gunTarget = mkUnit(36, "Kongo", 1, 0, 0, 7000);
+                    addWorld(L, {{"cruiser", mkUnit(35, "Myoko", 1, 500, 0, 9000)}});
+                    ShotBody body{{0, 35, 0}, {0, 1, 0}, 40, false};
+                    L.stack.push_back(Val{ship}); const int oIdx = MockLua::gettop(&L);
+                    L.stack.push_back(Val{gunTarget}); const int tIdx = MockLua::gettop(&L);
+                    wm::Launch launch{972.0, 1e7 + 40, oIdx, tIdx};
+                    launch.ordered = true;
+                    ordered = ordered && wm::stepShot<MockLua>(&L, guideFor, body, "s10000040", &launch) && launch.targetId == 36.0;
+                }
+                expect(stackOk && got[35] == 3 && got[34] == 1 && got[37] == 0 && fifth == 36, "salvo plan: cruiser 3, destroyer 1, none out of reach, 5th to its launcher's target",
+                       got[35] * 100 + got[34] * 10 + fifth, 972);
+                expect(ordered, "salvo plan: a cruiser at 40 % wants 2; the player's shot keeps his target", 0, 972);
+                expect(!planLines.empty() && planLines[0] == "AUTO Burke5 plan Myoko id 35 (ca hp 100%): wants 3, flying/queued 0, now 1",
+                       "salvo plan: the gate's plan line (ship, target, id, kind code, hp, W, C, K)", static_cast<int>(planLines.size()), 972);
+            }
+            {   // a ship's SAM cap = SmartFc.ships[class].midcourse when FC is on (one number for FcCan and gun_fire.h's gate), else 2
+                int caps[3] = {};
+                for (int mode = 0; mode < 3; ++mode) {
+                    MockState L; initLua(L);
+                    auto ship = mkUnit(16, "Burke6", 0, 0, 10, 0);
+                    std::get<TablePtr>(ship->fields["Class"].v)->fields["ID"] = Val{969.0};
+                    auto fc = mkTab(); fc->fields["enabled"] = Val{mode != 2};
+                    auto ships = mkTab(); auto burke = mkTab(); burke->fields["midcourse"] = Val{mode == 0 ? 2.0 : 12.0};
+                    ships->items[969] = Val{burke}; fc->fields["ships"] = Val{ships};
+                    L.globals->fields["SmartFc"] = Val{fc};
+                    L.stack.push_back(Val{ship});
+                    msl::LuaHost<MockLua> h{};
+                    h.L = &L;
+                    bool fromRow = false;
+                    caps[mode] = wm::samCapOf<MockLua>(h, MockLua::gettop(&L), &fromRow);
+                    caps[mode] += fromRow == (mode != 2) ? 0 : 10000;
+                    caps[mode] += MockLua::gettop(&L) == 1 ? 0 : 1000;
+                }
+                expect(caps[0] == 2 && caps[1] == 12 && caps[2] == msl::salvo::kSamPerShip, "salvo plan: SAM cap from SmartFc midcourse (FC off: 2)", caps[0] * 100 + caps[1], 973);
+            }
+            wm::planEnv() = wm::PlanEnv{};
         }
         // 3) Air-launched cruise 1000 (AGM-109): inherits carrier attack target, glides 3s (SmartAirDrop), then guides & fuzes
         {
@@ -913,20 +1105,37 @@ int main(int argc, char** argv) {
             }
             expect(ok && body.ended && L.damageTotal == 3200.0, "M5 air AGM-109: guides after drop delay and fuzes for 3200 damage", (int)L.damageTotal, 1000);
         }
-        // 4) Air-launched AAM 1010 (AIM-9 rail, Mission.SmartAam lock) & 1029 (AIM-120C eject, launch.target fallback)
+        {   // the same with an ExplArmorEfx in its class: the fuze shows that one, no Lua Effect by name (owner B10.50: the blast looked dull)
+            MockState L; initLua(L);
+            auto bomber = mkUnit(30, "B25", 0, 0, 260, 0);
+            auto targetShip = mkUnit(31, "Yamato", 1, 0, 0, 2400);
+            bomber->fields["_attack"] = Val{targetShip};
+            ShotBody body{{0, 250, 0}, {0, 0, 1}, 120, false};
+            body.armorEfx = true;
+            L.stack.push_back(Val{bomber});
+            wm::Launch launch{1000.0, 1e7 + 13, MockLua::gettop(&L), 0};
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000013", &launch);
+            ok = ok && flyOut(L, body, "s10000013", 200);
+            expect(ok && body.ended && body.blasted && L.effects == 0 && L.damageTotal == 3200.0 && body.why && std::string(body.why) == "fuze", "M5 fuze blast uses its class's own ExplArmorEfx", L.effects, 1000);
+        }
+        // 4) Air-launched AAM 1010 (AIM-9 rail, the lock of the player's jet = launch.target, aam_lock.h) & 1029 (AIM-120C eject, launch.target);
+        //    an old Lua lock (Mission.SmartAam) is not read any more: the C++ lock is the one lock of the player
         {
             MockState L; initLua(L);
             auto jet = mkUnit(40, "F15", 0, 0, 500, 0);
             auto enemyPlane = mkUnit(41, "Mig_1", 1, 0, 500, 1100);
+            auto decoy = mkUnit(42, "Mig_2", 1, 0, 500, -1500);
             std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[41] = Val{enemyPlane};
+            std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[42] = Val{decoy};
             auto mission = mkTab(), smartAam = mkTab(), lock = mkTab();
-            lock->fields["group"] = Val{enemyPlane}; lock->fields["plane"] = Val{enemyPlane}; lock->fields["id"] = Val{41.0};
+            lock->fields["group"] = Val{decoy}; lock->fields["plane"] = Val{decoy}; lock->fields["id"] = Val{42.0};
             smartAam->fields["squad"] = Val{jet}; smartAam->fields["target"] = Val{lock};
             mission->fields["SmartAam"] = Val{smartAam};
             L.globals->fields["Mission"] = Val{mission};
             ShotBody body{{0, 498, 0}, {0, 0, 1}, 285, false};
-            L.stack.push_back(Val{jet});
-            wm::Launch launch{1010.0, 1e7 + 3, MockLua::gettop(&L), 0};
+            L.stack.push_back(Val{jet}); const int oIdx = MockLua::gettop(&L);
+            L.stack.push_back(Val{enemyPlane}); const int tIdx = MockLua::gettop(&L);
+            wm::Launch launch{1010.0, 1e7 + 3, oIdx, tIdx};
             bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000003", &launch);
             MockLua::settop(&L, 0);
             for (int k = 1; k <= 60 && !body.ended; ++k) {
@@ -934,7 +1143,31 @@ int main(int argc, char** argv) {
                 ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000003", nullptr);
                 if (!ok) break;
             }
-            expect(ok && body.ended && L.kills == 1 && L.lastNarrative == "AIM-9 HIT", "M5 AAM 1010: Mission.SmartAam lock -> departure -> hit", L.kills, 1010);
+            expect(ok && body.ended && L.kills == 1 && L.lastNarrative == "AIM-9 HIT" && enemyPlane->fields.count("Dead") && !decoy->fields.count("Dead"),
+                   "M5 AAM 1010: the jet's lock (launch.target) -> departure -> hit; Mission.SmartAam ignored", L.kills, 1010);
+        }
+        // 4b) the player's AAM without a lock (aam::kNoLock): no target even when the jet's unit attacks one, "AIM-9 - NO LOCK", straight, MISS
+        {
+            MockState L; initLua(L);
+            auto jet = mkUnit(43, "F16", 0, 0, 500, 0);
+            auto enemyPlane = mkUnit(44, "Mig_3", 1, 0, 500, 1100);
+            std::get<TablePtr>(L.globals->fields["thisTable"].v)->items[44] = Val{enemyPlane};
+            jet->fields["_attack"] = Val{enemyPlane};
+            ShotBody body{{0, 498, 0}, {0, 0, 1}, 285, false};
+            L.stack.push_back(Val{jet}); const int oIdx = MockLua::gettop(&L);
+            wm::Launch launch{1010.0, 1e7 + 6, oIdx, 0};
+            launch.noLock = true;
+            bool ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000006", &launch);
+            MockLua::settop(&L, 0);
+            const std::string first = L.lastNarrative;
+            const double startX = body.p.x;
+            for (int k = 1; k <= 120 && !body.ended; ++k) {
+                L.now += 0.1; body.fly(0.1);
+                ok = wm::stepShot<MockLua>(&L, guideFor, body, "s10000006", nullptr);
+                if (!ok) break;
+            }
+            expect(ok && first == "AIM-9 - NO LOCK" && L.kills == 0 && L.lastNarrative == "AIM-9 MISS" && std::abs(body.p.x - startX) < 1.0,
+                   "M5 AAM 1010 without lock: NO LOCK, no fallback target, straight, MISS", L.kills, 1010);
         }
         {
             MockState L; initLua(L);
@@ -1331,6 +1564,67 @@ int main(int argc, char** argv) {
         // 727F10 hands the target to every crew the gun has (+390h..+3A4h), whatever the shot: a missile's crew gets it too
         expect(bytesAt(0x727F13, {0x83, 0xBE, 0x90, 0x03, 0, 0, 0}) && bytesAt(0x727F2F, {0x83, 0xBE, 0x9C, 0x03, 0, 0, 0}) &&
                bytesAt(0x727F86, {0x83, 0xBE, 0x98, 0x03, 0, 0, 0}) && bytesAt(0x727FB3, {0x83, 0xBE, 0x94, 0x03, 0, 0, 0}), "727F10: every crew of the gun", 0, -1);
+    }
+    {   // shared/salvo_plan.h (owner 17/12 on B10.50: a Burke dumped 4-6 missiles at one target)
+        namespace sp = msl::salvo;
+        expect(sp::wanted("destroyer", 1.0) == 1 && sp::wanted("destroyer", 0.1) == 1, "plan: destroyer 1", 0, 6);
+        expect(sp::wanted("cruiser", 1.0) == 3 && sp::wanted("cruiser", 0.6) == 2 && sp::wanted("cruiser", 0.4) == 2 && sp::wanted("cruiser", 0.1) == 1,
+               "plan: cruiser 2-3 at full health, 1-2 below half", 0, 6);
+        bool bb = true;
+        for (double hp = 0.0; hp <= 1.0; hp += 0.05) {
+            const int b = sp::wanted("battleship", hp), c = sp::wanted("mothership", hp);
+            bb = bb && b >= 4 && b <= 6 && c == b && (hp < 0.75 || b == 6);
+        }
+        expect(bb, "plan: battleship 4-6, carrier like a battleship", 0, 6);
+        expect(sp::wanted("cargo", 1) == 1 && sp::wanted("landfort", 1) == 2 && sp::wanted("nonsense", 1) == sp::kUnknownNeed && sp::wanted(nullptr, 1) == 1, "plan: others", 0, 6);
+        expect(sp::isSam(973) && sp::isSam(997) && !sp::isSam(972) && !sp::isSam(970), "plan: SAM vehicles", 0, 7);
+        expect(sp::room(false, 0) == 4 && sp::room(false, 3) == 1 && sp::room(false, 6) == 0 && sp::room(true, 1) == 1 && sp::room(true, 2) == 0,
+               "plan: a ship guides at most 4 anti-ship missiles and 2 SAMs", 0, 6);
+        {   // best target first, enough for it, then the next
+            const sp::Target t[3] = {{1, 0}, {3, 0}, {6, 0}};                // DD, cruiser, BB (score order)
+            int take[3];
+            const int n = sp::fill(t, 3, 4, take);
+            expect(n == 4 && take[0] == 1 && take[1] == 3 && take[2] == 0, "plan: DD 1 then cruiser 3, nothing more in a salvo of 4", n, 6);
+        }
+        {   // the side shares one count: a second Burke sees the first one's 1+3 (flying or queued) and goes on to the battleship
+            const sp::Target t[3] = {{1, 1}, {3, 3}, {6, 0}};
+            int take[3];
+            const int n = sp::fill(t, 3, sp::room(false, 0), take);
+            expect(n == 4 && take[0] == 0 && take[1] == 0 && take[2] == 4, "plan: shared count, the second ship fires at the next target", n, 6);
+            const sp::Target u[2] = {{1, 2}, {3, 5}};                        // more than wanted already (crew fire): nothing, never negative
+            int take2[2];
+            expect(sp::fill(u, 2, 4, take2) == 0 && take2[0] == 0 && take2[1] == 0, "plan: an over-served target gets none", 0, 6);
+        }
+        {   // a whole fight: 3 Burkes, salvos of 4, room 4 each, against DD, cruiser at 40 %, BB, carrier: no target over its share
+            const char* kinds[4] = {"destroyer", "cruiser", "battleship", "mothership"};
+            const double hp[4] = {1.0, 0.4, 1.0, 1.0};
+            int committed[4] = {0, 0, 0, 0}, fired = 0;
+            for (int ship = 0; ship < 3; ++ship) {
+                sp::Target t[4];
+                for (int i = 0; i < 4; ++i) t[i] = {sp::wanted(kinds[i], hp[i]), committed[i]};
+                int take[4];
+                fired += sp::fill(t, 4, sp::room(false, 0), take);
+                for (int i = 0; i < 4; ++i) committed[i] += take[i];
+            }
+            expect(committed[0] == 1 && committed[1] == 2 && committed[2] == 6 && committed[3] == 3 && fired == 12,
+                   "plan: three Burkes share DD 1, cruiser 2, BB 6, then the carrier", fired, 6);
+        }
+        {   // crew fire (gun_fire.h shipHolds -> mayLaunch): a lone destroyer gets 1 missile, then the crew holds; nothing is launched to be redirected
+            int committed = 0, guided = 0, launched = 0, unborn = 0;
+            for (int tick = 0; tick < 20; ++tick) {                         // the crew tries every tick; a missile is 2 ticks in its cell
+                if (unborn > 0 && tick % 2 == 0) { --unborn; ++committed; } // its launch tick chose the destroyer
+                if (!sp::mayLaunch(false, guided, sp::wanted("destroyer", 1.0) - committed, unborn)) continue;
+                ++launched; ++unborn; ++guided;
+            }
+            expect(launched == 1, "plan: crew fire at a lone DD stops after 1 missile (also while the first is still in its cell)", launched, 6);
+            expect(!sp::mayLaunch(false, 0, 0, 0) && !sp::mayLaunch(false, 4, 6, 0) && sp::mayLaunch(false, 3, 1, 0), "plan: no room or 4 guided = hold", 0, 6);
+            expect(sp::mayLaunch(true, 1, 0, 0) && !sp::mayLaunch(true, 2, 5, 0), "plan: SAMs only by the per-ship cap", 0, 7);
+            committed = 0;
+            for (int tick = 0; tick < 10; ++tick)
+                if (sp::mayLaunch(false, 0, sp::wanted("cruiser", 1.0) - committed, 0)) ++committed;
+            expect(committed == 3, "plan: crew fire at a full cruiser stops after 3", committed, 6);
+            expect(std::strcmp(sp::code("destroyer"), "dd") == 0 && std::strcmp(sp::code("cruiser"), "ca") == 0 && std::strcmp(sp::code("x"), "?") == 0, "plan: kind codes", 0, 6);
+        }
     }
     std::printf("weapon_groups.h: %d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;

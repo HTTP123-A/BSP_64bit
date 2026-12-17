@@ -423,6 +423,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::ShaderBinaryCache_ReadStringForward), "auto_render", "ShaderBinaryCache_ReadStringForward", GAME_MEMBER(ShaderBinaryCache_ReadStringForward)},
     {EXE_ROW(fn::render::BSP_RenderEntry_Initialize_00bebf00), "auto_render", "RenderEntry_Initialize", GAME_MEMBER(RenderEntry_Initialize)},
 };
+extern "C" const x32::Fn k3a_00BBF8A0 = GAME_MEMBER(SkyBox_Construct); extern "C" void k3_00BBF8A0(x32::Cpu& c) { k3a_00BBF8A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBF1A0 = GAME_MEMBER(SkyBox_SetRotationDegrees); extern "C" void k3_00BBF1A0(x32::Cpu& c) { k3a_00BBF1A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD2F40 = GAME_MEMBER(RandomThreads_DrawUnsignedFraction); extern "C" void k3_00BD2F40(x32::Cpu& c) { k3a_00BD2F40(c); }   // K3 direct target
 const bool installed = install(rows);

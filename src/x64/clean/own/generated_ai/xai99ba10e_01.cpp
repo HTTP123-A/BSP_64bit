@@ -322,6 +322,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTask_IsCommandStillValidBase), "auto_ai", "BotTask_IsCommandStillValidBase", GAME_MEMBER(BotTask_IsCommandStillValidBase)},
     {EXE_ROW(fn::ai::BSP_BotTask_ConstructBase), "auto_ai", "BotTask_ConstructBase", GAME_MEMBER(BotTask_ConstructBase)},
 };
+extern "C" const x32::Fn k3a_0099BF30 = GAME_MEMBER(PilotBot_RepairCommandBands); extern "C" void k3_0099BF30(x32::Cpu& c) { k3a_0099BF30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099BC00 = GAME_MEMBER(PilotBot_EvaluatePlanSlotAxes); extern "C" void k3_0099BC00(x32::Cpu& c) { k3a_0099BC00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099BE30 = GAME_MEMBER(PilotPlan_Construct_99BE30); extern "C" void k3_0099BE30(x32::Cpu& c) { k3a_0099BE30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099C6F0 = GAME_MEMBER(BotTask_ConstructBase); extern "C" void k3_0099C6F0(x32::Cpu& c) { k3a_0099C6F0(c); }   // K3 direct target

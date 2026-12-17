@@ -23,7 +23,7 @@ inline s32 NetworkConsoleSend_GetPendingCountByIpv4(Word self, Word a1) { return
 inline s32 cNetworkServer_Destruct(Word self) { return callVia<s32>(k3_00A3DCF0, game::exe::fn::network::BSP_cNetworkServer_Destruct, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 SessionTarget_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_007839D0, game::exe::fn::ai::BSP_SessionTarget_Construct, self, {a1, a2}); }
-inline s32 MNetwork_Destruct(Word self) { return call<s32>(game::exe::fn::network::BSP_MNetwork_Destruct, self); }
+inline s32 MNetwork_Destruct(Word self) { return callVia<s32>(k3_007844E0, game::exe::fn::network::BSP_MNetwork_Destruct, self); }
 inline s32 MNetworkClient_Construct(Word self, Word a1) { return callVia<s32>(k3_00785B80, game::exe::fn::network::BSP_MNetworkClient_Construct, self, {a1}); }
 inline s32 MNetwork_AppendPeer(Word self, Word a1) { return callVia<s32>(k3_00785C10, game::exe::fn::network::BSP_MNetwork_AppendPeer, self, {a1}); }
 }

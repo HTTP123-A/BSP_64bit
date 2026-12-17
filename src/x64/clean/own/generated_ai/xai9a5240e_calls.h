@@ -16,7 +16,7 @@ inline float PilotCommand_HeadingDiffFromLivePlane(Word self) { return callFloat
 inline s32 BotApproachDepthCharge_ConstructWithStates(Word self, Word a1, Word a2) { return callVia<s32>(k3_009A4DC0, game::exe::fn::other::BSP_BotApproachDepthCharge_ConstructWithStates, self, {a1, a2}); }
 inline s32 BotTaskDepthCharge_DestructBody(Word self) { return callVia<s32>(k3_009A67C0, game::exe::fn::ai::BSP_BotTaskDepthCharge_DestructBody, self); }
 inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
 }

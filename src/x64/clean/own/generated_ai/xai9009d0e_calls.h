@@ -27,16 +27,16 @@ inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521
 inline s32 GunBot_SetFireTarget(Word self, Word a1) { return callVia<s32>(k3_006DF170, game::exe::fn::weapons::BSP_GunBot_SetFireTarget, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, game::exe::fn::mission::sendToAll, self, {a1, a2}); }
-inline Object_1* function_8FC4D0(Word self) { return call<Object_1*>(game::exe::fn::shared::fn_8FC4D0, self); }
-inline Object_1* function_8FC4F0(Word self) { return call<Object_1*>(game::exe::fn::shared::fn_8FC4F0, self); }
+inline Object_1* function_8FC4D0(Word self) { return callVia<Object_1*>(k3_008FC4D0, game::exe::fn::shared::fn_8FC4D0, self); }
+inline Object_1* function_8FC4F0(Word self) { return callVia<Object_1*>(k3_008FC4F0, game::exe::fn::shared::fn_8FC4F0, self); }
 inline s32 function_8FDE80(Word self, Word a1) { return callVia<s32>(k3_008FDE80, game::exe::fn::other::fn_8FDE80, self, {a1}); }
 inline s32 function_8FDED0(Word self, Word a1) { return callVia<s32>(k3_008FDED0, game::exe::fn::other::fn_8FDED0, self, {a1}); }
 inline s32 function_8FE0B0(Word self) { return callVia<s32>(k3_008FE0B0, game::exe::fn::other::fn_8FE0B0, self); }
 inline s32 function_9009D0(Word self, Word a1) { return callVia<s32>(k3_009009D0, game::exe::fn::AI::fn_9009D0, self, {a1}); }
-inline s32 STL_robot_registry_find(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ai::STL_robot_registry_find_00900a30, self, {a1, a2}); }
-inline s32 torpedo_bot_target_size(Word self) { return call<s32>(game::exe::fn::weapons::torpedo_bot_target_size_00903420, self); }
-inline s32 MissionScoreRecord_EvaluateBadgeCounters(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_EvaluateBadgeCounters, self); }
-inline s32 MissionScoreRecord_EvaluateAchievementCounters(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_EvaluateAchievementCounte, self); }
-inline s32 MissionScoreRecord_RecomputeCategoryTotals(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_RecomputeCategoryTotals, self); }
+inline s32 STL_robot_registry_find(Word self, Word a1, Word a2) { return callVia<s32>(k3_00900A30, game::exe::fn::ai::STL_robot_registry_find_00900a30, self, {a1, a2}); }
+inline s32 torpedo_bot_target_size(Word self) { return callVia<s32>(k3_00903420, game::exe::fn::weapons::torpedo_bot_target_size_00903420, self); }
+inline s32 MissionScoreRecord_EvaluateBadgeCounters(Word self) { return callVia<s32>(k3_00911E80, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateBadgeCounters, self); }
+inline s32 MissionScoreRecord_EvaluateAchievementCounters(Word self) { return callVia<s32>(k3_00912A60, game::exe::fn::script::BSP_MissionScoreRecord_EvaluateAchievementCounte, self); }
+inline s32 MissionScoreRecord_RecomputeCategoryTotals(Word self) { return callVia<s32>(k3_00914390, game::exe::fn::script::BSP_MissionScoreRecord_RecomputeCategoryTotals, self); }
 }
 }

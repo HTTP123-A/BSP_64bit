@@ -36,43 +36,43 @@ inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game:
 inline bool LuaObject_IsNumber(Word self) { return callVia<bool>(k3_00B66050, game::exe::fn::script::BSP_LuaObject_IsNumber, self); }
 inline bool LuaObject_IsString(Word self) { return callVia<bool>(k3_00B660A0, game::exe::fn::script::BSP_LuaObject_IsString, self); }
 inline bool LuaObject_IsTable(Word self) { return callVia<bool>(k3_00B661B0, game::exe::fn::luaObject::isTable, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline bool LuaObject_IsUnbound(Word a1) { return callVia<bool>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline s32 LuaObject_SetObjectAtIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B666C0, game::exe::fn::mission::setValueAtIndex, self, {a1, a2}); }
-inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::copyConstruct, self, {a1}); }
+inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00B66FA0, game::exe::fn::luaObject::copyConstruct, self, {a1}); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline s32 LuaObject_SetNil(Word self, Word a1) { return callVia<s32>(k3_00B67350, game::exe::fn::mission::setNilAtName, self, {a1}); }
 inline s32 LuaObject_SetBoolean(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B673A0, game::exe::fn::lua::setBool, self, {a1, a2}); }
 inline s32 LuaObject_SetObject(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B675D0, game::exe::fn::mission::setValueAtName, self, {a1, a2}); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::units::valueAtString, self, {a1, a2}); }
+inline s32 LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B68100, game::exe::fn::units::valueAtString, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 strcspn(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strcspn, 0, {a1, a2}); }
-inline float function_BFA66C(Word a1) { return callFloat(game::exe::fn::other::fn_BFA66C, 0, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 strcspn(Word a1, Word a2) { return callVia<s32>(k3_00BF9A50, game::exe::fn::other::strcspn, 0, {a1, a2}); }
+inline float function_BFA66C(Word a1) { return callFloatVia(k3_00BFA66C, game::exe::fn::other::fn_BFA66C, 0, {a1}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
+inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_00450540, game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
 inline s32 function_45AFD0(Word self, Word a1) { return callVia<s32>(k3_0045AFD0, game::exe::fn::shared::fn_45AFD0, self, {a1}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
-inline bool FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return call<bool>(game::exe::fn::input::actionRepeats, self, {a1}); }
-inline Object_19* Timestamp_Subtract(Word self, Word a1, Word a2) { return call<Object_19*>(game::exe::fn::other::BSP_Timestamp_Subtract, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline bool FrontEnd_ActionEdgeOrRepeat(Word self, Word a1) { return callVia<bool>(k3_004D92B0, game::exe::fn::input::actionRepeats, self, {a1}); }
+inline Object_19* Timestamp_Subtract(Word self, Word a1, Word a2) { return callVia<Object_19*>(k3_00530890, game::exe::fn::other::BSP_Timestamp_Subtract, self, {a1, a2}); }
 inline s32 SessionRecord_Construct(Word self) { return callVia<s32>(k3_00571E50, game::exe::fn::network::BSP_SessionRecord_Construct, self); }
 inline s32 function_663CC0(Word self, Word a1) { return callVia<s32>(k3_00663CC0, game::exe::fn::other::fn_663CC0, self, {a1}); }
 inline s32 STL_List_ClearNested(Word self) { return callVia<s32>(k3_006654C0, game::exe::fn::other::STL_List_ClearNested_006654C0, self); }
 inline Object_9* STL_List_BuyNode(Word self, Word a1, Word a2, Word a3) { return callVia<Object_9*>(k3_0066B260, game::exe::fn::other::STL_List_BuyNode_0066B260, self, {a1, a2, a3}); }
-inline s32 Game_RebindPrimaryInput() { return call<s32>(game::exe::fn::camera::BSP_Game_RebindPrimaryInput, 0); }
+inline s32 Game_RebindPrimaryInput() { return callVia<s32>(k3_0067C970, game::exe::fn::camera::BSP_Game_RebindPrimaryInput, 0); }
 inline s32 STL_WString_AssignN(Word self, Word a1, Word a2) { return callVia<s32>(k3_0067D5A0, game::exe::fn::other::STL_WString_AssignN_0067d5a0, self, {a1, a2}); }
 inline s32 FrontEndManager_ConstructBase(Word self) { return callVia<s32>(k3_00684E10, game::exe::fn::menu::managerBase, self); }
-inline s32 LogoSequence_AdvanceOrFinish(Word self) { return call<s32>(game::exe::fn::logoSequence::advanceOrFinish, self); }
+inline s32 LogoSequence_AdvanceOrFinish(Word self) { return callVia<s32>(k3_00685070, game::exe::fn::logoSequence::advanceOrFinish, self); }
 inline bool SupportSite_CanSupplyClass(Word self, Word edi_, Word a1) { return callWith<bool>(game::exe::fn::other::BSP_SupportSite_CanSupplyClass, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1}); }
 }
 }

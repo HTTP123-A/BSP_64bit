@@ -8,7 +8,7 @@ namespace game::xships93b460e {
 
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 MissionEntity_OnKilledPlayerUnit(Word self) { return call<s32>(game::exe::fn::planes::onKilledUnit, self); }
+inline s32 MissionEntity_OnKilledPlayerUnit(Word self) { return callVia<s32>(k3_00779AF0, game::exe::fn::planes::onKilledUnit, self); }
 inline Object_1* function_93A1C0(Word self) { return callVia<Object_1*>(k3_0093A1C0, game::exe::fn::ships::fn_93A1C0, self); }
 inline s32 named_row_copy_construct(Word self, Word a1) { return callVia<s32>(k3_0093AD30, game::exe::fn::other::named_row_copy_construct_0093ad30, self, {a1}); }
 inline s32 named_row_fill(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0093AD90, game::exe::fn::other::named_row_fill_0093ad90, 0, {a1, a2, a3}); }

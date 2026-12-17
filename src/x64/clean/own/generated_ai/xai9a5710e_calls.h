@@ -35,19 +35,19 @@ inline bool BotStateDepthChargeTurnTo_IsAimReady(Word self) { return callVia<boo
 inline s32 BotTask_SetState(Word self, Word a1) { return callVia<s32>(k3_009A56C0, game::exe::fn::ai::BSP_BotTask_SetState, self, {a1}); }
 inline s32 BotTaskDepthCharge_EnterAttackState(Word self) { return callVia<s32>(k3_009A57D0, game::exe::fn::ai::BSP_BotTaskDepthCharge_EnterAttackState, self); }
 inline s32 BotApproachDepthCharge_Save(Word self, Word a1) { return callVia<s32>(k3_009A5E60, game::exe::fn::other::BSP_BotApproachDepthCharge_Save, self, {a1}); }
-inline s32 BotApproachDepthCharge_Update(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotApproachDepthCharge_Update, self, {a1}); }
+inline s32 BotApproachDepthCharge_Update(Word self, Word a1) { return callVia<s32>(k3_009A5F50, game::exe::fn::other::BSP_BotApproachDepthCharge_Update, self, {a1}); }
 inline float BotStateFollow_WaitValue(Word self) { return callFloatVia(k3_009BE3E0, game::exe::fn::shot::flightWait, self); }
 inline s32 BotApproach_SaveAltitudeLeg(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BEAA0, game::exe::fn::other::BSP_BotApproach_SaveAltitudeLeg, self, {a1, a2, a3}); }
 inline s32 BotApproachTargetRef_Save(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009FACC0, game::exe::fn::ai::BSP_BotApproachTargetRef_Save, self, {a1, a2, a3}); }
-inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
+inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD5010, game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
 inline s32 BotStateRegistry_WriteCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411450, game::exe::fn::other::BSP_BotStateRegistry_WriteCurrent, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline Object_18* GameTuning_GetSingleton(Word self) { return call<Object_18*>(game::exe::fn::settings::tuning, self); }
+inline Object_18* GameTuning_GetSingleton(Word self) { return callVia<Object_18*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline Object_8* CommandTarget_ResolveObject(Word self) { return callVia<Object_8*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
 inline CommandTarget* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<CommandTarget*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
 inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
 inline Unit* Unit_RequestOrdnanceRelease(Word self) { return callVia<Unit*>(k3_007BBBA0, game::exe::fn::planes::releaseOrdnance, self); }
-inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
+inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00860BE0, game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
 }
 }

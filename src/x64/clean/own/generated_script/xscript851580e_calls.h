@@ -32,16 +32,16 @@ namespace exe {
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
 inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
-inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::copyConstruct, self, {a1}); }
+inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00B66FA0, game::exe::fn::luaObject::copyConstruct, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaReference* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaReference*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaReference* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaReference*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline s32 LuaReader_ReadField(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BD6830, game::exe::fn::saved::readField, self, {a1, a2, a3, a4}); }
-inline s32 LuaReader_ReadFieldOrDefault(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::script::BSP_LuaReader_ReadFieldOrDefault, self, {a1, a2, a3, a4, a5, a6}); }
-inline GameplaySettings* GameSettings_GetSingleton(Word self) { return call<GameplaySettings*>(game::exe::fn::settings::get, self); }
-inline s32 LuaObjectVector_Tidy(Word self) { return call<s32>(game::exe::fn::script::BSP_LuaObjectVector_Tidy, self); }
+inline s32 LuaReader_ReadFieldOrDefault(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00BD68D0, game::exe::fn::script::BSP_LuaReader_ReadFieldOrDefault, self, {a1, a2, a3, a4, a5, a6}); }
+inline GameplaySettings* GameSettings_GetSingleton(Word self) { return callVia<GameplaySettings*>(k3_00424C40, game::exe::fn::settings::get, self); }
+inline s32 LuaObjectVector_Tidy(Word self) { return callVia<s32>(k3_00441210, game::exe::fn::script::BSP_LuaObjectVector_Tidy, self); }
 inline s32 LuaReader_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004425C0, game::exe::fn::script::BSP_LuaReader_Construct, self, {a1, a2, a3, a4, a5}); }
-inline s32 ShipClass_ReadLuaFields(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipClass_ReadLuaFields, self, {a1}); }
-inline Object_10* GameplaySettings_GetShipTuningBlock(Word self) { return call<Object_10*>(game::exe::fn::ships::BSP_GameplaySettings_GetShipTuningBlock, self); }
+inline s32 ShipClass_ReadLuaFields(Word self, Word a1) { return callVia<s32>(k3_00831840, game::exe::fn::ships::BSP_ShipClass_ReadLuaFields, self, {a1}); }
+inline Object_10* GameplaySettings_GetShipTuningBlock(Word self) { return callVia<Object_10*>(k3_00837DE0, game::exe::fn::ships::BSP_GameplaySettings_GetShipTuningBlock, self); }
 inline Ref<Object_7>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_7>*>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }
 inline s32 GameplayEffect_FindIdByName(Word self, Word edi_) { return callWith<s32>(game::exe::fn::other::BSP_GameplayEffect_FindIdByName, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {}); }
 }

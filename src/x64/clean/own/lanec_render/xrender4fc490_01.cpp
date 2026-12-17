@@ -589,6 +589,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::remove_native_pixel_shader_registry), "lanec_render", "remove_native_pixel_shader_registry", GAME_MEMBER(remove_native_pixel_shader_registry)},
     {EXE_ROW(fn::render::MaterialThirdStates_Reserve_Provisional), "lanec_render", "MaterialThirdStates_Reserve_Provisional", GAME_MEMBER(MaterialThirdStates_Reserve_Provisional)},
 };
+extern "C" const x32::Fn k3a_0070F900 = GAME_MEMBER(STL_LegacySboString_FindFirstOf); extern "C" void k3_0070F900(x32::Cpu& c) { k3a_0070F900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FC490 = GAME_CDECL(function_4FC490); extern "C" void k3_004FC490(x32::Cpu& c) { k3a_004FC490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FDCA0 = GAME_MEMBER(function_4FDCA0); extern "C" void k3_004FDCA0(x32::Cpu& c) { k3a_004FDCA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070F3D0 = GAME_MEMBER(STL_PartGroupRows_Allocate); extern "C" void k3_0070F3D0(x32::Cpu& c) { k3a_0070F3D0(c); }   // K3 direct target

@@ -45,11 +45,7 @@ struct Frame {
 //   check = mode 2 compare function void(*)(l46::Frame&), nullptr = pure: run old, run body, compare EAX (st0 for F_FLOAT)
 // each group gN has last46_gN_rows.inc (L46_ROWS_GN(X), about 10 rows) and last46_gN.h (bodies + checks)
 #include "last46_g1_rows.inc"
-#ifndef L46_NO_G2   // (offline test: a group still being written can be left out)
-#include "last46_g2_rows.inc"
-#else
-#define L46_ROWS_G2(X)
-#endif
+#define L46_ROWS_G2(X)   // g2 (7 D3D9Renderer draw rows) retired 17/12: clean/draw_calls.cpp runs there (tools/_retired/last46_draw_calls)
 #ifndef L46_NO_G3   // (offline test: a group still being written can be left out)
 #include "last46_g3_rows.inc"
 #else
@@ -100,9 +96,6 @@ template <class R, class... T> __forceinline R ExeCdecl(u32 va, T... a) { return
 }  // namespace l46
 
 #include "last46_g1.h"
-#ifndef L46_NO_G2
-#include "last46_g2.h"
-#endif
 #ifndef L46_NO_G3
 #include "last46_g3.h"
 #endif

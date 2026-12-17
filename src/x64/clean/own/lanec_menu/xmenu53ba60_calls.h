@@ -27,6 +27,6 @@ inline Object_10* function_544880(Word self, Word a1, Word a2, Word a3) { return
 inline s32 function_5448C0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005448C0, game::exe::fn::other::fn_5448C0, 0, {a1, a2, a3}); }
 inline Object_10* function_544A40(Word self, Word a1, Word a2, Word a3) { return callVia<Object_10*>(k3_00544A40, game::exe::fn::other::fn_544A40, self, {a1, a2, a3}); }
 inline s32 TMPL_ByteSboPairVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00544B60, game::exe::fn::other::TMPL_ByteSboPairVector_InsertN_00544b60, self, {a1, a2, a3, a4}); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 }
 }

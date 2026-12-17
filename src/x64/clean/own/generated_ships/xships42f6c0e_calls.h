@@ -18,7 +18,7 @@ inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 inline s32 CameraMover_SetTarget(Word self, Word a1) { return callVia<s32>(k3_0042F650, game::exe::fn::ai::BSP_CameraMover_SetTarget, self, {a1}); }
 inline Object_9* function_474650() { return callVia<Object_9*>(k3_00474650, game::exe::fn::other::fn_474650, 0); }
-inline s32 function_475090(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_475090, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_475090(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00475090, game::exe::fn::other::fn_475090, self, {a1, a2, a3, a4, a5}); }
 inline s32 SubmarineUnit_SetDepthLevel(Word self, Word a1) { return callVia<s32>(k3_008528B0, game::exe::fn::shipAi::setDepthLevel, self, {a1}); }
 }
 }

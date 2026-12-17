@@ -474,6 +474,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_SceneUnit_DeferHierarchyToProperties), "auto_scene", "SceneUnit_DeferHierarchyToProperties", GAME_REGISTERS(SceneUnit_DeferHierarchyToProperties)},
     {EXE_ROW(fn::other::BSP_SceneUnit_PlaceOrDefer), "auto_scene", "SceneUnit_PlaceOrDefer", GAME_REGISTERS(SceneUnit_PlaceOrDefer)},
 };
+extern "C" const x32::Fn k3a_004F03C0 = GAME_REGISTERS(SceneUnit_DeferHierarchyToProperties); extern "C" void k3_004F03C0(x32::Cpu& c) { k3a_004F03C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004E82F0 = GAME_REGISTERS(SceneRecord_ReadPlayerSlot); extern "C" void k3_004E82F0(x32::Cpu& c) { k3a_004E82F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004EE1A0 = GAME_MEMBER(SceneClassMap_Insert); extern "C" void k3_004EE1A0(x32::Cpu& c) { k3a_004EE1A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F01F0 = GAME_MEMBER(ScenePropertyBag_RemoveRecord); extern "C" void k3_004F01F0(x32::Cpu& c) { k3a_004F01F0(c); }   // K3 direct target

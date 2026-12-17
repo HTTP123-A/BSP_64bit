@@ -730,11 +730,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeClipRay), "auto_ai", "ShipAi_ObstacleNodeClipRay", GAME_MEMBER(ShipAi_ObstacleNodeClipRay)},
     {EXE_ROW(fn::render::BSP_ShipAiDebug_DrawPlan), "auto_ai", "ShipAiDebug_DrawPlan", GAME_MEMBER(ShipAiDebug_DrawPlan)},
 };
+extern "C" const x32::Fn k3a_009DC2E0 = GAME_MEMBER(ShipAiAvoidZoneSearcher_FreeBearing); extern "C" void k3_009DC2E0(x32::Cpu& c) { k3a_009DC2E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DB470 = GAME_MEMBER(ShipAiBrain_DestructMembers); extern "C" void k3_009DB470(x32::Cpu& c) { k3a_009DB470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DBDF0 = GAME_MEMBER(function_9DBDF0); extern "C" void k3_009DBDF0(x32::Cpu& c) { k3a_009DBDF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DD540 = GAME_MEMBER(ShipAi_ObstacleNodeClipRay); extern "C" void k3_009DD540(x32::Cpu& c) { k3a_009DD540(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DD9C0 = GAME_MEMBER(ShipAiDebug_DrawPlan); extern "C" void k3_009DD9C0(x32::Cpu& c) { k3a_009DD9C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009DBBC0 = GAME_MEMBER(LinkedList_ElementAt); extern "C" void k3_009DBBC0(x32::Cpu& c) { k3a_009DBBC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009DC060 = &::game::xai9db380e::enter_9DC060; extern "C" void k3_009DC060(x32::Cpu& c) { k3a_009DC060(c); }   // K3 direct target (batch 6: adapter of this module)

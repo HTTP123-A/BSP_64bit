@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "hb4f1c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb4f1c0 {
 namespace {
@@ -95,6 +96,7 @@ void DistortionOwner_Render(DistortionOwner* self, Camera* camera) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::bend), "auto_render", "DistortionOwner_Render", GAME_MEMBER(DistortionOwner_Render)},
 };
+extern "C" const x32::Fn k3a_00B4F1C0 = GAME_MEMBER(DistortionOwner_Render); extern "C" void k3_00B4F1C0(x32::Cpu& c) { k3a_00B4F1C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

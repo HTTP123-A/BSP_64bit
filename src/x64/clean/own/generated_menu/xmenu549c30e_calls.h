@@ -19,9 +19,9 @@ inline Ref<Object_12>& g_E198B4 = global<Ref<Object_12>>(game::exe::var::menus::
 inline Ref<Object_16>& g_E198B8 = global<Ref<Object_16>>(game::exe::var::menus::options);
 inline Ref<Object_17>& g_E198C4 = global<Ref<Object_17>>(game::exe::var::view);
 namespace exe {
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
@@ -44,6 +44,6 @@ inline Object_20* function_54ACA0(Word a1, Word a2, Word a3) { return callVia<Ob
 inline s32 function_54AD00(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0054AD00, game::exe::fn::other::fn_54AD00, self, {a1, a2, a3}); }
 inline s32 function_54AD60() { return callVia<s32>(k3_0054AD60, game::exe::fn::menu::fn_54AD60, 0); }
 inline s32 function_54ADD0() { return callVia<s32>(k3_0054ADD0, game::exe::fn::menu::fn_54ADD0, 0); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 }
 }

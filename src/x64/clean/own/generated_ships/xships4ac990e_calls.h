@@ -11,7 +11,7 @@ inline Ref<Object_5>& g_E187DC = global<Ref<Object_5>>(game::exe::var::data::dat
 inline Ref<Object_5>& g_E187E0 = global<Ref<Object_5>>(game::exe::var::data::data_E187E0);
 namespace exe {
 inline ShipPart* operator_new(Word a1) { return call<ShipPart*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 NamedClassBase_Destroy(Word self) { return callVia<s32>(k3_00489E80, game::exe::fn::other::NamedClassBase_Destroy_00489E80, self); }
 inline s32 ShipPart_Construct(Word self, Word a1) { return callVia<s32>(k3_004AC870, game::exe::fn::ships::BSP_ShipPart_Construct, self, {a1}); }
 }

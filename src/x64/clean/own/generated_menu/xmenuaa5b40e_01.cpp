@@ -657,6 +657,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::writeWidget), "auto_menu", "GuiWidget_DescribeProperties", GAME_MEMBER(GuiWidget_DescribeProperties)},
     {EXE_ROW(fn::menu::GuiMovie_ReadProperties), "auto_menu", "GuiMovie_ReadProperties", GAME_MEMBER(GuiMovie_ReadProperties)},
 };
+extern "C" const x32::Fn k3a_00AAA710 = GAME_MEMBER(GuiWidget_ReadPropertiesAndChildren); extern "C" void k3_00AAA710(x32::Cpu& c) { k3a_00AAA710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AAAED0 = GAME_MEMBER(GuiWidget_DescribeProperties); extern "C" void k3_00AAAED0(x32::Cpu& c) { k3a_00AAAED0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA9390 = GAME_MEMBER(UIContext_Construct); extern "C" void k3_00AA9390(x32::Cpu& c) { k3a_00AA9390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AAA0F0 = GAME_MEMBER(GuiWidget_VisitChildPaths); extern "C" void k3_00AAA0F0(x32::Cpu& c) { k3a_00AAA0F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AAA2B0 = GAME_MEMBER(GuiWidget_FindChildByNameSuffix); extern "C" void k3_00AAA2B0(x32::Cpu& c) { k3a_00AAA2B0(c); }   // K3 direct target

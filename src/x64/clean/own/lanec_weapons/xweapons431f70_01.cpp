@@ -853,6 +853,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_MaterialSamplerStates_Reserve), "lanec_weapons", "MaterialSamplerStates_Reserve", GAME_MEMBER(MaterialSamplerStates_Reserve)},
     {EXE_ROW(fn::scene::boneNames), "lanec_weapons", "Mesh_GetWeightNames", GAME_MEMBER(Mesh_GetWeightNames)},
 };
+extern "C" const x32::Fn k3a_00AE37F0 = GAME_MEMBER(FoliageQuadNode_DebugDraw); extern "C" void k3_00AE37F0(x32::Cpu& c) { k3a_00AE37F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00431F70 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_00431F70(x32::Cpu& c) { k3a_00431F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044BC50 = GAME_CDECL(STL_NativeStringRange_CopyBackward); extern "C" void k3_0044BC50(x32::Cpu& c) { k3a_0044BC50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044D850 = GAME_CDECL(STL_NativeStringRange_CopyBackwardDispatch); extern "C" void k3_0044D850(x32::Cpu& c) { k3a_0044D850(c); }   // K3 direct target

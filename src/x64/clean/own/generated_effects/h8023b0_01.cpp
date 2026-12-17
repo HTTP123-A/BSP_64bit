@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "h8023b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h8023b0 {
 namespace {
@@ -190,6 +191,7 @@ RainModel* RainEmitter_Build(const RainParameters* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::BSP_RainEmitter_Build), "auto_effects", "RainEmitter_Build", GAME_MEMBER(RainEmitter_Build)},
 };
+extern "C" const x32::Fn k3a_008023B0 = GAME_MEMBER(RainEmitter_Build); extern "C" void k3_008023B0(x32::Cpu& c) { k3a_008023B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // devices.cpp - what units ask about their weapons, catapults when they come into the world, the steady effects of guns, the wake of a torpedo.
 #include "../racks/racks_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
 
 namespace weapons::parts {
@@ -225,6 +226,8 @@ x32::Rep rows[] = {
     ROW(0x4704E0, "shooterOf", shooterOf), ROW(0x9ABA30, "kamikazeAim", kamikazeAim), ROW(0x9ADDB0, "dropResult", dropResult), ROW(0x7B6D00, "rocketHits", rocketHits), ROW(0x7B7270, "rocketWaits", rocketWaits),
     ROW(0x910500, "pointsLeft", pointsLeft), {0x904400, "weapon_devices", "hitsOnLine", GAME_STDCALL(hitsOnLine)},
 };
+extern "C" const x32::Fn k3a_0047B850 = (GAME_MEMBER(isBomberOnDeck)); extern "C" void k3_0047B850(x32::Cpu& c) { k3a_0047B850(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::parts
+extern "C" const x32::Fn k3a_00470350 = &x32::FnT<decltype(&::weapons::parts::setShot)>::adapt<x32::CC_THISCALL, &::weapons::parts::setShot>; extern "C" void k3_00470350(x32::Cpu& c) { k3a_00470350(c); }   // K3 direct target (batch 6: adapter of this module)

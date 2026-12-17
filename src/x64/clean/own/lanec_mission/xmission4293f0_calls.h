@@ -49,16 +49,16 @@ inline s32 EngineMovie_UpdateTracks(Word self) { return callVia<s32>(k3_0045C560
 inline s32 EngineMovie_Stop(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::planes::BSP_EngineMovie_Stop, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline bool XenonSystemManager_IsSignedIntoLive(Word self) { return callVia<bool>(k3_004B44F0, game::exe::fn::other::BSP_XenonSystemManager_IsSignedIntoLive, self); }
 inline s32 Game_RaiseMultiplayerMenu(Word self) { return callVia<s32>(k3_004BFC70, game::exe::fn::hud::BSP_Game_RaiseMultiplayerMenu, self); }
-inline s32 GameplayEffectManager_GetSingleton(Word self) { return call<s32>(game::exe::fn::effects::effectKinds, self); }
+inline s32 GameplayEffectManager_GetSingleton(Word self) { return callVia<s32>(k3_004C1650, game::exe::fn::effects::effectKinds, self); }
 inline Object_34* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_34*>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
 inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, game::exe::fn::screen::open, self, {a1, a2}); }
 inline s32 Game_ClearPendingMissionName(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::script::BSP_Game_ClearPendingMissionName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 Game_PollPlatformSessionEvents(Word self) { return call<s32>(game::exe::fn::network::BSP_Game_PollPlatformSessionEvents, self); }
-inline s32 Game_OnInit(Word self) { return call<s32>(game::exe::fn::app::BSP_Game_OnInit, self); }
+inline s32 Game_PollPlatformSessionEvents(Word self) { return callVia<s32>(k3_004DB290, game::exe::fn::network::BSP_Game_PollPlatformSessionEvents, self); }
+inline s32 Game_OnInit(Word self) { return callVia<s32>(k3_004E3AA0, game::exe::fn::app::BSP_Game_OnInit, self); }
 inline s32 LoadingScreen_ReportProgress(Word a1) { return callVia<s32>(k3_0057BEC0, game::exe::fn::other::BSP_LoadingScreen_ReportProgress, 0, {a1}); }
-inline s32 LoadingScreen_End() { return call<s32>(game::exe::fn::other::BSP_LoadingScreen_End, 0); }
-inline s32 LoadingScreen_Begin(Word self) { return call<s32>(game::exe::fn::other::BSP_LoadingScreen_Begin, self); }
-inline s32 LoadingScreen_PublishConfig(Word self) { return call<s32>(game::exe::fn::loadingScreen::publishConfig, self); }
+inline s32 LoadingScreen_End() { return callVia<s32>(k3_0057C250, game::exe::fn::other::BSP_LoadingScreen_End, 0); }
+inline s32 LoadingScreen_Begin(Word self) { return callVia<s32>(k3_0057CB60, game::exe::fn::other::BSP_LoadingScreen_Begin, self); }
+inline s32 LoadingScreen_PublishConfig(Word self) { return callVia<s32>(k3_0057CFF0, game::exe::fn::loadingScreen::publishConfig, self); }
 inline LoadingScreen* LoadingScreen_BuildDefaultConfig(Word self) { return callVia<LoadingScreen*>(k3_0057D0D0, game::exe::fn::other::BSP_LoadingScreen_BuildDefaultConfig, self); }
 inline s32 MainMenu_StartTitleMusic(Word ebx_) { return callWith<s32>(game::exe::fn::mainMenu::startTitleMusic, {{&Cpu::ebx, ebx_}}, {}); }
 inline bool Game_AcceptPendingInvite(Word ebx_) { return callWith<bool>(game::exe::fn::other::BSP_Game_AcceptPendingInvite, {{&Cpu::ebx, ebx_}}, {}); }
@@ -73,8 +73,8 @@ inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { 
 inline s32 STL_inst_752900(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::other::STL_inst_00752900, self, edx_, {a1, a2}); }
 inline s32 STL_xlen_throw() { return callVia<s32>(k3_00754260, game::exe::fn::other::STL_xlen_throw_00754260, 0); }
 inline s32 STL_inst_754380(Word self, Word a1) { return callVia<s32>(k3_00754380, game::exe::fn::other::STL_inst_00754380, self, {a1}); }
-inline Object_17* STL_inst_755320(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_17*>(game::exe::fn::other::STL_inst_00755320, self, {a1, a2, a3, a4}); }
-inline s32 Session_SetMode(Word self, Word a1) { return call<s32>(game::exe::fn::menu::setSession, self, {a1}); }
+inline Object_17* STL_inst_755320(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_17*>(k3_00755320, game::exe::fn::other::STL_inst_00755320, self, {a1, a2, a3, a4}); }
+inline s32 Session_SetMode(Word self, Word a1) { return callVia<s32>(k3_0076FAD0, game::exe::fn::menu::setSession, self, {a1}); }
 inline s32 AwardTracker_RecordAtLeast(Word self, Word a1, Word a2) { return callVia<s32>(k3_007FBE20, game::exe::fn::other::BSP_AwardTracker_RecordAtLeast, self, {a1, a2}); }
 inline s32 STL_IntPointerTree18_IncrementCheckedIterator(Word self) { return callVia<s32>(k3_00869A20, game::exe::fn::other::STL_IntPointerTree18_IncrementCheckedIterator, self); }
 inline s32 STL_inst_86B0B0(Word self, Word a1) { return callVia<s32>(k3_0086B0B0, game::exe::fn::other::STL_inst_0086b0b0, self, {a1}); }

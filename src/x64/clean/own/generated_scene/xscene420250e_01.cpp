@@ -130,7 +130,7 @@ s32 EntityRegistry_InitializeIdPair() {
 s32 Static_DestroyHardwareLayoutTree() {
     auto* global_108D534 = g_108D534.get();
     u32 local[2]{};
-    exe::HardwareLayoutTree_EraseRange(game::exe::var::data::data_108D530, local, game::exe::var::data::data_108D530, *global_108D534, game::exe::var::data::data_108D530, global_108D534);
+    exe::HardwareLayoutTree_EraseRange(game::exe::var::render::vertexLayouts, local, game::exe::var::render::vertexLayouts, *global_108D534, game::exe::var::render::vertexLayouts, global_108D534);
     exe::free(g_108D534);
     g_108D534.address = 0;
     g_108D538 = 0;

@@ -427,6 +427,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_Camera_ClearExtraClipPlane), "auto_planes", "Camera_ClearExtraClipPlane", GAME_MEMBER(Camera_ClearExtraClipPlane)},
     {EXE_ROW(fn::planes::BSP_ObjectHandle_InstallResolvers), "auto_planes", "ObjectHandle_InstallResolvers", GAME_REGISTERS(ObjectHandle_InstallResolvers)},
 };
+extern "C" const x32::Fn k3a_00B23E50 = GAME_MEMBER(Renderer_SetClipPlane); extern "C" void k3_00B23E50(x32::Cpu& c) { k3a_00B23E50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B70470 = GAME_MEMBER(Camera_ClearExtraClipPlane); extern "C" void k3_00B70470(x32::Cpu& c) { k3a_00B70470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD4FC0 = GAME_REGISTERS(ObjectHandle_InstallResolvers); extern "C" void k3_00BD4FC0(x32::Cpu& c) { k3a_00BD4FC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

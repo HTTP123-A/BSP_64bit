@@ -16,19 +16,19 @@ inline s32 BotApproachTorpedo_SeedRunTime(Word self) { return callVia<s32>(k3_00
 inline s32 BotApproachTorpedo_RedrawAimError(Word self) { return callVia<s32>(k3_009D02A0, game::exe::fn::render::BSP_BotApproachTorpedo_RedrawAimError, self); }
 inline s32 BotApproach_ConstructSpeedReference(Word self, Word a1, Word a2) { return callVia<s32>(k3_009F9CE0, game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, self, {a1, a2}); }
 inline s32 BotApproachTargetRef_SetAimError(Word self, Word a1) { return callVia<s32>(k3_009FA380, game::exe::fn::ai::BSP_BotApproachTargetRef_SetAimError, self, {a1}); }
-inline s32 BotApproachTargetRef_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::ai::BSP_BotApproachTargetRef_Construct, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline s32 BotApproachTargetRef_Construct(Word self, Word a1) { return callVia<s32>(k3_009FB200, game::exe::fn::ai::BSP_BotApproachTargetRef_Construct, self, {a1}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, game::exe::fn::other::BSP_BotStateRegistry_NameOrUndefined, self, {a1}); }
-inline Object_12* GameTuning_GetSingleton(Word self) { return call<Object_12*>(game::exe::fn::settings::tuning, self); }
-template <class... A> s32 FormatString256(A... a) { return call<s32>(game::exe::fn::other::BSP_FormatString256, 0, {Word(a)...}); }
+inline Object_12* GameTuning_GetSingleton(Word self) { return callVia<Object_12*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
+template <class... A> s32 FormatString256(A... a) { return callVia<s32>(k3_004B8490, game::exe::fn::other::BSP_FormatString256, 0, {Word(a)...}); }
 inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, game::exe::fn::followObserverMember::destroy, self); }
 inline s32 BotTask_DestructBase(Word self) { return callVia<s32>(k3_007B4030, game::exe::fn::ai::BSP_BotTask_DestructBase_007b4030, self); }
 inline s32 LandSharedState_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_LandSharedState_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 STL_String_AppendPtrCount(Word self, Word a1, Word a2) { return callVia<s32>(k3_007B7CC0, game::exe::fn::other::STL_String_AppendPtrCount_007b7cc0, self, {a1, a2}); }
-inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
+inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007B7E70, game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
 inline float Weapon_DropFallTime(Word self, Word a1) { return callFloatVia(k3_007BCC80, game::exe::fn::weapon::dropFallTime, self, {a1}); }
 inline float WeaponController_MinTorpedoBulletDC(Word self) { return callFloatVia(k3_007BCE20, game::exe::fn::weapons::BSP_WeaponController_MinTorpedoBulletDC, self); }
-inline float WeaponController_TorpedoRunValue(Word self) { return callFloat(game::exe::fn::weapons::BSP_WeaponController_TorpedoRunValue, self); }
+inline float WeaponController_TorpedoRunValue(Word self) { return callFloatVia(k3_007BCFA0, game::exe::fn::weapons::BSP_WeaponController_TorpedoRunValue, self); }
 }
 }

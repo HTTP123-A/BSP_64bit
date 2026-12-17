@@ -28,29 +28,29 @@ inline s32 function_4254B0_2(Word eax_, Word a1, Word a2) { return callWith<s32>
 inline s32 function_4254B0_3(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 function_4254B0_4(Word eax_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3, a4}); }
 inline s32 XLiveManager_RestartSignin_Provisional(Word self) { return callVia<s32>(k3_00A3E6A0, game::exe::fn::network::BSP_XLiveManager_RestartSignin_Provisional, self); }
-inline s32 XLiveManager_RefreshCachedLocalUser_Provisional(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio, self, {a1}); }
-inline s32 XLiveSystem_DownloadStorage(Word self) { return call<s32>(game::exe::fn::network::BSP_XLiveSystem_DownloadStorage, self); }
-inline s32 XLiveSystem_UploadStorage(Word self) { return call<s32>(game::exe::fn::network::BSP_XLiveSystem_UploadStorage, self); }
-inline s32 function_A4D422(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D422, 0, {a1}); }
-inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D42E, 0, {a1, a2, a3}); }
-inline s32 function_A4D482(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D482, 0, {a1, a2, a3}); }
-inline s32 function_A4D566(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D566, 0, {a1, a2, a3}); }
-inline s32 function_A4D56C(Word a1, Word a2) { return call<s32>(game::exe::fn::network::fn_A4D56C, 0, {a1, a2}); }
-inline s32 function_A4D572(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D572, 0, {a1}); }
-inline s32 XStorageBuildServerPath(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(game::exe::fn::other::XStorageBuildServerPath, 0, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 XStorageDownloadToMemoryGetProgress(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::XStorageDownloadToMemoryGetProgress, 0, {a1, a2, a3, a4}); }
-inline s32 XStorageDownloadToMemory(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(game::exe::fn::other::XStorageDownloadToMemory, 0, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 XStorageUploadFromMemoryGetProgress(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::XStorageUploadFromMemoryGetProgress, 0, {a1, a2, a3, a4}); }
-inline s32 XStorageUploadFromMemory(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::XStorageUploadFromMemory, 0, {a1, a2, a3, a4, a5}); }
-inline s32 XUserWriteAchievements(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::XUserWriteAchievements, 0, {a1, a2, a3}); }
+inline s32 XLiveManager_RefreshCachedLocalUser_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A3EBD0, game::exe::fn::network::BSP_XLiveManager_RefreshCachedLocalUser_Provisio, self, {a1}); }
+inline s32 XLiveSystem_DownloadStorage(Word self) { return callVia<s32>(k3_00A3ED60, game::exe::fn::network::BSP_XLiveSystem_DownloadStorage, self); }
+inline s32 XLiveSystem_UploadStorage(Word self) { return callVia<s32>(k3_00A3EF20, game::exe::fn::network::BSP_XLiveSystem_UploadStorage, self); }
+inline s32 function_A4D422(Word a1) { return callVia<s32>(k3_00A4D422, game::exe::fn::network::fn_A4D422, 0, {a1}); }
+inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D42E, game::exe::fn::network::fn_A4D42E, 0, {a1, a2, a3}); }
+inline s32 function_A4D482(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D482, game::exe::fn::network::fn_A4D482, 0, {a1, a2, a3}); }
+inline s32 function_A4D566(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D566, game::exe::fn::network::fn_A4D566, 0, {a1, a2, a3}); }
+inline s32 function_A4D56C(Word a1, Word a2) { return callVia<s32>(k3_00A4D56C, game::exe::fn::network::fn_A4D56C, 0, {a1, a2}); }
+inline s32 function_A4D572(Word a1) { return callVia<s32>(k3_00A4D572, game::exe::fn::network::fn_A4D572, 0, {a1}); }
+inline s32 XStorageBuildServerPath(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00A4D578, game::exe::fn::other::XStorageBuildServerPath, 0, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 XStorageDownloadToMemoryGetProgress(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A4D57E, game::exe::fn::other::XStorageDownloadToMemoryGetProgress, 0, {a1, a2, a3, a4}); }
+inline s32 XStorageDownloadToMemory(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00A4D584, game::exe::fn::other::XStorageDownloadToMemory, 0, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 XStorageUploadFromMemoryGetProgress(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A4D58A, game::exe::fn::other::XStorageUploadFromMemoryGetProgress, 0, {a1, a2, a3, a4}); }
+inline s32 XStorageUploadFromMemory(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D590, game::exe::fn::other::XStorageUploadFromMemory, 0, {a1, a2, a3, a4, a5}); }
+inline s32 XUserWriteAchievements(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D596, game::exe::fn::other::XUserWriteAchievements, 0, {a1, a2, a3}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline Object_8* operator_new(Word a1) { return call<Object_8*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline s32 function_4254B0(Word eax_) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {}); }
-inline Object_9* Timestamp_Subtract(Word self, Word a1, Word a2) { return call<Object_9*>(game::exe::fn::other::BSP_Timestamp_Subtract, self, {a1, a2}); }
+inline Object_9* Timestamp_Subtract(Word self, Word a1, Word a2) { return callVia<Object_9*>(k3_00530890, game::exe::fn::other::BSP_Timestamp_Subtract, self, {a1, a2}); }
 }
 }

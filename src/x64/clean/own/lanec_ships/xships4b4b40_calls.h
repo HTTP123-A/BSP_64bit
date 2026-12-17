@@ -12,14 +12,14 @@ inline s32 function_A53170(Word self) { return call<s32>(game::exe::fn::other::f
 inline bool function_A53210(Word self) { return call<bool>(game::exe::fn::other::fn_A53210, self); }
 inline s32 function_A53330(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_A53330, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
 inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE520, game::exe::fn::other::STL_StringRange_Destroy_1C, self, edx_, {a1, a2}); }
 inline Object_11* function_582E10() { return callVia<Object_11*>(k3_00582E10, game::exe::fn::other::fn_582E10, 0); }
-inline s32 STL_MissionObjectivePair_DestroyStrings(Word self) { return call<s32>(game::exe::fn::script::STL_MissionObjectivePair_DestroyStrings, self); }
+inline s32 STL_MissionObjectivePair_DestroyStrings(Word self) { return callVia<s32>(k3_00585FF0, game::exe::fn::script::STL_MissionObjectivePair_DestroyStrings, self); }
 inline s32 STL_MissionObjectiveTree_EraseSubtree(Word self, Word a1) { return callVia<s32>(k3_0058BCD0, game::exe::fn::script::STL_MissionObjectiveTree_EraseSubtree, self, {a1}); }
-inline s32 STL_MissionNestedCounterTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::script::STL_MissionNestedCounterTree_EraseRange_00591c00, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_591E20(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_591E20, self, {a1}); }
+inline s32 STL_MissionNestedCounterTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00591C00, game::exe::fn::script::STL_MissionNestedCounterTree_EraseRange_00591c00, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_591E20(Word self, Word a1) { return callVia<s32>(k3_00591E20, game::exe::fn::other::fn_591E20, self, {a1}); }
 inline s32 STL_PushHeap_Int(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0061D5C0, game::exe::fn::other::STL_PushHeap_Int_0061D5C0, self, edx_, {a1, a2}); }
 inline s32 function_61E650(Word self, Word a1) { return callVia<s32>(k3_0061E650, game::exe::fn::other::fn_61E650, self, {a1}); }
 inline s32 STL_Median_Int(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_0061E900, game::exe::fn::other::STL_Median_Int_0061E900, self, edx_, {a1}); }
@@ -29,8 +29,8 @@ inline s32 STL_UnguardedPartition_Int(Word self, Word edx_, Word a1) { return ca
 inline s32 STL_SortHeap_Int(Word self, Word edx_) { return callRegistersVia<s32>(k3_0061F7E0, game::exe::fn::other::STL_SortHeap_Int_0061F7E0, self, edx_); }
 inline s32 NativeStringPairInt_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00622F90, game::exe::fn::other::BSP_NativeStringPairInt_Construct_00622F90, self, {a1, a2}); }
 inline s32 STL_IntroSortLoop(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00623170, game::exe::fn::other::STL_IntroSortLoop_00623170, self, edx_, {a1}); }
-inline Object_31* function_625AB0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_31*>(game::exe::fn::other::fn_625AB0, self, {a1, a2, a3, a4}); }
-inline Object_12* function_62BFB0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_12*>(game::exe::fn::other::fn_62BFB0, self, {a1, a2, a3, a4}); }
+inline Object_31* function_625AB0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_31*>(k3_00625AB0, game::exe::fn::other::fn_625AB0, self, {a1, a2, a3, a4}); }
+inline Object_12* function_62BFB0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_12*>(k3_0062BFB0, game::exe::fn::other::fn_62BFB0, self, {a1, a2, a3, a4}); }
 inline s32 STL_Vector_Assign(Word self, Word a1) { return callVia<s32>(k3_00669CF0, game::exe::fn::other::STL_Vector_Assign_00669CF0, self, {a1}); }
 inline s32 STL_Vector_Size(Word self) { return callVia<s32>(k3_00750A70, game::exe::fn::other::STL_Vector_Size_00750a70, self); }
 inline s32 STL_allocator_allocate(Word self) { return callVia<s32>(k3_00750F90, game::exe::fn::other::STL_allocator_allocate_00750f90, self); }

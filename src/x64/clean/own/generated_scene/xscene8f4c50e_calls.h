@@ -13,7 +13,7 @@ inline s32& g_E17564 = global<s32>(game::exe::var::data::data_E17564);
 inline Ref<Ref<Object_5>>& g_E17568 = global<Ref<Ref<Object_5>>>(game::exe::var::data::data_E17568);
 inline u32& g_E17574 = global<u32>(game::exe::var::data::data_E17574);
 namespace exe {
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 EnumSymbolMap_Clear(Word self) { return callVia<s32>(k3_008F4B60, game::exe::fn::enumSymbolMap::clear, self); }
 }
 }

@@ -673,6 +673,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_Tree_InsertUnique_00ad4aa0), "lanec_network", "STL_Tree_InsertUnique", GAME_MEMBER(STL_Tree_InsertUnique)},
     {EXE_ROW(fn::render::BSP_DirectionalLight_SetShadowOwner), "lanec_network", "DirectionalLight_SetShadowOwner", GAME_MEMBER(DirectionalLight_SetShadowOwner)},
 };
+extern "C" const x32::Fn k3a_00839FD0 = GAME_REGISTERS(STL_UninitializedFillNSettingsKeyedStrings); extern "C" void k3_00839FD0(x32::Cpu& c) { k3a_00839FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0084FC50 = GAME_MEMBER(function_84FC50); extern "C" void k3_0084FC50(x32::Cpu& c) { k3a_0084FC50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A19A0 = GAME_MEMBER(STL_StringDescriptorVectorPair_Construct); extern "C" void k3_006A19A0(x32::Cpu& c) { k3a_006A19A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A45C0 = GAME_MEMBER(STL_DescriptorVectorMap_Index_N28); extern "C" void k3_006A45C0(x32::Cpu& c) { k3a_006A45C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006AC2F0 = GAME_STDCALL(function_6AC2F0); extern "C" void k3_006AC2F0(x32::Cpu& c) { k3a_006AC2F0(c); }   // K3 direct target
@@ -687,3 +689,4 @@ extern "C" const x32::Fn k3a_00B7BDF0 = GAME_MEMBER(DirectionalLight_SetShadowOw
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004AD5E0 = &::game::xnetwork42ed80::enter_4AD5E0; extern "C" void k3_004AD5E0(x32::Cpu& c) { k3a_004AD5E0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -286,6 +286,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::entity::groundHeight), "auto_scene", "Landscape_ForwardHeightAt", GAME_MEMBER(Landscape_ForwardHeightAt)},
     {EXE_ROW(fn::scene::Landscape_DilateMaskToBlocks), "auto_scene", "Landscape_DilateMaskToBlocks", GAME_STDCALL(Landscape_DilateMaskToBlocks)},
 };
+extern "C" const x32::Fn k3a_0087BF80 = GAME_MEMBER(UnitTickableEntity_SEntityInitSlotA4); extern "C" void k3_0087BF80(x32::Cpu& c) { k3a_0087BF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00878990 = GAME_MEMBER(UnitTickableEntity_OnKilled); extern "C" void k3_00878990(x32::Cpu& c) { k3a_00878990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00879A70 = GAME_MEMBER(PointGroup_CopyCategoryString); extern "C" void k3_00879A70(x32::Cpu& c) { k3a_00879A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0087A410 = GAME_MEMBER(UnitTickableEntity_Destruct); extern "C" void k3_0087A410(x32::Cpu& c) { k3a_0087A410(c); }   // K3 direct target
@@ -294,3 +295,4 @@ extern "C" const x32::Fn k3a_0087FA20 = GAME_MEMBER(Landscape_ForwardLocalHeight
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00879AA0 = &::game::xscene878990e::enter_879AA0; extern "C" void k3_00879AA0(x32::Cpu& c) { k3a_00879AA0(c); }   // K3 direct target (batch 6: adapter of this module)

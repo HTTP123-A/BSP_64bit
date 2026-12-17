@@ -1,6 +1,7 @@
 // xscripta6cf60_lc5_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscripta6cf60_lc5_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscripta6cf60_lc5 {
@@ -103,3 +104,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A6FBB0 = &::game::xscripta6cf60_lc5::enter_A6FBB0; extern "C" void k3_00A6FBB0(x32::Cpu& c) { k3a_00A6FBB0(c); }   // K3 direct target (batch 6: adapter of this module)

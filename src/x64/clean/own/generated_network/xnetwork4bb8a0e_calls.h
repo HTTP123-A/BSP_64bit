@@ -19,18 +19,18 @@ inline Ref<Object_24>& g_F8D394 = global<Ref<Object_24>>(game::exe::var::mission
 inline Ref<RenderResources>& g_F8D39C = global<Ref<RenderResources>>(game::exe::var::ship::updateSubmarine);
 namespace exe {
 inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, self); return bothWords(); }
-inline s32 function_A4D3F8(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::mission::fn_A4D3F8, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_A4D40A(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(game::exe::fn::network::fn_A4D40A, 0, {a1, a2, a3, a4, a5, a6, a7, a8}); }
-inline s32 function_A4D410(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(game::exe::fn::network::fn_A4D410, 0, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 function_A4D416(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D416, 0, {a1}); }
-inline s32 function_A4D422(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D422, 0, {a1}); }
-inline s32 function_A4D428(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::network::fn_A4D428, 0, {a1, a2, a3, a4, a5, a6}); }
+inline s32 function_A4D3F8(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D3F8, game::exe::fn::mission::fn_A4D3F8, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_A4D40A(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_00A4D40A, game::exe::fn::network::fn_A4D40A, 0, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline s32 function_A4D410(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00A4D410, game::exe::fn::network::fn_A4D410, 0, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 function_A4D416(Word a1) { return callVia<s32>(k3_00A4D416, game::exe::fn::network::fn_A4D416, 0, {a1}); }
+inline s32 function_A4D422(Word a1) { return callVia<s32>(k3_00A4D422, game::exe::fn::network::fn_A4D422, 0, {a1}); }
+inline s32 function_A4D428(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00A4D428, game::exe::fn::network::fn_A4D428, 0, {a1, a2, a3, a4, a5, a6}); }
 inline s32 RenderResources_ResetRemapTextures(Word self) { return callVia<s32>(k3_00B0FEB0, game::exe::fn::render::BSP_RenderResources_ResetRemapTextures, self); }
 inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, game::exe::fn::shared::forgetSingleton, self, {a1}); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
 inline u8 Game_ParticipantSideHasRoom(Word self, Word a1) { return callVia<u8>(k3_004BB850, game::exe::fn::other::BSP_Game_ParticipantSideHasRoom, self, {a1}); }
 inline s32 Game_CreateFriendsEnumerator(Word self) { return callVia<s32>(k3_004BC520, game::exe::fn::other::BSP_Game_CreateFriendsEnumerator, self); }
 inline s32 Game_BeginFriendsLeaderboardRead(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004BC580, game::exe::fn::other::BSP_Game_BeginFriendsLeaderboardRead, self, {a1, a2, a3}); }

@@ -245,3 +245,6 @@ extern "C" const x32::Fn k3a_00B783E0 = GAME_MEMBER(findType); extern "C" void k
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game
+extern "C" const x32::Fn k3a_00B78750 = &x32::FnT<decltype(&::game::bindingsOf<12133056>)>::adapt<x32::CC_THISCALL, &::game::bindingsOf<12133056>>; extern "C" void k3_00B78750(x32::Cpu& c) { k3a_00B78750(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B78810 = &x32::FnT<decltype(&::game::bindingsOf<12099648>)>::adapt<x32::CC_THISCALL, &::game::bindingsOf<12099648>>; extern "C" void k3_00B78810(x32::Cpu& c) { k3a_00B78810(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B788D0 = &x32::FnT<decltype(&::game::bindingsOf<12099872>)>::adapt<x32::CC_THISCALL, &::game::bindingsOf<12099872>>; extern "C" void k3_00B788D0(x32::Cpu& c) { k3a_00B788D0(c); }   // K3 direct target (batch 6: adapter of this module)

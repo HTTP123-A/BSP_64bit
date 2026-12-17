@@ -11,7 +11,7 @@ constexpr u32 kImport_SHGetSpecialFolderPathA = game::exe::var::imports::special
 constexpr u32 kText_Battlestations_Midway_save = game::exe::var::text::Battlestations_Midway_save;   // "\Battlestations-Midway\save"
 namespace exe {
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 GlobalConfig_GetSingleton(Word self) { return callVia<s32>(k3_00432650, game::exe::fn::score::settings, self); }
 inline float* function_90E740(Word self, Word a1) { return callVia<float*>(k3_0090E740, game::exe::fn::score::ofKind, self, {a1}); }
 }

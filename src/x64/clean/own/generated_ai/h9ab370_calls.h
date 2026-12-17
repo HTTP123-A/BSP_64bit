@@ -5,7 +5,7 @@
 namespace game::h9ab370 {
 
 namespace exe {
-inline s32 BotTaskDogfight_DestructApproachBlock(Word self) { return call<s32>(game::exe::fn::ai::BSP_BotTaskDogfight_DestructApproachBlock, self); }
+inline s32 BotTaskDogfight_DestructApproachBlock(Word self) { return callVia<s32>(k3_009A93E0, game::exe::fn::ai::BSP_BotTaskDogfight_DestructApproachBlock, self); }
 inline s32 BotTask_DestructBase(Word self) { return callVia<s32>(k3_007B4030, game::exe::fn::ai::BSP_BotTask_DestructBase_007b4030, self); }
 }
 }

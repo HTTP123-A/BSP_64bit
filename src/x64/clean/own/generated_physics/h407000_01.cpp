@@ -1,5 +1,6 @@
 // by hand: read line by line against the exe, the judge cannot show it (15.12.2026)
 #include "h407000_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::h407000 {
@@ -45,3 +46,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00407000 = &::game::h407000::enter_407000; extern "C" void k3_00407000(x32::Cpu& c) { k3a_00407000(c); }   // K3 direct target (batch 6: adapter of this module)

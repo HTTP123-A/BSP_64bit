@@ -12,7 +12,7 @@ inline void TreeGroup_Destruct(Word self) { callVia<u32>(k3_00AE4C20, game::exe:
 inline void TreeGroup_Remove(Word self, Word a1) { callVia<u32>(k3_00AE4F30, game::exe::fn::scene::fn_AE4F30, self, {a1}); }
 inline void TextureAtlas_Unload(Word self, Word a1) { callVia<u32>(k3_00AEFA30, game::exe::fn::scene::unloadAtlas, self, {a1}); }
 inline void free(Word a1) { call(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline void memmove_s(Word a1, Word a2, Word a3, Word a4) { call(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline void memmove_s(Word a1, Word a2, Word a3, Word a4) { callVia<u32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 }
 }

@@ -594,6 +594,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::TMPL_PtrFloat_InsertionSort_00523810), "auto_menu", "TMPL_PtrFloat_InsertionSort", GAME_REGISTERS(TMPL_PtrFloat_InsertionSort)},
     {EXE_ROW(fn::other::TMPL_PtrFloat_UnguardedPartition_00523b70), "auto_menu", "TMPL_PtrFloat_UnguardedPartition", GAME_REGISTERS(TMPL_PtrFloat_UnguardedPartition)},
 };
+extern "C" const x32::Fn k3a_005213D0 = GAME_MEMBER(HudCommandBuildingView_BindUnitCamera); extern "C" void k3_005213D0(x32::Cpu& c) { k3a_005213D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00522D60 = GAME_REGISTERS(TMPL_PtrFloatHeap_AdjustHeap); extern "C" void k3_00522D60(x32::Cpu& c) { k3a_00522D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00523480 = GAME_MEMBER(ObserverHandle_Construct); extern "C" void k3_00523480(x32::Cpu& c) { k3a_00523480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00523740 = GAME_REGISTERS(TMPL_PtrFloat_Median); extern "C" void k3_00523740(x32::Cpu& c) { k3a_00523740(c); }   // K3 direct target

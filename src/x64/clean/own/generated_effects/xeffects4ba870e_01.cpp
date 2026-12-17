@@ -485,6 +485,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_SceneRecord_LoadCloudAreas), "auto_effects", "SceneRecord_LoadCloudAreas", GAME_REGISTERS(SceneRecord_LoadCloudAreas)},
     {EXE_ROW(fn::other::BSP_SceneRecord_ApplyPostEffectProperties), "auto_effects", "SceneRecord_ApplyPostEffectProperties", GAME_REGISTERS(SceneRecord_ApplyPostEffectProperties)},
 };
+extern "C" const x32::Fn k3a_004E7220 = GAME_REGISTERS(SceneRecord_LoadCloudAreas); extern "C" void k3_004E7220(x32::Cpu& c) { k3a_004E7220(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004E8510 = GAME_REGISTERS(SceneRecord_ApplyPostEffectProperties); extern "C" void k3_004E8510(x32::Cpu& c) { k3a_004E8510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BA870 = GAME_MEMBER(SceneRecord_ScatterClouds); extern "C" void k3_004BA870(x32::Cpu& c) { k3a_004BA870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C9550 = GAME_MEMBER(LiveEffectReferences_Resize); extern "C" void k3_004C9550(x32::Cpu& c) { k3a_004C9550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CAF50 = GAME_MEMBER(EffectHandleVector_PushBack); extern "C" void k3_004CAF50(x32::Cpu& c) { k3a_004CAF50(c); }   // K3 direct target

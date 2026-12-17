@@ -348,6 +348,12 @@ x32::Rep rows[] = {
     ROW(0xAE08E0, "endCells", endCells)
     ROW(0xAE1C80, "endBushes", endBushes)
 };
+extern "C" const x32::Fn k3a_00AD5700 = (GAME_MEMBER((sightOf))); extern "C" void k3_00AD5700(x32::Cpu& c) { k3a_00AD5700(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD7A30 = (GAME_MEMBER((showFoliage))); extern "C" void k3_00AD7A30(x32::Cpu& c) { k3a_00AD7A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE0F10 = (GAME_MEMBER((readBushCell))); extern "C" void k3_00AE0F10(x32::Cpu& c) { k3a_00AE0F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE1C20 = (GAME_MEMBER((forgetBushes))); extern "C" void k3_00AE1C20(x32::Cpu& c) { k3a_00AE1C20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE2FE0 = (GAME_MEMBER((sideOfPlaneOnGround))); extern "C" void k3_00AE2FE0(x32::Cpu& c) { k3a_00AE2FE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE4F70 = (GAME_MEMBER((endTreeParts))); extern "C" void k3_00AE4F70(x32::Cpu& c) { k3a_00AE4F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD5720 = (GAME_MEMBER((nearSightOf))); extern "C" void k3_00AD5720(x32::Cpu& c) { k3a_00AD5720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD60D0 = (GAME_MEMBER((refreshPictures))); extern "C" void k3_00AD60D0(x32::Cpu& c) { k3a_00AD60D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD7140 = (GAME_MEMBER((setBrightnessOfAll))); extern "C" void k3_00AD7140(x32::Cpu& c) { k3a_00AD7140(c); }   // K3 direct target
@@ -357,3 +363,4 @@ const bool installed = install(rows);
 }  // namespace
 }  // namespace game
 extern "C" const x32::Fn k3a_00AE47E0 = GAME_MEMBER((game::addTreesInPicture)); extern "C" void k3_00AE47E0(x32::Cpu& c) { k3a_00AE47E0(c); }   // K3 direct target (17/12 lane B: rebound from generated_scene/xsceneae1a10y_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)
+extern "C" const x32::Fn k3a_00AE5550 = (GAME_MEMBER((::game::readTreeCell))); extern "C" void k3_00AE5550(x32::Cpu& c) { k3a_00AE5550(c); }   // K3 direct target (17/12 lane A: rebound from generated_scene/xsceneae5550a_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)

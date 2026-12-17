@@ -1,6 +1,7 @@
 // xnetworka42960e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka42960e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka42960e {
 namespace {
@@ -95,6 +96,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_XLiveTaskStubPair_Construct), "auto_network", "XLiveTaskStubPair_Construct", GAME_MEMBER(XLiveTaskStubPair_Construct)},
     {EXE_ROW(fn::ai::BSP_XLiveTaskStubPair_Destruct), "auto_network", "XLiveTaskStubPair_Destruct", GAME_MEMBER(XLiveTaskStubPair_Destruct)},
 };
+extern "C" const x32::Fn k3a_00A42FB0 = GAME_MEMBER(VoiceChangeMessage_Construct); extern "C" void k3_00A42FB0(x32::Cpu& c) { k3a_00A42FB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

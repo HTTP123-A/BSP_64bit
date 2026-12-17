@@ -14,12 +14,12 @@ inline s32& g_E19954 = global<s32>(game::exe::var::data::data_E19954);
 namespace exe {
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
 inline s32 AirField_Destruct(Word self) { return callVia<s32>(k3_006D3B10, game::exe::fn::planes::BSP_AirField_Destruct, self); }
 inline s32 SessionMessage_AIRFIELD_CREATE_Destruct(Word self) { return callVia<s32>(k3_006D4420, game::exe::fn::planes::BSP_SessionMessage_AIRFIELD_CREATE_Destruct, self); }
 inline s32 SessionMessage_AIRFIELD_CREATE_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_006D4C70, game::exe::fn::planes::BSP_SessionMessage_AIRFIELD_CREATE_Construct, self, {a1, a2, a3}); }
-inline s32 function_6DB970(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_6DB970, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_6DB970(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_006DB970, game::exe::fn::other::fn_6DB970, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_6DD140(Word self, Word a1) { return callVia<s32>(k3_006DD140, game::exe::fn::shared::fn_6DD140, self, {a1}); }
 inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
 }

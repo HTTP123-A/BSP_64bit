@@ -974,6 +974,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderBinaryCache_Construct), "auto_render", "ShaderBinaryCache_Construct", GAME_MEMBER(ShaderBinaryCache_Construct)},
     {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendStructDeclaration), "auto_render", "ShaderBuilder_AppendStructDeclaration", GAME_MEMBER(ShaderBuilder_AppendStructDeclaration)},
 };
+extern "C" const x32::Fn k3a_00B37EF0 = GAME_MEMBER(ShaderBuilder_AppendPixelSamplers); extern "C" void k3_00B37EF0(x32::Cpu& c) { k3a_00B37EF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B38080 = GAME_MEMBER(ShaderBuilder_AppendVertexSamplers); extern "C" void k3_00B38080(x32::Cpu& c) { k3a_00B38080(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B385B0 = GAME_MEMBER(ShaderField_FormatDeclaration); extern "C" void k3_00B385B0(x32::Cpu& c) { k3a_00B385B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B357D0 = GAME_MEMBER(ShaderBuilder_AppendZeroFieldAssignments); extern "C" void k3_00B357D0(x32::Cpu& c) { k3a_00B357D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B36800 = GAME_MEMBER(ShaderBuilder_SelectInterpolatorFields); extern "C" void k3_00B36800(x32::Cpu& c) { k3a_00B36800(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B36E30 = GAME_MEMBER(ShaderBuilder_AppendInterpolatorStruct); extern "C" void k3_00B36E30(x32::Cpu& c) { k3a_00B36E30(c); }   // K3 direct target
@@ -984,3 +987,5 @@ extern "C" const x32::Fn k3a_00B38B50 = GAME_MEMBER(ShaderBuilder_AppendStructDe
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00B38230 = &::game::xrenderb357d0e::enter_B38230; extern "C" void k3_00B38230(x32::Cpu& c) { k3a_00B38230(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B382B0 = &::game::xrenderb357d0e::enter_B382B0; extern "C" void k3_00B382B0(x32::Cpu& c) { k3a_00B382B0(c); }   // K3 direct target (batch 6: adapter of this module)

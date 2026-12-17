@@ -175,6 +175,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_TickTransportCountdowns), "auto_network", "Session_TickTransportCountdowns", GAME_MEMBER(Session_TickTransportCountdowns)},
     {EXE_ROW(fn::network::BSP_Session_BroadcastQueuedMessages), "auto_network", "Session_BroadcastQueuedMessages", GAME_MEMBER(Session_BroadcastQueuedMessages)},
 };
+extern "C" const x32::Fn k3a_0076BFE0 = GAME_MEMBER(SessionMessage40_BuildMuteRemoteVoice); extern "C" void k3_0076BFE0(x32::Cpu& c) { k3a_0076BFE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076BA80 = GAME_MEMBER(SessionMessage28_BuildSwapSlotRefuse); extern "C" void k3_0076BA80(x32::Cpu& c) { k3a_0076BA80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C4A0 = GAME_MEMBER(Session_TickTransportCountdowns); extern "C" void k3_0076C4A0(x32::Cpu& c) { k3a_0076C4A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C500 = GAME_MEMBER(Session_BroadcastQueuedMessages); extern "C" void k3_0076C500(x32::Cpu& c) { k3a_0076C500(c); }   // K3 direct target

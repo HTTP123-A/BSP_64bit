@@ -21,17 +21,17 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline Object_13* RawTreeNode_Allocate18() { return callVia<Object_13*>(k3_004C26B0, game::exe::fn::other::BSP_RawTreeNode_Allocate18_004c26b0, 0); }
 inline s32 RawStringTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004D1A50, game::exe::fn::rawStringTree::eraseRange, self, {a1, a2, a3, a4, a5}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline u8* STL_UnsignedByteMap_Subscript(Word self, Word a1) { return callVia<u8*>(k3_0077EDF0, game::exe::fn::role::toBeShown, self, {a1}); }
 inline s32 PowerupRandomNameMap_LookupOrInsert(Word self, Word a1) { return callVia<s32>(k3_008EC460, game::exe::fn::mission::variantsOf, self, {a1}); }
 inline Object_12* function_96BA00() { return callVia<Object_12*>(k3_0096BA00, game::exe::fn::other::fn_96BA00, 0); }
 inline s32 WarningManager_Withdraw(Word self, Word a1) { return callVia<s32>(k3_0096CE70, game::exe::fn::render::BSP_WarningManager_Withdraw, self, {a1}); }
-inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
-inline s32 function_971840(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_971840, self, {a1, a2, a3, a4, a5}); }
-inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00970FF0, game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
+inline s32 function_971840(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00971840, game::exe::fn::other::fn_971840, self, {a1, a2, a3, a4, a5}); }
+inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009721C0, game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
 inline s32 Warning_ConstructBase(Word self) { return callVia<s32>(k3_00973A90, game::exe::fn::other::BSP_Warning_ConstructBase, self); }
 inline EntityWarning* EntityWarning_ConstructBase(Word self, Word a1, Word a2) { return callVia<EntityWarning*>(k3_00973BA0, game::exe::fn::mission::makeUnitWarning, self, {a1, a2}); }
-inline s32 Warning_AddMessage(Word self, Word a1) { return call<s32>(game::exe::fn::mission::addClip, self, {a1}); }
-inline String* WarningMessageTable_PickVariant(Word self, Word a1) { return call<String*>(game::exe::fn::mission::pickVariant, self, {a1}); }
+inline s32 Warning_AddMessage(Word self, Word a1) { return callVia<s32>(k3_00976B00, game::exe::fn::mission::addClip, self, {a1}); }
+inline String* WarningMessageTable_PickVariant(Word self, Word a1) { return callVia<String*>(k3_00979B50, game::exe::fn::mission::pickVariant, self, {a1}); }
 }
 }

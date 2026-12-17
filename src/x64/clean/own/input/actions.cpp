@@ -1,6 +1,7 @@
 // actions.cpp - the actions of the InputManager: their bindings give a value every tick, their contexts say whether they listen at all,
 // and a listener turns the value into taps and holds.
 #include "input.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -221,6 +222,16 @@ x32::Rep rows[] = {
     {0xA92E70, "input_actions", "assignWords", GAME_MEMBER(assignWords)},
     {0xA91D60, "input_actions", "squaredPair", GAME_STDCALL(squaredPair)},
 };
+extern "C" const x32::Fn k3a_004C43C0 = GAME_STDCALL(wasPressed); extern "C" void k3_004C43C0(x32::Cpu& c) { k3a_004C43C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C5090 = GAME_STDCALL(isHeld); extern "C" void k3_004C5090(x32::Cpu& c) { k3a_004C5090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C50D0 = GAME_STDCALL(wentDown); extern "C" void k3_004C50D0(x32::Cpu& c) { k3a_004C50D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00534E90 = GAME_MEMBER(wasReleasedIn); extern "C" void k3_00534E90(x32::Cpu& c) { k3a_00534E90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A91E80 = GAME_MEMBER(bindDevices); extern "C" void k3_00A91E80(x32::Cpu& c) { k3a_00A91E80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A92090 = GAME_MEMBER(anyIgnoresPair); extern "C" void k3_00A92090(x32::Cpu& c) { k3a_00A92090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A92C40 = GAME_MEMBER(update); extern "C" void k3_00A92C40(x32::Cpu& c) { k3a_00A92C40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A92D40 = GAME_MEMBER(activate); extern "C" void k3_00A92D40(x32::Cpu& c) { k3a_00A92D40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A933F0 = GAME_MEMBER(setContext); extern "C" void k3_00A933F0(x32::Cpu& c) { k3a_00A933F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93440 = GAME_MEMBER(appendBinding); extern "C" void k3_00A93440(x32::Cpu& c) { k3a_00A93440(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace input

@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h5c7b80_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5c7b80 {
 namespace {
@@ -137,6 +138,7 @@ MissionRecord* MissionRecord_Assign_Provisional(MissionRecord* self, String* str
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionRecord_Assign_Provisional), "auto_mission", "MissionRecord_Assign_Provisional", GAME_MEMBER(MissionRecord_Assign_Provisional)},
 };
+extern "C" const x32::Fn k3a_005C7B80 = GAME_MEMBER(MissionRecord_Assign_Provisional); extern "C" void k3_005C7B80(x32::Cpu& c) { k3a_005C7B80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

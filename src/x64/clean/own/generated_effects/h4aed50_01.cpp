@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "h4aed50_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4aed50 {
 namespace {
@@ -95,6 +96,7 @@ ShipPartsTable* ShipExplosion_ReadPartsTable(s32 explosion, u8 isNeeded) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipExplosion_ReadPartsTable), "auto_effects", "ShipExplosion_ReadPartsTable", GAME_REGISTERS(ShipExplosion_ReadPartsTable)},
 };
+extern "C" const x32::Fn k3a_004AED50 = GAME_REGISTERS(ShipExplosion_ReadPartsTable); extern "C" void k3_004AED50(x32::Cpu& c) { k3a_004AED50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

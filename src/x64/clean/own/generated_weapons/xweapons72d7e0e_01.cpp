@@ -156,6 +156,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::GunClassEffectRecord_Destruct), "auto_weapons", "GunClassEffectRecord_Destruct", GAME_MEMBER(GunClassEffectRecord_Destruct)},
     {EXE_ROW(fn::weapons::BSP_GunClass_CopyMuzzleOffsets), "auto_weapons", "GunClass_CopyMuzzleOffsets", GAME_CDECL(GunClass_CopyMuzzleOffsets)},
 };
+extern "C" const x32::Fn k3a_0072D7E0 = GAME_MEMBER(GunBase_InitDevice); extern "C" void k3_0072D7E0(x32::Cpu& c) { k3a_0072D7E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072DC90 = GAME_STDCALL(function_72DC90); extern "C" void k3_0072DC90(x32::Cpu& c) { k3a_0072DC90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072E430 = GAME_MEMBER(function_72E430); extern "C" void k3_0072E430(x32::Cpu& c) { k3a_0072E430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00732560 = GAME_CDECL(GunClass_CopyMuzzleOffsets); extern "C" void k3_00732560(x32::Cpu& c) { k3a_00732560(c); }   // K3 direct target

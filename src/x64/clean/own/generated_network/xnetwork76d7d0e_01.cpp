@@ -221,15 +221,20 @@ s32 Session_AppendOutgoingMessagePointer(GameEmbeddedState* self, s32 arg1) {
 // 76E520
 // to polish: 7 places without a name
 void Session_EnqueueIncomingMessage(Session* self, Object_30* object, Object_31* object2) {
-    struct { Object_33 part; u8 rest[1020]; } local_{};
-    Object_33& local = local_.part;
+    // the stream and the message where the exe (76E520) has them in its frame, so that what fills the stream sees the same place:
+    // entry esp - 0x444 is the exe's esp after its pushes; the message at +10h, the stream at +28h, its 1024 bytes at +38h
+    auto& c = game::cpu();
+    const u32 keep = c.esp, frame = keep - 0x444;
+    struct Restore { x32::Cpu& c; u32 esp; ~Restore() { c.esp = esp; } } restore{c, keep};
+    c.esp = frame;
+    Object_33& local = *pointer<Object_33>(frame + 0x28);
     local.field_0.address = addressOf(&local.field_10);
     local.field_8.address = addressOf(&local.field_10);
     local.field_4 = 1024;
     local.field_C = 0;
-    local.field_10 = 0;
+    at<u8>(&local, 0x10) = 0;                                               // only the first byte, as the exe
     callVirtual(object, 1, {&local});
-    SessionMessage sessionMessage{};
+    SessionMessage& sessionMessage = *pointer<SessionMessage>(frame + 0x10);
     sessionMessage.field_4.address = addressOf(&local.field_10);
     sessionMessage.mode = 1024;
     sessionMessage.kind = 0;
@@ -237,7 +242,7 @@ void Session_EnqueueIncomingMessage(Session* self, Object_30* object, Object_31*
     sessionMessage.vtable = kTable_Session;
     sessionMessage.sender = 0;
     auto* fromBitStream = exe::SessionMessage_CreateFromBitStream(&sessionMessage);
-    fromBitStream->field_18 = object2->field_174;
+    at<u16>(fromBitStream, 0x18) = at<u16>(object2, 0x174);   // a 16-bit copy in the exe (76E5B2 mov ax / mov word): the upper half stays
     exe::function_782790(fromBitStream, g_F876B0);
     fromBitStream->field_14 = object->field_14;
     if (!self->field_258) {
@@ -294,6 +299,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::Session_AppendOutgoingMessagePointer), "auto_network", "Session_AppendOutgoingMessagePointer", GAME_MEMBER(Session_AppendOutgoingMessagePointer)},
     {EXE_ROW(fn::network::BSP_Session_EnqueueIncomingMessage), "auto_network", "Session_EnqueueIncomingMessage", GAME_MEMBER(Session_EnqueueIncomingMessage)},
 };
+extern "C" const x32::Fn k3a_0076DBE0 = GAME_MEMBER(SessionInfo_RecountSlots); extern "C" void k3_0076DBE0(x32::Cpu& c) { k3a_0076DBE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076E520 = GAME_MEMBER(Session_EnqueueIncomingMessage); extern "C" void k3_0076E520(x32::Cpu& c) { k3a_0076E520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D8E0 = GAME_MEMBER(Session_ReceiveMuteRemoteVoice); extern "C" void k3_0076D8E0(x32::Cpu& c) { k3a_0076D8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D9C0 = GAME_STDCALL(Session_ReceiveVoiceData); extern "C" void k3_0076D9C0(x32::Cpu& c) { k3a_0076D9C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076DA10 = GAME_MEMBER(Session_ReceiveVoiceChange); extern "C" void k3_0076DA10(x32::Cpu& c) { k3a_0076DA10(c); }   // K3 direct target
@@ -302,3 +309,5 @@ extern "C" const x32::Fn k3a_0076D7D0 = GAME_STDCALL(Session_FindPlayerByXuid); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0076D840 = &::game::xnetwork76d7d0e::enter_76D840; extern "C" void k3_0076D840(x32::Cpu& c) { k3a_0076D840(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0076D890 = &::game::xnetwork76d7d0e::enter_76D890; extern "C" void k3_0076D890(x32::Cpu& c) { k3a_0076D890(c); }   // K3 direct target (batch 6: adapter of this module)

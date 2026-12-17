@@ -243,6 +243,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_ADC760), "auto_scene", "function_ADC760", GAME_MEMBER(function_ADC760)},
     {EXE_ROW(fn::scene::Singleton0109DBB4_Get), "auto_scene", "Singleton0109DBB4_Get", GAME_STDCALL(Singleton0109DBB4_Get)},
 };
+extern "C" const x32::Fn k3a_00ADADC0 = GAME_MEMBER(TerrainGrid_Resize); extern "C" void k3_00ADADC0(x32::Cpu& c) { k3a_00ADADC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADBF80 = GAME_MEMBER(TerrainLandscape_ReleaseTiles); extern "C" void k3_00ADBF80(x32::Cpu& c) { k3a_00ADBF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ADA420 = GAME_MEMBER(Node_AccumulateModelBox); extern "C" void k3_00ADA420(x32::Cpu& c) { k3a_00ADA420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ADA600 = GAME_REGISTERS(Aabb_BoundingSphere); extern "C" void k3_00ADA600(x32::Cpu& c) { k3a_00ADA600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ADAF50 = GAME_MEMBER(TerrainGridU16_Resize); extern "C" void k3_00ADAF50(x32::Cpu& c) { k3a_00ADAF50(c); }   // K3 direct target

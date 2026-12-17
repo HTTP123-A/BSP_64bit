@@ -163,6 +163,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_BotTask_BuildDebugString), "auto_ai", "BotTask_BuildDebugString", GAME_CDECL(BotTask_BuildDebugString)},
     {EXE_ROW(fn::ai::BotTaskRocket_DebugName), "auto_ai", "BotTaskRocket_DebugName", GAME_MEMBER(BotTaskRocket_DebugName)},
 };
+extern "C" const x32::Fn k3a_007B7E70 = GAME_CDECL(BotTask_BuildDebugString); extern "C" void k3_007B7E70(x32::Cpu& c) { k3a_007B7E70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B6A40 = GAME_MEMBER(BotTaskRocket_Construct); extern "C" void k3_007B6A40(x32::Cpu& c) { k3a_007B6A40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B6EE0 = GAME_MEMBER(StateMachine_SetCurrentState); extern "C" void k3_007B6EE0(x32::Cpu& c) { k3a_007B6EE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B7870 = GAME_MEMBER(PilotBot_OpportunisticRocketSetTarget); extern "C" void k3_007B7870(x32::Cpu& c) { k3a_007B7870(c); }   // K3 direct target

@@ -377,6 +377,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::HudMovieCameraDebugScreen_BindWidgets), "auto_menu", "HudMovieCameraDebugScreen_BindWidgets", GAME_MEMBER(HudMovieCameraDebugScreen_BindWidgets)},
     {EXE_ROW(fn::menu::HudEngineMovieScreen_Register), "auto_menu", "HudEngineMovieScreen_Register", GAME_MEMBER(HudEngineMovieScreen_Register)},
 };
+extern "C" const x32::Fn k3a_005CC170 = GAME_MEMBER(HudMovieScreen_EnsureCamera); extern "C" void k3_005CC170(x32::Cpu& c) { k3a_005CC170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C0810 = GAME_MEMBER(HudMinimapScreen_Construct); extern "C" void k3_005C0810(x32::Cpu& c) { k3a_005C0810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C3470 = GAME_MEMBER(MissionTreeScreen_FindMissionByName); extern "C" void k3_005C3470(x32::Cpu& c) { k3a_005C3470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C3BE0 = GAME_MEMBER(MissionTreeScreen_IsGroupCompleted); extern "C" void k3_005C3BE0(x32::Cpu& c) { k3a_005C3BE0(c); }   // K3 direct target
@@ -385,3 +386,4 @@ extern "C" const x32::Fn k3a_005CBCC0 = GAME_MEMBER(HudMovieScreen_HideBlackBars
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005CC5E0 = &::game::xmenu5c0810e::enter_5CC5E0; extern "C" void k3_005CC5E0(x32::Cpu& c) { k3a_005CC5E0(c); }   // K3 direct target (batch 6: adapter of this module)

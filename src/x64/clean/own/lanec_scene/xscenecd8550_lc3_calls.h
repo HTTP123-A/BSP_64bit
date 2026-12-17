@@ -17,8 +17,8 @@ inline Ref<TypeId>& g_10903D0 = global<Ref<TypeId>>(game::exe::var::data::data_1
 inline s32& g_10903D4 = global<s32>(game::exe::var::data::data_10903D4);
 inline s32& g_10903D8 = global<s32>(game::exe::var::data::data_10903D8);
 namespace exe {
-inline s32 TypeInfo_Initialize3dObject(Word self) { return call<s32>(game::exe::fn::typeInfo::initialize3dObject, self); }
-inline s32 Mit_PoolAllocator_400_32_Construct(Word self) { return call<s32>(game::exe::fn::other::Mit_PoolAllocator_400_32_Construct, self); }
+inline s32 TypeInfo_Initialize3dObject(Word self) { return callVia<s32>(k3_00B74F90, game::exe::fn::typeInfo::initialize3dObject, self); }
+inline s32 Mit_PoolAllocator_400_32_Construct(Word self) { return callVia<s32>(k3_00B90940, game::exe::fn::other::Mit_PoolAllocator_400_32_Construct, self); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }

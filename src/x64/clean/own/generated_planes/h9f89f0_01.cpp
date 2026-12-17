@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "h9f89f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9f89f0 {
 namespace {
@@ -66,6 +67,7 @@ void SquadronFreeAttackTargets_Load(SquadronFreeAttackTargets* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_SquadronFreeAttackTargets_Load), "auto_planes", "SquadronFreeAttackTargets_Load", GAME_MEMBER(SquadronFreeAttackTargets_Load)},
 };
+extern "C" const x32::Fn k3a_009F89F0 = GAME_MEMBER(SquadronFreeAttackTargets_Load); extern "C" void k3_009F89F0(x32::Cpu& c) { k3a_009F89F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -782,6 +782,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_TaggedLeaf_ReadDword0030_00ba7180), "lanec_ships", "TaggedLeaf_ReadDword0030", GAME_MEMBER(TaggedLeaf_ReadDword0030)},
     {EXE_ROW(fn::ships::CopyNativeFileStorePendingPair), "lanec_ships", "CopyNativeFileStorePendingPair", GAME_MEMBER(CopyNativeFileStorePendingPair)},
 };
+extern "C" const x32::Fn k3a_00625F50 = GAME_MEMBER(STL_StringIntMap_Subscript); extern "C" void k3_00625F50(x32::Cpu& c) { k3a_00625F50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BA7180 = GAME_MEMBER(TaggedLeaf_ReadDword0030); extern "C" void k3_00BA7180(x32::Cpu& c) { k3a_00BA7180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0058BCD0 = GAME_MEMBER(STL_MissionObjectiveTree_EraseSubtree); extern "C" void k3_0058BCD0(x32::Cpu& c) { k3a_0058BCD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0061D5C0 = GAME_REGISTERS(STL_PushHeap_Int); extern "C" void k3_0061D5C0(x32::Cpu& c) { k3a_0061D5C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0061E900 = GAME_REGISTERS(STL_Median_Int); extern "C" void k3_0061E900(x32::Cpu& c) { k3a_0061E900(c); }   // K3 direct target

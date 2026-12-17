@@ -185,6 +185,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::HudSubmarineScreen_GetScreenId), "auto_ships", "HudSubmarineScreen_GetScreenId", GAME_STDCALL(HudSubmarineScreen_GetScreenId)},
     {EXE_ROW(fn::ships::HudSubmarineScreen_Register), "auto_ships", "HudSubmarineScreen_Register", GAME_MEMBER(HudSubmarineScreen_Register)},
 };
+extern "C" const x32::Fn k3a_0064DA40 = GAME_MEMBER(HudShipView_BindUnitCamera); extern "C" void k3_0064DA40(x32::Cpu& c) { k3a_0064DA40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00650140 = GAME_MEMBER(HudSubmarineScreen_Construct); extern "C" void k3_00650140(x32::Cpu& c) { k3a_00650140(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

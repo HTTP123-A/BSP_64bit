@@ -552,6 +552,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_BotTaskDiveBomb_ConstructApproachBlock), "lanec_weapons", "BotTaskDiveBomb_ConstructApproachBlock", GAME_MEMBER(BotTaskDiveBomb_ConstructApproachBlock)},
     {EXE_ROW(fn::files::BSP_ConstructNativeFileStorePendingNode), "lanec_weapons", "ConstructNativeFileStorePendingNode", GAME_MEMBER(ConstructNativeFileStorePendingNode)},
 };
+extern "C" const x32::Fn k3a_00BE63E0 = GAME_MEMBER(ConstructNativeFileStorePendingNode); extern "C" void k3_00BE63E0(x32::Cpu& c) { k3a_00BE63E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042A910 = GAME_MEMBER(Entity_InheritRaceAndActivate); extern "C" void k3_0042A910(x32::Cpu& c) { k3a_0042A910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0047F930 = GAME_MEMBER(Record54_CopyAssign); extern "C" void k3_0047F930(x32::Cpu& c) { k3a_0047F930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004E7A40 = GAME_MEMBER(function_4E7A40); extern "C" void k3_004E7A40(x32::Cpu& c) { k3a_004E7A40(c); }   // K3 direct target

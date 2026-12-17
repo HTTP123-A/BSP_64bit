@@ -16,9 +16,9 @@ namespace exe {
 inline float Math_ClampFloatByRef(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00415620, game::exe::fn::other::BSP_Math_ClampFloatByRef, self, edx_, {a1}); }
 inline s32 AvoidZoneGroup_ZoneContainingPoint(Word self, Word a1) { return callVia<s32>(k3_004178F0, game::exe::fn::avoidZoneGroup::zoneContainingPoint, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline AvoidZoneGroup* ShipClass_NavigationGroupAtDepth(Word self, Word a1) { return callVia<AvoidZoneGroup*>(k3_0082ADA0, game::exe::fn::ship::createBody, self, {a1}); }
-inline float ShipClass_TurnCircleRadiusAtThrottle(Word self, Word a1) { return callFloat(game::exe::fn::planes::BSP_ShipClass_TurnCircleRadiusAtThrottle, self, {a1}); }
+inline float ShipClass_TurnCircleRadiusAtThrottle(Word self, Word a1) { return callFloatVia(k3_0082E960, game::exe::fn::planes::BSP_ShipClass_TurnCircleRadiusAtThrottle, self, {a1}); }
 inline float GameplayModifiers_ProductForUnit(Word self, Word a1, Word a2) { return callFloatVia(k3_008E6430, game::exe::fn::sea::modifierProduct, self, {a1, a2}); }
 }
 }

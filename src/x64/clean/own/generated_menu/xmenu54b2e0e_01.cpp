@@ -884,6 +884,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::HudIdleCameraScreen_Enter), "auto_menu", "HudIdleCameraScreen_Enter", GAME_MEMBER(HudIdleCameraScreen_Enter)},
     {EXE_ROW(fn::menu::HudIdleCameraScreen_Update), "auto_menu", "HudIdleCameraScreen_Update", GAME_MEMBER(HudIdleCameraScreen_Update)},
 };
+extern "C" const x32::Fn k3a_0054B530 = GAME_MEMBER(MainMenuCommandBar_Rebuild); extern "C" void k3_0054B530(x32::Cpu& c) { k3a_0054B530(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054B2E0 = GAME_MEMBER(TMPL_ByteVector_Insert); extern "C" void k3_0054B2E0(x32::Cpu& c) { k3a_0054B2E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054E440 = GAME_MEMBER(TutorialHint_AdvanceBasicStep); extern "C" void k3_0054E440(x32::Cpu& c) { k3a_0054E440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054E610 = GAME_MEMBER(HudHintsScreen_Dismiss); extern "C" void k3_0054E610(x32::Cpu& c) { k3a_0054E610(c); }   // K3 direct target

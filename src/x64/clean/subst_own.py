@@ -126,3 +126,25 @@ namespace ultra::luab {
 namespace {'''),
  ('adapter32\\lua_exe_adapter.h',r'reinterpret_cast<size_t\(__fastcall\*\)','reinterpret_cast<uint32_t(__fastcall*)'),
 ]
+# 17/12 the Lua bridge in the 64-bit game: the luaopen_* reach own/lua64.cpp's luaL_register straight (K3 direct calls), so the 32-bit hook on 0xA6AA00
+# never ran: no table Ultra, no sandbox. lua64.cpp now hands every luaL_register to RegisterHook through lua64_register_hook (one path, set at start;
+# the sandbox switch is read at the first library, as main.cpp line 149 did: an install line of this module cannot be made, luab::Install returns bool).
+SUBST += [
+ ('features\\luabridge.cpp',r'#include "luabridge\.h"','#include "luabridge.h"\nextern "C" void (*lua64_register_hook)(void* L, const char* libname, const void* l);   // own/lua64.cpp: called for every luaL_register'),
+ ('features\\luabridge.cpp',r'ok = HookJmp\("luab luaL_register", lua::kLuaLRegister, lua::kLuaLRegisterOrig, sizeof lua::kLuaLRegisterOrig,\s*reinterpret_cast<const void\*>\(&RegisterHook\)\);',
+  'ok = lua64_register_hook != nullptr;   // x64: set at start (Hook64 below)'),
+ ('features\\luabridge.cpp',r'void Sandbox\(\) \{ g_sandbox = true; \}','''void Sandbox() { g_sandbox = true; }
+namespace {
+void Hook64(void* L, const char* libname, const void* l) {   // x64: own/lua64.cpp calls this for every luaL_register of the game's Lua
+    static const bool once = [] {
+        if (IniInt("lua", "sandbox", 1)) g_sandbox = true;
+        Log("luab: every luaL_register of the 64-bit Lua goes through the bridge (%d Ultra functions); lua sandbox: %s", g_n,
+            g_sandbox ? "ON (os.execute, os.exit, io.popen, package.loadlib blocked)" : "off ([lua] sandbox=0)");
+        return true;
+    }();
+    (void)once;
+    RegisterHook(static_cast<lua::State*>(L), libname, static_cast<const lua::Reg*>(l));
+}
+const bool g_hook64 = (lua64_register_hook = &Hook64, true);
+}  // namespace'''),
+]

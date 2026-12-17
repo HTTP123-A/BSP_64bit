@@ -46,8 +46,25 @@ template <int COLOUR, class KEY, u32 LINK> Inserted* insertUnique(TreeObject* tr
     out->isNew = 1;
     return out;
 }
-// The place given as a hint only saved time: there is one place for a new element, so the search from the root finds the same.
-template <int COLOUR, class KEY, u32 LINK> TreeSpot* insertHint(TreeObject* tree, TreeSpot* out, TreeObject*, TreeNode*, const KEY* element) {
+// insert(hint, element) as the exe (std::_Tree::insert(where, value) of MSVC 2008, e.g. 572B00): an empty tree, or a hint the new element fits
+// next to, links it there at once without comparing with the rest; anything else is the plain insertUnique. With a sound tree both give the same
+// place; the exe's way is kept because the game also calls it on a tree whose count says 0 or with a hint that is off (fault sim B10.58).
+template <int COLOUR, class KEY, u32 LINK> TreeSpot* insertHint(TreeObject* tree, TreeSpot* out, TreeObject*, TreeNode* hint, const KEY* element) {
+    const auto linkAt = [&](bool toLeft, TreeNode* parent) { TreeSpot spot; *out = *call<TreeSpot*>(LINK, tree, {&spot, toLeft, parent, element}); return out; };
+    TreeNode* const end = tree->end.get();
+    if (tree->count == 0) return linkAt(true, end);
+    if (hint == end->left.get()) {                                        // at the first element: the new one goes before it
+        if (Less<KEY>::is(*element, *elementOf<KEY>(hint))) return linkAt(true, hint);
+    } else if (hint == end) {                                             // at the end: the new one goes behind the last
+        TreeNode* const last = end->right.get();
+        if (Less<KEY>::is(*elementOf<KEY>(last), *element)) return linkAt(false, last);
+    } else if (Less<KEY>::is(*element, *elementOf<KEY>(hint))) {          // between the one before the hint and the hint
+        TreeNode* const before = previousOf<COLOUR>(hint);
+        if (Less<KEY>::is(*elementOf<KEY>(before), *element)) return isEnd<COLOUR>(before->right.get()) ? linkAt(false, before) : linkAt(true, hint);
+    } else if (Less<KEY>::is(*elementOf<KEY>(hint), *element)) {          // between the hint and the one after it
+        TreeNode* const after = nextOf<COLOUR>(hint);
+        if (after == end || Less<KEY>::is(*element, *elementOf<KEY>(after))) return isEnd<COLOUR>(hint->right.get()) ? linkAt(false, hint) : linkAt(true, after);
+    }
     Inserted inserted;
     *out = insertUnique<COLOUR, KEY, LINK>(tree, &inserted, element)->spot;
     return out;

@@ -17,7 +17,7 @@ inline NumberList& g_E19738 = global<NumberList>(game::exe::var::data::data_E197
 inline NumberList& g_E19748 = global<NumberList>(game::exe::var::data::data_E19748);
 inline NumberList& g_E19758 = global<NumberList>(game::exe::var::data::data_E19758);
 namespace exe {
-inline s32 STL_BitIterator_Advance(Word self, Word count) { return call<s32>(game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {count}); }
+inline s32 STL_BitIterator_Advance(Word self, Word count) { return callVia<s32>(k3_0048D3B0, game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {count}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word kind) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {kind}); }
 inline s32 SessionTransport_BroadcastExcept(Word self, Word message, Word peer) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {message, peer}); }
 }

@@ -58,6 +58,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::fn_822460), "auto_ships", "function_822460", GAME_MEMBER(function_822460)},
     {EXE_ROW(fn::ships::BSP_ShipIndexedPointArray_ReserveCapacity), "auto_ships", "ShipIndexedPointArray_ReserveCapacity", GAME_MEMBER(ShipIndexedPointArray_ReserveCapacity)},
 };
+extern "C" const x32::Fn k3a_00829180 = GAME_MEMBER(ShipIndexedPointArray_ReserveCapacity); extern "C" void k3_00829180(x32::Cpu& c) { k3a_00829180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00822460 = GAME_MEMBER(function_822460); extern "C" void k3_00822460(x32::Cpu& c) { k3a_00822460(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

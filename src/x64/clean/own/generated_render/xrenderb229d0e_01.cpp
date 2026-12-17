@@ -261,6 +261,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_HardwareLayoutPair_Copy), "auto_render", "HardwareLayoutPair_Copy", GAME_MEMBER(HardwareLayoutPair_Copy)},
     {EXE_ROW(fn::render::BSP_RendererSingletonSubobject_Construct), "auto_render", "RendererSingletonSubobject_Construct", GAME_MEMBER(RendererSingletonSubobject_Construct)},
 };
+extern "C" const x32::Fn k3a_00B229D0 = GAME_MEMBER(RendererRecords24_Reserve); extern "C" void k3_00B229D0(x32::Cpu& c) { k3a_00B229D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B23120 = GAME_MEMBER(RendererCapabilityRecords_Resize); extern "C" void k3_00B23120(x32::Cpu& c) { k3a_00B23120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B22A70 = GAME_MEMBER(RendererRecords40_Reserve); extern "C" void k3_00B22A70(x32::Cpu& c) { k3a_00B22A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B256F0 = GAME_MEMBER(RendererRecords20_PushBack); extern "C" void k3_00B256F0(x32::Cpu& c) { k3a_00B256F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B25750 = GAME_MEMBER(RendererRecords24_Append); extern "C" void k3_00B25750(x32::Cpu& c) { k3a_00B25750(c); }   // K3 direct target

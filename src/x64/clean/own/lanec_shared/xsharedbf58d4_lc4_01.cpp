@@ -1,6 +1,7 @@
 // xsharedbf58d4_lc4_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsharedbf58d4_lc4_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsharedbf58d4_lc4 {
@@ -139,3 +140,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BF8F6E = &::game::xsharedbf58d4_lc4::enter_BF8F6E; extern "C" void k3_00BF8F6E(x32::Cpu& c) { k3a_00BF8F6E(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -10,7 +10,22 @@ namespace weapons::missile {
 // (the rocket + 310h), owner / target = numbers of the units (Actor+174h, their key in Lua's thisTable); target 0 = none.
 // Any thread: it only leaves the launch in the inbox (shot_inbox.h); the fixed step's thread enters it in the list.
 // outOfRange: the local player's own shot that missile_reach.h says cannot reach its target: "OUT OF RANGE" on the HUD, the shot still flies.
-void launched(uint32_t flight, int32_t ownerNumber, int32_t targetNumber, bool outOfRange = false);
+// ordered: the local player's own trigger; its target is kept. Any other ship missile takes the salvo plan's target at its launch tick
+// (missile_host.h queuedShipTarget / pickShipTarget), and the list keeps that target (the side's "missiles in flight" per target).
+void launched(uint32_t flight, int32_t ownerNumber, int32_t targetNumber, bool outOfRange = false, bool ordered = false, bool sam = false,
+              int32_t side = -1);
+// how many Missile shots of unit `ownerNumber` are guided now, SAMs or the others (shared/salvo_plan.h: a ship guides at most 4 anti-ship
+// missiles and 2 SAMs at once; gun_fire.h fire refuses the next one of its AI): the list and the launches still in the inbox, by what
+// launched() was told (no rocket memory is read: a rocket may end on another thread). Any thread.
+int guidedBy(int32_t ownerNumber, bool sam);
+// does some target in reach of this ship's `vehicle` still need an anti-ship missile? (shared/salvo_plan.h: W - C summed over the
+// targets, less the side's missiles still in their cells; missile_host.h planTargets on the Lua thread). Any thread: it answers from
+// what the fixed step worked out at most half a second ago; a ship asked for the first time gets false (it holds one step).
+// A SAM: true while the ship guides fewer SAMs than SmartFc.ships[its class].midcourse (missile_host.h samCapOf; salvo_plan.h
+// kSamPerShip when the class has no row or FC is off): one number for the FC channels and this gate.
+bool shipHasRoom(int32_t ownerNumber, int32_t vehicle);
+// Ultra.SalvoRoom(ship, missileClass) -> n (registered by msl_step.cpp): the salvo's size, from the same plan
+int luaSalvoRoom(ultra::lua::State* L);
 // the rocket's air step (rocket_step.cpp, on a FrameJobPool worker), after the game's motor and homing: a Missile shot asks for one tick
 // of its guidance; the fixed step's thread runs it after all job waves (FixedStepCallbackList 874DE0). Never Lua here.
 void afterAirStep(uint32_t rocket, float seconds);

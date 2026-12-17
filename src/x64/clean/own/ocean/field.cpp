@@ -1,5 +1,6 @@
 // field.cpp - the sea of every frame: the waves at this moment, where the picture's corners meet the water, rings of splashes, the numbers the shaders read.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 
 namespace game::ocean {
@@ -123,6 +124,7 @@ x32::Rep rows[] = {
     {0xB9E4A0, "ocean_field", "removeRing", GAME_MEMBER(removeRing)},
     {0x78C890, "ocean_field", "sampleHeight", GAME_MEMBER(sampleHeight)},
 };
+extern "C" const x32::Fn k3a_0078C890 = GAME_MEMBER(sampleHeight); extern "C" void k3_0078C890(x32::Cpu& c) { k3a_0078C890(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 

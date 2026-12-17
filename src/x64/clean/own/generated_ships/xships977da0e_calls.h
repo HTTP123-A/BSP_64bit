@@ -22,14 +22,14 @@ inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, game::exe::fn::other::BSP_NativeString_Append, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline Object_16* function_96BA00() { return callVia<Object_16*>(k3_0096BA00, game::exe::fn::other::fn_96BA00, 0); }
 inline Object_17* function_96BA50() { return callVia<Object_17*>(k3_0096BA50, game::exe::fn::other::fn_96BA50, 0); }
-inline s32 MessageWarning_ConstructWithId(Word self, Word a1) { return call<s32>(game::exe::fn::mission::makeTextWarning, self, {a1}); }
-inline s32 WarningManager_Report(Word self, Word a1) { return call<s32>(game::exe::fn::mission::reportWarning, self, {a1}); }
+inline s32 MessageWarning_ConstructWithId(Word self, Word a1) { return callVia<s32>(k3_00975AC0, game::exe::fn::mission::makeTextWarning, self, {a1}); }
+inline s32 WarningManager_Report(Word self, Word a1) { return callVia<s32>(k3_009763E0, game::exe::fn::mission::reportWarning, self, {a1}); }
 }
 }

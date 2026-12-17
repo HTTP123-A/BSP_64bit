@@ -123,6 +123,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage83_MatchesType), "auto_network", "SessionMessage83_MatchesType", GAME_STDCALL(SessionMessage83_MatchesType)},
     {EXE_ROW(fn::network::SessionMessage83_Write), "auto_network", "SessionMessage83_Write", GAME_MEMBER(SessionMessage83_Write)},
 };
+extern "C" const x32::Fn k3a_00451E50 = GAME_MEMBER(SessionMessage_StartDialog_Apply); extern "C" void k3_00451E50(x32::Cpu& c) { k3a_00451E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00464710 = GAME_MEMBER(SessionMessage7B_Construct); extern "C" void k3_00464710(x32::Cpu& c) { k3a_00464710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B44F0 = GAME_MEMBER(XenonSystemManager_IsSignedIntoLive); extern "C" void k3_004B44F0(x32::Cpu& c) { k3a_004B44F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B4E60 = GAME_MEMBER(function_4B4E60); extern "C" void k3_004B4E60(x32::Cpu& c) { k3a_004B4E60(c); }   // K3 direct target

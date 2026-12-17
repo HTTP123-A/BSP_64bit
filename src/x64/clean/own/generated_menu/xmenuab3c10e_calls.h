@@ -11,7 +11,7 @@ constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;
 inline Ref<Object_18>& g_F8D394 = global<Ref<Object_18>>(game::exe::var::mission::renderer);
 namespace exe {
 inline s32 GuiWidget_VisitChildPaths(Word self, Word a1) { return callVia<s32>(k3_00AAA0F0, game::exe::fn::hud::BSP_GuiWidget_VisitChildPaths, self, {a1}); }
-inline s32 GuiTextureRef_Release(Word self) { return call<s32>(game::exe::fn::render::BSP_GuiTextureRef_Release_00ab3280, self); }
+inline s32 GuiTextureRef_Release(Word self) { return callVia<s32>(k3_00AB3280, game::exe::fn::render::BSP_GuiTextureRef_Release_00ab3280, self); }
 inline s32 GuiIcon_ApplyDelayedTexture(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AB3840, game::exe::fn::render::BSP_GuiIcon_ApplyDelayedTexture, self, {a1, a2, a3}); }
 inline GuiRecord40* GuiRecord40_Assign(Word self, Word a1) { return callVia<GuiRecord40*>(k3_00AB3C10, game::exe::fn::hud::BSP_GuiRecord40_Assign, self, {a1}); }
 inline GuiNamedValue* GuiNamedValue_CopyConstruct(Word self, Word a1) { return callVia<GuiNamedValue*>(k3_00AB4690, game::exe::fn::hud::BSP_GuiNamedValue_CopyConstruct, self, {a1}); }
@@ -24,12 +24,12 @@ inline FileStore* FileStoreFactory_GetOrCreate(Word self) { return callVia<FileS
 inline Object_6* operator_new(Word a1) { return call<Object_6*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return callVia<String*>(k3_004263B0, game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
 inline FileStoreFactory* FileStoreFactory_GetSingleton(Word self) { return callVia<FileStoreFactory*>(k3_004FC150, game::exe::fn::menu::files, self); }
 }
 }

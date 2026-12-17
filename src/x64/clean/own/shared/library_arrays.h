@@ -44,10 +44,15 @@ template <int SIZE> void insertPlain(VectorObject* vector, VectorObject*, u8* at
     setRef(vector->limit, larger + room);
 }
 // INSERT = the game's insertPlain or a relative of it for elements with a life of their own
+#include "library_insert_sizes.inc"
+// as the exe (4206A0): the place is kept as an element index, (where - first) / SIZE rounded toward 0, and 0 when the vector holds no whole element
 template <u32 INSERT> VectorSpot* insertOne(VectorObject* vector, VectorSpot* out, VectorObject* owner, u8* at, const void* value) {
-    const u32 front = vector->bytes() != 0 ? addressOf(at) - vector->first.address : 0;
+    constexpr s32 kSize = static_cast<s32>(insertOneSize(INSERT));
+    const u32 first = vector->first.address;
+    const s32 index = first && static_cast<s32>(vector->last.address - first) / kSize != 0 ? static_cast<s32>(addressOf(at) - first) / kSize : 0;
     call(INSERT, vector, {owner, at, 1, value});
-    return answer(out, vector, vector->first.get() + front);
+    Ref<u8> place; place.address = vector->first.address + static_cast<u32>(index * kSize);
+    return answer(out, vector, place.get());
 }
 template <u32 INSERT_ONE> void appendSlow(VectorObject* vector, const void* value) {
     VectorSpot ignored;
@@ -73,10 +78,10 @@ template <int SIZE, u32 INSERT, u32 ERASE> void resize(VectorObject* vector, u32
     }
 }
 inline VectorSpot* erasePlain(VectorObject* vector, VectorSpot* out, VectorObject* owner, u8* from, VectorObject*, u8* to) {
-    if (from != to) {
-        const u32 behind = vector->last.address - addressOf(to);
-        std::memmove(from, to, behind);
-        setRef(vector->last, from + behind);
+    if (from != to) {                                                     // as the exe (4685A0): the bytes behind are counted signed; none to move when to is past the end
+        const s32 behind = (static_cast<s32>(vector->last.address - addressOf(to)) >> 2) * 4;   // all 31 rows are 4-byte elements: whole elements only
+        if (behind > 0 && from && to) std::memmove(from, to, static_cast<size_t>(behind));   // the exe's _memmove_s (BF67A7) copies nothing to or from 0
+        vector->last.address = addressOf(from) + static_cast<u32>(behind);
     }
     return answer(out, owner, from);
 }
@@ -107,10 +112,10 @@ template <int SIZE> void fillRange(u8* from, u8* to, const u8* item) {
 // elements with a copy function of their own: COPY makes one out of raw memory
 // (the last three arguments are of no use, but the functions take them from the stack)
 template <int SIZE, u32 COPY> void fillByCopy(u8* to, u32 count, const void* item, u32, u32, u32) {
-    for (; count > 0; --count, to += SIZE) call(COPY, to, {item});
+    for (; count > 0; --count, to += SIZE) if (to) call(COPY, to, {item});   // placement new: nothing made at address 0 (exe 44ADDC)
 }
 template <int SIZE, u32 COPY> u8* copyByCopy(const u8* from, const u8* to, u8* out, u32, u32, u32) {
-    for (; from != to; from += SIZE, out += SIZE) call(COPY, out, {from});
+    for (; from != to; from += SIZE, out += SIZE) if (out) call(COPY, out, {from});   // placement new: nothing made at address 0 (exe 44ADDC)
     return out;
 }
 // the compiler's steps in between, which only hand the arguments on

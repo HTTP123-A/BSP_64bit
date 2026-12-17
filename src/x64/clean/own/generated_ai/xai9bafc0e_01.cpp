@@ -127,6 +127,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskLeaveAlone_GetName), "auto_ai", "BotTaskLeaveAlone_GetName", GAME_STDCALL(BotTaskLeaveAlone_GetName)},
     {EXE_ROW(fn::ai::BSP_BotTaskLeaveAlone_ConstructFromStream), "auto_ai", "BotTaskLeaveAlone_ConstructFromStream", GAME_MEMBER(BotTaskLeaveAlone_ConstructFromStream)},
 };
+extern "C" const x32::Fn k3a_009BAFC0 = GAME_MEMBER(BotTaskPullUp_Construct); extern "C" void k3_009BAFC0(x32::Cpu& c) { k3a_009BAFC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BB180 = GAME_MEMBER(BotTaskPullUp_ConstructFromStream); extern "C" void k3_009BB180(x32::Cpu& c) { k3a_009BB180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BB2F0 = GAME_MEMBER(BotTaskTightTurn_ConstructFromStream); extern "C" void k3_009BB2F0(x32::Cpu& c) { k3a_009BB2F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BB710 = GAME_MEMBER(BotTaskLeaveAlone_ConstructFromStream); extern "C" void k3_009BB710(x32::Cpu& c) { k3a_009BB710(c); }   // K3 direct target

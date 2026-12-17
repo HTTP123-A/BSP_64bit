@@ -17,7 +17,7 @@ inline StringBuilder* StringBuilder_AppendCString(Word self, Word ebx_, Word a1)
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline float Math_TangentX87Float(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_TangentX87Float, 0, {a1}); }
+inline float Math_TangentX87Float(Word a1) { return callFloatVia(k3_00412E20, game::exe::fn::other::BSP_Math_TangentX87Float, 0, {a1}); }
 inline s32 STL_ByteVector_ResizeFill(Word self, Word a1, Word a2) { return callVia<s32>(k3_004219A0, game::exe::fn::other::STL_ByteVector_ResizeFill_004219A0, self, {a1, a2}); }
 inline s32 TerrainGridLayer_SetDimension(Word self, Word a1) { return callVia<s32>(k3_00423960, game::exe::fn::ocean::BSP_TerrainGridLayer_SetDimension, self, {a1}); }
 inline s32 StringBuilder_Destroy(Word self) { return callVia<s32>(k3_00425F80, game::exe::fn::other::BSP_StringBuilder_Destroy, self); }

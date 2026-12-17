@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "ha3e000_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha3e000 {
 namespace {
@@ -138,6 +139,7 @@ void cNetworkServer_HandlePacket(BSP* self, Object_3* object, s32 arg2, s32 arg3
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_cNetworkServer_HandlePacket), "auto_network", "cNetworkServer_HandlePacket", GAME_MEMBER(cNetworkServer_HandlePacket)},
 };
+extern "C" const x32::Fn k3a_00A3E000 = GAME_MEMBER(cNetworkServer_HandlePacket); extern "C" void k3_00A3E000(x32::Cpu& c) { k3a_00A3E000(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

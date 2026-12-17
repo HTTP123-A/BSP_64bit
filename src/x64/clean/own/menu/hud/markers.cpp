@@ -1,5 +1,6 @@
 // markers.cpp - the marks that the HUD draws around units: a box around a unit in view, an arrow at the edge of the screen for the others, with name, distance and health.
 #include "marker_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -248,3 +249,5 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu
+extern "C" const x32::Fn k3a_0063A6C0 = &x32::FnT<decltype(&::menu::boundsOnScreen)>::adapt<x32::CC_THISCALL, &::menu::boundsOnScreen>; extern "C" void k3_0063A6C0(x32::Cpu& c) { k3a_0063A6C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006407A0 = &x32::FnT<decltype(&::menu::nextMarker)>::adapt<x32::CC_THISCALL, &::menu::nextMarker>; extern "C" void k3_006407A0(x32::Cpu& c) { k3a_006407A0(c); }   // K3 direct target (batch 6: adapter of this module)

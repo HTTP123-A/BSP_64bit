@@ -14,13 +14,13 @@ inline Ref<Session>& g_session = global<Ref<Session>>(game::exe::var::networkSes
 namespace exe {
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(game::exe::fn::mission::promptScreen, self); }
-inline bool ParticipantSlot_IsActive(Word self) { return call<bool>(game::exe::fn::other::BSP_ParticipantSlot_IsActive, self); }
+inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return callVia<MenuPromptScreen*>(k3_00425D10, game::exe::fn::mission::promptScreen, self); }
+inline bool ParticipantSlot_IsActive(Word self) { return callVia<bool>(k3_004B5530, game::exe::fn::other::BSP_ParticipantSlot_IsActive, self); }
 inline s32 Game_CountActiveParticipantsBySide(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BB770, game::exe::fn::other::BSP_Game_CountActiveParticipantsBySide, self, {a1, a2}); }
 inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
-inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(game::exe::fn::units::endScene, self, {a1}); }
+inline s32 Game_EndScene(Word self, Word a1) { return callVia<s32>(k3_004D7970, game::exe::fn::units::endScene, self, {a1}); }
 inline s32 MenuPromptScreen_DismissAll(Word self) { return callVia<s32>(k3_00530650, game::exe::fn::hud::BSP_MenuPromptScreen_DismissAll, self); }
 inline s32 NarrativeList_ReplaceAll(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00734E50, game::exe::fn::narrativeList::replaceAll, self, {a1, a2, a3}); }
-inline s32 WarningManager_DispatchSurrenderChannel(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_WarningManager_DispatchSurrenderChannel, self, {a1}); }
+inline s32 WarningManager_DispatchSurrenderChannel(Word self, Word a1) { return callVia<s32>(k3_00982990, game::exe::fn::render::BSP_WarningManager_DispatchSurrenderChannel, self, {a1}); }
 }
 }

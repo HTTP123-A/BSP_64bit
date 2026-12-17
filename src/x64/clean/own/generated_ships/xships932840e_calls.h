@@ -18,6 +18,6 @@ inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(g
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 function_9316F0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009316F0, game::exe::fn::ships::fn_9316F0, self, edx_, {a1, a2}); }
 inline s32 function_931760(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00931760, game::exe::fn::ships::fn_931760, self, edx_, {a1, a2}); }
-inline s32 UnitController_BuildSubObjectsAndHullBody(Word self) { return call<s32>(game::exe::fn::ships::BSP_UnitController_BuildSubObjectsAndHullBody, self); }
+inline s32 UnitController_BuildSubObjectsAndHullBody(Word self) { return callVia<s32>(k3_00937C90, game::exe::fn::ships::BSP_UnitController_BuildSubObjectsAndHullBody, self); }
 }
 }

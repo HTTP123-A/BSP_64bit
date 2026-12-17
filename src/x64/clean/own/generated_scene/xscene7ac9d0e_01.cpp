@@ -173,3 +173,4 @@ extern "C" const x32::Fn k3a_007AC9D0 = GAME_MEMBER(Entity_PathInterfaceForKind)
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007AD330 = &::game::xscene7ac9d0e::enter_7AD330; extern "C" void k3_007AD330(x32::Cpu& c) { k3a_007AD330(c); }   // K3 direct target (batch 6: adapter of this module)

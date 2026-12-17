@@ -373,6 +373,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::ParticleParameterBuilder_ReleaseKeys), "lanec_scene", "ParticleParameterBuilder_ReleaseKeys", GAME_MEMBER(ParticleParameterBuilder_ReleaseKeys)},
     {EXE_ROW(fn::files::BSP_ResourceNameTree_ConstructNode), "lanec_scene", "ResourceNameTree_ConstructNode", GAME_MEMBER(ResourceNameTree_ConstructNode)},
 };
+extern "C" const x32::Fn k3a_00726B10 = GAME_REGISTERS(STL_UninitFillN_GeomMeshElements); extern "C" void k3_00726B10(x32::Cpu& c) { k3a_00726B10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7F220 = GAME_MEMBER(ResourceNameTree_ConstructNode); extern "C" void k3_00B7F220(x32::Cpu& c) { k3a_00B7F220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004E7BB0 = GAME_MEMBER(SoundSampleReference_Assign); extern "C" void k3_004E7BB0(x32::Cpu& c) { k3a_004E7BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054D4C0 = GAME_MEMBER(VoiceSoundReference_Assign); extern "C" void k3_0054D4C0(x32::Cpu& c) { k3a_0054D4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0058AAC0 = GAME_MEMBER(STL_VectorU16_CopyConstruct); extern "C" void k3_0058AAC0(x32::Cpu& c) { k3a_0058AAC0(c); }   // K3 direct target

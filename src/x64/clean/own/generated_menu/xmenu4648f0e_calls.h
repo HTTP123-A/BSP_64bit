@@ -25,10 +25,10 @@ inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
 inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 inline u16& g_F876B8 = global<u16>(game::exe::var::pictureParity);
 namespace exe {
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline MovieCameraTrack* MovieCameraTrack_AddShake(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<MovieCameraTrack*>(game::exe::fn::camera::BSP_MovieCameraTrack_AddShake, self, {a1, a2, a3, a4, a5, a6}); }
+inline MovieCameraTrack* MovieCameraTrack_AddShake(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<MovieCameraTrack*>(k3_0045AF70, game::exe::fn::camera::BSP_MovieCameraTrack_AddShake, self, {a1, a2, a3, a4, a5, a6}); }
 inline MovieCameraTrack* EngineMovie_FindCameraTrack(Word self) { return callVia<MovieCameraTrack*>(k3_0045DCA0, game::exe::fn::planes::BSP_EngineMovie_FindCameraTrack, self); }
 inline s32 HudEngineMovieScreen_ShowBlackBars(Word self) { return callVia<s32>(k3_005CB0F0, game::exe::fn::hudEngineMovieScreen::showBlackBars, self); }
 inline s32 HudEngineMovieScreen_HideBlackBars(Word self) { return callVia<s32>(k3_005CB130, game::exe::fn::hudEngineMovieScreen::hideBlackBars, self); }

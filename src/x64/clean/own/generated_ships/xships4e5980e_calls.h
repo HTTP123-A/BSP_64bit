@@ -19,7 +19,7 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 function_4E7A10() { return callVia<s32>(k3_004E7A10, game::exe::fn::other::fn_4E7A10, 0); }
 inline s32 SceneUnit_RegisterLaunchStock(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_SceneUnit_RegisterLaunchStock, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 LandingPoint_Destruct(Word self) { return call<s32>(game::exe::fn::planes::BSP_LandingPoint_Destruct, self); }
+inline s32 LandingPoint_Destruct(Word self) { return callVia<s32>(k3_006ACB40, game::exe::fn::planes::BSP_LandingPoint_Destruct, self); }
 inline s32 AirOps_RegisterPartyPlaneStock(Word self) { return callVia<s32>(k3_006BCF40, game::exe::fn::planes::BSP_AirOps_RegisterPartyPlaneStock, self); }
 inline s32 GameEntity_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00928630, game::exe::fn::units::constructEntity, self, {a1, a2}); }
 }

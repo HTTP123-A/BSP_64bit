@@ -60,8 +60,8 @@ inline SceneEntity* function_47BBA0(Word a1) { return callVia<SceneEntity*>(k3_0
 inline s32 RetainedReference_Assign(Word self, Word a1) { return callVia<s32>(k3_004845D0, game::exe::fn::effect::keepEffect, self, {a1}); }
 inline s32 SceneEntity_SetName(Word self, Word a1) { return callVia<s32>(k3_0048D6C0, game::exe::fn::other::BSP_SceneEntity_SetName, self, {a1}); }
 inline s32 WreckClass_GetOrCreateActivated(Word self) { return callVia<s32>(k3_004B3F10, game::exe::fn::other::BSP_WreckClass_GetOrCreateActivated, self); }
-inline Object_36* InputManager_GetSingleton(Word self) { return call<Object_36*>(game::exe::fn::input::get, self); }
-inline bool InputAction_WasPressedThisFrame(Word a1) { return call<bool>(game::exe::fn::input::actionPressed, 0, {a1}); }
+inline Object_36* InputManager_GetSingleton(Word self) { return callVia<Object_36*>(k3_004BEC00, game::exe::fn::input::get, self); }
+inline bool InputAction_WasPressedThisFrame(Word a1) { return callVia<bool>(k3_004C43C0, game::exe::fn::input::actionPressed, 0, {a1}); }
 inline s32 Color_LinearizeRgbGamma22(Word self) { return callVia<s32>(k3_004E5C00, game::exe::fn::render::BSP_Color_LinearizeRgbGamma22, self); }
 inline s32 SceneUnit_PlaceOrDefer(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004F04C0, game::exe::fn::other::BSP_SceneUnit_PlaceOrDefer, self, edx_, {a1, a2}); }
 inline Object_15* function_53D300(Word self, Word a1) { return callVia<Object_15*>(k3_0053D300, game::exe::fn::effects::fn_53D300, self, {a1}); }
@@ -70,9 +70,9 @@ inline s32 FreeCameraEffectEntry_Destruct(Word self) { return callVia<s32>(k3_00
 inline FreeCameraEffectEntry* FreeCameraEffectEntry_CopyConstruct(Word self, Word a1) { return callVia<FreeCameraEffectEntry*>(k3_0053E030, game::exe::fn::camera::BSP_FreeCameraEffectEntry_CopyConstruct, self, {a1}); }
 inline Object_25* function_53E890(Word a1, Word a2, Word a3) { return callVia<Object_25*>(k3_0053E890, game::exe::fn::effects::fn_53E890, 0, {a1, a2, a3}); }
 inline s32 function_53E930(Word self, Word a1) { return callVia<s32>(k3_0053E930, game::exe::fn::other::fn_53E930, self, {a1}); }
-inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return call<s32>(game::exe::fn::math::makeSquare, self); }
-inline s32 Effect_UpdateChildren(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_Effect_UpdateChildren, self, {a1, a2}); }
-inline s32 PointEffect_CreateFromMatrix(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::effect::startAtMatrix, self, edx_, {a1, a2, a3, a4}); }
+inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return callVia<s32>(k3_0085DC80, game::exe::fn::math::makeSquare, self); }
+inline s32 Effect_UpdateChildren(Word self, Word a1, Word a2) { return callVia<s32>(k3_00867790, game::exe::fn::other::BSP_Effect_UpdateChildren, self, {a1, a2}); }
+inline s32 PointEffect_CreateFromMatrix(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00868420, game::exe::fn::effect::startAtMatrix, self, edx_, {a1, a2, a3, a4}); }
 inline Ref<Object_21>* EffectHandle_AcquireByName(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_21>*>(k3_00871BA0, game::exe::fn::other::BSP_EffectHandle_AcquireByName, self, edx_, {a1}); }
 inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
 inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }

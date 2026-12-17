@@ -408,6 +408,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shipyard::changeSlotClass), "auto_ships", "Shipyard_ChangeSlotClass", GAME_MEMBER(Shipyard_ChangeSlotClass)},
     {EXE_ROW(fn::ships::BSP_Shipyard_CreateLaunchedUnit), "auto_ships", "Shipyard_CreateLaunchedUnit", GAME_MEMBER(Shipyard_CreateLaunchedUnit)},
 };
+extern "C" const x32::Fn k3a_00844FC0 = GAME_MEMBER(Shipyard_CreateLaunchedUnit); extern "C" void k3_00844FC0(x32::Cpu& c) { k3a_00844FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008434D0 = GAME_MEMBER(Shipyard_CountIdleSlots); extern "C" void k3_008434D0(x32::Cpu& c) { k3a_008434D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

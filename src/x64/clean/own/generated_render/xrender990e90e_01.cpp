@@ -485,6 +485,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_DirectionalShadow_FitSingleView_Provisional), "auto_render", "DirectionalShadow_FitSingleView_Provisional", GAME_MEMBER(DirectionalShadow_FitSingleView_Provisional)},
     {EXE_ROW(fn::render::ShadowJob_Secondary_DeletingDestructor), "auto_render", "ShadowJob_Secondary_DeletingDestructor", GAME_MEMBER(ShadowJob_Secondary_DeletingDestructor)},
 };
+extern "C" const x32::Fn k3a_00991A90 = GAME_MEMBER(std_basic_istream_Ipfx); extern "C" void k3_00991A90(x32::Cpu& c) { k3a_00991A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8AEB0 = GAME_MEMBER(DirectionalShadow_FitSingleView_Provisional); extern "C" void k3_00A8AEB0(x32::Cpu& c) { k3a_00A8AEB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00990F90 = GAME_CDECL(std_ctype_char_Getcat); extern "C" void k3_00990F90(x32::Cpu& c) { k3a_00990F90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8A980 = GAME_MEMBER(ShadowTargetExtents_Construct); extern "C" void k3_00A8A980(x32::Cpu& c) { k3a_00A8A980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8A9D0 = GAME_MEMBER(ShadowTargetExtents_Destroy); extern "C" void k3_00A8A9D0(x32::Cpu& c) { k3a_00A8A9D0(c); }   // K3 direct target

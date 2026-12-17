@@ -28,12 +28,12 @@ constexpr u32 kText_primaryObjectives = game::exe::var::text::primaryObjectives;
 constexpr u32 kText_secondaryObjectives = game::exe::var::text::secondaryObjectives;   // "secondaryObjectives"
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 function_4F02E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_4F02E0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_4F02E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004F02E0, game::exe::fn::other::fn_4F02E0, self, {a1, a2, a3, a4, a5}); }
 inline Object_2* function_5536A0(Word self) { return callVia<Object_2*>(k3_005536A0, game::exe::fn::other::fn_5536A0, self); }
 inline Object_2* function_555060(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Object_2*>(k3_00555060, game::exe::fn::script::fn_555060, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_556D50() { return callVia<s32>(k3_00556D50, game::exe::fn::camera_and_input::fn_556D50, 0); }
 inline s32 function_5765A0(Word self, Word a1) { return callVia<s32>(k3_005765A0, game::exe::fn::script::fn_5765A0, self, {a1}); }
 inline s32 MissionTree_ReadStringVector(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_005C5860, game::exe::fn::script::BSP_MissionTree_ReadStringVector, self, {a1, a2, a3}); }
-inline s32 MissionRecord_Assign_Provisional(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionRecord_Assign_Provisional, self, {a1}); }
+inline s32 MissionRecord_Assign_Provisional(Word self, Word a1) { return callVia<s32>(k3_005C7B80, game::exe::fn::script::BSP_MissionRecord_Assign_Provisional, self, {a1}); }
 }
 }

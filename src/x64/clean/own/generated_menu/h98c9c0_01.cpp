@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h98c9c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h98c9c0 {
 namespace {
@@ -100,6 +101,7 @@ bool HardwareInfo_DescribeOsVersion(HardwareInfo* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_HardwareInfo_DescribeOsVersion), "auto_menu", "HardwareInfo_DescribeOsVersion", GAME_MEMBER(HardwareInfo_DescribeOsVersion)},
 };
+extern "C" const x32::Fn k3a_0098C9C0 = GAME_MEMBER(HardwareInfo_DescribeOsVersion); extern "C" void k3_0098C9C0(x32::Cpu& c) { k3a_0098C9C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

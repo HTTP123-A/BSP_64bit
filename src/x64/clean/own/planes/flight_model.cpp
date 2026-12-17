@@ -74,11 +74,15 @@ void moveStep(Dynamics* d, float seconds, const Matrix* world, const Matrix* inv
 
     if (d->heldSeconds > 0.0f) turnToHeldDirection(d, toLocal);
     d->worldVelocity = toWorld.apply(d->velocity);
-    const float speed = length(d->velocity);
-    if (d->slidesAlong && d->worldVelocity.y >= -0.001f && speed > 3.0f) {   // ? climbs no more, but keeps its speed
-        d->velocity.y -= speed * 0.1f;
-        d->velocity = quiet(unit(d->velocity) * speed, kNoSpeed);
-        d->worldVelocity = toWorld.apply(d->velocity);
+    if (d->slidesAlong && d->worldVelocity.y >= -0.001f) {                   // ? climbs no more, but keeps its speed (as the exe, 7D8CE9)
+        const Vec3& v = d->velocity;
+        const float square = static_cast<float>(static_cast<double>(v.x) * v.x + static_cast<double>(v.y) * v.y + static_cast<double>(v.z) * v.z);
+        const float speed = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f;
+        if (square > 1e-10 && speed > 3.0f) {
+            d->velocity.y = static_cast<float>(d->velocity.y - speed * 0.1);
+            d->velocity = quiet(normalizedAsExe(d->velocity) * speed, kNoSpeed);   // 419510: infinite parts become NaN, as in the exe
+            d->worldVelocity = toWorld.apply(d->velocity);
+        }
     }
     if (onGround && lengthSquared(d->worldVelocity) > 0.0f) {                // not into the ground
         const float into = dot(d->groundUp, d->worldVelocity);
@@ -103,12 +107,20 @@ void touchGround(Dynamics* d) {
 Vec3* trialFlight(Vec3* out, const PlaneClass* c, float angle, float speed, float seconds, s32 steps) {
     const float s = std::sin(-angle), cosine = std::cos(-angle);
     const Pose pose{{{1.0f, 0.0f, 0.0f}, {0.0f, cosine, s}, {0.0f, -s, cosine}}, kNoVector};
-    const Matrix world = Matrix::of(pose), inverse = inverseOf(world);
-    Vec3 velocity{0.0f, 0.0f, speed}, worldVelocity = pose.turn.apply(velocity);
+    const Matrix world = Matrix::of(pose), inverse = rigidInverseOf(world);   // 85DEA0 in the exe
+    Vec3& velocity = *out;                                                   // the exe keeps the velocity in *out all along (7D93DC)
+    velocity = {0.0f, 0.0f, speed};
+    Vec3 worldVelocity = pose.turn.apply(velocity);
     for (; steps > 0; --steps) {
-        const float now = length(worldVelocity), share = now / c->stallSpeed;
+        // as the exe (7D9408): the squares kept in extended precision; the speed from their sum (0 at or below the cutoff), the
+        // direction from the squares rounded to float, v * 0 without a length: a huge velocity gives a speed of infinity, a direction of 0
+        const Vec3& w = worldVelocity;
+        const double xx = static_cast<double>(w.x) * w.x, yy = static_cast<double>(w.y) * w.y, zz = static_cast<double>(w.z) * w.z;
+        const float square = static_cast<float>(yy + xx + zz);
+        const float now = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f, share = now / c->stallSpeed;
         Dynamics d{};
         d.table = ::game::exe::vtable::PlanesDynamics;
+        d.kick = kNoVector;                                                  // as the exe (7D9473): the rest stays as it was
         startStep(&d, &worldVelocity, &velocity);
         d.push.z += std::clamp(c->thrust * diveThrust(angle), 0.0f, 100.0f);
         const float slip = std::fabs(velocity.z) >= 1.0f ? -velocity.y / velocity.z : 0.0f;
@@ -116,7 +128,10 @@ Vec3* trialFlight(Vec3* out, const PlaneClass* c, float angle, float speed, floa
         const float lift = std::clamp(bySpeed * bySpeed * (1.0f + slip), -2.0f, 2.0f), weight = tuned(::game::exe::var::planes::weight) * kGravity;
         d.push.y += weight * lift;
         d.pushInWorld.y -= weight;
-        d.brakeInWorld += unit(worldVelocity) * dragOf(c, now, 1.0f, angle, 0.0f, 0.0f);
+        const float drag = dragOf(c, now, 1.0f, angle, 0.0f, 0.0f);
+        const float rounded = static_cast<float>(static_cast<double>(static_cast<float>(xx)) + static_cast<float>(yy) + static_cast<float>(zz));
+        const float size = static_cast<float>(std::sqrt(static_cast<double>(rounded))), toUnit = size > 0.0f ? 1.0f / size : 0.0f;
+        d.brakeInWorld += (w * toUnit) * drag;
         const float tail = response(share);
         d.brake.x -= velocity.x * c->yawWeathercock * tail;
         d.brake.y -= velocity.y * c->pitchWeathercock * tail;
@@ -124,7 +139,6 @@ Vec3* trialFlight(Vec3* out, const PlaneClass* c, float angle, float speed, floa
         velocity = d.velocity;
         worldVelocity = d.worldVelocity;
     }
-    *out = velocity;
     return out;
 }
 float steepestClimb(const PlaneClass* c, float speed) {                      // radians; the angle at which this speed just holds

@@ -220,6 +220,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_WeatherFloatMap_LookupOrInsert), "auto_scene", "WeatherFloatMap_LookupOrInsert", GAME_MEMBER(WeatherFloatMap_LookupOrInsert)},
     {EXE_ROW(fn::scene::function_454340), "auto_scene", "function_454340", GAME_MEMBER(function_454340)},
 };
+extern "C" const x32::Fn k3a_0042E630 = GAME_STDCALL(SpatialIndex_GetSingleton); extern "C" void k3_0042E630(x32::Cpu& c) { k3a_0042E630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00439040 = GAME_STDCALL(Application_CaptureModulePath); extern "C" void k3_00439040(x32::Cpu& c) { k3a_00439040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043B8B0 = GAME_MEMBER(PropertyMap_FindBorrowedKeyNode); extern "C" void k3_0043B8B0(x32::Cpu& c) { k3a_0043B8B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043D2D0 = GAME_STDCALL(PropertyMapNode_Destroy); extern "C" void k3_0043D2D0(x32::Cpu& c) { k3a_0043D2D0(c); }   // K3 direct target

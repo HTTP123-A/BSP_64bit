@@ -1,5 +1,6 @@
 // shot_values.cpp - small questions to shots, guns and racks: speed, damage, kind, what is shown, what the trigger does.
 #include "../racks/racks_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
 
 namespace weapons::parts {
@@ -145,6 +146,15 @@ x32::Rep rows[] = {
     ROW(0x5459E0, "isTorpedoTube", isTorpedoTube), ROW(0x80F750, "isDepthChargeGun", isDepthChargeGun), ROW(0x730A20, "worthAShot", worthAShot), ROW(0x8598B0, "recentShot", recentShot),
     ROW(0x84C500, "selectSecondMode", selectSecondMode), ROW(0x84C6E0, "applyAimMessage", applyAimMessage),
 };
+extern "C" const x32::Fn k3a_005459E0 = (GAME_MEMBER(isTorpedoTube)); extern "C" void k3_005459E0(x32::Cpu& c) { k3a_005459E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E05F0 = (GAME_MEMBER(startAt)); extern "C" void k3_006E05F0(x32::Cpu& c) { k3a_006E05F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E2820 = (GAME_MEMBER(bombRoll)); extern "C" void k3_006E2820(x32::Cpu& c) { k3a_006E2820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0084C500 = (GAME_MEMBER(selectSecondMode)); extern "C" void k3_0084C500(x32::Cpu& c) { k3a_0084C500(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::parts
+extern "C" const x32::Fn k3a_006E2850 = &x32::FnT<decltype(&::weapons::parts::bombFactor)>::adapt<x32::CC_THISCALL, &::weapons::parts::bombFactor>; extern "C" void k3_006E2850(x32::Cpu& c) { k3a_006E2850(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006E2860 = &x32::FnT<decltype(&::weapons::parts::bombVelocity)>::adapt<x32::CC_THISCALL, &::weapons::parts::bombVelocity>; extern "C" void k3_006E2860(x32::Cpu& c) { k3a_006E2860(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006E7C60 = &x32::FnT<decltype(&::weapons::parts::bulletRoll)>::adapt<x32::CC_THISCALL, &::weapons::parts::bulletRoll>; extern "C" void k3_006E7C60(x32::Cpu& c) { k3a_006E7C60(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006E7CA0 = &x32::FnT<decltype(&::weapons::parts::bulletVelocity)>::adapt<x32::CC_THISCALL, &::weapons::parts::bulletVelocity>; extern "C" void k3_006E7CA0(x32::Cpu& c) { k3a_006E7CA0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0080F750 = &x32::FnT<decltype(&::weapons::parts::isDepthChargeGun)>::adapt<x32::CC_THISCALL, &::weapons::parts::isDepthChargeGun>; extern "C" void k3_0080F750(x32::Cpu& c) { k3a_0080F750(c); }   // K3 direct target (batch 6: adapter of this module)

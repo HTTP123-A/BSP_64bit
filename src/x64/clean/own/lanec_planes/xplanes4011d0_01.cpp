@@ -553,6 +553,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_PlaneSet_SetCount), "lanec_planes", "PlaneSet_SetCount", GAME_MEMBER(PlaneSet_SetCount)},
     {EXE_ROW(fn::scene::setNodeWorldPosition), "lanec_planes", "Transform_SetWorldPosition", GAME_MEMBER(Transform_SetWorldPosition)},
 };
+extern "C" const x32::Fn k3a_00B4CB10 = GAME_MEMBER(ShadowTextureHolder_GetTexture); extern "C" void k3_00B4CB10(x32::Cpu& c) { k3a_00B4CB10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4CB20 = GAME_MEMBER(RenderTextureSurfaceOwner_GetPrimarySurface); extern "C" void k3_00B4CB20(x32::Cpu& c) { k3a_00B4CB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4CBA0 = GAME_MEMBER(RenderChild_GetMaterial14); extern "C" void k3_00B4CBA0(x32::Cpu& c) { k3a_00B4CBA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B3FC0 = GAME_CDECL(STL_UnsignedByteSequence_Compare); extern "C" void k3_004B3FC0(x32::Cpu& c) { k3a_004B3FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BEB60 = GAME_MEMBER(STL_LegacySboString_CompareSubstring); extern "C" void k3_004BEB60(x32::Cpu& c) { k3a_004BEB60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C2C40 = GAME_MEMBER(TMPL_RefPtr_Reset); extern "C" void k3_004C2C40(x32::Cpu& c) { k3a_004C2C40(c); }   // K3 direct target

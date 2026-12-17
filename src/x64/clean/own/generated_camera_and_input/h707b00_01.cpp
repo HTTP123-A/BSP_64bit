@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h707b00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h707b00 {
 namespace {
@@ -74,6 +75,7 @@ void FishSchoolModel_UpdateCameraFade(FishSchoolModel* self, float seconds) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_FishSchoolModel_UpdateCameraFade), "auto_camera_and_input", "FishSchoolModel_UpdateCameraFade", GAME_MEMBER(FishSchoolModel_UpdateCameraFade)},
 };
+extern "C" const x32::Fn k3a_00707B00 = GAME_MEMBER(FishSchoolModel_UpdateCameraFade); extern "C" void k3_00707B00(x32::Cpu& c) { k3a_00707B00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -429,8 +429,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::OptionPage_Tidy), "auto_menu", "OptionPage_Tidy", GAME_MEMBER(OptionPage_Tidy)},
     {EXE_ROW(fn::menu::function_5F4A60), "auto_menu", "function_5F4A60", GAME_STDCALL(function_5F4A60)},
 };
+extern "C" const x32::Fn k3a_005F2F20 = GAME_MEMBER(OptionsScreen_RefreshVideoRows); extern "C" void k3_005F2F20(x32::Cpu& c) { k3a_005F2F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F1930 = GAME_MEMBER(NativeStringPairArray_RemoveSwapLast); extern "C" void k3_005F1930(x32::Cpu& c) { k3a_005F1930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F3750 = GAME_REGISTERS(ControlBindingScreen_SetSliderRow); extern "C" void k3_005F3750(x32::Cpu& c) { k3a_005F3750(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005F24D0 = &::game::xmenu5f1930e::enter_5F24D0; extern "C" void k3_005F24D0(x32::Cpu& c) { k3a_005F24D0(c); }   // K3 direct target (batch 6: adapter of this module)

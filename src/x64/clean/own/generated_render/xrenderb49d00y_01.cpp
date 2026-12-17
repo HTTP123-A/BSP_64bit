@@ -1,6 +1,7 @@
 // xrenderb49d00y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb49d00y_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb49d00y {
 namespace {
@@ -105,6 +106,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_LogicalVertexBuffer_SaveForDeviceReset), "auto_render", "LogicalVertexBuffer_SaveForDeviceReset", GAME_MEMBER(LogicalVertexBuffer_SaveForDeviceReset)},
     {EXE_ROW(fn::render::BSP_LogicalVertexBuffer_RestoreAfterDeviceReset), "auto_render", "LogicalVertexBuffer_RestoreAfterDeviceReset", GAME_MEMBER(LogicalVertexBuffer_RestoreAfterDeviceReset)},
 };
+extern "C" const x32::Fn k3a_00B49D00 = GAME_MEMBER(LogicalVertexBuffer_SaveForDeviceReset); extern "C" void k3_00B49D00(x32::Cpu& c) { k3a_00B49D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B49DC0 = GAME_MEMBER(LogicalVertexBuffer_RestoreAfterDeviceReset); extern "C" void k3_00B49DC0(x32::Cpu& c) { k3a_00B49DC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

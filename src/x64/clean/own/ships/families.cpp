@@ -159,7 +159,9 @@ x32::Rep rows[] = {
     {0x74BBD0, "ship_families", "isFastBoat", GAME_MEMBER(isFastBoat)},
     {0x74BCA0, "ship_families", "rampPoint", GAME_MEMBER(rampPoint)},
 };
+extern "C" const x32::Fn k3a_00848080 = GAME_MEMBER(constructShipyard); extern "C" void k3_00848080(x32::Cpu& c) { k3a_00848080(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00853110 = GAME_MEMBER(destructSubmarine); extern "C" void k3_00853110(x32::Cpu& c) { k3a_00853110(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships
+extern "C" const x32::Fn k3a_006DFC90 = &x32::FnT<decltype(&::ships::construct<&ships::kBattleshipTables,13>)>::adapt<x32::CC_THISCALL, &::ships::construct<&ships::kBattleshipTables,13>>; extern "C" void k3_006DFC90(x32::Cpu& c) { k3a_006DFC90(c); }   // K3 direct target (batch 6: adapter of this module)

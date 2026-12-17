@@ -531,6 +531,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::ShadowDepthTarget_CreateResources), "auto_render", "ShadowDepthTarget_CreateResources", GAME_MEMBER(ShadowDepthTarget_CreateResources)},
     {EXE_ROW(fn::render::ShadowDepthTarget_Destroy), "auto_render", "ShadowDepthTarget_Destroy", GAME_MEMBER(ShadowDepthTarget_Destroy)},
 };
+extern "C" const x32::Fn k3a_00A8E2E0 = GAME_MEMBER(DirectionalShadowBase_Construct); extern "C" void k3_00A8E2E0(x32::Cpu& c) { k3a_00A8E2E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8DDE0 = GAME_MEMBER(ShadowJob_DeletingDestructor); extern "C" void k3_00A8DDE0(x32::Cpu& c) { k3a_00A8DDE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8E180 = GAME_MEMBER(DirectionalShadowOwner_RenderSingleView); extern "C" void k3_00A8E180(x32::Cpu& c) { k3a_00A8E180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8FD30 = GAME_MEMBER(DirectionalLight_CreateShadowOwner); extern "C" void k3_00A8FD30(x32::Cpu& c) { k3a_00A8FD30(c); }   // K3 direct target

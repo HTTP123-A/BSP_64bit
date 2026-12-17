@@ -7,6 +7,11 @@ namespace {
 // 651800
 // to polish: block left with break, long
 void HudUnitView_UpdateOrderAndView(s32 value, u32 arg1) {
+    // Hardening of an exe bug (17/12): the exe's 651800 reads [[this+24]+6C8] with no check. Its observer 6502D0 zeroes +24 when
+    // the watched unit is removed (Lua Kill(u, true) of the unit the player sits in), and the HUD mode change is only a request
+    // (4CC460, applied by 6840F0 at the end of the frame), so the next pump updates screen 47h with unit 0: C0000005 at 6C8 in
+    // the original game too. Model: the exe's sibling screen update 64D610 skips its whole update when its unit (+1C) is 0.
+    if (pointer<HudUnitView>(value)->unitInstance_24.get() == nullptr) return;
     PointEffect pointEffect2{};
     pointEffect2.field_0 = floatOf(arg1);
     Object_2 local2{};

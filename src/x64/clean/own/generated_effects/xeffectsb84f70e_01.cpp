@@ -506,6 +506,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Flare_WriteQuadColour), "auto_effects", "Flare_WriteQuadColour", GAME_MEMBER(Flare_WriteQuadColour)},
     {s32(game::exe::fn::other::BSP_Flare_WriteQuadProjected), "auto_effects", "Flare_WriteQuadProjected", enter_B8C8A0},
 };
+extern "C" const x32::Fn k3a_00B84FD0 = GAME_MEMBER(FogOwner_GetDirectionalColor); extern "C" void k3_00B84FD0(x32::Cpu& c) { k3a_00B84FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B85200 = GAME_REGISTERS(Model_GetDiffuseColorByEffect_Provisional); extern "C" void k3_00B85200(x32::Cpu& c) { k3a_00B85200(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B85310 = GAME_REGISTERS(Model_SetTextureSlotByEffect_Provisional); extern "C" void k3_00B85310(x32::Cpu& c) { k3a_00B85310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B85B30 = GAME_MEMBER(RefChain_UnlinkAndRelease); extern "C" void k3_00B85B30(x32::Cpu& c) { k3a_00B85B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B84FA0 = GAME_MEMBER(SystemFogOwner_SetDirectionalColor28); extern "C" void k3_00B84FA0(x32::Cpu& c) { k3a_00B84FA0(c); }   // K3 direct target

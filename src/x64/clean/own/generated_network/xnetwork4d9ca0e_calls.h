@@ -23,7 +23,7 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, self, {a1, a2}); }
 inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, self, {a1, a2}); }
 inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, game::exe::fn::other::BSP_BitCursor_WriteByteBits, self, {a1, a2}); }
@@ -40,8 +40,8 @@ inline s32 function_4D0920(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline s32 function_4D0B80(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004D0B80, game::exe::fn::network::fn_4D0B80, self, edx_, {a1, a2}); }
 inline Object_1* function_4D46E0(Word self, Word a1, Word a2, Word a3) { return callVia<Object_1*>(k3_004D46E0, game::exe::fn::network::fn_4D46E0, self, {a1, a2, a3}); }
 inline Object_1* function_4D7440(Word self, Word a1, Word a2, Word a3) { return callVia<Object_1*>(k3_004D7440, game::exe::fn::other::fn_4D7440, self, {a1, a2, a3}); }
-inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(game::exe::fn::units::endScene, self, {a1}); }
-inline s32 Game_TeardownSessionState(Word self) { return call<s32>(game::exe::fn::network::BSP_Game_TeardownSessionState, self); }
+inline s32 Game_EndScene(Word self, Word a1) { return callVia<s32>(k3_004D7970, game::exe::fn::units::endScene, self, {a1}); }
+inline s32 Game_TeardownSessionState(Word self) { return callVia<s32>(k3_004DA780, game::exe::fn::network::BSP_Game_TeardownSessionState, self); }
 inline s32 STL_LocalisedEntryVector_Resize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23, Word a24, Word a25) { return callVia<s32>(k3_004DC2C0, game::exe::fn::other::STL_LocalisedEntryVector_Resize_004dc2c0, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 Session_ReceivePlayerUnlockUnit(Word self, Word a1) { return callVia<s32>(k3_0076CB30, game::exe::fn::network::BSP_Session_ReceivePlayerUnlockUnit, self, {a1}); }

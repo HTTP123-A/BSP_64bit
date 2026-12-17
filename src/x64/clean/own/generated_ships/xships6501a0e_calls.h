@@ -11,7 +11,7 @@ constexpr u32 kTable_SubmarineCamera_ = game::exe::var::rdata::rdata_CF6238;   /
 constexpr u32 kTable_SubmarineCamera__ = game::exe::var::rdata::rdata_CF6230;   // table of functions
 constexpr u32 kTable_SubmarineCamera___ = game::exe::var::rdata::rdata_CF6218;   // table of functions
 namespace exe {
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
 inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, game::exe::fn::ships::BSP_ShipCamera_ConstructBase, self); }

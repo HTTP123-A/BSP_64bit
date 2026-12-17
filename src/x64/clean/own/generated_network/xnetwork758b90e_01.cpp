@@ -152,6 +152,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage_CONTROL_IsType), "auto_network", "SessionMessage_CONTROL_IsType", GAME_STDCALL(SessionMessage_CONTROL_IsType)},
     {EXE_ROW(fn::network::SessionMessage75_Construct), "auto_network", "SessionMessage75_Construct", GAME_MEMBER(SessionMessage75_Construct)},
 };
+extern "C" const x32::Fn k3a_007592A0 = GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Construct); extern "C" void k3_007592A0(x32::Cpu& c) { k3a_007592A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00758B90 = GAME_MEMBER(SessionMessage_MOTHERSHIP_ELEVATOR_MOVE_ConstructWithArgs); extern "C" void k3_00758B90(x32::Cpu& c) { k3a_00758B90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00759020 = GAME_MEMBER(SessionMessage_MOTHERSHIP_CREATE_Destruct); extern "C" void k3_00759020(x32::Cpu& c) { k3a_00759020(c); }   // K3 direct target
 const bool installed = install(rows);

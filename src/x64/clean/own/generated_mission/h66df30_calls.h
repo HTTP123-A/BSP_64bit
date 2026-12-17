@@ -6,9 +6,9 @@ namespace game::h66df30 {
 inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 inline Ref<Interface>& g_E198C4 = global<Ref<Interface>>(game::exe::var::view);
 namespace exe {
-inline s32 GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::place, self, {a1}); }
-inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setPlace, self, {a1}); }
-inline GuiWidget* GuiWidget_CloneSubtree(Word self, Word a1) { return call<GuiWidget*>(game::exe::fn::widget::clone, self, {a1}); }
+inline s32 GuiWidget_GetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA6750, game::exe::fn::widget::place, self, {a1}); }
+inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA8240, game::exe::fn::widget::setPlace, self, {a1}); }
+inline GuiWidget* GuiWidget_CloneSubtree(Word self, Word a1) { return callVia<GuiWidget*>(k3_00AAB4C0, game::exe::fn::widget::clone, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline ListNode* function_59FD60() { return callVia<ListNode*>(k3_0059FD60, game::exe::fn::other::fn_59FD60, 0); }
 inline ListNode* function_5A0650(Word a1, Word a2, Word a3) { return callVia<ListNode*>(k3_005A0650, game::exe::fn::scene::fn_5A0650, 0, {a1, a2, a3}); }

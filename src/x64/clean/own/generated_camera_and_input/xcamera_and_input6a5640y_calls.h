@@ -15,10 +15,10 @@ constexpr u32 kText_sensitivitySettings = game::exe::var::text::sensitivitySetti
 constexpr u32 kText_slider = game::exe::var::text::slider;   // "slider"
 namespace exe {
 inline s32 increment_native_soldier_loop_iterator(Word self) { return callVia<s32>(k3_00443880, game::exe::fn::other::BSP_increment_native_soldier_loop_iterator_00443, self); }
-inline s32 STL_BitIterator_Advance(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
+inline s32 STL_BitIterator_Advance(Word self, Word a1) { return callVia<s32>(k3_0048D3B0, game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
 inline s32 function_552DB0(Word self) { return callVia<s32>(k3_00552DB0, game::exe::fn::other::fn_552DB0, self); }
 inline s32 STL_InputDeviceIterator_Next(Word self) { return callVia<s32>(k3_005540C0, game::exe::fn::camera::STL_InputDeviceIterator_Next_005540C0, self); }
 inline Object_12* STL_BitVectorMap_Index_N2C(Word self, Word a1) { return callVia<Object_12*>(k3_006A4CA0, game::exe::fn::other::STL_BitVectorMap_Index_N2C_006A4CA0, self, {a1}); }
-inline s32 InputSettings_ApplyKeyboardBindings(Word self) { return call<s32>(game::exe::fn::camera::BSP_InputSettings_ApplyKeyboardBindings, self); }
+inline s32 InputSettings_ApplyKeyboardBindings(Word self) { return callVia<s32>(k3_006AA640, game::exe::fn::camera::BSP_InputSettings_ApplyKeyboardBindings, self); }
 }
 }

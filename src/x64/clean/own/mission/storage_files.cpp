@@ -1,5 +1,6 @@
 // storage_files.cpp - the folders and files of the players, and the steps of a request.
 #include "storage.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "files.h"
 
 namespace mission {
@@ -215,6 +216,7 @@ x32::Rep rows[] = {
     {0xBD3530, "mission_storage_files", "erasePlayer", GAME_MEMBER(erasePlayer)},
     {0xBD37B0, "mission_storage_files", "Storage::writeFile", GAME_METHOD(&Storage::writeFile)},
 };
+extern "C" const x32::Fn k3a_00BEB2C0 = GAME_MEMBER(construct); extern "C" void k3_00BEB2C0(x32::Cpu& c) { k3a_00BEB2C0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

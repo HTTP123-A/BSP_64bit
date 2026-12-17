@@ -1,5 +1,6 @@
 // supply.cpp - places where reinforcements come from: what they have in stock by the mission file, and what of it can be ordered now.
 #include "units.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cstdio>
 #include "../exe/addresses.h"
 
@@ -95,6 +96,7 @@ static x32::Rep rows[] = {
     {0x84D480, "units_supply", "copy_stock", GAME_MEMBER(copyStock)},
     {0x84D520, "units_supply", "receive", GAME_MEMBER(receive)},
 };
+extern "C" const x32::Fn k3a_0084D560 = GAME_MEMBER(available); extern "C" void k3_0084D560(x32::Cpu& c) { k3a_0084D560(c); }   // K3 direct target
 static const bool registered = install(rows);
 extern "C" int x64_keep_units_supply() { return registered; }
 }  // namespace units

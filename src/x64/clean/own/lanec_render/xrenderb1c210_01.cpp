@@ -1,6 +1,7 @@
 // xrenderb1c210_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb1c210_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb1c210 {
 namespace {
@@ -67,6 +68,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderEntries_RotatePointers), "lanec_render", "RenderEntries_RotatePointers", GAME_REGISTERS(RenderEntries_RotatePointers)},
     {EXE_ROW(fn::render::InstanceBinding_AssignRetained), "lanec_render", "InstanceBinding_AssignRetained", GAME_REGISTERS(InstanceBinding_AssignRetained)},
 };
+extern "C" const x32::Fn k3a_00B1C210 = GAME_REGISTERS(RenderEntries_RotatePointers); extern "C" void k3_00B1C210(x32::Cpu& c) { k3a_00B1C210(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

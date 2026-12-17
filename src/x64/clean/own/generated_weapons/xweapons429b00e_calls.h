@@ -14,7 +14,7 @@ inline s32 STL_Pod10Range_UninitializedFillN(Word self, Word edx_, Word a1, Word
 inline Object_5* function_429E50(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_5*>(k3_00429E50, game::exe::fn::weapons::fn_429E50, self, {a1, a2, a3, a4, a5}); }
 inline Object_5* STL_Pod10Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_5*>(k3_0042A0E0, game::exe::fn::other::STL_Pod10Vector_InsertN_0042A0E0, self, {a1, a2, a3, a4}); }
 inline Object_5* function_42A380(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_5*>(k3_0042A380, game::exe::fn::weapons::fn_42A380, self, {a1, a2, a3, a4}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 }
 }

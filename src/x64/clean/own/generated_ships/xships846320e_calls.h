@@ -16,16 +16,16 @@ namespace exe {
 inline s32 LuaObject_SetNewTableAtIndex(Word self, Word a1) { return callVia<s32>(k3_00B66670, game::exe::fn::mission::setTableAtIndex, self, {a1}); }
 inline s32 LuaObject_SetNativeStringInteger(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67460, game::exe::fn::scriptArgs::setField, self, {a1, a2}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline s32 LuaObject_NewTable(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::newTable, self, {a1}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline s32 LuaObject_NewTable(Word self, Word a1) { return callVia<s32>(k3_00B67930, game::exe::fn::luaObject::newTable, self, {a1}); }
 inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<char*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 Unit_GetPropertyReconLevel(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779BB0, game::exe::fn::entity::property, self, {a1, a2}); }
 inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, game::exe::fn::unit::orderGiven, self, {a1, a2, a3}); }
-inline Vec3* ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<Vec3*>(game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
-inline s32 Shipyard_CreateLaunchedUnit(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_Shipyard_CreateLaunchedUnit, self, {a1}); }
+inline Vec3* ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return callVia<Vec3*>(k3_007AF800, game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
+inline s32 Shipyard_CreateLaunchedUnit(Word self, Word a1) { return callVia<s32>(k3_00844FC0, game::exe::fn::ships::BSP_Shipyard_CreateLaunchedUnit, self, {a1}); }
 inline s32 UnitGameObject_TickAdvance(Word self, Word a1) { return callVia<s32>(k3_00953CC0, game::exe::fn::ship::stepShip, self, {a1}); }
 }
 }

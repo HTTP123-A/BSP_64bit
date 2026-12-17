@@ -18,16 +18,16 @@ namespace exe {
 inline u32 Unit_LossCountingSlot(Word self) { return callVia<u32>(k3_009FFD20, game::exe::fn::mission::lossSlot, self); }
 inline s32 function_9FFF60(Word self) { return callVia<s32>(k3_009FFF60, game::exe::fn::network::fn_9FFF60, self); }
 inline NetworkConsoleBase* NetworkConsoleBase_Construct(Word self) { return callVia<NetworkConsoleBase*>(k3_00A390B0, game::exe::fn::network::BSP_NetworkConsoleBase_Construct, self); }
-inline bool NetworkConsoleSend_EnqueuePacket(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<bool>(game::exe::fn::network::BSP_NetworkConsoleSend_EnqueuePacket, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 NetworkConsoleSend_ReceivePacket(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 function_A4D494(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D494, 0, {a1}); }
-inline s32 function_A4D4CA() { return call<s32>(game::exe::fn::network::fn_A4D4CA, 0); }
-inline s32 function_A4D4D0(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D4D0, 0, {a1}); }
-inline s32 function_A4D4D6(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::network::fn_A4D4D6, 0, {a1, a2, a3, a4, a5}); }
-inline s32 function_A4D4DC(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D4DC, 0, {a1, a2, a3}); }
-inline s32 function_A4D4E2(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D4E2, 0, {a1, a2, a3}); }
-inline s32 XSocketWSAGetLastError() { return call<s32>(game::exe::fn::other::XSocketWSAGetLastError, 0); }
-inline s32 XSocketCreate(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::XSocketCreate, 0, {a1, a2, a3}); }
+inline bool NetworkConsoleSend_EnqueuePacket(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<bool>(k3_00A3C1A0, game::exe::fn::network::BSP_NetworkConsoleSend_EnqueuePacket, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 NetworkConsoleSend_ReceivePacket(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00A3C3C0, game::exe::fn::network::BSP_NetworkConsoleSend_ReceivePacket, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 function_A4D494(Word a1) { return callVia<s32>(k3_00A4D494, game::exe::fn::network::fn_A4D494, 0, {a1}); }
+inline s32 function_A4D4CA() { return callVia<s32>(k3_00A4D4CA, game::exe::fn::network::fn_A4D4CA, 0); }
+inline s32 function_A4D4D0(Word a1) { return callVia<s32>(k3_00A4D4D0, game::exe::fn::network::fn_A4D4D0, 0, {a1}); }
+inline s32 function_A4D4D6(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D4D6, game::exe::fn::network::fn_A4D4D6, 0, {a1, a2, a3, a4, a5}); }
+inline s32 function_A4D4DC(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D4DC, game::exe::fn::network::fn_A4D4DC, 0, {a1, a2, a3}); }
+inline s32 function_A4D4E2(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D4E2, game::exe::fn::network::fn_A4D4E2, 0, {a1, a2, a3}); }
+inline s32 XSocketWSAGetLastError() { return callVia<s32>(k3_00A4D4E8, game::exe::fn::other::XSocketWSAGetLastError, 0); }
+inline s32 XSocketCreate(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D4EE, game::exe::fn::other::XSocketCreate, 0, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
@@ -40,7 +40,7 @@ inline s32 SupportSites_CollectNonEmpty(Word self, Word edx_, Word a1) { return 
 inline s32 InGameInterface_CollapseLevel3WhenSpectating(Word self, Word eax_) { return callWith<s32>(game::exe::fn::other::BSP_InGameInterface_CollapseLevel3WhenSpectating, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionTarget_Destroy(Word self) { return callVia<s32>(k3_00783B90, game::exe::fn::ai::BSP_SessionTarget_Destroy, self); }
-inline s32 SupportSite_BuildSupplyClassList(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::supportSite::buildSupplyClassList, self, {a1, a2, a3}); }
+inline s32 SupportSite_BuildSupplyClassList(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0084D560, game::exe::fn::supportSite::buildSupplyClassList, self, {a1, a2, a3}); }
 inline float SpawnManager_SumRequestValue(Word self, Word a1) { return callFloatVia(k3_00946970, game::exe::fn::spawnManager::sumRequestValue, self, {a1}); }
 inline s32 spawn_manager_send_single(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_0094C900, game::exe::fn::other::spawn_manager_send_single_0094c900, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline Object_2* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_2*>(game::exe::fn::unitClass::byNumber, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }

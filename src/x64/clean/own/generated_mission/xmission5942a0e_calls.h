@@ -12,8 +12,8 @@ inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2)
 inline s32 StringVector_Assign(Word self, Word a1) { return callVia<s32>(k3_00506C80, game::exe::fn::other::BSP_StringVector_Assign, self, {a1}); }
 inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00557BC0, game::exe::fn::other::STL_CheckedNativeStringVector_CopyConstruct_0055, self, {a1}); }
 inline s32 MissionScoreRecord_Destruct(Word self) { return callVia<s32>(k3_00593570, game::exe::fn::script::BSP_MissionScoreRecord_Destruct, self); }
-inline s32 MissionScoreRecord_Assign(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_Assign, self, {a1}); }
-inline s32 function_5C4A40(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_5C4A40, self, {a1}); }
+inline s32 MissionScoreRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00593CA0, game::exe::fn::script::BSP_MissionScoreRecord_Assign, self, {a1}); }
+inline s32 function_5C4A40(Word self, Word a1) { return callVia<s32>(k3_005C4A40, game::exe::fn::other::fn_5C4A40, self, {a1}); }
 inline u8 MissionProgress_IsCompleted(Word self, Word a1) { return callVia<u8>(k3_0090C560, game::exe::fn::script::BSP_MissionProgress_IsCompleted, self, {a1}); }
 }
 }

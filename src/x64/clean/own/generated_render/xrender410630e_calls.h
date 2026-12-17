@@ -12,8 +12,8 @@ constexpr u32 kTable_RenderEntryCache = game::exe::var::rdata::rdata_D68CC0;   /
 inline Ref<Object_10>& g_109CF04 = global<Ref<Object_10>>(game::exe::var::application);
 namespace exe {
 inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
-inline s32 RenderEntryCacheBase_RegisterSingleton(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderEntryCacheBase_RegisterSingleton, self); }
-inline s32 RenderEntryCacheBase_UnregisterSingleton(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderEntryCacheBase_UnregisterSingleton, self); }
+inline s32 RenderEntryCacheBase_RegisterSingleton(Word self) { return callVia<s32>(k3_00BEC590, game::exe::fn::render::BSP_RenderEntryCacheBase_RegisterSingleton, self); }
+inline s32 RenderEntryCacheBase_UnregisterSingleton(Word self) { return callVia<s32>(k3_00BEC630, game::exe::fn::render::BSP_RenderEntryCacheBase_UnregisterSingleton, self); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }

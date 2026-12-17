@@ -22,8 +22,8 @@ constexpr u32 kText_player_d_unlock_unit_d = game::exe::var::text::player_d_unlo
 inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 inline Ref<void>& g_F88A38 = global<Ref<void>>(game::exe::var::data::data_F88A38);
 namespace exe {
-inline s32 function_A4D434(Word a1, Word a2) { return call<s32>(game::exe::fn::network::fn_A4D434, 0, {a1, a2}); }
-inline s32 function_A4D49A(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D49A, 0, {a1, a2, a3}); }
+inline s32 function_A4D434(Word a1, Word a2) { return callVia<s32>(k3_00A4D434, game::exe::fn::network::fn_A4D434, 0, {a1, a2}); }
+inline s32 function_A4D49A(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D49A, game::exe::fn::network::fn_A4D49A, 0, {a1, a2, a3}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 template <class... A> s32 function_4254B0(A... a) { return call<s32>(game::exe::fn::planes::complain, 0, {Word(a)...}); }
 inline Object_11* Game_ClaimParticipantRecord(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9) { return callVia<Object_11*>(k3_004BB440, game::exe::fn::other::BSP_Game_ClaimParticipantRecord, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9}); }
@@ -34,7 +34,7 @@ inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32
 inline SessionMessage* SessionMessage05_BuildServerInfo(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12) { return callVia<SessionMessage*>(k3_0076B670, game::exe::fn::network::BSP_SessionMessage05_BuildServerInfo, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12}); }
 inline SessionMessage* SessionMessage04_BuildAddPlayer(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23, Word a24, Word a25, Word a26, Word a27, Word a28, Word a29, Word a30, Word a31, Word a32) { return callVia<SessionMessage*>(k3_0076B760, game::exe::fn::network::BSP_SessionMessage04_BuildAddPlayer, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32}); }
 inline s32 Session_HostSelectPlayer(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076C840, game::exe::fn::network::BSP_Session_HostSelectPlayer, self, {a1, a2}); }
-inline s32 SessionInfo_RecountSlots(Word self) { return call<s32>(game::exe::fn::network::BSP_SessionInfo_RecountSlots, self); }
+inline s32 SessionInfo_RecountSlots(Word self) { return callVia<s32>(k3_0076DBE0, game::exe::fn::network::BSP_SessionInfo_RecountSlots, self); }
 inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, game::exe::fn::mission::sendToPeer, self, {a1, a2}); }
 inline SessionMessage* SessionMessage18_BuildSubScene(Word self, Word a1, Word a2) { return callVia<SessionMessage*>(k3_007710E0, game::exe::fn::network::BSP_SessionMessage18_BuildSubScene, self, {a1, a2}); }
 inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {a1, a2}); }

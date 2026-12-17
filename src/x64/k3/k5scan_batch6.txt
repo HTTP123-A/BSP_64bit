@@ -1,0 +1,6 @@
+K3 batch 5 scan of C:/BSP/laneAC5_wt/src/x64 with D:/BSP_k5/reg1
+C++ sites still through the dispatcher (game.h form): 9132
+batch 5: 2165 sites, 453 targets (557 wrap targets)
+by kind: {'HOOKS.tsv -> module TU': 1832, 'one row on -> module TU': 212, 'HOOKS.tsv -> wrap TU': 119, '2+ rows on -> module TU': 2}
+not batch 5: {'one row on: winner row text not readable': 2420, 'no C++ on': 2339, 'adapter names a game address with no exe.tsv name': 1146, 'HOOKS.tsv: winner row text not readable': 949, 'one row on: winner entry in no wrap module': 68, 'blocked: set_fn/wrap_fn': 28, 'blocked: k3/exclude.txt (gate K3_BYPASS)': 6, 'HOOKS.tsv: winner entry in no wrap module': 5, 'blocked: boot/hooks.cpp mark': 5, 'winner switch unclear': 1}
+rows on that lose (losers5.tsv): 132

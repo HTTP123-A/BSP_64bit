@@ -1,5 +1,6 @@
 // plane_body.cpp - the body of a plane: its collision points, what its model shows, the constants of its class, its end.
 #include "air_base.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
 namespace {
@@ -124,14 +125,16 @@ Wanderer* makeWanderer(Wanderer* w, Plane* plane) {
     w->unknown30 = 1.0f;
     setRef(w->plane, plane);
     at<u8>(w, 0x34) = 1;
-    w->a = w->b = w->c = kNoVector;
+    w->a = w->b = w->c = global<Vec3>(::game::exe::var::nowhere);           // the game's own "no place" vector (F87574), read as the exe does
     w->unknown28 = w->unknown2C = 0;
     w->seconds = callFloat(::game::exe::fn::random::between, 0, {0.5f, 1.5f});
     const auto number = [](u32 to) -> float& { return global<float>(to); };
-    number(::game::exe::var::planes::makeWandererValue) = 15.0f; number(::game::exe::var::planes::makeWandererValue2) = 45.0f;
     static constexpr u32 copied[][2] = {{::game::exe::var::planes::makeWandererValue3, 0x1C0}, {::game::exe::var::planes::makeWandererValue4, 0x1C4}, {::game::exe::var::planes::makeWandererValue5, 0x1CC}, {::game::exe::var::planes::makeWandererValue6, 0x1D0}, {::game::exe::var::planes::makeWandererValue7, 0x1C8}, {::game::exe::var::planes::makeWandererValue8, 0x1D4}, {::game::exe::var::planes::makeWandererValue9, 0x1D8}, {::game::exe::var::planes::makeWandererValue10, 0x1DC}, {::game::exe::var::planes::makeWandererValue11, 0x1E0}, {::game::exe::var::planes::makeWandererValue12, 0x1E4},
                                         {::game::exe::var::planes::makeWandererValue13, 0x1E8}, {::game::exe::var::planes::makeWandererValue14, 0x1EC}, {::game::exe::var::planes::makeWandererValue15, 0x1FC}, {::game::exe::var::planes::makeWandererValue16, 0x204}, {::game::exe::var::planes::makeWandererValue17, 0x208}, {::game::exe::var::planes::makeWandererValue18, 0x20C}, {::game::exe::var::planes::makeWandererValue19, 0x200}};
-    for (const auto& [to, from] : copied) number(to) = tuningNumber(from);
+    for (u32 i = 0; i < sizeof copied / sizeof copied[0]; ++i) {
+        number(copied[i][0]) = tuningNumber(copied[i][1]);
+        if (i == 1) { number(::game::exe::var::planes::makeWandererValue) = 15.0f; number(::game::exe::var::planes::makeWandererValue2) = 45.0f; }   // exe 7C4648: after the first two reads
+    }
     number(::game::exe::var::planes::makeWandererValue20) = number(::game::exe::var::planes::makeWandererValue13) / tuningNumber(0x1F0);
     number(::game::exe::var::planes::makeWandererValue21) = number(::game::exe::var::planes::makeWandererValue14) / tuningNumber(0x1F4);
     number(::game::exe::var::planes::makeWandererValue22) = number(::game::exe::var::planes::makeWandererValue11) / tuningNumber(0x1F8);
@@ -184,6 +187,7 @@ x32::Rep rows[] = {
     {0x7C6820, "planes_body", "stepPicture", GAME_MEMBER(stepPicture)}, {0x7C9770, "planes_body", "enterGame", GAME_MEMBER(enterGame)}, {0x7CC580, "planes_body", "endEffects", GAME_MEMBER(endEffects)},
     {0x7CD930, "planes_body", "seekCommitted", GAME_MEMBER(seekCommitted)},
 };
+extern "C" const x32::Fn k3a_007C4560 = GAME_MEMBER(makeWanderer); extern "C" void k3_007C4560(x32::Cpu& c) { k3a_007C4560(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace game::planes

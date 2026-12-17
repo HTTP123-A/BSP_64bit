@@ -366,9 +366,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_774280), "auto_network", "function_774280", GAME_MEMBER(function_774280)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveSessionManager), "auto_network", "Session_ReceiveSessionManager", GAME_MEMBER(Session_ReceiveSessionManager)},
 };
+extern "C" const x32::Fn k3a_00772BB0 = GAME_MEMBER(Session_SetRemoteVoice); extern "C" void k3_00772BB0(x32::Cpu& c) { k3a_00772BB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00772EC0 = GAME_MEMBER(Session_OnPeerRemoved); extern "C" void k3_00772EC0(x32::Cpu& c) { k3a_00772EC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772B30 = GAME_MEMBER(Session_BroadcastCountdownText); extern "C" void k3_00772B30(x32::Cpu& c) { k3a_00772B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00774150 = GAME_MEMBER(function_774150); extern "C" void k3_00774150(x32::Cpu& c) { k3a_00774150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007746F0 = GAME_MEMBER(Session_ReceiveSessionManager); extern "C" void k3_007746F0(x32::Cpu& c) { k3a_007746F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00772D20 = &::game::xnetwork772af0e::enter_772D20; extern "C" void k3_00772D20(x32::Cpu& c) { k3a_00772D20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00772D80 = &::game::xnetwork772af0e::enter_772D80; extern "C" void k3_00772D80(x32::Cpu& c) { k3a_00772D80(c); }   // K3 direct target (batch 6: adapter of this module)

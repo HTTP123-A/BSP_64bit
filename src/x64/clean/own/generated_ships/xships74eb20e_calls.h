@@ -13,6 +13,6 @@ inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word
 inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004295C0, game::exe::fn::other::BSP_BitCursor_WriteNumericFloat, self, {a1, a2, a3, a4, a5}); }
 inline s32 SessionMessage_WriteExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B480, game::exe::fn::network::BSP_SessionMessage_WriteExtendedHeader, self, {a1}); }
 inline s32 SessionMessage_ReadExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B4C0, game::exe::fn::message::readHeader, self, {a1}); }
-inline bool ShipClass_DeriveTurnFields(Word self) { return call<bool>(game::exe::fn::ships::BSP_ShipClass_DeriveTurnFields, self); }
+inline bool ShipClass_DeriveTurnFields(Word self) { return callVia<bool>(k3_00828F20, game::exe::fn::ships::BSP_ShipClass_DeriveTurnFields, self); }
 }
 }

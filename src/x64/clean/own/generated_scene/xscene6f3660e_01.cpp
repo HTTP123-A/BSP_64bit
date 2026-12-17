@@ -607,6 +607,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::CommandBuilding_HandleMessage), "auto_scene", "CommandBuilding_HandleMessage", GAME_MEMBER(CommandBuilding_HandleMessage)},
     {EXE_ROW(fn::other::BSP_CommandBuilding_Construct), "auto_scene", "CommandBuilding_Construct", GAME_MEMBER(CommandBuilding_Construct)},
 };
+extern "C" const x32::Fn k3a_006F4D10 = GAME_MEMBER(CommandBuilding_HandleMessageD3); extern "C" void k3_006F4D10(x32::Cpu& c) { k3a_006F4D10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F38E0 = GAME_MEMBER(CommandBuilding_RescaleGarrisonArmour); extern "C" void k3_006F38E0(x32::Cpu& c) { k3a_006F38E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F39B0 = GAME_MEMBER(CommandBuilding_AddGarrisonParatrooper); extern "C" void k3_006F39B0(x32::Cpu& c) { k3a_006F39B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F4BA0 = GAME_MEMBER(GarrisonVector_Resize); extern "C" void k3_006F4BA0(x32::Cpu& c) { k3a_006F4BA0(c); }   // K3 direct target
@@ -614,3 +615,4 @@ extern "C" const x32::Fn k3a_006F5610 = GAME_MEMBER(CommandBuilding_Construct); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_006F3660 = &::game::xscene6f3660e::enter_6F3660; extern "C" void k3_006F3660(x32::Cpu& c) { k3a_006F3660(c); }   // K3 direct target (batch 6: adapter of this module)

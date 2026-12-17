@@ -434,7 +434,7 @@ extern "C" const x32::Fn k3a_0066E770 = GAME_MEMBER(function_66E770); extern "C"
 extern "C" const x32::Fn k3a_00684340 = GAME_CDECL(function_684340); extern "C" void k3_00684340(x32::Cpu& c) { k3a_00684340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00694F60 = GAME_REGISTERS(ObserverEdgeArray_Erase); extern "C" void k3_00694F60(x32::Cpu& c) { k3a_00694F60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00695940 = GAME_STDCALL(function_695940); extern "C" void k3_00695940(x32::Cpu& c) { k3a_00695940(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00696120 = GAME_MEMBER(ObserverDispatch_Slot0C); extern "C" void k3_00696120(x32::Cpu& c) { k3a_00696120(c); }   // K3 direct target
+// k3_00696120 moved to shared/observers.cpp (17/12 lane B: laneE7 d1ab0ac94 made that row the winner; k3verify B10.62)
 extern "C" const x32::Fn k3a_00696330 = GAME_MEMBER(ObserverEndpoint_NotifySlot04); extern "C" void k3_00696330(x32::Cpu& c) { k3a_00696330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h7884d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7884d0 {
 namespace {
@@ -202,3 +203,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007884D0 = &::game::h7884d0::enter_7884D0; extern "C" void k3_007884D0(x32::Cpu& c) { k3a_007884D0(c); }   // K3 direct target (batch 6: adapter of this module)

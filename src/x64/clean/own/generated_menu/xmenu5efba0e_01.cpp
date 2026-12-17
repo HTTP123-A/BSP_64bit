@@ -377,6 +377,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_NativeString_FromUnsigned_005f1750), "auto_menu", "NativeString_FromUnsigned", GAME_MEMBER(NativeString_FromUnsigned)},
     {EXE_ROW(fn::other::BSP_NativeString_ConstructSignedDecimal), "auto_menu", "NativeString_ConstructSignedDecimal", GAME_MEMBER(NativeString_ConstructSignedDecimal)},
 };
+extern "C" const x32::Fn k3a_005F0CD0 = GAME_STDCALL(OptionsScreen_RefreshHelpLine); extern "C" void k3_005F0CD0(x32::Cpu& c) { k3a_005F0CD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005EFBA0 = GAME_MEMBER(NativeStringVector_FindCaseInsensitive); extern "C" void k3_005EFBA0(x32::Cpu& c) { k3a_005EFBA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F0390 = GAME_REGISTERS(OptionsScreen_FindAutoControlGroup); extern "C" void k3_005F0390(x32::Cpu& c) { k3a_005F0390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F0800 = GAME_MEMBER(OptionsScreen_SetRowValueText); extern "C" void k3_005F0800(x32::Cpu& c) { k3a_005F0800(c); }   // K3 direct target
@@ -387,3 +388,4 @@ extern "C" const x32::Fn k3a_005F1840 = GAME_MEMBER(NativeString_ConstructSigned
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005EFF10 = &::game::xmenu5efba0e::enter_5EFF10; extern "C" void k3_005EFF10(x32::Cpu& c) { k3a_005EFF10(c); }   // K3 direct target (batch 6: adapter of this module)

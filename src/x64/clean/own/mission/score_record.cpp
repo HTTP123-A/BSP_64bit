@@ -155,6 +155,7 @@ x32::Rep rows[] = {
     {0x91A080, "mission_score_record", "ScoreRecord::add", GAME_METHOD(&ScoreRecord::add)},
     {0x9052D0, "mission_score_record", "ScoreRecord::isCompleted", GAME_METHOD(&ScoreRecord::isCompleted)},
 };
+extern "C" const x32::Fn k3a_00593CA0 = GAME_METHOD(&ScoreRecord::copyFrom); extern "C" void k3_00593CA0(x32::Cpu& c) { k3a_00593CA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00593570 = GAME_METHOD(&ScoreRecord::destruct); extern "C" void k3_00593570(x32::Cpu& c) { k3a_00593570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009052D0 = GAME_METHOD(&ScoreRecord::isCompleted); extern "C" void k3_009052D0(x32::Cpu& c) { k3a_009052D0(c); }   // K3 direct target
 const bool installed = game::install(rows);

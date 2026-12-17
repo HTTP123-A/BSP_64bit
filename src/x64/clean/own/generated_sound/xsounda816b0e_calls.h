@@ -9,8 +9,8 @@ constexpr u32 kFunction_RefCountedPointerSlot_Destroy = game::exe::fn::other::BS
 constexpr u32 kFunction_RefCountedPointerSlot_Destroy_ = game::exe::fn::other::BSP_RefCountedPointerSlot_Destroy_00524180;
 constexpr u32 kTable_SoundSystem = game::exe::var::rdata::rdata_D5B000;   // table of functions
 namespace exe {
-inline s32 SoundSystemDsps_Resize_Provisional(Word self, Word a1) { return call<s32>(game::exe::fn::sound::BSP_SoundSystemDsps_Resize_Provisional, self, {a1}); }
-inline s32 SoundManager_UnregisterSingletonDestructor(Word self) { return call<s32>(game::exe::fn::sound::BSP_SoundManager_UnregisterSingletonDestructor, self); }
+inline s32 SoundSystemDsps_Resize_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A7A980, game::exe::fn::sound::BSP_SoundSystemDsps_Resize_Provisional, self, {a1}); }
+inline s32 SoundManager_UnregisterSingletonDestructor(Word self) { return callVia<s32>(k3_00A7B230, game::exe::fn::sound::BSP_SoundManager_UnregisterSingletonDestructor, self); }
 inline s32 SoundEntryArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00A7C1C0, game::exe::fn::sound::BSP_SoundEntryArray_Resize, self, {a1}); }
 inline s32 SoundClassTable_Resize(Word self, Word a1) { return callVia<s32>(k3_00A7C2C0, game::exe::fn::sound::BSP_SoundClassTable_Resize, self, {a1}); }
 inline s32 SoundConfiguredGroups_Resize_Provisional(Word self, Word a1) { return callVia<s32>(k3_00A7F240, game::exe::fn::sound::BSP_SoundConfiguredGroups_Resize_Provisional, self, {a1}); }

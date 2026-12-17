@@ -14,11 +14,11 @@ inline AvoidZoneGroup* AvoidZoneManager_GroupForLayerOrBelow(Word self, Word a1)
 inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, self); }
 inline s32 AvoidZoneSegmentList_Clear(Word self) { return callVia<s32>(k3_004158A0, game::exe::fn::ai::BSP_AvoidZoneSegmentList_Clear, self); }
 inline s32 AvoidZone_ClearOwnedCornerRecords(Word self) { return callVia<s32>(k3_004167C0, game::exe::fn::ai::BSP_AvoidZone_ClearOwnedCornerRecords, self); }
-inline bool AvoidZone_ContainsPoint(Word self, Word a1) { return call<bool>(game::exe::fn::ai::BSP_AvoidZone_ContainsPoint, self, {a1}); }
+inline bool AvoidZone_ContainsPoint(Word self, Word a1) { return callVia<bool>(k3_00416B50, game::exe::fn::ai::BSP_AvoidZone_ContainsPoint, self, {a1}); }
 inline s32 AvoidZoneGroup_ZoneContainingPoint(Word self, Word a1) { return callVia<s32>(k3_004178F0, game::exe::fn::avoidZoneGroup::zoneContainingPoint, self, {a1}); }
 inline bool AvoidZoneGroup_SegmentHit(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<bool>(k3_004179D0, game::exe::fn::ai::BSP_AvoidZoneGroup_SegmentHit, self, {a1, a2, a3, a4, a5}); }
 inline s32 AvoidZoneGroup_OffsetPointSequential(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00417B10, game::exe::fn::avoidZoneGroup::offsetPointSequential, self, {a1, a2, a3, a4}); }
-inline float Vector2f_ReciprocalLength(Word self) { return callFloat(game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
+inline float Vector2f_ReciprocalLength(Word self) { return callFloatVia(k3_00419260, game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
 inline float Segment2f_PointDistance(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00419AB0, game::exe::fn::other::BSP_Segment2f_PointDistance, self, edx_, {a1}); }
 inline bool Math_SegmentParameters2D(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<bool>(k3_004F3630, game::exe::fn::other::BSP_Math_SegmentParameters2D, self, edx_, {a1, a2, a3, a4}); }
 }

@@ -16,11 +16,11 @@ constexpr u32 kTable_SoundStreamTable = game::exe::var::rdata::rdata_D58F80;   /
 constexpr u32 kTable_StreamedDialogManager = game::exe::var::rdata::rdata_D58F78;   // table of functions
 constexpr u32 kText_sound_streamed_dialogs_def = game::exe::var::text::sound_streamed_dialogs_def;   // "sound/streamed_dialogs.def"
 namespace exe {
-inline s32 StreamedDialogManager_ConstructBase(Word self) { return call<s32>(game::exe::fn::files::BSP_StreamedDialogManager_ConstructBase, self); }
+inline s32 StreamedDialogManager_ConstructBase(Word self) { return callVia<s32>(k3_00A778D0, game::exe::fn::files::BSP_StreamedDialogManager_ConstructBase, self); }
 inline s32 StreamedDialogLogicalProfileA_Construct(Word self, Word a1) { return callVia<s32>(k3_00A78150, game::exe::fn::files::BSP_StreamedDialogLogicalProfileA_Construct, self, {a1}); }
 inline StreamedDialogManager* StreamedDialogLogicalProfileB_Construct(Word self, Word a1) { return callVia<StreamedDialogManager*>(k3_00A781C0, game::exe::fn::files::BSP_StreamedDialogLogicalProfileB_Construct, self, {a1}); }
 inline s32 StreamedDialogManager_RequestMusic(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A786F0, game::exe::fn::files::BSP_StreamedDialogManager_RequestMusic, self, {a1, a2, a3}); }
-inline s32 DialogStreamTable_Parse(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_DialogStreamTable_Parse, self, {a1}); }
+inline s32 DialogStreamTable_Parse(Word self, Word a1) { return callVia<s32>(k3_00A87060, game::exe::fn::files::BSP_DialogStreamTable_Parse, self, {a1}); }
 inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 StreamedDialogRecord_Destroy(Word self) { return callVia<s32>(k3_004C87F0, game::exe::fn::files::BSP_StreamedDialogRecord_Destroy, self); }

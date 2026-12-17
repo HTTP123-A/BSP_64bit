@@ -9,7 +9,7 @@ constexpr u32 kText_Type = game::exe::var::planes::nameType;   // "Type"
 inline Ref<Object_5>& g_E188A8 = global<Ref<Object_5>>(game::exe::var::theGame);
 namespace exe {
 inline LandingPoint* operator_new(Word a1) { return call<LandingPoint*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 SceneEntity_SetName(Word self, Word a1) { return callVia<s32>(k3_0048D6C0, game::exe::fn::other::BSP_SceneEntity_SetName, self, {a1}); }
 inline Object_4* LandingPoint_ConstructBody(Word self, Word a1) { return callVia<Object_4*>(k3_004E9520, game::exe::fn::planes::BSP_LandingPoint_ConstructBody, self, {a1}); }

@@ -9,7 +9,7 @@ constexpr u32 kTable_MultiGameLobbyScreen_ = game::exe::var::rdata::rdata_CF23D0
 constexpr u32 kTable_MultiGameLobbyScreen__ = game::exe::var::rdata::rdata_CF23B0;   // table of functions
 inline Ref<Object_3>& g_E198B4 = global<Ref<Object_3>>(game::exe::var::menus::network);
 namespace exe {
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
 inline s32 function_AA83F0(Word self) { return callVia<s32>(k3_00AA83F0, game::exe::fn::network::fn_AA83F0, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }

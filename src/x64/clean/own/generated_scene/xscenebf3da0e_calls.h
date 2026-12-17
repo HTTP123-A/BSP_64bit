@@ -20,7 +20,7 @@ inline s32 FileProviderBase_Construct(Word self, Word a1) { return callVia<s32>(
 inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
 inline Object_13* RawTreeNode_Allocate20() { return callVia<Object_13*>(k3_00BDABA0, game::exe::fn::other::BSP_RawTreeNode_Allocate20_00bdaba0, 0); }
 inline s32 NativePhysicalIndex_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00BE0C30, game::exe::fn::nativePhysicalIndex::eraseRange, self, {a1, a2, a3, a4, a5}); }
-inline s32 PhysicalProviderPool_ReturnSlot(Word self, Word a1) { return call<s32>(game::exe::fn::physicalProviderPool::returnSlot, self, {a1}); }
+inline s32 PhysicalProviderPool_ReturnSlot(Word self, Word a1) { return callVia<s32>(k3_00BF2FC0, game::exe::fn::physicalProviderPool::returnSlot, self, {a1}); }
 inline PhysicalDirectory* PhysicalProviderPool_AcquireSlot(Word self) { return callVia<PhysicalDirectory*>(k3_00BF34D0, game::exe::fn::other::BSP_PhysicalProviderPool_AcquireSlot, self); }
 inline s32 PhysicalReadRequest_DestroyNames(Word self) { return callVia<s32>(k3_00BF3880, game::exe::fn::other::BSP_PhysicalReadRequest_DestroyNames, self); }
 inline s32 PhysicalStreamPool_DestroySlots(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::files::BSP_PhysicalStreamPool_DestroySlots, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
@@ -33,7 +33,7 @@ inline PhysicalDirectory* NativePhysicalProvider_Construct(Word self, Word a1, W
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
 inline s32 function_4254B0(Word eax_, Word a1) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 }

@@ -14,7 +14,7 @@ inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return callVia<s32>(k3_004290B0, game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
 inline s32 function_4D6790(Word self, Word a1) { return callVia<s32>(k3_004D6790, game::exe::fn::gui::addPage, self, {a1}); }
 inline s32 OptionsScreen_ResetToDefaults(Word self) { return callVia<s32>(k3_005EFAB0, game::exe::fn::optionsScreen::resetToDefaults, self); }
 inline s32 PlaneChaseCamera_ScalarDeletingDtor(Word self, Word a1) { return callVia<s32>(k3_00605250, game::exe::fn::planes::BSP_PlaneChaseCamera_ScalarDeletingDtor, self, {a1}); }

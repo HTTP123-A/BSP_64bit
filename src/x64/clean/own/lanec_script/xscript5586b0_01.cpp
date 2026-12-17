@@ -580,6 +580,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_Vector_Assign_StringVector16_006a6680), "lanec_script", "STL_Vector_Assign_StringVector16", GAME_MEMBER(STL_Vector_Assign_StringVector16)},
     {EXE_ROW(fn::script::fn_958F70), "lanec_script", "function_958F70", GAME_MEMBER(function_958F70)},
 };
+extern "C" const x32::Fn k3a_005586B0 = GAME_MEMBER(STL_StringSensitivityPair_Construct); extern "C" void k3_005586B0(x32::Cpu& c) { k3a_005586B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069E6E0 = GAME_MEMBER(STL_StringPresetPair_Construct); extern "C" void k3_0069E6E0(x32::Cpu& c) { k3a_0069E6E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0069FF40 = GAME_MEMBER(STL_CheckedInputDescriptorVector_InsertCount); extern "C" void k3_0069FF40(x32::Cpu& c) { k3a_0069FF40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055A9A0 = GAME_MEMBER(STL_Tree_MapIndex_StringSensitivity_N2C); extern "C" void k3_0055A9A0(x32::Cpu& c) { k3a_0055A9A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0069B6F0 = GAME_CDECL(STL_Fill20); extern "C" void k3_0069B6F0(x32::Cpu& c) { k3a_0069B6F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0069C930 = GAME_REGISTERS(function_69C930); extern "C" void k3_0069C930(x32::Cpu& c) { k3a_0069C930(c); }   // K3 direct target

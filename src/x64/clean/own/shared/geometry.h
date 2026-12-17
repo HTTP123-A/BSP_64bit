@@ -3,7 +3,8 @@
 #include "vectors.h"
 
 namespace game {
-Matrix inverseOf(const Matrix& m);                                        // rows at right angles, each may be scaled
+Matrix inverseOf(const Matrix& m);
+Matrix rigidInverseOf(const Matrix& m);                                   // rows of length 1: the turn transposed (0x85DEA0)                                        // rows at right angles, each may be scaled
 Matrix turnAboutFront(float angle);
 Turn turnFromAngles(float pitch, float heading, float roll);              // roll first, then pitch, then heading
 struct Angles { float pitch, heading, roll; };

@@ -50,31 +50,31 @@ inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 namespace exe {
 inline bool LuaObject_IsTable(Word self) { return callVia<bool>(k3_00B661B0, game::exe::fn::luaObject::isTable, self); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
+inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD5010, game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 ArchiveWriterRef_Destroy(Word self) { return callVia<s32>(k3_004107B0, game::exe::fn::files::BSP_ArchiveWriterRef_Destroy, self); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
 inline s32 ProfileBonusRecord_DestroyStrings(Word self) { return callVia<s32>(k3_0061F630, game::exe::fn::other::BSP_ProfileBonusRecord_DestroyStrings, self); }
 inline s32 function_71BDD0(Word a1) { return callVia<s32>(k3_0071BDD0, game::exe::fn::save::fn_71BDD0, 0, {a1}); }
 inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, game::exe::fn::other::BSP_NetEntity_WriteReplicationState, self, {a1}); }
 inline s32 PlaneLerpPair_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0960, game::exe::fn::planes::BSP_PlaneLerpPair_SaveToArchive, self, {a1, a2, a3}); }
 inline s32 PlaneTimedFlag_SaveToArchive(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007E0AB0, game::exe::fn::planes::BSP_PlaneTimedFlag_SaveToArchive, self, {a1, a2, a3}); }
-inline s32 PilotBotSettings_SaveToArchive(Word self, Word a1) { return call<s32>(game::exe::fn::planes::BSP_PilotBotSettings_SaveToArchive, self, {a1}); }
+inline s32 PilotBotSettings_SaveToArchive(Word self, Word a1) { return callVia<s32>(k3_007F0BF0, game::exe::fn::planes::BSP_PilotBotSettings_SaveToArchive, self, {a1}); }
 inline s32 STL_Tree_LowerBound(Word self, Word a1) { return callVia<s32>(k3_007F8400, game::exe::fn::other::STL_Tree_LowerBound_007f8400, self, {a1}); }
 inline Object_14* function_7F8980(Word self, Word a1, Word a2) { return callVia<Object_14*>(k3_007F8980, game::exe::fn::save::fn_7F8980, self, {a1, a2}); }
 inline s32 STL_ProfileBonusRange_UninitFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_007FA590, game::exe::fn::app::STL_ProfileBonusRange_UninitFillN_007fa590, self, edx_, {a1, a2, a3, a4}); }
 inline Object_23* ProfileCheckpointMap_FindOrInsert(Word self, Word a1) { return callVia<Object_23*>(k3_007FBED0, game::exe::fn::other::BSP_ProfileCheckpointMap_FindOrInsert, self, {a1}); }
 inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_007FBFB0, game::exe::fn::other::STL_Vector_InsertN_007fbfb0, self, {a1, a2, a3, a4}); }
 inline Object_24* function_7FC880(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_24*>(k3_007FC880, game::exe::fn::save::fn_7FC880, self, {a1, a2, a3, a4}); }
-inline s32 VehicleClass_GetRegistryId(Word self) { return call<s32>(game::exe::fn::other::BSP_VehicleClass_GetRegistryId, self); }
+inline s32 VehicleClass_GetRegistryId(Word self) { return callVia<s32>(k3_0095B9C0, game::exe::fn::other::BSP_VehicleClass_GetRegistryId, self); }
 }
 }

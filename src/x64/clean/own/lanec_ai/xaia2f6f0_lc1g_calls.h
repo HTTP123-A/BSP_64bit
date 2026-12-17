@@ -25,20 +25,20 @@ inline s32* const table_E0B590 = &global<s32>(game::exe::var::ship::categoryName
 namespace exe {
 inline String* AiCommand_DescribeString(Word self, Word a1) { return call<String*>(game::exe::fn::other::BSP_AiCommand_DescribeString, self, {a1}); }
 inline float AiGroup_ReconRatio(Word self) { return callFloatVia(k3_00A2C3D0, game::exe::fn::other::BSP_AiGroup_ReconRatio, self); }
-inline s32 AiGroup_CollectMembersInWorldSet(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_AiGroup_CollectMembersInWorldSet, self, {a1, a2}); }
+inline s32 AiGroup_CollectMembersInWorldSet(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A2DEF0, game::exe::fn::other::BSP_AiGroup_CollectMembersInWorldSet, self, {a1, a2}); }
 inline s32 AiGroup_CountUnitTypes(Word self, Word a1) { return callVia<s32>(k3_00A2E1E0, game::exe::fn::other::BSP_AiGroup_CountUnitTypes, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline Object_3* NativeString_Assign(Word self, Word a1) { return callVia<Object_3*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return callVia<String*>(k3_004263B0, game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
 inline Object_4* NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<Object_4*>(game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline char* function_4C1630() { return callVia<char*>(k3_004C1630, game::exe::fn::other::fn_4C1630, 0); }
 inline s32 function_57F4A0(Word self) { return callVia<s32>(k3_0057F4A0, game::exe::fn::other::fn_57F4A0, self); }
 inline char* function_5827F0() { return callVia<char*>(k3_005827F0, game::exe::fn::other::fn_5827F0, 0); }
-inline s32 STL_MissionScalarTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::script::STL_MissionScalarTree_EraseRange_0058ad40, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_MissionScalarTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0058AD40, game::exe::fn::script::STL_MissionScalarTree_EraseRange_0058ad40, self, {a1, a2, a3, a4, a5}); }
 inline Object_8* WeaponDirector_CurrentCommand(Word self) { return callVia<Object_8*>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
 inline String* PlaneSquadron_LeaderFirstOrdnance(Word self) { return callVia<String*>(k3_007ED500, game::exe::fn::planes::BSP_PlaneSquadron_LeaderFirstOrdnance, self); }
 }

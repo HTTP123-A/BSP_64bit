@@ -212,6 +212,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::fn_947810), "auto_mission", "function_947810", GAME_MEMBER(function_947810)},
     {EXE_ROW(fn::mission::SpawnManager_RequeueRequest), "auto_mission", "SpawnManager_RequeueRequest", GAME_MEMBER(SpawnManager_RequeueRequest)},
 };
+extern "C" const x32::Fn k3a_009466A0 = GAME_REGISTERS(record_uninit_copy); extern "C" void k3_009466A0(x32::Cpu& c) { k3a_009466A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00946610 = GAME_REGISTERS(spawn_member_median3); extern "C" void k3_00946610(x32::Cpu& c) { k3a_00946610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00946A80 = GAME_STDCALL(function_946A80); extern "C" void k3_00946A80(x32::Cpu& c) { k3a_00946A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00946C00 = GAME_CDECL(function_946C00); extern "C" void k3_00946C00(x32::Cpu& c) { k3a_00946C00(c); }   // K3 direct target

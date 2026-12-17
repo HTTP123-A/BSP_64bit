@@ -529,3 +529,5 @@ extern "C" const x32::Fn k3a_008EB670 = GAME_REGISTERS(STL_Construct_PowerupItem
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008FC4D0 = &::game::xnetwork8dd0a0::enter_8FC4D0; extern "C" void k3_008FC4D0(x32::Cpu& c) { k3a_008FC4D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008FC4F0 = &::game::xnetwork8dd0a0::enter_8FC4F0; extern "C" void k3_008FC4F0(x32::Cpu& c) { k3a_008FC4F0(c); }   // K3 direct target (batch 6: adapter of this module)

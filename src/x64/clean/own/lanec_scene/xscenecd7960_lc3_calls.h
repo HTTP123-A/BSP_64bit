@@ -11,7 +11,7 @@ inline Ref<Object_1>& g_108D534 = global<Ref<Object_1>>(game::exe::var::data::da
 inline s32& g_108D538 = global<s32>(game::exe::var::data::data_108D538);
 namespace exe {
 inline Object_1* HardwareLayoutTree_AllocateSentinel() { return callVia<Object_1*>(k3_00B25DC0, game::exe::fn::other::BSP_HardwareLayoutTree_AllocateSentinel, 0); }
-inline s32 D3D9Texture2DPool_Construct(Word self) { return call<s32>(game::exe::fn::render::BSP_D3D9Texture2DPool_Construct, self); }
+inline s32 D3D9Texture2DPool_Construct(Word self) { return callVia<s32>(k3_00B3EE80, game::exe::fn::render::BSP_D3D9Texture2DPool_Construct, self); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 }
 }

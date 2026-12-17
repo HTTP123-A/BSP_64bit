@@ -30,7 +30,7 @@ The readable one is used for these, by the fault-sim judge (equal on 40 cases or
 
 The readable rows that the judge still finds different stay off (section "two texts: the generated one is used"); the list is in MOD/agents/sub/laneC_status.txt (17.12 03:0x E2).
 
-### 0xBA5240 buildGrid: not judged, stays off (17/12, lane E2)
+### 0xBA5240 buildGrid: equal on the real dump, on (17/12, lane E2; history below)
 
 The judge now has a real OceanWaveField (snapshot lc6b1039, field 1D937110) and answers the window pump the exe runs inside buildGrid
 (PeekMessageA, xlive #5030 XLivePreTranslateMessage, xlive #651 XNotifyGetNext: "no message"; stub kept in big laneE_fs/o4fs16e2, rt.cpp).
@@ -39,3 +39,7 @@ After the pump the exe makes the vertex and index buffers through the graphics d
 can only answer those calls without making a buffer, so the exe itself then faults in all 856 tries (B4B9B0 on the missing buffer).
 No case is left to compare, so the readable row is not proven: ocean_life stays 0 and the generated text keeps 0xBA5240.
 To judge it, the judge would need a fake device that hands out buffers (fault-sim lane), or a check in the game on the hybrid.
+
+17/12 later: the shared judge o4fs17 has a fake device (Create*/Lock/Unlock answered with fake objects in guest memory). On the real dump
+(lc6b1039 + capture e2_ba5240.cap) ocean_life buildGrid is EQUAL in 161 cases (fault-sim lane). Switched on: 00BA5240:ocean_life=1, 00BA5240:auto_ocean=0
+(one text at the address). Made-up states without a dump stay nocase.

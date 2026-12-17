@@ -12,8 +12,8 @@ constexpr u32 kText_exited = game::exe::var::text::exited;   // "exited"
 constexpr u32 kText_failureType = game::exe::var::text::failureType;   // "failureType"
 namespace exe {
 inline s32 Subscription_LoadMinMax(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0096AAD0, game::exe::fn::script::BSP_Subscription_LoadMinMax, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadBoolSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00970FF0, game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009721C0, game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadBoolSet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00972390, game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet, self, edx_, {a1, a2}); }
 }
 }

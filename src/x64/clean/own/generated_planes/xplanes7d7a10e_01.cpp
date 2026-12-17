@@ -283,6 +283,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_PlaneRecord_InitZero_007e2510), "auto_planes", "PlaneRecord_InitZero", GAME_MEMBER(PlaneRecord_InitZero)},
     {EXE_ROW(fn::models::BSP_PlaneActuatorBlock_Construct), "auto_planes", "PlaneActuatorBlock_Construct", GAME_MEMBER(PlaneActuatorBlock_Construct)},
 };
+extern "C" const x32::Fn k3a_007D7EA0 = GAME_MEMBER(PlaneFlightController_Construct); extern "C" void k3_007D7EA0(x32::Cpu& c) { k3a_007D7EA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DDE00 = GAME_MEMBER(PlaneSubRecord_InitDefaults); extern "C" void k3_007DDE00(x32::Cpu& c) { k3a_007DDE00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D7A10 = GAME_MEMBER(OwnedPtrHolder_Destruct); extern "C" void k3_007D7A10(x32::Cpu& c) { k3a_007D7A10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DD9B0 = GAME_MEMBER(MPlaneFighter_Construct); extern "C" void k3_007DD9B0(x32::Cpu& c) { k3a_007DD9B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007E2300 = GAME_MEMBER(PlaneEngineBase_Bind); extern "C" void k3_007E2300(x32::Cpu& c) { k3a_007E2300(c); }   // K3 direct target

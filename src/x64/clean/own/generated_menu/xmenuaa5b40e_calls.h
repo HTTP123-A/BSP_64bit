@@ -47,29 +47,29 @@ inline s32 STL_xlen_throw(Word self, Word a1) { return callVia<s32>(k3_00A9D480,
 inline GuiLayout* GuiLayout_WidgetTypeForKey(Word self, Word eax_) { return callWith<GuiLayout*>(game::exe::fn::hud::BSP_GuiLayout_WidgetTypeForKey, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 STL_GuiManagerList_AllocateSentinel() { return callVia<s32>(k3_00AA2820, game::exe::fn::hud::STL_GuiManagerList_AllocateSentinel, 0); }
 inline Object_7* STL_GuiManagerTree_AllocateNode() { return callVia<Object_7*>(k3_00AA2920, game::exe::fn::hud::STL_GuiManagerTree_AllocateNode, 0); }
-inline s32 STL_GuiTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::hud::STL_GuiTree_EraseRange_00aa49e0, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_GuiTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00AA49E0, game::exe::fn::hud::STL_GuiTree_EraseRange_00aa49e0, self, {a1, a2, a3, a4, a5}); }
 inline s32 GuiStringList_Clear_Provisional(Word self) { return callVia<s32>(k3_00AA51D0, game::exe::fn::hud::BSP_GuiStringList_Clear_Provisional, self); }
 inline s32 STL_WidgetList_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AA57C0, game::exe::fn::hud::STL_WidgetList_CopyConstruct_00aa57c0, self, {a1}); }
 inline s32 GuiWidget_CollectSortedChildren(Word self, Word edx_) { return callRegistersVia<s32>(k3_00AA5A00, game::exe::fn::hud::BSP_GuiWidget_CollectSortedChildren, self, edx_); }
 inline GeneratedModel* GuiLayout_CreateWidgetOfType(Word self, Word edx_) { return callRegistersVia<GeneratedModel*>(k3_00AA6560, game::exe::fn::guiLayout::createWidgetOfType, self, edx_); }
-inline Object_17* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Object_17*>(game::exe::fn::widget::place, self, {a1}); }
-inline s32 GuiWidget_RecomposeLocalTransform(Word self) { return call<s32>(game::exe::fn::widget::recompose, self); }
-inline s32 GuiWidget_DetachChild(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_DetachChild, self, {a1}); }
-inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::menu::copyWidget, self, {a1}); }
+inline Object_17* GuiWidget_GetResolvedPosition(Word self, Word a1) { return callVia<Object_17*>(k3_00AA6750, game::exe::fn::widget::place, self, {a1}); }
+inline s32 GuiWidget_RecomposeLocalTransform(Word self) { return callVia<s32>(k3_00AA7220, game::exe::fn::widget::recompose, self); }
+inline s32 GuiWidget_DetachChild(Word self, Word a1) { return callVia<s32>(k3_00AA83A0, game::exe::fn::hud::BSP_GuiWidget_DetachChild, self, {a1}); }
+inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AA9520, game::exe::fn::menu::copyWidget, self, {a1}); }
 inline s32 STL_sort_loop(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00AAA480, game::exe::fn::other::STL_sort_loop_00aaa480, self, edx_, {a1, a2}); }
-inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(game::exe::fn::menu::readWidget, self, {a1}); }
-inline Object_27* Node_GetNameHeader(Word self) { return call<Object_27*>(game::exe::fn::node::nameOf, self); }
-inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(game::exe::fn::node::putBelow, self, {a1}); }
-inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(game::exe::fn::menu::allocateNode, 0); }
-inline Node* GeneratedModel_Construct(Word self, Word a1) { return call<Node*>(game::exe::fn::effects::generatedModel, self, {a1}); }
+inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return callVia<s32>(k3_00AAA710, game::exe::fn::menu::readWidget, self, {a1}); }
+inline Object_27* Node_GetNameHeader(Word self) { return callVia<Object_27*>(k3_00B6D800, game::exe::fn::node::nameOf, self); }
+inline s32 Node_SetParent(Word self, Word a1) { return callVia<s32>(k3_00B6E680, game::exe::fn::node::putBelow, self, {a1}); }
+inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return callVia<GeneratedModel*>(k3_00B74EB0, game::exe::fn::menu::allocateNode, 0); }
+inline Node* GeneratedModel_Construct(Word self, Word a1) { return callVia<Node*>(k3_00B75030, game::exe::fn::effects::generatedModel, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 STL_CheckedNativeStringVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00557BC0, game::exe::fn::other::STL_CheckedNativeStringVector_CopyConstruct_0055, self, {a1}); }
 }
 }

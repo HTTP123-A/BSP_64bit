@@ -9,13 +9,13 @@ constexpr u32 kText_circle_HL_Icon = game::exe::var::text::circle_HL_Icon;   // 
 constexpr u32 kText_circle_s_Icon = game::exe::var::text::circle_s_Icon;   // "circle_s_Icon"
 constexpr u32 kText_icon_s_Icon = game::exe::var::text::icon_s_Icon;   // "icon_s_Icon"
 namespace exe {
-inline s32 GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::place, self, {a1}); }
-inline GuiIcon* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiIcon*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setPlace, self, {a1}); }
-inline s32 GuiWidget_CloneSubtree(Word self, Word a1) { return call<s32>(game::exe::fn::widget::clone, self, {a1}); }
+inline s32 GuiWidget_GetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA6750, game::exe::fn::widget::place, self, {a1}); }
+inline GuiIcon* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiIcon*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA8240, game::exe::fn::widget::setPlace, self, {a1}); }
+inline s32 GuiWidget_CloneSubtree(Word self, Word a1) { return callVia<s32>(k3_00AAB4C0, game::exe::fn::widget::clone, self, {a1}); }
 inline s32 GuiIcon_AddState(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AB64C0, game::exe::fn::hud::BSP_GuiIcon_AddState, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline Object_10* DeviceClass_ResolveAndActivate(Word self, Word edx_) { return callRegistersVia<Object_10*>(k3_00443490, game::exe::fn::gun::loadedClass, self, edx_); }
 inline Ref<GuiWidget>* function_659070(Word self) { return callVia<Ref<GuiWidget>*>(k3_00659070, game::exe::fn::menu::fn_659070, self); }

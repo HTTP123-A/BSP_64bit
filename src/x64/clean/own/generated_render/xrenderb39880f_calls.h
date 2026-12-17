@@ -53,21 +53,21 @@ constexpr u32 kText_x__ = game::exe::var::rdata::rdata_D6100C;   // "\n}"
 namespace exe {
 inline s32 ShaderSource_AppendCStringLine(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::render::BSP_ShaderSource_AppendCStringLine, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 ShaderSource_AppendStringLine(Word self, Word a1) { return callVia<s32>(k3_00B35030, game::exe::fn::render::BSP_ShaderSource_AppendStringLine, self, {a1}); }
-template <class... A> s32 ShaderSource_AppendFormattedLine(A... a) { return call<s32>(game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
+template <class... A> s32 ShaderSource_AppendFormattedLine(A... a) { return callVia<s32>(k3_00B35110, game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
 inline s32 ShaderBuilder_AppendZeroFieldAssignments(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B357D0, game::exe::fn::render::BSP_ShaderBuilder_AppendZeroFieldAssignments, self, {a1, a2}); }
 inline s32 ShaderBuilder_AppendInterpolatorStruct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B36E30, game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorStruct, self, {a1, a2, a3}); }
-inline s32 ShaderBuilder_AppendInterpolatorUnpack(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorUnpack, self, {a1}); }
-inline s32 ShaderBuilder_AppendPixelSamplers(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendPixelSamplers, self); }
-inline s32 ShaderBuilder_AppendShadowHelper(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendShadowHelper, self); }
-inline s32 ShaderBuilder_AppendMapShadowHelper(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendMapShadowHelper, self); }
+inline s32 ShaderBuilder_AppendInterpolatorUnpack(Word self, Word a1) { return callVia<s32>(k3_00B37000, game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorUnpack, self, {a1}); }
+inline s32 ShaderBuilder_AppendPixelSamplers(Word self) { return callVia<s32>(k3_00B37EF0, game::exe::fn::render::BSP_ShaderBuilder_AppendPixelSamplers, self); }
+inline s32 ShaderBuilder_AppendShadowHelper(Word self) { return callVia<s32>(k3_00B38230, game::exe::fn::render::BSP_ShaderBuilder_AppendShadowHelper, self); }
+inline s32 ShaderBuilder_AppendMapShadowHelper(Word self) { return callVia<s32>(k3_00B382B0, game::exe::fn::render::BSP_ShaderBuilder_AppendMapShadowHelper, self); }
 inline s32 ShaderBuilder_AppendStructDeclaration(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B38B50, game::exe::fn::render::BSP_ShaderBuilder_AppendStructDeclaration, self, {a1, a2, a3, a4, a5}); }
-inline s32 ShaderBuilder_AppendSystemConstantHeader(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendSystemConstantHeader, self, {a1}); }
+inline s32 ShaderBuilder_AppendSystemConstantHeader(Word self, Word a1) { return callVia<s32>(k3_00B38FF0, game::exe::fn::render::BSP_ShaderBuilder_AppendSystemConstantHeader, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_FromUnsigned(Word self, Word a1) { return call<String*>(game::exe::fn::other::BSP_NativeString_FromUnsigned, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_FromUnsigned(Word self, Word a1) { return callVia<String*>(k3_00711370, game::exe::fn::other::BSP_NativeString_FromUnsigned, self, {a1}); }
 }
 }

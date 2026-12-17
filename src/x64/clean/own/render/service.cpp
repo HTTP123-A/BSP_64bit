@@ -214,6 +214,12 @@ x32::Rep rows[] = {
     {0xAF0450, "render_fields", "setFoliageTime", GAME_MEMBER((setField<float, 0x2C>))},
     {0xBBCBC0, "render_fields", "setCausticsScale", GAME_MEMBER((setField<float, 0x30>))},
 };
+extern "C" const x32::Fn k3a_00B0CF80 = GAME_MEMBER(setSightBlur); extern "C" void k3_00B0CF80(x32::Cpu& c) { k3a_00B0CF80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0CFC0 = GAME_MEMBER(getFade); extern "C" void k3_00B0CFC0(x32::Cpu& c) { k3a_00B0CFC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D0B0 = GAME_MEMBER(setBlackBars); extern "C" void k3_00B0D0B0(x32::Cpu& c) { k3a_00B0D0B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D190 = GAME_MEMBER(releaseDistortion); extern "C" void k3_00B0D190(x32::Cpu& c) { k3a_00B0D190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1BF90 = GAME_MEMBER(modeOf); extern "C" void k3_00B1BF90(x32::Cpu& c) { k3a_00B1BF90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1E6D0 = GAME_MEMBER(drawLast); extern "C" void k3_00B1E6D0(x32::Cpu& c) { k3a_00B1E6D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0D180 = GAME_MEMBER(forgetDistortion); extern "C" void k3_00B0D180(x32::Cpu& c) { k3a_00B0D180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0D7B0 = GAME_MEMBER(setWatched); extern "C" void k3_00B0D7B0(x32::Cpu& c) { k3a_00B0D7B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1C460 = GAME_MEMBER(setMode); extern "C" void k3_00B1C460(x32::Cpu& c) { k3a_00B1C460(c); }   // K3 direct target
@@ -230,3 +236,18 @@ extern "C" const x32::Fn k3a_00B3CEB0 = GAME_MEMBER(setToldSize); extern "C" voi
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B0FD70 = &x32::FnT<decltype(&::game::render::setRemap<0>)>::adapt<x32::CC_THISCALL, &::game::render::setRemap<0>>; extern "C" void k3_00B0FD70(x32::Cpu& c) { k3a_00B0FD70(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B0FDC0 = &x32::FnT<decltype(&::game::render::setRemap<1>)>::adapt<x32::CC_THISCALL, &::game::render::setRemap<1>>; extern "C" void k3_00B0FDC0(x32::Cpu& c) { k3a_00B0FDC0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B0FE10 = &x32::FnT<decltype(&::game::render::setRemap<2>)>::adapt<x32::CC_THISCALL, &::game::render::setRemap<2>>; extern "C" void k3_00B0FE10(x32::Cpu& c) { k3a_00B0FE10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B0FE60 = &x32::FnT<decltype(&::game::render::setRemap<3>)>::adapt<x32::CC_THISCALL, &::game::render::setRemap<3>>; extern "C" void k3_00B0FE60(x32::Cpu& c) { k3a_00B0FE60(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B1FFF0 = &x32::FnT<decltype(&::game::render::partAt<28>)>::adapt<x32::CC_THISCALL, &::game::render::partAt<28>>; extern "C" void k3_00B1FFF0(x32::Cpu& c) { k3a_00B1FFF0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B20000 = &x32::FnT<decltype(&::game::render::partAt<40>)>::adapt<x32::CC_THISCALL, &::game::render::partAt<40>>; extern "C" void k3_00B20000(x32::Cpu& c) { k3a_00B20000(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B5B820 = &x32::FnT<decltype(&::game::render::partAt<20>)>::adapt<x32::CC_THISCALL, &::game::render::partAt<20>>; extern "C" void k3_00B5B820(x32::Cpu& c) { k3a_00B5B820(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B5B890 = &x32::FnT<decltype(&::game::render::partAt<4>)>::adapt<x32::CC_THISCALL, &::game::render::partAt<4>>; extern "C" void k3_00B5B890(x32::Cpu& c) { k3a_00B5B890(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A8FDA0 = &x32::FnT<decltype(&::game::render::field<unsigned int,20>)>::adapt<x32::CC_THISCALL, &::game::render::field<unsigned int,20>>; extern "C" void k3_00A8FDA0(x32::Cpu& c) { k3a_00A8FDA0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A8FDB0 = &x32::FnT<decltype(&::game::render::field<unsigned int,24>)>::adapt<x32::CC_THISCALL, &::game::render::field<unsigned int,24>>; extern "C" void k3_00A8FDB0(x32::Cpu& c) { k3a_00A8FDB0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AD56D0 = &x32::FnT<decltype(&::game::render::field<unsigned int,60>)>::adapt<x32::CC_THISCALL, &::game::render::field<unsigned int,60>>; extern "C" void k3_00AD56D0(x32::Cpu& c) { k3a_00AD56D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AD57D0 = &x32::FnT<decltype(&::game::render::field<unsigned int,156>)>::adapt<x32::CC_THISCALL, &::game::render::field<unsigned int,156>>; extern "C" void k3_00AD57D0(x32::Cpu& c) { k3a_00AD57D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B1FEF0 = &x32::FnT<decltype(&::game::render::field<unsigned int,6672>)>::adapt<x32::CC_THISCALL, &::game::render::field<unsigned int,6672>>; extern "C" void k3_00B1FEF0(x32::Cpu& c) { k3a_00B1FEF0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B1FFB0 = &x32::FnT<decltype(&::game::render::setField<unsigned int,7556>)>::adapt<x32::CC_THISCALL, &::game::render::setField<unsigned int,7556>>; extern "C" void k3_00B1FFB0(x32::Cpu& c) { k3a_00B1FFB0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B3CE20 = &x32::FnT<decltype(&::game::render::setField<unsigned int,36>)>::adapt<x32::CC_THISCALL, &::game::render::setField<unsigned int,36>>; extern "C" void k3_00B3CE20(x32::Cpu& c) { k3a_00B3CE20(c); }   // K3 direct target (batch 6: adapter of this module)

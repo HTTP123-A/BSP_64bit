@@ -297,7 +297,7 @@ void D3D9Renderer_RecreateDevice(D3D9Renderer* self) {
     exe::D3D9Renderer_ReleaseResourcesForReset(self);
     auto* child_0 = g_108D534->field_0.get();
     hardwareVertexLayoutTree.field_4.address = addressOf(child_0);
-    hardwareVertexLayoutTree.field_0 = game::exe::var::data::data_108D530;
+    hardwareVertexLayoutTree.field_0 = game::exe::var::render::vertexLayouts;
     for (;;) {
         auto* object_26 = g_108D534.get();
         if (child_0 == object_26) break;
@@ -345,8 +345,8 @@ void D3D9Renderer_RecreateDevice(D3D9Renderer* self) {
     if (g_F8ABE8 != 0) exe::XLiveOnCreateDevice(*p, p2);
     auto* child_02 = g_108D534->field_0.get();
     hardwareVertexLayoutTree.field_4.address = addressOf(child_02);
-    hardwareVertexLayoutTree.field_0 = game::exe::var::data::data_108D530;
-    s32 value_0 = game::exe::var::data::data_108D530;
+    hardwareVertexLayoutTree.field_0 = game::exe::var::render::vertexLayouts;
+    s32 value_0 = game::exe::var::render::vertexLayouts;
     for (;;) {
         auto* object_262 = g_108D534.get();
         if (child_02 == object_262) break;

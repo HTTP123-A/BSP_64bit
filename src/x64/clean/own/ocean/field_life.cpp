@@ -174,3 +174,4 @@ void buildGrid(WaveField* self) {
     letGo(strip);
 }
 }  // namespace game::ocean
+extern "C" const x32::Fn k3a_00BA5240 = GAME_MEMBER((game::ocean::build)); extern "C" void k3_00BA5240(x32::Cpu& c) { k3a_00BA5240(c); }   // K3 direct target (17/12 lane B: rebound from generated_ocean/xoceanba44f0y_01.cpp, the row replace_install uses since laneE7)

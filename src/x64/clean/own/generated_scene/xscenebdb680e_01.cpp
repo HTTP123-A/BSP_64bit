@@ -335,3 +335,4 @@ extern "C" const x32::Fn k3a_00BDC3F0 = GAME_MEMBER(VFS_FindExtensionPrefixPair)
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BDB680 = &::game::xscenebdb680e::enter_BDB680; extern "C" void k3_00BDB680(x32::Cpu& c) { k3a_00BDB680(c); }   // K3 direct target (batch 6: adapter of this module)

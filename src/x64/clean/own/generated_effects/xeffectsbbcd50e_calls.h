@@ -7,7 +7,7 @@
 namespace game::xeffectsbbcd50e {
 
 namespace exe {
-inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::node::setVisibility, self, {a1, a2}); }
+inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B6DA70, game::exe::fn::node::setVisibility, self, {a1, a2}); }
 inline s32 CloudClassVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00BBD0B0, game::exe::fn::ocean::BSP_CloudClassVector_Reserve, self, {a1}); }
 inline s32 Atmosphere_GetSource(Word self) { return callVia<s32>(k3_00BBDDC0, game::exe::fn::other::BSP_Atmosphere_GetSource, self); }
 inline s32 CloudClass_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00BC4A60, game::exe::fn::ocean::BSP_CloudClass_Construct_00bc4a60, self, {a1, a2, a3, a4, a5}); }

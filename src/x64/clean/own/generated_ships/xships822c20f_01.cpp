@@ -1,6 +1,7 @@
 // xships822c20f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships822c20f_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships822c20f {
 namespace {
@@ -1092,6 +1093,7 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ship::init), "auto_ships", "UnitInstance_SEntityInit", GAME_MEMBER(UnitInstance_SEntityInit)},
 };
+extern "C" const x32::Fn k3a_00822C20 = GAME_MEMBER(UnitInstance_SEntityInit); extern "C" void k3_00822C20(x32::Cpu& c) { k3a_00822C20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

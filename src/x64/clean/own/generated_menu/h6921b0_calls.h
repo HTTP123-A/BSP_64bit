@@ -15,15 +15,15 @@ constexpr u32 kText_Weapon = game::exe::var::text::Weapon;   // "Weapon"
 namespace exe {
 inline s32 AwardTracker_LoadHintDefinitions_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::app::BSP_AwardTracker_LoadHintDefinitions, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
-inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::luaObject::copyConstruct, self, {a1}); }
+inline s32 LuaStateOwner_Construct(Word self) { return callVia<s32>(k3_00B66BD0, game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaObject_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00B66FA0, game::exe::fn::luaObject::copyConstruct, self, {a1}); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
-inline s32 LuaObject_Destruct(Word self) { return call<s32>(game::exe::fn::lua::end, self); }
-inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_Destruct(Word self) { return callVia<s32>(k3_00B67700, game::exe::fn::lua::end, self); }
+inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B69D40, game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A020, game::exe::fn::mission::openScripts, self, {a1}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 function_4D7370(Word self, Word a1) { return callVia<s32>(k3_004D7370, game::exe::fn::menu::fn_4D7370, self, {a1}); }
 inline s32 function_4DCDB0(Word self, Word a1) { return callVia<s32>(k3_004DCDB0, game::exe::fn::menu::fn_4DCDB0, self, {a1}); }
 inline s32 AwardTracker_RebuildHintHistory(Word self) { return callVia<s32>(k3_00690CD0, game::exe::fn::other::BSP_AwardTracker_RebuildHintHistory, self); }

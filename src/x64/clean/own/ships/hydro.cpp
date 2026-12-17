@@ -12,6 +12,7 @@
 // Heel laws and wave roll: heel.cpp. Turn loss ([turnloss] enabled=1, off unless set): a ship that turns hard aims at a lower speed (turn_loss.h).
 // Precision: plain float; the exe computes in x87 (24 or 53 bits). Proof: tests/ships/hydro_test.cpp against the exe, within a small tolerance.
 #include "hydro.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "site_types.h"
 #include "turn_loss.h"
 #include <cstdio>
@@ -379,6 +380,8 @@ x32::Rep rows[] = {
     {0x92D300, "ship_hydro", "drive", GAME_MEMBER(drive)},
     {0x92E8C0, "ship_hydro", "applySteering", GAME_MEMBER(applySteering)},
 };
+extern "C" const x32::Fn k3a_0092D300 = GAME_MEMBER(drive); extern "C" void k3_0092D300(x32::Cpu& c) { k3a_0092D300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092E8C0 = GAME_MEMBER(applySteering); extern "C" void k3_0092E8C0(x32::Cpu& c) { k3a_0092E8C0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships::hydro

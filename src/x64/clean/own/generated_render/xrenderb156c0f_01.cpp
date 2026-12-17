@@ -1,6 +1,7 @@
 // xrenderb156c0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb156c0f_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb156c0f {
 namespace {
@@ -635,3 +636,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00B156C0 = &::game::xrenderb156c0f::enter_B156C0; extern "C" void k3_00B156C0(x32::Cpu& c) { k3a_00B156C0(c); }   // K3 direct target (batch 6: adapter of this module)

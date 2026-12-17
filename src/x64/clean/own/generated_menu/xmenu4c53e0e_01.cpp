@@ -323,6 +323,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::Game_BeginEngineMovie), "auto_menu", "Game_BeginEngineMovie", GAME_MEMBER(Game_BeginEngineMovie)},
     {EXE_ROW(fn::script::BSP_Game_SetEndOfMissionMovie), "auto_menu", "Game_SetEndOfMissionMovie", GAME_MEMBER(Game_SetEndOfMissionMovie)},
 };
+extern "C" const x32::Fn k3a_004C9680 = GAME_STDCALL(FrontEndFrame_SelectDefault); extern "C" void k3_004C9680(x32::Cpu& c) { k3a_004C9680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C53E0 = GAME_MEMBER(WideString_Resize); extern "C" void k3_004C53E0(x32::Cpu& c) { k3a_004C53E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C8950 = GAME_MEMBER(Game_SetCommandLineText); extern "C" void k3_004C8950(x32::Cpu& c) { k3a_004C8950(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C8DD0 = GAME_MEMBER(WideString_CopyConstruct); extern "C" void k3_004C8DD0(x32::Cpu& c) { k3a_004C8DD0(c); }   // K3 direct target
@@ -334,3 +335,4 @@ extern "C" const x32::Fn k3a_004CD390 = GAME_MEMBER(Game_SetEndOfMissionMovie); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004CAC30 = &::game::xmenu4c53e0e::enter_4CAC30; extern "C" void k3_004CAC30(x32::Cpu& c) { k3a_004CAC30(c); }   // K3 direct target (batch 6: adapter of this module)

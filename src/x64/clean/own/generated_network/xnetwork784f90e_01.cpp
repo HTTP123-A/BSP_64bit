@@ -425,6 +425,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MNetworkClient_MergePendingHosts), "auto_network", "MNetworkClient_MergePendingHosts", GAME_MEMBER(MNetworkClient_MergePendingHosts)},
     {EXE_ROW(fn::network::BSP_MNetworkClient_PushPendingHost), "auto_network", "MNetworkClient_PushPendingHost", GAME_MEMBER(MNetworkClient_PushPendingHost)},
 };
+extern "C" const x32::Fn k3a_00784F90 = GAME_MEMBER(MNetwork_Construct); extern "C" void k3_00784F90(x32::Cpu& c) { k3a_00784F90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007850E0 = GAME_MEMBER(MNetworkClient_CheckServerSilence); extern "C" void k3_007850E0(x32::Cpu& c) { k3a_007850E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00785330 = GAME_MEMBER(MNetworkClient_ClearHostsAndBeginLanSearch); extern "C" void k3_00785330(x32::Cpu& c) { k3a_00785330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007857F0 = GAME_MEMBER(MNetwork_QueuePeerRemoval); extern "C" void k3_007857F0(x32::Cpu& c) { k3a_007857F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00785170 = GAME_MEMBER(MNetworkClient_ClearHostLists); extern "C" void k3_00785170(x32::Cpu& c) { k3a_00785170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00785790 = GAME_MEMBER(MNetwork_QueueIncomingPeer); extern "C" void k3_00785790(x32::Cpu& c) { k3a_00785790(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007858C0 = GAME_MEMBER(MNetwork_ReceivePacket); extern "C" void k3_007858C0(x32::Cpu& c) { k3a_007858C0(c); }   // K3 direct target

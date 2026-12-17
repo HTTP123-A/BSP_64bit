@@ -389,6 +389,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_Game_CallLuaEntryPointThreadSafe), "auto_script", "Game_CallLuaEntryPointThreadSafe", GAME_MEMBER(Game_CallLuaEntryPointThreadSafe)},
     {EXE_ROW(fn::script::BSP_Game_CallLuaEntryPointForced), "auto_script", "Game_CallLuaEntryPointForced", GAME_MEMBER(Game_CallLuaEntryPointForced)},
 };
+extern "C" const x32::Fn k3a_00454EF0 = GAME_MEMBER(ShakeChannel_Evaluate); extern "C" void k3_00454EF0(x32::Cpu& c) { k3a_00454EF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00441A20 = GAME_MEMBER(LuaReader_DestroyStackInstance); extern "C" void k3_00441A20(x32::Cpu& c) { k3a_00441A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00441B20 = GAME_MEMBER(function_441B20); extern "C" void k3_00441B20(x32::Cpu& c) { k3a_00441B20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004426C0 = GAME_MEMBER(DeviceEntity_PlaceInWorldLua); extern "C" void k3_004426C0(x32::Cpu& c) { k3a_004426C0(c); }   // K3 direct target

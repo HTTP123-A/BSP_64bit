@@ -24,7 +24,7 @@ inline s32 BotApproachDropKamikaze_ConstructFromBag(Word self, Word a1, Word a2)
 inline s32 BotTaskDropKamikaze_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009ADBF0, game::exe::fn::ai::BSP_BotTaskDropKamikaze_Construct, self, {a1, a2}); }
 inline bool BotStateDropKamikazeFollow_ReleasePending(Word self) { return callVia<bool>(k3_009ADCC0, game::exe::fn::other::BSP_BotStateDropKamikazeFollow_ReleasePending, self); }
 inline bool BotTaskDropKamikaze_IsAttackState(Word self, Word a1) { return callVia<bool>(k3_009ADD40, game::exe::fn::ai::BSP_BotTaskDropKamikaze_IsAttackState, self, {a1}); }
-inline s32 BotStateDropKamikazeFollow_ArmRelease(Word self) { return call<s32>(game::exe::fn::other::BSP_BotStateDropKamikazeFollow_ArmRelease, self); }
+inline s32 BotStateDropKamikazeFollow_ArmRelease(Word self) { return callVia<s32>(k3_009AE060, game::exe::fn::other::BSP_BotStateDropKamikazeFollow_ArmRelease, self); }
 inline s32 BotTaskDropKamikaze_SetState(Word self, Word a1) { return callVia<s32>(k3_009AE290, game::exe::fn::ai::BSP_BotTaskDropKamikaze_SetState, self, {a1}); }
 inline s32 BotApproachDropKamikaze_Save(Word self, Word a1) { return callVia<s32>(k3_009AE2D0, game::exe::fn::other::BSP_BotApproachDropKamikaze_Save, self, {a1}); }
 inline s32 BotTaskDropKamikaze_EnterEngagedState(Word self) { return callVia<s32>(k3_009AE530, game::exe::fn::ai::BSP_BotTaskDropKamikaze_EnterEngagedState, self); }
@@ -32,7 +32,7 @@ inline float BotStateFollow_WaitValue(Word self) { return callFloatVia(k3_009BE3
 inline s32 BotApproach_SaveAltitudeLeg(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009BEAA0, game::exe::fn::other::BSP_BotApproach_SaveAltitudeLeg, self, {a1, a2, a3}); }
 inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
 inline s32 BotApproachTargetRef_Save(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009FACC0, game::exe::fn::ai::BSP_BotApproachTargetRef_Save, self, {a1, a2, a3}); }
-inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
+inline s32 ArchiveWriterRef_Open(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD5010, game::exe::fn::files::BSP_ArchiveWriterRef_Open, self, {a1, a2, a3}); }
 inline s32 BotStateRegistry_ReadCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411170, game::exe::fn::other::BSP_BotStateRegistry_ReadCurrent, self, {a1, a2}); }
 inline s32 BotStateRegistry_WriteCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411450, game::exe::fn::other::BSP_BotStateRegistry_WriteCurrent, self, {a1, a2}); }
 inline Object_9* CommandTarget_ResolveObject(Word self) { return callVia<Object_9*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }

@@ -5,19 +5,6 @@
 
 namespace game::xshared746e65m {
 namespace {
-// 746E65
-// to be polished: plain form, because: esp from ebp
-void enter_746E65(Cpu& c) {
-    using namespace plain;
-    u32 &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
-    u32& esp = c.esp;
-    edi = pop(c);
-    esi = pop(c);
-    esp = ebp;
-    ebp = pop(c);
-    c.esp = esp + 4; return;
-}
-
 // 74DA10
 void LandVehicleClass_BindModel(VehicleClass* self) {
     exe::VehicleClass_BindModelData(self);
@@ -58,7 +45,6 @@ void LandVehicleClass_BindModel(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::shared::fn_746E65), "auto_mixed", "sub_746E65", enter_746E65},
     {EXE_ROW(fn::mixed::LandVehicleClass_BindModel), "auto_mixed", "LandVehicleClass_BindModel", GAME_MEMBER(LandVehicleClass_BindModel)},
 };
 const bool installed = install(rows);

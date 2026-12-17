@@ -18,22 +18,22 @@ namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00426060, game::exe::fn::other::BSP_NativeString_CopyConstruct, self, {a1}); }
 inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, game::exe::fn::script::BSP_LuaVariantVector_Resize, self, {a1}); }
-inline s32 ObserverMember9348_Destruct(Word self) { return call<s32>(game::exe::fn::director::destructTargetWatcher, self); }
+inline s32 ObserverMember9348_Destruct(Word self) { return callVia<s32>(k3_006E0860, game::exe::fn::director::destructTargetWatcher, self); }
 inline s32 ObserverMember9348_Construct(Word self, Word a1) { return callVia<s32>(k3_006E0E00, game::exe::fn::other::BSP_ObserverMember9348_Construct, self, {a1}); }
 inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, game::exe::fn::luaVariantVector::pushBack, self, {a1}); }
 inline s32 variant_construct_int(Word self, Word a1) { return callVia<s32>(k3_00884A00, game::exe::fn::other::variant_construct_int_00884a00, self, {a1}); }
 inline s32 variant_construct_entity(Word self, Word a1) { return callVia<s32>(k3_00884A90, game::exe::fn::other::variant_construct_entity_00884a90, self, {a1}); }
 inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, game::exe::fn::other::variant_destruct_00884af0, self); }
-inline s32 variant_construct_string(Word self, Word a1) { return call<s32>(game::exe::fn::other::variant_construct_string_00884fc0, self, {a1}); }
-inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
+inline s32 variant_construct_string(Word self, Word a1) { return callVia<s32>(k3_00884FC0, game::exe::fn::other::variant_construct_string_00884fc0, self, {a1}); }
+inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00887E50, game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
 inline WarningEventRecord* WarningEventRecord_Construct(Word self, Word a1, Word a2) { return callVia<WarningEventRecord*>(k3_0096DC00, game::exe::fn::other::BSP_WarningEventRecord_Construct, self, {a1, a2}); }
-inline s32 function_975EA0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_975EA0, self, {a1}); }
-inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::script::BSP_WarningChannel_Evaluate, 0, {a1, a2, a3}); }
-inline Object_7* WarningManager_ChannelIndex(Word self, Word a1) { return call<Object_7*>(game::exe::fn::mission::listenersOf, self, {a1}); }
+inline s32 function_975EA0(Word self, Word a1) { return callVia<s32>(k3_00975EA0, game::exe::fn::other::fn_975EA0, self, {a1}); }
+inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0097B8C0, game::exe::fn::script::BSP_WarningChannel_Evaluate, 0, {a1, a2, a3}); }
+inline Object_7* WarningManager_ChannelIndex(Word self, Word a1) { return callVia<Object_7*>(k3_00980150, game::exe::fn::mission::listenersOf, self, {a1}); }
 }
 }

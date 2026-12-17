@@ -1,5 +1,6 @@
 // spectrum.cpp - the waves as frequencies: how strong each one is, the way back to heights, and heights and slopes at a place.
 #include "ocean_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 
 namespace game::ocean {
@@ -152,6 +153,7 @@ x32::Rep rows[] = {
     {0xB97100, "ocean_spectrum", "construct", GAME_MEMBER(construct)},
     {0xB96DA0, "ocean_spectrum", "destruct", GAME_MEMBER(destruct)},
 };
+extern "C" const x32::Fn k3a_00B94CA0 = GAME_MEMBER(strengthOf); extern "C" void k3_00B94CA0(x32::Cpu& c) { k3a_00B94CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 

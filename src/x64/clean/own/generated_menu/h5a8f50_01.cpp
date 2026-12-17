@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h5a8f50_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5a8f50 {
 namespace {
@@ -38,6 +39,7 @@ void HudMapScreen_AcquireLineModel(HudMapScreen* self, const Matrix* place, floa
 x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_HudMapScreen_AcquireLineModel), "auto_menu", "HudMapScreen_AcquireLineModel", GAME_MEMBER(HudMapScreen_AcquireLineModel)},
 };
+extern "C" const x32::Fn k3a_005A8F50 = GAME_MEMBER(HudMapScreen_AcquireLineModel); extern "C" void k3_005A8F50(x32::Cpu& c) { k3a_005A8F50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

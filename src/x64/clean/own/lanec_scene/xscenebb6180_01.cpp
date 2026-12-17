@@ -117,3 +117,4 @@ extern "C" const x32::Fn k3a_00BB6220 = GAME_REGISTERS(STL_MpakFileRange_Destroy
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BB6800 = &::game::xscenebb6180::enter_BB6800; extern "C" void k3_00BB6800(x32::Cpu& c) { k3a_00BB6800(c); }   // K3 direct target (batch 6: adapter of this module)

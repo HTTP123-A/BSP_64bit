@@ -11,7 +11,7 @@ namespace exe {
 inline DummyKamikazePlane* operator_new(Word a1) { return call<DummyKamikazePlane*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 SessionMessage_BOMB_CREATE_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_006E0D20, game::exe::fn::weapons::BSP_SessionMessage_BOMB_CREATE_Construct, self, {a1, a2, a3}); }
 inline s32 BulletClass_ResolveLinkedClass(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::weapons::BSP_BulletClass_ResolveLinkedClass, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline Object_6* DummyKamikazePlane_Construct(Word self, Word a1) { return call<Object_6*>(game::exe::fn::launch::makeFlyingBomb, self, {a1}); }
+inline Object_6* DummyKamikazePlane_Construct(Word self, Word a1) { return callVia<Object_6*>(k3_006FE950, game::exe::fn::launch::makeFlyingBomb, self, {a1}); }
 inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct, self); }
 inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
 }

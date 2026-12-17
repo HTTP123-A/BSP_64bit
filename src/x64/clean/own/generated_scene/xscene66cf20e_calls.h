@@ -33,10 +33,10 @@ inline Object_8* function_66CD30(Word self, Word a1, Word a2, Word a3, Word a4) 
 inline Object_2* function_66CF20(Word self, Word a1, Word a2) { return callVia<Object_2*>(k3_0066CF20, game::exe::fn::scene::fn_66CF20, self, {a1, a2}); }
 inline Object_6* function_66D820(Word self, Word a1, Word a2) { return callVia<Object_6*>(k3_0066D820, game::exe::fn::scene::fn_66D820, self, {a1, a2}); }
 inline s32 STL_TreeIterator_Increment(Word self) { return callVia<s32>(k3_00683D10, game::exe::fn::other::STL_TreeIterator_Increment, self); }
-inline Object_18* ObserverLockOwner_Get(Word self) { return call<Object_18*>(game::exe::fn::shared::lockOfLinks, self); }
+inline Object_18* ObserverLockOwner_Get(Word self) { return callVia<Object_18*>(k3_00694280, game::exe::fn::shared::lockOfLinks, self); }
 inline s32 STL_remove_observer_edge_ptr(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00694D30, game::exe::fn::other::STL_remove_observer_edge_ptr_00694d30, self, edx_, {a1}); }
-inline s32 STL_inst(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::STL_inst_00695bc0, self, {a1, a2, a3, a4}); }
-inline s32 function_695D00(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_695D00, self, {a1, a2}); }
-inline s32 ObserverEdges_DispatchSchedule(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::BSP_ObserverEdges_DispatchSchedule, self, edx_); }
+inline s32 STL_inst(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00695BC0, game::exe::fn::other::STL_inst_00695bc0, self, {a1, a2, a3, a4}); }
+inline s32 function_695D00(Word self, Word a1, Word a2) { return callVia<s32>(k3_00695D00, game::exe::fn::other::fn_695D00, self, {a1, a2}); }
+inline s32 ObserverEdges_DispatchSchedule(Word self, Word edx_) { return callRegistersVia<s32>(k3_00695F90, game::exe::fn::other::BSP_ObserverEdges_DispatchSchedule, self, edx_); }
 }
 }

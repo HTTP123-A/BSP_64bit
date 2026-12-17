@@ -14,7 +14,7 @@ inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::ot
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 inline s32 NativeStringPair_Destruct(Word self) { return callVia<s32>(k3_0082AD20, game::exe::fn::other::BSP_NativeStringPair_Destruct, self); }
-inline s32 STL_UninitializedFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::app::STL_UninitializedFillN_0082BB60, self, edx_, {a1, a2, a3, a4}); }
+inline s32 STL_UninitializedFillN(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0082BB60, game::exe::fn::app::STL_UninitializedFillN_0082BB60, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_82C710(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0082C710, game::exe::fn::script::fn_82C710, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0082CB20, game::exe::fn::other::STL_Vector_InsertN_0082CB20, self, {a1, a2, a3, a4}); }
 }

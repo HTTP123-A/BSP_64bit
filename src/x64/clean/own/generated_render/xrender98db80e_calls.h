@@ -20,7 +20,7 @@ inline s32 function_BF5BFD(Word a1) { return call<s32>(game::exe::fn::other::fn_
 inline s32 function_BF5D5C(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF5D5C, 0, {a1, a2}); }
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception_00bf63a6, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
+inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF672C, game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, self, {a1, a2, a3}); }

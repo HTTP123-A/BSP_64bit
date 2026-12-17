@@ -17,8 +17,8 @@ inline s32& g_F899D4 = global<s32>(game::exe::var::data::data_F899D4);
 inline Ref<s32>& g_108D534 = global<Ref<s32>>(game::exe::var::data::data_108D534);
 inline s32& g_108D538 = global<s32>(game::exe::var::data::data_108D538);
 namespace exe {
-inline s32 HardwareLayoutTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::BSP_HardwareLayoutTree_EraseRange, self, {a1, a2, a3, a4, a5}); }
-inline s32 PhysicalStream_Open(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::files::BSP_PhysicalStream_Open, self, {a1, a2}); }
+inline s32 HardwareLayoutTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B2F3A0, game::exe::fn::other::BSP_HardwareLayoutTree_EraseRange, self, {a1, a2, a3, a4, a5}); }
+inline s32 PhysicalStream_Open(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BF52A0, game::exe::fn::files::BSP_PhysicalStream_Open, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }

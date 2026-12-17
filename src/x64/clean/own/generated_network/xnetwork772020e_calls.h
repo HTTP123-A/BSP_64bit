@@ -20,7 +20,7 @@ namespace exe {
 inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
 inline bool NativeString_NotEqualCaseInsensitive(Word self, Word a1) { return callVia<bool>(k3_00449AF0, game::exe::fn::other::BSP_NativeString_NotEqualCaseInsensitive, self, {a1}); }
 inline s32 Game_SelectSceneRecord(Word self, Word a1) { return callVia<s32>(k3_004C6890, game::exe::fn::other::BSP_Game_SelectSceneRecord, self, {a1}); }
-inline s32 Game_EndScene(Word self, Word a1) { return call<s32>(game::exe::fn::units::endScene, self, {a1}); }
+inline s32 Game_EndScene(Word self, Word a1) { return callVia<s32>(k3_004D7970, game::exe::fn::units::endScene, self, {a1}); }
 inline s32 TacticalLibraryScreen_Leave(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_Leave, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 HudCounters_ApplyCounterRecord(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::hud::BSP_HudCounters_ApplyCounterRecord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 MultiChatScreen_AddMessageUnlessMuted(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_005D0770, game::exe::fn::other::BSP_MultiChatScreen_AddMessageUnlessMuted, self, {a1, a2, a3, a4, a5, a6, a7}); }
@@ -36,11 +36,11 @@ inline SessionMessage* SessionMessage33_ConstructChat(Word self, Word a1, Word a
 inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, game::exe::fn::planes::sendBySecondWay, self, {a1}); }
 inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, game::exe::fn::mission::sendToPeer, self, {a1, a2}); }
 inline s32 Session_SendToUnmutedPlayers(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00770C50, game::exe::fn::network::BSP_Session_SendToUnmutedPlayers, self, {a1, a2, a3, a4}); }
-inline s32 Session_SendToTeamUnmuted(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::network::BSP_Session_SendToTeamUnmuted, self, {a1, a2, a3, a4, a5}); }
+inline s32 Session_SendToTeamUnmuted(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00770D40, game::exe::fn::network::BSP_Session_SendToTeamUnmuted, self, {a1, a2, a3, a4, a5}); }
 inline s32 SessionMessage18_BuildSubScene(Word self, Word a1, Word a2) { return callVia<s32>(k3_007710E0, game::exe::fn::network::BSP_SessionMessage18_BuildSubScene, self, {a1, a2}); }
 inline s32 SessionMessage09_BuildSceneIndex(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00771190, game::exe::fn::network::BSP_SessionMessage09_BuildSceneIndex, self, {a1, a2, a3, a4}); }
 inline s32 Session_RequestPlayerReady(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00771DD0, game::exe::fn::network::BSP_Session_RequestPlayerReady, self, {a1, a2, a3}); }
-inline s32 Session_HostRelayChat(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_Session_HostRelayChat, self, {a1}); }
+inline s32 Session_HostRelayChat(Word self, Word a1) { return callVia<s32>(k3_00772020, game::exe::fn::network::BSP_Session_HostRelayChat, self, {a1}); }
 inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {a1, a2}); }
 inline s32 SessionTransport_FlushPeerBuffers(Word self) { return callVia<s32>(k3_007848F0, game::exe::fn::network::BSP_SessionTransport_FlushPeerBuffers, self); }
 }

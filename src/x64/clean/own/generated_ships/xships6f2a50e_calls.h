@@ -11,9 +11,9 @@ constexpr u32 kTable_HudWeaponGroupArray = game::exe::vtable::WeaponGroupUnitWat
 constexpr u32 kText_closetoship = game::exe::var::text::closetoship;   // "closetoship"
 namespace exe {
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 ObserverHandle_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_ObserverHandle_Construct_00545f50, self, {a1}); }
+inline s32 ObserverHandle_Construct(Word self, Word a1) { return callVia<s32>(k3_00545F50, game::exe::fn::other::BSP_ObserverHandle_Construct_00545f50, self, {a1}); }
 inline EntityPose* function_6AC220(Word self) { return callVia<EntityPose*>(k3_006AC220, game::exe::fn::ai::buildingPadOccupant, self); }
 inline s32 BuildingPad_SetOccupant(Word self, Word a1) { return callVia<s32>(k3_006AC490, game::exe::fn::buildingPad::setOccupant, self, {a1}); }
-inline s32 ScenePropertyBag_Clone(Word self) { return call<s32>(game::exe::fn::scenePropertyBag::clone, self); }
+inline s32 ScenePropertyBag_Clone(Word self) { return callVia<s32>(k3_008F41F0, game::exe::fn::scenePropertyBag::clone, self); }
 }
 }

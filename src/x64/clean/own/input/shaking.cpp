@@ -1,6 +1,7 @@
 // shaking.cpp - shaking of the game pads. A pad keeps its requests in a tree by key; every tick each request runs, the finished ones are
 // deleted, and each motor gets the strongest strength asked of it. Requests are objects of the game (fading, alternating, ...).
 #include "input.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cmath>
 
 namespace input {
@@ -93,6 +94,8 @@ x32::Rep rows[] = {
     {0x8723D0, "input_shaking", "fadingIsOver", GAME_MEMBER(fadingIsOver)},
     {0xA94510, "input_shaking", "tickAlternating", GAME_MEMBER(tickAlternating)},
 };
+extern "C" const x32::Fn k3a_00A949A0 = GAME_MEMBER(refreshMotor); extern "C" void k3_00A949A0(x32::Cpu& c) { k3a_00A949A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A954C0 = GAME_MEMBER(tickShakes); extern "C" void k3_00A954C0(x32::Cpu& c) { k3a_00A954C0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace input

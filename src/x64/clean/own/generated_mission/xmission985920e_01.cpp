@@ -364,6 +364,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_MoveToTarget_CreateFromCommand), "auto_mission", "MoveToTarget_CreateFromCommand", GAME_MEMBER(MoveToTarget_CreateFromCommand)},
     {EXE_ROW(fn::ai::create_navigator_robot_config_009dbfe0), "auto_mission", "create_navigator_robot_config", GAME_STDCALL(create_navigator_robot_config)},
 };
+extern "C" const x32::Fn k3a_009DBFE0 = GAME_STDCALL(create_navigator_robot_config); extern "C" void k3_009DBFE0(x32::Cpu& c) { k3a_009DBFE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00985920 = GAME_MEMBER(WarningManager_DispatchPlayerChannel); extern "C" void k3_00985920(x32::Cpu& c) { k3a_00985920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00988090 = GAME_MEMBER(function_988090); extern "C" void k3_00988090(x32::Cpu& c) { k3a_00988090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00992A50 = GAME_STDCALL(OnlineSystem_Create); extern "C" void k3_00992A50(x32::Cpu& c) { k3a_00992A50(c); }   // K3 direct target

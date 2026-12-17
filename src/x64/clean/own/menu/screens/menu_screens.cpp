@@ -452,6 +452,7 @@ x32::Rep rows[] = {
     MENU_ROW(0x685060, logoMovieDone),
     MENU_ROW2(0x4F8390, restoreLevel),
 };
+extern "C" const x32::Fn k3a_004F8390 = (game::entryOf<x32::CC_FASTCALL, &restoreLevel>()); extern "C" void k3_004F8390(x32::Cpu& c) { k3a_004F8390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B43B0 = (game::entryOf<x32::CC_THISCALL, &anyButtonEdge>()); extern "C" void k3_004B43B0(x32::Cpu& c) { k3a_004B43B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F8970 = (game::entryOf<x32::CC_THISCALL, &movieOnEnd>()); extern "C" void k3_004F8970(x32::Cpu& c) { k3a_004F8970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F89A0 = (game::entryOf<x32::CC_THISCALL, &moviePlays>()); extern "C" void k3_004F89A0(x32::Cpu& c) { k3a_004F89A0(c); }   // K3 direct target

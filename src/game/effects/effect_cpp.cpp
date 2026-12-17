@@ -40,7 +40,6 @@ const x32::GuiRow kRows[] = {
     X64_GUI_ROW(0xB04C80, CC_FASTCALL, effect::emissions::spawn, "NativeParticleEmission_Spawn", 0, 0x00),
     X64_GUI_ROW(0xB0CA40, CC_FASTCALL, effect::emissions::start, "NativeParticleEmission_InitializeState", 0, 0x00),
     X64_GUI_ROW(0xB08F60, CC_FASTCALL, effect::emissions::startSprite, "ParticleSprite_InitializeState", 0, 0x00),
-    X64_GUI_ROW(0xB09510, CC_FASTCALL, effect::emissions::drawSprite, "ParticleSprite_EmitQuad", 0, 0x00),
     X64_GUI_ROW(0xAFE290, CC_FASTCALL, effect::particles::updateParticle, "UpdateNativeParticleRecord", 0, 0x00),
     X64_GUI_ROW(0xAFD7A0, CC_FASTCALL, effect::particles::updateParticles, "UpdateNativeParticleRecords", 0, 0x00),
     X64_GUI_ROW(0xAF6DD0, CC_FASTCALL, effect::particles::updateModel, "ParticleModel_Update", 0, 0x00),

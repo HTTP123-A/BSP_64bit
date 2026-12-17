@@ -602,3 +602,4 @@ extern "C" const x32::Fn k3a_0067C1A0 = GAME_MEMBER(HudTorpedoBoatView_BindUnitC
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00549260 = &::game::xweapons549260e::enter_549260; extern "C" void k3_00549260(x32::Cpu& c) { k3a_00549260(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -21,10 +21,10 @@ inline s32 SessionMessage_LANDCONVOY_CREATE_Construct(Word self, Word a1, Word a
 inline s32 SessionMessage_WriteExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B480, game::exe::fn::network::BSP_SessionMessage_WriteExtendedHeader, self, {a1}); }
 inline s32 SessionMessage_ReadExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B4C0, game::exe::fn::message::readHeader, self, {a1}); }
 inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct, self); }
-inline s32 NetEntityCreateMessage_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Construct, self, {a1, a2, a3, a4}); }
-inline s32 NetEntityCreateMessage_Read(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Read, self, {a1}); }
+inline s32 NetEntityCreateMessage_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00766FC0, game::exe::fn::other::BSP_NetEntityCreateMessage_Construct, self, {a1, a2, a3, a4}); }
+inline s32 NetEntityCreateMessage_Read(Word self, Word a1) { return callVia<s32>(k3_00767E30, game::exe::fn::other::BSP_NetEntityCreateMessage_Read, self, {a1}); }
 inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
-inline s32 UnitVehicleBase_Destruct(Word self) { return call<s32>(game::exe::fn::unitLife::destructShip, self); }
+inline s32 UnitVehicleBase_Destruct(Word self) { return callVia<s32>(k3_0081F3A0, game::exe::fn::unitLife::destructShip, self); }
 inline s32 DamageableClass_ConstructBase(Word self) { return callVia<s32>(k3_0087C640, game::exe::fn::deviceClass::construct, self); }
 inline bool Unit_HandleMessage(Word self, Word ebx_, Word a1) { return callWith<bool>(game::exe::fn::ship::handleMessage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 }

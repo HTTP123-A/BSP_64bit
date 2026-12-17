@@ -41,17 +41,17 @@ inline Ref<ShadowTextureOwner>& g_F8D39C = global<Ref<ShadowTextureOwner>>(game:
 namespace exe {
 inline s32 ShadowTextureOwner_GetTexture(Word self) { return callVia<s32>(k3_00B0D130, game::exe::fn::effects::shipShadow, self); }
 inline s32 NativeShadowTextureOwner_GetMapTexture(Word self) { return callVia<s32>(k3_00B0D140, game::exe::fn::effects::mapShadow, self); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
-inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::floats4, self, {a1, a2, a3}); }
-inline s32 Material_RegisterFloat3Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::vectorOfMaterial, self, {a1, a2}); }
-inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::registerFloat2Parameter, self, {a1, a2}); }
-inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::node::setVisibility, self, {a1, a2}); }
-inline u32 MeshObject_GetCount58(Word self) { return call<u32>(game::exe::fn::menu::elements, self); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B18AC0, game::exe::fn::render::floats4, self, {a1, a2, a3}); }
+inline s32 Material_RegisterFloat3Parameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18AE0, game::exe::fn::effects::vectorOfMaterial, self, {a1, a2}); }
+inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18B00, game::exe::fn::material::registerFloat2Parameter, self, {a1, a2}); }
+inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B6DA70, game::exe::fn::node::setVisibility, self, {a1, a2}); }
+inline u32 MeshObject_GetCount58(Word self) { return callVia<u32>(k3_00B72B40, game::exe::fn::menu::elements, self); }
 inline s32 RenderableBounds_Reset_Provisional(Word self) { return callVia<s32>(k3_00B72B50, game::exe::fn::render::BSP_RenderableBounds_Reset_Provisional, self); }
-inline Object_17* MeshObject_GetElement(Word self, Word a1) { return call<Object_17*>(game::exe::fn::effects::part, self, {a1}); }
-inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return call<s32>(game::exe::fn::render::modelBounds, self, {a1}); }
-inline RenderableBounds* GeneratedModel_GetGeometry(Word self, Word a1) { return call<RenderableBounds*>(game::exe::fn::effects::geometry, self, {a1}); }
-inline s32 CloudManager_RegisterNode(Word self, Word a1) { return call<s32>(game::exe::fn::ocean::BSP_CloudManager_RegisterNode, self, {a1}); }
+inline Object_17* MeshObject_GetElement(Word self, Word a1) { return callVia<Object_17*>(k3_00B732C0, game::exe::fn::effects::part, self, {a1}); }
+inline s32 GeneratedModel_SetLocalBounds(Word self, Word a1) { return callVia<s32>(k3_00B74390, game::exe::fn::render::modelBounds, self, {a1}); }
+inline RenderableBounds* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<RenderableBounds*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
+inline s32 CloudManager_RegisterNode(Word self, Word a1) { return callVia<s32>(k3_00BBD470, game::exe::fn::ocean::BSP_CloudManager_RegisterNode, self, {a1}); }
 inline CloudManager* Atmosphere_GetCloudManager(Word self) { return callVia<CloudManager*>(k3_00BBDDF0, game::exe::fn::ocean::BSP_Atmosphere_GetCloudManager, self); }
 inline s32 CloudInstance_SetScale(Word self, Word a1) { return callVia<s32>(k3_00BBE470, game::exe::fn::ocean::BSP_CloudInstance_SetScale, self, {a1}); }
 inline s32 CloudInstance_SetAlpha(Word self, Word a1) { return callVia<s32>(k3_00BBE490, game::exe::fn::cloudInstance::setAlpha, self, {a1}); }
@@ -64,9 +64,9 @@ inline s32 CloudInstance_SetBlurRadius(Word a1) { return callVia<s32>(k3_00BBE59
 inline s32 CloudInstance_SetAffectedByWind(Word self, Word a1) { return callVia<s32>(k3_00BBE5C0, game::exe::fn::ocean::BSP_CloudInstance_SetAffectedByWind, self, {a1}); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline Object_19* LogicalVertexStream_ReadColour(Word self, Word a1, Word a2) { return call<Object_19*>(game::exe::fn::render::BSP_LogicalVertexStream_ReadColour, self, {a1, a2}); }
+inline Object_19* LogicalVertexStream_ReadColour(Word self, Word a1, Word a2) { return callVia<Object_19*>(k3_00476180, game::exe::fn::render::BSP_LogicalVertexStream_ReadColour, self, {a1, a2}); }
 inline s32 CloudParticleArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00476550, game::exe::fn::ocean::BSP_CloudParticleArray_Reserve, self, {a1}); }
-inline Vec3* LogicalVertexStream_ReadPosition(Word self, Word a1, Word a2) { return call<Vec3*>(game::exe::fn::render::readPosition, self, {a1, a2}); }
+inline Vec3* LogicalVertexStream_ReadPosition(Word self, Word a1, Word a2) { return callVia<Vec3*>(k3_004768D0, game::exe::fn::render::readPosition, self, {a1, a2}); }
 inline s32 CloudParticleArray_Clear(Word self) { return callVia<s32>(k3_00477020, game::exe::fn::ocean::BSP_CloudParticleArray_Clear_00477020, self); }
 inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, self, {a1}); }
 inline Object_8* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_8*>(k3_004773A0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, self, {a1}); }

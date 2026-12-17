@@ -22,6 +22,6 @@ inline s32 LandingShip_BeginLandingAtPad(Word self, Word a1, Word a2) { return c
 inline s32 STL_UninitCopy4C(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0074AB30, game::exe::fn::app::STL_UninitCopy4C_0074ab30, 0, {a1, a2, a3}); }
 inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
 inline s32 SessionMessage_SHIP_CREATE_Destruct(Word self) { return callVia<s32>(k3_0080E380, game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Destruct, self); }
-inline u8 UnitInstance_HandleMessage(Word self, Word a1) { return call<u8>(game::exe::fn::sceneFile::handleShipMessage, self, {a1}); }
+inline u8 UnitInstance_HandleMessage(Word self, Word a1) { return callVia<u8>(k3_00821E80, game::exe::fn::sceneFile::handleShipMessage, self, {a1}); }
 }
 }

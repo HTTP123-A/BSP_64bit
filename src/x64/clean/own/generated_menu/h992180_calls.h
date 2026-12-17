@@ -14,8 +14,8 @@ constexpr u32 kImport_RegQueryValueExA = game::exe::var::mission::importRegQuery
 constexpr u32 kLocalMachine = 0x80000002;   // HKEY_LOCAL_MACHINE
 namespace exe {
 inline s32 function_991910(Word self, Word a1, Word a2) { return callVia<s32>(k3_00991910, game::exe::fn::menu::fn_991910, self, {a1, a2}); }
-template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
-inline s32 strstr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strstr, 0, {a1, a2}); }
+template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+inline s32 strstr(Word a1, Word a2) { return callVia<s32>(k3_00BF9440, game::exe::fn::other::strstr, 0, {a1, a2}); }
 inline bool function_54AA40(Word self) { return callVia<bool>(k3_0054AA40, game::exe::fn::other::fn_54AA40, self); }
 }
 }

@@ -205,6 +205,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionTransport_EnqueueNormal), "auto_network", "SessionTransport_EnqueueNormal", GAME_MEMBER(SessionTransport_EnqueueNormal)},
     {EXE_ROW(fn::network::BSP_cNetworkConsole_OpenSockets), "auto_network", "cNetworkConsole_OpenSockets", GAME_MEMBER(cNetworkConsole_OpenSockets)},
 };
+extern "C" const x32::Fn k3a_00A38DA0 = GAME_MEMBER(Session_SpawnPlayerVehicles); extern "C" void k3_00A38DA0(x32::Cpu& c) { k3a_00A38DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39060 = GAME_MEMBER(NetworkConsoleBase_HandlePacket); extern "C" void k3_00A39060(x32::Cpu& c) { k3a_00A39060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A390E0 = GAME_MEMBER(cNetworkConsole_Construct); extern "C" void k3_00A390E0(x32::Cpu& c) { k3a_00A390E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39120 = GAME_MEMBER(SessionTransport_EnqueueDirect); extern "C" void k3_00A39120(x32::Cpu& c) { k3a_00A39120(c); }   // K3 direct target

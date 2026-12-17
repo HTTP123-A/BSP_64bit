@@ -7,6 +7,7 @@
 //   4. the levers follow at 1.5 per second and go into the newest helm order.
 // Only caller: 0x9F50C6, with the navigation 8 bytes into the ShipBrain. Proof: tests/ai/drive_test.cpp against the exe.
 #include "ship_navigation.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/geometry.h"
 
 namespace game::ai {
@@ -230,6 +231,7 @@ void drive(Navigation* navigation, float seconds) {
 x32::Rep rows[] = {
     {0x9F3F80, "ai_ship_drive", "drive", GAME_MEMBER(drive)},
 };
+extern "C" const x32::Fn k3a_009F3F80 = GAME_MEMBER(drive); extern "C" void k3_009F3F80(x32::Cpu& c) { k3a_009F3F80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb05420_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb05420 {
 namespace {
@@ -28,6 +29,7 @@ void ParticleRows_SortDescending(s32 first, s32 last, ParticleRow* rows) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::BSP_ParticleRows_SortDescending), "auto_effects", "ParticleRows_SortDescending", GAME_REGISTERS(ParticleRows_SortDescending)},
 };
+extern "C" const x32::Fn k3a_00B05420 = GAME_REGISTERS(ParticleRows_SortDescending); extern "C" void k3_00B05420(x32::Cpu& c) { k3a_00B05420(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -361,6 +361,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_NativeVfsMountRecord_ConstructFromPayload), "lanec_menu", "NativeVfsMountRecord_ConstructFromPayload", GAME_MEMBER(NativeVfsMountRecord_ConstructFromPayload)},
     {EXE_ROW(fn::other::BSP_NativePhysicalIndex_DestroySubtree_00BDF7A0), "lanec_menu", "NativePhysicalIndex_DestroySubtree", GAME_MEMBER(NativePhysicalIndex_DestroySubtree)},
 };
+extern "C" const x32::Fn k3a_00478B30 = GAME_MEMBER(STL_Tree_ConstructNode); extern "C" void k3_00478B30(x32::Cpu& c) { k3a_00478B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044E9B0 = GAME_STDCALL(STL_PanelSequenceSlotRange_Destroy); extern "C" void k3_0044E9B0(x32::Cpu& c) { k3a_0044E9B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044F6F0 = GAME_MEMBER(STL_PanelSequenceSlotVector_InsertN); extern "C" void k3_0044F6F0(x32::Cpu& c) { k3a_0044F6F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00450210 = GAME_MEMBER(STL_PanelSequenceSlotVector_Resize); extern "C" void k3_00450210(x32::Cpu& c) { k3a_00450210(c); }   // K3 direct target

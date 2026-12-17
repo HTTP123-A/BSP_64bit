@@ -261,6 +261,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_UnitGroup_HandOverLeadership), "auto_ai", "UnitGroup_HandOverLeadership", GAME_MEMBER(UnitGroup_HandOverLeadership)},
     {EXE_ROW(fn::unitLife::leaveGroup), "auto_ai", "UnitGroup_ReleaseMember", GAME_MEMBER(UnitGroup_ReleaseMember)},
 };
+extern "C" const x32::Fn k3a_0077BD70 = GAME_MEMBER(UnitGroup_HandOverLeadership); extern "C" void k3_0077BD70(x32::Cpu& c) { k3a_0077BD70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072BD50 = GAME_MEMBER(GunBot_ClearFireTarget); extern "C" void k3_0072BD50(x32::Cpu& c) { k3a_0072BD50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072BE40 = GAME_MEMBER(GunBot_ConstructMuzzleClass); extern "C" void k3_0072BE40(x32::Cpu& c) { k3a_0072BE40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0072C6A0 = GAME_MEMBER(Gun_CreateAiBots); extern "C" void k3_0072C6A0(x32::Cpu& c) { k3a_0072C6A0(c); }   // K3 direct target

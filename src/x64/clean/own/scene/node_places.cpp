@@ -1,5 +1,6 @@
 // node_places.cpp - where a node stands: its place beside its parent and in the world, moving it to another parent, the lights that reach it, and letting it go.
 #include "nodes.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/geometry.h"
 #include "game_calls.h"
 
@@ -200,6 +201,17 @@ x32::Rep rows[] = {
     ROW(0xB6ED80, setLighting) ROW(0xB6EE10, removeLighting) ROW(0xB6EF20, addLight) ROW(0xB6F090, eraseLight)
     ROW(0xB724E0, constructScene) ROW(0xB72110, lightingOf)
 };
+extern "C" const x32::Fn k3a_00439820 = GAME_REGISTERS(toPicture); extern "C" void k3_00439820(x32::Cpu& c) { k3a_00439820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6E680 = (GAME_MEMBER(setParent)); extern "C" void k3_00B6E680(x32::Cpu& c) { k3a_00B6E680(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B6E7E0 = (GAME_MEMBER(placeFromWorld)); extern "C" void k3_00B6E7E0(x32::Cpu& c) { k3a_00B6E7E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B724E0 = (GAME_MEMBER(constructScene)); extern "C" void k3_00B724E0(x32::Cpu& c) { k3a_00B724E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game
+extern "C" const x32::Fn k3a_00414F50 = &x32::FnT<decltype(&::game::containsPoint)>::adapt<x32::CC_THISCALL, &::game::containsPoint>; extern "C" void k3_00414F50(x32::Cpu& c) { k3a_00414F50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00427D10 = &x32::FnT<decltype(&::game::includePoint)>::adapt<x32::CC_THISCALL, &::game::includePoint>; extern "C" void k3_00427D10(x32::Cpu& c) { k3a_00427D10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6D980 = &x32::FnT<decltype(&::game::childCount)>::adapt<x32::CC_THISCALL, &::game::childCount>; extern "C" void k3_00B6D980(x32::Cpu& c) { k3a_00B6D980(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6D990 = &x32::FnT<decltype(&::game::drawChildren)>::adapt<x32::CC_THISCALL, &::game::drawChildren>; extern "C" void k3_00B6D990(x32::Cpu& c) { k3a_00B6D990(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6E0A0 = &x32::FnT<decltype(&::game::positionOf)>::adapt<x32::CC_THISCALL, &::game::positionOf>; extern "C" void k3_00B6E0A0(x32::Cpu& c) { k3a_00B6E0A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6E0D0 = &x32::FnT<decltype(&::game::inverseWorld)>::adapt<x32::CC_THISCALL, &::game::inverseWorld>; extern "C" void k3_00B6E0D0(x32::Cpu& c) { k3a_00B6E0D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B72110 = &x32::FnT<decltype(&::game::lightingOf)>::adapt<x32::CC_THISCALL, &::game::lightingOf>; extern "C" void k3_00B72110(x32::Cpu& c) { k3a_00B72110(c); }   // K3 direct target (batch 6: adapter of this module)

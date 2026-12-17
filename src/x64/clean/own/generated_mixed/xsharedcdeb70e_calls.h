@@ -28,7 +28,7 @@ inline s32 LanguageEntryVector_Resize(Word self, Word a1) { return callVia<s32>(
 inline s32 function_901300(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00901300, game::exe::fn::other::fn_901300, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_PodList_Destruct(Word self) { return callVia<s32>(k3_00924A70, game::exe::fn::stl::podListDestruct, self); }
 inline s32 HitRecordListClear(Word self) { return callVia<s32>(k3_00925BD0, game::exe::fn::other::BSP_HitRecordListClear, self); }
-inline s32 EntityList_Clear(Word self) { return call<s32>(game::exe::fn::other::BSP_EntityList_Clear, self); }
+inline s32 EntityList_Clear(Word self) { return callVia<s32>(k3_00928330, game::exe::fn::other::BSP_EntityList_Clear, self); }
 inline s32 traffic_record_vector_destroy(Word self) { return callVia<s32>(k3_00951450, game::exe::fn::other::traffic_record_vector_destroy_00951450, self); }
 }
 }

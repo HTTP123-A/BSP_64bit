@@ -82,28 +82,28 @@ inline Ref<Object_29>& g_F8D394 = global<Ref<Object_29>>(game::exe::var::mission
 namespace exe {
 inline Object_12* DirectionalLight_CreateShadowOwner(Word self) { return callVia<Object_12*>(k3_00A8FD30, game::exe::fn::render::BSP_DirectionalLight_CreateShadowOwner, self); }
 inline s32 GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::registerFloat2Parameter, self, {a1, a2}); }
-inline Object_15* Node_GetNameHeader(Word self) { return call<Object_15*>(game::exe::fn::node::nameOf, self); }
-inline s32 Node_PropagateRootRegistration(Word self, Word a1) { return call<s32>(game::exe::fn::ship::initModel, self, {a1}); }
-inline s32 Node_SetParent(Word self, Word a1) { return call<s32>(game::exe::fn::node::putBelow, self, {a1}); }
-inline Object_25* MeshObject_GetElement(Word self, Word a1) { return call<Object_25*>(game::exe::fn::effects::part, self, {a1}); }
-inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(game::exe::fn::effects::geometry, self, {a1}); }
+inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18B00, game::exe::fn::material::registerFloat2Parameter, self, {a1, a2}); }
+inline Object_15* Node_GetNameHeader(Word self) { return callVia<Object_15*>(k3_00B6D800, game::exe::fn::node::nameOf, self); }
+inline s32 Node_PropagateRootRegistration(Word self, Word a1) { return callVia<s32>(k3_00B6D890, game::exe::fn::ship::initModel, self, {a1}); }
+inline s32 Node_SetParent(Word self, Word a1) { return callVia<s32>(k3_00B6E680, game::exe::fn::node::putBelow, self, {a1}); }
+inline Object_25* MeshObject_GetElement(Word self, Word a1) { return callVia<Object_25*>(k3_00B732C0, game::exe::fn::effects::part, self, {a1}); }
+inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<MeshObject*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
 inline s32 DirectionalLight_SetShadowOwner(Word self, Word a1) { return callVia<s32>(k3_00B7BDF0, game::exe::fn::render::BSP_DirectionalLight_SetShadowOwner, self, {a1}); }
 inline s32 NativeResourceManager_LoadDefaultFactory(Word self, Word a1) { return callVia<s32>(k3_00B80D70, game::exe::fn::effects::loadDefaultResource, self, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
-inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
-inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(game::exe::fn::entity::refreshWorld, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<Matrix*>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline s32 EntityPose_RefreshWorld(Word self) { return callVia<s32>(k3_00414DB0, game::exe::fn::entity::refreshWorld, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 function_4254B0(Word a1, Word a2) { return call<s32>(game::exe::fn::planes::complain, 0, {a1, a2}); }
 inline Object_27* GlobalConfig_GetSingleton(Word self) { return callVia<Object_27*>(k3_00432650, game::exe::fn::score::settings, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
-inline s32 ResourceManager_GetSingleton(Word self) { return call<s32>(game::exe::fn::effects::resources, self); }
+inline s32 ResourceManager_GetSingleton(Word self) { return callVia<s32>(k3_004C1400, game::exe::fn::effects::resources, self); }
 inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
-inline s32 STL_CheckedDwordVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, self, {a1, a2, a3, a4}); }
+inline s32 STL_CheckedDwordVector_InsertOne(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00505D50, game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, self, {a1, a2, a3, a4}); }
 inline Object_23* function_5357E0(Word a1, Word a2, Word a3) { return callVia<Object_23*>(k3_005357E0, game::exe::fn::AI::fn_5357E0, 0, {a1, a2, a3}); }
 inline s32 function_537B80(Word self, Word a1) { return callVia<s32>(k3_00537B80, game::exe::fn::other::fn_537B80, self, {a1}); }
-inline s32 Simple3dScene_Init(Word self) { return call<s32>(game::exe::fn::app::BSP_Simple3dScene_Init, self); }
-inline s32 MapScene_SetupOceanMaterials(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::BSP_MapScene_SetupOceanMaterials, self, {a1, a2}); }
-inline GeneratedModel* MapScene_BuildQuad(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return call<GeneratedModel*>(game::exe::fn::other::BSP_MapScene_BuildQuad, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
+inline s32 Simple3dScene_Init(Word self) { return callVia<s32>(k3_0093CCC0, game::exe::fn::app::BSP_Simple3dScene_Init, self); }
+inline s32 MapScene_SetupOceanMaterials(Word self, Word a1, Word a2) { return callVia<s32>(k3_0093D2D0, game::exe::fn::render::BSP_MapScene_SetupOceanMaterials, self, {a1, a2}); }
+inline GeneratedModel* MapScene_BuildQuad(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<GeneratedModel*>(k3_0093DE10, game::exe::fn::other::BSP_MapScene_BuildQuad, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
 }
 }

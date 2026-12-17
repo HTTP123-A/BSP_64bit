@@ -343,3 +343,5 @@ extern "C" const x32::Fn k3a_007AF740 = GAME_MEMBER(ScenePath_PointToWorldCached
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007AF800 = &::game::xscene7ada60e::enter_7AF800; extern "C" void k3_007AF800(x32::Cpu& c) { k3a_007AF800(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007B0900 = &::game::xscene7ada60e::enter_7B0900; extern "C" void k3_007B0900(x32::Cpu& c) { k3a_007B0900(c); }   // K3 direct target (batch 6: adapter of this module)

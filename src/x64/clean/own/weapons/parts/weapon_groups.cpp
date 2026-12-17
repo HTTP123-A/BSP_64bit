@@ -1,6 +1,7 @@
 // weapon_groups.cpp - the player's choice of weapons on a ship, bomber or boat: group 1 to 7 of the guns of his unit (and of the boats of a formation), and the screens that show them.
 // What a group is (keys, roles, sights, which guns) is the table of weapon_groups.h; this file puts its functions in the game's places.
 #include "../racks/racks_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
 #include "weapon_groups.h"
 #include "target_pick.h"
@@ -136,16 +137,24 @@ void acceptsGun(x32::Cpu& c) {
     x32::core_fn(kAcceptsGun)(c);
 }
 // 00959C20 Unit_ApplyGunAimMessage(message), ret 4: group 6 / 7 = one missile per press of fire (weapon_groups.h fireMissile), else the game's
-u32 g_notReadyLogged = 0;
+u32 g_heldLogged = 0;
 void applyAim(x32::Cpu& c) {
     const u32 stack = c.esp, unit = c.ecx, message = x32::m32(c.esp + 4), group = x32::m32(message + weapon_groups::at::messageGroup);
-    if (!weapon_groups::isMissileGroup(group)) { x32::core_fn(kApplyAim)(c); return; }
+    if (!weapon_groups::isMissileGroup(group)) {
+        weapon_groups::leaveMissileGroups(memory, unit);
+        x32::core_fn(kApplyAim)(c);
+        return;
+    }
     const u32 edx = c.edx;
     const bool pressed = memory.r8(message + weapon_groups::at::messageFirePressed) != 0;
     const u32 gun = weapon_groups::fireMissile(memory, unit, message, group);
-    if (gun) x32::glog("weapon groups: fire group %u type %d launcher %08X target %08X", group, weapon_groups::chosenType(memory, unit, group), gun,
-                       weapon_groups::playerTarget(memory, unit));
-    else if (pressed && g_notReadyLogged < 32) { ++g_notReadyLogged; x32::glog("weapon groups: fire group %u type %d: no launcher ready", group, weapon_groups::chosenType(memory, unit, group)); }
+    const s32 type = weapon_groups::chosenType(memory, unit, group);
+    if (gun) x32::glog("weapon groups: fire group %u type %d launcher %08X target %08X%s", group, type, gun, weapon_groups::missileTarget(memory, unit, group),
+                       pressed ? "" : " (held cell loaded)");
+    else if (pressed && g_heldLogged < 64) {
+        ++g_heldLogged;
+        x32::glog("weapon groups: fire group %u type %d: no cell loaded, held for the player %.0f s", group, type, weapons::missile::kHoldSeconds);
+    }
     c.ecx = unit;
     c.edx = edx;
     c.esp = stack + 8;
@@ -318,6 +327,7 @@ x32::Rep rows[] = {
     ROW(0x519120, "enterBomber", enterBomber), ROW(0x519160, "leaveBomber", leaveBomber), ROW(0x519B00, "bindBomber", bindBomber), ROW(0x519830, "beginBomberScreen", beginBomberScreen),
     ROW(0x5193D0, "endBomberScreen", endBomberScreen), ROW(0x519D40, "collectPages", collectPages),
 };
+extern "C" const x32::Fn k3a_00545360 = (game::entryOf<x32::CC_THISCALL, &suspend>()); extern "C" void k3_00545360(x32::Cpu& c) { k3a_00545360(c); }   // K3 direct target
 const bool installed = game::install(rows);
 // 545410 was auto_ai's (generated_ai/xai536800e_01.cpp, row removed there): a replace.ini that switches auto_ai switches this row too
 const bool movedFromAutoAi = (x32::rep_came_from(game::exe::fn::weaponGroups::setUnitGroupRoles, "auto_ai"), true);
@@ -335,3 +345,13 @@ const char* missileHudText(u32 screen) {
     return line;
 }
 }  // namespace weapon_groups
+extern "C" const x32::Fn k3a_00545F50 = &x32::FnT<decltype(&::weapons::groups::copyPlain)>::adapt<x32::CC_THISCALL, &::weapons::groups::copyPlain>; extern "C" void k3_00545F50(x32::Cpu& c) { k3a_00545F50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_005467B0 = &x32::FnT<decltype(&::weapons::groups::resize)>::adapt<x32::CC_THISCALL, &::weapons::groups::resize>; extern "C" void k3_005467B0(x32::Cpu& c) { k3a_005467B0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_005470C0 = &x32::FnT<decltype(&::weapons::groups::release)>::adapt<x32::CC_THISCALL, &::weapons::groups::release>; extern "C" void k3_005470C0(x32::Cpu& c) { k3a_005470C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00548410 = &x32::FnT<decltype(&::weapons::groups::step)>::adapt<x32::CC_THISCALL, &::weapons::groups::step>; extern "C" void k3_00548410(x32::Cpu& c) { k3a_00548410(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_005484F0 = &::weapons::groups::updateScreen; extern "C" void k3_005484F0(x32::Cpu& c) { k3a_005484F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00549430 = &x32::FnT<decltype(&::weapons::groups::rebind)>::adapt<x32::CC_THISCALL, &::weapons::groups::rebind>; extern "C" void k3_00549430(x32::Cpu& c) { k3a_00549430(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00954210 = &::weapons::groups::acceptsGun; extern "C" void k3_00954210(x32::Cpu& c) { k3a_00954210(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_009542B0 = &x32::FnT<decltype(&::weapons::groups::hasGroup)>::adapt<x32::CC_THISCALL, &::weapons::groups::hasGroup>; extern "C" void k3_009542B0(x32::Cpu& c) { k3a_009542B0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00545550 = &x32::FnT<decltype(&::weapons::groups::end<13557104>)>::adapt<x32::CC_THISCALL, &::weapons::groups::end<13557104>>; extern "C" void k3_00545550(x32::Cpu& c) { k3a_00545550(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00545600 = &x32::FnT<decltype(&::weapons::groups::end<13557128>)>::adapt<x32::CC_THISCALL, &::weapons::groups::end<13557128>>; extern "C" void k3_00545600(x32::Cpu& c) { k3a_00545600(c); }   // K3 direct target (batch 6: adapter of this module)

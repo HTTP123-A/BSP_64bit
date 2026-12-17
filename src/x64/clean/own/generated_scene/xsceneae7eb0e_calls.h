@@ -10,7 +10,7 @@ constexpr u32 kTable_TerrainWeakLink = game::exe::var::rdata::rdata_D5D660;   //
 namespace exe {
 inline FoliageTypeRecordVector* STL_Allocate18hElements(Word self) { return callVia<FoliageTypeRecordVector*>(k3_00AD5CE0, game::exe::fn::other::STL_Allocate18hElements_00ad5ce0, self); }
 inline s32 function_AD83D0() { return callVia<s32>(k3_00AD83D0, game::exe::fn::scene::fn_AD83D0, 0); }
-inline s32 FoliageTypeRecordVector_Destroy(Word self) { return call<s32>(game::exe::fn::ocean::BSP_FoliageTypeRecordVector_Destroy, self); }
+inline s32 FoliageTypeRecordVector_Destroy(Word self) { return callVia<s32>(k3_00AD97D0, game::exe::fn::ocean::BSP_FoliageTypeRecordVector_Destroy, self); }
 inline s32 FoliageTypeRecordVector_EraseAll(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00AD9880, game::exe::fn::ocean::BSP_FoliageTypeRecordVector_EraseAll, self, edx_, {a1, a2}); }
 inline s32 function_ADAC30(Word self) { return callVia<s32>(k3_00ADAC30, game::exe::fn::other::fn_ADAC30, self); }
 inline s32 function_ADAC40(Word self) { return callVia<s32>(k3_00ADAC40, game::exe::fn::other::fn_ADAC40, self); }
@@ -23,11 +23,11 @@ inline s32 function_AE7C90(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline FoliageTypeRecordVector* function_AE7E40(Word self, Word a1, Word a2, Word a3) { return callVia<FoliageTypeRecordVector*>(k3_00AE7E40, game::exe::fn::scene::fn_AE7E40, self, {a1, a2, a3}); }
 inline FoliageTypeRecordVector* function_AE7F10(Word self, Word a1, Word a2, Word a3) { return callVia<FoliageTypeRecordVector*>(k3_00AE7F10, game::exe::fn::other::fn_AE7F10, self, {a1, a2, a3}); }
 inline s32 vsub_iter_step_xz(Word self) { return callVia<s32>(k3_00AEB0B0, game::exe::fn::other::vsub_iter_step_xz_00aeb0b0, self); }
-inline s32 vsub_iter_step_x(Word self) { return call<s32>(game::exe::fn::other::vsub_iter_step_x_00aeb1f0, self); }
+inline s32 vsub_iter_step_x(Word self) { return callVia<s32>(k3_00AEB1F0, game::exe::fn::other::vsub_iter_step_x_00aeb1f0, self); }
 inline s32 vsub_iter_step_z(Word self) { return callVia<s32>(k3_00AEB310, game::exe::fn::other::vsub_iter_step_z_00aeb310, self); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline float Vector2f_ReciprocalLength(Word self) { return callFloat(game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
+inline float Vector2f_ReciprocalLength(Word self) { return callFloatVia(k3_00419260, game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
 inline s32 WeakOwner_Construct(Word self) { return callVia<s32>(k3_00925490, game::exe::fn::render::startLinked, self); }
 inline s32 WeakOwner_Destroy(Word self) { return callVia<s32>(k3_00925540, game::exe::fn::render::endLinked, self); }
 }

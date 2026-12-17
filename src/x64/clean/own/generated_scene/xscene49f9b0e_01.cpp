@@ -670,6 +670,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::UnitTraffic_KillInBox), "auto_scene", "UnitTraffic_KillInBox", GAME_MEMBER(UnitTraffic_KillInBox)},
     {EXE_ROW(fn::other::BSP_OwnedPathRuntime_Destruct), "auto_scene", "OwnedPathRuntime_Destruct", GAME_MEMBER(OwnedPathRuntime_Destruct)},
 };
+extern "C" const x32::Fn k3a_0049FC80 = GAME_MEMBER(SoldierType_ConstructWithAnims); extern "C" void k3_0049FC80(x32::Cpu& c) { k3a_0049FC80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004A50D0 = GAME_MEMBER(SceneTrafficRuntime_Construct); extern "C" void k3_004A50D0(x32::Cpu& c) { k3a_004A50D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049F9B0 = GAME_MEMBER(TrafficRecord_Construct); extern "C" void k3_0049F9B0(x32::Cpu& c) { k3a_0049F9B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049FA70 = GAME_MEMBER(TrafficRecord_Copy); extern "C" void k3_0049FA70(x32::Cpu& c) { k3a_0049FA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049FB20 = GAME_MEMBER(PathRuntime_Destruct); extern "C" void k3_0049FB20(x32::Cpu& c) { k3a_0049FB20(c); }   // K3 direct target

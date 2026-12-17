@@ -12,11 +12,11 @@ constexpr u32 kText_time = game::exe::var::text::time;   // "time"
 inline s32& g_F8AB5C = global<s32>(game::exe::var::data::data_F8AB5C);
 inline s32& g_10904E8 = global<s32>(game::exe::var::data::data_10904E8);
 namespace exe {
-inline s32 GuiWidgetD5BBF8Pool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiWidgetD5BBF8Pool_Destroy, self); }
-inline s32 GuiWidgetPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiWidgetPool_Destroy, self); }
-inline s32 GuiButtonPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiButtonPool_Destroy, self); }
-inline s32 GuiMoviePool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiMoviePool_Destroy, self); }
-inline s32 GuiIconPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiIconPool_Destroy, self); }
+inline s32 GuiWidgetD5BBF8Pool_Destroy(Word self) { return callVia<s32>(k3_00A9AFD0, game::exe::fn::hud::BSP_GuiWidgetD5BBF8Pool_Destroy, self); }
+inline s32 GuiWidgetPool_Destroy(Word self) { return callVia<s32>(k3_00AA7470, game::exe::fn::hud::BSP_GuiWidgetPool_Destroy, self); }
+inline s32 GuiButtonPool_Destroy(Word self) { return callVia<s32>(k3_00AAB9F0, game::exe::fn::hud::BSP_GuiButtonPool_Destroy, self); }
+inline s32 GuiMoviePool_Destroy(Word self) { return callVia<s32>(k3_00AAD040, game::exe::fn::hud::BSP_GuiMoviePool_Destroy, self); }
+inline s32 GuiIconPool_Destroy(Word self) { return callVia<s32>(k3_00AB1FD0, game::exe::fn::hud::BSP_GuiIconPool_Destroy, self); }
 inline s32 ParticleSystem_DestroyLock() { return callVia<s32>(k3_00AF2650, game::exe::fn::effects::BSP_ParticleSystem_DestroyLock, 0); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }

@@ -16,7 +16,7 @@ inline Ref<TypeId>& g_1090918 = global<Ref<TypeId>>(game::exe::var::data::data_1
 inline s32& g_109091C = global<s32>(game::exe::var::data::data_109091C);
 inline s32& g_1090920 = global<s32>(game::exe::var::data::data_1090920);
 namespace exe {
-inline s32 TypeInfo_Initialize3dObject(Word self) { return call<s32>(game::exe::fn::typeInfo::initialize3dObject, self); }
+inline s32 TypeInfo_Initialize3dObject(Word self) { return callVia<s32>(k3_00B74F90, game::exe::fn::typeInfo::initialize3dObject, self); }
 inline s32 Crc32_BuildTable(Word self) { return callVia<s32>(k3_00BB9F40, game::exe::fn::other::BSP_Crc32_BuildTable, self); }
 inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }

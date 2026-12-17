@@ -2,7 +2,7 @@
 #   OLD = a build whose direct calls were not counted (G26), NEW = with k3_count (G30). Read only.
 import os, re, sys
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = os.path.dirname(W) + '/autotrain/obj/tour/'
-K = {int(x, 16) for x in re.findall(r'0x([0-9A-F]{8})u,', open(W + '/clean/own/shared/k3_direct.cpp').read())}
+K = {int(x, 16) for x in re.findall(r'&k3a_([0-9A-F]{8})\}', open(W + '/clean/own/shared/k3_direct.cpp').read())}
 B1 = {int(l.split('\t')[2], 16) for l in open(W + '/k3/batch1_applied.tsv')}
 def calls(n): return {int(a, 16): int(b) for a, b in (l.split() for l in open(T + n + '/calls.txt') if l.strip())}
 a, b = calls(sys.argv[1]), calls(sys.argv[2])

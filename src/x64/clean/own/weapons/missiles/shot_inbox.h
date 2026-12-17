@@ -19,17 +19,20 @@ inline std::atomic<uint32_t>& refusedOffLuaThread() { static std::atomic<uint32_
 
 // a launch: the shot's Flight part (rocket + 310h), the unit numbers of who fired it and of its target (Actor+174h, 0 = none);
 // outOfRange: the local player's own shot at a target it cannot reach (missile_reach.h): the HUD warns, the shot flies (owner 17/12)
-struct LaunchRequest { uint32_t flight; int32_t owner, target; bool outOfRange = false; };
+// ordered: the local player's own trigger (its target is kept; others take the salvo plan's, missile_host.h launchTick)
+// sam: a SAM (shared/salvo_plan.h isSam), for the count of what one ship guides (missile_flight.cpp guidedBy)
+// side: the launcher's (0 Allied, 1 Axis), for the missiles of a side whose target is not chosen yet (missile_flight.cpp unbornOf)
+struct LaunchRequest { uint32_t flight; int32_t owner, target; bool outOfRange = false; bool ordered = false; bool sam = false; int32_t side = -1; };
 // an air step: the rocket object, the fixed step it happened in (exe stepNumber; the Lua thread takes only the current one), its seconds
 struct StepRequest { uint32_t rocket; uint32_t step; float seconds; };
 
 template <int kCapacity> class ShotInbox {
 public:
     // any thread. false = full (the request is dropped and counted; the shot flies on its motor)
-    bool announce(uint32_t flight, int32_t owner, int32_t target, bool outOfRange = false) {
+    bool announce(uint32_t flight, int32_t owner, int32_t target, bool outOfRange = false, bool ordered = false, bool sam = false, int32_t side = -1) {
         const std::lock_guard<std::mutex> guard(lock_);
         if (launchCount_ >= kCapacity) { dropped_.fetch_add(1, std::memory_order_relaxed); return false; }
-        launches_[launchCount_++] = LaunchRequest{flight, owner, target, outOfRange};
+        launches_[launchCount_++] = LaunchRequest{flight, owner, target, outOfRange, ordered, sam, side};
         return true;
     }
     // any thread. A rocket asked twice in one fixed step is one request with both times
@@ -42,6 +45,20 @@ public:
         return true;
     }
     // the Lua thread: everything waiting, oldest first; the inbox is empty afterwards
+    // any thread: launches of `owner` (SAMs or the others) not yet taken by the fixed step
+    int waitingBy(int32_t owner, bool sam) {
+        const std::lock_guard<std::mutex> guard(lock_);
+        int n = 0;
+        for (int i = 0; i < launchCount_; ++i) n += launches_[i].owner == owner && launches_[i].sam == sam ? 1 : 0;
+        return n;
+    }
+    // any thread: anti-ship launches of `side` not yet taken by the fixed step (their target is not chosen yet)
+    int waitingOf(int32_t side) {
+        const std::lock_guard<std::mutex> guard(lock_);
+        int n = 0;
+        for (int i = 0; i < launchCount_; ++i) n += launches_[i].side == side && !launches_[i].sam ? 1 : 0;
+        return n;
+    }
     int takeLaunches(LaunchRequest (&out)[kCapacity]) {
         const std::lock_guard<std::mutex> guard(lock_);
         const int n = launchCount_;

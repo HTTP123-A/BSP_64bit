@@ -21,14 +21,14 @@ namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 SceneDatabase_CreateEntityByName(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SceneDatabase_CreateEntityByName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 Game_SetGameMode(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BC890, game::exe::fn::menu::setGameMode, self, {a1, a2}); }
 inline s32 SceneRecordList_DestroyAll(Word self) { return callVia<s32>(k3_004BF930, game::exe::fn::other::BSP_SceneRecordList_DestroyAll, self); }
 inline s32 World_CreateMatrixVectorSentinel() { return callVia<s32>(k3_004C3080, game::exe::fn::other::BSP_World_CreateMatrixVectorSentinel, 0); }
-inline s32 Game_AssignPartyPlayerSlots(Word self, Word a1) { return call<s32>(game::exe::fn::mission::shareUnits, self, {a1}); }
+inline s32 Game_AssignPartyPlayerSlots(Word self, Word a1) { return callVia<s32>(k3_004C3840, game::exe::fn::mission::shareUnits, self, {a1}); }
 inline s32 Game_SelectSceneRecord(Word self, Word a1) { return callVia<s32>(k3_004C6890, game::exe::fn::other::BSP_Game_SelectSceneRecord, self, {a1}); }
-inline s32 GameReferenceSlots_ReserveActualStorage(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_GameReferenceSlots_ReserveActualStorage, self, {a1}); }
+inline s32 GameReferenceSlots_ReserveActualStorage(Word self, Word a1) { return callVia<s32>(k3_004C86A0, game::exe::fn::other::BSP_GameReferenceSlots_ReserveActualStorage, self, {a1}); }
 }
 }

@@ -19,8 +19,6 @@
 0	1	src/x64/clean/own/hot.h
 0	1	src/x64/clean/own/hot_entry.h
 0	2	src/x64/clean/own/hot_node.h
-0	1	src/x64/clean/own/effects/camera_particles.cpp
-0	4	src/x64/clean/own/scene/scene_walk.cpp
 0	144	src/x64/clean/own/legacy/islands.cpp
 0	3	src/x64/clean/own/menu/hud/marker_drawing.cpp
 0	6	src/x64/clean/own/menu/hud/markers.cpp
@@ -94,7 +92,7 @@
 0	4	src/x64/clean/own/scene/camera.h
 0	4	src/x64/clean/own/scene/foliage.cpp
 0	1	src/x64/clean/own/scene/game_calls.h
-0	189	src/x64/clean/own/scene/kind_rows.inc
+0	46	src/x64/clean/own/scene/kind_rows.inc
 0	1	src/x64/clean/own/scene/kinds.cpp
 0	3	src/x64/clean/own/scene/mesh.cpp
 0	5	src/x64/clean/own/scene/nodes.cpp
@@ -158,9 +156,9 @@
 0	1	src/x64/clean/own/weapons/parts/movie.cpp
 0	1	src/x64/clean/own/weapons/parts/permissions.cpp
 0	7	src/x64/clean/own/weapons/parts/shot_values.cpp
-9	7	src/x64/clean/own/weapons/parts/target_pick.h
-3	6	src/x64/clean/own/weapons/parts/weapon_groups.cpp
-16	27	src/x64/clean/own/weapons/parts/weapon_groups.h
+9	5	src/x64/clean/own/weapons/parts/target_pick.h
+3	5	src/x64/clean/own/weapons/parts/weapon_groups.cpp
+16	28	src/x64/clean/own/weapons/parts/weapon_groups.h
 0	16	src/x64/clean/own/weapons/parts/world_lists.cpp
 0	6	src/x64/clean/own/weapons/racks/catapult.cpp
 0	41	src/x64/clean/own/weapons/racks/launch.cpp

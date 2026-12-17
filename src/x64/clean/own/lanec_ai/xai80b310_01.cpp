@@ -893,6 +893,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::SessionMessage_SHIP_GUNS_SYNC_Write), "lanec_ai", "SessionMessage_SHIP_GUNS_SYNC_Write", GAME_MEMBER(SessionMessage_SHIP_GUNS_SYNC_Write)},
     {EXE_ROW(fn::weapons::BSP_UnitInstance_CountOwnTorpedoesThreatening), "lanec_ai", "UnitInstance_CountOwnTorpedoesThreatening", GAME_MEMBER(UnitInstance_CountOwnTorpedoesThreatening)},
 };
+extern "C" const x32::Fn k3a_0080C060 = GAME_MEMBER(TurnPathCircleToCircleCandidates); extern "C" void k3_0080C060(x32::Cpu& c) { k3a_0080C060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080B310 = GAME_MEMBER(TurnPathPlanner_PathLength); extern "C" void k3_0080B310(x32::Cpu& c) { k3a_0080B310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080B530 = GAME_REGISTERS(TurnPathCircleReachesGoal); extern "C" void k3_0080B530(x32::Cpu& c) { k3a_0080B530(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080B690 = GAME_MEMBER(TurnPathApplyClimb); extern "C" void k3_0080B690(x32::Cpu& c) { k3a_0080B690(c); }   // K3 direct target

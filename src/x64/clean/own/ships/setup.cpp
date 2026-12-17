@@ -1,5 +1,6 @@
 // setup.cpp - a unit with health enters the scene: its parts, its model, the number on the hull, what the scene file says about it.
 #include "ship_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -93,6 +94,7 @@ x32::Rep rows[] = {
     {0x87BCC0, "ship_setup", "initHealth", GAME_MEMBER(initHealth)},
     {0x955420, "ship_setup", "initModel", GAME_MEMBER(initModel)},
 };
+extern "C" const x32::Fn k3a_00955420 = GAME_MEMBER(initModel); extern "C" void k3_00955420(x32::Cpu& c) { k3a_00955420(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

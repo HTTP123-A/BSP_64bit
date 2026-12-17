@@ -200,6 +200,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_GlobalConfigEffectState_Destroy), "auto_effects", "GlobalConfigEffectState_Destroy", GAME_MEMBER(GlobalConfigEffectState_Destroy)},
     {EXE_ROW(fn::other::BSP_PowerUpManager_OnPowerupEffectMessage), "auto_effects", "PowerUpManager_OnPowerupEffectMessage", GAME_MEMBER(PowerUpManager_OnPowerupEffectMessage)},
 };
+extern "C" const x32::Fn k3a_00879330 = GAME_CDECL(copy_native_damageable_fake_effect_rows); extern "C" void k3_00879330(x32::Cpu& c) { k3a_00879330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0087AB80 = GAME_REGISTERS(uninitialized_fill_native_damageable_fake_effect_rows_87AB80); extern "C" void k3_0087AB80(x32::Cpu& c) { k3a_0087AB80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00879240 = GAME_MEMBER(DamageableClass_DestroyEffectVector); extern "C" void k3_00879240(x32::Cpu& c) { k3a_00879240(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00879870 = GAME_CDECL(copy_backward_native_damageable_fake_effect_rows); extern "C" void k3_00879870(x32::Cpu& c) { k3a_00879870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008799F0 = GAME_REGISTERS(uninitialized_copy_native_damageable_fake_effect_rows); extern "C" void k3_008799F0(x32::Cpu& c) { k3a_008799F0(c); }   // K3 direct target

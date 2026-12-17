@@ -12,8 +12,8 @@ constexpr u32 kText_return_PixelIn = game::exe::var::rdata::rdata_D5F5D0;   // "
 constexpr u32 kText_sPixelIn_PixelIn = game::exe::var::rdata::rdata_D5F678;   // "		sPixelIn PixelIn;\n"
 constexpr u32 kText_sPixelIn_UnpackInterpolators_sInterpolat = game::exe::var::rdata::rdata_D5F690;   // "\nsPixelIn UnpackInterpolators(sInterpolators INT)"
 namespace exe {
-inline void ShaderSource_AppendCStringLine(Word self, Word text) { call(game::exe::fn::render::BSP_ShaderSource_AppendCStringLine, self, {text}); }
+inline void ShaderSource_AppendCStringLine(Word self, Word text) { callVia<u32>(k3_00B34F20, game::exe::fn::render::BSP_ShaderSource_AppendCStringLine, self, {text}); }
 inline void ShaderSource_AppendStringLine(Word self, Word text) { callVia<u32>(k3_00B35030, game::exe::fn::render::BSP_ShaderSource_AppendStringLine, self, {text}); }
-template <class... A> void ShaderSource_AppendFormattedLine(A... a) { call(game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
+template <class... A> void ShaderSource_AppendFormattedLine(A... a) { callVia<u32>(k3_00B35110, game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
 }
 }

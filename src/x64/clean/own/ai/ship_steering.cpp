@@ -248,6 +248,8 @@ x32::Rep rows[] = {
     {0x9DE050, "ai_ships", "setGoal", GAME_MEMBER(setGoal)},
     {0x9E00A0, "ai_ships", "holdHeadingAndStop", GAME_MEMBER(holdHeadingAndStop)},
 };
+extern "C" const x32::Fn k3a_009D7050 = GAME_MEMBER(refreshZones); extern "C" void k3_009D7050(x32::Cpu& c) { k3a_009D7050(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009DA4E0 = GAME_MEMBER(clearWay); extern "C" void k3_009DA4E0(x32::Cpu& c) { k3a_009DA4E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D67F0 = GAME_MEMBER(addUnitPrice); extern "C" void k3_009D67F0(x32::Cpu& c) { k3a_009D67F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DA1D0 = GAME_MEMBER(mayAvoidTorpedoes); extern "C" void k3_009DA1D0(x32::Cpu& c) { k3a_009DA1D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DA250 = GAME_MEMBER(rudderFor); extern "C" void k3_009DA250(x32::Cpu& c) { k3a_009DA250(c); }   // K3 direct target

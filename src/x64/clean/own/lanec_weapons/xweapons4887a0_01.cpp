@@ -1104,6 +1104,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::endScripts), "lanec_weapons", "LuaStateOwner_Close", GAME_MEMBER(LuaStateOwner_Close)},
     {EXE_ROW(fn::planes::BSP_Plane_IntersectSegment), "lanec_weapons", "Plane_IntersectSegment", GAME_MEMBER(Plane_IntersectSegment)},
 };
+extern "C" const x32::Fn k3a_0078A430 = GAME_MEMBER(NetworkPacketStatistics_FrameUpdate); extern "C" void k3_0078A430(x32::Cpu& c) { k3a_0078A430(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4CB90 = GAME_MEMBER(PostEffectPass_GetRaw08); extern "C" void k3_00B4CB90(x32::Cpu& c) { k3a_00B4CB90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004887A0 = GAME_MEMBER(function_4887A0); extern "C" void k3_004887A0(x32::Cpu& c) { k3a_004887A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C4CC0 = GAME_MEMBER(function_4C4CC0); extern "C" void k3_004C4CC0(x32::Cpu& c) { k3a_004C4CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C90D0 = GAME_MEMBER(STL_String_AppendSubstr); extern "C" void k3_004C90D0(x32::Cpu& c) { k3a_004C90D0(c); }   // K3 direct target

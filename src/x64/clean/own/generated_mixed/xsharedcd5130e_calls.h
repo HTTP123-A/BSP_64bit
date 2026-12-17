@@ -193,7 +193,7 @@ inline Object_1* function_A01650() { return callVia<Object_1*>(k3_00A01650, game
 inline s32 function_A168A0() { return callVia<s32>(k3_00A168A0, game::exe::fn::other::fn_A168A0, 0); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline Object_2* STL_WarningTree24_AllocateBlankNode() { return callVia<Object_2*>(k3_0096BAF0, game::exe::fn::other::STL_WarningTree24_AllocateBlankNode_0096baf0, 0); }
 }
 }

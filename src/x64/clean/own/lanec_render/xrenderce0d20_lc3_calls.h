@@ -7,7 +7,7 @@
 namespace game::xrenderce0d20_lc3 {
 
 namespace exe {
-inline s32 LogicalVertexBufferPool_Destroy(Word self) { return call<s32>(game::exe::fn::render::BSP_LogicalVertexBufferPool_Destroy, self); }
+inline s32 LogicalVertexBufferPool_Destroy(Word self) { return callVia<s32>(k3_00B4A310, game::exe::fn::render::BSP_LogicalVertexBufferPool_Destroy, self); }
 inline s32 LogicalIndexBufferPool_Destroy(Word self) { return callVia<s32>(k3_00B4A490, game::exe::fn::other::BSP_LogicalIndexBufferPool_Destroy, self); }
 }
 }

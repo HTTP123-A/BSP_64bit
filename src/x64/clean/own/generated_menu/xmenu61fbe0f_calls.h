@@ -45,13 +45,13 @@ inline s32& g_E08C7C = global<s32>(game::exe::var::data::data_E08C7C);
 inline s32& g_E08C80 = global<s32>(game::exe::var::data::data_E08C80);
 inline s32& g_E08C84 = global<s32>(game::exe::var::data::data_E08C84);
 namespace exe {
-inline Object_4* GuiWidget_GetSize(Word self) { return call<Object_4*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline Object_4* GuiWidget_GetSize(Word self) { return callVia<Object_4*>(k3_00AA6740, game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
 inline s32 GuiWidget_SetListenerFields(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA6BC0, game::exe::fn::menu::setListener, self, {a1, a2}); }
-inline s32 GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
 inline s32 TextContext_ClearGlyphChildren(Word self) { return callVia<s32>(k3_00AB80C0, game::exe::fn::menu::removeButtons, self); }
 inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 WideString_ConstructFromCString(Word self, Word a1) { return callVia<s32>(k3_004C5E60, game::exe::fn::other::BSP_WideString_ConstructFromCString, self, {a1}); }
 inline Object_5* NativeString_ConstructByte(Word self, Word a1) { return callVia<Object_5*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
 inline s32 TextContext_SetGlyphReference(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00531130, game::exe::fn::hud::BSP_TextContext_SetGlyphReference, self, {a1, a2, a3}); }

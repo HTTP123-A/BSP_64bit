@@ -9,14 +9,14 @@ constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table
 inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 inline Ref<FrontEndManager>& g_E198AC = global<Ref<FrontEndManager>>(game::exe::var::menus::main);
 namespace exe {
-inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(game::exe::fn::input::update, self, {a1}); }
+inline s32 InputManager_Update(Word self, Word a1) { return callVia<s32>(k3_00A92C40, game::exe::fn::input::update, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 Game_RequestMissionStart() { return callVia<s32>(k3_00439020, game::exe::fn::script::BSP_Game_RequestMissionStart, 0); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline InputManager* InputManager_GetSingleton(Word self) { return callVia<InputManager*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, game::exe::fn::screen::open, self, {a1, a2}); }
 inline s32 Game_ClearPendingMissionName(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::script::BSP_Game_ClearPendingMissionName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 function_4D6790(Word self, Word a1) { return callVia<s32>(k3_004D6790, game::exe::fn::gui::addPage, self, {a1}); }
-inline s32 Game_SetPendingScene(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_Game_SetPendingScene, self, {a1, a2}); }
+inline s32 Game_SetPendingScene(Word self, Word a1, Word a2) { return callVia<s32>(k3_004E2770, game::exe::fn::other::BSP_Game_SetPendingScene, self, {a1, a2}); }
 inline s32 StringVector_Assign(Word self, Word a1) { return callVia<s32>(k3_00506C80, game::exe::fn::other::BSP_StringVector_Assign, self, {a1}); }
 inline s32 BriefingScreen_SetMissionData(Word self, Word a1, Word a2) { return callVia<s32>(k3_0051DCE0, game::exe::fn::script::BSP_BriefingScreen_SetMissionData, self, {a1, a2}); }
 inline s32 LoadingScreen_SetMissionText(Word self) { return callVia<s32>(k3_0057D060, game::exe::fn::script::BSP_LoadingScreen_SetMissionText, self); }

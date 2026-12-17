@@ -383,6 +383,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_Session_RequestPlayerSurrender), "auto_network", "Session_RequestPlayerSurrender", GAME_MEMBER(Session_RequestPlayerSurrender)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveLetsPlay), "auto_network", "Session_ReceiveLetsPlay", GAME_MEMBER(Session_ReceiveLetsPlay)},
 };
+extern "C" const x32::Fn k3a_00771CC0 = GAME_MEMBER(Session_SwapSlotRefuse); extern "C" void k3_00771CC0(x32::Cpu& c) { k3a_00771CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00771E80 = GAME_MEMBER(Session_RequestSlotAiEnable); extern "C" void k3_00771E80(x32::Cpu& c) { k3a_00771E80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00771FC0 = GAME_MEMBER(Session_ReceiveLetsPlay); extern "C" void k3_00771FC0(x32::Cpu& c) { k3a_00771FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007712F0 = GAME_MEMBER(Session_ClientEnterPlay); extern "C" void k3_007712F0(x32::Cpu& c) { k3a_007712F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007717A0 = GAME_MEMBER(Session_HostRefreshScene); extern "C" void k3_007717A0(x32::Cpu& c) { k3a_007717A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007718F0 = GAME_MEMBER(Session_RequestSelectPlayer); extern "C" void k3_007718F0(x32::Cpu& c) { k3a_007718F0(c); }   // K3 direct target
@@ -391,3 +394,5 @@ extern "C" const x32::Fn k3a_00771F20 = GAME_MEMBER(Session_RequestPlayerSurrend
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00771990 = &::game::xnetwork7712f0e::enter_771990; extern "C" void k3_00771990(x32::Cpu& c) { k3a_00771990(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00771AC0 = &::game::xnetwork7712f0e::enter_771AC0; extern "C" void k3_00771AC0(x32::Cpu& c) { k3a_00771AC0(c); }   // K3 direct target (batch 6: adapter of this module)

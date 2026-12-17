@@ -1,0 +1,54 @@
+// 7C32C3
+// to be polished: plain form, because: plain form asked for
+void enter_7C32C3(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    const Fpu fpu{c};
+    bool zero = false;
+    goto at7C32C3;
+at7C32B0:
+    ecx = memory<u32>(esp + 0x1C);
+    eax = memory<u32>(edi - 0x10);
+    esi = memory<u32>(ecx - 0x10);
+    ecx -= 0x10u;
+    edi -= 0x10u;
+    ebx -= 0x10u;
+at7C32C3:
+    ebp -= 0x10u;
+    { const u32 left = esi, right = eax, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x1C) = ecx;
+    if (zero) goto at7C32F8;
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(ecx) = eax;
+    if (zero) goto at7C32DE;
+    eax += 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::shared::fn_7C32C3 + 0x1B);
+at7C32DE:
+    if (esi == 0) goto at7C32F8;
+    eax = esi + 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::shared::fn_7C32C3 + 0x29);
+    if (eax != 0) goto at7C32F8;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::shared::fn_7C32C3 + 0x35);
+at7C32F8:
+    { const u32 left = edi, right = memory<u32>(esp + 0x14), result = u32(left - right); zero = result == 0; }
+    fpu.push(memory<float>(ebx - 8));
+    memory<float>(ebp - 8) = float(fpu.pop());
+    fpu.push(memory<float>(ebx - 4));
+    memory<float>(ebp - 4) = float(fpu.pop());
+    fpu.push(memory<float>(ebx));
+    memory<float>(ebp) = float(fpu.pop());
+    if (!zero) goto at7C32B0;
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    eax = memory<u32>(esp + 0x10);
+    edi = pop(c);
+    c.esp = esp + 4; return;
+}
+

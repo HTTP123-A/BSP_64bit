@@ -17,7 +17,7 @@ inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game:
 namespace exe {
 inline s32 XLiveStatsBlock_Destruct(Word self) { return callVia<s32>(k3_00994180, game::exe::fn::network::BSP_XLiveStatsBlock_Destruct, self); }
 inline s32 cNetworkClient_JoinRemotePlayer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A396E0, game::exe::fn::network::BSP_cNetworkClient_JoinRemotePlayer, self, {a1, a2}); }
-inline s32 cNetworkClient_JoinLocalPlayer(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_cNetworkClient_JoinLocalPlayer, self, {a1}); }
+inline s32 cNetworkClient_JoinLocalPlayer(Word self, Word a1) { return callVia<s32>(k3_00A39C50, game::exe::fn::network::BSP_cNetworkClient_JoinLocalPlayer, self, {a1}); }
 inline bool XenonSystemManager_HasSelectedUser(Word self) { return callVia<bool>(k3_00A3E510, game::exe::fn::other::BSP_XenonSystemManager_HasSelectedUser, self); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
 inline s32 XenonSystemManager_GetSelectedSignInState(Word self) { return callVia<s32>(k3_00A3EAD0, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedSignInState, self); }
@@ -30,7 +30,7 @@ inline s32 function_A45150(Word self, Word a1) { return callVia<s32>(k3_00A45150
 inline s32 function_A453C0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00A453C0, game::exe::fn::network::fn_A453C0, self, edx_, {a1, a2}); }
 inline s32 function_A45510(Word self) { return callVia<s32>(k3_00A45510, game::exe::fn::network::fn_A45510, self); }
 inline Object_17* function_A456D0(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_00A456D0, game::exe::fn::network::fn_A456D0, 0, {a1, a2, a3}); }
-inline s32 function_A45840(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::network::fn_A45840, self, edx_, {a1}); }
+inline s32 function_A45840(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A45840, game::exe::fn::network::fn_A45840, self, edx_, {a1}); }
 inline s32 function_A459D0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A459D0, game::exe::fn::network::XLiveStatRecords_InsertionSort, self, edx_, {a1}); }
 inline s32 XLiveSystem_RefreshFriends(Word self) { return callVia<s32>(k3_00A45C60, game::exe::fn::network::BSP_XLiveSystem_RefreshFriends, self); }
 inline Object_17* function_A45F70(Word a1, Word a2, Word a3) { return callVia<Object_17*>(k3_00A45F70, game::exe::fn::network::fn_A45F70, 0, {a1, a2, a3}); }
@@ -43,15 +43,15 @@ inline bool function_A48F00() { return callVia<bool>(k3_00A48F00, game::exe::fn:
 inline s32 XLiveVoice_Destroy(Word self) { return callVia<s32>(k3_00A493A0, game::exe::fn::sound::BSP_XLiveVoice_Destroy, self); }
 inline s32 XLiveSession_JoinRemotePlayer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A49B90, game::exe::fn::network::BSP_XLiveSession_JoinRemotePlayer, self, {a1, a2}); }
 inline s32 XLiveHostQos_FinishIfComplete(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A4A3D0, game::exe::fn::network::BSP_XLiveHostQos_FinishIfComplete, self, {a1, a2}); }
-inline s32 XLiveHostQos_Cancel(Word self) { return call<s32>(game::exe::fn::network::BSP_XLiveHostQos_Cancel, self); }
+inline s32 XLiveHostQos_Cancel(Word self) { return callVia<s32>(k3_00A4AFD0, game::exe::fn::network::BSP_XLiveHostQos_Cancel, self); }
 inline s32 XLiveSession_TerminateXNet_Thunk(Word self) { return callVia<s32>(k3_00A4B020, game::exe::fn::network::BSP_XLiveSession_TerminateXNet_Thunk, self); }
 inline s32 XLiveMatchmaking_Reset(Word self) { return callVia<s32>(k3_00A4B250, game::exe::fn::network::BSP_XLiveMatchmaking_Reset, self); }
 inline s32 XLiveMatchmaking_BeginSearch20(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A4B2A0, game::exe::fn::network::BSP_XLiveMatchmaking_BeginSearch20, self, {a1, a2}); }
 inline s32 XLiveHostQos_Cancel_Copy(Word self) { return callVia<s32>(k3_00A4B410, game::exe::fn::network::BSP_XLiveHostQos_Cancel_Copy, self); }
 inline s32 XLiveMatchmaking_Reset_Copy(Word self) { return callVia<s32>(k3_00A4B460, game::exe::fn::network::BSP_XLiveMatchmaking_Reset_Copy, self); }
 inline s32 XLiveMatchmaking_BeginSearch(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12) { return callVia<s32>(k3_00A4B7F0, game::exe::fn::network::BSP_XLiveMatchmaking_BeginSearch, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12}); }
-inline s32 function_A4D4D0(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D4D0, 0, {a1}); }
-inline s32 XOnlineCleanup() { return call<s32>(game::exe::fn::other::XOnlineCleanup, 0); }
+inline s32 function_A4D4D0(Word a1) { return callVia<s32>(k3_00A4D4D0, game::exe::fn::network::fn_A4D4D0, 0, {a1}); }
+inline s32 XOnlineCleanup() { return callVia<s32>(k3_00A4D5EA, game::exe::fn::other::XOnlineCleanup, 0); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }

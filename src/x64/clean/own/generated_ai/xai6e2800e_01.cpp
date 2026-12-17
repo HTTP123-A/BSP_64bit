@@ -192,3 +192,4 @@ extern "C" const x32::Fn k3a_006E3260 = GAME_MEMBER(TargetState_FieldE0NotPositi
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_006F7DD0 = &::game::xai6e2800e::enter_6F7DD0; extern "C" void k3_006F7DD0(x32::Cpu& c) { k3a_006F7DD0(c); }   // K3 direct target (batch 6: adapter of this module)

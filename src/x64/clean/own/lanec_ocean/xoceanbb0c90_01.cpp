@@ -265,3 +265,5 @@ extern "C" const x32::Fn k3a_00BB4140 = GAME_MEMBER(STL_MpakFileVector_At); exte
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BB4D60 = &::game::xoceanbb0c90::enter_BB4D60; extern "C" void k3_00BB4D60(x32::Cpu& c) { k3a_00BB4D60(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00BB5EA0 = &::game::xoceanbb0c90::enter_BB5EA0; extern "C" void k3_00BB5EA0(x32::Cpu& c) { k3a_00BB5EA0(c); }   // K3 direct target (batch 6: adapter of this module)

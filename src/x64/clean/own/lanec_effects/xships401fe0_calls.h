@@ -15,9 +15,9 @@ inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, 
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 Dyn_LCPSolver_SolveGroupConstraints(Word eax_) { return callWith<s32>(game::exe::fn::other::Dyn_LCPSolver_SolveGroupConstraints, {{&Cpu::eax, eax_}}, {}); }
 inline s32 Dyn_LCPSolver_PreStepGroup(Word a1, Word a2) { return call<s32>(game::exe::fn::other::Dyn_LCPSolver_PreStepGroup, 0, {a1, a2}); }
-inline float Math_SqrtFloat(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_SqrtFloat, 0, {a1}); }
+inline float Math_SqrtFloat(Word a1) { return callFloatVia(k3_004011D0, game::exe::fn::other::BSP_Math_SqrtFloat, 0, {a1}); }
 inline s32 Unknown_Dtor(Word a1) { return callVia<s32>(k3_004042C0, game::exe::fn::other::Unknown_Dtor_004042c0, 0, {a1}); }
-inline s32 function_58D4B0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_58D4B0, self, {a1}); }
+inline s32 function_58D4B0(Word self, Word a1) { return callVia<s32>(k3_0058D4B0, game::exe::fn::other::fn_58D4B0, self, {a1}); }
 inline s32 function_665340(Word self, Word a1) { return callVia<s32>(k3_00665340, game::exe::fn::other::fn_665340, self, {a1}); }
 inline s32 function_8003D0(Word self) { return callVia<s32>(k3_008003D0, game::exe::fn::other::fn_8003D0, self); }
 inline Object_10* function_800630(Word self) { return callVia<Object_10*>(k3_00800630, game::exe::fn::other::fn_800630, self); }

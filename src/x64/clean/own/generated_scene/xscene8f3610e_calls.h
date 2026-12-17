@@ -15,14 +15,14 @@ inline Ref<Ref<Object_13>>& g_E175A0 = global<Ref<Ref<Object_13>>>(game::exe::va
 inline u32& g_E175AC = global<u32>(game::exe::var::data::data_E175AC);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
-inline bool ScenePropertyBag_IteratorNext(Word self) { return call<bool>(game::exe::fn::other::BSP_ScenePropertyBag_IteratorNext, self); }
+inline bool ScenePropertyBag_IteratorNext(Word self) { return callVia<bool>(k3_0047E480, game::exe::fn::other::BSP_ScenePropertyBag_IteratorNext, self); }
 inline s32 ScenePropertyBag_IteratorBegin(Word self) { return callVia<s32>(k3_00480690, game::exe::fn::other::BSP_ScenePropertyBag_IteratorBegin, self); }
 inline s32 EnumSymbol_ReadWord(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_EnumSymbol_ReadWord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline Object_3* SceneProperty_ConstructType11RawStorage(Word self, Word a1, Word a2, Word a3) { return call<Object_3*>(game::exe::fn::other::BSP_SceneProperty_ConstructType11RawStorage, self, {a1, a2, a3}); }
+inline Object_3* SceneProperty_ConstructType11RawStorage(Word self, Word a1, Word a2, Word a3) { return callVia<Object_3*>(k3_008EF460, game::exe::fn::other::BSP_SceneProperty_ConstructType11RawStorage, self, {a1, a2, a3}); }
 inline s32 ScenePropertyBag_Insert(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::BSP_ScenePropertyBag_Insert, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 ScenePropertyBag_AddFloatArrayProperty(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_ScenePropertyBag_AddFloatArrayProperty, self, {a1, a2, a3, a4}); }
-inline Object_3* SceneProperty_Clone(Word self) { return call<Object_3*>(game::exe::fn::other::BSP_SceneProperty_Clone, self); }
+inline s32 ScenePropertyBag_AddFloatArrayProperty(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_008F3510, game::exe::fn::other::BSP_ScenePropertyBag_AddFloatArrayProperty, self, {a1, a2, a3, a4}); }
+inline Object_3* SceneProperty_Clone(Word self) { return callVia<Object_3*>(k3_008F4F60, game::exe::fn::other::BSP_SceneProperty_Clone, self); }
 }
 }

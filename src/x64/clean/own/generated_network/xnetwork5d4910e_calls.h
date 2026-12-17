@@ -11,6 +11,6 @@ namespace exe {
 inline s32 Game_CountActiveParticipantsBySide(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BB770, game::exe::fn::other::BSP_Game_CountActiveParticipantsBySide, self, {a1, a2}); }
 inline u32 Game_GetEffectiveGameMode(Word self) { return callVia<u32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
 inline LobbySettings* LobbySettings_MenuRowForSlot(Word self) { return callVia<LobbySettings*>(k3_005D5500, game::exe::fn::hud::BSP_LobbySettings_MenuRowForSlot, self); }
-inline s32 Session_RequestSlotAiEnable(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_Session_RequestSlotAiEnable, self, {a1, a2}); }
+inline s32 Session_RequestSlotAiEnable(Word self, Word a1, Word a2) { return callVia<s32>(k3_00771E80, game::exe::fn::network::BSP_Session_RequestSlotAiEnable, self, {a1, a2}); }
 }
 }

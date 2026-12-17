@@ -205,6 +205,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::RendererRecordGuard_DestroyBase), "auto_render", "RendererRecordGuard_DestroyBase", GAME_MEMBER(RendererRecordGuard_DestroyBase)},
     {EXE_ROW(fn::render::BSP_RendererRecords20_Reserve), "auto_render", "RendererRecords20_Reserve", GAME_MEMBER(RendererRecords20_Reserve)},
 };
+extern "C" const x32::Fn k3a_00B1F5E0 = GAME_MEMBER(RenderCommandQueue_SubmitDrawable); extern "C" void k3_00B1F5E0(x32::Cpu& c) { k3a_00B1F5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1F850 = GAME_MEMBER(Viewport_Construct); extern "C" void k3_00B1F850(x32::Cpu& c) { k3a_00B1F850(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1F9F0 = GAME_MEMBER(FrameTargets_ResizeRecords); extern "C" void k3_00B1F9F0(x32::Cpu& c) { k3a_00B1F9F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B20C50 = GAME_MEMBER(Platform_IsActiveAndFocused); extern "C" void k3_00B20C50(x32::Cpu& c) { k3a_00B20C50(c); }   // K3 direct target

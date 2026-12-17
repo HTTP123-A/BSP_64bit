@@ -240,6 +240,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_57D3E0), "auto_menu", "function_57D3E0", GAME_STDCALL(function_57D3E0)},
     {EXE_ROW(fn::menu::fn_580650), "auto_menu", "function_580650", GAME_STDCALL(function_580650)},
 };
+extern "C" const x32::Fn k3a_0057C090 = GAME_MEMBER(SingletonCEF260_Destruct); extern "C" void k3_0057C090(x32::Cpu& c) { k3a_0057C090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0057C4C0 = GAME_MEMBER(LoadingScreen_TickHint); extern "C" void k3_0057C4C0(x32::Cpu& c) { k3a_0057C4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0057D060 = GAME_MEMBER(LoadingScreen_SetMissionText); extern "C" void k3_0057D060(x32::Cpu& c) { k3a_0057D060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0057D0D0 = GAME_MEMBER(LoadingScreen_BuildDefaultConfig); extern "C" void k3_0057D0D0(x32::Cpu& c) { k3a_0057D0D0(c); }   // K3 direct target
@@ -247,3 +248,4 @@ extern "C" const x32::Fn k3a_00580650 = GAME_STDCALL(function_580650); extern "C
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0057C360 = &::game::xmenu57c090e::enter_57C360; extern "C" void k3_0057C360(x32::Cpu& c) { k3a_0057C360(c); }   // K3 direct target (batch 6: adapter of this module)

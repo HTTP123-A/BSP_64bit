@@ -17,7 +17,7 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 ReconPlaneUnitInstance_Construct(Word self, Word a1) { return callVia<s32>(k3_0074E0F0, game::exe::fn::planes::BSP_ReconPlaneUnitInstance_Construct, self, {a1}); }
 inline float Unit_GetCachedSpeed(Word self) { return callFloatVia(k3_007B8E60, game::exe::fn::other::BSP_Unit_GetCachedSpeed, self); }
-inline s32 Unit_CopyVectorAC8(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Unit_CopyVectorAC8, self, {a1}); }
+inline s32 Unit_CopyVectorAC8(Word self, Word a1) { return callVia<s32>(k3_007BBB70, game::exe::fn::other::BSP_Unit_CopyVectorAC8, self, {a1}); }
 inline s32 PlaneUnitInstance_Destruct(Word self) { return callVia<s32>(k3_007D03A0, game::exe::fn::planes::BSP_PlaneUnitInstance_Destruct, self); }
 }
 }

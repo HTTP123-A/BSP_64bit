@@ -11,9 +11,9 @@ constexpr u32 kText_sum = game::exe::var::text::sum;   // "sum"
 inline Ref<Object_2>& g_E188A8 = global<Ref<Object_2>>(game::exe::var::theGame);
 namespace exe {
 inline s32 function_5FE8B0(Word self, Word a1) { return callVia<s32>(k3_005FE8B0, game::exe::fn::menu::fn_5FE8B0, self, {a1}); }
-inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
-inline ScenePropertyBag* ScenePropertyBag_Clone(Word self) { return call<ScenePropertyBag*>(game::exe::fn::scenePropertyBag::clone, self); }
-inline s32 MissionScoreRecord_WriteArchive(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_WriteArchive, self, {a1}); }
-inline s32 MissionScoreRecord_ReadArchive(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_ReadArchive, self, {a1}); }
+inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00887E50, game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
+inline ScenePropertyBag* ScenePropertyBag_Clone(Word self) { return callVia<ScenePropertyBag*>(k3_008F41F0, game::exe::fn::scenePropertyBag::clone, self); }
+inline s32 MissionScoreRecord_WriteArchive(Word self, Word a1) { return callVia<s32>(k3_00908A30, game::exe::fn::script::BSP_MissionScoreRecord_WriteArchive, self, {a1}); }
+inline s32 MissionScoreRecord_ReadArchive(Word self, Word a1) { return callVia<s32>(k3_00916A00, game::exe::fn::script::BSP_MissionScoreRecord_ReadArchive, self, {a1}); }
 }
 }

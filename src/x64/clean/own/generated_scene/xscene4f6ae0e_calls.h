@@ -20,11 +20,11 @@ inline s32 FileStoreFactory_Construct(Word self) { return callVia<s32>(k3_00BE53
 inline Object_16* operator_new(Word a1) { return call<Object_16*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 function_41F7B0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0041F7B0, game::exe::fn::AI::fn_41F7B0, self, edx_, {a1, a2}); }
-inline s32 NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline s32 NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 inline s32 function_4F2D50(Word self) { return callVia<s32>(k3_004F2D50, game::exe::fn::scene::fn_4F2D50, self); }
 inline s32 function_4F5D10() { return callVia<s32>(k3_004F5D10, game::exe::fn::scene::fn_4F5D10, 0); }
 inline s32 STL_CheckedDwordVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_004F6210, game::exe::fn::other::STL_CheckedDwordVector_CopyConstruct_004F6210, self, {a1}); }
@@ -34,6 +34,6 @@ inline s32 function_4F6930(Word self, Word edx_, Word a1, Word a2, Word a3, Word
 inline s32 function_4F6A70(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F6A70, game::exe::fn::scene::fn_4F6A70, 0, {a1, a2, a3}); }
 inline s32 function_4F6AE0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F6AE0, game::exe::fn::scene::fn_4F6AE0, self, {a1, a2, a3}); }
 inline s32 function_4F6B50(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F6B50, game::exe::fn::other::fn_4F6B50, self, {a1, a2, a3}); }
-inline Object_19* LoadingQueue_GetInstance(Word self) { return call<Object_19*>(game::exe::fn::other::BSP_LoadingQueue_GetInstance, self); }
+inline Object_19* LoadingQueue_GetInstance(Word self) { return callVia<Object_19*>(k3_004FDE20, game::exe::fn::other::BSP_LoadingQueue_GetInstance, self); }
 }
 }

@@ -282,3 +282,4 @@ extern "C" const x32::Fn k3a_00903BC0 = GAME_MEMBER(World_SegmentBlockedByGround
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009039D0 = &::game::xscene8f9c20e::enter_9039D0; extern "C" void k3_009039D0(x32::Cpu& c) { k3a_009039D0(c); }   // K3 direct target (batch 6: adapter of this module)

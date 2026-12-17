@@ -23,11 +23,14 @@ def _big():   # Ubuntu host: BSP_BIG env, else faultsim_data/bsp_big.env (outsid
 HERE = os.path.dirname(os.path.abspath(__file__)); FS = os.path.dirname(HERE); BIG = _big(); R = '~/bsp_ci/agents/faultsim'
 OUTD = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data\gate'
 a = sys.argv[1:]
+if any(x in ('-h', '--help', '/?', 'help') for x in a): print(__doc__); sys.exit(0)   # 17/12 lane B: --help ran a real gate before
 def opt(n, d=None):
     if n in a: i = a.index(n); v = a[i + 1]; del a[i:i + 2]; return v
     return d
 TREE = opt('--tree', r'C:\BSP\BSP_Source'); REV = opt('--rev', 'HEAD'); HOSTS = opt('--hosts', 'a40:100,big:14,pctest:4'); ROWS = opt('--rows', 'all'); NC = opt('--n', '40')
 SW = opt('--switches'); FLIGHTS = opt('--flights', 'auto'); PREV = opt('--prev'); FULL = '--full' in a   # 16.12 agent 4: FAST by default (fastlist.py: changed rows + open + sample vs the previous gated build); --full = every row
+_left = [x for x in a if x != '--full']
+if _left: sys.exit('gate.py: unknown argument(s) %s (try --help); nothing was run' % ' '.join(_left))
 BUILD = 'g_?'; T0 = time.time(); lines = []; bad = []
 CUR = ['start']   # 16.12 agent 6: any exception in the gate TOOLS (not a game verdict) writes the report with the step name + traceback and exits 2 (INFRA), never a bare exit 1
 def _infra(et, ev, tb):

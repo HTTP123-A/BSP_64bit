@@ -16,9 +16,9 @@ inline SceneRegistry* SceneRegistry_AllocateListNode(Word a1, Word a2, Word a3) 
 inline s32 SceneRegistry_FillIteratorPairs(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00B82570, game::exe::fn::other::BSP_SceneRegistry_FillIteratorPairs, self, edx_, {a1, a2, a3, a4}); }
 inline s32 SceneRegistry_DestroyList(Word self) { return callVia<s32>(k3_00B829D0, game::exe::fn::other::BSP_SceneRegistry_DestroyList, self); }
 inline s32 SceneRegistryVector_ErasePairRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B82BF0, game::exe::fn::other::BSP_SceneRegistryVector_ErasePairRange, self, {a1, a2, a3, a4, a5}); }
-inline s32 SceneRegistry_GrowListSizeChecked(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_SceneRegistry_GrowListSizeChecked, self, {a1}); }
+inline s32 SceneRegistry_GrowListSizeChecked(Word self, Word a1) { return callVia<s32>(k3_00B82D30, game::exe::fn::other::BSP_SceneRegistry_GrowListSizeChecked, self, {a1}); }
 inline s32 function_B82DD0() { return callVia<s32>(k3_00B82DD0, game::exe::fn::scene::fn_B82DD0, 0); }
-inline s32 SceneRegistryVector_InsertRepeatedPair(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_SceneRegistryVector_InsertRepeatedPair, self, {a1, a2, a3, a4}); }
+inline s32 SceneRegistryVector_InsertRepeatedPair(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B82FD0, game::exe::fn::other::BSP_SceneRegistryVector_InsertRepeatedPair, self, {a1, a2, a3, a4}); }
 inline s32 SceneRegistry_ConstructIteratorVector(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B83220, game::exe::fn::other::BSP_SceneRegistry_ConstructIteratorVector, self, {a1, a2}); }
 inline s32 SceneRegistry_ResizeBucketBoundaries(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B83490, game::exe::fn::other::BSP_SceneRegistry_ResizeBucketBoundaries, self, {a1, a2, a3}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }

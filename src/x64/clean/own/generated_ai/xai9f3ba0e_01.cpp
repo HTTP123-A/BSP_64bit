@@ -261,6 +261,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::Vt00D21B40_Destruct), "auto_ai", "Vt00D21B40_Destruct", GAME_MEMBER(Vt00D21B40_Destruct)},
     {EXE_ROW(fn::ai::function_9F5290), "auto_ai", "function_9F5290", GAME_MEMBER(function_9F5290)},
 };
+extern "C" const x32::Fn k3a_009F4DA0 = GAME_MEMBER(ShipAi_ThrottleCeilingStep); extern "C" void k3_009F4DA0(x32::Cpu& c) { k3a_009F4DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F3BA0 = GAME_MEMBER(ShipAiGunBot_Construct); extern "C" void k3_009F3BA0(x32::Cpu& c) { k3a_009F3BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F3D00 = GAME_MEMBER(Bot_SubControllerForCommand); extern "C" void k3_009F3D00(x32::Cpu& c) { k3a_009F3D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009F3F20 = GAME_MEMBER(ShipAi_AllocateBrain); extern "C" void k3_009F3F20(x32::Cpu& c) { k3a_009F3F20(c); }   // K3 direct target

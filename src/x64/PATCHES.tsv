@@ -1,7 +1,7 @@
 state	kind	va	who	source	note
 open	change	00BECF3E	MOUSE	patches/changes.tsv	mouse pointer stays inside the window while the game has hidden it. belongs to the window of the 64-bit program (imports/imp_user32.cpp, owner: helper A)
-open	change	00A6AA00	ULTRA	patches/changes.tsv	Lua table Ultra (MslGuide, SamStep, AamStep, TorpStep, CIWSControl, SubControl ...). scripts ask "if Ultra.x" and use their own Lua version without it: same rules, slower, not bit equal. Needs a clean luaL_register + modules msl, luasys
 clean:motion_ships	change	009329C0	HEEL2	patches/changes.tsv	heel of a turning ship: model HEEL2 ([heel] model=1) and wave roll that fades when a submarine dives. clean/own/motion.cpp (all four ship kinds), or module shipphys (surface ships). Switched off, the older HEEL + WAVEROLL of the exe file run
+clean:lua64	change	00A6AA00	ULTRA	patches/changes.tsv	Lua table Ultra (MslGuide, SamStep, AamStep, TorpStep, CIWSControl, SubControl ...). 17/12: own/lua64.cpp luaL_register_entry hands every luaL_register of the game to luabridge RegisterHook (lua64_register_hook, subst_own.py): table Ultra after "math", sandbox stubs on os/io/package. Without it the scripts ran their own Lua versions
 clean:motion_ships	change	009329C0	WAVEROLL_RACE	patches/changes.tsv	our own WAVEROLL code (00CE19C0) keeps scratch words that all job threads share: now and then one ship gets another one's wave for a step. the C++ has no shared scratch words. Switched off, it is as in the 32-bit game
 image	code bytes	008F841F	args	patches/image	the real command line instead of "cachedload"
 image	code bytes	00A40F5E	args	patches/image	no second process for the old Live service (AlterBSP did this)

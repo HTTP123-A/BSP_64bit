@@ -42,41 +42,41 @@ inline Object_1* push_captures(Word esi_, Word a1, Word a2) { return callWith<Ob
 inline s32 createmetatable(Word esi_) { return callWith<s32>(game::exe::fn::other::createmetatable, {{&Cpu::esi, esi_}}, {}); }
 inline s32 os_pushresult(Word esi_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::os_pushresult, {{&Cpu::esi, esi_}}, {a1, a2}); }
 inline s32 function_A673E0(Word self, Word edx_, Word eax_) { return callWith<s32>(game::exe::fn::other::fn_A673E0, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {}); }
-inline s32 function_A67570(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67570, self, edx_); }
-inline s32 function_A677E0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A677E0, self, edx_); }
-inline Object_16* function_A67810(Word self, Word edx_, Word a1) { return callRegisters<Object_16*>(game::exe::fn::other::fn_A67810, self, edx_, {a1}); }
-inline s32 function_A679C0(Word self) { return call<s32>(game::exe::fn::other::fn_A679C0, self); }
-inline s32 function_A679D0(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_A679D0, self, {a1, a2}); }
-inline s32 function_A679F0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A679F0, self, edx_); }
-inline s32 function_A67A10(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67A10, self, edx_, {a1}); }
-inline s32 function_A67A50(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67A50, self, edx_); }
-inline s32 function_A67AF0(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_A67AF0, 0, {a1, a2}); }
-inline s32 function_A67BC0(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67BC0, self, edx_); }
-inline s32 function_A67C40(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67C40, self, edx_, {a1}); }
-inline s32 function_A67D10(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67D10, self, edx_, {a1}); }
-inline s32 function_A67E40(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A67E40, self, edx_, {a1}); }
-inline s32 function_A67F70(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::fn_A67F70, self, edx_); }
-inline s32 function_A698B0(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_A698B0, 0, {a1, a2}); }
-inline s32 function_A69950(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_A69950, self, {a1}); }
+inline s32 function_A67570(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A67570, game::exe::fn::other::fn_A67570, self, edx_); }
+inline s32 function_A677E0(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A677E0, game::exe::fn::other::fn_A677E0, self, edx_); }
+inline Object_16* function_A67810(Word self, Word edx_, Word a1) { return callRegistersVia<Object_16*>(k3_00A67810, game::exe::fn::other::fn_A67810, self, edx_, {a1}); }
+inline s32 function_A679C0(Word self) { return callVia<s32>(k3_00A679C0, game::exe::fn::other::fn_A679C0, self); }
+inline s32 function_A679D0(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A679D0, game::exe::fn::other::fn_A679D0, self, {a1, a2}); }
+inline s32 function_A679F0(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A679F0, game::exe::fn::other::fn_A679F0, self, edx_); }
+inline s32 function_A67A10(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A67A10, game::exe::fn::other::fn_A67A10, self, edx_, {a1}); }
+inline s32 function_A67A50(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A67A50, game::exe::fn::other::fn_A67A50, self, edx_); }
+inline s32 function_A67AF0(Word a1, Word a2) { return callVia<s32>(k3_00A67AF0, game::exe::fn::other::fn_A67AF0, 0, {a1, a2}); }
+inline s32 function_A67BC0(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A67BC0, game::exe::fn::other::fn_A67BC0, self, edx_); }
+inline s32 function_A67C40(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A67C40, game::exe::fn::other::fn_A67C40, self, edx_, {a1}); }
+inline s32 function_A67D10(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A67D10, game::exe::fn::other::fn_A67D10, self, edx_, {a1}); }
+inline s32 function_A67E40(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A67E40, game::exe::fn::other::fn_A67E40, self, edx_, {a1}); }
+inline s32 function_A67F70(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A67F70, game::exe::fn::other::fn_A67F70, self, edx_); }
+inline s32 function_A698B0(Word a1, Word a2) { return callVia<s32>(k3_00A698B0, game::exe::fn::other::fn_A698B0, 0, {a1, a2}); }
+inline s32 function_A69950(Word self, Word a1) { return callVia<s32>(k3_00A69950, game::exe::fn::other::fn_A69950, self, {a1}); }
 inline s32 luaL_prepbuffer(Word self) { return callVia<s32>(k3_00A69C00, game::exe::fn::script::luaL_prepbuffer, self); }
 inline s32 luaL_addlstring(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A69C30, game::exe::fn::script::luaL_addlstring, self, edx_, {a1}); }
 inline s32 luaL_addvalue(Word self) { return callVia<s32>(k3_00A69D00, game::exe::fn::script::luaL_addvalue, self); }
-inline s32 function_A6A290(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A6A290, self, edx_, {a1}); }
-inline Object_1* function_A6A4E0(Word self, Word edx_, Word a1) { return callRegisters<Object_1*>(game::exe::fn::other::fn_A6A4E0, self, edx_, {a1}); }
-inline s32 function_A6A540(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::other::fn_A6A540, self, edx_, {a1, a2}); }
-inline float luaL_checknumber(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::luaL_checknumber, self, edx_); }
-inline float luaL_optnumber(Word self, Word edx_, Word a1, Word a2) { return callFloatRegisters(game::exe::fn::other::luaL_optnumber, self, edx_, {a1, a2}); }
-inline s32 luaL_optinteger(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::luaL_optinteger, self, edx_, {a1}); }
+inline s32 function_A6A290(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A6A290, game::exe::fn::other::fn_A6A290, self, edx_, {a1}); }
+inline Object_1* function_A6A4E0(Word self, Word edx_, Word a1) { return callRegistersVia<Object_1*>(k3_00A6A4E0, game::exe::fn::other::fn_A6A4E0, self, edx_, {a1}); }
+inline s32 function_A6A540(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00A6A540, game::exe::fn::other::fn_A6A540, self, edx_, {a1, a2}); }
+inline float luaL_checknumber(Word self, Word edx_) { return callFloatRegistersVia(k3_00A6A5A0, game::exe::fn::other::luaL_checknumber, self, edx_); }
+inline float luaL_optnumber(Word self, Word edx_, Word a1, Word a2) { return callFloatRegistersVia(k3_00A6A620, game::exe::fn::other::luaL_optnumber, self, edx_, {a1, a2}); }
+inline s32 luaL_optinteger(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A6A6C0, game::exe::fn::other::luaL_optinteger, self, edx_, {a1}); }
 inline s32 function_A6A950(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00A6A950, game::exe::fn::shared::fn_A6A950, self, edx_, {a1, a2}); }
-inline s32 function_A6AA00(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::luaLRegister, self, edx_, {a1}); }
-inline s32 strchr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strchr, 0, {a1, a2}); }
-inline s32 strncpy(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::strncpy, 0, {a1, a2, a3}); }
-inline s32 memchr(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::memchr, 0, {a1, a2, a3}); }
+inline s32 function_A6AA00(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A6AA00, game::exe::fn::other::luaLRegister, self, edx_, {a1}); }
+inline s32 strchr(Word a1, Word a2) { return callVia<s32>(k3_00BF86F0, game::exe::fn::other::strchr, 0, {a1, a2}); }
+inline s32 strncpy(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BF9280, game::exe::fn::other::strncpy, 0, {a1, a2, a3}); }
+inline s32 memchr(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BFA700, game::exe::fn::other::memchr, 0, {a1, a2, a3}); }
 inline s32 clock() { return call<s32>(game::exe::fn::other::clock, 0); }
-inline s32 function_BFD8A1(Word a1) { return call<s32>(game::exe::fn::other::fn_BFD8A1, 0, {a1}); }
-inline u8 strpbrk(Word a1, Word a2) { return call<u8>(game::exe::fn::other::strpbrk, 0, {a1, a2}); }
-inline float function_BFF210(Word a1, Word a2, Word a3, Word a4) { return callFloat(game::exe::fn::other::fn_BFF210, 0, {a1, a2, a3, a4}); }
-inline s32 function_BFFA8A(Word a1) { return call<s32>(game::exe::fn::other::fn_BFFA8A, 0, {a1}); }
+inline s32 function_BFD8A1(Word a1) { return callVia<s32>(k3_00BFD8A1, game::exe::fn::other::fn_BFD8A1, 0, {a1}); }
+inline u8 strpbrk(Word a1, Word a2) { return callVia<u8>(k3_00BFF1D0, game::exe::fn::other::strpbrk, 0, {a1, a2}); }
+inline float function_BFF210(Word a1, Word a2, Word a3, Word a4) { return callFloatVia(k3_00BFF210, game::exe::fn::other::fn_BFF210, 0, {a1, a2, a3, a4}); }
+inline s32 function_BFFA8A(Word a1) { return callVia<s32>(k3_00BFFA8A, game::exe::fn::other::fn_BFFA8A, 0, {a1}); }
 inline s32* unmatched() { return call<s32*>(game::exe::fn::other::LIBCRT_unmatched_00bffb8b, 0); }
 inline s32 function_BFFD99(Word a1) { return call<s32>(game::exe::fn::other::fn_BFFD99, 0, {a1}); }
 inline s32 function_BFFDC8(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BFFDC8, 0, {a1, a2}); }

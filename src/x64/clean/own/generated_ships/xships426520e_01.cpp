@@ -329,6 +329,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::DYN_ConvexHull_BuildInternal_00C5DDD0), "auto_ships", "DYN_ConvexHull_BuildInternal", GAME_STDCALL(DYN_ConvexHull_BuildInternal)},
     {EXE_ROW(fn::ships::DYN_ConvexHull_Replace_00C5DEB0), "auto_ships", "DYN_ConvexHull_Replace", GAME_MEMBER(DYN_ConvexHull_Replace)},
 };
+extern "C" const x32::Fn k3a_00C5D900 = GAME_REGISTERS(DYN_ConvexHull_CollectTriangles); extern "C" void k3_00C5D900(x32::Cpu& c) { k3a_00C5D900(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C5DDD0 = GAME_STDCALL(DYN_ConvexHull_BuildInternal); extern "C" void k3_00C5DDD0(x32::Cpu& c) { k3a_00C5DDD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00426520 = GAME_MEMBER(NativeStringVector_Reserve); extern "C" void k3_00426520(x32::Cpu& c) { k3a_00426520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C5DEB0 = GAME_MEMBER(DYN_ConvexHull_Replace); extern "C" void k3_00C5DEB0(x32::Cpu& c) { k3a_00C5DEB0(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -19,7 +19,7 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
 inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428E30, game::exe::fn::reader::bits, self, {a1, a2}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return callVia<s32>(k3_004290B0, game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
 inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
 inline s32 AirOpsStockSnapshot_Capture(Word self, Word a1) { return callVia<s32>(k3_006CC800, game::exe::fn::other::BSP_AirOpsStockSnapshot_Capture, self, {a1}); }
 inline s32 AirOpsStockSnapshot_Write(Word self, Word a1) { return callVia<s32>(k3_006D44F0, game::exe::fn::other::BSP_AirOpsStockSnapshot_Write, self, {a1}); }

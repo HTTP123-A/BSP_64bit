@@ -310,6 +310,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::fn_B696C0), "auto_script", "function_B696C0", GAME_REGISTERS(function_B696C0)},
     {EXE_ROW(fn::script::fn_B69740), "auto_script", "function_B69740", GAME_REGISTERS(function_B69740)},
 };
+extern "C" const x32::Fn k3a_00B68D70 = GAME_MEMBER(LuaObject_ResolveDotPath); extern "C" void k3_00B68D70(x32::Cpu& c) { k3a_00B68D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B69380 = GAME_REGISTERS(function_B69380); extern "C" void k3_00B69380(x32::Cpu& c) { k3a_00B69380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B69420 = GAME_REGISTERS(function_B69420); extern "C" void k3_00B69420(x32::Cpu& c) { k3a_00B69420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B695E0 = GAME_REGISTERS(function_B695E0); extern "C" void k3_00B695E0(x32::Cpu& c) { k3a_00B695E0(c); }   // K3 direct target

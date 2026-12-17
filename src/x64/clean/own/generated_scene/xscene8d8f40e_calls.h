@@ -16,14 +16,14 @@ namespace exe {
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-template <class... A> u32 FID_conflict__sscanf(A... a) { return call<u32>(game::exe::fn::other::FID_conflict_sscanf, 0, {Word(a)...}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+template <class... A> u32 FID_conflict__sscanf(A... a) { return callVia<u32>(k3_00BF7533, game::exe::fn::other::FID_conflict_sscanf, 0, {Word(a)...}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline CString* CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<CString*>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
 inline s32 MarkerGroupVector_Clear(Word self, Word a1) { return callVia<s32>(k3_006D6010, game::exe::fn::other::BSP_MarkerGroupVector_Clear, self, {a1}); }
 inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, game::exe::fn::mission::sendToPeer, self, {a1, a2}); }
 inline s32 Shipyard_CollectLiveHangarObjects(Word self, Word a1) { return callVia<s32>(k3_00848410, game::exe::fn::ships::BSP_Shipyard_CollectLiveHangarObjects, self, {a1}); }
 inline s32 SceneTokenizer_ConsumeToken(Word self) { return callVia<s32>(k3_008D8960, game::exe::fn::other::BSP_SceneTokenizer_ConsumeToken, self); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
 inline bool SceneTokenizer_PeekBool(Word self, Word a1) { return callVia<bool>(k3_008D8E50, game::exe::fn::other::BSP_SceneTokenizer_PeekBool, self, {a1}); }
 inline u8 SceneTokenizer_RecoverWhitespace(Word self, Word eax_) { return callWith<u8>(game::exe::fn::other::BSP_SceneTokenizer_RecoverWhitespace, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 SessionMessage57_Destroy(Word self) { return callVia<s32>(k3_008DC980, game::exe::fn::network::BSP_SessionMessage57_Destroy, self); }

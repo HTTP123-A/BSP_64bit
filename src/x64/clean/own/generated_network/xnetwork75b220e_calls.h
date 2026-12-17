@@ -17,11 +17,11 @@ inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return call
 inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
 inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428E30, game::exe::fn::reader::bits, self, {a1, a2}); }
 inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, game::exe::fn::other::BSP_BitCursor_WriteByteBits, self, {a1, a2}); }
-inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return callVia<s32>(k3_004290B0, game::exe::fn::other::BSP_BitCursor_WriteBoolean, self, {a1}); }
 inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
 inline SessionMessage* SessionMessage_ConstructBase(Word self, Word a1) { return callVia<SessionMessage*>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 MovieKeyframe_WriteBits(Word self, Word a1) { return callVia<s32>(k3_00791360, game::exe::fn::app::BSP_MovieKeyframe_WriteBits, self, {a1}); }
 inline MovieKeyframe* MovieCameraKeyframe_Construct(Word self) { return callVia<MovieKeyframe*>(k3_00799B00, game::exe::fn::camera::MovieCameraKeyframe_Construct, self); }
-inline s32 MovieKeyframe_ReadBits(Word self, Word a1) { return call<s32>(game::exe::fn::app::BSP_MovieKeyframe_ReadBits, self, {a1}); }
+inline s32 MovieKeyframe_ReadBits(Word self, Word a1) { return callVia<s32>(k3_007A2370, game::exe::fn::app::BSP_MovieKeyframe_ReadBits, self, {a1}); }
 }
 }

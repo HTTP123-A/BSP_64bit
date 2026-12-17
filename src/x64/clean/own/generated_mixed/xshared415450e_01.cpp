@@ -164,6 +164,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::fn_420B60), "auto_mixed", "function_420B60", GAME_MEMBER(function_420B60)},
     {EXE_ROW(fn::shared::fn_4214E0), "auto_mixed", "function_4214E0", GAME_MEMBER(function_4214E0)},
 };
+extern "C" const x32::Fn k3a_00415510 = GAME_REGISTERS(Math_MinFloatByRef); extern "C" void k3_00415510(x32::Cpu& c) { k3a_00415510(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00415550 = GAME_REGISTERS(Math_MaxFloatByRef); extern "C" void k3_00415550(x32::Cpu& c) { k3a_00415550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041CC80 = GAME_MEMBER(CriticalSection_DestroyOwned); extern "C" void k3_0041CC80(x32::Cpu& c) { k3a_0041CC80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00420B60 = GAME_MEMBER(function_420B60); extern "C" void k3_00420B60(x32::Cpu& c) { k3a_00420B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00415450 = GAME_MEMBER(function_415450); extern "C" void k3_00415450(x32::Cpu& c) { k3a_00415450(c); }   // K3 direct target

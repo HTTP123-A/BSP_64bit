@@ -87,3 +87,4 @@ extern "C" const x32::Fn k3a_00780CC0 = GAME_MEMBER(TMPL_LuaVariantPair_Construc
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0077E830 = &::game::xscript77d270e::enter_77E830; extern "C" void k3_0077E830(x32::Cpu& c) { k3a_0077E830(c); }   // K3 direct target (batch 6: adapter of this module)

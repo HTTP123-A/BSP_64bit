@@ -10,8 +10,8 @@ inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia
 inline bool LuaObject_IsUnbound(Word self) { return callVia<bool>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {self}); }
 inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
 inline void LuaObject_IterateFirst(Word self, Word a1, Word a2) { callVia<u32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline void LuaObject_IterateNext(Word self, Word a1, Word a2) { call(game::exe::fn::mission::nextPair, self, {a1, a2}); }
-inline void LuaObject_Destruct(Word self) { call(game::exe::fn::lua::end, self); }
+inline void LuaObject_IterateNext(Word self, Word a1, Word a2) { callVia<u32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline void LuaObject_Destruct(Word self) { callVia<u32>(k3_00B67700, game::exe::fn::lua::end, self); }
 inline String* LuaObject_ConstructStringOrDefault(Word self, Word result, Word other) { return callVia<String*>(k3_00B685C0, game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, self, {result, other}); }
 }
 }

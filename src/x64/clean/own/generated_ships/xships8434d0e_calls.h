@@ -30,30 +30,30 @@ inline Ref<Object_12>& g_F89A54 = global<Ref<Object_12>>(game::exe::var::data::f
 inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
 inline Ref<Object_11>& g_F89AA8 = global<Ref<Object_11>>(game::exe::var::data::secondUnitTable);
 namespace exe {
-inline s32 Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::math::invertAffine, self, edx_); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
-inline Object_8* Matrix_Copy4x4X87(Word self, Word a1) { return call<Object_8*>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
-inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
-inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ship::showImpact, self, {a1, a2}); }
+inline s32 Matrix_BuildOrthogonalScaledAffineInverse(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B63D50, game::exe::fn::math::invertAffine, self, edx_); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
+inline Object_8* Matrix_Copy4x4X87(Word self, Word a1) { return callVia<Object_8*>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<Matrix*>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline s32 Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return callVia<s32>(k3_004142E0, game::exe::fn::ship::showImpact, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline Entity* SceneUnit_CreateDestroyerGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(game::exe::fn::other::BSP_SceneUnit_CreateDestroyerGen, 0, edx_, {a1, a2, a3, a4}); }
-inline Entity* SceneUnit_CreateSubmarineGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(game::exe::fn::ships::BSP_SceneUnit_CreateSubmarineGen, 0, edx_, {a1, a2, a3, a4}); }
-inline Entity* SceneUnit_CreateTBoatGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(game::exe::fn::other::BSP_SceneUnit_CreateTBoatGen, 0, edx_, {a1, a2, a3, a4}); }
-inline Entity* SceneUnit_CreateLandingShipGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(game::exe::fn::planes::BSP_SceneUnit_CreateLandingShipGen, 0, edx_, {a1, a2, a3, a4}); }
-inline Entity* SceneUnit_CreateMotherShipGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(game::exe::fn::ships::BSP_SceneUnit_CreateMotherShipGen, 0, edx_, {a1, a2, a3, a4}); }
-inline Entity* SceneUnit_CreatePlaneSquadronGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<Entity*>(game::exe::fn::squadron::create, 0, edx_, {a1, a2, a3, a4}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline Entity* SceneUnit_CreateDestroyerGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Entity*>(k3_004F0520, game::exe::fn::other::BSP_SceneUnit_CreateDestroyerGen, 0, edx_, {a1, a2, a3, a4}); }
+inline Entity* SceneUnit_CreateSubmarineGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Entity*>(k3_004F05F0, game::exe::fn::ships::BSP_SceneUnit_CreateSubmarineGen, 0, edx_, {a1, a2, a3, a4}); }
+inline Entity* SceneUnit_CreateTBoatGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Entity*>(k3_004F06C0, game::exe::fn::other::BSP_SceneUnit_CreateTBoatGen, 0, edx_, {a1, a2, a3, a4}); }
+inline Entity* SceneUnit_CreateLandingShipGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Entity*>(k3_004F0790, game::exe::fn::planes::BSP_SceneUnit_CreateLandingShipGen, 0, edx_, {a1, a2, a3, a4}); }
+inline Entity* SceneUnit_CreateMotherShipGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Entity*>(k3_004F0860, game::exe::fn::ships::BSP_SceneUnit_CreateMotherShipGen, 0, edx_, {a1, a2, a3, a4}); }
+inline Entity* SceneUnit_CreatePlaneSquadronGen(Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<Entity*>(k3_004F0AD0, game::exe::fn::squadron::create, 0, edx_, {a1, a2, a3, a4}); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionOwner_BroadcastMessage(Word self, Word a1, Word a2) { return callVia<s32>(k3_0077C7B0, game::exe::fn::unit::sendToOthers, self, {a1, a2}); }
 inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, game::exe::fn::unit::orderGiven, self, {a1, a2, a3}); }
-inline float GameWorld_SampleWaterHeight(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::sea::waveHeight, self, {a1, a2}); }
-inline Object_8* ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<Object_8*>(game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
+inline float GameWorld_SampleWaterHeight(Word self, Word a1, Word a2) { return callFloatVia(k3_0078CF20, game::exe::fn::sea::waveHeight, self, {a1, a2}); }
+inline Object_8* ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return callVia<Object_8*>(k3_007AF800, game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
 inline s32 function_843320(Word self, Word a1) { return callVia<s32>(k3_00843320, game::exe::fn::ships::fn_843320, self, {a1}); }
 inline Object_22* Shipyard_FindFreeLiveHangar(Word self) { return callVia<Object_22*>(k3_00844CE0, game::exe::fn::ships::BSP_Shipyard_FindFreeLiveHangar, self); }
-inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return call<s32>(game::exe::fn::math::makeSquare, self); }
-inline s32 ScenePropertyBag_AddIntProperty(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::bag::addInt, self, {a1, a2}); }
-inline s32 ScenePropertyBag_AddFloatProperty(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::bag::addFloat, self, {a1, a2}); }
-inline s32 ScenePropertyBag_AddBoolProperty(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_ScenePropertyBag_AddBoolProperty, self, {a1, a2}); }
+inline s32 Matrix_OrthonormalizeBasisRows(Word self) { return callVia<s32>(k3_0085DC80, game::exe::fn::math::makeSquare, self); }
+inline s32 ScenePropertyBag_AddIntProperty(Word self, Word a1, Word a2) { return callVia<s32>(k3_008F3710, game::exe::fn::bag::addInt, self, {a1, a2}); }
+inline s32 ScenePropertyBag_AddFloatProperty(Word self, Word a1, Word a2) { return callVia<s32>(k3_008F3770, game::exe::fn::bag::addFloat, self, {a1, a2}); }
+inline s32 ScenePropertyBag_AddBoolProperty(Word self, Word a1, Word a2) { return callVia<s32>(k3_008F3940, game::exe::fn::other::BSP_ScenePropertyBag_AddBoolProperty, self, {a1, a2}); }
 inline s32 ScenePropertyBag_Construct(Word self, Word a1) { return callVia<s32>(k3_008F41A0, game::exe::fn::bag::make, self, {a1}); }
 inline s32 ScenePropertyBag_DestroyOwnedRecords(Word self) { return callVia<s32>(k3_008F5410, game::exe::fn::bag::end, self); }
 inline s32 ScenePropertyBagRef_Construct(Word self, Word a1) { return callVia<s32>(k3_00922E20, game::exe::fn::bag::keep, self, {a1}); }

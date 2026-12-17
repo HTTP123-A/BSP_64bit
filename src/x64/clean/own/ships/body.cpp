@@ -119,6 +119,8 @@ x32::Rep rows[] = {
     {0x92A6D0, "ship_body", "sprayAbove", GAME_MEMBER(sprayAbove)},
     {0x92A8C0, "ship_body", "sprayBeside", GAME_MEMBER(sprayBeside)},
 };
+extern "C" const x32::Fn k3a_0092A6D0 = GAME_MEMBER(sprayAbove); extern "C" void k3_0092A6D0(x32::Cpu& c) { k3a_0092A6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0092A8C0 = GAME_MEMBER(sprayBeside); extern "C" void k3_0092A8C0(x32::Cpu& c) { k3a_0092A8C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092BD30 = GAME_MEMBER(clearShape); extern "C" void k3_0092BD30(x32::Cpu& c) { k3a_0092BD30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092BD70 = GAME_MEMBER(setSolid); extern "C" void k3_0092BD70(x32::Cpu& c) { k3a_0092BD70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092D6A0 = GAME_MEMBER(velocity); extern "C" void k3_0092D6A0(x32::Cpu& c) { k3a_0092D6A0(c); }   // K3 direct target

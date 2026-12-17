@@ -442,9 +442,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::Library_RenderAliasListInsertBefore), "auto_render", "Library_RenderAliasListInsertBefore", GAME_MEMBER(Library_RenderAliasListInsertBefore)},
     {EXE_ROW(fn::render::BSP_RenderAliasList_EraseNode), "auto_render", "RenderAliasList_EraseNode", GAME_MEMBER(RenderAliasList_EraseNode)},
 };
+extern "C" const x32::Fn k3a_004B6800 = GAME_MEMBER(LightingConfiguration_ConstructDefault); extern "C" void k3_004B6800(x32::Cpu& c) { k3a_004B6800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BACD0 = GAME_REGISTERS(Lighting_ApplyConfiguration); extern "C" void k3_004BACD0(x32::Cpu& c) { k3a_004BACD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004CE6F0 = GAME_STDCALL(NativeRenderResourceAliasNode_AllocateCopy); extern "C" void k3_004CE6F0(x32::Cpu& c) { k3a_004CE6F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044BCB0 = GAME_REGISTERS(NativeString_ConstructCopy); extern "C" void k3_0044BCB0(x32::Cpu& c) { k3a_0044BCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C6C30 = GAME_MEMBER(Game_TryBeginRenderFrame); extern "C" void k3_004C6C30(x32::Cpu& c) { k3a_004C6C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D0990 = GAME_MEMBER(RenderAliasList_EraseNode); extern "C" void k3_004D0990(x32::Cpu& c) { k3a_004D0990(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004CA1F0 = &::game::xrender44bcb0e::enter_4CA1F0; extern "C" void k3_004CA1F0(x32::Cpu& c) { k3a_004CA1F0(c); }   // K3 direct target (batch 6: adapter of this module)

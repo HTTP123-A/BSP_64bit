@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h7a5110_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7a5110 {
 namespace {
@@ -192,6 +193,7 @@ void MovCam_EnterMode(MovCam* self, u8 moves) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_MovCam_EnterMode), "auto_camera_and_input", "MovCam_EnterMode", GAME_MEMBER(MovCam_EnterMode)},
 };
+extern "C" const x32::Fn k3a_007A5110 = GAME_MEMBER(MovCam_EnterMode); extern "C" void k3_007A5110(x32::Cpu& c) { k3a_007A5110(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::h7a5110

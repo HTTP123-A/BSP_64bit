@@ -195,6 +195,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_AiGlobals_Reload), "auto_ai", "AiGlobals_Reload", GAME_MEMBER(AiGlobals_Reload)},
     {EXE_ROW(fn::random::bell), "auto_ai", "RandomThreads_NormalSample", GAME_MEMBER(RandomThreads_NormalSample)},
 };
+extern "C" const x32::Fn k3a_0042A830 = GAME_MEMBER(CameraMover_DestructBase); extern "C" void k3_0042A830(x32::Cpu& c) { k3a_0042A830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00418170 = GAME_MEMBER(function_418170); extern "C" void k3_00418170(x32::Cpu& c) { k3a_00418170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A330F0 = GAME_STDCALL(function_A330F0); extern "C" void k3_00A330F0(x32::Cpu& c) { k3a_00A330F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A371A0 = GAME_STDCALL(Ai_ActiveModeTuning); extern "C" void k3_00A371A0(x32::Cpu& c) { k3a_00A371A0(c); }   // K3 direct target

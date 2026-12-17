@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9a5f50_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9a5f50 {
 namespace {
@@ -111,6 +112,7 @@ void BotApproachDepthCharge_Update(BotApproachDepthCharge* self, float seconds) 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_Update), "auto_ai", "BotApproachDepthCharge_Update", GAME_MEMBER(BotApproachDepthCharge_Update)},
 };
+extern "C" const x32::Fn k3a_009A5F50 = GAME_MEMBER(BotApproachDepthCharge_Update); extern "C" void k3_009A5F50(x32::Cpu& c) { k3a_009A5F50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

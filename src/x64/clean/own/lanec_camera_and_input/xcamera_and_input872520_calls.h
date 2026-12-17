@@ -20,8 +20,8 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline s32 LuaMachine_Pop(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_LuaMachine_Pop, self, {a1}); }
-inline DamageableClass* copy_native_damageable_fake_effect_rows(Word a1, Word a2, Word a3) { return call<DamageableClass*>(game::exe::fn::other::copy_native_damageable_fake_effect_rows_00879330, 0, {a1, a2, a3}); }
+inline s32 LuaMachine_Pop(Word self, Word a1) { return callVia<s32>(k3_006B85F0, game::exe::fn::script::BSP_LuaMachine_Pop, self, {a1}); }
+inline DamageableClass* copy_native_damageable_fake_effect_rows(Word a1, Word a2, Word a3) { return callVia<DamageableClass*>(k3_00879330, game::exe::fn::other::copy_native_damageable_fake_effect_rows_00879330, 0, {a1, a2, a3}); }
 inline s32 DamageableClass_ReleaseOwnerRows(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0087AB30, game::exe::fn::other::BSP_DamageableClass_ReleaseOwnerRows, self, edx_, {a1, a2}); }
 inline s32 UnitTickableEntity_ScalarDeletingDtor(Word self, Word a1) { return callVia<s32>(k3_0087AC60, game::exe::fn::other::BSP_UnitTickableEntity_ScalarDeletingDtor, self, {a1}); }
 inline s32 MissionLua_CollectStackResults(Word self, Word a1, Word a2) { return callVia<s32>(k3_00887220, game::exe::fn::script::BSP_MissionLua_CollectStackResults, self, {a1, a2}); }

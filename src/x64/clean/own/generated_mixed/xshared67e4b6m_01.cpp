@@ -1,23 +1,11 @@
 // xshared67e4b6m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared67e4b6m_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xshared67e4b6m {
 namespace {
-// 67E4B6
-// to be polished: plain form, because: leaves another value in esi
-void enter_67E4B6(Cpu& c) {
-    using namespace plain;
-    u32 &eax = c.eax, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
-    const u32 entry = c.esp;
-    u32 &word4 = memory<u32>(entry - 4);
-    word4 = edi;
-    memory<u8>(ebx - 0x3974EF3C) = u8(memory<u8>(ebx - 0x3974EF3C) + u8(eax));
-    esi = word4;
-    c.esp = entry + 4; return;
-}
-
 // 695530
 void CallbackOwner_DetachAll(CallbackOwner* self) {
     auto* get = exe::ObserverLockOwner_Get(self);
@@ -62,9 +50,9 @@ void CallbackOwner_DetachAll(CallbackOwner* self) {
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::shared::fn_67E4B6), "auto_mixed", "sub_67E4B6", enter_67E4B6},
     {EXE_ROW(fn::other::BSP_CallbackOwner_DetachAll), "auto_mixed", "CallbackOwner_DetachAll", GAME_MEMBER(CallbackOwner_DetachAll)},
 };
+extern "C" const x32::Fn k3a_00695530 = GAME_MEMBER(CallbackOwner_DetachAll); extern "C" void k3_00695530(x32::Cpu& c) { k3a_00695530(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

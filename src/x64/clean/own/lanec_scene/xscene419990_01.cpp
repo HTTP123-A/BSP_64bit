@@ -447,6 +447,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_PointerVector_Count), "lanec_scene", "PointerVector_Count", GAME_MEMBER(PointerVector_Count)},
     {EXE_ROW(fn::other::STL_list_EraseNode_00bdaf40), "lanec_scene", "STL_list_EraseNode", GAME_MEMBER(STL_list_EraseNode)},
 };
+extern "C" const x32::Fn k3a_0082CF10 = GAME_REGISTERS(STL_UninitializedCopyVector); extern "C" void k3_0082CF10(x32::Cpu& c) { k3a_0082CF10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00419990 = GAME_REGISTERS(STL_Pod12Range_UninitializedCopy); extern "C" void k3_00419990(x32::Cpu& c) { k3a_00419990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041C6E0 = GAME_CDECL(STL_Pod12Range_Fill); extern "C" void k3_0041C6E0(x32::Cpu& c) { k3a_0041C6E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041C970 = GAME_REGISTERS(STL_Pod12Range_UninitializedFillN); extern "C" void k3_0041C970(x32::Cpu& c) { k3a_0041C970(c); }   // K3 direct target

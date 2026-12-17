@@ -3,6 +3,7 @@
 #include "racks_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../missiles/missile_flight.h"
+#include "../missiles/aam_lock.h"
 #include "../game_types.h"   // weapon_cpp::Actor::networkId (Actor+174h)
 
 namespace weapons::racks {
@@ -130,6 +131,10 @@ Entity* carrierTargetOf(Entity* carrier, Entity*& ownerOut) {
     }
     return nullptr;
 }
+s32 vehicleIdOf(const ShotClass* cls) {                                    // the missile's vehicle (KamikazePlaneClass), 0 = none
+    const u32 vehicle = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(cls) + missile::kVehicleAt);
+    return vehicle ? global<s32>(vehicle + missile::kVehicleIdAt) : 0;
+}
 void announceDroppedMissile(Gun* rack, game::u16 handle) {
     Entity* const bomb = callRegisters<Entity*>(exe::fn::entity::ofHandle, handle, 0);
     if (!bomb || !bomb->isKindOf(kinds::kRocket)) return;
@@ -137,7 +142,11 @@ void announceDroppedMissile(Gun* rack, game::u16 handle) {
     if (!flight->cls || flight->cls->kind != kMissileShot) return;
     Entity* owner = nullptr;
     Entity* const target = carrierTargetOf(rack->unit.get(), owner);
-    weapons::missile::launched(addressOf(flight), networkIdOf(owner), networkIdOf(target));
+    s32 targetNumber = networkIdOf(target);
+    // the player's jet: an AAM goes at the target of its lock (missiles/aam_lock.h), without a lock at nothing (aam::kNoLock: it flies straight)
+    if (missile::aam::isAirToAir(vehicleIdOf(flight->cls.get())))
+        missile::aam::playerLaunchTarget(rack->unit.address, global<float>(exe::var::gameTime), targetNumber);
+    weapons::missile::launched(addressOf(flight), networkIdOf(owner), targetNumber);
 }
 bool fireIfReady(Gun* rack) {
     if (!call<bool>(exe::fn::gun::fires, rack)) return false;

@@ -12,7 +12,7 @@ constexpr u32 kTable_SessionMessageRoot = game::exe::vtable::Message;   // table
 constexpr u32 kText__0Ox = game::exe::var::text::n0Ox;   // "0Ox"
 inline Ref<NetworkConsoleSend>& g_F8ABDC = global<Ref<NetworkConsoleSend>>(game::exe::var::data::data_F8ABDC);
 namespace exe {
-inline float NetworkConsoleSend_SecondsSinceChannelTimeByIpv4(Word self, Word a1) { return callFloat(game::exe::fn::network::BSP_NetworkConsoleSend_SecondsSinceChannelTimeBy, self, {a1}); }
+inline float NetworkConsoleSend_SecondsSinceChannelTimeByIpv4(Word self, Word a1) { return callFloatVia(k3_00A3BF50, game::exe::fn::network::BSP_NetworkConsoleSend_SecondsSinceChannelTimeBy, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionTransport_FlushTargetBuffers(Word self, Word a1) { return callVia<s32>(k3_00783490, game::exe::fn::ai::BSP_SessionTransport_FlushTargetBuffers, self, {a1}); }

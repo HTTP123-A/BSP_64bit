@@ -24,12 +24,12 @@ inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
 inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
@@ -37,16 +37,16 @@ inline s32 SceneNameHash_IteratorBegin(Word self) { return callVia<s32>(k3_00466
 inline bool SceneNameHash_IteratorNext(Word self) { return callVia<bool>(k3_00466C00, game::exe::fn::other::BSP_SceneNameHash_IteratorNext, self); }
 inline s32 STL_TreeIter_Inc(Word self) { return callVia<s32>(k3_00467980, game::exe::fn::other::STL_TreeIter_Inc_00467980, self); }
 inline Object_10* STL_MapNativeStringPtr_Find(Word self, Word a1, Word a2) { return callVia<Object_10*>(k3_00468CD0, game::exe::fn::other::STL_MapNativeStringPtr_Find, self, {a1, a2}); }
-inline Object_16* SceneNameHash_FindNode(Word self, Word a1, Word a2) { return call<Object_16*>(game::exe::fn::other::BSP_SceneNameHash_FindNode, self, {a1, a2}); }
+inline Object_16* SceneNameHash_FindNode(Word self, Word a1, Word a2) { return callVia<Object_16*>(k3_00468ED0, game::exe::fn::other::BSP_SceneNameHash_FindNode, self, {a1, a2}); }
 inline s32 SceneRecord_DestructFields(Word self) { return callVia<s32>(k3_00469010, game::exe::fn::other::BSP_SceneRecord_DestructFields, self); }
 inline s32 SceneFile_ReadBrowserGroupEntry(Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::files::BSP_SceneFile_ReadBrowserGroupEntry, {{&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 SceneDatabase_ClearPendingReferences(Word self) { return callVia<s32>(k3_0046A9F0, game::exe::fn::other::BSP_SceneDatabase_ClearPendingReferences, self); }
 inline s32 STL_Tree_Erase(Word self, Word a1) { return callVia<s32>(k3_0046AD10, game::exe::fn::other::STL_Tree_Erase_0046ad10, self, {a1}); }
 inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, game::exe::fn::unit::orderGiven, self, {a1, a2, a3}); }
-inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
-inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
-inline s32 SceneTokenizer_ReadToken(Word self) { return call<s32>(game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
-inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_SceneTokenizer_ReadInt, self, {a1}); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return callVia<CString*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return callVia<bool>(k3_008D9930, game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, self, {a1}); }
+inline s32 SceneTokenizer_ReadToken(Word self) { return callVia<s32>(k3_008D9980, game::exe::fn::other::BSP_SceneTokenizer_ReadToken, self); }
+inline s32 SceneTokenizer_ReadInt(Word self, Word a1) { return callVia<s32>(k3_008D9AD0, game::exe::fn::other::BSP_SceneTokenizer_ReadInt, self, {a1}); }
 inline Object_25* EntityRegistry_FindEntityByName(Word self, Word a1) { return callVia<Object_25*>(k3_00925A90, game::exe::fn::other::BSP_EntityRegistry_FindEntityByName, self, {a1}); }
 }
 }

@@ -191,6 +191,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_Construct), "auto_network", "XLiveMatchmaking_Construct", GAME_MEMBER(XLiveMatchmaking_Construct)},
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_ReleaseQosAndRelinkResults), "auto_network", "XLiveMatchmaking_ReleaseQosAndRelinkResults", GAME_MEMBER(XLiveMatchmaking_ReleaseQosAndRelinkResults)},
 };
+extern "C" const x32::Fn k3a_00A49840 = GAME_MEMBER(XLiveVoice_IsRemoteTalking); extern "C" void k3_00A49840(x32::Cpu& c) { k3a_00A49840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49920 = GAME_MEMBER(XLiveMatchmaking_RemoveResultAt); extern "C" void k3_00A49920(x32::Cpu& c) { k3a_00A49920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49990 = GAME_MEMBER(XLiveHostQos_RemoveEntryAt); extern "C" void k3_00A49990(x32::Cpu& c) { k3a_00A49990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49B00 = GAME_MEMBER(XLiveSession_Start); extern "C" void k3_00A49B00(x32::Cpu& c) { k3a_00A49B00(c); }   // K3 direct target

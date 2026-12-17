@@ -49,21 +49,21 @@ inline s32 PointerArray_ReserveMinimumTen(Word self, Word a1) { return callVia<s
 inline s32 ShaderField_ConstructNamed(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00B34E20, game::exe::fn::render::BSP_ShaderField_ConstructNamed, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 ShaderSource_AppendCStringLine(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::render::BSP_ShaderSource_AppendCStringLine, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 ShaderSource_AppendStringLine(Word self, Word a1) { return callVia<s32>(k3_00B35030, game::exe::fn::render::BSP_ShaderSource_AppendStringLine, self, {a1}); }
-template <class... A> s32 ShaderSource_AppendFormattedLine(A... a) { return call<s32>(game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
+template <class... A> s32 ShaderSource_AppendFormattedLine(A... a) { return callVia<s32>(k3_00B35110, game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
 inline s32 ShaderBinaryCache_LoadRecords(Word self) { return callVia<s32>(k3_00B35340, game::exe::fn::render::BSP_ShaderBinaryCache_LoadRecords, self); }
 inline Object_15* NativeShaderConstantRecord_CopyConstruct_Provisional(Word self, Word a1) { return callVia<Object_15*>(k3_00B38310, game::exe::fn::render::BSP_NativeShaderConstantRecord_CopyConstruct_Pro, self, {a1}); }
-inline String* ShaderField_FormatDeclaration(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::render::BSP_ShaderField_FormatDeclaration, self, {a1, a2}); }
+inline String* ShaderField_FormatDeclaration(Word self, Word a1, Word a2) { return callVia<String*>(k3_00B385B0, game::exe::fn::render::BSP_ShaderField_FormatDeclaration, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline Object_18* operator_new(Word a1) { return call<Object_18*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline char* NativeString_DataOrEmpty(Word self) { return call<char*>(game::exe::fn::other::BSP_NativeString_DataOrEmpty, self); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* NativeString_DataOrEmpty(Word self) { return callVia<char*>(k3_00419CA0, game::exe::fn::other::BSP_NativeString_DataOrEmpty, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline Object_8* NativeString_Assign(Word self, Word a1) { return callVia<Object_8*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, game::exe::fn::other::BSP_NativeString_Append, self, {a1}); }
-inline Object_19* NativeString_Concat(Word self, Word a1, Word a2) { return call<Object_19*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_FromUnsigned(Word self, Word a1) { return call<String*>(game::exe::fn::other::BSP_NativeString_FromUnsigned, self, {a1}); }
+inline Object_19* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<Object_19*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_FromUnsigned(Word self, Word a1) { return callVia<String*>(k3_00711370, game::exe::fn::other::BSP_NativeString_FromUnsigned, self, {a1}); }
 }
 }

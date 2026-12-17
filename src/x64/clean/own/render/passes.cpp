@@ -287,6 +287,7 @@ x32::Rep rows[] = {
     {0xB5FC60, "render_queries", "endQuery", GAME_MEMBER(endQuery)},
     {0xB5FCA0, "render_queries", "askQuery", GAME_MEMBER(askQuery)},
 };
+extern "C" const x32::Fn k3a_00B5EFF0 = GAME_MEMBER(removeSampler); extern "C" void k3_00B5EFF0(x32::Cpu& c) { k3a_00B5EFF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B40CF0 = GAME_MEMBER(reservePairs); extern "C" void k3_00B40CF0(x32::Cpu& c) { k3a_00B40CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B44690 = GAME_MEMBER(constructBinding); extern "C" void k3_00B44690(x32::Cpu& c) { k3a_00B44690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B44B10 = GAME_MEMBER(constructPass); extern "C" void k3_00B44B10(x32::Cpu& c) { k3a_00B44B10(c); }   // K3 direct target
@@ -301,3 +302,8 @@ extern "C" const x32::Fn k3a_00B5F100 = GAME_MEMBER(addTexture); extern "C" void
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B41C10 = &x32::FnT<decltype(&::game::render::copyArray<game::render::StateValue>)>::adapt<x32::CC_THISCALL, &::game::render::copyArray<game::render::StateValue>>; extern "C" void k3_00B41C10(x32::Cpu& c) { k3a_00B41C10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B41CE0 = &x32::FnT<decltype(&::game::render::copyArray<game::render::SamplerValue>)>::adapt<x32::CC_THISCALL, &::game::render::copyArray<game::render::SamplerValue>>; extern "C" void k3_00B41CE0(x32::Cpu& c) { k3a_00B41CE0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B41E80 = &x32::FnT<decltype(&::game::render::copyArray<game::render::StateValue>)>::adapt<x32::CC_THISCALL, &::game::render::copyArray<game::render::StateValue>>; extern "C" void k3_00B41E80(x32::Cpu& c) { k3a_00B41E80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B5E890 = &x32::FnT<decltype(&::game::render::makeAgain<106>)>::adapt<x32::CC_THISCALL, &::game::render::makeAgain<106>>; extern "C" void k3_00B5E890(x32::Cpu& c) { k3a_00B5E890(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B5E8E0 = &x32::FnT<decltype(&::game::render::makeAgain<91>)>::adapt<x32::CC_THISCALL, &::game::render::makeAgain<91>>; extern "C" void k3_00B5E8E0(x32::Cpu& c) { k3a_00B5E8E0(c); }   // K3 direct target (batch 6: adapter of this module)

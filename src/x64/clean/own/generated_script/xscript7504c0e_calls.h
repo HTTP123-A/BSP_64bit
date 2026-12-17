@@ -9,6 +9,6 @@ constexpr u32 kTable_SquadOrdnanceTrigger = game::exe::var::rdata::rdata_D005C0;
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 LuaTrigger_Destruct(Word self) { return callVia<s32>(k3_0074FC40, game::exe::fn::script::BSP_LuaTrigger_Destruct, self); }
-inline s32 TickSubnode_Reparent(Word self, Word a1) { return call<s32>(game::exe::fn::step::move, self, {a1}); }
+inline s32 TickSubnode_Reparent(Word self, Word a1) { return callVia<s32>(k3_00876020, game::exe::fn::step::move, self, {a1}); }
 }
 }

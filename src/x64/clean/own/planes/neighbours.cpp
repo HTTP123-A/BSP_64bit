@@ -158,6 +158,7 @@ x32::Rep rows[] = {
     {0x7E11D0, "planes_neighbours", "refresh", GAME_MEMBER(refresh)}, {0x7E2010, "planes_neighbours", "step", GAME_MEMBER(step)}, {0x7E2070, "planes_neighbours", "forgetTarget", GAME_MEMBER(forgetTarget)},
     {0x7E2090, "planes_neighbours", "findTarget", GAME_MEMBER(findTarget)},
 };
+extern "C" const x32::Fn k3a_007DEDB0 = GAME_MEMBER(friendInLineOfFire); extern "C" void k3_007DEDB0(x32::Cpu& c) { k3a_007DEDB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007DF360 = GAME_MEMBER(isWayBlocked); extern "C" void k3_007DF360(x32::Cpu& c) { k3a_007DF360(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace

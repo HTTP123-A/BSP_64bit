@@ -13,12 +13,12 @@ inline Ref<Object_12>& g_F8D394 = global<Ref<Object_12>>(game::exe::var::mission
 namespace exe {
 inline s32 TerrainRenderObject_SetField3C_Provisional(Word self, Word a1) { return callVia<s32>(k3_00AD56C0, game::exe::fn::render::BSP_TerrainRenderObject_SetField3C_Provisional, self, {a1}); }
 inline s32 FoliageSystem_LoadLandscapeFoliage(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::ocean::BSP_FoliageSystem_LoadLandscapeFoliage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 RenderFrameCounters_ClearBank(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderFrameCounters_ClearBank, self); }
-inline s32 D3D9Surface_SetSampleCount(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_D3D9Surface_SetSampleCount, self, {a1}); }
-inline s32 ShadowTextureHolder_GetTexture(Word self) { return call<s32>(game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, self); }
-inline ShadowTextureHolder* NativeShadowMap_GetTextureHolder(Word self) { return call<ShadowTextureHolder*>(game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, self); }
+inline s32 RenderFrameCounters_ClearBank(Word self) { return callVia<s32>(k3_00B0CC10, game::exe::fn::render::BSP_RenderFrameCounters_ClearBank, self); }
+inline s32 D3D9Surface_SetSampleCount(Word self, Word a1) { return callVia<s32>(k3_00B3CE20, game::exe::fn::render::BSP_D3D9Surface_SetSampleCount, self, {a1}); }
+inline s32 ShadowTextureHolder_GetTexture(Word self) { return callVia<s32>(k3_00B4CB10, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, self); }
+inline ShadowTextureHolder* NativeShadowMap_GetTextureHolder(Word self) { return callVia<ShadowTextureHolder*>(k3_00B4D170, game::exe::fn::render::BSP_NativeShadowMap_GetTextureHolder, self); }
 inline s32 PostEffectCapture_SetSurfaceIndex(Word self, Word a1) { return callVia<s32>(k3_00B4D270, game::exe::fn::render::BSP_PostEffectCapture_SetSurfaceIndex, self, {a1}); }
-inline s32 MeshObject_ClearDrawSectionOwners(Word self) { return call<s32>(game::exe::fn::mesh::forgetSections, self); }
+inline s32 MeshObject_ClearDrawSectionOwners(Word self) { return callVia<s32>(k3_00B73C10, game::exe::fn::mesh::forgetSections, self); }
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 }

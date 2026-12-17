@@ -15,7 +15,7 @@ namespace exe {
 inline s32 Localization_LanguageRowForLcid(Word self) { return callVia<s32>(k3_0098D400, game::exe::fn::other::BSP_Localization_LanguageRowForLcid, self); }
 inline s32 function_98E1B0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0098E1B0, game::exe::fn::menu::fn_98E1B0, self, {a1, a2, a3}); }
 inline s32 function_98E250(Word self) { return callVia<s32>(k3_0098E250, game::exe::fn::scene::fn_98E250, self); }
-inline bool std_basic_istream_Ipfx(Word self, Word a1) { return call<bool>(game::exe::fn::render::std_basic_istream_Ipfx_00991a90, self, {a1}); }
+inline bool std_basic_istream_Ipfx(Word self, Word a1) { return callVia<bool>(k3_00991A90, game::exe::fn::render::std_basic_istream_Ipfx_00991a90, self, {a1}); }
 inline s32 HardwareInfo_Collect(Word self) { return callVia<s32>(k3_00992640, game::exe::fn::other::BSP_HardwareInfo_Collect, self); }
 inline s32 OnlineSignin_BeginUser(Word self, Word a1) { return callVia<s32>(k3_00A3F100, game::exe::fn::other::BSP_OnlineSignin_BeginUser, self, {a1}); }
 inline s32 function_A4C4A0() { return callVia<s32>(k3_00A4C4A0, game::exe::fn::other::fn_A4C4A0, 0); }

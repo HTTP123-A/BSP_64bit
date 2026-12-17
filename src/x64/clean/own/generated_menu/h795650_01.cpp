@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h795650_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h795650 {
 namespace {
@@ -237,6 +238,7 @@ void MovieCameraKeyframe_EvaluatePosition(MovieCameraKeyframe* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::moveKey), "auto_menu", "MovieCameraKeyframe_EvaluatePosition", GAME_MEMBER(MovieCameraKeyframe_EvaluatePosition)},
 };
+extern "C" const x32::Fn k3a_00795650 = GAME_MEMBER(MovieCameraKeyframe_EvaluatePosition); extern "C" void k3_00795650(x32::Cpu& c) { k3a_00795650(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

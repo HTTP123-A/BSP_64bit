@@ -406,6 +406,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::d3D9Renderer::setSamplerStateCached), "lanec_menu", "D3D9Renderer_SetSamplerStateCached", GAME_MEMBER(D3D9Renderer_SetSamplerStateCached)},
     {EXE_ROW(fn::other::BSP_PostprocessItemPointers_Copy), "lanec_menu", "PostprocessItemPointers_Copy", GAME_MEMBER(PostprocessItemPointers_Copy)},
 };
+extern "C" const x32::Fn k3a_00B1ACA0 = GAME_MEMBER(ResourceRegistry_ConstructNode); extern "C" void k3_00B1ACA0(x32::Cpu& c) { k3a_00B1ACA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D49B0 = GAME_REGISTERS(STL_inst); extern "C" void k3_004D49B0(x32::Cpu& c) { k3a_004D49B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00582130 = GAME_MEMBER(function_582130); extern "C" void k3_00582130(x32::Cpu& c) { k3a_00582130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00582160 = GAME_MEMBER(function_582160); extern "C" void k3_00582160(x32::Cpu& c) { k3a_00582160(c); }   // K3 direct target

@@ -36,13 +36,13 @@ constexpr u32 kText_vilagos_Icon = game::exe::var::text::vilagos_Icon;   // "vil
 constexpr u32 kText_without_pload_Group = game::exe::var::text::without_pload_Group;   // "without_pload_Group"
 namespace exe {
 inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(game::exe::fn::widget::place, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline s32 function_AA86B0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_AA86B0, self, {a1}); }
+inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return callVia<Vec3*>(k3_00AA6750, game::exe::fn::widget::place, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 function_AA86B0(Word self, Word a1) { return callVia<s32>(k3_00AA86B0, game::exe::fn::other::fn_AA86B0, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
-inline s32 HudSupportManager_RebindSlots(Word self) { return call<s32>(game::exe::fn::hud::BSP_HudSupportManager_RebindSlots, self); }
+inline s32 HudSupportManager_RebindSlots(Word self) { return callVia<s32>(k3_0065D220, game::exe::fn::hud::BSP_HudSupportManager_RebindSlots, self); }
 }
 }

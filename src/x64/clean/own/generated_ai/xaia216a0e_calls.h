@@ -26,8 +26,8 @@ inline s32 function_A1F9C0(Word self) { return callVia<s32>(k3_00A1F9C0, game::e
 inline s32 function_A214F0(Word self, Word a1) { return callVia<s32>(k3_00A214F0, game::exe::fn::AI::fn_A214F0, self, {a1}); }
 inline s32 function_A21C20(Word self, Word a1) { return callVia<s32>(k3_00A21C20, game::exe::fn::AI::fn_A21C20, self, {a1}); }
 inline Object_12* function_A21D90(Word self, Word a1) { return callVia<Object_12*>(k3_00A21D90, game::exe::fn::AI::fn_A21D90, self, {a1}); }
-inline Object_16* function_A21FB0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_16*>(game::exe::fn::other::fn_A21FB0, self, {a1, a2, a3, a4}); }
-inline Object_20* function_A223E0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_20*>(game::exe::fn::other::fn_A223E0, self, {a1, a2, a3, a4}); }
+inline Object_16* function_A21FB0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_16*>(k3_00A21FB0, game::exe::fn::other::fn_A21FB0, self, {a1, a2, a3, a4}); }
+inline Object_20* function_A223E0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_20*>(k3_00A223E0, game::exe::fn::other::fn_A223E0, self, {a1, a2, a3, a4}); }
 inline Object_22* function_A23360(Word self, Word a1) { return callVia<Object_22*>(k3_00A23360, game::exe::fn::AI::fn_A23360, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }

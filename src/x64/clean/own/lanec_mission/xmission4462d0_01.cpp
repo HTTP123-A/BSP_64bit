@@ -831,6 +831,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::RendererIndexPointerArray_RemoveSwapLast), "lanec_mission", "RendererIndexPointerArray_RemoveSwapLast", GAME_MEMBER(RendererIndexPointerArray_RemoveSwapLast)},
     {EXE_ROW(fn::mission::DistortionRecords_Reserve8), "lanec_mission", "DistortionRecords_Reserve8", GAME_MEMBER(DistortionRecords_Reserve8)},
 };
+extern "C" const x32::Fn k3a_0059DA80 = GAME_STDCALL(function_59DA80); extern "C" void k3_0059DA80(x32::Cpu& c) { k3a_0059DA80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00504F10 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_00504F10(x32::Cpu& c) { k3a_00504F10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005A0650 = GAME_STDCALL(function_5A0650); extern "C" void k3_005A0650(x32::Cpu& c) { k3a_005A0650(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F9A30 = GAME_MEMBER(Unit_CastToSquadron); extern "C" void k3_005F9A30(x32::Cpu& c) { k3a_005F9A30(c); }   // K3 direct target

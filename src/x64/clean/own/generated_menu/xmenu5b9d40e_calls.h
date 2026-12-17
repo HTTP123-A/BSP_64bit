@@ -33,9 +33,9 @@ constexpr u32 kText_unit_marker_Group = game::exe::var::text::unit_marker_Group;
 constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 inline Ref<SoundSampleCache>& g_F8BBE8 = global<Ref<SoundSampleCache>>(game::exe::var::data::soundSamples);
 namespace exe {
-inline s32 SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A83FD0, game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
@@ -51,13 +51,13 @@ inline s32 function_5B7570(Word self) { return callVia<s32>(k3_005B7570, game::e
 inline s32 function_5B77F0(Word self) { return callVia<s32>(k3_005B77F0, game::exe::fn::sound::fn_5B77F0, self); }
 inline s32 OwnedObjectList_Clear(Word self) { return callVia<s32>(k3_005B7840, game::exe::fn::other::BSP_OwnedObjectList_Clear_005b7840, self); }
 inline s32 function_5B8E10(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_005B8E10, game::exe::fn::menu::fn_5B8E10, self, {a1, a2, a3, a4, a5}); }
-inline s32 EffectSoundSamples_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::sound::BSP_EffectSoundSamples_Resize, self, {a1}); }
+inline s32 EffectSoundSamples_Resize(Word self, Word a1) { return callVia<s32>(k3_005B8FA0, game::exe::fn::sound::BSP_EffectSoundSamples_Resize, self, {a1}); }
 inline s32 EffectSoundSamples_AppendRetained(Word self, Word a1) { return callVia<s32>(k3_005B9AF0, game::exe::fn::sound::BSP_EffectSoundSamples_AppendRetained, self, {a1}); }
 inline s32 function_5BA1F0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_005BA1F0, game::exe::fn::menu::fn_5BA1F0, self, {a1, a2, a3, a4}); }
 inline bool function_5BCC00(Word self, Word a1) { return callVia<bool>(k3_005BCC00, game::exe::fn::other::fn_5BCC00, self, {a1}); }
 inline s32 function_5BCF70(Word self) { return callVia<s32>(k3_005BCF70, game::exe::fn::other::fn_5BCF70, self); }
 inline s32 function_5BD050(Word self) { return callVia<s32>(k3_005BD050, game::exe::fn::menu::fn_5BD050, self); }
-inline Object_30* function_5BFB90(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_30*>(game::exe::fn::other::fn_5BFB90, self, {a1, a2, a3, a4}); }
+inline Object_30* function_5BFB90(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_30*>(k3_005BFB90, game::exe::fn::other::fn_5BFB90, self, {a1, a2, a3, a4}); }
 inline Object_29* function_5BFF00(Word self, Word a1, Word a2) { return callVia<Object_29*>(k3_005BFF00, game::exe::fn::menu::fn_5BFF00, self, {a1, a2}); }
 inline s32 VoiceSlot_Stop(Word self) { return callVia<s32>(k3_007026F0, game::exe::fn::voice::stop, self); }
 }

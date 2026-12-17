@@ -13,7 +13,7 @@ inline s32 function_9301C0() { return callVia<s32>(k3_009301C0, game::exe::fn::s
 inline s32 function_930CE0(Word self, Word a1) { return callVia<s32>(k3_00930CE0, game::exe::fn::ships::fn_930CE0, self, {a1}); }
 inline s32 function_9316F0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009316F0, game::exe::fn::ships::fn_9316F0, self, edx_, {a1, a2}); }
 inline s32 function_931AF0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00931AF0, game::exe::fn::ships::fn_931AF0, 0, {a1, a2, a3}); }
-inline s32 uninit_swap_move_vectors(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::app::uninit_swap_move_vectors_00931cb0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 uninit_swap_move_vectors(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00931CB0, game::exe::fn::app::uninit_swap_move_vectors_00931cb0, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_9320D0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_009320D0, game::exe::fn::ships::fn_9320D0, self, {a1, a2, a3}); }
 inline s32 function_932190(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00932190, game::exe::fn::other::fn_932190, self, {a1, a2, a3}); }
 inline s32 function_9321C0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_009321C0, game::exe::fn::ships::fn_9321C0, 0, {a1, a2, a3}); }

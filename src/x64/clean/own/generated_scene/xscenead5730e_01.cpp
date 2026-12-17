@@ -224,6 +224,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_DestroyRange), "auto_scene", "FoliageTypeRecord_DestroyRange", GAME_STDCALL(FoliageTypeRecord_DestroyRange)},
     {EXE_ROW(fn::ocean::BSP_FoliageSystem_FindOrCreateTreeGroup), "auto_scene", "FoliageSystem_FindOrCreateTreeGroup", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroup)},
 };
+extern "C" const x32::Fn k3a_00AD77E0 = GAME_MEMBER(FoliageTypeRecord_Destroy); extern "C" void k3_00AD77E0(x32::Cpu& c) { k3a_00AD77E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD7030 = GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroupType); extern "C" void k3_00AD7030(x32::Cpu& c) { k3a_00AD7030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD71C0 = GAME_MEMBER(FoliageSystem_SetEnabled); extern "C" void k3_00AD71C0(x32::Cpu& c) { k3a_00AD71C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD7880 = GAME_MEMBER(FoliageRefObject_Destroy_Provisional); extern "C" void k3_00AD7880(x32::Cpu& c) { k3a_00AD7880(c); }   // K3 direct target

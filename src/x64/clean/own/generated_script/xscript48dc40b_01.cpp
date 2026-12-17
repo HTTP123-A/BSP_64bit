@@ -1,6 +1,7 @@
 // xscript48dc40b_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript48dc40b_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xscript48dc40b {
@@ -344,3 +345,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0048DC40 = &::game::xscript48dc40b::enter_48DC40; extern "C" void k3_0048DC40(x32::Cpu& c) { k3a_0048DC40(c); }   // K3 direct target (batch 6: adapter of this module)

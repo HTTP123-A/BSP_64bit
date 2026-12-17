@@ -1,5 +1,6 @@
 // messages.cpp - messages of weapons (built, read, carried out) and what weapons write into a saved game.
 #include "../racks/saved_table.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/strings.h"
 
 namespace weapons::parts {
@@ -223,6 +224,14 @@ x32::Rep rows[] = {
     ROW(0x731270, "readTorpedoOrder", readTorpedoOrder), ROW(0x730F70, "readShellOrder", readShellOrder), ROW(0x84C640, "writeSingleTurningGun", writeSingleTurningGun),
     ROW(0x85BB50, "loadTurningGun", loadTurningGun), ROW(0x972BE0, "loadAmmoListener", loadAmmoListener), ROW(0x6E2AC0, "propertyOf", propertyOf),
 };
+extern "C" const x32::Fn k3a_006E3940 = (GAME_MEMBER(newFireMessage)); extern "C" void k3_006E3940(x32::Cpu& c) { k3a_006E3940(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006E6810 = (GAME_MEMBER(writeWatched)); extern "C" void k3_006E6810(x32::Cpu& c) { k3a_006E6810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085BB50 = (GAME_MEMBER(loadTurningGun)); extern "C" void k3_0085BB50(x32::Cpu& c) { k3a_0085BB50(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::parts
+extern "C" const x32::Fn k3a_00605270 = &x32::FnT<decltype(&::weapons::parts::newPlaneBombMessage)>::adapt<x32::CC_THISCALL, &::weapons::parts::newPlaneBombMessage>; extern "C" void k3_00605270(x32::Cpu& c) { k3a_00605270(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006E09F0 = &x32::FnT<decltype(&::weapons::parts::bombHandles)>::adapt<x32::CC_THISCALL, &::weapons::parts::bombHandles>; extern "C" void k3_006E09F0(x32::Cpu& c) { k3a_006E09F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006E6670 = &x32::FnT<decltype(&::weapons::parts::copyOwnerWatcher)>::adapt<x32::CC_THISCALL, &::weapons::parts::copyOwnerWatcher>; extern "C" void k3_006E6670(x32::Cpu& c) { k3a_006E6670(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_006E71B0 = &x32::FnT<decltype(&::weapons::parts::writeBullet)>::adapt<x32::CC_THISCALL, &::weapons::parts::writeBullet>; extern "C" void k3_006E71B0(x32::Cpu& c) { k3a_006E71B0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007311B0 = &x32::FnT<decltype(&::weapons::parts::newTorpedoOrder)>::adapt<x32::CC_THISCALL, &::weapons::parts::newTorpedoOrder>; extern "C" void k3_007311B0(x32::Cpu& c) { k3a_007311B0(c); }   // K3 direct target (batch 6: adapter of this module)

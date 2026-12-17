@@ -26791,7 +26791,7 @@ var	0x108D520	data::data_108D520	-	-	? auto: no name
 var	0x108D524	data::data_108D524	-	-	? auto: no name
 var	0x108D528	data::data_108D528	-	-	? auto: no name
 var	0x108D52C	data::data_108D52C	-	-	? auto: no name
-var	0x108D530	data::data_108D530	-	-	? auto: no name
+var	0x108D530	render::vertexLayouts	-	-	the map of hardware vertex layouts (head node at +4; B2F4C0 takes one out)
 var	0x108D534	data::data_108D534	-	-	? auto: no name
 var	0x108D538	data::data_108D538	-	-	? auto: no name
 var	0x108D540	data::data_108D540	-	-	? auto: no name
@@ -41119,3 +41119,4 @@ fn	0xBF4B80	other::BSP_PhysicalPendingQueue_Destroy	-	-	? auto: bsp_names
 fn	0xBF5100	files::BSP_PhysicalStreamPool_PushBackSlot	-	-	? auto: bsp_names
 fn	0xC30270	render::BSP_TextureSourceBase_ScalarDeletingDestructor	-	-	? auto: bsp_names
 fn	0xC30550	render::BSP_TextureSource_ScalarDeletingDestructor	-	-	? auto: bsp_names
+fn	0xC732FB	eh::BSP_MissionTree_ReadGroupFromLua	-	-	? auto: exception handler of 5C9F70

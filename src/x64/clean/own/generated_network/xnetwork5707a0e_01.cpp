@@ -329,6 +329,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionBrowserRow_Create), "auto_network", "SessionBrowserRow_Create", GAME_STDCALL(SessionBrowserRow_Create)},
     {EXE_ROW(fn::network::BSP_SessionRecord_Swap), "auto_network", "SessionRecord_Swap", GAME_REGISTERS(SessionRecord_Swap)},
 };
+extern "C" const x32::Fn k3a_00570A30 = GAME_MEMBER(SessionRecord_CopyConstruct); extern "C" void k3_00570A30(x32::Cpu& c) { k3a_00570A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00571EA0 = GAME_STDCALL(SessionBrowserRow_Create); extern "C" void k3_00571EA0(x32::Cpu& c) { k3a_00571EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005707A0 = GAME_MEMBER(SessionRecord_Reset); extern "C" void k3_005707A0(x32::Cpu& c) { k3a_005707A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00570B10 = GAME_STDCALL(function_570B10); extern "C" void k3_00570B10(x32::Cpu& c) { k3a_00570B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00571A20 = GAME_MEMBER(SessionRecord_Assign); extern "C" void k3_00571A20(x32::Cpu& c) { k3a_00571A20(c); }   // K3 direct target

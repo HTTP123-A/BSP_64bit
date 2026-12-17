@@ -1,6 +1,7 @@
 // scene_walk.cpp (module hot_scene) - the walk over the scene tree of one view: which nodes can be seen, and one draw entry for every visible surface, sorted into its batch.
 // Every kind of node draws itself through its table; the kinds known here call each other directly.
 #include "scene_walk.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/mesh_levels.h"
 #include <intrin.h>
 #include "../exe/addresses.h"
@@ -262,3 +263,6 @@ const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); retu
 int keepScene() { return registered; }
 }  // namespace hot
 extern "C" int x64_keep_hot_scene() { return hot::keepScene(); }
+extern "C" const x32::Fn k3a_00B72190 = &::hot::walkScene; extern "C" void k3_00B72190(x32::Cpu& c) { k3a_00B72190(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B72F80 = &::hot::drawMeshAlone; extern "C" void k3_00B72F80(x32::Cpu& c) { k3a_00B72F80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B748E0 = &::hot::drawOne<&hot::drawMeshNode,hot::MeshNode>; extern "C" void k3_00B748E0(x32::Cpu& c) { k3a_00B748E0(c); }   // K3 direct target (batch 6: adapter of this module)

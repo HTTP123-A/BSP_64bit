@@ -1,6 +1,8 @@
 // hot_math.cpp - the matrix and vector helpers that a frame calls some 100,000 times (and the sea's height at a point, called as often).
 #include "hot_node.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "exe/addresses.h"
+#include "shared/vectors.h"
 
 namespace {
 using namespace hot;
@@ -179,10 +181,8 @@ void length(Cpu& c) {                                                     // the
     if ((c.cw & 0x300) == 0) sum = static_cast<float>(sum);
     leaveFloat(c, 0, std::sqrt(static_cast<float>(sum + zz)));
 }
-void normalize(Cpu& c) {                                                  // a vector without length becomes 0
-    const __m128 v = load3(x32::gp(c.edx));
-    const float square = dot3(v, v);
-    store3(self(c), square > 0.0f ? _mm_div_ps(v, splat(std::sqrt(square))) : _mm_setzero_ps());
+void normalize(Cpu& c) {                                                  // 419510: the one exe-exact rule lives in shared normalizedAsExe
+    *x32::gp<game::Vec3>(c.ecx) = game::normalizedAsExe(*x32::gp<game::Vec3>(c.edx));
     leave(c, 0, c.ecx);
 }
 void normalizeInPlace(Cpu& c) {                                           // a vector without length stays short
@@ -317,3 +317,16 @@ x32::Rep replaced[] = {
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
 }  // namespace
 extern "C" int x64_keep_hot_math() { return registered; }
+extern "C" const x32::Fn k3a_004F3560 = relativelyEqual; extern "C" void k3_004F3560(x32::Cpu& c) { k3a_004F3560(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
+extern "C" const x32::Fn k3a_004F3630 = segmentParameters; extern "C" void k3_004F3630(x32::Cpu& c) { k3a_004F3630(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
+extern "C" const x32::Fn k3a_004134F0 = &::copyMatrix; extern "C" void k3_004134F0(x32::Cpu& c) { k3a_004134F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00413920 = &::multiply; extern "C" void k3_00413920(x32::Cpu& c) { k3a_00413920(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_004142E0 = &::transformPoint; extern "C" void k3_004142E0(x32::Cpu& c) { k3a_004142E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00419260 = &::reciprocalLength; extern "C" void k3_00419260(x32::Cpu& c) { k3a_00419260(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00419440 = &::length; extern "C" void k3_00419440(x32::Cpu& c) { k3a_00419440(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00419510 = &::normalize; extern "C" void k3_00419510(x32::Cpu& c) { k3a_00419510(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_004F3730 = &::segmentCrossing; extern "C" void k3_004F3730(x32::Cpu& c) { k3a_004F3730(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_004F9B30 = &::crossProduct; extern "C" void k3_004F9B30(x32::Cpu& c) { k3a_004F9B30(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0078CF20 = &::waveHeight; extern "C" void k3_0078CF20(x32::Cpu& c) { k3a_0078CF20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007C1180 = &::transformSphere; extern "C" void k3_007C1180(x32::Cpu& c) { k3a_007C1180(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6DB70 = &::refreshWorld; extern "C" void k3_00B6DB70(x32::Cpu& c) { k3a_00B6DB70(c); }   // K3 direct target (batch 6: adapter of this module)

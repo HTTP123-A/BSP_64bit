@@ -223,6 +223,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskLand_Save), "auto_ai", "BotTaskLand_Save", GAME_MEMBER(BotTaskLand_Save)},
     {EXE_ROW(fn::other::BSP_BotStateLandBegin_FinalRule), "auto_ai", "BotStateLandBegin_FinalRule", GAME_MEMBER(BotStateLandBegin_FinalRule)},
 };
+extern "C" const x32::Fn k3a_009B3770 = GAME_MEMBER(BotTaskLand_StateRuleParkEdge); extern "C" void k3_009B3770(x32::Cpu& c) { k3a_009B3770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B34D0 = GAME_MEMBER(BotApproachLand_ValidateSite); extern "C" void k3_009B34D0(x32::Cpu& c) { k3a_009B34D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B37F0 = GAME_MEMBER(BotApproachLand_Save); extern "C" void k3_009B37F0(x32::Cpu& c) { k3a_009B37F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B3900 = GAME_MEMBER(BotApproachLand_Update); extern "C" void k3_009B3900(x32::Cpu& c) { k3a_009B3900(c); }   // K3 direct target

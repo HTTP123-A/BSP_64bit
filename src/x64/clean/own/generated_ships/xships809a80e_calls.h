@@ -9,6 +9,6 @@ namespace game::xships809a80e {
 namespace exe {
 inline float Segment2f_PointDistance(Word self, Word edx_, Word a1) { return callFloatRegistersVia(k3_00419AB0, game::exe::fn::other::BSP_Segment2f_PointDistance, self, edx_, {a1}); }
 inline s32 Party_RelativeTo(Word self, Word edx_) { return callRegistersVia<s32>(k3_00803510, game::exe::fn::entity::areHostile, self, edx_); }
-inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloat(game::exe::fn::body::axisSpeed, self); }
+inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloatVia(k3_0092D730, game::exe::fn::body::axisSpeed, self); }
 }
 }

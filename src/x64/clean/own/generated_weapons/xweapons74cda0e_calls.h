@@ -10,6 +10,6 @@ namespace exe {
 inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
 inline s32 RawStringTree_Increment(Word self) { return callVia<s32>(k3_004BE730, game::exe::fn::other::BSP_RawStringTree_Increment_004be730, self); }
 inline s32 NativeStringSet_EraseSubtree(Word self, Word a1) { return callVia<s32>(k3_004CEC60, game::exe::fn::other::BSP_NativeStringSet_EraseSubtree, self, {a1}); }
-inline s32 STL_NativeStringSetCI_Insert(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::stl::nativeStringSetCIInsert, self, {a1, a2}); }
+inline s32 STL_NativeStringSetCI_Insert(Word self, Word a1, Word a2) { return callVia<s32>(k3_004D0640, game::exe::fn::stl::nativeStringSetCIInsert, self, {a1, a2}); }
 }
 }

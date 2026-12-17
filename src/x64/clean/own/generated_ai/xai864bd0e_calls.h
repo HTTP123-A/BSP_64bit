@@ -16,9 +16,9 @@ inline s32 GunneryTargetRecord_RegisterGun(Word self, Word a1) { return callVia<
 inline s32 UnitGunneryAi_InstallPolicies(Word self, Word a1) { return callVia<s32>(k3_008636A0, game::exe::fn::weapons::BSP_UnitGunneryAi_InstallPolicies, self, {a1}); }
 inline s32 UnitGunneryAi_CreateDirectorBridge(Word self) { return callVia<s32>(k3_00863A80, game::exe::fn::weapons::BSP_UnitGunneryAi_CreateDirectorBridge, self); }
 inline s32 STL_Tree_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_00863B10, game::exe::fn::other::STL_Tree_Find_00863B10, self, {a1, a2}); }
-inline s32 function_864160(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_864160, self, {a1, a2}); }
-inline GunneryTargetRecord* GunneryTargetRecord_Construct(Word self, Word a1, Word a2) { return call<GunneryTargetRecord*>(game::exe::fn::weapons::BSP_GunneryTargetRecord_Construct, self, {a1, a2}); }
-inline s32 TickSubnode_Reparent(Word self, Word a1) { return call<s32>(game::exe::fn::step::move, self, {a1}); }
+inline s32 function_864160(Word self, Word a1, Word a2) { return callVia<s32>(k3_00864160, game::exe::fn::other::fn_864160, self, {a1, a2}); }
+inline GunneryTargetRecord* GunneryTargetRecord_Construct(Word self, Word a1, Word a2) { return callVia<GunneryTargetRecord*>(k3_00864880, game::exe::fn::weapons::BSP_GunneryTargetRecord_Construct, self, {a1, a2}); }
+inline s32 TickSubnode_Reparent(Word self, Word a1) { return callVia<s32>(k3_00876020, game::exe::fn::step::move, self, {a1}); }
 inline s32 GunBot_Attach(Word self, Word a1) { return callVia<s32>(k3_008FBC80, game::exe::fn::weapons::BSP_GunBot_Attach, self, {a1}); }
 }
 }

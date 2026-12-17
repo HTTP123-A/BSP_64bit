@@ -25,26 +25,26 @@ inline s32 BotTask_DescribeAvoidFlags(Word self, Word a1) { return callVia<s32>(
 inline float BotStateFollow_WaitValue(Word self) { return callFloatVia(k3_009BE3E0, game::exe::fn::shot::flightWait, self); }
 inline s32 BotStateFollow_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009C2980, game::exe::fn::other::BSP_BotStateFollow_Construct, self, {a1, a2}); }
 inline s32 BotApproachZone_Construct(Word self, Word a1) { return callVia<s32>(k3_009C91B0, game::exe::fn::other::BSP_BotApproachZone_Construct, self, {a1}); }
-inline s32 BotTaskRetreat_DestructApproachBlock(Word self) { return call<s32>(game::exe::fn::ai::BSP_BotTaskRetreat_DestructApproachBlock, self); }
+inline s32 BotTaskRetreat_DestructApproachBlock(Word self) { return callVia<s32>(k3_009C9A80, game::exe::fn::ai::BSP_BotTaskRetreat_DestructApproachBlock, self); }
 inline BotApproachRetreat* BotApproachRetreat_Construct(Word self, Word a1) { return callVia<BotApproachRetreat*>(k3_009C9BB0, game::exe::fn::other::BSP_BotApproachRetreat_Construct, self, {a1}); }
 inline BotTaskRetreat* BotTaskRetreat_Construct(Word self, Word a1) { return callVia<BotTaskRetreat*>(k3_009C9D00, game::exe::fn::ai::BSP_BotTaskRetreat_Construct, self, {a1}); }
 inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
-inline s32 BotApproach_SteerToPoint(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotApproach_SteerToPoint, self, {a1}); }
+inline s32 BotApproach_SteerToPoint(Word self, Word a1) { return callVia<s32>(k3_009F9D90, game::exe::fn::other::BSP_BotApproach_SteerToPoint, self, {a1}); }
 inline s32 Bot_SetDirectionFromHeadingPitch(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FABE0, game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, self, {a1, a2}); }
 inline s32 PilotBot_CommandPitchFromAltitude(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FB800, game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, game::exe::fn::other::BSP_BotStateRegistry_NameOrUndefined, self, {a1}); }
 inline s32 BotStateRegistry_Destroy(Word self) { return callVia<s32>(k3_004116D0, game::exe::fn::other::BSP_BotStateRegistry_Destroy, self); }
 inline s32 BotStateRegistry_Construct(Word self) { return callVia<s32>(k3_00411E20, game::exe::fn::other::BSP_BotStateRegistry_Construct, self); }
 inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411E70, game::exe::fn::other::BSP_BotStateRegistry_Add, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline Object_8* GameTuning_GetSingleton(Word self) { return call<Object_8*>(game::exe::fn::settings::tuning, self); }
+inline Object_8* GameTuning_GetSingleton(Word self) { return callVia<Object_8*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, game::exe::fn::followObserverMember::destroy, self); }
 inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
 inline s32 BotTask_DestructBase(Word self) { return callVia<s32>(k3_007B4030, game::exe::fn::ai::BSP_BotTask_DestructBase_007b4030, self); }
 inline s32 LandSharedState_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_LandSharedState_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
+inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007B7E70, game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
 inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
 }
 }

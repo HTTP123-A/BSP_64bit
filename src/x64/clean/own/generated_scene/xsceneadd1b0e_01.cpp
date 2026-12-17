@@ -602,8 +602,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::showBushCell), "auto_scene", "FoliageEntryNode_DrawBox", GAME_MEMBER(FoliageEntryNode_DrawBox)},
     {EXE_ROW(fn::scene::BushGroupModel_ScalarDeletingDtor), "auto_scene", "BushGroupModel_ScalarDeletingDtor", GAME_MEMBER(BushGroupModel_ScalarDeletingDtor)},
 };
+extern "C" const x32::Fn k3a_00ADDA60 = GAME_MEMBER(TerrainHeightField_LoadTdt); extern "C" void k3_00ADDA60(x32::Cpu& c) { k3a_00ADDA60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADE820 = GAME_MEMBER(TerrainHeightField_AttachModel); extern "C" void k3_00ADE820(x32::Cpu& c) { k3a_00ADE820(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00ADFEB0 = GAME_MEMBER(TerrainTile_ReadChunks); extern "C" void k3_00ADFEB0(x32::Cpu& c) { k3a_00ADFEB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ADD290 = GAME_MEMBER(TerrainHeightField_Construct); extern "C" void k3_00ADD290(x32::Cpu& c) { k3a_00ADD290(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE0A50 = GAME_MEMBER(FoliageEntryNode_DrawBox); extern "C" void k3_00AE0A50(x32::Cpu& c) { k3a_00AE0A50(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00ADF8B0 = &::game::xsceneadd1b0e::enter_ADF8B0; extern "C" void k3_00ADF8B0(x32::Cpu& c) { k3a_00ADF8B0(c); }   // K3 direct target (batch 6: adapter of this module)

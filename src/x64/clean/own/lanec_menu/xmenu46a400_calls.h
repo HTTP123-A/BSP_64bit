@@ -12,9 +12,9 @@ constexpr u32 kTable_length_error_std = game::exe::var::rdata::rdata_D69260;   /
 constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 inline u8& g_108D6DC = global<u8>(game::exe::var::render::guardFlag);
 namespace exe {
-inline Object_39* STL_xlen_throw(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_39*>(game::exe::fn::other::STL_xlen_throw_00aa41b0, self, {a1, a2, a3, a4}); }
+inline Object_39* STL_xlen_throw(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_39*>(k3_00AA41B0, game::exe::fn::other::STL_xlen_throw_00aa41b0, self, {a1, a2, a3, a4}); }
 inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, game::exe::fn::renderer::enterOptionalGuard, self); }
-inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
+inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return callVia<s32>(k3_00B33B00, game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
 inline s32 PostprocessItemPointers_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B76830, game::exe::fn::other::BSP_PostprocessItemPointers_Reserve, self, {a1}); }
 inline s32 PostprocessItemPointers_Resize(Word self, Word a1) { return callVia<s32>(k3_00B76C40, game::exe::fn::other::BSP_PostprocessItemPointers_Resize, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
@@ -26,13 +26,13 @@ inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::ot
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
 inline s32 STL_InputDeviceRecord_Destroy(Word self) { return callVia<s32>(k3_0055B690, game::exe::fn::camera::STL_InputDeviceRecord_Destroy_0055B690, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 STL_InputDeviceTree_DestroySubtree(Word self, Word a1) { return callVia<s32>(k3_006A7540, game::exe::fn::camera::STL_InputDeviceTree_DestroySubtree_006A7540, self, {a1}); }
-inline s32 MessageRecordMap_LowerBound(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_MessageRecordMap_LowerBound, self, {a1}); }
+inline s32 MessageRecordMap_LowerBound(Word self, Word a1) { return callVia<s32>(k3_00702300, game::exe::fn::other::BSP_MessageRecordMap_LowerBound, self, {a1}); }
 }
 }

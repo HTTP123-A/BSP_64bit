@@ -2,6 +2,7 @@
 // The state stays in guest memory, byte for byte as the exe keeps it, so the parts that still run translated (io, os, debug, opening of the libraries, files)
 // work on the same objects. Switch in clean\replace.ini: lua64 (all rows or none).
 #include "x64/reg_common.inc"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "shared/va_places.h"
 extern "C" {
 #include "crt/crt2008_math.h"
@@ -57,6 +58,10 @@ template <class T> struct p32 {
 #define ptrdiff_t int
 struct lua_State;
 #include "exe/addresses.h"
+// luaL_register of every library the game opens (luaopen_* run translated and reach 0xA6AA00 through K3 or the dispatcher) goes to this function
+// when it is set: the Lua bridge (gen_src dll/features/luabridge.cpp RegisterHook, set by subst_own.py) registers the library itself, adds the table
+// Ultra after "math" and the sandbox stubs to os / io / package, as the 32-bit DLL's hook on 0xA6AA00 did. Pointers are guest addresses (< 4 GB).
+extern "C" void (*lua64_register_hook)(void* L, const char* libname, const void* l);
 namespace lua64 {
 using x32::Cpu; using x32::u32; using x32::m32;
 struct lua_State; struct lua_Debug;
@@ -204,6 +209,9 @@ static void rawrun(Cpu& c) { enter(c); Reader r{c.edx, m32(c.esp + 4)}; c.eax = 
 static void raise(Cpu& c) { enter(c); luaD_throw(x32::gp<lua_State>(c.ecx), (int)c.edx); }
 template <Native F> void lib(Cpu& c) { enter(c); c.eax = (u32)F(x32::gp<lua_State>(c.ecx)); c.esp += 4; }
 static void lib_row(Cpu& c);
+static void luaL_register_entry(lua_State* L, const char* libname, const luaL_Reg* l) {   // 0xA6AA00: the bridge's hook, or the plain luaL_register
+    if (::lua64_register_hook) ::lua64_register_hook(L, libname, l); else luaL_register(L, libname, l);
+}
 static const struct { u32 va; const char* n; x32::Fn fn; } kRows[] = {
 #define R_(va, f) {va, #f, &api<&f>},
     R_(0xA672F0, lua_checkstack) R_(0xA67340, lua_xmove) R_(0xA67390, lua_atpanic) R_(0xA673A0, lua_newthread) R_(0xA673D0, lua_gettop) R_(0xA673E0, lua_settop) R_(0xA67430, lua_remove) R_(0xA67470, lua_insert) R_(0xA674C0, lua_replace)
@@ -216,7 +224,8 @@ static const struct { u32 va; const char* n; x32::Fn fn; } kRows[] = {
     R_(0xA69170, lua_yield) R_(0xA69670, lua_resume) R_(0xA6AAB0, lua_sethook) R_(0xA6AAE0, lua_gethook) R_(0xA6AAF0, lua_gethookmask) R_(0xA6AB00, lua_gethookcount) R_(0xA6AB10, lua_getstack) R_(0xA6AC20, lua_getlocal) R_(0xA6AC70, lua_setlocal) R_(0xA6B840, lua_getinfo)
     R_(0xA69850, luaL_where) R_(0xA698F0, luaL_newmetatable) R_(0xA69950, luaL_checkstack) R_(0xA69980, luaL_getmetafield) R_(0xA699E0, luaL_callmeta) R_(0xA69A60, luaL_findtable) R_(0xA69DA0, luaL_ref) R_(0xA69E40, luaL_unref) R_(0xA6A160, luaL_loadbuffer)
     R_(0xA6A190, luaL_loadstring) R_(0xA6A290, luaL_argerror) R_(0xA6A340, luaL_typerror) R_(0xA6A3C0, luaL_checkudata) R_(0xA6A450, luaL_checktype) R_(0xA6A4B0, luaL_checkany) R_(0xA6A4E0, luaL_checklstring) R_(0xA6A540, luaL_optlstring) R_(0xA6A5A0, luaL_checknumber)
-    R_(0xA6A620, luaL_optnumber) R_(0xA6A650, luaL_checkinteger) R_(0xA6A6C0, luaL_optinteger) R_(0xA6A6F0, luaI_openlib) R_(0xA6A820, luaL_gsub) R_(0xA6AA00, luaL_register)
+    R_(0xA6A620, luaL_optnumber) R_(0xA6A650, luaL_checkinteger) R_(0xA6A6C0, luaL_optinteger) R_(0xA6A6F0, luaI_openlib) R_(0xA6A820, luaL_gsub)
+    {0xA6AA00, "luaL_register", &api<&luaL_register_entry>},
     {0xA67AC0, "lua_pushvfstring", &pushvf}, {0xA67AF0, "lua_pushfstring", &pushf}, {0xA6BF60, "luaO_pushfstring", &pushf_raw}, {0xA698B0, "luaL_error", &error_f}, {0xA681F0, "lua_load", &load}, {0xA68230, "lua_dump", &dump},
     {0xA68B80, "luaD_rawrunprotected", &rawrun}, {0xA69330, "luaD_throw", &raise},
 };
@@ -229,3 +238,74 @@ static const bool g_reg = [] {
     return true;
 }();
 extern "C" int x64_keep_lua64() { return g_reg; }
+void (*lua64_register_hook)(void* L, const char* libname, const void* l) = nullptr;
+extern "C" const x32::Fn k3a_00A672F0 = &::lua64::api<&lua64::lua_checkstack>; extern "C" void k3_00A672F0(x32::Cpu& c) { k3a_00A672F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67390 = &::lua64::api<&lua64::lua_atpanic>; extern "C" void k3_00A67390(x32::Cpu& c) { k3a_00A67390(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A673D0 = &::lua64::api<&lua64::lua_gettop>; extern "C" void k3_00A673D0(x32::Cpu& c) { k3a_00A673D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A673E0 = &::lua64::api<&lua64::lua_settop>; extern "C" void k3_00A673E0(x32::Cpu& c) { k3a_00A673E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67430 = &::lua64::api<&lua64::lua_remove>; extern "C" void k3_00A67430(x32::Cpu& c) { k3a_00A67430(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67470 = &::lua64::api<&lua64::lua_insert>; extern "C" void k3_00A67470(x32::Cpu& c) { k3a_00A67470(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A674C0 = &::lua64::api<&lua64::lua_replace>; extern "C" void k3_00A674C0(x32::Cpu& c) { k3a_00A674C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67570 = &::lua64::api<&lua64::lua_pushvalue>; extern "C" void k3_00A67570(x32::Cpu& c) { k3a_00A67570(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A675A0 = &::lua64::api<&lua64::lua_type>; extern "C" void k3_00A675A0(x32::Cpu& c) { k3a_00A675A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67600 = &::lua64::api<&lua64::lua_isnumber>; extern "C" void k3_00A67600(x32::Cpu& c) { k3a_00A67600(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67630 = &::lua64::api<&lua64::lua_isstring>; extern "C" void k3_00A67630(x32::Cpu& c) { k3a_00A67630(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67680 = &::lua64::api<&lua64::lua_rawequal>; extern "C" void k3_00A67680(x32::Cpu& c) { k3a_00A67680(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67720 = &::lua64::api<&lua64::lua_lessthan>; extern "C" void k3_00A67720(x32::Cpu& c) { k3a_00A67720(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67770 = &::lua64::api<&lua64::lua_tonumber>; extern "C" void k3_00A67770(x32::Cpu& c) { k3a_00A67770(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A677A0 = &::lua64::api<&lua64::lua_tointeger>; extern "C" void k3_00A677A0(x32::Cpu& c) { k3a_00A677A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A677E0 = &::lua64::api<&lua64::lua_toboolean>; extern "C" void k3_00A677E0(x32::Cpu& c) { k3a_00A677E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67810 = &::lua64::api<&lua64::lua_tolstring>; extern "C" void k3_00A67810(x32::Cpu& c) { k3a_00A67810(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67880 = &::lua64::api<&lua64::lua_objlen>; extern "C" void k3_00A67880(x32::Cpu& c) { k3a_00A67880(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67910 = &::lua64::api<&lua64::lua_touserdata>; extern "C" void k3_00A67910(x32::Cpu& c) { k3a_00A67910(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67930 = &::lua64::api<&lua64::lua_tothread>; extern "C" void k3_00A67930(x32::Cpu& c) { k3a_00A67930(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A679C0 = &::lua64::api<&lua64::lua_pushnil>; extern "C" void k3_00A679C0(x32::Cpu& c) { k3a_00A679C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A679D0 = &::lua64::api<&lua64::lua_pushnumber>; extern "C" void k3_00A679D0(x32::Cpu& c) { k3a_00A679D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A679F0 = &::lua64::api<&lua64::lua_pushinteger>; extern "C" void k3_00A679F0(x32::Cpu& c) { k3a_00A679F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67A10 = &::lua64::api<&lua64::lua_pushlstring>; extern "C" void k3_00A67A10(x32::Cpu& c) { k3a_00A67A10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67A50 = &::lua64::api<&lua64::lua_pushstring>; extern "C" void k3_00A67A50(x32::Cpu& c) { k3a_00A67A50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67B20 = &::lua64::api<&lua64::lua_pushcclosure>; extern "C" void k3_00A67B20(x32::Cpu& c) { k3a_00A67B20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67BC0 = &::lua64::api<&lua64::lua_pushboolean>; extern "C" void k3_00A67BC0(x32::Cpu& c) { k3a_00A67BC0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67C20 = &::lua64::api<&lua64::lua_gettable>; extern "C" void k3_00A67C20(x32::Cpu& c) { k3a_00A67C20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67C40 = &::lua64::api<&lua64::lua_getfield>; extern "C" void k3_00A67C40(x32::Cpu& c) { k3a_00A67C40(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67CD0 = &::lua64::api<&lua64::lua_rawgeti>; extern "C" void k3_00A67CD0(x32::Cpu& c) { k3a_00A67CD0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67D10 = &::lua64::api<&lua64::lua_createtable>; extern "C" void k3_00A67D10(x32::Cpu& c) { k3a_00A67D10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67D50 = &::lua64::api<&lua64::lua_getmetatable>; extern "C" void k3_00A67D50(x32::Cpu& c) { k3a_00A67D50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67E10 = &::lua64::api<&lua64::lua_settable>; extern "C" void k3_00A67E10(x32::Cpu& c) { k3a_00A67E10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67E40 = &::lua64::api<&lua64::lua_setfield>; extern "C" void k3_00A67E40(x32::Cpu& c) { k3a_00A67E40(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67F00 = &::lua64::api<&lua64::lua_rawseti>; extern "C" void k3_00A67F00(x32::Cpu& c) { k3a_00A67F00(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67F70 = &::lua64::api<&lua64::lua_setmetatable>; extern "C" void k3_00A67F70(x32::Cpu& c) { k3a_00A67F70(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68010 = &::lua64::api<&lua64::lua_setfenv>; extern "C" void k3_00A68010(x32::Cpu& c) { k3a_00A68010(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68090 = &::lua64::api<&lua64::lua_call>; extern "C" void k3_00A68090(x32::Cpu& c) { k3a_00A68090(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A680E0 = &::lua64::api<&lua64::lua_pcall>; extern "C" void k3_00A680E0(x32::Cpu& c) { k3a_00A680E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68270 = &::lua64::api<&lua64::lua_status>; extern "C" void k3_00A68270(x32::Cpu& c) { k3a_00A68270(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A683A0 = &::lua64::api<&lua64::lua_next>; extern "C" void k3_00A683A0(x32::Cpu& c) { k3a_00A683A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A683D0 = &::lua64::api<&lua64::lua_concat>; extern "C" void k3_00A683D0(x32::Cpu& c) { k3a_00A683D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68480 = &::lua64::api<&lua64::lua_newuserdata>; extern "C" void k3_00A68480(x32::Cpu& c) { k3a_00A68480(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68950 = &::lua64::api<&lua64::lua_newstate>; extern "C" void k3_00A68950(x32::Cpu& c) { k3a_00A68950(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68A90 = &::lua64::api<&lua64::lua_close>; extern "C" void k3_00A68A90(x32::Cpu& c) { k3a_00A68A90(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A69670 = &::lua64::api<&lua64::lua_resume>; extern "C" void k3_00A69670(x32::Cpu& c) { k3a_00A69670(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A698F0 = &::lua64::api<&lua64::luaL_newmetatable>; extern "C" void k3_00A698F0(x32::Cpu& c) { k3a_00A698F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A69950 = &::lua64::api<&lua64::luaL_checkstack>; extern "C" void k3_00A69950(x32::Cpu& c) { k3a_00A69950(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A69A60 = &::lua64::api<&lua64::luaL_findtable>; extern "C" void k3_00A69A60(x32::Cpu& c) { k3a_00A69A60(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A160 = &::lua64::api<&lua64::luaL_loadbuffer>; extern "C" void k3_00A6A160(x32::Cpu& c) { k3a_00A6A160(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A190 = &::lua64::api<&lua64::luaL_loadstring>; extern "C" void k3_00A6A190(x32::Cpu& c) { k3a_00A6A190(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A290 = &::lua64::api<&lua64::luaL_argerror>; extern "C" void k3_00A6A290(x32::Cpu& c) { k3a_00A6A290(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A3C0 = &::lua64::api<&lua64::luaL_checkudata>; extern "C" void k3_00A6A3C0(x32::Cpu& c) { k3a_00A6A3C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A450 = &::lua64::api<&lua64::luaL_checktype>; extern "C" void k3_00A6A450(x32::Cpu& c) { k3a_00A6A450(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A4B0 = &::lua64::api<&lua64::luaL_checkany>; extern "C" void k3_00A6A4B0(x32::Cpu& c) { k3a_00A6A4B0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A4E0 = &::lua64::api<&lua64::luaL_checklstring>; extern "C" void k3_00A6A4E0(x32::Cpu& c) { k3a_00A6A4E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A540 = &::lua64::api<&lua64::luaL_optlstring>; extern "C" void k3_00A6A540(x32::Cpu& c) { k3a_00A6A540(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A5A0 = &::lua64::api<&lua64::luaL_checknumber>; extern "C" void k3_00A6A5A0(x32::Cpu& c) { k3a_00A6A5A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A620 = &::lua64::api<&lua64::luaL_optnumber>; extern "C" void k3_00A6A620(x32::Cpu& c) { k3a_00A6A620(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A6C0 = &::lua64::api<&lua64::luaL_optinteger>; extern "C" void k3_00A6A6C0(x32::Cpu& c) { k3a_00A6A6C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6A820 = &::lua64::api<&lua64::luaL_gsub>; extern "C" void k3_00A6A820(x32::Cpu& c) { k3a_00A6A820(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6AA00 = &::lua64::api<&lua64::luaL_register_entry>; extern "C" void k3_00A6AA00(x32::Cpu& c) { k3a_00A6AA00(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6AB10 = &::lua64::api<&lua64::lua_getstack>; extern "C" void k3_00A6AB10(x32::Cpu& c) { k3a_00A6AB10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6B840 = &::lua64::api<&lua64::lua_getinfo>; extern "C" void k3_00A6B840(x32::Cpu& c) { k3a_00A6B840(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A67AF0 = &::lua64::pushf; extern "C" void k3_00A67AF0(x32::Cpu& c) { k3a_00A67AF0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A681F0 = &::lua64::load; extern "C" void k3_00A681F0(x32::Cpu& c) { k3a_00A681F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68B80 = &::lua64::rawrun; extern "C" void k3_00A68B80(x32::Cpu& c) { k3a_00A68B80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A69330 = &::lua64::raise; extern "C" void k3_00A69330(x32::Cpu& c) { k3a_00A69330(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A698B0 = &::lua64::error_f; extern "C" void k3_00A698B0(x32::Cpu& c) { k3a_00A698B0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6BF60 = &::lua64::pushf_raw; extern "C" void k3_00A6BF60(x32::Cpu& c) { k3a_00A6BF60(c); }   // K3 direct target (batch 6: adapter of this module)

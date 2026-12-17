@@ -55,7 +55,7 @@ void turnTo(Camera* self, const Vec3* eye, const Vec3* target, Vec3 up) {
     callVirtual(self, kSetWorldPosition, {eye});
     self->target = *target;
     const Vec3 way = self->target - *eye;
-    const float l = length(way);
+    const float l = lengthAsExe(way);                                         // 419440 in the exe
     self->direction = way * (l > 0.0f ? 1.0f / l : 0.0f);
     const Matrix place = inverseOf(viewFrom(*eye, self->target, up));
     callVirtual(self, kSetWorldPlace, {&place});
@@ -185,3 +185,10 @@ extern "C" const x32::Fn k3a_00B6FDC0 = (GAME_MEMBER(planeOfCamera)); extern "C"
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game
+extern "C" const x32::Fn k3a_00B656F0 = &x32::FnT<decltype(&::game::planeAt)>::adapt<x32::CC_THISCALL, &::game::planeAt>; extern "C" void k3_00B656F0(x32::Cpu& c) { k3a_00B656F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B70710 = &x32::FnT<decltype(&::game::planesOf)>::adapt<x32::CC_THISCALL, &::game::planesOf>; extern "C" void k3_00B70710(x32::Cpu& c) { k3a_00B70710(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B71360 = &x32::FnT<decltype(&::game::beginPicture)>::adapt<x32::CC_THISCALL, &::game::beginPicture>; extern "C" void k3_00B71360(x32::Cpu& c) { k3a_00B71360(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B71490 = &x32::FnT<decltype(&::game::setView)>::adapt<x32::CC_THISCALL, &::game::setView>; extern "C" void k3_00B71490(x32::Cpu& c) { k3a_00B71490(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B71940 = &x32::FnT<decltype(&::game::setFog)>::adapt<x32::CC_THISCALL, &::game::setFog>; extern "C" void k3_00B71940(x32::Cpu& c) { k3a_00B71940(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B71A80 = &x32::FnT<decltype(&::game::constructCamera)>::adapt<x32::CC_THISCALL, &::game::constructCamera>; extern "C" void k3_00B71A80(x32::Cpu& c) { k3a_00B71A80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6FDF0 = (GAME_MEMBER(::game::setKind)); extern "C" void k3_00B6FDF0(x32::Cpu& c) { k3a_00B6FDF0(c); }   // K3 direct target (17/12 lane A: rebound from generated_camera_and_input/xcamera_and_inputb1bf40e_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)

@@ -40,30 +40,30 @@ inline s32 MaterialEffect_SetTextureName(Word self, Word a1, Word a2) { return c
 inline Object_30* load_native_sampler_with_default_options(Word self, Word a1) { return callVia<Object_30*>(k3_00B1B4D0, game::exe::fn::other::load_native_sampler_with_default_options_00b1b4d, self, {a1}); }
 inline s32 ShaderSource_AppendCStringLine(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::render::BSP_ShaderSource_AppendCStringLine, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 ShaderSource_AppendStringLine(Word self, Word a1) { return callVia<s32>(k3_00B35030, game::exe::fn::render::BSP_ShaderSource_AppendStringLine, self, {a1}); }
-template <class... A> s32 ShaderSource_AppendFormattedLine(A... a) { return call<s32>(game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
+template <class... A> s32 ShaderSource_AppendFormattedLine(A... a) { return callVia<s32>(k3_00B35110, game::exe::fn::render::BSP_ShaderSource_AppendFormattedLine, 0, {Word(a)...}); }
 inline s32 ShaderBinaryCache_Destroy(Word self) { return callVia<s32>(k3_00B352B0, game::exe::fn::render::BSP_ShaderBinaryCache_Destroy, self); }
 inline s32 ShaderBuilder_ConstructNativeStorage(Word self) { return callVia<s32>(k3_00B354D0, game::exe::fn::render::BSP_ShaderBuilder_ConstructNativeStorage, self); }
-inline s32 ShaderBuilder_AppendInterpolatorPack(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorPack, self); }
+inline s32 ShaderBuilder_AppendInterpolatorPack(Word self) { return callVia<s32>(k3_00B35540, game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorPack, self); }
 inline s32 ShaderBuilder_AppendZeroFieldAssignments(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B357D0, game::exe::fn::render::BSP_ShaderBuilder_AppendZeroFieldAssignments, self, {a1, a2}); }
 inline s32 ShaderBuilder_AppendVertexInputDecode(Word self) { return callVia<s32>(k3_00B35820, game::exe::fn::render::BSP_ShaderBuilder_AppendVertexInputDecode, self); }
 inline s32 ShaderBuilder_AppendInterpolatorStruct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B36E30, game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorStruct, self, {a1, a2, a3}); }
-inline s32 ShaderBuilder_AppendVertexSamplers(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendVertexSamplers, self); }
+inline s32 ShaderBuilder_AppendVertexSamplers(Word self) { return callVia<s32>(k3_00B38080, game::exe::fn::render::BSP_ShaderBuilder_AppendVertexSamplers, self); }
 inline s32 NativeShaderConstantRecord_CopyConstruct_Provisional(Word self, Word a1) { return callVia<s32>(k3_00B38310, game::exe::fn::render::BSP_NativeShaderConstantRecord_CopyConstruct_Pro, self, {a1}); }
 inline s32 NativeShaderConstantArray_Reserve16_Provisional(Word self, Word a1) { return callVia<s32>(k3_00B38390, game::exe::fn::render::BSP_NativeShaderConstantArray_Reserve16_Provisio, self, {a1}); }
 inline s32 NativeShaderConstantArray_Resize_Provisional(Word self, Word a1) { return callVia<s32>(k3_00B38490, game::exe::fn::render::BSP_NativeShaderConstantArray_Resize_Provisional, self, {a1}); }
 inline ShaderBinaryCache* ShaderBinaryCache_Construct(Word self) { return callVia<ShaderBinaryCache*>(k3_00B38A70, game::exe::fn::render::BSP_ShaderBinaryCache_Construct, self); }
 inline s32 ShaderBuilder_AppendStructDeclaration(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B38B50, game::exe::fn::render::BSP_ShaderBuilder_AppendStructDeclaration, self, {a1, a2, a3, a4, a5}); }
 inline s32 ShaderBuilder_AppendSystemConstant(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B38C60, game::exe::fn::render::BSP_ShaderBuilder_AppendSystemConstant, self, {a1, a2}); }
-inline s32 ShaderBuilder_AppendSystemConstantHeader(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_AppendSystemConstantHeader, self, {a1}); }
+inline s32 ShaderBuilder_AppendSystemConstantHeader(Word self, Word a1) { return callVia<s32>(k3_00B38FF0, game::exe::fn::render::BSP_ShaderBuilder_AppendSystemConstantHeader, self, {a1}); }
 inline s32 NativeShaderConstantArray_Append8_Provisional(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::render::BSP_NativeShaderConstantArray_Append8_Provisiona, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 ShaderBuilder_DestroyNativeStorage(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_DestroyNativeStorage, self); }
-inline s32 ShaderBuilder_CompileMaterialPass(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::BSP_ShaderBuilder_CompileMaterialPass, self, {a1, a2, a3}); }
+inline s32 ShaderBuilder_DestroyNativeStorage(Word self) { return callVia<s32>(k3_00B3A7E0, game::exe::fn::render::BSP_ShaderBuilder_DestroyNativeStorage, self); }
+inline s32 ShaderBuilder_CompileMaterialPass(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B3B3C0, game::exe::fn::render::BSP_ShaderBuilder_CompileMaterialPass, self, {a1, a2, a3}); }
 inline s32 MaterialPass_AppendBinding(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B44CF0, game::exe::fn::render::BSP_MaterialPass_AppendBinding, self, {a1, a2, a3}); }
-inline Object_6* ShaderConstant_GetNameHeader(Word self) { return call<Object_6*>(game::exe::fn::render::BSP_ShaderConstant_GetNameHeader, self); }
+inline Object_6* ShaderConstant_GetNameHeader(Word self) { return callVia<Object_6*>(k3_00B5B820, game::exe::fn::render::BSP_ShaderConstant_GetNameHeader, self); }
 inline char* ShaderConstant_GetSecondDimension(Word self) { return callVia<char*>(k3_00B5B840, game::exe::fn::render::BSP_ShaderConstant_GetSecondDimension, self); }
 inline char* ShaderConstant_GetFirstDimension(Word self) { return callVia<char*>(k3_00B5B850, game::exe::fn::render::BSP_ShaderConstant_GetFirstDimension, self); }
 inline char* ShaderConstant_GetArrayCount(Word self) { return callVia<char*>(k3_00B5B860, game::exe::fn::render::BSP_ShaderConstant_GetArrayCount, self); }
-inline Object_7* SystemConstantRegistry_GetListHeader(Word self) { return call<Object_7*>(game::exe::fn::other::BSP_SystemConstantRegistry_GetListHeader, self); }
+inline Object_7* SystemConstantRegistry_GetListHeader(Word self) { return callVia<Object_7*>(k3_00B5B890, game::exe::fn::other::BSP_SystemConstantRegistry_GetListHeader, self); }
 inline s32 NativeShaderConstantRecord_ConstructValues_Provisional(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00B5BC60, game::exe::fn::render::BSP_NativeShaderConstantRecord_ConstructValues_P, self, {a1, a2, a3, a4, a5, a6, a7}); }
 inline s32 MaterialPass_SetSamplerState(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B5ED60, game::exe::fn::render::BSP_MaterialPass_SetSamplerState, self, {a1, a2, a3}); }
 inline s32 MaterialPass_AppendTextureReference(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B5F100, game::exe::fn::render::BSP_MaterialPass_AppendTextureReference, self, {a1, a2}); }
@@ -72,10 +72,10 @@ inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, 
 inline Object_19* operator_new(Word a1) { return call<Object_19*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 ParticleClock_GetSingleton(Word self) { return call<s32>(game::exe::fn::render::clock, self); }
+inline s32 ParticleClock_GetSingleton(Word self) { return callVia<s32>(k3_004DE4B0, game::exe::fn::render::clock, self); }
 inline Object_5* NativeString_ConstructSignedDecimal(Word self, Word a1) { return callVia<Object_5*>(k3_005F1840, game::exe::fn::other::BSP_NativeString_ConstructSignedDecimal, self, {a1}); }
 }
 }

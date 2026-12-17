@@ -147,6 +147,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared_memory::deleteObject), "shared_memory", "deleteObject", GAME_MEMBER(deleteObject)},
     {EXE_ROW(fn::effects::newLock), "shared_memory", "createLock", GAME_STDCALL(createLock)},
 };
+extern "C" const x32::Fn k3a_00BD1120 = GAME_MEMBER(take); extern "C" void k3_00BD1120(x32::Cpu& c) { k3a_00BD1120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BD1510 = GAME_MEMBER(put); extern "C" void k3_00BD1510(x32::Cpu& c) { k3a_00BD1510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BD1860 = GAME_STDCALL(createLock); extern "C" void k3_00BD1860(x32::Cpu& c) { k3a_00BD1860(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

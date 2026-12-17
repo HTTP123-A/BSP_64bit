@@ -168,6 +168,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::MissionNarrative_Reset), "auto_menu", "MissionNarrative_Reset", GAME_MEMBER(MissionNarrative_Reset)},
     {EXE_ROW(fn::missionNarrative::size), "auto_menu", "MissionNarrative_Size", GAME_MEMBER(MissionNarrative_Size)},
 };
+extern "C" const x32::Fn k3a_006DC5A0 = GAME_MEMBER(MarkerManager_RemoveGuiHighlight); extern "C" void k3_006DC5A0(x32::Cpu& c) { k3a_006DC5A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FB750 = GAME_MEMBER(UnitDebugInspector_PrintFlooded); extern "C" void k3_006FB750(x32::Cpu& c) { k3a_006FB750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FB7C0 = GAME_MEMBER(UnitDebugInspector_PrintLine); extern "C" void k3_006FB7C0(x32::Cpu& c) { k3a_006FB7C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006FB920 = GAME_MEMBER(UnitDebugInspector_Construct); extern "C" void k3_006FB920(x32::Cpu& c) { k3a_006FB920(c); }   // K3 direct target

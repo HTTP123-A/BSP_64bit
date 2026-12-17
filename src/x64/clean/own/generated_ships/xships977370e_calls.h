@@ -14,8 +14,8 @@ inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline u8* STL_UnsignedByteMap_Subscript(Word self, Word a1) { return callVia<u8*>(k3_0077EDF0, game::exe::fn::role::toBeShown, self, {a1}); }
-inline bool Unit_IsCurrentPlayerUnit(Word self) { return call<bool>(game::exe::fn::other::BSP_Unit_IsCurrentPlayerUnit, self); }
+inline bool Unit_IsCurrentPlayerUnit(Word self) { return callVia<bool>(k3_00965810, game::exe::fn::other::BSP_Unit_IsCurrentPlayerUnit, self); }
 inline s32 EntityWarning_ConstructWithId(Word self, Word a1, Word a2) { return callVia<s32>(k3_00974150, game::exe::fn::other::BSP_EntityWarning_ConstructWithId, self, {a1, a2}); }
-inline s32 WarningManager_Report(Word self, Word a1) { return call<s32>(game::exe::fn::mission::reportWarning, self, {a1}); }
+inline s32 WarningManager_Report(Word self, Word a1) { return callVia<s32>(k3_009763E0, game::exe::fn::mission::reportWarning, self, {a1}); }
 }
 }

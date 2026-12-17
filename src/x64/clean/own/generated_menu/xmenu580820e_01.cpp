@@ -498,6 +498,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mainMenuScreen::playTestSpeech), "auto_menu", "MainMenuScreen_PlayTestSpeech", GAME_MEMBER(MainMenuScreen_PlayTestSpeech)},
     {EXE_ROW(fn::menu::MainMenuWidgetListener_Current1C), "auto_menu", "MainMenuWidgetListener_Current1C", GAME_MEMBER(MainMenuWidgetListener_Current1C)},
 };
+extern "C" const x32::Fn k3a_00583E50 = GAME_MEMBER(MainMenu_ClearObjectiveRows); extern "C" void k3_00583E50(x32::Cpu& c) { k3a_00583E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005830A0 = GAME_MEMBER(MainMenuScreen_ReleaseMissionPreview); extern "C" void k3_005830A0(x32::Cpu& c) { k3a_005830A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00584A30 = GAME_STDCALL(FrontEnd_IsIntroMovieActive); extern "C" void k3_00584A30(x32::Cpu& c) { k3a_00584A30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005853C0 = GAME_MEMBER(MainMenu_BuildMultiplayerPage); extern "C" void k3_005853C0(x32::Cpu& c) { k3a_005853C0(c); }   // K3 direct target

@@ -26,15 +26,15 @@ inline s32 putShortMSB(Word self, Word eax_) { return callWith<s32>(game::exe::f
 inline Object_20* function_BCB220(Word eax_) { return callWith<Object_20*>(game::exe::fn::script::fn_BCB220, {{&Cpu::eax, eax_}}, {}); }
 inline s32 function_BCB270(Word self, Word edx_) { return callRegistersVia<s32>(k3_00BCB270, game::exe::fn::script::fn_BCB270, self, edx_); }
 inline s32 function_BCB690(Word self) { return callVia<s32>(k3_00BCB690, game::exe::fn::script::fn_BCB690, self); }
-inline s32 function_BCC720(Word self) { return call<s32>(game::exe::fn::shared::fn_BCC720, self); }
+inline s32 function_BCC720(Word self) { return callVia<s32>(k3_00BCC720, game::exe::fn::shared::fn_BCC720, self); }
 inline s32 function_BCCB20(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callRegistersVia<s32>(k3_00BCCB20, game::exe::fn::script::fn_BCCB20, self, edx_, {a1, a2, a3, a4, a5, a6}); }
 inline s32 function_BCCD40(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00BCCD40, game::exe::fn::script::fn_BCCD40, self, edx_, {a1, a2}); }
 inline s32 adler32(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BCD720, game::exe::fn::scene::adler32, self, edx_, {a1}); }
 inline s32 function_BCDDF0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BCDDF0, game::exe::fn::scene::fn_BCDDF0, self, edx_, {a1}); }
 inline s32 function_BCF490(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00BCF490, game::exe::fn::script::fn_BCF490, self, edx_, {a1, a2}); }
-inline s32 tr_align(Word self) { return call<s32>(game::exe::fn::script::tr_align, self); }
+inline s32 tr_align(Word self) { return callVia<s32>(k3_00BCF530, game::exe::fn::script::tr_align, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline u32 function_4B8FA0(Word self) { return callVia<u32>(k3_004B8FA0, game::exe::fn::other::fn_4B8FA0, self); }
 inline u32 function_4B9000(Word self) { return callVia<u32>(k3_004B9000, game::exe::fn::other::fn_4B9000, self); }
 inline u32 function_4B9060(Word self) { return callVia<u32>(k3_004B9060, game::exe::fn::other::fn_4B9060, self); }

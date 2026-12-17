@@ -26,7 +26,7 @@ inline Ref<Object_29>& g_F8BBD8 = global<Ref<Object_29>>(game::exe::var::mission
 inline Ref<InputDeviceTable>& g_F8BBF4 = global<Ref<InputDeviceTable>>(game::exe::var::inputDevices);
 inline Ref<TextureAtlas>& g_F8C26C = global<Ref<TextureAtlas>>(game::exe::var::effects::atlas);
 namespace exe {
-inline u8 InputDeviceTable_AnyJoystickButtonDown(Word self) { return call<u8>(game::exe::fn::camera::BSP_InputDeviceTable_AnyJoystickButtonDown, self); }
+inline u8 InputDeviceTable_AnyJoystickButtonDown(Word self) { return callVia<u8>(k3_00A90180, game::exe::fn::camera::BSP_InputDeviceTable_AnyJoystickButtonDown, self); }
 inline bool InputDeviceTable_AnyDynamicDeviceButtonDown(Word self) { return callVia<bool>(k3_00A91020, game::exe::fn::inputDeviceTable::anyDynamicDeviceButtonDown, self); }
 inline Object_20* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<Object_20*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 TextureAtlas_Unload(Word self, Word a1) { return callVia<s32>(k3_00AEFA30, game::exe::fn::scene::unloadAtlas, self, {a1}); }
@@ -37,10 +37,10 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline Object_17* MenuPromptScreen_GetSingleton(Word self) { return call<Object_17*>(game::exe::fn::mission::promptScreen, self); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline Object_17* MenuPromptScreen_GetSingleton(Word self) { return callVia<Object_17*>(k3_00425D10, game::exe::fn::mission::promptScreen, self); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, game::exe::fn::screen::open, self, {a1, a2}); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return callVia<s32>(k3_004F83B0, game::exe::fn::screen::commitVisibility, self); }
@@ -55,8 +55,8 @@ inline s32 InGameHudRoot_SetSpectatedUnit(Word self, Word a1) { return callVia<s
 inline s32 InGameHudRoot_ForceSelectUnit(Word self, Word edi_) { return callWith<s32>(game::exe::fn::inGameHudRoot::forceSelectUnit, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {}); }
 inline s32 FrontEndManager_Deactivate(Word self) { return callVia<s32>(k3_00683AA0, game::exe::fn::other::BSP_FrontEndManager_Deactivate, self); }
 inline s32 FrontEndManager_ConstructBase(Word self) { return callVia<s32>(k3_00684E10, game::exe::fn::menu::managerBase, self); }
-inline s32 FrontEndManager_DestroyBase(Word self) { return call<s32>(game::exe::fn::menu::endManager, self); }
-inline s32 function_686C20(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_686C20, self, {a1}); }
+inline s32 FrontEndManager_DestroyBase(Word self) { return callVia<s32>(k3_00684FA0, game::exe::fn::menu::endManager, self); }
+inline s32 function_686C20(Word self, Word a1) { return callVia<s32>(k3_00686C20, game::exe::fn::other::fn_686C20, self, {a1}); }
 inline Unit* function_78E470(Word self) { return callVia<Unit*>(k3_0078E470, game::exe::fn::menu::fn_78E470, self); }
 inline Unit* function_798C40(Word self) { return callVia<Unit*>(k3_00798C40, game::exe::fn::menu::fn_798C40, self); }
 }

@@ -456,6 +456,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::fn_932150), "auto_effects", "function_932150", GAME_MEMBER(function_932150)},
     {EXE_ROW(fn::effects::insert_n_nested), "auto_effects", "insert_n_nested", GAME_MEMBER(insert_n_nested)},
 };
+extern "C" const x32::Fn k3a_00904470 = GAME_STDCALL(Explosion_GatherHitRecords); extern "C" void k3_00904470(x32::Cpu& c) { k3a_00904470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00931DE0 = GAME_REGISTERS(uninit_swap_move_vectors); extern "C" void k3_00931DE0(x32::Cpu& c) { k3a_00931DE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00930230 = GAME_STDCALL(function_930230); extern "C" void k3_00930230(x32::Cpu& c) { k3a_00930230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00930310 = GAME_STDCALL(function_930310); extern "C" void k3_00930310(x32::Cpu& c) { k3a_00930310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00930570 = GAME_MEMBER(vector20_buy); extern "C" void k3_00930570(x32::Cpu& c) { k3a_00930570(c); }   // K3 direct target

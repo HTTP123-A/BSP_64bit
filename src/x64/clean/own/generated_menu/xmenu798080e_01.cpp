@@ -318,6 +318,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::MovieCameraTrack_Destruct), "auto_menu", "MovieCameraTrack_Destruct", GAME_MEMBER(MovieCameraTrack_Destruct)},
     {EXE_ROW(fn::camera::BSP_HudMovieCamera_Construct), "auto_menu", "HudMovieCamera_Construct", GAME_MEMBER(HudMovieCamera_Construct)},
 };
+extern "C" const x32::Fn k3a_0079D020 = GAME_MEMBER(HudMovieCamera_Construct); extern "C" void k3_0079D020(x32::Cpu& c) { k3a_0079D020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00798080 = GAME_MEMBER(MovieCameraTrack_PairKeyframe); extern "C" void k3_00798080(x32::Cpu& c) { k3a_00798080(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00798C40 = GAME_MEMBER(function_798C40); extern "C" void k3_00798C40(x32::Cpu& c) { k3a_00798C40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00799B00 = GAME_MEMBER(MovieCameraKeyframe_Construct); extern "C" void k3_00799B00(x32::Cpu& c) { k3a_00799B00(c); }   // K3 direct target

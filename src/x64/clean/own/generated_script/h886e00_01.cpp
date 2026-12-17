@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h886e00_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h886e00 {
 namespace {
@@ -62,6 +63,7 @@ void MissionLua_BuildVariantFromStack(MissionLua* self, Variant* out, s32 index,
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionLua_BuildVariantFromStack), "auto_script", "MissionLua_BuildVariantFromStack", GAME_MEMBER(MissionLua_BuildVariantFromStack)},
 };
+extern "C" const x32::Fn k3a_00886E00 = GAME_MEMBER(MissionLua_BuildVariantFromStack); extern "C" void k3_00886E00(x32::Cpu& c) { k3a_00886E00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

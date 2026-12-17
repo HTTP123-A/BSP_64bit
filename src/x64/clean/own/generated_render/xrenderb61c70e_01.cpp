@@ -263,6 +263,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::ProceduralTextureFactory_ScalarDeletingDestructo), "auto_render", "ProceduralTextureFactory_ScalarDeletingDestructor", GAME_MEMBER(ProceduralTextureFactory_ScalarDeletingDestructor)},
     {EXE_ROW(fn::render::CausticsTextureSource_Create), "auto_render", "CausticsTextureSource_Create", GAME_STDCALL(CausticsTextureSource_Create)},
 };
+extern "C" const x32::Fn k3a_00BB5080 = GAME_MEMBER(MpakProvider_MaterializeEntry); extern "C" void k3_00BB5080(x32::Cpu& c) { k3a_00BB5080(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B61C70 = GAME_MEMBER(SingletonLifetimeClient_Construct); extern "C" void k3_00B61C70(x32::Cpu& c) { k3a_00B61C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B61C90 = GAME_MEMBER(function_B61C90); extern "C" void k3_00B61C90(x32::Cpu& c) { k3a_00B61C90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B850F0 = GAME_REGISTERS(Model_SetTextureSlotAll_Provisional); extern "C" void k3_00B850F0(x32::Cpu& c) { k3a_00B850F0(c); }   // K3 direct target

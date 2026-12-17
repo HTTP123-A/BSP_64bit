@@ -836,3 +836,4 @@ extern "C" const x32::Fn k3a_006E01C0 = GAME_MEMBER(BombPlatformClass_ReadLuaFie
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_006C19D0 = &::game::xscript6c19d0e::enter_6C19D0; extern "C" void k3_006C19D0(x32::Cpu& c) { k3a_006C19D0(c); }   // K3 direct target (batch 6: adapter of this module)

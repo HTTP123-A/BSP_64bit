@@ -15,13 +15,13 @@ constexpr u32 kText_text = game::exe::var::text::text;   // "text"
 constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
 inline Ref<Object_18>& g_E19988 = global<Ref<Object_18>>(game::exe::var::skills::depthCharge);
 namespace exe {
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 Vector3f_ScaleTo(Word self, Word a1, Word a2) { return callVia<s32>(k3_00414260, game::exe::fn::other::BSP_Vector3f_ScaleTo, self, {a1, a2}); }
 inline s32 Vector3f_AddTo(Word self, Word a1, Word a2) { return callVia<s32>(k3_004142A0, game::exe::fn::other::BSP_Vector3f_AddTo, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
-inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
-inline Vector3f* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vector3f*>(game::exe::fn::entity::worldPosition, self); }
+inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegistersVia(k3_00415510, game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
+inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegistersVia(k3_00415550, game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
+inline Vector3f* EntityPose_GetWorldPositionRefreshed(Word self) { return callVia<Vector3f*>(k3_00427EB0, game::exe::fn::entity::worldPosition, self); }
 inline Object_11* CommandTarget_ResolveObject(Word self) { return callVia<Object_11*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 Party_RelativeTo(Word self, Word edx_) { return callRegistersVia<s32>(k3_00803510, game::exe::fn::entity::areHostile, self, edx_); }
 inline s32 GunBot_IdleRestTimer(Word self, Word a1, Word a2) { return callVia<s32>(k3_008FBCE0, game::exe::fn::crew::rest, self, {a1, a2}); }

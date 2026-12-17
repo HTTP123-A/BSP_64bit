@@ -29,7 +29,7 @@ inline Object_1* function_A16EC0(Word self, Word a1, Word a2, Word a3) { return 
 inline s32 function_A17230() { return callVia<s32>(k3_00A17230, game::exe::fn::AI::fn_A17230, 0); }
 inline s32 function_A17390(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A17390, game::exe::fn::AI::fn_A17390, self, {a1, a2, a3, a4}); }
 inline s32 function_A1B8A0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00A1B8A0, game::exe::fn::AI::fn_A1B8A0, self, edx_, {a1, a2, a3, a4}); }
-inline float AiPlanner_CaptureTargetScore(Word self, Word edx_, Word a1, Word a2) { return callFloatRegisters(game::exe::fn::ai::BSP_AiPlanner_CaptureTargetScore, self, edx_, {a1, a2}); }
+inline float AiPlanner_CaptureTargetScore(Word self, Word edx_, Word a1, Word a2) { return callFloatRegistersVia(k3_00A1E250, game::exe::fn::ai::BSP_AiPlanner_CaptureTargetScore, self, edx_, {a1, a2}); }
 inline bool AiGroup_CommandIsEngaged(Word self) { return callVia<bool>(k3_00A2CB10, game::exe::fn::other::BSP_AiGroup_CommandIsEngaged, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }

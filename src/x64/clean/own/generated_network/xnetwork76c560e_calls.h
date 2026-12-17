@@ -18,14 +18,14 @@ namespace exe {
 inline s32 function_4254B0_3(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3, a4}); }
 inline s32 Game_SetLocalPlayerSlot(Word self, Word a1) { return callVia<s32>(k3_004B4740, game::exe::fn::other::BSP_Game_SetLocalPlayerSlot, self, {a1}); }
-inline s32 Game_BindParticipantRecordToSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_Game_BindParticipantRecordToSlot, self, {a1, a2}); }
+inline s32 Game_BindParticipantRecordToSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_004BB630, game::exe::fn::other::BSP_Game_BindParticipantRecordToSlot, self, {a1, a2}); }
 inline s32 Game_RestoreMissionParticipantRecord(Word self, Word a1) { return callVia<s32>(k3_004BB660, game::exe::fn::script::BSP_Game_RestoreMissionParticipantRecord, self, {a1}); }
 inline s32 MultiGameLobby_OnLocalSlotChanged(Word self) { return callVia<s32>(k3_005D9D60, game::exe::fn::network::BSP_MultiGameLobby_OnLocalSlotChanged, self); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 Session_SetPlayerReady(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0076CA40, game::exe::fn::network::BSP_Session_SetPlayerReady, self, {a1, a2, a3}); }
-inline s32 Session_SetSlotAiEnabled(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_Session_SetSlotAiEnabled, self, {a1, a2}); }
-inline s32 Session_SetSlotAiSkillLevel(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_Session_SetSlotAiSkillLevel, self, {a1, a2}); }
-inline s32 Session_DispatchQueuedMessage(Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::network::BSP_Session_DispatchQueuedMessage, 0, edx_, {a1}); }
+inline s32 Session_SetSlotAiEnabled(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076CB90, game::exe::fn::network::BSP_Session_SetSlotAiEnabled, self, {a1, a2}); }
+inline s32 Session_SetSlotAiSkillLevel(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076CC40, game::exe::fn::network::BSP_Session_SetSlotAiSkillLevel, self, {a1, a2}); }
+inline s32 Session_DispatchQueuedMessage(Word edx_, Word a1) { return callRegistersVia<s32>(k3_00780670, game::exe::fn::network::BSP_Session_DispatchQueuedMessage, 0, edx_, {a1}); }
 inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {a1, a2}); }
 inline s32 SessionTransport_KickPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784B10, game::exe::fn::network::BSP_SessionTransport_KickPeer, self, {a1, a2}); }
 }

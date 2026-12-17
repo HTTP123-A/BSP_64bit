@@ -1,6 +1,7 @@
 // devices.cpp - the devices of InputDevices: which of them are in use, and how each one reads its hardware and answers "is this control down,
 // what is its value". DirectInput and XInput are called through the game (their objects and import entries), as the game does.
 #include "input.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <cmath>
 #include <cstring>
 
@@ -285,6 +286,12 @@ x32::Rep rows[] = {
     {0x6A9F70, "input_devices", "isInAxisPair", GAME_MEMBER(isInAxisPair)},
     {0x604A20, "input_devices", "takesGameInput", GAME_MEMBER(takesGameInput)},
 };
+extern "C" const x32::Fn k3a_004BA6D0 = GAME_MEMBER(activeDevice); extern "C" void k3_004BA6D0(x32::Cpu& c) { k3a_004BA6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00604A20 = GAME_MEMBER(takesGameInput); extern "C" void k3_00604A20(x32::Cpu& c) { k3a_00604A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A90180 = GAME_MEMBER(anyPadButton); extern "C" void k3_00A90180(x32::Cpu& c) { k3a_00A90180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A90EE0 = GAME_MEMBER(removeActive); extern "C" void k3_00A90EE0(x32::Cpu& c) { k3a_00A90EE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A98780 = GAME_MEMBER(joystickBindingDown); extern "C" void k3_00A98780(x32::Cpu& c) { k3a_00A98780(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A98E30 = GAME_MEMBER(tickJoystick); extern "C" void k3_00A98E30(x32::Cpu& c) { k3a_00A98E30(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace input

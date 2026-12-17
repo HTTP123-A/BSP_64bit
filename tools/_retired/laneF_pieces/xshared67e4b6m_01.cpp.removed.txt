@@ -1,0 +1,13 @@
+// 67E4B6
+// to be polished: plain form, because: leaves another value in esi
+void enter_67E4B6(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    word4 = edi;
+    memory<u8>(ebx - 0x3974EF3C) = u8(memory<u8>(ebx - 0x3974EF3C) + u8(eax));
+    esi = word4;
+    c.esp = entry + 4; return;
+}
+

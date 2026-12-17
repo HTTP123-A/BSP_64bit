@@ -3,6 +3,7 @@
 // objects, compute in plain C++, write back. One program: no batch for BSP.exe, no second round, each call is answered where it is made.
 // Switches in clean\replace.ini: motion_ships, motion_planes, motion_gjk (motion_bodies: own/physics/integrate.cpp). A case the C++ does not know (logged) runs the translation.
 #include "x64/reg_common.inc"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "gen_src/dll/features/ship_law.h"
 #include "gen_src/modules/dyn_gjk/dyn_gjk.h"
 #include "gen_src/modules/physics/hook/shipphys.h"
@@ -76,3 +77,4 @@ static const bool g_reg = [] {
     return true;
 }();
 extern "C" int x64_keep_motion() { return g_reg; }
+extern "C" const x32::Fn k3a_007DB680 = &::plane; extern "C" void k3_007DB680(x32::Cpu& c) { k3a_007DB680(c); }   // K3 direct target (batch 6: adapter of this module)

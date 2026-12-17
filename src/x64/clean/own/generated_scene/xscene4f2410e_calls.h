@@ -80,17 +80,17 @@ namespace exe {
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline float Geometry_AsinClamped(Word a1) { return callFloat(game::exe::fn::other::BSP_Geometry_AsinClamped, 0, {a1}); }
+inline float Geometry_AsinClamped(Word a1) { return callFloatVia(k3_0042CF10, game::exe::fn::other::BSP_Geometry_AsinClamped, 0, {a1}); }
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
-inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::STL_CheckedDwordVector_Resize_00492210, self, {a1, a2}); }
+inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00492210, game::exe::fn::other::STL_CheckedDwordVector_Resize_00492210, self, {a1, a2}); }
 inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, game::exe::fn::other::BSP_TrafficRecord_Construct, self); }
 inline s32 SceneClassMap_RegisterClass(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::other::BSP_SceneClassMap_RegisterClass, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
 inline s32 Geometry_NormalizeVector2DWithCutoff(Word self) { return callVia<s32>(k3_004F2F40, game::exe::fn::other::BSP_Geometry_NormalizeVector2DWithCutoff, self); }
 inline float Geometry_NormalizedSignedAngle2D(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callFloatVia(k3_004F4C60, game::exe::fn::other::BSP_Geometry_NormalizedSignedAngle2D, 0, {a1, a2, a3, a4, a5, a6}); }
-inline s32 PolygonPartition_ActiveChainOutsideTriangle(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::BSP_PolygonPartition_ActiveChainOutsideTriangle, self, {a1, a2, a3, a4, a5}); }
-inline bool PolygonPartition_SelectAdmissibleSeed(Word self) { return call<bool>(game::exe::fn::other::BSP_PolygonPartition_SelectAdmissibleSeed, self); }
+inline s32 PolygonPartition_ActiveChainOutsideTriangle(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004F4CD0, game::exe::fn::other::BSP_PolygonPartition_ActiveChainOutsideTriangle, self, {a1, a2, a3, a4, a5}); }
+inline bool PolygonPartition_SelectAdmissibleSeed(Word self) { return callVia<bool>(k3_004F4EC0, game::exe::fn::other::BSP_PolygonPartition_SelectAdmissibleSeed, self); }
 inline s32 function_4F60E0(Word self, Word a1) { return callVia<s32>(k3_004F60E0, game::exe::fn::shared::fn_4F60E0, self, {a1}); }
-inline s32 UnitOwnerEntity_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::ordnance::construct, self, {a1}); }
+inline s32 UnitOwnerEntity_Construct(Word self, Word a1) { return callVia<s32>(k3_0077EED0, game::exe::fn::ordnance::construct, self, {a1}); }
 inline s32 TickRegistration_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00875890, game::exe::fn::step::construct, self, {a1, a2}); }
 }
 }

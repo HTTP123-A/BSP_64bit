@@ -23,7 +23,7 @@ inline s32 TMPL_RefPtrRange_Release(Word self, Word edx_, Word a1, Word a2) { re
 inline s32 TMPL_RefPtrRange_Release_4CE5C0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE5C0, game::exe::fn::other::TMPL_RefPtrRange_Release_004ce5c0, self, edx_, {a1, a2}); }
 inline s32 TMPL_RefPtrRange_Release_4CE600(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE600, game::exe::fn::other::TMPL_RefPtrRange_Release_004ce600, self, edx_, {a1, a2}); }
 inline s32 STL_Tree_Lbound_StrKeyCI_N24(Word self, Word a1) { return callVia<s32>(k3_0069CE30, game::exe::fn::other::STL_Tree_Lbound_StrKeyCI_N24_0069ce30, self, {a1}); }
-inline Object_22* SessionMessage_CreateFromBitStream(Word self) { return call<Object_22*>(game::exe::fn::files::BSP_SessionMessage_CreateFromBitStream, self); }
+inline Object_22* SessionMessage_CreateFromBitStream(Word self) { return callVia<Object_22*>(k3_00768530, game::exe::fn::files::BSP_SessionMessage_CreateFromBitStream, self); }
 inline s32 NetworkPacketStatistics_AccumulatePacket(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::network::BSP_NetworkPacketStatistics_AccumulatePacket, self, {a1, a2, a3, a4}); }
 inline s32 SettingsRecord30_Assign(Word self, Word a1) { return callVia<s32>(k3_00839490, game::exe::fn::other::BSP_SettingsRecord30_Assign, self, {a1}); }
 inline s32 STL_RefPtrRange_Copy(Word a1, Word a2, Word a3) { return callVia<s32>(k3_008F8F30, game::exe::fn::other::STL_RefPtrRange_Copy_008F8F30, 0, {a1, a2, a3}); }

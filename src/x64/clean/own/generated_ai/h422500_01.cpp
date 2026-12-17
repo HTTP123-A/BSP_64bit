@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "h422500_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h422500 {
 namespace {
@@ -130,6 +131,7 @@ s32 AvoidZone_TangentCorners(AvoidZone* self, float x, float z, s32 start, s32 t
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_AvoidZone_TangentCorners), "auto_ai", "AvoidZone_TangentCorners", GAME_MEMBER(AvoidZone_TangentCorners)},
 };
+extern "C" const x32::Fn k3a_00422500 = GAME_MEMBER(AvoidZone_TangentCorners); extern "C" void k3_00422500(x32::Cpu& c) { k3a_00422500(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

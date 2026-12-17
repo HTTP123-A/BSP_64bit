@@ -27,10 +27,10 @@ constexpr u32 kText_Unique = game::exe::var::text::Unique;   // "Unique"
 constexpr u32 kText_d = game::exe::var::rdata::rdata_CE3A34;   // "%d"
 namespace exe {
 inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
-inline bool LuaObject_IsBoolean(Word self) { return call<bool>(game::exe::fn::luaObject::isBoolean, self); }
+inline bool LuaObject_IsBoolean(Word self) { return callVia<bool>(k3_00B66000, game::exe::fn::luaObject::isBoolean, self); }
 inline u8 LuaObject_IsTable(Word self) { return callVia<u8>(k3_00B661B0, game::exe::fn::luaObject::isTable, self); }
 inline bool LuaObject_GetBoolean(Word self) { return callVia<bool>(k3_00B66250, game::exe::fn::mission::yesNo, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }
 inline String* LuaObject_GetInteger(Word self) { return callVia<String*>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline String* LuaObject_GetString(Word self) { return callVia<String*>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
@@ -38,24 +38,24 @@ inline String* LuaReference_GetIntegerOrDefault(Word self, Word a1) { return cal
 inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline String* LuaObject_Assign(Word self, Word a1) { return callVia<String*>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
 inline String* LuaObject_Destruct(Word self, Word eax_) { return callWith<String*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline String* LuaObject_ConstructStringOrDefault(Word self, Word ebx_, Word a1, Word a2) { return callWith<String*>(game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline String* NativeString_Resize(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline String* NativeString_Resize(Word self, Word a1, Word a2) { return callVia<String*>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline String* NativeString_Duplicate(Word self) { return callVia<String*>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
 inline s32 SoldierClass_GetOrLoad(Word self) { return callVia<s32>(k3_004B1400, game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, self); }
-inline s32 MeshCategory_FromName(Word self) { return call<s32>(game::exe::fn::models::BSP_MeshCategory_FromName, self); }
+inline s32 MeshCategory_FromName(Word self) { return callVia<s32>(k3_007149D0, game::exe::fn::models::BSP_MeshCategory_FromName, self); }
 inline Ref<Object_9>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_9>*>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }
 inline Ref<Object_9>* EffectHandle_AcquireByName(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_9>*>(k3_00871BA0, game::exe::fn::other::BSP_EffectHandle_AcquireByName, self, edx_, {a1}); }
 inline Object_13* STL_DamageableCrewTree_Subscript(Word self, Word a1) { return callVia<Object_13*>(k3_0087B750, game::exe::fn::script::STL_DamageableCrewTree_Subscript_0087B750, self, {a1}); }
-inline s32 DamageableSectionVector_Append(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_DamageableSectionVector_Append, self, {a1}); }
+inline s32 DamageableSectionVector_Append(Word self, Word a1) { return callVia<s32>(k3_0087C870, game::exe::fn::other::BSP_DamageableSectionVector_Append, self, {a1}); }
 inline s32 resize_native_damageable_fake_effect_vector(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0087C920, game::exe::fn::other::resize_native_damageable_fake_effect_vector_0087, self, {a1, a2, a3, a4, a5}); }
 }
 }

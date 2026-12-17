@@ -1078,6 +1078,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_AvoidZoneManager_RebuildFromScene), "auto_ai", "AvoidZoneManager_RebuildFromScene", GAME_MEMBER(AvoidZoneManager_RebuildFromScene)},
     {EXE_ROW(fn::ai::BSP_TargetObserver_Destruct), "auto_ai", "TargetObserver_Destruct", GAME_MEMBER(TargetObserver_Destruct)},
 };
+extern "C" const x32::Fn k3a_00423C50 = GAME_MEMBER(AvoidZoneManager_BuildDraftPhysicsForExistingGroup); extern "C" void k3_00423C50(x32::Cpu& c) { k3a_00423C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00424D00 = GAME_MEMBER(AvoidZoneManager_RebuildFromScene); extern "C" void k3_00424D00(x32::Cpu& c) { k3a_00424D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004224C0 = GAME_MEMBER(AvoidZoneSegmentList_RefillFromManager); extern "C" void k3_004224C0(x32::Cpu& c) { k3a_004224C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00423190 = GAME_MEMBER(AvoidZone_EnsureCornerClearanceScale); extern "C" void k3_00423190(x32::Cpu& c) { k3a_00423190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00423520 = GAME_MEMBER(AvoidZone_CornerOffsetPoint); extern "C" void k3_00423520(x32::Cpu& c) { k3a_00423520(c); }   // K3 direct target

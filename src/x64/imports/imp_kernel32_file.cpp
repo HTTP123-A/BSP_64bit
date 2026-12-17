@@ -10,6 +10,7 @@
 using namespace x32;
 namespace x32 {
 unsigned long path_miss(const std::wstring& guest); void paths_rescan();
+bool (*g_read_watch)() = nullptr; void (*g_read_note)(u32 handle, u64 offset, const void* bytes, u32 asked, u32 got) = nullptr;   // 17.12 fault sim: set by clean/capture_calls.cpp (reads of a captured call)
 std::wstring wide(const char* s) { const int n = MultiByteToWideChar(CP_ACP, 0, s, -1, nullptr, 0); std::wstring w(n > 0 ? n : 1, 0); MultiByteToWideChar(CP_ACP, 0, s, -1, w.data(), n); w.resize(wcslen(w.c_str())); return w; }
 bool is_device(const std::wstring& p) { return !p.compare(0, 4, L"\\\\.\\") || !_wcsicmp(p.c_str(), L"CONOUT$") || !_wcsicmp(p.c_str(), L"CONIN$") || !_wcsicmp(p.c_str(), L"NUL"); }
 bool dir_ok(const std::wstring& g) {
@@ -90,6 +91,11 @@ static u32 create_file(Cpu& c, const std::wstring& g) {
 IMP(kernel32, CreateFileA, 7) { RET32(create_file(c, file_in(A(0)))); }
 IMP(kernel32, CreateFileW, 7) { const std::wstring g = A(0) ? AP(wchar_t, 0) : L""; RET32(create_file(c, is_device(g) ? g : path_full(g))); }
 IMP(kernel32, ReadFile, 5) {
+    if (!A(4) && g_read_watch && g_read_watch()) {   // 17.12 fault sim: a captured call reads a file -> its bytes go with the record (replayed in the judge)
+        LARGE_INTEGER pos{}; const LARGE_INTEGER zero{}; SetFilePointerEx(h64(A(0)), zero, &pos, FILE_CURRENT); DWORD got = 0;
+        const BOOL ok = x32::w32([&] { return ReadFile(h64(A(0)), AP(void, 1), A(2), &got, nullptr); }); if (A(3)) *AP(DWORD, 3) = got;
+        if (ok) g_read_note(A(0), (u64)pos.QuadPart, AP(void, 1), A(2), got); c.eax = ok ? 1u : 0u; return;
+    }
     if (!A(4)) RETW(ReadFile(h64(A(0)), AP(void, 1), A(2), AP(DWORD, 3), nullptr));
     RETW(overlapped(h64(A(0)), A(4), AP(DWORD, 3), [&](OVERLAPPED* o) { return ReadFile(h64(A(0)), AP(void, 1), A(2), nullptr, o); }));
 }

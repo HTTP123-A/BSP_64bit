@@ -1,5 +1,6 @@
 // settings.cpp - the options of a player as a file. Names, order and defaults are those of the installed game.
 #include "profile.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "settings.h"
 #include "storage.h"
 
@@ -109,6 +110,7 @@ x32::Rep rows[] = {
     {0x8D6DC0, "mission_settings", "Settings::read", GAME_METHOD(&Settings::read)},
     {0x8D7A50, "mission_settings", "Settings::readForProfile", GAME_METHOD(&Settings::readForProfile)},
 };
+extern "C" const x32::Fn k3a_008D6DC0 = GAME_METHOD(&Settings::read); extern "C" void k3_008D6DC0(x32::Cpu& c) { k3a_008D6DC0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

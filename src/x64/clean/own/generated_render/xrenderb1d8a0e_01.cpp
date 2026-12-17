@@ -470,6 +470,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderCommand_ConstructWithSeparateOwner), "auto_render", "RenderCommand_ConstructWithSeparateOwner", GAME_MEMBER(RenderCommand_ConstructWithSeparateOwner)},
     {EXE_ROW(fn::render::RenderCommandQueue_Construct), "auto_render", "RenderCommandQueue_Construct", GAME_MEMBER(RenderCommandQueue_Construct)},
 };
+extern "C" const x32::Fn k3a_00B1DDD0 = GAME_MEMBER(RenderCommand_Destroy); extern "C" void k3_00B1DDD0(x32::Cpu& c) { k3a_00B1DDD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1E870 = GAME_STDCALL(RenderBatchPool_GetSingleton); extern "C" void k3_00B1E870(x32::Cpu& c) { k3a_00B1E870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1EB80 = GAME_MEMBER(ShadowQueue_AppendCommand); extern "C" void k3_00B1EB80(x32::Cpu& c) { k3a_00B1EB80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1EBE0 = GAME_MEMBER(RenderCommandQueue_Execute); extern "C" void k3_00B1EBE0(x32::Cpu& c) { k3a_00B1EBE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1EDC0 = GAME_MEMBER(RenderCommand_InitializeContextAndBatches); extern "C" void k3_00B1EDC0(x32::Cpu& c) { k3a_00B1EDC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F170 = GAME_MEMBER(RenderCommand_Construct); extern "C" void k3_00B1F170(x32::Cpu& c) { k3a_00B1F170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F1F0 = GAME_MEMBER(RenderCommand_ConstructWithSeparateOwner); extern "C" void k3_00B1F1F0(x32::Cpu& c) { k3a_00B1F1F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1DB30 = GAME_MEMBER(RenderQueueRows_Reserve); extern "C" void k3_00B1DB30(x32::Cpu& c) { k3a_00B1DB30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

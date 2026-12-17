@@ -1,5 +1,6 @@
 // by hand: read line by line against the exe, the judge cannot show it (15.12.2026)
 #include "h77fe80_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h77fe80 {
 namespace {
@@ -84,6 +85,7 @@ u8 Session_DispatchEntityKindMessage(Session* self, Object_2* object, s32* to) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_DispatchEntityKindMessage), "auto_network", "Session_DispatchEntityKindMessage", GAME_MEMBER(Session_DispatchEntityKindMessage)},
 };
+extern "C" const x32::Fn k3a_0077FE80 = GAME_MEMBER(Session_DispatchEntityKindMessage); extern "C" void k3_0077FE80(x32::Cpu& c) { k3a_0077FE80(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

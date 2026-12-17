@@ -24,7 +24,7 @@ inline s32 UnitOwnerEntity_ActivateAndRegister(Word self) { return callVia<s32>(
 inline s32 SessionMessage_PATH_CREATE_Construct(Word self, Word a1) { return callVia<s32>(k3_007B2950, game::exe::fn::network::BSP_SessionMessage_PATH_CREATE_Construct, self, {a1}); }
 inline s32 NetPath_Construct(Word self, Word a1) { return callVia<s32>(k3_007B3200, game::exe::fn::other::BSP_NetPath_Construct, self, {a1}); }
 inline s32 ScenePath_LoadSourceHolder(Word self, Word a1) { return callVia<s32>(k3_007B34F0, game::exe::fn::other::BSP_ScenePath_LoadSourceHolder, self, {a1}); }
-inline s32 GameEntity_RegisterInParentEntityList(Word self) { return call<s32>(game::exe::fn::entity::enterWorld, self); }
-inline s32 game_entity_unlink_from_parent_list(Word self) { return call<s32>(game::exe::fn::entity::leaveWorld, self); }
+inline s32 GameEntity_RegisterInParentEntityList(Word self) { return callVia<s32>(k3_00928560, game::exe::fn::entity::enterWorld, self); }
+inline s32 game_entity_unlink_from_parent_list(Word self) { return callVia<s32>(k3_00928570, game::exe::fn::entity::leaveWorld, self); }
 }
 }

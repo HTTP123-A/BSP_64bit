@@ -19,11 +19,11 @@ inline Ref<PlaneSquadron>& g_E188D8 = global<Ref<PlaneSquadron>>(game::exe::var:
 inline Ref<FrontEndManager>& g_E198C4 = global<Ref<FrontEndManager>>(game::exe::var::view);
 namespace exe {
 inline PlaneSquadronTickableEntity* operator_new(Word a1) { return call<PlaneSquadronTickableEntity*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 Game_SetControlledUnit(Word self) { return callVia<s32>(k3_004C0890, game::exe::fn::planes::setControlledUnit, self); }
 inline s32 FrontEndManager_PushInterfaceRequest(Word self, Word a1, Word a2) { return callVia<s32>(k3_004CC460, game::exe::fn::screen::open, self, {a1, a2}); }
-inline s32 HudLimboScreen_SetState(Word self, Word a1) { return call<s32>(game::exe::fn::planes::showLostScreen, self, {a1}); }
-inline s32 function_6D4E40(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_6D4E40, self, {a1}); }
+inline s32 HudLimboScreen_SetState(Word self, Word a1) { return callVia<s32>(k3_00565FB0, game::exe::fn::planes::showLostScreen, self, {a1}); }
+inline s32 function_6D4E40(Word self, Word a1) { return callVia<s32>(k3_006D4E40, game::exe::fn::other::fn_6D4E40, self, {a1}); }
 inline Unit* ReconPlaneUnitInstance_Construct(Word self, Word a1) { return callVia<Unit*>(k3_0074E0F0, game::exe::fn::planes::BSP_ReconPlaneUnitInstance_Construct, self, {a1}); }
 inline s32 UnitInstance_OnKilledLua(Word self) { return callVia<s32>(k3_0077D270, game::exe::fn::planes::onKilledInScript, self); }
 inline Object_3* PlaneSquadronTickableEntity_Construct(Word self, Word a1) { return callVia<Object_3*>(k3_007F2C60, game::exe::fn::planes::makeSquadron, self, {a1}); }

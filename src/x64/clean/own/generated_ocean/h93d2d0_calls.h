@@ -37,21 +37,21 @@ inline u8& g_F89B20 = global<u8>(game::exe::var::data::data_F89B20);
 inline Ref<Object_13>& g_F8D394 = global<Ref<Object_13>>(game::exe::var::mission::renderer);
 namespace exe {
 inline Object_9* Effect_GetName(Word self) { return callVia<Object_9*>(k3_00B172D0, game::exe::fn::render::effectName, self); }
-inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::colourOfMaterial, self, {a1, a2}); }
-inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::floats4, self, {a1, a2, a3}); }
-inline s32 Material_RegisterFloat3Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::vectorOfMaterial, self, {a1, a2}); }
-inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::registerFloat2Parameter, self, {a1, a2}); }
-inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
+inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18AA0, game::exe::fn::effects::colourOfMaterial, self, {a1, a2}); }
+inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B18AC0, game::exe::fn::render::floats4, self, {a1, a2, a3}); }
+inline s32 Material_RegisterFloat3Parameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18AE0, game::exe::fn::effects::vectorOfMaterial, self, {a1, a2}); }
+inline s32 Material_RegisterFloat2Parameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18B00, game::exe::fn::material::registerFloat2Parameter, self, {a1, a2}); }
+inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18B20, game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
 inline s32 Material_SetShaderAndClearParameters(Word self, Word a1) { return callVia<s32>(k3_00B19210, game::exe::fn::material::setShaderAndClearParameters, self, {a1}); }
-inline s32 MeshObject_GetCount58(Word self) { return call<s32>(game::exe::fn::menu::elements, self); }
-inline Object_7* MeshObject_GetElement(Word self, Word a1) { return call<Object_7*>(game::exe::fn::effects::part, self, {a1}); }
+inline s32 MeshObject_GetCount58(Word self) { return callVia<s32>(k3_00B72B40, game::exe::fn::menu::elements, self); }
+inline Object_7* MeshObject_GetElement(Word self, Word a1) { return callVia<Object_7*>(k3_00B732C0, game::exe::fn::effects::part, self, {a1}); }
 inline s32 GeneratedModel_GetCurrentType() { return callVia<s32>(k3_00B74310, game::exe::fn::render::modelType, 0); }
-inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return call<MeshObject*>(game::exe::fn::effects::geometry, self, {a1}); }
-inline s32 GeneratedModel_HasGeometry(Word self) { return call<s32>(game::exe::fn::menu::hasGeometry, self); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline s32 MapScene_SetupOceanMaterials(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::BSP_MapScene_SetupOceanMaterials, self, {a1, a2}); }
+inline MeshObject* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<MeshObject*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
+inline s32 GeneratedModel_HasGeometry(Word self) { return callVia<s32>(k3_00B74650, game::exe::fn::menu::hasGeometry, self); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD1510, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 MapScene_SetupOceanMaterials(Word self, Word a1, Word a2) { return callVia<s32>(k3_0093D2D0, game::exe::fn::render::BSP_MapScene_SetupOceanMaterials, self, {a1, a2}); }
 }
 }

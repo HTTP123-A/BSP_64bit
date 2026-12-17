@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h7fcd90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7fcd90 {
 namespace {
@@ -50,6 +51,7 @@ void Rewards_EvaluateRankAward(Rewards* self, bool onlyNew) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_Rewards_EvaluateRankAward), "auto_menu", "Rewards_EvaluateRankAward", GAME_MEMBER(Rewards_EvaluateRankAward)},
 };
+extern "C" const x32::Fn k3a_007FCD90 = GAME_MEMBER(Rewards_EvaluateRankAward); extern "C" void k3_007FCD90(x32::Cpu& c) { k3a_007FCD90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

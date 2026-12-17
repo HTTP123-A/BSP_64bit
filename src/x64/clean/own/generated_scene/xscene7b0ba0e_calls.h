@@ -10,10 +10,10 @@ constexpr u32 kText_pathBaseEntity = game::exe::var::text::pathBaseEntity;   // 
 constexpr u32 kText_pathID = game::exe::var::text::pathID;   // "pathID"
 constexpr u32 kText_type = game::exe::var::strings::type;   // "type"
 namespace exe {
-inline float Vector2f_ReciprocalLength(Word self) { return callFloat(game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
+inline float Vector2f_ReciprocalLength(Word self) { return callFloatVia(k3_00419260, game::exe::fn::other::BSP_Vector2f_ReciprocalLength, self); }
 inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, game::exe::fn::other::BSP_NetEntity_WriteReplicationState, self, {a1}); }
-inline s32 Point3PtrArray_SaveToArchive(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_Point3PtrArray_SaveToArchive, self, {a1}); }
-inline s32 ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
-inline s32 ScenePath_NearestPointIndexWorld(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_ScenePath_NearestPointIndexWorld, self, {a1, a2}); }
+inline s32 Point3PtrArray_SaveToArchive(Word self, Word a1) { return callVia<s32>(k3_007AF090, game::exe::fn::files::BSP_Point3PtrArray_SaveToArchive, self, {a1}); }
+inline s32 ScenePath_TransformPointToWorld(Word self, Word a1, Word a2) { return callVia<s32>(k3_007AF800, game::exe::fn::planes::pointOfPath, self, {a1, a2}); }
+inline s32 ScenePath_NearestPointIndexWorld(Word self, Word a1, Word a2) { return callVia<s32>(k3_007B0900, game::exe::fn::other::BSP_ScenePath_NearestPointIndexWorld, self, {a1, a2}); }
 }
 }

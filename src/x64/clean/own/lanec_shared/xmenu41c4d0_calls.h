@@ -22,7 +22,7 @@ inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement
 inline Ref<Object_7>& g_E188A8 = global<Ref<Object_7>>(game::exe::var::theGame);
 namespace exe {
 inline s32 AutoTarget_SearchStateInit(Word self, Word a1) { return callVia<s32>(k3_009F69C0, game::exe::fn::ai::BSP_AutoTarget_SearchStateInit, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 BotStateRegistry_Construct(Word self) { return callVia<s32>(k3_00411E20, game::exe::fn::other::BSP_BotStateRegistry_Construct, self); }
@@ -30,8 +30,8 @@ inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s3
 inline s32 STL_Vector12_Allocate(Word self) { return callVia<s32>(k3_00415720, game::exe::fn::other::STL_Vector12_Allocate_00415720, self); }
 inline s32 STL_Vector12_MoveForward(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00419330, game::exe::fn::other::STL_Vector12_MoveForward_00419330, 0, {a1, a2, a3}); }
 inline s32 function_41F870() { return callVia<s32>(k3_0041F870, game::exe::fn::scene::fn_41F870, 0); }
-inline s32 STL_NativeStringIntNode1c_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_NativeStringIntNode1c_Construct, self, {a1, a2, a3, a4, a5}); }
-inline s32 BulletClassCache_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::shotClass::resizeCache, self, {a1}); }
+inline s32 STL_NativeStringIntNode1c_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00502170, game::exe::fn::other::STL_NativeStringIntNode1c_Construct, self, {a1, a2, a3, a4, a5}); }
+inline s32 BulletClassCache_Resize(Word self, Word a1) { return callVia<s32>(k3_006E86F0, game::exe::fn::shotClass::resizeCache, self, {a1}); }
 inline Object_3* BulletClassCache_Get(Word self) { return callVia<Object_3*>(k3_006E9B70, game::exe::fn::shotClass::cache, self); }
 inline s32 function_7440F0(Word self) { return callVia<s32>(k3_007440F0, game::exe::fn::other::fn_7440F0, self); }
 inline Object_25* function_7443D0(Word self) { return callVia<Object_25*>(k3_007443D0, game::exe::fn::ships::fn_7443D0, self); }

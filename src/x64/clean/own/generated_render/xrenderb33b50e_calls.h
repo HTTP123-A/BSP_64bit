@@ -25,7 +25,7 @@ inline bool D3D9Renderer_IsDeviceLifecycleBusy(Word self) { return callVia<bool>
 inline s32 LogicalTextureBase_DestroyNamed(Word self) { return callVia<s32>(k3_00B33F50, game::exe::fn::render::BSP_LogicalTextureBase_DestroyNamed, self); }
 inline Object_2* Event_Create(Word self) { return callVia<Object_2*>(k3_00BD1970, game::exe::fn::other::BSP_Event_Create, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
 }
 }

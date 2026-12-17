@@ -139,10 +139,12 @@ s32 mayTakeOff(const DeckTraffic* deck, const Unit* plane) {                 // 
 bool liftIsBlocked(const DeckTraffic* deck) {
     if (deck->lift.plane.target) return true;
     const float room = global<float>(::game::exe::var::liftRoom), lift = reinterpret_cast<const CarrierClass*>(deck->ship->shipClass.get())->liftPlace.z;
-    return std::any_of(deck->planes.get(), deck->planes.get() + deck->planeCount, [=](const Ref<Unit>& plane) {
-        const float z = plane->placeInParent.place.z;
-        return z > lift - 2.0f * room && z < lift + room;
-    });
+    // the exe walks the list by 32-bit address (6D0316: end = first + count * 4, wraps like the exe's pointers; a count that wraps to the start = empty)
+    for (u32 at = deck->planes.address, end = at + static_cast<u32>(deck->planeCount) * 4u; at != end; at += 4u) {
+        const float z = reinterpret_cast<const Ref<Unit>*>(static_cast<uintptr_t>(at))->get()->placeInParent.place.z;
+        if (z > lift - 2.0f * room && z < lift + room) return true;
+    }
+    return false;
 }
 
 // ---- the lift

@@ -1,7 +1,7 @@
-# link.py: compiles d3d9/*.cpp and my two files of clean/ into obj/only and links obj/shot/boot_d3d9.exe from them and the finished objects of the last full build. boot.exe, obj/rt and game_core stay untouched.
+# link.py: compiles d3d9/*.cpp and my file of clean/ (draw_calls; texture_files retired 17/12, tools/_retired) into obj/only and links obj/shot/boot_d3d9.exe from them and the finished objects of the last full build. boot.exe, obj/rt and game_core stay untouched.
 import os,subprocess,glob,sys
 H=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(H); sys.path.insert(0,'boot'); import run_lock
-mine=sorted(glob.glob('d3d9/*.cpp'))+['clean/draw_calls.cpp','clean/texture_files.cpp']+sys.argv[1:]
+mine=sorted(glob.glob('d3d9/*.cpp'))+['clean/draw_calls.cpp']+sys.argv[1:]
 if subprocess.run([sys.executable,'-B','build.py','--only']+mine).returncode: sys.exit(1)
 env=dict(l.rstrip('\n').split('=',1) for l in open('proto/env64.txt',errors='replace') if '=' in l); P=env[next(x for x in env if x.upper()=='PATH')].split(';'); link=next(p+'\\link.exe' for p in P if os.path.exists(p+'\\link.exe'))
 own={os.path.basename(f).rsplit('.',1)[0]+'.obj' for f in mine}; L=[]; got=set()

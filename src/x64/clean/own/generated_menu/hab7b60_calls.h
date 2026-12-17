@@ -29,7 +29,7 @@ constexpr u32 kText_Shadowed = game::exe::var::text::Shadowed;   // "Shadowed"
 constexpr u32 kText_Top = game::exe::var::text::Top;   // "Top"
 constexpr u32 kText_VerticalAlign = game::exe::var::text::VerticalAlign;   // "VerticalAlign"
 namespace exe {
-inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(game::exe::fn::menu::writeWidget, self, {a1}); }
+inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return callVia<s32>(k3_00AAAED0, game::exe::fn::menu::writeWidget, self, {a1}); }
 inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
 }
 }

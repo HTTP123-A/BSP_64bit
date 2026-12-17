@@ -17,7 +17,7 @@ struct ShotClass {                                                        // as 
     u8 unknown18[8];
     u8 fliesStraight, unknown21[3];                                       // no gravity
     // where it ends: the effect for the surface (impact.cpp showImpact); on a unit also by how the shot moves (Flight::kMoves)
-    Counted<Effect> waterImpact, unitImpactInAir, unknown2C, unitImpactUnderWater, unitImpactOther, platformImpactInAir, planeImpact;
+    Counted<Effect> waterImpact, unitImpactInAir, airBurst, unitImpactUnderWater, unitImpactOther, platformImpactInAir, planeImpact;   // airBurst: ExplAirEfx
     Counted<Effect> airTrail;
     u32 unknown44;
     Counted<Effect> waterTrail;

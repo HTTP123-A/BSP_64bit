@@ -20,7 +20,7 @@ inline s32 BitCursor_ReadSignedDword(Word self, Word a1, Word a2) { return callV
 inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428E30, game::exe::fn::reader::bits, self, {a1, a2}); }
 inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
 inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429120, game::exe::fn::other::BSP_BitCursor_WriteWordBits, self, {a1, a2}); }
-inline s32 PlaneUnitInstance_Construct(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::plane::construct, self, {a1, a2}); }
+inline s32 PlaneUnitInstance_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_007CFD20, game::exe::fn::plane::construct, self, {a1, a2}); }
 inline s32 PlaneFlightController_SetForwardSpeed(Word self, Word a1) { return callVia<s32>(k3_007D9E80, game::exe::fn::render::BSP_PlaneFlightController_SetForwardSpeed, self, {a1}); }
 inline s32 PlaneFlightController_SetWorldVelocity(Word self, Word a1) { return callVia<s32>(k3_007D9EE0, game::exe::fn::render::BSP_PlaneFlightController_SetWorldVelocity, self, {a1}); }
 inline s32 SessionMessage_SHIP_CREATE_Read(Word self, Word a1) { return callVia<s32>(k3_00813BD0, game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Read, self, {a1}); }

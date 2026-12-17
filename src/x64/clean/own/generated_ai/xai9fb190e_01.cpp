@@ -551,6 +551,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproach_RefreshPathLeg), "auto_ai", "BotApproach_RefreshPathLeg", GAME_MEMBER(BotApproach_RefreshPathLeg)},
     {EXE_ROW(fn::weapons::BSP_PilotBot_OpportunisticRocketTick), "auto_ai", "PilotBot_OpportunisticRocketTick", GAME_MEMBER(PilotBot_OpportunisticRocketTick)},
 };
+extern "C" const x32::Fn k3a_009FB200 = GAME_MEMBER(BotApproachTargetRef_Construct); extern "C" void k3_009FB200(x32::Cpu& c) { k3a_009FB200(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009FC000 = GAME_MEMBER(BotPathLegManager_Register); extern "C" void k3_009FC000(x32::Cpu& c) { k3a_009FC000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FB190 = GAME_MEMBER(BotApproachTargetRef_BindTarget); extern "C" void k3_009FB190(x32::Cpu& c) { k3a_009FB190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FB3E0 = GAME_MEMBER(BotApproachTargetRef_ConstructFromStream); extern "C" void k3_009FB3E0(x32::Cpu& c) { k3a_009FB3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FB5E0 = GAME_MEMBER(BotApproachTargetRef_SetTarget); extern "C" void k3_009FB5E0(x32::Cpu& c) { k3a_009FB5E0(c); }   // K3 direct target

@@ -596,6 +596,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_A4D44C), "lanec_sound", "function_A4D44C", GAME_STDCALL(function_A4D44C)},
     {EXE_ROW(fn::render::BSP_RendererRecords16_Reserve), "lanec_sound", "RendererRecords16_Reserve", GAME_MEMBER(RendererRecords16_Reserve)},
 };
+extern "C" const x32::Fn k3a_0074A760 = GAME_CDECL(STL_Fill4C); extern "C" void k3_0074A760(x32::Cpu& c) { k3a_0074A760(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005B77F0 = GAME_MEMBER(function_5B77F0); extern "C" void k3_005B77F0(x32::Cpu& c) { k3a_005B77F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00664940 = GAME_CDECL(STL_TagDispatch); extern "C" void k3_00664940(x32::Cpu& c) { k3a_00664940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00669CF0 = GAME_MEMBER(STL_Vector_Assign); extern "C" void k3_00669CF0(x32::Cpu& c) { k3a_00669CF0(c); }   // K3 direct target

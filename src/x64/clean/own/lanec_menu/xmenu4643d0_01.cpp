@@ -260,6 +260,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_475970), "lanec_menu", "function_475970", GAME_STDCALL(function_475970)},
     {EXE_ROW(fn::menu::CloudParticleArray_Clear), "lanec_menu", "CloudParticleArray_Clear", GAME_MEMBER(CloudParticleArray_Clear)},
 };
+extern "C" const x32::Fn k3a_00471490 = GAME_MEMBER(STL_Tree_ConstructNode_471490); extern "C" void k3_00471490(x32::Cpu& c) { k3a_00471490(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004748D0 = GAME_MEMBER(STL_Tree_ConstructNode_4748D0); extern "C" void k3_004748D0(x32::Cpu& c) { k3a_004748D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00468AF0 = GAME_MEMBER(STL_CheckedDwordVector_Clear); extern "C" void k3_00468AF0(x32::Cpu& c) { k3a_00468AF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

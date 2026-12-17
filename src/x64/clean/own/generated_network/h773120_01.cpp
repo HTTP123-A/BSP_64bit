@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h773120_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h773120 {
 namespace {
@@ -102,6 +103,7 @@ void Session_ReceiveAddPlayer(Session* self, Object_3* object, u32) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_ReceiveAddPlayer), "auto_network", "Session_ReceiveAddPlayer", GAME_MEMBER(Session_ReceiveAddPlayer)},
 };
+extern "C" const x32::Fn k3a_00773120 = GAME_MEMBER(Session_ReceiveAddPlayer); extern "C" void k3_00773120(x32::Cpu& c) { k3a_00773120(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

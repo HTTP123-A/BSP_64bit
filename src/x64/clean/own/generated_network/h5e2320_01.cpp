@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h5e2320_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5e2320 {
 namespace {
@@ -109,6 +110,7 @@ LobbySettings* LobbySettings_FormatOptionLabel(LobbySettings* self, LobbySetting
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_LobbySettings_FormatOptionLabel), "auto_network", "LobbySettings_FormatOptionLabel", GAME_REGISTERS(LobbySettings_FormatOptionLabel)},
 };
+extern "C" const x32::Fn k3a_005E2320 = GAME_REGISTERS(LobbySettings_FormatOptionLabel); extern "C" void k3_005E2320(x32::Cpu& c) { k3a_005E2320(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

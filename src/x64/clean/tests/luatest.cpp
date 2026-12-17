@@ -29,6 +29,7 @@ local co = coroutine.create(function(a) local b = coroutine.yield(a + 1); error(
 local mt = setmetatable({}, {__index = function(_, k) return k .. "!" end, __add = function() return 99 end, __call = function(_, x) return x * 2 end}); out(mt.foo, mt + 1, mt(21))
 local s = 0; for k, v in pairs({a = 1, b = 2, 3, 4}) do s = s + v end; out(s, tostring(nil), tonumber("0x1F"), tonumber("12", 5), type(out), unpack({1, 2, 3}))
 for i = 1, 300 do local q = {}; for j = 1, 50 do q[j] = tostring(j) .. i end end; collectgarbage(); out(#t, collectgarbage("count") > 10)
+out("sandbox", os.execute("cmd /c exit 0"), io and select(2, io.popen("cmd /c exit 0")) or "no io", package and select(2, package.loadlib("x.dll", "f")) or "no package")   -- luabridge stubs: 1, blocked..., blocked...
 if Ultra then
     out("Ultra", Ultra.version)
     for i = 0, 20 do out("guide", Ultra.MslGuide(12345, i * 0.2, i * 60, 400 - i * 8, 0, 5000, 10, 3000 + i * 4, 30, 0, 1.5, {turn = 28, dive = 20, climb = 15, glide = 1800, lead = 0.9, pitchOver = 70})) end

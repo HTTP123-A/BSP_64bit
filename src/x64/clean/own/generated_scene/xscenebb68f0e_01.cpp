@@ -420,3 +420,4 @@ extern "C" const x32::Fn k3a_00BB82F0 = GAME_MEMBER(MpakProvider_ReplaceCached);
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BB7160 = &::game::xscenebb68f0e::enter_BB7160; extern "C" void k3_00BB7160(x32::Cpu& c) { k3a_00BB7160(c); }   // K3 direct target (batch 6: adapter of this module)

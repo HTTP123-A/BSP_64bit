@@ -13,6 +13,6 @@ inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041
 inline s32 Profile_GetNamedCounter(Word self, Word a1) { return callVia<s32>(k3_005097D0, game::exe::fn::files::BSP_Profile_GetNamedCounter, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 Session_SendMessageToSecondaryFirstPeer(Word self, Word a1) { return callVia<s32>(k3_00770AF0, game::exe::fn::planes::sendBySecondWay, self, {a1}); }
-inline s32 MissionScoring_GrantAward(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::mission::grantAward, self, {a1, a2, a3, a4}); }
+inline s32 MissionScoring_GrantAward(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0090EDE0, game::exe::fn::mission::grantAward, self, {a1, a2, a3, a4}); }
 }
 }

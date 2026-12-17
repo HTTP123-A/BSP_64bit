@@ -14,19 +14,19 @@ inline Ref<Object_9>& g_E198C4 = global<Ref<Object_9>>(game::exe::var::view);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
 inline u32 function_5B5DF0(Word self) { return callVia<u32>(k3_005B5DF0, game::exe::fn::other::fn_5B5DF0, self); }
 inline s32 function_5B6F00(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B6F00, game::exe::fn::sound::fn_5B6F00, 0, {a1, a2, a3}); }
 inline s32 function_5B7920(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B7920, game::exe::fn::sound::fn_5B7920, 0, {a1, a2, a3}); }
 inline Object_2* function_5B7DF0(Word self, Word a1, Word a2, Word a3) { return callVia<Object_2*>(k3_005B7DF0, game::exe::fn::other::fn_5B7DF0, self, {a1, a2, a3}); }
-inline s32 VoiceLine_CreateSubtitleWidgets(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_VoiceLine_CreateSubtitleWidgets, self, {a1}); }
+inline s32 VoiceLine_CreateSubtitleWidgets(Word self, Word a1) { return callVia<s32>(k3_005B8510, game::exe::fn::hud::BSP_VoiceLine_CreateSubtitleWidgets, self, {a1}); }
 inline s32 function_5B8DD0(Word self) { return callVia<s32>(k3_005B8DD0, game::exe::fn::sound::fn_5B8DD0, self); }
 inline s32 VoiceManager_StartClip(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_005B9050, game::exe::fn::sound::BSP_VoiceManager_StartClip, self, {a1, a2, a3, a4, a5}); }
 inline bool function_5B9EB0(Word self, Word a1) { return callVia<bool>(k3_005B9EB0, game::exe::fn::sound::fn_5B9EB0, self, {a1}); }
 inline Object_1* function_5BA4B0(Word self, Word a1) { return callVia<Object_1*>(k3_005BA4B0, game::exe::fn::sound::fn_5BA4B0, self, {a1}); }
 inline bool Unit_IsSelectableForCurrentPlayer(Word self, Word edx_) { return callRegistersVia<bool>(k3_00645160, game::exe::fn::unit::isSelectableForCurrentPlayer, self, edx_); }
-inline s32 VoiceSlot_PollState(Word self) { return call<s32>(game::exe::fn::voice::state, self); }
+inline s32 VoiceSlot_PollState(Word self) { return callVia<s32>(k3_007027B0, game::exe::fn::voice::state, self); }
 }
 }

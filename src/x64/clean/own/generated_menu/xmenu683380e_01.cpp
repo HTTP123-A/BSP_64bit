@@ -463,3 +463,4 @@ extern "C" const x32::Fn k3a_00683610 = GAME_MEMBER(GuiScroller_Construct); exte
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00685070 = &::game::xmenu683380e::enter_685070; extern "C" void k3_00685070(x32::Cpu& c) { k3a_00685070(c); }   // K3 direct target (batch 6: adapter of this module)

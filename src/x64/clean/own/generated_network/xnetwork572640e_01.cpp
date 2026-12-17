@@ -277,6 +277,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_573410), "auto_network", "function_573410", GAME_MEMBER(function_573410)},
     {EXE_ROW(fn::network::fn_573490), "auto_network", "function_573490", GAME_MEMBER(function_573490)},
 };
+extern "C" const x32::Fn k3a_00573220 = GAME_MEMBER(SessionRecordVector_Erase); extern "C" void k3_00573220(x32::Cpu& c) { k3a_00573220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00572640 = GAME_CDECL(function_572640); extern "C" void k3_00572640(x32::Cpu& c) { k3a_00572640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00572670 = GAME_CDECL(TMPL_SessionRecord_CopyRet); extern "C" void k3_00572670(x32::Cpu& c) { k3a_00572670(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00572790 = GAME_REGISTERS(TMPL_SessionRecord_Med3); extern "C" void k3_00572790(x32::Cpu& c) { k3a_00572790(c); }   // K3 direct target

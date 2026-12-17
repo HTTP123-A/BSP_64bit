@@ -860,6 +860,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::UnitLibraryScreen_Update), "auto_menu", "UnitLibraryScreen_Update", GAME_MEMBER(UnitLibraryScreen_Update)},
     {EXE_ROW(fn::menu::HudWarningScreen_ResetWidgets), "auto_menu", "HudWarningScreen_ResetWidgets", GAME_MEMBER(HudWarningScreen_ResetWidgets)},
 };
+extern "C" const x32::Fn k3a_00680DB0 = GAME_MEMBER(UnitLibraryScreen_LoadUnitModel); extern "C" void k3_00680DB0(x32::Cpu& c) { k3a_00680DB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067D870 = GAME_REGISTERS(GuiText_SetSourceRange); extern "C" void k3_0067D870(x32::Cpu& c) { k3a_0067D870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067D940 = GAME_REGISTERS(GuiText_FitRangeToOneLine); extern "C" void k3_0067D940(x32::Cpu& c) { k3a_0067D940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067E580 = GAME_MEMBER(UnitLibraryScreen_ResetSelection); extern "C" void k3_0067E580(x32::Cpu& c) { k3a_0067E580(c); }   // K3 direct target
@@ -867,3 +868,4 @@ extern "C" const x32::Fn k3a_0067ED30 = GAME_MEMBER(UnitLibraryScreen_ReleaseMod
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0067CF50 = &::game::xmenu67cb40e::enter_67CF50; extern "C" void k3_0067CF50(x32::Cpu& c) { k3a_0067CF50(c); }   // K3 direct target (batch 6: adapter of this module)

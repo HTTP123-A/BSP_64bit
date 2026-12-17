@@ -168,3 +168,4 @@ extern "C" const x32::Fn k3a_00425570 = GAME_MEMBER(AutoTest_SelectMpakScenes); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00426E60 = &::game::xscene418140e::enter_426E60; extern "C" void k3_00426E60(x32::Cpu& c) { k3a_00426E60(c); }   // K3 direct target (batch 6: adapter of this module)

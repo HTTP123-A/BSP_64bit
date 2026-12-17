@@ -72,6 +72,8 @@ x32::Rep rows[] = {
     {0x860AD0, "render_debug_lines", "arcAroundAxis", GAME_REGISTERS(arcAroundAxis)},
     {0x860BB0, "render_debug_lines", "circleAroundAxis", GAME_REGISTERS(circleAroundAxis)},
 };
+extern "C" const x32::Fn k3a_0085FFF0 = GAME_REGISTERS(arrowOfOneColour); extern "C" void k3_0085FFF0(x32::Cpu& c) { k3a_0085FFF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00860710 = GAME_REGISTERS(circle); extern "C" void k3_00860710(x32::Cpu& c) { k3a_00860710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0085F990 = GAME_REGISTERS(line); extern "C" void k3_0085F990(x32::Cpu& c) { k3a_0085F990(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0085FB30 = GAME_REGISTERS(lineOfOneColour); extern "C" void k3_0085FB30(x32::Cpu& c) { k3a_0085FB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00860AD0 = GAME_REGISTERS(arcAroundAxis); extern "C" void k3_00860AD0(x32::Cpu& c) { k3a_00860AD0(c); }   // K3 direct target

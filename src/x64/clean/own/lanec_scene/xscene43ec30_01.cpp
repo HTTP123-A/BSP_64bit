@@ -407,6 +407,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::Waterdrops_SetCount), "lanec_scene", "Waterdrops_SetCount", GAME_MEMBER(Waterdrops_SetCount)},
     {EXE_ROW(fn::scene::fileReadNumber), "lanec_scene", "StructuredNode_ReadU32", GAME_MEMBER(StructuredNode_ReadU32)},
 };
+extern "C" const x32::Fn k3a_00444150 = GAME_MEMBER(STL_StringFloatMap_ConstructNode); extern "C" void k3_00444150(x32::Cpu& c) { k3a_00444150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B47900 = GAME_MEMBER(VertexDeclaration_GetElementCount); extern "C" void k3_00B47900(x32::Cpu& c) { k3a_00B47900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043EC30 = GAME_MEMBER(STL_Vector_Size); extern "C" void k3_0043EC30(x32::Cpu& c) { k3a_0043EC30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043FE70 = GAME_CDECL(STL_LuaObjectRange_Fill); extern "C" void k3_0043FE70(x32::Cpu& c) { k3a_0043FE70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00455830 = GAME_CDECL(STL_FloatRange_Fill); extern "C" void k3_00455830(x32::Cpu& c) { k3a_00455830(c); }   // K3 direct target
@@ -421,3 +423,4 @@ extern "C" const x32::Fn k3a_00BE9A00 = GAME_MEMBER(StructuredNode_ReadU32); ext
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00440D30 = &::game::xscene43ec30::enter_440D30; extern "C" void k3_00440D30(x32::Cpu& c) { k3a_00440D30(c); }   // K3 direct target (batch 6: adapter of this module)

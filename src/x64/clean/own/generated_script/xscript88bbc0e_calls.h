@@ -11,7 +11,7 @@ inline s32& g_F87910 = global<s32>(game::exe::var::data::data_F87910);
 inline u8& g_F87914 = global<u8>(game::exe::var::data::data_F87914);
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 LuaStateHolder_Construct(Word self, Word a1) { return callVia<s32>(k3_006B7E30, game::exe::fn::luaStateHolder::construct, self, {a1}); }
 inline s32 LuaStateHolder_Destruct(Word self) { return callVia<s32>(k3_006B7E50, game::exe::fn::luaStateHolder::destruct, self); }

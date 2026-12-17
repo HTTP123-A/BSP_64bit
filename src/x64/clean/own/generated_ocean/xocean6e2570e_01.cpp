@@ -343,6 +343,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::planes::stepBowWave), "auto_ocean", "Plane_UpdateBowWaveEffect", enter_7C3700},
     {EXE_ROW(fn::planes::touchWater), "auto_ocean", "Plane_OnWaterContact", GAME_MEMBER(Plane_OnWaterContact)},
 };
+extern "C" const x32::Fn k3a_007CB7F0 = GAME_MEMBER(Plane_OnWaterContact); extern "C" void k3_007CB7F0(x32::Cpu& c) { k3a_007CB7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E6450 = GAME_MEMBER(ProjectileShot_SetWaterMode); extern "C" void k3_006E6450(x32::Cpu& c) { k3a_006E6450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078D1B0 = GAME_MEMBER(GameWorld_BisectWaterCrossing); extern "C" void k3_0078D1B0(x32::Cpu& c) { k3a_0078D1B0(c); }   // K3 direct target
 const bool installed = install(rows);

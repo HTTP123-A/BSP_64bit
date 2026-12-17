@@ -12,7 +12,7 @@ constexpr u32 kImport_InitializeCriticalSectionAndSpinCount = game::exe::var::im
 namespace exe {
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 inline s32 unlock(Word a1) { return call<s32>(game::exe::fn::other::unlock, 0, {a1}); }
-inline s32 DYN_ProfileTimer_CalibrateFrequency() { return call<s32>(game::exe::fn::app::DYN_ProfileTimer_CalibrateFrequency_00407000, 0); }
+inline s32 DYN_ProfileTimer_CalibrateFrequency() { return callVia<s32>(k3_00407000, game::exe::fn::app::DYN_ProfileTimer_CalibrateFrequency_00407000, 0); }
 inline s32 Mit_PoolAllocator_36_128_Construct() { return callVia<s32>(k3_00407590, game::exe::fn::other::Mit_PoolAllocator_36_128_Construct_00407590, 0); }
 }
 }

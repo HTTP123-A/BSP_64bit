@@ -43,14 +43,14 @@ constexpr u32 kText_plane_AA_Group = game::exe::var::text::plane_AA_Group;   // 
 constexpr u32 kText_cross_tilt_Icon = game::exe::var::text::cross_tilt_Icon;   // "cross_tilt_Icon"
 constexpr u32 kText_GUI_cross_all = game::exe::var::text::GUI_cross_all;   // "GUI_cross_all"
 namespace exe {
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline u32 GuiManager_GetOrCreate() { return callVia<u32>(k3_004C12B0, game::exe::fn::gui::managerOf, 0); }
-inline GuiWidget* GuiManager_LoadPage(Word self, Word a1, Word a2, Word a3) { return call<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, self, {a1, a2, a3}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline const float* GuiWidget_GetSize(Word self) { return call<const float*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
-inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setLocalPlace, self, {a1}); }
+inline GuiWidget* GuiManager_LoadPage(Word self, Word a1, Word a2, Word a3) { return callVia<GuiWidget*>(k3_00AA5840, game::exe::fn::weaponGroups::loadPage, self, {a1, a2, a3}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline const float* GuiWidget_GetSize(Word self) { return callVia<const float*>(k3_00AA6740, game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return callVia<s32>(k3_00AA7DC0, game::exe::fn::widget::setLocalPlace, self, {a1}); }
 inline s32 HudWidgetQuadFade_Bind(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0064A540, game::exe::fn::hud::BSP_HudWidgetQuadFade_Bind, self, {a1, a2, a3, a4}); }
 }
 }

@@ -6,9 +6,9 @@ namespace game::h9cbe90 {
 
 namespace exe {
 inline s32 BotStateRegistry_Destroy(Word self) { return callVia<s32>(k3_004116D0, game::exe::fn::other::BSP_BotStateRegistry_Destroy, self); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, game::exe::fn::followObserverMember::destroy, self); }
 inline void LandSharedState_Destroy(Word self) { callVia<void>(k3_007B45F0, game::exe::fn::other::BSP_LandSharedState_Destroy, self, {}); }
-inline s32 LandMoveToState_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_LandMoveToState_Destroy, self); }
+inline s32 LandMoveToState_Destroy(Word self) { return callVia<s32>(k3_007B65E0, game::exe::fn::other::BSP_LandMoveToState_Destroy, self); }
 }
 }

@@ -316,6 +316,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderBatchPool_Acquire), "auto_render", "RenderBatchPool_Acquire", GAME_MEMBER(RenderBatchPool_Acquire)},
     {EXE_ROW(fn::render::RenderEntries_SortHeap), "auto_render", "RenderEntries_SortHeap", GAME_REGISTERS(RenderEntries_SortHeap)},
 };
+extern "C" const x32::Fn k3a_00B1C8C0 = GAME_REGISTERS(RenderEntries_OrderThreeSamples); extern "C" void k3_00B1C8C0(x32::Cpu& c) { k3a_00B1C8C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1CF80 = GAME_REGISTERS(RenderEntries_ChooseMedianPivot); extern "C" void k3_00B1CF80(x32::Cpu& c) { k3a_00B1CF80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1D5B0 = GAME_MEMBER(RenderBatchPool_Acquire); extern "C" void k3_00B1D5B0(x32::Cpu& c) { k3a_00B1D5B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1C910 = GAME_REGISTERS(RenderEntries_AdjustHeap); extern "C" void k3_00B1C910(x32::Cpu& c) { k3a_00B1C910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -336,3 +336,5 @@ extern "C" const x32::Fn k3a_004DC2C0 = GAME_MEMBER(STL_LocalisedEntryVector_Res
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004F0790 = &::game::xrender4ccbd0::enter_4F0790; extern "C" void k3_004F0790(x32::Cpu& c) { k3a_004F0790(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_004F0860 = &::game::xrender4ccbd0::enter_4F0860; extern "C" void k3_004F0860(x32::Cpu& c) { k3a_004F0860(c); }   // K3 direct target (batch 6: adapter of this module)

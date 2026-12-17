@@ -355,6 +355,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::game::runExtraFixedStep), "auto_mission", "Game_RunExtraFixedStep", GAME_MEMBER(Game_RunExtraFixedStep)},
     {EXE_ROW(fn::mission::Game_RunFixedSimulationSteps), "auto_mission", "Game_RunFixedSimulationSteps", GAME_STDCALL(Game_RunFixedSimulationSteps)},
 };
+extern "C" const x32::Fn k3a_00815520 = GAME_MEMBER(HelmCommand_WriteThrustAndTurn); extern "C" void k3_00815520(x32::Cpu& c) { k3a_00815520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00811960 = GAME_MEMBER(UnitHeadingCommand_SetLimitedTarget); extern "C" void k3_00811960(x32::Cpu& c) { k3a_00811960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00874D00 = GAME_MEMBER(Game_RunExtraFixedStep); extern "C" void k3_00874D00(x32::Cpu& c) { k3a_00874D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00803510 = GAME_REGISTERS(Party_RelativeTo); extern "C" void k3_00803510(x32::Cpu& c) { k3a_00803510(c); }   // K3 direct target

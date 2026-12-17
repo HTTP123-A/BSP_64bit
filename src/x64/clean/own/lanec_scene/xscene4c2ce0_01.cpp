@@ -815,3 +815,4 @@ extern "C" const x32::Fn k3a_00BE8F30 = GAME_MEMBER(DebugFeatureRecordArray_Resi
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BCDE20 = &::game::xscene4c2ce0::enter_BCDE20; extern "C" void k3_00BCDE20(x32::Cpu& c) { k3a_00BCDE20(c); }   // K3 direct target (batch 6: adapter of this module)

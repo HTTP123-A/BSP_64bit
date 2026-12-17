@@ -903,6 +903,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::cloudInstance::setAlpha), "lanec_ships", "CloudInstance_SetAlpha", GAME_MEMBER(CloudInstance_SetAlpha)},
     {EXE_ROW(fn::shared::threadBegins), "lanec_ships", "RandomThreads_RegisterCurrent", GAME_STDCALL(RandomThreads_RegisterCurrent)},
 };
+extern "C" const x32::Fn k3a_004916A0 = GAME_CDECL(STL_BitVector_CopyBackward); extern "C" void k3_004916A0(x32::Cpu& c) { k3a_004916A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7F1B0 = GAME_MEMBER(STL_ResourceParserMap_ConstructNode); extern "C" void k3_00B7F1B0(x32::Cpu& c) { k3a_00B7F1B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005540C0 = GAME_MEMBER(STL_InputDeviceIterator_Next); extern "C" void k3_005540C0(x32::Cpu& c) { k3a_005540C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00558310 = GAME_MEMBER(STL_StringWordVectorTree_DestroySubtree_N28); extern "C" void k3_00558310(x32::Cpu& c) { k3a_00558310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00558420 = GAME_MEMBER(STL_StringBitVectorTree_DestroySubtree_N2C); extern "C" void k3_00558420(x32::Cpu& c) { k3a_00558420(c); }   // K3 direct target
@@ -918,3 +920,4 @@ extern "C" const x32::Fn k3a_00BBE490 = GAME_MEMBER(CloudInstance_SetAlpha); ext
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0048F4E0 = &::game::xships48f4e0::enter_48F4E0; extern "C" void k3_0048F4E0(x32::Cpu& c) { k3a_0048F4E0(c); }   // K3 direct target (batch 6: adapter of this module)

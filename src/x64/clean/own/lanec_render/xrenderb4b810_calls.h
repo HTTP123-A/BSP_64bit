@@ -8,7 +8,7 @@ namespace game::xrenderb4b810 {
 inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(game::exe::var::mission::renderer);
 namespace exe {
 inline s32 D3D9Renderer_GetRenderTargetData(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B1FF70, game::exe::fn::render::copyTarget, self, {a1, a2}); }
-inline s32 RenderTextureSurfaceOwner_GetPrimarySurface(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, self); }
+inline s32 RenderTextureSurfaceOwner_GetPrimarySurface(Word self) { return callVia<s32>(k3_00B4CB20, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, self); }
 inline s32 DiagnosticSink_GetOrCreate(Word self) { return callVia<s32>(k3_004C14C0, game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, self); }
 }
 }

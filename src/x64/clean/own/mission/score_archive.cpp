@@ -1,5 +1,6 @@
 // score_archive.cpp - the score record in profiles and checkpoints. The names and their places are those of the installed game: both read each other's files.
 #include "score_record.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -223,6 +224,8 @@ x32::Rep rows[] = {
     {0x908A30, "mission_score_archive", "ScoreRecord::write", GAME_METHOD(&ScoreRecord::write)},
     {0x916A00, "mission_score_archive", "ScoreRecord::read", GAME_METHOD(&ScoreRecord::read)},
 };
+extern "C" const x32::Fn k3a_00908A30 = GAME_METHOD(&ScoreRecord::write); extern "C" void k3_00908A30(x32::Cpu& c) { k3a_00908A30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00916A00 = GAME_METHOD(&ScoreRecord::read); extern "C" void k3_00916A00(x32::Cpu& c) { k3a_00916A00(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

@@ -299,3 +299,4 @@ extern "C" const x32::Fn k3a_00ACA730 = GAME_REGISTERS(STL_DwordVectorRecordRang
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00ACAA10 = &::game::xmenuac70d0::enter_ACAA10; extern "C" void k3_00ACAA10(x32::Cpu& c) { k3a_00ACAA10(c); }   // K3 direct target (batch 6: adapter of this module)

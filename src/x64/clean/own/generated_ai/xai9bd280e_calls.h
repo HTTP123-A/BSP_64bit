@@ -19,13 +19,13 @@ inline s32 BotApproachMoveOnPath_PathEntity(Word self) { return callVia<s32>(k3_
 inline s32 BotTaskMoveOnPath_StateRule(Word self, Word a1) { return callVia<s32>(k3_009BD150, game::exe::fn::ai::BSP_BotTaskMoveOnPath_StateRule, self, {a1}); }
 inline s32 BotApproachMoveOnPath_SaveOffsets(Word self, Word a1) { return callVia<s32>(k3_009BD300, game::exe::fn::other::BSP_BotApproachMoveOnPath_SaveOffsets, self, {a1}); }
 inline BotPathLegManager* BotPathLegManager_Get(Word self) { return callVia<BotPathLegManager*>(k3_009BD400, game::exe::fn::other::BSP_BotPathLegManager_Get, self); }
-inline s32 BotApproachMoveOnPath_Update(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotApproachMoveOnPath_Update, self, {a1}); }
+inline s32 BotApproachMoveOnPath_Update(Word self, Word a1) { return callVia<s32>(k3_009BD4D0, game::exe::fn::other::BSP_BotApproachMoveOnPath_Update, self, {a1}); }
 inline BotTaskMoveOnPath* BotTaskMoveOnPath_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<BotTaskMoveOnPath*>(k3_009BDA30, game::exe::fn::ai::BSP_BotTaskMoveOnPath_ConstructFromStream, self, {a1, a2}); }
 inline float BotStateFollow_WaitValue(Word self) { return callFloatVia(k3_009BE3E0, game::exe::fn::shot::flightWait, self); }
 inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
 inline float BotPathLegManager_Altitude(Word self, Word a1, Word a2, Word a3) { return callFloatVia(k3_009FC260, game::exe::fn::other::BSP_BotPathLegManager_Altitude, self, {a1, a2, a3}); }
 inline s32 BotApproach_RefreshPathLeg(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FD050, game::exe::fn::other::BSP_BotApproach_RefreshPathLeg, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 BotStateRegistry_ReadCurrent(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411170, game::exe::fn::other::BSP_BotStateRegistry_ReadCurrent, self, {a1, a2}); }
 inline s32 BotStateRegistry_NameOrUndefined(Word self, Word a1) { return callVia<s32>(k3_00411430, game::exe::fn::other::BSP_BotStateRegistry_NameOrUndefined, self, {a1}); }
@@ -34,9 +34,9 @@ inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
-inline PathCursor* WeaponDirector_CommandPathCursor(Word self, Word a1) { return call<PathCursor*>(game::exe::fn::planes::pathOfOrder, self, {a1}); }
+inline PathCursor* WeaponDirector_CommandPathCursor(Word self, Word a1) { return callVia<PathCursor*>(k3_0071BFF0, game::exe::fn::planes::pathOfOrder, self, {a1}); }
 inline CommandTarget* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<CommandTarget*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
 inline PathCursor* PathCursor_FollowModeLastPoint(Word self, Word a1) { return callVia<PathCursor*>(k3_007B1350, game::exe::fn::path::lastPoint, self, {a1}); }
-inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
+inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007B7E70, game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
 }
 }

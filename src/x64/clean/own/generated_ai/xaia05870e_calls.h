@@ -17,13 +17,13 @@ inline s32 function_A03DE0(Word self, Word a1, Word a2, Word a3, Word a4, Word a
 inline u32 function_A03E60(Word self, Word a1, Word a2, Word a3) { return callVia<u32>(k3_00A03E60, game::exe::fn::AI::fn_A03E60, self, {a1, a2, a3}); }
 inline u32 function_A04400(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<u32>(k3_00A04400, game::exe::fn::AI::fn_A04400, self, {a1, a2, a3, a4, a5}); }
 inline u32 function_A04480(Word self, Word a1, Word a2, Word a3) { return callVia<u32>(k3_00A04480, game::exe::fn::other::fn_A04480, self, {a1, a2, a3}); }
-inline Object_6* function_A050A0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_6*>(game::exe::fn::other::fn_A050A0, self, {a1, a2, a3, a4}); }
+inline Object_6* function_A050A0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_6*>(k3_00A050A0, game::exe::fn::other::fn_A050A0, self, {a1, a2, a3, a4}); }
 inline s32 function_A05290() { return callVia<s32>(k3_00A05290, game::exe::fn::AI::fn_A05290, 0); }
 inline s32 function_A05600(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A05600, game::exe::fn::AI::fn_A05600, self, {a1, a2, a3, a4}); }
 inline u32 function_A05990(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<u32>(k3_00A05990, game::exe::fn::AI::fn_A05990, self, {a1, a2, a3, a4}); }
 inline u32 function_A065A0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<u32>(k3_00A065A0, game::exe::fn::AI::fn_A065A0, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 AiGroup_LeaderPoint(Word self) { return callVia<s32>(k3_00A10C20, game::exe::fn::other::BSP_AiGroup_LeaderPoint, self); }
-inline s32 AiCommand_RetreatPickDirection(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_AiCommand_RetreatPickDirection, self, {a1}); }
+inline s32 AiCommand_RetreatPickDirection(Word self, Word a1) { return callVia<s32>(k3_00A11530, game::exe::fn::other::BSP_AiCommand_RetreatPickDirection, self, {a1}); }
 inline AiGroup* AiCautiousApproach_VisitRoutePoints(Word self, Word a1, Word a2) { return callVia<AiGroup*>(k3_00A12580, game::exe::fn::other::BSP_AiCautiousApproach_VisitRoutePoints, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline AiGroup* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<AiGroup*>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }

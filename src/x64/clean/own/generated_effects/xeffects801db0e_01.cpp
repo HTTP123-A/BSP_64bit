@@ -543,6 +543,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::UnitInstance_ApplyControlledEffectScalar), "auto_effects", "UnitInstance_ApplyControlledEffectScalar", GAME_MEMBER(UnitInstance_ApplyControlledEffectScalar)},
     {EXE_ROW(fn::effects::fn_81DBD0), "auto_effects", "function_81DBD0", GAME_MEMBER(function_81DBD0)},
 };
+extern "C" const x32::Fn k3a_00818970 = GAME_MEMBER(ShipUnit_StopWreckEffects); extern "C" void k3_00818970(x32::Cpu& c) { k3a_00818970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00802170 = GAME_MEMBER(function_802170); extern "C" void k3_00802170(x32::Cpu& c) { k3a_00802170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00802250 = GAME_MEMBER(RainModel_Construct); extern "C" void k3_00802250(x32::Cpu& c) { k3a_00802250(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0081DBD0 = GAME_MEMBER(function_81DBD0); extern "C" void k3_0081DBD0(x32::Cpu& c) { k3a_0081DBD0(c); }   // K3 direct target

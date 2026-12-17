@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h860030_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h860030 {
 namespace {
@@ -23,6 +24,7 @@ void DebugDraw_ScreenLineRgbaFloats(DebugDraw* self, float x1, float x2, float x
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_DebugDraw_ScreenLineRgbaFloats), "auto_menu", "DebugDraw_ScreenLineRgbaFloats", GAME_MEMBER(DebugDraw_ScreenLineRgbaFloats)},
 };
+extern "C" const x32::Fn k3a_00860030 = GAME_MEMBER(DebugDraw_ScreenLineRgbaFloats); extern "C" void k3_00860030(x32::Cpu& c) { k3a_00860030(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

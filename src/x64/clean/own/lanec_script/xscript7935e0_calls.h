@@ -15,12 +15,12 @@ inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return cal
 inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004293F0, game::exe::fn::reader::float32, self, {a1, a2, a3, a4, a5}); }
 inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
 inline s32 VehicleCameraArray_Resize(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::camera::BSP_VehicleCameraArray_Resize, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 BombProjectile_Destruct(Word self) { return callVia<s32>(k3_006E2A20, game::exe::fn::weapons::BSP_BombProjectile_Destruct, self); }
 inline s32 function_78E9C0(Word self) { return callVia<s32>(k3_0078E9C0, game::exe::fn::other::fn_78E9C0, self); }
 inline s32 function_78F540(Word self) { return callVia<s32>(k3_0078F540, game::exe::fn::script::fn_78F540, self); }
-inline s32 Camera_DebugDrawOrbitSector(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callRegisters<s32>(game::exe::fn::render::BSP_Camera_DebugDrawOrbitSector, self, edx_, {a1, a2, a3, a4, a5, a6}); }
+inline s32 Camera_DebugDrawOrbitSector(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callRegistersVia<s32>(k3_007906E0, game::exe::fn::render::BSP_Camera_DebugDrawOrbitSector, self, edx_, {a1, a2, a3, a4, a5, a6}); }
 inline s32 function_7967E0() { return callVia<s32>(k3_007967E0, game::exe::fn::other::fn_7967E0, 0); }
 inline s32 EntityObserver_CopyConstructBase(Word self, Word a1) { return callVia<s32>(k3_00796BD0, game::exe::fn::other::BSP_EntityObserver_CopyConstructBase, self, {a1}); }
 inline s32 STL_EntityObserverRange_Destroy(Word a1, Word a2) { return callVia<s32>(k3_0079BD30, game::exe::fn::other::STL_EntityObserverRange_Destroy_0079bd30, 0, {a1, a2}); }
@@ -32,7 +32,7 @@ inline s32 function_79DF50() { return callVia<s32>(k3_0079DF50, game::exe::fn::s
 inline s32 function_79E290(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0079E290, game::exe::fn::other::fn_79E290, 0, {a1, a2, a3}); }
 inline s32 function_79EA30(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0079EA30, game::exe::fn::other::fn_79EA30, self, {a1, a2, a3}); }
 inline s32 function_79EE20(Word self, Word a1) { return callVia<s32>(k3_0079EE20, game::exe::fn::menu::copyLineCall, self, {a1}); }
-inline s32 ModifierCurve_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_ModifierCurve_PushBack, self, {a1}); }
+inline s32 ModifierCurve_PushBack(Word self, Word a1) { return callVia<s32>(k3_007A0A30, game::exe::fn::other::BSP_ModifierCurve_PushBack, self, {a1}); }
 inline s32 Entity_InheritRaceAndActivateThunk(Word self) { return callVia<s32>(k3_009277E0, game::exe::fn::units::activateEntity, self); }
 }
 }

@@ -275,6 +275,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::copy_backward_native_damageable_fake_effect_rows), "auto_effects", "copy_backward_native_damageable_fake_effect_rows", GAME_CDECL(copy_backward_native_damageable_fake_effect_rows)},
     {EXE_ROW(fn::other::fill_native_damageable_fake_effect_rows_00878c40), "auto_effects", "fill_native_damageable_fake_effect_rows", GAME_CDECL(fill_native_damageable_fake_effect_rows)},
 };
+extern "C" const x32::Fn k3a_00876DA0 = GAME_MEMBER(DamageableClass_FindFirstEffectRow); extern "C" void k3_00876DA0(x32::Cpu& c) { k3a_00876DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00871BD0 = GAME_STDCALL(ParticleResourceCache_GetSingleton); extern "C" void k3_00871BD0(x32::Cpu& c) { k3a_00871BD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00878820 = GAME_CDECL(copy_native_damageable_fake_effect_rows); extern "C" void k3_00878820(x32::Cpu& c) { k3a_00878820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008788D0 = GAME_CDECL(copy_backward_native_damageable_fake_effect_rows); extern "C" void k3_008788D0(x32::Cpu& c) { k3a_008788D0(c); }   // K3 direct target

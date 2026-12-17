@@ -12,7 +12,7 @@ inline Ref<LuaFundamentals>& g_E0B7BC = global<Ref<LuaFundamentals>>(game::exe::
 namespace exe {
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 LuaMachine_RegisterGlobalFunction(Word self, Word a1, Word a2) { return callVia<s32>(k3_006B8610, game::exe::fn::script::BSP_LuaMachine_RegisterGlobalFunction, self, {a1, a2}); }
-inline LuaMachine* LuaMachine_Construct(Word self) { return call<LuaMachine*>(game::exe::fn::script::BSP_LuaMachine_Construct, self); }
+inline LuaMachine* LuaMachine_Construct(Word self) { return callVia<LuaMachine*>(k3_006B8740, game::exe::fn::script::BSP_LuaMachine_Construct, self); }
 inline s32 LuaMachine_RunChunk(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_006B89F0, game::exe::fn::models::BSP_LuaMachine_RunChunk, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }
 inline s32 native_string_compare(Word self, Word a1) { return callVia<s32>(k3_008840B0, game::exe::fn::other::native_string_compare_008840b0, self, {a1}); }

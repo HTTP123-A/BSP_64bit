@@ -1,6 +1,7 @@
 // xsceneaf09aam_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneaf09aam_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsceneaf09aam {
@@ -273,6 +274,7 @@ bool MaterialEffect_LoadDescriptorAndModePrograms(MaterialEffect* self, String* 
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_MaterialEffect_LoadDescriptorAndModePrograms), "auto_effects", "MaterialEffect_LoadDescriptorAndModePrograms", GAME_MEMBER(MaterialEffect_LoadDescriptorAndModePrograms)},
 };
+extern "C" const x32::Fn k3a_00B45EE0 = GAME_MEMBER(MaterialEffect_LoadDescriptorAndModePrograms); extern "C" void k3_00B45EE0(x32::Cpu& c) { k3a_00B45EE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

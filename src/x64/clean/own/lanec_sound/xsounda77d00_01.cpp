@@ -483,3 +483,4 @@ extern "C" const x32::Fn k3a_00A8FD90 = GAME_MEMBER(SystemShadowTarget_GetColorT
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A869B0 = &::game::xsounda77d00::enter_A869B0; extern "C" void k3_00A869B0(x32::Cpu& c) { k3a_00A869B0(c); }   // K3 direct target (batch 6: adapter of this module)

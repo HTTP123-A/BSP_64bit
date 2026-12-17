@@ -6,6 +6,11 @@
 #include "missiles/cell_launch.h"
 #include "missiles/launch_style.h"
 #include "missiles/player_shot.h"
+#if __has_include("gen_src/shared/salvo_plan.h")
+#include "gen_src/shared/salvo_plan.h"
+#else
+#include "salvo_plan.h"
+#endif
 
 namespace weapon_cpp::gun_fire {
 using gun::isArtillery;
@@ -98,8 +103,26 @@ inline void shipMissileDirection(Gun* gun, Vec3& direction) {                 //
     const launch::Dir d = launch::shipLaunchDirection(gun::missileVehicleOf(shot), launch::Dir{direction.x, direction.y, direction.z}, launch::Dir{bow.x, bow.y, bow.z});
     direction = Vec3{d.x, d.y, d.z};
 }
+// the local player's own missile trigger: group 6 / 7 fire (missiles/player_shot.h). Not "a gun the player controls": the guns of the
+// player's own ship count as his, and their SmartAuto salvos went through unplanned (B10.53 TRN9: 4 Tomahawks + 1 Harpoon at one target).
+inline bool isPlayersTrigger(const Gun* gun) { return weapons::missile::playerShot().gun == addressOf(gun); }
+// ours: a ship's AI (crews, SmartAuto salvos) launches only what the salvo plan allows (shared/salvo_plan.h): at most 4 anti-ship missiles
+// and 2 SAMs guided at once, and an anti-ship missile only while some target in its reach still needs one (missile_flight.cpp
+// shipHasRoom: W - C over the targets, less the side's missiles still in their cells). Otherwise it holds: nothing is launched just
+// to be redirected. The player's own trigger never holds.
+inline bool shipHolds(Gun* gun, const ShotClass* shot) {
+    if (asShip(gun->unit) == nullptr || isPlayersTrigger(gun)) return false;
+    const int32_t vehicle = gun::missileVehicleOf(shot);
+    const bool sam = msl::salvo::isSam(vehicle);
+    const int32_t owner = gun->unit->networkId;
+    if (!sam && weapons::missile::guidedBy(owner, false) >= msl::salvo::kAntiShipPerShip) return true;
+    return !weapons::missile::shipHasRoom(owner, vehicle);                // SAMs: SmartFc midcourse of its class; others: a target with room
+}
 inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) {
     if (isInMenu() || gun->dead != 0 || (gun->failure > 0 && !isGuest())) return;
+    if (const ShotClass* const shot = gun->ammunition->shot; shot != nullptr && shot->kind == weapons::missile::kMissileShot &&
+        (weapons::missile::heldFromOthers(addressOf(gun), addressOf(gun->unit), gun::missileVehicleOf(shot), gameTime()) ||   // kept for the player's press
+         shipHolds(gun, shot))) return;
     const Matrix muzzle = muzzleMatrix(gun);
     chooseBarrel(gun);
     const int32_t barrel = gun->barrel;
@@ -286,9 +309,10 @@ inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* 
         const weapons::missile::PlayerShot& order = weapons::missile::playerShot();   // fire in group 6 / 7 (parts/weapon_groups.h fireMissile)
         const bool byPlayer = order.gun == addressOf(gun);
         Actor* const target = byPlayer && order.target != 0 ? reinterpret_cast<Actor*>(static_cast<uintptr_t>(order.target)) : missileTargetOf(gun);
-        const bool isOwn = byPlayer || (gun->controllingPlayer != kNobody && gun->controllingPlayer == game()->localPlayer);   // the player's own trigger
+        const bool isOwn = isPlayersTrigger(gun);
         const bool outOfRange = isOwn && target != nullptr && !gun::missileCanHit(gun, shot->cls, target);        // warned, still fired
-        weapons::missile::launched(addressOf(shot), unit->networkId, target ? target->networkId : 0, outOfRange);
+        weapons::missile::launched(addressOf(shot), unit->networkId, target ? target->networkId : 0, outOfRange, isOwn,
+                                   msl::salvo::isSam(gun::missileVehicleOf(shot->cls)), unit->side);
     }
 }
 

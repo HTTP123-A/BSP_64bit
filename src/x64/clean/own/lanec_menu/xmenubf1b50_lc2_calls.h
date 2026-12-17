@@ -14,11 +14,11 @@ constexpr u32 kText_because = game::exe::var::rdata::rdata_D68E30;   // " becaus
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 ErrorContextMap_FindThread(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BF19E0, game::exe::fn::hud::BSP_ErrorContextMap_FindThread, self, {a1, a2}); }
-inline u8 function_BF924E(Word a1) { return call<u8>(game::exe::fn::other::fn_BF924E, 0, {a1}); }
-inline s32 function_BF9611(Word a1) { return call<s32>(game::exe::fn::other::fn_BF9611, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline Object_9* NativeString_Concat(Word self, Word a1, Word a2) { return call<Object_9*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline u8 function_BF924E(Word a1) { return callVia<u8>(k3_00BF924E, game::exe::fn::other::fn_BF924E, 0, {a1}); }
+inline s32 function_BF9611(Word a1) { return callVia<s32>(k3_00BF9611, game::exe::fn::other::fn_BF9611, 0, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline Object_9* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<Object_9*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

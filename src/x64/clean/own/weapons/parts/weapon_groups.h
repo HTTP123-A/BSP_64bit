@@ -323,7 +323,7 @@ template <class E> inline int missileAccepts(E& e, u32 gun) {
 // As UnitGetAttackTarget (script/orders.cpp): director = unit vcall +114h, hasTarget = director vcall +48h (2), fireTarget = vcall +2Ch.
 namespace at {
 constexpr u32 slotDirector = 0x114, slotHasTarget = 0x48, slotFireTarget = 0x2C, unitIsDead = 0x5D;
-constexpr u32 messageGroup = 0x1C, messageFirePressed = 0x35;   // gun-aim message 79h (ctor 954A10, built by 5484F0): +34h fire held, +35h fire pressed this frame
+constexpr u32 messageGroup = 0x1C, messageFirePressed = 0x35, viewUnitPick = 0xCC, pickUnderCrosshair = 0x4C;   // gun-aim message 79h (ctor 954A10, built by 5484F0): +34h fire held, +35h fire pressed this frame
 constexpr u32 sessionMode = 0x1FE4, kGuest = 2;                 // Game: in a game of several players a guest only hears of the host's shots
 }  // namespace at
 template <class E> inline u32 playerTarget(E& e, u32 unit) {
@@ -342,25 +342,55 @@ template <class E> inline u32 readyLauncher(E& e, u32 unit, s32 type) {
             return gun;
     return 0;
 }
+// the unit under the crosshair this frame: what the game's own pick (HudUnitPickScreen_PickUnit 526A40: the ray, else the unit nearest the
+// screen centre; planes and squadron members too) left in the pick screen (view +CCh) at +4Ch. target_pick.h (key X) reads the same.
+template <class E> inline u32 unitUnderCrosshair(E& e) {
+    const u32 view = e.r32(game::exe::var::view), pick = view ? e.r32(view + at::viewUnitPick) : 0;
+    return pick ? e.r32(pick + at::pickUnderCrosshair) : 0;
+}
+// the target of the player's missile: his order (X / right click); for a SAM without one, the aircraft or incoming missile under the
+// crosshair (B10.49 Lenovo: X gave no order on aircraft, the SAM had none). 0 = none: the missile's own pick.
+template <class E> inline u32 missileTarget(E& e, u32 unit, u32 group) {
+    if (const u32 ordered = playerTarget(e, unit)) return ordered;
+    if (group != (u32)WeaponGroup::Sam) return 0;
+    const u32 aimed = unitUnderCrosshair(e);
+    return aimed && aimed != unit && e.r8(aimed + at::unitIsDead) == 0 && samTarget(e, aimed) != SamTarget::No ? aimed : 0;
+}
 // 959C20 for groups 6 / 7 (owner, B10.47: "SAM: fire does nothing"; "Tomahawk: only the ship's own salvos"). The aim message of a missile
 // group no longer runs the game's rules for groups 2, 3, 4: their trigger needs a ballistic or a gun solution (the artillery rule a gravity
 // arc at the shot's V0 - the Tomahawk's 45 m/s reaches 206 m -, the AA rule the turret within 3 degrees of the lead), which a guided missile
-// does not have. Here: each press of fire launches one missile of the chosen type from a ready launcher, at the player's target (X / right
-// click; none = the missile's own pick). The launch tells createShot (gun_fire.h) that it is the player's (missiles/player_shot.h):
-// that target, and "OUT OF RANGE" when missile_reach.h says it cannot get there (the shot still flies). The crews keep their launchers
-// (the ship's automatic fire goes on). Returns the launcher fired, 0 = none.
+// does not have. Here: each press of fire launches one missile of the chosen type from a ready launcher, at missileTarget. The launch tells
+// createShot (gun_fire.h) that it is the player's (missiles/player_shot.h): that target, and "OUT OF RANGE" when missile_reach.h says it
+// cannot get there (the shot still flies). The crews keep their launchers (the ship's automatic fire goes on), except after a press that
+// found no loaded cell (B10.49: the SAM's crew always emptied the one cell first): then the launchers of that missile on this unit are held
+// for the player (PlayerHold, kHoldSeconds) and the first cell that is loaded is his - this function runs with every aim message (every
+// frame of the group screen). Returns the launcher fired, 0 = none.
 template <class E> inline u32 fireMissile(E& e, u32 unit, u32 message, u32 group) {
-    if (!isMissileGroup(group) || e.r8(message + at::messageFirePressed) == 0) return 0;
+    namespace msl = weapons::missile;
+    if (!isMissileGroup(group)) return 0;
     if (e.r32(e.r32(calls::gameSession) + at::sessionMode) == at::kGuest) return 0;
+    const float now = e.rf(game::exe::var::gameTime);
     const s32 type = chosenType(e, unit, group);
-    const u32 gun = type < 0 ? 0 : readyLauncher(e, unit, type);
-    if (!gun) return 0;
-    weapons::missile::PlayerShot& order = weapons::missile::playerShot();
-    order = {gun, playerTarget(e, unit)};
+    const bool pressed = e.r8(message + at::messageFirePressed) != 0;
+    const bool waiting = msl::isHeld(unit, type, now);
+    if (msl::playerHold().unit.load() == unit && !waiting) msl::releaseHold();   // ran out, or another type chosen
+    if (type < 0 || (!pressed && !waiting)) return 0;
+    const u32 gun = readyLauncher(e, unit, type);
+    if (!gun) {
+        if (pressed) msl::holdForPlayer(unit, type, now + msl::kHoldSeconds);
+        return 0;
+    }
+    msl::PlayerShot& order = msl::playerShot();
+    order = {gun, missileTarget(e, unit, group)};
     // Gun vcall +1D8h Gun_Fire(isGiven, turn, out) 730160: one shot now, no aim or reload test; isGiven 0: the launcher's own scatter
     callVoid(e, e.r32(e.r32(gun) + game::exe::slot::gun::fire), gun, {0, 0, 0});
     order = {};
+    msl::releaseHold();
     return gun;
+}
+// the player left the missile groups (a stock group's aim message): nothing stays held for him
+template <class E> inline void leaveMissileGroups(E&, u32 unit) {
+    if (weapons::missile::playerHold().unit.load() == unit) weapons::missile::releaseHold();
 }
 // the HUD line of a missile group: "ANTI-SHIP  RGM-84 Harpoon" (the name of the vehicle class); the group name alone when it has none
 template <class E> inline const char* missileLine(E& e, u32 unit, u32 group) {

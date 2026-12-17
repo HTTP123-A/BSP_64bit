@@ -21,7 +21,7 @@ inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(g
 inline s32 PodPointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00468050, game::exe::fn::other::BSP_PodPointerArray_Resize, self, {a1}); }
 inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CC760, game::exe::fn::other::BSP_ReferencePointerRange_Release, self, edx_, {a1, a2}); }
 inline s32 PointsArray_ReserveCapacity(Word self, Word a1) { return callVia<s32>(k3_0074D190, game::exe::fn::other::BSP_PointsArray_ReserveCapacity, self, {a1}); }
-inline s32 ShipIndexedPointArray_ReserveCapacity(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipIndexedPointArray_ReserveCapacity, self, {a1}); }
+inline s32 ShipIndexedPointArray_ReserveCapacity(Word self, Word a1) { return callVia<s32>(k3_00829180, game::exe::fn::ships::BSP_ShipIndexedPointArray_ReserveCapacity, self, {a1}); }
 inline s32 STL_DestroyRangeRefPtr(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0082B5A0, game::exe::fn::other::STL_DestroyRangeRefPtr_0082B5A0, self, edx_, {a1, a2}); }
 inline s32 function_82C830(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0082C830, game::exe::fn::ships::fn_82C830, self, edx_, {a1, a2}); }
 inline s32 function_956150(Word self) { return callVia<s32>(k3_00956150, game::exe::fn::ships::fn_956150, self); }

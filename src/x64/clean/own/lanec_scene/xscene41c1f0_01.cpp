@@ -383,6 +383,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_A4D566), "lanec_scene", "function_A4D566", GAME_STDCALL(function_A4D566)},
     {EXE_ROW(fn::network::fn_A4D56C), "lanec_scene", "function_A4D56C", GAME_STDCALL(function_A4D56C)},
 };
+extern "C" const x32::Fn k3a_006D94B0 = GAME_MEMBER(function_6D94B0); extern "C" void k3_006D94B0(x32::Cpu& c) { k3a_006D94B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041C1F0 = GAME_STDCALL(STL_List_BuyNode); extern "C" void k3_0041C1F0(x32::Cpu& c) { k3a_0041C1F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CE5C0 = GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE5C0); extern "C" void k3_004CE5C0(x32::Cpu& c) { k3a_004CE5C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CE600 = GAME_REGISTERS(TMPL_RefPtrRange_Release_4CE600); extern "C" void k3_004CE600(x32::Cpu& c) { k3a_004CE600(c); }   // K3 direct target
@@ -401,3 +402,4 @@ extern "C" const x32::Fn k3a_008D88E0 = GAME_STDCALL(function_8D88E0); extern "C
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0056A9B0 = &::game::xscene41c1f0::enter_56A9B0; extern "C" void k3_0056A9B0(x32::Cpu& c) { k3a_0056A9B0(c); }   // K3 direct target (batch 6: adapter of this module)

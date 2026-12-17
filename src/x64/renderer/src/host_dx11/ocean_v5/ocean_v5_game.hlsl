@@ -214,7 +214,7 @@ PSOUT PS_OceanV5(DX9V IN) {
             float2 fuv = (xz - wkMap.xy) * wkMap.w;
             // v8: past the foam history (1.5 km square round the camera) the stern wash comes from wkFarWash, blended over the last 150 m
             float wkCov = wkMap.w > 0.0 ? saturate(min(min(fuv.x, 1.0 - fuv.x), min(fuv.y, 1.0 - fuv.y)) / (150.0 * wkMap.w)) : 0.0;
-            float2 fw = 0.0; float fwBest = 0.0, fwDir = 0.0;
+            float2 fw = 0.0; float fwBest = 0.0, fwDir = 0.0; float3 wkU = 0.0;   // v11: wkU = flow of the water (m/s) of the strongest wash here, weight
             [branch] if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {
                 wkIn = 1.0;
                 // 18/12: foam fixed to the hull (bow roll, stem, hull line, quarter) and the Kelvin arms (cusp foam line + short ripples).
@@ -232,6 +232,7 @@ PSOUT PS_OceanV5(DX9V IN) {
                         // v7: the flow angle of the ship whose own foam is here; v9: on the arms that of the path there (not the heading now)
                         float own = max(nf, am.x);
                         if (own > wkNearBest) { wkNearBest = own; wkNearDir = frac(atan2(nf >= am.x ? wkA[wi].w : ttg.y, nf >= am.x ? wkA[wi].z : ttg.x) / WK_PI + 1.0); }
+                        float3 uf = wkFlow(wi, tx, ty, tage, ttg); if (uf.z > wkU.z) wkU = uf;
                         [branch] if (wkCov < 1.0) {
                             float2 o = wkFarWashT(wi, tx, ty, tage); fw = max(fw, o);
                             if (o.x > fwBest) { fwBest = o.x; fwDir = frac(atan2(ttg.y, ttg.x) / WK_PI + 1.0); }
@@ -239,6 +240,7 @@ PSOUT PS_OceanV5(DX9V IN) {
                     }
                 }
                 hs.x = clamp(hs.x, -1.5, 4.5);   // as wkStruct: no wave climbs over a deck
+                float3 ru = wkRuffle(xz, length(hs.yz), wkAa); hs.yz += ru.yz; wkArmF.x = max(wkArmF.x, ru.x);   // v11 chop where the wake is steep
             }
             float aChurn = 0.0; [loop] for (int wj = 0; wj < (int)wkHead.x; wj++) aChurn += wkD[wj].w;   // v7: mean, not ship 0's (pops when the order swaps)
             aChurn /= max(wkHead.x, 1.0);
@@ -259,7 +261,7 @@ PSOUT PS_OceanV5(DX9V IN) {
                 fh.rb = lerp(fw, fh.rb, wkCov); fh.g *= wkCov;
             }
             float3 ch = 0.0;
-            [branch] if (fh.r > 0.01) ch = wkChurn(xz, fh.r, aChurn, wkAa);   // churn: the wash has relief
+            [branch] if (fh.r > 0.01) ch = wkChurnFlow(xz, fh.r, aChurn, wkAa, wkMap2.w, wkU.xy);   // churn: the wash has relief, carried by its flow (v11)
             wkG = clamp((hs.yz + 0.8 * ch.yz + wkArmF.yz) * wkHead.z, -0.3, 0.3) * wkFade;   // 18/12: churn x0.8 + arm ripples; tilt <= 0.3 (steeper = a white
             // sky-mirror sheet); the sea's own detail normal (Nv) and roughness stay: the wake is added on top, nothing is flattened
             wkCrest = saturate((hs.x - 0.25 * hbMax) / (0.75 * hbMax)) * 0.8 * wkFade;   // thin raised crest (bow wave, Kelvin crests): translucent (v8c 0.5 -> 0.8)
@@ -280,7 +282,7 @@ PSOUT PS_OceanV5(DX9V IN) {
                 float tw8 = wkMap2.w;
                 float dT = saturate(Ft * 1.4), dN = saturate(max(Fn * 0.9, wkNear * wkLight.y * wkFade));
                 // one bubble field for both kinds (cost): age / core of the stronger one
-                float bub = wkBubbles(xz, lerp(0.15, age, dT / max(dT + dN, 1e-3)), max(smoothstep(0.75, 1.0, dT), smoothstep(0.8, 1.0, dN)), fpx, tw8, fdir);
+                float bub = wkBubbles(xz, lerp(0.15, age, dT / max(dT + dN, 1e-3)), max(smoothstep(0.75, 1.0, dT), smoothstep(0.8, 1.0, dN)), fpx, tw8, fdir * 0.25 + wkU.xy);   // v11: drift 0.25 m/s along the flow + the wake's own flow
                 float vt = wkLace(Ft, s1, fpx, 0.6) * bub * (0.4 + 0.6 * dT);
                 float vn = max(wkLace(Fn * 0.9, s2, fpx, 0.75) * 0.85, wkLace(saturate(wkNear * wkLight.y * wkFade), s2, fpx, 0.5) * 0.95) * bub * (0.45 + 0.55 * dN);
                 vn = max(vn, wkLace(wkArmF.x * wkLight.y * wkFade, s2, fpx, 0.75) * 0.8 * (0.5 + 0.5 * s1));

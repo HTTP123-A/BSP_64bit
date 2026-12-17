@@ -676,6 +676,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_Landscape_ReleaseTerrain), "auto_scene", "Landscape_ReleaseTerrain", GAME_MEMBER(Landscape_ReleaseTerrain)},
     {s32(game::exe::fn::ocean::BSP_Landscape_Destruct), "auto_scene", "Landscape_Destruct", enter_8828E0},
 };
+extern "C" const x32::Fn k3a_00880FF0 = GAME_MEMBER(LandscapePatch_EmitRow0EdgeIndices); extern "C" void k3_00880FF0(x32::Cpu& c) { k3a_00880FF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00881A70 = GAME_MEMBER(Landscape_ResetTerrainState); extern "C" void k3_00881A70(x32::Cpu& c) { k3a_00881A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0087FB90 = GAME_MEMBER(Landscape_ForwardLocalNormal); extern "C" void k3_0087FB90(x32::Cpu& c) { k3a_0087FB90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00880D10 = GAME_MEMBER(LandscapePatch_EmitInteriorIndices); extern "C" void k3_00880D10(x32::Cpu& c) { k3a_00880D10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00880E50 = GAME_MEMBER(LandscapePatch_EmitCol0EdgeIndices); extern "C" void k3_00880E50(x32::Cpu& c) { k3a_00880E50(c); }   // K3 direct target
@@ -685,3 +687,4 @@ extern "C" const x32::Fn k3a_008826F0 = GAME_MEMBER(Landscape_ReleaseTerrain); e
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008828E0 = &::game::xscene87fb90e::enter_8828E0; extern "C" void k3_008828E0(x32::Cpu& c) { k3a_008828E0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -505,6 +505,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::director::constructAutoTarget), "lanec_shared", "WeaponDirector_AutoTargetConstruct", GAME_MEMBER(WeaponDirector_AutoTargetConstruct)},
     {EXE_ROW(fn::AI::fn_A32930), "lanec_shared", "function_A32930", GAME_REGISTERS(function_A32930)},
 };
+extern "C" const x32::Fn k3a_00502170 = GAME_MEMBER(STL_NativeStringIntNode1c_Construct); extern "C" void k3_00502170(x32::Cpu& c) { k3a_00502170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041C4D0 = GAME_CDECL(STL_Vector12_MoveForwardDispatch); extern "C" void k3_0041C4D0(x32::Cpu& c) { k3a_0041C4D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00420540 = GAME_MEMBER(STL_Vector12_Buy); extern "C" void k3_00420540(x32::Cpu& c) { k3a_00420540(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CE520 = GAME_REGISTERS(STL_StringRange_Destroy_1C); extern "C" void k3_004CE520(x32::Cpu& c) { k3a_004CE520(c); }   // K3 direct target
@@ -520,7 +521,7 @@ extern "C" const x32::Fn k3a_0081DB50 = GAME_MEMBER(function_81DB50); extern "C"
 extern "C" const x32::Fn k3a_0081E600 = GAME_MEMBER(STL_Vector_InsertN_81E600); extern "C" void k3_0081E600(x32::Cpu& c) { k3a_0081E600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092DFE0 = GAME_CDECL(Copy48hRecords); extern "C" void k3_0092DFE0(x32::Cpu& c) { k3a_0092DFE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092FEC0 = GAME_MEMBER(function_92FEC0); extern "C" void k3_0092FEC0(x32::Cpu& c) { k3a_0092FEC0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00931610 = GAME_MEMBER(function_931610); extern "C" void k3_00931610(x32::Cpu& c) { k3a_00931610(c); }   // K3 direct target
+// k3_00931610 moved to lanec_shared/lanec6_plain.cpp (17/12 lane B: laneC7 e37dcf493 made the plain row the winner; k3verify B10.61)
 extern "C" const x32::Fn k3a_00931A10 = GAME_MEMBER(DynShapeDescVector_ResizeWithDefault); extern "C" void k3_00931A10(x32::Cpu& c) { k3a_00931A10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A32930 = GAME_REGISTERS(function_A32930); extern "C" void k3_00A32930(x32::Cpu& c) { k3a_00A32930(c); }   // K3 direct target
 const bool installed = install(rows);

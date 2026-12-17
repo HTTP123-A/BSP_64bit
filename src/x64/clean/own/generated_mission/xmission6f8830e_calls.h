@@ -22,7 +22,7 @@ inline s32& g_E19A68 = global<s32>(game::exe::var::data::data_E19A68);
 inline Ref<Object_4>& g_E19A70 = global<Ref<Object_4>>(game::exe::var::data::data_E19A70);
 namespace exe {
 inline s32 TMPL_NodeList_Clear(Word self) { return callVia<s32>(k3_005234F0, game::exe::fn::other::TMPL_NodeList_Clear_005234f0, self); }
-inline s32 CommandRegistry_CollectMatching(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_CommandRegistry_CollectMatching, self, {a1}); }
+inline s32 CommandRegistry_CollectMatching(Word self, Word a1) { return callVia<s32>(k3_006F7C20, game::exe::fn::other::BSP_CommandRegistry_CollectMatching, self, {a1}); }
 inline s32 CommandList_Append(Word self, Word a1) { return callVia<s32>(k3_006F7D40, game::exe::fn::other::BSP_CommandList_Append, self, {a1}); }
 }
 }

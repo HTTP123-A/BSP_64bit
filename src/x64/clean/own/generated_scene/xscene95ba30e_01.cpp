@@ -663,6 +663,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::Entity_IsLocalSide), "auto_scene", "Entity_IsLocalSide", GAME_MEMBER(Entity_IsLocalSide)},
     {EXE_ROW(fn::other::BSP_EntityWarning_Destruct), "auto_scene", "EntityWarning_Destruct", GAME_MEMBER(EntityWarning_Destruct)},
 };
+extern "C" const x32::Fn k3a_0095F500 = GAME_MEMBER(VehicleClass_BindModelData); extern "C" void k3_0095F500(x32::Cpu& c) { k3a_0095F500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0095C4D0 = GAME_MEMBER(VehicleClassStockQueue_Append); extern "C" void k3_0095C4D0(x32::Cpu& c) { k3a_0095C4D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0095D3C0 = GAME_MEMBER(unit_clear_vector660); extern "C" void k3_0095D3C0(x32::Cpu& c) { k3a_0095D3C0(c); }   // K3 direct target
 const bool installed = install(rows);

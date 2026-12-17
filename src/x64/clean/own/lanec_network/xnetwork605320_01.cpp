@@ -350,6 +350,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::STL_Tree_BuyNode_615950), "lanec_network", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
     {EXE_ROW(fn::script::STL_Map_Subscript_006170F0), "lanec_network", "STL_Map_Subscript", GAME_MEMBER(STL_Map_Subscript)},
 };
+extern "C" const x32::Fn k3a_00614FF0 = GAME_MEMBER(STL_Tree_NodeConstruct); extern "C" void k3_00614FF0(x32::Cpu& c) { k3a_00614FF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0060F0F0 = GAME_CDECL(STL_HudScoreRowVector_CopyForward); extern "C" void k3_0060F0F0(x32::Cpu& c) { k3a_0060F0F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006170F0 = GAME_MEMBER(STL_Map_Subscript); extern "C" void k3_006170F0(x32::Cpu& c) { k3a_006170F0(c); }   // K3 direct target
 const bool installed = install(rows);

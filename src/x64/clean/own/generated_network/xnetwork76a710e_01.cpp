@@ -155,6 +155,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionStartGate_TickCounter), "auto_network", "SessionStartGate_TickCounter", GAME_MEMBER(SessionStartGate_TickCounter)},
     {EXE_ROW(fn::network::BSP_SessionMessage05_BuildServerInfo), "auto_network", "SessionMessage05_BuildServerInfo", GAME_MEMBER(SessionMessage05_BuildServerInfo)},
 };
+extern "C" const x32::Fn k3a_0076AA00 = GAME_MEMBER(Session_UpdateTransport); extern "C" void k3_0076AA00(x32::Cpu& c) { k3a_0076AA00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076B400 = GAME_MEMBER(SessionStartGate_TickCounter); extern "C" void k3_0076B400(x32::Cpu& c) { k3a_0076B400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076A7A0 = GAME_MEMBER(function_76A7A0); extern "C" void k3_0076A7A0(x32::Cpu& c) { k3a_0076A7A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076A870 = GAME_STDCALL(Session_ReceiveMovCamPathPointProperty); extern "C" void k3_0076A870(x32::Cpu& c) { k3a_0076A870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076A8A0 = GAME_STDCALL(Session_ReceiveMovCamAddInterpolator); extern "C" void k3_0076A8A0(x32::Cpu& c) { k3a_0076A8A0(c); }   // K3 direct target

@@ -1,5 +1,6 @@
 // marker_drawing.cpp - puts the widgets of one marker into their places: four corners around a unit in view, or an arrow with texts beside it.
 #include "marker_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -189,3 +190,4 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu
+extern "C" const x32::Fn k3a_0063C620 = &x32::FnT<decltype(&::menu::drawBox)>::adapt<x32::CC_THISCALL, &::menu::drawBox>; extern "C" void k3_0063C620(x32::Cpu& c) { k3a_0063C620(c); }   // K3 direct target (batch 6: adapter of this module)

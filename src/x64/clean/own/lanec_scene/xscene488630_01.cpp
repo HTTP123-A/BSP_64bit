@@ -803,6 +803,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::app::STL_UninitializedCopy_0049E450), "lanec_scene", "STL_UninitializedCopy", GAME_CDECL(STL_UninitializedCopy)},
     {EXE_ROW(fn::other::STL_Vector_InsertN_VectorElements_0049F360), "lanec_scene", "STL_Vector_InsertN_VectorElements", GAME_MEMBER(STL_Vector_InsertN_VectorElements)},
 };
+extern "C" const x32::Fn k3a_0048F390 = GAME_MEMBER(STL_Tree_ConstructNode); extern "C" void k3_0048F390(x32::Cpu& c) { k3a_0048F390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00488630 = GAME_MEMBER(STL_Tree_Find); extern "C" void k3_00488630(x32::Cpu& c) { k3a_00488630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048C6A0 = GAME_MEMBER(LayeredEntity_GetLayerMember); extern "C" void k3_0048C6A0(x32::Cpu& c) { k3a_0048C6A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048D010 = GAME_MEMBER(function_48D010); extern "C" void k3_0048D010(x32::Cpu& c) { k3a_0048D010(c); }   // K3 direct target

@@ -1,5 +1,6 @@
 // scoring_combat.cpp - what a hit, a lost unit and a broken part bring to the scores, badges and achievements of a player.
 #include "scoring.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 namespace {
@@ -199,6 +200,7 @@ x32::Rep rows[] = {
     {0x915F20, "mission_scoring_combat", "Scoring::recordHit", GAME_METHOD(&Scoring::recordHit)},
     {0x913D80, "mission_scoring_combat", "Scoring::recordFailure", GAME_METHOD(&Scoring::recordFailure)},
 };
+extern "C" const x32::Fn k3a_00913D80 = GAME_METHOD(&Scoring::recordFailure); extern "C" void k3_00913D80(x32::Cpu& c) { k3a_00913D80(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

@@ -152,6 +152,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::callLua), "auto_script", "MissionLuaHost_CallNamedThreadSafe", GAME_MEMBER(MissionLuaHost_CallNamedThreadSafe)},
     {EXE_ROW(fn::script::call_queue_destroy), "auto_script", "call_queue_destroy", GAME_MEMBER(call_queue_destroy)},
 };
+extern "C" const x32::Fn k3a_00887E50 = GAME_MEMBER(MissionLuaHost_CallNamedThreadSafe); extern "C" void k3_00887E50(x32::Cpu& c) { k3a_00887E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00887D90 = GAME_MEMBER(MissionLuaCallQueue_Clear); extern "C" void k3_00887D90(x32::Cpu& c) { k3a_00887D90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

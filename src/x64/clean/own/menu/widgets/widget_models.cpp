@@ -1,5 +1,6 @@
 // widget_models.cpp - what a widget needs to be drawn: nodes, meshes and materials of texts and their cursor, the model of a model widget, the pictures of a frame.
 #include "text_parts.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
 namespace {
@@ -125,3 +126,5 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu
+extern "C" const x32::Fn k3a_00AB8530 = &x32::FnT<decltype(&::menu::ensureSections)>::adapt<x32::CC_THISCALL, &::menu::ensureSections>; extern "C" void k3_00AB8530(x32::Cpu& c) { k3a_00AB8530(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00ACCB90 = &x32::FnT<decltype(&::menu::loadModel)>::adapt<x32::CC_THISCALL, &::menu::loadModel>; extern "C" void k3_00ACCB90(x32::Cpu& c) { k3a_00ACCB90(c); }   // K3 direct target (batch 6: adapter of this module)

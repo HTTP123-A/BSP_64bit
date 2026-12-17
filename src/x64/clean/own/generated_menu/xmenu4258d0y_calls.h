@@ -20,9 +20,9 @@ inline s32 fopen(Word a1, Word a2) { return call<s32>(game::exe::fn::mission::op
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 ClockTimestamp_AddInto(Word self, Word a1, Word a2) { return callVia<s32>(k3_004256F0, game::exe::fn::app::BSP_ClockTimestamp_AddInto, self, {a1, a2}); }
 inline bool ClockTimestamp_Less(Word self, Word a1) { return callVia<bool>(k3_00425780, game::exe::fn::app::BSP_ClockTimestamp_Less, self, {a1}); }
-inline float HudUnitPickScreen_ScreenCentreDistanceSq(Word a1) { return callFloat(game::exe::fn::hud::BSP_HudUnitPickScreen_ScreenCentreDistanceSq, 0, {a1}); }
-inline bool HudUnitPick_UnitInLineOfSight(Word a1) { return call<bool>(game::exe::fn::entity::isInSight, 0, {a1}); }
+inline float HudUnitPickScreen_ScreenCentreDistanceSq(Word a1) { return callFloatVia(k3_00522050, game::exe::fn::hud::BSP_HudUnitPickScreen_ScreenCentreDistanceSq, 0, {a1}); }
+inline bool HudUnitPick_UnitInLineOfSight(Word a1) { return callVia<bool>(k3_005220C0, game::exe::fn::entity::isInSight, 0, {a1}); }
 inline Object_5* HudUnitPick_AttackMoveColour(Word a1, Word a2) { return callVia<Object_5*>(k3_00522680, game::exe::fn::ai::BSP_HudUnitPick_AttackMoveColour, 0, {a1, a2}); }
-inline bool Unit_SensorsDetectUnit(Word self, Word edx_, Word a1) { return callRegisters<bool>(game::exe::fn::other::BSP_Unit_SensorsDetectUnit, self, edx_, {a1}); }
+inline bool Unit_SensorsDetectUnit(Word self, Word edx_, Word a1) { return callRegistersVia<bool>(k3_00804350, game::exe::fn::other::BSP_Unit_SensorsDetectUnit, self, edx_, {a1}); }
 }
 }

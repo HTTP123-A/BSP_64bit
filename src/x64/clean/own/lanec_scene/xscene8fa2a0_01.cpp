@@ -809,3 +809,4 @@ extern "C" const x32::Fn k3a_00BCCD40 = GAME_REGISTERS(function_BCCD40); extern 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00BCC720 = &::game::xscene8fa2a0::enter_BCC720; extern "C" void k3_00BCC720(x32::Cpu& c) { k3a_00BCC720(c); }   // K3 direct target (batch 6: adapter of this module)

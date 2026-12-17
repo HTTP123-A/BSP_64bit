@@ -536,7 +536,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00416270 = GAME_STDCALL(AvoidZoneOutline_WalkToCircle); extern "C" void k3_00416270(x32::Cpu& c) { k3a_00416270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004167C0 = GAME_MEMBER(AvoidZone_ClearOwnedCornerRecords); extern "C" void k3_004167C0(x32::Cpu& c) { k3a_004167C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00416CD0 = GAME_MEMBER(AvoidZone_SegmentKeepsOut); extern "C" void k3_00416CD0(x32::Cpu& c) { k3a_00416CD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00416DD0 = GAME_MEMBER(AvoidZone_SegmentHit); extern "C" void k3_00416DD0(x32::Cpu& c) { k3a_00416DD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00417580 = GAME_MEMBER(AvoidZone_PushPointOutside); extern "C" void k3_00417580(x32::Cpu& c) { k3a_00417580(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00417630 = GAME_MEMBER(AvoidZone_SelectSegmentRunsInBox); extern "C" void k3_00417630(x32::Cpu& c) { k3a_00417630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004178F0 = GAME_MEMBER(AvoidZoneGroup_ZoneContainingPoint); extern "C" void k3_004178F0(x32::Cpu& c) { k3a_004178F0(c); }   // K3 direct target

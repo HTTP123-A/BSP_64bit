@@ -165,7 +165,6 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00C31F40 = GAME_MEMBER(function_C31F40); extern "C" void k3_00C31F40(x32::Cpu& c) { k3a_00C31F40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00C336C0 = GAME_MEMBER(function_C336C0); extern "C" void k3_00C336C0(x32::Cpu& c) { k3a_00C336C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00C43EA0 = GAME_MEMBER(function_C43EA0); extern "C" void k3_00C43EA0(x32::Cpu& c) { k3a_00C43EA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

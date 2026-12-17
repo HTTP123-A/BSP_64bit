@@ -1119,6 +1119,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_BrainRecordConstruct), "auto_ai", "ShipAi_BrainRecordConstruct", GAME_MEMBER(ShipAi_BrainRecordConstruct)},
     {EXE_ROW(fn::ships::BSP_ShipAi_BrainConstruct), "auto_ai", "ShipAi_BrainConstruct", GAME_MEMBER(ShipAi_BrainConstruct)},
 };
+extern "C" const x32::Fn k3a_009ECA20 = GAME_MEMBER(ShipAi_SelectNavigationLayer); extern "C" void k3_009ECA20(x32::Cpu& c) { k3a_009ECA20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009EF230 = GAME_MEMBER(ShipAi_RefreshObstacleSectors); extern "C" void k3_009EF230(x32::Cpu& c) { k3a_009EF230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009F0100 = GAME_MEMBER(ShipAi_OrderTailNeighbourPass); extern "C" void k3_009F0100(x32::Cpu& c) { k3a_009F0100(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009F39C0 = GAME_MEMBER(ShipAi_BrainConstruct); extern "C" void k3_009F39C0(x32::Cpu& c) { k3a_009F39C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EC770 = GAME_MEMBER(ShipAi_ObstacleSideAccepted); extern "C" void k3_009EC770(x32::Cpu& c) { k3a_009EC770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EC7C0 = GAME_MEMBER(UnitBot_ComputeThrottleCeiling); extern "C" void k3_009EC7C0(x32::Cpu& c) { k3a_009EC7C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009ED3E0 = GAME_MEMBER(ShipAi_RefreshPathPlan); extern "C" void k3_009ED3E0(x32::Cpu& c) { k3a_009ED3E0(c); }   // K3 direct target

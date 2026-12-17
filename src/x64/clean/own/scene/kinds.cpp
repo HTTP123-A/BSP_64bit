@@ -1,5 +1,6 @@
 // kinds.cpp - the class of a game object: which kinds it counts as, its name, the lists of the world it stands in, and the ends of simple objects. One body each; the classes are in kind_rows.inc.
 #include "../shared/memory.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../shared/containers.h"
 #include "game_calls.h"
 #include "../weapons/object_kinds.h"   // the numbers of the kinds (one table for weapons and scene)
@@ -66,3 +67,6 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game
+extern "C" const x32::Fn k3a_007B1BD0 = &x32::FnT<decltype(&::game::endAsBase<13652952,8067712>)>::adapt<x32::CC_THISCALL, &::game::endAsBase<13652952,8067712>>; extern "C" void k3_007B1BD0(x32::Cpu& c) { k3a_007B1BD0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00928560 = &x32::FnT<decltype(&::game::enterLists<0,36>)>::adapt<x32::CC_THISCALL, &::game::enterLists<0,36>>; extern "C" void k3_00928560(x32::Cpu& c) { k3a_00928560(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0093CC80 = &x32::FnT<decltype(&::game::endAsBase<13735716,9686048>)>::adapt<x32::CC_THISCALL, &::game::endAsBase<13735716,9686048>>; extern "C" void k3_0093CC80(x32::Cpu& c) { k3a_0093CC80(c); }   // K3 direct target (batch 6: adapter of this module)

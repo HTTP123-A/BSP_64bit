@@ -22,9 +22,9 @@ inline s32& g_109CE90 = global<s32>(game::exe::var::singleton::keptAt3);
 namespace exe {
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 strchr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strchr, 0, {a1, a2}); }
-inline s32 function_BFAE6B(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_BFAE6B, 0, {a1, a2, a3}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 strchr(Word a1, Word a2) { return callVia<s32>(k3_00BF86F0, game::exe::fn::other::strchr, 0, {a1, a2}); }
+inline s32 function_BFAE6B(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BFAE6B, game::exe::fn::other::fn_BFAE6B, 0, {a1, a2, a3}); }
 inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
 inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
 inline Object_7* SceneNodeList_ChildAt(Word self, Word a1) { return callVia<Object_7*>(k3_00467F30, game::exe::fn::other::BSP_SceneNodeList_ChildAt, self, {a1}); }
@@ -33,8 +33,8 @@ inline s32 function_781260(Word self, Word a1) { return callVia<s32>(k3_00781260
 inline s32 ThinkRecordCopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00923ED0, game::exe::fn::other::BSP_ThinkRecordCopyConstruct, self, {a1}); }
 inline Object_15* WeakHandlePool_AllocateSlot(Word self) { return callVia<Object_15*>(k3_009242F0, game::exe::fn::other::BSP_WeakHandlePool_AllocateSlot, self); }
 inline s32 WeakHandlePool_ReturnSlot(Word self, Word a1) { return callVia<s32>(k3_00924420, game::exe::fn::other::BSP_WeakHandlePool_ReturnSlot, self, {a1}); }
-inline Object_13* WeakOwner_GetMutex(Word self) { return call<Object_13*>(game::exe::fn::other::BSP_WeakOwner_GetMutex, self); }
-inline Object_19* PendingEntityLock_Get(Word self) { return call<Object_19*>(game::exe::fn::other::BSP_PendingEntityLock_Get, self); }
+inline Object_13* WeakOwner_GetMutex(Word self) { return callVia<Object_13*>(k3_00924480, game::exe::fn::other::BSP_WeakOwner_GetMutex, self); }
+inline Object_19* PendingEntityLock_Get(Word self) { return callVia<Object_19*>(k3_009248D0, game::exe::fn::other::BSP_PendingEntityLock_Get, self); }
 inline Object_7* SceneNode_FindByQualifiedName(Word self, Word a1, Word a2) { return callVia<Object_7*>(k3_009251F0, game::exe::fn::other::BSP_SceneNode_FindByQualifiedName, self, {a1, a2}); }
 }
 }

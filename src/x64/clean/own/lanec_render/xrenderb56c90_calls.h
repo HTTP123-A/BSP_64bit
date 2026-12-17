@@ -10,9 +10,9 @@ constexpr u32 kTable_MshdShader = game::exe::var::rdata::rdata_D62200;   // tabl
 constexpr u32 kTable_MshdVersion = game::exe::var::rdata::rdata_D62264;   // table of functions
 namespace exe {
 inline s32 RendererCapabilities_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::render::BSP_RendererCapabilities_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 MshdLayerPointers_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_MshdLayerPointers_Resize, self, {a1}); }
-inline s32 MshdRenderModePointers_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_MshdRenderModePointers_Resize, self, {a1}); }
-inline s32 MshdLodPhasePointers_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::models::BSP_MshdLodPhasePointers_Resize, self, {a1}); }
+inline s32 MshdLayerPointers_Resize(Word self, Word a1) { return callVia<s32>(k3_00B56380, game::exe::fn::other::BSP_MshdLayerPointers_Resize, self, {a1}); }
+inline s32 MshdRenderModePointers_Resize(Word self, Word a1) { return callVia<s32>(k3_00B563D0, game::exe::fn::render::BSP_MshdRenderModePointers_Resize, self, {a1}); }
+inline s32 MshdLodPhasePointers_Resize(Word self, Word a1) { return callVia<s32>(k3_00B56470, game::exe::fn::models::BSP_MshdLodPhasePointers_Resize, self, {a1}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 }

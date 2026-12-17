@@ -17,7 +17,7 @@ namespace exe {
 inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
 inline bool LuaReader_HasKey(Word self, Word a1, Word a2) { return callVia<bool>(k3_00BD5EB0, game::exe::fn::script::BSP_LuaReader_HasKey, self, {a1, a2}); }
 inline s32 LuaReader_ReadField(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BD6830, game::exe::fn::saved::readField, self, {a1, a2, a3, a4}); }
-inline s32 LuaReader_LeaveKeyThunk(Word self) { return call<s32>(game::exe::fn::saved::leaveKey, self); }
+inline s32 LuaReader_LeaveKeyThunk(Word self) { return callVia<s32>(k3_00BD7A20, game::exe::fn::saved::leaveKey, self); }
 inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BD8E20, game::exe::fn::saved::enterKey, self, {a1, a2}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
@@ -29,7 +29,7 @@ inline s32 StationaryProp_Destruct(Word self, Word ebx_) { return callWith<s32>(
 inline s32 UnitRepairZoneSlot_Load(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00809BC0, game::exe::fn::other::BSP_UnitRepairZoneSlot_Load, self, {a1, a2, a3}); }
 inline s32 WeaponDirector_VisitEnables(Word self, Word a1) { return callVia<s32>(k3_00836510, game::exe::fn::weapons::BSP_WeaponDirector_VisitEnables, self, {a1}); }
 inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, game::exe::fn::saved::data, self, {a1}); }
-inline s32 Unit_ReadCommonLuaProperties(Word self) { return call<s32>(game::exe::fn::planes::readUnitProperties, self); }
+inline s32 Unit_ReadCommonLuaProperties(Word self) { return callVia<s32>(k3_0095E5B0, game::exe::fn::planes::readUnitProperties, self); }
 inline s32 VehicleClass_DestructBase(Word self) { return callVia<s32>(k3_0095F1C0, game::exe::fn::other::BSP_VehicleClass_DestructBase, self); }
 }
 }

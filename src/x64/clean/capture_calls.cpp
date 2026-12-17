@@ -6,8 +6,11 @@
 //   | bytes=N (bytes kept of each object an argument points to, default 512) | depth=N (pointer levels followed, default 2) | objects=N (per call, default 48)
 //   | mb=N (file size limit, default 512) | g ADDRESS LENGTH (a global range kept with every call)
 //   | budget=P (at most P % of wall time capturing, default 4) | skipfile=PATH (addresses never captured, e.g. fault sim's certified/tested list)
+//   | reads=KB (17.12: file bytes kept per captured call, default 256, 0 = off): every synchronous ReadFile the call makes (in nested calls too)
 // Output boot\captures\cap_<pid>.bin, records "CAP1": va, thread, eax..edi, x87 control word, 32 stack words from esp, the objects before the call
 // (address, length, bytes); then "POST": eax, edx and the same objects after the call (what the row wrote). A row never sampled = one more reason to fly it.
+// 17.12: if the call read files, then "RDF1": va, count, and per read in call order: guest handle, u64 file offset before the read, bytes asked,
+// bytes got, bytes kept (<= got; the reads=KB budget of the call cut it), the kept bytes. The judge (ORA_CAPTURE) gives them back in the same order.
 // Same thunk idea as count_calls.cpp (one piece of code in front of each row); a thread inside a capture does not capture again.
 #include "clean.h"
 #include "../runtime/quit.h"
@@ -26,8 +29,21 @@
 #include "capture_probe.h"
 namespace x32 {
 Rep* rep_list(); bool rep_on(const char* module, u32 va);
+extern bool (*g_read_watch)(); extern void (*g_read_note)(u32 handle, u64 offset, const void* bytes, u32 asked, u32 got);   // imports/imp_kernel32_file.cpp
 namespace {
 struct Row { u32 va; volatile LONG left; Fn old; Fn thunk; volatile LONG unwrapped; };
+// ---- file reads of a captured call (17.12): imports/imp_kernel32_file.cpp ReadFile calls g_read_note while g_read_watch() is true on its thread.
+// A stack: a captured call can run inside another captured call (the thunk lets nested rows capture); a read belongs to every open level.
+struct Reads { std::string b; u32 count = 0, kept = 0; bool cut = false; };
+u32 g_read_kb = 256; volatile LONG64 g_read_bytes = 0, g_read_cut = 0; thread_local std::vector<Reads*> t_reads;
+bool read_watch() { return !t_reads.empty(); }
+void read_note(u32 handle, u64 offset, const void* bytes, u32 asked, u32 got) {
+    for (Reads* r : t_reads) {
+        const u32 room = g_read_kb * 1024u > r->kept ? g_read_kb * 1024u - r->kept : 0u, keep = std::min(got, room); if (keep < got && !r->cut) { r->cut = true; InterlockedIncrement64(&g_read_cut); }
+        const u32 h[2] = {handle, (u32)offset}, t[4] = {(u32)(offset >> 32), asked, got, keep}; r->b.append((const char*)h, 8); r->b.append((const char*)t, 16); r->b.append((const char*)bytes, keep);
+        ++r->count; r->kept += keep; InterlockedAdd64(&g_read_bytes, keep);
+    }
+}
 std::vector<Row> g_rows; u32 g_bytes = 512, g_depth = 2, g_objects = 48; u64 g_limit = 512ull << 20; volatile LONG64 g_written = 0;
 std::vector<std::pair<u32, u32>> g_globals; SRWLOCK g_lock = SRWLOCK_INIT; FILE* g_out = nullptr; thread_local bool t_busy = false;
 // B10.21 (16.12): the first version read through __try; the runtime's VECTORED handler sees the access violation first (before any __try frame) and stops the
@@ -167,9 +183,12 @@ void capture(Cpu& c, u64 idx) {
     const u32 head[2] = {0x31504143u, r.va}; const u32 tid = GetCurrentThreadId(); put(head, 8, b); put(&tid, 4, b); put(&c.eax, 32, b);
     const u16 cw = c.cw, n = (u16)L.size(); put(&cw, 2, b); put(&n, 2, b); put(st, sizeof st, b);
     for (auto& o : L) { put(&o.at, 4, b); put(&o.len, 4, b); put(o.pre.data(), o.len, b); }
+    Reads rd; struct Pop { bool on; ~Pop() { if (on) t_reads.pop_back(); } } pop_{g_read_kb != 0}; if (pop_.on) t_reads.push_back(&rd);   // popped also if the call unwinds
     const LONG64 t1 = now_qpc(); t_busy = false; r.old(c); t_busy = true; const LONG64 t2 = now_qpc();
+    if (pop_.on) { t_reads.pop_back(); pop_.on = false; }
     const u32 post[3] = {0x54534F50u, c.eax, c.edx}; put(post, 12, b); t_nrc = 0;
     for (auto& o : L) { std::vector<u8> now(o.len); if (!copy_guest(now.data(), o.at, o.len)) now = o.pre; put(now.data(), o.len, b); }
+    if (rd.count) { const u32 h[3] = {0x31464452u, r.va, rd.count}; put(h, 12, b); b += rd.b; }   // "RDF1": the files the call read
     InterlockedAdd64(&g_written, (LONG64)b.size());
     AcquireSRWLockExclusive(&g_qlock); g_queue.push_back(std::move(b)); ReleaseSRWLockExclusive(&g_qlock); WakeConditionVariable(&g_qcv);
     const LONG64 cost = (t1 - t0) + (now_qpc() - t2); InterlockedAdd64(&g_win_spent, cost); InterlockedAdd64(&g_spent, cost); InterlockedIncrement64(&g_taken); t_busy = false;
@@ -178,8 +197,8 @@ void capture(Cpu& c, u64 idx) {
 void stop_capture() {
     InterlockedExchange(&g_stop, 1); WakeConditionVariable(&g_qcv); if (g_writer) WaitForSingleObject(g_writer, 1500);
     AcquireSRWLockExclusive(&g_lock); if (g_out) { fclose(g_out); g_out = nullptr; } ReleaseSRWLockExclusive(&g_lock);
-    glog("capture of calls: %lld calls taken, %.0f ms capturing (budget %u %%), %lld skipped over budget, %lld rows unwrapped of %zu, %lld MB",
-         g_taken, g_qpf ? 1000.0 * g_spent / g_qpf : 0.0, g_budget, g_over, g_unwrapped, g_rows.size(), g_written >> 20);
+    glog("capture of calls: %lld calls taken, %.0f ms capturing (budget %u %%), %lld skipped over budget, %lld rows unwrapped of %zu, %lld MB; file reads kept %lld KB (%lld calls cut at reads=%u KB)",
+         g_taken, g_qpf ? 1000.0 * g_spent / g_qpf : 0.0, g_budget, g_over, g_unwrapped, g_rows.size(), g_written >> 20, g_read_bytes >> 10, g_read_cut, g_read_kb);
 }
 }
 void capture_calls_install() {
@@ -190,7 +209,7 @@ void capture_calls_install() {
         if (s.rfind("per=", 0) == 0) per = (u32)atoi(s.c_str() + 4); else if (s.rfind("bytes=", 0) == 0) g_bytes = (u32)atoi(s.c_str() + 6) & ~3u;
         else if (s.rfind("depth=", 0) == 0) g_depth = (u32)atoi(s.c_str() + 6); else if (s.rfind("objects=", 0) == 0) g_objects = (u32)atoi(s.c_str() + 8);
         else if (s.rfind("mb=", 0) == 0) g_limit = (u64)atoi(s.c_str() + 3) << 20;
-        else if (s.rfind("budget=", 0) == 0) g_budget = (u32)atoi(s.c_str() + 7);
+        else if (s.rfind("budget=", 0) == 0) g_budget = (u32)atoi(s.c_str() + 7); else if (s.rfind("reads=", 0) == 0) g_read_kb = (u32)atoi(s.c_str() + 6);
         else if (s.rfind("skipfile=", 0) == 0) { if (FILE* k = _fsopen(s.c_str() + 9, "r", 0x40)) { char l[256]; while (fgets(l, sizeof l, k)) { char a8[9] = {}; if (sscanf_s(l, "%8[0-9A-Fa-f]", a8, 9u) == 1 && strlen(a8) == 8) { for (char& ch : a8) ch = (char)toupper(ch); skip.insert(a8); } } fclose(k); } }
         else if (s == "snapshot=1") g_snap = 1; else if (s == "snapshot_mode=thread") g_snap_atomic = 0; else if (s == "snapshot_mode=atomic") g_snap_atomic = 1; else if (s.rfind("snapshot_after=", 0) == 0) g_snap_after = (float)atof(s.c_str() + 15); else if (s.rfind("snapshot_mb=", 0) == 0) g_snap_limit = (u64)atoi(s.c_str() + 12) << 20;
         else if (s == "start=boot") g_start = 0; else if (s == "start=mission") g_start = 1.0f; else if (s.rfind("start=", 0) == 0) g_start = 1.0f + (float)atof(s.c_str() + 6);   // start=N: N s into the mission
@@ -214,6 +233,7 @@ void capture_calls_install() {
     g_out = _fsopen(name, "wb", 0x20); if (!g_out) { glog("capture of calls: cannot write %s", name); return; }
     setvbuf(g_out, nullptr, _IOFBF, 4 << 20); { LARGE_INTEGER q; QueryPerformanceFrequency(&q); g_qpf = q.QuadPart; } g_win_start = now_qpc();
     g_writer = CreateThread(nullptr, 0, writer_thread, nullptr, 0, nullptr);
+    if (g_read_kb) { g_read_note = read_note; g_read_watch = read_watch; }   // set before any row is wrapped
     struct Thunk { u8 code[24]; };
     auto* const page = (Thunk*)VirtualAlloc(nullptr, list.size() * sizeof(Thunk), MEM_RESERVE | MEM_COMMIT, PAGE_EXECUTE_READWRITE); if (!page) { glog("capture of calls: no memory"); return; }
     g_rows.reserve(list.size()); const u64 to = (u64)&capture;

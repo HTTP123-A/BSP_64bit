@@ -23,9 +23,9 @@ inline s32& g_109DB74 = global<s32>(game::exe::var::data::data_109DB74);
 inline u8& g_109DB80 = global<u8>(game::exe::var::data::data_109DB80);
 namespace exe {
 inline Object_6* Event_Create(Word self) { return callVia<Object_6*>(k3_00BD1970, game::exe::fn::other::BSP_Event_Create, self); }
-inline s32 RandomThreads_RegisterCurrent() { return call<s32>(game::exe::fn::shared::threadBegins, 0); }
+inline s32 RandomThreads_RegisterCurrent() { return callVia<s32>(k3_00BD2FE0, game::exe::fn::shared::threadBegins, 0); }
 inline s32 RandomThreads_UnregisterCurrent() { return callVia<s32>(k3_00BD3050, game::exe::fn::shared::threadEnds, 0); }
-inline s32 FrameJobPool_CreateWorkers(Word self, Word a1) { return call<s32>(game::exe::fn::app::BSP_FrameJobPool_CreateWorkers, self, {a1}); }
+inline s32 FrameJobPool_CreateWorkers(Word self, Word a1) { return callVia<s32>(k3_00BE2C70, game::exe::fn::app::BSP_FrameJobPool_CreateWorkers, self, {a1}); }
 inline s32 FrameJobPool_StopWorkers(Word self) { return callVia<s32>(k3_00BE2DA0, game::exe::fn::app::BSP_FrameJobPool_StopWorkers, self); }
 inline s32 FrameJobPool_ReadProcessorEnvironment() { return callVia<s32>(k3_00BE4800, game::exe::fn::app::BSP_FrameJobPool_ReadProcessorEnvironment, 0); }
 inline Object_3* operator_new(Word a1) { return call<Object_3*>(game::exe::fn::memory::takeBytes, 0, {a1}); }

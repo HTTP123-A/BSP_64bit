@@ -601,6 +601,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::app::STL_UninitializedFillN24_0082A280), "lanec_physics", "STL_UninitializedFillN24", GAME_REGISTERS(STL_UninitializedFillN24)},
     {EXE_ROW(fn::other::BSP_StructuredNodeHandle_SkipU32), "lanec_physics", "StructuredNodeHandle_SkipU32", GAME_MEMBER(StructuredNodeHandle_SkipU32)},
 };
+extern "C" const x32::Fn k3a_00408340 = GAME_STDCALL(DYN_EdgeHashMap_Clear); extern "C" void k3_00408340(x32::Cpu& c) { k3a_00408340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004857F0 = GAME_STDCALL(function_4857F0); extern "C" void k3_004857F0(x32::Cpu& c) { k3a_004857F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055A3A0 = GAME_REGISTERS(STL_StringVectorRange_Destroy); extern "C" void k3_0055A3A0(x32::Cpu& c) { k3a_0055A3A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055B520 = GAME_MEMBER(STL_InputDevice_ConstructEmpty); extern "C" void k3_0055B520(x32::Cpu& c) { k3a_0055B520(c); }   // K3 direct target

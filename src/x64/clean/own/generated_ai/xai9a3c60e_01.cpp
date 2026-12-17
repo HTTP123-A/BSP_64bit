@@ -381,8 +381,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproachDepthCharge_ConstructWithStates), "auto_ai", "BotApproachDepthCharge_ConstructWithStates", GAME_MEMBER(BotApproachDepthCharge_ConstructWithStates)},
     {EXE_ROW(fn::ai::BSP_BotTaskDepthCharge_ConstructApproachBlockFro), "auto_ai", "BotTaskDepthCharge_ConstructApproachBlockFromStream", GAME_MEMBER(BotTaskDepthCharge_ConstructApproachBlockFromStream)},
 };
+extern "C" const x32::Fn k3a_009A3CF0 = GAME_MEMBER(BotStateDepthChargeGoAway_Heading); extern "C" void k3_009A3CF0(x32::Cpu& c) { k3a_009A3CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009A5000 = GAME_MEMBER(BotTaskDepthCharge_ConstructApproachBlockFromStream); extern "C" void k3_009A5000(x32::Cpu& c) { k3a_009A5000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A4DC0 = GAME_MEMBER(BotApproachDepthCharge_ConstructWithStates); extern "C" void k3_009A4DC0(x32::Cpu& c) { k3a_009A4DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009A3FA0 = GAME_MEMBER(BotApproachDepthCharge_InReleaseWindow); extern "C" void k3_009A3FA0(x32::Cpu& c) { k3a_009A3FA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009A4680 = &::game::xai9a3c60e::enter_9A4680; extern "C" void k3_009A4680(x32::Cpu& c) { k3a_009A4680(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -253,3 +253,4 @@ extern "C" const x32::Fn k3a_00A788A0 = GAME_MEMBER(MusicDirector_SetLevel); ext
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A78620 = &::game::xsounda782e0e::enter_A78620; extern "C" void k3_00A78620(x32::Cpu& c) { k3a_00A78620(c); }   // K3 direct target (batch 6: adapter of this module)

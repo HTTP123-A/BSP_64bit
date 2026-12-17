@@ -167,3 +167,4 @@ extern "C" const x32::Fn k3a_0080E190 = GAME_MEMBER(UnitOrderRing_SetWriteSlotPa
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007C2610 = &::game::xai7b80a0e::enter_7C2610; extern "C" void k3_007C2610(x32::Cpu& c) { k3a_007C2610(c); }   // K3 direct target (batch 6: adapter of this module)

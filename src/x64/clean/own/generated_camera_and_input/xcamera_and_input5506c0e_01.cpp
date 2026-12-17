@@ -242,6 +242,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_IdleCameraShotVector_Tidy_00550f70), "auto_camera_and_input", "IdleCameraShotVector_Tidy_550F70", GAME_MEMBER(IdleCameraShotVector_Tidy_550F70)},
     {EXE_ROW(fn::camera::BSP_IdleCameraShotVector_InsertN), "auto_camera_and_input", "IdleCameraShotVector_InsertN", GAME_MEMBER(IdleCameraShotVector_InsertN)},
 };
+extern "C" const x32::Fn k3a_00550EF0 = GAME_MEMBER(IdleCameraShotVector_Tidy_550EF0); extern "C" void k3_00550EF0(x32::Cpu& c) { k3a_00550EF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00550FC0 = GAME_MEMBER(IdleCameraShotVector_InsertN); extern "C" void k3_00550FC0(x32::Cpu& c) { k3a_00550FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005506C0 = GAME_MEMBER(IdleCameraShot_Assign); extern "C" void k3_005506C0(x32::Cpu& c) { k3a_005506C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005507E0 = GAME_MEMBER(IdleCameraShot_CopyConstruct); extern "C" void k3_005507E0(x32::Cpu& c) { k3a_005507E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005508A0 = GAME_CDECL(TMPL_IdleCameraShot_Copy); extern "C" void k3_005508A0(x32::Cpu& c) { k3a_005508A0(c); }   // K3 direct target

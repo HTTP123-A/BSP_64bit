@@ -325,6 +325,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderBinaryCache_LoadRecords), "auto_render", "ShaderBinaryCache_LoadRecords", GAME_MEMBER(ShaderBinaryCache_LoadRecords)},
     {EXE_ROW(fn::render::BSP_ShaderBuilder_ConstructNativeStorage), "auto_render", "ShaderBuilder_ConstructNativeStorage", GAME_MEMBER(ShaderBuilder_ConstructNativeStorage)},
 };
+extern "C" const x32::Fn k3a_00B34920 = GAME_STDCALL(ShaderBuilder_ApplyDescriptorRenderStates); extern "C" void k3_00B34920(x32::Cpu& c) { k3a_00B34920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B34F20 = GAME_MEMBER(ShaderSource_AppendCStringLine); extern "C" void k3_00B34F20(x32::Cpu& c) { k3a_00B34F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B34E20 = GAME_MEMBER(ShaderField_ConstructNamed); extern "C" void k3_00B34E20(x32::Cpu& c) { k3a_00B34E20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B34E90 = GAME_MEMBER(ShaderField_ConstructComponentSwizzle); extern "C" void k3_00B34E90(x32::Cpu& c) { k3a_00B34E90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B35030 = GAME_MEMBER(ShaderSource_AppendStringLine); extern "C" void k3_00B35030(x32::Cpu& c) { k3a_00B35030(c); }   // K3 direct target
@@ -334,3 +336,4 @@ extern "C" const x32::Fn k3a_00B354D0 = GAME_MEMBER(ShaderBuilder_ConstructNativ
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00B34AA0 = &::game::xrenderb34920e::enter_B34AA0; extern "C" void k3_00B34AA0(x32::Cpu& c) { k3a_00B34AA0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -16,6 +16,6 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 TMPL_DList_EraseNode(Word self, Word a1) { return callVia<s32>(k3_00522B70, game::exe::fn::other::TMPL_DList_EraseNode_00522b70, self, {a1}); }
 inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct, self); }
-inline s32 UnitVehicleBase_Destruct(Word self) { return call<s32>(game::exe::fn::unitLife::destructShip, self); }
+inline s32 UnitVehicleBase_Destruct(Word self) { return callVia<s32>(k3_0081F3A0, game::exe::fn::unitLife::destructShip, self); }
 }
 }

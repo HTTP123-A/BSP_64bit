@@ -844,3 +844,4 @@ extern "C" const x32::Fn k3a_007C9290 = GAME_MEMBER(PlaneEngineEffectVector_Resi
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007BC4E0 = &::game::xeffects74d780e::enter_7BC4E0; extern "C" void k3_007BC4E0(x32::Cpu& c) { k3a_007BC4E0(c); }   // K3 direct target (batch 6: adapter of this module)

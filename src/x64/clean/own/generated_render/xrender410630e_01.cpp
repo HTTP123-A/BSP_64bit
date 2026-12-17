@@ -128,6 +128,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_StructuredReader_ReadRawBytesDebitActual), "auto_render", "StructuredReader_ReadRawBytesDebitActual", GAME_MEMBER(StructuredReader_ReadRawBytesDebitActual)},
     {EXE_ROW(fn::render::TextureSource_SetTime), "auto_render", "TextureSource_SetTime", GAME_MEMBER(TextureSource_SetTime)},
 };
+extern "C" const x32::Fn k3a_00BF02F0 = GAME_MEMBER(StructuredReader_ReadRawBytesDebitActual); extern "C" void k3_00BF02F0(x32::Cpu& c) { k3a_00BF02F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00410630 = GAME_MEMBER(ArchiveReaderRef_Destroy); extern "C" void k3_00410630(x32::Cpu& c) { k3a_00410630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEC3E0 = GAME_MEMBER(RenderEntryArray_ReallocateUnlessUsedCountMatches); extern "C" void k3_00BEC3E0(x32::Cpu& c) { k3a_00BEC3E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEC870 = GAME_MEMBER(RenderEntryCache_Construct); extern "C" void k3_00BEC870(x32::Cpu& c) { k3a_00BEC870(c); }   // K3 direct target

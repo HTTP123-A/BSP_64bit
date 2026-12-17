@@ -13,7 +13,7 @@ inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement
 inline Ref<s32>& g_109DBB4 = global<Ref<s32>>(game::exe::var::deleteSingleton::at3);
 namespace exe {
 inline s32 TerrainRenderObject_SetField3C_Provisional(Word self, Word a1) { return callVia<s32>(k3_00AD56C0, game::exe::fn::render::BSP_TerrainRenderObject_SetField3C_Provisional, self, {a1}); }
-inline s32 FoliageSystem_RemoveLandscape(Word self, Word a1) { return call<s32>(game::exe::fn::ocean::BSP_FoliageSystem_RemoveLandscape, self, {a1}); }
+inline s32 FoliageSystem_RemoveLandscape(Word self, Word a1) { return callVia<s32>(k3_00AD7B90, game::exe::fn::ocean::BSP_FoliageSystem_RemoveLandscape, self, {a1}); }
 inline bool Node_AccumulateModelBox(Word self, Word a1, Word a2) { return callVia<bool>(k3_00ADA420, game::exe::fn::models::BSP_Node_AccumulateModelBox, self, {a1, a2}); }
 inline s32 TerrainGridU16_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00ADAF50, game::exe::fn::ocean::BSP_TerrainGridU16_Resize, self, {a1, a2}); }
 inline s32 TerrainBlock_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AED9A0, game::exe::fn::ocean::BSP_TerrainBlock_ConstructBase, self, {a1, a2}); }
@@ -23,8 +23,8 @@ inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(
 inline s32* operator_new(Word a1) { return call<s32*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
-inline float Vector3f_Length(Word self) { return callFloat(game::exe::fn::other::BSP_Vector3f_Length, self); }
-inline s32 Aabb3_IncludePoint(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Aabb3_IncludePoint, self, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
+inline float Vector3f_Length(Word self) { return callFloatVia(k3_00419440, game::exe::fn::other::BSP_Vector3f_Length, self); }
+inline s32 Aabb3_IncludePoint(Word self, Word a1) { return callVia<s32>(k3_00427D10, game::exe::fn::other::BSP_Aabb3_IncludePoint, self, {a1}); }
 }
 }

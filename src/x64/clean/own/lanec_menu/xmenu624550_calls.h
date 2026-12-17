@@ -12,7 +12,7 @@ inline s32 STL_PopHeap_RewardsScoreRow_placed(Word self, Word edx_, Word a1, con
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 function_4D6790(Word self, Word a1) { return callVia<s32>(k3_004D6790, game::exe::fn::gui::addPage, self, {a1}); }
 inline s32 function_61C8E0(Word self) { return callVia<s32>(k3_0061C8E0, game::exe::fn::other::fn_61C8E0, self); }
 inline s32 function_61D270(Word self) { return callVia<s32>(k3_0061D270, game::exe::fn::other::fn_61D270, self); }

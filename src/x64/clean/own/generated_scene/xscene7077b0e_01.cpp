@@ -499,8 +499,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::FlagModel_ScalarDelete), "auto_scene", "FlagModel_ScalarDelete", GAME_MEMBER(FlagModel_ScalarDelete)},
     {EXE_ROW(fn::models::BSP_FlagModel_BuildGeometry), "auto_scene", "FlagModel_BuildGeometry", GAME_MEMBER(FlagModel_BuildGeometry)},
 };
+extern "C" const x32::Fn k3a_007077B0 = GAME_MEMBER(FishSchoolModel_RespawnFish); extern "C" void k3_007077B0(x32::Cpu& c) { k3a_007077B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00708D20 = GAME_MEMBER(FishSchoolModel_BuildGeometry); extern "C" void k3_00708D20(x32::Cpu& c) { k3a_00708D20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00709310 = GAME_MEMBER(FishSchoolModel_Init); extern "C" void k3_00709310(x32::Cpu& c) { k3a_00709310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007099C0 = GAME_MEMBER(NativeNode_SetHierarchyMask); extern "C" void k3_007099C0(x32::Cpu& c) { k3a_007099C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00709620 = &::game::xscene7077b0e::enter_709620; extern "C" void k3_00709620(x32::Cpu& c) { k3a_00709620(c); }   // K3 direct target (batch 6: adapter of this module)

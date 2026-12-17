@@ -294,6 +294,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::awardTracker::triggerForcedHint), "auto_script", "AwardTracker_TriggerForcedHint", GAME_MEMBER(AwardTracker_TriggerForcedHint)},
     {EXE_ROW(fn::script::BSP_Game_ClearMissionLuaGlobals), "auto_script", "Game_ClearMissionLuaGlobals", GAME_STDCALL(Game_ClearMissionLuaGlobals)},
 };
+extern "C" const x32::Fn k3a_00626C50 = GAME_STDCALL(LuaOptionTables_ApplyDefaultStrings); extern "C" void k3_00626C50(x32::Cpu& c) { k3a_00626C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006AD600 = GAME_STDCALL(Game_ClearMissionLuaGlobals); extern "C" void k3_006AD600(x32::Cpu& c) { k3a_006AD600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00647370 = GAME_STDCALL(function_647370); extern "C" void k3_00647370(x32::Cpu& c) { k3a_00647370(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -326,3 +326,4 @@ extern "C" const x32::Fn k3a_009CB650 = GAME_MEMBER(BotStateStrafeGoAway_ReplanP
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009CAD00 = &::game::xai9ca310e::enter_9CAD00; extern "C" void k3_009CAD00(x32::Cpu& c) { k3a_009CAD00(c); }   // K3 direct target (batch 6: adapter of this module)

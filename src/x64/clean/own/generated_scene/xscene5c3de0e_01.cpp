@@ -296,6 +296,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_5C9290), "auto_scene", "function_5C9290", GAME_STDCALL(function_5C9290)},
     {EXE_ROW(fn::scene::function_5C9370), "auto_scene", "function_5C9370", GAME_MEMBER(function_5C9370)},
 };
+extern "C" const x32::Fn k3a_005C3DE0 = GAME_MEMBER(MissionTree_AdvanceToNextMission); extern "C" void k3_005C3DE0(x32::Cpu& c) { k3a_005C3DE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C4390 = GAME_STDCALL(function_5C4390); extern "C" void k3_005C4390(x32::Cpu& c) { k3a_005C4390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C4400 = GAME_STDCALL(function_5C4400); extern "C" void k3_005C4400(x32::Cpu& c) { k3a_005C4400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C4660 = GAME_MEMBER(function_5C4660); extern "C" void k3_005C4660(x32::Cpu& c) { k3a_005C4660(c); }   // K3 direct target

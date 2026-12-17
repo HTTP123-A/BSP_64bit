@@ -644,6 +644,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_PowerupClassPair_Construct), "lanec_script", "STL_PowerupClassPair_Construct", GAME_MEMBER(STL_PowerupClassPair_Construct)},
     {s32(game::exe::fn::shared::fn_96D9F0), "lanec_script", "sub_96D9F0", enter_96D9F0},
 };
+extern "C" const x32::Fn k3a_0044CD80 = GAME_MEMBER(STL_MapNativeStringDword_ConstructNode); extern "C" void k3_0044CD80(x32::Cpu& c) { k3a_0044CD80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00469F50 = GAME_MEMBER(STL_Tree_ConstructNode); extern "C" void k3_00469F50(x32::Cpu& c) { k3a_00469F50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0055AF60 = GAME_MEMBER(STL_IntIntTreeTree_DestroySubtree_N20); extern "C" void k3_0055AF60(x32::Cpu& c) { k3a_0055AF60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005F6190 = GAME_MEMBER(STL_BitVector_Clear); extern "C" void k3_005F6190(x32::Cpu& c) { k3a_005F6190(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CD370 = GAME_REGISTERS(STL_UninitFillN); extern "C" void k3_007CD370(x32::Cpu& c) { k3a_007CD370(c); }   // K3 direct target
@@ -657,3 +659,4 @@ extern "C" const x32::Fn k3a_008E7C80 = GAME_MEMBER(STL_PowerupClassPair_Constru
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0096D9F0 = &::game::xscript43f880::enter_96D9F0; extern "C" void k3_0096D9F0(x32::Cpu& c) { k3a_0096D9F0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -407,3 +407,4 @@ extern "C" const x32::Fn k3a_004E7C00 = GAME_MEMBER(EnumNodePool_Allocate14h); e
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004E2770 = &::game::xscene4d6f70e::enter_4E2770; extern "C" void k3_004E2770(x32::Cpu& c) { k3a_004E2770(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -294,6 +294,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_ReceiveEndScene), "auto_network", "Session_ReceiveEndScene", GAME_MEMBER(Session_ReceiveEndScene)},
     {EXE_ROW(fn::network::BSP_Session_ClientSendLocalScore), "auto_network", "Session_ClientSendLocalScore", GAME_MEMBER(Session_ClientSendLocalScore)},
 };
+extern "C" const x32::Fn k3a_00772020 = GAME_MEMBER(Session_HostRelayChat); extern "C" void k3_00772020(x32::Cpu& c) { k3a_00772020(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00772170 = GAME_MEMBER(Session_SendChat); extern "C" void k3_00772170(x32::Cpu& c) { k3a_00772170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007722E0 = GAME_MEMBER(Session_ReceiveChat); extern "C" void k3_007722E0(x32::Cpu& c) { k3a_007722E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772390 = GAME_MEMBER(Session_BroadcastSceneIndex); extern "C" void k3_00772390(x32::Cpu& c) { k3a_00772390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772430 = GAME_MEMBER(Session_BroadcastSubScene); extern "C" void k3_00772430(x32::Cpu& c) { k3a_00772430(c); }   // K3 direct target
@@ -303,3 +305,5 @@ extern "C" const x32::Fn k3a_00772A40 = GAME_MEMBER(Session_ClientSendLocalScore
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00772330 = &::game::xnetwork772020e::enter_772330; extern "C" void k3_00772330(x32::Cpu& c) { k3a_00772330(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007724A0 = &::game::xnetwork772020e::enter_7724A0; extern "C" void k3_007724A0(x32::Cpu& c) { k3a_007724A0(c); }   // K3 direct target (batch 6: adapter of this module)

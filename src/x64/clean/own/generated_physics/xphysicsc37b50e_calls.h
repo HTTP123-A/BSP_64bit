@@ -15,7 +15,7 @@ inline s32 DYN_ProfileNode_DeleteTree(Word self) { return callVia<s32>(k3_00C354
 inline s32 DYN_ConvexHull_FindSupportVertex(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::render::DYN_ConvexHull_FindSupportVertex_00C358A0, {{&Cpu::eax, eax_}}, {a1, a2}); }
 inline s32 DYN_SAPProxy_AppendPair(Word esi_, Word a1) { return callWith<s32>(game::exe::fn::other::DYN_SAPProxy_AppendPair_00C37290, {{&Cpu::esi, esi_}}, {a1}); }
 inline Object_14* DYN_SAPProxy_FindPair(Word eax_, Word a1) { return callWith<Object_14*>(game::exe::fn::other::DYN_SAPProxy_FindPair_00C37300, {{&Cpu::eax, eax_}}, {a1}); }
-inline s32 DYN_TaskManager_Destroy(Word a1) { return call<s32>(game::exe::fn::ai::DYN_TaskManager_Destroy_00C40FF0, 0, {a1}); }
+inline s32 DYN_TaskManager_Destroy(Word a1) { return callVia<s32>(k3_00C40FF0, game::exe::fn::ai::DYN_TaskManager_Destroy_00C40FF0, 0, {a1}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 }
 }

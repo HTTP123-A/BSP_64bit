@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h735450_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h735450 {
 namespace {
@@ -17,3 +18,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00735450 = &::game::h735450::LocalizedMessage_Format; extern "C" void k3_00735450(x32::Cpu& c) { k3a_00735450(c); }   // K3 direct target (batch 6: adapter of this module)

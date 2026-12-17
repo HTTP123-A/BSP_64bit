@@ -316,6 +316,7 @@ x32::Rep rows[] = {
     {0xBA42A0, "ocean_under_water", "destructDust", GAME_MEMBER(destructDust)},
     {0xBA44F0, "ocean_under_water", "initializeDust", GAME_MEMBER(initializeDust)},
 };
+extern "C" const x32::Fn k3a_004C63E0 = GAME_MEMBER(constructSettings); extern "C" void k3_004C63E0(x32::Cpu& c) { k3a_004C63E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C62A0 = GAME_MEMBER(constructSettings); extern "C" void k3_004C62A0(x32::Cpu& c) { k3a_004C62A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

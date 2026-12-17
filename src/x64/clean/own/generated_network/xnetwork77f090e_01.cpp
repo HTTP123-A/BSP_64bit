@@ -329,6 +329,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_MultiScoreHolder_Destruct), "auto_network", "MultiScoreHolder_Destruct", GAME_MEMBER(MultiScoreHolder_Destruct)},
     {EXE_ROW(fn::network::NetTableSyncCreate_CreateEntity), "auto_network", "NetTableSyncCreate_CreateEntity", GAME_MEMBER(NetTableSyncCreate_CreateEntity)},
 };
+extern "C" const x32::Fn k3a_00780120 = GAME_MEMBER(Session_DispatchEntityMessage); extern "C" void k3_00780120(x32::Cpu& c) { k3a_00780120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077F5E0 = GAME_STDCALL(Replication_DrainChildQueues); extern "C" void k3_0077F5E0(x32::Cpu& c) { k3a_0077F5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00780C50 = GAME_MEMBER(MultiScoreHolder_Destruct); extern "C" void k3_00780C50(x32::Cpu& c) { k3a_00780C50(c); }   // K3 direct target
 const bool installed = install(rows);

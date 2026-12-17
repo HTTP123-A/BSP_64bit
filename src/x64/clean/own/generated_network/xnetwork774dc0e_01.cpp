@@ -359,6 +359,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_PumpStep), "auto_network", "Session_PumpStep", GAME_MEMBER(Session_PumpStep)},
     {EXE_ROW(fn::network::Multiplayer_Tick), "auto_network", "Multiplayer_Tick", GAME_MEMBER(Multiplayer_Tick)},
 };
+extern "C" const x32::Fn k3a_00774E30 = GAME_MEMBER(Session_SendLocalVoice); extern "C" void k3_00774E30(x32::Cpu& c) { k3a_00774E30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00778450 = GAME_MEMBER(Session_PumpStep); extern "C" void k3_00778450(x32::Cpu& c) { k3a_00778450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00774DC0 = GAME_MEMBER(SessionMessage_VOICEDATA_ConstructFromPacket); extern "C" void k3_00774DC0(x32::Cpu& c) { k3a_00774DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00774F40 = GAME_MEMBER(function_774F40); extern "C" void k3_00774F40(x32::Cpu& c) { k3a_00774F40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007750E0 = GAME_MEMBER(function_7750E0); extern "C" void k3_007750E0(x32::Cpu& c) { k3a_007750E0(c); }   // K3 direct target

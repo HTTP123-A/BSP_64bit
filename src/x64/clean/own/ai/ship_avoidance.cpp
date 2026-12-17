@@ -2,6 +2,7 @@
 // frame still in the exe's translation). Each is the exe's function as readable C++; the arithmetic keeps the exe's order and its float stores.
 // Game memory through views (Legacy32_ layouts, AT checks), the game's functions by their exe.tsv names (CONVENTIONS.md).
 #include "../hot_node.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 #include <cstring>
 
@@ -2370,3 +2371,13 @@ x32::Rep replaced[] = {
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
 }  // namespace
 extern "C" int x64_keep_hot_ship_ai() { return registered; }
+extern "C" const x32::Fn k3a_00416DD0 = segmentHitRow; extern "C" void k3_00416DD0(x32::Cpu& c) { k3a_00416DD0(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
+extern "C" const x32::Fn k3a_008FBCE0 = crewRestRow; extern "C" void k3_008FBCE0(x32::Cpu& c) { k3a_008FBCE0(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
+extern "C" const x32::Fn k3a_009DBBC0 = elementAtRow; extern "C" void k3_009DBBC0(x32::Cpu& c) { k3a_009DBBC0(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
+extern "C" const x32::Fn k3a_009E0270 = layOutProbesRow; extern "C" void k3_009E0270(x32::Cpu& c) { k3a_009E0270(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
+extern "C" const x32::Fn k3a_009EAFC0 = &::lookAtRow; extern "C" void k3_009EAFC0(x32::Cpu& c) { k3a_009EAFC0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_009EB660 = &::scanSectorRow; extern "C" void k3_009EB660(x32::Cpu& c) { k3a_009EB660(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_009F0EA0 = &::ageObstaclesRow; extern "C" void k3_009F0EA0(x32::Cpu& c) { k3a_009F0EA0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_009F1420 = &::prePassRow; extern "C" void k3_009F1420(x32::Cpu& c) { k3a_009F1420(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0099F1C0 = avoidTerrainRow; extern "C" void k3_0099F1C0(x32::Cpu& c) { k3a_0099F1C0(c); }   // K3 direct target (17/12 lane A: rebound from generated_ai/h99f1c0_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)
+extern "C" const x32::Fn k3a_009ED6B0 = controlsStepRow; extern "C" void k3_009ED6B0(x32::Cpu& c) { k3a_009ED6B0(c); }   // K3 direct target (17/12 lane A: rebound from generated_ai/h9ed6b0_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)

@@ -20,7 +20,7 @@ inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3,
 inline s32 SessionMessage_BOMB_CREATE_Read(Word self, Word a1) { return callVia<s32>(k3_006E06F0, game::exe::fn::message::readBombCreate, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionOwner_BroadcastMessage(Word self, Word a1, Word a2) { return callVia<s32>(k3_0077C7B0, game::exe::fn::unit::sendToOthers, self, {a1, a2}); }
-inline s32 UnitOwnerEntity_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_UnitOwnerEntity_Destruct, self); }
+inline s32 UnitOwnerEntity_Destruct(Word self) { return callVia<s32>(k3_0077E380, game::exe::fn::other::BSP_UnitOwnerEntity_Destruct, self); }
 inline s32 UnitOwnerEntity_ScalarDeletingDtor(Word self, Word a1) { return callVia<s32>(k3_0077E810, game::exe::fn::other::BSP_UnitOwnerEntity_ScalarDeletingDtor, self, {a1}); }
 inline s32 function_781260(Word self, Word a1) { return callVia<s32>(k3_00781260, game::exe::fn::scene::fn_781260, self, {a1}); }
 inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {a1, a2}); }

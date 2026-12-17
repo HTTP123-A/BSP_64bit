@@ -703,6 +703,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_PostEffectDrawRecord_Construct), "auto_effects", "PostEffectDrawRecord_Construct", GAME_MEMBER(PostEffectDrawRecord_Construct)},
     {EXE_ROW(fn::app::BSP_PostEffectState_InitializeDust), "auto_effects", "PostEffectState_InitializeDust", GAME_MEMBER(PostEffectState_InitializeDust)},
 };
+extern "C" const x32::Fn k3a_00B4D500 = GAME_STDCALL(PostEffect_SampleOffsetsBloom15); extern "C" void k3_00B4D500(x32::Cpu& c) { k3a_00B4D500(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4D980 = GAME_STDCALL(PostEffect_SampleOffsetsGaussBlur5x5); extern "C" void k3_00B4D980(x32::Cpu& c) { k3a_00B4D980(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4DCC0 = GAME_MEMBER(PostEffect_DrawFullscreenPrimitive); extern "C" void k3_00B4DCC0(x32::Cpu& c) { k3a_00B4DCC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4E840 = GAME_MEMBER(PostEffect24h_Construct); extern "C" void k3_00B4E840(x32::Cpu& c) { k3a_00B4E840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4D270 = GAME_MEMBER(PostEffectCapture_SetSurfaceIndex); extern "C" void k3_00B4D270(x32::Cpu& c) { k3a_00B4D270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4DEF0 = GAME_MEMBER(PostEffect_SubmitCurrentEntry); extern "C" void k3_00B4DEF0(x32::Cpu& c) { k3a_00B4DEF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4E470 = GAME_MEMBER(PostEffect20h_Construct); extern "C" void k3_00B4E470(x32::Cpu& c) { k3a_00B4E470(c); }   // K3 direct target

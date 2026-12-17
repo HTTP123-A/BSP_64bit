@@ -13,6 +13,6 @@ constexpr u32 kTable_GraphicsSingleton__ = game::exe::var::rdata::rdata_D5D7F0; 
 inline Ref<Object_1>& g_F8C278 = global<Ref<Object_1>>(game::exe::var::data::data_F8C278);
 namespace exe {
 inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
 }
 }

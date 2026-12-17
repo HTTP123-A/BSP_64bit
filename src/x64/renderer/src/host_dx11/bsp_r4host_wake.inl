@@ -7,23 +7,28 @@
 //   - CS_WakeFoam once per frame: the foam history (768 x 768 texels of 2 m round the camera, RGBA8 thick / thin / slick, ping-pong).
 //   - v9 (21/12): the path each ship sailed (stepPaths, keyed by the sender's unit), 32 anchors per ship in cbWake: the Kelvin field, the
 //     arms and the far wash are measured along it (offline proof: tools/wake_turn/wake_turn_render.py, snap_metric.py).
+//   - v9b (Lenovo B10.49: -13 % fps from the per-pixel path walk): CS_WakeTrail writes each ship's trail coordinates (x, y, age) on a
+//     128 x 128 map over its footprint after every cbWake upload (t15, Texture2DArray, RGBA32F); PS / VS / foam CS read 4 texels per ship.
 // The game's own ship trails (WaterTracer BowWave_* / SternWave_*) are stopped by the module itself when this host draws the wake, so
 // ocean_v5_wake_oldtrail (default 100) only scales what is left of ShadowTexture.rg: torpedo and periscope trails.
 // Off (ocean_v5_wake=0), or no ship and no foam left: nothing is bound, the ocean draw keeps the very same PS_OceanV5 as before.
 #include "ocean_v5/wake_s2_src.h"   // g_wakeS2Src: wake_s2.hlsli as text (renderer/build.py), for the VS patch
 #include "ocean_v5/v5_wake_cs.h"    // g_csWakeFoam: CS_WakeFoam (wake_foam_cs.hlsl)
+#include "ocean_v5/v5_wake_trail_cs.h"   // g_csWakeTrail: CS_WakeTrail (wake_trail_cs.hlsl), v9b
 namespace wakeh {
 constexpr float g_wakeFadeEnd = 3500.f;   // camera distance (m) where the wake is gone (the PS fades it over the last 1000 m)
 constexpr uint32_t kMost = 16, kStale = 1800;   // ships the cbuffer holds; frames after the last list that it still counts
 constexpr int kTex = 768; constexpr float kTexel = 2.f;   // foam history: 768 x 2 m = 1536 m round the camera
 constexpr int kPts = 32;   // v9: path anchors per ship in the cbuffer (WAKE_PTS): bow, midship now, then up to 30 laid anchors
 struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4], e[kMost][4], f[kMost][4], h[kMost][4];   // h: v8 (wkH)
-            float P[kMost * kPts][4], Q[kMost * kPts][4]; };   // v9: wkP (x, z, tangent), wkQ (metres behind the bow, age s)
-static_assert(sizeof(Cb) == 7 * 16 + 7 * kMost * 16 + 2 * kMost * kPts * 16 && sizeof(Cb) <= 4096 * 16, "cbWake");
+            float P[kMost * kPts][4], Q[kMost * kPts][4], M[kMost][4]; };   // v9: wkP (x, z, tangent), wkQ (metres behind the bow, age s); v9b: wkM (trail map)
+static_assert(sizeof(Cb) == 7 * 16 + 8 * kMost * 16 + 2 * kMost * kPts * 16 && sizeof(Cb) <= 4096 * 16, "cbWake");
+constexpr int kTrailN = 128;   // WAKE_TRAIL_N
 static std::vector<wake::Ship2> g_ships; static wake::Head g_head{};
 static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_csRuns = 0, g_lastShipFrame = 0, g_vsPatched = 0;
 static bool g_have = false, g_failed = false, g_foamOk = false;
 static ComPtr<ID3D11PixelShader> g_ps; static ComPtr<ID3D11Buffer> g_cb; static ComPtr<ID3D11ComputeShader> g_cs; static ComPtr<ID3D11SamplerState> g_smp;
+static ComPtr<ID3D11ComputeShader> g_csTrail; static ComPtr<ID3D11Texture2D> g_trail; static ComPtr<ID3D11ShaderResourceView> g_trailSrv; static ComPtr<ID3D11UnorderedAccessView> g_trailUav;
 static ComPtr<ID3D11Texture2D> g_foam[2]; static ComPtr<ID3D11ShaderResourceView> g_foamSrv[2]; static ComPtr<ID3D11UnorderedAccessView> g_foamUav[2];
 static int g_cur = 0, g_ox = 0, g_oz = 0; static bool g_originSet = false; static uint32_t g_csFrame = ~0u;
 
@@ -153,6 +158,12 @@ static bool init() {
         if (g_foamOk) { const float z[4] = {0, 0, 0, 0}; ctx->ClearUnorderedAccessViewFloat(g_foamUav[i].Get(), z); }
     }
     if (!g_foamOk) Log("ship wake: foam history (CS / textures) failed: wake without foam history");
+    {   // v9b trail maps: without them there are no trail coordinates (no Kelvin field, arms, far wash): off
+        D3D11_TEXTURE2D_DESC td{(UINT)kTrailN, (UINT)kTrailN, 1, (UINT)kMost, DXGI_FORMAT_R32G32B32A32_FLOAT, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS, 0, 0};
+        if (FAILED(dev->CreateComputeShader(g_csWakeTrail, sizeof g_csWakeTrail, nullptr, &g_csTrail)) || FAILED(dev->CreateTexture2D(&td, nullptr, &g_trail))
+            || FAILED(dev->CreateShaderResourceView(g_trail.Get(), nullptr, &g_trailSrv)) || FAILED(dev->CreateUnorderedAccessView(g_trail.Get(), nullptr, &g_trailUav))) {
+            g_ps.Reset(); Log("ship wake: trail maps (CS / texture array) failed: off"); return false; }
+    }
     g_failed = false;
     Log("ship wake: ready (PS %zu bytes, CS %zu bytes, foam %dx%d x %.0f m), at most %d ships, old trail %d%%, normal gain %d%%, light %d, foam %d%%, sea VS patched %u",
         sizeof g_psOceanV5Wake, sizeof g_csWakeFoam, kTex, kTex, kTexel, g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam, g_vsPatched);
@@ -161,7 +172,15 @@ static bool init() {
 
 static float smooth01(float a, float b, float x) { const float t = std::clamp((x - a) / (b - a), 0.f, 1.f); return t * t * (3.f - 2.f * t); }
 // One ship, ready for the shaders: every constant of the README (derive()), the bounding circle of its footprint.
-struct Prep { float d, D[2]; float a[4], b[4], c[4], dd[4], e[4], f[4], h[4]; float box[4]; float P[kPts][4], Q[kPts][4]; };
+struct Prep { float d, D[2]; float a[4], b[4], c[4], dd[4], e[4], f[4], h[4], m[4]; float box[4]; float P[kPts][4], Q[kPts][4]; };
+// v11 (owner on v10: still too wide): half-angle of the arm = the line of the highest crests, from the hull Froude number Fr = V / sqrt(g L).
+// Kelvin 19.47 deg at low Fr; Mach-like at high Fr: sin a = c_g(k = 2 pi / L) / V = 1 / (2 sqrt(2 pi) Fr) (Rabaud & Moisy 2013, PRL 110
+// 214503; Moisy & Rabaud 2014). Between the two: 1 / a^2 = 1 / a_K^2 + 1 / a_M^2 (both limits kept, smooth through Fr 0.3-0.6). The wake's
+// outer edge stays at Kelvin (Darmon et al. 2014, JFM 738 R3) but is faint there. DD 30 kn ~15 deg, CA 25 kn ~17 deg, BB 18 kn ~19 deg.
+static float armAngle(float Fr) {
+    const float aK = 0.3398f, aM = asinf(std::min(1.f, 1.f / (2.f * sqrtf(2.f * 3.14159265f) * std::max(Fr, 0.02f))));
+    return 1.f / sqrtf(1.f / (aK * aK) + 1.f / (aM * aM));
+}
 static bool prepShip(const wake::Ship2& s, uint32_t key, const float eye[3], Prep& o) {
     float fx = s.fwdX, fz = s.fwdZ; const float fl = sqrtf(fx * fx + fz * fz);
     if (!(fl > 1e-3f)) return false;
@@ -196,11 +215,15 @@ static bool prepShip(const wake::Ship2& s, uint32_t key, const float eye[3], Pre
     // bounding box of the footprint: every anchor up to the reach +- the Kelvin wedge there (0.36 x + 2 B + 0.3 L), the bow +- 0.3 L
     float x0 = bx, x1 = bx, z0 = bz, z1 = bz;
     for (int k = 0; k < np; k++) {
-        const float e = 0.36f * std::min(o.Q[k][0], reach) + 2.f * B + 0.3f * L;
+        const float e = 0.36f * std::min(o.Q[k][0], std::min(reach, 4.f * L)) + 2.f * B + 0.3f * L;   // v10: the Kelvin field ends at 4 L, past it the centre strip
         x0 = std::min(x0, o.P[k][0] - e); x1 = std::max(x1, o.P[k][0] + e); z0 = std::min(z0, o.P[k][1] - e); z1 = std::max(z1, o.P[k][1] + e);
         if (o.Q[k][0] >= reach) break;
     }
     const float cx = 0.5f * (x0 + x1), cz = 0.5f * (z0 + z1), r = 0.5f * sqrtf((x1 - x0) * (x1 - x0) + (z1 - z0) * (z1 - z0));
+    // v9b trail map: square over the box, on a WORLD-fixed grid (texel 2^(k/4) m, origin a multiple of it): the texels of a spot of sea stay
+    // the same from frame to frame, so the bilinear read cannot shimmer where two parts of the track meet (inside a tight turn)
+    const float side = std::max(x1 - x0, z1 - z0) + 1.f, tex = exp2f(ceilf(4.f * log2f(side / (kTrailN - 2))) / 4.f);
+    o.m[0] = floorf(x0 / tex) * tex; o.m[1] = floorf(z0 / tex) * tex; o.m[2] = tex; o.m[3] = 1.f / tex;
     const float ex = cx - eye[0], ez = cz - eye[2];
     if (sqrtf(ex * ex + ez * ez) - r > g_wakeFadeEnd) return false;   // the whole footprint is past the camera fade-out
     const float hx = s.x - eye[0], hz = s.z - eye[2];
@@ -211,7 +234,7 @@ static bool prepShip(const wake::Ship2& s, uint32_t key, const float eye[3], Pre
     // v8 (20/12, owner on B10.42): at a slow speed the wash, its churn and slick are ~0 (Froude gate: Burke 154 m at 4 m/s Fr 0.10 -> 0.29,
     // cruise Fr >= 0.18 -> 1 = v7); the bow ridge x0.7 narrower (and x1.4 taller in the shader: a real ridge, not a smear); arm half-angle
     // Kelvin 19.47 deg up to Fr 0.59, then Rabaud-Moisy 0.2 / Fr rad (fast short hulls: PT boats)
-    const float gate = smooth01(0.06f, 0.18f, Fr), tanArm = tanf(std::min(0.3398f, 0.2f / std::max(Fr, 0.05f)));
+    const float gate = smooth01(0.06f, 0.18f, Fr), tanArm = tanf(armAngle(Fr));
     o.dd[0] = 0.7f * std::min(0.25f * B + 0.03f * lam, 0.7f * B) * (kWrBase + kWrFull * phi); o.dd[1] = Rs; o.dd[2] = turn; o.dd[3] = (0.04f + 0.012f * V) * gate;
     o.e[0] = cx; o.e[1] = cz; o.e[2] = r * r; o.e[3] = smooth01(0.08f, 0.6f, hBow);
     o.f[0] = smooth01(1.f, 6.f, V) * gate; o.f[1] = plane; o.f[2] = phi; o.f[3] = reach;
@@ -224,8 +247,18 @@ static bool prepShip(const wake::Ship2& s, uint32_t key, const float eye[3], Pre
 }
 
 static void unbindFoam() {
-    ID3D11ShaderResourceView* z = nullptr;
-    ctx->PSSetShaderResources(14, 1, &z); g_b.srv[14] = nullptr; ctx->VSSetShaderResources(14, 1, &z);
+    ID3D11ShaderResourceView* z[2] = {nullptr, nullptr};
+    ctx->PSSetShaderResources(14, 2, z); g_b.srv[14] = g_b.srv[15] = nullptr; ctx->VSSetShaderResources(14, 2, z);
+}
+// v9b: the trail maps of the ships in cbWake (b3 must hold this upload); before the foam CS, which reads them (wkShip)
+static void runTrail(uint32_t ships) {
+    if (!ships) return;
+    unbindFoam();
+    ID3D11UnorderedAccessView* out = g_trailUav.Get();
+    ctx->CSSetShader(g_csTrail.Get(), nullptr, 0); ctx->CSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); ctx->CSSetUnorderedAccessViews(0, 1, &out, nullptr);
+    ctx->Dispatch((kTrailN + 7) / 8, (kTrailN + 7) / 8, ships);
+    ID3D11UnorderedAccessView* nu = nullptr; ID3D11Buffer* nb = nullptr;
+    ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetConstantBuffers(3, 1, &nb); ctx->CSSetShader(nullptr, nullptr, 0);
 }
 // once per frame: scroll + spread + decay + seed (CS_WakeFoam), from g_foam[g_cur] into g_foam[g_cur ^ 1]; uploads c (cbWake)
 static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick, float Dslick) {
@@ -240,13 +273,15 @@ static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick,
     c.diff[0] = std::min(Dthick * k, 0.2f); c.diff[1] = std::min(0.3f * k, 0.2f); c.diff[2] = std::min(Dslick * k, 0.2f);   // diff[3]: set by the caller (PS)
     D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return false;
     memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
+    runTrail((uint32_t)c.head[0]);
     unbindFoam();
-    ID3D11ShaderResourceView* in = g_foamSrv[g_cur].Get(); ID3D11UnorderedAccessView* out = g_foamUav[g_cur ^ 1].Get();
+    ID3D11ShaderResourceView* in[2] = {g_foamSrv[g_cur].Get(), nullptr}; ID3D11UnorderedAccessView* out = g_foamUav[g_cur ^ 1].Get();
+    in[1] = g_trailSrv.Get();
     ctx->CSSetShader(g_cs.Get(), nullptr, 0); ctx->CSSetConstantBuffers(3, 1, g_cb.GetAddressOf());
-    ctx->CSSetShaderResources(0, 1, &in); ctx->CSSetUnorderedAccessViews(0, 1, &out, nullptr);
+    ctx->CSSetShaderResources(0, 1, in); ctx->CSSetShaderResources(15, 1, in + 1); ctx->CSSetUnorderedAccessViews(0, 1, &out, nullptr);
     ctx->Dispatch((kTex + 7) / 8, (kTex + 7) / 8, 1);
     ID3D11UnorderedAccessView* nu = nullptr; ID3D11ShaderResourceView* ns = nullptr; ID3D11Buffer* nb = nullptr;
-    ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetShaderResources(0, 1, &ns); ctx->CSSetConstantBuffers(3, 1, &nb); ctx->CSSetShader(nullptr, nullptr, 0);
+    ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetShaderResources(0, 1, &ns); ctx->CSSetShaderResources(15, 1, &ns); ctx->CSSetConstantBuffers(3, 1, &nb); ctx->CSSetShader(nullptr, nullptr, 0);
     g_cur ^= 1; g_csRuns++;
     return true;
 }
@@ -281,6 +316,7 @@ static void beforeOcean(const float eye[3]) {
     for (uint32_t k = 0; k < n; k++) {
         const Prep& p = pick[k];
         memcpy(c.P[k * kPts], p.P, sizeof p.P); memcpy(c.Q[k * kPts], p.Q, sizeof p.Q);   // v9 path (unused anchors: 0, wkH.w says how many)
+        memcpy(c.M[k], p.m, 16);
         memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16); memcpy(c.h[k], p.h, 16);
         c.box[0] = std::min(c.box[0], p.box[0]); c.box[1] = std::min(c.box[1], p.box[1]); c.box[2] = std::max(c.box[2], p.box[2]); c.box[3] = std::max(c.box[3], p.box[3]);
     }
@@ -302,10 +338,11 @@ static void beforeOcean(const float eye[3]) {
         c.map[0] = g_ox * kTexel; c.map[1] = g_oz * kTexel; c.map[2] = kTexel; c.map[3] = g_foamOk && g_originSet ? 1.f / (kTex * kTexel) : 0.f;
         D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
         memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
+        runTrail(n);
     }
     ctx->PSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); ctx->VSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); vsBound = true;
-    ID3D11ShaderResourceView* fs = g_foamOk ? g_foamSrv[g_cur].Get() : nullptr;
-    ctx->PSSetShaderResources(14, 1, &fs); g_b.srv[14] = fs; ctx->VSSetShaderResources(14, 1, &fs);
+    ID3D11ShaderResourceView* fs[2] = {g_foamOk ? g_foamSrv[g_cur].Get() : nullptr, g_trailSrv.Get()};
+    ctx->PSSetShaderResources(14, 2, fs); g_b.srv[14] = fs[0]; g_b.srv[15] = fs[1]; ctx->VSSetShaderResources(14, 2, fs);
     ctx->PSSetSamplers(13, 1, g_smp.GetAddressOf()); g_b.smp[13] = g_smp.Get(); ctx->VSSetSamplers(13, 1, g_smp.GetAddressOf());
     g_texDirty = true;
     ctx->PSSetShader(g_ps.Get(), nullptr, 0); g_b.ps = g_ps.Get();   // the next draw binds its own PS again (g_b.ps differs)

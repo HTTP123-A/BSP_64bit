@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "hc389c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hc389c0 {
 namespace {
@@ -117,6 +118,7 @@ void DYN_ConvexHull_BuildVertexAdjacency(ConvexHull* self, s32 count, const Vec3
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::DYN_ConvexHull_BuildVertexAdjacency_00C389C0), "auto_ships", "DYN_ConvexHull_BuildVertexAdjacency", GAME_MEMBER(DYN_ConvexHull_BuildVertexAdjacency)},
 };
+extern "C" const x32::Fn k3a_00C389C0 = GAME_MEMBER(DYN_ConvexHull_BuildVertexAdjacency); extern "C" void k3_00C389C0(x32::Cpu& c) { k3a_00C389C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

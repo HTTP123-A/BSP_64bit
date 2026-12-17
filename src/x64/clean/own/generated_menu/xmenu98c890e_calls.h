@@ -37,11 +37,11 @@ constexpr u32 kText_russian = game::exe::var::text::russian;   // "russian"
 inline s32& g_E0CFF8 = global<s32>(game::exe::var::data::gpuNames);
 inline s32& g_F8A0E0 = global<s32>(game::exe::var::data::data_F8A0E0);
 namespace exe {
-inline bool HardwareRegistry_WriteValue(Word self, Word edx_, Word a1, Word a2) { return callRegisters<bool>(game::exe::fn::other::BSP_HardwareRegistry_WriteValue, self, edx_, {a1, a2}); }
-inline s32 HardwareInfo_RecommendDetailLevel(Word self) { return call<s32>(game::exe::fn::other::BSP_HardwareInfo_RecommendDetailLevel, self); }
-inline bool HardwareInfo_SupportsDisplayMode(Word self, Word a1, Word a2) { return call<bool>(game::exe::fn::other::BSP_HardwareInfo_SupportsDisplayMode, self, {a1, a2}); }
+inline bool HardwareRegistry_WriteValue(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<bool>(k3_0098D470, game::exe::fn::other::BSP_HardwareRegistry_WriteValue, self, edx_, {a1, a2}); }
+inline s32 HardwareInfo_RecommendDetailLevel(Word self) { return callVia<s32>(k3_0098DF90, game::exe::fn::other::BSP_HardwareInfo_RecommendDetailLevel, self); }
+inline bool HardwareInfo_SupportsDisplayMode(Word self, Word a1, Word a2) { return callVia<bool>(k3_0098E0E0, game::exe::fn::other::BSP_HardwareInfo_SupportsDisplayMode, self, {a1, a2}); }
 inline s32 function_98E340(Word self, Word a1, Word a2) { return callVia<s32>(k3_0098E340, game::exe::fn::network::fn_98E340, self, {a1, a2}); }
-template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }
 inline s32 function_BFC87F(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BFC87F, 0, {a1, a2}); }
 inline s32 function_BFCC1B(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BFCC1B, 0, {a1, a2}); }
 inline s32 function_BFCE0B(Word a1) { return call<s32>(game::exe::fn::other::fn_BFCE0B, 0, {a1}); }

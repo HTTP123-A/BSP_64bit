@@ -19,6 +19,6 @@ inline Ref<Object_4>& g_E188B4 = global<Ref<Object_4>>(game::exe::var::scene::ne
 inline Ref<Object_3>& g_E198C4 = global<Ref<Object_3>>(game::exe::var::view);
 namespace exe {
 inline s32 MovieAction_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_00465B60, game::exe::fn::movie::newAction, self, {a1}); }
-inline s32 HudNarrativeScreen_ArmBlackoutFade(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::hudNarrativeScreen::armBlackoutFade, self, {a1, a2, a3}); }
+inline s32 HudNarrativeScreen_ArmBlackoutFade(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B9BA0, game::exe::fn::hudNarrativeScreen::armBlackoutFade, self, {a1, a2, a3}); }
 }
 }

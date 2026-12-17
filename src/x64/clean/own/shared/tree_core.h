@@ -50,7 +50,10 @@ template <int COLOUR> TreeNode* previousOf(TreeNode* node) {
     }
     return above;                                                         // before the first element: the end
 }
-template <int COLOUR> void stepForward(TreeSpot* spot) { setRef(spot->node, nextOf<COLOUR>(spot->node.get())); }
+template <int COLOUR> void stepForward(TreeSpot* spot) {                 // ++ of the exe's checked iterator (B20DC0): at the end it stays (invalid-parameter path)
+    if (isEnd<COLOUR>(spot->node.get())) return;
+    setRef(spot->node, nextOf<COLOUR>(spot->node.get()));
+}
 template <int COLOUR> void stepBack(TreeSpot* spot) { setRef(spot->node, previousOf<COLOUR>(spot->node.get())); }
 inline bool isSameSpot(TreeSpot* a, const TreeSpot* b) { return a->node.address == b->node.address; }
 
@@ -101,22 +104,24 @@ template <int COLOUR> void balanceAfterInsert(TreeObject* tree, TreeNode* node) 
     isBlack<COLOUR>(tree->end->parent.get()) = 1;
 }
 // node = what moved to the place of the erased black node (may be the end node), parent = the node above that place
+// as the exe (863BF0): black is a colour byte of exactly 1, red exactly 0 (each test asks one of the two)
 template <int COLOUR> void balanceAfterErase(TreeObject* tree, TreeNode* node, TreeNode* parent) {
-    for (; node != tree->end->parent.get() && isBlack<COLOUR>(node); parent = node->parent.get()) {
+    const auto black = [](TreeNode* n) { return isBlack<COLOUR>(n) == 1; };
+    for (; node != tree->end->parent.get() && black(node); parent = node->parent.get()) {
         const bool isLeft = node == parent->left.get();
         const auto rotateTo = [&](bool left, TreeNode* at) { left ? rotateLeft<COLOUR>(tree, at) : rotateRight<COLOUR>(tree, at); };
         const auto far = [&](TreeNode* of) { return isLeft ? of->right.get() : of->left.get(); };
         const auto near = [&](TreeNode* of) { return isLeft ? of->left.get() : of->right.get(); };
         TreeNode* sibling = far(parent);
-        if (!isBlack<COLOUR>(sibling)) {
+        if (isBlack<COLOUR>(sibling) == 0) {
             isBlack<COLOUR>(sibling) = 1;
             isBlack<COLOUR>(parent) = 0;
             rotateTo(isLeft, parent);
             sibling = far(parent);
         }
         if (!isEnd<COLOUR>(sibling)) {
-            if (!isBlack<COLOUR>(near(sibling)) || !isBlack<COLOUR>(far(sibling))) {
-                if (isBlack<COLOUR>(far(sibling))) {
+            if (!black(near(sibling)) || !black(far(sibling))) {
+                if (black(far(sibling))) {
                     isBlack<COLOUR>(near(sibling)) = 1;
                     isBlack<COLOUR>(sibling) = 0;
                     rotateTo(!isLeft, sibling);
@@ -186,6 +191,6 @@ template <int COLOUR> void unlink(TreeObject* tree, TreeNode* node, TreeNode* ne
         next->parent = node->parent;
         std::swap(isBlack<COLOUR>(next), isBlack<COLOUR>(node));
     }
-    if (isBlack<COLOUR>(node)) balanceAfterErase<COLOUR>(tree, moved, parent);
+    if (isBlack<COLOUR>(node) == 1) balanceAfterErase<COLOUR>(tree, moved, parent);
 }
 }  // namespace game::library

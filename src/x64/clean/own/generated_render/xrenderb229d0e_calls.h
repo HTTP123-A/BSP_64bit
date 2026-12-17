@@ -13,16 +13,16 @@ inline Ref<Renderer>& g_F8D394 = global<Ref<Renderer>>(game::exe::var::mission::
 inline u8& g_108D6DC = global<u8>(game::exe::var::render::guardFlag);
 namespace exe {
 inline s32 RendererRecords20_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B22940, game::exe::fn::render::BSP_RendererRecords20_Reserve, self, {a1}); }
-inline s32 RendererRecords24_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RendererRecords24_Reserve, self, {a1}); }
+inline s32 RendererRecords24_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B229D0, game::exe::fn::render::BSP_RendererRecords24_Reserve, self, {a1}); }
 inline s32 RendererRecords40_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B22A70, game::exe::fn::render::BSP_RendererRecords40_Reserve, self, {a1}); }
 inline s32 RendererCapabilityRecords_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B22B30, game::exe::fn::render::BSP_RendererCapabilityRecords_Reserve, self, {a1}); }
-inline s32 RendererCapabilityRecords_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RendererCapabilityRecords_Resize, self, {a1}); }
+inline s32 RendererCapabilityRecords_Resize(Word self, Word a1) { return callVia<s32>(k3_00B23120, game::exe::fn::render::BSP_RendererCapabilityRecords_Resize, self, {a1}); }
 inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, game::exe::fn::renderer::enterOptionalGuard, self); }
-inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
+inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return callVia<s32>(k3_00B33B00, game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
 inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
 inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
 }
 }

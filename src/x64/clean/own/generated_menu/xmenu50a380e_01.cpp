@@ -750,6 +750,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_LoadPowerUpLib), "auto_menu", "TacticalLibraryScreen_LoadPowerUpLib", GAME_MEMBER(TacticalLibraryScreen_LoadPowerUpLib)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_LoadMovieList), "auto_menu", "TacticalLibraryScreen_LoadMovieList", GAME_MEMBER(TacticalLibraryScreen_LoadMovieList)},
 };
+extern "C" const x32::Fn k3a_0050B8E0 = GAME_MEMBER(TacticalLibraryScreen_LoadPowerUpLib); extern "C" void k3_0050B8E0(x32::Cpu& c) { k3a_0050B8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050ADF0 = GAME_MEMBER(function_50ADF0); extern "C" void k3_0050ADF0(x32::Cpu& c) { k3a_0050ADF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050AE60 = GAME_MEMBER(AwardTable_ConstructStringRecordPair); extern "C" void k3_0050AE60(x32::Cpu& c) { k3a_0050AE60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050B440 = GAME_MEMBER(TacticalLibraryScreen_RebuildEntryList); extern "C" void k3_0050B440(x32::Cpu& c) { k3a_0050B440(c); }   // K3 direct target

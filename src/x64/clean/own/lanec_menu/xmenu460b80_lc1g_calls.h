@@ -86,8 +86,8 @@ inline s32& g_E18554 = global<s32>(game::exe::var::data::types);
 inline s32& g_E18558 = global<s32>(game::exe::var::data::data_E18558);
 namespace exe {
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 SceneRecord_DestroyEightStrings(Word self) { return call<s32>(game::exe::fn::other::BSP_SceneRecord_DestroyEightStrings, self); }
-inline s32 MovieActionType_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22) { return call<s32>(game::exe::fn::other::BSP_MovieActionType_Construct, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22}); }
+inline s32 SceneRecord_DestroyEightStrings(Word self) { return callVia<s32>(k3_0045CFC0, game::exe::fn::other::BSP_SceneRecord_DestroyEightStrings, self); }
+inline s32 MovieActionType_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22) { return callVia<s32>(k3_0045D480, game::exe::fn::other::BSP_MovieActionType_Construct, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22}); }
 inline s32 function_460AD0(Word self, Word a1) { return callVia<s32>(k3_00460AD0, game::exe::fn::other::fn_460AD0, self, {a1}); }
 }
 }

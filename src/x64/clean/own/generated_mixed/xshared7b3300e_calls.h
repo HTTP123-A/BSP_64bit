@@ -19,8 +19,8 @@ inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSl
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 Point3Array_SetAtDirty(Word self, Word a1, Word a2) { return callVia<s32>(k3_00480860, game::exe::fn::other::BSP_Point3Array_SetAtDirty, self, {a1, a2}); }
 inline s32 function_480890(Word self, Word a1) { return callVia<s32>(k3_00480890, game::exe::fn::scene::fn_480890, self, {a1}); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
-inline s32 UnitOwnerEntity_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_UnitOwnerEntity_Destruct, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
+inline s32 UnitOwnerEntity_Destruct(Word self) { return callVia<s32>(k3_0077E380, game::exe::fn::other::BSP_UnitOwnerEntity_Destruct, self); }
 inline s32 PathOwner_SaveEntityAndPoints(Word self, Word a1) { return callVia<s32>(k3_007B0BA0, game::exe::fn::other::BSP_PathOwner_SaveEntityAndPoints_0077c160, self, {a1}); }
 inline s32 Point3PtrArray_Destruct(Word self) { return callVia<s32>(k3_007B1A80, game::exe::fn::point3PtrArray::destruct, self); }
 inline s32 Point3PtrArray_EraseAt(Word self, Word a1) { return callVia<s32>(k3_007B1B40, game::exe::fn::other::BSP_Point3PtrArray_EraseAt, self, {a1}); }

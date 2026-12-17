@@ -31,20 +31,20 @@ inline s32 SessionTransport_EnqueueNormal(Word self, Word a1, Word a2, Word a3, 
 inline s32 NetworkConsoleSend_RecvFromLocked(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A3C080, game::exe::fn::network::BSP_NetworkConsoleSend_RecvFromLocked, self, {a1, a2, a3, a4}); }
 inline s32 NetworkConsoleSend_SendToLocked(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A3C140, game::exe::fn::network::BSP_NetworkConsoleSend_SendToLocked, self, {a1, a2, a3, a4}); }
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
-inline s32 function_A4D3F2(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D3F2, 0, {a1, a2, a3}); }
-inline s32 function_A4D422(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D422, 0, {a1}); }
-inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::fn_A4D42E, 0, {a1, a2, a3}); }
-inline s32 function_A4D488(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D488, 0, {a1}); }
-inline s32 function_A4D494(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D494, 0, {a1}); }
-inline s32 function_A4D4A6(Word a1) { return call<s32>(game::exe::fn::network::fn_A4D4A6, 0, {a1}); }
-inline s32 XSocketWSAGetLastError() { return call<s32>(game::exe::fn::other::XSocketWSAGetLastError, 0); }
-inline s32 XNetRegisterKey(Word a1, Word a2) { return call<s32>(game::exe::fn::other::XNetRegisterKey, 0, {a1, a2}); }
-inline s32 XNetCreateKey(Word a1, Word a2) { return call<s32>(game::exe::fn::other::XNetCreateKey, 0, {a1, a2}); }
-inline s32 XSessionStart(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::XSessionStart, 0, {a1, a2, a3}); }
-inline s32 XSessionEnd(Word a1, Word a2) { return call<s32>(game::exe::fn::network::XSessionEnd, 0, {a1, a2}); }
-inline s32 XSessionJoinRemote(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::network::XSessionJoinRemote, 0, {a1, a2, a3, a4, a5}); }
-inline s32 XSessionDelete(Word a1, Word a2) { return call<s32>(game::exe::fn::network::XSessionDelete, 0, {a1, a2}); }
-inline s32 XSessionCreate(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(game::exe::fn::network::XSessionCreate, 0, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline s32 function_A4D3F2(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D3F2, game::exe::fn::network::fn_A4D3F2, 0, {a1, a2, a3}); }
+inline s32 function_A4D422(Word a1) { return callVia<s32>(k3_00A4D422, game::exe::fn::network::fn_A4D422, 0, {a1}); }
+inline s32 function_A4D42E(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D42E, game::exe::fn::network::fn_A4D42E, 0, {a1, a2, a3}); }
+inline s32 function_A4D488(Word a1) { return callVia<s32>(k3_00A4D488, game::exe::fn::network::fn_A4D488, 0, {a1}); }
+inline s32 function_A4D494(Word a1) { return callVia<s32>(k3_00A4D494, game::exe::fn::network::fn_A4D494, 0, {a1}); }
+inline s32 function_A4D4A6(Word a1) { return callVia<s32>(k3_00A4D4A6, game::exe::fn::network::fn_A4D4A6, 0, {a1}); }
+inline s32 XSocketWSAGetLastError() { return callVia<s32>(k3_00A4D4E8, game::exe::fn::other::XSocketWSAGetLastError, 0); }
+inline s32 XNetRegisterKey(Word a1, Word a2) { return callVia<s32>(k3_00A4D4F4, game::exe::fn::other::XNetRegisterKey, 0, {a1, a2}); }
+inline s32 XNetCreateKey(Word a1, Word a2) { return callVia<s32>(k3_00A4D4FA, game::exe::fn::other::XNetCreateKey, 0, {a1, a2}); }
+inline s32 XSessionStart(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D50C, game::exe::fn::network::XSessionStart, 0, {a1, a2, a3}); }
+inline s32 XSessionEnd(Word a1, Word a2) { return callVia<s32>(k3_00A4D512, game::exe::fn::network::XSessionEnd, 0, {a1, a2}); }
+inline s32 XSessionJoinRemote(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00A4D518, game::exe::fn::network::XSessionJoinRemote, 0, {a1, a2, a3, a4, a5}); }
+inline s32 XSessionDelete(Word a1, Word a2) { return callVia<s32>(k3_00A4D51E, game::exe::fn::network::XSessionDelete, 0, {a1, a2}); }
+inline s32 XSessionCreate(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_00A4D524, game::exe::fn::network::XSessionCreate, 0, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3, a4}); }
 }
 }

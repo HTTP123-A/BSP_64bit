@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9ef910_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9ef910 {
 namespace {
@@ -101,6 +102,7 @@ void ShipAi_RefreshTurnClearance(ShipAi* self, float seconds) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_RefreshTurnClearance), "auto_ai", "ShipAi_RefreshTurnClearance", GAME_MEMBER(ShipAi_RefreshTurnClearance)},
 };
+extern "C" const x32::Fn k3a_009EF910 = GAME_MEMBER(ShipAi_RefreshTurnClearance); extern "C" void k3_009EF910(x32::Cpu& c) { k3a_009EF910(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

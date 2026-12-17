@@ -135,6 +135,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotConditionTurnAway_Save), "auto_ai", "BotConditionTurnAway_Save", GAME_MEMBER(BotConditionTurnAway_Save)},
     {EXE_ROW(fn::ai::BotConditionTurnToHeading_Save), "auto_ai", "BotConditionTurnToHeading_Save", GAME_MEMBER(BotConditionTurnToHeading_Save)},
 };
+extern "C" const x32::Fn k3a_00996BB0 = GAME_STDCALL(BotCondition_LoadFromReader); extern "C" void k3_00996BB0(x32::Cpu& c) { k3a_00996BB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00996720 = GAME_MEMBER(BotConditionTurnTo_Construct); extern "C" void k3_00996720(x32::Cpu& c) { k3a_00996720(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -289,6 +289,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::function_748B00), "auto_ships", "function_748B00", GAME_MEMBER(function_748B00)},
     {s32(game::exe::fn::ships::fn_748B20), "auto_ships", "function_748B20", enter_748B20},
 };
+extern "C" const x32::Fn k3a_007482B0 = GAME_MEMBER(LandFort_InitSceneAndCreateStaticBody); extern "C" void k3_007482B0(x32::Cpu& c) { k3a_007482B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00747CC0 = GAME_MEMBER(function_747CC0); extern "C" void k3_00747CC0(x32::Cpu& c) { k3a_00747CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00748A40 = GAME_MEMBER(StationaryProp_Construct); extern "C" void k3_00748A40(x32::Cpu& c) { k3a_00748A40(c); }   // K3 direct target
 const bool installed = install(rows);

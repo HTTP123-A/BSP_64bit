@@ -367,6 +367,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::session::sendHintMessage), "auto_network", "Session_SendHintMessage", GAME_MEMBER(Session_SendHintMessage)},
     {s32(game::exe::fn::hud::BSP_Session_ShowChatText), "auto_network", "Session_ShowChatText", enter_7708E0},
 };
+extern "C" const x32::Fn k3a_0076F630 = GAME_STDCALL(Session_ReceiveMovCamRefPosRadius); extern "C" void k3_0076F630(x32::Cpu& c) { k3a_0076F630(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076FAD0 = GAME_MEMBER(Session_SetMode); extern "C" void k3_0076FAD0(x32::Cpu& c) { k3a_0076FAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076FFC0 = GAME_MEMBER(Session_FlushOutboundStep); extern "C" void k3_0076FFC0(x32::Cpu& c) { k3a_0076FFC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F8A0 = GAME_MEMBER(function_76F8A0); extern "C" void k3_0076F8A0(x32::Cpu& c) { k3a_0076F8A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F8C0 = GAME_MEMBER(SessionMessage33_ConstructChat); extern "C" void k3_0076F8C0(x32::Cpu& c) { k3a_0076F8C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076F9E0 = GAME_MEMBER(SessionMessage34_ConstructWithString); extern "C" void k3_0076F9E0(x32::Cpu& c) { k3a_0076F9E0(c); }   // K3 direct target

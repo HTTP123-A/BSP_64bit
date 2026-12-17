@@ -236,6 +236,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::SceneProperty_AssignTwelveByteArray), "auto_scene", "SceneProperty_AssignTwelveByteArray", GAME_MEMBER(SceneProperty_AssignTwelveByteArray)},
     {EXE_ROW(fn::other::BSP_SceneProperty_ReleaseValue), "auto_scene", "SceneProperty_ReleaseValue", GAME_MEMBER(SceneProperty_ReleaseValue)},
 };
+extern "C" const x32::Fn k3a_008F0640 = GAME_MEMBER(SceneProperty_ReleaseValue); extern "C" void k3_008F0640(x32::Cpu& c) { k3a_008F0640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F01E0 = GAME_REGISTERS(function_8F01E0); extern "C" void k3_008F01E0(x32::Cpu& c) { k3a_008F01E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F03B0 = GAME_MEMBER(SceneProperty_CopyArrayBlock); extern "C" void k3_008F03B0(x32::Cpu& c) { k3a_008F03B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F03F0 = GAME_MEMBER(SceneProperty_ReleaseArrayBlock); extern "C" void k3_008F03F0(x32::Cpu& c) { k3a_008F03F0(c); }   // K3 direct target

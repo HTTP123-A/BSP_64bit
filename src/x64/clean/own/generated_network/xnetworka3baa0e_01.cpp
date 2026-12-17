@@ -393,6 +393,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_SendToLocked), "auto_network", "NetworkConsoleSend_SendToLocked", GAME_MEMBER(NetworkConsoleSend_SendToLocked)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_EnqueuePacket), "auto_network", "NetworkConsoleSend_EnqueuePacket", GAME_MEMBER(NetworkConsoleSend_EnqueuePacket)},
 };
+extern "C" const x32::Fn k3a_00A3BAA0 = GAME_MEMBER(NetworkConsoleSend_ActivateFirstFreeChannel); extern "C" void k3_00A3BAA0(x32::Cpu& c) { k3a_00A3BAA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3BF50 = GAME_MEMBER(NetworkConsoleSend_SecondsSinceChannelTimeByIpv4); extern "C" void k3_00A3BF50(x32::Cpu& c) { k3a_00A3BF50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3C1A0 = GAME_MEMBER(NetworkConsoleSend_EnqueuePacket); extern "C" void k3_00A3C1A0(x32::Cpu& c) { k3a_00A3C1A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BB30 = GAME_MEMBER(NetworkConsoleSend_FindChannelByIpv4); extern "C" void k3_00A3BB30(x32::Cpu& c) { k3a_00A3BB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BBB0 = GAME_MEMBER(NetworkConsoleSend_RequestDisconnectByIpv4); extern "C" void k3_00A3BBB0(x32::Cpu& c) { k3a_00A3BBB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3BC60 = GAME_MEMBER(NetworkConsoleSend_RemoveChannelByIpv4); extern "C" void k3_00A3BC60(x32::Cpu& c) { k3a_00A3BC60(c); }   // K3 direct target

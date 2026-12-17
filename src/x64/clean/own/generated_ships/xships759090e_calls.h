@@ -10,8 +10,8 @@ constexpr u32 kText_runwaycenter = game::exe::var::text::runwaycenter;   // "run
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
-inline Object_4* GameResource_FindLastNamedPointGroup(Word self, Word a1, Word a2) { return call<Object_4*>(game::exe::fn::files::BSP_GameResource_FindLastNamedPointGroup, self, {a1, a2}); }
-inline s32 SessionMessage_SHIP_CREATE_Instantiate(Word self) { return call<s32>(game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Instantiate, self); }
-inline s32 ShipClass_BindModelData_Provisional(Word self) { return call<s32>(game::exe::fn::models::BSP_ShipClass_BindModelData_Provisional, self); }
+inline Object_4* GameResource_FindLastNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_4*>(k3_00718000, game::exe::fn::files::BSP_GameResource_FindLastNamedPointGroup, self, {a1, a2}); }
+inline s32 SessionMessage_SHIP_CREATE_Instantiate(Word self) { return callVia<s32>(k3_0081BFE0, game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Instantiate, self); }
+inline s32 ShipClass_BindModelData_Provisional(Word self) { return callVia<s32>(k3_0082FE30, game::exe::fn::models::BSP_ShipClass_BindModelData_Provisional, self); }
 }
 }

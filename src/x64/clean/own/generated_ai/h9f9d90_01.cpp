@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9f9d90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9f9d90 {
 namespace {
@@ -17,6 +18,7 @@ void BotApproach_SteerToPoint(BotApproach* self, Object_2* point) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproach_SteerToPoint), "auto_ai", "BotApproach_SteerToPoint", GAME_MEMBER(BotApproach_SteerToPoint)},
 };
+extern "C" const x32::Fn k3a_009F9D90 = GAME_MEMBER(BotApproach_SteerToPoint); extern "C" void k3_009F9D90(x32::Cpu& c) { k3a_009F9D90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

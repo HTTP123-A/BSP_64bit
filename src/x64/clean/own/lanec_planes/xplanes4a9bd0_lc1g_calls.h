@@ -57,27 +57,27 @@ inline s32& g_E188A8 = global<s32>(game::exe::var::theGame);
 namespace exe {
 inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
 inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00441F30, game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
 inline s32 function_45AFD0(Word self, Word a1) { return callVia<s32>(k3_0045AFD0, game::exe::fn::shared::fn_45AFD0, self, {a1}); }
 inline s32 TrafficWeights_Normalize(Word self) { return callVia<s32>(k3_004809F0, game::exe::fn::other::BSP_TrafficWeights_Normalize_004809f0, self); }
-inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::STL_CheckedDwordVector_Resize_00492210, self, {a1, a2}); }
+inline s32 STL_CheckedDwordVector_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_00492210, game::exe::fn::other::STL_CheckedDwordVector_Resize_00492210, self, {a1, a2}); }
 inline s32 STL_CheckedFloatVector_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004A8F10, game::exe::fn::other::STL_CheckedFloatVector_Resize_004a8f10, self, {a1, a2}); }
-inline s32 STL_CheckedClassWordVector_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::STL_CheckedClassWordVector_Resize_004a8fd0, self, {a1, a2}); }
-inline s32 function_4A9340(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_4A9340, self, {a1}); }
-inline s32 PlanePartClass_LoadFromGlobals(Word self) { return call<s32>(game::exe::fn::planes::BSP_PlanePartClass_LoadFromGlobals, self); }
+inline s32 STL_CheckedClassWordVector_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_004A8FD0, game::exe::fn::other::STL_CheckedClassWordVector_Resize_004a8fd0, self, {a1, a2}); }
+inline s32 function_4A9340(Word self, Word a1) { return callVia<s32>(k3_004A9340, game::exe::fn::other::fn_4A9340, self, {a1}); }
+inline s32 PlanePartClass_LoadFromGlobals(Word self) { return callVia<s32>(k3_004A9960, game::exe::fn::planes::BSP_PlanePartClass_LoadFromGlobals, self); }
 }
 }

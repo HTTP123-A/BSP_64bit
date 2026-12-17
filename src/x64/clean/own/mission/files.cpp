@@ -60,8 +60,14 @@ u64 timeOf(const std::string& path) {
 void makeFolder(const std::string& path) { ask(exe::var::imports::createDirectory, {Path(path).get(), 0}); }
 void eraseFolder(const std::string& path) { ask(exe::var::imports::removeDirectory, {Path(path).get()}); }
 bool hasRoom(const char* folder, u64 bytes) {                               // folder: the game's own text, handed on as it is
-    u32 room[2] = {}, all[2] = {}, free[2] = {};
-    return ask(exe::var::imports::diskSpace, {folder, &room, &all, &free}) && (static_cast<u64>(room[1]) << 32 | room[0]) >= bytes;
+    auto& c = game::cpu();                                                // the three 64-bit sizes where the exe (BEB810) has them in its frame:
+    const u32 keep = c.esp, frame = (keep - 4) & ~7u;                     // ebp aligned to 8, then 368 bytes of locals
+    const u32 room = frame - 360, free = frame - 352, all = frame - 344;   // exe esp+18h, +20h, +28h below the 170h-byte frame
+    c.esp = frame - 392;
+    const bool asked = ask(exe::var::imports::diskSpace, {folder, room, all, free}) != 0;
+    const bool enough = asked && (x32::m32(room + 4) > 0 || x32::m32(room) >= bytes);   // the exe: high word above 0, or the low word at least the size
+    c.esp = keep;
+    return enough;
 }
 std::string documents() {
     constexpr u32 kDocuments = 5;

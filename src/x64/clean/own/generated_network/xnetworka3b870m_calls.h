@@ -20,7 +20,7 @@ inline s32& g_CE2238 = global<s32>(game::exe::var::import::kernel32_CreateThread
 inline s32& g_CE22A0 = global<s32>(game::exe::var::import::kernel32_SetThreadPriority);
 namespace exe {
 inline s32 NetworkConsoleChannel_ReturnQueuesAndReset(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A3B150, game::exe::fn::network::BSP_NetworkConsoleChannel_ReturnQueuesAndReset, self, {a1, a2}); }
-inline s32 NetworkConsoleSendBase_Construct(Word self) { return call<s32>(game::exe::fn::network::BSP_NetworkConsoleSendBase_Construct, self); }
+inline s32 NetworkConsoleSendBase_Construct(Word self) { return callVia<s32>(k3_00A3CF00, game::exe::fn::network::BSP_NetworkConsoleSendBase_Construct, self); }
 inline Object_9* CriticalSection_Create() { return callVia<Object_9*>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 }

@@ -540,6 +540,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::NativeParticleModel_Construct), "auto_effects", "NativeParticleModel_Construct", GAME_MEMBER(NativeParticleModel_Construct)},
     {EXE_ROW(fn::effects::ParticleDefinition_AppendEmitter), "auto_effects", "ParticleDefinition_AppendEmitter", GAME_MEMBER(ParticleDefinition_AppendEmitter)},
 };
+extern "C" const x32::Fn k3a_0095D400 = GAME_MEMBER(Unit_ReleaseEffects); extern "C" void k3_0095D400(x32::Cpu& c) { k3a_0095D400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF0F20 = GAME_MEMBER(FoliageGroupManager_CreateFloatingParticles); extern "C" void k3_00AF0F20(x32::Cpu& c) { k3a_00AF0F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0095BE70 = GAME_MEMBER(function_95BE70); extern "C" void k3_0095BE70(x32::Cpu& c) { k3a_0095BE70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF2650 = GAME_STDCALL(ParticleSystem_DestroyLock); extern "C" void k3_00AF2650(x32::Cpu& c) { k3a_00AF2650(c); }   // K3 direct target
 const bool installed = install(rows);

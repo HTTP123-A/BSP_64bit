@@ -20,6 +20,6 @@ inline s32 SpatialSoundEvent_Construct(Word self, Word a1, Word a2, Word a3, Wor
 inline s32 SpatialSoundChannel_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10) { return callVia<s32>(k3_00A8A2E0, game::exe::fn::sound::BSP_SpatialSoundChannel_Construct, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10}); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 }
 }

@@ -353,6 +353,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_42AAC0), "lanec_scene", "function_42AAC0", GAME_STDCALL(function_42AAC0)},
     {EXE_ROW(fn::scene::function_42ABE0), "lanec_scene", "function_42ABE0", GAME_STDCALL(function_42ABE0)},
 };
+extern "C" const x32::Fn k3a_0041EF90 = GAME_MEMBER(TerrainGridLayer_Serialize); extern "C" void k3_0041EF90(x32::Cpu& c) { k3a_0041EF90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00428260 = GAME_MEMBER(function_428260); extern "C" void k3_00428260(x32::Cpu& c) { k3a_00428260(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429010 = GAME_MEMBER(BitCursor_WriteSignedByteBits); extern "C" void k3_00429010(x32::Cpu& c) { k3a_00429010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429030 = GAME_MEMBER(BitCursor_WriteSignedWordBits); extern "C" void k3_00429030(x32::Cpu& c) { k3a_00429030(c); }   // K3 direct target

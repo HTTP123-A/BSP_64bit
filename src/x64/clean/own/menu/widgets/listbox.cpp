@@ -128,3 +128,18 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu
+extern "C" const x32::Fn k3a_00A9AC50 = &x32::FnT<decltype(&::menu::rowsOf)>::adapt<x32::CC_THISCALL, &::menu::rowsOf>; extern "C" void k3_00A9AC50(x32::Cpu& c) { k3a_00A9AC50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9AC90 = &x32::FnT<decltype(&::menu::setFlags)>::adapt<x32::CC_THISCALL, &::menu::setFlags>; extern "C" void k3_00A9AC90(x32::Cpu& c) { k3a_00A9AC90(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9B340 = &x32::FnT<decltype(&::menu::applyState)>::adapt<x32::CC_THISCALL, &::menu::applyState>; extern "C" void k3_00A9B340(x32::Cpu& c) { k3a_00A9B340(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9C380 = &x32::FnT<decltype(&::menu::enableRow)>::adapt<x32::CC_THISCALL, &::menu::enableRow>; extern "C" void k3_00A9C380(x32::Cpu& c) { k3a_00A9C380(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9C740 = &x32::FnT<decltype(&::menu::chooseRow)>::adapt<x32::CC_THISCALL, &::menu::chooseRow>; extern "C" void k3_00A9C740(x32::Cpu& c) { k3a_00A9C740(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9C7C0 = &x32::FnT<decltype(&::menu::chooseIndex)>::adapt<x32::CC_THISCALL, &::menu::chooseIndex>; extern "C" void k3_00A9C7C0(x32::Cpu& c) { k3a_00A9C7C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9C8F0 = &x32::FnT<decltype(&::menu::chooseSilently)>::adapt<x32::CC_THISCALL, &::menu::chooseSilently>; extern "C" void k3_00A9C8F0(x32::Cpu& c) { k3a_00A9C8F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9C920 = &x32::FnT<decltype(&::menu::chosenIndex)>::adapt<x32::CC_THISCALL, &::menu::chosenIndex>; extern "C" void k3_00A9C920(x32::Cpu& c) { k3a_00A9C920(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9C990 = &x32::FnT<decltype(&::menu::chosenData)>::adapt<x32::CC_THISCALL, &::menu::chosenData>; extern "C" void k3_00A9C990(x32::Cpu& c) { k3a_00A9C990(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9CA00 = &x32::FnT<decltype(&::menu::rowInUse)>::adapt<x32::CC_THISCALL, &::menu::rowInUse>; extern "C" void k3_00A9CA00(x32::Cpu& c) { k3a_00A9CA00(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9CC50 = &x32::FnT<decltype(&::menu::moveUp)>::adapt<x32::CC_THISCALL, &::menu::moveUp>; extern "C" void k3_00A9CC50(x32::Cpu& c) { k3a_00A9CC50(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9CDC0 = &x32::FnT<decltype(&::menu::clearChoice)>::adapt<x32::CC_THISCALL, &::menu::clearChoice>; extern "C" void k3_00A9CDC0(x32::Cpu& c) { k3a_00A9CDC0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9CDF0 = &x32::FnT<decltype(&::menu::useOnly)>::adapt<x32::CC_FASTCALL, &::menu::useOnly>; extern "C" void k3_00A9CDF0(x32::Cpu& c) { k3a_00A9CDF0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9CEB0 = &x32::FnT<decltype(&::menu::setShare)>::adapt<x32::CC_THISCALL, &::menu::setShare>; extern "C" void k3_00A9CEB0(x32::Cpu& c) { k3a_00A9CEB0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A9DA30 = &x32::FnT<decltype(&::menu::addRow)>::adapt<x32::CC_THISCALL, &::menu::addRow>; extern "C" void k3_00A9DA30(x32::Cpu& c) { k3a_00A9DA30(c); }   // K3 direct target (batch 6: adapter of this module)

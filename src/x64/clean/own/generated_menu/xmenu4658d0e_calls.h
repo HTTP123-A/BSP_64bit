@@ -16,8 +16,8 @@ constexpr u32 kText_explosion_delayed = game::exe::var::text::explosion_delayed;
 constexpr u32 kText_pHF = game::exe::var::text::pHF;   // "pHF"
 namespace exe {
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 MovieTimedItem_Construct(Word self, Word a1) { return callVia<s32>(k3_00465850, game::exe::fn::other::BSP_MovieTimedItem_Construct, self, {a1}); }
 inline MovieAction* MovieAction_ConstructBase(Word self, Word a1) { return callVia<MovieAction*>(k3_00465B60, game::exe::fn::movie::newAction, self, {a1}); }
 }

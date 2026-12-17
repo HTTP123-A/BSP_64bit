@@ -301,6 +301,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_MaterialEffectCacheEntry_DestroyStorage), "auto_effects", "MaterialEffectCacheEntry_DestroyStorage", GAME_MEMBER(MaterialEffectCacheEntry_DestroyStorage)},
     {EXE_ROW(fn::render::BSP_MaterialEffectCacheEntry_CopyConstruct), "auto_effects", "MaterialEffectCacheEntry_CopyConstruct", GAME_MEMBER(MaterialEffectCacheEntry_CopyConstruct)},
 };
+extern "C" const x32::Fn k3a_00B18D60 = GAME_MEMBER(MaterialEffectBase_Construct); extern "C" void k3_00B18D60(x32::Cpu& c) { k3a_00B18D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18900 = GAME_MEMBER(Material_ConstructWithEffect); extern "C" void k3_00B18900(x32::Cpu& c) { k3a_00B18900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18EB0 = GAME_MEMBER(MaterialEffectBase_Destroy); extern "C" void k3_00B18EB0(x32::Cpu& c) { k3a_00B18EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B18F70 = GAME_MEMBER(MaterialEffect_AssignName); extern "C" void k3_00B18F70(x32::Cpu& c) { k3a_00B18F70(c); }   // K3 direct target

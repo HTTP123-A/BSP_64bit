@@ -197,6 +197,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_LayoutWidget1C0), "auto_menu", "HudSupportManagerScreen_LayoutWidget1C0", GAME_MEMBER(HudSupportManagerScreen_LayoutWidget1C0)},
     {EXE_ROW(fn::hud::BSP_HudSupportManagerScreen_RecordIconFrame), "auto_menu", "HudSupportManagerScreen_RecordIconFrame", GAME_MEMBER(HudSupportManagerScreen_RecordIconFrame)},
 };
+extern "C" const x32::Fn k3a_00652C80 = GAME_MEMBER(Hud_UnitIconFrame); extern "C" void k3_00652C80(x32::Cpu& c) { k3a_00652C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00653490 = GAME_MEMBER(function_653490); extern "C" void k3_00653490(x32::Cpu& c) { k3a_00653490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006534E0 = GAME_MEMBER(function_6534E0); extern "C" void k3_006534E0(x32::Cpu& c) { k3a_006534E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006567D0 = GAME_MEMBER(HudSupportManagerScreen_LayoutWidget1C0); extern "C" void k3_006567D0(x32::Cpu& c) { k3a_006567D0(c); }   // K3 direct target

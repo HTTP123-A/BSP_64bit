@@ -15,19 +15,19 @@ inline Ref<Object_14>& g_E198C4 = global<Ref<Object_14>>(game::exe::var::view);
 inline u16& g_F876B8 = global<u16>(game::exe::var::pictureParity);
 inline s32& g_F8A30C = global<s32>(game::exe::var::data::data_F8A30C);
 namespace exe {
-inline s32 PilotBot_SeedPlanSlots(Word self) { return call<s32>(game::exe::fn::planes::BSP_PilotBot_SeedPlanSlots, self); }
-inline bool PilotAvoidBands_Search(Word self, Word a1) { return call<bool>(game::exe::fn::planes::BSP_PilotAvoidBands_Search, self, {a1}); }
+inline s32 PilotBot_SeedPlanSlots(Word self) { return callVia<s32>(k3_0099B450, game::exe::fn::planes::BSP_PilotBot_SeedPlanSlots, self); }
+inline bool PilotAvoidBands_Search(Word self, Word a1) { return callVia<bool>(k3_0099B940, game::exe::fn::planes::BSP_PilotAvoidBands_Search, self, {a1}); }
 inline float PilotBot_SlewSlot(Word self, Word a1, Word a2) { return callFloatVia(k3_0099BB40, game::exe::fn::planes::BSP_PilotBot_SlewSlot, self, {a1, a2}); }
 inline PilotPlan* PilotPlan_Construct(Word self, Word a1) { return callVia<PilotPlan*>(k3_0099BE30, game::exe::fn::planes::BSP_PilotPlan_Construct_0099be30, self, {a1}); }
-inline s32 BotTaskGun_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_BotTaskGun_Construct, self, {a1}); }
+inline s32 BotTaskGun_Construct(Word self, Word a1) { return callVia<s32>(k3_009FAAD0, game::exe::fn::weapons::BSP_BotTaskGun_Construct, self, {a1}); }
 inline s32 BotTaskGun_InitAimParameters(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_009FAB60, game::exe::fn::weapons::BSP_BotTaskGun_InitAimParameters, self, {a1, a2, a3, a4}); }
 inline s32 PilotBot_OpportunisticRocketConstruct(Word self, Word a1) { return callVia<s32>(k3_009FCEF0, game::exe::fn::weapons::BSP_PilotBot_OpportunisticRocketConstruct, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
-inline Vec3* TargetDescriptor_ResolvePosition(Word self, Word a1) { return call<Vec3*>(game::exe::fn::orderTarget::position, self, {a1}); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloatVia(k3_0042B2F0, game::exe::fn::math::length, self); }
+inline Vec3* TargetDescriptor_ResolvePosition(Word self, Word a1) { return callVia<Vec3*>(k3_006F7DD0, game::exe::fn::orderTarget::position, self, {a1}); }
 inline Object_19* WeaponDirector_CurrentCommand(Word self) { return callVia<Object_19*>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
 inline TargetDescriptor* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<TargetDescriptor*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
-inline s32 PilotPlan_ResetCommandTimer(Word self) { return call<s32>(game::exe::fn::planes::BSP_PilotPlan_ResetCommandTimer, self); }
+inline s32 PilotPlan_ResetCommandTimer(Word self) { return callVia<s32>(k3_007D7A40, game::exe::fn::planes::BSP_PilotPlan_ResetCommandTimer, self); }
 }
 }

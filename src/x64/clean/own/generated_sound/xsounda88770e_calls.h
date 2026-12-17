@@ -15,7 +15,7 @@ inline s32& g_F8BBE8 = global<s32>(game::exe::var::data::soundSamples);
 inline Ref<Object_8>& g_1090AB0 = global<Ref<Object_8>>(game::exe::var::timer);
 namespace exe {
 inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return callVia<s32>(k3_00A7A460, game::exe::fn::sound::BSP_SoundSystem_SampleFmodMemoryStats, 0, {a1}); }
-inline s32 SoundSystem_InitializeLuaConfiguration(Word self) { return call<s32>(game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration, self); }
+inline s32 SoundSystem_InitializeLuaConfiguration(Word self) { return callVia<s32>(k3_00A7FF80, game::exe::fn::script::BSP_SoundSystem_InitializeLuaConfiguration, self); }
 inline s32 SoundSystem_Construct_Provisional(Word self) { return callVia<s32>(k3_00A81480, game::exe::fn::sound::BSP_SoundSystem_Construct_Provisional, self); }
 inline s32 SoundResourceOwner_Construct_Provisional(Word self) { return callVia<s32>(k3_00A858F0, game::exe::fn::files::BSP_SoundResourceOwner_Construct_Provisional, self); }
 inline s32 SoundAuxiliaryTree_Construct_Provisional(Word self) { return callVia<s32>(k3_00A88650, game::exe::fn::sound::BSP_SoundAuxiliaryTree_Construct_Provisional, self); }
@@ -30,6 +30,6 @@ inline s32 function_C2DF14(Word a1, Word a2) { return call<s32>(game::exe::fn::o
 inline s32 function_C2DF1A(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::other::fn_C2DF1A, 0, {a1, a2, a3, a4, a5, a6}); }
 inline s32 function_C2DF20(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_C2DF20, 0, {a1, a2}); }
 inline s32 function_C2DF80(Word a1) { return call<s32>(game::exe::fn::other::fn_C2DF80, 0, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
 }
 }

@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "h9ed6b0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9ed6b0 {
 namespace {
@@ -970,6 +971,7 @@ u8 ShipAi_ControlsStep(ShipAi* self, float x1) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_ControlsStep), "auto_ai", "ShipAi_ControlsStep", GAME_MEMBER(ShipAi_ControlsStep)},
 };
+// k3_009ED6B0 moved to ai/ship_avoidance.cpp (17/12 lane A: lane E2 made that row the winner, auto text pinned off; was K3_BYPASS)
 const bool installed = install(rows);
 }  // namespace
 }

@@ -326,6 +326,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_77E4C0), "auto_network", "function_77E4C0", GAME_MEMBER(function_77E4C0)},
     {EXE_ROW(fn::network::BSP_NetEntity_AddPeerHolder), "auto_network", "NetEntity_AddPeerHolder", GAME_MEMBER(NetEntity_AddPeerHolder)},
 };
+extern "C" const x32::Fn k3a_0077C2A0 = GAME_MEMBER(Session_RouteMessage); extern "C" void k3_0077C2A0(x32::Cpu& c) { k3a_0077C2A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077A5D0 = GAME_MEMBER(Unit_ApplyRoleOwnerSlots); extern "C" void k3_0077A5D0(x32::Cpu& c) { k3a_0077A5D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077BA60 = GAME_STDCALL(NetEntityPeerHolder_BuyNode); extern "C" void k3_0077BA60(x32::Cpu& c) { k3a_0077BA60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0077C160 = GAME_MEMBER(NetEntity_WriteReplicationState); extern "C" void k3_0077C160(x32::Cpu& c) { k3a_0077C160(c); }   // K3 direct target

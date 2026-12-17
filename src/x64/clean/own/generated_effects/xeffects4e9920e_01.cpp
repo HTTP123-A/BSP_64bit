@@ -565,6 +565,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::fn_53EB10), "auto_effects", "function_53EB10", GAME_MEMBER(function_53EB10)},
     {EXE_ROW(fn::camera::BSP_FreeCameraEffect_Update), "auto_effects", "FreeCameraEffect_Update", GAME_MEMBER(FreeCameraEffect_Update)},
 };
+extern "C" const x32::Fn k3a_004ECA30 = GAME_REGISTERS(SceneRecord_ReadWeatherFogAndCloudLights); extern "C" void k3_004ECA30(x32::Cpu& c) { k3a_004ECA30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0053EE00 = GAME_MEMBER(FreeCameraEffect_Update); extern "C" void k3_0053EE00(x32::Cpu& c) { k3a_0053EE00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0053D300 = GAME_MEMBER(function_53D300); extern "C" void k3_0053D300(x32::Cpu& c) { k3a_0053D300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0053E030 = GAME_MEMBER(FreeCameraEffectEntry_CopyConstruct); extern "C" void k3_0053E030(x32::Cpu& c) { k3a_0053E030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0053E0E0 = GAME_MEMBER(HudFreeCameraScreen_AcquireTestEffects); extern "C" void k3_0053E0E0(x32::Cpu& c) { k3a_0053E0E0(c); }   // K3 direct target

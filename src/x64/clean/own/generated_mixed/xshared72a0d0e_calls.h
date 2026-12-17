@@ -41,8 +41,8 @@ inline Ref<Object_23>& g_10909B0 = global<Ref<Object_23>>(game::exe::var::effect
 inline Ref<Object_22>& g_109CECC = global<Ref<Object_22>>(game::exe::var::mission::storage);
 namespace exe {
 inline s32 NetworkClient_StopThreads(Word self) { return callVia<s32>(k3_00A3B6E0, game::exe::fn::network::BSP_NetworkClient_StopThreads, self); }
-inline s32 function_A4D476() { return call<s32>(game::exe::fn::shared::fn_A4D476, 0); }
-inline s32 GuiManager_ResetScreens(Word self) { return call<s32>(game::exe::fn::guiManager::resetScreens, self); }
+inline s32 function_A4D476() { return callVia<s32>(k3_00A4D476, game::exe::fn::shared::fn_A4D476, 0); }
+inline s32 GuiManager_ResetScreens(Word self) { return callVia<s32>(k3_00AA0F70, game::exe::fn::guiManager::resetScreens, self); }
 inline s32 function_BB4DB0() { return callVia<s32>(k3_00BB4DB0, game::exe::fn::save::fn_BB4DB0, 0); }
 inline s32 GlobalObject_Destroy_01090900() { return callVia<s32>(k3_00BBC5D0, game::exe::fn::other::BSP_GlobalObject_Destroy_01090900, 0); }
 inline s32 SingletonLifetime_Unregister(Word self, Word a1) { return callVia<s32>(k3_00BCFCA0, game::exe::fn::shared::forgetSingleton, self, {a1}); }
@@ -54,29 +54,29 @@ inline s32 ApplicationLoop_Construct(Word self) { return callVia<s32>(k3_00BEA97
 inline s32 function_BEA990(Word self) { return callVia<s32>(k3_00BEA990, game::exe::fn::shared::fn_BEA990, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, game::exe::fn::mission::endLink, self); }
-inline s32 Singleton_Destroy(Word self) { return call<s32>(game::exe::fn::app::BSP_Singleton_Destroy_00f8753c, self); }
+inline s32 Singleton_Destroy(Word self) { return callVia<s32>(k3_004C0EF0, game::exe::fn::app::BSP_Singleton_Destroy_00f8753c, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 Trace_MessageStub() { return callVia<s32>(k3_004C9C90, game::exe::fn::other::BSP_Trace_MessageStub, 0); }
-inline s32 Game_OnDestroy(Word self) { return call<s32>(game::exe::fn::other::BSP_Game_OnDestroy, self); }
+inline s32 Game_OnDestroy(Word self) { return callVia<s32>(k3_004DC5C0, game::exe::fn::other::BSP_Game_OnDestroy, self); }
 inline FileStoreFactory* FileStoreFactory_GetSingleton(Word self) { return callVia<FileStoreFactory*>(k3_004FC150, game::exe::fn::menu::files, self); }
 inline Singleton* DebugFeatureOwner_GetSingleton(Word self) { return callVia<Singleton*>(k3_0051F460, game::exe::fn::app::BSP_DebugFeatureOwner_GetSingleton, self); }
 inline s32 AppPointerVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00735F30, game::exe::fn::other::BSP_AppPointerVector_Resize, self, {a1}); }
-inline s32 Singleton_Register_0109cf00(Word self) { return call<s32>(game::exe::fn::app::BSP_Singleton_Register_0109cf00, self); }
+inline s32 Singleton_Register_0109cf00(Word self) { return callVia<s32>(k3_00736100, game::exe::fn::app::BSP_Singleton_Register_0109cf00, self); }
 inline s32 Singleton_Destroy_7361A0(Word self) { return callVia<s32>(k3_007361A0, game::exe::fn::app::BSP_Singleton_Destroy_00f8bbf8, self); }
 inline s32 Singleton_Destroy_736250(Word self) { return callVia<s32>(k3_00736250, game::exe::fn::app::BSP_Singleton_Destroy_00f8bc5c, self); }
 inline s32 Singleton_Destroy_736300(Word self) { return callVia<s32>(k3_00736300, game::exe::fn::app::BSP_Singleton_Destroy_00f8bf44, self); }
-inline s32 Singleton_Destroy_0109cf14(Word self) { return call<s32>(game::exe::fn::app::BSP_Singleton_Destroy_0109cf14, self); }
+inline s32 Singleton_Destroy_0109cf14(Word self) { return callVia<s32>(k3_007363B0, game::exe::fn::app::BSP_Singleton_Destroy_0109cf14, self); }
 inline s32 Singleton_Destroy_736930(Word self) { return callVia<s32>(k3_00736930, game::exe::fn::app::BSP_Singleton_Destroy_00f8d420, self); }
 inline s32 Singleton_Destroy_01090490(Word self) { return callVia<s32>(k3_007369E0, game::exe::fn::app::BSP_Singleton_Destroy_01090490, self); }
-inline s32 SingletonHolder_Destruct(Word self) { return call<s32>(game::exe::fn::app::BSP_SingletonHolder_Destruct_00f88c20, self); }
+inline s32 SingletonHolder_Destruct(Word self) { return callVia<s32>(k3_00736F70, game::exe::fn::app::BSP_SingletonHolder_Destruct_00f88c20, self); }
 inline s32 MpkgFactory_DeletingDestructor(Word self, Word a1) { return callVia<s32>(k3_00737090, game::exe::fn::other::BSP_MpkgFactory_DeletingDestructor, self, {a1}); }
-inline s32 FileAccessLogBase_Construct(Word self) { return call<s32>(game::exe::fn::other::BSP_FileAccessLogBase_Construct, self); }
+inline s32 FileAccessLogBase_Construct(Word self) { return callVia<s32>(k3_007374A0, game::exe::fn::other::BSP_FileAccessLogBase_Construct, self); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline s32 function_888750() { return callVia<s32>(k3_00888750, game::exe::fn::script::fn_888750, 0); }
 }
 }

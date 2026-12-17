@@ -36,15 +36,15 @@ inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
 inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
 inline s32 PilotBot_EvaluatePlanSlotAxes(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099BC00, game::exe::fn::planes::BSP_PilotBot_EvaluatePlanSlotAxes, self, {a1, a2, a3}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline Object_23* operator_new(Word a1) { return call<Object_23*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, self, {a1, a2, a3}); }
 inline s32 STL_CheckedVector12_Size(Word self) { return callVia<s32>(k3_00415290, game::exe::fn::other::STL_CheckedVector12_Size_00415290, self); }
 inline s32 STL_Vector12_Allocate(Word self) { return callVia<s32>(k3_00415720, game::exe::fn::other::STL_Vector12_Allocate_00415720, self); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloatVia(k3_00419010, game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
 inline s32 STL_Vector12_UninitializedCopy(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00419900, game::exe::fn::app::STL_Vector12_UninitializedCopy_00419900, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_Vector12_AssignFill(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0041C500, game::exe::fn::other::STL_Vector12_AssignFill_0041C500, 0, {a1, a2, a3}); }
 inline s32 STL_Vector12_UninitializedFillLoop(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0041C7B0, game::exe::fn::app::STL_Vector12_UninitializedFillLoop_0041C7B0, self, edx_, {a1, a2, a3, a4}); }
@@ -54,28 +54,28 @@ inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041
 inline s32 STL_Vector12_UninitializedCopyChecked(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0041F480, game::exe::fn::app::STL_Vector12_UninitializedCopyChecked_0041F480, self, {a1, a2, a3}); }
 inline s32 function_41F870() { return callVia<s32>(k3_0041F870, game::exe::fn::scene::fn_41F870, 0); }
 inline s32 Vector3f_ScaleInPlace(Word self, Word a1) { return callVia<s32>(k3_0042AE50, game::exe::fn::other::BSP_Vector3f_ScaleInPlace, self, {a1}); }
-inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(game::exe::fn::math::length, self); }
-inline Object_18* GameTuning_GetSingleton(Word self) { return call<Object_18*>(game::exe::fn::settings::tuning, self); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloatVia(k3_0042B2F0, game::exe::fn::math::length, self); }
+inline Object_18* GameTuning_GetSingleton(Word self) { return callVia<Object_18*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline Vec3* Vector3f_SetRandomUnitDirection(Word self) { return callVia<Vec3*>(k3_00439950, game::exe::fn::planes::randomDirection, self); }
 inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return callVia<bool>(k3_00443D00, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, 0, {a1, a2}); }
-inline s32 WeatherFloatMap_LowerBound(Word self, Word a1) { return call<s32>(game::exe::fn::ocean::BSP_WeatherFloatMap_LowerBound, self, {a1}); }
+inline s32 WeatherFloatMap_LowerBound(Word self, Word a1) { return callVia<s32>(k3_00443D60, game::exe::fn::ocean::BSP_WeatherFloatMap_LowerBound, self, {a1}); }
 inline s32 NativeString_ConstructCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_0044BCB0, game::exe::fn::other::BSP_NativeString_ConstructCopy, self, edx_); }
-inline bool UnitClass_IsParkBomber(Word self) { return call<bool>(game::exe::fn::planes::isParkBomber, self); }
+inline bool UnitClass_IsParkBomber(Word self) { return callVia<bool>(k3_0047B850, game::exe::fn::planes::isParkBomber, self); }
 inline s32 PooledStringList_AllocateSentinel() { return callVia<s32>(k3_004C3020, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, 0); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
 inline s32 PooledStringList_Destruct(Word self) { return callVia<s32>(k3_004D28A0, game::exe::fn::other::BSP_PooledStringList_Destruct, self); }
 inline s32 function_5FD120(Word self, Word a1) { return callVia<s32>(k3_005FD120, game::exe::fn::other::fn_5FD120, self, {a1}); }
 inline s32 StringMapCI_NodeValue_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_005FF330, game::exe::fn::other::BSP_StringMapCI_NodeValue_Construct, self, {a1, a2}); }
-inline Object_31* function_6000B0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_31*>(game::exe::fn::other::fn_6000B0, self, {a1, a2, a3, a4}); }
+inline Object_31* function_6000B0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_31*>(k3_006000B0, game::exe::fn::other::fn_6000B0, self, {a1, a2, a3, a4}); }
 inline s32 function_68E0C0(Word self) { return callVia<s32>(k3_0068E0C0, game::exe::fn::other::fn_68E0C0, self); }
 inline s32 function_68E7E0() { return callVia<s32>(k3_0068E7E0, game::exe::fn::scene::fn_68E7E0, 0); }
 inline s32 STL_Deque_NativeString_GrowMap(Word self, Word a1) { return callVia<s32>(k3_0068E8A0, game::exe::fn::other::STL_Deque_NativeString_GrowMap, self, {a1}); }
 inline s32 SessionMessage_ConstructPlaneTakeoff(Word self) { return callVia<s32>(k3_00762A00, game::exe::fn::planes::BSP_SessionMessage_ConstructPlaneTakeoff, self); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline s32 Plane_ActuatorCRetract(Word self) { return callVia<s32>(k3_007B8DA0, game::exe::fn::models::BSP_Plane_ActuatorCRetract, self); }
-inline s32 Plane_LandingSiteProbe(Word self, Word a1) { return call<s32>(game::exe::fn::planes::lookForSite, self, {a1}); }
+inline s32 Plane_LandingSiteProbe(Word self, Word a1) { return callVia<s32>(k3_007C5AC0, game::exe::fn::planes::lookForSite, self, {a1}); }
 inline bool PlaneFlight_GroundRollLaw(Word self, Word a1, Word a2) { return callVia<bool>(k3_007DCCF0, game::exe::fn::render::BSP_PlaneFlight_GroundRollLaw, self, {a1, a2}); }
-inline s32 Ship_CountLoadedTorpedoTubes(Word self) { return call<s32>(game::exe::fn::unit::loadedTubes, self); }
+inline s32 Ship_CountLoadedTorpedoTubes(Word self) { return callVia<s32>(k3_00810E90, game::exe::fn::unit::loadedTubes, self); }
 inline bool UnitInstance_IsLocalPlayerRole(Word self, Word a1) { return callVia<bool>(k3_00927F30, game::exe::fn::unit::isLocalPlayersRole, self, {a1}); }
 }
 }

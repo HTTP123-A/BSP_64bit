@@ -327,3 +327,5 @@ extern "C" const x32::Fn k3a_00A3F3D0 = GAME_MEMBER(OnlineSignin_RequestUser); e
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0098F9A0 = &::game::xmenu98f760e::enter_98F9A0; extern "C" void k3_0098F9A0(x32::Cpu& c) { k3a_0098F9A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00992480 = &::game::xmenu98f760e::enter_992480; extern "C" void k3_00992480(x32::Cpu& c) { k3a_00992480(c); }   // K3 direct target (batch 6: adapter of this module)

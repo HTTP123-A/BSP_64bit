@@ -233,6 +233,9 @@ x32::Rep rows[] = {
     ROW(0xAEFF40, "loadFolder", GAME_MEMBER(loadFolder))
     ROW(0xAF0060, "load", GAME_MEMBER(load))
 };
+extern "C" const x32::Fn k3a_00AEFB20 = (GAME_MEMBER(findItem)); extern "C" void k3_00AEFB20(x32::Cpu& c) { k3a_00AEFB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AEFF40 = (GAME_MEMBER(loadFolder)); extern "C" void k3_00AEFF40(x32::Cpu& c) { k3a_00AEFF40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF0060 = (GAME_MEMBER(load)); extern "C" void k3_00AF0060(x32::Cpu& c) { k3a_00AF0060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AEFA30 = (GAME_MEMBER(unload)); extern "C" void k3_00AEFA30(x32::Cpu& c) { k3a_00AEFA30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -1,6 +1,7 @@
 // xsharedae6c80_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsharedae6c80_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xsharedae6c80 {
@@ -205,3 +206,7 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00AE6C80 = &::game::xsharedae6c80::enter_AE6C80; extern "C" void k3_00AE6C80(x32::Cpu& c) { k3a_00AE6C80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AE6CD0 = &::game::xsharedae6c80::enter_AE6CD0; extern "C" void k3_00AE6CD0(x32::Cpu& c) { k3a_00AE6CD0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AE6F10 = &::game::xsharedae6c80::enter_AE6F10; extern "C" void k3_00AE6F10(x32::Cpu& c) { k3a_00AE6F10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AE7150 = &::game::xsharedae6c80::enter_AE7150; extern "C" void k3_00AE7150(x32::Cpu& c) { k3a_00AE7150(c); }   // K3 direct target (batch 6: adapter of this module)

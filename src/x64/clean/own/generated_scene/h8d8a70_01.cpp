@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h8d8a70_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h8d8a70 {
 namespace {
@@ -81,6 +82,7 @@ char* SceneTokenizer_PeekToken(SceneTokenizer* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneTokenizer_PeekToken), "auto_scene", "SceneTokenizer_PeekToken", GAME_MEMBER(SceneTokenizer_PeekToken)},
 };
+extern "C" const x32::Fn k3a_008D8A70 = GAME_MEMBER(SceneTokenizer_PeekToken); extern "C" void k3_008D8A70(x32::Cpu& c) { k3a_008D8A70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

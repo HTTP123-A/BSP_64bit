@@ -193,6 +193,7 @@ x32::Rep rows[] = {
     ROW(0xB305D0, "clearEntries", clearEntries)
     ROW(0xB305E0, "clearEntries", clearEntries)
 };
+extern "C" const x32::Fn k3a_00B30270 = (GAME_MEMBER(resizeEntries)); extern "C" void k3_00B30270(x32::Cpu& c) { k3a_00B30270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B30410 = (GAME_MEMBER(resizeEntries)); extern "C" void k3_00B30410(x32::Cpu& c) { k3a_00B30410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B31630 = (GAME_MEMBER(clear<bytesOfDeclaration>)); extern "C" void k3_00B31630(x32::Cpu& c) { k3a_00B31630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B316C0 = (GAME_MEMBER(clear<bytesOfOther>)); extern "C" void k3_00B316C0(x32::Cpu& c) { k3a_00B316C0(c); }   // K3 direct target

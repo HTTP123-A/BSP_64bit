@@ -7,7 +7,7 @@
 namespace game::xsharedce0b20_lc4 {
 
 namespace exe {
-inline s32 GuiSoundPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiSoundPool_Destroy, self); }
+inline s32 GuiSoundPool_Destroy(Word self) { return callVia<s32>(k3_00ACD2F0, game::exe::fn::hud::BSP_GuiSoundPool_Destroy, self); }
 inline s32 GuiClipBoxPool_Destroy(Word self) { return callVia<s32>(k3_00ACE3E0, game::exe::fn::hud::BSP_GuiClipBoxPool_Destroy, self); }
 }
 }

@@ -46,20 +46,20 @@ inline Ref<Object_19>& g_F8D394 = global<Ref<Object_19>>(game::exe::var::mission
 namespace exe {
 inline s32 function_9D5E00(Word a1) { return callVia<s32>(k3_009D5E00, game::exe::fn::ships::fn_9D5E00, 0, {a1}); }
 inline s32 Model_SetTextureSlotAll_Provisional(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B850F0, game::exe::fn::render::BSP_Model_SetTextureSlotAll_Provisional, self, edx_, {a1}); }
-inline s32 Model_GetDiffuseColorByEffect_Provisional(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional, self, edx_, {a1}); }
+inline s32 Model_GetDiffuseColorByEffect_Provisional(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00B85200, game::exe::fn::models::BSP_Model_GetDiffuseColorByEffect_Provisional, self, edx_, {a1}); }
 inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
 inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline Object_22* Entity_GetVisualClassField160(Word self) { return callVia<Object_22*>(k3_00476B90, game::exe::fn::entity::getVisualClassField160, self); }
-inline s32 LeakManager_WriteZones(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_LeakManager_WriteZones, self, {a1}); }
+inline s32 LeakManager_WriteZones(Word self, Word a1) { return callVia<s32>(k3_0074EF20, game::exe::fn::other::BSP_LeakManager_WriteZones, self, {a1}); }
 inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct, self); }
 inline bool UnitInstance_IsOccupantOwner(Word self) { return callVia<bool>(k3_00778890, game::exe::fn::entity::isOccupantOwner, self); }
 inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00779FC0, game::exe::fn::network::BSP_Entity_SendMessageToPeer, self, {a1, a2}); }
-inline s32 UnitPoseHistoryRing_Fill(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_UnitPoseHistoryRing_Fill, self, {a1, a2}); }
+inline s32 UnitPoseHistoryRing_Fill(Word self, Word a1, Word a2) { return callVia<s32>(k3_00810020, game::exe::fn::other::BSP_UnitPoseHistoryRing_Fill, self, {a1, a2}); }
 inline s32 SessionMessage_SHIP_CREATE_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00813A20, game::exe::fn::ships::BSP_SessionMessage_SHIP_CREATE_Construct, self, {a1, a2, a3}); }
 inline s32 WeaponDirector_DumpProperties(Word self, Word a1) { return callVia<s32>(k3_008362A0, game::exe::fn::weapons::BSP_WeaponDirector_DumpProperties, self, {a1}); }
-inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloat(game::exe::fn::body::axisSpeed, self); }
-inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
+inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloatVia(k3_0092D730, game::exe::fn::body::axisSpeed, self); }
+inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return callVia<s32>(k3_0095BB10, game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
 }
 }

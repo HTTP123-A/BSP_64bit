@@ -405,6 +405,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_73C340), "auto_menu", "function_73C340", GAME_STDCALL(function_73C340)},
     {EXE_ROW(fn::other::BSP_SystemOptions_ProbeHardware), "auto_menu", "SystemOptions_ProbeHardware", GAME_STDCALL(SystemOptions_ProbeHardware)},
 };
+extern "C" const x32::Fn k3a_007363B0 = GAME_STDCALL(Singleton_Destroy_0109cf14); extern "C" void k3_007363B0(x32::Cpu& c) { k3a_007363B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0073C3B0 = GAME_STDCALL(SystemOptions_ProbeHardware); extern "C" void k3_0073C3B0(x32::Cpu& c) { k3a_0073C3B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00734E50 = GAME_MEMBER(NarrativeList_ReplaceAll); extern "C" void k3_00734E50(x32::Cpu& c) { k3a_00734E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007361A0 = GAME_STDCALL(Singleton_Destroy_7361A0); extern "C" void k3_007361A0(x32::Cpu& c) { k3a_007361A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00736250 = GAME_STDCALL(Singleton_Destroy_736250); extern "C" void k3_00736250(x32::Cpu& c) { k3a_00736250(c); }   // K3 direct target

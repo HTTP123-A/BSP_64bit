@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h810630_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h810630 {
 namespace {
@@ -59,6 +60,7 @@ void UnitWake_SampleAtDistance(UnitWake* self, float distance, Vec3* position, V
 x32::Rep rows[] = {
     {EXE_ROW(fn::ship::pointOnWake), "auto_render", "UnitWake_SampleAtDistance", GAME_MEMBER(UnitWake_SampleAtDistance)},
 };
+extern "C" const x32::Fn k3a_00810630 = GAME_MEMBER(UnitWake_SampleAtDistance); extern "C" void k3_00810630(x32::Cpu& c) { k3a_00810630(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

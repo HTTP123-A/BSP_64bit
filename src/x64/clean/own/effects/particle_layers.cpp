@@ -279,6 +279,8 @@ x32::Rep rows[] = {
     {0xB05550, "particle_layers", "drawStore", GAME_MEMBER(drawStore)},
     {0xB05730, "particle_layers", "destroyStore", GAME_MEMBER(destroyStore)},
 };
+extern "C" const x32::Fn k3a_00AF63A0 = GAME_MEMBER(buildFrame); extern "C" void k3_00AF63A0(x32::Cpu& c) { k3a_00AF63A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AFF5F0 = GAME_MEMBER(constructLayer); extern "C" void k3_00AFF5F0(x32::Cpu& c) { k3a_00AFF5F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF10F0 = GAME_MEMBER(materialFor); extern "C" void k3_00AF10F0(x32::Cpu& c) { k3a_00AF10F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF1130 = GAME_MEMBER(floatingMeshOf); extern "C" void k3_00AF1130(x32::Cpu& c) { k3a_00AF1130(c); }   // K3 direct target
 const bool installed = install(rows);

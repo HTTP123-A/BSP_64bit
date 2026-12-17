@@ -33,18 +33,18 @@ inline s32 StreamedDialogManager_ClearChannels(Word self) { return callVia<s32>(
 inline s32 SoundManager_ApplyGlobalLevel(Word self, Word a1) { return callVia<s32>(k3_00A7A440, game::exe::fn::mission::setLoudness, self, {a1}); }
 inline s32 SoundSystem_SampleFmodMemoryStats(Word a1) { return callVia<s32>(k3_00A7A460, game::exe::fn::sound::BSP_SoundSystem_SampleFmodMemoryStats, 0, {a1}); }
 inline s32 InputDeviceTable_ResetSlots(Word self) { return callVia<s32>(k3_00A900F0, game::exe::fn::camera::BSP_InputDeviceTable_ResetSlots, self); }
-inline s32 InputManager_GetContextLevel(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_InputManager_GetContextLevel, self, {a1}); }
-inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::input::setContext, self, {a1, a2}); }
+inline s32 InputManager_GetContextLevel(Word self, Word a1) { return callVia<s32>(k3_00A92290, game::exe::fn::camera::BSP_InputManager_GetContextLevel, self, {a1}); }
+inline s32 InputManager_SetContextLevel(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A933F0, game::exe::fn::input::setContext, self, {a1, a2}); }
 inline s32 GamepadForce_ClearAllChannels() { return callVia<s32>(k3_00A95CB0, game::exe::fn::camera::BSP_GamepadForce_ClearAllChannels, 0); }
-inline s32 GuiAnimatedValue_Restart(Word self, Word a1) { return call<s32>(game::exe::fn::models::BSP_GuiAnimatedValue_Restart, self, {a1}); }
-inline s32 GuiManager_SetPointerVisible(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiManager_SetPointerVisible, self, {a1}); }
+inline s32 GuiAnimatedValue_Restart(Word self, Word a1) { return callVia<s32>(k3_00AA0E20, game::exe::fn::models::BSP_GuiAnimatedValue_Restart, self, {a1}); }
+inline s32 GuiManager_SetPointerVisible(Word self, Word a1) { return callVia<s32>(k3_00AA0E50, game::exe::fn::hud::BSP_GuiManager_SetPointerVisible, self, {a1}); }
 inline s32 function_AA0F30() { return callVia<s32>(k3_00AA0F30, game::exe::fn::network::fn_AA0F30, 0); }
-inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(game::exe::fn::effects::endNode, self); }
-inline s32 ResourceManager_DumpCsv(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::files::BSP_ResourceManager_DumpCsv, self, {a1, a2}); }
-inline s32 AllocationStats_LogStartupReport(Word a1) { return call<s32>(game::exe::fn::other::BSP_AllocationStats_LogStartupReport, 0, {a1}); }
+inline s32 Node_UnlinkAndRelease(Word self) { return callVia<s32>(k3_00B6DFA0, game::exe::fn::effects::endNode, self); }
+inline s32 ResourceManager_DumpCsv(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B811C0, game::exe::fn::files::BSP_ResourceManager_DumpCsv, self, {a1, a2}); }
+inline s32 AllocationStats_LogStartupReport(Word a1) { return callVia<s32>(k3_00BE3FD0, game::exe::fn::other::BSP_AllocationStats_LogStartupReport, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 Dyn_World_FlushPendingBodyRemovals(Word self, Word edi_) { return callWith<s32>(game::exe::fn::other::Dyn_World_FlushPendingBodyRemovals, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 AvoidZoneManager_ClearGroups(Word self) { return callVia<s32>(k3_0041F600, game::exe::fn::ai::BSP_AvoidZoneManager_ClearGroups, self); }
 inline AvoidZoneManager* AvoidZoneManager_GetSingleton(Word self) { return callVia<AvoidZoneManager*>(k3_004218E0, game::exe::fn::zones::all, self); }
 inline s32 function_4254B0(Word a1, Word a2) { return call<s32>(game::exe::fn::planes::complain, 0, {a1, a2}); }
@@ -52,27 +52,27 @@ inline s32 GameDynamicsList_ReleaseAll(Word self) { return callVia<s32>(k3_00447
 inline s32 CutscenePlayer_Destruct(Word self) { return callVia<s32>(k3_0045D930, game::exe::fn::other::BSP_CutscenePlayer_Destruct, self); }
 inline s32 EngineMovie_Stop(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::planes::BSP_EngineMovie_Stop, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 SceneDatabase_ReleaseRecordsAndPending(Word self) { return callVia<s32>(k3_0046BD10, game::exe::fn::other::BSP_SceneDatabase_ReleaseRecordsAndPending, self); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline InputManager* InputManager_GetSingleton(Word self) { return callVia<InputManager*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline s32 ParentList_ClearRawHeaderStorage(Word self) { return callVia<s32>(k3_004BF8E0, game::exe::fn::mission::clearUnitLinks, self); }
 inline s32 Game_ReleaseSessionRenderResources(Word self) { return callVia<s32>(k3_004BFD70, game::exe::fn::render::BSP_Game_ReleaseSessionRenderResources, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
-inline ResourceManager* ResourceManager_GetSingleton(Word self) { return call<ResourceManager*>(game::exe::fn::effects::resources, self); }
+inline ResourceManager* ResourceManager_GetSingleton(Word self) { return callVia<ResourceManager*>(k3_004C1400, game::exe::fn::effects::resources, self); }
 inline s32 STL_IntOnlyTree_DestroySubtree_N14(Word self, Word a1) { return callVia<s32>(k3_004C1890, game::exe::fn::other::STL_IntOnlyTree_DestroySubtree_N14_004C1890, self, {a1}); }
 inline s32 function_4C1FF0(Word self, Word a1) { return callVia<s32>(k3_004C1FF0, game::exe::fn::other::fn_4C1FF0, self, {a1}); }
 inline s32 Game_SetCinematicMode(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004CD0F0, game::exe::fn::session::setCinematic, self, {a1, a2, a3}); }
 inline s32 NativeStringSet_EraseSubtree(Word self, Word a1) { return callVia<s32>(k3_004CEC60, game::exe::fn::other::BSP_NativeStringSet_EraseSubtree, self, {a1}); }
 inline s32 STL_GameStringPayloadTree_DestroySubtree_N28(Word self, Word a1) { return callVia<s32>(k3_004D16C0, game::exe::fn::weapons::STL_GameStringPayloadTree_DestroySubtree_N28, self, {a1}); }
 inline s32 function_4D17C0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004D17C0, game::exe::fn::network::fn_4D17C0, self, {a1, a2, a3, a4, a5}); }
-inline s32 Game_DestroyWorld(Word self) { return call<s32>(game::exe::fn::other::BSP_Game_DestroyWorld, self); }
-inline s32 Game_NilScriptAddedGlobals(Word self) { return call<s32>(game::exe::fn::script::BSP_Game_NilScriptAddedGlobals, self); }
-inline s32 GameInputContexts_PushLevel(Word a1, Word a2) { return call<s32>(game::exe::fn::camera::BSP_GameInputContexts_PushLevel_004d8a50, 0, {a1, a2}); }
+inline s32 Game_DestroyWorld(Word self) { return callVia<s32>(k3_004D2BB0, game::exe::fn::other::BSP_Game_DestroyWorld, self); }
+inline s32 Game_NilScriptAddedGlobals(Word self) { return callVia<s32>(k3_004D32A0, game::exe::fn::script::BSP_Game_NilScriptAddedGlobals, self); }
+inline s32 GameInputContexts_PushLevel(Word a1, Word a2) { return callVia<s32>(k3_004D8A50, game::exe::fn::camera::BSP_GameInputContexts_PushLevel_004d8a50, 0, {a1, a2}); }
 inline s32 GameInputContexts_PushLevel_4D8AE0(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_004D8AE0, game::exe::fn::screens::closeList, 0, {a1, a2, a3, a4}); }
 inline s32 GameInputContexts_PushLevel_4D8B70(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_004D8B70, game::exe::fn::screens::openList, 0, {a1, a2, a3, a4}); }
 inline s32 GameInputContexts_SetLevel4Set(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_004D8C00, game::exe::fn::menu::inputLevel4, 0, {a1, a2, a3, a4}); }
-inline s32 FrontEndScreens_SetLevel1Set(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_FrontEndScreens_SetLevel1Set, 0, {a1, a2, a3}); }
+inline s32 FrontEndScreens_SetLevel1Set(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F8530, game::exe::fn::other::BSP_FrontEndScreens_SetLevel1Set, 0, {a1, a2, a3}); }
 inline s32 FrontEndScreens_SetLevel2Set(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F85D0, game::exe::fn::frontEndScreens::setLevel2Set, 0, {a1, a2, a3}); }
 inline s32 FrontEndScreens_SetLevel3Set(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F8670, game::exe::fn::screens::showOnLevel3, 0, {a1, a2, a3}); }
-inline s32 FrontEndScreens_SetLevel4Set(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::menu::level4, 0, {a1, a2, a3}); }
+inline s32 FrontEndScreens_SetLevel4Set(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F8710, game::exe::fn::menu::level4, 0, {a1, a2, a3}); }
 inline s32 MainMenuCommandOwner_SetHelpVariant(Word self, Word a1) { return callVia<s32>(k3_00549620, game::exe::fn::hud::BSP_MainMenuCommandOwner_SetHelpVariant, self, {a1}); }
 inline s32 Observer_PurgeLocked() { return callVia<s32>(k3_00695E40, game::exe::fn::other::BSP_Observer_PurgeLocked_00695e40, 0); }
 inline s32 LuaMachine_RunString(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006B8AD0, game::exe::fn::script::BSP_LuaMachine_RunString, self, {a1, a2, a3, a4}); }

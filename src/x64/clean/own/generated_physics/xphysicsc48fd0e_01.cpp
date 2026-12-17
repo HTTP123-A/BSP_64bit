@@ -1,6 +1,7 @@
 // xphysicsc48fd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xphysicsc48fd0e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xphysicsc48fd0e {
 namespace {
@@ -868,6 +869,8 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::Dyn_ProfileNode_AppendChild_00C50390), "auto_physics", "Dyn_ProfileNode_AppendChild", enter_C50390},
     {s32(game::exe::fn::other::DYN_GeneralConvex_SelectFallbackDirection_00C51C), "auto_physics", "DYN_GeneralConvex_SelectFallbackDirection", enter_C51C20},
 };
+extern "C" const x32::Fn k3a_00C48FD0 = GAME_STDCALL(DynGeneralConvexIntersect_ConstructGlobal); extern "C" void k3_00C48FD0(x32::Cpu& c) { k3a_00C48FD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00C4BE10 = GAME_STDCALL(DYN_SAPBroadPhaseManager2_MoveAxisEndpoints); extern "C" void k3_00C4BE10(x32::Cpu& c) { k3a_00C4BE10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

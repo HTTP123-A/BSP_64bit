@@ -326,6 +326,7 @@ x32::Rep rows[] = {
     ROW(0xB925D0, "registerMovements", registerMovements)
     ROW(0xB92610, "tellLengths", tellLengths)
 };
+extern "C" const x32::Fn k3a_00B91000 = (GAME_MEMBER((finishBindings))); extern "C" void k3_00B91000(x32::Cpu& c) { k3a_00B91000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B8F5E0 = (GAME_MEMBER((constructGroup))); extern "C" void k3_00B8F5E0(x32::Cpu& c) { k3a_00B8F5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B90C30 = (GAME_MEMBER((bind))); extern "C" void k3_00B90C30(x32::Cpu& c) { k3a_00B90C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B91650 = (GAME_MEMBER((endSkinModel))); extern "C" void k3_00B91650(x32::Cpu& c) { k3a_00B91650(c); }   // K3 direct target

@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "ha395e0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha395e0 {
 namespace {
@@ -33,6 +34,7 @@ s32 cNetworkClient_ArbitrationRegister(BSP* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_cNetworkClient_ArbitrationRegister), "auto_network", "cNetworkClient_ArbitrationRegister", GAME_MEMBER(cNetworkClient_ArbitrationRegister)},
 };
+extern "C" const x32::Fn k3a_00A395E0 = GAME_MEMBER(cNetworkClient_ArbitrationRegister); extern "C" void k3_00A395E0(x32::Cpu& c) { k3a_00A395E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h935540_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h935540 {
 namespace {
@@ -168,6 +169,7 @@ void UnitInstance_SpawnSinkingWreckDebris(UnitInstance* self, Object_2* object, 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_UnitInstance_SpawnSinkingWreckDebris), "auto_effects", "UnitInstance_SpawnSinkingWreckDebris", GAME_REGISTERS(UnitInstance_SpawnSinkingWreckDebris)},
 };
+extern "C" const x32::Fn k3a_00935540 = GAME_REGISTERS(UnitInstance_SpawnSinkingWreckDebris); extern "C" void k3_00935540(x32::Cpu& c) { k3a_00935540(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

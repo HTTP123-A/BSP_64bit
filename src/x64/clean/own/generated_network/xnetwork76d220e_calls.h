@@ -23,7 +23,7 @@ inline s32 SessionMessage_MOVCAMNEW_ADDPOSITION_Destruct(Word self) { return cal
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionMessage2D_ResolveEntity(Word self) { return callVia<s32>(k3_0076BD70, game::exe::fn::network::BSP_SessionMessage2D_ResolveEntity, self); }
 inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784790, game::exe::fn::network::BSP_SessionTransport_BroadcastExcept, self, {a1, a2}); }
-inline s32 MovieCameraKeyframe_ShiftStartTime(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::camera::MovieCameraKeyframe_ShiftStartTime, self, {a1, a2}); }
+inline s32 MovieCameraKeyframe_ShiftStartTime(Word self, Word a1, Word a2) { return callVia<s32>(k3_007A2D30, game::exe::fn::camera::MovieCameraKeyframe_ShiftStartTime, self, {a1, a2}); }
 inline s32 MovCam_SetHandModeTargeted(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007A6B40, game::exe::fn::movCam::setHandModeTargeted, self, {a1, a2, a3}); }
 inline s32 ScoreSyncMessage_Apply(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_ScoreSyncMessage_Apply, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }

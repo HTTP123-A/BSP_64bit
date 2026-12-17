@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h9dd010_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9dd010 {
 namespace {
@@ -48,6 +49,7 @@ bool ShipAi_ObstacleNodeClipArc(ShipAi* self, Geometry* center, float radius, fl
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_ObstacleNodeClipArc), "auto_ai", "ShipAi_ObstacleNodeClipArc", GAME_MEMBER(ShipAi_ObstacleNodeClipArc)},
 };
+extern "C" const x32::Fn k3a_009DD010 = GAME_MEMBER(ShipAi_ObstacleNodeClipArc); extern "C" void k3_009DD010(x32::Cpu& c) { k3a_009DD010(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

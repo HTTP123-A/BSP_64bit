@@ -1,5 +1,7 @@
 // vertices.cpp - reading one point of a vertex stream, whatever way its numbers are packed.
 #include "render_calls.h"
+#include <array>
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
 namespace {
@@ -15,7 +17,15 @@ struct Stream {
 };
 AT(Stream, position, 0x10); AT(Stream, picture, 0x28); AT(Stream, colourAt, 0x34); AT(Stream, ranges, 0x50);
 
-const u8* numbersAt(const Stream& s, const Place& place, u32 point) { return s.bytes.get() + s.stride * point + place.offset; }
+u32 placeOf(const Stream& s, const Place& place, u32 point) { return s.bytes.address + s.stride * point + static_cast<u32>(place.offset); }   // 32-bit, wraps like the exe
+const u8* numbersAt(const Stream& s, const Place& place, u32 point) { return reinterpret_cast<const u8*>(static_cast<uintptr_t>(placeOf(s, place, point))); }
+const Range& rangeOf(const Stream& s, s32 i) { return *reinterpret_cast<const Range*>(static_cast<uintptr_t>(s.ranges.address + static_cast<u32>(i) * 32u)); }
+// half floats: the exe asks D3DX (D3DXFloat16To32Array through its import thunk A4C2AE, stdcall out, in, count; ecx = the numbers' address)
+template <int N> std::array<float, N> halves(const Stream& s, const Place& place, u32 point) {
+    std::array<float, N> out{}; const u32 at = placeOf(s, place, point);
+    call(::game::exe::fn::script::function_A4C2AE, at, {out.data(), at, N});
+    return out;
+}
 template <class T> T numberAt(const u8* bytes, int i) { T number; std::memcpy(&number, bytes + static_cast<size_t>(i) * sizeof(T), sizeof(T)); return number; }
 template <class T> Vec3 three(const u8* bytes, float whole) {
     return {static_cast<float>(numberAt<T>(bytes, 0)) / whole, static_cast<float>(numberAt<T>(bytes, 1)) / whole, static_cast<float>(numberAt<T>(bytes, 2)) / whole};
@@ -48,14 +58,48 @@ Vec3 readThree(const Stream& s, const Place& place, u32 point) {
     return {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y, range.size.z * part.z + range.start.z};
 }
 Vec3* readPosition(Stream* self, Vec3* out, u32 point) { *out = readThree(*self, self->position, point); return out; }
-Vec3* readNormal(Stream* self, Vec3* out, u32 point) { *out = readThree(*self, self->normal, point); return out; }
+// readNormal / readPicturePlace (70FDB0 / 7100A0) know fewer packings than readPosition, each its own: a packing they do not know leaves the numbers
+// unset in the exe (stack left-overs, here 0) and reads nothing. readNormal reads the three-in-one word at 4 x the byte place (exe 70FEA7: [bytes + place * 4]).
+Vec3 unpackNormal(const Stream& s, u32 point) {
+    constexpr float kByte = 255, kShort = 32767, kWord = 65535;
+    const u8* bytes = numbersAt(s, s.normal, point);
+    switch (s.normal.type) {
+        case kFloat3: return three<float>(bytes, 1);
+        case kColour: case kByteParts: return three<u8>(bytes, kByte);
+        case kBytes: return three<u8>(bytes, 1);
+        case kShort4: return three<s16>(bytes, 1);
+        case kShort4Parts: return three<s16>(bytes, kShort);
+        case kWord4Parts: return three<u16>(bytes, kWord);
+        case kThreeInOne: return threeInOne(*reinterpret_cast<const u32*>(static_cast<uintptr_t>(s.bytes.address + (s.stride * point + static_cast<u32>(s.normal.offset)) * 4u)));
+        case kHalf4: { const auto h = halves<3>(s, s.normal, point); return {h[0], h[1], h[2]}; }
+        default: return {0, 0, 0};
+    }
+}
+Vec3* readNormal(Stream* self, Vec3* out, u32 point) {
+    if (!self->ranges) { *out = numberAt<Vec3>(numbersAt(*self, self->normal, point), 0); return out; }
+    const Range& range = rangeOf(*self, self->normal.range);
+    const Vec3 part = unpackNormal(*self, point);
+    *out = {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y, range.size.z * part.z + range.start.z};
+    return out;
+}
+Vec2 unpackPicture(const Stream& s, const u8* bytes, s32 type, u32 point) {
+    constexpr float kShort = 32767, kWord = 65535;
+    switch (type) {
+        case kFloat2: return numberAt<Vec2>(bytes, 0);
+        case kShort2: return {static_cast<float>(numberAt<s16>(bytes, 0)), static_cast<float>(numberAt<s16>(bytes, 1))};
+        case kShort2Parts: return {numberAt<s16>(bytes, 0) / kShort, numberAt<s16>(bytes, 1) / kShort};
+        case kWord2Parts: return {numberAt<u16>(bytes, 0) / kWord, numberAt<u16>(bytes, 1) / kWord};
+        case kHalf2: { const auto h = halves<2>(s, s.picture, point); return {h[0], h[1]}; }
+        default: return {0, 0};
+    }
+}
 Vec2* readPicturePlace(Stream* self, Vec2* out, u32 point) {
     const u8* bytes = numbersAt(*self, self->picture, point);
     if (!self->ranges) {
         *out = numberAt<Vec2>(bytes, 0);
     } else {
-        const Range& range = self->ranges[self->picture.range];
-        const Vec3 part = unpack(bytes, self->picture.type);
+        const Range& range = rangeOf(*self, self->picture.range);
+        const Vec2 part = unpackPicture(*self, bytes, self->picture.type, point);
         *out = {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y};
     }
     return out;
@@ -77,6 +121,10 @@ x32::Rep rows[] = {
     {0x476180, "render_vertices", "readColour", GAME_MEMBER(readColour)},
     {0x475F80, "render_vertices", "unpackThreeInOne", GAME_STDCALL(unpackThreeInOne)},
 };
+extern "C" const x32::Fn k3a_00476180 = GAME_MEMBER(readColour); extern "C" void k3_00476180(x32::Cpu& c) { k3a_00476180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004768D0 = GAME_MEMBER(readPosition); extern "C" void k3_004768D0(x32::Cpu& c) { k3a_004768D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0070FDB0 = GAME_MEMBER(readNormal); extern "C" void k3_0070FDB0(x32::Cpu& c) { k3a_0070FDB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007100A0 = GAME_MEMBER(readPicturePlace); extern "C" void k3_007100A0(x32::Cpu& c) { k3a_007100A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render

@@ -29,7 +29,7 @@ inline s32 function_4254B0_6(Word eax_, Word a1, Word a2, Word a3, Word a4, Word
 inline s32 MNetworkClientXLive_Create(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00A41C70, game::exe::fn::network::BSP_MNetworkClientXLive_Create, self, edx_, {a1, a2}); }
 inline s32 MNetworkServerXLive_Create(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00A42170, game::exe::fn::network::BSP_MNetworkServerXLive_Create, self, edx_, {a1, a2, a3}); }
 inline s32 XLiveSession_RemoveRemotePlayer(Word self, Word a1) { return callVia<s32>(k3_00A4B180, game::exe::fn::network::BSP_XLiveSession_RemoveRemotePlayer, self, {a1}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloatVia(k3_00419010, game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 function_4254B0(Word eax_, Word a1) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1}); }
 inline float Math_AbsFloatByRef_Provisional(Word self) { return callFloatVia(k3_0042BE90, game::exe::fn::other::BSP_Math_AbsFloatByRef_Provisional, self); }
@@ -40,13 +40,13 @@ inline s32 Game_SetGameMode(Word self, Word a1, Word a2) { return callVia<s32>(k
 inline s32 Game_SelectSceneRecord(Word self, Word a1) { return callVia<s32>(k3_004C6890, game::exe::fn::other::BSP_Game_SelectSceneRecord, self, {a1}); }
 inline s32 Game_ClearSceneRecords(Word self) { return callVia<s32>(k3_004C8900, game::exe::fn::other::BSP_Game_ClearSceneRecords, self); }
 inline s32 Game_SetCommandLineText(Word self, Word a1) { return callVia<s32>(k3_004C8950, game::exe::fn::hud::BSP_Game_SetCommandLineText, self, {a1}); }
-inline s32 Game_NotifyPlayerLeft(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Game_NotifyPlayerLeft, self, {a1}); }
+inline s32 Game_NotifyPlayerLeft(Word self, Word a1) { return callVia<s32>(k3_004D0FC0, game::exe::fn::other::BSP_Game_NotifyPlayerLeft, self, {a1}); }
 inline s32 Game_RequestState(Word self, Word a1) { return callVia<s32>(k3_004D7920, game::exe::fn::menu::requestState, self, {a1}); }
-inline s32 Game_CheckMultiplayerPlayerCount(Word self) { return call<s32>(game::exe::fn::mission::checkPlayers, self); }
+inline s32 Game_CheckMultiplayerPlayerCount(Word self) { return callVia<s32>(k3_004D87B0, game::exe::fn::mission::checkPlayers, self); }
 inline bool Game_BuildSceneRecord(Word self, Word ebx_, Word a1, Word a2, Word a3, Word a4) { return callWith<bool>(game::exe::fn::other::BSP_Game_BuildSceneRecord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3, a4}); }
 inline MovCam* MovCam_EnsureTarget(Word self) { return callVia<MovCam*>(k3_005CD160, game::exe::fn::movCam::ensureTarget, self); }
 inline s32 Session_PostSystemChatLine(Word self, Word edx_, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::network::BSP_Session_PostSystemChatLine, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 MultiGameLobby_SelectMapByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_MultiGameLobby_SelectMapByName, self, {a1, a2}); }
+inline s32 MultiGameLobby_SelectMapByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_005D92B0, game::exe::fn::network::BSP_MultiGameLobby_SelectMapByName, self, {a1, a2}); }
 inline s32 MultiGameLobby_OnSceneIndexReceived(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::network::BSP_MultiGameLobby_OnSceneIndexReceived, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 PleaseWaitScreen_RenderFrameNow() { return callVia<s32>(k3_0060D570, game::exe::fn::render::BSP_PleaseWaitScreen_RenderFrameNow, 0); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
@@ -55,10 +55,10 @@ inline SessionMessage* SessionMessage05_BuildServerInfo(Word self, Word a1, Word
 inline s32 SessionMessage2F_ResolveEntity(Word self) { return callVia<s32>(k3_0076BEA0, game::exe::fn::network::BSP_SessionMessage2F_ResolveEntity, self); }
 inline s32 Session_TickTransportCountdowns(Word self, Word a1) { return callVia<s32>(k3_0076C4A0, game::exe::fn::network::BSP_Session_TickTransportCountdowns, self, {a1}); }
 inline s32 Session_HostSelectPlayer(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076C840, game::exe::fn::network::BSP_Session_HostSelectPlayer, self, {a1, a2}); }
-inline s32 SessionInfo_RecountSlots(Word self) { return call<s32>(game::exe::fn::network::BSP_SessionInfo_RecountSlots, self); }
+inline s32 SessionInfo_RecountSlots(Word self) { return callVia<s32>(k3_0076DBE0, game::exe::fn::network::BSP_SessionInfo_RecountSlots, self); }
 inline s32 function_76E990() { return callVia<s32>(k3_0076E990, game::exe::fn::other::fn_76E990, 0); }
 inline s32 Session_RefreshFromOnlineSession(Word self) { return callVia<s32>(k3_0076F0E0, game::exe::fn::network::BSP_Session_RefreshFromOnlineSession, self); }
-inline s32 Session_StepEntityReplication(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::network::BSP_Session_StepEntityReplication, self, {a1, a2}); }
+inline s32 Session_StepEntityReplication(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076F210, game::exe::fn::network::BSP_Session_StepEntityReplication, self, {a1, a2}); }
 inline s32 Session_ReassignPeerUnits(Word a1) { return callVia<s32>(k3_0076F2B0, game::exe::fn::network::BSP_Session_ReassignPeerUnits, 0, {a1}); }
 inline Object_8* function_76F8A0(Word self) { return callVia<Object_8*>(k3_0076F8A0, game::exe::fn::network::fn_76F8A0, self); }
 inline SessionMessage34* SessionMessage34_ConstructWithString(Word self, Word a1) { return callVia<SessionMessage34*>(k3_0076F9E0, game::exe::fn::network::BSP_SessionMessage34_ConstructWithString, self, {a1}); }
@@ -71,9 +71,9 @@ inline s32 SessionTransport_BroadcastExcept(Word self, Word a1, Word a2) { retur
 inline s32 SessionTransport_FlushPeerBuffers(Word self) { return callVia<s32>(k3_007848F0, game::exe::fn::network::BSP_SessionTransport_FlushPeerBuffers, self); }
 inline bool MNetwork_ConsumeSinglePeerFlag1A(Word self) { return callVia<bool>(k3_00784CD0, game::exe::fn::network::BSP_MNetwork_ConsumeSinglePeerFlag1A, self); }
 inline s32 GamePeerRows_EnableProbes(Word self) { return callVia<s32>(k3_00785F90, game::exe::fn::network::BSP_GamePeerRows_EnableProbes, self); }
-inline s32 GamePeerRows_DisableProbes(Word self) { return call<s32>(game::exe::fn::network::BSP_GamePeerRows_DisableProbes, self); }
+inline s32 GamePeerRows_DisableProbes(Word self) { return callVia<s32>(k3_00785FC0, game::exe::fn::network::BSP_GamePeerRows_DisableProbes, self); }
 inline float Session_AveragePeerQuality(Word self) { return callFloatVia(k3_00786030, game::exe::fn::network::BSP_Session_AveragePeerQuality, self); }
-inline s32 GamePeerRows_Update(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_GamePeerRows_Update, self, {a1}); }
+inline s32 GamePeerRows_Update(Word self, Word a1) { return callVia<s32>(k3_007866B0, game::exe::fn::network::BSP_GamePeerRows_Update, self, {a1}); }
 inline s32 GamePeerRows_Reset(Word self, Word a1) { return callVia<s32>(k3_007868C0, game::exe::fn::network::BSP_GamePeerRows_Reset_007868C0, self, {a1}); }
 inline s32 MovCam_SetRefPosRadius(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_007A7070, game::exe::fn::movCam::setRefPosRadius, self, {a1, a2, a3, a4, a5, a6}); }
 }

@@ -1,6 +1,7 @@
 // xscript6f7670e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript6f7670e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript6f7670e {
 namespace {
@@ -60,6 +61,7 @@ void LuaMW_RunInitScriptOnce(LuaMW* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_LuaMW_RunInitScriptOnce), "auto_script", "LuaMW_RunInitScriptOnce", GAME_MEMBER(LuaMW_RunInitScriptOnce)},
 };
+extern "C" const x32::Fn k3a_006F7670 = GAME_MEMBER(LuaMW_RunInitScriptOnce); extern "C" void k3_006F7670(x32::Cpu& c) { k3a_006F7670(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

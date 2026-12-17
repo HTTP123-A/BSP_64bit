@@ -22,7 +22,7 @@ float inset(const AirBase*) { return 35.0f; }
 void followOwner(Holder* h, float) {
     h->pose = worldPose(ownerOf(h));
     h->pose.place.v += h->pose.turn().apply(h->offset);
-    h->toLocal = inverseOf(h->pose);
+    h->toLocal = rigidInverseOf(h->pose);                        // 85DEA0 in the exe
     h->heading = callVirtualFloat(ownerOf(h), 20);
 }
 Vec3* touchdownEntry(const Holder* h, Vec3* out) { *out = touchdownInWorld(h); return out; }

@@ -171,6 +171,7 @@ x32::Rep rows[] = {
     {0xB9E7A0, "ocean_coverage", "reserveLevels", GAME_MEMBER(reserve<Level>)},
     {0xB9EF20, "ocean_coverage", "resizeLevels", GAME_MEMBER(resize<Level>)},
 };
+extern "C" const x32::Fn k3a_00B9CF50 = GAME_MEMBER(coverageAt); extern "C" void k3_00B9CF50(x32::Cpu& c) { k3a_00B9CF50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B9D490 = GAME_MEMBER(resizeLevelRow); extern "C" void k3_00B9D490(x32::Cpu& c) { k3a_00B9D490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B9ED40 = GAME_MEMBER(copyCoverage); extern "C" void k3_00B9ED40(x32::Cpu& c) { k3a_00B9ED40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BA1370 = GAME_MEMBER(addTerrain); extern "C" void k3_00BA1370(x32::Cpu& c) { k3a_00BA1370(c); }   // K3 direct target
@@ -189,3 +190,7 @@ Level* resizeLevel(Level* self, s32 width, s32 height) {                  // kee
     return self;
 }
 }  // namespace game::ocean
+extern "C" const x32::Fn k3a_00B9EDA0 = &x32::FnT<decltype(&::game::ocean::reserve<game::ocean::Coverage>)>::adapt<x32::CC_THISCALL, &::game::ocean::reserve<game::ocean::Coverage>>; extern "C" void k3_00B9EDA0(x32::Cpu& c) { k3a_00B9EDA0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B9EF20 = &x32::FnT<decltype(&::game::ocean::resize<game::ocean::Level>)>::adapt<x32::CC_THISCALL, &::game::ocean::resize<game::ocean::Level>>; extern "C" void k3_00B9EF20(x32::Cpu& c) { k3a_00B9EF20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B9E170 = GAME_STDCALL(::game::ocean::readMask); extern "C" void k3_00B9E170(x32::Cpu& c) { k3a_00B9E170(c); }   // K3 direct target (17/12 lane A: rebound from generated_ocean/xoceanb9dc20y_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)
+extern "C" const x32::Fn k3a_00BA0C00 = GAME_MEMBER(::game::ocean::addNode); extern "C" void k3_00BA0C00(x32::Cpu& c) { k3a_00BA0C00(c); }   // K3 direct target (17/12 lane A: rebound from generated_ocean/xoceanba0c00y_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)

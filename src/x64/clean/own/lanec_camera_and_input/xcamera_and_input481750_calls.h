@@ -28,19 +28,19 @@ inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3)
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloatVia(k3_00419010, game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
 inline s32 Vector3f_TransformDirectionOptionalNormalize(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0042D0D0, game::exe::fn::entity::intoWorld, self, edx_, {a1, a2}); }
-inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438AA0, game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438B10, game::exe::fn::math::turnBetween, 0, {a1, a2}); }
 inline s32 PodPointerArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00468050, game::exe::fn::other::BSP_PodPointerArray_Resize, self, {a1}); }
 inline s32 HitRecord_Destroy(Word self) { return callVia<s32>(k3_004704B0, game::exe::fn::hit::letGo, self); }
 inline float HitRecord_HullDamage(Word self, Word a1) { return callFloatVia(k3_00470510, game::exe::fn::ship::rollFromTorpedo, self, {a1}); }
-inline float HitRecord_PartDamage(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::ship::hitParts, self, {a1, a2}); }
+inline float HitRecord_PartDamage(Word self, Word a1, Word a2) { return callFloatVia(k3_004705C0, game::exe::fn::ship::hitParts, self, {a1, a2}); }
 inline HitRecord* function_84AF00(Word self) { return callVia<HitRecord*>(k3_0084AF00, game::exe::fn::physics::fn_84AF00, self); }
 inline s32 STL_DestroyRangeHitRecords(Word a1, Word a2) { return callVia<s32>(k3_0084B970, game::exe::fn::other::STL_DestroyRangeHitRecords_0084B970, 0, {a1, a2}); }
 inline s32 function_84BA00() { return callVia<s32>(k3_0084BA00, game::exe::fn::physics::fn_84BA00, 0); }
 inline float GameplayModifiers_ProductForUnit(Word self, Word a1, Word a2) { return callFloatVia(k3_008E6430, game::exe::fn::sea::modifierProduct, self, {a1, a2}); }
-inline Object_34* function_90E0D0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_34*>(game::exe::fn::other::fn_90E0D0, self, {a1, a2, a3, a4}); }
+inline Object_34* function_90E0D0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_34*>(k3_0090E0D0, game::exe::fn::other::fn_90E0D0, self, {a1, a2, a3, a4}); }
 inline s32 ThinkRecordCopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00923ED0, game::exe::fn::other::BSP_ThinkRecordCopyConstruct, self, {a1}); }
 inline s32 HitRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00925050, game::exe::fn::other::BSP_HitRecord_Assign, self, {a1}); }
 inline s32 ThinkRecordPlacementCopy(Word self, Word edx_) { return callRegistersVia<s32>(k3_009253A0, game::exe::fn::other::BSP_ThinkRecordPlacementCopy, self, edx_); }

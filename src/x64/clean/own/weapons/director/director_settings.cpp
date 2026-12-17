@@ -73,9 +73,9 @@ void watchFireTarget(Director* d, Entity* target) {
     if (target) callRegisters(exe::fn::entity::watch, target, &d->fireTarget);
 }
 bool mayReplace(const Director* d, bool isPrimary) { return isPrimary || !d->fireTargetIsPrimary || !d->fireTarget.entity; }  // the player's target stays
-void storeFireTarget(Director* d, Entity* target, bool isPrimary) {
-    if (!mayReplace(d, isPrimary)) return;
-    d->fireTargetIsPrimary = isPrimary;
+void storeFireTarget(Director* d, Entity* target, u32 isPrimary) {      // the exe keeps the caller's byte as it is (836264: FF stays FF)
+    if (!mayReplace(d, (isPrimary & 0xFF) != 0)) return;
+    d->fireTargetIsPrimary = static_cast<u8>(isPrimary);
     if (d->fireTarget.entity.get() != target) watchFireTarget(d, target);
 }
 void storeMayFire(Director* d, bool allowed) {
@@ -165,6 +165,7 @@ x32::Rep rows[] = {
     {0x836790, "weapon_director", "isCopiedCategoryOfShip", GAME_STDCALL(isCopiedCategoryOfShip)},
     {0x8367F0, "weapon_director", "visitSettingsOfShip", GAME_MEMBER(visitSettingsOfShip)},
 };
+extern "C" const x32::Fn k3a_00835F60 = GAME_MEMBER(dropInvalidFireTarget); extern "C" void k3_00835F60(x32::Cpu& c) { k3a_00835F60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071DD30 = GAME_MEMBER(sendFlags); extern "C" void k3_0071DD30(x32::Cpu& c) { k3a_0071DD30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00835860 = GAME_MEMBER(setFireTarget); extern "C" void k3_00835860(x32::Cpu& c) { k3a_00835860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00836240 = GAME_MEMBER(storeFireTarget); extern "C" void k3_00836240(x32::Cpu& c) { k3a_00836240(c); }   // K3 direct target

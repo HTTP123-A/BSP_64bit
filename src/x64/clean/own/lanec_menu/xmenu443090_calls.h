@@ -30,42 +30,42 @@ inline s32 luaM_realloc(Word self, Word a1, Word a2) { return callVia<s32>(k3_00
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline s32 LuaObject_SetBoolean(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B673A0, game::exe::fn::lua::setBool, self, {a1, a2}); }
 inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline s32 LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<s32>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
 inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<char*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline char* NativeString_DestroyStorage(Word self) { return callVia<char*>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline Object_17* GameSettings_GetSingleton(Word self) { return call<Object_17*>(game::exe::fn::settings::get, self); }
+inline Object_17* GameSettings_GetSingleton(Word self) { return callVia<Object_17*>(k3_00424C40, game::exe::fn::settings::get, self); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 inline s32 function_43F6A0(Word self) { return callVia<s32>(k3_0043F6A0, game::exe::fn::other::fn_43F6A0, self); }
-inline s32 DeviceClassRegistry_ResizeSlots(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, self, {a1}); }
+inline s32 DeviceClassRegistry_ResizeSlots(Word self, Word a1) { return callVia<s32>(k3_00440180, game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, self, {a1}); }
 inline s32 function_441440() { return callVia<s32>(k3_00441440, game::exe::fn::menu::fn_441440, 0); }
 inline Object_56* DeviceClassRegistry_GetSingleton(Word self) { return callVia<Object_56*>(k3_00441780, game::exe::fn::weapons::BSP_DeviceClassRegistry_GetSingleton, self); }
-inline s32 GunDescriptor_ConstructCommon(Word self) { return call<s32>(game::exe::fn::weapons::BSP_GunDescriptor_ConstructCommon, self); }
-inline BSP* ConstructBombPlatformClass(Word self) { return call<BSP*>(game::exe::fn::weapons::BSP_ConstructBombPlatformClass, self); }
-inline BSP* ConstructMultibombPlatformClass(Word self) { return call<BSP*>(game::exe::fn::weapons::BSP_ConstructMultibombPlatformClass, self); }
-inline BSP* ConstructSingleTurningGunClass(Word self) { return call<BSP*>(game::exe::fn::weapons::BSP_ConstructSingleTurningGunClass, self); }
-inline BSP* ConstructDepthChargeLauncherClass(Word self) { return call<BSP*>(game::exe::fn::weapons::BSP_ConstructDepthChargeLauncherClass, self); }
-inline BSP* ConstructCatapultClass(Word self) { return call<BSP*>(game::exe::fn::other::BSP_ConstructCatapultClass, self); }
-inline Object_48* FrameJobPool_GetSingleton(Word self) { return call<Object_48*>(game::exe::fn::app::BSP_FrameJobPool_GetSingleton, self); }
+inline s32 GunDescriptor_ConstructCommon(Word self) { return callVia<s32>(k3_00442B90, game::exe::fn::weapons::BSP_GunDescriptor_ConstructCommon, self); }
+inline BSP* ConstructBombPlatformClass(Word self) { return callVia<BSP*>(k3_00442C50, game::exe::fn::weapons::BSP_ConstructBombPlatformClass, self); }
+inline BSP* ConstructMultibombPlatformClass(Word self) { return callVia<BSP*>(k3_00442CE0, game::exe::fn::weapons::BSP_ConstructMultibombPlatformClass, self); }
+inline BSP* ConstructSingleTurningGunClass(Word self) { return callVia<BSP*>(k3_00442EC0, game::exe::fn::weapons::BSP_ConstructSingleTurningGunClass, self); }
+inline BSP* ConstructDepthChargeLauncherClass(Word self) { return callVia<BSP*>(k3_00442F50, game::exe::fn::weapons::BSP_ConstructDepthChargeLauncherClass, self); }
+inline BSP* ConstructCatapultClass(Word self) { return callVia<BSP*>(k3_00442FF0, game::exe::fn::other::BSP_ConstructCatapultClass, self); }
+inline Object_48* FrameJobPool_GetSingleton(Word self) { return callVia<Object_48*>(k3_004C1130, game::exe::fn::app::BSP_FrameJobPool_GetSingleton, self); }
 inline s32 PooledStringList_ClearStorage(Word self) { return callVia<s32>(k3_004D05E0, game::exe::fn::other::BSP_PooledStringList_ClearStorage, self); }
-inline s32 RenderAliasList_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(game::exe::fn::render::BSP_RenderAliasList_InsertRange, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 RenderAliasList_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_004D26A0, game::exe::fn::render::BSP_RenderAliasList_InsertRange, self, {a1, a2, a3, a4, a5, a6, a7}); }
 inline s32 SceneUnit_ApplyCommandProperty(Word self, Word edx_) { return callRegistersVia<s32>(k3_004E6B30, game::exe::fn::other::BSP_SceneUnit_ApplyCommandProperty, self, edx_); }
-inline s32 SceneUnit_DeferHierarchyToProperties(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::models::BSP_SceneUnit_DeferHierarchyToProperties, self, edx_, {a1}); }
+inline s32 SceneUnit_DeferHierarchyToProperties(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_004F03C0, game::exe::fn::models::BSP_SceneUnit_DeferHierarchyToProperties, self, edx_, {a1}); }
 inline bool Circle2D_TangentChord(Word self, Word a1, Word a2, Word a3) { return callVia<bool>(k3_004F3810, game::exe::fn::other::BSP_Circle2D_TangentChord, self, {a1, a2, a3}); }
 inline s32 STL_CheckedDwordVector_Allocate(Word self) { return callVia<s32>(k3_004F9AD0, game::exe::fn::other::STL_CheckedDwordVector_Allocate_004f9ad0, self); }
 inline s32 STL_xlen_throw() { return callVia<s32>(k3_00504F10, game::exe::fn::other::STL_xlen_throw_00504f10, 0); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline Object_45* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_45*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline Object_47* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_47*>(game::exe::fn::unitClass::byNumber, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 WarningManager_ReportSubmarineAirLow(Word self, Word a1) { return callVia<s32>(k3_00977050, game::exe::fn::ships::BSP_WarningManager_ReportSubmarineAirLow, self, {a1}); }
-inline s32 WarningManager_ReportSubmarineAirCritical(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_WarningManager_ReportSubmarineAirCritical, self, {a1}); }
-inline s32 WarningManager_ReportSubmarineDepthDamage(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_WarningManager_ReportSubmarineDepthDamage, self, {a1}); }
+inline s32 WarningManager_ReportSubmarineAirCritical(Word self, Word a1) { return callVia<s32>(k3_009771E0, game::exe::fn::ships::BSP_WarningManager_ReportSubmarineAirCritical, self, {a1}); }
+inline s32 WarningManager_ReportSubmarineDepthDamage(Word self, Word a1) { return callVia<s32>(k3_00977370, game::exe::fn::ships::BSP_WarningManager_ReportSubmarineDepthDamage, self, {a1}); }
 }
 }

@@ -229,6 +229,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskKamikaze_CommandStillValid), "auto_ai", "BotTaskKamikaze_CommandStillValid", GAME_MEMBER(BotTaskKamikaze_CommandStillValid)},
     {EXE_ROW(fn::ai::BotTaskKamikaze_Describe), "auto_ai", "BotTaskKamikaze_Describe", GAME_MEMBER(BotTaskKamikaze_Describe)},
 };
+extern "C" const x32::Fn k3a_009AED20 = GAME_MEMBER(BotApproachKamikaze_Construct); extern "C" void k3_009AED20(x32::Cpu& c) { k3a_009AED20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009AEFC0 = GAME_MEMBER(BotStateKamikazeGoTowards_ReadyForAim); extern "C" void k3_009AEFC0(x32::Cpu& c) { k3a_009AEFC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AEEF0 = GAME_MEMBER(BotTaskKamikaze_Construct); extern "C" void k3_009AEEF0(x32::Cpu& c) { k3a_009AEEF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AF310 = GAME_MEMBER(BotTaskKamikaze_UpdateState); extern "C" void k3_009AF310(x32::Cpu& c) { k3a_009AF310(c); }   // K3 direct target
 const bool installed = install(rows);

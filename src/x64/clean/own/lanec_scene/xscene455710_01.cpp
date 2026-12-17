@@ -509,3 +509,5 @@ extern "C" const x32::Fn k3a_00BC3100 = GAME_MEMBER(NativeTaggedBCBD_ReadDword20
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004A85E0 = &::game::xscene455710::enter_4A85E0; extern "C" void k3_004A85E0(x32::Cpu& c) { k3a_004A85E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0096F0E0 = &::game::xscene455710::enter_96F0E0; extern "C" void k3_0096F0E0(x32::Cpu& c) { k3a_0096F0E0(c); }   // K3 direct target (batch 6: adapter of this module)

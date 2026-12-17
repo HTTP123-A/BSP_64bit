@@ -41,22 +41,22 @@ inline s32 function_BB6ED0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline s32 function_BB6F00(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00BB6F00, game::exe::fn::other::fn_BB6F00, self, edx_, {a1, a2, a3, a4}); }
 inline String* function_BB7020(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00BB7020, game::exe::fn::scene::fn_BB7020, self, {a1, a2, a3}); }
 inline MpakDirectoryRecord* function_BB7120(Word self, Word a1, Word a2, Word a3) { return callVia<MpakDirectoryRecord*>(k3_00BB7120, game::exe::fn::scene::fn_BB7120, self, {a1, a2, a3}); }
-inline s32 function_BB7160(Word a1, Word a2) { return call<s32>(game::exe::fn::scene::fn_BB7160, 0, {a1, a2}); }
+inline s32 function_BB7160(Word a1, Word a2) { return callVia<s32>(k3_00BB7160, game::exe::fn::scene::fn_BB7160, 0, {a1, a2}); }
 inline String* function_BB7190(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00BB7190, game::exe::fn::other::fn_BB7190, self, {a1, a2, a3}); }
 inline s32 STL_MpakDirectoryVector_Destroy(Word self) { return callVia<s32>(k3_00BB71F0, game::exe::fn::files::STL_MpakDirectoryVector_Destroy_00bb71f0, self); }
 inline MpakDirectoryRecord* function_BB7550(Word self, Word a1, Word a2, Word a3) { return callVia<MpakDirectoryRecord*>(k3_00BB7550, game::exe::fn::other::fn_BB7550, self, {a1, a2, a3}); }
-inline s32 MpakProvider_LoadDirectory(Word self) { return call<s32>(game::exe::fn::files::BSP_MpakProvider_LoadDirectory, self); }
+inline s32 MpakProvider_LoadDirectory(Word self) { return callVia<s32>(k3_00BB7C50, game::exe::fn::files::BSP_MpakProvider_LoadDirectory, self); }
 inline MpakProvider* MpakProvider_Construct(Word self, Word a1) { return callVia<MpakProvider*>(k3_00BB8240, game::exe::fn::files::BSP_MpakProvider_Construct, self, {a1}); }
 inline s32 MpakProvider_ReplaceCached(Word self) { return callVia<s32>(k3_00BB82F0, game::exe::fn::files::BSP_MpakProvider_ReplaceCached, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline String* NativeString_Resize(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline String* NativeString_Resize(Word self, Word a1, Word a2) { return callVia<String*>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 function_4254B0(Word eax_, Word a1) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 inline Object_14* PakArchiveRegistry_GetSingleton(Word self) { return callVia<Object_14*>(k3_00736C30, game::exe::fn::files::BSP_PakArchiveRegistry_GetSingleton, self); }
 }
 }

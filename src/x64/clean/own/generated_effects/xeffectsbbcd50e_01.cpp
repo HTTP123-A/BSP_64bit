@@ -143,6 +143,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_CloudManager_RegisterNode), "auto_effects", "CloudManager_RegisterNode", GAME_MEMBER(CloudManager_RegisterNode)},
     {EXE_ROW(fn::ocean::BSP_CloudManager_CreateCloudClass), "auto_effects", "CloudManager_CreateCloudClass", GAME_MEMBER(CloudManager_CreateCloudClass)},
 };
+extern "C" const x32::Fn k3a_00BBCFE0 = GAME_MEMBER(CloudManager_SetEnabled); extern "C" void k3_00BBCFE0(x32::Cpu& c) { k3a_00BBCFE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBD470 = GAME_MEMBER(CloudManager_RegisterNode); extern "C" void k3_00BBD470(x32::Cpu& c) { k3a_00BBD470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBD6C0 = GAME_MEMBER(CloudManager_CreateCloudClass); extern "C" void k3_00BBD6C0(x32::Cpu& c) { k3a_00BBD6C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBCE60 = GAME_MEMBER(CloudManager_SetWindEnabled); extern "C" void k3_00BBCE60(x32::Cpu& c) { k3a_00BBCE60(c); }   // K3 direct target
 const bool installed = install(rows);

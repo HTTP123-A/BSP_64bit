@@ -316,6 +316,11 @@ template <class A> struct LuaHost {
     void TravelSpeed(Ent u, double v) { PushEnt(u); A::pushnumber(L, v); Call("SquadronSetTravelSpeed", 2, 0); }
     void Speed(Ent u, double v) { PushEnt(u); A::pushnumber(L, v); Call("SquadronSetSpeed", 2, 0); }
     void Effect(const char* name, const Vec3& v) { A::pushstring(L, name); PushVec(v); Call("Effect", 2, 0); }
+    // a missile's own air burst (msl_step.h LostClimb): for a unit missile the stock flak burst that the SAMs always showed (loaded in every
+    // mission with ships); a Missile shot shows its class's ExplAirEfx instead (own/weapons/missiles/missile_host.h ShotHost)
+    void Burst(Ent, const Vec3& v) { Effect("Impact5InchFlak", v); }
+    // the fuze's blast on a ship (msl_step.h MissileFuze): a unit missile the stock kamikaze blast of before; a Missile shot its class's ExplArmorEfx
+    void Blast(Ent, const Vec3& v) { Effect("ExplosionKamikazeArmour", v); }
     void AddDamage(Ent t, double v) { PushEnt(t); A::pushnumber(L, v); Call("AddDamage", 2, 0); }
     void Log(const std::string& text) { A::pushstring(L, text.c_str()); Call("luaSmartLog", 1, 0); }
     // 2c (SAM)

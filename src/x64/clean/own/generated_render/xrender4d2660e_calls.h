@@ -84,59 +84,59 @@ inline Ref<SceneRenderer>& g_F8D39C = global<Ref<SceneRenderer>>(game::exe::var:
 inline Ref<WorldParameterTable>& g_F8D434 = global<Ref<WorldParameterTable>>(game::exe::var::data::data_F8D434);
 inline Ref<VFS>& g_109CEEC = global<Ref<VFS>>(game::exe::var::mission::fileSystem);
 namespace exe {
-inline s32 SoundSystem_SetRetainedChannel(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::sound::BSP_SoundSystem_SetRetainedChannel, self, {a1, a2}); }
-inline Ref<Object_20>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return call<Ref<Object_20>*>(game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
+inline s32 SoundSystem_SetRetainedChannel(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A7F2F0, game::exe::fn::sound::BSP_SoundSystem_SetRetainedChannel, self, {a1, a2}); }
+inline Ref<Object_20>* SoundSampleCache_AcquireByName(Word self, Word a1, Word a2) { return callVia<Ref<Object_20>*>(k3_00A83FD0, game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, self, {a1, a2}); }
 inline s32 DirectionalShadowOwner_RenderGroundOrthoView(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::render::BSP_DirectionalShadowOwner_RenderGroundOrthoView, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline s32 Camera_SetGuiOrthoProjection(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::camera::BSP_Camera_SetGuiOrthoProjection, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 Camera_SetGuiOrthoProjection(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00AA2020, game::exe::fn::camera::BSP_Camera_SetGuiOrthoProjection, self, {a1, a2, a3, a4, a5, a6}); }
 inline s32 FoliageSystem_SetBushNormalAllowed(Word self, Word a1) { return callVia<s32>(k3_00AD5730, game::exe::fn::ocean::BSP_FoliageSystem_SetBushNormalAllowed, self, {a1}); }
 inline s32 FoliageSystem_RefreshBushTextures(Word self) { return callVia<s32>(k3_00AD60D0, game::exe::fn::render::BSP_FoliageSystem_RefreshBushTextures, self); }
 inline s32 FoliageSystem_SetBushDiffuseFactor(Word self, Word a1) { return callVia<s32>(k3_00AD7140, game::exe::fn::ocean::BSP_FoliageSystem_SetBushDiffuseFactor, self, {a1}); }
-inline s32 FoliageSystem_SetBushTextureName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::BSP_FoliageSystem_SetBushTextureName, self, {a1, a2}); }
-inline s32 SceneRenderer_SubmitSceneRender(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::BSP_SceneRenderer_SubmitSceneRender, self, {a1, a2}); }
+inline s32 FoliageSystem_SetBushTextureName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AD7FE0, game::exe::fn::render::BSP_FoliageSystem_SetBushTextureName, self, {a1, a2}); }
+inline s32 SceneRenderer_SubmitSceneRender(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B101C0, game::exe::fn::render::BSP_SceneRenderer_SubmitSceneRender, self, {a1, a2}); }
 inline s32 WorldParameterTable_SetString(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B1B830, game::exe::fn::other::BSP_WorldParameterTable_SetString, self, {a1, a2}); }
-inline s32 Matrix_BuildLookAt(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(game::exe::fn::cameraInput::lookAt, self, edx_, {a1, a2, a3, a4}); }
+inline s32 Matrix_BuildLookAt(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00B63F10, game::exe::fn::cameraInput::lookAt, self, edx_, {a1, a2, a3, a4}); }
 inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return callVia<s32>(k3_00B66BD0, game::exe::fn::mission::constructScripts, self); }
 inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline char* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline char* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<char*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<char*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline char* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<char*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
-inline s32 Camera_SetViewMatrix(Word self, Word a1) { return call<s32>(game::exe::fn::render::setView, self, {a1}); }
-inline Object_42* Geometry_GetVertexStream(Word self, Word a1) { return call<Object_42*>(game::exe::fn::effects::vertexStream, self, {a1}); }
-inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Geometry*>(game::exe::fn::effects::geometry, self, {a1}); }
-inline s32 NativeGeneratedModel_Render(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::hotScene::drawMeshNode, self, {a1, a2, a3, a4}); }
-inline DirectionalShadowOwner* Light_GetShadowMapOwner(Word self) { return call<DirectionalShadowOwner*>(game::exe::fn::render::BSP_Light_GetShadowMapOwner, self); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B69D40, game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A020, game::exe::fn::mission::openScripts, self, {a1}); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
+inline s32 Camera_SetViewMatrix(Word self, Word a1) { return callVia<s32>(k3_00B71490, game::exe::fn::render::setView, self, {a1}); }
+inline Object_42* Geometry_GetVertexStream(Word self, Word a1) { return callVia<Object_42*>(k3_00B73260, game::exe::fn::effects::vertexStream, self, {a1}); }
+inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<Geometry*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
+inline s32 NativeGeneratedModel_Render(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B748E0, game::exe::fn::hotScene::drawMeshNode, self, {a1, a2, a3, a4}); }
+inline DirectionalShadowOwner* Light_GetShadowMapOwner(Word self) { return callVia<DirectionalShadowOwner*>(k3_00B7AAB0, game::exe::fn::render::BSP_Light_GetShadowMapOwner, self); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline char* VFS_AddAlias(Word self, Word a1, Word a2) { return callVia<char*>(k3_00BDF590, game::exe::fn::files::BSP_VFS_AddAlias, self, {a1, a2}); }
 inline s32 VFS_ClearAliases(Word self) { return callVia<s32>(k3_00BDF940, game::exe::fn::files::BSP_VFS_ClearAliases, self); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline Object_26* EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<Object_26*>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline s32 Geometry_NormalizeVectorWithFloor(Word self) { return call<s32>(game::exe::fn::math::normalize, self); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 Geometry_NormalizeVectorWithFloor(Word self) { return callVia<s32>(k3_0042B260, game::exe::fn::math::normalize, self); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 inline SceneProperty* ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<SceneProperty*>(k3_004772C0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, self, {a1}); }
 inline Object_15* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_15*>(k3_004773A0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, self, {a1}); }
-inline s32 LightingConfiguration_ConstructDefault(Word self) { return call<s32>(game::exe::fn::render::BSP_LightingConfiguration_ConstructDefault, self); }
-inline Object_3* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return call<Object_3*>(game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy, 0, {a1, a2, a3}); }
+inline s32 LightingConfiguration_ConstructDefault(Word self) { return callVia<s32>(k3_004B6800, game::exe::fn::render::BSP_LightingConfiguration_ConstructDefault, self); }
+inline Object_3* NativeRenderResourceAliasNode_AllocateCopy(Word a1, Word a2, Word a3) { return callVia<Object_3*>(k3_004CE6F0, game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy, 0, {a1, a2, a3}); }
 inline s32 NativeAliasList_GrowCount(Word self, Word a1) { return callVia<s32>(k3_004CE780, game::exe::fn::other::BSP_NativeAliasList_GrowCount, self, {a1}); }
 inline s32 Game_TogglePauseMenu(Word self) { return callVia<s32>(k3_004DB030, game::exe::fn::hud::BSP_Game_TogglePauseMenu, self); }
 inline s32 Color_LinearizeRgbGamma22(Word self) { return callVia<s32>(k3_004E5C00, game::exe::fn::render::BSP_Color_LinearizeRgbGamma22, self); }
-inline s32 SceneRecord_LoadCloudAreas(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::ocean::BSP_SceneRecord_LoadCloudAreas, self, edx_); }
+inline s32 SceneRecord_LoadCloudAreas(Word self, Word edx_) { return callRegistersVia<s32>(k3_004E7220, game::exe::fn::ocean::BSP_SceneRecord_LoadCloudAreas, self, edx_); }
 inline s32 SceneRecord_ReadSunLightProperties(Word self, Word edx_, Word ebx_) { return callWith<s32>(game::exe::fn::render::BSP_SceneRecord_ReadSunLightProperties, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::BSP_Vector3f_Cross, self, edx_, {a1}); }
-inline s32 FishSchoolModel_UpdateCameraFade(Word self, Word a1) { return call<s32>(game::exe::fn::models::BSP_FishSchoolModel_UpdateCameraFade, self, {a1}); }
+inline s32 Vector3f_Cross(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_004F9B30, game::exe::fn::other::BSP_Vector3f_Cross, self, edx_, {a1}); }
+inline s32 FishSchoolModel_UpdateCameraFade(Word self, Word a1) { return callVia<s32>(k3_00707B00, game::exe::fn::models::BSP_FishSchoolModel_UpdateCameraFade, self, {a1}); }
 inline s32 NativeNode_SetHierarchyMask(Word self, Word a1) { return callVia<s32>(k3_007099C0, game::exe::fn::models::BSP_NativeNode_SetHierarchyMask, self, {a1}); }
 inline s32 Session_RequestPlayerSurrender(Word self, Word a1, Word a2) { return callVia<s32>(k3_00771F20, game::exe::fn::render::BSP_Session_RequestPlayerSurrender, self, {a1, a2}); }
-inline s32 Environment_ApplyToCamera(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::camera::BSP_Environment_ApplyToCamera, self, {a1, a2}); }
+inline s32 Environment_ApplyToCamera(Word self, Word a1, Word a2) { return callVia<s32>(k3_0078CFF0, game::exe::fn::camera::BSP_Environment_ApplyToCamera, self, {a1, a2}); }
 inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
 inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 Simple3dScene_SubmitRender(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::render::BSP_Simple3dScene_SubmitRender, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }

@@ -26,3 +26,4 @@ extern "C" const x32::Fn k3a_006B7E90 = GAME_MEMBER(LuaMachine_PushValue); exter
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_006B7E80 = &::game::xscript6b7e80e::enter_6B7E80; extern "C" void k3_006B7E80(x32::Cpu& c) { k3a_006B7E80(c); }   // K3 direct target (batch 6: adapter of this module)

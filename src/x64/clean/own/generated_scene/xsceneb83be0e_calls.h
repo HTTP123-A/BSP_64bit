@@ -33,10 +33,10 @@ inline ResourceInstanceTypeTree* ResourceInstanceTypeTree_Maximum(Word self) { r
 inline ResourceInstanceTypeTree* function_B86E10(Word self) { return callVia<ResourceInstanceTypeTree*>(k3_00B86E10, game::exe::fn::other::fn_B86E10, self); }
 inline s32 STL_ResourceInstanceTypeTree_IteratorIncrement(Word self) { return callVia<s32>(k3_00B86ED0, game::exe::fn::files::STL_ResourceInstanceTypeTree_IteratorIncrement, self); }
 inline s32 STL_ResourceInstanceTypeTree_RotateLeft(Word self, Word a1) { return callVia<s32>(k3_00B874D0, game::exe::fn::files::STL_ResourceInstanceTypeTree_RotateLeft, self, {a1}); }
-inline s32 GroupPool_ReturnRawSlot(Word self, Word a1) { return call<s32>(game::exe::fn::groupPool::returnRawSlot, self, {a1}); }
+inline s32 GroupPool_ReturnRawSlot(Word self, Word a1) { return callVia<s32>(k3_00B8ED40, game::exe::fn::groupPool::returnRawSlot, self, {a1}); }
 inline s32 Group_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_Group_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
-inline s32 Mit_PoolAllocator_404_32_Free(Word self, Word a1) { return call<s32>(game::exe::fn::mit::poolAllocator40432Free, self, {a1}); }
-inline s32 Mit_PoolAllocator_400_32_Free(Word self, Word a1) { return call<s32>(game::exe::fn::mit::poolAllocator40032Free, self, {a1}); }
+inline s32 Mit_PoolAllocator_404_32_Free(Word self, Word a1) { return callVia<s32>(k3_00B90020, game::exe::fn::mit::poolAllocator40432Free, self, {a1}); }
+inline s32 Mit_PoolAllocator_400_32_Free(Word self, Word a1) { return callVia<s32>(k3_00B90150, game::exe::fn::mit::poolAllocator40032Free, self, {a1}); }
 inline s32 BoneModel_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::models::BSP_BoneModel_Destruct, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 SkinModel_Destruct(Word self) { return callVia<s32>(k3_00B91650, game::exe::fn::models::BSP_SkinModel_Destruct, self); }
 inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, game::exe::fn::scene::rootType, self); }

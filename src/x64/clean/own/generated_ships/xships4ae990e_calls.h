@@ -14,6 +14,6 @@ inline s32 function_4ABDA0(Word self) { return callVia<s32>(k3_004ABDA0, game::e
 inline Object_3* function_4AC2F0() { return callVia<Object_3*>(k3_004AC2F0, game::exe::fn::other::fn_4AC2F0, 0); }
 inline s32 function_4AD2A0() { return callVia<s32>(k3_004AD2A0, game::exe::fn::ships::fn_4AD2A0, 0); }
 inline s32 function_4ADB80(Word self, Word a1) { return callVia<s32>(k3_004ADB80, game::exe::fn::other::fn_4ADB80, self, {a1}); }
-inline s32 function_4AE3E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_4AE3E0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_4AE3E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004AE3E0, game::exe::fn::other::fn_4AE3E0, self, {a1, a2, a3, a4, a5}); }
 }
 }

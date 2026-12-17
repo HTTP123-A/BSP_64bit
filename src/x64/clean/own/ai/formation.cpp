@@ -1,5 +1,6 @@
 // formation.cpp - how the members of a group keep together: who follows, who is left behind, where the ships stand, and the way around danger.
 #include "commands.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "judgement.h"
 #include "../exe/addresses.h"
 
@@ -252,6 +253,7 @@ x32::Rep rows[] = {
     {0xA11B80, "ai_rules", "landTroops", GAME_MEMBER(landTroops)},
     {0xA14DD0, "ai_rules", "runRoute", GAME_MEMBER(runRoute)},
 };
+extern "C" const x32::Fn k3a_00A11530 = GAME_MEMBER(writeWayToStrongerEnemy); extern "C" void k3_00A11530(x32::Cpu& c) { k3a_00A11530(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::ai

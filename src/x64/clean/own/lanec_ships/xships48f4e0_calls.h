@@ -65,7 +65,7 @@ inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, gam
 inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
 inline bool LuaObject_IsNumber(Word self) { return callVia<bool>(k3_00B66050, game::exe::fn::script::BSP_LuaObject_IsNumber, self); }
 inline bool LuaObject_IsString(Word self) { return callVia<bool>(k3_00B660A0, game::exe::fn::script::BSP_LuaObject_IsString, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline bool LuaReference_GetBooleanOrDefault(Word self, Word a1) { return callVia<bool>(k3_00B662F0, game::exe::fn::script::BSP_LuaReference_GetBooleanOrDefault, self, {a1}); }
@@ -74,20 +74,20 @@ inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia
 inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline u8 LuaObject_IsInteger(Word self) { return callVia<u8>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
-inline s32 STL_ResourceParserMap_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::files::STL_ResourceParserMap_ConstructNode, self, {a1, a2, a3, a4, a5}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 STL_ResourceParserMap_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B7F1B0, game::exe::fn::files::STL_ResourceParserMap_ConstructNode, self, {a1, a2, a3, a4, a5}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline Object_44* operator_new(Word a1) { return call<Object_44*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline ShipGlobals* GameSettings_GetSingleton(Word self) { return call<ShipGlobals*>(game::exe::fn::settings::get, self); }
+inline ShipGlobals* GameSettings_GetSingleton(Word self) { return callVia<ShipGlobals*>(k3_00424C40, game::exe::fn::settings::get, self); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
 inline s32 GunClass_ReadLuaExplosionEfx(Word self, Word a1) { return callVia<s32>(k3_00440AC0, game::exe::fn::weapons::BSP_GunClass_ReadLuaExplosionEfx, self, {a1}); }
@@ -96,16 +96,16 @@ inline Ref<Object_16>* TMPL_RefPtrArray_AtGrow(Word self, Word ebx_, Word a1) { 
 inline s32 STL_CheckedWordVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00557590, game::exe::fn::other::STL_CheckedWordVector_CopyConstruct_00557590, self, {a1}); }
 inline s32 STL_StringWordVectorTree_DestroySubtree_N28(Word self, Word a1) { return callVia<s32>(k3_00558310, game::exe::fn::other::STL_StringWordVectorTree_DestroySubtree_N28_0055, self, {a1}); }
 inline s32 STL_StringBitVectorTree_DestroySubtree_N2C(Word self, Word a1) { return callVia<s32>(k3_00558420, game::exe::fn::other::STL_StringBitVectorTree_DestroySubtree_N2C_00558, self, {a1}); }
-inline s32 STL_IntStringTree_CopyConstruct_N1C(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_IntStringTree_CopyConstruct_N1C_006A2930, self, {a1}); }
+inline s32 STL_IntStringTree_CopyConstruct_N1C(Word self, Word a1) { return callVia<s32>(k3_006A2930, game::exe::fn::other::STL_IntStringTree_CopyConstruct_N1C_006A2930, self, {a1}); }
 inline s32 BombProjectile_SetVisible(Word self, Word a1) { return callVia<s32>(k3_006E0B40, game::exe::fn::shot::setVisible, self, {a1}); }
-inline s32 GunFireMessage_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::rack::gunFireMessage, self, {a1}); }
+inline s32 GunFireMessage_Construct(Word self, Word a1) { return callVia<s32>(k3_006E3940, game::exe::fn::rack::gunFireMessage, self, {a1}); }
 inline Ref<Object_40>* BulletClass_GetOrCreate(Word self, Word edx_) { return callRegistersVia<Ref<Object_40>*>(k3_006EA910, game::exe::fn::weapons::BSP_BulletClass_GetOrCreate, self, edx_); }
 inline s32 Resource_LoadWithGameFactory(Word self) { return callVia<s32>(k3_007188A0, game::exe::fn::effect::load, self); }
-inline s32 Gun_FixedStepTick(Word self, Word a1) { return call<s32>(game::exe::fn::gun::fixedStep, self, {a1}); }
-inline s32 GunClass_ReadBulletLuaFields(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_GunClass_ReadBulletLuaFields, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Gun_FixedStepTick(Word self, Word a1) { return callVia<s32>(k3_0072D130, game::exe::fn::gun::fixedStep, self, {a1}); }
+inline s32 GunClass_ReadBulletLuaFields(Word self, Word a1) { return callVia<s32>(k3_007313E0, game::exe::fn::weapons::BSP_GunClass_ReadBulletLuaFields, self, {a1}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline s32 function_7B9FB0(Word self) { return callVia<s32>(k3_007B9FB0, game::exe::fn::planes::fn_7B9FB0, self); }
-inline s32 STL_UninitCopy(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::app::STL_UninitCopy_007c3320, 0, {a1, a2, a3}); }
+inline s32 STL_UninitCopy(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007C3320, game::exe::fn::app::STL_UninitCopy_007c3320, 0, {a1, a2, a3}); }
 inline s32 STL_UninitCopy_7C4220(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007C4220, game::exe::fn::app::STL_UninitCopy_007c4220, 0, {a1, a2, a3}); }
 inline u8 Plane_DropAttitudeGate(Word self, Word a1) { return callVia<u8>(k3_007CC8E0, game::exe::fn::planes::BSP_Plane_DropAttitudeGate, self, {a1}); }
 inline s32 function_7CCDD0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007CCDD0, game::exe::fn::planes::fn_7CCDD0, 0, {a1, a2, a3}); }
@@ -116,7 +116,7 @@ inline s32 function_7CDE40(Word self, Word a1, Word a2, Word a3) { return callVi
 inline s32 function_7CF350(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_007CF350, game::exe::fn::other::fn_7CF350, self, {a1, a2, a3}); }
 inline Ref<Object_39>* EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<Ref<Object_39>*>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }
 inline Ref<Object_7>* UnitTickableEntity_FindDamageSection(Word self, Word a1, Word a2) { return callVia<Ref<Object_7>*>(k3_008782A0, game::exe::fn::failure::explosionNode, self, {a1, a2}); }
-inline s32 MissionScoring_RecordComponentFailure(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::script::BSP_MissionScoring_RecordComponentFailure, self, {a1, a2, a3}); }
+inline s32 MissionScoring_RecordComponentFailure(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00913D80, game::exe::fn::script::BSP_MissionScoring_RecordComponentFailure, self, {a1, a2, a3}); }
 inline s32 SessionMessage9B_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0093A2C0, game::exe::fn::network::BSP_SessionMessage9B_Construct, self, {a1, a2, a3}); }
 inline bool function_93A5D0(Word self, Word a1) { return callVia<bool>(k3_0093A5D0, game::exe::fn::ships::fn_93A5D0, self, {a1}); }
 inline Object_10* function_93A910(Word self, Word a1) { return callVia<Object_10*>(k3_0093A910, game::exe::fn::ships::fn_93A910, self, {a1}); }
@@ -124,7 +124,7 @@ inline Object_2* function_93A940(Word self, Word a1) { return callVia<Object_2*>
 inline s32 named_row_find_iterator(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0093A9E0, game::exe::fn::other::named_row_find_iterator_0093a9e0, self, edx_, {a1, a2, a3, a4}); }
 inline Object_9* ShipGlobals_FindFailureRowByKind(Word self, Word a1) { return callVia<Object_9*>(k3_0093AA00, game::exe::fn::ships::BSP_ShipGlobals_FindFailureRowByKind, self, {a1}); }
 inline s32 NativeString_ReleaseStorage(Word self) { return callVia<s32>(k3_0093AC30, game::exe::fn::other::BSP_NativeString_ReleaseStorage_0093ac30, self); }
-inline s32 function_93BC30(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_93BC30, self, {a1}); }
-inline s32 WarningManager_FireFailure(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_WarningManager_FireFailure, self, {a1, a2, a3}); }
+inline s32 function_93BC30(Word self, Word a1) { return callVia<s32>(k3_0093BC30, game::exe::fn::other::fn_93BC30, self, {a1}); }
+inline s32 WarningManager_FireFailure(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00982C50, game::exe::fn::other::BSP_WarningManager_FireFailure, self, {a1, a2, a3}); }
 }
 }

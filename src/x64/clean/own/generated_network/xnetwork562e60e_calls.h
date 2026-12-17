@@ -15,8 +15,8 @@ inline s32& g_E1946C = global<s32>(game::exe::var::data::data_E1946C);
 namespace exe {
 inline s32 GuiListbox_SetListener(Word self, Word a1) { return callVia<s32>(k3_00A9AC40, game::exe::fn::hud::BSP_GuiListbox_SetListener, self, {a1}); }
 inline s32 GuiListbox_ClearRows(Word self) { return callVia<s32>(k3_00A9BEC0, game::exe::fn::hud::BSP_GuiListbox_ClearRows, self); }
-inline u32 GuiListbox_GetSelectedIndex(Word self) { return call<u32>(game::exe::fn::listbox::selectedRow, self); }
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
+inline u32 GuiListbox_GetSelectedIndex(Word self) { return callVia<u32>(k3_00A9C920, game::exe::fn::listbox::selectedRow, self); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
 inline s32 GuiText_SetEllipsizedSource(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::hud::BSP_GuiText_SetEllipsizedSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_4B5800(Word self) { return callVia<s32>(k3_004B5800, game::exe::fn::other::fn_4B5800, self); }
@@ -44,7 +44,7 @@ inline s32 function_562F20(Word a1, Word a2) { return callVia<s32>(k3_00562F20, 
 inline s32 function_563040(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00563040, game::exe::fn::other::fn_563040, self, {a1, a2, a3}); }
 inline LeaderboardRow* function_563070(Word self, Word a1, Word a2, Word a3) { return callVia<LeaderboardRow*>(k3_00563070, game::exe::fn::other::fn_563070, self, {a1, a2, a3}); }
 inline s32 function_563500(Word self) { return callVia<s32>(k3_00563500, game::exe::fn::network::fn_563500, self); }
-inline s32 MultiMenu_SetLimboState(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_MultiMenu_SetLimboState, self, {a1}); }
+inline s32 MultiMenu_SetLimboState(Word self, Word a1) { return callVia<s32>(k3_005635F0, game::exe::fn::hud::BSP_MultiMenu_SetLimboState, self, {a1}); }
 inline s32 GuiScroller_Construct(Word self) { return callVia<s32>(k3_00683610, game::exe::fn::menu::constructScroller, self); }
 }
 }

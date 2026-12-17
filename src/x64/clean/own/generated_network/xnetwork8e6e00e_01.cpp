@@ -327,6 +327,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_UnitSetRole), "auto_network", "UnitSetRole", GAME_MEMBER(UnitSetRole)},
     {EXE_ROW(fn::other::BSP_MotionProxyAngularVelocity), "auto_network", "MotionProxyAngularVelocity", GAME_MEMBER(MotionProxyAngularVelocity)},
 };
+extern "C" const x32::Fn k3a_008E6E00 = GAME_MEMBER(SessionMessage67_ConstructFromClass); extern "C" void k3_008E6E00(x32::Cpu& c) { k3a_008E6E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E6ED0 = GAME_MEMBER(SessionMessage67_ConstructFromName); extern "C" void k3_008E6ED0(x32::Cpu& c) { k3a_008E6ED0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0090BF50 = GAME_MEMBER(MissionProgress_SumMultiScores); extern "C" void k3_0090BF50(x32::Cpu& c) { k3a_0090BF50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009278A0 = GAME_MEMBER(UnitSetRole); extern "C" void k3_009278A0(x32::Cpu& c) { k3a_009278A0(c); }   // K3 direct target

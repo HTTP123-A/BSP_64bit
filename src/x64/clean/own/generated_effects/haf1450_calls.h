@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "haf1450_types.h"
 
 namespace game::haf1450 {
@@ -14,8 +15,8 @@ constexpr u32 kText_particleaxialsprite_n1s0_mshd = game::exe::var::text::partic
 constexpr u32 kText_particleaxialsprite_n1s1_mshd = game::exe::var::text::particleaxialsprite_n1s1_mshd;   // "particleaxialsprite_n1s1.mshd"
 inline Ref<Device>& g_F8D394 = global<Ref<Device>>(game::exe::var::mission::renderer);
 namespace exe {
-inline void ParticleShaderSet_ConstructBase(Word self) { call(game::exe::fn::render::BSP_ParticleShaderSet_ConstructBase, self); }
-inline void Material_SetTextureSlot(Word self, Word a1, Word a2) { call(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
-inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(game::exe::fn::menu::createMaterial, self); }
+inline void ParticleShaderSet_ConstructBase(Word self) { callVia<u32>(k3_00AF1140, game::exe::fn::render::BSP_ParticleShaderSet_ConstructBase, self); }
+inline void Material_SetTextureSlot(Word self, Word a1, Word a2) { callVia<u32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline Material* Material_CreateForEffectName(Word self) { return callVia<Material*>(k3_00535320, game::exe::fn::menu::createMaterial, self); }
 }
 }

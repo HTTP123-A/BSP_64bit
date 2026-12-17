@@ -24,7 +24,7 @@ inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, 
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 inline s32 STL_allocate_48B(Word self) { return callVia<s32>(k3_00413330, game::exe::fn::other::STL_allocate_48B_00413330, self); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 CountedRecord_Destruct(Word self) { return callVia<s32>(k3_0041E7A0, game::exe::fn::other::BSP_CountedRecord_Destruct, self); }
 inline s32 function_420330() { return callVia<s32>(k3_00420330, game::exe::fn::script::fn_420330, 0); }
 inline s32 function_422490(Word a1, Word a2) { return callVia<s32>(k3_00422490, game::exe::fn::script::fn_422490, 0, {a1, a2}); }
@@ -36,8 +36,8 @@ inline s32 TrafficRecord_Copy(Word self, Word a1) { return callVia<s32>(k3_0049F
 inline s32 function_53D340(Word self) { return callVia<s32>(k3_0053D340, game::exe::fn::other::fn_53D340, self); }
 inline s32 function_557820(Word self, Word a1) { return callVia<s32>(k3_00557820, game::exe::fn::scene::fn_557820, self, {a1}); }
 inline s32 STL_Tree_Lbound_StrKeyCI_N2CB(Word self, Word a1) { return callVia<s32>(k3_0069CD50, game::exe::fn::other::STL_Tree_Lbound_StrKeyCI_N2CB_0069cd50, self, {a1}); }
-inline s32 STL_StringBitVectorPair_Construct(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::STL_StringBitVectorPair_Construct_006A20D0, self, {a1, a2}); }
-inline Object_31* STL_BitVectorMap_InsertHint(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_31*>(game::exe::fn::other::STL_BitVectorMap_InsertHint_006A47F0, self, {a1, a2, a3, a4}); }
+inline s32 STL_StringBitVectorPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_006A20D0, game::exe::fn::other::STL_StringBitVectorPair_Construct_006A20D0, self, {a1, a2}); }
+inline Object_31* STL_BitVectorMap_InsertHint(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_31*>(k3_006A47F0, game::exe::fn::other::STL_BitVectorMap_InsertHint_006A47F0, self, {a1, a2, a3, a4}); }
 inline s32 BotTaskRocket_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_007B6A40, game::exe::fn::weapons::BSP_BotTaskRocket_Construct, self, {a1, a2}); }
 inline s32 function_8287B0(Word self) { return callVia<s32>(k3_008287B0, game::exe::fn::ships::fn_8287B0, self); }
 inline s32 function_82B890() { return callVia<s32>(k3_0082B890, game::exe::fn::ships::fn_82B890, 0); }

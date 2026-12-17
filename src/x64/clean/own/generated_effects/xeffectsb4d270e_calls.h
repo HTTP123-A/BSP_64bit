@@ -17,41 +17,41 @@ constexpr u32 kText_pf44uf42uf41_mvfm = game::exe::var::text::pf44uf42uf41_mvfm;
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 inline Ref<Object_18>& g_F8D394 = global<Ref<Object_18>>(game::exe::var::mission::renderer);
 namespace exe {
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
-inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setOwner, self, {a1, a2}); }
-inline Object_14* FrameTargets_GetColorSurface(Word self, Word a1) { return call<Object_14*>(game::exe::fn::render::colourOf, self, {a1}); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18A40, game::exe::fn::menu::setOwner, self, {a1, a2}); }
+inline Object_14* FrameTargets_GetColorSurface(Word self, Word a1) { return callVia<Object_14*>(k3_00B1F6D0, game::exe::fn::render::colourOf, self, {a1}); }
 inline Viewport* Viewport_Construct(Word self) { return callVia<Viewport*>(k3_00B1F850, game::exe::fn::render::startViewport, self); }
 inline s32 Viewport_SetDimensions(Word self, Word a1) { return callVia<s32>(k3_00B1F940, game::exe::fn::render::viewportSize, self, {a1}); }
 inline s32 FrameTargets_Construct(Word self) { return callVia<s32>(k3_00B1FBB0, game::exe::fn::render::startTargets, self); }
-inline s32 D3D9Surface_SetSampleCount(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_D3D9Surface_SetSampleCount, self, {a1}); }
+inline s32 D3D9Surface_SetSampleCount(Word self, Word a1) { return callVia<s32>(k3_00B3CE20, game::exe::fn::render::BSP_D3D9Surface_SetSampleCount, self, {a1}); }
 inline Material* PostEffect_GetMaterial(Word self) { return callVia<Material*>(k3_00B4CBF0, game::exe::fn::render::BSP_PostEffect_GetMaterial, self); }
-inline float GaussianDistribution(Word a1, Word a2, Word a3) { return callFloat(game::exe::fn::other::BSP_GaussianDistribution, 0, {a1, a2, a3}); }
-inline PostEffect24h* PostEffect24h_Construct(Word self, Word a1, Word a2, Word a3) { return call<PostEffect24h*>(game::exe::fn::other::BSP_PostEffect24h_Construct, self, {a1, a2, a3}); }
-inline s32 RenderEntry_Initialize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(game::exe::fn::render::BSP_RenderEntry_Initialize, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline float GaussianDistribution(Word a1, Word a2, Word a3) { return callFloatVia(k3_00B4CEA0, game::exe::fn::other::BSP_GaussianDistribution, 0, {a1, a2, a3}); }
+inline PostEffect24h* PostEffect24h_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<PostEffect24h*>(k3_00B4E840, game::exe::fn::other::BSP_PostEffect24h_Construct, self, {a1, a2, a3}); }
+inline s32 RenderEntry_Initialize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_00B51A20, game::exe::fn::render::BSP_RenderEntry_Initialize, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
 inline PostEffectDrawRecord* PostEffectDrawRecord_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<PostEffectDrawRecord*>(k3_00B51BD0, game::exe::fn::render::BSP_PostEffectDrawRecord_Construct, self, {a1, a2, a3, a4, a5, a6}); }
-inline s32 Node_UnlinkAndRelease(Word self) { return call<s32>(game::exe::fn::effects::endNode, self); }
-inline Viewport* Camera_GetViewport(Word self) { return call<Viewport*>(game::exe::fn::render::viewport, self); }
-inline Camera* CameraPool_AllocateStaticRawSlot() { return call<Camera*>(game::exe::fn::render::takeCamera, 0); }
-inline s32 Camera_SetViewport(Word self, Word a1) { return call<s32>(game::exe::fn::render::setViewport, self, {a1}); }
-inline Camera* Camera_Construct(Word self, Word a1) { return call<Camera*>(game::exe::fn::render::startCamera, self, {a1}); }
-inline Object_19* Geometry_GetVertexStream(Word self, Word a1) { return call<Object_19*>(game::exe::fn::effects::vertexStream, self, {a1}); }
-inline MeshObject* MeshObject_AllocationContextEntry() { return call<MeshObject*>(game::exe::fn::menu::allocateMesh, 0); }
-inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setCorners, self, {a1, a2}); }
-inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return call<s32>(game::exe::fn::menu::appendSection, self, {a1}); }
-inline Geometry* MeshObject_Construct(Word self) { return call<Geometry*>(game::exe::fn::menu::constructMesh, self); }
-inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Geometry*>(game::exe::fn::effects::geometry, self, {a1}); }
-inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return call<GeneratedModel*>(game::exe::fn::menu::allocateNode, 0); }
-inline GeneratedModel* GeneratedModel_Construct(Word self, Word a1) { return call<GeneratedModel*>(game::exe::fn::effects::generatedModel, self, {a1}); }
-inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
-inline s32 DrawSection_SetMaterial(Word self, Word a1) { return call<s32>(game::exe::fn::section::setMaterial, self, {a1}); }
-inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return call<s32>(game::exe::fn::menu::rebuildLayout, self, {a1}); }
+inline s32 Node_UnlinkAndRelease(Word self) { return callVia<s32>(k3_00B6DFA0, game::exe::fn::effects::endNode, self); }
+inline Viewport* Camera_GetViewport(Word self) { return callVia<Viewport*>(k3_00B6FDE0, game::exe::fn::render::viewport, self); }
+inline Camera* CameraPool_AllocateStaticRawSlot() { return callVia<Camera*>(k3_00B71930, game::exe::fn::render::takeCamera, 0); }
+inline s32 Camera_SetViewport(Word self, Word a1) { return callVia<s32>(k3_00B71990, game::exe::fn::render::setViewport, self, {a1}); }
+inline Camera* Camera_Construct(Word self, Word a1) { return callVia<Camera*>(k3_00B71A80, game::exe::fn::render::startCamera, self, {a1}); }
+inline Object_19* Geometry_GetVertexStream(Word self, Word a1) { return callVia<Object_19*>(k3_00B73260, game::exe::fn::effects::vertexStream, self, {a1}); }
+inline MeshObject* MeshObject_AllocationContextEntry() { return callVia<MeshObject*>(k3_00B73B60, game::exe::fn::menu::allocateMesh, 0); }
+inline s32 Geometry_SetVertexStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B73BB0, game::exe::fn::menu::setCorners, self, {a1, a2}); }
+inline s32 Geometry_AppendDrawSection(Word self, Word a1) { return callVia<s32>(k3_00B73C60, game::exe::fn::menu::appendSection, self, {a1}); }
+inline Geometry* MeshObject_Construct(Word self) { return callVia<Geometry*>(k3_00B73D70, game::exe::fn::menu::constructMesh, self); }
+inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<Geometry*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
+inline GeneratedModel* NativeModelPool_AllocateCanonicalSlot() { return callVia<GeneratedModel*>(k3_00B74EB0, game::exe::fn::menu::allocateNode, 0); }
+inline GeneratedModel* GeneratedModel_Construct(Word self, Word a1) { return callVia<GeneratedModel*>(k3_00B75030, game::exe::fn::effects::generatedModel, self, {a1}); }
+inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B75170, game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
+inline s32 DrawSection_SetMaterial(Word self, Word a1) { return callVia<s32>(k3_00B864C0, game::exe::fn::section::setMaterial, self, {a1}); }
+inline s32 DrawSection_RebuildVertexLayout(Word self, Word a1) { return callVia<s32>(k3_00B865A0, game::exe::fn::menu::rebuildLayout, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline DrawSection* DrawSection_Create() { return call<DrawSection*>(game::exe::fn::menu::createSection, 0); }
-inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(game::exe::fn::menu::createMaterial, self); }
+inline DrawSection* DrawSection_Create() { return callVia<DrawSection*>(k3_00533FA0, game::exe::fn::menu::createSection, 0); }
+inline Material* Material_CreateForEffectName(Word self) { return callVia<Material*>(k3_00535320, game::exe::fn::menu::createMaterial, self); }
 }
 }

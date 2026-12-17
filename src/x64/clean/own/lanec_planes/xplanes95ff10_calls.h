@@ -41,34 +41,34 @@ inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, ga
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline LuaObject* LuaObject_Destruct(Word self, Word eax_) { return callWith<LuaObject*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline ShipClass* operator_new(Word a1) { return call<ShipClass*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline LuaObject* NativeString_DestroyStorage(Word self) { return callVia<LuaObject*>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline LuaObject* NativeString_Resize(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline LuaObject* NativeString_Resize(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline s32 VehicleClassRegistry_ResizeCache(Word self, Word a1) { return call<s32>(game::exe::fn::vehicleClassRegistry::resizeCache, self, {a1}); }
-inline Object_5* VehicleClassRegistry_GetSingleton(Word self) { return call<Object_5*>(game::exe::fn::mission::unitClasses, self); }
+inline s32 VehicleClassRegistry_ResizeCache(Word self, Word a1) { return callVia<s32>(k3_00437BD0, game::exe::fn::vehicleClassRegistry::resizeCache, self, {a1}); }
+inline Object_5* VehicleClassRegistry_GetSingleton(Word self) { return callVia<Object_5*>(k3_00437F50, game::exe::fn::mission::unitClasses, self); }
 inline VehicleClass* Memory_AllocZeroed(Word self) { return callVia<VehicleClass*>(k3_00470B80, game::exe::fn::other::BSP_Memory_AllocZeroed, self); }
 inline ShipClass* VehicleClass_ConstructLandFort(Word self) { return callVia<ShipClass*>(k3_00749180, game::exe::fn::other::BSP_VehicleClass_ConstructLandFort, self); }
 inline ShipClass* VehicleClass_ConstructReconPlane(Word self) { return callVia<ShipClass*>(k3_00951AA0, game::exe::fn::planes::BSP_VehicleClass_ConstructReconPlane, self); }
 inline ShipClass* VehicleClass_ConstructFighter(Word self) { return callVia<ShipClass*>(k3_00951AF0, game::exe::fn::other::BSP_VehicleClass_ConstructFighter, self); }
-inline ShipClass* VehicleClass_ConstructDiveBomber(Word self) { return call<ShipClass*>(game::exe::fn::weapons::BSP_VehicleClass_ConstructDiveBomber, self); }
-inline ShipClass* VehicleClass_ConstructTorpedoBomber(Word self) { return call<ShipClass*>(game::exe::fn::weapons::BSP_VehicleClass_ConstructTorpedoBomber, self); }
-inline ShipClass* VehicleClass_ConstructKamikaze(Word self) { return call<ShipClass*>(game::exe::fn::other::BSP_VehicleClass_ConstructKamikaze, self); }
-inline ShipClass* VehicleClass_ConstructLevelBomber(Word self) { return call<ShipClass*>(game::exe::fn::weapons::BSP_VehicleClass_ConstructLevelBomber, self); }
+inline ShipClass* VehicleClass_ConstructDiveBomber(Word self) { return callVia<ShipClass*>(k3_00951B40, game::exe::fn::weapons::BSP_VehicleClass_ConstructDiveBomber, self); }
+inline ShipClass* VehicleClass_ConstructTorpedoBomber(Word self) { return callVia<ShipClass*>(k3_00951C20, game::exe::fn::weapons::BSP_VehicleClass_ConstructTorpedoBomber, self); }
+inline ShipClass* VehicleClass_ConstructKamikaze(Word self) { return callVia<ShipClass*>(k3_00951D00, game::exe::fn::other::BSP_VehicleClass_ConstructKamikaze, self); }
+inline ShipClass* VehicleClass_ConstructLevelBomber(Word self) { return callVia<ShipClass*>(k3_00951DE0, game::exe::fn::weapons::BSP_VehicleClass_ConstructLevelBomber, self); }
 inline ShipClass* VehicleClass_ConstructCommandBuilding(Word self) { return callVia<ShipClass*>(k3_00951E30, game::exe::fn::other::BSP_VehicleClass_ConstructCommandBuilding, self); }
 inline ShipClass* VehicleClass_ConstructAirField(Word self) { return callVia<ShipClass*>(k3_0095FEE0, game::exe::fn::planes::BSP_VehicleClass_ConstructAirField, self); }
 inline ShipClass* VehicleClass_ConstructShipyard(Word self) { return callVia<ShipClass*>(k3_0095FF50, game::exe::fn::ships::BSP_VehicleClass_ConstructShipyard, self); }
-inline ShipClass* VehicleClass_ConstructLandVehicle(Word self) { return call<ShipClass*>(game::exe::fn::other::BSP_VehicleClass_ConstructLandVehicle, self); }
+inline ShipClass* VehicleClass_ConstructLandVehicle(Word self) { return callVia<ShipClass*>(k3_0095FFC0, game::exe::fn::other::BSP_VehicleClass_ConstructLandVehicle, self); }
 inline s32 ShipClass_ConstructBase(Word self) { return callVia<s32>(k3_00963380, game::exe::fn::shipClass::construct, self); }
 inline ShipClass* VehicleClass_ConstructSubmarine(Word self) { return callVia<ShipClass*>(k3_00963DB0, game::exe::fn::ships::BSP_VehicleClass_ConstructSubmarine, self); }
-inline ShipClass* VehicleClass_ConstructTorpedoBoat(Word self) { return call<ShipClass*>(game::exe::fn::weapons::BSP_VehicleClass_ConstructTorpedoBoat, self); }
+inline ShipClass* VehicleClass_ConstructTorpedoBoat(Word self) { return callVia<ShipClass*>(k3_00963E40, game::exe::fn::weapons::BSP_VehicleClass_ConstructTorpedoBoat, self); }
 inline ShipClass* VehicleClass_ConstructMotherShip(Word self) { return callVia<ShipClass*>(k3_00963EC0, game::exe::fn::ships::BSP_VehicleClass_ConstructMotherShip, self); }
 }
 }

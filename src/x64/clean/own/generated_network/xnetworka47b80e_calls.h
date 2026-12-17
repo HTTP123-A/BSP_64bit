@@ -28,7 +28,7 @@ inline Ref<XLiveStatsBlock>& g_F8A2FC = global<Ref<XLiveStatsBlock>>(game::exe::
 inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game::exe::var::users);
 namespace exe {
 inline XLiveStatRecord* function_992B30(Word self, Word a1) { return callVia<XLiveStatRecord*>(k3_00992B30, game::exe::fn::network::fn_992B30, self, {a1}); }
-inline s32 XLiveStatRecord_Assign(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_XLiveStatRecord_Assign, self, {a1}); }
+inline s32 XLiveStatRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00992F60, game::exe::fn::network::BSP_XLiveStatRecord_Assign, self, {a1}); }
 inline s32 XLiveStatsBlock_FillFromGame(Word self) { return callVia<s32>(k3_00993220, game::exe::fn::network::BSP_XLiveStatsBlock_FillFromGame, self); }
 inline s32 function_993990(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00993990, game::exe::fn::network::fn_993990, self, edx_, {a1, a2}); }
 inline s32 XLiveStatsBlock_Construct(Word self) { return callVia<s32>(k3_00994080, game::exe::fn::network::BSP_XLiveStatsBlock_Construct, self); }
@@ -48,18 +48,18 @@ inline XLiveVoice* XLiveVoice_Construct(Word self) { return callVia<XLiveVoice*>
 inline s32 XLiveSession_Construct(Word self) { return callVia<s32>(k3_00A499D0, game::exe::fn::network::BSP_XLiveSession_Construct, self); }
 inline s32 XLiveMatchmaking_Construct(Word self) { return callVia<s32>(k3_00A49CF0, game::exe::fn::network::BSP_XLiveMatchmaking_Construct, self); }
 inline s32 XLiveMatchmaking_ReleaseQosAndRelinkResults(Word self) { return callVia<s32>(k3_00A49D20, game::exe::fn::network::BSP_XLiveMatchmaking_ReleaseQosAndRelinkResults, self); }
-inline s32 XLiveMatchmaking_PollSearch(Word self) { return call<s32>(game::exe::fn::network::BSP_XLiveMatchmaking_PollSearch, self); }
+inline s32 XLiveMatchmaking_PollSearch(Word self) { return callVia<s32>(k3_00A49DF0, game::exe::fn::network::BSP_XLiveMatchmaking_PollSearch, self); }
 inline s32 XLiveHostQos_Construct(Word self) { return callVia<s32>(k3_00A4A380, game::exe::fn::network::BSP_XLiveHostQos_Construct, self); }
 inline s32 XLiveHostQos_ReleaseAndRelinkEntries(Word self) { return callVia<s32>(k3_00A4A420, game::exe::fn::network::BSP_XLiveHostQos_ReleaseAndRelinkEntries, self); }
 inline s32 XLiveHostQos_Poll(Word self) { return callVia<s32>(k3_00A4A4E0, game::exe::fn::network::BSP_XLiveHostQos_Poll, self); }
 inline s32 XLiveSession_Delete(Word self) { return callVia<s32>(k3_00A4ADC0, game::exe::fn::network::BSP_XLiveSession_Delete, self); }
-inline s32 XLiveHostQos_Cancel(Word self) { return call<s32>(game::exe::fn::network::BSP_XLiveHostQos_Cancel, self); }
-inline s32 XLiveSession_PollOverlapped(Word self) { return call<s32>(game::exe::fn::network::BSP_XLiveSession_PollOverlapped, self); }
+inline s32 XLiveHostQos_Cancel(Word self) { return callVia<s32>(k3_00A4AFD0, game::exe::fn::network::BSP_XLiveHostQos_Cancel, self); }
+inline s32 XLiveSession_PollOverlapped(Word self) { return callVia<s32>(k3_00A4B1F0, game::exe::fn::network::BSP_XLiveSession_PollOverlapped, self); }
 inline s32 XLiveMatchmaking_Reset(Word self) { return callVia<s32>(k3_00A4B250, game::exe::fn::network::BSP_XLiveMatchmaking_Reset, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
-inline s32 OnlineStats_WriteSessionStats(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12) { return call<s32>(game::exe::fn::network::BSP_OnlineStats_WriteSessionStats, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12}); }
+inline s32 OnlineStats_WriteSessionStats(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12) { return callVia<s32>(k3_004C04C0, game::exe::fn::network::BSP_OnlineStats_WriteSessionStats, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12}); }
 inline s32 function_4C0FD0(Word self) { return callVia<s32>(k3_004C0FD0, game::exe::fn::network::fn_4C0FD0, self); }
 inline Object_26* function_4C1F50() { return callVia<Object_26*>(k3_004C1F50, game::exe::fn::other::fn_4C1F50, 0); }
 inline s32 function_4C1F70(Word self) { return callVia<s32>(k3_004C1F70, game::exe::fn::other::fn_4C1F70, self); }
@@ -75,7 +75,7 @@ inline s32 SessionRecord_Construct(Word self) { return callVia<s32>(k3_00571E50,
 inline s32 function_573490(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00573490, game::exe::fn::network::fn_573490, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_573C90(Word self) { return callVia<s32>(k3_00573C90, game::exe::fn::network::fn_573C90, self); }
 inline s32 function_575150(Word self, Word a1) { return callVia<s32>(k3_00575150, game::exe::fn::other::fn_575150, self, {a1}); }
-inline s32 MultiSessionBrowserScreen_BuildRows(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_MultiSessionBrowserScreen_BuildRows, self, {a1}); }
+inline s32 MultiSessionBrowserScreen_BuildRows(Word self, Word a1) { return callVia<s32>(k3_005789C0, game::exe::fn::network::BSP_MultiSessionBrowserScreen_BuildRows, self, {a1}); }
 inline s32 MultiSessionBrowserScreen_JoinSession(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::network::BSP_MultiSessionBrowserScreen_JoinSession, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 STL_WString_AssignN(Word self, Word a1, Word a2) { return callVia<s32>(k3_0067D5A0, game::exe::fn::other::STL_WString_AssignN_0067d5a0, self, {a1, a2}); }
 inline s32 WideString_AssignZ(Word self, Word a1) { return callVia<s32>(k3_0067D6B0, game::exe::fn::other::BSP_WideString_AssignZ_0067d6b0, self, {a1}); }

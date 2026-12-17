@@ -25,7 +25,7 @@ inline s32 function_550BC0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline s32 function_550BF0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_00550BF0, game::exe::fn::other::fn_550BF0, self, edx_, {a1, a2, a3, a4}); }
 inline IdleCameraShot* TMPL_IdleCameraShot_UninitFillN(Word self, Word a1, Word a2, Word a3) { return callVia<IdleCameraShot*>(k3_00550DD0, game::exe::fn::camera::TMPL_IdleCameraShot_UninitFillN_00550dd0, self, {a1, a2, a3}); }
 inline s32 TMPL_IdleCameraShot_DestroyRange(Word a1, Word a2) { return callVia<s32>(k3_00550E10, game::exe::fn::camera::TMPL_IdleCameraShot_DestroyRange_00550e10, 0, {a1, a2}); }
-inline s32 IdleCameraShotVector_Tidy(Word self) { return call<s32>(game::exe::fn::camera::BSP_IdleCameraShotVector_Tidy, self); }
+inline s32 IdleCameraShotVector_Tidy(Word self) { return callVia<s32>(k3_00550EF0, game::exe::fn::camera::BSP_IdleCameraShotVector_Tidy, self); }
 inline IdleCameraShot* function_550F40(Word self, Word a1, Word a2, Word a3) { return callVia<IdleCameraShot*>(k3_00550F40, game::exe::fn::other::fn_550F40, self, {a1, a2, a3}); }
 }
 }

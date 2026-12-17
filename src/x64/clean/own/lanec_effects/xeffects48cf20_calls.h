@@ -12,7 +12,7 @@ namespace exe {
 inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF5695, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
+inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF672C, game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 LegacySboString_GrowAllocation(Word self, Word a1, Word a2) { return callVia<s32>(k3_004089E0, game::exe::fn::other::BSP_LegacySboString_GrowAllocation, self, {a1, a2}); }
 inline LegacySboString* STL_String_AppendSubstr(Word self, Word a1, Word a2, Word a3) { return callVia<LegacySboString*>(k3_004C90D0, game::exe::fn::other::STL_String_AppendSubstr_004c90d0, self, {a1, a2, a3}); }
@@ -21,7 +21,7 @@ inline s32 function_6682F0(Word self, Word a1, Word a2, Word a3, Word a4, Word a
 inline bool Unit_CanDropOrdnance(Word self, Word a1) { return callVia<bool>(k3_007B9140, game::exe::fn::planes::canDrop, self, {a1}); }
 inline bool PlaneSquadron_AnyCanDropOrdnance(Word self, Word a1) { return callVia<bool>(k3_007ED790, game::exe::fn::planeSquadron::anyCanDropOrdnance, self, {a1}); }
 inline s32 PlaneSquadron_RequestLeaderPromotionMessage(Word self, Word a1) { return callVia<s32>(k3_007EEE50, game::exe::fn::planes::askForLeader, self, {a1}); }
-inline s32 STL_MissionScoreMapNode_EraseSubtree(Word self, Word a1) { return call<s32>(game::exe::fn::stl::missionScoreMapNodeEraseSubtree, self, {a1}); }
+inline s32 STL_MissionScoreMapNode_EraseSubtree(Word self, Word a1) { return callVia<s32>(k3_007FD510, game::exe::fn::stl::missionScoreMapNodeEraseSubtree, self, {a1}); }
 inline s32 function_80F1D0(Word self) { return callVia<s32>(k3_0080F1D0, game::exe::fn::other::fn_80F1D0, self); }
 inline s32 STL_CopyBackwardRefPtrPair(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00817FC0, game::exe::fn::other::STL_CopyBackwardRefPtrPair_00817FC0, 0, {a1, a2, a3}); }
 inline s32 STL_FillRefPtrPair(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0081AA60, game::exe::fn::other::STL_FillRefPtrPair_0081AA60, 0, {a1, a2, a3}); }

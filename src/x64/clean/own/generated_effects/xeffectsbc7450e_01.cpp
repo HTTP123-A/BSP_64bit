@@ -184,6 +184,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::fn_BC7BB0), "auto_effects", "function_BC7BB0", GAME_MEMBER(function_BC7BB0)},
     {EXE_ROW(fn::models::BSP_CloudPlaneModel_ConstructBase), "auto_effects", "CloudPlaneModel_ConstructBase", GAME_MEMBER(CloudPlaneModel_ConstructBase)},
 };
+extern "C" const x32::Fn k3a_00BC7DB0 = GAME_MEMBER(CloudPlaneModel_ConstructBase); extern "C" void k3_00BC7DB0(x32::Cpu& c) { k3a_00BC7DB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC7450 = GAME_STDCALL(LightningModelPool_AllocateThunk); extern "C" void k3_00BC7450(x32::Cpu& c) { k3a_00BC7450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC7460 = GAME_MEMBER(LightningModel_Construct); extern "C" void k3_00BC7460(x32::Cpu& c) { k3a_00BC7460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC7BB0 = GAME_MEMBER(function_BC7BB0); extern "C" void k3_00BC7BB0(x32::Cpu& c) { k3a_00BC7BB0(c); }   // K3 direct target

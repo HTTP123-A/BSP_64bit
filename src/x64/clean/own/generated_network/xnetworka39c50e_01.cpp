@@ -241,6 +241,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_WideString_AssignPadded), "auto_network", "WideString_AssignPadded", GAME_REGISTERS(WideString_AssignPadded)},
     {EXE_ROW(fn::network::BSP_cNetworkClient_HandlePacket), "auto_network", "cNetworkClient_HandlePacket", GAME_MEMBER(cNetworkClient_HandlePacket)},
 };
+extern "C" const x32::Fn k3a_00A39C50 = GAME_MEMBER(cNetworkClient_JoinLocalPlayer); extern "C" void k3_00A39C50(x32::Cpu& c) { k3a_00A39C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A39F70 = GAME_MEMBER(cNetworkClient_Open); extern "C" void k3_00A39F70(x32::Cpu& c) { k3a_00A39F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39D10 = GAME_MEMBER(cNetworkClient_Update); extern "C" void k3_00A39D10(x32::Cpu& c) { k3a_00A39D10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39D40 = GAME_MEMBER(cNetworkClient_SetServerAddress); extern "C" void k3_00A39D40(x32::Cpu& c) { k3a_00A39D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39E30 = GAME_MEMBER(cNetworkClient_Destruct); extern "C" void k3_00A39E30(x32::Cpu& c) { k3a_00A39E30(c); }   // K3 direct target
@@ -251,3 +253,5 @@ extern "C" const x32::Fn k3a_00A3A160 = GAME_MEMBER(cNetworkClient_HandlePacket)
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A39CC0 = &::game::xnetworka39c50e::enter_A39CC0; extern "C" void k3_00A39CC0(x32::Cpu& c) { k3a_00A39CC0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A39DC0 = &::game::xnetworka39c50e::enter_A39DC0; extern "C" void k3_00A39DC0(x32::Cpu& c) { k3a_00A39DC0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -1,6 +1,7 @@
 // xrenderb4c700y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb4c700y_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb4c700y {
 namespace {
@@ -82,6 +83,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_D3D9Renderer_CreateGeneratedModel), "auto_render", "D3D9Renderer_CreateGeneratedModel", GAME_REGISTERS(D3D9Renderer_CreateGeneratedModel)},
     {EXE_ROW(fn::render::D3D9LogicalIndexStream_Clone), "auto_render", "D3D9LogicalIndexStream_Clone", GAME_MEMBER(D3D9LogicalIndexStream_Clone)},
 };
+extern "C" const x32::Fn k3a_00B4C700 = GAME_REGISTERS(D3D9Renderer_CreateGeneratedModel); extern "C" void k3_00B4C700(x32::Cpu& c) { k3a_00B4C700(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

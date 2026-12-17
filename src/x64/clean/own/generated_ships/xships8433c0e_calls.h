@@ -16,7 +16,7 @@ namespace exe {
 inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegistersVia<s32>(k3_00438E10, game::exe::fn::cString::compareInsensitive, self, edx_); }
 template <class... A> s32 FormatToBuffer32(A... a) { return callVia<s32>(k3_00467310, game::exe::fn::other::BSP_FormatToBuffer32, 0, {Word(a)...}); }
 inline s32 SceneEntity_RegisterHiddenStockUnit(Word self, Word a1) { return callVia<s32>(k3_0046BE90, game::exe::fn::mission::addToStock, self, {a1}); }
-inline bool Entity_MayFollowTarget(Word self, Word a1, Word a2) { return call<bool>(game::exe::fn::planes::mayFollow, self, {a1, a2}); }
+inline bool Entity_MayFollowTarget(Word self, Word a1, Word a2) { return callVia<bool>(k3_00779D50, game::exe::fn::planes::mayFollow, self, {a1, a2}); }
 inline Object_2* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_2*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 VehicleClass_MarkPartyRequired(Word self, Word edx_) { return callRegistersVia<s32>(k3_0095BA60, game::exe::fn::mission::needUnitClass, self, edx_); }
 }

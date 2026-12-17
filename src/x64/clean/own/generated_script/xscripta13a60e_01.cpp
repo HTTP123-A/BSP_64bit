@@ -1,6 +1,7 @@
 // xscripta13a60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscripta13a60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscripta13a60e {
 namespace {
@@ -291,6 +292,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::LuaBinding_AICreate), "auto_script", "LuaBinding_AICreate", GAME_MEMBER(LuaBinding_AICreate)},
     {EXE_ROW(fn::script::LuaBinding_AIEnable), "auto_script", "LuaBinding_AIEnable", GAME_MEMBER(LuaBinding_AIEnable)},
 };
+extern "C" const x32::Fn k3a_00A16EF0 = GAME_REGISTERS(AiGroup_CreateFromScript); extern "C" void k3_00A16EF0(x32::Cpu& c) { k3a_00A16EF0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -32,7 +32,7 @@
 #include <chrono>
 // the Lua bridge's list of missiles in flight (own/weapons/missiles/missile_flight.cpp, Ultra.GetMissilesInFlight) is not part of this host:
 // gun_fire.h tells it of each launch; here nobody asks, so a weak no-op (the real one wins when a build links it)
-namespace weapons::missile { __attribute__((weak)) void launched(uint32_t, int32_t, int32_t, bool) {} }   // same signature as missile_flight.h (outOfRange: msl_fix)
+namespace weapons::missile { __attribute__((weak)) void launched(uint32_t, int32_t, int32_t, bool, bool, bool, int32_t) {} __attribute__((weak)) int guidedBy(int32_t, bool) { return 0; } __attribute__((weak)) bool shipHasRoom(int32_t, int32_t) { return true; } }   // same signatures as missile_flight.h (outOfRange: msl_fix; ordered, guidedBy: salvo plan)
 
 namespace ultra {                                                         // shim: bsp_ultra.ini -> the defaults the code gives
 int IniInt(const char*, const char*, int value) { return value; }

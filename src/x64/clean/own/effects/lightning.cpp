@@ -283,6 +283,7 @@ x32::Rep rows[] = {
     {0xBC9390, "weather_lightning", "stepLightning", GAME_MEMBER(stepLightning)},
     {0xBC93E0, "weather_lightning", "constructLightning", GAME_MEMBER(constructLightning)},
 };
+extern "C" const x32::Fn k3a_00BC93E0 = GAME_MEMBER(constructLightning); extern "C" void k3_00BC93E0(x32::Cpu& c) { k3a_00BC93E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC0510 = GAME_MEMBER(stepStorm); extern "C" void k3_00BC0510(x32::Cpu& c) { k3a_00BC0510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC8380 = GAME_MEMBER(destroyLightning); extern "C" void k3_00BC8380(x32::Cpu& c) { k3a_00BC8380(c); }   // K3 direct target
 const bool installed = install(rows);

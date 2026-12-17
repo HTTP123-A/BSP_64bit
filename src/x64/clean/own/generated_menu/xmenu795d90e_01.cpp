@@ -291,6 +291,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::MovieCameraTrack_TickActiveKeys), "auto_menu", "MovieCameraTrack_TickActiveKeys", GAME_MEMBER(MovieCameraTrack_TickActiveKeys)},
     {EXE_ROW(fn::camera::MovieCameraTrack_GetKeyTimeSpan), "auto_menu", "MovieCameraTrack_GetKeyTimeSpan", GAME_MEMBER(MovieCameraTrack_GetKeyTimeSpan)},
 };
+extern "C" const x32::Fn k3a_00797F50 = GAME_MEMBER(MovieCameraTrack_GetKeyTimeSpan); extern "C" void k3_00797F50(x32::Cpu& c) { k3a_00797F50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00797980 = GAME_MEMBER(MovieCameraTrack_HasActiveKeyForEntity); extern "C" void k3_00797980(x32::Cpu& c) { k3a_00797980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00797D20 = GAME_MEMBER(MovieCameraTrack_FirstActiveKeyEntity); extern "C" void k3_00797D20(x32::Cpu& c) { k3a_00797D20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00797E40 = GAME_MEMBER(MovieCameraTrack_ForwardToKeyModifiers); extern "C" void k3_00797E40(x32::Cpu& c) { k3a_00797E40(c); }   // K3 direct target

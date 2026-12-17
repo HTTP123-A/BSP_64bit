@@ -796,9 +796,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::RenderCameraUpdateJob_Run), "auto_camera_and_input", "RenderCameraUpdateJob_Run", GAME_STDCALL(RenderCameraUpdateJob_Run)},
     {s32(game::exe::fn::camera::BSP_Game_SetCameraMover), "auto_camera_and_input", "Game_SetCameraMover", enter_4BC410},
 };
+extern "C" const x32::Fn k3a_00432750 = GAME_MEMBER(CameraMover_ConstructBase); extern "C" void k3_00432750(x32::Cpu& c) { k3a_00432750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00432E60 = GAME_MEMBER(CameraMover_SetTargetAndMode); extern "C" void k3_00432E60(x32::Cpu& c) { k3a_00432E60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00445790 = GAME_MEMBER(WeatherConfig_ApplyCameraShake); extern "C" void k3_00445790(x32::Cpu& c) { k3a_00445790(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048E330 = GAME_MEMBER(function_48E330); extern "C" void k3_0048E330(x32::Cpu& c) { k3a_0048E330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0045A5A0 = &::game::xcamera_and_input432750e::enter_45A5A0; extern "C" void k3_0045A5A0(x32::Cpu& c) { k3a_0045A5A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_004BC410 = &::game::xcamera_and_input432750e::enter_4BC410; extern "C" void k3_004BC410(x32::Cpu& c) { k3a_004BC410(c); }   // K3 direct target (batch 6: adapter of this module)

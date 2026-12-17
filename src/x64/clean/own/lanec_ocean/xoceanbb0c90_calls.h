@@ -13,7 +13,7 @@ inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 WeakOwner_Construct(Word self) { return callVia<s32>(k3_00925490, game::exe::fn::render::startLinked, self); }
 inline s32 WeakOwner_Destroy(Word self) { return callVia<s32>(k3_00925540, game::exe::fn::render::endLinked, self); }
 }

@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "h503510_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h503510 {
 namespace {
@@ -128,6 +129,7 @@ void FrontEndPreview_Draw(FrontEndPreview* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_FrontEndPreview_Draw), "auto_menu", "FrontEndPreview_Draw", GAME_MEMBER(FrontEndPreview_Draw)},
 };
+extern "C" const x32::Fn k3a_00503510 = GAME_MEMBER(FrontEndPreview_Draw); extern "C" void k3_00503510(x32::Cpu& c) { k3a_00503510(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

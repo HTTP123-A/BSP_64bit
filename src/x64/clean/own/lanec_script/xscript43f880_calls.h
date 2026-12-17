@@ -9,19 +9,19 @@ constexpr u32 kImport_InterlockedDecrement = game::exe::var::imports::interlocke
 constexpr u32 kTable_AirFieldLockSingleton = game::exe::var::rdata::rdata_CF8E48;   // table of functions
 inline s32& g_CE221C = global<s32>(game::exe::var::imports::interlockedIncrement);
 namespace exe {
-inline s32 GuiWidget_SetQuadFloats(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_SetQuadFloats, self, {a1, a2, a3, a4}); }
+inline s32 GuiWidget_SetQuadFloats(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00ABE6E0, game::exe::fn::hud::BSP_GuiWidget_SetQuadFloats, self, {a1, a2, a3, a4}); }
 inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
-inline s32 STL_MapNativeStringDword_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_MapNativeStringDword_ConstructNode, self, {a1, a2, a3, a4, a5}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 STL_MapNativeStringDword_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0044CD80, game::exe::fn::other::STL_MapNativeStringDword_ConstructNode, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_45AFD0(Word self, Word a1) { return callVia<s32>(k3_0045AFD0, game::exe::fn::shared::fn_45AFD0, self, {a1}); }
-inline s32 STL_Tree_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_Tree_ConstructNode_00469F50, self, {a1, a2, a3, a4, a5}); }
-inline s32 STL_BitIterator_Advance(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
+inline s32 STL_Tree_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00469F50, game::exe::fn::other::STL_Tree_ConstructNode_00469F50, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_BitIterator_Advance(Word self, Word a1) { return callVia<s32>(k3_0048D3B0, game::exe::fn::other::STL_BitIterator_Advance_0048D3B0, self, {a1}); }
 inline Object_30* function_48F930(Word self, Word a1, Word a2) { return callVia<Object_30*>(k3_0048F930, game::exe::fn::shared::fn_48F930, self, {a1, a2}); }
 inline s32 function_496580(Word self, Word a1) { return callVia<s32>(k3_00496580, game::exe::fn::scene::fn_496580, self, {a1}); }
 inline s32 STL_BitVector_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00499700, game::exe::fn::other::STL_BitVector_Erase_00499700, self, {a1, a2, a3, a4, a5, a6, a7}); }
 inline s32 function_49F2D0(Word self, Word a1) { return callVia<s32>(k3_0049F2D0, game::exe::fn::mission::appendBit, self, {a1}); }
-inline s32 STL_IntScalarTree_EraseRange_N18(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_IntScalarTree_EraseRange_N18_005572F0, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_IntScalarTree_EraseRange_N18(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_005572F0, game::exe::fn::other::STL_IntScalarTree_EraseRange_N18_005572F0, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_StringVectorRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0055A3A0, game::exe::fn::other::STL_StringVectorRange_Destroy_0055A3A0, self, edx_, {a1, a2}); }
 inline s32 STL_IntIntTreeTree_DestroySubtree_N20(Word self, Word a1) { return callVia<s32>(k3_0055AF60, game::exe::fn::other::STL_IntIntTreeTree_DestroySubtree_N20_0055AF60, self, {a1}); }
 inline s32 STL_CheckedStringVectorVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_0055B150, game::exe::fn::other::STL_CheckedStringVectorVector_CopyConstruct_0055, self, {a1}); }

@@ -18,18 +18,18 @@ inline Ref<Object_9>& g_E188D8 = global<Ref<Object_9>>(game::exe::var::playerObj
 namespace exe {
 inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, game::exe::fn::luaObject::construct, self); }
 inline u8 LuaObject_IsNil(Word self) { return callVia<u8>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
-inline u8 LuaObject_IsBoolean(Word self) { return call<u8>(game::exe::fn::luaObject::isBoolean, self); }
+inline u8 LuaObject_IsBoolean(Word self) { return callVia<u8>(k3_00B66000, game::exe::fn::luaObject::isBoolean, self); }
 inline u8 LuaObject_GetBoolean(Word self) { return callVia<u8>(k3_00B66250, game::exe::fn::mission::yesNo, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline char* LuaObject_Assign(Word self, Word a1) { return callVia<char*>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
 inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline char* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline char* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<char*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline char* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<char*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline char* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<char*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
 inline String* LuaObject_ConstructStringOrDefault(Word self, Word ebx_, Word a1, Word a2) { return callWith<String*>(game::exe::fn::script::BSP_LuaObject_ConstructStringOrDefault, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline String* NativeString_Resize(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline String* NativeString_Resize(Word self, Word a1, Word a2) { return callVia<String*>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline ReferencePointerRange* function_4B8960(Word self) { return callVia<ReferencePointerRange*>(k3_004B8960, game::exe::fn::other::fn_4B8960, self); }
 inline s32 TMPL_RefPtrRange_Fill(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004C32E0, game::exe::fn::other::TMPL_RefPtrRange_Fill, 0, {a1, a2, a3}); }
@@ -39,7 +39,7 @@ inline s32 ReferencePointerRange_Release(Word self, Word edx_, Word a1, Word a2)
 inline ReferencePointerRange* function_4CED80(Word self, Word a1, Word a2, Word a3) { return callVia<ReferencePointerRange*>(k3_004CED80, game::exe::fn::other::fn_4CED80, self, {a1, a2, a3}); }
 inline s32 function_4CF5B0() { return callVia<s32>(k3_004CF5B0, game::exe::fn::ships::fn_4CF5B0, 0); }
 inline ReferencePointerRange* function_4D2810(Word self, Word a1, Word a2, Word a3) { return callVia<ReferencePointerRange*>(k3_004D2810, game::exe::fn::other::fn_4D2810, self, {a1, a2, a3}); }
-inline AwardTracker* AwardTracker_GetSingleton(Word self) { return call<AwardTracker*>(game::exe::fn::hud::awards, self); }
-inline s32 AwardTracker_TriggerHint(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::awardTracker::triggerHint, self, {a1, a2}); }
+inline AwardTracker* AwardTracker_GetSingleton(Word self) { return callVia<AwardTracker*>(k3_004E1CA0, game::exe::fn::hud::awards, self); }
+inline s32 AwardTracker_TriggerHint(Word self, Word a1, Word a2) { return callVia<s32>(k3_00690FD0, game::exe::fn::awardTracker::triggerHint, self, {a1, a2}); }
 }
 }

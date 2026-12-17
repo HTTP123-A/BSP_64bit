@@ -15,7 +15,7 @@ namespace exe {
 inline s32 function_4254B0_1(Word eax_, Word a1) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1}); }
 inline s32 function_4254B0_3(Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 LogicalDialogConfiguration_ClearReferences(Word self) { return callVia<s32>(k3_00A77BB0, game::exe::fn::other::BSP_LogicalDialogConfiguration_ClearReferences, self); }
-inline String* SoundStream_CopyName(Word self, Word a1) { return call<String*>(game::exe::fn::files::BSP_SoundStream_CopyName, self, {a1}); }
+inline String* SoundStream_CopyName(Word self, Word a1) { return callVia<String*>(k3_00A77FF0, game::exe::fn::files::BSP_SoundStream_CopyName, self, {a1}); }
 inline s32 LogicalDialogRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00A78230, game::exe::fn::other::BSP_LogicalDialogRecord_Assign, self, {a1}); }
 inline s32 MusicDirector_SelectRowAndStoreName(Word self, Word a1) { return callVia<s32>(k3_00A782E0, game::exe::fn::sound::BSP_MusicDirector_SelectRowAndStoreName, self, {a1}); }
 inline s32 StreamedDialogManager_RequestMusic(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A786F0, game::exe::fn::files::BSP_StreamedDialogManager_RequestMusic, self, {a1, a2, a3}); }

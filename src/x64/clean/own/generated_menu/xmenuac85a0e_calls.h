@@ -19,13 +19,13 @@ constexpr u32 kText_Vertical_Scrollbar = game::exe::var::text::Vertical_Scrollba
 constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;   // "vector<T> too long"
 namespace exe {
 inline s32 STL_PointerVector_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AA4C50, game::exe::fn::other::STL_PointerVector_CopyConstruct_00aa4c50, self, {a1}); }
-inline Object_9* GuiWidget_GetSize(Word self) { return call<Object_9*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
-inline s32 GuiWidget_SetLocalXYAndBounds(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_SetLocalXYAndBounds, self, {a1, a2}); }
+inline Object_9* GuiWidget_GetSize(Word self) { return callVia<Object_9*>(k3_00AA6740, game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline s32 GuiWidget_SetLocalXYAndBounds(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA7D00, game::exe::fn::hud::BSP_GuiWidget_SetLocalXYAndBounds, self, {a1, a2}); }
 inline GuiWidget* GuiWidget_FindChildByNameSuffix(Word self, Word a1) { return callVia<GuiWidget*>(k3_00AAA2B0, game::exe::fn::hud::BSP_GuiWidget_FindChildByNameSuffix, self, {a1}); }
-inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(game::exe::fn::menu::readWidget, self, {a1}); }
-inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(game::exe::fn::menu::writeWidget, self, {a1}); }
-inline s32 GuiScrollbar_SetValue(Word self, Word a1) { return call<s32>(game::exe::fn::guiScrollbar::setValue, self, {a1}); }
-inline s32 GuiScrollbar_SetMinimum(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiScrollbar_SetMinimum, self, {a1}); }
+inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return callVia<s32>(k3_00AAA710, game::exe::fn::menu::readWidget, self, {a1}); }
+inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return callVia<s32>(k3_00AAAED0, game::exe::fn::menu::writeWidget, self, {a1}); }
+inline s32 GuiScrollbar_SetValue(Word self, Word a1) { return callVia<s32>(k3_00AC7D00, game::exe::fn::guiScrollbar::setValue, self, {a1}); }
+inline s32 GuiScrollbar_SetMinimum(Word self, Word a1) { return callVia<s32>(k3_00AC7D80, game::exe::fn::hud::BSP_GuiScrollbar_SetMinimum, self, {a1}); }
 inline s32 function_AC9E70(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AC9E70, game::exe::fn::other::fn_AC9E70, 0, {a1, a2, a3}); }
 inline s32 STL_DwordVectorRecordRange_Destroy(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00ACA730, game::exe::fn::stl::dwordVectorRecordRangeDestroy, self, edx_, {a1, a2}); }
 inline Object_13* function_ACA7E0(Word self, Word a1) { return callVia<Object_13*>(k3_00ACA7E0, game::exe::fn::menu::fn_ACA7E0, self, {a1}); }
@@ -34,7 +34,7 @@ inline Object_14* function_ACAF10(Word a1, Word a2, Word a3) { return callVia<Ob
 inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
 inline bool TMPL_DwordVector_ConstructN(Word self, Word a1) { return callVia<bool>(k3_0051BC10, game::exe::fn::other::TMPL_DwordVector_ConstructN_0051bc10, self, {a1}); }

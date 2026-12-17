@@ -17,16 +17,16 @@ inline u32 RandomThreads_NextU32(Word self) { return callVia<u32>(k3_00BD2FC0, g
 inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF5695, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 function_BF56D4(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF56D4, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF672C, game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
-inline s32 STL_StringScalarTree_EraseRange_N1C(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::stl::stringScalarTreeEraseRangeN1C, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_48D080(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_48D080, self, {a1}); }
-inline s32 function_492A00(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_492A00, self, {a1, a2, a3, a4, a5}); }
-inline s32 function_499680(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_499680, self, {a1}); }
+inline s32 STL_StringScalarTree_EraseRange_N1C(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00444B10, game::exe::fn::stl::stringScalarTreeEraseRangeN1C, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_48D080(Word self, Word a1) { return callVia<s32>(k3_0048D080, game::exe::fn::other::fn_48D080, self, {a1}); }
+inline s32 function_492A00(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00492A00, game::exe::fn::other::fn_492A00, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_499680(Word self, Word a1) { return callVia<s32>(k3_00499680, game::exe::fn::other::fn_499680, self, {a1}); }
 inline s32 LeaderboardRow_Destroy(Word self) { return callVia<s32>(k3_005617C0, game::exe::fn::other::BSP_LeaderboardRow_Destroy, self); }
 inline LeaderboardRow* function_562C10(Word a1, Word a2, Word a3) { return callVia<LeaderboardRow*>(k3_00562C10, game::exe::fn::network::fn_562C10, 0, {a1, a2, a3}); }
-inline s32 STL_WString_Erase(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::STL_WString_Erase_0056a9b0, self, {a1, a2}); }
+inline s32 STL_WString_Erase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0056A9B0, game::exe::fn::other::STL_WString_Erase_0056a9b0, self, {a1, a2}); }
 inline s32 function_56B0F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0056B0F0, game::exe::fn::network::fn_56B0F0, self, {a1, a2}); }
 inline Object_7* STL_WString_AssignSubstr(Word self, Word a1, Word a2, Word a3) { return callVia<Object_7*>(k3_0056F160, game::exe::fn::other::STL_WString_AssignSubstr_0056f160, self, {a1, a2, a3}); }
 inline bool Metrics_EncodeIdChar(Word self) { return callVia<bool>(k3_00750880, game::exe::fn::other::BSP_Metrics_EncodeIdChar, self); }

@@ -24,15 +24,15 @@ inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::ot
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<s32>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
-inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
+inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegistersVia(k3_00415510, game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
+inline float Math_MaxFloatByRef(Word self, Word edx_) { return callFloatRegistersVia(k3_00415550, game::exe::fn::other::BSP_Math_MaxFloatByRef, self, edx_); }
 inline s32 STL_Vector12_MoveForward(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00419330, game::exe::fn::other::STL_Vector12_MoveForward_00419330, 0, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 STL_CheckedVector12_InsertFill(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0041FA40, game::exe::fn::other::STL_CheckedVector12_InsertFill_0041FA40, self, {a1, a2, a3, a4}); }
 inline s32 STL_CheckedVector12_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004C82B0, game::exe::fn::other::STL_CheckedVector12_Erase_004C82B0, self, {a1, a2, a3, a4, a5}); }
-inline Object_27* Geometry_HeadingToDirection(Word self, Word a1) { return call<Object_27*>(game::exe::fn::math::directionOf, self, {a1}); }
-inline s32 GunBot_ConstructBase(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
+inline Object_27* Geometry_HeadingToDirection(Word self, Word a1) { return callVia<Object_27*>(k3_006BC0C0, game::exe::fn::math::directionOf, self, {a1}); }
+inline s32 GunBot_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0072BBD0, game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
 inline s32 STL_UnitPartPointerVector_Allocate(Word self) { return callVia<s32>(k3_00876A80, game::exe::fn::other::STL_UnitPartPointerVector_Allocate, self); }
 inline s32 STL_UnitPartPointerVector_CopyConstructRange(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_008776B0, game::exe::fn::other::STL_UnitPartPointerVector_CopyConstructRange, self, edx_, {a1, a2, a3, a4}); }
 inline s32 STL_UnitPartPointerVector_AssignRange(Word a1, Word a2, Word a3) { return callVia<s32>(k3_008780F0, game::exe::fn::other::STL_UnitPartPointerVector_AssignRange, 0, {a1, a2, a3}); }
@@ -40,7 +40,7 @@ inline s32 STL_UnitPartPointerVector_CopyBackward(Word a1, Word a2, Word a3) { r
 inline s32 STL_UnitPartPointerVector_FillConstructCount(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00878BB0, game::exe::fn::other::STL_UnitPartPointerVector_FillConstructCount, self, {a1, a2, a3}); }
 inline s32 STL_UnitPartPointerVector_CopyConstructWrapper(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_008793C0, game::exe::fn::other::STL_UnitPartPointerVector_CopyConstructWrapper, self, {a1, a2, a3}); }
 inline s32 STL_xlen_throw() { return callVia<s32>(k3_0087A7E0, game::exe::fn::other::STL_xlen_throw_0087a7e0, 0); }
-inline Object_40* PendingEntityLock_Get(Word self) { return call<Object_40*>(game::exe::fn::other::BSP_PendingEntityLock_Get, self); }
+inline Object_40* PendingEntityLock_Get(Word self) { return callVia<Object_40*>(k3_009248D0, game::exe::fn::other::BSP_PendingEntityLock_Get, self); }
 inline Object_45* STL_list_BuyNodeEntityPtr(Word a1, Word a2, Word a3) { return callVia<Object_45*>(k3_00924B10, game::exe::fn::other::STL_list_BuyNodeEntityPtr_00924b10, 0, {a1, a2, a3}); }
 inline s32 STL_xlen_throw_9267F0(Word self, Word a1) { return callVia<s32>(k3_009267F0, game::exe::fn::other::STL_xlen_throw_009267f0, self, {a1}); }
 }

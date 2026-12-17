@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "hb1f4d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb1f4d0 {
 namespace {
@@ -41,6 +42,7 @@ void RenderCommandQueue_SubmitScene(RenderCommandQueue* self, Scene* scene, s32 
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::submitScene), "auto_render", "RenderCommandQueue_SubmitScene", GAME_MEMBER(RenderCommandQueue_SubmitScene)},
 };
+extern "C" const x32::Fn k3a_00B1F4D0 = GAME_MEMBER(RenderCommandQueue_SubmitScene); extern "C" void k3_00B1F4D0(x32::Cpu& c) { k3a_00B1F4D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

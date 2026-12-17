@@ -1382,3 +1382,6 @@ extern "C" const x32::Fn k3a_00A70A10 = GAME_MEMBER(luaM_realloc); extern "C" vo
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A68CD0 = &::game::xscript4155b0::enter_A68CD0; extern "C" void k3_00A68CD0(x32::Cpu& c) { k3a_00A68CD0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A68D70 = &::game::xscript4155b0::enter_A68D70; extern "C" void k3_00A68D70(x32::Cpu& c) { k3a_00A68D70(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A6C0F0 = &::game::xscript4155b0::enter_A6C0F0; extern "C" void k3_00A6C0F0(x32::Cpu& c) { k3a_00A6C0F0(c); }   // K3 direct target (batch 6: adapter of this module)

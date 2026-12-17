@@ -404,6 +404,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_NativeShaderConstantRecord_ConstructValues_P), "auto_render", "NativeShaderConstantRecord_ConstructValues_Provisional", GAME_MEMBER(NativeShaderConstantRecord_ConstructValues_Provisional)},
     {EXE_ROW(fn::render::BSP_RendererWorkerRecord_StopAndClose), "auto_render", "RendererWorkerRecord_StopAndClose", GAME_MEMBER(RendererWorkerRecord_StopAndClose)},
 };
+extern "C" const x32::Fn k3a_00B57800 = GAME_MEMBER(ShaderStateDefinitionArray_Reserve); extern "C" void k3_00B57800(x32::Cpu& c) { k3a_00B57800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B57B50 = GAME_MEMBER(ShaderStateDefinitions_ReadSampler); extern "C" void k3_00B57B50(x32::Cpu& c) { k3a_00B57B50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B57680 = GAME_MEMBER(ShaderConstantRow_Copy); extern "C" void k3_00B57680(x32::Cpu& c) { k3a_00B57680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B576F0 = GAME_MEMBER(ShaderConstantRows_Reserve); extern "C" void k3_00B576F0(x32::Cpu& c) { k3a_00B576F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B579B0 = GAME_STDCALL(ShaderDescriptor_ReadRenderStates); extern "C" void k3_00B579B0(x32::Cpu& c) { k3a_00B579B0(c); }   // K3 direct target

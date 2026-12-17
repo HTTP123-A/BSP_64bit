@@ -23,9 +23,9 @@ inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s
 inline s32 BotTask_ConstructBaseFromStream(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0099C8B0, game::exe::fn::ai::BSP_BotTask_ConstructBaseFromStream, self, {a1, a2, a3}); }
 inline s32 BotTask_SaveBase(Word self, Word a1) { return callVia<s32>(k3_0099D060, game::exe::fn::ai::BSP_BotTask_SaveBase, self, {a1}); }
 inline s32 BotTaskConditioned_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BA830, game::exe::fn::ai::BSP_BotTaskConditioned_ConstructFromStream, self, {a1, a2}); }
-inline s32 BotTaskPullUp_Construct(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::ai::BSP_BotTaskPullUp_Construct, self, {a1, a2}); }
+inline s32 BotTaskPullUp_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BAFC0, game::exe::fn::ai::BSP_BotTaskPullUp_Construct, self, {a1, a2}); }
 inline s32 BotTaskPullUp_ConstructFromStream(Word self, Word a1, Word a2) { return callVia<s32>(k3_009BB180, game::exe::fn::ai::BSP_BotTaskPullUp_ConstructFromStream, self, {a1, a2}); }
 inline BotTaskFlikFlak* BotTaskFlikFlak_Construct(Word self, Word a1, Word a2) { return callVia<BotTaskFlikFlak*>(k3_009BB910, game::exe::fn::weapons::BSP_BotTaskFlikFlak_Construct, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 }
 }

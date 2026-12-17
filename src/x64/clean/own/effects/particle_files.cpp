@@ -1,5 +1,6 @@
 // particle_files.cpp - reading of a particle file: the system, its layers, and the emitters in each other. The words of the files are explained in particle_kinds.h.
 #include "particle_kinds.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 
 namespace effects { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
@@ -335,6 +336,7 @@ x32::Rep rows[] = {
     {0xB03940, "particle_files", "constructCone", GAME_MEMBER(constructKind<ConeKind>)},
     {0xB03EC0, "particle_files", "readCone", GAME_MEMBER(readKind<ConeKind>)},
 };
+extern "C" const x32::Fn k3a_00AF40E0 = GAME_MEMBER(prepareSystem); extern "C" void k3_00AF40E0(x32::Cpu& c) { k3a_00AF40E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

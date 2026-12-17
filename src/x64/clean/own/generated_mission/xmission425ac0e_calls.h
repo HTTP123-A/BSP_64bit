@@ -13,7 +13,7 @@ inline s32& g_F8BC0C = global<s32>(game::exe::var::menu::afterInput);
 namespace exe {
 inline s32 LogicalDialogRecord_Assign(Word self, Word a1) { return callVia<s32>(k3_00A78230, game::exe::fn::other::BSP_LogicalDialogRecord_Assign, self, {a1}); }
 inline Object_10* operator_new(Word a1) { return call<Object_10*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-inline s32 function_BF8417(Word a1) { return call<s32>(game::exe::fn::other::fn_BF8417, 0, {a1}); }
+inline s32 function_BF8417(Word a1) { return callVia<s32>(k3_00BF8417, game::exe::fn::other::fn_BF8417, 0, {a1}); }
 inline s32 function_C00653(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_C00653, 0, {a1, a2, a3}); }
 inline bool BitCursor_ReadBits(Word self, Word a1, Word a2) { return callVia<bool>(k3_00428BB0, game::exe::fn::other::BSP_BitCursor_ReadBits, self, {a1, a2}); }
 }

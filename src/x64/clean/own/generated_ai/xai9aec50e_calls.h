@@ -25,9 +25,9 @@ inline s32 BotTask_DescribeAvoidFlags(Word self, Word a1) { return callVia<s32>(
 inline s32 BotApproachKamikaze_RedrawAltitudes(Word self) { return callVia<s32>(k3_009AB850, game::exe::fn::render::BSP_BotApproachKamikaze_RedrawAltitudes, self); }
 inline s32 BotApproachKamikaze_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_009AB920, game::exe::fn::other::BSP_BotApproachKamikaze_ConstructBase, self, {a1, a2}); }
 inline s32 BotTaskDropKamikaze_ConstructFromBag(Word self, Word a1, Word a2) { return callVia<s32>(k3_009AEAE0, game::exe::fn::ai::BSP_BotTaskDropKamikaze_ConstructFromBag, self, {a1, a2}); }
-inline BotApproachKamikaze* BotApproachKamikaze_Construct(Word self, Word a1, Word a2) { return call<BotApproachKamikaze*>(game::exe::fn::other::BSP_BotApproachKamikaze_Construct, self, {a1, a2}); }
-inline bool BotStateKamikazeGoTowards_ReadyForAim(Word self) { return call<bool>(game::exe::fn::other::BSP_BotStateKamikazeGoTowards_ReadyForAim, self); }
-inline s32 BotApproachKamikaze_Update(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotApproachKamikaze_Update, self, {a1}); }
+inline BotApproachKamikaze* BotApproachKamikaze_Construct(Word self, Word a1, Word a2) { return callVia<BotApproachKamikaze*>(k3_009AED20, game::exe::fn::other::BSP_BotApproachKamikaze_Construct, self, {a1, a2}); }
+inline bool BotStateKamikazeGoTowards_ReadyForAim(Word self) { return callVia<bool>(k3_009AEFC0, game::exe::fn::other::BSP_BotStateKamikazeGoTowards_ReadyForAim, self); }
+inline s32 BotApproachKamikaze_Update(Word self, Word a1) { return callVia<s32>(k3_009AF0A0, game::exe::fn::other::BSP_BotApproachKamikaze_Update, self, {a1}); }
 inline s32 BotTaskKamikaze_SetState(Word self, Word a1) { return callVia<s32>(k3_009AF230, game::exe::fn::ai::BSP_BotTaskKamikaze_SetState, self, {a1}); }
 inline s32 BotTaskKamikaze_UpdateState(Word self, Word a1) { return callVia<s32>(k3_009AF310, game::exe::fn::ai::BSP_BotTaskKamikaze_UpdateState, self, {a1}); }
 inline float BotStateFollow_WaitValue(Word self) { return callFloatVia(k3_009BE3E0, game::exe::fn::shot::flightWait, self); }
@@ -41,7 +41,7 @@ inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s3
 inline Object_12* CommandTarget_ResolveObject(Word self) { return callVia<Object_12*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
 inline CommandTarget* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<CommandTarget*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
-inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
+inline s32 BotTask_BuildDebugString(Word a1, Word a2, Word a3) { return callVia<s32>(k3_007B7E70, game::exe::fn::ai::BSP_BotTask_BuildDebugString, 0, {a1, a2, a3}); }
 inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
 }
 }

@@ -355,3 +355,4 @@ extern "C" const x32::Fn k3a_00C36C30 = GAME_MEMBER(DYN_SAPBroadPhaseManager2_Al
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00C375F0 = &::game::xphysicsc34ba0e::enter_C375F0; extern "C" void k3_00C375F0(x32::Cpu& c) { k3a_00C375F0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -15,6 +15,14 @@ inline float dot(Vec3 a, Vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline Vec3 cross(Vec3 a, Vec3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }
 inline float lengthSquared(Vec3 a) { return dot(a, a); }
 inline float length(Vec3 a) { return std::sqrt(dot(a, a)); }
+inline float lengthAsExe(Vec3 a) {                                         // as the exe (419440): each square a float, the sum in extended precision
+    const float xx = a.x * a.x, yy = a.y * a.y, zz = a.z * a.z;
+    return static_cast<float>(std::sqrt(static_cast<double>(static_cast<float>(static_cast<double>(yy) + xx + zz))));
+}
+inline Vec3 normalizedAsExe(Vec3 a) {                                     // as the exe (419510): a * (1 / length), a * 0 without a length,
+    const float length = std::sqrt(dot(a, a));                             // so an infinite or NaN part gives NaN
+    return a * (length > 0.0f ? 1.0f / length : 0.0f);
+}
 inline Vec3 unit(Vec3 a) {                                                // a vector without length stays as it is
     const float l = length(a);
     return l > 0.0f ? a * (1.0f / l) : a;

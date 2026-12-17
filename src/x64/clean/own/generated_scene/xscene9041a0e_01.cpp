@@ -256,6 +256,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::enableNode), "auto_scene", "SceneNode_Enable", GAME_MEMBER(SceneNode_Enable)},
     {EXE_ROW(fn::planes::disableNode), "auto_scene", "SceneNode_Disable", GAME_MEMBER(SceneNode_Disable)},
 };
+extern "C" const x32::Fn k3a_00920A20 = GAME_MEMBER(debrief_bringup); extern "C" void k3_00920A20(x32::Cpu& c) { k3a_00920A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009229F0 = GAME_REGISTERS(Entity_KindOrFakedKind); extern "C" void k3_009229F0(x32::Cpu& c) { k3a_009229F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00922DC0 = GAME_MEMBER(Entity_IsSurfaceTargetThunk); extern "C" void k3_00922DC0(x32::Cpu& c) { k3a_00922DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00922E20 = GAME_MEMBER(ScenePropertyBagRef_Construct); extern "C" void k3_00922E20(x32::Cpu& c) { k3a_00922E20(c); }   // K3 direct target
@@ -266,3 +267,4 @@ extern "C" const x32::Fn k3a_009064D0 = GAME_MEMBER(ScoreTable_MapUsagePoints); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009041A0 = &::game::xscene9041a0e::enter_9041A0; extern "C" void k3_009041A0(x32::Cpu& c) { k3a_009041A0(c); }   // K3 direct target (batch 6: adapter of this module)

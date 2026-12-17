@@ -55,19 +55,6 @@ void enterCircle(CircleState* state) {
     state->circles = 1;
     state->turned = 0.0f;
 }
-Point sinkingPoint(const Unit* target) {                                     // where it is when a depth charge has sunk so deep
-    constexpr float kSinks = 10.0f, kLeastSeconds = 3.0f;                    // metres per second
-    const Vec3& place = positionOf(target);
-    Point goal = mapPoint(place) + mapPoint(velocityOf(target)) * std::max(-place.y / kSinks, kLeastSeconds);
-    keepInWorld(&goal, 10.0f);
-    return goal;
-}
-void turnTo(CircleState* state, float heading) {                             // never asks for more than one radian at a time
-    ShipBrain* brain = state->task.brain.get();
-    const float now = headingOf(brain->ship.get()), error = angleBetween(heading, now);
-    holdHeading(&state->task, std::fabs(error) > 1.0f ? angleBetween(now + (error > 0.0f ? 1.0f : -1.0f), 0.0f) : heading);
-    brain->mostThrottle = state->circles ? ramp(std::fabs(error), kPi / 18.0f, 1.0f, kPi / 3.0f, 0.5f) : 1.0f;
-}
 void countCircle(CircleState* state, const Point& way, float seconds) {
     const ShipBrain* brain = state->task.brain.get();
     const Ship* ship = brain->ship.get();
@@ -82,18 +69,39 @@ void countCircle(CircleState* state, const Point& way, float seconds) {
     state->room *= 1.5f;
     state->turned = 0.0f;
 }
-void stepCircle(CircleState* state, float seconds) {
-    constexpr float kLeastNear = 300.0f, kNearAway = 200.0f, kAside = 1.5f;  // metres, metres, radians
+void stepCircle(CircleState* state, float seconds) {                       // as the exe (9E26C0)
+    constexpr float kLeastNear = 300.0f, kNearAway = 200.0f, kAside = 1.5f, kMostTurn = 1.0f;  // metres, metres, radians, radians
     ShipBrain* brain = state->task.brain.get();
-    if (!brain->target) return holdHeadingAndStop(&state->task);
+    const Unit* target = brain->target.get();
+    if (!target) return holdHeadingAndStop(&state->task);
     const Ship* ship = brain->ship.get();
-    const Point goal = sinkingPoint(brain->target.get()), way = goal - mapPoint(positionOf(ship));
-    const float heading = std::atan2(way.x, way.y), error = std::fabs(angleBetween(heading, headingOf(ship)));
-    const float near = state->circles && error < kAside ? std::max(turnRadius(brain->type.get()) * 1.5f, kLeastNear) : kNearAway;
-    if (dot(way, way) > near * near || (error > kAside && !state->circles)) {
+    const Point own = mapPoint(positionOf(ship));
+    Point goal = mapPoint(positionOf(target));
+    float lead = static_cast<float>(static_cast<double>(positionOf(target).y) / -10.0);  // seconds a depth charge sinks to it, at least 3
+    const Vec3 velocity = velocityOf(target);
+    if (3.0 > lead) lead = 3.0f;
+    goal = {goal.x + static_cast<float>(lead * velocity.x), goal.y + static_cast<float>(lead * velocity.z)};
+    keepInWorld(&goal, 10.0f);
+    const Point way = goal - own;
+    const float heading = static_cast<float>(std::atan2(static_cast<double>(way.x), static_cast<double>(way.y)));
+    if (!state->circles) callFloat(::game::exe::fn::math::addWrappedAngle, 0, {heading, kPi});   // the exe asks and drops the answer
+    float near = static_cast<float>(turnRadius(brain->type.get()) * 1.5);
+    if (300.0 > near) near = kLeastNear;
+    const float error = callFloat(::game::exe::fn::math::turnBetween, 0, {heading, headingOf(ship)});
+    const float aside = error > 0.0f ? error : -0.0f - error;
+    if (!state->circles || !(kAside > aside)) near = kNearAway;
+    const float square = static_cast<float>(static_cast<double>(way.x) * way.x + static_cast<double>(way.y) * way.y);
+    if (square > static_cast<double>(near) * near || (aside > kAside && !state->circles)) {
         brain->navigation.steering.throttleMode = 1;
         setGoal(&brain->navigation, &goal, false, 0);
-    } else turnTo(state, heading);
+    } else {
+        const float off = callFloat(::game::exe::fn::math::turnBetween, 0, {heading, headingOf(ship)});
+        float wanted = heading;
+        if (off > kMostTurn) wanted = callFloat(::game::exe::fn::math::addWrappedAngle, 0, {headingOf(ship), kMostTurn});
+        else if (-kMostTurn > off) wanted = callFloat(::game::exe::fn::math::addWrappedAngle, 0, {headingOf(ship), -kMostTurn});
+        holdHeading(&state->task, wanted);
+        brain->mostThrottle = state->circles ? callFloat(::game::exe::fn::math::rampThroughTwo, 0, {kPi / 18.0f, 1.0f, kPi / 3.0f, 0.5f, off > 0.0f ? off : -0.0f - off}) : 1.0f;
+    }
     countCircle(state, way, seconds);
 }
 

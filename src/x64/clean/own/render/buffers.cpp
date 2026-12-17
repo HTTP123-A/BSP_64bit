@@ -140,3 +140,5 @@ extern "C" const x32::Fn k3a_00B60CB0 = GAME_MEMBER(constructMadeLayout); extern
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B4BB60 = &x32::FnT<decltype(&::game::render::constructBuffer<14032472>)>::adapt<x32::CC_THISCALL, &::game::render::constructBuffer<14032472>>; extern "C" void k3_00B4BB60(x32::Cpu& c) { k3a_00B4BB60(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B4BBB0 = &x32::FnT<decltype(&::game::render::constructBuffer<14032508>)>::adapt<x32::CC_THISCALL, &::game::render::constructBuffer<14032508>>; extern "C" void k3_00B4BBB0(x32::Cpu& c) { k3a_00B4BBB0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -14,9 +14,9 @@ constexpr u32 kText_LineDistance = game::exe::var::text::LineDistance;   // "Lin
 constexpr u32 kText_NewHighlightIndex = game::exe::var::text::NewHighlightIndex;   // "NewHighlightIndex"
 namespace exe {
 inline s32 GuiListbox_InsertRow(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A9D750, game::exe::fn::guiListbox::insertRow, self, {a1, a2, a3}); }
-inline s32 GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(game::exe::fn::menu::readWidget, self, {a1}); }
-inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<s32>(game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
+inline s32 GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return callVia<s32>(k3_00AAA710, game::exe::fn::menu::readWidget, self, {a1}); }
+inline s32 STL_CheckedNativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_00450540, game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
 inline s32 STL_CheckedNativeStringVector_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004954F0, game::exe::fn::other::STL_CheckedNativeStringVector_EraseRange_004954f, self, {a1, a2, a3, a4, a5}); }
 }
 }

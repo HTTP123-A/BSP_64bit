@@ -16,7 +16,7 @@ inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
 inline Ref<Object_13>& g_F89AA8 = global<Ref<Object_13>>(game::exe::var::data::secondUnitTable);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline Object_22* SoundRequestQueue_GetSingleton(Word self) { return call<Object_22*>(game::exe::fn::sound::requests, self); }
+inline Object_22* SoundRequestQueue_GetSingleton(Word self) { return callVia<Object_22*>(k3_004C1B90, game::exe::fn::sound::requests, self); }
 inline s32 MarkerGroupVector_Clear(Word self, Word a1) { return callVia<s32>(k3_006D6010, game::exe::fn::other::BSP_MarkerGroupVector_Clear, self, {a1}); }
 inline s32 function_76A9F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0076A9F0, game::exe::fn::mission::sendToAll, self, {a1, a2}); }
 inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, game::exe::fn::mission::sendToPeer, self, {a1, a2}); }

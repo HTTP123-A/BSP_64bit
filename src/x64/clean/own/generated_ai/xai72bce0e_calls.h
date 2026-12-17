@@ -16,18 +16,18 @@ inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline Observer* CommandTarget_ResolveObject(Word self) { return callVia<Observer*>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 UnitGroup_SetLeader(Word self, Word a1, Word a2) { return callVia<s32>(k3_0070D0C0, game::exe::fn::other::BSP_UnitGroup_SetLeader, self, {a1, a2}); }
 inline UnitGroup* UnitGroup_SelectSuccessor(Word self, Word a1) { return callVia<UnitGroup*>(k3_0070D8D0, game::exe::fn::other::BSP_UnitGroup_SelectSuccessor, self, {a1}); }
 inline s32 UnitGroup_DetachMember(Word self, Word edi_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::BSP_UnitGroup_DetachMember, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {a1, a2}); }
 inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, game::exe::fn::other::BSP_TickSubnodeOwner_DestructBase, self); }
-inline s32 GunBot_ConstructBase(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
+inline s32 GunBot_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0072BBD0, game::exe::fn::weapons::BSP_GunBot_ConstructBase, self, {a1}); }
 inline GunBot* GunBot_ConstructMuzzleClass(Word self) { return callVia<GunBot*>(k3_0072BE40, game::exe::fn::weapons::BSP_GunBot_ConstructMuzzleClass, self); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline Object_7* GunBot_ConstructLeadClass(Word self) { return callVia<Object_7*>(k3_008FE740, game::exe::fn::weapons::BSP_GunBot_ConstructLeadClass, self); }
 inline Object_7* GunBot_ConstructTurretClass(Word self) { return callVia<Object_7*>(k3_008FE9F0, game::exe::fn::weapons::BSP_GunBot_ConstructTurretClass, self); }
-inline Object_8* GunBot_ConstructBallisticClass(Word self) { return call<Object_8*>(game::exe::fn::weapons::BSP_GunBot_ConstructBallisticClass, self); }
+inline Object_8* GunBot_ConstructBallisticClass(Word self) { return callVia<Object_8*>(k3_008FEFD0, game::exe::fn::weapons::BSP_GunBot_ConstructBallisticClass, self); }
 inline Object_9* GunBot_ConstructTorpedoClass(Word self) { return callVia<Object_9*>(k3_008FF260, game::exe::fn::weapons::BSP_GunBot_ConstructTorpedoClass, self); }
 inline Object_10* GunBot_ConstructDepthChargeClass(Word self) { return callVia<Object_10*>(k3_008FF4A0, game::exe::fn::weapons::BSP_GunBot_ConstructDepthChargeClass, self); }
 inline s32 SlotCounter_Increment(Word self, Word a1) { return callVia<s32>(k3_00905300, game::exe::fn::other::BSP_SlotCounter_Increment, self, {a1}); }

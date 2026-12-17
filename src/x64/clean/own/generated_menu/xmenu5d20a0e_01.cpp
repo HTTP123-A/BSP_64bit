@@ -533,3 +533,4 @@ extern "C" const x32::Fn k3a_005D2F90 = GAME_MEMBER(MultiErrorScreen_Construct);
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005D24F0 = &::game::xmenu5d20a0e::enter_5D24F0; extern "C" void k3_005D24F0(x32::Cpu& c) { k3a_005D24F0(c); }   // K3 direct target (batch 6: adapter of this module)

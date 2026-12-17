@@ -531,6 +531,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotApproachCloseToShip_Destruct), "auto_ai", "BotApproachCloseToShip_Destruct", GAME_MEMBER(BotApproachCloseToShip_Destruct)},
     {s32(game::exe::fn::AI::fn_9A1C30), "auto_ai", "function_9A1C30", enter_9A1C30},
 };
+extern "C" const x32::Fn k3a_0099CAB0 = GAME_MEMBER(PilotBot_ShapeTerrainBand); extern "C" void k3_0099CAB0(x32::Cpu& c) { k3a_0099CAB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099C8B0 = GAME_MEMBER(BotTask_ConstructBaseFromStream); extern "C" void k3_0099C8B0(x32::Cpu& c) { k3a_0099C8B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099D060 = GAME_MEMBER(BotTask_SaveBase); extern "C" void k3_0099D060(x32::Cpu& c) { k3a_0099D060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0099EBE0 = GAME_MEMBER(BotTaskFactory_Unregister); extern "C" void k3_0099EBE0(x32::Cpu& c) { k3a_0099EBE0(c); }   // K3 direct target
@@ -541,3 +542,4 @@ extern "C" const x32::Fn k3a_0099EBB0 = GAME_MEMBER(BotTaskFactory_Register); ex
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0099D0A0 = &::game::xai99c8b0e::enter_99D0A0; extern "C" void k3_0099D0A0(x32::Cpu& c) { k3a_0099D0A0(c); }   // K3 direct target (batch 6: adapter of this module)

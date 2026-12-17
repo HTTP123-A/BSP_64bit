@@ -798,6 +798,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_HitRecord_SetEntity), "auto_scene", "HitRecord_SetEntity", GAME_MEMBER(HitRecord_SetEntity)},
     {EXE_ROW(fn::scene::function_4707D0), "auto_scene", "function_4707D0", GAME_MEMBER(function_4707D0)},
 };
+extern "C" const x32::Fn k3a_0046C550 = GAME_MEMBER(SceneEntity_ShouldGenerate); extern "C" void k3_0046C550(x32::Cpu& c) { k3a_0046C550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0046BD10 = GAME_MEMBER(SceneDatabase_ReleaseRecordsAndPending); extern "C" void k3_0046BD10(x32::Cpu& c) { k3a_0046BD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0046BE90 = GAME_MEMBER(SceneEntity_RegisterHiddenStockUnit); extern "C" void k3_0046BE90(x32::Cpu& c) { k3a_0046BE90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0046F160 = GAME_MEMBER(SceneDatabase_Construct); extern "C" void k3_0046F160(x32::Cpu& c) { k3a_0046F160(c); }   // K3 direct target
@@ -807,3 +808,4 @@ extern "C" const x32::Fn k3a_00470370 = GAME_MEMBER(HitRecord_SetEntity); extern
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0046BF20 = &::game::xscene46bd10e::enter_46BF20; extern "C" void k3_0046BF20(x32::Cpu& c) { k3a_0046BF20(c); }   // K3 direct target (batch 6: adapter of this module)

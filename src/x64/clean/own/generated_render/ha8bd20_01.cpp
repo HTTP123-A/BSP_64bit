@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "ha8bd20_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ha8bd20 {
 namespace {
@@ -210,6 +211,7 @@ void DirectionalShadow_FitCascade(DirectionalShadow* self, float nearPlane, floa
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_DirectionalShadow_FitCascade), "auto_render", "DirectionalShadow_FitCascade", GAME_MEMBER(DirectionalShadow_FitCascade)},
 };
+extern "C" const x32::Fn k3a_00A8BD20 = GAME_MEMBER(DirectionalShadow_FitCascade); extern "C" void k3_00A8BD20(x32::Cpu& c) { k3a_00A8BD20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

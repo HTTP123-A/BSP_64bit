@@ -242,6 +242,9 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::Dyn_LCPSolver_SizeConstraintRowBlock), "auto_physics", "Dyn_LCPSolver_SizeConstraintRowBlock", enter_C31C30},
     {EXE_ROW(fn::joint::frameA), "auto_physics", "function_C32430", GAME_MEMBER(function_C32430)},
 };
+extern "C" const x32::Fn k3a_006FACE0 = GAME_REGISTERS(ConvexObject_ReadRecord14Array); extern "C" void k3_006FACE0(x32::Cpu& c) { k3a_006FACE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007163C0 = GAME_MEMBER(ConvexObjectResourceParser_ScalarDelete); extern "C" void k3_007163C0(x32::Cpu& c) { k3a_007163C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1FD90 = GAME_MEMBER(D3D9Renderer_RestoreDynamicBuffers); extern "C" void k3_00B1FD90(x32::Cpu& c) { k3a_00B1FD90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A91020 = GAME_MEMBER(InputDeviceTable_AnyDynamicDeviceButtonDown); extern "C" void k3_00A91020(x32::Cpu& c) { k3a_00A91020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B237D0 = GAME_MEMBER(D3D9Renderer_ReleaseDynamicBuffersForReset); extern "C" void k3_00B237D0(x32::Cpu& c) { k3a_00B237D0(c); }   // K3 direct target
 const bool installed = install(rows);

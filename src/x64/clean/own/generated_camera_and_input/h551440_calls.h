@@ -17,10 +17,10 @@ constexpr u32 kText_Pair_02d = game::exe::var::text::Pair_02d;   // "Pair%02d"
 constexpr u32 kText_Siege = game::exe::var::text::Siege;   // "Siege"
 constexpr u32 kText_To = game::exe::var::text::To;   // "To"
 namespace exe {
-inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
-template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return callVia<char*>(k3_00BD1120, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD1510, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
+template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 IdleCameraShot_Destroy(Word self) { return callVia<s32>(k3_00550390, game::exe::fn::camera::BSP_IdleCameraShot_Destroy, self); }
 inline s32 IdleCameraShotVector_Erase(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00550E70, game::exe::fn::camera::BSP_IdleCameraShotVector_Erase, self, {a1, a2, a3, a4, a5}); }
 inline s32 IdleCameraShotVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_00551390, game::exe::fn::camera::BSP_IdleCameraShotVector_PushBack, self, {a1}); }

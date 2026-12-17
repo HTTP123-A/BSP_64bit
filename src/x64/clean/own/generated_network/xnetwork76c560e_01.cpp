@@ -223,6 +223,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_ReceiveAiEnable), "auto_network", "Session_ReceiveAiEnable", GAME_MEMBER(Session_ReceiveAiEnable)},
     {EXE_ROW(fn::network::BSP_Session_ReceiveAiSkillLevel), "auto_network", "Session_ReceiveAiSkillLevel", GAME_MEMBER(Session_ReceiveAiSkillLevel)},
 };
+extern "C" const x32::Fn k3a_0076C600 = GAME_MEMBER(Session_DrainMessageQueue); extern "C" void k3_0076C600(x32::Cpu& c) { k3a_0076C600(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C790 = GAME_MEMBER(Session_KickPlayerPeer); extern "C" void k3_0076C790(x32::Cpu& c) { k3a_0076C790(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C840 = GAME_MEMBER(Session_HostSelectPlayer); extern "C" void k3_0076C840(x32::Cpu& c) { k3a_0076C840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076C9C0 = GAME_MEMBER(Session_BroadcastMultiSettings); extern "C" void k3_0076C9C0(x32::Cpu& c) { k3a_0076C9C0(c); }   // K3 direct target

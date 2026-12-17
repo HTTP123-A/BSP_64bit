@@ -19,15 +19,15 @@ inline s32 function_AA85B0(Word self, Word a1) { return callVia<s32>(k3_00AA85B0
 inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setText, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(game::exe::fn::mission::promptScreen, self); }
+inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return callVia<MenuPromptScreen*>(k3_00425D10, game::exe::fn::mission::promptScreen, self); }
 inline float Math_AbsFloatByRef_Provisional(Word self) { return callFloatVia(k3_0042BE90, game::exe::fn::other::BSP_Math_AbsFloatByRef_Provisional, self); }
-inline Object_5* InputManager_GetSingleton(Word self) { return call<Object_5*>(game::exe::fn::input::get, self); }
+inline Object_5* InputManager_GetSingleton(Word self) { return callVia<Object_5*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, game::exe::fn::menuPromptScreen::raise, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
 template <class... A> s32 HudFormationScreen_HideAllWidgets(Word self, A... a) { return callVia<s32>(k3_00533A30, game::exe::fn::ai::BSP_HudFormationScreen_HideAllWidgets, self, {Word(a)...}); }
 template <class... A> s32 SessionMessageFormation_Destruct(Word self, A... a) { return callVia<s32>(k3_005347C0, game::exe::fn::ai::BSP_SessionMessageFormation_Destruct, self, {Word(a)...}); }
-inline Object_15* UnitGroup_MemberAt(Word self, Word a1) { return call<Object_15*>(game::exe::fn::unitGroup::memberAt, self, {a1}); }
-inline s32 UnitGroup_ApplyFormationShape(Word self, Word a1) { return call<s32>(game::exe::fn::unitGroup::applyFormationShape, self, {a1}); }
+inline Object_15* UnitGroup_MemberAt(Word self, Word a1) { return callVia<Object_15*>(k3_0070D060, game::exe::fn::unitGroup::memberAt, self, {a1}); }
+inline s32 UnitGroup_ApplyFormationShape(Word self, Word a1) { return callVia<s32>(k3_0070EFD0, game::exe::fn::unitGroup::applyFormationShape, self, {a1}); }
 inline s32 SessionMessage_FORMATION_SET_Construct(Word self, Word a1) { return callVia<s32>(k3_0077A080, game::exe::fn::sessionMessage::fORMATIONSETConstruct, self, {a1}); }
-inline s32 UnitGroup_BroadcastFormation(Word self, Word a1) { return call<s32>(game::exe::fn::unitGroup::broadcastFormation, self, {a1}); }
+inline s32 UnitGroup_BroadcastFormation(Word self, Word a1) { return callVia<s32>(k3_0077C880, game::exe::fn::unitGroup::broadcastFormation, self, {a1}); }
 }
 }

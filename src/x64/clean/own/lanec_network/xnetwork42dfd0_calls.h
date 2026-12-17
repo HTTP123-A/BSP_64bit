@@ -19,16 +19,16 @@ inline ShipCamera* operator_new(Word a1) { return call<ShipCamera*>(game::exe::f
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 ShipCamera_CopyState(Word self, Word a1) { return callVia<s32>(k3_0042DC20, game::exe::fn::ships::BSP_ShipCamera_CopyState, self, {a1}); }
 inline s32 CameraMover_SetTarget(Word self, Word a1) { return callVia<s32>(k3_0042F650, game::exe::fn::ai::BSP_CameraMover_SetTarget, self, {a1}); }
-inline s32 Game_SetCameraMover(Word self, Word a1) { return call<s32>(game::exe::fn::camera::BSP_Game_SetCameraMover, self, {a1}); }
+inline s32 Game_SetCameraMover(Word self, Word a1) { return callVia<s32>(k3_004BC410, game::exe::fn::camera::BSP_Game_SetCameraMover, self, {a1}); }
 inline s32 ShipCamera_ConstructBase(Word self) { return callVia<s32>(k3_00519290, game::exe::fn::ships::BSP_ShipCamera_ConstructBase, self); }
 inline s32 HudBinoculars_BindUnit(Word self, Word a1) { return callVia<s32>(k3_0051E730, game::exe::fn::weaponGroups::aimBinoculars, self, {a1}); }
-inline s32 HudBinoculars_Reset(Word self) { return call<s32>(game::exe::fn::binoculars::reset, self); }
+inline s32 HudBinoculars_Reset(Word self) { return callVia<s32>(k3_0051E8E0, game::exe::fn::binoculars::reset, self); }
 inline s32 function_57F5F0(Word self) { return callVia<s32>(k3_0057F5F0, game::exe::fn::other::fn_57F5F0, self); }
 inline Object_53* function_659B40() { return callVia<Object_53*>(k3_00659B40, game::exe::fn::other::fn_659B40, 0); }
 inline Object_12* function_659BE0(Word a1, Word a2, Word a3) { return callVia<Object_12*>(k3_00659BE0, game::exe::fn::menu::fn_659BE0, 0, {a1, a2, a3}); }
 inline Object_28* STL_Tree_Find(Word self, Word a1, Word a2) { return callVia<Object_28*>(k3_0065CD40, game::exe::fn::other::STL_Tree_Find_0065CD40, self, {a1, a2}); }
 inline s32 function_662FB0(Word self, Word a1) { return callVia<s32>(k3_00662FB0, game::exe::fn::other::fn_662FB0, self, {a1}); }
-inline s32 function_6641B0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_6641B0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_6641B0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_006641B0, game::exe::fn::other::fn_6641B0, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_665040(Word self, Word a1) { return callVia<s32>(k3_00665040, game::exe::fn::other::fn_665040, self, {a1}); }
 inline Object_58* function_66E770(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_58*>(k3_0066E770, game::exe::fn::scene::fn_66E770, self, {a1, a2, a3, a4}); }
 inline Object_1* function_6876D0(Word self) { return callVia<Object_1*>(k3_006876D0, game::exe::fn::other::fn_6876D0, self); }
@@ -38,8 +38,8 @@ inline s32 function_687FA0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0
 inline Object_1* function_6880A0(Word self, Word a1, Word a2, Word a3) { return callVia<Object_1*>(k3_006880A0, game::exe::fn::other::fn_6880A0, self, {a1, a2, a3}); }
 inline Object_1* function_688190(Word self, Word a1, Word a2, Word a3) { return callVia<Object_1*>(k3_00688190, game::exe::fn::other::fn_688190, self, {a1, a2, a3}); }
 inline s32 function_688310() { return callVia<s32>(k3_00688310, game::exe::fn::network::fn_688310, 0); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline s32 function_8484A0(Word self, Word a1) { return callVia<s32>(k3_008484A0, game::exe::fn::ships::fn_8484A0, self, {a1}); }
-inline s32 EntityPlaceAndCommit(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::entity::enterScene, self, {a1, a2, a3}); }
+inline s32 EntityPlaceAndCommit(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00923870, game::exe::fn::entity::enterScene, self, {a1, a2, a3}); }
 }
 }

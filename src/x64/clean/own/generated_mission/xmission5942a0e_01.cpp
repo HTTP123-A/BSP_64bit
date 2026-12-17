@@ -395,6 +395,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionRecordHeader_Assign), "auto_mission", "MissionRecordHeader_Assign", GAME_MEMBER(MissionRecordHeader_Assign)},
     {EXE_ROW(fn::mission::function_5C5CD0), "auto_mission", "function_5C5CD0", GAME_STDCALL(function_5C5CD0)},
 };
+extern "C" const x32::Fn k3a_005C2F70 = GAME_MEMBER(MissionRecord_IsCompleted); extern "C" void k3_005C2F70(x32::Cpu& c) { k3a_005C2F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005942A0 = GAME_MEMBER(MissionScorePair_Destroy); extern "C" void k3_005942A0(x32::Cpu& c) { k3a_005942A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C5470 = GAME_MEMBER(MissionRecordHeader_Assign); extern "C" void k3_005C5470(x32::Cpu& c) { k3a_005C5470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005BCAB0 = GAME_MEMBER(function_5BCAB0); extern "C" void k3_005BCAB0(x32::Cpu& c) { k3a_005BCAB0(c); }   // K3 direct target

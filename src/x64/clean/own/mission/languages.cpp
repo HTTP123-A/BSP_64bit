@@ -77,6 +77,7 @@ x32::Rep rows[] = {
     {0x8D59C0, "mission_languages", "reserveLanguages", GAME_MEMBER(reserveLanguages)},
     {0x8D6AF0, "mission_languages", "appendLanguage", GAME_MEMBER(appendLanguage)},
 };
+extern "C" const x32::Fn k3a_008D7BC0 = GAME_CDECL(findLanguages); extern "C" void k3_008D7BC0(x32::Cpu& c) { k3a_008D7BC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008D59C0 = GAME_MEMBER(reserveLanguages); extern "C" void k3_008D59C0(x32::Cpu& c) { k3a_008D59C0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace

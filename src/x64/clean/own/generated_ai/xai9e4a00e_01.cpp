@@ -238,6 +238,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shipAi::trafficRecordConstruct), "auto_ai", "ShipAi_TrafficRecord_Construct", GAME_MEMBER(ShipAi_TrafficRecord_Construct)},
     {EXE_ROW(fn::ai::function_9E8420), "auto_ai", "function_9E8420", GAME_MEMBER(function_9E8420)},
 };
+extern "C" const x32::Fn k3a_009E5530 = GAME_MEMBER(ShipAi_AttackMoveRingConstruct); extern "C" void k3_009E5530(x32::Cpu& c) { k3a_009E5530(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E5130 = GAME_MEMBER(ShipAiPlanner_Destruct); extern "C" void k3_009E5130(x32::Cpu& c) { k3a_009E5130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E52E0 = GAME_MEMBER(ShipAi_ObstacleNodeConstruct); extern "C" void k3_009E52E0(x32::Cpu& c) { k3a_009E52E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E5460 = GAME_MEMBER(ShipAi_DestructBase); extern "C" void k3_009E5460(x32::Cpu& c) { k3a_009E5460(c); }   // K3 direct target

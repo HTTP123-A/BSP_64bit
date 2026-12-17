@@ -716,6 +716,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionScoring_CaptureAwards), "auto_menu", "MissionScoring_CaptureAwards", GAME_MEMBER(MissionScoring_CaptureAwards)},
     {EXE_ROW(fn::menu::function_9102D0), "auto_menu", "function_9102D0", GAME_STDCALL(function_9102D0)},
 };
+extern "C" const x32::Fn k3a_008F0E20 = GAME_MEMBER(SceneProperty_GetValueText); extern "C" void k3_008F0E20(x32::Cpu& c) { k3a_008F0E20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0090C000 = GAME_STDCALL(ScoreTable_IsBadgeEarned); extern "C" void k3_0090C000(x32::Cpu& c) { k3a_0090C000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008D7710 = GAME_MEMBER(GameSettings_Construct); extern "C" void k3_008D7710(x32::Cpu& c) { k3a_008D7710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F4B00 = GAME_MEMBER(function_8F4B00); extern "C" void k3_008F4B00(x32::Cpu& c) { k3a_008F4B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0090F860 = GAME_MEMBER(MissionScoring_CaptureAwards); extern "C" void k3_0090F860(x32::Cpu& c) { k3a_0090F860(c); }   // K3 direct target
@@ -723,3 +725,5 @@ extern "C" const x32::Fn k3a_008DA180 = GAME_MEMBER(function_8DA180); extern "C"
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008D6C00 = &::game::xmenu8d6c00e::enter_8D6C00; extern "C" void k3_008D6C00(x32::Cpu& c) { k3a_008D6C00(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0090EDE0 = &::game::xmenu8d6c00e::enter_90EDE0; extern "C" void k3_0090EDE0(x32::Cpu& c) { k3a_0090EDE0(c); }   // K3 direct target (batch 6: adapter of this module)

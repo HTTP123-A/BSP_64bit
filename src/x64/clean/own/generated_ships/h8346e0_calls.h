@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h8346e0_types.h"
 
 namespace game::h8346e0 {
@@ -15,6 +16,6 @@ constexpr u32 kText_radar_1 = game::exe::var::text::radar_1;   // "radar_1"
 constexpr u32 kText_radar_2 = game::exe::var::text::radar_2;   // "radar_2"
 constexpr u32 kText_radar_3 = game::exe::var::text::radar_3;   // "radar_3"
 namespace exe {
-inline u32 Model_FindNoteNode(Word self, Word a1) { return call<u32>(game::exe::fn::node::find, self, {a1}); }
+inline u32 Model_FindNoteNode(Word self, Word a1) { return callVia<u32>(k3_0071AD50, game::exe::fn::node::find, self, {a1}); }
 }
 }

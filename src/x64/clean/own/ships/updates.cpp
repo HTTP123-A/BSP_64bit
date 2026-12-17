@@ -1,5 +1,6 @@
 // updates.cpp - what some families do in every frame besides moving: the water on a submarine and its periscope, the ramp of a landing craft, the fires of a damaged fort.
 #include "site_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
@@ -218,6 +219,7 @@ x32::Rep rows[] = {
     {0x74AF50, "ship_updates", "updateLandingShip", GAME_MEMBER(updateLandingShip)},
     {0x745BE0, "ship_updates", "updateFort", GAME_MEMBER(updateFort)},
 };
+extern "C" const x32::Fn k3a_00745BE0 = GAME_MEMBER(updateFort); extern "C" void k3_00745BE0(x32::Cpu& c) { k3a_00745BE0(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace ships

@@ -22,19 +22,19 @@ inline Ref<LuaGlobals>& g_F8D434 = global<Ref<LuaGlobals>>(game::exe::var::data:
 namespace exe {
 inline GuiWidget* STL_inst(Word self, Word a1) { return callVia<GuiWidget*>(k3_00A9BE00, game::exe::fn::other::STL_inst_00a9be00, self, {a1}); }
 inline s32 GuiListbox_ClearRows(Word self) { return callVia<s32>(k3_00A9BEC0, game::exe::fn::hud::BSP_GuiListbox_ClearRows, self); }
-inline s32 GuiListbox_ResetHighlight(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::BSP_GuiListbox_ResetHighlight, self, {a1, a2}); }
+inline s32 GuiListbox_ResetHighlight(Word self, Word a1, Word a2) { return callVia<s32>(k3_00A9CF30, game::exe::fn::render::BSP_GuiListbox_ResetHighlight, self, {a1, a2}); }
 inline s32 GuiListbox_ScrollToItem(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A9D360, game::exe::fn::hud::BSP_GuiListbox_ScrollToItem, self, {a1, a2, a3}); }
-inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return call<Vec3*>(game::exe::fn::widget::place, self, {a1}); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setPlace, self, {a1}); }
-inline s32 RenderResources_SetRemapTexture0(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RenderResources_SetRemapTexture0, self, {a1}); }
-inline s32 RenderResources_SetRemapTexture1(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RenderResources_SetRemapTexture1, self, {a1}); }
-inline s32 RenderResources_SetRemapTexture2(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RenderResources_SetRemapTexture2, self, {a1}); }
-inline s32 RenderResources_SetRemapTexture3(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RenderResources_SetRemapTexture3, self, {a1}); }
+inline Vec3* GuiWidget_GetResolvedPosition(Word self, Word a1) { return callVia<Vec3*>(k3_00AA6750, game::exe::fn::widget::place, self, {a1}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiWidget_SetResolvedPosition(Word self, Word a1) { return callVia<s32>(k3_00AA8240, game::exe::fn::widget::setPlace, self, {a1}); }
+inline s32 RenderResources_SetRemapTexture0(Word self, Word a1) { return callVia<s32>(k3_00B0FD70, game::exe::fn::render::BSP_RenderResources_SetRemapTexture0, self, {a1}); }
+inline s32 RenderResources_SetRemapTexture1(Word self, Word a1) { return callVia<s32>(k3_00B0FDC0, game::exe::fn::render::BSP_RenderResources_SetRemapTexture1, self, {a1}); }
+inline s32 RenderResources_SetRemapTexture2(Word self, Word a1) { return callVia<s32>(k3_00B0FE10, game::exe::fn::render::BSP_RenderResources_SetRemapTexture2, self, {a1}); }
+inline s32 RenderResources_SetRemapTexture3(Word self, Word a1) { return callVia<s32>(k3_00B0FE60, game::exe::fn::render::BSP_RenderResources_SetRemapTexture3, self, {a1}); }
 inline s32 LuaGlobals_SetFieldsNamedByStringEntries(Word self, Word a1) { return callVia<s32>(k3_00B1BD20, game::exe::fn::script::BSP_LuaGlobals_SetFieldsNamedByStringEntries, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
 inline s32* function_4870F0() { return callVia<s32*>(k3_004870F0, game::exe::fn::other::makeRowListHead, 0); }
 inline Object_17* STL_CaseInsensitiveStringIntMap_LowerBound(Word self, Word a1) { return callVia<Object_17*>(k3_004BF370, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_LowerBound, self, {a1}); }
@@ -56,7 +56,7 @@ inline s32 function_505FC0(Word self, Word a1, Word a2, Word a3, Word a4, Word a
 inline s32 TMPL_Rec2C_Assign(Word self, Word a1) { return callVia<s32>(k3_00506140, game::exe::fn::other::TMPL_Rec2C_Assign_00506140, self, {a1}); }
 inline s32 function_506ED0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00506ED0, game::exe::fn::other::fn_506ED0, self, {a1, a2, a3}); }
 inline s32 TMPL_Copy_N2C(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00506F00, game::exe::fn::other::TMPL_Copy_N2C_00506f00, 0, {a1, a2, a3}); }
-inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return call<s32*>(game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
+inline s32* STL_CaseInsensitiveStringIntMap_Index(Word self, Word a1) { return callVia<s32*>(k3_005070C0, game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, self, {a1}); }
 inline Object_8* function_5071B0(Word self, Word a1) { return callVia<Object_8*>(k3_005071B0, game::exe::fn::menu::fn_5071B0, self, {a1}); }
 inline s32 TMPL_Rec6CVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00509390, game::exe::fn::other::TMPL_Rec6CVector_InsertN_00509390, self, {a1, a2, a3, a4}); }
 inline AwardRecord* AwardRecord_CopyStringVectorPair(Word self, Word a1) { return callVia<AwardRecord*>(k3_00509830, game::exe::fn::other::BSP_AwardRecord_CopyStringVectorPair, self, {a1}); }

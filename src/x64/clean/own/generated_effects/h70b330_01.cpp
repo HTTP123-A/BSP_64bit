@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h70b330_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h70b330 {
 namespace {
@@ -204,6 +205,7 @@ void GameGrid_InitializeBuffers(GameGrid* self, Object_2* object) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::app::BSP_GameGrid_InitializeBuffers), "auto_effects", "GameGrid_InitializeBuffers", GAME_MEMBER(GameGrid_InitializeBuffers)},
 };
+extern "C" const x32::Fn k3a_0070B330 = GAME_MEMBER(GameGrid_InitializeBuffers); extern "C" void k3_0070B330(x32::Cpu& c) { k3a_0070B330(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

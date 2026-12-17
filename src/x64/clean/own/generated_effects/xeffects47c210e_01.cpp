@@ -266,6 +266,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::fn_48E100), "auto_effects", "function_48E100", GAME_MEMBER(function_48E100)},
     {EXE_ROW(fn::effects::fn_490400), "auto_effects", "function_490400", GAME_STDCALL(function_490400)},
 };
+extern "C" const x32::Fn k3a_0048A1E0 = GAME_MEMBER(SoldierEntity_SpawnMuzzleEffect); extern "C" void k3_0048A1E0(x32::Cpu& c) { k3a_0048A1E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0047C210 = GAME_MEMBER(Matrix_MultiplyInto); extern "C" void k3_0047C210(x32::Cpu& c) { k3a_0047C210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0047EB20 = GAME_MEMBER(function_47EB20); extern "C" void k3_0047EB20(x32::Cpu& c) { k3a_0047EB20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00480BF0 = GAME_MEMBER(SceneEntity_StopBlastEffect); extern "C" void k3_00480BF0(x32::Cpu& c) { k3a_00480BF0(c); }   // K3 direct target

@@ -3,6 +3,7 @@
 // arithmetic is the one of hot_math.cpp (SSE in float: the exe's x87 at 24 bits rounds the same way), the bounds follow the x87 precision of the
 // calling thread; checked against the exe in the oracle (linux/native/rows_check.sh, TOL=1e-5; denormals may differ by one unit).
 #include "hot_node.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "exe/addresses.h"
 #include <cstring>
 
@@ -203,3 +204,6 @@ x32::Rep replaced[] = {
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
 }  // namespace
 extern "C" int x64_keep_hot_pose() { return registered; }
+extern "C" const x32::Fn k3a_00C43EA0 = blendPoseRow; extern "C" void k3_00C43EA0(x32::Cpu& c) { k3a_00C43EA0(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
+extern "C" const x32::Fn k3a_00414DB0 = &::refreshWorldRow; extern "C" void k3_00414DB0(x32::Cpu& c) { k3a_00414DB0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B6DA30 = &::forgetChildrenWorldRow; extern "C" void k3_00B6DA30(x32::Cpu& c) { k3a_00B6DA30(c); }   // K3 direct target (batch 6: adapter of this module)

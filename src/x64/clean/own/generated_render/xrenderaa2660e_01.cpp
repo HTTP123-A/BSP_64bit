@@ -217,6 +217,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_TerrainRenderObject_ConstructSingleton_Provi), "auto_render", "TerrainRenderObject_ConstructSingleton_Provisional", GAME_MEMBER(TerrainRenderObject_ConstructSingleton_Provisional)},
     {EXE_ROW(fn::render::Terrain_GetShaderName), "auto_render", "Terrain_GetShaderName", GAME_STDCALL(Terrain_GetShaderName)},
 };
+extern "C" const x32::Fn k3a_00AA2660 = GAME_STDCALL(GUI_ResolveTextureAndAtlasUV); extern "C" void k3_00AA2660(x32::Cpu& c) { k3a_00AA2660(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AA2B30 = GAME_STDCALL(GUI_PreloadTexture); extern "C" void k3_00AA2B30(x32::Cpu& c) { k3a_00AA2B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB2690 = GAME_MEMBER(GUI_SetStateTextureAndUV); extern "C" void k3_00AB2690(x32::Cpu& c) { k3a_00AB2690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB44B0 = GAME_MEMBER(GUI_SetStateTexture); extern "C" void k3_00AB44B0(x32::Cpu& c) { k3a_00AB44B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD9F90 = GAME_MEMBER(TerrainRenderObject_ConstructSingleton_Provisional); extern "C" void k3_00AD9F90(x32::Cpu& c) { k3a_00AD9F90(c); }   // K3 direct target
@@ -224,3 +226,4 @@ extern "C" const x32::Fn k3a_00AD57E0 = GAME_MEMBER(FoliageSystem_GetBushNormalT
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00AA4040 = &::game::xrenderaa2660e::enter_AA4040; extern "C" void k3_00AA4040(x32::Cpu& c) { k3a_00AA4040(c); }   // K3 direct target (batch 6: adapter of this module)

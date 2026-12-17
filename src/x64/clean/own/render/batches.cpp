@@ -188,7 +188,13 @@ x32::Rep rows[] = {
     {0xB232B0, "render_states", "rewind", GAME_MEMBER(rewind)},
     {0xB49980, "render_states", "lockStream", GAME_MEMBER(lockStream)},
 };
+extern "C" const x32::Fn k3a_00B24A40 = GAME_MEMBER(setStreamRepeats); extern "C" void k3_00B24A40(x32::Cpu& c) { k3a_00B24A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B404A0 = GAME_MEMBER(writeTransposed); extern "C" void k3_00B404A0(x32::Cpu& c) { k3a_00B404A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B51A20 = GAME_MEMBER(constructEntry); extern "C" void k3_00B51A20(x32::Cpu& c) { k3a_00B51A20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B555E0 = GAME_MEMBER(keepBatch); extern "C" void k3_00B555E0(x32::Cpu& c) { k3a_00B555E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B51D20 = GAME_MEMBER(constructBatch); extern "C" void k3_00B51D20(x32::Cpu& c) { k3a_00B51D20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B21C20 = &x32::FnT<decltype(&::game::render::bindShader<107,5944,7100>)>::adapt<x32::CC_THISCALL, &::game::render::bindShader<107,5944,7100>>; extern "C" void k3_00B21C20(x32::Cpu& c) { k3a_00B21C20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B21D10 = &x32::FnT<decltype(&::game::render::bindShader<92,5948,7104>)>::adapt<x32::CC_THISCALL, &::game::render::bindShader<92,5948,7104>>; extern "C" void k3_00B21D10(x32::Cpu& c) { k3a_00B21D10(c); }   // K3 direct target (batch 6: adapter of this module)

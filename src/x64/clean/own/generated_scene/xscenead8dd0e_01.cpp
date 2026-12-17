@@ -329,6 +329,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::FoliageTypeTable_Destroy), "auto_scene", "FoliageTypeTable_Destroy", GAME_MEMBER(FoliageTypeTable_Destroy)},
     {EXE_ROW(fn::ocean::BSP_FoliageSystem_LoadTypes), "auto_scene", "FoliageSystem_LoadTypes", GAME_MEMBER(FoliageSystem_LoadTypes)},
 };
+extern "C" const x32::Fn k3a_00AD8DD0 = GAME_MEMBER(FoliageSystem_FindOrCreateBushGroup); extern "C" void k3_00AD8DD0(x32::Cpu& c) { k3a_00AD8DD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD97D0 = GAME_MEMBER(FoliageTypeRecordVector_Destroy); extern "C" void k3_00AD97D0(x32::Cpu& c) { k3a_00AD97D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD9050 = GAME_MEMBER(FoliageSystem_LoadBushes); extern "C" void k3_00AD9050(x32::Cpu& c) { k3a_00AD9050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD91C0 = GAME_MEMBER(FoliageSystem_LoadTrees); extern "C" void k3_00AD91C0(x32::Cpu& c) { k3a_00AD91C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD9520 = GAME_MEMBER(FoliageTypeRecordVector_DestroyElements); extern "C" void k3_00AD9520(x32::Cpu& c) { k3a_00AD9520(c); }   // K3 direct target

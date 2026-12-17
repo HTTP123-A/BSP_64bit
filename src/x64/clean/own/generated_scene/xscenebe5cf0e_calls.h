@@ -20,15 +20,15 @@ inline Object_14* FileStore_FindNativeOpenName(Word self, Word a1, Word a2) { re
 inline s32 FindNativeFileStorePendingName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BE5F00, game::exe::fn::files::BSP_FindNativeFileStorePendingName, self, {a1, a2}); }
 inline BSP* ConstructNativeFileStoreResidentPair(Word self, Word a1, Word a2) { return callVia<BSP*>(k3_00BE6090, game::exe::fn::files::BSP_ConstructNativeFileStoreResidentPair, self, {a1, a2}); }
 inline CopyNativeFileStoreResidentPair_2* CopyNativeFileStoreResidentPair(Word self, Word a1) { return callVia<CopyNativeFileStoreResidentPair_2*>(k3_00BE6250, game::exe::fn::files::BSP_CopyNativeFileStoreResidentPair_00be6250, self, {a1}); }
-inline s32 ConstructNativeFileStorePendingNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::files::BSP_ConstructNativeFileStorePendingNode, self, {a1, a2, a3, a4, a5}); }
+inline s32 ConstructNativeFileStorePendingNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00BE63E0, game::exe::fn::files::BSP_ConstructNativeFileStorePendingNode, self, {a1, a2, a3, a4, a5}); }
 inline s32 FileStoreResidentTree_EraseSubtree(Word self, Word a1) { return callVia<s32>(k3_00BE6720, game::exe::fn::files::BSP_FileStoreResidentTree_EraseSubtree, self, {a1}); }
-inline s32 FileStoreResidentTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::files::BSP_FileStoreResidentTree_EraseIterator, self, {a1, a2, a3}); }
+inline s32 FileStoreResidentTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BE6760, game::exe::fn::files::BSP_FileStoreResidentTree_EraseIterator, self, {a1, a2, a3}); }
 inline s32 FileStorePendingTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BE6A20, game::exe::fn::files::BSP_FileStorePendingTree_EraseIterator, self, {a1, a2, a3}); }
-inline s32 InsertNativeFileStoreResidentPair(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::files::BSP_InsertNativeFileStoreResidentPair, self, {a1, a2}); }
+inline s32 InsertNativeFileStoreResidentPair(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BE7340, game::exe::fn::files::BSP_InsertNativeFileStoreResidentPair, self, {a1, a2}); }
 inline s32 FileStore_AddFile(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BE7760, game::exe::fn::files::BSP_FileStore_AddFile, self, {a1, a2}); }
 inline s32 NativeResourcePath_CopyConstructNormalized(Word self, Word edx_) { return callRegistersVia<s32>(k3_00BEE780, game::exe::fn::files::BSP_NativeResourcePath_CopyConstructNormalized, self, edx_); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 strstr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strstr, 0, {a1, a2}); }
+inline s32 strstr(Word a1, Word a2) { return callVia<s32>(k3_00BF9440, game::exe::fn::other::strstr, 0, {a1, a2}); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
 inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, game::exe::fn::stringArray::append, self, {a1}); }
 }

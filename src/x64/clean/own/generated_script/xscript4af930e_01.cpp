@@ -353,6 +353,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_Game_RefillScriptedNameList), "auto_script", "Game_RefillScriptedNameList", GAME_MEMBER(Game_RefillScriptedNameList)},
     {EXE_ROW(fn::script::BSP_Game_NilScriptAddedGlobals), "auto_script", "Game_NilScriptAddedGlobals", GAME_MEMBER(Game_NilScriptAddedGlobals)},
 };
+extern "C" const x32::Fn k3a_004D30F0 = GAME_MEMBER(Game_RefillScriptedNameList); extern "C" void k3_004D30F0(x32::Cpu& c) { k3a_004D30F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004D32A0 = GAME_MEMBER(Game_NilScriptAddedGlobals); extern "C" void k3_004D32A0(x32::Cpu& c) { k3a_004D32A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004AF930 = GAME_STDCALL(SoldierClass_ClearLuaGlobal); extern "C" void k3_004AF930(x32::Cpu& c) { k3a_004AF930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B1890 = GAME_STDCALL(WreckClass_ClearLuaGlobal); extern "C" void k3_004B1890(x32::Cpu& c) { k3a_004B1890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C32E0 = GAME_CDECL(TMPL_RefPtrRange_Fill); extern "C" void k3_004C32E0(x32::Cpu& c) { k3a_004C32E0(c); }   // K3 direct target

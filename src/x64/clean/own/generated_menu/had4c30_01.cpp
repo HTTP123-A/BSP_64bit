@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "had4c30_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::had4c30 {
 namespace {
@@ -78,6 +79,7 @@ void Font_LoadGlyphDataAndTextures(Font* self, String* folder, String* glyphFile
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_Font_LoadGlyphDataAndTextures), "auto_menu", "Font_LoadGlyphDataAndTextures", GAME_MEMBER(Font_LoadGlyphDataAndTextures)},
 };
+extern "C" const x32::Fn k3a_00AD4C30 = GAME_MEMBER(Font_LoadGlyphDataAndTextures); extern "C" void k3_00AD4C30(x32::Cpu& c) { k3a_00AD4C30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

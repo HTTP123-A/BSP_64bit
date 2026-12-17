@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "hb529a0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb529a0 {
 namespace {
@@ -332,6 +333,7 @@ void PostEffectState_RenderOldFilm(OldFilm* self, u32 target, const OldFilmSetti
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::oldFilm), "auto_effects", "PostEffectState_RenderOldFilm", GAME_MEMBER(PostEffectState_RenderOldFilm)},
 };
+extern "C" const x32::Fn k3a_00B529A0 = GAME_MEMBER(PostEffectState_RenderOldFilm); extern "C" void k3_00B529A0(x32::Cpu& c) { k3a_00B529A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

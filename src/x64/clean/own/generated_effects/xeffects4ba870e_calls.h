@@ -58,21 +58,21 @@ namespace exe {
 inline s32 SceneRenderer_SetHdrParams(Word self, Word a1) { return callVia<s32>(k3_00B0E9B0, game::exe::fn::render::BSP_SceneRenderer_SetHdrParams, self, {a1}); }
 inline s32 SceneRenderer_SetMotionBlurParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA20, game::exe::fn::sceneRenderer::setMotionBlurParams, self, {a1}); }
 inline s32 SceneRenderer_SetUnderwaterWaveParams(Word self, Word a1) { return callVia<s32>(k3_00B0EA70, game::exe::fn::render::BSP_SceneRenderer_SetUnderwaterWaveParams, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline Object_5* SceneDatabase_CreateEntityByName(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<Object_5*>(game::exe::fn::other::BSP_SceneDatabase_CreateEntityByName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 SceneRecord_ScatterClouds(Word self) { return callVia<s32>(k3_004BA870, game::exe::fn::ocean::BSP_SceneRecord_ScatterClouds, self); }
 inline s32 PooledStringList_AllocateSentinel() { return callVia<s32>(k3_004C3020, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, 0); }
-inline s32 EffectDeletionList_CreateSentinel() { return call<s32>(game::exe::fn::other::BSP_EffectDeletionList_CreateSentinel, 0); }
-inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_LiveEffectReferences_Reserve, self, {a1}); }
-inline s32 EffectHandleVector_Reserve(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_EffectHandleVector_Reserve, self, {a1}); }
+inline s32 EffectDeletionList_CreateSentinel() { return callVia<s32>(k3_004C3200, game::exe::fn::other::BSP_EffectDeletionList_CreateSentinel, 0); }
+inline s32 LiveEffectReferences_Reserve(Word self, Word a1) { return callVia<s32>(k3_004C5CE0, game::exe::fn::other::BSP_LiveEffectReferences_Reserve, self, {a1}); }
+inline s32 EffectHandleVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_004C8310, game::exe::fn::other::BSP_EffectHandleVector_Reserve, self, {a1}); }
 inline s32 StringAliasRecord_Destroy(Word self) { return callVia<s32>(k3_004D45A0, game::exe::fn::other::BSP_StringAliasRecord_Destroy, self); }
 inline s32 NativeResourceRecordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_004DA180, game::exe::fn::files::BSP_NativeResourceRecordVector_Reserve, self, {a1}); }
 inline s32 ParticleRecordArray_Resize(Word self, Word a1) { return callVia<s32>(k3_004DC410, game::exe::fn::effects::BSP_ParticleRecordArray_Resize, self, {a1}); }
 inline s32 ParticleRecordContainer_ReleaseAll(Word self) { return callVia<s32>(k3_004DDA40, game::exe::fn::effects::BSP_ParticleRecordContainer_ReleaseAll, self); }
-template <class... A> s32 FormatString64(A... a) { return call<s32>(game::exe::fn::other::BSP_FormatString64, 0, {Word(a)...}); }
+template <class... A> s32 FormatString64(A... a) { return callVia<s32>(k3_004E60E0, game::exe::fn::other::BSP_FormatString64, 0, {Word(a)...}); }
 inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }
 inline SceneProperty* ScenePropertyBag_Find(Word self, Word a1) { return callVia<SceneProperty*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 }

@@ -438,6 +438,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::LandFort_CreateDamageEffect), "auto_effects", "LandFort_CreateDamageEffect", GAME_MEMBER(LandFort_CreateDamageEffect)},
     {EXE_ROW(fn::effects::LandFort_CreateStateEffect), "auto_effects", "LandFort_CreateStateEffect", GAME_MEMBER(LandFort_CreateStateEffect)},
 };
+extern "C" const x32::Fn k3a_00740840 = GAME_MEMBER(DecalSystem_LoadDefinitions); extern "C" void k3_00740840(x32::Cpu& c) { k3a_00740840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007401B0 = GAME_MEMBER(RefPairHolder_ReleaseAll); extern "C" void k3_007401B0(x32::Cpu& c) { k3a_007401B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00740410 = GAME_MEMBER(DecalDefinition_Ctor); extern "C" void k3_00740410(x32::Cpu& c) { k3a_00740410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00745130 = GAME_MEMBER(LandFort_SetEffectAnchor); extern "C" void k3_00745130(x32::Cpu& c) { k3a_00745130(c); }   // K3 direct target

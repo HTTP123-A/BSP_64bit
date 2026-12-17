@@ -32,15 +32,15 @@ inline AiCommand* AiCommand_CautiousAttack_Construct(Word self, Word a1, Word a2
 inline AiCommand* AiCommand_CloseAttack_Construct(Word self, Word a1, Word a2) { return callVia<AiCommand*>(k3_00A10AE0, game::exe::fn::ai::BSP_AiCommand_CloseAttack_Construct, self, {a1, a2}); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline AiCommand* LuaObject_Destruct(Word self, Word eax_) { return callWith<AiCommand*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline AiCommand* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<AiCommand*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline AiCommand* NativeString_DestroyStorage(Word self) { return callVia<AiCommand*>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline AiCommand* NativeString_Assign(Word self, Word a1) { return callVia<AiCommand*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 inline AiCommand* LuaObject_ReadVector3(Word self, Word edx_) { return callRegistersVia<AiCommand*>(k3_00888760, game::exe::fn::script::BSP_LuaObject_ReadVector3, self, edx_); }
 inline Object_2* function_96D6F0(Word self, Word a1, Word a2) { return callVia<Object_2*>(k3_0096D6F0, game::exe::fn::mission::fn_96D6F0, self, {a1, a2}); }
-inline Object_1* WarningManager_ChannelIndex(Word self, Word a1) { return call<Object_1*>(game::exe::fn::mission::listenersOf, self, {a1}); }
+inline Object_1* WarningManager_ChannelIndex(Word self, Word a1) { return callVia<Object_1*>(k3_00980150, game::exe::fn::mission::listenersOf, self, {a1}); }
 }
 }

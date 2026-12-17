@@ -222,6 +222,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::commander::allowTorpedoes), "auto_ai", "UnitGunneryAi_SetTorpedoGroupAllowed", GAME_MEMBER(UnitGunneryAi_SetTorpedoGroupAllowed)},
     {EXE_ROW(fn::weapons::BSP_Entity_UnitAiSuppressesGunnery), "auto_ai", "Entity_UnitAiSuppressesGunnery", GAME_MEMBER(Entity_UnitAiSuppressesGunnery)},
 };
+extern "C" const x32::Fn k3a_00811A30 = GAME_MEMBER(Unit_TurnCircleRadiusAtThrottle); extern "C" void k3_00811A30(x32::Cpu& c) { k3a_00811A30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00811D80 = GAME_MEMBER(UnitAiOrder_TurnLimitAt); extern "C" void k3_00811D80(x32::Cpu& c) { k3a_00811D80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00862440 = GAME_MEMBER(Entity_UnitAiSuppressesGunnery); extern "C" void k3_00862440(x32::Cpu& c) { k3a_00862440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00811D10 = GAME_MEMBER(UnitAiOrderSlot_Copy); extern "C" void k3_00811D10(x32::Cpu& c) { k3a_00811D10(c); }   // K3 direct target

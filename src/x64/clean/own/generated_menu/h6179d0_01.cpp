@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h6179d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6179d0 {
 namespace {
@@ -223,6 +224,7 @@ void HudPowerupCarousel_RebuildSlots(HudPowerupCarousel* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_HudPowerupCarousel_RebuildSlots), "auto_menu", "HudPowerupCarousel_RebuildSlots", GAME_MEMBER(HudPowerupCarousel_RebuildSlots)},
 };
+extern "C" const x32::Fn k3a_006179D0 = GAME_MEMBER(HudPowerupCarousel_RebuildSlots); extern "C" void k3_006179D0(x32::Cpu& c) { k3a_006179D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

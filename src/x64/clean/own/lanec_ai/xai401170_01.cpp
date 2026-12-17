@@ -960,3 +960,4 @@ extern "C" const x32::Fn k3a_00A9B790 = GAME_STDCALL(GuiWidget_ListAllocateNode)
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004C7070 = &::game::xai401170::enter_4C7070; extern "C" void k3_004C7070(x32::Cpu& c) { k3a_004C7070(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -265,6 +265,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_UnitGroup_SetLeader), "auto_ai", "UnitGroup_SetLeader", GAME_MEMBER(UnitGroup_SetLeader)},
     {EXE_ROW(fn::other::BSP_UnitGroup_GetSpeedCeiling), "auto_ai", "UnitGroup_GetSpeedCeiling", GAME_MEMBER(UnitGroup_GetSpeedCeiling)},
 };
+extern "C" const x32::Fn k3a_0070D060 = GAME_MEMBER(UnitGroup_MemberAt); extern "C" void k3_0070D060(x32::Cpu& c) { k3a_0070D060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00700A20 = GAME_MEMBER(DummyTarget_Construct); extern "C" void k3_00700A20(x32::Cpu& c) { k3a_00700A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00701170 = GAME_MEMBER(DummyTargetVehicle_Create); extern "C" void k3_00701170(x32::Cpu& c) { k3a_00701170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070D0C0 = GAME_MEMBER(UnitGroup_SetLeader); extern "C" void k3_0070D0C0(x32::Cpu& c) { k3a_0070D0C0(c); }   // K3 direct target

@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "had7b90_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::had7b90 {
 namespace {
@@ -64,6 +65,7 @@ void FoliageSystem_RemoveLandscape(FoliageSystem* self, const LandscapeModel* la
 x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_FoliageSystem_RemoveLandscape), "auto_scene", "FoliageSystem_RemoveLandscape", GAME_MEMBER(FoliageSystem_RemoveLandscape)},
 };
+extern "C" const x32::Fn k3a_00AD7B90 = GAME_MEMBER(FoliageSystem_RemoveLandscape); extern "C" void k3_00AD7B90(x32::Cpu& c) { k3a_00AD7B90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

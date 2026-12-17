@@ -400,6 +400,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::function_908190), "auto_mission", "function_908190", GAME_MEMBER(function_908190)},
     {EXE_ROW(fn::mission::function_908500), "auto_mission", "function_908500", GAME_REGISTERS(function_908500)},
 };
+extern "C" const x32::Fn k3a_009013D0 = GAME_REGISTERS(register_robot_config); extern "C" void k3_009013D0(x32::Cpu& c) { k3a_009013D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F8610 = GAME_MEMBER(SpawnRefFrame_CopyConstruct); extern "C" void k3_008F8610(x32::Cpu& c) { k3a_008F8610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00907750 = GAME_REGISTERS(function_907750); extern "C" void k3_00907750(x32::Cpu& c) { k3a_00907750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00907EB0 = GAME_REGISTERS(function_907EB0); extern "C" void k3_00907EB0(x32::Cpu& c) { k3a_00907EB0(c); }   // K3 direct target
@@ -410,3 +411,4 @@ extern "C" const x32::Fn k3a_009076B0 = GAME_REGISTERS(function_9076B0); extern 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008F8680 = &::game::xmission8f8610e::enter_8F8680; extern "C" void k3_008F8680(x32::Cpu& c) { k3a_008F8680(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -312,3 +312,4 @@ extern "C" const x32::Fn k3a_00B75580 = GAME_STDCALL(AnimTrack_BezierValue); ext
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00B75610 = &::game::xsceneb5bd10e::enter_B75610; extern "C" void k3_00B75610(x32::Cpu& c) { k3a_00B75610(c); }   // K3 direct target (batch 6: adapter of this module)

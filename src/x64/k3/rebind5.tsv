@@ -1,0 +1,8 @@
+# K3 batch 5: targets of batches 1-4 whose thunk moved to the row replace_install really uses (register test, 2 rows on): va, row file
+00416DD0	own/ai/ship_avoidance.cpp
+004F3560	own/hot_math.cpp
+004F3630	own/hot_math.cpp
+008FBCE0	own/ai/ship_avoidance.cpp
+009DBBC0	own/ai/ship_avoidance.cpp
+009E0270	own/ai/ship_avoidance.cpp
+00C43EA0	own/hot_pose.cpp

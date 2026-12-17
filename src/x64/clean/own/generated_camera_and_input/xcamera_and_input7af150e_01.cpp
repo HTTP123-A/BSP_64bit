@@ -388,6 +388,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_PlayerRecord_HasRecentCameraState), "auto_camera_and_input", "PlayerRecord_HasRecentCameraState", GAME_MEMBER(PlayerRecord_HasRecentCameraState)},
     {EXE_ROW(fn::camera_and_input::GamepadForce_ConstantRequestValue), "auto_camera_and_input", "GamepadForce_ConstantRequestValue", GAME_MEMBER(GamepadForce_ConstantRequestValue)},
 };
+extern "C" const x32::Fn k3a_007AFAC0 = GAME_MEMBER(CameraPath_SampleLocalLinear); extern "C" void k3_007AFAC0(x32::Cpu& c) { k3a_007AFAC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007B04C0 = GAME_MEMBER(CameraPath_SampleWorld_7B04C0); extern "C" void k3_007B04C0(x32::Cpu& c) { k3a_007B04C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007AF150 = GAME_MEMBER(CameraPath_DeriveKnots); extern "C" void k3_007AF150(x32::Cpu& c) { k3a_007AF150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B03C0 = GAME_MEMBER(CameraPath_SampleWorld_7B03C0); extern "C" void k3_007B03C0(x32::Cpu& c) { k3a_007B03C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B0610 = GAME_MEMBER(function_7B0610); extern "C" void k3_007B0610(x32::Cpu& c) { k3a_007B0610(c); }   // K3 direct target

@@ -481,6 +481,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::STL_Pod8Range_UninitializedFillN), "lanec_effects", "STL_Pod8Range_UninitializedFillN", GAME_REGISTERS(STL_Pod8Range_UninitializedFillN)},
     {EXE_ROW(fn::effects::STL_Pod8Range_CopyBackward), "lanec_effects", "STL_Pod8Range_CopyBackward", GAME_CDECL(STL_Pod8Range_CopyBackward)},
 };
+extern "C" const x32::Fn k3a_007FD510 = GAME_MEMBER(STL_MissionScoreMapNode_EraseSubtree); extern "C" void k3_007FD510(x32::Cpu& c) { k3a_007FD510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0048CF20 = GAME_MEMBER(STL_Tree_Find); extern "C" void k3_0048CF20(x32::Cpu& c) { k3a_0048CF20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00659BE0 = GAME_STDCALL(function_659BE0); extern "C" void k3_00659BE0(x32::Cpu& c) { k3a_00659BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00687BD0 = GAME_REGISTERS(function_687BD0); extern "C" void k3_00687BD0(x32::Cpu& c) { k3a_00687BD0(c); }   // K3 direct target
@@ -496,3 +497,4 @@ extern "C" const x32::Fn k3a_00BC3080 = GAME_MEMBER(NativeTaggedBCBD_ReadDword68
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004B29B0 = &::game::xeffects48cf20::enter_4B29B0; extern "C" void k3_004B29B0(x32::Cpu& c) { k3a_004B29B0(c); }   // K3 direct target (batch 6: adapter of this module)

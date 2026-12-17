@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "h933da0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h933da0 {
 namespace {
@@ -56,6 +57,7 @@ void ShipSystems_SinkGridEffects(ShipSystems* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::shipSystems::sinkGridEffects), "auto_effects", "ShipSystems_SinkGridEffects", GAME_MEMBER(ShipSystems_SinkGridEffects)},
 };
+extern "C" const x32::Fn k3a_00933DA0 = GAME_MEMBER(ShipSystems_SinkGridEffects); extern "C" void k3_00933DA0(x32::Cpu& c) { k3a_00933DA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

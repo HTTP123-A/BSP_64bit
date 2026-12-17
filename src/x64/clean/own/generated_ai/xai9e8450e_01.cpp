@@ -1074,6 +1074,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAiPathSearch_CostGraph), "auto_ai", "ShipAiPathSearch_CostGraph", GAME_MEMBER(ShipAiPathSearch_CostGraph)},
     {EXE_ROW(fn::ships::BSP_ShipAiPathSearch_Tick), "auto_ai", "ShipAiPathSearch_Tick", GAME_MEMBER(ShipAiPathSearch_Tick)},
 };
+extern "C" const x32::Fn k3a_009E8450 = GAME_MEMBER(ShipAi_AttackMoveConstruct); extern "C" void k3_009E8450(x32::Cpu& c) { k3a_009E8450(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009EAE20 = GAME_MEMBER(ShipAi_NeighbourNearBoxRefresh); extern "C" void k3_009EAE20(x32::Cpu& c) { k3a_009EAE20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009EC280 = GAME_MEMBER(ShipAiPathSearch_CostGraph); extern "C" void k3_009EC280(x32::Cpu& c) { k3a_009EC280(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E8C10 = GAME_MEMBER(ShipAiBrain_Destruct); extern "C" void k3_009E8C10(x32::Cpu& c) { k3a_009E8C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EACA0 = GAME_MEMBER(ShipAi_ContactTrackConstruct_Provisional); extern "C" void k3_009EACA0(x32::Cpu& c) { k3a_009EACA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009EC680 = GAME_MEMBER(ShipAiPathSearch_Tick); extern "C" void k3_009EC680(x32::Cpu& c) { k3a_009EC680(c); }   // K3 direct target

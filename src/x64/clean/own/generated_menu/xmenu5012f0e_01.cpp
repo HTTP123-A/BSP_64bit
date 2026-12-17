@@ -515,6 +515,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_504A20), "auto_menu", "function_504A20", GAME_CDECL(function_504A20)},
     {EXE_ROW(fn::menu::TMPL_Rec2C_Destroy), "auto_menu", "TMPL_Rec2C_Destroy", GAME_STDCALL(TMPL_Rec2C_Destroy)},
 };
+extern "C" const x32::Fn k3a_00502480 = GAME_MEMBER(TacticalLibraryPreview_SetupEnvironment); extern "C" void k3_00502480(x32::Cpu& c) { k3a_00502480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00501A50 = GAME_MEMBER(TMPL_Rec6C_CopyConstruct); extern "C" void k3_00501A50(x32::Cpu& c) { k3a_00501A50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00501E10 = GAME_CDECL(TMPL_Copy_N6C); extern "C" void k3_00501E10(x32::Cpu& c) { k3a_00501E10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005020A0 = GAME_MEMBER(AwardRecord_Destroy); extern "C" void k3_005020A0(x32::Cpu& c) { k3a_005020A0(c); }   // K3 direct target

@@ -5,6 +5,7 @@
 // stays inside its parent's lifter body, which already jumps to it with the parent's own frame.
 // x32lift.h: types come with reg_common.inc (clean.h) in this tree, the body macros from lift_macros.h
 #include "x64/reg_common.inc"   // include path clean\ (B10.7)
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "lift_macros.h"
 
 namespace x32 {
@@ -945,3 +946,4 @@ static const bool g_reg = [] {
     return true;
 }();
 extern "C" int x64_keep_islands() { return g_reg; }
+extern "C" const x32::Fn k3a_0090CB40 = &::x32::Function_90CB40_Island; extern "C" void k3_0090CB40(x32::Cpu& c) { k3a_0090CB40(c); }   // K3 direct target (batch 6: adapter of this module)

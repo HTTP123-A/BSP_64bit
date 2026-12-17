@@ -17,10 +17,10 @@ namespace exe {
 inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 NativeLegacyLogicError_Copy(Word self, Word a1) { return callVia<s32>(k3_004118D0, game::exe::fn::other::BSP_NativeLegacyLogicError_Copy, self, {a1}); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
-inline s32 DeviceClassRegistry_ResizeSlots(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, self, {a1}); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
+inline s32 DeviceClassRegistry_ResizeSlots(Word self, Word a1) { return callVia<s32>(k3_00440180, game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, self, {a1}); }
 inline Object_11* function_440380() { return callVia<Object_11*>(k3_00440380, game::exe::fn::other::fn_440380, 0); }
 inline Object_4* DeviceClassRegistry_GetSingleton(Word self) { return callVia<Object_4*>(k3_00441780, game::exe::fn::weapons::BSP_DeviceClassRegistry_GetSingleton, self); }
-inline s32 DamageableClass_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_DamageableClass_Destruct, self); }
+inline s32 DamageableClass_Destruct(Word self) { return callVia<s32>(k3_0087C700, game::exe::fn::other::BSP_DamageableClass_Destruct, self); }
 }
 }

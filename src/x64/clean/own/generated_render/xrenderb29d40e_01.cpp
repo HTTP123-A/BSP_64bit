@@ -813,9 +813,9 @@ Object_27* HardwareVertexLayoutTree_RemoveFirstValue(D3D9VertexLayout* d3D9Verte
     auto* child_4 = g_108D530.field_4.get();
     auto* child_0 = child_4->field_0.get();
     HardwareVertexLayoutTree hardwareVertexLayoutTree{};
-    hardwareVertexLayoutTree.field_0 = game::exe::var::data::data_108D530;
+    hardwareVertexLayoutTree.field_0 = game::exe::var::render::vertexLayouts;
     hardwareVertexLayoutTree.field_4.address = addressOf(child_0);
-    s32 value_0 = game::exe::var::data::data_108D530;
+    s32 value_0 = game::exe::var::render::vertexLayouts;
     auto* advanceIterator = child_0;
     for (;;) {
         if (child_0 == child_4) return advanceIterator;
@@ -893,6 +893,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::render::BSP_RendererCapabilities_DestroyThunk), "auto_render", "RendererCapabilities_DestroyThunk", enter_B2F700},
     {EXE_ROW(fn::render::Renderer_GetOrCreateHardwareLayout), "auto_render", "Renderer_GetOrCreateHardwareLayout", GAME_STDCALL(Renderer_GetOrCreateHardwareLayout)},
 };
+extern "C" const x32::Fn k3a_00B29E60 = GAME_MEMBER(D3D9Renderer_ChangePresentationMode); extern "C" void k3_00B29E60(x32::Cpu& c) { k3a_00B29E60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B29D40 = GAME_MEMBER(RendererCapabilityHeaders_Reserve); extern "C" void k3_00B29D40(x32::Cpu& c) { k3a_00B29D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B2AE20 = GAME_MEMBER(RendererCapabilityHeaders_Resize); extern "C" void k3_00B2AE20(x32::Cpu& c) { k3a_00B2AE20(c); }   // K3 direct target
 const bool installed = install(rows);

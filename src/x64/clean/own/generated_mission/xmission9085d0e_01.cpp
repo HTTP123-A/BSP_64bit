@@ -902,6 +902,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_ObjectiveListsMessage_Apply), "auto_mission", "ObjectiveListsMessage_Apply", GAME_MEMBER(ObjectiveListsMessage_Apply)},
     {EXE_ROW(fn::mission::fn_910920), "auto_mission", "function_910920", GAME_MEMBER(function_910920)},
 };
+extern "C" const x32::Fn k3a_009105F0 = GAME_MEMBER(ObjectiveListsMessage_Apply); extern "C" void k3_009105F0(x32::Cpu& c) { k3a_009105F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009085D0 = GAME_REGISTERS(function_9085D0); extern "C" void k3_009085D0(x32::Cpu& c) { k3a_009085D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0090C430 = GAME_REGISTERS(function_90C430); extern "C" void k3_0090C430(x32::Cpu& c) { k3a_0090C430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0090D220 = GAME_REGISTERS(function_90D220); extern "C" void k3_0090D220(x32::Cpu& c) { k3a_0090D220(c); }   // K3 direct target

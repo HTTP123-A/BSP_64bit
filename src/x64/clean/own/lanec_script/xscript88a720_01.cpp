@@ -760,6 +760,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::SessionMessage60_Write), "lanec_script", "SessionMessage60_Write", GAME_MEMBER(SessionMessage60_Write)},
     {EXE_ROW(fn::script::SessionMessage60_Read), "lanec_script", "SessionMessage60_Read", GAME_MEMBER(SessionMessage60_Read)},
 };
+extern "C" const x32::Fn k3a_008C8AD0 = GAME_MEMBER(STL_Tree_ConstructNode_NativeStringInt); extern "C" void k3_008C8AD0(x32::Cpu& c) { k3a_008C8AD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088A720 = GAME_REGISTERS(scored_insertion_sort); extern "C" void k3_0088A720(x32::Cpu& c) { k3a_0088A720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088AC20 = GAME_REGISTERS(scored_unguarded_partition); extern "C" void k3_0088AC20(x32::Cpu& c) { k3a_0088AC20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088B650 = GAME_REGISTERS(scored_sort_heap); extern "C" void k3_0088B650(x32::Cpu& c) { k3a_0088B650(c); }   // K3 direct target

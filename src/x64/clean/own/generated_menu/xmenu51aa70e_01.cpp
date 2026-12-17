@@ -264,6 +264,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::HudBinocularsScreen_Enter), "auto_menu", "HudBinocularsScreen_Enter", GAME_MEMBER(HudBinocularsScreen_Enter)},
     {EXE_ROW(fn::app::BSP_Singleton00E19AAC_GetOrCreate), "auto_menu", "Singleton00E19AAC_GetOrCreate", GAME_STDCALL(Singleton00E19AAC_GetOrCreate)},
 };
+extern "C" const x32::Fn k3a_0051F5E0 = GAME_STDCALL(Singleton00E19AAC_GetOrCreate); extern "C" void k3_0051F5E0(x32::Cpu& c) { k3a_0051F5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0051BA70 = GAME_STDCALL(function_51BA70); extern "C" void k3_0051BA70(x32::Cpu& c) { k3a_0051BA70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0051BC10 = GAME_MEMBER(TMPL_DwordVector_ConstructN); extern "C" void k3_0051BC10(x32::Cpu& c) { k3a_0051BC10(c); }   // K3 direct target
 const bool installed = install(rows);

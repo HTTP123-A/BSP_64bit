@@ -208,6 +208,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::DebugFeatureOwner_ConstructEmpty), "auto_mixed", "DebugFeatureOwner_ConstructEmpty", GAME_MEMBER(DebugFeatureOwner_ConstructEmpty)},
     {EXE_ROW(fn::scene::rootType), "auto_mixed", "TypeInfo_InitializeRoot", GAME_MEMBER(TypeInfo_InitializeRoot)},
 };
+extern "C" const x32::Fn k3a_00BE3110 = GAME_MEMBER(FrameJobPool_WakeWorkers); extern "C" void k3_00BE3110(x32::Cpu& c) { k3a_00BE3110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE2DA0 = GAME_MEMBER(FrameJobPool_StopWorkers); extern "C" void k3_00BE2DA0(x32::Cpu& c) { k3a_00BE2DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE3040 = GAME_MEMBER(FrameJobPool_Construct); extern "C" void k3_00BE3040(x32::Cpu& c) { k3a_00BE3040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE30C0 = GAME_MEMBER(FrameJobPool_Destroy); extern "C" void k3_00BE30C0(x32::Cpu& c) { k3a_00BE30C0(c); }   // K3 direct target

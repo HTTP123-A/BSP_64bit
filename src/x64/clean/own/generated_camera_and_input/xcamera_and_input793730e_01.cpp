@@ -405,3 +405,5 @@ extern "C" const x32::Fn k3a_00793800 = GAME_REGISTERS(Vector2f_ScaleToLength); 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00793AC0 = &::game::xcamera_and_input793730e::enter_793AC0; extern "C" void k3_00793AC0(x32::Cpu& c) { k3a_00793AC0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00793F10 = &::game::xcamera_and_input793730e::enter_793F10; extern "C" void k3_00793F10(x32::Cpu& c) { k3a_00793F10(c); }   // K3 direct target (batch 6: adapter of this module)

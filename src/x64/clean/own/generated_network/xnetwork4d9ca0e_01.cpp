@@ -247,6 +247,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage87_MatchesType), "auto_network", "SessionMessage87_MatchesType", GAME_STDCALL(SessionMessage87_MatchesType)},
     {EXE_ROW(fn::network::SessionMessage87_Destroy), "auto_network", "SessionMessage87_Destroy", GAME_MEMBER(SessionMessage87_Destroy)},
 };
+extern "C" const x32::Fn k3a_004FADC0 = GAME_MEMBER(Session_SendPlayerUnlockUnit); extern "C" void k3_004FADC0(x32::Cpu& c) { k3a_004FADC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D9E80 = GAME_MEMBER(function_4D9E80); extern "C" void k3_004D9E80(x32::Cpu& c) { k3a_004D9E80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004DB190 = GAME_MEMBER(FrontEnd_TeardownForSession); extern "C" void k3_004DB190(x32::Cpu& c) { k3a_004DB190(c); }   // K3 direct target
 const bool installed = install(rows);

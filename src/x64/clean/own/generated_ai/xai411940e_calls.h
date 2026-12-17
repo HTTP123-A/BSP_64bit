@@ -14,6 +14,6 @@ inline s32 BotStatePairs_CopyForward(Word self, Word edx_, Word a1, Word a2, Wor
 inline s32 function_411860() { return callVia<s32>(k3_00411860, game::exe::fn::AI::fn_411860, 0); }
 inline s32 NativeLegacyLogicError_Copy(Word self, Word a1) { return callVia<s32>(k3_004118D0, game::exe::fn::other::BSP_NativeLegacyLogicError_Copy, self, {a1}); }
 inline s32 BotStateVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_00411BB0, game::exe::fn::other::BSP_BotStateVector_Reserve, self, {a1}); }
-inline s32 BotStateVector_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BotStateVector_PushBack, self, {a1}); }
+inline s32 BotStateVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_00411D90, game::exe::fn::other::BSP_BotStateVector_PushBack, self, {a1}); }
 }
 }

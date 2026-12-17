@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
 #include "h7752d0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7752d0 {
 namespace {
@@ -440,6 +441,7 @@ void MMultiPlayer_ServerAddPlayer(MMultiPlayer* self, Object_4* peer) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MMultiPlayer_ServerAddPlayer), "auto_network", "MMultiPlayer_ServerAddPlayer", GAME_MEMBER(MMultiPlayer_ServerAddPlayer)},
 };
+extern "C" const x32::Fn k3a_007752D0 = GAME_MEMBER(MMultiPlayer_ServerAddPlayer); extern "C" void k3_007752D0(x32::Cpu& c) { k3a_007752D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

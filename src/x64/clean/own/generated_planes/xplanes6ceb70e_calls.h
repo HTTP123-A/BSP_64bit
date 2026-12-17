@@ -28,22 +28,22 @@ inline Ref<Object_23>& g_E188A8 = global<Ref<Object_23>>(game::exe::var::theGame
 inline float& g_F876A4 = global<float>(game::exe::var::gameTime);
 namespace exe {
 inline s32 SpatialIndex_DetachNode(Word self, Word a1) { return callVia<s32>(k3_0098A500, game::exe::fn::other::BSP_SpatialIndex_DetachNode, self, {a1}); }
-inline s32 SpatialNode_UnionShapeBounds(Word self) { return call<s32>(game::exe::fn::other::BSP_SpatialNode_UnionShapeBounds, self); }
+inline s32 SpatialNode_UnionShapeBounds(Word self) { return callVia<s32>(k3_0098B7D0, game::exe::fn::other::BSP_SpatialNode_UnionShapeBounds, self); }
 inline s32 SpatialIndex_AttachNode(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0098BA10, game::exe::fn::physics::putInTree, self, {a1, a2, a3, a4}); }
 inline Object_12* operator_new(Word a1) { return call<Object_12*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SpatialIndex* SpatialIndex_GetSingleton(Word self) { return call<SpatialIndex*>(game::exe::fn::hit::space, self); }
+inline SpatialIndex* SpatialIndex_GetSingleton(Word self) { return callVia<SpatialIndex*>(k3_0042E630, game::exe::fn::hit::space, self); }
 inline s32 CollisionNode_InitFields(Word self) { return callVia<s32>(k3_004E6480, game::exe::fn::app::BSP_CollisionNode_InitFields, self); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 AirOpsBlock_SetRunwayDimensions(Word self, Word a1, Word a2) { return callVia<s32>(k3_006BF0D0, game::exe::fn::other::BSP_AirOpsBlock_SetRunwayDimensions, self, {a1, a2}); }
 inline s32 AirOpsBlock_CreateHolder(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_006C0D20, game::exe::fn::other::BSP_AirOpsBlock_CreateHolder, self, {a1, a2, a3}); }
-inline s32 AirOpsBlock_Destruct(Word self) { return call<s32>(game::exe::fn::unitLife::destructAirBase, self); }
+inline s32 AirOpsBlock_Destruct(Word self) { return callVia<s32>(k3_006CA410, game::exe::fn::unitLife::destructAirBase, self); }
 inline s32 AirOpsBlock_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_006CAC00, game::exe::fn::unitLife::constructAirBase, self, {a1}); }
-inline s32 AirOps_LoadFromScene(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_AirOps_LoadFromScene, self, {a1}); }
+inline s32 AirOps_LoadFromScene(Word self, Word a1) { return callVia<s32>(k3_006CADD0, game::exe::fn::other::BSP_AirOps_LoadFromScene, self, {a1}); }
 inline s32 FollowObserverMember_Destroy(Word self) { return callVia<s32>(k3_006CDD70, game::exe::fn::followObserverMember::destroy, self); }
 inline s32 AirOpsSite_PushOccupant(Word self, Word a1) { return callVia<s32>(k3_006CE910, game::exe::fn::other::BSP_AirOpsSite_PushOccupant, self, {a1}); }
-inline s32 AirOpsSiteOccupants_OnNotify(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_AirOpsSiteOccupants_OnNotify, self, {a1}); }
+inline s32 AirOpsSiteOccupants_OnNotify(Word self, Word a1) { return callVia<s32>(k3_006CEFF0, game::exe::fn::other::BSP_AirOpsSiteOccupants_OnNotify, self, {a1}); }
 inline s32 SaveReader_ReadObserverRef(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_006CF0A0, game::exe::fn::other::BSP_SaveReader_ReadObserverRef, self, edx_, {a1, a2}); }
 inline AirOpsSite* AirOpsSite_Construct(Word self) { return callVia<AirOpsSite*>(k3_006CF100, game::exe::fn::other::BSP_AirOpsSite_Construct, self); }
 inline s32 AirFieldRunwayShape_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_006D1990, game::exe::fn::planes::BSP_AirFieldRunwayShape_Construct, self, {a1, a2, a3, a4}); }
@@ -52,7 +52,7 @@ inline Object_25* UnitGunneryAi_Construct(Word self) { return callVia<Object_25*
 inline Object_19* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_19*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 PropertyBag_GetSkill(Word self) { return callVia<s32>(k3_00927A80, game::exe::fn::other::BSP_PropertyBag_GetSkill, self); }
 inline s32 Unit_SetVehicleClass(Word self, Word a1) { return callVia<s32>(k3_009553D0, game::exe::fn::unit::setVehicleClass, self, {a1}); }
-inline s32 UnitInstance_InitializeSceneBindings(Word self) { return call<s32>(game::exe::fn::units::initializeScene, self); }
+inline s32 UnitInstance_InitializeSceneBindings(Word self) { return callVia<s32>(k3_00955420, game::exe::fn::units::initializeScene, self); }
 inline s32 UnitGameObject_Destruct(Word self) { return callVia<s32>(k3_00959940, game::exe::fn::unitGameObject::destruct, self); }
 inline s32 UnitGameObject_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0095CC90, game::exe::fn::unitLife::constructBuilding, self, {a1, a2}); }
 }

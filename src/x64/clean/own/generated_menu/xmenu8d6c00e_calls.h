@@ -39,17 +39,17 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline Object_12* NativeLegacyLogicError_Construct(Word self, Word a1) { return callVia<Object_12*>(k3_00411700, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, self, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
 inline s32 ProfileManager_ConstructEmptySaveName(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::other::BSP_ProfileManager_ConstructEmptySaveName, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline bool NativeString_NotEqualCaseInsensitive(Word self, Word a1) { return callVia<bool>(k3_00449AF0, game::exe::fn::other::BSP_NativeString_NotEqualCaseInsensitive, self, {a1}); }
-template <class... A> s32 FormatString512(A... a) { return call<s32>(game::exe::fn::other::BSP_FormatString512, 0, {Word(a)...}); }
+template <class... A> s32 FormatString512(A... a) { return callVia<s32>(k3_004B7F70, game::exe::fn::other::BSP_FormatString512, 0, {Word(a)...}); }
 inline s32 StorageManager_GetNewestSlotName(Word self, Word a1) { return callVia<s32>(k3_004C5E00, game::exe::fn::other::BSP_StorageManager_GetNewestSlotName, self, {a1}); }
 inline Object_22* function_4C8B80(Word self, Word a1, Word a2) { return callVia<Object_22*>(k3_004C8B80, game::exe::fn::shared::fn_4C8B80, self, {a1, a2}); }
 inline bool NativeString_HasPrefixAt(Word self, Word a1, Word a2) { return callVia<bool>(k3_00553C80, game::exe::fn::other::BSP_NativeString_HasPrefixAt, self, {a1, a2}); }
-inline s32 function_58D540(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_58D540, self, {a1}); }
-inline s32 StorageOperation_RunContinuation(Word self) { return call<s32>(game::exe::fn::mission::afterStorage, self); }
+inline s32 function_58D540(Word self, Word a1) { return callVia<s32>(k3_0058D540, game::exe::fn::other::fn_58D540, self, {a1}); }
+inline s32 StorageOperation_RunContinuation(Word self) { return callVia<s32>(k3_006ADB50, game::exe::fn::mission::afterStorage, self); }
 inline bool PlayerProfile_HasNonemptySaveName(Word self) { return callVia<bool>(k3_007F8CA0, game::exe::fn::files::BSP_PlayerProfile_HasNonemptySaveName, self); }
 inline s32 Settings_RestoreSelectedUserControls(Word self) { return callVia<s32>(k3_008D45D0, game::exe::fn::other::BSP_Settings_RestoreSelectedUserControls, self); }
 inline bool function_8DC4A0(Word self, Word a1) { return callVia<bool>(k3_008DC4A0, game::exe::fn::other::fn_8DC4A0, self, {a1}); }
@@ -61,6 +61,6 @@ inline s32 function_8EFD90(Word self, Word a1) { return callVia<s32>(k3_008EFD90
 inline s32 function_8EFF30(Word self) { return callVia<s32>(k3_008EFF30, game::exe::fn::other::fn_8EFF30, self); }
 inline s32 SceneEnumDecl_FindNameByValue(Word self, Word a1) { return callVia<s32>(k3_008F0D80, game::exe::fn::other::BSP_SceneEnumDecl_FindNameByValue, self, {a1}); }
 inline s32 function_8F4B00(Word self, Word a1) { return callVia<s32>(k3_008F4B00, game::exe::fn::menu::fn_8F4B00, self, {a1}); }
-inline s32 MissionScoring_GrantAward(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::mission::grantAward, self, {a1, a2, a3, a4}); }
+inline s32 MissionScoring_GrantAward(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0090EDE0, game::exe::fn::mission::grantAward, self, {a1, a2, a3, a4}); }
 }
 }

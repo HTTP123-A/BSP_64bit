@@ -21,8 +21,8 @@ inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia
 inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429070, game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits, self, {a1, a2}); }
 inline s32 BitCursor_WriteQword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00429180, game::exe::fn::other::BSP_BitCursor_WriteQword, self, {a1, a2}); }
 inline s32 BitCursor_WriteOwnedString(Word self, Word a1) { return callVia<s32>(k3_00429AC0, game::exe::fn::other::BSP_BitCursor_WriteOwnedString, self, {a1}); }
-inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_ReadOwnedString, self, {a1}); }
-template <class... A> s32 FormatString256(A... a) { return call<s32>(game::exe::fn::other::BSP_FormatString256, 0, {Word(a)...}); }
+inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return callVia<s32>(k3_00429F20, game::exe::fn::other::BSP_BitCursor_ReadOwnedString, self, {a1}); }
+template <class... A> s32 FormatString256(A... a) { return callVia<s32>(k3_004B8490, game::exe::fn::other::BSP_FormatString256, 0, {Word(a)...}); }
 inline s32 Game_RequestState(Word self, Word a1) { return callVia<s32>(k3_004D7920, game::exe::fn::menu::requestState, self, {a1}); }
 inline s32 Game_ShowGameClosed(Word self, Word a1) { return callVia<s32>(k3_004D7D50, game::exe::fn::other::BSP_Game_ShowGameClosed, self, {a1}); }
 inline s32 HudCounters_ApplyCounterRecord(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::hud::BSP_HudCounters_ApplyCounterRecord, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
@@ -31,6 +31,6 @@ inline s32 SessionTransport_FlushPeerBuffers(Word self) { return callVia<s32>(k3
 inline s32 SessionTransport_KickPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00784B10, game::exe::fn::network::BSP_SessionTransport_KickPeer, self, {a1, a2}); }
 inline s32 SmoothedRemainderTriplet_Update(Word self, Word a1, Word a2) { return callVia<s32>(k3_007862C0, game::exe::fn::other::BSP_SmoothedRemainderTriplet_Update, self, {a1, a2}); }
 inline s32 function_905370() { return callVia<s32>(k3_00905370, game::exe::fn::network::fn_905370, 0); }
-inline s32 MissionScoreRecord_SendSync(Word self) { return call<s32>(game::exe::fn::script::BSP_MissionScoreRecord_SendSync, self); }
+inline s32 MissionScoreRecord_SendSync(Word self) { return callVia<s32>(k3_0090ABB0, game::exe::fn::script::BSP_MissionScoreRecord_SendSync, self); }
 }
 }

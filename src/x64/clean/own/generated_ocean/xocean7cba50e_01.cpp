@@ -528,3 +528,4 @@ extern "C" const x32::Fn k3a_00815680 = GAME_MEMBER(UnitWake_CopySamples); exter
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00815E20 = &::game::xocean7cba50e::enter_815E20; extern "C" void k3_00815E20(x32::Cpu& c) { k3a_00815E20(c); }   // K3 direct target (batch 6: adapter of this module)

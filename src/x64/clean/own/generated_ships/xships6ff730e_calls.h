@@ -16,8 +16,8 @@ namespace exe {
 inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
 inline s32 BombProjectile_SetVisible(Word self, Word a1) { return callVia<s32>(k3_006E0B40, game::exe::fn::shot::setVisible, self, {a1}); }
 inline s32 Dummy2D_Destruct(Word self) { return callVia<s32>(k3_006FE8B0, game::exe::fn::other::BSP_Dummy2D_Destruct, self); }
-inline s32 Dummy2D_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Dummy2D_Construct, self, {a1}); }
-inline s32 NetEntity_ReadReplicationState(Word self) { return call<s32>(game::exe::fn::entity::readState, self); }
+inline s32 Dummy2D_Construct(Word self, Word a1) { return callVia<s32>(k3_006FF3F0, game::exe::fn::other::BSP_Dummy2D_Construct, self, {a1}); }
+inline s32 NetEntity_ReadReplicationState(Word self) { return callVia<s32>(k3_0077FAD0, game::exe::fn::entity::readState, self); }
 inline BSP* EntityAncestor(Word self, Word a1) { return callVia<BSP*>(k3_00923810, game::exe::fn::entity::ancestor, self, {a1}); }
 }
 }

@@ -209,3 +209,4 @@ extern "C" const x32::Fn k3a_004356F0 = GAME_MEMBER(VehicleClassRegistry_ResetIn
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00427040 = &::game::xmenu426250e::enter_427040; extern "C" void k3_00427040(x32::Cpu& c) { k3a_00427040(c); }   // K3 direct target (batch 6: adapter of this module)

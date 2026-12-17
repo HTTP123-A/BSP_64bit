@@ -563,6 +563,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::SceneTokenizer_DecodeQuotedStringFragment), "auto_scene", "SceneTokenizer_DecodeQuotedStringFragment", GAME_MEMBER(SceneTokenizer_DecodeQuotedStringFragment)},
     {EXE_ROW(fn::scene::function_8EEF30), "auto_scene", "function_8EEF30", GAME_REGISTERS(function_8EEF30)},
 };
+extern "C" const x32::Fn k3a_008EB710 = GAME_STDCALL(PowerUpManager_BroadcastCommandBuildingBindings); extern "C" void k3_008EB710(x32::Cpu& c) { k3a_008EB710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008ED4B0 = GAME_MEMBER(CommandBuildingPowerupBinding_GrantToOwner); extern "C" void k3_008ED4B0(x32::Cpu& c) { k3a_008ED4B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E8EA0 = GAME_MEMBER(function_8E8EA0); extern "C" void k3_008E8EA0(x32::Cpu& c) { k3a_008E8EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E9810 = GAME_MEMBER(function_8E9810); extern "C" void k3_008E9810(x32::Cpu& c) { k3a_008E9810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E9A70 = GAME_MEMBER(CommandBuildingPowerupBinding_Destruct); extern "C" void k3_008E9A70(x32::Cpu& c) { k3a_008E9A70(c); }   // K3 direct target

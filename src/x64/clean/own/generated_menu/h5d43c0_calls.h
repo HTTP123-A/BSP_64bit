@@ -31,17 +31,17 @@ inline Ref<MultiMenu>& g_E198B4 = global<Ref<MultiMenu>>(game::exe::var::menus::
 inline Ref<Object_12>& g_E198B8 = global<Ref<Object_12>>(game::exe::var::menus::options);
 inline Ref<Object_4>& g_E198C4 = global<Ref<Object_4>>(game::exe::var::view);
 namespace exe {
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return call<MenuPromptScreen*>(game::exe::fn::mission::promptScreen, self); }
+inline MenuPromptScreen* MenuPromptScreen_GetSingleton(Word self) { return callVia<MenuPromptScreen*>(k3_00425D10, game::exe::fn::mission::promptScreen, self); }
 inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, game::exe::fn::other::BSP_NativeString_Append, self, {a1}); }
 inline bool Game_SessionLocalSideCheck(Word self) { return callVia<bool>(k3_004BB8A0, game::exe::fn::network::BSP_Game_SessionLocalSideCheck, self); }
 inline s32 Game_TogglePauseMenu(Word self) { return callVia<s32>(k3_004DB030, game::exe::fn::hud::BSP_Game_TogglePauseMenu, self); }
 inline s32 FrontEndPrompt_FocusLastNavigation(Word self) { return callVia<s32>(k3_00530C20, game::exe::fn::frontEndPrompt::focusLastNavigation, self); }
 inline s32 MenuPromptScreen_Raise(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11) { return callVia<s32>(k3_00531B00, game::exe::fn::menuPromptScreen::raise, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11}); }
-inline s32 HudPauseMultiScreen_BuildMenuRows(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::hud::BSP_HudPauseMultiScreen_BuildMenuRows, self, edx_); }
+inline s32 HudPauseMultiScreen_BuildMenuRows(Word self, Word edx_) { return callRegistersVia<s32>(k3_005D39A0, game::exe::fn::hud::BSP_HudPauseMultiScreen_BuildMenuRows, self, edx_); }
 inline s32 HudPauseScreen_ShowPage(Word self, Word a1, Word a2) { return callVia<s32>(k3_005FD890, game::exe::fn::hud::closeScreenD8, self, {a1, a2}); }
 inline s32 HudPauseScreen_BuildHintList(Word self) { return callVia<s32>(k3_00601200, game::exe::fn::hud::BSP_HudPauseScreen_BuildHintList, self); }
 inline s32 MultiMenu_PushRequestInterfaceLogged(Word self, Word a1) { return callVia<s32>(k3_00688AD0, game::exe::fn::menu::pushNetworkScreen, self, {a1}); }

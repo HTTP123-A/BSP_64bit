@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: proven
 #include "h7dcdd0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7dcdd0 {
 namespace {
@@ -141,6 +142,7 @@ float PlaneFlight_WaterSurfaceLaw(PlaneFlight* self, float seconds, float second
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_PlaneFlight_WaterSurfaceLaw), "auto_ocean", "PlaneFlight_WaterSurfaceLaw", GAME_MEMBER(PlaneFlight_WaterSurfaceLaw)},
 };
+extern "C" const x32::Fn k3a_007DCDD0 = GAME_MEMBER(PlaneFlight_WaterSurfaceLaw); extern "C" void k3_007DCDD0(x32::Cpu& c) { k3a_007DCDD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

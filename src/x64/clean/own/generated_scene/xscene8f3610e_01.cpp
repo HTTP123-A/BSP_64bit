@@ -288,3 +288,8 @@ extern "C" const x32::Fn k3a_008F41A0 = GAME_MEMBER(ScenePropertyBag_Construct);
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008F3770 = &::game::xscene8f3610e::enter_8F3770; extern "C" void k3_008F3770(x32::Cpu& c) { k3a_008F3770(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008F37E0 = &::game::xscene8f3610e::enter_8F37E0; extern "C" void k3_008F37E0(x32::Cpu& c) { k3a_008F37E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008F3940 = &::game::xscene8f3610e::enter_8F3940; extern "C" void k3_008F3940(x32::Cpu& c) { k3a_008F3940(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008F3B60 = &::game::xscene8f3610e::enter_8F3B60; extern "C" void k3_008F3B60(x32::Cpu& c) { k3a_008F3B60(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008F41F0 = &::game::xscene8f3610e::enter_8F41F0; extern "C" void k3_008F41F0(x32::Cpu& c) { k3a_008F41F0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "h960230_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h960230 {
 namespace {
@@ -995,6 +996,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_VehicleClass_ReadLuaFields), "auto_script", "VehicleClass_ReadLuaFields", GAME_MEMBER(VehicleClass_ReadLuaFields)},
 };
+extern "C" const x32::Fn k3a_00960230 = GAME_MEMBER(VehicleClass_ReadLuaFields); extern "C" void k3_00960230(x32::Cpu& c) { k3a_00960230(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

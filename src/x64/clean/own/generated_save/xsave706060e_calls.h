@@ -39,19 +39,19 @@ namespace exe {
 inline s32 PakArchiveRegistry_Ctor(Word self) { return callVia<s32>(k3_00BB4FB0, game::exe::fn::files::BSP_PakArchiveRegistry_Ctor, self); }
 inline s32 SingletonLifetime_Register(Word self, Word a1) { return callVia<s32>(k3_00BD0C30, game::exe::fn::scene::endSingleton, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline u32 STL_CheckedVector12_Size(Word self) { return callVia<u32>(k3_00415290, game::exe::fn::other::STL_CheckedVector12_Size_00415290, self); }
-inline SingletonLifetime* SingletonLifetime_GetManager() { return call<SingletonLifetime*>(game::exe::fn::shared::getSingletons, 0); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SingletonLifetime* SingletonLifetime_GetManager() { return callVia<SingletonLifetime*>(k3_00415350, game::exe::fn::shared::getSingletons, 0); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::matrix::extractNormalizedBasisAngles, self, edx_, {a1, a2}); }
-inline s32 AirOpsBlock_DeclareLuaProperties(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties, self, {a1}); }
-inline s32 MessageRecord_ResolveNamed(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::findVoice, self, {a1, a2}); }
+inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0042D2E0, game::exe::fn::matrix::extractNormalizedBasisAngles, self, edx_, {a1, a2}); }
+inline s32 AirOpsBlock_DeclareLuaProperties(Word self, Word a1) { return callVia<s32>(k3_006C19D0, game::exe::fn::script::BSP_AirOpsBlock_DeclareLuaProperties, self, {a1}); }
+inline s32 MessageRecord_ResolveNamed(Word self, Word a1, Word a2) { return callVia<s32>(k3_00705E00, game::exe::fn::mission::findVoice, self, {a1, a2}); }
 inline Object_23* OwnedPointsPathSource_ConstructEmpty(Word self) { return callVia<Object_23*>(k3_007B2D80, game::exe::fn::other::BSP_OwnedPointsPathSource_ConstructEmpty, self); }
 inline s32 PlaneStateRecord_Copy(Word self, Word a1) { return callVia<s32>(k3_007BAA80, game::exe::fn::planes::BSP_PlaneStateRecord_Copy, self, {a1}); }
 inline Object_30* PlaneStateRecord_GetOrCreate(Word a1) { return callVia<Object_30*>(k3_007C2810, game::exe::fn::planes::recordOf, 0, {a1}); }
-inline s32 PlaneFlightController_WriteStateRecord(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_PlaneFlightController_WriteStateRecord, self, {a1}); }
-inline s32 ShipUnit_DescribeState(Word self, Word a1) { return call<s32>(game::exe::fn::sceneFile::writeShip, self, {a1}); }
-inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return call<s32>(game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
+inline s32 PlaneFlightController_WriteStateRecord(Word self, Word a1) { return callVia<s32>(k3_007D8330, game::exe::fn::render::BSP_PlaneFlightController_WriteStateRecord, self, {a1}); }
+inline s32 ShipUnit_DescribeState(Word self, Word a1) { return callVia<s32>(k3_00818340, game::exe::fn::sceneFile::writeShip, self, {a1}); }
+inline s32 VehicleUnit_LoadArchiveCommon(Word self, Word a1) { return callVia<s32>(k3_0095BB10, game::exe::fn::files::BSP_VehicleUnit_LoadArchiveCommon, self, {a1}); }
 }
 }

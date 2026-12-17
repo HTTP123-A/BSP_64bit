@@ -18,14 +18,14 @@ inline s32 STL_NativeStringRange_Destroy(Word self, Word edx_, Word a1, Word a2)
 inline s32 TrafficGroup_FlushPendingVisibility(Word self) { return callVia<s32>(k3_00487940, game::exe::fn::other::BSP_TrafficGroup_FlushPendingVisibility, self); }
 inline s32 ListNode_Destruct(Word self) { return callVia<s32>(k3_00489DD0, game::exe::fn::other::BSP_ListNode_Destruct, self); }
 inline s32 NamedClassBase_Construct(Word self) { return callVia<s32>(k3_00489E60, game::exe::fn::other::NamedClassBase_Construct_00489E60, self); }
-inline s32 ClassEntity37_ConstructBase(Word self) { return call<s32>(game::exe::fn::ship::createBuoy, self); }
+inline s32 ClassEntity37_ConstructBase(Word self) { return callVia<s32>(k3_00489F30, game::exe::fn::ship::createBuoy, self); }
 inline Object_4* STL_Tree_Find(Word self, Word a1, Word a2) { return callVia<Object_4*>(k3_0048CF20, game::exe::fn::other::STL_Tree_Find_0048cf20, self, {a1, a2}); }
 inline s32 STL_Tree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00491F40, game::exe::fn::other::STL_Tree_EraseIterator_00491f40, self, {a1, a2, a3}); }
 inline s32 UnitPathRuntime_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004A5470, game::exe::fn::other::BSP_UnitPathRuntime_Construct, self, {a1, a2, a3}); }
 inline Object_2* function_4A5750(Word self, Word a1) { return callVia<Object_2*>(k3_004A5750, game::exe::fn::scene::fn_4A5750, self, {a1}); }
 inline s32 function_4A5B30(Word self, Word a1, Word a2) { return callVia<s32>(k3_004A5B30, game::exe::fn::scene::fn_4A5B30, self, {a1, a2}); }
 inline s32 OwnedPathRuntime_Destruct(Word self) { return callVia<s32>(k3_004A6510, game::exe::fn::other::BSP_OwnedPathRuntime_Destruct, self); }
-inline MissionEntity* PathObject_GetEntity(Word self) { return call<MissionEntity*>(game::exe::fn::other::BSP_PathObject_GetEntity, self); }
+inline MissionEntity* PathObject_GetEntity(Word self) { return callVia<MissionEntity*>(k3_007ACA30, game::exe::fn::other::BSP_PathObject_GetEntity, self); }
 inline float function_7B05E0(Word self, Word a1) { return callFloatVia(k3_007B05E0, game::exe::fn::shared::fn_7B05E0, self, {a1}); }
 inline s32 MissionEntity_Kill(Word self, Word a1) { return callVia<s32>(k3_00926D90, game::exe::fn::entity::remove, self, {a1}); }
 }

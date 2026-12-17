@@ -1598,6 +1598,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_MultiMainMenuScreen_UpdateSessionList), "auto_network", "MultiMainMenuScreen_UpdateSessionList", GAME_MEMBER(MultiMainMenuScreen_UpdateSessionList)},
     {EXE_ROW(fn::network::MultiSessionBrowser_ReleaseQos), "auto_network", "MultiSessionBrowser_ReleaseQos", GAME_MEMBER(MultiSessionBrowser_ReleaseQos)},
 };
+extern "C" const x32::Fn k3a_005E1CF0 = GAME_MEMBER(MultiGameLobby_StepSetting); extern "C" void k3_005E1CF0(x32::Cpu& c) { k3a_005E1CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005E2F00 = GAME_STDCALL(Game_SyncLobbySettingsFromLua); extern "C" void k3_005E2F00(x32::Cpu& c) { k3a_005E2F00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005E4FC0 = GAME_MEMBER(MultiGameLobbyScreen_UpdatePlayersTitle); extern "C" void k3_005E4FC0(x32::Cpu& c) { k3a_005E4FC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005E9BE0 = GAME_MEMBER(MultiMainMenuScreen_UpdateSessionList); extern "C" void k3_005E9BE0(x32::Cpu& c) { k3a_005E9BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005E21B0 = GAME_MEMBER(LobbySettings_StepOption); extern "C" void k3_005E21B0(x32::Cpu& c) { k3a_005E21B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005E3290 = GAME_MEMBER(MultiGameLobbyScreen_Construct); extern "C" void k3_005E3290(x32::Cpu& c) { k3a_005E3290(c); }   // K3 direct target
 const bool installed = install(rows);

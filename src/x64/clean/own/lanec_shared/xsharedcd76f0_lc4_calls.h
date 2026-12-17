@@ -15,8 +15,8 @@ inline s32& g_F8C178 = global<s32>(game::exe::var::data::data_F8C178);
 inline Ref<TypeId>& g_F8C17C = global<Ref<TypeId>>(game::exe::var::data::data_F8C17C);
 inline s32& g_F8C180 = global<s32>(game::exe::var::data::data_F8C180);
 namespace exe {
-inline s32 GuiElement_TypeIdInit(Word self) { return call<s32>(game::exe::fn::guiElement::typeIdInit, self); }
-inline s32 GuiFrameBoxPool_Construct(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiFrameBoxPool_Construct, self); }
+inline s32 GuiElement_TypeIdInit(Word self) { return callVia<s32>(k3_00AA8200, game::exe::fn::guiElement::typeIdInit, self); }
+inline s32 GuiFrameBoxPool_Construct(Word self) { return callVia<s32>(k3_00ACFF70, game::exe::fn::hud::BSP_GuiFrameBoxPool_Construct, self); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
 inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }

@@ -8,6 +8,6 @@ namespace game::xsounda7abf0e {
 
 namespace exe {
 inline SoundManager* SoundManager_DirtyClassEntries(Word self, Word a1) { return callVia<SoundManager*>(k3_00A7A3F0, game::exe::fn::sound::BSP_SoundManager_DirtyClassEntries, self, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 }
 }

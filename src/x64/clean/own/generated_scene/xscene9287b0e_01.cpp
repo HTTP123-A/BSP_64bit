@@ -447,6 +447,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::simple3dScene::release), "auto_scene", "Simple3dScene_Release", GAME_MEMBER(Simple3dScene_Release)},
     {EXE_ROW(fn::app::BSP_Simple3dScene_Init), "auto_scene", "Simple3dScene_Init", GAME_MEMBER(Simple3dScene_Init)},
 };
+extern "C" const x32::Fn k3a_009295B0 = GAME_MEMBER(SEntity_DefaultInitSlotA4); extern "C" void k3_009295B0(x32::Cpu& c) { k3a_009295B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093CCC0 = GAME_MEMBER(Simple3dScene_Init); extern "C" void k3_0093CCC0(x32::Cpu& c) { k3a_0093CCC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00929D70 = GAME_MEMBER(EntityDetachAndKill); extern "C" void k3_00929D70(x32::Cpu& c) { k3a_00929D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093CB10 = GAME_MEMBER(Simple3dScene_Construct); extern "C" void k3_0093CB10(x32::Cpu& c) { k3a_0093CB10(c); }   // K3 direct target
 const bool installed = install(rows);

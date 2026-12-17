@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h5a9db0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5a9db0 {
 namespace {
@@ -358,6 +359,7 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
 x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_HudMapScreen_BuildUnitOrderOverlays), "auto_menu", "HudMapScreen_BuildUnitOrderOverlays", GAME_MEMBER(HudMapScreen_BuildUnitOrderOverlays)},
 };
+extern "C" const x32::Fn k3a_005A9DB0 = GAME_MEMBER(HudMapScreen_BuildUnitOrderOverlays); extern "C" void k3_005A9DB0(x32::Cpu& c) { k3a_005A9DB0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

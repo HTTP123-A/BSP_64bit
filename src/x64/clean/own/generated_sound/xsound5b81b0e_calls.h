@@ -12,10 +12,10 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 function_5B6F00(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005B6F00, game::exe::fn::sound::fn_5B6F00, 0, {a1, a2, a3}); }
 inline s32 OwnedObjectList_Clear(Word self) { return callVia<s32>(k3_005B7840, game::exe::fn::other::BSP_OwnedObjectList_Clear_005b7840, self); }
-inline s32 VoiceSlot_Destroy(Word self) { return call<s32>(game::exe::fn::sound::BSP_VoiceSlot_Destroy, self); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 VoiceSlot_Destroy(Word self) { return callVia<s32>(k3_005B7FC0, game::exe::fn::sound::BSP_VoiceSlot_Destroy, self); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 VoiceSlot_Stop(Word self) { return callVia<s32>(k3_007026F0, game::exe::fn::voice::stop, self); }
-inline s32 VoiceSlot_PollState(Word self) { return call<s32>(game::exe::fn::voice::state, self); }
+inline s32 VoiceSlot_PollState(Word self) { return callVia<s32>(k3_007027B0, game::exe::fn::voice::state, self); }
 }
 }

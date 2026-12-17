@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb437f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb437f0 {
 namespace {
@@ -33,6 +34,7 @@ void ShaderDescriptor_ReadCombinerEntry(String* names, LuaObject* entry) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderDescriptor_ReadCombinerEntry), "auto_render", "ShaderDescriptor_ReadCombinerEntry", GAME_STDCALL(ShaderDescriptor_ReadCombinerEntry)},
 };
+extern "C" const x32::Fn k3a_00B437F0 = GAME_STDCALL(ShaderDescriptor_ReadCombinerEntry); extern "C" void k3_00B437F0(x32::Cpu& c) { k3a_00B437F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

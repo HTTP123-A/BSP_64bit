@@ -45,10 +45,10 @@ inline s32 STL_StringVectorRange_Destroy(Word self, Word edx_, Word a1, Word a2)
 inline s32 STL_InputDevicePair_Destroy(Word self) { return callVia<s32>(k3_0055B8B0, game::exe::fn::camera::STL_InputDevicePair_Destroy_0055B8B0, self); }
 inline s32 STL_Tree_Lbound_StrKeyCI_N24(Word self, Word a1) { return callVia<s32>(k3_0069CE30, game::exe::fn::other::STL_Tree_Lbound_StrKeyCI_N24_0069ce30, self, {a1}); }
 inline Object_3* STL_Tree_AllocateHeadNode_N1C() { return callVia<Object_3*>(k3_0069D430, game::exe::fn::other::STL_Tree_AllocateHeadNode_N1C_0069D430, 0); }
-inline s32 STL_IntStringTree_EraseRange_N1C(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_IntStringTree_EraseRange_N1C_006A1B70, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_IntStringTree_EraseRange_N1C(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_006A1B70, game::exe::fn::other::STL_IntStringTree_EraseRange_N1C_006A1B70, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_ControllerNamePair_Destroy(Word self) { return callVia<s32>(k3_006A2BB0, game::exe::fn::other::STL_ControllerNamePair_Destroy_006A2BB0, self); }
 inline s32 STL_StringControllerNamesPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_006A3CB0, game::exe::fn::other::STL_StringControllerNamesPair_Construct_006A3CB0, self, {a1, a2}); }
-inline Object_4* STL_Tree_InsertHint_StringControllerNames_N24(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_4*>(game::exe::fn::other::STL_Tree_InsertHint_StringControllerNames_N24_00, self, {a1, a2, a3, a4}); }
+inline Object_4* STL_Tree_InsertHint_StringControllerNames_N24(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_4*>(k3_006A6450, game::exe::fn::other::STL_Tree_InsertHint_StringControllerNames_N24_00, self, {a1, a2, a3, a4}); }
 inline s32 STL_Vector_Assign_StringVector16(Word self, Word a1) { return callVia<s32>(k3_006A6680, game::exe::fn::other::STL_Vector_Assign_StringVector16_006a6680, self, {a1}); }
 inline s32 STL_inst(Word a1, Word a2, Word a3) { return callVia<s32>(k3_006A6C60, game::exe::fn::other::STL_inst_006a6c60, 0, {a1, a2, a3}); }
 inline s32 STL_SwapBackward_Vector16(Word a1, Word a2, Word a3) { return callVia<s32>(k3_006A6E20, game::exe::fn::other::STL_SwapBackward_Vector16_006a6e20, 0, {a1, a2, a3}); }

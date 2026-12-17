@@ -157,3 +157,6 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu
+extern "C" const x32::Fn k3a_00AA2020 = &x32::FnT<decltype(&::menu::setFlatProjection)>::adapt<x32::CC_THISCALL, &::menu::setFlatProjection>; extern "C" void k3_00AA2020(x32::Cpu& c) { k3a_00AA2020(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AA45A0 = &x32::FnT<decltype(&::menu::drawLayers)>::adapt<x32::CC_THISCALL, &::menu::drawLayers>; extern "C" void k3_00AA45A0(x32::Cpu& c) { k3a_00AA45A0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00AA87B0 = &x32::FnT<decltype(&::menu::update)>::adapt<x32::CC_THISCALL, &::menu::update>; extern "C" void k3_00AA87B0(x32::Cpu& c) { k3a_00AA87B0(c); }   // K3 direct target (batch 6: adapter of this module)

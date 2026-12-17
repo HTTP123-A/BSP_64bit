@@ -6,14 +6,6 @@
 
 namespace game::xshared657465m {
 namespace {
-// 657465
-// to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
-void enter_657465(Cpu& c) {
-    using namespace plain;
-    const u32 entry = c.esp;
-    c.esp = entry + 4; return;
-}
-
 // 65BE80
 void HudSupportManagerScreen_SetTrackedUnitTarget(HudSupportManagerScreen* self, Object_3* unit2) {
     if (unit2 && callVirtual<bool>(unit2, 23, {2})) {
@@ -37,7 +29,6 @@ void HudSupportManagerScreen_SetTrackedUnitTarget(HudSupportManagerScreen* self,
 }
 
 x32::Rep rows[] = {
-    {s32(game::exe::fn::shared::fn_657465), "auto_mixed", "sub_657465", enter_657465},
     {EXE_ROW(fn::ai::BSP_HudSupportManagerScreen_SetTrackedUnitTarget), "auto_mixed", "HudSupportManagerScreen_SetTrackedUnitTarget", GAME_MEMBER(HudSupportManagerScreen_SetTrackedUnitTarget)},
 };
 extern "C" const x32::Fn k3a_0065BE80 = GAME_MEMBER(HudSupportManagerScreen_SetTrackedUnitTarget); extern "C" void k3_0065BE80(x32::Cpu& c) { k3a_0065BE80(c); }   // K3 direct target

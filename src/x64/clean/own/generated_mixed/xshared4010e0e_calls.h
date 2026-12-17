@@ -27,9 +27,9 @@ inline s32 function_BF5695(Word ebp_) { return callWith<s32>(game::exe::fn::othe
 inline s32 function_BF56D4(Word ebp_) { return callWith<s32>(game::exe::fn::other::fn_BF56D4, {{&Cpu::ebp, ebp_}}, {}); }
 inline s32 AllocatorExceptionBase_Cleanup(Word self) { return callVia<s32>(k3_00BF6454, game::exe::fn::other::BSP_AllocatorExceptionBase_Cleanup, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
+inline s32 function_BF672C(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF672C, game::exe::fn::other::fn_BF672C, 0, {a1, a2, a3, a4}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 LegacySboString_Erase(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_LegacySboString_Erase, self, {a1, a2}); }
+inline s32 LegacySboString_Erase(Word self, Word a1, Word a2) { return callVia<s32>(k3_004087F0, game::exe::fn::other::BSP_LegacySboString_Erase, self, {a1, a2}); }
 inline s32 LegacySboString_GrowAllocation(Word self, Word a1, Word a2) { return callVia<s32>(k3_004089E0, game::exe::fn::other::BSP_LegacySboString_GrowAllocation, self, {a1, a2}); }
 }
 }

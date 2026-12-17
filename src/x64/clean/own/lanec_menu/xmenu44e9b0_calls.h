@@ -26,12 +26,12 @@ inline s32 STL_PanelSequenceSlotRange_Destroy(Word a1, Word a2) { return callVia
 inline s32 function_44F020(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_0044F020, game::exe::fn::menu::fn_44F020, self, {a1, a2, a3, a4, a5}); }
 inline s32 function_44F1A0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0044F1A0, game::exe::fn::other::fn_44F1A0, self, {a1, a2, a3}); }
 inline s32 STL_PanelSequenceSlotVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0044F6F0, game::exe::fn::other::STL_PanelSequenceSlotVector_InsertN, self, {a1, a2, a3, a4}); }
-inline s32 STL_Tree_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::STL_Tree_ConstructNode_00478B30, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_Tree_ConstructNode(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00478B30, game::exe::fn::other::STL_Tree_ConstructNode_00478B30, self, {a1, a2, a3, a4, a5}); }
 inline s32 TrafficStringPair_Destroy(Word self) { return callVia<s32>(k3_00489D50, game::exe::fn::other::BSP_TrafficStringPair_Destroy, self); }
 inline s32 function_655670(Word self) { return callVia<s32>(k3_00655670, game::exe::fn::ships::fn_655670, self); }
 inline s32 function_662A00() { return callVia<s32>(k3_00662A00, game::exe::fn::ships::fn_662A00, 0); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 Observer_NotifySlot0C(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00696350, game::exe::fn::entity::runsOut, self, edx_, {a1}); }
 }
 }

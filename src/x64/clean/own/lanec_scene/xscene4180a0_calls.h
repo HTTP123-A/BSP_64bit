@@ -10,7 +10,7 @@ constexpr u32 kText_TerrainGrid = game::exe::var::text::TerrainGrid;   // "Terra
 constexpr u32 kText_TerrainGridLayer = game::exe::var::text::TerrainGridLayer;   // "TerrainGridLayer"
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 TerrainGridLayer_Serialize(Word self, Word a1) { return call<s32>(game::exe::fn::ocean::BSP_TerrainGridLayer_Serialize, self, {a1}); }
+inline s32 TerrainGridLayer_Serialize(Word self, Word a1) { return callVia<s32>(k3_0041EF90, game::exe::fn::ocean::BSP_TerrainGridLayer_Serialize, self, {a1}); }
 inline s32 BitCursor_WriteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428F50, game::exe::fn::other::BSP_BitCursor_WriteBits, self, {a1, a2}); }
 inline s32 function_429340(Word self) { return callVia<s32>(k3_00429340, game::exe::fn::other::fn_429340, self); }
 inline s32 function_429390(Word self) { return callVia<s32>(k3_00429390, game::exe::fn::network::fn_429390, self); }

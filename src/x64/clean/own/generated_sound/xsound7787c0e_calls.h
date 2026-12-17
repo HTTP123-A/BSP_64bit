@@ -7,7 +7,7 @@
 namespace game::xsound7787c0e {
 
 namespace exe {
-inline s32 Math_StepTowards(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::math::stepTowards, self, {a1, a2}); }
+inline s32 Math_StepTowards(Word self, Word a1, Word a2) { return callVia<s32>(k3_0042AC60, game::exe::fn::math::stepTowards, self, {a1, a2}); }
 inline s32 VoiceMuteTable_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_007785D0, game::exe::fn::sound::BSP_VoiceMuteTable_Find, self, {a1, a2}); }
 }
 }

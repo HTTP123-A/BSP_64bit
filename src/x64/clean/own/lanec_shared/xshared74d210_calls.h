@@ -14,11 +14,11 @@ inline s32 function_A529D0(Word self, Word a1) { return call<s32>(game::exe::fn:
 inline bool function_A53210(Word self) { return call<bool>(game::exe::fn::other::fn_A53210, self); }
 inline s32 function_A53330(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_A53330, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, self, {a1, a2}); }
 inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428FF0, game::exe::fn::other::BSP_BitCursor_WriteByteBits, self, {a1, a2}); }
 inline s32 BitCursor_WriteOwnedString(Word self, Word a1) { return callVia<s32>(k3_00429AC0, game::exe::fn::other::BSP_BitCursor_WriteOwnedString, self, {a1}); }
-inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_ReadOwnedString, self, {a1}); }
+inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return callVia<s32>(k3_00429F20, game::exe::fn::other::BSP_BitCursor_ReadOwnedString, self, {a1}); }
 inline s32 STL_Vector_Size(Word self) { return callVia<s32>(k3_00750A70, game::exe::fn::other::STL_Vector_Size_00750a70, self); }
 inline s32 STL_allocator_allocate(Word self) { return callVia<s32>(k3_00750F90, game::exe::fn::other::STL_allocator_allocate_00750f90, self); }
 inline s32 STL_inst(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00751240, game::exe::fn::other::STL_inst_00751240, 0, {a1, a2, a3}); }

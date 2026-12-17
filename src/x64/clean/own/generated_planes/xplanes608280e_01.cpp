@@ -524,6 +524,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::PlaneSpawnCamera_OnObjectReleased), "auto_planes", "PlaneSpawnCamera_OnObjectReleased", GAME_MEMBER(PlaneSpawnCamera_OnObjectReleased)},
     {EXE_ROW(fn::planes::HudPlaneSlot_UnregisterObservers), "auto_planes", "HudPlaneSlot_UnregisterObservers", GAME_MEMBER(HudPlaneSlot_UnregisterObservers)},
 };
+extern "C" const x32::Fn k3a_00608280 = GAME_MEMBER(PlaneHudScreen_ApplyViewMode); extern "C" void k3_00608280(x32::Cpu& c) { k3a_00608280(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00608F30 = GAME_MEMBER(HudPlaneScreen_RebuildWidgets); extern "C" void k3_00608F30(x32::Cpu& c) { k3a_00608F30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00608B60 = GAME_MEMBER(PlaneHudScreen_SelectCamera); extern "C" void k3_00608B60(x32::Cpu& c) { k3a_00608B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00608D50 = GAME_MEMBER(PlaneHudScreen_BindPlane); extern "C" void k3_00608D50(x32::Cpu& c) { k3a_00608D50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00608E60 = GAME_MEMBER(HudPlaneScreen_Construct); extern "C" void k3_00608E60(x32::Cpu& c) { k3a_00608E60(c); }   // K3 direct target

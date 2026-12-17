@@ -350,6 +350,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::mainMenu::onPlayMissionPromptResult), "auto_menu", "MainMenu_OnPlayMissionPromptResult", enter_592640},
     {EXE_ROW(fn::script::BSP_MainMenu_UpdateMissionMedal), "auto_menu", "MainMenu_UpdateMissionMedal", GAME_MEMBER(MainMenu_UpdateMissionMedal)},
 };
+extern "C" const x32::Fn k3a_0058BDF0 = GAME_STDCALL(MainMenu_StartSelectedMission); extern "C" void k3_0058BDF0(x32::Cpu& c) { k3a_0058BDF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00588640 = GAME_MEMBER(LegacySboStringPair_Construct); extern "C" void k3_00588640(x32::Cpu& c) { k3a_00588640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005902E0 = GAME_MEMBER(MainMenuScreen_Construct); extern "C" void k3_005902E0(x32::Cpu& c) { k3a_005902E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00590A00 = GAME_MEMBER(MainMenu_FinishAsyncTextRequest); extern "C" void k3_00590A00(x32::Cpu& c) { k3a_00590A00(c); }   // K3 direct target

@@ -16,12 +16,12 @@ inline float function_AEAFA0(Word self, Word a1, Word a2, Word a3) { return call
 inline s32 function_AEB770(Word self, Word a1) { return callVia<s32>(k3_00AEB770, game::exe::fn::scene::fn_AEB770, self, {a1}); }
 inline s32 function_AEB890(Word self) { return callVia<s32>(k3_00AEB890, game::exe::fn::scene::fn_AEB890, self); }
 inline u8 vsub_cross_AEB940(Word self) { return callVia<u8>(k3_00AEB940, game::exe::fn::other::vsub_cross_00aeb940, self); }
-inline bool vsub_clip(Word self, Word a1, Word a2, Word a3) { return call<bool>(game::exe::fn::other::vsub_clip_00aeba00, self, {a1, a2, a3}); }
+inline bool vsub_clip(Word self, Word a1, Word a2, Word a3) { return callVia<bool>(k3_00AEBA00, game::exe::fn::other::vsub_clip_00aeba00, self, {a1, a2, a3}); }
 inline bool function_AEBB90(Word self, Word a1, Word a2, Word a3) { return callVia<bool>(k3_00AEBB90, game::exe::fn::scene::fn_AEBB90, self, {a1, a2, a3}); }
 inline bool vsub_clip_AEBD20(Word self, Word a1, Word a2) { return callVia<bool>(k3_00AEBD20, game::exe::fn::other::vsub_clip_00aebd20, self, {a1, a2}); }
 inline float vsub_ground(Word self, Word a1) { return callFloatVia(k3_00AEBDE0, game::exe::fn::other::vsub_ground_00aebde0, self, {a1}); }
-inline u8 vsub_tile(Word self) { return call<u8>(game::exe::fn::other::vsub_tile_00aec3f0, self); }
-inline u8 vsub_tile_walk(Word self, Word a1) { return call<u8>(game::exe::fn::other::vsub_tile_walk_00aec7c0, self, {a1}); }
-inline Vec3* Float3_LerpRounded(Word self, Word edx_, Word a1, Word a2) { return callRegisters<Vec3*>(game::exe::fn::other::BSP_Float3_LerpRounded, self, edx_, {a1, a2}); }
+inline u8 vsub_tile(Word self) { return callVia<u8>(k3_00AEC3F0, game::exe::fn::other::vsub_tile_00aec3f0, self); }
+inline u8 vsub_tile_walk(Word self, Word a1) { return callVia<u8>(k3_00AEC7C0, game::exe::fn::other::vsub_tile_walk_00aec7c0, self, {a1}); }
+inline Vec3* Float3_LerpRounded(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<Vec3*>(k3_005803E0, game::exe::fn::other::BSP_Float3_LerpRounded, self, edx_, {a1, a2}); }
 }
 }

@@ -219,6 +219,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::GunBot_DefaultSlot14_EmptyName), "auto_ai", "GunBot_DefaultSlot14_EmptyName", GAME_STDCALL(GunBot_DefaultSlot14_EmptyName)},
     {EXE_ROW(fn::ai::GunBot_SetSkillIndex), "auto_ai", "GunBot_SetSkillIndex", GAME_MEMBER(GunBot_SetSkillIndex)},
 };
+extern "C" const x32::Fn k3a_00728000 = GAME_MEMBER(Gun_ClearBotFireTarget); extern "C" void k3_00728000(x32::Cpu& c) { k3a_00728000(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070ED30 = GAME_MEMBER(UnitGroup_ProduceMemberSlots); extern "C" void k3_0070ED30(x32::Cpu& c) { k3a_0070ED30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0070EF30 = GAME_MEMBER(UnitGroup_AddMember); extern "C" void k3_0070EF30(x32::Cpu& c) { k3a_0070EF30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00727F10 = GAME_MEMBER(Gun_SetBotFireTarget); extern "C" void k3_00727F10(x32::Cpu& c) { k3a_00727F10(c); }   // K3 direct target

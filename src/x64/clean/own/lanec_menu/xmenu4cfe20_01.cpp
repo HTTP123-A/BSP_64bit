@@ -427,6 +427,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_8FA220), "lanec_menu", "function_8FA220", GAME_MEMBER(function_8FA220)},
     {EXE_ROW(fn::menu::SubmarineClass_Destruct), "lanec_menu", "SubmarineClass_Destruct", GAME_MEMBER(SubmarineClass_Destruct)},
 };
+extern "C" const x32::Fn k3a_00787B00 = GAME_MEMBER(NetworkPacketStatistics_RecordSent); extern "C" void k3_00787B00(x32::Cpu& c) { k3a_00787B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CFE20 = GAME_STDCALL(STL_xlen_throw); extern "C" void k3_004CFE20(x32::Cpu& c) { k3a_004CFE20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F7D40 = GAME_MEMBER(CommandList_Append); extern "C" void k3_006F7D40(x32::Cpu& c) { k3a_006F7D40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00839960 = GAME_CDECL(STL_UncheckedCopySettingsRecords30); extern "C" void k3_00839960(x32::Cpu& c) { k3a_00839960(c); }   // K3 direct target

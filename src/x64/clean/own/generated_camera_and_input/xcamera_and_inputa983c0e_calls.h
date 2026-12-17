@@ -10,11 +10,11 @@ constexpr u32 kFunction_JoystickObject_DestroyName_Provisional = game::exe::fn::
 constexpr u32 kTable_JoystickInputDevice = game::exe::var::rdata::rdata_D5B7F0;   // table of functions
 inline Ref<Object_17>& g_1090AB0 = global<Ref<Object_17>>(game::exe::var::timer);
 namespace exe {
-inline s32 GamepadForce_DestroyState(Word self) { return call<s32>(game::exe::fn::camera::BSP_GamepadForce_DestroyState, self); }
-inline bool JoystickInputDevice_BindingDown(Word self, Word a1) { return call<bool>(game::exe::fn::camera::BSP_JoystickInputDevice_BindingDown, self, {a1}); }
+inline s32 GamepadForce_DestroyState(Word self) { return callVia<s32>(k3_00A95A80, game::exe::fn::camera::BSP_GamepadForce_DestroyState, self); }
+inline bool JoystickInputDevice_BindingDown(Word self, Word a1) { return callVia<bool>(k3_00A98780, game::exe::fn::camera::BSP_JoystickInputDevice_BindingDown, self, {a1}); }
 inline float JoystickInputDevice_BindingValue(Word self, Word a1) { return callFloatVia(k3_00A98940, game::exe::fn::camera::BSP_JoystickInputDevice_BindingValue, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 }
 }

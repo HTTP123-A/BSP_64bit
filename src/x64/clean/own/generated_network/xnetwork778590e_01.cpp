@@ -197,6 +197,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::sessionMessage::fORMATIONSETConstruct), "auto_network", "SessionMessage_FORMATION_SET_Construct", GAME_MEMBER(SessionMessage_FORMATION_SET_Construct)},
     {EXE_ROW(fn::network::SessionMessage_FORMATION_SET_Read), "auto_network", "SessionMessage_FORMATION_SET_Read", GAME_MEMBER(SessionMessage_FORMATION_SET_Read)},
 };
+extern "C" const x32::Fn k3a_00779FF0 = GAME_STDCALL(SessionMessage_IsPrivilegedKind); extern "C" void k3_00779FF0(x32::Cpu& c) { k3a_00779FF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00778610 = GAME_MEMBER(GamePeerPairs_Construct); extern "C" void k3_00778610(x32::Cpu& c) { k3a_00778610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007789D0 = GAME_STDCALL(function_7789D0); extern "C" void k3_007789D0(x32::Cpu& c) { k3a_007789D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007796F0 = GAME_MEMBER(SessionMessage_ROLEOWNER_Construct); extern "C" void k3_007796F0(x32::Cpu& c) { k3a_007796F0(c); }   // K3 direct target

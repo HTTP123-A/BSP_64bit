@@ -1,0 +1,132 @@
+00412E20	camera_input	TanX87	winner math_geom
+004142E0	math_geom	math_geom xform_point_4142e0	winner hot_math
+00414DB0	auto_save	EntityPose_RefreshWorld	winner hot_pose
+00414F50	math_geom	math_geom rect_contains_414f50	winner scene_places
+00416DD0	auto_ai	AvoidZone_SegmentHit	winner hot_ship_ai
+00419010	math_geom	math_geom interp_419010	winner shared_geometry
+00419260	math_geom	math_geom v2_rcp_length_419260	winner hot_math
+00419260	camera_input	RecipLength2	winner hot_math
+00419440	math_geom	math_geom vec3_length_419440	winner hot_math
+00419510	math_geom	math_geom vec3_normalize_419510	winner hot_math
+0041BAE0	auto_ai	AvoidZoneLayer_CellHeight	winner hot_ship_ai
+00427D10	math_geom	math_geom aabb_include_427d10	winner scene_places
+0042AC60	math_geom	math_geom step_towards_42ac60	winner shared_geometry
+0042B260	math_geom	math_geom normalize_floor_42b260	winner auto_mixed
+0042B2F0	camera_input	Length	winner math_geom
+0042CF10	camera_input	AsinClamped	winner math_geom
+00430020	weapon	weapon TorpedoViewCamera_Step	winner camera64
+00430970	weapon	weapon BombViewCamera_UpdateVelocity	winner camera64
+00430DA0	weapon	weapon BombViewCamera_Step	winner camera64
+00432ED0	physics_port	physics_port ship_captain_cam_update	winner camera64
+00434E50	physics_port	physics_port plane_chase_cam_step	winner camera64
+00438AA0	math_geom	math_geom add_wrapped_438aa0	winner weapon_cpp
+00438B10	guns	guns fn 2 SubWrappedAngle	winner weapon_cpp
+00439820	math_geom	math_geom xform_project_439820	winner scene_places
+00440180	weapon	weapon DeviceClassRegistry_ResizeSlots	winner shared_library
+00467050	math_geom	math_geom rot_from_euler_467050	winner auto_mixed
+004D41A0	weapon	weapon STL_GameStringPayloadTree_EraseRange_N28	winner shared_library
+004F3560	auto_ai	Math_RelativeEqualFloat	winner hot_math
+004F3630	auto_ai	Math_SegmentParameters2D	winner hot_math
+004F3730	math_geom	math_geom segment_crossing_4f3730	winner hot_math
+004F9B30	math_geom	math_geom cross_4f9b30	winner hot_math
+00545E50	anim_cpp	HudWeaponGroup_HoldsKindRole	winner weapon_groups
+00548300	weapon	weapon HudWeaponGroupScreen_UpdateGroupSight	winner weapon_groups
+005484F0	weapon	weapon HudWeaponGroupScreen_Update	winner weapon_groups
+005803E0	camera_input	LerpRounded	winner math_geom
+00605070	math_geom	math_geom wrap_angle_605070	winner shared_geometry
+006AB820	camera_input	InputSettingsPreserveDefaultBindings	winner last46
+006FDED0	weapon	weapon SingleTurningGun_Construct	winner weapon_births
+006FDFC0	weapon	weapon DepthChargeLauncher_Construct	winner weapon_births
+006FE0D0	guns	guns fn 9 MSTGun_Tick	winner weapon_cpp
+0070C210	guns	guns fn 41 FlakProjectile_Detonate	winner weapon_cpp
+0070C370	guns	guns fn 40 FlakProjectile_TickAdvance	winner weapon_cpp
+00727D30	weapon	weapon Gun_AnyBarrelReadyWithin	winner weapon_cpp
+00727E30	guns	guns fn 7 Gun_FireIfReady	winner weapon_cpp
+00728080	weapon	weapon gun_apply_damage_if_enabled	winner weapon_cpp
+007280A0	weapon	weapon Gun_ApplyClearDestroyedFailure	winner weapon_cpp
+007297B0	weapon	weapon Gun_ApplyWreckVisibility	winner weapon_cpp
+00729870	weapon	weapon Gun_ShowOnlyMeshHolder	winner weapon_cpp
+00729A80	weapon	weapon Gun_CanFire	winner weapon_cpp
+00729BC0	weapon	weapon Gun_BotSlotAcceptsTarget	winner weapon_cpp
+00729F10	weapon	weapon Gun_IsOperational	winner weapon_cpp
+0072B2D0	weapon	weapon Gun_UpdateBarrelRecoil	winner weapon_cpp
+0072BF10	weapon	weapon Gun_CreateProjectile	winner weapon_cpp
+0072C170	weapon	weapon Gun_ComputeAimForTarget	winner weapon_cpp
+0072C970	weapon	weapon Gun_TorpedoSwimDepth	winner weapon_cpp
+0072CF00	weapon	weapon Gun_SetBarrelReloadTimer	winner weapon_cpp
+0072D130	guns	guns fn 5 Gun_FixedStepTick	winner weapon_cpp
+0072D2C0	weapon	weapon Gun_SetTriggerHeld	winner weapon_cpp
+0072D520	weapon	weapon Gun_RearmBarrel	winner weapon_cpp
+0072DD20	weapon	weapon Gun_PlatformMountFrame	winner weapon_cpp
+0072F830	weapon	weapon Gun_SpawnShotAndEffects	winner weapon_cpp
+00730160	guns	guns fn 20 BSP_Gun_Fire	winner weapon_cpp
+00731AE0	weapon	weapon GunShotCommand_ReadAndCreate	winner weapon_cpp
+0078CF20	auto_ocean	GameWorld_SampleWaterHeight	winner hot_math
+007BB620	math_geom	math_geom max_basis_len2_7bb620	winner hot_math
+007C1180	math_geom	math_geom sphere_xform_7c1180	winner hot_math
+007C6F50	physics_port	physics_port plane_detach_keep_world	winner planes_steps
+007F5FC0	weapon	weapon GunPlatform_AnglesInTraverseWindow	winner weapon_cpp
+007F60A0	weapon	weapon GunPlatform_AnglesInFireWindow	winner weapon_cpp
+0080A000	weapon	weapon Rocket_AirStep	winner missile_flight
+00835F60	weapon	weapon WeaponDirector_ReleaseInvalidFireTarget	winner weapon_director
+0084C430	ballistic	ballistic hit test	winner weapon_cpp
+0084C5B0	guns	guns fn 6 TurningGun_FixedStep	winner weapon_cpp
+00856BB0	weapon	weapon TorpedoProjectile_Steer	winner weapon_cpp
+00857480	ballistic	ballistic torpedo	winner weapon_cpp
+00859550	weapon	weapon TurningGun_ApplyAnglesToNodes	winner weapon_cpp
+00859920	weapon	weapon TurningGun_CommitStepAngles	winner weapon_cpp
+00859B10	weapon	weapon TurningGun_WriteSnapshotFields	winner weapon_cpp
+0085A270	guns	guns fn 11 TurningGun_Update	winner weapon_cpp
+0085A830	weapon	weapon TurningGun_CanFire	winner weapon_cpp
+0085A8B0	weapon	weapon TurningGun_CanReachAngles	winner weapon_cpp
+0085ABA0	weapon	weapon TurningGun_SetTargetAngles	winner weapon_cpp
+0085AD80	guns	guns fn 10 TurningGun_StepAim	winner weapon_cpp
+0085DAD0	math_geom	math_geom ortho_from_yz_85dad0	winner auto_scene
+0085DC80	math_geom	math_geom ortho_basis_85dc80	winner auto_mixed
+00864680	scene_lod	UnitGunneryVisibility_TraceLineOfSight	winner weapon
+00864FE0	weapon	weapon UnitGunneryAi_Tick	winner auto_ai
+008FBB00	guns	guns fn 31 SolveInterceptPoint	winner weapon_cpp
+008FBCE0	auto_ai	GunBot_IdleRestTimer	winner hot_ship_ai
+008FEF40	gunbot	gunbot	winner weapon_cpp
+008FFA20	weapon	weapon GunBot_TurretAimAndFireTick	winner weapon_cpp
+008FFF20	weapon	weapon GunBot_HeadingAimTick	winner weapon_cpp
+00901C20	guns	guns fn 32 InterceptSolution	winner weapon_cpp
+0092D300	unit_entity	UnitController_ApproachAxialSpeed	winner ship_hydro
+0092D730	unit_entity	UnitController_GetBodyAxisSpeed	winner ship_turning
+00954210	weapon	weapon Unit_GunAimMessageAcceptsDevice	winner weapon_groups
+009542B0	weapon	weapon Unit_HasWeaponGroup	winner weapon_groups
+00955630	weapon	weapon Gun_SolveGravityArc	winner weapon_cpp
+00959C20	weapon	weapon Unit_ApplyGunAimMessage	winner weapon_groups
+009C3EA0	weapon	weapon DiveBombApproach_Construct (gom 0x9C3F5D)	winner auto_weapons
+009D4850	a3tasks	torpedo_arm_9D4850	winner weapon
+009D5AE0	physics_port	physics_port shipai_any_positive_ahead	winner ai_ships
+009DBBC0	auto_ai	LinkedList_ElementAt	winner hot_ship_ai
+009E0270	auto_ai	ShipAi_HullPreStep	winner hot_ship_ai
+009E6E80	physics_port	physics_port shipai_approach_choose_standoff	winner ai_ships
+009EAFC0	auto_ai	ShipAi_NeighbourAvoidBoxRefresh	winner hot_ship_ai
+009EB660	auto_ai	ShipAi_ScanObstacleSector	winner hot_ship_ai
+009ED6B0	hot_ship_ai	controlsStep	winner auto_ai
+009F0EA0	auto_ai	ShipAi_NeighbourListRefresh	winner hot_ship_ai
+009F1420	auto_ai	ShipAi_BrainPrePass	winner hot_ship_ai
+009F52F0	aiplanner	at_switchallowed_9f52f0	winner gunbot
+00AE9D80	scene_terrain_tree	walk	winner hot_math
+00AF0990	last46	last46 GraphicsSingleton_00f8c278_Get	winner auto_scene
+00B62D10	camera_input	Vec4Transform	winner physics_port
+00B63B30	math_geom	math_geom invert_ortho_scaled_b63b30	winner auto_camera_and_input
+00B64640	camera_input	MatRotX	winner math_geom
+00B646E0	camera_input	MatRotY	winner math_geom
+00B64780	math_geom	math_geom rot_z_b64780	winner auto_mixed
+00B651E0	physics_port	physics_port planeset_classify_sphere	winner hot_math
+00B6D4D0	math_geom	math_geom compose_affine_b6d4d0	winner hot_math
+00B6DA30	math_geom	math_geom invalidate_desc_b6da30	winner hot_pose
+00B6DB10	math_geom	math_geom set_local_b6db10	winner scene_places
+00B6DB70	math_geom	math_geom refresh_world_b6db70	winner hot_math
+00B6DBC0	last46	last46 Transform_InvalidateBoundsAndNotifyGroup	winner scene_places
+00B6DBE0	last46	last46 Transform_NotifyWorldChanged	winner scene_places
+00B6DC50	last46	last46 Node_GetPointLights	winner scene_simple
+00B6E7E0	math_geom	math_geom derive_local_b6e7e0	winner scene_places
+00B73C60	last46	last46 Geometry_AppendDrawSection	winner scene_mesh
+00B73E60	anim_cpp	MeshObject_Destroy	winner scene_mesh
+00B73F50	anim_cpp	Mesh_CopyCloneState	winner scene_mesh
+00C43EA0	auto_mixed	function_C43EA0	winner hot_pose
+00874DE0	game_world	FixedStepCallbackList_Run	winner missile_flight

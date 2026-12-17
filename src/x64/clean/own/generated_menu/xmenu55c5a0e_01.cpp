@@ -622,3 +622,4 @@ extern "C" const x32::Fn k3a_0057BEC0 = GAME_STDCALL(LoadingScreen_ReportProgres
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00565D80 = &::game::xmenu55c5a0e::enter_565D80; extern "C" void k3_00565D80(x32::Cpu& c) { k3a_00565D80(c); }   // K3 direct target (batch 6: adapter of this module)

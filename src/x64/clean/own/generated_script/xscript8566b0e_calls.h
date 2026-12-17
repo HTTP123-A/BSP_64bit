@@ -53,24 +53,24 @@ constexpr u32 kText_tr_glow_add_dds = game::exe::var::text::tr_glow_add_dds;   /
 inline Ref<TextureAtlas>& g_F8C26C = global<Ref<TextureAtlas>>(game::exe::var::effects::atlas);
 inline Ref<Object_15>& g_F8D394 = global<Ref<Object_15>>(game::exe::var::mission::renderer);
 namespace exe {
-inline LuaObject* TextureAtlas_FindItem(Word self, Word a1) { return call<LuaObject*>(game::exe::fn::effects::findPicture, self, {a1}); }
+inline LuaObject* TextureAtlas_FindItem(Word self, Word a1) { return callVia<LuaObject*>(k3_00AEFB20, game::exe::fn::effects::findPicture, self, {a1}); }
 inline s32 ParticleTexture_CountFrames(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::render::BSP_ParticleTexture_CountFrames, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 ParticleTexture_ConstructFrameName(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00AF3B50, game::exe::fn::render::BSP_ParticleTexture_ConstructFrameName, self, edx_, {a1}); }
 inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
 inline bool LuaObject_IsString(Word self) { return callVia<bool>(k3_00B660A0, game::exe::fn::script::BSP_LuaObject_IsString, self); }
 inline bool LuaObject_GetBoolean(Word self) { return callVia<bool>(k3_00B66250, game::exe::fn::mission::yesNo, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }
 inline ParticleTexture* LuaObject_GetString(Word self) { return callVia<ParticleTexture*>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline bool LuaReference_GetBooleanOrDefault(Word self, Word a1) { return callVia<bool>(k3_00B662F0, game::exe::fn::script::BSP_LuaReference_GetBooleanOrDefault, self, {a1}); }
 inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
 inline LuaObject* LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia<LuaObject*>(k3_00B66380, game::exe::fn::luaReference::getIntegerOrDefault, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
-inline LuaObject* LuaObject_ReadPackedBgra(Word self, Word a1) { return call<LuaObject*>(game::exe::fn::script::BSP_LuaObject_ReadPackedBgra, self, {a1}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaObject_ReadPackedBgra(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67F10, game::exe::fn::script::BSP_LuaObject_ReadPackedBgra, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline Ref<LuaObject>* operator_new(Word a1) { return call<Ref<LuaObject>*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline LuaObject* NativeString_Assign(Word self, Word a1) { return callVia<LuaObject*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 BombClass_ReadLuaFields(Word self, Word a1) { return callVia<s32>(k3_006E1BE0, game::exe::fn::weapons::BSP_BombClass_ReadLuaFields, self, {a1}); }
 inline s32 EffectComponent_ReadLuaBase(Word self, Word a1) { return callVia<s32>(k3_00868BF0, game::exe::fn::script::BSP_EffectComponent_ReadLuaBase, self, {a1}); }

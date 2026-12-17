@@ -15,7 +15,7 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); 
 inline s32 ArchiveReaderRef_Destroy(Word self) { return callVia<s32>(k3_00410630, game::exe::fn::files::BSP_ArchiveReaderRef_Destroy, self); }
 inline s32 SaveReader_ReadObserverRef(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_006CF0A0, game::exe::fn::other::BSP_SaveReader_ReadObserverRef, self, edx_, {a1, a2}); }
 inline s32 BombProjectile_CommitStepPose(Word self) { return callVia<s32>(k3_006E1010, game::exe::fn::weapons::BSP_BombProjectile_CommitStepPose, self); }
-inline s32 BombProjectile_PlaceStepPose(Word self, Word a1) { return call<s32>(game::exe::fn::weapons::BSP_BombProjectile_PlaceStepPose, self, {a1}); }
+inline s32 BombProjectile_PlaceStepPose(Word self, Word a1) { return callVia<s32>(k3_006E1060, game::exe::fn::weapons::BSP_BombProjectile_PlaceStepPose, self, {a1}); }
 inline s32 BulletClass_ResolveLinkedClass(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::weapons::BSP_BulletClass_ResolveLinkedClass, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

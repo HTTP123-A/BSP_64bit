@@ -1,6 +1,7 @@
 // xmenu98d5c0t_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu98d5c0t_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu98d5c0t {
@@ -151,3 +152,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0098D5C0 = &::game::xmenu98d5c0t::enter_98D5C0; extern "C" void k3_0098D5C0(x32::Cpu& c) { k3a_0098D5C0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -627,3 +627,4 @@ extern "C" const x32::Fn k3a_007A6B40 = GAME_MEMBER(MovCam_SetHandModeTargeted);
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007A6710 = &::game::xcamera_and_input7a4590e::enter_7A6710; extern "C" void k3_007A6710(x32::Cpu& c) { k3a_007A6710(c); }   // K3 direct target (batch 6: adapter of this module)

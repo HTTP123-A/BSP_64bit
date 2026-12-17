@@ -702,3 +702,4 @@ extern "C" const x32::Fn k3a_00B106C0 = GAME_MEMBER(MaterialDiagnosticsRecord_In
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A6B9F0 = &::game::xscripta69580::enter_A6B9F0; extern "C" void k3_00A6B9F0(x32::Cpu& c) { k3a_00A6B9F0(c); }   // K3 direct target (batch 6: adapter of this module)

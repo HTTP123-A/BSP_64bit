@@ -19,7 +19,7 @@ void giveUpRole(void* unit) { if (unit) call(::game::exe::fn::message::sendRole,
 // ---- limbo: the player waits for a new unit
 void limboExit(Screen* s) { field<u32>(s, 0x14) = 0; }
 void limboUpdate(Screen* s, float seconds) {
-    call(game::exe::fn::limbo::askReturnKey, s);                                                    // asks for the key that brings him back
+    callVia<u32>(k3_00565D80, game::exe::fn::limbo::askReturnKey, s);                                                    // asks for the key that brings him back
     float& left = field<float>(s, 0x18);
     if (!(left > 0)) return;
     left -= seconds;
@@ -29,7 +29,7 @@ void limboUpdate(Screen* s, float seconds) {
 }
 void limboShowMessage(Screen* s) {
     if (!s->isShown) return;
-    auto* config = call<u8*>(game::exe::fn::score::settings, 0);
+    auto* config = callVia<u8*>(k3_00432650, game::exe::fn::score::settings, 0);
     const char* text = field<Ref<char>>(config, 0xCC).get();
     if (!text) text = &global<char>(game::exe::var::strings::limboMessage);
     setTextAt(at(s, 0xC), text);
@@ -100,7 +100,7 @@ void binocularsBind(Binoculars* s, u8* unit) {
     s->hasAngles = 0;
 }
 void groupViewExit(Screen* s) {
-    call(game::exe::fn::weaponGroups::leaveView, s);
+    callVia<u32>(k3_005464E0, game::exe::fn::weaponGroups::leaveView, s);
     show(at(s, 0x58), false);
     field<u8>(s, 0xD4) = 0;
 }
@@ -184,17 +184,17 @@ void supportDeleteClones(Screen* s) {
 void powerupRefreshIfShown(void*) {
     if (!hud()) return;
     Screen* s = hudScreen(kPowerups);
-    if (s->isShown) call(game::exe::fn::powerups::refresh, s);
+    if (s->isShown) callVia<u32>(k3_0061B0F0, game::exe::fn::powerups::refresh, s);
 }
 void powerupUse(void* manager, u8* item) {                                // by the local player
     const s32 side = ofGame<s32>(0x18EC);
     const u32 target = callVia<u32>(k3_008E45D0, game::exe::fn::powerups::targetOf, manager, {field<u32>(item, 4)});
-    call(game::exe::fn::powerups::use, manager, {item, side, target});
+    callVia<u32>(k3_008EADA0, game::exe::fn::powerups::use, manager, {item, side, target});
 }
 
 // ---- black bars of a film
 struct FilmBars : Screen { u8 isOn, isMoving, gap0A[2]; float height; GAP(10, 1C); float full; };
-void hideInfo() { call(game::exe::fn::support::hide, hudScreen(kSupport)); call(game::exe::fn::powerups::hide, hudScreen(kPowerups)); }
+void hideInfo() { callVia<u32>(k3_00652B60, game::exe::fn::support::hide, hudScreen(kSupport)); callVia<u32>(k3_00611BF0, game::exe::fn::powerups::hide, hudScreen(kPowerups)); }
 void barsShow(FilmBars* s) {
     hideInfo();
     s->isMoving = 0;
@@ -214,14 +214,14 @@ void barsShowAtOnce(FilmBars* s) {
 }
 u32 movieCamera(u8* s) {
     if (!field<u8>(s, 0x20)) callVia<u32>(k3_005CD1A0, game::exe::fn::movieCamera::follow, s, {controlledUnit()});
-    call(game::exe::fn::movieCamera::make, s);                                                    // makes the camera
+    callVia<u32>(k3_005CC170, game::exe::fn::movieCamera::make, s);                                                    // makes the camera
     return field<u32>(s, 0x1C);
 }
 void movieCameraDebugEnter(Screen*) {
     setInputContext(3, 0);
     if (!ofGame<u32>(0x19FC)) return;
-    call(game::exe::fn::camera::setValue1C4, ofGame<Ref<void>>(0x19FC).get(), {global<float>(game::exe::var::settings::debugCameraValue)});
-    call(game::exe::fn::camera::setValue1D4, ofGame<Ref<void>>(0x19FC).get(), {2.0f});
+    callVia<u32>(k3_00B6FBB0, game::exe::fn::camera::setValue1C4, ofGame<Ref<void>>(0x19FC).get(), {global<float>(game::exe::var::settings::debugCameraValue)});
+    callVia<u32>(k3_00B6FBF0, game::exe::fn::camera::setValue1D4, ofGame<Ref<void>>(0x19FC).get(), {2.0f});
 }
 
 // ---- InGameInterface itself
@@ -252,7 +252,7 @@ void rootSetInterface(HudRoot* s, u32 interface, void* watched) {
     if (watched) observe(&s->observer, watched);
 }
 void rootPushInterface(void*) {                                           // the view of the controlled unit
-    call(game::exe::fn::hud::pushScreen54, hudScreen(0x54));
+    callVia<u32>(k3_0059DA80, game::exe::fn::hud::pushScreen54, hudScreen(0x54));
     callVia<u32>(k3_005251C0, game::exe::fn::unitPick::push, hudScreen(kUnitPick));
     const u32 argument = callVirtual(controlledUnit(), 80);
     openScreen(hud(), 0x20, argument);
@@ -261,7 +261,7 @@ void rootEnsureSelectable(u8* s) {                                        // in 
     if (!theGame()) return;
     const u8* player = ofGame<Ref<u8>>(0x18CC + 4 * ofGame<u32>(0x18EC)).get();
     if (!player || player[0x19] || !controlledUnit() || !isNetworkGame()) return;
-    if (!callRegisters<bool>(game::exe::fn::entity::isSelectable, controlledUnit(), ofGame<u32>(0x18EC), {1})) callVia<u32>(k3_006485A0, game::exe::fn::inGameHudRoot::forceSelectUnit, s);   // fastcall: ecx unit, edx player index (exe 64893C); K3 on 6485A0 only
+    if (!callRegistersVia<bool>(k3_00645060, game::exe::fn::entity::isSelectable, controlledUnit(), ofGame<u32>(0x18EC), {1})) callVia<u32>(k3_006485A0, game::exe::fn::inGameHudRoot::forceSelectUnit, s);   // fastcall: ecx unit, edx player index (exe 64893C); K3 on 6485A0 only
 }
 Widget* controlled(void*) { return controlledUnit(); }
 
@@ -289,7 +289,7 @@ void pauseResume(Screen* s) {
     call(::game::exe::fn::game::setPause, theGame(), {0});
     soundRequests()[0x1A] = 1;
     s->isWanted = 0;
-    callRegisters(game::exe::fn::screens::restoreLevel, 3, game::exe::var::screens::savedList);                                 // the screens that were there before
+    callRegistersVia<u32>(k3_004F8390, game::exe::fn::screens::restoreLevel, 3, game::exe::var::screens::savedList);                                 // the screens that were there before
     call(::game::exe::fn::gui::setMenuInput, theGame(), {3, game::exe::var::screens::savedInput});
 }
 void pauseOpen(Screen* s) {
@@ -299,7 +299,7 @@ void pauseOpen(Screen* s) {
     callVia<u32>(k3_004F81D0, game::exe::fn::screenList::assign, game::exe::var::screens::savedList, {game::exe::var::screens::level3List});
     callVia<u32>(k3_004D3740, game::exe::fn::byteList::assign, game::exe::var::screens::savedInput, {&ofGame<u8>(0x590)});
 }
-void pauseExit(Screen*) { call(game::exe::fn::pause::leave, 0); }
+void pauseExit(Screen*) { callVia<u32>(k3_004C9680, game::exe::fn::pause::leave, 0); }
 void networkPauseStoreRow(Screen*, u32, Widget* list) { global<s32>(game::exe::var::pause::networkRow) = selectedRow(list); }
 void networkPauseExit(Screen* s) {
     field<u8>(s, 0x1C) = 1;
@@ -312,19 +312,19 @@ void tacticalSheetExit(Screen*) {                                         // hid
     help->isWanted = help->isShown = 0;
     commitVisibility(help);
 }
-void tacticalSheetUpdate(Screen* s, float) { if (actionRepeats(0x4A) || actionRepeats(0x4B)) call(game::exe::fn::tacticalSheet::turnPage, s); }
+void tacticalSheetUpdate(Screen* s, float) { if (actionRepeats(0x4A) || actionRepeats(0x4B)) callVia<u32>(k3_0067AFD0, game::exe::fn::tacticalSheet::turnPage, s); }
 void queueSelection(Screen* s, float a, float b) { field<float>(s, 0x40) = a; field<float>(s, 0x44) = b; field<u8>(s, 0x48) = 1; }
 s32 scoringSelfManaged(const Screen*) { return !isNetworkGame(); }
 template <u32 FUNCTION> void partCalls(u8* part, u32, u32) { call(FUNCTION, part - 8); }                                              // a list tells its screen
-void powerupListChanged(u8* part, u32) { call(game::exe::fn::powerups::refresh, part - 8); }
+void powerupListChanged(u8* part, u32) { callVia<u32>(k3_0061B0F0, game::exe::fn::powerups::refresh, part - 8); }
 
 // ---- the picture that covers everything while the game loads
 void waitEnter(Screen* s) {
     callRegistersVia<u32>(k3_00A94C50, game::exe::fn::input::setPadShaking, 0, 0);                                        // no shaking game pads
     call(exe::fn::input::update, input(), {0.0f});
     field<float>(s, 0x10) = -1;
-    call(game::exe::fn::guiManager::resetScreens, guiManager());
-    call(game::exe::fn::guiManager::setEnabled, guiManager(), {0});
+    callVia<u32>(k3_00AA0F70, game::exe::fn::guiManager::resetScreens, guiManager());
+    callVia<u32>(k3_00AA0E00, game::exe::fn::guiManager::setEnabled, guiManager(), {0});
 }
 void waitExit(Screen* s) { callRegistersVia<u32>(k3_00A94C50, game::exe::fn::input::setPadShaking, global<u8>(game::exe::var::settings::padShaking) == 0, 0); show(at(s, 0xC), false); }
 void waitUpdate(Screen* s, float) {                                       // remembers when the first picture was shown
@@ -333,7 +333,7 @@ void waitUpdate(Screen* s, float) {                                       // rem
     field<float>(s, 0x10) = static_cast<float>(static_cast<double>(clock->ticks) / static_cast<double>(clock->perSecond));
 }
 void waitHide(Screen* s) {
-    call(game::exe::fn::gui::resetRenderCommandQueue, guiManager());
+    callVia<u32>(k3_00AA2B80, game::exe::fn::gui::resetRenderCommandQueue, guiManager());
     if (s->isShown) exit(s);
     s->isWanted = s->isShown = 0;
     commitVisibility(s);
@@ -343,7 +343,7 @@ void waitShow(Screen* s, bool withPicture) {                              // a s
     show(at(s, 0xC), withPicture);
     void* manager = guiManager();
     const u32 worker = field<u32>(s, 8);
-    call(game::exe::fn::gui::addWorker, manager, {worker, game::exe::fn::hud::waitWorker, worker, 0x19});
+    callVia<u32>(k3_00AA4040, game::exe::fn::gui::addWorker, manager, {worker, game::exe::fn::hud::waitWorker, worker, 0x19});
 }
 
 x32::Rep rows[] = {
@@ -433,6 +433,7 @@ x32::Rep rows[] = {
     MENU_ROW(0x60D3E0, waitHide),
     MENU_ROW(0x60D6E0, waitShow),
 };
+extern "C" const x32::Fn k3a_00652B60 = (game::entryOf<x32::CC_THISCALL, &showAll<false, 0x16C>>()); extern "C" void k3_00652B60(x32::Cpu& c) { k3a_00652B60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00519020 = (game::entryOf<x32::CC_THISCALL, &pulseParts>()); extern "C" void k3_00519020(x32::Cpu& c) { k3a_00519020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005191B0 = (game::entryOf<x32::CC_THISCALL, &pilotUpdate>()); extern "C" void k3_005191B0(x32::Cpu& c) { k3a_005191B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0051E730 = (game::entryOf<x32::CC_THISCALL, &binocularsBind>()); extern "C" void k3_0051E730(x32::Cpu& c) { k3a_0051E730(c); }   // K3 direct target

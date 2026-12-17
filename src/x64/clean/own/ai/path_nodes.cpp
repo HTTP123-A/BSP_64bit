@@ -179,6 +179,7 @@ x32::Rep rows[] = {
     {0x9D9D40, "ai_ships", "clearPlan", GAME_MEMBER(clearPlan)},
     {0x9D9DE0, "ai_ships", "corridorChanged", GAME_MEMBER(corridorChanged)},
 };
+extern "C" const x32::Fn k3a_009D92E0 = GAME_MEMBER(linkOther); extern "C" void k3_009D92E0(x32::Cpu& c) { k3a_009D92E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D58F0 = GAME_MEMBER(findCornerRecord); extern "C" void k3_009D58F0(x32::Cpu& c) { k3a_009D58F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D5A20 = GAME_MEMBER(isComplete); extern "C" void k3_009D5A20(x32::Cpu& c) { k3a_009D5A20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009D9550 = GAME_MEMBER(keepBestWay); extern "C" void k3_009D9550(x32::Cpu& c) { k3a_009D9550(c); }   // K3 direct target

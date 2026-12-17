@@ -609,6 +609,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::GameRecord_00ce78fc_Construct), "auto_mission", "GameRecord_00ce78fc_Construct", GAME_MEMBER(GameRecord_00ce78fc_Construct)},
     {s32(game::exe::fn::other::BSP_Game_ReassignUnitsOnPlayerDrop), "auto_mission", "Game_ReassignUnitsOnPlayerDrop", enter_4D56E0},
 };
+extern "C" const x32::Fn k3a_004C9A70 = GAME_MEMBER(Game_OnInitTitle); extern "C" void k3_004C9A70(x32::Cpu& c) { k3a_004C9A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C5E00 = GAME_MEMBER(StorageManager_GetNewestSlotName); extern "C" void k3_004C5E00(x32::Cpu& c) { k3a_004C5E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CA120 = GAME_MEMBER(Game_ShowHighLatencyWarning); extern "C" void k3_004CA120(x32::Cpu& c) { k3a_004CA120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CEAD0 = GAME_STDCALL(function_4CEAD0); extern "C" void k3_004CEAD0(x32::Cpu& c) { k3a_004CEAD0(c); }   // K3 direct target
@@ -617,3 +618,4 @@ extern "C" const x32::Fn k3a_004D3040 = GAME_STDCALL(Game_CreateEnumRegistryAndU
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004D56E0 = &::game::xmission4c5e00e::enter_4D56E0; extern "C" void k3_004D56E0(x32::Cpu& c) { k3a_004D56E0(c); }   // K3 direct target (batch 6: adapter of this module)

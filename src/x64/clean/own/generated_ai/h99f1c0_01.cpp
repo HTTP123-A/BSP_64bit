@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h99f1c0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h99f1c0 {
 namespace {
@@ -841,6 +842,7 @@ void PilotBot_AvoidTerrain(PilotBot* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_PilotBot_AvoidTerrain), "auto_ai", "PilotBot_AvoidTerrain", GAME_MEMBER(PilotBot_AvoidTerrain)},
 };
+// k3_0099F1C0 moved to ai/ship_avoidance.cpp (17/12 lane A: lane E2 made that row the winner, auto text pinned off; was K3_BYPASS)
 const bool installed = install(rows);
 }  // namespace
 }

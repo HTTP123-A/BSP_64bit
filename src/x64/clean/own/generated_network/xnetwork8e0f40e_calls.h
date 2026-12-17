@@ -22,7 +22,7 @@ inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return callVia
 inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004293F0, game::exe::fn::reader::float32, self, {a1, a2, a3, a4, a5}); }
 inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004295C0, game::exe::fn::other::BSP_BitCursor_WriteNumericFloat, self, {a1, a2, a3, a4, a5}); }
 inline s32 BitCursor_WriteOwnedString(Word self, Word a1) { return callVia<s32>(k3_00429AC0, game::exe::fn::other::BSP_BitCursor_WriteOwnedString, self, {a1}); }
-inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_BitCursor_ReadOwnedString, self, {a1}); }
+inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return callVia<s32>(k3_00429F20, game::exe::fn::other::BSP_BitCursor_ReadOwnedString, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline Object_8* STL_PointerList_AllocateSentinel() { return callVia<Object_8*>(k3_008DB560, game::exe::fn::other::STL_PointerList_AllocateSentinel_008db560, 0); }
 inline s32 STL_PointerList_Destroy(Word self) { return callVia<s32>(k3_008DB580, game::exe::fn::other::STL_PointerList_Destroy_008db580, self); }

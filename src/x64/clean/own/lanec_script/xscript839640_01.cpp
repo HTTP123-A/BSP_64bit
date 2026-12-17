@@ -497,6 +497,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::PlaneSquadronCommandBlock_AllowsCategory24), "lanec_script", "PlaneSquadronCommandBlock_AllowsCategory24", GAME_STDCALL(PlaneSquadronCommandBlock_AllowsCategory24)},
     {EXE_ROW(fn::script::PlaneSquadronCommandBlock_Step), "lanec_script", "PlaneSquadronCommandBlock_Step", GAME_MEMBER(PlaneSquadronCommandBlock_Step)},
 };
+extern "C" const x32::Fn k3a_00847480 = GAME_CDECL(STL_CopyBackwardShipyardSlots); extern "C" void k3_00847480(x32::Cpu& c) { k3a_00847480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00839640 = GAME_CDECL(STL_CopyBackwardSettingsKeyedStrings); extern "C" void k3_00839640(x32::Cpu& c) { k3a_00839640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008473F0 = GAME_CDECL(STL_CopyShipyardSlots); extern "C" void k3_008473F0(x32::Cpu& c) { k3a_008473F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00847E20 = GAME_CDECL(STL_UncheckedCopyShipyardSlots); extern "C" void k3_00847E20(x32::Cpu& c) { k3a_00847E20(c); }   // K3 direct target

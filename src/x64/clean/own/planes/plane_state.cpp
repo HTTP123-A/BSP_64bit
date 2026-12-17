@@ -26,8 +26,8 @@ bool fliesOrStands(const Plane* p) {
 }
 bool isCockpitShown(const Plane* p) { return p->isCockpitShown != 0; }
 Squadron* squadronOf(const Plane* p) { return p->squadron.get(); }
-bool isDown(const Plane* p) {                                                // ? can be given up or sent out again
-    if (isSteeredFromElsewhere(p)) return p->isDownElsewhere != 0;
+u8 isDown(const Plane* p) {                                                  // ? can be given up or sent out again
+    if (isSteeredFromElsewhere(p)) return p->isDownElsewhere;               // the exe hands on the byte as it is (7BC5B6)
     if ((p->state != kFlying && p->state != kUnderPlayer && p->state != kTakingOffOrLanding) || p->launchDelay > 0.0f) return false;
     if (at<float>(p, 0x150) <= 0.0f) return true;
     const s32 player = at<s32>(p, 0x1AC);
@@ -291,6 +291,7 @@ x32::Rep rows[] = {
     {0x7C2090, "planes_state", "requestShown", GAME_MEMBER(requestShown)},
     {0x7C2130, "planes_state", "requestStowed", GAME_MEMBER(requestStowed)},
 };
+extern "C" const x32::Fn k3a_007C1430 = GAME_MEMBER(setState); extern "C" void k3_007C1430(x32::Cpu& c) { k3a_007C1430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B8CE0 = GAME_MEMBER(setGearMode); extern "C" void k3_007B8CE0(x32::Cpu& c) { k3a_007B8CE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007B96C0 = GAME_MEMBER(enterHangar); extern "C" void k3_007B96C0(x32::Cpu& c) { k3a_007B96C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007BAC80 = GAME_MEMBER(hideNode); extern "C" void k3_007BAC80(x32::Cpu& c) { k3a_007BAC80(c); }   // K3 direct target

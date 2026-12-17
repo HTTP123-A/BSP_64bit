@@ -526,6 +526,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::NetworkConsoleSend_TickLatencyEstimates), "auto_network", "NetworkConsoleSend_TickLatencyEstimates", GAME_MEMBER(NetworkConsoleSend_TickLatencyEstimates)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSend_RegisterSocket), "auto_network", "NetworkConsoleSend_RegisterSocket", GAME_MEMBER(NetworkConsoleSend_RegisterSocket)},
 };
+extern "C" const x32::Fn k3a_00A3ADF0 = GAME_MEMBER(NetworkConsoleChannel_RequestDisconnect); extern "C" void k3_00A3ADF0(x32::Cpu& c) { k3a_00A3ADF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3AEF0 = GAME_MEMBER(NetworkConsoleChannel_EstimateLatency); extern "C" void k3_00A3AEF0(x32::Cpu& c) { k3a_00A3AEF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3B420 = GAME_MEMBER(NetworkConsoleChannel_ProcessAcks); extern "C" void k3_00A3B420(x32::Cpu& c) { k3a_00A3B420(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3B7F0 = GAME_MEMBER(NetworkConsoleSend_RegisterSocket); extern "C" void k3_00A3B7F0(x32::Cpu& c) { k3a_00A3B7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3AD10 = GAME_MEMBER(NetworkConsoleChannel_Reset); extern "C" void k3_00A3AD10(x32::Cpu& c) { k3a_00A3AD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3B150 = GAME_MEMBER(NetworkConsoleChannel_ReturnQueuesAndReset); extern "C" void k3_00A3B150(x32::Cpu& c) { k3a_00A3B150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3B210 = GAME_MEMBER(NetworkConsoleChannel_QueuePacket); extern "C" void k3_00A3B210(x32::Cpu& c) { k3a_00A3B210(c); }   // K3 direct target

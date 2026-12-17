@@ -1843,9 +1843,1414 @@ atA30FE2:
     c.esp = entry + 8; return;
 }
 
+
+// 931610 std::vector<72-byte element>::resize(n, value by value): the typed text (lanec_shared/xmenu41c4d0_01.cpp) took the value's address from
+// argumentObject (cpu().esp at the time of the call), not the stack slot the exe passes (entry + 8): 747900/92FEC0 returned another pointer (gate 17.12).
+void enter_931610(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    esi = ecx;
+    ecx = memory<u32>(esi + 4);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word10 = edi;
+    if (!zero) goto at931621;
+    eax = 0;
+    goto at931637;
+at931621:
+    edx = memory<u32>(esi + 8);
+    edx -= ecx;
+    eax = 0x38E38E39u;
+    { const int64_t product = int64_t(s32(eax)) * s32(edx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 4);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+at931637:
+    ebx = arg1;
+    if (eax >= ebx) goto at931681;
+    if (ecx != 0) goto at931647;
+    edi = 0;
+    goto at93165D;
+at931647:
+    edx = memory<u32>(esi + 8);
+    edx -= ecx;
+    eax = 0x38E38E39u;
+    { const int64_t product = int64_t(s32(eax)) * s32(edx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 4);
+    edi = edx;
+    edi = edi >> 31;
+    edi += edx;
+at93165D:
+    ebp = memory<u32>(esi + 8);
+    if (ecx <= ebp) goto at931669;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::physics::fn_931610 + 0x59);  // LIBCRT_unmatched_00bf6713
+at931669:
+    eax = entry + 8;
+    word14 = eax;
+    ebx -= edi;
+    word18 = ebx;
+    word1C = ebp;
+    word20 = esi;
+    ecx = esi;
+    enter(c, entry - 0x20, game::exe::fn::other::STL_Vector_InsertN_00747900, game::exe::fn::physics::fn_931610 + 0x6A);  // STL_Vector_InsertN_00747900
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 0x50; return;
+at931681:
+    if (ecx == 0) goto at9316E1;
+    edi = memory<u32>(esi + 8);
+    edx = edi;
+    edx -= ecx;
+    eax = 0x38E38E39u;
+    { const int64_t product = int64_t(s32(eax)) * s32(edx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 4);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+    if (ebx >= eax) goto at9316E1;
+    if (ecx <= edi) goto at9316AA;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::physics::fn_931610 + 0x9A);  // LIBCRT_unmatched_00bf6713
+at9316AA:
+    ebp = memory<u32>(esi + 4);
+    if (ebp <= memory<u32>(esi + 8)) goto at9316B7;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::physics::fn_931610 + 0xA7);  // LIBCRT_unmatched_00bf6713
+at9316B7:
+    ecx = ebx + ebx * 8;
+    ebx = ebp + ecx * 8;
+    { const u32 left = ebx, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
+    arg3 = ebp;
+    if (!carry && !zero) goto at9316CC;
+    if (ebx >= memory<u32>(esi + 4)) goto at9316D1;
+at9316CC:
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::physics::fn_931610 + 0xC1);  // LIBCRT_unmatched_00bf6713
+at9316D1:
+    word14 = edi;
+    word18 = esi;
+    word1C = ebx;
+    word20 = esi;
+    edx = entry + 8;
+    word24 = edx;
+    ecx = esi;
+    enter(c, entry - 0x24, game::exe::fn::physics::fn_92FEC0, game::exe::fn::physics::fn_931610 + 0xD1);
+at9316E1:
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 0x50; return;
+}
+
+// C4F140 Dyn_LCPSolver2_BuildConstraintRows: plain form (x87 arithmetic rounded like the unit, Fpu). The old typed text (retired: tools/_retired/lanec_c4f140)
+// computed in float/double and wrote -1.1e-7 into a constraint row where the exe gets exactly 0 (fault sim o4fs18, hand state, 1/24).
+void enter_C4F140(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2], &x3 = c.x[3];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
+    u32 &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
+    u32 &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
+    u32 &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
+    u32 &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
+    u32 &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74), &word78 = memory<u32>(entry - 0x78), &word7C = memory<u32>(entry - 0x7C);
+    u32 &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84), &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C);
+    u32 &word90 = memory<u32>(entry - 0x90), &word94 = memory<u32>(entry - 0x94), &word98 = memory<u32>(entry - 0x98), &word9C = memory<u32>(entry - 0x9C);
+    u32 &wordA0 = memory<u32>(entry - 0xA0), &wordA4 = memory<u32>(entry - 0xA4), &wordA8 = memory<u32>(entry - 0xA8), &wordAC = memory<u32>(entry - 0xAC);
+    u32 &wordB0 = memory<u32>(entry - 0xB0), &wordB4 = memory<u32>(entry - 0xB4), &wordB8 = memory<u32>(entry - 0xB8), &wordBC = memory<u32>(entry - 0xBC);
+    u32 &wordC0 = memory<u32>(entry - 0xC0), &wordC4 = memory<u32>(entry - 0xC4), &wordC8 = memory<u32>(entry - 0xC8), &wordCC = memory<u32>(entry - 0xCC);
+    u32 &wordD0 = memory<u32>(entry - 0xD0), &wordD4 = memory<u32>(entry - 0xD4), &wordD8 = memory<u32>(entry - 0xD8), &wordDC = memory<u32>(entry - 0xDC);
+    u32 &wordE0 = memory<u32>(entry - 0xE0), &wordE4 = memory<u32>(entry - 0xE4), &wordE8 = memory<u32>(entry - 0xE8), &wordEC = memory<u32>(entry - 0xEC);
+    u32 &wordF0 = memory<u32>(entry - 0xF0), &wordF4 = memory<u32>(entry - 0xF4), &wordF8 = memory<u32>(entry - 0xF8), &wordFC = memory<u32>(entry - 0xFC);
+    u32 &word100 = memory<u32>(entry - 0x100), &word104 = memory<u32>(entry - 0x104), &word108 = memory<u32>(entry - 0x108), &word10C = memory<u32>(entry - 0x10C);
+    u32 &word110 = memory<u32>(entry - 0x110), &word114 = memory<u32>(entry - 0x114), &word118 = memory<u32>(entry - 0x118), &word11C = memory<u32>(entry - 0x11C);
+    u32 &word120 = memory<u32>(entry - 0x120), &word124 = memory<u32>(entry - 0x124), &word128 = memory<u32>(entry - 0x128), &word12C = memory<u32>(entry - 0x12C);
+    u32 &word130 = memory<u32>(entry - 0x130), &word134 = memory<u32>(entry - 0x134), &word138 = memory<u32>(entry - 0x138), &word13C = memory<u32>(entry - 0x13C);
+    u32 &word140 = memory<u32>(entry - 0x140), &word144 = memory<u32>(entry - 0x144), &word148 = memory<u32>(entry - 0x148), &word14C = memory<u32>(entry - 0x14C);
+    u32 &word150 = memory<u32>(entry - 0x150), &word154 = memory<u32>(entry - 0x154), &word158 = memory<u32>(entry - 0x158), &word15C = memory<u32>(entry - 0x15C);
+    u32 &word160 = memory<u32>(entry - 0x160), &word164 = memory<u32>(entry - 0x164), &word168 = memory<u32>(entry - 0x168), &word16C = memory<u32>(entry - 0x16C);
+    u32 &word170 = memory<u32>(entry - 0x170), &word174 = memory<u32>(entry - 0x174), &word178 = memory<u32>(entry - 0x178), &word17C = memory<u32>(entry - 0x17C);
+    u32 &word180 = memory<u32>(entry - 0x180), &word184 = memory<u32>(entry - 0x184), &word188 = memory<u32>(entry - 0x188), &word194 = memory<u32>(entry - 0x194);
+    u32 &word198 = memory<u32>(entry - 0x198), &word1A0 = memory<u32>(entry - 0x1A0), &word1A4 = memory<u32>(entry - 0x1A4), &word1A8 = memory<u32>(entry - 0x1A8);
+    u32 &word1AC = memory<u32>(entry - 0x1AC), &word1B0 = memory<u32>(entry - 0x1B0);
+    eax = arg1;
+    ecx = memory<u32>(eax + 0xEA68);
+    word1A0 = ebx;
+    word1A4 = ebp;
+    memory<u32>(eax + 4) = 1;
+    edx = memory<u32>(ecx + 4);
+    ecx = 0;
+    { const u32 left = edx, right = ecx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
+    word1A8 = esi;
+    word1AC = edi;
+    wordCC = edx;
+    memory<u32>(eax + 0xEAC4) = edx;
+    word104 = ecx;
+    if (less || zero) goto atC50303;
+    x1 = {};
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x3 = {}; x3.u[0] = bits; }
+    word140 = ecx;
+    edi = edi;
+atC4F190:
+    edx = memory<u32>(eax + 0xEA68);
+    edx = memory<u32>(edx);
+    esi = memory<u32>(edx + ecx * 4);
+    edx = memory<u32>(esi + 0xCC);
+    { const u8 result = u8(memory<u8>(edx + 0x50) & 1); zero = result == 0; }
+    edi = memory<u32>(eax);
+    edi = memory<u32>(edi + 0x2C);
+    ebp = memory<u32>(edx + 4);
+    word14C = esi;
+    esi = memory<u32>(esi + 0xD0);
+    ebx = memory<u32>(esi + 4);
+    word148 = edx;
+    word120 = esi;
+    word188 = edi;
+    if (zero) goto atC4F1DB;
+    memory<u32>(edx + 0x5C) = 0;
+    edi = memory<u32>(eax + 4);
+    memory<u32>(eax + edi * 4 + 8) = edx;
+    goto atC4F1F4;
+atC4F1DB:
+    if (memory<u32>(edx + 0x58) == edi) goto atC4F1F8;
+    memory<u32>(edx + 0x58) = edi;
+    edi = memory<u32>(eax + 4);
+    memory<u32>(edx + 0x5C) = edi;
+    edi = memory<u32>(eax + 4);
+    memory<u32>(eax + edi * 4 + 8) = edx;
+    memory<u32>(eax + 4) += 1;
+atC4F1F4:
+    edi = word188;
+atC4F1F8:
+    if ((memory<u8>(esi + 0x50) & 1) == 0) goto atC4F20E;
+    memory<u32>(esi + 0x5C) = 0;
+    edi = memory<u32>(eax + 4);
+    memory<u32>(eax + edi * 4 + 8) = esi;
+    goto atC4F227;
+atC4F20E:
+    if (memory<u32>(esi + 0x58) == edi) goto atC4F227;
+    memory<u32>(esi + 0x58) = edi;
+    edi = memory<u32>(eax + 4);
+    memory<u32>(esi + 0x5C) = edi;
+    edi = memory<u32>(eax + 4);
+    memory<u32>(eax + edi * 4 + 8) = esi;
+    memory<u32>(eax + 4) += 1;
+atC4F227:
+    edx = memory<u32>(edx + 0x5C);
+    esi = memory<u32>(esi + 0x5C);
+    edi = memory<u32>(eax + 0xEA7C);
+    memory<u16>(edi + ecx * 4) = u16(u16(edx));
+    edi = memory<u32>(eax + 0xEA7C);
+    memory<u16>(edi + ecx * 4 + 2) = u16(u16(esi));
+    edi = memory<u32>(eax + 0xEA98);
+    memory<u16>(edi + ecx * 4) = u16(u16(edx));
+    edx = memory<u32>(eax + 0xEA98);
+    memory<u16>(edx + ecx * 4 + 2) = u16(u16(esi));
+    esi = word140;
+    edi = memory<u32>(eax + 0xEA84);
+    edx = word14C;
+    edi += esi;
+    word174 = edi;
+    edi = memory<u32>(eax + 0xEA9C);
+    edi += esi;
+    edx += 8;
+    word188 = edi;
+    edi = memory<u32>(eax + 0xEAA0);
+    edi += esi;
+    word17C = edx;
+    edx = memory<u32>(eax + 0xEA80);
+    edx += esi;
+    esi = word14C;
+    esi = memory<u32>(esi + 0xC8);
+    word180 = edi;
+    edi = memory<u32>(eax + 0xEA88);
+    memory<u32>(edi + ecx * 4) = esi;
+    edi = memory<u32>(eax + 0xEAA4);
+    memory<u32>(edi + ecx * 4) = esi;
+    edi = word14C;
+    fpu.push(memory<float>(edi));
+    word184 = esi;
+    { const u32 left = word184, right = 0, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
+    esi = memory<u32>(eax + 0xEAB0);
+    memory<float>(esi + ecx * 4) = float(fpu.pop());
+    if (less || zero) goto atC502E4;
+    eax = word17C;
+    eax += 0x14u;
+    word178 = eax;
+    eax = word174;
+    ecx = ecx << 4;
+    esi = word188;
+    word164 = ecx;
+    ecx = word180;
+    ecx += 0x28u;
+    word100 = ecx;
+    ecx = eax + 0x14;
+    eax -= edx;
+    wordFC = eax;
+    eax = word188;
+    eax -= edx;
+    word150 = eax;
+    eax = word180;
+    eax -= edx;
+    word118 = eax;
+    eax = word188;
+    edi = edx + 0x10;
+    edx = word174;
+    eax -= edx;
+    word174 = eax;
+    eax = word180;
+    eax -= edx;
+    edx = word184;
+    word108 = eax;
+    eax = word180;
+    esi += 0x1Cu;
+    eax -= word188;
+    word154 = ecx;
+    wordEC = eax;
+    word11C = edx;
+    goto atC4F364;
+atC4F360:
+    ecx = word154;
+atC4F364:
+    edx = word178;
+    eax = word148;
+    fpu.push(memory<float>(edx - 4));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edx - 8));
+    part<float>(word184, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edx));
+    part<float>(word188, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 0x14));
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 8));
+    fpu.push(part<float>(word184, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 0x20));
+    fpu.push(part<float>(word188, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = fpu.add(fpu[0], memory<float>(eax + 0x2C));
+    part<float>(word1C, 0) = float(fpu.pop());
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 0xC));
+    fpu.push(memory<float>(eax + 0x18));
+    fpu[0] = fpu.mul(fpu[0], fpu[3]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 0x24));
+    fpu[0] = fpu.mul(fpu[0], fpu[2]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = fpu.add(fpu[0], memory<float>(eax + 0x30));
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 0x1C));
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 0x10));
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 0x28));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = fpu.add(fpu[0], memory<float>(eax + 0x34));
+    eax = word120;
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edx + 8));
+    part<float>(word184, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edx + 4));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edx + 0xC));
+    part<float>(word188, 0) = float(fpu.pop());
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 8));
+    fpu.push(memory<float>(eax + 0x14));
+    fpu.push(part<float>(word184, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(part<float>(word188, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 0x20));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 0x2C));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordBC, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 0xC));
+    fpu[0] = fpu.mul(fpu[0], fpu[3]);
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 0x18));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 0x24));
+    fpu[0] = fpu.mul(fpu[0], fpu[2]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = fpu.add(fpu[0], memory<float>(eax + 0x30));
+    part<float>(wordB8, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 0x10));
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 0x1C));
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 0x28));
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = fpu.add(fpu[0], memory<float>(eax + 0x34));
+    eax = arg1;
+    part<float>(wordB4, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edx + 0x10));
+    edx = memory<u32>(eax);
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx + 0x20));
+    eax = memory<u32>(eax + 0xEAB4);
+    edx = word164;
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word198, 0));
+    memory<float>(edx + eax) = float(fpu.pop());
+    eax = arg1;
+    edx = memory<u32>(eax + 0xEAB8);
+    eax = word178;
+    fpu.push(memory<float>(eax + 0x14));
+    eax = word164;
+    memory<float>(eax + edx) = float(fpu.pop());
+    eax = arg1;
+    edx = word178;
+    { const u32 bits = memory<u32>(edx + 0x18); x0 = {}; x0.u[0] = bits; }
+    { const double left = x1.f[0], right = x0.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    eax = memory<u32>(eax);
+    { const u32 bits = memory<u32>(eax + 0x28); x2 = {}; x2.u[0] = bits; }
+    wordDC = x0.u[0];
+    word74 = x2.u[0];
+    if (carry || zero) goto atC4F4EB;
+    word144 = x1.u[0];
+    goto atC4F50D;
+atC4F4EB:
+    fpu.push(part<float>(word74, 0));
+    fpu.push(part<float>(wordDC, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atC4F507;
+    word144 = x2.u[0];
+    goto atC4F50D;
+atC4F507:
+    word144 = x0.u[0];
+atC4F50D:
+    eax = word148;
+    fpu.push(part<float>(word1C, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x2C));
+    x0 = x3;
+    part<float>(word13C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x30));
+    part<float>(word138, 0) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x34));
+    eax = word120;
+    part<float>(word134, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordBC, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x2C));
+    part<float>(word114, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordB8, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x30));
+    part<float>(word110, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordB4, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 0x34));
+    eax = word17C;
+    x0.f[0] -= memory<float>(eax);
+    word64 = x0.u[0];
+    part<float>(word10C, 0) = float(fpu.pop());
+    eax = word64;
+    fpu.push(part<float>(word13C, 0));
+    x0 = x3;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    x0.f[0] -= memory<float>(edx - 0x10);
+    fpu[0] = -fpu[0];
+    x3.f[0] -= memory<float>(edx - 0xC);
+    part<float>(wordA4, 0) = float(fpu.pop());
+    memory<u32>(edi - 0x10) = eax;
+    fpu.push(part<float>(word138, 0));
+    word60 = x0.u[0];
+    { const double copy = fpu[0]; fpu.push(copy); }
+    eax = word60;
+    fpu[0] = -fpu[0];
+    memory<u32>(edi - 0xC) = eax;
+    part<float>(wordA0, 0) = float(fpu.pop());
+    word5C = x3.u[0];
+    fpu.push(part<float>(word134, 0));
+    eax = word5C;
+    fpu[0] = -fpu[0];
+    memory<u32>(edi - 8) = eax;
+    part<float>(word9C, 0) = float(fpu.pop());
+    eax = word17C;
+    fpu.push(part<float>(wordA0, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0xC));
+    fpu.push(part<float>(word9C, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0x10));
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(edi - 4) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax));
+    fpu.push(part<float>(wordA4, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0xC));
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(edi) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0x10));
+    fpu.push(memory<float>(eax));
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    memory<float>(edi + 4) = float(fpu.pop());
+    eax = memory<u32>(eax);
+    fpu.push(part<float>(word110, 0));
+    memory<u32>(edi + 8) = eax;
+    eax = word17C;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    eax = memory<u32>(eax + 4);
+    memory<u32>(edi + 0xC) = eax;
+    eax = word17C;
+    eax = memory<u32>(eax + 8);
+    memory<u32>(edi + 0x10) = eax;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0xC));
+    fpu.push(part<float>(word10C, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0x10));
+    eax = word17C;
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(edi + 0x14) = float(fpu.pop());
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax));
+    fpu.push(part<float>(word114, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0xC));
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(edi + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(edx - 0x10));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    { const double copy = fpu[3]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(edi + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0x50));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi - 0x10));
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word34, 0) = float(fpu.pop());
+    eax = word34;
+    fpu.push(memory<float>(edi - 0xC));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word30, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi - 8));
+    memory<u32>(ecx - 0x14) = eax;
+    eax = word30;
+    memory<u32>(ecx - 0x10) = eax;
+    part<float>(word2C, 0) = float(fpu.pop());
+    eax = word2C;
+    memory<u32>(ecx - 0xC) = eax;
+    fpu.push(memory<float>(ebp + 0x6C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi));
+    eax = wordFC;
+    fpu.push(memory<float>(ebp + 0x60));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi - 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x78));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(ecx - 8) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0x64));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi - 4));
+    fpu.push(memory<float>(ebp + 0x70));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x7C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(eax + edi) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0x68));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi - 4));
+    fpu.push(memory<float>(ebp + 0x74));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x80));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(ecx) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x50));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 8));
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word8C, 0) = float(fpu.pop());
+    eax = word8C;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0xC));
+    part<float>(word88, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x10));
+    memory<u32>(ecx + 4) = eax;
+    part<float>(word84, 0) = float(fpu.pop());
+    eax = word88;
+    memory<u32>(ecx + 8) = eax;
+    eax = word84;
+    memory<u32>(ecx + 0xC) = eax;
+    fpu.push(memory<float>(ebx + 0x6C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x18));
+    fpu.push(memory<float>(ebx + 0x60));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x14));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x78));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x1C));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(ecx + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x64));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x14));
+    fpu.push(memory<float>(ebx + 0x70));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x18));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x7C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x1C));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(ecx + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x68));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x14));
+    fpu.push(memory<float>(ebx + 0x74));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x18));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x80));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x1C));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(ecx + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0x10));
+    part<float>(word180, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0x14));
+    part<float>(word184, 0) = float(fpu.pop());
+    fpu.push(part<float>(word134, 0));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word180, 0));
+    { const double copy = fpu[4]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], part<float>(word184, 0));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    part<float>(wordC8, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0xC));
+    part<float>(word188, 0) = float(fpu.pop());
+    { const double copy = fpu[4]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], part<float>(word184, 0));
+    fpu.push(part<float>(word134, 0));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word188, 0));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    part<float>(wordC4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word188, 0));
+    fpu[4] = fpu.mul(fpu[4], fpu[0]); fpu.drop();
+    fpu.push(part<float>(word180, 0));
+    fpu[5] = fpu.mul(fpu[5], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    fpu[4] = fpu.sub(fpu[0], fpu[4]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    part<float>(wordC0, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x10));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x14));
+    part<float>(word184, 0) = float(fpu.pop());
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu.push(part<float>(word184, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word4C, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0xC));
+    part<float>(word198, 0) = float(fpu.pop());
+    { const double copy = fpu[3]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[6] = fpu.mul(fpu[6], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    fpu[5] = fpu.sub(fpu[0], fpu[5]); fpu.drop();
+    std::swap(fpu[0], fpu[4]);
+    eax = arg1;
+    part<float>(word48, 0) = float(fpu.pop());
+    eax = memory<u32>(eax);
+    fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word44, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4C, 0));
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordE8, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 4));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word48, 0));
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordE4, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 8));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word44, 0));
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordE0, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebp));
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordE8, 0));
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordD8, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 4));
+    part<float>(word188, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordE4, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word188, 0));
+    part<float>(wordD4, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 8));
+    part<float>(word180, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordE0, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word180, 0));
+    part<float>(wordD0, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordD8, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(wordC8, 0));
+    part<float>(word130, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordD4, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(wordC4, 0));
+    part<float>(word12C, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordD0, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(wordC0, 0));
+    part<float>(word128, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 0x18));
+    eax = word17C;
+    fpu[0] = fpu.mul(fpu[0], part<float>(word144, 0));
+    fpu[0] = fpu.div(fpu[0], part<float>(arg2, 0));
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word12C, 0));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0x10));
+    fpu.push(part<float>(word130, 0));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(part<float>(word128, 0));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx - 0xC));
+    edx = word14C;
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word198, 0));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx + 4));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A270));
+    part<float>(word184, 0) = float(fpu.pop());
+    fpu.push(part<float>(word184, 0));
+    fpu.push(0.0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atC4F9E6;
+    { const u32 bits = word184; x0 = {}; x0.u[0] = bits; }
+    word124 = x0.u[0];
+    goto atC4F9EF;
+atC4F9E6:
+    word124 = x1.u[0];
+atC4F9EF:
+    fpu.push(part<float>(word124, 0));
+    eax = arg1;
+    fpu[0] = -fpu[0];
+    edx = memory<u32>(eax + 0xEA90);
+    fpu.push(memory<float>(ebp + 0x10));
+    eax = word164;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi));
+    { const u32 bits = word194; x0 = {}; x0.u[0] = bits; }
+    fpu.push(memory<float>(ebp + 0xC));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi - 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word198, 0));
+    fpu.push(memory<float>(edi - 0xC));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word188, 0));
+    fpu.push(memory<float>(edi - 0x10));
+    fpu[4] = fpu.mul(fpu[4], fpu[0]); fpu.drop();
+    fpu[3] = fpu.add(fpu[3], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(edi - 8));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word180, 0));
+    fpu[3] = fpu.add(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word198, 0));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(edi + 8));
+    fpu[5] = fpu.mul(fpu[5], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(edi + 0xC));
+    fpu[4] = fpu.mul(fpu[4], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[4]);
+    fpu[3] = fpu.add(fpu[3], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(edi + 0x10));
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word198, 0));
+    fpu.push(memory<float>(ebx + 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x18));
+    fpu.push(memory<float>(ebx + 0xC));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x14));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x1C));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word198, 0));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word198, 0) = float(fpu.pop());
+    fpu.push(part<float>(word198, 0));
+    memory<float>(eax + edx) = float(fpu.pop());
+    edx = arg1;
+    edx = memory<u32>(edx + 0xEA94);
+    memory<u32>(eax + edx) = x0.u[0];
+    fpu.push(memory<float>(ecx - 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi - 0xC));
+    edx = wordFC;
+    fpu.push(memory<float>(edi - 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx - 0x14));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ecx - 0xC));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi - 8));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    fpu.push(memory<float>(edi - 4));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx - 8));
+    fpu.push(memory<float>(edi));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edx + edi));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(edi + 4));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(memory<float>(ecx + 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0xC));
+    fpu.push(memory<float>(edi + 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ecx + 0xC));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(memory<float>(ecx + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x18));
+    fpu.push(memory<float>(edi + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ecx + 0x18));
+    ecx = arg1;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x1C));
+    edx = memory<u32>(ecx + 0xEA8C);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(1.0);
+    fpu[1] = fpu.div(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    memory<float>(eax + edx) = float(fpu.pop());
+    ecx = memory<u32>(ecx + 0xEABC);
+    edx = word17C;
+    memory<u32>(eax + ecx) = x1.u[0];
+    fpu.push(memory<float>(edx));
+    part<float>(word198, 0) = float(fpu.pop());
+    word1B0 = ecx;
+    fpu.push(part<float>(word198, 0));
+    part<float>(word1B0, 0) = float(fpu.pop());
+    enter(c, entry - 0x1B0, game::exe::fn::other::BSP_Math_AbsFloat, game::exe::fn::other::Dyn_LCPSolver2_BuildConstraintRows + 0xA26);  // Math_AbsFloat
+    eax = word178;
+    part<float>(word180, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax - 0x10));
+    word1B0 = ecx;
+    part<float>(word1B0, 0) = float(fpu.pop());
+    word188 = 0;
+    enter(c, entry - 0x1B0, game::exe::fn::other::BSP_Math_AbsFloat, game::exe::fn::other::Dyn_LCPSolver2_BuildConstraintRows + 0xA42);  // Math_AbsFloat
+    part<float>(word184, 0) = float(fpu.pop());
+    fpu.push(part<float>(word180, 0));
+    fpu.push(part<float>(word184, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atC4FBA8;
+    { const u32 bits = word184; x0 = {}; x0.u[0] = bits; }
+    word180 = x0.u[0];
+    word188 = 1;
+atC4FBA8:
+    fpu.push(part<float>(word180, 0));
+    word1B0 = ecx;
+    ecx = word178;
+    memory<double>(entry - 0x194) = fpu.pop();
+    fpu.push(memory<float>(ecx - 0xC));
+    part<float>(word1B0, 0) = float(fpu.pop());
+    enter(c, entry - 0x1B0, game::exe::fn::other::BSP_Math_AbsFloat, game::exe::fn::other::Dyn_LCPSolver2_BuildConstraintRows + 0xA80);  // Math_AbsFloat
+    fpu.push(memory<double>(entry - 0x194));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atC4FBD4;
+    word188 = 2;
+atC4FBD4:
+    ecx = word188;
+    edx = word17C;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
+    eax = 1;
+    eax = eax << (ecx & 31);
+    ecx = memory<u32>(edx);
+    word160 = ecx;
+    ecx = memory<u32>(edx + 4);
+    edx = memory<u32>(edx + 8);
+    word158 = edx;
+    word15C = ecx;
+    eax &= 3;
+    ecx = memory<u32>(entry + eax * 4 - 0x160);
+    edx = entry + eax * 4 - 0x160;
+    word194 = eax;
+    eax = word188;
+    memory<u32>(entry + eax * 4 - 0x160) ^= ecx;
+    ecx = memory<u32>(entry + eax * 4 - 0x160);
+    memory<u32>(edx) ^= ecx;
+    edx = memory<u32>(edx);
+    memory<u32>(entry + eax * 4 - 0x160) ^= edx;
+    ecx = word194;
+    x0.f[0] -= memory<float>(entry + eax * 4 - 0x160);
+    eax = entry + eax * 4 - 0x160;
+    edx = 1;
+    edx = edx << (ecx & 31);
+    memory<u32>(eax) = x0.u[0];
+    x0 = {};
+    word1B0 = ecx;
+    edx &= 3;
+    memory<u32>(entry + edx * 4 - 0x160) = x0.u[0];
+    fpu.push(part<float>(word15C, 0));
+    fpu.push(part<float>(word160, 0));
+    fpu.push(part<float>(word158, 0));
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    part<float>(word1B0, 0) = float(fpu.pop());
+    enter(c, entry - 0x1B0, game::exe::fn::other::BSP_Math_SqrtFloat, game::exe::fn::other::Dyn_LCPSolver2_BuildConstraintRows + 0xB34);  // Math_SqrtFloat
+    part<float>(word194, 0) = float(fpu.pop());
+    eax = word178;
+    fpu.push(part<float>(word160, 0));
+    fpu.push(part<float>(word194, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word160, 0) = float(fpu.pop());
+    fpu.push(part<float>(word15C, 0));
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    part<float>(word15C, 0) = float(fpu.pop());
+    fpu[0] = fpu.div(part<float>(word158, 0), fpu[0]);
+    part<float>(word158, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax - 0xC));
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax - 0x10));
+    part<float>(word184, 0) = float(fpu.pop());
+    fpu.push(part<float>(word15C, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(part<float>(word194, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(part<float>(word158, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(part<float>(word184, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[4]);
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    part<float>(wordF8, 0) = float(fpu.pop());
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(part<float>(word198, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(part<float>(word160, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[5] = fpu.mul(fpu[5], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    fpu[4] = fpu.sub(fpu[0], fpu[4]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    part<float>(wordF4, 0) = float(fpu.pop());
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[4] = fpu.mul(fpu[4], fpu[0]); fpu.drop();
+    { const double copy = fpu[4]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    fpu[2] = fpu.sub(fpu[0], fpu[2]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordF0, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordF4, 0));
+    fpu.push(part<float>(word12C, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(part<float>(wordF8, 0));
+    fpu.push(part<float>(word130, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(part<float>(wordF0, 0));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word128, 0));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordF8, 0));
+    fpu.push(part<float>(word194, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordB0, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordF4, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(wordAC, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(wordF0, 0));
+    part<float>(wordA8, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], fpu[4]);
+    { const double copy = fpu[3]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], part<float>(word128, 0));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    part<float>(word98, 0) = float(fpu.pop());
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    part<float>(word94, 0) = float(fpu.pop());
+    fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word90, 0) = float(fpu.pop());
+    fpu.push(part<float>(word98, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(wordB0, 0));
+    part<float>(word170, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordAC, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word94, 0));
+    part<float>(word16C, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordA8, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word90, 0));
+    part<float>(word168, 0) = float(fpu.pop());
+    fpu.push(part<float>(word170, 0));
+    fpu.push(part<float>(word16C, 0));
+    fpu.push(part<float>(word168, 0));
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A288));
+    fpu.push(part<float>(word194, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto atC4FE4F;
+    word1B0 = ecx;
+    part<float>(word1B0, 0) = float(fpu.pop());
+    enter(c, entry - 0x1B0, game::exe::fn::other::BSP_Math_SqrtFloat, game::exe::fn::other::Dyn_LCPSolver2_BuildConstraintRows + 0xCE5);  // Math_SqrtFloat
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word170, 0));
+    fpu.push(part<float>(word194, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word170, 0) = float(fpu.pop());
+    fpu.push(part<float>(word16C, 0));
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    part<float>(word16C, 0) = float(fpu.pop());
+    fpu[0] = fpu.div(part<float>(word168, 0), fpu[0]);
+    part<float>(word168, 0) = float(fpu.pop());
+    goto atC4FE69;
+atC4FE4F:
+    eax = word160;
+     fpu.drop();
+    ecx = word15C;
+    edx = word158;
+    word170 = eax;
+    word16C = ecx;
+    word168 = edx;
+atC4FE69:
+    fpu.push(part<float>(word138, 0));
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x3 = {}; x3.u[0] = bits; }
+    { const double copy = fpu[0]; fpu.push(copy); }
+    x0 = x3;
+    fpu.push(part<float>(word168, 0));
+    x0.f[0] -= part<float>(word170, 0);
+    { const double copy = fpu[0]; fpu.push(copy); }
+    word80 = x0.u[0];
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    eax = word80;
+    fpu.push(part<float>(word134, 0));
+    x0 = x3;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    x0.f[0] -= part<float>(word16C, 0);
+    fpu.push(part<float>(word16C, 0));
+    word7C = x0.u[0];
+    { const double copy = fpu[0]; fpu.push(copy); }
+    ecx = word7C;
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    x0 = x3;
+    std::swap(fpu[0], fpu[4]);
+    x0.f[0] -= part<float>(word168, 0);
+    word78 = x0.u[0];
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    edx = word78;
+    memory<u32>(esi - 0x1C) = eax;
+    x0 = x3;
+    part<float>(word70, 0) = float(fpu.pop());
+    memory<u32>(esi - 0x18) = ecx;
+    fpu.push(part<float>(word170, 0));
+    x0.f[0] -= part<float>(word70, 0);
+    { const double copy = fpu[0]; fpu.push(copy); }
+    word58 = x0.u[0];
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    eax = word58;
+    fpu.push(part<float>(word13C, 0));
+    memory<u32>(esi - 0x14) = edx;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    memory<u32>(esi - 0x10) = eax;
+    fpu[0] = fpu.mul(fpu[0], fpu[4]);
+    eax = word170;
+    memory<u32>(esi - 4) = eax;
+    fpu[3] = fpu.sub(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    part<float>(word6C, 0) = float(fpu.pop());
+    { const double copy = fpu[3]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[5] = fpu.mul(fpu[5], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[4] = fpu.sub(fpu[0], fpu[4]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    part<float>(word68, 0) = float(fpu.pop());
+    fpu.push(part<float>(word6C, 0));
+    fpu[0] = -fpu[0];
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = word54;
+    fpu.push(part<float>(word68, 0));
+    memory<u32>(esi - 0xC) = ecx;
+    fpu[0] = -fpu[0];
+    ecx = word16C;
+    part<float>(word50, 0) = float(fpu.pop());
+    edx = word50;
+    fpu.push(part<float>(word110, 0));
+    memory<u32>(esi - 8) = edx;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    edx = word168;
+    fpu[0] = fpu.mul(fpu[0], fpu[2]);
+    memory<u32>(esi) = ecx;
+    fpu.push(part<float>(word10C, 0));
+    memory<u32>(esi + 4) = edx;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], fpu[5]);
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word40, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], fpu[4]);
+    fpu.push(part<float>(word114, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[4] = fpu.mul(fpu[4], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[3] = fpu.sub(fpu[0], fpu[3]); fpu.drop();
+    eax = word40;
+    memory<u32>(esi + 8) = eax;
+    std::swap(fpu[0], fpu[2]);
+    eax = word100;
+    part<float>(word3C, 0) = float(fpu.pop());
+    ecx = word3C;
+    memory<u32>(esi + 0xC) = ecx;
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word38, 0) = float(fpu.pop());
+    edx = word38;
+    memory<u32>(esi + 0x10) = edx;
+    fpu.push(memory<float>(ebp + 0x50));
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x1C));
+    part<float>(word28, 0) = float(fpu.pop());
+    ecx = word28;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x18));
+    part<float>(word24, 0) = float(fpu.pop());
+    edx = word24;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x14));
+    memory<u32>(eax - 0x28) = ecx;
+    memory<u32>(eax - 0x24) = edx;
+    edx = word150;
+    part<float>(word20, 0) = float(fpu.pop());
+    ecx = word20;
+    memory<u32>(eax - 0x20) = ecx;
+    fpu.push(memory<float>(ebp + 0x6C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + edx));
+    ecx = word154;
+    fpu.push(memory<float>(esi - 0x10));
+    edx = word174;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ebp + 0x60));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x78));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + edx));
+    edx = word150;
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(eax - 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0x70));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + edx));
+    edx = word174;
+    fpu.push(memory<float>(ebp + 0x64));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x7C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + edx));
+    edx = word118;
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(edi + edx) = float(fpu.pop());
+    edx = word150;
+    fpu.push(memory<float>(ebp + 0x74));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + edx));
+    edx = word174;
+    fpu.push(memory<float>(ebp + 0x68));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x80));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + edx));
+    edx = word108;
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(ecx + edx) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x50));
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 4));
+    part<float>(word10, 0) = float(fpu.pop());
+    edx = word10;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi));
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 4));
+    memory<u32>(eax - 0x10) = edx;
+    part<float>(word8, 0) = float(fpu.pop());
+    edx = wordC;
+    memory<u32>(eax - 0xC) = edx;
+    edx = word8;
+    memory<u32>(eax - 8) = edx;
+    fpu.push(memory<float>(ebx + 0x6C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0xC));
+    edx = word150;
+    fpu.push(memory<float>(esi + 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ebx + 0x60));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x78));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(eax - 4) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x70));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0xC));
+    fpu.push(memory<float>(ebx + 0x64));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 8));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x7C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(eax) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 0x74));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0xC));
+    fpu.push(memory<float>(ebx + 0x68));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 8));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x80));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(eax + 4) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + edx));
+    edx = word174;
+    fpu.push(memory<float>(esi - 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ebp + 0xC));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + edx));
+    ecx = arg1;
+    edx = memory<u32>(ecx + 0xEAAC);
+    ecx = word164;
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    fpu.push(memory<float>(esi - 0x1C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ebp));
+    fpu.push(memory<float>(esi - 0x18));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ebp + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebp + 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x14));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(memory<float>(ebx + 4));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi));
+    fpu.push(memory<float>(esi - 4));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ebx));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(memory<float>(ebx + 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0xC));
+    fpu.push(memory<float>(esi + 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ebx + 0xC));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ebx + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu[0] = -fpu[0];
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    memory<float>(ecx + edx) = float(fpu.pop());
+    fpu.push(memory<float>(eax - 0x24));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x18));
+    edx = word150;
+    fpu.push(memory<float>(eax - 0x28));
+    ecx = word118;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x1C));
+    x1 = {};
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax - 0x20));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 0x14));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    fpu.push(memory<float>(edi + edx));
+    edx = word174;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + ecx));
+    ecx = word154;
+    fpu.push(memory<float>(esi - 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax - 0x1C));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(ecx + edx));
+    edx = word108;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + edx));
+    ecx = wordEC;
+    edx = arg1;
+    edx = memory<u32>(edx + 0xEAA8);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(memory<float>(esi + ecx));
+    ecx = word164;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi));
+    ecx += 4;
+    fpu.push(memory<float>(eax - 0x10));
+    word164 = ecx;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi - 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax - 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(memory<float>(esi + 0xC));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax));
+    fpu.push(memory<float>(esi + 8));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax - 4));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 4));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x10));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word194, 0));
+    fpu.push(1.0);
+    fpu[1] = fpu.div(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word194, 0) = float(fpu.pop());
+    fpu.push(part<float>(word194, 0));
+    memory<float>(ecx + edx - 4) = float(fpu.pop());
+    ecx = 0x30u;
+    word154 += ecx;
+    word17C += ecx;
+    word178 += ecx;
+    eax += ecx;
+    edi += ecx;
+    esi += ecx;
+    { const u32 left = word11C, right = 1, result = u32(left - right); word11C = result; zero = result == 0; }
+    word100 = eax;
+    if (!zero) goto atC4F360;
+    eax = arg1;
+    ecx = word104;
+atC502E4:
+    word140 += 0xC0u;
+    ecx += 1;
+    { const u32 left = ecx, right = wordCC, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    word104 = ecx;
+    if (less) goto atC4F190;
+atC50303:
+    edi = word1AC;
+    esi = word1A8;
+    ebp = word1A4;
+    ebx = word1A0;
+    c.esp = entry + 0xC; return;
+}
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::AiGroup_DescribeDebug), "lanec6_plain", "enter_A2F6F0", enter_A2F6F0},
+    {EXE_ROW(fn::physics::fn_931610), "lanec6_plain", "enter_931610", enter_931610},
+    {EXE_ROW(fn::other::Dyn_LCPSolver2_BuildConstraintRows), "lanec6_plain", "enter_C4F140", enter_C4F140},
 };
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::lanec6_plain
+extern "C" const x32::Fn k3a_00931610 = game::lanec6_plain::enter_931610; extern "C" void k3_00931610(x32::Cpu& c) { k3a_00931610(c); }   // K3 direct target (17/12 lane B: rebound from lanec_shared/xmenu41c4d0_01.cpp, the row replace_install uses since laneC7)

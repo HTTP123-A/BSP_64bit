@@ -46,15 +46,15 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
-inline s32 MSVC_Vector12_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::effect::appendMuzzle, self, {a1}); }
+inline s32 MSVC_Vector12_PushBack(Word self, Word a1) { return callVia<s32>(k3_004215D0, game::exe::fn::effect::appendMuzzle, self, {a1}); }
 inline s32 DeviceEntity_SaveArchive(Word self, Word a1) { return callVia<s32>(k3_0043FEA0, game::exe::fn::files::BSP_DeviceEntity_SaveArchive, self, {a1}); }
 inline Object_15* GameResource_LookupNamedPointGroup(Word self, Word a1, Word a2) { return callVia<Object_15*>(k3_00718870, game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, self, {a1, a2}); }
 inline s32 TickSubnodeOwner_DestructBase(Word self) { return callVia<s32>(k3_007293D0, game::exe::fn::other::BSP_TickSubnodeOwner_DestructBase, self); }
-inline s32 Gun_Destruct(Word self) { return call<s32>(game::exe::fn::weapons::BSP_Gun_Destruct, self); }
+inline s32 Gun_Destruct(Word self) { return callVia<s32>(k3_0072D950, game::exe::fn::weapons::BSP_Gun_Destruct, self); }
 inline s32 GunClass_CopyMuzzleOffsets(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_00732560, game::exe::fn::weapons::BSP_GunClass_CopyMuzzleOffsets, 0, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 NarrativeEntry_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_NarrativeEntry_Destruct, self); }
+inline s32 NarrativeEntry_Destruct(Word self) { return callVia<s32>(k3_00733DC0, game::exe::fn::other::BSP_NarrativeEntry_Destruct, self); }
 inline s32 STL_NarrativeList_Incsize(Word self, Word a1) { return callVia<s32>(k3_007341B0, game::exe::fn::other::STL_NarrativeList_Incsize_007341b0, self, {a1}); }
 inline Object_23* NarrativeList_BuyNode(Word a1, Word a2, Word a3) { return callVia<Object_23*>(k3_007342B0, game::exe::fn::other::BSP_NarrativeList_BuyNode, 0, {a1, a2, a3}); }
-inline s32 DamageableClass_BindModelPoints(Word self) { return call<s32>(game::exe::fn::models::BSP_DamageableClass_BindModelPoints_00879ad0, self); }
+inline s32 DamageableClass_BindModelPoints(Word self) { return callVia<s32>(k3_00879AD0, game::exe::fn::models::BSP_DamageableClass_BindModelPoints_00879ad0, self); }
 }
 }

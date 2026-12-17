@@ -21,7 +21,7 @@ inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSl
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
 inline s32 NativeQwordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_0086A350, game::exe::fn::other::BSP_NativeQwordVector_Reserve_0086A350, self, {a1}); }
-inline s32 UnitTickElement_ClearSubList(Word self) { return call<s32>(game::exe::fn::other::BSP_UnitTickElement_ClearSubList, self); }
-inline Object_13* PendingRegistry_Get(Word self) { return call<Object_13*>(game::exe::fn::shared::lockOfTree, self); }
+inline s32 UnitTickElement_ClearSubList(Word self) { return callVia<s32>(k3_00874F00, game::exe::fn::other::BSP_UnitTickElement_ClearSubList, self); }
+inline Object_13* PendingRegistry_Get(Word self) { return callVia<Object_13*>(k3_00875280, game::exe::fn::shared::lockOfTree, self); }
 }
 }

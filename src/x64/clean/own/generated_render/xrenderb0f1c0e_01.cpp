@@ -549,6 +549,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RendererRecord_Assign), "auto_render", "RendererRecord_Assign", GAME_MEMBER(RendererRecord_Assign)},
     {EXE_ROW(fn::render::BSP_RendererRecords_CopyForward), "auto_render", "RendererRecords_CopyForward", GAME_CDECL(RendererRecords_CopyForward)},
 };
+extern "C" const x32::Fn k3a_00B101C0 = GAME_MEMBER(SceneRenderer_SubmitSceneRender); extern "C" void k3_00B101C0(x32::Cpu& c) { k3a_00B101C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B10500 = GAME_MEMBER(SceneRenderer_DrawExcludedMotionBlurNode); extern "C" void k3_00B10500(x32::Cpu& c) { k3a_00B10500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0F210 = GAME_MEMBER(RenderBatchPreparationJob_ScalarDeletingDestructor); extern "C" void k3_00B0F210(x32::Cpu& c) { k3a_00B0F210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0F6E0 = GAME_MEMBER(RenderResources_ReleaseMembers_B0F6E0); extern "C" void k3_00B0F6E0(x32::Cpu& c) { k3a_00B0F6E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0FC00 = GAME_MEMBER(RenderResources_ReleaseMembers_B0FC00); extern "C" void k3_00B0FC00(x32::Cpu& c) { k3a_00B0FC00(c); }   // K3 direct target

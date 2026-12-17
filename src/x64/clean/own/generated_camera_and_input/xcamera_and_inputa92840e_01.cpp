@@ -321,6 +321,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_InputAction_AppendDescriptorBinding), "auto_camera_and_input", "InputAction_AppendDescriptorBinding", GAME_MEMBER(InputAction_AppendDescriptorBinding)},
     {EXE_ROW(fn::camera_and_input::InputAction_RemoveMatchingBinding), "auto_camera_and_input", "InputAction_RemoveMatchingBinding", GAME_MEMBER(InputAction_RemoveMatchingBinding)},
 };
+extern "C" const x32::Fn k3a_00A92840 = GAME_MEMBER(InputActions_RetargetMouseBindings_Provisional); extern "C" void k3_00A92840(x32::Cpu& c) { k3a_00A92840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A93500 = GAME_MEMBER(InputBindingVector_Resize); extern "C" void k3_00A93500(x32::Cpu& c) { k3a_00A93500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A92B70 = GAME_MEMBER(InputAction_ReplaceListener); extern "C" void k3_00A92B70(x32::Cpu& c) { k3a_00A92B70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A92EE0 = GAME_MEMBER(NativeInputModifierVector_Assign); extern "C" void k3_00A92EE0(x32::Cpu& c) { k3a_00A92EE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93070 = GAME_MEMBER(InputBinding_Destruct); extern "C" void k3_00A93070(x32::Cpu& c) { k3a_00A93070(c); }   // K3 direct target

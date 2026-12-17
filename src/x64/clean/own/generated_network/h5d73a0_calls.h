@@ -15,15 +15,15 @@ inline u32& g_E195EC = global<u32>(game::exe::var::data::data_E195EC);
 inline Color& g_E195F0 = global<Color>(game::exe::var::data::data_E195F0);
 inline u32& g_E19600 = global<u32>(game::exe::var::data::data_E19600);
 namespace exe {
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
-inline s32 GuiText_SetLocalisedSource(Word self, Word text, Word resolve) { return call<s32>(game::exe::fn::widget::setTextSource, self, {text, resolve}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 GuiText_SetLocalisedSource(Word self, Word text, Word resolve) { return callVia<s32>(k3_00ABAED0, game::exe::fn::widget::setTextSource, self, {text, resolve}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 FrontEnd_SetPlayerRankIconFrame(Word self, Word edx_) { return callRegistersVia<s32>(k3_00517CB0, game::exe::fn::hud::BSP_FrontEnd_SetPlayerRankIconFrame, self, edx_); }
 inline s32 FrontEndFrame_SetFlag(Word side) { return callVia<s32>(k3_00518B90, game::exe::fn::app::BSP_FrontEndFrame_SetFlag, side); }
 inline s32 SessionBrowserRow_UpdatePingIcons(Word self, Word a1) { return callVia<s32>(k3_00578580, game::exe::fn::hud::BSP_SessionBrowserRow_UpdatePingIcons, self, {a1}); }
 inline bool VoiceMuteTable_IsMutedOneWay(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<bool>(k3_00778740, game::exe::fn::sound::BSP_VoiceMuteTable_IsMutedOneWay, self, {a1, a2, a3, a4}); }
 inline float GamePeerRows_GetRowQuality(Word self, Word a1) { return callFloatVia(k3_00786010, game::exe::fn::network::BSP_GamePeerRows_GetRowQuality, self, {a1}); }
-inline bool PlayerRecord_IsTalking(Word self) { return call<bool>(game::exe::fn::other::BSP_PlayerRecord_IsTalking, self); }
+inline bool PlayerRecord_IsTalking(Word self) { return callVia<bool>(k3_007F74B0, game::exe::fn::other::BSP_PlayerRecord_IsTalking, self); }
 }
 }

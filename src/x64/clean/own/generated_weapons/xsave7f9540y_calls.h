@@ -32,10 +32,10 @@ constexpr u32 kText_finished = game::exe::var::text::finished;   // "finished"
 inline Object_18& g_E08F80 = global<Object_18>(game::exe::var::ai::followPath);
 inline Ref<MissionEvents>& g_F8A0C4 = global<Ref<MissionEvents>>(game::exe::var::missionEvents);
 namespace exe {
-inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegisters(game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
+inline float Math_MinFloatByRef(Word self, Word edx_) { return callFloatRegistersVia(k3_00415510, game::exe::fn::other::BSP_Math_MinFloatByRef, self, edx_); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return call<Vec3*>(game::exe::fn::entity::worldPosition, self); }
+inline Vec3* EntityPose_GetWorldPositionRefreshed(Word self) { return callVia<Vec3*>(k3_00427EB0, game::exe::fn::entity::worldPosition, self); }
 inline bool UnitInstance_IsAliveAndVisible(Word self) { return callVia<bool>(k3_0043F080, game::exe::fn::entity::isAliveAndVisible, self); }
 inline s32 CommandTarget_FromEntity(Word self, Word a1, Word a2) { return callVia<s32>(k3_00465080, game::exe::fn::planes::targetOfUnit, self, {a1, a2}); }
 inline s32 RawStringTree_Increment(Word self) { return callVia<s32>(k3_004BE730, game::exe::fn::other::BSP_RawStringTree_Increment_004be730, self); }
@@ -44,16 +44,16 @@ inline s32 STL_NativeStringIntTree_IncrementIterator(Word self) { return callVia
 inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline bool Entity_IsHostileToParty(Word self, Word a1) { return callVia<bool>(k3_005457C0, game::exe::fn::entity::isHostileTo, self, {a1}); }
 inline s32 WeaponDirector_FilledSlotCount(Word self) { return callVia<s32>(k3_0071BE60, game::exe::fn::planes::countOrders, self); }
-inline EntityCommand* WeaponDirector_CommandPathCursor(Word self, Word a1) { return call<EntityCommand*>(game::exe::fn::planes::pathOfOrder, self, {a1}); }
+inline EntityCommand* WeaponDirector_CommandPathCursor(Word self, Word a1) { return callVia<EntityCommand*>(k3_0071BFF0, game::exe::fn::planes::pathOfOrder, self, {a1}); }
 inline s32 WeaponDirector_RaiseCommandStage(Word self, Word a1) { return callVia<s32>(k3_0071D810, game::exe::fn::weapons::BSP_WeaponDirector_RaiseCommandStage, self, {a1}); }
 inline s32 WeaponDirector_RaiseOverrideStage(Word self, Word a1) { return callVia<s32>(k3_0071D9E0, game::exe::fn::planes::raiseStage, self, {a1}); }
 inline s32 WeaponDirector_IssueCommand(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071ECF0, game::exe::fn::planes::issueOrder, self, {a1, a2}); }
-template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return call<bool>(game::exe::fn::unit::isFormationFollower, self, {Word(a)...}); }
-template <class... A> s32 Unit_FormationLeader(Word self, A... a) { return call<s32>(game::exe::fn::entity::leaderOf, self, {Word(a)...}); }
-inline bool EntityCommand_PathCursorFollowStep(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<bool>(game::exe::fn::path::follow, self, {a1, a2, a3, a4, a5, a6}); }
+template <class... A> bool Unit_IsFormationFollower(Word self, A... a) { return callVia<bool>(k3_007788B0, game::exe::fn::unit::isFormationFollower, self, {Word(a)...}); }
+template <class... A> s32 Unit_FormationLeader(Word self, A... a) { return callVia<s32>(k3_007788D0, game::exe::fn::entity::leaderOf, self, {Word(a)...}); }
+inline bool EntityCommand_PathCursorFollowStep(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<bool>(k3_007ADD70, game::exe::fn::path::follow, self, {a1, a2, a3, a4, a5, a6}); }
 inline float ShipClass_GetTurnRadius(Word self) { return callFloatVia(k3_0082E850, game::exe::fn::ship::turnRadius, self); }
-inline s32 WeaponDirector_ReleaseInvalidFireTarget(Word self) { return call<s32>(game::exe::fn::weapons::BSP_WeaponDirector_ReleaseInvalidFireTarget, self); }
-inline s32 MissionProgress_WriteArchive(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_MissionProgress_WriteArchive, self, {a1}); }
+inline s32 WeaponDirector_ReleaseInvalidFireTarget(Word self) { return callVia<s32>(k3_00835F60, game::exe::fn::weapons::BSP_WeaponDirector_ReleaseInvalidFireTarget, self); }
+inline s32 MissionProgress_WriteArchive(Word self, Word a1) { return callVia<s32>(k3_0090CB40, game::exe::fn::script::BSP_MissionProgress_WriteArchive, self, {a1}); }
 inline s32 MissionEvents_ReportCommand(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00984300, game::exe::fn::missionScript::reportOrder, self, {a1, a2, a3, a4}); }
 }
 }

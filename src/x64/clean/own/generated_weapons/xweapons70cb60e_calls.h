@@ -15,6 +15,6 @@ inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSl
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 Bullet_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::weapons::BSP_Bullet_Destruct, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 CommandControllerBase_Destruct(Word self) { return callVia<s32>(k3_0071D480, game::exe::fn::director::destructBase, self); }
-inline s32 TickSubnode_Reparent(Word self, Word a1) { return call<s32>(game::exe::fn::step::move, self, {a1}); }
+inline s32 TickSubnode_Reparent(Word self, Word a1) { return callVia<s32>(k3_00876020, game::exe::fn::step::move, self, {a1}); }
 }
 }

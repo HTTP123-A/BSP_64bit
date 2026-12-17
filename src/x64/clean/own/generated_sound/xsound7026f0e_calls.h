@@ -12,9 +12,9 @@ inline Ref<StreamedDialogManager>& g_F8BBCC = global<Ref<StreamedDialogManager>>
 inline Ref<SoundManager>& g_F8BBD8 = global<Ref<SoundManager>>(game::exe::var::mission::sounds);
 namespace exe {
 inline bool StreamedDialogManager_IsDialogPlaying(Word self) { return callVia<bool>(k3_00A77730, game::exe::fn::files::BSP_StreamedDialogManager_IsDialogPlaying, self); }
-inline s32 StreamedDialogManager_EndDialogStream(Word self) { return call<s32>(game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream, self); }
+inline s32 StreamedDialogManager_EndDialogStream(Word self) { return callVia<s32>(k3_00A78620, game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream, self); }
 inline s32 SoundManager_PushPopSpeechDuck(Word self, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::sound::BSP_SoundManager_PushPopSpeechDuck, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
-inline s32 Interface_GetSoundListener(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::gameInterface::getSoundListener, self, {a1, a2}); }
+inline s32 Interface_GetSoundListener(Word self, Word a1, Word a2) { return callVia<s32>(k3_0068A670, game::exe::fn::gameInterface::getSoundListener, self, {a1, a2}); }
 inline s32 GunEffectSet_SetMix(Word self, Word a1) { return callVia<s32>(k3_0072AA10, game::exe::fn::gunEffectSet::setMix, self, {a1}); }
 inline s32 VoiceMuteTable_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_007785D0, game::exe::fn::sound::BSP_VoiceMuteTable_Find, self, {a1, a2}); }
 inline s32 PlayerRecord_StampVoiceTime(Word self, Word a1) { return callVia<s32>(k3_007F7490, game::exe::fn::sound::BSP_PlayerRecord_StampVoiceTime, self, {a1}); }

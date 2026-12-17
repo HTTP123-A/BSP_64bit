@@ -19,17 +19,17 @@ inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 inline Ref<InGameInterface>& g_E198C4 = global<Ref<InGameInterface>>(game::exe::var::view);
 namespace exe {
 inline PlaneSquadronTickableEntity* operator_new(Word a1) { return call<PlaneSquadronTickableEntity*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-inline float Math_TangentX87Float(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_TangentX87Float, 0, {a1}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline s32 CameraMover_ConstructBase(Word self) { return call<s32>(game::exe::fn::camera::BSP_CameraMover_ConstructBase, self); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline float Math_TangentX87Float(Word a1) { return callFloatVia(k3_00412E20, game::exe::fn::other::BSP_Math_TangentX87Float, 0, {a1}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloatVia(k3_00419010, game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 CameraMover_ConstructBase(Word self) { return callVia<s32>(k3_00432750, game::exe::fn::camera::BSP_CameraMover_ConstructBase, self); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438B10, game::exe::fn::math::turnBetween, 0, {a1, a2}); }
 inline s32 Game_SetCameraNearPlane(Word self, Word a1) { return callVia<s32>(k3_004B4940, game::exe::fn::planes::BSP_Game_SetCameraNearPlane, self, {a1}); }
-inline Object_14* InputManager_GetSingleton(Word self) { return call<Object_14*>(game::exe::fn::input::get, self); }
-inline s32 FrameJobPool_GetSingleton(Word self) { return call<s32>(game::exe::fn::app::BSP_FrameJobPool_GetSingleton, self); }
+inline Object_14* InputManager_GetSingleton(Word self) { return callVia<Object_14*>(k3_004BEC00, game::exe::fn::input::get, self); }
+inline s32 FrameJobPool_GetSingleton(Word self) { return callVia<s32>(k3_004C1130, game::exe::fn::app::BSP_FrameJobPool_GetSingleton, self); }
 inline float InputManager_GetActionHoldTime(Word a1) { return callFloatVia(k3_004C5070, game::exe::fn::camera::BSP_InputManager_GetActionHoldTime, 0, {a1}); }
 inline s32 SceneUnit_ApplyCommandProperty(Word self, Word edx_) { return callRegistersVia<s32>(k3_004E6B30, game::exe::fn::other::BSP_SceneUnit_ApplyCommandProperty, self, edx_); }
-inline s32 SceneUnit_DeferHierarchyToProperties(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::models::BSP_SceneUnit_DeferHierarchyToProperties, self, edx_, {a1}); }
+inline s32 SceneUnit_DeferHierarchyToProperties(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_004F03C0, game::exe::fn::models::BSP_SceneUnit_DeferHierarchyToProperties, self, edx_, {a1}); }
 inline s32 HudPlaneScreen_GetPayloadFrame(Word self) { return callVia<s32>(k3_00604C80, game::exe::fn::weapons::BSP_HudPlaneScreen_GetPayloadFrame, self); }
 inline bool InGameInterface_IsScreen8CShown(Word self) { return callVia<bool>(k3_0068A120, game::exe::fn::units::isScreen8C, self); }
 inline s32 UnitInstance_SendRoleTransfer(Word self, Word a1, Word a2) { return callVia<s32>(k3_0077C470, game::exe::fn::message::sendRole, self, {a1, a2}); }

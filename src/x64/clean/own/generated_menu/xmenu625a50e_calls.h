@@ -45,22 +45,22 @@ inline Ref<XenonSystemManager>& g_F8ABE8 = global<Ref<XenonSystemManager>>(game:
 namespace exe {
 inline s32 XenonSystemManager_GetActiveUserSlot(Word self) { return callVia<s32>(k3_00A3EAC0, game::exe::fn::other::BSP_XenonSystemManager_GetActiveUserSlot, self); }
 inline u64 XenonSystemManager_GetActiveXuid(Word self) { callVia<u32>(k3_00A3EB00, game::exe::fn::other::BSP_XenonSystemManager_GetActiveXuid, self); return bothWords(); }
-inline s32 function_A4D440(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::network::showGamerCard, 0, {a1, a2, a3}); }
-inline s32 function_A4D470(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::menu::showFriendRequest, 0, {a1, a2, a3}); }
-inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return call<s32>(game::exe::fn::gui::removePage, self, {a1}); }
-inline Object_37* GuiWidget_GetSize(Word self) { return call<Object_37*>(game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
-inline GuiText* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiText*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline s32 function_A4D440(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D440, game::exe::fn::network::showGamerCard, 0, {a1, a2, a3}); }
+inline s32 function_A4D470(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D470, game::exe::fn::menu::showFriendRequest, 0, {a1, a2, a3}); }
+inline s32 GuiManager_RemoveAndDestroyPage(Word self, Word a1) { return callVia<s32>(k3_00AA31F0, game::exe::fn::gui::removePage, self, {a1}); }
+inline Object_37* GuiWidget_GetSize(Word self) { return callVia<Object_37*>(k3_00AA6740, game::exe::fn::hud::BSP_GuiWidget_GetSize, self); }
+inline GuiText* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiText*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
 inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setText, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
-inline s32 SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
+inline s32 SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BD1120, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline u32 NativeString_Assign(Word self, Word a1) { return callVia<u32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool AutoTest_Step(Word self, Word a1) { return callVia<bool>(k3_00427190, game::exe::fn::autoTest::step, self, {a1}); }
 inline s32 Game_GetEffectiveGameMode(Word self) { return callVia<s32>(k3_004BCA50, game::exe::fn::session::gameMode, self); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
-inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return call<AutoTest*>(game::exe::fn::mission::hintsOwner, self); }
+inline AutoTest* ProfileHintsOwner_GetSingleton(Word self) { return callVia<AutoTest*>(k3_004C1E90, game::exe::fn::mission::hintsOwner, self); }
 inline s32 FrontEndScreen_Construct(Word self) { return callVia<s32>(k3_004F7180, game::exe::fn::other::BSP_FrontEndScreen_Construct, self); }
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
 inline s32 FrontEndScreen_CommitVisibility(Word self) { return callVia<s32>(k3_004F83B0, game::exe::fn::screen::commitVisibility, self); }
@@ -81,12 +81,12 @@ inline s32 function_625A00(Word self) { return callVia<s32>(k3_00625A00, game::e
 inline Object_8* function_625E40(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_8*>(k3_00625E40, game::exe::fn::menu::fn_625E40, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00626040, game::exe::fn::other::STL_Vector_InsertN_00626040, self, {a1, a2, a3, a4}); }
 inline s32 function_627820(Word self, Word a1) { return callVia<s32>(k3_00627820, game::exe::fn::other::fn_627820, self, {a1}); }
-inline s32 function_6278D0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_6278D0, self, {a1}); }
+inline s32 function_6278D0(Word self, Word a1) { return callVia<s32>(k3_006278D0, game::exe::fn::other::fn_6278D0, self, {a1}); }
 inline s32 RewardsScreen_Continue(Word self) { return callVia<s32>(k3_0062B110, game::exe::fn::other::BSP_RewardsScreen_Continue, self); }
 inline s32 GuiScroller_SetAutoScroll(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00683300, game::exe::fn::hud::BSP_GuiScroller_SetAutoScroll, self, {a1, a2, a3}); }
 inline s32 GuiScroller_Construct(Word self) { return callVia<s32>(k3_00683610, game::exe::fn::menu::constructScroller, self); }
 inline s32 GuiScroller_BeginThumbDrag(Word self) { return callVia<s32>(k3_00683A40, game::exe::fn::hud::BSP_GuiScroller_BeginThumbDrag, self); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
-inline bool ScoreTable_IsBadgeEarned(Word a1, Word a2) { return call<bool>(game::exe::fn::other::BSP_ScoreTable_IsBadgeEarned, 0, {a1, a2}); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
+inline bool ScoreTable_IsBadgeEarned(Word a1, Word a2) { return callVia<bool>(k3_0090C000, game::exe::fn::other::BSP_ScoreTable_IsBadgeEarned, 0, {a1, a2}); }
 }
 }

@@ -18,7 +18,7 @@ inline Ref<Object_28>& g_1090AB0 = global<Ref<Object_28>>(game::exe::var::timer)
 namespace exe {
 inline u32 NetworkConsoleHeader_ExtendSequence(Word a1, Word a2) { return callVia<u32>(k3_00A3A6B0, game::exe::fn::network::BSP_NetworkConsoleHeader_ExtendSequence, 0, {a1, a2}); }
 inline s32 NetworkConsoleChannel_Reset(Word self) { return callVia<s32>(k3_00A3AD10, game::exe::fn::network::BSP_NetworkConsoleChannel_Reset, self); }
-inline float NetworkConsoleChannel_EstimateLatency(Word self, Word a1) { return callFloat(game::exe::fn::network::BSP_NetworkConsoleChannel_EstimateLatency, self, {a1}); }
-inline s32 NetworkConsoleChannel_ProcessAcks(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_NetworkConsoleChannel_ProcessAcks, self, {a1}); }
+inline float NetworkConsoleChannel_EstimateLatency(Word self, Word a1) { return callFloatVia(k3_00A3AEF0, game::exe::fn::network::BSP_NetworkConsoleChannel_EstimateLatency, self, {a1}); }
+inline s32 NetworkConsoleChannel_ProcessAcks(Word self, Word a1) { return callVia<s32>(k3_00A3B420, game::exe::fn::network::BSP_NetworkConsoleChannel_ProcessAcks, self, {a1}); }
 }
 }

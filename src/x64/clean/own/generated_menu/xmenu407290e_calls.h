@@ -27,12 +27,12 @@ inline Ref<Game>& g_E188A8 = global<Ref<Game>>(game::exe::var::theGame);
 inline Ref<Object_22>& g_1090AB0 = global<Ref<Object_22>>(game::exe::var::timer);
 inline s32& g_1090AB8 = global<s32>(game::exe::var::data::data_1090AB8);
 namespace exe {
-inline s32 GuiTextPool_Destroy(Word self) { return call<s32>(game::exe::fn::hud::BSP_GuiTextPool_Destroy, self); }
+inline s32 GuiTextPool_Destroy(Word self) { return callVia<s32>(k3_00AB7420, game::exe::fn::hud::BSP_GuiTextPool_Destroy, self); }
 inline s32 String_SplitNonemptyOnByte(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00BD20A0, game::exe::fn::other::BSP_String_SplitNonemptyOnByte, self, edx_, {a1}); }
 inline Object_14* operator_new(Word a1) { return call<Object_14*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 function_BF8417(Word a1) { return call<s32>(game::exe::fn::other::fn_BF8417, 0, {a1}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 function_BF8417(Word a1) { return callVia<s32>(k3_00BF8417, game::exe::fn::other::fn_BF8417, 0, {a1}); }
 inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, self, {a1, a2, a3}); }
 inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return callVia<s32>(k3_00408720, game::exe::fn::other::BSP_CharacterString_AssignCounted, self, {a1, a2}); }
 inline s32 CountedPtrArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_0041E490, game::exe::fn::other::BSP_CountedPtrArray_Reserve, self, {a1}); }

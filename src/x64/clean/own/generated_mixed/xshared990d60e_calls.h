@@ -12,9 +12,9 @@ constexpr u32 kTable_SystemOptions = game::exe::var::rdata::rdata_D1D208;   // t
 constexpr u32 kText_LAND = game::exe::var::text::LAND;   // "LAND"
 namespace exe {
 inline s32 function_98E250(Word self) { return callVia<s32>(k3_0098E250, game::exe::fn::scene::fn_98E250, self); }
-inline s32 std_basic_ifstream_dtor(Word self) { return call<s32>(game::exe::fn::files::std_basic_ifstream_dtor_00991310, self); }
+inline s32 std_basic_ifstream_dtor(Word self) { return callVia<s32>(k3_00991310, game::exe::fn::files::std_basic_ifstream_dtor_00991310, self); }
 inline Object_5* std_use_facet(Word a1) { return callVia<Object_5*>(k3_00991D60, game::exe::fn::other::std_use_facet_00991d60, 0, {a1}); }
-inline s32 DownloadManagerBase_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_DownloadManagerBase_Destruct, self); }
+inline s32 DownloadManagerBase_Destruct(Word self) { return callVia<s32>(k3_009945E0, game::exe::fn::other::BSP_DownloadManagerBase_Destruct, self); }
 inline s32 ContentPackageArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_00994920, game::exe::fn::other::BSP_ContentPackageArray_Reserve, self, {a1}); }
 inline s32 ContentPackageArray_PushBack(Word self, Word a1) { return callVia<s32>(k3_00994A00, game::exe::fn::other::BSP_ContentPackageArray_PushBack, self, {a1}); }
 inline s32 ContentPackageArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00994A80, game::exe::fn::other::BSP_ContentPackageArray_Resize, self, {a1}); }

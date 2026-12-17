@@ -600,6 +600,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::NativeVertexElementArray_Append), "lanec_scene", "NativeVertexElementArray_Append", GAME_MEMBER(NativeVertexElementArray_Append)},
     {EXE_ROW(fn::scene::STL_AnimationNameTree_NewNode), "lanec_scene", "STL_AnimationNameTree_NewNode", GAME_STDCALL(STL_AnimationNameTree_NewNode)},
 };
+extern "C" const x32::Fn k3a_0082EF40 = GAME_REGISTERS(STL_UninitializedFillNIdleRecords); extern "C" void k3_0082EF40(x32::Cpu& c) { k3a_0082EF40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0059FB60 = GAME_MEMBER(function_59FB60); extern "C" void k3_0059FB60(x32::Cpu& c) { k3a_0059FB60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00614060 = GAME_MEMBER(STL_IntMap_Find); extern "C" void k3_00614060(x32::Cpu& c) { k3a_00614060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006171B0 = GAME_MEMBER(STL_Map_Subscript); extern "C" void k3_006171B0(x32::Cpu& c) { k3a_006171B0(c); }   // K3 direct target

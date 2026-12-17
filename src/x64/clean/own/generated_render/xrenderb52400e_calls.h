@@ -29,30 +29,30 @@ inline Ref<Object_30>& g_F8D394 = global<Ref<Object_30>>(game::exe::var::mission
 inline Ref<Object_18>& g_109CF04 = global<Ref<Object_18>>(game::exe::var::application);
 namespace exe {
 inline s32 RenderEffectBase_Destroy_D5E140(Word self) { return callVia<s32>(k3_00B0F5E0, game::exe::fn::render::BSP_RenderEffectBase_Destroy_D5E140, self); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
-inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::floats4, self, {a1, a2, a3}); }
-inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
-inline s32 RenderBatchPool_GetSingleton(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderBatchPool_GetSingleton, self); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline s32 Material_RegisterFloat4ArrayParameter(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B18AC0, game::exe::fn::render::floats4, self, {a1, a2, a3}); }
+inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18B20, game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
+inline s32 RenderBatchPool_GetSingleton(Word self) { return callVia<s32>(k3_00B1E870, game::exe::fn::render::BSP_RenderBatchPool_GetSingleton, self); }
 inline s32 ShaderStatePairs_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B40CF0, game::exe::fn::render::BSP_ShaderStatePairs_Reserve, self, {a1}); }
-inline Object_15* ShadowTextureHolder_GetTexture(Word self) { return call<Object_15*>(game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, self); }
-inline s32 RenderTextureSurfaceOwner_GetPrimarySurface(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, self); }
-inline s32 PostEffect_SetColor0Surface(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_PostEffect_SetColor0Surface, self, {a1}); }
-inline Material* RenderChild_GetMaterial14(Word self) { return call<Material*>(game::exe::fn::render::BSP_RenderChild_GetMaterial14, self); }
+inline Object_15* ShadowTextureHolder_GetTexture(Word self) { return callVia<Object_15*>(k3_00B4CB10, game::exe::fn::render::BSP_ShadowTextureHolder_GetTexture, self); }
+inline s32 RenderTextureSurfaceOwner_GetPrimarySurface(Word self) { return callVia<s32>(k3_00B4CB20, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, self); }
+inline s32 PostEffect_SetColor0Surface(Word self, Word a1) { return callVia<s32>(k3_00B4CB70, game::exe::fn::render::BSP_PostEffect_SetColor0Surface, self, {a1}); }
+inline Material* RenderChild_GetMaterial14(Word self) { return callVia<Material*>(k3_00B4CBA0, game::exe::fn::render::BSP_RenderChild_GetMaterial14, self); }
 inline s32 Downscale2x2_WriteSampleOffsets(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B4CD30, game::exe::fn::other::BSP_Downscale2x2_WriteSampleOffsets, 0, {a1, a2, a3}); }
-inline s32 PostEffect_SampleOffsetsBloom15(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(game::exe::fn::other::BSP_PostEffect_SampleOffsetsBloom15, 0, {a1, a2, a3, a4, a5, a6}); }
-inline s32 PostEffect_SampleOffsetsGaussBlur5x5(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::BSP_PostEffect_SampleOffsetsGaussBlur5x5, 0, {a1, a2, a3, a4, a5}); }
-inline s32 PostEffect_DrawFullscreenPrimitive(Word self, Word a1) { return call<s32>(game::exe::fn::postEffect::drawFullscreenPrimitive, self, {a1}); }
-inline RenderTextureSurfaceOwner* RenderTextureSurfaceOwner_Construct_D61EB8(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<RenderTextureSurfaceOwner*>(game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 PostEffect_SampleOffsetsBloom15(Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<s32>(k3_00B4D500, game::exe::fn::other::BSP_PostEffect_SampleOffsetsBloom15, 0, {a1, a2, a3, a4, a5, a6}); }
+inline s32 PostEffect_SampleOffsetsGaussBlur5x5(Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B4D980, game::exe::fn::other::BSP_PostEffect_SampleOffsetsGaussBlur5x5, 0, {a1, a2, a3, a4, a5}); }
+inline s32 PostEffect_DrawFullscreenPrimitive(Word self, Word a1) { return callVia<s32>(k3_00B4DCC0, game::exe::fn::postEffect::drawFullscreenPrimitive, self, {a1}); }
+inline RenderTextureSurfaceOwner* RenderTextureSurfaceOwner_Construct_D61EB8(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return callVia<RenderTextureSurfaceOwner*>(k3_00B4E020, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, self, {a1, a2, a3, a4, a5, a6}); }
 inline RenderChild* PostEffect20h_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<RenderChild*>(k3_00B4E470, game::exe::fn::other::BSP_PostEffect20h_Construct, self, {a1, a2, a3}); }
 inline s32 TextureVector24_Resize(Word self, Word a1) { return callVia<s32>(k3_00B52170, game::exe::fn::render::BSP_TextureVector24_Resize, self, {a1}); }
 inline s32 TextureVector12_Resize(Word self, Word a1) { return callVia<s32>(k3_00B521E0, game::exe::fn::render::BSP_TextureVector12_Resize, self, {a1}); }
 inline s32 RenderServiceTextureHelper_ReleaseAuxiliaries(Word self) { return callVia<s32>(k3_00B52270, game::exe::fn::render::BSP_RenderServiceTextureHelper_ReleaseAuxiliarie, self); }
-inline s32 RenderBatchPool_AppendDeadSlot(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RenderBatchPool_AppendDeadSlot, self, {a1}); }
+inline s32 RenderBatchPool_AppendDeadSlot(Word self, Word a1) { return callVia<s32>(k3_00B555E0, game::exe::fn::render::BSP_RenderBatchPool_AppendDeadSlot, self, {a1}); }
 inline s32 ShaderStateList_DestroyAndReturn(Word self) { return callVia<s32>(k3_00B56DE0, game::exe::fn::render::BSP_ShaderStateList_DestroyAndReturn, self); }
-inline s32 ShaderStateListPool_ReturnGlobalSlot(Word self) { return call<s32>(game::exe::fn::render::BSP_ShaderStateListPool_ReturnGlobalSlot, self); }
+inline s32 ShaderStateListPool_ReturnGlobalSlot(Word self) { return callVia<s32>(k3_00B623C0, game::exe::fn::render::BSP_ShaderStateListPool_ReturnGlobalSlot, self); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 }
 }

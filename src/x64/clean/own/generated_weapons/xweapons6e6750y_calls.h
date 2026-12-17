@@ -16,7 +16,7 @@ inline s32 RefCountedPtr_Release(Word self) { return callVia<s32>(k3_0071F3B0, g
 inline s32 Entity_PathInterfaceForKind(Word self) { return callVia<s32>(k3_007AC9D0, game::exe::fn::entity::pathOf, self); }
 inline s32 EntityCommand_PathCursorStartThunk(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_007B1D30, game::exe::fn::path::start, self, {a1, a2, a3, a4}); }
 inline s32 EntityPathSource_CreateForSlot(Word self, Word edx_) { return callRegistersVia<s32>(k3_007B2250, game::exe::fn::path::sourceFromPoints, self, edx_); }
-inline s32 EntityPathSource_CreateForEntity(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::path::sourceFromEntity, self, edx_); }
+inline s32 EntityPathSource_CreateForEntity(Word self, Word edx_) { return callRegistersVia<s32>(k3_007B22A0, game::exe::fn::path::sourceFromEntity, self, edx_); }
 inline s32 MissionEvents_ReportCommand(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00984300, game::exe::fn::missionScript::reportOrder, self, {a1, a2, a3, a4}); }
 inline s32 MissionEvents_ReportTarget(Word self, Word a1, Word a2) { return callVia<s32>(k3_00984800, game::exe::fn::missionScript::reportTarget, self, {a1, a2}); }
 }

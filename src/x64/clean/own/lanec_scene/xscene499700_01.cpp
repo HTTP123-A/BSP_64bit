@@ -565,6 +565,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_List_Destroy_009e48a0), "lanec_scene", "STL_List_Destroy", GAME_MEMBER(STL_List_Destroy)},
     {EXE_ROW(fn::scene::OceanPtrVector_EraseValueSwapLast), "lanec_scene", "OceanPtrVector_EraseValueSwapLast", GAME_MEMBER(OceanPtrVector_EraseValueSwapLast)},
 };
+extern "C" const x32::Fn k3a_00847CF0 = GAME_MEMBER(STL_UninitializedFillNShipyardNamesWrap); extern "C" void k3_00847CF0(x32::Cpu& c) { k3a_00847CF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00847EB0 = GAME_REGISTERS(STL_UninitializedCopyShipyardNames); extern "C" void k3_00847EB0(x32::Cpu& c) { k3a_00847EB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00499700 = GAME_MEMBER(STL_BitVector_Erase); extern "C" void k3_00499700(x32::Cpu& c) { k3a_00499700(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049E050 = GAME_MEMBER(STL_CheckedNativeStringVector_Resize); extern "C" void k3_0049E050(x32::Cpu& c) { k3a_0049E050(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B4C50 = GAME_MEMBER(function_4B4C50); extern "C" void k3_004B4C50(x32::Cpu& c) { k3a_004B4C50(c); }   // K3 direct target

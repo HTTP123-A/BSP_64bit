@@ -17,7 +17,7 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 ArchiveWriter_SaveEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0096E3A0, game::exe::fn::files::BSP_ArchiveWriter_SaveEntitySet, self, edx_, {a1, a2}); }
 inline s32 ArchiveWriter_SaveIntSet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0096E460, game::exe::fn::files::BSP_ArchiveWriter_SaveIntSet, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadIntSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::saved::loadNumbers, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadEntitySet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009721C0, game::exe::fn::saved::loadEntities, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadIntSet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009722D0, game::exe::fn::saved::loadNumbers, self, edx_, {a1, a2}); }
 }
 }

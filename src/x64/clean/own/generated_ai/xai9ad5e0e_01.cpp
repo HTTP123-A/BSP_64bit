@@ -233,6 +233,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskDropKamikaze_CommandClass), "auto_ai", "BotTaskDropKamikaze_CommandClass", GAME_STDCALL(BotTaskDropKamikaze_CommandClass)},
     {EXE_ROW(fn::ai::BotTaskDropKamikaze_GetName), "auto_ai", "BotTaskDropKamikaze_GetName", GAME_STDCALL(BotTaskDropKamikaze_GetName)},
 };
+extern "C" const x32::Fn k3a_009AD720 = GAME_MEMBER(BotApproachDropKamikaze_Construct); extern "C" void k3_009AD720(x32::Cpu& c) { k3a_009AD720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AD920 = GAME_MEMBER(BotApproachDropKamikaze_ConstructFromBag); extern "C" void k3_009AD920(x32::Cpu& c) { k3a_009AD920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009ADBF0 = GAME_MEMBER(BotTaskDropKamikaze_Construct); extern "C" void k3_009ADBF0(x32::Cpu& c) { k3a_009ADBF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009ADCC0 = GAME_MEMBER(BotStateDropKamikazeFollow_ReleasePending); extern "C" void k3_009ADCC0(x32::Cpu& c) { k3a_009ADCC0(c); }   // K3 direct target
@@ -240,3 +241,4 @@ extern "C" const x32::Fn k3a_009ADD40 = GAME_MEMBER(BotTaskDropKamikaze_IsAttack
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_009ADAE0 = &::game::xai9ad5e0e::enter_9ADAE0; extern "C" void k3_009ADAE0(x32::Cpu& c) { k3a_009ADAE0(c); }   // K3 direct target (batch 6: adapter of this module)

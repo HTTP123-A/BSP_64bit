@@ -430,3 +430,9 @@ extern "C" const x32::Fn k3a_008DF9B0 = GAME_MEMBER(ObjectiveSet_AddUnitExpandin
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008D9930 = &::game::xscene8d8f40e::enter_8D9930; extern "C" void k3_008D9930(x32::Cpu& c) { k3a_008D9930(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008D9980 = &::game::xscene8d8f40e::enter_8D9980; extern "C" void k3_008D9980(x32::Cpu& c) { k3a_008D9980(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008D99F0 = &::game::xscene8d8f40e::enter_8D99F0; extern "C" void k3_008D99F0(x32::Cpu& c) { k3a_008D99F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008D9A80 = &::game::xscene8d8f40e::enter_8D9A80; extern "C" void k3_008D9A80(x32::Cpu& c) { k3a_008D9A80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008D9AD0 = &::game::xscene8d8f40e::enter_8D9AD0; extern "C" void k3_008D9AD0(x32::Cpu& c) { k3a_008D9AD0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_008D9B40 = &::game::xscene8d8f40e::enter_8D9B40; extern "C" void k3_008D9B40(x32::Cpu& c) { k3a_008D9B40(c); }   // K3 direct target (batch 6: adapter of this module)

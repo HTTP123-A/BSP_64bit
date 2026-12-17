@@ -185,6 +185,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::pushNetworkScreen), "auto_network", "MultiMenu_PushRequestInterfaceLogged", GAME_MEMBER(MultiMenu_PushRequestInterfaceLogged)},
     {EXE_ROW(fn::hud::BSP_MultiMenu_PopRequestInterfaceUpTo), "auto_network", "MultiMenu_PopRequestInterfaceUpTo", GAME_MEMBER(MultiMenu_PopRequestInterfaceUpTo)},
 };
+extern "C" const x32::Fn k3a_00687C00 = GAME_STDCALL(Singleton_Destroy); extern "C" void k3_00687C00(x32::Cpu& c) { k3a_00687C00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00656670 = GAME_MEMBER(SessionMessageA9_Construct); extern "C" void k3_00656670(x32::Cpu& c) { k3a_00656670(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0067D6B0 = GAME_MEMBER(WideString_AssignZ); extern "C" void k3_0067D6B0(x32::Cpu& c) { k3a_0067D6B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006882A0 = GAME_MEMBER(MultiMenu_ClosePauseInterface); extern "C" void k3_006882A0(x32::Cpu& c) { k3a_006882A0(c); }   // K3 direct target

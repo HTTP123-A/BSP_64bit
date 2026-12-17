@@ -332,6 +332,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_StringAliasRecord_Destroy), "auto_scene", "StringAliasRecord_Destroy", GAME_MEMBER(StringAliasRecord_Destroy)},
     {EXE_ROW(fn::scene::Game_ReceiveContactWorldPoints), "auto_scene", "Game_ReceiveContactWorldPoints", GAME_MEMBER(Game_ReceiveContactWorldPoints)},
 };
+extern "C" const x32::Fn k3a_004CD7F0 = GAME_REGISTERS(Scene_DeriveShortName); extern "C" void k3_004CD7F0(x32::Cpu& c) { k3a_004CD7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CCB70 = GAME_MEMBER(Unknown_Dtor); extern "C" void k3_004CCB70(x32::Cpu& c) { k3a_004CCB70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CF3F0 = GAME_MEMBER(GameSmallStringNodeList_ClearActualStorage); extern "C" void k3_004CF3F0(x32::Cpu& c) { k3a_004CF3F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D0490 = GAME_STDCALL(function_4D0490); extern "C" void k3_004D0490(x32::Cpu& c) { k3a_004D0490(c); }   // K3 direct target

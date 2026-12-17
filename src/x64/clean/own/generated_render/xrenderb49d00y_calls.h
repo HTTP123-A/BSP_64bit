@@ -7,7 +7,7 @@
 namespace game::xrenderb49d00y {
 inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(game::exe::var::mission::renderer);
 namespace exe {
-inline Object_6* D3D9Renderer_GetDevice(Word self) { return call<Object_6*>(game::exe::fn::render::BSP_D3D9Renderer_GetDevice, self); }
+inline Object_6* D3D9Renderer_GetDevice(Word self) { return callVia<Object_6*>(k3_00B1FEF0, game::exe::fn::render::BSP_D3D9Renderer_GetDevice, self); }
 inline s32 PhysicalVertexBuffer_ReleaseForReset(Word self) { return callVia<s32>(k3_00B23270, game::exe::fn::render::lose, self); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }

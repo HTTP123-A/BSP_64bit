@@ -452,7 +452,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::OptionsScreen_OnFocus), "auto_menu", "OptionsScreen_OnFocus", GAME_STDCALL(OptionsScreen_OnFocus)},
     {EXE_ROW(fn::menu::OptionsScreen_RefreshFocus), "auto_menu", "OptionsScreen_RefreshFocus", GAME_STDCALL(OptionsScreen_RefreshFocus)},
 };
+extern "C" const x32::Fn k3a_005ED5D0 = GAME_MEMBER(HudObjectivesScreen_SetExpanded); extern "C" void k3_005ED5D0(x32::Cpu& c) { k3a_005ED5D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005ECBA0 = GAME_MEMBER(MultiModeSelectorScreen_StepOption); extern "C" void k3_005ECBA0(x32::Cpu& c) { k3a_005ECBA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005ECA90 = &::game::xmenu5eca90e::enter_5ECA90; extern "C" void k3_005ECA90(x32::Cpu& c) { k3a_005ECA90(c); }   // K3 direct target (batch 6: adapter of this module)

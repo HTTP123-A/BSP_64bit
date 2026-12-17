@@ -181,6 +181,23 @@ x32::Rep rows[] = {
     {0xB1F760, "render_targets", "setFarthest", GAME_MEMBER(setFarthest)},
     {0xB1F7D0, "render_targets", "isCut", GAME_MEMBER(isCut)},
 };
+extern "C" const x32::Fn k3a_00533FA0 = GAME_STDCALL(createSection); extern "C" void k3_00533FA0(x32::Cpu& c) { k3a_00533FA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B179F0 = GAME_MEMBER(lightingOf); extern "C" void k3_00B179F0(x32::Cpu& c) { k3a_00B179F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B189F0 = GAME_MEMBER(setTexture); extern "C" void k3_00B189F0(x32::Cpu& c) { k3a_00B189F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B18A40 = GAME_MEMBER(setOwner); extern "C" void k3_00B18A40(x32::Cpu& c) { k3a_00B18A40(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B18AC0 = GAME_MEMBER(addList); extern "C" void k3_00B18AC0(x32::Cpu& c) { k3a_00B18AC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F6D0 = GAME_MEMBER(colourTarget); extern "C" void k3_00B1F6D0(x32::Cpu& c) { k3a_00B1F6D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1FAB0 = GAME_MEMBER(setColourTarget); extern "C" void k3_00B1FAB0(x32::Cpu& c) { k3a_00B1FAB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B72B20 = GAME_MEMBER(streamCountOf); extern "C" void k3_00B72B20(x32::Cpu& c) { k3a_00B72B20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B73260 = GAME_MEMBER(streamOf); extern "C" void k3_00B73260(x32::Cpu& c) { k3a_00B73260(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B73BB0 = GAME_MEMBER(setStream); extern "C" void k3_00B73BB0(x32::Cpu& c) { k3a_00B73BB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B73C10 = GAME_MEMBER(forgetSections); extern "C" void k3_00B73C10(x32::Cpu& c) { k3a_00B73C10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B857F0 = GAME_MEMBER(constructSection); extern "C" void k3_00B857F0(x32::Cpu& c) { k3a_00B857F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B85B80 = GAME_MEMBER(addStream); extern "C" void k3_00B85B80(x32::Cpu& c) { k3a_00B85B80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B864C0 = GAME_MEMBER(setMaterial); extern "C" void k3_00B864C0(x32::Cpu& c) { k3a_00B864C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B86550 = GAME_MEMBER(clearStreams); extern "C" void k3_00B86550(x32::Cpu& c) { k3a_00B86550(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B865A0 = GAME_MEMBER(rebuildLayout); extern "C" void k3_00B865A0(x32::Cpu& c) { k3a_00B865A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B86650 = GAME_MEMBER(setLayout); extern "C" void k3_00B86650(x32::Cpu& c) { k3a_00B86650(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1FB00 = GAME_MEMBER(setDepthTarget); extern "C" void k3_00B1FB00(x32::Cpu& c) { k3a_00B1FB00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B172D0 = GAME_MEMBER(effectName); extern "C" void k3_00B172D0(x32::Cpu& c) { k3a_00B172D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B172E0 = GAME_MEMBER(setEffectOrder); extern "C" void k3_00B172E0(x32::Cpu& c) { k3a_00B172E0(c); }   // K3 direct target
@@ -196,3 +213,8 @@ extern "C" const x32::Fn k3a_00B72B50 = GAME_MEMBER(forgetBounds); extern "C" vo
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B18AA0 = &x32::FnT<decltype(&::game::render::addNumber<4,0>)>::adapt<x32::CC_THISCALL, &::game::render::addNumber<4,0>>; extern "C" void k3_00B18AA0(x32::Cpu& c) { k3a_00B18AA0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B18AE0 = &x32::FnT<decltype(&::game::render::addNumber<3,0>)>::adapt<x32::CC_THISCALL, &::game::render::addNumber<3,0>>; extern "C" void k3_00B18AE0(x32::Cpu& c) { k3a_00B18AE0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B18B00 = &x32::FnT<decltype(&::game::render::addNumber<2,0>)>::adapt<x32::CC_THISCALL, &::game::render::addNumber<2,0>>; extern "C" void k3_00B18B00(x32::Cpu& c) { k3a_00B18B00(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B18B20 = &x32::FnT<decltype(&::game::render::addNumber<1,0>)>::adapt<x32::CC_THISCALL, &::game::render::addNumber<1,0>>; extern "C" void k3_00B18B20(x32::Cpu& c) { k3a_00B18B20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B18B40 = &x32::FnT<decltype(&::game::render::addNumber<16,1>)>::adapt<x32::CC_THISCALL, &::game::render::addNumber<16,1>>; extern "C" void k3_00B18B40(x32::Cpu& c) { k3a_00B18B40(c); }   // K3 direct target (batch 6: adapter of this module)

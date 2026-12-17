@@ -7,7 +7,7 @@
 namespace game::xscript750430e {
 
 namespace exe {
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 LuaTrigger_Destruct(Word self) { return callVia<s32>(k3_0074FC40, game::exe::fn::script::BSP_LuaTrigger_Destruct, self); }
 }
 }

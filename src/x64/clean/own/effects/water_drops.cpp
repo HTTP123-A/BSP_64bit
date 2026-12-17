@@ -218,6 +218,7 @@ x32::Rep rows[] = {
     {0xBC2030, "weather_drops", "construct", GAME_MEMBER(construct)},
     {0xBC2340, "weather_drops", "draw", GAME_MEMBER(draw)},
 };
+extern "C" const x32::Fn k3a_00BC1F30 = GAME_MEMBER(destroy); extern "C" void k3_00BC1F30(x32::Cpu& c) { k3a_00BC1F30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC2030 = GAME_MEMBER(construct); extern "C" void k3_00BC2030(x32::Cpu& c) { k3a_00BC2030(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

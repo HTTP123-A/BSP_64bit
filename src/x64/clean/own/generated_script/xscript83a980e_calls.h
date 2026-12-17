@@ -16,6 +16,6 @@ inline Object_2* function_83A980(Word self, Word a1, Word a2, Word a3, Word a4, 
 inline Object_4* function_83A9E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<Object_4*>(k3_0083A9E0, game::exe::fn::script::fn_83A9E0, self, {a1, a2, a3, a4, a5}); }
 inline s32 STL_Vector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0083AB40, game::exe::fn::other::STL_Vector_InsertN_0083AB40, self, {a1, a2, a3, a4}); }
 inline s32 STL_Vector_InsertN_83AE40(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_0083AE40, game::exe::fn::other::STL_Vector_InsertN_0083AE40, self, {a1, a2, a3, a4}); }
-inline s32 VehicleClass_ReadLuaFields(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_VehicleClass_ReadLuaFields, self, {a1}); }
+inline s32 VehicleClass_ReadLuaFields(Word self, Word a1) { return callVia<s32>(k3_00960230, game::exe::fn::script::BSP_VehicleClass_ReadLuaFields, self, {a1}); }
 }
 }

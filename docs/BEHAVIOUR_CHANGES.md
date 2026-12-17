@@ -48,3 +48,6 @@ Numbers may also differ in the last digits everywhere: the code counts with plai
 - A shadow of the show room's light that could not be made is passed over (`registerUnitLibrary`); the game used the null pointer.
 - The health of a squadron counts the five places of planes at most, and an airfield cursor that points to nothing lists nothing (`listHangarClasses`); the game read on.
 - Live gets no second question about the state of the menu inside one update (`activityNumber`).
+
+## Debug drawing of the producer removed (`src/x64/clean/own/strip_rep.cpp`, module strip_debugui, 17.12 lane F)
+- The debug line drawing of avoid zones (004166E0, 00416840, 004169A0, 004178B0, 00417990), convex hulls (006FB030) and ship AI boxes (009D7260) does nothing: these were the producer's debug tools, never shown in a release game. Empty bodies with the exe's stack cleanup (ret 4 / ret 0, checked in the exe), no result is read by a caller.

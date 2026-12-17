@@ -21,17 +21,8 @@ void TickSubList_UnlinkFromReceiver(TickSubList* self, Object_2* object) {
     }
 }
 
-// 876B78
-// to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
-void enter_876B78(Cpu& c) {
-    using namespace plain;
-    const u32 entry = c.esp;
-    c.esp = entry + 4; return;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_TickSubList_UnlinkFromReceiver), "auto_mixed", "TickSubList_UnlinkFromReceiver", GAME_MEMBER(TickSubList_UnlinkFromReceiver)},
-    {s32(game::exe::fn::shared::fn_876B78), "auto_mixed", "sub_876B78", enter_876B78},
 };
 const bool installed = install(rows);
 }  // namespace

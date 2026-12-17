@@ -10,7 +10,7 @@ constexpr u32 kTable_LuaStateHolder = game::exe::var::rdata::luaMachineVtable;  
 constexpr u32 kTable_MissionLuaFunctionNames = game::exe::var::rdata::rdata_CF82E8;   // table of functions
 namespace exe {
 inline s32 close_state(Word esi_) { return callWith<s32>(game::exe::fn::other::close_state, {{&Cpu::esi, esi_}}, {}); }
-inline s32 function_A68B80(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::other::fn_A68B80, self, edx_, {a1}); }
+inline s32 function_A68B80(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00A68B80, game::exe::fn::other::fn_A68B80, self, edx_, {a1}); }
 inline s32 luaC_separateudata(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A6C1F0, game::exe::fn::script::luaC_separateudata, self, edx_); }
 inline s32 luaF_close(Word self, Word edx_) { return callRegistersVia<s32>(k3_00A70070, game::exe::fn::script::luaF_close, self, edx_); }
 inline Object_3* function_5FD1B0() { return callVia<Object_3*>(k3_005FD1B0, game::exe::fn::other::fn_5FD1B0, 0); }

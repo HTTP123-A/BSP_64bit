@@ -164,6 +164,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_ReceiveKicked), "auto_network", "Session_ReceiveKicked", GAME_MEMBER(Session_ReceiveKicked)},
     {s32(game::exe::fn::network::BSP_MMultiPlayer_ServerSendSceneScoring), "auto_network", "MMultiPlayer_ServerSendSceneScoring", enter_76D1B0},
 };
+extern "C" const x32::Fn k3a_0076CFD0 = GAME_STDCALL(SessionMessage4D_ReceivePendingSelection); extern "C" void k3_0076CFD0(x32::Cpu& c) { k3a_0076CFD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076CD20 = GAME_MEMBER(Session_ReceiveConnState); extern "C" void k3_0076CD20(x32::Cpu& c) { k3a_0076CD20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D030 = GAME_STDCALL(Session_ReceiveSceneLoad); extern "C" void k3_0076D030(x32::Cpu& c) { k3a_0076D030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D0E0 = GAME_STDCALL(Session_ReceiveGameClosed); extern "C" void k3_0076D0E0(x32::Cpu& c) { k3a_0076D0E0(c); }   // K3 direct target
@@ -173,3 +174,5 @@ extern "C" const x32::Fn k3a_0076D090 = GAME_STDCALL(Session_HostReceiveSceneLoa
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0076CEA0 = &::game::xnetwork76cd20e::enter_76CEA0; extern "C" void k3_0076CEA0(x32::Cpu& c) { k3a_0076CEA0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0076D1B0 = &::game::xnetwork76cd20e::enter_76D1B0; extern "C" void k3_0076D1B0(x32::Cpu& c) { k3a_0076D1B0(c); }   // K3 direct target (batch 6: adapter of this module)

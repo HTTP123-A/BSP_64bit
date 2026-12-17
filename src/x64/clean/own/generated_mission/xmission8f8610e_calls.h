@@ -43,27 +43,27 @@ inline s32& g_E1999C = global<s32>(game::exe::var::data::data_E1999C);
 inline s32& g_E199A0 = global<s32>(game::exe::var::skills::spot);
 inline s32& g_F8A30C = global<s32>(game::exe::var::data::data_F8A30C);
 namespace exe {
-inline Object_5* create_navigator_robot_config() { return call<Object_5*>(game::exe::fn::ai::create_navigator_robot_config_009dbfe0, 0); }
+inline Object_5* create_navigator_robot_config() { return callVia<Object_5*>(k3_009DBFE0, game::exe::fn::ai::create_navigator_robot_config_009dbfe0, 0); }
 inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return callVia<s32>(k3_00B66BD0, game::exe::fn::mission::constructScripts, self); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline s32 LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline s32 LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<s32>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
-inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B69D40, game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A020, game::exe::fn::mission::openScripts, self, {a1}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF67A7, game::exe::fn::other::memmove_s, 0, {a1, a2, a3, a4}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 NativeString_Duplicate(Word self) { return callVia<s32>(k3_00438E40, game::exe::fn::other::BSP_NativeString_Duplicate, self); }
 inline s32 construct_borrowed_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438F80, game::exe::fn::other::construct_borrowed_cstring_key_00438f80, self, {a1}); }
 inline s32 transfer_cstring_key(Word self, Word a1) { return callVia<s32>(k3_00438FE0, game::exe::fn::other::transfer_cstring_key_00438fe0, self, {a1}); }
 inline s32 destroy_cstring_key(Word self) { return callVia<s32>(k3_00439000, game::exe::fn::other::destroy_cstring_key_00439000, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
 inline s32 find_robot_config(Word self) { return callVia<s32>(k3_00900AF0, game::exe::fn::ai::find_robot_config_00900af0, self); }
 inline s32 STL_robot_registry_insert_unique(Word self, Word a1, Word a2) { return callVia<s32>(k3_00901210, game::exe::fn::ai::STL_robot_registry_insert_unique_00901210, self, {a1, a2}); }
-inline s32 register_robot_config(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::ai::register_robot_config_009013d0, self, edx_); }
+inline s32 register_robot_config(Word self, Word edx_) { return callRegistersVia<s32>(k3_009013D0, game::exe::fn::ai::register_robot_config_009013d0, self, edx_); }
 inline s32 function_9063C0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_009063C0, game::exe::fn::mission::fn_9063C0, self, edx_, {a1, a2}); }
 inline s32 function_9076B0(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_009076B0, game::exe::fn::mission::fn_9076B0, self, edx_, {a1}); }
 inline s32 function_907750(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00907750, game::exe::fn::mission::fn_907750, self, edx_, {a1, a2}); }

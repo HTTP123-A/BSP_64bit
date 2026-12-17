@@ -600,6 +600,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::function_5A4DA0), "auto_menu", "function_5A4DA0", GAME_STDCALL(function_5A4DA0)},
     {EXE_ROW(fn::menu::function_5A4E10), "auto_menu", "function_5A4E10", GAME_STDCALL(function_5A4E10)},
 };
+extern "C" const x32::Fn k3a_005A2C30 = GAME_STDCALL(HudMap_CreateSimpleColorModel); extern "C" void k3_005A2C30(x32::Cpu& c) { k3a_005A2C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005A3AA0 = GAME_MEMBER(HudMapScreen_DeleteMarkerObjects); extern "C" void k3_005A3AA0(x32::Cpu& c) { k3a_005A3AA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

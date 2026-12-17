@@ -24,7 +24,8 @@ constexpr u32 nowhere = var::nowhere;
 }  // namespace calls
 
 namespace at {
-constexpr u32 viewUnitPick = 0xCC, pickUnderCrosshair = 0x4C, pickOrderGiven = 0xD8;    // view +CCh = HudUnitPickScreen; its +4Ch = PickUnit's answer
+using weapon_groups::at::viewUnitPick; using weapon_groups::at::pickUnderCrosshair;   // view +CCh = HudUnitPickScreen; its +4Ch = PickUnit's answer
+constexpr u32 pickOrderGiven = 0xD8;
 constexpr u32 gameIsNetwork = 0x19C4;                                                  // theGame: the attackmove variant is asked only then
 constexpr u32 unitSide = 0x54, unitNetworkId = 0x174;                                  // Actor
 constexpr u32 slotAttackMoveOk = 91 * 4;                                               // unit table slot 91: (order name, target) -> al
@@ -43,8 +44,7 @@ template <class E> inline u32 vfn(E& e, u32 object, u32 slotOffset) { return e.r
 template <class E> inline u32 candidate(E& e) {
     const u32 me = e.r32(calls::player), view = e.r32(calls::view);
     if (!me || !view) return 0;
-    const u32 pick = e.r32(view + at::viewUnitPick);
-    const u32 target = pick ? e.r32(pick + at::pickUnderCrosshair) : 0;
+    const u32 target = weapon_groups::unitUnderCrosshair(e);
     if (!target || target == me || e.r32(target + at::unitSide) == e.r32(me + at::unitSide)) return 0;
     return target;
 }

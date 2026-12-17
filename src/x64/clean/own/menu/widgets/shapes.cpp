@@ -225,3 +225,8 @@ x32::Rep rows[] = {
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace menu
+extern "C" const x32::Fn k3a_00ABC920 = &x32::FnT<decltype(&::menu::curveClear)>::adapt<x32::CC_THISCALL, &::menu::curveClear>; extern "C" void k3_00ABC920(x32::Cpu& c) { k3a_00ABC920(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00ABC970 = &x32::FnT<decltype(&::menu::curveAdd)>::adapt<x32::CC_THISCALL, &::menu::curveAdd>; extern "C" void k3_00ABC970(x32::Cpu& c) { k3a_00ABC970(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00ABF6F0 = &x32::FnT<decltype(&::menu::sectionSetTexture)>::adapt<x32::CC_THISCALL, &::menu::sectionSetTexture>; extern "C" void k3_00ABF6F0(x32::Cpu& c) { k3a_00ABF6F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00ACBEC0 = &x32::FnT<decltype(&::menu::modelSetTransform)>::adapt<x32::CC_THISCALL, &::menu::modelSetTransform>; extern "C" void k3_00ACBEC0(x32::Cpu& c) { k3a_00ACBEC0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00ACF0C0 = &x32::FnT<decltype(&::menu::frameStateSize)>::adapt<x32::CC_THISCALL, &::menu::frameStateSize>; extern "C" void k3_00ACF0C0(x32::Cpu& c) { k3a_00ACF0C0(c); }   // K3 direct target (batch 6: adapter of this module)

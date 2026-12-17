@@ -1,6 +1,7 @@
 // xoceanba44f0y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xoceanba44f0y_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xoceanba44f0y {
 namespace {
@@ -333,6 +334,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::initialize), "auto_ocean", "OceanWaterParticles_Initialize", GAME_MEMBER(OceanWaterParticles_Initialize)},
     {EXE_ROW(fn::models::BSP_OceanWaveField_BuildProjectedGridMesh), "auto_ocean", "OceanWaveField_BuildProjectedGridMesh", GAME_MEMBER(OceanWaveField_BuildProjectedGridMesh)},
 };
+// k3_00BA5240 moved to ocean/field_life.cpp (17/12 lane B: laneE7 made that row the winner, auto text pinned off; k3verify B10.60)
 const bool installed = install(rows);
 }  // namespace
 }

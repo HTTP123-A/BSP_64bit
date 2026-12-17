@@ -1,5 +1,6 @@
 // by hand: fix_ai, 15.12.2026; the judge: proven
 #include "h4f4520_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h4f4520 {
 namespace {
@@ -42,6 +43,7 @@ s32 Circle2f_IntersectionsByCenters(Circle2f* center1, Object_2* center2, float 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Circle2f_IntersectionsByCenters), "auto_ai", "Circle2f_IntersectionsByCenters", GAME_REGISTERS(Circle2f_IntersectionsByCenters)},
 };
+extern "C" const x32::Fn k3a_004F4520 = GAME_REGISTERS(Circle2f_IntersectionsByCenters); extern "C" void k3_004F4520(x32::Cpu& c) { k3a_004F4520(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -300,6 +300,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::XLiveSystem_ResetVoice), "auto_network", "XLiveSystem_ResetVoice", GAME_MEMBER(XLiveSystem_ResetVoice)},
     {EXE_ROW(fn::network::fn_A46760), "auto_network", "function_A46760", GAME_MEMBER(function_A46760)},
 };
+extern "C" const x32::Fn k3a_00A46330 = GAME_MEMBER(XLiveSystem_SendLocalVoice); extern "C" void k3_00A46330(x32::Cpu& c) { k3a_00A46330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A45E70 = GAME_MEMBER(function_A45E70); extern "C" void k3_00A45E70(x32::Cpu& c) { k3a_00A45E70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A45F70 = GAME_STDCALL(function_A45F70); extern "C" void k3_00A45F70(x32::Cpu& c) { k3a_00A45F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A46010 = GAME_MEMBER(function_A46010); extern "C" void k3_00A46010(x32::Cpu& c) { k3a_00A46010(c); }   // K3 direct target

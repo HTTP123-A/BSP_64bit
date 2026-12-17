@@ -1,5 +1,6 @@
 // permissions.cpp - small questions and settings of a unit's orders (its director), and the message that tells other computers about them.
 #include "../director/director_types.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace weapons::permissions {
 namespace calls {
@@ -65,6 +66,8 @@ x32::Rep rows[] = {
     ROW(0x71C470, "moveStepPart", moveStepPart), ROW(0x71C480, "isNone", isNone), ROW(0x71C4A0, "retire", retire), ROW(0x80E1B0, "currentOrder", currentOrder),
     ROW(0x7214C0, "tell", tell), ROW(0x721980, "hear", hear), {0x727BD0, "weapon_permissions", "rankTargets", GAME_STDCALL(rankTargets)},
 };
+extern "C" const x32::Fn k3a_0071C0B0 = (GAME_MEMBER(setPathPoint)); extern "C" void k3_0071C0B0(x32::Cpu& c) { k3a_0071C0B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007214C0 = (GAME_MEMBER(tell)); extern "C" void k3_007214C0(x32::Cpu& c) { k3a_007214C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace weapons::permissions

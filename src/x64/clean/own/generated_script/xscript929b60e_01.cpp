@@ -1,6 +1,7 @@
 // xscript929b60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript929b60e_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript929b60e {
 namespace {
@@ -120,6 +121,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::LuaSpawn_RaySphere), "auto_script", "LuaSpawn_RaySphere", GAME_REGISTERS(LuaSpawn_RaySphere)},
     {EXE_ROW(fn::script::BSP_LuaSpawn_RingPoints), "auto_script", "LuaSpawn_RingPoints", GAME_REGISTERS(LuaSpawn_RingPoints)},
 };
+extern "C" const x32::Fn k3a_00941FA0 = GAME_REGISTERS(LuaSpawn_RingPoints); extern "C" void k3_00941FA0(x32::Cpu& c) { k3a_00941FA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

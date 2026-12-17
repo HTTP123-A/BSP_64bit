@@ -205,6 +205,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_MaterialRecords_Allocate), "auto_render", "MaterialRecords_Allocate", GAME_MEMBER(MaterialRecords_Allocate)},
     {EXE_ROW(fn::render::BSP_RenderService_SetMotionBlurAndSamples), "auto_render", "RenderService_SetMotionBlurAndSamples", GAME_MEMBER(RenderService_SetMotionBlurAndSamples)},
 };
+extern "C" const x32::Fn k3a_00B0CC10 = GAME_MEMBER(RenderFrameCounters_ClearBank); extern "C" void k3_00B0CC10(x32::Cpu& c) { k3a_00B0CC10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B0D580 = GAME_MEMBER(RenderService_SetMotionBlurAndSamples); extern "C" void k3_00B0D580(x32::Cpu& c) { k3a_00B0D580(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE0710 = GAME_MEMBER(TerrainRenderObject_SetFlag40); extern "C" void k3_00AE0710(x32::Cpu& c) { k3a_00AE0710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE2C80 = GAME_MEMBER(TerrainRenderObject_SetFlag38); extern "C" void k3_00AE2C80(x32::Cpu& c) { k3a_00AE2C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0CCE0 = GAME_MEMBER(RenderFrameCounters_Construct); extern "C" void k3_00B0CCE0(x32::Cpu& c) { k3a_00B0CCE0(c); }   // K3 direct target
@@ -216,3 +218,4 @@ extern "C" const x32::Fn k3a_00B0CD80 = GAME_MEMBER(RenderService_InitializePara
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00ADAC90 = &::game::xrenderadac90e::enter_ADAC90; extern "C" void k3_00ADAC90(x32::Cpu& c) { k3a_00ADAC90(c); }   // K3 direct target (batch 6: adapter of this module)

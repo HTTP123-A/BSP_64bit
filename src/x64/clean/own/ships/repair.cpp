@@ -248,6 +248,8 @@ x32::Rep rows[] = {
     {0x81AD40, "ship_repair", "repairKindOf", GAME_STDCALL(repairKindOf)},
     {0x825450, "ship_repair", "stepInDock", GAME_MEMBER(stepInDock)},
 };
+extern "C" const x32::Fn k3a_00939FE0 = GAME_MEMBER(allowFailureRepair); extern "C" void k3_00939FE0(x32::Cpu& c) { k3a_00939FE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093C520 = GAME_MEMBER(repairFailures); extern "C" void k3_0093C520(x32::Cpu& c) { k3a_0093C520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00825450 = GAME_MEMBER(stepInDock); extern "C" void k3_00825450(x32::Cpu& c) { k3a_00825450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093AA00 = GAME_MEMBER(failureRow); extern "C" void k3_0093AA00(x32::Cpu& c) { k3a_0093AA00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093C120 = GAME_MEMBER(flood); extern "C" void k3_0093C120(x32::Cpu& c) { k3a_0093C120(c); }   // K3 direct target

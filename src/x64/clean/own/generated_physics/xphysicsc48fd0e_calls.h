@@ -99,11 +99,11 @@ inline Object_17* DYN_SAPProxy_FindPair(Word eax_, Word a1) { return callWith<Ob
 inline s32 DYN_SAPBroadPhaseManager2_CreatePair(Word edi_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::DYN_SAPBroadPhaseManager2_CreatePair_00C3FFE0, {{&Cpu::edi, edi_}}, {a1, a2}); }
 inline s32 DYN_SAPProxy_RemovePairReferenceAt(Word esi_, Word a1) { return callWith<s32>(game::exe::fn::other::DYN_SAPProxy_RemovePairReferenceAt_00C40D80, {{&Cpu::esi, esi_}}, {a1}); }
 inline s32 Dyn_LCPSolver_ApplyWarmStart(Word eax_) { return callWith<s32>(game::exe::fn::other::Dyn_LCPSolver_ApplyWarmStart, {{&Cpu::eax, eax_}}, {}); }
-inline s32 Dyn_ProfileNode_Construct(Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::other::Dyn_ProfileNode_Construct, 0, edx_, {a1, a2}); }
+inline s32 Dyn_ProfileNode_Construct(Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00C44000, game::exe::fn::other::Dyn_ProfileNode_Construct, 0, edx_, {a1, a2}); }
 inline s32 DYN_SAPBroadPhaseManager2_ErasePair(Word eax_, Word ebx_, Word a1) { return callWith<s32>(game::exe::fn::other::DYN_SAPBroadPhaseManager2_ErasePair_00C4BCD0, {{&Cpu::eax, eax_}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 DYN_SAPBroadPhaseManager2_ApplyPairDecision(Word self, Word edx_, Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::other::DYN_SAPBroadPhaseManager2_ApplyPairDecision_00C4, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::eax, eax_}}, {a1, a2}); }
-inline s32 DYN_SAPBroadPhaseManager2_MoveAxisEndpoints(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::DYN_SAPBroadPhaseManager2_MoveAxisEndpoints_00C4, 0, {a1, a2, a3}); }
+inline s32 DYN_SAPBroadPhaseManager2_MoveAxisEndpoints(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00C4BE10, game::exe::fn::other::DYN_SAPBroadPhaseManager2_MoveAxisEndpoints_00C4, 0, {a1, a2, a3}); }
 inline s32 Dyn_LCPSolver_BuildConstraintRows(Word esi_, Word a1) { return callWith<s32>(game::exe::fn::other::Dyn_LCPSolver_BuildConstraintRows, {{&Cpu::esi, esi_}}, {a1}); }
-inline float Math_AbsFloat(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_AbsFloat, 0, {a1}); }
+inline float Math_AbsFloat(Word a1) { return callFloatVia(k3_00401170, game::exe::fn::other::BSP_Math_AbsFloat, 0, {a1}); }
 }
 }

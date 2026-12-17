@@ -7,6 +7,8 @@
 // in a Lua table of its own, SmartShots["s<id>"], so every line of the shared guidance reads and writes them as it does for a Lua missile.
 //
 // Body (the shot): msl::Vec3 place(); msl::Vec3 forward(); void steer(const msl::Vec3& unit); void setSpeed(double); void end();
+//   const char* why (how it ended, for the "MSL ... end:" line: hit / miss / fuze / lost);
+//   bool hasEffect(int how); void endWith(int how, const msl::Vec3& at): its class's own end effect (kEndsInAir / kEndsOnShip), missile_flight.cpp;
 //   game: missile_flight.cpp (a Rocket object); offline: tools/msl_groups/shot_test.cpp (a point that turns and changes speed at once,
 //   as EntityTurnToPosition + SquadronSetSpeed do with a missile plane, BURKE_MSL 16/12).
 // Not (yet): fire-control channels, submarine SpawnNew launches, tube put, SAM magazine / VLS cell relocation (local in smartweapons.lua),
@@ -20,10 +22,12 @@
 #include "gen_src/shared/msl_luahost.h"
 #include "gen_src/shared/msl_sam.h"
 #include "gen_src/shared/msl_aam.h"
+#include "gen_src/shared/salvo_plan.h"
 #else
 #include "msl_luahost.h"
 #include "msl_sam.h"
 #include "msl_aam.h"
+#include "salvo_plan.h"
 #endif
 #include "shot_inbox.h"
 
@@ -38,6 +42,13 @@ constexpr double kAamDropMetres = 28.0;                                   // m: 
 constexpr double kSamAcquireRange = 6500.0;                              // m: SmartStandard.acquireRange, luaStandardFindTarget takes no farther group
 constexpr double kAamLaunchSpeed = 285.0;                                 // m/s: SmartAamFlights[1010].launch (AIM-9), for a class without its own
 
+// what the shot host needs from missile_flight.cpp (tests: their own): the salvo plan's count and the log lines for the gate
+struct PlanEnv {
+    int (*committedOn)(int32_t target, int32_t side) = nullptr;           // missile_flight.cpp (tests: their own)
+    void (*log)(const char* line) = nullptr;                              // guest64.log (luaSmartLog only renames the ship in the 64-bit game)
+};
+inline PlanEnv& planEnv() { static PlanEnv e; return e; }
+constexpr int kEndsInAir = 1, kEndsOnShip = 2;                           // Body::endWith: ExplAirEfx, ExplArmorEfx of its class
 template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
     using Base = msl::LuaHost<A>;
     Body* body = nullptr;
@@ -63,7 +74,27 @@ template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
     void TravelAlt(Ent e, double v) { if (e != self) Base::TravelAlt(e, v); }                      // the height comes from the law (cruise)
     void AttackAlt(Ent e, double v) { if (e != self) Base::AttackAlt(e, v); }
     void MoveTo(Ent e, const Vec3& v) { if (e != self) Base::MoveTo(e, v); }                       // a shot has no PilotMoveTo controller
-    void Kill(Ent e) { if (e != self) return Base::Kill(e); ++this->kills; body->end(); }
+    void Kill(Ent e) {                                                   // another one killed by this shot (AAM on a plane): a hit
+        if (e != self) { body->why = "hit"; return Base::Kill(e); }
+        ++this->kills;
+        if (!body->why) body->why = "miss";                              // ended by its law without a hit: fuel out, water, coast timeout
+        body->end();
+    }
+    void Impact(Ent e, const Vec3& at, Ent plane) { if (e == self) body->why = "hit"; Base::Impact(e, at, plane); }   // SAM proximity hit
+    void Log(const std::string& text) {                                  // the air burst lines also to guest64.log (the gate grades them)
+        Base::Log(text);
+        if (planEnv().log && (text.find(" burst at ") != std::string::npos || text.find("climbing to burst") != std::string::npos)) planEnv().log(text.c_str());
+    }
+    // its own effects where it ends, loaded with its class (missile_flight.cpp; never made mid-battle): Burst = ExplAirEfx, Blast (fuze on
+    // a ship) = ExplArmorEfx. A class without one (data not installed, tools/msl_groups/fx/install_blast_fx.py): the stock effect of before.
+    void Burst(Ent e, const Vec3& v) {                                   // msl_step.h LostClimb: no target
+        if (e == self) body->why = "lost";
+        if (e == self && body->hasEffect(kEndsInAir)) body->endWith(kEndsInAir, v); else Base::Burst(e, v);
+    }
+    void Blast(Ent e, const Vec3& v) {                                   // msl_step.h MissileFuze: on a ship
+        if (e == self) body->why = "fuze";
+        if (e == self && body->hasEffect(kEndsOnShip)) body->endWith(kEndsOnShip, v); else Base::Blast(e, v);
+    }
     void PilotSetTarget(Ent e, Ent t) { if (e != self) Base::PilotSetTarget(e, t); }               // the target is MslTarget / SmartAamShot
     void AamTraceFlight(Ent e, Ent shot, double now, const char* phase, const Vec3* aim, bool armed) {
         if (e != self) Base::AamTraceFlight(e, shot, now, phase, aim, armed);                      // Lua trace reads GetPosition/GetSquadronPlanes(unit)
@@ -79,11 +110,14 @@ template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
 
 // What the launcher gives a new missile: its vehicle (SmartMissile / SmartSamProfiles / SmartAamFlights key),
 // and the Lua tables of who fired it and of its target (0 = none), already on the stack.
-// targetId: what the launch tick chose (the target's ID, 0 = none), for the "MSL shot" line of missile_flight.cpp.
-struct Launch { double vehicle = 0, id = 0; Ent owner = 0, target = 0; mutable double targetId = 0; };
+// targetId: what the launch tick chose (the target's ID, 0 = none): missile_flight.cpp keeps it as the shot's target (the side's
+// "missiles in flight" of the salvo plan) and logs it. ordered: the player's own trigger (its target is never re-planned).
+// noLock: the player's own AAM fired without a lock (aam_lock.h kNoLock): no target of any other kind, it flies straight ("<name> - NO LOCK")
+struct Launch { double vehicle = 0, id = 0; Ent owner = 0, target = 0; bool ordered = false; mutable double targetId = 0; bool noLock = false; };
 
 constexpr int kTable = 5;                                                 // lua_type of a table
 constexpr int kFunction = 6;                                              // lua_type of a function
+constexpr int kNilType = 0, kNumberType = 3, kStringType = 4;            // lua_type of nil, a number, a string
 
 template <class A> Ent lookupProfile(typename A::S* L, const char* tableName, double vehicle) {
     const int base = A::gettop(L);
@@ -121,33 +155,175 @@ template <class A, class H> void resolveTargetPlane(H& h, Ent target, const Vec3
     A::settop(L, base);
 }
 
-// A ship missile fired with no target of its launcher (the gun had none: a manual shot at empty sea, B10.42 Tomahawks "target 0").
-// luaMissileStep takes luaMissileFindTarget then: the launcher's lock, else the best enemy ship (or fort, for a land-attack missile).
-// That function reads the missile's own entity, which a shot has not; luaSmartPickTargets(ship, class, 1, p) is the same choice made
-// from the launcher (locked target first, in the missile's range, Tomahawk only ships / forts) and is global. 0 = none: the law ends it.
-template <class A, class H> Ent pickShipTarget(H& h, Ent owner, double vehicle, const Vec3& p) {
-    if (!owner || h.Truthy(owner, "Dead")) return 0;
+// The salvo plan on the Lua thread (shared/salvo_plan.h, owner 17/12 on B10.50 "a Burke dumps 4-6 at one target"). Our own code, no
+// Ultra.* call: the 64-bit game has no Ultra table (its Lua opens the libraries itself, luabridge's hook never runs), so neither the
+// luasys port nor Ultra.GetMissilesInFlight reach the scripts there, and the scripts' own count of missiles in flight stays 0.
+// Candidates: recon[owner.Party].enemy[kind] for MissileShipTypes (+ "landfort" for a land-attack missile), alive, Tomahawk only what
+// luaTomahawkTargetAllowed takes, inside salvo::kAntiShipMargin x SmartMissile range and beyond SmartAuto.minRange. Score as SmartAuto:
+// SmartAutoWeight[kind] - distance / range, +10 for the ship's own lock. W = salvo::wanted(kind, GetHpPercentage), C = the side's anti-ship
+// missiles flying at it (PlanEnv::committedOn: the shot list, whose target is the one each launch tick chose, + the inbox).
+struct PlanResult {
+    double best = 0, bestScore = -1e300;                                  // the ID of the best target with room (0 = none)
+    double any = 0, anyScore = -1e300;                                    // the best target at all (a missile already in the air)
+    std::string name, kind;                                               // of the best one with room
+    double health = 1;
+    int wanted = 0, committed = 0;
+    int room = 0;                                                         // sum of max(0, W - C)
+    double side = 0;
+};
+template <class A> double globalNumber(typename A::S* L, const char* table, const char* key, double def) {
+    const int base = A::gettop(L);
+    A::getglobal(L, table);
+    double v = def;
+    if (A::type(L, -1) == kTable) { A::getfield(L, -1, key); if (A::type(L, -1) == kNumberType) v = A::tonumber(L, -1); }
+    A::settop(L, base);
+    return v;
+}
+template <class A, class H> void planTargets(H& h, Ent owner, double vehicle, const Vec3& p, PlanResult& r) {
     typename A::S* const L = h.L;
     const int base = A::gettop(L);
-    A::getglobal(L, "luaSmartPickTargets");
-    if (A::type(L, -1) != kFunction) { A::settop(L, base); return 0; }
-    h.PushEnt(owner);
+    if (!owner || h.Truthy(owner, "Dead") || !h.Num(owner, "Party", r.side)) return;
+    A::getglobal(L, "SmartMissile");
+    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
     A::pushnumber(L, vehicle);
-    A::pushnumber(L, 1);
-    h.PushVec(p);
-    if (A::pcall(L, 4, 1) != 0 || A::type(L, -1) != kTable) { A::settop(L, base); return 0; }
-    A::rawgeti(L, -1, 1);
-    if (A::type(L, -1) != kTable) { A::settop(L, base); return 0; }
+    A::gettable(L, -2);
+    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
+    const Ent spec = A::gettop(L);
+    double range = 0;
+    if (!h.Num(spec, "range", range) || range <= 0) { A::settop(L, base); return; }
+    const bool land = h.Truthy(spec, "land"), tomahawk = vehicle == 972;
+    const double minRange = globalNumber<A>(L, "SmartAuto", "minRange", 0);
+    Ent locked = 0;
+    if (h.CanAsk(owner)) h.AttackTarget(owner, locked);
+    A::getglobal(L, "recon");
+    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
+    A::pushnumber(L, r.side);
+    A::gettable(L, -2);
+    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
+    A::getfield(L, -1, "enemy");
+    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
+    const int enemy = A::gettop(L);
+    A::getglobal(L, "MissileShipTypes");
+    const int kinds = A::gettop(L);
+    for (int i = 1; i <= 16; ++i) {
+        const int top = A::gettop(L);
+        if (A::type(L, kinds) == kTable) A::rawgeti(L, kinds, i); else A::pushnil(L);
+        if (A::type(L, -1) != kStringType) {
+            A::settop(L, top);
+            if (!land) break;
+            A::pushstring(L, "landfort");                                  // after the ship kinds: forts for a land-attack missile
+            i = 16;
+        }
+        const char* const kindText = A::tostr(L, -1);
+        const std::string kind = kindText ? kindText : "";
+        A::getfield(L, enemy, kind.c_str());
+        if (A::type(L, -1) != kTable) { A::settop(L, top); continue; }
+        const int list = A::gettop(L);
+        A::pushnil(L);                                                     // for _, e in pairs(list), with the global next
+        for (int guard = 0; guard < 512; ++guard) {
+            const int key = A::gettop(L);
+            A::getglobal(L, "next");
+            A::pushvalue(L, list);
+            A::pushvalue(L, key);
+            if (A::pcall(L, 2, 2) != 0 || A::type(L, key + 1) == kNilType) break;
+            const Ent e = key + 2;
+            Vec3 tp;
+            if (A::type(L, e) == kTable && !h.Truthy(e, "Dead") && (!tomahawk || h.TomahawkAllowed(e)) && h.Pos(e, tp)) {
+                const double d = std::sqrt((tp.x - p.x) * (tp.x - p.x) + (tp.z - p.z) * (tp.z - p.z));
+                if (d <= range * msl::salvo::kAntiShipMargin && d >= minRange) {
+                    double score = globalNumber<A>(L, "SmartAutoWeight", kind.c_str(), 1) - d / range;
+                    if (locked && A::rawequal(L, e, locked)) score += 10;
+                    double hp = 1;
+                    A::getglobal(L, "GetHpPercentage");
+                    A::pushvalue(L, e);
+                    if (A::pcall(L, 1, 1) == 0 && A::type(L, -1) == kNumberType) hp = A::tonumber(L, -1);
+                    A::settop(L, key + 2);
+                    const double id = h.KeyNum(e, "ID");
+                    const int wanted = msl::salvo::wanted(kind.c_str(), hp);
+                    const int committed = planEnv().committedOn ? planEnv().committedOn(static_cast<int32_t>(id), static_cast<int32_t>(r.side)) : 0;
+                    if (wanted > committed) r.room += wanted - committed;
+                    if (score > r.anyScore) { r.anyScore = score; r.any = id; }
+                    if (wanted > committed && score > r.bestScore) {
+                        r.bestScore = score; r.best = id; r.name = h.Str(e, "Name"); r.kind = kind; r.health = hp;
+                        r.wanted = wanted; r.committed = committed;
+                    }
+                }
+            }
+            A::settop(L, key + 1);                                         // the new key ...
+            A::insert(L, key);                                             // ... where the old one was
+            A::settop(L, key);
+        }
+        A::settop(L, top);
+    }
+    A::settop(L, base);
+}
+// a ship's SAMs guided at once: SmartFc.ships[ship.Class.ID].midcourse when FC is on and the class has one (the FC channels, owner 17/12:
+// 2 for a Burke), else salvo::kSamPerShip. One number for FcCan and gun_fire.h's gate.
+template <class A, class H> int samCapOf(H& h, Ent ship, bool* fromRow = nullptr) {
+    typename A::S* const L = h.L;
+    const int base = A::gettop(L);
+    int cap = msl::salvo::kSamPerShip;
+    const double cls = h.ClassNum(ship, "ID", 0);
+    A::getglobal(L, "SmartFc");
+    if (A::type(L, -1) == kTable && h.Truthy(A::gettop(L), "enabled")) {
+        A::getfield(L, -1, "ships");
+        if (A::type(L, -1) == kTable) {
+            A::pushnumber(L, cls);
+            A::gettable(L, -2);
+            double midcourse = 0;
+            if (A::type(L, -1) == kTable && h.Num(A::gettop(L), "midcourse", midcourse) && midcourse > 0) {
+                cap = static_cast<int>(midcourse);
+                if (fromRow) *fromRow = true;
+            }
+        }
+    }
+    A::settop(L, base);
+    return cap;
+}
+// thisTable[id]: the unit table of that ID on the stack (0 = none)
+template <class A> Ent pushUnitById(typename A::S* L, double id) {
+    if (id == 0) return 0;
+    char key[24];
+    std::snprintf(key, sizeof key, "%.0f", id);
+    A::getglobal(L, "thisTable");
+    if (A::type(L, -1) != kTable) { A::settop(L, -2); return 0; }
+    A::getfield(L, -1, key);
+    A::insert(L, -2);
+    A::settop(L, -2);
+    if (A::type(L, -1) != kTable) { A::settop(L, -2); return 0; }
     return A::gettop(L);
+}
+// a ship missile that the player did not aim takes the best target with room; none: its launcher's target, else the best at all (it is
+// in the air already; gun_fire.h shipHolds keeps that rare). Logged for the gate: "AUTO <ship> plan <target> id <T> (<dd/ca..> hp N%):
+// wants W, flying/queued C, now 1".
+template <class A, class H> Ent pickShipTarget(H& h, Ent owner, double vehicle, const Vec3& p, Ent launcherTarget) {
+    PlanResult r;
+    planTargets<A>(h, owner, vehicle, p, r);
+    if (r.best != 0) {
+        if (planEnv().log) {
+            char line[256];
+            std::snprintf(line, sizeof line, "AUTO %s plan %s id %.0f (%s hp %.0f%%): wants %d, flying/queued %d, now 1", h.Str(owner, "Name").c_str(),
+                          r.name.c_str(), r.best, msl::salvo::code(r.kind.c_str()), std::floor(r.health * 100), r.wanted, r.committed);
+            planEnv().log(line);
+        }
+        return pushUnitById<A>(h.L, r.best);
+    }
+    if (launcherTarget) return launcherTarget;
+    if (r.any != 0 && planEnv().log) {
+        char line[160];
+        std::snprintf(line, sizeof line, "AUTO %s plan: every target has its share, the missile in the air takes id %.0f", h.Str(owner, "Name").c_str(), r.any);
+        planEnv().log(line);
+    }
+    return pushUnitById<A>(h.L, r.any);
 }
 
 // the launch tick of luaMissileStep (ship anti-ship / land-attack and air-launched AGM-109 / Kh-55)
 template <class A, class H> void launchTick(H& h, Ent unit, Ent spec, const Launch& launch) {
     const bool isAir = h.Truthy(spec, "air");
     const Vec3 p = h.body->place();
-    Ent target = launch.target;
+    Ent target = launch.ordered || isAir ? launch.target : 0;              // the player's aim stays; a ship's AI missile takes the plan
     if (!target && isAir) target = carrierLockedTarget(h, launch.owner);
-    if (!target && !isAir) target = pickShipTarget<A>(h, launch.owner, launch.vehicle, p);
+    if (!target && !isAir) target = pickShipTarget<A>(h, launch.owner, launch.vehicle, p, launch.target);
     if (target) launch.targetId = h.KeyNum(target, "ID");
     const double now = h.Now();
     h.SetNum(unit, "MslBorn", now);
@@ -215,15 +391,13 @@ template <class A, class H> bool samLaunchTick(H& h, Ent unit, double vehicle, c
         h.GN("SmartStandard", "acquireRange", acquire);
         const double dx = tp.x - p.x, dy = tp.y - p.y, dz = tp.z - p.z;
         if (dx * dx + dy * dy + dz * dz > acquire * acquire) {
-            msl::SamAirburst(h, unit, pr, p, "out-of-range", false);
-            h.Kill(unit);
-            return true;
+            msl::SamLog(h, unit, pr, "out-of-range plane=" + h.Str(unit, "SmTargetID"));
+            return msl::LostClimb(h, unit, p, "SmSpeed", launchSpeed, pr.name + " lost");   // climbs out of the cell and bursts high
         }
     }
     if (!plane || h.Truthy(plane, "Dead") || !target || h.Truthy(target, "Dead")) {
-        msl::SamAirburst(h, unit, pr, p, "no-lock", false);
-        h.Kill(unit);
-        return true;
+        msl::SamLog(h, unit, pr, "no-lock");
+        return msl::LostClimb(h, unit, p, "SmSpeed", launchSpeed, pr.name + " lost");
     }
     if (!h.Pos(plane, tp)) return false;
     h.SetVec(unit, "SmTargetPrev", tp);
@@ -259,29 +433,6 @@ template <class A, class H> void readAamReleaseCfg(H& h, double vehicle, double&
     A::settop(L, base);
 }
 
-template <class A, class H> void aamLockedTarget(H& h, Ent owner, Ent& groupOut, Ent& planeOut, Ent& idOut) {
-    groupOut = 0;
-    planeOut = 0;
-    idOut = 0;
-    typename A::S* const L = h.L;
-    const int base = A::gettop(L);
-    A::getglobal(L, "Mission");
-    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
-    A::getfield(L, -1, "SmartAam");
-    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
-    const Ent state = A::gettop(L);
-    const Ent squad = h.Get(state, "squad");
-    if (squad && owner && !h.Same(squad, owner)) { A::settop(L, base); return; }
-    const Ent target = h.Get(state, "target");
-    if (!target) { A::settop(L, base); return; }
-    const Ent group = h.Get(target, "group"), plane = h.Get(target, "plane");
-    if (!group || !plane || h.Truthy(group, "Dead") || h.Truthy(plane, "Dead")) { A::settop(L, base); return; }
-    groupOut = group;
-    planeOut = plane;
-    idOut = h.Raw(target, "id");
-    if (!A::toboolean(L, idOut)) idOut = 0;
-}
-
 // the launch tick of luaAamStep (air-to-air 1010 AIM-9, 1011 R-33, 1029 AIM-120C)
 template <class A, class H> bool aamLaunchTick(H& h, Ent unit, Ent spec, double vehicle, const Launch& launch, double now) {
     typename A::S* const L = h.L;
@@ -302,14 +453,15 @@ template <class A, class H> bool aamLaunchTick(H& h, Ent unit, Ent spec, double 
         h.SetEnt(shot, "carrier", launch.owner);
         h.SetEnt(shot, "squad", launch.owner);
     }
+    // the target: of the player's jet its lock (aam_lock.h, the one lock of the player: the Lua lock Mission.SmartAam is no longer read), of an AI
+    // carrier what it attacks; then what the carrier's unit attacks. The player's shot without a lock takes nothing.
     Ent group = 0, plane = 0, id = 0;
-    aamLockedTarget<A>(h, launch.owner, group, plane, id);
-    if (!plane) {
-        Ent fallback = launch.target;
-        if (!fallback) fallback = carrierLockedTarget(h, launch.owner);
-        if (fallback) {
-            group = fallback;
-            resolveTargetPlane<A>(h, fallback, p, plane, id);
+    if (!launch.noLock) {
+        Ent target = launch.target;
+        if (!target) target = carrierLockedTarget(h, launch.owner);
+        if (target) {
+            group = target;
+            resolveTargetPlane<A>(h, target, p, plane, id);
         }
     }
     if (group && plane) {

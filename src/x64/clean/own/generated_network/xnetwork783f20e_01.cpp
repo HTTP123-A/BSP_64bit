@@ -496,6 +496,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::LanHostRecord_Destruct), "auto_network", "LanHostRecord_Destruct", GAME_MEMBER(LanHostRecord_Destruct)},
     {EXE_ROW(fn::network::function_784F30), "auto_network", "function_784F30", GAME_MEMBER(function_784F30)},
 };
+extern "C" const x32::Fn k3a_007849C0 = GAME_MEMBER(GamePeer_FlushMatchingRecords); extern "C" void k3_007849C0(x32::Cpu& c) { k3a_007849C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00783F20 = GAME_MEMBER(function_783F20); extern "C" void k3_00783F20(x32::Cpu& c) { k3a_00783F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00784790 = GAME_MEMBER(SessionTransport_BroadcastExcept); extern "C" void k3_00784790(x32::Cpu& c) { k3a_00784790(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00784830 = GAME_MEMBER(SessionTransport_BroadcastMessage); extern "C" void k3_00784830(x32::Cpu& c) { k3a_00784830(c); }   // K3 direct target
@@ -506,3 +507,4 @@ extern "C" const x32::Fn k3a_00784CD0 = GAME_MEMBER(MNetwork_ConsumeSinglePeerFl
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_007844E0 = &::game::xnetwork783f20e::enter_7844E0; extern "C" void k3_007844E0(x32::Cpu& c) { k3a_007844E0(c); }   // K3 direct target (batch 6: adapter of this module)

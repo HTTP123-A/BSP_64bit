@@ -332,6 +332,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_Reset_Copy), "auto_network", "XLiveMatchmaking_Reset_Copy", GAME_MEMBER(XLiveMatchmaking_Reset_Copy)},
     {EXE_ROW(fn::network::BSP_XLiveMatchmaking_SelectQueryId), "auto_network", "XLiveMatchmaking_SelectQueryId", GAME_STDCALL(XLiveMatchmaking_SelectQueryId)},
 };
+extern "C" const x32::Fn k3a_00A4AFD0 = GAME_MEMBER(XLiveHostQos_Cancel); extern "C" void k3_00A4AFD0(x32::Cpu& c) { k3a_00A4AFD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4B1F0 = GAME_MEMBER(XLiveSession_PollOverlapped); extern "C" void k3_00A4B1F0(x32::Cpu& c) { k3a_00A4B1F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A4B490 = GAME_STDCALL(XLiveMatchmaking_SelectQueryId); extern "C" void k3_00A4B490(x32::Cpu& c) { k3a_00A4B490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4AF20 = GAME_MEMBER(XLiveSession_CompleteDelete); extern "C" void k3_00A4AF20(x32::Cpu& c) { k3a_00A4AF20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4AF70 = GAME_MEMBER(XLiveMatchmaking_CancelSearch); extern "C" void k3_00A4AF70(x32::Cpu& c) { k3a_00A4AF70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4B020 = GAME_MEMBER(XLiveSession_TerminateXNet_Thunk); extern "C" void k3_00A4B020(x32::Cpu& c) { k3a_00A4B020(c); }   // K3 direct target
@@ -343,3 +346,4 @@ extern "C" const x32::Fn k3a_00A4B460 = GAME_MEMBER(XLiveMatchmaking_Reset_Copy)
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A4AED0 = &::game::xnetworka4aed0e::enter_A4AED0; extern "C" void k3_00A4AED0(x32::Cpu& c) { k3a_00A4AED0(c); }   // K3 direct target (batch 6: adapter of this module)

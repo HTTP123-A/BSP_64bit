@@ -158,6 +158,7 @@ x32::Rep rows[] = {
     {0x812600, "ship_helm", "flakMounts", GAME_MEMBER(flakMounts)},
     {0x812CD0, "ship_helm", "copyActiveTarget", GAME_MEMBER(copyActiveTarget)},
 };
+extern "C" const x32::Fn k3a_00816A40 = GAME_MEMBER(steer); extern "C" void k3_00816A40(x32::Cpu& c) { k3a_00816A40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080FC30 = GAME_MEMBER(topSpeedOf); extern "C" void k3_0080FC30(x32::Cpu& c) { k3a_0080FC30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00811940 = GAME_MEMBER(turnRateNow); extern "C" void k3_00811940(x32::Cpu& c) { k3a_00811940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00813020 = GAME_MEMBER(stepHelm); extern "C" void k3_00813020(x32::Cpu& c) { k3a_00813020(c); }   // K3 direct target

@@ -22,21 +22,21 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline Object_12* GameTuning_GetSingleton(Word self) { return call<Object_12*>(game::exe::fn::settings::tuning, self); }
+inline Object_12* GameTuning_GetSingleton(Word self) { return callVia<Object_12*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline SessionMessage* CommandTarget_FromEntity(Word self, Word a1, Word a2) { return callVia<SessionMessage*>(k3_00465080, game::exe::fn::planes::targetOfUnit, self, {a1, a2}); }
-inline Plane* Game_GetControlledVehicle() { return call<Plane*>(game::exe::fn::hud::playerUnit, 0); }
+inline Plane* Game_GetControlledVehicle() { return callVia<Plane*>(k3_004B4B00, game::exe::fn::hud::playerUnit, 0); }
 inline s32 FrontEndScreen_Destruct(Word self) { return callVia<s32>(k3_004F71A0, game::exe::fn::weaponGroups::endScreen, self); }
 inline s32 TMPL_PtrFloatHeap_AdjustHeap(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00522D60, game::exe::fn::other::TMPL_PtrFloatHeap_AdjustHeap_00522d60, self, edx_, {a1, a2, a3}); }
 inline s32 ObserverHandle_Construct(Word self, Word a1) { return callVia<s32>(k3_00523480, game::exe::fn::other::BSP_ObserverHandle_Construct_00523480, self, {a1}); }
 inline s32 TMPL_NodeList_Clear(Word self) { return callVia<s32>(k3_005234F0, game::exe::fn::other::TMPL_NodeList_Clear_005234f0, self); }
 inline Object_2* TMPL_ObserverHandle_CopyRange(Word a1, Word a2, Word a3) { return callVia<Object_2*>(k3_00524000, game::exe::fn::other::TMPL_ObserverHandle_CopyRange_00524000, 0, {a1, a2, a3}); }
 inline Object_2* TMPL_ObserverHandle_CopyBackward(Word a1, Word a2, Word a3) { return callVia<Object_2*>(k3_005240E0, game::exe::fn::other::TMPL_ObserverHandle_CopyBackward_005240e0, 0, {a1, a2, a3}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
-inline s32 ObserverEndpoint_Destruct(Word self) { return call<s32>(game::exe::fn::observerEndpoint::destruct, self); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 ObserverEndpoint_Destruct(Word self) { return callVia<s32>(k3_00695760, game::exe::fn::observerEndpoint::destruct, self); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, game::exe::fn::unit::orderGiven, self, {a1, a2, a3}); }
 inline s32 Plane_SetPilotCommandLastTime(Word self, Word a1, Word a2) { return callVia<s32>(k3_007BB170, game::exe::fn::planes::setCommandTime, self, {a1, a2}); }
 }

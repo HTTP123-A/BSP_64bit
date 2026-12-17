@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: proven
 #include "h9b1420_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h9b1420 {
 namespace {
@@ -219,6 +220,7 @@ void BotStateLandBegin_Steer(BotStateLandBegin* self, u32) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotStateLandBegin_Steer), "auto_ai", "BotStateLandBegin_Steer", GAME_MEMBER(BotStateLandBegin_Steer)},
 };
+extern "C" const x32::Fn k3a_009B1420 = GAME_MEMBER(BotStateLandBegin_Steer); extern "C" void k3_009B1420(x32::Cpu& c) { k3a_009B1420(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

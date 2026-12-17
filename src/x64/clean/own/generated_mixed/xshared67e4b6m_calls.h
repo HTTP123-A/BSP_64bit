@@ -10,8 +10,8 @@ constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriti
 inline Ref<Object_5>& g_E198E4 = global<Ref<Object_5>>(game::exe::var::shared::telling);
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline Object_3* ObserverLockOwner_Get(Word self) { return call<Object_3*>(game::exe::fn::shared::lockOfLinks, self); }
-inline s32 ObserverEdgeArray_ExchangeContents(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::other::BSP_ObserverEdgeArray_ExchangeContents, self, edx_); }
+inline Object_3* ObserverLockOwner_Get(Word self) { return callVia<Object_3*>(k3_00694280, game::exe::fn::shared::lockOfLinks, self); }
+inline s32 ObserverEdgeArray_ExchangeContents(Word self, Word edx_) { return callRegistersVia<s32>(k3_006944C0, game::exe::fn::other::BSP_ObserverEdgeArray_ExchangeContents, self, edx_); }
 inline s32 ObserverEdgeArray_Erase(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694F60, game::exe::fn::other::BSP_ObserverEdgeArray_Erase, self, edx_); }
 }
 }

@@ -258,6 +258,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::textEditor::setActive), "auto_menu", "TextEditor_SetActive", GAME_MEMBER(TextEditor_SetActive)},
     {EXE_ROW(fn::menu::TextOwner_HandleKeyFallback), "auto_menu", "TextOwner_HandleKeyFallback", GAME_MEMBER(TextOwner_HandleKeyFallback)},
 };
+extern "C" const x32::Fn k3a_00A4D1B0 = GAME_MEMBER(MovieDecoder_DecodeFrame); extern "C" void k3_00A4D1B0(x32::Cpu& c) { k3a_00A4D1B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4D040 = GAME_MEMBER(MovieTextureBase_Construct); extern "C" void k3_00A4D040(x32::Cpu& c) { k3a_00A4D040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4D0F0 = GAME_MEMBER(MovieTextureBase_Destruct); extern "C" void k3_00A4D0F0(x32::Cpu& c) { k3a_00A4D0F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A4D140 = GAME_MEMBER(MovieDecoder_PrepareFrame); extern "C" void k3_00A4D140(x32::Cpu& c) { k3a_00A4D140(c); }   // K3 direct target

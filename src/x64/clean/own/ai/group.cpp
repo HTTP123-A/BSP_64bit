@@ -175,6 +175,7 @@ x32::Rep rows[] = {
     {0xA2D440, "ai_rules", "destroyGroup", GAME_MEMBER(destroyGroup)},
     {0xA2D570, "ai_rules", "deleteByObserver", GAME_MEMBER(deleteByObserver)},
 };
+extern "C" const x32::Fn k3a_00A2DEF0 = GAME_MEMBER(collectFromSet); extern "C" void k3_00A2DEF0(x32::Cpu& c) { k3a_00A2DEF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A10C20 = GAME_MEMBER(leaderPointOf); extern "C" void k3_00A10C20(x32::Cpu& c) { k3a_00A10C20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A2C3D0 = GAME_MEMBER(knownShare); extern "C" void k3_00A2C3D0(x32::Cpu& c) { k3a_00A2C3D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A2D8E0 = GAME_MEMBER(addMember); extern "C" void k3_00A2D8E0(x32::Cpu& c) { k3a_00A2D8E0(c); }   // K3 direct target

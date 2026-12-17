@@ -20,8 +20,8 @@ namespace exe {
 inline s32 RenderResources_SetListenerHandle(Word self, Word a1) { return callVia<s32>(k3_00B0D7B0, game::exe::fn::mission::setListener, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 ObserverLink_DestroyBase(Word self) { return callVia<s32>(k3_004B7EF0, game::exe::fn::mission::endLink, self); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
-inline s32 CallbackOwner_Destroy(Word self) { return call<s32>(game::exe::fn::observer::end, self); }
-inline s32 LuaMW_RunInitScriptOnce(Word self) { return call<s32>(game::exe::fn::script::BSP_LuaMW_RunInitScriptOnce, self); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 CallbackOwner_Destroy(Word self) { return callVia<s32>(k3_00695870, game::exe::fn::observer::end, self); }
+inline s32 LuaMW_RunInitScriptOnce(Word self) { return callVia<s32>(k3_006F7670, game::exe::fn::script::BSP_LuaMW_RunInitScriptOnce, self); }
 }
 }

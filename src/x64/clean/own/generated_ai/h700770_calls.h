@@ -5,8 +5,8 @@
 namespace game::h700770 {
 
 namespace exe {
-inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::node::setVisibility, self, {a1, a2}); }
+inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B6DA70, game::exe::fn::node::setVisibility, self, {a1, a2}); }
 inline float function_B6DC90(Word self, Word a1) { return callFloatVia(k3_00B6DC90, game::exe::fn::shared::fn_B6DC90, self, {a1}); }
-inline s32 UnitInstance_UpdateTimers(Word self, Word a1) { return call<s32>(game::exe::fn::ship::updateFort, self, {a1}); }
+inline s32 UnitInstance_UpdateTimers(Word self, Word a1) { return callVia<s32>(k3_00956600, game::exe::fn::ship::updateFort, self, {a1}); }
 }
 }

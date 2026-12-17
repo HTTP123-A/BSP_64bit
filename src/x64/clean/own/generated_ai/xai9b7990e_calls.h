@@ -22,15 +22,15 @@ inline u32& g_F8A46C = global<u32>(game::exe::var::data::data_F8A46C);
 namespace exe {
 inline s32 function_99B6E0() { return callVia<s32>(k3_0099B6E0, game::exe::fn::AI::fn_99B6E0, 0); }
 inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, game::exe::fn::ai::BSP_BotTask_ConstructBase, self, {a1, a2}); }
-inline s32 BotApproachLevelBomb_Construct(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::weapons::BSP_BotApproachLevelBomb_Construct, self, {a1, a2}); }
+inline s32 BotApproachLevelBomb_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_009B75E0, game::exe::fn::weapons::BSP_BotApproachLevelBomb_Construct, self, {a1, a2}); }
 inline s32 BotStateLevelBombPrepare_ArmReleaseTimer(Word self) { return callVia<s32>(k3_009B8100, game::exe::fn::weapons::BSP_BotStateLevelBombPrepare_ArmReleaseTimer, self); }
 inline s32 BotApproach_BindToTask(Word self, Word a1) { return callVia<s32>(k3_009F9980, game::exe::fn::ai::BSP_BotApproach_BindToTask, self, {a1}); }
 inline s32 CommandTarget_ResolveObject(Word self) { return callVia<s32>(k3_00521EA0, game::exe::fn::crew::orderedTarget, self); }
 inline s32 WeaponDirector_CurrentCommand(Word self) { return callVia<s32>(k3_0071BE40, game::exe::fn::director::currentOrder, self); }
 inline CommandTarget* EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<CommandTarget*>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
 inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
-inline float Unit_LongestRackStickTime(Word self) { return callFloat(game::exe::fn::other::BSP_Unit_LongestRackStickTime, self); }
+inline float Unit_LongestRackStickTime(Word self) { return callFloatVia(k3_007C1FB0, game::exe::fn::other::BSP_Unit_LongestRackStickTime, self); }
 inline float PlaneClass_LevelFlightSpeed(Word self) { return callFloatVia(k3_007C47F0, game::exe::fn::planes::levelSpeed, self); }
-inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
+inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00860BE0, game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
 }
 }

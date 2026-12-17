@@ -17,15 +17,15 @@ inline s32 ShipAiBrain_DestructMembers(Word self) { return callVia<s32>(k3_009DB
 inline s32 ShipAiTraffic_ListHeadNode() { return callVia<s32>(k3_009DF8F0, game::exe::fn::ships::BSP_ShipAiTraffic_ListHeadNode, 0); }
 inline s32 Unknown_Dtor(Word self) { return callVia<s32>(k3_009E0130, game::exe::fn::other::Unknown_Dtor_009e0130, self); }
 inline s32 STL_List_Destroy(Word self) { return callVia<s32>(k3_009E48A0, game::exe::fn::other::STL_List_Destroy_009e48a0, self); }
-inline ShipAi* ShipAi_AttackMoveRingConstruct(Word self, Word a1) { return call<ShipAi*>(game::exe::fn::ships::BSP_ShipAi_AttackMoveRingConstruct, self, {a1}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline ShipAi* ShipAi_AttackMoveRingConstruct(Word self, Word a1) { return callVia<ShipAi*>(k3_009E5530, game::exe::fn::ships::BSP_ShipAi_AttackMoveRingConstruct, self, {a1}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
-inline s32 ObserverMember9348_Destruct(Word self) { return call<s32>(game::exe::fn::director::destructTargetWatcher, self); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438B10, game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 ObserverMember9348_Destruct(Word self) { return callVia<s32>(k3_006E0860, game::exe::fn::director::destructTargetWatcher, self); }
 inline s32 ShipAi_RangeCurveClear(Word self) { return callVia<s32>(k3_00954940, game::exe::fn::ships::BSP_ShipAi_RangeCurveClear, self); }
-inline float Unit_RateExpectedWeaponDamage(Word self, Word a1) { return callFloat(game::exe::fn::unit::expectedDamage, self, {a1}); }
+inline float Unit_RateExpectedWeaponDamage(Word self, Word a1) { return callFloatVia(k3_0095EB40, game::exe::fn::unit::expectedDamage, self, {a1}); }
 }
 }

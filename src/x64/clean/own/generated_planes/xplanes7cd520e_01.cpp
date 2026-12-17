@@ -778,6 +778,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::PlaneUnitInstance_Create), "auto_planes", "PlaneUnitInstance_Create", GAME_MEMBER(PlaneUnitInstance_Create)},
     {EXE_ROW(fn::planeClass::construct), "auto_planes", "plane_class_construct_base", GAME_MEMBER(plane_class_construct_base)},
 };
+extern "C" const x32::Fn k3a_007CFD20 = GAME_MEMBER(PlaneUnitInstance_Construct); extern "C" void k3_007CFD20(x32::Cpu& c) { k3a_007CFD20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CD520 = GAME_MEMBER(PlaneFxComponent_Construct); extern "C" void k3_007CD520(x32::Cpu& c) { k3a_007CD520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CDE40 = GAME_MEMBER(function_7CDE40); extern "C" void k3_007CDE40(x32::Cpu& c) { k3a_007CDE40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D0820 = GAME_MEMBER(Plane_HideOtherMeshHolders); extern "C" void k3_007D0820(x32::Cpu& c) { k3a_007D0820(c); }   // K3 direct target

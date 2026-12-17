@@ -14,7 +14,7 @@ inline s32& g_F8BFDC = global<s32>(game::exe::var::data::data_F8BFDC);
 inline Ref<TypeId>& g_F8BFE0 = global<Ref<TypeId>>(game::exe::var::data::data_F8BFE0);
 inline s32& g_F8BFE4 = global<s32>(game::exe::var::data::data_F8BFE4);
 namespace exe {
-inline s32 GuiElement_TypeIdInit(Word self) { return call<s32>(game::exe::fn::guiElement::typeIdInit, self); }
+inline s32 GuiElement_TypeIdInit(Word self) { return callVia<s32>(k3_00AA8200, game::exe::fn::guiElement::typeIdInit, self); }
 inline Object_2* TypeId_GetCounterSingleton(Word self) { return callVia<Object_2*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }
 }

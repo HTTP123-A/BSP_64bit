@@ -5,7 +5,7 @@
 namespace game::ha78ec0 {
 
 namespace exe {
-inline DialogChannelRecord* DialogChannelRecord_Construct(Word self) { return call<DialogChannelRecord*>(game::exe::fn::other::BSP_DialogChannelRecord_Construct, self); }
+inline DialogChannelRecord* DialogChannelRecord_Construct(Word self) { return callVia<DialogChannelRecord*>(k3_00A77F80, game::exe::fn::other::BSP_DialogChannelRecord_Construct, self); }
 inline void DialogChannelRecords_Reserve(Word self, Word a1) { callVia<u32>(k3_00A78DC0, game::exe::fn::other::BSP_DialogChannelRecords_Reserve, self, {a1}); }
 }
 }

@@ -10,7 +10,7 @@ namespace exe {
 inline s32 SoundConfiguredGroup_ReleaseEffects(Word self) { return callVia<s32>(k3_00A7AAF0, game::exe::fn::sound::BSP_SoundConfiguredGroup_ReleaseEffects, self); }
 inline s32 SoundConfiguredGroup_DestroyStorage(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::sound::BSP_SoundConfiguredGroup_DestroyStorage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline s32 SoundClassTable_Resize(Word self, Word a1) { return callVia<s32>(k3_00A7C2C0, game::exe::fn::sound::BSP_SoundClassTable_Resize, self, {a1}); }
-inline s32 SoundInstance_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::sound::BSP_SoundInstance_Construct, self, {a1, a2, a3, a4}); }
+inline s32 SoundInstance_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A7C480, game::exe::fn::sound::BSP_SoundInstance_Construct, self, {a1, a2, a3, a4}); }
 inline bool SoundSample_HasFmodSound(Word self) { return callVia<bool>(k3_00A818C0, game::exe::fn::sound::BSP_SoundSample_HasFmodSound, self); }
 inline s32 function_C2DE24(Word a1) { return call<s32>(game::exe::fn::other::fn_C2DE24, 0, {a1}); }
 inline s32 function_C2DE2A(Word a1) { return call<s32>(game::exe::fn::other::fn_C2DE2A, 0, {a1}); }

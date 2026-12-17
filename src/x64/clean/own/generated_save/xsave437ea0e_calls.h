@@ -29,20 +29,20 @@ inline Object_22* LuaObject_ToUserdata(Word self) { return callVia<Object_22*>(k
 inline s32 LuaObject_SetStringField(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B674C0, game::exe::fn::script::BSP_LuaObject_SetStringField, self, {a1, a2}); }
 inline char* LuaObject_Destruct(Word self, Word eax_) { return callWith<char*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline char* LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return call<char*>(game::exe::fn::units::valueAtString, self, {a1, a2}); }
+inline char* LuaObject_GetByNativeString(Word self, Word a1, Word a2) { return callVia<char*>(k3_00B68100, game::exe::fn::units::valueAtString, self, {a1, a2}); }
 inline char* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<char*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 StorageOperation_SetResponse(Word self, Word a1) { return callVia<s32>(k3_00BD3550, game::exe::fn::other::BSP_StorageOperation_SetResponse, self, {a1}); }
 inline s32 SaveStorage_AppendArchiveBytes(Word self, Word a1) { return callVia<s32>(k3_00BD49B0, game::exe::fn::mission::appendText, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return callVia<String*>(k3_004263B0, game::exe::fn::other::BSP_NativeString_ConcatInt, self, {a1, a2}); }
 inline s32 VehicleClassPartyRows_Resize(Word self, Word a1) { return callVia<s32>(k3_004359E0, game::exe::fn::other::BSP_VehicleClassPartyRows_Resize, self, {a1}); }
-inline s32 VehicleClassRegistry_ResizeCache(Word self, Word a1) { return call<s32>(game::exe::fn::vehicleClassRegistry::resizeCache, self, {a1}); }
+inline s32 VehicleClassRegistry_ResizeCache(Word self, Word a1) { return callVia<s32>(k3_00437BD0, game::exe::fn::vehicleClassRegistry::resizeCache, self, {a1}); }
 inline String* LuaValue_FormatSourceText(Word self, Word edx_) { return callRegistersVia<String*>(k3_0043C1C0, game::exe::fn::script::BSP_LuaValue_FormatSourceText, self, edx_); }
-inline char* LuaTable_DumpSourceText(Word self, Word edx_, Word a1, Word a2) { return callRegisters<char*>(game::exe::fn::script::BSP_LuaTable_DumpSourceText, self, edx_, {a1, a2}); }
-inline s32 StorageOperation_RunContinuation(Word self) { return call<s32>(game::exe::fn::mission::afterStorage, self); }
+inline char* LuaTable_DumpSourceText(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<char*>(k3_0043C530, game::exe::fn::script::BSP_LuaTable_DumpSourceText, self, edx_, {a1, a2}); }
+inline s32 StorageOperation_RunContinuation(Word self) { return callVia<s32>(k3_006ADB50, game::exe::fn::mission::afterStorage, self); }
 inline s32 UnitTickableEntity_WriteState(Word self, Word a1) { return callVia<s32>(k3_008776E0, game::exe::fn::other::BSP_UnitTickableEntity_WriteState, self, {a1}); }
 inline s32 EntityWriteArchive(Word self, Word a1) { return callVia<s32>(k3_00924D90, game::exe::fn::saved::writeEntity, self, {a1}); }
 }

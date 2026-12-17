@@ -343,6 +343,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::TMPL_RefPtrRange_Copy), "auto_network", "TMPL_RefPtrRange_Copy", GAME_CDECL(TMPL_RefPtrRange_Copy)},
     {EXE_ROW(fn::menu::assignWide), "auto_network", "WideString_Assign", GAME_MEMBER(WideString_Assign)},
 };
+extern "C" const x32::Fn k3a_004BDF50 = GAME_MEMBER(MultiplayerInterface_ApplyPendingSize); extern "C" void k3_004BDF50(x32::Cpu& c) { k3a_004BDF50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C04C0 = GAME_MEMBER(OnlineStats_WriteSessionStats); extern "C" void k3_004C04C0(x32::Cpu& c) { k3a_004C04C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C0EF0 = GAME_STDCALL(Singleton_Destroy); extern "C" void k3_004C0EF0(x32::Cpu& c) { k3a_004C0EF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BB8A0 = GAME_MEMBER(Game_SessionLocalSideCheck); extern "C" void k3_004BB8A0(x32::Cpu& c) { k3a_004BB8A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BC7F0 = GAME_MEMBER(Game_CancelLeaderboardRead); extern "C" void k3_004BC7F0(x32::Cpu& c) { k3a_004BC7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BCD20 = GAME_MEMBER(function_4BCD20); extern "C" void k3_004BCD20(x32::Cpu& c) { k3a_004BCD20(c); }   // K3 direct target

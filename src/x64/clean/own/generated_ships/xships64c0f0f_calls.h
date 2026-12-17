@@ -51,8 +51,8 @@ constexpr u32 kText_ship_torpedo_num1_Icon = game::exe::var::text::ship_torpedo_
 constexpr u32 kText_ship_torpedo_num2_Icon = game::exe::var::text::ship_torpedo_num2_Icon;   // "ship_torpedo_num2_Icon"
 namespace exe {
 inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline Object_6* GuiWidget_GetLocalPosition(Word self) { return call<Object_6*>(game::exe::fn::hud::BSP_GuiWidget_GetLocalPosition, self); }
-inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<GuiWidget*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline Object_6* GuiWidget_GetLocalPosition(Word self) { return callVia<Object_6*>(k3_00AA67F0, game::exe::fn::hud::BSP_GuiWidget_GetLocalPosition, self); }
+inline GuiWidget* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<GuiWidget*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 }
 }

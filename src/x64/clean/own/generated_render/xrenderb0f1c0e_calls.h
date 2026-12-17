@@ -16,24 +16,24 @@ namespace exe {
 inline RenderBatchPreparationJob* RenderBatchPreparationJob_ScalarDeletingDestructor(Word self, Word a1) { return callVia<RenderBatchPreparationJob*>(k3_00B0F210, game::exe::fn::render::BSP_RenderBatchPreparationJob_ScalarDeletingDest, self, {a1}); }
 inline s32 RenderResources_ReleaseMembers(Word self) { return callVia<s32>(k3_00B0F6E0, game::exe::fn::render::BSP_RenderResources_ReleaseMembers, self); }
 inline RendererRecord* RendererRecord_Assign(Word self, Word a1) { return callVia<RendererRecord*>(k3_00B13180, game::exe::fn::render::BSP_RendererRecord_Assign, self, {a1}); }
-inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
-inline Camera* RenderCommand_GetCamera(Word self) { return call<Camera*>(game::exe::fn::render::BSP_RenderCommand_GetCamera, self); }
+inline s32 Material_SetTextureSlot(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B189F0, game::exe::fn::material::setTextureSlot, self, {a1, a2}); }
+inline Camera* RenderCommand_GetCamera(Word self) { return callVia<Camera*>(k3_00B1BF40, game::exe::fn::render::BSP_RenderCommand_GetCamera, self); }
 inline s32 RenderCommandQueue_SetLastCommandMetadata(Word self, Word a1) { return callVia<s32>(k3_00B1CB50, game::exe::fn::render::BSP_RenderCommandQueue_SetLastCommandMetadata, self, {a1}); }
-inline s32 RenderCommandQueue_ExecuteAndPopLast(Word self) { return call<s32>(game::exe::fn::render::BSP_RenderCommandQueue_ExecuteAndPopLast, self); }
-inline s32 ShadowQueue_AppendCommand(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::BSP_ShadowQueue_AppendCommand, self, {a1, a2}); }
-inline s32 RenderCommand_Construct(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::render::BSP_RenderCommand_Construct, self, {a1, a2, a3}); }
-inline s32 RenderCommandQueue_SubmitDrawable(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::render::BSP_RenderCommandQueue_SubmitDrawable, self, {a1, a2, a3, a4}); }
+inline s32 RenderCommandQueue_ExecuteAndPopLast(Word self) { return callVia<s32>(k3_00B1E6D0, game::exe::fn::render::BSP_RenderCommandQueue_ExecuteAndPopLast, self); }
+inline s32 ShadowQueue_AppendCommand(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B1EB80, game::exe::fn::render::BSP_ShadowQueue_AppendCommand, self, {a1, a2}); }
+inline s32 RenderCommand_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B1F170, game::exe::fn::render::BSP_RenderCommand_Construct, self, {a1, a2, a3}); }
+inline s32 RenderCommandQueue_SubmitDrawable(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B1F5E0, game::exe::fn::render::BSP_RenderCommandQueue_SubmitDrawable, self, {a1, a2, a3, a4}); }
 inline s32 FrameTargets_SetDepthSurface(Word self, Word a1) { return callVia<s32>(k3_00B1FB00, game::exe::fn::render::depthTarget, self, {a1}); }
-inline Material* RenderChild_GetMaterial14(Word self) { return call<Material*>(game::exe::fn::render::BSP_RenderChild_GetMaterial14, self); }
+inline Material* RenderChild_GetMaterial14(Word self) { return callVia<Material*>(k3_00B4CBA0, game::exe::fn::render::BSP_RenderChild_GetMaterial14, self); }
 inline s32 RenderServiceTextureHelper_ReleaseAuxiliaries(Word self) { return callVia<s32>(k3_00B52270, game::exe::fn::render::BSP_RenderServiceTextureHelper_ReleaseAuxiliarie, self); }
-inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::node::setVisibility, self, {a1, a2}); }
-inline s32 Transform_RefreshWorldMatrix(Word self) { return call<s32>(game::exe::fn::node::refreshWorld, self); }
+inline s32 SceneNode_SetVisibilityFactor(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B6DA70, game::exe::fn::node::setVisibility, self, {a1, a2}); }
+inline s32 Transform_RefreshWorldMatrix(Word self) { return callVia<s32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, self); }
 inline s32 Camera_SetClearFlags(Word self, Word a1) { return callVia<s32>(k3_00B6FE10, game::exe::fn::render::clearFlags, self, {a1}); }
-inline s32 Camera_SetExtraClipPlane(Word self, Word a1) { return call<s32>(game::exe::fn::planes::BSP_Camera_SetExtraClipPlane, self, {a1}); }
-inline s32 Camera_ClearExtraClipPlane(Word self) { return call<s32>(game::exe::fn::planes::BSP_Camera_ClearExtraClipPlane, self); }
+inline s32 Camera_SetExtraClipPlane(Word self, Word a1) { return callVia<s32>(k3_00B70410, game::exe::fn::planes::BSP_Camera_SetExtraClipPlane, self, {a1}); }
+inline s32 Camera_ClearExtraClipPlane(Word self) { return callVia<s32>(k3_00B70470, game::exe::fn::planes::BSP_Camera_ClearExtraClipPlane, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline float Vector3f_Length(Word self) { return callFloat(game::exe::fn::other::BSP_Vector3f_Length, self); }
-inline ShadowQueue* RenderCommandQueue_GetSingleton(Word self) { return call<ShadowQueue*>(game::exe::fn::render::commandQueue, self); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline float Vector3f_Length(Word self) { return callFloatVia(k3_00419440, game::exe::fn::other::BSP_Vector3f_Length, self); }
+inline ShadowQueue* RenderCommandQueue_GetSingleton(Word self) { return callVia<ShadowQueue*>(k3_004C11F0, game::exe::fn::render::commandQueue, self); }
 }
 }

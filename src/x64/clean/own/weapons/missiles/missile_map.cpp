@@ -2,6 +2,7 @@
 // Projection, radar clamping, heading rotation and widget-pool reuse live in missile_map.h; this file adapts them to the game's
 // HudMapScreen, HudMinimapScreen and GuiWidget calls. Module: missile_flight (same module as rocket_step.cpp).
 #include <cmath>
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../../shared/game.h"
 #include "../../exe/addresses.h"
 #include "missile_map.h"
@@ -100,16 +101,16 @@ struct TacticalMapOps {
 
     u32 cloneWidget() const {
         if (!classIconTemplate) return 0;
-        return call(game::exe::fn::widget::clone, classIconTemplate, {0});
+        return ::game::callVia<u32>(k3_00AAB4C0, game::exe::fn::widget::clone, classIconTemplate, {0});
     }
     bool isInside(float x, float y, float z) const {
         const Vec3 point{x, y, z};
-        return call<bool>(game::exe::fn::hud::BSP_HudMap_IsPointInsideMapArea, 0, {&point});
+        return ::game::callVia<bool>(k3_0059D410, game::exe::fn::hud::BSP_HudMap_IsPointInsideMapArea, 0, {&point});
     }
     void place(u32 widget, const map::TacticalMapPlacement& p) const {
         callVirtual(reinterpret_cast<void*>(static_cast<uintptr_t>(widget)), kSlotSelectState, {p.icon, 0, 1.0f});
         const Vec3 pos{p.x, p.y, p.z};
-        call(game::exe::fn::widget::setPlace, widget, {&pos});
+        ::game::callVia<u32>(k3_00AA8240, game::exe::fn::widget::setPlace, widget, {&pos});
         const Colour colour = config ? (p.side == 0 ? config->colourSide0 : p.side == 1 ? config->colourSide1 : kNeutralWhite) : kNeutralWhite;
         callVirtual(reinterpret_cast<void*>(static_cast<uintptr_t>(widget)), kSlotSetColor, {&colour});
         callVirtual(reinterpret_cast<void*>(static_cast<uintptr_t>(widget)), kSlotSetVisible, {1});
@@ -133,7 +134,7 @@ void drawTacticalMap(u32 screenAddress) {
     spec.worldPerScreenY = screen->worldPerScreenY;
     spec.originX = global<float>(game::exe::var::data::mapOriginX);
     spec.originY = global<float>(game::exe::var::data::mapOriginY);
-    const auto* config = call<const GlobalConfigView*>(game::exe::fn::score::settings, 0);
+    const auto* config = ::game::callVia<const GlobalConfigView*>(k3_00432650, game::exe::fn::score::settings, 0);
     TacticalMapOps ops{screen->classIconTemplate, config};
     map::syncTacticalMap(ops, g_tacticalPool, screenAddress, screen->classIconsPage, spec, views, count);
 }
@@ -144,14 +145,14 @@ struct MinimapOps {
 
     u32 cloneWidget() const {
         if (!screen || !screen->templatePlane || !screen->iconLayer) return 0;
-        const u32 widget = call(game::exe::fn::widget::clone, screen->templatePlane, {0});
+        const u32 widget = ::game::callVia<u32>(k3_00AAB4C0, game::exe::fn::widget::clone, screen->templatePlane, {0});
         if (!widget) return 0;
-        call(game::exe::fn::menu::attach, screen->iconLayer, {widget, 0});
+        ::game::callVia<u32>(k3_00AAA5A0, game::exe::fn::menu::attach, screen->iconLayer, {widget, 0});
         return widget;
     }
     void place(u32 widget, const map::MinimapPlacement& p) const {
         const Vec3 localPos{p.localX, p.localY, p.localZ};
-        call(game::exe::fn::widget::setLocalPlace, widget, {&localPos});
+        ::game::callVia<u32>(k3_00AA7DC0, game::exe::fn::widget::setLocalPlace, widget, {&localPos});
         callVirtual(reinterpret_cast<void*>(static_cast<uintptr_t>(widget)), kSlotSetRotation, {p.rotationRad});
         const Colour& colour = p.side == 0 ? screen->colourSide0 : p.side == 1 ? screen->colourSide1 : screen->colourSide2;
         callVirtual(reinterpret_cast<void*>(static_cast<uintptr_t>(widget)), kSlotSetColor, {&colour});
@@ -172,19 +173,19 @@ void drawMinimap(u32 screenAddress) {
 
     const u32 gameAddress = global<u32>(game::exe::var::theGame);
     const auto* game = reinterpret_cast<const GameCameraView*>(static_cast<uintptr_t>(gameAddress));
-    const u32 controlledAddress = call(game::exe::fn::hud::playerUnit, 0);
+    const u32 controlledAddress = ::game::callVia<u32>(k3_004B4B00, game::exe::fn::hud::playerUnit, 0);
     if (!game || game->localPlayer < 0 || game->localPlayer > kMaxLocalPlayerSlot || !controlledAddress) {
         MinimapOps ops{screen};
         map::syncMinimap(ops, g_minimapPool, screenAddress, screen->iconLayer, {}, nullptr, 0);
         return;
     }
-    const auto* config = call<const GlobalConfigView*>(game::exe::fn::score::settings, 0);
+    const auto* config = ::game::callVia<const GlobalConfigView*>(k3_00432650, game::exe::fn::score::settings, 0);
     auto* camera = game->camera.get();
     if (!config || !camera) return;
 
     auto* controlled = reinterpret_cast<EntityPoseView*>(static_cast<uintptr_t>(controlledAddress));
-    if (controlled->worldValid == 0) call(game::exe::fn::entity::refreshWorld, controlled);
-    if ((camera->flags & kCameraWorldFreshFlag) == 0) call(game::exe::fn::node::refreshWorld, camera);
+    if (controlled->worldValid == 0) ::game::callVia<u32>(k3_00414DB0, game::exe::fn::entity::refreshWorld, controlled);
+    if ((camera->flags & kCameraWorldFreshFlag) == 0) ::game::callVia<u32>(k3_00B6DB70, game::exe::fn::node::refreshWorld, camera);
 
     map::MinimapSpec spec{};
     spec.originX = controlled->worldX;

@@ -22,16 +22,16 @@ constexpr u32 kText__360 = game::exe::var::rdata::rdata_D5B740;   // "360"
 inline Ref<Platform>& g_109CF04 = global<Ref<Platform>>(game::exe::var::application);
 namespace exe {
 inline s32 GamepadInputDevice_Initialize_Provisional(Word self) { return callVia<s32>(k3_00A95D70, game::exe::fn::camera::BSP_GamepadInputDevice_Initialize_Provisional, self); }
-inline bool JoystickInputDevice_Poll(Word self, Word a1) { return call<bool>(game::exe::fn::camera::BSP_JoystickInputDevice_Poll, self, {a1}); }
+inline bool JoystickInputDevice_Poll(Word self, Word a1) { return callVia<bool>(k3_00A98E30, game::exe::fn::camera::BSP_JoystickInputDevice_Poll, self, {a1}); }
 inline s32 JoystickInputDevice_DescribeObject(Word self, Word a1) { return callVia<s32>(k3_00A992F0, game::exe::fn::camera::BSP_JoystickInputDevice_DescribeObject, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 Platform_GetWindow_Provisional(Word self) { return callVia<s32>(k3_00BEC230, game::exe::fn::application::window, self); }
 inline Object_9* operator_new(Word a1) { return call<Object_9*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
-inline s32 strstr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strstr, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 strstr(Word a1, Word a2) { return callVia<s32>(k3_00BF9440, game::exe::fn::other::strstr, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, game::exe::fn::other::BSP_NativeString_Append, self, {a1}); }
 }

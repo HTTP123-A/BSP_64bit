@@ -1,0 +1,7 @@
+# K3 targets rebound by lane A 17/12 on main B10.49 (lane E2 pinned the auto_* text off, its readable row wins): va, old thunk file, new row file
+0099F1C0	own/generated_ai/h99f1c0_01.cpp	own/ai/ship_avoidance.cpp
+009ED6B0	own/generated_ai/h9ed6b0_01.cpp	own/ai/ship_avoidance.cpp
+00AE5550	own/generated_scene/xsceneae5550a_01.cpp	own/scene/foliage.cpp
+00B6FDF0	own/generated_camera_and_input/xcamera_and_inputb1bf40e_01.cpp	own/scene/camera.cpp
+00B9E170	own/generated_ocean/xoceanb9dc20y_01.cpp	own/ocean/coverage.cpp
+00BA0C00	own/generated_ocean/xoceanba0c00y_01.cpp	own/ocean/coverage.cpp

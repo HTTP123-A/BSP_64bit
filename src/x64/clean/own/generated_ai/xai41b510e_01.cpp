@@ -361,6 +361,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_SelectLayerBySlope), "auto_ai", "AvoidZoneRegistry_SelectLayerBySlope", GAME_MEMBER(AvoidZoneRegistry_SelectLayerBySlope)},
     {EXE_ROW(fn::AI::fn_41E590), "auto_ai", "function_41E590", GAME_MEMBER(function_41E590)},
 };
+extern "C" const x32::Fn k3a_0041CCD0 = GAME_MEMBER(AvoidZone_ConstructFromScenePath); extern "C" void k3_0041CCD0(x32::Cpu& c) { k3a_0041CCD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041B840 = GAME_MEMBER(AvoidZoneGroup_NearestBoundaryPoint); extern "C" void k3_0041B840(x32::Cpu& c) { k3a_0041B840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041D0C0 = GAME_MEMBER(AvoidZoneGroup_Clear); extern "C" void k3_0041D0C0(x32::Cpu& c) { k3a_0041D0C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041D1E0 = GAME_MEMBER(AvoidZoneGroup_AddSceneEntity); extern "C" void k3_0041D1E0(x32::Cpu& c) { k3a_0041D1E0(c); }   // K3 direct target

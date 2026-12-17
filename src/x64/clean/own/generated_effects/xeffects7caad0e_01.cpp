@@ -430,6 +430,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::stepDamageEffects), "auto_effects", "Plane_UpdateDamageEffects", GAME_MEMBER(Plane_UpdateDamageEffects)},
     {EXE_ROW(fn::planes::startSound), "auto_effects", "EffectHolder_EnsureStarted", GAME_MEMBER(EffectHolder_EnsureStarted)},
 };
+extern "C" const x32::Fn k3a_007CAAD0 = GAME_MEMBER(Plane_SpawnDebrisParts); extern "C" void k3_007CAAD0(x32::Cpu& c) { k3a_007CAAD0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007EAE30 = GAME_MEMBER(EffectHolder_EnsureStarted); extern "C" void k3_007EAE30(x32::Cpu& c) { k3a_007EAE30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007CCD30 = GAME_MEMBER(PlaneEngineEffectVector_DestroyRecords_7CCD30); extern "C" void k3_007CCD30(x32::Cpu& c) { k3a_007CCD30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007E1B30 = GAME_MEMBER(EffectHolder_StopEffectC); extern "C" void k3_007E1B30(x32::Cpu& c) { k3a_007E1B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007E2240 = GAME_MEMBER(EffectVector_Destruct); extern "C" void k3_007E2240(x32::Cpu& c) { k3a_007E2240(c); }   // K3 direct target

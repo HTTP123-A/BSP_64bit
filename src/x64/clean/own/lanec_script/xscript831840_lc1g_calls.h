@@ -83,7 +83,7 @@ inline s32 LuaObject_Construct(Word self) { return callVia<s32>(k3_00B65F50, gam
 inline u8 LuaObject_IsNil(Word self) { return callVia<u8>(k3_00B65FB0, game::exe::fn::planes::luaIsNil, self); }
 inline bool LuaObject_IsNumber(Word self) { return callVia<bool>(k3_00B66050, game::exe::fn::script::BSP_LuaObject_IsNumber, self); }
 inline u8 LuaObject_IsTable(Word self) { return callVia<u8>(k3_00B661B0, game::exe::fn::luaObject::isTable, self); }
-inline float LuaObject_GetNumber(Word self) { return callFloat(game::exe::fn::scriptArgs::toNumber, self); }
+inline float LuaObject_GetNumber(Word self) { return callFloatVia(k3_00B66270, game::exe::fn::scriptArgs::toNumber, self); }
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline float LuaReference_GetFloatOrDefault(Word self, Word a1) { return callFloatVia(k3_00B66330, game::exe::fn::luaReference::getFloatOrDefault, self, {a1}); }
@@ -91,19 +91,19 @@ inline s32 LuaReference_GetIntegerOrDefault(Word self, Word a1) { return callVia
 inline u8 LuaObject_IsUnbound(Word a1) { return callVia<u8>(k3_00B66420, game::exe::fn::mission::pairsOver, 0, {a1}); }
 inline bool LuaObject_IsInteger(Word self) { return callVia<bool>(k3_00B66A60, game::exe::fn::mission::isWhole, self); }
 inline s32 LuaObject_IterateFirst(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67080, game::exe::fn::mission::firstPair, self, {a1, a2}); }
-inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::nextPair, self, {a1, a2}); }
+inline s32 LuaObject_IterateNext(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B67190, game::exe::fn::mission::nextPair, self, {a1, a2}); }
 inline s32 LuaObject_Assign(Word self, Word a1) { return callVia<s32>(k3_00B67690, game::exe::fn::mission::valueAssign, self, {a1}); }
 inline s32 LuaObject_Destruct(Word self, Word eax_) { return callWith<s32>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
 inline LuaObject* LuaObject_ArgumentAt(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B677E0, game::exe::fn::scriptArgs::argument, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline s32 LuaObject_GetVector3(Word self, Word a1) { return callVia<s32>(k3_00B67A80, game::exe::fn::script::BSP_LuaObject_GetVector3, self, {a1}); }
 inline s32 LuaObject_GetFloat4(Word self, Word a1) { return callVia<s32>(k3_00B67C40, game::exe::fn::script::BSP_LuaObject_GetFloat4, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline Object_29* GameSettings_GetSingleton(Word self) { return call<Object_29*>(game::exe::fn::settings::get, self); }
-inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline Object_29* GameSettings_GetSingleton(Word self) { return callVia<Object_29*>(k3_00424C40, game::exe::fn::settings::get, self); }
+inline s32 function_441F30(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00441F30, game::exe::fn::other::fn_441F30, self, {a1, a2, a3, a4}); }
 inline s32 function_442190(Word self, Word a1) { return callVia<s32>(k3_00442190, game::exe::fn::other::fn_442190, self, {a1}); }
 inline float* WeatherFloatMap_LookupOrInsert(Word self, Word a1) { return callVia<float*>(k3_00444BE0, game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, self, {a1}); }
 inline s32 PodPointerArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_004674F0, game::exe::fn::other::BSP_PodPointerArray_Reserve, self, {a1}); }
@@ -115,14 +115,14 @@ inline s32 TrafficRecord_ApplyFromLua(Word self, Word a1) { return callVia<s32>(
 inline s32 TrafficRecord_Construct(Word self) { return callVia<s32>(k3_0049F9B0, game::exe::fn::other::BSP_TrafficRecord_Construct, self); }
 inline s32 SoldierClass_GetOrLoad(Word self) { return callVia<s32>(k3_004B1400, game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, self); }
 inline s32 function_4D17C0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004D17C0, game::exe::fn::network::fn_4D17C0, self, {a1, a2, a3, a4, a5}); }
-inline s32 RefCountedPointerVector_PushBack(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_RefCountedPointerVector_PushBack, self, {a1}); }
+inline s32 RefCountedPointerVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_004D9C00, game::exe::fn::other::BSP_RefCountedPointerVector_PushBack, self, {a1}); }
 inline s32 NativeStringPair_Destruct(Word self) { return callVia<s32>(k3_0082AD20, game::exe::fn::other::BSP_NativeStringPair_Destruct, self); }
 inline s32 NativeStringPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082B170, game::exe::fn::other::BSP_NativeStringPair_Construct, self, {a1, a2}); }
 inline s32 function_82D7F0(Word self, Word a1, Word a2) { return callVia<s32>(k3_0082D7F0, game::exe::fn::script::fn_82D7F0, self, {a1, a2}); }
-inline s32 function_82E160(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_82E160, self, {a1}); }
+inline s32 function_82E160(Word self, Word a1) { return callVia<s32>(k3_0082E160, game::exe::fn::other::fn_82E160, self, {a1}); }
 inline s32 ShipIdleRecord_Construct(Word self) { return callVia<s32>(k3_0082E1F0, game::exe::fn::ships::BSP_ShipIdleRecord_Construct, self); }
 inline s32 EffectHandle_Acquire(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00870CD0, game::exe::fn::units::effectByName, self, edx_, {a1}); }
-inline s32 VehicleClass_ReadLuaFields(Word self, Word a1) { return call<s32>(game::exe::fn::script::BSP_VehicleClass_ReadLuaFields, self, {a1}); }
+inline s32 VehicleClass_ReadLuaFields(Word self, Word a1) { return callVia<s32>(k3_00960230, game::exe::fn::script::BSP_VehicleClass_ReadLuaFields, self, {a1}); }
 inline Object_25* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_25*>(game::exe::fn::unitClass::byNumber, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
 }
 }

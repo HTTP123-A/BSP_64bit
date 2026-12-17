@@ -17,7 +17,9 @@ MissileInbox& missileInbox() {
     return inbox;
 }
 // gun fire, a plane's rack: any thread (a FrameJobPool worker too)
-void launched(uint32_t flight, int32_t ownerNumber, int32_t targetNumber, bool outOfRange) { missileInbox().announce(flight, ownerNumber, targetNumber, outOfRange); }
+void launched(uint32_t flight, int32_t ownerNumber, int32_t targetNumber, bool outOfRange, bool ordered, bool sam, int32_t side) {
+    missileInbox().announce(flight, ownerNumber, targetNumber, outOfRange, ordered, sam, side);
+}
 // the rocket's air step on its worker: only "this Missile shot wants its guidance in this fixed step"
 void afterAirStep(uint32_t rocket, float seconds) {
     const Rocket* const self = reinterpret_cast<const Rocket*>(static_cast<uintptr_t>(rocket));

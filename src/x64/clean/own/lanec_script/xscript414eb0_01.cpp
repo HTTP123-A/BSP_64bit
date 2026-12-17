@@ -428,6 +428,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::elements), "lanec_script", "MeshObject_GetCount58", GAME_MEMBER(MeshObject_GetCount58)},
     {EXE_ROW(fn::render::BSP_AmbientLight_GetColor), "lanec_script", "AmbientLight_GetColor", GAME_MEMBER(AmbientLight_GetColor)},
 };
+extern "C" const x32::Fn k3a_00B72B40 = GAME_MEMBER(MeshObject_GetCount58); extern "C" void k3_00B72B40(x32::Cpu& c) { k3a_00B72B40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00415620 = GAME_REGISTERS(Math_ClampFloatByRef); extern "C" void k3_00415620(x32::Cpu& c) { k3a_00415620(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080E160 = GAME_MEMBER(UnitInstance_WeaponDirectorDirect); extern "C" void k3_0080E160(x32::Cpu& c) { k3a_0080E160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0092BE80 = GAME_STDCALL(UnitController_UpdateStub); extern "C" void k3_0092BE80(x32::Cpu& c) { k3a_0092BE80(c); }   // K3 direct target
@@ -440,3 +441,4 @@ extern "C" const x32::Fn k3a_00B84C60 = GAME_MEMBER(AmbientLight_GetColor); exte
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A6D040 = &::game::xscript414eb0::enter_A6D040; extern "C" void k3_00A6D040(x32::Cpu& c) { k3a_00A6D040(c); }   // K3 direct target (batch 6: adapter of this module)

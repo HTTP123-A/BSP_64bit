@@ -25,10 +25,10 @@ inline s32 STL_ParticipantPairList_AllocateSentinel() { return callVia<s32>(k3_0
 inline s32 TMPL_RefPtrRange_Release_4CE580(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE580, game::exe::fn::other::TMPL_RefPtrRange_Release_004ce580, self, edx_, {a1, a2}); }
 inline s32 TMPL_RefPtrRange_Release_4CE5C0(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE5C0, game::exe::fn::other::TMPL_RefPtrRange_Release_004ce5c0, self, edx_, {a1, a2}); }
 inline s32 TMPL_RefPtrRange_Release(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE600, game::exe::fn::other::TMPL_RefPtrRange_Release_004ce600, self, edx_, {a1, a2}); }
-inline s32 RenderAliasList_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return call<s32>(game::exe::fn::render::BSP_RenderAliasList_InsertRange, self, {a1, a2, a3, a4, a5, a6, a7}); }
+inline s32 RenderAliasList_InsertRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<s32>(k3_004D26A0, game::exe::fn::render::BSP_RenderAliasList_InsertRange, self, {a1, a2, a3, a4, a5, a6, a7}); }
 inline s32 STL_ParticipantPairList_InsertCopiesAtBegin(Word self, Word a1, Word a2) { return callVia<s32>(k3_004D2920, game::exe::fn::other::STL_ParticipantPairList_InsertCopiesAtBegin, self, {a1, a2}); }
-inline Object_10* function_4D3CD0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_10*>(game::exe::fn::other::fn_4D3CD0, self, {a1, a2, a3, a4}); }
-inline s32 Game_SetUserPresenceContextForMode(Word self) { return call<s32>(game::exe::fn::hud::BSP_Game_SetUserPresenceContextForMode, self); }
+inline Object_10* function_4D3CD0(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<Object_10*>(k3_004D3CD0, game::exe::fn::other::fn_4D3CD0, self, {a1, a2, a3, a4}); }
+inline s32 Game_SetUserPresenceContextForMode(Word self) { return callVia<s32>(k3_004D8000, game::exe::fn::hud::BSP_Game_SetUserPresenceContextForMode, self); }
 inline s32 Session_BroadcastGameClosed(Word self, Word a1) { return callVia<s32>(k3_007728B0, game::exe::fn::network::BSP_Session_BroadcastGameClosed, self, {a1}); }
 }
 }

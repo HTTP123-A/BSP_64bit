@@ -339,6 +339,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionRecord_IsJoinable), "auto_network", "SessionRecord_IsJoinable", GAME_MEMBER(SessionRecord_IsJoinable)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_Construct), "auto_network", "MultiSessionBrowserScreen_Construct", GAME_MEMBER(MultiSessionBrowserScreen_Construct)},
 };
+extern "C" const x32::Fn k3a_00573FD0 = GAME_REGISTERS(TMPL_SessionRecordHeap_SortHeap); extern "C" void k3_00573FD0(x32::Cpu& c) { k3a_00573FD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005736A0 = GAME_REGISTERS(TMPL_SessionRecord_UnguardedPartition); extern "C" void k3_005736A0(x32::Cpu& c) { k3a_005736A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005738C0 = GAME_REGISTERS(TMPL_SessionRecord_InsertionSort); extern "C" void k3_005738C0(x32::Cpu& c) { k3a_005738C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00573C90 = GAME_MEMBER(function_573C90); extern "C" void k3_00573C90(x32::Cpu& c) { k3a_00573C90(c); }   // K3 direct target

@@ -18,18 +18,18 @@ inline Ref<Object_17>& g_F8D394 = global<Ref<Object_17>>(game::exe::var::mission
 inline Ref<Platform>& g_109CF04 = global<Ref<Platform>>(game::exe::var::application);
 namespace exe {
 inline MovieDecoder* MovieDecoder_ConstructState(Word self) { return callVia<MovieDecoder*>(k3_00A4CEE0, game::exe::fn::other::BSP_MovieDecoder_ConstructState, self); }
-inline s32 InputManager_Update(Word self, Word a1) { return call<s32>(game::exe::fn::input::update, self, {a1}); }
+inline s32 InputManager_Update(Word self, Word a1) { return callVia<s32>(k3_00A92C40, game::exe::fn::input::update, self, {a1}); }
 inline u8 KeyCharMap_Translate(Word self, Word a1) { return callVia<u8>(k3_00A96450, game::exe::fn::other::BSP_KeyCharMap_Translate, self, {a1}); }
 inline s32 Platform_EnableAndClearTextInput(Word self, Word a1) { return callVia<s32>(k3_00A965A0, game::exe::fn::camera::BSP_Platform_EnableAndClearTextInput, self, {a1}); }
-inline bool TextContext_AcceptsInputChar(Word self, Word a1) { return call<bool>(game::exe::fn::camera::BSP_TextContext_AcceptsInputChar, self, {a1}); }
+inline bool TextContext_AcceptsInputChar(Word self, Word a1) { return callVia<bool>(k3_00AB6D30, game::exe::fn::camera::BSP_TextContext_AcceptsInputChar, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 NativeString_DestroyStorage(Word self) { return callVia<s32>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 function_4254B0(Word eax_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2}); }
 inline s32 NativeString_AssignHeader(Word self, Word a1) { return callVia<s32>(k3_00425F40, game::exe::fn::other::BSP_NativeString_AssignHeader, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
-inline InputManager* InputManager_GetSingleton(Word self) { return call<InputManager*>(game::exe::fn::input::get, self); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline InputManager* InputManager_GetSingleton(Word self) { return callVia<InputManager*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline String* NativeString_ConstructByte(Word self, Word a1) { return callVia<String*>(k3_00531030, game::exe::fn::other::BSP_NativeString_ConstructByte, self, {a1}); }
 }
 }

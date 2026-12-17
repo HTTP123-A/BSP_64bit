@@ -211,3 +211,4 @@ extern "C" const x32::Fn k3a_008F2E40 = GAME_MEMBER(SceneEnum_InsertID); extern 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008F3510 = &::game::xscene8f29a0e::enter_8F3510; extern "C" void k3_008F3510(x32::Cpu& c) { k3a_008F3510(c); }   // K3 direct target (batch 6: adapter of this module)

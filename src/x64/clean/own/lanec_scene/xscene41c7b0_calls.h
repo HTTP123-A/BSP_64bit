@@ -11,10 +11,10 @@ inline Ref<Renderer>& g_F8D394 = global<Ref<Renderer>>(game::exe::var::mission::
 inline u8& g_108D6DC = global<u8>(game::exe::var::render::guardFlag);
 namespace exe {
 inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, game::exe::fn::renderer::enterOptionalGuard, self); }
-inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
+inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return callVia<s32>(k3_00B33B00, game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
 inline bool PointerArray_RemoveSwapLast(Word self, Word a1) { return callVia<bool>(k3_00B4B2E0, game::exe::fn::other::BSP_PointerArray_RemoveSwapLast, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Geometry_AsinClamped(Word a1) { return callFloat(game::exe::fn::other::BSP_Geometry_AsinClamped, 0, {a1}); }
+inline float Geometry_AsinClamped(Word a1) { return callFloatVia(k3_0042CF10, game::exe::fn::other::BSP_Geometry_AsinClamped, 0, {a1}); }
 inline bool Math_SegmentParameters2D(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<bool>(k3_004F3630, game::exe::fn::other::BSP_Math_SegmentParameters2D, self, edx_, {a1, a2, a3, a4}); }
 }
 }

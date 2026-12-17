@@ -21,17 +21,17 @@ inline s32 VFS_LeaveFileBlock(Word self, Word a1) { return callVia<s32>(k3_00BDC
 inline s32 VFS_EnumerateResources(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BDD990, game::exe::fn::files::BSP_VFS_EnumerateResources, self, {a1, a2, a3, a4}); }
 inline s32 Path_NormalizeResourceName(Word self, Word edi_) { return callWith<s32>(game::exe::fn::effects::normalizePath, {{&Cpu::ecx, self}, {&Cpu::edi, edi_}}, {}); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
-template <class... A> s32 FID_conflict__sscanf(A... a) { return call<s32>(game::exe::fn::other::FID_conflict_sscanf, 0, {Word(a)...}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline s32 strchr(Word a1, Word a2) { return call<s32>(game::exe::fn::other::strchr, 0, {a1, a2}); }
-inline s32 function_BFB7B0(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::fn_BFB7B0, 0, {a1, a2, a3}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+template <class... A> s32 FID_conflict__sscanf(A... a) { return callVia<s32>(k3_00BF7533, game::exe::fn::other::FID_conflict_sscanf, 0, {Word(a)...}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 strchr(Word a1, Word a2) { return callVia<s32>(k3_00BF86F0, game::exe::fn::other::strchr, 0, {a1, a2}); }
+inline s32 function_BFB7B0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BFB7B0, game::exe::fn::other::fn_BFB7B0, 0, {a1, a2, a3}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
 inline s32 PooledStringList_AllocateSentinel() { return callVia<s32>(k3_004C3020, game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, 0); }
 inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, game::exe::fn::stringArray::append, self, {a1}); }
 inline u8 SceneTokenizer_PeekByte(Word self) { return callVia<u8>(k3_008D8900, game::exe::fn::other::BSP_SceneTokenizer_PeekByte, self); }
 inline s32 SceneTokenizer_AdvanceByte(Word self) { return callVia<s32>(k3_008D8A50, game::exe::fn::other::BSP_SceneTokenizer_AdvanceByte, self); }
-inline Object_13* SceneTokenizer_PeekToken(Word self) { return call<Object_13*>(game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
+inline Object_13* SceneTokenizer_PeekToken(Word self) { return callVia<Object_13*>(k3_008D8A70, game::exe::fn::other::BSP_SceneTokenizer_PeekToken, self); }
 }
 }

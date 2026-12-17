@@ -367,9 +367,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::HudPlaneScreen_Register), "auto_planes", "HudPlaneScreen_Register", GAME_MEMBER(HudPlaneScreen_Register)},
     {EXE_ROW(fn::planes::BSP_PlaneHudScreen_EnsureCockpitCamera), "auto_planes", "PlaneHudScreen_EnsureCockpitCamera", GAME_MEMBER(PlaneHudScreen_EnsureCockpitCamera)},
 };
+extern "C" const x32::Fn k3a_00607F60 = GAME_MEMBER(PlaneHudScreen_EnsureCockpitCamera); extern "C" void k3_00607F60(x32::Cpu& c) { k3a_00607F60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00605E50 = GAME_MEMBER(PlaneHudScreen_EnsureChaseCamera); extern "C" void k3_00605E50(x32::Cpu& c) { k3a_00605E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006065D0 = GAME_MEMBER(PlaneCockpitCamera_Construct); extern "C" void k3_006065D0(x32::Cpu& c) { k3a_006065D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006068A0 = GAME_MEMBER(PlaneHudScreen_UpdateViewFov); extern "C" void k3_006068A0(x32::Cpu& c) { k3a_006068A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00605B20 = &::game::xplanes605b20e::enter_605B20; extern "C" void k3_00605B20(x32::Cpu& c) { k3a_00605B20(c); }   // K3 direct target (batch 6: adapter of this module)

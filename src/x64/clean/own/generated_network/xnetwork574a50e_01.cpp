@@ -967,6 +967,9 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::network::BSP_MultiSessionBrowserScreen_RefreshRowDetails), "auto_network", "MultiSessionBrowserScreen_RefreshRowDetails", enter_577650},
     {EXE_ROW(fn::hud::BSP_SessionBrowserRow_SetConnectionIcons), "auto_network", "SessionBrowserRow_SetConnectionIcons", GAME_REGISTERS(SessionBrowserRow_SetConnectionIcons)},
 };
+extern "C" const x32::Fn k3a_00574A50 = GAME_REGISTERS(TMPL_SessionRecord_IntroSortLoop); extern "C" void k3_00574A50(x32::Cpu& c) { k3a_00574A50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00576BE0 = GAME_MEMBER(MultiSessionBrowserScreen_RecordPassesFilters); extern "C" void k3_00576BE0(x32::Cpu& c) { k3a_00576BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00576D20 = GAME_MEMBER(MultiSessionBrowserScreen_UpdateSelectedRow); extern "C" void k3_00576D20(x32::Cpu& c) { k3a_00576D20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00574BA0 = GAME_MEMBER(function_574BA0); extern "C" void k3_00574BA0(x32::Cpu& c) { k3a_00574BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00575940 = GAME_MEMBER(function_575940); extern "C" void k3_00575940(x32::Cpu& c) { k3a_00575940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005759B0 = GAME_MEMBER(function_5759B0); extern "C" void k3_005759B0(x32::Cpu& c) { k3a_005759B0(c); }   // K3 direct target
@@ -976,3 +979,4 @@ extern "C" const x32::Fn k3a_00578320 = GAME_REGISTERS(SessionBrowserRow_SetConn
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00577650 = &::game::xnetwork574a50e::enter_577650; extern "C" void k3_00577650(x32::Cpu& c) { k3a_00577650(c); }   // K3 direct target (batch 6: adapter of this module)

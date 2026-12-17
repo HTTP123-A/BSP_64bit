@@ -12,6 +12,6 @@ namespace exe {
 inline s32 STL_Tree_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_004990B0, game::exe::fn::other::STL_Tree_CopyConstruct_004990B0, self, {a1}); }
 inline Object_11* RawTreeNode_Allocate18() { return callVia<Object_11*>(k3_004C26B0, game::exe::fn::other::BSP_RawTreeNode_Allocate18_004c26b0, 0); }
 inline Object_9* function_96BA00() { return callVia<Object_9*>(k3_0096BA00, game::exe::fn::other::fn_96BA00, 0); }
-inline s32 function_978EF0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_978EF0, self, {a1}); }
+inline s32 function_978EF0(Word self, Word a1) { return callVia<s32>(k3_00978EF0, game::exe::fn::other::fn_978EF0, self, {a1}); }
 }
 }

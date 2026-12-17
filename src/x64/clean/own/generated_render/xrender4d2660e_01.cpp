@@ -829,9 +829,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::FishSchoolModel_Render), "auto_render", "FishSchoolModel_Render", GAME_MEMBER(FishSchoolModel_Render)},
     {EXE_ROW(fn::render::FlagModel_Render), "auto_render", "FlagModel_Render", GAME_MEMBER(FlagModel_Render)},
 };
+extern "C" const x32::Fn k3a_0068A0D0 = GAME_STDCALL(Game_SubmitMainSceneRender); extern "C" void k3_0068A0D0(x32::Cpu& c) { k3a_0068A0D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004D2660 = GAME_MEMBER(RenderAliasList_AppendCopiedString); extern "C" void k3_004D2660(x32::Cpu& c) { k3a_004D2660(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004EB180 = GAME_REGISTERS(SceneRecord_ReadAnimatedTextureFrames); extern "C" void k3_004EB180(x32::Cpu& c) { k3a_004EB180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004EE450 = GAME_REGISTERS(SceneRecord_ReadSkyAndLights); extern "C" void k3_004EE450(x32::Cpu& c) { k3a_004EE450(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00535430 = &::game::xrender4d2660e::enter_535430; extern "C" void k3_00535430(x32::Cpu& c) { k3a_00535430(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0059D7B0 = &::game::xrender4d2660e::enter_59D7B0; extern "C" void k3_0059D7B0(x32::Cpu& c) { k3a_0059D7B0(c); }   // K3 direct target (batch 6: adapter of this module)

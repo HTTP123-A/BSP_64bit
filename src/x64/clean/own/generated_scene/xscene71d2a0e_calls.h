@@ -32,6 +32,6 @@ inline bool STL_Vector12_Buy(Word self, Word a1) { return callVia<bool>(k3_00420
 inline s32 function_585E70(Word self) { return callVia<s32>(k3_00585E70, game::exe::fn::scene::fn_585E70, self); }
 inline s32 function_71F0B0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0071F0B0, game::exe::fn::other::fn_71F0B0, self, {a1, a2, a3}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 }
 }

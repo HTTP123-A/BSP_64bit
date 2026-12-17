@@ -215,6 +215,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::AI::fn_A025A0), "auto_ai", "function_A025A0", GAME_CDECL(function_A025A0)},
     {EXE_ROW(fn::ai::BSP_Ai_ForcedTargetWeightClear), "auto_ai", "Ai_ForcedTargetWeightClear", GAME_STDCALL(Ai_ForcedTargetWeightClear)},
 };
+extern "C" const x32::Fn k3a_009FEC40 = GAME_STDCALL(AiKey4_Less); extern "C" void k3_009FEC40(x32::Cpu& c) { k3a_009FEC40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FF4F0 = GAME_MEMBER(function_9FF4F0); extern "C" void k3_009FF4F0(x32::Cpu& c) { k3a_009FF4F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A01770 = GAME_CDECL(function_A01770); extern "C" void k3_00A01770(x32::Cpu& c) { k3a_00A01770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A025A0 = GAME_CDECL(function_A025A0); extern "C" void k3_00A025A0(x32::Cpu& c) { k3a_00A025A0(c); }   // K3 direct target

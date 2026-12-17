@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb37000_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb37000 {
 namespace {
@@ -40,6 +41,7 @@ void ShaderBuilder_AppendInterpolatorUnpack(ShaderBuilder* self, const Ref<Ref<V
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendInterpolatorUnpack), "auto_render", "ShaderBuilder_AppendInterpolatorUnpack", GAME_MEMBER(ShaderBuilder_AppendInterpolatorUnpack)},
 };
+extern "C" const x32::Fn k3a_00B37000 = GAME_MEMBER(ShaderBuilder_AppendInterpolatorUnpack); extern "C" void k3_00B37000(x32::Cpu& c) { k3a_00B37000(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

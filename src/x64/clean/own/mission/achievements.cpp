@@ -1,5 +1,6 @@
 // achievements.cpp - the achievements of a player that are counted from the fights of a whole mission.
 #include "scoring.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <algorithm>
 #include <map>
 #include <vector>
@@ -76,6 +77,7 @@ namespace {
 x32::Rep rows[] = {
     {0x912A60, "mission_achievements", "ScoreRecord::countAchievements", GAME_METHOD(&ScoreRecord::countAchievements)},
 };
+extern "C" const x32::Fn k3a_00912A60 = GAME_METHOD(&ScoreRecord::countAchievements); extern "C" void k3_00912A60(x32::Cpu& c) { k3a_00912A60(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

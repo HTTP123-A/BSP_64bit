@@ -467,6 +467,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_GamePeerRows_Reset_007868C0), "auto_network", "GamePeerRows_Reset", GAME_MEMBER(GamePeerRows_Reset)},
     {EXE_ROW(fn::network::BSP_GamePeerRows_Construct_00786A80), "auto_network", "GamePeerRows_Construct", GAME_MEMBER(GamePeerRows_Construct)},
 };
+extern "C" const x32::Fn k3a_00785FC0 = GAME_MEMBER(GamePeerRows_DisableProbes); extern "C" void k3_00785FC0(x32::Cpu& c) { k3a_00785FC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007864E0 = GAME_MEMBER(GamePeerRows_AddPeer); extern "C" void k3_007864E0(x32::Cpu& c) { k3a_007864E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007866B0 = GAME_MEMBER(GamePeerRows_Update); extern "C" void k3_007866B0(x32::Cpu& c) { k3a_007866B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00786150 = GAME_MEMBER(GamePeerRow_SendConnTestProbes); extern "C" void k3_00786150(x32::Cpu& c) { k3a_00786150(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00786390 = GAME_MEMBER(SessionMessage_CONNSTATE_ConstructFromRows); extern "C" void k3_00786390(x32::Cpu& c) { k3a_00786390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007865D0 = GAME_MEMBER(GamePeerRow_UpdateQuality); extern "C" void k3_007865D0(x32::Cpu& c) { k3a_007865D0(c); }   // K3 direct target

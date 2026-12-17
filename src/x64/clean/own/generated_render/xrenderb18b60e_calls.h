@@ -18,13 +18,13 @@ inline s32& g_F8D440 = global<s32>(game::exe::var::data::data_F8D440);
 inline TypeInfo& g_109DB84 = global<TypeInfo>(game::exe::var::scene::rootTypeId);
 inline s32& g_109DBBC = global<s32>(game::exe::var::data::data_109DBBC);
 namespace exe {
-inline s32 LightingRecord_Initialize(Word self) { return call<s32>(game::exe::fn::scene::beginLight, self); }
+inline s32 LightingRecord_Initialize(Word self) { return callVia<s32>(k3_00B17840, game::exe::fn::scene::beginLight, self); }
 inline s32 ReturnNative88BytePoolSlot(Word self, Word a1) { return callVia<s32>(k3_00B17AF0, game::exe::fn::other::BSP_ReturnNative88BytePoolSlot, self, {a1}); }
-inline s32 load_native_sampler_cache(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::load_native_sampler_cache_00b1a4f0, self, {a1, a2, a3, a4}); }
+inline s32 load_native_sampler_cache(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B1A4F0, game::exe::fn::other::load_native_sampler_cache_00b1a4f0, self, {a1, a2, a3, a4}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 TypeInfo_InitializeRoot(Word self) { return callVia<s32>(k3_00BEA780, game::exe::fn::scene::rootType, self); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline String* NativeString_Resize(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline String* NativeString_Resize(Word self, Word a1, Word a2) { return callVia<String*>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 String_LowercaseAscii(Word self, Word eax_) { return callWith<s32>(game::exe::fn::other::BSP_String_LowercaseAscii, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline Object_13* TypeId_GetCounterSingleton(Word self) { return callVia<Object_13*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 }

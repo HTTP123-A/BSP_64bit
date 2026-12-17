@@ -880,6 +880,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_HudMap_IsPointInsideMapArea), "auto_menu", "HudMap_IsPointInsideMapArea", GAME_STDCALL(HudMap_IsPointInsideMapArea)},
     {EXE_ROW(fn::hud::BSP_HudMapIcon_PlaceWidget), "auto_menu", "HudMapIcon_PlaceWidget", GAME_MEMBER(HudMapIcon_PlaceWidget)},
 };
+extern "C" const x32::Fn k3a_0059D410 = GAME_STDCALL(HudMap_IsPointInsideMapArea); extern "C" void k3_0059D410(x32::Cpu& c) { k3a_0059D410(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00599340 = GAME_MEMBER(MainMenuScreen_ReturnToSelectedMissionList); extern "C" void k3_00599340(x32::Cpu& c) { k3a_00599340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0059D2A0 = GAME_MEMBER(HudMapIcon_RefreshSideTexture); extern "C" void k3_0059D2A0(x32::Cpu& c) { k3a_0059D2A0(c); }   // K3 direct target
 const bool installed = install(rows);

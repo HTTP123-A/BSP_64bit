@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: proven
 #include "h6f47f0_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6f47f0 {
 namespace {
@@ -33,6 +34,7 @@ void CommandBuilding_Repair(CommandBuilding* self, UnitInstance* unit, float tim
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_CommandBuilding_Repair), "auto_ships", "CommandBuilding_Repair", GAME_MEMBER(CommandBuilding_Repair)},
 };
+extern "C" const x32::Fn k3a_006F47F0 = GAME_MEMBER(CommandBuilding_Repair); extern "C" void k3_006F47F0(x32::Cpu& c) { k3a_006F47F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

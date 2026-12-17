@@ -229,6 +229,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::sound::BSP_XLiveVoice_SetTalkerMuteListFlag), "auto_network", "XLiveVoice_SetTalkerMuteListFlag", GAME_MEMBER(XLiveVoice_SetTalkerMuteListFlag)},
     {EXE_ROW(fn::sound::BSP_XLiveVoice_SetTalkerGameMuteFlag), "auto_network", "XLiveVoice_SetTalkerGameMuteFlag", GAME_MEMBER(XLiveVoice_SetTalkerGameMuteFlag)},
 };
+extern "C" const x32::Fn k3a_00A495E0 = GAME_MEMBER(XLiveVoice_AddRemoteTalker); extern "C" void k3_00A495E0(x32::Cpu& c) { k3a_00A495E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A49680 = GAME_MEMBER(XLiveVoice_RemoveRemoteTalker); extern "C" void k3_00A49680(x32::Cpu& c) { k3a_00A49680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49220 = GAME_MEMBER(XLiveVoice_IsLocalTalking); extern "C" void k3_00A49220(x32::Cpu& c) { k3a_00A49220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A49270 = GAME_MEMBER(XLiveVoice_Shutdown); extern "C" void k3_00A49270(x32::Cpu& c) { k3a_00A49270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A492D0 = GAME_MEMBER(XLiveVoice_RegisterActiveLocalTalker); extern "C" void k3_00A492D0(x32::Cpu& c) { k3a_00A492D0(c); }   // K3 direct target

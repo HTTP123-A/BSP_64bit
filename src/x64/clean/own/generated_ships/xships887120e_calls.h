@@ -11,6 +11,6 @@ inline s32 function_4C8B80(Word self, Word a1, Word a2) { return callVia<s32>(k3
 inline s32 LuaMachine_GetTop(Word self) { return callVia<s32>(k3_006B7E70, game::exe::fn::script::BSP_LuaMachine_GetTop, self); }
 inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, game::exe::fn::luaVariantVector::pushBack, self, {a1}); }
 inline s32 variant_clear(Word self) { return callVia<s32>(k3_00886920, game::exe::fn::other::variant_clear_00886920, self); }
-inline s32 MissionLua_BuildVariantFromStack(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::script::BSP_MissionLua_BuildVariantFromStack, self, {a1, a2, a3, a4}); }
+inline s32 MissionLua_BuildVariantFromStack(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00886E00, game::exe::fn::script::BSP_MissionLua_BuildVariantFromStack, self, {a1, a2, a3, a4}); }
 }
 }

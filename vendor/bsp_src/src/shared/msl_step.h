@@ -15,7 +15,7 @@
 //   void SetNum/SetNil/SetTrue/SetEnt/SetVec(Ent, key, ...);
 //   bool Turn(Ent, Vec3)  (direct call: false = Lua error);  void Kill(Ent);  void PilotSetTarget(Ent, Ent);
 //   void TravelAlt(Ent, double);  void AttackAlt(Ent, double);  void TravelSpeed(Ent, double);  void Speed(Ent, double);
-//   void Effect(const char*, Vec3);  void AddDamage(Ent, double);  void Log(const std::string&);
+//   void Effect(const char*, Vec3);  void Burst(Ent, Vec3)  (the missile's own air burst);  void Blast(Ent, Vec3)  (its own blast on a ship);  void AddDamage(Ent, double);  void Log(const std::string&);
 // Implementations: msl_luahost.h (real Lua: the exe's Lua 5.1 in bsp_ultra.dll, Lua 5.2 in the Linux test) and
 // msl_dryhost.h (records the commands instead of running them: shadow dry-run).
 // Same order of engine calls, logs and field writes as the Lua (the shadow compares them one by one).
@@ -90,7 +90,7 @@ template <class H> int MissileFuze(H& h, Ent unit, Ent spec, Ent t, const Vec3& 
     if (best > radius) return 0;
     const double dmg = h.FuzeDamage(h.ClassNum(unit, "ID", 0), 2000);
     h.Log("MSL " + h.Str(spec, "name") + " FUZE " + h.Str(t, "Name") + " at " + LuaNum(std::floor(best)) + " m, damage " + LuaNum(dmg));
-    h.Effect("ExplosionKamikazeArmour", Vec3{p.x, LuaMax(p.y, tp.y + 2), p.z});
+    h.Blast(unit, Vec3{p.x, LuaMax(p.y, tp.y + 2), p.z});                  // unit missiles: ExplosionKamikazeArmour; shots: their ExplArmorEfx
     h.AddDamage(t, dmg);
     h.SetTrue(unit, "MslFuzed");
     h.Kill(unit);
@@ -104,6 +104,37 @@ template <class H> bool MslTurn(H& h, Ent unit, const Vec3& v, const char* key) 
     double s = 0;
     if (h.Num(unit, key, s) && s > 1) h.Speed(unit, s);
     return true;
+}
+
+// A missile that lost its target (or never had one) climbs and bursts in the air, well above the masts (owner 17/12 on B10.50: it blew
+// up low, at mast height): nose up kLostClimbDeg along its heading at `speed`, Burst + Kill at kBurstHeight or after kLostSeconds.
+// MslLostAt = when it was lost (also the SAM law's: msl_sam.h SamStepBody). true = done this tick, false = Lua error.
+constexpr double kBurstHeight = 150;                                     // m above the sea (a Burke's mast ~45 m)
+constexpr double kLostSeconds = 6;                                       // the latest burst after the loss
+constexpr double kLostClimbDeg = 35;
+template <class H> bool LostClimb(H& h, Ent unit, const Vec3& p, const char* speedKey, double speed, const std::string& what) {
+    const double now = h.Now();
+    double since;
+    if (!h.Num(unit, "MslLostAt", since)) {
+        since = now;
+        h.SetNum(unit, "MslLostAt", now);
+        h.Log("MSL " + what + ": climbing to burst at " + LuaNum(kBurstHeight) + " m (from " + LuaNum(std::floor(p.y)) + " m)");
+    }
+    if (p.y >= kBurstHeight || now - since >= kLostSeconds) {
+        h.Log("MSL " + what + ": burst at " + LuaNum(std::floor(p.y)) + " m");
+        h.Burst(unit, p);
+        h.Kill(unit);
+        return true;
+    }
+    double s = 0;
+    if (!h.Num(unit, speedKey, s) || s < speed) {
+        h.SetNum(unit, speedKey, speed);
+        h.Speed(unit, speed);
+    }
+    double ry;
+    if (!h.RotY(unit, ry)) return false;
+    const double a = ry * kRadPerDeg, ahead = 300;
+    return MslTurn(h, unit, Vec3{p.x + std::sin(a) * ahead, p.y + ahead * std::tan(kLostClimbDeg * kRadPerDeg), p.z + std::cos(a) * ahead}, speedKey);
 }
 
 // luaMissileGuide with the C++ math (SmartGuide.native = true path): false = Lua error (GetPosition / EntityTurnToPosition)
@@ -146,12 +177,14 @@ template <class H> bool MissileStepBody(H& h, Ent unit, Ent spec) {
     h.Num(spec, "boost", specBoost);
     const bool boosting = age < NumOr(h, unit, "MslBoostT", specBoost);
     Ent t = h.Get(unit, "MslTarget");
-    // Tomahawk: only ships and forts; no target or target lost: it blows itself up
+    double specCruise0 = 0;
+    h.Num(spec, "cruise", specCruise0);
+    const double lostSpeed = NumOr(h, unit, "MslCruise", specCruise0);
+    // Tomahawk: only ships and forts; no target or target lost: it climbs and blows itself up in the air (LostClimb)
     if (tomahawk && !selected && !h.TomahawkAllowed(t)) {
-        h.Log(std::string("MSL Tomahawk end ") + (t ? "target-lost" : "no-lock"));
+        if (!h.Truthy(unit, "MslLostAt")) h.Log(std::string("MSL Tomahawk end ") + (t ? "target-lost" : "no-lock"));
         h.SetNil(unit, "MslTarget");
-        h.Kill(unit);
-        return true;
+        return LostClimb(h, unit, p, "MslSpeed", lostSpeed, "Tomahawk");
     }
     if (t && h.Truthy(t, "Dead")) {
         t = 0;
@@ -188,6 +221,8 @@ template <class H> bool MissileStepBody(H& h, Ent unit, Ent spec) {
             if (t) h.PilotSetTarget(unit, t);
         }
     }
+    if (!t && !selected && !boosting) return LostClimb(h, unit, p, "MslSpeed", lostSpeed, h.Str(spec, "name") + " no target");   // nothing left to hit
+    if (t && h.Truthy(unit, "MslLostAt")) h.SetNil(unit, "MslLostAt");     // a new target (FindTarget of a unit missile): the climb is off
     double last;
     Vec3 prev;
     if (!h.Num(unit, "MslLast", last)) return false;

@@ -14,7 +14,7 @@ constexpr u32 kTable_ShipPart__ = game::exe::var::rdata::rdata_CE6DF0;   // tabl
 namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline s32 function_BF7289(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7289, 0, {a1, a2, a3, a4}); }
+inline s32 function_BF7289(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BF7289, game::exe::fn::other::fn_BF7289, 0, {a1, a2, a3, a4}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
 inline s32 function_BF7CD1(Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::other::fn_BF7CD1, 0, {a1, a2, a3, a4, a5}); }
 inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428C70, game::exe::fn::other::BSP_BitCursor_ReadUnsignedByte, self, {a1, a2}); }
@@ -27,7 +27,7 @@ inline s32 ParentList_ClearRawHeaderStorage(Word self) { return callVia<s32>(k3_
 inline s32 STL_GameList0c_AllocateSentinel() { return callVia<s32>(k3_004C1970, game::exe::fn::other::STL_GameList0c_AllocateSentinel, 0); }
 inline s32 GameList_DestroyStorage(Word self) { return callVia<s32>(k3_004C1990, game::exe::fn::other::BSP_GameList_DestroyStorage, self); }
 inline s32 GameParticipantPairs_DestroyStorage(Word self) { return callVia<s32>(k3_004C5860, game::exe::fn::other::BSP_GameParticipantPairs_DestroyStorage, self); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
-inline s32 PointEffect_StopChildren(Word self) { return call<s32>(game::exe::fn::pointEffect::stopAllParts, self); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 PointEffect_StopChildren(Word self) { return callVia<s32>(k3_00867B10, game::exe::fn::pointEffect::stopAllParts, self); }
 }
 }

@@ -142,6 +142,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_BombProjectile_PlaceStepPose), "auto_weapons", "BombProjectile_PlaceStepPose", GAME_MEMBER(BombProjectile_PlaceStepPose)},
     {EXE_ROW(fn::bomb::step), "auto_weapons", "BombProjectile_TickAdvance", GAME_MEMBER(BombProjectile_TickAdvance)},
 };
+extern "C" const x32::Fn k3a_006E1060 = GAME_MEMBER(BombProjectile_PlaceStepPose); extern "C" void k3_006E1060(x32::Cpu& c) { k3a_006E1060(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E1300 = GAME_MEMBER(BombProjectile_TickAdvance); extern "C" void k3_006E1300(x32::Cpu& c) { k3a_006E1300(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

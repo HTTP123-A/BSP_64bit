@@ -869,6 +869,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::thunk_BSP_LuaObjectVector_Tidy), "auto_script", "thunk_BSP_LuaObjectVector_Tidy", GAME_MEMBER(thunk_BSP_LuaObjectVector_Tidy)},
     {EXE_ROW(fn::script::fn_4413D0), "auto_script", "function_4413D0", GAME_STDCALL(function_4413D0)},
 };
+extern "C" const x32::Fn k3a_0043D8F0 = GAME_REGISTERS(LuaTable_CopyIntoPropertyBag); extern "C" void k3_0043D8F0(x32::Cpu& c) { k3a_0043D8F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00422490 = GAME_STDCALL(function_422490); extern "C" void k3_00422490(x32::Cpu& c) { k3a_00422490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043C1C0 = GAME_REGISTERS(LuaValue_FormatSourceText); extern "C" void k3_0043C1C0(x32::Cpu& c) { k3a_0043C1C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00440AC0 = GAME_MEMBER(GunClass_ReadLuaExplosionEfx); extern "C" void k3_00440AC0(x32::Cpu& c) { k3a_00440AC0(c); }   // K3 direct target
@@ -878,3 +879,5 @@ extern "C" const x32::Fn k3a_0042C090 = GAME_MEMBER(RandomWander_Evaluate); exte
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0043C530 = &::game::xscript422490e::enter_43C530; extern "C" void k3_0043C530(x32::Cpu& c) { k3a_0043C530(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00441210 = &::game::xscript422490e::enter_441210; extern "C" void k3_00441210(x32::Cpu& c) { k3a_00441210(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -294,6 +294,7 @@ x32::Rep rows[] = {
     {0x8714E0, "effect_library", "forgetFile", GAME_MEMBER(forgetFile)},
     {0x871750, "effect_library", "numberOfEffect", GAME_MEMBER(numberOfEffect)},
 };
+extern "C" const x32::Fn k3a_00870DD0 = GAME_MEMBER(acquireFile); extern "C" void k3_00870DD0(x32::Cpu& c) { k3a_00870DD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

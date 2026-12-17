@@ -43,22 +43,22 @@ inline bool ShipAiPathPlan_CorridorWidthChanged(Word self, Word a1, Word a2) { r
 inline s32 ShipAi_SubmarinePeriscopePrepass(Word self, Word a1) { return callVia<s32>(k3_009DB8F0, game::exe::fn::ships::BSP_ShipAi_SubmarinePeriscopePrepass, self, {a1}); }
 inline s32 ShipAi_ResolveCommandGoalPosition(Word self, Word a1) { return callVia<s32>(k3_009DBCC0, game::exe::fn::ships::BSP_ShipAi_ResolveCommandGoalPosition, self, {a1}); }
 inline s32 Recon_FindTargetInUnionList(Word self, Word a1) { return callVia<s32>(k3_009DFBE0, game::exe::fn::ai::BSP_Recon_FindTargetInUnionList, self, {a1}); }
-inline s32 ShipAi_LatchCommandTarget(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_LatchCommandTarget, self, {a1}); }
-inline bool ShipAi_RequestPathPlan(Word self, Word a1, Word a2, Word a3, Word a4) { return call<bool>(game::exe::fn::ships::BSP_ShipAi_RequestPathPlan, self, {a1, a2, a3, a4}); }
-inline s32 ShipAi_NavigationBlockConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_NavigationBlockConstruct, self, {a1}); }
-inline s32 ShipAiSubAttack_Construct(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAiSubAttack_Construct, self, {a1}); }
+inline s32 ShipAi_LatchCommandTarget(Word self, Word a1) { return callVia<s32>(k3_009E2FB0, game::exe::fn::ships::BSP_ShipAi_LatchCommandTarget, self, {a1}); }
+inline bool ShipAi_RequestPathPlan(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<bool>(k3_009E3780, game::exe::fn::ships::BSP_ShipAi_RequestPathPlan, self, {a1, a2, a3, a4}); }
+inline s32 ShipAi_NavigationBlockConstruct(Word self, Word a1) { return callVia<s32>(k3_009E4330, game::exe::fn::ships::BSP_ShipAi_NavigationBlockConstruct, self, {a1}); }
+inline s32 ShipAiSubAttack_Construct(Word self, Word a1) { return callVia<s32>(k3_009E4F90, game::exe::fn::ships::BSP_ShipAiSubAttack_Construct, self, {a1}); }
 inline ShipAi* ShipAi_ObstacleNodeConstruct(Word self, Word a1, Word a2, Word a3) { return callVia<ShipAi*>(k3_009E52E0, game::exe::fn::ships::BSP_ShipAi_ObstacleNodeConstruct, self, {a1, a2, a3}); }
-inline s32 ShipAi_AttackMoveConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_AttackMoveConstruct, self, {a1}); }
+inline s32 ShipAi_AttackMoveConstruct(Word self, Word a1) { return callVia<s32>(k3_009E8450, game::exe::fn::ships::BSP_ShipAi_AttackMoveConstruct, self, {a1}); }
 inline Object_27* ShipAi_ContactTrackConstruct_Provisional(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7) { return callVia<Object_27*>(k3_009EACA0, game::exe::fn::ships::BSP_ShipAi_ContactTrackConstruct_Provisional, self, {a1, a2, a3, a4, a5, a6, a7}); }
-inline s32 ShipAi_NeighbourNearBoxRefresh(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_NeighbourNearBoxRefresh, self, {a1}); }
-inline s32 ShipAi_NeighbourAvoidBoxRefresh(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_NeighbourAvoidBoxRefresh, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9}); }
-inline s32 ShipAi_ScanObstacleSector(Word self, Word a1) { return call<s32>(game::exe::fn::ships::BSP_ShipAi_ScanObstacleSector, self, {a1}); }
+inline s32 ShipAi_NeighbourNearBoxRefresh(Word self, Word a1) { return callVia<s32>(k3_009EAE20, game::exe::fn::ships::BSP_ShipAi_NeighbourNearBoxRefresh, self, {a1}); }
+inline s32 ShipAi_NeighbourAvoidBoxRefresh(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9) { return callVia<s32>(k3_009EAFC0, game::exe::fn::ships::BSP_ShipAi_NeighbourAvoidBoxRefresh, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9}); }
+inline s32 ShipAi_ScanObstacleSector(Word self, Word a1) { return callVia<s32>(k3_009EB660, game::exe::fn::ships::BSP_ShipAi_ScanObstacleSector, self, {a1}); }
 inline s32 ShipAiPathSearch_Tick(Word self, Word a1) { return callVia<s32>(k3_009EC680, game::exe::fn::ships::BSP_ShipAiPathSearch_Tick, self, {a1}); }
 inline s32 ShipAi_AdmitTorpedoContactTrack_Provisional(Word self, Word a1) { return callVia<s32>(k3_009F0AD0, game::exe::fn::weapons::BSP_ShipAi_AdmitTorpedoContactTrack_Provisional, self, {a1}); }
 inline s32 ShipAi_NeighbourListAdd(Word self, Word a1) { return callVia<s32>(k3_009F0D20, game::exe::fn::ships::BSP_ShipAi_NeighbourListAdd, self, {a1}); }
 inline ShipAi* ShipAi_BrainRecordConstruct(Word self, Word a1) { return callVia<ShipAi*>(k3_009F1160, game::exe::fn::ships::BSP_ShipAi_BrainRecordConstruct, self, {a1}); }
 inline ShipAi* CriticalSection_Create() { return callVia<ShipAi*>(k3_00BD1860, game::exe::fn::effects::newLock, 0); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 BotStateRegistry_Construct(Word self) { return callVia<s32>(k3_00411E20, game::exe::fn::other::BSP_BotStateRegistry_Construct, self); }
 inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411E70, game::exe::fn::other::BSP_BotStateRegistry_Add, self, {a1, a2}); }
@@ -67,28 +67,28 @@ inline GameSettings* AvoidZoneManager_FirstLayer(Word self) { return callVia<Gam
 inline GameSettings* AvoidZoneManager_LastLayer(Word self) { return callVia<GameSettings*>(k3_00412180, game::exe::fn::ai::BSP_AvoidZoneManager_LastLayer, self); }
 inline s32 TRIV_body(Word a1) { return callVia<s32>(k3_004121A0, game::exe::fn::other::TRIV_body_004121a0, 0, {a1}); }
 inline GameSettings* AvoidZoneManager_NextLayerOrLast(Word self, Word a1) { return callVia<GameSettings*>(k3_004121B0, game::exe::fn::ai::BSP_AvoidZoneManager_NextLayerOrLast, self, {a1}); }
-inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return call<Matrix*>(game::exe::fn::ship::multiplied, self, {a1, a2}); }
+inline Matrix* Matrix_Multiply4x4(Word self, Word a1, Word a2) { return callVia<Matrix*>(k3_00413920, game::exe::fn::ship::multiplied, self, {a1, a2}); }
 inline float Vector2f_LengthWithCutoff(Word self) { return callFloatVia(k3_00414C60, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, self); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
 inline s32 AvoidZoneGroup_ZoneContainingPoint(Word self, Word a1) { return callVia<s32>(k3_004178F0, game::exe::fn::avoidZoneGroup::zoneContainingPoint, self, {a1}); }
 inline s32 AvoidZoneGroup_OffsetPointSequential(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00417B10, game::exe::fn::avoidZoneGroup::offsetPointSequential, self, {a1, a2, a3, a4}); }
-inline GameSettings* AvoidZoneManager_PreviousLayerOrFirst(Word self, Word a1) { return call<GameSettings*>(game::exe::fn::ai::BSP_AvoidZoneManager_PreviousLayerOrFirst, self, {a1}); }
-inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
+inline GameSettings* AvoidZoneManager_PreviousLayerOrFirst(Word self, Word a1) { return callVia<GameSettings*>(k3_00417D60, game::exe::fn::ai::BSP_AvoidZoneManager_PreviousLayerOrFirst, self, {a1}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloatVia(k3_00419010, game::exe::fn::math::rampThroughTwo, 0, {a1, a2, a3, a4, a5}); }
 inline AvoidZoneManager* AvoidZoneManager_GetSingleton(Word self) { return callVia<AvoidZoneManager*>(k3_004218E0, game::exe::fn::zones::all, self); }
-inline s32 GameSettings_GetSingleton(Word self) { return call<s32>(game::exe::fn::settings::get, self); }
-inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
-inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::turnBetween, 0, {a1, a2}); }
+inline s32 GameSettings_GetSingleton(Word self) { return callVia<s32>(k3_00424C40, game::exe::fn::settings::get, self); }
+inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438AA0, game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438B10, game::exe::fn::math::turnBetween, 0, {a1, a2}); }
 inline s32 ObservedOwnerBase_Destroy(Word self) { return callVia<s32>(k3_0064A610, game::exe::fn::other::BSP_ObservedOwnerBase_Destroy, self); }
-inline float ShipGroup_StationExtent(Word self) { return callFloat(game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d400, self); }
+inline float ShipGroup_StationExtent(Word self) { return callFloatVia(k3_0070D400, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d400, self); }
 inline float ShipGroup_StationExtent_70D5D0(Word self) { return callFloatVia(k3_0070D5D0, game::exe::fn::ships::BSP_ShipGroup_StationExtent_0070d5d0, self); }
 inline GameSettings* ShipGroup_ControllerAreaKey(Word self) { return callVia<GameSettings*>(k3_0070E450, game::exe::fn::ships::BSP_ShipGroup_ControllerAreaKey, self); }
 inline s32 EntityCommand_ActiveTargetDescriptor(Word self) { return callVia<s32>(k3_0071EB60, game::exe::fn::planes::orderedTarget, self); }
 inline bool UnitInstance_IsOccupantOwner(Word self) { return callVia<bool>(k3_00778890, game::exe::fn::entity::isOccupantOwner, self); }
-inline Recon* Recon_EnsureSlot(Word self) { return call<Recon*>(game::exe::fn::entity::knowledgeOf, self); }
+inline Recon* Recon_EnsureSlot(Word self) { return callVia<Recon*>(k3_008053C0, game::exe::fn::entity::knowledgeOf, self); }
 inline Object_9* UnitInstance_WeaponDirectorDirect(Word self) { return callVia<Object_9*>(k3_0080E160, game::exe::fn::unitInstance::weaponDirectorDirect, self); }
 inline float UnitInstance_GetReferenceSpeed(Word self) { return callFloatVia(k3_0080FC30, game::exe::fn::hullBody::referenceSpeed, self); }
 inline bool VehicleClass_IsTorpedoBoatOrSmallLandingShip(Word self) { return callVia<bool>(k3_00827F70, game::exe::fn::mission::isSmallBoat, self); }
 inline u8 Entity_IsSurfaceTargetThunk(Word self) { return callVia<u8>(k3_00922DC0, game::exe::fn::entity::isSurfaceTargetThunk, self); }
-inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloat(game::exe::fn::body::axisSpeed, self); }
+inline float UnitController_GetBodyAxisSpeed(Word self) { return callFloatVia(k3_0092D730, game::exe::fn::body::axisSpeed, self); }
 }
 }

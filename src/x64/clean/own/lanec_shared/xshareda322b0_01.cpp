@@ -398,3 +398,6 @@ extern "C" const x32::Fn k3a_00A421E0 = GAME_MEMBER(STL_ListInt_RemoveValue); ex
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A3F750 = &::game::xshareda322b0::enter_A3F750; extern "C" void k3_00A3F750(x32::Cpu& c) { k3a_00A3F750(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A3FD20 = &::game::xshareda322b0::enter_A3FD20; extern "C" void k3_00A3FD20(x32::Cpu& c) { k3a_00A3FD20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A40B40 = &::game::xshareda322b0::enter_A40B40; extern "C" void k3_00A40B40(x32::Cpu& c) { k3a_00A40B40(c); }   // K3 direct target (batch 6: adapter of this module)

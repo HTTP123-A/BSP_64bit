@@ -54,9 +54,9 @@ inline Ref<TypeId>& g_1090214 = global<Ref<TypeId>>(game::exe::var::data::sceneR
 namespace exe {
 inline s32 InitializeSceneResource(Word self) { return callVia<s32>(k3_00B869C0, game::exe::fn::files::BSP_InitializeSceneResource_00b869c0, self); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
-inline float Math_AbsFloat(Word a1) { return callFloat(game::exe::fn::other::BSP_Math_AbsFloat, 0, {a1}); }
-inline s32 EnumNodePool_Construct14h(Word self) { return call<s32>(game::exe::fn::scene::startNamePool, self); }
-inline float Vector3f_Length(Word self) { return callFloat(game::exe::fn::other::BSP_Vector3f_Length, self); }
+inline float Math_AbsFloat(Word a1) { return callFloatVia(k3_00401170, game::exe::fn::other::BSP_Math_AbsFloat, 0, {a1}); }
+inline s32 EnumNodePool_Construct14h(Word self) { return callVia<s32>(k3_00411050, game::exe::fn::scene::startNamePool, self); }
+inline float Vector3f_Length(Word self) { return callFloatVia(k3_00419440, game::exe::fn::other::BSP_Vector3f_Length, self); }
 inline s32 CommandList_Append(Word self, Word a1) { return callVia<s32>(k3_006F7D40, game::exe::fn::other::BSP_CommandList_Append, self, {a1}); }
 inline Object_7* TypeId_GetCounterSingleton(Word self) { return callVia<Object_7*>(k3_006FAC20, game::exe::fn::scene::typeCounter, self); }
 inline s32 GameSettings_Construct(Word self) { return callVia<s32>(k3_008D7710, game::exe::fn::other::BSP_GameSettings_Construct, self); }

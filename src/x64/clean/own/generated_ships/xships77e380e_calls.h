@@ -25,16 +25,16 @@ namespace exe {
 inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 destroyArray(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::fn_BF7C6E, 0, {a1, a2, a3, a4}); }
-inline s32 CameraMover_ConstructBase(Word self) { return call<s32>(game::exe::fn::camera::BSP_CameraMover_ConstructBase, self); }
+inline s32 CameraMover_ConstructBase(Word self) { return callVia<s32>(k3_00432750, game::exe::fn::camera::BSP_CameraMover_ConstructBase, self); }
 inline s32 LuaReader_DestroyStackInstance(Word self) { return callVia<s32>(k3_00441A20, game::exe::fn::saved::endReader, self); }
 inline bool ScenePropertyBag_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(game::exe::fn::other::BSP_ScenePropertyBag_Contains, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline Object_10* function_4C2220(Word a1, Word a2, Word a3) { return callVia<Object_10*>(k3_004C2220, game::exe::fn::shared::makeUnitNode, 0, {a1, a2, a3}); }
-inline s32 NativeUnitRegistry_GrowCount(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_NativeUnitRegistry_GrowCount, self, {a1}); }
-inline s32 ObserverMember9348_Destruct(Word self) { return call<s32>(game::exe::fn::director::destructTargetWatcher, self); }
+inline s32 NativeUnitRegistry_GrowCount(Word self, Word a1) { return callVia<s32>(k3_004CEE30, game::exe::fn::other::BSP_NativeUnitRegistry_GrowCount, self, {a1}); }
+inline s32 ObserverMember9348_Destruct(Word self) { return callVia<s32>(k3_006E0860, game::exe::fn::director::destructTargetWatcher, self); }
 inline s32 SessionMessage_ConstructEntityRelease(Word self, Word a1) { return callVia<s32>(k3_00779780, game::exe::fn::network::BSP_SessionMessage_ConstructEntityRelease, self, {a1}); }
 inline s32 STL_List_Tidy(Word self) { return callVia<s32>(k3_0077B980, game::exe::fn::other::STL_List_Tidy_0077b980, self); }
 inline s32 STL_List_Remove(Word self, Word a1) { return callVia<s32>(k3_0077BEA0, game::exe::fn::other::STL_List_Remove_0077bea0, self, {a1}); }
-inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
+inline s32 Session_RouteMessage(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077C2A0, game::exe::fn::message::sendToHost, self, {a1, a2, a3}); }
 inline s32 List_Clear(Word self) { return callVia<s32>(k3_0077D930, game::exe::fn::other::BSP_List_Clear_0077d930, self); }
 inline Object_13* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_13*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, game::exe::fn::saved::data, self, {a1}); }

@@ -1,6 +1,7 @@
 // xsave8d64a0y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave8d64a0y_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave8d64a0y {
 namespace {
@@ -396,6 +397,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::writeSettings), "auto_save", "Settings_WriteToStore", GAME_MEMBER(Settings_WriteToStore)},
     {s32(game::exe::fn::other::BSP_GameSettings_Load), "auto_save", "GameSettings_Load", enter_8D8190},
 };
+extern "C" const x32::Fn k3a_008D64A0 = GAME_MEMBER(Settings_WriteToStore); extern "C" void k3_008D64A0(x32::Cpu& c) { k3a_008D64A0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_008D8190 = &::game::xsave8d64a0y::enter_8D8190; extern "C" void k3_008D8190(x32::Cpu& c) { k3a_008D8190(c); }   // K3 direct target (batch 6: adapter of this module)

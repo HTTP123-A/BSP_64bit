@@ -1,5 +1,6 @@
 // score_points.cpp - from what happened to points: the totals by group, and the badges that are due.
 #include "scoring.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace mission {
 const Award& awardOf(const String& name) { return *call<const Award*>(exe::fn::mission::findAward, game::global<Ref<u8>>(exe::var::mission::awards).get() + 0x10, {&name}); }
@@ -92,6 +93,8 @@ x32::Rep rows[] = {
     {0x911E80, "mission_score_points", "ScoreRecord::countBadges", GAME_METHOD(&ScoreRecord::countBadges)},
     {0x914270, "mission_score_points", "badgePoints", GAME_MEMBER(badgePoints)},
 };
+extern "C" const x32::Fn k3a_00911E80 = GAME_METHOD(&ScoreRecord::countBadges); extern "C" void k3_00911E80(x32::Cpu& c) { k3a_00911E80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00914390 = GAME_METHOD(&ScoreRecord::countTotals); extern "C" void k3_00914390(x32::Cpu& c) { k3a_00914390(c); }   // K3 direct target
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace mission

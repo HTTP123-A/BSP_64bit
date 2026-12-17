@@ -19,12 +19,12 @@ inline CameraPath* operator_new(Word a1) { return call<CameraPath*>(game::exe::f
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline Object_13* UnitList_EraseNode(Word self, Word a1) { return callVia<Object_13*>(k3_004837D0, game::exe::fn::list::erase, self, {a1}); }
 inline s32 UnitList_PushBack(Word self, Word a1) { return callVia<s32>(k3_00484540, game::exe::fn::list::append, self, {a1}); }
-inline Object_3* InputManager_GetSingleton(Word self) { return call<Object_3*>(game::exe::fn::input::get, self); }
+inline Object_3* InputManager_GetSingleton(Word self) { return callVia<Object_3*>(k3_004BEC00, game::exe::fn::input::get, self); }
 inline s32 function_4C2E30(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004C2E30, game::exe::fn::camera_and_input::fn_4C2E30, 0, {a1, a2, a3}); }
 inline s32 function_4C5530(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_004C5530, game::exe::fn::other::fn_4C5530, self, {a1, a2, a3}); }
 inline s32 function_4CB1E0(Word self) { return callVia<s32>(k3_004CB1E0, game::exe::fn::camera_and_input::fn_4CB1E0, self); }
@@ -36,8 +36,8 @@ inline s32 FreeCamera_SetMatrix(Word self) { return callVia<s32>(k3_0053D700, ga
 inline s32 EntityNetworkId_FromNameStub(Word a1, Word a2) { return callVia<s32>(k3_006AF3D0, game::exe::fn::units::numberForName, 0, {a1, a2}); }
 inline s32 PathComponent_Destruct(Word self) { return callVia<s32>(k3_007B1BE0, game::exe::fn::other::BSP_PathComponent_Destruct_007b1be0, self); }
 inline s32 CameraPathComponent_Construct(Word self, Word a1) { return callVia<s32>(k3_007B28F0, game::exe::fn::camera::BSP_CameraPathComponent_Construct, self, {a1}); }
-inline s32 GameEntity_RegisterInParentEntityList(Word self) { return call<s32>(game::exe::fn::entity::enterWorld, self); }
-inline s32 game_entity_unlink_from_parent_list(Word self) { return call<s32>(game::exe::fn::entity::leaveWorld, self); }
+inline s32 GameEntity_RegisterInParentEntityList(Word self) { return callVia<s32>(k3_00928560, game::exe::fn::entity::enterWorld, self); }
+inline s32 game_entity_unlink_from_parent_list(Word self) { return callVia<s32>(k3_00928570, game::exe::fn::entity::leaveWorld, self); }
 inline s32 GameEntity_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00928630, game::exe::fn::units::constructEntity, self, {a1, a2}); }
 inline s32 GameEntity_Destruct(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::units::endEntity, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 }

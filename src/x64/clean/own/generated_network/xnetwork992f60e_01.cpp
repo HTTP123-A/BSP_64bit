@@ -299,6 +299,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_993A00), "auto_network", "function_993A00", GAME_MEMBER(function_993A00)},
     {EXE_ROW(fn::network::fn_993AE0), "auto_network", "function_993AE0", GAME_MEMBER(function_993AE0)},
 };
+extern "C" const x32::Fn k3a_00992F60 = GAME_MEMBER(XLiveStatRecord_Assign); extern "C" void k3_00992F60(x32::Cpu& c) { k3a_00992F60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00992FC0 = GAME_CDECL(function_992FC0); extern "C" void k3_00992FC0(x32::Cpu& c) { k3a_00992FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009930A0 = GAME_CDECL(function_9930A0); extern "C" void k3_009930A0(x32::Cpu& c) { k3a_009930A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00993140 = GAME_MEMBER(XLiveStatsField_Construct); extern "C" void k3_00993140(x32::Cpu& c) { k3a_00993140(c); }   // K3 direct target

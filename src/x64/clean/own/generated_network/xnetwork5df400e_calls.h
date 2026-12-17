@@ -26,7 +26,7 @@ inline s32& g_E19568 = global<s32>(game::exe::var::menu::setModeValue2);
 inline Ref<MenuRecords>& g_E19594 = global<Ref<MenuRecords>>(game::exe::var::data::data_E19594);
 inline Ref<Object_16>& g_E198AC = global<Ref<Object_16>>(game::exe::var::menus::main);
 namespace exe {
-inline GuiListbox* GuiListbox_GetSelectedIndex(Word self) { return call<GuiListbox*>(game::exe::fn::listbox::selectedRow, self); }
+inline GuiListbox* GuiListbox_GetSelectedIndex(Word self) { return callVia<GuiListbox*>(k3_00A9C920, game::exe::fn::listbox::selectedRow, self); }
 inline s32 GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline GuiListbox* GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<GuiListbox*>(game::exe::fn::widget::setText, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
@@ -34,23 +34,23 @@ inline bool LuaObject_IsNil(Word self) { return callVia<bool>(k3_00B65FB0, game:
 inline s32 LuaObject_GetInteger(Word self) { return callVia<s32>(k3_00B66290, game::exe::fn::scriptArgs::toInteger, self); }
 inline s32 LuaObject_GetString(Word self) { return callVia<s32>(k3_00B662B0, game::exe::fn::lua::text, self); }
 inline s32 LuaStateOwner_Close(Word self) { return callVia<s32>(k3_00B669A0, game::exe::fn::mission::endScripts, self); }
-inline s32 LuaStateOwner_Construct(Word self) { return call<s32>(game::exe::fn::mission::constructScripts, self); }
+inline s32 LuaStateOwner_Construct(Word self) { return callVia<s32>(k3_00B66BD0, game::exe::fn::mission::constructScripts, self); }
 inline LuaObject* LuaObject_Destruct(Word self, Word eax_) { return callWith<LuaObject*>(game::exe::fn::lua::end, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byIndex, self, {a1, a2}); }
-inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return call<LuaObject*>(game::exe::fn::lua::byName, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByIndex(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67720, game::exe::fn::lua::byIndex, self, {a1, a2}); }
+inline LuaObject* LuaObject_GetByName(Word self, Word a1, Word a2) { return callVia<LuaObject*>(k3_00B67800, game::exe::fn::lua::byName, self, {a1, a2}); }
 inline LuaObject* LuaStateOwner_GetGlobals(Word self, Word a1) { return callVia<LuaObject*>(k3_00B67980, game::exe::fn::lua::globals, self, {a1}); }
-inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::mission::runFile, self, {a1, a2}); }
-inline s32 LuaStateOwner_Open(Word self, Word a1) { return call<s32>(game::exe::fn::mission::openScripts, self, {a1}); }
+inline s32 LuaStateOwner_RunScriptWithOverrides(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B69D40, game::exe::fn::mission::runFile, self, {a1, a2}); }
+inline s32 LuaStateOwner_Open(Word self, Word a1) { return callVia<s32>(k3_00B6A020, game::exe::fn::mission::openScripts, self, {a1}); }
 inline LuaObject* SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<LuaObject*>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline GuiListbox* NativeString_DestroyStorage(Word self) { return callVia<GuiListbox*>(k3_0041DD20, game::exe::fn::other::BSP_NativeString_DestroyStorage, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline s32 NativeString_Append(Word self, Word a1) { return callVia<s32>(k3_00425E10, game::exe::fn::other::BSP_NativeString_Append, self, {a1}); }
 inline s32 NativeString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00426060, game::exe::fn::other::BSP_NativeString_CopyConstruct, self, {a1}); }
-inline LuaObject* STL_CheckedNativeStringVector_Append(Word self, Word a1) { return call<LuaObject*>(game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
+inline LuaObject* STL_CheckedNativeStringVector_Append(Word self, Word a1) { return callVia<LuaObject*>(k3_00450540, game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, self, {a1}); }
 inline Object_17* function_4B4E60(Word self, Word a1) { return callVia<Object_17*>(k3_004B4E60, game::exe::fn::network::fn_4B4E60, self, {a1}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
@@ -64,7 +64,7 @@ inline s32 MenuRecords_FindForEntryKind(Word self) { return callVia<s32>(k3_005D
 inline s32 function_5D86B0() { return callVia<s32>(k3_005D86B0, game::exe::fn::network::fn_5D86B0, 0); }
 inline s32 function_5DA4C0() { return callVia<s32>(k3_005DA4C0, game::exe::fn::network::fn_5DA4C0, 0); }
 inline s32 LobbyMapEntry_Destruct(Word self) { return callVia<s32>(k3_005DACA0, game::exe::fn::network::BSP_LobbyMapEntry_Destruct, self); }
-inline s32 LobbyMapEntry_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::network::BSP_LobbyMapEntry_CopyConstruct, self, {a1}); }
+inline s32 LobbyMapEntry_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_005DAF10, game::exe::fn::network::BSP_LobbyMapEntry_CopyConstruct, self, {a1}); }
 inline s32 function_5DEF80(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005DEF80, game::exe::fn::network::fn_5DEF80, 0, {a1, a2, a3}); }
 inline LobbyMapEntry* function_5DF0F0(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<LobbyMapEntry*>(k3_005DF0F0, game::exe::fn::network::fn_5DF0F0, self, edx_, {a1, a2, a3, a4}); }
 inline s32 function_5DF3D0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_005DF3D0, game::exe::fn::other::fn_5DF3D0, 0, {a1, a2, a3}); }
@@ -72,7 +72,7 @@ inline s32 function_5DF400(Word self, Word edx_, Word a1, Word a2, Word a3, Word
 inline LobbyMapEntry* function_5E09A0(Word self, Word a1, Word a2, Word a3) { return callVia<LobbyMapEntry*>(k3_005E09A0, game::exe::fn::network::fn_5E09A0, self, {a1, a2, a3}); }
 inline s32 function_5E09E0(Word a1, Word a2) { return callVia<s32>(k3_005E09E0, game::exe::fn::network::fn_5E09E0, 0, {a1, a2}); }
 inline LobbyMapEntry* function_5E0A90(Word self, Word a1, Word a2, Word a3) { return callVia<LobbyMapEntry*>(k3_005E0A90, game::exe::fn::other::fn_5E0A90, self, {a1, a2, a3}); }
-inline s32 function_5E11F0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_5E11F0, self, {a1}); }
+inline s32 function_5E11F0(Word self, Word a1) { return callVia<s32>(k3_005E11F0, game::exe::fn::other::fn_5E11F0, self, {a1}); }
 inline s32 MultiGameLobby_LoadWeatherTable(Word self) { return callVia<s32>(k3_005E12A0, game::exe::fn::ocean::BSP_MultiGameLobby_LoadWeatherTable, self); }
 }
 }

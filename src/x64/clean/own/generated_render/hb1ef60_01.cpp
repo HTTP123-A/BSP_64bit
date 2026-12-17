@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: proven
 #include "hb1ef60_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::hb1ef60 {
 namespace {
@@ -24,6 +25,7 @@ void RenderCommandQueue_DrawWorldLabels(RenderCommandQueue* self, Camera* camera
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderCommandQueue_DrawWorldLabels), "auto_render", "RenderCommandQueue_DrawWorldLabels", GAME_MEMBER(RenderCommandQueue_DrawWorldLabels)},
 };
+extern "C" const x32::Fn k3a_00B1EF60 = GAME_MEMBER(RenderCommandQueue_DrawWorldLabels); extern "C" void k3_00B1EF60(x32::Cpu& c) { k3a_00B1EF60(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,5 +1,6 @@
 // pools.cpp - taking and giving back the rooms of render objects. Each kind has a pool of its own; here are the many small doors to them.
 #include "render_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 
 namespace game::render {
@@ -79,3 +80,18 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B18780 = &x32::FnT<decltype(&::game::render::take<11633152,16307116>)>::adapt<x32::CC_STDCALL, &::game::render::take<11633152,16307116>>; extern "C" void k3_00B18780(x32::Cpu& c) { k3a_00B18780(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B18790 = &x32::FnT<decltype(&::game::render::take<11634080,16307172>)>::adapt<x32::CC_STDCALL, &::game::render::take<11634080,16307172>>; extern "C" void k3_00B18790(x32::Cpu& c) { k3a_00B18790(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B3F2B0 = &x32::FnT<decltype(&::game::render::take<11792224,17357624>)>::adapt<x32::CC_STDCALL, &::game::render::take<11792224,17357624>>; extern "C" void k3_00B3F2B0(x32::Cpu& c) { k3a_00B3F2B0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B3F2C0 = &x32::FnT<decltype(&::game::render::take<11792752,17357680>)>::adapt<x32::CC_STDCALL, &::game::render::take<11792752,17357680>>; extern "C" void k3_00B3F2C0(x32::Cpu& c) { k3a_00B3F2C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B3F2D0 = &x32::FnT<decltype(&::game::render::take<11791680,17357736>)>::adapt<x32::CC_STDCALL, &::game::render::take<11791680,17357736>>; extern "C" void k3_00B3F2D0(x32::Cpu& c) { k3a_00B3F2D0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B41820 = &x32::FnT<decltype(&::game::render::take<11801104,17366008>)>::adapt<x32::CC_STDCALL, &::game::render::take<11801104,17366008>>; extern "C" void k3_00B41820(x32::Cpu& c) { k3a_00B41820(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B488C0 = &x32::FnT<decltype(&::game::render::take<11830624,17366328>)>::adapt<x32::CC_STDCALL, &::game::render::take<11830624,17366328>>; extern "C" void k3_00B488C0(x32::Cpu& c) { k3a_00B488C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B4B350 = &x32::FnT<decltype(&::game::render::take<11840608,17366440>)>::adapt<x32::CC_STDCALL, &::game::render::take<11840608,17366440>>; extern "C" void k3_00B4B350(x32::Cpu& c) { k3a_00B4B350(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B4B360 = &x32::FnT<decltype(&::game::render::take<11840608,17366496>)>::adapt<x32::CC_STDCALL, &::game::render::take<11840608,17366496>>; extern "C" void k3_00B4B360(x32::Cpu& c) { k3a_00B4B360(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B4B370 = &x32::FnT<decltype(&::game::render::take<11841152,17366552>)>::adapt<x32::CC_STDCALL, &::game::render::take<11841152,17366552>>; extern "C" void k3_00B4B370(x32::Cpu& c) { k3a_00B4B370(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B606F0 = &x32::FnT<decltype(&::game::render::take<11929008,17366684>)>::adapt<x32::CC_STDCALL, &::game::render::take<11929008,17366684>>; extern "C" void k3_00B606F0(x32::Cpu& c) { k3a_00B606F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B623C0 = &x32::FnT<decltype(&::game::render::giveBack<11936384,17366756>)>::adapt<x32::CC_THISCALL, &::game::render::giveBack<11936384,17366756>>; extern "C" void k3_00B623C0(x32::Cpu& c) { k3a_00B623C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B62760 = &x32::FnT<decltype(&::game::render::take<11937328,17366756>)>::adapt<x32::CC_STDCALL, &::game::render::take<11937328,17366756>>; extern "C" void k3_00B62760(x32::Cpu& c) { k3a_00B62760(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B7BD40 = &x32::FnT<decltype(&::game::render::take<12040896,17367380>)>::adapt<x32::CC_STDCALL, &::game::render::take<12040896,17367380>>; extern "C" void k3_00B7BD40(x32::Cpu& c) { k3a_00B7BD40(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B85EE0 = &x32::FnT<decltype(&::game::render::take<12082480,17367508>)>::adapt<x32::CC_STDCALL, &::game::render::take<12082480,17367508>>; extern "C" void k3_00B85EE0(x32::Cpu& c) { k3a_00B85EE0(c); }   // K3 direct target (batch 6: adapter of this module)

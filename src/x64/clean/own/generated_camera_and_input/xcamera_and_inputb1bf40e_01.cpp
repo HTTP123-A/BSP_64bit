@@ -281,6 +281,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_ResourceInstance_GetCameraBindingRange), "auto_camera_and_input", "ResourceInstance_GetCameraBindingRange", GAME_MEMBER(ResourceInstance_GetCameraBindingRange)},
     {EXE_ROW(fn::camera_and_input::CameraParser_DeleteSecondary), "auto_camera_and_input", "CameraParser_DeleteSecondary", GAME_MEMBER(CameraParser_DeleteSecondary)},
 };
+extern "C" const x32::Fn k3a_00B1BF40 = GAME_MEMBER(RenderCommand_GetCamera); extern "C" void k3_00B1BF40(x32::Cpu& c) { k3a_00B1BF40(c); }   // K3 direct target
+// k3_00B6FDF0 moved to scene/camera.cpp (17/12 lane A: lane E2 made that row the winner, auto text pinned off; was K3_BYPASS)
 extern "C" const x32::Fn k3a_00B35820 = GAME_MEMBER(ShaderBuilder_AppendVertexInputDecode); extern "C" void k3_00B35820(x32::Cpu& c) { k3a_00B35820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B35930 = GAME_MEMBER(ShaderBuilder_AppendVertexInputs); extern "C" void k3_00B35930(x32::Cpu& c) { k3a_00B35930(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B41780 = GAME_MEMBER(InstanceGeneratorBinding_SetGenerator); extern "C" void k3_00B41780(x32::Cpu& c) { k3a_00B41780(c); }   // K3 direct target

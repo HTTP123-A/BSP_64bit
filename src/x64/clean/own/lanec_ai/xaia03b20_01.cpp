@@ -1469,6 +1469,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::AiCommand_NotifyEntityCommand_NoOp), "lanec_ai", "AiCommand_NotifyEntityCommand_NoOp", GAME_STDCALL(AiCommand_NotifyEntityCommand_NoOp)},
     {EXE_ROW(fn::ai::AiCommand_NonControl_GetType), "lanec_ai", "AiCommand_NonControl_GetType", GAME_STDCALL(AiCommand_NonControl_GetType)},
 };
+extern "C" const x32::Fn k3a_00A06840 = GAME_REGISTERS(AiDebug_ParseClassEquipmentList); extern "C" void k3_00A06840(x32::Cpu& c) { k3a_00A06840(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A072D0 = GAME_REGISTERS(AiDebug_ParseClassList); extern "C" void k3_00A072D0(x32::Cpu& c) { k3a_00A072D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A03D60 = GAME_MEMBER(function_A03D60); extern "C" void k3_00A03D60(x32::Cpu& c) { k3a_00A03D60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A03DA0 = GAME_MEMBER(function_A03DA0); extern "C" void k3_00A03DA0(x32::Cpu& c) { k3a_00A03DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A03FB0 = GAME_REGISTERS(function_A03FB0); extern "C" void k3_00A03FB0(x32::Cpu& c) { k3a_00A03FB0(c); }   // K3 direct target

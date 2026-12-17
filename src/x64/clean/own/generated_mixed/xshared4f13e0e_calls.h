@@ -23,8 +23,8 @@ inline s32 STL_CheckedNativeStringVector_Clear(Word self) { return callVia<s32>(
 inline s32 SpawnPoint_Destruct(Word self) { return callVia<s32>(k3_004F19A0, game::exe::fn::other::BSP_SpawnPoint_Destruct, self); }
 inline s32 function_4F54A0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_004F54A0, game::exe::fn::other::fn_4F54A0, 0, {a1, a2, a3}); }
 inline s32 STL_TagDispatch(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00505AD0, game::exe::fn::other::STL_TagDispatch_00505ad0, self, {a1, a2, a3}); }
-inline s32 TacticalLibraryPreview_OnModelLoaded(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded, self, {a1, a2}); }
+inline s32 TacticalLibraryPreview_OnModelLoaded(Word self, Word a1, Word a2) { return callVia<s32>(k3_005072C0, game::exe::fn::models::BSP_TacticalLibraryPreview_OnModelLoaded, self, {a1, a2}); }
 inline s32 ShipCamera_ScalarDeletingDtor(Word self, Word a1) { return callVia<s32>(k3_005193B0, game::exe::fn::ships::BSP_ShipCamera_ScalarDeletingDtor, self, {a1}); }
-inline s32 Landscape_Destruct(Word self) { return call<s32>(game::exe::fn::ocean::BSP_Landscape_Destruct, self); }
+inline s32 Landscape_Destruct(Word self) { return callVia<s32>(k3_008828E0, game::exe::fn::ocean::BSP_Landscape_Destruct, self); }
 }
 }

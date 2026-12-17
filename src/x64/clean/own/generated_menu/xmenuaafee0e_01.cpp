@@ -708,6 +708,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_GuiRecord_CopyConstruct_00ab3a70), "auto_menu", "GuiRecord_CopyConstruct", GAME_MEMBER(GuiRecord_CopyConstruct)},
     {EXE_ROW(fn::menu::GuiIconState_SetDelayedPlaceholder), "auto_menu", "GuiIconState_SetDelayedPlaceholder", GAME_MEMBER(GuiIconState_SetDelayedPlaceholder)},
 };
+extern "C" const x32::Fn k3a_00AB0520 = GAME_MEMBER(GuiMovie_LoadSubtitles); extern "C" void k3_00AB0520(x32::Cpu& c) { k3a_00AB0520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB2B70 = GAME_MEMBER(GuiIcon_DescribeProperties); extern "C" void k3_00AB2B70(x32::Cpu& c) { k3a_00AB2B70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB0220 = GAME_MEMBER(GuiMovie_ResizeSubtitles); extern "C" void k3_00AB0220(x32::Cpu& c) { k3a_00AB0220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB0350 = GAME_MEMBER(GuiMovie_ResizeExtratitles); extern "C" void k3_00AB0350(x32::Cpu& c) { k3a_00AB0350(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AB0EB0 = GAME_MEMBER(GuiMovie_Start); extern "C" void k3_00AB0EB0(x32::Cpu& c) { k3a_00AB0EB0(c); }   // K3 direct target
@@ -717,3 +719,4 @@ extern "C" const x32::Fn k3a_00AB3A70 = GAME_MEMBER(GuiRecord_CopyConstruct); ex
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00AB00C0 = &::game::xmenuaafee0e::enter_AB00C0; extern "C" void k3_00AB00C0(x32::Cpu& c) { k3a_00AB00C0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -1,6 +1,7 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak. 17/12: + the row of the performance overlay
 #include "h5f42d0_calls.h"
 #include "own/menu/options/perf_overlay_option.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5f42d0 {
 namespace {
@@ -258,3 +259,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005F42D0 = &::game::h5f42d0::enter_5F42D0; extern "C" void k3_005F42D0(x32::Cpu& c) { k3a_005F42D0(c); }   // K3 direct target (batch 6: adapter of this module)

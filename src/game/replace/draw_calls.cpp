@@ -10,7 +10,7 @@ namespace {
 struct Guard {                                                     // the exe's own lock around each of these functions, taken only when its switch is on
     Cpu& c; u32 self; bool in; u32 token = 0;
     Guard(Cpu& c_, u32 s) : c(c_), self(s), in(m8(SYNC) != 0) { if (in) token = gcall(c, 0x00B33AD0, {}, self); }
-    ~Guard() { if (in) gcall(c, 0x00B33B00, {token}, self); }
+    ~Guard() { if (in) c.eax = gcall(c, 0x00B33B00, {token}, self); }   // the exe returns with what the unlock left in eax
 };
 u32 method(Cpu& c, u32 obj, u32 slot) { return gcall(c, m32(m32(obj) + slot), {}, obj); }
 void retain(Cpu& c, u32 slot, u32 obj) {                           // counted reference in guest memory; the last release calls the destructor (vtable slot 0)
@@ -26,16 +26,10 @@ template <class T> T* host(u32 g) { return arg<T*>(g); }
 void constants(Cpu& c, HRESULT (*set)(gfx::Dev*, u32, const void*, u32), u32 calls, u32 bytes) {
     const u32 self = c.ecx, first = A(0), data = A(1), n = A(2); c.esp += 16; if (!n) return; Guard g(c, self); { gfx::Lock l; set(device_at(m32(self + 0x1A10)), first, gp(data), n); } m32(self + calls) += 1; m32(self + bytes) += n * 16;
 }
-void shader(Cpu& c, HRESULT (*set)(gfx::Dev*, gfx::Shader*), u32 slot, u32 calls) {   // the cache compares the Direct3D shader at +8, not the wrapper
-    const u32 self = c.ecx, s = A(0); c.esp += 8; Guard g(c, self); const u32 old = m32(self + slot); if (old && s && m32(old + 8) == m32(s + 8)) return; m32(self + slot) = s; if (!s && !old) return;
-    { gfx::Lock l; set(device_at(m32(self + 0x1A10)), host<gfx::Shader>(s ? m32(s + 8) : 0)); } m32(self + calls) += 1;
-}
 bool silent(u32 self) { return m32(self + 0x1D90) || m8(self + 0x1D8A); }
 }
 REPLACE(0x00B21820, draw_calls, SetVertexShaderConstants) { constants(c, gfx::vsc, 0x1BD8, 0x1BE0); }
 REPLACE(0x00B218C0, draw_calls, SetPixelShaderConstants) { constants(c, gfx::psc, 0x1BDC, 0x1BE4); }
-REPLACE(0x00B21C20, draw_calls, BindPixelShader) { shader(c, gfx::set_ps, 0x176C, 0x1BBC); }
-REPLACE(0x00B21D10, draw_calls, BindVertexShader) { shader(c, gfx::set_vs, 0x1770, 0x1BC0); }
 REPLACE(0x00B24460, draw_calls, SetRenderState) {
     const u32 self = c.ecx, s = A(0), v = A(1); c.esp += 12; Guard g(c, self); u8& known = m8(self + 0x40 + s); u32& old = m32(self + 0x114 + 4 * s); if (known && old == v) return; known = 1; old = v;
     { gfx::Lock l; gfx::set_rs(device_at(m32(self + 0x1A10)), s, v); } m32(self + 0x1BA0) += 1;
@@ -44,26 +38,26 @@ REPLACE(0x00B24610, draw_calls, SetSamplerState) {
     const u32 self = c.ecx, i = A(0), t = A(1), v = A(2), e = self + i * 0x48; c.esp += 16; Guard g(c, self); u8& known = m8(e + 0x11CC + t); u32& old = m32(e + 0x11DC + 4 * t); if (known && old == v) return; known = 1; old = v;
     { gfx::Lock l; gfx::set_ss(device_at(m32(self + 0x1A10)), sampler(i), t, v); } m32(self + 0x1BA4) += 1;
 }
-REPLACE(0x00B24710, draw_calls, BindTexture) {
-    const u32 self = c.ecx, i = A(0), t = A(1), slot = self + 0x504 + i * 0xAC; c.esp += 12; Guard g(c, self); if (m32(slot) == t) return; retain(c, slot, t); const u32 native = t ? method(c, t, 0x1C) : 0;
-    { gfx::Lock l; gfx::set_tex(device_at(m32(self + 0x1A10)), sampler(i), host<gfx::Obj>(native)); } m32(self + 0x1BC4) += 1;
+REPLACE(0x00B24710, draw_calls, BindTexture) {                    // eax as the exe: the slot address when nothing changes, else the HRESULT of SetTexture
+    const u32 self = c.ecx, i = A(0), t = A(1), slot = self + 0x504 + i * 0xAC; c.esp += 12; Guard g(c, self); if (m32(slot) == t) { c.eax = slot; return; } retain(c, slot, t); const u32 native = t ? method(c, t, 0x1C) : 0;
+    { gfx::Lock l; c.eax = (u32)gfx::set_tex(device_at(m32(self + 0x1A10)), sampler(i), host<gfx::Obj>(native)); } m32(self + 0x1BC4) += 1;
 }
 REPLACE(0x00B23F20, draw_calls, BindVertexLayout) {
     const u32 self = c.ecx, d = A(0); c.esp += 8; if (m32(self + 0x17B4) == d) return; Guard g(c, self); retain(c, self + 0x17B4, d);
     if (d) { const u32 native = method(c, d, 8); gfx::Lock l; gfx::set_decl(device_at(m32(self + 0x1A10)), host<gfx::Decl>(native)); } m32(self + 0x1BAC) += 1;
 }
-REPLACE(0x00B24840, draw_calls, BindVertexStream) {
-    const u32 self = c.ecx, i = A(0), s = A(1), e = self + 0x1774 + 16 * i; c.esp += 12; Guard g(c, self); const u32 old = m32(e); if (old == s) return;
-    const u32 before = old && s ? vertex_buffer(c, old) : 0; u32 vb = 0, stride = 0, offset = 0; if (s) { vb = vertex_buffer(c, s); stride = m32(method(c, s, 0x24) + 0xCC); offset = method(c, s, 0x28); }
-    const bool same = old && s && before == vb && m32(e + 4) == stride && m32(e + 8) == offset; retain(c, e, s); if (same) return;    // another view of the same bytes: nothing for Direct3D
-    m32(e + 8) = offset; m32(e + 4) = stride; { gfx::Lock l; gfx::stream(device_at(m32(self + 0x1A10)), i, host<gfx::Buf>(vb), offset, stride); } m32(self + 0x1BB4) += 1;
+REPLACE(0x00B24840, draw_calls, BindVertexStream) {               // the exe asks the new stream twice when it changed: once to compare, again after the retain
+    const u32 self = c.ecx, i = A(0), s = A(1), e = self + 0x1774 + 16 * i; c.esp += 12; Guard g(c, self); const u32 old = m32(e); if (old == s) { c.eax = e; return; }
+    if (old && s) {
+        const u32 before = vertex_buffer(c, old), vb = vertex_buffer(c, s), stride = m32(method(c, s, 0x24) + 0xCC), offset = method(c, s, 0x28);
+        if (before == vb && m32(e + 4) == stride && m32(e + 8) == offset) { retain(c, e, s); return; }    // another view of the same bytes: nothing for Direct3D
+    }
+    retain(c, e, s); u32 vb = 0, stride = 0, offset = 0; if (s) { vb = vertex_buffer(c, s); stride = m32(method(c, s, 0x24) + 0xCC); offset = method(c, s, 0x28); }
+    m32(e + 8) = offset; m32(e + 4) = stride; { gfx::Lock l; c.eax = (u32)gfx::stream(device_at(m32(self + 0x1A10)), i, host<gfx::Buf>(vb), offset, stride); } m32(self + 0x1BB4) += 1;
 }
-REPLACE(0x00B24A40, draw_calls, SetStreamFrequency) {
-    const u32 self = c.ecx, i = A(0), v = A(1); c.esp += 12; Guard g(c, self); u32& old = m32(self + 0x1780 + 16 * i); if (old == v) return; old = v; gfx::Lock l; gfx::freq(device_at(m32(self + 0x1A10)), i, v);
-}
-REPLACE(0x00B24B00, draw_calls, BindIndexStream) {
-    const u32 self = c.ecx, s = A(0), base = A(1); c.esp += 12; Guard g(c, self); const bool same = m32(self + 0x17B8) == s; m32(self + 0x17BC) = base; if (same) return; retain(c, self + 0x17B8, s); const u32 ib = s ? index_buffer(c, s) : 0;
-    { gfx::Lock l; gfx::indices(device_at(m32(self + 0x1A10)), host<gfx::Buf>(ib)); } m32(self + 0x1BB8) += 1;
+REPLACE(0x00B24B00, draw_calls, BindIndexStream) {                // eax as the exe: the base vertex when the stream is the same, else the HRESULT of SetIndices
+    const u32 self = c.ecx, s = A(0), base = A(1); c.esp += 12; Guard g(c, self); const bool same = m32(self + 0x17B8) == s; m32(self + 0x17BC) = base; if (same) { c.eax = base; return; } retain(c, self + 0x17B8, s); const u32 ib = s ? index_buffer(c, s) : 0;
+    { gfx::Lock l; c.eax = (u32)gfx::indices(device_at(m32(self + 0x1A10)), host<gfx::Buf>(ib)); } m32(self + 0x1BB8) += 1;
 }
 REPLACE(0x00B21B40, draw_calls, DrawPrimitive) {
     const u32 self = c.ecx, type = A(0), start = A(1), n = A(2); c.esp += 16; if (silent(self) || !n) return; Guard g(c, self); gfx::Lock l; gfx::draw(device_at(m32(self + 0x1A10)), type, start, n);

@@ -261,3 +261,4 @@ extern "C" const x32::Fn k3a_00A877D0 = GAME_MEMBER(SoundStream_Construct); exte
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A86F40 = &::game::xsounda867b0e::enter_A86F40; extern "C" void k3_00A86F40(x32::Cpu& c) { k3a_00A86F40(c); }   // K3 direct target (batch 6: adapter of this module)

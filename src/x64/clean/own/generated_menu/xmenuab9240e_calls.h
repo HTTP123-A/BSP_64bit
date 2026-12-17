@@ -58,35 +58,35 @@ inline float& g_F8BE40 = global<float>(game::exe::var::data::data_F8BE40);
 inline float& g_F8BE44 = global<float>(game::exe::var::data::data_F8BE44);
 inline u8& g_F8BE48 = global<u8>(game::exe::var::data::data_F8BE48);
 namespace exe {
-inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return call<s32>(game::exe::fn::widget::setLocalPlace, self, {a1}); }
+inline s32 GuiWidget_SetLocalPositionAndBounds(Word self, Word a1) { return callVia<s32>(k3_00AA7DC0, game::exe::fn::widget::setLocalPlace, self, {a1}); }
 inline s32 UIContext_Construct(Word self, Word a1) { return callVia<s32>(k3_00AA9390, game::exe::fn::menu::constructWidget, self, {a1}); }
-inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::menu::copyWidget, self, {a1}); }
-inline s32 UIContext_RegisterClipParameters(Word self, Word a1) { return call<s32>(game::exe::fn::menu::linkClipping, self, {a1}); }
-inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return call<s32>(game::exe::fn::menu::readWidget, self, {a1}); }
-inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return call<s32>(game::exe::fn::menu::writeWidget, self, {a1}); }
-inline s32 GuiText_ApplyShadowPreset(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_GuiText_ApplyShadowPreset, self, {a1}); }
-inline s32 TextContext_EnsureDrawSections(Word self) { return call<s32>(game::exe::fn::menu::ensureElements, self); }
-inline s32 GuiText_EnsureCursorModel(Word self) { return call<s32>(game::exe::fn::guiText::ensureCursorModel, self); }
-inline s32 GuiText_SetFontByName(Word self, Word a1) { return call<s32>(game::exe::fn::menu::setFont, self, {a1}); }
+inline s32 GuiWidget_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AA9520, game::exe::fn::menu::copyWidget, self, {a1}); }
+inline s32 UIContext_RegisterClipParameters(Word self, Word a1) { return callVia<s32>(k3_00AA9F10, game::exe::fn::menu::linkClipping, self, {a1}); }
+inline s32 GuiWidget_ReadPropertiesAndChildren(Word self, Word a1) { return callVia<s32>(k3_00AAA710, game::exe::fn::menu::readWidget, self, {a1}); }
+inline s32 GuiWidget_DescribeProperties(Word self, Word a1) { return callVia<s32>(k3_00AAAED0, game::exe::fn::menu::writeWidget, self, {a1}); }
+inline s32 GuiText_ApplyShadowPreset(Word self, Word a1) { return callVia<s32>(k3_00AB72D0, game::exe::fn::render::BSP_GuiText_ApplyShadowPreset, self, {a1}); }
+inline s32 TextContext_EnsureDrawSections(Word self) { return callVia<s32>(k3_00AB8530, game::exe::fn::menu::ensureElements, self); }
+inline s32 GuiText_EnsureCursorModel(Word self) { return callVia<s32>(k3_00AB8910, game::exe::fn::guiText::ensureCursorModel, self); }
+inline s32 GuiText_SetFontByName(Word self, Word a1) { return callVia<s32>(k3_00AB8C30, game::exe::fn::menu::setFont, self, {a1}); }
 inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(game::exe::fn::widget::setTextSource, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
 inline s32 GuiCurve_SetTexture(Word self, Word a1) { return callVia<s32>(k3_00ABDD80, game::exe::fn::render::BSP_GuiCurve_SetTexture, self, {a1}); }
-inline s32 GuiWidget_SetQuadFloats(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::hud::BSP_GuiWidget_SetQuadFloats, self, {a1, a2, a3, a4}); }
-inline Object_4* Font_SelectGlyph(Word self, Word a1) { return call<Object_4*>(game::exe::fn::menu::glyph, self, {a1}); }
-inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::menu::setOwner, self, {a1, a2}); }
-inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::colourOfMaterial, self, {a1, a2}); }
-inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
-inline Object_5* Geometry_GetVertexStream(Word self, Word a1) { return call<Object_5*>(game::exe::fn::effects::vertexStream, self, {a1}); }
-inline s32 MeshObject_AllocationContextEntry() { return call<s32>(game::exe::fn::menu::allocateMesh, 0); }
-inline Object_31* MeshObject_Construct(Word self) { return call<Object_31*>(game::exe::fn::menu::constructMesh, self); }
-inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Geometry*>(game::exe::fn::effects::geometry, self, {a1}); }
-inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
+inline s32 GuiWidget_SetQuadFloats(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00ABE6E0, game::exe::fn::hud::BSP_GuiWidget_SetQuadFloats, self, {a1, a2, a3, a4}); }
+inline Object_4* Font_SelectGlyph(Word self, Word a1) { return callVia<Object_4*>(k3_00AD4480, game::exe::fn::menu::glyph, self, {a1}); }
+inline s32 Material_SetParameterOwner(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18A40, game::exe::fn::menu::setOwner, self, {a1, a2}); }
+inline s32 Material_RegisterFloat4Parameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18AA0, game::exe::fn::effects::colourOfMaterial, self, {a1, a2}); }
+inline s32 Material_RegisterFloatParameter(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B18B20, game::exe::fn::effects::numberOfMaterial, self, {a1, a2}); }
+inline Object_5* Geometry_GetVertexStream(Word self, Word a1) { return callVia<Object_5*>(k3_00B73260, game::exe::fn::effects::vertexStream, self, {a1}); }
+inline s32 MeshObject_AllocationContextEntry() { return callVia<s32>(k3_00B73B60, game::exe::fn::menu::allocateMesh, 0); }
+inline Object_31* MeshObject_Construct(Word self) { return callVia<Object_31*>(k3_00B73D70, game::exe::fn::menu::constructMesh, self); }
+inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<Geometry*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
+inline s32 GeneratedModel_SetGeometry(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00B75170, game::exe::fn::menu::setMesh, self, {a1, a2, a3, a4}); }
 inline bool TaggedValue_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD5680, game::exe::fn::taggedValue::equals, self, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 function_4222C0(Word self, Word a1) { return call<s32>(game::exe::fn::menu::cam4PairPush, self, {a1}); }
+inline s32 function_4222C0(Word self, Word a1) { return callVia<s32>(k3_004222C0, game::exe::fn::menu::cam4PairPush, self, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
 inline Object_20* STL_Pod8Range_Copy(Word a1, Word a2, Word a3) { return callVia<Object_20*>(k3_0043B920, game::exe::fn::other::STL_Pod8Range_Copy_0043B920, 0, {a1, a2, a3}); }
-inline Material* Material_CreateForEffectName(Word self) { return call<Material*>(game::exe::fn::menu::createMaterial, self); }
+inline Material* Material_CreateForEffectName(Word self) { return callVia<Material*>(k3_00535320, game::exe::fn::menu::createMaterial, self); }
 inline s32 FloatArray_Reserve(Word self, Word a1) { return callVia<s32>(k3_008153E0, game::exe::fn::other::BSP_FloatArray_Reserve, self, {a1}); }
 inline s32 FloatArray_Resize(Word self, Word a1) { return callVia<s32>(k3_00818030, game::exe::fn::floatArray::resize, self, {a1}); }
 inline s32 NativeQwordVector_Reserve(Word self, Word a1) { return callVia<s32>(k3_0086A350, game::exe::fn::other::BSP_NativeQwordVector_Reserve_0086A350, self, {a1}); }

@@ -17,15 +17,15 @@ inline s32& g_108D5A0 = global<s32>(game::exe::var::data::data_108D5A0);
 inline u8& g_108D6DC = global<u8>(game::exe::var::render::guardFlag);
 namespace exe {
 inline s32 RenderCommandPointers_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B1C6C0, game::exe::fn::render::BSP_RenderCommandPointers_Reserve, self, {a1}); }
-inline s32 RenderCommandPointers_ResizeCleared(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RenderCommandPointers_ResizeCleared, self, {a1}); }
+inline s32 RenderCommandPointers_ResizeCleared(Word self, Word a1) { return callVia<s32>(k3_00B1CC80, game::exe::fn::render::BSP_RenderCommandPointers_ResizeCleared, self, {a1}); }
 inline s32 RenderQueueRows_Resize(Word self, Word a1) { return callVia<s32>(k3_00B1E7F0, game::exe::fn::render::BSP_RenderQueueRows_Resize, self, {a1}); }
-inline s32 InstanceGroups_UploadAndQueue(Word self) { return call<s32>(game::exe::fn::other::BSP_InstanceGroups_UploadAndQueue, self); }
-inline s32 RenderCommandQueue_Execute(Word self) { return call<s32>(game::exe::fn::render::drawQueue, self); }
-inline InstanceGroups* RenderCommand_Construct(Word self, Word a1, Word a2, Word a3) { return call<InstanceGroups*>(game::exe::fn::render::BSP_RenderCommand_Construct, self, {a1, a2, a3}); }
+inline s32 InstanceGroups_UploadAndQueue(Word self) { return callVia<s32>(k3_00B1E990, game::exe::fn::other::BSP_InstanceGroups_UploadAndQueue, self); }
+inline s32 RenderCommandQueue_Execute(Word self) { return callVia<s32>(k3_00B1EBE0, game::exe::fn::render::drawQueue, self); }
+inline InstanceGroups* RenderCommand_Construct(Word self, Word a1, Word a2, Word a3) { return callVia<InstanceGroups*>(k3_00B1F170, game::exe::fn::render::BSP_RenderCommand_Construct, self, {a1, a2, a3}); }
 inline s32 FrameTargets_ReserveRecordStorage(Word self, Word a1) { return callVia<s32>(k3_00B1F970, game::exe::fn::ai::BSP_FrameTargets_ReserveRecordStorage, self, {a1}); }
 inline s32 FrameTargets_ResizeRecords(Word self, Word a1) { return callVia<s32>(k3_00B1F9F0, game::exe::fn::ai::BSP_FrameTargets_ResizeRecords, self, {a1}); }
 inline s32 Renderer_SetOptionalSynchronization(Word a1) { return callVia<s32>(k3_00B33AA0, game::exe::fn::render::BSP_Renderer_SetOptionalSynchronization, 0, {a1}); }
-inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
+inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return callVia<s32>(k3_00B33B00, game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
 inline s32 RenderWorker_Start(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B33BC0, game::exe::fn::render::BSP_RenderWorker_Start, self, {a1, a2, a3}); }
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }

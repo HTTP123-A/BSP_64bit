@@ -39,15 +39,15 @@ inline s32 Bot_SetDirectionFromHeadingPitch(Word self, Word a1, Word a2) { retur
 inline s32 PilotBot_CommandPitchFromAltitude(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FB800, game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, self, {a1, a2}); }
 inline float BotApproach_CircleSteer(Word self, Word a1, Word a2, Word a3, Word a4) { return callFloatVia(k3_009FBB20, game::exe::fn::other::BSP_BotApproach_CircleSteer, self, {a1, a2, a3, a4}); }
 inline s32 BotApproach_RefreshPathLeg(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FD050, game::exe::fn::other::BSP_BotApproach_RefreshPathLeg, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 BotStateRegistry_Construct(Word self) { return callVia<s32>(k3_00411E20, game::exe::fn::other::BSP_BotStateRegistry_Construct, self); }
 inline s32 BotStateRegistry_Add(Word self, Word a1, Word a2) { return callVia<s32>(k3_00411E70, game::exe::fn::other::BSP_BotStateRegistry_Add, self, {a1, a2}); }
-inline Object_12* GameTuning_GetSingleton(Word self) { return call<Object_12*>(game::exe::fn::settings::tuning, self); }
-inline Object_20* WeaponDirector_CommandPathCursor(Word self, Word a1) { return call<Object_20*>(game::exe::fn::planes::pathOfOrder, self, {a1}); }
+inline Object_12* GameTuning_GetSingleton(Word self) { return callVia<Object_12*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
+inline Object_20* WeaponDirector_CommandPathCursor(Word self, Word a1) { return callVia<Object_20*>(k3_0071BFF0, game::exe::fn::planes::pathOfOrder, self, {a1}); }
 inline s32 WeaponDirector_EndCommand(Word self, Word a1, Word a2) { return callVia<s32>(k3_0071E430, game::exe::fn::weaponDirector::endCommand, self, {a1, a2}); }
-inline s32 PathObject_GetEntity(Word self) { return call<s32>(game::exe::fn::other::BSP_PathObject_GetEntity, self); }
+inline s32 PathObject_GetEntity(Word self) { return callVia<s32>(k3_007ACA30, game::exe::fn::other::BSP_PathObject_GetEntity, self); }
 inline bool Unit_IsSquadronFlightLeader(Word self) { return callVia<bool>(k3_007B8AD0, game::exe::fn::plane::isLeader, self); }
-inline s32 DebugDraw_Circle64(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_Circle64, self, edx_, {a1}); }
-inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
+inline s32 DebugDraw_Circle64(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00860710, game::exe::fn::render::BSP_DebugDraw_Circle64, self, edx_, {a1}); }
+inline s32 DebugDraw_WireSphereMarker(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegistersVia<s32>(k3_00860BE0, game::exe::fn::render::BSP_DebugDraw_WireSphereMarker, self, edx_, {a1, a2, a3}); }
 }
 }

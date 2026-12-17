@@ -143,6 +143,7 @@ x32::Rep rows[] = {
     {0x816410, "ship_damage", "clampToHull", GAME_MEMBER(clampToHull)},
     {0x816650, "ship_damage", "pickAim", GAME_MEMBER(pickAim)},
 };
+extern "C" const x32::Fn k3a_004705C0 = GAME_MEMBER(partDamage); extern "C" void k3_004705C0(x32::Cpu& c) { k3a_004705C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00470510 = GAME_MEMBER(hullDamage); extern "C" void k3_00470510(x32::Cpu& c) { k3a_00470510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004706D0 = GAME_MEMBER(worstPart); extern "C" void k3_004706D0(x32::Cpu& c) { k3a_004706D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00816410 = GAME_MEMBER(clampToHull); extern "C" void k3_00816410(x32::Cpu& c) { k3a_00816410(c); }   // K3 direct target

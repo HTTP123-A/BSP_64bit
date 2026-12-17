@@ -84,12 +84,12 @@ inline u8& g_F88A0C = global<u8>(game::exe::var::data::sceneOption1);
 inline float& g_109FF00 = global<float>(game::exe::var::weather::waveHeight);
 inline float& g_109FF04 = global<float>(game::exe::var::weather::choppiness);
 namespace exe {
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline s32 ScenePropertyBag_FindByCString_A(Word self, Word a1) { return callVia<s32>(k3_004772C0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, self, {a1}); }
 inline Object_6* ScenePropertyBag_FindByCString_B(Word self, Word a1) { return callVia<Object_6*>(k3_004773A0, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, self, {a1}); }
 inline s32 Color_LinearizeRgbGamma22(Word self) { return callVia<s32>(k3_004E5C00, game::exe::fn::render::BSP_Color_LinearizeRgbGamma22, self); }
-inline s32 Color_ScaleRgbaByScalar(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Color_ScaleRgbaByScalar, self, {a1}); }
+inline s32 Color_ScaleRgbaByScalar(Word self, Word a1) { return callVia<s32>(k3_004E5D20, game::exe::fn::other::BSP_Color_ScaleRgbaByScalar, self, {a1}); }
 inline s32 SceneRecord_ReadAnimatedTextureFrames(Word self, Word edx_) { return callRegistersVia<s32>(k3_004EB180, game::exe::fn::render::BSP_SceneRecord_ReadAnimatedTextureFrames, self, edx_); }
 inline s32 SceneRecord_ReadWaterBeamParticles(Word self, Word edx_) { return callRegistersVia<s32>(k3_004EB5A0, game::exe::fn::ocean::BSP_SceneRecord_ReadWaterBeamParticles, self, edx_); }
 inline s32 SceneProperty_GetStringValue(Word self) { return callVia<s32>(k3_008F0DF0, game::exe::fn::sceneProperty::getStringValue, self); }

@@ -1,4 +1,5 @@
 #pragma once
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "h98c9c0_types.h"
 
 namespace game::h98c9c0 {
@@ -24,6 +25,6 @@ constexpr u32 kText_WINNT = game::exe::var::text::WINNT;   // "WINNT"
 constexpr u32 kText_d_d = game::exe::var::text::d_d;   // "%d.%d "
 constexpr u32 kText_s_Build_d = game::exe::var::text::s_Build_d;   // "%s (Build %d)"
 namespace exe {
-template <class... A> s32 sprintf(A... a) { return call<s32>(game::exe::fn::other::sprintf, 0, {Word(a)...}); }
+template <class... A> s32 sprintf(A... a) { return callVia<s32>(k3_00BF7A6A, game::exe::fn::other::sprintf, 0, {Word(a)...}); }
 }
 }

@@ -197,7 +197,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ObjectHandle_Resolve), "auto_mixed", "ObjectHandle_Resolve", GAME_MEMBER(ObjectHandle_Resolve)},
     {EXE_ROW(fn::other::BSP_ObjectHandle_FromObject), "auto_mixed", "ObjectHandle_FromObject", GAME_MEMBER(ObjectHandle_FromObject)},
 };
-extern "C" const x32::Fn k3a_00696350 = GAME_REGISTERS(Observer_NotifySlot0C); extern "C" void k3_00696350(x32::Cpu& c) { k3a_00696350(c); }   // K3 direct target
+// k3_00696350 moved to shared/observers.cpp (17/12 lane B: laneE7 d1ab0ac94 made that row the winner; k3verify B10.62)
 extern "C" const x32::Fn k3a_006AC220 = GAME_MEMBER(function_6AC220); extern "C" void k3_006AC220(x32::Cpu& c) { k3a_006AC220(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

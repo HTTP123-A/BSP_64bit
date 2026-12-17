@@ -25,7 +25,7 @@ inline float& g_F87578 = global<float>(game::exe::var::data::data_F87578);
 inline float& g_F8757C = global<float>(game::exe::var::data::data_F8757C);
 namespace exe {
 inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s32>(k3_0099C6F0, game::exe::fn::ai::BSP_BotTask_ConstructBase, self, {a1, a2}); }
-inline float PilotBot_HeadingDiffCalc(Word self, Word a1) { return callFloat(game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc, self, {a1}); }
+inline float PilotBot_HeadingDiffCalc(Word self, Word a1) { return callFloatVia(k3_0099D0A0, game::exe::fn::planes::BSP_PilotBot_HeadingDiffCalc, self, {a1}); }
 inline s32 BotApproachLand_Update(Word self, Word a1, Word a2) { return callVia<s32>(k3_009B3900, game::exe::fn::other::BSP_BotApproachLand_Update, self, {a1, a2}); }
 inline s32 BotTaskLand_StateRule(Word self, Word a1) { return callVia<s32>(k3_009B3CF0, game::exe::fn::ai::BSP_BotTaskLand_StateRule, self, {a1}); }
 inline s32 BotApproachTakeoff_Construct(Word self, Word a1) { return callVia<s32>(k3_009CD420, game::exe::fn::planes::BSP_BotApproachTakeoff_Construct, self, {a1}); }

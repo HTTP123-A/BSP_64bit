@@ -108,8 +108,9 @@ void ev_update() {   // lock held, once per EventSystem::update, before the mixe
 int ev_get(Cpu& c, int def, u32 mode, u32* out) {
     *out = 0; if (def < 0) return E_NOTFOUND; EDef& e = P_.e[def]; if (!(mode & M_INFO)) if (const int r = load_banks(c, e, !(mode & M_NODISK))) return r;
     LK; const u32 h = EVT + 32 * (++g_nev % 0x7FFFF);
-    if (!(mode & M_INFO)) {   // at most "max playbacks" at a time: first the ones that have ended go, then the farthest one
-        while (e.live.size() >= std::max(1u, e.raw[5])) { u32 worst = 0; float most = -1; for (u32 k : e.live) { const EInst& i = g_ev[k]; const float x = i.pos[0] - g_ear[0], y = i.pos[1] - g_ear[1], z = i.pos[2] - g_ear[2], d = i.playing ? x * x + y * y + z * z : 1e30f; if (d > most) { most = d; worst = k; } } ev_drop(worst); }
+    if (!(mode & M_INFO)) {   // at most "max playbacks" at a time: first the ones that have ended go, then the farthest one; about as far (within 10 % or 10 m) = the oldest, whose tail has died down
+        // (one AA mount fills the 30 Bofors playbacks by itself: 4-15 shots/s x 3.6 s; its barrels are a few metres apart, so "farthest" alone cut a fresh shot)
+        while (e.live.size() >= std::max(1u, e.raw[5])) { u32 worst = 0; float most = -1; for (u32 k : e.live) { const EInst& i = g_ev[k]; const float x = i.pos[0] - g_ear[0], y = i.pos[1] - g_ear[1], z = i.pos[2] - g_ear[2], d = i.playing ? x * x + y * y + z * z : 1e30f; if (worst == 0 || d > most * 1.21f + 100.f) { most = d; worst = k; } } ev_drop(worst); }
         e.live.push_back(h);
     }
     EInst& i = g_ev[h]; i.def = def; i.info = (mode & M_INFO) != 0; for (auto& p : e.p) i.par.push_back(p.lo);

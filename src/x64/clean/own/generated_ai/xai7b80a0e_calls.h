@@ -10,9 +10,9 @@ namespace exe {
 inline float PilotBot_FirstTaskWaitValue(Word self) { return callFloatVia(k3_00999AE0, game::exe::fn::planes::BSP_PilotBot_FirstTaskWaitValue, self); }
 inline s32 ShipAi_AllocateBrain(Word self) { return callVia<s32>(k3_009F3F20, game::exe::fn::ships::BSP_ShipAi_AllocateBrain, self); }
 inline s32 AvoidZoneRegistry_SelectLayerBySlope(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DF40, game::exe::fn::ai::BSP_AvoidZoneRegistry_SelectLayerBySlope, self, {a1, a2}); }
-inline Object_11* GameTuning_GetSingleton(Word self) { return call<Object_11*>(game::exe::fn::settings::tuning, self); }
+inline Object_11* GameTuning_GetSingleton(Word self) { return callVia<Object_11*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline AvoidZoneRegistry* AvoidZoneRegistry_GetSingleton(Word self) { return callVia<AvoidZoneRegistry*>(k3_004C17D0, game::exe::fn::ai::BSP_AvoidZoneRegistry_GetSingleton, self); }
-inline bool PlaneNeighbours_FriendlyInLineOfFire(Word self) { return call<bool>(game::exe::fn::planes::BSP_PlaneNeighbours_FriendlyInLineOfFire, self); }
+inline bool PlaneNeighbours_FriendlyInLineOfFire(Word self) { return callVia<bool>(k3_007DEDB0, game::exe::fn::planes::BSP_PlaneNeighbours_FriendlyInLineOfFire, self); }
 inline Object_16* UnitGunneryAi_Construct(Word self) { return callVia<Object_16*>(k3_00864580, game::exe::fn::units::gunners, self); }
 }
 }

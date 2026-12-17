@@ -1378,6 +1378,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_61C960), "auto_menu", "function_61C960", GAME_MEMBER(function_61C960)},
     {EXE_ROW(fn::menu::selectedXuid), "auto_menu", "function_61D710", GAME_MEMBER(function_61D710)},
 };
+extern "C" const x32::Fn k3a_00619C50 = GAME_MEMBER(HudPowerupCarousel_Update); extern "C" void k3_00619C50(x32::Cpu& c) { k3a_00619C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0061B0F0 = GAME_MEMBER(HudPowerupManagerScreen_RebuildLists); extern "C" void k3_0061B0F0(x32::Cpu& c) { k3a_0061B0F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00618980 = GAME_MEMBER(HudPowerupCarousel_RefreshSelectedLabel); extern "C" void k3_00618980(x32::Cpu& c) { k3a_00618980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0061A400 = GAME_MEMBER(HudPowerupManagerScreen_AssignLists); extern "C" void k3_0061A400(x32::Cpu& c) { k3a_0061A400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0061C960 = GAME_MEMBER(function_61C960); extern "C" void k3_0061C960(x32::Cpu& c) { k3a_0061C960(c); }   // K3 direct target
@@ -1385,3 +1387,4 @@ extern "C" const x32::Fn k3a_0061D710 = GAME_MEMBER(function_61D710); extern "C"
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0061A6C0 = &::game::xmenu614600e::enter_61A6C0; extern "C" void k3_0061A6C0(x32::Cpu& c) { k3a_0061A6C0(c); }   // K3 direct target (batch 6: adapter of this module)

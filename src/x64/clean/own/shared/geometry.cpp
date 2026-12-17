@@ -23,9 +23,31 @@ Vec3 nudged(Vec3 up, Vec3 sight) {
 }
 }  // namespace
 
+// as the exe (B63B30): a copy of m (the fourth column stays as it was), the turn transposed with each row divided by its squared length
+// (no guard: a row without length gives infinities / NaN as in the exe), the place as -0 - (place . column), sums in extended precision
 Matrix inverseOf(const Matrix& m) {
-    const Vec3 a = scaledToInverse(m.right.v), b = scaledToInverse(m.up.v), c = scaledToInverse(m.front.v), p = m.place.v;
-    return {{{a.x, b.x, c.x}, 0.0f}, {{a.y, b.y, c.y}, 0.0f}, {{a.z, b.z, c.z}, 0.0f}, {{-dot(p, a), -dot(p, b), -dot(p, c)}, 1.0f}};
+    const auto* in = reinterpret_cast<const float(*)[4]>(&m);
+    Matrix out = m;
+    auto* o = reinterpret_cast<float(*)[4]>(&out);
+    for (int i = 0; i < 3; ++i) {
+        const float x = in[i][0], y = in[i][1], z = in[i][2];
+        const float squared = static_cast<float>(static_cast<double>(x * x) + static_cast<double>(y * y) + static_cast<double>(z * z));
+        for (int j = 0; j < 3; ++j) o[j][i] = static_cast<float>(static_cast<double>(in[i][j]) / squared);
+    }
+    const double px = in[3][0], py = in[3][1], pz = in[3][2];
+    for (int j = 0; j < 3; ++j) o[3][j] = -0.0f - static_cast<float>(px * o[0][j] + py * o[1][j] + pz * o[2][j]);
+    return out;
+}
+// as the exe (85DEA0): a copy of m, the turn transposed, the place as -0 - (place . row); no scaling, the fourth column stays
+Matrix rigidInverseOf(const Matrix& m) {
+    const auto* in = reinterpret_cast<const float(*)[4]>(&m);
+    Matrix out = m;
+    auto* o = reinterpret_cast<float(*)[4]>(&out);
+    for (int i = 0; i < 3; ++i)
+        for (int j = 0; j < 3; ++j) o[j][i] = in[i][j];
+    const double px = in[3][0], py = in[3][1], pz = in[3][2];
+    for (int j = 0; j < 3; ++j) o[3][j] = -0.0f - static_cast<float>(px * o[0][j] + py * o[1][j] + pz * o[2][j]);
+    return out;
 }
 Matrix turnAboutFront(float angle) {
     const float s = std::sin(angle), c = std::cos(angle);
@@ -195,6 +217,12 @@ static x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Math_WrapAngleInPlace_Provisional), "shared_geometry", "wrap_angle", GAME_MEMBER(wrapAngleEntry)},
     {EXE_ROW(fn::other::BSP_WeightedIndex_PickBySeed), "shared_geometry", "pick_by_seed", GAME_REGISTERS(pickBySeed)},
 };
+extern "C" const x32::Fn k3a_00419010 = GAME_STDCALL(interpolateClamped); extern "C" void k3_00419010(x32::Cpu& c) { k3a_00419010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0042AC60 = GAME_MEMBER(stepTowardsEntry); extern "C" void k3_0042AC60(x32::Cpu& c) { k3a_0042AC60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00470150 = GAME_REGISTERS(isBesideEntry); extern "C" void k3_00470150(x32::Cpu& c) { k3a_00470150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00480A90 = GAME_REGISTERS(pickBySeed); extern "C" void k3_00480A90(x32::Cpu& c) { k3a_00480A90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00605070 = GAME_MEMBER(wrapAngleEntry); extern "C" void k3_00605070(x32::Cpu& c) { k3a_00605070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0085CDB0 = GAME_REGISTERS(enterBoxEntry); extern "C" void k3_0085CDB0(x32::Cpu& c) { k3a_0085CDB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0046F440 = GAME_REGISTERS(distanceFromLine); extern "C" void k3_0046F440(x32::Cpu& c) { k3a_0046F440(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0046F550 = GAME_REGISTERS(nearestOnLineEntry); extern "C" void k3_0046F550(x32::Cpu& c) { k3a_0046F550(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0085BF20 = GAME_REGISTERS(boxesOverlap); extern "C" void k3_0085BF20(x32::Cpu& c) { k3a_0085BF20(c); }   // K3 direct target

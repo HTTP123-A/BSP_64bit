@@ -17,25 +17,25 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 LegacySboString_AssignSubstring(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00408120, game::exe::fn::other::BSP_LegacySboString_AssignSubstring, self, {a1, a2, a3}); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NamedClassBase_Construct(Word self) { return callVia<s32>(k3_00489E60, game::exe::fn::other::NamedClassBase_Construct_00489E60, self); }
 inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_004CE520, game::exe::fn::other::STL_StringRange_Destroy_1C, self, edx_, {a1, a2}); }
 inline s32 function_4D1CE0(Word self, Word a1, Word a2) { return callVia<s32>(k3_004D1CE0, game::exe::fn::ships::fn_4D1CE0, self, {a1, a2}); }
 inline s32 function_541250(Word self) { return callVia<s32>(k3_00541250, game::exe::fn::ships::fn_541250, self); }
 inline s32 function_6534C0(Word self) { return callVia<s32>(k3_006534C0, game::exe::fn::other::fn_6534C0, self); }
 inline s32 UnitSlotEntry_Destroy(Word self) { return callVia<s32>(k3_0065BB00, game::exe::fn::other::BSP_UnitSlotEntry_Destroy, self); }
-inline s32 STL_Copy_LegacySboString(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::STL_Copy_LegacySboString_00664030, 0, {a1, a2, a3}); }
+inline s32 STL_Copy_LegacySboString(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00664030, game::exe::fn::other::STL_Copy_LegacySboString_00664030, 0, {a1, a2, a3}); }
 inline bool STL_Vector_Buy(Word self, Word a1) { return callVia<bool>(k3_00664120, game::exe::fn::other::STL_Vector_Buy_00664120, self, {a1}); }
 inline s32 STL_TagDispatch(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00664940, game::exe::fn::other::STL_TagDispatch_00664940, 0, {a1, a2, a3}); }
 inline s32 function_665CC0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00665CC0, game::exe::fn::ships::fn_665CC0, 0, {a1, a2, a3}); }
 inline s32 function_665CF0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00665CF0, game::exe::fn::other::fn_665CF0, self, {a1, a2, a3}); }
 inline s32 function_669490(Word self) { return callVia<s32>(k3_00669490, game::exe::fn::ships::fn_669490, self); }
-inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watch, self, edx_); }
-inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::entity::watchEnds, self, edx_); }
+inline s32 Observer_RegisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_00694A60, game::exe::fn::entity::watch, self, edx_); }
+inline s32 Observer_UnregisterPair(Word self, Word edx_) { return callRegistersVia<s32>(k3_006952A0, game::exe::fn::entity::watchEnds, self, edx_); }
 inline s32 function_749830(Word self) { return callVia<s32>(k3_00749830, game::exe::fn::other::fn_749830, self); }
 inline s32 function_7499B0(Word self) { return callVia<s32>(k3_007499B0, game::exe::fn::ships::fn_7499B0, self); }
 inline s32 function_74A160(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegistersVia<s32>(k3_0074A160, game::exe::fn::ships::fn_74A160, self, edx_, {a1, a2, a3, a4}); }
-inline s32 STL_Fill4C(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::STL_Fill4C_0074a760, 0, {a1, a2, a3}); }
+inline s32 STL_Fill4C(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0074A760, game::exe::fn::other::STL_Fill4C_0074a760, 0, {a1, a2, a3}); }
 inline s32 function_74ACF0(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0074ACF0, game::exe::fn::ships::fn_74ACF0, self, {a1, a2, a3}); }
 inline s32 function_74AD30(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0074AD30, game::exe::fn::other::fn_74AD30, 0, {a1, a2, a3}); }
 inline s32 function_74AF20(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0074AF20, game::exe::fn::other::fn_74AF20, self, {a1, a2, a3}); }

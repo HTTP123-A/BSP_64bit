@@ -163,6 +163,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::script::BSP_EffectSound_ReadLua), "auto_sound", "EffectSound_ReadLua", enter_86EF60},
     {EXE_ROW(fn::sound::EffectSound_Destruct), "auto_sound", "EffectSound_Destruct", GAME_MEMBER(EffectSound_Destruct)},
 };
+extern "C" const x32::Fn k3a_007DE760 = GAME_MEMBER(PlaneSoundSet_ForEachSlot18); extern "C" void k3_007DE760(x32::Cpu& c) { k3a_007DE760(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007F7490 = GAME_MEMBER(PlayerRecord_StampVoiceTime); extern "C" void k3_007F7490(x32::Cpu& c) { k3a_007F7490(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

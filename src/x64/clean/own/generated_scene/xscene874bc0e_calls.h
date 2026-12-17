@@ -26,8 +26,8 @@ inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, 
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 NetEntity_WriteReplicationState(Word self, Word a1) { return callVia<s32>(k3_0077C160, game::exe::fn::other::BSP_NetEntity_WriteReplicationState, self, {a1}); }
 inline s32 SessionOwner_BroadcastMessage(Word self, Word a1, Word a2) { return callVia<s32>(k3_0077C7B0, game::exe::fn::unit::sendToOthers, self, {a1, a2}); }
-inline Object_12* FixedStepCallbackRegistry_GetSingleton(Word self) { return call<Object_12*>(game::exe::fn::app::BSP_FixedStepCallbackRegistry_GetSingleton, self); }
-inline s32 UnitInstance_SetModelGroupState(Word self, Word a1) { return call<s32>(game::exe::fn::unit::setLook, self, {a1}); }
+inline Object_12* FixedStepCallbackRegistry_GetSingleton(Word self) { return callVia<Object_12*>(k3_00875340, game::exe::fn::app::BSP_FixedStepCallbackRegistry_GetSingleton, self); }
+inline s32 UnitInstance_SetModelGroupState(Word self, Word a1) { return callVia<s32>(k3_00876EC0, game::exe::fn::unit::setLook, self, {a1}); }
 inline s32 UnitInstance_SetHealthFromScale255(Word self, Word a1) { return callVia<s32>(k3_00877CD0, game::exe::fn::other::BSP_UnitInstance_SetHealthFromScale255, self, {a1}); }
 }
 }

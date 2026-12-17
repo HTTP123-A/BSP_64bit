@@ -231,6 +231,7 @@ x32::Rep rows[] = {
     {0xBC4D20, "weather_clouds", "sortForCamera", GAME_MEMBER(sortForCamera)},
     {0xBC64C0, "weather_clouds", "writePuff", GAME_MEMBER(writePuff)},
 };
+extern "C" const x32::Fn k3a_00BBD310 = GAME_MEMBER(stepSky); extern "C" void k3_00BBD310(x32::Cpu& c) { k3a_00BBD310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBE640 = GAME_MEMBER(lightCloud); extern "C" void k3_00BBE640(x32::Cpu& c) { k3a_00BBE640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC3430 = GAME_MEMBER(sortPuffs); extern "C" void k3_00BC3430(x32::Cpu& c) { k3a_00BC3430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC40F0 = GAME_MEMBER(scatterPuffs); extern "C" void k3_00BC40F0(x32::Cpu& c) { k3a_00BC40F0(c); }   // K3 direct target

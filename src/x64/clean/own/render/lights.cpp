@@ -200,6 +200,10 @@ x32::Rep rows[] = {
     {0xB7C770, "render_lights", "destructPoint", GAME_MEMBER(destructPoint)},
     {0xB7C450, "render_lights", "destructAmbient", GAME_MEMBER(destructAmbient)},
 };
+extern "C" const x32::Fn k3a_004B4D80 = GAME_MEMBER(directionFromAngles); extern "C" void k3_004B4D80(x32::Cpu& c) { k3a_004B4D80(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004B62E0 = GAME_MEMBER(setBaseDiffuse); extern "C" void k3_004B62E0(x32::Cpu& c) { k3a_004B62E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AAB0 = GAME_MEMBER(shadowsOf); extern "C" void k3_00B7AAB0(x32::Cpu& c) { k3a_00B7AAB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B7AF90 = GAME_MEMBER(setDiffuseStrength); extern "C" void k3_00B7AF90(x32::Cpu& c) { k3a_00B7AF90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B7C6B0 = GAME_MEMBER(constructSun); extern "C" void k3_00B7C6B0(x32::Cpu& c) { k3a_00B7C6B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B825D0 = GAME_MEMBER(setAmbient); extern "C" void k3_00B825D0(x32::Cpu& c) { k3a_00B825D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B7AA20 = GAME_MEMBER(ambientColour); extern "C" void k3_00B7AA20(x32::Cpu& c) { k3a_00B7AA20(c); }   // K3 direct target
@@ -211,3 +215,4 @@ extern "C" const x32::Fn k3a_00B7B010 = GAME_MEMBER(setSpecularStrength); extern
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
+extern "C" const x32::Fn k3a_00B7AAE0 = &x32::FnT<decltype(&::game::render::wordAt<17367452>)>::adapt<x32::CC_STDCALL, &::game::render::wordAt<17367452>>; extern "C" void k3_00B7AAE0(x32::Cpu& c) { k3a_00B7AAE0(c); }   // K3 direct target (batch 6: adapter of this module)

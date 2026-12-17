@@ -22,6 +22,23 @@ def ref_pdb():
     except (OSError, AttributeError): return 'boot.pdb'
 OUT = REPO + '/out/player'; T = OUT + '/tree'; T += '_' * (len(REF_TREE) - len(T)); assert len(T) == len(REF_TREE)
 FREEZE = OUT + '/freeze'
+# 17/12 lane B: -h/--help prints usage and exits; unknown flags or steps stop here (agents ran "player.py --help" and got a real full build)
+ALL_STEPS = ('gen', 'names', 'abi', 'guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link', 'compare')
+def _check_args(av):
+    if any(x in ('-h', '--help', '/?', 'help') for x in av):
+        print(''.join(l[2:] if l.startswith('# ') else '' for l in open(__file__, encoding='utf-8').read().split('\n# Inputs')[0].splitlines(True)[:4]).strip())
+        print('flags: --jobs N, --only REGEX, --experiment; steps: ' + ' '.join(ALL_STEPS) + ' (no step = all)'); sys.exit(0)
+    i = 0
+    while i < len(av):
+        x = av[i]
+        if x in ('--jobs', '--only'):
+            if i + 1 >= len(av): sys.exit('player.py: %s needs a value (try --help)' % x)
+            i += 2; continue
+        if x == '--experiment': i += 1; continue
+        if x.startswith('-'): sys.exit('player.py: unknown flag %s (try --help); nothing was built' % x)
+        if x not in ALL_STEPS: sys.exit('player.py: unknown step %s (try --help); nothing was built' % x)
+        i += 1
+_check_args(sys.argv[1:])
 args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args else 8; J = min(J, 8)
 # --only REGEX: build only the module units whose name matches (re.search), for an agent checking its own modules: steps names, stage, overlay, modules;
 #   no lib/link (the other objects may be stale); no heavy-build lock. Without --only every build that compiles modules/core takes the heavy-build lock.

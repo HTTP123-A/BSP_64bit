@@ -16,11 +16,11 @@ namespace exe {
 inline s32 function_4254B0(Word eax_, Word a1, Word a2, Word a3, Word a4) { return callWith<s32>(game::exe::fn::planes::complain, {{&Cpu::eax, eax_}}, {a1, a2, a3, a4}); }
 inline s32 HudCounters_CancelCountdown(Word self) { return callVia<s32>(k3_0052AB90, game::exe::fn::hudCounters::cancelCountdown, self); }
 inline s32 HudCounters_ShowCountdown(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0052B9B0, game::exe::fn::hudCounters::showCountdown, self, {a1, a2, a3}); }
-inline s32 MissionCountdown_Start(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::missionCountdown::start, self, {a1, a2, a3, a4, a5}); }
+inline s32 MissionCountdown_Start(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00733FF0, game::exe::fn::missionCountdown::start, self, {a1, a2, a3, a4, a5}); }
 inline s32 MissionCountdown_Stop(Word self, Word a1) { return callVia<s32>(k3_007340A0, game::exe::fn::missionCountdown::stop, self, {a1}); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionMessage_COUNTDOWN_Destruct(Word self) { return callVia<s32>(k3_00766550, game::exe::fn::network::BSP_SessionMessage_COUNTDOWN_Destruct, self); }
-inline s32 Session_SetMode(Word self, Word a1) { return call<s32>(game::exe::fn::menu::setSession, self, {a1}); }
+inline s32 Session_SetMode(Word self, Word a1) { return callVia<s32>(k3_0076FAD0, game::exe::fn::menu::setSession, self, {a1}); }
 inline s32 Session_SendMessageToNonlocalPeer(Word self, Word a1, Word a2) { return callVia<s32>(k3_00770B50, game::exe::fn::mission::sendToPeer, self, {a1, a2}); }
 inline bool VoiceMuteTable_IsMuted(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<bool>(k3_007786E0, game::exe::fn::sound::BSP_VoiceMuteTable_IsMuted, self, {a1, a2, a3, a4}); }
 inline s32 SessionTransport_SendLocked(Word self, Word a1, Word a2) { return callVia<s32>(k3_00783DC0, game::exe::fn::network::BSP_SessionTransport_SendLocked, self, {a1, a2}); }

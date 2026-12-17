@@ -19,18 +19,18 @@ constexpr u32 kText_unlimitedAir = game::exe::var::text::unlimitedAir;   // "unl
 inline Ref<Object_9>& g_E188A8 = global<Ref<Object_9>>(game::exe::var::theGame);
 namespace exe {
 inline s32 LuaReader_Construct_placed(Word self, const void* arguments) { return callPlaced<s32>(game::exe::fn::script::BSP_LuaReader_Construct, {{&Cpu::ecx, self}}, {}, arguments); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 LuaReader_ReadField(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00BD6830, game::exe::fn::saved::readField, self, {a1, a2, a3, a4}); }
-inline s32 LuaReader_LeaveKeyThunk(Word self) { return call<s32>(game::exe::fn::saved::leaveKey, self); }
+inline s32 LuaReader_LeaveKeyThunk(Word self) { return callVia<s32>(k3_00BD7A20, game::exe::fn::saved::leaveKey, self); }
 inline s32 LuaReader_EnterKey(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BD8E20, game::exe::fn::saved::enterKey, self, {a1, a2}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloat(game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
+inline float Math_AddWrappedAngle(Word a1, Word a2) { return callFloatVia(k3_00438AA0, game::exe::fn::math::addWrappedAngle, 0, {a1, a2}); }
 inline s32 LuaReader_DestroyStackInstance(Word self) { return callVia<s32>(k3_00441A20, game::exe::fn::saved::endReader, self); }
 inline Object_5* CommandTarget_FromEntity(Word self, Word a1, Word a2) { return callVia<Object_5*>(k3_00465080, game::exe::fn::planes::targetOfUnit, self, {a1, a2}); }
-inline s32 EntityHandleTable_Resolve(Word self) { return call<s32>(game::exe::fn::entity::ofHandle, self); }
+inline s32 EntityHandleTable_Resolve(Word self) { return callVia<s32>(k3_00521E30, game::exe::fn::entity::ofHandle, self); }
 inline s32 Entity_IssueCommand(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_0077D600, game::exe::fn::unit::orderGiven, self, {a1, a2, a3}); }
-inline s32 Math_HeadingToDirectionXZ(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Math_HeadingToDirectionXZ, self, {a1}); }
-inline s32 ShipUnit_BindSectionPoints_Provisional(Word self) { return call<s32>(game::exe::fn::ship::bindSectionPoints, self); }
+inline s32 Math_HeadingToDirectionXZ(Word self, Word a1) { return callVia<s32>(k3_007BA2E0, game::exe::fn::other::BSP_Math_HeadingToDirectionXZ, self, {a1}); }
+inline s32 ShipUnit_BindSectionPoints_Provisional(Word self) { return callVia<s32>(k3_0081F980, game::exe::fn::ship::bindSectionPoints, self); }
 inline Object_7* ScenePropertyBag_Find(Word self, Word a1) { return callVia<Object_7*>(k3_008F2260, game::exe::fn::scenePropertyBag::find, self, {a1}); }
 inline s32 SEntity_GetSavedEntityLuaData(Word self, Word a1) { return callVia<s32>(k3_009238A0, game::exe::fn::saved::data, self, {a1}); }
 }

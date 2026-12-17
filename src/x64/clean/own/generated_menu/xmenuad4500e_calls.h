@@ -14,21 +14,21 @@ inline s32 function_AD40D0(Word self) { return callVia<s32>(k3_00AD40D0, game::e
 inline s32 function_AD41F0(Word self, Word a1) { return callVia<s32>(k3_00AD41F0, game::exe::fn::other::fn_AD41F0, self, {a1}); }
 inline Object_10* STL_Tree_BuyHeadNode() { return callVia<Object_10*>(k3_00AD42C0, game::exe::fn::other::STL_Tree_BuyHeadNode_00ad42c0, 0); }
 inline Object_2* STL_Tree_LboundU16(Word self, Word a1, Word a2) { return callVia<Object_2*>(k3_00AD4370, game::exe::fn::other::STL_Tree_LboundU16_00ad4370, self, {a1, a2}); }
-inline s32 Font_LoadGlyphDataAndTextures(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::render::BSP_Font_LoadGlyphDataAndTextures, self, {a1, a2, a3, a4, a5}); }
+inline s32 Font_LoadGlyphDataAndTextures(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00AD4C30, game::exe::fn::render::BSP_Font_LoadGlyphDataAndTextures, self, {a1, a2, a3, a4, a5}); }
 inline SizedStoragePool* NativePooledText_Construct(Word self, Word a1) { return callVia<SizedStoragePool*>(k3_00AF5660, game::exe::fn::hud::BSP_NativePooledText_Construct, self, {a1}); }
 inline Ref<SizedStoragePool>* NativePooledText_Assign(Word self, Word a1) { return callVia<Ref<SizedStoragePool>*>(k3_00AF56C0, game::exe::fn::hud::BSP_NativePooledText_Assign, self, {a1}); }
-inline s32 RenderCommandQueue_SubmitScene(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::render::submitScene, self, {a1, a2, a3, a4, a5}); }
-inline Object_22* Viewport_GetSize(Word self) { return call<Object_22*>(game::exe::fn::render::BSP_Viewport_GetSize, self); }
+inline s32 RenderCommandQueue_SubmitScene(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00B1F4D0, game::exe::fn::render::submitScene, self, {a1, a2, a3, a4, a5}); }
+inline Object_22* Viewport_GetSize(Word self) { return callVia<Object_22*>(k3_00B1F740, game::exe::fn::render::BSP_Viewport_GetSize, self); }
 inline s32 D3D9Surface_ConstructDefault(Word self) { return callVia<s32>(k3_00B3F450, game::exe::fn::render::BSP_D3D9Surface_ConstructDefault, self); }
 inline s32 NativeSurfaceOwner_Destroy(Word self) { return callVia<s32>(k3_00B3F4E0, game::exe::fn::render::BSP_NativeSurfaceOwner_Destroy, self); }
-inline Viewport* Camera_GetViewport(Word self) { return call<Viewport*>(game::exe::fn::render::viewport, self); }
-inline SizedStoragePool* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return call<SizedStoragePool*>(game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
+inline Viewport* Camera_GetViewport(Word self) { return callVia<Viewport*>(k3_00B6FDE0, game::exe::fn::render::viewport, self); }
+inline SizedStoragePool* SizedStoragePool_AllocateBlock(Word self, Word a1, Word a2) { return callVia<SizedStoragePool*>(k3_00BD1120, game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, self, {a1, a2}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline s32 NativeString_Concat(Word self, Word a1, Word a2) { return callVia<s32>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline bool NativeString_EqualsInsensitive(Word self, Word a1) { return callVia<bool>(k3_00435C40, game::exe::fn::menu::equalNames, self, {a1}); }
-inline RenderCommandQueue* RenderCommandQueue_GetSingleton(Word self) { return call<RenderCommandQueue*>(game::exe::fn::render::commandQueue, self); }
+inline RenderCommandQueue* RenderCommandQueue_GetSingleton(Word self) { return callVia<RenderCommandQueue*>(k3_004C11F0, game::exe::fn::render::commandQueue, self); }
 }
 }

@@ -252,3 +252,4 @@ extern "C" const x32::Fn k3a_004CCB00 = GAME_MEMBER(function_4CCB00); extern "C"
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004C6BA0 = &::game::xscene4c6890e::enter_4C6BA0; extern "C" void k3_004C6BA0(x32::Cpu& c) { k3a_004C6BA0(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -19,7 +19,7 @@ namespace exe {
 inline s32 FileProviderBase_Destroy(Word self) { return callVia<s32>(k3_00BB5380, game::exe::fn::other::BSP_FileProviderBase_Destroy, self); }
 inline s32 FileProviderBase_Construct(Word self, Word a1) { return callVia<s32>(k3_00BB5590, game::exe::fn::other::BSP_FileProviderBase_Construct, self, {a1}); }
 inline MpkgArchive* MPKG_OpenDecodedArchive(Word self, Word a1) { return callVia<MpkgArchive*>(k3_00BB9920, game::exe::fn::files::BSP_MPKG_OpenDecodedArchive, self, {a1}); }
-inline s32 MpkgArchive_Destroy(Word self) { return call<s32>(game::exe::fn::files::BSP_MpkgArchive_Destroy, self); }
+inline s32 MpkgArchive_Destroy(Word self) { return callVia<s32>(k3_00BB9C10, game::exe::fn::files::BSP_MpkgArchive_Destroy, self); }
 inline MpkgProvider* MpkgProvider_Construct(Word self, Word a1) { return callVia<MpkgProvider*>(k3_00BB9CB0, game::exe::fn::other::BSP_MpkgProvider_Construct, self, {a1}); }
 inline s32 MsarProvider_OpenEntryByIndex(Word self, Word a1) { return callVia<s32>(k3_00BBA500, game::exe::fn::other::BSP_MsarProvider_OpenEntryByIndex, self, {a1}); }
 inline s32 MSARFile_FindFileIndex(Word self, Word a1) { return callVia<s32>(k3_00BBA650, game::exe::fn::files::BSP_MSARFile_FindFileIndex, self, {a1}); }
@@ -27,6 +27,6 @@ inline s32 CriticalSection_Create() { return callVia<s32>(k3_00BD1860, game::exe
 inline s32 RefCounted_DestroyBase(Word self) { return callVia<s32>(k3_00BD30F0, game::exe::fn::counted::end, self); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<String*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline String* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<String*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

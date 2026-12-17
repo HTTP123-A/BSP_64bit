@@ -154,6 +154,10 @@ x32::Rep rows[] = {
     MENU_ROW(0x795C10, weightOf),
     MENU_ROW(0x4C5E60, widen),
 };
+extern "C" const x32::Fn k3a_004C8F00 = (game::entryOf<x32::CC_THISCALL, &destroyHint>()); extern "C" void k3_004C8F00(x32::Cpu& c) { k3a_004C8F00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FDD90 = (game::entryOf<x32::CC_THISCALL, &copyHint>()); extern "C" void k3_005FDD90(x32::Cpu& c) { k3a_005FDD90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078FCF0 = (game::entryOf<x32::CC_STDCALL, &ease>()); extern "C" void k3_0078FCF0(x32::Cpu& c) { k3a_0078FCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00795C10 = (game::entryOf<x32::CC_THISCALL, &weightOf>()); extern "C" void k3_00795C10(x32::Cpu& c) { k3a_00795C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C5720 = (game::entryOf<x32::CC_THISCALL, &destroyPart>()); extern "C" void k3_004C5720(x32::Cpu& c) { k3a_004C5720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C5E60 = (game::entryOf<x32::CC_THISCALL, &widen>()); extern "C" void k3_004C5E60(x32::Cpu& c) { k3a_004C5E60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005FD6F0 = (game::entryOf<x32::CC_THISCALL, &copyPart>()); extern "C" void k3_005FD6F0(x32::Cpu& c) { k3a_005FD6F0(c); }   // K3 direct target

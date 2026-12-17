@@ -165,6 +165,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_Game_InputDeadlineCallback), "auto_camera_and_input", "Game_InputDeadlineCallback", GAME_STDCALL(Game_InputDeadlineCallback)},
     {EXE_ROW(fn::camera::BSP_NativeInputModifierVector_Reserve), "auto_camera_and_input", "NativeInputModifierVector_Reserve", GAME_MEMBER(NativeInputModifierVector_Reserve)},
 };
+extern "C" const x32::Fn k3a_005CD070 = GAME_MEMBER(VehicleCameraRow_CopyConstruct); extern "C" void k3_005CD070(x32::Cpu& c) { k3a_005CD070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005CD260 = GAME_MEMBER(VehicleCameraArray_ReserveCapacity); extern "C" void k3_005CD260(x32::Cpu& c) { k3a_005CD260(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CD0F0 = GAME_MEMBER(MovCam_SpectateUnit); extern "C" void k3_005CD0F0(x32::Cpu& c) { k3a_005CD0F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CD160 = GAME_MEMBER(MovCam_EnsureTarget); extern "C" void k3_005CD160(x32::Cpu& c) { k3a_005CD160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00606250 = GAME_MEMBER(InputManager_IsActionEnabled); extern "C" void k3_00606250(x32::Cpu& c) { k3a_00606250(c); }   // K3 direct target
@@ -174,3 +176,4 @@ extern "C" const x32::Fn k3a_005CBA20 = GAME_MEMBER(MovCam_SetAngularSpeedLimit)
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005CD820 = &::game::xcamera_and_input5cb9f0e::enter_5CD820; extern "C" void k3_005CD820(x32::Cpu& c) { k3a_005CD820(c); }   // K3 direct target (batch 6: adapter of this module)

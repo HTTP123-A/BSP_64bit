@@ -5,10 +5,19 @@
 // Used by: the ocean VS (text injected by the host into the translated ocean_vertexsampler VS: Position.y += wkHeight), PS_OceanV5 with
 // V5_WAKE=1 (exact normals + foam from the history texture) and CS_WakeFoam (wake_foam_cs.hlsl: seeds, decay, spreading of the foam).
 // Everything reads cbWake at b3, filled by the host (bsp_r4host_wake.inl, wakeh::fill): no ship = wkHead.x = 0 = nothing happens.
+// v11 (owner on v10: narrower, choppier, flowing): physics and published methods, no code copied from anyone (formulas and ideas only):
+//   - arm angle: Rabaud & Moisy 2013 (PRL 110, 214503) / Moisy & Rabaud 2014 (Mach-like sin a = c_g(2 pi / L) / U); outer edge stays at
+//     Kelvin per Darmon, Benzaquen & Raphael 2014 (JFM 738, R3): host armAngle();
+//   - decay r^-1/2 (transverse) / r^-1/3 (cusp, Airy) from stationary phase (Lighthill, Waves in Fluids, ch. 3); visibility vs the sea: wkVis;
+//   - breaking crests from steepness k A (spilling from ~0.1): wkArmT;
+//   - flowing wash: two-phase flow-map advection of Vlachos 2010 ("Water Flow in Portal 2", SIGGRAPH course): wkBubbles, wkChurnFlow;
+//     the flow itself = propeller jet + turbulent spreading of the foam history (wkFlow). Crest (wave-harmonic, Unity) and Tessendorf's
+//     iWave were read as alternatives (dynamic wave sim); not used: they need a simulation grid per ship, our wake is analytic + 1 foam map.
 #ifndef WAKE_S2_HLSLI
 #define WAKE_S2_HLSLI
 #define WAKE_MAX 16
 #define WAKE_PTS 32      // v9: path anchors per ship (bow, midship now, then the midship path history, newest first)
+#define WAKE_TRAIL_N 128 // v9b: trail-coordinate map per ship (CS_WakeTrail), texels per side
 cbuffer cbWake : register(b3) {
     float4 wkHead;           // x = ships, y = share of the game's own trail (ocean_v5_wake_oldtrail / 100), z = normal gain, w = camera fade start (m)
     float4 wkBox;            // world box round every footprint: min x, min z, max x, max z
@@ -26,7 +35,10 @@ cbuffer cbWake : register(b3) {
     float4 wkH[WAKE_MAX];    // v8 (20/12): x = tan of the arm half-angle (Kelvin 19.47 deg, narrower above Fr 0.59), y = Fr, z = Froude gate 0..1 of the wash, w = path anchors (v9)
     float4 wkP[WAKE_MAX * WAKE_PTS];   // v9 path anchor k of ship i at [i * WAKE_PTS + k]: xy = world x, z; zw = unit tangent (the way the ship went there)
     float4 wkQ[WAKE_MAX * WAKE_PTS];   // v9: x = metres behind the bow along the path, y = age of that water (s since the midship passed), zw = unused
+    float4 wkM[WAKE_MAX];    // v9b: trail map of ship i: xy = world x, z of texel (0, 0), z = texel size (m), w = 1 / texel size
 };
+// v9b: x, y, age of every ship's trail on a WAKE_TRAIL_N^2 grid over its footprint (slice i), written once per cbuffer upload by CS_WakeTrail
+Texture2DArray<float4> tWakeTrail : register(t15);
 static const float WK_PI = 3.14159265;
 // v6 (19/12, owner: destroyer = narrow long hull wave, battleship = wide) - SHIP_WAKE_K, one formula from the class data, phi from the host:
 //   bow ridge spread tan = 0.22 + 0.14 phi; its length L_w = L (0.26 - 0.08 phi); arm / roll strength ka = clamp(sqrt(h_bow / 0.6), 0.5, 1.5)
@@ -42,7 +54,8 @@ float wkKa(int i) { return clamp(sqrt(max(wkC[i].z, 0.0) / 0.6), 0.5, 1.5); }
 // coordinates are continuous; inside a tight turn (several valid segments) the nearest path wins.
 // x = metres behind the bow along the path, y = metres toward n = (T.y, -T.x) of that path point, gx, gy = world gradients,
 // age = seconds since the midship passed there, tg = path tangent there. x < 0: p is not beside the path (ahead of the bow / past its end).
-void wkTrailA(int i, float2 p, out float x, out float y, out float2 gx, out float2 gy, out float age, out float2 tg) {
+// v9b (Lenovo B10.49: 31 path pieces per pixel and ship cost 13 % fps): this exact walk runs only in CS_WakeTrail, on the 128^2 trail map.
+void wkTrailPath(int i, float2 p, out float x, out float y, out float2 gx, out float2 gy, out float age, out float2 tg) {
     x = -1.0; y = 0.0; gx = 0.0; gy = 0.0; age = 0.0; tg = wkA[i].zw;
     int n = (int)wkH[i].w, b = i * WAKE_PTS; float best = 1e30;
     [loop] for (int k = 0; k + 1 < n; k++) {
@@ -63,6 +76,21 @@ void wkTrailA(int i, float2 p, out float x, out float y, out float2 gx, out floa
             gx = -(Qc.x - Qa.x) / fs * Tu; gy = N;
         }
     }
+}
+// v9b: the trail coordinates every shader uses: bilinear in the trail map of ship i (4 loads), gradients = the derivative of that bilinear
+// patch. The coordinates are smooth, nearly linear fields (exactly linear on a straight course: the same values as the path walk); in a
+// turn the error is ~ texel^2 / (8 R) (12 m texels, R 300 m: 0.06 m). Outside the map: x = -1 (no wake).
+void wkTrailA(int i, float2 p, out float x, out float y, out float2 gx, out float2 gy, out float age, out float2 tg) {
+    float2 f = (p - wkM[i].xy) * wkM[i].w;
+    x = -1.0; y = 0.0; gx = 0.0; gy = 0.0; age = 0.0; tg = wkA[i].zw;
+    if (any(f < 0.0) || any(f > WAKE_TRAIL_N - 1.0)) return;
+    float2 c = min(floor(f), WAKE_TRAIL_N - 2.0), w = f - c; int2 k = int2(c);
+    float4 a = tWakeTrail.Load(int4(k, i, 0)), b = tWakeTrail.Load(int4(k + int2(1, 0), i, 0));
+    float4 d = tWakeTrail.Load(int4(k + int2(0, 1), i, 0)), e = tWakeTrail.Load(int4(k + int2(1, 1), i, 0));
+    float3 ab = lerp(a.xyz, b.xyz, w.x), de = lerp(d.xyz, e.xyz, w.x), v = lerp(ab, de, w.y);
+    float3 dX = lerp(b.xyz - a.xyz, e.xyz - d.xyz, w.y) * wkM[i].w, dZ = (de - ab) * wkM[i].w;
+    x = v.x; y = v.y; age = v.z; gx = float2(dX.x, dZ.x); gy = float2(dX.y, dZ.y);
+    float2 N = gy * rsqrt(max(dot(gy, gy), 1e-8)); tg = float2(-N.y, N.x);
 }
 void wkTrail(int i, float2 p, out float x, out float y, out float2 gx, out float2 gy) { float a; float2 t; wkTrailA(i, p, x, y, gx, gy, a, t); }
 
@@ -88,6 +116,9 @@ float3 wkKelvin(float x, float y, float k0, float C, float sigh, float aa, float
     return o * (C * fade);
 }
 
+// v11: is a wave of amplitude a (m) visible on this sea? Full above the rms height of the sea (Hs / 4) + 0.06 m, gone below half of that
+float wkVis(float a) { float t = 0.03 + 0.125 * wkLight.w; return smoothstep(t, 2.0 * t, a); }
+
 // half beam of the hull at u metres behind the bow
 float wkHalfBeam(float u, float L, float B) {
     float uc = clamp(u, 0.0, L);
@@ -102,11 +133,19 @@ float3 wkShipT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy
     float2 F = wkA[i].zw, n = float2(F.y, -F.x);
     float3 o = 0.0;
     // Kelvin: bow source minus 0.6 x the stern source, in trail coordinates
-    [branch] if (x > 0.0 && x < wkF[i].w) {
+    [branch] if (x > 0.0 && x < min(wkF[i].w, 4.0 * L)) {
         float rn = 0.15 * L + 0.5 * B;
-        float3 k = wkKelvin(x, y, k0, CK, sigh, aa, rn) - 0.6 * wkKelvin(x - L, y, k0, CK, sigh, aa, rn);
-        float f = smoothstep(0.0, 0.02 * L + 1.0, x) * exp(-x / (5.0 * L)) * (1.0 - smoothstep(0.75 * wkF[i].w, wkF[i].w, x));
-        o += f * float3(k.x, k.y * gx + k.z * gy);
+        // v10 (owner on B10.50, 3 ships in a column: the arms crossed into a big X / W far behind): the pattern squeezed across to the
+        // arm angle of wkArmT (sq = tan 19.47 / tan arm) and gone by 4 L (e-fold 2 L): far behind only the centre strip stays
+        float sq = 0.3536 / wkH[i].x, ys = y * sq;
+        [branch] if (abs(ys) < 0.45 * x + 0.5 * L) {   // v10 cost: past ~1.3 x the cusp the field is < 0.3 % (exp(-3 (kr)^2/3 (8 T^2 - 1)))
+        float3 k = wkKelvin(x, ys, k0, CK, sigh, aa, rn) - 0.6 * wkKelvin(x - L, ys, k0, CK, sigh, aa, rn);
+        // v11: no hand fade: the closed form already decays as r^-1/2 (transverse) / r^-1/3 (cusp); it ends where its stationary-phase
+        // envelope C (k0 x)^-1/2 drops into the ambient sea (wkVis: ~ the rms height Hs / 4 of the sea), at most 4 L (cost). Long gentle waves of a slow big
+        // hull (small C) sink at once; a fast destroyer keeps a visible V for a few lengths
+        float f = smoothstep(0.0, 0.02 * L + 1.0, x) * wkVis(CK * rsqrt(max(k0 * x, 1.0))) * (1.0 - smoothstep(3.0 * L, 4.0 * L, x)) * (1.0 - smoothstep(0.75 * wkF[i].w, wkF[i].w, x));
+        o += f * float3(k.x, k.y * gx + k.z * sq * gy);
+        }
     }
     // near field in hull coordinates (u from the bow to the stern, v toward n)
     float2 d = p - wkA[i].xy;
@@ -146,6 +185,17 @@ float3 wkStruct(float2 p, float aa) {
     return o;
 }
 
+// v11: the flow of the water in the wake of ship i at trail coordinates (x, y, age, tangent tg): the propeller jet streams aft at ~0.3 V
+// (world frame; jet ~1.3 V relative to the hull) and decays (e-fold 6 s); the turbulent wake widens as w^2 = w0^2 + 4 D t (D as the foam
+// history), i.e. it spreads sideways at y 2 D / w^2. Zero ahead of the stern. Returns (u world m/s, weight of this ship's wash here).
+float3 wkFlow(int i, float x, float y, float age, float2 tg) {
+    float L = wkB[i].x, B = wkB[i].y, V = wkB[i].z, pl = wkF[i].y;
+    float t = max(age - 0.55 * L / max(V, 1.0), 0.0), D = 0.008 * B * V + 0.2, w0 = 0.6 * B * (1.0 + pl), w2 = w0 * w0 + 4.0 * D * t;
+    float on = smoothstep(0.9 * L, 1.0 * L, x) * wkF[i].x;
+    float2 n = float2(tg.y, -tg.x);
+    float2 u = (-tg * 0.3 * V * exp(-t / 6.0) + n * (y * 2.0 * D / w2)) * on;
+    return float3(u, on * exp(-y * y / (2.0 * w2)));
+}
 // value noise with its derivative (world-fixed churn of the stern wash): (n 0..1, dn/dx, dn/dz)
 float wkHash(float2 p) { p -= 512.0 * round(p / 512.0); p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
 float3 wkNoiseD(float2 p) {
@@ -155,14 +205,29 @@ float3 wkNoiseD(float2 p) {
     float k1 = b - a, k2 = c - a, k4 = a - b - c + e;
     return float3(a + k1 * w.x + k2 * w.y + k4 * w.x * w.y, dw.x * (k1 + k4 * w.y), dw.y * (k2 + k4 * w.x));
 }
+// v11 (owner: choppier): where the wake's own surface is steep (|grad h| of the Kelvin + near field, short divergent waves beside the hull)
+// it ruffles and spills: a fine rough normal and sparse foam flecks; world-fixed noise carried 0.5 m/s, so the ruffles stay in the water
+// while the crests pass. Spilling starts at slopes ~0.1 (whitecaps; the Stokes limit is ~0.44). Returns (fleck foam, dh/dx, dh/dz).
+float3 wkRuffle(float2 p, float slope, float aa) {
+    float brk = smoothstep(0.06, 0.14, slope);
+    if (brk <= 0.0) return 0.0;
+    float3 r = wkNoiseD(p / 1.6 + float2(0.23, 0.13) * wkMap2.w);
+    return float3(0.6 * brk * smoothstep(0.6, 0.85, r.x), brk * 0.08 * r.yz / 1.6 * exp(-(aa / 1.6) * (aa / 1.6)));
+}
 // churned water: height a_churn F^0.8 (2n - 1) with n at cells 4 m and 1.7 m (here: one weighted pair), returns (h, dh/dx, dh/dz)
-float3 wkChurn(float2 p, float thick, float aChurn, float aa) {
+float3 wkChurn1(float2 p, float thick, float aChurn, float aa) {
     float3 n1 = wkNoiseD(p / 4.0), n2 = wkNoiseD(p / 1.7 + 17.0);
     float f2 = smoothstep(1.7, 0.6, aa);                         // the small cell only where a pixel/vertex resolves it
     float3 n = n1 * float3(0.6, 0.6 / 4.0, 0.6 / 4.0) + n2 * float3(0.4, 0.4 / 1.7, 0.4 / 1.7) * f2 + float3(0.2 * (1.0 - f2), 0, 0);
     float a = aChurn * pow(saturate(thick), 0.8) * 2.0;
     return float3(a * (n.x - 0.5), a * n.yz);
 }
+// v11: the churned relief carried by the flow u (m/s) with the same two phases as wkBubbles: the wash boils and streams, it is not frozen
+float3 wkChurnFlow(float2 p, float thick, float aChurn, float aa, float t, float2 u) {
+    float ph0 = wkNoiseD(p / 7.0 + 3.1).x, f0 = frac(t + ph0), f1 = frac(t + ph0 + 0.5);
+    return (1.0 - abs(2.0 * f0 - 1.0)) * wkChurn1(p - u * f0, thick, aChurn, aa) + (1.0 - abs(2.0 * f1 - 1.0)) * wkChurn1(p - u * f1 + float2(0.0, 29.0), thick, aChurn, aa);
+}
+float3 wkChurn(float2 p, float thick, float aChurn, float aa) { return wkChurn1(p, thick, aChurn, aa); }
 
 // ---- 18/12 (owner on B10.17: "cow spots", no Kelvin V, no bow wave, the stern wash a puddle). Offline: wakeviz.py mode v4, README 6.
 // Foam fixed to the hull, at pixel resolution (the 2 m history cannot hold a 1 m hull line): bow roll on the outer face of the bow
@@ -180,7 +245,8 @@ float wkNearFoam(int i, float2 p) {
     float roll = wkKa(i) * sb * (1.4 * exp(-rc * rc) + 0.55 * exp(-rs * rs)) * exp(-max(u, 0.0) / (0.8 * wkRidgeL(i))) * smoothstep(-0.01 * L, 0.005 * L, u);
     float su = (u + 0.01 * L) / (0.025 * L + 0.1 * B), sv = v / (0.45 * B);
     float stem = sb * exp(-su * su - sv * sv) * (1.0 + 0.6 * smoothstep(0.25, 0.4, wkH[i].y));   // v8b: whiter stem at high Froude
-    float hull = 1.0 * sb * exp(-out_ / (0.5 + 0.06 * B)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
+    // v11 (references): the waterline band is strongest over the forward third, where the bow wave runs along the side
+    float hull = sb * lerp(1.0, 0.45, smoothstep(0.3 * L, 0.8 * L, u)) * exp(-out_ / (0.5 + 0.06 * B)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
     float qo = out_ / (0.15 * B + 0.3), qu = (u - 0.92 * L) / (0.08 * L);
     float quarter = 0.6 * sw * exp(-qo * qo - qu * qu);
     return saturate(max(max(roll, stem), max(hull, quarter)));
@@ -198,19 +264,24 @@ float wkNearFoam(int i, float2 p) {
 // Returns (foam, dh/dx, dh/dz, h) world.
 float4 wkArmT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy) {
     float L = wkB[i].x, k0 = wkB[i].w, Fr = wkH[i].y, tA = wkH[i].x;
-    if (x <= 0.0 || x > min(wkF[i].w, 8.0 * L)) return 0.0;
+    if (x <= 0.0 || x > min(wkF[i].w, 4.0 * L)) return 0.0;
     float B = wkB[i].y, ka = wkKa(i), ay = abs(y), dm = ay - tA * x;   // metres across the cusp line
-    float wl0 = 0.04 * B + 0.5 + 0.004 * x, wl = clamp(2.5 * aa, wl0, 2.0 * wl0), wb = 0.5 * B + 0.03 * x;   // v8c: at most 2x wider far away (grazing pixels are long: wide pale bands)
+    if (dm > 4.0 * (0.5 * B + 0.03 * x) || dm < -12.0 * (0.5 * B + 0.03 * x)) return 0.0;   // v10 cost: > 4 band widths off the arm (< 1e-7)
+    float wl0 = 0.025 * B + 0.4 + 0.002 * x, wl = clamp(2.5 * aa, wl0, 2.0 * wl0), wb = 0.5 * B + 0.03 * x;   // v8c: at most 2x wider far away (grazing pixels are long: wide pale bands)
     float wq = dm / (dm < 0.0 ? 3.0 * wb : wb), lq = dm / wl;
     float win = exp(-wq * wq), lineW = exp(-lq * lq) * sqrt(wl0 / wl);
-    float fx = smoothstep(0.05 * L, 0.2 * L, x) * exp(-x / (2.5 * L)) * (1.0 - smoothstep(5.0 * L, 8.0 * L, x));
+    // v11 (owner on v10: still a big long V; choppier crests): the crest amplitude along the arm decays as r^-1/3 (divergent waves at the
+    // cusp, stationary phase / Airy) from 0.5 L; the arm is drawn while it stands above the ambient sea (wkVis), at most 4 L
+    float hb = wkC[i].z, x0 = 0.5 * L, Ad = 0.25 * hb * exp2(-log2(max(x, x0) / x0) / 3.0), vis = wkVis(Ad) * (1.0 - smoothstep(3.0 * L, 4.0 * L, x));
+    float fx = smoothstep(0.05 * L, 0.2 * L, x) * (Ad / max(0.25 * hb, 1e-3)) * vis;
     float sp = smoothstep(0.10, 0.25, Fr), spf = smoothstep(0.14, 0.32, Fr);
     float kc = 1.2247 * k0, pc = kc * (x - ay * 0.7071);
     float dsh = 0.5 + 0.5 * cos(2.0 * pc + 0.7854);
-    float foam = 1.1 * ka * spf * fx * lineW * (0.4 + 0.6 * dsh * dsh);
-    float hA = 0.25 * wkC[i].z * sp * fx * win * exp(-(kc * aa) * (kc * aa)), sn, cs; sincos(pc, sn, cs);
+    float foam = 0.8 * ka * spf * fx * lineW * (0.4 + 0.6 * dsh * dsh) * (1.0 - smoothstep(0.4 * L, 1.3 * L, x));
+    float hA = 0.25 * hb * sp * fx * win * exp(-(kc * aa) * (kc * aa)), sn, cs; sincos(pc, sn, cs);
     // the fundamental slope is the derivative of the crest height (-sin: brightest on the lifted crest), the 3x chop stays normal only
-    float c = -(hA * kc + 0.13 * ka * sp * fx * win * exp(-(kc * aa) * (kc * aa))) * sn + 0.06 * ka * sp * fx * win * exp(-9.0 * (kc * aa) * (kc * aa)) * cos(3.0 * pc + 1.3);
+    // v11: the arm is surface shape: its slope is the derivative of the crest (no extra slope term), a faint 3x chop
+    float c = -hA * kc * sn + 0.03 * ka * sp * fx * win * exp(-9.0 * (kc * aa) * (kc * aa)) * cos(3.0 * pc + 1.3);
     float2 g = c * gx - c * 0.7071 * (y >= 0.0 ? 1.0 : -1.0) * gy;
     return float4(foam, g, hA * cs);
 }
@@ -300,11 +371,13 @@ float2 wkWorley(float2 p, float cell, float seed) {
 // bubbly break-up: the foam film opened by round holes of water (random radius 0.10-0.42 cell, 35 % of the points none), 2 octaves
 // 0.45 / 0.18 m, more and larger holes with age, none in the fresh core; it drifts 0.25 m/s along the flow with a 2-phase cross-fade
 // (flow-map style: the offset never grows, no swimming); an octave a pixel cannot resolve gives its mean cover (no shimmer).
-float wkBubbles(float2 p, float age, float core, float fp, float t, float2 dir) {
-    float amt = (0.35 + 0.6 * age) * (1.0 - core), out_ = 0.0;
+// v11: u = flow of the water (m/s, world): two phases of 1 s, half a period apart, each restarting while hidden, with a noisy phase so the
+// restarts do not pulse in step (flow maps, Vlachos 2010 "Water Flow in Portal 2")
+float wkBubbles(float2 p, float age, float core, float fp, float t, float2 u) {
+    float amt = (0.35 + 0.6 * age) * (1.0 - core), out_ = 0.0, ph0 = wkNoiseD(p / 7.0 + 3.1).x;
     [unroll] for (int ph = 0; ph < 2; ph++) {
-        float f = frac(t * 0.25 + 0.5 * ph), wgt = 1.0 - abs(2.0 * f - 1.0);
-        float2 q = p - dir * f + float2(37.0 * ph, 0.0);   // 0.25 m/s x 4 s period = 1 m along the flow
+        float f = frac(t + ph0 + 0.5 * ph), wgt = 1.0 - abs(2.0 * f - 1.0);
+        float2 q = p - u * f + float2(37.0 * ph, 0.0);
         float b = 1.0;
         [unroll] for (int o = 0; o < 2; o++) {
             float cell = o == 0 ? 0.45 : 0.18, w8 = o == 0 ? 1.0 : 0.7, res = smoothstep(1.0 * fp, 3.0 * fp, cell), hole = 0.0;

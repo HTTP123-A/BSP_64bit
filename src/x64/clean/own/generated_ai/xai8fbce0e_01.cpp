@@ -216,7 +216,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::read_TailGunnerBot_parameters), "auto_ai", "read_TailGunnerBot_parameters", GAME_MEMBER(read_TailGunnerBot_parameters)},
     {EXE_ROW(fn::ai::validate_TailGunnerBot_parameters), "auto_ai", "validate_TailGunnerBot_parameters", GAME_MEMBER(validate_TailGunnerBot_parameters)},
 };
-extern "C" const x32::Fn k3a_008FBCE0 = GAME_MEMBER(GunBot_IdleRestTimer); extern "C" void k3_008FBCE0(x32::Cpu& c) { k3a_008FBCE0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

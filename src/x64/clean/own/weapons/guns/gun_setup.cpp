@@ -168,3 +168,8 @@ extern "C" const x32::Fn k3a_007BA760 = GAME_MEMBER(gunsAreBlocked); extern "C" 
 const bool installed = game::install(rows);
 }  // namespace
 }  // namespace weapons::guns
+extern "C" const x32::Fn k3a_007B93E0 = &x32::FnT<decltype(&::weapons::guns::carries<47>)>::adapt<x32::CC_THISCALL, &::weapons::guns::carries<47>>; extern "C" void k3_007B93E0(x32::Cpu& c) { k3a_007B93E0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007B93F0 = &x32::FnT<decltype(&::weapons::guns::carries<43>)>::adapt<x32::CC_THISCALL, &::weapons::guns::carries<43>>; extern "C" void k3_007B93F0(x32::Cpu& c) { k3a_007B93F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007B9400 = &x32::FnT<decltype(&::weapons::guns::carries<51>)>::adapt<x32::CC_THISCALL, &::weapons::guns::carries<51>>; extern "C" void k3_007B9400(x32::Cpu& c) { k3a_007B9400(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007B94F0 = &x32::FnT<decltype(&::weapons::guns::carries<44>)>::adapt<x32::CC_THISCALL, &::weapons::guns::carries<44>>; extern "C" void k3_007B94F0(x32::Cpu& c) { k3a_007B94F0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_007B9500 = &x32::FnT<decltype(&::weapons::guns::carries<49>)>::adapt<x32::CC_THISCALL, &::weapons::guns::carries<49>>; extern "C" void k3_007B9500(x32::Cpu& c) { k3a_007B9500(c); }   // K3 direct target (batch 6: adapter of this module)

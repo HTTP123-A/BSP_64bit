@@ -454,6 +454,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_AE69D0), "auto_scene", "function_AE69D0", GAME_STDCALL(function_AE69D0)},
     {EXE_ROW(fn::scene::fn_AE6A40), "auto_scene", "function_AE6A40", GAME_CDECL(function_AE6A40)},
 };
+extern "C" const x32::Fn k3a_00AE5870 = GAME_MEMBER(TreeGroup_Initialise); extern "C" void k3_00AE5870(x32::Cpu& c) { k3a_00AE5870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE1E00 = GAME_MEMBER(function_AE1E00); extern "C" void k3_00AE1E00(x32::Cpu& c) { k3a_00AE1E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE1E10 = GAME_MEMBER(BushGroupType_Construct); extern "C" void k3_00AE1E10(x32::Cpu& c) { k3a_00AE1E10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE2CB0 = GAME_MEMBER(GeneratedModelFinder_Visit); extern "C" void k3_00AE2CB0(x32::Cpu& c) { k3a_00AE2CB0(c); }   // K3 direct target

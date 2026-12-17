@@ -4,32 +4,40 @@
 
 namespace game::planes {
 namespace {
+constexpr double kSpeedCutoff = 1e-10;                                     // below it the length is 0 (0xCE3820)
+Vec3 intoWorld(const Turn& t, const Vec3& v) {                               // as the exe (42D0D0): sums in extended precision
+    const auto one = [&](float Vec3::*c) { return static_cast<float>(static_cast<double>(v.x) * (t.right.*c) + static_cast<double>(v.y) * (t.up.*c) + static_cast<double>(v.z) * (t.front.*c)); };
+    return {one(&Vec3::x), one(&Vec3::y), one(&Vec3::z)};
+}
 float tuned(u32 address) { return global<float>(address); }
 float tuning(u32 offset) { return at<float>(call<void*>(::game::exe::fn::settings::tuning, 0), offset); }
 float between(u32 x0, float y0, u32 x1, float y1, float x) { return interpolateClamped(tuned(x0), y0, tuned(x1), y1, x); }
 
 // ---- speeds in the world and along the axes of the plane
 void updateSpeed(FlightController* f) {
-    f->speed = length(f->velocity);
-    const float share = f->speed > 0.0f ? 1.0f / f->speed : 0.0f;            // the game divided by 0
-    f->sideShare = f->localVelocity.x * share;
-    f->upShare = f->localVelocity.y * share;
+    // as the exe (7D8020): the square in extended precision kept as a float, no length below the cutoff; the shares are divisions,
+    // so a speed of 0 gives infinities / NaN as in the exe
+    const Vec3& v = f->velocity;
+    const float square = static_cast<float>(static_cast<double>(v.x) * v.x + static_cast<double>(v.y) * v.y + static_cast<double>(v.z) * v.z);
+    f->speed = square > kSpeedCutoff ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f;
+    f->sideShare = static_cast<float>(static_cast<double>(f->localVelocity.x) / f->speed);
+    f->upShare = static_cast<float>(static_cast<double>(f->localVelocity.y) / f->speed);
     f->rollRate = f->localSpin.z;
     f->pitchRate = f->localSpin.x;
-    f->turnRate = -f->localSpin.y;
+    f->turnRate = -0.0f - f->localSpin.y;
 }
 void updateForward(FlightController* f, float seconds) {                     // 0: a new start
     const float before = f->forwardBefore;
     f->forwardBefore = f->localVelocity.z;
     if (seconds != 0.0f) { f->forwardAcceleration = (f->localVelocity.z - before) / seconds; return; }
     f->forwardAcceleration = 0.0f;
-    f->acceleration = f->localAcceleration = kNoVector;
+    f->acceleration = f->localAcceleration = global<Vec3>(::game::exe::var::nowhere);   // read from the game, as the exe (7D810A)
 }
 void refreshLocal(FlightController* f) {
-    f->toLocal = inverseOf(localPose(f->plane.get()));
+    f->toLocal = rigidInverseOf(localPose(f->plane.get()));   // 85DEA0 in the exe
     const Turn turn = f->toLocal.turn();
-    f->localVelocity = turn.apply(f->velocity);
-    f->localSpin = turn.apply(f->spin);
+    f->localVelocity = intoWorld(turn, f->velocity);
+    f->localSpin = intoWorld(turn, f->spin);
     updateSpeed(f);
 }
 void toWorldVelocity(FlightController* f) {
@@ -323,6 +331,8 @@ x32::Rep rows[] = {
     {0x7DC830, "planes_steering", "freeFlight", GAME_MEMBER(freeFlight)},
     {0x7DCCF0, "planes_steering", "rollOnGround", GAME_MEMBER(rollOnGround)},
 };
+extern "C" const x32::Fn k3a_007D8330 = GAME_MEMBER(writeRecord); extern "C" void k3_007D8330(x32::Cpu& c) { k3a_007D8330(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007DAFD0 = GAME_MEMBER(pushAt); extern "C" void k3_007DAFD0(x32::Cpu& c) { k3a_007DAFD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D8230 = GAME_MEMBER(showAhead); extern "C" void k3_007D8230(x32::Cpu& c) { k3a_007D8230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D99C0 = GAME_MEMBER(forwardSpeed); extern "C" void k3_007D99C0(x32::Cpu& c) { k3a_007D99C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007D9C10 = GAME_MEMBER(refreshLocal); extern "C" void k3_007D9C10(x32::Cpu& c) { k3a_007D9C10(c); }   // K3 direct target

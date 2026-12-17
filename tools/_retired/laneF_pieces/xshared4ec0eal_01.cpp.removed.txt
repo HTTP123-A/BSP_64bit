@@ -1,0 +1,688 @@
+// 4EC0EA
+// to be polished: plain form, because: plain form asked for
+void enter_4EC0EA(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool zero = false;
+    memory<x32::Xmm>(esi + 0xBBC) = x0;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xC);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC103;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC108;
+at4EC103:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC108:
+    ebp = memory<u32>(esp + 0x10);
+    memory<u32>(esi + 0xBC0) = x0.u[0];
+    push(c, game::exe::var::text::Waves);  // "Waves"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x36);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 6) goto at4EC32D;
+    push(c, game::exe::var::text::Waves);  // "Waves"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x4C);  // ScenePropertyBag_Find
+    edi = memory<u32>(eax + 0xC);
+    push(c, game::exe::var::text::WindDirection);  // "WindDirection"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5B);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC152;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC157;
+at4EC152:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC157:
+    push(c, game::exe::var::text::WindSpeed);  // "WindSpeed"
+    ecx = edi;
+    memory<u32>(esi + 0x9DC) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x81);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC178;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC17D;
+at4EC178:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC17D:
+    push(c, game::exe::var::text::WaveHeight);  // "WaveHeight"
+    ecx = edi;
+    memory<u32>(esi + 0x9E0) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xA7);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC19E;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC1A3;
+at4EC19E:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC1A3:
+    push(c, game::exe::var::text::ChoppyWavesFactor);  // "ChoppyWavesFactor"
+    ecx = edi;
+    goto atCE1B70;
+at4EC1B2:
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xCD);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC1C4;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC1C9;
+at4EC1C4:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC1C9:
+    push(c, game::exe::var::text::HeightScale);  // "HeightScale"
+    ecx = edi;
+    goto atCE1B85;
+at4EC1D8:
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0xF3);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC1EA;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC1EF;
+at4EC1EA:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC1EF:
+    push(c, game::exe::var::text::Falloff);  // "Falloff"
+    ecx = edi;
+    memory<u32>(esi + 0x9EC) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x119);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC210;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC215;
+at4EC210:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC215:
+    push(c, game::exe::var::text::LayerScale);  // "LayerScale"
+    ecx = edi;
+    memory<u32>(esi + 0x9BC) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x13F);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC236;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC23B;
+at4EC236:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC23B:
+    push(c, game::exe::var::text::TimeScale);  // "TimeScale"
+    ecx = edi;
+    memory<u32>(esi + 0x9C0) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x165);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC25C;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC261;
+at4EC25C:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC261:
+    push(c, game::exe::var::text::n1WaveDampeningDepth);  // "1WaveDampeningDepth"
+    ecx = edi;
+    memory<u32>(esi + 0x9C4) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x18B);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC282;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC287;
+at4EC282:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC287:
+    push(c, game::exe::var::text::n1WaveDampeningPower);  // "1WaveDampeningPower"
+    ecx = edi;
+    memory<u32>(esi + 0x9C8) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x1B1);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC2A8;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC2AD;
+at4EC2A8:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC2AD:
+    push(c, game::exe::var::text::n1WaveDampeningScale);  // "1WaveDampeningScale"
+    ecx = edi;
+    memory<u32>(esi + 0x9CC) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x1D7);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC2CE;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC2D3;
+at4EC2CE:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC2D3:
+    push(c, game::exe::var::text::n1WaveDampModel);  // "1WaveDampModel"
+    ecx = edi;
+    memory<u32>(esi + 0x9D0) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x1FD);  // ScenePropertyBag_Find
+    ecx = eax;
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x204);  // SceneProperty_GetStringValue
+    edi = eax;
+    { const u32 result = u32(edi); zero = result == 0; }
+    ebx = esi + 0x9D4;
+    if (zero) goto at4EC30D;
+    edx = eax + 1;
+    ecx = ecx;
+at4EC300:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at4EC300;
+    eax -= edx;
+    goto at4EC30F;
+at4EC30D:
+    eax = 0;
+at4EC30F:
+    push(c, 0);
+    push(c, eax);
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x22F);  // NativeString_Resize
+    eax = memory<u32>(ebx + 4);
+    if (eax == 0) goto at4EC32D;
+    ecx = memory<u32>(ebx);
+    push(c, ecx);
+    push(c, edi);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x240);  // _memcpy
+    esp += 0xCu;
+at4EC32D:
+    push(c, game::exe::var::text::NormalMaps);  // "NormalMaps"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x24F);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 6) goto at4EC485;
+    push(c, game::exe::var::text::NormalMaps);  // "NormalMaps"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x265);  // ScenePropertyBag_Find
+    edi = memory<u32>(eax + 0xC);
+    push(c, game::exe::var::text::layer0_Scale);  // "layer0_Scale"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x274);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC36B;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC370;
+at4EC36B:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC370:
+    push(c, game::exe::var::text::layer0_ScrollSpeed);  // "layer0_ScrollSpeed"
+    ecx = edi;
+    memory<u32>(esi + 0xBF0) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x29A);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC391;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC396;
+at4EC391:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC396:
+    push(c, game::exe::var::text::layer1_Scale);  // "layer1_Scale"
+    ecx = edi;
+    memory<u32>(esi + 0xC00) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x2C0);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC3B7;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC3BC;
+at4EC3B7:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC3BC:
+    push(c, game::exe::var::text::layer1_ScrollSpeed);  // "layer1_ScrollSpeed"
+    ecx = edi;
+    memory<u32>(esi + 0xBF4) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x2E6);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC3DD;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC3E2;
+at4EC3DD:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC3E2:
+    push(c, game::exe::var::text::layer2_Scale);  // "layer2_Scale"
+    ecx = edi;
+    memory<u32>(esi + 0xC04) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x30C);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC403;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC408;
+at4EC403:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC408:
+    push(c, game::exe::var::text::layer2_ScrollSpeed);  // "layer2_ScrollSpeed"
+    ecx = edi;
+    memory<u32>(esi + 0xBF8) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x332);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC429;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC42E;
+at4EC429:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC42E:
+    push(c, game::exe::var::text::Texture);  // "Texture"
+    ecx = edi;
+    memory<u32>(esi + 0xC08) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x358);  // ScenePropertyBag_Find
+    ecx = eax;
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x35F);  // SceneProperty_GetStringValue
+    edi = eax;
+    { const u32 result = u32(edi); zero = result == 0; }
+    ebx = esi + 0xC10;
+    if (zero) goto at4EC465;
+    edx = eax + 1;
+at4EC458:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at4EC458;
+    eax -= edx;
+    goto at4EC467;
+at4EC465:
+    eax = 0;
+at4EC467:
+    push(c, 0);
+    push(c, eax);
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x387);  // NativeString_Resize
+    eax = memory<u32>(ebx + 4);
+    if (eax == 0) goto at4EC485;
+    edx = memory<u32>(ebx);
+    push(c, edx);
+    push(c, edi);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x398);  // _memcpy
+    esp += 0xCu;
+at4EC485:
+    push(c, game::exe::var::text::Foam);  // "Foam"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3A7);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 6) goto at4EC644;
+    ecx = memory<u32>(esp + 0x10);
+    push(c, game::exe::var::text::Foam);  // "Foam"
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3BF);  // ScenePropertyBag_Find
+    edi = memory<u32>(eax + 0xC);
+    push(c, game::exe::var::text::UseFoam);  // "UseFoam"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3CE);  // ScenePropertyBag_Find
+    setLow(eax, memory<u8>(eax + 0xC));
+    push(c, game::exe::var::text::ScrollSpeed);  // "ScrollSpeed"
+    ecx = edi;
+    memory<u8>(esi + 0x99C) = u8(u8(eax));
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x3E3);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC4DA;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC4DF;
+at4EC4DA:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC4DF:
+    push(c, game::exe::var::text::NoiseScrollSpeed);  // "NoiseScrollSpeed"
+    ecx = edi;
+    memory<u32>(esi + 0x990) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x409);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC500;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC505;
+at4EC500:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC505:
+    push(c, game::exe::var::text::Height);  // "Height"
+    ecx = edi;
+    memory<u32>(esi + 0x994) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x42F);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC526;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC52B;
+at4EC526:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC52B:
+    push(c, game::exe::var::text::FadeRange);  // "FadeRange"
+    ecx = edi;
+    memory<u32>(esi + 0x9A0) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x455);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC54C;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC551;
+at4EC54C:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC551:
+    push(c, game::exe::var::text::Scale);  // "Scale"
+    ecx = edi;
+    memory<u32>(esi + 0x998) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x47B);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC572;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC577;
+at4EC572:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC577:
+    push(c, game::exe::var::text::NoiseScale);  // "NoiseScale"
+    ecx = edi;
+    memory<u32>(esi + 0x9A4) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x4A1);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC598;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC59D;
+at4EC598:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC59D:
+    push(c, game::exe::var::text::Texture);  // "Texture"
+    ecx = edi;
+    memory<u32>(esi + 0x9A8) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x4C7);  // ScenePropertyBag_Find
+    ecx = eax;
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x4CE);  // SceneProperty_GetStringValue
+    ebx = eax;
+    { const u32 result = u32(ebx); zero = result == 0; }
+    ebp = esi + 0x9AC;
+    if (zero) goto at4EC5D4;
+    edx = eax + 1;
+at4EC5C7:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at4EC5C7;
+    eax -= edx;
+    goto at4EC5D6;
+at4EC5D4:
+    eax = 0;
+at4EC5D6:
+    push(c, 0);
+    push(c, eax);
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x4F6);  // NativeString_Resize
+    eax = memory<u32>(ebp + 4);
+    if (eax == 0) goto at4EC5F5;
+    ecx = memory<u32>(ebp);
+    push(c, ecx);
+    push(c, ebx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x508);  // _memcpy
+    esp += 0xCu;
+at4EC5F5:
+    push(c, game::exe::var::text::NoiseTexture);  // "NoiseTexture"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x517);  // ScenePropertyBag_Find
+    ecx = eax;
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x51E);  // SceneProperty_GetStringValue
+    edi = eax;
+    { const u32 result = u32(edi); zero = result == 0; }
+    ebx = esi + 0x9B4;
+    if (zero) goto at4EC624;
+    edx = eax + 1;
+at4EC617:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at4EC617;
+    eax -= edx;
+    goto at4EC626;
+at4EC624:
+    eax = 0;
+at4EC626:
+    push(c, 0);
+    push(c, eax);
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::shared::fn_4EC0EA + 0x546);  // NativeString_Resize
+    eax = memory<u32>(ebx + 4);
+    if (eax == 0) goto at4EC644;
+    edx = memory<u32>(ebx);
+    push(c, edx);
+    push(c, edi);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::shared::fn_4EC0EA + 0x557);  // _memcpy
+    esp += 0xCu;
+at4EC644:
+    ebp = memory<u32>(esp + 0x10);
+    push(c, game::exe::var::text::Caustics);  // "Caustics"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x56A);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC77C;
+    push(c, game::exe::var::text::Caustics);  // "Caustics"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x57E);  // ScenePropertyBag_Find
+    ebx = memory<u32>(eax + 0xC);
+    push(c, game::exe::var::text::CausticsColor);  // "CausticsColor"
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, game::exe::fn::shared::fn_4EC0EA + 0x58D);  // ScenePropertyBag_FindByCString_A
+    if (eax == 0) goto at4EC713;
+    push(c, game::exe::var::text::CausticsColor);  // "CausticsColor"
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, game::exe::fn::shared::fn_4EC0EA + 0x5A1);  // ScenePropertyBag_FindByCString_B
+    edi = memory<u32>(eax + 0xC);
+    push(c, game::exe::var::rdata::rdata_CE60EC);
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5B0);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC6A7;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC6AC;
+at4EC6A7:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC6AC:
+    ebp = esi + 0xABC;
+    push(c, game::exe::var::rdata::rdata_CE60E8);
+    ecx = edi;
+    memory<u32>(ebp) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5D9);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC6D0;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC6D5;
+at4EC6D0:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC6D5:
+    push(c, game::exe::var::rdata::rdata_CE60E4);
+    ecx = edi;
+    memory<u32>(esi + 0xAC0) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x5FF);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC6F6;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC6FB;
+at4EC6F6:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC6FB:
+    memory<u32>(esi + 0xAC4) = x0.u[0];
+    if (memory<u8>(game::exe::var::data::sceneOption1) == 0) goto at4EC713;
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::render::BSP_Color_LinearizeRgbGamma22, game::exe::fn::shared::fn_4EC0EA + 0x629);  // Color_LinearizeRgbGamma22
+at4EC713:
+    push(c, game::exe::var::text::CausticsScale);  // "CausticsScale"
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x635);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC749;
+    push(c, game::exe::var::text::CausticsScale);  // "CausticsScale"
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x645);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC73C;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC741;
+at4EC73C:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC741:
+    memory<u32>(esi + 0xAB8) = x0.u[0];
+at4EC749:
+    push(c, game::exe::var::text::CausticsType);  // "CausticsType"
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x66B);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC778;
+    push(c, game::exe::var::text::CausticsType);  // "CausticsType"
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x67B);  // ScenePropertyBag_Find
+    ecx = eax;
+    enter(c, esp, game::exe::fn::sceneProperty::getStringValue, game::exe::fn::shared::fn_4EC0EA + 0x682);  // SceneProperty_GetStringValue
+    push(c, eax);
+    ecx = esi + 0xACC;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_AssignCString, game::exe::fn::shared::fn_4EC0EA + 0x68E);  // NativeString_AssignCString
+at4EC778:
+    ebp = memory<u32>(esp + 0x10);
+at4EC77C:
+    push(c, game::exe::var::text::Fog);  // "Fog"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x69E);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC9D9;
+    push(c, game::exe::var::text::Fog);  // "Fog"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6B2);  // ScenePropertyBag_Find
+    edi = memory<u32>(eax + 0xC);
+    if (edi == 0) goto at4EC9D9;
+    push(c, game::exe::var::text::UWExpDistMaxdist);  // "UWExpDistMaxdist"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6C9);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC7DD;
+    push(c, game::exe::var::text::UWExpDistMaxdist);  // "UWExpDistMaxdist"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6D9);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC7D0;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC7D5;
+at4EC7D0:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC7D5:
+    memory<u32>(esi + 0xA94) = x0.u[0];
+at4EC7DD:
+    push(c, game::exe::var::text::UWExpDistMinvalue);  // "UWExpDistMinvalue"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x6FF);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC821;
+    push(c, game::exe::var::text::UWExpDistMinvalue);  // "UWExpDistMinvalue"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x70F);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC806;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC80B;
+at4EC806:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC80B:
+    memory<u32>(esp + 0x10) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE6638));
+    memory<float>(esi + 0xA98) = float(fpu.pop());
+at4EC821:
+    push(c, game::exe::var::text::UWExpHeightCutdepth);  // "UWExpHeightCutdepth"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x743);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC857;
+    push(c, game::exe::var::text::UWExpHeightCutdepth);  // "UWExpHeightCutdepth"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x753);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC84A;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC84F;
+at4EC84A:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC84F:
+    memory<u32>(esi + 0xA9C) = x0.u[0];
+at4EC857:
+    push(c, game::exe::var::text::UWExpHeightMaxdepth);  // "UWExpHeightMaxdepth"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x779);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC88D;
+    push(c, game::exe::var::text::UWExpHeightMaxdepth);  // "UWExpHeightMaxdepth"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x789);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC880;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC885;
+at4EC880:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC885:
+    memory<u32>(esi + 0xAA0) = x0.u[0];
+at4EC88D:
+    push(c, game::exe::var::text::UWExpHeightMaxvalue);  // "UWExpHeightMaxvalue"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x7AF);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4EC8D1;
+    push(c, game::exe::var::text::UWExpHeightMaxvalue);  // "UWExpHeightMaxvalue"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x7BF);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC8B6;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC8BB;
+at4EC8B6:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC8BB:
+    memory<u32>(esp + 0x10) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE6638));
+    memory<float>(esi + 0xAA4) = float(fpu.pop());
+at4EC8D1:
+    push(c, game::exe::var::text::UWFogColor);  // "UWFogColor"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_A, game::exe::fn::shared::fn_4EC0EA + 0x7F3);  // ScenePropertyBag_FindByCString_A
+    if (eax == 0) goto at4EC9D9;
+    push(c, game::exe::var::text::UWFogColor);  // "UWFogColor"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_ScenePropertyBag_FindByCString_B, game::exe::fn::shared::fn_4EC0EA + 0x807);  // ScenePropertyBag_FindByCString_B
+    edi = memory<u32>(eax + 0xC);
+    if (edi == 0) goto at4EC9D9;
+    push(c, game::exe::var::rdata::rdata_CE60EC);
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x81E);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC915;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC91A;
+at4EC915:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC91A:
+    ebx = esi + 0xAA8;
+    push(c, game::exe::var::rdata::rdata_CE60E8);
+    ecx = edi;
+    memory<u32>(ebx) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x846);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC93D;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC942;
+at4EC93D:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC942:
+    push(c, game::exe::var::rdata::rdata_CE60E4);
+    ecx = edi;
+    memory<u32>(esi + 0xAAC) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x86C);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC963;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC968;
+at4EC963:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC968:
+    push(c, game::exe::var::rdata::rdata_CE9304);
+    ecx = edi;
+    memory<u32>(esi + 0xAB0) = x0.u[0];
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x892);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC989;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC98E;
+at4EC989:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC98E:
+    memory<u32>(esp + 0x10) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x10));
+    push(c, ecx);
+    ecx = ebx;
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::other::BSP_Color_ScaleRgbaByScalar, game::exe::fn::shared::fn_4EC0EA + 0x8B9);  // Color_ScaleRgbaByScalar
+    push(c, game::exe::var::text::MaxDarken);  // "MaxDarken"
+    ecx = edi;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x8C5);  // ScenePropertyBag_Find
+    if (memory<u32>(eax + 4) != 0) goto at4EC9BC;
+    x0.f[0] = float(s32(memory<u32>(eax + 0xC)));
+    goto at4EC9C1;
+at4EC9BC:
+    { const u32 bits = memory<u32>(eax + 0xC); x0 = {}; x0.u[0] = bits; }
+at4EC9C1:
+    memory<u32>(esi + 0xAB4) = x0.u[0];
+    if (memory<u8>(game::exe::var::data::sceneOption1) == 0) goto at4EC9D9;
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::render::BSP_Color_LinearizeRgbGamma22, game::exe::fn::shared::fn_4EC0EA + 0x8EF);  // Color_LinearizeRgbGamma22
+at4EC9D9:
+    push(c, game::exe::var::text::WaterParticle);  // "WaterParticle"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x8FB);  // ScenePropertyBag_Find
+    { const u32 result = u32(eax); zero = result == 0; }
+    edi = pop(c);
+    ebx = pop(c);
+    if (zero) goto at4EC9FB;
+    if (memory<u32>(eax + 4) != 6) goto at4EC9FB;
+    ecx = memory<u32>(eax + 0xC);
+    edx = esi;
+    enter(c, esp, game::exe::fn::render::BSP_SceneRecord_ReadAnimatedTextureFrames, game::exe::fn::shared::fn_4EC0EA + 0x911);  // SceneRecord_ReadAnimatedTextureFrames
+at4EC9FB:
+    push(c, game::exe::var::text::Beam);  // "Beam"
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::scenePropertyBag::find, game::exe::fn::shared::fn_4EC0EA + 0x91D);  // ScenePropertyBag_Find
+    if (eax == 0) goto at4ECA20;
+    if (memory<u32>(eax + 4) != 6) goto at4ECA20;
+    ecx = memory<u32>(eax + 0xC);
+    edx = esi;
+    esi = pop(c);
+    ebp = pop(c);
+    esp += 4;
+    { leaveTo(c, esp, game::exe::fn::ocean::BSP_SceneRecord_ReadWaterBeamParticles); return; }  // SceneRecord_ReadWaterBeamParticles
+at4ECA20:
+    esi = pop(c);
+    ebp = pop(c);
+    ecx = pop(c);
+    c.esp = esp + 4; return;
+atCE1B70:
+    memory<u32>(esi + 0x9E4) = x0.u[0];
+    memory<u32>(game::exe::var::weather::waveHeight) = x0.u[0];
+    goto at4EC1B2;
+atCE1B85:
+    memory<u32>(esi + 0x9E8) = x0.u[0];
+    memory<u32>(game::exe::var::weather::choppiness) = x0.u[0];
+    goto at4EC1D8;
+}
+

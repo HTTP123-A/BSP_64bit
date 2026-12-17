@@ -1,5 +1,6 @@
 // pilot task ports (modules/ai/a3_tasks/ports_*.h) and the two coordinator passes (modules/ai/a4_s2)
 #include "../../portmem.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "gen_src/modules/ai/a3_tasks/ports_divebomb.h"
 #include "gen_src/modules/ai/a3_tasks/ports_torpedo.h"
 #include "gen_src/modules/ai/a3_tasks/ports_dogfight.h"
@@ -37,3 +38,6 @@ template <int... I> bool reg(std::integer_sequence<int, I...>) {
 const bool done = reg(std::make_integer_sequence<int, (int)std::size(kPorts)>{});
 }
 extern "C" int x64_keep_ai_tasks() { return done; }
+extern "C" const x32::Fn k3a_009C18C0 = &::entry<38>; extern "C" void k3_009C18C0(x32::Cpu& c) { k3a_009C18C0(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_009CDD10 = &::entry<33>; extern "C" void k3_009CDD10(x32::Cpu& c) { k3a_009CDD10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00A2E720 = &::compose; extern "C" void k3_00A2E720(x32::Cpu& c) { k3a_00A2E720(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -367,3 +367,4 @@ extern "C" const x32::Fn k3a_00B5FAF0 = GAME_MEMBER(construct_native_vertex_shad
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00B60F60 = &::game::xrenderb5e0c0e::enter_B60F60; extern "C" void k3_00B60F60(x32::Cpu& c) { k3a_00B60F60(c); }   // K3 direct target (batch 6: adapter of this module)

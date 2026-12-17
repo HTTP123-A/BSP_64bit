@@ -17,13 +17,13 @@ inline bool Matrix4x4_Equals(Word self, Word a1) { return callVia<bool>(k3_00BD4
 inline s32 VFS_LeaveFileBlock(Word self, Word a1) { return callVia<s32>(k3_00BDC9B0, game::exe::fn::files::BSP_VFS_LeaveFileBlock, self, {a1}); }
 inline s32 FileBlock_PrepareIdentifier(Word self) { return callVia<s32>(k3_00BDF950, game::exe::fn::other::BSP_FileBlock_PrepareIdentifier, self); }
 inline s32 VFS_EnterFileBlock(Word self, Word a1, Word a2) { return callVia<s32>(k3_00BE0980, game::exe::fn::vfs::enterFileBlock, self, {a1, a2}); }
-inline s32 AllocationStats_BaseConstruct(Word self) { return call<s32>(game::exe::fn::other::BSP_AllocationStats_BaseConstruct, self); }
-inline s32 PlatformBase_RegisterSingleton(Word self) { return call<s32>(game::exe::fn::app::BSP_PlatformBase_RegisterSingleton, self); }
-inline s32 PlatformBase_UnregisterSingleton(Word self) { return call<s32>(game::exe::fn::app::BSP_PlatformBase_UnregisterSingleton, self); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 AllocationStats_BaseConstruct(Word self) { return callVia<s32>(k3_00BE2750, game::exe::fn::other::BSP_AllocationStats_BaseConstruct, self); }
+inline s32 PlatformBase_RegisterSingleton(Word self) { return callVia<s32>(k3_00BE2960, game::exe::fn::app::BSP_PlatformBase_RegisterSingleton, self); }
+inline s32 PlatformBase_UnregisterSingleton(Word self) { return callVia<s32>(k3_00BE2A00, game::exe::fn::app::BSP_PlatformBase_UnregisterSingleton, self); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 CriticalSection_DestroyOwned(Word self) { return callVia<s32>(k3_0041CC80, game::exe::fn::effects::endLock, self); }
-inline bool Vector3_ExactEquals(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_Vector3_ExactEquals, self, {a1}); }
-inline bool Vector4_ExactEquals(Word self, Word a1) { return call<bool>(game::exe::fn::other::BSP_Vector4_ExactEquals, self, {a1}); }
+inline bool Vector3_ExactEquals(Word self, Word a1) { return callVia<bool>(k3_00453F40, game::exe::fn::other::BSP_Vector3_ExactEquals, self, {a1}); }
+inline bool Vector4_ExactEquals(Word self, Word a1) { return callVia<bool>(k3_00475DF0, game::exe::fn::other::BSP_Vector4_ExactEquals, self, {a1}); }
 inline bool Vec2f_Equal(Word self, Word a1) { return callVia<bool>(k3_00533D30, game::exe::fn::other::BSP_Vec2f_Equal, self, {a1}); }
 }
 }

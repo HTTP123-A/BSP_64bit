@@ -302,9 +302,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weaponGroups::showAaHint), "auto_script", "HudWeaponGroupScreen_TriggerAAHint", GAME_MEMBER(HudWeaponGroupScreen_TriggerAAHint)},
     {EXE_ROW(fn::script::hintSecondsCall), "auto_script", "function_54D3C0", GAME_MEMBER(function_54D3C0)},
 };
+extern "C" const x32::Fn k3a_004FDA50 = GAME_STDCALL(VehicleClassLua_GetNameOrNoUnlock); extern "C" void k3_004FDA50(x32::Cpu& c) { k3a_004FDA50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FAB40 = GAME_STDCALL(VehicleClassLua_IsHeavyCruiser); extern "C" void k3_004FAB40(x32::Cpu& c) { k3a_004FAB40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004FD7C0 = GAME_STDCALL(VehicleClassLua_GetType); extern "C" void k3_004FD7C0(x32::Cpu& c) { k3a_004FD7C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0054D3C0 = GAME_MEMBER(function_54D3C0); extern "C" void k3_0054D3C0(x32::Cpu& c) { k3a_0054D3C0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004FD8D0 = &::game::xscript4d4270e::enter_4FD8D0; extern "C" void k3_004FD8D0(x32::Cpu& c) { k3a_004FD8D0(c); }   // K3 direct target (batch 6: adapter of this module)

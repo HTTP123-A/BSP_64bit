@@ -27,23 +27,23 @@ inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, 
 inline u8* operator_new(Word a1) { return call<u8*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free_BF65AC(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00426060, game::exe::fn::other::BSP_NativeString_CopyConstruct, self, {a1}); }
 inline Object_12* RawTreeNode_Allocate18() { return callVia<Object_12*>(k3_004C26B0, game::exe::fn::other::BSP_RawTreeNode_Allocate18_004c26b0, 0); }
-inline s32 HudWarningScreen_ShowSecondText(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::hud::BSP_HudWarningScreen_ShowSecondText, self, {a1, a2, a3}); }
+inline s32 HudWarningScreen_ShowSecondText(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00682990, game::exe::fn::hud::BSP_HudWarningScreen_ShowSecondText, self, {a1, a2, a3}); }
 inline s32 LuaVariantVector_Resize(Word self, Word a1) { return callVia<s32>(k3_006B88E0, game::exe::fn::script::BSP_LuaVariantVector_Resize, self, {a1}); }
 inline s32 LuaVariantVector_PushBack(Word self, Word a1) { return callVia<s32>(k3_006EDF00, game::exe::fn::luaVariantVector::pushBack, self, {a1}); }
 inline s32 variant_construct_bool(Word self, Word a1) { return callVia<s32>(k3_00884A30, game::exe::fn::other::variant_construct_bool_00884a30, self, {a1}); }
 inline s32 variant_destruct(Word self) { return callVia<s32>(k3_00884AF0, game::exe::fn::other::variant_destruct_00884af0, self); }
-inline s32 variant_construct_string(Word self, Word a1) { return call<s32>(game::exe::fn::other::variant_construct_string_00884fc0, self, {a1}); }
-inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
+inline s32 variant_construct_string(Word self, Word a1) { return callVia<s32>(k3_00884FC0, game::exe::fn::other::variant_construct_string_00884fc0, self, {a1}); }
+inline s32 MissionLuaHost_CallNamedThreadSafe(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_00887E50, game::exe::fn::menu::callLua, self, {a1, a2, a3, a4, a5}); }
 inline Object_13* function_96BAA0() { return callVia<Object_13*>(k3_0096BAA0, game::exe::fn::other::fn_96BAA0, 0); }
 inline WarningEventRecord* WarningEventRecord_Construct(Word self, Word a1, Word a2) { return callVia<WarningEventRecord*>(k3_0096DC00, game::exe::fn::other::BSP_WarningEventRecord_Construct, self, {a1, a2}); }
-inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
-inline s32 ArchiveReader_LoadBoolSet(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet, self, edx_, {a1, a2}); }
-inline s32 function_975EA0(Word self, Word a1) { return call<s32>(game::exe::fn::other::fn_975EA0, self, {a1}); }
-inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::script::BSP_WarningChannel_Evaluate, 0, {a1, a2, a3}); }
-inline Object_17* WarningManager_ChannelIndex(Word self, Word a1) { return call<Object_17*>(game::exe::fn::mission::listenersOf, self, {a1}); }
+inline s32 ArchiveReader_LoadStringSet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00970FF0, game::exe::fn::files::BSP_ArchiveReader_LoadStringSet, self, edx_, {a1, a2}); }
+inline s32 ArchiveReader_LoadBoolSet(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_00972390, game::exe::fn::files::BSP_ArchiveReader_LoadBoolSet, self, edx_, {a1, a2}); }
+inline s32 function_975EA0(Word self, Word a1) { return callVia<s32>(k3_00975EA0, game::exe::fn::other::fn_975EA0, self, {a1}); }
+inline s32 WarningChannel_Evaluate(Word a1, Word a2, Word a3) { return callVia<s32>(k3_0097B8C0, game::exe::fn::script::BSP_WarningChannel_Evaluate, 0, {a1, a2, a3}); }
+inline Object_17* WarningManager_ChannelIndex(Word self, Word a1) { return callVia<Object_17*>(k3_00980150, game::exe::fn::mission::listenersOf, self, {a1}); }
 }
 }

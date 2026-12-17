@@ -135,7 +135,7 @@ inline s32& g_E13070 = global<s32>(game::exe::var::data::data_E13070);
 inline s32& g_E13074 = global<s32>(game::exe::var::data::data_E13074);
 inline u8& g_108D4B8 = global<u8>(game::exe::var::data::data_108D4B8);
 inline s32& g_108D4C8 = global<s32>(game::exe::var::data::data_108D4C8);
-inline HardwareVertexLayoutTree& g_108D530 = global<HardwareVertexLayoutTree>(game::exe::var::data::data_108D530);
+inline HardwareVertexLayoutTree& g_108D530 = global<HardwareVertexLayoutTree>(game::exe::var::render::vertexLayouts);
 inline String& g_108D5A8 = global<String>(game::exe::var::data::data_108D5A8);
 inline s32& g_108D5B0 = global<s32>(game::exe::var::data::data_108D5B0);
 inline String& g_108D5B4 = global<String>(game::exe::var::data::data_108D5B4);
@@ -192,53 +192,53 @@ inline s32& g_108FE88 = global<s32>(game::exe::var::render::entries);
 namespace exe {
 inline Object_27* HardwareVertexLayoutTree_AdvanceIterator(Word self) { return callVia<Object_27*>(k3_00B20DC0, game::exe::fn::render::BSP_HardwareVertexLayoutTree_AdvanceIterator, self); }
 inline s32 RendererRecords16_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B228B0, game::exe::fn::render::BSP_RendererRecords16_Reserve, self, {a1}); }
-inline s32 RendererCapabilityRecords_Resize(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_RendererCapabilityRecords_Resize, self, {a1}); }
+inline s32 RendererCapabilityRecords_Resize(Word self, Word a1) { return callVia<s32>(k3_00B23120, game::exe::fn::render::BSP_RendererCapabilityRecords_Resize, self, {a1}); }
 inline s32 D3D9Renderer_CaptureDefaultSurfaces(Word self) { return callVia<s32>(k3_00B238D0, game::exe::fn::render::BSP_D3D9Renderer_CaptureDefaultSurfaces, self); }
-inline s32 D3D9Renderer_SetRenderStateCached(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::d3D9Renderer::setRenderStateCached, self, {a1, a2}); }
-inline s32 D3D9Renderer_SetStreamFrequencyCached(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_SetStreamFrequencyCached, self, {a1, a2}); }
+inline s32 D3D9Renderer_SetRenderStateCached(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B24460, game::exe::fn::d3D9Renderer::setRenderStateCached, self, {a1, a2}); }
+inline s32 D3D9Renderer_SetStreamFrequencyCached(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B24A40, game::exe::fn::render::BSP_D3D9Renderer_SetStreamFrequencyCached, self, {a1, a2}); }
 inline s32 RendererCapabilityRecords_CopyAssign(Word self, Word a1) { return callVia<s32>(k3_00B25E60, game::exe::fn::render::BSP_RendererCapabilityRecords_CopyAssign, self, {a1}); }
 inline s32 HardwareLayoutPair_Copy(Word self, Word a1) { return callVia<s32>(k3_00B25EF0, game::exe::fn::other::BSP_HardwareLayoutPair_Copy, self, {a1}); }
 inline s32 RendererCapabilityDwords_Resize(Word self, Word a1) { return callVia<s32>(k3_00B260B0, game::exe::fn::render::BSP_RendererCapabilityDwords_Resize, self, {a1}); }
 inline s32 D3D9Renderer_InitializeDefaultStates(Word self) { return callVia<s32>(k3_00B26170, game::exe::fn::render::BSP_D3D9Renderer_InitializeDefaultStates, self); }
-inline s32 HardwareLayoutTree_Find(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_HardwareLayoutTree_Find, self, {a1, a2}); }
+inline s32 HardwareLayoutTree_Find(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B28220, game::exe::fn::other::BSP_HardwareLayoutTree_Find, self, {a1, a2}); }
 inline s32 HardwareLayoutPair_Construct(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B282B0, game::exe::fn::other::BSP_HardwareLayoutPair_Construct, self, {a1, a2}); }
 inline s32 D3D9Renderer_RecreateDevice(Word self) { return callVia<s32>(k3_00B29670, game::exe::fn::render::recreate, self); }
 inline s32 RendererCapabilityHeaders_Reserve(Word self, Word a1) { return callVia<s32>(k3_00B29D40, game::exe::fn::render::BSP_RendererCapabilityHeaders_Reserve, self, {a1}); }
-inline s32 D3D9Renderer_ProcessDeviceReset(Word self) { return call<s32>(game::exe::fn::render::checkCard, self); }
+inline s32 D3D9Renderer_ProcessDeviceReset(Word self) { return callVia<s32>(k3_00B2ABD0, game::exe::fn::render::checkCard, self); }
 inline s32 RendererCapabilityHeaders_Resize(Word self, Word a1) { return callVia<s32>(k3_00B2AE20, game::exe::fn::render::BSP_RendererCapabilityHeaders_Resize, self, {a1}); }
-inline s32 D3D9Renderer_EndFrameAndPresent(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_D3D9Renderer_EndFrameAndPresent, self, {a1}); }
-inline Object_27* HardwareVertexLayoutTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return call<Object_27*>(game::exe::fn::render::BSP_HardwareVertexLayoutTree_EraseIterator, self, {a1, a2, a3}); }
+inline s32 D3D9Renderer_EndFrameAndPresent(Word self, Word a1) { return callVia<s32>(k3_00B2D8E0, game::exe::fn::render::BSP_D3D9Renderer_EndFrameAndPresent, self, {a1}); }
+inline Object_27* HardwareVertexLayoutTree_EraseIterator(Word self, Word a1, Word a2, Word a3) { return callVia<Object_27*>(k3_00B2EF00, game::exe::fn::render::BSP_HardwareVertexLayoutTree_EraseIterator, self, {a1, a2, a3}); }
 inline s32 HardwareLayoutTree_InsertPair(Word self, Word a1, Word a2) { return callVia<s32>(k3_00B2F540, game::exe::fn::other::BSP_HardwareLayoutTree_InsertPair, self, {a1, a2}); }
 inline s32 RendererCapabilities_Destroy(Word self, Word ebx_) { return callWith<s32>(game::exe::fn::render::BSP_RendererCapabilities_Destroy, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
 inline u8 Renderer_EnterOptionalGuard(Word self) { return callVia<u8>(k3_00B33AD0, game::exe::fn::renderer::enterOptionalGuard, self); }
-inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return call<s32>(game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
-inline s32 ShaderConstants_GatherAndUploadSystemPrefix(Word self, Word edx_) { return callRegisters<s32>(game::exe::fn::shaderConstants::gatherAndUploadSystemPrefix, self, edx_); }
-inline s32 VertexDeclaration_GetElementCount(Word self) { return call<s32>(game::exe::fn::scene::elements, self); }
+inline s32 Renderer_LeaveOptionalGuard(Word self, Word a1) { return callVia<s32>(k3_00B33B00, game::exe::fn::renderer::leaveOptionalGuard, self, {a1}); }
+inline s32 ShaderConstants_GatherAndUploadSystemPrefix(Word self, Word edx_) { return callRegistersVia<s32>(k3_00B46A70, game::exe::fn::shaderConstants::gatherAndUploadSystemPrefix, self, edx_); }
+inline s32 VertexDeclaration_GetElementCount(Word self) { return callVia<s32>(k3_00B47900, game::exe::fn::scene::elements, self); }
 inline s32 VertexDeclaration_AppendElement(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00B48330, game::exe::fn::render::BSP_VertexDeclaration_AppendElement, self, {a1, a2, a3}); }
-inline VertexDeclaration* NativeVertexDeclaration_AllocateRawSlot() { return call<VertexDeclaration*>(game::exe::fn::render::BSP_NativeVertexDeclaration_AllocateRawSlot, 0); }
+inline VertexDeclaration* NativeVertexDeclaration_AllocateRawSlot() { return callVia<VertexDeclaration*>(k3_00B488C0, game::exe::fn::render::BSP_NativeVertexDeclaration_AllocateRawSlot, 0); }
 inline VertexDeclaration* VertexDeclaration_Construct(Word self) { return callVia<VertexDeclaration*>(k3_00B48AF0, game::exe::fn::render::BSP_VertexDeclaration_Construct, self); }
-inline D3D9VertexBuffer* NativePhysicalIndexPool_AcquireSlot() { return call<D3D9VertexBuffer*>(game::exe::fn::other::BSP_NativePhysicalIndexPool_AcquireSlot, 0); }
-inline D3D9VertexBuffer* NativePhysicalVertexPool_AcquireSlot() { return call<D3D9VertexBuffer*>(game::exe::fn::render::BSP_NativePhysicalVertexPool_AcquireSlot, 0); }
-inline Object_12* D3D9IndexBuffer_Construct(Word self) { return call<Object_12*>(game::exe::fn::render::BSP_D3D9IndexBuffer_Construct, self); }
-inline Object_11* D3D9VertexBuffer_Construct(Word self) { return call<Object_11*>(game::exe::fn::render::BSP_D3D9VertexBuffer_Construct, self); }
-inline GeneratedModel* D3D9Renderer_CreateGeneratedModel(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5) { return callRegisters<GeneratedModel*>(game::exe::fn::render::BSP_D3D9Renderer_CreateGeneratedModel, self, edx_, {a1, a2, a3, a4, a5}); }
-inline s32 RenderEntry_Initialize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return call<s32>(game::exe::fn::render::BSP_RenderEntry_Initialize, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
-inline D3D9VertexLayout* HardwareVertexLayout_AllocatePooledStorage() { return call<D3D9VertexLayout*>(game::exe::fn::render::BSP_HardwareVertexLayout_AllocatePooledStorage, 0); }
+inline D3D9VertexBuffer* NativePhysicalIndexPool_AcquireSlot() { return callVia<D3D9VertexBuffer*>(k3_00B4B350, game::exe::fn::other::BSP_NativePhysicalIndexPool_AcquireSlot, 0); }
+inline D3D9VertexBuffer* NativePhysicalVertexPool_AcquireSlot() { return callVia<D3D9VertexBuffer*>(k3_00B4B360, game::exe::fn::render::BSP_NativePhysicalVertexPool_AcquireSlot, 0); }
+inline Object_12* D3D9IndexBuffer_Construct(Word self) { return callVia<Object_12*>(k3_00B4BB60, game::exe::fn::render::BSP_D3D9IndexBuffer_Construct, self); }
+inline Object_11* D3D9VertexBuffer_Construct(Word self) { return callVia<Object_11*>(k3_00B4BBB0, game::exe::fn::render::BSP_D3D9VertexBuffer_Construct, self); }
+inline GeneratedModel* D3D9Renderer_CreateGeneratedModel(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4, Word a5) { return callRegistersVia<GeneratedModel*>(k3_00B4C700, game::exe::fn::render::BSP_D3D9Renderer_CreateGeneratedModel, self, edx_, {a1, a2, a3, a4, a5}); }
+inline s32 RenderEntry_Initialize(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8) { return callVia<s32>(k3_00B51A20, game::exe::fn::render::BSP_RenderEntry_Initialize, self, {a1, a2, a3, a4, a5, a6, a7, a8}); }
+inline D3D9VertexLayout* HardwareVertexLayout_AllocatePooledStorage() { return callVia<D3D9VertexLayout*>(k3_00B606F0, game::exe::fn::render::BSP_HardwareVertexLayout_AllocatePooledStorage, 0); }
 inline D3D9VertexLayout* D3D9VertexLayout_ConstructFromStreams(Word self, Word a1) { return callVia<D3D9VertexLayout*>(k3_00B60CB0, game::exe::fn::render::BSP_D3D9VertexLayout_ConstructFromStreams, self, {a1}); }
-inline Object_15* Geometry_GetVertexStream(Word self, Word a1) { return call<Object_15*>(game::exe::fn::effects::vertexStream, self, {a1}); }
-inline Object_17* MeshObject_GetElement(Word self, Word a1) { return call<Object_17*>(game::exe::fn::effects::part, self, {a1}); }
-inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return call<Geometry*>(game::exe::fn::effects::geometry, self, {a1}); }
+inline Object_15* Geometry_GetVertexStream(Word self, Word a1) { return callVia<Object_15*>(k3_00B73260, game::exe::fn::effects::vertexStream, self, {a1}); }
+inline Object_17* MeshObject_GetElement(Word self, Word a1) { return callVia<Object_17*>(k3_00B732C0, game::exe::fn::effects::part, self, {a1}); }
+inline Geometry* GeneratedModel_GetGeometry(Word self, Word a1) { return callVia<Geometry*>(k3_00B74640, game::exe::fn::effects::geometry, self, {a1}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
 inline s32 operator_new(Word a1) { return call<s32>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
 inline s32 function_1252783(Word self, Word a1) { return call<s32>(0x1252783, self, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
 inline s32 NativeString_AssignCString(Word self, Word a1) { return callVia<s32>(k3_0041E350, game::exe::fn::other::BSP_NativeString_AssignCString, self, {a1}); }
 inline s32 NativeString_Assign(Word self, Word a1) { return callVia<s32>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
 inline bool NativeString_EqualsCStringInsensitive(Word self, Word a1) { return callVia<bool>(k3_00425850, game::exe::fn::nativeString::equalsCStringInsensitive, self, {a1}); }
-inline Object_22* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<Object_22*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline Object_22* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<Object_22*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 }
 }

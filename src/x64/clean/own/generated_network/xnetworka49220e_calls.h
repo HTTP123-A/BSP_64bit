@@ -22,9 +22,9 @@ inline s32 XLiveVoice_ApplyTalkerPriority(Word self, Word a1) { return callVia<s
 inline s32 XLiveVoice_Shutdown(Word self) { return callVia<s32>(k3_00A49270, game::exe::fn::sound::BSP_XLiveVoice_Shutdown, self); }
 inline s32 XLiveVoice_RegisterActiveLocalTalker(Word self) { return callVia<s32>(k3_00A492D0, game::exe::fn::sound::BSP_XLiveVoice_RegisterActiveLocalTalker, self); }
 inline s32 XLiveVoice_FindRemoteTalker(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A49340, game::exe::fn::sound::BSP_XLiveVoice_FindRemoteTalker, self, {a1, a2, a3}); }
-inline s32 XNotifyGetNext(Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::XNotifyGetNext, 0, {a1, a2, a3, a4}); }
-inline s32 XNotifyCreateListener(Word a1, Word a2) { return call<s32>(game::exe::fn::other::XNotifyCreateListener, 0, {a1, a2}); }
-inline s32 XHVCreateEngine(Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::planes::XHVCreateEngine, 0, {a1, a2, a3}); }
+inline s32 XNotifyGetNext(Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00A4D5AE, game::exe::fn::other::XNotifyGetNext, 0, {a1, a2, a3, a4}); }
+inline s32 XNotifyCreateListener(Word a1, Word a2) { return callVia<s32>(k3_00A4D5B4, game::exe::fn::other::XNotifyCreateListener, 0, {a1, a2}); }
+inline s32 XHVCreateEngine(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00A4D5F0, game::exe::fn::planes::XHVCreateEngine, 0, {a1, a2, a3}); }
 inline s32 Platform_GetWindow_Provisional(Word self) { return callVia<s32>(k3_00BEC230, game::exe::fn::application::window, self); }
 inline Object_2* operator_new(Word a1) { return call<Object_2*>(game::exe::fn::memory::takeBytes, 0, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }

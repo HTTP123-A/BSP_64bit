@@ -28,24 +28,24 @@ constexpr u32 kText_oceannormalmap04_tga = game::exe::var::text::oceannormalmap0
 inline Ref<Object_7>& g_E19900 = global<Ref<Object_7>>(game::exe::var::mission::awards);
 inline Ref<Object_14>& g_F8D394 = global<Ref<Object_14>>(game::exe::var::mission::renderer);
 namespace exe {
-inline Object_6* GUI_ResolveTextureAndAtlasUV(Word a1, Word a2, Word a3, Word a4) { return call<Object_6*>(game::exe::fn::gui::textureOf, 0, {a1, a2, a3, a4}); }
+inline Object_6* GUI_ResolveTextureAndAtlasUV(Word a1, Word a2, Word a3, Word a4) { return callVia<Object_6*>(k3_00AA2660, game::exe::fn::gui::textureOf, 0, {a1, a2, a3, a4}); }
 inline s32 GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
 inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
-inline s32 stricmp(Word a1, Word a2) { return call<s32>(game::exe::fn::other::stricmp, 0, {a1, a2}); }
-inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
-inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
-inline Object_13* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return call<Object_13*>(game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
+inline s32 stricmp(Word a1, Word a2) { return callVia<s32>(k3_00BF7FBF, game::exe::fn::other::stricmp, 0, {a1, a2}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return callVia<SizedStoragePool*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return callVia<s32>(k3_0041DD40, game::exe::fn::other::BSP_NativeString_Resize, self, {a1, a2}); }
+inline Object_13* NativeString_Substring(Word self, Word a1, Word a2, Word a3) { return callVia<Object_13*>(k3_00469840, game::exe::fn::other::BSP_NativeString_Substring, self, {a1, a2, a3}); }
 inline GuiManager* GuiManager_GetOrCreate(Word self) { return callVia<GuiManager*>(k3_004C12B0, game::exe::fn::gui::managerOf, self); }
 inline s32 FrontEndScreen_Register(Word self) { return callVia<s32>(k3_004F71D0, game::exe::fn::weaponGroups::beginScreen, self); }
 inline s32 TacticalLibraryEntry_Destruct(Word self) { return callVia<s32>(k3_004FD1D0, game::exe::fn::other::BSP_TacticalLibraryEntry_Destruct, self); }
-inline s32 TacticalLibraryPreview_SetupEnvironment(Word self) { return call<s32>(game::exe::fn::other::BSP_TacticalLibraryPreview_SetupEnvironment, self); }
-inline s32 TacticalLibraryScreen_LoadClassTables(Word self) { return call<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_LoadClassTables, self); }
+inline s32 TacticalLibraryPreview_SetupEnvironment(Word self) { return callVia<s32>(k3_00502480, game::exe::fn::other::BSP_TacticalLibraryPreview_SetupEnvironment, self); }
+inline s32 TacticalLibraryScreen_LoadClassTables(Word self) { return callVia<s32>(k3_00504130, game::exe::fn::other::BSP_TacticalLibraryScreen_LoadClassTables, self); }
 inline s32 function_50AD00(Word self, Word a1) { return callVia<s32>(k3_0050AD00, game::exe::fn::other::fn_50AD00, self, {a1}); }
-inline s32 TacticalLibraryScreen_LoadPowerUpLib(Word self) { return call<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_LoadPowerUpLib, self); }
-inline s32 TacticalLibraryScreen_LoadNoseArt(Word self) { return call<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_LoadNoseArt, self); }
+inline s32 TacticalLibraryScreen_LoadPowerUpLib(Word self) { return callVia<s32>(k3_0050B8E0, game::exe::fn::other::BSP_TacticalLibraryScreen_LoadPowerUpLib, self); }
+inline s32 TacticalLibraryScreen_LoadNoseArt(Word self) { return callVia<s32>(k3_0050BF00, game::exe::fn::other::BSP_TacticalLibraryScreen_LoadNoseArt, self); }
 inline s32 TacticalLibraryScreen_LoadMovieList(Word self) { return callVia<s32>(k3_0050C300, game::exe::fn::other::BSP_TacticalLibraryScreen_LoadMovieList, self); }
-inline s32 TacticalLibraryScreen_LoadTutorialLib(Word self) { return call<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_LoadTutorialLib, self); }
-inline s32 TacticalLibraryScreen_LoadUnitLib(Word self) { return call<s32>(game::exe::fn::other::BSP_TacticalLibraryScreen_LoadUnitLib, self); }
+inline s32 TacticalLibraryScreen_LoadTutorialLib(Word self) { return callVia<s32>(k3_0050C760, game::exe::fn::other::BSP_TacticalLibraryScreen_LoadTutorialLib, self); }
+inline s32 TacticalLibraryScreen_LoadUnitLib(Word self) { return callVia<s32>(k3_0050CE70, game::exe::fn::other::BSP_TacticalLibraryScreen_LoadUnitLib, self); }
 inline Object_10* AwardTable_FindRecord(Word self, Word a1) { return callVia<Object_10*>(k3_0050FC30, game::exe::fn::mission::findAward, self, {a1}); }
 }
 }

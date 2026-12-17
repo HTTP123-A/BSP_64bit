@@ -317,3 +317,4 @@ extern "C" const x32::Fn k3a_006D2190 = GAME_REGISTERS(ScenePosition_FromNamedEn
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_006AC260 = &::game::xscene696340e::enter_6AC260; extern "C" void k3_006AC260(x32::Cpu& c) { k3a_006AC260(c); }   // K3 direct target (batch 6: adapter of this module)

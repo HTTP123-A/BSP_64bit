@@ -1,6 +1,7 @@
 // xmenu43df90b_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu43df90b_calls.h"
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenu43df90b {
@@ -50,3 +51,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0043DF90 = &::game::xmenu43df90b::enter_43DF90; extern "C" void k3_0043DF90(x32::Cpu& c) { k3a_0043DF90(c); }   // K3 direct target (batch 6: adapter of this module)

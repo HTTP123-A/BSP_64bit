@@ -293,6 +293,7 @@ x32::Rep rows[] = {
     ROW(0xB3CF60, "cubeKind", GAME_STDCALL(constantValue<1>))
     ROW(0xB3D080, "volumeKind", GAME_STDCALL(constantValue<2>))
 };
+extern "C" const x32::Fn k3a_00B3CFA0 = (GAME_MEMBER(constructVolume)); extern "C" void k3_00B3CFA0(x32::Cpu& c) { k3a_00B3CFA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B33E40 = (GAME_MEMBER(nameOf)); extern "C" void k3_00B33E40(x32::Cpu& c) { k3a_00B33E40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B33E50 = (GAME_MEMBER(numberAt<0x14>)); extern "C" void k3_00B33E50(x32::Cpu& c) { k3a_00B33E50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B33F50 = (GAME_MEMBER(endBase)); extern "C" void k3_00B33F50(x32::Cpu& c) { k3a_00B33F50(c); }   // K3 direct target

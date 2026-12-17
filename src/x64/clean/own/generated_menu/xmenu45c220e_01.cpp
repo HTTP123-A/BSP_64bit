@@ -665,3 +665,4 @@ extern "C" const x32::Fn k3a_0045D930 = GAME_MEMBER(CutscenePlayer_Destruct); ex
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_0045DB40 = &::game::xmenu45c220e::enter_45DB40; extern "C" void k3_0045DB40(x32::Cpu& c) { k3a_0045DB40(c); }   // K3 direct target (batch 6: adapter of this module)

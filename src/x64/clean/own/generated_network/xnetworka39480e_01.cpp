@@ -311,6 +311,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::cNetworkClient_ResolvePacketSource), "auto_network", "cNetworkClient_ResolvePacketSource", GAME_MEMBER(cNetworkClient_ResolvePacketSource)},
     {EXE_ROW(fn::network::BSP_NetworkClient_Connect), "auto_network", "NetworkClient_Connect", GAME_MEMBER(NetworkClient_Connect)},
 };
+extern "C" const x32::Fn k3a_00A39900 = GAME_MEMBER(cNetworkClient_EnumerateLanServers); extern "C" void k3_00A39900(x32::Cpu& c) { k3a_00A39900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39480 = GAME_MEMBER(cNetworkConsole_RegisterKey); extern "C" void k3_00A39480(x32::Cpu& c) { k3a_00A39480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A394C0 = GAME_MEMBER(cNetworkConsole_UnregisterKey); extern "C" void k3_00A394C0(x32::Cpu& c) { k3a_00A394C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A39570 = GAME_MEMBER(cNetworkClient_Construct); extern "C" void k3_00A39570(x32::Cpu& c) { k3a_00A39570(c); }   // K3 direct target
@@ -323,3 +324,4 @@ extern "C" const x32::Fn k3a_00A39B80 = GAME_MEMBER(NetworkClient_Connect); exte
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_00A397D0 = &::game::xnetworka39480e::enter_A397D0; extern "C" void k3_00A397D0(x32::Cpu& c) { k3a_00A397D0(c); }   // K3 direct target (batch 6: adapter of this module)

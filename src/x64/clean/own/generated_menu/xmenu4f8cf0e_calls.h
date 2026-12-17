@@ -18,7 +18,7 @@ inline float& g_E18D5C = global<float>(game::exe::var::data::data_E18D5C);
 inline u8& g_E18D60 = global<u8>(game::exe::var::data::data_E18D60);
 namespace exe {
 inline GuiWidget* GuiManager_LoadPage(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<GuiWidget*>(game::exe::fn::weaponGroups::loadPage, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
-inline Object_5* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<Object_5*>(game::exe::fn::widget::findChild, self, {a1, a2}); }
+inline Object_5* GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return callVia<Object_5*>(k3_00AA7E00, game::exe::fn::widget::findChild, self, {a1, a2}); }
 inline s32 exception(Word self, Word a1) { return call<s32>(game::exe::fn::other::exception, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 throwException(Word a1, Word a2) { return call<s32>(game::exe::fn::other::fn_BF6885, 0, {a1, a2}); }

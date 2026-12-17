@@ -18,11 +18,11 @@ inline Ref<Object_12>& g_F89A54 = global<Ref<Object_12>>(game::exe::var::data::f
 inline s32& g_F89A60 = global<s32>(game::exe::var::planes::highNumbers);
 inline Ref<Object_11>& g_F89AA8 = global<Ref<Object_11>>(game::exe::var::data::secondUnitTable);
 namespace exe {
-inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return call<s32>(game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
+inline s32 Matrix_Copy4x4X87(Word self, Word a1) { return callVia<s32>(k3_004134F0, game::exe::fn::other::BSP_Matrix_Copy4x4X87, self, {a1}); }
 inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(game::exe::fn::entity::refreshWorld, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
-inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::matrix::extractNormalizedBasisAngles, self, edx_, {a1, a2}); }
-inline s32 Projectile_BindOwner(Word self, Word a1) { return call<s32>(game::exe::fn::shot::setOwner, self, {a1}); }
-inline Ref<Object_5>* BulletClass_AcquireAndFinalise(Word self, Word edx_) { return callRegisters<Ref<Object_5>*>(game::exe::fn::shot::classOf, self, edx_); }
+inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0042D2E0, game::exe::fn::matrix::extractNormalizedBasisAngles, self, edx_, {a1, a2}); }
+inline s32 Projectile_BindOwner(Word self, Word a1) { return callVia<s32>(k3_006E6BB0, game::exe::fn::shot::setOwner, self, {a1}); }
+inline Ref<Object_5>* BulletClass_AcquireAndFinalise(Word self, Word edx_) { return callRegistersVia<Ref<Object_5>*>(k3_006EAFE0, game::exe::fn::shot::classOf, self, edx_); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 Transform_SetIdentity(Word self, Word a1) { return callVia<s32>(k3_0075B500, game::exe::fn::other::BSP_Transform_SetIdentity_0075b500, self, {a1}); }
 inline s32 SimObject_RunFixedSteps_Provisional(Word self, Word a1) { return callVia<s32>(k3_008746A0, game::exe::fn::shot::runSteps, self, {a1}); }

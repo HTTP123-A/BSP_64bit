@@ -50,22 +50,22 @@ inline Ref<Object_6>& g_E188A8 = global<Ref<Object_6>>(game::exe::var::theGame);
 inline Ref<Object_9>& g_E188D8 = global<Ref<Object_9>>(game::exe::var::playerObject);
 namespace exe {
 inline bool function_B0CF20() { return call<bool>(game::exe::fn::other::fn_B0CF20, 0); }
-inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return call<s32>(game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word a1, Word a2, Word a3) { return callVia<s32>(k3_00BD1510, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, self, {a1, a2, a3}); }
 inline s32 DebugFeatureOwner_GetProfileCount(Word self) { return call<s32>(game::exe::fn::other::BSP_DebugFeatureOwner_GetProfileCount, self); }
 inline Object_8* DebugFeatureOwner_CopySelectedProfileName(Word self, Word a1) { return callVia<Object_8*>(k3_00BE8CA0, game::exe::fn::other::BSP_DebugFeatureOwner_CopySelectedProfileName, self, {a1}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
-inline char* SizedStoragePool_GetSingleton(Word self) { return call<char*>(game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
+inline char* SizedStoragePool_GetSingleton(Word self) { return callVia<char*>(k3_00419CC0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, self); }
 inline String* NativeString_Assign(Word self, Word a1) { return callVia<String*>(k3_0041E870, game::exe::fn::other::BSP_NativeString_Assign, self, {a1}); }
-inline Object_12* NativeString_FromInt(Word self, Word a1) { return call<Object_12*>(game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
-inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
+inline Object_12* NativeString_FromInt(Word self, Word a1) { return callVia<Object_12*>(k3_004260B0, game::exe::fn::other::BSP_NativeString_FromInt, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return callVia<String*>(k3_004261A0, game::exe::fn::other::BSP_NativeString_Concat, self, {a1, a2}); }
 inline s32 NativeStringVector_Resize(Word self, Word a1) { return callVia<s32>(k3_00427110, game::exe::fn::stringArray::resize, self, {a1}); }
 inline String* NativeString_ConstructPrefixedHeader(Word self, Word edx_, Word ebx_, Word a1) { return callWith<String*>(game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {a1}); }
 inline s32 NativeStringVector_Append(Word self, Word a1) { return callVia<s32>(k3_004CDC20, game::exe::fn::stringArray::append, self, {a1}); }
 inline DebugFeatureOwner* DebugFeatureOwner_GetSingleton(Word self) { return callVia<DebugFeatureOwner*>(k3_0051F460, game::exe::fn::app::BSP_DebugFeatureOwner_GetSingleton, self); }
-inline Object_5* DebugRenderFlags_GetSingleton(Word self) { return call<Object_5*>(game::exe::fn::hotScene::makeDebugOptions, self); }
-inline Object_10* Singleton00E19AAC_GetOrCreate(Word self) { return call<Object_10*>(game::exe::fn::app::BSP_Singleton00E19AAC_GetOrCreate, self); }
-inline Object_11* ModelEffectOptions_GetSingleton(Word self) { return call<Object_11*>(game::exe::fn::effects::modelOptions, self); }
-inline s32 DebugTextList_SetLines(Word self, Word a1, Word a2) { return call<s32>(game::exe::fn::hud::BSP_DebugTextList_SetLines, self, {a1, a2}); }
-inline s32 function_923080(Word self) { return call<s32>(game::exe::fn::menu::fn_923080, self); }
+inline Object_5* DebugRenderFlags_GetSingleton(Word self) { return callVia<Object_5*>(k3_0051F520, game::exe::fn::hotScene::makeDebugOptions, self); }
+inline Object_10* Singleton00E19AAC_GetOrCreate(Word self) { return callVia<Object_10*>(k3_0051F5E0, game::exe::fn::app::BSP_Singleton00E19AAC_GetOrCreate, self); }
+inline Object_11* ModelEffectOptions_GetSingleton(Word self) { return callVia<Object_11*>(k3_0051F6B0, game::exe::fn::effects::modelOptions, self); }
+inline s32 DebugTextList_SetLines(Word self, Word a1, Word a2) { return callVia<s32>(k3_00544540, game::exe::fn::hud::BSP_DebugTextList_SetLines, self, {a1, a2}); }
+inline s32 function_923080(Word self) { return callVia<s32>(k3_00923080, game::exe::fn::menu::fn_923080, self); }
 }
 }

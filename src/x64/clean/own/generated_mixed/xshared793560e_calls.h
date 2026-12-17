@@ -18,7 +18,7 @@ namespace exe {
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
 inline s32 free_BF6989(Word a1) { return call<s32>(game::exe::fn::crt::free, 0, {a1}); }
 inline s32 TargetObserver_Destruct(Word self) { return callVia<s32>(k3_0042BCA0, game::exe::fn::ai::BSP_TargetObserver_Destruct, self); }
-inline s32 UnitOwnerEntity_Destruct(Word self) { return call<s32>(game::exe::fn::other::BSP_UnitOwnerEntity_Destruct, self); }
+inline s32 UnitOwnerEntity_Destruct(Word self) { return callVia<s32>(k3_0077E380, game::exe::fn::other::BSP_UnitOwnerEntity_Destruct, self); }
 inline s32 HudMovieCamera_Destruct(Word self) { return callVia<s32>(k3_0079A260, game::exe::fn::camera::BSP_HudMovieCamera_Destruct, self); }
 inline s32 Point3PtrArray_Destruct(Word self) { return callVia<s32>(k3_007B1A80, game::exe::fn::point3PtrArray::destruct, self); }
 }

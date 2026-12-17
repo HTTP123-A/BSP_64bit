@@ -24,19 +24,19 @@ inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return call
 inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return callVia<s32>(k3_00428D10, game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword, self, {a1, a2}); }
 inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return callVia<s32>(k3_00428D70, game::exe::fn::other::BSP_BitCursor_ReadBoolean, self, {a1}); }
 inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return callVia<s32>(k3_004293F0, game::exe::fn::reader::float32, self, {a1, a2, a3, a4, a5}); }
-inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(game::exe::fn::matrix::extractNormalizedBasisAngles, self, edx_, {a1, a2}); }
-inline Object_16* GameTuning_GetSingleton(Word self) { return call<Object_16*>(game::exe::fn::settings::tuning, self); }
+inline s32 Matrix_ExtractNormalizedBasisAngles(Word self, Word edx_, Word a1, Word a2) { return callRegistersVia<s32>(k3_0042D2E0, game::exe::fn::matrix::extractNormalizedBasisAngles, self, edx_, {a1, a2}); }
+inline Object_16* GameTuning_GetSingleton(Word self) { return callVia<Object_16*>(k3_0042E740, game::exe::fn::settings::tuning, self); }
 inline s32 CommandTargetDescriptor_Init(Word self) { return callVia<s32>(k3_00721070, game::exe::fn::ai::BSP_CommandTargetDescriptor_Init, self); }
 inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return callVia<s32>(k3_0075B430, game::exe::fn::message::construct, self, {a1}); }
 inline s32 SessionMessage_ReadExtendedHeader(Word self, Word a1) { return callVia<s32>(k3_0075B4C0, game::exe::fn::message::readHeader, self, {a1}); }
 inline s32 NetEntityCreateMessage_Destruct(Word self) { return callVia<s32>(k3_007668E0, game::exe::fn::other::BSP_NetEntityCreateMessage_Destruct, self); }
 inline s32 NetEntityCreateMessage_ConstructForRead(Word self) { return callVia<s32>(k3_00766F60, game::exe::fn::other::BSP_NetEntityCreateMessage_ConstructForRead, self); }
-inline s32 NetEntityCreateMessage_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(game::exe::fn::other::BSP_NetEntityCreateMessage_Construct, self, {a1, a2, a3, a4}); }
+inline s32 NetEntityCreateMessage_Construct(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_00766FC0, game::exe::fn::other::BSP_NetEntityCreateMessage_Construct, self, {a1, a2, a3, a4}); }
 inline s32 Session_SendMessageToHost(Word self, Word a1) { return callVia<s32>(k3_00779F90, game::exe::fn::network::BSP_Session_SendMessageToHost, self, {a1}); }
 inline s32 PlaneStateRecord_Copy(Word self, Word a1) { return callVia<s32>(k3_007BAA80, game::exe::fn::planes::BSP_PlaneStateRecord_Copy, self, {a1}); }
-inline SessionMessage* SessionMessage_PLANE_SYNC_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23, Word a24, Word a25) { return call<SessionMessage*>(game::exe::fn::planes::BSP_SessionMessage_PLANE_SYNC_Construct, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25}); }
+inline SessionMessage* SessionMessage_PLANE_SYNC_Construct(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6, Word a7, Word a8, Word a9, Word a10, Word a11, Word a12, Word a13, Word a14, Word a15, Word a16, Word a17, Word a18, Word a19, Word a20, Word a21, Word a22, Word a23, Word a24, Word a25) { return callVia<SessionMessage*>(k3_007BDD30, game::exe::fn::planes::BSP_SessionMessage_PLANE_SYNC_Construct, self, {a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25}); }
 inline Object_10* PlaneStateRecord_GetOrCreate(Word a1) { return callVia<Object_10*>(k3_007C2810, game::exe::fn::planes::recordOf, 0, {a1}); }
 inline u8 function_7D7A80(Word self) { return callVia<u8>(k3_007D7A80, game::exe::fn::shared::fn_7D7A80, self); }
-inline s32 PlaneFlightController_WriteStateRecord(Word self, Word a1) { return call<s32>(game::exe::fn::render::BSP_PlaneFlightController_WriteStateRecord, self, {a1}); }
+inline s32 PlaneFlightController_WriteStateRecord(Word self, Word a1) { return callVia<s32>(k3_007D8330, game::exe::fn::render::BSP_PlaneFlightController_WriteStateRecord, self, {a1}); }
 }
 }

@@ -416,6 +416,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderConstant_GetRegisterIndex), "lanec_scene", "ShaderConstant_GetRegisterIndex", GAME_MEMBER(ShaderConstant_GetRegisterIndex)},
     {EXE_ROW(fn::planes::BSP_PlaneSet_GetFlags), "lanec_scene", "PlaneSet_GetFlags", GAME_MEMBER(PlaneSet_GetFlags)},
 };
+extern "C" const x32::Fn k3a_00B1F730 = GAME_MEMBER(Viewport_GetOrigin); extern "C" void k3_00B1F730(x32::Cpu& c) { k3a_00B1F730(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1F740 = GAME_MEMBER(Viewport_GetSize); extern "C" void k3_00B1F740(x32::Cpu& c) { k3a_00B1F740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B556B0 = GAME_MEMBER(InstanceGenerator_GetInstanceDeclaration); extern "C" void k3_00B556B0(x32::Cpu& c) { k3a_00B556B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B5B870 = GAME_MEMBER(ShaderConstant_GetRegisterIndex); extern "C" void k3_00B5B870(x32::Cpu& c) { k3a_00B5B870(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041C7B0 = GAME_REGISTERS(STL_Vector12_UninitializedFillLoop); extern "C" void k3_0041C7B0(x32::Cpu& c) { k3a_0041C7B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00484620 = GAME_MEMBER(EffectReference_AdoptWithoutRetain); extern "C" void k3_00484620(x32::Cpu& c) { k3a_00484620(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4B2E0 = GAME_MEMBER(PointerArray_RemoveSwapLast); extern "C" void k3_00B4B2E0(x32::Cpu& c) { k3a_00B4B2E0(c); }   // K3 direct target

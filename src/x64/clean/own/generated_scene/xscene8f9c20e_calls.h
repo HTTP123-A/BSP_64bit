@@ -16,6 +16,6 @@ inline s32 STL_RefPtrVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a
 inline s32 STL_RefPtrVector_InsertN_8FA740(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_008FA740, game::exe::fn::other::STL_RefPtrVector_InsertN_008FA740, self, {a1, a2, a3, a4}); }
 inline s32 STL_RefPtrVector_InsertN_8FAA00(Word self, Word a1, Word a2, Word a3, Word a4) { return callVia<s32>(k3_008FAA00, game::exe::fn::other::STL_RefPtrVector_InsertN_008FAA00, self, {a1, a2, a3, a4}); }
 inline s32 SceneNode_DestroySubtree(Word self) { return callVia<s32>(k3_009035E0, game::exe::fn::other::BSP_SceneNode_DestroySubtree, self); }
-inline bool World_GroundHeightAt(Word self, Word a1, Word a2) { return call<bool>(game::exe::fn::planes::groundHeight, self, {a1, a2}); }
+inline bool World_GroundHeightAt(Word self, Word a1, Word a2) { return callVia<bool>(k3_00903860, game::exe::fn::planes::groundHeight, self, {a1, a2}); }
 }
 }

@@ -838,7 +838,10 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::planes::BSP_HudPilotScreen_Update), "auto_menu", "HudPilotScreen_Update", enter_519BB0},
     {EXE_ROW(fn::other::BSP_BriefingScreen_CountPages), "auto_menu", "BriefingScreen_CountPages", GAME_MEMBER(BriefingScreen_CountPages)},
 };
+extern "C" const x32::Fn k3a_00518250 = GAME_MEMBER(FrontEndFrame_SelectLayoutSet); extern "C" void k3_00518250(x32::Cpu& c) { k3a_00518250(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0051A590 = GAME_MEMBER(BriefingScreen_CountPages); extern "C" void k3_0051A590(x32::Cpu& c) { k3a_0051A590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00518B90 = GAME_MEMBER(FrontEndFrame_SetFlag); extern "C" void k3_00518B90(x32::Cpu& c) { k3a_00518B90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005161C0 = &::game::xmenu5161c0e::enter_5161C0; extern "C" void k3_005161C0(x32::Cpu& c) { k3a_005161C0(c); }   // K3 direct target (batch 6: adapter of this module)

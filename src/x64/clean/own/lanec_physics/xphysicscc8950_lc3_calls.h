@@ -9,7 +9,7 @@ constexpr u32 kFunction_DynConvexShapePool_StaticDestroy = game::exe::fn::other:
 constexpr u32 kFunction_DynGeneralConvexIntersect_StaticTeardown = game::exe::fn::other::BSP_DynGeneralConvexIntersect_StaticTeardown;
 namespace exe {
 inline s32 function_BF6FF5(Word a1) { return call<s32>(game::exe::fn::scene::atEnd, 0, {a1}); }
-inline s32 DynGeneralConvexIntersect_ConstructGlobal() { return call<s32>(game::exe::fn::other::BSP_DynGeneralConvexIntersect_ConstructGlobal, 0); }
+inline s32 DynGeneralConvexIntersect_ConstructGlobal() { return callVia<s32>(k3_00C48FD0, game::exe::fn::other::BSP_DynGeneralConvexIntersect_ConstructGlobal, 0); }
 inline s32 Mit_PoolAllocator_532_128_Construct() { return callVia<s32>(k3_00407C70, game::exe::fn::other::Mit_PoolAllocator_532_128_Construct_00407C70, 0); }
 }
 }

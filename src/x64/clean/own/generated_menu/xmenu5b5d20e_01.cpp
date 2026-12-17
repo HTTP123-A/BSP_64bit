@@ -292,3 +292,4 @@ extern "C" const x32::Fn k3a_005B7AB0 = GAME_REGISTERS(function_5B7AB0); extern 
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_005B9BA0 = &::game::xmenu5b5d20e::enter_5B9BA0; extern "C" void k3_005B9BA0(x32::Cpu& c) { k3a_005B9BA0(c); }   // K3 direct target (batch 6: adapter of this module)

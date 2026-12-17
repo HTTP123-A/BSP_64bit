@@ -351,6 +351,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MultiGameLobby_ApplyLocalMap), "auto_network", "MultiGameLobby_ApplyLocalMap", GAME_STDCALL(MultiGameLobby_ApplyLocalMap)},
     {EXE_ROW(fn::other::BSP_PromptResult_CloseGame), "auto_network", "PromptResult_CloseGame", GAME_MEMBER(PromptResult_CloseGame)},
 };
+extern "C" const x32::Fn k3a_005D92B0 = GAME_MEMBER(MultiGameLobby_SelectMapByName); extern "C" void k3_005D92B0(x32::Cpu& c) { k3a_005D92B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D9660 = GAME_MEMBER(MultiGameLobbyScreen_StepSelectedSlotAi); extern "C" void k3_005D9660(x32::Cpu& c) { k3a_005D9660(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D98E0 = GAME_MEMBER(MultiGameLobby_RefreshMapAvailability); extern "C" void k3_005D98E0(x32::Cpu& c) { k3a_005D98E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005D9C50 = GAME_STDCALL(MultiGameLobby_SelectedMapNumberMask); extern "C" void k3_005D9C50(x32::Cpu& c) { k3a_005D9C50(c); }   // K3 direct target

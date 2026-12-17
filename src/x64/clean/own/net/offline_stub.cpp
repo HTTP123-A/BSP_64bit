@@ -2,6 +2,7 @@
 // Owner's decision of 15.12.2026: online play gets its own network module later; until then these functions only keep the objects in the state
 // the exe has when no connection was ever made. Style and helpers as core\no_online.cpp. Switch in clean\replace.ini: net_offline.
 #include "x64/reg_common.inc"   // as clean\own\no_online.cpp (include path clean\)
+#include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 namespace {
 using x32::Cpu; using x32::u32; using x32::m32;
@@ -33,3 +34,4 @@ static const bool g_reg = [] {
     return true;
 }();
 extern "C" int x64_keep_net_offline() { return g_reg; }
+extern "C" const x32::Fn k3a_00A39500 = &::close_sockets; extern "C" void k3_00A39500(x32::Cpu& c) { k3a_00A39500(c); }   // K3 direct target (batch 6: adapter of this module)

@@ -16,7 +16,7 @@ inline String* STL_Allocate14hElements(Word self) { return callVia<String*>(k3_0
 inline s32 STL_Allocate24hElements(Word self) { return callVia<s32>(k3_00AACD90, game::exe::fn::other::STL_Allocate24hElements_00aacd90, self); }
 inline s32 function_AAE0C0(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE0C0, game::exe::fn::menu::fn_AAE0C0, 0, {a1, a2, a3}); }
 inline s32 function_AAE130(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE130, game::exe::fn::menu::fn_AAE130, 0, {a1, a2, a3}); }
-inline s32 GuiStringRecord14_CopyConstruct(Word self, Word a1) { return call<s32>(game::exe::fn::hud::BSP_GuiStringRecord14_CopyConstruct, self, {a1}); }
+inline s32 GuiStringRecord14_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AAE390, game::exe::fn::hud::BSP_GuiStringRecord14_CopyConstruct, self, {a1}); }
 inline s32 GuiStringRecord24_CopyConstruct(Word self, Word a1) { return callVia<s32>(k3_00AAE3F0, game::exe::fn::hud::BSP_GuiStringRecord24_CopyConstruct, self, {a1}); }
 inline s32 function_AAE520(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE520, game::exe::fn::menu::fn_AAE520, 0, {a1, a2, a3}); }
 inline s32 function_AAE580(Word a1, Word a2, Word a3) { return callVia<s32>(k3_00AAE580, game::exe::fn::menu::fn_AAE580, 0, {a1, a2, a3}); }

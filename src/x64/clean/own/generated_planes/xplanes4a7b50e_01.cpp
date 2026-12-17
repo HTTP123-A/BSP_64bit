@@ -188,6 +188,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::fn_4CF620), "auto_planes", "function_4CF620", GAME_STDCALL(function_4CF620)},
     {EXE_ROW(fn::ai::BSP_SceneSquadron_RegisterStock), "auto_planes", "SceneSquadron_RegisterStock", GAME_MEMBER(SceneSquadron_RegisterStock)},
 };
+extern "C" const x32::Fn k3a_004A9960 = GAME_MEMBER(PlanePartClass_LoadFromGlobals); extern "C" void k3_004A9960(x32::Cpu& c) { k3a_004A9960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004A7B50 = GAME_MEMBER(PlanePart_Construct); extern "C" void k3_004A7B50(x32::Cpu& c) { k3a_004A7B50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B4940 = GAME_MEMBER(Game_SetCameraNearPlane); extern "C" void k3_004B4940(x32::Cpu& c) { k3a_004B4940(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BEAD0 = GAME_MEMBER(Unit_CastIfClassFlag0F); extern "C" void k3_004BEAD0(x32::Cpu& c) { k3a_004BEAD0(c); }   // K3 direct target
@@ -195,3 +196,4 @@ extern "C" const x32::Fn k3a_004CF620 = GAME_STDCALL(function_4CF620); extern "C
 const bool installed = install(rows);
 }  // namespace
 }
+extern "C" const x32::Fn k3a_004A82C0 = &::game::xplanes4a7b50e::enter_4A82C0; extern "C" void k3_004A82C0(x32::Cpu& c) { k3a_004A82C0(c); }   // K3 direct target (batch 6: adapter of this module)

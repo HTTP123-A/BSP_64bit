@@ -14,10 +14,10 @@ inline s32 BotTask_ConstructBase(Word self, Word a1, Word a2) { return callVia<s
 inline s32 BotTaskMoveTo_DestructBody(Word self) { return callVia<s32>(k3_009C2920, game::exe::fn::ai::BSP_BotTaskMoveTo_DestructBody, self); }
 inline s32 CG_scalar_deleting_dtor(Word self, Word a1) { return callVia<s32>(k3_009C3D10, game::exe::fn::other::CG_scalar_deleting_dtor_009c3d10, self, {a1}); }
 inline s32 BotApproach_RefreshPathLeg(Word self, Word a1, Word a2) { return callVia<s32>(k3_009FD050, game::exe::fn::other::BSP_BotApproach_RefreshPathLeg, self, {a1, a2}); }
-inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloat(game::exe::fn::random::between, self, {a1, a2}); }
+inline float Random_UniformFloatRange(Word self, Word a1, Word a2) { return callFloatVia(k3_00BD2F10, game::exe::fn::random::between, self, {a1, a2}); }
 inline s32 free(Word a1) { return call<s32>(game::exe::fn::ship::deleteSlot, 0, {a1}); }
-inline s32 LandMoveToState_Destroy(Word self) { return call<s32>(game::exe::fn::other::BSP_LandMoveToState_Destroy, self); }
+inline s32 LandMoveToState_Destroy(Word self) { return callVia<s32>(k3_007B65E0, game::exe::fn::other::BSP_LandMoveToState_Destroy, self); }
 inline float PlaneClass_LevelFlightSpeed(Word self) { return callFloatVia(k3_007C47F0, game::exe::fn::planes::levelSpeed, self); }
-inline s32 DebugDraw_Circle64(Word self, Word edx_, Word a1) { return callRegisters<s32>(game::exe::fn::render::BSP_DebugDraw_Circle64, self, edx_, {a1}); }
+inline s32 DebugDraw_Circle64(Word self, Word edx_, Word a1) { return callRegistersVia<s32>(k3_00860710, game::exe::fn::render::BSP_DebugDraw_Circle64, self, edx_, {a1}); }
 }
 }

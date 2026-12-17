@@ -253,6 +253,7 @@ x32::Rep rows[] = {
     {0x864D90, "weapon_sight", "sees", GAME_MEMBER(sees)},
     {0x957BD0, "weapon_sight", "aimPoint", GAME_REGISTERS(aimPoint)},
 };
+extern "C" const x32::Fn k3a_00864880 = GAME_MEMBER(beginAim); extern "C" void k3_00864880(x32::Cpu& c) { k3a_00864880(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007C2450 = GAME_MEMBER(rocketImpact); extern "C" void k3_007C2450(x32::Cpu& c) { k3a_007C2450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008624C0 = GAME_MEMBER(passPermissions); extern "C" void k3_008624C0(x32::Cpu& c) { k3a_008624C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00864D90 = GAME_MEMBER(sees); extern "C" void k3_00864D90(x32::Cpu& c) { k3a_00864D90(c); }   // K3 direct target

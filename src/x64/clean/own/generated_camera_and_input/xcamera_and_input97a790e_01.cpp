@@ -488,6 +488,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_NativeInputBackendGroups_Construct), "auto_camera_and_input", "NativeInputBackendGroups_Construct", GAME_MEMBER(NativeInputBackendGroups_Construct)},
     {EXE_ROW(fn::inputDevices::takeInUse), "auto_camera_and_input", "InputBackend_ActivateDeviceSlot_Provisional", GAME_MEMBER(InputBackend_ActivateDeviceSlot_Provisional)},
 };
+extern "C" const x32::Fn k3a_00A8F3B0 = GAME_MEMBER(ShadowMap_UpdateViewFromCamera); extern "C" void k3_00A8F3B0(x32::Cpu& c) { k3a_00A8F3B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A900F0 = GAME_MEMBER(InputDeviceTable_ResetSlots); extern "C" void k3_00A900F0(x32::Cpu& c) { k3a_00A900F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A904E0 = GAME_MEMBER(InputDeviceTable_AttachDevice); extern "C" void k3_00A904E0(x32::Cpu& c) { k3a_00A904E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A90E00 = GAME_MEMBER(NativeInputBackendGroups_Destroy); extern "C" void k3_00A90E00(x32::Cpu& c) { k3a_00A90E00(c); }   // K3 direct target
