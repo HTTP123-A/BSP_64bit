@@ -5,6 +5,7 @@
 namespace ships {
 namespace {
 void destructLeaks(Leaks* l) {
+    l->vtable = ::game::exe::var::rdata::rdata_D00514;                        // 74E7F8: the class table of the leaks, as every destructor of the game
     for (void* block : {static_cast<void*>(l->water.get()), static_cast<void*>(l->leak.get()), static_cast<void*>(l->places.get())}) freeArray(block);
 }
 void clearLeaks(Leaks* l) {

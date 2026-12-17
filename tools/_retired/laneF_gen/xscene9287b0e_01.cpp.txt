@@ -1,0 +1,192 @@
+// 93CCC0
+// to polish: long
+void Simple3dScene_Init(Simple3dScene* self) {
+    auto* allocate2 = as<RefCounted>(allocate(36u));
+    struct { String part; u8 rest[4]; } string_{};
+    String& string = string_.part;
+    Scene* construct{};
+    u32 value{};
+    if (!allocate2) {
+        value = 0u;
+        construct = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string, kText_Simple3dSceneHandler);
+        construct = exe::NativeScene_Construct(allocate2, &string);
+        value = 1u;
+    }
+    self->scene_4.address = addressOf(construct);
+    u32 value2{};
+    if (!(value & 1)) {
+        value2 = value;
+    }
+    else {
+        const s32 characters = string.characters.address;
+        value2 = value & 0xFEu;
+        if (characters != 0) {
+            const s32 value3 = string.length + 1;
+            auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value3, 1);
+        }
+    }
+    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
+    Node* construct2{};
+    if (!allocateStaticRawSlot) {
+        construct2 = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string, kText_SceneHandlerCamera);
+        value2 = u8(value2 | 2);
+        construct2 = exe::Camera_Construct(allocateStaticRawSlot, &string);
+        value = value2;
+    }
+    self->node_8.address = addressOf(construct2);
+    if (value2 & 2) {
+        const s32 characters2 = string.characters.address;
+        value2 &= 0xFDu;
+        if (characters2 != 0) {
+            const s32 value4 = string.length + 1;
+            auto* singleton2 = exe::SizedStoragePool_GetSingleton(characters2);
+            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters2, value4, 1);
+        }
+    }
+    const s32 value_24 = self->field_24;
+    self->field_18 = 1.0f;
+    self->field_20 = 1.0f;
+    self->field_14 = float(value_24) + 1.0f;
+    const float entry_E0CF40 = table_E0CF40[value_24];
+    self->field_28 = entry_E0CF40;
+    self->field_2C = entry_E0CF40 * 0.75f;
+    auto* allocate3 = as<Viewport>(allocate(52u));
+    Object_31* construct3{};
+    if (!allocate3) {
+        construct3 = nullptr;
+    }
+    else {
+        construct3 = exe::Viewport_Construct(allocate3);
+    }
+    exe::Camera_SetViewport(self->node_8, construct3);
+    const u32 value5 = (((u16((value & 0xFFFF00FFu) | 0x1800u) & 0xFFFFFF00u) | 0x18u) & 0xFF00FFFFu) | 0x80000u;
+    exe::Camera_SetClearColorWord(self->node_8, (value5 & 0xFFFFFFu) | 0x1000000u);
+    exe::Camera_SetClearFlags(self->node_8, 7);
+    auto* allocate4 = as<SystemFogOwner>(allocate(148u));
+    SystemFogOwner* construct4{};
+    if (!allocate4) {
+        construct4 = nullptr;
+    }
+    else {
+        construct4 = exe::SystemFogOwner_Construct(allocate4);
+    }
+    exe::SystemFogOwner_SetScalar68(construct4, 0);
+    exe::SystemFogOwner_SetScalar78(construct4, 0);
+    auto* setSystemFogOwner = exe::Camera_SetSystemFogOwner(self->node_8, construct4);
+    exe::Node_PropagateRootRegistration(self->node_8, setSystemFogOwner, self->scene_4);
+    exe::Camera_SetRenderModeAndMask(self->node_8, 7);
+    const s32 allocate5 = addressOf(allocate(60u));
+    string.length = allocate5;
+    String string2{};
+    SceneResource* construct5{};
+    if (allocate5 == 0) {
+        construct5 = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string2, kText_MapLights);
+        value2 = u8(value2 | 4);
+        construct5 = exe::SceneResource_Construct(allocate5, &string2);
+    }
+    if (value2 & 4) {
+        const s32 characters3 = string2.characters.address;
+        value2 &= 0xFBu;
+        if (characters3 != 0) {
+            const s32 value6 = string2.length + 1;
+            auto* singleton3 = exe::SizedStoragePool_GetSingleton(characters3);
+            exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters3, value6, 1);
+        }
+    }
+    const s32 allocate6 = addressOf(allocate(152u));
+    string.length = allocate6;
+    Lighting* construct6{};
+    if (allocate6 == 0) {
+        construct6 = nullptr;
+    }
+    else {
+        construct6 = exe::AmbientLight_Construct(allocate6);
+    }
+    self->lighting_C.address = addressOf(construct6);
+    const s32 allocateStaticSlot = exe::DirectionalLightPool_AllocateStaticSlot();
+    string.length = allocateStaticSlot;
+    struct { String part; u8 rest[4]; } string3_{};
+    String& string3 = string3_.part;
+    Node* construct7{};
+    if (allocateStaticSlot == 0) {
+        construct7 = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string3, kText_TestDirectionalLight);
+        value2 = u8(value2 | 8);
+        construct7 = exe::DirectionalLight_Construct(allocateStaticSlot, &string3);
+    }
+    self->node_10.address = addressOf(construct7);
+    if (value2 & 8) string3.destroy();
+    auto* node_10 = self->node_10.get();
+    Object_27 local{};
+    local.field_0 = 1.0f;
+    local.field_4 = 0.0f;
+    local.field_8 = 0.0f;
+    local.field_C = 0.0f;
+    local.field_10 = 0.0f;
+    local.field_14 = 1.0f;
+    local.field_18 = 0.0f;
+    local.field_1C = 0.0f;
+    local.field_20 = 0.0f;
+    local.field_24 = 0.0f;
+    local.field_28 = 1.0f;
+    local.field_2C = 0.0f;
+    local.field_30 = 0.0f;
+    local.field_34 = 0.0f;
+    local.field_38 = 0.0f;
+    local.field_3C = 1.0f;
+    callVirtual(node_10, 14 /* SetLocalMatrix */, {&local});
+    exe::Lighting_ApplyConfiguration(self->lighting_C, self->node_10, g_E188A8->field_5FC);
+    exe::SceneResource_SetAmbientLight(construct5, self->lighting_C);
+    callVirtual(self->node_10.get(), 20 /* SetScene */, {construct5, 1});
+    exe::Scene_SetSceneResource(self->scene_4, construct5);
+    auto* vector3f2 = &self->node_10->field_1E0;
+    const float length2 = exe::Vector3f_Length(vector3f2);
+    const float x = !(length2 > 0.0f) ? 0.0f : 1.0f / length2;
+    string3.length = bitsOf(x * vector3f2->field_0);
+    string3.characters.address = bitsOf(vector3f2->field_4 * x);
+    at<float>(&string3, 8) = x * vector3f2->field_8;
+    float tangentX87Float{};
+    float characters4{};
+    float characters5{};
+    if (floatOf(string3.characters.address) >= 0.0f) {
+        tangentX87Float = exe::Math_TangentX87Float(0x3fa78d36);
+        characters4 = floatOf(string3.characters.address);
+        characters5 = tangentX87Float;
+    }
+    else {
+        characters4 = -exe::Math_TangentX87Float(0x3fa78d36);
+        tangentX87Float = floatOf(string3.characters.address);
+        characters5 = characters4;
+    }
+    if (characters4 > tangentX87Float) characters5 = floatOf(string3.characters.address);
+    string.characters.address = bitsOf(characters5);
+    string.length = string3.length;
+    at<float>(&string, 8) = at<float>(&string3, 8);
+    Vector3f vector3f{};
+    auto* normalize = exe::Vector3f_Normalize(&vector3f, &string);
+    const float z = normalize->z;
+    const float y = normalize->y;
+    auto* vector3f3 = &self->node_10->field_1E0;
+    vector3f3->field_0 = normalize->x;
+    vector3f3->field_4 = y;
+    vector3f3->field_8 = z;
+    auto* scene_4 = self->scene_4.get();
+    exe::Node_PropagateRootRegistration(self->node_10, scene_4, scene_4);
+    const s32 global_CE2220 = g_CE2220;
+    if (call<s32>(u32(global_CE2220), 0, {advance(construct3, 4)}) == 0) callVirtual(construct3, 0);
+    if (call<s32>(u32(global_CE2220), 0, {&construct5->field_1 + 3}) == 0) callVirtual(construct5, 0 /* InvokeDeletingDestructor */);
+    if (call<s32>(u32(global_CE2220), 0, {&construct4->field_4}) == 0) callVirtual(construct4, 0 /* InvokeDeletingDestructor */);
+}
+

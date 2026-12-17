@@ -1,6 +1,7 @@
 // xmission702bd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission702bd0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission702bd0e {
@@ -59,17 +60,67 @@ MessageTimedKey* MessageTimedKey_CopyConstruct(MessageTimedKey* self, String* so
 }
 
 // 703230
-// to polish: 4 places without a name
-MessageTimedKey* MessageTimedKey_Assign(MessageTimedKey* self, String* string) {
-    as<String>(self)->assign(*string);
-    auto* string2 = advance(string, 8);
-    auto* string3 = &self->field_8;
-    string3->assign(*string2);
-    self->field_10 = at<float>(string, 16);
-    self->field_14 = at<float>(string, 20);
-    self->field_18 = at<u8>(string, 24);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_703230(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    word10 = edi;
+    edi = arg1;
+    esi = ecx;
+    if (esi == edi) goto at703260;
+    eax = memory<u32>(edi);
+    word14 = 1;
+    word18 = eax;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_MessageTimedKey_Assign + 0x18);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto at703260;
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(edi + 4);
+    eax = memory<u32>(esi + 4);
+    word14 = ecx;
+    word18 = edx;
+    word1C = eax;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_MessageTimedKey_Assign + 0x2D);  // _memcpy
+at703260:
+    ebx = edi + 8;
+    ebp = esi + 8;
+    if (ebp == ebx) goto at70328F;
+    ecx = memory<u32>(ebx);
+    word14 = 1;
+    word18 = ecx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_MessageTimedKey_Assign + 0x46);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto at70328F;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(ebx + 4);
+    ecx = memory<u32>(ebp + 4);
+    word14 = edx;
+    word18 = eax;
+    word1C = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_MessageTimedKey_Assign + 0x5C);  // _memcpy
+at70328F:
+    fpu.push(memory<float>(edi + 0x10));
+    eax = esi;
+    memory<float>(esi + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x14));
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    setLow(edx, memory<u8>(edi + 0x18));
+    edi = word10;
+    memory<u8>(esi + 0x18) = u8(u8(edx));
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
 }
+
+// 703230 typed name kept for callers in this unit
+MessageTimedKey* MessageTimedKey_Assign(MessageTimedKey* self, String* string) { return callVia<MessageTimedKey*>(enter_703230, ::game::exe::fn::other::BSP_MessageTimedKey_Assign, self, {string}); }   // lane F 17.12: forwards to the plain form at 703230 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // 703710
 void function_703710() {
@@ -244,7 +295,7 @@ void CommandTargetDescriptor_Write(CommandTargetDescriptor* self, BitCursor* out
 x32::Rep rows[] = {
     {EXE_ROW(fn::mission::MessageRecord_AppendUnloadedTag), "auto_mission", "MessageRecord_AppendUnloadedTag", GAME_MEMBER(MessageRecord_AppendUnloadedTag)},
     {EXE_ROW(fn::other::BSP_MessageTimedKey_CopyConstruct), "auto_mission", "MessageTimedKey_CopyConstruct", GAME_MEMBER(MessageTimedKey_CopyConstruct)},
-    {EXE_ROW(fn::other::BSP_MessageTimedKey_Assign), "auto_mission", "MessageTimedKey_Assign", GAME_MEMBER(MessageTimedKey_Assign)},
+    {EXE_ROW(fn::other::BSP_MessageTimedKey_Assign), "auto_mission", "MessageTimedKey_Assign", enter_703230},
     {EXE_ROW(fn::mission::fn_703710), "auto_mission", "function_703710", GAME_STDCALL(function_703710)},
     {EXE_ROW(fn::mission::fn_7037B0), "auto_mission", "function_7037B0", GAME_CDECL(function_7037B0)},
     {EXE_ROW(fn::mission::MessageTimedKeys_Resize), "auto_mission", "MessageTimedKeys_Resize", GAME_MEMBER(MessageTimedKeys_Resize)},
@@ -256,7 +307,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_CommandTargetDescriptor_Write), "auto_mission", "CommandTargetDescriptor_Write", GAME_MEMBER(CommandTargetDescriptor_Write)},
 };
 extern "C" const x32::Fn k3a_00703170 = GAME_MEMBER(MessageTimedKey_CopyConstruct); extern "C" void k3_00703170(x32::Cpu& c) { k3a_00703170(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00703230 = GAME_MEMBER(MessageTimedKey_Assign); extern "C" void k3_00703230(x32::Cpu& c) { k3a_00703230(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00703230 = enter_703230; extern "C" void k3_00703230(x32::Cpu& c) { k3a_00703230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00703710 = GAME_STDCALL(function_703710); extern "C" void k3_00703710(x32::Cpu& c) { k3a_00703710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007037B0 = GAME_CDECL(function_7037B0); extern "C" void k3_007037B0(x32::Cpu& c) { k3a_007037B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0071D480 = GAME_MEMBER(CommandControllerBase_Destruct); extern "C" void k3_0071D480(x32::Cpu& c) { k3a_0071D480(c); }   // K3 direct target

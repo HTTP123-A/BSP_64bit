@@ -1,0 +1,10 @@
+// 781430
+void NetTableKey_SetString(NetTableKey* self, char* text2) {
+    String string{};
+    auto* assign = exe::NativeString_Assign(&string, text2);
+    auto* string2 = &self->field_4;
+    string2->assign(*assign);
+    string.destroy();
+    self->field_0 = 1;
+}
+

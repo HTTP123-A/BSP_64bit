@@ -16,11 +16,6 @@ s32 BotTaskGainAltitude_FactoryRecord() {
     return s32(game::exe::var::data::data_F8A4D8);
 }
 
-// 9BAA90
-s32 Gainaltitude_GetTypeName() {
-    return kText_gainaltitude;
-}
-
 // 9BAAB0
 BotTaskGainAltitude* BotTaskGainAltitude_ConstructFromStream(BotTaskGainAltitude* self, s32 arg1, Object_4* object) {
     Ref<Object_4> local2{};
@@ -97,7 +92,6 @@ void BotTaskConditioned_DestructBody(BotTaskConditioned* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskImmelmann_Save), "auto_ai", "BotTaskImmelmann_Save", GAME_MEMBER(BotTaskImmelmann_Save)},
     {EXE_ROW(fn::ai::BotTaskGainAltitude_FactoryRecord), "auto_ai", "BotTaskGainAltitude_FactoryRecord", GAME_STDCALL(BotTaskGainAltitude_FactoryRecord)},
-    {EXE_ROW(fn::ai::Gainaltitude_GetTypeName), "auto_ai", "Gainaltitude_GetTypeName", GAME_STDCALL(Gainaltitude_GetTypeName)},
     {EXE_ROW(fn::ai::BSP_BotTaskGainAltitude_ConstructFromStream), "auto_ai", "BotTaskGainAltitude_ConstructFromStream", GAME_MEMBER(BotTaskGainAltitude_ConstructFromStream)},
     {EXE_ROW(fn::ai::BotTaskGainAltitude_Save), "auto_ai", "BotTaskGainAltitude_Save", GAME_MEMBER(BotTaskGainAltitude_Save)},
     {EXE_ROW(fn::ai::BotTaskStop_FactoryRecord), "auto_ai", "BotTaskStop_FactoryRecord", GAME_STDCALL(BotTaskStop_FactoryRecord)},

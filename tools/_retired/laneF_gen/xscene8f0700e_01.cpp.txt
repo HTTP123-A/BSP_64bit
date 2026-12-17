@@ -1,0 +1,39 @@
+// 8F18B0
+// to polish: 7 places without a name
+bool PropertyMap_RenameKey(PropertyMap* self, String* string, String* string2) {
+    Object_21 local{};
+    local.field_0.address = addressOf(string2);
+    auto* child_0 = local.field_0.get();
+    if (exe::NativeString_EqualsInsensitive(string, child_0)) return true;
+    if (!exe::PropertyMap_FindBorrowedKeyNode(self, child_0, &local)) {
+        auto* borrowedKeyNode = exe::PropertyMap_FindBorrowedKeyNode(self, string, &local);
+        if (borrowedKeyNode) {
+            auto* child_02 = local.field_0.get();
+            auto* size = self->size[s32(addressOf(child_02))].get();
+            s32 bucket{};
+            if (size != borrowedKeyNode) {
+                for (;;) {
+                    String* string3 = pointer<String>(at<s32>(size, 12));
+                    if (string3 == borrowedKeyNode) break;
+                    size = string3;
+                }
+                if (size) {
+                    at<s32>(size, 12) = at<s32>(borrowedKeyNode, 12);
+                    bucket = exe::PropertyKey_ComputeBucket(child_0);
+                    at<s32>(borrowedKeyNode, 12) = self->size[bucket].address;
+                    self->size[bucket].address = addressOf(borrowedKeyNode);
+                    exe::NativeString_AssignHeader(borrowedKeyNode, child_0);
+                    return true;
+                }
+            }
+            self->size[s32(addressOf(child_02))].address = at<s32>(borrowedKeyNode, 12);
+            bucket = exe::PropertyKey_ComputeBucket(child_0);
+            at<s32>(borrowedKeyNode, 12) = self->size[bucket].address;
+            self->size[bucket].address = addressOf(borrowedKeyNode);
+            exe::NativeString_AssignHeader(borrowedKeyNode, child_0);
+            return true;
+        }
+    }
+    return false;
+}
+

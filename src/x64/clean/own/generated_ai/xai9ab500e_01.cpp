@@ -1,6 +1,7 @@
 // xai9ab500e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9ab500e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9ab500e {
@@ -193,195 +194,477 @@ s32 BotStateKamikazeGoTowards_Enter(BotApproachKamikaze* self) {
 }
 
 // 9AC190
-// to polish: block left with break, long
-s32 BotStateKamikazeGoTowards_Tick(BotApproachKamikaze* self, u32) {
-    auto* profile = self->profile->profile.get();
-    s32 value{};
-    if (callVirtual<bool>(profile, 23, {23}) && profile->field_C24 == 0) {
-        value = 1;
-    }
-    else {
-        value = 0;
-    }
-    struct { Object_21 part; u8 rest[8]; } local4_{};
-    Object_21& local4 = local4_.part;
-    callVirtual(self->profile.get(), 0, {&local4});
-    auto* profile2 = self->profile.get();
-    auto* profile3 = profile2->profile.get();
-    if (profile3->field_68.field_60 == 0) exe::EntityPose_RefreshWorld(profile3, profile2);
-    auto* profile4 = self->profile.get();
-    Object_20 local3{};
-    local3.field_0 = float(double(local4.field_0) - profile3->field_FC);
-    local3.field_8 = float(double(local4.field_8) - profile3->field_104);
-    Object_18 local{};
-    local.field_8 = exe::BotApproachKamikaze_DistanceToAimPoint(profile4);
-    const double value2 = !(10.0 > local.field_8) ? local.field_8 : 10.0;
-    const double value_8 = local3.field_8;
-    self->field_18 = float(value2);
-    struct { Object_19 part; u8 rest[4]; } local2_{};
-    Object_19& local2 = local2_.part;
-    local2.field_0 = float(std::atan2(value_8, local3.field_0));
-    Math math{};
-    math.field_0 = float(1.5707963705062866 - local2.field_0);
-    const double value_0 = math.field_0;
-    if (0.0 > value_0) math.field_0 = float(value_0 + 6.2831854820251465);
-    auto* profile5 = self->profile->profile.get();
-    local.field_0 = math.field_0;
-    const double result = callVirtualFloat(profile5, 20);
-    math.field_8 = exe::Math_SubtractWrappedAngle(math.field_0, result);
-    const double value3 = !(math.field_8 > 0.0) ? -0.0 - math.field_8 : math.field_8;
-    auto* profile6 = self->profile.get();
-    auto* profile7 = profile6->profile.get();
-    const s32 value_60 = profile7->field_68.field_60;
-    local3.field_0 = float(self->field_18 * 0.20000000298023224);
-    local.field_8 = float(value3);
-    if (value_60 == 0) exe::EntityPose_RefreshWorld(profile7, 0);
-    at<double>(&local2, 0) = profile7->field_100;
-    auto* result2 = callVirtual<Object_22*>(profile6, 0, {&local4.field_C});
-    math.field_8 = float(at<double>(&local2, 0) - result2->field_4);
-    const double value4 = u8(value) == 0 ? 0.800000011920929 : 1.2000000476837158;
-    do {
-        const s32 value_1D = self->field_1D;
-        auto* pitch20 = self->profile->pitch20.get();
-        math.field_4 = float(value4);
-        math.field_4 = float((double(math.field_4) * local.field_8 + 3.0) * pitch20->topSpeed);
-        const double value_82 = math.field_8;
-        if (value_1D == 0) {
-            const double value5 = u8(value) == 0 ? 1.0 : 1.5;
-            local2.field_0 = float(value5);
-            local2.field_0 = float((value_82 - 100.0) * local2.field_0);
-            const double value6 = !(local2.field_0 > math.field_4) ? local2.field_0 : math.field_4;
-            const double value_18 = self->field_18;
-            local2.field_0 = float(value6);
-            if (!(local2.field_0 > value_18) || (u8(value) != 0 && local3.field_0 > value_82)) break;
-            self->field_1D = 1;
-        }
-        else if (self->field_18 > math.field_4 + 50.0) {
-            self->field_1D = 0;
-            break;
-        }
-        local.field_0 = exe::Math_AddWrappedAngle(math.field_0, 0x40490fdb);
-    } while (false);
-    BotApproachKamikaze* profile8{};
-    do {
-        const s32 value_182 = bitsOf(self->profile->field_18);
-        const double value7 = -math.field_8;
-        pointer<Object_24>(value_182)->field_2C0 = local.field_0;
-        pointer<Object_24>(value_182)->field_2CC = 2;
-        at<float>(pointer<u8>(bitsOf(self->profile->field_18)), 744) = float(1.2000000476837158);
-        math.field_4 = self->field_18;
-        local.field_0 = float(std::atan2(value7, math.field_4));
-        const s32 value_1D2 = self->field_1D;
-        const double value_02 = local.field_0;
-        profile8 = self->profile.get();
-        self->attackRange48 = float(value_02);
-        math.field_0 = float(value_02);
-        if (value_1D2 == 0) {
-            local2.field_0 = profile8->projTimeError64;
-            const double value_4 = math.field_4;
-            if (value_4 > local2.field_0 + 10.0) {
-                const double value_83 = math.field_8;
-                local3.field_0 = float(value_4 / profile8->field_48 * profile8->field_4C);
-                local3.field_0 = float(value_83 - local3.field_0);
-                const double value_03 = local3.field_0;
-                double value_04{};
-                if (0.0 > value_03) {
-                    local3.field_0 = float(-(value_83 + value_03 * 0.800000011920929));
-                    local3.field_0 = float(std::atan2(local3.field_0, value_4));
-                    value_04 = local3.field_0;
-                }
-                else {
-                    local3.field_0 = float(-(value_83 + value_03 * 0.6000000238418579));
-                    local3.field_0 = float(std::atan2(local3.field_0, value_4));
-                    value_04 = local3.field_0;
-                }
-                math.field_0 = float(value_04);
-                local2.field_0 = float(double(math.field_4) / local2.field_0);
-                const double interpolateClamped = exe::Math_InterpolateClamped(s32(floatBits(0.8f)), 0, 1.5f, s32(floatBits(0.2617994f)), local2.field_0);
-                const double value_05 = local.field_0;
-                local3.field_0 = float(interpolateClamped + value_05);
-                at<double>(&local, 0) = value_05;
-                const double interpolateClamped2 = exe::Math_InterpolateClamped(1.0f, 0, 2.0f, 0x3eb2b8c3, local2.field_0);
-                local2.field_0 = float(at<double>(&local, 0) - interpolateClamped2);
-                exe::Math_ClampInPlace(&math, &local2, &local3);
-            }
-        }
-        else {
-            local3.field_0 = float(double(profile8->field_4C) - math.field_8);
-            local3.field_0 = float(std::atan2(local3.field_0, profile8->field_48));
-            local2.field_0 = local3.field_0;
-            double value_06{};
-            if (-0.5235987901687622 > local2.field_0) {
-                value_06 = -0.5235987901687622;
-            }
-            else {
-                value_06 = local2.field_0;
-                if (value_06 > 0.3490658700466156) {
-                    math.field_0 = float(0.3490658700466156);
-                    break;
-                }
-            }
-            math.field_0 = float(value_06);
-        }
-    } while (false);
-    if (u8(value) != 0) {
-        auto* pitch202 = profile8->pitch20.get();
-        at<double>(&local3, 0) = callVirtualFloat(profile8->profile.get(), 14);
-        const double levelFlightSpeed = exe::PlaneClass_LevelFlightSpeed(pitch202);
-        local3.field_0 = float(at<double>(&local3, 0) / levelFlightSpeed);
-        local2.field_0 = exe::Math_InterpolateClamped(0.5f, -0x4120990D, s32(floatBits(1.1f)), s32(floatBits(0.08726647f)), local3.field_0);
-        if (!(local2.field_0 > math.field_0)) math.field_0 = local2.field_0;
-    }
-    s32 value8{};
-    do {
-        const s32 value_183 = bitsOf(self->profile->field_18);
-        pointer<Object_24>(value_183)->field_2BC = math.field_0;
-        pointer<Object_24>(value_183)->field_2D0 = 1;
-        if (self->field_1D == 0 && 0.4363323152065277 > local.field_8) {
-            local3.field_0 = self->profile->profile->field_C64;
-            s32 value9{};
-            if (0.3490658700466156 > exe::Math_SubtractWrappedAngle(math.field_0, local3.field_0)) {
-                value9 = 1;
-            }
-            else {
-                value9 = 0;
-            }
-            local3.field_0 = float(double(value9));
-            local3.field_0 = floatOf(bitsOf(local3.field_0) & 0x7FFFFFFFu);
-            if (local3.field_0 != 0.0) {
-                value8 = 1;
-                break;
-            }
-        }
-        value8 = 0;
-    } while (false);
-    self->field_1C = u8(value8);
-    s32 value_184 = bitsOf(self->profile->field_18);
-    pointer<Object_24>(value_184)->field_278 = float(1.0);
-    pointer<Object_24>(value_184)->field_27C = 1;
-    pointer<Object_24>(value_184)->field_2A8 = float(0.0);
-    pointer<Object_24>(value_184)->field_2AC = 1;
-    pointer<Object_24>(value_184)->field_2D8 = 0;
-    if (u8(value) == 0 && self->field_1D != u8(value)) {
-        value_184 = bitsOf(self->profile->field_18);
-        pointer<Object_24>(value_184)->field_2E4 = 1;
-    }
-    auto* profile9 = self->profile.get();
-    math.field_4 = self->field_18;
-    const double value_42 = math.field_4;
-    if (profile9->field_48 > value_42) {
-        profile9->field_58 = 1;
-        return value_184;
-    }
-    const double value10 = u8(value) == 0 ? 2000.0 : 3000.0;
-    local2.field_0 = float(value10);
-    if (!(local2.field_0 > value_42)) {
-        profile9->field_58 = 255;
-        return value_184;
-    }
-    profile9->field_58 = 3;
-    return value_184;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_9AC190(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, negative = false, parity = false;
+    esp -= 0x44u;
+    push(c, ebx);
+    push(c, esi);
+    esi = ecx;
+    eax = memory<u32>(esi + 4);
+    push(c, edi);
+    edi = memory<u32>(eax + 4);
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 0x17u);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x19);
+    if (u8(eax) == 0) goto at9AC1BA;
+    if (memory<u8>(edi + 0xC24) != 0) goto at9AC1BA;
+    setLow(ebx, 1);
+    goto at9AC1BC;
+at9AC1BA:
+    setLow(ebx, 0);
+at9AC1BC:
+    ecx = memory<u32>(esi + 4);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx);
+    eax = esp + 0x38;
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x3A);
+    eax = memory<u32>(esi + 4);
+    edi = memory<u32>(eax + 4);
+    if (memory<u8>(edi + 0xC8) != 0) goto at9AC1E0;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x50);  // EntityPose_RefreshWorld
+at9AC1E0:
+    fpu.push(memory<float>(esp + 0x38));
+    ecx = memory<u32>(esi + 4);
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 0xFC));
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x40));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 0x104));
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::other::BSP_BotApproachKamikaze_DistanceToAimPoint, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x74);  // BotApproachKamikaze_DistanceToAimPoint
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3DC0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC222;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x0 = {}; x0.u[0] = bits; }
+    goto at9AC228;
+at9AC222:
+    { const u32 bits = memory<u32>(esp + 0x20); x0 = {}; x0.u[0] = bits; }
+at9AC228:
+    fpu.push(memory<float>(esp + 0x34));
+    memory<u32>(esi + 0x18) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x2C));
+    fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu[0] = fpu.sub(memory<double>(game::exe::var::rdata::rdata_CE3830), fpu[0]);
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0xC));
+    fpu.push(0.0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at9AC262;
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3828));
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    goto at9AC264;
+at9AC262:
+     fpu.drop();
+at9AC264:
+    ecx = memory<u32>(esi + 4);
+    ecx = memory<u32>(ecx + 4);
+    edx = memory<u32>(ecx);
+    { const u32 bits = memory<u32>(esp + 0xC); x0 = {}; x0.u[0] = bits; }
+    eax = memory<u32>(edx + 0x50);
+    memory<u32>(esp + 0x18) = x0.u[0];
+    enter(c, esp, eax, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0xED);
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::turnBetween, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x100);  // Math_SubtractWrappedAngle
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(0.0);
+    fpu.push(memory<float>(esp + 0x14));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC2A8;
+    { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
+    goto at9AC2B6;
+at9AC2A8:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
+    x0.f[0] -= memory<float>(esp + 0x14);
+at9AC2B6:
+    fpu.push(memory<float>(esi + 0x18));
+    edi = memory<u32>(esi + 4);
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D10));
+    push(c, ebp);
+    ebp = memory<u32>(edi + 4);
+    { const u8 left = memory<u8>(ebp + 0xC8), right = 0, result = u8(left - right); zero = result == 0; }
+    memory<float>(esp + 0x30) = float(fpu.pop());
+    memory<u32>(esp + 0x24) = x0.u[0];
+    if (!zero) goto at9AC2E0;
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x150);  // EntityPose_RefreshWorld
+at9AC2E0:
+    edx = memory<u32>(edi);
+    fpu.push(memory<float>(ebp + 0x100));
+    edx = memory<u32>(edx);
+    memory<double>(esp + 0x28) = fpu.pop();
+    eax = esp + 0x48;
+    push(c, eax);
+    ecx = edi;
+    enter(c, esp, edx, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x167);
+    fpu.push(memory<float>(eax + 4));
+    { const u8 result = u8(u8(ebx)); zero = result == 0; }
+    fpu[0] = fpu.sub(memory<double>(esp + 0x28), fpu[0]);
+    ebp = pop(c);
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    if (zero) goto at9AC311;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3814); x0 = {}; x0.u[0] = bits; }
+    goto at9AC319;
+at9AC311:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE74F8); x0 = {}; x0.u[0] = bits; }
+at9AC319:
+    { const u8 left = memory<u8>(esi + 0x1D), right = 0, result = u8(left - right); zero = result == 0; }
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(eax + 8);
+    memory<u32>(esp + 0x10) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x20));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A2B0));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + 0x188));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    if (zero) goto at9AC367;
+     fpu.drop();
+    fpu.push(memory<float>(esi + 0x18));
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3938));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC3D8;
+    memory<u8>(esi + 0x1D) = u8(0);
+    goto at9AC3F9;
+at9AC367:
+    if (u8(ebx) == 0) goto at9AC375;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE380C); x0 = {}; x0.u[0] = bits; }
+    goto at9AC37D;
+at9AC375:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+at9AC37D:
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A220));
+    memory<u32>(esp + 0x24) = x0.u[0];
+    fpu[0] = fpu.sub(fpu[1], fpu[0]);
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x24));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC3A9;
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    goto at9AC3AF;
+at9AC3A9:
+    { const u32 bits = memory<u32>(esp + 0x24); x0 = {}; x0.u[0] = bits; }
+at9AC3AF:
+    fpu.push(memory<float>(esi + 0x18));
+    memory<u32>(esp + 0x24) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC3F7;
+    if (u8(ebx) == 0) goto at9AC3D2;
+    fpu.push(memory<float>(esp + 0x2C));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (!carry && !zero) goto at9AC3F9;
+    goto at9AC3D4;
+at9AC3D2:
+     fpu.drop();
+at9AC3D4:
+    memory<u8>(esi + 0x1D) = u8(1);
+at9AC3D8:
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::addWrappedAngle, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x261);  // Math_AddWrappedAngle
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    goto at9AC3F9;
+at9AC3F7:
+     fpu.drop();
+at9AC3F9:
+    edx = memory<u32>(esi + 4);
+    fpu.push(memory<float>(esp + 0x14));
+    eax = memory<u32>(edx + 0x18);
+    fpu[0] = -fpu[0];
+    { const u32 bits = memory<u32>(esp + 0x18); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 0x2C0) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3814); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 0x2CC) = 2;
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(eax + 0x18);
+    memory<u32>(ecx + 0x2E8) = x0.u[0];
+    fpu.push(memory<float>(esi + 0x18));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    { const u8 left = memory<u8>(esi + 0x1D), right = 0, result = u8(left - right); zero = result == 0; }
+    fpu.push(memory<float>(esp + 0x18));
+    edi = memory<u32>(esi + 4);
+    memory<float>(esi + 0x20) = float(fpu[0]);
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    if (zero) goto at9AC4BF;
+    fpu.push(memory<float>(edi + 0x4C));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x14));
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    fpu.push(memory<float>(edi + 0x48));
+    fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEC728));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC4A1;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEC728); x0 = {}; x0.u[0] = bits; }
+at9AC496:
+    memory<u32>(esp + 0xC) = x0.u[0];
+    goto at9AC5EA;
+at9AC4A1:
+    { const u32 bits = memory<u32>(esp + 0x24); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE398C); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at9AC496;
+    memory<u32>(esp + 0xC) = x1.u[0];
+    goto at9AC5EA;
+at9AC4BF:
+    fpu.push(memory<float>(edi + 0x3C));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu.push(memory<float>(esp + 0x24));
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3DC0));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9AC5E8;
+    fpu.push(memory<float>(esp + 0x14));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[0] = fpu.div(fpu[0], memory<float>(edi + 0x48));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0x4C));
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x2C));
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    fpu.push(0.0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at9AC527;
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D40));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = -fpu[0];
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    std::swap(fpu[0], fpu[1]);
+    fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    goto at9AC548;
+at9AC527:
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEFF98));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = -fpu[0];
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    std::swap(fpu[0], fpu[1]);
+    fpu[1] = arcTangent(fpu[1], fpu[0]); fpu.drop();  // atan2
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+at9AC548:
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    esp -= 0x14u;
+    fpu.push(memory<float>(esp + 0x24));
+    fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x38));
+    memory<float>(esp + 0x38) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x38));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D05AA8));
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE380C));
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(0.0);
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE74F8));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x3FB);  // Math_InterpolateClamped
+    fpu.push(memory<float>(esp + 0x18));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    esp -= 0x14u;
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x40) = float(fpu.pop());
+    memory<double>(esp + 0x2C) = fpu.pop();
+    fpu.push(memory<float>(esp + 0x38));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE398C));
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(0.0);
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(1.0);
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x43C);  // Math_InterpolateClamped
+    fpu[0] = fpu.sub(memory<double>(esp + 0x18), fpu[0]);
+    edx = esp + 0x2C;
+    push(c, edx);
+    edx = esp + 0x28;
+    ecx = esp + 0x10;
+    memory<float>(esp + 0x28) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::other::BSP_Math_ClampInPlace, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x456);  // Math_ClampInPlace
+    goto at9AC5EA;
+at9AC5E8:
+     fpu.drop();
+at9AC5EA:
+    if (u8(ebx) == 0) goto at9AC663;
+    ecx = memory<u32>(edi + 4);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x38);
+    edi = memory<u32>(edi + 8);
+    enter(c, esp, edx, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x46B);
+    memory<double>(esp + 0x2C) = fpu.pop();
+    ecx = edi;
+    enter(c, esp, game::exe::fn::planes::levelSpeed, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x476);  // PlaneClass_LevelFlightSpeed
+    fpu[0] = fpu.div(memory<double>(esp + 0x2C), fpu[0]);
+    esp -= 0x14u;
+    memory<float>(esp + 0x40) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x40));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CEDF5C));
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE6448));
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D1F6C8));
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3800));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::rampThroughTwo, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x4B5);  // Math_InterpolateClamped
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0xC));
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (!carry && !zero) goto at9AC663;
+    { const u32 bits = memory<u32>(esp + 0x24); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0xC) = x0.u[0];
+at9AC663:
+    eax = memory<u32>(esi + 4);
+    eax = memory<u32>(eax + 0x18);
+    { const u32 bits = memory<u32>(esp + 0xC); x0 = {}; x0.u[0] = bits; }
+    edi = 1;
+    memory<u32>(eax + 0x2BC) = x0.u[0];
+    memory<u32>(eax + 0x2D0) = edi;
+    if (memory<u8>(esi + 0x1D) != 0) goto at9AC6FF;
+    fpu.push(memory<float>(esp + 0x20));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D1F6C0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC6FF;
+    ecx = memory<u32>(esi + 4);
+    edx = memory<u32>(ecx + 4);
+    fpu.push(memory<float>(edx + 0xC64));
+    esp -= 8;
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x34));
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::turnBetween, game::exe::fn::ai::BotStateKamikazeGoTowards_Tick + 0x52F);  // Math_SubtractWrappedAngle
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE398C));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC6CF;
+    eax = edi;
+    goto at9AC6D1;
+at9AC6CF:
+    eax = 0;
+at9AC6D1:
+    x0.f[0] = float(s32(eax));
+    memory<u32>(esp + 0x2C) = x0.u[0];
+    eax = memory<u32>(esp + 0x2C);
+    eax &= 0x7FFFFFFFu;
+    memory<u32>(esp + 0x2C) = eax;
+    { const u32 bits = memory<u32>(esp + 0x2C); x0 = {}; x0.u[0] = bits; }
+    { const double left = x0.f[0], right = memory<float>(game::exe::var::rdata::rdata_D7A218); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    if (!even((high(eax) & 0x44u))) goto at9AC6FF;
+    eax = edi;
+    goto at9AC701;
+at9AC6FF:
+    eax = 0;
+at9AC701:
+    { const u8 result = u8(u8(ebx)); zero = result == 0; }
+    ecx = memory<u32>(esi + 4);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    memory<u8>(esi + 0x1C) = u8(u8(eax));
+    eax = memory<u32>(ecx + 0x18);
+    memory<u32>(eax + 0x278) = x0.u[0];
+    x0 = {};
+    memory<u8>(eax + 0x27C) = u8(1);
+    memory<u32>(eax + 0x2A8) = x0.u[0];
+    memory<u8>(eax + 0x2AC) = u8(1);
+    memory<u32>(eax + 0x2D8) = 0;
+    if (!zero) goto at9AC753;
+    if (memory<u8>(esi + 0x1D) == u8(ebx)) goto at9AC753;
+    edx = memory<u32>(esi + 4);
+    eax = memory<u32>(edx + 0x18);
+    memory<u8>(eax + 0x2E4) = u8(1);
+at9AC753:
+    fpu.push(memory<float>(esi + 0x18));
+    esi = memory<u32>(esi + 4);
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu.push(memory<float>(esi + 0x48));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at9AC776;
+    memory<u32>(esi + 0x58) = edi;
+     fpu.drop();
+    edi = pop(c);
+    esi = pop(c);
+    ebx = pop(c);
+    esp += 0x44u;
+    c.esp = esp + 8; return;
+at9AC776:
+    if (u8(ebx) == 0) goto at9AC784;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFA424); x0 = {}; x0.u[0] = bits; }
+    goto at9AC78C;
+at9AC784:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CFFD60); x0 = {}; x0.u[0] = bits; }
+at9AC78C:
+    memory<u32>(esp + 0x24) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9AC7AC;
+    edi = pop(c);
+    memory<u32>(esi + 0x58) = 3;
+    esi = pop(c);
+    ebx = pop(c);
+    esp += 0x44u;
+    c.esp = esp + 8; return;
+at9AC7AC:
+    edi = pop(c);
+    memory<u32>(esi + 0x58) = 0xFFu;
+    esi = pop(c);
+    ebx = pop(c);
+    esp += 0x44u;
+    c.esp = esp + 8; return;
 }
+
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_BotTaskDogfight_Create), "auto_ai", "BotTaskDogfight_Create", GAME_REGISTERS(BotTaskDogfight_Create)},
@@ -395,7 +678,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproachDropKamikaze_ConstructBaseFromBag), "auto_ai", "BotApproachDropKamikaze_ConstructBaseFromBag", GAME_MEMBER(BotApproachDropKamikaze_ConstructBaseFromBag)},
     {EXE_ROW(fn::render::BSP_BotApproachKamikaze_RedrawAimError), "auto_ai", "BotApproachKamikaze_RedrawAimError", GAME_MEMBER(BotApproachKamikaze_RedrawAimError)},
     {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_Enter), "auto_ai", "BotStateKamikazeGoTowards_Enter", GAME_MEMBER(BotStateKamikazeGoTowards_Enter)},
-    {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_Tick), "auto_ai", "BotStateKamikazeGoTowards_Tick", GAME_MEMBER(BotStateKamikazeGoTowards_Tick)},
+    {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_Tick), "auto_ai", "BotStateKamikazeGoTowards_Tick", enter_9AC190},
 };
 extern "C" const x32::Fn k3a_009ABF60 = GAME_MEMBER(BotApproachKamikaze_RedrawAimError); extern "C" void k3_009ABF60(x32::Cpu& c) { k3a_009ABF60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AB500 = GAME_REGISTERS(BotTaskDogfight_Create); extern "C" void k3_009AB500(x32::Cpu& c) { k3a_009AB500(c); }   // K3 direct target

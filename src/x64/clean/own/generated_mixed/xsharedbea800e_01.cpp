@@ -227,11 +227,6 @@ s32 Win32Platform_HandleMessage(Object_3* object, s32 arg2, u32 arg3, s32 arg4, 
     }
 }
 
-// BED910
-PhysicalDirectoryFactory* PhysicalDirectoryFactory_DeleteSecondary(PhysicalDirectoryFactory* self, u32 arg1) {
-    return exe::PhysicalDirectoryFactory_Delete(advance(self, -4), arg1);
-}
-
 // BED950
 PhysicalDirectoryFactory* PhysicalDirectoryFactory_Delete(PhysicalDirectoryFactory* self, u32 arg1) {
     auto* p = !self ? nullptr : &self->actualFactoryPublication0109dbe8;
@@ -272,7 +267,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::Win32Platform_ApplyWindowMode), "auto_mixed", "Win32Platform_ApplyWindowMode", GAME_MEMBER(Win32Platform_ApplyWindowMode)},
     {EXE_ROW(fn::mixed::Win32Platform_GetWindowStyle_Provisional), "auto_mixed", "Win32Platform_GetWindowStyle_Provisional", GAME_STDCALL(Win32Platform_GetWindowStyle_Provisional)},
     {EXE_ROW(fn::mixed::Win32Platform_HandleMessage), "auto_mixed", "Win32Platform_HandleMessage", GAME_STDCALL(Win32Platform_HandleMessage)},
-    {EXE_ROW(fn::mixed::PhysicalDirectoryFactory_DeleteSecondary), "auto_mixed", "PhysicalDirectoryFactory_DeleteSecondary", GAME_MEMBER(PhysicalDirectoryFactory_DeleteSecondary)},
     {EXE_ROW(fn::other::BSP_PhysicalDirectoryFactory_Delete), "auto_mixed", "PhysicalDirectoryFactory_Delete", GAME_MEMBER(PhysicalDirectoryFactory_Delete)},
     {EXE_ROW(fn::mixed::FrameClock_Pause), "auto_mixed", "FrameClock_Pause", GAME_MEMBER(FrameClock_Pause)},
     {EXE_ROW(fn::mixed::FrameClock_EnableFixedMilliseconds), "auto_mixed", "FrameClock_EnableFixedMilliseconds", GAME_MEMBER(FrameClock_EnableFixedMilliseconds)},

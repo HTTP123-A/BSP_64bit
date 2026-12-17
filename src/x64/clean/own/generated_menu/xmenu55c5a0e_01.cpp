@@ -329,43 +329,161 @@ at55D30E:
 }
 
 // 55F710
-// to polish: 3 places without a name
-void ControlBindingScreen_LoadSelectedPreset(ControlBindingScreen* self) {
-    OnGameStack<LuaObject, 20> luaObject_;
-    LuaObject& luaObject = *luaObject_.get();
-    LuaObject luaObject2{};
-    struct { LuaObject part; u8 rest[1220]; } luaObject3_{};
-    LuaObject& luaObject3 = luaObject3_.part;
-    if (self->field_38 == 0) {
-        exe::LuaStateOwner_Construct(&luaObject3.accuracy40percentRange);
-        exe::LuaStateOwner_Open(&luaObject3.accuracy40percentRange, 1);
-        exe::LuaStateOwner_RunScriptWithOverrides(&luaObject3.accuracy40percentRange, &self->field_3C, 1);
-        exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaObject3.accuracy40percentRange, &luaObject3), &luaObject2, kText_Preset));
-        LuaObject* isNil = pointer<LuaObject>(exe::LuaObject_IsNil(&luaObject2));
-        if (u8(addressOf(isNil)) == 0) {
-            exe::LuaObject_CopyConstruct(&luaObject, &luaObject2);
-            const s32 construct = exe::LuaReader_Construct_placed(&luaObject3.owned, &luaObject);
-            exe::InputSettings_ReadKeyboardArchive(exe::InputSettings_GetSingleton(0), construct);
-            isNil = exe::LuaReader_DestroyStackInstance(&luaObject3.owned);
-        }
-        exe::LuaObject_Destruct(&luaObject2, isNil);
-        exe::LuaStateOwner_Close(&luaObject3.accuracy40percentRange);
-    }
-    else {
-        String* string2 = pointer<String>(exe::STL_inst(self->guiWidget_1C) + 244);
-        struct { String part; u8 rest[4]; } string_{};
-        String& string = string_.part;
-        string.length = 0;
-        string.characters.address = 0;
-        string.assign(*string2);
-        exe::LuaObject_Destruct(&luaObject3.owned, exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_GetByNativeString(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&exe::InputSettings_GetSingleton(0)->field_78, &luaObject3.owned), &luaObject2, kText_ControlPresets), advance(&luaObject3, 40), &string)));
-        exe::LuaObject_CopyConstruct(&luaObject, advance(&luaObject3, 40));
-        const s32 construct2 = exe::LuaReader_Construct_placed(&luaObject3, &luaObject);
-        exe::InputSettings_ReadKeyboardArchive(exe::InputSettings_GetSingleton(0), construct2);
-        exe::LuaObject_Destruct(advance(&luaObject3, 40), exe::LuaReader_DestroyStackInstance(&luaObject3));
-        string.destroy();
-    }
-    exe::ControlBindingScreen_RefreshPage(self, 0);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_55F710(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word528 = memory<u32>(entry - 0x528);
+    u32 &word52C = memory<u32>(entry - 0x52C), &word530 = memory<u32>(entry - 0x530), &word534 = memory<u32>(entry - 0x534), &word538 = memory<u32>(entry - 0x538);
+    u32 &word53C = memory<u32>(entry - 0x53C), &word540 = memory<u32>(entry - 0x540), &word544 = memory<u32>(entry - 0x544), &word550 = memory<u32>(entry - 0x550);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::loadSelectedPreset;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word534 = esi;
+    word538 = edi;
+    edi = ecx;
+    if (memory<u8>(edi + 0x38) == 0) goto at55F87F;
+    ecx = memory<u32>(edi + 0x1C);
+    enter(c, entry - 0x538, game::exe::fn::other::STL_inst_00425e50, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x31);  // STL_inst_00425e50
+    esi = eax + 0xF4;
+    eax = entry - 0x530;
+    { const u32 left = eax, right = esi, result = u32(left - right); zero = result == 0; }
+    word530 = 0;
+    word52C = 0;
+    if (zero) goto at55F788;
+    eax = memory<u32>(esi);
+    word53C = 1;
+    word540 = eax;
+    ecx = entry - 0x530;
+    enter(c, entry - 0x540, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x5D);  // NativeString_Resize
+    if (memory<u32>(esi) == 0) goto at55F788;
+    ecx = word530;
+    edx = memory<u32>(esi + 4);
+    eax = word52C;
+    word53C = ecx;
+    word540 = edx;
+    word544 = eax;
+    enter(c, entry - 0x544, game::exe::fn::other::memcpy, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x75);  // _memcpy
+at55F788:
+    word4 = 0;
+    enter(c, entry - 0x538, game::exe::fn::mission::inputSettings, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x88);  // InputSettings_GetSingleton
+    ecx = entry - 0x4FC;
+    word53C = ecx;
+    ecx = eax + 0x78;
+    enter(c, entry - 0x53C, game::exe::fn::lua::globals, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x95);  // LuaStateOwner_GetGlobals
+    word53C = game::exe::var::text::ControlPresets;  // "ControlPresets"
+    edx = entry - 0x524;
+    word540 = edx;
+    ecx = eax;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0x540, game::exe::fn::lua::byName, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0xAE);  // LuaObject_GetByName
+    ecx = entry - 0x530;
+    word53C = ecx;
+    edx = entry - 0x4E8;
+    word540 = edx;
+    ecx = eax;
+    part<u8>(word4, 0) = u8(2);
+    enter(c, entry - 0x540, game::exe::fn::units::valueAtString, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0xC7);  // LuaObject_GetByNativeString_00b68100
+    ecx = entry - 0x524;
+    part<u8>(word4, 0) = u8(4);
+    enter(c, entry - 0x538, game::exe::fn::lua::end, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0xD8);  // LuaObject_Destruct
+    ecx = entry - 0x4FC;
+    part<u8>(word4, 0) = u8(5);
+    enter(c, entry - 0x538, game::exe::fn::lua::end, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0xE9);  // LuaObject_Destruct
+    eax = entry - 0x4E8;
+    ecx = (entry - 0x54C);
+    word528 = (entry - 0x54C);
+    word550 = eax;
+    enter(c, entry - 0x550, game::exe::fn::luaObject::copyConstruct, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0xFC);  // LuaObject_CopyConstruct
+    ecx = entry - 0x510;
+    enter(c, entry - 0x54C, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x105);  // LuaReader_Construct
+    word53C = eax;
+    part<u8>(word4, 0) = u8(6);
+    enter(c, entry - 0x53C, game::exe::fn::mission::inputSettings, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x113);  // InputSettings_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x53C, game::exe::fn::mission::readKeyboard, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x11A);  // InputSettings_ReadKeyboardArchive
+    ecx = entry - 0x510;
+    part<u8>(word4, 0) = u8(5);
+    enter(c, entry - 0x538, game::exe::fn::saved::endReader, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x12B);  // LuaReader_DestroyStackInstance
+    ecx = entry - 0x4E8;
+    part<u8>(word4, 0) = u8(0);
+    enter(c, entry - 0x538, game::exe::fn::lua::end, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x13C);  // LuaObject_Destruct
+    eax = word52C;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at55F959;
+    ecx = word530;
+    word53C = 1;
+    ecx += 1;
+    word540 = ecx;
+    word544 = eax;
+    enter(c, entry - 0x544, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x163);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x544, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x16A);  // SizedStoragePool_ReturnBlock
+    goto at55F959;
+at55F87F:
+    ecx = entry - 0x4D4;
+    enter(c, entry - 0x538, game::exe::fn::mission::constructScripts, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x178);  // LuaStateOwner_Construct
+    word53C = 1;
+    ecx = entry - 0x4D4;
+    word4 = 7;
+    enter(c, entry - 0x53C, game::exe::fn::mission::openScripts, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x18E);  // LuaStateOwner_Open
+    word53C = 1;
+    ecx = edi + 0x3C;
+    word540 = ecx;
+    ecx = entry - 0x4D4;
+    enter(c, entry - 0x540, game::exe::fn::mission::runFile, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x19D);  // LuaStateOwner_RunScriptWithOverrides
+    edx = entry - 0x510;
+    word53C = edx;
+    ecx = entry - 0x4D4;
+    enter(c, entry - 0x53C, game::exe::fn::lua::globals, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x1AB);  // LuaStateOwner_GetGlobals
+    word53C = game::exe::var::text::Preset;  // "Preset"
+    ecx = entry - 0x524;
+    word540 = ecx;
+    ecx = eax;
+    part<u8>(word4, 0) = u8(8);
+    enter(c, entry - 0x540, game::exe::fn::lua::byName, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x1C4);  // LuaObject_GetByName
+    ecx = entry - 0x510;
+    part<u8>(word4, 0) = u8(0xAu);
+    enter(c, entry - 0x538, game::exe::fn::lua::end, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x1D5);  // LuaObject_Destruct
+    ecx = entry - 0x524;
+    enter(c, entry - 0x538, game::exe::fn::planes::luaIsNil, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x1DE);  // LuaObject_IsNil
+    if (u8(eax) != 0) goto at55F934;
+    edx = entry - 0x524;
+    ecx = (entry - 0x54C);
+    word528 = (entry - 0x54C);
+    word550 = edx;
+    enter(c, entry - 0x550, game::exe::fn::luaObject::copyConstruct, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x1F5);  // LuaObject_CopyConstruct
+    ecx = entry - 0x4FC;
+    enter(c, entry - 0x54C, game::exe::fn::script::BSP_LuaReader_Construct, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x1FE);  // LuaReader_Construct
+    word53C = eax;
+    part<u8>(word4, 0) = u8(0xBu);
+    enter(c, entry - 0x53C, game::exe::fn::mission::inputSettings, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x20C);  // InputSettings_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x53C, game::exe::fn::mission::readKeyboard, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x213);  // InputSettings_ReadKeyboardArchive
+    ecx = entry - 0x4FC;
+    part<u8>(word4, 0) = u8(0xAu);
+    enter(c, entry - 0x538, game::exe::fn::saved::endReader, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x224);  // LuaReader_DestroyStackInstance
+at55F934:
+    ecx = entry - 0x524;
+    part<u8>(word4, 0) = u8(7);
+    enter(c, entry - 0x538, game::exe::fn::lua::end, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x235);  // LuaObject_Destruct
+    ecx = entry - 0x4D4;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x538, game::exe::fn::mission::endScripts, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x249);  // LuaStateOwner_Close_00b669a0
+at55F959:
+    word53C = 0;
+    ecx = edi;
+    enter(c, entry - 0x53C, game::exe::fn::controlBindingScreen::refreshPage, game::exe::fn::controlBindingScreen::loadSelectedPreset + 0x252);  // ControlBindingScreen_RefreshPage
+    ecx = wordC;
+    edi = word538;
+    memory<u32>(x32::g_fs) = ecx;
+    esi = word534;
+    c.esp = entry + 4; return;
 }
 
 // 55FA80
@@ -605,7 +723,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::ControlBindingScreen_UpdateBindingRowText), "auto_menu", "ControlBindingScreen_UpdateBindingRowText", GAME_MEMBER(ControlBindingScreen_UpdateBindingRowText)},
     {EXE_ROW(fn::controlBindingScreen::adjustSetting), "auto_menu", "ControlBindingScreen_AdjustSetting", GAME_MEMBER(ControlBindingScreen_AdjustSetting)},
     {s32(game::exe::fn::camera::BSP_ControlBindingScreen_OnListboxSelectionChang), "auto_menu", "ControlBindingScreen_OnListboxSelectionChanged", enter_55D180},
-    {EXE_ROW(fn::controlBindingScreen::loadSelectedPreset), "auto_menu", "ControlBindingScreen_LoadSelectedPreset", GAME_MEMBER(ControlBindingScreen_LoadSelectedPreset)},
+    {EXE_ROW(fn::controlBindingScreen::loadSelectedPreset), "auto_menu", "ControlBindingScreen_LoadSelectedPreset", enter_55F710},
     {EXE_ROW(fn::menu::ControlBindingScreen_Enter), "auto_menu", "ControlBindingScreen_Enter", GAME_MEMBER(ControlBindingScreen_Enter)},
     {EXE_ROW(fn::camera::BSP_ControlBindingScreen_ConfirmOrNextDevice), "auto_menu", "ControlBindingScreen_ConfirmOrNextDevice", GAME_MEMBER(ControlBindingScreen_ConfirmOrNextDevice)},
     {s32(game::exe::fn::camera::BSP_ControlBindingScreen_HandleGuiEvent), "auto_menu", "ControlBindingScreen_HandleGuiEvent", enter_560BF0},
@@ -616,7 +734,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_LoadingScreen_ReportProgress), "auto_menu", "LoadingScreen_ReportProgress", GAME_STDCALL(LoadingScreen_ReportProgress)},
 };
 extern "C" const x32::Fn k3a_0055CCC0 = GAME_MEMBER(ControlBindingScreen_AdjustSetting); extern "C" void k3_0055CCC0(x32::Cpu& c) { k3a_0055CCC0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0055F710 = GAME_MEMBER(ControlBindingScreen_LoadSelectedPreset); extern "C" void k3_0055F710(x32::Cpu& c) { k3a_0055F710(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0055F710 = enter_55F710; extern "C" void k3_0055F710(x32::Cpu& c) { k3a_0055F710(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00568220 = GAME_STDCALL(GuiColour_StaticRed); extern "C" void k3_00568220(x32::Cpu& c) { k3a_00568220(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0057BEC0 = GAME_STDCALL(LoadingScreen_ReportProgress); extern "C" void k3_0057BEC0(x32::Cpu& c) { k3a_0057BEC0(c); }   // K3 direct target
 const bool installed = install(rows);

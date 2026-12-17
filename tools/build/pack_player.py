@@ -19,6 +19,8 @@ INI = REPO + '/config/game/replace.ini'
 LABEL = a[0]; LAYOUT = 'g6'; FZ = opt('--freeze', REPO + '/out/player/freeze'); OUT = opt('--out', REPO + '/out/package') + '/' + LABEL
 _b = json.load(open(FZ + '/build.json')) if os.path.exists(FZ + '/build.json') else None     # written by player.py link only when no unit FAILED (17/12)
 if not _b or _b.get('failed'): sys.exit('pack_player: %s/build.json %s: the build had FAILED units or did not link; no package' % (FZ, 'missing' if not _b else 'lists ' + ' '.join(_b['failed'])))
+_cm = subprocess.run(['git', 'grep', '-nIE', r'^(<<<<<<<|>>>>>>>) ', '--', '.', ':!*.md'], cwd=REPO, capture_output=True, text=True, errors='replace').stdout.strip()
+if _cm: sys.exit('pack_player: merge conflict markers in tracked files, no package (17/12 lane B):\n' + _cm[:2000])
 P = OUT + '/BSP64'; EXE = 'Battlestations Pacific x64.exe'
 SET = json.load(open(REPO + '/local.json')) if os.path.exists(REPO + '/local.json') else json.load(open('C:/BSP/BSP_Source/local.json'))
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()

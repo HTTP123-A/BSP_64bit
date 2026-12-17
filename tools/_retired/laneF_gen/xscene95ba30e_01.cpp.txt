@@ -1,0 +1,29 @@
+// 95BF50
+Object_4* function_95BF50(Object_3* self, Object_4* object, s32 arg2, s32 arg3, s32 arg4) {
+    const s32 value_4 = self->field_4;
+    s32 value{};
+    s32 value2{};
+    s32 value_42{};
+    if (value_4 != 0) {
+        const s32 value_8 = self->field_8;
+        const s32 value3 = (value_8 - value_4) / 68;
+        if (value3 != 0) {
+            const s32 value4 = (arg3 - value_4) / 68;
+            value2 = value4;
+            exe::function_95B130(self, arg2, arg3, 1, arg4);
+            value_42 = self->field_4;
+            value = value_42 + value2 * 68;
+            object->field_4 = value;
+            object->field_0.address = addressOf(self);
+            return object;
+        }
+    }
+    value2 = 0;
+    exe::function_95B130(self, arg2, arg3, 1, arg4);
+    value_42 = self->field_4;
+    value = value_42 + value2 * 68;
+    object->field_4 = value;
+    object->field_0.address = addressOf(self);
+    return object;
+}
+

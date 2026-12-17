@@ -1,0 +1,53 @@
+// B542D0
+// to polish: 7 places without a name
+void ParticleBlendPass_Initialize(ParticleBlendPass* self, u32, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    auto* allocate2 = as<PostEffect20h>(allocate(32u));
+    struct { String part; u8 rest[16]; } string_{};
+    String& string = string_.part;
+    string.length = addressOf(allocate2);
+    RenderChild* construct{};
+    u32 value{};
+    if (!allocate2) {
+        value = 0u;
+        construct = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(advance(&string, 8), kText_blendparticles_mshd);
+        construct = exe::PostEffect20h_Construct(allocate2, advance(&string, 8), 3, 0);
+        value = 1u;
+    }
+    self->renderChild_8.address = addressOf(construct);
+    if (value & 1) advance(&string, 8)->destroy();
+    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 0, arg2);
+    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 1, arg3);
+    float x = float(arg4);
+    if (arg4 < 0) x += 4.2949673e+09f;
+    at<float>(&string, 8) = 0.5f / x;
+    float x2 = float(arg5);
+    if (arg5 < 0) x2 += 4.2949673e+09f;
+    auto* object = &self->field_10;
+    object->field_8 = 0.0f;
+    object->field_C = 0.0f;
+    string.length = 0;
+    string.characters.address = 0;
+    at<float>(&string, 12) = 0.5f / x2;
+    object->field_0 = at<float>(&string, 8);
+    object->field_4 = at<float>(&string, 12);
+    exe::NativeString_Resize(&string, 14, 1);
+    auto* characters = string.characters.get();
+    if (characters) std::memcpy(characters, pointer<void>(kText_cSampleOffsets), u32(string.length + 1));
+    exe::Material_RegisterFloat4ArrayParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, object, 1);
+    string.destroy();
+    auto* allocate3 = as<RenderTextureSurfaceOwner>(allocate(24u));
+    RenderTextureSurfaceOwner* result{};
+    if (!allocate3) {
+        result = nullptr;
+    }
+    else {
+        result = exe::RenderTextureSurfaceOwner_Construct_D61EB8(allocate3, arg4, arg5, arg6, arg7, arg8, arg9);
+    }
+    self->renderTextureSurfaceOwner_C.address = addressOf(result);
+    const s32 primarySurface = exe::RenderTextureSurfaceOwner_GetPrimarySurface(result);
+    exe::PostEffect_SetColor0Surface(self->renderChild_8, primarySurface);
+}
+

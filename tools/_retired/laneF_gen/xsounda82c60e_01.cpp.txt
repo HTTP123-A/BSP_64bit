@@ -1,0 +1,68 @@
+// A82C60
+void SoundSample_Destruct(SoundSample* self) {
+    Object_5 local{};
+    local.soundSample_8.address = addressOf(self);
+    self->vtable = kTable_SoundSample;
+    if (self->field_68) {
+        exe::function_C2DDEE(&local.field_4, 0);
+        if (callInterface<s32>(self->field_68.get(), 2, {0, 1}) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+        if (callInterface<s32>(self->field_68.get(), 2, {0, 1}) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+        exe::function_C2DDEE(&local, 0);
+        auto* data = self->data.get();
+        data->field_28 = data->field_28 + local.field_0 - local.field_4;
+        auto* characters = self->name.characters.get();
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_F8BBEC);
+        exe::function_4254B0(characters, kText_SOUND_s_mem_d, characters, local.field_0 - local.field_4);
+    }
+    exe::SoundSampleCache_RemoveByPointer(g_F8BBE8, self);
+    auto* data2 = self->data.get();
+    if (data2) {
+        letGo(data2);
+        self->data.address = 0;
+    }
+    auto* soundSamplePointers = &self->field_6C;
+    exe::SoundSamplePointers_Resize(soundSamplePointers, 0);
+    exe::free(soundSamplePointers->field_0);
+    self->eventPath.destroy();
+    self->field_58.destroy();
+    self->name.destroy();
+    auto* soundSampleParameters = &self->field_44;
+    exe::SoundSampleParameters_Resize(soundSampleParameters, 0);
+    exe::free(soundSampleParameters->field_0);
+    exe::RefCounted_DestroyBase(self);
+}
+
+// A82C60
+void SoundSample_Destruct(SoundSample* self) {
+    Object_5 local{};
+    local.soundSample_8.address = addressOf(self);
+    self->vtable = kTable_SoundSample;
+    if (self->field_68) {
+        exe::function_C2DDEE(&local.field_4, 0);
+        if (callInterface<s32>(self->field_68.get(), 2, {0, 1}) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+        if (callInterface<s32>(self->field_68.get(), 2, {0, 1}) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+        exe::function_C2DDEE(&local, 0);
+        auto* data = self->data.get();
+        data->field_28 = data->field_28 + local.field_0 - local.field_4;
+        auto* characters = self->name.characters.get();
+        if (!characters) characters = pointer<char>(game::exe::var::data::data_F8BBEC);
+        exe::function_4254B0(characters, kText_SOUND_s_mem_d, characters, local.field_0 - local.field_4);
+    }
+    exe::SoundSampleCache_RemoveByPointer(g_F8BBE8, self);
+    auto* data2 = self->data.get();
+    if (data2) {
+        letGo(data2);
+        self->data.address = 0;
+    }
+    auto* soundSamplePointers = &self->field_6C;
+    exe::SoundSamplePointers_Resize(soundSamplePointers, 0);
+    exe::free(soundSamplePointers->field_0);
+    self->eventPath.destroy();
+    self->field_58.destroy();
+    self->name.destroy();
+    auto* soundSampleParameters = &self->field_44;
+    exe::SoundSampleParameters_Resize(soundSampleParameters, 0);
+    exe::free(soundSampleParameters->field_0);
+    exe::RefCounted_DestroyBase(self);
+}
+

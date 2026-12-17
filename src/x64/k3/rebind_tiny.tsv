@@ -1,0 +1,19 @@
+# 17/12 lane B: laneE7 0216de22a moved these 18 K3 targets to tiny_k3.inc (included by shared/tiny_functions.cpp, ROW macro rows); va, old, new
+004C9C90	?	own/shared/tiny_functions.cpp
+00A317F0	?	own/shared/tiny_functions.cpp
+00A8FDC0	?	own/shared/tiny_functions.cpp
+00AD5740	?	own/shared/tiny_functions.cpp
+00AE0750	?	own/shared/tiny_functions.cpp
+00AE2CA0	?	own/shared/tiny_functions.cpp
+00AF10A0	?	own/shared/tiny_functions.cpp
+00AF10B0	?	own/shared/tiny_functions.cpp
+00AF1120	?	own/shared/tiny_functions.cpp
+00B1BF20	?	own/shared/tiny_functions.cpp
+00B1BF30	?	own/shared/tiny_functions.cpp
+00B48D00	?	own/shared/tiny_functions.cpp
+00B4CB10	?	own/shared/tiny_functions.cpp
+00B4CB90	?	own/shared/tiny_functions.cpp
+00B4D170	?	own/shared/tiny_functions.cpp
+00B4EC50	?	own/shared/tiny_functions.cpp
+00BC3010	?	own/shared/tiny_functions.cpp
+00BDEF80	?	own/shared/tiny_functions.cpp

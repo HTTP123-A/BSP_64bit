@@ -1,0 +1,37 @@
+// 4BC6D0
+void Game_BeginLeaderboardRead(Game* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    if (u8(arg7) != 0) {
+        exe::Game_CreateFriendsEnumerator(self);
+        exe::Game_BeginFriendsLeaderboardRead(self, arg4, arg5, arg6);
+        return;
+    }
+    const s32 value_7054 = self->field_7054;
+    if (value_7054 != 0) {
+        exe::free(value_7054);
+        self->field_7054 = 0;
+    }
+    struct { Object_3 part; u8 rest[128]; } local_{};
+    Object_3& local = local_.part;
+    local.field_8 = arg4;
+    local.field_C = 0;
+    if (arg1 == 0) {
+        exe::function_A4D40A(0, arg2, arg3, 17, 1, &local.field_8, &local, &local.field_4);
+    }
+    else {
+        exe::function_A4D410(0, arg1, 17, 1, &local.field_8, &local, &local.field_4);
+    }
+    const s32 new_ = exe::operator_new(local.field_0);
+    const s32 value_0 = local.field_0;
+    self->field_7054 = new_;
+    auto* object = &self->field_7038;
+    object->field_0 = 0;
+    object->field_4 = 0;
+    object->field_8 = 0;
+    object->field_C = 0;
+    object->field_10 = 0;
+    object->field_14 = 0;
+    object->field_18 = 0;
+    exe::function_A4D3F8(local.field_4, self->field_7054, value_0, 0, object);
+    self->request = 2;
+}
+

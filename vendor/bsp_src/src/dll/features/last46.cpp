@@ -81,6 +81,25 @@ float CallNF(u32 f, u32 c, u32 d, const u32* a, u32 n) {
     default: return reinterpret_cast<float(__fastcall*)(u32, u32, u32, u32)>(f)(c, d, a[0], a[1]);
     }
 }
+// the C++ body is a function of this program: called as itself (x86: __fastcall as declared; x64: the one convention), never through
+// a 32-bit address
+u32 BodyN(const void* b, u32 c, u32 d, const u32* a, u32 n) {
+    switch (n) {
+    case 0: return reinterpret_cast<u32(__fastcall*)(u32, u32)>(b)(c, d);
+    case 1: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32)>(b)(c, d, a[0]);
+    case 2: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32)>(b)(c, d, a[0], a[1]);
+    case 3: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2]);
+    case 4: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2], a[3]);
+    default: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2], a[3], a[4], a[5]);
+    }
+}
+float BodyNF(const void* b, u32 c, u32 d, const u32* a, u32 n) {
+    switch (n) {
+    case 0: return reinterpret_cast<float(__fastcall*)(u32, u32)>(b)(c, d);
+    case 1: return reinterpret_cast<float(__fastcall*)(u32, u32, u32)>(b)(c, d, a[0]);
+    default: return reinterpret_cast<float(__fastcall*)(u32, u32, u32, u32)>(b)(c, d, a[0], a[1]);
+    }
+}
 extern "C" void __cdecl l46_compare(ShimFrame* s) {
     const int i = static_cast<int>(s->id);
     const Row& r = kRows[i];
@@ -88,11 +107,11 @@ extern "C" void __cdecl l46_compare(ShimFrame* s) {
     if (r.check) r.check(f);
     else if (r.flags & l46::F_FLOAT) {
         f.fres = CallNF(l46_orig[i], f.ecx, f.edx, f.a, r.pops / 4);
-        const float b = CallNF(reinterpret_cast<u32>(r.body), f.ecx, f.edx, f.a, r.pops / 4);
+        const float b = BodyNF(r.body, f.ecx, f.edx, f.a, r.pops / 4);
         f.ok = f.fres == b || (f.fres != f.fres && b != b);
     } else {
         f.eax = CallN(l46_orig[i], f.ecx, f.edx, f.a, r.pops / 4);
-        f.ok = f.eax == CallN(reinterpret_cast<u32>(r.body), f.ecx, f.edx, f.a, r.pops / 4);
+        f.ok = f.eax == BodyN(r.body, f.ecx, f.edx, f.a, r.pops / 4);
     }
     s->eax = f.eax;
     if (r.flags & l46::F_FLOAT) memcpy(&s->id, &f.fres, 4);   // the float entry loads it from there

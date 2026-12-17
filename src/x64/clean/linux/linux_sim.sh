@@ -7,6 +7,7 @@
 #   bash src/x64/clean/linux/linux_sim.sh "./sim ships Fletcher"      (setarch -R: about 1 run in 8 the exe image cannot be mapped at 0x7C000000 with ASLR)
 # LH_HOST=big|small (small = pctest; default big), LH_ORA=folder of the oracle next to the agent folder (default fn_ora; pctest: fn_ora_big = a copy of big's)
 # LH_CORE=path: the translation archive to link (default fn_ora o/core.a), e.g. ~/bsp_ci/agents/faultsim/core_g2e6daa8a7b7_1216/core.a
+# LH_NAME=agent folder on the host (default linuxhost; a second lane builds in its own folder, snapshots stay in ../linuxhost/snaps), LH_J=make jobs (default 8)
 # LH_EXTRA="own/planes own/ai ... own/x.cpp" adds every .cpp of those folders (with subfolders) or those files to the host (trying the next subsystems).
 # Programs there:  ./sim ships|captain|gunnery|integrate|lead|snap [CLASS]   (snap: SNAP=<snapshot> SNAP_WORLD SNAP_TOL SNAP_SHIPS)
 #                  ./sim ships|captain|gunnery [CLASS]   env TICKS DT SWELL HEEL2 HULL=box STUB_YAW SHOW_SPLIT
@@ -14,8 +15,10 @@
 H="$(cd "$(dirname "$0")" && pwd)"; C="$H/.."; R="$(cd "$C/../../.." && pwd)"; OUT="$R/out/linux/sim"; mkdir -p "$OUT"
 GAME="${GAME:-$R/out/game}"; MSL="$R/../Battlestation Pacifics/MOD/native/test/msl/step"
 [ -f "$GAME/scripts/datatables/autoload/vehicleclasses.lua" ] || { echo "INFRA: no game data in $GAME"; exit 2; }
+# LH_EXTRA=player: every unit of the player's game (linux/player_sources.py from modules.json, minus linux/left_out.txt) with its module's include folders
+python -I -B "$H/player_sources.py" "$OUT" > /dev/null || exit 1
 cd "$C" && { for f in geometry library_arrays library_objects library_trees memory observers strings tick_order; do echo own/shared/$f.cpp; done
-             for f in ../own/physics/*.cpp; do echo own/physics/$(basename $f); done; for f in ship_drive ship_steering ship_neighbours path_nodes; do echo own/ai/$f.cpp; done; echo own/weapon_cpp.cpp; echo own/gui_call.cpp; echo own/weapons/shots/flight.cpp; echo own/ships/hydro.cpp; echo own/ships/damage.cpp; echo own/ships/turning.cpp; echo own/ships/motion.cpp; echo own/units/power_ups.cpp; echo own/ocean/spectrum.cpp; echo own/ocean/coverage.cpp; echo own/ocean/field.cpp; echo own/ocean/heights.cpp; echo own/ships/heel.cpp; echo own/ships/helm.cpp; echo own/hot_math.cpp; echo own/hot_pose.cpp; echo own/hot_tick.cpp; echo own/ai/ship_avoidance.cpp; echo own/ships/repair.cpp; echo tests/writer/harness.cpp; echo linux/bsp_linux_sim.cpp; echo linux/snapshot.cpp; for d in $LH_EXTRA; do if [ -f "$d" ]; then echo $d; else find $d -name '*.cpp' | sort; fi; done; } | awk '!seen[$0]++' > "$OUT/linux_sources.txt"
+             for f in own/physics/*.cpp; do echo $f; done; for f in ship_drive ship_steering ship_neighbours path_nodes; do echo own/ai/$f.cpp; done; echo own/weapon_cpp.cpp; echo own/gui_call.cpp; echo own/weapons/shots/flight.cpp; echo own/ships/hydro.cpp; echo own/ships/damage.cpp; echo own/ships/turning.cpp; echo own/ships/motion.cpp; echo own/units/power_ups.cpp; echo own/ocean/spectrum.cpp; echo own/ocean/coverage.cpp; echo own/ocean/field.cpp; echo own/ocean/heights.cpp; echo own/ships/heel.cpp; echo own/ships/helm.cpp; echo own/hot_math.cpp; echo own/hot_pose.cpp; echo own/hot_tick.cpp; echo own/scene/step_jobs.cpp; echo own/ai/ship_avoidance.cpp; echo own/ships/repair.cpp; echo tests/writer/harness.cpp; echo ultra_x64.cpp; echo gen_src/dll/settings.cpp; echo gen_src/dll/features/lift_lab.cpp; echo linux/bsp_linux_sim.cpp; echo linux/snapshot.cpp; for d in $LH_EXTRA; do if [ "$d" = player ]; then cat "$OUT/player_sources.txt"; elif [ -f "$d" ]; then echo $d; else find $d -name '*.cpp' | sort | grep -vxF -f <(grep -v '^#' "$H/left_out.txt" | cut -f1); fi; done; } | awk '!seen[$0]++' > "$OUT/linux_sources.txt"
 python -I -B "$H/settings_keys.py" own/generated_script/xscript83b5e0l_01.cpp > "$H/settings_keys.tsv" || exit 1
 [ -s "$H/settings_keys.tsv" ] || { echo "LINUXHOST INFRA: settings_keys.py found no keys in the settings reader (generated file changed form?)"; exit 2; }
 rm -rf "$OUT/stage" && mkdir -p "$OUT/stage/game/scripts/datatables/autoload" "$OUT/stage/game/scripts/global" "$OUT/stage/msl" "$OUT/stage/shared"
@@ -35,12 +38,18 @@ for name in wanted:
     os.makedirs(os.path.join(sys.argv[3], folder), exist_ok=True)
     shutil.copy(src, os.path.join(sys.argv[3], folder, os.path.basename(src)))
 PY
-cp "$R"/src/shared/msl_*.h "$R"/src/shared/r4_ipc.h "$R"/src/shared/r7_ipc.h "$OUT/stage/shared/"; cp "$H/linux_sim.mk" "$OUT/linux_sources.txt" "$OUT/stage/"
+cp "$R"/src/shared/msl_*.h "$R"/src/shared/r4_ipc.h "$R"/src/shared/r7_ipc.h "$OUT/stage/shared/"; cp "$H/linux_sim.mk" "$OUT/linux_sources.txt" "$OUT/player_units.mk" "$OUT/stage/"; case " $LH_EXTRA " in *" player "*) cp "$R/config/game/replace.ini" "$R/config/game/bsp_ultra.ini" "$OUT/stage/";; esac   # a player build picks rows as the player does (bsp_linux_sim.cpp SERVE_INI)
 # lua/: the Lua and GUI headers of this tree: gen_src/modules (generated, untracked) when present, else the tracked src/game/script/lua_cpp and src/game/ui/gui
 # (a fresh worktree such as the pre-flight's has no gen_src)
+# gen_src/: port.py overlay = the player build's clean/gen_src (vendor/bsp_src/src with the inline asm replaced, untracked); own/ai/ports, gun_fire.h,
+# motion.cpp and the Lua headers include it. overlay needs no MSVC (no env64.txt).
+# wrap/: the wrap modules are written on the host (linux/wraps_gen.py: port.py wrap_text over g++ -E), so port.py, its tables and
+# modules.json go along; nothing is borrowed from a player tree.
+(cd "$C" && python -B port.py overlay > /dev/null) || { echo "LINUXHOST INFRA: port.py overlay failed"; exit 2; }
+(cd "$C" && find gen_src -type f | sort | tar --transform='s,^gen_src/,clean_gen/,' -czf "$OUT/stage/gen.tgz" -T -) || exit 1
 if [ -d gen_src/modules/lua_cpp ]; then LUAHDR=(-C gen_src/modules lua_cpp gui); else LUAHDR=(-C "$R/src/game/script" lua_cpp -C "$R/src/game/ui" gui -C "$R/src/game" ui/gui); fi   # ui/gui once more: lua_cpp reaches it as ../../ui/gui
 [ -d "${LUAHDR[1]}/lua_cpp" ] || { echo "LINUXHOST INFRA: no Lua headers (gen_src/modules or src/game/script)"; exit 2; }
-tar --exclude='own/generated_*' --exclude='own/lanec_*' --transform='s,^\(lua_cpp\|gui\)/,lua/\1/,' -czf "$OUT/stage/clean.tgz" *.h own x64 tests/writer linux "${LUAHDR[@]}" || exit 1
+tar --transform='s,^\(lua_cpp\|gui\)/,lua/\1/,' -czf "$OUT/stage/clean.tgz" *.h *.py ultra_x64.cpp modules.json asm_manual.txt own x64 tests/writer linux "${LUAHDR[@]}" || exit 1
 # gate: the stage of the fault-sim pre-flight gate (tools/faultsim/gate/gate.py). Fresh binaries; ships + captain + gunnery against the exe, r4null on the
 # reference trace (must be CLEAN with the recorded draw-list hash). Last line "LINUXHOST PASS|FAIL ... (N s)"; exit 0 / 1, 2 = could not run.
 # nightly: the same with the slow lengths (captain 2400 ticks = 2 min of sea); gate keeps every build under a minute (captain 1200 ticks).
@@ -63,9 +72,9 @@ echo \"LINUXHOST \$( [ -z \"\$bad\" ] && echo PASS || echo FAIL\$bad ) (run \$((
 fi
 CMD="${1:-for g in ships captain gunnery; do nice -n 19 setarch -R ./sim \$g | tail -1; done; nice -n 19 ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua 20 600 | tail -6}"
 LH_HOST="${LH_HOST:-big}"; ORA="${LH_ORA:-fn_ora}"
-bash "$R/../Battlestation Pacifics/MOD/tools/autotest/ub.sh" "$LH_HOST" linuxhost "exec 9>.run.lock; flock 9; renice -n 19 \$\$ >/dev/null; cp -r stage/. . && rm -rf stage
-ln -sfn ../$ORA/bodies/runtime runtime; mkdir -p clean new && rm -rf new/* && tar -xzf clean.tgz -C new && rsync -rc new/ clean/
+bash "$R/../Battlestation Pacifics/MOD/tools/autotest/ub.sh" "$LH_HOST" "${LH_NAME:-linuxhost}" "exec 9>.run.lock; flock 9; renice -n 19 \$\$ >/dev/null; rm -f replace.ini bsp_ultra.ini; cp -r stage/. . && rm -rf stage
+ln -sfn ../$ORA/bodies/runtime runtime; mkdir -p clean new && rm -rf new/* && tar -xzf clean.tgz -C new && tar -xzf gen.tgz -C new && mv new/clean_gen new/gen_src && rsync -rc new/ clean/
 [ -f lua51/liblua.a ] || { rm -rf lua51 && cp -r ~/lua51src/lua-5.1.5/src lua51 && sed -i \"s/^#define LUA_COMPAT_LSTR\t\t1/#define LUA_COMPAT_LSTR\t\t2/\" lua51/luaconf.h && make -C lua51 -j8 liblua.a CFLAGS=\"-O2 -DLUA_USE_LINUX\" > lua51.log 2>&1; }
-$PRE; [ \"$LH_CORE\" = \"\$(cat core_used.txt 2>/dev/null)\" ] || rm -f sim sim_static bspserver; echo \"$LH_CORE\" > core_used.txt; CORE=\"${LH_CORE:-o/core.a}\" make -k -j8 -f linux_sim.mk R=../$ORA all > make.log 2>&1 || echo BUILD FAILED; grep -E 'error|undefined|multiple' make.log | sort -u | head -40 | cut -c1-260
-export ORA_EXE=\$PWD/../$ORA/bsp_hybrid.exe GAME=\$PWD/game/scripts KEYS=\$PWD/clean/linux/settings_keys.tsv LC_ALL=C; $CMD" "$OUT/stage" | tee "$OUT/last.txt"
+$PRE; [ \"$LH_CORE\" = \"\$(cat core_used.txt 2>/dev/null)\" ] || rm -f sim sim_static bspserver; echo \"$LH_CORE\" > core_used.txt; python3 -B clean/linux/wraps_gen.py ../$ORA > wraps.log 2>&1 || { echo BUILD FAILED; tail -20 wraps.log; }; CORE=\"${LH_CORE:-o/core.a}\" make -k -j${LH_J:-8} -f linux_sim.mk R=../$ORA all > make.log 2>&1 || echo BUILD FAILED; grep -E 'error|undefined|multiple' make.log | sort -u | head -40 | cut -c1-260
+[ -f bsp_ultra.ini ] && export G64_INI=\$PWD/bsp_ultra.ini; export ORA_EXE=\$PWD/../$ORA/bsp_hybrid.exe GAME=\$PWD/game/scripts KEYS=\$PWD/clean/linux/settings_keys.tsv LC_ALL=C; $CMD" "$OUT/stage" | tee "$OUT/last.txt"
 if [ $GATE = 1 ]; then grep -q '^LINUXHOST PASS' "$OUT/last.txt" && exit 0; grep -q '^LINUXHOST FAIL' "$OUT/last.txt" && exit 1; echo "LINUXHOST INFRA (no verdict)"; exit 2; fi

@@ -1,0 +1,16 @@
+// 5FFB20
+void* function_5FFB20(Length_error_std* self, String* name) {
+    auto* result = exe::function_5FD0C0(self, name);
+    Object_17 local{};
+    HintDefinition hintDefinition{};
+    NamedValue namedValue{};
+    if (result == self->field_4.get() || exe::NativeString_LessCaseInsensitive(name, &result->field_C)) {
+        auto* result2 = exe::function_5FF6F0(self, &local, self, result, exe::NamedValue_ConstructFromString(&namedValue, name, exe::function_5FD650(&hintDefinition)));
+        self = result2->length_error_std_0.get();
+        result = result2->field_4.get();
+        exe::LocalisedEntryVector_Destruct(&namedValue);
+        exe::HintDefinition_Destruct(&hintDefinition);
+    }
+    return &result->field_14;
+}
+

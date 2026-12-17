@@ -1,6 +1,7 @@
 // xscene70bee0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene70bee0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene70bee0e {
@@ -175,25 +176,47 @@ ResourceItemZoneDesc* function_718790(ResourceItemZoneDesc* self, u32 arg1) {
 }
 
 // 718810
-void GameResource_Destroy(GameResource* self) {
-    self->other = kTable_GameResource;
-    auto* child_4 = self->field_64.field_4.get();
-    if (child_4) exe::free(child_4);
-    self->field_64.field_4.address = 0;
-    self->field_64.field_8.address = 0;
-    self->field_70 = 0;
-    const s32 value_58 = self->field_58;
-    if (value_58 != 0) exe::free(value_58);
-    self->field_58 = 0;
-    self->field_5C = 0;
-    self->field_60 = 0;
-    const s32 value_48 = self->field_48;
-    if (value_48 != 0) exe::free(value_48);
-    self->field_48 = 0;
-    self->field_4C = 0;
-    self->field_50 = 0;
-    exe::Resource_Destroy(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_718810(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = esi;
+    esi = ecx;
+    word8 = edi;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CFD8CC;
+    eax = memory<u32>(esi + 0x68);
+    edi = 0;
+    if (eax == edi) goto at71882C;
+    wordC = eax;
+    enter(c, entry - 0xC, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::GameResource_Destroy + 0x19);  // _free
+at71882C:
+    memory<u32>(esi + 0x68) = edi;
+    memory<u32>(esi + 0x6C) = edi;
+    memory<u32>(esi + 0x70) = edi;
+    eax = memory<u32>(esi + 0x58);
+    if (eax == edi) goto at718845;
+    wordC = eax;
+    enter(c, entry - 0xC, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::GameResource_Destroy + 0x32);  // _free
+at718845:
+    memory<u32>(esi + 0x58) = edi;
+    memory<u32>(esi + 0x5C) = edi;
+    memory<u32>(esi + 0x60) = edi;
+    eax = memory<u32>(esi + 0x48);
+    if (eax == edi) goto at71885E;
+    wordC = eax;
+    enter(c, entry - 0xC, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::GameResource_Destroy + 0x4B);  // _free
+at71885E:
+    memory<u32>(esi + 0x48) = edi;
+    memory<u32>(esi + 0x4C) = edi;
+    memory<u32>(esi + 0x50) = edi;
+    edi = word8;
+    ecx = esi;
+    esi = word4;
+    { leaveTo(c, entry, game::exe::fn::files::BSP_Resource_Destroy); return; }  // Resource_Destroy
 }
+
 
 // 718870
 s32 GameResource_LookupNamedPointGroup(GameResource* self, Object_19* name, s32 index) {
@@ -220,7 +243,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_GameResource_ContainsNamedPointGroup), "auto_scene", "GameResource_ContainsNamedPointGroup", GAME_MEMBER(GameResource_ContainsNamedPointGroup)},
     {EXE_ROW(fn::scene::CG_scalar_deleting_dtor_718710), "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
     {EXE_ROW(fn::scene::function_718790), "auto_scene", "function_718790", GAME_MEMBER(function_718790)},
-    {EXE_ROW(fn::scene::GameResource_Destroy), "auto_scene", "GameResource_Destroy", GAME_MEMBER(GameResource_Destroy)},
+    {EXE_ROW(fn::scene::GameResource_Destroy), "auto_scene", "GameResource_Destroy", enter_718810},
     {EXE_ROW(fn::files::BSP_GameResource_LookupNamedPointGroup), "auto_scene", "GameResource_LookupNamedPointGroup", GAME_MEMBER(GameResource_LookupNamedPointGroup)},
     {EXE_ROW(fn::effect::load), "auto_scene", "Resource_LoadWithGameFactory", GAME_MEMBER(Resource_LoadWithGameFactory)},
 };

@@ -1,0 +1,50 @@
+// 9BCE50
+// to polish: 2 places without a name
+BotTaskMoveOnPath* BotTaskMoveOnPath_Construct(BotTaskMoveOnPath* self, Object_14* bot) {
+    exe::BotTask_ConstructBase(self, bot, 6);
+    auto* botApproachMoveOnPath = as<BotApproachMoveOnPath>(self->items_3F8);
+    exe::BotApproachMoveOnPath_ConstructWithStates(botApproachMoveOnPath, bot);
+    self->legWeight28 = game::exe::var::rdata::rdata_D20910;
+    botApproachMoveOnPath->table = kTable_BotTaskMoveOnPath;
+    part<s32>(self->items_3F8, 64) = kTable_BotTaskMoveOnPath_;
+    self->field_518 = 1.0f;
+    self->field_51C = -exe::Random_UniformFloatRange(1, 0, 1.0f);
+    const bool isSquadronFlightLeader = exe::Unit_IsSquadronFlightLeader(part<s32>(self->items_3F8, 4));
+    auto* object = as<Object_17>(advance(self, 1100));
+    if (!isSquadronFlightLeader) object = as<Object_17>(advance(self, 1124));
+    self->field_310.address = addressOf(object);
+    callVirtual(object, 1);
+    exe::BotApproach_BindToTask(botApproachMoveOnPath, self);
+    return self;
+}
+
+// 9BCA50
+void BotStateMoveOnPathCircle_Tick(BotStateMoveOnPathCircle* self, u32) {
+    auto* pilotBot = &self->field_4;
+    Object_9 local3{};
+    callVirtual(self->field_4.botApproachMoveOnPath_0.get(), 0, {&local3});
+    auto* botApproachMoveOnPath_0 = pilotBot->botApproachMoveOnPath_0.get();
+    auto* pilotCommand_18 = botApproachMoveOnPath_0->pilotCommand_18.get();
+    pilotCommand_18->field_2B4 = botApproachMoveOnPath_0->field_8->field_18C;
+    pilotCommand_18->field_2B0 = 0;
+    pilotCommand_18->field_2D8 = 1;
+    exe::PilotBot_CommandPitchFromAltitude(pilotBot, local3.field_4, 1.0f);
+    auto* child_8 = pilotBot->botApproachMoveOnPath_0->field_8.get();
+    const s32 value_18 = self->field_18;
+    Object_8 local{};
+    local.field_0 = local3.field_0;
+    local.field_4 = local3.field_8;
+    u32 local2[2]{};
+    exe::BotApproach_CircleSteer(pilotBot, &local, child_8->field_268, value_18, local2);
+    if (callVirtual<s32>(pilotBot->botApproachMoveOnPath_0->field_C.get(), 69) != 0) {
+        exe::WeaponDirector_EndCommand(callVirtual<WeaponDirector*>(pilotBot->botApproachMoveOnPath_0->field_C.get(), 69), game::exe::var::ai::followPath, 1);
+    }
+    auto* singleton = exe::GameTuning_GetSingleton(0);
+    pilotBot->botApproachMoveOnPath_0->bot_1C->field_40 = singleton->field_670;
+    auto* botApproachMoveOnPath_02 = pilotBot->botApproachMoveOnPath_0.get();
+    auto* pilotCommand_182 = botApproachMoveOnPath_02->pilotCommand_18.get();
+    auto* bot_1C = botApproachMoveOnPath_02->bot_1C.get();
+    const float pitchTargetOrLive = exe::PilotCommand_GetPitchTargetOrLive(pilotCommand_182);
+    exe::Bot_SetDirectionFromHeadingPitch(bot_1C, exe::BotTask_CommandedHeading(pilotCommand_182), pitchTargetOrLive);
+}
+

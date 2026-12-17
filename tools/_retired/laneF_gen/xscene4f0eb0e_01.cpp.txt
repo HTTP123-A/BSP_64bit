@@ -1,0 +1,48 @@
+// 4F11C0
+Landscape* Landscape_Construct(Landscape* self, s32 arg1) {
+    exe::GameEntity_Construct(self, 0, arg1);
+    auto* collisionNode = &self->field_1E4;
+    collisionNode->field_0 = kText_eN;
+    exe::CollisionNode_InitFields(collisionNode);
+    collisionNode->landscape_4C.address = addressOf(self);
+    self->field_344 = kTable_UnitPartCollisionShape;
+    self->collisionNode_360.address = addressOf(self ? collisionNode : nullptr);
+    self->field_354 = g_F87574;
+    self->field_358 = g_F87578;
+    self->field_35C = g_F8757C;
+    self->field_348 = self->field_354;
+    self->field_34C = self->field_358;
+    self->field_350 = self->field_35C;
+    self->table = kTable_Landscape;
+    self->entityMatrix74 = kTable_Landscape_;
+    self->field_24 = kTable_Landscape__;
+    self->field_170 = kTable_Landscape___;
+    collisionNode->field_0 = kText_eN_;
+    self->field_344 = kTable_Landscape____;
+    self->field_368 = 0;
+    self->field_36C = 0;
+    self->field_370 = 0;
+    self->field_378 = 0;
+    self->field_37C = 0;
+    self->field_380 = 0;
+    self->field_3C4 = 0;
+    self->field_3C8 = 0;
+    self->field_3D4 = 0;
+    self->field_3E4 = 0;
+    self->field_3F4 = 0;
+    self->field_3F8 = 0;
+    self->field_3FC = kText_N;
+    self->field_400 = 0;
+    self->field_404 = 0;
+    self->field_408 = 0;
+    self->field_414 = 0;
+    self->field_424 = 0;
+    self->field_428 = 0;
+    self->field_42C = 0;
+    self->field_3CC = 0;
+    self->vptr344 = 1;
+    self->vec368 = 1;
+    self->field_C4 = 68;
+    return self;
+}
+

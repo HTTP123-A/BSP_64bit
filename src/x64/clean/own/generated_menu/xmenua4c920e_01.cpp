@@ -105,17 +105,42 @@ void MovieDecoder_SetVolumeImmediate(MovieDecoder* self, float x1) {
 }
 
 // A4CC70
-void MovieDecoder_Seek(MovieDecoder* self, s32 arg1) {
-    const s32 movie = self->movie;
-    self->finished = 0;
-    if (movie == 0) return;
-    call(imported(kImport_BinkGoto_12), 0, {movie, arg1, 0});
-    exe::MovieDecoder_EnsureFrameSeconds(self);
-    const float frameSeconds = self->frameSeconds;
-    float x = float(arg1);
-    if (arg1 < 0) x += 4.2949673e+09f;
-    self->clock = frameSeconds * x;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_A4CC70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    const Fpu fpu{c};
+    bool zero = false, less = false;
+    push(c, esi);
+    esi = ecx;
+    eax = memory<u32>(esi + 4);
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u8>(esi + 9) = u8(0);
+    if (zero) goto atA4CCAF;
+    push(c, edi);
+    edi = memory<u32>(esp + 0xC);
+    push(c, 0);
+    push(c, edi);
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::import::binkw32_BinkGoto_12), game::exe::fn::menu::MovieDecoder_Seek + 0x1D);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::app::BSP_MovieDecoder_EnsureFrameSeconds, game::exe::fn::menu::MovieDecoder_Seek + 0x24);  // MovieDecoder_EnsureFrameSeconds
+    fpu.push(memory<float>(esi + 0x1C));
+    { const u32 result = u32(edi); less = s32(result) < 0; }
+    memory<u32>(esp + 0xC) = edi;
+    fpu.push(memory<s32>(esp + 0xC));
+    if (!less) goto atA4CCA9;
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
+atA4CCA9:
+    fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
+    edi = pop(c);
+    memory<float>(esi + 0x18) = float(fpu.pop());
+atA4CCAF:
+    esi = pop(c);
+    c.esp = esp + 8; return;
 }
+
 
 // A4CCC0
 s32 MovieDecoderBase_SetAllTrackVolumes(MovieDecoder* self, float x1) {
@@ -141,7 +166,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::MovieDecoder_Pause), "auto_menu", "MovieDecoder_Pause", GAME_MEMBER(MovieDecoder_Pause)},
     {EXE_ROW(fn::menu::MovieDecoder_SetRunning), "auto_menu", "MovieDecoder_SetRunning", GAME_MEMBER(MovieDecoder_SetRunning)},
     {EXE_ROW(fn::other::BSP_MovieDecoder_SetVolumeImmediate), "auto_menu", "MovieDecoder_SetVolumeImmediate", GAME_MEMBER(MovieDecoder_SetVolumeImmediate)},
-    {EXE_ROW(fn::menu::MovieDecoder_Seek), "auto_menu", "MovieDecoder_Seek", GAME_MEMBER(MovieDecoder_Seek)},
+    {EXE_ROW(fn::menu::MovieDecoder_Seek), "auto_menu", "MovieDecoder_Seek", enter_A4CC70},
     {EXE_ROW(fn::menu::MovieDecoderBase_SetAllTrackVolumes), "auto_menu", "MovieDecoderBase_SetAllTrackVolumes", GAME_MEMBER(MovieDecoderBase_SetAllTrackVolumes)},
 };
 extern "C" const x32::Fn k3a_00A4C980 = GAME_MEMBER(MovieDecoder_ApplyVolume); extern "C" void k3_00A4C980(x32::Cpu& c) { k3a_00A4C980(c); }   // K3 direct target

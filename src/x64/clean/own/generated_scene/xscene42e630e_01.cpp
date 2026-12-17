@@ -1,6 +1,7 @@
 // xscene42e630e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene42e630e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene42e630e {
@@ -84,24 +85,61 @@ void Application_CaptureModulePath() {
 }
 
 // 43B8B0
-String* PropertyMap_FindBorrowedKeyNode(PropertyMap* self, String* key, Ref<String>* bucket) {
-    auto* bucket2 = exe::PropertyKey_ComputeBucket(key);
-    (*bucket).address = addressOf(bucket2);
-    auto* size = self->size[s32(addressOf(bucket2))].get();
-    if (size) {
-        const s32 length2 = key->length;
-        do {
-            if (size->length == length2) {
-                auto* characters = size->characters.get();
-                if (!characters) characters = pointer<char>(game::exe::var::data::data_E177E4);
-                auto* dataOrEmpty = exe::NativeString_DataOrEmpty(key);
-                if (dataOrEmpty == characters || (dataOrEmpty && characters && exe::stricmp(dataOrEmpty, characters) == 0)) break;
-            }
-            size = pointer<String>(at<s32>(size, 12));
-        } while (size);
-    }
-    return size;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_43B8B0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    word4 = ebx;
+    ebx = arg1;
+    word8 = esi;
+    wordC = edi;
+    word10 = ebx;
+    esi = ecx;
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_PropertyKey_ComputeBucket, game::exe::fn::other::BSP_PropertyMap_FindBorrowedKeyNode + 0xF);  // PropertyKey_ComputeBucket
+    ecx = arg2;
+    memory<u32>(ecx) = eax;
+    edi = memory<u32>(esi + eax * 4 + 8);
+    if (edi == 0) goto at43B911;
+    word10 = ebp;
+    ebp = memory<u32>(ebx);
+at43B8D0:
+    if (memory<u32>(edi) != ebp) goto at43B901;
+    esi = memory<u32>(edi + 4);
+    if (esi != 0) goto at43B8E0;
+    esi = game::exe::var::data::data_E177E4;
+at43B8E0:
+    ecx = ebx;
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_NativeString_DataOrEmpty, game::exe::fn::other::BSP_PropertyMap_FindBorrowedKeyNode + 0x37);  // NativeString_DataOrEmpty
+    if (eax == esi) goto at43B908;
+    if (eax == 0) goto at43B901;
+    if (esi == 0) goto at43B901;
+    word14 = esi;
+    word18 = eax;
+    enter(c, entry - 0x18, game::exe::fn::other::stricmp, game::exe::fn::other::BSP_PropertyMap_FindBorrowedKeyNode + 0x4A);  // __stricmp
+    if (eax == 0) goto at43B908;
+at43B901:
+    edi = memory<u32>(edi + 0xC);
+    if (edi != 0) goto at43B8D0;
+at43B908:
+    ebp = word10;
+    eax = edi;
+    edi = wordC;
+    esi = word8;
+    ebx = word4;
+    c.esp = entry + 0xC; return;
+at43B911:
+    eax = edi;
+    edi = wordC;
+    esi = word8;
+    ebx = word4;
+    c.esp = entry + 0xC; return;
 }
+
+// 43B8B0 typed name kept for callers in this unit
+String* PropertyMap_FindBorrowedKeyNode(PropertyMap* self, String* key, Ref<String>* bucket) { return callVia<String*>(enter_43B8B0, ::game::exe::fn::other::BSP_PropertyMap_FindBorrowedKeyNode, self, {key, bucket}); }   // lane F 17.12: forwards to the plain form at 43B8B0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // 43D2D0
 // to polish: 3 places without a name
@@ -210,7 +248,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hit::space), "auto_scene", "SpatialIndex_GetSingleton", GAME_STDCALL(SpatialIndex_GetSingleton)},
     {EXE_ROW(fn::other::transfer_cstring_key_00438fe0), "auto_scene", "transfer_cstring_key", GAME_MEMBER(transfer_cstring_key)},
     {EXE_ROW(fn::app::BSP_Application_CaptureModulePath), "auto_scene", "Application_CaptureModulePath", GAME_STDCALL(Application_CaptureModulePath)},
-    {EXE_ROW(fn::other::BSP_PropertyMap_FindBorrowedKeyNode), "auto_scene", "PropertyMap_FindBorrowedKeyNode", GAME_MEMBER(PropertyMap_FindBorrowedKeyNode)},
+    {EXE_ROW(fn::other::BSP_PropertyMap_FindBorrowedKeyNode), "auto_scene", "PropertyMap_FindBorrowedKeyNode", enter_43B8B0},
     {EXE_ROW(fn::other::BSP_PropertyMapNode_Destroy), "auto_scene", "PropertyMapNode_Destroy", GAME_STDCALL(PropertyMapNode_Destroy)},
     {EXE_ROW(fn::other::BSP_PropertyMap_Erase), "auto_scene", "PropertyMap_Erase", GAME_MEMBER(PropertyMap_Erase)},
     {EXE_ROW(fn::scene::function_43D7F0), "auto_scene", "function_43D7F0", GAME_CDECL(function_43D7F0)},
@@ -222,7 +260,7 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_0042E630 = GAME_STDCALL(SpatialIndex_GetSingleton); extern "C" void k3_0042E630(x32::Cpu& c) { k3a_0042E630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00439040 = GAME_STDCALL(Application_CaptureModulePath); extern "C" void k3_00439040(x32::Cpu& c) { k3a_00439040(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0043B8B0 = GAME_MEMBER(PropertyMap_FindBorrowedKeyNode); extern "C" void k3_0043B8B0(x32::Cpu& c) { k3a_0043B8B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0043B8B0 = enter_43B8B0; extern "C" void k3_0043B8B0(x32::Cpu& c) { k3a_0043B8B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043D2D0 = GAME_STDCALL(PropertyMapNode_Destroy); extern "C" void k3_0043D2D0(x32::Cpu& c) { k3a_0043D2D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0043D4D0 = GAME_MEMBER(PropertyMap_Erase); extern "C" void k3_0043D4D0(x32::Cpu& c) { k3a_0043D4D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00444BE0 = GAME_MEMBER(WeatherFloatMap_LookupOrInsert); extern "C" void k3_00444BE0(x32::Cpu& c) { k3a_00444BE0(c); }   // K3 direct target

@@ -23,6 +23,11 @@ inline Vec3 normalizedAsExe(Vec3 a) {                                     // as 
     const float length = std::sqrt(dot(a, a));                             // so an infinite or NaN part gives NaN
     return a * (length > 0.0f ? 1.0f / length : 0.0f);
 }
+inline Vec3 dividedByLengthAsExe(Vec3 a) {                                // as the exe (42B260): the squares added in extended precision, a length of its own below 1e-5,
+    const float square = static_cast<float>((static_cast<double>(a.y) * a.y + static_cast<double>(a.x) * a.x) + static_cast<double>(a.z) * a.z);
+    const float length = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 1e-5f;   // and each part divided by it
+    return {a.x / length, a.y / length, a.z / length};
+}
 inline Vec3 unit(Vec3 a) {                                                // a vector without length stays as it is
     const float l = length(a);
     return l > 0.0f ? a * (1.0f / l) : a;

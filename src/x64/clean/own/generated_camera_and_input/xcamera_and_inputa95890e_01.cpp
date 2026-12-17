@@ -138,30 +138,6 @@ void GamepadForce_ClearAllChannels() {
     }
 }
 
-// A95D70
-GamepadInputDevice* GamepadInputDevice_Initialize_Provisional(GamepadInputDevice* self) {
-    self->assignedSlot = kTable_LogicalTextureBase;
-    self->currentDown = 1;
-    std::memset(&self->field_C, 0, 256u);
-    std::memset(&self->field_10C, 0, 256u);
-    auto* object = &self->field_20C;
-    self->assignedSlot = kTable_GamepadForce;
-    auto* result = exe::function_A948C0();
-    object->field_4.address = addressOf(result);
-    result->field_15 = 1;
-    auto* child_4 = object->field_4.get();
-    child_4->field_4.address = addressOf(child_4);
-    auto* child_42 = object->field_4.get();
-    child_42->field_0.address = addressOf(child_42);
-    auto* child_43 = object->field_4.get();
-    child_43->field_8.address = addressOf(child_43);
-    object->field_8 = 0;
-    self->field_218 = 0.0f;
-    self->field_21C = 0.0f;
-    exe::GamepadForce_PumpRequests(self, 0);
-    return self;
-}
-
 // A95ED0
 u8 native_keyboard_has_activity(KeyboardInputDevice* self) {
     u32 value = 0u;
@@ -318,7 +294,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::native_gamepad_device_name), "auto_camera_and_input", "native_gamepad_device_name", GAME_STDCALL(native_gamepad_device_name)},
     {EXE_ROW(fn::effects::startForce), "auto_camera_and_input", "GamepadForce_SubmitRequest", GAME_REGISTERS(GamepadForce_SubmitRequest)},
     {EXE_ROW(fn::camera::BSP_GamepadForce_ClearAllChannels), "auto_camera_and_input", "GamepadForce_ClearAllChannels", GAME_STDCALL(GamepadForce_ClearAllChannels)},
-    {EXE_ROW(fn::camera::BSP_GamepadInputDevice_Initialize_Provisional), "auto_camera_and_input", "GamepadInputDevice_Initialize_Provisional", GAME_MEMBER(GamepadInputDevice_Initialize_Provisional)},
     {EXE_ROW(fn::camera_and_input::native_keyboard_has_activity), "auto_camera_and_input", "native_keyboard_has_activity", GAME_MEMBER(native_keyboard_has_activity)},
     {EXE_ROW(fn::camera::BSP_KeyboardInputDevice_InitializeState_Provisio), "auto_camera_and_input", "KeyboardInputDevice_InitializeState_Provisional", GAME_MEMBER(KeyboardInputDevice_InitializeState_Provisional)},
     {EXE_ROW(fn::camera_and_input::NativeInputBackend_GetByteF4), "auto_camera_and_input", "NativeInputBackend_GetByteF4", GAME_MEMBER(NativeInputBackend_GetByteF4)},
@@ -329,7 +304,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00A95A80 = GAME_MEMBER(GamepadForce_DestroyState); extern "C" void k3_00A95A80(x32::Cpu& c) { k3a_00A95A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A95890 = GAME_MEMBER(GamepadForce_ClearRequests); extern "C" void k3_00A95890(x32::Cpu& c) { k3a_00A95890(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A95CB0 = GAME_STDCALL(GamepadForce_ClearAllChannels); extern "C" void k3_00A95CB0(x32::Cpu& c) { k3a_00A95CB0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A95D70 = GAME_MEMBER(GamepadInputDevice_Initialize_Provisional); extern "C" void k3_00A95D70(x32::Cpu& c) { k3a_00A95D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A962F0 = GAME_MEMBER(KeyboardInputDevice_InitializeState_Provisional); extern "C" void k3_00A962F0(x32::Cpu& c) { k3a_00A962F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

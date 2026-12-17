@@ -16,11 +16,6 @@ void function_9CE150() {
 
 }
 
-// 9CE290
-void BotStateTakeoff_ExitNoOp() {
-
-}
-
 // 9CF9D0
 bool BotTaskTakeoff_Slot30() {
     return false;
@@ -597,11 +592,6 @@ float OrientedRect_DistanceToPoint(OrientedRect* self, Object_22* point) {
     return std::sqrt(x9);
 }
 
-// 9DAA60
-void ShipAiState_DebugDrawNoOp(u32, u32) {
-
-}
-
 // 9DAA70
 bool function_9DAA70() {
     return false;
@@ -620,7 +610,6 @@ float function_9DAA90() {
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::function_9CDD00), "lanec_ai", "function_9CDD00", GAME_STDCALL(function_9CDD00)},
     {EXE_ROW(fn::ai::function_9CE150), "lanec_ai", "function_9CE150", GAME_STDCALL(function_9CE150)},
-    {EXE_ROW(fn::ai::BotStateTakeoff_ExitNoOp), "lanec_ai", "BotStateTakeoff_ExitNoOp", GAME_STDCALL(BotStateTakeoff_ExitNoOp)},
     {EXE_ROW(fn::ai::BotTaskTakeoff_Slot30), "lanec_ai", "BotTaskTakeoff_Slot30", GAME_STDCALL(BotTaskTakeoff_Slot30)},
     {EXE_ROW(fn::ai::function_9CF9E0), "lanec_ai", "function_9CF9E0", GAME_STDCALL(function_9CF9E0)},
     {EXE_ROW(fn::ai::BotTaskTakeoff_Slot10), "lanec_ai", "BotTaskTakeoff_Slot10", GAME_STDCALL(BotTaskTakeoff_Slot10)},
@@ -639,7 +628,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::validate_NavigatorBot_parameters), "lanec_ai", "validate_NavigatorBot_parameters", GAME_STDCALL(validate_NavigatorBot_parameters)},
     {EXE_ROW(fn::ships::fn_9D5E00), "lanec_ai", "function_9D5E00", GAME_STDCALL(function_9D5E00)},
     {EXE_ROW(fn::ai::OrientedRect_DistanceToPoint), "lanec_ai", "OrientedRect_DistanceToPoint", GAME_MEMBER(OrientedRect_DistanceToPoint)},
-    {EXE_ROW(fn::ai::ShipAiState_DebugDrawNoOp), "lanec_ai", "ShipAiState_DebugDrawNoOp", GAME_STDCALL(ShipAiState_DebugDrawNoOp)},
     {EXE_ROW(fn::ai::function_9DAA70), "lanec_ai", "function_9DAA70", GAME_STDCALL(function_9DAA70)},
     {EXE_ROW(fn::ai::function_9DAA80), "lanec_ai", "function_9DAA80", GAME_STDCALL(function_9DAA80)},
     {EXE_ROW(fn::ai::function_9DAA90), "lanec_ai", "function_9DAA90", GAME_STDCALL(function_9DAA90)},

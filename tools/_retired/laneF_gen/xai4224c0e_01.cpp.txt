@@ -1,0 +1,39 @@
+// 4248A0
+void AvoidZoneRegistry_LoadFromStream(AvoidZoneRegistry* self, Ref<Object_40>* to) {
+    Object_41 local{};
+    local.avoidZoneRegistry_4.address = addressOf(self);
+    exe::AvoidZoneRegistry_ClearLayers(self);
+    String string{};
+    callVirtual((*to).get(), 24, {&string, 0});
+    s32 result = callVirtual<s32>((*to).get(), 14, {0});
+    if (result > 0) {
+        auto* object = &self->field_4;
+        for (;;) {
+            auto* allocate2 = as<TerrainGridLayer>(allocate(40u));
+            local.terrainGridLayer_0.address = addressOf(allocate2);
+            if (!allocate2) {
+                allocate2 = nullptr;
+            }
+            else {
+                allocate2->vtable = kTable_TerrainGridLayer;
+                allocate2->gridFirst = 0;
+                allocate2->gridLast = 0;
+                allocate2->gridEnd = 0;
+                exe::TerrainGridLayer_Deserialize(allocate2, to);
+            }
+            local.terrainGridLayer_0.address = addressOf(allocate2);
+            auto* child_4 = object->field_4.get();
+            auto* buyNode = exe::STL_List_BuyNode(child_4, child_4->field_4, &local);
+            exe::STL_List_IncrementSizeChecked(object, 1);
+            const s32 value = result - 1;
+            child_4->field_4.address = addressOf(buyNode);
+            (*buyNode->field_4.get()).address = addressOf(buyNode);
+            if (result == 1) break;
+            result = value;
+        }
+        self = local.avoidZoneRegistry_4.get();
+    }
+    exe::AvoidZoneRegistry_EndLoad(self);
+    string.destroy();
+}
+

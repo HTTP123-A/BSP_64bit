@@ -1,0 +1,13 @@
+// 7EB380
+void PlaneFxComponent_Step(PlaneFxComponent* self, float seconds) {
+    const float load = stepThrottle(self, seconds);
+    const auto* tuning = exe::GameTuning_GetSingleton();
+    const bool alive = engineRuns(self, seconds);
+    float strength = stepRunning(self, tuning, alive, seconds);
+    strength = modStrength(self->plane.get(), strength);
+    for (s32 i = 0; i < self->partCount; ++i) callVirtual(self->parts.get()[i].get(), 4 /* step */, {strength, seconds});
+    stepEngineSound(self, tuning, engineVolume(self, tuning, alive), load, seconds);
+    if (seconds > 0.0f) stepDamage(self, tuning, seconds);
+    for (auto* holder : {&self->engineSound, &self->damageSound, &self->smoke, &self->fire}) exe::PlaneEngineSound_StepParams(holder, seconds);
+}
+

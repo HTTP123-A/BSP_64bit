@@ -62,23 +62,85 @@ AirOpsSite* AirOpsSite_Construct(AirOpsSite* self) {
 }
 
 // 6CF1C0
-void AirOpsSite_ReadState(AirOpsSite* self, SaveReader* saveReader) {
-    Ref<SaveReader> local{};
-    local.address = addressOf(saveReader);
-    auto* local2 = local.get();
-    exe::SaveReader_ReadObserverRef(local2, &self->field_4, 0, kText_readyPlane);
-    callVirtual(local2, 4, {0, kText_lastLandingTime, 2, &self->field_40});
-    callVirtual(local2, 1, {0, kText_planes});
-    s32 value = 0;
-    for (;;) {
-        if (!callVirtual<bool>(local2, 5, {1, value})) {
-            callVirtual(local2, 2);
-            return;
-        }
-        callVirtual(local2, 4, {1, value, 4, &local});
-        exe::AirOpsSite_PushOccupant(&self->field_20, local);
-        ++value;
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_6CF1C0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    push(c, ecx);
+    push(c, ebx);
+    push(c, esi);
+    esi = memory<u32>(esp + 0x10);
+    push(c, edi);
+    ebx = ecx;
+    esp -= 8;
+    eax = esp;
+    edx = ebx + 4;
+    ecx = esi;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::readyPlane;  // "readyPlane"
+    enter(c, esp, game::exe::fn::other::BSP_SaveReader_ReadObserverRef, game::exe::fn::other::BSP_AirOpsSite_ReadState + 0x26);  // SaveReader_ReadObserverRef
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 2;
+    ecx = ebx + 0x40;
+    memory<u32>(eax + 4) = ecx;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::lastLandingTime;  // "lastLandingTime"
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 0x10);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::other::BSP_AirOpsSite_ReadState + 0x52);
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::planes;  // "planes"
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 4);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::other::BSP_AirOpsSite_ReadState + 0x6D);
+    edi = 0;
+at6CF230:
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 1;
+    memory<u32>(eax + 4) = edi;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 0x14);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::other::BSP_AirOpsSite_ReadState + 0x87);
+    if (u8(eax) == 0) goto at6CF283;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(esp + 0x14) = esp;
+    edx = esp + 0x1C;
+    memory<u32>(eax + 4) = edx;
+    ecx = 1;
+    memory<u32>(eax) = 4;
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x10);
+    push(c, edi);
+    push(c, ecx);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::other::BSP_AirOpsSite_ReadState + 0xB1);
+    eax = memory<u32>(esp + 0x14);
+    push(c, eax);
+    ecx = ebx + 0x20;
+    enter(c, esp, game::exe::fn::other::BSP_AirOpsSite_PushOccupant, game::exe::fn::other::BSP_AirOpsSite_ReadState + 0xBE);  // AirOpsSite_PushOccupant
+    edi += 1;
+    goto at6CF230;
+at6CF283:
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 8);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::other::BSP_AirOpsSite_ReadState + 0xCC);
+    edi = pop(c);
+    esi = pop(c);
+    ebx = pop(c);
+    ecx = pop(c);
+    c.esp = esp + 8; return;
 }
 
 // 6CFA80
@@ -272,7 +334,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::deck::destructBase), "auto_planes", "AirOpsSite_Destruct", GAME_MEMBER(AirOpsSite_Destruct)},
     {EXE_ROW(fn::planes::function_6CED40), "auto_planes", "function_6CED40", GAME_REGISTERS(function_6CED40)},
     {EXE_ROW(fn::other::BSP_AirOpsSite_Construct), "auto_planes", "AirOpsSite_Construct", GAME_MEMBER(AirOpsSite_Construct)},
-    {EXE_ROW(fn::other::BSP_AirOpsSite_ReadState), "auto_planes", "AirOpsSite_ReadState", GAME_MEMBER(AirOpsSite_ReadState)},
+    {EXE_ROW(fn::other::BSP_AirOpsSite_ReadState), "auto_planes", "AirOpsSite_ReadState", enter_6CF1C0},
     {EXE_ROW(fn::planes::BSP_AirFieldSite_Create), "auto_planes", "AirFieldSite_Create", GAME_MEMBER(AirFieldSite_Create)},
     {EXE_ROW(fn::planes::thunk_BSP_AirOpsSiteOccupants_OnNotify), "auto_planes", "thunk_BSP_AirOpsSiteOccupants_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsSiteOccupants_OnNotify)},
     {EXE_ROW(fn::planes::BSP_AirField_Construct), "auto_planes", "AirField_Construct", GAME_MEMBER(AirField_Construct)},
@@ -281,7 +343,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_AirField_Destruct), "auto_planes", "AirField_Destruct", GAME_MEMBER(AirField_Destruct)},
     {EXE_ROW(fn::planes::AirField_ReadRunwayProperties), "auto_planes", "AirField_ReadRunwayProperties", GAME_MEMBER(AirField_ReadRunwayProperties)},
 };
-extern "C" const x32::Fn k3a_006CF1C0 = GAME_MEMBER(AirOpsSite_ReadState); extern "C" void k3_006CF1C0(x32::Cpu& c) { k3a_006CF1C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006CF1C0 = enter_6CF1C0; extern "C" void k3_006CF1C0(x32::Cpu& c) { k3a_006CF1C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006D1C20 = GAME_MEMBER(AirField_Construct); extern "C" void k3_006D1C20(x32::Cpu& c) { k3a_006D1C20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006D3B10 = GAME_MEMBER(AirField_Destruct); extern "C" void k3_006D3B10(x32::Cpu& c) { k3a_006D3B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006CF100 = GAME_MEMBER(AirOpsSite_Construct); extern "C" void k3_006CF100(x32::Cpu& c) { k3a_006CF100(c); }   // K3 direct target

@@ -1,0 +1,21 @@
+// 718810
+void GameResource_Destroy(GameResource* self) {
+    self->other = kTable_GameResource;
+    auto* child_4 = self->field_64.field_4.get();
+    if (child_4) exe::free(child_4);
+    self->field_64.field_4.address = 0;
+    self->field_64.field_8.address = 0;
+    self->field_70 = 0;
+    const s32 value_58 = self->field_58;
+    if (value_58 != 0) exe::free(value_58);
+    self->field_58 = 0;
+    self->field_5C = 0;
+    self->field_60 = 0;
+    const s32 value_48 = self->field_48;
+    if (value_48 != 0) exe::free(value_48);
+    self->field_48 = 0;
+    self->field_4C = 0;
+    self->field_50 = 0;
+    exe::Resource_Destroy(self);
+}
+

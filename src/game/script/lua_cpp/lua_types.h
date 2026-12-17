@@ -116,7 +116,7 @@ struct BindingCall {
     BindingCall& operator=(const BindingCall&) = delete;
 
     // read() before its users: gcc/clang reject a call of an auto member before its definition (MSVC does not care)
-    template <class Read> auto read(int32_t k, Read use) const {
+    template <class Read> auto read(int32_t k, Read use) const -> decltype(use((const LuaObject*)nullptr)) {   // the type spelled: g++ needs it before the uses below (MSVC waits)
         LuaValue slot;
         return use(getArgument(&frame, &slot, k));
     }

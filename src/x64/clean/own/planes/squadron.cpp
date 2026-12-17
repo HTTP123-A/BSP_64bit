@@ -20,7 +20,7 @@ float headingOf(const Squadron* s) {                                         // 
     call(::game::exe::fn::entity::refreshWorld, s);
     return -std::atan2(s->nose.x, s->nose.z);
 }
-bool leaderIsCommitted(const Squadron* s) { return s->leader() && s->leader()->isCommitted != 0; }
+u8 leaderIsCommitted(const Squadron* s) { return s->leader() ? s->leader()->isCommitted : 0; }   // 7EDAC0: the byte itself, as the game reads it
 bool leaderIsThere(const Squadron* s) { return s->isLeaving == 0 && s->isLanding == 0 && s->leader() && s->leader()->isActive(); }
 u32 orderNow(const Squadron* s) { return call(::game::exe::fn::director::currentOrder, s->director.get()); }
 ai::Target* orderedTarget(const Squadron* s, ai::Target* out) {

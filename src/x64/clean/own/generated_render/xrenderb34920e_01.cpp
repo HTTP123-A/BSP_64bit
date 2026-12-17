@@ -1,17 +1,43 @@
 // xrenderb34920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb34920e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb34920e {
 namespace {
 // B34920
-// to polish: 2 places without a name
-void ShaderBuilder_ApplyDescriptorRenderStates(MaterialPass* materialPass, Object_2* object) {
-    for (u32 i = 0u; i < object->field_BC; ++i) {
-        auto* child_B8 = object->field_B8.get();
-        exe::MaterialPass_SetRenderState(materialPass, at<s32>(child_B8, s32(i) * 8), at<s32>(child_B8, s32(i) * 8 + 4));
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_B34920(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    word4 = esi;
+    word8 = edi;
+    edi = arg2;
+    esi = 0;
+    if (memory<u32>(edi + 0xBC) <= esi) goto atB34965;
+    wordC = ebx;
+    ebx = arg1;
+    goto atB34940;
+atB34940:
+    eax = memory<u32>(edi + 0xB8);
+    ecx = memory<u32>(eax + esi * 8 + 4);
+    edx = memory<u32>(eax + esi * 8);
+    eax = eax + esi * 8;
+    word10 = ecx;
+    word14 = edx;
+    ecx = ebx;
+    enter(c, entry - 0x14, game::exe::fn::render::BSP_MaterialPass_SetRenderState, game::exe::fn::render::BSP_ShaderBuilder_ApplyDescriptorRenderStates + 0x39);  // MaterialPass_SetRenderState
+    esi += 1;
+    if (esi < memory<u32>(edi + 0xBC)) goto atB34940;
+    ebx = wordC;
+atB34965:
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 0xC; return;
 }
 
 // B34A50
@@ -312,7 +338,7 @@ ShaderBuilder* ShaderBuilder_ConstructNativeStorage(ShaderBuilder* self) {
 void enter_B34AA0(Cpu& c) { enterPrivate(c, 1, [&] { return ShaderBuilder_AppendInterpolatorMapping(incoming<ShaderBuilder*>(c.ecx), incoming<ShaderBuilder*>(c.eax), incomingArgument<Object_7*>(c, 0)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::render::BSP_ShaderBuilder_ApplyDescriptorRenderStates), "auto_render", "ShaderBuilder_ApplyDescriptorRenderStates", GAME_STDCALL(ShaderBuilder_ApplyDescriptorRenderStates)},
+    {EXE_ROW(fn::render::BSP_ShaderBuilder_ApplyDescriptorRenderStates), "auto_render", "ShaderBuilder_ApplyDescriptorRenderStates", enter_B34920},
     {EXE_ROW(fn::render::ShaderInterpolatorWordArray_Resize), "auto_render", "ShaderInterpolatorWordArray_Resize", GAME_MEMBER(ShaderInterpolatorWordArray_Resize)},
     {s32(game::exe::fn::render::BSP_ShaderBuilder_AppendInterpolatorMapping), "auto_render", "ShaderBuilder_AppendInterpolatorMapping", enter_B34AA0},
     {EXE_ROW(fn::render::BSP_ShaderBinaryCacheRecord_Destroy), "auto_render", "ShaderBinaryCacheRecord_Destroy", GAME_MEMBER(ShaderBinaryCacheRecord_Destroy)},
@@ -325,7 +351,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderBinaryCache_LoadRecords), "auto_render", "ShaderBinaryCache_LoadRecords", GAME_MEMBER(ShaderBinaryCache_LoadRecords)},
     {EXE_ROW(fn::render::BSP_ShaderBuilder_ConstructNativeStorage), "auto_render", "ShaderBuilder_ConstructNativeStorage", GAME_MEMBER(ShaderBuilder_ConstructNativeStorage)},
 };
-extern "C" const x32::Fn k3a_00B34920 = GAME_STDCALL(ShaderBuilder_ApplyDescriptorRenderStates); extern "C" void k3_00B34920(x32::Cpu& c) { k3a_00B34920(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B34920 = enter_B34920; extern "C" void k3_00B34920(x32::Cpu& c) { k3a_00B34920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B34F20 = GAME_MEMBER(ShaderSource_AppendCStringLine); extern "C" void k3_00B34F20(x32::Cpu& c) { k3a_00B34F20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B34E20 = GAME_MEMBER(ShaderField_ConstructNamed); extern "C" void k3_00B34E20(x32::Cpu& c) { k3a_00B34E20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B34E90 = GAME_MEMBER(ShaderField_ConstructComponentSwizzle); extern "C" void k3_00B34E90(x32::Cpu& c) { k3a_00B34E90(c); }   // K3 direct target

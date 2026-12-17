@@ -102,20 +102,37 @@ FrontEnd* HudFormationScreen_RefreshIfEnabled(HudFormationScreen* self, u32) {
 }
 
 // 534C00
-void HudFormationScreen_RestoreUnitInputContexts() {
-    exe::InGameInterface_CollapseOverlays(g_E198C4, 0, 1);
-    const s32 value_C4 = g_E188D8->field_C4;
-    if (value_C4 == 8) {
-        exe::InGameInterface_SetSubmarineInputContexts();
-    }
-    else if (value_C4 == 14) {
-        exe::InGameInterface_SetTorpedoBoatInputContexts();
-    }
-    else {
-        exe::InGameInterface_SetShipInputContexts();
-    }
-    exe::InGameInterface_CollapseOverlays(g_E198C4, 0, 0);
-    exe::InGameInterface_LeaveUnitRequestLevel(g_E198C4);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_534C00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    ecx = memory<u32>(game::exe::var::view);
+    word4 = 1;
+    word8 = 0;
+    enter(c, entry - 8, game::exe::fn::hud::collapseOverlays, game::exe::fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts + 0xF);  // InGameInterface_CollapseOverlays
+    eax = memory<u32>(game::exe::var::playerObject);
+    eax = memory<u32>(eax + 0xC4);
+    { const u32 left = eax, right = 8, result = u32(left - right); zero = result == 0; }
+    ecx = memory<u32>(game::exe::var::view);
+    if (!zero) goto at534C2C;
+    enter(c, entry, game::exe::fn::ships::BSP_InGameInterface_SetSubmarineInputContexts, game::exe::fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts + 0x2A);  // InGameInterface_SetSubmarineInputContexts
+    goto at534C3D;
+at534C2C:
+    if (eax != 0xEu) goto at534C38;
+    enter(c, entry, game::exe::fn::weapons::BSP_InGameInterface_SetTorpedoBoatInputContexts, game::exe::fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts + 0x36);  // InGameInterface_SetTorpedoBoatInputContexts
+    goto at534C3D;
+at534C38:
+    enter(c, entry, game::exe::fn::ships::BSP_InGameInterface_SetShipInputContexts, game::exe::fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts + 0x3D);  // InGameInterface_SetShipInputContexts
+at534C3D:
+    ecx = memory<u32>(game::exe::var::view);
+    word4 = 0;
+    word8 = 0;
+    enter(c, entry - 8, game::exe::fn::hud::collapseOverlays, game::exe::fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts + 0x4C);  // InGameInterface_CollapseOverlays
+    ecx = memory<u32>(game::exe::var::view);
+    { leaveTo(c, entry, game::exe::fn::hud::stopBeforeLeaving); return; }  // InGameInterface_LeaveUnitRequestLevel
 }
 
 // 5353A0
@@ -279,7 +296,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::ai::BSP_HudFormationListener_CallOwnerSlot04), "auto_ai", "HudFormationListener_CallOwnerSlot04", enter_533B20},
     {EXE_ROW(fn::other::BSP_Vec2f_Equal), "auto_ai", "Vec2f_Equal", GAME_MEMBER(Vec2f_Equal)},
     {EXE_ROW(fn::ai::HudFormationScreen_RefreshIfEnabled), "auto_ai", "HudFormationScreen_RefreshIfEnabled", GAME_MEMBER(HudFormationScreen_RefreshIfEnabled)},
-    {EXE_ROW(fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts), "auto_ai", "HudFormationScreen_RestoreUnitInputContexts", GAME_STDCALL(HudFormationScreen_RestoreUnitInputContexts)},
+    {EXE_ROW(fn::ai::BSP_HudFormationScreen_RestoreUnitInputContexts), "auto_ai", "HudFormationScreen_RestoreUnitInputContexts", enter_534C00},
     {EXE_ROW(fn::ai::BSP_HudFormationScreen_ReadNavigationActions), "auto_ai", "HudFormationScreen_ReadNavigationActions", GAME_REGISTERS(HudFormationScreen_ReadNavigationActions)},
     {EXE_ROW(fn::ai::BSP_HudFormationScreen_IssueMoveToMarker), "auto_ai", "HudFormationScreen_IssueMoveToMarker", GAME_MEMBER(HudFormationScreen_IssueMoveToMarker)},
     {EXE_ROW(fn::ai::BSP_HudFormationScreen_OnMoveToMarkerConfirm), "auto_ai", "HudFormationScreen_OnMoveToMarkerConfirm", GAME_MEMBER(HudFormationScreen_OnMoveToMarkerConfirm)},
@@ -289,7 +306,7 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00533830 = GAME_MEMBER(HudFormationScreen_ShowFormationWidgets); extern "C" void k3_00533830(x32::Cpu& c) { k3a_00533830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00533920 = GAME_MEMBER(HudFormationScreen_RefreshOrderWidgets); extern "C" void k3_00533920(x32::Cpu& c) { k3a_00533920(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00533A30 = GAME_MEMBER(HudFormationScreen_HideAllWidgets); extern "C" void k3_00533A30(x32::Cpu& c) { k3a_00533A30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00534C00 = GAME_STDCALL(HudFormationScreen_RestoreUnitInputContexts); extern "C" void k3_00534C00(x32::Cpu& c) { k3a_00534C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00534C00 = enter_534C00; extern "C" void k3_00534C00(x32::Cpu& c) { k3a_00534C00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00535B20 = GAME_MEMBER(HudFormationScreen_IssueMoveToMarker); extern "C" void k3_00535B20(x32::Cpu& c) { k3a_00535B20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00536310 = GAME_MEMBER(HudFormationScreen_BuildQuadModel); extern "C" void k3_00536310(x32::Cpu& c) { k3a_00536310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00533D30 = GAME_MEMBER(Vec2f_Equal); extern "C" void k3_00533D30(x32::Cpu& c) { k3a_00533D30(c); }   // K3 direct target

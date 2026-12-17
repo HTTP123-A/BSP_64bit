@@ -103,11 +103,6 @@ BotTaskMoveToForAttackMove* BotTaskMoveToForAttackMove_Construct(BotTaskMoveToFo
     return self;
 }
 
-// 9C3B80
-s32 Static00E08F78_Get() {
-    return s32(game::exe::var::attackMoveOrder);
-}
-
 // 9C3C40
 BotTaskMoveToForAttackMove* BotTask_MakeMoveToForAttackMove(BotTask* self, MoveToTarget* moveToTarget) {
     auto* allocate2 = as<BotTaskMoveToForAttackMove>(allocate(1360u));
@@ -153,7 +148,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskMoveTo_ConstructFromStream), "auto_ai", "BotTaskMoveTo_ConstructFromStream", GAME_MEMBER(BotTaskMoveTo_ConstructFromStream)},
     {EXE_ROW(fn::ai::BotTaskMoveTo_Describe), "auto_ai", "BotTaskMoveTo_Describe", GAME_MEMBER(BotTaskMoveTo_Describe)},
     {EXE_ROW(fn::ai::BSP_BotTaskMoveToForAttackMove_Construct), "auto_ai", "BotTaskMoveToForAttackMove_Construct", GAME_MEMBER(BotTaskMoveToForAttackMove_Construct)},
-    {EXE_ROW(fn::ai::Static00E08F78_Get), "auto_ai", "Static00E08F78_Get", GAME_STDCALL(Static00E08F78_Get)},
     {EXE_ROW(fn::ai::BSP_BotTask_MakeMoveToForAttackMove), "auto_ai", "BotTask_MakeMoveToForAttackMove", GAME_REGISTERS(BotTask_MakeMoveToForAttackMove)},
     {EXE_ROW(fn::render::BSP_BotTaskDiveBombApproach_RedrawAimError), "auto_ai", "BotTaskDiveBombApproach_RedrawAimError", GAME_MEMBER(BotTaskDiveBombApproach_RedrawAimError)},
 };

@@ -7,7 +7,7 @@ void PartKind::construct(u32 itsTable) {
     table = itsTable;
     users = 1;
     name.construct();
-    atStart = isNear = 0;
+    atStart = isNear = 0;                                                 // 86BC80 leaves isNear to old memory; ours is not clean
     startStep = 0;
     range = 0.0f;
 }
@@ -47,18 +47,26 @@ StormKind* constructStorm(StormKind* kind) {
 }
 
 // ---- lists of lightnings
+// String(const String&) as the game inlines it: empty first, nothing more for itself, the other one read again after the new block
+void copyConstruct(String& to, const String& from) {
+    to.length = 0;
+    to.characters.address = 0;
+    if (&to == &from) return;
+    to.resize(from.length, true);
+    if (from.length != 0) std::memcpy(to.characters.get(), from.characters.get(), static_cast<u32>(to.length));
+}
 Lightning* copyLightning(Lightning* to, const Lightning* from) {
     to->from = from->from;
     to->to = from->to;
-    to->name.construct(from->name.view());
+    copyConstruct(to->name, from->name);
     to->unknown10 = from->unknown10;
     return to;
 }
 void resizeLightnings(Array<Lightning>* list, s32 wanted) {
-    wanted = std::max(wanted, 0);
-    if (wanted > list->capacity) list->reserve(wanted);
-    for (s32 i = list->count; i < wanted; ++i) std::memset(static_cast<void*>(&(*list)[i]), 0, sizeof(Lightning));
-    while (list->count > wanted) (*list)[--list->count].name.destroy();
+    if (wanted > list->capacity) call(::game::exe::fn::effects::EffectNamedRecord14Array_Reserve, list, {wanted});   // 86CE10: copies the names
+    for (s32 i = list->count; i < wanted; ++i)                            // 86E718: only the name of a new one is set (a null place is skipped)
+        if (Lightning* one = list->place(i)) one->name.length = 0, one->name.characters.address = 0;
+    while (wanted < list->count) (*list)[--list->count].name.destroy();
     list->count = wanted;
 }
 void appendLightning(Array<Lightning>* list, const Lightning* one) {
@@ -74,15 +82,25 @@ void appendLightning(Array<Lightning>* list, const Lightning* one) {
     ++list->count;
 }
 void appendKind(Array<Counted<PartKind>>* list, const Counted<PartKind>* one) {
-    if (list->count == list->capacity) list->reserve(std::max(2 * list->capacity, 1));
-    list->append(*one);
+    // 86EB60: the game's reserve, then the kind is read (after the reserve: an element of this very list would be read from the old block)
+    if (list->count == list->capacity) call(::game::exe::fn::other::BSP_EffectComponentReferenceArray_Reserve, list, {std::max(2 * list->capacity, 1)});
+    if (Counted<PartKind>* to = list->place(list->count)) {
+        to->address = 0;
+        to->set(one->get());
+    }
+    ++list->count;
 }
 
 // ---- end
 void destroyPartKind(PartKind* kind) { kind->destroy(); }
 void destroyModelKind(ModelKind* kind) {
     kind->table = exe::vtable::ModelKind;
-    kind->systems.resize(0);
+    while (kind->systems.count != 0) {                                    // 86BBC0: from the last, the places are not cleared
+        SystemKind* system = kind->systems.items.get()[kind->systems.count - 1].get();
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&system->users)) == 0) callVirtual(system, 0);
+        if (kind->systems.count != 0) --kind->systems.count;
+    }
+    kind->systems.resize(0);                                              // 86ABB0(0): a room below 0 takes a block
     release(kind->systems.items.get());
     kind->file.destroy();
     kind->destroy();
@@ -92,7 +110,8 @@ void destroyDropsKind(DropsKind* kind) {
     static_cast<Counted<CountedObject>&>(kind->texture).set(nullptr);
     kind->destroy();
 }
-struct StormFields { String sound; Array<Lightning> lightnings; };
+struct StormFields { u8 unknown00[28]; String sound; Array<Lightning> lightnings; };   // 86FB40 works on the kind from +24
+static_assert(offsetof(StormFields, lightnings) - offsetof(StormFields, sound) == offsetof(StormKind, lightnings) - offsetof(StormKind, sound));
 void destroyStormFields(StormFields* fields) {
     resizeLightnings(&fields->lightnings, 0);
     release(fields->lightnings.items.get());
@@ -100,7 +119,7 @@ void destroyStormFields(StormFields* fields) {
 }
 void destroyStormKind(StormKind* kind) {
     kind->table = exe::vtable::StormKind;
-    destroyStormFields(reinterpret_cast<StormFields*>(&kind->sound));
+    destroyStormFields(reinterpret_cast<StormFields*>(reinterpret_cast<u8*>(&kind->sound) - offsetof(StormFields, sound)));
     kind->destroy();
 }
 void destroyTraceLine(TraceLineKind* kind) {
@@ -173,7 +192,7 @@ void forgetParticleFiles(u32* table) {
     *table = exe::vtable::NoTable;
 }
 String* nameOfParticleFile(String* out, const String* name, u32) {
-    out->construct(name->view());
+    copyConstruct(*out, *name);                                           // 86BA10
     return out;
 }
 void destroyLoadedSystem(SystemKind* system) {

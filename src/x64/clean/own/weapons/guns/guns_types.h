@@ -32,6 +32,12 @@ inline Vec3 operator*(const Vec3& a, float k) { return {a.x * k, a.y * k, a.z * 
 inline float dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline Vec3 cross(const Vec3& a, const Vec3& b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }
 constexpr float kNoLength = 1e-5f;
+inline Vec3 turnedAround(const Vec3& v, const Vec3& axis, float angle) {                 // as the exe (85C3F0): the part of v across the axis (length 1) goes around it;
+    const Vec3 along = axis * dot(v, axis), across = v - along;            // sine and cosine are fsin / fcos rounded to float
+    if (dot(across, across) < 1e-4f) return v;
+    const float sine = static_cast<float>(std::sin(static_cast<double>(angle))), cosine = static_cast<float>(std::cos(static_cast<double>(angle)));
+    return across * cosine + along + cross(axis, across) * sine;
+}
 inline Vec3 unitOf(const Vec3& v) { return v * (1.0f / std::max(std::sqrt(dot(v, v)), kNoLength)); }
 inline Angles anglesOf(const Vec3& direction) { return {std::atan2(direction.x, direction.z), std::asin(std::clamp(direction.y, -1.0f, 1.0f))}; }
 struct Matrix { Vec3 right; float w0; Vec3 up; float w1; Vec3 forward; float w2; Vec3 place; float w3; };

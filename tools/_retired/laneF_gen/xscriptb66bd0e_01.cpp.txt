@@ -1,0 +1,8 @@
+// B66C60
+void LuaStateOwner_ExecuteString(LuaStateOwner* self, Object_2* object) {
+    s32 value_4 = object->field_4;
+    if (value_4 == 0) value_4 = game::exe::var::data::data_108FF2C;
+    const s32 result = exe::function_A6A190(self->state, value_4);
+    if (result == 0) exe::function_A680E0(self->state, 0, -1, result);
+}
+

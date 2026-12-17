@@ -1,6 +1,7 @@
 // xmenu690cd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu690cd0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu690cd0e {
@@ -411,13 +412,48 @@ void AwardRegistry_DestroyActualStorage(AwardRegistry* self) {
 }
 
 // 6B9F70
-// to polish: 3 places without a name
-String* AwardTable_CopyRecordBuffer14(AwardTable* self, String* string, s32 arg2) {
-    String* string2 = pointer<String>(exe::AwardTable_FindRecord(advance(self, 16), arg2) + 20);
-    string->length = 0;
-    string->characters.address = 0;
-    string->assign(*string2);
-    return string;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_6B9F70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    word4 = ecx;
+    eax = arg2;
+    word8 = esi;
+    wordC = edi;
+    word10 = eax;
+    ecx += 0x10u;
+    word4 = 0;
+    enter(c, entry - 0x10, game::exe::fn::mission::findAward, game::exe::fn::other::BSP_AwardTable_CopyRecordBuffer14 + 0x18);  // AwardTable_FindRecord
+    edi = arg1;
+    esi = eax;
+    esi += 0x14u;
+    { const u32 left = edi, right = esi, result = u32(left - right); zero = result == 0; }
+    memory<u32>(edi) = 0;
+    memory<u32>(edi + 4) = 0;
+    if (zero) goto at6B9FC6;
+    ecx = memory<u32>(esi);
+    word10 = 1;
+    word14 = ecx;
+    ecx = edi;
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_AwardTable_CopyRecordBuffer14 + 0x3E);  // NativeString_Resize
+    if (memory<u32>(esi) == 0) goto at6B9FC6;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(edi + 4);
+    word10 = edx;
+    word14 = eax;
+    word18 = ecx;
+    enter(c, entry - 0x18, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_AwardTable_CopyRecordBuffer14 + 0x53);  // _memcpy
+at6B9FC6:
+    eax = edi;
+    edi = wordC;
+    esi = word8;
+    ecx = word4;
+    c.esp = entry + 0xC; return;
 }
 
 // 6BA4B0
@@ -462,7 +498,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_AwardRegistry_GetAchievementId), "auto_menu", "AwardRegistry_GetAchievementId", GAME_MEMBER(AwardRegistry_GetAchievementId)},
     {EXE_ROW(fn::other::BSP_AwardRegistry_EraseActualSubtree), "auto_menu", "AwardRegistry_EraseActualSubtree", GAME_MEMBER(AwardRegistry_EraseActualSubtree)},
     {EXE_ROW(fn::other::BSP_AwardRegistry_DestroyActualStorage), "auto_menu", "AwardRegistry_DestroyActualStorage", GAME_MEMBER(AwardRegistry_DestroyActualStorage)},
-    {EXE_ROW(fn::other::BSP_AwardTable_CopyRecordBuffer14), "auto_menu", "AwardTable_CopyRecordBuffer14", GAME_MEMBER(AwardTable_CopyRecordBuffer14)},
+    {EXE_ROW(fn::other::BSP_AwardTable_CopyRecordBuffer14), "auto_menu", "AwardTable_CopyRecordBuffer14", enter_6B9F70},
     {EXE_ROW(fn::menu::fn_6BA4B0), "auto_menu", "function_6BA4B0", GAME_MEMBER(function_6BA4B0)},
     {EXE_ROW(fn::other::BSP_SupportManagerItem_Construct_006c1960), "auto_menu", "SupportManagerItem_Construct", GAME_MEMBER(SupportManagerItem_Construct)},
 };
@@ -473,7 +509,7 @@ extern "C" const x32::Fn k3a_006B8CE0 = GAME_MEMBER(function_6B8CE0); extern "C"
 extern "C" const x32::Fn k3a_006B8DA0 = GAME_MEMBER(AwardRegistry_GetAchievementId); extern "C" void k3_006B8DA0(x32::Cpu& c) { k3a_006B8DA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B9120 = GAME_MEMBER(AwardRegistry_EraseActualSubtree); extern "C" void k3_006B9120(x32::Cpu& c) { k3a_006B9120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B9380 = GAME_MEMBER(AwardRegistry_DestroyActualStorage); extern "C" void k3_006B9380(x32::Cpu& c) { k3a_006B9380(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_006B9F70 = GAME_MEMBER(AwardTable_CopyRecordBuffer14); extern "C" void k3_006B9F70(x32::Cpu& c) { k3a_006B9F70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006B9F70 = enter_6B9F70; extern "C" void k3_006B9F70(x32::Cpu& c) { k3a_006B9F70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006B8B10 = GAME_MEMBER(function_6B8B10); extern "C" void k3_006B8B10(x32::Cpu& c) { k3a_006B8B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006BA4B0 = GAME_MEMBER(function_6BA4B0); extern "C" void k3_006BA4B0(x32::Cpu& c) { k3a_006BA4B0(c); }   // K3 direct target
 const bool installed = install(rows);

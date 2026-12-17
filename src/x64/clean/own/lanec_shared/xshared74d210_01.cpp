@@ -69,16 +69,6 @@ bool function_74E1D0() {
     return true;
 }
 
-// 74E2B0
-s32 ReconPlaneClass_ReconCategory11() {
-    return 11;
-}
-
-// 74E340
-s32 LargeReconPlaneClass_ReconCategory11() {
-    return 11;
-}
-
 // 74E4C0
 // to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
 void enter_74E4C0(Cpu& c) {
@@ -218,8 +208,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::GameEntity_PlaceInWorldThunk), "lanec_shared", "GameEntity_PlaceInWorldThunk", GAME_MEMBER(GameEntity_PlaceInWorldThunk)},
     {EXE_ROW(fn::shared::SensorCategory_Air), "lanec_shared", "SensorCategory_Air", GAME_STDCALL(SensorCategory_Air)},
     {EXE_ROW(fn::shared::function_74E1D0), "lanec_shared", "function_74E1D0", GAME_STDCALL(function_74E1D0)},
-    {EXE_ROW(fn::shared::ReconPlaneClass_ReconCategory11), "lanec_shared", "ReconPlaneClass_ReconCategory11", GAME_STDCALL(ReconPlaneClass_ReconCategory11)},
-    {EXE_ROW(fn::shared::LargeReconPlaneClass_ReconCategory11), "lanec_shared", "LargeReconPlaneClass_ReconCategory11", GAME_STDCALL(LargeReconPlaneClass_ReconCategory11)},
     {s32(game::exe::fn::shared::fn_74E4C0), "lanec_shared", "sub_74E4C0", enter_74E4C0},
     {EXE_ROW(fn::shared::function_74EDA0), "lanec_shared", "function_74EDA0", GAME_MEMBER(function_74EDA0)},
     {EXE_ROW(fn::other::STL_inst_00751240), "lanec_shared", "STL_inst_751240", GAME_CDECL(STL_inst_751240)},

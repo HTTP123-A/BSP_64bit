@@ -1,6 +1,7 @@
 // xscene7ada60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene7ada60e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7ada60e {
@@ -116,86 +117,313 @@ s32 EntityCommand_PathCursorNextIndex(EntityCommand* self) {
 }
 
 // 7AE930
-// to polish: block left with break
-float Point3PtrArray_DistanceToLine(Point3PtrArray* self, s32 arg1, Vector3f* vector3f) {
-    const float length2 = exe::Vector3f_Length(vector3f);
-    const float x = !(length2 > 0.0f) ? 0.0f : 1.0f / length2;
-    const float x2 = vector3f->field_4 * x;
-    const float x3 = x * vector3f->field_8;
-    Object_10 local{};
-    local.field_0 = vector3f->field_0 * x;
-    local.field_4 = x2;
-    local.field_8 = x3;
-    auto* child_0 = self->field_8->items_0[0].get();
-    Geometry geometry{};
-    geometry.field_0 = child_0->x;
-    geometry.field_4 = child_0->y;
-    geometry.field_8 = child_0->z;
-    float pointLineDistance = exe::Geometry_PointLineDistance(&geometry, arg1, &local);
-    Vec3 place{};
-    Vec3 place2{};
-    Vec3 place3{};
-    Geometry geometry2{};
-    Vec3 place4{};
-    Geometry geometry3{};
-    Geometry geometry4{};
-    Vec3* child_02{};
-    Vec3* p{};
-    Vec3* child_03{};
-    Object_11* child_8{};
-    for (s32 i = 1; i < exe::function_415870(self); ++i) {
-        auto* child_04 = self->field_8->items_0[i].get();
-        geometry2.field_0 = child_04->x;
-        geometry2.field_4 = child_04->y;
-        geometry2.field_8 = child_04->z;
-        float pointLineDistance2 = exe::Geometry_PointLineDistance(&geometry2, arg1, &local);
-        if (!(pointLineDistance > pointLineDistance2)) pointLineDistance2 = pointLineDistance;
-        place.x = local.field_0;
-        place.y = local.field_4;
-        place.z = local.field_8;
-        auto* child_82 = self->field_8.get();
-        Vec3* p2 = pointer<Vec3>(at<s32>(child_82, i * 4 + -4));
-        geometry.field_0 = p2->x;
-        geometry.field_4 = p2->y;
-        geometry.field_8 = p2->z;
-        auto* child_05 = self->field_8->items_0[i].get();
-        local.field_C = child_05->x;
-        local.field_10 = child_05->y;
-        local.field_14 = child_05->z;
-        geometry.field_C = local.field_C - geometry.field_0;
-        geometry.field_10 = local.field_10 - geometry.field_4;
-        geometry.field_14 = local.field_14 - geometry.field_8;
-        const float x_10 = geometry.field_10;
-        const float x_C = geometry.field_C;
-        const float x_14 = geometry.field_14;
-        const float x4 = std::sqrt(x_10 * x_10 + x_C * x_C + x_14 * x_14);
-        const float x5 = !(x4 > 0.0f) ? 0.0f : 1.0f / x4;
-        do {
-            place2.x = geometry.field_C * x5;
-            place2.y = geometry.field_10 * x5;
-            place2.z = x5 * geometry.field_14;
-            child_03 = self->field_8->items_0[i].get();
-            geometry3.field_0 = child_03->x;
-            geometry3.field_4 = child_03->y;
-            geometry3.field_8 = child_03->z;
-            pointLineDistance = exe::Geometry_ClosestPointsBetweenLines(&geometry3, &place2, arg1, place.x, place.y, place.z, &geometry4, 0);
-            if (pointLineDistance2 > pointLineDistance) {
-                child_8 = self->field_8.get();
-                child_02 = child_8->items_0[i].get();
-                place3.x = child_02->x;
-                place3.y = child_02->y;
-                place3.z = child_02->z;
-                p = pointer<Vec3>(at<s32>(self->field_8, i * 4 + -4));
-                place4.x = p->x;
-                place4.y = p->y;
-                place4.z = p->z;
-                if (exe::Geometry_PointProjectsOntoSegment(&geometry4, &place4, &place3)) break;
-            }
-            pointLineDistance = pointLineDistance2;
-        } while (false);
-    }
-    return pointLineDistance;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_7AE930(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
+    u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
+    u32 &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54);
+    u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64);
+    u32 &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C), &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74);
+    u32 &word78 = memory<u32>(entry - 0x78), &word7C = memory<u32>(entry - 0x7C), &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84);
+    u32 &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C), &word90 = memory<u32>(entry - 0x90), &word94 = memory<u32>(entry - 0x94);
+    u32 &word98 = memory<u32>(entry - 0x98), &wordA8 = memory<u32>(entry - 0xA8);
+    word88 = ebx;
+    word8C = esi;
+    word90 = edi;
+    edi = arg2;
+    esi = ecx;
+    ecx = edi;
+    enter(c, entry - 0x90, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x19);  // Vector3f_Length
+    part<float>(word7C, 0) = float(fpu.pop());
+    fpu.push(0.0);
+    fpu.push(part<float>(word7C, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at7AE963;
+    fpu.push(1.0);
+    fpu[1] = fpu.div(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word84, 0) = float(fpu.pop());
+    goto at7AE96E;
+at7AE963:
+    x0 = {};
+     fpu.drop();
+    word84 = x0.u[0];
+at7AE96E:
+    fpu.push(memory<float>(edi));
+    eax = memory<u32>(esi + 8);
+    { const u32 result = u32(eax); zero = result == 0; }
+    fpu.push(part<float>(word84, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word7C, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 4));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 8));
+    part<float>(word80, 0) = float(fpu.pop());
+    fpu.push(part<float>(word7C, 0));
+    part<float>(word60, 0) = float(fpu.pop());
+    fpu.push(part<float>(word84, 0));
+    part<float>(word5C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word80, 0));
+    part<float>(word58, 0) = float(fpu.pop());
+    if (zero) goto at7AE9B7;
+    ecx = memory<u32>(esi + 0xC);
+    ecx -= eax;
+    { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 2)); ecx = result; zero = result == 0; }
+    if (!zero) goto at7AE9BC;
+at7AE9B7:
+    enter(c, entry - 0x90, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x8C);  // LIBCRT_unmatched_00bf6713
+at7AE9BC:
+    edx = memory<u32>(esi + 8);
+    eax = memory<u32>(edx);
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    ebx = arg1;
+    word78 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    word74 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x0 = {}; x0.u[0] = bits; }
+    eax = entry - 0x60;
+    word94 = eax;
+    edx = ebx;
+    ecx = entry - 0x78;
+    word70 = x0.u[0];
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Geometry_PointLineDistance, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0xC8);  // Geometry_PointLineDistance
+    part<float>(word80, 0) = float(fpu.pop());
+    ecx = esi;
+    edi = 1;
+    enter(c, entry - 0x90, game::exe::fn::script::pathPointCountCall, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0xD8);
+    if (s32(eax) <= s32(edi)) goto at7AECFA;
+at7AEA10:
+    ecx = memory<u32>(esi + 8);
+    if (ecx == 0) goto at7AEA23;
+    eax = memory<u32>(esi + 0xC);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (edi < eax) goto at7AEA28;
+at7AEA23:
+    enter(c, entry - 0x90, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0xF8);  // LIBCRT_unmatched_00bf6713
+at7AEA28:
+    ecx = memory<u32>(esi + 8);
+    eax = memory<u32>(ecx + edi * 4);
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    word30 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    edx = entry - 0x60;
+    word2C = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x0 = {}; x0.u[0] = bits; }
+    word94 = edx;
+    edx = ebx;
+    ecx = entry - 0x30;
+    word28 = x0.u[0];
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Geometry_PointLineDistance, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x12E);  // Geometry_PointLineDistance
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(part<float>(word84, 0));
+    fpu.push(part<float>(word80, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at7AEA7C;
+    { const u32 bits = word84; x0 = {}; x0.u[0] = bits; }
+    word80 = x0.u[0];
+at7AEA7C:
+    { const u32 bits = word60; x0 = {}; x0.u[0] = bits; }
+    word94 = 0;
+    eax = entry - 0xC;
+    word98 = eax;
+    eax = (entry - 0xA4);
+    memory<u32>(eax) = x0.u[0];
+    { const u32 bits = word5C; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 4) = x0.u[0];
+    { const u32 bits = word58; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 8) = x0.u[0];
+    ecx = memory<u32>(esi + 8);
+    if (ecx == 0) goto at7AEAC1;
+    eax = memory<u32>(esi + 0xC);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    ecx = edi - 1;
+    if (ecx < eax) goto at7AEAC6;
+at7AEAC1:
+    enter(c, entry - 0xA4, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x196);  // LIBCRT_unmatched_00bf6713
+at7AEAC6:
+    edx = memory<u32>(esi + 8);
+    eax = memory<u32>(edx + edi * 4 - 4);
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    word78 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    ecx = edx;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word74 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x0 = {}; x0.u[0] = bits; }
+    word70 = x0.u[0];
+    if (zero) goto at7AEAFF;
+    eax = memory<u32>(esi + 0xC);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (edi < eax) goto at7AEB04;
+at7AEAFF:
+    enter(c, entry - 0xA4, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x1D4);  // LIBCRT_unmatched_00bf6713
+at7AEB04:
+    eax = memory<u32>(esi + 8);
+    eax = memory<u32>(eax + edi * 4);
+    fpu.push(memory<float>(eax));
+    part<float>(word54, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 4));
+    part<float>(word50, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 8));
+    part<float>(word4C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word54, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word78, 0));
+    part<float>(word6C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word50, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word74, 0));
+    part<float>(word68, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4C, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word70, 0));
+    part<float>(word64, 0) = float(fpu.pop());
+    fpu.push(part<float>(word68, 0));
+    fpu.push(part<float>(word6C, 0));
+    fpu.push(part<float>(word64, 0));
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(part<float>(word84, 0));
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word84, 0));
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word84, 0));
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(part<float>(word84, 0));
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(part<float>(word84, 0));
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(0.0);
+    fpu.push(part<float>(word84, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at7AEBA7;
+    fpu.push(1.0);
+    fpu[1] = fpu.div(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word7C, 0) = float(fpu.pop());
+    goto at7AEBB2;
+at7AEBA7:
+    x0 = {};
+     fpu.drop();
+    word7C = x0.u[0];
+at7AEBB2:
+    fpu.push(part<float>(word6C, 0));
+    ecx = memory<u32>(esi + 8);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    fpu.push(part<float>(word7C, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word48, 0) = float(fpu.pop());
+    fpu.push(part<float>(word68, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word44, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(word64, 0));
+    part<float>(word40, 0) = float(fpu.pop());
+    if (zero) goto at7AEBE9;
+    eax = memory<u32>(esi + 0xC);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (edi < eax) goto at7AEBEE;
+at7AEBE9:
+    enter(c, entry - 0xA4, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x2BE);  // LIBCRT_unmatched_00bf6713
+at7AEBEE:
+    ecx = memory<u32>(esi + 8);
+    eax = memory<u32>(ecx + edi * 4);
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    word18 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    word14 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x0 = {}; x0.u[0] = bits; }
+    wordA8 = ebx;
+    edx = entry - 0x48;
+    ecx = entry - 0x18;
+    word10 = x0.u[0];
+    enter(c, entry - 0xA8, game::exe::fn::other::BSP_Geometry_ClosestPointsBetweenLines, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x2FE);  // Geometry_ClosestPointsBetweenLines
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(part<float>(word84, 0));
+    fpu.push(part<float>(word80, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at7AECE8;
+    ecx = memory<u32>(esi + 8);
+    if (ecx == 0) goto at7AEC57;
+    eax = memory<u32>(esi + 0xC);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (edi < eax) goto at7AEC5C;
+at7AEC57:
+    enter(c, entry - 0x90, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x32C);  // LIBCRT_unmatched_00bf6713
+at7AEC5C:
+    edx = memory<u32>(esi + 8);
+    eax = memory<u32>(edx + edi * 4);
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    word3C = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    ecx = edx;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word38 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x0 = {}; x0.u[0] = bits; }
+    word34 = x0.u[0];
+    if (zero) goto at7AEC97;
+    eax = memory<u32>(esi + 0xC);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    ecx = edi - 1;
+    if (ecx < eax) goto at7AEC9C;
+at7AEC97:
+    enter(c, entry - 0x90, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x36C);  // LIBCRT_unmatched_00bf6713
+at7AEC9C:
+    edx = memory<u32>(esi + 8);
+    eax = memory<u32>(edx + edi * 4 - 4);
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    word24 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    word20 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x0 = {}; x0.u[0] = bits; }
+    eax = entry - 0x3C;
+    word94 = eax;
+    edx = entry - 0x24;
+    ecx = entry - 0xC;
+    word1C = x0.u[0];
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Geometry_PointProjectsOntoSegment, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x3A8);  // Geometry_PointProjectsOntoSegment
+    if (u8(eax) == 0) goto at7AECE8;
+    { const u32 bits = word84; x0 = {}; x0.u[0] = bits; }
+    word80 = x0.u[0];
+at7AECE8:
+    ecx = esi;
+    edi += 1;
+    enter(c, entry - 0x90, game::exe::fn::script::pathPointCountCall, game::exe::fn::scene::Point3PtrArray_DistanceToLine + 0x3C2);
+    if (s32(edi) < s32(eax)) goto at7AEA10;
+at7AECFA:
+    fpu.push(part<float>(word80, 0));
+    edi = word90;
+    esi = word8C;
+    ebx = word88;
+    c.esp = entry + 0xC; return;
 }
+
 
 // 7AED10
 s32 Point3PtrArray_NearestPointIndex(Point3PtrArray* self, Vector4f* vector4f, float* to) {
@@ -327,7 +555,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::entityCommand::slotHasNoLegs), "auto_scene", "EntityCommand_SlotHasNoLegs", GAME_MEMBER(EntityCommand_SlotHasNoLegs)},
     {EXE_ROW(fn::entityCommand::isOnFinalLeg), "auto_scene", "EntityCommand_IsOnFinalLeg", GAME_MEMBER(EntityCommand_IsOnFinalLeg)},
     {EXE_ROW(fn::scene::EntityCommand_PathCursorNextIndex), "auto_scene", "EntityCommand_PathCursorNextIndex", GAME_MEMBER(EntityCommand_PathCursorNextIndex)},
-    {EXE_ROW(fn::scene::Point3PtrArray_DistanceToLine), "auto_scene", "Point3PtrArray_DistanceToLine", GAME_MEMBER(Point3PtrArray_DistanceToLine)},
+    {EXE_ROW(fn::scene::Point3PtrArray_DistanceToLine), "auto_scene", "Point3PtrArray_DistanceToLine", enter_7AE930},
     {EXE_ROW(fn::other::BSP_Point3PtrArray_NearestPointIndex), "auto_scene", "Point3PtrArray_NearestPointIndex", GAME_MEMBER(Point3PtrArray_NearestPointIndex)},
     {EXE_ROW(fn::scene::PathComponent_SavePoints), "auto_scene", "PathComponent_SavePoints", GAME_MEMBER(PathComponent_SavePoints)},
     {EXE_ROW(fn::other::BSP_ScenePath_PointToWorldCached), "auto_scene", "ScenePath_PointToWorldCached", GAME_MEMBER(ScenePath_PointToWorldCached)},

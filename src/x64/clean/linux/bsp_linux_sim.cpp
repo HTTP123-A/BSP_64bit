@@ -17,11 +17,13 @@
 #include "assets.h"
 #include "hull_lines.h"
 #include "snapshot.h"
+#include "../rep_rules.h"
 #include "../own/weapons/parts/target_pick.h"
 #include <array>
 #include <cmath>
 #include <limits>
 #include <map>
+#include <set>
 #include <cstddef>
 #include <sys/mman.h>
 #include <sys/time.h>
@@ -34,12 +36,9 @@
 // gun_fire.h tells it of each launch; here nobody asks, so a weak no-op (the real one wins when a build links it)
 namespace weapons::missile { __attribute__((weak)) void launched(uint32_t, int32_t, int32_t, bool, bool, bool, int32_t) {} __attribute__((weak)) int guidedBy(int32_t, bool) { return 0; } __attribute__((weak)) bool shipHasRoom(int32_t, int32_t) { return true; } }   // same signatures as missile_flight.h (outOfRange: msl_fix; ordered, guidedBy: salvo plan)
 
-namespace ultra {                                                         // shim: bsp_ultra.ini -> the defaults the code gives
-int IniInt(const char*, const char*, int value) { return value; }
-float IniFloat(const char*, const char*, float value) { return value; }
-void IniString(const char*, const char*, const char* value, char* out, unsigned size) { std::snprintf(out, size, "%s", value); }
-void Log(const char*, ...) {}
-}
+// bsp_ultra.ini: dll/settings.cpp and ultra_x64.cpp as in the x64 player (IniInt with the preset / replace_all tables, Log -> glog); the file is
+// G64_INI (linux_sim.sh stages the player's config/game/bsp_ultra.ini for LH_EXTRA=player builds), else none: every key its default
+namespace x32 { std::wstring path_map(const std::wstring& guest, bool) { return guest; } }   // runtime/paths.cpp of the x64 program: the game folder is not here
 
 // K3 direct calls (own/shared/k3_direct.h): targets without C++ in this host go to the translated exe (o/k3_exe.cpp, made by linux_sim.mk);
 // the call counter of boot\count_calls.txt (clean/count_calls.cpp, Windows boot) is never on here
@@ -97,7 +96,52 @@ void waterHeight(Cpu& c) {                                                 // se
 namespace ori { const std::string& stub_name(x32::u32 t); void put_fn(x32::u32 va, x32::Fn f); x32::Fn* slot_of(x32::u32 va); int enter(x32::Fn function, x32::Cpu& cpu, int budget); extern x32::u32 g_fault; extern std::string g_note; }
 namespace x32 { extern int g_hook; }
 namespace x32 { extern u32 g_at; extern Rep* g_rep; }                                           // the oracle's last guest block (rt.cpp): where a run stopped
-namespace x32 { void rep_came_from(u32, const char*) {} }                                           // replace.cpp (switches of replace.ini): the host has none; weapon_groups.cpp names its old module
+// replace.ini as the player's game reads it (replace.cpp, rule in ../rep_rules.h): SERVE_INI=<file> (default replace.ini = config/game/replace.ini,
+// staged by linux_sim.sh for an LH_EXTRA=player build, the only build that has all of the player's rows); SERVE_INI=all or no file: every row
+// of the build (the narrow test builds of the gate, and rows not switched on yet, to test them before they are)
+namespace x32 {
+void own_first();                                                                                   // rt.cpp of the oracle: REPLACE() bodies before every row
+static std::map<u32, const char*>& cameFrom() { static std::map<u32, const char*> m; return m; }
+void rep_came_from(u32 va, const char* module) { cameFrom()[va] = module; }                         // weapon_groups.cpp names its old module
+static const rep_rules::Switches& serveSwitches() {
+    static const auto sw = [] { const char* p = std::getenv("SERVE_INI"); if (p && std::strcmp(p, "all") == 0) return rep_rules::Switches{{"all", 1}};
+                                FILE* f = std::fopen(p ? p : "replace.ini", "r");
+                                if (!f) return rep_rules::Switches{{"all", 1}};   // no replace.ini staged (linux_sim.sh: not an LH_EXTRA=player build): every row
+                                auto s = rep_rules::read(f); std::fclose(f); return s; }();
+    return sw;
+}
+bool rep_on(const char* module, u32 va) { const auto i = va ? cameFrom().find(va) : cameFrom().end(); return rep_rules::on(serveSwitches(), module, va, i != cameFrom().end() ? i->second : ""); }
+bool rep_switched_off(const char* module) { const auto i = serveSwitches().find(module); return i != serveSwitches().end() && i->second == 0; }
+// the player's choice of rows (replace.cpp replace_install): REPLACE() bodies first, then the newest row; the first one switched on counts. The rows
+// not chosen leave the list, so every user of it (serve, the snapshot tests' harness putOurs) runs what the player runs. Rows of this host
+// (linux_sim) stay as they are; shared_library rows compete as in the player (its getSingleton rows win 4C1130 / 424C40, lane B 17/12). Returns {addresses ours, addresses left to the exe}.
+std::map<u32, std::string> rowsOff;                                       // address -> modules of its rows switched off (the profile names them)
+void hooks_to_table();                                                    // ultra_x64.cpp: the Install() functions of the DLL's features register what they hook
+std::pair<int, int> pickRowsAsThePlayer() {
+    static std::pair<int, int> counts{-1, -1};
+    if (counts.first >= 0) return counts;
+    hooks_to_table();                                                       // as replace_install: first, so their rows are the newest
+    own_first();
+    // bisecting (ROWS_EXE=<file of hex addresses>): these stay the exe's on every side; ROWS_LIST=<file>: writes the addresses chosen
+    std::set<u32> exeOnly;
+    if (const char* p = std::getenv("ROWS_EXE")) if (FILE* f = std::fopen(p, "r")) { char l[64]; while (std::fgets(l, sizeof l, f)) if (const u32 va = static_cast<u32>(std::strtoul(l, nullptr, 16))) exeOnly.insert(va); std::fclose(f); }
+    std::map<u32, int> seen;                                                // 1 = the rows seen are off, 2 = one is in
+    for (Rep** link = &g_rep; *link;) {
+        Rep* r = *link;
+        if (std::strcmp(r->module, "linux_sim") == 0) { link = &r->next; continue; }
+        int& s = seen[r->va];
+        if (s != 2 && rep_on(r->module, r->va) && core_fn(r->va) && !exeOnly.count(r->va)) { s = 2; link = &r->next; continue; }
+        if (s == 0) s = 1;
+        if (s == 1) { std::string& m = rowsOff[r->va]; if (m.find(r->module) == std::string::npos) m += std::string(m.empty() ? "" : ",") + r->module; }
+        *link = r->next;                                                    // off in replace.ini, an older row, or no translation there
+    }
+    counts = {0, 0};
+    for (const auto& [va, s] : seen) ++(s == 2 ? counts.first : counts.second);
+    if (const char* p = std::getenv("ROWS_LIST")) if (FILE* f = std::fopen(p, "w")) { for (Rep* r = g_rep; r; r = r->next) if (seen.count(r->va) && seen[r->va] == 2) std::fprintf(f, "%08X %s\n", r->va, r->module); std::fclose(f); }   // address, module
+    if (const char* p = std::getenv("ROWS_OFF")) if (FILE* f = std::fopen(p, "w")) { for (const auto& [va, m] : rowsOff) if (seen[va] != 2) std::fprintf(f, "%08X %s\n", va, m.c_str()); std::fclose(f); }   // the addresses left to the exe, the modules of their rows
+    return counts;
+}
+}
 namespace {
 double callExe(Cpu& c, u32 function, u32 self, std::initializer_list<u32> arguments) {
     const Cpu before = c;
@@ -894,10 +938,10 @@ void printTraces() {
 }
 int tornLists(u32 physics, std::string& what);                            // below: torn snapshot check
 constexpr u32 kPhysicsWorldOfGame = 0x18, kFrameStep = 0xD0DE84, kFixedStep = 0x875BB0;   // fixed step: stdcall (float frame seconds), ret 4
-// the fixed step has no C++ of ours: on our side the exe's own step runs with all our functions below it (the harness needs a row to call)
-void fixedStepAsOurs(Cpu& c) { x32::core_fn(kFixedStep)(c); }
-const x32::Rep fixedStepRow(kFixedStep, "linux_sim", "fixedStep (exe, ours below)", fixedStepAsOurs);
+// the fixed step on our side: own/scene/step_jobs.cpp runFixedSteps (17/12; before, the exe's step ran with ours below it)
 void snapGroup() {
+    const auto [rowsOn, rowsOff] = x32::pickRowsAsThePlayer();
+    std::printf("snap: our side runs the player's rows by %s: %d addresses ours, %d left to the exe\n", env("SERVE_INI", "replace.ini"), rowsOn, rowsOff);
     const char* path = std::getenv("SNAP");
     if (!path) { std::printf("INFRA snap: no SNAP=<file>\n"); return; }
     linuxhost::SnapshotInfo info;
@@ -1395,9 +1439,10 @@ void serveGroup() {
     ServeRun s; s.physics = physics; s.ownHeap = std::string(env("SERVE_HEAP", "1")) != "0";   // SERVE_HEAP=0: the oracle's heap (only grows)
     // ours in place once for the whole run, as in the game (the tests swap them per call: a third of the time); our stand-ins above stay
     const std::string keep = std::string(",") + env("SERVE_KEEP", "") + ",";   // SERVE_KEEP=module,module,9E0270,...: these stay the exe's
+    const auto [rowsOn, rowsOff] = x32::pickRowsAsThePlayer();
     if (std::string(env("SERVE_EXE_ONLY", "0")) == "0")
         for (x32::Rep* r = x32::g_rep; r; r = r->next) {
-            if (std::strcmp(r->module, "shared_library") == 0 || r->va == 0xC33140 || r->va == 0xBE3150 || r->va == kYawRate) continue;
+            if (r->va == 0xC33140 || r->va == 0xBE3150 || r->va == kYawRate) continue;
             if (keep.find("," + std::string(r->module) + ",") != std::string::npos || keep.find(say(",%X,", r->va)) != std::string::npos) continue;   // SERVE_KEEP bisects
             if (x32::core_fn(r->va)) x32::set_fn(r->va, r->fn, r->name);
         }
@@ -1412,7 +1457,7 @@ void serveGroup() {
     s.out = std::fopen(env("SERVE_OUT", "serve_digest.txt"), "w");
     if (!s.out) { std::printf("INFRA serve: cannot write %s\n", env("SERVE_OUT", "serve_digest.txt")); return; }
     int rows = 0; for (x32::Rep* r = x32::g_rep; r; r = r->next) ++rows;
-    std::printf("serve: %d frames of %.4f s, %zu actors, %d C++ rows in this build, chunks of %d frames\n", s.frames, s.dt, s.actors.size(), rows, s.chunk);
+    std::printf("serve: %d frames of %.4f s, %zu actors, %d C++ rows in this build, %d addresses ours by %s, %d left to the exe, chunks of %d frames\n", s.frames, s.dt, s.actors.size(), rows, rowsOn, env("SERVE_INI", "replace.ini"), rowsOff, s.chunk);
     const bool profile = std::string(env("SERVE_PROFILE", "1")) != "0";
     static std::array<std::atomic<uint32_t>, 1 << 20> samples;
     // time and calls in separate rounds (the counting itself costs a third of the time): rounds of the first half are sampled, the rest counted
@@ -1477,10 +1522,50 @@ void serveGroup() {
     std::printf("serve top translated functions by time (self samples):\n");
     for (size_t k = 0; k < translated.size() && k < static_cast<size_t>(std::atoi(env("SERVE_TOP", "20"))); ++k) {
         const u32 va = serveSyms[translated[k].second].va; const auto c = serveCalls.find(va);
-        std::printf("  %2zu. %08X %5.1f%% %6llu samples, %8llu calls%s\n", k + 1, va, 100.0 * translated[k].first / all, static_cast<unsigned long long>(translated[k].first),
-                    static_cast<unsigned long long>(c == serveCalls.end() ? 0 : c->second[0]), c == serveCalls.end() ? " (inside its caller: not through the table)" : "");
+        const auto off = x32::rowsOff.find(va);
+        std::printf("  %2zu. %08X %5.1f%% %6llu samples, %8llu calls%s%s%s\n", k + 1, va, 100.0 * translated[k].first / all, static_cast<unsigned long long>(translated[k].first),
+                    static_cast<unsigned long long>(c == serveCalls.end() ? 0 : c->second[0]), c == serveCalls.end() ? " (inside its caller: not through the table)" : "",
+                    off != x32::rowsOff.end() ? " | row off in replace.ini: " : " | no C++ row here", off != x32::rowsOff.end() ? off->second.c_str() : "");
+    }
+    std::vector<std::pair<uint64_t, u32>> byCalls;                          // translated targets by calls (cheap ones never show in the samples)
+    for (const auto& [va, n] : serveCalls) if (n[0]) byCalls.push_back({n[0], va});
+    std::sort(byCalls.rbegin(), byCalls.rend());
+    std::printf("serve translated targets by calls (%zu):\n", byCalls.size());
+    for (size_t k = 0; k < byCalls.size() && k < static_cast<size_t>(std::atoi(env("SERVE_TOP", "20"))); ++k) {
+        const auto off = x32::rowsOff.find(byCalls[k].second);
+        std::printf("  %2zu. %08X %8llu calls%s%s\n", k + 1, byCalls[k].second, static_cast<unsigned long long>(byCalls[k].first),
+                    off != x32::rowsOff.end() ? " | row off in replace.ini: " : " | no C++ row here", off != x32::rowsOff.end() ? off->second.c_str() : "");
     }
 }
-const Group g1("ships", ships), g2("probe", probe), g3("captain", captain), g4("gunnery", gunnery), g5("integrate", integrate), g6("lead", lead), g7("step", stepGroup),
-    g8("snap", snapGroup), g9("serve", serveGroup);
+// every group runs the player's rows on its "ours" side (replace.ini, pickRowsAsThePlayer), not every row the build holds
+// GROUP_PROFILE=1: SIGPROF samples (1 kHz, CPU time) over the whole group, then the 25 hottest functions of any kind (ours, translated x32::f_,
+// runtime): where a test spends its time or spins ("endless loop" = the oracle's 1.5 s CPU budget of one stay ran out)
+// GROUP_PROFILE=stay: only the samples taken inside a stay of the oracle (rsp on the guest stack, not within 64 MB of this host stack):
+// where an "endless loop" spins
+uintptr_t groupHostStack = 0;
+void onGroupSample(int s, siginfo_t* i, void* context) {
+    const uint64_t sp = static_cast<uint64_t>(static_cast<ucontext_t*>(context)->uc_mcontext.gregs[REG_RSP]);
+    if (groupHostStack && sp + (64u << 20) > groupHostStack && sp < groupHostStack + (1u << 20)) return;
+    onServeSample(s, i, context);
+}
+template <void (*G)()> void profiledGroup() {
+    const std::string mode = env("GROUP_PROFILE", "0");
+    if (mode == "0") { G(); return; }
+    static std::array<std::atomic<uint32_t>, 1 << 20> samples;
+    loadServeSymbols(); serveSamples = &samples;
+    int here = 0; groupHostStack = mode == "stay" ? reinterpret_cast<uintptr_t>(&here) : 0;
+    struct sigaction a{}; a.sa_sigaction = mode == "stay" ? onGroupSample : onServeSample; a.sa_flags = SA_SIGINFO | SA_RESTART | SA_ONSTACK; sigaction(SIGPROF, &a, nullptr);
+    const itimerval on{{0, 1000}, {0, 1000}}, off{}; setitimer(ITIMER_PROF, &on, nullptr);
+    G();
+    setitimer(ITIMER_PROF, &off, nullptr);
+    std::vector<std::pair<uint32_t, size_t>> top;
+    for (size_t i = 0; i < serveSyms.size() && i < samples.size(); ++i) if (const uint32_t n = samples[i].load()) top.push_back({n, i});
+    std::sort(top.rbegin(), top.rend());
+    const uint64_t all = std::max<uint64_t>(1, serveTicks.load());
+    std::printf("group profile: %llu samples\n", static_cast<unsigned long long>(all));
+    for (size_t k = 0; k < top.size() && k < 25; ++k) std::printf("  %5.1f%% %s\n", 100.0 * top[k].first / all, serveNames[top[k].second].substr(0, 150).c_str());
+}
+template <void (*G)()> void asThePlayer() { x32::pickRowsAsThePlayer(); profiledGroup<G>(); }
+const Group g1("ships", asThePlayer<ships>), g2("probe", asThePlayer<probe>), g3("captain", asThePlayer<captain>), g4("gunnery", asThePlayer<gunnery>),
+    g5("integrate", asThePlayer<integrate>), g6("lead", asThePlayer<lead>), g7("step", asThePlayer<stepGroup>), g8("snap", profiledGroup<snapGroup>), g9("serve", serveGroup);
 }  // namespace

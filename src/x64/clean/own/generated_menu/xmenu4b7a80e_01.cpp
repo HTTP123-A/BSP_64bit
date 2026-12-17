@@ -94,15 +94,47 @@ at4BB622:
 }
 
 // 4BC830
-u8 function_4BC830() {
-    auto* object_9 = g_F8BBF4.get();
-    auto* child_4 = object_9->field_B4.field_4.get();
-    auto* object = &object_9->field_B4;
-    if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
-        auto* object2 = (*object->field_4.get()).get();
-        if (object2) return u8(callVirtual<s32>(object2, 13));
-    }
-    return 0;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_4BC830(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = ecx;
+    word8 = ebx;
+    wordC = esi;
+    esi = memory<u32>(game::exe::var::inputDevices);
+    eax = memory<u32>(esi + 0xB8);
+    esi += 0xB4u;
+    setLow(ebx, 0);
+    if (eax == 0) goto at4BC87D;
+    ecx = memory<u32>(esi + 8);
+    ecx -= eax;
+    { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 2)); ecx = result; zero = result == 0; }
+    if (zero) goto at4BC87D;
+    if (eax == 0) goto at4BC863;
+    edx = memory<u32>(esi + 8);
+    edx -= eax;
+    { const u32 old = u32(s32(edx)); const u32 result = u32(u32(s32(edx) >> 2)); edx = result; zero = result == 0; }
+    if (!zero) goto at4BC868;
+at4BC863:
+    enter(c, entry - 0xC, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::fn_4BC830 + 0x38);  // LIBCRT_unmatched_00bf6713
+at4BC868:
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(eax);
+    if (ecx == 0) goto at4BC87D;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    esi = wordC;
+    ebx = word8;
+    { leaveTo(c, entry, eax); return; }
+at4BC87D:
+    esi = wordC;
+    setLow(eax, u8(ebx));
+    ebx = word8;
+    ecx = word4;
+    c.esp = entry + 4; return;
 }
 
 // 4BCDF0
@@ -222,7 +254,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_4B7D60), "auto_menu", "function_4B7D60", GAME_MEMBER(function_4B7D60)},
     {EXE_ROW(fn::menu::Game_RaiseOptionsMenu), "auto_menu", "Game_RaiseOptionsMenu", GAME_MEMBER(Game_RaiseOptionsMenu)},
     {s32(game::exe::fn::other::BSP_Platform_SelectedUserLiveByte), "auto_menu", "Platform_SelectedUserLiveByte", enter_4BB600},
-    {EXE_ROW(fn::menu::fn_4BC830), "auto_menu", "function_4BC830", GAME_STDCALL(function_4BC830)},
+    {EXE_ROW(fn::menu::fn_4BC830), "auto_menu", "function_4BC830", enter_4BC830},
     {EXE_ROW(fn::menu::fn_4BCDF0), "auto_menu", "function_4BCDF0", GAME_MEMBER(function_4BCDF0)},
     {EXE_ROW(fn::menu::function_4BCE80), "auto_menu", "function_4BCE80", GAME_MEMBER(function_4BCE80)},
     {EXE_ROW(fn::menu::function_4BCEC0), "auto_menu", "function_4BCEC0", GAME_MEMBER(function_4BCEC0)},
@@ -232,7 +264,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::frameOwner), "auto_menu", "FrontEndFrame_GetOrCreate", GAME_STDCALL(FrontEndFrame_GetOrCreate)},
 };
 extern "C" const x32::Fn k3a_004B7D60 = GAME_MEMBER(function_4B7D60); extern "C" void k3_004B7D60(x32::Cpu& c) { k3a_004B7D60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004BC830 = GAME_STDCALL(function_4BC830); extern "C" void k3_004BC830(x32::Cpu& c) { k3a_004BC830(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004BC830 = enter_4BC830; extern "C" void k3_004BC830(x32::Cpu& c) { k3a_004BC830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BCDF0 = GAME_MEMBER(function_4BCDF0); extern "C" void k3_004BCDF0(x32::Cpu& c) { k3a_004BCDF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BFBF0 = GAME_STDCALL(Screenshot_BeginSequence); extern "C" void k3_004BFBF0(x32::Cpu& c) { k3a_004BFBF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004BFC70 = GAME_MEMBER(Game_RaiseMultiplayerMenu); extern "C" void k3_004BFC70(x32::Cpu& c) { k3a_004BFC70(c); }   // K3 direct target

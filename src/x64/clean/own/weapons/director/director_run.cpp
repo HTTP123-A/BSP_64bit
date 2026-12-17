@@ -183,7 +183,7 @@ Director* constructBase(Director* d, Entity* unit, bool flag) {
     return d;
 }
 Director* construct(Director* d, Entity* ship) {
-    constructBase(d, callVirtual<Entity*>(ship, 24), true);
+    constructBase(d, callVirtual<Entity*>(ship, 24, {1}), true);         // 8366F9: the exe asks with 1
     d->table = exe::vtable::Director;
     d->watcher.table = exe::vtable::DirectorWatcher;
     d->torpedoAvoidance = d->shipAvoidance = d->landAvoidance = 1;

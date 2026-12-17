@@ -119,9 +119,7 @@ void anglesTo(Gun* gun, const Vec3* place, float* pitch, float* yaw) {
 
 // the part of v across the axis goes around it; axis: length 1
 void turnAround(Vec3* out, const Vec3* v, const Vec3* axis, float angle) {
-    const Vec3 along = *axis * dot(*v, *axis), across = *v - along;
-    if (dot(across, across) < 1e-4f) *out = *v;
-    else *out = across * std::cos(angle) + along + cross(*axis, across) * std::sin(angle);
+    *out = turnedAround(*v, *axis, angle);
 }
 // what a gun of a unit last aimed at: when, from where, along which way
 struct AimRecord { u8 unknown000[0x4A0]; float time; Vec3 from, direction; };

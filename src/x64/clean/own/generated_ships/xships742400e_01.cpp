@@ -1,6 +1,7 @@
 // xships742400e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships742400e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships742400e {
@@ -199,12 +200,27 @@ void SaveReader_ReadObserverRef(SaveReader* self, s32 arg1, s32 arg2, Ref<void>*
 }
 
 // 745A60
-LandFort* function_745A60(LandFort* self, u32 arg1) {
-    auto* landFort = advance(self, -36);
-    exe::LandFort_Destruct(landFort);
-    if (arg1 & 1) exe::free_BF6989(landFort);
-    return landFort;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_745A60(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    ecx -= 0x24u;
+    goto at747090;
+at747090:
+    word4 = esi;
+    esi = ecx;
+    enter(c, entry - 4, game::exe::fn::other::BSP_LandFort_Destruct, game::exe::fn::shared_library::deleteObject_747090 + 0x8);  // LandFort_Destruct
+    if ((part<u8>(arg1, 0) & 1) == 0) goto at7470A8;
+    word8 = esi;
+    enter(c, entry - 8, game::exe::fn::crt::free, game::exe::fn::shared_library::deleteObject_747090 + 0x15);  // _free_00bf6989
+at7470A8:
+    eax = esi;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 745A70
 LandFort* function_745A70(s32 value, u32 arg1) {
@@ -219,7 +235,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::fn_7443D0), "auto_ships", "function_7443D0", GAME_MEMBER(function_7443D0)},
     {EXE_ROW(fn::ships::fn_745100), "auto_ships", "function_745100", GAME_REGISTERS(function_745100)},
     {EXE_ROW(fn::other::BSP_SaveReader_ReadObserverRef_007453c0), "auto_ships", "SaveReader_ReadObserverRef", GAME_MEMBER(SaveReader_ReadObserverRef)},
-    {EXE_ROW(fn::ships::function_745A60), "auto_ships", "function_745A60", GAME_MEMBER(function_745A60)},
+    {EXE_ROW(fn::ships::function_745A60), "auto_ships", "function_745A60", enter_745A60},
     {EXE_ROW(fn::ships::function_745A70), "auto_ships", "function_745A70", GAME_MEMBER(function_745A70)},
 };
 extern "C" const x32::Fn k3a_007443D0 = GAME_MEMBER(function_7443D0); extern "C" void k3_007443D0(x32::Cpu& c) { k3a_007443D0(c); }   // K3 direct target

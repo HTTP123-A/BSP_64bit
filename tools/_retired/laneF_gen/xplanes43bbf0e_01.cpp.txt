@@ -1,0 +1,298 @@
+// B26C60
+void D3D9Renderer_DrawDebugPlaneNormals(D3D9Renderer* self, Object_6* object, Camera* camera) {
+    const float x_C = object->field_C;
+    const float x_0 = object->field_0;
+    const float x_1C = object->field_1C;
+    const float x_4 = object->field_4;
+    const float x_8 = object->field_8;
+    Object_10 local{};
+    local.field_40 = x_0 * x_C;
+    local.field_44 = x_4 * x_C;
+    local.field_48 = x_C * x_8;
+    const float x = x_C + 4e+02f;
+    local.field_4C = x_0 * x;
+    local.field_50 = x_4 * x;
+    local.field_54 = x * x_8;
+    const float x_10 = object->field_10;
+    const float x_14 = object->field_14;
+    const float x_18 = object->field_18;
+    const float x_2C = object->field_2C;
+    local.field_58 = x_10 * x_1C;
+    local.field_5C = x_14 * x_1C;
+    local.field_60 = x_1C * x_18;
+    const float x_3C = object->field_3C;
+    const float x2 = x_1C + 4e+02f;
+    local.field_64 = x_10 * x2;
+    local.field_68 = x_14 * x2;
+    local.field_6C = x2 * x_18;
+    const float x_20 = object->field_20;
+    const float x_24 = object->field_24;
+    const float x_28 = object->field_28;
+    local.field_70 = x_20 * x_2C;
+    local.field_74 = x_24 * x_2C;
+    local.field_78 = x_2C * x_28;
+    const float x3 = x_2C + 4e+02f;
+    local.field_7C = x_20 * x3;
+    local.field_80 = x_24 * x3;
+    local.field_84 = x3 * x_28;
+    const float x_4C = object->field_4C;
+    const float x_30 = object->field_30;
+    const float x_34 = object->field_34;
+    const float x_38 = object->field_38;
+    local.field_88 = x_30 * x_3C;
+    local.field_8C = x_34 * x_3C;
+    local.field_90 = x_3C * x_38;
+    const float x4 = x_3C + 4e+02f;
+    local.field_94 = x_30 * x4;
+    local.field_98 = x_34 * x4;
+    local.field_9C = x4 * x_38;
+    const float x_40 = object->field_40;
+    const float x_44 = object->field_44;
+    D3D9Renderer* d3D9Renderer = pointer<D3D9Renderer>(bitsOf(x_44 * x_4C));
+    const float x_48 = object->field_48;
+    local.field_A0 = x_40 * x_4C;
+    local.field_A4 = floatOf(addressOf(d3D9Renderer));
+    local.field_A8 = x_4C * x_48;
+    const float x5 = x_4C + 4e+02f;
+    const float x_5C = object->field_5C;
+    local.field_AC = x_40 * x5;
+    local.field_B0 = x_44 * x5;
+    local.field_B4 = x5 * x_48;
+    const float x_50 = object->field_50;
+    const float x_54 = object->field_54;
+    const float x_58 = object->field_58;
+    local.field_B8 = x_50 * x_5C;
+    local.field_BC = x_54 * x_5C;
+    local.field_C0 = x_5C * x_58;
+    const float x6 = 4e+02f + x_5C;
+    u32 value = bitsOf(x_50 * x6);
+    local.field_C4 = floatOf(value);
+    local.field_C8 = x_54 * x6;
+    local.field_CC = x_58 * x6;
+    exe::D3D9Renderer_SetRenderStateCached(self, 28, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 8, 3);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 60, 0xFF0000u);
+    if (g_108D6DC != 0) {
+        value = (value & 0xFFFFFF00u) | exe::Renderer_EnterOptionalGuard(self);
+        d3D9Renderer = self;
+    }
+    const s32 value_1770 = self->field_1770;
+    self->field_1770 = 0;
+    if (value_1770 != 0) {
+        callInterface(self->field_1A10.get(), 92, {0});
+        ++self->field_1BC0;
+    }
+    if (g_108D6DC != 0) {
+        exe::Renderer_LeaveOptionalGuard(d3D9Renderer, value);
+        if (g_108D6DC != 0) {
+            value = (value & 0xFFFFFF00u) | exe::Renderer_EnterOptionalGuard(self);
+            d3D9Renderer = self;
+        }
+    }
+    const s32 value_176C = self->field_176C;
+    self->field_176C = 0;
+    if (value_176C != 0) {
+        callInterface(self->field_1A10.get(), 107, {0});
+        ++self->field_1BBC;
+    }
+    if (g_108D6DC != 0) exe::Renderer_LeaveOptionalGuard(d3D9Renderer, value);
+    callInterface(self->field_1A10.get(), 87, {0});
+    callInterface(self->field_1A10.get(), 89, {2});
+    exe::FUN(self, 0, 2, 3);
+    exe::FUN(self, 0, 1, 2);
+    auto* child_1A10 = self->field_1A10.get();
+    local.field_0 = 1.0f;
+    local.field_4 = 0.0f;
+    local.field_8 = 0.0f;
+    local.field_C = 0.0f;
+    local.field_10 = 0.0f;
+    local.field_14 = 1.0f;
+    local.field_18 = 0.0f;
+    local.field_1C = 0.0f;
+    local.field_20 = 0.0f;
+    local.field_24 = 0.0f;
+    local.field_28 = 1.0f;
+    local.field_2C = 0.0f;
+    local.field_30 = 0.0f;
+    local.field_34 = 0.0f;
+    local.field_38 = 0.0f;
+    local.field_3C = 1.0f;
+    callInterface(child_1A10, 44, {256, &local});
+    auto* child_1A102 = self->field_1A10.get();
+    callInterface(child_1A102, 44, {2, exe::Camera_GetViewMatrix(camera)});
+    auto* child_1A103 = self->field_1A10.get();
+    callInterface(child_1A103, 44, {3, exe::Camera_GetProjectionMatrix(camera)});
+    callVirtual(self, 77 /* BindVertexStream */, {0, 0});
+    callVirtual(self, 78 /* BindIndexStream */, {0, 0});
+    if (self->field_1D90 == 0 && self->field_1D8A == 0) callInterface(self->field_1A10.get(), 83, {2, 6, &local.field_40, 12});
+    exe::D3D9Renderer_SetRenderStateCached(self, 8, 2);
+    exe::D3D9Renderer_SetRenderStateCached(self, 7, 1);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 137, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 22, 1);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 15, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 28, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 29, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 15, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 8, 2);
+    exe::FUN(self, 0, 2, 3);
+    exe::FUN(self, 0, 1, 2);
+    exe::FUN(self, 0, 5, 3);
+    exe::FUN(self, 0, 4, 2);
+    exe::FUN(self, 1, 1, 1);
+    exe::FUN(self, 1, 4, 1);
+    exe::D3D9Renderer_SetRenderStateCached(self, 60, -1);
+}
+
+// B26C60
+void D3D9Renderer_DrawDebugPlaneNormals(D3D9Renderer* self, Object_6* object, Camera* camera) {
+    const float x_C = object->field_C;
+    const float x_0 = object->field_0;
+    const float x_1C = object->field_1C;
+    const float x_4 = object->field_4;
+    const float x_8 = object->field_8;
+    Object_10 local{};
+    local.field_40 = x_0 * x_C;
+    local.field_44 = x_4 * x_C;
+    local.field_48 = x_C * x_8;
+    const float x = x_C + 4e+02f;
+    local.field_4C = x_0 * x;
+    local.field_50 = x_4 * x;
+    local.field_54 = x * x_8;
+    const float x_10 = object->field_10;
+    const float x_14 = object->field_14;
+    const float x_18 = object->field_18;
+    const float x_2C = object->field_2C;
+    local.field_58 = x_10 * x_1C;
+    local.field_5C = x_14 * x_1C;
+    local.field_60 = x_1C * x_18;
+    const float x_3C = object->field_3C;
+    const float x2 = x_1C + 4e+02f;
+    local.field_64 = x_10 * x2;
+    local.field_68 = x_14 * x2;
+    local.field_6C = x2 * x_18;
+    const float x_20 = object->field_20;
+    const float x_24 = object->field_24;
+    const float x_28 = object->field_28;
+    local.field_70 = x_20 * x_2C;
+    local.field_74 = x_24 * x_2C;
+    local.field_78 = x_2C * x_28;
+    const float x3 = x_2C + 4e+02f;
+    local.field_7C = x_20 * x3;
+    local.field_80 = x_24 * x3;
+    local.field_84 = x3 * x_28;
+    const float x_4C = object->field_4C;
+    const float x_30 = object->field_30;
+    const float x_34 = object->field_34;
+    const float x_38 = object->field_38;
+    local.field_88 = x_30 * x_3C;
+    local.field_8C = x_34 * x_3C;
+    local.field_90 = x_3C * x_38;
+    const float x4 = x_3C + 4e+02f;
+    local.field_94 = x_30 * x4;
+    local.field_98 = x_34 * x4;
+    local.field_9C = x4 * x_38;
+    const float x_40 = object->field_40;
+    const float x_44 = object->field_44;
+    D3D9Renderer* d3D9Renderer = pointer<D3D9Renderer>(bitsOf(x_44 * x_4C));
+    const float x_48 = object->field_48;
+    local.field_A0 = x_40 * x_4C;
+    local.field_A4 = floatOf(addressOf(d3D9Renderer));
+    local.field_A8 = x_4C * x_48;
+    const float x5 = x_4C + 4e+02f;
+    const float x_5C = object->field_5C;
+    local.field_AC = x_40 * x5;
+    local.field_B0 = x_44 * x5;
+    local.field_B4 = x5 * x_48;
+    const float x_50 = object->field_50;
+    const float x_54 = object->field_54;
+    const float x_58 = object->field_58;
+    local.field_B8 = x_50 * x_5C;
+    local.field_BC = x_54 * x_5C;
+    local.field_C0 = x_5C * x_58;
+    const float x6 = 4e+02f + x_5C;
+    u32 value = bitsOf(x_50 * x6);
+    local.field_C4 = floatOf(value);
+    local.field_C8 = x_54 * x6;
+    local.field_CC = x_58 * x6;
+    exe::D3D9Renderer_SetRenderStateCached(self, 28, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 8, 3);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 60, 0xFF0000u);
+    if (g_108D6DC != 0) {
+        value = (value & 0xFFFFFF00u) | exe::Renderer_EnterOptionalGuard(self);
+        d3D9Renderer = self;
+    }
+    const s32 value_1770 = self->field_1770;
+    self->field_1770 = 0;
+    if (value_1770 != 0) {
+        callInterface(self->field_1A10.get(), 92, {0});
+        ++self->field_1BC0;
+    }
+    if (g_108D6DC != 0) {
+        exe::Renderer_LeaveOptionalGuard(d3D9Renderer, value);
+        if (g_108D6DC != 0) {
+            value = (value & 0xFFFFFF00u) | exe::Renderer_EnterOptionalGuard(self);
+            d3D9Renderer = self;
+        }
+    }
+    const s32 value_176C = self->field_176C;
+    self->field_176C = 0;
+    if (value_176C != 0) {
+        callInterface(self->field_1A10.get(), 107, {0});
+        ++self->field_1BBC;
+    }
+    if (g_108D6DC != 0) exe::Renderer_LeaveOptionalGuard(d3D9Renderer, value);
+    callInterface(self->field_1A10.get(), 87, {0});
+    callInterface(self->field_1A10.get(), 89, {2});
+    exe::FUN(self, 0, 2, 3);
+    exe::FUN(self, 0, 1, 2);
+    auto* child_1A10 = self->field_1A10.get();
+    local.field_0 = 1.0f;
+    local.field_4 = 0.0f;
+    local.field_8 = 0.0f;
+    local.field_C = 0.0f;
+    local.field_10 = 0.0f;
+    local.field_14 = 1.0f;
+    local.field_18 = 0.0f;
+    local.field_1C = 0.0f;
+    local.field_20 = 0.0f;
+    local.field_24 = 0.0f;
+    local.field_28 = 1.0f;
+    local.field_2C = 0.0f;
+    local.field_30 = 0.0f;
+    local.field_34 = 0.0f;
+    local.field_38 = 0.0f;
+    local.field_3C = 1.0f;
+    callInterface(child_1A10, 44, {256, &local});
+    auto* child_1A102 = self->field_1A10.get();
+    callInterface(child_1A102, 44, {2, exe::Camera_GetViewMatrix(camera)});
+    auto* child_1A103 = self->field_1A10.get();
+    callInterface(child_1A103, 44, {3, exe::Camera_GetProjectionMatrix(camera)});
+    callVirtual(self, 77 /* BindVertexStream */, {0, 0});
+    callVirtual(self, 78 /* BindIndexStream */, {0, 0});
+    if (self->field_1D90 == 0 && self->field_1D8A == 0) callInterface(self->field_1A10.get(), 83, {2, 6, &local.field_40, 12});
+    exe::D3D9Renderer_SetRenderStateCached(self, 8, 2);
+    exe::D3D9Renderer_SetRenderStateCached(self, 7, 1);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 137, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 22, 1);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 15, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 28, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 29, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 15, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 27, 0);
+    exe::D3D9Renderer_SetRenderStateCached(self, 8, 2);
+    exe::FUN(self, 0, 2, 3);
+    exe::FUN(self, 0, 1, 2);
+    exe::FUN(self, 0, 5, 3);
+    exe::FUN(self, 0, 4, 2);
+    exe::FUN(self, 1, 1, 1);
+    exe::FUN(self, 1, 4, 1);
+    exe::D3D9Renderer_SetRenderStateCached(self, 60, -1);
+}
+

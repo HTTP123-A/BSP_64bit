@@ -1,0 +1,6 @@
+// 6C71C0
+void AirOpsCallbackList_Destruct(AirOpsCallbackList* self) {
+    exe::STL_List_Clear_6C1430(&self->field_14);
+    exe::CallbackOwner_Destroy(self);
+}
+

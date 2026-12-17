@@ -4,11 +4,6 @@
 
 namespace game::xscenecd82c0_lc3 {
 namespace {
-// CD82C0
-void UnknownResourceTypeTokens_StartupEntry() {
-    exe::FallbackResourceType_InitializeDescriptor(game::exe::var::data::data_109021C);
-}
-
 // CD82D0
 s32 InitializeStaticNativeHierarchyPool() {
     exe::NativeMaterialParameterPool_Construct(game::exe::var::allocateStaticNativeHierarchySlot::object);
@@ -16,7 +11,6 @@ s32 InitializeStaticNativeHierarchyPool() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::scene::UnknownResourceTypeTokens_StartupEntry), "lanec_scene", "UnknownResourceTypeTokens_StartupEntry", GAME_STDCALL(UnknownResourceTypeTokens_StartupEntry)},
     {EXE_ROW(fn::scene::InitializeStaticNativeHierarchyPool), "lanec_scene", "InitializeStaticNativeHierarchyPool", GAME_STDCALL(InitializeStaticNativeHierarchyPool)},
 };
 const bool installed = install(rows);

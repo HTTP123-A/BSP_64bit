@@ -1,0 +1,73 @@
+// 4179D0
+// to polish: 2 places without a name
+u8 AvoidZoneGroup_SegmentHit(AvoidZoneGroup* self, Math* math, Object_18* object, Math* math2, Ref<AvoidZone>* to, s32* to2) {
+    math2->field_0 = object->field_0;
+    math2->field_4 = object->field_4;
+    auto* colour = self->colour.get();
+    s32 value{};
+    if (colour == advance(self->colour.get(), self->names * 4)) {
+        value = 0;
+    }
+    else {
+        value = 0;
+        do {
+            if (exe::AvoidZone_SegmentHit(colour->avoidZone_0, math, math2, math2, to2)) {
+                (*to).address = colour->avoidZone_0.address;
+                value = 1;
+            }
+            colour = advance(colour, 4);
+        } while (colour != advance(self->colour.get(), self->names * 4));
+    }
+    return u8(value);
+}
+
+// 416DD0
+u8 AvoidZone_SegmentHit(AvoidZone* self, Math* math, Math* math2, Math* math3, s32* to) {
+    const bool result = exe::function_4F2B00(&self->low, math, math2);
+    if (!result) return result;
+    math3->field_0 = math2->field_0;
+    math3->field_4 = math2->field_4;
+    auto* corners = self->corners.get();
+    Object_10* object = pointer<Object_10>(at<s32>(corners, self->count * 4 + -4));
+    Math math4{};
+    math4.field_8 = object->field_0;
+    auto* object2 = advance(self->corners.get(), self->count * 4);
+    math4.field_C = object->field_4;
+    s32 value{};
+    if (corners == object2) {
+        value = 0;
+    }
+    else {
+        s32 value2 = -1;
+        u32 value3 = 0u;
+        Object_8* object3{};
+        do {
+            Object_11* child_0 = pointer<Object_11>(corners->items_0[0]);
+            const float x = math->field_0 - math3->field_0;
+            math4.field_0 = child_0->field_0;
+            const float x_4 = child_0->field_4;
+            math4.field_10 = x;
+            math4.field_4 = x_4;
+            math4.field_14 = math->field_4 - math3->field_4;
+            const float x_10 = math4.field_10;
+            const float x_14 = math4.field_14;
+            if (0.01f > x_10 * x_10 + x_14 * x_14) break;
+            if (exe::Math_SegmentCrossing2D(math, math3, &math4.field_8, &math4, &math4.field_18)) {
+                const float x_18 = math4.field_18;
+                *to = value2;
+                math3->field_0 = x_18;
+                value3 = (value3 & 0xFFFFFFu) | 0x1000000u;
+                math3->field_4 = math4.field_1C;
+            }
+            ++value2;
+            corners = advance(corners, 4);
+            object3 = advance(self->corners.get(), self->count * 4);
+            math4.field_8 = math4.field_0;
+            math4.field_C = math4.field_4;
+        } while (corners != object3);
+        value = value3 >> 24;
+        if (u8(value) != 0 && *to < 0) *to += self->count;
+    }
+    return u8(value);
+}
+

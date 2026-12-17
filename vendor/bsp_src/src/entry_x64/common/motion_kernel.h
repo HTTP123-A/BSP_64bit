@@ -41,11 +41,18 @@ inline double FCos(float a) { double r; __asm { fld a
                                                 fcos
                                                 fstp r } return r; }
 #else
+#ifndef BSP_X87T_ABI   // the bytes read their arguments from rcx, rdx, r8, r9 (Windows x64); g++ (the Linux host) calls them the same way
+#if defined(__GNUC__)
+#define BSP_X87T_ABI __attribute__((ms_abi))
+#else
+#define BSP_X87T_ABI
+#endif
+#endif
 #pragma section(".x87t", read, execute)
 //                                                        fld [rcx]   fsin        fstp qword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kFSin[] = {0xD9, 0x01, 0xD9, 0xFE, 0xDD, 0x1A, 0xC3, 0xCC};
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kFCos[] = {0xD9, 0x01, 0xD9, 0xFF, 0xDD, 0x1A, 0xC3, 0xCC};
-using TrigFn = void (*)(const float*, double*);
+using TrigFn = void (BSP_X87T_ABI *)(const float*, double*);
 inline double Trig(const uint8_t* code, float a) { double r; reinterpret_cast<TrigFn>(reinterpret_cast<uintptr_t>(code))(&a, &r); return r; }
 inline double FSin(float a) { return Trig(kFSin, a); }
 inline double FCos(float a) { return Trig(kFCos, a); }

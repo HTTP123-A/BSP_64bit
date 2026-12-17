@@ -1,0 +1,21 @@
+// B93390
+void StructuredReader_ReadLightingRecord(StructuredReader* self, LightingRecord* lightingRecord) {
+    lightingRecord->field_0 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_4 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_8 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_10 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_14 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_18 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_1C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_20 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_24 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_28 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_2C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_30 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_34 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_38 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_3C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_40 = exe::StructuredNode_ReadFloat(self);
+}
+

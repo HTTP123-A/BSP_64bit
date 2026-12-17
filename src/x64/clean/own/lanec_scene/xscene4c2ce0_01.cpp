@@ -328,11 +328,6 @@ void function_78BA20(s32 value, Object_28* object) {
     }
 }
 
-// 8D88F0
-void GameCleanup_NoOp() {
-
-}
-
 // A4D45E
 s32 function_A4D45E(s32 handle) {
     return call<s32>(imported(kImport_xlive_72), 0, {handle});
@@ -786,7 +781,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::STL_inst_754B80), "lanec_scene", "STL_inst_754B80", GAME_MEMBER(STL_inst_754B80)},
     {EXE_ROW(fn::other::STL_inst_00754f00), "lanec_scene", "STL_inst_754F00", GAME_MEMBER(STL_inst_754F00)},
     {EXE_ROW(fn::network::fn_78BA20), "lanec_scene", "function_78BA20", GAME_MEMBER(function_78BA20)},
-    {EXE_ROW(fn::scene::GameCleanup_NoOp), "lanec_scene", "GameCleanup_NoOp", GAME_STDCALL(GameCleanup_NoOp)},
     {EXE_ROW(fn::network::fn_A4D45E), "lanec_scene", "function_A4D45E", GAME_STDCALL(function_A4D45E)},
     {EXE_ROW(fn::scene::adler32), "lanec_scene", "adler32", GAME_REGISTERS(adler32)},
     {s32(game::exe::fn::scene::fn_BCD860), "lanec_scene", "function_BCD860", enter_BCD860},

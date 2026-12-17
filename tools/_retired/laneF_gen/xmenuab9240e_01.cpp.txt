@@ -1,0 +1,118 @@
+// AB9240
+// to polish: 28 places without a name
+void GuiText_PositionCursor(GuiText* self, u32 index) {
+    exe::GuiText_EnsureCursorModel(self);
+    const u32 text2 = self->text;
+    if (index >= text2) index = text2;
+    auto* font = self->font.get();
+    self->field_180 = index;
+    auto* child_F0 = self->field_F0.get();
+    float firstGlyphX = self->firstGlyphX;
+    const float x = float(s16(font->lineHeight));
+    if (!child_F0) child_F0 = pointer<Object_3>(game::exe::var::data::emptyWideText);
+    auto* selectGlyph = exe::Font_SelectGlyph(font, child_F0->field_0);
+    u32 value = 0u;
+    while (value < self->field_180) {
+        selectGlyph = exe::Font_SelectGlyph(self->font, child_F0->field_0);
+        ++value;
+        child_F0 = advance(child_F0, 2);
+        firstGlyphX = float(selectGlyph->field_12) * self->glyphScale + firstGlyphX;
+    }
+    self->field_190 = firstGlyphX / 9.6e+02f;
+    s32 value_14 = s16(selectGlyph->field_10);
+    const float x2 = firstGlyphX + float(value_14);
+    float x3{};
+    if (self->field_17C == 1) {
+        value_14 = selectGlyph->field_14;
+        x3 = x2 + float(value_14);
+    }
+    else {
+        x3 = x2 + 2.0f;
+    }
+    const float x4 = x2 / 9.6e+02f;
+    const float global_E12FD4 = g_E12FD4;
+    const float x5 = 0.0f / 7.2e+02f * global_E12FD4;
+    const float x6 = x3 / 9.6e+02f;
+    const float x7 = (x + 0.0f + 1.0f - 1.0f) / 7.2e+02f * global_E12FD4;
+    auto* vertexStream = exe::Geometry_GetVertexStream(exe::GeneratedModel_GetGeometry(self->generatedModel_184, 0), 0);
+    callVirtual(vertexStream, 4, {0, 0, 0});
+    auto* p = as<Vec3>(&vertexStream->field_8->items_0[vertexStream->field_10]);
+    p->x = x4;
+    p->z = 0.0f;
+    p->y = x7;
+    auto* object = as<Object_9>(&vertexStream->field_8->items_0[vertexStream->field_28]);
+    object->field_0 = 0.0f;
+    object->field_4 = 0.0f;
+    const s32 value_34 = vertexStream->field_34;
+    const u32 value2 = (((((((value_14 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
+    if (value_34 < 0) {
+        auto* child_8 = vertexStream->field_8.get();
+        at<float>(child_8, vertexStream->field_38) = 1.0f;
+        at<float>(child_8, vertexStream->field_3C) = 1.0f;
+        at<float>(child_8, vertexStream->field_40) = 1.0f;
+        at<float>(child_8, vertexStream->field_44) = 1.0f;
+    }
+    else {
+        at<s32>(vertexStream->field_8, value_34) = value2;
+    }
+    auto* object2 = as<Object_8>(advance(vertexStream->field_8.get(), vertexStream->field_10 + vertexStream->field_C));
+    object2->field_0 = x4;
+    object2->field_4 = x5;
+    object2->field_8 = 0.0f;
+    auto* object3 = as<Object_8>(advance(vertexStream->field_8.get(), vertexStream->field_28 + vertexStream->field_C));
+    object3->field_0 = 0.0f;
+    object3->field_4 = 0.0f;
+    const s32 value_342 = vertexStream->field_34;
+    const u32 value3 = (((((((value2 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
+    if (value_342 < 0) {
+        auto* object4 = as<Object_8>(&vertexStream->field_8->items_0[vertexStream->field_C]);
+        at<float>(object4, vertexStream->field_38) = 1.0f;
+        at<float>(object4, vertexStream->field_3C) = 1.0f;
+        at<float>(object4, vertexStream->field_40) = 1.0f;
+        at<float>(object4, vertexStream->field_44) = 1.0f;
+    }
+    else {
+        at<s32>(vertexStream->field_8, value_342 + vertexStream->field_C) = value3;
+    }
+    auto* object5 = as<Object_10>(advance(vertexStream->field_8.get(), vertexStream->field_C * 2 + vertexStream->field_10));
+    object5->field_0 = x6;
+    object5->field_4 = x7;
+    object5->field_8 = 0.0f;
+    auto* object6 = as<Object_10>(advance(vertexStream->field_8.get(), vertexStream->field_C * 2 + vertexStream->field_28));
+    object6->field_0 = 0.0f;
+    object6->field_4 = 0.0f;
+    const s32 value_343 = vertexStream->field_34;
+    const u32 value4 = (((((((value3 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
+    if (value_343 < 0) {
+        auto* object7 = as<Object_10>(advance(vertexStream->field_8.get(), vertexStream->field_C * 2));
+        at<float>(object7, vertexStream->field_38) = 1.0f;
+        at<float>(object7, vertexStream->field_3C) = 1.0f;
+        at<float>(object7, vertexStream->field_40) = 1.0f;
+        at<float>(object7, vertexStream->field_44) = 1.0f;
+    }
+    else {
+        at<s32>(vertexStream->field_8, vertexStream->field_C * 2 + value_343) = value4;
+    }
+    auto* object8 = as<Object_11>(advance(vertexStream->field_8.get(), vertexStream->field_C * 3 + vertexStream->field_10));
+    object8->field_0 = x6;
+    object8->field_4 = x5;
+    object8->field_8 = 0.0f;
+    auto* object9 = as<Object_11>(advance(vertexStream->field_8.get(), vertexStream->field_C * 3 + vertexStream->field_28));
+    const u32 value5 = (((((((value4 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
+    object9->field_0 = 0.0f;
+    object9->field_4 = 0.0f;
+    const s32 value_344 = vertexStream->field_34;
+    if (value_344 >= 0) {
+        const s32 value_C = vertexStream->field_C;
+        at<s32>(vertexStream->field_8, value_C * 2 + value_344 + value_C) = value5;
+        callVirtual(vertexStream, 5);
+        return;
+    }
+    auto* object10 = as<Object_11>(advance(vertexStream->field_8.get(), vertexStream->field_C * 3));
+    at<float>(object10, vertexStream->field_38) = 1.0f;
+    at<float>(object10, vertexStream->field_3C) = 1.0f;
+    at<float>(object10, vertexStream->field_40) = 1.0f;
+    at<float>(object10, vertexStream->field_44) = 1.0f;
+    callVirtual(vertexStream, 5);
+}
+

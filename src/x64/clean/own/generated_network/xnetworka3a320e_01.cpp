@@ -1,14 +1,19 @@
 // xnetworka3a320e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka3a320e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka3a320e {
 namespace {
 // A3A320
-s32 cNetworkClient_HandlePacket_Thunk(BSP* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    return exe::cNetworkClient_HandlePacket(self, arg1, arg2, arg3, arg4);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_A3A320(Cpu& c) {
+    using namespace plain;
+    const u32 entry = c.esp;
+    { leaveTo(c, entry, game::exe::fn::network::BSP_cNetworkClient_HandlePacket); return; }  // cNetworkClient_HandlePacket
 }
+
 
 // A3A330
 NetworkConsoleSlot* NetworkConsoleSlot_Construct(NetworkConsoleSlot* self) {
@@ -132,7 +137,7 @@ void NetworkConsoleSend_SetOption150(NetworkConsoleSend* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::cNetworkClient_HandlePacket_Thunk), "auto_network", "cNetworkClient_HandlePacket_Thunk", GAME_MEMBER(cNetworkClient_HandlePacket_Thunk)},
+    {EXE_ROW(fn::network::cNetworkClient_HandlePacket_Thunk), "auto_network", "cNetworkClient_HandlePacket_Thunk", enter_A3A320},
     {EXE_ROW(fn::network::BSP_NetworkConsoleSlot_Construct), "auto_network", "NetworkConsoleSlot_Construct", GAME_MEMBER(NetworkConsoleSlot_Construct)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleQueue82c_Construct), "auto_network", "NetworkConsoleQueue82c_Construct", GAME_MEMBER(NetworkConsoleQueue82c_Construct)},
     {EXE_ROW(fn::network::BSP_NetworkConsoleQueue820_Construct), "auto_network", "NetworkConsoleQueue820_Construct", GAME_MEMBER(NetworkConsoleQueue820_Construct)},

@@ -1,0 +1,19 @@
+// BF3D00
+PhysicalPendingRecord* PhysicalPendingRecord_Assign(PhysicalPendingRecord* self, Object_22* object) {
+    self->field_0 = object->field_0;
+    self->field_4 = object->field_4;
+    self->field_8 = object->field_8;
+    self->field_C = object->field_C;
+    self->field_10 = object->field_10;
+    self->field_18 = object->field_18;
+    auto* string = &object->field_20;
+    auto* string2 = &self->field_20;
+    self->field_1C = object->field_1C;
+    string2->assign(*string);
+    auto* string3 = &object->field_28;
+    auto* string4 = &self->field_28;
+    string4->assign(*string3);
+    self->field_30 = object->field_30;
+    return self;
+}
+

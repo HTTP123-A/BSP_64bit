@@ -30,24 +30,9 @@ bool EffectWaterTracer_RestartTrue() {
     return true;
 }
 
-// 86BD60
-s32 EffectShake_GetCategory() {
-    return 6;
-}
-
 // 86BDB0
 s32 EffectFlare_GetCategory() {
     return 5;
-}
-
-// 86BDF0
-s32 EffectWaterdrops_GetCategory() {
-    return 0;
-}
-
-// 86BE30
-s32 EffectLight_GetCategory() {
-    return 0;
 }
 
 // 86BE70
@@ -76,11 +61,6 @@ at86CF88:
 
 // 86D010
 s32 EffectSlopeRumble_GetCategory() {
-    return 6;
-}
-
-// 86D060
-s32 EffectSquareRumble_GetCategory() {
     return 6;
 }
 
@@ -155,14 +135,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::EffectParticle_GetCategory), "lanec_effects", "EffectParticle_GetCategory", GAME_STDCALL(EffectParticle_GetCategory)},
     {EXE_ROW(fn::effects::EffectWaterTracer_GetCategory), "lanec_effects", "EffectWaterTracer_GetCategory", GAME_STDCALL(EffectWaterTracer_GetCategory)},
     {EXE_ROW(fn::effects::EffectWaterTracer_RestartTrue), "lanec_effects", "EffectWaterTracer_RestartTrue", GAME_STDCALL(EffectWaterTracer_RestartTrue)},
-    {EXE_ROW(fn::effects::EffectShake_GetCategory), "lanec_effects", "EffectShake_GetCategory", GAME_STDCALL(EffectShake_GetCategory)},
     {EXE_ROW(fn::effects::EffectFlare_GetCategory), "lanec_effects", "EffectFlare_GetCategory", GAME_STDCALL(EffectFlare_GetCategory)},
-    {EXE_ROW(fn::effects::EffectWaterdrops_GetCategory), "lanec_effects", "EffectWaterdrops_GetCategory", GAME_STDCALL(EffectWaterdrops_GetCategory)},
-    {EXE_ROW(fn::effects::EffectLight_GetCategory), "lanec_effects", "EffectLight_GetCategory", GAME_STDCALL(EffectLight_GetCategory)},
     {EXE_ROW(fn::effects::EffectSplash_GetCategory), "lanec_effects", "EffectSplash_GetCategory", GAME_STDCALL(EffectSplash_GetCategory)},
     {s32(game::exe::fn::shared::fn_86CF70), "lanec_effects", "sub_86CF70", enter_86CF70},
     {EXE_ROW(fn::effects::EffectSlopeRumble_GetCategory), "lanec_effects", "EffectSlopeRumble_GetCategory", GAME_STDCALL(EffectSlopeRumble_GetCategory)},
-    {EXE_ROW(fn::effects::EffectSquareRumble_GetCategory), "lanec_effects", "EffectSquareRumble_GetCategory", GAME_STDCALL(EffectSquareRumble_GetCategory)},
     {EXE_ROW(fn::effects::EffectSound_GetCategory), "lanec_effects", "EffectSound_GetCategory", GAME_STDCALL(EffectSound_GetCategory)},
     {EXE_ROW(fn::effects::EffectThunderStorm_GetCategory), "lanec_effects", "EffectThunderStorm_GetCategory", GAME_STDCALL(EffectThunderStorm_GetCategory)},
     {EXE_ROW(fn::effects::ParticleResourceCache_RetainResource), "lanec_effects", "ParticleResourceCache_RetainResource", GAME_STDCALL(ParticleResourceCache_RetainResource)},

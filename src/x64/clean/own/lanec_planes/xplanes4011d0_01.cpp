@@ -467,21 +467,6 @@ s32 function_ADEA70(Object_2* self) {
     return self->field_1C;
 }
 
-// B1BF20
-s32 ShadowCommand_GetScene(ShadowCommand* self) {
-    return self->field_4;
-}
-
-// B1BF30
-s32 ShadowCommand_GetContext(ShadowCommand* self) {
-    return self->field_28;
-}
-
-// B4CB10
-s32 ShadowTextureHolder_GetTexture(ShadowTextureHolder* self) {
-    return self->field_8;
-}
-
 // B4CB20
 s32 RenderTextureSurfaceOwner_GetPrimarySurface(RenderTextureSurfaceOwner* self) {
     return self->field_C;
@@ -544,16 +529,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_LatchCommandTarget), "lanec_planes", "ShipAi_LatchCommandTarget", GAME_MEMBER(ShipAi_LatchCommandTarget)},
     {EXE_ROW(fn::ocean::BSP_Landscape_TickTerrainNoOp), "lanec_planes", "Landscape_TickTerrainNoOp", GAME_STDCALL(Landscape_TickTerrainNoOp)},
     {EXE_ROW(fn::scene::fn_ADEA70), "lanec_planes", "function_ADEA70", GAME_MEMBER(function_ADEA70)},
-    {EXE_ROW(fn::render::BSP_ShadowCommand_GetScene), "lanec_planes", "ShadowCommand_GetScene", GAME_MEMBER(ShadowCommand_GetScene)},
-    {EXE_ROW(fn::render::BSP_ShadowCommand_GetContext), "lanec_planes", "ShadowCommand_GetContext", GAME_MEMBER(ShadowCommand_GetContext)},
-    {EXE_ROW(fn::render::BSP_ShadowTextureHolder_GetTexture), "lanec_planes", "ShadowTextureHolder_GetTexture", GAME_MEMBER(ShadowTextureHolder_GetTexture)},
     {EXE_ROW(fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface), "lanec_planes", "RenderTextureSurfaceOwner_GetPrimarySurface", GAME_MEMBER(RenderTextureSurfaceOwner_GetPrimarySurface)},
     {EXE_ROW(fn::render::BSP_RenderChild_GetMaterial14), "lanec_planes", "RenderChild_GetMaterial14", GAME_MEMBER(RenderChild_GetMaterial14)},
     {EXE_ROW(fn::matrix::orthoOffCenterLH), "lanec_planes", "Matrix_OrthoOffCenterLH", GAME_MEMBER(Matrix_OrthoOffCenterLH)},
     {EXE_ROW(fn::planes::BSP_PlaneSet_SetCount), "lanec_planes", "PlaneSet_SetCount", GAME_MEMBER(PlaneSet_SetCount)},
     {EXE_ROW(fn::scene::setNodeWorldPosition), "lanec_planes", "Transform_SetWorldPosition", GAME_MEMBER(Transform_SetWorldPosition)},
 };
-extern "C" const x32::Fn k3a_00B4CB10 = GAME_MEMBER(ShadowTextureHolder_GetTexture); extern "C" void k3_00B4CB10(x32::Cpu& c) { k3a_00B4CB10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4CB20 = GAME_MEMBER(RenderTextureSurfaceOwner_GetPrimarySurface); extern "C" void k3_00B4CB20(x32::Cpu& c) { k3a_00B4CB20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4CBA0 = GAME_MEMBER(RenderChild_GetMaterial14); extern "C" void k3_00B4CBA0(x32::Cpu& c) { k3a_00B4CBA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004B3FC0 = GAME_CDECL(STL_UnsignedByteSequence_Compare); extern "C" void k3_004B3FC0(x32::Cpu& c) { k3a_004B3FC0(c); }   // K3 direct target
@@ -564,8 +545,6 @@ extern "C" const x32::Fn k3a_006FBEB0 = GAME_MEMBER(RetainedReference_AssignFrom
 extern "C" const x32::Fn k3a_007DDF80 = GAME_MEMBER(function_7DDF80); extern "C" void k3_007DDF80(x32::Cpu& c) { k3a_007DDF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ADA0C0 = GAME_STDCALL(Landscape_TickTerrainNoOp); extern "C" void k3_00ADA0C0(x32::Cpu& c) { k3a_00ADA0C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ADEA70 = GAME_MEMBER(function_ADEA70); extern "C" void k3_00ADEA70(x32::Cpu& c) { k3a_00ADEA70(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B1BF20 = GAME_MEMBER(ShadowCommand_GetScene); extern "C" void k3_00B1BF20(x32::Cpu& c) { k3a_00B1BF20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B1BF30 = GAME_MEMBER(ShadowCommand_GetContext); extern "C" void k3_00B1BF30(x32::Cpu& c) { k3a_00B1BF30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

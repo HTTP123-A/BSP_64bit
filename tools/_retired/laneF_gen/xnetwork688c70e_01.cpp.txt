@@ -1,0 +1,58 @@
+// 6890B0
+void MultiMenu_UpdateOnlineInterface(MultiMenu* self) {
+    const u32 value = u8(callVirtual<s32>(g_F8A2FC.get(), 5)) * 0x1000000;
+    Object_6 local{};
+    auto* result = callVirtual<Object_7*>(g_F8A2FC.get(), 29, {&local});
+    const bool yes = result->field_14 != 0 && self->board != 27;
+    if (local.field_18 >= 16u) exe::free(local.field_4);
+    if (!yes) {
+        if (value >> 24 == 0u && g_E188A8->paused == 0) {
+            exe::MultiErrorScreen_SetErrorCode(g_E198B4->multiErrorScreen_50, 5);
+            if (self->board != 27) exe::MultiMenu_PushRequestInterfaceLogged(self, 27);
+            if (self->field_3C == 0 && g_E198C4) callVirtual(self, 2 /* Activate */);
+        }
+    }
+    else {
+        if (g_E198C4) exe::Game_EndScene(g_E188A8, 0);
+        if (!callVirtual<bool>(g_F8A2FC.get(), 103)) exe::MultiMenu_LeaveToMainInterface(self);
+        exe::MultiMenu_PushRequestInterfaceLogged(self, 27);
+        s32 value2{};
+        MultiErrorScreen* multiErrorScreen_50{};
+        if (g_F8ABE8->field_128 == 0) {
+            multiErrorScreen_50 = g_E198B4->multiErrorScreen_50.get();
+            value2 = 1;
+        }
+        else {
+            multiErrorScreen_50 = g_E198B4->multiErrorScreen_50.get();
+            value2 = 6;
+        }
+        exe::MultiErrorScreen_SetErrorCode(multiErrorScreen_50, value2);
+        if (self->field_3C == 0) callVirtual(self, 2 /* Activate */);
+    }
+    auto* child_54 = self->field_54.get();
+    if (g_E188A8->sessionMode == 0) {
+        if (child_54->field_4 != 0) child_54->field_4 = 0;
+    }
+    else if (child_54->field_4 == 0) child_54->field_4 = 1;
+    auto* xenonSystemManager = g_F8ABE8.get();
+    if ((exe::XenonSystemManager_HasSelectedUser(xenonSystemManager) && exe::XenonSystemManager_GetSelectedSignInState(xenonSystemManager) == 2) || !callVirtual<bool>(g_F8A2FC.get(), 102) || self->board == 27) {
+        return;
+    }
+    u32 value3 = 0u;
+    for (;;) {
+        auto* child_5C = self->field_5C.get();
+        if (!child_5C || value3 >= u32(self->field_60 - s32(addressOf(child_5C)) >> 2)) break;
+        if (self->field_5C.get()[s32(value3)] == 27) return;
+        ++value3;
+    }
+    const s32 board = self->board;
+    exe::MultiMenu_PopRequestInterfaceUpTo(self, 15);
+    if (board != 27) {
+        auto* multiErrorScreen_502 = self->multiErrorScreen_50.get();
+        const s32 value4 = g_F8ABE8->field_128 == 0 ? 1 : 6;
+        exe::MultiErrorScreen_SetErrorCode(multiErrorScreen_502, value4);
+    }
+    exe::MultiMenu_PushRequestInterfaceLogged(self, 27);
+    if (g_E198C4) exe::Game_RequestState(g_E188A8, 16);
+}
+

@@ -21,7 +21,7 @@
 cbuffer cbWake : register(b3) {
     float4 wkHead;           // x = ships, y = share of the game's own trail (ocean_v5_wake_oldtrail / 100), z = normal gain, w = camera fade start (m)
     float4 wkBox;            // world box round every footprint: min x, min z, max x, max z
-    float4 wkLight;          // x = 1 / scene light luminance at which the foam is at full brightness, y = foam strength, z = vertex height on (0/1), w = Hs (m)
+    float4 wkLight;          // x = unused (v12), y = foam strength, z = vertex height on (0/1), w = Hs (m)
     float4 wkMap;            // foam history: xy = world x, z of texel (0, 0)'s corner, z = texel size (m), w = 1 / (texels * texel size)
     float4 wkMap2;           // CS: xy = shift of the origin since the last run (texels), z = dt (real s), w = real time (s, mod 1024: CS dither, PS foam drift)
     float4 wkDecay;          // CS: xyz = exp(-dt / tau) of thick, thin, slick; w = texels per side
@@ -212,7 +212,9 @@ float3 wkRuffle(float2 p, float slope, float aa) {
     float brk = smoothstep(0.06, 0.14, slope);
     if (brk <= 0.0) return 0.0;
     float3 r = wkNoiseD(p / 1.6 + float2(0.23, 0.13) * wkMap2.w);
-    return float3(0.6 * brk * smoothstep(0.6, 0.85, r.x), brk * 0.08 * r.yz / 1.6 * exp(-(aa / 1.6) * (aa / 1.6)));
+    // v12 (render_replay B10.63: patchy foam over the whole bow-wave field): the chop starts at slope 0.06, but water only breaks white
+    // near the steepness limit of a crest (slope ~0.3-0.45, Stokes 0.44)
+    return float3(0.6 * smoothstep(0.25, 0.40, slope) * smoothstep(0.6, 0.85, r.x), brk * 0.08 * r.yz / 1.6 * exp(-(aa / 1.6) * (aa / 1.6)));
 }
 // churned water: height a_churn F^0.8 (2n - 1) with n at cells 4 m and 1.7 m (here: one weighted pair), returns (h, dh/dx, dh/dz)
 float3 wkChurn1(float2 p, float thick, float aChurn, float aa) {
@@ -241,12 +243,13 @@ float wkNearFoam(int i, float2 p) {
     float dr = av - (0.15 * B + wkRidgeS(i) * u);   // metres outside the bow-wave crest line (v6: per hull)
     // v8b (owner on B10.43 Iowa 33 kn: "the bow wave height is not readable", flat white): white water on the crest line and a lighter spill
     // down the outer face only; the inner slope toward the hull and the trough behind stay clear water, so the light (wave normal) shows relief
-    float rc = (dr - 0.1 * wr) / (0.45 * wr), rs = (dr - 0.7 * wr) / (0.7 * wr);
-    float roll = wkKa(i) * sb * (1.4 * exp(-rc * rc) + 0.55 * exp(-rs * rs)) * exp(-max(u, 0.0) / (0.8 * wkRidgeL(i))) * smoothstep(-0.01 * L, 0.005 * L, u);
+    // v12 (render_replay B10.63: near foam ~1 B wide along the whole hull): crest line 0.25 wr, spill 0.4 wr x 0.35; hull line e-fold 0.3 + 0.02 B
+    float rc = (dr - 0.1 * wr) / (0.25 * wr), rs = (dr - 0.5 * wr) / (0.4 * wr);
+    float roll = wkKa(i) * sb * (1.4 * exp(-rc * rc) + 0.35 * exp(-rs * rs)) * exp(-max(u, 0.0) / (0.8 * wkRidgeL(i))) * smoothstep(-0.01 * L, 0.005 * L, u);
     float su = (u + 0.01 * L) / (0.025 * L + 0.1 * B), sv = v / (0.45 * B);
     float stem = sb * exp(-su * su - sv * sv) * (1.0 + 0.6 * smoothstep(0.25, 0.4, wkH[i].y));   // v8b: whiter stem at high Froude
     // v11 (references): the waterline band is strongest over the forward third, where the bow wave runs along the side
-    float hull = sb * lerp(1.0, 0.45, smoothstep(0.3 * L, 0.8 * L, u)) * exp(-out_ / (0.5 + 0.06 * B)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
+    float hull = 0.75 * sb * lerp(1.0, 0.45, smoothstep(0.3 * L, 0.8 * L, u)) * exp(-out_ / (0.3 + 0.02 * B)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
     float qo = out_ / (0.15 * B + 0.3), qu = (u - 0.92 * L) / (0.08 * L);
     float quarter = 0.6 * sw * exp(-qo * qo - qu * qu);
     return saturate(max(max(roll, stem), max(hull, quarter)));
@@ -277,7 +280,8 @@ float4 wkArmT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy)
     float sp = smoothstep(0.10, 0.25, Fr), spf = smoothstep(0.14, 0.32, Fr);
     float kc = 1.2247 * k0, pc = kc * (x - ay * 0.7071);
     float dsh = 0.5 + 0.5 * cos(2.0 * pc + 0.7854);
-    float foam = 0.8 * ka * spf * fx * lineW * (0.4 + 0.6 * dsh * dsh) * (1.0 - smoothstep(0.4 * L, 1.3 * L, x));
+    // v12 (render_replay, arms visible again with the real sea state): the cusp breaks in short echelon dashes, not a continuous white line
+    float foam = 0.4 * ka * spf * fx * lineW * dsh * dsh * (1.0 - smoothstep(0.3 * L, 1.0 * L, x));
     float hA = 0.25 * hb * sp * fx * win * exp(-(kc * aa) * (kc * aa)), sn, cs; sincos(pc, sn, cs);
     // the fundamental slope is the derivative of the crest height (-sin: brightest on the lifted crest), the 3x chop stays normal only
     // v11: the arm is surface shape: its slope is the derivative of the crest (no extra slope term), a faint 3x chop
@@ -394,11 +398,32 @@ float wkBubbles(float2 p, float age, float core, float fp, float t, float2 u) {
 }
 
 // soft lace: wide threshold band (no hard-edged cow spots), solid only in the core; thin foam is translucent; fades with the pixel size
-float wkLace(float F, float n, float fp, float ex) {
-    float Fe = pow(saturate(F), ex);
-    // v8c (Lenovo B10.45: faint foam read as a uniform beige stain): faint foam breaks into sparse streaks and is more transparent
-    float vis = smoothstep(n - 0.30, n + 0.10, Fe) * smoothstep(0.06, 0.30, F);
-    float core = smoothstep(0.65, 1.0, F) * (0.75 + 0.25 * n);
-    return max(vis * 0.9, core) * (0.35 + 0.65 * saturate(F * 1.5)) * (1.0 - 0.5 * smoothstep(1.5, 6.0, fp));
+// v12 (coordinator on the replay sheets: fix4 foam = flat opaque slabs with hard, stepped edges): foam density -> COVERAGE of a froth
+// pattern, not a dimmer white. P = froth pattern in 0..1 (cell borders and streaks high, hole centres low); a pixel is foam where
+// P > 1 - density, with a soft band w (no hard threshold: no stair steps of the 2 m history texels). Thin foam = lace along the cell
+// borders, dense foam = a film with a few holes. Where a pixel spans several cells the pattern averages out: the coverage tends to the density.
+float wkFroth(float2 p, float cell, float seed, float s) {   // Worley lace (F1: 0 in a hole, ~0.7 on the borders) + streaks s
+    float a = saturate(wkWorley(p, cell, seed).x / 0.62), b = saturate(wkWorley(p, 0.42 * cell, seed + 3.0).x / 0.62);
+    return saturate(0.45 * a + 0.25 * b + 0.30 * s);
+}
+// v12b (coordinator on fix9: the Iowa race = round dark holes on white, a cow pattern): the race froth is churned and drawn out by the
+// flow. Cells stretched 2.5:1 along the flow + a fine isotropic octave (0.35 cell). The flow axis is quantised to 4 fixed angles and
+// blended (as wkStreakAged): never a world coordinate rotated by a per-pixel angle (the v8 rings).
+float wkFrothAxis(float2 p, float a, float cell, float seed) {   // both octaves stretched: no round holes from an isotropic octave
+    float c = cos(a), sn = sin(a);
+    float2 q = float2((c * p.x + sn * p.y) / 2.5, -sn * p.x + c * p.y);
+    return 0.62 * saturate(wkWorley(q, cell, seed).x / 0.62) + 0.38 * saturate(wkWorley(q, 0.35 * cell, seed + 3.0).x / 0.62);
+}
+float wkFrothFlow(float2 p, float th, float cell, float seed, float s) {   // streaks weigh most: churned streaky froth, not spots
+    float k = frac(th) * 4.0, i0 = floor(k), w = k - i0, a0 = i0 * 0.7853982;
+    float A = lerp(wkFrothAxis(p, a0, cell, seed), wkFrothAxis(p, a0 + 0.7853982, cell, seed), w);
+    return saturate(0.55 * A + 0.45 * s);
+}
+float wkCover(float D, float P, float fp, float cell, float soft) {   // soft = half width of the edge band in pattern units
+    float far_ = smoothstep(0.25 * cell, 1.0 * cell, fp);        // pixel wider than a cell: the pattern is not resolved
+    float w = soft + 0.12 * far_;
+    float a = smoothstep(1.0 - D - w, 1.0 - D + w, P);
+    a = lerp(a, saturate(D * 0.9), far_);
+    return a * smoothstep(0.03, 0.22 + 2.0 * (soft - 0.12), D);   // thin edge of the foam: fades out, never a hard rim
 }
 #endif

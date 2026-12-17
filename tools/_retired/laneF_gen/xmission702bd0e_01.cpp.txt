@@ -1,0 +1,13 @@
+// 703230
+// to polish: 4 places without a name
+MessageTimedKey* MessageTimedKey_Assign(MessageTimedKey* self, String* string) {
+    as<String>(self)->assign(*string);
+    auto* string2 = advance(string, 8);
+    auto* string3 = &self->field_8;
+    string3->assign(*string2);
+    self->field_10 = at<float>(string, 16);
+    self->field_14 = at<float>(string, 20);
+    self->field_18 = at<u8>(string, 24);
+    return self;
+}
+

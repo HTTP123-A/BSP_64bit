@@ -133,140 +133,252 @@ void MovCam_SetRefPosRadius(MovCam* self, Object_5* object, float x2, s32 arg3, 
 }
 
 // 7A7200
-// to polish: block left with break
-void MovCam_SetPathWalk(MovCam* self, PathObject* pathObject, s32 arg2, s32 arg3, float x4, s32 arg5, float x6, s32 arg7, s32 arg8) {
-    exe::MovCam_ClearPathRecords(self);
-    const s32 value = arg3 - arg2;
-    const u32 value2 = value >> 31;
-    const s32 value3 = (value ^ value2) - value2 + 1;
-    const s32 value4 = (arg3 >= arg2) * 2 - 1;
-    u32 local[2]{};
-    u32 local2[3]{};
-    float x_2C{};
-    Object_12* entity{};
-    float x_30{};
-    Object_11* result2{};
-    s32 value_20{};
-    Object_11* result3{};
-    Vec3* pointToWorldCached{};
-    Object_13* pathPointPair{};
-    Object_11* result4{};
-    float x_38{};
-    Object_11* result5{};
-    MovCam* movCam{};
-    float x_2C2{};
-    Object_11* result6{};
-    float x_302{};
-    Object_11* result7{};
-    Object_11* result{};
-    Object_11* result8{};
-    for (s32 i = 0; i < value3; ++i) {
-        s32 value5 = i * 4;
-        s32 value6{};
-        if (u8(arg5) == 0) {
-            value6 = i + 2;
-            value5 += 8;
-        }
-        else {
-            value6 = i;
-        }
-        auto* child_4 = self->field_478.field_4.get();
-        auto* object = &self->field_478;
-        const u32 value7 = child_4 ? u32(object->field_8 - s32(addressOf(child_4)) >> 2) : 0u;
-        const u32 value8 = value6 + 1;
-        if (value7 < value8) exe::function_79EB10(object, value8, 0);
-        auto* allocate2 = as<Object_15>(allocate(76u));
-        if (!allocate2) {
-            allocate2 = nullptr;
-        }
-        else {
-            allocate2->field_4 = 0;
-            allocate2->field_8 = 0;
-            allocate2->field_C = 0;
-            allocate2->field_14 = 0;
-            allocate2->field_10 = 0;
-            allocate2->field_0 = kTable_MovCam;
-            allocate2->field_18 = 0.0f;
-            allocate2->field_1C = 0.0f;
-            allocate2->field_20 = 0.0f;
-            allocate2->field_24 = 0;
-            allocate2->field_28 = 0.0f;
-            allocate2->field_2C = 0.0f;
-            allocate2->field_30 = 0.0f;
-            allocate2->field_34 = 0.0f;
-            allocate2->field_38 = 0.0f;
-            allocate2->field_48 = 0;
-            allocate2->field_40 = 0.33333334f;
-            allocate2->field_3C = 0.33333334f;
-            allocate2->field_44 = 0.0f;
-        }
-        do {
-            at<s32>(self->field_478.field_4, value5) = addressOf(allocate2);
-            entity = exe::PathObject_GetEntity(pathObject);
-            allocate2->field_14 = entity->field_3C;
-            pointToWorldCached = exe::ScenePath_PointToWorldCached(pathObject, local2, arg2);
-            allocate2->field_18 = pointToWorldCached->x;
-            allocate2->field_1C = pointToWorldCached->y;
-            allocate2->field_20 = pointToWorldCached->z;
-            if (callVirtual<bool>(exe::PathObject_GetEntity(pathObject), 23, {74})) {
-                movCam = as<MovCam>(exe::PathObject_GetEntity(pathObject)->items_1E4);
-                result6 = exe::function_7AD070(movCam, arg2);
-                allocate2->field_3C = result6->field_3C;
-                result7 = exe::function_7AD070(movCam, arg2);
-                allocate2->field_40 = result7->field_40;
-                result8 = exe::function_7AD070(movCam, arg2);
-                allocate2->field_44 = result8->field_44;
-                result2 = exe::function_7AD070(movCam, arg2);
-                value_20 = result2->field_20;
-                if (value_20 != 0) {
-                    if (value_20 == 1) {
-                        allocate2->field_48 = value_20;
-                        result3 = exe::function_7AD070(movCam, arg2);
-                        allocate2->field_24 = result3->field_24;
-                        break;
-                    }
-                    if (value_20 == 2) {
-                        allocate2->field_48 = value_20;
-                        result = exe::function_7AD070(movCam, arg2);
-                        x_2C = result->field_2C;
-                        x_30 = result->field_30;
-                        allocate2->field_28 = result->field_28;
-                        allocate2->field_2C = x_2C;
-                        allocate2->field_30 = x_30;
-                        break;
-                    }
-                    if (value_20 == 3) {
-                        allocate2->field_48 = value_20;
-                        result5 = exe::function_7AD070(movCam, arg2);
-                        x_2C2 = result5->field_2C;
-                        x_302 = result5->field_30;
-                        allocate2->field_28 = result5->field_28;
-                        allocate2->field_2C = x_2C2;
-                        allocate2->field_30 = x_302;
-                        break;
-                    }
-                    if (value_20 == 4) {
-                        allocate2->field_48 = value_20;
-                        result4 = exe::function_7AD070(movCam, arg2);
-                        x_38 = result4->field_38;
-                        allocate2->field_34 = result4->field_34;
-                        allocate2->field_38 = x_38;
-                        break;
-                    }
-                    if (value_20 != 5) break;
-                    allocate2->field_48 = value_20;
-                    pathPointPair = exe::MovCam_GetPathPointPair(movCam, local, arg2);
-                    allocate2->field_34 = pathPointPair->field_0;
-                    allocate2->field_38 = pathPointPair->field_4;
-                    break;
-                }
-            }
-            allocate2->field_48 = 0;
-        } while (false);
-        arg2 += value4;
-    }
-    exe::MovCam_BeginPathWalk(self, x4, arg5, x6, arg7, arg8);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_7A7200(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2];
+    const Fpu fpu{c};
+    bool zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg8 = memory<u32>(entry + 0x20), &arg7 = memory<u32>(entry + 0x1C), &arg6 = memory<u32>(entry + 0x18), &arg5 = memory<u32>(entry + 0x14);
+    u32 &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
+    u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
+    word20 = ebx;
+    word24 = ebp;
+    word28 = esi;
+    esi = ecx;
+    word1C = esi;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_MovCam_ClearPathRecords, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x11);  // MovCam_ClearPathRecords
+    ecx = arg3;
+    ebp = arg2;
+    eax = ecx;
+    eax -= ebp;
+    edx = u32(s32(eax) >> 31);
+    eax ^= edx;
+    eax -= edx;
+    edx = 0;
+    eax += 1;
+    setLow(edx, (s32(ecx) >= s32(ebp)) ? 1 : 0);
+    ebx = 0;
+    { const u32 result = u32(eax); zero = result == 0; less = s32(result) < 0; }
+    word18 = eax;
+    arg3 = ebx;
+    edx = edx + edx - 1;
+    arg2 = edx;
+    if (less || zero) goto at7A74BE;
+    word2C = edi;
+    goto at7A7254;
+at7A7250:
+    ebx = arg3;
+at7A7254:
+    { const u8 left = part<u8>(arg5, 0), right = 0, result = u8(left - right); zero = result == 0; }
+    edi = ebx * 4;
+    if (!zero) goto at7A7268;
+    ebx += 2;
+    edi += 8;
+at7A7268:
+    ecx = memory<u32>(esi + 0x47C);
+    edx = esi + 0x478;
+    esi = 0;
+    if (ecx != esi) goto at7A727E;
+    eax = 0;
+    goto at7A7286;
+at7A727E:
+    eax = memory<u32>(edx + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+at7A7286:
+    ecx = ebx + 1;
+    if (eax >= ecx) goto at7A7296;
+    word30 = esi;
+    word34 = ecx;
+    ecx = edx;
+    enter(c, entry - 0x34, game::exe::fn::other::fn_79EB10, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x96);
+at7A7296:
+    word30 = 0x4Cu;
+    enter(c, entry - 0x30, game::exe::fn::crt::newMemory, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x9D);  // operator_new_00bf681b
+    if (eax == esi) goto at7A7304;
+    x0 = {};
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D04678); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(eax + 4) = esi;
+    memory<u32>(eax + 8) = esi;
+    memory<u32>(eax + 0xC) = esi;
+    memory<u32>(eax + 0x14) = esi;
+    memory<u8>(eax + 0x10) = u8(0);
+    memory<u32>(eax) = game::exe::var::rdata::movCamReceivePathPointsVtable;
+    memory<u32>(eax + 0x18) = x0.u[0];
+    memory<u32>(eax + 0x1C) = x0.u[0];
+    memory<u32>(eax + 0x20) = x0.u[0];
+    memory<u32>(eax + 0x24) = esi;
+    memory<u32>(eax + 0x28) = x0.u[0];
+    memory<u32>(eax + 0x2C) = x0.u[0];
+    memory<u32>(eax + 0x30) = x0.u[0];
+    memory<u32>(eax + 0x34) = x0.u[0];
+    memory<u32>(eax + 0x38) = x0.u[0];
+    memory<u32>(eax + 0x48) = esi;
+    memory<u32>(eax + 0x40) = x1.u[0];
+    memory<u32>(eax + 0x3C) = x1.u[0];
+    memory<u32>(eax + 0x44) = x0.u[0];
+    esi = eax;
+at7A7304:
+    eax = word1C;
+    ecx = memory<u32>(eax + 0x47C);
+    eax += 0x478u;
+    if (ecx == 0) goto at7A7323;
+    eax = memory<u32>(eax + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (ebx < eax) goto at7A7328;
+at7A7323:
+    enter(c, entry - 0x2C, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x128);  // LIBCRT_unmatched_00bf6713
+at7A7328:
+    eax = word1C;
+    eax += 0x478u;
+    eax = memory<u32>(eax + 4);
+    memory<u32>(edi + eax) = esi;
+    edi = arg1;
+    ecx = edi;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_PathObject_GetEntity, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x142);  // PathObject_GetEntity
+    ecx = memory<u32>(eax + 0x3C);
+    word30 = ebp;
+    edx = entry - 0xC;
+    memory<u32>(esi + 0x14) = ecx;
+    word34 = edx;
+    ecx = edi;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_ScenePath_PointToWorldCached, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x155);  // ScenePath_PointToWorldCached
+    fpu.push(memory<float>(eax));
+    memory<float>(esi + 0x18) = float(fpu.pop());
+    ecx = edi;
+    fpu.push(memory<float>(eax + 4));
+    memory<float>(esi + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 8));
+    memory<float>(esi + 0x20) = float(fpu.pop());
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_PathObject_GetEntity, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x16D);  // PathObject_GetEntity
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x5C);
+    word30 = 0x4Au;
+    enter(c, entry - 0x30, eax, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x178);
+    if (u8(eax) == 0) goto at7A7499;
+    ecx = edi;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_PathObject_GetEntity, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x187);  // PathObject_GetEntity
+    edi = eax + 0x1E4;
+    word30 = ebp;
+    ecx = edi;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x195);
+    fpu.push(memory<float>(eax + 0x3C));
+    word30 = ebp;
+    memory<float>(esi + 0x3C) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x1A3);
+    fpu.push(memory<float>(eax + 0x40));
+    word30 = ebp;
+    memory<float>(esi + 0x40) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x1B1);
+    fpu.push(memory<float>(eax + 0x44));
+    word30 = ebp;
+    memory<float>(esi + 0x44) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x1BF);
+    eax = memory<u32>(eax + 0x20);
+    if (eax == 0) goto at7A7499;
+    if (eax != 1) goto at7A73E5;
+    word30 = ebp;
+    ecx = edi;
+    memory<u32>(esi + 0x48) = eax;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x1DA);
+    ecx = memory<u32>(eax + 0x24);
+    memory<u32>(esi + 0x24) = ecx;
+    goto at7A74A0;
+at7A73E5:
+    if (eax != 2) goto at7A741B;
+    word30 = ebp;
+    ecx = edi;
+    memory<u32>(esi + 0x48) = eax;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x1F5);
+    { const u32 bits = memory<u32>(eax + 0x28); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 0x2C); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 0x30); x2 = {}; x2.u[0] = bits; }
+    eax += 0x28u;
+    memory<u32>(esi + 0x28) = x0.u[0];
+    memory<u32>(esi + 0x2C) = x1.u[0];
+    memory<u32>(esi + 0x30) = x2.u[0];
+    goto at7A74A0;
+at7A741B:
+    if (eax != 3) goto at7A744E;
+    word30 = ebp;
+    ecx = edi;
+    memory<u32>(esi + 0x48) = eax;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x22B);
+    { const u32 bits = memory<u32>(eax + 0x28); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 0x2C); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 0x30); x2 = {}; x2.u[0] = bits; }
+    eax += 0x28u;
+    memory<u32>(esi + 0x28) = x0.u[0];
+    memory<u32>(esi + 0x2C) = x1.u[0];
+    memory<u32>(esi + 0x30) = x2.u[0];
+    goto at7A74A0;
+at7A744E:
+    if (eax != 4) goto at7A7477;
+    word30 = ebp;
+    ecx = edi;
+    memory<u32>(esi + 0x48) = eax;
+    enter(c, entry - 0x30, game::exe::fn::camera_and_input::fn_7AD070, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x25E);
+    { const u32 bits = memory<u32>(eax + 0x34); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 0x38); x1 = {}; x1.u[0] = bits; }
+    eax += 0x34u;
+    memory<u32>(esi + 0x34) = x0.u[0];
+    memory<u32>(esi + 0x38) = x1.u[0];
+    goto at7A74A0;
+at7A7477:
+    if (eax != 5) goto at7A74A0;
+    word30 = ebp;
+    edx = entry - 0x14;
+    word34 = edx;
+    ecx = edi;
+    memory<u32>(esi + 0x48) = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_MovCam_GetPathPointPair, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x28C);  // MovCam_GetPathPointPair
+    fpu.push(memory<float>(eax));
+    memory<float>(esi + 0x34) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 4));
+    memory<float>(esi + 0x38) = float(fpu.pop());
+    goto at7A74A0;
+at7A7499:
+    memory<u32>(esi + 0x48) = 0;
+at7A74A0:
+    eax = arg3;
+    ebp += arg2;
+    esi = word1C;
+    eax += 1;
+    { const u32 left = eax, right = word18, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    arg3 = eax;
+    if (less) goto at7A7250;
+    edi = word2C;
+at7A74BE:
+    eax = arg8;
+    fpu.push(part<float>(arg6, 0));
+    ecx = arg7;
+    edx = arg5;
+    word2C = eax;
+    word30 = ecx;
+    word34 = ecx;
+    part<float>(word34, 0) = float(fpu.pop());
+    word38 = edx;
+    fpu.push(part<float>(arg4, 0));
+    word3C = ecx;
+    ecx = esi;
+    part<float>(word3C, 0) = float(fpu.pop());
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_MovCam_BeginPathWalk, game::exe::fn::camera_and_input::MovCam_SetPathWalk + 0x2E4);  // MovCam_BeginPathWalk
+    esi = word28;
+    ebp = word24;
+    ebx = word20;
+    c.esp = entry + 0x24; return;
 }
+
 
 // 7A74F0
 // to polish: 35 places without a name
@@ -1203,7 +1315,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::MovCam_SetHandModeOverview), "auto_camera_and_input", "MovCam_SetHandModeOverview", GAME_MEMBER(MovCam_SetHandModeOverview)},
     {EXE_ROW(fn::camera_and_input::MovCam_SetRefPos), "auto_camera_and_input", "MovCam_SetRefPos", GAME_MEMBER(MovCam_SetRefPos)},
     {EXE_ROW(fn::movCam::setRefPosRadius), "auto_camera_and_input", "MovCam_SetRefPosRadius", GAME_MEMBER(MovCam_SetRefPosRadius)},
-    {EXE_ROW(fn::camera_and_input::MovCam_SetPathWalk), "auto_camera_and_input", "MovCam_SetPathWalk", GAME_MEMBER(MovCam_SetPathWalk)},
+    {EXE_ROW(fn::camera_and_input::MovCam_SetPathWalk), "auto_camera_and_input", "MovCam_SetPathWalk", enter_7A7200},
     {EXE_ROW(fn::movCam::setPathWalkPointProperty), "auto_camera_and_input", "MovCam_SetPathWalkPointProperty", GAME_MEMBER(MovCam_SetPathWalkPointProperty)},
     {EXE_ROW(fn::camera_and_input::MovCam_SetViktorMode), "auto_camera_and_input", "MovCam_SetViktorMode", GAME_MEMBER(MovCam_SetViktorMode)},
     {EXE_ROW(fn::ai::BSP_MovCam_CycleTarget), "auto_camera_and_input", "MovCam_CycleTarget", GAME_MEMBER(MovCam_CycleTarget)},

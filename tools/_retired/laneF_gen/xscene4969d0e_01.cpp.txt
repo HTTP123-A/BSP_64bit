@@ -1,0 +1,10 @@
+// 499200
+s32 Library_PointerVectorResizeZeroFill(Library* self, s32 arg1) {
+    return exe::function_4958C0(self, arg1, 0);
+}
+
+// 499200
+s32 Library_PointerVectorResizeZeroFill(Library* self, s32 arg1) {
+    return exe::function_4958C0(self, arg1, 0);
+}
+

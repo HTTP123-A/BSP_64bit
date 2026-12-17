@@ -10,7 +10,14 @@
 
 namespace ultra::camport {
 using namespace ci;
-volatile long calls[site_count] = {};
+volatile CallCounter calls[site_count] = {};
+inline void countCall(volatile CallCounter* counter) {
+#if defined(_MSC_VER)
+    _InterlockedIncrement(counter);
+#else
+    __atomic_add_fetch(counter, 1, __ATOMIC_SEQ_CST);
+#endif
+}
 // k_lift_entry_cost 12/12 (CHUA THU trong game): 1 = exact LOCK counters (old); camera_input_install.cpp sets 0 unless
 // [hook] lift_checks=1 / [camera_input] checks=1. The counters are statistics (COMP camport, call list). guns::PcScope
 // stays: guns::pc_mode() is read by the guns_env.h math of these ports.
@@ -31,7 +38,7 @@ struct CallResultEnv : GameEnv {
 
 #define CAM_ENTRY(id) \
     guns::PcScope scope(guns::pc_bits_now() ? guns::PC53 : guns::PC24); \
-    if (cam_checks) _InterlockedIncrement(&calls[id]); else calls[id] = calls[id] + 1
+    if (cam_checks) countCall(&calls[id]); else calls[id] = calls[id] + 1
 
 static u32 __stdcall hook_004C43C0(u32 a0) {
     CAM_ENTRY(0);
@@ -697,7 +704,7 @@ static __declspec(naked) float __fastcall hook_00419440(u32, u32) {
 
 
 }
-static_assert(101 * sizeof(long) == 404 && 110 * sizeof(long) == 440 && 66 * sizeof(long) == 264);
+static_assert(101 * sizeof(calls[0]) == 404 && 110 * sizeof(calls[0]) == 440 && 66 * sizeof(calls[0]) == 264);
 
 static float __fastcall hook_00419260(u32 a0, u32) {
     CAM_ENTRY(102);

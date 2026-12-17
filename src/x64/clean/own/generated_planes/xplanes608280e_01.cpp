@@ -1,6 +1,7 @@
 // xplanes608280e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes608280e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes608280e {
@@ -185,11 +186,33 @@ HudPlaneScreen* HudPlaneScreen_Construct(HudPlaneScreen* self) {
 }
 
 // 608EF0
-s32 HudPlaneScreen_CollectChildren(HudPlaneScreen* self, s32 arg1) {
-    exe::function_4D6790(arg1, &self->field_B4);
-    exe::function_4D6790(arg1, &self->buffers);
-    return exe::function_4D6790(arg1, &self->field_B8);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_608EF0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = esi;
+    esi = ecx;
+    word8 = edi;
+    edi = arg1;
+    eax = esi + 0xB4;
+    wordC = eax;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::planes::HudPlaneScreen_CollectChildren + 0x16);
+    ecx = esi + 0xC;
+    wordC = ecx;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::planes::HudPlaneScreen_CollectChildren + 0x21);
+    esi += 0xB8u;
+    wordC = esi;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::planes::HudPlaneScreen_CollectChildren + 0x2F);
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 608F30
 // to polish: block left with break, long
@@ -516,7 +539,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_PlaneHudScreen_SelectCamera), "auto_planes", "PlaneHudScreen_SelectCamera", GAME_MEMBER(PlaneHudScreen_SelectCamera)},
     {EXE_ROW(fn::planes::BSP_PlaneHudScreen_BindPlane), "auto_planes", "PlaneHudScreen_BindPlane", GAME_MEMBER(PlaneHudScreen_BindPlane)},
     {EXE_ROW(fn::planes::BSP_HudPlaneScreen_Construct), "auto_planes", "HudPlaneScreen_Construct", GAME_MEMBER(HudPlaneScreen_Construct)},
-    {EXE_ROW(fn::planes::HudPlaneScreen_CollectChildren), "auto_planes", "HudPlaneScreen_CollectChildren", GAME_MEMBER(HudPlaneScreen_CollectChildren)},
+    {EXE_ROW(fn::planes::HudPlaneScreen_CollectChildren), "auto_planes", "HudPlaneScreen_CollectChildren", enter_608EF0},
     {EXE_ROW(fn::planes::BSP_HudPlaneScreen_RebuildWidgets), "auto_planes", "HudPlaneScreen_RebuildWidgets", GAME_MEMBER(HudPlaneScreen_RebuildWidgets)},
     {EXE_ROW(fn::planes::BSP_HudPlaneScreen_SetPlane), "auto_planes", "HudPlaneScreen_SetPlane", GAME_MEMBER(HudPlaneScreen_SetPlane)},
     {EXE_ROW(fn::planes::HudPlaneScreen_Enter), "auto_planes", "HudPlaneScreen_Enter", GAME_MEMBER(HudPlaneScreen_Enter)},

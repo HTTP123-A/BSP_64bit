@@ -85,8 +85,8 @@ void step(u8* part, float seconds) {                                         // 
     if (!a->dead) call(::game::exe::fn::airBase::move, &a->airSide, {seconds});
 }
 float healthOf(const Airfield* a) {
-    if (a->dead || a->hangars.isEmpty()) return 0.0f;                        // the game divides by 0 without hangars
-    float sum = 0.0f;
+    if (a->dead) return 0.0f;
+    float sum = 0.0f;                                                        // without hangars the exe divides 0 by 0: no number
     for (const Hangar& h : a->hangars) sum += callFloat(::game::exe::fn::entity::health, h.building.get());
     return sum / static_cast<float>(a->hangars.count);
 }

@@ -180,27 +180,6 @@ LogicalTextureBase* NativeInstanceGeneratorBinding_Construct_Unreferenced(Logica
     return self;
 }
 
-// B41710
-void DestroyNativeInstanceGeneratorBinding(DestroyNativeInstanceGeneratorBinding_2* self) {
-    self->field_0 = kTable_DestroyNativeInstanceGeneratorBinding;
-    auto* child_C = self->field_C.get();
-    if (child_C) {
-        letGo(child_C);
-        self->field_C.address = 0;
-    }
-    exe::RefCounted_DestroyBase(self);
-}
-
-// B41780
-void InstanceGeneratorBinding_SetGenerator(InstanceGeneratorBinding* self, Object_27* object) {
-    auto* child_C = self->field_C.get();
-    if (child_C != object) {
-        self->field_C.address = addressOf(object);
-        hold(object);
-        if (child_C && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_C->field_4}) == 0) callVirtual(child_C, 0);
-    }
-}
-
 // B6FDF0
 Camera* Camera_SetRenderModeAndMask(Camera* self, u32 arg1) {
     self->drawKind = arg1;
@@ -274,8 +253,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendVertexInputDecode), "auto_camera_and_input", "ShaderBuilder_AppendVertexInputDecode", GAME_MEMBER(ShaderBuilder_AppendVertexInputDecode)},
     {EXE_ROW(fn::render::BSP_ShaderBuilder_AppendVertexInputs), "auto_camera_and_input", "ShaderBuilder_AppendVertexInputs", GAME_MEMBER(ShaderBuilder_AppendVertexInputs)},
     {EXE_ROW(fn::camera_and_input::NativeInstanceGeneratorBinding_Construct_Unrefer), "auto_camera_and_input", "NativeInstanceGeneratorBinding_Construct_Unreferenced", GAME_MEMBER(NativeInstanceGeneratorBinding_Construct_Unreferenced)},
-    {EXE_ROW(fn::camera_and_input::DestroyNativeInstanceGeneratorBinding), "auto_camera_and_input", "DestroyNativeInstanceGeneratorBinding", GAME_MEMBER(DestroyNativeInstanceGeneratorBinding)},
-    {EXE_ROW(fn::camera::BSP_InstanceGeneratorBinding_SetGenerator), "auto_camera_and_input", "InstanceGeneratorBinding_SetGenerator", GAME_MEMBER(InstanceGeneratorBinding_SetGenerator)},
     {EXE_ROW(fn::render::BSP_Camera_SetRenderModeAndMask), "auto_camera_and_input", "Camera_SetRenderModeAndMask", GAME_MEMBER(Camera_SetRenderModeAndMask)},
     {EXE_ROW(fn::models::BSP_TypeInfo_InitializeCameraAnimator), "auto_camera_and_input", "TypeInfo_InitializeCameraAnimator", GAME_MEMBER(TypeInfo_InitializeCameraAnimator)},
     {EXE_ROW(fn::camera::BSP_ResourceInstance_GetCameraBindingRange), "auto_camera_and_input", "ResourceInstance_GetCameraBindingRange", GAME_MEMBER(ResourceInstance_GetCameraBindingRange)},
@@ -285,7 +262,6 @@ extern "C" const x32::Fn k3a_00B1BF40 = GAME_MEMBER(RenderCommand_GetCamera); ex
 // k3_00B6FDF0 moved to scene/camera.cpp (17/12 lane A: lane E2 made that row the winner, auto text pinned off; was K3_BYPASS)
 extern "C" const x32::Fn k3a_00B35820 = GAME_MEMBER(ShaderBuilder_AppendVertexInputDecode); extern "C" void k3_00B35820(x32::Cpu& c) { k3a_00B35820(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B35930 = GAME_MEMBER(ShaderBuilder_AppendVertexInputs); extern "C" void k3_00B35930(x32::Cpu& c) { k3a_00B35930(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B41780 = GAME_MEMBER(InstanceGeneratorBinding_SetGenerator); extern "C" void k3_00B41780(x32::Cpu& c) { k3a_00B41780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B78170 = GAME_MEMBER(TypeInfo_InitializeCameraAnimator); extern "C" void k3_00B78170(x32::Cpu& c) { k3a_00B78170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B78990 = GAME_MEMBER(ResourceInstance_GetCameraBindingRange); extern "C" void k3_00B78990(x32::Cpu& c) { k3a_00B78990(c); }   // K3 direct target
 const bool installed = install(rows);

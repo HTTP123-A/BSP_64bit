@@ -101,7 +101,10 @@ SceneNode* makeBushes(BushGroup* group, Camera* camera) {                 // a m
 }
 void forgetBushes(BushGroup* group) {                                     // the models of the last picture
     for (Ref<SceneNode>& model : group->models) if (model) { call(::game::exe::fn::effects::endNode, model.get()); model.address = 0; }
-    group->models.resize(0);
+    auto& models = group->models;                                          // resize(0) of this array (AE19B0): its reserve (AE1440) makes room for 4 at least
+    if (0 > models.capacity) models.reserve(4);
+    for (s32 i = models.count; i < 0; ++i) if (auto* to = models.place(i)) to->address = 0;
+    models.count = 0;
 }
 struct DrawOrder { u8 a[8]; Ref<Camera> camera; };
 void drawBushNode(SceneNode* node, DrawOrder* order, u32 a, u32 b, u32 c) {                                        // stands in the scene and is drawn as what its group makes

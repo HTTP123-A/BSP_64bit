@@ -1,6 +1,7 @@
 // xnetwork764490e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork764490e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork764490e {
@@ -136,38 +137,92 @@ s32 SessionMessage_WATERMINE_ARM_IsType(s32 type) {
 }
 
 // 764960
-SessionMessage* SessionMessage_CAMERA_Construct(SessionMessage* self, Transform* transform, s32 arg2) {
-    self->field_4 = 3;
-    self->mode = 0;
-    self->source = 0;
-    self->vtable = kTable_SessionMessage;
-    self->kind = 85;
-    auto* object_2 = g_E188A8.get();
-    const s32 value_18EC = object_2->field_18EC;
-    if (value_18EC >= 0 && value_18EC <= 7) {
-        self->sender = at<s32>(object_2, value_18EC * 4 + 6348);
-    }
-    else {
-        self->sender = 0;
-    }
-    self->vtable = kTable_SessionMessage85;
-    self->field_4 = 0;
-    if (!(transform->flags & 2)) exe::Transform_RefreshWorldMatrix(transform);
-    const float x_124 = transform->field_124;
-    const float x_128 = transform->field_128;
-    at<float>(self, 24) = transform->field_120;
-    self->direction = x_124;
-    self->entries = x_128;
-    if (!(transform->flags & 2)) exe::Transform_RefreshWorldMatrix(transform);
-    self->field_24 = transform->field_110;
-    self->field_28 = transform->field_114;
-    self->position = transform->field_118;
-    float x_1C4 = transform->field_1C4;
-    const float fovAspectProduct = exe::Camera_GetFovAspectProduct(transform);
-    if (fovAspectProduct > x_1C4) x_1C4 = fovAspectProduct;
-    self->field_34 = u8(arg2);
-    self->field_30 = x_1C4;
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_764960(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_SessionMessage_CAMERA_Construct;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    edx = 0;
+    word18 = esi;
+    esi = ecx;
+    memory<u32>(esi + 4) = 3;
+    memory<u32>(esi + 8) = edx;
+    memory<u32>(esi + 0xC) = edx;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D02C68;
+    memory<u8>(esi + 0x10) = u8(0x55u);
+    ecx = memory<u32>(game::exe::var::theGame);
+    eax = memory<u32>(ecx + 0x18EC);
+    { const u32 left = eax, right = edx, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    word10 = esi;
+    if (less) goto at7649B9;
+    if (s32(eax) > 7) goto at7649B9;
+    eax = memory<u32>(ecx + eax * 4 + 0x18CC);
+    memory<u32>(esi + 0x14) = eax;
+    goto at7649BC;
+at7649B9:
+    memory<u32>(esi + 0x14) = edx;
+at7649BC:
+    word1C = edi;
+    edi = arg1;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D02F4C;
+    memory<u32>(esi + 4) = edx;
+    { const u8 result = u8(memory<u8>(edi + 0x5C) & 2); zero = result == 0; }
+    word4 = edx;
+    if (!zero) goto at7649DB;
+    ecx = edi;
+    enter(c, entry - 0x1C, game::exe::fn::node::refreshWorld, game::exe::fn::other::fn_7649AC + 0x2F);  // Transform_RefreshWorldMatrix
+at7649DB:
+    { const u32 bits = memory<u32>(edi + 0x120); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(edi + 0x124); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(edi + 0x128); x2 = {}; x2.u[0] = bits; }
+    memory<u32>(esi + 0x18) = x0.u[0];
+    memory<u32>(esi + 0x1C) = x1.u[0];
+    memory<u32>(esi + 0x20) = x2.u[0];
+    if ((memory<u8>(edi + 0x5C) & 2) != 0) goto at764A0F;
+    ecx = edi;
+    enter(c, entry - 0x1C, game::exe::fn::node::refreshWorld, game::exe::fn::other::fn_7649AC + 0x63);  // Transform_RefreshWorldMatrix
+at764A0F:
+    fpu.push(memory<float>(edi + 0x110));
+    ecx = edi;
+    memory<float>(esi + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x114));
+    memory<float>(esi + 0x28) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x118));
+    memory<float>(esi + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x1C4));
+    part<float>(word14, 0) = float(fpu.pop());
+    enter(c, entry - 0x1C, game::exe::fn::scene::cameraAngle, game::exe::fn::other::fn_7649AC + 0x8F);  // Camera_GetFovAspectProduct
+    part<float>(arg1, 0) = float(fpu.pop());
+    edi = word1C;
+    fpu.push(part<float>(word14, 0));
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at764A56;
+    { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
+    goto at764A5C;
+at764A56:
+    { const u32 bits = word14; x0 = {}; x0.u[0] = bits; }
+at764A5C:
+    setLow(eax, part<u8>(arg2, 0));
+    ecx = wordC;
+    memory<u8>(esi + 0x34) = u8(u8(eax));
+    memory<u32>(esi + 0x30) = x0.u[0];
+    eax = esi;
+    esi = word18;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0xC; return;
 }
 
 // 764C80
@@ -203,10 +258,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::SessionMessage36_Read), "auto_network", "SessionMessage36_Read", GAME_MEMBER(SessionMessage36_Read)},
     {EXE_ROW(fn::ocean::BSP_SessionMessage_WATERMINE_ARM_Construct), "auto_network", "SessionMessage_WATERMINE_ARM_Construct", GAME_MEMBER(SessionMessage_WATERMINE_ARM_Construct)},
     {EXE_ROW(fn::network::SessionMessage_WATERMINE_ARM_IsType), "auto_network", "SessionMessage_WATERMINE_ARM_IsType", GAME_STDCALL(SessionMessage_WATERMINE_ARM_IsType)},
-    {EXE_ROW(fn::camera::BSP_SessionMessage_CAMERA_Construct), "auto_network", "SessionMessage_CAMERA_Construct", GAME_MEMBER(SessionMessage_CAMERA_Construct)},
+    {EXE_ROW(fn::camera::BSP_SessionMessage_CAMERA_Construct), "auto_network", "SessionMessage_CAMERA_Construct", enter_764960},
     {EXE_ROW(fn::network::SessionMessage88_Construct), "auto_network", "SessionMessage88_Construct", GAME_MEMBER(SessionMessage88_Construct)},
 };
-extern "C" const x32::Fn k3a_00764960 = GAME_MEMBER(SessionMessage_CAMERA_Construct); extern "C" void k3_00764960(x32::Cpu& c) { k3a_00764960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00764960 = enter_764960; extern "C" void k3_00764960(x32::Cpu& c) { k3a_00764960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007648B0 = GAME_MEMBER(SessionMessage_WATERMINE_ARM_Construct); extern "C" void k3_007648B0(x32::Cpu& c) { k3a_007648B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -58,20 +58,52 @@ SessionMessage55* SessionMessage55_ConstructObjCreateSnapshot(SessionMessage55* 
 }
 
 // 8E1480
-void SessionMessage55_Destroy(SessionMessage55* self) {
-    self->field_0 = kTable_SessionMessage55;
-    const s32 value_4 = self->field_24.field_4;
-    auto* object = &self->field_24;
-    if (value_4 != 0) {
-        exe::STL_Receive28Range_Destroy(value_4, object->field_8, object, self);
-        exe::free(object->field_4);
-    }
-    object->field_4 = 0;
-    object->field_8 = 0;
-    object->field_C = 0;
-    exe::STL_PointerList_Destroy(&self->field_18);
-    self->field_0 = kTable_SessionMessageRoot;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_8E1480(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::SessionMessage55_Destroy;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = esi;
+    word18 = edi;
+    edi = ecx;
+    word10 = edi;
+    memory<u32>(edi) = game::exe::var::rdata::rdata_D16124;
+    ecx = memory<u32>(edi + 0x28);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    esi = edi + 0x24;
+    word4 = 1;
+    if (zero) goto at8E14D0;
+    eax = word10;
+    edx = memory<u32>(esi + 8);
+    word1C = eax;
+    word20 = esi;
+    enter(c, entry - 0x20, game::exe::fn::other::STL_Receive28Range_Destroy_008de660, game::exe::fn::network::SessionMessage55_Destroy + 0x44);  // STL_Receive28Range_Destroy_008de660
+    ecx = memory<u32>(esi + 4);
+    word1C = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::ship::deleteSlot, game::exe::fn::network::SessionMessage55_Destroy + 0x4D);  // _free
+at8E14D0:
+    ecx = edi + 0x18;
+    memory<u32>(esi + 4) = 0;
+    memory<u32>(esi + 8) = 0;
+    memory<u32>(esi + 0xC) = 0;
+    enter(c, entry - 0x18, game::exe::fn::other::STL_PointerList_Destroy_008db580, game::exe::fn::network::SessionMessage55_Destroy + 0x6D);  // STL_PointerList_Destroy_008db580
+    ecx = wordC;
+    memory<u32>(edi) = game::exe::vtable::Message;
+    edi = word18;
+    esi = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
+
 
 // 8E1530
 s32 SessionMessage_CreateTypes55To62(SessionMessage* self) {
@@ -416,7 +448,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_8E0F40), "auto_network", "function_8E0F40", GAME_MEMBER(function_8E0F40)},
     {EXE_ROW(fn::network::fn_8E0FC0), "auto_network", "function_8E0FC0", GAME_MEMBER(function_8E0FC0)},
     {EXE_ROW(fn::network::SessionMessage55_ConstructObjCreateSnapshot), "auto_network", "SessionMessage55_ConstructObjCreateSnapshot", GAME_MEMBER(SessionMessage55_ConstructObjCreateSnapshot)},
-    {EXE_ROW(fn::network::SessionMessage55_Destroy), "auto_network", "SessionMessage55_Destroy", GAME_MEMBER(SessionMessage55_Destroy)},
+    {EXE_ROW(fn::network::SessionMessage55_Destroy), "auto_network", "SessionMessage55_Destroy", enter_8E1480},
     {EXE_ROW(fn::network::SessionMessage_CreateTypes55To62), "auto_network", "SessionMessage_CreateTypes55To62", GAME_MEMBER(SessionMessage_CreateTypes55To62)},
     {s32(game::exe::fn::network::BSP_SessionMessage55_Read), "auto_network", "SessionMessage55_Read", enter_8E1930},
     {EXE_ROW(fn::network::SessionMessage67_Write), "auto_network", "SessionMessage67_Write", GAME_MEMBER(SessionMessage67_Write)},

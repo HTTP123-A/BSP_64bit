@@ -1,6 +1,7 @@
 // xeffectsba9a70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsba9a70e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsba9a70e {
@@ -173,132 +174,403 @@ Node* NativeTracer_ScalarDelete(Node* self, u32 arg1) {
 }
 
 // BAD6F0
-// to polish: block left with break
-Node* NativeTracer_Construct(Node* self, TaggedLeaf* taggedLeaf, u32, s32 arg3, s32 arg4, Object_13* object) {
-    String string{};
-    string.construct(pointer<char>(kText_SkinedWaterTracer));
-    exe::GeneratedModel_Construct(self, &string);
-    string.destroy();
-    auto* object2 = &self->field_194;
-    self->vtable = kTable_Node;
-    self->field_190.address = 0;
-    object2->field_0 = 0;
-    object2->field_4 = 0;
-    object2->field_8 = 0;
-    self->field_1A0 = 0;
-    self->field_1A4 = 0;
-    self->field_1A8 = 0;
-    self->field_1F4 = 0.8f;
-    self->field_1E0 = 4.0f;
-    self->field_1EC = 0.16666667f;
-    self->field_1E4 = 1.5f;
-    self->taggedLeaf_244.address = addressOf(taggedLeaf);
-    self->field_1F0 = 0.066f;
-    self->field_1E8 = 0.14f;
-    self->field_200 = 1;
-    self->field_201 = 0;
-    self->field_202 = 0;
-    self->node_254.address = 0;
-    self->field_790 = 0;
-    self->field_794 = 0;
-    self->field_788 = 0;
-    self->field_78C = 0;
-    self->field_204 = 0.0f;
-    self->field_1F8 = 0;
-    self->field_1DC = 1.0f;
-    self->field_214 = 0.0f;
-    self->field_1D8 = 1e+01f;
-    self->field_1AC = 0;
-    self->field_1B8 = 0;
-    self->field_1B4 = 0.0f;
-    self->field_18C = object->field_8;
-    self->field_1FC = 1.0f;
-    self->field_224 = 0.0f;
-    self->field_228 = 0.0f;
-    self->field_22C = 0.0f;
-    self->field_1C0 = 1;
-    self->field_248.address = 0;
-    auto* child_190 = self->field_190.get();
-    if (child_190 != object) {
-        self->field_190.address = addressOf(object);
-        hold(object);
-        if (child_190 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_190->field_4}) == 0) callVirtual(child_190, 0);
-    }
-    exe::NativeTracerPoints_Resize(object2, self->field_190->field_10);
-    auto* allocateRawSlot = exe::Material_AllocateRawSlot();
-    string.length = addressOf(allocateRawSlot);
-    Material* constructWithEffect{};
-    if (!allocateRawSlot) {
-        constructWithEffect = nullptr;
-    }
-    else {
-        constructWithEffect = exe::Material_ConstructWithEffect(allocateRawSlot, object->field_14);
-    }
-    void* p{};
-    do {
-        self->material_1BC.address = addressOf(constructWithEffect);
-        exe::Material_SetParameterOwner(constructWithEffect, self, 0);
-        exe::Material_SetTextureSlot(self->material_1BC, 0, arg3);
-        exe::Material_SetTextureSlot(self->material_1BC, 1, arg4);
-        auto* name = exe::Effect_GetName(self->material_1BC->shader);
-        const s32 value_4 = name->field_4;
-        if (value_4 != 0) {
-            const s32 strstr = exe::strstr(value_4, kText_static);
-            if (strstr != 0 && strstr - name->field_4 != -1) {
-                exe::NativeString_Assign(&string, kText_cParams0);
-                p = &self->field_258;
-                break;
-            }
-        }
-        exe::NativeString_Assign(&string, kText_BoneData0);
-        self->field_788 = exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, &self->field_288, 40);
-        string.destroy();
-        exe::NativeString_Assign(&string, kText_BoneData1);
-        self->field_78C = exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, &self->field_508, 40);
-        string.destroy();
-        exe::NativeString_Assign(&string, kText_cZScale0);
-        exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, &self->field_268, 1);
-        string.destroy();
-        exe::NativeString_Assign(&string, kText_cZScale1);
-        p = &self->field_278;
-    } while (false);
-    exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, p, 1);
-    string.destroy();
-    auto* allocationContextEntry = exe::MeshObject_AllocationContextEntry();
-    Geometry* construct{};
-    if (!allocationContextEntry) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::MeshObject_Construct(allocationContextEntry);
-    }
-    auto* vertexStream = exe::Geometry_GetVertexStream(object->geometry_C, 0);
-    const s32 value_30 = object->field_30;
-    auto* global_F8D394 = g_F8D394.get();
-    s32* p2 = pointer<s32>(*global_F8D394 + 92);
-    const s32 result = callVirtual<s32>(vertexStream, 9);
-    auto* result2 = call<Object_11*>(u32(*p2), global_F8D394, {value_30, 1, result});
-    self->field_248.address = addressOf(result2);
-    exe::Geometry_SetVertexStream(construct, 0, result2);
-    exe::Geometry_SetIndexStream(construct, object->geometry_C->field_60);
-    auto* create = exe::DrawSection_Create();
-    create->primitiveType = 4;
-    create->threshold = 0;
-    create->adoptedSubstreams = object->field_30;
-    create->actualFileTypeIds0109db58 = 0;
-    create->depth = object->field_34;
-    exe::DrawSection_RebuildVertexLayout(create, construct);
-    exe::DrawSection_SetMaterial(create, self->material_1BC);
-    exe::Geometry_AppendDrawSection(construct, create);
-    letGo(create);
-    exe::GeneratedModel_SetGeometry(self, 0, construct, -1.0f, -1.0f);
-    const s32 dword0014 = exe::TaggedLeaf_ReadDword0014(taggedLeaf);
-    exe::Node_PropagateRootRegistration(self, dword0014, dword0014);
-    exe::GeneratedModel_SetLocalBounds(self, &object->field_38);
-    if (construct && call<s32>(imported(kImport_InterlockedDecrement), 0, {&construct->field_4}) == 0) callVirtual(construct, 0);
-    self->field_250 = 0;
-    self->field_24C = 1;
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_BAD6F0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2];
+    const Fpu fpu{c};
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg5 = memory<u32>(entry + 0x14), &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg1 = memory<u32>(entry + 4);
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::effects::BSP_NativeTracer_Construct_FH3Dispatcher;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word1C = ebx;
+    word20 = ebp;
+    word24 = esi;
+    esi = ecx;
+    word28 = 1;
+    ebx = 0;
+    word2C = 0x11u;
+    ecx = entry - 0x14;
+    word18 = esi;
+    word14 = ebx;
+    word10 = ebx;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x38);  // NativeString_Resize
+    eax = word10;
+    if (eax == ebx) goto atBAD746;
+    ecx = word14;
+    ecx += 1;
+    word28 = ecx;
+    word2C = game::exe::var::text::SkinedWaterTracer;  // "SkinedWaterTracer"
+    word30 = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x53);  // _memcpy
+atBAD746:
+    edx = entry - 0x14;
+    word28 = edx;
+    ecx = esi;
+    word4 = ebx;
+    enter(c, entry - 0x28, game::exe::fn::effects::generatedModel, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x66);  // GeneratedModel_Construct
+    ecx = word10;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(2);
+    if (zero) goto atBAD77A;
+    eax = word14;
+    word28 = 1;
+    eax += 1;
+    word2C = eax;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x83);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x8A);  // SizedStoragePool_ReturnBlock
+atBAD77A:
+    ebp = esi + 0x194;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D63FA0;
+    memory<u32>(esi + 0x190) = ebx;
+    word28 = edi;
+    memory<u32>(ebp) = ebx;
+    memory<u32>(ebp + 4) = ebx;
+    memory<u32>(ebp + 8) = ebx;
+    memory<u32>(esi + 0x1A0) = ebx;
+    memory<u32>(esi + 0x1A4) = ebx;
+    memory<u32>(esi + 0x1A8) = ebx;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE74F8); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3D34); x2 = {}; x2.u[0] = bits; }
+    x0 = {};
+    eax = arg1;
+    memory<u32>(esi + 0x1F4) = x1.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D6404C); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x1E0) = x2.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE380C); x2 = {}; x2.u[0] = bits; }
+    memory<u32>(esi + 0x1EC) = x1.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D0D918); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x1E4) = x2.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE81A4); x2 = {}; x2.u[0] = bits; }
+    memory<u32>(esi + 0x244) = eax;
+    eax = arg5;
+    memory<u32>(esi + 0x1F0) = x1.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x1E8) = x2.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x2 = {}; x2.u[0] = bits; }
+    memory<u8>(esi + 0x200) = u8(1);
+    memory<u8>(esi + 0x201) = u8(u8(ebx));
+    memory<u8>(esi + 0x202) = u8(u8(ebx));
+    memory<u32>(esi + 0x254) = ebx;
+    memory<u32>(esi + 0x790) = ebx;
+    memory<u32>(esi + 0x794) = ebx;
+    memory<u32>(esi + 0x788) = ebx;
+    memory<u32>(esi + 0x78C) = ebx;
+    memory<u32>(esi + 0x204) = x0.u[0];
+    memory<u32>(esi + 0x1F8) = ebx;
+    memory<u32>(esi + 0x1DC) = x1.u[0];
+    memory<u32>(esi + 0x214) = x0.u[0];
+    memory<u32>(esi + 0x1D8) = x2.u[0];
+    memory<u32>(esi + 0x1AC) = ebx;
+    memory<u32>(esi + 0x1B8) = ebx;
+    memory<u32>(esi + 0x1B4) = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x2 = {}; x2.u[0] = bits; }
+    memory<u32>(esi + 0x18C) = x2.u[0];
+    memory<u32>(esi + 0x1FC) = x1.u[0];
+    memory<u32>(esi + 0x224) = x0.u[0];
+    memory<u32>(esi + 0x228) = x0.u[0];
+    memory<u32>(esi + 0x22C) = x0.u[0];
+    memory<u8>(esi + 0x1C0) = u8(1);
+    memory<u32>(esi + 0x248) = ebx;
+    edi = memory<u32>(esi + 0x190);
+    { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(4);
+    if (zero) goto atBAD907;
+    memory<u32>(esi + 0x190) = eax;
+    eax += 4;
+    word2C = eax;
+    enter(c, entry - 0x2C, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::effects::BSP_NativeTracer_Construct + 0x1FD);
+    if (edi == ebx) goto atBAD907;
+    ecx = edi + 4;
+    word2C = ecx;
+    enter(c, entry - 0x2C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::BSP_NativeTracer_Construct + 0x20B);
+    if (eax != 0) goto atBAD907;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x28, eax, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x217);
+atBAD907:
+    ecx = memory<u32>(esi + 0x190);
+    eax = memory<u32>(ecx + 0x10);
+    word2C = eax;
+    ecx = ebp;
+    enter(c, entry - 0x2C, game::exe::fn::effects::BSP_NativeTracerPoints_Resize, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x228);  // NativeTracerPoints_Resize
+    ecx = 0x110u;
+    enter(c, entry - 0x28, game::exe::fn::material::take, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x232);  // Material_AllocateRawSlot
+    word14 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    edi = arg5;
+    part<u8>(word4, 0) = u8(5);
+    if (zero) goto atBAD940;
+    ecx = memory<u32>(edi + 0x14);
+    word2C = ecx;
+    ecx = eax;
+    enter(c, entry - 0x2C, game::exe::fn::render::BSP_Material_ConstructWithEffect, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x24E);  // Material_ConstructWithEffect
+    goto atBAD942;
+atBAD940:
+    eax = 0;
+atBAD942:
+    word2C = ebx;
+    word30 = esi;
+    ecx = eax;
+    part<u8>(word4, 0) = u8(4);
+    memory<u32>(esi + 0x1BC) = eax;
+    enter(c, entry - 0x30, game::exe::fn::menu::setOwner, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x266);  // Material_SetParameterOwner
+    edx = arg3;
+    ecx = memory<u32>(esi + 0x1BC);
+    word2C = edx;
+    word30 = ebx;
+    enter(c, entry - 0x30, game::exe::fn::material::setTextureSlot, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x277);  // Material_SetTextureSlot
+    eax = arg4;
+    ecx = memory<u32>(esi + 0x1BC);
+    word2C = eax;
+    word30 = 1;
+    enter(c, entry - 0x30, game::exe::fn::material::setTextureSlot, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x289);  // Material_SetTextureSlot
+    ecx = memory<u32>(esi + 0x1BC);
+    ecx = memory<u32>(ecx + 0x7C);
+    enter(c, entry - 0x28, game::exe::fn::render::effectName, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x297);  // Effect_GetName
+    ebp = eax;
+    eax = memory<u32>(ebp + 4);
+    if (eax == ebx) goto atBAD9D0;
+    word2C = game::exe::var::text::static_;  // "static"
+    word30 = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::strstr, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x2AB);  // _strstr
+    if (eax == ebx) goto atBAD9D0;
+    eax -= memory<u32>(ebp + 4);
+    if (eax == 0xFFFFFFFFu) goto atBAD9D0;
+    word2C = game::exe::var::text::cParams0;  // "cParams0"
+    ecx = entry - 0x14;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x2C8);  // NativeString_Assign
+    word2C = 1;
+    edx = esi + 0x258;
+    word30 = edx;
+    eax = entry - 0x14;
+    part<u8>(word4, 0) = u8(6);
+    word34 = eax;
+    goto atBADAED;
+atBAD9D0:
+    word2C = game::exe::var::text::BoneData0;  // "BoneData0"
+    ecx = entry - 0x14;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x2EE);  // NativeString_Assign
+    word2C = 0x28u;
+    ecx = esi + 0x288;
+    word30 = ecx;
+    ecx = memory<u32>(esi + 0x1BC);
+    edx = entry - 0x14;
+    word34 = edx;
+    part<u8>(word4, 0) = u8(7);
+    enter(c, entry - 0x34, game::exe::fn::render::floats4, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x30C);  // Material_RegisterFloat4ArrayParameter
+    memory<u32>(esi + 0x788) = eax;
+    eax = word10;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(4);
+    if (zero) goto atBADA26;
+    ecx = word14;
+    word2C = 1;
+    ecx += 1;
+    word30 = ecx;
+    word34 = eax;
+    enter(c, entry - 0x34, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x32F);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x336);  // SizedStoragePool_ReturnBlock
+atBADA26:
+    word2C = game::exe::var::text::BoneData1;  // "BoneData1"
+    ecx = entry - 0x14;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x344);  // NativeString_Assign
+    word2C = 0x28u;
+    eax = esi + 0x508;
+    word30 = eax;
+    ecx = entry - 0x14;
+    word34 = ecx;
+    ecx = memory<u32>(esi + 0x1BC);
+    part<u8>(word4, 0) = u8(8);
+    enter(c, entry - 0x34, game::exe::fn::render::floats4, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x362);  // Material_RegisterFloat4ArrayParameter
+    memory<u32>(esi + 0x78C) = eax;
+    eax = word10;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(4);
+    if (zero) goto atBADA7C;
+    ecx = word14;
+    word2C = 1;
+    ecx += 1;
+    word30 = ecx;
+    word34 = eax;
+    enter(c, entry - 0x34, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x385);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x38C);  // SizedStoragePool_ReturnBlock
+atBADA7C:
+    word2C = game::exe::var::text::cZScale0;  // "cZScale0"
+    ecx = entry - 0x14;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x39A);  // NativeString_Assign
+    ecx = memory<u32>(esi + 0x1BC);
+    word2C = 1;
+    edx = esi + 0x268;
+    word30 = edx;
+    eax = entry - 0x14;
+    word34 = eax;
+    part<u8>(word4, 0) = u8(9);
+    enter(c, entry - 0x34, game::exe::fn::render::floats4, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x3B8);  // Material_RegisterFloat4ArrayParameter
+    eax = word10;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(4);
+    if (zero) goto atBADACC;
+    ecx = word14;
+    word2C = 1;
+    ecx += 1;
+    word30 = ecx;
+    word34 = eax;
+    enter(c, entry - 0x34, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x3D5);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x3DC);  // SizedStoragePool_ReturnBlock
+atBADACC:
+    word2C = game::exe::var::text::cZScale1;  // "cZScale1"
+    ecx = entry - 0x14;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x3EA);  // NativeString_Assign
+    word2C = 1;
+    ecx = esi + 0x278;
+    word30 = ecx;
+    edx = entry - 0x14;
+    part<u8>(word4, 0) = u8(0xAu);
+    word34 = edx;
+atBADAED:
+    ecx = memory<u32>(esi + 0x1BC);
+    enter(c, entry - 0x34, game::exe::fn::render::floats4, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x408);  // Material_RegisterFloat4ArrayParameter
+    eax = word10;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(4);
+    if (zero) goto atBADB1C;
+    ecx = word14;
+    word2C = 1;
+    ecx += 1;
+    word30 = ecx;
+    word34 = eax;
+    enter(c, entry - 0x34, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x425);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x42C);  // SizedStoragePool_ReturnBlock
+atBADB1C:
+    ecx = 0xBCu;
+    enter(c, entry - 0x28, game::exe::fn::menu::allocateMesh, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x436);  // MeshObject_AllocationContextEntry
+    arg3 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0xBu);
+    if (zero) goto atBADB3E;
+    ecx = eax;
+    enter(c, entry - 0x28, game::exe::fn::menu::constructMesh, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x44A);  // MeshObject_Construct
+    ebp = eax;
+    goto atBADB40;
+atBADB3E:
+    ebp = 0;
+atBADB40:
+    ecx = memory<u32>(edi + 0xC);
+    word2C = ebx;
+    part<u8>(word4, 0) = u8(4);
+    enter(c, entry - 0x2C, game::exe::fn::effects::vertexStream, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x45E);  // Geometry_GetVertexStream
+    edx = memory<u32>(edi + 0x30);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    edi = memory<u32>(ecx);
+    arg3 = edx;
+    edx = memory<u32>(eax);
+    arg4 = ecx;
+    ecx = eax;
+    eax = memory<u32>(edx + 0x24);
+    edi += 0x5Cu;
+    enter(c, entry - 0x28, eax, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x47D);
+    ecx = arg3;
+    edx = memory<u32>(edi);
+    word2C = eax;
+    word30 = 1;
+    word34 = ecx;
+    ecx = arg4;
+    enter(c, entry - 0x34, edx, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x48D);
+    word2C = eax;
+    word30 = ebx;
+    ecx = ebp;
+    memory<u32>(esi + 0x248) = eax;
+    enter(c, entry - 0x30, game::exe::fn::menu::setCorners, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x49C);  // Geometry_SetVertexStream
+    eax = arg5;
+    ecx = memory<u32>(eax + 0xC);
+    edx = memory<u32>(ecx + 0x60);
+    word2C = edx;
+    ecx = ebp;
+    enter(c, entry - 0x2C, game::exe::fn::menu::setNumbers, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x4AE);  // Geometry_SetIndexStream
+    enter(c, entry - 0x28, game::exe::fn::menu::createSection, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x4B3);  // DrawSection_Create
+    edi = eax;
+    eax = arg5;
+    memory<u32>(edi + 8) = 4;
+    memory<u32>(edi + 0xC) = ebx;
+    ecx = memory<u32>(eax + 0x30);
+    memory<u32>(edi + 0x10) = ecx;
+    memory<u32>(edi + 0x14) = ebx;
+    edx = memory<u32>(eax + 0x34);
+    word2C = ebp;
+    ecx = edi;
+    memory<u32>(edi + 0x18) = edx;
+    enter(c, entry - 0x2C, game::exe::fn::menu::rebuildLayout, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x4DA);  // DrawSection_RebuildVertexLayout
+    eax = memory<u32>(esi + 0x1BC);
+    word2C = eax;
+    ecx = edi;
+    enter(c, entry - 0x2C, game::exe::fn::section::setMaterial, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x4E8);  // DrawSection_SetMaterial
+    word2C = edi;
+    ecx = ebp;
+    enter(c, entry - 0x2C, game::exe::fn::menu::appendSection, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x4F0);  // Geometry_AppendDrawSection
+    ecx = edi + 4;
+    word2C = ecx;
+    enter(c, entry - 0x2C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::BSP_NativeTracer_Construct + 0x4FA);
+    if (eax != 0) goto atBADBF6;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x28, eax, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x506);
+atBADBF6:
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
+    part<float>(word2C, 0) = float(fpu[0]);
+    ecx = esi;
+    part<float>(word30, 0) = float(fpu.pop());
+    word34 = ebp;
+    word38 = ebx;
+    enter(c, entry - 0x38, game::exe::fn::menu::setMesh, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x51F);  // GeneratedModel_SetGeometry
+    ecx = arg1;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_TaggedLeaf_ReadDword0014_00b9a4b0, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x528);  // TaggedLeaf_ReadDword0014_00b9a4b0
+    word2C = eax;
+    ecx = esi;
+    enter(c, entry - 0x2C, game::exe::fn::ship::initModel, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x530);  // Node_PropagateRootRegistration
+    ecx = arg5;
+    ecx += 0x38u;
+    word2C = ecx;
+    ecx = esi;
+    enter(c, entry - 0x2C, game::exe::fn::render::modelBounds, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x53F);  // GeneratedModel_SetLocalBounds
+    { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
+    edi = word28;
+    if (zero) goto atBADC4B;
+    edx = ebp + 4;
+    word28 = edx;
+    enter(c, entry - 0x28, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::BSP_NativeTracer_Construct + 0x54E);
+    if (eax != 0) goto atBADC4B;
+    eax = memory<u32>(ebp);
+    edx = memory<u32>(eax);
+    ecx = ebp;
+    enter(c, entry - 0x24, edx, game::exe::fn::effects::BSP_NativeTracer_Construct + 0x55B);
+atBADC4B:
+    ecx = wordC;
+    memory<u32>(esi + 0x250) = ebx;
+    memory<u8>(esi + 0x24C) = u8(1);
+    eax = esi;
+    esi = word24;
+    ebp = word20;
+    ebx = word1C;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0x18; return;
 }
 
 // BBCD30
@@ -322,7 +594,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::BSP_TracerParameterCurve_Construct), "auto_effects", "TracerParameterCurve_Construct", GAME_MEMBER(TracerParameterCurve_Construct)},
     {EXE_ROW(fn::effects::TracerParameterCurve_Destroy), "auto_effects", "TracerParameterCurve_Destroy", GAME_MEMBER(TracerParameterCurve_Destroy)},
     {EXE_ROW(fn::effects::NativeTracer_ScalarDelete), "auto_effects", "NativeTracer_ScalarDelete", GAME_MEMBER(NativeTracer_ScalarDelete)},
-    {EXE_ROW(fn::effects::BSP_NativeTracer_Construct), "auto_effects", "NativeTracer_Construct", GAME_MEMBER(NativeTracer_Construct)},
+    {EXE_ROW(fn::effects::BSP_NativeTracer_Construct), "auto_effects", "NativeTracer_Construct", enter_BAD6F0},
     {EXE_ROW(fn::effects::CloudManager_GetColour60), "auto_effects", "CloudManager_GetColour60", GAME_MEMBER(CloudManager_GetColour60)},
 };
 extern "C" const x32::Fn k3a_00BAC070 = GAME_MEMBER(NativeTracerPoints_Reserve); extern "C" void k3_00BAC070(x32::Cpu& c) { k3a_00BAC070(c); }   // K3 direct target
@@ -331,7 +603,7 @@ extern "C" const x32::Fn k3a_00BAC660 = GAME_STDCALL(NativeTracerPool_AllocateSt
 extern "C" const x32::Fn k3a_00BAC670 = GAME_MEMBER(TracerParameterCurve_AppendPoint); extern "C" void k3_00BAC670(x32::Cpu& c) { k3a_00BAC670(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BAC970 = GAME_MEMBER(NativeTracer_Destroy); extern "C" void k3_00BAC970(x32::Cpu& c) { k3a_00BAC970(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BACAA0 = GAME_MEMBER(TracerParameterCurve_Construct); extern "C" void k3_00BACAA0(x32::Cpu& c) { k3a_00BACAA0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BAD6F0 = GAME_MEMBER(NativeTracer_Construct); extern "C" void k3_00BAD6F0(x32::Cpu& c) { k3a_00BAD6F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BAD6F0 = enter_BAD6F0; extern "C" void k3_00BAD6F0(x32::Cpu& c) { k3a_00BAD6F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BA9A70 = GAME_MEMBER(RegisteredType4Tracer_SetFadeIn); extern "C" void k3_00BA9A70(x32::Cpu& c) { k3a_00BA9A70(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

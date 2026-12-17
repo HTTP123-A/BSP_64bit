@@ -3,6 +3,7 @@
 // HookRetarget takes it over; replace_install gets the final table. Install() functions run in the order of their line in dll\main.cpp.
 // A write into the exe's machine code (0x401000..0xCE3000) does nothing for the translated functions: it is logged with the place that did it.
 #include "entry.h"
+#include "guestfn.h"   // ProtWord + port_protect (linuxlogic 73b96d07e; the runtime units have no pre_x64.h forced include)
 #include "gen_src/modules/lift_lab/bsp_lift_lab.h"
 #define NOMINMAX
 #include <windows.h>
@@ -28,7 +29,7 @@ void hooks_to_table() {                                                   // fir
     }
 }
 static bool code(uintptr_t a) { return a >= 0x401000 && a < 0xCE3000; }
-int port_protect(const char* file, int line, void* at, size_t n, unsigned long prot, unsigned long* old) {
+int port_protect(const char* file, int line, void* at, size_t n, ProtWord prot, ProtWord* old) {
     static std::map<std::pair<const char*, int>, int> seen;
     if (code((uintptr_t)at) && (prot & 0xCC)) { std::lock_guard<std::mutex> l(lock()); if (seen[{file, line}]++ < 8) glog("OPEN PATCH: %08X, %u bytes, %s:%d (no effect on the translation)", (u32)(uintptr_t)at, (u32)n, file, line); }
     return VirtualProtect(at, n, prot, old);

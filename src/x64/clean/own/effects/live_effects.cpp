@@ -14,14 +14,26 @@ struct LiveEffects {
     List<Ref<CountedObject>> toDelete;                                    // left by the threads that update parts
     Array<Counted<Effect>> effects;
     Array<Ref<Part>> jobs;                                                // parts that are updated by those threads
+    // 8671A0: front() and pop_front() of the checked list. The front is asked for again after the delete (it may have changed the list);
+    // an empty ring with a count is the CRT's complaint (invalid parameter), and then nothing is taken out
     void deleteWaiting() {
-        while (toDelete.count > 0) {
+        const auto front = [this] {
             auto* first = toDelete.head->next.get();
-            if (first->value) callVirtual(first->value.get(), 1, {1});
+            if (first == toDelete.head.get()) call(::game::exe::fn::crt::invalidParameter, 0);
+            return first;
+        };
+        while (toDelete.count != 0) {
+            auto* first = front();
+            if (first->value) {
+                callVirtual(first->value.get(), 1, {1});
+                first->value.address = 0;
+            }
+            first = front();
+            if (first == toDelete.head.get()) continue;
             setRef(first->previous->next, first->next.get());
             setRef(first->next->previous, first->previous.get());
-            --toDelete.count;
             release(first);
+            --toDelete.count;
         }
     }
     void clear() {
@@ -50,74 +62,124 @@ s32 EffectKind::findPart(const String& wanted) const {                    // as 
     return -1;
 }
 void Effect::end() {
+    // as 8673B0: every running place lets go (32-bit places until the end met); then, until no fading one is left, the first place takes
+    // the last one's part and the last place lets go (867210)
     const Guard guard(effectLock());
-    for (Counted<Part>& part : running) part.set(nullptr);
-    while (!fading.isEmpty()) fading.removeUnordered(0);
+    const u32 end = running.items.address + static_cast<u32>(running.count) * 4u;
+    for (u32 at = running.items.address; at != end; at += 4u) {
+        Ref<Counted<Part>> slot;
+        slot.address = at;
+        drop(slot->get());
+        slot->address = 0;
+    }
+    const u32 first = fading.items.address;
+    while (first != fading.items.address + static_cast<u32>(fading.count) * 4u) {
+        Ref<Counted<Part>> head, last;
+        head.address = first;
+        last.address = fading.items.address + static_cast<u32>(fading.count) * 4u - 4u;
+        if (head.address != last.address) head->set(last->get());
+        if (last->get()) {
+            drop(last->get());
+            last->address = 0;
+        }
+        --fading.count;
+    }
     isReleased = 1;
 }
 bool Effect::stopPart(Part* part) {
+    // as 8679D0: the places are walked by 32-bit address until the end met (!=); the found part stops, moves to the fading ones (append
+    // 867320: twice the room, at least one) and its place lets go
     const Guard guard(effectLock());
-    for (Counted<Part>& place : running) {
-        if (place.get() != part || !part) continue;
+    const u32 end = running.items.address + static_cast<u32>(running.count) * 4u;
+    for (u32 at = running.items.address; at != end; at += 4u) {
+        Ref<Counted<Part>> slot;
+        slot.address = at;
+        Counted<Part>& place = *slot.get();
+        if (place.get() != part) continue;
         if (part->isRunning) {
             part->isRunning = 0;
             callVirtual(part, Part::kStop);
         }
-        if (fading.count == fading.capacity) fading.reserve(std::max(2 * fading.capacity, 2));
         fading.append(place);
         place.set(nullptr);
+        place.address = 0;
         return true;
     }
     return false;
 }
 Part* Effect::partNamed(const String& name) {
+    // as 866CD0: the kind is found with a hold on it (findPart 86B100); a part that does not run yet is made by its kind (the new object
+    // counts its maker, so that hold goes); the place is read at the found number without a test, as the game does
     const Guard guard(effectLock());
-    const s32 number = kind->findPart(name);
-    if (number < 0 || number >= running.count) return nullptr;
-    if (!running[number]) {
-        Part* made = callVirtual<Part*>(kind->parts[number].get(), PartKind::kCreate, {this});
-        running[number].set(made);
-        drop(made);                                                       // a new object counts its maker
+    Counted<PartKind> partKind;
+    partKind.address = 0;
+    s32 number = 0;
+    Part* answer = nullptr;
+    if (call<bool>(exe::fn::effects::findPartOfKind, kind.get(), {&name, &partKind, &number})) {
+        Ref<Counted<Part>> slot;
+        slot.address = running.items.address + static_cast<u32>(number) * 4u;
+        Counted<Part>& place = *slot.get();
+        if (!place) {
+            Part* made = callVirtual<Part*>(partKind.get(), PartKind::kCreate, {this});
+            place.set(made);
+            drop(made);
+        }
+        answer = place.get();
+        keep(answer);
     }
-    return running[number].get();
+    partKind.set(nullptr);
+    return answer;
 }
 
 namespace {
 // ---- making one
-struct Placement {
-    SceneNode* parent;                                                    // the effect moves with it
-    SceneNode* other;                                                     // ? only says in which scene it stands
-    Vec3 place;
-    bool isLocal;                                                         // the place is meant in the space of the parent
-    u32 isStopped, unknown24;
-};
-Effect* createEffect(EffectKind* kind, const Placement& at) {             // null: no part of it would be seen from the camera
-    const Guard guard(effectLock());
-    if (!kind) return nullptr;
-    const Vec3 place = at.isLocal && at.parent ? at.parent->world().pose().toWorld(at.place) : at.place;
-    if (!call<bool>(exe::fn::effects::isNearEnough, kind, {&place, world()->camera})) return nullptr;
+// the game's one start matrix of new effects (identity, set at start-up by CD2580); the place of each new effect is written into it
+Matrix& startMatrix() { return *x32::gp<Matrix>(::game::exe::var::data::data_F87610); }
+// the effect itself: no memory, no effect; the constructor takes over a hold on the kind
+Effect* makeEffect(EffectKind* kind, SceneNode* parent, SceneNode* other, bool isLocal, u32 isStopped, u32 unknown24) {
     void* memory = allocate(sizeof(Effect));
     if (!memory) return nullptr;
-    const Matrix start = Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, at.place});
-    keep(kind);                                                           // the constructor takes this user away again
-    return call<Effect*>(exe::fn::effects::effectConstruct, memory, {kind, at.parent, at.other, &start, at.isLocal, at.isStopped, at.unknown24});
+    keep(kind);
+    return call<Effect*>(exe::fn::effects::effectConstruct, memory, {kind, parent, other, &startMatrix(), isLocal, isStopped, unknown24});
 }
+// the answer is held by out; the kind came by value and lets go at the end
+void answer(Ref<Effect>* out, Effect* effect) {
+    setRef(*out, effect);
+    keep(effect);
+    drop(effect);
+}
+// 8685E0: an effect at a place in the world, made only when the camera is near enough
 Ref<Effect>* createAt(Ref<Effect>* out, SceneNode* other, EffectKind* kind, const Vec3* place, u32 isStopped, u32 unknown24) {
-    setRef(*out, createEffect(kind, {nullptr, other, *place, false, isStopped, unknown24}));
-    drop(kind);                                                           // it was passed by value
+    {
+        const Guard guard(effectLock());
+        startMatrix().place.v = *place;
+        if (call<bool>(exe::fn::effects::isNearEnough, kind, {place, world()->camera})) answer(out, makeEffect(kind, nullptr, other, false, isStopped, unknown24));
+        else out->address = 0;
+    }
+    drop(kind);
     return out;
 }
+// 8689C0: an effect on a node; a local place is meant in the node's space (for the camera test only, the effect gets the place as it is)
 Ref<Effect>* createOn(Ref<Effect>* out, SceneNode* parent, EffectKind* kind, const Vec3* place, bool isLocal, u32 isStopped, u32 unknown24) {
-    setRef(*out, createEffect(kind, {parent, nullptr, *place, isLocal, isStopped, unknown24}));
+    {
+        const Guard guard(effectLock());
+        startMatrix().place.v = *place;
+        if (!kind) out->address = 0;
+        else {
+            Vec3 inWorld;
+            const Vec3* tested = place;
+            if (isLocal) tested = &(inWorld = parent->world().pose().toWorld(*place));
+            if (call<bool>(exe::fn::effects::isNearEnough, kind, {tested, world()->camera})) answer(out, makeEffect(kind, parent, nullptr, isLocal, isStopped, unknown24));
+            else out->address = 0;
+        }
+    }
     drop(kind);
     return out;
 }
 
 // ---- the game's functions
-Ref<Part>* partNamed(Effect* effect, Ref<Part>* out, const String* name) {
-    Part* part = effect->partNamed(*name);
-    keep(part);
-    setRef(*out, part);
+Ref<Part>* partNamed(Effect* effect, Ref<Part>* out, const String* name) {   // the answer has a hold for the caller
+    setRef(*out, effect->partNamed(*name));
     return out;
 }
 bool stopPart(Effect* effect, Part* part) {
@@ -127,8 +189,7 @@ bool stopPart(Effect* effect, Part* part) {
 }
 void endEffect(Effect* effect) { effect->end(); }
 void appendPart(Array<Counted<Part>>* parts, const Counted<Part>* part) {
-    if (parts->count == parts->capacity) parts->reserve(std::max(2 * parts->capacity, 2));
-    parts->append(*part);
+    parts->append(*part);                                                 // 867320: a full list takes twice the room, at least one
 }
 void insertEffect(LiveEffects* all, Effect* effect) {
     const Guard guard(effectLock());
@@ -137,6 +198,9 @@ void insertEffect(LiveEffects* all, Effect* effect) {
     setRef(one, effect);
     if (all->effects.count == all->effects.capacity) all->effects.reserve(2 * all->effects.capacity);
     all->effects.append(one);
+    // then the game lets go of its own hold and takes it again (867500): the effect is deleted here if the list is its only user
+    if (_InterlockedDecrement(reinterpret_cast<long*>(&effect->users)) == 0) callVirtual(effect, 0);
+    _InterlockedIncrement(reinterpret_cast<long*>(&effect->users));
 }
 void endEffects(LiveEffects* all, const Effect* which) {                  // null = all
     for (Counted<Effect>& effect : all->effects)
@@ -145,25 +209,48 @@ void endEffects(LiveEffects* all, const Effect* which) {                  // nul
 void clearEffects(LiveEffects* all) { all->clear(); }
 void destroyEffects(LiveEffects* all) {
     all->table = exe::vtable::AllEffects;
-    all->clear();
-    release(all->jobs.items.get());
-    release(all->effects.items.get());
-    release(all->toDelete.head.get());
-    all->jobs.items.address = all->effects.items.address = all->toDelete.head.address = 0;
+    all->clear();                                                         // 867C00: then the members' own ends, in the game's order
+    if (all->jobs.items) {
+        release(all->jobs.items.get());
+        all->jobs.items.address = 0;
+    }
+    all->effects.destroy();
+    all->toDelete.destroy();                                              // 4C5940: nodes still in the ring are freed too
     global<u32>(::game::exe::var::effects::liveEffectsSlot) = 0;
     all->table = exe::vtable::NoTable;
 }
+// the list of parts with work is the game's own list of words with an unsigned count (866A10 / 866B00), walked by 32-bit addresses
+Ref<Part>& jobAt(const LiveEffects* all, u32 number) {
+    Ref<Ref<Part>> place;
+    place.address = all->jobs.items.address + number * 4;
+    return *place.get();
+}
 void addJob(LiveEffects* all, Part* part) {
     const Guard guard(jobLock());
-    if (all->jobs.count == all->jobs.capacity) all->jobs.reserve(2 * all->jobs.capacity + 2);
-    Ref<Part> one;
-    setRef(one, part);
-    all->jobs.append(one);
+    auto& jobs = all->jobs;
+    const u32 capacity = static_cast<u32>(jobs.capacity);
+    if (static_cast<u32>(jobs.count) == capacity && 2 * capacity + 2 > capacity) {   // full: twice the room and two more, unless that overflows
+        const u32 wanted = 2 * capacity + 2;
+        jobs.capacity = static_cast<s32>(wanted);
+        auto* larger = static_cast<Ref<Part>*>(allocate(wanted > 0x3FFFFFFF ? 0xFFFFFFFF : wanted * 4));   // a size past 4 GB asks for all
+        if (jobs.items) {
+            for (u32 i = 0; i < static_cast<u32>(jobs.count); ++i) larger[i] = jobAt(all, i);
+            release(jobs.items.get());
+        }
+        setRef(jobs.items, larger);
+    }
+    setRef(jobAt(all, static_cast<u32>(jobs.count)), part);
+    ++jobs.count;
 }
-void removeJob(LiveEffects* all, const Part* part) {
+void removeJob(LiveEffects* all, const Part* part) {                      // the last one takes its place
     const Guard guard(jobLock());
-    for (s32 i = 0; i < all->jobs.count; ++i)
-        if (all->jobs[i].get() == part) { all->jobs.removeUnordered(i); return; }
+    auto& jobs = all->jobs;
+    for (u32 i = 0; jobs.items.address + i * 4 != jobs.items.address + static_cast<u32>(jobs.count) * 4; ++i) {
+        if (jobAt(all, i).get() != part) continue;
+        jobAt(all, i) = jobAt(all, static_cast<u32>(jobs.count) - 1);
+        --jobs.count;
+        return;
+    }
 }
 
 // ---- the objects that hold the two locks, and the one that updates parts in other threads

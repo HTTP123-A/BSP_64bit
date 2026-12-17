@@ -1,0 +1,90 @@
+// 7A63B0
+void MovCam_SetRefPosPointImpl(MovCam* self, float x1, float x2, float x3, s32 arg4, u32) {
+    if (u8(arg4) != 0) {
+        self->field_394 = x1;
+        self->field_398 = x2;
+        self->field_39C = x3;
+        const s32 value_384 = self->field_384;
+        if (value_384 != 0 && value_384 != 1) {
+            self->field_384 = 0;
+            self->field_388 = 0;
+            exe::MovCam_EnterMode(self, arg4);
+        }
+        call(u32(self->field_170->field_C), &self->field_170);
+        return;
+    }
+    self->field_384 = 4;
+    CallbackOwner callbackOwner{};
+    callbackOwner.field_4 = 0;
+    callbackOwner.field_8 = 0;
+    callbackOwner.field_C = 0;
+    callbackOwner.field_10 = 0;
+    callbackOwner.field_0 = kTable_CameraRef;
+    callbackOwner.field_14 = 0;
+    callbackOwner.field_18 = x1;
+    callbackOwner.field_1C = x2;
+    callbackOwner.field_20 = x3;
+    callbackOwner.field_24 = 0.0f;
+    auto* object = &self->field_3F0;
+    object->observer_14.address = 0;
+    object->field_18 = x1;
+    object->field_1C = x2;
+    object->field_20 = x3;
+    auto* observer_14 = object->observer_14.get();
+    object->field_24 = 0.0f;
+    if (observer_14) exe::Observer_RegisterPair(observer_14, object);
+    exe::CallbackOwner_Destroy(&callbackOwner);
+    exe::MovCam_EnterMode(self, 0);
+}
+
+// 7A68F0
+void MovCam_OnActivate(MovCam* self) {
+    exe::Entity_InheritRaceAndActivate(self);
+    exe::MovCam_EnterMode(self, 0);
+}
+
+// 7A63B0
+void MovCam_SetRefPosPointImpl(MovCam* self, float x1, float x2, float x3, s32 arg4, u32) {
+    if (u8(arg4) != 0) {
+        self->field_394 = x1;
+        self->field_398 = x2;
+        self->field_39C = x3;
+        const s32 value_384 = self->field_384;
+        if (value_384 != 0 && value_384 != 1) {
+            self->field_384 = 0;
+            self->field_388 = 0;
+            exe::MovCam_EnterMode(self, arg4);
+        }
+        call(u32(self->field_170->field_C), &self->field_170);
+        return;
+    }
+    self->field_384 = 4;
+    CallbackOwner callbackOwner{};
+    callbackOwner.field_4 = 0;
+    callbackOwner.field_8 = 0;
+    callbackOwner.field_C = 0;
+    callbackOwner.field_10 = 0;
+    callbackOwner.field_0 = kTable_CameraRef;
+    callbackOwner.field_14 = 0;
+    callbackOwner.field_18 = x1;
+    callbackOwner.field_1C = x2;
+    callbackOwner.field_20 = x3;
+    callbackOwner.field_24 = 0.0f;
+    auto* object = &self->field_3F0;
+    object->observer_14.address = 0;
+    object->field_18 = x1;
+    object->field_1C = x2;
+    object->field_20 = x3;
+    auto* observer_14 = object->observer_14.get();
+    object->field_24 = 0.0f;
+    if (observer_14) exe::Observer_RegisterPair(observer_14, object);
+    exe::CallbackOwner_Destroy(&callbackOwner);
+    exe::MovCam_EnterMode(self, 0);
+}
+
+// 7A68F0
+void MovCam_OnActivate(MovCam* self) {
+    exe::Entity_InheritRaceAndActivate(self);
+    exe::MovCam_EnterMode(self, 0);
+}
+

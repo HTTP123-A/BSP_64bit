@@ -10,6 +10,7 @@
 // not written and not invalidated again (proof in SetNodeRotation).
 #pragma once
 #include <intrin.h>
+#include "../../../shared/low32.h"
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -27,9 +28,9 @@ enum : u32 {
     X_INVALID_PARAM = ::game::exe::fn::crt::invalidParameter,      // CRT _invalid_parameter_noinfo
     A_CLOCK = ::game::exe::var::gameTime,              // float, animation clock
 };
-inline u32& U(u32 a) { return *reinterpret_cast<u32*>(a); }
-inline u8& B(u32 a) { return *reinterpret_cast<u8*>(a); }
-inline float& R(u32 a) { return *reinterpret_cast<float*>(a); }
+inline u32& U(uintptr_t a) { return *reinterpret_cast<u32*>(a); }   // guest addresses (u32) or a host buffer of the verify (17/12: no 32-bit cut)
+inline u8& B(uintptr_t a) { return *reinterpret_cast<u8*>(a); }
+inline float& R(uintptr_t a) { return *reinterpret_cast<float*>(a); }
 inline u32 bits(float f) { u32 u; memcpy(&u, &f, 4); return u; }
 inline u32 Vfn(u32 o, u32 off) { return U(U(o) + off); }
 template <class... A> inline void Call(u32 fn, u32 self, A... a) { reinterpret_cast<void(__fastcall*)(u32, u32, A...)>(fn)(self, 0u, a...); }
@@ -64,16 +65,17 @@ inline void LocalChanged(u32 node) {         // B6DB10 after the copy
     NotifyGroup(g);
     InvalidateChildren(node);
 }
-inline void CopyM44(u32 d, u32 s) {          // 4134F0 (loads first: an overlapping copy is never asked for, equal is)
-    const float* a = reinterpret_cast<const float*>(s); float* b = reinterpret_cast<float*>(d);
+inline void CopyM44(float* b, u32 s) {       // 4134F0 (loads first: an overlapping copy is never asked for, equal is); b may be a host buffer (64-bit, 17/12)
+    const float* a = reinterpret_cast<const float*>(s);
     const __m128 r0 = _mm_loadu_ps(a), r1 = _mm_loadu_ps(a + 4), r2 = _mm_loadu_ps(a + 8), r3 = _mm_loadu_ps(a + 12);
     _mm_storeu_ps(b, r0); _mm_storeu_ps(b + 4, r1); _mm_storeu_ps(b + 8, r2); _mm_storeu_ps(b + 12, r3);
 }
+inline void CopyM44(u32 d, u32 s) { CopyM44(reinterpret_cast<float*>(static_cast<uintptr_t>(d)), s); }
 inline void SetLocal(u32 node, u32 M) {      // B6DB10; B6DAB0 SetLocalPosition passes the node's own matrix: nothing to copy
     if (M != node + 0xB0) CopyM44(node + 0xB0, M);
     LocalChanged(node);
 }
-inline void ComposeAffine(u32 out, u32 L, u32 P) {   // B6D4D0: out = L * P, 4th column 0 0 0 1 (float steps = exe at PC24)
+inline void ComposeAffine(float* o, u32 L, u32 P) {   // B6D4D0: out = L * P, 4th column 0 0 0 1 (float steps = exe at PC24); o may be a host buffer (64-bit, 17/12)
     const float* l = reinterpret_cast<const float*>(L); const float* p = reinterpret_cast<const float*>(P);
     const __m128 xyz = _mm_castsi128_ps(_mm_set_epi32(0, -1, -1, -1));
     const __m128 p0 = _mm_and_ps(_mm_loadu_ps(p), xyz), p1 = _mm_and_ps(_mm_loadu_ps(p + 4), xyz);
@@ -83,10 +85,10 @@ inline void ComposeAffine(u32 out, u32 L, u32 P) {   // B6D4D0: out = L * P, 4th
         r[i] = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(l[4 * i]), p0), _mm_mul_ps(_mm_set1_ps(l[4 * i + 1]), p1)),
                           _mm_mul_ps(_mm_set1_ps(l[4 * i + 2]), p2));
     r[3] = _mm_add_ps(r[3], p3);
-    float* o = reinterpret_cast<float*>(out);
     for (int i = 0; i < 4; ++i) _mm_storeu_ps(o + 4 * i, _mm_and_ps(r[i], xyz));   // the mask also drops 0 * inf = NaN
     o[15] = 1.0f;
 }
+inline void ComposeAffine(u32 out, u32 L, u32 P) { ComposeAffine(reinterpret_cast<float*>(static_cast<uintptr_t>(out)), L, P); }
 inline void RefreshWorld(u32 node) {         // B6DB70
     const u32 p = U(node + 0x30);
     if (p) {
@@ -165,7 +167,7 @@ __forceinline Rec& Enter(u32 gun, Rec& tmp) {
     if (r.gun != gun) RecInit(r, gun);       // new gun (an old one in this slot loses only its hints and its sin / cos)
     Rec* const last = g.last;
     if (last != &r) { if (last && last->next != &r) last->next = &r; g.last = &r; }
-    if (const Rec* a = r.next) if (const Rec* b = a->next) { Pf(reinterpret_cast<u32>(b->next)); PrefetchGun(b); }
+    if (const Rec* a = r.next) if (const Rec* b = a->next) { _mm_prefetch(reinterpret_cast<const char*>(b->next), _MM_HINT_T0); PrefetchGun(b); }   // b->next: our record (host memory)
     return r;
 }
 
@@ -187,7 +189,7 @@ inline void SyncAnimation(u32 gun, Rec& r) {
 }
 
 // ------------------------------------------------------------------ 72B2D0: visibility of wrecks, animation, recoil
-inline void StepBarrel(u32 r, u32 gun, float dt) {   // record: +4 pos, +8 speed, +Ch time, +10h moving
+inline void StepBarrel(uintptr_t r, u32 gun, float dt) {   // record: +4 pos, +8 speed, +Ch time, +10h moving
     constexpr float kStep = 0.00833333377f;          // 1/120 s
     if (R(r + 8) == 0.0f) { if (B(r + 0x10)) B(r + 0x10) = 0; return; }
     B(r + 0x10) = 1;
@@ -255,7 +257,7 @@ inline void SetNodeRotation(u32 node, __m128 r0, __m128 r1, __m128 r2, bool w1) 
         alignas(16) float m[16];
         _mm_store_ps(m, r0); _mm_store_ps(m + 4, r1); _mm_store_ps(m + 8, r2); memcpy(m + 12, &R(node + 0xE0), 16);
         if (w1) m[15] = 1.0f;
-        Call(fn, node, reinterpret_cast<u32>(m));
+        Call(fn, node, x32::low32(m));                         // m: on the stack (below 4 GB)
         return;
     }
     switch (Judge(node, r0, r1, r2, w1)) {
@@ -311,7 +313,7 @@ inline void Update(u32 gun, float dt) {      // 85A270
         const float s = R(rec + 4);
         float v[3];
         for (int k = 0; k < 3; ++k) v[k] = R(mount + 4 * k) + R(node + 0xB0 + 0x20 + 4 * k) * s;
-        Call(Vfn(node, 0x2C), node, reinterpret_cast<u32>(v));
+        Call(Vfn(node, 0x2C), node, x32::low32(v));   // v: on the stack (below 4 GB)
     }
     ApplyAngles(gun, r);
 }

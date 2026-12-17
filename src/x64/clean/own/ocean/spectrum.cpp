@@ -62,27 +62,44 @@ float strengthOf(Spectrum* self, float x, float z) {
 }
 
 // ---- heights at a place, 0 ... 1 over the whole grid
+// B960C0 as the exe: corners clamped to the grid, every read through the checked library (past the heights: it complains, then reads anyway);
+// the corners negated (the exe: -0 - height); the blends in x87 precision, each stored as a float.
 float sampleGrid(Spectrum* self, float x, float z) {
-    if (self->height.size() < kCells) return 0;
-    const float atX = x * (kGrid - 1), atZ = z * (kGrid - 1), cellX = std::floor(atX), cellZ = std::floor(atZ);
-    const auto inside = [](s32 i) { return std::clamp(i, 0, kGrid - 1); };
-    const int left = inside(static_cast<s32>(cellX)), upper = inside(static_cast<s32>(cellZ));
-    const int right = (left + 1) % kGrid, lower = (upper + 1) % kGrid;
-    const Complex* heights = self->height.begin();
-    const auto at = [&](int row, int column) { return -heights[row * kGrid + column].real; };
-    const float above = std::lerp(at(upper, left), at(upper, right), atX - cellX);
-    const float below = std::lerp(at(lower, left), at(lower, right), atX - cellX);
-    return std::lerp(above, below, atZ - cellZ);
+    const auto whole = [](float v) { return v > -2147483649.0 && v < 2147483648.0 ? static_cast<s32>(v) : static_cast<s32>(2147483648u); };   // fistp of a whole number
+    const auto inside = [](s32 i) { return i < 0 ? 0 : i > kGrid - 1 ? kGrid - 1 : i; };
+    const float atX = static_cast<float>(x * static_cast<double>(kGrid - 1)), atZ = static_cast<float>(z * static_cast<double>(kGrid - 1));
+    const float cellX = static_cast<float>(std::floor(static_cast<double>(atX))), cellZ = static_cast<float>(std::floor(static_cast<double>(atZ)));
+    const float restX = atX - cellX, restZ = atZ - cellZ;
+    const s32 left = inside(whole(cellX)), upper = inside(whole(cellZ));
+    const s32 right = inside((left + 1) % kGrid), lower = inside((upper + 1) % kGrid);
+    const auto at = [&](s32 row, s32 column) {
+        const u32 index = static_cast<u32>(row * kGrid + column), first = self->height.first.address;
+        if (first == 0 || index >= static_cast<u32>(static_cast<s32>(self->height.last.address - first) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+        return self->height.first.get()[index].real;
+    };
+    const float v00 = -at(upper, left), v01 = -at(upper, right), v10 = -at(lower, left), v11 = -at(lower, right);
+    const float above = static_cast<float>(v00 + (static_cast<double>(v01) - v00) * restX);
+    const float below = static_cast<float>(v10 + (static_cast<double>(v11) - v10) * restX);
+    return static_cast<float>(above + (static_cast<double>(below) - above) * restZ);
 }
 // the grid repeats, so every place is inside
+// B962E0 / B96450 as the exe: every corner read through the checked library (an index past the slopes complains, then reads anyway),
+// the steps between corners in x87 precision, each blend stored as a float.
 template <float Complex::*PART> float sampleSlopePart(const Spectrum* self, float x, float z) {
-    if (self->slope.size() < kCells) return 0;
-    const float atX = x * kGrid, atZ = z * kGrid;
-    const s32 column = static_cast<s32>(atX), row = static_cast<s32>(atZ);
-    const auto at = [&](s32 r, s32 c) { return self->slope[(r & (kGrid - 1)) * kGrid + (c & (kGrid - 1))].*PART; };
-    const float restX = atX - static_cast<float>(column), restZ = atZ - static_cast<float>(row);
-    const auto between = [](float a, float b, float t) { return a + (b - a) * t; };
-    return between(between(at(row, column), at(row, column + 1), restX), between(at(row + 1, column), at(row + 1, column + 1), restX), restZ);
+    const auto truncated = [](float v) { return v > -2147483649.0 && v < 2147483648.0 ? static_cast<u32>(static_cast<s32>(v)) : 2147483648u; };   // cvttss2si
+    const float atX = static_cast<float>(x * static_cast<double>(kGrid)), atZ = static_cast<float>(z * static_cast<double>(kGrid));
+    const u32 column = truncated(atX), row = truncated(atZ), mask = kGrid - 1;
+    const u32 c0 = column & mask, c1 = (column + 1) & mask, r0 = (row & mask) * kGrid, r1 = ((row + 1) & mask) * kGrid;
+    const auto at = [&](u32 index) {
+        const u32 first = self->slope.first.address;
+        if (first == 0 || index >= static_cast<u32>(static_cast<s32>(self->slope.last.address - first) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+        return self->slope.first.get()[index].*PART;
+    };
+    const float v00 = at(r0 + c0), v01 = at(r0 + c1), v10 = at(r1 + c0), v11 = at(r1 + c1);
+    const double restX = static_cast<double>(atX) - static_cast<s32>(column), restZ = static_cast<double>(atZ) - static_cast<s32>(row);
+    const float upper = static_cast<float>(v00 + (static_cast<double>(v01) - v00) * restX);
+    const float lower = static_cast<float>(v10 + (static_cast<double>(v11) - v10) * restX);
+    return static_cast<float>(upper + (static_cast<double>(lower) - upper) * restZ);
 }
 
 // ---- settings: every change makes the first spectrum again

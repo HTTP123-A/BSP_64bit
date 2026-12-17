@@ -1,0 +1,9 @@
+// 41F0D0
+void AvoidZoneRegistry_Destruct(AvoidZoneRegistry* self) {
+    self->vtable = kTable_AvoidZoneRegistry;
+    exe::AvoidZoneRegistry_ClearLayers(self);
+    exe::STL_List_Tidy(&self->field_4);
+    g_E17620 = 0;
+    self->vtable = kText_A;
+}
+

@@ -1,0 +1,83 @@
+// B2AEB0
+void D3D9Renderer_InitializeDeviceAndResources(D3D9Renderer* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
+    auto* p = &self->field_1A28;
+    std::memset(p, 0, 56u);
+    self->field_1A34 = arg6;
+    self->field_1A30 = arg5;
+    self->field_1A44 = arg1;
+    self->field_1A38 = arg7;
+    self->field_1A50 = arg8;
+    self->field_1A58 = arg10;
+    auto* child_1990 = self->field_1990.get();
+    *p = arg3;
+    self->field_1A4C = arg8 != 0;
+    self->field_1A5C = ~(arg9 * INT32_MIN) & 0x80000000u;
+    self->field_1A2C = arg4;
+    self->field_1A3C = 0;
+    self->field_1A40 = 1;
+    self->field_1A48 = 1;
+    self->field_1A54 = 2;
+    self->field_1A20 = arg3;
+    self->field_1A24 = arg4;
+    struct { Object_7 part; u8 rest[104]; } local_{};
+    Object_7& local = local_.part;
+    callInterface(child_1990, 14, {0, 1, &local.field_C});
+    const u32 value = local.field_28 & 0x10000u && local.field_D0 >= 257 ? 64u : 32u;
+    auto* p2 = &self->field_1A10;
+    callInterface(self->field_1990.get(), 16, {0, 1, arg1, value | 4, p, p2});
+    self->field_1D8A = 0;
+    self->field_1D8B = 1;
+    self->field_1A48 = u8(arg2) == 0;
+    g_108D4C8 = call<s32>(imported(kImport_GetCurrentThreadId), 0);
+    call(imported(kImport_timeBeginPeriod), 0, {1});
+    const bool yes = arg7 != 0;
+    exe::D3D9Renderer_SetRenderStateCached(self, 161, yes);
+    exe::D3D9Renderer_CaptureDefaultSurfaces(self);
+    exe::D3D9Renderer_InitializeDefaultStates(self);
+    s32 value2 = 0;
+    do {
+        exe::D3D9Renderer_SetStreamFrequencyCached(self, value2, 1);
+        ++value2;
+    } while (value2 < 4);
+    auto* acquireSlot = exe::NativePhysicalVertexPool_AcquireSlot();
+    local.d3D9VertexBuffer_4.address = addressOf(acquireSlot);
+    Object_11* construct{};
+    if (!acquireSlot) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::D3D9VertexBuffer_Construct(acquireSlot);
+    }
+    self->field_1974.address = addressOf(construct);
+    auto* p22 = (*p2).get();
+    local.field_8.address = 0;
+    callInterface(p22, 26, {0x1000000u, 520, 0, 0, &local.field_8, 0});
+    callVirtual(self->field_1974.get(), 5, {local.field_8, 4096, 0x1000000u});
+    callInterface(local.field_8.get(), 2, {});
+    auto* acquireSlot2 = exe::NativePhysicalIndexPool_AcquireSlot();
+    local.d3D9VertexBuffer_4.address = addressOf(acquireSlot2);
+    Object_12* construct2{};
+    if (!acquireSlot2) {
+        construct2 = nullptr;
+    }
+    else {
+        construct2 = exe::D3D9IndexBuffer_Construct(acquireSlot2);
+    }
+    self->field_1978.address = addressOf(construct2);
+    auto* p23 = (*p2).get();
+    local.field_0.address = 0;
+    callInterface(p23, 27, {0x100000, 520, 101, 0, &local, 0});
+    callVirtual(self->field_1978.get(), 5, {local.field_0, 4096, 0x100000});
+    callInterface(local.field_0.get(), 2, {});
+    float x = float(arg3);
+    self->field_1D8C = 1;
+    if (arg3 < 0) x += 4.2949673e+09f;
+    float x2 = float(arg4);
+    if (arg4 < 0) x2 += 4.2949673e+09f;
+    const bool yes2 = x / x2 > 1.3333334f;
+    self->field_1A14 = yes2;
+    callVirtual(self, 60 /* SetGammaRamp */, {0});
+    g_108D4B8 = 1;
+    exe::D3D9Renderer_ProcessDeviceReset(self);
+}
+

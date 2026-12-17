@@ -361,7 +361,7 @@ extern "C" const x32::Fn k3a_004298F0 = GAME_CDECL(STL_Pod10Range_Copy); extern 
 extern "C" const x32::Fn k3a_004299D0 = GAME_REGISTERS(STL_Pod10Range_UninitializedCopy); extern "C" void k3_004299D0(x32::Cpu& c) { k3a_004299D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429C80 = GAME_CDECL(STL_Pod10Range_Fill); extern "C" void k3_00429C80(x32::Cpu& c) { k3a_00429C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00429CD0 = GAME_REGISTERS(STL_Pod10Range_UninitializedFillN); extern "C" void k3_00429CD0(x32::Cpu& c) { k3a_00429CD0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0042A0E0 = GAME_MEMBER(STL_Pod10Vector_InsertN); extern "C" void k3_0042A0E0(x32::Cpu& c) { k3a_0042A0E0(c); }   // K3 direct target
+// k3_0042A0E0 moved to auto_lanef/lanec_fix.cpp (17/12 lane F: the plain form is the row that runs; this typed text is pinned off)
 const bool installed = install(rows);
 }  // namespace
 }

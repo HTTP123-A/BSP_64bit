@@ -1,6 +1,7 @@
 // xships64d8d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships64d8d0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships64d8d0e {
@@ -55,12 +56,37 @@ s32 HudShipStatusScreen_Exit(Unknown* self) {
 }
 
 // 64DA00
-s32 HudShipStatusScreen_CollectChildren(Unknown* self, s32 arg1) {
-    exe::function_4D6790(arg1, &self->field_34);
-    exe::function_4D6790(arg1, &self->field_38);
-    exe::function_4D6790(arg1, &self->field_3C);
-    return exe::function_4D6790(arg1, &self->field_40);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_64DA00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = esi;
+    esi = ecx;
+    word8 = edi;
+    edi = arg1;
+    eax = esi + 0x34;
+    wordC = eax;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::ships::HudShipStatusScreen_CollectChildren + 0x13);
+    ecx = esi + 0x38;
+    wordC = ecx;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::ships::HudShipStatusScreen_CollectChildren + 0x1E);
+    edx = esi + 0x3C;
+    wordC = edx;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::ships::HudShipStatusScreen_CollectChildren + 0x29);
+    esi += 0x40u;
+    wordC = esi;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::ships::HudShipStatusScreen_CollectChildren + 0x34);
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 64DA40
 // to polish: block left with break
@@ -179,7 +205,7 @@ s32 HudSubmarineScreen_Register(HudSubmarineScreen* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::HudShipStatusScreen_Exit), "auto_ships", "HudShipStatusScreen_Exit", GAME_MEMBER(HudShipStatusScreen_Exit)},
-    {EXE_ROW(fn::ships::HudShipStatusScreen_CollectChildren), "auto_ships", "HudShipStatusScreen_CollectChildren", GAME_MEMBER(HudShipStatusScreen_CollectChildren)},
+    {EXE_ROW(fn::ships::HudShipStatusScreen_CollectChildren), "auto_ships", "HudShipStatusScreen_CollectChildren", enter_64DA00},
     {EXE_ROW(fn::ships::BSP_HudShipView_BindUnitCamera), "auto_ships", "HudShipView_BindUnitCamera", GAME_MEMBER(HudShipView_BindUnitCamera)},
     {EXE_ROW(fn::ships::BSP_HudSubmarineScreen_Construct), "auto_ships", "HudSubmarineScreen_Construct", GAME_MEMBER(HudSubmarineScreen_Construct)},
     {EXE_ROW(fn::ships::HudSubmarineScreen_GetScreenId), "auto_ships", "HudSubmarineScreen_GetScreenId", GAME_STDCALL(HudSubmarineScreen_GetScreenId)},

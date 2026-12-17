@@ -1,5 +1,6 @@
 // catapult.cpp - float planes of battleships, cruisers and submarines: who may start, how the catapult turns, when the plane leaves it.
 #include "racks_types.h"
+#include <cmath>
 
 namespace weapons::racks {
 namespace {
@@ -107,15 +108,38 @@ void settle(TurnPart* part) {
     c.settled = {wrapped(c.now.yaw), wrapped(c.now.pitch)};
     c.settledSledge = c.sledge;
 }
-float turnedTowards(float now, float wanted, float most) { return wrapped(now + std::clamp(wrapped(wanted - now), -most, most)); }
+// The game's own angle helpers for the catapult: x87 sums with the double pi, rounded to float at each turn of the loop
+constexpr double kPiD = 3.1415927410125732, kTwoPiD = 6.2831854820251465;  // the exe keeps pi and 2 pi as doubles of the float values (CE3D28, CE3828)
+float wrappedOnce(float angle) {                                          // 605070: the remainder, then one turn at most
+    const float rest = static_cast<float>(std::fmod(static_cast<double>(angle), kTwoPiD));   // fprem (AF1C42): exact
+    if (!(-kPiD < rest)) return static_cast<float>(rest + kTwoPiD);
+    return rest > kPiD ? static_cast<float>(rest - kTwoPiD) : rest;
+}
+float wrappedByTurns(float angle) {                                       // 438AA0 / 438B10 after their sum or difference: whole turns until it fits
+    if (!(-kPiD < angle)) {
+        do angle = static_cast<float>(angle + kTwoPiD); while (-kPiD >= angle);
+    } else {
+        while (angle > kPiD) angle = static_cast<float>(angle - kTwoPiD);
+    }
+    return angle;
+}
+float turnedTowards(float now, float wanted, float most) {                // 6EBE6B: a step of at most `most` either way
+    const float gap = wrappedByTurns(wanted - now);
+    const float back = -most;
+    const float step = gap > 0.0f ? (most > gap ? gap : most) : (gap > back ? gap : back);
+    return wrappedByTurns(now + step);
+}
 void turn(TurnPart* part, float seconds) {
     constexpr float kThere = 0.000174532935f;
     Gun* catapult = gunOfStep(part);
     CatapultState& c = catapultOf(catapult);
     const RackClass* cls = classOf(catapult);
-    c.wanted = {wrapped(c.wanted.yaw), wrapped(c.wanted.pitch)};
-    c.now = {cls->yawSpeed > 0.0f ? c.settled.yaw : c.wanted.yaw, cls->pitchSpeed > 0.0f ? c.settled.pitch : c.wanted.pitch};
-    if (gapBetween(c.wanted.yaw, c.now.yaw) < kThere && gapBetween(c.wanted.pitch, c.now.pitch) < kThere) c.now = c.wanted;
+    c.now = c.settled;
+    c.wanted = {wrappedOnce(c.wanted.yaw), wrappedOnce(c.wanted.pitch)};
+    if (0.0f >= cls->yawSpeed) c.now.yaw = c.wanted.yaw;                    // 6EBDD3 comiss/jb: no speed turns at once (an unordered one does not)
+    if (0.0f >= cls->pitchSpeed) c.now.pitch = c.wanted.pitch;
+    const auto gap = [](float a, float b) { return std::fabs(wrappedByTurns(a - b)); };
+    if (kThere > gap(c.wanted.yaw, c.now.yaw) && kThere > gap(c.wanted.pitch, c.now.pitch)) c.now = c.wanted;
     else c.now = {turnedTowards(c.now.yaw, c.wanted.yaw, cls->yawSpeed * seconds), turnedTowards(c.now.pitch, c.wanted.pitch, cls->pitchSpeed * seconds)};
     c.sledge = std::max(c.settledSledge + c.sledgeSpeed * seconds, cls->sledgeStart);
 }

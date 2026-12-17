@@ -1,0 +1,41 @@
+// 84C6E0
+void RapidTurningGun_ApplyAimAndFireMessage(RapidTurningGun* self, Object_8* object) {
+    self->field_4D0 = object->field_28;
+    const float x_24 = object->field_24;
+    const float x_20 = object->field_20;
+    exe::TurningGun_SetAnglesImmediate(self, x_20, x_24, x_20, x_24);
+    if (object->field_3A == 0) {
+        exe::Gun_SelectFireMode(self, 0, 1);
+    }
+    else {
+        if (self->field_3F4->field_80 == 6) exe::Gun_SelectFireMode(self, 1, 1);
+        auto* allocate2 = as<Object_10>(allocate(8u));
+        if (allocate2) {
+            const float x_3C = object->field_3C;
+            allocate2->table = kTable_GunShotCommand;
+            allocate2->field_4 = x_3C;
+            auto* child_41C = self->field_41C.get();
+            if (child_41C) {
+                callVirtual(child_41C, 0, {1});
+                self->field_41C.address = 0;
+            }
+            self->field_41C.address = addressOf(allocate2);
+        }
+    }
+    s32 value_30{};
+    s32 value{};
+    s32 value_34{};
+    if (object->field_2C == 0) {
+        value = 0;
+        value_30 = 0;
+        value_34 = 0;
+    }
+    else {
+        value_34 = object->field_34;
+        value_30 = object->field_30;
+        value = 1;
+    }
+    callVirtual(self, 118 /* Fire */, {value, value_30, value_34});
+    self->field_3B4->field_4 = object->field_38;
+}
+

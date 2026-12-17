@@ -1,6 +1,7 @@
 // xai9bc110e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9bc110e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9bc110e {
@@ -145,20 +146,47 @@ BotApproachMoveOnPath* BotApproachMoveOnPath_ConstructFromStream(BotApproachMove
 }
 
 // 9BC8E0
-void BotStateMoveOnPathPath_Tick(BotApproachMoveOnPath* self, u32) {
-    auto* pilotBot = &self->field_4;
-    self->field_4.field_0->field_18->field_26C = 1;
-    struct { Object_14 part; u8 rest[4]; } local_{};
-    Object_14& local = local_.part;
-    callVirtual(pilotBot->field_0.get(), 0, {&local});
-    auto* child_0 = pilotBot->field_0.get();
-    auto* child_18 = child_0->field_18.get();
-    child_18->field_2B4 = child_0->field_C->field_3A0;
-    child_18->field_2B0 = 0;
-    child_18->field_2D8 = 1;
-    exe::PilotBot_CommandPitchFromAltitude(pilotBot, local.field_4, 1.0f);
-    exe::PilotBot_CommandHeadingToPoint(pilotBot, &local);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_9BC8E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    u32& esp = c.esp;
+    const Fpu fpu{c};
+    eax = memory<u32>(ecx + 4);
+    esp -= 0xCu;
+    push(c, esi);
+    esi = ecx + 4;
+    ecx = memory<u32>(eax + 0x18);
+    memory<u8>(ecx + 0x26C) = u8(1);
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx);
+    eax = esp + 4;
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::ai::BotStateMoveOnPathPath_Tick + 0x21);
+    ecx = memory<u32>(esi);
+    eax = memory<u32>(ecx + 0x18);
+    ecx = memory<u32>(ecx + 0xC);
+    fpu.push(memory<float>(ecx + 0x3A0));
+    esp -= 8;
+    memory<float>(eax + 0x2B4) = float(fpu.pop());
+    memory<u8>(eax + 0x2B0) = u8(0);
+    fpu.push(1.0);
+    memory<u32>(eax + 0x2D8) = 1;
+    memory<float>(esp + 4) = float(fpu.pop());
+    ecx = esi;
+    fpu.push(memory<float>(esp + 0x10));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude, game::exe::fn::ai::BotStateMoveOnPathPath_Tick + 0x5D);  // PilotBot_CommandPitchFromAltitude
+    edx = esp + 4;
+    push(c, edx);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::planes::BSP_PilotBot_CommandHeadingToPoint, game::exe::fn::ai::BotStateMoveOnPathPath_Tick + 0x69);  // PilotBot_CommandHeadingToPoint
+    esi = pop(c);
+    esp += 0xCu;
+    c.esp = esp + 8; return;
 }
+
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskBarrelRollFactory_Create), "auto_ai", "BotTaskBarrelRollFactory_Create", GAME_STDCALL(BotTaskBarrelRollFactory_Create)},
@@ -172,7 +200,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotApproachMoveOnPath_GetSteerPoint), "auto_ai", "BotApproachMoveOnPath_GetSteerPoint", GAME_MEMBER(BotApproachMoveOnPath_GetSteerPoint)},
     {EXE_ROW(fn::other::BSP_BotApproachMoveOnPath_Construct), "auto_ai", "BotApproachMoveOnPath_Construct", GAME_MEMBER(BotApproachMoveOnPath_Construct)},
     {EXE_ROW(fn::files::BSP_BotApproachMoveOnPath_ConstructFromStream), "auto_ai", "BotApproachMoveOnPath_ConstructFromStream", GAME_MEMBER(BotApproachMoveOnPath_ConstructFromStream)},
-    {EXE_ROW(fn::ai::BotStateMoveOnPathPath_Tick), "auto_ai", "BotStateMoveOnPathPath_Tick", GAME_MEMBER(BotStateMoveOnPathPath_Tick)},
+    {EXE_ROW(fn::ai::BotStateMoveOnPathPath_Tick), "auto_ai", "BotStateMoveOnPathPath_Tick", enter_9BC8E0},
 };
 extern "C" const x32::Fn k3a_009BC780 = GAME_MEMBER(BotApproachMoveOnPath_Construct); extern "C" void k3_009BC780(x32::Cpu& c) { k3a_009BC780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009BC7E0 = GAME_MEMBER(BotApproachMoveOnPath_ConstructFromStream); extern "C" void k3_009BC7E0(x32::Cpu& c) { k3a_009BC7E0(c); }   // K3 direct target

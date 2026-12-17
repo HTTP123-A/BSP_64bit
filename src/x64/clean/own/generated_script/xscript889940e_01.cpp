@@ -1,6 +1,7 @@
 // xscript889940e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript889940e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript889940e {
@@ -29,41 +30,81 @@ void Entity_SetThinkScriptName(Entity* self, String* scriptName) {
 }
 
 // 88A810
-LuaObject* LuaObject_ReadCommandTarget(LuaObject* self, LuaObject* luaObject) {
-    LuaObject luaObject3{};
-    exe::LuaObject_GetByLiteral(luaObject, &luaObject3, kText_ID);
-    LuaObject luaObject2{};
-    Object_5* fromLuaTable{};
-    if (!exe::LuaObject_IsNil(&luaObject3)) {
-        fromLuaTable = exe::ObjectHandle_FromLuaTable(luaObject);
-        self->index = g_F87574;
-        self->accuracy20percentRange = g_F87578;
-        self->tracked = g_F8757C;
-        self->words = 0;
-        self->kind.address = addressOf(fromLuaTable);
-        if (fromLuaTable) {
-            part<u8>(self->words, 0) = 1;
-            fromLuaTable = pointer<Object_5>(fromLuaTable->field_174);
-            self->field_2 = addressOf(fromLuaTable);
-            self->owned = 0.0f;
-            exe::LuaObject_Destruct(&luaObject3, fromLuaTable);
-            return self;
-        }
-    }
-    else {
-        fromLuaTable = exe::LuaObject_ReadVector3(&luaObject2, luaObject);
-        self->words = 0;
-        part<u8>(self->words, 1) = 1;
-        self->index = fromLuaTable->field_0;
-        self->accuracy20percentRange = fromLuaTable->field_4;
-        self->tracked = fromLuaTable->field_8;
-        self->kind.address = 0;
-    }
-    self->field_2 = 0;
-    part<u8>(self->words, 0) = 0;
-    self->owned = 0.0f;
-    exe::LuaObject_Destruct(&luaObject3, fromLuaTable);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_88A810(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_LuaObject_ReadCommandTarget;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word30 = ebx;
+    word34 = esi;
+    word38 = edi;
+    edi = edx;
+    word3C = game::exe::var::text::ID;
+    eax = entry - 0x20;
+    esi = ecx;
+    word40 = eax;
+    ecx = edi;
+    enter(c, entry - 0x40, game::exe::fn::lua::byText, game::exe::fn::ai::BSP_LuaObject_ReadCommandTarget + 0x30);  // LuaObject_GetByLiteral
+    ebx = 0;
+    ecx = entry - 0x20;
+    word4 = ebx;
+    enter(c, entry - 0x38, game::exe::fn::planes::luaIsNil, game::exe::fn::ai::BSP_LuaObject_ReadCommandTarget + 0x3F);  // LuaObject_IsNil
+    if (u8(eax) != 0) goto at88A89B;
+    ecx = edi;
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_ObjectHandle_FromLuaTable, game::exe::fn::ai::BSP_LuaObject_ReadCommandTarget + 0x4A);  // ObjectHandle_FromLuaTable
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 8) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0xC) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x10) = x0.u[0];
+    memory<u16>(esi) = u16(u16(ebx));
+    memory<u32>(esi + 4) = eax;
+    if (zero) goto at88A8C1;
+    memory<u8>(esi) = u8(1);
+    eax = memory<u16>(eax + 0x174);
+    memory<u16>(esi + 2) = u16(u16(eax));
+    goto at88A8C7;
+at88A89B:
+    edx = edi;
+    ecx = entry - 0x2C;
+    enter(c, entry - 0x38, game::exe::fn::script::BSP_LuaObject_ReadVector3, game::exe::fn::ai::BSP_LuaObject_ReadCommandTarget + 0x96);  // LuaObject_ReadVector3
+    memory<u16>(esi) = u16(u16(ebx));
+    memory<u8>(esi + 1) = u8(1);
+    fpu.push(memory<float>(eax));
+    memory<float>(esi + 8) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 4));
+    memory<float>(esi + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 8));
+    memory<float>(esi + 0x10) = float(fpu.pop());
+    memory<u32>(esi + 4) = ebx;
+at88A8C1:
+    memory<u16>(esi + 2) = u16(u16(ebx));
+    memory<u8>(esi) = u8(u8(ebx));
+at88A8C7:
+    x0 = {};
+    ecx = entry - 0x20;
+    word4 = 0xFFFFFFFFu;
+    memory<u32>(esi + 0x14) = x0.u[0];
+    enter(c, entry - 0x38, game::exe::fn::lua::end, game::exe::fn::ai::BSP_LuaObject_ReadCommandTarget + 0xD0);  // LuaObject_Destruct
+    ecx = wordC;
+    edi = word38;
+    eax = esi;
+    esi = word34;
+    ebx = word30;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // 88A900
@@ -118,13 +159,13 @@ void variant_walk(Object_10* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::byte_message_9f_construct), "auto_script", "byte_message_9f_construct", GAME_MEMBER(byte_message_9f_construct)},
     {EXE_ROW(fn::entity::setThinkScriptName), "auto_script", "Entity_SetThinkScriptName", GAME_MEMBER(Entity_SetThinkScriptName)},
-    {EXE_ROW(fn::ai::BSP_LuaObject_ReadCommandTarget), "auto_script", "LuaObject_ReadCommandTarget", GAME_REGISTERS(LuaObject_ReadCommandTarget)},
+    {EXE_ROW(fn::ai::BSP_LuaObject_ReadCommandTarget), "auto_script", "LuaObject_ReadCommandTarget", enter_88A810},
     {EXE_ROW(fn::script::lua_table_collect_ptr_fields), "auto_script", "lua_table_collect_ptr_fields", GAME_REGISTERS(lua_table_collect_ptr_fields)},
     {EXE_ROW(fn::other::variant_map_walk_0088b120), "auto_script", "variant_map_walk", GAME_MEMBER(variant_map_walk)},
     {EXE_ROW(fn::other::variant_walk_0088b190), "auto_script", "variant_walk", GAME_MEMBER(variant_walk)},
 };
 extern "C" const x32::Fn k3a_0088A330 = GAME_MEMBER(Entity_SetThinkScriptName); extern "C" void k3_0088A330(x32::Cpu& c) { k3a_0088A330(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0088A810 = GAME_REGISTERS(LuaObject_ReadCommandTarget); extern "C" void k3_0088A810(x32::Cpu& c) { k3a_0088A810(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0088A810 = enter_88A810; extern "C" void k3_0088A810(x32::Cpu& c) { k3a_0088A810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088B120 = GAME_MEMBER(variant_map_walk); extern "C" void k3_0088B120(x32::Cpu& c) { k3a_0088B120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0088B190 = GAME_MEMBER(variant_walk); extern "C" void k3_0088B190(x32::Cpu& c) { k3a_0088B190(c); }   // K3 direct target
 const bool installed = install(rows);

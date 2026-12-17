@@ -1,0 +1,11 @@
+// 9B3C00
+bool BotStateLandBegin_FinalRule(BotStateLandBegin* self) {
+    auto* singleton = exe::GameTuning_GetSingleton(self);
+    auto* child_4 = self->field_4.get();
+    if (!(child_4->field_24 * singleton->field_4F0 * 0.4f > child_4->field_A8)) {
+        auto* child_42 = child_4->field_4.get();
+        if (call<bool>(u32(child_42->field_72C->field_38), &child_42->field_72C)) return false;
+    }
+    return true;
+}
+

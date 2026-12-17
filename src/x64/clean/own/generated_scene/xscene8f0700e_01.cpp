@@ -1,6 +1,7 @@
 // xscene8f0700e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8f0700e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8f0700e {
@@ -199,42 +200,73 @@ void EnumTable_InsertOrReplaceCEnum(EnumTable* self, String* string, String* str
 }
 
 // 8F18B0
-// to polish: 7 places without a name
-bool PropertyMap_RenameKey(PropertyMap* self, String* string, String* string2) {
-    Object_21 local{};
-    local.field_0.address = addressOf(string2);
-    auto* child_0 = local.field_0.get();
-    if (exe::NativeString_EqualsInsensitive(string, child_0)) return true;
-    if (!exe::PropertyMap_FindBorrowedKeyNode(self, child_0, &local)) {
-        auto* borrowedKeyNode = exe::PropertyMap_FindBorrowedKeyNode(self, string, &local);
-        if (borrowedKeyNode) {
-            auto* child_02 = local.field_0.get();
-            auto* size = self->size[s32(addressOf(child_02))].get();
-            s32 bucket{};
-            if (size != borrowedKeyNode) {
-                for (;;) {
-                    String* string3 = pointer<String>(at<s32>(size, 12));
-                    if (string3 == borrowedKeyNode) break;
-                    size = string3;
-                }
-                if (size) {
-                    at<s32>(size, 12) = at<s32>(borrowedKeyNode, 12);
-                    bucket = exe::PropertyKey_ComputeBucket(child_0);
-                    at<s32>(borrowedKeyNode, 12) = self->size[bucket].address;
-                    self->size[bucket].address = addressOf(borrowedKeyNode);
-                    exe::NativeString_AssignHeader(borrowedKeyNode, child_0);
-                    return true;
-                }
-            }
-            self->size[s32(addressOf(child_02))].address = at<s32>(borrowedKeyNode, 12);
-            bucket = exe::PropertyKey_ComputeBucket(child_0);
-            at<s32>(borrowedKeyNode, 12) = self->size[bucket].address;
-            self->size[bucket].address = addressOf(borrowedKeyNode);
-            exe::NativeString_AssignHeader(borrowedKeyNode, child_0);
-            return true;
-        }
-    }
-    return false;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_8F18B0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    word4 = ebx;
+    ebx = arg2;
+    word8 = esi;
+    esi = arg1;
+    wordC = edi;
+    edi = ecx;
+    word10 = ebx;
+    ecx = esi;
+    enter(c, entry - 0x10, game::exe::fn::menu::equalNames, game::exe::fn::other::BSP_PropertyMap_RenameKey + 0x15);  // NativeString_EqualsInsensitive
+    if (u8(eax) != 0) goto at8F1938;
+    eax = entry + 8;
+    word10 = eax;
+    word14 = ebx;
+    ecx = edi;
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_PropertyMap_FindBorrowedKeyNode, game::exe::fn::other::BSP_PropertyMap_RenameKey + 0x26);  // PropertyMap_FindBorrowedKeyNode
+    if (eax == 0) goto at8F18E2;
+at8F18DA:
+    edi = wordC;
+    esi = word8;
+    setLow(eax, 0);
+    ebx = word4;
+    c.esp = entry + 0xC; return;
+at8F18E2:
+    ecx = entry + 8;
+    word10 = ecx;
+    word14 = esi;
+    ecx = edi;
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_PropertyMap_FindBorrowedKeyNode, game::exe::fn::other::BSP_PropertyMap_RenameKey + 0x3F);  // PropertyMap_FindBorrowedKeyNode
+    esi = eax;
+    if (esi == 0) goto at8F18DA;
+    edx = arg2;
+    eax = memory<u32>(edi + edx * 4 + 8);
+    if (eax == esi) goto at8F1916;
+at8F1901:
+    ecx = eax;
+    eax = memory<u32>(eax + 0xC);
+    if (eax != esi) goto at8F1901;
+    if (ecx == 0) goto at8F1916;
+    edx = memory<u32>(esi + 0xC);
+    memory<u32>(ecx + 0xC) = edx;
+    goto at8F191D;
+at8F1916:
+    eax = memory<u32>(esi + 0xC);
+    memory<u32>(edi + edx * 4 + 8) = eax;
+at8F191D:
+    word10 = ebx;
+    ecx = edi;
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_PropertyKey_ComputeBucket, game::exe::fn::other::BSP_PropertyMap_RenameKey + 0x75);  // PropertyKey_ComputeBucket
+    ecx = memory<u32>(edi + eax * 4 + 8);
+    memory<u32>(esi + 0xC) = ecx;
+    word10 = ebx;
+    ecx = esi;
+    memory<u32>(edi + eax * 4 + 8) = esi;
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_NativeString_AssignHeader, game::exe::fn::other::BSP_PropertyMap_RenameKey + 0x88);  // NativeString_AssignHeader
+at8F1938:
+    edi = wordC;
+    esi = word8;
+    setLow(eax, 1);
+    ebx = word4;
+    c.esp = entry + 0xC; return;
 }
 
 // 8F2260
@@ -397,7 +429,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::sceneProperty::getStringValue), "auto_scene", "SceneProperty_GetStringValue", GAME_MEMBER(SceneProperty_GetStringValue)},
     {EXE_ROW(fn::scene::function_8F1790), "auto_scene", "function_8F1790", GAME_REGISTERS(function_8F1790)},
     {EXE_ROW(fn::other::BSP_EnumTable_InsertOrReplaceCEnum), "auto_scene", "EnumTable_InsertOrReplaceCEnum", GAME_MEMBER(EnumTable_InsertOrReplaceCEnum)},
-    {EXE_ROW(fn::other::BSP_PropertyMap_RenameKey), "auto_scene", "PropertyMap_RenameKey", GAME_MEMBER(PropertyMap_RenameKey)},
+    {EXE_ROW(fn::other::BSP_PropertyMap_RenameKey), "auto_scene", "PropertyMap_RenameKey", enter_8F18B0},
     {EXE_ROW(fn::scenePropertyBag::find), "auto_scene", "ScenePropertyBag_Find", GAME_MEMBER(ScenePropertyBag_Find)},
     {EXE_ROW(fn::other::BSP_ScenePropertyBag_AssignExistingFrom), "auto_scene", "ScenePropertyBag_AssignExistingFrom", GAME_MEMBER(ScenePropertyBag_AssignExistingFrom)},
     {EXE_ROW(fn::other::BSP_EnumSymbolMap_InsertWord), "auto_scene", "EnumSymbolMap_InsertWord", GAME_MEMBER(EnumSymbolMap_InsertWord)},
@@ -407,7 +439,7 @@ extern "C" const x32::Fn k3a_008F0700 = GAME_MEMBER(SceneProperty_AssignValueFro
 extern "C" const x32::Fn k3a_008F0D80 = GAME_MEMBER(SceneEnumDecl_FindNameByValue); extern "C" void k3_008F0D80(x32::Cpu& c) { k3a_008F0D80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F0DF0 = GAME_MEMBER(SceneProperty_GetStringValue); extern "C" void k3_008F0DF0(x32::Cpu& c) { k3a_008F0DF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F17E0 = GAME_MEMBER(EnumTable_InsertOrReplaceCEnum); extern "C" void k3_008F17E0(x32::Cpu& c) { k3a_008F17E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008F18B0 = GAME_MEMBER(PropertyMap_RenameKey); extern "C" void k3_008F18B0(x32::Cpu& c) { k3a_008F18B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008F18B0 = enter_8F18B0; extern "C" void k3_008F18B0(x32::Cpu& c) { k3a_008F18B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F2260 = GAME_MEMBER(ScenePropertyBag_Find); extern "C" void k3_008F2260(x32::Cpu& c) { k3a_008F2260(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F23E0 = GAME_MEMBER(ScenePropertyBag_AssignExistingFrom); extern "C" void k3_008F23E0(x32::Cpu& c) { k3a_008F23E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008F2850 = GAME_MEMBER(EnumSymbolMap_InsertWord); extern "C" void k3_008F2850(x32::Cpu& c) { k3a_008F2850(c); }   // K3 direct target

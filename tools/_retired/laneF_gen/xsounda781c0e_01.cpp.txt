@@ -1,0 +1,18 @@
+// A78230
+// to polish: 4 places without a name
+LogicalDialogRecord* LogicalDialogRecord_Assign(LogicalDialogRecord* self, String* name) {
+    as<String>(self)->assign(*name);
+    auto* string = advance(name, 8);
+    auto* string2 = &self->field_8;
+    string2->assign(*string);
+    Object_4* object = pointer<Object_4>(at<s32>(name, 16));
+    auto* child_10 = self->field_10.get();
+    if (child_10 != object) {
+        self->field_10.address = addressOf(object);
+        hold(object);
+        if (child_10 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_10->field_4}) == 0) callVirtual(child_10, 0);
+    }
+    self->field_14 = at<float>(name, 20);
+    return self;
+}
+

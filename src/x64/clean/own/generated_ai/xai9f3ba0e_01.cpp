@@ -235,11 +235,6 @@ void ShipAi_ThrottleCeilingStep(ShipAi* self, float x1) {
     exe::ShipAi_DriveOrderRing(advance(self, 8), x1);
 }
 
-// 9F5280
-void Vt00D21B40_Destruct(Vt00D21B40* self) {
-    self->field_0 = kTable_AutoTargetBase;
-}
-
 // 9F5290
 AutoTargetBase* function_9F5290(AutoTargetBase* self, u32 arg1) {
     self->field_0 = kTable_AutoTargetBase;
@@ -258,7 +253,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_AllocateBrain), "auto_ai", "ShipAi_AllocateBrain", GAME_MEMBER(ShipAi_AllocateBrain)},
     {EXE_ROW(fn::ships::BSP_ShipAi_PublishOrderSlot), "auto_ai", "ShipAi_PublishOrderSlot", GAME_MEMBER(ShipAi_PublishOrderSlot)},
     {EXE_ROW(fn::planes::BSP_ShipAi_ThrottleCeilingStep), "auto_ai", "ShipAi_ThrottleCeilingStep", GAME_MEMBER(ShipAi_ThrottleCeilingStep)},
-    {EXE_ROW(fn::ai::Vt00D21B40_Destruct), "auto_ai", "Vt00D21B40_Destruct", GAME_MEMBER(Vt00D21B40_Destruct)},
     {EXE_ROW(fn::ai::function_9F5290), "auto_ai", "function_9F5290", GAME_MEMBER(function_9F5290)},
 };
 extern "C" const x32::Fn k3a_009F4DA0 = GAME_MEMBER(ShipAi_ThrottleCeilingStep); extern "C" void k3_009F4DA0(x32::Cpu& c) { k3a_009F4DA0(c); }   // K3 direct target

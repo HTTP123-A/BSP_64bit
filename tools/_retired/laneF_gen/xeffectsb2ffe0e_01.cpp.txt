@@ -1,0 +1,30 @@
+// B45E00
+// to polish: 3 places without a name
+void MaterialEffect_BuildSecondaryPass(MaterialEffect* self) {
+    u32 value = 0u;
+    for (;;) {
+        if (value == 0u && at<s32>(&self->field_C8, 0) != 0) {
+            auto* allocateSlot = exe::MaterialPassPool_AllocateSlot(game::exe::var::render::passes);
+            MaterialPass* construct{};
+            if (!allocateSlot) {
+                construct = nullptr;
+            }
+            else {
+                construct = exe::MaterialPass_Construct(allocateSlot);
+            }
+            self->field_100.materialPass_0.address = addressOf(construct);
+            exe::MaterialPass_CopyStateAndAppendBindings(construct, at<s32>(&self->field_C8, 0));
+            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 15, 0);
+            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 27, 1);
+            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 19, 5);
+            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 20, 6);
+            self->field_100.materialPass_0->target = 1;
+        }
+        else {
+            at<s32>(&self->field_100, s32(value) * 4) = 0;
+        }
+        ++value;
+        if (value >= 14u) return;
+    }
+}
+

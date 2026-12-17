@@ -70,44 +70,145 @@ bool vsub_cross(Object_5* self) {
 }
 
 // AEBB90
-bool function_AEBB90(Object_9* self, float x1, s32 arg2, u32) {
-    const float x_0 = self->items_0[arg2];
-    if (x_0 > x1 && self->items_C[arg2] > x1) return false;
-    if (x_0 > x1 || self->items_C[arg2] > x1) {
-        const float x_02 = self->items_0[0];
-        Object_10 local{};
-        local.items_0[0] = self->items_C[0] - x_02;
-        const float x_03 = self->items_0[1];
-        local.items_0[1] = self->items_C[1] - x_03;
-        const float x_04 = self->items_0[2];
-        local.items_0[2] = self->items_C[2] - x_04;
-        float x_05 = local.items_0[arg2];
-        if (!(x_05 > 0.0f)) x_05 = -0.0f - x_05;
-        if (!(1e-08f > x_05)) {
-            if (x_0 > x1) {
-                const float x = (x1 - x_0) / local.items_0[arg2];
-                local.items_0[3] = x * local.items_0[0];
-                local.items_0[4] = local.items_0[1] * x;
-                local.items_0[5] = x * local.items_0[2];
-                self->items_0[0] = x_02 + local.items_0[3];
-                self->items_0[1] = x_03 + local.items_0[4];
-                self->items_0[2] = x_04 + local.items_0[5];
-                self->items_0[arg2] = x1;
-            }
-            else {
-                const float x2 = (self->items_C[arg2] - x1) / local.items_0[arg2];
-                local.items_0[3] = x2 * local.items_0[0];
-                local.items_0[4] = local.items_0[1] * x2;
-                local.items_0[5] = x2 * local.items_0[2];
-                self->items_C[0] -= local.items_0[3];
-                self->items_C[1] -= local.items_0[4];
-                self->items_C[2] -= local.items_0[5];
-                self->items_C[arg2] = x1;
-            }
-        }
-    }
-    return true;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_AEBB90(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    edx = arg2;
+    fpu.push(memory<float>(ecx + edx * 4));
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    fpu.push(part<float>(arg2, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto atAEBBBE;
+    fpu.push(memory<float>(ecx + edx * 4 + 0xC));
+    { const double left = fpu[0], right = fpu[2]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto atAEBBBE;
+    fpu[1] = fpu[0]; fpu.drop();
+    setLow(eax, 0);
+     fpu.drop();
+    c.esp = entry + 0x10; return;
+atAEBBBE:
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (!carry && !zero) goto atAEBBD6;
+    fpu.push(memory<float>(ecx + edx * 4 + 0xC));
+    { const double left = fpu[0], right = fpu[2]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (!carry && !zero) goto atAEBBD6;
+    fpu[1] = fpu[0]; fpu.drop();
+    setLow(eax, 1);
+     fpu.drop();
+    c.esp = entry + 0x10; return;
+atAEBBD6:
+    fpu.push(memory<float>(ecx));
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 0xC));
+    fpu.push(part<float>(arg2, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 4));
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 0x10));
+    fpu.push(part<float>(arg2, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 8));
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 0x14));
+    fpu.push(part<float>(arg2, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word10, 0) = float(fpu.pop());
+    { const u32 bits = memory<u32>(entry + edx * 4 - 0x18); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto atAEBC2F;
+    x0 = x1;
+    goto atAEBC3B;
+atAEBC2F:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
+    x0.f[0] -= x1.f[0];
+atAEBC3B:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CF7FE8); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > x0.f[0])) goto atAEBC5A;
+    fpu[4] = fpu[0]; fpu.drop();
+    setLow(eax, 1);
+    fpu[2] = fpu[0]; fpu.drop();
+     fpu.drop();
+     fpu.drop();
+     fpu.drop();
+    c.esp = entry + 0x10; return;
+atAEBC5A:
+    { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
+    std::swap(fpu[0], fpu[3]);
+    { const double left = fpu[0], right = fpu[4]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto atAEBCB7;
+    fpu[4] = fpu.sub(fpu[4], fpu[0]); fpu.drop();
+    setLow(eax, 1);
+    fpu.push(memory<float>(entry + edx * 4 - 0x18));
+    fpu[4] = fpu.div(fpu[4], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg2, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], part<float>(word18, 0));
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word8, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(word10, 0));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(wordC, 0));
+    memory<float>(ecx) = float(fpu.pop());
+    fpu.push(part<float>(word8, 0));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(ecx + 4) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word4, 0));
+    memory<float>(ecx + 8) = float(fpu.pop());
+    memory<u32>(ecx + edx * 4) = x0.u[0];
+    c.esp = entry + 0x10; return;
+atAEBCB7:
+     fpu.drop();
+    setLow(eax, 1);
+    fpu[1] = fpu[0]; fpu.drop();
+     fpu.drop();
+     fpu.drop();
+    fpu[0] = fpu.sub(memory<float>(ecx + edx * 4 + 0xC), fpu[0]);
+    fpu[0] = fpu.div(fpu[0], memory<float>(entry + edx * 4 - 0x18));
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg2, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], part<float>(word18, 0));
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word8, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(word10, 0));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 0xC));
+    fpu[0] = fpu.sub(fpu[0], part<float>(wordC, 0));
+    memory<float>(ecx + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 0x10));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word8, 0));
+    memory<float>(ecx + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(ecx + 0x14));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word4, 0));
+    memory<float>(ecx + 0x14) = float(fpu.pop());
+    memory<u32>(ecx + edx * 4 + 0xC) = x0.u[0];
+    c.esp = entry + 0x10; return;
 }
+
+// AEBB90 typed name kept for callers in this unit
+bool function_AEBB90(Object_9* self, float x1, s32 arg2, u32 p3) { return callVia<bool>(enter_AEBB90, ::game::exe::fn::scene::fn_AEBB90, self, {x1, arg2, p3}); }   // lane F 17.12: forwards to the plain form at AEBB90 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // AEBD20
 u8 vsub_clip(Object_9* self, Object_11* object, Object_12* object2) {
@@ -166,24 +267,71 @@ u8 vsub_cell_last(Object_5* self, Object_15* object, float x2) {
 }
 
 // AEC090
-u8 vsub_cell_edge(Object_5* self, Object_16* object, s32 arg2) {
-    float local{};
-    local = floatOf(arg2);
-    self->field_38 = local;
-    self->field_10.field_0 = object->field_0;
-    auto* object2 = &self->field_18;
-    self->field_10.field_4 = object->field_4;
-    auto* p = &self->field_20;
-    if (object2->field_0 != self->field_20 || self->field_18.field_4 != self->field_24) {
-        self->field_30 = exe::function_AEAFA0(self, object2, p, self->field_28);
-        return exe::vsub_cross_AEB940(self);
-    }
-    auto* result = exe::function_ADEA70(self->field_0);
-    callVirtual(result, 2, {&local, object2->field_0, object2->field_4});
-    local = self->field_4 + local;
-    self->field_30 = local;
-    return exe::vsub_cross_AEB940(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_AEC090(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    eax = arg1;
+    { const u32 bits = arg2; x0 = {}; x0.u[0] = bits; }
+    word4 = esi;
+    esi = ecx;
+    memory<u32>(esi + 0x38) = x0.u[0];
+    fpu.push(memory<float>(eax));
+    memory<float>(esi + 0x10) = float(fpu.pop());
+    word8 = edi;
+    fpu.push(memory<float>(eax + 4));
+    edi = esi + 0x18;
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    ecx = memory<u32>(edi);
+    { const u32 left = ecx, right = memory<u32>(esi + 0x20), result = u32(left - right); zero = result == 0; }
+    eax = esi + 0x20;
+    if (!zero) goto atAEC0FD;
+    edx = memory<u32>(esi + 0x1C);
+    if (edx != memory<u32>(esi + 0x24)) goto atAEC0FD;
+    ecx = memory<u32>(esi);
+    enter(c, entry - 8, game::exe::fn::scene::fn_ADEA70, game::exe::fn::scene::vsub_cell_edge + 0x3A);
+    ecx = memory<u32>(edi + 4);
+    edx = memory<u32>(eax);
+    edx = memory<u32>(edx + 8);
+    wordC = ecx;
+    ecx = memory<u32>(edi);
+    word10 = ecx;
+    ecx = entry + 8;
+    word14 = ecx;
+    ecx = eax;
+    enter(c, entry - 0x14, edx, game::exe::fn::scene::vsub_cell_edge + 0x4F);
+    fpu.push(memory<float>(esi + 4));
+    fpu[0] = fpu.add(fpu[0], part<float>(arg2, 0));
+    ecx = esi;
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg2, 0));
+    memory<float>(esi + 0x30) = float(fpu.pop());
+    enter(c, entry - 8, game::exe::fn::other::vsub_cross_00aeb940, game::exe::fn::scene::vsub_cell_edge + 0x68);  // vsub_cross_00aeb940
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 0xC; return;
+atAEC0FD:
+    fpu.push(memory<float>(esi + 0x28));
+    wordC = ecx;
+    part<float>(wordC, 0) = float(fpu.pop());
+    word10 = eax;
+    word14 = edi;
+    ecx = esi;
+    enter(c, entry - 0x14, game::exe::fn::scene::fn_AEAFA0, game::exe::fn::scene::vsub_cell_edge + 0x7D);
+    memory<float>(esi + 0x30) = float(fpu.pop());
+    ecx = esi;
+    enter(c, entry - 8, game::exe::fn::other::vsub_cross_00aeb940, game::exe::fn::scene::vsub_cell_edge + 0x87);  // vsub_cross_00aeb940
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 0xC; return;
 }
+
 
 // AEC660
 u8 vsub_tile_whole(Object_17* self, Object_18* object, Object_19* object2, float x3, float x4) {
@@ -205,30 +353,82 @@ u8 vsub_tile_whole(Object_17* self, Object_18* object, Object_19* object2, float
 }
 
 // AEC700
-u8 vsub_tile_last(Object_17* self, Object_20* object, float x2) {
-    const float x_24 = self->field_24;
-    float x_4 = object->field_4;
-    if (x_4 > x_24) x_4 = x_24;
-    const float x_20 = self->field_20;
-    float x_0 = object->field_0;
-    if (x_0 > x_20) x_0 = x_20;
-    const s32 value = s32(x_0);
-    self->field_30 = value;
-    self->field_34 = s32(x_4);
-    if (value >= 0) {
-        const s32 result = exe::function_ADAC30(self->field_0);
-        if (self->field_30 < result && self->field_34 >= 0) {
-            const s32 result2 = exe::function_ADAC40(self->field_0);
-            if (self->field_34 < result2) {
-                self->field_44 = x2;
-                self->field_28 = object->field_0;
-                self->field_2C = object->field_4;
-                return exe::vsub_tile(self);
-            }
-        }
-    }
-    return 0;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_AEC700(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC);
+    word4 = ecx;
+    word8 = esi;
+    esi = ecx;
+    fpu.push(memory<float>(esi + 0x24));
+    wordC = edi;
+    edi = arg1;
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 4));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    fpu.push(part<float>(word4, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atAEC72D;
+    { const u32 bits = arg1; x1 = {}; x1.u[0] = bits; }
+    goto atAEC733;
+atAEC72D:
+    { const u32 bits = word4; x1 = {}; x1.u[0] = bits; }
+atAEC733:
+    fpu.push(memory<float>(esi + 0x20));
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    fpu.push(part<float>(word4, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atAEC756;
+    { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
+    goto atAEC75C;
+atAEC756:
+    { const u32 bits = word4; x0 = {}; x0.u[0] = bits; }
+atAEC75C:
+    eax = truncated(x0.f[0]);
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    ecx = truncated(x1.f[0]);
+    memory<u32>(esi + 0x30) = eax;
+    memory<u32>(esi + 0x34) = ecx;
+    if (less) goto atAEC7AF;
+    ecx = memory<u32>(esi);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_ADAC30, game::exe::fn::scene::vsub_tile_last + 0x75);
+    if (s32(memory<u32>(esi + 0x30)) >= s32(eax)) goto atAEC7AF;
+    if (s32(memory<u32>(esi + 0x34)) < 0) goto atAEC7AF;
+    ecx = memory<u32>(esi);
+    enter(c, entry - 0xC, game::exe::fn::other::fn_ADAC40, game::exe::fn::scene::vsub_tile_last + 0x87);
+    if (s32(memory<u32>(esi + 0x34)) >= s32(eax)) goto atAEC7AF;
+    { const u32 bits = arg2; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x44) = x0.u[0];
+    fpu.push(memory<float>(edi));
+    memory<float>(esi + 0x28) = float(fpu.pop());
+    ecx = esi;
+    fpu.push(memory<float>(edi + 4));
+    memory<float>(esi + 0x2C) = float(fpu.pop());
+    enter(c, entry - 0xC, game::exe::fn::other::vsub_tile_00aec3f0, game::exe::fn::scene::vsub_tile_last + 0xA9);  // vsub_tile_00aec3f0
+    edi = wordC;
+    esi = word8;
+    ecx = word4;
+    c.esp = entry + 0xC; return;
+atAEC7AF:
+    edi = wordC;
+    setLow(eax, 0);
+    esi = word8;
+    ecx = word4;
+    c.esp = entry + 0xC; return;
 }
+
 
 // AECA60
 u8 vsub_subwalk(s32 value, Vec3* to, Vec3* to2, s32 arg2) {
@@ -356,13 +556,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_AEB7E0), "auto_scene", "function_AEB7E0", GAME_MEMBER(function_AEB7E0)},
     {EXE_ROW(fn::scene::fn_AEB890), "auto_scene", "function_AEB890", GAME_MEMBER(function_AEB890)},
     {EXE_ROW(fn::other::vsub_cross_00aeb940), "auto_scene", "vsub_cross", GAME_MEMBER(vsub_cross)},
-    {EXE_ROW(fn::scene::fn_AEBB90), "auto_scene", "function_AEBB90", GAME_MEMBER(function_AEBB90)},
+    {EXE_ROW(fn::scene::fn_AEBB90), "auto_scene", "function_AEBB90", enter_AEBB90},
     {EXE_ROW(fn::other::vsub_clip_00aebd20), "auto_scene", "vsub_clip", GAME_MEMBER(vsub_clip)},
     {EXE_ROW(fn::other::vsub_ground_00aebde0), "auto_scene", "vsub_ground", GAME_MEMBER(vsub_ground)},
     {EXE_ROW(fn::scene::vsub_cell_last), "auto_scene", "vsub_cell_last", GAME_MEMBER(vsub_cell_last)},
-    {EXE_ROW(fn::scene::vsub_cell_edge), "auto_scene", "vsub_cell_edge", GAME_MEMBER(vsub_cell_edge)},
+    {EXE_ROW(fn::scene::vsub_cell_edge), "auto_scene", "vsub_cell_edge", enter_AEC090},
     {EXE_ROW(fn::scene::vsub_tile_whole), "auto_scene", "vsub_tile_whole", GAME_MEMBER(vsub_tile_whole)},
-    {EXE_ROW(fn::scene::vsub_tile_last), "auto_scene", "vsub_tile_last", GAME_MEMBER(vsub_tile_last)},
+    {EXE_ROW(fn::scene::vsub_tile_last), "auto_scene", "vsub_tile_last", enter_AEC700},
     {EXE_ROW(fn::scene::vsub_subwalk), "auto_scene", "vsub_subwalk", GAME_REGISTERS(vsub_subwalk)},
     {s32(game::exe::fn::ocean::BSP_TerrainBlock_ComputeSampleRange), "auto_scene", "TerrainBlock_ComputeSampleRange", enter_AED020},
 };
@@ -370,7 +570,7 @@ extern "C" const x32::Fn k3a_00AEB940 = GAME_MEMBER(vsub_cross); extern "C" void
 extern "C" const x32::Fn k3a_00AEBD20 = GAME_MEMBER(vsub_clip); extern "C" void k3_00AEBD20(x32::Cpu& c) { k3a_00AEBD20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AEBDE0 = GAME_MEMBER(vsub_ground); extern "C" void k3_00AEBDE0(x32::Cpu& c) { k3a_00AEBDE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AEB890 = GAME_MEMBER(function_AEB890); extern "C" void k3_00AEB890(x32::Cpu& c) { k3a_00AEB890(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AEBB90 = GAME_MEMBER(function_AEBB90); extern "C" void k3_00AEBB90(x32::Cpu& c) { k3a_00AEBB90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AEBB90 = enter_AEBB90; extern "C" void k3_00AEBB90(x32::Cpu& c) { k3a_00AEBB90(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

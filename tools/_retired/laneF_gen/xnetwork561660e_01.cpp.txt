@@ -1,0 +1,24 @@
+// 5625A0
+LeaderboardRow* LeaderboardRow_Assign(LeaderboardRow* self, Object_12* from) {
+    auto* string = as<String>(advance(from, 4));
+    auto* string2 = &self->field_4;
+    self->field_0 = from->field_0;
+    string2->assign(*string);
+    auto* string3 = &from->field_C;
+    auto* string4 = &self->field_C;
+    string4->assign(*string3);
+    auto* string5 = &from->field_14;
+    auto* string6 = &self->field_14;
+    string6->assign(*string5);
+    self->field_1C = from->field_1C;
+    self->field_20 = from->field_20;
+    self->field_24 = from->field_24;
+    self->field_28 = from->field_28;
+    self->field_2C = from->field_2C;
+    self->field_30 = from->field_30;
+    self->field_34 = from->field_34;
+    self->field_38 = from->field_38;
+    self->field_3C = from->field_3C;
+    return self;
+}
+

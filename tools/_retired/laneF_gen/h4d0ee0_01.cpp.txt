@@ -1,0 +1,20 @@
+// 4D0EE0
+void SceneRecord_PreloadEffects(SceneRecord* self) {
+    exe::EffectHandleVector_Resize(&self->effects, 0);
+    for (s32 i = 0; i < self->effectCount; ++i) {
+        Ref<Effect> effect{};
+        exe::EffectHandleVector_PushBack(&self->effects, exe::EffectHandle_AcquireByName(&effect, &self->effectNames[i], 1));
+        letGo(effect.get());
+    }
+}
+
+// 4D0EE0
+void SceneRecord_PreloadEffects(SceneRecord* self) {
+    exe::EffectHandleVector_Resize(&self->effects, 0);
+    for (s32 i = 0; i < self->effectCount; ++i) {
+        Ref<Effect> effect{};
+        exe::EffectHandleVector_PushBack(&self->effects, exe::EffectHandle_AcquireByName(&effect, &self->effectNames[i], 1));
+        letGo(effect.get());
+    }
+}
+

@@ -814,7 +814,7 @@ extern "C" const x32::Fn k3a_004914A0 = GAME_REGISTERS(function_4914A0); extern 
 extern "C" const x32::Fn k3a_004924C0 = GAME_MEMBER(STL_DwordVector_Buy); extern "C" void k3_004924C0(x32::Cpu& c) { k3a_004924C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00493A00 = GAME_MEMBER(STL_Vector_InsertN_Record4C); extern "C" void k3_00493A00(x32::Cpu& c) { k3a_00493A00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00494930 = GAME_MEMBER(STL_Vector_Assign_494930); extern "C" void k3_00494930(x32::Cpu& c) { k3a_00494930(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004951A0 = GAME_MEMBER(STL_Vector_Assign_4951A0); extern "C" void k3_004951A0(x32::Cpu& c) { k3a_004951A0(c); }   // K3 direct target
+// k3_004951A0 moved to auto_lanef/lanec_fix.cpp (17/12 lane F: the plain form is the row that runs; this typed text is pinned off)
 extern "C" const x32::Fn k3a_00499D10 = GAME_MEMBER(STL_List_Splice); extern "C" void k3_00499D10(x32::Cpu& c) { k3a_00499D10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00499E70 = GAME_MEMBER(STL_List_Sort); extern "C" void k3_00499E70(x32::Cpu& c) { k3a_00499E70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049A100 = GAME_REGISTERS(STL_UninitializedCopy_Vectors); extern "C" void k3_0049A100(x32::Cpu& c) { k3a_0049A100(c); }   // K3 direct target

@@ -61,15 +61,41 @@ Material* Material_CloneConstruct(Material* self, Object_3* object) {
 }
 
 // B18FB0
-// to polish: 2 places without a name
-String* MaterialEffect_SetTextureName(MaterialEffect* self, String* string, String* string2) {
-    if (addressOf(string) >= u32(s16(self->field_94))) self->field_94 = addressOf(advance(string, 1));
-    auto* string3 = as<String>(advance(self, s32(addressOf(string)) * 8 + 60));
-    if (string3 == string2) return string;
-    auto* resize = exe::NativeString_Resize(string3, string2->length, 1);
-    if (string2->length == 0) return resize;
-    auto* memcpy = as<String>(std::memcpy(string3->characters.get(), string2->characters.get(), u32(string3->length)));
-    return memcpy;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_B18FB0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    edx = u32(s32(s16(memory<u16>(ecx + 0x94))));
+    eax = arg1;
+    if (eax < edx) goto atB18FC9;
+    edx = eax + 1;
+    memory<u16>(ecx + 0x94) = u16(u16(edx));
+atB18FC9:
+    word4 = esi;
+    word8 = edi;
+    edi = arg2;
+    esi = ecx + eax * 8 + 0x3C;
+    if (esi == edi) goto atB18FFB;
+    eax = memory<u32>(edi);
+    wordC = 1;
+    word10 = eax;
+    ecx = esi;
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_MaterialEffect_SetTextureName + 0x33);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto atB18FFB;
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(edi + 4);
+    eax = memory<u32>(esi + 4);
+    wordC = ecx;
+    word10 = edx;
+    word14 = eax;
+    enter(c, entry - 0x14, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_MaterialEffect_SetTextureName + 0x48);  // _memcpy
+atB18FFB:
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 0xC; return;
 }
 
 // B19210
@@ -189,7 +215,7 @@ void RenderLabelLock_DestroyBase(RenderLabelLock* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::material::copyConstruct), "auto_render", "Material_CloneConstruct", GAME_MEMBER(Material_CloneConstruct)},
-    {EXE_ROW(fn::render::BSP_MaterialEffect_SetTextureName), "auto_render", "MaterialEffect_SetTextureName", GAME_MEMBER(MaterialEffect_SetTextureName)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_SetTextureName), "auto_render", "MaterialEffect_SetTextureName", enter_B18FB0},
     {EXE_ROW(fn::material::setShaderAndClearParameters), "auto_render", "Material_SetShaderAndClearParameters", GAME_MEMBER(Material_SetShaderAndClearParameters)},
     {EXE_ROW(fn::render::TextureResourceBase_Construct), "auto_render", "TextureResourceBase_Construct", GAME_MEMBER(TextureResourceBase_Construct)},
     {EXE_ROW(fn::render::forgetSources), "auto_render", "TextureSourceRegistry_ClearAllChildren", GAME_MEMBER(TextureSourceRegistry_ClearAllChildren)},
@@ -201,7 +227,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::RenderLabelLock_DestroyBase), "auto_render", "RenderLabelLock_DestroyBase", GAME_MEMBER(RenderLabelLock_DestroyBase)},
 };
 extern "C" const x32::Fn k3a_00B18B60 = GAME_MEMBER(Material_CloneConstruct); extern "C" void k3_00B18B60(x32::Cpu& c) { k3a_00B18B60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B18FB0 = GAME_MEMBER(MaterialEffect_SetTextureName); extern "C" void k3_00B18FB0(x32::Cpu& c) { k3a_00B18FB0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B18FB0 = enter_B18FB0; extern "C" void k3_00B18FB0(x32::Cpu& c) { k3a_00B18FB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19210 = GAME_MEMBER(Material_SetShaderAndClearParameters); extern "C" void k3_00B19210(x32::Cpu& c) { k3a_00B19210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B19C70 = GAME_MEMBER(TypeInfo_InitializeShaderDataSource); extern "C" void k3_00B19C70(x32::Cpu& c) { k3a_00B19C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1B4D0 = GAME_MEMBER(load_native_sampler_with_default_options); extern "C" void k3_00B1B4D0(x32::Cpu& c) { k3a_00B1B4D0(c); }   // K3 direct target

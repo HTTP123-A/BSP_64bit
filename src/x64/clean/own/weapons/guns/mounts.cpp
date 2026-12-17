@@ -93,7 +93,7 @@ Mount* construct(Mount* mount) {
     mount->unknown28.construct();
     mount->sectors = {};
     mount->frame = {{1, 0, 0}, 0, {0, 1, 0}, 0, {0, 0, 1}, 0, {0, 0, 0}, 1};
-    mount->sectors.append({0, {}, -kAlmostPi, kAlmostPi, 0, 0});          // the full circle, nothing allowed
+    mount->sectors.append({0, {}, -kAlmostPi, kAlmostPi, 0, 0}, Array<Sector>::Growth::kTwicePlusTwo);   // the full circle, nothing allowed (7F723D)
     return mount;
 }
 void destruct(Mount* mount) {

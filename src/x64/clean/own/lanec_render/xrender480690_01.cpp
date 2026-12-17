@@ -599,16 +599,6 @@ void FrameTargets_SetSrgbWriteByte(FrameTargets* self, s32 arg1) {
     self->field_3C = u8(arg1);
 }
 
-// B4D170
-s32 NativeShadowMap_GetTextureHolder(Object_1* self) {
-    return self->field_C;
-}
-
-// B4EC50
-s32 PostEffectPass_GetRaw18(PostEffectPass* self) {
-    return self->field_18;
-}
-
 // B54CD0
 s32 BloomOwner_GetOutputHolder(BloomOwner* self) {
     return self->field_20;
@@ -697,8 +687,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::drawNumbers), "lanec_render", "SceneRenderer_DrawStatsOverlay", GAME_MEMBER(SceneRenderer_DrawStatsOverlay)},
     {EXE_ROW(fn::render::BSP_RenderCommand_SetDiagnosticName), "lanec_render", "RenderCommand_SetDiagnosticName", GAME_MEMBER(RenderCommand_SetDiagnosticName)},
     {EXE_ROW(fn::render::writesGamma), "lanec_render", "FrameTargets_SetSrgbWriteByte", GAME_MEMBER(FrameTargets_SetSrgbWriteByte)},
-    {EXE_ROW(fn::render::BSP_NativeShadowMap_GetTextureHolder), "lanec_render", "NativeShadowMap_GetTextureHolder", GAME_MEMBER(NativeShadowMap_GetTextureHolder)},
-    {EXE_ROW(fn::other::BSP_PostEffectPass_GetRaw18), "lanec_render", "PostEffectPass_GetRaw18", GAME_MEMBER(PostEffectPass_GetRaw18)},
     {EXE_ROW(fn::other::BSP_BloomOwner_GetOutputHolder), "lanec_render", "BloomOwner_GetOutputHolder", GAME_MEMBER(BloomOwner_GetOutputHolder)},
     {EXE_ROW(fn::render::SystemFogOwner_SetUnderwaterColor18), "lanec_render", "SystemFogOwner_SetUnderwaterColor18", GAME_MEMBER(SystemFogOwner_SetUnderwaterColor18)},
     {EXE_ROW(fn::render::STL_ResourceInstanceTypeTree_BuyNode), "lanec_render", "STL_ResourceInstanceTypeTree_BuyNode", GAME_STDCALL(STL_ResourceInstanceTypeTree_BuyNode)},
@@ -709,7 +697,6 @@ extern "C" const x32::Fn k3a_00B13F80 = GAME_REGISTERS(RenderStats_UnguardedPart
 extern "C" const x32::Fn k3a_00B13D00 = GAME_REGISTERS(RenderStats_InsertionSort); extern "C" void k3_00B13D00(x32::Cpu& c) { k3a_00B13D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B151E0 = GAME_MEMBER(SceneRenderer_DrawStatsOverlay); extern "C" void k3_00B151E0(x32::Cpu& c) { k3a_00B151E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1D910 = GAME_MEMBER(RenderCommand_SetDiagnosticName); extern "C" void k3_00B1D910(x32::Cpu& c) { k3a_00B1D910(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B4D170 = GAME_MEMBER(NativeShadowMap_GetTextureHolder); extern "C" void k3_00B4D170(x32::Cpu& c) { k3a_00B4D170(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B9A500 = GAME_MEMBER(TaggedLeaf_ReadByte0010); extern "C" void k3_00B9A500(x32::Cpu& c) { k3a_00B9A500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00480690 = GAME_MEMBER(ScenePropertyBag_IteratorBegin); extern "C" void k3_00480690(x32::Cpu& c) { k3a_00480690(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0DAA0 = GAME_MEMBER(RenderRecord_NameLess); extern "C" void k3_00B0DAA0(x32::Cpu& c) { k3a_00B0DAA0(c); }   // K3 direct target
@@ -721,7 +708,6 @@ extern "C" const x32::Fn k3a_00B13C90 = GAME_REGISTERS(RenderStats_MakeHeap); ex
 extern "C" const x32::Fn k3a_00B14400 = GAME_REGISTERS(RenderStats_SortHeap); extern "C" void k3_00B14400(x32::Cpu& c) { k3a_00B14400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B148E0 = GAME_REGISTERS(RenderStats_SortRecords); extern "C" void k3_00B148E0(x32::Cpu& c) { k3a_00B148E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B1F700 = GAME_MEMBER(FrameTargets_SetSrgbWriteByte); extern "C" void k3_00B1F700(x32::Cpu& c) { k3a_00B1F700(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B4EC50 = GAME_MEMBER(PostEffectPass_GetRaw18); extern "C" void k3_00B4EC50(x32::Cpu& c) { k3a_00B4EC50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B54CD0 = GAME_MEMBER(BloomOwner_GetOutputHolder); extern "C" void k3_00B54CD0(x32::Cpu& c) { k3a_00B54CD0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

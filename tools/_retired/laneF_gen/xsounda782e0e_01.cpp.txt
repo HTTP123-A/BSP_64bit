@@ -1,0 +1,7 @@
+// A782E0
+void MusicDirector_SelectRowAndStoreName(MusicDirector* self, String* string) {
+    exe::SoundStream_SelectRow(self->soundStream_4, string);
+    auto* string2 = &self->field_8;
+    string2->assign(*string);
+}
+

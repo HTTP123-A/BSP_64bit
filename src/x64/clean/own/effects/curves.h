@@ -54,13 +54,14 @@ struct CurveKeys {
 
     void construct();
     void destroy();
+    void reserve(s32 wanted);
     s32 insert(const CurveKey& key);                                      // by time; answers its place
     void startFlat(float first, float last);                              // two points
-    bool read(const Words& words, int at);                                // words: the line, at: where Const, Linear or Hermite stands
+    bool read(const char* line);                                          // AFC470: "Const V", "Linear N ..." or "Hermite N ..."
     float first() const { return keys.isEmpty() ? 0.0f : keys[0].value; }
     Curve* makeCurve();
 private:
-    bool readPoints(const Words& words, int at, bool smooth);
+    bool readPoints(const char* line, bool smooth);
 };
 static_assert(sizeof(CurveKeys) == 0x10);
 }  // namespace effects

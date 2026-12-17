@@ -33,7 +33,7 @@ bool hasAmmunitionLoaded(const Gun* gun) {
     return false;
 }
 s32 muzzlesGiven(const GunClass* cls) { return cls->muzzles.size(); }
-s32 muzzleCount(const GunClass* cls) { return std::max(cls->muzzles.size(), 1); }                                                 // none given: one in the middle
+s32 muzzleCount(const GunClass* cls) { const s32 n = cls->muzzles.size(); return n == 0 ? 1 : n; }                                                 // none given: one in the middle
 
 // ---- kinds
 s32 isArtillery(const Gun* gun) {

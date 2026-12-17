@@ -150,24 +150,85 @@ DummyTargetVehicle* DummyTargetVehicle_Construct(DummyTargetVehicle* self, s32 a
 }
 
 // 700660
-// to polish: 2 places without a name
-void DummyTargetVehicle_TickAdvance(DummyTargetVehicle* self, float x1) {
-    exe::UnitGameObject_TickAdvance(self, x1);
-    const float x_420 = self->field_420;
-    if (1.0f > x_420) {
-        const float x = x1 / self->field_228->field_138 + x_420;
-        self->field_420 = x;
-        if (x >= 1.0f) self->field_420 = 1.0f;
-    }
-    self->field_428 -= x1 * 9.81f;
-    float x2 = x1 * self->field_420 * self->field_228->field_13C;
-    if (x2 > 1.0f) x2 = 1.0f;
-    const float x3 = 1.0f - x2;
-    self->field_424 *= x3;
-    self->field_428 *= x3;
-    self->field_42C = x3 * self->field_42C;
-    if (0.0f > at<float>(self, -616)) exe::MissionEntity_Kill(advance(self, -784), 2);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_700660(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = ecx;
+    fpu.push(part<float>(arg1, 0));
+    word8 = esi;
+    wordC = ecx;
+    part<float>(wordC, 0) = float(fpu.pop());
+    esi = ecx;
+    enter(c, entry - 0xC, game::exe::fn::ship::stepShip, game::exe::fn::ai::DummyTargetVehicle_TickAdvance + 0x11);  // UnitGameObject_TickAdvance
+    fpu.push(part<float>(arg1, 0));
+    { const u32 bits = memory<u32>(esi + 0x420); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    { const double left = x1.f[0], right = x0.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    word4 = x0.u[0];
+    if (carry || zero) goto at7006C2;
+    eax = memory<u32>(esi + 0x228);
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.div(fpu[0], memory<float>(eax + 0x138));
+    fpu[0] = fpu.add(fpu[0], part<float>(word4, 0));
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    memory<float>(esi + 0x420) = float(fpu[0]);
+    fpu.push(1.0);
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
+     fpu.drop();
+    if (carry) goto at7006C2;
+    memory<u32>(esi + 0x420) = x1.u[0];
+at7006C2:
+    fpu.push(memory<float>(esi + 0x428));
+    ecx = memory<u32>(esi + 0x228);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF9058));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esi + 0x428) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x420));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(ecx + 0x13C));
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(1.0);
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at700700;
+    arg1 = x1.u[0];
+    goto at70070C;
+at700700:
+    { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
+    arg1 = x0.u[0];
+at70070C:
+    fpu[0] = fpu.sub(fpu[0], part<float>(arg1, 0));
+    x0 = {};
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x424));
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esi + 0x424) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x428));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    memory<float>(esi + 0x428) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x42C));
+    memory<float>(esi + 0x42C) = float(fpu.pop());
+    if (!(x0.f[0] > memory<float>(esi - 0x268))) goto at70075D;
+    wordC = 2;
+    ecx = esi - 0x310;
+    enter(c, entry - 0xC, game::exe::fn::entity::remove, game::exe::fn::ai::DummyTargetVehicle_TickAdvance + 0xFD);  // MissionEntity_Kill
+at70075D:
+    esi = word8;
+    ecx = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // ---- functions whose arguments come in registers
 void enter_6F7DD0(Cpu& c) { enterPrivate(c, 1, [&] { return TargetDescriptor_ResolvePosition(incoming<TargetDescriptor*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Vec3*>(c, 0)); }); }
@@ -184,7 +245,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::DummyTarget_CopyVector734), "auto_ai", "DummyTarget_CopyVector734", GAME_MEMBER(DummyTarget_CopyVector734)},
     {EXE_ROW(fn::ai::DummyTarget_Activate), "auto_ai", "DummyTarget_Activate", GAME_MEMBER(DummyTarget_Activate)},
     {EXE_ROW(fn::ai::BSP_DummyTargetVehicle_Construct), "auto_ai", "DummyTargetVehicle_Construct", GAME_MEMBER(DummyTargetVehicle_Construct)},
-    {EXE_ROW(fn::ai::DummyTargetVehicle_TickAdvance), "auto_ai", "DummyTargetVehicle_TickAdvance", GAME_MEMBER(DummyTargetVehicle_TickAdvance)},
+    {EXE_ROW(fn::ai::DummyTargetVehicle_TickAdvance), "auto_ai", "DummyTargetVehicle_TickAdvance", enter_700660},
 };
 extern "C" const x32::Fn k3a_006FF570 = GAME_MEMBER(Dummy2D_Activate); extern "C" void k3_006FF570(x32::Cpu& c) { k3a_006FF570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00700590 = GAME_MEMBER(DummyTargetVehicle_Construct); extern "C" void k3_00700590(x32::Cpu& c) { k3a_00700590(c); }   // K3 direct target

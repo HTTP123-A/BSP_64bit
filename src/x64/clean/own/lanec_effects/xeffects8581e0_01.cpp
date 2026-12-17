@@ -6,18 +6,8 @@
 
 namespace game::xeffects8581e0 {
 namespace {
-// 8581E0
-bool ReturnFalseByte() {
-    return false;
-}
-
 // 8581F0
 void unit_empty_two_b(u32, u32) {
-
-}
-
-// 858200
-void NoOp() {
 
 }
 
@@ -263,16 +253,6 @@ s32 GunneryTargetRecord_OnObserveeDestroyed(GunneryTargetRecord* self, s32 arg1)
     return arg1;
 }
 
-// 861B90
-s32 aa_pick_no_target() {
-    return 0;
-}
-
-// 861BE0
-bool aa_pick_accept_category(u32) {
-    return true;
-}
-
 // 862750
 UnitGunneryAi* Vt00D0D314_ScalarDeletingDestruct(UnitGunneryAi* self, u32 arg1) {
     self->field_0 = kTable_Vt00D0D314;
@@ -339,9 +319,7 @@ void enter_864530(Cpu& c) { enterPrivate(c, 3, [&] { return gunnery_empty_three(
 void enter_864540(Cpu& c) { enterPrivate(c, 0, [&] { return gunnery_empty_zero(incoming<s32>(c.eax)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::effects::ReturnFalseByte), "lanec_effects", "ReturnFalseByte", GAME_STDCALL(ReturnFalseByte)},
     {EXE_ROW(fn::effects::unit_empty_two_b), "lanec_effects", "unit_empty_two_b", GAME_STDCALL(unit_empty_two_b)},
-    {EXE_ROW(fn::effects::NoOp), "lanec_effects", "NoOp", GAME_STDCALL(NoOp)},
     {EXE_ROW(fn::effects::unit_empty_zero), "lanec_effects", "unit_empty_zero", GAME_STDCALL(unit_empty_zero)},
     {EXE_ROW(fn::effects::SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas), "lanec_effects", "SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas)},
     {EXE_ROW(fn::effects::SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas), "lanec_effects", "SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas", GAME_MEMBER(SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas)},
@@ -352,8 +330,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_DebugDraw_AabbWireframe), "lanec_effects", "DebugDraw_AabbWireframe", GAME_REGISTERS(DebugDraw_AabbWireframe)},
     {EXE_ROW(fn::render::BSP_DebugDraw_TextAtWorldPoint), "lanec_effects", "DebugDraw_TextAtWorldPoint", GAME_REGISTERS(DebugDraw_TextAtWorldPoint)},
     {EXE_ROW(fn::effects::GunneryTargetRecord_OnObserveeDestroyed), "lanec_effects", "GunneryTargetRecord_OnObserveeDestroyed", GAME_MEMBER(GunneryTargetRecord_OnObserveeDestroyed)},
-    {EXE_ROW(fn::effects::aa_pick_no_target), "lanec_effects", "aa_pick_no_target", GAME_STDCALL(aa_pick_no_target)},
-    {EXE_ROW(fn::effects::aa_pick_accept_category), "lanec_effects", "aa_pick_accept_category", GAME_STDCALL(aa_pick_accept_category)},
     {EXE_ROW(fn::effects::Vt00D0D314_ScalarDeletingDestruct), "lanec_effects", "Vt00D0D314_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D314_ScalarDeletingDestruct)},
     {EXE_ROW(fn::effects::Vt00D0D31C_ScalarDeletingDestruct), "lanec_effects", "Vt00D0D31C_ScalarDeletingDestruct", GAME_MEMBER(Vt00D0D31C_ScalarDeletingDestruct)},
     {EXE_ROW(fn::effects::UnitGunneryAi_VSlot60_NoOp), "lanec_effects", "UnitGunneryAi_VSlot60_NoOp", GAME_STDCALL(UnitGunneryAi_VSlot60_NoOp)},

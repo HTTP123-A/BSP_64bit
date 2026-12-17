@@ -4,14 +4,24 @@
 
 namespace mission {
 // ---- maps by name
-s32& valueOf(NamedNumbers& map, const String& name) { return map.insert({name, 0}, NamedOrder())->value.value; }
+// map[name] of the game: lower_bound, then a pair with its own copy of the name goes in with that hint and is ended (Tree::findOrInsert)
+s32& valueOf(NamedNumbers& map, const String& name) {
+    return map.findOrInsert(name, NamedOrder(), [&name] { NamedNumber item{{}, 0}; item.name.construct(name.view()); return item; })->value.value;
+}
 s32& valueOf(NamedNumbers& map, const char* name) { return valueOf(map, OwnedString(name)); }
 bool has(const NamedNumbers& map, const String& name) { return map.find(name, NamedOrder()) != map.endNode(); }
 s32 valueOrZero(const NamedNumbers& map, const String& name) {
     const auto* node = map.find(name, NamedOrder());
     return node != map.endNode() ? node->value.value : 0;
 }
-ObjectiveResult& resultOf(ObjectiveResults& map, const String& name) { return map.insert({name, String{}, 0}, ObjectiveResultOrder())->value; }
+ObjectiveResult& resultOf(ObjectiveResults& map, const String& name) {
+    return map.findOrInsert(name, ObjectiveResultOrder(), [&name] {
+        ObjectiveResult item{{}, {}, 0};
+        item.name.construct(name.view());
+        item.text.construct();
+        return item;
+    })->value;
+}
 
 void addAll(NamedNumbers& to, const NamedNumbers& from) { for (const NamedNumber& item : from) valueOf(to, item.name) += item.value; }
 void addAll(ObjectiveResults& to, const ObjectiveResults& from) { for (const ObjectiveResult& item : from) resultOf(to, item.name).count += item.count; }

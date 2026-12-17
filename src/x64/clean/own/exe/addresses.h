@@ -977,6 +977,7 @@ inline constexpr uint32_t push = 0xB663D0;   // lifted
 inline constexpr uint32_t pushNil = 0xB66430;   // lifted
 inline constexpr uint32_t firstLibraryFunction = 0xA60870;   // lifted
 inline constexpr uint32_t topointer = 0xA67950;   // lifted; lua_topointer
+inline constexpr uint32_t math_pow = 0xA619A0;   // lifted; Lua 5.1 lmathlib math.pow: the CRT's x87 pow (BFEB10) of its two arguments
 }  // namespace lua
 namespace saved {
 inline constexpr uint32_t data = 0x9238A0;   // lifted
@@ -2818,6 +2819,7 @@ inline constexpr uint32_t BSP_GuiCameraStoreTree_RotateLeft = 0xAA2180;   // ? a
 inline constexpr uint32_t BSP_DeleteNativeInstanceGeneratorBinding_00b417c = 0xB417C0;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_CameraPool_TrimEmptySlabs = 0xB716D0;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_CameraParserBase_ScalarDelete = 0xB7D510;   // ? auto: bsp_names
+inline constexpr uint32_t BSP_CameraItemRead_EH_00cc2970 = 0xCC2970;   // ? auto: bsp_names
 }  // namespace camera
 namespace screenList {
 inline constexpr uint32_t assign = 0x4F81D0;   // lifted
@@ -3264,6 +3266,7 @@ inline constexpr uint32_t modelOptions = 0x51F6B0;   // lifted
 inline constexpr uint32_t effectKinds = 0x4C1650;   // lifted
 inline constexpr uint32_t effectById = 0x8700E0;   // lifted
 inline constexpr uint32_t idOfEffect = 0x871750;   // lifted
+inline constexpr uint32_t findPartOfKind = 0x86B100;   // lifted; EffectKind: the part kind with that name, held (Counted out) and its number
 inline constexpr uint32_t modelPartConstruct = 0x8742A0;   // lifted
 inline constexpr uint32_t stormPartConstruct = 0x873EB0;   // lifted
 inline constexpr uint32_t dropsPartConstruct = 0x873090;   // lifted
@@ -3727,6 +3730,7 @@ inline constexpr uint32_t BSP_NativeTracerPoints_Destroy = 0xBAC860;   // ? auto
 inline constexpr uint32_t BSP_NativeTracerPointers_Destroy = 0xBAC880;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_TracerParameterCurve_DestroyRecords = 0xBACA80;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_TracerParameterCurve_ScalarDestroy = 0xBACBB0;   // ? auto: bsp_names
+inline constexpr uint32_t BSP_NativeTracer_Construct_FH3Dispatcher = 0xCC3E94;   // ? auto: bsp_names
 }  // namespace effects
 namespace fx {
 inline constexpr uint32_t updateInMission = 0x4C40A0;   // lifted; fastcall Game_UpdateInMissionSubsystems, once per game update in a mission
@@ -7470,6 +7474,8 @@ inline constexpr uint32_t BSP_RenderEntryArray_AllocateElements = 0xBEC310;   //
 inline constexpr uint32_t BSP_RenderEntryCacheBase_ScalarDelete = 0xBEC6F0;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_TextureSourceBase_ScalarDeletingDestructor = 0xC30270;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_TextureSource_ScalarDeletingDestructor = 0xC30550;   // ? auto: bsp_names
+inline constexpr uint32_t BSP_EH_RenderResourcesConstruct_00cbc3f3 = 0xCBC3F3;   // ? auto: bsp_names
+inline constexpr uint32_t EHHandler_TextureReload_00cbef88 = 0xCBEF88;   // ? auto: bsp_names
 }  // namespace render
 namespace scene {
 inline constexpr uint32_t cameraPlanes = 0xB70710;   // lifted; brings the planes up to date
@@ -10719,7 +10725,6 @@ inline constexpr uint32_t function_A61640 = 0xA61640;   // ? auto: row name
 inline constexpr uint32_t function_A616D0 = 0xA616D0;   // ? auto: row name
 inline constexpr uint32_t function_A618D0 = 0xA618D0;   // ? auto: row name
 inline constexpr uint32_t function_A61970 = 0xA61970;   // ? auto: row name
-inline constexpr uint32_t function_A619A0 = 0xA619A0;   // ? auto: row name
 inline constexpr uint32_t function_A61AB0 = 0xA61AB0;   // ? auto: row name
 inline constexpr uint32_t function_A61B70 = 0xA61B70;   // ? auto: row name
 inline constexpr uint32_t function_A63910 = 0xA63910;   // ? auto: row name
@@ -19950,6 +19955,12 @@ inline constexpr uint32_t BSP_PointerArray_Grow = 0xBF2EE0;   // ? auto: bsp_nam
 inline constexpr uint32_t BSP_PointerArray_PushBack = 0xBF3120;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_PhysicalReadRequest_ScalarDelete = 0xBF3900;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_PhysicalPendingQueue_Destroy = 0xBF4B80;   // ? auto: bsp_names
+inline constexpr uint32_t EHHandler_00cc0014 = 0xCC0014;   // ? auto: bsp_names
+inline constexpr uint32_t EHHandler_00cbed14 = 0xCBED14;   // ? auto: bsp_names
+inline constexpr uint32_t EHHandler_00cbfbab = 0xCBFBAB;   // ? auto: bsp_names
+inline constexpr uint32_t fn_CB89AD = 0xCB89AD;   // ? auto: bsp_names
+inline constexpr uint32_t EHHandler_00cbd2fb = 0xCBD2FB;   // ? auto: bsp_names
+inline constexpr uint32_t EHHandler_00cbd436 = 0xCBD436;   // ? auto: bsp_names
 }  // namespace other
 namespace ships {
 inline constexpr uint32_t DYN_ConvexHull_CopyInternal_004039D0 = 0x4039D0;   // ? auto: bsp_names
@@ -21638,6 +21649,8 @@ inline constexpr uint32_t BSP_StreamRef_Release2 = 0xBF0470;   // ? auto: bsp_na
 inline constexpr uint32_t BSP_ResourceReaderBuffer_Destroy = 0xBF0980;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_Substream_ScalarDeletingDestructor = 0xBF1240;   // ? auto: bsp_names
 inline constexpr uint32_t BSP_PhysicalStreamPool_PushBackSlot = 0xBF5100;   // ? auto: bsp_names
+inline constexpr uint32_t BSP_SceneResource_DestroyEHBoundary = 0xCC232E;   // ? auto: bsp_names
+inline constexpr uint32_t BSP_SceneResource_CtorEHBoundary = 0xCC23B9;   // ? auto: bsp_names
 }  // namespace files
 namespace AI {
 inline constexpr uint32_t fn_411860 = 0x411860;   // ? auto: generated.tsv
@@ -25417,6 +25430,99 @@ inline constexpr uint32_t Dyn_LCPSolver_PreStepGroup = 0xCC8564;   // ? auto: ex
 inline constexpr uint32_t DYN_ConvexHull_BuildTriangles_00C5CAE0 = 0xCC85E8;   // ? auto: exception handler of C5CAE0
 inline constexpr uint32_t AiGroup_DescribeDebug_Unwind = 0xCB2CC0;   // ? auto: exception handler of A2F6F0
 inline constexpr uint32_t BSP_MissionTree_ReadGroupFromLua = 0xC732FB;   // ? auto: exception handler of 5C9F70
+inline constexpr uint32_t BSP_BotTaskMoveOnPath_Construct = 0xCAF606;   // ? auto: exception handler of 9BCE50
+inline constexpr uint32_t ShipAi_DebugDrawStateLabel = 0xCB09B0;   // ? auto: exception handler of 9E8900
+inline constexpr uint32_t function_A216A0 = 0xCB2168;   // ? auto: exception handler of A216A0
+inline constexpr uint32_t function_A21960 = 0xCB2188;   // ? auto: exception handler of A21960
+inline constexpr uint32_t MovCam_SetRefPosPointImpl = 0xC8BAC0;   // ? auto: exception handler of 7A63B0
+inline constexpr uint32_t CameraPool_CreateCamera = 0xCC2818;   // ? auto: exception handler of B8A200
+inline constexpr uint32_t SceneRecord_PreloadEffects = 0xC65E28;   // ? auto: exception handler of 4D0EE0
+inline constexpr uint32_t BSP_SubmarinePeriscopeDebris_Init = 0xC94628;   // ? auto: exception handler of 8533E0
+inline constexpr uint32_t BSP_MaterialEffect_BuildSecondaryPass = 0xCBF588;   // ? auto: exception handler of B45E00
+inline constexpr uint32_t TMPL_IntBoolPairVector_InsertN_5440E0 = 0xC6CBD0;   // ? auto: exception handler of 5440E0
+inline constexpr uint32_t loadSelectedPreset = 0xC6E1D3;   // ? auto: exception handler of 55F710
+inline constexpr uint32_t InGameInterface_Init = 0xC7E093;   // ? auto: exception handler of 68CC70
+inline constexpr uint32_t pushFrontUnlessSame = 0xC85DA8;   // ? auto: exception handler of 7349C0
+inline constexpr uint32_t MovieCameraTrack_Destruct = 0xC8AEDB;   // ? auto: exception handler of 79A190
+inline constexpr uint32_t GuiSection_EmitGeometry = 0xCB84C0;   // ? auto: exception handler of ABF770
+inline constexpr uint32_t BSP_MissionLoad_ResolveTableRefByStringKey = 0xC7FCC3;   // ? auto: exception handler of 6ADDC0
+inline constexpr uint32_t function_8E90A0 = 0xCA4028;   // ? auto: exception handler of 8E90A0
+inline constexpr uint32_t MultiSessionBrowserScreen_OnListboxSelectionChan = 0xC6F500;   // ? auto: exception handler of 5787E0
+inline constexpr uint32_t BSP_SessionMessage_CAMERA_Construct = 0xC88AF8;   // ? auto: exception handler of 764960
+inline constexpr uint32_t SessionMessage55_Destroy = 0xCA3A43;   // ? auto: exception handler of 8E1480
+inline constexpr uint32_t BSP_cNetworkServer_Destruct = 0xCB40D6;   // ? auto: exception handler of A3DCF0
+inline constexpr uint32_t BSP_XenonSystemManager_DrainNotifications = 0xCB41D8;   // ? auto: exception handler of A40110
+inline constexpr uint32_t fillPasses = 0xCC3CAA;   // ? auto: exception handler of BA7530
+inline constexpr uint32_t D3D9Renderer_DrawDebugPlaneNormals = 0xCBD196;   // ? auto: exception handler of B26C60
+inline constexpr uint32_t BSP_DirectionalShadowBase_Construct = 0xCB64DB;   // ? auto: exception handler of A8E2E0
+inline constexpr uint32_t BSP_DirectionalShadowOwner_Construct = 0xCB656E;   // ? auto: exception handler of A8FA30
+inline constexpr uint32_t BSP_DirectionalLight_CreateShadowOwner = 0xCB658B;   // ? auto: exception handler of A8FD30
+inline constexpr uint32_t BSP_MaterialPass_CopyStateAndAppendBindings = 0xCBF4AB;   // ? auto: exception handler of B455C0
+inline constexpr uint32_t BSP_DepthDownscalePass_Initialize = 0xCC00E7;   // ? auto: exception handler of B540B0
+inline constexpr uint32_t BSP_BrightPass_Initialize_D5E1B4 = 0xCC0247;   // ? auto: exception handler of B54940
+inline constexpr uint32_t BSP_BloomOwner_Initialize_D62150 = 0xCC0303;   // ? auto: exception handler of B54F90
+inline constexpr uint32_t BSP_MissionLoad_ResolveEntityRefByStringKey = 0xC7FD48;   // ? auto: exception handler of 6AE280
+inline constexpr uint32_t CommandBuilding_Update = 0xC834A8;   // ? auto: exception handler of 6F4CC0
+inline constexpr uint32_t FoliageSystem_Destroy = 0xCB97EF;   // ? auto: exception handler of AD9570
+inline constexpr uint32_t TerrainBlockU16_WriteChunk = 0xCB9C30;   // ? auto: exception handler of ADE670
+inline constexpr uint32_t BSP_TreeGroupInstance_Construct = 0xCB9FE8;   // ? auto: exception handler of AE5070
+inline constexpr uint32_t BSP_TreeGroup_Initialise = 0xCBA104;   // ? auto: exception handler of AE5870
+inline constexpr uint32_t BSP_HudPauseScreen_RunLuaCommand = 0xC768F8;   // ? auto: exception handler of 5FD360
+inline constexpr uint32_t BSP_MissionLuaHost_Initialize = 0xC970FB;   // ? auto: exception handler of 884BE0
+inline constexpr uint32_t launchSlot = 0xC93E68;   // ? auto: exception handler of 846D90
+inline constexpr uint32_t SoundSample_Destruct = 0xCB5BCF;   // ? auto: exception handler of A82C60
+inline constexpr uint32_t testLines = 0xC94248;   // ? auto: exception handler of 84BF00
+inline constexpr uint32_t AvoidZoneRegistry_Destruct = 0xC5E283;   // ? auto: exception handler of 41F0D0
+inline constexpr uint32_t BSP_AvoidZoneRegistry_LoadFromStream = 0xC5E6BE;   // ? auto: exception handler of 4248A0
+inline constexpr uint32_t BotStateStrafeGoAway_Enter = 0xCAFE86;   // ? auto: exception handler of 9CB8B0
+inline constexpr uint32_t BotStateStrafeGoAway_Tick = 0xCAFEA6;   // ? auto: exception handler of 9CBB30
+inline constexpr uint32_t BSP_MovCam_EnterMode = 0xC8BA66;   // ? auto: exception handler of 7A5110
+inline constexpr uint32_t BSP_NativeInputActionRecord_Destroy = 0xCB67C6;   // ? auto: exception handler of A939C0
+inline constexpr uint32_t ResourceInstance_BindAnimatorsSkinAndCameraTarge = 0xCC1E40;   // ? auto: exception handler of B79BC0
+inline constexpr uint32_t LandFort_CreateStateEffect = 0xC871A0;   // ? auto: exception handler of 7460E0
+inline constexpr uint32_t LeakManager_ResetForWreck = 0xC8798B;   // ? auto: exception handler of 74EC50
+inline constexpr uint32_t ElementVector_InsertCopies = 0xCA9210;   // ? auto: exception handler of 95B130
+inline constexpr uint32_t BSP_ParticleBlendPass_Initialize = 0xCC0137;   // ? auto: exception handler of B542D0
+inline constexpr uint32_t Application_CreateLightningModel = 0xCC4FC8;   // ? auto: exception handler of BC0440
+inline constexpr uint32_t BSP_TacticalLibraryScreen_Construct = 0xC69812;   // ? auto: exception handler of 5098B0
+inline constexpr uint32_t findAward = 0xC6A063;   // ? auto: exception handler of 50FC30
+inline constexpr uint32_t BSP_TacticalLibraryScreen_SelectOrderOfBattleSid = 0xC6A250;   // ? auto: exception handler of 511BF0
+inline constexpr uint32_t BSP_TacticalLibraryScreen_UpdateTutorialMovie = 0xC6A6C8;   // ? auto: exception handler of 515050
+inline constexpr uint32_t HudPauseMultiScreen_OnConfirm = 0xC73FE8;   // ? auto: exception handler of 5D43C0
+inline constexpr uint32_t fn_5FFB20 = 0xC76C26;   // ? auto: exception handler of 5FFB20
+inline constexpr uint32_t TitleScreen_Activate = 0xC7E0CB;   // ? auto: exception handler of 68D8D0
+inline constexpr uint32_t variant_append_text_008855b0 = 0xC97238;   // ? auto: exception handler of 8855B0
+inline constexpr uint32_t Game_UpdateMultiplayerInterface = 0xC66498;   // ? auto: exception handler of 4D80D0
+inline constexpr uint32_t spawn_member_pop_heap_009462b0 = 0xCA8208;   // ? auto: exception handler of 9462B0
+inline constexpr uint32_t BSP_XLiveApplication_ApplyProfileName = 0xC86288;   // ? auto: exception handler of 737D60
+inline constexpr uint32_t BSP_Session_EnqueueIncomingMessage = 0xC8918B;   // ? auto: exception handler of 76E520
+inline constexpr uint32_t BSP_NetTableKey_SetString = 0xC8A298;   // ? auto: exception handler of 781430
+inline constexpr uint32_t ensureDefaultLighting = 0xC654F0;   // ? auto: exception handler of 4C9EC0
+inline constexpr uint32_t SceneFile_ApplyTerrainTextureHeader = 0xC67EF1;   // ? auto: exception handler of 4ED910
+inline constexpr uint32_t BSP_FoliageSystem_SetBushTextureName = 0xCB9600;   // ? auto: exception handler of AD7FE0
+inline constexpr uint32_t BSP_ShaderBuilder_AppendInterpolatorPack = 0xCBE198;   // ? auto: exception handler of B35540
+inline constexpr uint32_t BSP_ShaderBuilder_AppendInterpolatorUnpack = 0xCBE4F8;   // ? auto: exception handler of B37000
+inline constexpr uint32_t BSP_TerrainGridLayer_Deserialize = 0xC5E5B8;   // ? auto: exception handler of 4239E0
+inline constexpr uint32_t BSP_Landscape_Construct = 0xC681C8;   // ? auto: exception handler of 4F11C0
+inline constexpr uint32_t hasFailedPart = 0xC83438;   // ? auto: exception handler of 6F4A00
+inline constexpr uint32_t MessageRecordMap_LookupOrInsert = 0xC842C3;   // ? auto: exception handler of 705C50
+inline constexpr uint32_t BSP_PowerupClassMap_LookupOrInsert = 0xCA4266;   // ? auto: exception handler of 8EB4A0
+inline constexpr uint32_t BSP_Simple3dScene_Init = 0xCA7B33;   // ? auto: exception handler of 93CCC0
+inline constexpr uint32_t StdFilebuf_Overflow = 0xCACB88;   // ? auto: exception handler of 990340
+inline constexpr uint32_t BSP_TerrainHeightField_LoadTdt = 0xCB9B6E;   // ? auto: exception handler of ADDA60
+inline constexpr uint32_t BSP_TerrainTile_CreateFloatBlock = 0xCB9CBB;   // ? auto: exception handler of ADF960
+inline constexpr uint32_t BSP_TerrainTile_ReadU16Block = 0xCB9CFB;   // ? auto: exception handler of ADFD70
+inline constexpr uint32_t BSP_MsarProvider_ReadToc = 0xCC4A80;   // ? auto: exception handler of BBB890
+inline constexpr uint32_t BSP_LuaObject_ReadCommandTarget = 0xC97768;   // ? auto: exception handler of 88A810
+inline constexpr uint32_t LuaBinding_ScoringSetConditionMessage = 0xC9F7DB;   // ? auto: exception handler of 8BBE00
+inline constexpr uint32_t LuaBinding_GetPlayerActWeapon = 0xC9FD34;   // ? auto: exception handler of 8BE2F0
+inline constexpr uint32_t LuaBinding_AISetQuickSpawnTargetPos = 0xCB3C35;   // ? auto: exception handler of A38010
+inline constexpr uint32_t LuaBinding_AISetTargetWeight = 0xCB3D5E;   // ? auto: exception handler of A38430
+inline constexpr uint32_t fn_B695E0 = 0xCC1648;   // ? auto: exception handler of B695E0
+inline constexpr uint32_t LandFort_StartFire = 0xC871C0;   // ? auto: exception handler of 746320
+inline constexpr uint32_t DYN_ConvexHull_BuildVertexAdjacency_00C389C0 = 0xCC80EE;   // ? auto: exception handler of C389C0
+inline constexpr uint32_t SpatialSoundChannel_Configure = 0xCB6378;   // ? auto: exception handler of A8A700
+inline constexpr uint32_t BSP_PlaneHudScreen_UpdateBombFire = 0xC77470;   // ? auto: exception handler of 6082D0
 }  // namespace eh
 namespace mixed {
 inline constexpr uint32_t Unwind_004010e0 = 0x4010E0;   // ? auto: row name
@@ -27817,6 +27923,10 @@ inline constexpr uint32_t deleteSingleton_BE9730 = 0xBE9730;   // ? auto: row na
 inline constexpr uint32_t deleteObject_BEA950 = 0xBEA950;   // ? auto: row name
 inline constexpr uint32_t deleteSingleton_BF3070 = 0xBF3070;   // ? auto: row name
 }  // namespace shared_library
+namespace mod {
+inline constexpr uint32_t landingSpeedLimit = 0x12519E0;   // lifted; a patch of the mod in .ultra2 (JETLAND): the command in eax, keeps all registers
+inline constexpr uint32_t unitGone = 0x12527F3;   // lifted; a patch of the mod in .ultra2: a unit is gone (planes, AI sub nodes)
+}  // namespace mod
 }  // namespace fn
 namespace var {                                                              // variables
 inline constexpr uint32_t gameTime = 0xF876A4;   // seconds of the mission (mission, AI, weapons)
@@ -28055,6 +28165,8 @@ inline constexpr uint32_t particleWorld = 0xF8C274;   // lifted
 inline constexpr uint32_t modelPool = 0xF8D2D0;   // lifted
 inline constexpr uint32_t modelCount = 0xF8D2C8;   // lifted
 inline constexpr uint32_t modelTypes = 0xF8D308;   // lifted
+inline constexpr uint32_t livingAxials = 0xF8D380;   // lifted; axial particles alive (s32; only endAxial B00750 counts, down)
+inline constexpr uint32_t livingFloatings = 0xF8D384;   // lifted; floating particles alive (s32; beginFloating +1, endFloating -1)
 inline constexpr uint32_t tracerResources = 0xF8D38C;   // lifted
 inline constexpr uint32_t dropsAreOn = 0xF889FC;   // lifted
 inline constexpr uint32_t puffFactory = 0x10909B0;   // lifted
@@ -28073,6 +28185,7 @@ inline constexpr uint32_t constructFadingForceValue = 0xD0DB8C;   // lifted; ? n
 inline constexpr uint32_t constructAlternatingForceValue = 0xD0DBA0;   // lifted; ? named after where it is used
 inline constexpr uint32_t liveEffectsSlot = 0xF8765C;   // lifted; from src/game/effects/effect/cpp/game_calls.h
 inline constexpr uint32_t all = 0x10909B8;   // lifted; from src/x64/clean/tests/writer/effects_drops_test.cpp
+inline constexpr uint32_t livingSprites = 0xF8D388;   // lifted; sprite particles alive (s32; +1 in the sprite start B094C5, -1 in endSprite B007F0)
 }  // namespace effects
 namespace menu {
 inline constexpr uint32_t staysForEver = 0xCFE9C4;   // lifted
@@ -31145,6 +31258,58 @@ inline constexpr uint32_t rdata_D68604 = 0xD68604;   // ? auto: no name
 inline constexpr uint32_t rdata_D68BC4 = 0xD68BC4;   // ? auto: no name
 inline constexpr uint32_t rdata_D68CBC = 0xD68CBC;   // ? auto: no name
 inline constexpr uint32_t rdata_D68D20 = 0xD68D20;   // ? auto: no name
+inline constexpr uint32_t rdata_CE3CA8 = 0xCE3CA8;   // ? auto: no name
+inline constexpr uint32_t rdata_CE6454 = 0xCE6454;   // ? auto: no name
+inline constexpr uint32_t rdata_CE77B0 = 0xCE77B0;   // ? auto: no name
+inline constexpr uint32_t rdata_CEB4B4 = 0xCEB4B4;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F97C = 0xD1F97C;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F984 = 0xD1F984;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F988 = 0xD1F988;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F98C = 0xD1F98C;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F990 = 0xD1F990;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F998 = 0xD1F998;   // ? auto: no name
+inline constexpr uint32_t rdata_D20CE4 = 0xD20CE4;   // ? auto: no name
+inline constexpr uint32_t rdata_CF1748 = 0xCF1748;   // ? auto: no name
+inline constexpr uint32_t rdata_D0BEB0 = 0xD0BEB0;   // ? auto: no name
+inline constexpr uint32_t rdata_D0D918 = 0xD0D918;   // ? auto: no name
+inline constexpr uint32_t rdata_D63400 = 0xD63400;   // ? auto: no name
+inline constexpr uint32_t rdata_D6404C = 0xD6404C;   // ? auto: no name
+inline constexpr uint32_t rdata_D5C970 = 0xD5C970;   // ? auto: no name
+inline constexpr uint32_t rdata_D0DE84 = 0xD0DE84;   // ? auto: no name
+inline constexpr uint32_t rdata_CED070 = 0xCED070;   // ? auto: no name
+inline constexpr uint32_t rdata_CE6A04 = 0xCE6A04;   // ? auto: no name
+inline constexpr uint32_t rdata_CE7628 = 0xCE7628;   // ? auto: no name
+inline constexpr uint32_t rdata_D0B9C0 = 0xD0B9C0;   // ? auto: no name
+inline constexpr uint32_t rdata_CE4790 = 0xCE4790;   // ? auto: no name
+inline constexpr uint32_t rdata_CF00A8 = 0xCF00A8;   // ? auto: no name
+inline constexpr uint32_t rdata_D05850 = 0xD05850;   // ? auto: no name
+inline constexpr uint32_t rdata_D05858 = 0xD05858;   // ? auto: no name
+inline constexpr uint32_t rdata_D05AC8 = 0xD05AC8;   // ? auto: no name
+inline constexpr uint32_t rdata_D08B20 = 0xD08B20;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F6C8 = 0xD1F6C8;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F6F4 = 0xD1F6F4;   // ? auto: no name
+inline constexpr uint32_t rdata_D1F6F8 = 0xD1F6F8;   // ? auto: no name
+inline constexpr uint32_t rdata_D1FF30 = 0xD1FF30;   // ? auto: no name
+inline constexpr uint32_t rdata_D1FF38 = 0xD1FF38;   // ? auto: no name
+inline constexpr uint32_t rdata_D1FF40 = 0xD1FF40;   // ? auto: no name
+inline constexpr uint32_t rdata_D21A78 = 0xD21A78;   // ? auto: no name
+inline constexpr uint32_t rdata_D21A88 = 0xD21A88;   // ? auto: no name
+inline constexpr uint32_t rdata_D21A90 = 0xD21A90;   // ? auto: no name
+inline constexpr uint32_t rdata_CE4D78 = 0xCE4D78;   // ? auto: no name
+inline constexpr uint32_t rdata_D04658 = 0xD04658;   // ? auto: no name
+inline constexpr uint32_t rdata_D04678 = 0xD04678;   // ? auto: no name
+inline constexpr uint32_t rdata_CE779C = 0xCE779C;   // ? auto: no name
+inline constexpr uint32_t rdata_CEBE08 = 0xCEBE08;   // ? auto: no name
+inline constexpr uint32_t rdata_D09440 = 0xD09440;   // ? auto: no name
+inline constexpr uint32_t rdata_D09448 = 0xD09448;   // ? auto: no name
+inline constexpr uint32_t rdata_CE4BD8 = 0xCE4BD8;   // ? auto: no name
+inline constexpr uint32_t rdata_D04368 = 0xD04368;   // ? auto: no name
+inline constexpr uint32_t rdata_D08690 = 0xD08690;   // ? auto: no name
+inline constexpr uint32_t rdata_D08698 = 0xD08698;   // ? auto: no name
+inline constexpr uint32_t rdata_D086A0 = 0xD086A0;   // ? auto: no name
+inline constexpr uint32_t rdata_D1A630 = 0xD1A630;   // ? auto: no name
+inline constexpr uint32_t rdata_CF5750 = 0xCF5750;   // ? auto: no name
+inline constexpr uint32_t rdata_D19728 = 0xD19728;   // ? auto: no name
 }  // namespace rdata
 namespace text {
 inline constexpr uint32_t radar_1 = 0xCE1FE0;   // ? auto: text "radar_1"
@@ -38409,6 +38574,8 @@ inline constexpr uint32_t bq = 0xCFD80C;   // ? auto: text " bq"
 inline constexpr uint32_t n0ps = 0xCFEA60;   // ? auto: text "0ps"
 inline constexpr uint32_t Pps = 0xCFEA64;   // ? auto: text "Pps"
 inline constexpr uint32_t pps = 0xCFEA68;   // ? auto: text "pps"
+inline constexpr uint32_t TOC = 0xD64234;   // ? auto: text "TOC"
+inline constexpr uint32_t MSAR = 0xD643BC;   // ? auto: text "MSAR"
 }  // namespace text
 namespace import {
 inline constexpr uint32_t advapi32_RegSetValueExA = 0xCE2014;   // ? auto: import table
@@ -41393,7 +41560,6 @@ inline constexpr uint32_t lastKnownInput = 0xF8BC6C;   // ? auto: constant of ve
 inline constexpr uint32_t hitTest = 0xF8BC70;   // ? auto: constant of vendor/bsp_src
 inline constexpr uint32_t delayedLoadsInstance = 0xF8BD98;   // ? auto: constant of vendor/bsp_src
 inline constexpr uint32_t data_F8C260 = 0xF8C260;   // ? auto: no name
-inline constexpr uint32_t data_F8D388 = 0xF8D388;   // ? auto: no name
 inline constexpr uint32_t data_108DBEC = 0x108DBEC;   // ? auto: no name
 inline constexpr uint32_t data_108EBF4 = 0x108EBF4;   // ? auto: no name
 inline constexpr uint32_t data_108FF28 = 0x108FF28;   // ? auto: no name
@@ -41423,6 +41589,10 @@ inline constexpr uint32_t data_109FF80 = 0x109FF80;   // ? auto: no name
 inline constexpr uint32_t data_109FF84 = 0x109FF84;   // ? auto: no name
 inline constexpr uint32_t data_109FF88 = 0x109FF88;   // ? auto: no name
 inline constexpr uint32_t data_108FED8 = 0x108FED8;   // ? auto: no name
+inline constexpr uint32_t data_E0B7B8 = 0xE0B7B8;   // ? auto: no name
+inline constexpr uint32_t data_F8A8D8 = 0xF8A8D8;   // ? auto: no name
+inline constexpr uint32_t data_F8A8DC = 0xF8A8DC;   // ? auto: no name
+inline constexpr uint32_t data_F8A8E0 = 0xF8A8E0;   // ? auto: no name
 }  // namespace data
 namespace rsrc {
 inline constexpr uint32_t rsrc_115B1E4 = 0x115B1E4;   // ? auto: no name
@@ -41522,6 +41692,9 @@ inline constexpr uint32_t ultra_122F000 = 0x122F000;   // ? auto: no name
 inline constexpr uint32_t ultra_122F004 = 0x122F004;   // ? auto: no name
 inline constexpr uint32_t ultra_122F132 = 0x122F132;   // ? auto: no name
 inline constexpr uint32_t ultra_122F361 = 0x122F361;   // ? auto: no name
+inline constexpr uint32_t ultra_1252018 = 0x1252018;   // ? auto: no name
+inline constexpr uint32_t ultra_125201C = 0x125201C;   // ? auto: no name
+inline constexpr uint32_t ultra_1252020 = 0x1252020;   // ? auto: no name
 }  // namespace ultra
 }  // namespace var
 namespace vtable {                                                              // class tables

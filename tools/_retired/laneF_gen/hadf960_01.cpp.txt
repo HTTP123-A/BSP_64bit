@@ -1,0 +1,9 @@
+// ADF960
+void TerrainTile_CreateFloatBlock(TerrainTile* self, s32 node) {
+    auto* block = as<TerrainFloatBlock>(allocate(56u));
+    if (block) block = exe::TerrainFloatBlock_Construct(block, 33, 33);
+    callVirtual(block, 4 /* Read */, {node});
+    exe::TerrainTile_SetBlock(self, block);
+    letGo(block);
+}
+

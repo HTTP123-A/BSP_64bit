@@ -13,6 +13,7 @@
 #include <cstdint>
 #include <cstring>
 #include <initializer_list>
+#include "../../../../shared/low32.h"
 #include "../../../../shared/entry/motion_kernel.h"   // motk::R
 #include "../../../weapons/guns/include/guns_env.h"               // guns::pc_mode(): x87 precision of the caller, set at every entry (CAM_ENTRY)
 
@@ -118,7 +119,7 @@ struct GameEnv : EnvBase<GameEnv> {
     void w32(u32 a, u32 v) { *reinterpret_cast<u32*>(a) = v; }
     u32 mark() { return used; }
     void release(u32 m) { used = m; }
-    u32 local(u32 n) { u32 p = used; used += (n + 15u) & ~15u; return reinterpret_cast<u32>(mem) + p; }   // biggest user: KeepAboveWater (0x150)
+    u32 local(u32 n) { u32 p = used; used += (n + 15u) & ~15u; return x32::low32(mem) + p; }   // biggest user: KeepAboveWater (0x150); GameEnv lives on the stack (below 4 GB), never static
     Ret raw(u32 t, u32 ecx, u32 edx, const u32* a, int n, int kind) {
         Ret r{0, 0};
 #if DCALL_ENABLE   // claude2 direct_calls_1312 (dcall.h), [direct_calls] default 0

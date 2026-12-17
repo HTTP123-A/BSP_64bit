@@ -1,0 +1,86 @@
+// AEBB90
+bool function_AEBB90(Object_9* self, float x1, s32 arg2, u32) {
+    const float x_0 = self->items_0[arg2];
+    if (x_0 > x1 && self->items_C[arg2] > x1) return false;
+    if (x_0 > x1 || self->items_C[arg2] > x1) {
+        const float x_02 = self->items_0[0];
+        Object_10 local{};
+        local.items_0[0] = self->items_C[0] - x_02;
+        const float x_03 = self->items_0[1];
+        local.items_0[1] = self->items_C[1] - x_03;
+        const float x_04 = self->items_0[2];
+        local.items_0[2] = self->items_C[2] - x_04;
+        float x_05 = local.items_0[arg2];
+        if (!(x_05 > 0.0f)) x_05 = -0.0f - x_05;
+        if (!(1e-08f > x_05)) {
+            if (x_0 > x1) {
+                const float x = (x1 - x_0) / local.items_0[arg2];
+                local.items_0[3] = x * local.items_0[0];
+                local.items_0[4] = local.items_0[1] * x;
+                local.items_0[5] = x * local.items_0[2];
+                self->items_0[0] = x_02 + local.items_0[3];
+                self->items_0[1] = x_03 + local.items_0[4];
+                self->items_0[2] = x_04 + local.items_0[5];
+                self->items_0[arg2] = x1;
+            }
+            else {
+                const float x2 = (self->items_C[arg2] - x1) / local.items_0[arg2];
+                local.items_0[3] = x2 * local.items_0[0];
+                local.items_0[4] = local.items_0[1] * x2;
+                local.items_0[5] = x2 * local.items_0[2];
+                self->items_C[0] -= local.items_0[3];
+                self->items_C[1] -= local.items_0[4];
+                self->items_C[2] -= local.items_0[5];
+                self->items_C[arg2] = x1;
+            }
+        }
+    }
+    return true;
+}
+
+// AEC090
+u8 vsub_cell_edge(Object_5* self, Object_16* object, s32 arg2) {
+    float local{};
+    local = floatOf(arg2);
+    self->field_38 = local;
+    self->field_10.field_0 = object->field_0;
+    auto* object2 = &self->field_18;
+    self->field_10.field_4 = object->field_4;
+    auto* p = &self->field_20;
+    if (object2->field_0 != self->field_20 || self->field_18.field_4 != self->field_24) {
+        self->field_30 = exe::function_AEAFA0(self, object2, p, self->field_28);
+        return exe::vsub_cross_AEB940(self);
+    }
+    auto* result = exe::function_ADEA70(self->field_0);
+    callVirtual(result, 2, {&local, object2->field_0, object2->field_4});
+    local = self->field_4 + local;
+    self->field_30 = local;
+    return exe::vsub_cross_AEB940(self);
+}
+
+// AEC700
+u8 vsub_tile_last(Object_17* self, Object_20* object, float x2) {
+    const float x_24 = self->field_24;
+    float x_4 = object->field_4;
+    if (x_4 > x_24) x_4 = x_24;
+    const float x_20 = self->field_20;
+    float x_0 = object->field_0;
+    if (x_0 > x_20) x_0 = x_20;
+    const s32 value = s32(x_0);
+    self->field_30 = value;
+    self->field_34 = s32(x_4);
+    if (value >= 0) {
+        const s32 result = exe::function_ADAC30(self->field_0);
+        if (self->field_30 < result && self->field_34 >= 0) {
+            const s32 result2 = exe::function_ADAC40(self->field_0);
+            if (self->field_34 < result2) {
+                self->field_44 = x2;
+                self->field_28 = object->field_0;
+                self->field_2C = object->field_4;
+                return exe::vsub_tile(self);
+            }
+        }
+    }
+    return 0;
+}
+

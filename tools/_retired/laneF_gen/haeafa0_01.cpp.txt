@@ -1,0 +1,12 @@
+// AEAFA0
+// the height between two places: 0 = at the first, 1 = at the second
+float function_AEAFA0(Object_1* self, const Object_2* first, const Object_2* second, float part) {
+    float height1{};
+    callVirtual(exe::function_ADEA70(self->field_0), 2, {&height1, first->field_0, first->field_4});
+    height1 += self->field_4;
+    float height2{};
+    callVirtual(exe::function_ADEA70(self->field_0), 2, {&height2, second->field_0, second->field_4});
+    height2 += self->field_4;
+    return height2 * part + (1.0f - part) * height1;
+}
+

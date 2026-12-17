@@ -1,0 +1,78 @@
+// 906C20
+u8 SessionMessage22_Read(LuaBinding* self, s32 arg1) {
+    s32 local2{};
+    local2 = arg1;
+    BitCursor* bitCursor = pointer<BitCursor>(local2 + 4);
+    exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_10, 8);
+    exe::BitCursor_ReadSignedDword(bitCursor, &local2, 4);
+    s32 local22 = local2;
+    self->maximum00d7a248 = local22;
+    u8 local[4]{};
+    switch (local22) {
+    case 0: case 1: case 2: case 3: case 4: case 5: {
+        return u8(exe::BitCursor_ReadByteLengthString(bitCursor, &self->count));
+    }
+    case 6: {
+        auto* p = &self->field_11C;
+        exe::BitCursor_ReadSignedDword(bitCursor, p, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_120, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_124, 8);
+        auto* p2 = &self->field_128;
+        exe::BitCursor_ReadSignedDword(bitCursor, p2, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_12C, 8);
+        local22 = exe::BitCursor_ReadSignedDword(bitCursor, &self->field_130, 8);
+        const s32 value = *p2 + self->field_124 + self->field_130 + self->field_120;
+        const s32 value2 = value + self->field_12C + *p;
+        for (s32 i = 0; i < value2; ++i) {
+            exe::BitCursor_ReadUnsignedDword(bitCursor, local, 8);
+            local22 = *local;
+            at<u8>(&self->count, i) = u8(local22);
+        }
+        break;
+    }
+    case 7: {
+        return u8(exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_134, 3));
+    }
+    }
+    return u8(local22);
+}
+
+// 906C20
+u8 SessionMessage22_Read(LuaBinding* self, s32 arg1) {
+    s32 local2{};
+    local2 = arg1;
+    BitCursor* bitCursor = pointer<BitCursor>(local2 + 4);
+    exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_10, 8);
+    exe::BitCursor_ReadSignedDword(bitCursor, &local2, 4);
+    s32 local22 = local2;
+    self->maximum00d7a248 = local22;
+    u8 local[4]{};
+    switch (local22) {
+    case 0: case 1: case 2: case 3: case 4: case 5: {
+        return u8(exe::BitCursor_ReadByteLengthString(bitCursor, &self->count));
+    }
+    case 6: {
+        auto* p = &self->field_11C;
+        exe::BitCursor_ReadSignedDword(bitCursor, p, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_120, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_124, 8);
+        auto* p2 = &self->field_128;
+        exe::BitCursor_ReadSignedDword(bitCursor, p2, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_12C, 8);
+        local22 = exe::BitCursor_ReadSignedDword(bitCursor, &self->field_130, 8);
+        const s32 value = *p2 + self->field_124 + self->field_130 + self->field_120;
+        const s32 value2 = value + self->field_12C + *p;
+        for (s32 i = 0; i < value2; ++i) {
+            exe::BitCursor_ReadUnsignedDword(bitCursor, local, 8);
+            local22 = *local;
+            at<u8>(&self->count, i) = u8(local22);
+        }
+        break;
+    }
+    case 7: {
+        return u8(exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_134, 3));
+    }
+    }
+    return u8(local22);
+}
+

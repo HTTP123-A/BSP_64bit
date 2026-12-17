@@ -14,11 +14,13 @@ Vec3 scaledToInverse(Vec3 row) {                                          // a r
 }
 Vec3 without(Vec3 v, Vec3 direction) { return v - direction * dot(v, direction); }
 // pushed off the direction of sight, else there is no right hand
-Vec3 nudged(Vec3 up, Vec3 sight) {
-    if (std::fabs(dot(up, sight)) <= kSameDirection) return up;
+Vec3 nudged(Vec3 up, Vec3 sight) {                                         // B63FF3: the dot in extended precision kept as a float, against 0.999 (a double)
+    const float along = static_cast<float>(static_cast<double>(up.y) * sight.y + static_cast<double>(up.x) * sight.x + static_cast<double>(up.z) * sight.z);
+    if (!(std::fabs(along) > 0.999)) return up;
     const Vec3 s = magnitude(sight);
-    if (s.x > s.y && s.x > s.z) up.z += sight.x * kNudge;
-    else up.x += (s.y > s.z ? sight.y : sight.z) * kNudge;
+    const auto plus = [](float& to, float by) { to = static_cast<float>(to + static_cast<double>(by) * kNudge); };   // one rounding, as the x87
+    if (s.x > s.y && s.x > s.z) plus(up.z, sight.x);
+    else plus(up.x, s.y > s.z ? sight.y : sight.z);
     return up;
 }
 }  // namespace
@@ -76,18 +78,39 @@ Turn squareToFront(const Turn& t) {
     const Vec3 up = unit(without(t.up, front));
     return {unit(cross(up, front)), up, front};
 }
+// as the exe (B63F10): lengths by 419440 and v * (1 / length) (v * 0 without a length), cross products (4F9B30) and the place
+// in extended precision, each kept as a float; so a part that cancels is 0, not a tiny float
 Matrix viewFrom(Vec3 eye, Vec3 target, Vec3 up) {
-    const Vec3 sight = unit(target - eye), right = unit(cross(nudged(unit(up), sight), sight)), top = unit(cross(sight, right));
-    return {{{right.x, top.x, sight.x}, 0.0f}, {{right.y, top.y, sight.y}, 0.0f}, {{right.z, top.z, sight.z}, 0.0f}, {{-dot(right, eye), -dot(top, eye), -dot(sight, eye)}, 1.0f}};
+    const auto toUnit = [](Vec3 v) { const float l = lengthAsExe(v); return v * (l > 0.0f ? 1.0f / l : 0.0f); };
+    const auto crossed = [](Vec3 a, Vec3 b) {
+        const auto one = [](float p, float q, float r, float t) { return static_cast<float>(static_cast<double>(p) * q - static_cast<double>(r) * t); };
+        return Vec3{one(a.y, b.z, a.z, b.y), one(a.z, b.x, a.x, b.z), one(a.x, b.y, a.y, b.x)};
+    };
+    const auto placed = [&eye](Vec3 axis) { return -static_cast<float>(static_cast<double>(axis.y) * eye.y + static_cast<double>(axis.x) * eye.x + static_cast<double>(axis.z) * eye.z); };
+    const Vec3 upward = toUnit(up), sight = toUnit(target - eye), right = toUnit(crossed(nudged(upward, sight), sight)), top = toUnit(crossed(sight, right));
+    return {{{right.x, top.x, sight.x}, 0.0f}, {{right.y, top.y, sight.y}, 0.0f}, {{right.z, top.z, sight.z}, 0.0f}, {{placed(right), placed(top), placed(sight)}, 1.0f}};
 }
 
-OnLine nearestOnLine(Vec3 point, Vec3 start, Vec3 direction) {
+// a length as the exe takes it here: a square sum of 1e-10 or less (or not a number) counts as 0, no root taken
+static float lengthOrZero(Vec3 v) { const float squares = dot(v, v); return squares > 1e-10 ? std::sqrt(squares) : 0.0f; }
+OnLine nearestOnLine(Vec3 point, Vec3 start, Vec3 direction) {             // as 46F550
     const Vec3 foot = start + direction * dot(point - start, direction);
-    return {foot, length(point - foot)};
+    return {foot, lengthOrZero(point - foot)};
+}
+// as the exe (470150): the way is turned into a unit vector first (a length of 0 or no number gives a vector of 0), then the two dot products; x87 precision as in hot_pose.cpp
+template <class T> bool isBesideAs(Vec3 point, Vec3 start, Vec3 end) {
+    const Vec3 along = end - start;
+    const float length = lengthAsExe(along), scale = length > 0.0f ? static_cast<float>(static_cast<T>(1) / static_cast<T>(length)) : 0.0f;
+    const Vec3 unitWay = along * scale;
+    const auto product = [](float a, float b) { return static_cast<T>(static_cast<T>(a) * b); };
+    const Vec3 fromStart = point - start, toEnd = end - point;
+    const float first = static_cast<float>(static_cast<T>(static_cast<T>(product(fromStart.x, unitWay.x) + product(fromStart.y, unitWay.y)) + product(fromStart.z, unitWay.z)));
+    if (first < 0.0f) return false;
+    const float second = static_cast<float>(static_cast<T>(static_cast<T>(product(toEnd.y, unitWay.y) + product(toEnd.x, unitWay.x)) + product(toEnd.z, unitWay.z)));
+    return second >= 0.0f;                                                   // no number: not beside
 }
 bool isBeside(Vec3 point, Vec3 start, Vec3 end) {
-    const Vec3 along = end - start;
-    return dot(point - start, along) >= 0.0f && dot(end - point, along) >= 0.0f;
+    return (cpu().cw & 0x300) == 0 ? isBesideAs<float>(point, start, end) : isBesideAs<double>(point, start, end);
 }
 bool enterBox(const Box& box, const Way& way, Vec3& place, int* side) {   // between the two planes of every axis at once
     const Vec3 along = way.end - way.start;
@@ -108,9 +131,10 @@ bool enterBox(const Box& box, const Way& way, Vec3& place, int* side) {   // bet
     if (side) *side = axis;
     return true;
 }
-float interpolateClamped(float x0, float y0, float x1, float y1, float x) {
+float interpolateClamped(float x0, float y0, float x1, float y1, float x) {   // as the exe (419010): the line in extended precision, kept as a float
     if (x0 == x1) return y0;
-    return std::clamp(y0 + (y1 - y0) * ((x - x0) / (x1 - x0)), std::min(y0, y1), std::max(y0, y1));
+    const float y = static_cast<float>((static_cast<double>(x) - x0) / (static_cast<double>(x1) - x0) * (static_cast<double>(y1) - y0) + y0);
+    return std::clamp(y, std::min(y0, y1), std::max(y0, y1));
 }
 float stepTowards(float from, float to, float step) {
     if (std::fabs(to - from) < step) return to;
@@ -151,7 +175,10 @@ static void anglesEntry(const Matrix* m, float* pitch, float* heading, float* ro
 }
 static void squareToUpEntry(Matrix* m) { setTurn(*m, squareToUp(m->turn())); }
 static void squareToFrontEntry(Matrix* m) { setTurn(*m, squareToFront(m->turn())); }
-static float distanceFromLine(const Vec3* point, const Vec3* start, const Vec3* direction) { return nearestOnLine(*point, *start, *direction).distance; }
+static float distanceFromLine(const Vec3* point, const Vec3* start, const Vec3* direction) {   // as 46F440: the part of point - start across the line
+    const Vec3 from = *point - *start;
+    return lengthOrZero(from - *direction * dot(from, *direction));
+}
 static Vec3* nearestOnLineEntry(Vec3* foot, const Vec3* point, const Vec3* start, const Vec3* direction, float* distance) {
     const OnLine found = nearestOnLine(*point, *start, *direction);
     *foot = found.point;
@@ -185,9 +212,9 @@ static void stepTowardsEntry(float* value, float to, float step) { *value = step
 static void wrapAngleEntry(float* angle) { *angle = wrapAngle(*angle); }
 static s32 pickBySeed(u32 seed, const Vector<float>* shares) {            // shares add up to 1; one seed always gives the same answer
     constexpr u32 kRange = 369097;
-    const float wanted = static_cast<float>((seed * 506131u + 424243u) % kRange) / static_cast<float>(kRange);
+    const float wanted = static_cast<float>(static_cast<double>((seed * 506131u + 424243u) % kRange) / kRange);   // 480AC2: a double division
     float sum = 0.0f;
-    for (s32 i = 0; i < shares->size(); ++i) {
+    for (u32 i = 0; i < static_cast<u32>(shares->size()); ++i) {         // the exe counts without a sign (480B13 jb), as its size() is unsigned
         sum += (*shares)[i];
         if (sum > wanted) return i;
     }

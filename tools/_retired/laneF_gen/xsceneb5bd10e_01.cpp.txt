@@ -1,0 +1,9 @@
+// B75580
+float AnimTrack_BezierValue(float p0, float p1, float p2, float p3, float s) {
+    const float x = (p1 - p0) * 3.0f;
+    const float x2 = 3.0f * (p2 - p1) - x;
+    const float x3 = s * s;
+    const float x4 = s * x + x2 * x3 + (p3 - p0 - x - x2) * x3 * s + p0;
+    return x4;
+}
+

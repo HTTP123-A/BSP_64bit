@@ -745,21 +745,6 @@ bool ParticleManagerPointers_RemoveSwapLast(ParticleManagerPointers* self, s32* 
     return value2 != -1;
 }
 
-// AF10A0
-s32 NativeParticleResources_GetIndexStream(Object_61* self) {
-    return self->field_4;
-}
-
-// AF10B0
-s32 NativeParticleResources_GetVertexDescriptor(Object_62* self) {
-    return self->field_1C;
-}
-
-// AF1120
-s32 NativeParticleResources_GetSecondaryMaterial(Object_63* self) {
-    return self->field_18;
-}
-
 // ---- functions whose arguments come in registers
 void enter_407A50(Cpu& c) { enterPrivate(c, 1, [&] { return DYN_EdgeHashMap_Find(incoming<DYN*>(c.ecx), incoming<Ref<Object_77>*>(c.eax), incomingArgument<Ref<Object_77>*>(c, 0)); }); }
 void enter_407AF0(Cpu& c) { enterPrivate(c, 0, [&] { return DYN_EdgeHashMap_FindOrInsert(incoming<DYN*>(c.ebx), incoming<Object_78*>(c.edi)); }); }
@@ -787,9 +772,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_SetState), "lanec_scene", "BotTaskLevelBomb_SetState", GAME_MEMBER(BotTaskLevelBomb_SetState)},
     {EXE_ROW(fn::scene::STL_SoundSampleTree_AllocateNode), "lanec_scene", "STL_SoundSampleTree_AllocateNode", GAME_STDCALL(STL_SoundSampleTree_AllocateNode)},
     {EXE_ROW(fn::effects::BSP_ParticleManagerPointers_RemoveSwapLast), "lanec_scene", "ParticleManagerPointers_RemoveSwapLast", GAME_MEMBER(ParticleManagerPointers_RemoveSwapLast)},
-    {EXE_ROW(fn::files::BSP_NativeParticleResources_GetIndexStream), "lanec_scene", "NativeParticleResources_GetIndexStream", GAME_MEMBER(NativeParticleResources_GetIndexStream)},
-    {EXE_ROW(fn::render::BSP_NativeParticleResources_GetVertexDescriptor), "lanec_scene", "NativeParticleResources_GetVertexDescriptor", GAME_MEMBER(NativeParticleResources_GetVertexDescriptor)},
-    {EXE_ROW(fn::render::BSP_NativeParticleResources_GetSecondaryMaterial), "lanec_scene", "NativeParticleResources_GetSecondaryMaterial", GAME_MEMBER(NativeParticleResources_GetSecondaryMaterial)},
 };
 extern "C" const x32::Fn k3a_0043F8E0 = GAME_MEMBER(function_43F8E0); extern "C" void k3_0043F8E0(x32::Cpu& c) { k3a_0043F8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00553300 = GAME_MEMBER(STL_allocator_allocate); extern "C" void k3_00553300(x32::Cpu& c) { k3a_00553300(c); }   // K3 direct target
@@ -804,9 +786,6 @@ extern "C" const x32::Fn k3a_00954F90 = GAME_MEMBER(function_954F90); extern "C"
 extern "C" const x32::Fn k3a_009B7A80 = GAME_MEMBER(BotStateLevelBombPrepare_IsWaiting); extern "C" void k3_009B7A80(x32::Cpu& c) { k3a_009B7A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B84A0 = GAME_MEMBER(BotTaskLevelBomb_SetState); extern "C" void k3_009B84A0(x32::Cpu& c) { k3a_009B84A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF0A60 = GAME_MEMBER(ParticleManagerPointers_RemoveSwapLast); extern "C" void k3_00AF0A60(x32::Cpu& c) { k3a_00AF0A60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AF10A0 = GAME_MEMBER(NativeParticleResources_GetIndexStream); extern "C" void k3_00AF10A0(x32::Cpu& c) { k3a_00AF10A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AF10B0 = GAME_MEMBER(NativeParticleResources_GetVertexDescriptor); extern "C" void k3_00AF10B0(x32::Cpu& c) { k3a_00AF10B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AF1120 = GAME_MEMBER(NativeParticleResources_GetSecondaryMaterial); extern "C" void k3_00AF1120(x32::Cpu& c) { k3a_00AF1120(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

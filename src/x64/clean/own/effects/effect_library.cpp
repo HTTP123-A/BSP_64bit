@@ -108,7 +108,8 @@ void destroyEffectKind(EffectKind* kind) {
     tellUnused(kind->number);
     kind->table = exe::vtable::EffectKind;
     auto& all = call<EffectKinds*>(exe::fn::effects::effectKinds, 0)->kinds;
-    if (auto* found = all.find(kind->number, ByNumber()); found != all.endNode()) all.erase(found);
+    // 870D00: equal_range, then erase(first) alone; when the number is not there, the first kind behind it goes (the exe throws at the end)
+    all.erase(all.lowerBound(kind->number, ByNumber()));
     kind->name.destroy();
     kind->parts.resize(0);
     release(kind->parts.items.get());
@@ -181,9 +182,23 @@ struct LoadedFile {
         raw.date = date;
         raw.object = object;
     }
-    void destroy() {
-        names.clear();
-        release(names.head.get());
+    void construct() {                                                    // as 870B30 builds the new ones: all empty
+        path.construct();
+        names.construct();
+        date = {};
+        object.address = 0;
+    }
+    void assign(const LoadedFile& from) {                                 // 870C10
+        path.assign(from.path);
+        if (&names != &from.names) {
+            names.clear();
+            for (const String& name : from.names) names.append(name);
+        }
+        date = from.date;
+        object = from.object;
+    }
+    void destroy() {                                                      // 86FCF0: the names first, then the path
+        names.destroy();
         path.destroy();
     }
     bool isKnownAs(const String& name) const {
@@ -195,17 +210,29 @@ struct LoadedFile {
 static_assert(sizeof(LoadedFile) == 0x2C);
 FIELD_AT(LoadedFile, names, 8); FIELD_AT(LoadedFile, date, 0x14); FIELD_AT(LoadedFile, object, 0x28);
 using LoadedFileArray = Array<LoadedFile>;
-void appendFile(LoadedFileArray* files, const LoadedFile* file) {
+// 870000: room for at least 64; the files are copied (86FF50) into the new block, then the old ones end
+void reserveFiles(LoadedFileArray* files, s32 wanted) {
     constexpr s32 kFewest = 64;
-    if (files->count == files->capacity) files->reserve(std::max(2 * files->capacity, kFewest));
+    wanted = std::max(wanted, kFewest);
+    if (files->capacity >= wanted) return;
+    auto* larger = static_cast<LoadedFile*>(allocate(static_cast<u32>(wanted) * sizeof(LoadedFile)));
+    for (s32 i = 0; i < files->count; ++i) call(::game::exe::fn::files::BSP_ParticleResourceRecord_CopyConstruct, larger + i, {&(*files)[i]});
+    for (s32 i = 0; i < files->count; ++i) (*files)[i].destroy();
+    release(files->items.get());
+    setRef(files->items, larger);
+    files->capacity = wanted;
+}
+void appendFile(LoadedFileArray* files, const LoadedFile* file) {        // 870AC0
+    if (files->count == files->capacity) reserveFiles(files, 2 * files->capacity);
     if (LoadedFile* to = files->place(files->count)) call(::game::exe::fn::files::BSP_ParticleResourceRecord_CopyConstruct, to, {file});   // as 870AC0: the game's copy-construct (86FF50)
     ++files->count;
 }
-void resizeFiles(LoadedFileArray* files, s32 wanted) {
-    wanted = std::max(wanted, 0);
-    if (wanted > files->capacity) files->reserve(wanted);
-    for (; files->count < wanted; ++files->count) (*files)[files->count].construct("");
-    while (files->count > wanted) (*files)[--files->count].destroy();
+void resizeFiles(LoadedFileArray* files, s32 wanted) {                    // 870B30
+    if (wanted > files->capacity) reserveFiles(files, wanted);
+    for (s32 i = files->count; i < wanted; ++i)
+        if (LoadedFile* place = files->place(i)) place->construct();
+    while (wanted < files->count) (*files)[--files->count].destroy();
+    files->count = wanted;
 }
 LoadedFile* copyFile(LoadedFile* to, const LoadedFile* from) { from->copyTo(*to); return to; }
 
@@ -238,11 +265,15 @@ struct FileLibrary {                                                      // wha
         file.destroy();
         return object;
     }
-    void clear() {
-        while (files.count > 0) {
+    void clear() {                                                        // 871310: the last one first; the owner may forget more than one
+        while (files.count != 0) {
             callVirtual(this, kForget, {files[files.count - 1].object});
-            if (files.count > 0) files[--files.count].destroy();
+            if (files.count != 0) {
+                files[files.count - 1].destroy();
+                --files.count;
+            }
         }
+        resizeFiles(&files, 0);
     }
 };
 u32 acquireFile(FileLibrary* library, const String* wanted, u32 how, bool isUsed, bool mayLoad) {
@@ -264,17 +295,19 @@ u32 acquireFile(FileLibrary* library, const String* wanted, u32 how, bool isUsed
 void forgetFile(FileLibrary* library, const String* wanted) {
     const SimplePath name(*wanted);
     LoadedFileArray& files = library->files;
-    for (s32 i = 0; i < files.count; ++i) {
+    for (s32 i = 0; i < files.count; ++i) {                               // 8714E0: the last one is copied into its place, then ended
         if (!files[i].isKnownAs(name)) continue;
-        files[i].destroy();
+        LoadedFile& last = files[files.count - 1];
+        if (&files[i] != &last) files[i].assign(last);
+        last.destroy();
         --files.count;
-        if (i != files.count) std::memcpy(static_cast<void*>(&files[i]), &files[files.count], sizeof(LoadedFile));          // the last one takes the place
         return;
     }
 }
 void clearFiles(FileLibrary* library) { library->clear(); }
 void destroyFiles(FileLibrary* library) {
-    library->table = exe::vtable::LoadedFiles;                                   // the owner has cleared it: from here on nobody can end the objects
+    library->table = exe::vtable::LoadedFiles;                                   // 871480: from here on the base class forgets the objects
+    library->clear();
     resizeFiles(&library->files, 0);
     release(library->files.items.get());
 }

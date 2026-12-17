@@ -1,0 +1,142 @@
+// 7CC2D0
+void PlaneControlMode_OnWaterContact(ReconPlaneUnitInstance* self, s32 arg1) {
+    exe::ProjectileShot_SetWaterMode(self, arg1);
+    exe::Plane_OnWaterContact(advance(self, -1836));
+}
+
+// 834820
+void UnitInstance_UpdateBowWave(UnitInstance* self, float x1) {
+    auto* pointEffect_9E8 = self->pointEffect_9E8.get();
+    if (pointEffect_9E8) {
+        auto* object_8 = g_E188A8.get();
+        if (object_8 && object_8->gameWorld_19F0) {
+            if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, object_8);
+            void* p = &self->field_CC;
+            Object_35 local{};
+            auto* transformProjectPoint = exe::Vector3f_TransformProjectPoint(&local.field_8, &self->field_1054, p, 0);
+            if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, transformProjectPoint);
+            exe::Vector3f_TransformProjectPoint(&local.field_20, &self->field_1060, p, 0);
+            auto* gameWorld_19F0 = g_E188A8->gameWorld_19F0.get();
+            local.field_0 = double(local.field_24) - local.field_C;
+            const double sampleWaterHeight = exe::GameWorld_SampleWaterHeight(gameWorld_19F0, local.field_8.field_0, local.field_10);
+            const double value_C = local.field_C;
+            const double value_0 = local.field_0;
+            part<float>(local.field_0, 0) = float((sampleWaterHeight - value_C) / value_0);
+            const double value_02 = local.field_8.field_0;
+            local.field_14 = float(local.field_20.field_0 - value_02);
+            local.field_18 = float(value_0);
+            const double value_10 = local.field_10;
+            local.field_1C = float(local.field_28 - value_10);
+            const double value = part<float>(local.field_0, 0);
+            local.field_8.field_0 = float(local.field_14 * value);
+            local.field_C = float(local.field_18 * value);
+            local.field_10 = float(value * local.field_1C);
+            local.field_2C = float(value_02 + local.field_8.field_0);
+            local.field_30 = float(local.field_C + value_C);
+            local.field_34 = float(value_10 + local.field_10);
+            const double value_24 = local.field_24;
+            const double value_30 = local.field_30;
+            if ((!(value_30 > value_24) || !(value_C > value_30)) && (!(value_24 > value_30) || !(value_30 > value_C))) {
+                const double value2 = float(double(self->field_9F8) + x1);
+                self->field_9F8 = float(value2);
+                if (value2 > 0.800000011920929) {
+                    exe::PointEffect_StopChildren(pointEffect_9E8);
+                    return;
+                }
+            }
+            else {
+                self->field_9F8 = float(0.0);
+            }
+            exe::EffectHandle_RequestStop(pointEffect_9E8);
+            pointEffect_9E8->field_54 = callVirtualFloat(self, 14 /* GetBodyAxisSpeed */);
+            pointEffect_9E8->field_58 = self->field_984;
+            pointEffect_9E8->field_50 = float(1.0 / self->field_538->field_500);
+            exe::PointEffect_SetWorldPoint(pointEffect_9E8, &local.field_2C);
+            auto* worldMatrix = exe::EntityPose_GetWorldMatrix(self);
+            const double value_242 = worldMatrix->field_24;
+            const double value_28 = worldMatrix->field_28;
+            pointEffect_9E8->field_68 = worldMatrix->field_20;
+            pointEffect_9E8->field_6C = float(value_242);
+            pointEffect_9E8->field_70 = float(value_28);
+            pointEffect_9E8->field_2C = 0;
+            auto* child_538 = self->field_538.get();
+            const double value_A8 = child_538->field_A8;
+            const double value_A0 = child_538->field_A0;
+            pointEffect_9E8->field_74 = child_538->field_A4;
+            pointEffect_9E8->field_78 = float(value_A8);
+            pointEffect_9E8->field_7C = float(value_A0);
+        }
+    }
+}
+
+// 7CC2D0
+void PlaneControlMode_OnWaterContact(ReconPlaneUnitInstance* self, s32 arg1) {
+    exe::ProjectileShot_SetWaterMode(self, arg1);
+    exe::Plane_OnWaterContact(advance(self, -1836));
+}
+
+// 834820
+void UnitInstance_UpdateBowWave(UnitInstance* self, float x1) {
+    auto* pointEffect_9E8 = self->pointEffect_9E8.get();
+    if (pointEffect_9E8) {
+        auto* object_8 = g_E188A8.get();
+        if (object_8 && object_8->gameWorld_19F0) {
+            if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, object_8);
+            void* p = &self->field_CC;
+            Object_35 local{};
+            auto* transformProjectPoint = exe::Vector3f_TransformProjectPoint(&local.field_8, &self->field_1054, p, 0);
+            if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, transformProjectPoint);
+            exe::Vector3f_TransformProjectPoint(&local.field_20, &self->field_1060, p, 0);
+            auto* gameWorld_19F0 = g_E188A8->gameWorld_19F0.get();
+            local.field_0 = double(local.field_24) - local.field_C;
+            const double sampleWaterHeight = exe::GameWorld_SampleWaterHeight(gameWorld_19F0, local.field_8.field_0, local.field_10);
+            const double value_C = local.field_C;
+            const double value_0 = local.field_0;
+            part<float>(local.field_0, 0) = float((sampleWaterHeight - value_C) / value_0);
+            const double value_02 = local.field_8.field_0;
+            local.field_14 = float(local.field_20.field_0 - value_02);
+            local.field_18 = float(value_0);
+            const double value_10 = local.field_10;
+            local.field_1C = float(local.field_28 - value_10);
+            const double value = part<float>(local.field_0, 0);
+            local.field_8.field_0 = float(local.field_14 * value);
+            local.field_C = float(local.field_18 * value);
+            local.field_10 = float(value * local.field_1C);
+            local.field_2C = float(value_02 + local.field_8.field_0);
+            local.field_30 = float(local.field_C + value_C);
+            local.field_34 = float(value_10 + local.field_10);
+            const double value_24 = local.field_24;
+            const double value_30 = local.field_30;
+            if ((!(value_30 > value_24) || !(value_C > value_30)) && (!(value_24 > value_30) || !(value_30 > value_C))) {
+                const double value2 = float(double(self->field_9F8) + x1);
+                self->field_9F8 = float(value2);
+                if (value2 > 0.800000011920929) {
+                    exe::PointEffect_StopChildren(pointEffect_9E8);
+                    return;
+                }
+            }
+            else {
+                self->field_9F8 = float(0.0);
+            }
+            exe::EffectHandle_RequestStop(pointEffect_9E8);
+            pointEffect_9E8->field_54 = callVirtualFloat(self, 14 /* GetBodyAxisSpeed */);
+            pointEffect_9E8->field_58 = self->field_984;
+            pointEffect_9E8->field_50 = float(1.0 / self->field_538->field_500);
+            exe::PointEffect_SetWorldPoint(pointEffect_9E8, &local.field_2C);
+            auto* worldMatrix = exe::EntityPose_GetWorldMatrix(self);
+            const double value_242 = worldMatrix->field_24;
+            const double value_28 = worldMatrix->field_28;
+            pointEffect_9E8->field_68 = worldMatrix->field_20;
+            pointEffect_9E8->field_6C = float(value_242);
+            pointEffect_9E8->field_70 = float(value_28);
+            pointEffect_9E8->field_2C = 0;
+            auto* child_538 = self->field_538.get();
+            const double value_A8 = child_538->field_A8;
+            const double value_A0 = child_538->field_A0;
+            pointEffect_9E8->field_74 = child_538->field_A4;
+            pointEffect_9E8->field_78 = float(value_A8);
+            pointEffect_9E8->field_7C = float(value_A0);
+        }
+    }
+}
+

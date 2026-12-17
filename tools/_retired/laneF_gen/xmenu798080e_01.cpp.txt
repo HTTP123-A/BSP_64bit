@@ -1,0 +1,50 @@
+// 79A190
+void MovieCameraTrack_Destruct(MovieCameraTrack* self) {
+    self->field_0 = kTable_MovieCameraTrack;
+    self->field_74 = 0;
+    auto* child_0 = self->field_68.field_4->field_0.get();
+    auto* object = &self->field_68;
+    for (;;) {
+        auto* child_4 = object->field_4.get();
+        if (child_0 == child_4) {
+            exe::function_796800(object);
+            return;
+        }
+        auto* child_8 = child_0->field_8.get();
+        if (child_8) callVirtual(child_8, 0, {1});
+        child_0->field_8.address = 0;
+        if (child_0 != object->field_4.get() || child_0 != object->field_4.get()) {
+            (*child_0->field_4.get()).address = child_0->field_0.address;
+            child_0->field_0->field_4.address = child_0->field_4.address;
+            exe::free(child_0);
+            --object->field_8;
+        }
+        child_0 = object->field_4->field_0.get();
+    }
+}
+
+// 79A190
+void MovieCameraTrack_Destruct(MovieCameraTrack* self) {
+    self->field_0 = kTable_MovieCameraTrack;
+    self->field_74 = 0;
+    auto* child_0 = self->field_68.field_4->field_0.get();
+    auto* object = &self->field_68;
+    for (;;) {
+        auto* child_4 = object->field_4.get();
+        if (child_0 == child_4) {
+            exe::function_796800(object);
+            return;
+        }
+        auto* child_8 = child_0->field_8.get();
+        if (child_8) callVirtual(child_8, 0, {1});
+        child_0->field_8.address = 0;
+        if (child_0 != object->field_4.get() || child_0 != object->field_4.get()) {
+            (*child_0->field_4.get()).address = child_0->field_0.address;
+            child_0->field_0->field_4.address = child_0->field_4.address;
+            exe::free(child_0);
+            --object->field_8;
+        }
+        child_0 = object->field_4->field_0.get();
+    }
+}
+

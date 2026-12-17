@@ -172,11 +172,6 @@ s32 STL_Tree_BuyNode(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return allocate2;
 }
 
-// 4C9C90
-void Trace_MessageStub() {
-
-}
-
 // 664120
 bool STL_Vector_Buy(Object_7* self, Bad_alloc_std* bad_alloc_std) {
     self->field_4 = 0;
@@ -341,7 +336,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_PanelSequenceSlotVector_Resize_00450210), "lanec_menu", "STL_PanelSequenceSlotVector_Resize", GAME_MEMBER(STL_PanelSequenceSlotVector_Resize)},
     {EXE_ROW(fn::other::STL_Tree_ConstructNode_00478B30), "lanec_menu", "STL_Tree_ConstructNode", GAME_MEMBER(STL_Tree_ConstructNode)},
     {EXE_ROW(fn::menu::STL_Tree_BuyNode_478BF0), "lanec_menu", "STL_Tree_BuyNode", GAME_STDCALL(STL_Tree_BuyNode)},
-    {EXE_ROW(fn::other::BSP_Trace_MessageStub), "lanec_menu", "Trace_MessageStub", GAME_STDCALL(Trace_MessageStub)},
     {EXE_ROW(fn::other::STL_Vector_Buy_00664120), "lanec_menu", "STL_Vector_Buy", GAME_MEMBER(STL_Vector_Buy)},
     {EXE_ROW(fn::ai::BSP_ObserverMember_SetTarget_006f34f0), "lanec_menu", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
     {EXE_ROW(fn::planes::fn_71BDC0), "lanec_menu", "function_71BDC0", GAME_STDCALL(function_71BDC0)},
@@ -365,7 +359,6 @@ extern "C" const x32::Fn k3a_00478B30 = GAME_MEMBER(STL_Tree_ConstructNode); ext
 extern "C" const x32::Fn k3a_0044E9B0 = GAME_STDCALL(STL_PanelSequenceSlotRange_Destroy); extern "C" void k3_0044E9B0(x32::Cpu& c) { k3a_0044E9B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0044F6F0 = GAME_MEMBER(STL_PanelSequenceSlotVector_InsertN); extern "C" void k3_0044F6F0(x32::Cpu& c) { k3a_0044F6F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00450210 = GAME_MEMBER(STL_PanelSequenceSlotVector_Resize); extern "C" void k3_00450210(x32::Cpu& c) { k3a_00450210(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004C9C90 = GAME_STDCALL(Trace_MessageStub); extern "C" void k3_004C9C90(x32::Cpu& c) { k3a_004C9C90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00664120 = GAME_MEMBER(STL_Vector_Buy); extern "C" void k3_00664120(x32::Cpu& c) { k3a_00664120(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006F34F0 = GAME_MEMBER(ObserverMember_SetTarget); extern "C" void k3_006F34F0(x32::Cpu& c) { k3a_006F34F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008DB6A0 = GAME_STDCALL(STL_List_BuyNode4); extern "C" void k3_008DB6A0(x32::Cpu& c) { k3a_008DB6A0(c); }   // K3 direct target

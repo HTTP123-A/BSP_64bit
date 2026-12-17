@@ -1,0 +1,75 @@
+// 95D400
+void Unit_ReleaseEffects(DummyTargetVehicle* self) {
+    auto* pointEffect_670 = self->pointEffect_670.get();
+    if (pointEffect_670) {
+        exe::PointEffect_StopChildren(pointEffect_670);
+        pointEffect_670->field_9 = 1;
+        auto* pointEffect_6702 = self->pointEffect_670.get();
+        if (pointEffect_6702) {
+            letGo(pointEffect_6702);
+            self->pointEffect_670.address = 0;
+        }
+        self->pointEffect_670.address = 0;
+    }
+    s32 local2[17]{};
+    *local2 = 0;
+    Object_4 local{};
+    std::memcpy(&local, local2, 68u);
+    auto* object = &self->field_660;
+    const s32 value_0 = local.field_0;
+    const s32 value_4 = local.field_4;
+    const s32 value_8 = local.field_8;
+    const s32 value_C = local.field_C;
+    const s32 value_10 = local.field_10;
+    const s32 value_14 = local.field_14;
+    const s32 value_18 = local.field_18;
+    const s32 value_1C = local.field_1C;
+    const s32 value_20 = local.field_20;
+    const s32 value_24 = local.field_24;
+    const s32 value_28 = local.field_28;
+    const s32 value_2C = local.field_2C;
+    const s32 value_30 = local.field_30;
+    const s32 value_34 = local.field_34;
+    const s32 value_38 = local.field_38;
+    const s32 value_3C = local.field_3C;
+    const s32 value_40 = local.field_40;
+    exe::function_95BE70(object, 0, value_0, value_4, value_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_3C, value_40);
+    exe::UnitInstance_ReleaseDamageStateInstance(self);
+}
+
+// 95BE70
+u32 function_95BE70(Object_1* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17, s32 arg18) {
+    Object_2& local = argumentObject<Object_2>(2);
+    const s32 value_4 = self->field_4;
+    u32 value{};
+    if (value_4 == 0) {
+        value = 0u;
+    }
+    else {
+        const u32 value2 = (self->field_8 - value_4) / 68;
+        value = value2;
+    }
+    if (value < arg1) {
+        s32 value3{};
+        if (value_4 == 0) {
+            value3 = 0;
+        }
+        else {
+            const s32 value4 = (self->field_8 - value_4) / 68;
+            value3 = value4;
+        }
+        const s32 value_8 = self->field_8;
+        return exe::function_95B130(self, self, value_8, s32(arg1) - value3, &local);
+    }
+    if (value_4 == 0) return value;
+    const s32 value_82 = self->field_8;
+    const u32 value5 = (value_82 - value_4) / 68;
+    const u32 value6 = value5;
+    if (arg1 >= value6) return value6;
+    const s32 value_42 = self->field_4;
+    const s32 value7 = value_42 + s32(arg1 * 68);
+    local.field_4 = value_42;
+    const u32 result = exe::function_958F10(self, &local, self, value7, self, value_82);
+    return result;
+}
+

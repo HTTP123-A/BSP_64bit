@@ -1,0 +1,31 @@
+// A41210
+s32 MNetworkClientXLive_Slot8_AdjustorThunk(MNetworkClientXLive* self, s32 arg1, s32 arg2, s32 arg3) {
+    return exe::MNetwork_ReceivePacket(advance(self, -200), arg1, arg2, arg3);
+}
+
+// A41210
+s32 MNetworkClientXLive_Slot8_AdjustorThunk(MNetworkClientXLive* self, s32 arg1, s32 arg2, s32 arg3) {
+    return exe::MNetwork_ReceivePacket(advance(self, -200), arg1, arg2, arg3);
+}
+
+// A409F0
+void XLiveSystem_Pump(XLiveSystem* self) {
+    exe::XenonSystemManager_DrainNotifications(self);
+    exe::XLiveSystem_PumpSigninUi(self);
+    u32 local[4]{};
+    callVirtual(g_1090AB0.get(), 8, {local});
+    if (self->field_12C == 7) exe::XLiveSystem_UploadStorage(self);
+    if (self->field_12C == 3) exe::XLiveSystem_DownloadStorage(self);
+    exe::XLiveSystem_PumpAchievements(self, 0);
+    auto* result = callVirtual<Object_3*>(g_1090AB0.get(), 8, {local});
+    const float x = float(double(std::int64_t(result->field_0)) / double(std::int64_t(result->field_8)));
+    if (g_E0E3EC != 0) g_F8ABFC = x;
+    g_E0E3EC = 0;
+    if (!(x - g_F8ABFC > 2.0f)) return;
+    bool yes = self->field_8C != 0;
+    if (self->field_119 != 0 && self->field_11C == 0) yes = false;
+    const s32 value_20 = self->field_20;
+    if (value_20 != 0 && yes) call(u32(value_20), 0);
+    g_F8ABFC = x;
+}
+

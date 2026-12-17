@@ -1,0 +1,11 @@
+// A40110
+void XenonSystemManager_DrainNotifications(XenonSystemManager* self) {
+    if (self->listener == 0xFFFFFFFF) self->listener = exe::XNotifyCreateListener(0x2F, 0);
+    exe::XLiveManager_PollSigninDebounce_Provisional(self);
+    u32 notice{}, value{};
+    while (exe::XNotifyGetNext(self->listener, 0, &notice, &value)) {
+        exe::log(kText_NotifyGet, notice, value);
+        handle(self, notice, value);
+    }
+}
+

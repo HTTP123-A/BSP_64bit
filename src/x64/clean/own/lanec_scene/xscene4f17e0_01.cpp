@@ -119,11 +119,6 @@ void MainMenu_ListboxListenerNoOp0C(u32, u32, u32) {
 
 }
 
-// 4F8F30
-void GuiListboxListener_Empty10(u32, u32) {
-
-}
-
 // 4F9190
 void function_4F9190(u32) {
 
@@ -173,7 +168,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_4F8950), "lanec_scene", "function_4F8950", GAME_STDCALL(function_4F8950)},
     {EXE_ROW(fn::scene::function_4F8B40), "lanec_scene", "function_4F8B40", GAME_STDCALL(function_4F8B40)},
     {EXE_ROW(fn::scene::MainMenu_ListboxListenerNoOp0C), "lanec_scene", "MainMenu_ListboxListenerNoOp0C", GAME_STDCALL(MainMenu_ListboxListenerNoOp0C)},
-    {EXE_ROW(fn::scene::GuiListboxListener_Empty10), "lanec_scene", "GuiListboxListener_Empty10", GAME_STDCALL(GuiListboxListener_Empty10)},
     {EXE_ROW(fn::scene::function_4F9190), "lanec_scene", "function_4F9190", GAME_STDCALL(function_4F9190)},
     {EXE_ROW(fn::scene::GuiWidgetListener_Empty00), "lanec_scene", "GuiWidgetListener_Empty00", GAME_STDCALL(GuiWidgetListener_Empty00)},
     {EXE_ROW(fn::scene::GuiWidgetListener_Empty04), "lanec_scene", "GuiWidgetListener_Empty04", GAME_STDCALL(GuiWidgetListener_Empty04)},

@@ -17,7 +17,7 @@ void __fastcall f941C20(u32 centre, u32 dir, float len, u32 origin, float radius
     memset(reinterpret_cast<void*>(mask + lo), 0, static_cast<u32>(hi - lo + 1));
 }
 const Row kRows[] = {
-    {::game::exe::fn::models::BSP_LuaSpawn_ClearMaskInSphere, 7, {0x8B, 0x44, 0x24, 0x08, 0xD9, 0x41, 0x04}, &f941C20, &n_f941C20, "LuaSpawn_ClearMaskInSphere"},
+    {::game::exe::fn::models::BSP_LuaSpawn_ClearMaskInSphere, 7, {0x8B, 0x44, 0x24, 0x08, 0xD9, 0x41, 0x04}, B8_ENTRY(f941C20), &n_f941C20, "LuaSpawn_ClearMaskInSphere"},
 };
 }
 const Table b8::kFixedRows = {kRows, sizeof kRows / sizeof *kRows};

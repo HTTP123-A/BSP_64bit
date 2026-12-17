@@ -1,0 +1,30 @@
+// 9DAF60
+void ShipAiLand_DebugDraw(ShipAi* self, u32, u32) {
+    if (!(g_F8A700 & 1)) {
+        global<u32>(game::exe::var::data::data_F8A700) |= 1;
+        g_F8A6F0 = 1.0f;
+        g_F8A6F4 = 1.0f;
+        g_F8A6F8 = 0.0f;
+        g_F8A6FC = 1.0f;
+    }
+    auto* child_4 = self->field_4.get();
+    auto* entityPose_AA8 = child_4->entityPose_AA8.get();
+    if (entityPose_AA8->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_AA8, child_4);
+    exe::DebugDraw_ArrowRgbaFloatsOneColour(&entityPose_AA8->field_FC, &self->deadline15c, global<s32>(game::exe::var::data::data_F8A6F0), global<s32>(game::exe::var::data::data_F8A6F4), global<s32>(game::exe::var::data::data_F8A6F8), global<s32>(game::exe::var::data::data_F8A6FC));
+}
+
+// 9DAF60
+void ShipAiLand_DebugDraw(ShipAi* self, u32, u32) {
+    if (!(g_F8A700 & 1)) {
+        global<u32>(game::exe::var::data::data_F8A700) |= 1;
+        g_F8A6F0 = 1.0f;
+        g_F8A6F4 = 1.0f;
+        g_F8A6F8 = 0.0f;
+        g_F8A6FC = 1.0f;
+    }
+    auto* child_4 = self->field_4.get();
+    auto* entityPose_AA8 = child_4->entityPose_AA8.get();
+    if (entityPose_AA8->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_AA8, child_4);
+    exe::DebugDraw_ArrowRgbaFloatsOneColour(&entityPose_AA8->field_FC, &self->deadline15c, global<s32>(game::exe::var::data::data_F8A6F0), global<s32>(game::exe::var::data::data_F8A6F4), global<s32>(game::exe::var::data::data_F8A6F8), global<s32>(game::exe::var::data::data_F8A6FC));
+}
+

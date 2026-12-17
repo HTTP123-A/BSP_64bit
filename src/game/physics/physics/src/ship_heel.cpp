@@ -38,7 +38,7 @@ inline float minf(float a, float b) { return a < b ? a : b; }
 inline float maxf(float a, float b) { return a > b ? a : b; }
 inline float clampf(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
 inline float lerpf(float a, float b, float t) { return a + (b - a) * t; }
-inline bool finitef(float x) { return x == x && x - x == 0.0f; }
+inline bool heelFinite(float x) { return x == x && x - x == 0.0f; }
 
 constexpr float kPi = 3.14159265f;
 constexpr float kG = 9.81f;
@@ -234,7 +234,7 @@ extern "C" int bsps_heel(const BspsHydroIn* in, const BspsHeelIn* h, const BspsH
 
     // ---- mo-men quanh truc toi
     float I = 0.0f;
-    if (h->inv_inertia[2] > 0.0f && finitef(h->inv_inertia[2])) I = 1.0f / h->inv_inertia[2];
+    if (h->inv_inertia[2] > 0.0f && heelFinite(h->inv_inertia[2])) I = 1.0f / h->inv_inertia[2];
     else I = (in->mass * (B * B + D * D)) / 12.0f;
     const float sFf = (1.0f - fsub) * sEq;
     const float sFb = (fsub * I) * (wn * wn) + p->fb * sFf;
@@ -249,7 +249,7 @@ extern "C" int bsps_heel(const BspsHydroIn* in, const BspsHeelIn* h, const BspsH
     st->t_roll = tRoll;
     o->phi_ss = phiSs; o->phi_c = st->phi_c; o->phi_meas = phiMeas;
     o->a_lat = a; o->f_sub = fsub; o->s_eq = sEq; o->ht = ht;
-    if (!finitef(tq) || !finitef(st->phi_c)) {     // du lieu hong: khong ap, lan sau bat dau lai
+    if (!heelFinite(tq) || !heelFinite(st->phi_c)) {     // du lieu hong: khong ap, lan sau bat dau lai
         st->valid = 0;
         return 1;
     }

@@ -1,0 +1,9 @@
+// 737D60
+void XLiveApplication_ApplyProfileName() {
+    String string{};
+    exe::NativeString_Assign(&string, exe::XenonSystemManager_GetSelectedUsername(g_F8ABE8));
+    exe::PlayerProfile_SetDisplayName(g_E188A8 + 1616, &string);
+    exe::PlayerProfile_SetName(g_E188A8 + 1616, &string);
+    string.destroy();
+}
+

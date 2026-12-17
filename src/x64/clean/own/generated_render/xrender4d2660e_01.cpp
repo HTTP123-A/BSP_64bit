@@ -1,6 +1,7 @@
 // xrender4d2660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrender4d2660e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrender4d2660e {
@@ -307,131 +308,650 @@ void SceneRecord_ReadAnimatedTextureFrames(SceneRecord* self, Object_17* object)
 }
 
 // 4ED910
-void SceneFile_ApplyTerrainTextureHeader(SceneFile* self) {
-    String string4{};
-    string4.length = addressOf(self);
-    String string{};
-    string.construct(pointer<char>(kText_ReflectionCubeMap));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_B98);
-    string.destroy();
-    string.construct(pointer<char>(kText_CloudShadowMap));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BA8);
-    string.destroy();
-    string.construct(pointer<char>(kText_DiffAtlas_A));
-    void* p = &self->field_BC4;
-    exe::WorldParameterTable_SetString(g_F8D434, &string, p);
-    string.destroy();
-    string.construct(pointer<char>(kText_DiffAtlas_B));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, p);
-    string.destroy();
-    string.construct(pointer<char>(kText_NormAtlas));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BCC);
-    string.destroy();
-    string.construct(pointer<char>(kText_MaskTexture));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BD4);
-    string.destroy();
-    string.construct(pointer<char>(kText_NoiseTexture));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BDC);
-    string.destroy();
-    string.construct(pointer<char>(kText_TerrainLUT));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, game::exe::var::data::data_E18990);
-    string.destroy();
-    string.construct(pointer<char>(kText_StaticShadowTexture));
-    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BE4);
-    string.destroy();
-    callVirtual(g_F8D394.get(), 72);
-    auto* object = &self->field_D5C;
-    s32 value = 0;
-    do {
-        if (!object->field_0) {
-            auto* p2 = &object->field_4;
-            if (object->field_4 != 0) {
-                auto* acquireByName = exe::SoundSampleCache_AcquireByName(g_F8BBE8, &string, p2);
-                auto* acquireByName2 = (*acquireByName).get();
-                auto* child_0 = object->field_0.get();
-                if (child_0 != acquireByName2) {
-                    object->field_0.address = addressOf(acquireByName2);
-                    hold(acquireByName2);
-                    if (child_0 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_0->field_4}) == 0) callVirtual(child_0, 0);
-                }
-                SceneFile* length2 = pointer<SceneFile>(string.length);
-                if (length2) {
-                    letGo(length2);
-                    string.length = 0;
-                }
-                exe::SoundSystem_SetRetainedChannel(g_F8BBD8, object, value);
-                self = pointer<SceneFile>(string4.length);
-            }
-        }
-        ++value;
-        object = advance(object, 20);
-    } while (value < 3);
-    exe::VFS_ClearAliases(g_109CEEC);
-    string4.length = 0;
-    string4.characters.address = 0;
-    exe::NativeString_Resize(&string4, 0, 1);
-    auto* characters = string4.characters.get();
-    SceneFile* length3 = pointer<SceneFile>(string4.length);
-    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), addressOf(as<Object_12>(length3->items_1)));
-    auto* object2 = &self->field_918;
-    s32 stricmp{};
-    if (object2->field_0 == 0) {
-        stricmp = length3 ? -1 : 0;
-    }
-    else if (!length3) {
-        stricmp = 1;
-    }
-    else {
-        stricmp = exe::stricmp(object2->field_4, characters);
-    }
-    const bool yes = stricmp != 0;
-    if (characters) {
-        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, as<Object_12>(length3->items_1), 1);
-    }
-    if (yes) {
-        struct { LuaStateOwner part; u8 rest[1224]; } luaStateOwner_{};
-        LuaStateOwner& luaStateOwner = luaStateOwner_.part;
-        exe::LuaStateOwner_Construct(&luaStateOwner);
-        exe::LuaStateOwner_Open(&luaStateOwner, 1);
-        exe::LuaStateOwner_RunScriptWithOverrides(&luaStateOwner, object2, 0);
-        char local2[20]{};
-        char local4[17]{};
-        exe::LuaObject_Destruct(local4, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaStateOwner, local4), local2, kText_Files));
-        char local[20]{};
-        const bool isNil = exe::LuaObject_IsNil(exe::LuaObject_GetByIndex(local2, local, 1));
-        auto* destruct = exe::LuaObject_Destruct(local, isNil);
-        String string2{};
-        String string3{};
-        char local3[20]{};
-        char local5[20]{};
-        if (!isNil) {
-            s32 value2 = 1;
-            bool isNil2{};
-            do {
-                exe::LuaObject_GetByIndex(local2, local3, value2);
-                const s32 string5 = exe::LuaObject_GetString(exe::LuaObject_GetByName(local3, local, kText_name));
-                string3.construct(pointer<char>(string5));
-                auto* characters2 = string3.characters.get();
-                exe::LuaObject_Destruct(local, characters2);
-                const s32 string6 = exe::LuaObject_GetString(exe::LuaObject_GetByName(local3, local5, kText_newname));
-                string2.construct(pointer<char>(string6));
-                auto* characters3 = string2.characters.get();
-                exe::LuaObject_Destruct(local5, characters3);
-                auto* addAlias = exe::VFS_AddAlias(g_109CEEC, &string3, &string2);
-                string2.destroy();
-                string3.destroy();
-                exe::LuaObject_Destruct(local3, addAlias);
-                ++value2;
-                isNil2 = exe::LuaObject_IsNil(exe::LuaObject_GetByIndex(local2, local, value2));
-                destruct = exe::LuaObject_Destruct(local, isNil2);
-            } while (!isNil2);
-        }
-        exe::LuaObject_Destruct(local2, destruct);
-        exe::LuaStateOwner_Close(&luaStateOwner);
-    }
-    exe::FoliageSystem_RefreshBushTextures(g_F8C210);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_4ED910(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    bool carry = false, zero = false;
+    push(c, ebp);
+    ebp = esp;
+    esp &= 0xFFFFFFF8u;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::SceneFile_ApplyTerrainTextureHeader);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x554u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    edi = ecx;
+    push(c, 1);
+    ebx = 0;
+    push(c, 0x11u);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x34) = edi;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x42);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4ED970;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::ReflectionCubeMap);  // "ReflectionCubeMap"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x5D);  // _memcpy
+    esp += 0xCu;
+at4ED970:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    edx = edi + 0xB98;
+    push(c, edx);
+    eax = esp + 0x18;
+    push(c, eax);
+    memory<u32>(esp + 0x574) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x7E);  // WorldParameterTable_SetString
+    ecx = memory<u32>(esp + 0x18);
+    ebp |= 0xFFFFFFFFu;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4ED9B7;
+    eax = memory<u32>(esp + 0x14);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0xA0);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0xA7);  // SizedStoragePool_ReturnBlock
+at4ED9B7:
+    push(c, 1);
+    push(c, 0xEu);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0xBC);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4ED9EA;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::CloudShadowMap);  // "CloudShadowMap"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0xD7);  // _memcpy
+    esp += 0xCu;
+at4ED9EA:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    edx = edi + 0xBA8;
+    push(c, edx);
+    eax = esp + 0x18;
+    push(c, eax);
+    memory<u32>(esp + 0x574) = 1;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0xFC);  // WorldParameterTable_SetString
+    eax = memory<u32>(esp + 0x18);
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDA32;
+    ecx = memory<u32>(esp + 0x14);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x11B);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x122);  // SizedStoragePool_ReturnBlock
+at4EDA32:
+    push(c, 1);
+    push(c, 0xBu);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x137);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4EDA65;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::DiffAtlas_A);  // "DiffAtlas_A"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x152);  // _memcpy
+    esp += 0xCu;
+at4EDA65:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    esi = edi + 0xBC4;
+    push(c, esi);
+    edx = esp + 0x18;
+    push(c, edx);
+    memory<u32>(esp + 0x574) = 2;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x177);  // WorldParameterTable_SetString
+    eax = memory<u32>(esp + 0x18);
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDAAD;
+    ecx = memory<u32>(esp + 0x14);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x196);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x19D);  // SizedStoragePool_ReturnBlock
+at4EDAAD:
+    push(c, 1);
+    push(c, 0xBu);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x1B2);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4EDAE0;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::DiffAtlas_B);  // "DiffAtlas_B"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x1CD);  // _memcpy
+    esp += 0xCu;
+at4EDAE0:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    push(c, esi);
+    edx = esp + 0x18;
+    push(c, edx);
+    memory<u32>(esp + 0x574) = 3;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x1EC);  // WorldParameterTable_SetString
+    eax = memory<u32>(esp + 0x18);
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDB22;
+    ecx = memory<u32>(esp + 0x14);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x20B);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x212);  // SizedStoragePool_ReturnBlock
+at4EDB22:
+    push(c, 1);
+    push(c, 9);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x227);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4EDB55;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::NormAtlas);  // "NormAtlas"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x242);  // _memcpy
+    esp += 0xCu;
+at4EDB55:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    edx = edi + 0xBCC;
+    push(c, edx);
+    eax = esp + 0x18;
+    push(c, eax);
+    memory<u32>(esp + 0x574) = 4;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x267);  // WorldParameterTable_SetString
+    ecx = memory<u32>(esp + 0x18);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDB9D;
+    eax = memory<u32>(esp + 0x14);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x286);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x28D);  // SizedStoragePool_ReturnBlock
+at4EDB9D:
+    push(c, 1);
+    push(c, 0xBu);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x2A2);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4EDBD0;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::MaskTexture);  // "MaskTexture"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x2BD);  // _memcpy
+    esp += 0xCu;
+at4EDBD0:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    edx = edi + 0xBD4;
+    push(c, edx);
+    eax = esp + 0x18;
+    push(c, eax);
+    memory<u32>(esp + 0x574) = 5;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x2E2);  // WorldParameterTable_SetString
+    ecx = memory<u32>(esp + 0x18);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDC18;
+    eax = memory<u32>(esp + 0x14);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x301);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x308);  // SizedStoragePool_ReturnBlock
+at4EDC18:
+    push(c, 1);
+    push(c, 0xCu);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x31D);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4EDC4B;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::NoiseTexture);  // "NoiseTexture"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x338);  // _memcpy
+    esp += 0xCu;
+at4EDC4B:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    edx = edi + 0xBDC;
+    push(c, edx);
+    eax = esp + 0x18;
+    push(c, eax);
+    memory<u32>(esp + 0x574) = 6;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x35D);  // WorldParameterTable_SetString
+    ecx = memory<u32>(esp + 0x18);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDC93;
+    eax = memory<u32>(esp + 0x14);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x37C);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x383);  // SizedStoragePool_ReturnBlock
+at4EDC93:
+    push(c, 1);
+    push(c, 0xAu);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x398);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4EDCC6;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::TerrainLUT);  // "TerrainLUT"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x3B3);  // _memcpy
+    esp += 0xCu;
+at4EDCC6:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    push(c, game::exe::var::data::data_E18990);
+    edx = esp + 0x18;
+    push(c, edx);
+    memory<u32>(esp + 0x574) = 7;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x3D6);  // WorldParameterTable_SetString
+    ecx = memory<u32>(esp + 0x18);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDD0C;
+    eax = memory<u32>(esp + 0x14);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x3F5);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x3FC);  // SizedStoragePool_ReturnBlock
+at4EDD0C:
+    push(c, 1);
+    push(c, 0x13u);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x411);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at4EDD3F;
+    ecx = memory<u32>(esp + 0x14);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::StaticShadowTexture);  // "StaticShadowTexture"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x42C);  // _memcpy
+    esp += 0xCu;
+at4EDD3F:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    edx = edi + 0xBE4;
+    push(c, edx);
+    eax = esp + 0x18;
+    push(c, eax);
+    memory<u32>(esp + 0x574) = 8;
+    enter(c, esp, game::exe::fn::other::BSP_WorldParameterTable_SetString, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x451);  // WorldParameterTable_SetString
+    ecx = memory<u32>(esp + 0x18);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = ebp;
+    if (zero) goto at4EDD87;
+    eax = memory<u32>(esp + 0x14);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x470);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x477);  // SizedStoragePool_ReturnBlock
+at4EDD87:
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x120);
+    enter(c, esp, eax, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x487);
+    ebp = 0;
+    esi = edi + 0xD5C;
+at4EDDA0:
+    ecx = memory<u32>(esi);
+    { const u32 old = ecx, result = u32(0 - old); ecx = result; carry = old != 0; }
+    ecx = carry ? 0xFFFFFFFFu : 0;
+    if ((ecx & 14781276u /* 0xE18B5C */) != 0) goto at4EDE4C;
+    { const u32 left = memory<u32>(esi + 4), right = ebx, result = u32(left - right); zero = result == 0; }
+    eax = esi + 4;
+    if (zero) goto at4EDE4C;
+    ecx = memory<u32>(game::exe::var::data::soundSamples);
+    push(c, eax);
+    edx = esp + 0x18;
+    push(c, edx);
+    enter(c, esp, game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x4BF);  // SoundSampleCache_AcquireByName
+    eax = memory<u32>(eax);
+    edi = memory<u32>(esi);
+    { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = 9;
+    if (zero) goto at4EDE0C;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi) = eax;
+    if (zero) goto at4EDDF2;
+    eax += 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x4E2);
+at4EDDF2:
+    if (edi == ebx) goto at4EDE0C;
+    eax = edi + 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x4F0);
+    if (eax != 0) goto at4EDE0C;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x4FC);
+at4EDE0C:
+    eax = memory<u32>(esp + 0x14);
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x56C) = 0xFFFFFFFFu;
+    if (zero) goto at4EDE3B;
+    edi = eax;
+    eax += 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x51B);
+    if (eax != 0) goto at4EDE37;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x527);
+at4EDE37:
+    memory<u32>(esp + 0x14) = ebx;
+at4EDE3B:
+    ecx = memory<u32>(game::exe::var::mission::sounds);
+    push(c, ebp);
+    push(c, esi);
+    enter(c, esp, game::exe::fn::sound::BSP_SoundSystem_SetRetainedChannel, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x538);  // SoundSystem_SetRetainedChannel
+    edi = memory<u32>(esp + 0x2C);
+at4EDE4C:
+    ebp += 1;
+    esi += 0x14u;
+    if (s32(ebp) < 3) goto at4EDDA0;
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
+    enter(c, esp, game::exe::fn::files::BSP_VFS_ClearAliases, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x556);  // VFS_ClearAliases
+    push(c, 1);
+    push(c, ebx);
+    ecx = esp + 0x34;
+    memory<u32>(esp + 0x34) = ebx;
+    memory<u32>(esp + 0x38) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x56A);  // NativeString_Resize
+    esi = memory<u32>(esp + 0x30);
+    { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
+    ebp = memory<u32>(esp + 0x2C);
+    if (zero) goto at4EDE98;
+    ecx = ebp + 1;
+    push(c, ecx);
+    push(c, game::exe::var::strings::empty);
+    push(c, esi);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x585);  // _memcpy
+    esp += 0xCu;
+at4EDE98:
+    edi += 0x918u;
+    if (memory<u32>(edi) != ebx) goto at4EDEAA;
+    eax = ebp;
+    { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    goto at4EDEC2;
+at4EDEAA:
+    if (ebp != ebx) goto at4EDEB5;
+    eax = 1;
+    goto at4EDEC2;
+at4EDEB5:
+    edx = memory<u32>(edi + 4);
+    push(c, esi);
+    push(c, edx);
+    enter(c, esp, game::exe::fn::other::stricmp, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x5AF);  // __stricmp
+    esp += 8;
+at4EDEC2:
+    setLow(ebx, (eax != ebx) ? 1 : 0);
+    if (esi == 0) goto at4EDEDE;
+    push(c, 1);
+    eax = ebp + 1;
+    push(c, eax);
+    push(c, esi);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x5C7);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x5CE);  // SizedStoragePool_ReturnBlock
+at4EDEDE:
+    if (u8(ebx) == 0) goto at4EE174;
+    ecx = esp + 0x98;
+    enter(c, esp, game::exe::fn::mission::constructScripts, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x5E2);  // LuaStateOwner_Construct
+    push(c, 1);
+    ecx = esp + 0x9C;
+    memory<u32>(esp + 0x570) = 0xAu;
+    enter(c, esp, game::exe::fn::mission::openScripts, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x5FB);  // LuaStateOwner_Open
+    ebp = 0;
+    push(c, ebp);
+    push(c, edi);
+    ecx = esp + 0xA0;
+    enter(c, esp, game::exe::fn::mission::runFile, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x60B);  // LuaStateOwner_RunScriptWithOverrides
+    eax = esp + 0x70;
+    push(c, eax);
+    ecx = esp + 0x9C;
+    enter(c, esp, game::exe::fn::lua::globals, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x61C);  // LuaStateOwner_GetGlobals
+    push(c, game::exe::var::text::Files);  // "Files"
+    ecx = esp + 0x4C;
+    push(c, ecx);
+    ecx = eax;
+    memory<u8>(esp + 0x574) = u8(0xBu);
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x635);  // LuaObject_GetByName
+    ecx = esp + 0x70;
+    memory<u8>(esp + 0x56C) = u8(0xDu);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x646);  // LuaObject_Destruct
+    push(c, 1);
+    edx = esp + 0x38;
+    push(c, edx);
+    ecx = esp + 0x50;
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x656);  // LuaObject_GetByIndex
+    ecx = eax;
+    memory<u8>(esp + 0x56C) = u8(0xEu);
+    enter(c, esp, game::exe::fn::planes::luaIsNil, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x665);  // LuaObject_IsNil
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    ecx = esp + 0x34;
+    setLow(ebx, (zero) ? 1 : 0);
+    memory<u8>(esp + 0x56C) = u8(0xDu);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x67B);  // LuaObject_Destruct
+    if (u8(ebx) == 0) goto at4EE14C;
+    edi = 1;
+at4EDF98:
+    push(c, edi);
+    eax = esp + 0x60;
+    push(c, eax);
+    ecx = esp + 0x50;
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x697);  // LuaObject_GetByIndex
+    push(c, game::exe::var::text::name);  // "name"
+    ecx = esp + 0x38;
+    push(c, ecx);
+    ecx = esp + 0x64;
+    memory<u8>(esp + 0x574) = u8(0xFu);
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x6B2);  // LuaObject_GetByName
+    ecx = eax;
+    memory<u8>(esp + 0x56C) = u8(0x10u);
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x6C1);  // LuaObject_GetString
+    esi = eax;
+    memory<u32>(esp + 0x24) = ebp;
+    memory<u32>(esp + 0x28) = ebp;
+    edx = eax + 1;
+    edi = edi;
+at4EDFE0:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at4EDFE0;
+    eax -= edx;
+    push(c, 1);
+    push(c, eax);
+    ecx = esp + 0x2C;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x6E7);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x28);
+    if (eax == ebp) goto at4EE011;
+    edx = memory<u32>(esp + 0x24);
+    edx += 1;
+    push(c, edx);
+    push(c, esi);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x6FE);  // _memcpy
+    esp += 0xCu;
+at4EE011:
+    ecx = esp + 0x34;
+    memory<u8>(esp + 0x56C) = u8(0x12u);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x712);  // LuaObject_Destruct
+    push(c, game::exe::var::text::newname);  // "newname"
+    eax = esp + 0x88;
+    push(c, eax);
+    ecx = esp + 0x64;
+    enter(c, esp, game::exe::fn::lua::byName, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x728);  // LuaObject_GetByName
+    ecx = eax;
+    memory<u8>(esp + 0x56C) = u8(0x13u);
+    enter(c, esp, game::exe::fn::lua::text, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x737);  // LuaObject_GetString
+    esi = eax;
+    memory<u32>(esp + 0x1C) = ebp;
+    memory<u32>(esp + 0x20) = ebp;
+    edx = eax + 1;
+at4EE054:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at4EE054;
+    eax -= edx;
+    push(c, 1);
+    push(c, eax);
+    ecx = esp + 0x24;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x75B);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x20);
+    if (eax == ebp) goto at4EE085;
+    ecx = memory<u32>(esp + 0x1C);
+    ecx += 1;
+    push(c, ecx);
+    push(c, esi);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x772);  // _memcpy
+    esp += 0xCu;
+at4EE085:
+    ecx = esp + 0x84;
+    memory<u8>(esp + 0x56C) = u8(0x15u);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x789);  // LuaObject_Destruct
+    ecx = memory<u32>(game::exe::var::mission::fileSystem);
+    edx = esp + 0x1C;
+    push(c, edx);
+    eax = esp + 0x28;
+    push(c, eax);
+    enter(c, esp, game::exe::fn::files::BSP_VFS_AddAlias, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x79E);  // VFS_AddAlias
+    ecx = memory<u32>(esp + 0x20);
+    { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
+    memory<u8>(esp + 0x56C) = u8(0x12u);
+    if (zero) goto at4EE0D5;
+    eax = memory<u32>(esp + 0x1C);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x7BE);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x7C5);  // SizedStoragePool_ReturnBlock
+at4EE0D5:
+    ecx = memory<u32>(esp + 0x28);
+    { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
+    memory<u8>(esp + 0x56C) = u8(0xFu);
+    if (zero) goto at4EE0FC;
+    eax = memory<u32>(esp + 0x24);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x7E5);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x7EC);  // SizedStoragePool_ReturnBlock
+at4EE0FC:
+    ecx = esp + 0x5C;
+    memory<u8>(esp + 0x56C) = u8(0xDu);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x7FD);  // LuaObject_Destruct
+    edi += 1;
+    push(c, edi);
+    ecx = esp + 0x38;
+    push(c, ecx);
+    ecx = esp + 0x50;
+    enter(c, esp, game::exe::fn::lua::byIndex, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x80F);  // LuaObject_GetByIndex
+    ecx = eax;
+    memory<u8>(esp + 0x56C) = u8(0xEu);
+    enter(c, esp, game::exe::fn::planes::luaIsNil, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x81E);  // LuaObject_IsNil
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    ecx = esp + 0x34;
+    setLow(ebx, (zero) ? 1 : 0);
+    memory<u8>(esp + 0x56C) = u8(0xDu);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x834);  // LuaObject_Destruct
+    if (u8(ebx) != 0) goto at4EDF98;
+at4EE14C:
+    ecx = esp + 0x48;
+    memory<u8>(esp + 0x56C) = u8(0xAu);
+    enter(c, esp, game::exe::fn::lua::end, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x84D);  // LuaObject_Destruct
+    ecx = esp + 0x98;
+    memory<u32>(esp + 0x56C) = 0xFFFFFFFFu;
+    enter(c, esp, game::exe::fn::mission::endScripts, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x864);  // LuaStateOwner_Close_00b669a0
+at4EE174:
+    ecx = memory<u32>(game::exe::var::hotScene::detailOptions);
+    enter(c, esp, game::exe::fn::render::BSP_FoliageSystem_RefreshBushTextures, game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader + 0x86F);  // FoliageSystem_RefreshBushTextures
+    ecx = memory<u32>(esp + 0x564);
+    edi = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    esp = ebp;
+    ebp = pop(c);
+    c.esp = esp + 4; return;
 }
+
 
 // 4EE450
 void SceneRecord_ReadSkyAndLights(SceneRecord* self, Object_5* record) {
@@ -819,7 +1339,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderAliasList_AppendCopiedString), "auto_render", "RenderAliasList_AppendCopiedString", GAME_MEMBER(RenderAliasList_AppendCopiedString)},
     {EXE_ROW(fn::render::BSP_SceneRecord_ReadSunLightProperties), "auto_render", "SceneRecord_ReadSunLightProperties", GAME_REGISTERS(SceneRecord_ReadSunLightProperties)},
     {EXE_ROW(fn::render::BSP_SceneRecord_ReadAnimatedTextureFrames), "auto_render", "SceneRecord_ReadAnimatedTextureFrames", GAME_REGISTERS(SceneRecord_ReadAnimatedTextureFrames)},
-    {EXE_ROW(fn::render::SceneFile_ApplyTerrainTextureHeader), "auto_render", "SceneFile_ApplyTerrainTextureHeader", GAME_MEMBER(SceneFile_ApplyTerrainTextureHeader)},
+    {EXE_ROW(fn::render::SceneFile_ApplyTerrainTextureHeader), "auto_render", "SceneFile_ApplyTerrainTextureHeader", enter_4ED910},
     {EXE_ROW(fn::render::BSP_SceneRecord_ReadSkyAndLights), "auto_render", "SceneRecord_ReadSkyAndLights", GAME_REGISTERS(SceneRecord_ReadSkyAndLights)},
     {s32(game::exe::fn::render::BSP_InterfaceView_DrawTargetOrtho), "auto_render", "InterfaceView_DrawTargetOrtho", enter_535430},
     {s32(game::exe::fn::render::BSP_InterfaceView_DrawGroundOrtho), "auto_render", "InterfaceView_DrawGroundOrtho", enter_59D7B0},

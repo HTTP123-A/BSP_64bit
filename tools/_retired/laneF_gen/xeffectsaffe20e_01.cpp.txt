@@ -1,0 +1,20 @@
+// B05210
+// to polish: 11 places without a name
+void particle_group_collect_percentages(BSP* self, NamedPointerListArray* namedPointerListArray) {
+    struct { String part; u8 rest[4]; } string_{};
+    String& string = string_.part;
+    for (s32 i = 0; i < self->field_1C; ++i) {
+        auto* particles = self->particles.get();
+        auto* count = self->count.get();
+        const s32 value = at<u16>(particles, i * 8) * 108;
+        const s32 value2 = at<u16>(particles, i * 8) * 108;
+        const float x = at<float>(count, value + 64) / at<float>(count, value + 68) * 1e+02f;
+        at<float>(&string, 8) = x;
+        String* string2 = pointer<String>(at<s32>(count, value2 + 100) + 8);
+        string.length = 0;
+        string.characters.address = 0;
+        string.assign(*string2);
+        exe::NamedPointerListArray_AddUnderName(namedPointerListArray, string.length, string.characters, at<s32>(&string, 8));
+    }
+}
+

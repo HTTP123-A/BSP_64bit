@@ -107,12 +107,6 @@ void EffectWaterTracer_DestroyCurves(EffectWaterTracer* self) {
     exe::free(self->field_0);
 }
 
-// 874FE0
-s32 StepJobWave3_Run(Object_14* object) {
-    const s32 result = callVirtual<s32>(object, 2, {s32(floatBits(0.05f))});
-    return exe::EntityPose_RefreshWorld(object->entityPose_28, result);
-}
-
 // 875070
 Object_16* function_875070(StepJobWave1* self, u32 arg1) {
     auto* object = as<Object_16>(advance(self, -4));
@@ -121,11 +115,6 @@ Object_16* function_875070(StepJobWave1* self, u32 arg1) {
     *p = kText_A;
     if (arg1 & 1) exe::free_BF65AC(object);
     return object;
-}
-
-// 875B90
-void StepJobWave2_Run(TickElement* tickElement) {
-    exe::TickElement_RunSubNodes(tickElement, s32(floatBits(0.05f)));
 }
 
 // 882420
@@ -237,9 +226,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effectWaterTracer::construct), "auto_ocean", "EffectWaterTracer_Construct", GAME_MEMBER(EffectWaterTracer_Construct)},
     {EXE_ROW(fn::ocean::EffectWaterTracer_Destruct), "auto_ocean", "EffectWaterTracer_Destruct", GAME_MEMBER(EffectWaterTracer_Destruct)},
     {EXE_ROW(fn::ocean::BSP_EffectWaterTracer_DestroyCurves), "auto_ocean", "EffectWaterTracer_DestroyCurves", GAME_MEMBER(EffectWaterTracer_DestroyCurves)},
-    {EXE_ROW(fn::ocean::StepJobWave3_Run), "auto_ocean", "StepJobWave3_Run", GAME_STDCALL(StepJobWave3_Run)},
     {EXE_ROW(fn::ocean::function_875070), "auto_ocean", "function_875070", GAME_MEMBER(function_875070)},
-    {EXE_ROW(fn::ocean::StepJobWave2_Run), "auto_ocean", "StepJobWave2_Run", GAME_STDCALL(StepJobWave2_Run)},
     {EXE_ROW(fn::ocean::BSP_Landscape_ApplyOceanWaveDamp), "auto_ocean", "Landscape_ApplyOceanWaveDamp", GAME_MEMBER(Landscape_ApplyOceanWaveDamp)},
     {EXE_ROW(fn::ocean::ClassIdIsLandFamily), "auto_ocean", "ClassIdIsLandFamily", GAME_MEMBER(ClassIdIsLandFamily)},
     {EXE_ROW(fn::render::endLinked), "auto_ocean", "WeakOwner_Destroy", GAME_MEMBER(WeakOwner_Destroy)},

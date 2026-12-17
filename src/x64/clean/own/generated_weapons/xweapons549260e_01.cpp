@@ -173,199 +173,356 @@ at549414:
 }
 
 // 6082D0
-// to polish: block left with break, long
-void PlaneHudScreen_UpdateBombFire(PlaneHudScreen* self, Object_3* block) {
-    s32 value{};
-    if (exe::Unit_CanDropOrdnance(self->unit_B8, 0) && !callVirtual<bool>(self->unit_B8.get(), 23, {23})) {
-        value = 1;
-    }
-    else {
-        value = 0;
-    }
-    s32 value2{};
-    do {
-        if (self->field_BD != 0 || u8(value) != 0) {
-            auto* unit_B8 = self->unit_B8.get();
-            if (call<bool>(u32(unit_B8->field_72C->field_38), &unit_B8->field_72C)) {
-                const bool result = callVirtual<bool>(self->unit_B8.get(), 23, {16});
-                auto* unit_B82 = self->unit_B8.get();
-                s32 diveDropAttitudeGate{};
-                if (!result) {
-                    diveDropAttitudeGate = exe::Plane_DiveDropAttitudeGate(unit_B82, 0);
-                }
-                else {
-                    diveDropAttitudeGate = exe::Plane_LevelBombAttitudeGate(unit_B82, 0);
-                }
-                if (u8(diveDropAttitudeGate) != 0) {
-                    value2 = 1;
-                    break;
-                }
-            }
-        }
-        value2 = 0;
-    } while (false);
-    s32 value3{};
-    do {
-        if ((!exe::WeaponController_HasParatrooperOrdnance(self->unit_B8, 0) || exe::Plane_InParatrooperDropAltitude(self->unit_B8)) && u8(value2) != 0) {
-            auto* singleton = exe::InputManager_GetSingleton(0);
-            Object_10* object = pointer<Object_10>(singleton->field_4 + 8016);
-            if (object->field_28 != 0 && object->field_24 > 0.0f) {
-                value3 = 1;
-                break;
-            }
-        }
-        value3 = 0;
-    } while (false);
-    if (u8(value3) != self->field_BD) {
-        self->field_BC = 1;
-        self->field_BD = u8(value3);
-        if (u8(value3) != 0) self->field_9C = 0;
-    }
-    Vec3 place{};
-    Vector3f vector3f{};
-    Math math{};
-    Math math2{};
-    u32 local[3]{};
-    do {
-        float x_0{};
-        Object_11* child_94{};
-        if (self->field_BD == 0) {
-            if (self->field_9C == 0) {
-                auto* child_942 = self->field_94.get();
-                if (child_942) {
-                    if (self->field_104 == 0) {
-                        child_942->field_3F0 = 0;
-                        child_94 = self->field_94.get();
-                        child_94->field_3E8 = 0.0f;
-                        x_0 = 0.0f;
-                        child_94->field_3E4 = x_0;
-                    }
-                    else {
-                        self->field_FC = 1;
-                        exe::PlaneHudScreen_ApplyViewMode(self);
-                        self->field_104 = 0;
-                    }
-                }
-            }
-        }
-        else {
-            if (!self->field_94 && self->field_FC == 1 && self->unit_B8->field_970 != 18) {
-                self->field_FC = 0;
-                exe::PlaneHudScreen_ApplyViewMode(self);
-                self->field_104 = 1;
-            }
-            if (self->field_9C == 0 && self->field_94) {
-                s32 result2{};
-                if (!exe::WeaponController_HasGeneralBombOrdnance(self->unit_B8, 0) && !exe::WeaponController_HasDepthChargeOrdnance(self->unit_B8, 0)) {
-                    const bool hasParatrooperOrdnance = exe::WeaponController_HasParatrooperOrdnance(self->unit_B8, 0);
-                    auto* unit_B83 = self->unit_B8.get();
-                    if (hasParatrooperOrdnance) {
-                        const s32 derivedAffineInverse = exe::EntityPose_GetDerivedAffineInverse(unit_B83);
-                        exe::Vector3f_TransformAffinePointViaScratch(&vector3f, exe::Plane_OrdnanceReleasePointWorld(self->unit_B8, local), derivedAffineInverse);
-                        place.x = g_E0B698;
-                        place.y = g_E0B69C;
-                        math2.field_0 = floatOf(addressOf(&place));
-                        place.z = g_E0B6A0;
-                        exe::Math_DirectionAngleDeltas(&math2, &math, place.x, place.y, place.z, vector3f.field_0, vector3f.field_4, vector3f.field_8);
-                        const float x_02 = math.field_0;
-                        self->field_94->field_3F0 = 1;
-                        child_94 = self->field_94.get();
-                        child_94->field_3E8 = x_02;
-                        x_0 = math2.field_0;
-                        child_94->field_3E4 = x_0;
-                        break;
-                    }
-                    const bool hasRocketKind33 = exe::WeaponController_HasRocketKind33(unit_B83, 0);
-                    auto* unit_B84 = self->unit_B8.get();
-                    if (!hasRocketKind33) {
-                        if (!exe::WeaponController_HasTorpedoOrdnance(unit_B84, 0)) break;
-                        const s32 derivedAffineInverse2 = exe::EntityPose_GetDerivedAffineInverse(self->unit_B8);
-                        exe::Vector3f_TransformAffinePointViaScratch(&vector3f, exe::Plane_PredictRocketImpactPoint(self->unit_B8, local), derivedAffineInverse2);
-                        place.x = g_E0B698;
-                        place.y = g_E0B69C;
-                        math2.field_0 = floatOf(addressOf(&place));
-                        place.z = g_E0B6A0;
-                        exe::Math_DirectionAngleDeltas(&math, &math2, place.x, place.y, place.z, vector3f.field_0, vector3f.field_4, vector3f.field_8);
-                        const float x_03 = math2.field_0;
-                        self->field_94->field_3F0 = 1;
-                        child_94 = self->field_94.get();
-                        child_94->field_3E8 = x_03;
-                        x_0 = math.field_0;
-                        child_94->field_3E4 = x_0;
-                        break;
-                    }
-                    const s32 derivedAffineInverse3 = exe::EntityPose_GetDerivedAffineInverse(unit_B84);
-                    auto* unit_B85 = self->unit_B8.get();
-                    place.z = floatOf(derivedAffineInverse3);
-                    result2 = exe::Plane_PredictRocketImpactPoint(unit_B85, local);
-                }
-                else {
-                    place.z = floatOf(exe::EntityPose_GetDerivedAffineInverse(self->unit_B8));
-                    result2 = exe::Plane_PredictBombImpactPoint(self->unit_B8, local);
-                }
-                exe::Vector3f_TransformAffinePointViaScratch(&vector3f, result2, place.z);
-                place.x = g_E0B698;
-                place.y = g_E0B69C;
-                math2.field_0 = floatOf(addressOf(&place));
-                place.z = g_E0B6A0;
-                exe::Math_DirectionAngleDeltas(&math, &math2, place.x, place.y, place.z, vector3f.field_0, vector3f.field_4, vector3f.field_8);
-                const float x_04 = math2.field_0;
-                self->field_94->field_3F0 = 1;
-                child_94 = self->field_94.get();
-                child_94->field_3E8 = x_04;
-                x_0 = math.field_0;
-                child_94->field_3E4 = x_0;
-            }
-        }
-    } while (false);
-    auto* singleton2 = exe::InputManager_GetSingleton(0);
-    Object_12* object2 = pointer<Object_12>(singleton2->field_4 + 8112);
-    if (object2->field_28 == 0 || !(object2->field_24 > 0.0f)) self->field_BC = 0;
-    auto* singleton3 = exe::InputManager_GetSingleton(0);
-    Object_13* object3 = pointer<Object_13>(singleton3->field_4 + 8064);
-    if (object3->field_28 == 0 || !(object3->field_24 > 0.0f)) self->field_CC = 0.0f;
-    block->field_16 = 0;
-    if (self->field_BC != 0) {
-        exe::Plane_PublishSlotByteDF0(self->unit_B8, self->field_BD);
-        return;
-    }
-    if (self->field_BD == 0) {
-        auto* singleton4 = exe::InputManager_GetSingleton(0);
-        Object_14* object4 = pointer<Object_14>(singleton4->field_4 + 8112);
-        const bool yes = object4->field_28 != 0 && object4->field_24 > 0.0f;
-        block->field_16 = yes;
-        exe::Plane_PublishSlotByteDF0(self->unit_B8, self->field_BD);
-        return;
-    }
-    if (!exe::Plane_BombReleaseAttitudeGate(self->unit_B8)) {
-        exe::Plane_PublishSlotByteDF0(self->unit_B8, self->field_BD);
-        return;
-    }
-    const s32 value4 = exe::InputAction_WasPressedThisFrame(168);
-    if (u8(value4) != 0 && 0.0f >= self->field_CC) {
-        self->field_CC = 0.01f;
-        exe::ObserverRef_Set(&self->field_D0, exe::WeaponController_FirstBombClass(self->unit_B8));
-    }
-    struct { PlaneBombFireMessageC4 part; u8 rest[25]; } planeBombFireMessageC4_{};
-    PlaneBombFireMessageC4& planeBombFireMessageC4 = planeBombFireMessageC4_.part;
-    s32 construct{};
-    if (!exe::WeaponController_HasParatrooperOrdnance(self->unit_B8, 0)) {
-        if (u8(value4) == 0 || !exe::Unit_CanReleaseOrdnance(self->unit_B8)) {
-            exe::Plane_PublishSlotByteDF0(self->unit_B8, self->field_BD);
-            return;
-        }
-        construct = exe::PlaneBombFireMessageC4_Construct(&planeBombFireMessageC4);
-    }
-    else {
-        if (u8(value4) == 0 || !exe::Plane_InParatrooperDropAltitude(self->unit_B8)) {
-            exe::Plane_PublishSlotByteDF0(self->unit_B8, self->field_BD);
-            return;
-        }
-        construct = exe::PlaneBombFireMessageC4_Construct(&planeBombFireMessageC4);
-    }
-    exe::Session_RouteMessage(self->unit_B8, construct, 0, 0);
-    self->field_BC = 1;
-    exe::Plane_PublishSlotByteDF0(self->unit_B8, self->field_BD);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_6082D0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48);
+    u32 &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58);
+    u32 &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64);
+    word4 = 0xFFFFFFFFu;
+    eax = memory<u32>(x32::g_fs);
+    word8 = game::exe::fn::eh::BSP_PlaneHudScreen_UpdateBombFire;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word44 = ebx;
+    word48 = ebp;
+    word4C = esi;
+    word50 = edi;
+    esi = ecx;
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::planes::canDrop, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x2B);  // Unit_CanDropOrdnance
+    if (u8(eax) == 0) goto at608316;
+    ecx = memory<u32>(esi + 0xB8);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x5C);
+    word54 = 0x17u;
+    enter(c, entry - 0x54, edx, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x3E);
+    if (u8(eax) != 0) goto at608316;
+    setLow(eax, 1);
+    goto at608318;
+at608316:
+    setLow(eax, 0);
+at608318:
+    if (memory<u8>(esi + 0xBD) != 0) goto at608325;
+    if (u8(eax) == 0) goto at60836F;
+at608325:
+    ecx = memory<u32>(esi + 0xB8);
+    eax = memory<u32>(ecx + 0x72C);
+    edx = memory<u32>(eax + 0x38);
+    ecx += 0x72Cu;
+    enter(c, entry - 0x50, edx, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x6C);
+    if (u8(eax) == 0) goto at60836F;
+    ecx = memory<u32>(esi + 0xB8);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x5C);
+    word54 = 0x10u;
+    enter(c, entry - 0x54, edx, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x7F);
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    if (zero) goto at608362;
+    enter(c, entry - 0x54, game::exe::fn::weapons::BSP_Plane_LevelBombAttitudeGate, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x90);  // Plane_LevelBombAttitudeGate
+    goto at608367;
+at608362:
+    enter(c, entry - 0x54, game::exe::fn::planes::mayDive, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x97);  // Plane_DiveDropAttitudeGate
+at608367:
+    if (u8(eax) == 0) goto at60836F;
+    setLow(ebx, 1);
+    goto at608371;
+at60836F:
+    setLow(ebx, 0);
+at608371:
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::armedPlane::carriesMen, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0xAE);  // WeaponController_HasParatrooperOrdnance
+    if (u8(eax) == 0) goto at608391;
+    ecx = memory<u32>(esi + 0xB8);
+    enter(c, entry - 0x50, game::exe::fn::planes::BSP_Plane_InParatrooperDropAltitude, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0xBD);  // Plane_InParatrooperDropAltitude
+    if (u8(eax) == 0) goto at6083B9;
+at608391:
+    if (u8(ebx) == 0) goto at6083B9;
+    enter(c, entry - 0x50, game::exe::fn::input::get, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0xCA);  // InputManager_GetSingleton
+    eax = memory<u32>(eax + 4);
+    eax += 0x1F50u;
+    if (memory<u8>(eax + 0x28) == 0) goto at6083B9;
+    { const u32 bits = memory<u32>(eax + 0x24); x1 = {}; x1.u[0] = bits; }
+    x0 = {};
+    if (!(x1.f[0] > x0.f[0])) goto at6083B9;
+    setLow(eax, 1);
+    goto at6083BE;
+at6083B9:
+    x0 = {};
+    setLow(eax, 0);
+at6083BE:
+    if (u8(eax) == memory<u8>(esi + 0xBD)) goto at6083DE;
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    memory<u8>(esi + 0xBC) = u8(1);
+    memory<u8>(esi + 0xBD) = u8(u8(eax));
+    if (zero) goto at6083DE;
+    memory<u8>(esi + 0x9C) = u8(0);
+at6083DE:
+    if (memory<u8>(esi + 0xBD) == 0) goto at608698;
+    if (memory<u32>(esi + 0x94) != 0) goto at608424;
+    if (memory<u32>(esi + 0xFC) != 1) goto at608424;
+    eax = memory<u32>(esi + 0xB8);
+    if (memory<u32>(eax + 0x970) == 0x12u) goto at608424;
+    ecx = esi;
+    memory<u32>(esi + 0xFC) = 0;
+    enter(c, entry - 0x50, game::exe::fn::planes::BSP_PlaneHudScreen_ApplyViewMode, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x14D);  // PlaneHudScreen_ApplyViewMode
+    memory<u8>(esi + 0x104) = u8(1);
+at608424:
+    if (memory<u8>(esi + 0x9C) != 0) goto at6086EB;
+    if (memory<u32>(esi + 0x94) == 0) goto at6086EB;
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::armedPlane::carriesBombs, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x17B);  // WeaponController_HasGeneralBombOrdnance
+    if (u8(eax) != 0) goto at608666;
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::armedPlane::carriesDepthCharge, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x190);  // WeaponController_HasDepthChargeOrdnance
+    if (u8(eax) != 0) goto at608666;
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::armedPlane::carriesMen, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x1A5);  // WeaponController_HasParatrooperOrdnance
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xB8);
+    if (zero) goto at608517;
+    edi = entry - 0x40;
+    ebp = entry - 0x3C;
+    enter(c, entry - 0x50, game::exe::fn::entity::inverseOf, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x1C0);  // EntityPose_GetDerivedAffineInverse
+    ebx = (entry - 0x5C);
+    word3C = (entry - 0x5C);
+    word60 = eax;
+    ecx = entry - 0x38;
+    word64 = ecx;
+    ecx = memory<u32>(esi + 0xB8);
+    enter(c, entry - 0x64, game::exe::fn::planes::BSP_Plane_OrdnanceReleasePointWorld, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x1DA);  // Plane_OrdnanceReleasePointWorld
+    edx = eax;
+    ecx = ebx;
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x1E3);  // Vector3f_TransformAffinePointViaScratch
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B698); x0 = {}; x0.u[0] = bits; }
+    eax = (entry - 0x68);
+    memory<u32>(eax) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B69C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 4) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B6A0); x0 = {}; x0.u[0] = bits; }
+    edx = edi;
+    ecx = ebp;
+    word3C = (entry - 0x68);
+    memory<u32>(eax + 8) = x0.u[0];
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Math_DirectionAngleDeltas, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x21B);  // Math_DirectionAngleDeltas
+    eax = memory<u32>(esi + 0x94);
+    { const u32 bits = word40; x0 = {}; x0.u[0] = bits; }
+    memory<u8>(eax + 0x3F0) = u8(1);
+    eax = memory<u32>(esi + 0x94);
+    memory<u32>(eax + 0x3E8) = x0.u[0];
+    { const u32 bits = word3C; x0 = {}; x0.u[0] = bits; }
+    goto at6086E3;
+at608517:
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::armedPlane::carriesRocket, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x24E);  // WeaponController_HasRocketKind33
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xB8);
+    if (zero) goto at6085C0;
+    edi = entry - 0x3C;
+    ebp = entry - 0x40;
+    enter(c, entry - 0x50, game::exe::fn::entity::inverseOf, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x269);  // EntityPose_GetDerivedAffineInverse
+    ecx = memory<u32>(esi + 0xB8);
+    ebx = (entry - 0x5C);
+    word3C = (entry - 0x5C);
+    word60 = eax;
+    edx = entry - 0x38;
+    word64 = edx;
+    enter(c, entry - 0x64, game::exe::fn::weapons::BSP_Plane_PredictRocketImpactPoint, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x283);  // Plane_PredictRocketImpactPoint
+at608553:
+    edx = eax;
+    ecx = ebx;
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x28C);  // Vector3f_TransformAffinePointViaScratch
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B698); x0 = {}; x0.u[0] = bits; }
+    eax = (entry - 0x68);
+    memory<u32>(eax) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B69C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 4) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B6A0); x0 = {}; x0.u[0] = bits; }
+    edx = edi;
+    ecx = ebp;
+    word3C = (entry - 0x68);
+    memory<u32>(eax + 8) = x0.u[0];
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Math_DirectionAngleDeltas, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x2C4);  // Math_DirectionAngleDeltas
+    eax = memory<u32>(esi + 0x94);
+    { const u32 bits = word3C; x0 = {}; x0.u[0] = bits; }
+    memory<u8>(eax + 0x3F0) = u8(1);
+    eax = memory<u32>(esi + 0x94);
+    memory<u32>(eax + 0x3E8) = x0.u[0];
+    { const u32 bits = word40; x0 = {}; x0.u[0] = bits; }
+    goto at6086E3;
+at6085C0:
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::armedPlane::carriesTorpedo, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x2F7);  // WeaponController_HasTorpedoOrdnance
+    if (u8(eax) == 0) goto at6086EB;
+    ecx = memory<u32>(esi + 0xB8);
+    edi = entry - 0x3C;
+    ebp = entry - 0x40;
+    enter(c, entry - 0x50, game::exe::fn::entity::inverseOf, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x312);  // EntityPose_GetDerivedAffineInverse
+    ecx = memory<u32>(esi + 0xB8);
+    ebx = (entry - 0x5C);
+    word3C = (entry - 0x5C);
+    word60 = eax;
+    eax = entry - 0x38;
+    word64 = eax;
+    enter(c, entry - 0x64, game::exe::fn::weapons::BSP_Plane_PredictRocketImpactPoint, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x32C);  // Plane_PredictRocketImpactPoint
+    edx = eax;
+    ecx = ebx;
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x335);  // Vector3f_TransformAffinePointViaScratch
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B698); x0 = {}; x0.u[0] = bits; }
+    eax = (entry - 0x68);
+    memory<u32>(eax) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B69C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 4) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_E0B6A0); x0 = {}; x0.u[0] = bits; }
+    edx = edi;
+    ecx = ebp;
+    word3C = (entry - 0x68);
+    memory<u32>(eax + 8) = x0.u[0];
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_Math_DirectionAngleDeltas, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x36D);  // Math_DirectionAngleDeltas
+    eax = memory<u32>(esi + 0x94);
+    { const u32 bits = word3C; x0 = {}; x0.u[0] = bits; }
+    memory<u8>(eax + 0x3F0) = u8(1);
+    eax = memory<u32>(esi + 0x94);
+    memory<u32>(eax + 0x3E8) = x0.u[0];
+    { const u32 bits = word40; x0 = {}; x0.u[0] = bits; }
+    goto at6086E3;
+at608666:
+    ecx = memory<u32>(esi + 0xB8);
+    edi = entry - 0x3C;
+    ebp = entry - 0x40;
+    enter(c, entry - 0x50, game::exe::fn::entity::inverseOf, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x3A9);  // EntityPose_GetDerivedAffineInverse
+    ebx = (entry - 0x5C);
+    word3C = (entry - 0x5C);
+    word60 = eax;
+    ecx = entry - 0x38;
+    word64 = ecx;
+    ecx = memory<u32>(esi + 0xB8);
+    enter(c, entry - 0x64, game::exe::fn::weapons::BSP_Plane_PredictBombImpactPoint, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x3C3);  // Plane_PredictBombImpactPoint
+    goto at608553;
+at608698:
+    if (memory<u8>(esi + 0x9C) != 0) goto at6086EB;
+    eax = memory<u32>(esi + 0x94);
+    if (eax == 0) goto at6086EB;
+    if (memory<u8>(esi + 0x104) == 0) goto at6086CE;
+    ecx = esi;
+    memory<u32>(esi + 0xFC) = 1;
+    enter(c, entry - 0x50, game::exe::fn::planes::BSP_PlaneHudScreen_ApplyViewMode, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x3F5);  // PlaneHudScreen_ApplyViewMode
+    memory<u8>(esi + 0x104) = u8(0);
+    goto at6086EB;
+at6086CE:
+    memory<u8>(eax + 0x3F0) = u8(0);
+    eax = memory<u32>(esi + 0x94);
+    memory<u32>(eax + 0x3E8) = x0.u[0];
+at6086E3:
+    memory<u32>(eax + 0x3E4) = x0.u[0];
+at6086EB:
+    enter(c, entry - 0x50, game::exe::fn::input::get, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x420);  // InputManager_GetSingleton
+    eax = memory<u32>(eax + 4);
+    eax += 0x1FB0u;
+    if (memory<u8>(eax + 0x28) == 0) goto at60870C;
+    { const u32 bits = memory<u32>(eax + 0x24); x0 = {}; x0.u[0] = bits; }
+    if (x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218)) goto at608713;
+at60870C:
+    memory<u8>(esi + 0xBC) = u8(0);
+at608713:
+    enter(c, entry - 0x50, game::exe::fn::input::get, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x448);  // InputManager_GetSingleton
+    eax = memory<u32>(eax + 4);
+    eax += 0x1F80u;
+    if (memory<u8>(eax + 0x28) == 0) goto at608734;
+    { const u32 bits = memory<u32>(eax + 0x24); x0 = {}; x0.u[0] = bits; }
+    if (x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218)) goto at60873F;
+at608734:
+    x0 = {};
+    memory<u32>(esi + 0xCC) = x0.u[0];
+at60873F:
+    edi = arg1;
+    memory<u8>(edi + 0x16) = u8(0);
+    if (memory<u8>(esi + 0xBC) != 0) goto at60886E;
+    if (memory<u8>(esi + 0xBD) == 0) goto at608841;
+    ecx = memory<u32>(esi + 0xB8);
+    enter(c, entry - 0x50, game::exe::fn::weapons::BSP_Plane_BombReleaseAttitudeGate, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x49C);  // Plane_BombReleaseAttitudeGate
+    if (u8(eax) == 0) goto at60886E;
+    ecx = memory<u32>(game::exe::var::theGame);
+    word54 = 0xA8u;
+    enter(c, entry - 0x54, game::exe::fn::input::actionPressed, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x4B4);  // InputAction_WasPressedThisFrame
+    setLow(ebx, u8(eax));
+    if (u8(ebx) == 0) goto at6087BD;
+    x0 = {};
+    if (!(x0.f[0] >= memory<float>(esi + 0xCC))) goto at6087BD;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A238); x0 = {}; x0.u[0] = bits; }
+    ecx = memory<u32>(esi + 0xB8);
+    memory<u32>(esi + 0xCC) = x0.u[0];
+    enter(c, entry - 0x50, game::exe::fn::planes::firstBomb, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x4E1);  // WeaponController_FirstBombClass
+    word54 = eax;
+    ecx = esi + 0xD0;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_ObserverRef_Set_0042ECA0, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x4ED);  // ObserverRef_Set_0042ECA0
+at6087BD:
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    enter(c, entry - 0x54, game::exe::fn::armedPlane::carriesMen, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x4FA);  // WeaponController_HasParatrooperOrdnance
+    if (u8(eax) != 0) goto at6087FC;
+    if (u8(ebx) == 0) goto at60886E;
+    ecx = memory<u32>(esi + 0xB8);
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_Unit_CanReleaseOrdnance, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x511);  // Unit_CanReleaseOrdnance
+    if (u8(eax) == 0) goto at60886E;
+    ecx = entry - 0x2C;
+    enter(c, entry - 0x50, game::exe::fn::weapons::BSP_PlaneBombFireMessageC4_Construct, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x522);  // PlaneBombFireMessageC4_Construct
+    word4 = 0;
+    goto at608820;
+at6087FC:
+    if (u8(ebx) == 0) goto at60886E;
+    ecx = memory<u32>(esi + 0xB8);
+    enter(c, entry - 0x50, game::exe::fn::planes::BSP_Plane_InParatrooperDropAltitude, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x53B);  // Plane_InParatrooperDropAltitude
+    if (u8(eax) == 0) goto at60886E;
+    ecx = entry - 0x2C;
+    enter(c, entry - 0x50, game::exe::fn::weapons::BSP_PlaneBombFireMessageC4_Construct, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x548);  // PlaneBombFireMessageC4_Construct
+    word4 = 1;
+at608820:
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = 0;
+    word58 = 0;
+    word5C = eax;
+    enter(c, entry - 0x5C, game::exe::fn::message::sendToHost, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x560);  // Session_RouteMessage
+    word4 = 0xFFFFFFFFu;
+    memory<u8>(esi + 0xBC) = u8(1);
+    goto at60886E;
+at608841:
+    enter(c, entry - 0x50, game::exe::fn::input::get, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x576);  // InputManager_GetSingleton
+    eax = memory<u32>(eax + 4);
+    eax += 0x1FB0u;
+    if (memory<u8>(eax + 0x28) == 0) goto at608869;
+    { const u32 bits = memory<u32>(eax + 0x24); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A218))) goto at608869;
+    eax = 1;
+    goto at60886B;
+at608869:
+    eax = 0;
+at60886B:
+    memory<u8>(edi + 0x16) = u8(u8(eax));
+at60886E:
+    edx = memory<u8>(esi + 0xBD);
+    ecx = memory<u32>(esi + 0xB8);
+    word54 = edx;
+    enter(c, entry - 0x54, game::exe::fn::planes::BSP_Plane_PublishSlotByteDF0, game::exe::fn::weapons::BSP_PlaneHudScreen_UpdateBombFire + 0x5B1);  // Plane_PublishSlotByteDF0
+    ecx = wordC;
+    edi = word50;
+    esi = word4C;
+    ebp = word48;
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = word44;
+    c.esp = entry + 8; return;
 }
 
 // 6502C0
@@ -590,7 +747,7 @@ void HudTorpedoBoatView_BindUnitCamera(HudTorpedoBoatView* self, UnitInstance* u
 
 x32::Rep rows[] = {
     {s32(game::exe::fn::weaponGroups::bind), "auto_weapons", "HudWeaponGroupScreen_BindUnit", enter_549260},
-    {EXE_ROW(fn::weapons::BSP_PlaneHudScreen_UpdateBombFire), "auto_weapons", "PlaneHudScreen_UpdateBombFire", GAME_MEMBER(PlaneHudScreen_UpdateBombFire)},
+    {EXE_ROW(fn::weapons::BSP_PlaneHudScreen_UpdateBombFire), "auto_weapons", "PlaneHudScreen_UpdateBombFire", enter_6082D0},
     {EXE_ROW(fn::weapons::fn_6502C0), "auto_weapons", "function_6502C0", GAME_MEMBER(function_6502C0)},
     {EXE_ROW(fn::weapons::BSP_HudSupportManagerScreen_SelectWeaponValue), "auto_weapons", "HudSupportManagerScreen_SelectWeaponValue", GAME_MEMBER(HudSupportManagerScreen_SelectWeaponValue)},
     {EXE_ROW(fn::weapons::BSP_HudBombView_EnsureCamera), "auto_weapons", "HudBombView_EnsureCamera", GAME_MEMBER(HudBombView_EnsureCamera)},

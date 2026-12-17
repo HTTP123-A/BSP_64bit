@@ -11,11 +11,13 @@
 #include <cstring>
 #include <strings.h>
 #include <x86intrin.h>
-// calling conventions: x64 has one
+// calling conventions: x64 has one (BSP_KEEP_CC: kept as words for linux/wraps_gen.py, which finds the entries of a wrap by them in g++ -E)
+#ifndef BSP_KEEP_CC
 #define __fastcall
 #define __cdecl
 #define __stdcall
 #define __thiscall
+#endif
 #define __vectorcall
 #define __forceinline inline __attribute__((always_inline))
 // __declspec(a) / __declspec(a, b)
@@ -39,6 +41,7 @@
 #endif
 #define BSPC_DS_align(n) __attribute__((aligned(n)))
 #define BSPC_DS_novtable
+#define BSPC_DS_allocate(s) __attribute__((section(s ",\"ax\",@progbits#"), used))   // the x87 code bytes of entry_x64/common/*_kernel.h (".x87t", read + execute): an executable section here too ("#" ends the assembler line)
 // intrinsics and CRT names
 #define __debugbreak() __builtin_trap()
 #define __ud2() __builtin_trap()
@@ -75,5 +78,24 @@ static inline long _InterlockedExchange(volatile long* p, long v) { return __ato
 static inline long _InterlockedCompareExchange(volatile long* p, long v, long c) { int32_t e = static_cast<int32_t>(c); __atomic_compare_exchange_n(reinterpret_cast<volatile int32_t*>(p), &e, static_cast<int32_t>(v), false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); return e; }
 static inline unsigned char _BitScanReverse(unsigned long* i, unsigned long v) { if (!v) return 0; *i = 31 - __builtin_clz(static_cast<unsigned>(v)); return 1; }
 static inline unsigned char _BitScanForward(unsigned long* i, unsigned long v) { if (!v) return 0; *i = __builtin_ctz(static_cast<unsigned>(v)); return 1; }
-// no __try/__except here: libstdc++ uses those names itself (bits/exception_defines.h); own/ has no SEH (native_probe.sh checks)
+// SEH of the DLL's feature modules as C++ try / catch(...): a fault inside is the oracle's (signal: the stay ends with a fault), not a handler's.
+// __try is libstdc++'s own word (bits/exception_defines.h defines it as try too: the same definition); own/ has no SEH (native_probe.sh checks)
+#define __try try
+#define __except(x) catch (...)
+#define GetExceptionCode() 0u
+#define GetExceptionInformation() nullptr
+#define EXCEPTION_EXECUTE_HANDLER 1
+#define EXCEPTION_CONTINUE_SEARCH 0
+#define _ReadWriteBarrier() __asm__ __volatile__("" ::: "memory")
+#define _strtoui64 strtoull
+// the TEB of x64 Windows: only the thread id (gs:[48h], ClientId.UniqueThread) is read (guns/fast/gun_chain.h)
+#include <unistd.h>
+#include <sys/syscall.h>
+static inline unsigned long __readgsdword(unsigned long at) { return at == 0x48 ? static_cast<unsigned long>(syscall(SYS_gettid)) : 0; }
+// string ops of MSVC (rep movsb / rep stosd): forward, byte / dword at a time as the instructions; __stosd writes 32-bit words (unsigned long of Windows)
+static inline void __movsb(unsigned char* d, const unsigned char* s, size_t n) { while (n--) *d++ = *s++; }
+static inline void __stosb(unsigned char* d, unsigned char v, size_t n) { while (n--) *d++ = v; }
+static inline void __stosd(void* d, unsigned long v, size_t n) { uint32_t* p = static_cast<uint32_t*>(d); while (n--) *p++ = static_cast<uint32_t>(v); }
+static inline void __movsd(void* d, const void* s, size_t n) { uint32_t* p = static_cast<uint32_t*>(d); const uint32_t* q = static_cast<const uint32_t*>(s); while (n--) *p++ = *q++; }
+#define _strtoi64 strtoll
 #endif

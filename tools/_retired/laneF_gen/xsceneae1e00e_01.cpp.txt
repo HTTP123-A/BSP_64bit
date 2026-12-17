@@ -1,0 +1,160 @@
+// AE1E00
+void function_AE1E00(Shadow* self, u32) {
+    exe::Shadow_ClearNodeArray(self);
+}
+
+// AE5070
+TreeGroupInstance* TreeGroupInstance_Construct(TreeGroupInstance* self, s32 arg1, Object_21* object, Scene* scene, s32 arg4) {
+    self->field_0 = arg1;
+    self->field_4.address = addressOf(object);
+    auto* vertexStream = exe::Geometry_GetVertexStream(exe::GeneratedModel_GetGeometry(object->generatedModel_8, 0), 0);
+    self->field_20.address = addressOf(vertexStream);
+    hold(vertexStream);
+    auto* child_4 = self->field_4.get();
+    ++child_4->field_44;
+    self->scene_14.address = addressOf(scene);
+    self->field_8 = 0;
+    self->field_C = arg4;
+    String string{};
+    string.construct(pointer<char>(kText_TreeGroup));
+    const s32 nodeByName = exe::Scene_FindNodeByName(self->scene_14, &string, 0);
+    auto* characters = string.characters.get();
+    self->field_18 = nodeByName;
+    if (characters) {
+        void* p = pointer<void>(string.length + 1);
+        auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+    }
+    self->field_10 = 0;
+    return self;
+}
+
+// AE5870
+// to polish: 9 places without a name, block left with break
+void TreeGroup_Initialise(TreeGroup* self, Object_23* stream, s32 v) {
+    self->field_38 = 1;
+    self->field_8 = v;
+    struct { String part; u8 rest[44]; } string2_{};
+    String& string2 = string2_.part;
+    advance(&string2, 8)->construct(pointer<char>(kText_ccuf44uf43_mvfm));
+    const s32 result = callVirtual<s32>(g_F8D394.get(), 14, {advance(&string2, 8)});
+    advance(&string2, 8)->destroy();
+    auto* result2 = callVirtual<Object_11*>(g_F8D394.get(), 23, {v, 1, result});
+    self->field_1C.address = addressOf(result2);
+    callVirtual(stream, 9, {callVirtual<s32>(result2, 4, {v, 0, 0}), v * 32, 0});
+    callVirtual(self->field_1C.get(), 5);
+    const s32 result3 = callVirtual<s32>(self->field_20.get(), 9);
+    String string{};
+    Object_24 local{};
+    if (!self->node_18) {
+        const s32 allocateCanonicalSlot = exe::NativeModelPool_AllocateCanonicalSlot();
+        string2.length = allocateCanonicalSlot;
+        Node* construct{};
+        u32 value{};
+        if (allocateCanonicalSlot == 0) {
+            value = 0u;
+            construct = nullptr;
+        }
+        else {
+            exe::NativeString_Assign(&string, kText_TreeGroup);
+            construct = exe::GeneratedModel_Construct(allocateCanonicalSlot, &string);
+            value = 1u;
+        }
+        self->node_18.address = addressOf(construct);
+        if (value & 1) string.destroy();
+        auto* node_18 = self->node_18.get();
+        node_18->boundsState &= 0xFFFFFFFCu;
+        const s32 result4 = callVirtual<s32>(self->field_0.get(), 16);
+        exe::Node_SetParent(self->node_18, result4);
+        auto* result5 = callVirtual<Object_25*>(self->field_0.get(), 16);
+        const s32 value_A4 = result5->field_A4;
+        exe::Node_PropagateRootRegistration(self->node_18, value_A4, value_A4);
+        const s32 allocationContextEntry = exe::MeshObject_AllocationContextEntry();
+        string2.length = allocationContextEntry;
+        Geometry* construct2{};
+        if (allocationContextEntry == 0) {
+            construct2 = nullptr;
+        }
+        else {
+            construct2 = exe::MeshObject_Construct(allocationContextEntry);
+        }
+        do {
+            self->geometry_28.address = addressOf(construct2);
+            exe::GeneratedModel_SetGeometry(self->node_18, 0, construct2, -1.0f, -1.0f);
+            const s32 value_C = self->field_C;
+            if (value_C == 0) {
+                exe::NativeString_Assign(&string2, kText_instanced_mshd);
+            }
+            else if (value_C == 1) {
+                exe::NativeString_Assign(&string2, kText_coral_mshd);
+            }
+            else {
+                if (value_C != 2) break;
+                exe::NativeString_Assign(&string2, kText_seaweed_mshd);
+            }
+            auto* forEffectName = exe::Material_CreateForEffectName(&string2);
+            auto* characters = string2.characters.get();
+            self->material_34.address = addressOf(forEffectName);
+            if (characters) {
+                void* p = pointer<void>(string2.length + 1);
+                auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
+                exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+            }
+        } while (false);
+        local.field_0 = floatOf(result3);
+        local.field_4 = floatOf(result);
+        local.field_10 = 2;
+        self->field_24.address = addressOf(callVirtual<Object_12*>(g_F8D394.get(), 16, {&local}));
+        self->field_20->field_54 = 0x40000000;
+        self->field_1C->field_54 = INT32_MIN;
+        exe::Geometry_SetVertexStream(self->geometry_28, 0, self->field_20);
+        exe::Geometry_SetVertexStream(self->geometry_28, 1, self->field_1C);
+        auto* geometry = exe::GeneratedModel_GetGeometry(self->field_4->generatedModel_8, 0);
+        exe::Geometry_SetIndexStream(self->geometry_28, geometry->field_60);
+        auto* child_40 = self->field_4->field_40.get();
+        if (s16(child_40->field_34) <= 0) {
+            exe::Material_SetTextureSlot(self->material_34, 0, 0);
+        }
+        else {
+            exe::Material_SetTextureSlot(self->material_34, 0, child_40->field_10);
+        }
+    }
+    callVirtual(self->field_0.get(), 3, {&local.field_14});
+    auto* child_0 = self->field_0.get();
+    string2.length = bitsOf(local.field_28);
+    auto* result6 = callVirtual<Transform*>(child_0, 16);
+    if (!(result6->flags & 2)) exe::Transform_RefreshWorldMatrix(result6);
+    auto* child_02 = self->field_0.get();
+    local.field_8 = result6->field_128;
+    string.length = bitsOf(local.field_20);
+    auto* result7 = callVirtual<Transform*>(child_02, 16);
+    if (!(result7->flags & 2)) exe::Transform_RefreshWorldMatrix(result7);
+    auto* child_03 = self->field_0.get();
+    at<float>(&string2, 40) = result7->field_120;
+    const float x_1C = local.field_1C;
+    auto* result8 = callVirtual<Transform*>(child_03, 16);
+    if (!(result8->flags & 2)) exe::Transform_RefreshWorldMatrix(result8);
+    auto* child_04 = self->field_0.get();
+    at<float>(&string2, 36) = result8->field_128;
+    const float x_14 = local.field_14;
+    auto* result9 = callVirtual<Transform*>(child_04, 16);
+    if (!(result9->flags & 2)) exe::Transform_RefreshWorldMatrix(result9);
+    at<float>(&string2, 16) = result9->field_120;
+    string.length = bitsOf(floatOf(string.length) - at<float>(&string2, 40));
+    string2.length = bitsOf(floatOf(string2.length) - local.field_8);
+    local.field_0 = x_14 - at<float>(&string2, 16);
+    local.field_4 = x_1C - at<float>(&string2, 36);
+    local.field_8 = floatOf(string.length);
+    local.field_C = floatOf(string2.length);
+    auto* allocate2 = as<FoliageQuadNode>(allocate(88u));
+    TreeQuadNode* read{};
+    if (!allocate2) {
+        read = nullptr;
+    }
+    else {
+        read = exe::FoliageQuadNode_Read(allocate2, stream, &local);
+    }
+    self->treeQuadNode_10.address = addressOf(read);
+    if (result != 0 && call<s32>(imported(kImport_InterlockedDecrement), 0, {result + 4}) == 0) callVirtual(pointer<void>(result), 0);
+}
+

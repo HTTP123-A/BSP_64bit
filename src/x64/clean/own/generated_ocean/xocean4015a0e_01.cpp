@@ -56,11 +56,6 @@ void function_B96EA0() {
     return;
 }
 
-// B9A330
-void function_B9A330() {
-    g_E130BC = 0;
-}
-
 // B9A7A0
 Vector2f* Vector2f_ComponentMinimum(Vector2f* self, Object_6* object, Object_7* object2) {
     const float x_4 = object->field_4;
@@ -539,7 +534,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_SceneRenderer_SetUnderwaterWaveParams), "auto_ocean", "SceneRenderer_SetUnderwaterWaveParams", GAME_MEMBER(SceneRenderer_SetUnderwaterWaveParams)},
     {EXE_ROW(fn::ocean::fn_B17350), "auto_ocean", "function_B17350", GAME_MEMBER(function_B17350)},
     {EXE_ROW(fn::ocean::function_B96EA0), "auto_ocean", "function_B96EA0", GAME_STDCALL(function_B96EA0)},
-    {EXE_ROW(fn::ocean::function_B9A330), "auto_ocean", "function_B9A330", GAME_STDCALL(function_B9A330)},
     {EXE_ROW(fn::ocean::Vector2f_ComponentMinimum), "auto_ocean", "Vector2f_ComponentMinimum", GAME_REGISTERS(Vector2f_ComponentMinimum)},
     {EXE_ROW(fn::ocean::Vector2f_ComponentMaximum), "auto_ocean", "Vector2f_ComponentMaximum", GAME_REGISTERS(Vector2f_ComponentMaximum)},
     {EXE_ROW(fn::ocean::reflections), "auto_ocean", "OceanWaveField_RenderReflectionAndRefraction", GAME_MEMBER(OceanWaveField_RenderReflectionAndRefraction)},

@@ -1,0 +1,12 @@
+// 9BE050
+void PlaneUnit_CopyLeaderVelocity_Provisional(PlaneUnit* self, Vec3* to) {
+    auto* planeFlightController = &self->field_AB0;
+    planeFlightController->field_18 = to->x;
+    planeFlightController->field_1C = to->y;
+    planeFlightController->field_20 = to->z;
+    planeFlightController->field_24 = g_F87574;
+    planeFlightController->field_28 = g_F87578;
+    planeFlightController->field_2C = g_F8757C;
+    exe::PlaneFlightController_RefreshBodyFrame(planeFlightController);
+}
+

@@ -1,6 +1,7 @@
 // xmenu5eca90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5eca90e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu5eca90e {
@@ -33,11 +34,33 @@ void MultiModeSelectorScreen_GoBack(MultiModeSelectorScreen* self, s32 extra) {
 }
 
 // 5ECB70
-s32 MultiModeSelectorScreen_CollectChildren(MultiModeSelectorScreen* self, s32 arg1) {
-    exe::function_4D6790(arg1, &self->field_14);
-    exe::function_4D6790(arg1, &self->field_18);
-    return exe::function_4D6790(arg1, &self->field_1C);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_5ECB70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = esi;
+    esi = ecx;
+    word8 = edi;
+    edi = arg1;
+    eax = esi + 0x14;
+    wordC = eax;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::menu::MultiModeSelectorScreen_CollectChildren + 0x13);
+    ecx = esi + 0x18;
+    wordC = ecx;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::menu::MultiModeSelectorScreen_CollectChildren + 0x1E);
+    esi += 0x1Cu;
+    wordC = esi;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::menu::MultiModeSelectorScreen_CollectChildren + 0x29);
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 5ECBA0
 void MultiModeSelectorScreen_StepOption(MultiModeSelectorScreen* self, s32 arg1) {
@@ -440,7 +463,7 @@ void enter_5ECA90(Cpu& c) { enterPrivate(c, 0, [&] { return MultiModeSelectorScr
 
 x32::Rep rows[] = {
     {s32(game::exe::fn::other::BSP_MultiModeSelectorScreen_GoBack), "auto_menu", "MultiModeSelectorScreen_GoBack", enter_5ECA90},
-    {EXE_ROW(fn::menu::MultiModeSelectorScreen_CollectChildren), "auto_menu", "MultiModeSelectorScreen_CollectChildren", GAME_MEMBER(MultiModeSelectorScreen_CollectChildren)},
+    {EXE_ROW(fn::menu::MultiModeSelectorScreen_CollectChildren), "auto_menu", "MultiModeSelectorScreen_CollectChildren", enter_5ECB70},
     {EXE_ROW(fn::other::BSP_MultiModeSelectorScreen_StepOption), "auto_menu", "MultiModeSelectorScreen_StepOption", GAME_MEMBER(MultiModeSelectorScreen_StepOption)},
     {EXE_ROW(fn::menu::MultiModeSelectorScreen_Update), "auto_menu", "MultiModeSelectorScreen_Update", GAME_MEMBER(MultiModeSelectorScreen_Update)},
     {EXE_ROW(fn::menu::MultiModeSelectorScreen_HandleGuiEvent), "auto_menu", "MultiModeSelectorScreen_HandleGuiEvent", GAME_MEMBER(MultiModeSelectorScreen_HandleGuiEvent)},

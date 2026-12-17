@@ -205,11 +205,6 @@ s32 DummySubmarine_VSlot198_ForwardTo194(DummySubmarine* self, float arg0) {
     return callVirtual<s32>(self, 101, {arg0});
 }
 
-// 6FF890
-s32 DummySubmarineShot_IsInWater_True() {
-    return 1;
-}
-
 // 6FFA20
 // to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
 void enter_6FFA20(Cpu& c) {
@@ -294,7 +289,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_6FF550), "lanec_shared", "sub_6FF550", enter_6FF550},
     {EXE_ROW(fn::shared::function_6FF6F0), "lanec_shared", "function_6FF6F0", GAME_STDCALL(function_6FF6F0)},
     {EXE_ROW(fn::shared::DummySubmarine_VSlot198_ForwardTo194), "lanec_shared", "DummySubmarine_VSlot198_ForwardTo194", GAME_MEMBER(DummySubmarine_VSlot198_ForwardTo194)},
-    {EXE_ROW(fn::shared::DummySubmarineShot_IsInWater_True), "lanec_shared", "DummySubmarineShot_IsInWater_True", GAME_STDCALL(DummySubmarineShot_IsInWater_True)},
     {s32(game::exe::fn::shared::fn_6FFA20), "lanec_shared", "sub_6FFA20", enter_6FFA20},
     {EXE_ROW(fn::shared::DummySubmarineClass_CreateEntity), "lanec_shared", "DummySubmarineClass_CreateEntity", GAME_MEMBER(DummySubmarineClass_CreateEntity)},
     {EXE_ROW(fn::shared::DummySubmarineClass_ReadLuaFields), "lanec_shared", "DummySubmarineClass_ReadLuaFields", GAME_MEMBER(DummySubmarineClass_ReadLuaFields)},

@@ -5,11 +5,6 @@
 
 namespace game::xscriptbdef80e {
 namespace {
-// BDEF80
-void VfsManager_RegisterLuaScriptSuffix(VfsManager* self, String* suffix) {
-    exe::NativeStringVector_Append(&self->field_48, suffix);
-}
-
 // BDEF90
 // to polish: 4 places without a name, block left with break
 void VfsManager_AppendLuaScriptOverrides(VfsManager* self, String* string, Ref<String>* to) {
@@ -131,12 +126,10 @@ void FileType_InitializeDescriptor(FileType* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::script::BSP_VfsManager_RegisterLuaScriptSuffix), "auto_script", "VfsManager_RegisterLuaScriptSuffix", GAME_MEMBER(VfsManager_RegisterLuaScriptSuffix)},
     {EXE_ROW(fn::script::BSP_VfsManager_AppendLuaScriptOverrides), "auto_script", "VfsManager_AppendLuaScriptOverrides", GAME_MEMBER(VfsManager_AppendLuaScriptOverrides)},
     {EXE_ROW(fn::script::BSP_FileType_InitializeDescriptor), "auto_script", "FileType_InitializeDescriptor", GAME_MEMBER(FileType_InitializeDescriptor)},
 };
 extern "C" const x32::Fn k3a_00BDEF90 = GAME_MEMBER(VfsManager_AppendLuaScriptOverrides); extern "C" void k3_00BDEF90(x32::Cpu& c) { k3a_00BDEF90(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BDEF80 = GAME_MEMBER(VfsManager_RegisterLuaScriptSuffix); extern "C" void k3_00BDEF80(x32::Cpu& c) { k3a_00BDEF80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE4530 = GAME_MEMBER(FileType_InitializeDescriptor); extern "C" void k3_00BE4530(x32::Cpu& c) { k3a_00BE4530(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

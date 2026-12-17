@@ -1,6 +1,7 @@
 // xshared5d5690e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared5d5690e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared5d5690e {
@@ -120,8 +121,13 @@ u8 Unit_IsSelectableForCurrentPlayer(Unit* self, s32 flag) {
 }
 
 // 6529E0
-u8 function_6529E0(Object_14* self) {
-    return self->field_4;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_6529E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    const u32 entry = c.esp;
+    setLow(eax, memory<u8>(ecx + 4));
+    c.esp = entry + 4; return;
 }
 
 // 653390
@@ -219,7 +225,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_PromptResult_RestartFromStart), "auto_mixed", "PromptResult_RestartFromStart", GAME_MEMBER(PromptResult_RestartFromStart)},
     {EXE_ROW(fn::ai::counterOfCall), "auto_mixed", "function_625900", GAME_MEMBER(function_625900)},
     {EXE_ROW(fn::unit::isSelectableForCurrentPlayer), "auto_mixed", "Unit_IsSelectableForCurrentPlayer", GAME_REGISTERS(Unit_IsSelectableForCurrentPlayer)},
-    {EXE_ROW(fn::shared::fn_6529E0), "auto_mixed", "function_6529E0", GAME_MEMBER(function_6529E0)},
+    {EXE_ROW(fn::shared::fn_6529E0), "auto_mixed", "function_6529E0", enter_6529E0},
     {EXE_ROW(fn::other::BSP_ObserverMember_Cleanup), "auto_mixed", "ObserverMember_Cleanup", GAME_MEMBER(ObserverMember_Cleanup)},
     {EXE_ROW(fn::mixed::ObserverRef_Destruct), "auto_mixed", "ObserverRef_Destruct", GAME_MEMBER(ObserverRef_Destruct)},
     {EXE_ROW(fn::mixed::function_668420), "auto_mixed", "function_668420", GAME_MEMBER(function_668420)},
@@ -229,7 +235,7 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00625900 = GAME_MEMBER(function_625900); extern "C" void k3_00625900(x32::Cpu& c) { k3a_00625900(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00645160 = GAME_REGISTERS(Unit_IsSelectableForCurrentPlayer); extern "C" void k3_00645160(x32::Cpu& c) { k3a_00645160(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00653390 = GAME_MEMBER(ObserverMember_Cleanup); extern "C" void k3_00653390(x32::Cpu& c) { k3a_00653390(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_006529E0 = GAME_MEMBER(function_6529E0); extern "C" void k3_006529E0(x32::Cpu& c) { k3a_006529E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_006529E0 = enter_6529E0; extern "C" void k3_006529E0(x32::Cpu& c) { k3a_006529E0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

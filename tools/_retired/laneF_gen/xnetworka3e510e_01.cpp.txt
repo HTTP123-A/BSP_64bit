@@ -1,0 +1,26 @@
+// A3E600
+void XLiveManager_RefreshProfileName_Provisional(XLiveManager* self, u32 arg1) {
+    u32 local[32]{};
+    if (arg1 & 1 && exe::function_A4D566(0, local, 128) == 0) {
+        void* p = &self->field_90;
+        const s32 strcmp = exe::strcmp(p, local);
+        if (strcmp != 0) {
+            std::memcpy(p, local, 128u);
+            if (self->field_11C == 0) {
+                const s32 value_18 = self->field_18;
+                if (value_18 != 0) call(u32(value_18), 0);
+            }
+        }
+    }
+}
+
+// A3E5D0
+u64 XenonSystemManager_GetOnlineXuid(XenonSystemManager* self) {
+    const s32 value_3B8 = self->field_3B8;
+    if (value_3B8 == 1) return 0ull;
+    u64 local[5]{};
+    exe::XUserGetSigninInfo(value_3B8, 2, local);
+    return *local;
+}
+
+

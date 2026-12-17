@@ -297,12 +297,27 @@ CG* function_A4C5A0(CG* self) {
 }
 
 // A4C620
-CG* CG_scalar_deleting_dtor(CG* self, u32 arg1) {
-    exe::MediaList_Destroy_Provisional(&self->field_4);
-    g_F8AEF8 = 0;
-    self->vtable = kText_A;
-    if (arg1 & 1) exe::free(self);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_A4C620(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    esi = ecx;
+    ecx = esi + 4;
+    enter(c, entry - 4, game::exe::fn::other::BSP_MediaList_Destroy_Provisional, game::exe::fn::menu::CG_scalar_deleting_dtor_A4C620 + 0xB);  // MediaList_Destroy_Provisional
+    { const u8 result = u8(part<u8>(arg1, 0) & 1); zero = result == 0; }
+    memory<u32>(game::exe::var::data::data_F8AEF8) = 0;
+    memory<u32>(esi) = game::exe::vtable::NoTable;  // "@$A"
+    if (zero) goto atA4C64B;
+    word8 = esi;
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::menu::CG_scalar_deleting_dtor_A4C620 + 0x28);  // _free
+atA4C64B:
+    eax = esi;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
 
 // ---- functions whose arguments come in registers
@@ -319,7 +334,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_HardwareInfo_Construct), "auto_menu", "HardwareInfo_Construct", GAME_MEMBER(HardwareInfo_Construct)},
     {EXE_ROW(fn::other::BSP_OnlineSignin_RequestUser), "auto_menu", "OnlineSignin_RequestUser", GAME_MEMBER(OnlineSignin_RequestUser)},
     {EXE_ROW(fn::menu::function_A4C5A0), "auto_menu", "function_A4C5A0", GAME_MEMBER(function_A4C5A0)},
-    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_A4C620), "auto_menu", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {EXE_ROW(fn::menu::CG_scalar_deleting_dtor_A4C620), "auto_menu", "CG_scalar_deleting_dtor", enter_A4C620},
 };
 extern "C" const x32::Fn k3a_00991910 = GAME_MEMBER(function_991910); extern "C" void k3_00991910(x32::Cpu& c) { k3a_00991910(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009927D0 = GAME_MEMBER(HardwareInfo_Construct); extern "C" void k3_009927D0(x32::Cpu& c) { k3a_009927D0(c); }   // K3 direct target

@@ -36,21 +36,6 @@ Object_2* function_7E1D30(Object_2* self, Object_2* last, Ref<Observer>* value) 
     }
 }
 
-// 7E23B0
-void engine_step_rpm_noop(u32, u32) {
-
-}
-
-// 7E23C0
-void engine_apply_spin_noop(u32) {
-
-}
-
-// 7E23D0
-void engine_blur_blend_noop() {
-
-}
-
 // 7E29A0
 Object_2* ObserverSet_Remove(ObserverSet* self, Observer* observer) {
     Ref<Observer> local{};
@@ -442,9 +427,6 @@ void enter_7F22E0(Cpu& c) { enterPrivate(c, 1, [&] { return plane_squadron_follo
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::function_7E1150), "lanec_planes", "function_7E1150", GAME_MEMBER(function_7E1150)},
     {EXE_ROW(fn::planes::fn_7E1D30), "lanec_planes", "function_7E1D30", GAME_REGISTERS(function_7E1D30)},
-    {EXE_ROW(fn::planes::engine_step_rpm_noop), "lanec_planes", "engine_step_rpm_noop", GAME_STDCALL(engine_step_rpm_noop)},
-    {EXE_ROW(fn::planes::engine_apply_spin_noop), "lanec_planes", "engine_apply_spin_noop", GAME_STDCALL(engine_apply_spin_noop)},
-    {EXE_ROW(fn::planes::engine_blur_blend_noop), "lanec_planes", "engine_blur_blend_noop", GAME_STDCALL(engine_blur_blend_noop)},
     {EXE_ROW(fn::other::BSP_ObserverSet_Remove_007e29a0), "lanec_planes", "ObserverSet_Remove", GAME_MEMBER(ObserverSet_Remove)},
     {EXE_ROW(fn::planes::function_7EB0D0), "lanec_planes", "function_7EB0D0", GAME_MEMBER(function_7EB0D0)},
     {EXE_ROW(fn::planes::plane_squadron_leader_position), "lanec_planes", "plane_squadron_leader_position", GAME_MEMBER(plane_squadron_leader_position)},

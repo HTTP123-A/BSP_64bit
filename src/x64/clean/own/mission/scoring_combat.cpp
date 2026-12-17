@@ -22,8 +22,8 @@ float distance(Unit* a, Unit* b) {
 s32& countOf(Counts3& map, s32 first, s32 second, s32 third) { return valueOf(valueOf(valueOf(map, first), second), third); }
 
 struct StoryOrder {
-    static u32 key(const HitStory& story) { return story.units; }
-    static u32 key(u32 units) { return units; }
+    static s32 key(const HitStory& story) { return static_cast<s32>(story.units); }      // the exe compares signed (915642 jge)
+    static s32 key(u32 units) { return static_cast<s32>(units); }
     template <class A, class B> bool operator()(const A& a, const B& b) const { return key(a) < key(b); }
 };
 HitStory* find(Tree<HitStory>& stories, u32 units) {
@@ -31,9 +31,11 @@ HitStory* find(Tree<HitStory>& stories, u32 units) {
     return node == stories.endNode() ? nullptr : &node->value;
 }
 HitStory& storyOf(Tree<HitStory>& stories, u32 units) {
-    HitStory story{};
-    story.units = units;
-    return stories.insert(story, StoryOrder())->value;
+    return stories.findOrInsert(units, StoryOrder(), [units] {             // map[units] (915610): lower_bound, then insert with that hint
+        HitStory story{};
+        story.units = units;
+        return story;
+    })->value;
 }
 // a counter among the awards; the award itself comes when the counter reaches its limit
 void countForAward(Scoring& scoring, u32 player, const char* counter, const char* award) {

@@ -11,15 +11,15 @@ constexpr float kWhole = 100.0f;
 using CurvePool = Pool<PoolBlock<sizeof(Curve), 128>>;
 CurvePool& pool() { return global<CurvePool>(exe::var::effects::curvePool); }
 
-// the game looked for the piece without an end
-template <class PIECE> const PIECE* pieceAt(const Curve& c, float share) {
+// the piece that holds the share: the game walks on while the share lies behind a piece's end, without a last one (AFFA70 / AFFAE0);
+// the last piece ends at 100
+template <class PIECE> const PIECE& pieceAt(const Curve& c, float share) {
     const PIECE* piece = c.piecesAs<PIECE>();
-    if (!piece || c.count == 0) return nullptr;
-    for (const PIECE* last = piece + c.count - 1; piece != last && piece->to < share;) ++piece;
-    return piece;
+    while (share > piece->to) ++piece;
+    return *piece;
 }
 float valueOf(const CubicPiece& p, float x) { return ((p.cubic * x + p.square) * x + p.slope) * x + p.value; }
-float highestOf(const StraightPiece& p) { return std::max(p.value, p.value + p.slope * (p.to - p.from)); }
+float highestOf(const StraightPiece& p) { return p.slope > 0.0f ? (p.to - p.from) * p.slope + p.value : p.value; }
 float highestOf(const CubicPiece& p) {
     const float length = p.to - p.from;
     float best = std::max(p.value, valueOf(p, length));
@@ -33,16 +33,28 @@ float highestOf(const CubicPiece& p) {
     }
     return best;
 }
-template <class PIECE> float highestOf(const Curve& c) {
-    const PIECE* pieces = c.piecesAs<PIECE>();
-    float best = pieces ? pieces[0].value : 0.0f;
-    for (int i = 0; i < c.count; ++i) best = std::max(best, highestOf(pieces[i]));
-    return best;
+// B001A0: from a field of the first piece (straight: its value; cubic: sic, its cubic factor), over the pieces until one reaches 100
+template <class PIECE> float highestOf(const Curve& c, float best) {
+    for (const PIECE* p = c.piecesAs<PIECE>();; ++p) {
+        const float high = highestOf(*p);
+        if (!(best > high)) best = high;
+        if (p->to >= kWhole) return best;
+    }
 }
+// the sum of a curve from 0 to share: the piece's sum before it, and the part in it
+float areaIn(const StraightPiece& p, float share) {
+    const float x = share - p.from;
+    return (x * p.slope * 0.5f + p.value) * x + p.area;
+}
+float areaIn(const CubicPiece& p, float share) {
+    const float x = share - p.from;
+    return (((p.cubic * x * 0.25f + p.square / 3.0f) * x + p.slope * 0.5f) * x + p.value) * x + p.area;
+}
+template <class PIECE> float areaTo(const Curve& c, float share) { return areaIn(pieceAt<PIECE>(c, share), share); }
+// B00120 / B000A0: no test for room; the sum so far is worked out as a curve of this kind of piece, whatever the curve's kind
 template <class PIECE> void appendTo(Curve& c, const PIECE& piece) {
-    if (c.count >= c.room) return;
+    const float area = c.count ? areaTo<PIECE>(c, c.piecesAs<PIECE>()[c.count - 1].to) : 0.0f;
     PIECE& place = c.piecesAs<PIECE>()[c.count];
-    const float area = c.count ? c.areaTo(c.piecesAs<PIECE>()[c.count - 1].to) : 0.0f;
     place = piece;
     place.area = area;
     ++c.count;
@@ -50,30 +62,27 @@ template <class PIECE> void appendTo(Curve& c, const PIECE& piece) {
 }  // namespace
 
 // ---- looking up
-float Curve::at(float share) const {
+float Curve::at(float share) const {                                   // 0xAFFA70 / 0xAFFAE0: no count or null check, the last piece ends at 100
     if (kind == kConstant) return constant;
     if (kind == kStraight) {
-        const auto* p = pieceAt<StraightPiece>(*this, share);
-        return p ? (share - p->from) * p->slope + p->value : 0.0f;
+        const auto& p = pieceAt<StraightPiece>(*this, share);
+        return share == p.from ? p.value : (share - p.from) * p.slope + p.value;
     }
-    const auto* p = pieceAt<CubicPiece>(*this, share);
-    if (!p) return 0.0f;
-    const float x = share - p->from;
-    return x == 0.0f ? p->area : valueOf(*p, x);                          // sic: the wrong field at the start of a piece; the effects were made with it
+    const auto& p = pieceAt<CubicPiece>(*this, share);
+    return share == p.from ? p.area : valueOf(p, share - p.from);         // sic: the wrong field at the start of a piece; the effects were made with it
 }
 float Curve::areaTo(float share) const {
     if (kind == kConstant) return constant * share;
-    if (kind == kStraight) {
-        const auto* p = pieceAt<StraightPiece>(*this, share);
-        const float x = p ? share - p->from : 0.0f;
-        return p ? (x * p->slope * 0.5f + p->value) * x + p->area : 0.0f;
-    }
-    const auto* p = pieceAt<CubicPiece>(*this, share);
-    const float x = p ? share - p->from : 0.0f;
-    return p ? (((p->cubic * x * 0.25f + p->square / 3.0f) * x + p->slope * 0.5f) * x + p->value) * x + p->area : 0.0f;
+    return kind == kStraight ? effects::areaTo<StraightPiece>(*this, share) : effects::areaTo<CubicPiece>(*this, share);
 }
 float Curve::highest() const {
-    const float value = kind == kConstant ? constant : kind == kStraight ? highestOf<StraightPiece>(*this) : highestOf<CubicPiece>(*this);
+    float value;
+    switch (kind) {
+    case kConstant: value = constant; break;
+    case kStraight: value = highestOf<StraightPiece>(*this, piecesAs<StraightPiece>()->value); break;
+    case kCubic: value = highestOf<CubicPiece>(*this, piecesAs<CubicPiece>()->cubic); break;
+    default: return 0.0f;
+    }
     return (spread / kWhole + 1.0f) * value;
 }
 float randomFactor(const Curve* curve) {
@@ -88,9 +97,9 @@ void Curve::start() {
     count = room = 0;
     kind = kConstant;
 }
-void Curve::makeRoom(u8 wanted) {
+void Curve::makeRoom(u8 wanted) {                                        // AFFD70: only curves of pieces have a block
     room = wanted;
-    if (kind == kConstant) return;
+    if (kind != kStraight && kind != kCubic) return;
     release(pieces.get());
     setRef(pieces, allocate(wanted * static_cast<u32>(kind == kStraight ? sizeof(StraightPiece) : sizeof(CubicPiece))));
 }
@@ -101,9 +110,9 @@ void Curve::destroy() {
     release(pieces.get());
     pieces.address = 0;                                                   // as the exe: a second end must not free it again
 }
-Curve* newCurve() {
+Curve* newCurve() {                                                       // AFF9B0 on a place of the pool
     auto* curve = static_cast<Curve*>(pool().take());
-    curve->spread = 0.0f;
+    curve->spread = 0.0f;                                                 // the game left it to the pool's old memory; its callers set it
     curve->start();
     return curve;
 }
@@ -138,17 +147,21 @@ void CurveKey::findPiece(const CurveKey& next) {                         // 0xAF
 void CurveKeys::construct() {
     keys.items.address = 0;
     keys.count = keys.capacity = 0;
-    kind = Curve::kConstant;                                              // the game left it open: a line it could not read gave a curve of chance
-    keys.reserve(32);
+    kind = Curve::kConstant;                                              // on purpose (docs/BEHAVIOUR_CHANGES.md): the game left it unset and crashed on a line it could not read
+    unused0E = 0;                                                         // the game's kind is a whole word; makeCurve reads all of it (B10.71/72: stack junk here = no curve)
+    reserve(32);
+}
+void CurveKeys::reserve(s32 wanted) {                                     // AFBDB0: at least 4
+    keys.reserve(std::max(wanted, 4));
 }
 void CurveKeys::destroy() { release(keys.items.get()); keys.items.address = 0; keys.count = keys.capacity = 0; }
-s32 CurveKeys::insert(const CurveKey& key) {
+s32 CurveKeys::insert(const CurveKey& key) {                              // AFC260: behind the points that come before it in time
     s32 at = 0;
-    while (at < keys.count && keys[at].time < key.time) ++at;
-    const CurveKey added = key;
-    keys.append(added);
+    while (at < keys.count && key.time > keys[at].time) ++at;
+    if (keys.count == keys.capacity) reserve(2 * keys.capacity);
+    keys[keys.count++] = key;
     for (s32 i = keys.count - 1; i > at; --i) keys[i] = keys[i - 1];
-    keys[at] = added;
+    if (at < keys.count - 1) keys[at] = key;
     return at;
 }
 void CurveKeys::startFlat(float first, float last) {
@@ -165,52 +178,77 @@ void CurveKeys::startFlat(float first, float last) {
     key.in = directionOf(-kWhole, first - last);
     insert(key);
 }
-bool CurveKeys::readPoints(const Words& words, int at, bool smooth) {
-    const s32 count = words[at + 1].whole();
+// AFC470: every number is a word of its own, asked for when it is needed (a new text of the pool each time, as in the game)
+bool CurveKeys::readPoints(const char* line, bool smooth) {
+    const s32 count = wordOf(line, 1).whole();
     if (count < 2) return false;
     kind = smooth ? Curve::kCubic : Curve::kStraight;
-    keys.count = 0;
+    unused0E = 0;                                                         // AFC566 / AFC9A3: the game writes the kind as a whole word
+    destroy();                                                            // the old points go back; the first insert takes a new block
+    // a direction is two words; the game asks for the second one first and gives the first one back first
+    const auto direction = [line](int at) {
+        PoolText y = wordOf(line, at + 1), x = wordOf(line, at);
+        const CurveKey::Direction read{x.number(), y.number()};
+        x.clear();
+        y.clear();
+        return read;
+    };
     const int wordsEach = smooth ? 6 : 2;
     for (s32 i = 0; i < count; ++i) {
-        const auto number = [&](int n) { return words[at + 2 + i * wordsEach + n].number(); };
-        CurveKey key{};
-        key.time = number(0);
-        key.value = number(1);
+        const int at = 2 + i * wordsEach;
+        CurveKey key{};                                                   // the piece fields are the game's stack junk; findPiece sets them
+        key.time = wordOf(line, at).number();
+        key.value = wordOf(line, at + 1).number();
         key.place = i == 0 ? CurveKey::kFirst : i == count - 1 ? CurveKey::kLast : CurveKey::kMiddle;
         if (key.place == CurveKey::kFirst && key.time != 0.0f) return false;
         if (key.place == CurveKey::kLast && key.time != kWhole) return false;
-        key.in = smooth ? CurveKey::Direction{number(2), number(3)} : CurveKey::Direction{-1.0f, 0.0f};
-        key.out = smooth ? CurveKey::Direction{number(4), number(5)} : CurveKey::Direction{1.0f, 0.0f};
+        key.in = smooth ? direction(at + 2) : CurveKey::Direction{-1.0f, 0.0f};
+        key.out = smooth ? direction(at + 4) : CurveKey::Direction{1.0f, 0.0f};
         insert(key);
     }
     return true;
 }
-bool CurveKeys::read(const Words& words, int at) {
-    const Word how = words[at];
-    if (how.is("Hermite")) return readPoints(words, at, true);
-    if (how.is("Linear")) return readPoints(words, at, false);
+bool CurveKeys::read(const char* line) {
+    const PoolText how = wordOf(line, 0);                                 // kept to the end, as in the game
+    if (how.is("Hermite")) return readPoints(line, true);
+    if (how.is("Linear")) return readPoints(line, false);
     if (!how.is("Const")) return false;
     kind = Curve::kConstant;
-    if (!keys.isEmpty()) keys[0].value = words[at + 1].number();
+    unused0E = 0;
+    const float value = wordOf(line, 1).number();
+    if (keys.items) keys.items.get()[0].value = value;                    // sic: the first point, counted or not (the readers start every curve flat)
     return true;
 }
 Curve* CurveKeys::makeCurve() {
+    // AFBF60: a piece between each two points (the room is the number of pieces as a byte); a constant takes the first point
+    // without a test; a line of another kind gives no curve (the taken place stays lost, as in the game)
     Curve* curve = newCurve();
-    const s32 pieces = std::min(keys.count - 1, 255);
-    if (kind == Curve::kConstant || pieces < 1) {                         // also a line with too few points; the game crashed
-        curve->constant = first();
+    const s32 pieces = keys.count - 1;
+    switch (static_cast<u32>(kind) | static_cast<u32>(unused0E) << 16) {  // the game reads the kind with the two bytes after it
+    case Curve::kConstant:
+        curve->kind = kind;
+        curve->constant = keys[0].value;
         return curve;
-    }
-    curve->kind = kind;
-    curve->makeRoom(static_cast<u8>(pieces));
-    for (s32 i = 0; i < pieces; ++i) {
-        CurveKey &key = keys[i], &next = keys[i + 1];
-        if (kind == Curve::kCubic) {
-            key.findPiece(next);
+    case Curve::kStraight:
+        curve->kind = kind;
+        curve->makeRoom(static_cast<u8>(pieces));
+        for (s32 i = 0; i < pieces; ++i) {
+            const CurveKey &key = keys[i], &next = keys[i + 1];
+            curve->append(StraightPiece{key.time, next.time, key.value, (next.value - key.value) / (next.time - key.time), 0.0f});
+        }
+        return curve;
+    case Curve::kCubic:
+        curve->kind = kind;
+        for (s32 i = 0; i < pieces; ++i) keys[i].findPiece(keys[i + 1]);
+        curve->makeRoom(static_cast<u8>(pieces));
+        for (s32 i = 0; i < pieces; ++i) {
+            const CurveKey &key = keys[i], &next = keys[i + 1];
             curve->append(CubicPiece{key.time, next.time, 0.0f, key.cubic, key.square, key.slope, key.start});
-        } else curve->append(StraightPiece{key.time, next.time, key.value, (next.value - key.value) / (next.time - key.time), 0.0f});
+        }
+        return curve;
+    default:
+        return nullptr;
     }
-    return curve;
 }
 
 // ---- the functions of the game
@@ -230,16 +268,20 @@ float highestValue(const Curve* curve) { return curve->highest(); }
 float highestOfPiece(const CubicPiece* piece) { return highestOf(*piece); }
 
 CurveKeys* constructKeys(CurveKeys* keys) { keys->construct(); return keys; }
-void reserveKeys(CurveKeys* keys, s32 wanted) { keys->keys.reserve(std::max(wanted, 4)); }
+void reserveKeys(CurveKeys* keys, s32 wanted) { keys->reserve(wanted); }
 CurveKeys* copyKeys(CurveKeys* keys, const CurveKeys* from) {
     release(keys->keys.items.get());
     keys->keys = {};
-    keys->keys.reserve(std::max(from->keys.count, 4));
-    for (const CurveKey& key : from->keys) keys->keys.append(key);
+    keys->reserve(from->keys.count);                                      // AFC1D0: the points only, not the kind
+    for (s32 i = 0; i < from->keys.count; ++i) {
+        if (keys->keys.count == keys->keys.capacity) keys->reserve(2 * keys->keys.capacity);
+        keys->keys[keys->keys.count++] = from->keys[i];
+    }
     return keys;
 }
-CurveKey* constructKey(CurveKey* key) {
-    *key = {};
+CurveKey* constructKey(CurveKey* key) {                                   // AFB670: the piece fields are left as they were
+    key->time = key->value = 0.0f;
+    key->in = key->out = {};                                              // the game copies two words of its stack here (no meaning)
     key->place = CurveKey::kMiddle;
     return key;
 }
@@ -253,7 +295,7 @@ void setIncoming(CurveKey::Direction* d, float x, float y) { setDirection(d, std
 void setOutgoing(CurveKey::Direction* d, float x, float y) { setDirection(d, std::max(x, 0.1f), y); }
 s32 insertKey(CurveKeys* keys, const CurveKey* key) { return keys->insert(*key); }
 void startFlat(CurveKeys* keys, float first, float last) { keys->startFlat(first, last); }
-bool readKeys(CurveKeys* keys, const Ref<const char>* line) { return keys->read(Words(line->get()), 0); }
+bool readKeys(CurveKeys* keys, const Ref<const char>* line) { return keys->read(line->get()); }
 Curve* makeCurve(CurveKeys* keys) { return keys->makeCurve(); }
 float firstValue(const CurveKeys* keys) { return keys->first(); }
 s32 firstWhole(const CurveKeys* keys) { return static_cast<s32>(keys->first()); }

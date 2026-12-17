@@ -12,6 +12,7 @@
 // Heel laws and wave roll: heel.cpp. Turn loss ([turnloss] enabled=1, off unless set): a ship that turns hard aims at a lower speed (turn_loss.h).
 // Precision: plain float; the exe computes in x87 (24 or 53 bits). Proof: tests/ships/hydro_test.cpp against the exe, within a small tolerance.
 #include "hydro.h"
+#include "../shared/geometry.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "site_types.h"
 #include "turn_loss.h"
@@ -150,9 +151,7 @@ float afterTurnLoss(HullBody* controller, Ship* ship, float wanted, float second
 
 // ---- the dive of a submarine (after its water forces): towards the depth of its level, nose down or up while it goes
 float curve(float x0, float y0, float x1, float y1, float x) {               // 0x419010: y0 .. y1 between x0 and x1, never beyond
-    if (x1 == x0) return y0;
-    const float y = (y1 - y0) * ((x - x0) / (x1 - x0)) + y0;
-    return std::clamp(y, std::min(y0, y1), std::max(y0, y1));
+    return ::game::interpolateClamped(x0, y0, x1, y1, x);
 }
 bool needsTheSurface(Submarine* sub) {                                       // out of air, or carries a plane that it must launch on the surface
     return sub->needsAir || thiscall<bool, ::game::exe::fn::sceneFile::catapultNeedsSurface>(sub);

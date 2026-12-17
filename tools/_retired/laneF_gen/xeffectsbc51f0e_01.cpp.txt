@@ -1,0 +1,8 @@
+// BC6F70
+LightningModel* LightningModel_DeletingDestructor(LightningModel* self, u32 arg1) {
+    self->dir00 = kTable_LightningModel;
+    exe::LightningModel_DestructBody(self);
+    if (arg1 & 1) exe::LightningModelPool_Free(&g_1090A68, self);
+    return self;
+}
+

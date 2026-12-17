@@ -98,7 +98,7 @@ bool remember(Array<Seen>& memory, Entity* target, bool isFree, float seconds) {
     setRef(seen.target, target);
     seen.isFree = isFree;
     seen.seconds = seconds * randomBetween(0.8f, 1.2f);                   // not all at the same time
-    memory.append(seen);
+    memory.append(seen, Array<Seen>::Growth::kTwicePlusTwo);             // 72F784
     return isFree;
 }
 struct LineOfFire { u32 table; Ref<Gun> gun; Ref<void> predicate; Array<Seen> memory; };
@@ -135,10 +135,15 @@ bool sees(Lookout* lookout, Entity* target) {
 }
 void forgetOld(Lookout* lookout, float seconds) {
     lookout->seconds -= seconds;
-    for (Seen& seen : lookout->memory) seen.seconds -= seconds;
     Array<Seen>& memory = lookout->memory;
-    const auto* last = std::remove_if(memory.begin(), memory.end(), [](const Seen& seen) { return seen.seconds < 0.0f; });
-    memory.count = static_cast<s32>(last - memory.begin());
+    for (u32 i = 0; i < static_cast<u32>(memory.count); ++i) {             // 862C4F: one pass; a forgotten one is closed up at once by moving the rest down
+        Seen* const items = memory.begin();
+        items[i].seconds -= seconds;
+        if (!(0.0f > items[i].seconds)) continue;
+        for (Seen* at = items + i; at != items + memory.count - 1; ++at) *at = at[1];
+        --memory.count;
+        --i;
+    }
 }
 
 // ---- aiming error: the crews shoot at a place beside the target, the farther away the farther off, up to a limit; both by the skill of the crew
@@ -168,18 +173,37 @@ AimError* beginAim(AimError* e, Entity* shooter, Entity* target) {
     e->since80 = e->since = global<float>(exe::var::gameTime);
 
     const ErrorOfSkill& error = global<ErrorOfSkill>(global<u32>(exe::var::skills::aimErrors) + static_cast<u32>(e->skill) * sizeof(ErrorOfSkill));
-    const Vec3 place = positionOf(target);
-    const float most = std::min(lengthOf(positionOf(shooter) - place) * error.perMetre, error.most);
-    e->distance = randomBetween(most * error.spread, most);
+    // 864880 as the exe: the length in x87 precision with its "too short = 0", the offset turned about the up axis by the game's turnVector,
+    // the lead asked of the target twice (once for where it was, once for where it goes), the settings asked once, first
+    const float mostOfSkill = error.most;
+    const Vec3& place = positionOf(target);
+    const Vec3& from = positionOf(e->shooter.get());
+    const float dx = from.x - place.x, dy = from.y - place.y, dz = from.z - place.z;
+    const float square = static_cast<float>(static_cast<double>(dx) * dx + static_cast<double>(dy) * dy + static_cast<double>(dz) * dz);
+    const float length = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f;
+    const float scaled = static_cast<float>(static_cast<double>(error.perMetre) * length);
+    const float most = mostOfSkill > scaled ? scaled : mostOfSkill;
+    e->distance = randomBetween(static_cast<float>(static_cast<double>(most) * error.spread), most);
     e->angle = randomBetween(0.0f, kTwoPi);
-    e->offset = {std::sin(e->angle) * e->distance, 0.0f, std::cos(e->angle) * e->distance};
+    e->offset = {0.0f, 0.0f, e->distance};
+    Vec3 up{0.0f, 1.0f, 0.0f};                                            // the exe hands this same place to the first lead below as room for its answer
+    callRegisters(exe::fn::turningGun::turnVector, &e->offset, &e->offset, {&up, e->angle});
 
+    const float leadSeconds = settings().leadSeconds;
+    Entity* aimedAt = e->target.get();
+    if (aimedAt->worldIsFresh == 0) call(exe::fn::entity::refreshWorld, aimedAt);
+    call(exe::fn::other::BSP_Matrix_Copy4x4X87, &e->targetBefore, {&aimedAt->world});
+    const auto leadOf = [&](Entity* t, Vec3* room) {
+        const Vec3& velocity = *callVirtual<const Vec3*>(t, 13, {room});
+        return Vec3{static_cast<float>(static_cast<double>(velocity.x) * leadSeconds), static_cast<float>(static_cast<double>(velocity.y) * leadSeconds),
+                    static_cast<float>(static_cast<double>(velocity.z) * leadSeconds)};
+    };
+    const Vec3 behind = leadOf(e->target.get(), &up);
+    e->targetBefore.place = e->targetBefore.place - behind;
     Vec3 room;
-    const Vec3 lead = *callVirtual<const Vec3*>(target, 13, {&room}) * settings().leadSeconds;
-    e->targetBefore = worldOf(target);
-    e->targetBefore.place = e->targetBefore.place - lead;
-    e->targetAhead = place + lead;
-    e->targetAhead.y = 0.0f;
+    const Vec3 ahead = leadOf(e->target.get(), &room);
+    const Vec3& now = positionOf(e->target.get());
+    e->targetAhead = {now.x + ahead.x, 0.0f, now.z + ahead.z};
     return e;
 }
 struct GunBot { u8 unknown00[0x84]; Vec3 aimOffset; };

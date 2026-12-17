@@ -1,0 +1,76 @@
+// 71BB40
+// to polish: 3 places without a name, block left with break
+Object_11* GameResource_AppendAndClassifyItem(GameResource* self, Object_11* object) {
+    Ref<Object_11> local{};
+    local.address = addressOf(object);
+    auto* local2 = local.get();
+    exe::Resource_AppendRawItem(self, local2);
+    Object_11* object2{};
+    if (local2 && callVirtual<bool>(local2, 3, {g_E19B64})) {
+        object2 = local2;
+    }
+    else {
+        object2 = nullptr;
+    }
+    local.address = addressOf(object2);
+    if (object2) return exe::GameResource_Type64List_AppendRawPointer(advance(self, 100), &local);
+    Object_11* result{};
+    if (local2 && callVirtual<bool>(local2, 3, {exe::GameResource_Type54Token()})) {
+        result = local2;
+    }
+    else {
+        result = nullptr;
+    }
+    local.address = addressOf(result);
+    if (result) return exe::GameResource_Type54List_AppendRawPointer(advance(self, 84), &local);
+    do {
+        if (local2) {
+            result = callVirtual<Object_11*>(local2, 3, {exe::GameResource_Type44Token()});
+            if (u8(addressOf(result)) != 0) break;
+        }
+        local2 = nullptr;
+    } while (false);
+    local.address = addressOf(local2);
+    if (!local2) return result;
+    auto* appendRawPointer = exe::GameResource_Type44List_AppendRawPointer(advance(self, 68), &local);
+    return appendRawPointer;
+}
+
+// 71BB40
+// to polish: 3 places without a name, block left with break
+Object_11* GameResource_AppendAndClassifyItem(GameResource* self, Object_11* object) {
+    Ref<Object_11> local{};
+    local.address = addressOf(object);
+    auto* local2 = local.get();
+    exe::Resource_AppendRawItem(self, local2);
+    Object_11* object2{};
+    if (local2 && callVirtual<bool>(local2, 3, {g_E19B64})) {
+        object2 = local2;
+    }
+    else {
+        object2 = nullptr;
+    }
+    local.address = addressOf(object2);
+    if (object2) return exe::GameResource_Type64List_AppendRawPointer(advance(self, 100), &local);
+    Object_11* result{};
+    if (local2 && callVirtual<bool>(local2, 3, {exe::GameResource_Type54Token()})) {
+        result = local2;
+    }
+    else {
+        result = nullptr;
+    }
+    local.address = addressOf(result);
+    if (result) return exe::GameResource_Type54List_AppendRawPointer(advance(self, 84), &local);
+    do {
+        if (local2) {
+            result = callVirtual<Object_11*>(local2, 3, {exe::GameResource_Type44Token()});
+            if (u8(addressOf(result)) != 0) break;
+        }
+        local2 = nullptr;
+    } while (false);
+    local.address = addressOf(local2);
+    if (!local2) return result;
+    auto* appendRawPointer = exe::GameResource_Type44List_AppendRawPointer(advance(self, 68), &local);
+    return appendRawPointer;
+}
+

@@ -1,6 +1,7 @@
 // xmenu733bb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu733bb0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu733bb0e {
@@ -118,37 +119,128 @@ void NarrativeList_Append(NarrativeList* self, String* entry, String* text2, s32
 }
 
 // 7349C0
-void NarrativeList_PushFrontUnlessSame(NarrativeList* self, String* string, String* string2, s32 arg3) {
-    if (self->field_C != 0) {
-        auto* child_4 = self->field_4.field_4.get();
-        auto* child_0 = child_4->field_0.get();
-        if (exe::NativeString_EqualsInsensitive(&child_0->field_8.field_4, string)) {
-            auto* child_42 = self->field_4.field_4.get();
-            auto* child_02 = child_42->field_0.get();
-            if (exe::NativeString_EqualsInsensitive(&child_02->field_8.field_C, string2)) return;
-        }
-    }
-    NarrativeEntry narrativeEntry{};
-    narrativeEntry.field_0 = kTable_NarrativeList;
-    narrativeEntry.field_4.length = 0;
-    narrativeEntry.field_4.characters.address = 0;
-    narrativeEntry.field_C.length = 0;
-    narrativeEntry.field_C.characters.address = 0;
-    narrativeEntry.field_14 = 0;
-    auto* child_03 = self->field_4.field_4->field_0.get();
-    auto* object = &self->field_4;
-    auto* buyNode = exe::NarrativeList_BuyNode(child_03, child_03->field_4, &narrativeEntry);
-    exe::STL_NarrativeList_Incsize(object, 1);
-    child_03->field_4.address = addressOf(buyNode);
-    buyNode->field_4->field_0.address = addressOf(buyNode);
-    exe::NarrativeEntry_Destruct(&narrativeEntry);
-    auto* child_43 = object->field_4.get();
-    auto* child_04 = child_43->field_0.get();
-    auto* string3 = &child_04->field_8.field_4;
-    string3->assign(*string);
-    auto* string4 = &child_04->field_8.field_C;
-    string4->assign(*string2);
-    child_04->field_8.field_14 = arg3;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_7349C0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    u32 &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
+    u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::pushFrontUnlessSame;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word28 = ebp;
+    word2C = esi;
+    esi = ecx;
+    eax = memory<u32>(esi + 0xC);
+    ebp = 0;
+    { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
+    word30 = edi;
+    if (zero) goto at734A28;
+    eax = memory<u32>(esi + 8);
+    edi = memory<u32>(eax);
+    if (edi != eax) goto at7349F4;
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::narrativeList::pushFrontUnlessSame + 0x34);  // LIBCRT_unmatched_00bf6713
+at7349F4:
+    eax = arg1;
+    word34 = eax;
+    ecx = edi + 0xC;
+    enter(c, entry - 0x34, game::exe::fn::menu::equalNames, game::exe::fn::narrativeList::pushFrontUnlessSame + 0x41);  // NativeString_EqualsInsensitive
+    if (u8(eax) == 0) goto at734A28;
+    eax = memory<u32>(esi + 8);
+    edi = memory<u32>(eax);
+    if (edi != eax) goto at734A13;
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::narrativeList::pushFrontUnlessSame + 0x53);  // LIBCRT_unmatched_00bf6713
+at734A13:
+    ecx = arg2;
+    word34 = ecx;
+    ecx = edi + 0x14;
+    enter(c, entry - 0x34, game::exe::fn::menu::equalNames, game::exe::fn::narrativeList::pushFrontUnlessSame + 0x60);  // NativeString_EqualsInsensitive
+    if (u8(eax) != 0) goto at734AF8;
+at734A28:
+    word34 = ebx;
+    word24 = game::exe::var::rdata::rdata_CFE960;
+    word20 = ebp;
+    word1C = ebp;
+    word18 = ebp;
+    word14 = ebp;
+    word10 = ebp;
+    eax = memory<u32>(esi + 8);
+    edi = memory<u32>(eax);
+    eax = memory<u32>(edi + 4);
+    esi += 4;
+    edx = entry - 0x24;
+    word38 = edx;
+    word3C = eax;
+    word40 = edi;
+    ecx = esi;
+    word4 = ebp;
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NarrativeList_BuyNode, game::exe::fn::narrativeList::pushFrontUnlessSame + 0xA2);  // NarrativeList_BuyNode
+    word38 = 1;
+    ecx = esi;
+    ebx = eax;
+    enter(c, entry - 0x38, game::exe::fn::other::STL_NarrativeList_Incsize_007341b0, game::exe::fn::narrativeList::pushFrontUnlessSame + 0xAD);  // STL_NarrativeList_Incsize_007341b0
+    memory<u32>(edi + 4) = ebx;
+    eax = memory<u32>(ebx + 4);
+    ecx = entry - 0x24;
+    memory<u32>(eax) = ebx;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_NarrativeEntry_Destruct, game::exe::fn::narrativeList::pushFrontUnlessSame + 0xC6);  // NarrativeEntry_Destruct
+    ecx = memory<u32>(esi + 4);
+    edi = memory<u32>(ecx);
+    if (edi != ecx) goto at734A94;
+    enter(c, entry - 0x34, game::exe::fn::crt::invalidParameter, game::exe::fn::narrativeList::pushFrontUnlessSame + 0xD4);  // LIBCRT_unmatched_00bf6713
+at734A94:
+    ebx = arg1;
+    esi = edi + 0xC;
+    if (esi == ebx) goto at734AC2;
+    edx = memory<u32>(ebx);
+    word38 = 1;
+    word3C = edx;
+    ecx = esi;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::narrativeList::pushFrontUnlessSame + 0xEB);  // NativeString_Resize
+    if (memory<u32>(ebx) == ebp) goto at734AC2;
+    eax = memory<u32>(esi);
+    ecx = memory<u32>(ebx + 4);
+    edx = memory<u32>(esi + 4);
+    word38 = eax;
+    word3C = ecx;
+    word40 = edx;
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::narrativeList::pushFrontUnlessSame + 0xFF);  // _memcpy
+at734AC2:
+    ebx = arg2;
+    esi = edi + 0x14;
+    if (esi == ebx) goto at734AF0;
+    eax = memory<u32>(ebx);
+    word38 = 1;
+    word3C = eax;
+    ecx = esi;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::narrativeList::pushFrontUnlessSame + 0x119);  // NativeString_Resize
+    if (memory<u32>(ebx) == ebp) goto at734AF0;
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(ebx + 4);
+    eax = memory<u32>(esi + 4);
+    word38 = ecx;
+    word3C = edx;
+    word40 = eax;
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::narrativeList::pushFrontUnlessSame + 0x12D);  // _memcpy
+at734AF0:
+    ecx = arg3;
+    memory<u32>(edi + 0x1C) = ecx;
+    ebx = word34;
+at734AF8:
+    ecx = wordC;
+    edi = word30;
+    esi = word2C;
+    ebp = word28;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0x10; return;
 }
 
 // 734BF0
@@ -221,7 +313,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::endText), "auto_menu", "MissionNarrative_EndEntry", GAME_MEMBER(MissionNarrative_EndEntry)},
     {EXE_ROW(fn::other::BSP_NarrativeList_BuyNode), "auto_menu", "NarrativeList_BuyNode", GAME_STDCALL(NarrativeList_BuyNode)},
     {EXE_ROW(fn::mission::appendNarrative), "auto_menu", "NarrativeList_Append", GAME_MEMBER(NarrativeList_Append)},
-    {EXE_ROW(fn::narrativeList::pushFrontUnlessSame), "auto_menu", "NarrativeList_PushFrontUnlessSame", GAME_MEMBER(NarrativeList_PushFrontUnlessSame)},
+    {EXE_ROW(fn::narrativeList::pushFrontUnlessSame), "auto_menu", "NarrativeList_PushFrontUnlessSame", enter_7349C0},
     {EXE_ROW(fn::missionNarrative::sendToPlayer), "auto_menu", "MissionNarrative_SendToPlayer", GAME_MEMBER(MissionNarrative_SendToPlayer)},
     {EXE_ROW(fn::other::BSP_NarrativeList_Clear), "auto_menu", "NarrativeList_Clear", GAME_MEMBER(NarrativeList_Clear)},
     {EXE_ROW(fn::menu::eraseText), "auto_menu", "function_734D20", GAME_MEMBER(function_734D20)},
@@ -234,7 +326,7 @@ extern "C" const x32::Fn k3a_00733F00 = GAME_MEMBER(NarrativeCallbackHolder_Dest
 extern "C" const x32::Fn k3a_00734140 = GAME_MEMBER(MissionNarrative_EndEntry); extern "C" void k3_00734140(x32::Cpu& c) { k3a_00734140(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007342B0 = GAME_STDCALL(NarrativeList_BuyNode); extern "C" void k3_007342B0(x32::Cpu& c) { k3a_007342B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00734870 = GAME_MEMBER(NarrativeList_Append); extern "C" void k3_00734870(x32::Cpu& c) { k3a_00734870(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007349C0 = GAME_MEMBER(NarrativeList_PushFrontUnlessSame); extern "C" void k3_007349C0(x32::Cpu& c) { k3a_007349C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007349C0 = enter_7349C0; extern "C" void k3_007349C0(x32::Cpu& c) { k3a_007349C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00734CE0 = GAME_MEMBER(NarrativeList_Clear); extern "C" void k3_00734CE0(x32::Cpu& c) { k3a_00734CE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00734D20 = GAME_MEMBER(function_734D20); extern "C" void k3_00734D20(x32::Cpu& c) { k3a_00734D20(c); }   // K3 direct target
 const bool installed = install(rows);

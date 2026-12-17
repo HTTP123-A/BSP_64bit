@@ -42,7 +42,8 @@ template <class BLOCK> struct Pool : PoolHead {
         const Guard guard(&lock);
         auto* place = static_cast<typename std::remove_extent_t<decltype(BLOCK::places)>*>(object);
         BLOCK& block = *blocks[static_cast<s32>(place->block)].get();
-        block.freePlaces[block.freeCount++] = static_cast<u16>(place - block.places);
+        const s32 bytes = static_cast<s32>(addressOf(place) - addressOf(block.places));   // the game divides the bytes (signed, AF60B0), no pointer difference
+        block.freePlaces[block.freeCount++] = static_cast<u16>(bytes / static_cast<s32>(sizeof(*place)));
         firstWithSpace = std::min(firstWithSpace, place->block);
     }
     void trim() {                                                         // blocks that are all free go back to the heap

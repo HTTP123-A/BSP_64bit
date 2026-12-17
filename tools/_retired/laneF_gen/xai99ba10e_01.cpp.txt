@@ -1,0 +1,76 @@
+// 99C2C0
+// to polish: block left with break
+s32 BotTask_IsCommandStillValidBase(BotTask* self) {
+    if (self->ownerBot.field_2F8) {
+        auto* result = callVirtual<Object_19*>(self, 15);
+        if (result) {
+            auto* result2 = callVirtual<WeaponDirector*>(self->ownerBot.field_2F8.get(), 69);
+            s32 value{};
+            if (exe::WeaponDirector_CurrentCommand(result2) == result) {
+                value = 1;
+            }
+            else {
+                value = 0;
+            }
+            do {
+                if (exe::WeaponDirector_CurrentCommand(result2) == pointer<Object_19>(game::exe::var::attackMoveOrder)) {
+                    const s32 result3 = callVirtual<s32>(result, 3);
+                    if (result3 == 1 || result3 == 2) break;
+                }
+                if (u8(value) == 0) return 0;
+            } while (false);
+            Object_18 local2{};
+            callVirtual(self, 3 /* valid */, {&local2});
+            if (local2.field_C != 0) {
+                u32 local[3]{};
+                auto* resolvePosition = exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(result2), local);
+                Vector3 vector3{};
+                vector3.field_0 = resolvePosition->x - local2.field_0;
+                vector3.field_4 = resolvePosition->y - local2.field_4;
+                vector3.field_8 = resolvePosition->z - local2.field_8;
+                if (!(1e+02f > exe::Vector3_LengthFloatThreshold(&vector3))) return 0;
+            }
+            return 1;
+        }
+    }
+    return 2;
+}
+
+// 99C2C0
+// to polish: block left with break
+s32 BotTask_IsCommandStillValidBase(BotTask* self) {
+    if (self->ownerBot.field_2F8) {
+        auto* result = callVirtual<Object_19*>(self, 15);
+        if (result) {
+            auto* result2 = callVirtual<WeaponDirector*>(self->ownerBot.field_2F8.get(), 69);
+            s32 value{};
+            if (exe::WeaponDirector_CurrentCommand(result2) == result) {
+                value = 1;
+            }
+            else {
+                value = 0;
+            }
+            do {
+                if (exe::WeaponDirector_CurrentCommand(result2) == pointer<Object_19>(game::exe::var::attackMoveOrder)) {
+                    const s32 result3 = callVirtual<s32>(result, 3);
+                    if (result3 == 1 || result3 == 2) break;
+                }
+                if (u8(value) == 0) return 0;
+            } while (false);
+            Object_18 local2{};
+            callVirtual(self, 3 /* valid */, {&local2});
+            if (local2.field_C != 0) {
+                u32 local[3]{};
+                auto* resolvePosition = exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(result2), local);
+                Vector3 vector3{};
+                vector3.field_0 = resolvePosition->x - local2.field_0;
+                vector3.field_4 = resolvePosition->y - local2.field_4;
+                vector3.field_8 = resolvePosition->z - local2.field_8;
+                if (!(1e+02f > exe::Vector3_LengthFloatThreshold(&vector3))) return 0;
+            }
+            return 1;
+        }
+    }
+    return 2;
+}
+

@@ -13,6 +13,7 @@
 #include "tree_core.h"
 #include "../exe/addresses.h"
 #include <intrin.h>
+#include <bit>
 
 namespace game {
 // ---- life of an element
@@ -67,6 +68,13 @@ template <class T> struct Array {
         return to > from ? static_cast<s32>((to - from) / static_cast<u32>(sizeof(T))) : 0;
     }
     bool isEmpty() const { return count == 0; }
+    // the game's search  for (p = items; p != items + count; ++p)  in 32-bit addresses: a count below 0 walks on past the block
+    template <class F> T* findWalking(F matches) const {
+        const u32 end = items.address + static_cast<u32>(count) * static_cast<u32>(sizeof(T));
+        for (Ref<T> at = items; at.address != end; at.address += sizeof(T))
+            if (matches(*at.get())) return at.get();
+        return nullptr;
+    }
     T* place(s32 i) const {                                               // where a new element goes, a 32-bit address as the game computes it (it wraps past 4 GB);
         Ref<T> to; to.address = items.address + static_cast<u32>(i) * static_cast<u32>(sizeof(T));   // the game's placement new skips a null place
         return to.address != 0 ? to.get() : nullptr;
@@ -84,14 +92,16 @@ template <class T> struct Array {
     void resize(s32 wanted) {
         wanted = std::max(wanted, 0);
         if (wanted > capacity) reserve(wanted);
-        for (s32 i = count; i < wanted; ++i) Element<T>::begin(items[i]);
+        for (s32 i = count; i < wanted; ++i) if (T* to = place(i)) Element<T>::begin(*to);   // 32-bit places as the game (59FCE0): a count below 0 wraps, a null place is skipped
         while (count > wanted) Element<T>::end(items[--count]);
         count = wanted;
     }
-    T& append(const T& item) {
+    // a full array grows to twice its room (the renderer's arrays) or to twice plus two (6BF739 joinQueue, 72F784 the sight's memory)
+    enum class Growth { kTwice, kTwicePlusTwo };
+    T& append(const T& item, Growth growth = Growth::kTwice) {
         const T* from = &item;
         const s32 inside = items && from >= begin() && from < end() ? static_cast<s32>(from - begin()) : -1;            // an element of this array (none without a block)
-        if (count == capacity) reserve(2 * capacity);
+        if (count == capacity) reserve(static_cast<s32>(2u * static_cast<u32>(capacity) + (growth == Growth::kTwicePlusTwo ? 2u : 0u)));
         if (T* to = place(count)) Element<T>::copy(*to, inside >= 0 ? items[inside] : item);
         return items[count++];
     }
@@ -129,6 +139,17 @@ template <class T> struct Vector {
     s32 size() const { return first ? elementsBetween(first, last) : 0; }
     s32 capacity() const { return first ? elementsBetween(first, limit) : 0; }
     static s32 elementsBetween(Ref<T> from, Ref<T> to) { return static_cast<s32>(to.address - from.address) / static_cast<s32>(sizeof(T)); }   // the library's signed division of the bytes
+    // some functions of the game count by an exact division instead (the bytes shifted right by the power of 2 in the size, times the
+    // inverse of its odd part): a distance that is no whole number of elements gives another number there (B76510)
+    static s32 exactlyBetween(Ref<T> from, Ref<T> to) {
+        constexpr int shift = std::countr_zero(static_cast<u32>(sizeof(T)));
+        constexpr u32 odd = static_cast<u32>(sizeof(T)) >> shift;
+        constexpr u32 inverse = [] { u32 x = odd; for (int i = 0; i < 5; ++i) x *= 2 - odd * x; return x; }();
+        return static_cast<s32>(static_cast<u32>(static_cast<s32>(to.address - from.address) >> shift) * inverse);
+    }
+    s32 exactSize() const { return first ? exactlyBetween(first, last) : 0; }
+    s32 exactCapacity() const { return first ? exactlyBetween(first, limit) : 0; }
+    static constexpr u32 kMaxSize = 0xFFFFFFFFu / sizeof(T);              // max_size() of the library
     bool isEmpty() const { return size() == 0; }
 
     void construct() { first.address = last.address = limit.address = 0; }
@@ -151,13 +172,44 @@ template <class T> struct Vector {
         setRef(last, larger + count);
         setRef(limit, larger + wanted);
     }
+    // push_back of the library (B88D50): with room left the item is copied behind the last one, else it is inserted at the end (_Insert_n)
     T& append(const T& item) {
-        const s32 count = size(), room = capacity();
-        const s32 inside = first && &item >= begin() && &item < end() ? static_cast<s32>(&item - begin()) : -1;
-        if (count == room) reserve(std::max(count + 1, room + room / 2));                                              // grows by half, as the library does
-        Element<T>::copy(*last.get(), inside >= 0 ? (*this)[inside] : item);
-        last.address += sizeof(T);
+        if (first && static_cast<u32>(exactSize()) < static_cast<u32>(exactCapacity())) {   // push_back counts by exact division
+            if (last) Element<T>::copy(*last.get(), item);                  // the library's placement new skips a null place
+            last.address += sizeof(T);
+        } else {
+            if (first.address > last.address) call(::game::exe::fn::crt::invalidParameter, 0);   // the checked iterator end()
+            insertAtEnd(item);
+        }
         return *(last.get() - 1);
+    }
+    // _Insert_n of the library (B888B0) for one item at the end: a copy of the item first (it may lie in this very list), the check of
+    // max_size, then a block larger by half (at least one more) when the room is too small: the old elements are copied, the new one
+    // behind them, then the old ones end and their block is freed
+    void insertAtEnd(const T& item) {
+        alignas(T) unsigned char raw[sizeof(T)];
+        T& copy = *reinterpret_cast<T*>(raw);
+        Element<T>::copy(copy, item);
+        const u32 room = static_cast<u32>(exactCapacity()), count = static_cast<u32>(exactSize());
+        if (kMaxSize - count < 1) call(::game::exe::fn::scene::fn_B886B0, 0);   // the library's length_error "vector<T> too long" (one copy of it serves all)
+        if (room < count + 1) {
+            u32 wanted = kMaxSize - room / 2 < room ? 0 : room + room / 2;
+            if (wanted < count + 1) wanted = count + 1;
+            T* larger = allocateArray<T>(static_cast<s32>(wanted));
+            for (u32 i = 0; i < count; ++i) Element<T>::copy(larger[i], first.get()[i]);
+            Element<T>::copy(larger[count], copy);
+            if (first) {
+                for (u32 i = 0; i < count; ++i) Element<T>::end(first.get()[i]);
+                release(first.get());
+            }
+            setRef(limit, larger + wanted);
+            setRef(last, larger + count + 1);
+            setRef(first, larger);
+        } else {
+            if (last) Element<T>::copy(*last.get(), copy);
+            last.address += sizeof(T);
+        }
+        Element<T>::end(copy);
     }
     void assign(const Vector& from) {
         if (this == &from) return;
@@ -307,18 +359,66 @@ template <class T> struct Tree {
         release(head.get());
         head.address = 0;
     }
-    // the element that is equal to the new one, or the new one; isNew says which
+    // insert(value) of VC8 (7FB3D0): the element that is equal to the new one, or the new one; isNew says which. Down to a leaf without
+    // stopping on an equal one, then the element before the place decides (an early stop differs on broken trees: fault sim 7FC2C0 case 1207)
     template <class LESS> Node* insert(const T& item, LESS less, bool* isNew = nullptr) {
+        if (isNew) *isNew = false;
         Node* above = head.get();
         bool toLeft = true;
-        if (isNew) *isNew = false;
         for (Node* node = head->parent.get(); !node->isEnd;) {
             above = node;
-            toLeft = !less(node->value, item);
-            if (toLeft && !less(item, node->value)) return node;
+            toLeft = less(item, node->value);
             node = toLeft ? node->left.get() : node->right.get();
         }
+        Node* before = above;
+        if (toLeft) {
+            if (above == head->left.get()) { if (isNew) *isNew = true; return linkNew(above, true, item); }
+            before = previous(above);
+        }
+        if (!less(before->value, item)) return before;
         if (isNew) *isNew = true;
+        return linkNew(above, toLeft, item);
+    }
+    // insert(value) of a multiset / multimap of VC8 (e.g. 90D9D0): always a new node, at the leaf the descent ends on
+    template <class LESS> Node* insertEqual(const T& item, LESS less) {
+        Node* above = head.get();
+        bool toLeft = true;
+        for (Node* node = head->parent.get(); !node->isEnd;) {
+            above = node;
+            toLeft = less(item, node->value);
+            node = toLeft ? node->left.get() : node->right.get();
+        }
+        return linkNew(above, toLeft, item);
+    }
+    // map[key] of the game (VC8 xtree, e.g. 7FBED0): lower_bound; a key that is not there gets make() put in with that place as the hint
+    // (insertNear), and make()'s value is ended after, as the game's temporary pair
+    template <class KEY, class LESS, class MAKE> Node* findOrInsert(const KEY& key, LESS less, MAKE make) {
+        Node* where = lowerBound(key, less);
+        if (where != head.get() && !less(key, where->value)) return where;
+        T item = make();
+        Node* node = insertNear(where, item, less);
+        Element<T>::end(item);
+        return node;
+    }
+    // insert(hint, value) of VC8 (7FBBA0, as library::insertHint): next to a hint it fits at, else insert(value)
+    template <class LESS> Node* insertNear(Node* hint, const T& item, LESS less) {
+        Node* const end = head.get();
+        if (count == 0) return linkNew(end, true, item);
+        if (hint == end->left.get()) {
+            if (less(item, hint->value)) return linkNew(hint, true, item);
+        } else if (hint == end) {
+            Node* const last = end->right.get();
+            if (less(last->value, item)) return linkNew(last, false, item);
+        } else if (less(item, hint->value)) {
+            Node* const before = previous(hint);
+            if (less(before->value, item)) return before->right->isEnd ? linkNew(before, false, item) : linkNew(hint, true, item);
+        } else if (less(hint->value, item)) {
+            Node* const after = next(hint);
+            if (after == end || less(item, after->value)) return hint->right->isEnd ? linkNew(hint, false, item) : linkNew(after, true, item);
+        }
+        return insert(item, less);
+    }
+    Node* linkNew(Node* above, bool toLeft, const T& item) {             // _Insert of VC8 (7FABD0): a new node under above
         auto* node = static_cast<Node*>(allocate(sizeof(Node)));
         node->left = node->right = head;
         setRef(node->parent, above);

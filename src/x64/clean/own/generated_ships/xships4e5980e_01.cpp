@@ -39,11 +39,6 @@ LandingPoint* LandingPoint_ConstructBody(LandingPoint* self, s32 arg1) {
     return self;
 }
 
-// 4E95F0
-s32 SceneLandingPoint_GetClassName() {
-    return kText_LandingPoint;
-}
-
 // 4E9600
 LandingPoint* function_4E9600(LandingPoint* self, u32 arg1) {
     auto* landingPoint = advance(self, -16);
@@ -72,7 +67,6 @@ void enter_4E98F0(Cpu& c) { enterPrivate(c, 0, [&] { return SceneMotherShip_Regi
 x32::Rep rows[] = {
     {EXE_ROW(fn::navPoint::construct), "auto_ships", "NavPoint_Construct", GAME_MEMBER(NavPoint_Construct)},
     {EXE_ROW(fn::planes::BSP_LandingPoint_ConstructBody), "auto_ships", "LandingPoint_ConstructBody", GAME_MEMBER(LandingPoint_ConstructBody)},
-    {EXE_ROW(fn::ships::SceneLandingPoint_GetClassName), "auto_ships", "SceneLandingPoint_GetClassName", GAME_STDCALL(SceneLandingPoint_GetClassName)},
     {EXE_ROW(fn::ships::function_4E9600), "auto_ships", "function_4E9600", GAME_MEMBER(function_4E9600)},
     {EXE_ROW(fn::ships::function_4E9610), "auto_ships", "function_4E9610", GAME_MEMBER(function_4E9610)},
     {s32(game::exe::fn::ships::BSP_SceneMotherShip_RegisterStock), "auto_ships", "SceneMotherShip_RegisterStock", enter_4E98F0},

@@ -72,7 +72,7 @@ def tu_of(va):
     if '`' in u or 'anonymous' in u or '__ptr64' in u and 'FnT<' not in u: return None
     m = re.fullmatch(r'x32::FnT<.*>::adapt<(\d),&([\w:]+(?:<[\w:,&]+>)?) ?>', u)
     if m: return mo, '&x32::FnT<decltype(&::%s)>::adapt<x32::%s, &::%s>' % (m[2], CCN[m[1]], m[2])
-    if re.fullmatch(r'(x32::gui_entry|lua64::api|ultra::physport::Guest)<[\w:&,]+>', u): return mo, '&::' + u
+    if re.fullmatch(r'(x32::gui_entry|lua64::api|ultra::physport::Guest)<[\w:&,]+>', u): return mo, '&::' + re.sub(r'^(x32::gui_entry<)(\d),', r'\1::x32::Conv(\2),', u)   # 17.12: the calling convention as Conv, not a bare number (MSVC takes 1 for an enum template argument, g++ does not)
     if TU2 and re.fullmatch(r'[\w:]+(<[\w:&,]+>)?', u) and not re.search(r'operator|<lambda', u): return mo, '&::' + u   # batch 7: any plain function name
     return None
 # 4. sites: as k3scan (game.h form; batches 1-4 already rewrote theirs to call*Via)

@@ -1,0 +1,12 @@
+// 7B34B0
+s32 Point3PtrArray_AddPoint(Point3PtrArray* self, Vec3* to) {
+    auto* result = callVirtual<Vec3*>(self, 8 /* AllocPoint */);
+    const float x = to->x;
+    Ref<Vec3> local{};
+    local.address = addressOf(result);
+    result->x = x;
+    result->y = to->y;
+    result->z = to->z;
+    return exe::function_7B3190(&self->field_4, &local);
+}
+

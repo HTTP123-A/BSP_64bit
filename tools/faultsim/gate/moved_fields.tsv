@@ -1,0 +1,13 @@
+# moved_fields.tsv - fields of game objects whose state now lives in a 64-bit owner (src/x64/clean/own/shared/handles.h).
+# The exe still writes these bytes of the object; our C++ no longer does (nor reads them, except once to adopt an object made before
+# the owner existed). The judge ignores writes to these bytes of an object of this type in the listed functions, and compares the
+# behaviour instead (calls, results, the rest of memory). One line per moved field.
+# The judge must also:
+#   - call bsp_owners_reset() (extern "C", shared/handles.h) before every case: made-up objects are not made by our constructors,
+#     so owners must be adopted afresh from the object's words each case (our C++ reads the moved words once, when it adopts);
+#   - accept a pointer argument that points at a moved field (exe: this+offset) when our C++ passes a word of its own stack
+#     instead, and compare what the callee wrote there with what our C++ then keeps (B5FE60 arg 3 = this+10h, B5FCA0 arg 1 = this+Ch).
+# type	class_table	offset	size	functions	reason
+OcclusionQuery	vtable::RenderQuery	0x8	4	B5FE90 B5FDA0 B5FE20 B5FE60 B5FC30 B5FC60 B5FCA0 B5FCE0	state (asked / new / answered): QueryOwner::state, render/passes.cpp (17.12 lane E, first handles.h type)
+OcclusionQuery	vtable::RenderQuery	0xC	4	B5FE90 B5FDA0 B5FE20 B5FE60 B5FC30 B5FC60 B5FCA0 B5FCE0	points seen at the last answer: QueryOwner::seen (B5FCE0 returns it from the owner)
+OcclusionQuery	vtable::RenderQuery	0x10	4	B5FE90 B5FDA0 B5FE20 B5FE60 B5FC30 B5FC60 B5FCA0 B5FCE0	the card's query object (a game pointer, 32-bit): QueryOwner::made

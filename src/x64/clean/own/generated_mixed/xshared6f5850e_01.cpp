@@ -103,11 +103,6 @@ void UnitDebugInspector_FrameCallback(UnitDebugInspector* self) {
     }
 }
 
-// 6FBC10
-void Vt00CF88F8_Destruct(Vt00CF88F8* self) {
-    self->field_0 = kTable_CG;
-}
-
 // 6FE8B0
 void Dummy2D_Destruct(Dummy2D* self) {
     exe::TargetObserver_Destruct(&self->field_488);
@@ -144,7 +139,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::typeCounter), "auto_mixed", "TypeId_GetCounterSingleton", GAME_STDCALL(TypeId_GetCounterSingleton)},
     {EXE_ROW(fn::other::BSP_UnitDebugInspector_Destruct), "auto_mixed", "UnitDebugInspector_Destruct", GAME_MEMBER(UnitDebugInspector_Destruct)},
     {EXE_ROW(fn::mixed::UnitDebugInspector_FrameCallback), "auto_mixed", "UnitDebugInspector_FrameCallback", GAME_MEMBER(UnitDebugInspector_FrameCallback)},
-    {EXE_ROW(fn::mixed::Vt00CF88F8_Destruct), "auto_mixed", "Vt00CF88F8_Destruct", GAME_MEMBER(Vt00CF88F8_Destruct)},
     {EXE_ROW(fn::other::BSP_Dummy2D_Destruct), "auto_mixed", "Dummy2D_Destruct", GAME_MEMBER(Dummy2D_Destruct)},
     {EXE_ROW(fn::mixed::Dummy2D_GetName), "auto_mixed", "Dummy2D_GetName", GAME_MEMBER(Dummy2D_GetName)},
 };

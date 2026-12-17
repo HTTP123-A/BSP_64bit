@@ -1,0 +1,12 @@
+// 992F60
+XLiveStatRecord* XLiveStatRecord_Assign(XLiveStatRecord* self, Object_3* object) {
+    self->key00 = object->field_0;
+    auto* string = &object->field_8;
+    auto* string2 = &self->field_8;
+    self->field_4 = object->field_4;
+    string2->assign(*string);
+    self->field_10 = object->field_10;
+    std::memcpy(&self->field_18, &object->field_18, 56u);
+    return self;
+}
+

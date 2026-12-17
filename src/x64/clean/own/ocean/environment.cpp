@@ -97,7 +97,7 @@ Environment* construct(Environment* self, Scene* scene, u32 isSimple) {
     self->table = ::game::exe::vtable::Environment;
     self->users = 1;
     self->beams.address = self->dust.address = 0;
-    global<s32>(::game::exe::var::ocean::quality) = 0;
+    forgetQuality();
     setRef(self->field, callRegisters<WaveField*>(::game::exe::fn::ocean::createField, scene, isSimple));
     auto* spectrum = call<Spectrum*>(::game::exe::fn::ocean::startSpectrum, allocate(sizeof(Spectrum)));
     call(::game::exe::fn::ocean::setSpectrum, self->field, {spectrum});

@@ -74,6 +74,7 @@ Layout* constructMadeLayout(Layout* self, Declaration* const* declarations) {
 void destructMadeLayout(Layout* self) {
     self->table = ::game::exe::vtable::MadeLayout;
     letGoOfCard(self->made);
+    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B60741: the resource support (made on first use), the answer dropped
     destructLayout(self);
 }
 
@@ -90,15 +91,19 @@ void destructBufferBase(Buffer* self) {
 }
 template <u32 TABLE> void destructBuffer(Buffer* self) {
     self->table = TABLE;
+    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B4BADB: as when it was named
     letGoOfCard(self->made);
     destructBufferBase(self);
 }
 void* lockBuffer(Buffer* self, u32 size, u32 from, u32, u32* place, bool isReadOnly) {
     constexpr u32 kNoDirtyUpdate = 0x800, kReadOnly = 0x10, kNoOverwrite = 0x1000, kDiscard = 0x2000;
+    const auto touchDiagnostics = [] { call(::game::exe::fn::ships::BSP_DiagnosticSink_GetOrCreate, 0); };   // the game's debug checks (B4B863, B4B89F): they only make the sink
+    if (static_cast<s32>(self->used + from) > static_cast<s32>(self->size)) touchDiagnostics();
     const bool isForOneFrame = (self->usage & kForOneFrame) != 0;
     u32 how = isReadOnly ? kNoDirtyUpdate | kReadOnly : kNoDirtyUpdate;
     if (isForOneFrame) {
         how = self->used != 0 ? kNoOverwrite : kDiscard;
+        if (from) touchDiagnostics();
         ++self->isFull;
     }
     u32 memory = 0;

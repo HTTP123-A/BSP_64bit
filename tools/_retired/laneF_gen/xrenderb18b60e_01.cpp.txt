@@ -1,0 +1,12 @@
+// B18FB0
+// to polish: 2 places without a name
+String* MaterialEffect_SetTextureName(MaterialEffect* self, String* string, String* string2) {
+    if (addressOf(string) >= u32(s16(self->field_94))) self->field_94 = addressOf(advance(string, 1));
+    auto* string3 = as<String>(advance(self, s32(addressOf(string)) * 8 + 60));
+    if (string3 == string2) return string;
+    auto* resize = exe::NativeString_Resize(string3, string2->length, 1);
+    if (string2->length == 0) return resize;
+    auto* memcpy = as<String>(std::memcpy(string3->characters.get(), string2->characters.get(), u32(string3->length)));
+    return memcpy;
+}
+

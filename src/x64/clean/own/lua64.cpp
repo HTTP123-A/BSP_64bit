@@ -155,6 +155,15 @@ typedef int (*Native)(lua_State*); struct NativeRow { u32 va; Native fn; };
 static constexpr NativeRow kNative[] = {
 #include "lua64/natives.inc"
 };
+// math.pow: make_p4.py's libs.tsv has no address for it, so it is named here. The exe's math_pow hands its two numbers to the CRT's x87 pow
+// (BFEB10), as the VM's ^ does (luai_numpow); lmathlib.c's math_pow (the host's pow) is not that pow.
+static int math_pow_exe(lua_State* L) {
+    const double x = luaL_checknumber(L, 1);
+    const double y = luaL_checknumber(L, 2);
+    lua_pushnumber(L, luai_numpow(x, y));
+    return 1;
+}
+static constexpr NativeRow kNativeByHand[] = {{::game::exe::fn::lua::math_pow, &math_pow_exe}};
 static const u32 kLo = ::game::exe::fn::lua::firstLibraryFunction, kN = (0xA67230 - kLo) >> 4; static Native g_native[kN];
 static int lua64_callC(lua_State* L, u32 f) {
     const u32 k = f - kLo; if (k < kN * 16 && !(k & 15) && g_native[k >> 4]) return g_native[k >> 4](L);
@@ -233,6 +242,8 @@ template <size_t... I> static void libs(std::integer_sequence<size_t, I...>) { s
 }
 static const bool g_reg = [] {
     for (const auto& r : lua64::kNative) lua64::g_native[(r.va - lua64::kLo) >> 4] = r.fn;
+    for (const auto& r : lua64::kNativeByHand) lua64::g_native[(r.va - lua64::kLo) >> 4] = r.fn;
+    x32::rep_own(new x32::Rep(lua64::kNativeByHand[0].va, "lua64", "math.pow", &lua64::lib<&lua64::math_pow_exe>));
     for (const auto& r : lua64::kRows) x32::rep_own(new x32::Rep(r.va, "lua64", r.n, r.fn));
     lua64::libs(std::make_integer_sequence<unsigned, (unsigned)std::size(lua64::kNative)>{});
     return true;

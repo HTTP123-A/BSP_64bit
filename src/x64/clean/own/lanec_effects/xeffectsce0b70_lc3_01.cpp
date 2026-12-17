@@ -4,18 +4,12 @@
 
 namespace game::xeffectsce0b70_lc3 {
 namespace {
-// CE0B70
-s32 StaticNativeTracelinePool_DestroyAtExit() {
-    return exe::NativeTracelinePool_Destroy(game::exe::var::data::data_F8C288);
-}
-
 // CE0B90
 s32 Static_DestroyParticleModelPool() {
     return exe::NativeParticleModelPool_Destroy(game::exe::var::effects::modelPool);
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::other::BSP_StaticNativeTracelinePool_DestroyAtExit), "lanec_effects", "StaticNativeTracelinePool_DestroyAtExit", GAME_STDCALL(StaticNativeTracelinePool_DestroyAtExit)},
     {EXE_ROW(fn::models::BSP_Static_DestroyParticleModelPool), "lanec_effects", "Static_DestroyParticleModelPool", GAME_STDCALL(Static_DestroyParticleModelPool)},
 };
 const bool installed = install(rows);

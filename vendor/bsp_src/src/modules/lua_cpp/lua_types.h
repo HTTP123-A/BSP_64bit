@@ -130,7 +130,7 @@ struct BindingCall {
     void pushNil() { luaPushNil(owner.state); }
     int32_t results() const { return resultCount(&frame); }
 
-    template <class Read> auto read(int32_t k, Read use) const {
+    template <class Read> auto read(int32_t k, Read use) const -> decltype(use((const LuaObject*)nullptr)) {   // the type spelled: g++ needs it before the uses below (MSVC waits)
         LuaValue slot;
         return use(getArgument(&frame, &slot, k));
     }

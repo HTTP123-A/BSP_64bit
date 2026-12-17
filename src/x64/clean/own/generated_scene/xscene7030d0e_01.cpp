@@ -1,6 +1,7 @@
 // xscene7030d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene7030d0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene7030d0e {
@@ -96,20 +97,79 @@ MessageRecordPair* MessageRecordPair_CopyConstruct_7044A0(MessageRecordPair* sel
 }
 
 // 705C50
-s32 MessageRecordMap_LookupOrInsert(MessageRecordMap* self, String* string) {
-    s32 lowerBound = exe::MessageRecordMap_LowerBound(self, string);
-    u32 local[2]{};
-    struct { MessageRecord part; u8 rest[64]; } messageRecord_{};
-    MessageRecord& messageRecord = messageRecord_.part;
-    if (lowerBound == self->field_4 || exe::NativeString_LessCaseInsensitive(string, lowerBound + 12)) {
-        auto* insertHint = exe::STL_MessageRecordMap_InsertHint(self, local, self, lowerBound, exe::MessageRecordPair_CopyConstruct(&messageRecord.field_40, string, exe::MessageRecord_Construct(&messageRecord)));
-        self = insertHint->messageRecordMap_0.get();
-        lowerBound = insertHint->field_4;
-        exe::MessageRecordPair_Destroy(&messageRecord.field_40);
-        exe::MessageRecord_Destroy(&messageRecord);
-    }
-    return lowerBound + 20;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_705C50(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &wordA0 = memory<u32>(entry - 0xA0), &wordA4 = memory<u32>(entry - 0xA4), &wordA8 = memory<u32>(entry - 0xA8), &wordAC = memory<u32>(entry - 0xAC);
+    u32 &wordB0 = memory<u32>(entry - 0xB0), &wordB4 = memory<u32>(entry - 0xB4), &wordB8 = memory<u32>(entry - 0xB8);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::MessageRecordMap_LookupOrInsert;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    wordA0 = ebp;
+    ebp = arg1;
+    wordA4 = esi;
+    wordA8 = edi;
+    wordAC = ebp;
+    esi = ecx;
+    enter(c, entry - 0xAC, game::exe::fn::other::BSP_MessageRecordMap_LowerBound, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0x2D);  // MessageRecordMap_LowerBound
+    { const u32 result = u32(esi); zero = result == 0; }
+    edi = eax;
+    if (!zero) goto at705C88;
+    enter(c, entry - 0xA8, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0x38);  // LIBCRT_unmatched_00bf6713
+at705C88:
+    if (edi == memory<u32>(esi + 4)) goto at705C9D;
+    eax = edi + 0xC;
+    wordAC = eax;
+    wordB0 = ebp;
+    ecx = esi;
+    enter(c, entry - 0xB0, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0x49);  // NativeString_LessCaseInsensitive
+    if (u8(eax) == 0) goto at705CFD;
+at705C9D:
+    ecx = entry - 0x94;
+    enter(c, entry - 0xA8, game::exe::fn::other::BSP_MessageRecord_Construct, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0x56);  // MessageRecord_Construct
+    wordAC = eax;
+    wordB0 = ebp;
+    ecx = entry - 0x54;
+    word4 = 0;
+    enter(c, entry - 0xB0, game::exe::fn::other::BSP_MessageRecordPair_CopyConstruct, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0x6C);  // MessageRecordPair_CopyConstruct
+    wordAC = eax;
+    wordB0 = edi;
+    wordB4 = esi;
+    ecx = entry - 0x9C;
+    wordB8 = ecx;
+    ecx = esi;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0xB8, game::exe::fn::other::STL_MessageRecordMap_InsertHint_00705a20, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0x83);  // STL_MessageRecordMap_InsertHint_00705a20
+    esi = memory<u32>(eax);
+    edi = memory<u32>(eax + 4);
+    ecx = entry - 0x54;
+    part<u8>(word4, 0) = u8(0);
+    enter(c, entry - 0xA8, game::exe::fn::other::BSP_MessageRecordPair_Destroy, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0x99);  // MessageRecordPair_Destroy
+    ecx = entry - 0x94;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0xA8, game::exe::fn::other::BSP_MessageRecord_Destroy, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0xAD);  // MessageRecord_Destroy
+at705CFD:
+    if (esi != 0) goto at705D06;
+    enter(c, entry - 0xA8, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0xB6);  // LIBCRT_unmatched_00bf6713
+at705D06:
+    if (edi != memory<u32>(esi + 4)) goto at705D10;
+    enter(c, entry - 0xA8, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::MessageRecordMap_LookupOrInsert + 0xC0);  // LIBCRT_unmatched_00bf6713
+at705D10:
+    ecx = wordC;
+    eax = edi + 0x14;
+    edi = wordA8;
+    esi = wordA4;
+    ebp = wordA0;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 8; return;
 }
+
 
 // 7065E0
 // to polish: 5 places without a name
@@ -207,7 +267,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_MessageRecord_CopyConstruct), "auto_scene", "MessageRecord_CopyConstruct", GAME_MEMBER(MessageRecord_CopyConstruct)},
     {EXE_ROW(fn::scene::MessageRecordPair_CopyConstruct_7043E0), "auto_scene", "MessageRecordPair_CopyConstruct_7043E0", GAME_MEMBER(MessageRecordPair_CopyConstruct_7043E0)},
     {EXE_ROW(fn::other::BSP_MessageRecordPair_CopyConstruct), "auto_scene", "MessageRecordPair_CopyConstruct_7044A0", GAME_MEMBER(MessageRecordPair_CopyConstruct_7044A0)},
-    {EXE_ROW(fn::scene::MessageRecordMap_LookupOrInsert), "auto_scene", "MessageRecordMap_LookupOrInsert", GAME_MEMBER(MessageRecordMap_LookupOrInsert)},
+    {EXE_ROW(fn::scene::MessageRecordMap_LookupOrInsert), "auto_scene", "MessageRecordMap_LookupOrInsert", enter_705C50},
     {EXE_ROW(fn::other::BSP_MessageManager_LoadMessages), "auto_scene", "MessageManager_LoadMessages", GAME_MEMBER(MessageManager_LoadMessages)},
     {EXE_ROW(fn::scene::MessageManager_Destruct), "auto_scene", "MessageManager_Destruct", GAME_MEMBER(MessageManager_Destruct)},
     {EXE_ROW(fn::scene::MessageManager_Construct), "auto_scene", "MessageManager_Construct", GAME_MEMBER(MessageManager_Construct)},

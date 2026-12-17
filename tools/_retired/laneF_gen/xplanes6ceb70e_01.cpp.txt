@@ -1,0 +1,20 @@
+// 6CF1C0
+void AirOpsSite_ReadState(AirOpsSite* self, SaveReader* saveReader) {
+    Ref<SaveReader> local{};
+    local.address = addressOf(saveReader);
+    auto* local2 = local.get();
+    exe::SaveReader_ReadObserverRef(local2, &self->field_4, 0, kText_readyPlane);
+    callVirtual(local2, 4, {0, kText_lastLandingTime, 2, &self->field_40});
+    callVirtual(local2, 1, {0, kText_planes});
+    s32 value = 0;
+    for (;;) {
+        if (!callVirtual<bool>(local2, 5, {1, value})) {
+            callVirtual(local2, 2);
+            return;
+        }
+        callVirtual(local2, 4, {1, value, 4, &local});
+        exe::AirOpsSite_PushOccupant(&self->field_20, local);
+        ++value;
+    }
+}
+

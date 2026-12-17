@@ -161,13 +161,16 @@ void transformSphere(Cpu& c) {
 }
 void longestRow(Cpu& c) { leaveFloat(c, 0, longestRowSquared(*self<Matrix>(c))); }
 void composeAffine(Cpu& c) {
-    composeAffine(*self<Matrix>(c), *x32::gp<Matrix>(c.edx), *pointer<Matrix>(c, 0));
+    const Matrix local = *x32::gp<Matrix>(c.edx), parent = *pointer<Matrix>(c, 0);
+    Matrix& out = *self<Matrix>(c);
+    composeAffine(out, local, parent);
+    if ((c.cw & 0x300) == 0) composeAffineLikeX87<true>(out, local, parent); else composeAffineLikeX87<false>(out, local, parent);
     leave(c, 1);
 }
 void refreshWorld(Cpu& c) {
     Node& node = *self<Node>(c);
     node.flags &= ~kWorldReady;                                           // callers ask without looking at the flag when it must be made again
-    refreshWorld(node);
+    refreshWorld(node, (c.cw & 0x300) == 0);
     leave(c, 0);
 }
 void invertAffine(Cpu& c) {                                               // of rows at right angles, each with a length of its own

@@ -62,11 +62,6 @@ s32 function_CD7180() {
     return exe::function_BF6FF5(kFunction_CE0A70);
 }
 
-// CD9260
-s32 PropertyRecordPool_AtExit() {
-    return exe::EnumNodePool_Destroy14h(game::exe::var::data::data_E175B0);
-}
-
 // CDC6A0
 Object_3* CG_command_type_dtor() {
     auto* object_3 = g_E19A70.get();
@@ -110,7 +105,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::function_CD70F0), "auto_mixed", "function_CD70F0", GAME_STDCALL(function_CD70F0)},
     {EXE_ROW(fn::mixed::function_CD7110), "auto_mixed", "function_CD7110", GAME_STDCALL(function_CD7110)},
     {EXE_ROW(fn::mixed::function_CD7180), "auto_mixed", "function_CD7180", GAME_STDCALL(function_CD7180)},
-    {EXE_ROW(fn::other::BSP_PropertyRecordPool_AtExit), "auto_mixed", "PropertyRecordPool_AtExit", GAME_STDCALL(PropertyRecordPool_AtExit)},
     {EXE_ROW(fn::other::CG_command_type_dtor_00cdc6a0), "auto_mixed", "CG_command_type_dtor", GAME_STDCALL(CG_command_type_dtor)},
     {EXE_ROW(fn::shared::fn_CDDE70), "auto_mixed", "function_CDDE70", GAME_STDCALL(function_CDDE70)},
     {EXE_ROW(fn::mixed::function_CDE2B0), "auto_mixed", "function_CDE2B0", GAME_STDCALL(function_CDE2B0)},

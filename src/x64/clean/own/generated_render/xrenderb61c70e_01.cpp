@@ -1,6 +1,7 @@
 // xrenderb61c70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb61c70e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb61c70e {
@@ -141,25 +142,74 @@ void QuadTreeNode_Render(QuadTreeNode* self, Object_14* object, s32 arg2, s32 ar
 }
 
 // B93390
-void StructuredReader_ReadLightingRecord(StructuredReader* self, LightingRecord* lightingRecord) {
-    lightingRecord->field_0 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_4 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_8 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_C = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_10 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_14 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_18 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_1C = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_20 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_24 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_28 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_2C = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_30 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_34 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_38 = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_3C = exe::StructuredNode_ReadFloat(self);
-    lightingRecord->field_40 = exe::StructuredNode_ReadFloat(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_B93390(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    word8 = edi;
+    esi = edx;
+    edi = ecx;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0xB);  // StructuredNode_ReadFloat
+    memory<float>(esi) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x14);  // StructuredNode_ReadFloat
+    memory<float>(esi + 4) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x1E);  // StructuredNode_ReadFloat
+    memory<float>(esi + 8) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x28);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0xC) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x32);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x10) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x3C);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x46);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x18) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x50);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x1C) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x5A);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x20) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x64);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x24) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x6E);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x28) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x78);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x2C) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x82);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x30) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x8C);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x34) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0x96);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x38) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0xA0);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x3C) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 8, game::exe::fn::scene::fileReadFloat, game::exe::fn::scene::readLight + 0xAA);  // StructuredNode_ReadFloat
+    memory<float>(esi + 0x40) = float(fpu.pop());
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 4; return;
 }
+
+// B93390 typed name kept for callers in this unit
+void StructuredReader_ReadLightingRecord(StructuredReader* self, LightingRecord* lightingRecord) { callRegistersVia<u32>(enter_B93390, ::game::exe::fn::scene::readLight, self, lightingRecord, {}); }   // lane F 17.12: forwards to the plain form at B93390 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // B937A0
 void Material_ReadLightingSettingsField(Material* material, StructuredNode* structuredNode) {
@@ -257,7 +307,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_Model_SetTextureSlotAll_Provisional), "auto_render", "Model_SetTextureSlotAll_Provisional", GAME_REGISTERS(Model_SetTextureSlotAll_Provisional)},
     {EXE_ROW(fn::render::SkinModel_Render), "auto_render", "SkinModel_Render", GAME_MEMBER(SkinModel_Render)},
     {EXE_ROW(fn::render::QuadTreeNode_Render), "auto_render", "QuadTreeNode_Render", GAME_MEMBER(QuadTreeNode_Render)},
-    {EXE_ROW(fn::scene::readLight), "auto_render", "StructuredReader_ReadLightingRecord", GAME_REGISTERS(StructuredReader_ReadLightingRecord)},
+    {EXE_ROW(fn::scene::readLight), "auto_render", "StructuredReader_ReadLightingRecord", enter_B93390},
     {EXE_ROW(fn::render::BSP_Material_ReadLightingSettingsField), "auto_render", "Material_ReadLightingSettingsField", GAME_STDCALL(Material_ReadLightingSettingsField)},
     {EXE_ROW(fn::render::BSP_MpakProvider_MaterializeEntry), "auto_render", "MpakProvider_MaterializeEntry", GAME_MEMBER(MpakProvider_MaterializeEntry)},
     {EXE_ROW(fn::render::ProceduralTextureFactory_ScalarDeletingDestructo), "auto_render", "ProceduralTextureFactory_ScalarDeletingDestructor", GAME_MEMBER(ProceduralTextureFactory_ScalarDeletingDestructor)},
@@ -267,7 +317,7 @@ extern "C" const x32::Fn k3a_00BB5080 = GAME_MEMBER(MpakProvider_MaterializeEntr
 extern "C" const x32::Fn k3a_00B61C70 = GAME_MEMBER(SingletonLifetimeClient_Construct); extern "C" void k3_00B61C70(x32::Cpu& c) { k3a_00B61C70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B61C90 = GAME_MEMBER(function_B61C90); extern "C" void k3_00B61C90(x32::Cpu& c) { k3a_00B61C90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B850F0 = GAME_REGISTERS(Model_SetTextureSlotAll_Provisional); extern "C" void k3_00B850F0(x32::Cpu& c) { k3a_00B850F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B93390 = GAME_REGISTERS(StructuredReader_ReadLightingRecord); extern "C" void k3_00B93390(x32::Cpu& c) { k3a_00B93390(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B93390 = enter_B93390; extern "C" void k3_00B93390(x32::Cpu& c) { k3a_00B93390(c); }   // K3 direct target
 // k3_00B937A0 moved to scene/mesh.cpp (17/12 lane B: lane E2 made that row the winner, auto text pinned off; was K3_BYPASS)
 extern "C" const x32::Fn k3a_00B7C290 = GAME_MEMBER(AmbientLight_Construct); extern "C" void k3_00B7C290(x32::Cpu& c) { k3a_00B7C290(c); }   // K3 direct target
 const bool installed = install(rows);

@@ -55,11 +55,6 @@ s32 function_6E0650() {
     return 0;
 }
 
-// 6E0750
-void BombCreateMessage_VSlot20_Noop(u32) {
-
-}
-
 // 6E0F40
 void BombProjectile_WriteState(MParatrooper* self, Object_7* object) {
     exe::NetEntity_WriteReplicationState(self, object);
@@ -242,7 +237,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::function_6DFE30), "lanec_ships", "function_6DFE30", GAME_STDCALL(function_6DFE30)},
     {EXE_ROW(fn::ships::Battleship_DetachFromWorldLists), "lanec_ships", "Battleship_DetachFromWorldLists", GAME_MEMBER(Battleship_DetachFromWorldLists)},
     {EXE_ROW(fn::ships::function_6E0650), "lanec_ships", "function_6E0650", GAME_STDCALL(function_6E0650)},
-    {EXE_ROW(fn::ships::BombCreateMessage_VSlot20_Noop), "lanec_ships", "BombCreateMessage_VSlot20_Noop", GAME_STDCALL(BombCreateMessage_VSlot20_Noop)},
     {EXE_ROW(fn::saved::writeBomb), "lanec_ships", "BombProjectile_WriteState", GAME_MEMBER(BombProjectile_WriteState)},
     {EXE_ROW(fn::ships::BombProjectile_SendCreateMessage), "lanec_ships", "BombProjectile_SendCreateMessage", GAME_MEMBER(BombProjectile_SendCreateMessage)},
     {EXE_ROW(fn::ships::ObserverMember938C_OnNotify), "lanec_ships", "ObserverMember938C_OnNotify", GAME_MEMBER(ObserverMember938C_OnNotify)},

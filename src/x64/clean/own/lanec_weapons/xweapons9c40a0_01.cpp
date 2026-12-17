@@ -130,11 +130,6 @@ s32 BotTaskStrafe_Slot10() {
     return 6;
 }
 
-// 9CC3F0
-s32 Strafe_GetTypeName() {
-    return kText_strafe;
-}
-
 // 9CC400
 bool BotTaskStrafe_OnHit(BotTaskStrafe* self, u32) {
     self->field_43C = 0.0f;
@@ -366,7 +361,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_9CA290), "lanec_weapons", "sub_9CA290", enter_9CA290},
     {EXE_ROW(fn::weapons::BotStateStrafeAttackRun_Enter), "lanec_weapons", "BotStateStrafeAttackRun_Enter", GAME_MEMBER(BotStateStrafeAttackRun_Enter)},
     {EXE_ROW(fn::weapons::BotTaskStrafe_Slot10), "lanec_weapons", "BotTaskStrafe_Slot10", GAME_STDCALL(BotTaskStrafe_Slot10)},
-    {EXE_ROW(fn::weapons::Strafe_GetTypeName), "lanec_weapons", "Strafe_GetTypeName", GAME_STDCALL(Strafe_GetTypeName)},
     {EXE_ROW(fn::weapons::BotTaskStrafe_OnHit), "lanec_weapons", "BotTaskStrafe_OnHit", GAME_MEMBER(BotTaskStrafe_OnHit)},
     {EXE_ROW(fn::weapons::BotTaskStrafe_DebugDraw), "lanec_weapons", "BotTaskStrafe_DebugDraw", GAME_MEMBER(BotTaskStrafe_DebugDraw)},
     {EXE_ROW(fn::weapons::BotTaskStrafe_TargetRecord), "lanec_weapons", "BotTaskStrafe_TargetRecord", GAME_MEMBER(BotTaskStrafe_TargetRecord)},

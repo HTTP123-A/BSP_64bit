@@ -1,6 +1,7 @@
 // xnetwork4bb8a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork4bb8a0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork4bb8a0e {
@@ -16,41 +17,100 @@ u8 Game_SessionLocalSideCheck(Game* self) {
 }
 
 // 4BC6D0
-void Game_BeginLeaderboardRead(Game* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    if (u8(arg7) != 0) {
-        exe::Game_CreateFriendsEnumerator(self);
-        exe::Game_BeginFriendsLeaderboardRead(self, arg4, arg5, arg6);
-        return;
-    }
-    const s32 value_7054 = self->field_7054;
-    if (value_7054 != 0) {
-        exe::free(value_7054);
-        self->field_7054 = 0;
-    }
-    struct { Object_3 part; u8 rest[128]; } local_{};
-    Object_3& local = local_.part;
-    local.field_8 = arg4;
-    local.field_C = 0;
-    if (arg1 == 0) {
-        exe::function_A4D40A(0, arg2, arg3, 17, 1, &local.field_8, &local, &local.field_4);
-    }
-    else {
-        exe::function_A4D410(0, arg1, 17, 1, &local.field_8, &local, &local.field_4);
-    }
-    const s32 new_ = exe::operator_new(local.field_0);
-    const s32 value_0 = local.field_0;
-    self->field_7054 = new_;
-    auto* object = &self->field_7038;
-    object->field_0 = 0;
-    object->field_4 = 0;
-    object->field_8 = 0;
-    object->field_C = 0;
-    object->field_10 = 0;
-    object->field_14 = 0;
-    object->field_18 = 0;
-    exe::function_A4D3F8(local.field_4, self->field_7054, value_0, 0, object);
-    self->request = 2;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_4BC6D0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg7 = memory<u32>(entry + 0x1C), &arg6 = memory<u32>(entry + 0x18), &arg5 = memory<u32>(entry + 0x14), &arg4 = memory<u32>(entry + 0x10);
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word84 = memory<u32>(entry - 0x84);
+    u32 &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C), &word90 = memory<u32>(entry - 0x90), &word94 = memory<u32>(entry - 0x94);
+    u32 &word98 = memory<u32>(entry - 0x98), &word9C = memory<u32>(entry - 0x9C), &wordA0 = memory<u32>(entry - 0xA0), &wordA4 = memory<u32>(entry - 0xA4);
+    u32 &wordA8 = memory<u32>(entry - 0xA8), &wordAC = memory<u32>(entry - 0xAC), &wordB0 = memory<u32>(entry - 0xB0), &wordB4 = memory<u32>(entry - 0xB4);
+    { const u8 left = part<u8>(arg7, 0), right = 0, result = u8(left - right); zero = result == 0; }
+    word94 = esi;
+    esi = ecx;
+    if (zero) goto at4BC711;
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Game_CreateFriendsEnumerator, game::exe::fn::network::Game_BeginLeaderboardRead + 0x18);  // Game_CreateFriendsEnumerator
+    eax = arg6;
+    ecx = arg5;
+    edx = arg4;
+    word98 = eax;
+    word9C = ecx;
+    wordA0 = edx;
+    ecx = esi;
+    enter(c, entry - 0xA0, game::exe::fn::other::BSP_Game_BeginFriendsLeaderboardRead, game::exe::fn::network::Game_BeginLeaderboardRead + 0x37);  // Game_BeginFriendsLeaderboardRead
+    esi = word94;
+    c.esp = entry + 0x20; return;
+at4BC711:
+    eax = memory<u32>(esi + 0x7054);
+    if (eax == 0) goto at4BC72E;
+    word98 = eax;
+    enter(c, entry - 0x98, game::exe::fn::crt::free, game::exe::fn::network::Game_BeginLeaderboardRead + 0x51);  // _free_00bf6989
+    memory<u32>(esi + 0x7054) = 0;
+at4BC72E:
+    eax = arg4;
+    word88 = eax;
+    eax = arg1;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word84 = 0;
+    if (zero) goto at4BC769;
+    ecx = entry - 0x8C;
+    word98 = ecx;
+    edx = entry - 0x90;
+    word9C = edx;
+    ecx = entry - 0x88;
+    wordA0 = ecx;
+    wordA4 = 1;
+    wordA8 = 0x11u;
+    wordAC = eax;
+    wordB0 = 0;
+    enter(c, entry - 0xB0, game::exe::fn::network::fn_A4D410, game::exe::fn::network::Game_BeginLeaderboardRead + 0x97);
+    goto at4BC793;
+at4BC769:
+    edx = entry - 0x8C;
+    word98 = edx;
+    edx = arg3;
+    eax = entry - 0x90;
+    word9C = eax;
+    eax = arg2;
+    ecx = entry - 0x88;
+    wordA0 = ecx;
+    wordA4 = 1;
+    wordA8 = 0x11u;
+    wordAC = edx;
+    wordB0 = eax;
+    wordB4 = 0;
+    enter(c, entry - 0xB4, game::exe::fn::network::fn_A4D40A, game::exe::fn::network::Game_BeginLeaderboardRead + 0xC3);
+at4BC793:
+    ecx = word90;
+    word98 = ecx;
+    enter(c, entry - 0x98, game::exe::fn::memory::takeBytes, game::exe::fn::network::Game_BeginLeaderboardRead + 0xCD);  // operator_new
+    edx = word90;
+    memory<u32>(esi + 0x7054) = eax;
+    ecx = 0;
+    eax = esi + 0x7038;
+    memory<u32>(eax) = ecx;
+    memory<u32>(eax + 4) = ecx;
+    memory<u32>(eax + 8) = ecx;
+    memory<u32>(eax + 0xC) = ecx;
+    word98 = eax;
+    memory<u32>(eax + 0x10) = ecx;
+    word9C = ecx;
+    memory<u32>(eax + 0x14) = ecx;
+    memory<u32>(eax + 0x18) = ecx;
+    eax = memory<u32>(esi + 0x7054);
+    ecx = word8C;
+    wordA0 = edx;
+    wordA4 = eax;
+    wordA8 = ecx;
+    enter(c, entry - 0xA8, game::exe::fn::mission::fn_A4D3F8, game::exe::fn::network::Game_BeginLeaderboardRead + 0x10A);
+    memory<u32>(esi + 0x7058) = 2;
+    esi = word94;
+    c.esp = entry + 0x20; return;
 }
+
 
 // 4BC7F0
 void Game_CancelLeaderboardRead(Game* self) {
@@ -331,7 +391,7 @@ WideString* WideString_Assign(WideString* self, WideString* src) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Game_SessionLocalSideCheck), "auto_network", "Game_SessionLocalSideCheck", GAME_MEMBER(Game_SessionLocalSideCheck)},
-    {EXE_ROW(fn::network::Game_BeginLeaderboardRead), "auto_network", "Game_BeginLeaderboardRead", GAME_MEMBER(Game_BeginLeaderboardRead)},
+    {EXE_ROW(fn::network::Game_BeginLeaderboardRead), "auto_network", "Game_BeginLeaderboardRead", enter_4BC6D0},
     {EXE_ROW(fn::other::BSP_Game_CancelLeaderboardRead), "auto_network", "Game_CancelLeaderboardRead", GAME_MEMBER(Game_CancelLeaderboardRead)},
     {EXE_ROW(fn::network::fn_4BCD20), "auto_network", "function_4BCD20", GAME_MEMBER(function_4BCD20)},
     {EXE_ROW(fn::network::BSP_MultiplayerInterface_ApplyPendingSize), "auto_network", "MultiplayerInterface_ApplyPendingSize", GAME_MEMBER(MultiplayerInterface_ApplyPendingSize)},

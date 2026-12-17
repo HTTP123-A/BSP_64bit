@@ -106,15 +106,6 @@ void* command_building_powerup_binding(CommandBuilding* self) {
     return &self->field_758;
 }
 
-// 78E230
-VehicleCameraLimits* VehicleCameraLimits_Initialize(VehicleCameraLimits* self) {
-    self->field_0 = -3.1415927f;
-    self->field_4 = 3.1415927f;
-    self->field_8 = -1.5707964f;
-    self->field_C = 1.5707964f;
-    return self;
-}
-
 // 78E2B0
 bool MovCam_AngleWindowContains(MovCam* self, float a, float b) {
     const float heading = self->heading;
@@ -186,7 +177,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::InputSettings_Construct), "auto_camera_and_input", "InputSettings_Construct", GAME_MEMBER(InputSettings_Construct)},
     {EXE_ROW(fn::camera::BSP_InputSettings_LoadForCurrentProfile), "auto_camera_and_input", "InputSettings_LoadForCurrentProfile", GAME_MEMBER(InputSettings_LoadForCurrentProfile)},
     {EXE_ROW(fn::camera_and_input::command_building_powerup_binding), "auto_camera_and_input", "command_building_powerup_binding", GAME_MEMBER(command_building_powerup_binding)},
-    {EXE_ROW(fn::camera::BSP_VehicleCameraLimits_Initialize), "auto_camera_and_input", "VehicleCameraLimits_Initialize", GAME_MEMBER(VehicleCameraLimits_Initialize)},
     {EXE_ROW(fn::other::BSP_MovCam_AngleWindowContains), "auto_camera_and_input", "MovCam_AngleWindowContains", GAME_MEMBER(MovCam_AngleWindowContains)},
     {EXE_ROW(fn::movCam::setZoom), "auto_camera_and_input", "MovCam_SetZoom", GAME_MEMBER(MovCam_SetZoom)},
     {EXE_ROW(fn::camera_and_input::CameraModifier_ConstructBase), "auto_camera_and_input", "CameraModifier_ConstructBase", GAME_MEMBER(CameraModifier_ConstructBase)},
@@ -199,7 +189,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_0078E480 = GAME_MEMBER(MovCam_SetZoom); extern "C" void k3_0078E480(x32::Cpu& c) { k3a_0078E480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E9E0 = GAME_MEMBER(function_78E9E0); extern "C" void k3_0078E9E0(x32::Cpu& c) { k3a_0078E9E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078FC60 = GAME_MEMBER(MovCam_GetPathPointPair); extern "C" void k3_0078FC60(x32::Cpu& c) { k3a_0078FC60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0078E230 = GAME_MEMBER(VehicleCameraLimits_Initialize); extern "C" void k3_0078E230(x32::Cpu& c) { k3a_0078E230(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E2B0 = GAME_MEMBER(MovCam_AngleWindowContains); extern "C" void k3_0078E2B0(x32::Cpu& c) { k3a_0078E2B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0078E790 = GAME_MEMBER(OrbitInputModifier_Construct); extern "C" void k3_0078E790(x32::Cpu& c) { k3a_0078E790(c); }   // K3 direct target
 const bool installed = install(rows);

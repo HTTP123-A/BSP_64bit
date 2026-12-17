@@ -1,0 +1,13 @@
+// A4CC70
+void MovieDecoder_Seek(MovieDecoder* self, s32 arg1) {
+    const s32 movie = self->movie;
+    self->finished = 0;
+    if (movie == 0) return;
+    call(imported(kImport_BinkGoto_12), 0, {movie, arg1, 0});
+    exe::MovieDecoder_EnsureFrameSeconds(self);
+    const float frameSeconds = self->frameSeconds;
+    float x = float(arg1);
+    if (arg1 < 0) x += 4.2949673e+09f;
+    self->clock = frameSeconds * x;
+}
+

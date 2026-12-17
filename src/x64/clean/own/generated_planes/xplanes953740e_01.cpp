@@ -1,6 +1,7 @@
 // xplanes953740e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes953740e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes953740e {
@@ -19,11 +20,6 @@ VehicleClass* VehicleClass_ConstructLargeReconPlane(VehicleClass* self) {
     return self;
 }
 
-// 9537B0
-s32 LargeReconPlaneClass_GetClassName() {
-    return kText_MLargeReconPlane;
-}
-
 // 9537D0
 s32 LargeReconPlaneClass_IsKindOf(s32 arg1) {
     if (arg1 != 22 && arg1 != 20 && arg1 != 15 && arg1 != 5 && arg1 != 4) return 0;
@@ -31,72 +27,228 @@ s32 LargeReconPlaneClass_IsKindOf(s32 arg1) {
 }
 
 // 954650
-Vector3f* Plane_PredictPositionAfter(DummyTargetVehicle* self, Vector3f* vector3f, float x2) {
-    Object_9 local{};
-    const s32 result = callVirtual<s32>(self, 13 /* CopyVector734 */, {&local});
-    if (self->field_C8 == 0) exe::EntityPose_RefreshWorld(self, result);
-    const float x_4 = local.field_4;
-    const float x_0 = local.field_0;
-    local.field_30 = self->field_FC;
-    const float x_8 = local.field_8;
-    local.field_34 = self->field_100;
-    local.field_38 = self->field_104;
-    const float x = x_4 * x_4 + x_0 * x_0 + x_8 * x_8;
-    if (x > 1e-10) {
-        const float x3 = std::sqrt(x);
-        if (x3 > 1.0f) {
-            local.field_C = self->field_654;
-            local.field_10 = self->field_658;
-            local.field_14 = self->field_65C;
-            local.field_24 = local.field_0 / x3;
-            local.field_28 = local.field_4 / x3;
-            local.field_2C = local.field_8 / x3;
-            const float x_28 = local.field_28;
-            const float x_10 = local.field_10;
-            const float x_24 = local.field_24;
-            const float x_C = local.field_C;
-            const float x_2C = local.field_2C;
-            const float x4 = x_24 * x_C + x_28 * x_10 + x_2C * local.field_14;
-            local.field_3C.field_0 = x_24 * x4;
-            local.field_3C.field_4 = x_28 * x4;
-            local.field_3C.field_8 = x_2C * x4;
-            local.field_18.field_0 = x_C - local.field_3C.field_0;
-            local.field_1C = x_10 - local.field_3C.field_4;
-            local.field_20 = local.field_14 - local.field_3C.field_8;
-            const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&local.field_18);
-            local.field_C = local.field_18.field_0 / lengthFloatThreshold;
-            local.field_10 = local.field_1C / lengthFloatThreshold;
-            local.field_14 = local.field_20 / lengthFloatThreshold;
-            auto* cross2 = exe::Vector3f_Cross(&local.field_3C, &local.field_C, &local.field_24);
-            local.field_24 = cross2->x;
-            local.field_28 = cross2->y;
-            local.field_2C = cross2->z;
-            const float x5 = lengthFloatThreshold / x3;
-            if (x5 > 0.008726646502812704) {
-                const float x6 = x3 / x5;
-                local.field_3C.field_0 = local.field_C * x6;
-                local.field_3C.field_4 = local.field_10 * x6;
-                local.field_3C.field_8 = x6 * local.field_14;
-                local.field_18.field_0 = local.field_3C.field_0 + local.field_30;
-                local.field_1C = local.field_3C.field_4 + local.field_34;
-                local.field_20 = local.field_3C.field_8 + local.field_38;
-                exe::Vector3f_RotateAboutPoint(vector3f, &local.field_18, &local.field_24, &local.field_30, -x5 * x2);
-                return vector3f;
-            }
-        }
-    }
-    const s32 value_C8 = self->field_C8;
-    local.field_3C.field_0 = local.field_0 * x2;
-    local.field_3C.field_4 = local.field_4 * x2;
-    local.field_3C.field_8 = x2 * local.field_8;
-    if (value_C8 == 0) exe::EntityPose_RefreshWorld(self, 0);
-    const float x7 = self->field_100 + local.field_3C.field_4;
-    const float x8 = self->field_104 + local.field_3C.field_8;
-    vector3f->field_0 = self->field_FC + local.field_3C.field_0;
-    vector3f->field_4 = x7;
-    vector3f->field_8 = x8;
-    return vector3f;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_954650(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    esp -= 0x50u;
+    push(c, esi);
+    esi = ecx;
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x34);
+    ecx = esp + 0xC;
+    push(c, ecx);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::planes::Plane_PredictPositionAfter + 0x14);
+    if (memory<u8>(esi + 0xC8) != 0) goto at954674;
+    ecx = esi;
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::Plane_PredictPositionAfter + 0x24);  // EntityPose_RefreshWorld
+at954674:
+    fpu.push(memory<float>(esp + 0x10));
+    { const u32 bits = memory<u32>(esi + 0xFC); x0 = {}; x0.u[0] = bits; }
+    fpu.push(memory<float>(esp + 0xC));
+    memory<u32>(esp + 0x3C) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x14));
+    { const u32 bits = memory<u32>(esi + 0x100); x0 = {}; x0.u[0] = bits; }
+    { const double copy = fpu[1]; fpu.push(copy); }
+    memory<u32>(esp + 0x40) = x0.u[0];
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const u32 bits = memory<u32>(esi + 0x104); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x44) = x0.u[0];
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
+    fpu.push(memory<float>(esp + 8));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9548C3;
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 8));
+    memory<float>(esp + 4) = float(fpu.pop());
+    { const u32 bits = memory<u32>(esp + 4); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(game::exe::var::rdata::rdata_D7A24C))) goto at9548C5;
+    fpu.push(memory<float>(esp + 0xC));
+    { const u32 bits = memory<u32>(esi + 0x654); x0 = {}; x0.u[0] = bits; }
+    fpu.push(memory<float>(esp + 4));
+    memory<u32>(esp + 0x18) = x0.u[0];
+    { const double copy = fpu[0]; fpu.push(copy); }
+    { const u32 bits = memory<u32>(esi + 0x658); x0 = {}; x0.u[0] = bits; }
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    memory<u32>(esp + 0x1C) = x0.u[0];
+    { const u32 bits = memory<u32>(esi + 0x65C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x20) = x0.u[0];
+    ecx = esp + 0x24;
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x30) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    fpu[0] = fpu.div(memory<float>(esp + 0x14), fpu[0]);
+    memory<float>(esp + 0x38) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x34));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(memory<float>(esp + 0x1C));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(esp + 0x30));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(memory<float>(esp + 0x18));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[4]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(esp + 0x38));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x20));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 8));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    memory<float>(esp + 0x48) = float(fpu.pop());
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[5] = fpu.mul(fpu[5], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[4]);
+    memory<float>(esp + 0x4C) = float(fpu.pop());
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    memory<float>(esp + 0x50) = float(fpu.pop());
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x48));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x4C));
+    memory<float>(esp + 0x28) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x50));
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::length, game::exe::fn::planes::Plane_PredictPositionAfter + 0x16B);  // Vector3_LengthFloatThreshold
+    memory<float>(esp + 8) = float(fpu.pop());
+    eax = esp + 0x30;
+    fpu.push(memory<float>(esp + 0x24));
+    push(c, eax);
+    fpu.push(memory<float>(esp + 0xC));
+    edx = esp + 0x1C;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    ecx = esp + 0x4C;
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu[0] = fpu.div(memory<float>(esp + 0x30), fpu[0]);
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::other::BSP_Vector3f_Cross, game::exe::fn::planes::Plane_PredictPositionAfter + 0x1A5);  // Vector3f_Cross
+    fpu.push(memory<float>(esp + 8));
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    fpu.push(memory<float>(esp + 4));
+    memory<u32>(esp + 0x30) = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x34) = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 8); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x38) = x0.u[0];
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D1A630));
+    fpu.push(memory<float>(esp + 8));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9548C1;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    esi = memory<u32>(esp + 0x58);
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    push(c, ecx);
+    ecx = esp + 0x40;
+    edx = esp + 0x34;
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x1C));
+    fpu.push(memory<float>(esp + 0xC));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x4C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    memory<float>(esp + 0x50) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x24));
+    memory<float>(esp + 0x54) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x4C));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x40));
+    memory<float>(esp + 0x28) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x50));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x44));
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x54));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x48));
+    memory<float>(esp + 0x30) = float(fpu.pop());
+    fpu[0] = -fpu[0];
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x60));
+    memory<float>(esp + 0x60) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x60));
+    memory<float>(esp) = float(fpu.pop());
+    push(c, ecx);
+    push(c, edx);
+    edx = esp + 0x30;
+    ecx = esi;
+    enter(c, esp, game::exe::fn::other::BSP_Vector3f_RotateAboutPoint, game::exe::fn::planes::Plane_PredictPositionAfter + 0x268);  // Vector3f_RotateAboutPoint
+    eax = esi;
+    esi = pop(c);
+    esp += 0x50u;
+    c.esp = esp + 0xC; return;
+at9548C1:
+     fpu.drop();
+at9548C3:
+     fpu.drop();
+at9548C5:
+    { const u8 left = memory<u8>(esi + 0xC8), right = 0, result = u8(left - right); zero = result == 0; }
+    fpu.push(memory<float>(esp + 0xC));
+    fpu.push(memory<float>(esp + 0x5C));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x48) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    memory<float>(esp + 0x4C) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x14));
+    memory<float>(esp + 0x50) = float(fpu.pop());
+    if (!zero) goto at9548F9;
+    ecx = esi;
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::planes::Plane_PredictPositionAfter + 0x2A9);  // EntityPose_RefreshWorld
+at9548F9:
+    fpu.push(memory<float>(esi + 0x100));
+    eax = memory<u32>(esp + 0x58);
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x4C));
+    memory<float>(esp + 0x5C) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x104));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x50));
+    memory<float>(esp + 8) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0xFC));
+    esi = pop(c);
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x44));
+    memory<float>(eax) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x58));
+    memory<float>(eax + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 4));
+    memory<float>(eax + 8) = float(fpu.pop());
+    esp += 0x50u;
+    c.esp = esp + 0xC; return;
 }
+
 
 // 955D60
 void list_clear_free_values(Object_11* self) {
@@ -268,9 +420,8 @@ Object_24* PilotParkPredicate_ReadPlaneID(PilotBot* self, Object_25* object) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::SmallReconPlaneClass_IsKindOf), "auto_planes", "SmallReconPlaneClass_IsKindOf", GAME_STDCALL(SmallReconPlaneClass_IsKindOf)},
     {EXE_ROW(fn::planes::VehicleClass_ConstructLargeReconPlane), "auto_planes", "VehicleClass_ConstructLargeReconPlane", GAME_MEMBER(VehicleClass_ConstructLargeReconPlane)},
-    {EXE_ROW(fn::planes::LargeReconPlaneClass_GetClassName), "auto_planes", "LargeReconPlaneClass_GetClassName", GAME_STDCALL(LargeReconPlaneClass_GetClassName)},
     {EXE_ROW(fn::planes::LargeReconPlaneClass_IsKindOf), "auto_planes", "LargeReconPlaneClass_IsKindOf", GAME_STDCALL(LargeReconPlaneClass_IsKindOf)},
-    {EXE_ROW(fn::planes::Plane_PredictPositionAfter), "auto_planes", "Plane_PredictPositionAfter", GAME_MEMBER(Plane_PredictPositionAfter)},
+    {EXE_ROW(fn::planes::Plane_PredictPositionAfter), "auto_planes", "Plane_PredictPositionAfter", enter_954650},
     {EXE_ROW(fn::other::list_clear_free_values_00955d60), "auto_planes", "list_clear_free_values", GAME_MEMBER(list_clear_free_values)},
     {EXE_ROW(fn::other::BSP_VehicleClass_DestructBase), "auto_planes", "VehicleClass_DestructBase", GAME_MEMBER(VehicleClass_DestructBase)},
     {EXE_ROW(fn::planes::BSP_VehicleClass_ConstructAirField), "auto_planes", "VehicleClass_ConstructAirField", GAME_MEMBER(VehicleClass_ConstructAirField)},

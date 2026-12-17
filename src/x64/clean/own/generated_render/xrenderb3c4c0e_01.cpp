@@ -1,6 +1,7 @@
 // xrenderb3c4c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb3c4c0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb3c4c0e {
@@ -50,43 +51,126 @@ void CockpitHelper_DrawCockpit(CockpitHelper* self, RenderCommandQueue* renderCo
 }
 
 // B3C800
-CockpitHelper* CockpitHelper_Construct(CockpitHelper* self) {
-    self->field_0 = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    self->field_0 = kTable_CockpitHelper;
-    self->sceneNode_8.address = 0;
-    self->camera_C.address = 0;
-    self->field_18 = 0;
-    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
-    String string{};
-    Camera* construct{};
-    u32 value{};
-    if (!allocateStaticRawSlot) {
-        value = 0u;
-        construct = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(&string, kText_CockpitCamera);
-        construct = exe::Camera_Construct(allocateStaticRawSlot, &string);
-        value = 1u;
-    }
-    self->camera_C.address = addressOf(construct);
-    if (value & 1) string.destroy();
-    exe::Camera_SetNearPlane(self->camera_C, s32(floatBits(0.1f)));
-    exe::Camera_SetFarPlane(self->camera_C, 1e+01f);
-    exe::Camera_SetClearFlags(self->camera_C, 6);
-    exe::Camera_SetClearDepth(self->camera_C, 1.0f);
-    auto* allocate2 = as<Viewport>(allocate(52u));
-    Object_9* construct2{};
-    if (!allocate2) {
-        construct2 = nullptr;
-    }
-    else {
-        construct2 = exe::Viewport_Construct(allocate2);
-    }
-    exe::Camera_SetViewport(self->camera_C, construct2);
-    letGo(construct2);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_B3C800(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const Fpu fpu{c};
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::other::EHHandler_00cbed14;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word24 = ebx;
+    word28 = ebp;
+    word2C = esi;
+    esi = ecx;
+    ebx = 0;
+    word20 = ebx;
+    memory<u32>(esi) = game::exe::vtable::EffectsCounted;
+    word30 = edi;
+    word1C = esi;
+    ebp = 0;
+    memory<u32>(esi + 4) = 1;
+    ecx = 0x458u;
+    word4 = ebp;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D61854;
+    memory<u32>(esi + 8) = ebp;
+    memory<u32>(esi + 0xC) = ebp;
+    memory<u32>(esi + 0x18) = ebp;
+    enter(c, entry - 0x30, game::exe::fn::render::takeCamera, game::exe::fn::other::BSP_CockpitHelper_Construct + 0x54);  // CameraPool_AllocateStaticRawSlot
+    edi = eax;
+    word18 = edi;
+    { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(1);
+    if (zero) goto atB3C88D;
+    word34 = game::exe::var::text::CockpitCamera;  // "CockpitCamera"
+    ecx = entry - 0x14;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_CockpitHelper_Construct + 0x71);  // NativeString_Assign
+    eax = entry - 0x14;
+    ebx = 1;
+    word34 = eax;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(2);
+    word20 = ebx;
+    enter(c, entry - 0x34, game::exe::fn::render::startCamera, game::exe::fn::other::BSP_CockpitHelper_Construct + 0x8B);  // Camera_Construct
+    goto atB3C88F;
+atB3C88D:
+    eax = 0;
+atB3C88F:
+    { const u8 result = u8(u8(ebx) & 1); zero = result == 0; }
+    memory<u32>(esi + 0xC) = eax;
+    word4 = ebp;
+    if (zero) goto atB3C8BA;
+    ecx = word10;
+    if (ecx == ebp) goto atB3C8BA;
+    eax = word14;
+    word34 = 1;
+    eax += 1;
+    word38 = eax;
+    word3C = ecx;
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xB3);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xBA);  // SizedStoragePool_ReturnBlock
+atB3C8BA:
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A2F0));
+    word34 = ecx;
+    ecx = memory<u32>(esi + 0xC);
+    part<float>(word34, 0) = float(fpu.pop());
+    enter(c, entry - 0x34, game::exe::fn::camera::setValue1D4, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xCC);  // Camera_SetNearPlane
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE38B8));
+    word34 = ecx;
+    ecx = memory<u32>(esi + 0xC);
+    part<float>(word34, 0) = float(fpu.pop());
+    enter(c, entry - 0x34, game::exe::fn::planes::BSP_Camera_SetFarPlane, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xDE);  // Camera_SetFarPlane
+    ecx = memory<u32>(esi + 0xC);
+    word34 = 6;
+    enter(c, entry - 0x34, game::exe::fn::render::clearFlags, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xE8);  // Camera_SetClearFlags
+    fpu.push(1.0);
+    word34 = ecx;
+    part<float>(word34, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0xC);
+    enter(c, entry - 0x34, game::exe::fn::camera::BSP_Camera_SetClearDepth, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xF6);  // Camera_SetClearDepth
+    word34 = 0x34u;
+    enter(c, entry - 0x34, game::exe::fn::crt::newMemory, game::exe::fn::other::BSP_CockpitHelper_Construct + 0xFD);  // operator_new_00bf681b
+    word18 = eax;
+    { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(4);
+    if (zero) goto atB3C918;
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::render::startViewport, game::exe::fn::other::BSP_CockpitHelper_Construct + 0x114);  // Viewport_Construct
+    edi = eax;
+    goto atB3C91A;
+atB3C918:
+    edi = 0;
+atB3C91A:
+    ecx = memory<u32>(esi + 0xC);
+    word34 = edi;
+    part<u8>(word4, 0) = u8(0);
+    enter(c, entry - 0x34, game::exe::fn::render::setViewport, game::exe::fn::other::BSP_CockpitHelper_Construct + 0x128);  // Camera_SetViewport
+    ecx = edi + 4;
+    word34 = ecx;
+    enter(c, entry - 0x34, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::other::BSP_CockpitHelper_Construct + 0x132);
+    if (eax != 0) goto atB3C93E;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x30, eax, game::exe::fn::other::BSP_CockpitHelper_Construct + 0x13E);
+atB3C93E:
+    ecx = wordC;
+    edi = word30;
+    eax = esi;
+    esi = word2C;
+    ebp = word28;
+    ebx = word24;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // B3C960
@@ -249,7 +333,7 @@ void TextureSurfaceCache_Resize(TextureSurfaceCache* self, s32 arg1) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RenderSingleton0108FED8_Construct_Provisiona), "auto_render", "RenderSingleton0108FED8_Construct_Provisional", GAME_MEMBER(RenderSingleton0108FED8_Construct_Provisional)},
     {EXE_ROW(fn::render::drawCockpit), "auto_render", "CockpitHelper_DrawCockpit", GAME_MEMBER(CockpitHelper_DrawCockpit)},
-    {EXE_ROW(fn::other::BSP_CockpitHelper_Construct), "auto_render", "CockpitHelper_Construct", GAME_MEMBER(CockpitHelper_Construct)},
+    {EXE_ROW(fn::other::BSP_CockpitHelper_Construct), "auto_render", "CockpitHelper_Construct", enter_B3C800},
     {EXE_ROW(fn::render::startCockpit), "auto_render", "CockpitHelper_BeginFrame", GAME_MEMBER(CockpitHelper_BeginFrame)},
     {EXE_ROW(fn::render::D3D9Surface_LockRect), "auto_render", "D3D9Surface_LockRect", GAME_MEMBER(D3D9Surface_LockRect)},
     {EXE_ROW(fn::render::D3D9Surface_UnlockRect), "auto_render", "D3D9Surface_UnlockRect", GAME_MEMBER(D3D9Surface_UnlockRect)},
@@ -263,7 +347,7 @@ extern "C" const x32::Fn k3a_00B3C960 = GAME_MEMBER(CockpitHelper_BeginFrame); e
 extern "C" const x32::Fn k3a_00B3CDA0 = GAME_MEMBER(D3D9Surface_StretchFrom); extern "C" void k3_00B3CDA0(x32::Cpu& c) { k3a_00B3CDA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3C4C0 = GAME_MEMBER(RenderSingleton0108FED8_Construct_Provisional); extern "C" void k3_00B3C4C0(x32::Cpu& c) { k3a_00B3C4C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3C6E0 = GAME_MEMBER(CockpitHelper_DrawCockpit); extern "C" void k3_00B3C6E0(x32::Cpu& c) { k3a_00B3C6E0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B3C800 = GAME_MEMBER(CockpitHelper_Construct); extern "C" void k3_00B3C800(x32::Cpu& c) { k3a_00B3C800(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B3C800 = enter_B3C800; extern "C" void k3_00B3C800(x32::Cpu& c) { k3a_00B3C800(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B3D9B0 = GAME_MEMBER(TextureSurfaceCache_Reserve); extern "C" void k3_00B3D9B0(x32::Cpu& c) { k3a_00B3D9B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

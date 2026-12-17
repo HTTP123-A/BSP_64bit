@@ -1,6 +1,7 @@
 // xscene8dfc00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8dfc00e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8dfc00e {
@@ -121,12 +122,26 @@ MapPingList* MapPingList_Construct(MapPingList* self) {
 }
 
 // 8E2BC0
-MapPingList* function_8E2BC0(MapPingList* self, u32 arg1) {
-    self->field_0 = kTable_MapPingList;
-    exe::function_8E2910(&self->field_4);
-    if (arg1 & 1) exe::free(self);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_8E2BC0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    esi = ecx;
+    ecx = esi + 4;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D16168;
+    enter(c, entry - 4, game::exe::fn::other::fn_8E2910, game::exe::fn::scene::function_8E2BC0 + 0x11);
+    if ((part<u8>(arg1, 0) & 1) == 0) goto at8E2BE1;
+    word8 = esi;
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::function_8E2BC0 + 0x1E);  // _free
+at8E2BE1:
+    eax = esi;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 8E2D60
 void function_8E2D60(Length_error_std* self, Object_16* valPtr) {
@@ -274,7 +289,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::applyRemoveUnit), "auto_scene", "ObjectiveSync_ApplyObjRemoveEntity", GAME_MEMBER(ObjectiveSync_ApplyObjRemoveEntity)},
     {EXE_ROW(fn::scene::fn_8E2B40), "auto_scene", "function_8E2B40", GAME_STDCALL(function_8E2B40)},
     {EXE_ROW(fn::scene::MapPingList_Construct), "auto_scene", "MapPingList_Construct", GAME_MEMBER(MapPingList_Construct)},
-    {EXE_ROW(fn::scene::function_8E2BC0), "auto_scene", "function_8E2BC0", GAME_MEMBER(function_8E2BC0)},
+    {EXE_ROW(fn::scene::function_8E2BC0), "auto_scene", "function_8E2BC0", enter_8E2BC0},
     {EXE_ROW(fn::scene::fn_8E2D60), "auto_scene", "function_8E2D60", GAME_MEMBER(function_8E2D60)},
     {EXE_ROW(fn::other::BSP_MapPing_HandleReceived), "auto_scene", "MapPing_HandleReceived", GAME_MEMBER(MapPing_HandleReceived)},
     {EXE_ROW(fn::mapPing::addLocal), "auto_scene", "MapPing_AddLocal", GAME_MEMBER(MapPing_AddLocal)},

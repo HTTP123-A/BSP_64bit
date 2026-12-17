@@ -1,0 +1,5 @@
+// 4294F0
+void BitCursor_ReadNumericFloatArray(BitCursor* self, s32 values, u32 count, s32 zero, s32 isSigned, float scale, s32 width) {
+    for (u32 i = 0; i < count; ++i) exe::BitCursor_ReadNumericFloat(self, values + 4 * i, zero, isSigned, scale, width);
+}
+

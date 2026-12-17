@@ -1,0 +1,16 @@
+// 8E2BC0
+MapPingList* function_8E2BC0(MapPingList* self, u32 arg1) {
+    self->field_0 = kTable_MapPingList;
+    exe::function_8E2910(&self->field_4);
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 8E2BC0
+MapPingList* function_8E2BC0(MapPingList* self, u32 arg1) {
+    self->field_0 = kTable_MapPingList;
+    exe::function_8E2910(&self->field_4);
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+

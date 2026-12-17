@@ -756,11 +756,6 @@ PilotBot* PilotBot_OpportunisticRocketSetRocketRef(PilotBot* self, Observer* obs
     return self;
 }
 
-// A317F0
-void FixedStep_TailHookStub() {
-
-}
-
 // B25370
 // to polish: 3 places without a name
 bool RendererIndexPointerArray_RemoveSwapLast(RendererIndexPointerArray* self, s32* actualValueWord) {
@@ -827,7 +822,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_BotTaskGun_SetAimSticks), "lanec_mission", "BotTaskGun_SetAimSticks", GAME_MEMBER(BotTaskGun_SetAimSticks)},
     {EXE_ROW(fn::weapons::BSP_BotTaskGun_Tick), "lanec_mission", "BotTaskGun_Tick", GAME_MEMBER(BotTaskGun_Tick)},
     {EXE_ROW(fn::weapons::BSP_PilotBot_OpportunisticRocketSetRocketRef), "lanec_mission", "PilotBot_OpportunisticRocketSetRocketRef", GAME_MEMBER(PilotBot_OpportunisticRocketSetRocketRef)},
-    {EXE_ROW(fn::other::BSP_FixedStep_TailHookStub), "lanec_mission", "FixedStep_TailHookStub", GAME_STDCALL(FixedStep_TailHookStub)},
     {EXE_ROW(fn::mission::RendererIndexPointerArray_RemoveSwapLast), "lanec_mission", "RendererIndexPointerArray_RemoveSwapLast", GAME_MEMBER(RendererIndexPointerArray_RemoveSwapLast)},
     {EXE_ROW(fn::mission::DistortionRecords_Reserve8), "lanec_mission", "DistortionRecords_Reserve8", GAME_MEMBER(DistortionRecords_Reserve8)},
 };
@@ -838,7 +832,6 @@ extern "C" const x32::Fn k3a_005F9A30 = GAME_MEMBER(Unit_CastToSquadron); extern
 extern "C" const x32::Fn k3a_00659C30 = GAME_STDCALL(function_659C30); extern "C" void k3_00659C30(x32::Cpu& c) { k3a_00659C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009439B0 = GAME_MEMBER(function_9439B0); extern "C" void k3_009439B0(x32::Cpu& c) { k3a_009439B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009FCF90 = GAME_MEMBER(PilotBot_OpportunisticRocketSetRocketRef); extern "C" void k3_009FCF90(x32::Cpu& c) { k3a_009FCF90(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A317F0 = GAME_STDCALL(FixedStep_TailHookStub); extern "C" void k3_00A317F0(x32::Cpu& c) { k3a_00A317F0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -38,7 +38,7 @@ void addStream(Section* self, VertexStream* stream) {                    // a mi
     place.set(stream);
 }
 void clearStreams(Section* self) {
-    for (u32 i = 0; i < self->streamCount; ++i) self->streams[i].set(nullptr);
+    for (s32 i = 0; i < self->streamCount; ++i) self->streams[i].set(nullptr);
     self->streamCount = 0;
 }
 void emptySection(Section* self) {
@@ -60,9 +60,13 @@ void rebuildLayout(Section* self, Geometry* from) {                       // aft
         self->layout.set(nullptr);
     }
     if (self->streamCount == 0 && mesh_streams::count(from) > 0) addStream(self, static_cast<VertexStream*>(mesh_streams::at(from, 0)));
+    // the exe's frame: four declarations, then the counter of its loop, which the renderer reads as their count (B8661D); a count
+    // below 1 asks for none, more than four (never in the game's data) stop at four instead of writing over the frame
     u32 declarations[5] = {};
-    for (u32 i = 0; i < self->streamCount; ++i) declarations[i] = callVirtual(self->streams[i].get(), kDeclarationOf);
-    declarations[4] = self->streamCount;                                  // the renderer reads the count behind the four declarations
+    for (s32 i = 0; i < self->streamCount && i < limits::kMaxSectionStreams; ++i) {
+        declarations[i] = callVirtual(self->streams[i].get(), kDeclarationOf);
+        declarations[4] = static_cast<u32>(i + 1);
+    }
     self->layout.address = callVirtual(renderer(), 16, {declarations});
 }
 u8 isIndexed(WholeSection* self) { return self->isIndexed; }

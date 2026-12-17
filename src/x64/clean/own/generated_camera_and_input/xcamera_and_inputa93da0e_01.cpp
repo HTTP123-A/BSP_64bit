@@ -46,17 +46,6 @@ CG* function_A93EF0(CG* self, u32 arg1) {
     return self;
 }
 
-// A93F30
-u8 GamepadInputDevice_HasActivity(GamepadForce* self) {
-    u32 value = 0u;
-    for (;;) {
-        const s32 result = callVirtual<s32>(self, 8, {value});
-        if (u8(result) != 0) return 1;
-        ++value;
-        if (value >= 90u) return u8(result);
-    }
-}
-
 // A93F60
 u8 native_gamepad_buttons_active(GamepadForce* self) {
     u32 value = 0u;
@@ -192,7 +181,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::InputActionOwner_Destroy), "auto_camera_and_input", "InputActionOwner_Destroy", GAME_MEMBER(InputActionOwner_Destroy)},
     {EXE_ROW(fn::camera_and_input::CG_adjustor_thunk), "auto_camera_and_input", "CG_adjustor_thunk", GAME_MEMBER(CG_adjustor_thunk)},
     {EXE_ROW(fn::camera_and_input::function_A93EF0), "auto_camera_and_input", "function_A93EF0", GAME_MEMBER(function_A93EF0)},
-    {EXE_ROW(fn::camera_and_input::GamepadInputDevice_HasActivity), "auto_camera_and_input", "GamepadInputDevice_HasActivity", GAME_MEMBER(GamepadInputDevice_HasActivity)},
     {EXE_ROW(fn::camera_and_input::native_gamepad_buttons_active), "auto_camera_and_input", "native_gamepad_buttons_active", GAME_MEMBER(native_gamepad_buttons_active)},
     {EXE_ROW(fn::camera_and_input::GamepadForce_ConstantRequestUpdate), "auto_camera_and_input", "GamepadForce_ConstantRequestUpdate", GAME_MEMBER(GamepadForce_ConstantRequestUpdate)},
     {EXE_ROW(fn::camera_and_input::select_native_gamepad_control), "auto_camera_and_input", "select_native_gamepad_control", GAME_MEMBER(select_native_gamepad_control)},

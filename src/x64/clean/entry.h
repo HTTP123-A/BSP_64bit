@@ -31,14 +31,19 @@ template <class R, class... P> struct FnT<R (*)(P...)> {
     static constexpr bool kStructByValue = (by_address<P> || ...);
     template <Conv CC> static constexpr u32 stack_bytes() { u32 reg = CC == CC_FASTCALL ? 2 : CC == CC_THISCALL ? 1 : 0, n = 0; ((reg && !std::is_floating_point_v<P> && !std::is_class_v<P> && !std::is_reference_v<P> && (std::is_pointer_v<P> || sizeof(P) <= 4) ? (void)--reg : (void)(n += ((std::is_pointer_v<P> ? 4 : sizeof(P)) + 3) & ~3u)), ...); return n; }
     template <Conv CC, auto F> static void adapt(Cpu& c) {
-#if !(defined(_MSC_VER) && defined(_M_X64)) || defined(BSP_LIST_STRUCTS_BY_VALUE)   // /DBSP_LIST_STRUCTS_BY_VALUE lists the vendor rows that rely on it
+#if defined(BSP_LIST_STRUCTS_BY_VALUE)   // /DBSP_LIST_STRUCTS_BY_VALUE lists the vendor rows that rely on it
         static_assert(!kStructByValue, "a structure larger than 8 bytes by value: only MSVC x64 hands it over by address (see by_address)");
+#elif !(defined(_MSC_VER) && defined(_M_X64))   // g++ (Linux host): a plain structure is copied from the guest's argument words; one with its own copy or end is refused
+        static_assert(((!by_address<P> || std::is_trivially_copyable_v<P>) && ...), "a structure larger than 8 bytes by value that is not a plain copy: only MSVC x64 hands it over by address (see by_address)");
 #endif
         const u32 sp = c.esp, ecx = c.ecx, edx = c.edx; ArgReader a{c, CC, sp + 4};
         std::tuple<Passed<P>...> v{a.template get<Passed<P>>()...};                            // braces: left to right
         const auto run = [&]() -> R {
+#if defined(_MSC_VER) && defined(_M_X64)
             if constexpr ((by_address<P> || ...)) { R (*volatile f)(Passed<P>...) = (R (*)(Passed<P>...))(void*)F; return std::apply((R (*)(Passed<P>...))f, v); }   // same registers, see by_address
-            else return std::apply(F, v); };
+            else
+#endif
+            return std::apply(F, v); };
         if constexpr (std::is_void_v<R>) run();
         else { R r = run();
             if constexpr (std::is_floating_point_v<R>) { c.top = (c.top - 1) & 7; c.st[c.top & 7] = (double)r; }

@@ -29,8 +29,7 @@ Object_3* function_5C92F0(MissionTree* self, Object_3* object, MissionTree* miss
 }
 
 // 5C9F70
-// lane F 17.12: plain form (autocpp/plain.py, from the machine code). The typed text read made-up places (field_8 = 5, gratDate as a record) and
-// faulted where the exe returns (fault-sim gate U3 since B10.28); the typed text is in tools/_retired/laneF_gate/5C9F70_typed.cpp.
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
 void enter_5C9F70(Cpu& c) {
     using namespace plain;
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;

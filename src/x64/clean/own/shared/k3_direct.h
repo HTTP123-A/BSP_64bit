@@ -4,7 +4,7 @@
 #pragma once
 #include "game.h"
 #include "own/exe/addresses.h"   // batch 4 adapters name game addresses (::game::exe::fn::...)
-namespace x32 { extern bool k3_counting; void k3_count(u32 va); }   // clean/count_calls.cpp: while boot\count_calls.txt counts, direct calls count too
+namespace x32 { extern bool k3_counting; void k3_count(u32 va); using K3Hook = void (*)(Fn direct, u32 va, Cpu& c); inline K3Hook k3_hook = nullptr; }   // k3_hook: null unless boot\count_calls.txt or boot\capture_calls.txt is on (k3_direct.cpp k3_hooked)
 extern "C" {
 void k3_00401170(x32::Cpu& c); extern const x32::Fn k3a_00401170;
 void k3_004011D0(x32::Cpu& c); extern const x32::Fn k3a_004011D0;
@@ -10547,11 +10547,11 @@ template <class R = u32> R callRegistersVia(x32::Fn direct, u32 function, Word s
     for (const Word& argument : arguments) x32::m32(at += 4) = argument.value;
     c.ecx = self;
     c.edx = second;
-    if (x32::k3_counting) [[unlikely]] x32::k3_count(function);     // count_calls.txt on: the same counter as the thunk at the dispatcher (calls.txt)
+    if (x32::k3_hook) [[unlikely]] x32::k3_hook(direct, function, c);   // count_calls / capture_calls on: the same counter and the same record as the thunk at the dispatcher
 #ifdef K3_VIA_DISPATCHER                                             // Linux tests: through the dispatcher so their stubs catch the call
-    x32::call(c, function);
+    else x32::call(c, function);
 #else
-    direct(c);                                                       // was x32::call(c, function): no g_dir lookup
+    else direct(c);                                                  // was x32::call(c, function): no g_dir lookup
 #endif
     c.esp = stack;
     return resultOf<R>(c.eax);

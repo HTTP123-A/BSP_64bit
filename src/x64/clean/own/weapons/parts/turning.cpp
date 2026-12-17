@@ -20,9 +20,9 @@ void turnAround(Matrix* out, const Matrix* from, const Vec3* centre, const Vec3*
     out->place = *centre + turnedAbout(arm, *axis, angle);
 }
 Matrix* turnBy(Matrix* m, const Vec3* centre, const Vec3* turn, float seconds) {                                                        // turn: direction = axis, length = angle for each second
-    const float length = std::sqrt(dot(*turn, *turn));
-    if (!(length > 0.0f)) return m;                                         // the game divides by it
-    const Vec3 axis = *turn * (-1.0f / length);
+    const float xx = turn->x * turn->x, yy = turn->y * turn->y, zz = turn->z * turn->z;   // 419440: each square a float, the sum in extended precision
+    const float length = static_cast<float>(std::sqrt(static_cast<double>(static_cast<float>(static_cast<double>(yy) + xx + zz)))), negative = -length;            // as the exe (42D610): no check; a turn of no length gives an axis that is no number
+    const Vec3 axis = {turn->x / negative, turn->y / negative, turn->z / negative};
     turnAround(m, m, centre, &axis, length * seconds);
     return m;
 }

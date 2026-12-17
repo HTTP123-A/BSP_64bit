@@ -38,11 +38,6 @@ bool AllocationStats_ReturnFalse() {
     return false;
 }
 
-// BE2C40
-bool FrameJobPoolBase_ReturnFalse() {
-    return false;
-}
-
 // BE3150
 void FrameJobPool_Dispatch(FrameJobOwner* self, s32 arg1) {
     exe::FrameJobScope_Enter();
@@ -105,7 +100,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::VfsDeviceRouteVisitor_Result), "lanec_scene", "VfsDeviceRouteVisitor_Result", GAME_MEMBER(VfsDeviceRouteVisitor_Result)},
     {EXE_ROW(fn::scene::VfsEnumerationVisitor_ContinueFalse), "lanec_scene", "VfsEnumerationVisitor_ContinueFalse", GAME_STDCALL(VfsEnumerationVisitor_ContinueFalse)},
     {EXE_ROW(fn::scene::AllocationStats_ReturnFalse), "lanec_scene", "AllocationStats_ReturnFalse", GAME_STDCALL(AllocationStats_ReturnFalse)},
-    {EXE_ROW(fn::scene::FrameJobPoolBase_ReturnFalse), "lanec_scene", "FrameJobPoolBase_ReturnFalse", GAME_STDCALL(FrameJobPoolBase_ReturnFalse)},
     {EXE_ROW(fn::scene::FrameJobPool_Dispatch), "lanec_scene", "FrameJobPool_Dispatch", GAME_MEMBER(FrameJobPool_Dispatch)},
     {EXE_ROW(fn::scene::Stream_WriteDword), "lanec_scene", "Stream_WriteDword", GAME_MEMBER(Stream_WriteDword)},
     {EXE_ROW(fn::scene::Stream_ReadWord3C), "lanec_scene", "Stream_ReadWord3C", GAME_MEMBER(Stream_ReadWord3C)},

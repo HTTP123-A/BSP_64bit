@@ -9,14 +9,8 @@ s32 Static_DestroyHardwareLayoutPool() {
     return exe::HardwareVertexLayoutPool_Destroy(game::exe::var::render::layouts);
 }
 
-// CE0D50
-s32 ShaderStateListPool_StaticShutdown() {
-    return exe::ShaderStateListPool_Destroy(game::exe::var::render::stateLists);
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Static_DestroyHardwareLayoutPool), "lanec_shared", "Static_DestroyHardwareLayoutPool", GAME_STDCALL(Static_DestroyHardwareLayoutPool)},
-    {EXE_ROW(fn::render::BSP_ShaderStateListPool_StaticShutdown), "lanec_shared", "ShaderStateListPool_StaticShutdown", GAME_STDCALL(ShaderStateListPool_StaticShutdown)},
 };
 const bool installed = install(rows);
 }  // namespace

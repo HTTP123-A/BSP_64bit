@@ -1,0 +1,14 @@
+// 5ECB70
+s32 MultiModeSelectorScreen_CollectChildren(MultiModeSelectorScreen* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->field_14);
+    exe::function_4D6790(arg1, &self->field_18);
+    return exe::function_4D6790(arg1, &self->field_1C);
+}
+
+// 5ECB70
+s32 MultiModeSelectorScreen_CollectChildren(MultiModeSelectorScreen* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->field_14);
+    exe::function_4D6790(arg1, &self->field_18);
+    return exe::function_4D6790(arg1, &self->field_1C);
+}
+

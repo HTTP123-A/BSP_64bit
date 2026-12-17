@@ -1,0 +1,13 @@
+// BE99D0
+float StructuredNode_ReadFloat(StructuredNode* self) {
+    auto* streams = self->streams.get();
+    return exe::StreamWrapper_ReadFloatAndAccount(streams->streamWrapper_8, &streams->field_20);
+}
+
+// BE9A60
+StructuredNodeHandle* StructuredNodeHandle_ReadFloat(StructuredNodeHandle* self, float* to) {
+    auto* child_0 = self->field_0.get();
+    *to = exe::StreamWrapper_ReadFloatAndAccount(child_0->streamWrapper_8, &child_0->field_20);
+    return self;
+}
+

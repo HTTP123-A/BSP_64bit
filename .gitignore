@@ -58,3 +58,6 @@ dumps/
 # tools found on this PC by tools/setup/setup.ps1 (paths of one PC)
 /tools/setup/found_tools.json
 src/x64/k3/link_b2/*.map
+
+# 18/12 privacy pattern list (build check reads it)
+/privacy_patterns.local.txt

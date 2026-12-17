@@ -374,16 +374,6 @@ void BotStateLandLine_Enter(BotApproachLand* self) {
     self->field_1C = 0.0f;
 }
 
-// 9B02F0
-void BotStateLandLine_Exit(BotApproachLand* self) {
-    self->field_18 = 0;
-}
-
-// 9B21C0
-void BotStateLandPark_Exit(BotApproachLand* self) {
-    self->field_18 = 0;
-}
-
 // 9B33B0
 s32 BotTaskLand_Slot10() {
     return 2;
@@ -412,8 +402,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_9AF700), "lanec_ai", "sub_9AF700", enter_9AF700},
     {s32(game::exe::fn::shared::fn_9AF920), "lanec_ai", "sub_9AF920", enter_9AF920},
     {EXE_ROW(fn::ai::BotStateLandLine_Enter), "lanec_ai", "BotStateLandLine_Enter", GAME_MEMBER(BotStateLandLine_Enter)},
-    {EXE_ROW(fn::ai::BotStateLandLine_Exit), "lanec_ai", "BotStateLandLine_Exit", GAME_MEMBER(BotStateLandLine_Exit)},
-    {EXE_ROW(fn::ai::BotStateLandPark_Exit), "lanec_ai", "BotStateLandPark_Exit", GAME_MEMBER(BotStateLandPark_Exit)},
     {EXE_ROW(fn::ai::BotTaskLand_Slot10), "lanec_ai", "BotTaskLand_Slot10", GAME_STDCALL(BotTaskLand_Slot10)},
 };
 extern "C" const x32::Fn k3a_009A56C0 = GAME_MEMBER(BotTask_SetState); extern "C" void k3_009A56C0(x32::Cpu& c) { k3a_009A56C0(c); }   // K3 direct target

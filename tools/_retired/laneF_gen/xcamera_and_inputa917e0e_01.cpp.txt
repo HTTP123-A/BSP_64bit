@@ -1,0 +1,31 @@
+// A917E0
+void InputBackend_ConfigureClass(InputBackend* self, s32 arg1, s32 arg2, s32 arg3) {
+    Object_4& local2 = argumentObject<Object_4>(2);
+    auto* object = as<Object_2>(self + arg1);
+    auto* object2 = as<Object_5>(advance(self, (arg1 * 9 + 27) * 4));
+    object->field_68 = local2.field_0;
+    const s32 value_8 = object2->field_8;
+    const s32 value_4 = object2->field_4;
+    u32 local[2]{};
+    exe::function_A90D00(object2, local, object2, value_4, object2, value_8);
+    auto* object3 = &object->field_7C;
+    const s32 value_82 = object3->field_8;
+    const s32 value_42 = object3->field_4;
+    exe::STL_CheckedDwordVector_EraseRange(object3, local, object3, value_42, object3, value_82);
+    const s32 value_43 = local2.field_4;
+    if (value_43 != 0) {
+        exe::function_4F60E0(object3, value_43);
+        return;
+    }
+    s32 value_0 = local2.field_0;
+    if (value_0 != 0) {
+        local2.field_0 = -1;
+        for (;;) {
+            exe::function_442190(object3, &local2);
+            const s32 value = value_0 - 1;
+            if (value_0 == 1) break;
+            value_0 = value;
+        }
+    }
+}
+

@@ -136,16 +136,6 @@ void TerrainBlockU8_WriteChunk(TerrainU8Block* self, StreamWriter* streamWriter)
     local.field_C.destroy();
 }
 
-// AE0750
-void ShadowEntry_Return_AE0750() {
-
-}
-
-// AE2CA0
-void ShadowEntry_Return_AE2CA0() {
-
-}
-
 // AE6B10
 // to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
 void enter_AE6B10(Cpu& c) {
@@ -200,12 +190,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_ADFC90), "lanec_scene", "function_ADFC90", GAME_MEMBER(function_ADFC90)},
     {EXE_ROW(fn::scene::function_AE0200), "lanec_scene", "function_AE0200", GAME_MEMBER(function_AE0200)},
     {EXE_ROW(fn::scene::TerrainBlockU8_WriteChunk), "lanec_scene", "TerrainBlockU8_WriteChunk", GAME_MEMBER(TerrainBlockU8_WriteChunk)},
-    {EXE_ROW(fn::render::BSP_ShadowEntry_Return_00ae0750), "lanec_scene", "ShadowEntry_Return_AE0750", GAME_STDCALL(ShadowEntry_Return_AE0750)},
-    {EXE_ROW(fn::render::BSP_ShadowEntry_Return_00ae2ca0), "lanec_scene", "ShadowEntry_Return_AE2CA0", GAME_STDCALL(ShadowEntry_Return_AE2CA0)},
     {s32(game::exe::fn::shared::fn_AE6B10), "lanec_scene", "sub_AE6B10", enter_AE6B10},
 };
-extern "C" const x32::Fn k3a_00AE0750 = GAME_STDCALL(ShadowEntry_Return_AE0750); extern "C" void k3_00AE0750(x32::Cpu& c) { k3a_00AE0750(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AE2CA0 = GAME_STDCALL(ShadowEntry_Return_AE2CA0); extern "C" void k3_00AE2CA0(x32::Cpu& c) { k3a_00AE2CA0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

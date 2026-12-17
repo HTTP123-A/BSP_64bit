@@ -1,13 +1,18 @@
 // xsceneae1e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneae1e00e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneae1e00e {
 namespace {
 // AE1E00
-void function_AE1E00(Shadow* self, u32) {
-    exe::Shadow_ClearNodeArray(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_AE1E00(Cpu& c) {
+    using namespace plain;
+    const u32 entry = c.esp;
+    enter(c, entry, game::exe::fn::render::BSP_Shadow_ClearNodeArray, game::exe::fn::scene::fn_AE1E00 + 0x5);  // Shadow_ClearNodeArray
+    c.esp = entry + 8; return;
 }
 
 // AE1E10
@@ -185,158 +190,468 @@ void function_AE4F30(Object_17* self, s32 arg1) {
 }
 
 // AE5070
-TreeGroupInstance* TreeGroupInstance_Construct(TreeGroupInstance* self, s32 arg1, Object_21* object, Scene* scene, s32 arg4) {
-    self->field_0 = arg1;
-    self->field_4.address = addressOf(object);
-    auto* vertexStream = exe::Geometry_GetVertexStream(exe::GeneratedModel_GetGeometry(object->generatedModel_8, 0), 0);
-    self->field_20.address = addressOf(vertexStream);
-    hold(vertexStream);
-    auto* child_4 = self->field_4.get();
-    ++child_4->field_44;
-    self->scene_14.address = addressOf(scene);
-    self->field_8 = 0;
-    self->field_C = arg4;
-    String string{};
-    string.construct(pointer<char>(kText_TreeGroup));
-    const s32 nodeByName = exe::Scene_FindNodeByName(self->scene_14, &string, 0);
-    auto* characters = string.characters.get();
-    self->field_18 = nodeByName;
-    if (characters) {
-        void* p = pointer<void>(string.length + 1);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
-    }
-    self->field_10 = 0;
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_AE5070(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::BSP_TreeGroupInstance_Construct);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 8;
+    eax = memory<u32>(esp + 0x18);
+    push(c, esi);
+    esi = ecx;
+    memory<u32>(esi) = eax;
+    eax = memory<u32>(esp + 0x20);
+    push(c, edi);
+    memory<u32>(esi + 4) = eax;
+    ecx = memory<u32>(eax + 8);
+    edi = 0;
+    push(c, edi);
+    enter(c, esp, game::exe::fn::effects::geometry, game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0x34);  // GeneratedModel_GetGeometry
+    push(c, edi);
+    ecx = eax;
+    enter(c, esp, game::exe::fn::effects::vertexStream, game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0x3C);  // Geometry_GetVertexStream
+    memory<u32>(esi + 0x20) = eax;
+    eax += 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0x49);
+    eax = memory<u32>(esi + 4);
+    memory<u32>(eax + 0x44) += 1;
+    ecx = memory<u32>(esp + 0x28);
+    edx = memory<u32>(esp + 0x2C);
+    push(c, 1);
+    memory<u32>(esi + 0x14) = ecx;
+    push(c, 9);
+    ecx = esp + 0x10;
+    memory<u32>(esi + 8) = edi;
+    memory<u32>(esi + 0xC) = edx;
+    memory<u32>(esp + 0x10) = edi;
+    memory<u32>(esp + 0x14) = edi;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0x76);  // NativeString_Resize
+    eax = memory<u32>(esp + 0xC);
+    if (eax == edi) goto atAE5104;
+    ecx = memory<u32>(esp + 8);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::TreeGroup);  // "TreeGroup"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0x91);  // _memcpy
+    esp += 0xCu;
+atAE5104:
+    ecx = memory<u32>(esi + 0x14);
+    push(c, edi);
+    edx = esp + 0xC;
+    push(c, edx);
+    memory<u32>(esp + 0x20) = edi;
+    enter(c, esp, game::exe::fn::scene::findNodeByName, game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0xA6);  // Scene_FindNodeByName
+    ecx = memory<u32>(esp + 0xC);
+    { const u32 left = ecx, right = edi, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi + 0x18) = eax;
+    memory<u32>(esp + 0x18) = 0xFFFFFFFFu;
+    if (zero) goto atAE5140;
+    eax = memory<u32>(esp + 8);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0xC9);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_TreeGroupInstance_Construct + 0xD0);  // SizedStoragePool_ReturnBlock
+atAE5140:
+    ecx = memory<u32>(esp + 0x10);
+    memory<u32>(esi + 0x10) = edi;
+    edi = pop(c);
+    eax = esi;
+    esi = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x14u;
+    c.esp = esp + 0x14; return;
 }
 
 // AE5870
-// to polish: 9 places without a name, block left with break
-void TreeGroup_Initialise(TreeGroup* self, Object_23* stream, s32 v) {
-    self->field_38 = 1;
-    self->field_8 = v;
-    struct { String part; u8 rest[44]; } string2_{};
-    String& string2 = string2_.part;
-    advance(&string2, 8)->construct(pointer<char>(kText_ccuf44uf43_mvfm));
-    const s32 result = callVirtual<s32>(g_F8D394.get(), 14, {advance(&string2, 8)});
-    advance(&string2, 8)->destroy();
-    auto* result2 = callVirtual<Object_11*>(g_F8D394.get(), 23, {v, 1, result});
-    self->field_1C.address = addressOf(result2);
-    callVirtual(stream, 9, {callVirtual<s32>(result2, 4, {v, 0, 0}), v * 32, 0});
-    callVirtual(self->field_1C.get(), 5);
-    const s32 result3 = callVirtual<s32>(self->field_20.get(), 9);
-    String string{};
-    Object_24 local{};
-    if (!self->node_18) {
-        const s32 allocateCanonicalSlot = exe::NativeModelPool_AllocateCanonicalSlot();
-        string2.length = allocateCanonicalSlot;
-        Node* construct{};
-        u32 value{};
-        if (allocateCanonicalSlot == 0) {
-            value = 0u;
-            construct = nullptr;
-        }
-        else {
-            exe::NativeString_Assign(&string, kText_TreeGroup);
-            construct = exe::GeneratedModel_Construct(allocateCanonicalSlot, &string);
-            value = 1u;
-        }
-        self->node_18.address = addressOf(construct);
-        if (value & 1) string.destroy();
-        auto* node_18 = self->node_18.get();
-        node_18->boundsState &= 0xFFFFFFFCu;
-        const s32 result4 = callVirtual<s32>(self->field_0.get(), 16);
-        exe::Node_SetParent(self->node_18, result4);
-        auto* result5 = callVirtual<Object_25*>(self->field_0.get(), 16);
-        const s32 value_A4 = result5->field_A4;
-        exe::Node_PropagateRootRegistration(self->node_18, value_A4, value_A4);
-        const s32 allocationContextEntry = exe::MeshObject_AllocationContextEntry();
-        string2.length = allocationContextEntry;
-        Geometry* construct2{};
-        if (allocationContextEntry == 0) {
-            construct2 = nullptr;
-        }
-        else {
-            construct2 = exe::MeshObject_Construct(allocationContextEntry);
-        }
-        do {
-            self->geometry_28.address = addressOf(construct2);
-            exe::GeneratedModel_SetGeometry(self->node_18, 0, construct2, -1.0f, -1.0f);
-            const s32 value_C = self->field_C;
-            if (value_C == 0) {
-                exe::NativeString_Assign(&string2, kText_instanced_mshd);
-            }
-            else if (value_C == 1) {
-                exe::NativeString_Assign(&string2, kText_coral_mshd);
-            }
-            else {
-                if (value_C != 2) break;
-                exe::NativeString_Assign(&string2, kText_seaweed_mshd);
-            }
-            auto* forEffectName = exe::Material_CreateForEffectName(&string2);
-            auto* characters = string2.characters.get();
-            self->material_34.address = addressOf(forEffectName);
-            if (characters) {
-                void* p = pointer<void>(string2.length + 1);
-                auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
-                exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
-            }
-        } while (false);
-        local.field_0 = floatOf(result3);
-        local.field_4 = floatOf(result);
-        local.field_10 = 2;
-        self->field_24.address = addressOf(callVirtual<Object_12*>(g_F8D394.get(), 16, {&local}));
-        self->field_20->field_54 = 0x40000000;
-        self->field_1C->field_54 = INT32_MIN;
-        exe::Geometry_SetVertexStream(self->geometry_28, 0, self->field_20);
-        exe::Geometry_SetVertexStream(self->geometry_28, 1, self->field_1C);
-        auto* geometry = exe::GeneratedModel_GetGeometry(self->field_4->generatedModel_8, 0);
-        exe::Geometry_SetIndexStream(self->geometry_28, geometry->field_60);
-        auto* child_40 = self->field_4->field_40.get();
-        if (s16(child_40->field_34) <= 0) {
-            exe::Material_SetTextureSlot(self->material_34, 0, 0);
-        }
-        else {
-            exe::Material_SetTextureSlot(self->material_34, 0, child_40->field_10);
-        }
-    }
-    callVirtual(self->field_0.get(), 3, {&local.field_14});
-    auto* child_0 = self->field_0.get();
-    string2.length = bitsOf(local.field_28);
-    auto* result6 = callVirtual<Transform*>(child_0, 16);
-    if (!(result6->flags & 2)) exe::Transform_RefreshWorldMatrix(result6);
-    auto* child_02 = self->field_0.get();
-    local.field_8 = result6->field_128;
-    string.length = bitsOf(local.field_20);
-    auto* result7 = callVirtual<Transform*>(child_02, 16);
-    if (!(result7->flags & 2)) exe::Transform_RefreshWorldMatrix(result7);
-    auto* child_03 = self->field_0.get();
-    at<float>(&string2, 40) = result7->field_120;
-    const float x_1C = local.field_1C;
-    auto* result8 = callVirtual<Transform*>(child_03, 16);
-    if (!(result8->flags & 2)) exe::Transform_RefreshWorldMatrix(result8);
-    auto* child_04 = self->field_0.get();
-    at<float>(&string2, 36) = result8->field_128;
-    const float x_14 = local.field_14;
-    auto* result9 = callVirtual<Transform*>(child_04, 16);
-    if (!(result9->flags & 2)) exe::Transform_RefreshWorldMatrix(result9);
-    at<float>(&string2, 16) = result9->field_120;
-    string.length = bitsOf(floatOf(string.length) - at<float>(&string2, 40));
-    string2.length = bitsOf(floatOf(string2.length) - local.field_8);
-    local.field_0 = x_14 - at<float>(&string2, 16);
-    local.field_4 = x_1C - at<float>(&string2, 36);
-    local.field_8 = floatOf(string.length);
-    local.field_C = floatOf(string2.length);
-    auto* allocate2 = as<FoliageQuadNode>(allocate(88u));
-    TreeQuadNode* read{};
-    if (!allocate2) {
-        read = nullptr;
-    }
-    else {
-        read = exe::FoliageQuadNode_Read(allocate2, stream, &local);
-    }
-    self->treeQuadNode_10.address = addressOf(read);
-    if (result != 0 && call<s32>(imported(kImport_InterlockedDecrement), 0, {result + 4}) == 0) callVirtual(pointer<void>(result), 0);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_AE5870(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::BSP_TreeGroup_Initialise);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x6Cu;
+    push(c, ebx);
+    push(c, esi);
+    push(c, edi);
+    ebx = 0;
+    memory<u32>(esp + 0xC) = ebx;
+    edi = memory<u32>(esp + 0x8C);
+    esi = ecx;
+    push(c, 1);
+    push(c, 0xFu);
+    ecx = esp + 0x28;
+    memory<u8>(esi + 0x38) = u8(1);
+    memory<u32>(esi + 8) = edi;
+    memory<u32>(esp + 0x28) = ebx;
+    memory<u32>(esp + 0x2C) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x46);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x24);
+    if (eax == ebx) goto atAE58D4;
+    ecx = memory<u32>(esp + 0x20);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::ccuf44uf43_mvfm);  // "ccuf44uf43.mvfm"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x61);  // _memcpy
+    esp += 0xCu;
+atAE58D4:
+    push(c, ebp);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x38);
+    eax = esp + 0x24;
+    push(c, eax);
+    memory<u32>(esp + 0x88) = ebx;
+    enter(c, esp, edx, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x7E);
+    ebp = eax;
+    eax = memory<u32>(esp + 0x28);
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(esp + 0x90) = ebp;
+    memory<u32>(esp + 0x84) = 0xFFFFFFFFu;
+    if (zero) goto atAE5921;
+    ecx = memory<u32>(esp + 0x24);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_TreeGroup_Initialise + 0xAA);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_TreeGroup_Initialise + 0xB1);  // SizedStoragePool_ReturnBlock
+atAE5921:
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, ebp);
+    push(c, 1);
+    push(c, edi);
+    enter(c, esp, edx, game::exe::fn::app::BSP_TreeGroup_Initialise + 0xC2);
+    push(c, 0);
+    memory<u32>(esi + 0x1C) = eax;
+    edx = memory<u32>(eax);
+    push(c, 0);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    push(c, edi);
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0xD3);
+    ecx = memory<u32>(esp + 0x8C);
+    edx = memory<u32>(ecx);
+    push(c, 0);
+    edi = edi << 5;
+    push(c, edi);
+    push(c, eax);
+    eax = memory<u32>(edx + 0x24);
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0xE8);
+    ecx = memory<u32>(esi + 0x1C);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x14);
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0xF2);
+    ecx = memory<u32>(esi + 0x20);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x24);
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0xFC);
+    { const u32 left = memory<u32>(esi + 0x18), right = 0, result = u32(left - right); zero = result == 0; }
+    ebp = eax;
+    if (!zero) goto atAE5BAA;
+    ecx = 0x184u;
+    enter(c, esp, game::exe::fn::menu::allocateNode, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x112);  // NativeModelPool_AllocateCanonicalSlot
+    edi = eax;
+    memory<u32>(esp + 0x1C) = edi;
+    { const u32 result = u32(edi); zero = result == 0; }
+    memory<u32>(esp + 0x84) = 1;
+    if (zero) goto atAE59C4;
+    push(c, game::exe::var::text::TreeGroup);  // "TreeGroup"
+    ecx = esp + 0x18;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x135);  // NativeString_Assign
+    ecx = esp + 0x14;
+    push(c, ecx);
+    ebx = 1;
+    ecx = edi;
+    memory<u8>(esp + 0x88) = u8(2);
+    memory<u32>(esp + 0x14) = ebx;
+    enter(c, esp, game::exe::fn::effects::generatedModel, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x152);  // GeneratedModel_Construct
+    goto atAE59C6;
+atAE59C4:
+    eax = 0;
+atAE59C6:
+    edi |= 0xFFFFFFFFu;
+    { const u8 result = u8(u8(ebx) & 1); zero = result == 0; }
+    memory<u32>(esi + 0x18) = eax;
+    memory<u32>(esp + 0x84) = edi;
+    if (zero) goto atAE59F7;
+    ecx = memory<u32>(esp + 0x18);
+    if (ecx == 0) goto atAE59F7;
+    eax = memory<u32>(esp + 0x14);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x180);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x187);  // SizedStoragePool_ReturnBlock
+atAE59F7:
+    eax = memory<u32>(esi + 0x18);
+    memory<u32>(eax + 0x138) &= 0xFFFFFFFCu;
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x40);
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x19A);
+    ecx = memory<u32>(esi + 0x18);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::node::putBelow, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x1A3);  // Node_SetParent
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x40);
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x1AC);
+    eax = memory<u32>(eax + 0xA4);
+    ecx = memory<u32>(esi + 0x18);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::ship::initModel, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x1BB);  // Node_PropagateRootRegistration
+    ecx = 0xBCu;
+    enter(c, esp, game::exe::fn::menu::allocateMesh, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x1C5);  // MeshObject_AllocationContextEntry
+    memory<u32>(esp + 0x1C) = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(esp + 0x84) = 4;
+    if (zero) goto atAE5A51;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::menu::constructMesh, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x1DF);  // MeshObject_Construct
+    goto atAE5A53;
+atAE5A51:
+    eax = 0;
+atAE5A53:
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
+    ecx = memory<u32>(esi + 0x18);
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu[0]);
+    memory<u32>(esp + 0x8C) = edi;
+    memory<float>(esp) = float(fpu.pop());
+    push(c, eax);
+    push(c, 0);
+    memory<u32>(esi + 0x28) = eax;
+    enter(c, esp, game::exe::fn::menu::setMesh, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x208);  // GeneratedModel_SetGeometry
+    eax = memory<u32>(esi + 0xC);
+    if (eax != 0) goto atAE5A9A;
+    push(c, game::exe::var::text::instanced_mshd);  // "instanced.mshd"
+    ecx = esp + 0x20;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x21D);  // NativeString_Assign
+    memory<u32>(esp + 0x84) = 5;
+    goto atAE5AD8;
+atAE5A9A:
+    if (eax != 1) goto atAE5ABA;
+    push(c, game::exe::var::text::coral_mshd);  // "coral.mshd"
+    ecx = esp + 0x20;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x23D);  // NativeString_Assign
+    memory<u32>(esp + 0x84) = 6;
+    goto atAE5AD8;
+atAE5ABA:
+    if (eax != 2) goto atAE5B0A;
+    push(c, game::exe::var::text::seaweed_mshd);  // "seaweed.mshd"
+    ecx = esp + 0x20;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x25D);  // NativeString_Assign
+    memory<u32>(esp + 0x84) = 7;
+atAE5AD8:
+    ecx = esp + 0x1C;
+    enter(c, esp, game::exe::fn::menu::createMaterial, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x271);  // Material_CreateForEffectName
+    ecx = memory<u32>(esp + 0x20);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    memory<u32>(esi + 0x34) = eax;
+    memory<u32>(esp + 0x84) = edi;
+    if (zero) goto atAE5B0A;
+    eax = memory<u32>(esp + 0x1C);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x293);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x29A);  // SizedStoragePool_ReturnBlock
+atAE5B0A:
+    ebx = memory<u32>(esp + 0x90);
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    memory<u32>(esp + 0x50) = ebp;
+    memory<u32>(esp + 0x54) = ebx;
+    memory<u32>(esp + 0x60) = 2;
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x40);
+    eax = esp + 0x50;
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x2C3);
+    memory<u32>(esi + 0x24) = eax;
+    eax = memory<u32>(esi + 0x20);
+    memory<u32>(eax + 0x54) = 0x40000000u;
+    eax = memory<u32>(esi + 0x1C);
+    memory<u32>(eax + 0x54) = 0x80000000u;
+    eax = memory<u32>(esi + 0x20);
+    ecx = memory<u32>(esi + 0x28);
+    push(c, eax);
+    push(c, 0);
+    enter(c, esp, game::exe::fn::menu::setCorners, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x2E8);  // Geometry_SetVertexStream
+    ecx = memory<u32>(esi + 0x1C);
+    push(c, ecx);
+    ecx = memory<u32>(esi + 0x28);
+    push(c, 1);
+    enter(c, esp, game::exe::fn::menu::setCorners, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x2F6);  // Geometry_SetVertexStream
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(eax + 8);
+    push(c, 0);
+    enter(c, esp, game::exe::fn::effects::geometry, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x303);  // GeneratedModel_GetGeometry
+    eax = memory<u32>(eax + 0x60);
+    ecx = memory<u32>(esi + 0x28);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::menu::setNumbers, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x30F);  // Geometry_SetIndexStream
+    edx = memory<u32>(esi + 4);
+    eax = memory<u32>(edx + 0x40);
+    if (s16(memory<u16>(eax + 0x34)) <= 0) goto atAE5B9C;
+    eax = memory<u32>(eax + 0x10);
+    ecx = memory<u32>(esi + 0x34);
+    push(c, eax);
+    push(c, 0);
+    enter(c, esp, game::exe::fn::material::setTextureSlot, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x32A);  // Material_SetTextureSlot
+    goto atAE5BB1;
+atAE5B9C:
+    ecx = memory<u32>(esi + 0x34);
+    eax = 0;
+    push(c, eax);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::material::setTextureSlot, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x338);  // Material_SetTextureSlot
+    goto atAE5BB1;
+atAE5BAA:
+    ebx = memory<u32>(esp + 0x90);
+atAE5BB1:
+    ecx = memory<u32>(esi);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0xC);
+    edx = esp + 0x64;
+    push(c, edx);
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x34F);
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(ecx);
+    { const u32 bits = memory<u32>(esp + 0x78); x0 = {}; x0.u[0] = bits; }
+    eax = memory<u32>(edx + 0x40);
+    memory<u32>(esp + 0x1C) = x0.u[0];
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x364);
+    edi = eax;
+    { const u8 result = u8(memory<u8>(edi + 0x5C) & 2); zero = result == 0; }
+    ebp = pop(c);
+    if (!zero) goto atAE5BE4;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::node::refreshWorld, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x374);  // Transform_RefreshWorldMatrix
+atAE5BE4:
+    ecx = memory<u32>(esi);
+    { const u32 bits = memory<u32>(edi + 0x128); x0 = {}; x0.u[0] = bits; }
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x40);
+    memory<u32>(esp + 0x54) = x0.u[0];
+    { const u32 bits = memory<u32>(esp + 0x6C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x10) = x0.u[0];
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x397);
+    edi = eax;
+    if ((memory<u8>(edi + 0x5C) & 2) != 0) goto atAE5C16;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::node::refreshWorld, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x3A6);  // Transform_RefreshWorldMatrix
+atAE5C16:
+    ecx = memory<u32>(esi);
+    { const u32 bits = memory<u32>(edi + 0x120); x0 = {}; x0.u[0] = bits; }
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x40);
+    memory<u32>(esp + 0x40) = x0.u[0];
+    { const u32 bits = memory<u32>(esp + 0x68); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0xC) = x0.u[0];
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x3C9);
+    edi = eax;
+    if ((memory<u8>(edi + 0x5C) & 2) != 0) goto atAE5C48;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::node::refreshWorld, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x3D8);  // Transform_RefreshWorldMatrix
+atAE5C48:
+    ecx = memory<u32>(esi);
+    { const u32 bits = memory<u32>(edi + 0x128); x0 = {}; x0.u[0] = bits; }
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x40);
+    memory<u32>(esp + 0x3C) = x0.u[0];
+    { const u32 bits = memory<u32>(esp + 0x60); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x8C) = x0.u[0];
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x3FE);
+    edi = eax;
+    if ((memory<u8>(edi + 0x5C) & 2) != 0) goto atAE5C7D;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::node::refreshWorld, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x40D);  // Transform_RefreshWorldMatrix
+atAE5C7D:
+    fpu.push(memory<float>(edi + 0x120));
+    push(c, 0x58u);
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x90));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x2C));
+    memory<float>(esp + 0x90) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x40));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x44));
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x1C));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x58));
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x90));
+    memory<float>(esp + 0x50) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    memory<float>(esp + 0x54) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    memory<float>(esp + 0x58) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x1C));
+    memory<float>(esp + 0x5C) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x477);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x8C) = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(esp + 0x80) = 8;
+    if (zero) goto atAE5D16;
+    edx = memory<u32>(esp + 0x88);
+    ecx = esp + 0x4C;
+    push(c, ecx);
+    push(c, edx);
+    ecx = eax;
+    enter(c, esp, game::exe::fn::ocean::BSP_FoliageQuadNode_Read, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x4A4);  // FoliageQuadNode_Read
+    goto atAE5D18;
+atAE5D16:
+    eax = 0;
+atAE5D18:
+    { const u32 result = u32(ebx); zero = result == 0; }
+    memory<u32>(esp + 0x80) = 0xFFFFFFFFu;
+    memory<u32>(esi + 0x10) = eax;
+    if (zero) goto atAE5D40;
+    eax = ebx + 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::app::BSP_TreeGroup_Initialise + 0x4C4);
+    if (eax != 0) goto atAE5D40;
+    edx = memory<u32>(ebx);
+    eax = memory<u32>(edx);
+    ecx = ebx;
+    enter(c, esp, eax, game::exe::fn::app::BSP_TreeGroup_Initialise + 0x4D0);
+atAE5D40:
+    ecx = memory<u32>(esp + 0x78);
+    edi = pop(c);
+    esi = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x78u;
+    c.esp = esp + 0xC; return;
 }
 
 // AE6590
@@ -441,27 +756,27 @@ s32 function_AE6A40(s32 i, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::scene::fn_AE1E00), "auto_scene", "function_AE1E00", GAME_MEMBER(function_AE1E00)},
+    {EXE_ROW(fn::scene::fn_AE1E00), "auto_scene", "function_AE1E00", enter_AE1E00},
     {EXE_ROW(fn::other::BSP_BushGroupType_Construct), "auto_scene", "BushGroupType_Construct", GAME_MEMBER(BushGroupType_Construct)},
     {EXE_ROW(fn::models::BSP_GeneratedModelFinder_Visit), "auto_scene", "GeneratedModelFinder_Visit", GAME_MEMBER(GeneratedModelFinder_Visit)},
     {EXE_ROW(fn::other::BSP_TreeGroup_Destruct), "auto_scene", "TreeGroup_Destruct", GAME_MEMBER(TreeGroup_Destruct)},
     {EXE_ROW(fn::scene::fn_AE4E70), "auto_scene", "function_AE4E70", GAME_MEMBER(function_AE4E70)},
     {EXE_ROW(fn::scene::fn_AE4F30), "auto_scene", "function_AE4F30", GAME_MEMBER(function_AE4F30)},
-    {EXE_ROW(fn::other::BSP_TreeGroupInstance_Construct), "auto_scene", "TreeGroupInstance_Construct", GAME_MEMBER(TreeGroupInstance_Construct)},
-    {EXE_ROW(fn::app::BSP_TreeGroup_Initialise), "auto_scene", "TreeGroup_Initialise", GAME_MEMBER(TreeGroup_Initialise)},
+    {EXE_ROW(fn::other::BSP_TreeGroupInstance_Construct), "auto_scene", "TreeGroupInstance_Construct", enter_AE5070},
+    {EXE_ROW(fn::app::BSP_TreeGroup_Initialise), "auto_scene", "TreeGroup_Initialise", enter_AE5870},
     {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_Construct), "auto_scene", "FoliageTypeRecord_Construct", GAME_MEMBER(FoliageTypeRecord_Construct)},
     {EXE_ROW(fn::ocean::BSP_FoliageTypeRecord_CopyConstruct), "auto_scene", "FoliageTypeRecord_CopyConstruct", GAME_MEMBER(FoliageTypeRecord_CopyConstruct)},
     {EXE_ROW(fn::scene::fn_AE69D0), "auto_scene", "function_AE69D0", GAME_STDCALL(function_AE69D0)},
     {EXE_ROW(fn::scene::fn_AE6A40), "auto_scene", "function_AE6A40", GAME_CDECL(function_AE6A40)},
 };
-extern "C" const x32::Fn k3a_00AE5870 = GAME_MEMBER(TreeGroup_Initialise); extern "C" void k3_00AE5870(x32::Cpu& c) { k3a_00AE5870(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AE1E00 = GAME_MEMBER(function_AE1E00); extern "C" void k3_00AE1E00(x32::Cpu& c) { k3a_00AE1E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE5870 = enter_AE5870; extern "C" void k3_00AE5870(x32::Cpu& c) { k3a_00AE5870(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE1E00 = enter_AE1E00; extern "C" void k3_00AE1E00(x32::Cpu& c) { k3a_00AE1E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE1E10 = GAME_MEMBER(BushGroupType_Construct); extern "C" void k3_00AE1E10(x32::Cpu& c) { k3a_00AE1E10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE2CB0 = GAME_MEMBER(GeneratedModelFinder_Visit); extern "C" void k3_00AE2CB0(x32::Cpu& c) { k3a_00AE2CB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE4C20 = GAME_MEMBER(TreeGroup_Destruct); extern "C" void k3_00AE4C20(x32::Cpu& c) { k3a_00AE4C20(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE4E70 = GAME_MEMBER(function_AE4E70); extern "C" void k3_00AE4E70(x32::Cpu& c) { k3a_00AE4E70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE4F30 = GAME_MEMBER(function_AE4F30); extern "C" void k3_00AE4F30(x32::Cpu& c) { k3a_00AE4F30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AE5070 = GAME_MEMBER(TreeGroupInstance_Construct); extern "C" void k3_00AE5070(x32::Cpu& c) { k3a_00AE5070(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE5070 = enter_AE5070; extern "C" void k3_00AE5070(x32::Cpu& c) { k3a_00AE5070(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE6590 = GAME_MEMBER(FoliageTypeRecord_Construct); extern "C" void k3_00AE6590(x32::Cpu& c) { k3a_00AE6590(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE6720 = GAME_MEMBER(FoliageTypeRecord_CopyConstruct); extern "C" void k3_00AE6720(x32::Cpu& c) { k3a_00AE6720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AE69D0 = GAME_STDCALL(function_AE69D0); extern "C" void k3_00AE69D0(x32::Cpu& c) { k3a_00AE69D0(c); }   // K3 direct target

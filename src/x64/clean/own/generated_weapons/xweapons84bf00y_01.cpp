@@ -1,179 +1,382 @@
 // xweapons84bf00y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xweapons84bf00y_calls.h"
+#include "../auto/plain_support.h"
 
 namespace game::xweapons84bf00y {
 namespace {
 // 84BF00
-// to polish: block left with break, long
-s32 Projectile_TraceSegmentAndImpact(Projectile* self, s32 extra, ProjectileTrace* projectileTrace, Object_3* object, Object_4* object2, Object_5* object3, s32 arg5, u32) {
-    struct { Object_6 part; u8 rest[64]; } local_{};
-    Object_6& local = local_.part;
-    s32 value{};
-    Plane* plane_CC{};
-    u32 value2{};
-    do {
-        local.field_18 = extra;
-        value = u8(addressOf(self));
-        local.field_20 = 0;
-        if (object) {
-            plane_CC = object->plane_CC.get();
-            if (plane_CC && callVirtual<bool>(plane_CC, 23, {15})) {
-                local.field_20 = plane_CC->squadron;
-                value2 = 256u;
-                break;
-            }
-        }
-        value2 = 0u;
-        plane_CC = nullptr;
-    } while (false);
-    const float x_8 = projectileTrace->field_8;
-    local.field_8.field_0 = projectileTrace->field_0;
-    const float x_4 = projectileTrace->field_4;
-    local.field_10 = x_8;
-    local.field_C = x_4;
-    local.field_2C = projectileTrace->field_C;
-    local.field_30 = projectileTrace->field_10;
-    local.field_34 = projectileTrace->field_14;
-    exe::HitRecord_Reset(&local.field_54);
-    std::memset(&local.field_38, 0, 112u);
-    local.field_24 = local.field_2C - local.field_8.field_0;
-    const float x_24 = local.field_24;
-    local.field_3C.address = addressOf(object2);
-    local.field_40.address = addressOf(object3);
-    local.field_1C = local.field_30 - local.field_C;
-    local.field_38.address = addressOf(object);
-    const float x_1C = local.field_1C;
-    local.field_8.field_0 = x_24;
-    local.field_28 = local.field_34 - local.field_10;
-    local.field_C = x_1C;
-    const float x_28 = local.field_28;
-    local.field_0 = x_28;
-    local.field_10 = x_28;
-    const float length2 = exe::Vector3f_Length(&local.field_8);
-    const float x = !(length2 > 0.0f) ? 0.0f : 1.0f / length2;
-    auto* plane_CC2 = object->plane_CC.get();
-    local.field_0 = x * local.field_0;
-    local.field_48 = x_24 * x;
-    local.field_4C = x_1C * x;
-    local.field_50 = local.field_0;
-    exe::HitRecord_SetShot(&local.field_54, plane_CC2);
-    local.field_0 = local.field_1C;
-    const float x_0 = local.field_0;
-    const float x_242 = local.field_24;
-    const float x_282 = local.field_28;
-    local.field_0 = x_0 * x_0 + x_242 * x_242 + x_282 * x_282;
-    s32 onImpact{};
-    if (local.field_0 > 1e-07f) {
-        u32 value3 = value2 & 0xFFFFFFu;
-        Object_10* traceWaterSurfaceExit{};
-        if (callVirtual<s32>(object, 11) != 0 && object3->field_74 == 0) {
-            traceWaterSurfaceExit = exe::Projectile_TraceWaterSurfaceExit(&local.field_8, projectileTrace);
-        }
-        else {
-            traceWaterSurfaceExit = exe::Projectile_TraceWaterSurfaceEntry(&local.field_8, projectileTrace);
-        }
-        const float x_02 = traceWaterSurfaceExit->field_0;
-        const float x_42 = traceWaterSurfaceExit->field_4;
-        const float x_82 = traceWaterSurfaceExit->field_8;
-        if (traceWaterSurfaceExit->field_C != 0) {
-            value3 = (value3 & 0xFFFFFFu) | 0x1000000u;
-            local.field_8.field_0 = x_02;
-            local.field_C = x_42;
-            local.field_10 = x_82;
-        }
-        exe::ProjectileTrace_HitLandingTroops(projectileTrace, exe::Random_UniformFloatRange(1, object3->field_AC, object3->field_B0));
-        s32 result{};
-        if (!object2) {
-            result = 0;
-        }
-        else {
-            result = callVirtual<s32>(object2, 44);
-        }
-        const bool sweepSegments = exe::SpatialIndex_SweepSegments(exe::SpatialIndex_GetSingleton(0), projectileTrace, result, &local.field_54);
-        const s32 value_20 = local.field_20;
-        auto* unit2 = local.field_54.unit.get();
-        s32 value4 = sweepSegments;
-        if (value_20 != 0 && u8(value4) != 0 && unit2) {
-            const bool result2 = callVirtual<bool>(unit2, 23, {15});
-            auto* unit3 = local.field_54.unit.get();
-            if (result2 && local.field_40->field_8 == 17 && unit3->field_9D4 == value_20) value4 = 0;
-            if (2.0f > plane_CC->flightTime) {
-                auto* base = plane_CC->base.get();
-                if (base && plane_CC->launchSteps > 0 && base->field_4->projectile_7C.get() == unit3) {
-                    plane_CC->launchSteps = 5;
-                    value4 = 0;
-                }
-            }
-        }
-        else if (plane_CC && plane_CC->launchSteps > 0 && call<bool>(u32(plane_CC->wheels->field_38), &plane_CC->wheels)) {
-            --plane_CC->launchSteps;
-        }
-        auto* object_15 = g_E188A8.get();
-        u32 value5 = value3 & 0xFF00FFFFu;
-        if (object_15 && object_15->field_1FE4 == 2) {
-            auto* child_38 = local.field_38.get();
-            if (child_38) {
-                auto* plane_CC3 = child_38->plane_CC.get();
-                if (plane_CC3 && callVirtual<bool>(plane_CC3, 23, {42})) value5 = (value5 & 0xFF00FFFFu) | 0x10000u;
-            }
-        }
-        if (u8(value4) != 0 && u8(value5 >> 16) == 0) {
-            const s32 value6 = u8(value);
-            if (u8(value6) != 0) {
-                auto* unit4 = local.field_54.unit.get();
-                if (unit4) {
-                    auto* plane_CC4 = object->plane_CC.get();
-                    local.field_0 = 1e-45f;
-                    local.plane_4.address = addressOf(plane_CC4);
-                    exe::Projectile_NotifyEntityHitChain(unit4, &local);
-                }
-            }
-            onImpact = exe::Projectile_OnImpact(u8(value6), local.field_18, &local.field_38, 1, arg5);
-            exe::HitRecord_Destroy(&local.field_54);
-            return onImpact;
-        }
-        if (value5 >> 24 != 0u) {
-            s32 value7{};
-            if (u8(value5 >> 8) == 0) {
-                value7 = u8(value);
-            }
-            else {
-                part<u8>(local.field_18, 0) = 0;
-                if (plane_CC && (plane_CC->dying != 0 || plane_CC->dead != 0)) {
-                    exe::Plane_BindCrashEffect(plane_CC);
-                    value7 = 0;
-                }
-                else {
-                    value7 = 0;
-                }
-            }
-            if (callVirtual<s32>(object, 11) == 0 && callVirtual<bool>(object, 12)) {
-                local.field_5C = local.field_8.field_0;
-                local.field_60 = local.field_C;
-                local.field_64 = local.field_10;
-                if (u8(value5 >> 16) == 0) {
-                    if (u8(value5 >> 8) == 0) {
-                        onImpact = exe::Projectile_OnImpact(u8(value7), local.field_18, &local.field_38, 2, arg5);
-                        exe::HitRecord_Destroy(&local.field_54);
-                        return onImpact;
-                    }
-                    onImpact = 2;
-                    exe::HitRecord_Destroy(&local.field_54);
-                    return onImpact;
-                }
-            }
-            else {
-                const s32 result3 = callVirtual<s32>(object, 11);
-                Object_16* table = pointer<Object_16>(object->table);
-                const s32 value8 = result3 == 0 ? table->field_28 : table->field_24;
-                call(u32(value8), object, {1});
-            }
-        }
-    }
-    onImpact = 0;
-    exe::HitRecord_Destroy(&local.field_54);
-    return onImpact;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_84BF00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::testLines);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0xBCu;
+    eax = memory<u32>(esp + 0xD0);
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    edi = 0;
+    ebp = 0;
+    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x3C) = edx;
+    memory<u8>(esp + 0x14) = u8(u8(ecx));
+    memory<u32>(esp + 0x44) = edi;
+    memory<u8>(esp + 0x11) = u8(0);
+    if (zero) goto at84BF71;
+    esi = memory<u32>(eax + 0xCC);
+    if (esi == edi) goto at84C063;
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, 0xFu);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::hit::testLines + 0x58);
+    if (u8(eax) == 0) goto at84C063;
+    eax = memory<u32>(esi + 0x9D4);
+    ebp = esi;
+    memory<u8>(esp + 0x11) = u8(1);
+    memory<u32>(esp + 0x44) = eax;
+at84BF71:
+    esi = memory<u32>(esp + 0xDC);
+    fpu.push(memory<float>(esi));
+    { const u32 bits = memory<u32>(esi + 8); x0 = {}; x0.u[0] = bits; }
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    ecx = esp + 0x78;
+    fpu.push(memory<float>(esi + 4));
+    memory<u32>(esp + 0x34) = x0.u[0];
+    memory<float>(esp + 0x30) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0xC));
+    memory<float>(esp + 0x50) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x10));
+    memory<float>(esp + 0x54) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x14));
+    memory<float>(esp + 0x58) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::hit::reset, game::exe::fn::hit::testLines + 0xAE);  // HitRecord_Reset
+    push(c, 0x70u);
+    ecx = esp + 0x60;
+    push(c, edi);
+    push(c, ecx);
+    memory<u32>(esp + 0xE0) = edi;
+    enter(c, esp, game::exe::fn::other::memset, game::exe::fn::hit::testLines + 0xC2);  // _memset
+    fpu.push(memory<float>(esp + 0x5C));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x38));
+    edx = memory<u32>(esp + 0xEC);
+    ebx = memory<u32>(esp + 0xF0);
+    edi = memory<u32>(esp + 0xF4);
+    memory<float>(esp + 0x54) = float(fpu.pop());
+    esp += 0xCu;
+    fpu.push(memory<float>(esp + 0x54));
+    { const u32 bits = memory<u32>(esp + 0x48); x0 = {}; x0.u[0] = bits; }
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x30));
+    ecx = esp + 0x2C;
+    memory<u32>(esp + 0x60) = ebx;
+    memory<u32>(esp + 0x64) = edi;
+    memory<float>(esp + 0x40) = float(fpu.pop());
+    memory<u32>(esp + 0x5C) = edx;
+    fpu.push(memory<float>(esp + 0x58));
+    { const u32 bits = memory<u32>(esp + 0x40); x1 = {}; x1.u[0] = bits; }
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x34));
+    memory<u32>(esp + 0x1C) = x0.u[0];
+    memory<u32>(esp + 0x20) = x1.u[0];
+    memory<u32>(esp + 0x2C) = x0.u[0];
+    memory<float>(esp + 0x4C) = float(fpu.pop());
+    memory<u32>(esp + 0x30) = x1.u[0];
+    { const u32 bits = memory<u32>(esp + 0x4C); x2 = {}; x2.u[0] = bits; }
+    memory<u32>(esp + 0x24) = x2.u[0];
+    memory<u32>(esp + 0x34) = x2.u[0];
+    enter(c, esp, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::hit::testLines + 0x149);  // Vector3f_Length
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(0.0);
+    fpu.push(memory<float>(esp + 0x18));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at84C06A;
+    fpu.push(1.0);
+    fpu[1] = fpu.div(fpu[0], fpu[1]); fpu.drop();
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    goto at84C075;
+at84C063:
+    ebp = 0;
+    goto at84BF71;
+at84C06A:
+    x0 = {};
+     fpu.drop();
+    memory<u32>(esp + 0x18) = x0.u[0];
+at84C075:
+    fpu.push(memory<float>(esp + 0x1C));
+    eax = memory<u32>(esp + 0xE0);
+    fpu.push(memory<float>(esp + 0x18));
+    eax = memory<u32>(eax + 0xCC);
+    { const double copy = fpu[0]; fpu.push(copy); }
+    push(c, eax);
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    ecx = esp + 0x7C;
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x28));
+    memory<float>(esp + 0x28) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp + 0x70) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    memory<float>(esp + 0x74) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x28));
+    memory<float>(esp + 0x78) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::hit::setShot, game::exe::fn::hit::testLines + 0x1C8);  // HitRecord_SetShot
+    fpu.push(memory<float>(esp + 0x48));
+    memory<u32>(esp + 0x18) = 0;
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x40));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x4C));
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu.push(memory<float>(esp + 0x20));
+    fpu.push(memory<float>(esp + 0x1C));
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D0B9C0));
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at84C3F7;
+    ecx = memory<u32>(esp + 0xE0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x2C);
+    memory<u8>(esp + 0x13) = u8(0);
+    enter(c, esp, eax, game::exe::fn::hit::testLines + 0x22F);
+    if (eax == 0) goto at84C146;
+    if (memory<u8>(edi + 0x74) != 0) goto at84C146;
+    edx = esi;
+    ecx = esp + 0x2C;
+    enter(c, esp, game::exe::fn::hit::meetSeaFloor, game::exe::fn::hit::testLines + 0x244);  // Projectile_TraceWaterSurfaceExit
+    goto at84C151;
+at84C146:
+    edx = esi;
+    ecx = esp + 0x2C;
+    enter(c, esp, game::exe::fn::hit::meetSea, game::exe::fn::hit::testLines + 0x251);  // Projectile_TraceWaterSurfaceEntry
+at84C151:
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 4); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 8); x2 = {}; x2.u[0] = bits; }
+    setLow(eax, memory<u8>(eax + 0xC));
+    { const u8 old = u8(eax), result = u8(0 - old); setLow(eax, result); carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    if ((eax & 0xF872D4u) == 0) goto at84C184;
+    memory<u8>(esp + 0x13) = u8(1);
+    memory<u32>(esp + 0x2C) = x0.u[0];
+    memory<u32>(esp + 0x30) = x1.u[0];
+    memory<u32>(esp + 0x34) = x2.u[0];
+at84C184:
+    fpu.push(memory<float>(edi + 0xB0));
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    ecx = 1;
+    fpu.push(memory<float>(edi + 0xAC));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::hit::testLines + 0x2A4);  // Random_UniformFloatRange
+    push(c, ecx);
+    ecx = esi;
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::hit::widen, game::exe::fn::hit::testLines + 0x2AF);  // ProjectileTrace_HitLandingTroops
+    if (ebx == 0) goto at84C1C3;
+    edx = memory<u32>(ebx);
+    eax = memory<u32>(edx + 0xB0);
+    ecx = ebx;
+    enter(c, esp, eax, game::exe::fn::hit::testLines + 0x2BF);
+    edi = eax;
+    goto at84C1C5;
+at84C1C3:
+    edi = 0;
+at84C1C5:
+    enter(c, esp, game::exe::fn::hit::space, game::exe::fn::hit::testLines + 0x2CA);  // SpatialIndex_GetSingleton
+    ecx = esp + 0x78;
+    push(c, ecx);
+    push(c, edi);
+    push(c, esi);
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hit::meetsObject, game::exe::fn::hit::testLines + 0x2D8);  // SpatialIndex_SweepSegments
+    esi = memory<u32>(esp + 0x44);
+    { const u32 result = u32(esi); zero = result == 0; }
+    ecx = memory<u32>(esp + 0x78);
+    setLow(ebx, u8(eax));
+    if (zero) goto at84C251;
+    if (u8(ebx) == 0) goto at84C251;
+    if (ecx == 0) goto at84C251;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 0xFu);
+    enter(c, esp, eax, game::exe::fn::hit::testLines + 0x2F7);
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    ecx = memory<u32>(esp + 0x78);
+    if (zero) goto at84C213;
+    edx = memory<u32>(esp + 0x64);
+    if (memory<u32>(edx + 8) != 0x11u) goto at84C213;
+    if (memory<u32>(ecx + 0x9D4) != esi) goto at84C213;
+    setLow(ebx, 0);
+at84C213:
+    { const u32 bits = memory<u32>(ebp + 0x908); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3958); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > x0.f[0])) goto at84C27A;
+    eax = memory<u32>(ebp + 0xBF4);
+    if (eax == 0) goto at84C27A;
+    if (s32(memory<u32>(ebp + 0xC18)) <= 0) goto at84C27A;
+    eax = memory<u32>(eax + 4);
+    if (memory<u32>(eax + 0x7C) != ecx) goto at84C27A;
+    setLow(ebx, 0);
+    memory<u32>(ebp + 0xC18) = 5;
+    goto at84C27A;
+at84C251:
+    if (ebp == 0) goto at84C27A;
+    if (s32(memory<u32>(ebp + 0xC18)) <= 0) goto at84C27A;
+    eax = memory<u32>(ebp + 0x72C);
+    edx = memory<u32>(eax + 0x38);
+    ecx = ebp + 0x72C;
+    enter(c, esp, edx, game::exe::fn::hit::testLines + 0x36F);
+    if (u8(eax) == 0) goto at84C27A;
+    memory<u32>(ebp + 0xC18) += 0xFFFFFFFFu;
+at84C27A:
+    eax = memory<u32>(game::exe::var::theGame);
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u8>(esp + 0x12) = u8(0);
+    edi = 2;
+    if (zero) goto at84C2B9;
+    if (memory<u32>(eax + 0x1FE4) != edi) goto at84C2B9;
+    eax = memory<u32>(esp + 0x5C);
+    if (eax == 0) goto at84C2B9;
+    ecx = memory<u32>(eax + 0xCC);
+    if (ecx == 0) goto at84C2B9;
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, 0x2Au);
+    enter(c, esp, edx, game::exe::fn::hit::testLines + 0x3B0);
+    if (u8(eax) == 0) goto at84C2B9;
+    memory<u8>(esp + 0x12) = u8(1);
+at84C2B9:
+    if (u8(ebx) == 0) goto at84C322;
+    if (memory<u8>(esp + 0x12) != 0) goto at84C322;
+    setLow(ebx, memory<u8>(esp + 0x14));
+    if (u8(ebx) == 0) goto at84C2F7;
+    ecx = memory<u32>(esp + 0x78);
+    if (ecx == 0) goto at84C2F7;
+    eax = memory<u32>(esp + 0xE0);
+    eax = memory<u32>(eax + 0xCC);
+    edx = esp + 0x24;
+    push(c, edx);
+    memory<u32>(esp + 0x28) = 1;
+    memory<u32>(esp + 0x2C) = eax;
+    enter(c, esp, game::exe::fn::hit::tellHit, game::exe::fn::hit::testLines + 0x3F7);  // Projectile_NotifyEntityHitChain
+at84C2F7:
+    eax = memory<u32>(esp + 0xEC);
+    edx = memory<u32>(esp + 0x3C);
+    push(c, eax);
+    push(c, 1);
+    ecx = esp + 0x64;
+    push(c, ecx);
+    ecx = memory<u32>(esp + 0xEC);
+    push(c, edx);
+    setLow(edx, u8(ebx));
+    enter(c, esp, game::exe::fn::hit::shotHits, game::exe::fn::hit::testLines + 0x419);  // Projectile_OnImpact
+    memory<u32>(esp + 0x18) = eax;
+    goto at84C3F7;
+at84C322:
+    if (memory<u8>(esp + 0x13) == 0) goto at84C3F7;
+    if (memory<u8>(esp + 0x11) == 0) goto at84C352;
+    setLow(ebx, 0);
+    { const u32 result = u32(ebp); zero = result == 0; }
+    memory<u8>(esp + 0x3C) = u8(0);
+    if (zero) goto at84C356;
+    if (memory<u8>(ebp + 0x60) != u8(ebx)) goto at84C349;
+    if (memory<u8>(ebp + 0x5D) == u8(ebx)) goto at84C356;
+at84C349:
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::hit::planeHitsWater, game::exe::fn::hit::testLines + 0x450);  // Plane_BindCrashEffect
+    goto at84C356;
+at84C352:
+    setLow(ebx, memory<u8>(esp + 0x14));
+at84C356:
+    esi = memory<u32>(esp + 0xE0);
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x2C);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::hit::testLines + 0x466);
+    if (eax != 0) goto at84C3DA;
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x30);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::hit::testLines + 0x473);
+    if (u8(eax) == 0) goto at84C3DA;
+    { const u8 left = memory<u8>(esp + 0x12), right = 0, result = u8(left - right); zero = result == 0; }
+    { const u32 bits = memory<u32>(esp + 0x2C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x80) = x0.u[0];
+    { const u32 bits = memory<u32>(esp + 0x30); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x84) = x0.u[0];
+    { const u32 bits = memory<u32>(esp + 0x34); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x88) = x0.u[0];
+    if (!zero) goto at84C3F7;
+    if (memory<u8>(esp + 0x11) == 0) goto at84C3B8;
+    memory<u32>(esp + 0x18) = edi;
+    goto at84C3F7;
+at84C3B8:
+    eax = memory<u32>(esp + 0xEC);
+    edx = memory<u32>(esp + 0x3C);
+    push(c, eax);
+    push(c, edi);
+    ecx = esp + 0x64;
+    push(c, ecx);
+    push(c, edx);
+    setLow(edx, u8(ebx));
+    ecx = esi;
+    enter(c, esp, game::exe::fn::hit::shotHits, game::exe::fn::hit::testLines + 0x4D4);  // Projectile_OnImpact
+    memory<u32>(esp + 0x18) = eax;
+    goto at84C3F7;
+at84C3DA:
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x2C);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::hit::testLines + 0x4E3);
+    { const u32 result = u32(eax); zero = result == 0; }
+    eax = memory<u32>(esi);
+    push(c, 1);
+    ecx = esi;
+    if (zero) goto at84C3F2;
+    edx = memory<u32>(eax + 0x24);
+    goto at84C3F5;
+at84C3F2:
+    edx = memory<u32>(eax + 0x28);
+at84C3F5:
+    enter(c, esp, edx, game::exe::fn::hit::testLines + 0x4F7);
+at84C3F7:
+    ecx = esp + 0x78;
+    memory<u32>(esp + 0xD4) = 0xFFFFFFFFu;
+    enter(c, esp, game::exe::fn::hit::letGo, game::exe::fn::hit::testLines + 0x50B);  // HitRecord_Destroy
+    ecx = memory<u32>(esp + 0xCC);
+    eax = memory<u32>(esp + 0x18);
+    edi = pop(c);
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0xC8u;
+    c.esp = esp + 0x1C; return;
 }
 
 // 872790
@@ -286,7 +489,7 @@ void RegisteredType4Effect_Update_Provisional(RegisteredType4Effect* self, float
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::hit::testLines), "auto_weapons", "Projectile_TraceSegmentAndImpact", GAME_REGISTERS(Projectile_TraceSegmentAndImpact)},
+    {EXE_ROW(fn::hit::testLines), "auto_weapons", "Projectile_TraceSegmentAndImpact", enter_84BF00},
     {EXE_ROW(fn::fx::foamUpdate), "auto_weapons", "RegisteredType4Effect_Update_Provisional", GAME_MEMBER(RegisteredType4Effect_Update_Provisional)},
 };
 const bool installed = install(rows);

@@ -207,3 +207,5 @@ extern "C" int x64_keep_hot_pose() { return registered; }
 extern "C" const x32::Fn k3a_00C43EA0 = blendPoseRow; extern "C" void k3_00C43EA0(x32::Cpu& c) { k3a_00C43EA0(c); }   // K3 direct target (batch 5: the row replace_install uses, was auto_* text)
 extern "C" const x32::Fn k3a_00414DB0 = &::refreshWorldRow; extern "C" void k3_00414DB0(x32::Cpu& c) { k3a_00414DB0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B6DA30 = &::forgetChildrenWorldRow; extern "C" void k3_00B6DA30(x32::Cpu& c) { k3a_00B6DA30(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_0042ED50 = forgetWorldRow; extern "C" void k3_0042ED50(x32::Cpu& c) { k3a_0042ED50(c); }   // K3 direct target (17/12 lane B: the hot_* row wins at runtime since linuxlogic switched it on; was a k3_wrap entry = K3_BYPASS)
+extern "C" const x32::Fn k3a_0098A750 = refreshBoundsRow; extern "C" void k3_0098A750(x32::Cpu& c) { k3a_0098A750(c); }   // K3 direct target (17/12 lane B: the hot_* row wins at runtime since linuxlogic switched it on; was a k3_wrap entry = K3_BYPASS)

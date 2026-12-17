@@ -69,7 +69,7 @@ struct Section : CountedObject {                                          // one
     u32 primitive, baseVertex, vertexCount, firstIndex, primitiveCount, unknown1C;
     Counted<Material> material;
     float bounds[6]; Counted<VertexStream> streams[4];
-    u32 streamCount; Counted<VertexLayout> layout;
+    s32 streamCount; Counted<VertexLayout> layout;                        // the exe counts with a sign (B86559 jle)
 };
 AT(Section, material, 0x20); AT(Section, streams, 0x3C); AT(Section, layout, 0x50);
 struct Geometry : CountedObject {

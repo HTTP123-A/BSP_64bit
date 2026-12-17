@@ -227,11 +227,6 @@ void function_858170(u32) {
 
 }
 
-// 858180
-void NoOpRet4(u32) {
-
-}
-
 // 858190
 void unit_empty_one_a(u32) {
 
@@ -239,11 +234,6 @@ void unit_empty_one_a(u32) {
 
 // 8581A0
 void unit_empty_one_b(u32) {
-
-}
-
-// 8581B0
-void NoOpRet8(u32, u32) {
 
 }
 
@@ -276,10 +266,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::function_857DB0), "lanec_shared", "function_857DB0", GAME_MEMBER(function_857DB0)},
     {EXE_ROW(fn::shared::TorpedoBoatClass_ReadLuaFields), "lanec_shared", "TorpedoBoatClass_ReadLuaFields", GAME_MEMBER(TorpedoBoatClass_ReadLuaFields)},
     {EXE_ROW(fn::shared::function_858170), "lanec_shared", "function_858170", GAME_STDCALL(function_858170)},
-    {EXE_ROW(fn::shared::NoOpRet4), "lanec_shared", "NoOpRet4", GAME_STDCALL(NoOpRet4)},
     {EXE_ROW(fn::shared::unit_empty_one_a), "lanec_shared", "unit_empty_one_a", GAME_STDCALL(unit_empty_one_a)},
     {EXE_ROW(fn::shared::unit_empty_one_b), "lanec_shared", "unit_empty_one_b", GAME_STDCALL(unit_empty_one_b)},
-    {EXE_ROW(fn::shared::NoOpRet8), "lanec_shared", "NoOpRet8", GAME_STDCALL(NoOpRet8)},
     {EXE_ROW(fn::shared::unit_empty_two_a), "lanec_shared", "unit_empty_two_a", GAME_STDCALL(unit_empty_two_a)},
     {EXE_ROW(fn::shared::unit_empty_one_c), "lanec_shared", "unit_empty_one_c", GAME_STDCALL(unit_empty_one_c)},
 };

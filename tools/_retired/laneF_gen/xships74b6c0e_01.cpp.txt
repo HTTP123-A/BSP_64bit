@@ -1,0 +1,36 @@
+// 74BA20
+u32 function_74BA20(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17, s32 arg18, s32 arg19, s32 arg20) {
+    Object_4& local = argumentObject<Object_4>(2);
+    const s32 value_4 = self->field_4;
+    u32 value{};
+    if (value_4 == 0) {
+        value = 0u;
+    }
+    else {
+        const u32 value2 = (self->field_8 - value_4) / 76;
+        value = value2;
+    }
+    if (value < arg1) {
+        s32 value3{};
+        if (value_4 == 0) {
+            value3 = 0;
+        }
+        else {
+            const s32 value4 = (self->field_8 - value_4) / 76;
+            value3 = value4;
+        }
+        const s32 value_8 = self->field_8;
+        return exe::STL_Vector_InsertN(self, self, value_8, s32(arg1) - value3, &local);
+    }
+    if (value_4 == 0) return value;
+    const s32 value_82 = self->field_8;
+    const u32 value5 = (value_82 - value_4) / 76;
+    const u32 value6 = value5;
+    if (arg1 >= value6) return value6;
+    const s32 value_42 = self->field_4;
+    const s32 value7 = s32(arg1 * 76) + value_42;
+    local.field_4 = value_42;
+    const u32 result = exe::function_74AED0(self, &local, self, value7, self, value_82);
+    return result;
+}
+

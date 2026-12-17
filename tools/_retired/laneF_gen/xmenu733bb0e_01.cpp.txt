@@ -1,0 +1,34 @@
+// 7349C0
+void NarrativeList_PushFrontUnlessSame(NarrativeList* self, String* string, String* string2, s32 arg3) {
+    if (self->field_C != 0) {
+        auto* child_4 = self->field_4.field_4.get();
+        auto* child_0 = child_4->field_0.get();
+        if (exe::NativeString_EqualsInsensitive(&child_0->field_8.field_4, string)) {
+            auto* child_42 = self->field_4.field_4.get();
+            auto* child_02 = child_42->field_0.get();
+            if (exe::NativeString_EqualsInsensitive(&child_02->field_8.field_C, string2)) return;
+        }
+    }
+    NarrativeEntry narrativeEntry{};
+    narrativeEntry.field_0 = kTable_NarrativeList;
+    narrativeEntry.field_4.length = 0;
+    narrativeEntry.field_4.characters.address = 0;
+    narrativeEntry.field_C.length = 0;
+    narrativeEntry.field_C.characters.address = 0;
+    narrativeEntry.field_14 = 0;
+    auto* child_03 = self->field_4.field_4->field_0.get();
+    auto* object = &self->field_4;
+    auto* buyNode = exe::NarrativeList_BuyNode(child_03, child_03->field_4, &narrativeEntry);
+    exe::STL_NarrativeList_Incsize(object, 1);
+    child_03->field_4.address = addressOf(buyNode);
+    buyNode->field_4->field_0.address = addressOf(buyNode);
+    exe::NarrativeEntry_Destruct(&narrativeEntry);
+    auto* child_43 = object->field_4.get();
+    auto* child_04 = child_43->field_0.get();
+    auto* string3 = &child_04->field_8.field_4;
+    string3->assign(*string);
+    auto* string4 = &child_04->field_8.field_C;
+    string4->assign(*string2);
+    child_04->field_8.field_14 = arg3;
+}
+

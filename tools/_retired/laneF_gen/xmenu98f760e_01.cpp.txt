@@ -1,0 +1,9 @@
+// A4C620
+CG* CG_scalar_deleting_dtor(CG* self, u32 arg1) {
+    exe::MediaList_Destroy_Provisional(&self->field_4);
+    g_F8AEF8 = 0;
+    self->vtable = kText_A;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+

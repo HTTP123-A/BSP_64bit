@@ -1,6 +1,7 @@
 // xmenu543bb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu543bb0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu543bb0e {
@@ -117,55 +118,238 @@ u32 TMPL_IntBoolPairVector_InsertN_543E90(Object_10* self, u32, u32 arg2, u32 ar
 }
 
 // 5440E0
-u32 TMPL_IntBoolPairVector_InsertN_5440E0(Object_14* self, u32, u32 arg2, u32 arg3, Object_15* object) {
-    const s32 value_4 = object->field_4;
-    const u32 value_42 = self->field_4;
-    Object_16 local{};
-    local.field_0 = object->field_0;
-    local.field_4 = u8(value_4);
-    const u32 value = value_42 != 0u ? u32(self->field_C - s32(value_42) >> 3) : 0u;
-    if (arg3 == 0u) return value_42;
-    const s32 value2 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
-    if (u32(s32(maxItems(8)) - value2) < arg3) exe::function_543B40();
-    const s32 value3 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
-    if (value >= u32(value3 + s32(arg3))) {
-        const u32 value_8 = self->field_8;
-        if (u32(s32(value_8 - arg2) >> 3) >= arg3) {
-            const s32 value4 = arg3 * 8;
-            const u32 value5 = s32(value_8) - value4;
-            self->field_8 = exe::function_543910(self, value5, value_8, value_8);
-            exe::TMPL_Pod8_CopyBackward_5430A0(arg2, value5, value_8);
-            const u32 fill = exe::TMPL_Pod8_Fill_542BE0(arg2, value4 + s32(arg2), &local);
-            return fill;
-        }
-        const s32 value6 = arg3 * 8;
-        exe::function_543910(self, arg2, value_8, value6 + s32(arg2));
-        const u32 value_82 = self->field_8;
-        exe::function_543330(self, value_82, s32(arg3) - (s32(value_82 - arg2) >> 3), &local);
-        self->field_8 = s32(self->field_8) + value6;
-        return exe::TMPL_Pod8_Fill_542BE0(arg2, s32(self->field_8) - value6, &local);
-    }
-    const s32 value7 = value >> 1;
-    auto* bad_alloc_std = u32(s32(maxItems(8)) - value7) >= value ? pointer<Bad_alloc_std>(s32(value) + value7) : nullptr;
-    const s32 value8 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
-    if (addressOf(bad_alloc_std) < u32(value8 + s32(arg3))) {
-        const s32 value9 = value_42 != 0u ? s32(self->field_8 - value_42) >> 3 : 0;
-        bad_alloc_std = pointer<Bad_alloc_std>(value9 + s32(arg3));
-    }
-    const u32 result = exe::function_541730(bad_alloc_std);
-    const u32 value_43 = self->field_4;
-    local.field_8 = 0;
-    const u32 result2 = exe::function_543330(self, exe::TMPL_IntBoolPair_UninitCopy_542230(value_43, arg2, result, self, arg3, at<s32>(&local, 8)), arg3, &local);
-    exe::TMPL_IntBoolPair_UninitCopy_542230(arg2, self->field_8, result2, self, arg3, arg2 & 0xFFFFFF00u);
-    const u32 value_44 = self->field_4;
-    const s32 value10 = value_44 != 0u ? s32(self->field_8 - value_44) >> 3 : 0;
-    const s32 value11 = s32(arg3) + value10;
-    if (value_44 != 0u) exe::free(value_44);
-    self->field_C = s32(result) + s32(addressOf(bad_alloc_std)) * 8;
-    self->field_8 = s32(result) + value11 * 8;
-    self->field_4 = result;
-    return result;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_5440E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &word4 = memory<u32>(entry - 4);
+    u32 &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
+    u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
+    word4 = ebp;
+    ebp = (entry - 4);
+    word8 = 0xFFFFFFFFu;
+    wordC = game::exe::fn::eh::TMPL_IntBoolPairVector_InsertN_5440E0;
+    eax = memory<u32>(x32::g_fs);
+    word10 = eax;
+    memory<u32>(x32::g_fs) = (entry - 0x10);
+    eax = arg4;
+    setLow(edx, memory<u8>(eax + 4));
+    word24 = ebx;
+    word28 = esi;
+    esi = ecx;
+    ecx = memory<u32>(eax);
+    eax = memory<u32>(esi + 4);
+    { const u32 result = u32(eax); zero = result == 0; }
+    word2C = edi;
+    word14 = (entry - 0x2C);
+    word20 = ecx;
+    part<u8>(word1C, 0) = u8(u8(edx));
+    if (!zero) goto at54411C;
+    edi = 0;
+    goto at544124;
+at54411C:
+    edi = memory<u32>(esi + 0xC);
+    edi -= eax;
+    edi = u32(s32(edi) >> 3);
+at544124:
+    edx = arg3;
+    if (edx == 0) goto at54430E;
+    if (eax != 0) goto at544137;
+    ecx = 0;
+    goto at54413F;
+at544137:
+    ecx = memory<u32>(esi + 8);
+    ecx -= eax;
+    ecx = u32(s32(ecx) >> 3);
+at54413F:
+    ebx = 0x1FFFFFFFu;
+    ebx -= ecx;
+    if (ebx >= edx) goto at54414F;
+    enter(c, entry - 0x2C, game::exe::fn::menu::fn_543B40, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x6F);
+at54414F:
+    if (eax != 0) goto at544157;
+    ecx = 0;
+    goto at54415F;
+at544157:
+    ecx = memory<u32>(esi + 8);
+    ecx -= eax;
+    ecx = u32(s32(ecx) >> 3);
+at54415F:
+    ecx += edx;
+    if (edi >= ecx) goto at54425C;
+    ecx = edi;
+    ecx = ecx >> 1;
+    ebx = 0x1FFFFFFFu;
+    ebx -= ecx;
+    if (ebx >= edi) goto at54417C;
+    edi = 0;
+    goto at54417E;
+at54417C:
+    edi += ecx;
+at54417E:
+    if (eax != 0) goto at544186;
+    ecx = 0;
+    goto at54418E;
+at544186:
+    ecx = memory<u32>(esi + 8);
+    ecx -= eax;
+    ecx = u32(s32(ecx) >> 3);
+at54418E:
+    ecx += edx;
+    if (edi >= ecx) goto at5441A7;
+    if (eax != 0) goto at54419C;
+    ecx = 0;
+    goto at5441A4;
+at54419C:
+    ecx = memory<u32>(esi + 8);
+    ecx -= eax;
+    ecx = u32(s32(ecx) >> 3);
+at5441A4:
+    edi = ecx + edx;
+at5441A7:
+    edx = 0;
+    ecx = edi;
+    enter(c, entry - 0x2C, game::exe::fn::other::fn_541730, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0xD0);
+    ebx = arg2;
+    ecx = memory<u32>(esi + 4);
+    part<u8>(word18, 0) = u8(0);
+    edx = word18;
+    word30 = edx;
+    edx = arg3;
+    word34 = edx;
+    word38 = esi;
+    word3C = eax;
+    edx = ebx;
+    arg4 = eax;
+    word8 = 0;
+    enter(c, entry - 0x3C, game::exe::fn::app::TMPL_IntBoolPair_UninitCopy_00542230, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0xF5);  // TMPL_IntBoolPair_UninitCopy_00542230
+    edx = arg3;
+    ecx = entry - 0x20;
+    word30 = ecx;
+    word34 = edx;
+    word38 = eax;
+    ecx = esi;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_543330, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x105);
+    edx = memory<u32>(esi + 8);
+    part<u8>(arg2, 0) = u8(0);
+    ecx = arg2;
+    word30 = ecx;
+    ecx = arg3;
+    word34 = ecx;
+    word38 = esi;
+    word3C = eax;
+    ecx = ebx;
+    enter(c, entry - 0x3C, game::exe::fn::app::TMPL_IntBoolPair_UninitCopy_00542230, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x11D);  // TMPL_IntBoolPair_UninitCopy_00542230
+    ecx = memory<u32>(esi + 4);
+    if (ecx != 0) goto at544208;
+    eax = 0;
+    goto at544210;
+at544208:
+    eax = memory<u32>(esi + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+at544210:
+    ebx = arg3;
+    ebx += eax;
+    if (ecx == 0) goto at544222;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::ship::deleteSlot, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x13F);  // _free
+at544222:
+    eax = arg4;
+    edx = eax + edi * 8;
+    ecx = eax + ebx * 8;
+    memory<u32>(esi + 0xC) = edx;
+    memory<u32>(esi + 8) = ecx;
+    memory<u32>(esi + 4) = eax;
+    ecx = word10;
+    memory<u32>(x32::g_fs) = ecx;
+    edi = word2C;
+    esi = word28;
+    ebx = word24;
+    ebp = word4;
+    c.esp = entry + 0x14; return;
+at54425C:
+    ebx = memory<u32>(esi + 8);
+    edi = arg2;
+    eax = ebx;
+    eax -= edi;
+    eax = u32(s32(eax) >> 3);
+    if (eax >= edx) goto at5442D2;
+    eax = edx * 8;
+    arg4 = eax;
+    eax += edi;
+    word30 = eax;
+    word34 = ebx;
+    word38 = edi;
+    ecx = esi;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_543910, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x1A3);
+    eax = memory<u32>(esi + 8);
+    edx = eax;
+    ecx = entry - 0x20;
+    word30 = ecx;
+    ecx = arg3;
+    edx -= edi;
+    edx = u32(s32(edx) >> 3);
+    ecx -= edx;
+    word34 = ecx;
+    word38 = eax;
+    ecx = esi;
+    word8 = 2;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_543330, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x1C6);
+    eax = arg4;
+    memory<u32>(esi + 8) += eax;
+    esi = memory<u32>(esi + 8);
+    ecx = entry - 0x20;
+    word30 = ecx;
+    esi -= eax;
+    word34 = esi;
+    word38 = edi;
+    enter(c, entry - 0x38, game::exe::fn::other::TMPL_Pod8_Fill_00542be0, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x1DC);  // TMPL_Pod8_Fill_00542be0
+    ecx = word10;
+    memory<u32>(x32::g_fs) = ecx;
+    edi = word2C;
+    esi = word28;
+    ebx = word24;
+    ebp = word4;
+    c.esp = entry + 0x14; return;
+at5442D2:
+    ecx = edx * 8;
+    word30 = ebx;
+    eax = ebx;
+    eax -= ecx;
+    word34 = ebx;
+    arg4 = ecx;
+    word38 = eax;
+    ecx = esi;
+    arg3 = eax;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_543910, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x20D);
+    edx = arg3;
+    word30 = ebx;
+    word34 = edx;
+    word38 = edi;
+    memory<u32>(esi + 8) = eax;
+    enter(c, entry - 0x38, game::exe::fn::other::TMPL_Pod8_CopyBackward_005430a0, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x21B);  // TMPL_Pod8_CopyBackward_005430a0
+    ecx = arg4;
+    eax = entry - 0x20;
+    word3C = eax;
+    ecx += edi;
+    word40 = ecx;
+    word44 = edi;
+    enter(c, entry - 0x44, game::exe::fn::other::TMPL_Pod8_Fill_00542be0, game::exe::fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0 + 0x22B);  // TMPL_Pod8_Fill_00542be0
+at54430E:
+    ecx = word10;
+    edi = word2C;
+    esi = word28;
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = word24;
+    ebp = word4;
+    c.esp = entry + 0x14; return;
 }
+
 
 // 544A70
 // to polish: 3 places without a name
@@ -422,7 +606,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_DebugTextList_DestroyRows), "auto_menu", "DebugTextList_DestroyRows", GAME_MEMBER(DebugTextList_DestroyRows)},
     {EXE_ROW(fn::other::BSP_NativeStringVector_CopyContents), "auto_menu", "NativeStringVector_CopyContents", GAME_MEMBER(NativeStringVector_CopyContents)},
     {EXE_ROW(fn::menu::TMPL_IntBoolPairVector_InsertN_543E90), "auto_menu", "TMPL_IntBoolPairVector_InsertN_543E90", GAME_MEMBER(TMPL_IntBoolPairVector_InsertN_543E90)},
-    {EXE_ROW(fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0), "auto_menu", "TMPL_IntBoolPairVector_InsertN_5440E0", GAME_MEMBER(TMPL_IntBoolPairVector_InsertN_5440E0)},
+    {EXE_ROW(fn::menu::TMPL_IntBoolPairVector_InsertN_5440E0), "auto_menu", "TMPL_IntBoolPairVector_InsertN_5440E0", enter_5440E0},
     {EXE_ROW(fn::hud::BSP_DebugTextList_Clear), "auto_menu", "DebugTextList_Clear", GAME_MEMBER(DebugTextList_Clear)},
     {s32(game::exe::fn::weaponGroups::leaveView), "auto_menu", "HudScreen2E_ClearTimedEntries", enter_5464E0},
     {EXE_ROW(fn::hud::BSP_HudScreen2E_Destruct), "auto_menu", "HudScreen2E_Destruct", GAME_MEMBER(HudScreen2E_Destruct)},

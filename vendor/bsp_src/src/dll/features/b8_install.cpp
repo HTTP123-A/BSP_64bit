@@ -100,7 +100,7 @@ void Install() {
     for (const ::b8::Table* t : kTables)
         for (int i = 0; i < t->n; ++i) {
             const ::b8::Row& r = t->rows[i];
-            if (::liftlab::B8(r.va)) (HookB8(r.name, r.va, r.bytes, r.n, r.entry, r.calls) ? ok : bad)++;
+            if (::liftlab::B8(r.va)) (HookB8(r.name, r.va, r.bytes, r.n, reinterpret_cast<const void*>(r.entry), r.calls) ? ok : bad)++;
         }
     for (const Site* s = kSites; s->va; ++s) {
         if (!::liftlab::B8(s->va)) continue;

@@ -17,8 +17,11 @@ void beginWay(const ParticleKind& kind, Particle& p) {
     p.windShare = randomFactor(kind.wind.get());
 }
 float anyPicture(const ParticleKind& kind) {
-    const u32 count = static_cast<u32>(std::max(kind.lastPicture - kind.firstPicture + 1, 1));
-    return static_cast<float>(static_cast<s32>(call(exe::fn::random::bits, 0) % count) + kind.firstPicture);
+    // B05C67: an unsigned rest of the number of pictures (a last below the first gives a large number); none at all divided by 0 in
+    // the game, here it is the first picture
+    const u32 count = static_cast<u32>(kind.lastPicture - kind.firstPicture + 1);
+    const u32 bits = call(exe::fn::random::bits, 0);
+    return static_cast<float>(static_cast<s32>((count ? bits % count : 0) + static_cast<u32>(kind.firstPicture)));
 }
 void beginPictures(const ParticleKind& kind, Particle& p) {
     p.pictureShare = randomFactor(kind.pictureSpeed.get());
@@ -42,8 +45,13 @@ void beginFloating(FloatingKind* kind, Particle* p, FlyingEmitter*) {
     p->sizeShare = randomFactor(kind->size.get());
     p->opacityShare = randomFactor(kind->opacity.get());
     beginPictures(*kind, *p);
+    ++global<s32>(exe::var::effects::livingFloatings);
 }
-bool endPicture(ParticleKind*, Particle*, u32) { return true; }           // the exe also counts the living ones of each shape (F8D380 ... F8D388), but nothing reads that
+// the game counts the living particles of each shape (nothing reads the counts; axial ones are only counted down)
+template <u32 COUNT> bool endPicture(ParticleKind*, Particle*, u32) {
+    --global<s32>(COUNT);
+    return true;
+}
 
 struct Sphere { Vec3 middle; float radius; };
 Sphere* floatingSphere(FloatingKind* kind, Sphere* out, const Particle* p, float share) {
@@ -74,28 +82,33 @@ Matrix* anyTurn(Matrix* out) {
     *out = Matrix::of({aboutZ(roll).then(aboutX(pitch)).then(aboutY(heading)), {0, 0, 0}});
     return out;
 }
-Matrix* turnObject(Matrix* start, Matrix* out, float angle) {             // sic: the turn at the start is inverted at every call, so it changes between two from picture to picture
-    const Turn t = start->turn();
-    const Turn inverse{{t.right.x, t.up.x, t.front.x}, {t.right.y, t.up.y, t.front.y}, {t.right.z, t.up.z, t.front.z}};
-    *start = Matrix::of({inverse, start->place.v});
-    *out = Matrix::of({inverse.then(aboutZ(angle)).then(inverse), {0, 0, 0}});
+// AF8500, sic: the start matrix is transposed in place at every call, all 16 numbers (so it changes between two from picture to
+// picture, and a place in it becomes the fourth column); then start x turn about z x start, as whole 4x4 products (413920)
+Matrix* turnObject(Matrix* start, Matrix* out, float angle) {
+    auto* m = reinterpret_cast<float(*)[4]>(start);
+    for (int i = 0; i < 4; ++i)
+        for (int j = i + 1; j < 4; ++j) std::swap(m[i][j], m[j][i]);
+    const Matrix turn = Matrix::of({aboutZ(angle), {0, 0, 0}});           // B64780
+    *out = start->times(turn).times(*start);
     return out;
 }
 }  // namespace
 Matrix* spaceOfObjects(const FlyingEmitter* from, Matrix* out) {
-    *out = Matrix::of(from->model->local.pose().then(from->model->startMatrix.pose()));
+    *out = from->model->local.times(from->model->startMatrix);           // AF8270: the whole 4x4 product (413920)
     return out;
 }
 namespace {
 u32 moveObject(ObjectKind* kind, Particle* p, float share, u32, const Matrix* space, float) {                                   // answers 0: no corners in a buffer
     constexpr int kSetPlace = 11, kSetLocal = 14;
     if (!p->object) return 0;
-    const float angle = p->angle + p->life / 100.0f * kind->turning->areaTo(share) * kDegree * p->turnShare;
+    // AF85B0, in its order: the area times pi/180 (a double constant), times the turn share, times the life in percent, plus the start angle
+    const float perDegree = static_cast<float>(static_cast<double>(kind->turning->areaTo(share)) * 0.017453292519943295);
+    const float angle = perDegree * p->turnShare * (p->life / 100.0f) + p->angle;
     fly(*kind, *p, share, space->up.v);
     Matrix turned;
     SceneNode* node = p->object->node.get();
     callVirtual(node, kSetLocal, {turnObject(p->turnAtStart.get(), &turned, angle)});
-    callVirtual(node, kSetPlace, {&p->place});
+    callVirtual(p->object->node.get(), kSetPlace, {&p->place});          // AF88D2: the object and its node are read again after the first call
     return 0;
 }
 }  // namespace
@@ -111,7 +124,7 @@ void beginModel(const ObjectKind& kind, Particle& p, const FlyingEmitter& from) 
     constexpr int kMakeInstance = 2;
     p.object.address = p.turnAtStart.address = 0;
     if (kind.models.isEmpty()) return;
-    const s32 number = std::clamp(static_cast<s32>(randomBetween(0.0f, static_cast<float>(kind.models.count))), 0, kind.models.count - 1);
+    const s32 number = static_cast<s32>(randomBetween(0.0f, static_cast<float>(kind.models.count)));   // AF94D3: truncated, no clamp
     setRef(p.object, callVirtual<ModelOfParticle*>(kind.models[number].get(), kMakeInstance, {0, 1.0f}));
     setRef(p.turnAtStart, anyTurn(static_cast<Matrix*>(allocate(sizeof(Matrix)))));
     if (!p.object) return;
@@ -202,9 +215,9 @@ x32::Rep rows[] = {
     {0xAF85B0, "particle_states", "moveObject", GAME_MEMBER(moveObject)},
     {0xAF8B00, "particle_states", "endObject", GAME_MEMBER(endObject)},
     {0xAF90A0, "particle_states", "beginObject", GAME_MEMBER(beginObject)},
-    {0xB00750, "particle_states", "endAxial", GAME_MEMBER(endPicture)},
-    {0xB007A0, "particle_states", "endFloating", GAME_MEMBER(endPicture)},
-    {0xB007F0, "particle_states", "endSprite", GAME_MEMBER(endPicture)},
+    {0xB00750, "particle_states", "endAxial", GAME_MEMBER(endPicture<exe::var::effects::livingAxials>)},
+    {0xB007A0, "particle_states", "endFloating", GAME_MEMBER(endPicture<exe::var::effects::livingFloatings>)},
+    {0xB007F0, "particle_states", "endSprite", GAME_MEMBER(endPicture<exe::var::effects::livingSprites>)},
     {0xB059C0, "particle_states", "beginAxial", GAME_MEMBER(beginAxial)},
     {0xB05DD0, "particle_states", "axialSphere", GAME_MEMBER(axialSphere)},
     {0xB077D0, "particle_states", "beginFloating", GAME_MEMBER(beginFloating)},

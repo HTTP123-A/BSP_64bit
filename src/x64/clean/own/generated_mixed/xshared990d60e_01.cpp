@@ -92,21 +92,6 @@ BotConditionTurnTo* function_9967C0(BotConditionTurnTo* self, u32 arg1) {
     return self;
 }
 
-// 9AF970
-void Vt00D1FDB8_Destruct(Vt00D1FDB8* self) {
-    self->field_0 = kTable_BotApproachLand;
-}
-
-// 9B33C0
-s32 LAND_GetTypeName() {
-    return kText_LAND;
-}
-
-// 9B33E0
-s32 Static00E08FA0_Get() {
-    return s32(game::exe::var::ship::moveCommand);
-}
-
 x32::Rep rows[] = {
     {s32(game::exe::fn::other::std_ctype_char_do_tolower_00990d60), "auto_mixed", "std_ctype_char_do_tolower", enter_990D60},
     {EXE_ROW(fn::mixed::StdCodecvt_DoOutNoConv), "auto_mixed", "StdCodecvt_DoOutNoConv", GAME_STDCALL(StdCodecvt_DoOutNoConv)},
@@ -117,9 +102,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ContentPackageArray_Assign), "auto_mixed", "ContentPackageArray_Assign", GAME_MEMBER(ContentPackageArray_Assign)},
     {EXE_ROW(fn::other::BSP_ContentPackageList_Destruct), "auto_mixed", "ContentPackageList_Destruct", GAME_MEMBER(ContentPackageList_Destruct)},
     {EXE_ROW(fn::mixed::function_9967C0), "auto_mixed", "function_9967C0", GAME_MEMBER(function_9967C0)},
-    {EXE_ROW(fn::mixed::Vt00D1FDB8_Destruct), "auto_mixed", "Vt00D1FDB8_Destruct", GAME_MEMBER(Vt00D1FDB8_Destruct)},
-    {EXE_ROW(fn::mixed::LAND_GetTypeName), "auto_mixed", "LAND_GetTypeName", GAME_STDCALL(LAND_GetTypeName)},
-    {EXE_ROW(fn::mixed::Static00E08FA0_Get), "auto_mixed", "Static00E08FA0_Get", GAME_STDCALL(Static00E08FA0_Get)},
 };
 extern "C" const x32::Fn k3a_00994DC0 = GAME_MEMBER(ContentPackageArray_Assign); extern "C" void k3_00994DC0(x32::Cpu& c) { k3a_00994DC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00994E10 = GAME_MEMBER(ContentPackageList_Destruct); extern "C" void k3_00994E10(x32::Cpu& c) { k3a_00994E10(c); }   // K3 direct target

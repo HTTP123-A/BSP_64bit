@@ -154,55 +154,128 @@ s32 Plane_SendControlStateMessage(Plane* self, Ref<Object_16>* to, s32 arg2) {
 }
 
 // 7C3CB0
-void Plane_StepCountdown964(Plane* self, s32 arg1) {
-    PointEffect pointEffect{};
-    pointEffect.field_0 = floatOf(arg1);
-    struct { Object_20 part; u8 rest[60]; } local2_{};
-    Object_20& local2 = local2_.part;
-    at<double>(&local2, 0) = self->field_964;
-    const double interpolateClamped = exe::Math_InterpolateClamped(5.0f, 0, 25.0f, 1.0f, exe::PlaneFlight_ForwardSpeed(&self->field_AB0));
-    pointEffect.field_0 = float(at<double>(&local2, 0) - interpolateClamped * pointEffect.field_0);
-    self->field_964 = pointEffect.field_0;
-    if (!g_E188A8->noseArt_18CC[386] || !(0.0 > pointEffect.field_0)) return;
-    if (self->field_900 != 6u) {
-        if (!call<bool>(u32(self->wheels->field_38), &self->wheels) || (self->hasAuxiliary != 0 && self->base != 0)) return;
-        auto* worldPositionRefreshed = exe::EntityPose_GetWorldPositionRefreshed(self);
-        if (!(8.0 > worldPositionRefreshed->field_4)) return;
-    }
-    auto* result = callVirtual<Object_24*>(g_E188A8->noseArt_18CC[386].get(), 69, {&local2.field_18});
-    const u32 value_900 = self->field_900;
-    const double value_30 = result->field_30;
-    local2.field_0 = float(value_30);
-    local2.field_4 = result->field_34;
-    const double value_38 = result->field_38;
-    local2.field_C = float(value_30);
-    local2.field_4 = float(0.0);
-    local2.field_8 = float(value_38);
-    local2.field_14 = float(value_38);
-    local2.field_10 = float(20.0);
-    if (value_900 != 6u && exe::World_SegmentBlockedByGround(g_E188A8->noseArt_18CC[64], &local2.field_C, &local2)) return;
-    local2.field_4 = float(1.0);
-    const double uniformFloatRange = exe::Random_UniformFloatRange(0, s32(floatBits(0.07f)), s32(floatBits(0.18f)));
-    Object_19 local{};
-    local.field_C = 0;
-    self->field_964 = float(uniformFloatRange);
-    auto* object_12 = g_E188A8.get();
-    const s32 noseArt_18CC = object_12->noseArt_18CC[72].address;
-    auto* child_538 = self->field_538.get();
-    local.field_8 = 0;
-    local.field_4.address = addressOf(&local2);
-    local.field_0.address = addressOf(object_12);
-    pointEffect.field_0 = floatOf(addressOf(&local));
-    local.field_0.address = 0;
-    auto* child_218 = child_538->field_218.get();
-    if (child_218) {
-        local.field_0.address = addressOf(child_218);
-        hold(child_218);
-    }
-    auto* fromPosition = exe::PointEffect_CreateFromPosition(&pointEffect, noseArt_18CC, local.field_0, local.field_4, local.field_8, local.field_C);
-    auto* fromPosition2 = (*fromPosition).get();
-    exe::RefPtrSlot_Release(&pointEffect);
-    fromPosition2->field_9 = 1;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_7C3CB0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    const Fpu fpu{c};
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
+    u32 &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
+    u32 &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
+    u32 &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74);
+    word5C = esi;
+    esi = ecx;
+    fpu.push(memory<float>(esi + 0x964));
+    word60 = edi;
+    ecx = esi + 0xAB0;
+    memory<double>(entry - 0x58) = fpu.pop();
+    enter(c, entry - 0x60, game::exe::fn::planes::forwardSpeed, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1C);  // PlaneFlight_ForwardSpeed
+    part<float>(word64, 0) = float(fpu.pop());
+    fpu.push(1.0);
+    part<float>(word68, 0) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE89CC));
+    part<float>(word6C, 0) = float(fpu.pop());
+    fpu.push(0.0);
+    part<float>(word70, 0) = float(fpu.pop());
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3850));
+    part<float>(word74, 0) = float(fpu.pop());
+    enter(c, entry - 0x74, game::exe::fn::math::rampThroughTwo, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x47);  // Math_InterpolateClamped
+    fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
+    fpu[0] = fpu.sub(memory<double>(entry - 0x58), fpu[0]);
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    memory<float>(esi + 0x964) = float(fpu.pop());
+    eax = memory<u32>(game::exe::var::theGame);
+    eax = memory<u32>(eax + 0x1ED4);
+    if (eax == 0) goto at7C3E96;
+    x0 = {};
+    if (!(x0.f[0] > part<float>(arg1, 0))) goto at7C3E96;
+    edi = 6;
+    if (memory<u32>(esi + 0x900) == edi) goto at7C3D83;
+    edx = memory<u32>(esi + 0x72C);
+    eax = memory<u32>(edx + 0x38);
+    ecx = esi + 0x72C;
+    enter(c, entry - 0x60, eax, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x9C);
+    if (u8(eax) == 0) goto at7C3E96;
+    if (memory<u8>(esi + 0xBF8) == 0) goto at7C3D6A;
+    if (memory<u32>(esi + 0xBF4) != 0) goto at7C3E96;
+at7C3D6A:
+    ecx = esi;
+    enter(c, entry - 0x60, game::exe::fn::entity::worldPosition, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0xC1);  // EntityPose_GetWorldPositionRefreshed
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3918); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(eax + 4))) goto at7C3E96;
+at7C3D83:
+    ecx = memory<u32>(game::exe::var::theGame);
+    ecx = memory<u32>(ecx + 0x1ED4);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x114);
+    eax = entry - 0x40;
+    word64 = eax;
+    enter(c, entry - 0x64, edx, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0xEE);
+    { const u32 left = memory<u32>(esi + 0x900), right = edi, result = u32(left - right); zero = result == 0; }
+    { const u32 bits = memory<u32>(eax + 0x30); x0 = {}; x0.u[0] = bits; }
+    word58 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 0x34); x1 = {}; x1.u[0] = bits; }
+    word54 = x1.u[0];
+    { const u32 bits = memory<u32>(eax + 0x38); x1 = {}; x1.u[0] = bits; }
+    word4C = x0.u[0];
+    x0 = {};
+    word54 = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3930); x0 = {}; x0.u[0] = bits; }
+    word50 = x1.u[0];
+    word44 = x1.u[0];
+    word48 = x0.u[0];
+    if (zero) goto at7C3E0D;
+    edx = memory<u32>(game::exe::var::theGame);
+    eax = entry - 0x58;
+    word64 = eax;
+    ecx = entry - 0x4C;
+    word68 = ecx;
+    ecx = memory<u32>(edx + 0x19CC);
+    enter(c, entry - 0x68, game::exe::fn::planes::groundBetween, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x155);  // World_SegmentBlockedByGround
+    if (u8(eax) != 0) goto at7C3E96;
+at7C3E0D:
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE8198));
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    part<float>(word64, 0) = float(fpu.pop());
+    ecx = 0;
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CED070));
+    word54 = x0.u[0];
+    part<float>(word68, 0) = float(fpu.pop());
+    enter(c, entry - 0x68, game::exe::fn::random::between, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x188);  // Random_UniformFloatRange
+    word64 = 0;
+    memory<float>(esi + 0x964) = float(fpu.pop());
+    ecx = memory<u32>(game::exe::var::theGame);
+    edi = memory<u32>(ecx + 0x19EC);
+    esi = memory<u32>(esi + 0x538);
+    word68 = 0;
+    eax = entry - 0x58;
+    word6C = eax;
+    word70 = ecx;
+    arg1 = (entry - 0x70);
+    ecx = (entry - 0x70);
+    memory<u32>(ecx) = 0;
+    eax = memory<u32>(esi + 0x218);
+    if (eax == 0) goto at7C3E7C;
+    memory<u32>(ecx) = eax;
+    eax += 4;
+    word74 = eax;
+    enter(c, entry - 0x74, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1CC);
+at7C3E7C:
+    edx = edi;
+    ecx = entry + 4;
+    enter(c, entry - 0x70, game::exe::fn::effect::startAtPlace, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1D7);  // PointEffect_CreateFromPosition
+    esi = memory<u32>(eax);
+    ecx = entry + 4;
+    enter(c, entry - 0x60, game::exe::fn::planes::releaseEffect, game::exe::fn::planes::BSP_Plane_StepCountdown964 + 0x1E2);  // RefPtrSlot_Release
+    memory<u8>(esi + 9) = u8(1);
+at7C3E96:
+    edi = word60;
+    esi = word5C;
+    c.esp = entry + 8; return;
 }
 
 // 7C93B0
@@ -273,7 +346,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_PlaneStateRecord_Copy), "auto_planes", "PlaneStateRecord_Copy", GAME_MEMBER(PlaneStateRecord_Copy)},
     {EXE_ROW(fn::planes::PlaneClass_ActivateResources), "auto_planes", "PlaneClass_ActivateResources", GAME_MEMBER(PlaneClass_ActivateResources)},
     {EXE_ROW(fn::planes::Plane_SendControlStateMessage), "auto_planes", "Plane_SendControlStateMessage", GAME_MEMBER(Plane_SendControlStateMessage)},
-    {EXE_ROW(fn::planes::BSP_Plane_StepCountdown964), "auto_planes", "Plane_StepCountdown964", GAME_MEMBER(Plane_StepCountdown964)},
+    {EXE_ROW(fn::planes::BSP_Plane_StepCountdown964), "auto_planes", "Plane_StepCountdown964", enter_7C3CB0},
     {EXE_ROW(fn::planes::fn_7C93B0), "auto_planes", "function_7C93B0", GAME_CDECL(function_7C93B0)},
     {EXE_ROW(fn::planes::paintNoseArt), "auto_planes", "Plane_SEntityInitPassCHelper", GAME_MEMBER(Plane_SEntityInitPassCHelper)},
     {EXE_ROW(fn::planes::BSP_Plane_SendSyncAckBatch), "auto_planes", "Plane_SendSyncAckBatch", GAME_STDCALL(Plane_SendSyncAckBatch)},

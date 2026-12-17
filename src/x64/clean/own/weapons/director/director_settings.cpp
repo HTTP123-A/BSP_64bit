@@ -44,7 +44,7 @@ void applySettingOfShip(Director* d, const SettingMessage* message) {
 }
 u32 setFlags(Director* d, u32 flags) { return d->flags = flags; }
 bool mayFireAndMove(const Director* d) { return d->mayFire && d->mayMove; }
-void keepMayMove(Director* d, bool allowed) { d->mayMove = allowed; }
+void keepMayMove(Director* d, u32 allowed) { d->mayMove = static_cast<u8>(allowed); }   // the exe stores the low byte as it is (no 0/1)
 
 // ---- stances: 0 holds fire and place, 1 may fire, 2 may fire and move, 3 may move
 bool firesInStance(int stance) { return stance == 1 || stance == 2; }

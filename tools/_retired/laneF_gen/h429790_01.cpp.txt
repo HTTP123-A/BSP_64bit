@@ -1,0 +1,5 @@
+// 429790
+void BitCursor_WriteNumericFloatArray(BitCursor* self, s32* values, u32 count, s32 zero, s32 isSigned, float scale, s32 width) {
+    for (u32 i = 0u; i < count; ++i) exe::BitCursor_WriteNumericFloat(self, values[i], zero, isSigned, scale, width);
+}
+

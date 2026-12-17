@@ -1,0 +1,13 @@
+# left_out.txt - own/ units the Linux host does not build (linux_sim.sh and player_sources.py read the first column). One path each, the reason after it.
+# Everything else of modules.json is built and its rows are switched as in the player's replace.ini.
+# -- screen and Windows parts (no game logic)
+own/weapons/missiles/aam_lock.cpp	the player's jet HUD (lock reticle, tone): wraps the HUD through wrap_fn of the Windows hook table
+own/weapons/missiles/missile_map.cpp	missile symbols on the map screen: wraps the screen updates through wrap_fn
+own/menu/options/perf_overlay_option.cpp	the FPS/CPU/GPU overlay option: windows.h
+own/generated_menu/h5f42d0_01.cpp	options menu rows that show the FPS overlay option (perf_overlay_option.cpp)
+own/generated_menu/h5f4c90_01.cpp	options menu rows that show the FPS overlay option (perf_overlay_option.cpp)
+own/menu/options_screen_refresh_game_rows.cpp	options menu rows, the tenth = the FPS overlay option (perf_overlay_option.cpp)
+own/fx/ship_wake.cpp	the wake renderer: d3d9 ring
+own/render_core.cpp	the D3D draw core (BindGeometryAndDrawLinear, ApplyStateAndDrawLinear of modules/render_core)
+# -- game logic not built here yet (gaps to close: the exe's translation runs these addresses on Linux)
+# -- wrap modules (port.py wrap/<name>.cpp, linux/wraps_gen.py) not built here: Windows-only parts (the DLL's Win32 calls come from linux/native/inc/windows.h)

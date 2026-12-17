@@ -1,0 +1,18 @@
+// A8A700
+void SpatialSoundChannel_Configure(SpatialSoundChannel* self) {
+    struct { Object_2 part; u8 rest[8]; } local_{};
+    Object_2& local = local_.part;
+    exe::SoundSampleOptions_CopyConstruct(&local.field_4, exe::SoundSample_GetOptions(self->sample));
+    if (exe::function_C2DF5C(self->handle, local.field_10, local.field_14) == 43) {
+        exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+    }
+    if (exe::function_C2DF56(self->handle, &local) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+    const u32 value_0 = local.field_0;
+    const u32 value = local.field_24 == 0 ? (value_0 & 0xFFDFFFFFu) | 0x100000u : (value_0 & 0xFFEFFFFFu) | 0x200000u;
+    const u32 value2 = local.field_18 == 0 ? (value & 0xFFFFFEFFu) | 0x200u : (value & 0xFFFFFDFFu) | 0x100u;
+    local.field_0 = value2;
+    if (exe::function_C2DF50(self->handle, value2) == 43) exe::SoundSystem_SampleFmodMemoryStats(kText_Out_of_sounjd_memory);
+    exe::SoundSampleParameters_Resize(&local.field_40, 0);
+    exe::free(local.field_40.field_0);
+}
+

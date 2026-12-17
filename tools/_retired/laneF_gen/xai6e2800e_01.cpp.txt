@@ -1,0 +1,20 @@
+// 700660
+// to polish: 2 places without a name
+void DummyTargetVehicle_TickAdvance(DummyTargetVehicle* self, float x1) {
+    exe::UnitGameObject_TickAdvance(self, x1);
+    const float x_420 = self->field_420;
+    if (1.0f > x_420) {
+        const float x = x1 / self->field_228->field_138 + x_420;
+        self->field_420 = x;
+        if (x >= 1.0f) self->field_420 = 1.0f;
+    }
+    self->field_428 -= x1 * 9.81f;
+    float x2 = x1 * self->field_420 * self->field_228->field_13C;
+    if (x2 > 1.0f) x2 = 1.0f;
+    const float x3 = 1.0f - x2;
+    self->field_424 *= x3;
+    self->field_428 *= x3;
+    self->field_42C = x3 * self->field_42C;
+    if (0.0f > at<float>(self, -616)) exe::MissionEntity_Kill(advance(self, -784), 2);
+}
+

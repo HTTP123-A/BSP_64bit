@@ -1,0 +1,12 @@
+// 4FE630
+void AwardIndexRecord_Destruct(AwardIndexRecord* self) {
+    exe::AwardIndexList_DestroyActualStorage(&self->field_8);
+    as<String>(self)->destroy();
+}
+
+// 4FE630
+void AwardIndexRecord_Destruct(AwardIndexRecord* self) {
+    exe::AwardIndexList_DestroyActualStorage(&self->field_8);
+    as<String>(self)->destroy();
+}
+

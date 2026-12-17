@@ -1,0 +1,72 @@
+// 42A380
+Object_5* function_42A380(Object_4* self, u32 arg1, Object_4* object, s32 arg3, s32 arg4) {
+    Object_5& local = argumentObject<Object_5>(2);
+    const s32 value_4 = self->field_4;
+    Object_5* object2{};
+    if (value_4 == 0) {
+        object2 = nullptr;
+    }
+    else {
+        Object_5* object3 = pointer<Object_5>((self->field_8 - value_4) / 10);
+        object2 = object3;
+    }
+    if (addressOf(object2) < arg1) {
+        s32 value{};
+        if (value_4 == 0) {
+            value = 0;
+        }
+        else {
+            const s32 value2 = (self->field_8 - value_4) / 10;
+            value = value2;
+        }
+        const s32 value_8 = self->field_8;
+        return exe::STL_Pod10Vector_InsertN(self, self, value_8, s32(arg1) - value, &local);
+    }
+    if (value_4 == 0) return object2;
+    const s32 value_82 = self->field_8;
+    Object_5* object4 = pointer<Object_5>((value_82 - value_4) / 10);
+    auto* object5 = object4;
+    if (arg1 >= addressOf(object5)) return object5;
+    const s32 value_42 = self->field_4;
+    const s32 value3 = value_42 + s32(arg1 * 10);
+    local.field_4 = value_42;
+    auto* result = exe::function_429E50(self, &local, self, value3, self, value_82);
+    return result;
+}
+
+// 42A380
+Object_5* function_42A380(Object_4* self, u32 arg1, Object_4* object, s32 arg3, s32 arg4) {
+    Object_5& local = argumentObject<Object_5>(2);
+    const s32 value_4 = self->field_4;
+    Object_5* object2{};
+    if (value_4 == 0) {
+        object2 = nullptr;
+    }
+    else {
+        Object_5* object3 = pointer<Object_5>((self->field_8 - value_4) / 10);
+        object2 = object3;
+    }
+    if (addressOf(object2) < arg1) {
+        s32 value{};
+        if (value_4 == 0) {
+            value = 0;
+        }
+        else {
+            const s32 value2 = (self->field_8 - value_4) / 10;
+            value = value2;
+        }
+        const s32 value_8 = self->field_8;
+        return exe::STL_Pod10Vector_InsertN(self, self, value_8, s32(arg1) - value, &local);
+    }
+    if (value_4 == 0) return object2;
+    const s32 value_82 = self->field_8;
+    Object_5* object4 = pointer<Object_5>((value_82 - value_4) / 10);
+    auto* object5 = object4;
+    if (arg1 >= addressOf(object5)) return object5;
+    const s32 value_42 = self->field_4;
+    const s32 value3 = value_42 + s32(arg1 * 10);
+    local.field_4 = value_42;
+    auto* result = exe::function_429E50(self, &local, self, value3, self, value_82);
+    return result;
+}
+

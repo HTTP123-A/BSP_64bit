@@ -10,11 +10,6 @@ void FoliageSystem_SetBushNormalAllowed(FoliageSystem* self, s32 arg1) {
     self->field_11 = u8(arg1);
 }
 
-// AD5740
-u8 Foliage_GetByte11(Foliage* self) {
-    return self->field_11;
-}
-
 // AD5750
 void FoliageOwner_SetRawByte(FoliageOwner* self, s32 arg1) {
     self->field_10 = u8(arg1);
@@ -212,7 +207,6 @@ TreeGroupInstance* FoliageSystem_FindOrCreateTreeGroup(FoliageSystem* self, s32 
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::BSP_FoliageSystem_SetBushNormalAllowed), "auto_scene", "FoliageSystem_SetBushNormalAllowed", GAME_MEMBER(FoliageSystem_SetBushNormalAllowed)},
-    {EXE_ROW(fn::ocean::BSP_Foliage_GetByte11), "auto_scene", "Foliage_GetByte11", GAME_MEMBER(Foliage_GetByte11)},
     {EXE_ROW(fn::scene::FoliageOwner_SetRawByte), "auto_scene", "FoliageOwner_SetRawByte", GAME_MEMBER(FoliageOwner_SetRawByte)},
     {EXE_ROW(fn::ocean::BSP_FoliageSystem_FindOrCreateTreeGroupType), "auto_scene", "FoliageSystem_FindOrCreateTreeGroupType", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroupType)},
     {EXE_ROW(fn::ocean::BSP_FoliageSystem_SetEnabled), "auto_scene", "FoliageSystem_SetEnabled", GAME_MEMBER(FoliageSystem_SetEnabled)},
@@ -232,7 +226,6 @@ extern "C" const x32::Fn k3a_00AD83D0 = GAME_STDCALL(function_AD83D0); extern "C
 extern "C" const x32::Fn k3a_00AD8C30 = GAME_STDCALL(FoliageTypeRecord_DestroyRange); extern "C" void k3_00AD8C30(x32::Cpu& c) { k3a_00AD8C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD8C60 = GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroup); extern "C" void k3_00AD8C60(x32::Cpu& c) { k3a_00AD8C60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AD5730 = GAME_MEMBER(FoliageSystem_SetBushNormalAllowed); extern "C" void k3_00AD5730(x32::Cpu& c) { k3a_00AD5730(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AD5740 = GAME_MEMBER(Foliage_GetByte11); extern "C" void k3_00AD5740(x32::Cpu& c) { k3a_00AD5740(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

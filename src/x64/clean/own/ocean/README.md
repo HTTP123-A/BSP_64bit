@@ -43,3 +43,20 @@ To judge it, the judge would need a fake device that hands out buffers (fault-si
 17/12 later: the shared judge o4fs17 has a fake device (Create*/Lock/Unlock answered with fake objects in guest memory). On the real dump
 (lc6b1039 + capture e2_ba5240.cap) ocean_life buildGrid is EQUAL in 161 cases (fault-sim lane). Switched on: 00BA5240:ocean_life=1, 00BA5240:auto_ocean=0
 (one text at the address). Made-up states without a dump stay nocase.
+
+## Step 2 pilot: ocean_life (17/12, lane E7)
+
+* The wave field (0x6xx bytes) stays in the exe's memory: 14 generated functions (hba5610 initializeRenderResources writes gridSize too) and the
+  height generator still read and write it. It moves when the last of them is readable.
+* What only ocean_life keeps: the quality last asked for. The exe kept it in the global E130BC, written by BA6BD0 setQuality and B9A330
+  (called by the environment's construct, 78DAA0) and read by nothing (byte search of the exe: two writers, no reader). It is now `askedQuality` in
+  field_life.cpp; B9A330 is the ocean_life row `forgetQuality` (the generated text and its row are removed, one path); environment.cpp calls it.
+  E130BC is retired (`retire()`, shared/retired_watch.h): with BSP_WATCH_RETIRED=<log> a test build logs every touch of it.
+* Waiver (judge): B9A330 and BA6BD0 differ from the exe only in E130BC, which the exe writes and we no longer do (asked fault sim for ORA_RETIRED).
+* A grid cache in 64-bit memory was tried and dropped: buildGrid writes straight into the buffers, and for odd sizes (width 0: one index per row
+  more than the buffer holds) the exe writes past them; a cache must copy those overflows too, so it is not worth it (real dump: 20 of 1 057 crash).
+* Fixed on the way (rows of the module were ON with differences): uploadHeights BA5030 (height asked first, the exe's wrapped walk, values
+  straight to the pixels), sampleSlopeX/Z B962E0/B96450 and sampleGrid B960C0 (no "too few slopes -> 0": checked reads that complain as
+  the exe; x87 blends), destruct BA24B0 (Array resize places new elements at 32-bit addresses, shared/containers.h).
+  Judge e9 (o4fs20): all ocean_life rows equal or nocase on made-up states; on the real dump BA5240 equal 1104, BA24B0 128, BA5030 12, BA2B50 200.
+* 17/12 later: the generated buildGrid (BA5240, xoceanba44f0y) is removed too and the K3 direct target of BA5240 points at field_life's build (it pointed at the pinned-off generated text, so direct C++ callers ran the old text).

@@ -90,7 +90,7 @@ void drive(Navigation* navigation, float seconds) {
 
     ShipBrain* brain = brainOf(navigation);
     auto* ship = static_cast<DrivenShip*>(navigation->ship.get());
-    HelmOrder& order = ship->helm[ship->helmNewest];
+    const HelmOrder& order = ship->helm[ship->helmNewest];
     float rudderLever = order.rudder, throttleLever = order.throttle;
     const float speed = speedAhead(ship);
     const bool movesAstern = !(speed > -kStill), movesAhead = !(kStill > speed);
@@ -224,8 +224,9 @@ void drive(Navigation* navigation, float seconds) {
     const float step = seconds * kLeverSpeed;
     throttleLever = stepTowards(throttleLever, steering.throttle, step);
     rudderLever = stepTowards(rudderLever, steering.rudder, step);
-    order.rudder = rudderLever;
-    order.throttle = throttleLever;
+    // into the newest helm order through the ring's own setters: they look up the newest slot again (a callee above may have moved it)
+    call(::game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamB, navigation->ship.get(), {rudderLever});
+    call(::game::exe::fn::other::BSP_UnitOrderRing_SetWriteSlotParamA, navigation->ship.get(), {throttleLever});
 }
 
 x32::Rep rows[] = {

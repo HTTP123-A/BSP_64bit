@@ -1,0 +1,250 @@
+// 9E3C00
+// to polish: block left with break, long
+void ShipAiPathPlan_NextPathPoint(ShipAiPathPlan* self, Object_37* object) {
+    self->field_60 = object->field_0;
+    self->field_64 = object->field_4;
+    self->field_4C = 1.0f;
+    self->field_50 = object->field_0;
+    self->field_54 = object->field_4;
+    object->shipAiPathNode_1C.address = 0;
+    object->field_18.address = 0;
+    if (!self->first) {
+        self->value2c4 = 0;
+        object->field_8 = object->field_0;
+        object->field_C = object->field_4;
+        object->field_21 = 0;
+        object->field_20 = 0;
+        object->field_10 = object->field_0;
+        object->field_14 = object->field_4;
+        return;
+    }
+    object->field_21 = 1;
+    s32 i = self->value2c4;
+    auto* first = self->first.get();
+    ShipAiPathNode* shipAiPathNode_8{};
+    float x{};
+    ShipAiPathNode* shipAiPathNode_C{};
+    float x2{};
+    for (; i > 0; --i) {
+        do {
+            if (first->choice == 0) {
+                shipAiPathNode_8 = first->place.shipAiPathNode_8.get();
+                if (!shipAiPathNode_8) {
+                    first->choice = first->place.shipAiPathNode_C.address != 0;
+                }
+                else {
+                    shipAiPathNode_C = first->place.shipAiPathNode_C.get();
+                    if (shipAiPathNode_C) {
+                        x = first->nextPenalty + first->nextLength + shipAiPathNode_8->costBehind;
+                        x2 = first->otherPenalty + first->otherLength + shipAiPathNode_C->costBehind;
+                        if (!(x2 >= x)) {
+                            first->choice = 1;
+                            break;
+                        }
+                    }
+                    first->choice = -1;
+                }
+            }
+        } while (false);
+        auto* shipAiPathNode_C2 = first->place.shipAiPathNode_C.get();
+        if (shipAiPathNode_C2 && first->choice == 1) {
+            first = shipAiPathNode_C2;
+        }
+        else {
+            auto* shipAiPathNode_82 = first->place.shipAiPathNode_8.get();
+            first = shipAiPathNode_82 && first->choice == -1 ? shipAiPathNode_82 : nullptr;
+        }
+    }
+    ShipAiPathNode* shipAiPathNode_C3{};
+    ShipAiPathNode* shipAiPathNode_C4{};
+    do {
+        exe::ShipAiPathNode_DecideDirection(first);
+        shipAiPathNode_C3 = first->place.shipAiPathNode_C.get();
+        if (!shipAiPathNode_C3 || first->choice != 1) {
+            shipAiPathNode_C3 = first->place.shipAiPathNode_8.get();
+            if (!shipAiPathNode_C3 || first->choice != -1) {
+                shipAiPathNode_C3 = nullptr;
+                shipAiPathNode_C4 = nullptr;
+                break;
+            }
+        }
+        if (!shipAiPathNode_C3) {
+            shipAiPathNode_C4 = nullptr;
+        }
+        else {
+            exe::ShipAiPathNode_DecideDirection(shipAiPathNode_C3);
+            shipAiPathNode_C4 = shipAiPathNode_C3->place.shipAiPathNode_C.get();
+            if (!shipAiPathNode_C4 || shipAiPathNode_C3->choice != 1) {
+                shipAiPathNode_C4 = shipAiPathNode_C3->place.shipAiPathNode_8.get();
+                if (!shipAiPathNode_C4 || shipAiPathNode_C3->choice != -1) shipAiPathNode_C4 = nullptr;
+            }
+        }
+    } while (false);
+    if (!shipAiPathNode_C4) {
+        object->field_20 = 1;
+        if (!shipAiPathNode_C3) {
+            object->field_8 = object->field_0;
+            object->field_C = object->field_4;
+            object->shipAiPathNode_1C.address = addressOf(shipAiPathNode_C3);
+            return;
+        }
+        shipAiPathNode_C4 = shipAiPathNode_C3;
+    }
+    else {
+        object->field_20 = 0;
+    }
+    auto* cornerRecord = shipAiPathNode_C3->cornerRecord.get();
+    if (!cornerRecord) cornerRecord = &shipAiPathNode_C3->place;
+    Object_38 local{};
+    local.field_0 = cornerRecord->field_0;
+    local.field_4 = cornerRecord->field_4;
+    Object_39 local2{};
+    if (shipAiPathNode_C3->cornerRecord) {
+        auto* child_3C = self->field_3C.get();
+        const float turnLimitAt = exe::UnitAiOrder_TurnLimitAt(advance(child_3C, child_3C->field_B40 * 84 + 2712), &local);
+        auto* object2 = &shipAiPathNode_C3->cornerRecord->field_10;
+        local2.field_8 = turnLimitAt * object2->field_0;
+        local2.field_C = turnLimitAt * object2->field_4;
+        local.field_0 = local2.field_8 + local.field_0;
+        local.field_4 = local2.field_C + local.field_4;
+    }
+    const float x_0 = local.field_0;
+    local2.field_0 = object->field_0;
+    local2.field_4 = object->field_4;
+    auto* object3 = &shipAiPathNode_C4->place;
+    Vector2f vector2f{};
+    vector2f.field_0 = x_0 - first->place.field_0;
+    const float x_4 = local.field_4;
+    vector2f.field_4 = x_4 - first->place.field_4;
+    local2.field_8 = object3->field_0 - x_0;
+    local2.field_C = object3->field_4 - x_4;
+    const float x3 = x_0 - local2.field_0;
+    const float x4 = x_4 - local2.field_4;
+    const float x5 = x3 * x3 + x4 * x4;
+    const float x6 = !(x5 > 1e-10) ? 0.0f : std::sqrt(x5);
+    const float x7 = exe::ShipClass_GetTurnRadius(self->field_3C->shipClass_538) * 1.5f;
+    float x8 = self->field_3C->field_9C8 * 0.75f;
+    const float x_02 = vector2f.field_0;
+    const float x_42 = vector2f.field_4;
+    const float x9 = x_02 * x_02 + x_42 * x_42;
+    const float x10 = !(x9 > 1e-10) ? 0.0f : std::sqrt(x9);
+    const float x_8 = local2.field_8;
+    const float x_C = local2.field_C;
+    const float x11 = x_8 * x_8 + x_C * x_C;
+    float x12 = !(x11 > 1e-10) ? 0.0f : std::sqrt(x11);
+    float x_14{};
+    s32 value{};
+    if ((shipAiPathNode_C3->place.shipAiPathNode_8 || shipAiPathNode_C3->place.shipAiPathNode_C) && !(1.0f > x12)) {
+        const float x_03 = local.field_0;
+        object->field_20 = 0;
+        object->field_10 = x_03;
+        const float x_04 = vector2f.field_0;
+        const float x13 = -x10;
+        object->field_14 = local.field_4;
+        const float x14 = x_04 / x13;
+        local2.field_10 = x14;
+        const float x15 = vector2f.field_4 / x13;
+        local2.field_14 = x15;
+        vector2f.field_0 = x14 + local2.field_8 / x12;
+        vector2f.field_4 = x15 + local2.field_C / x12;
+        const float lengthWithCutoff = exe::Vector2f_LengthWithCutoff(&vector2f);
+        if (1e-06f > lengthWithCutoff) {
+            float x_82{};
+            if (s8(shipAiPathNode_C3->side) >= 0) {
+                vector2f.field_0 = -0.0f - local2.field_C;
+                x_82 = local2.field_8;
+            }
+            else {
+                vector2f.field_0 = local2.field_C;
+                x_82 = -0.0f - local2.field_8;
+            }
+            vector2f.field_4 = x_82;
+        }
+        else {
+            x12 = lengthWithCutoff;
+        }
+        float x_05{};
+        float x_43{};
+        do {
+            const s32 value_20 = object->field_20;
+            vector2f.field_0 /= x12;
+            vector2f.field_4 /= x12;
+            x_43 = vector2f.field_4;
+            x_05 = vector2f.field_0;
+            if (value_20 == 0) {
+                local2.field_18.centre = -local2.field_C;
+                const float centre = local2.field_18.centre;
+                const float x_83 = local2.field_8;
+                const float x16 = (local2.field_4 - shipAiPathNode_C3->place.field_4) * x_83 + (local2.field_0 - shipAiPathNode_C3->place.field_0) * centre;
+                if (-1.0f > x16 * (x_83 * x_43 + centre * x_05)) {
+                    value = 1;
+                    break;
+                }
+            }
+            value = 0;
+        } while (false);
+        vector2f.field_0 = x_05 * x7;
+        local2.field_20 = x7;
+        vector2f.field_4 = x_43 * x7;
+        local2.field_8 = local.field_0 + vector2f.field_0;
+        local2.field_C = local.field_4 + vector2f.field_4;
+        const float x_84 = local2.field_8;
+        local2.field_10 = x_84;
+        const float x_C2 = local2.field_C;
+        local2.field_14 = x_C2;
+        self->field_64 = x_C2;
+        self->field_60 = x_84;
+        self->field_4C = x7;
+        local2.field_18.centre = x_84;
+        local2.field_1C = x_C2;
+        exe::Circle2f_TangentPointPair(&local2.field_18, &local2, &local2.field_10, &vector2f);
+        if (s8(shipAiPathNode_C3->side) < 0) {
+            local2.field_10 = vector2f.field_0;
+            local2.field_14 = vector2f.field_4;
+        }
+        local2.field_8 = local2.field_10 - local2.field_0;
+        x_14 = local2.field_14;
+    }
+    else {
+        const float x_06 = local.field_0;
+        object->field_20 = 1;
+        local2.field_8 = x_06 - local2.field_0;
+        x_14 = local.field_4;
+        value = 0;
+    }
+    auto* shipAiPathNode_83 = shipAiPathNode_C3->place.shipAiPathNode_8.get();
+    local2.field_C = x_14 - local2.field_4;
+    vector2f.field_0 = local2.field_8;
+    vector2f.field_4 = local2.field_C;
+    if (!shipAiPathNode_83 && !shipAiPathNode_C3->place.shipAiPathNode_C) {
+        if (x8 > x6) x8 = x6;
+    }
+    else if (x7 > x6 || u8(value) != 0) {
+        auto* singleton = exe::AvoidZoneManager_GetSingleton(0);
+        if (!exe::AvoidZoneManager_SegmentHitPoint(singleton, self->field_38, &local2, object3, &local2.field_10)) ++self->value2c4;
+    }
+    if (object->field_20 == 0) {
+        const s32 side = shipAiPathNode_C3->side;
+        auto* shipAiPathNode = s8(side) <= 0 ? pointer<ShipAiPathNode>(u8(side) != 0) : pointer<ShipAiPathNode>(0x2);
+        object->shipAiPathNode_1C.address = addressOf(shipAiPathNode);
+        object->field_18.address = shipAiPathNode_C3->cornerRecord.address;
+    }
+    const float x_07 = vector2f.field_0;
+    const float x_44 = vector2f.field_4;
+    const float x17 = x_07 * x_07 + x_44 * x_44;
+    float x18 = !(x17 > 1e-10) ? 0.0f : std::sqrt(x17);
+    if (0.1f > x18) x18 = 0.1f;
+    if (x6 > x8) x8 = x6;
+    const float x19 = x8 / x18;
+    vector2f.field_0 = x19 * vector2f.field_0;
+    vector2f.field_4 = x19 * vector2f.field_4;
+    vector2f.field_0 += local2.field_0;
+    vector2f.field_4 += local2.field_4;
+    const float x_08 = vector2f.field_0;
+    self->field_50 = x_08;
+    const float x_45 = vector2f.field_4;
+    self->field_54 = x_45;
+    object->field_C = x_45;
+    object->field_8 = x_08;
+}
+

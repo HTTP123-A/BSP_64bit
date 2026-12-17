@@ -6,12 +6,13 @@
 #include <cstdint>
 #include <cstring>
 #include "../../../shared/ipc/lift_counter.h"
+#include "../../../shared/low32.h"
 namespace b8 {
 using u8 = uint8_t; using u16 = uint16_t; using u32 = uint32_t; using i32 = int32_t; using i16 = int16_t; using i64 = int64_t; using u64 = uint64_t;
 template <class T = u32> inline T& M(u32 a) { return *reinterpret_cast<T*>(a); }          // exe / heap memory at address a
 inline float& F(u32 a) { return M<float>(a); }
 inline u8& B(u32 a) { return M<u8>(a); }
-inline u32 A(const void* p) { return reinterpret_cast<u32>(p); }                          // address of a local, to hand it to the exe
+inline u32 A(const void* p) { return x32::low32(p); }                                    // address of a local (stack: below 4 GB), to hand it to the exe
 // calls into the exe. Argument count and types must be the exe's (ret N / add esp)
 template <class R = u32, class... X> inline R This(u32 va, u32 self, X... x) { return x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, R(u32, X...)>>(va)(self, x...); }
 template <class R = u32, class... X> inline R Cdecl(u32 va, X... x) { return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, R(X...)>>(va)(x...); }
@@ -30,9 +31,12 @@ struct Str {
     ~Str() { if (p) PoolReturn(p, len + 1); }
 };
 // one row = one hooked function. keepEdx = false only if the function returns something in EDX
-struct Row { u32 va; u8 n; u8 bytes[12]; const void* entry; volatile long* calls; const char* name; };
+// the hooked entry: a plain function pointer type (a function pointer is no object pointer; B8_ENTRY casts between function types only)
+using Entry = void (*)();
+struct Row { u32 va; u8 n; u8 bytes[12]; Entry entry; volatile long* calls; const char* name; };
 struct Table { const Row* rows; int n; };
 extern const Table kEntryRows, kPortedRows, kPatchedRows, kFixedRows, kEntryRows2, kJobRows;
 }
+#define B8_ENTRY(f) reinterpret_cast<::b8::Entry>(&f)
 #define B8_FN(name) static volatile long n_##name = 0                // call counter of one function
 #define B8_IN(name) ::lift_bridge::Count(&n_##name)

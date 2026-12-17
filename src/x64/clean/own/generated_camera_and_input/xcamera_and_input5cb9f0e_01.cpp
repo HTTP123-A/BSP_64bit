@@ -21,21 +21,6 @@ void MovCam_SetAngularSpeedLimit(MovCam* self, float x1) {
     self->field_50 = x1 / x_44;
 }
 
-// 5CD070
-// to polish: 6 places without a name
-VehicleCameraRow* VehicleCameraRow_CopyConstruct(VehicleCameraRow* self, String* string) {
-    self->field_0 = 0;
-    self->field_4 = 0;
-    as<String>(self)->assign(*string);
-    std::memcpy(&self->field_8, advance(string, 8), 64u);
-    self->field_48 = at<s32>(string, 72);
-    self->field_4C = at<s32>(string, 76);
-    self->field_50 = at<s32>(string, 80);
-    self->field_54 = at<s32>(string, 84);
-    self->field_58 = at<u8>(string, 88);
-    return self;
-}
-
 // 5CD0F0
 void MovCam_SpectateUnit(MovCam* self, s32 arg1) {
     exe::FrontEndManager_PushInterfaceRequest(g_E198C4, 43, arg1);
@@ -154,7 +139,6 @@ void enter_5CD820(Cpu& c) { enterPrivate(c, 1, [&] { return VehicleCameraArray_A
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_MovCam_SetLinearSpeedLimit), "auto_camera_and_input", "MovCam_SetLinearSpeedLimit", GAME_MEMBER(MovCam_SetLinearSpeedLimit)},
     {EXE_ROW(fn::other::BSP_MovCam_SetAngularSpeedLimit), "auto_camera_and_input", "MovCam_SetAngularSpeedLimit", GAME_MEMBER(MovCam_SetAngularSpeedLimit)},
-    {EXE_ROW(fn::camera::BSP_VehicleCameraRow_CopyConstruct), "auto_camera_and_input", "VehicleCameraRow_CopyConstruct", GAME_MEMBER(VehicleCameraRow_CopyConstruct)},
     {EXE_ROW(fn::other::BSP_MovCam_SpectateUnit), "auto_camera_and_input", "MovCam_SpectateUnit", GAME_MEMBER(MovCam_SpectateUnit)},
     {EXE_ROW(fn::movCam::ensureTarget), "auto_camera_and_input", "MovCam_EnsureTarget", GAME_MEMBER(MovCam_EnsureTarget)},
     {EXE_ROW(fn::camera::BSP_VehicleCameraArray_ReserveCapacity), "auto_camera_and_input", "VehicleCameraArray_ReserveCapacity", GAME_MEMBER(VehicleCameraArray_ReserveCapacity)},
@@ -165,7 +149,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_Game_InputDeadlineCallback), "auto_camera_and_input", "Game_InputDeadlineCallback", GAME_STDCALL(Game_InputDeadlineCallback)},
     {EXE_ROW(fn::camera::BSP_NativeInputModifierVector_Reserve), "auto_camera_and_input", "NativeInputModifierVector_Reserve", GAME_MEMBER(NativeInputModifierVector_Reserve)},
 };
-extern "C" const x32::Fn k3a_005CD070 = GAME_MEMBER(VehicleCameraRow_CopyConstruct); extern "C" void k3_005CD070(x32::Cpu& c) { k3a_005CD070(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CD260 = GAME_MEMBER(VehicleCameraArray_ReserveCapacity); extern "C" void k3_005CD260(x32::Cpu& c) { k3a_005CD260(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CD0F0 = GAME_MEMBER(MovCam_SpectateUnit); extern "C" void k3_005CD0F0(x32::Cpu& c) { k3a_005CD0F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CD160 = GAME_MEMBER(MovCam_EnsureTarget); extern "C" void k3_005CD160(x32::Cpu& c) { k3a_005CD160(c); }   // K3 direct target

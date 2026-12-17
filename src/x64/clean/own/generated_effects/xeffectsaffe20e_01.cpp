@@ -1,6 +1,7 @@
 // xeffectsaffe20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsaffe20e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsaffe20e {
@@ -18,23 +19,75 @@ float ParticlePolynomial_QuadraticRoots(ParticlePolynomial* self, float* to, flo
 }
 
 // B05210
-// to polish: 11 places without a name
-void particle_group_collect_percentages(BSP* self, NamedPointerListArray* namedPointerListArray) {
-    struct { String part; u8 rest[4]; } string_{};
-    String& string = string_.part;
-    for (s32 i = 0; i < self->field_1C; ++i) {
-        auto* particles = self->particles.get();
-        auto* count = self->count.get();
-        const s32 value = at<u16>(particles, i * 8) * 108;
-        const s32 value2 = at<u16>(particles, i * 8) * 108;
-        const float x = at<float>(count, value + 64) / at<float>(count, value + 68) * 1e+02f;
-        at<float>(&string, 8) = x;
-        String* string2 = pointer<String>(at<s32>(count, value2 + 100) + 8);
-        string.length = 0;
-        string.characters.address = 0;
-        string.assign(*string2);
-        exe::NamedPointerListArray_AddUnderName(namedPointerListArray, string.length, string.characters, at<s32>(&string, 8));
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_B05210(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const Fpu fpu{c};
+    bool zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
+    word4 = ecx;
+    word8 = ebx;
+    wordC = ebp;
+    ebx = ecx;
+    ebp = 0;
+    { const u32 left = memory<u32>(ebx + 0x1C), right = ebp, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
+    word10 = esi;
+    word14 = edi;
+    if (less || zero) goto atB052B4;
+atB05222:
+    eax = memory<u32>(ebx + 0xC);
+    edx = memory<u16>(eax + ebp * 8);
+    ecx = memory<u32>(ebx + 0x14);
+    eax = eax + ebp * 8;
+    eax = memory<u16>(eax);
+    eax = u16(eax);
+    eax = eax * 0x6Cu;
+    fpu.push(memory<float>(eax + ecx + 0x40));
+    fpu[0] = fpu.div(fpu[0], memory<float>(eax + ecx + 0x44));
+    eax += ecx;
+    edx = u16(edx);
+    edi = (entry - 0x20);
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A220));
+    edx = edx * 0x6Cu;
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    part<float>(word18, 0) = float(fpu.pop());
+    esi = memory<u32>(edx + ecx + 0x64);
+    esi += 8;
+    { const u32 left = edi, right = esi, result = u32(left - right); zero = result == 0; }
+    word4 = (entry - 0x20);
+    memory<u32>(edi) = 0;
+    memory<u32>(edi + 4) = 0;
+    if (zero) goto atB0529F;
+    eax = memory<u32>(esi);
+    word24 = 1;
+    word28 = eax;
+    ecx = edi;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::effects::BSP_particle_group_collect_percentages_00b05210 + 0x77);  // NativeString_Resize
+    if (memory<u32>(esi) == 0) goto atB0529F;
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(esi + 4);
+    eax = memory<u32>(edi + 4);
+    word24 = ecx;
+    word28 = edx;
+    word2C = eax;
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::effects::BSP_particle_group_collect_percentages_00b05210 + 0x8C);  // _memcpy
+atB0529F:
+    ecx = arg1;
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_NamedPointerListArray_AddUnderName, game::exe::fn::effects::BSP_particle_group_collect_percentages_00b05210 + 0x98);  // NamedPointerListArray_AddUnderName
+    ebp += 1;
+    if (s32(ebp) < s32(memory<u32>(ebx + 0x1C))) goto atB05222;
+atB052B4:
+    edi = word14;
+    esi = word10;
+    ebp = wordC;
+    ebx = word8;
+    ecx = word4;
+    c.esp = entry + 8; return;
 }
 
 // B05550
@@ -202,7 +255,7 @@ void MaterialEffectBase_ReleaseOwners(MaterialEffectBase* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::ParticlePolynomial_QuadraticRoots), "auto_effects", "ParticlePolynomial_QuadraticRoots", GAME_REGISTERS(ParticlePolynomial_QuadraticRoots)},
-    {EXE_ROW(fn::effects::BSP_particle_group_collect_percentages_00b05210), "auto_effects", "particle_group_collect_percentages", GAME_MEMBER(particle_group_collect_percentages)},
+    {EXE_ROW(fn::effects::BSP_particle_group_collect_percentages_00b05210), "auto_effects", "particle_group_collect_percentages", enter_B05210},
     {EXE_ROW(fn::effects::ParticleContainer_BuildGeometry), "auto_effects", "ParticleContainer_BuildGeometry", GAME_MEMBER(ParticleContainer_BuildGeometry)},
     {EXE_ROW(fn::render::BSP_RenderService_SetLensEffect), "auto_effects", "RenderService_SetLensEffect", GAME_MEMBER(RenderService_SetLensEffect)},
     {EXE_ROW(fn::render::BSP_RenderService_SetFilmEffect), "auto_effects", "RenderService_SetFilmEffect", GAME_MEMBER(RenderService_SetFilmEffect)},
@@ -214,7 +267,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_MaterialEffect_RetainFinalizedPass), "auto_effects", "MaterialEffect_RetainFinalizedPass", GAME_MEMBER(MaterialEffect_RetainFinalizedPass)},
     {EXE_ROW(fn::render::BSP_MaterialEffectBase_ReleaseOwners), "auto_effects", "MaterialEffectBase_ReleaseOwners", GAME_MEMBER(MaterialEffectBase_ReleaseOwners)},
 };
-extern "C" const x32::Fn k3a_00B05210 = GAME_MEMBER(particle_group_collect_percentages); extern "C" void k3_00B05210(x32::Cpu& c) { k3a_00B05210(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B05210 = enter_B05210; extern "C" void k3_00B05210(x32::Cpu& c) { k3a_00B05210(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0F5E0 = GAME_MEMBER(RenderEffectBase_Destroy_D5E140); extern "C" void k3_00B0F5E0(x32::Cpu& c) { k3a_00B0F5E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B17DD0 = GAME_MEMBER(MaterialEffect_RetainFinalizedPass); extern "C" void k3_00B17DD0(x32::Cpu& c) { k3a_00B17DD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B187A0 = GAME_MEMBER(MaterialEffectBase_ReleaseOwners); extern "C" void k3_00B187A0(x32::Cpu& c) { k3a_00B187A0(c); }   // K3 direct target

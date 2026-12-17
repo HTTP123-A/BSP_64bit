@@ -1,6 +1,7 @@
 // xships6bd7a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships6bd7a0e_calls.h"
+#include "../auto/plain_support.h"
 
 namespace game::xships6bd7a0e {
 namespace {
@@ -118,14 +119,58 @@ MotherShipSite* MotherShipSite_Construct(MotherShipSite* self, Object_9* mothers
 }
 
 // 6D07B0
-void MotherShipSite_ReadState(MotherShipSite* self, SaveReader* saveReader) {
-    exe::AirOpsSite_ReadState(self, saveReader);
-    callVirtual(saveReader, 4, {0, kText_loadDelay, 2, &self->field_9C});
-    exe::SaveReader_ReadObserverRef(saveReader, &self->field_A0, 0, kText_justLiftedUpID);
-    Object_16 local{};
-    exe::ArchiveReaderRef_Open(saveReader, &local, 0, kText_elevator);
-    exe::ElevatorPlatform_ReadState(&self->field_44, local.field_0, local.field_4, local.field_8);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_6D07B0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    push(c, esi);
+    push(c, edi);
+    edi = memory<u32>(esp + 0xC);
+    push(c, edi);
+    esi = ecx;
+    enter(c, esp, game::exe::fn::other::BSP_AirOpsSite_ReadState, game::exe::fn::ships::MotherShipSite_ReadState + 0xE);  // AirOpsSite_ReadState
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 2;
+    memory<u32>(esp + 0x14) = esp;
+    ecx = esi + 0x9C;
+    memory<u32>(eax + 4) = ecx;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::loadDelay;  // "loadDelay"
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx + 0x10);
+    ecx = edi;
+    memory<u32>(esp + 0x1C) = esp;
+    enter(c, esp, eax, game::exe::fn::ships::MotherShipSite_ReadState + 0x45);
+    esp -= 8;
+    eax = esp;
+    edx = esi + 0xA0;
+    ecx = edi;
+    memory<u32>(esp + 0x14) = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::justLiftedUpID;  // "justLiftedUpID"
+    enter(c, esp, game::exe::fn::other::BSP_SaveReader_ReadObserverRef, game::exe::fn::ships::MotherShipSite_ReadState + 0x68);  // SaveReader_ReadObserverRef
+    esp -= 0xCu;
+    ecx = esp;
+    memory<u32>(esp + 0x18) = esp;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(esp + 0x20) = esp;
+    push(c, ecx);
+    ecx = edi;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::elevator;  // "elevator"
+    enter(c, esp, game::exe::fn::files::BSP_ArchiveReaderRef_Open, game::exe::fn::ships::MotherShipSite_ReadState + 0x8F);  // ArchiveReaderRef_Open
+    ecx = esi + 0x44;
+    enter(c, esp, game::exe::fn::other::BSP_ElevatorPlatform_ReadState, game::exe::fn::ships::MotherShipSite_ReadState + 0x97);  // ElevatorPlatform_ReadState
+    edi = pop(c);
+    esi = pop(c);
+    c.esp = esp + 8; return;
 }
+
 
 // 6D0850
 void MotherShipSite_WriteState(MotherShipSite* self, SaveWriter* saveWriter) {
@@ -143,7 +188,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ships::LandingSlotMessage_IsValid), "auto_ships", "LandingSlotMessage_IsValid", GAME_MEMBER(LandingSlotMessage_IsValid)},
     {EXE_ROW(fn::ships::MotherShipStepForwarder), "auto_ships", "MotherShipStepForwarder", GAME_MEMBER(MotherShipStepForwarder)},
     {EXE_ROW(fn::deck::construct), "auto_ships", "MotherShipSite_Construct", GAME_MEMBER(MotherShipSite_Construct)},
-    {EXE_ROW(fn::ships::MotherShipSite_ReadState), "auto_ships", "MotherShipSite_ReadState", GAME_MEMBER(MotherShipSite_ReadState)},
+    {EXE_ROW(fn::ships::MotherShipSite_ReadState), "auto_ships", "MotherShipSite_ReadState", enter_6D07B0},
     {EXE_ROW(fn::ships::MotherShipSite_WriteState), "auto_ships", "MotherShipSite_WriteState", GAME_MEMBER(MotherShipSite_WriteState)},
 };
 const bool installed = install(rows);

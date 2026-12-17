@@ -1,0 +1,105 @@
+// B540B0
+// to polish: 7 places without a name
+void DepthDownscalePass_Initialize(DepthDownscalePass* self, ShadowTextureHolder* shadowTextureHolder, s32 arg2, s32 arg3, s32 arg4) {
+    auto* allocate2 = as<PostEffect20h>(allocate(32u));
+    struct { String part; u8 rest[16]; } string_{};
+    String& string = string_.part;
+    string.length = addressOf(allocate2);
+    RenderChild* construct{};
+    u32 value{};
+    if (!allocate2) {
+        value = 0u;
+        construct = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(advance(&string, 8), kText_downscale_depth_mshd);
+        construct = exe::PostEffect20h_Construct(allocate2, advance(&string, 8), 3, 0);
+        value = 1u;
+    }
+    self->renderChild_8.address = addressOf(construct);
+    if (value & 1) advance(&string, 8)->destroy();
+    const s32 value2 = arg2 * 2;
+    float x = float(value2);
+    if (value2 < 0) x += 4.2949673e+09f;
+    const s32 value3 = arg3 * 2;
+    at<float>(&string, 8) = 0.5f / x;
+    float x2 = float(value3);
+    if (value3 < 0) x2 += 4.2949673e+09f;
+    auto* object = &self->field_10;
+    object->field_8 = 0.0f;
+    object->field_C = 0.0f;
+    string.length = 0;
+    string.characters.address = 0;
+    at<float>(&string, 12) = 0.5f / x2;
+    object->field_0 = at<float>(&string, 8);
+    object->field_4 = at<float>(&string, 12);
+    exe::NativeString_Resize(&string, 14, 1);
+    auto* characters = string.characters.get();
+    if (characters) std::memcpy(characters, pointer<void>(kText_cSampleOffsets), u32(string.length + 1));
+    exe::Material_RegisterFloat4ArrayParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, object, 1);
+    string.destroy();
+    auto* texture = exe::ShadowTextureHolder_GetTexture(shadowTextureHolder);
+    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 0, texture);
+    auto* allocate3 = as<RenderTextureSurfaceOwner>(allocate(24u));
+    RenderTextureSurfaceOwner* result{};
+    if (!allocate3) {
+        result = nullptr;
+    }
+    else {
+        result = exe::RenderTextureSurfaceOwner_Construct_D61EB8(allocate3, arg2, arg3, arg4, 0, 0, 0);
+    }
+    self->renderTextureSurfaceOwner_C.address = addressOf(result);
+    const s32 primarySurface = exe::RenderTextureSurfaceOwner_GetPrimarySurface(result);
+    exe::PostEffect_SetColor0Surface(self->renderChild_8, primarySurface);
+}
+
+// B54940
+// to polish: 6 places without a name
+void BrightPass_Initialize_D5E1B4(BrightPass* self, ShadowTextureHolder* shadowTextureHolder, s32 arg2, s32 arg3, s32 arg4) {
+    auto* allocate2 = as<PostEffect20h>(allocate(32u));
+    struct { String part; u8 rest[16]; } string_{};
+    String& string = string_.part;
+    string.length = addressOf(allocate2);
+    RenderChild* construct{};
+    u32 value{};
+    if (!allocate2) {
+        value = 0u;
+        construct = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(advance(&string, 16), kText_brightpassfilter_mshd);
+        construct = exe::PostEffect20h_Construct(allocate2, advance(&string, 16), 3, 0);
+        value = 1u;
+    }
+    self->renderChild_8.address = addressOf(construct);
+    if (value & 1) advance(&string, 16)->destroy();
+    string.construct(pointer<char>(kText_cBrightPassTreshold));
+    exe::Material_RegisterFloatParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, &self->field_210);
+    string.destroy();
+    string.construct(pointer<char>(kText_cBrightPassOffset));
+    exe::Material_RegisterFloatParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, &self->field_214);
+    string.destroy();
+    string.construct(pointer<char>(kText_cMiddleGray));
+    exe::Material_RegisterFloatParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, &self->field_218);
+    string.destroy();
+    string.construct(pointer<char>(kText_cMinLuminance));
+    exe::Material_RegisterFloatParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, &self->field_21C);
+    string.destroy();
+    advance(&string, 8)->construct(pointer<char>(kText_cMaxLuminance));
+    exe::Material_RegisterFloatParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), advance(&string, 8), &self->field_220);
+    advance(&string, 8)->destroy();
+    auto* texture = exe::ShadowTextureHolder_GetTexture(shadowTextureHolder);
+    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 0, texture);
+    auto* allocate3 = as<RenderTextureSurfaceOwner>(allocate(24u));
+    RenderTextureSurfaceOwner* result{};
+    if (!allocate3) {
+        result = nullptr;
+    }
+    else {
+        result = exe::RenderTextureSurfaceOwner_Construct_D61EB8(allocate3, arg2, arg3, arg4, 0, 0, 0);
+    }
+    self->renderTextureSurfaceOwner_C.address = addressOf(result);
+    const s32 primarySurface = exe::RenderTextureSurfaceOwner_GetPrimarySurface(result);
+    exe::PostEffect_SetColor0Surface(self->renderChild_8, primarySurface);
+}
+

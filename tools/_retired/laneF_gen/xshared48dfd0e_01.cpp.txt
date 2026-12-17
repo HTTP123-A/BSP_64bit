@@ -1,0 +1,23 @@
+// 49E150
+s32 function_49E150(Object_12* self, s32 arg1, Object_12* object, s32 arg3, s32 arg4, s32 arg5) {
+    Object_38& local2 = argumentObject<Object_38>(2);
+    const s32 value_8 = self->field_8;
+    const s32 value_4 = local2.field_4;
+    const s32 value_C = local2.field_C;
+    const s32 value_82 = local2.field_8;
+    auto* child_0 = local2.field_0.get();
+    const s32 value = (value_4 - value_8 >> 2) * 32 + value_82;
+    Object_37 local{};
+    local.field_0.address = 0;
+    local.field_4 = value_4;
+    local.field_8 = value_82;
+    local.field_0.address = addressOf(child_0);
+    exe::function_49CC50(self, local.field_0, local.field_4, local.field_8, 1, value_C);
+    const s32 value_83 = self->field_8;
+    local2.field_4 = value_83;
+    local2.field_8 = 0;
+    local2.field_0.address = addressOf(self);
+    exe::STL_CheckedBitIterator_CopyAdvance(&local2, arg1, value);
+    return arg1;
+}
+

@@ -65,9 +65,16 @@ inline float SinD(double a) { float r; __asm { fld a
                                                fsin
                                                fstp r } return r; }
 #else
+#ifndef BSP_X87T_ABI   // the bytes read their arguments from rcx, rdx, r8, r9 (Windows x64); g++ (the Linux host) calls them the same way
+#if defined(__GNUC__)
+#define BSP_X87T_ABI __attribute__((ms_abi))
+#else
+#define BSP_X87T_ABI
+#endif
+#endif
 //                                                        fld qword [rcx]  fsin  fstp dword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kSinD[] = {0xDD, 0x01, 0xD9, 0xFE, 0xD9, 0x1A, 0xC3, 0xCC};
-inline float SinD(double a) { float r; reinterpret_cast<void (*)(const double*, float*)>(reinterpret_cast<uintptr_t>(kSinD))(&a, &r); return r; }
+inline float SinD(double a) { float r; reinterpret_cast<void (BSP_X87T_ABI *)(const double*, float*)>(reinterpret_cast<uintptr_t>(kSinD))(&a, &r); return r; }
 #endif
 inline float AbsBits(float x) { uint32_t u; memcpy(&u, &x, 4); u &= 0x7FFFFFFFu; memcpy(&x, &u, 4); return x; }
 

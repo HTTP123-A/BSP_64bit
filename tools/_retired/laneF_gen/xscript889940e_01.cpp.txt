@@ -1,0 +1,38 @@
+// 88A810
+LuaObject* LuaObject_ReadCommandTarget(LuaObject* self, LuaObject* luaObject) {
+    LuaObject luaObject3{};
+    exe::LuaObject_GetByLiteral(luaObject, &luaObject3, kText_ID);
+    LuaObject luaObject2{};
+    Object_5* fromLuaTable{};
+    if (!exe::LuaObject_IsNil(&luaObject3)) {
+        fromLuaTable = exe::ObjectHandle_FromLuaTable(luaObject);
+        self->index = g_F87574;
+        self->accuracy20percentRange = g_F87578;
+        self->tracked = g_F8757C;
+        self->words = 0;
+        self->kind.address = addressOf(fromLuaTable);
+        if (fromLuaTable) {
+            part<u8>(self->words, 0) = 1;
+            fromLuaTable = pointer<Object_5>(fromLuaTable->field_174);
+            self->field_2 = addressOf(fromLuaTable);
+            self->owned = 0.0f;
+            exe::LuaObject_Destruct(&luaObject3, fromLuaTable);
+            return self;
+        }
+    }
+    else {
+        fromLuaTable = exe::LuaObject_ReadVector3(&luaObject2, luaObject);
+        self->words = 0;
+        part<u8>(self->words, 1) = 1;
+        self->index = fromLuaTable->field_0;
+        self->accuracy20percentRange = fromLuaTable->field_4;
+        self->tracked = fromLuaTable->field_8;
+        self->kind.address = 0;
+    }
+    self->field_2 = 0;
+    part<u8>(self->words, 0) = 0;
+    self->owned = 0.0f;
+    exe::LuaObject_Destruct(&luaObject3, fromLuaTable);
+    return self;
+}
+

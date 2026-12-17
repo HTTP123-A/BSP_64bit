@@ -14,6 +14,7 @@
 #define NOMINMAX
 #include <windows.h>
 namespace x32 {
+void k3_hooked(Fn direct, u32 va, Cpu& c);   // own/shared/k3_direct.cpp (namespace scope: a block-scope declaration links as ::k3_hooked under MSVC, 17.12 B10.66 LNK2019)
 bool k3_counting = false;                                                 // own/shared/k3_direct.h: direct C++ -> C++ calls (K3) count with k3_count() while this counts
 Rep* rep_list(); bool rep_on(const char* module, u32 va);
 namespace {
@@ -53,6 +54,7 @@ void count_calls_install() {
     }
     for (u32 i = 0; i < (u32)g_counted.size(); ++i) g_index.push_back({g_counted[i], i});
     std::sort(g_index.begin(), g_index.end()); k3_counting = !g_counted.empty();
+    { extern void (*k3_hook)(Fn, u32, Cpu&); if (k3_counting) k3_hook = k3_hooked; }   // direct C++ -> C++ calls (K3) count too (own/shared/k3_direct.cpp)
     quit_add("count of calls", write_calls); glog("count of calls: %zu functions", g_counted.size());
 }
 }

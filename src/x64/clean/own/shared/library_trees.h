@@ -154,13 +154,16 @@ template <int COLOUR, class COPY> TreeNode* makeNode(TreeObject*, TreeNode* left
     reinterpret_cast<u8*>(node)[COLOUR + 1] = 0;
     return node;
 }
+// the library's _Copy (4962C0): the answer starts as the end node and becomes the first new node only while the end node is marked as end
 template <int COLOUR, u32 MAKE_NODE> TreeNode* copyBranch(TreeObject* tree, TreeNode* from, TreeNode* parent) {
     TreeNode* end = tree->end.get();
-    if (isEnd<COLOUR>(from)) return end;
+    TreeNode* root = end;
+    if (isEnd<COLOUR>(from)) return root;
     auto* node = call<TreeNode*>(MAKE_NODE, tree, {end, parent, end, elementOf<u8>(from), isBlack<COLOUR>(from)});
+    if (isEnd<COLOUR>(root)) root = node;
     setRef(node->left, copyBranch<COLOUR, MAKE_NODE>(tree, from->left.get(), node));
     setRef(node->right, copyBranch<COLOUR, MAKE_NODE>(tree, from->right.get(), node));
-    return node;
+    return root;
 }
 template <int COLOUR, u32 COPY_BRANCH> void copyInto(TreeObject* tree, const TreeObject* from) {                           // tree is empty
     TreeNode* end = tree->end.get();

@@ -1,0 +1,267 @@
+// 50FC30
+s32 AwardTable_FindRecord(AwardTable* self, s32 arg1) {
+    s32 result = exe::function_4FBAD0(self, arg1);
+    u32 local[2]{};
+    struct { AwardRecord part; u8 rest[84]; } awardRecord_{};
+    AwardRecord& awardRecord = awardRecord_.part;
+    if (result == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, result + 12)) {
+        auto* result2 = exe::function_50E1C0(self, local, self, result, exe::AwardTable_ConstructStringRecordPair(&awardRecord.field_54, arg1, exe::AwardRecord_Construct(&awardRecord)));
+        self = result2->awardTable_0.get();
+        result = result2->field_4;
+        exe::AwardRecord_Destroy(&awardRecord.field_54);
+        exe::AwardRecord_DestroyActualStorage(&awardRecord);
+    }
+    return result + 20;
+}
+
+// 515050
+// to polish: block left with break, long
+void TacticalLibraryScreen_UpdateTutorialMovie(TacticalLibraryScreen* self, float x1) {
+    const s32 value_448 = self->field_448;
+    if (value_448 != 0) {
+        const s32 value = (self->field_44C - value_448) / 108;
+        if (value != 0) {
+            const float x = float(self->field_434.field_0);
+            const float x_438 = self->field_438;
+            if (x != x_438) {
+                float x2 = x - x_438;
+                if (!(x2 > 0.0f)) x2 = -0.0f - x2;
+                if (!(0.002f > x2)) {
+                    struct { Object_32 part; u8 rest[8]; } local_{};
+                    Object_32& local = local_.part;
+                    s32 value2{};
+                    do {
+                        const float x3 = (x - x_438) * x1;
+                        const float x4 = x_438 + x3 + x3;
+                        self->field_438 = x4;
+                        value2 = bitsOf(x4 - float(s32(x4)));
+                        exe::TacticalLibraryScreen_RefreshEntryDetail(self);
+                        const float x_43C = self->field_43C;
+                        const float x5 = self->field_440 - x_43C * floatOf(value2);
+                        exe::GuiWidget_SetLocalX(self->guiWidget_508, x5 - x_43C);
+                        exe::GuiWidget_SetLocalX(self->guiWidget_50C, x5);
+                        exe::GuiWidget_SetLocalX(self->guiWidget_510, x5 + self->field_43C);
+                        const float x6 = floatOf(value2);
+                        if (x6 > 0.5f) {
+                            auto* guiWidget_508 = self->guiWidget_508.get();
+                            local.field_0 = bitsOf(0.5f);
+                            local.field_4 = 0.5f;
+                            callVirtual(guiWidget_508, 18 /* SetScale */, {&local});
+                            auto* guiWidget_50C = self->guiWidget_50C.get();
+                            local.field_0 = bitsOf(0.5f);
+                            local.field_4 = 0.5f;
+                            callVirtual(guiWidget_50C, 18 /* SetScale */, {&local});
+                            auto* guiWidget_510 = self->guiWidget_510.get();
+                            const float x7 = floatOf(value2);
+                            local.field_0 = bitsOf(x7);
+                            local.field_4 = x7;
+                            callVirtual(guiWidget_510, 18 /* SetScale */, {&local});
+                        }
+                        else {
+                            float x8{};
+                            if (0.5f > x6 && x6 > 0.0f) {
+                                exe::GuiWidget_SetUniformScale(self->guiWidget_508, 0.5f);
+                                x8 = 1.0f - floatOf(value2);
+                            }
+                            else {
+                                if (x6 > -0.5f && 0.0f > x6) break;
+                                exe::GuiWidget_SetUniformScale(self->guiWidget_508, 0.5f);
+                                x8 = 1.0f;
+                            }
+                            exe::GuiWidget_SetUniformScale(self->guiWidget_50C, x8);
+                            exe::GuiWidget_SetUniformScale(self->guiWidget_510, 0.5f);
+                        }
+                    } while (false);
+                    callVirtual(self->guiText_A8.get(), 13 /* SetVisible */, {1});
+                    Vec3 place{};
+                    Vec3 place2{};
+                    Vec3 place3{};
+                    if (self->guiWidget_508 && self->guiWidget_50C && self->guiWidget_510 && self->view == 8) {
+                        exe::NativeString_Assign(&local.field_10, kText_keret_Framebox);
+                        const s32 childByName = exe::GuiWidget_FindChildByName(self->guiWidget_508, &local.field_10, 1);
+                        exe::NativeString_DestroyStorage(&local.field_10);
+                        exe::NativeString_Assign(&local.field_18, kText_keret_Framebox);
+                        const s32 childByName2 = exe::GuiWidget_FindChildByName(self->guiWidget_50C, &local.field_18, 1);
+                        exe::NativeString_DestroyStorage(&local.field_18);
+                        exe::NativeString_Assign(&local.field_20, kText_keret_Framebox);
+                        local.field_0 = exe::GuiWidget_FindChildByName(self->guiWidget_510, &local.field_20, 1);
+                        exe::NativeString_DestroyStorage(&local.field_20);
+                        exe::NativeString_Assign(&local.field_28, kText_icon_big_BG_Icon);
+                        const s32 childByName3 = exe::GuiWidget_FindChildByName(self->guiWidget_508, &local.field_28, 0);
+                        exe::NativeString_DestroyStorage(&local.field_28);
+                        exe::NativeString_Assign(&local.field_30, kText_icon_big_BG_Icon);
+                        const s32 childByName4 = exe::GuiWidget_FindChildByName(self->guiWidget_50C, &local.field_30, 0);
+                        exe::NativeString_DestroyStorage(&local.field_30);
+                        exe::NativeString_Assign(&local.field_38, kText_icon_big_BG_Icon);
+                        const s32 childByName5 = exe::GuiWidget_FindChildByName(self->guiWidget_510, &local.field_38, 0);
+                        exe::NativeString_DestroyStorage(&local.field_38);
+                        exe::GuiWidget_GetResolvedPosition(childByName3, &place);
+                        exe::GuiWidget_GetResolvedPosition(childByName4, &place2);
+                        exe::GuiWidget_GetResolvedPosition(childByName5, &place3);
+                        local.field_38.length = bitsOf(place.x + 0.0f);
+                        local.field_38.characters.address = bitsOf(0.0f + place.y);
+                        local.field_40 = place.z + 3.0f;
+                        exe::GuiWidget_SetResolvedPosition(childByName, &local.field_38);
+                        local.field_38.length = bitsOf(place2.x + 0.0f);
+                        local.field_38.characters.address = bitsOf(0.0f + place2.y);
+                        local.field_40 = place2.z + 3.0f;
+                        exe::GuiWidget_SetResolvedPosition(childByName2, &local.field_38);
+                        value2 = bitsOf(place3.z + 3.0f);
+                        local.field_38.length = bitsOf(place3.x + 0.0f);
+                        local.field_38.characters.address = bitsOf(0.0f + place3.y);
+                        local.field_40 = floatOf(value2);
+                        exe::GuiWidget_SetResolvedPosition(local.field_0, &local.field_38);
+                    }
+                    const s32 view = self->view;
+                    if (view == 0) {
+                        if (s32(self->field_438) - 1 > -1) {
+                            auto* previousEntry = exe::TacticalLibraryView_PreviousEntry(&self->field_434);
+                            auto* child_540 = self->field_540.get();
+                            const bool yes = previousEntry->field_45 != 0;
+                            callVirtual(child_540, 13, {yes});
+                        }
+                        auto* tacticalLibraryView = &self->field_434;
+                        auto* result = exe::function_4FA960(tacticalLibraryView);
+                        auto* child_544 = self->field_544.get();
+                        const bool yes2 = result->field_45 != 0;
+                        callVirtual(child_544, 13, {yes2});
+                        const u32 result2 = exe::function_4F92E0(&self->field_444);
+                        const float x_4382 = self->field_438;
+                        local.field_0 = u16(value2) | 0xC00u;
+                        local.field_38.length = s32(s64(x_4382));
+                        if (u32(local.field_38.length + 1) <= result2) {
+                            auto* nextEntry = exe::TacticalLibraryView_NextEntry(tacticalLibraryView);
+                            auto* child_548 = self->field_548.get();
+                            const bool yes3 = nextEntry->field_45 != 0;
+                            callVirtual(child_548, 13, {yes3});
+                        }
+                        auto* result3 = exe::function_4FA960(tacticalLibraryView);
+                        if (result3->field_40 == 5) {
+                            auto* result4 = exe::function_4FA9C0(tacticalLibraryView);
+                            if (result4->field_45 != 0) {
+                                exe::GuiText_SetLocalisedCString(self->guiText_A8, tacticalLibraryView, kText_FE_achievement_secret_desc, 1);
+                            }
+                        }
+                    }
+                    else if (view == 4) {
+                        local.field_8.length = 0;
+                        local.field_8.characters.address = 0;
+                        const s32 value_0 = self->field_434.field_0;
+                        const s32 value3 = s32(self->field_438);
+                        Object_41* table{};
+                        GuiMovie* guiMovie_530{};
+                        s32 value4{};
+                        if (value3 == value_0) {
+                            exe::NativeString_AssignCString(&local.field_8, kText_movies_Tutorials);
+                            const float x_4383 = self->field_438;
+                            local.field_0 = u16(value2) | 0xC00u;
+                            local.field_38.length = s32(s64(x_4383));
+                            exe::NativeString_Append(&local.field_8, exe::function_4F9300(&self->field_444, local.field_38.length) + 48);
+                            exe::NativeString_Assign(&local.field_38, kText_bik);
+                            exe::NativeString_Append(&local.field_8, &local.field_38);
+                            s32 destroyStorage = exe::NativeString_DestroyStorage(&local.field_38);
+                            if (self->field_558 == s32(self->field_438)) {
+                                destroyStorage = exe::GuiMovie_IsPlaying(self->guiMovie_520);
+                                if (u8(destroyStorage) != 0) {
+                                    exe::NativeString_DestroyStorage(&local.field_8);
+                                    return;
+                                }
+                            }
+                            exe::GuiMovie_Stop(self->guiMovie_520, destroyStorage);
+                            exe::GuiMovie_SetSource(self->guiMovie_520, &local.field_8, 1);
+                            exe::GuiMovie_Start(self->guiMovie_520);
+                            callVirtual(self->guiMovie_520.get(), 13 /* SetVisible */, {1});
+                            callVirtual(self->guiMovie_52C.get(), 13 /* SetVisible */, {0});
+                            self->field_558 = s32(self->field_438);
+                            callVirtual(self->guiMovie_520.get(), 31 /* SetCompletion */, {kFunction_TacticalLibraryScreen_StopTutorialMovieCallback});
+                            exe::GuiMovie_ForwardPlayerSlot10_Provisional(self->guiMovie_51C);
+                            callVirtual(self->guiMovie_51C.get(), 13 /* SetVisible */, {0});
+                            callVirtual(self->field_528.get(), 13, {1});
+                            exe::GuiMovie_ForwardPlayerSlot10_Provisional(self->guiMovie_524);
+                            callVirtual(self->guiMovie_524.get(), 13 /* SetVisible */, {0});
+                            guiMovie_530 = self->guiMovie_530.get();
+                            table = pointer<Object_41>(guiMovie_530->table);
+                            value4 = 1;
+                        }
+                        else if (value3 + 1 == value_0) {
+                            exe::NativeString_AssignCString(&local.field_8, kText_movies_Tutorials);
+                            const float x_4384 = self->field_438;
+                            local.field_0 = u16(value2) | 0xC00u;
+                            local.field_38.length = s32(s64(x_4384));
+                            exe::NativeString_Append(&local.field_8, exe::function_4F9300(&self->field_444, local.field_38.length + 1) + 48);
+                            exe::NativeString_Assign(&local.field_38, kText_bik);
+                            exe::NativeString_Append(&local.field_8, &local.field_38);
+                            exe::NativeString_DestroyStorage(&local.field_38);
+                            s32 isPlaying = s32(self->field_438) + 1;
+                            if (self->field_55C == isPlaying) {
+                                isPlaying = exe::GuiMovie_IsPlaying(self->guiMovie_524);
+                                if (u8(isPlaying) != 0) {
+                                    exe::NativeString_DestroyStorage(&local.field_8);
+                                    return;
+                                }
+                            }
+                            exe::GuiMovie_Stop(self->guiMovie_524, isPlaying);
+                            exe::GuiMovie_SetSource(self->guiMovie_524, &local.field_8, 1);
+                            exe::GuiMovie_Start(self->guiMovie_524);
+                            callVirtual(self->guiMovie_524.get(), 13 /* SetVisible */, {1});
+                            callVirtual(self->guiMovie_530.get(), 13 /* SetVisible */, {0});
+                            self->field_55C = s32(self->field_438) + 1;
+                            callVirtual(self->guiMovie_524.get(), 31 /* SetCompletion */, {kFunction_TacticalLibraryScreen_StopTutorialMovieCallback});
+                            exe::GuiMovie_ForwardPlayerSlot10_Provisional(self->guiMovie_51C);
+                            callVirtual(self->guiMovie_51C.get(), 13 /* SetVisible */, {0});
+                            callVirtual(self->field_528.get(), 13, {1});
+                            exe::GuiMovie_ForwardPlayerSlot10_Provisional(self->guiMovie_520);
+                            callVirtual(self->guiMovie_520.get(), 13 /* SetVisible */, {0});
+                            guiMovie_530 = self->guiMovie_52C.get();
+                            table = pointer<Object_41>(guiMovie_530->table);
+                            value4 = 1;
+                        }
+                        else {
+                            exe::GuiMovie_ForwardPlayerSlot10_Provisional(self->guiMovie_51C);
+                            callVirtual(self->field_528.get(), 13, {1});
+                            callVirtual(self->guiMovie_51C.get(), 13 /* SetVisible */, {0});
+                            exe::GuiMovie_ForwardPlayerSlot10_Provisional(self->guiMovie_520);
+                            callVirtual(self->guiMovie_52C.get(), 13 /* SetVisible */, {1});
+                            callVirtual(self->guiMovie_520.get(), 13 /* SetVisible */, {0});
+                            exe::GuiMovie_ForwardPlayerSlot10_Provisional(self->guiMovie_524);
+                            callVirtual(self->guiMovie_530.get(), 13 /* SetVisible */, {1});
+                            guiMovie_530 = self->guiMovie_524.get();
+                            table = pointer<Object_41>(guiMovie_530->table);
+                            value4 = 0;
+                        }
+                        call(u32(table->field_34), guiMovie_530, {value4});
+                        exe::NativeString_DestroyStorage(&local.field_8);
+                    }
+                    else if (view == 3) {
+                        if (s32(self->field_438) - 1 > -1) {
+                            auto* previousEntry2 = exe::TacticalLibraryView_PreviousEntry(&self->field_434);
+                            auto* child_54C = self->field_54C.get();
+                            const bool yes4 = previousEntry2->field_45 != 0;
+                            callVirtual(child_54C, 13, {yes4});
+                        }
+                        auto* tacticalLibraryView2 = &self->field_434;
+                        auto* result5 = exe::function_4FA960(tacticalLibraryView2);
+                        auto* child_550 = self->field_550.get();
+                        const bool yes5 = result5->field_45 != 0;
+                        callVirtual(child_550, 13, {yes5});
+                        const u32 result6 = exe::function_4F92E0(&self->field_444);
+                        const float x_4385 = self->field_438;
+                        local.field_0 = u16(value2) | 0xC00u;
+                        local.field_38.length = s32(s64(x_4385));
+                        if (u32(local.field_38.length + 1) <= result6) {
+                            auto* nextEntry2 = exe::TacticalLibraryView_NextEntry(tacticalLibraryView2);
+                            auto* child_554 = self->field_554.get();
+                            if (nextEntry2->field_45 == 0) {
+                                callVirtual(child_554, 13, {0});
+                            }
+                            else {
+                                callVirtual(child_554, 13, {1});
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

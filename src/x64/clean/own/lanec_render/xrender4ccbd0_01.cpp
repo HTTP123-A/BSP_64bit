@@ -287,11 +287,6 @@ void function_4F17A0(u32) {
 
 }
 
-// 4F17D0
-s32 return_zero() {
-    return 0;
-}
-
 // ---- functions whose arguments come in registers
 void enter_4CCBD0(Cpu& c) { enterPrivate(c, 0, [&] { return Game_RenderFoliageAndShadows(incoming<Game*>(c.ecx), incoming<s32>(c.ebx)); }); }
 void enter_4E6630(Cpu& c) { enterPrivate(c, 1, [&] { return function_4E6630(incoming<MovieCamLookat*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
@@ -329,7 +324,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::ignore_argument_004f16f0), "lanec_render", "ignore_argument_004f16f0", GAME_STDCALL(ignore_argument_004f16f0)},
     {EXE_ROW(fn::render::function_4F1780), "lanec_render", "function_4F1780", GAME_STDCALL(function_4F1780)},
     {EXE_ROW(fn::render::function_4F17A0), "lanec_render", "function_4F17A0", GAME_STDCALL(function_4F17A0)},
-    {EXE_ROW(fn::render::return_zero), "lanec_render", "return_zero", GAME_STDCALL(return_zero)},
 };
 extern "C" const x32::Fn k3a_004D6EA0 = GAME_MEMBER(STL_LocalisedEntryVector_EraseRange); extern "C" void k3_004D6EA0(x32::Cpu& c) { k3a_004D6EA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004DC2C0 = GAME_MEMBER(STL_LocalisedEntryVector_Resize); extern "C" void k3_004DC2C0(x32::Cpu& c) { k3a_004DC2C0(c); }   // K3 direct target

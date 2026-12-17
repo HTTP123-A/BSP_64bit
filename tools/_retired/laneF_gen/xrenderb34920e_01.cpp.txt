@@ -1,0 +1,9 @@
+// B34920
+// to polish: 2 places without a name
+void ShaderBuilder_ApplyDescriptorRenderStates(MaterialPass* materialPass, Object_2* object) {
+    for (u32 i = 0u; i < object->field_BC; ++i) {
+        auto* child_B8 = object->field_B8.get();
+        exe::MaterialPass_SetRenderState(materialPass, at<s32>(child_B8, s32(i) * 8), at<s32>(child_B8, s32(i) * 8 + 4));
+    }
+}
+

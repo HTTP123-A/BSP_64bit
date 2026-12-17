@@ -1,6 +1,7 @@
 // xscene4f0eb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene4f0eb0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene4f0eb0e {
@@ -62,52 +63,99 @@ Object_10* SceneUnit_CreateCommandBuilding(s32 extra, s32 arg1, s32 arg2, SceneP
 }
 
 // 4F11C0
-Landscape* Landscape_Construct(Landscape* self, s32 arg1) {
-    exe::GameEntity_Construct(self, 0, arg1);
-    auto* collisionNode = &self->field_1E4;
-    collisionNode->field_0 = kText_eN;
-    exe::CollisionNode_InitFields(collisionNode);
-    collisionNode->landscape_4C.address = addressOf(self);
-    self->field_344 = kTable_UnitPartCollisionShape;
-    self->collisionNode_360.address = addressOf(self ? collisionNode : nullptr);
-    self->field_354 = g_F87574;
-    self->field_358 = g_F87578;
-    self->field_35C = g_F8757C;
-    self->field_348 = self->field_354;
-    self->field_34C = self->field_358;
-    self->field_350 = self->field_35C;
-    self->table = kTable_Landscape;
-    self->entityMatrix74 = kTable_Landscape_;
-    self->field_24 = kTable_Landscape__;
-    self->field_170 = kTable_Landscape___;
-    collisionNode->field_0 = kText_eN_;
-    self->field_344 = kTable_Landscape____;
-    self->field_368 = 0;
-    self->field_36C = 0;
-    self->field_370 = 0;
-    self->field_378 = 0;
-    self->field_37C = 0;
-    self->field_380 = 0;
-    self->field_3C4 = 0;
-    self->field_3C8 = 0;
-    self->field_3D4 = 0;
-    self->field_3E4 = 0;
-    self->field_3F4 = 0;
-    self->field_3F8 = 0;
-    self->field_3FC = kText_N;
-    self->field_400 = 0;
-    self->field_404 = 0;
-    self->field_408 = 0;
-    self->field_414 = 0;
-    self->field_424 = 0;
-    self->field_428 = 0;
-    self->field_42C = 0;
-    self->field_3CC = 0;
-    self->vptr344 = 1;
-    self->vec368 = 1;
-    self->field_C4 = 68;
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_4F11C0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_Landscape_Construct;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    eax = arg1;
+    word14 = ebx;
+    word18 = esi;
+    word1C = edi;
+    word20 = eax;
+    esi = ecx;
+    edi = 0;
+    word24 = edi;
+    word10 = esi;
+    enter(c, entry - 0x24, game::exe::fn::units::constructEntity, game::exe::fn::ocean::BSP_Landscape_Construct + 0x2C);  // GameEntity_Construct
+    ebx = esi + 0x1E4;
+    ecx = ebx;
+    word4 = edi;
+    memory<u32>(ebx) = game::exe::vtable::Node;  // "`eN"
+    enter(c, entry - 0x1C, game::exe::fn::app::BSP_CollisionNode_InitFields, game::exe::fn::ocean::BSP_Landscape_Construct + 0x43);  // CollisionNode_InitFields
+    memory<u32>(ebx + 0x4C) = esi;
+    memory<u32>(esi + 0x344) = game::exe::var::rdata::rdata_CE89DC;
+    eax = esi;
+    { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    eax &= ebx;
+    memory<u32>(esi + 0x360) = eax;
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x354) = x0.u[0];
+    fpu.push(memory<float>(esi + 0x354));
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x358) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x35C) = x0.u[0];
+    memory<float>(esi + 0x348) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x358));
+    memory<float>(esi + 0x34C) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x35C));
+    memory<float>(esi + 0x350) = float(fpu.pop());
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CEA090;
+    memory<u32>(esi + 0x10) = game::exe::var::rdata::rdata_CEA078;
+    memory<u32>(esi + 0x24) = game::exe::var::rdata::rdata_CEA070;
+    memory<u32>(esi + 0x170) = game::exe::var::rdata::rdata_CEA06C;
+    memory<u32>(ebx) = game::exe::var::text::eN_CEA05C;  // "`eN"
+    memory<u32>(esi + 0x344) = game::exe::var::rdata::rdata_CEA050;
+    memory<u32>(esi + 0x368) = edi;
+    memory<u32>(esi + 0x36C) = edi;
+    memory<u32>(esi + 0x370) = edi;
+    memory<u32>(esi + 0x378) = edi;
+    memory<u32>(esi + 0x37C) = edi;
+    memory<u32>(esi + 0x380) = edi;
+    memory<u32>(esi + 0x3C4) = edi;
+    memory<u32>(esi + 0x3C8) = edi;
+    memory<u32>(esi + 0x3D4) = edi;
+    memory<u32>(esi + 0x3E4) = edi;
+    memory<u32>(esi + 0x3F4) = edi;
+    memory<u32>(esi + 0x3F8) = edi;
+    memory<u32>(esi + 0x3FC) = game::exe::var::rdata::rdata_CE8BA4;  // "@~N"
+    memory<u32>(esi + 0x400) = edi;
+    memory<u32>(esi + 0x404) = edi;
+    memory<u32>(esi + 0x408) = edi;
+    ecx = wordC;
+    memory<u32>(esi + 0x414) = edi;
+    memory<u32>(esi + 0x424) = edi;
+    memory<u32>(esi + 0x428) = edi;
+    eax = 1;
+    memory<u32>(esi + 0x42C) = edi;
+    memory<u32>(esi + 0x3CC) = edi;
+    memory<u32>(esi + 0xB4) = eax;
+    memory<u32>(esi + 0xB8) = eax;
+    edi = word1C;
+    memory<u32>(esi + 0xC4) = 0x44u;
+    eax = esi;
+    esi = word18;
+    ebx = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 8; return;
 }
+
+// 4F11C0 typed name kept for callers in this unit
+Landscape* Landscape_Construct(Landscape* self, s32 arg1) { return callVia<Landscape*>(enter_4F11C0, ::game::exe::fn::ocean::BSP_Landscape_Construct, self, {arg1}); }   // lane F 17.12: forwards to the plain form at 4F11C0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // 4F1460
 Landscape* SceneDatabase_CreateLandscape(s32 extra, s32 arg1, s32 arg2, u32, u32) {
@@ -557,7 +605,7 @@ void enter_4F1A60(Cpu& c) { enterPrivate(c, 4, [&] { return SpawnPoint_CreateFro
 x32::Rep rows[] = {
     {s32(game::exe::fn::other::BSP_Entity5C_CreateFromScene), "auto_scene", "Entity5C_CreateFromScene", enter_4F0EB0},
     {s32(game::exe::fn::other::BSP_SceneUnit_CreateCommandBuilding), "auto_scene", "SceneUnit_CreateCommandBuilding", enter_4F10B0},
-    {EXE_ROW(fn::ocean::BSP_Landscape_Construct), "auto_scene", "Landscape_Construct", GAME_MEMBER(Landscape_Construct)},
+    {EXE_ROW(fn::ocean::BSP_Landscape_Construct), "auto_scene", "Landscape_Construct", enter_4F11C0},
     {s32(game::exe::fn::ocean::BSP_SceneDatabase_CreateLandscape), "auto_scene", "SceneDatabase_CreateLandscape", enter_4F1460},
     {EXE_ROW(fn::other::BSP_SpawnPoint_ConstructBody), "auto_scene", "SpawnPoint_ConstructBody", GAME_MEMBER(SpawnPoint_ConstructBody)},
     {s32(game::exe::fn::scene::fn_4F1790), "auto_scene", "function_4F1790", enter_4F1790},
@@ -568,7 +616,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneHeader_AppendUnquotedNames), "auto_scene", "SceneHeader_AppendUnquotedNames", GAME_REGISTERS(SceneHeader_AppendUnquotedNames)},
     {EXE_ROW(fn::scene::SceneRecord_ApplyHeaderProperties), "auto_scene", "SceneRecord_ApplyHeaderProperties", GAME_REGISTERS(SceneRecord_ApplyHeaderProperties)},
 };
-extern "C" const x32::Fn k3a_004F11C0 = GAME_MEMBER(Landscape_Construct); extern "C" void k3_004F11C0(x32::Cpu& c) { k3a_004F11C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F11C0 = enter_4F11C0; extern "C" void k3_004F11C0(x32::Cpu& c) { k3a_004F11C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F1610 = GAME_MEMBER(SpawnPoint_ConstructBody); extern "C" void k3_004F1610(x32::Cpu& c) { k3a_004F1610(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F19A0 = GAME_MEMBER(SpawnPoint_Destruct); extern "C" void k3_004F19A0(x32::Cpu& c) { k3a_004F19A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F1B60 = GAME_REGISTERS(SceneHeader_AppendUnquotedNames); extern "C" void k3_004F1B60(x32::Cpu& c) { k3a_004F1B60(c); }   // K3 direct target

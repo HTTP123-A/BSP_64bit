@@ -58,10 +58,12 @@ void tellAll(Endpoint* self, u32 what, u32 detail) {
     const auto complain = [] { call(::game::exe::fn::crt::invalidParameter, 0); };
     const Guard guard(lockOfLinks());
     const s32 start = telling()->size();
-    for (s32 i = 0; i < self->links.count; ++i) {
+    Ref<Ref<Link>> at = self->links.items;                                    // the exe walks the addresses: the end is worked out again after every step, the places are not looked up again
+    for (;; at.address += 4) {
+        if (at.address == self->links.items.address + static_cast<u32>(self->links.count) * 4) break;
         Telling* list = telling();
-        Ref<Link> link = self->links[i];
-        if (list->first && list->size() < list->capacity()) {
+        Ref<Link> link = *at.get();
+        if (list->first && static_cast<u32>(list->size()) < static_cast<u32>(list->capacity())) {
             *list->last.get() = link;
             list->last.address += 4;
         } else {
@@ -72,7 +74,7 @@ void tellAll(Endpoint* self, u32 what, u32 detail) {
     }
     const s32 end = telling()->size();
     for (s32 i = start; i != end; ++i) {
-        if (!telling()->first || i >= telling()->size()) complain();
+        if (!telling()->first || static_cast<u32>(i) >= static_cast<u32>(telling()->size())) complain();
         if (Link* link = (*telling())[i].get()) callVirtual(link->watcher.get(), 3, {self, what, detail});
     }
     call(::game::exe::fn::other::fn_695D00, telling(), {start, 0});

@@ -39,16 +39,14 @@ struct KeyOrder {
     static s32 key(s32 key) { return key; }
     template <class A, class B> bool operator()(const A& a, const B& b) const { return key(a) < key(b); }
 };
-// the value of a key; a new one is zero or an empty map
+// map[key] of the game: the value of a key; a new one is zero or an empty map (lower_bound, then insert with that hint: Tree::findOrInsert)
 template <class V, class K> V& valueOf(game::Tree<Keyed<V, K>>& map, s32 key) {
-    auto* node = map.find(key, KeyOrder());
-    if (node != map.endNode()) return node->value.value;
-    Keyed<V, K> item;
-    game::Element<V>::begin(item.value);
-    item.key = static_cast<K>(key);
-    V& value = map.insert(item, KeyOrder())->value.value;
-    game::Element<V>::end(item.value);
-    return value;
+    return map.findOrInsert(key, KeyOrder(), [key] {
+        Keyed<V, K> item;
+        game::Element<V>::begin(item.value);
+        item.key = static_cast<K>(key);
+        return item;
+    })->value.value;
 }
 }  // namespace mission
 

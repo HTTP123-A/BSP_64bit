@@ -190,13 +190,64 @@ void AnimTrack_HermiteBasis(AnimTrack* self, float* to, float* to2, float x1, fl
 }
 
 // B75580
-float AnimTrack_BezierValue(float p0, float p1, float p2, float p3, float s) {
-    const float x = (p1 - p0) * 3.0f;
-    const float x2 = 3.0f * (p2 - p1) - x;
-    const float x3 = s * s;
-    const float x4 = s * x + x2 * x3 + (p3 - p0 - x - x2) * x3 * s + p0;
-    return x4;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_B75580(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx;
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &arg5 = memory<u32>(entry + 0x14), &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8);
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    word4 = ecx;
+    fpu.push(part<float>(arg5, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg2, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A2B0));
+    fpu[2] = fpu.mul(fpu[2], fpu[0]);
+    std::swap(fpu[0], fpu[2]);
+    part<float>(arg5, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg3, 0));
+    fpu[3] = fpu.sub(fpu[0], fpu[3]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(part<float>(arg5, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(arg5, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg4, 0));
+    fpu[0] = fpu.sub(fpu[0], fpu[2]);
+    fpu[0] = fpu.sub(fpu[0], fpu[1]);
+    fpu.push(part<float>(arg5, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(arg5, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg5, 0));
+    fpu.push(part<float>(word4, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], fpu[6]);
+    part<float>(arg5, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg5, 0));
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(arg5, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg5, 0));
+    ecx = word4;
+    c.esp = entry + 0x18; return;
 }
+
 
 // B75610
 // to be polished: plain form, because: its answer is in xmm0
@@ -302,13 +353,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::NativeTaggedB78_ReadDword50), "auto_scene", "NativeTaggedB78_ReadDword50", GAME_MEMBER(NativeTaggedB78_ReadDword50)},
     {EXE_ROW(fn::scene::ModelBase_ScalarDelete), "auto_scene", "ModelBase_ScalarDelete", GAME_MEMBER(ModelBase_ScalarDelete)},
     {s32(game::exe::fn::models::BSP_AnimTrack_HermiteBasis), "auto_scene", "AnimTrack_HermiteBasis", enter_B75520},
-    {EXE_ROW(fn::models::BSP_AnimTrack_BezierValue), "auto_scene", "AnimTrack_BezierValue", GAME_STDCALL(AnimTrack_BezierValue)},
+    {EXE_ROW(fn::models::BSP_AnimTrack_BezierValue), "auto_scene", "AnimTrack_BezierValue", enter_B75580},
     {s32(game::exe::fn::models::BSP_AnimTrack_BezierSolve), "auto_scene", "AnimTrack_BezierSolve", enter_B75610},
 };
 extern "C" const x32::Fn k3a_00B5BD10 = GAME_MEMBER(NativeSystemConstants_ReserveRecords_Provisional); extern "C" void k3_00B5BD10(x32::Cpu& c) { k3a_00B5BD10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B5BE10 = GAME_MEMBER(NativeSystemConstants_ResizeRecords_Provisional); extern "C" void k3_00B5BE10(x32::Cpu& c) { k3a_00B5BE10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B630F0 = GAME_MEMBER(Matrix_ExtractNodeAnimatorAngles); extern "C" void k3_00B630F0(x32::Cpu& c) { k3a_00B630F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B75580 = GAME_STDCALL(AnimTrack_BezierValue); extern "C" void k3_00B75580(x32::Cpu& c) { k3a_00B75580(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B75580 = enter_B75580; extern "C" void k3_00B75580(x32::Cpu& c) { k3a_00B75580(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -30,13 +30,12 @@ bool hasName(const CachedResource& entry, const String& name) {
     for (const String& known : entry.names) if (sameName(known, name)) return true;
     return false;
 }
+// the exe walks the entries with != (B31117, B31286)
 CachedResource* findByAnyName(ResourceCache* self, const String& name) {
-    for (CachedResource& entry : self->entries) if (entry.resource && hasName(entry, name)) return &entry;
-    return nullptr;
+    return self->entries.findWalking([&](const CachedResource& entry) { return hasName(entry, name) && entry.resource; });
 }
-CachedResource* findByFile(ResourceCache* self, const String& file) {
-    for (CachedResource& entry : self->entries) if (!entry.names.isEmpty() && sameName(*entry.names.begin(), file)) return &entry;                       // the first name is the file
-    return nullptr;
+CachedResource* findByFile(ResourceCache* self, const String& file) {   // the first name is the file
+    return self->entries.findWalking([&](const CachedResource& entry) { return !entry.names.isEmpty() && sameName(*entry.names.begin(), file); });
 }
 void remember(ResourceCache* self, const String& file, const String& name, ResourceItem* resource) {
     CachedResource entry;

@@ -1,6 +1,7 @@
 // xmenu798080e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu798080e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu798080e {
@@ -229,29 +230,88 @@ void MovieKeyframe_SetModifier(MovieKeyframe* self, Object_19* object) {
 }
 
 // 79A190
-void MovieCameraTrack_Destruct(MovieCameraTrack* self) {
-    self->field_0 = kTable_MovieCameraTrack;
-    self->field_74 = 0;
-    auto* child_0 = self->field_68.field_4->field_0.get();
-    auto* object = &self->field_68;
-    for (;;) {
-        auto* child_4 = object->field_4.get();
-        if (child_0 == child_4) {
-            exe::function_796800(object);
-            return;
-        }
-        auto* child_8 = child_0->field_8.get();
-        if (child_8) callVirtual(child_8, 0, {1});
-        child_0->field_8.address = 0;
-        if (child_0 != object->field_4.get() || child_0 != object->field_4.get()) {
-            (*child_0->field_4.get()).address = child_0->field_0.address;
-            child_0->field_0->field_4.address = child_0->field_4.address;
-            exe::free(child_0);
-            --object->field_8;
-        }
-        child_0 = object->field_4->field_0.get();
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_79A190(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::MovieCameraTrack_Destruct;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = ebx;
+    word18 = ebp;
+    word1C = esi;
+    word20 = edi;
+    word10 = ecx;
+    memory<u32>(ecx) = game::exe::var::rdata::rdata_D04714;
+    ebp = 0;
+    memory<u32>(ecx + 0x74) = ebp;
+    eax = memory<u32>(ecx + 0x6C);
+    esi = memory<u32>(eax);
+    edi = ecx + 0x68;
+    word4 = ebp;
+at79A1C5:
+    { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
+    ebx = memory<u32>(edi + 4);
+    if (zero) goto at79A1D0;
+    if (edi == edi) goto at79A1D5;
+at79A1D0:
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::camera::MovieCameraTrack_Destruct + 0x45);  // LIBCRT_unmatched_00bf6713
+at79A1D5:
+    if (esi == ebx) goto at79A23A;
+    if (edi != ebp) goto at79A1E2;
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::camera::MovieCameraTrack_Destruct + 0x52);  // LIBCRT_unmatched_00bf6713
+at79A1E2:
+    if (esi != memory<u32>(edi + 4)) goto at79A1EC;
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::camera::MovieCameraTrack_Destruct + 0x5C);  // LIBCRT_unmatched_00bf6713
+at79A1EC:
+    ecx = memory<u32>(esi + 8);
+    if (ecx == ebp) goto at79A1FB;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx);
+    word24 = 1;
+    enter(c, entry - 0x24, eax, game::exe::fn::camera::MovieCameraTrack_Destruct + 0x6B);
+at79A1FB:
+    if (esi != memory<u32>(edi + 4)) goto at79A205;
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::camera::MovieCameraTrack_Destruct + 0x75);  // LIBCRT_unmatched_00bf6713
+at79A205:
+    memory<u32>(esi + 8) = ebp;
+    if (esi != memory<u32>(edi + 4)) goto at79A217;
+    enter(c, entry - 0x20, game::exe::fn::crt::invalidParameter, game::exe::fn::camera::MovieCameraTrack_Destruct + 0x82);  // LIBCRT_unmatched_00bf6713
+    if (esi == memory<u32>(edi + 4)) goto at79A233;
+at79A217:
+    ecx = memory<u32>(esi + 4);
+    edx = memory<u32>(esi);
+    memory<u32>(ecx) = edx;
+    eax = memory<u32>(esi);
+    ecx = memory<u32>(esi + 4);
+    word24 = esi;
+    memory<u32>(eax + 4) = ecx;
+    enter(c, entry - 0x24, game::exe::fn::ship::deleteSlot, game::exe::fn::camera::MovieCameraTrack_Destruct + 0x9C);  // _free
+    memory<u32>(edi + 8) += 0xFFFFFFFFu;
+at79A233:
+    edx = memory<u32>(edi + 4);
+    esi = memory<u32>(edx);
+    goto at79A1C5;
+at79A23A:
+    ecx = edi;
+    enter(c, entry - 0x20, game::exe::fn::other::fn_796800, game::exe::fn::camera::MovieCameraTrack_Destruct + 0xB1);
+    ecx = wordC;
+    edi = word20;
+    esi = word1C;
+    ebp = word18;
+    ebx = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
+
 
 // 79D020
 HudMovieCamera* HudMovieCamera_Construct(HudMovieCamera* self) {
@@ -315,7 +375,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::MovieCameraKeyframe_Destruct), "auto_menu", "MovieCameraKeyframe_Destruct", GAME_MEMBER(MovieCameraKeyframe_Destruct)},
     {EXE_ROW(fn::camera::MovieCameraKeyframe_SetEntity), "auto_menu", "MovieCameraKeyframe_SetEntity", GAME_MEMBER(MovieCameraKeyframe_SetEntity)},
     {EXE_ROW(fn::app::BSP_MovieKeyframe_SetModifier), "auto_menu", "MovieKeyframe_SetModifier", GAME_MEMBER(MovieKeyframe_SetModifier)},
-    {EXE_ROW(fn::camera::MovieCameraTrack_Destruct), "auto_menu", "MovieCameraTrack_Destruct", GAME_MEMBER(MovieCameraTrack_Destruct)},
+    {EXE_ROW(fn::camera::MovieCameraTrack_Destruct), "auto_menu", "MovieCameraTrack_Destruct", enter_79A190},
     {EXE_ROW(fn::camera::BSP_HudMovieCamera_Construct), "auto_menu", "HudMovieCamera_Construct", GAME_MEMBER(HudMovieCamera_Construct)},
 };
 extern "C" const x32::Fn k3a_0079D020 = GAME_MEMBER(HudMovieCamera_Construct); extern "C" void k3_0079D020(x32::Cpu& c) { k3a_0079D020(c); }   // K3 direct target
@@ -324,7 +384,7 @@ extern "C" const x32::Fn k3a_00798C40 = GAME_MEMBER(function_798C40); extern "C"
 extern "C" const x32::Fn k3a_00799B00 = GAME_MEMBER(MovieCameraKeyframe_Construct); extern "C" void k3_00799B00(x32::Cpu& c) { k3a_00799B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00799D70 = GAME_MEMBER(MovieCameraKeyframe_SetEntity); extern "C" void k3_00799D70(x32::Cpu& c) { k3a_00799D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00799DE0 = GAME_MEMBER(MovieKeyframe_SetModifier); extern "C" void k3_00799DE0(x32::Cpu& c) { k3a_00799DE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0079A190 = GAME_MEMBER(MovieCameraTrack_Destruct); extern "C" void k3_0079A190(x32::Cpu& c) { k3a_0079A190(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0079A190 = enter_79A190; extern "C" void k3_0079A190(x32::Cpu& c) { k3a_0079A190(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

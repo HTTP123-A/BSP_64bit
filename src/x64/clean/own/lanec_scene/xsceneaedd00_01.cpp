@@ -32,11 +32,6 @@ void NativeParticleObject_SetShaderNoop(u32) {
 
 }
 
-// AF8A30
-void ParticleObject_PrepareNoop() {
-
-}
-
 // AFCDA0
 void NativeParticleArrayByte_Destroy() {
 
@@ -60,7 +55,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_AEDD00), "lanec_scene", "function_AEDD00", GAME_MEMBER(function_AEDD00)},
     {EXE_ROW(fn::scene::ParticleEmitter_RandomSign), "lanec_scene", "ParticleEmitter_RandomSign", GAME_MEMBER(ParticleEmitter_RandomSign)},
     {EXE_ROW(fn::scene::NativeParticleObject_SetShaderNoop), "lanec_scene", "NativeParticleObject_SetShaderNoop", GAME_STDCALL(NativeParticleObject_SetShaderNoop)},
-    {EXE_ROW(fn::scene::ParticleObject_PrepareNoop), "lanec_scene", "ParticleObject_PrepareNoop", GAME_STDCALL(ParticleObject_PrepareNoop)},
     {EXE_ROW(fn::scene::NativeParticleArrayByte_Destroy), "lanec_scene", "NativeParticleArrayByte_Destroy", GAME_STDCALL(NativeParticleArrayByte_Destroy)},
     {EXE_ROW(fn::other::TMPL_PointerArray_Reserve_00afeb60), "lanec_scene", "TMPL_PointerArray_Reserve", GAME_MEMBER(TMPL_PointerArray_Reserve)},
 };

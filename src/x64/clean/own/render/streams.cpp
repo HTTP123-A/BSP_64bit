@@ -43,10 +43,12 @@ void take(Buffer* self, CardObject made, u32 usage, u32 size) {
     constexpr int kAddRef = 1;
     self->usage = usage;
     self->size = size;
-    if (self->made.address == made.address) return;
-    if (made) tell(made, kAddRef);
-    letGoOfCard(self->made);
-    self->made = made;
+    if (self->made.address != made.address) {
+        if (made) tell(made, kAddRef);
+        letGoOfCard(self->made);
+        self->made = made;
+    }
+    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B4C432: the game names the buffer for its debug tools; only the support object is made
 }
 template <Kind KIND> void createAgain(Buffer* self, CardObject maker) {
     u32 memory = 0;
@@ -217,6 +219,7 @@ void createFrom(Layout* self, const Declarations* from) {
     for (s32 i = 0; i < from->count; ++i) {
         call(::game::exe::fn::render::add2, self, {from->all[i]});
         all[i] = from->all[i].get();
+        call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B60912: the game names each part for its debug tools; only the support object is made
     }
     createLayout(self, all, from->count);
 }

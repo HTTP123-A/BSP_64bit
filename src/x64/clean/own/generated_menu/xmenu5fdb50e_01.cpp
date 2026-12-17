@@ -1,6 +1,7 @@
 // xmenu5fdb50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu5fdb50e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu5fdb50e {
@@ -493,19 +494,77 @@ void HudPauseScreen_Destruct(HudPauseScreen* self) {
 }
 
 // 5FFB20
-void* function_5FFB20(Length_error_std* self, String* name) {
-    auto* result = exe::function_5FD0C0(self, name);
-    Object_17 local{};
-    HintDefinition hintDefinition{};
-    NamedValue namedValue{};
-    if (result == self->field_4.get() || exe::NativeString_LessCaseInsensitive(name, &result->field_C)) {
-        auto* result2 = exe::function_5FF6F0(self, &local, self, result, exe::NamedValue_ConstructFromString(&namedValue, name, exe::function_5FD650(&hintDefinition)));
-        self = result2->length_error_std_0.get();
-        result = result2->field_4.get();
-        exe::LocalisedEntryVector_Destruct(&namedValue);
-        exe::HintDefinition_Destruct(&hintDefinition);
-    }
-    return &result->field_14;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_5FFB20(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word270 = memory<u32>(entry - 0x270), &word274 = memory<u32>(entry - 0x274), &word278 = memory<u32>(entry - 0x278), &word27C = memory<u32>(entry - 0x27C);
+    u32 &word280 = memory<u32>(entry - 0x280), &word284 = memory<u32>(entry - 0x284), &word288 = memory<u32>(entry - 0x288);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::fn_5FFB20;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word270 = ebp;
+    ebp = arg1;
+    word274 = esi;
+    word278 = edi;
+    word27C = ebp;
+    esi = ecx;
+    enter(c, entry - 0x27C, game::exe::fn::other::fn_5FD0C0, game::exe::fn::menu::fn_5FFB20 + 0x2D);
+    { const u32 result = u32(esi); zero = result == 0; }
+    edi = eax;
+    if (!zero) goto at5FFB58;
+    enter(c, entry - 0x278, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::fn_5FFB20 + 0x38);  // LIBCRT_unmatched_00bf6713
+at5FFB58:
+    if (edi == memory<u32>(esi + 4)) goto at5FFB6D;
+    eax = edi + 0xC;
+    word27C = eax;
+    word280 = ebp;
+    ecx = esi;
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, game::exe::fn::menu::fn_5FFB20 + 0x49);  // NativeString_LessCaseInsensitive
+    if (u8(eax) == 0) goto at5FFBD3;
+at5FFB6D:
+    ecx = entry - 0x264;
+    enter(c, entry - 0x278, game::exe::fn::menu::fn_5FD650, game::exe::fn::menu::fn_5FFB20 + 0x56);
+    word27C = eax;
+    word280 = ebp;
+    ecx = entry - 0x13C;
+    word4 = 0;
+    enter(c, entry - 0x280, game::exe::fn::other::BSP_NamedValue_ConstructFromString_005fe370, game::exe::fn::menu::fn_5FFB20 + 0x6F);  // NamedValue_ConstructFromString_005fe370
+    word27C = eax;
+    word280 = edi;
+    word284 = esi;
+    ecx = entry - 0x26C;
+    word288 = ecx;
+    ecx = esi;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0x288, game::exe::fn::menu::fn_5FF6F0, game::exe::fn::menu::fn_5FFB20 + 0x86);
+    esi = memory<u32>(eax);
+    edi = memory<u32>(eax + 4);
+    ecx = entry - 0x13C;
+    part<u8>(word4, 0) = u8(0);
+    enter(c, entry - 0x278, game::exe::fn::other::BSP_LocalisedEntryVector_Destruct, game::exe::fn::menu::fn_5FFB20 + 0x9F);  // LocalisedEntryVector_Destruct
+    ecx = entry - 0x264;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x278, game::exe::fn::app::BSP_HintDefinition_Destruct_004c8f00, game::exe::fn::menu::fn_5FFB20 + 0xB3);  // HintDefinition_Destruct_004c8f00
+at5FFBD3:
+    if (esi != 0) goto at5FFBDC;
+    enter(c, entry - 0x278, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::fn_5FFB20 + 0xBC);  // LIBCRT_unmatched_00bf6713
+at5FFBDC:
+    if (edi != memory<u32>(esi + 4)) goto at5FFBE6;
+    enter(c, entry - 0x278, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::fn_5FFB20 + 0xC6);  // LIBCRT_unmatched_00bf6713
+at5FFBE6:
+    ecx = wordC;
+    eax = edi + 0x14;
+    edi = word278;
+    esi = word274;
+    ebp = word270;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
@@ -520,7 +579,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::fn_5FF5D0), "auto_menu", "function_5FF5D0", GAME_MEMBER(function_5FF5D0)},
     {EXE_ROW(fn::menu::fn_5FF6F0), "auto_menu", "function_5FF6F0", GAME_MEMBER(function_5FF6F0)},
     {EXE_ROW(fn::hud::BSP_HudPauseScreen_Destruct), "auto_menu", "HudPauseScreen_Destruct", GAME_MEMBER(HudPauseScreen_Destruct)},
-    {EXE_ROW(fn::menu::fn_5FFB20), "auto_menu", "function_5FFB20", GAME_MEMBER(function_5FFB20)},
+    {EXE_ROW(fn::menu::fn_5FFB20), "auto_menu", "function_5FFB20", enter_5FFB20},
 };
 extern "C" const x32::Fn k3a_005FDCA0 = GAME_MEMBER(IdNamePair_Construct); extern "C" void k3_005FDCA0(x32::Cpu& c) { k3a_005FDCA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005FE010 = GAME_MEMBER(HintDefinition_CopyConstruct); extern "C" void k3_005FE010(x32::Cpu& c) { k3a_005FE010(c); }   // K3 direct target
@@ -530,7 +589,7 @@ extern "C" const x32::Fn k3a_005FEE90 = GAME_MEMBER(function_5FEE90); extern "C"
 extern "C" const x32::Fn k3a_005FF3B0 = GAME_MEMBER(function_5FF3B0); extern "C" void k3_005FF3B0(x32::Cpu& c) { k3a_005FF3B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005FF5D0 = GAME_MEMBER(function_5FF5D0); extern "C" void k3_005FF5D0(x32::Cpu& c) { k3a_005FF5D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005FF6F0 = GAME_MEMBER(function_5FF6F0); extern "C" void k3_005FF6F0(x32::Cpu& c) { k3a_005FF6F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005FFB20 = GAME_MEMBER(function_5FFB20); extern "C" void k3_005FFB20(x32::Cpu& c) { k3a_005FFB20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005FFB20 = enter_5FFB20; extern "C" void k3_005FFB20(x32::Cpu& c) { k3a_005FFB20(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

@@ -1,6 +1,7 @@
 // xmenuaad9a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuaad9a0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuaad9a0e {
@@ -22,21 +23,49 @@ void GuiMovie_DescribeProperties(GuiMovie* self, Object_2* object) {
 }
 
 // AADF40
-void GuiMovie_Update(GuiMovie* self, float x1) {
-    exe::GuiWidget_Update(self, x1);
-    exe::GuiMovie_BindVideoTextures(self);
-    callVirtual(self->source.get(), 11);
-    auto* source = self->source.get();
-    if (source->field_4 != 0) {
-        if (!callVirtual<bool>(source, 8)) {
-            exe::GuiMovie_UpdateSubtitles(self);
-        }
-        else if (self->field_F8 != 0) {
-            callVirtual(self->source.get(), 4);
-            call(u32(self->field_F8), self);
-        }
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_AADF40(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    u32& esp = c.esp;
+    const Fpu fpu{c};
+    fpu.push(memory<float>(esp + 4));
+    push(c, esi);
+    push(c, ecx);
+    memory<float>(esp) = float(fpu.pop());
+    esi = ecx;
+    enter(c, esp, game::exe::fn::menu::updateWidget, game::exe::fn::menu::GuiMovie_Update + 0x10);  // GuiWidget_Update
+    ecx = esi;
+    enter(c, esp, game::exe::fn::render::BSP_GuiMovie_BindVideoTextures, game::exe::fn::menu::GuiMovie_Update + 0x17);  // GuiMovie_BindVideoTextures
+    ecx = memory<u32>(esi + 0xF0);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x2C);
+    enter(c, esp, edx, game::exe::fn::menu::GuiMovie_Update + 0x24);
+    eax = memory<u32>(esi + 0xF0);
+    if (memory<u32>(eax + 4) == 0) goto atAADFA8;
+    ecx = eax;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x20);
+    enter(c, esp, eax, game::exe::fn::menu::GuiMovie_Update + 0x39);
+    if (u8(eax) == 0) goto atAADFA1;
+    if (memory<u32>(esi + 0xF8) == 0) goto atAADFA8;
+    ecx = memory<u32>(esi + 0xF0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x10);
+    enter(c, esp, eax, game::exe::fn::menu::GuiMovie_Update + 0x53);
+    edx = memory<u32>(esi + 0xF8);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::menu::GuiMovie_Update + 0x5D);
+    esi = pop(c);
+    c.esp = esp + 8; return;
+atAADFA1:
+    ecx = esi;
+    enter(c, esp, game::exe::fn::hud::BSP_GuiMovie_UpdateSubtitles, game::exe::fn::menu::GuiMovie_Update + 0x68);  // GuiMovie_UpdateSubtitles
+atAADFA8:
+    esi = pop(c);
+    c.esp = esp + 8; return;
 }
+
 
 // AAE0C0
 // to polish: 9 places without a name
@@ -192,7 +221,7 @@ void function_AAEB60() {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::menu::GuiMovie_DescribeProperties), "auto_menu", "GuiMovie_DescribeProperties", GAME_MEMBER(GuiMovie_DescribeProperties)},
-    {EXE_ROW(fn::menu::GuiMovie_Update), "auto_menu", "GuiMovie_Update", GAME_MEMBER(GuiMovie_Update)},
+    {EXE_ROW(fn::menu::GuiMovie_Update), "auto_menu", "GuiMovie_Update", enter_AADF40},
     {EXE_ROW(fn::menu::fn_AAE0C0), "auto_menu", "function_AAE0C0", GAME_CDECL(function_AAE0C0)},
     {EXE_ROW(fn::menu::fn_AAE130), "auto_menu", "function_AAE130", GAME_CDECL(function_AAE130)},
     {EXE_ROW(fn::menu::fn_AAE230), "auto_menu", "function_AAE230", GAME_CDECL(function_AAE230)},

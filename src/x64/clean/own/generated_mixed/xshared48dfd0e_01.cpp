@@ -1,6 +1,7 @@
 // xshared48dfd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared48dfd0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared48dfd0e {
@@ -196,26 +197,71 @@ s32 function_49CC50(Object_12* self, Object_12* object, s32 arg2, s32 arg3, u32 
 }
 
 // 49E150
-s32 function_49E150(Object_12* self, s32 arg1, Object_12* object, s32 arg3, s32 arg4, s32 arg5) {
-    Object_38& local2 = argumentObject<Object_38>(2);
-    const s32 value_8 = self->field_8;
-    const s32 value_4 = local2.field_4;
-    const s32 value_C = local2.field_C;
-    const s32 value_82 = local2.field_8;
-    auto* child_0 = local2.field_0.get();
-    const s32 value = (value_4 - value_8 >> 2) * 32 + value_82;
-    Object_37 local{};
-    local.field_0.address = 0;
-    local.field_4 = value_4;
-    local.field_8 = value_82;
-    local.field_0.address = addressOf(child_0);
-    exe::function_49CC50(self, local.field_0, local.field_4, local.field_8, 1, value_C);
-    const s32 value_83 = self->field_8;
-    local2.field_4 = value_83;
-    local2.field_8 = 0;
-    local2.field_0.address = addressOf(self);
-    exe::STL_CheckedBitIterator_CopyAdvance(&local2, arg1, value);
-    return arg1;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_49E150(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg5 = memory<u32>(entry + 0x14), &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8);
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    ebx = ecx;
+    word10 = edi;
+    edi = memory<u32>(ebx + 8);
+    if (edi <= memory<u32>(ebx + 0xC)) goto at49E163;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_49E150 + 0x13);  // LIBCRT_unmatched_00bf6713
+at49E163:
+    if (ebx != 0) goto at49E16C;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_49E150 + 0x1C);  // LIBCRT_unmatched_00bf6713
+at49E16C:
+    eax = arg3;
+    edx = arg5;
+    ecx = arg4;
+    ebp = arg2;
+    esi = eax;
+    esi -= edi;
+    word14 = edx;
+    esi = u32(s32(esi) >> 2);
+    word18 = 1;
+    esi = esi << 5;
+    edi = (entry - 0x24);
+    esi += ecx;
+    { const u32 result = u32(ebp); zero = result == 0; }
+    memory<u32>(edi) = 0;
+    memory<u32>(edi + 4) = eax;
+    memory<u32>(edi + 8) = ecx;
+    if (!zero) goto at49E1A5;
+    enter(c, entry - 0x24, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_49E150 + 0x55);  // LIBCRT_unmatched_00bf6713
+at49E1A5:
+    ecx = ebx;
+    memory<u32>(edi) = ebp;
+    enter(c, entry - 0x24, game::exe::fn::shared::fn_49CC50, game::exe::fn::shared::fn_49E150 + 0x5E);
+    edi = memory<u32>(ebx + 8);
+    if (edi <= memory<u32>(ebx + 0xC)) goto at49E1BB;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_49E150 + 0x6B);  // LIBCRT_unmatched_00bf6713
+at49E1BB:
+    { const u32 result = u32(ebx); zero = result == 0; }
+    arg3 = edi;
+    arg4 = 0;
+    if (!zero) goto at49E1D0;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::shared::fn_49E150 + 0x80);  // LIBCRT_unmatched_00bf6713
+at49E1D0:
+    word14 = esi;
+    esi = arg1;
+    word18 = esi;
+    ecx = entry + 8;
+    arg2 = ebx;
+    enter(c, entry - 0x18, game::exe::fn::other::STL_CheckedBitIterator_CopyAdvance_0048F2E0, game::exe::fn::shared::fn_49E150 + 0x93);  // STL_CheckedBitIterator_CopyAdvance_0048F2E0
+    edi = word10;
+    eax = esi;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 0x18; return;
 }
 
 // 4A02E0
@@ -269,7 +315,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::fn_499030), "auto_mixed", "function_499030", GAME_MEMBER(function_499030)},
     {EXE_ROW(fn::shared::fn_499AC0), "auto_mixed", "function_499AC0", GAME_MEMBER(function_499AC0)},
     {EXE_ROW(fn::shared::fn_49CC50), "auto_mixed", "function_49CC50", GAME_MEMBER(function_49CC50)},
-    {EXE_ROW(fn::shared::fn_49E150), "auto_mixed", "function_49E150", GAME_MEMBER(function_49E150)},
+    {EXE_ROW(fn::shared::fn_49E150), "auto_mixed", "function_49E150", enter_49E150},
     {EXE_ROW(fn::mixed::SoldierType_Destruct), "auto_mixed", "SoldierType_Destruct", GAME_MEMBER(SoldierType_Destruct)},
 };
 extern "C" const x32::Fn k3a_0048F930 = GAME_MEMBER(function_48F930); extern "C" void k3_0048F930(x32::Cpu& c) { k3a_0048F930(c); }   // K3 direct target
@@ -278,7 +324,7 @@ extern "C" const x32::Fn k3a_00494770 = GAME_CDECL(function_494770); extern "C" 
 extern "C" const x32::Fn k3a_00499030 = GAME_MEMBER(function_499030); extern "C" void k3_00499030(x32::Cpu& c) { k3a_00499030(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00499AC0 = GAME_MEMBER(function_499AC0); extern "C" void k3_00499AC0(x32::Cpu& c) { k3a_00499AC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0049CC50 = GAME_MEMBER(function_49CC50); extern "C" void k3_0049CC50(x32::Cpu& c) { k3a_0049CC50(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0049E150 = GAME_MEMBER(function_49E150); extern "C" void k3_0049E150(x32::Cpu& c) { k3a_0049E150(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0049E150 = enter_49E150; extern "C" void k3_0049E150(x32::Cpu& c) { k3a_0049E150(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

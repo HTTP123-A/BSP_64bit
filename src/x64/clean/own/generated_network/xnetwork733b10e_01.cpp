@@ -1,6 +1,7 @@
 // xnetwork733b10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork733b10e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork733b10e {
@@ -28,12 +29,51 @@ s32 XLiveApplication_SetContextFour(XLiveApplication* self) {
 }
 
 // 737D60
-void XLiveApplication_ApplyProfileName() {
-    String string{};
-    exe::NativeString_Assign(&string, exe::XenonSystemManager_GetSelectedUsername(g_F8ABE8));
-    exe::PlayerProfile_SetDisplayName(g_E188A8 + 1616, &string);
-    exe::PlayerProfile_SetName(g_E188A8 + 1616, &string);
-    string.destroy();
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_737D60(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_XLiveApplication_ApplyProfileName;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    ecx = memory<u32>(game::exe::var::users);
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_XenonSystemManager_GetSelectedUsername, game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName + 0x23);  // XenonSystemManager_GetSelectedUsername
+    word18 = eax;
+    ecx = entry - 0x14;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName + 0x2D);  // NativeString_Assign
+    ecx = memory<u32>(game::exe::var::theGame);
+    eax = entry - 0x14;
+    word18 = eax;
+    ecx += 0x650u;
+    word4 = 0;
+    enter(c, entry - 0x18, game::exe::fn::files::BSP_PlayerProfile_SetDisplayName, game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName + 0x4A);  // PlayerProfile_SetDisplayName
+    ecx = entry - 0x14;
+    word18 = ecx;
+    ecx = memory<u32>(game::exe::var::theGame);
+    ecx += 0x650u;
+    enter(c, entry - 0x18, game::exe::fn::files::BSP_PlayerProfile_SetName, game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName + 0x5F);  // PlayerProfile_SetName
+    eax = word10;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at737DE5;
+    ecx = word14;
+    word18 = 1;
+    ecx += 1;
+    word1C = ecx;
+    word20 = eax;
+    enter(c, entry - 0x20, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName + 0x7E);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x20, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::network::BSP_XLiveApplication_ApplyProfileName + 0x85);  // SizedStoragePool_ReturnBlock
+at737DE5:
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // 741180
@@ -428,16 +468,11 @@ Object_21* SessionMessage_LANDCONVOY_CREATE_CreateEntity(SessionMessage* self) {
     return construct;
 }
 
-// 743D80
-void Vt00CFF354_Destruct(Vt00CFF354* self) {
-    self->field_0 = kTable_SessionMessage_;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_SessionMessage_MISSIONINFO_Construct), "auto_network", "SessionMessage_MISSIONINFO_Construct", GAME_MEMBER(SessionMessage_MISSIONINFO_Construct)},
     {EXE_ROW(fn::hud::BSP_XLiveApplication_SetContextSix), "auto_network", "XLiveApplication_SetContextSix", GAME_MEMBER(XLiveApplication_SetContextSix)},
     {EXE_ROW(fn::hud::BSP_XLiveApplication_SetContextFour), "auto_network", "XLiveApplication_SetContextFour", GAME_MEMBER(XLiveApplication_SetContextFour)},
-    {EXE_ROW(fn::network::BSP_XLiveApplication_ApplyProfileName), "auto_network", "XLiveApplication_ApplyProfileName", GAME_STDCALL(XLiveApplication_ApplyProfileName)},
+    {EXE_ROW(fn::network::BSP_XLiveApplication_ApplyProfileName), "auto_network", "XLiveApplication_ApplyProfileName", enter_737D60},
     {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_Destruct), "auto_network", "SessionMessage_LANDCONVOY_CREATE_Destruct", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Destruct)},
     {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_IsType), "auto_network", "SessionMessage_LANDCONVOY_CREATE_IsType", GAME_STDCALL(SessionMessage_LANDCONVOY_CREATE_IsType)},
     {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_Write), "auto_network", "SessionMessage_LANDCONVOY_CREATE_Write", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Write)},
@@ -445,7 +480,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_SessionMessage_LANDCONVOY_CREATE_Construct), "auto_network", "SessionMessage_LANDCONVOY_CREATE_Construct", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Construct)},
     {EXE_ROW(fn::network::LandConvoy_AttachAndBuildRoster), "auto_network", "LandConvoy_AttachAndBuildRoster", GAME_MEMBER(LandConvoy_AttachAndBuildRoster)},
     {EXE_ROW(fn::network::SessionMessage_LANDCONVOY_CREATE_CreateEntity), "auto_network", "SessionMessage_LANDCONVOY_CREATE_CreateEntity", GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_CreateEntity)},
-    {EXE_ROW(fn::network::Vt00CFF354_Destruct), "auto_network", "Vt00CFF354_Destruct", GAME_MEMBER(Vt00CFF354_Destruct)},
 };
 extern "C" const x32::Fn k3a_00733B10 = GAME_MEMBER(SessionMessage_MISSIONINFO_Construct); extern "C" void k3_00733B10(x32::Cpu& c) { k3a_00733B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00741A40 = GAME_MEMBER(SessionMessage_LANDCONVOY_CREATE_Construct); extern "C" void k3_00741A40(x32::Cpu& c) { k3a_00741A40(c); }   // K3 direct target

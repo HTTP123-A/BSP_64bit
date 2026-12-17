@@ -112,4 +112,8 @@ inline void cycleTarget(const void* screen) { return script::thiscall<void, 0x52
 namespace airOpsBlock {
 inline bool hasQueueRecords(const void* airBase) { return script::thiscall<bool, 0x7584B0>(airBase); }   // lifted; BSP_AirOpsBlock_HasQueueRecords; was airBase::isBusy
 }  // namespace airOpsBlock
+namespace mod {
+inline void landingSpeedLimit() { return script::cdecl_<void, 0x12519E0>(); }   // lifted; a patch of the mod in .ultra2 (JETLAND): the command in eax, keeps all registers
+inline int unitGone() { return script::cdecl_<int, 0x12527F3>(); }   // lifted; a patch of the mod in .ultra2: a unit is gone (planes, AI sub nodes)
+}  // namespace mod
 }  // namespace exe

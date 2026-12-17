@@ -1,571 +1,1163 @@
 // xcamera_and_inputb79bc0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputb79bc0f_calls.h"
+#include "../auto/plain_support.h"
 
 namespace game::xcamera_and_inputb79bc0f {
 namespace {
 // B79BC0
-// to polish: 39 places without a name, block left with break, long
-void ResourceInstance_BindAnimatorsSkinAndCameraTargets(ResourceInstance* self) {
-    ResourceInstance resourceInstance{};
-    exe::ResourceInstance_GetCompactTrackBindingRange(&resourceInstance, self);
-    ResourceInstance resourceInstance4{};
-    if (resourceInstance.unused != 0u) {
-        auto* allocate2 = as<AnimationRegistry>(allocate(32u));
-        Object_8* construct{};
-        if (!allocate2) {
-            construct = nullptr;
-        }
-        else {
-            construct = exe::AnimationRegistry_Construct(allocate2);
-        }
-        const u32 unused = resourceInstance.unused;
-        auto* resource = resourceInstance.resource.get();
-        for (u32 i = 0u; i < unused; ++i) {
-            exe::CompactTrackItem_RegisterAnimationNames(at<s32>(resource->field_14, s32(i) * 8 + 4), construct);
-        }
-        Object_8* child_2C{};
-        bool leave{};
-        u32 value{};
-        for (s32 j = 0; j < exe::ResourceInstance_GetNodeCount(self); ++j) {
-            const s32 value2 = at<s32>(pointer<u8>(self->field_14), j * 4);
-            auto* allocate3 = as<Object_11>(allocate(56u));
-            if (!allocate3) {
-                allocate3 = nullptr;
-            }
-            else {
-                s32 value3{};
-                if (value2 != 0 && callVirtual<bool>(pointer<void>(value2), 3, {exe::SkinModel_GetCurrentType()})) {
-                    value3 = value2;
-                }
-                else {
-                    value3 = 0;
-                }
-                allocate3->table = kTable_LogicalTextureBase;
-                allocate3->field_4 = 1;
-                allocate3->field_20.field_0.address = 0;
-                allocate3->field_20.field_4 = 0;
-                allocate3->field_28 = 0;
-                allocate3->field_2C.address = 0;
-                allocate3->field_8 = 0.0f;
-                allocate3->field_C = 0.0f;
-                allocate3->field_10 = 0.0f;
-                allocate3->field_14 = 0.0f;
-                allocate3->field_18 = 0.0f;
-                allocate3->field_1C = 0.0f;
-                resourceInstance4.field_10 = bitsOf(0.0f);
-                resourceInstance4.field_14 = bitsOf(0.0f);
-                resourceInstance4.field_18 = bitsOf(0.0f);
-                allocate3->table = kTable_Optimized3dNodeAnimator;
-                allocate3->field_30 = value3 == 0;
-                allocate3->compactTrackItem_34.address = 0;
-            }
-            do {
-                if (resourceInstance.unused == 0u) {
-                    exe::Node_AssignAnimator(value2, allocate3);
-                    child_2C = allocate3->field_2C.get();
-                    if (child_2C == construct) break;
-                }
-                else {
-                    value = 0u;
-                    leave = false;
-                    do {
-                        if (value2 == at<s32>(resource->field_14, s32(value) * 8)) {
-                            leave = true;
-                            break;
-                        }
-                        ++value;
-                    } while (value < resourceInstance.unused);
-                    if (!leave) {
-                        exe::Node_AssignAnimator(value2, allocate3);
-                        child_2C = allocate3->field_2C.get();
-                        if (child_2C == construct) break;
-                    }
-                    else {
-                        allocate3->compactTrackItem_34.address = at<s32>(resource->field_14, s32(value) * 8 + 4);
-                        exe::Node_AssignAnimator(value2, allocate3);
-                        child_2C = allocate3->field_2C.get();
-                        if (child_2C == construct) break;
-                    }
-                }
-                allocate3->field_2C.address = addressOf(construct);
-                hold(construct);
-                if (child_2C && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_2C->field_4}) == 0) callVirtual(child_2C, 0);
-            } while (false);
-            letGo(allocate3);
-        }
-        letGo(construct);
-    }
-    ResourceInstance resourceInstance3{};
-    exe::ResourceInstance_GetTrackBindingRange(&resourceInstance3, self);
-    if (resourceInstance3.unused != 0u) {
-        auto* allocate4 = as<AnimationRegistry>(allocate(32u));
-        Object_8* construct2{};
-        if (!allocate4) {
-            construct2 = nullptr;
-        }
-        else {
-            construct2 = exe::AnimationRegistry_Construct(allocate4);
-        }
-        PostprocessNodeTracks postprocessNodeTracks{};
-        postprocessNodeTracks.field_0.address = 0;
-        postprocessNodeTracks.field_4 = 0;
-        postprocessNodeTracks.field_8 = 0;
-        const s32 value_14 = self->field_14;
-        const s32 value4 = value_14 != 0 ? self->field_18 - value_14 >> 2 : 0;
-        exe::PostprocessNodeTracks_Resize(&postprocessNodeTracks, value4);
-        if (exe::ResourceInstance_GetNodeCount(self) > 0) {
-            auto* child_0 = postprocessNodeTracks.field_0.get();
-            s32 value5 = 0;
-            do {
-                child_0->field_0 = at<s32>(pointer<u8>(self->field_14), value5 * 4);
-                ++value5;
-                child_0 = advance(child_0, 16);
-            } while (value5 < exe::ResourceInstance_GetNodeCount(self));
-        }
-        if (resourceInstance3.unused != 0u) {
-            auto* resource2 = resourceInstance3.resource.get();
-            u32 value6 = 0u;
-            for (;;) {
-                const s32 value7 = at<s32>(resource2->field_14, s32(value6) * 8);
-                const s32 value_4 = postprocessNodeTracks.field_4;
-                CompactTrackItem* compactTrackItem = pointer<CompactTrackItem>(at<s32>(resource2->field_14, s32(value6) * 8 + 4));
-                if (value_4 <= 0) {
-                    exe::TrackItem_RegisterAnimationNames(compactTrackItem, construct2);
-                    ++value6;
-                    if (value6 >= resourceInstance3.unused) break;
-                }
-                else {
-                    auto* child_02 = postprocessNodeTracks.field_0.get();
-                    s32 value8 = 0;
-                    bool leave2 = false;
-                    do {
-                        if (child_02->field_0 == value7) {
-                            leave2 = true;
-                            break;
-                        }
-                        ++value8;
-                        child_02 = advance(child_02, 16);
-                    } while (value8 < value_4);
-                    if (!leave2) {
-                        exe::TrackItem_RegisterAnimationNames(compactTrackItem, construct2);
-                        ++value6;
-                        if (value6 >= resourceInstance3.unused) break;
-                    }
-                    else {
-                        auto* postprocessItemPointers = as<PostprocessItemPointers>(advance(postprocessNodeTracks.field_0.get(), value8 * 16 + 4));
-                        const s32 value_8 = postprocessItemPointers->field_8;
-                        if (postprocessItemPointers->field_4 == value_8) {
-                            s32 value9 = value_8 * 2;
-                            if (value9 <= 1) value9 = 1;
-                            exe::PostprocessItemPointers_Reserve(postprocessItemPointers, value9);
-                        }
-                        Ref<CompactTrackItem>* p = pointer<Ref<CompactTrackItem>>(postprocessItemPointers->field_0 + postprocessItemPointers->field_4 * 4);
-                        if (p) (*p).address = addressOf(compactTrackItem);
-                        ++postprocessItemPointers->field_4;
-                        exe::TrackItem_RegisterAnimationNames(compactTrackItem, construct2);
-                        ++value6;
-                        if (value6 >= resourceInstance3.unused) break;
-                    }
-                }
-            }
-        }
-        ResourceInstance resourceInstance2{};
-        if (postprocessNodeTracks.field_4 > 0) {
-            auto* child_03 = postprocessNodeTracks.field_0.get();
-            s32 value_42 = postprocessNodeTracks.field_4;
-            Object_5 local{};
-            Object_5 local2{};
-            s32 k{};
-            s32* p2{};
-            TrackItem* trackItem{};
-            s32 n{};
-            s32 index{};
-            Object_17* object{};
-            s32 stricmp{};
-            s32 trackUnchecked{};
-            Object_18* object2{};
-            s32 m{};
-            s32 value10{};
-            Object_5* object3{};
-            Object_19* object4{};
-            s32 lowerBound{};
-            s32 value_43{};
-            s32 value_44{};
-            for (;;) {
-                resourceInstance.field_10 = child_03->field_0;
-                auto* allocate5 = as<Object_11>(allocate(48u));
-                if (!allocate5) {
-                    allocate5 = nullptr;
-                }
-                else {
-                    allocate5->table = kTable_LogicalTextureBase;
-                    allocate5->field_4 = 1;
-                    allocate5->table = kTable_NodeAnimator;
-                    allocate5->field_20.field_0.address = 0;
-                    allocate5->field_20.field_4 = 0;
-                    allocate5->field_28 = 0;
-                    allocate5->field_2C.address = 0;
-                    allocate5->field_8 = 0.0f;
-                    allocate5->field_C = 0.0f;
-                    allocate5->field_10 = 0.0f;
-                    allocate5->field_14 = 0.0f;
-                    allocate5->field_18 = 0.0f;
-                    resourceInstance4.field_1C = 0.0f;
-                    resourceInstance4.field_20 = 0.0f;
-                    resourceInstance4.field_24 = 0.0f;
-                    allocate5->field_1C = 0.0f;
-                }
-                const s32 value_10 = construct2->field_10;
-                auto* animatorTrackPointers = &allocate5->field_20;
-                if (value_10 > allocate5->field_28) exe::AnimatorTrackPointers_Reserve(animatorTrackPointers, value_10);
-                for (k = animatorTrackPointers->field_4; k < value_10; ++k) {
-                    p2 = animatorTrackPointers->field_0.get() + k;
-                    if (p2) *p2 = 0;
-                }
-                while (value_10 < animatorTrackPointers->field_4) --animatorTrackPointers->field_4;
-                animatorTrackPointers->field_4 = value_10;
-                for (n = 0; n < allocate5->field_20.field_4; ++n) animatorTrackPointers->field_0.get()[n] = 0;
-                exe::Node_AssignAnimator(resourceInstance.field_10, allocate5);
-                auto* child_2C2 = allocate5->field_2C.get();
-                if (child_2C2 != construct2) {
-                    allocate5->field_2C.address = addressOf(construct2);
-                    hold(construct2);
-                    if (child_2C2 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_2C2->field_4}) == 0) callVirtual(child_2C2, 0);
-                }
-                letGo(allocate5);
-                for (m = 0; m < child_03->field_8; ++m) {
-                    trackItem = child_03->field_4.get()[m].get();
-                    for (index = 0; index < exe::TrackItem_GetTrackCount(trackItem); ++index) {
-                        do {
-                            object = pointer<Object_17>(at<s32>(pointer<u8>(resourceInstance.field_10), 304));
-                            trackUnchecked = exe::TrackItem_GetTrackUnchecked(trackItem, index);
-                            object2 = pointer<Object_18>(trackUnchecked + 8);
-                            object4 = pointer<Object_19>(object->field_2C + 8);
-                            lowerBound = exe::STL_AnimationNameTree_LowerBound(object4, object2);
-                            local2.field_4 = lowerBound;
-                            value_44 = object4->field_4;
-                            local2.field_0.address = addressOf(object4);
-                            if (lowerBound != value_44) {
-                                if (object2->field_0 == 0) {
-                                    stricmp = pointer<Object_20>(lowerBound)->field_C != 0 ? -1 : 0;
-                                }
-                                else {
-                                    if (pointer<Object_20>(lowerBound)->field_C == 0) {
-                                        object3 = &local2;
-                                        break;
-                                    }
-                                    stricmp = exe::stricmp(object2->field_4, pointer<Object_20>(lowerBound)->field_10);
-                                }
-                                if (stricmp >= 0) {
-                                    object3 = &local2;
-                                    break;
-                                }
-                            }
-                            local.field_4 = object4->field_4;
-                            local.field_0.address = addressOf(object4);
-                            object3 = &local;
-                        } while (false);
-                        value_43 = object3->field_4;
-                        resourceInstance2.field_14 = object4->field_4;
-                        value10 = value_43 != resourceInstance2.field_14 ? pointer<Object_20>(value_43)->field_14 : -1;
-                        object->field_20.get()[value10] = trackUnchecked;
-                    }
-                }
-                child_03 = advance(child_03, 16);
-                const s32 value11 = value_42 - 1;
-                if (value_42 == 1) break;
-                value_42 = value11;
-            }
-        }
-        exe::ResourceInstance_GetSkinBindingRange(&resourceInstance2, self);
-        s32 value_45 = postprocessNodeTracks.field_4;
-        PostprocessPairs postprocessPairs{};
-        u32 local3[3]{};
-        struct { Matrix part; u8 rest[8]; } matrix_{};
-        Matrix& matrix = matrix_.part;
-        if (value_45 > 0) {
-            auto* child_04 = postprocessNodeTracks.field_0.get();
-            auto* resource3 = resourceInstance2.resource.get();
-            SkinItem* item{};
-            Object_22* object5{};
-            s32 value12{};
-            s32 value14{};
-            Object_23* object6{};
-            float scalar{};
-            Object_24* name{};
-            s32 value_0{};
-            s32 angles{};
-            s32 value_02{};
-            Object_25* child_05{};
-            s32 value15{};
-            s32 value_82{};
-            Object_27* object7{};
-            s32 value16{};
-            CompactTrackItem* compactTrackItem2{};
-            bool leave3{};
-            s32 value17{};
-            s32 stricmp2{};
-            s32 value18{};
-            s32 value19{};
-            s32 value20{};
-            for (;;) {
-                const s32 value_03 = child_04->field_0;
-                if (!callVirtual<bool>(pointer<void>(value_03), 3, {exe::SkinModel_GetCurrentType()})) {
-                    if (pointer<Node>(value_03)->field_130) {
-                        const s32 localMatrix = exe::Node_GetLocalMatrix(value_03);
-                        std::memcpy(&matrix, pointer<void>(localMatrix), 64u);
-                        auto* child_130 = pointer<Node>(value_03)->field_130.get();
-                        child_130->field_8 = matrix.place;
-                        child_130->field_C = matrix.field_34;
-                        child_130->field_10 = matrix.field_38;
-                        auto* result = exe::Matrix_ExtractNodeAnimatorAngles(&matrix, local3);
-                        child_130->field_14 = result->x;
-                        child_130->field_18 = result->y;
-                        child_130->field_1C = result->z;
-                    }
-                }
-                else {
-                    postprocessPairs.field_0.address = 0;
-                    postprocessPairs.field_4 = 0;
-                    postprocessPairs.field_8 = 0;
-                    s32 value_46{};
-                    if (resourceInstance2.unused == 0u) {
-                        value_46 = 0;
-                    }
-                    else {
-                        u32 value13 = 0u;
-                        value_46 = 0;
-                        do {
-                            value14 = at<s32>(pointer<u8>(at<s32>(resource3->field_14, s32(value13) * 8)), 48);
-                            if (value14 != 0 && (value14 == value_03 || exe::Node_HasAncestor(value14, value_03))) {
-                                resourceInstance2.field_10 = at<s32>(resource3->field_14, s32(value13) * 8);
-                                value_82 = postprocessPairs.field_8;
-                                compactTrackItem2 = pointer<CompactTrackItem>(at<s32>(resource3->field_14, s32(value13) * 8 + 4));
-                                if (value_46 == value_82) {
-                                    value19 = value_82 * 2;
-                                    if (value19 <= 1) value19 = 1;
-                                    exe::PostprocessPairs_Reserve(&postprocessPairs, value19);
-                                    value_46 = postprocessPairs.field_4;
-                                }
-                                object5 = as<Object_22>(advance(postprocessPairs.field_0.get(), value_46 * 8));
-                                if (object5) {
-                                    object5->field_0 = resourceInstance2.field_10;
-                                    object5->compactTrackItem_4.address = addressOf(compactTrackItem2);
-                                }
-                                ++value_46;
-                                postprocessPairs.field_4 = value_46;
-                            }
-                            ++value13;
-                        } while (value13 < resourceInstance2.unused);
-                    }
-                    exe::SkinModel_ResizeBindings(value_03, value_46);
-                    auto* weightNames = exe::Mesh_GetWeightNames(exe::GeneratedModel_GetGeometry(value_03, 0));
-                    if (exe::ResourceInstance_GetItemCount(self) != 0u) {
-                        u32 value21 = 0u;
-                        for (;;) {
-                            item = exe::ResourceInstance_GetItem(self, value21);
-                            if (callVirtual<bool>(item, 3, {exe::SkinBindingItem_GetTypeDescriptor()}) && value_46 > 0) {
-                                child_05 = postprocessPairs.field_0.get();
-                                object7 = as<Object_27>(advance(child_05, 4));
-                                value17 = 0;
-                                leave3 = false;
-                                do {
-                                    if (item == object7->skinItem_0.get()) {
-                                        leave3 = true;
-                                        break;
-                                    }
-                                    ++value17;
-                                    object7 = advance(object7, 8);
-                                } while (value17 < value_46);
-                                if (!leave3) {
-                                    ++value21;
-                                    if (value21 >= exe::ResourceInstance_GetItemCount(self)) break;
-                                }
-                                else {
-                                    value18 = at<s32>(child_05, value17 * 8);
-                                    if (value18 != 0 && weightNames->field_4 > 0) {
-                                        value12 = 0;
-                                        value16 = 0;
-                                        do {
-                                            object6 = pointer<Object_23>(weightNames->field_0 + value12 * 8);
-                                            name = exe::SkinItem_GetName(item);
-                                            value_0 = object6->field_0;
-                                            value_02 = name->field_0;
-                                            if (value_0 == value_02) {
-                                                if (value_0 == 0) {
-                                                    stricmp2 = value_02 != 0 ? -1 : 0;
-                                                }
-                                                else if (value_02 == 0) {
-                                                    stricmp2 = value_02 + 1;
-                                                }
-                                                else {
-                                                    stricmp2 = exe::stricmp(object6->field_4, name->field_4);
-                                                }
-                                                if (stricmp2 == 0 && at<s32>(pointer<Node>(value_03)->field_184, value16) == 0) {
-                                                    scalar = exe::SkinItem_GetScalar(item);
-                                                    angles = exe::SkinItem_GetAngles(item);
-                                                    exe::SkinModel_BindNode(value_03, value12, value18, exe::SkinItem_GetTranslation(item), angles, scalar);
-                                                }
-                                            }
-                                            ++value12;
-                                            value16 += 96;
-                                        } while (value12 < weightNames->field_4);
-                                        value_46 = postprocessPairs.field_4;
-                                        ++value21;
-                                        if (value21 >= exe::ResourceInstance_GetItemCount(self)) break;
-                                    }
-                                    else {
-                                        ++value21;
-                                        if (value21 >= exe::ResourceInstance_GetItemCount(self)) break;
-                                    }
-                                }
-                            }
-                            else {
-                                ++value21;
-                                if (value21 >= exe::ResourceInstance_GetItemCount(self)) break;
-                            }
-                        }
-                    }
-                    exe::SkinModel_FinalizeBindings(value_03);
-                    const s32 value_83 = postprocessPairs.field_8;
-                    Object_25* new_{};
-                    if (value_83 < 0 && value_83 < 1) {
-                        new_ = exe::operator_new(8);
-                        if (value_46 > 0) {
-                            const s32 value22 = s32(postprocessPairs.field_0.address - addressOf(new_));
-                            auto* object8 = new_;
-                            s32 value23 = value_46;
-                            for (;;) {
-                                if (object8) {
-                                    part<s32>(object8->items_0, 0) = at<s32>(object8, value22);
-                                    part<s32>(object8->items_0, 4) = at<s32>(object8, value22 + 4);
-                                }
-                                object8 = advance(object8, 8);
-                                value15 = value23 - 1;
-                                if (value23 == 1) break;
-                                value23 = value15;
-                            }
-                        }
-                        exe::free(postprocessPairs.field_0);
-                        postprocessPairs.field_8 = 1;
-                    }
-                    else {
-                        new_ = postprocessPairs.field_0.get();
-                    }
-                    bool yes = value_46 <= 0;
-                    if (value_46 < 0) {
-                        auto* object9 = as<Object_26>(advance(new_, value_46 * 8));
-                        s32 value24 = -value_46;
-                        for (;;) {
-                            if (object9) {
-                                object9->field_0 = 0;
-                                object9->field_4 = 0;
-                            }
-                            object9 = advance(object9, 8);
-                            value20 = value24 - 1;
-                            if (value24 == 1) break;
-                            value24 = value20;
-                        }
-                        yes = value_46 <= 0;
-                    }
-                    if (!yes) {
-                        do {
-                            --value_46;
-                        } while (value_46 > 0);
-                    }
-                    postprocessPairs.field_4 = 0;
-                    exe::free(new_);
-                    resource3 = resourceInstance2.resource.get();
-                }
-                child_04 = advance(child_04, 16);
-                const s32 value25 = value_45 - 1;
-                if (value_45 == 1) break;
-                value_45 = value25;
-            }
-        }
-        letGo(construct2);
-        exe::PostprocessNodeTracks_Resize(&postprocessNodeTracks, 0);
-        exe::free(postprocessNodeTracks.field_0);
-    }
-    for (s32 index2 = 0; index2 < exe::ResourceInstance_GetNodeCount(self); ++index2) {
-        Object_17* object10 = pointer<Object_17>(at<s32>(pointer<u8>(at<s32>(pointer<u8>(self->field_14), index2 * 4)), 304));
-        if (object10) callVirtual(object10, 8);
-    }
-    exe::ResourceInstance_GetCameraBindingRange(&resourceInstance4, self);
-    String string{};
-    s32 value_04{};
-    s32 stricmp3{};
-    s32 value_102{};
-    Object_32* nameHeader{};
-    for (u32 index3 = 0u; index3 < resourceInstance4.unused; ++index3) {
-        auto* resource4 = resourceInstance4.resource.get();
-        const s32 value26 = at<s32>(resource4->field_14, s32(index3) * 8);
-        CompactTrackItem* compactTrackItem3 = pointer<CompactTrackItem>(at<s32>(resource4->field_14, s32(index3) * 8 + 4));
-        string.length = 0;
-        string.characters.address = 0;
-        exe::NativeString_Resize(&string, 0, 1);
-        auto* characters = string.characters.get();
-        const s32 length2 = string.length;
-        if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), u32(length2 + 1));
-        s32 stricmp4{};
-        if (compactTrackItem3->field_10 == 0) {
-            stricmp4 = length2 != 0 ? -1 : 0;
-        }
-        else if (length2 == 0) {
-            stricmp4 = 1;
-        }
-        else {
-            stricmp4 = exe::stricmp(compactTrackItem3->field_14, characters);
-        }
-        const bool yes2 = stricmp4 != 0;
-        if (characters) {
-            auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
-        }
-        if (yes2 && exe::ResourceInstance_GetNodeCount(self) > 0) {
-            s32 value27 = 0;
-            bool leave4 = false;
-            for (;;) {
-                nameHeader = exe::Node_GetNameHeader(at<s32>(pointer<u8>(self->field_14), value27 * 4));
-                value_04 = nameHeader->field_0;
-                value_102 = compactTrackItem3->field_10;
-                if (value_102 == value_04) {
-                    if (value_102 == 0) {
-                        stricmp3 = value_04 != 0 ? -1 : 0;
-                    }
-                    else if (value_04 == 0) {
-                        stricmp3 = value_04 + 1;
-                    }
-                    else {
-                        stricmp3 = exe::stricmp(compactTrackItem3->field_14, nameHeader->field_4);
-                    }
-                    if (stricmp3 == 0) break;
-                }
-                ++value27;
-                if (value27 >= exe::ResourceInstance_GetNodeCount(self)) {
-                    leave4 = true;
-                    break;
-                }
-            }
-            if (!leave4) {
-                const s32 value_438 = pointer<Node>(value26)->field_438;
-                const s32 value28 = at<s32>(pointer<u8>(self->field_14), value27 * 4);
-                if (value_438 != 0) {
-                    letGo(pointer<void>(value_438));
-                    pointer<Node>(value26)->field_438 = 0;
-                }
-                pointer<Node>(value26)->field_438 = value28;
-                hold(pointer<void>(value28));
-            }
-        }
-        exe::Camera_SetFieldOfView(value26, compactTrackItem3->field_8);
-        exe::Camera_SetAspectRatio(value26, compactTrackItem3->field_C);
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_B79BC0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    push(c, ebp);
+    ebp = esp;
+    esp &= 0xFFFFFFF8u;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::ResourceInstance_BindAnimatorsSkinAndCameraTarge);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x104u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    ebx = ecx;
+    push(c, edi);
+    push(c, ebx);
+    ecx = esp + 0x4C;
+    memory<u32>(esp + 0x2C) = ebx;
+    enter(c, esp, game::exe::fn::camera::BSP_ResourceInstance_GetCompactTrackBindingRange, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x35);  // ResourceInstance_GetCompactTrackBindingRange
+    if (memory<u32>(esp + 0x54) == 0) goto atB79ED8;
+    push(c, 0x20u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x47);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x24) = eax;
+    ecx = 0;
+    { const u32 left = eax, right = ecx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x11C) = ecx;
+    if (zero) goto atB79C28;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::models::BSP_AnimationRegistry_Construct, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x62);  // AnimationRegistry_Construct
+    memory<u32>(esp + 0x10) = eax;
+    goto atB79C2C;
+atB79C28:
+    memory<u32>(esp + 0x10) = ecx;
+atB79C2C:
+    edi = memory<u32>(esp + 0x54);
+    ebp = memory<u32>(esp + 0x50);
+    esi = 0;
+    { const u32 result = u32(edi); carry = false; zero = result == 0; }
+    memory<u32>(esp + 0x11C) = 0xFFFFFFFFu;
+    if (carry || zero) goto atB79CB5;
+atB79C45:
+    if (memory<u32>(esp + 0x4C) != 0) goto atB79C51;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x91);  // LIBCRT_unmatched_00bf6713
+atB79C51:
+    eax = memory<u32>(esp + 0x4C);
+    if (ebp != memory<u32>(eax + 4)) goto atB79C5F;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x9F);  // LIBCRT_unmatched_00bf6713
+atB79C5F:
+    ecx = memory<u32>(ebp + 0x14);
+    if (ecx == 0) goto atB79C72;
+    eax = memory<u32>(ebp + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (esi < eax) goto atB79C77;
+atB79C72:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xB7);  // LIBCRT_unmatched_00bf6713
+atB79C77:
+    ecx = memory<u32>(esp + 0x4C);
+    if (ebp != memory<u32>(ecx + 4)) goto atB79C85;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC5);  // LIBCRT_unmatched_00bf6713
+atB79C85:
+    ecx = memory<u32>(ebp + 0x14);
+    if (ecx == 0) goto atB79C98;
+    eax = memory<u32>(ebp + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (esi < eax) goto atB79C9D;
+atB79C98:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xDD);  // LIBCRT_unmatched_00bf6713
+atB79C9D:
+    edx = memory<u32>(ebp + 0x14);
+    eax = memory<u32>(esp + 0x10);
+    ecx = memory<u32>(edx + esi * 8 + 4);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::models::BSP_CompactTrackItem_RegisterAnimationNames, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xEE);  // CompactTrackItem_RegisterAnimationNames
+    esi += 1;
+    if (esi < edi) goto atB79C45;
+atB79CB5:
+    ecx = ebx;
+    memory<u32>(esp + 0x14) = 0;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x104);  // ResourceInstance_GetNodeCount
+    if (s32(eax) <= 0) goto atB79EBE;
+    esp = esp;
+atB79CD0:
+    ecx = memory<u32>(ebx + 0x14);
+    if (ecx == 0) goto atB79CE5;
+    eax = memory<u32>(ebx + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (memory<u32>(esp + 0x14) < eax) goto atB79CEA;
+atB79CE5:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x12A);  // LIBCRT_unmatched_00bf6713
+atB79CEA:
+    ecx = memory<u32>(ebx + 0x14);
+    edx = memory<u32>(esp + 0x14);
+    edi = memory<u32>(ecx + edx * 4);
+    push(c, 0x38u);
+    memory<u32>(esp + 0x1C) = edi;
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x13F);  // operator_new_00bf681b
+    esi = eax;
+    esp += 4;
+    memory<u32>(esp + 0x24) = esi;
+    ecx = 0;
+    { const u32 left = esi, right = ecx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x11C) = 1;
+    if (zero) goto atB79DAC;
+    if (edi == ecx) goto atB79D42;
+    eax = memory<u32>(edi);
+    memory<u32>(esp + 0x20) = eax;
+    enter(c, esp, game::exe::fn::scene::typeSkinModel, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x16C);  // SkinModel_GetCurrentType
+    push(c, eax);
+    eax = memory<u32>(esp + 0x24);
+    eax = memory<u32>(eax + 0xC);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x178);
+    ecx = 0;
+    if (u8(eax) == 0) goto atB79D42;
+    eax = edi;
+    goto atB79D44;
+atB79D42:
+    eax = 0;
+atB79D44:
+    x0 = {};
+    memory<u32>(esi) = game::exe::vtable::EffectsCounted;
+    memory<u32>(esi + 4) = 1;
+    memory<u32>(esi + 0x20) = ecx;
+    memory<u32>(esi + 0x24) = ecx;
+    memory<u32>(esi + 0x28) = ecx;
+    memory<u32>(esi + 0x2C) = ecx;
+    memory<u32>(esi + 8) = x0.u[0];
+    memory<u32>(esi + 0xC) = x0.u[0];
+    memory<u32>(esi + 0x10) = x0.u[0];
+    memory<u32>(esi + 0x14) = x0.u[0];
+    memory<u32>(esi + 0x18) = x0.u[0];
+    { const u32 left = eax, right = ecx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi + 0x1C) = x0.u[0];
+    setLow(edx, (zero) ? 1 : 0);
+    memory<u32>(esp + 0xAC) = x0.u[0];
+    memory<u32>(esp + 0xB0) = x0.u[0];
+    memory<u32>(esp + 0xB4) = x0.u[0];
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D62EB0;
+    memory<u8>(esi + 0x30) = u8(u8(edx));
+    memory<u32>(esi + 0x34) = ecx;
+    goto atB79DAE;
+atB79DAC:
+    esi = 0;
+atB79DAE:
+    edi = 0;
+    { const u32 left = memory<u32>(esp + 0x54), right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
+    memory<u32>(esp + 0x11C) = 0xFFFFFFFFu;
+    if (carry || zero) goto atB79E4A;
+atB79DC5:
+    if (memory<u32>(esp + 0x4C) != 0) goto atB79DD1;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x211);  // LIBCRT_unmatched_00bf6713
+atB79DD1:
+    eax = memory<u32>(esp + 0x4C);
+    if (ebp != memory<u32>(eax + 4)) goto atB79DDF;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x21F);  // LIBCRT_unmatched_00bf6713
+atB79DDF:
+    ecx = memory<u32>(ebp + 0x14);
+    if (ecx == 0) goto atB79DF2;
+    eax = memory<u32>(ebp + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (edi < eax) goto atB79DF7;
+atB79DF2:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x237);  // LIBCRT_unmatched_00bf6713
+atB79DF7:
+    ecx = memory<u32>(ebp + 0x14);
+    edx = memory<u32>(esp + 0x18);
+    if (edx == memory<u32>(ecx + edi * 8)) goto atB79E0E;
+    edi += 1;
+    if (edi < memory<u32>(esp + 0x54)) goto atB79DC5;
+    goto atB79E4A;
+atB79E0E:
+    if (memory<u32>(esp + 0x4C) != 0) goto atB79E1A;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x25A);  // LIBCRT_unmatched_00bf6713
+atB79E1A:
+    eax = memory<u32>(esp + 0x4C);
+    if (ebp != memory<u32>(eax + 4)) goto atB79E28;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x268);  // LIBCRT_unmatched_00bf6713
+atB79E28:
+    ecx = memory<u32>(ebp + 0x14);
+    if (ecx == 0) goto atB79E3B;
+    eax = memory<u32>(ebp + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (edi < eax) goto atB79E40;
+atB79E3B:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x280);  // LIBCRT_unmatched_00bf6713
+atB79E40:
+    ecx = memory<u32>(ebp + 0x14);
+    edi = memory<u32>(ecx + edi * 8 + 4);
+    memory<u32>(esi + 0x34) = edi;
+atB79E4A:
+    ecx = memory<u32>(esp + 0x18);
+    push(c, esi);
+    enter(c, esp, game::exe::fn::models::BSP_Node_AssignAnimator, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x294);  // Node_AssignAnimator
+    edi = memory<u32>(esi + 0x2C);
+    if (edi == memory<u32>(esp + 0x10)) goto atB79E8E;
+    eax = memory<u32>(esp + 0x10);
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(esi + 0x2C) = eax;
+    if (zero) goto atB79E74;
+    edx = eax;
+    edx += 4;
+    push(c, edx);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x2B4);
+atB79E74:
+    if (edi == 0) goto atB79E8E;
+    eax = edi + 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x2C2);
+    if (eax != 0) goto atB79E8E;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x2CE);
+atB79E8E:
+    ecx = esi + 4;
+    push(c, ecx);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x2D8);
+    if (eax != 0) goto atB79EA4;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x2E4);
+atB79EA4:
+    esi = memory<u32>(esp + 0x14);
+    esi += 1;
+    ecx = ebx;
+    memory<u32>(esp + 0x14) = esi;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x2F6);  // ResourceInstance_GetNodeCount
+    if (s32(esi) < s32(eax)) goto atB79CD0;
+atB79EBE:
+    esi = memory<u32>(esp + 0x10);
+    ecx = esi + 4;
+    push(c, ecx);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x30C);
+    if (eax != 0) goto atB79ED8;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x318);
+atB79ED8:
+    push(c, ebx);
+    ecx = esp + 0x90;
+    enter(c, esp, game::exe::fn::camera::BSP_ResourceInstance_GetTrackBindingRange, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x325);  // ResourceInstance_GetTrackBindingRange
+    ebp = 0;
+    if (memory<u32>(esp + 0x98) == ebp) goto atB7A744;
+    push(c, 0x20u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x33B);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x24) = eax;
+    { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x11C) = 2;
+    if (zero) goto atB79F1E;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::models::BSP_AnimationRegistry_Construct, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x358);  // AnimationRegistry_Construct
+    memory<u32>(esp + 0x18) = eax;
+    goto atB79F22;
+atB79F1E:
+    memory<u32>(esp + 0x18) = ebp;
+atB79F22:
+    memory<u32>(esp + 0x3C) = ebp;
+    memory<u32>(esp + 0x40) = ebp;
+    memory<u32>(esp + 0x44) = ebp;
+    ecx = memory<u32>(ebx + 0x14);
+    { const u32 left = ecx, right = ebp, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x11C) = 3;
+    if (!zero) goto atB79F44;
+    eax = 0;
+    goto atB79F4C;
+atB79F44:
+    eax = memory<u32>(ebx + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+atB79F4C:
+    push(c, eax);
+    ecx = esp + 0x40;
+    enter(c, esp, game::exe::fn::postprocessNodeTracks::resize, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x396);  // PostprocessNodeTracks_Resize
+    ecx = ebx;
+    esi = 0;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x39F);  // ResourceInstance_GetNodeCount
+    if (s32(eax) <= 0) goto atB79F9A;
+    edi = memory<u32>(esp + 0x3C);
+atB79F67:
+    ecx = memory<u32>(ebx + 0x14);
+    if (ecx == 0) goto atB79F7A;
+    eax = memory<u32>(ebx + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (esi < eax) goto atB79F7F;
+atB79F7A:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x3BF);  // LIBCRT_unmatched_00bf6713
+atB79F7F:
+    ecx = memory<u32>(ebx + 0x14);
+    edx = memory<u32>(ecx + esi * 4);
+    memory<u32>(edi) = edx;
+    ecx = ebx;
+    esi += 1;
+    edi += 0x10u;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x3D4);  // ResourceInstance_GetNodeCount
+    if (s32(esi) < s32(eax)) goto atB79F67;
+    ebp = 0;
+atB79F9A:
+    if (memory<u32>(esp + 0x98) <= ebp) goto atB7A085;
+    edi = memory<u32>(esp + 0x94);
+    edi = edi;
+atB79FB0:
+    ebx = memory<u32>(esp + 0x90);
+    if (ebx != 0) goto atB79FC0;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x400);  // LIBCRT_unmatched_00bf6713
+atB79FC0:
+    if (edi != memory<u32>(ebx + 4)) goto atB79FCA;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x40A);  // LIBCRT_unmatched_00bf6713
+atB79FCA:
+    ecx = memory<u32>(edi + 0x14);
+    if (ecx == 0) goto atB79FDD;
+    eax = memory<u32>(edi + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (ebp < eax) goto atB79FE2;
+atB79FDD:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x422);  // LIBCRT_unmatched_00bf6713
+atB79FE2:
+    { const u32 left = edi, right = memory<u32>(ebx + 4), result = u32(left - right); zero = result == 0; }
+    eax = memory<u32>(edi + 0x14);
+    esi = memory<u32>(eax + ebp * 8);
+    if (!zero) goto atB79FF2;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x432);  // LIBCRT_unmatched_00bf6713
+atB79FF2:
+    ecx = memory<u32>(edi + 0x14);
+    if (ecx == 0) goto atB7A005;
+    eax = memory<u32>(edi + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (ebp < eax) goto atB7A00A;
+atB7A005:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x44A);  // LIBCRT_unmatched_00bf6713
+atB7A00A:
+    edx = memory<u32>(esp + 0x40);
+    ecx = memory<u32>(edi + 0x14);
+    ebx = memory<u32>(ecx + ebp * 8 + 4);
+    eax = 0;
+    if (s32(edx) <= 0) goto atB7A069;
+    ecx = memory<u32>(esp + 0x3C);
+atB7A020:
+    if (memory<u32>(ecx) == esi) goto atB7A030;
+    eax += 1;
+    ecx += 0x10u;
+    if (s32(eax) < s32(edx)) goto atB7A020;
+    goto atB7A069;
+atB7A030:
+    edx = memory<u32>(esp + 0x3C);
+    eax = eax << 4;
+    esi = eax + edx + 4;
+    eax = memory<u32>(esi + 8);
+    if (memory<u32>(esi + 4) != eax) goto atB7A057;
+    eax += eax;
+    if (s32(eax) > 1) goto atB7A04F;
+    eax = 1;
+atB7A04F:
+    push(c, eax);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::other::BSP_PostprocessItemPointers_Reserve, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x497);  // PostprocessItemPointers_Reserve
+atB7A057:
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(esi);
+    eax = ecx + eax * 4;
+    if (eax == 0) goto atB7A065;
+    memory<u32>(eax) = ebx;
+atB7A065:
+    memory<u32>(esi + 4) += 1;
+atB7A069:
+    edx = memory<u32>(esp + 0x18);
+    push(c, edx);
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::models::BSP_TrackItem_RegisterAnimationNames, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x4B5);  // TrackItem_RegisterAnimationNames
+    ebp += 1;
+    if (ebp < memory<u32>(esp + 0x98)) goto atB79FB0;
+atB7A085:
+    if (s32(memory<u32>(esp + 0x40)) <= 0) goto atB7A30F;
+    eax = memory<u32>(esp + 0x3C);
+    ecx = memory<u32>(esp + 0x40);
+    memory<u32>(esp + 0x14) = eax;
+    memory<u32>(esp + 0x20) = ecx;
+atB7A0A0:
+    edx = memory<u32>(esp + 0x14);
+    eax = memory<u32>(edx);
+    push(c, 0x30u);
+    memory<u32>(esp + 0x5C) = eax;
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x4F1);  // operator_new_00bf681b
+    edi = 0;
+    esp += 4;
+    if (eax == edi) goto atB7A117;
+    x0 = {};
+    memory<u32>(eax) = game::exe::vtable::EffectsCounted;
+    memory<u32>(eax + 4) = 1;
+    memory<u32>(eax) = game::exe::vtable::NodeAnimator;
+    memory<u32>(eax + 0x20) = edi;
+    memory<u32>(eax + 0x24) = edi;
+    memory<u32>(eax + 0x28) = edi;
+    memory<u32>(eax + 0x2C) = edi;
+    memory<u32>(eax + 8) = x0.u[0];
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x0.u[0];
+    memory<u32>(eax + 0x14) = x0.u[0];
+    memory<u32>(eax + 0x18) = x0.u[0];
+    memory<u32>(esp + 0xB8) = x0.u[0];
+    memory<u32>(esp + 0xBC) = x0.u[0];
+    memory<u32>(esp + 0xC0) = x0.u[0];
+    memory<u32>(eax + 0x1C) = x0.u[0];
+    edi = eax;
+atB7A117:
+    ebx = memory<u32>(esp + 0x18);
+    ebp = memory<u32>(ebx + 0x10);
+    { const u32 left = ebp, right = memory<u32>(edi + 0x28), result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
+    esi = edi + 0x20;
+    if (less || zero) goto atB7A12E;
+    push(c, ebp);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::models::BSP_AnimatorTrackPointers_Reserve, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x56E);  // AnimatorTrackPointers_Reserve
+atB7A12E:
+    eax = memory<u32>(esi + 4);
+    if (s32(eax) >= s32(ebp)) goto atB7A14B;
+atB7A135:
+    ecx = memory<u32>(esi);
+    ecx = ecx + eax * 4;
+    if (ecx == 0) goto atB7A144;
+    memory<u32>(ecx) = 0;
+atB7A144:
+    eax += 1;
+    if (s32(eax) < s32(ebp)) goto atB7A135;
+atB7A14B:
+    if (s32(ebp) >= s32(memory<u32>(esi + 4))) goto atB7A15B;
+    eax |= 0xFFFFFFFFu;
+atB7A153:
+    memory<u32>(esi + 4) += eax;
+    if (s32(ebp) < s32(memory<u32>(esi + 4))) goto atB7A153;
+atB7A15B:
+    eax = 0;
+    memory<u32>(esi + 4) = ebp;
+    if (s32(memory<u32>(edi + 0x24)) <= s32(eax)) goto atB7A181;
+    goto atB7A170;
+atB7A170:
+    edx = memory<u32>(esi);
+    memory<u32>(edx + eax * 4) = 0;
+    eax += 1;
+    if (s32(eax) < s32(memory<u32>(edi + 0x24))) goto atB7A170;
+atB7A181:
+    ecx = memory<u32>(esp + 0x58);
+    push(c, edi);
+    enter(c, esp, game::exe::fn::models::BSP_Node_AssignAnimator, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x5CB);  // Node_AssignAnimator
+    esi = memory<u32>(edi + 0x2C);
+    if (esi == ebx) goto atB7A1B9;
+    memory<u32>(edi + 0x2C) = ebx;
+    ebx += 4;
+    push(c, ebx);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x5DF);
+    if (esi == 0) goto atB7A1B9;
+    eax = esi + 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x5ED);
+    if (eax != 0) goto atB7A1B9;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x5F9);
+atB7A1B9:
+    ecx = edi + 4;
+    push(c, ecx);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x603);
+    if (eax != 0) goto atB7A1CF;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x60F);
+atB7A1CF:
+    eax = 0;
+    memory<u32>(esp + 0x1C) = eax;
+atB7A1D5:
+    ecx = memory<u32>(esp + 0x14);
+    if (s32(eax) >= s32(memory<u32>(ecx + 8))) goto atB7A2FD;
+    ecx = memory<u32>(ecx + 4);
+    ecx = memory<u32>(ecx + eax * 4);
+    memory<u32>(esp + 0x2C) = ecx;
+    memory<u32>(esp + 0x10) = 0;
+    enter(c, esp, game::exe::fn::other::BSP_TrackItem_GetTrackCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x639);  // TrackItem_GetTrackCount
+    if (s32(eax) <= 0) goto atB7A2EF;
+atB7A201:
+    eax = memory<u32>(esp + 0x10);
+    edx = memory<u32>(esp + 0x58);
+    ecx = memory<u32>(esp + 0x2C);
+    ebx = memory<u32>(edx + 0x130);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::BSP_TrackItem_GetTrackUnchecked, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x659);  // TrackItem_GetTrackUnchecked
+    edi = eax + 8;
+    memory<u32>(esp + 0x24) = eax;
+    eax = memory<u32>(ebx + 0x2C);
+    esi = eax + 8;
+    push(c, edi);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::models::STL_AnimationNameTree_LowerBound, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x66E);  // STL_AnimationNameTree_LowerBound
+    { const u32 result = u32(esi); zero = result == 0; }
+    ebp = eax;
+    memory<u32>(esp + 0x88) = ebp;
+    if (!zero) goto atB7A240;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x680);  // LIBCRT_unmatched_00bf6713
+atB7A240:
+    { const u32 left = ebp, right = memory<u32>(esi + 4), result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x84) = esi;
+    if (zero) goto atB7A27D;
+    if (memory<u32>(edi) != 0) goto atB7A25A;
+    eax = memory<u32>(ebp + 0xC);
+    { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    goto atB7A270;
+atB7A25A:
+    if (memory<u32>(ebp + 0xC) == 0) goto atB7A274;
+    ecx = memory<u32>(ebp + 0x10);
+    edx = memory<u32>(edi + 4);
+    push(c, ecx);
+    push(c, edx);
+    enter(c, esp, game::exe::fn::other::stricmp, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x6AD);  // __stricmp
+    esp += 8;
+atB7A270:
+    if (s32(eax) < 0) goto atB7A27D;
+atB7A274:
+    eax = esp + 0x84;
+    goto atB7A28F;
+atB7A27D:
+    eax = memory<u32>(esi + 4);
+    memory<u32>(esp + 0x80) = eax;
+    memory<u32>(esp + 0x7C) = esi;
+    eax = esp + 0x7C;
+atB7A28F:
+    edi = memory<u32>(eax);
+    { const u32 result = u32(edi); zero = result == 0; }
+    ecx = memory<u32>(esi + 4);
+    ebp = memory<u32>(eax + 4);
+    memory<u32>(esp + 0x78) = ecx;
+    if (zero) goto atB7A2A3;
+    if (edi == esi) goto atB7A2A8;
+atB7A2A3:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x6E8);  // LIBCRT_unmatched_00bf6713
+atB7A2A8:
+    if (ebp != memory<u32>(esp + 0x78)) goto atB7A2B3;
+    eax |= 0xFFFFFFFFu;
+    goto atB7A2C9;
+atB7A2B3:
+    if (edi != 0) goto atB7A2BC;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x6FC);  // LIBCRT_unmatched_00bf6713
+atB7A2BC:
+    if (ebp != memory<u32>(edi + 4)) goto atB7A2C6;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x706);  // LIBCRT_unmatched_00bf6713
+atB7A2C6:
+    eax = memory<u32>(ebp + 0x14);
+atB7A2C9:
+    edx = memory<u32>(ebx + 0x20);
+    ecx = memory<u32>(esp + 0x24);
+    esi = memory<u32>(esp + 0x10);
+    memory<u32>(edx + eax * 4) = ecx;
+    ecx = memory<u32>(esp + 0x2C);
+    esi += 1;
+    memory<u32>(esp + 0x10) = esi;
+    enter(c, esp, game::exe::fn::other::BSP_TrackItem_GetTrackCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x727);  // TrackItem_GetTrackCount
+    if (s32(esi) < s32(eax)) goto atB7A201;
+atB7A2EF:
+    memory<u32>(esp + 0x1C) += 1;
+    eax = memory<u32>(esp + 0x1C);
+    goto atB7A1D5;
+atB7A2FD:
+    ecx += 0x10u;
+    { const u32 left = memory<u32>(esp + 0x20), right = 1, result = u32(left - right); memory<u32>(esp + 0x20) = result; zero = result == 0; }
+    memory<u32>(esp + 0x14) = ecx;
+    if (!zero) goto atB7A0A0;
+atB7A30F:
+    edx = memory<u32>(esp + 0x28);
+    push(c, edx);
+    ecx = esp + 0x68;
+    enter(c, esp, game::exe::fn::models::BSP_ResourceInstance_GetSkinBindingRange, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x75D);  // ResourceInstance_GetSkinBindingRange
+    eax = memory<u32>(esp + 0x40);
+    if (s32(eax) <= 0) goto atB7A701;
+    ecx = memory<u32>(esp + 0x3C);
+    ebp = memory<u32>(esp + 0x6C);
+    memory<u32>(esp + 0x14) = ecx;
+    memory<u32>(esp + 0x2C) = eax;
+atB7A339:
+    edx = memory<u32>(esp + 0x14);
+    edi = memory<u32>(edx);
+    esi = memory<u32>(edi);
+    memory<u32>(esp + 0x10) = edi;
+    enter(c, esp, game::exe::fn::scene::typeSkinModel, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x78A);  // SkinModel_GetCurrentType
+    push(c, eax);
+    eax = memory<u32>(esi + 0xC);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x792);
+    if (u8(eax) == 0) goto atB7A678;
+    esi = 0;
+    ebx = 0;
+    memory<u32>(esp + 0x30) = esi;
+    memory<u32>(esp + 0x34) = ebx;
+    memory<u32>(esp + 0x38) = esi;
+    { const u32 left = memory<u32>(esp + 0x70), right = esi, result = u32(left - right); carry = left < right; zero = result == 0; }
+    memory<u8>(esp + 0x11C) = u8(4);
+    if (carry || zero) goto atB7A47D;
+atB7A37C:
+    if (memory<u32>(esp + 0x68) != 0) goto atB7A388;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x7C8);  // LIBCRT_unmatched_00bf6713
+atB7A388:
+    ecx = memory<u32>(esp + 0x68);
+    if (ebp != memory<u32>(ecx + 4)) goto atB7A396;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x7D6);  // LIBCRT_unmatched_00bf6713
+atB7A396:
+    ecx = memory<u32>(ebp + 0x14);
+    if (ecx == 0) goto atB7A3A9;
+    eax = memory<u32>(ebp + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (esi < eax) goto atB7A3AE;
+atB7A3A9:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x7EE);  // LIBCRT_unmatched_00bf6713
+atB7A3AE:
+    edx = memory<u32>(ebp + 0x14);
+    eax = memory<u32>(edx + esi * 8);
+    ecx = memory<u32>(eax + 0x30);
+    if (ecx == 0) goto atB7A470;
+    if (ecx == edi) goto atB7A3D2;
+    edx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_Node_HasAncestor, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x80A);  // Node_HasAncestor
+    if (u8(eax) == 0) goto atB7A470;
+atB7A3D2:
+    eax = memory<u32>(esp + 0x68);
+    if (ebp != memory<u32>(eax + 4)) goto atB7A3E0;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x820);  // LIBCRT_unmatched_00bf6713
+atB7A3E0:
+    ecx = memory<u32>(ebp + 0x14);
+    if (ecx == 0) goto atB7A3F3;
+    eax = memory<u32>(ebp + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (esi < eax) goto atB7A3F8;
+atB7A3F3:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x838);  // LIBCRT_unmatched_00bf6713
+atB7A3F8:
+    ecx = memory<u32>(ebp + 0x14);
+    eax = memory<u32>(esp + 0x68);
+    { const u32 left = ebp, right = memory<u32>(eax + 4), result = u32(left - right); zero = result == 0; }
+    edx = memory<u32>(ecx + esi * 8);
+    memory<u32>(esp + 0x74) = edx;
+    if (!zero) goto atB7A410;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x850);  // LIBCRT_unmatched_00bf6713
+atB7A410:
+    ecx = memory<u32>(ebp + 0x14);
+    if (ecx == 0) goto atB7A423;
+    eax = memory<u32>(ebp + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (esi < eax) goto atB7A428;
+atB7A423:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x868);  // LIBCRT_unmatched_00bf6713
+atB7A428:
+    eax = memory<u32>(esp + 0x38);
+    { const u32 left = ebx, right = eax, result = u32(left - right); zero = result == 0; }
+    ecx = memory<u32>(ebp + 0x14);
+    edi = memory<u32>(ecx + esi * 8 + 4);
+    if (!zero) goto atB7A451;
+    eax += eax;
+    if (s32(eax) > 1) goto atB7A443;
+    eax = 1;
+atB7A443:
+    push(c, eax);
+    ecx = esp + 0x34;
+    enter(c, esp, game::exe::fn::other::BSP_PostprocessPairs_Reserve, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x88D);  // PostprocessPairs_Reserve
+    ebx = memory<u32>(esp + 0x34);
+atB7A451:
+    edx = memory<u32>(esp + 0x30);
+    eax = edx + ebx * 8;
+    if (eax == 0) goto atB7A465;
+    ecx = memory<u32>(esp + 0x74);
+    memory<u32>(eax) = ecx;
+    memory<u32>(eax + 4) = edi;
+atB7A465:
+    edi = memory<u32>(esp + 0x10);
+    ebx += 1;
+    memory<u32>(esp + 0x34) = ebx;
+atB7A470:
+    esi += 1;
+    if (esi < memory<u32>(esp + 0x70)) goto atB7A37C;
+atB7A47D:
+    push(c, ebx);
+    ecx = edi;
+    enter(c, esp, game::exe::fn::models::BSP_SkinModel_ResizeBindings, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8C5);  // SkinModel_ResizeBindings
+    push(c, 0);
+    ecx = edi;
+    enter(c, esp, game::exe::fn::effects::geometry, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8CE);  // GeneratedModel_GetGeometry
+    ecx = eax;
+    enter(c, esp, game::exe::fn::scene::boneNames, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8D5);  // Mesh_GetWeightNames
+    ecx = memory<u32>(esp + 0x28);
+    edi = 0;
+    memory<u32>(esp + 0x1C) = eax;
+    memory<u32>(esp + 0x20) = edi;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetItemCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8E8);  // ResourceInstance_GetItemCount
+    { const u32 result = u32(eax); carry = false; zero = result == 0; }
+    if (carry || zero) goto atB7A5CB;
+atB7A4B0:
+    ecx = memory<u32>(esp + 0x28);
+    push(c, edi);
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetItem, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x8FA);  // ResourceInstance_GetItem
+    ebp = eax;
+    esi = memory<u32>(ebp);
+    enter(c, esp, game::exe::fn::scene::typeSkin, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x904);  // SkinBindingItem_GetTypeDescriptor
+    edx = memory<u32>(esi + 0xC);
+    push(c, eax);
+    ecx = ebp;
+    enter(c, esp, edx, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x90C);
+    if (u8(eax) == 0) goto atB7A5B3;
+    eax = 0;
+    if (s32(ebx) <= 0) goto atB7A5B3;
+    edx = memory<u32>(esp + 0x30);
+    ecx = edx + 4;
+atB7A4E5:
+    if (ebp == memory<u32>(ecx)) goto atB7A4F8;
+    eax += 1;
+    ecx += 8;
+    if (s32(eax) < s32(ebx)) goto atB7A4E5;
+    goto atB7A5B3;
+atB7A4F8:
+    eax = memory<u32>(edx + eax * 8);
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(esp + 0x24) = eax;
+    if (zero) goto atB7A5B3;
+    eax = memory<u32>(esp + 0x1C);
+    esi = 0;
+    if (s32(memory<u32>(eax + 4)) <= s32(esi)) goto atB7A5B3;
+    ebx = 0;
+atB7A518:
+    ecx = memory<u32>(esp + 0x1C);
+    edx = memory<u32>(ecx);
+    ecx = ebp;
+    edi = edx + esi * 8;
+    enter(c, esp, game::exe::fn::models::BSP_SkinItem_GetName, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x968);  // SkinItem_GetName
+    edx = memory<u32>(edi);
+    ecx = memory<u32>(eax);
+    if (edx != ecx) goto atB7A598;
+    if (edx != 0) goto atB7A53C;
+    { const u32 old = ecx, result = u32(0 - old); ecx = result; carry = old != 0; }
+    ecx = carry ? 0xFFFFFFFFu : 0;
+    eax = ecx;
+    goto atB7A555;
+atB7A53C:
+    if (ecx != 0) goto atB7A545;
+    eax = ecx + 1;
+    goto atB7A555;
+atB7A545:
+    eax = memory<u32>(eax + 4);
+    ecx = memory<u32>(edi + 4);
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::other::stricmp, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x992);  // __stricmp
+    esp += 8;
+atB7A555:
+    setLow(eax, (eax == 0) ? 1 : 0);
+    if (u8(eax) == 0) goto atB7A598;
+    edx = memory<u32>(esp + 0x10);
+    eax = memory<u32>(edx + 0x184);
+    if (memory<u32>(ebx + eax) != 0) goto atB7A598;
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::models::BSP_SkinItem_GetScalar, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x9B5);  // SkinItem_GetScalar
+    push(c, ecx);
+    ecx = ebp;
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::models::BSP_SkinItem_GetAngles, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x9C0);  // SkinItem_GetAngles
+    push(c, eax);
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::models::BSP_SkinItem_GetTranslation, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x9C8);  // SkinItem_GetTranslation
+    ecx = memory<u32>(esp + 0x2C);
+    push(c, eax);
+    push(c, ecx);
+    ecx = memory<u32>(esp + 0x20);
+    push(c, esi);
+    enter(c, esp, game::exe::fn::models::BSP_SkinModel_BindNode, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0x9D8);  // SkinModel_BindNode
+atB7A598:
+    edx = memory<u32>(esp + 0x1C);
+    esi += 1;
+    ebx += 0x60u;
+    if (s32(esi) < s32(memory<u32>(edx + 4))) goto atB7A518;
+    edi = memory<u32>(esp + 0x20);
+    ebx = memory<u32>(esp + 0x34);
+atB7A5B3:
+    ecx = memory<u32>(esp + 0x28);
+    edi += 1;
+    memory<u32>(esp + 0x20) = edi;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetItemCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xA03);  // ResourceInstance_GetItemCount
+    if (edi < eax) goto atB7A4B0;
+atB7A5CB:
+    ecx = memory<u32>(esp + 0x10);
+    enter(c, esp, game::exe::fn::models::BSP_SkinModel_FinalizeBindings, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xA14);  // SkinModel_FinalizeBindings
+    eax = memory<u32>(esp + 0x38);
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    memory<u8>(esp + 0x11C) = u8(3);
+    if (!less) goto atB7A630;
+    if (s32(eax) >= 1) goto atB7A630;
+    push(c, 8);
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xA30);  // operator_new
+    esp += 4;
+    { const u32 result = u32(ebx); zero = result == 0; less = s32(result) < 0; }
+    esi = eax;
+    if (less || zero) goto atB7A619;
+    ecx = memory<u32>(esp + 0x30);
+    ecx -= esi;
+    edx = ebx;
+atB7A601:
+    if (eax == 0) goto atB7A611;
+    edi = memory<u32>(ecx + eax);
+    memory<u32>(eax) = edi;
+    edi = memory<u32>(ecx + eax + 4);
+    memory<u32>(eax + 4) = edi;
+atB7A611:
+    eax += 8;
+    edx -= 1;
+    if (edx != 0) goto atB7A601;
+atB7A619:
+    eax = memory<u32>(esp + 0x30);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xA63);  // _free_00bf6989
+    esp += 4;
+    memory<u32>(esp + 0x38) = 1;
+    goto atB7A634;
+atB7A630:
+    esi = memory<u32>(esp + 0x30);
+atB7A634:
+    { const u32 result = u32(ebx); zero = result == 0; less = s32(result) < 0; }
+    if (!less) goto atB7A655;
+    edx = ebx;
+    eax = esi + ebx * 8;
+    edx = 0 - edx;
+atB7A640:
+    if (eax == 0) goto atB7A64B;
+    ecx = 0;
+    memory<u32>(eax) = ecx;
+    memory<u32>(eax + 4) = ecx;
+atB7A64B:
+    eax += 8;
+    edx -= 1;
+    if (edx != 0) goto atB7A640;
+    { const u32 result = u32(ebx); zero = result == 0; less = s32(result) < 0; }
+atB7A655:
+    if (less || zero) goto atB7A65E;
+atB7A657:
+    ebx -= 1;
+    if (s32(ebx) > 0) goto atB7A657;
+atB7A65E:
+    push(c, esi);
+    memory<u32>(esp + 0x38) = 0;
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xAAC);  // _free_00bf6989
+    ebp = memory<u32>(esp + 0x70);
+    esp += 4;
+    goto atB7A6F1;
+atB7A678:
+    if (memory<u32>(edi + 0x130) == 0) goto atB7A6F1;
+    ebx = memory<u32>(esp + 0x10);
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::ship::movePeriscope, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xACC);  // Node_GetLocalMatrix
+    esi = eax;
+    ecx = 0x10u;
+    edi = esp + 0xD0;
+    for (; ecx; --ecx) { memory<u32>(edi) = memory<u32>(esi); edi += 4; esi += 4; }
+    esi = memory<u32>(ebx + 0x130);
+    { const u32 bits = memory<u32>(esp + 0x100); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 8) = x0.u[0];
+    { const u32 bits = memory<u32>(esp + 0x104); x0 = {}; x0.u[0] = bits; }
+    ecx = esp + 0xC4;
+    memory<u32>(esi + 0xC) = x0.u[0];
+    { const u32 bits = memory<u32>(esp + 0x108); x0 = {}; x0.u[0] = bits; }
+    push(c, ecx);
+    ecx = esp + 0xD4;
+    memory<u32>(esi + 0x10) = x0.u[0];
+    enter(c, esp, game::exe::fn::models::BSP_Matrix_ExtractNodeAnimatorAngles, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xB20);  // Matrix_ExtractNodeAnimatorAngles
+    fpu.push(memory<float>(eax));
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 4));
+    memory<float>(esi + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 8));
+    memory<float>(esi + 0x1C) = float(fpu.pop());
+atB7A6F1:
+    memory<u32>(esp + 0x14) += 0x10u;
+    { const u32 left = memory<u32>(esp + 0x2C), right = 1, result = u32(left - right); memory<u32>(esp + 0x2C) = result; zero = result == 0; }
+    if (!zero) goto atB7A339;
+atB7A701:
+    esi = memory<u32>(esp + 0x18);
+    edx = esi + 4;
+    push(c, edx);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xB4F);
+    if (eax != 0) goto atB7A71B;
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xB5B);
+atB7A71B:
+    push(c, 0);
+    ecx = esp + 0x40;
+    memory<u32>(esp + 0x120) = 0xFFFFFFFFu;
+    enter(c, esp, game::exe::fn::postprocessNodeTracks::resize, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xB71);  // PostprocessNodeTracks_Resize
+    eax = memory<u32>(esp + 0x3C);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xB7B);  // _free_00bf6989
+    ebx = memory<u32>(esp + 0x2C);
+    esp += 4;
+    ebp = 0;
+atB7A744:
+    ecx = ebx;
+    esi = 0;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xB8D);  // ResourceInstance_GetNodeCount
+    if (s32(eax) <= 0) goto atB7A78E;
+atB7A751:
+    ecx = memory<u32>(ebx + 0x14);
+    if (ecx == ebp) goto atB7A764;
+    eax = memory<u32>(ebx + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (esi < eax) goto atB7A769;
+atB7A764:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xBA9);  // LIBCRT_unmatched_00bf6713
+atB7A769:
+    ecx = memory<u32>(ebx + 0x14);
+    edx = memory<u32>(ecx + esi * 4);
+    ecx = memory<u32>(edx + 0x130);
+    if (ecx == ebp) goto atB7A780;
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x20);
+    enter(c, esp, edx, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xBC0);
+atB7A780:
+    ecx = ebx;
+    esi += 1;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xBCA);  // ResourceInstance_GetNodeCount
+    if (s32(esi) < s32(eax)) goto atB7A751;
+atB7A78E:
+    push(c, ebx);
+    ecx = esp + 0xA0;
+    enter(c, esp, game::exe::fn::camera::BSP_ResourceInstance_GetCameraBindingRange, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xBDB);  // ResourceInstance_GetCameraBindingRange
+    { const u32 left = memory<u32>(esp + 0xA8), right = ebp, result = u32(left - right); carry = left < right; zero = result == 0; }
+    memory<u32>(esp + 0x18) = ebp;
+    if (carry || zero) goto atB7A952;
+    esp = esp;
+atB7A7B0:
+    ebp = memory<u32>(esp + 0xA0);
+    ebx = 0;
+    if (ebp != ebx) goto atB7A7C2;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC02);  // LIBCRT_unmatched_00bf6713
+atB7A7C2:
+    esi = memory<u32>(esp + 0xA4);
+    if (esi != memory<u32>(ebp + 4)) goto atB7A7D3;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC13);  // LIBCRT_unmatched_00bf6713
+atB7A7D3:
+    ecx = memory<u32>(esi + 0x14);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    edi = memory<u32>(esp + 0x18);
+    if (zero) goto atB7A7EA;
+    eax = memory<u32>(esi + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (edi < eax) goto atB7A7EF;
+atB7A7EA:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC2F);  // LIBCRT_unmatched_00bf6713
+atB7A7EF:
+    { const u32 left = esi, right = memory<u32>(ebp + 4), result = u32(left - right); zero = result == 0; }
+    eax = memory<u32>(esi + 0x14);
+    ecx = memory<u32>(eax + edi * 8);
+    memory<u32>(esp + 0x1C) = ecx;
+    if (!zero) goto atB7A803;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC43);  // LIBCRT_unmatched_00bf6713
+atB7A803:
+    ecx = memory<u32>(esi + 0x14);
+    if (ecx == ebx) goto atB7A816;
+    eax = memory<u32>(esi + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (edi < eax) goto atB7A81B;
+atB7A816:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC5B);  // LIBCRT_unmatched_00bf6713
+atB7A81B:
+    edx = memory<u32>(esi + 0x14);
+    ebp = memory<u32>(edx + edi * 8 + 4);
+    push(c, 1);
+    push(c, ebx);
+    ecx = esp + 0x64;
+    memory<u32>(esp + 0x64) = ebx;
+    memory<u32>(esp + 0x68) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC76);  // NativeString_Resize
+    esi = memory<u32>(esp + 0x60);
+    { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
+    edi = memory<u32>(esp + 0x5C);
+    if (zero) goto atB7A854;
+    eax = edi + 1;
+    push(c, eax);
+    push(c, game::exe::var::strings::empty);
+    push(c, esi);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xC91);  // _memcpy
+    esp += 0xCu;
+atB7A854:
+    if (memory<u32>(ebp + 0x10) != ebx) goto atB7A861;
+    eax = edi;
+    { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    goto atB7A879;
+atB7A861:
+    if (edi != ebx) goto atB7A86C;
+    eax = 1;
+    goto atB7A879;
+atB7A86C:
+    ecx = memory<u32>(ebp + 0x14);
+    push(c, esi);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::other::stricmp, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xCB6);  // __stricmp
+    esp += 8;
+atB7A879:
+    setLow(ebx, (eax != 0) ? 1 : 0);
+    if (esi == 0) goto atB7A895;
+    push(c, 1);
+    edi += 1;
+    push(c, edi);
+    push(c, esi);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xCCE);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xCD5);  // SizedStoragePool_ReturnBlock
+atB7A895:
+    if (u8(ebx) == 0) goto atB7A91A;
+    edi = memory<u32>(esp + 0x28);
+    ecx = edi;
+    esi = 0;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xCEA);  // ResourceInstance_GetNodeCount
+    if (s32(eax) <= 0) goto atB7A91A;
+atB7A8B2:
+    ecx = memory<u32>(edi + 0x14);
+    if (ecx == 0) goto atB7A8C5;
+    eax = memory<u32>(edi + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (esi < eax) goto atB7A8CA;
+atB7A8C5:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xD0A);  // LIBCRT_unmatched_00bf6713
+atB7A8CA:
+    edx = memory<u32>(edi + 0x14);
+    ecx = memory<u32>(edx + esi * 4);
+    enter(c, esp, game::exe::fn::node::nameOf, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xD15);  // Node_GetNameHeader
+    ecx = memory<u32>(eax);
+    edx = memory<u32>(ebp + 0x10);
+    if (edx != ecx) goto atB7A90C;
+    if (edx != 0) goto atB7A8EA;
+    { const u32 old = ecx, result = u32(0 - old); ecx = result; carry = old != 0; }
+    ecx = carry ? 0xFFFFFFFFu : 0;
+    eax = ecx;
+    goto atB7A903;
+atB7A8EA:
+    if (ecx != 0) goto atB7A8F3;
+    eax = ecx + 1;
+    goto atB7A903;
+atB7A8F3:
+    eax = memory<u32>(eax + 4);
+    ecx = memory<u32>(ebp + 0x14);
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::other::stricmp, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xD40);  // __stricmp
+    esp += 8;
+atB7A903:
+    setLow(eax, (eax == 0) ? 1 : 0);
+    if (u8(eax) != 0) goto atB7A968;
+atB7A90C:
+    ecx = edi;
+    esi += 1;
+    enter(c, esp, game::exe::fn::files::BSP_ResourceInstance_GetNodeCount, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xD56);  // ResourceInstance_GetNodeCount
+    if (s32(esi) < s32(eax)) goto atB7A8B2;
+atB7A91A:
+    ebx = memory<u32>(esp + 0x1C);
+atB7A91E:
+    fpu.push(memory<float>(ebp + 8));
+    push(c, ecx);
+    ecx = ebx;
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::camera::setValue1C4, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xD6C);  // Camera_SetFieldOfView
+    fpu.push(memory<float>(ebp + 0xC));
+    push(c, ecx);
+    ecx = ebx;
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::camera::BSP_Camera_SetAspectRatio, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xD7A);  // Camera_SetAspectRatio
+    eax = memory<u32>(esp + 0x18);
+    eax += 1;
+    { const u32 left = eax, right = memory<u32>(esp + 0xA8), result = u32(left - right); carry = left < right; }
+    memory<u32>(esp + 0x18) = eax;
+    if (carry) goto atB7A7B0;
+atB7A952:
+    ecx = memory<u32>(esp + 0x114);
+    edi = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    esp = ebp;
+    ebp = pop(c);
+    c.esp = esp + 4; return;
+atB7A968:
+    ecx = memory<u32>(edi + 0x14);
+    if (ecx == 0) goto atB7A97B;
+    eax = memory<u32>(edi + 0x18);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (esi < eax) goto atB7A980;
+atB7A97B:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xDC0);  // LIBCRT_unmatched_00bf6713
+atB7A980:
+    edx = memory<u32>(edi + 0x14);
+    ebx = memory<u32>(esp + 0x1C);
+    edi = memory<u32>(ebx + 0x438);
+    { const u32 result = u32(edi); zero = result == 0; }
+    esi = memory<u32>(edx + esi * 4);
+    if (zero) goto atB7A9B4;
+    eax = edi + 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xDDE);
+    if (eax != 0) goto atB7A9AA;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xDEA);
+atB7A9AA:
+    memory<u32>(ebx + 0x438) = 0;
+atB7A9B4:
+    eax = esi;
+    ecx = esi;
+    { const u32 old = ecx, result = u32(0 - old); ecx = result; carry = old != 0; }
+    ecx = carry ? 0xFFFFFFFFu : 0;
+    { const u32 result = u32(ecx & 14775932u /* 0xE1767C */); zero = result == 0; }
+    memory<u32>(ebx + 0x438) = esi;
+    if (zero) goto atB7A91E;
+    eax += 4;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge + 0xE18);
+    goto atB7A91E;
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge), "auto_camera_and_input", "ResourceInstance_BindAnimatorsSkinAndCameraTargets", GAME_MEMBER(ResourceInstance_BindAnimatorsSkinAndCameraTargets)},
+    {EXE_ROW(fn::camera_and_input::ResourceInstance_BindAnimatorsSkinAndCameraTarge), "auto_camera_and_input", "ResourceInstance_BindAnimatorsSkinAndCameraTargets", enter_B79BC0},
 };
 const bool installed = install(rows);
 }  // namespace

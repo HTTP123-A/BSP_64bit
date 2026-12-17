@@ -7,11 +7,43 @@
 namespace game::xsounda782e0e {
 namespace {
 // A782E0
-void MusicDirector_SelectRowAndStoreName(MusicDirector* self, String* string) {
-    exe::SoundStream_SelectRow(self->soundStream_4, string);
-    auto* string2 = &self->field_8;
-    string2->assign(*string);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_A782E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    word4 = esi;
+    esi = arg1;
+    word8 = edi;
+    edi = ecx;
+    ecx = memory<u32>(edi + 4);
+    wordC = esi;
+    enter(c, entry - 0xC, game::exe::fn::files::BSP_SoundStream_SelectRow, game::exe::fn::sound::BSP_MusicDirector_SelectRowAndStoreName + 0x11);  // SoundStream_SelectRow
+    edi += 8;
+    if (edi == esi) goto atA7831C;
+    eax = memory<u32>(esi);
+    wordC = 1;
+    word10 = eax;
+    ecx = edi;
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::sound::BSP_MusicDirector_SelectRowAndStoreName + 0x24);  // NativeString_Resize
+    if (memory<u32>(esi) == 0) goto atA7831C;
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(esi + 4);
+    eax = memory<u32>(edi + 4);
+    wordC = ecx;
+    word10 = edx;
+    word14 = eax;
+    enter(c, entry - 0x14, game::exe::fn::other::memcpy, game::exe::fn::sound::BSP_MusicDirector_SelectRowAndStoreName + 0x39);  // _memcpy
+atA7831C:
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
+// A782E0 typed name kept for callers in this unit
+void MusicDirector_SelectRowAndStoreName(MusicDirector* self, String* string) { callVia<u32>(enter_A782E0, ::game::exe::fn::sound::BSP_MusicDirector_SelectRowAndStoreName, self, {string}); }   // lane F 17.12: forwards to the plain form at A782E0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // A78330
 // to polish: block left with break
@@ -239,14 +271,14 @@ void MusicDirector_SetLevel(MusicDirector* self, s32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::sound::BSP_MusicDirector_SelectRowAndStoreName), "auto_sound", "MusicDirector_SelectRowAndStoreName", GAME_MEMBER(MusicDirector_SelectRowAndStoreName)},
+    {EXE_ROW(fn::sound::BSP_MusicDirector_SelectRowAndStoreName), "auto_sound", "MusicDirector_SelectRowAndStoreName", enter_A782E0},
     {EXE_ROW(fn::files::BSP_StreamedDialogManager_SetChannelVolumeByName), "auto_sound", "StreamedDialogManager_SetChannelVolumeByName", GAME_MEMBER(StreamedDialogManager_SetChannelVolumeByName)},
     {EXE_ROW(fn::sound::LogicalDialog_Start), "auto_sound", "LogicalDialog_Start", GAME_MEMBER(LogicalDialog_Start)},
     {s32(game::exe::fn::files::BSP_StreamedDialogManager_EndDialogStream), "auto_sound", "StreamedDialogManager_EndDialogStream", enter_A78620},
     {EXE_ROW(fn::files::BSP_StreamedDialogManager_RequestMusic), "auto_sound", "StreamedDialogManager_RequestMusic", GAME_MEMBER(StreamedDialogManager_RequestMusic)},
     {EXE_ROW(fn::sound::BSP_MusicDirector_SetLevel), "auto_sound", "MusicDirector_SetLevel", GAME_MEMBER(MusicDirector_SetLevel)},
 };
-extern "C" const x32::Fn k3a_00A782E0 = GAME_MEMBER(MusicDirector_SelectRowAndStoreName); extern "C" void k3_00A782E0(x32::Cpu& c) { k3a_00A782E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A782E0 = enter_A782E0; extern "C" void k3_00A782E0(x32::Cpu& c) { k3a_00A782E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A78330 = GAME_MEMBER(StreamedDialogManager_SetChannelVolumeByName); extern "C" void k3_00A78330(x32::Cpu& c) { k3a_00A78330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A786F0 = GAME_MEMBER(StreamedDialogManager_RequestMusic); extern "C" void k3_00A786F0(x32::Cpu& c) { k3a_00A786F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A788A0 = GAME_MEMBER(MusicDirector_SetLevel); extern "C" void k3_00A788A0(x32::Cpu& c) { k3a_00A788A0(c); }   // K3 direct target

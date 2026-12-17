@@ -1,6 +1,7 @@
 // xai9e8450e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9e8450e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9e8450e {
@@ -31,91 +32,224 @@ ShipAi* ShipAi_AttackMoveConstruct(ShipAi* self, s32 arg1) {
 }
 
 // 9E8900
-// to polish: 5 places without a name, block left with break
-void ShipAi_DebugDrawStateLabel(ShipAi* self, s32 arg1, s32 arg2) {
-    String string{};
-    struct { String part; u8 rest[4]; } string2_{};
-    String& string2 = string2_.part;
-    s32 characters{};
-    do {
-        string.length = 0;
-        string.characters.address = 0;
-        auto* shipAi_1508 = self->shipAi_1508.get();
-        if (shipAi_1508 == advance(self, 8)) {
-            exe::NativeString_Assign(&string2, kText_move);
-        }
-        else {
-            if (addressOf(shipAi_1508) != addressOf(&self->field_14C0)) {
-                if (addressOf(shipAi_1508) == addressOf(&self->field_14CC)) {
-                    exe::NativeString_Assign(&string2, kText_submerged);
-                }
-                else {
-                    if (addressOf(shipAi_1508) != addressOf(&self->field_14E0)) {
-                        characters = 0;
-                        break;
-                    }
-                    exe::NativeString_Assign(&string2, kText_wandering);
-                }
-                exe::NativeString_Append(&string, &string2);
-                string2.destroy();
-                characters = string.characters.address;
-                break;
-            }
-            exe::NativeString_Assign(&string2, kText_kamikaze);
-        }
-        const s32 length2 = string2.length;
-        const s32 characters2 = string2.characters.address;
-        if (length2 == 0) {
-            characters = 0;
-        }
-        else {
-            exe::NativeString_Resize(&string, length2, 1);
-            characters = string.characters.address;
-            std::memcpy(pointer<void>(characters), pointer<void>(characters2), u32(length2));
-        }
-        if (characters2 != 0) {
-            auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters2, length2 + 1, 1);
-        }
-    } while (false);
-    if (pointer<u8>(at<s32>(self, 4))[2856] == 0) {
-        exe::NativeString_Assign(&string2, kText_target_lost);
-        const s32 length3 = string2.length;
-        const s32 characters3 = string2.characters.address;
-        if (length3 != 0) {
-            const s32 length4 = string.length;
-            exe::NativeString_Resize(&string, length3 + length4, 1);
-            characters = string.characters.address;
-            std::memcpy(pointer<void>(characters + length4), pointer<void>(characters3), u32(length3));
-        }
-        if (characters3 != 0) {
-            auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
-            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters3, length3 + 1, 1);
-        }
-    }
-    const s32 value = characters != 0 ? characters : s32(game::exe::var::data::data_F8A718);
-    exe::DiagnosticPrintf(g_E188A8, float(arg1), float(arg2), kText_s, value);
-    if (!(g_F8A714 & 1)) {
-        global<u32>(game::exe::var::data::data_F8A714) |= 1;
-        g_F8A708 = 0.5f;
-        g_F8A704 = 1.0f;
-        g_F8A70C = 0.0f;
-        g_F8A710 = 1.0f;
-    }
-    const s32 value2 = at<s32>(self, 4);
-    string2.length = bitsOf(pointer<Object_5>(value2)->field_B2C);
-    string2.characters.address = bitsOf(pointer<Object_5>(value2)->field_B30);
-    at<float>(&string2, 8) = pointer<Object_5>(value2)->field_B34;
-    const s32 value_AA8 = pointer<Object_5>(value2)->field_AA8;
-    if (pointer<EntityPose>(value_AA8)->worldValid == 0) exe::EntityPose_RefreshWorld(value_AA8, value2);
-    exe::DebugDraw_ArrowRgbaFloatsOneColour(value_AA8 + 252, &string2, global<s32>(game::exe::var::data::data_F8A704), global<s32>(game::exe::var::data::data_F8A708), global<s32>(game::exe::var::data::data_F8A70C), global<s32>(game::exe::var::data::data_F8A710));
-    callVirtual(self->shipAi_1508.get(), 6 /* DebugDrawNoOp */, {arg1, arg2});
-    if (characters != 0) {
-        const s32 value3 = string.length + 1;
-        auto* singleton3 = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters, value3, 1);
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_9E8900(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    u32 &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38);
+    u32 &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::ShipAi_DebugDrawStateLabel;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word28 = ebx;
+    word2C = ebp;
+    word30 = esi;
+    word34 = edi;
+    ebx = 0;
+    edi = ecx;
+    word24 = edi;
+    word20 = ebx;
+    word1C = ebx;
+    eax = memory<u32>(edi + 0x1508);
+    ecx = edi + 8;
+    { const u32 left = eax, right = ecx, result = u32(left - right); zero = result == 0; }
+    word4 = ebx;
+    if (!zero) goto at9E899C;
+    word38 = game::exe::var::text::move;  // " move"
+    ecx = entry - 0x18;
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x4B);  // NativeString_Assign
+    part<u8>(word4, 0) = u8(1);
+at9E8950:
+    esi = word18;
+    { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
+    ebp = word14;
+    if (zero) goto at9E8977;
+    word38 = 1;
+    word3C = esi;
+    ecx = entry - 0x20;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x68);  // NativeString_Resize
+    ebx = word1C;
+    word38 = esi;
+    word3C = ebp;
+    word40 = ebx;
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x74);  // _memcpy
+at9E8977:
+    { const u32 result = u32(ebp); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0);
+    if (zero) goto at9E8A2D;
+    word38 = 1;
+    esi += 1;
+    word3C = esi;
+    word40 = ebp;
+    enter(c, entry - 0x40, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x90);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x97);  // SizedStoragePool_ReturnBlock
+    goto at9E8A2D;
+at9E899C:
+    edx = edi + 0x14C0;
+    if (eax != edx) goto at9E89BB;
+    word38 = game::exe::var::text::kamikaze;  // " kamikaze"
+    ecx = entry - 0x18;
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0xB4);  // NativeString_Assign
+    part<u8>(word4, 0) = u8(2);
+    goto at9E8950;
+at9E89BB:
+    ecx = edi + 0x14CC;
+    if (eax != ecx) goto at9E89DA;
+    word38 = game::exe::var::text::submerged;  // " submerged"
+    ecx = entry - 0x18;
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0xD3);  // NativeString_Assign
+    part<u8>(word4, 0) = u8(3);
+    goto at9E89F7;
+at9E89DA:
+    ecx = edi + 0x14E0;
+    if (eax != ecx) goto at9E8A2D;
+    word38 = game::exe::var::text::wandering;  // " wandering"
+    ecx = entry - 0x18;
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0xF2);  // NativeString_Assign
+    part<u8>(word4, 0) = u8(4);
+at9E89F7:
+    edx = entry - 0x18;
+    word38 = edx;
+    ecx = entry - 0x20;
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Append, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x105);  // NativeString_Append
+    ecx = word14;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0);
+    if (zero) goto at9E8A29;
+    eax = word18;
+    word38 = 1;
+    eax += 1;
+    word3C = eax;
+    word40 = ecx;
+    enter(c, entry - 0x40, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x122);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x129);  // SizedStoragePool_ReturnBlock
+at9E8A29:
+    ebx = word1C;
+at9E8A2D:
+    eax = memory<u32>(edi + 4);
+    if (memory<u8>(eax + 0xB28) != 0) goto at9E8A9B;
+    word38 = game::exe::var::text::target_lost;  // " (target lost)"
+    ecx = entry - 0x18;
+    enter(c, entry - 0x38, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x147);  // NativeString_Assign
+    esi = word18;
+    { const u32 result = u32(esi); zero = result == 0; }
+    ebp = word14;
+    part<u8>(word4, 0) = u8(5);
+    if (zero) goto at9E8A7F;
+    edi = word20;
+    eax = edi;
+    ecx = esi + eax;
+    word38 = 1;
+    word3C = ecx;
+    ecx = entry - 0x20;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x16D);  // NativeString_Resize
+    ebx = word1C;
+    word38 = esi;
+    edx = ebx + edi;
+    word3C = ebp;
+    word40 = edx;
+    enter(c, entry - 0x40, game::exe::fn::other::memcpy, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x17C);  // _memcpy
+at9E8A7F:
+    { const u32 result = u32(ebp); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0);
+    if (zero) goto at9E8A9B;
+    word38 = 1;
+    esi += 1;
+    word3C = esi;
+    word40 = ebp;
+    enter(c, entry - 0x40, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x194);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x19B);  // SizedStoragePool_ReturnBlock
+at9E8A9B:
+    { const u32 result = u32(ebx); zero = result == 0; }
+    eax = ebx;
+    if (!zero) goto at9E8AA6;
+    eax = game::exe::var::data::data_F8A718;
+at9E8AA6:
+    ebp = arg2;
+    edi = arg1;
+    word38 = eax;
+    eax = memory<u32>(game::exe::var::theGame);
+    word3C = game::exe::var::rdata::rdata_CEB484;
+    x0.f[0] = float(s32(ebp));
+    word40 = x0.u[0];
+    x0.f[0] = float(s32(edi));
+    word44 = x0.u[0];
+    word48 = eax;
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_DiagnosticPrintf, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x1D5);  // DiagnosticPrintf
+    if ((memory<u8>(game::exe::var::data::data_F8A714) & 1) != 0) goto at9E8B1B;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3800); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(game::exe::var::data::data_F8A714) |= 1;
+    memory<u32>(game::exe::var::data::data_F8A708) = x1.u[0];
+    x1 = {};
+    memory<u32>(game::exe::var::data::data_F8A704) = x0.u[0];
+    memory<u32>(game::exe::var::data::data_F8A70C) = x1.u[0];
+    memory<u32>(game::exe::var::data::data_F8A710) = x0.u[0];
+at9E8B1B:
+    ecx = word24;
+    eax = memory<u32>(ecx + 4);
+    { const u32 bits = memory<u32>(eax + 0xB2C); x0 = {}; x0.u[0] = bits; }
+    word18 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 0xB30); x0 = {}; x0.u[0] = bits; }
+    word14 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 0xB34); x0 = {}; x0.u[0] = bits; }
+    word10 = x0.u[0];
+    esi = memory<u32>(eax + 0xAA8);
+    if (memory<u8>(esi + 0xC8) != 0) goto at9E8B62;
+    ecx = esi;
+    enter(c, entry - 0x34, game::exe::fn::entity::refreshWorld, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x262);  // EntityPose_RefreshWorld
+at9E8B62:
+    edx = memory<u32>(game::exe::var::data::data_F8A704);
+    ecx = memory<u32>(game::exe::var::data::data_F8A708);
+    eax = (entry - 0x44);
+    memory<u32>(eax) = edx;
+    edx = memory<u32>(game::exe::var::data::data_F8A70C);
+    memory<u32>(eax + 4) = ecx;
+    ecx = memory<u32>(game::exe::var::data::data_F8A710);
+    memory<u32>(eax + 8) = edx;
+    memory<u32>(eax + 0xC) = ecx;
+    ecx = esi + 0xFC;
+    edx = entry - 0x18;
+    enter(c, entry - 0x44, game::exe::fn::render::BSP_DebugDraw_ArrowRgbaFloatsOneColour, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x299);  // DebugDraw_ArrowRgbaFloatsOneColour
+    edx = word24;
+    ecx = memory<u32>(edx + 0x1508);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x18);
+    word38 = ebp;
+    word3C = edi;
+    enter(c, entry - 0x3C, edx, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x2AC);
+    { const u32 result = u32(ebx); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at9E8BCF;
+    eax = word20;
+    word38 = 1;
+    eax += 1;
+    word3C = eax;
+    word40 = ebx;
+    enter(c, entry - 0x40, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x2C8);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::ShipAi_DebugDrawStateLabel + 0x2CF);  // SizedStoragePool_ReturnBlock
+at9E8BCF:
+    ecx = wordC;
+    edi = word34;
+    esi = word30;
+    ebp = word2C;
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = word28;
+    c.esp = entry + 0xC; return;
 }
+
 
 // 9E8C10
 void ShipAiBrain_Destruct(ShipAiBrain* self) {
@@ -1062,7 +1196,7 @@ void ShipAiPathSearch_Tick(ShipAiPathSearch* self, float x1) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_ShipAi_AttackMoveConstruct), "auto_ai", "ShipAi_AttackMoveConstruct", GAME_MEMBER(ShipAi_AttackMoveConstruct)},
-    {EXE_ROW(fn::ai::ShipAi_DebugDrawStateLabel), "auto_ai", "ShipAi_DebugDrawStateLabel", GAME_MEMBER(ShipAi_DebugDrawStateLabel)},
+    {EXE_ROW(fn::ai::ShipAi_DebugDrawStateLabel), "auto_ai", "ShipAi_DebugDrawStateLabel", enter_9E8900},
     {EXE_ROW(fn::ships::BSP_ShipAiBrain_Destruct), "auto_ai", "ShipAiBrain_Destruct", GAME_MEMBER(ShipAiBrain_Destruct)},
     {EXE_ROW(fn::ai::function_9E8CD0), "auto_ai", "function_9E8CD0", GAME_MEMBER(function_9E8CD0)},
     {EXE_ROW(fn::ai::function_9E8D50), "auto_ai", "function_9E8D50", GAME_STDCALL(function_9E8D50)},

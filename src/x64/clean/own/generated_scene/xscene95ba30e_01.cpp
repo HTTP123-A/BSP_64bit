@@ -14,33 +14,91 @@ void VehicleClassRegistry_Clear(VehicleClassRegistry* self) {
 }
 
 // 95BF50
-Object_4* function_95BF50(Object_3* self, Object_4* object, s32 arg2, s32 arg3, s32 arg4) {
-    const s32 value_4 = self->field_4;
-    s32 value{};
-    s32 value2{};
-    s32 value_42{};
-    if (value_4 != 0) {
-        const s32 value_8 = self->field_8;
-        const s32 value3 = (value_8 - value_4) / 68;
-        if (value3 != 0) {
-            const s32 value4 = (arg3 - value_4) / 68;
-            value2 = value4;
-            exe::function_95B130(self, arg2, arg3, 1, arg4);
-            value_42 = self->field_4;
-            value = value_42 + value2 * 68;
-            object->field_4 = value;
-            object->field_0.address = addressOf(self);
-            return object;
-        }
-    }
-    value2 = 0;
-    exe::function_95B130(self, arg2, arg3, 1, arg4);
-    value_42 = self->field_4;
-    value = value_42 + value2 * 68;
-    object->field_4 = value;
-    object->field_0.address = addressOf(self);
-    return object;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_95BF50(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4);
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24);
+    word4 = ecx;
+    word8 = ebx;
+    wordC = ebp;
+    ebp = arg3;
+    word10 = esi;
+    esi = ecx;
+    word14 = edi;
+    edi = memory<u32>(esi + 4);
+    if (edi == 0) goto at95BF7C;
+    ebx = memory<u32>(esi + 8);
+    ecx = ebx;
+    ecx -= edi;
+    eax = 0x78787879u;
+    { const int64_t product = int64_t(s32(eax)) * s32(ecx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 5);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+    if (eax != 0) goto at95BF84;
+at95BF7C:
+    ebx = arg2;
+    edi = 0;
+    goto at95BFB3;
+at95BF84:
+    if (edi <= ebx) goto at95BF8D;
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::function_95BF50 + 0x3D);  // LIBCRT_unmatched_00bf6713
+at95BF8D:
+    ebx = arg2;
+    if (ebx == 0) goto at95BF99;
+    if (ebx == esi) goto at95BF9E;
+at95BF99:
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::function_95BF50 + 0x4E);  // LIBCRT_unmatched_00bf6713
+at95BF9E:
+    ecx = ebp;
+    ecx -= edi;
+    eax = 0x78787879u;
+    { const int64_t product = int64_t(s32(eax)) * s32(ecx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 5);
+    edi = edx;
+    edi = edi >> 31;
+    edi += edx;
+at95BFB3:
+    ecx = arg4;
+    word18 = ecx;
+    word1C = 1;
+    word20 = ebp;
+    word24 = ebx;
+    ecx = esi;
+    enter(c, entry - 0x24, game::exe::fn::effects::ElementVector_InsertCopies, game::exe::fn::scene::function_95BF50 + 0x73);
+    ebx = memory<u32>(esi + 4);
+    if (ebx <= memory<u32>(esi + 8)) goto at95BFD0;
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::function_95BF50 + 0x80);  // LIBCRT_unmatched_00bf6713
+at95BFD0:
+    edx = edi;
+    edx = edx << 4;
+    edx += edi;
+    edi = ebx + edx * 4;
+    { const u32 left = edi, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
+    arg3 = ebx;
+    if (!carry && !zero) goto at95BFE8;
+    if (edi >= memory<u32>(esi + 4)) goto at95BFED;
+at95BFE8:
+    enter(c, entry - 0x14, game::exe::fn::crt::invalidParameter, game::exe::fn::scene::function_95BF50 + 0x9D);  // LIBCRT_unmatched_00bf6713
+at95BFED:
+    eax = arg1;
+    memory<u32>(eax + 4) = edi;
+    edi = word14;
+    memory<u32>(eax) = esi;
+    esi = word10;
+    ebp = wordC;
+    ebx = word8;
+    ecx = word4;
+    c.esp = entry + 0x14; return;
 }
+
 
 // 95C4D0
 void VehicleClassStockQueue_Append(VehicleClassStockQueue* self) {
@@ -651,7 +709,7 @@ void enter_95DB40(Cpu& c) { enterPrivate(c, 0, [&] { return VehicleClassModelDat
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_VehicleClassRegistry_Clear), "auto_scene", "VehicleClassRegistry_Clear", GAME_MEMBER(VehicleClassRegistry_Clear)},
-    {EXE_ROW(fn::scene::function_95BF50), "auto_scene", "function_95BF50", GAME_MEMBER(function_95BF50)},
+    {EXE_ROW(fn::scene::function_95BF50), "auto_scene", "function_95BF50", enter_95BF50},
     {EXE_ROW(fn::other::BSP_VehicleClassStockQueue_Append), "auto_scene", "VehicleClassStockQueue_Append", GAME_MEMBER(VehicleClassStockQueue_Append)},
     {EXE_ROW(fn::other::BSP_VehicleClassCensus_Append), "auto_scene", "VehicleClassCensus_Append", GAME_MEMBER(VehicleClassCensus_Append)},
     {s32(game::exe::fn::other::BSP_VehicleClass_RegisterPreload), "auto_scene", "VehicleClass_RegisterPreload", enter_95C640},

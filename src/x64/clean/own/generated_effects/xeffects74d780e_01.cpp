@@ -1,6 +1,7 @@
 // xeffects74d780e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects74d780e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects74d780e {
@@ -26,61 +27,114 @@ void LiveEffectReferences_Append(LiveEffectReferences* self, Ref<Object_2>* to) 
 }
 
 // 74EC50
-// to polish: 8 places without a name
-void LeakManager_ResetForWreck(LeakManager* self) {
-    if (g_E188A8->field_1FE4 == 2) return;
-    const s32 value_14 = self->field_14;
-    struct { Object_4 part; u8 rest[196]; } local_{};
-    Object_4& local = local_.part;
-    local.items_0[0] = 0.0f;
-    if (value_14 > 0) {
-        s32 value = 0;
-        s32 value_142{};
-        do {
-            const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0, 1.0f);
-            auto* child_1C = self->field_1C.get();
-            ++value;
-            value_142 = self->field_14;
-            local.items_0[0] = uniformFloatRange + local.items_0[0];
-            at<float>(&local, value * 4) = uniformFloatRange + at<float>(child_1C, value * 4 + -4);
-        } while (value < value_142);
-    }
-    const s32 value_143 = self->field_14;
-    if (value_143 > 0) {
-        auto* child_18 = self->field_18.get();
-        const float x_8 = self->field_8;
-        const float x = x_8 + x_8;
-        Object_9* object = pointer<Object_9>(s32(addressOf(&local.field_4) - addressOf(child_18)));
-        const s32 value2 = s32(addressOf(&local.field_EC) - addressOf(child_18));
-        const float x2 = self->field_28 + local.items_0[0];
-        s32 value3 = value_143;
-        for (;;) {
-            auto* object2 = advance(child_18, 4);
-            const s32 value4 = value3 - 1;
-            const float x3 = at<float>(object, s32(addressOf(child_18))) * x / x2 + at<float>(object2, -4);
-            at<float>(object2, value2 + -4) = x3;
-            if (value3 == 1) break;
-            child_18 = object2;
-            value3 = value4;
-        }
-    }
-    exe::SessionMessage_ConstructBase(&local.field_4, 146);
-    local.field_4.direction = value_143;
-    local.field_4.name = 0;
-    local.field_4.field_4 = 1;
-    local.field_4.field_1A = 0;
-    local.field_4.vtable = kTable_SessionMessage;
-    if (value_143 != 0) {
-        u32 value5 = 0u;
-        for (;;) {
-            const u32 value6 = value5 + 1;
-            at<float>(&local.field_4, s32(value6) * 4 + 28) = at<float>(&local.field_EC, s32(value5) * 4);
-            if (value6 >= u32(local.field_4.direction)) break;
-            value5 = value6;
-        }
-    }
-    exe::Session_RouteMessage(self->session_10, &local.field_4, 7, 0);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_74EC50(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word1A0 = memory<u32>(entry - 0x1A0);
+    u32 &word1A4 = memory<u32>(entry - 0x1A4), &word1B8 = memory<u32>(entry - 0x1B8), &word1BC = memory<u32>(entry - 0x1BC), &word1C0 = memory<u32>(entry - 0x1C0);
+    u32 &word1C4 = memory<u32>(entry - 0x1C4), &word1C8 = memory<u32>(entry - 0x1C8), &word1CC = memory<u32>(entry - 0x1CC), &word1D0 = memory<u32>(entry - 0x1D0);
+    u32 &word1D4 = memory<u32>(entry - 0x1D4), &word1D8 = memory<u32>(entry - 0x1D8);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::LeakManager_ResetForWreck;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    eax = memory<u32>(game::exe::var::theGame);
+    { const u32 left = memory<u32>(eax + 0x1FE4), right = 2, result = u32(left - right); zero = result == 0; }
+    word1C8 = esi;
+    esi = ecx;
+    if (zero) goto at74ED80;
+    x0 = {};
+    word1CC = ebp;
+    word1D0 = edi;
+    edi = 0;
+    { const u32 left = memory<u32>(esi + 0x14), right = edi, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
+    word1C0 = x0.u[0];
+    if (less || zero) goto at74ECCF;
+at74EC92:
+    fpu.push(1.0);
+    part<float>(word1D4, 0) = float(fpu.pop());
+    ecx = 1;
+    fpu.push(0.0);
+    part<float>(word1D8, 0) = float(fpu.pop());
+    enter(c, entry - 0x1D8, game::exe::fn::random::between, game::exe::fn::effects::LeakManager_ResetForWreck + 0x5A);  // Random_UniformFloatRange
+    part<float>(word1C4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word1C4, 0));
+    ecx = memory<u32>(esi + 0x1C);
+    { const double copy = fpu[0]; fpu.push(copy); }
+    edi += 1;
+    { const u32 left = edi, right = memory<u32>(esi + 0x14), result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    fpu[0] = fpu.add(fpu[0], part<float>(word1C0, 0));
+    part<float>(word1C0, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], memory<float>(ecx + edi * 4 - 4));
+    memory<float>(entry + edi * 4 - 0x1C0) = float(fpu.pop());
+    if (less) goto at74EC92;
+at74ECCF:
+    ebp = memory<u32>(esi + 0x14);
+    if (s32(ebp) <= 0) goto at74ED18;
+    fpu.push(memory<float>(esi + 0x28));
+    eax = memory<u32>(esi + 0x18);
+    part<float>(word1C4, 0) = float(fpu.pop());
+    ecx = entry - 0x1BC;
+    fpu.push(memory<float>(esi + 8));
+    edx = entry - 0xD4;
+    fpu[0] = fpu.add(fpu[0], fpu[0]);
+    ecx -= eax;
+    fpu.push(part<float>(word1C4, 0));
+    edx -= eax;
+    fpu[0] = fpu.add(fpu[0], part<float>(word1C0, 0));
+    edi = ebp;
+at74ECFE:
+    fpu.push(memory<float>(ecx + eax));
+    eax += 4;
+    { const u32 left = edi, right = 1, result = u32(left - right); edi = result; zero = result == 0; }
+    fpu[0] = fpu.mul(fpu[0], fpu[2]);
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    fpu[0] = fpu.add(fpu[0], memory<float>(eax - 4));
+    memory<float>(edx + eax - 4) = float(fpu.pop());
+    if (!zero) goto at74ECFE;
+    fpu[1] = fpu[0]; fpu.drop();
+     fpu.drop();
+at74ED18:
+    word1D4 = 0x92u;
+    ecx = entry - 0x1BC;
+    enter(c, entry - 0x1D4, game::exe::fn::message::construct, game::exe::fn::effects::LeakManager_ResetForWreck + 0xD6);  // SessionMessage_ConstructBase
+    eax = 0;
+    edi = word1D0;
+    word1A0 = ebp;
+    { const u32 result = u32(ebp); carry = false; zero = result == 0; }
+    part<u16>(word1A4, 0) = u16(0);
+    word1B8 = 1;
+    part<u8>(word1A4, 2) = u8(0);
+    word1BC = game::exe::var::rdata::rdata_D00518;
+    ebp = word1CC;
+    if (carry || zero) goto at74ED64;
+    edi = edi;
+at74ED50:
+    fpu.push(memory<float>(entry + eax * 4 - 0xD4));
+    eax += 1;
+    memory<float>(entry + eax * 4 - 0x1A0) = float(fpu.pop());
+    if (eax < word1A0) goto at74ED50;
+at74ED64:
+    ecx = memory<u32>(esi + 0x10);
+    word1CC = 0;
+    word1D0 = 7;
+    edx = entry - 0x1BC;
+    word1D4 = edx;
+    word4 = 0;
+    enter(c, entry - 0x1D4, game::exe::fn::message::sendToHost, game::exe::fn::effects::LeakManager_ResetForWreck + 0x130);  // Session_RouteMessage
+at74ED80:
+    ecx = wordC;
+    esi = word1C8;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
+
 
 // 78D6C0
 bool function_78D6C0(GameWorld* self, float x1, float x2, float x3, float x4, float x5, float x6, Vec3* to) {
@@ -823,7 +877,7 @@ void enter_7BC4E0(Cpu& c) { enterPrivate(c, 0, [&] { return Plane_BindCrashEffec
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::appendEffect), "auto_effects", "LiveEffectReferences_Append", GAME_MEMBER(LiveEffectReferences_Append)},
-    {EXE_ROW(fn::effects::LeakManager_ResetForWreck), "auto_effects", "LeakManager_ResetForWreck", GAME_MEMBER(LeakManager_ResetForWreck)},
+    {EXE_ROW(fn::effects::LeakManager_ResetForWreck), "auto_effects", "LeakManager_ResetForWreck", enter_74EC50},
     {EXE_ROW(fn::effects::fn_78D6C0), "auto_effects", "function_78D6C0", GAME_MEMBER(function_78D6C0)},
     {EXE_ROW(fn::effects::Plane_StartNamedEffect), "auto_effects", "Plane_StartNamedEffect", GAME_MEMBER(Plane_StartNamedEffect)},
     {EXE_ROW(fn::effects::Plane_QueryFailureEffectState), "auto_effects", "Plane_QueryFailureEffectState", GAME_MEMBER(Plane_QueryFailureEffectState)},

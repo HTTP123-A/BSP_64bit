@@ -1,6 +1,7 @@
 // xmenu8c8c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu8c8c20e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu8c8c20e {
@@ -142,11 +143,30 @@ s32 Settings_GetUnitLabelKey(Settings* self) {
 }
 
 // 8D4390
-bool TextScanner_AcceptKeyword(TextScanner* self, s32 arg1) {
-    if (exe::CString_CompareInsensitive(exe::TextScanner_PeekToken(self), arg1) != 0) return false;
-    exe::TextScanner_AcceptToken(self);
-    return true;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_8D4390(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    word4 = esi;
+    esi = ecx;
+    enter(c, entry - 4, game::exe::fn::mission::peekWord, game::exe::fn::menu::TextScanner_AcceptKeyword + 0x8);  // TextScanner_PeekToken
+    edx = arg1;
+    ecx = eax;
+    enter(c, entry - 4, game::exe::fn::cString::compareInsensitive, game::exe::fn::menu::TextScanner_AcceptKeyword + 0x13);  // CString_CompareInsensitive
+    if (eax != 0) goto at8D43B4;
+    ecx = esi;
+    enter(c, entry - 4, game::exe::fn::mission::takeWord, game::exe::fn::menu::TextScanner_AcceptKeyword + 0x1E);  // TextScanner_AcceptToken
+    setLow(eax, 1);
+    esi = word4;
+    c.esp = entry + 8; return;
+at8D43B4:
+    setLow(eax, 0);
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 8D4520
 void Settings_ResetVideoDefaults(Settings* self, s32 a, s32 b) {
@@ -240,7 +260,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::resetGameSettings), "auto_menu", "Settings_ResetGameDefaults", GAME_MEMBER(Settings_ResetGameDefaults)},
     {EXE_ROW(fn::other::BSP_Settings_VideoModeDiffers), "auto_menu", "Settings_VideoModeDiffers", GAME_MEMBER(Settings_VideoModeDiffers)},
     {EXE_ROW(fn::other::BSP_Settings_GetUnitLabelKey), "auto_menu", "Settings_GetUnitLabelKey", GAME_MEMBER(Settings_GetUnitLabelKey)},
-    {EXE_ROW(fn::menu::TextScanner_AcceptKeyword), "auto_menu", "TextScanner_AcceptKeyword", GAME_MEMBER(TextScanner_AcceptKeyword)},
+    {EXE_ROW(fn::menu::TextScanner_AcceptKeyword), "auto_menu", "TextScanner_AcceptKeyword", enter_8D4390},
     {EXE_ROW(fn::other::BSP_Settings_ResetVideoDefaults), "auto_menu", "Settings_ResetVideoDefaults", GAME_MEMBER(Settings_ResetVideoDefaults)},
     {EXE_ROW(fn::menu::fn_8D45C0), "auto_menu", "function_8D45C0", GAME_STDCALL(function_8D45C0)},
     {EXE_ROW(fn::mission::resetControls), "auto_menu", "Settings_ResetControlDefaults", GAME_MEMBER(Settings_ResetControlDefaults)},

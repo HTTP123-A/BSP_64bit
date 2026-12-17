@@ -77,10 +77,14 @@ void changeParent(FlightController* f, Unit* to) {                           // 
 }
 float forwardSpeed(const FlightController* f) {                              // through the air: a deck that moves ahead helps a little
     const Plane* plane = f->plane.get();
+    const float own = f->localVelocity.z;                                     // 7D99CA: read before the parent is asked
     const Unit* parent = parentOf(plane);
-    if (!parent) return f->localVelocity.z;
-    const float wind = worldInverse(plane).turn().apply(velocityOf(parent)).z;
-    return f->localVelocity.z + wind * (wind < 0.0f ? 0.8f : 0.1f);
+    if (!parent) return own;
+    const Matrix& toPlane = worldInverse(plane);
+    Vec3 room;
+    const Vec3 parentVelocity = *callVirtual<const Vec3*>(parent, 13, {&room});   // 7D9A20: the exe reads the answer through the returned pointer
+    const float wind = toPlane.turn().apply(parentVelocity).z;
+    return own + wind * (wind >= 0.0f ? 0.1f : 0.8f);         // 7D9A31 comiss/jb: an unordered wind takes 0.8
 }
 void showAhead(const FlightController* f, float seconds) {                   // the picture between two steps
     if (seconds == 0.0f) return;
@@ -245,12 +249,15 @@ void steer(FlightController* f, float seconds) {                             // 
 void pushAt(FlightController* f, const Vec3* where, const Vec3* force, float strength, float seconds, float most) {
     const Plane* plane = f->plane.get();
     Vec3 axis = cross(*force, worldPose(plane).turn().apply(*where));
-    if (length(axis) < 0.001f) axis = plane->pose.right.v;
-    axis = unit(axis) * strength;
-    for (int i = 0; i < 3; ++i) {
+    const float square = static_cast<float>((static_cast<double>(axis.y) * axis.y + static_cast<double>(axis.x) * axis.x) + static_cast<double>(axis.z) * axis.z);
+    const float axisLength = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f;
+    if (axisLength < 0.001) axis = plane->pose.right.v;                    // too short to tell the way: turn about the plane's own right
+    axis = dividedByLengthAsExe(axis) * strength;
+    for (int i = 0; i < 3; ++i) {                                          // the products are compared and added in extended precision
         const float push = axisOf(axis, i);
         float& spin = axisOf(f->spin, i);
-        if (push < 0.0f ? push * most < spin : spin < push * most) spin += push * seconds;
+        const double limit = static_cast<double>(push) * most;
+        if (push < 0.0f ? limit < spin : spin < limit) spin = static_cast<float>(spin + static_cast<double>(push) * seconds);
     }
 }
 void pushNoseDown(FlightController* f, float strength, float seconds, float most) {

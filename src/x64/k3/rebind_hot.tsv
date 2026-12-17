@@ -1,0 +1,5 @@
+# 17/12 lane B: linuxlogic b5a2744d4 switched hot_pose/hot_tick/hot_ship_ai on: their rows win, so the K3 targets move there; va, old, new
+0041BC20	wrap/ai_clean	own/ai/ship_avoidance.cpp
+0042ED50	wrap/scene_data	own/hot_pose.cpp
+008759B0	wrap/game_world	own/hot_tick.cpp
+0098A750	wrap/game_world	own/hot_pose.cpp

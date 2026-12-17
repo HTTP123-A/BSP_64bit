@@ -1,6 +1,7 @@
 // xcamera_and_inputa93750e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xcamera_and_inputa93750e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xcamera_and_inputa93750e {
@@ -21,15 +22,6 @@ void InputManager_InstallActionBinding(InputManager* self, s32 arg1, s32 arg2, s
     exe::InputAction_RebindDeviceReferences(inputAction);
 }
 
-// A937E0
-InputBindingVector* NativeInputBindingVector_Assign(InputBindingVector* self, Object_6* object) {
-    exe::InputBindingVector_Resize(self, 0);
-    exe::InputBindingVector_Reserve(self, object->field_4);
-    const s32 value = 0;
-    for (s32 i = 0; i < object->field_4; ++i) exe::NativeInputBindingVector_AppendCopy(self, object->field_0 + i * 52);
-    return self;
-}
-
 // A93830
 void InputManager_AppendDescriptorBinding(InputManager* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, float x5) {
     exe::InputAction_AppendDescriptorBinding(arg1 * 48 + self->field_4, arg2, arg3, arg4, x5);
@@ -48,15 +40,6 @@ void InputAction_ClearRegistration(InputAction* self) {
         self->field_2C.address = 0;
     }
     self->previousDown20 = 0;
-}
-
-// A93900
-InputBindingVector* NativeInputBindingVector_CopyConstruct(InputBindingVector* self, Object_6* object) {
-    self->field_0.address = 0;
-    self->field_4 = 0;
-    self->field_8 = 0;
-    exe::NativeInputBindingVector_Assign(self, object);
-    return self;
 }
 
 // A93920
@@ -101,19 +84,64 @@ Object_8* NativeInputActionRecord_Construct(Object_8* self) {
 }
 
 // A939C0
-void NativeInputActionRecord_Destroy(Object_10* self) {
-    auto* child_2C = self->field_2C.get();
-    if (child_2C) {
-        letGo(child_2C);
-        self->field_2C.address = 0;
-    }
-    auto* inputBindingVector = &self->field_10;
-    exe::InputBindingVector_Resize(inputBindingVector, 0);
-    exe::free(inputBindingVector->field_0);
-    auto* object = &self->field_4;
-    exe::NativeDwordVector_Resize(object, 0);
-    exe::free(object->field_0);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_A939C0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_NativeInputActionRecord_Destroy;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = esi;
+    esi = ecx;
+    word18 = edi;
+    word10 = esi;
+    edi = memory<u32>(esi + 0x2C);
+    { const u32 result = u32(edi); zero = result == 0; }
+    word4 = 1;
+    if (zero) goto atA93A0A;
+    eax = edi + 4;
+    word1C = eax;
+    enter(c, entry - 0x1C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x37);
+    if (eax != 0) goto atA93A03;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x18, eax, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x43);
+atA93A03:
+    memory<u32>(esi + 0x2C) = 0;
+atA93A0A:
+    edi = esi + 0x10;
+    word1C = 0;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(0);
+    enter(c, entry - 0x1C, game::exe::fn::camera::BSP_InputBindingVector_Resize, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x5B);  // InputBindingVector_Resize
+    edi = memory<u32>(edi);
+    word1C = edi;
+    enter(c, entry - 0x1C, game::exe::fn::crt::free, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x63);  // _free_00bf6989
+    esi += 4;
+    word1C = 0;
+    ecx = esi;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x1C, game::exe::fn::words::resize, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x7A);  // NativeDwordVector_Resize_00696E70
+    ecx = memory<u32>(esi);
+    word1C = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::crt::free, game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy + 0x82);  // _free_00bf6989
+    ecx = wordC;
+    edi = word18;
+    esi = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
+
+// A939C0 typed name kept for callers in this unit
+void NativeInputActionRecord_Destroy(Object_10* self) { callVia<u32>(enter_A939C0, ::game::exe::fn::camera::BSP_NativeInputActionRecord_Destroy, self, {}); }   // lane F 17.12: forwards to the plain form at A939C0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // A93A80
 Object_12* NativeInputActionRecord_CopyConstruct(Object_12* self, Object_13* object) {
@@ -214,19 +242,16 @@ void enter_A93C80(Cpu& c) { enterPrivate(c, 3, [&] { return InputAction_Configur
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_InputManager_InstallActionBinding), "auto_camera_and_input", "InputManager_InstallActionBinding", GAME_MEMBER(InputManager_InstallActionBinding)},
-    {EXE_ROW(fn::camera::BSP_NativeInputBindingVector_Assign), "auto_camera_and_input", "NativeInputBindingVector_Assign", GAME_MEMBER(NativeInputBindingVector_Assign)},
     {EXE_ROW(fn::camera_and_input::InputManager_AppendDescriptorBinding), "auto_camera_and_input", "InputManager_AppendDescriptorBinding", GAME_MEMBER(InputManager_AppendDescriptorBinding)},
     {EXE_ROW(fn::camera::BSP_InputAction_ClearRegistration), "auto_camera_and_input", "InputAction_ClearRegistration", GAME_MEMBER(InputAction_ClearRegistration)},
-    {EXE_ROW(fn::camera_and_input::NativeInputBindingVector_CopyConstruct), "auto_camera_and_input", "NativeInputBindingVector_CopyConstruct", GAME_MEMBER(NativeInputBindingVector_CopyConstruct)},
     {s32(game::exe::fn::camera::BSP_InputManager_UnregisterAction), "auto_camera_and_input", "InputManager_UnregisterAction", enter_A93920},
     {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Construct), "auto_camera_and_input", "NativeInputActionRecord_Construct", GAME_MEMBER(NativeInputActionRecord_Construct)},
-    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Destroy), "auto_camera_and_input", "NativeInputActionRecord_Destroy", GAME_MEMBER(NativeInputActionRecord_Destroy)},
+    {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_Destroy), "auto_camera_and_input", "NativeInputActionRecord_Destroy", enter_A939C0},
     {EXE_ROW(fn::camera::BSP_NativeInputActionRecord_CopyConstruct), "auto_camera_and_input", "NativeInputActionRecord_CopyConstruct", GAME_MEMBER(NativeInputActionRecord_CopyConstruct)},
     {EXE_ROW(fn::camera::BSP_NativeInputActionVector_Reserve), "auto_camera_and_input", "NativeInputActionVector_Reserve", GAME_MEMBER(NativeInputActionVector_Reserve)},
     {EXE_ROW(fn::camera::BSP_NativeInputActionVector_Resize), "auto_camera_and_input", "NativeInputActionVector_Resize", GAME_MEMBER(NativeInputActionVector_Resize)},
     {s32(game::exe::fn::camera::BSP_InputAction_Configure), "auto_camera_and_input", "InputAction_Configure", enter_A93C80},
 };
-extern "C" const x32::Fn k3a_00A937E0 = GAME_MEMBER(NativeInputBindingVector_Assign); extern "C" void k3_00A937E0(x32::Cpu& c) { k3a_00A937E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93A80 = GAME_MEMBER(NativeInputActionRecord_CopyConstruct); extern "C" void k3_00A93A80(x32::Cpu& c) { k3a_00A93A80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93B30 = GAME_MEMBER(NativeInputActionVector_Reserve); extern "C" void k3_00A93B30(x32::Cpu& c) { k3a_00A93B30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A93C10 = GAME_MEMBER(NativeInputActionVector_Resize); extern "C" void k3_00A93C10(x32::Cpu& c) { k3a_00A93C10(c); }   // K3 direct target

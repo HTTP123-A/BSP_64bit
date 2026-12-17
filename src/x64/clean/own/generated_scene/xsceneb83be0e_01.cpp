@@ -1,6 +1,7 @@
 // xsceneb83be0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneb83be0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneb83be0e {
@@ -31,30 +32,91 @@ void SceneRegistry_ClearAndReset(SceneRegistry* self) {
 }
 
 // B83C50
-// to polish: 2 places without a name
-SceneResource* SceneResource_Construct(SceneResource* self, String* string) {
-    self->onZero = kTable_LogicalTextureBase;
-    Object_7 local{};
-    at<s32>(&local.field_2, 2) = addressOf(self);
-    self->field_4 = 1;
-    auto* string2 = &self->field_8;
-    self->onZero = kTable_SceneResource;
-    string2->length = 0;
-    string2->characters.address = 0;
-    string2->assign(*string);
-    self->field_10 = 0;
-    exe::SceneRegistry_Construct(&self->field_14, advance(&local.field_2, 1), &local.field_2);
-    auto* allocate2 = as<AmbientLight>(allocate(152u));
-    Object_9* construct{};
-    if (!allocate2) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::AmbientLight_Construct(allocate2);
-    }
-    exe::SceneResource_SetAmbientLight(self, construct);
-    letGo(construct);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_B83C50(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::files::BSP_SceneResource_CtorEHBoundary;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word18 = ebp;
+    word1C = esi;
+    esi = ecx;
+    memory<u32>(esi) = game::exe::vtable::EffectsCounted;
+    word20 = edi;
+    word10 = esi;
+    memory<u32>(esi + 4) = 1;
+    ebp = arg1;
+    edi = esi + 8;
+    { const u32 left = edi, right = ebp, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D63168;
+    word4 = 0;
+    memory<u32>(edi) = 0;
+    memory<u32>(edi + 4) = 0;
+    if (zero) goto atB83CCA;
+    eax = memory<u32>(ebp);
+    word24 = 1;
+    word28 = eax;
+    ecx = edi;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::files::BSP_SceneResource_Construct + 0x61);  // NativeString_Resize
+    if (memory<u32>(ebp) == 0) goto atB83CCA;
+    eax = memory<u32>(edi);
+    ecx = memory<u32>(edi + 4);
+    word24 = eax;
+    eax = memory<u32>(ebp + 4);
+    word28 = eax;
+    word2C = ecx;
+    enter(c, entry - 0x2C, game::exe::fn::other::memcpy, game::exe::fn::files::BSP_SceneResource_Construct + 0x77);  // _memcpy
+atB83CCA:
+    edx = entry - 0x12;
+    word24 = edx;
+    eax = entry - 0x11;
+    ecx = esi + 0x14;
+    word28 = eax;
+    part<u8>(word4, 0) = u8(1);
+    memory<u32>(esi + 0x10) = 0;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SceneRegistry_Construct, game::exe::fn::files::BSP_SceneResource_Construct + 0x98);  // SceneRegistry_Construct
+    word24 = 0x98u;
+    part<u8>(word4, 0) = u8(2);
+    enter(c, entry - 0x24, game::exe::fn::crt::newMemory, game::exe::fn::files::BSP_SceneResource_Construct + 0xA7);  // operator_new_00bf681b
+    arg1 = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    part<u8>(word4, 0) = u8(3);
+    if (zero) goto atB83D12;
+    ecx = eax;
+    enter(c, entry - 0x20, game::exe::fn::render::BSP_AmbientLight_Construct, game::exe::fn::files::BSP_SceneResource_Construct + 0xBE);  // AmbientLight_Construct
+    edi = eax;
+    goto atB83D14;
+atB83D12:
+    edi = 0;
+atB83D14:
+    word24 = edi;
+    ecx = esi;
+    part<u8>(word4, 0) = u8(2);
+    enter(c, entry - 0x24, game::exe::fn::render::BSP_SceneResource_SetAmbientLight, game::exe::fn::files::BSP_SceneResource_Construct + 0xD1);  // SceneResource_SetAmbientLight
+    ecx = edi + 4;
+    word24 = ecx;
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::files::BSP_SceneResource_Construct + 0xDB);
+    if (eax != 0) goto atB83D37;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x20, eax, game::exe::fn::files::BSP_SceneResource_Construct + 0xE7);
+atB83D37:
+    ecx = wordC;
+    edi = word20;
+    eax = esi;
+    esi = word1C;
+    ebp = word18;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 8; return;
 }
 
 // B83E50
@@ -355,7 +417,7 @@ void enter_B915A0(Cpu& c) { enterPrivate(c, 1, [&] { return BoneModel_ScalarDele
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneRegistry_ClearAndReset), "auto_scene", "SceneRegistry_ClearAndReset", GAME_MEMBER(SceneRegistry_ClearAndReset)},
-    {EXE_ROW(fn::files::BSP_SceneResource_Construct), "auto_scene", "SceneResource_Construct", GAME_MEMBER(SceneResource_Construct)},
+    {EXE_ROW(fn::files::BSP_SceneResource_Construct), "auto_scene", "SceneResource_Construct", enter_B83C50},
     {EXE_ROW(fn::sceneRegistry::eraseKey), "auto_scene", "SceneRegistry_EraseKey", GAME_MEMBER(SceneRegistry_EraseKey)},
     {EXE_ROW(fn::files::BSP_InitializeSceneResource_00b869c0), "auto_scene", "InitializeSceneResource", GAME_MEMBER(InitializeSceneResource)},
     {EXE_ROW(fn::script::BSP_FallbackResourceType_InitializeDescriptor), "auto_scene", "FallbackResourceType_InitializeDescriptor", GAME_MEMBER(FallbackResourceType_InitializeDescriptor)},
@@ -368,7 +430,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::SkinModel_ScalarDelete), "auto_scene", "SkinModel_ScalarDelete", GAME_MEMBER(SkinModel_ScalarDelete)},
 };
 extern "C" const x32::Fn k3a_00B83BE0 = GAME_MEMBER(SceneRegistry_ClearAndReset); extern "C" void k3_00B83BE0(x32::Cpu& c) { k3a_00B83BE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B83C50 = GAME_MEMBER(SceneResource_Construct); extern "C" void k3_00B83C50(x32::Cpu& c) { k3a_00B83C50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B83C50 = enter_B83C50; extern "C" void k3_00B83C50(x32::Cpu& c) { k3a_00B83C50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B869C0 = GAME_MEMBER(InitializeSceneResource); extern "C" void k3_00B869C0(x32::Cpu& c) { k3a_00B869C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B86A00 = GAME_MEMBER(FallbackResourceType_InitializeDescriptor); extern "C" void k3_00B86A00(x32::Cpu& c) { k3a_00B86A00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B886B0 = GAME_STDCALL(function_B886B0); extern "C" void k3_00B886B0(x32::Cpu& c) { k3a_00B886B0(c); }   // K3 direct target

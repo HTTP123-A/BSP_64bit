@@ -1,0 +1,20 @@
+// 43B8B0
+String* PropertyMap_FindBorrowedKeyNode(PropertyMap* self, String* key, Ref<String>* bucket) {
+    auto* bucket2 = exe::PropertyKey_ComputeBucket(key);
+    (*bucket).address = addressOf(bucket2);
+    auto* size = self->size[s32(addressOf(bucket2))].get();
+    if (size) {
+        const s32 length2 = key->length;
+        do {
+            if (size->length == length2) {
+                auto* characters = size->characters.get();
+                if (!characters) characters = pointer<char>(game::exe::var::data::data_E177E4);
+                auto* dataOrEmpty = exe::NativeString_DataOrEmpty(key);
+                if (dataOrEmpty == characters || (dataOrEmpty && characters && exe::stricmp(dataOrEmpty, characters) == 0)) break;
+            }
+            size = pointer<String>(at<s32>(size, 12));
+        } while (size);
+    }
+    return size;
+}
+

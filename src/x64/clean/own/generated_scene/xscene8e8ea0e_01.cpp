@@ -1,6 +1,7 @@
 // xscene8e8ea0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene8e8ea0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene8e8ea0e {
@@ -263,19 +264,77 @@ Object_2* function_8EA780(Length_error_std* self, Object_2* object, Length_error
 }
 
 // 8EB4A0
-void* PowerupClassMap_LookupOrInsert(PowerupClassMap* self, Object_4* object) {
-    auto* lowerBound = exe::STL_PowerupClassMap_LowerBound(self, object);
-    Object_2 local{};
-    struct { PowerupClass part; u8 rest[232]; } powerupClass_{};
-    PowerupClass& powerupClass = powerupClass_.part;
-    if (lowerBound == self->field_4.get() || exe::NativeString_LessCaseInsensitive(object, &lowerBound->field_C)) {
-        auto* result = exe::function_8EA780(self, &local, self, lowerBound, exe::STL_PowerupClassPair_Construct(&powerupClass.field_E4, object, exe::PowerupClass_Construct(&powerupClass)));
-        self = as<PowerupClassMap>(result->length_error_std_0.get());
-        lowerBound = result->field_4.get();
-        exe::STL_PowerupClassPair_Destroy(&powerupClass.field_E4);
-        exe::PowerupClass_Destroy(&powerupClass);
-    }
-    return &lowerBound->field_14;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_8EB4A0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word1E8 = memory<u32>(entry - 0x1E8), &word1EC = memory<u32>(entry - 0x1EC), &word1F0 = memory<u32>(entry - 0x1F0), &word1F4 = memory<u32>(entry - 0x1F4);
+    u32 &word1F8 = memory<u32>(entry - 0x1F8), &word1FC = memory<u32>(entry - 0x1FC), &word200 = memory<u32>(entry - 0x200);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_PowerupClassMap_LookupOrInsert;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word1E8 = ebp;
+    ebp = arg1;
+    word1EC = esi;
+    word1F0 = edi;
+    word1F4 = ebp;
+    esi = ecx;
+    enter(c, entry - 0x1F4, game::exe::fn::other::STL_PowerupClassMap_LowerBound, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0x2D);  // STL_PowerupClassMap_LowerBound
+    { const u32 result = u32(esi); zero = result == 0; }
+    edi = eax;
+    if (!zero) goto at8EB4D8;
+    enter(c, entry - 0x1F0, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0x38);  // LIBCRT_unmatched_00bf6713
+at8EB4D8:
+    if (edi == memory<u32>(esi + 4)) goto at8EB4ED;
+    eax = edi + 0xC;
+    word1F4 = eax;
+    word1F8 = ebp;
+    ecx = esi;
+    enter(c, entry - 0x1F8, game::exe::fn::other::BSP_NativeString_LessCaseInsensitive, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0x49);  // NativeString_LessCaseInsensitive
+    if (u8(eax) == 0) goto at8EB553;
+at8EB4ED:
+    ecx = entry - 0x1DC;
+    enter(c, entry - 0x1F0, game::exe::fn::other::BSP_PowerupClass_Construct, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0x56);  // PowerupClass_Construct
+    word1F4 = eax;
+    word1F8 = ebp;
+    ecx = entry - 0xF8;
+    word4 = 0;
+    enter(c, entry - 0x1F8, game::exe::fn::other::STL_PowerupClassPair_Construct, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0x6F);  // STL_PowerupClassPair_Construct
+    word1F4 = eax;
+    word1F8 = edi;
+    word1FC = esi;
+    ecx = entry - 0x1E4;
+    word200 = ecx;
+    ecx = esi;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0x200, game::exe::fn::scene::fn_8EA780, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0x86);
+    esi = memory<u32>(eax);
+    edi = memory<u32>(eax + 4);
+    ecx = entry - 0xF8;
+    part<u8>(word4, 0) = u8(0);
+    enter(c, entry - 0x1F0, game::exe::fn::other::STL_PowerupClassPair_Destroy, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0x9F);  // STL_PowerupClassPair_Destroy
+    ecx = entry - 0x1DC;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x1F0, game::exe::fn::other::BSP_PowerupClass_Destroy, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0xB3);  // PowerupClass_Destroy
+at8EB553:
+    if (esi != 0) goto at8EB55C;
+    enter(c, entry - 0x1F0, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0xBC);  // LIBCRT_unmatched_00bf6713
+at8EB55C:
+    if (edi != memory<u32>(esi + 4)) goto at8EB566;
+    enter(c, entry - 0x1F0, game::exe::fn::crt::invalidParameter, game::exe::fn::other::BSP_PowerupClassMap_LookupOrInsert + 0xC6);  // LIBCRT_unmatched_00bf6713
+at8EB566:
+    ecx = wordC;
+    eax = edi + 0x14;
+    edi = word1F0;
+    esi = word1EC;
+    ebp = word1E8;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 8; return;
 }
 
 // 8EB710
@@ -554,7 +613,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_8E9810), "auto_scene", "function_8E9810", GAME_MEMBER(function_8E9810)},
     {EXE_ROW(fn::camera::BSP_CommandBuildingPowerupBinding_Destruct), "auto_scene", "CommandBuildingPowerupBinding_Destruct", GAME_MEMBER(CommandBuildingPowerupBinding_Destruct)},
     {EXE_ROW(fn::scene::fn_8EA780), "auto_scene", "function_8EA780", GAME_MEMBER(function_8EA780)},
-    {EXE_ROW(fn::other::BSP_PowerupClassMap_LookupOrInsert), "auto_scene", "PowerupClassMap_LookupOrInsert", GAME_MEMBER(PowerupClassMap_LookupOrInsert)},
+    {EXE_ROW(fn::other::BSP_PowerupClassMap_LookupOrInsert), "auto_scene", "PowerupClassMap_LookupOrInsert", enter_8EB4A0},
     {EXE_ROW(fn::camera::BSP_PowerUpManager_BroadcastCommandBuildingBindi), "auto_scene", "PowerUpManager_BroadcastCommandBuildingBindings", GAME_STDCALL(PowerUpManager_BroadcastCommandBuildingBindings)},
     {EXE_ROW(fn::scene::fn_8EC420), "auto_scene", "function_8EC420", GAME_MEMBER(function_8EC420)},
     {EXE_ROW(fn::mission::variantsOf), "auto_scene", "PowerupRandomNameMap_LookupOrInsert", GAME_MEMBER(PowerupRandomNameMap_LookupOrInsert)},
@@ -569,7 +628,7 @@ extern "C" const x32::Fn k3a_008E8EA0 = GAME_MEMBER(function_8E8EA0); extern "C"
 extern "C" const x32::Fn k3a_008E9810 = GAME_MEMBER(function_8E9810); extern "C" void k3_008E9810(x32::Cpu& c) { k3a_008E9810(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008E9A70 = GAME_MEMBER(CommandBuildingPowerupBinding_Destruct); extern "C" void k3_008E9A70(x32::Cpu& c) { k3a_008E9A70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008EA780 = GAME_MEMBER(function_8EA780); extern "C" void k3_008EA780(x32::Cpu& c) { k3a_008EA780(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_008EB4A0 = GAME_MEMBER(PowerupClassMap_LookupOrInsert); extern "C" void k3_008EB4A0(x32::Cpu& c) { k3a_008EB4A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_008EB4A0 = enter_8EB4A0; extern "C" void k3_008EB4A0(x32::Cpu& c) { k3a_008EB4A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008EC420 = GAME_MEMBER(function_8EC420); extern "C" void k3_008EC420(x32::Cpu& c) { k3a_008EC420(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008EC460 = GAME_MEMBER(PowerupRandomNameMap_LookupOrInsert); extern "C" void k3_008EC460(x32::Cpu& c) { k3a_008EC460(c); }   // K3 direct target
 const bool installed = install(rows);

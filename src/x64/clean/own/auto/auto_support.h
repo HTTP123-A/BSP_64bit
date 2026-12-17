@@ -1,7 +1,6 @@
 // auto_support.h - the few words generated code uses beyond own/shared. Nothing here knows an address of the game.
 #pragma once
-#include "../shared/containers.h"
-#include "../shared/vectors.h"
+#include "../shared/strings.h"        // the containers and vector maths are in auto_containers.h (buildfarm 17/12): changes to them no longer recompile every generated unit
 #include "../exe/addresses.h"         // game::exe::fn / var / vtable: the names of the game's addresses (src/game/exe/exe.tsv, tools/build/name_generated.py)
 #include <cmath>
 #include <cstring>

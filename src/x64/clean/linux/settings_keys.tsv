@@ -1,270 +1,270 @@
-CollectTimer	1	esi	0x190	float	141
-CollectTimer	2	esi	0x194	float	162
-CollectDist		esi	0x198	float	177
-CollectHitTime		esi	0x19C	float	189
-NearbyShip_ArriveTimeMin		esi	0x1A0	float	204
-NearbyShip_ArriveDistMin		esi	0x1A4	float	219
-NearbyShip_PosSpeedCorrig		esi	0x1A8	float	234
-NearbyShip_EstPos_DistLimitMul		esi	0x1AC	float	249
-NearbyShip_EstPos_MinShipLength		esi	0x1B0	float	264
-NearbyShip_EstPos_ShipLengthLimitMul		esi	0x1B4	float	279
-NearbyShip_MyMinSpdRatio		esi	0x1B8	float	294
-NearbyShip_EstPos_ShipSpdMul		esi	0x1BC	float	309
-NearbyShip_EstPos_SizeDecMul		esi	0x1C0	float	324
-NearbyShip_EstPos_SizeDecMin		esi	0x1C4	float	339
-NearbyShip_NextCornerReachDistAddOn		esi	0x1C8	float	354
-NearbyShip_MovePathLineCheckThreshold		esi	0x1CC	float	369
-NearbyShip_WayClearCheckTime		esi	0x1D4	float	384
-HitDetector_LastHitDistAddOn		esi	0x1D8	float	399
-NearbyShip_GoAwaySpdAdd		esi	0x1D0	float	414
-CollectTimer	1	esi	0x1EC	float	576
-CollectTimer	2	esi	0x1F0	float	597
-CheckMovePosZoneTime	1	esi	0x1F4	float	624
-CheckMovePosZoneTime	2	esi	0x1F8	float	645
-CheckShipPosZoneTime	1	esi	0x1FC	float	666
-CheckShipPosZoneTime	2	esi	0x200	float	687
-CheckTravelZoneTime	1	esi	0x204	float	708
-CheckTravelZoneTime	2	esi	0x208	float	729
-CollectTimer	1	esi	0x20C	float	750
-CollectTimer	2	esi	0x210	float	771
-YTurnDirDiff	1	esi	0x214	float	795
-YTurnDirDiff	2	esi	0x218	float	819
-WayCheckerUpdateTime		esi	0x21C	float	837
-TurnSpdLimit		esi	0x220	float	862
-TurnSpdMul		esi	0x224	float	875
-StopSpdMul		esi	0x228	float	890
-RotationAdd		esi	0x238	float	914
-HeightAdd		esi	0x23C	float	929
-ExitDist		esi	0x22C	float	968
-ExitTime		esi	0x230	float	980
-WarningRepeatTime		esi	0x234	float	992
-MyDamageWeight		esi	0x160	float	1086
-IdealDistWeight		esi	0x164	float	1101
-NearbyEnemyWeight		esi	0x168	float	1116
-NearbyEnemyReference		esi	0x16C	float	1131
-NearestMoveDirWeight		esi	0x170	float	1146
-PrevMoveDirWeight		esi	0x174	float	1161
-PrevMoveDirRange		esi	0x178	float	1176
-SteerValueMin_Slow		esi	0x6C4	float	1200
-SteerValueMax_Slow		esi	0x6C8	float	1212
-HdgDiffValueMin_Slow		esi	0x6CC	float	1224
-HdgDiffValueMax_Slow		esi	0x6D0	float	1236
-ThrustMin_Slow		esi	0x6D4	float	1248
-SteerValueMin_Fast		esi	0x6D8	float	1260
-SteerValueMax_Fast		esi	0x6DC	float	1272
-HdgDiffValueMin_Fast		esi	0x6E0	float	1284
-HdgDiffValueMax_Fast		esi	0x6E4	float	1296
-ThrustMin_Fast		esi	0x6E8	float	1308
-HdgDiffDangerMul		esi	0x6EC	float	1320
-TurnMultiplierMinSpeed	1	esi	0x444	float	1350
-TurnMultiplierMinSpeed	2	esi	0x440	float	1371
-TurnMultiplierMedSpeed	1	esi	0x44C	float	1392
-TurnMultiplierMedSpeed	2	esi	0x448	float	1413
-TurnMultiplierMaxSpeed	1	esi	0x43C	float	1434
-TurnMultiplierMaxSpeed	2	esi	0x438	float	1455
-IslandAttackTurnCircleMultiplier		esi	0x6FC	float	1470
-FlockPredictTime		esi	0x700	float	1483
-FlockSeparationStrength		esi	0x704	float	1495
-FlockFollowStrength		esi	0x708	float	1507
-FlockSeparationMinDistMult		esi	0x70C	float	1519
-FlockSeparationMaxDistMult		esi	0x710	float	1531
-FlockMoveTreshold		esi	0x714	float	1543
-FlockThrustTreshold		esi	0x718	float	1555
-FlockBackSteerSpeed		esi	0x71C	float	1567
-FlockVectorMultiplier		esi	0x720	float	1579
-FlockLeaderMaxHdg		esi	0x724	float	1591
-FlockLeaderMaxSideMove		esi	0x728	float	1603
-LengthModifier_DirDiffMin		esi	0x6F0	float	1630
-LengthModifier_DirDiffMax		esi	0x6F4	float	1645
-LengthModifier_LengthAddon		esi	0x6F8	float	1660
-SectionNum		esi	0x1C	u32	1680
-StartAngularVelocity		esi	0x18	float	1700
-DragPower		esi	0x14	float	1715
-DragMultiplierZ		esi	0xC	float	1745
-LeakSize		esi	0x10	float	1760
-SplashSpeed	1	esi	0x20	float	1787
-SplashSpeed	2	esi	0x24	float	1811
-SplashFXID	1	esi	0x28	float	1835
-SplashFXID	2	esi	0x2C	float	1859
-AfterShot_FireTime		esi	0x30	float	1883
-AfterShot_WaitTime		esi	0x34	float	1898
-ThrowIncrementTime_HasTarget		esi	0x38	float	1930
-ThrowIncrementTime_NoTarget		esi	0x3C	float	1960
-ThrowDecrementTime		esi	0x40	float	1990
-blur_drag		esi	0x5C	float	2023
-blur_spring		esi	0x58	float	2038
-blur_rate		esi	0x60	float	2053
-blur_heavy_add		esi	0x48	float	2068
-blur_medium_add		esi	0x4C	float	2083
-blur_light_add		esi	0x50	float	2098
-blur_aa_add		esi	0x54	float	2113
-zoom_drag		esi	0x78	float	2128
-zoom_spring		esi	0x74	float	2143
-zoom_rate		esi	0x7C	float	2158
-zoom_heavy_add		esi	0x64	float	2173
-zoom_medium_add		esi	0x68	float	2188
-zoom_light_add		esi	0x6C	float	2203
-zoom_aa_add		esi	0x70	float	2218
-ColliDamageMultiplier		esi	0x3A0	float	2242
-CollisionEffect		esi	0x3A4	u32	2289
-CollisionEffect		esi	0x3A8	u32	2347
-WaterTickDamage		esi	0x3B0	float	2388
-FireTickDamage		esi	0x3AC	float	2403
-BodyRepairTickPercentage		esi	0x3B4	float	2421
-GunRepairTickPercentage		esi	0x3B8	float	2437
-FireFailureChance		esi	0x3BC	float	2452
-FireFailureDamageDuration		esi	0x3C0	float	2466
-ExplosionDamagePercentage		esi	0x3C4	float	2484
-PumpRepairMultiplier		esi	0x3C8	float	2497
-FireRepairMultiplier		esi	0x3CC	float	2512
-FailureRepairMultiplier		esi	0x3D0	float	2527
-BodyRepairMultiplier		esi	0x3D4	float	2542
-GunRepairMultiplier		esi	0x3D8	float	2557
-FailureChance		esi	0x3DC	float	2575
-FailureDamageThreshold		esi	0x3E0	float	2588
-FailureDuration		edi	0xC	float	2722
-KillDepth		esi	0x3F4	float	2927
-PTBoatLeakSize		esi	0x3F8	float	2939
-SinkEffect		esi	0x72C	u32	2987
-BurningOil		esi	0x730	u32	3068
-SinkEffectEnnyiMeterenkent		esi	0x734	float	3124
-SinkEffectIlyenGyakran		esi	0x738	u32	3138
-WaterSectionNum		esi	0x408	float	3152
-LeakPerHP		esi	0x3FC	float	3167
-MaxLeakPercent		esi	0x400	float	3182
-EnnyiVizEsKeszPercent		esi	0x404	float	3197
-DologSzorzo		esi	0x40C	float	3212
-HeadingMul		esi	0x410	float	3230
-HeadingPower		esi	0x414	float	3242
-ThrustMul		esi	0x418	float	3254
-FollowerSpeedMul		esi	0x41C	float	3266
-FollowerMaxDist		esi	0x424	float	3278
-FormationShipDist		esi	0x42C	float	3290
-UpdateInterval		esi	0x430	float	3302
-FormationMaxCount		esi	0x420	float	3314
-PlayerFollowerMaxDist		esi	0x434	float	3326
-ZoomOffset		esi	0x450	float	3344
-LengthMult		esi	0x454	float	3356
-MinCameraAngle		esi	0x458	float	3371
-MaxCameraAngle		esi	0x45C	float	3386
-FollowCamDelay		esi	0x460	float	3401
-RepairTeamCount		esi	0x46C	float	3419
-RepairTeamBonus		esi	0x470	float	3431
-RepairTeamPenalty		esi	0x474	float	3443
-RepairScriptInterval		esi	0x464	float	3455
-RepairStepValue		esi	0x468	float	3467
-RepairUnderwaterModifier		esi	0x478	float	3479
-RepairZoneMultiplier		esi	0x494	float	3516
-TorpedoRestockTime		esi	0x498	float	3528
-SubmarineTorpedoRange		esi	0x4A8	float	3546
-SubmarinePeriscopeLevel		esi	0x49C	float	3558
-SubmarineMediumLevel		esi	0x4A0	float	3570
-SubmarineDeepLevel		esi	0x4A4	float	3583
-MaxTorpedoRange		esi	0x4C8	float	3600
-TooCloseDist		esi	0x4CC	float	3612
-FarEnoughDist		esi	0x4D0	float	3624
-SubmarineLostTime		esi	0x4D4	float	3636
-SubmarineDepthDamage		esi	0x4AC	float	3658
-SubmarineDamageDepth		esi	0x4B0	float	3669
-SubmarineDepthSpeedMul		esi	0x4B4	float	3681
-SubmarineAirWarningLimit		esi	0x4B8	float	3693
-SubmarineAirNeedLimit		esi	0x4BC	float	3705
-SubmarineAirEnoughLimit		esi	0x4C0	float	3717
-PeriscopeRepairTime		esi	0x4C4	float	3733
-LifeTime		esi	0x5AC	float	3751
-Upthrust		esi	0x5B0	float	3763
-UpDist		esi	0x5B4	float	3775
-MassRatio		esi	0x5B8	float	3787
-ElevatorSpeed		esi	0x4D8	float	3805
-ElevatorDepth		esi	0x4DC	float	3817
-Dist		esi	0x598	float	3841
-Range1		esi	0x59C	float	3856
-Range2		esi	0x5A0	float	3871
-MinAmount		esi	0x5A4	float	3886
-MaxAmount		esi	0x5A8	float	3901
-WreckChance		esi	0x65C	float	3926
-TBoatNyomatekSzorzo		esi	0x588	float	3941
-TBoatMotorMaxSzog		esi	0x58C	float	3960
-TorpedoForce		esi	0x590	float	3973
-TorpedoForcePower		esi	0x594	float	3988
-KozegellenallasiEgyutthatoL		edi	0x4E0	float	4056
-KozegellenallasiEgyutthatoN		edi	0x4E4	float	4071
-KozegellenallasiEgyutthatoLFel		edi	0x4E8	float	4086
-KozegellenallasiEgyutthatoNFel		edi	0x4EC	float	4101
-KozegellenallasiEgyutthatoLOldalra		edi	0x4F0	float	4116
-KozegellenallasiEgyutthatoNOldalra		edi	0x4F4	float	4131
-KozegellenallasiEgyutthatoLElore		edi	0x4F8	float	4146
-KozegellenallasiEgyutthatoNElore		edi	0x4FC	float	4161
-NyomatekSzorzo	1	edi	0x500	float	4182
-NyomatekSzorzo	2	edi	0x504	float	4206
-Kitevo		edi	0x50C	float	4251
-Gravitacio		edi	0x510	float	4266
-Friction		edi	0x514	float	4281
-EngineSoundFreqHigh		edi	0x5C0	float	4378
-EngineSoundFreqLow		edi	0x5BC	float	4393
-EngineSoundFreqLimit		edi	0x5C8	float	4424
-VolumeFadeRate		edi	0x5CC	float	4439
-HajoCsavarFreqLow		edi	0x5D8	float	4454
-HajoCsavarFreqHigh		edi	0x5DC	float	4469
-OrrHullamFreqHigh		edi	0x5D4	float	4484
-OrrHullamFreqLow		edi	0x5D0	float	4499
-ShipDeadMeatSoundTimeMin		esi	0x64C	float	4519
-ShipDeadMeatSoundTimeMax		esi	0x650	float	4534
-PlaneDeadMeatFreq0		esi	0x654	float	4549
-PlaneDeadMeatFreq1000		esi	0x658	float	4564
-WindPowerMin		esi	0x68C	float	4600
-WindPowerMax		esi	0x690	float	4612
-WindPowerChange		esi	0x694	float	4624
-WindDirMin		esi	0x69C	float	4636
-WindDirMax		esi	0x6A0	float	4648
-WindDirChange		esi	0x698	float	4660
-DtMul		esi	0x6AC	float	4672
-DtStep		esi	0x6B0	float	4684
-NumIteration		esi	0x6B4	u32	4698
-Drag		esi	0x6A8	float	4709
-Gravity		esi	0x6A4	float	4721
-DebrisNumPerMeter		esi	0x684	float	5219
-BlastDamage		ebp	0x1C	float	5329
-BlastRadius		ebp	0x20	float	5341
-BulletEffect		ebp	0x24	u32	5367
-ExplosionEffect		ebp	0x28	u32	5437
-SplashEffect		ebp	0x2C	u32	5507
-Gravity		ebp	0xC	float	5563
-LifeSpan		ebp	0x18	float	5575
-ShotFrequency		ebp	0x14	float	5587
-FireDamagePerFireTick		esi	0x74C	float	5701
-VersusPlayer		esi	0x754	float	5722
-VersusAI		esi	0x750	float	5737
-CalcTargetPosTimeAddFix		esi	0x758	float	5752
-CalcTargetPosTimeAddMul		esi	0x75C	float	5767
-BattleShip	1	edi	0x28	u32	5815
-BattleShip	2	edi	0x2C	u32	5836
-Destroyer	2	edi	0xC	u32	5920
-TBoat	1	edi	0x10	u32	5940
-TBoat	2	edi	0x14	u32	5962
-SmallLandingShip	1	edi	0x18	u32	5983
-SmallLandingShip	2	edi	0x1C	u32	6004
-LargeLandingShip	1	edi	0x20	u32	6025
-LargeLandingShip	2	edi	0x24	u32	6046
-CargoShip	1	edi	0x30	u32	6067
-CargoShip	2	edi	0x34	u32	6087
-LightCruiser	1	edi	0x38	u32	6109
-LightCruiser	2	edi	0x3C	u32	6130
-HeavyCruiser	1	edi	0x40	u32	6151
-HeavyCruiser	2	edi	0x44	u32	6172
-MiniSub	1	edi	0x48	u32	6193
-MiniSub	2	edi	0x4C	u32	6214
-MiniSub	3	edi	0x50	u32	6234
-MiniSub	4	edi	0x54	u32	6256
-MiniSub	5	edi	0x58	u32	6277
-Submarine	1	edi	0x5C	u32	6298
-Submarine	2	edi	0x60	u32	6319
-Submarine	3	edi	0x64	u32	6340
-Submarine	4	edi	0x68	u32	6361
-Submarine	5	edi	0x6C	u32	6382
-SubTorpedoDelay		esi	0x764	float	6404
-ShipTorpedoDelay		esi	0x768	float	6419
-ShipTorpedoDelay		ebx	0x19C	u32	6608
-XStaticShadowFactor		ebp	0x168	u32	6760
-XStaticShadowFactor		esi	0x40	u32	6994
-XStaticShadowFactor		ebp	0x1A8	u32	7078
+CollectTimer	1	esi	0x190	float	142
+CollectTimer	2	esi	0x194	float	163
+CollectDist		esi	0x198	float	178
+CollectHitTime		esi	0x19C	float	190
+NearbyShip_ArriveTimeMin		esi	0x1A0	float	205
+NearbyShip_ArriveDistMin		esi	0x1A4	float	220
+NearbyShip_PosSpeedCorrig		esi	0x1A8	float	235
+NearbyShip_EstPos_DistLimitMul		esi	0x1AC	float	250
+NearbyShip_EstPos_MinShipLength		esi	0x1B0	float	265
+NearbyShip_EstPos_ShipLengthLimitMul		esi	0x1B4	float	280
+NearbyShip_MyMinSpdRatio		esi	0x1B8	float	295
+NearbyShip_EstPos_ShipSpdMul		esi	0x1BC	float	310
+NearbyShip_EstPos_SizeDecMul		esi	0x1C0	float	325
+NearbyShip_EstPos_SizeDecMin		esi	0x1C4	float	340
+NearbyShip_NextCornerReachDistAddOn		esi	0x1C8	float	355
+NearbyShip_MovePathLineCheckThreshold		esi	0x1CC	float	370
+NearbyShip_WayClearCheckTime		esi	0x1D4	float	385
+HitDetector_LastHitDistAddOn		esi	0x1D8	float	400
+NearbyShip_GoAwaySpdAdd		esi	0x1D0	float	415
+CollectTimer	1	esi	0x1EC	float	577
+CollectTimer	2	esi	0x1F0	float	598
+CheckMovePosZoneTime	1	esi	0x1F4	float	625
+CheckMovePosZoneTime	2	esi	0x1F8	float	646
+CheckShipPosZoneTime	1	esi	0x1FC	float	667
+CheckShipPosZoneTime	2	esi	0x200	float	688
+CheckTravelZoneTime	1	esi	0x204	float	709
+CheckTravelZoneTime	2	esi	0x208	float	730
+CollectTimer	1	esi	0x20C	float	751
+CollectTimer	2	esi	0x210	float	772
+YTurnDirDiff	1	esi	0x214	float	796
+YTurnDirDiff	2	esi	0x218	float	820
+WayCheckerUpdateTime		esi	0x21C	float	838
+TurnSpdLimit		esi	0x220	float	863
+TurnSpdMul		esi	0x224	float	876
+StopSpdMul		esi	0x228	float	891
+RotationAdd		esi	0x238	float	915
+HeightAdd		esi	0x23C	float	930
+ExitDist		esi	0x22C	float	969
+ExitTime		esi	0x230	float	981
+WarningRepeatTime		esi	0x234	float	993
+MyDamageWeight		esi	0x160	float	1087
+IdealDistWeight		esi	0x164	float	1102
+NearbyEnemyWeight		esi	0x168	float	1117
+NearbyEnemyReference		esi	0x16C	float	1132
+NearestMoveDirWeight		esi	0x170	float	1147
+PrevMoveDirWeight		esi	0x174	float	1162
+PrevMoveDirRange		esi	0x178	float	1177
+SteerValueMin_Slow		esi	0x6C4	float	1201
+SteerValueMax_Slow		esi	0x6C8	float	1213
+HdgDiffValueMin_Slow		esi	0x6CC	float	1225
+HdgDiffValueMax_Slow		esi	0x6D0	float	1237
+ThrustMin_Slow		esi	0x6D4	float	1249
+SteerValueMin_Fast		esi	0x6D8	float	1261
+SteerValueMax_Fast		esi	0x6DC	float	1273
+HdgDiffValueMin_Fast		esi	0x6E0	float	1285
+HdgDiffValueMax_Fast		esi	0x6E4	float	1297
+ThrustMin_Fast		esi	0x6E8	float	1309
+HdgDiffDangerMul		esi	0x6EC	float	1321
+TurnMultiplierMinSpeed	1	esi	0x444	float	1351
+TurnMultiplierMinSpeed	2	esi	0x440	float	1372
+TurnMultiplierMedSpeed	1	esi	0x44C	float	1393
+TurnMultiplierMedSpeed	2	esi	0x448	float	1414
+TurnMultiplierMaxSpeed	1	esi	0x43C	float	1435
+TurnMultiplierMaxSpeed	2	esi	0x438	float	1456
+IslandAttackTurnCircleMultiplier		esi	0x6FC	float	1471
+FlockPredictTime		esi	0x700	float	1484
+FlockSeparationStrength		esi	0x704	float	1496
+FlockFollowStrength		esi	0x708	float	1508
+FlockSeparationMinDistMult		esi	0x70C	float	1520
+FlockSeparationMaxDistMult		esi	0x710	float	1532
+FlockMoveTreshold		esi	0x714	float	1544
+FlockThrustTreshold		esi	0x718	float	1556
+FlockBackSteerSpeed		esi	0x71C	float	1568
+FlockVectorMultiplier		esi	0x720	float	1580
+FlockLeaderMaxHdg		esi	0x724	float	1592
+FlockLeaderMaxSideMove		esi	0x728	float	1604
+LengthModifier_DirDiffMin		esi	0x6F0	float	1631
+LengthModifier_DirDiffMax		esi	0x6F4	float	1646
+LengthModifier_LengthAddon		esi	0x6F8	float	1661
+SectionNum		esi	0x1C	u32	1681
+StartAngularVelocity		esi	0x18	float	1701
+DragPower		esi	0x14	float	1716
+DragMultiplierZ		esi	0xC	float	1746
+LeakSize		esi	0x10	float	1761
+SplashSpeed	1	esi	0x20	float	1788
+SplashSpeed	2	esi	0x24	float	1812
+SplashFXID	1	esi	0x28	float	1836
+SplashFXID	2	esi	0x2C	float	1860
+AfterShot_FireTime		esi	0x30	float	1884
+AfterShot_WaitTime		esi	0x34	float	1899
+ThrowIncrementTime_HasTarget		esi	0x38	float	1931
+ThrowIncrementTime_NoTarget		esi	0x3C	float	1961
+ThrowDecrementTime		esi	0x40	float	1991
+blur_drag		esi	0x5C	float	2024
+blur_spring		esi	0x58	float	2039
+blur_rate		esi	0x60	float	2054
+blur_heavy_add		esi	0x48	float	2069
+blur_medium_add		esi	0x4C	float	2084
+blur_light_add		esi	0x50	float	2099
+blur_aa_add		esi	0x54	float	2114
+zoom_drag		esi	0x78	float	2129
+zoom_spring		esi	0x74	float	2144
+zoom_rate		esi	0x7C	float	2159
+zoom_heavy_add		esi	0x64	float	2174
+zoom_medium_add		esi	0x68	float	2189
+zoom_light_add		esi	0x6C	float	2204
+zoom_aa_add		esi	0x70	float	2219
+ColliDamageMultiplier		esi	0x3A0	float	2243
+CollisionEffect		esi	0x3A4	u32	2290
+CollisionEffect		esi	0x3A8	u32	2348
+WaterTickDamage		esi	0x3B0	float	2389
+FireTickDamage		esi	0x3AC	float	2404
+BodyRepairTickPercentage		esi	0x3B4	float	2422
+GunRepairTickPercentage		esi	0x3B8	float	2438
+FireFailureChance		esi	0x3BC	float	2453
+FireFailureDamageDuration		esi	0x3C0	float	2467
+ExplosionDamagePercentage		esi	0x3C4	float	2485
+PumpRepairMultiplier		esi	0x3C8	float	2498
+FireRepairMultiplier		esi	0x3CC	float	2513
+FailureRepairMultiplier		esi	0x3D0	float	2528
+BodyRepairMultiplier		esi	0x3D4	float	2543
+GunRepairMultiplier		esi	0x3D8	float	2558
+FailureChance		esi	0x3DC	float	2576
+FailureDamageThreshold		esi	0x3E0	float	2589
+FailureDuration		edi	0xC	float	2723
+KillDepth		esi	0x3F4	float	2928
+PTBoatLeakSize		esi	0x3F8	float	2940
+SinkEffect		esi	0x72C	u32	2988
+BurningOil		esi	0x730	u32	3069
+SinkEffectEnnyiMeterenkent		esi	0x734	float	3125
+SinkEffectIlyenGyakran		esi	0x738	u32	3139
+WaterSectionNum		esi	0x408	float	3153
+LeakPerHP		esi	0x3FC	float	3168
+MaxLeakPercent		esi	0x400	float	3183
+EnnyiVizEsKeszPercent		esi	0x404	float	3198
+DologSzorzo		esi	0x40C	float	3213
+HeadingMul		esi	0x410	float	3231
+HeadingPower		esi	0x414	float	3243
+ThrustMul		esi	0x418	float	3255
+FollowerSpeedMul		esi	0x41C	float	3267
+FollowerMaxDist		esi	0x424	float	3279
+FormationShipDist		esi	0x42C	float	3291
+UpdateInterval		esi	0x430	float	3303
+FormationMaxCount		esi	0x420	float	3315
+PlayerFollowerMaxDist		esi	0x434	float	3327
+ZoomOffset		esi	0x450	float	3345
+LengthMult		esi	0x454	float	3357
+MinCameraAngle		esi	0x458	float	3372
+MaxCameraAngle		esi	0x45C	float	3387
+FollowCamDelay		esi	0x460	float	3402
+RepairTeamCount		esi	0x46C	float	3420
+RepairTeamBonus		esi	0x470	float	3432
+RepairTeamPenalty		esi	0x474	float	3444
+RepairScriptInterval		esi	0x464	float	3456
+RepairStepValue		esi	0x468	float	3468
+RepairUnderwaterModifier		esi	0x478	float	3480
+RepairZoneMultiplier		esi	0x494	float	3517
+TorpedoRestockTime		esi	0x498	float	3529
+SubmarineTorpedoRange		esi	0x4A8	float	3547
+SubmarinePeriscopeLevel		esi	0x49C	float	3559
+SubmarineMediumLevel		esi	0x4A0	float	3571
+SubmarineDeepLevel		esi	0x4A4	float	3584
+MaxTorpedoRange		esi	0x4C8	float	3601
+TooCloseDist		esi	0x4CC	float	3613
+FarEnoughDist		esi	0x4D0	float	3625
+SubmarineLostTime		esi	0x4D4	float	3637
+SubmarineDepthDamage		esi	0x4AC	float	3659
+SubmarineDamageDepth		esi	0x4B0	float	3670
+SubmarineDepthSpeedMul		esi	0x4B4	float	3682
+SubmarineAirWarningLimit		esi	0x4B8	float	3694
+SubmarineAirNeedLimit		esi	0x4BC	float	3706
+SubmarineAirEnoughLimit		esi	0x4C0	float	3718
+PeriscopeRepairTime		esi	0x4C4	float	3734
+LifeTime		esi	0x5AC	float	3752
+Upthrust		esi	0x5B0	float	3764
+UpDist		esi	0x5B4	float	3776
+MassRatio		esi	0x5B8	float	3788
+ElevatorSpeed		esi	0x4D8	float	3806
+ElevatorDepth		esi	0x4DC	float	3818
+Dist		esi	0x598	float	3842
+Range1		esi	0x59C	float	3857
+Range2		esi	0x5A0	float	3872
+MinAmount		esi	0x5A4	float	3887
+MaxAmount		esi	0x5A8	float	3902
+WreckChance		esi	0x65C	float	3927
+TBoatNyomatekSzorzo		esi	0x588	float	3942
+TBoatMotorMaxSzog		esi	0x58C	float	3961
+TorpedoForce		esi	0x590	float	3974
+TorpedoForcePower		esi	0x594	float	3989
+KozegellenallasiEgyutthatoL		edi	0x4E0	float	4057
+KozegellenallasiEgyutthatoN		edi	0x4E4	float	4072
+KozegellenallasiEgyutthatoLFel		edi	0x4E8	float	4087
+KozegellenallasiEgyutthatoNFel		edi	0x4EC	float	4102
+KozegellenallasiEgyutthatoLOldalra		edi	0x4F0	float	4117
+KozegellenallasiEgyutthatoNOldalra		edi	0x4F4	float	4132
+KozegellenallasiEgyutthatoLElore		edi	0x4F8	float	4147
+KozegellenallasiEgyutthatoNElore		edi	0x4FC	float	4162
+NyomatekSzorzo	1	edi	0x500	float	4183
+NyomatekSzorzo	2	edi	0x504	float	4207
+Kitevo		edi	0x50C	float	4252
+Gravitacio		edi	0x510	float	4267
+Friction		edi	0x514	float	4282
+EngineSoundFreqHigh		edi	0x5C0	float	4379
+EngineSoundFreqLow		edi	0x5BC	float	4394
+EngineSoundFreqLimit		edi	0x5C8	float	4425
+VolumeFadeRate		edi	0x5CC	float	4440
+HajoCsavarFreqLow		edi	0x5D8	float	4455
+HajoCsavarFreqHigh		edi	0x5DC	float	4470
+OrrHullamFreqHigh		edi	0x5D4	float	4485
+OrrHullamFreqLow		edi	0x5D0	float	4500
+ShipDeadMeatSoundTimeMin		esi	0x64C	float	4520
+ShipDeadMeatSoundTimeMax		esi	0x650	float	4535
+PlaneDeadMeatFreq0		esi	0x654	float	4550
+PlaneDeadMeatFreq1000		esi	0x658	float	4565
+WindPowerMin		esi	0x68C	float	4601
+WindPowerMax		esi	0x690	float	4613
+WindPowerChange		esi	0x694	float	4625
+WindDirMin		esi	0x69C	float	4637
+WindDirMax		esi	0x6A0	float	4649
+WindDirChange		esi	0x698	float	4661
+DtMul		esi	0x6AC	float	4673
+DtStep		esi	0x6B0	float	4685
+NumIteration		esi	0x6B4	u32	4699
+Drag		esi	0x6A8	float	4710
+Gravity		esi	0x6A4	float	4722
+DebrisNumPerMeter		esi	0x684	float	5220
+BlastDamage		ebp	0x1C	float	5330
+BlastRadius		ebp	0x20	float	5342
+BulletEffect		ebp	0x24	u32	5368
+ExplosionEffect		ebp	0x28	u32	5438
+SplashEffect		ebp	0x2C	u32	5508
+Gravity		ebp	0xC	float	5564
+LifeSpan		ebp	0x18	float	5576
+ShotFrequency		ebp	0x14	float	5588
+FireDamagePerFireTick		esi	0x74C	float	5702
+VersusPlayer		esi	0x754	float	5723
+VersusAI		esi	0x750	float	5738
+CalcTargetPosTimeAddFix		esi	0x758	float	5753
+CalcTargetPosTimeAddMul		esi	0x75C	float	5768
+BattleShip	1	edi	0x28	u32	5816
+BattleShip	2	edi	0x2C	u32	5837
+Destroyer	2	edi	0xC	u32	5921
+TBoat	1	edi	0x10	u32	5941
+TBoat	2	edi	0x14	u32	5963
+SmallLandingShip	1	edi	0x18	u32	5984
+SmallLandingShip	2	edi	0x1C	u32	6005
+LargeLandingShip	1	edi	0x20	u32	6026
+LargeLandingShip	2	edi	0x24	u32	6047
+CargoShip	1	edi	0x30	u32	6068
+CargoShip	2	edi	0x34	u32	6088
+LightCruiser	1	edi	0x38	u32	6110
+LightCruiser	2	edi	0x3C	u32	6131
+HeavyCruiser	1	edi	0x40	u32	6152
+HeavyCruiser	2	edi	0x44	u32	6173
+MiniSub	1	edi	0x48	u32	6194
+MiniSub	2	edi	0x4C	u32	6215
+MiniSub	3	edi	0x50	u32	6235
+MiniSub	4	edi	0x54	u32	6257
+MiniSub	5	edi	0x58	u32	6278
+Submarine	1	edi	0x5C	u32	6299
+Submarine	2	edi	0x60	u32	6320
+Submarine	3	edi	0x64	u32	6341
+Submarine	4	edi	0x68	u32	6362
+Submarine	5	edi	0x6C	u32	6383
+SubTorpedoDelay		esi	0x764	float	6405
+ShipTorpedoDelay		esi	0x768	float	6420
+ShipTorpedoDelay		ebx	0x19C	u32	6609
+XStaticShadowFactor		ebp	0x168	u32	6761
+XStaticShadowFactor		esi	0x40	u32	6995
+XStaticShadowFactor		ebp	0x1A8	u32	7079

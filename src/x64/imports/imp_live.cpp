@@ -78,6 +78,28 @@ void window(HWND h) {   // the guest's main window came up
     g_di_state = [](int dev, void* out, u32 n) { return take(dev, out, n, g_wnd && GetForegroundWindow() == g_wnd); };
     CloseHandle(CreateThread(nullptr, 0, listener, nullptr, 0, nullptr));
 }
+// posted=1 with window=0 (hidden test runs, tools/win4060): no OS input at all; a test driver in the same session posts WM_KEYDOWN/WM_KEYUP (wParam = virtual key),
+// WM_LBUTTONDOWN/UP, WM_RBUTTONDOWN/UP and WM_APP+1 (wParam, lParam = mouse dx, dy) to the message-only window "guest64_keys" of this process. They go into the same
+// latches as Raw Input, so the game reads them through DirectInput exactly as real keys. The hidden window is always "in front" (the guest is told it is active).
+namespace {
+LRESULT CALLBACK posted_proc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    if (m == WM_KEYDOWN || m == WM_KEYUP) { RAWKEYBOARD k{}; k.VKey = (USHORT)w; k.Flags = m == WM_KEYUP ? RI_KEY_BREAK : 0; std::lock_guard g(g_mx); active(true); ++g_events; if (const u32 c = code(k)) g_key[c].set(m == WM_KEYDOWN); return 0; }
+    if (m >= WM_LBUTTONDOWN && m <= WM_RBUTTONUP) { const int b = m <= WM_LBUTTONUP ? 0 : 1; std::lock_guard g(g_mx); active(true); ++g_events; g_btn[b].set(m == WM_LBUTTONDOWN || m == WM_RBUTTONDOWN); return 0; }
+    if (m == WM_APP + 1) { std::lock_guard g(g_mx); active(true); ++g_events; g_x += (s32)w; g_y += (s32)l; return 0; }
+    return DefWindowProcW(h, m, w, l);
+}
+DWORD WINAPI posted_listener(void*) {
+    WNDCLASSW c{}; c.lpfnWndProc = posted_proc; c.hInstance = GetModuleHandleW(nullptr); c.lpszClassName = L"guest64_keys"; RegisterClassW(&c);
+    const HWND h = CreateWindowExW(0, c.lpszClassName, L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, c.hInstance, nullptr);
+    glog("input: posted=1: keys and mouse from messages to guest64_keys %p (hidden test run, no OS input)", (void*)h); if (!h) return 0;
+    MSG m; while (GetMessageW(&m, nullptr, 0, 0) > 0) DispatchMessageW(&m); return 0;
+}
+}
+void posted(HWND h) {   // window=0: the guest's main window came up (hidden)
+    g_wnd = h; if (g_started || !live("posted", 0) || live("window", 0)) return; g_started = true;
+    g_di_state = [](int dev, void* out, u32 n) { return take(dev, out, n, true); };
+    CloseHandle(CreateThread(nullptr, 0, posted_listener, nullptr, 0, nullptr));
+}
 // ---- controllers: every call goes to the system's XInput; an empty slot is asked once a second only (asking it is slow)
 namespace {
 struct Dll { DWORD(WINAPI* get)(DWORD, XINPUT_STATE*) = nullptr; DWORD(WINAPI* set)(DWORD, XINPUT_VIBRATION*) = nullptr; void(WINAPI* enable)(BOOL) = nullptr; };

@@ -185,11 +185,6 @@ MoveToTarget* MoveToTarget_ConstructFromEntity(MoveToTarget* self, s32 extra, En
     return self;
 }
 
-// 9BE140
-EntityPose* MoveToTargetEntity_GetEntity(MoveToTarget* self) {
-    return self->entityPose_10.get();
-}
-
 // 9FA510
 // to polish: block left with break
 float GGame_WorldEdgeOverrun(GGame* self, Vec3* p, float margin) {
@@ -237,7 +232,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ContentPath_Compose), "auto_scene", "ContentPath_Compose", GAME_STDCALL(ContentPath_Compose)},
     {EXE_ROW(fn::models::BSP_LandTarget_IsKind9), "auto_scene", "LandTarget_IsKind9", GAME_MEMBER(LandTarget_IsKind9)},
     {s32(game::exe::fn::ai::BSP_MoveToTarget_ConstructFromEntity), "auto_scene", "MoveToTarget_ConstructFromEntity", enter_9BE0F0},
-    {EXE_ROW(fn::scene::MoveToTargetEntity_GetEntity), "auto_scene", "MoveToTargetEntity_GetEntity", GAME_MEMBER(MoveToTargetEntity_GetEntity)},
     {EXE_ROW(fn::other::BSP_GGame_WorldEdgeOverrun), "auto_scene", "GGame_WorldEdgeOverrun", GAME_MEMBER(GGame_WorldEdgeOverrun)},
 };
 extern "C" const x32::Fn k3a_00991000 = GAME_MEMBER(std_ios_base_clear); extern "C" void k3_00991000(x32::Cpu& c) { k3a_00991000(c); }   // K3 direct target

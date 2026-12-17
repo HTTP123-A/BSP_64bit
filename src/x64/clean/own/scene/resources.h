@@ -89,7 +89,9 @@ public:
     float readFloat();
     void readText(String& to);
     void skip();
-    bool isNamed(const char* name) const { return part_ && !part_->name.isEmpty() && sameName(part_->name, name); }
+    bool isNamed(const char* name) const {                                // as the game: its text is compared whenever it has one (the length is not looked at)
+        return part_ && part_->name.characters && compareNames(part_->name.characters.get(), name) == 0;
+    }
 private:
     friend class FilePartReader;
     Ref<FilePart> part_;

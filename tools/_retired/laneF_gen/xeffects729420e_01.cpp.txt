@@ -1,0 +1,77 @@
+// 7460E0
+Object_27* LandFort_CreateStateEffect(LandFort* self, Object_27* object, s32 arg2) {
+    PointEffect& pointEffect2 = argumentObject<PointEffect>(1);
+    Ref<Object_32> local{};
+    PointEffect pointEffect{};
+    Object_27* result{};
+    if (pointEffect2.field_0.get() == pointer<Object_27>(0x7)) {
+        auto* pointEffect_0 = self->field_740.pointEffect_0.get();
+        auto* effectReference = &self->field_740;
+        Object_27* adoptWithoutRetain = pointer<Object_27>(pointEffect_0 ? -1 : 0);
+        if (addressOf(adoptWithoutRetain) & 0xE186ECu) {
+            exe::PointEffect_StopChildren(pointEffect_0);
+            pointEffect_0->field_9 = 1;
+            adoptWithoutRetain = exe::EffectReference_AdoptWithoutRetain(effectReference, 0);
+        }
+        auto* retainedReference = &self->field_744;
+        if (self->field_744.pointEffect_0) return adoptWithoutRetain;
+        auto* child_538 = self->field_538.get();
+        if (!child_538->field_160) return child_538;
+        const s32 result2 = exe::function_744C40(&child_538->field_18, 0);
+        const s32 value_4A4 = self->field_4A4;
+        const s32 value = result2 + 24;
+        auto* child_5382 = self->field_538.get();
+        local.address = 0;
+        auto* child_160 = child_5382->field_160.get();
+        if (child_160) {
+            local.address = addressOf(child_160);
+            hold(child_160);
+        }
+        exe::RetainedReference_Assign(retainedReference, exe::PointEffect_Create(&pointEffect2, value_4A4, local, value, 1, 0, 0));
+        auto* child_0 = pointEffect2.field_0.get();
+        if (!child_0) {
+            result = child_0;
+        }
+        else {
+            result = call<Object_27*>(imported(kImport_InterlockedDecrement), 0, {&child_0->field_4});
+            if (!result) result = callVirtual<Object_27*>(child_0, 0);
+        }
+    }
+    else {
+        auto* pointEffect_02 = self->field_744.pointEffect_0.get();
+        auto* retainedReference2 = &self->field_744;
+        Object_27* adoptWithoutRetain2 = pointer<Object_27>(pointEffect_02 ? -1 : 0);
+        if (addressOf(adoptWithoutRetain2) & 0xE186ECu) {
+            exe::PointEffect_StopChildren(pointEffect_02);
+            pointEffect_02->field_9 = 1;
+            adoptWithoutRetain2 = exe::EffectReference_AdoptWithoutRetain(retainedReference2, 0);
+        }
+        auto* effectReference2 = &self->field_740;
+        if (self->field_740.pointEffect_0) return adoptWithoutRetain2;
+        const s32 result3 = exe::function_744C40(&self->field_538->field_18, 0);
+        auto* child_5383 = self->field_538.get();
+        auto* child_144 = child_5383->field_144.get();
+        const s32 value_4A42 = self->field_4A4;
+        const s32 value2 = result3 + 24;
+        auto* child_1442 = child_5383->field_144.get();
+        local.address = addressOf(child_144);
+        local.address = 0;
+        auto* child_02 = child_1442->items_0[s32(pointEffect2.field_0.address)].get();
+        if (child_02) {
+            local.address = addressOf(child_02);
+            hold(child_02);
+        }
+        exe::RetainedReference_Assign(effectReference2, exe::PointEffect_Create(&pointEffect, value_4A42, local, value2, 1, 0, 0));
+        auto* child_03 = pointEffect.field_0.get();
+        if (!child_03) {
+            result = child_03;
+        }
+        else {
+            result = call<Object_27*>(imported(kImport_InterlockedDecrement), 0, {&child_03->field_4});
+            if (!result) result = callVirtual<Object_27*>(child_03, 0);
+        }
+    }
+    self->field_748 = pointEffect2.field_4;
+    return result;
+}
+

@@ -1,0 +1,8 @@
+// 745A60
+LandFort* function_745A60(LandFort* self, u32 arg1) {
+    auto* landFort = advance(self, -36);
+    exe::LandFort_Destruct(landFort);
+    if (arg1 & 1) exe::free_BF6989(landFort);
+    return landFort;
+}
+

@@ -1,0 +1,20 @@
+// 4C6260
+SessionMessageRoot* function_4C6260(SessionMessageRoot* self, u32 arg1) {
+    self->slots = kText_bL;
+    if (self->release == 3) exe::function_4C0FD0(&self->field_1C);
+    exe::function_4C1F70(&self->field_1C);
+    self->slots = kTable_SessionMessageRoot;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 4C6260
+SessionMessageRoot* function_4C6260(SessionMessageRoot* self, u32 arg1) {
+    self->slots = kText_bL;
+    if (self->release == 3) exe::function_4C0FD0(&self->field_1C);
+    exe::function_4C1F70(&self->field_1C);
+    self->slots = kTable_SessionMessageRoot;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+

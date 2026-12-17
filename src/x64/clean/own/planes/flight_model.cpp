@@ -40,10 +40,36 @@ float response(float speedShare) {                                           // 
 
 // ---- one step of the movement
 Vec3 quiet(Vec3 v, float least) { return {std::fabs(v.x) < least ? 0.0f : v.x, std::fabs(v.y) < least ? 0.0f : v.y, std::fabs(v.z) < least ? 0.0f : v.z}; }
+// The exe's x87 numbers (as hot_pose.cpp): T = float at 24 bits, where every operation rounds to float, double at 53 bits, where a product or a sum is kept until
+// the exe stores it. Every stored value is a float. All of one step runs on the same T, taken from the control word of the thread.
+template <class T> float stored(T v) { return static_cast<float>(v); }
+template <class T> Vec3 applyAs(const Turn& turn, Vec3 v) {              // 42D0D0: right * x + up * y, then + front * z, for each part
+    const auto part = [&](float r, float u, float f) { return stored<T>(static_cast<T>(static_cast<T>(static_cast<T>(r) * v.x) + static_cast<T>(static_cast<T>(u) * v.y)) + static_cast<T>(static_cast<T>(f) * v.z)); };
+    return {part(turn.right.x, turn.up.x, turn.front.x), part(turn.right.y, turn.up.y, turn.front.y), part(turn.right.z, turn.up.z, turn.front.z)};
+}
+template <class T> float squaresKept(Vec3 a) {                           // y and x first, then z; no square is stored on the way
+    return stored<T>(static_cast<T>(static_cast<T>(static_cast<T>(a.y) * a.y) + static_cast<T>(static_cast<T>(a.x) * a.x)) + static_cast<T>(static_cast<T>(a.z) * a.z));
+}
+template <class T> float squaresStored(Vec3 a) {                         // 419440 and the unit vectors in 7D8x: every square is a float first
+    const float yy = a.y * a.y, xx = a.x * a.x, zz = a.z * a.z;
+    return stored<T>(static_cast<T>(static_cast<T>(yy) + static_cast<T>(xx)) + static_cast<T>(zz));
+}
+template <class T> Vec3 unitAsExe(Vec3 a) {                              // 419510: a * (1 / length), a * 0 without a length (so an infinite or NaN part gives NaN)
+    const float length = static_cast<float>(std::sqrt(static_cast<double>(squaresStored<T>(a))));
+    const float scale = length > 0.0f ? stored<T>(static_cast<T>(1) / static_cast<T>(length)) : 0.0f;
+    return {a.x * scale, a.y * scale, a.z * scale};
+}
 // a brake never turns the movement round: it ends at 0. friction counts by its size, brake only where it works against the movement
-float braked(float v, float brake, float friction, float seconds) {
-    const float loss = std::fabs(friction) * seconds;
-    return v < 0.0f ? std::min(v + std::max(brake * seconds, 0.0f) + loss, 0.0f) : std::max(v + std::min(brake * seconds, 0.0f) - loss, 0.0f);
+template <class T> float braked(float v, float push, float brake, float friction, float seconds) {
+    const float pushed = stored<T>(static_cast<T>(static_cast<T>(push) * seconds) + static_cast<T>(v));
+    const float brakeSeconds = stored<T>(static_cast<T>(brake) * seconds);
+    const float loss = stored<T>(static_cast<T>(friction > 0.0f ? friction : -0.0f - friction) * seconds);
+    if (pushed >= 0.0f) {                                                 // a number that is no number goes the other way
+        const float held = stored<T>(static_cast<T>(static_cast<T>(brakeSeconds > 0.0f ? 0.0f : brakeSeconds) + static_cast<T>(pushed)) - static_cast<T>(loss));
+        return held < 0.0f ? 0.0f : held;
+    }
+    const float held = stored<T>(static_cast<T>(static_cast<T>(brakeSeconds < 0.0f ? 0.0f : brakeSeconds) + static_cast<T>(pushed)) + static_cast<T>(loss));
+    return held > 0.0f ? 0.0f : held;
 }
 void startStep(Dynamics* d, const Vec3* worldVelocity, const Vec3* velocity) {
     d->worldVelocity = *worldVelocity;
@@ -51,48 +77,59 @@ void startStep(Dynamics* d, const Vec3* worldVelocity, const Vec3* velocity) {
     d->brake = d->brakeInWorld = d->push = d->pushInWorld = d->friction = d->frictionInWorld = kNoVector;
     d->groundSeconds = 0.0f;
 }
-void turnToHeldDirection(Dynamics* d, const Turn& toLocal) {
-    const float speed = length(d->velocity), share = d->heldSeconds;
-    const Vec3 wanted = unit(toLocal.apply(d->heldDirection));
-    d->velocity = quiet(unit(unit(d->velocity) * (1.0f - share) + wanted * share) * speed, 0.01f);
+template <class T> void turnToHeldDirection(Dynamics* d, const Turn& toLocal) {
+    const float square = squaresKept<T>(d->velocity);                    // the speed: 0 at or below the cutoff
+    const float speed = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f;
+    const Vec3 wanted = unitAsExe<T>(applyAs<T>(toLocal, d->heldDirection));
+    const Vec3 now = unitAsExe<T>(d->velocity);                          // the exe leaves the unit vector in the velocity meanwhile
+    d->velocity = now;
+    const float share = d->heldSeconds, rest = 1.0f - share;
+    const Vec3 mixed = now * rest + wanted * share;
+    d->velocity = quiet(unitAsExe<T>(mixed) * speed, 0.01f);
 }
-void moveStep(Dynamics* d, float seconds, const Matrix* world, const Matrix* inverse) {
+template <class T> void moveStepAs(Dynamics* d, float seconds, const Matrix* world, const Matrix* inverse) {
     const Turn toWorld = world->turn(), toLocal = inverse->turn();
     constexpr float kNoPush = 0.001f, kNoSpeed = 0.01f;
-    d->push = quiet(d->push + toLocal.apply(d->pushInWorld), kNoPush);
-    d->brake = quiet(d->brake + toLocal.apply(d->brakeInWorld), kNoPush);
-    d->friction = quiet(d->friction + toLocal.apply(d->frictionInWorld), kNoPush);
+    d->push = quiet(d->push + applyAs<T>(toLocal, d->pushInWorld), kNoPush);
+    d->brake = quiet(d->brake + applyAs<T>(toLocal, d->brakeInWorld), kNoPush);
+    d->friction = quiet(d->friction + applyAs<T>(toLocal, d->frictionInWorld), kNoPush);
 
-    const Vec3 before = d->velocity, pushed = before + d->push * seconds;
+    const Vec3 before = d->velocity;
     d->velocityBefore = before;
-    d->velocity = {braked(pushed.x, d->brake.x, d->friction.x, seconds), braked(pushed.y, d->brake.y, d->friction.y, seconds), braked(pushed.z, d->brake.z, d->friction.z, seconds)};
+    d->velocity = {braked<T>(before.x, d->push.x, d->brake.x, d->friction.x, seconds), braked<T>(before.y, d->push.y, d->brake.y, d->friction.y, seconds),
+                   braked<T>(before.z, d->push.z, d->brake.z, d->friction.z, seconds)};
     d->velocity = quiet(d->velocity + d->kick, kNoSpeed);
-    if (d->catapultSeconds > 0.0f) d->velocity.z = std::max(d->velocity.z, d->catapultSpeed);
+    if (d->catapultSeconds > 0.0f && d->catapultSpeed > d->velocity.z) d->velocity.z = d->catapultSpeed;
     const bool onGround = d->touchesGround != 0 || d->groundSeconds > 0.0f;
-    if (onGround && std::fabs(d->velocity.z) < 1e-5f) d->velocity.y = 0.0f;
-    d->velocityOnGround = toWorld.apply(d->velocity);
+    if (onGround && std::fabs(d->velocity.z) < 1e-5) d->velocity.y = 0.0f;   // the exe compares with the double 1e-5
+    d->velocityOnGround = applyAs<T>(toWorld, d->velocity);
 
-    if (d->heldSeconds > 0.0f) turnToHeldDirection(d, toLocal);
-    d->worldVelocity = toWorld.apply(d->velocity);
+    if (d->heldSeconds > 0.0f) turnToHeldDirection<T>(d, toLocal);
+    d->worldVelocity = applyAs<T>(toWorld, d->velocity);
     if (d->slidesAlong && d->worldVelocity.y >= -0.001f) {                   // ? climbs no more, but keeps its speed (as the exe, 7D8CE9)
-        const Vec3& v = d->velocity;
-        const float square = static_cast<float>(static_cast<double>(v.x) * v.x + static_cast<double>(v.y) * v.y + static_cast<double>(v.z) * v.z);
+        const float square = squaresKept<T>(d->velocity);
         const float speed = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f;
         if (square > 1e-10 && speed > 3.0f) {
-            d->velocity.y = static_cast<float>(d->velocity.y - speed * 0.1);
-            d->velocity = quiet(normalizedAsExe(d->velocity) * speed, kNoSpeed);   // 419510: infinite parts become NaN, as in the exe
-            d->worldVelocity = toWorld.apply(d->velocity);
+            d->velocity.y = stored<T>(static_cast<T>(d->velocity.y) - static_cast<T>(static_cast<T>(speed) * 0.1f));
+            d->velocity = quiet(unitAsExe<T>(d->velocity) * speed, kNoSpeed);
+            d->worldVelocity = applyAs<T>(toWorld, d->velocity);
         }
     }
-    if (onGround && lengthSquared(d->worldVelocity) > 0.0f) {                // not into the ground
-        const float into = dot(d->groundUp, d->worldVelocity);
-        if (into < 0.0f) d->worldVelocity = d->worldVelocity - d->groundUp * into;
-        d->velocity = toLocal.apply(d->worldVelocity);
+    if (onGround && squaresKept<T>(d->worldVelocity) > 0.0f) {               // not into the ground
+        const Vec3 up = d->groundUp, w = d->worldVelocity;
+        const float into = stored<T>(static_cast<T>(static_cast<T>(static_cast<T>(up.y) * w.y) + static_cast<T>(static_cast<T>(w.x) * up.x)) + static_cast<T>(static_cast<T>(up.z) * w.z));
+        if (into < 0.0f) d->worldVelocity = w - Vec3{stored<T>(static_cast<T>(up.x) * into), stored<T>(static_cast<T>(up.y) * into), stored<T>(static_cast<T>(up.z) * into)};
+        d->velocity = applyAs<T>(toLocal, d->worldVelocity);
         d->touchesGround = 0;
     }
-    d->acceleration = (d->velocity - before) * (1.0f / seconds);
-    d->worldAcceleration = toWorld.apply(d->acceleration);
+    const Vec3 change = d->velocity - before;                                // the exe divides by the seconds
+    d->acceleration = {stored<T>(static_cast<T>(change.x) / static_cast<T>(seconds)), stored<T>(static_cast<T>(change.y) / static_cast<T>(seconds)), stored<T>(static_cast<T>(change.z) / static_cast<T>(seconds))};
+    d->worldAcceleration = applyAs<T>(toWorld, d->acceleration);
     if (d->heldSeconds > 0.0f) d->heldSeconds = std::max(d->heldSeconds - seconds, 0.0f);
+}
+void moveStep(Dynamics* d, float seconds, const Matrix* world, const Matrix* inverse) {
+    if ((cpu().cw & 0x300) == 0) moveStepAs<float>(d, seconds, world, inverse);
+    else moveStepAs<double>(d, seconds, world, inverse);
 }
 void holdDirection(FlightController* f, const Vec3* direction, float seconds) {
     f->dynamics->heldDirection = *direction;
@@ -104,42 +141,56 @@ void touchGround(Dynamics* d) {
 }
 
 // ---- how steep a class can climb without losing speed: some steps of flight at a fixed angle
-Vec3* trialFlight(Vec3* out, const PlaneClass* c, float angle, float speed, float seconds, s32 steps) {
+// 7D94EA: the dive of the thrust stays in the register of the exe, the thrust is multiplied by it before anything is stored
+template <class T> float thrustAt(const PlaneClass* c, float angle) {
+    T dive = static_cast<T>(1);
+    if (angle < 0.0f) {                                                      // nose down the engine gives more
+        const float sine = std::sin(between(::game::exe::var::planes::diveFrom, 0.0f, ::game::exe::var::planes::diveTo, kQuarterTurn, -angle));
+        dive = static_cast<T>(static_cast<T>(static_cast<T>(tuned(::game::exe::var::planes::diveThrust)) - static_cast<T>(1)) * static_cast<T>(sine)) + static_cast<T>(1);
+    }
+    return std::clamp(stored<T>(dive * static_cast<T>(c->thrust)), 0.0f, 100.0f);
+}
+template <class T> Vec3* trialFlightAs(Vec3* out, const PlaneClass* c, float angle, float speed, float seconds, s32 steps) {
     const float s = std::sin(-angle), cosine = std::cos(-angle);
     const Pose pose{{{1.0f, 0.0f, 0.0f}, {0.0f, cosine, s}, {0.0f, -s, cosine}}, kNoVector};
     const Matrix world = Matrix::of(pose), inverse = rigidInverseOf(world);   // 85DEA0 in the exe
     Vec3& velocity = *out;                                                   // the exe keeps the velocity in *out all along (7D93DC)
     velocity = {0.0f, 0.0f, speed};
-    Vec3 worldVelocity = pose.turn.apply(velocity);
+    Vec3 worldVelocity = applyAs<T>(pose.turn, velocity);
     for (; steps > 0; --steps) {
-        // as the exe (7D9408): the squares kept in extended precision; the speed from their sum (0 at or below the cutoff), the
-        // direction from the squares rounded to float, v * 0 without a length: a huge velocity gives a speed of infinity, a direction of 0
+        // as the exe (7D9408): the speed from the squares kept in the register (0 at or below the cutoff), the direction from the squares rounded to float,
+        // v * 0 without a length: a huge velocity gives a speed of infinity, a direction of 0
         const Vec3& w = worldVelocity;
-        const double xx = static_cast<double>(w.x) * w.x, yy = static_cast<double>(w.y) * w.y, zz = static_cast<double>(w.z) * w.z;
-        const float square = static_cast<float>(yy + xx + zz);
+        const float square = squaresKept<T>(w);
         const float now = square > 1e-10 ? static_cast<float>(std::sqrt(static_cast<double>(square))) : 0.0f, share = now / c->stallSpeed;
         Dynamics d{};
         d.table = ::game::exe::vtable::PlanesDynamics;
         d.kick = kNoVector;                                                  // as the exe (7D9473): the rest stays as it was
         startStep(&d, &worldVelocity, &velocity);
-        d.push.z += std::clamp(c->thrust * diveThrust(angle), 0.0f, 100.0f);
-        const float slip = std::fabs(velocity.z) >= 1.0f ? -velocity.y / velocity.z : 0.0f;
-        const float bySpeed = std::min(share / tuned(::game::exe::var::planes::liftSpeed), 1.0f);
-        const float lift = std::clamp(bySpeed * bySpeed * (1.0f + slip), -2.0f, 2.0f), weight = tuned(::game::exe::var::planes::weight) * kGravity;
-        d.push.y += weight * lift;
-        d.pushInWorld.y -= weight;
+        d.push.z += thrustAt<T>(c, angle);
+        const float absoluteZ = velocity.z > 0.0f ? velocity.z : -0.0f - velocity.z;
+        const float slip = !(1.0f > absoluteZ) ? stored<T>(static_cast<T>(-velocity.y) / static_cast<T>(velocity.z)) : 0.0f;   // a speed that is no number is not below 1
+        const float ratio = share / tuned(::game::exe::var::planes::liftSpeed), bySpeed = ratio < 1.0f ? ratio : 1.0f;        // no number: 1
+        const float squared = bySpeed * bySpeed;
+        const float lift = std::clamp(stored<T>(static_cast<T>(static_cast<T>(1) + static_cast<T>(slip)) * static_cast<T>(squared)), -2.0f, 2.0f);
+        const float weight = tuned(::game::exe::var::planes::weight);
+        d.push.y = stored<T>(static_cast<T>(static_cast<T>(lift * weight) * static_cast<T>(kGravity)) + static_cast<T>(d.push.y));   // the weight is not rounded with gravity first
+        d.pushInWorld.y = stored<T>(static_cast<T>(d.pushInWorld.y) - static_cast<T>(static_cast<T>(kGravity) * static_cast<T>(weight)));
         const float drag = dragOf(c, now, 1.0f, angle, 0.0f, 0.0f);
-        const float rounded = static_cast<float>(static_cast<double>(static_cast<float>(xx)) + static_cast<float>(yy) + static_cast<float>(zz));
-        const float size = static_cast<float>(std::sqrt(static_cast<double>(rounded))), toUnit = size > 0.0f ? 1.0f / size : 0.0f;
+        const float size = static_cast<float>(std::sqrt(static_cast<double>(squaresStored<T>(w)))), toUnit = size > 0.0f ? stored<T>(static_cast<T>(1) / static_cast<T>(size)) : 0.0f;
         d.brakeInWorld += (w * toUnit) * drag;
         const float tail = response(share);
-        d.brake.x -= velocity.x * c->yawWeathercock * tail;
-        d.brake.y -= velocity.y * c->pitchWeathercock * tail;
+        const float aside = -velocity.x * c->yawWeathercock, along = -velocity.y * c->pitchWeathercock;
+        d.brake.x = stored<T>(static_cast<T>(static_cast<T>(tail) * aside) + static_cast<T>(d.brake.x));
+        d.brake.y = stored<T>(static_cast<T>(static_cast<T>(tail) * along) + static_cast<T>(d.brake.y));
         moveStep(&d, seconds, &world, &inverse);
         velocity = d.velocity;
         worldVelocity = d.worldVelocity;
     }
     return out;
+}
+Vec3* trialFlight(Vec3* out, const PlaneClass* c, float angle, float speed, float seconds, s32 steps) {
+    return (cpu().cw & 0x300) == 0 ? trialFlightAs<float>(out, c, angle, speed, seconds, steps) : trialFlightAs<double>(out, c, angle, speed, seconds, steps);
 }
 float steepestClimb(const PlaneClass* c, float speed) {                      // radians; the angle at which this speed just holds
     float low = 0.0f, high = 1.3962635f;
@@ -147,7 +198,7 @@ float steepestClimb(const PlaneClass* c, float speed) {                      // 
         const float angle = (high + low) * 0.5f;
         Vec3 end;
         trialFlight(&end, c, angle, speed, 0.04f, 10);
-        (end.z < speed ? high : low) = angle;
+        (end.z >= speed ? low : high) = angle;                              // comiss + jb: an unordered speed takes the jump
     }
     return low;
 }

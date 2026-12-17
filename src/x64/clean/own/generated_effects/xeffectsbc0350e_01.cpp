@@ -1,6 +1,7 @@
 // xeffectsbc0350e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsbc0350e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsbc0350e {
@@ -13,11 +14,42 @@ s32 Application_CreateCloudPlaneModel(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 // BC0440
-s32 Application_CreateLightningModel(s32 arg1, s32 arg2) {
-    auto* allocateThunk = exe::LightningModelPool_AllocateThunk();
-    if (!allocateThunk) return 0;
-    return exe::LightningModel_Construct(allocateThunk, arg1, arg2);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_BC0440(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::Application_CreateLightningModel;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    ecx = 0x1BCu;
+    enter(c, entry - 0x10, game::exe::fn::render::BSP_LightningModelPool_AllocateThunk, game::exe::fn::effects::Application_CreateLightningModel + 0x20);  // LightningModelPool_AllocateThunk
+    word10 = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0;
+    if (zero) goto atBC0491;
+    ecx = arg2;
+    edx = arg1;
+    word14 = ecx;
+    word18 = edx;
+    ecx = eax;
+    enter(c, entry - 0x18, game::exe::fn::render::BSP_LightningModel_Construct, game::exe::fn::effects::Application_CreateLightningModel + 0x40);  // LightningModel_Construct
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0xC; return;
+atBC0491:
+    ecx = wordC;
+    eax = 0;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0xC; return;
 }
+
 
 // BC0D40
 // to polish: 18 places without a name
@@ -244,7 +276,7 @@ bool Vector3f_WithinRadius(Vector3f* self, float radius) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::Application_CreateCloudPlaneModel), "auto_effects", "Application_CreateCloudPlaneModel", GAME_STDCALL(Application_CreateCloudPlaneModel)},
-    {EXE_ROW(fn::effects::Application_CreateLightningModel), "auto_effects", "Application_CreateLightningModel", GAME_STDCALL(Application_CreateLightningModel)},
+    {EXE_ROW(fn::effects::Application_CreateLightningModel), "auto_effects", "Application_CreateLightningModel", enter_BC0440},
     {EXE_ROW(fn::effects::LightningStorm_Construct), "auto_effects", "LightningStorm_Construct", GAME_MEMBER(LightningStorm_Construct)},
     {EXE_ROW(fn::ocean::BSP_WaterdropVector_Reserve), "auto_effects", "WaterdropVector_Reserve", GAME_MEMBER(WaterdropVector_Reserve)},
     {EXE_ROW(fn::effects::WaterdropVector_Destroy), "auto_effects", "WaterdropVector_Destroy", GAME_MEMBER(WaterdropVector_Destroy)},

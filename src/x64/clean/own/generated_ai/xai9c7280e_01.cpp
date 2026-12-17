@@ -37,11 +37,6 @@ bool BotTaskDiveBomb_IsAttackingState(BotTaskDiveBomb* self, void* to) {
     return true;
 }
 
-// 9C79A0
-s32 Static00E08F20_Get() {
-    return s32(game::exe::var::ai::cmdBomb);
-}
-
 // 9C79C0
 s32 BotTaskDiveBomb_GetName() {
     return kText_DiveBomb;
@@ -146,7 +141,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotStateDiveBombAimGlide_OutOfBombs), "auto_ai", "BotStateDiveBombAimGlide_OutOfBombs", GAME_MEMBER(BotStateDiveBombAimGlide_OutOfBombs)},
     {EXE_ROW(fn::ai::BotTaskDiveBomb_HitNotice), "auto_ai", "BotTaskDiveBomb_HitNotice", GAME_MEMBER(BotTaskDiveBomb_HitNotice)},
     {EXE_ROW(fn::ai::BotTaskDiveBomb_IsAttackingState), "auto_ai", "BotTaskDiveBomb_IsAttackingState", GAME_MEMBER(BotTaskDiveBomb_IsAttackingState)},
-    {EXE_ROW(fn::ai::Static00E08F20_Get), "auto_ai", "Static00E08F20_Get", GAME_STDCALL(Static00E08F20_Get)},
     {EXE_ROW(fn::ai::BotTaskDiveBomb_GetName), "auto_ai", "BotTaskDiveBomb_GetName", GAME_STDCALL(BotTaskDiveBomb_GetName)},
     {EXE_ROW(fn::ai::function_9C7A70), "auto_ai", "function_9C7A70", GAME_MEMBER(function_9C7A70)},
     {EXE_ROW(fn::ai::BotStateDiveBombTurnDown_IsComplete), "auto_ai", "BotStateDiveBombTurnDown_IsComplete", GAME_MEMBER(BotStateDiveBombTurnDown_IsComplete)},

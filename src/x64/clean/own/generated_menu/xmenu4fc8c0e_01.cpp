@@ -1,6 +1,7 @@
 // xmenu4fc8c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu4fc8c0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu4fc8c0e {
@@ -152,10 +153,31 @@ bool TacticalLibrary_CountAvailableMapsForSide(TacticalLibrary* self, Ref<Object
 }
 
 // 4FE630
-void AwardIndexRecord_Destruct(AwardIndexRecord* self) {
-    exe::AwardIndexList_DestroyActualStorage(&self->field_8);
-    as<String>(self)->destroy();
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_4FE630(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    word4 = esi;
+    esi = ecx;
+    ecx = esi + 8;
+    enter(c, entry - 4, game::exe::fn::other::BSP_AwardIndexList_DestroyActualStorage, game::exe::fn::menu::AwardIndexRecord_Destruct + 0xB);  // AwardIndexList_DestroyActualStorage
+    ecx = memory<u32>(esi + 4);
+    if (ecx == 0) goto at4FE657;
+    eax = memory<u32>(esi);
+    word8 = 1;
+    eax += 1;
+    wordC = eax;
+    word10 = ecx;
+    enter(c, entry - 0x10, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::menu::AwardIndexRecord_Destruct + 0x20);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x10, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::menu::AwardIndexRecord_Destruct + 0x27);  // SizedStoragePool_ReturnBlock
+at4FE657:
+    esi = word4;
+    c.esp = entry + 4; return;
 }
+
 
 // 4FE7A0
 // to polish: 2 places without a name
@@ -414,7 +436,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::TacticalLibraryEntry_TidyVectors), "auto_menu", "TacticalLibraryEntry_TidyVectors", GAME_MEMBER(TacticalLibraryEntry_TidyVectors)},
     {EXE_ROW(fn::other::BSP_TacticalLibrary_CountAvailableMaps), "auto_menu", "TacticalLibrary_CountAvailableMaps", GAME_MEMBER(TacticalLibrary_CountAvailableMaps)},
     {EXE_ROW(fn::other::BSP_TacticalLibrary_CountAvailableMapsForSide), "auto_menu", "TacticalLibrary_CountAvailableMapsForSide", GAME_MEMBER(TacticalLibrary_CountAvailableMapsForSide)},
-    {EXE_ROW(fn::menu::AwardIndexRecord_Destruct), "auto_menu", "AwardIndexRecord_Destruct", GAME_MEMBER(AwardIndexRecord_Destruct)},
+    {EXE_ROW(fn::menu::AwardIndexRecord_Destruct), "auto_menu", "AwardIndexRecord_Destruct", enter_4FE630},
     {EXE_ROW(fn::menu::TacticalLibrary_StopMovie), "auto_menu", "TacticalLibrary_StopMovie", GAME_STDCALL(TacticalLibrary_StopMovie)},
     {EXE_ROW(fn::other::BSP_FrontEnd_ShowDifficultySelect), "auto_menu", "FrontEnd_ShowDifficultySelect", GAME_MEMBER(FrontEnd_ShowDifficultySelect)},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_ShowUnlocksPage), "auto_menu", "TacticalLibraryScreen_ShowUnlocksPage", GAME_MEMBER(TacticalLibraryScreen_ShowUnlocksPage)},

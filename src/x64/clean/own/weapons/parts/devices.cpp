@@ -137,7 +137,7 @@ struct Torpedo : Entity {
 };
 FIELD_AT(Torpedo, depth, 0x47C); FIELD_AT(Torpedo, swimSeconds, 0x498);
 Vec3 placeIn(const Vec3& v, const Matrix& m) { return turned(v, m) + m.place; }
-void updateWake(Torpedo* torpedo, float seconds) {
+void updateWakeOf(Torpedo* torpedo, float seconds) {
     constexpr s32 kBubbles = 4;
     torpedo->swimSeconds += seconds;
     if (!torpedo->flight.swims()) return;
@@ -162,6 +162,11 @@ void updateWake(Torpedo* torpedo, float seconds) {
         call(exe::fn::effect::stop, wake);
     }
     bubbles.set(nullptr);
+}
+void updateWake(Torpedo* torpedo, float seconds) {                       // the torpedo brings its own world matrix up to date before and after, whatever the wake does
+    worldOf(torpedo);
+    updateWakeOf(torpedo, seconds);
+    worldOf(torpedo);
 }
 
 // ---- an effect that all guns of a kind share while they fire, one for each kind of ammunition; it ends when the last gun stops

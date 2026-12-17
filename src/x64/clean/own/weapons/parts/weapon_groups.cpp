@@ -71,12 +71,13 @@ void reserve(UnitList* list, s32 wanted) {
 }
 void append(UnitList* list, const UnitWatcher* from) {
     if (list->count == list->capacity) reserve(list, std::max(2 * list->capacity, 1));
-    beginUnit(&list->items[list->count], from->unit.get());
+    if (UnitWatcher* slot = list->items.get() + list->count; addressOf(slot)) beginUnit(slot, from->unit.get());   // 546779: placement new tests the place
     ++list->count;
 }
 void resize(UnitList* list, s32 wanted) {
     if (wanted > list->capacity) reserve(list, wanted);
-    for (s32 i = list->count; i < wanted; ++i) beginUnit(&list->items[i], nullptr);
+    for (s32 i = list->count; i < wanted; ++i)
+        if (UnitWatcher* slot = list->items.get() + i; addressOf(slot)) beginUnit(slot, nullptr);              // placement new tests the place, as append
     while (wanted < list->count) removeItem(&list->items[--list->count]);
     list->count = wanted;
 }

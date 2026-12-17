@@ -1,6 +1,7 @@
 // xeffectsb2ffe0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb2ffe0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb2ffe0e {
@@ -297,33 +298,78 @@ void MaterialEffect_ApplyInstanceGeneratorModesToSections(MaterialEffect* self) 
 }
 
 // B45E00
-// to polish: 3 places without a name
-void MaterialEffect_BuildSecondaryPass(MaterialEffect* self) {
-    u32 value = 0u;
-    for (;;) {
-        if (value == 0u && at<s32>(&self->field_C8, 0) != 0) {
-            auto* allocateSlot = exe::MaterialPassPool_AllocateSlot(game::exe::var::render::passes);
-            MaterialPass* construct{};
-            if (!allocateSlot) {
-                construct = nullptr;
-            }
-            else {
-                construct = exe::MaterialPass_Construct(allocateSlot);
-            }
-            self->field_100.materialPass_0.address = addressOf(construct);
-            exe::MaterialPass_CopyStateAndAppendBindings(construct, at<s32>(&self->field_C8, 0));
-            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 15, 0);
-            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 27, 1);
-            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 19, 5);
-            exe::MaterialPass_SetRenderState(self->field_100.materialPass_0, 20, 6);
-            self->field_100.materialPass_0->target = 1;
-        }
-        else {
-            at<s32>(&self->field_100, s32(value) * 4) = 0;
-        }
-        ++value;
-        if (value >= 14u) return;
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_B45E00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_MaterialEffect_BuildSecondaryPass;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = ebp;
+    word18 = esi;
+    word1C = edi;
+    ebp = 0;
+    esi = ecx;
+    edi = 0;
+atB45E20:
+    if (edi != ebp) goto atB45EBB;
+    if (memory<u32>(esi + 0xC8) == ebp) goto atB45EBB;
+    ecx = game::exe::var::render::passes;
+    enter(c, entry - 0x1C, game::exe::fn::render::BSP_MaterialPassPool_AllocateSlot, game::exe::fn::render::BSP_MaterialEffect_BuildSecondaryPass + 0x3E);  // MaterialPassPool_AllocateSlot
+    word10 = eax;
+    { const u32 left = eax, right = ebp, result = u32(left - right); zero = result == 0; }
+    word4 = ebp;
+    if (zero) goto atB45E53;
+    ecx = eax;
+    enter(c, entry - 0x1C, game::exe::fn::render::BSP_MaterialPass_Construct, game::exe::fn::render::BSP_MaterialEffect_BuildSecondaryPass + 0x51);  // MaterialPass_Construct
+    goto atB45E55;
+atB45E53:
+    eax = 0;
+atB45E55:
+    ecx = memory<u32>(esi + 0xC8);
+    word20 = ecx;
+    ecx = eax;
+    word4 = 0xFFFFFFFFu;
+    memory<u32>(esi + 0x100) = eax;
+    enter(c, entry - 0x20, game::exe::fn::render::BSP_MaterialPass_CopyStateAndAppendBindings, game::exe::fn::render::BSP_MaterialEffect_BuildSecondaryPass + 0x71);  // MaterialPass_CopyStateAndAppendBindings
+    ecx = memory<u32>(esi + 0x100);
+    word20 = ebp;
+    word24 = 0xFu;
+    enter(c, entry - 0x24, game::exe::fn::render::BSP_MaterialPass_SetRenderState, game::exe::fn::render::BSP_MaterialEffect_BuildSecondaryPass + 0x7F);  // MaterialPass_SetRenderState
+    ecx = memory<u32>(esi + 0x100);
+    word20 = 1;
+    word24 = 0x1Bu;
+    enter(c, entry - 0x24, game::exe::fn::render::BSP_MaterialPass_SetRenderState, game::exe::fn::render::BSP_MaterialEffect_BuildSecondaryPass + 0x8E);  // MaterialPass_SetRenderState
+    ecx = memory<u32>(esi + 0x100);
+    word20 = 5;
+    word24 = 0x13u;
+    enter(c, entry - 0x24, game::exe::fn::render::BSP_MaterialPass_SetRenderState, game::exe::fn::render::BSP_MaterialEffect_BuildSecondaryPass + 0x9D);  // MaterialPass_SetRenderState
+    ecx = memory<u32>(esi + 0x100);
+    word20 = 6;
+    word24 = 0x14u;
+    enter(c, entry - 0x24, game::exe::fn::render::BSP_MaterialPass_SetRenderState, game::exe::fn::render::BSP_MaterialEffect_BuildSecondaryPass + 0xAC);  // MaterialPass_SetRenderState
+    edx = memory<u32>(esi + 0x100);
+    memory<u32>(edx + 8) = 1;
+    goto atB45EC2;
+atB45EBB:
+    memory<u32>(esi + edi * 4 + 0x100) = ebp;
+atB45EC2:
+    edi += 1;
+    if (edi < 0xEu) goto atB45E20;
+    ecx = wordC;
+    edi = word1C;
+    esi = word18;
+    ebp = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // B46950
@@ -364,13 +410,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::MaterialEffect_BindParameterRegisters), "auto_effects", "MaterialEffect_BindParameterRegisters", GAME_MEMBER(MaterialEffect_BindParameterRegisters)},
     {EXE_ROW(fn::scene::attachGenerator), "auto_effects", "MaterialEffect_AttachInstanceGenerator", GAME_MEMBER(MaterialEffect_AttachInstanceGenerator)},
     {EXE_ROW(fn::effects::MaterialEffect_ApplyInstanceGeneratorModesToSect), "auto_effects", "MaterialEffect_ApplyInstanceGeneratorModesToSections", GAME_MEMBER(MaterialEffect_ApplyInstanceGeneratorModesToSections)},
-    {EXE_ROW(fn::render::BSP_MaterialEffect_BuildSecondaryPass), "auto_effects", "MaterialEffect_BuildSecondaryPass", GAME_MEMBER(MaterialEffect_BuildSecondaryPass)},
+    {EXE_ROW(fn::render::BSP_MaterialEffect_BuildSecondaryPass), "auto_effects", "MaterialEffect_BuildSecondaryPass", enter_B45E00},
     {EXE_ROW(fn::render::BSP_MaterialEffect_LoadShaderVariants), "auto_effects", "MaterialEffect_LoadShaderVariants", GAME_MEMBER(MaterialEffect_LoadShaderVariants)},
     {EXE_ROW(fn::effects::MaterialEffect_Reload), "auto_effects", "MaterialEffect_Reload", GAME_MEMBER(MaterialEffect_Reload)},
 };
 extern "C" const x32::Fn k3a_00B407A0 = GAME_MEMBER(MaterialEffect_Construct); extern "C" void k3_00B407A0(x32::Cpu& c) { k3a_00B407A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B41B10 = GAME_MEMBER(MaterialEffect_ReleaseOwnedMembers); extern "C" void k3_00B41B10(x32::Cpu& c) { k3a_00B41B10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B45E00 = GAME_MEMBER(MaterialEffect_BuildSecondaryPass); extern "C" void k3_00B45E00(x32::Cpu& c) { k3a_00B45E00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B45E00 = enter_B45E00; extern "C" void k3_00B45E00(x32::Cpu& c) { k3a_00B45E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B46950 = GAME_MEMBER(MaterialEffect_LoadShaderVariants); extern "C" void k3_00B46950(x32::Cpu& c) { k3a_00B46950(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

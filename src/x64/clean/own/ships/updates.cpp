@@ -185,7 +185,8 @@ void stepFire(Fort* fort, Counted<CountedObject>& fire, float seconds) {
 struct FortClass { union { FIELD(0x28, Ref<Vec3>, firePlaces); FIELD(0x2C, s32, firePlaceCount); FIELD(0x154, Ref<Counted<CountedObject>>, fires); FIELD(0x158, Ref<Counted<CountedObject>>, firesEnd); FIELD(0x170, float, fireChance); }; };
 void mayCatchFire(Fort* fort) {
     const auto* const kind = reinterpret_cast<const FortClass*>(fort->fortClass.get());
-    if (fort->isDead || kind->fireChance <= 0.0f || fort->firePause <= 0.0f || isGuest()) return;
+    const s32 mode = theGame()->sessionMode;                                  // 745CC9: only alone (0) or as the host (1)
+    if (fort->isDead || !(kind->fireChance > 0.0f) || !(fort->firePause > 0.0f) || (mode != 0 && mode != 1)) return;
     const float damage = std::min((fort->fullHealth - fort->health) / fort->fullHealth, 1.0f);
     if (damage * (kind->fireChance * 0.01f) <= randomForShow(0.0f, 1.0f) || kind->fires.get() == kind->firesEnd.get()) return;
     const u32 which = randomBits(0) % static_cast<u32>(kind->firesEnd.get() - kind->fires.get());

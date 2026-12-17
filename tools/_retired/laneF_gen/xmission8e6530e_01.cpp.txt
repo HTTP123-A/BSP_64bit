@@ -1,0 +1,376 @@
+// 8E90A0
+// to polish: block left with break, long
+Object_26* function_8E90A0(Out_of_range_std* self, Object_26* object, s32 arg2, Object_27* object2) {
+    Object_30& local = argumentObject<Object_30>(2);
+    auto* child_4 = local.field_4.get();
+    CharacterString characterString{};
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    if (child_4->field_F9 != 0) {
+        characterString.field_18 = 15;
+        characterString.field_14 = 0;
+        characterString.field_4 = 0;
+        exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
+        child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+        logic_error_std.field_0 = kTable_out_of_range_std;
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
+    }
+    Object_27* child_43{};
+    Object_27* child_8{};
+    do {
+        exe::function_8E4110(&local);
+        auto* child_0 = child_4->field_0.get();
+        if (child_0->field_F9 == 0) {
+            if (child_4->field_8->field_F9 == 0) {
+                auto* child_42 = local.field_4.get();
+                child_8 = child_42->field_8.get();
+                if (child_42 != child_4) {
+                    child_0->field_4.address = addressOf(child_42);
+                    child_42->field_0.address = child_4->field_0.address;
+                    if (child_42 == child_4->field_8.get()) {
+                        child_43 = child_42;
+                    }
+                    else {
+                        child_43 = child_42->field_4.get();
+                        if (child_8->field_F9 == 0) child_8->field_4.address = addressOf(child_43);
+                        child_43->field_0.address = addressOf(child_8);
+                        child_42->field_8.address = child_4->field_8.address;
+                        child_4->field_8->field_4.address = addressOf(child_42);
+                    }
+                    auto* child_44 = self->field_4.get();
+                    if (child_44->field_4.get() == child_4) {
+                        child_44->field_4.address = addressOf(child_42);
+                    }
+                    else {
+                        auto* child_45 = child_4->field_4.get();
+                        if (child_45->field_0.get() == child_4) {
+                            child_45->field_0.address = addressOf(child_42);
+                        }
+                        else {
+                            child_45->field_8.address = addressOf(child_42);
+                        }
+                    }
+                    child_42->field_4.address = child_4->field_4.address;
+                    const s32 value_F8 = child_42->field_F8;
+                    child_42->field_F8 = child_4->field_F8;
+                    child_4->field_F8 = u8(value_F8);
+                    break;
+                }
+            }
+            else {
+                child_8 = child_0;
+            }
+        }
+        else {
+            child_8 = child_4->field_8.get();
+        }
+        child_43 = child_4->field_4.get();
+        if (child_8->field_F9 == 0) child_8->field_4.address = addressOf(child_43);
+        auto* child_46 = self->field_4.get();
+        if (child_46->field_4.get() == child_4) {
+            child_46->field_4.address = addressOf(child_8);
+        }
+        else if (child_43->field_0.get() == child_4) {
+            child_43->field_0.address = addressOf(child_8);
+        }
+        else {
+            child_43->field_8.address = addressOf(child_8);
+        }
+        auto* child_47 = self->field_4.get();
+        if (child_47->field_0.get() == child_4) {
+            Object_27* result{};
+            if (child_8->field_F9 == 0) {
+                result = exe::function_8E3ED0(child_8);
+            }
+            else {
+                result = child_43;
+            }
+            child_47->field_0.address = addressOf(result);
+        }
+        auto* child_48 = self->field_4.get();
+        if (child_48->field_8.get() == child_4) {
+            if (child_8->field_F9 == 0) {
+                child_48->field_8.address = addressOf(exe::function_8E3EB0(child_8));
+            }
+            else {
+                child_48->field_8.address = addressOf(child_43);
+            }
+        }
+    } while (false);
+    if (child_4->field_F8 == 1) {
+        if (child_8 == self->field_4->field_4.get()) {
+            child_8->field_F8 = 1;
+        }
+        else {
+            bool leave = false;
+            Object_27* child_82{};
+            Object_27* child_02{};
+            Object_27* child_03{};
+            while (child_8->field_F8 == 1) {
+                do {
+                    child_02 = child_43->field_0.get();
+                    if (child_8 == child_02) {
+                        child_02 = child_43->field_8.get();
+                        if (child_02->field_F8 == 0) {
+                            child_02->field_F8 = 1;
+                            child_43->field_F8 = 0;
+                            exe::function_8E5360(self, child_43);
+                            child_02 = child_43->field_8.get();
+                        }
+                        if (child_02->field_F9 != 0) break;
+                        child_03 = child_02->field_0.get();
+                        if (child_03->field_F8 != 1 || child_02->field_8->field_F8 != 1) {
+                            if (child_02->field_8->field_F8 == 1) {
+                                child_03->field_F8 = 1;
+                                child_02->field_F8 = 0;
+                                exe::function_8E3D50(self, child_02);
+                                child_02 = child_43->field_8.get();
+                            }
+                            child_02->field_F8 = child_43->field_F8;
+                            child_43->field_F8 = 1;
+                            child_02->field_8->field_F8 = 1;
+                            exe::function_8E5360(self, child_43);
+                            child_8->field_F8 = 1;
+                            leave = true;
+                            break;
+                        }
+                    }
+                    else {
+                        if (child_02->field_F8 == 0) {
+                            child_02->field_F8 = 1;
+                            child_43->field_F8 = 0;
+                            exe::function_8E3D50(self, child_43);
+                            child_02 = child_43->field_0.get();
+                        }
+                        if (child_02->field_F9 != 0) break;
+                        child_82 = child_02->field_8.get();
+                        if (child_82->field_F8 != 1 || child_02->field_0->field_F8 != 1) {
+                            if (child_02->field_0->field_F8 == 1) {
+                                child_82->field_F8 = 1;
+                                child_02->field_F8 = 0;
+                                exe::function_8E5360(self, child_02);
+                                child_02 = child_43->field_0.get();
+                            }
+                            child_02->field_F8 = child_43->field_F8;
+                            child_43->field_F8 = 1;
+                            child_02->field_0->field_F8 = 1;
+                            exe::function_8E3D50(self, child_43);
+                            child_8->field_F8 = 1;
+                            leave = true;
+                            break;
+                        }
+                    }
+                    child_02->field_F8 = 0;
+                } while (false);
+                if (leave) break;
+                auto* child_49 = child_43->field_4.get();
+                if (child_43 == self->field_4->field_4.get()) {
+                    child_8 = child_43;
+                    child_8->field_F8 = 1;
+                    leave = true;
+                    break;
+                }
+                child_8 = child_43;
+                child_43 = child_49;
+            }
+            if (!leave) child_8->field_F8 = 1;
+        }
+    }
+    exe::STL_PowerupClassPair_Destroy(&child_4->field_C);
+    exe::free(child_4);
+    const s32 value_8 = self->field_8;
+    if (value_8 != 0) self->field_8 = value_8 - 1;
+    auto* child_410 = local.field_4.get();
+    object->field_0 = local.field_0;
+    object->field_4.address = addressOf(child_410);
+    return object;
+}
+
+// 8E90A0
+// to polish: block left with break, long
+Object_26* function_8E90A0(Out_of_range_std* self, Object_26* object, s32 arg2, Object_27* object2) {
+    Object_30& local = argumentObject<Object_30>(2);
+    auto* child_4 = local.field_4.get();
+    CharacterString characterString{};
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    if (child_4->field_F9 != 0) {
+        characterString.field_18 = 15;
+        characterString.field_14 = 0;
+        characterString.field_4 = 0;
+        exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
+        child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+        logic_error_std.field_0 = kTable_out_of_range_std;
+        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
+    }
+    Object_27* child_43{};
+    Object_27* child_8{};
+    do {
+        exe::function_8E4110(&local);
+        auto* child_0 = child_4->field_0.get();
+        if (child_0->field_F9 == 0) {
+            if (child_4->field_8->field_F9 == 0) {
+                auto* child_42 = local.field_4.get();
+                child_8 = child_42->field_8.get();
+                if (child_42 != child_4) {
+                    child_0->field_4.address = addressOf(child_42);
+                    child_42->field_0.address = child_4->field_0.address;
+                    if (child_42 == child_4->field_8.get()) {
+                        child_43 = child_42;
+                    }
+                    else {
+                        child_43 = child_42->field_4.get();
+                        if (child_8->field_F9 == 0) child_8->field_4.address = addressOf(child_43);
+                        child_43->field_0.address = addressOf(child_8);
+                        child_42->field_8.address = child_4->field_8.address;
+                        child_4->field_8->field_4.address = addressOf(child_42);
+                    }
+                    auto* child_44 = self->field_4.get();
+                    if (child_44->field_4.get() == child_4) {
+                        child_44->field_4.address = addressOf(child_42);
+                    }
+                    else {
+                        auto* child_45 = child_4->field_4.get();
+                        if (child_45->field_0.get() == child_4) {
+                            child_45->field_0.address = addressOf(child_42);
+                        }
+                        else {
+                            child_45->field_8.address = addressOf(child_42);
+                        }
+                    }
+                    child_42->field_4.address = child_4->field_4.address;
+                    const s32 value_F8 = child_42->field_F8;
+                    child_42->field_F8 = child_4->field_F8;
+                    child_4->field_F8 = u8(value_F8);
+                    break;
+                }
+            }
+            else {
+                child_8 = child_0;
+            }
+        }
+        else {
+            child_8 = child_4->field_8.get();
+        }
+        child_43 = child_4->field_4.get();
+        if (child_8->field_F9 == 0) child_8->field_4.address = addressOf(child_43);
+        auto* child_46 = self->field_4.get();
+        if (child_46->field_4.get() == child_4) {
+            child_46->field_4.address = addressOf(child_8);
+        }
+        else if (child_43->field_0.get() == child_4) {
+            child_43->field_0.address = addressOf(child_8);
+        }
+        else {
+            child_43->field_8.address = addressOf(child_8);
+        }
+        auto* child_47 = self->field_4.get();
+        if (child_47->field_0.get() == child_4) {
+            Object_27* result{};
+            if (child_8->field_F9 == 0) {
+                result = exe::function_8E3ED0(child_8);
+            }
+            else {
+                result = child_43;
+            }
+            child_47->field_0.address = addressOf(result);
+        }
+        auto* child_48 = self->field_4.get();
+        if (child_48->field_8.get() == child_4) {
+            if (child_8->field_F9 == 0) {
+                child_48->field_8.address = addressOf(exe::function_8E3EB0(child_8));
+            }
+            else {
+                child_48->field_8.address = addressOf(child_43);
+            }
+        }
+    } while (false);
+    if (child_4->field_F8 == 1) {
+        if (child_8 == self->field_4->field_4.get()) {
+            child_8->field_F8 = 1;
+        }
+        else {
+            bool leave = false;
+            Object_27* child_82{};
+            Object_27* child_02{};
+            Object_27* child_03{};
+            while (child_8->field_F8 == 1) {
+                do {
+                    child_02 = child_43->field_0.get();
+                    if (child_8 == child_02) {
+                        child_02 = child_43->field_8.get();
+                        if (child_02->field_F8 == 0) {
+                            child_02->field_F8 = 1;
+                            child_43->field_F8 = 0;
+                            exe::function_8E5360(self, child_43);
+                            child_02 = child_43->field_8.get();
+                        }
+                        if (child_02->field_F9 != 0) break;
+                        child_03 = child_02->field_0.get();
+                        if (child_03->field_F8 != 1 || child_02->field_8->field_F8 != 1) {
+                            if (child_02->field_8->field_F8 == 1) {
+                                child_03->field_F8 = 1;
+                                child_02->field_F8 = 0;
+                                exe::function_8E3D50(self, child_02);
+                                child_02 = child_43->field_8.get();
+                            }
+                            child_02->field_F8 = child_43->field_F8;
+                            child_43->field_F8 = 1;
+                            child_02->field_8->field_F8 = 1;
+                            exe::function_8E5360(self, child_43);
+                            child_8->field_F8 = 1;
+                            leave = true;
+                            break;
+                        }
+                    }
+                    else {
+                        if (child_02->field_F8 == 0) {
+                            child_02->field_F8 = 1;
+                            child_43->field_F8 = 0;
+                            exe::function_8E3D50(self, child_43);
+                            child_02 = child_43->field_0.get();
+                        }
+                        if (child_02->field_F9 != 0) break;
+                        child_82 = child_02->field_8.get();
+                        if (child_82->field_F8 != 1 || child_02->field_0->field_F8 != 1) {
+                            if (child_02->field_0->field_F8 == 1) {
+                                child_82->field_F8 = 1;
+                                child_02->field_F8 = 0;
+                                exe::function_8E5360(self, child_02);
+                                child_02 = child_43->field_0.get();
+                            }
+                            child_02->field_F8 = child_43->field_F8;
+                            child_43->field_F8 = 1;
+                            child_02->field_0->field_F8 = 1;
+                            exe::function_8E3D50(self, child_43);
+                            child_8->field_F8 = 1;
+                            leave = true;
+                            break;
+                        }
+                    }
+                    child_02->field_F8 = 0;
+                } while (false);
+                if (leave) break;
+                auto* child_49 = child_43->field_4.get();
+                if (child_43 == self->field_4->field_4.get()) {
+                    child_8 = child_43;
+                    child_8->field_F8 = 1;
+                    leave = true;
+                    break;
+                }
+                child_8 = child_43;
+                child_43 = child_49;
+            }
+            if (!leave) child_8->field_F8 = 1;
+        }
+    }
+    exe::STL_PowerupClassPair_Destroy(&child_4->field_C);
+    exe::free(child_4);
+    const s32 value_8 = self->field_8;
+    if (value_8 != 0) self->field_8 = value_8 - 1;
+    auto* child_410 = local.field_4.get();
+    object->field_0 = local.field_0;
+    object->field_4.address = addressOf(child_410);
+    return object;
+}
+

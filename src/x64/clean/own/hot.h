@@ -1,5 +1,7 @@
 // hot.h - base of the x64 replacements for the hot spots of a battle (hot_*.cpp): the game's objects as structs whose pointers are 32 bits wide.
 #pragma once
+#include <cstdio>
+#include <cstdlib>
 #include "../clean.h"
 #include <bit>
 #include <cmath>
@@ -24,7 +26,20 @@ static_assert(sizeof(Ref<int>) == 4);
 
 struct Vec3 { float x, y, z; };
 template <class T> T& global(u32 address) { return *x32::gp<T>(address); }
+#if defined(BSP_CHECK_ADDRESSES)                                            // debug only (judge, test builds): a pointer above 4 GB handed to the game stops at once
+[[noreturn]] inline void addressAbove4GB(const void* object) {
+    std::fprintf(stderr, "addressOf: %p lies above 4 GB; the game would get a cut pointer\n", object);
+    std::fflush(stderr);
+    std::abort();
+}
+inline u32 addressOf(const void* object) {
+    const uintptr_t at = reinterpret_cast<uintptr_t>(object);
+    if (at >> 32) [[unlikely]] addressAbove4GB(object);
+    return static_cast<u32>(at);
+}
+#else
 inline u32 addressOf(const void* object) { return static_cast<u32>(reinterpret_cast<uintptr_t>(object)); }   // game memory and the stack lie below 4 GB
+#endif
 
 // ---- arguments and results of the replaced functions
 template <class T = void> T* self(const Cpu& c) { return x32::gp<T>(c.ecx); }

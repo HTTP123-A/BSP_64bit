@@ -1,0 +1,17 @@
+// 9CB780
+void BotStateStrafeGoAway_ReplanBank(BotStateStrafeGoAway* self) {
+    Vec3 place{};
+    callVirtual(self->field_4.get(), 0, {&place});
+    auto* entityPose_4 = self->field_4->entityPose_4.get();
+    if (entityPose_4->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_4);
+    auto* entityPose_42 = self->field_4->entityPose_4.get();
+    float x = 1.5707964f - float(std::atan2(double(-(place.z - entityPose_4->field_104)), double(-(place.x - entityPose_4->field_FC))));
+    if (0.0f > x) x += 6.2831855f;
+    float x2 = exe::Math_SubtractWrappedAngle(x, callVirtualFloat(entityPose_42, 20)) / 0.5235988f;
+    if (-1.0f > x2) {
+        x2 = -1.0f;
+    }
+    else if (x2 > 1.0f) x2 = 1.0f;
+    self->field_1C = double(exe::Random_UniformFloatRange(1, x2 - 1.0f, x2 + 1.0f)) * 0.34906587f * -1.0f;
+}
+

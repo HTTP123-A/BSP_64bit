@@ -1,95 +1,200 @@
 // xscript8bbe00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript8bbe00e_calls.h"
+#include "../auto/plain_support.h"
 
 namespace game::xscript8bbe00e {
 namespace {
 // 8BBE00
-EntityPose* LuaBinding_ScoringSetConditionMessage(LuaBinding* self) {
-    String string3{};
-    string3.construct(pointer<char>(kText_luaMW_Scoring_SetConditionMessage_failed));
-    string3.destroy();
-    String string2{};
-    if (!(g_F8852C & 1)) {
-        global<u32>(game::exe::var::data::data_F8852C) |= 1;
-        exe::NativeString_Assign(&string2, kText_luakod);
-        const s32 characters = string2.characters.address;
-        g_F88528 = 0;
-        if (characters != 0) {
-            Object_9* object = pointer<Object_9>(string2.length + 1);
-            auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, object, 1);
-        }
-    }
-    struct { LuaStateOwner part; u8 rest[1220]; } luaStateOwner_{};
-    LuaStateOwner& luaStateOwner = luaStateOwner_.part;
-    exe::LuaStateOwner_ConstructBorrowed(&luaStateOwner, self);
-    struct { LuaObject part; u8 rest[13]; } luaObject_{};
-    LuaObject& luaObject = luaObject_.part;
-    exe::LuaObject_OpenCallFrame(&luaStateOwner, &luaObject);
-    auto* missionScoring = g_E188A8.get();
-    auto* child_18CC = as<EntityPose>(missionScoring->items_18CC[8].get());
-    struct { LuaObject part; u8 rest[16]; } luaObject2_{};
-    LuaObject& luaObject2 = luaObject2_.part;
-    s32 value{};
-    if (missionScoring->field_1FE4 == 0) {
-        value = 0;
-    }
-    else {
-        child_18CC = exe::LuaObject_GetInteger(exe::LuaObject_ArgumentAt(&luaObject, &luaObject2, 0));
-        exe::LuaObject_Destruct(&luaObject2, child_18CC);
-        value = 1;
-    }
-    struct { LuaObject part; u8 rest[16]; } luaObject3_{};
-    LuaObject& luaObject3 = luaObject3_.part;
-    exe::LuaObject_Destruct(&luaObject3, exe::NativeString_Assign(&string2, exe::LuaObject_GetString(exe::LuaObject_ArgumentAt(&luaObject, &luaObject3, value))));
-    const s32 value_50 = g_E188A8->items_18CC[s32(addressOf(child_18CC))]->field_50;
-    const s32 characters2 = string2.characters.address;
-    if (value_50 != 0) {
-        struct { SessionMessage part; u8 rest[92]; } sessionMessage_{};
-        SessionMessage& sessionMessage = sessionMessage_.part;
-        exe::SessionMessage_ConstructBase(&sessionMessage, 21);
-        sessionMessage.field_4 = 1;
-        sessionMessage.vtable = kTable_LuaBinding;
-        sessionMessage.name = 21;
-        sessionMessage.direction.address = addressOf(child_18CC);
-        s32 value2 = characters2 != 0 ? characters2 : s32(game::exe::var::data::data_F8790C);
-        struct { Object_5 part; u8 rest[268]; } local_{};
-        Object_5& local = local_.part;
-        auto* object2 = &local;
-        s32 value3{};
-        do {
-            value3 = *pointer<char>(value2);
-            object2->field_0 = u8(value3);
-            ++value2;
-            object2 = advance(object2, 1);
-        } while (u8(value3) != 0);
-        auto* missionScoring2 = g_E188A8.get();
-        if (missionScoring2->items_18CC[s32(addressOf(child_18CC))]->field_B == 0) {
-            String string{};
-            exe::NativeString_CopyConstruct(&string, &string2);
-            auto* commitRecord = exe::MissionScoring_GetCommitRecord(g_E188A8);
-            exe::MissionScoreRecord_SetConditionMessage(commitRecord, string.length, string.characters);
-        }
-        else {
-            exe::Session_SendMessageToNonlocalPeer(&missionScoring2->field_1EF0, value_50, &sessionMessage);
-        }
-        sessionMessage.vtable = kTable_SessionMessageRoot;
-    }
-    auto* resultCount = exe::LuaObject_ResultCount(&luaObject);
-    EntityPose* returnBlock{};
-    if (characters2 == 0) {
-        returnBlock = resultCount;
-    }
-    else {
-        Object_9* object3 = pointer<Object_9>(string2.length + 1);
-        auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
-        returnBlock = exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters2, object3, 1);
-    }
-    exe::LuaObject_Destruct(&luaObject, returnBlock);
-    exe::LuaStateOwner_Close(&luaStateOwner);
-    return resultCount;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_8BBE00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word648 = memory<u32>(entry - 0x648);
+    u32 &word64C = memory<u32>(entry - 0x64C), &word660 = memory<u32>(entry - 0x660), &word664 = memory<u32>(entry - 0x664), &word6A4 = memory<u32>(entry - 0x6A4);
+    u32 &word6A8 = memory<u32>(entry - 0x6A8), &word6AC = memory<u32>(entry - 0x6AC), &word6B0 = memory<u32>(entry - 0x6B0), &word6B4 = memory<u32>(entry - 0x6B4);
+    u32 &word6B8 = memory<u32>(entry - 0x6B8), &word6BC = memory<u32>(entry - 0x6BC), &word6C0 = memory<u32>(entry - 0x6C0), &word6C4 = memory<u32>(entry - 0x6C4);
+    u32 &word6C8 = memory<u32>(entry - 0x6C8), &word6CC = memory<u32>(entry - 0x6CC);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::LuaBinding_ScoringSetConditionMessage;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word6B4 = ebx;
+    word6B8 = ebp;
+    word6BC = esi;
+    word6C0 = edi;
+    word6C4 = 1;
+    ebp = ecx;
+    ebx = 0;
+    word6C8 = 0x29u;
+    ecx = entry - 0x6A8;
+    word6A8 = ebx;
+    word6A4 = ebx;
+    enter(c, entry - 0x6C8, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x38);  // NativeString_Resize
+    edi = word6A4;
+    if (edi == ebx) goto at8BBE66;
+    esi = word6A8;
+    esi += 1;
+    word6C4 = esi;
+    word6C8 = game::exe::var::text::luaMW_Scoring_SetConditionMessage_failed;  // "luaMW_Scoring_SetConditionMessage failed:"
+    word6CC = edi;
+    enter(c, entry - 0x6CC, game::exe::fn::other::memcpy, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x53);  // _memcpy
+    word6C4 = 1;
+    word6C8 = esi;
+    word6CC = edi;
+    enter(c, entry - 0x6CC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x5F);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x6CC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x66);  // SizedStoragePool_ReturnBlock
+at8BBE66:
+    if ((memory<u8>(game::exe::var::data::data_F8852C) & 1) != 0) goto at8BBEBB;
+    memory<u32>(game::exe::var::data::data_F8852C) |= 1;
+    word6C4 = game::exe::var::text::luakod;  // "luakod"
+    ecx = entry - 0x6B0;
+    word4 = ebx;
+    enter(c, entry - 0x6C4, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x8B);  // NativeString_Assign
+    ecx = word6AC;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(game::exe::var::data::data_F88528) = ebx;
+    if (zero) goto at8BBEB0;
+    eax = word6B0;
+    word6C4 = 1;
+    eax += 1;
+    word6C8 = eax;
+    word6CC = ecx;
+    enter(c, entry - 0x6CC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0xA9);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x6CC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0xB0);  // SizedStoragePool_ReturnBlock
+at8BBEB0:
+    word4 = 0xFFFFFFFFu;
+at8BBEBB:
+    word6C4 = ebp;
+    ecx = entry - 0x4D4;
+    enter(c, entry - 0x6C4, game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0xC8);  // LuaStateOwner_ConstructBorrowed
+    eax = entry - 0x6A0;
+    word6C4 = eax;
+    ecx = entry - 0x4D4;
+    word4 = 1;
+    enter(c, entry - 0x6C4, game::exe::fn::script::BSP_LuaObject_OpenCallFrame, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0xE4);  // LuaObject_OpenCallFrame
+    ecx = memory<u32>(game::exe::var::theGame);
+    esi = memory<u32>(ecx + 0x18EC);
+    eax = 0;
+    { const u32 left = memory<u32>(ecx + 0x1FE4), right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(2);
+    if (zero) goto at8BBF38;
+    word6C4 = ebx;
+    ecx = entry - 0x68C;
+    word6C8 = ecx;
+    ecx = entry - 0x6A0;
+    enter(c, entry - 0x6C8, game::exe::fn::scriptArgs::argument, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x111);  // LuaObject_ArgumentAt
+    ecx = eax;
+    part<u8>(word4, 0) = u8(3);
+    enter(c, entry - 0x6C0, game::exe::fn::scriptArgs::toInteger, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x120);  // LuaObject_GetInteger
+    ecx = entry - 0x68C;
+    esi = eax;
+    part<u8>(word4, 0) = u8(2);
+    enter(c, entry - 0x6C0, game::exe::fn::lua::end, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x133);  // LuaObject_Destruct
+    eax = 1;
+at8BBF38:
+    word6C4 = eax;
+    edx = entry - 0x678;
+    word6C8 = edx;
+    ecx = entry - 0x6A0;
+    enter(c, entry - 0x6C8, game::exe::fn::scriptArgs::argument, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x147);  // LuaObject_ArgumentAt
+    ecx = eax;
+    part<u8>(word4, 0) = u8(4);
+    enter(c, entry - 0x6C0, game::exe::fn::lua::text, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x156);  // LuaObject_GetString
+    word6C4 = eax;
+    ecx = entry - 0x6B0;
+    enter(c, entry - 0x6C4, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x160);  // NativeString_Assign
+    ecx = entry - 0x678;
+    part<u8>(word4, 0) = u8(6);
+    enter(c, entry - 0x6C0, game::exe::fn::lua::end, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x171);  // LuaObject_Destruct
+    eax = memory<u32>(game::exe::var::theGame);
+    eax = memory<u32>(eax + esi * 4 + 0x18CC);
+    edi = memory<u32>(eax + 0x50);
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    ebp = word6AC;
+    if (zero) goto at8BC047;
+    word6C4 = 0x15u;
+    ecx = entry - 0x664;
+    enter(c, entry - 0x6C4, game::exe::fn::message::construct, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x197);  // SessionMessage_ConstructBase
+    word660 = 1;
+    word664 = game::exe::vtable::LuaBinding2;
+    { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(7);
+    word64C = 0x15u;
+    word648 = esi;
+    ecx = ebp;
+    if (!zero) goto at8BBFC6;
+    ecx = game::exe::var::data::data_F8790C;
+at8BBFC6:
+    edx = entry - 0x5E8;
+    ecx = ecx;
+at8BBFD0:
+    setLow(eax, memory<u8>(ecx));
+    memory<u8>(edx) = u8(u8(eax));
+    ecx += 1;
+    edx += 1;
+    if (u8(eax) != u8(ebx)) goto at8BBFD0;
+    eax = memory<u32>(game::exe::var::theGame);
+    esi = memory<u32>(eax + esi * 4 + 0x18CC);
+    if (memory<u8>(esi + 0xB) == u8(ebx)) goto at8BC002;
+    ecx = entry - 0x664;
+    word6C4 = ecx;
+    word6C8 = edi;
+    ecx = eax + 0x1EF0;
+    enter(c, entry - 0x6C8, game::exe::fn::mission::sendToPeer, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x200);  // Session_SendMessageToNonlocalPeer
+    goto at8BC037;
+at8BC002:
+    edx = entry - 0x6B0;
+    ecx = (entry - 0x6C8);
+    word6A8 = (entry - 0x6C8);
+    word6CC = edx;
+    enter(c, entry - 0x6CC, game::exe::fn::other::BSP_NativeString_CopyConstruct, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x215);  // NativeString_CopyConstruct
+    ecx = memory<u32>(game::exe::var::theGame);
+    part<u8>(word4, 0) = u8(8);
+    enter(c, entry - 0x6C8, game::exe::fn::missionScoring::getCommitRecord, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x228);  // MissionScoring_GetCommitRecord
+    ecx = eax;
+    part<u8>(word4, 0) = u8(7);
+    enter(c, entry - 0x6C8, game::exe::fn::missionScoreRecord::setConditionMessage, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x237);  // MissionScoreRecord_SetConditionMessage
+at8BC037:
+    part<u8>(word4, 0) = u8(6);
+    word664 = game::exe::vtable::Message;
+at8BC047:
+    ecx = entry - 0x6A0;
+    enter(c, entry - 0x6C0, game::exe::fn::script::BSP_LuaObject_ResultCount, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x250);  // LuaObject_ResultCount
+    { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
+    esi = eax;
+    part<u8>(word4, 0) = u8(2);
+    if (zero) goto at8BC075;
+    eax = word6B0;
+    word6C4 = 1;
+    eax += 1;
+    word6C8 = eax;
+    word6CC = ebp;
+    enter(c, entry - 0x6CC, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x26E);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x6CC, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x275);  // SizedStoragePool_ReturnBlock
+at8BC075:
+    ecx = entry - 0x6A0;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0x6C0, game::exe::fn::lua::end, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x286);  // LuaObject_Destruct
+    ecx = entry - 0x4D4;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x6C0, game::exe::fn::mission::endScripts, game::exe::fn::script::LuaBinding_ScoringSetConditionMessage + 0x29D);  // LuaStateOwner_Close_00b669a0
+    ecx = wordC;
+    edi = word6C0;
+    eax = esi;
+    esi = word6BC;
+    ebp = word6B8;
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = word6B4;
+    c.esp = entry + 4; return;
 }
+
 
 // 8BC9B0
 // to polish: 21 places without a name, block left with break
@@ -360,7 +465,7 @@ EntityPose* LuaBinding_InsertFishSchool(LuaBinding* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::script::LuaBinding_ScoringSetConditionMessage), "auto_script", "LuaBinding_ScoringSetConditionMessage", GAME_MEMBER(LuaBinding_ScoringSetConditionMessage)},
+    {EXE_ROW(fn::script::LuaBinding_ScoringSetConditionMessage), "auto_script", "LuaBinding_ScoringSetConditionMessage", enter_8BBE00},
     {EXE_ROW(fn::script::LuaBinding_ScoringGetPlayerShotDown), "auto_script", "LuaBinding_ScoringGetPlayerShotDown", GAME_MEMBER(LuaBinding_ScoringGetPlayerShotDown)},
     {EXE_ROW(fn::script::LuaBinding_Multi_GetPlayers), "auto_script", "LuaBinding_Multi_GetPlayers", GAME_MEMBER(LuaBinding_Multi_GetPlayers)},
     {EXE_ROW(fn::script::LuaBinding_GetCameraRelPosL), "auto_script", "LuaBinding_GetCameraRelPosL", GAME_MEMBER(LuaBinding_GetCameraRelPosL)},

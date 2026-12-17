@@ -9,14 +9,8 @@ s32 HardwareVertexLayoutPool_StaticShutdown() {
     return exe::HardwareVertexLayoutPool_Destroy(game::exe::var::render::declaredLayouts);
 }
 
-// CE0D00
-s32 PhysicalIndexBufferPool_StaticShutdown() {
-    return exe::PhysicalBufferPool_Destroy(game::exe::var::render::indexBuffers);
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_HardwareVertexLayoutPool_StaticShutdown), "lanec_render", "HardwareVertexLayoutPool_StaticShutdown", GAME_STDCALL(HardwareVertexLayoutPool_StaticShutdown)},
-    {EXE_ROW(fn::app::BSP_PhysicalIndexBufferPool_StaticShutdown), "lanec_render", "PhysicalIndexBufferPool_StaticShutdown", GAME_STDCALL(PhysicalIndexBufferPool_StaticShutdown)},
 };
 const bool installed = install(rows);
 }  // namespace

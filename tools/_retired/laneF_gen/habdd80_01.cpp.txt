@@ -1,0 +1,91 @@
+// ABDD80
+void GuiCurve_SetTexture(GuiCurve* self, String* name) {
+    auto* string = &self->field_104;
+    if (!exe::NativeString_EqualsInsensitive(string, name)) {
+        string->assign(*name);
+        auto* p = &self->field_11C;
+        *p = 0.0f;
+        self->field_124 = 1.0f;
+        self->field_120 = 0.0f;
+        self->field_128 = 1.0f;
+        exe::GuiManager_GetOrCreate(0);
+        u32 local[2]{};
+        auto* result = exe::GUI_ResolveTextureAndAtlasUV(string, p, local, 1.0f);
+        exe::Material_SetTextureSlot(self->material_12C, 0, result);
+        if (result && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(result, 4)}) == 0) callVirtual(result, 0);
+    }
+}
+
+// ABDD80
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_ABDD80(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    wordC = ebx;
+    ebx = arg1;
+    word10 = esi;
+    esi = ecx;
+    word14 = edi;
+    edi = esi + 0x104;
+    word18 = ebx;
+    ecx = edi;
+    enter(c, entry - 0x18, 0x435C40u, 0xABDD9Au);  // NativeString_EqualsInsensitive
+    if (u8(eax) != 0) goto atABDE3A;
+    if (edi == ebx) goto atABDDCA;
+    eax = memory<u32>(ebx);
+    word18 = 1;
+    word1C = eax;
+    ecx = edi;
+    enter(c, entry - 0x1C, 0x41DD40u, 0xABDDB2u);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto atABDDCA;
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(ebx + 4);
+    eax = memory<u32>(edi + 4);
+    word18 = ecx;
+    word1C = edx;
+    word20 = eax;
+    enter(c, entry - 0x20, 0xBF7680u, 0xABDDC7u);  // _memcpy
+atABDDCA:
+    x0 = {};
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    ebx = esi + 0x11C;
+    memory<u32>(ebx) = x0.u[0];
+    memory<u32>(esi + 0x124) = x1.u[0];
+    memory<u32>(esi + 0x120) = x0.u[0];
+    memory<u32>(esi + 0x128) = x1.u[0];
+    enter(c, entry - 0x14, 0x4C12B0u, 0xABDDFCu);  // GuiManager_GetOrCreate
+    fpu.push(1.0);
+    word18 = ecx;
+    part<float>(word18, 0) = float(fpu.pop());
+    ecx = entry - 8;
+    word1C = ecx;
+    word20 = ebx;
+    word24 = edi;
+    ecx = eax;
+    enter(c, entry - 0x24, 0xAA2660u, 0xABDE10u);  // GUI_ResolveTextureAndAtlasUV
+    ecx = memory<u32>(esi + 0x12C);
+    edi = eax;
+    word18 = edi;
+    word1C = 0;
+    enter(c, entry - 0x1C, 0xB189F0u, 0xABDE20u);  // Material_SetTextureSlot
+    if (edi == 0) goto atABDE3A;
+    edx = edi + 4;
+    word18 = edx;
+    enter(c, entry - 0x18, memory<u32>(0xCE2220u), 0xABDE2Eu);
+    if (eax != 0) goto atABDE3A;
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax);
+    ecx = edi;
+    enter(c, entry - 0x14, edx, 0xABDE3Au);
+atABDE3A:
+    edi = word14;
+    esi = word10;
+    ebx = wordC;
+    c.esp = entry + 8; return;
+}
+

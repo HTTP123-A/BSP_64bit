@@ -1,0 +1,994 @@
+// 68CC70
+// to polish: long
+void InGameInterface_Init(InGameInterface* self) {
+    String string{};
+    string.construct(pointer<char>(kText_interface_Textures_game_ats));
+    exe::TextureAtlas_Load(g_F8C26C, &string);
+    string.destroy();
+    g_E198C4.address = addressOf(self);
+    exe::FrontEndManager_InitDefault();
+    auto* allocate2 = as<InGameHudRootScreen>(allocate(372u));
+    InGameHudRootScreen* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::InGameHudRootScreen_Construct(allocate2);
+    }
+    self->screenConstructed.address = addressOf(construct);
+    callVirtual(construct, 4);
+    auto* allocate3 = as<HudCommonOverlayScreen>(allocate(52u));
+    InGameHudRootScreen* construct2{};
+    if (!allocate3) {
+        construct2 = nullptr;
+    }
+    else {
+        construct2 = exe::HudCommonOverlayScreen_Construct(allocate3);
+    }
+    self->inGameHudRootScreen_44.address = addressOf(construct2);
+    callVirtual(construct2, 4);
+    auto* allocate4 = as<HudMarkersScreen>(allocate(176u));
+    InGameHudRootScreen* construct3{};
+    if (!allocate4) {
+        construct3 = nullptr;
+    }
+    else {
+        construct3 = exe::HudMarkersScreen_Construct(allocate4);
+    }
+    self->inGameHudRootScreen_48.address = addressOf(construct3);
+    callVirtual(construct3, 4);
+    auto* allocate5 = as<HudBinocularsScreen>(allocate(80u));
+    InGameHudRootScreen* construct4{};
+    if (!allocate5) {
+        construct4 = nullptr;
+    }
+    else {
+        construct4 = exe::HudBinocularsScreen_Construct(allocate5);
+    }
+    self->inGameHudRootScreen_4C.address = addressOf(construct4);
+    callVirtual(construct4, 4);
+    auto* allocate6 = as<HudScreen2E>(allocate(276u));
+    InGameHudRootScreen* construct5{};
+    if (!allocate6) {
+        construct5 = nullptr;
+    }
+    else {
+        construct5 = exe::HudScreen2E_Construct(allocate6);
+    }
+    self->inGameHudRootScreen_50.address = addressOf(construct5);
+    callVirtual(construct5, 4);
+    auto* allocate7 = as<InGameInterfaceScreen>(allocate(1556u));
+    InGameHudRootScreen* construct6{};
+    if (!allocate7) {
+        construct6 = nullptr;
+    }
+    else {
+        construct6 = exe::InGameInterfaceScreen_Construct(allocate7);
+    }
+    self->inGameHudRootScreen_54.address = addressOf(construct6);
+    callVirtual(construct6, 4);
+    auto* allocate8 = as<HudMinimapScreen>(allocate(432u));
+    InGameHudRootScreen* construct7{};
+    if (!allocate8) {
+        construct7 = nullptr;
+    }
+    else {
+        construct7 = exe::HudMinimapScreen_Construct(allocate8);
+    }
+    self->inGameHudRootScreen_58.address = addressOf(construct7);
+    callVirtual(construct7, 4);
+    auto* allocate9 = as<HudFormationScreen>(allocate(428u));
+    InGameHudRootScreen* construct8{};
+    if (!allocate9) {
+        construct8 = nullptr;
+    }
+    else {
+        construct8 = exe::HudFormationScreen_Construct(allocate9);
+    }
+    self->inGameHudRootScreen_5C.address = addressOf(construct8);
+    callVirtual(construct8, 4);
+    auto* allocate10 = as<HudObjectivesScreen>(allocate(116u));
+    InGameHudRootScreen* construct9{};
+    if (!allocate10) {
+        construct9 = nullptr;
+    }
+    else {
+        construct9 = exe::HudObjectivesScreen_Construct(allocate10);
+    }
+    self->inGameHudRootScreen_60.address = addressOf(construct9);
+    callVirtual(construct9, 4);
+    auto* allocate11 = as<HudOrderScreen>(allocate(144u));
+    InGameHudRootScreen* construct10{};
+    if (!allocate11) {
+        construct10 = nullptr;
+    }
+    else {
+        construct10 = exe::HudOrderScreen_Construct(allocate11);
+    }
+    self->inGameHudRootScreen_64.address = addressOf(construct10);
+    callVirtual(construct10, 4);
+    auto* allocate12 = as<HudPlaneScreen>(allocate(404u));
+    HudPlaneScreen* construct11{};
+    if (!allocate12) {
+        construct11 = nullptr;
+    }
+    else {
+        construct11 = exe::HudPlaneScreen_Construct(allocate12);
+    }
+    self->hudPlaneScreen_68.address = addressOf(construct11);
+    callVirtual(construct11, 4 /* Register */);
+    auto* allocate13 = as<HudPlaneEffectsScreen>(allocate(272u));
+    PlaneHudScreen* construct12{};
+    if (!allocate13) {
+        construct12 = nullptr;
+    }
+    else {
+        construct12 = exe::HudPlaneEffectsScreen_Construct(allocate13);
+    }
+    self->planeHudScreen_6C.address = addressOf(construct12);
+    callVirtual(construct12, 4);
+    auto* allocate14 = as<FrontEndScreen>(allocate(48u));
+    if (!allocate14) {
+        allocate14 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate14);
+        allocate14->page = kTable_EntityWarning;
+        allocate14->buffers = 0;
+        allocate14->samples = 0;
+        allocate14->sampleQuality = 0;
+        allocate14->swap = 0;
+        allocate14->table = kTable_HudBomberScreen;
+        allocate14->page = kTable_HudBomberScreen_;
+    }
+    self->ambientSoundSource.address = addressOf(allocate14);
+    callVirtual(allocate14, 4 /* Register */);
+    auto* allocate15 = as<HudPlaneSpawnScreen>(allocate(44u));
+    HudPlaneSpawnScreen* construct13{};
+    if (!allocate15) {
+        construct13 = nullptr;
+    }
+    else {
+        construct13 = exe::HudPlaneSpawnScreen_Construct(allocate15);
+    }
+    self->ambientSoundInstance.address = addressOf(construct13);
+    callVirtual(construct13, 4 /* Stub */);
+    auto* allocate16 = as<Unknown>(allocate(432u));
+    HudShipScreen45* construct14{};
+    if (!allocate16) {
+        construct14 = nullptr;
+    }
+    else {
+        construct14 = exe::Unknown_VtCF5E30_Construct(allocate16);
+    }
+    self->hudShipScreen45_78.address = addressOf(construct14);
+    callVirtual(construct14, 4);
+    auto* allocate17 = as<FrontEndScreen>(allocate(56u));
+    if (!allocate17) {
+        allocate17 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate17);
+        allocate17->page = kTable_EntityWarning;
+        allocate17->buffers = 0;
+        allocate17->samples = 0;
+        allocate17->sampleQuality = 0;
+        allocate17->swap = 0;
+        allocate17->table = kTable_HudScreenSlot46;
+        allocate17->page = kTable_HudScreenSlot46_;
+        allocate17->fullScreenMovies = 0;
+        allocate17->isWindowed = 0;
+        allocate17->shrinkWideScreenMovie = 0.0f;
+        allocate17->moviePlayMovie = 0.0f;
+        allocate17->refresh = 0;
+        allocate17->interval = 0.0f;
+    }
+    self->hudShipView_7C.address = addressOf(allocate17);
+    callVirtual(allocate17, 4 /* Register */);
+    auto* allocate18 = as<FrontEndScreen>(allocate(48u));
+    if (!allocate18) {
+        allocate18 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate18);
+        allocate18->page = kTable_EntityWarning;
+        allocate18->buffers = 0;
+        allocate18->samples = 0;
+        allocate18->sampleQuality = 0;
+        allocate18->swap = 0;
+        allocate18->table = kTable_HudBinocularsOverlayScreen;
+        allocate18->page = kTable_HudBinocularsOverlayScreen_;
+    }
+    self->hudTorpedoBoatView_80.address = addressOf(allocate18);
+    callVirtual(allocate18, 4 /* Register */);
+    auto* allocate19 = as<HudPeriscopeScreen>(allocate(124u));
+    HudUnitView* construct15{};
+    if (!allocate19) {
+        construct15 = nullptr;
+    }
+    else {
+        construct15 = exe::HudPeriscopeScreen_Construct(allocate19);
+    }
+    self->hudUnitView_84.address = addressOf(construct15);
+    callVirtual(construct15, 4);
+    auto* allocate20 = as<HudSubmarineScreen>(allocate(36u));
+    InGameHudRootScreen* construct16{};
+    if (!allocate20) {
+        construct16 = nullptr;
+    }
+    else {
+        construct16 = exe::HudSubmarineScreen_Construct(allocate20);
+    }
+    self->inGameHudRootScreen_88.address = addressOf(construct16);
+    callVirtual(construct16, 4);
+    auto* allocate21 = as<FrontEndScreen>(allocate(88u));
+    if (!allocate21) {
+        allocate21 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate21);
+        allocate21->page = kTable_EntityWarning;
+        allocate21->buffers = 0;
+        allocate21->samples = 0;
+        allocate21->sampleQuality = 0;
+        allocate21->swap = 0;
+        allocate21->table = kTable_HudScreenSlot24;
+        allocate21->page = kTable_HudScreenSlot24_;
+        allocate21->interval = 0.0f;
+        allocate21->field_4C = 0;
+        allocate21->field_50 = 0;
+        allocate21->field_40 = 0.0f;
+        allocate21->field_44 = 0.0f;
+        allocate21->field_48 = 0;
+        allocate21->field_54 = 0.0f;
+    }
+    self->hudBombView_8C.address = addressOf(allocate21);
+    callVirtual(allocate21, 4 /* Register */);
+    auto* allocate22 = as<HudFreeCameraScreen>(allocate(144u));
+    InGameHudRootScreen* construct17{};
+    if (!allocate22) {
+        construct17 = nullptr;
+    }
+    else {
+        construct17 = exe::HudFreeCameraScreen_Construct(allocate22);
+    }
+    self->inGameHudRootScreen_90.address = addressOf(construct17);
+    callVirtual(construct17, 4);
+    auto* allocate23 = as<HudIdleCameraScreen>(allocate(40u));
+    InGameHudRootScreen* construct18{};
+    if (!allocate23) {
+        construct18 = nullptr;
+    }
+    else {
+        construct18 = exe::HudIdleCameraScreen_Construct(allocate23);
+    }
+    self->inGameHudRootScreen_94.address = addressOf(construct18);
+    callVirtual(construct18, 4);
+    auto* allocate24 = as<HudMovieCameraDebugScreen>(allocate(132u));
+    InGameHudRootScreen* construct19{};
+    if (!allocate24) {
+        construct19 = nullptr;
+    }
+    else {
+        construct19 = exe::HudMovieCameraDebugScreen_Construct(allocate24);
+    }
+    self->inGameHudRootScreen_98.address = addressOf(construct19);
+    callVirtual(construct19, 4);
+    auto* allocate25 = as<HudMovieCameraScreen>(allocate(56u));
+    InGameHudRootScreen* construct20{};
+    if (!allocate25) {
+        construct20 = nullptr;
+    }
+    else {
+        construct20 = exe::HudMovieCameraScreen_Construct(allocate25);
+    }
+    self->inGameHudRootScreen_9C.address = addressOf(construct20);
+    callVirtual(construct20, 4);
+    auto* allocate26 = as<HudEngineMovieScreen>(allocate(32u));
+    InGameHudRootScreen* construct21{};
+    if (!allocate26) {
+        construct21 = nullptr;
+    }
+    else {
+        construct21 = exe::HudEngineMovieScreen_Construct(allocate26);
+    }
+    self->inGameHudRootScreen_A0.address = addressOf(construct21);
+    callVirtual(construct21, 4);
+    auto* allocate27 = as<Unknown>(allocate(232u));
+    InGameHudRootScreen* construct22{};
+    if (!allocate27) {
+        construct22 = nullptr;
+    }
+    else {
+        construct22 = exe::Unknown_VtCF0ED8_Construct(allocate27);
+    }
+    self->inGameHudRootScreen_A4.address = addressOf(construct22);
+    callVirtual(construct22, 4);
+    auto* allocate28 = as<HudHintsScreen>(allocate(124u));
+    InGameHudRootScreen* construct23{};
+    if (!allocate28) {
+        construct23 = nullptr;
+    }
+    else {
+        construct23 = exe::HudHintsScreen_Construct(allocate28);
+    }
+    self->inGameHudRootScreen_A8.address = addressOf(construct23);
+    callVirtual(construct23, 4);
+    auto* allocate29 = as<InGameScreen23>(allocate(44u));
+    InGameHudRootScreen* construct24{};
+    if (!allocate29) {
+        construct24 = nullptr;
+    }
+    else {
+        construct24 = exe::InGameScreen23_Construct(allocate29);
+    }
+    self->inGameHudRootScreen_AC.address = addressOf(construct24);
+    callVirtual(construct24, 4);
+    auto* allocate30 = as<FrontEndScreen>(allocate(36u));
+    if (!allocate30) {
+        allocate30 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate30);
+        allocate30->page = kTable_EntityWarning;
+        allocate30->buffers = 0;
+        allocate30->samples = 0;
+        allocate30->sampleQuality = 0;
+        allocate30->swap = 0;
+        allocate30->table = kTable_HudScreenSlot2F;
+        allocate30->page = kTable_HudScreenSlot2F_;
+        allocate30->fullScreenMovies = 0;
+        allocate30->isWindowed = 0;
+    }
+    self->hudCommandBuildingView_B0.address = addressOf(allocate30);
+    callVirtual(allocate30, 4 /* Register */);
+    auto* allocate31 = as<HudFollowScreen49>(allocate(12u));
+    InGameHudRootScreen* construct25{};
+    if (!allocate31) {
+        construct25 = nullptr;
+    }
+    else {
+        construct25 = exe::HudFollowScreen49_Construct(allocate31);
+    }
+    self->inGameHudRootScreen_B4.address = addressOf(construct25);
+    callVirtual(construct25, 4);
+    auto* new_ = exe::operator_new(240);
+    std::memset(new_, 0, 240u);
+    InGameHudRootScreen* construct26{};
+    if (!new_) {
+        construct26 = nullptr;
+    }
+    else {
+        construct26 = exe::HudUnitPickScreen_Construct(new_);
+    }
+    self->inGameHudRootScreen_CC.address = addressOf(construct26);
+    callVirtual(construct26, 4);
+    auto* allocate32 = as<HudSceneInitScreen>(allocate(52u));
+    InGameHudRootScreen* construct27{};
+    if (!allocate32) {
+        construct27 = nullptr;
+    }
+    else {
+        construct27 = exe::HudSceneInitScreen_Construct(allocate32);
+    }
+    self->inGameHudRootScreen_D4.address = addressOf(construct27);
+    callVirtual(construct27, 4);
+    auto* allocate33 = as<HudPauseScreen>(allocate(356u));
+    InGameHudRootScreen* construct28{};
+    if (!allocate33) {
+        construct28 = nullptr;
+    }
+    else {
+        construct28 = exe::HudPauseScreen_Construct(allocate33);
+    }
+    self->inGameHudRootScreen_D8.address = addressOf(construct28);
+    callVirtual(construct28, 4);
+    auto* allocate34 = as<HudPauseCheatScreen>(allocate(12u));
+    InGameHudRootScreen* construct29{};
+    if (!allocate34) {
+        construct29 = nullptr;
+    }
+    else {
+        construct29 = exe::HudPauseCheatScreen_Construct(allocate34);
+    }
+    self->inGameHudRootScreen_DC.address = addressOf(construct29);
+    callVirtual(construct29, 4);
+    auto* allocate35 = as<HudScoringScreen>(allocate(72u));
+    InGameHudRootScreen* construct30{};
+    if (!allocate35) {
+        construct30 = nullptr;
+    }
+    else {
+        construct30 = exe::HudScoringScreen_Construct(allocate35);
+    }
+    self->inGameHudRootScreen_E0.address = addressOf(construct30);
+    callVirtual(construct30, 4);
+    auto* allocate36 = as<HudPauseMultiScreen>(allocate(40u));
+    InGameHudRootScreen* construct31{};
+    if (!allocate36) {
+        construct31 = nullptr;
+    }
+    else {
+        construct31 = exe::HudPauseMultiScreen_Construct(allocate36);
+    }
+    self->inGameHudRootScreen_E4.address = addressOf(construct31);
+    callVirtual(construct31, 4);
+    auto* allocate37 = as<HudLimboScreen>(allocate(28u));
+    HudLimboScreen* construct32{};
+    if (!allocate37) {
+        construct32 = nullptr;
+    }
+    else {
+        construct32 = exe::HudLimboScreen_Construct(allocate37);
+    }
+    self->hudLimboScreen_E8.address = addressOf(construct32);
+    callVirtual(construct32, 4);
+    auto* allocate38 = as<HudSpectatorScreen>(allocate(24u));
+    InGameHudRootScreen* construct33{};
+    if (!allocate38) {
+        construct33 = nullptr;
+    }
+    else {
+        construct33 = exe::HudSpectatorScreen_Construct(allocate38);
+    }
+    self->inGameHudRootScreen_B8.address = addressOf(construct33);
+    callVirtual(construct33, 4);
+    auto* allocate39 = as<HudSupportManagerScreen>(allocate(1152u));
+    InGameHudRootScreen* construct34{};
+    if (!allocate39) {
+        construct34 = nullptr;
+    }
+    else {
+        construct34 = exe::HudSupportManagerScreen_Construct(allocate39);
+    }
+    self->inGameHudRootScreen_BC.address = addressOf(construct34);
+    callVirtual(construct34, 4);
+    auto* allocate40 = as<HudPowerupManagerScreen>(allocate(624u));
+    InGameHudRootScreen* construct35{};
+    if (!allocate40) {
+        construct35 = nullptr;
+    }
+    else {
+        construct35 = exe::HudPowerupManagerScreen_Construct(allocate40);
+    }
+    self->inGameHudRootScreen_C0.address = addressOf(construct35);
+    callVirtual(construct35, 4);
+    auto* allocate41 = as<Unknown>(allocate(124u));
+    InGameHudRootScreen* construct36{};
+    if (!allocate41) {
+        construct36 = nullptr;
+    }
+    else {
+        construct36 = exe::Unknown_VtCF7184_Construct(allocate41);
+    }
+    self->inGameHudRootScreen_C4.address = addressOf(construct36);
+    callVirtual(construct36, 4);
+    auto* allocate42 = as<HudCountersScreen>(allocate(44u));
+    InGameHudRootScreen* construct37{};
+    if (!allocate42) {
+        construct37 = nullptr;
+    }
+    else {
+        construct37 = exe::HudCountersScreen_Construct(allocate42);
+    }
+    self->inGameHudRootScreen_C8.address = addressOf(construct37);
+    callVirtual(construct37, 4);
+    exe::FrontEndManager_PushInterfaceRequest(self, 32, 0);
+    exe::InGameInterface_StoreField1C(self->screenConstructed, 0);
+}
+
+// 68CC70
+// to polish: long
+void InGameInterface_Init(InGameInterface* self) {
+    String string{};
+    string.construct(pointer<char>(kText_interface_Textures_game_ats));
+    exe::TextureAtlas_Load(g_F8C26C, &string);
+    string.destroy();
+    g_E198C4.address = addressOf(self);
+    exe::FrontEndManager_InitDefault();
+    auto* allocate2 = as<InGameHudRootScreen>(allocate(372u));
+    InGameHudRootScreen* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::InGameHudRootScreen_Construct(allocate2);
+    }
+    self->screenConstructed.address = addressOf(construct);
+    callVirtual(construct, 4);
+    auto* allocate3 = as<HudCommonOverlayScreen>(allocate(52u));
+    InGameHudRootScreen* construct2{};
+    if (!allocate3) {
+        construct2 = nullptr;
+    }
+    else {
+        construct2 = exe::HudCommonOverlayScreen_Construct(allocate3);
+    }
+    self->inGameHudRootScreen_44.address = addressOf(construct2);
+    callVirtual(construct2, 4);
+    auto* allocate4 = as<HudMarkersScreen>(allocate(176u));
+    InGameHudRootScreen* construct3{};
+    if (!allocate4) {
+        construct3 = nullptr;
+    }
+    else {
+        construct3 = exe::HudMarkersScreen_Construct(allocate4);
+    }
+    self->inGameHudRootScreen_48.address = addressOf(construct3);
+    callVirtual(construct3, 4);
+    auto* allocate5 = as<HudBinocularsScreen>(allocate(80u));
+    InGameHudRootScreen* construct4{};
+    if (!allocate5) {
+        construct4 = nullptr;
+    }
+    else {
+        construct4 = exe::HudBinocularsScreen_Construct(allocate5);
+    }
+    self->inGameHudRootScreen_4C.address = addressOf(construct4);
+    callVirtual(construct4, 4);
+    auto* allocate6 = as<HudScreen2E>(allocate(276u));
+    InGameHudRootScreen* construct5{};
+    if (!allocate6) {
+        construct5 = nullptr;
+    }
+    else {
+        construct5 = exe::HudScreen2E_Construct(allocate6);
+    }
+    self->inGameHudRootScreen_50.address = addressOf(construct5);
+    callVirtual(construct5, 4);
+    auto* allocate7 = as<InGameInterfaceScreen>(allocate(1556u));
+    InGameHudRootScreen* construct6{};
+    if (!allocate7) {
+        construct6 = nullptr;
+    }
+    else {
+        construct6 = exe::InGameInterfaceScreen_Construct(allocate7);
+    }
+    self->inGameHudRootScreen_54.address = addressOf(construct6);
+    callVirtual(construct6, 4);
+    auto* allocate8 = as<HudMinimapScreen>(allocate(432u));
+    InGameHudRootScreen* construct7{};
+    if (!allocate8) {
+        construct7 = nullptr;
+    }
+    else {
+        construct7 = exe::HudMinimapScreen_Construct(allocate8);
+    }
+    self->inGameHudRootScreen_58.address = addressOf(construct7);
+    callVirtual(construct7, 4);
+    auto* allocate9 = as<HudFormationScreen>(allocate(428u));
+    InGameHudRootScreen* construct8{};
+    if (!allocate9) {
+        construct8 = nullptr;
+    }
+    else {
+        construct8 = exe::HudFormationScreen_Construct(allocate9);
+    }
+    self->inGameHudRootScreen_5C.address = addressOf(construct8);
+    callVirtual(construct8, 4);
+    auto* allocate10 = as<HudObjectivesScreen>(allocate(116u));
+    InGameHudRootScreen* construct9{};
+    if (!allocate10) {
+        construct9 = nullptr;
+    }
+    else {
+        construct9 = exe::HudObjectivesScreen_Construct(allocate10);
+    }
+    self->inGameHudRootScreen_60.address = addressOf(construct9);
+    callVirtual(construct9, 4);
+    auto* allocate11 = as<HudOrderScreen>(allocate(144u));
+    InGameHudRootScreen* construct10{};
+    if (!allocate11) {
+        construct10 = nullptr;
+    }
+    else {
+        construct10 = exe::HudOrderScreen_Construct(allocate11);
+    }
+    self->inGameHudRootScreen_64.address = addressOf(construct10);
+    callVirtual(construct10, 4);
+    auto* allocate12 = as<HudPlaneScreen>(allocate(404u));
+    HudPlaneScreen* construct11{};
+    if (!allocate12) {
+        construct11 = nullptr;
+    }
+    else {
+        construct11 = exe::HudPlaneScreen_Construct(allocate12);
+    }
+    self->hudPlaneScreen_68.address = addressOf(construct11);
+    callVirtual(construct11, 4 /* Register */);
+    auto* allocate13 = as<HudPlaneEffectsScreen>(allocate(272u));
+    PlaneHudScreen* construct12{};
+    if (!allocate13) {
+        construct12 = nullptr;
+    }
+    else {
+        construct12 = exe::HudPlaneEffectsScreen_Construct(allocate13);
+    }
+    self->planeHudScreen_6C.address = addressOf(construct12);
+    callVirtual(construct12, 4);
+    auto* allocate14 = as<FrontEndScreen>(allocate(48u));
+    if (!allocate14) {
+        allocate14 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate14);
+        allocate14->page = kTable_EntityWarning;
+        allocate14->buffers = 0;
+        allocate14->samples = 0;
+        allocate14->sampleQuality = 0;
+        allocate14->swap = 0;
+        allocate14->table = kTable_HudBomberScreen;
+        allocate14->page = kTable_HudBomberScreen_;
+    }
+    self->ambientSoundSource.address = addressOf(allocate14);
+    callVirtual(allocate14, 4 /* Register */);
+    auto* allocate15 = as<HudPlaneSpawnScreen>(allocate(44u));
+    HudPlaneSpawnScreen* construct13{};
+    if (!allocate15) {
+        construct13 = nullptr;
+    }
+    else {
+        construct13 = exe::HudPlaneSpawnScreen_Construct(allocate15);
+    }
+    self->ambientSoundInstance.address = addressOf(construct13);
+    callVirtual(construct13, 4 /* Stub */);
+    auto* allocate16 = as<Unknown>(allocate(432u));
+    HudShipScreen45* construct14{};
+    if (!allocate16) {
+        construct14 = nullptr;
+    }
+    else {
+        construct14 = exe::Unknown_VtCF5E30_Construct(allocate16);
+    }
+    self->hudShipScreen45_78.address = addressOf(construct14);
+    callVirtual(construct14, 4);
+    auto* allocate17 = as<FrontEndScreen>(allocate(56u));
+    if (!allocate17) {
+        allocate17 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate17);
+        allocate17->page = kTable_EntityWarning;
+        allocate17->buffers = 0;
+        allocate17->samples = 0;
+        allocate17->sampleQuality = 0;
+        allocate17->swap = 0;
+        allocate17->table = kTable_HudScreenSlot46;
+        allocate17->page = kTable_HudScreenSlot46_;
+        allocate17->fullScreenMovies = 0;
+        allocate17->isWindowed = 0;
+        allocate17->shrinkWideScreenMovie = 0.0f;
+        allocate17->moviePlayMovie = 0.0f;
+        allocate17->refresh = 0;
+        allocate17->interval = 0.0f;
+    }
+    self->hudShipView_7C.address = addressOf(allocate17);
+    callVirtual(allocate17, 4 /* Register */);
+    auto* allocate18 = as<FrontEndScreen>(allocate(48u));
+    if (!allocate18) {
+        allocate18 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate18);
+        allocate18->page = kTable_EntityWarning;
+        allocate18->buffers = 0;
+        allocate18->samples = 0;
+        allocate18->sampleQuality = 0;
+        allocate18->swap = 0;
+        allocate18->table = kTable_HudBinocularsOverlayScreen;
+        allocate18->page = kTable_HudBinocularsOverlayScreen_;
+    }
+    self->hudTorpedoBoatView_80.address = addressOf(allocate18);
+    callVirtual(allocate18, 4 /* Register */);
+    auto* allocate19 = as<HudPeriscopeScreen>(allocate(124u));
+    HudUnitView* construct15{};
+    if (!allocate19) {
+        construct15 = nullptr;
+    }
+    else {
+        construct15 = exe::HudPeriscopeScreen_Construct(allocate19);
+    }
+    self->hudUnitView_84.address = addressOf(construct15);
+    callVirtual(construct15, 4);
+    auto* allocate20 = as<HudSubmarineScreen>(allocate(36u));
+    InGameHudRootScreen* construct16{};
+    if (!allocate20) {
+        construct16 = nullptr;
+    }
+    else {
+        construct16 = exe::HudSubmarineScreen_Construct(allocate20);
+    }
+    self->inGameHudRootScreen_88.address = addressOf(construct16);
+    callVirtual(construct16, 4);
+    auto* allocate21 = as<FrontEndScreen>(allocate(88u));
+    if (!allocate21) {
+        allocate21 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate21);
+        allocate21->page = kTable_EntityWarning;
+        allocate21->buffers = 0;
+        allocate21->samples = 0;
+        allocate21->sampleQuality = 0;
+        allocate21->swap = 0;
+        allocate21->table = kTable_HudScreenSlot24;
+        allocate21->page = kTable_HudScreenSlot24_;
+        allocate21->interval = 0.0f;
+        allocate21->field_4C = 0;
+        allocate21->field_50 = 0;
+        allocate21->field_40 = 0.0f;
+        allocate21->field_44 = 0.0f;
+        allocate21->field_48 = 0;
+        allocate21->field_54 = 0.0f;
+    }
+    self->hudBombView_8C.address = addressOf(allocate21);
+    callVirtual(allocate21, 4 /* Register */);
+    auto* allocate22 = as<HudFreeCameraScreen>(allocate(144u));
+    InGameHudRootScreen* construct17{};
+    if (!allocate22) {
+        construct17 = nullptr;
+    }
+    else {
+        construct17 = exe::HudFreeCameraScreen_Construct(allocate22);
+    }
+    self->inGameHudRootScreen_90.address = addressOf(construct17);
+    callVirtual(construct17, 4);
+    auto* allocate23 = as<HudIdleCameraScreen>(allocate(40u));
+    InGameHudRootScreen* construct18{};
+    if (!allocate23) {
+        construct18 = nullptr;
+    }
+    else {
+        construct18 = exe::HudIdleCameraScreen_Construct(allocate23);
+    }
+    self->inGameHudRootScreen_94.address = addressOf(construct18);
+    callVirtual(construct18, 4);
+    auto* allocate24 = as<HudMovieCameraDebugScreen>(allocate(132u));
+    InGameHudRootScreen* construct19{};
+    if (!allocate24) {
+        construct19 = nullptr;
+    }
+    else {
+        construct19 = exe::HudMovieCameraDebugScreen_Construct(allocate24);
+    }
+    self->inGameHudRootScreen_98.address = addressOf(construct19);
+    callVirtual(construct19, 4);
+    auto* allocate25 = as<HudMovieCameraScreen>(allocate(56u));
+    InGameHudRootScreen* construct20{};
+    if (!allocate25) {
+        construct20 = nullptr;
+    }
+    else {
+        construct20 = exe::HudMovieCameraScreen_Construct(allocate25);
+    }
+    self->inGameHudRootScreen_9C.address = addressOf(construct20);
+    callVirtual(construct20, 4);
+    auto* allocate26 = as<HudEngineMovieScreen>(allocate(32u));
+    InGameHudRootScreen* construct21{};
+    if (!allocate26) {
+        construct21 = nullptr;
+    }
+    else {
+        construct21 = exe::HudEngineMovieScreen_Construct(allocate26);
+    }
+    self->inGameHudRootScreen_A0.address = addressOf(construct21);
+    callVirtual(construct21, 4);
+    auto* allocate27 = as<Unknown>(allocate(232u));
+    InGameHudRootScreen* construct22{};
+    if (!allocate27) {
+        construct22 = nullptr;
+    }
+    else {
+        construct22 = exe::Unknown_VtCF0ED8_Construct(allocate27);
+    }
+    self->inGameHudRootScreen_A4.address = addressOf(construct22);
+    callVirtual(construct22, 4);
+    auto* allocate28 = as<HudHintsScreen>(allocate(124u));
+    InGameHudRootScreen* construct23{};
+    if (!allocate28) {
+        construct23 = nullptr;
+    }
+    else {
+        construct23 = exe::HudHintsScreen_Construct(allocate28);
+    }
+    self->inGameHudRootScreen_A8.address = addressOf(construct23);
+    callVirtual(construct23, 4);
+    auto* allocate29 = as<InGameScreen23>(allocate(44u));
+    InGameHudRootScreen* construct24{};
+    if (!allocate29) {
+        construct24 = nullptr;
+    }
+    else {
+        construct24 = exe::InGameScreen23_Construct(allocate29);
+    }
+    self->inGameHudRootScreen_AC.address = addressOf(construct24);
+    callVirtual(construct24, 4);
+    auto* allocate30 = as<FrontEndScreen>(allocate(36u));
+    if (!allocate30) {
+        allocate30 = nullptr;
+    }
+    else {
+        exe::FrontEndScreen_Construct(allocate30);
+        allocate30->page = kTable_EntityWarning;
+        allocate30->buffers = 0;
+        allocate30->samples = 0;
+        allocate30->sampleQuality = 0;
+        allocate30->swap = 0;
+        allocate30->table = kTable_HudScreenSlot2F;
+        allocate30->page = kTable_HudScreenSlot2F_;
+        allocate30->fullScreenMovies = 0;
+        allocate30->isWindowed = 0;
+    }
+    self->hudCommandBuildingView_B0.address = addressOf(allocate30);
+    callVirtual(allocate30, 4 /* Register */);
+    auto* allocate31 = as<HudFollowScreen49>(allocate(12u));
+    InGameHudRootScreen* construct25{};
+    if (!allocate31) {
+        construct25 = nullptr;
+    }
+    else {
+        construct25 = exe::HudFollowScreen49_Construct(allocate31);
+    }
+    self->inGameHudRootScreen_B4.address = addressOf(construct25);
+    callVirtual(construct25, 4);
+    auto* new_ = exe::operator_new(240);
+    std::memset(new_, 0, 240u);
+    InGameHudRootScreen* construct26{};
+    if (!new_) {
+        construct26 = nullptr;
+    }
+    else {
+        construct26 = exe::HudUnitPickScreen_Construct(new_);
+    }
+    self->inGameHudRootScreen_CC.address = addressOf(construct26);
+    callVirtual(construct26, 4);
+    auto* allocate32 = as<HudSceneInitScreen>(allocate(52u));
+    InGameHudRootScreen* construct27{};
+    if (!allocate32) {
+        construct27 = nullptr;
+    }
+    else {
+        construct27 = exe::HudSceneInitScreen_Construct(allocate32);
+    }
+    self->inGameHudRootScreen_D4.address = addressOf(construct27);
+    callVirtual(construct27, 4);
+    auto* allocate33 = as<HudPauseScreen>(allocate(356u));
+    InGameHudRootScreen* construct28{};
+    if (!allocate33) {
+        construct28 = nullptr;
+    }
+    else {
+        construct28 = exe::HudPauseScreen_Construct(allocate33);
+    }
+    self->inGameHudRootScreen_D8.address = addressOf(construct28);
+    callVirtual(construct28, 4);
+    auto* allocate34 = as<HudPauseCheatScreen>(allocate(12u));
+    InGameHudRootScreen* construct29{};
+    if (!allocate34) {
+        construct29 = nullptr;
+    }
+    else {
+        construct29 = exe::HudPauseCheatScreen_Construct(allocate34);
+    }
+    self->inGameHudRootScreen_DC.address = addressOf(construct29);
+    callVirtual(construct29, 4);
+    auto* allocate35 = as<HudScoringScreen>(allocate(72u));
+    InGameHudRootScreen* construct30{};
+    if (!allocate35) {
+        construct30 = nullptr;
+    }
+    else {
+        construct30 = exe::HudScoringScreen_Construct(allocate35);
+    }
+    self->inGameHudRootScreen_E0.address = addressOf(construct30);
+    callVirtual(construct30, 4);
+    auto* allocate36 = as<HudPauseMultiScreen>(allocate(40u));
+    InGameHudRootScreen* construct31{};
+    if (!allocate36) {
+        construct31 = nullptr;
+    }
+    else {
+        construct31 = exe::HudPauseMultiScreen_Construct(allocate36);
+    }
+    self->inGameHudRootScreen_E4.address = addressOf(construct31);
+    callVirtual(construct31, 4);
+    auto* allocate37 = as<HudLimboScreen>(allocate(28u));
+    HudLimboScreen* construct32{};
+    if (!allocate37) {
+        construct32 = nullptr;
+    }
+    else {
+        construct32 = exe::HudLimboScreen_Construct(allocate37);
+    }
+    self->hudLimboScreen_E8.address = addressOf(construct32);
+    callVirtual(construct32, 4);
+    auto* allocate38 = as<HudSpectatorScreen>(allocate(24u));
+    InGameHudRootScreen* construct33{};
+    if (!allocate38) {
+        construct33 = nullptr;
+    }
+    else {
+        construct33 = exe::HudSpectatorScreen_Construct(allocate38);
+    }
+    self->inGameHudRootScreen_B8.address = addressOf(construct33);
+    callVirtual(construct33, 4);
+    auto* allocate39 = as<HudSupportManagerScreen>(allocate(1152u));
+    InGameHudRootScreen* construct34{};
+    if (!allocate39) {
+        construct34 = nullptr;
+    }
+    else {
+        construct34 = exe::HudSupportManagerScreen_Construct(allocate39);
+    }
+    self->inGameHudRootScreen_BC.address = addressOf(construct34);
+    callVirtual(construct34, 4);
+    auto* allocate40 = as<HudPowerupManagerScreen>(allocate(624u));
+    InGameHudRootScreen* construct35{};
+    if (!allocate40) {
+        construct35 = nullptr;
+    }
+    else {
+        construct35 = exe::HudPowerupManagerScreen_Construct(allocate40);
+    }
+    self->inGameHudRootScreen_C0.address = addressOf(construct35);
+    callVirtual(construct35, 4);
+    auto* allocate41 = as<Unknown>(allocate(124u));
+    InGameHudRootScreen* construct36{};
+    if (!allocate41) {
+        construct36 = nullptr;
+    }
+    else {
+        construct36 = exe::Unknown_VtCF7184_Construct(allocate41);
+    }
+    self->inGameHudRootScreen_C4.address = addressOf(construct36);
+    callVirtual(construct36, 4);
+    auto* allocate42 = as<HudCountersScreen>(allocate(44u));
+    InGameHudRootScreen* construct37{};
+    if (!allocate42) {
+        construct37 = nullptr;
+    }
+    else {
+        construct37 = exe::HudCountersScreen_Construct(allocate42);
+    }
+    self->inGameHudRootScreen_C8.address = addressOf(construct37);
+    callVirtual(construct37, 4);
+    exe::FrontEndManager_PushInterfaceRequest(self, 32, 0);
+    exe::InGameInterface_StoreField1C(self->screenConstructed, 0);
+}
+
+// 690B00
+u8 AwardTracker_IsActiveHintBlocking(AwardTracker* self, s32* to) {
+    if (*to == 0) return 0;
+    auto* result = exe::function_5FFB20(&self->field_30, to);
+    return result->field_114;
+}
+
+// 68D8D0
+Game* TitleScreen_Activate(TitleScreen* self) {
+    if (g_E198CC != 0) {
+        auto* resetAvailability = exe::StorageOperation_ResetAvailability(g_109CECC);
+        auto* game2 = g_E188A8.get();
+        if (game2->field_5E8 != 0) return resetAvailability;
+        exe::Game_RequestState(game2, 4);
+        auto* game3 = g_E188A8.get();
+        game3->field_5EC = 0;
+        return game3;
+    }
+    auto* allocate2 = as<PressStartScreen>(allocate(24u));
+    FrontEndScreen* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::PressStartScreen_Construct(allocate2);
+    }
+    self->frontEndScreen_40.address = addressOf(construct);
+    callVirtual(construct, 4 /* Register */);
+    auto* frontEndScreen_40 = self->frontEndScreen_40.get();
+    frontEndScreen_40->field_4 = 1;
+    frontEndScreen_40->field_5 = 1;
+    exe::FrontEndScreen_CommitVisibility(frontEndScreen_40);
+    auto* result = callVirtual<Game*>(frontEndScreen_40, 6 /* BaseEnter */);
+    return result;
+}
+

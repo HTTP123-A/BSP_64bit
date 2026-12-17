@@ -1,9 +1,15 @@
 // field_life.cpp - making and ending the sea: its grid of points, cameras and pictures; the copy of the heights in the graphics card.
 #include "ocean_types.h"
 #include "../exe/addresses.h"
+#include "../shared/retired_watch.h"
 
 namespace game::ocean {
 namespace {
+
+// ---- step 2 pilot: the one piece of state only the making of the sea keeps. The wave field itself stays in the exe's memory while other
+// parts of the game (14 generated functions, the height generator) still read and write it, so it cannot move yet.
+s32 askedQuality = 0;                                                     // the quality last asked for: was the exe's global E130BC, which nothing ever read
+const bool retiredQuality = retire(::game::exe::var::ocean::quality, 4, "ocean::quality");
 
 // ---- the grid: places 0 ... 1 of the screen, one strip that runs to and fro
 void writePoints(Vec2* point, Size size) {
@@ -32,28 +38,30 @@ u32 writeStrip(u16* index, Size size) {                                   // ans
 void build(WaveField* self) { buildGrid(self); }
 void setQuality(WaveField* self, s32 quality) {
     constexpr int kResize = 3;
-    global<s32>(::game::exe::var::ocean::quality) = quality;
+    askedQuality = quality;
     self->gridSize = self->isSimple ? Size{32, 32} : Size{128, 256};
     callVirtual(self->generator.get(), kResize, {self->gridSize.width, self->gridSize.height});
     build(self);
 }
 
 // ---- the heights as a texture with four small floats per point: shift x, depth, shift z, depth
+// BA5030 as the exe: height asked before width; the walk scales the row by the height and wraps row and column at the two sizes
+// (the same as a plain walk for the square texture the game makes); the column runs on from row to row; each value goes straight to the pixels.
 void uploadHeights(WaveField* self) {
     struct SmallFloats { u16 value[4]; };
-    Texture* texture = self->heights.get();
-    u32 width = texture->width(), height = texture->height();
-    for (u32 level = 0; level < texture->levels; ++level, width /= 2, height /= 2) {
-        const LockedPixels locked = texture->lock(level);
+    u32 height = self->heights->height(), width = self->heights->width();
+    for (u32 level = 0; level < self->heights->levels; ++level, height >>= 1, width >>= 1) {
+        const LockedPixels locked = self->heights->lock(level);
         auto* out = reinterpret_cast<SmallFloats*>(locked.pixels.get());
         const Cell* cell = self->levels[static_cast<s32>(level)].cells.get();
-        for (u32 i = 0; i < width * height; ++i, ++cell) {
-            const float values[4] = {cell->shiftX, cell->depth, cell->shiftZ, cell->depth};
-            SmallFloats small;
-            call(::game::exe::fn::effects::toHalf, 0, {&small, values, 4});
-            out[i] = small;
+        u32 column = 0;
+        for (u32 row = 0, rows = height; rows != 0; --rows, row = (row + 1) & (width - 1)) {
+            for (u32 columns = width; columns != 0; --columns, ++cell, column = (column + 1) & (height - 1)) {
+                const float values[4] = {cell->shiftX, cell->depth, cell->shiftZ, cell->depth};
+                call(::game::exe::fn::effects::toHalf, 0, {&out[row * height + column], values, 4});
+            }
         }
-        texture->unlock(level);
+        self->heights->unlock(level);
     }
 }
 Vec2* sampleSlopeOf(WaveField* self, Vec2* out, float x, float z) { *out = sampleSlope(*self, x, z); return out; }
@@ -140,9 +148,12 @@ x32::Rep rows[] = {
     {0xBA6C40, "ocean_life", "construct", GAME_MEMBER(construct)},
     {0xBA6FB0, "ocean_life", "create", GAME_REGISTERS(create)},
     {0xBA24B0, "ocean_life", "destruct", GAME_MEMBER(destruct)},
+    {0xB9A330, "ocean_life", "forgetQuality", GAME_STDCALL(forgetQuality)},
 };
 const bool installed = install(rows);
 }  // namespace
+
+void forgetQuality() { askedQuality = 0; }
 
 void buildGrid(WaveField* self) {
     Geometry* geometry = self->grid->geometry.get();
@@ -151,10 +162,11 @@ void buildGrid(WaveField* self) {
     self->gridPoints.set(nullptr);
     const Size size = self->gridSize;
     const u32 count = size.width * size.height;
+
     VertexLayout* format = renderer()->vertexFormat("projocean.mvfm");
     adopt(self->gridPoints, renderer()->vertexStream(count, 1, format));
     letGo(format);
-    writePoints(static_cast<Vec2*>(self->gridPoints->lock(count, 0, 0)), size);
+    writePoints(static_cast<Vec2*>(self->gridPoints->lock(count, 0, 0)), size);   // straight into the buffer: for odd sizes the exe writes past it, too
     self->gridPoints->unlock();
     IndexStream* strip = renderer()->indexStream(2 * count, 1, kIndex16);
     const u32 length = writeStrip(strip->lock(), size);
@@ -174,4 +186,4 @@ void buildGrid(WaveField* self) {
     letGo(strip);
 }
 }  // namespace game::ocean
-extern "C" const x32::Fn k3a_00BA5240 = GAME_MEMBER((game::ocean::build)); extern "C" void k3_00BA5240(x32::Cpu& c) { k3a_00BA5240(c); }   // K3 direct target (17/12 lane B: rebound from generated_ocean/xoceanba44f0y_01.cpp, the row replace_install uses since laneE7)
+extern "C" const x32::Fn k3a_00BA5240 = GAME_MEMBER((game::ocean::build)); extern "C" void k3_00BA5240(x32::Cpu& c) { k3a_00BA5240(c); }   // K3 direct target (17/12 lane B: lost in the b1067 merge of laneE7 6d8c4d9bc - both sides had removed the other's copy)

@@ -5,20 +5,6 @@
 
 namespace game::xcamera_and_input69e860e {
 namespace {
-// 69E860
-bool InputCodeVector_EqualsOrdered(InputCodeVector* self, Object_2* second) {
-    const s32 value_4 = self->field_4;
-    const s32 value = value_4 != 0 ? self->field_8 - value_4 >> 2 : 0;
-    const s32 value_42 = second->field_4;
-    const s32 value2 = value_42 != 0 ? second->field_8 - value_42 >> 2 : 0;
-    if (value == value2) {
-        const s32 value_8 = self->field_8;
-        const s32 value_43 = self->field_4;
-        if (exe::function_69DD80(value_43, value_8, second, value_42)) return true;
-    }
-    return false;
-}
-
 // 69F110
 void function_69F110() {
     CharacterString characterString{};
@@ -423,7 +409,6 @@ void InputSettings_Destruct(InputSettings* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::camera::BSP_InputCodeVector_EqualsOrdered), "auto_camera_and_input", "InputCodeVector_EqualsOrdered", GAME_REGISTERS(InputCodeVector_EqualsOrdered)},
     {EXE_ROW(fn::camera_and_input::fn_69F110), "auto_camera_and_input", "function_69F110", GAME_STDCALL(function_69F110)},
     {EXE_ROW(fn::camera_and_input::fn_6A1CC0), "auto_camera_and_input", "function_6A1CC0", GAME_CDECL(function_6A1CC0)},
     {EXE_ROW(fn::camera_and_input::fn_6A2160), "auto_camera_and_input", "function_6A2160", GAME_MEMBER(function_6A2160)},
@@ -436,7 +421,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::inputSettings::copyShadowToPrimary), "auto_camera_and_input", "InputSettings_CopyShadowToPrimary", GAME_MEMBER(InputSettings_CopyShadowToPrimary)},
     {EXE_ROW(fn::camera_and_input::InputSettings_Destruct), "auto_camera_and_input", "InputSettings_Destruct", GAME_MEMBER(InputSettings_Destruct)},
 };
-extern "C" const x32::Fn k3a_0069E860 = GAME_REGISTERS(InputCodeVector_EqualsOrdered); extern "C" void k3_0069E860(x32::Cpu& c) { k3a_0069E860(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0069F110 = GAME_STDCALL(function_69F110); extern "C" void k3_0069F110(x32::Cpu& c) { k3a_0069F110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A1CC0 = GAME_CDECL(function_6A1CC0); extern "C" void k3_006A1CC0(x32::Cpu& c) { k3a_006A1CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006A2160 = GAME_MEMBER(function_6A2160); extern "C" void k3_006A2160(x32::Cpu& c) { k3a_006A2160(c); }   // K3 direct target

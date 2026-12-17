@@ -2,7 +2,7 @@
 // g = thin / breaking foam, b = slick = calm water left by the wash), ping-pong, run once per frame by bsp_r4host_wake.inl:
 //   scroll by the snapped camera offset -> spread (D dt / texel^2 per channel) -> decay exp(-dt / tau) -> max with this frame's seeds.
 // tau: thick 30 s, thin 3 s (18/12, was 8), slick 150 s, divided by (1 + Hs/2) / (1 + Hs/3) by the host (rough sea = foam goes faster).
-// Seeds = foam_seed() of the offline study (README of MOD\agents\claude1\wake_viz_1612): bow cushion, bow ridge, side band, quarter,
+// Seeds = foam_seed() of the offline study (README of MOD\agents\claude1\wake_viz_1612): bow cushion, side band (v12: no bow ridge), quarter,
 // stern wash, the outer band of a turn; thin foam where the wake slope breaks (|grad h| 0.28 .. 0.45, 17/12: thin Kelvin lines). Stored with a dither so the slow
 // decay (0.9993 a frame) does not stall in 8 bits.
 #include "wake_s2.hlsli"
@@ -16,12 +16,9 @@ float3 wkSeed(int i, float2 p) {
     if (u < -0.2 * L || u > 2.7 * L || av > 1.1 * L + 2.0 * B) return 0.0;
     float sb = wkE[i].w, sw = wkF[i].x, pl = wkF[i].y, tf = wkD[i].z, wr = wkD[i].x;
     float hbw = wkHalfBeam(u, L, B), out_ = max(av - hbw, 0.0);
-    float thick = 0.0;
     [branch] if (u < 1.2 * L && av < 2.5 * B + 0.4 * L) {
         float bu = (u + 0.01 * L) / (0.04 * L + 0.25 * B), bv = v / (0.6 * B);
-        thick = sb * exp(-bu * bu - bv * bv);                                                              // bow cushion
-        float dr = av - (0.15 * B + wkRidgeS(i) * u), wq = 0.35 * wr;   // v6: spread and length per hull (wake_s2.hlsli)
-        thick = max(thick, sb * 0.9 * exp(-(dr * dr) / (wq * wq)) * exp(-max(u, 0.0) / (0.9 * wkRidgeL(i))) * smoothstep(-0.02 * L, 0.02 * L, u));   // ridge
+        float cushion = sb * exp(-bu * bu - bv * bv);                                                     // bow cushion
         float so = 0.12 * B + 0.3;
         float side = sb * 0.7 * exp(-(out_ * out_) / (so * so)) * smoothstep(-0.02 * L, 0.05 * L, u) * (1.0 - smoothstep(0.45 * L, 0.75 * L, u));
         float sq = 0.15 * B + 0.3, uq = (u - 0.88 * L) / (0.1 * L);
@@ -33,17 +30,20 @@ float3 wkSeed(int i, float2 p) {
         // beta ~ 0.3 L / R = 0.15 turn, so the after body sweeps outward by beta (u - 0.3 L): the skid band is that wide
         float sk = 0.25 * B + 0.5 + min(0.15 * tf, 0.25) * max(u - 0.3 * L, 0.0);
         float skid = tf * sw * exp(-(out_ * out_) / (sk * sk)) * smoothstep(0.25 * L, 0.5 * L, u) * (1.0 - smoothstep(0.95 * L, 1.1 * L, u)) * outer;
-        float vw = v / (0.6 * B * (1.0 + pl));
-        float wash = sw * (1.0 + 0.8 * pl) * smoothstep(0.9 * L, 1.0 * L, u) * (1.0 - smoothstep(1.06 * L, 1.15 * L, u)) * exp(-vw * vw * vw * vw);
+        float vw = v / (0.35 * B * (1.0 + 0.5 * pl));   // v12: the propeller race ~ the beam wide (was 0.6 B (1 + pl): up to 2.4 B)
+        float wash = sw * (1.0 + 0.8 * pl) * smoothstep(0.9 * L, 1.0 * L, u) * (1.0 - smoothstep(1.06 * L, 1.15 * L, u)) * exp(-vw * vw);   // v12: Gaussian edge (the 4th power cut a hard rim into the history)
         // 18/12 (owner: "cow spots"): bow cushion, ridge and side move with the ship; kept 30 s they painted a filled band on both
         // sides. Long-lived (r) = the propeller wash, the stern quarter and the turn skid only; bow / ridge / side = breaking foam (g, 3 s)
-        float brk = saturate(max(thick, side)) * exp(-pow(max(out_ - 0.75 * B, 0.0) / (0.3 * B), 2.0));   // v8: bow wave foam within ~0.75 B of the side (no stain)
-        thick = saturate(max(0.5 * quarter, max(skid, wash)));
+        // v12 (render_replay B10.63: a carpet ~2.5 B wide from bow to stern): the history keeps only what stays where it was laid, the stem
+        // cushion and the white line at the hull side (within ~0.25 B). The bow-wave crest (ridge) moves outward with the ship: kept here 3 s
+        // it painted parallel stripes out to ~1 B that filled into a sheet; it is drawn per pixel from the ship (wkNearFoam roll) instead
+        float brk = saturate(max(cushion, side)) * exp(-pow(max(out_ - 0.15 * B, 0.0) / (0.12 * B), 2.0));
+        float thick = saturate(max(0.5 * quarter, max(skid, wash)));
         float slick = max(thick, saturate(wash * 1.2));
         // thin foam from the slope of the wake (only behind the bow and within 2.6 L), the near field + Kelvin of this ship
         // v8 (owner on B10.42: a beige stain much wider than the beam): only within 0.6 B of the hull side; the arms get their foam line
         // from wkArm (on the crest only), not from this slope test
-        float nearEnv = exp(-pow(max(out_ - 0.35 * B, 0.0) / (0.25 * B), 2.0));
+        float nearEnv = exp(-pow(max(out_ - 0.15 * B, 0.0) / (0.1 * B), 2.0));   // v12: within ~0.25 B (was 0.6 B)
         float thin = 0.0;
         [branch] if (u > 0.05 * L && V > 2.0) {
             float3 hs = wkShip(i, p, wkMap.z * 0.6);

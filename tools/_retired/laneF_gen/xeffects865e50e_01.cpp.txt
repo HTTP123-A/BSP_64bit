@@ -1,0 +1,60 @@
+// 873C80
+void EffectThunderStormInstance_Update(EffectThunderStormInstance* self, float x1, s32 arg2) {
+    PointEffect& pointEffect = argumentObject<PointEffect>(1);
+    Object_17 local{};
+    if (self->light != 0) {
+        const s32 light = self->light;
+        const s32 value_19FC = g_E188A8->field_19FC;
+        local.field_C = light;
+        local.field_C = bitsOf(pointEffect.field_0);
+        callVirtual(pointer<void>(light), 23, {value_19FC, local.field_C});
+    }
+    const s32 lightning = self->lightning;
+    if (lightning != 0) {
+        const s32 value_19FC2 = g_E188A8->field_19FC;
+        local.field_8 = lightning;
+        local.field_8 = bitsOf(pointEffect.field_0);
+        Vec3 place{};
+        if (exe::LightningStorm_Update(lightning, value_19FC2, local.field_8, &place)) {
+            Object_18 local2{};
+            local2.field_4 = 0.0f;
+            local2.field_8 = 0.0f;
+            local2.field_C = 0.0f;
+            local2.field_10 = 0.0f;
+            local2.field_18 = 0.0f;
+            local2.field_1C = 0.0f;
+            local2.field_20 = 0.0f;
+            local2.field_24 = 0.0f;
+            local2.field_2C = 0.0f;
+            local.field_C = 0;
+            local2.field_30 = place.x;
+            local.field_8 = 0;
+            local.field_4.address = addressOf(&local2);
+            auto* object_20 = g_E188A8.get();
+            local2.field_34 = place.y;
+            local2.field_0 = 1.0f;
+            local2.field_14 = 1.0f;
+            local2.field_28 = 1.0f;
+            local2.field_3C = 1.0f;
+            local2.field_38 = place.z;
+            const s32 value_19EC = object_20->field_19EC;
+            pointEffect.field_0 = floatOf(addressOf(&local));
+            local.table = 0u;
+            auto* child_19E0 = object_20->field_19E0.get();
+            if (child_19E0) {
+                local.table = addressOf(child_19E0);
+                hold(child_19E0);
+            }
+            exe::PointEffect_CreateFromMatrix(&pointEffect, value_19EC, local.table, local.field_4, local.field_8, local.field_C);
+            float x_0 = pointEffect.field_0;
+            if (bitsOf(x_0) != 0u) {
+                part<u8>(pointer<Object_17>(bitsOf(x_0))->field_8, 1) = 1;
+                x_0 = pointEffect.field_0;
+            }
+            if (bitsOf(x_0) != 0u && call<s32>(imported(kImport_InterlockedDecrement), 0, {s32(bitsOf(x_0)) + 4}) == 0) {
+                callVirtual(pointer<void>(bitsOf(x_0)), 0);
+            }
+        }
+    }
+}
+

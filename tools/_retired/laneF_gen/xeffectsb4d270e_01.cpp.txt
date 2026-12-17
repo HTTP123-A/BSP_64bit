@@ -1,0 +1,154 @@
+// B52860
+void PostEffectState_InitializeDust(PostEffectState* self) {
+    self->field_20 = 0.0f;
+    self->field_34 = 0;
+    self->field_38 = 0.0f;
+    auto* allocate2 = as<PostEffect24h>(allocate(36u));
+    String string{};
+    PostEffect24h* construct{};
+    u32 value{};
+    if (!allocate2) {
+        value = 0u;
+        construct = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string, kText_oldfilm_dust_mshd);
+        construct = exe::PostEffect24h_Construct(allocate2, &string, 2, 0);
+        value = 1u;
+    }
+    self->postEffect24h_68.address = addressOf(construct);
+    if (value & 1) string.destroy();
+    const s32 value_3C = self->field_3C;
+    exe::Material_SetTextureSlot(exe::PostEffect_GetMaterial(self->postEffect24h_68), 0, value_3C);
+    self->field_6C = 0.0f;
+    self->field_78 = 0;
+    self->field_A0 = 0.0f;
+    self->field_B4 = 0;
+    self->field_B8 = 0.0f;
+    self->field_8 = 0.0f;
+    self->field_C = 0.0f;
+    self->field_10 = 1.0f;
+    self->field_BC = 1;
+    self->field_C0 = 0.0f;
+    self->field_14 = 0.0f;
+    self->field_C4 = 0.0f;
+    self->field_C8 = 0.0f;
+}
+
+// B4E470
+// to polish: 12 places without a name
+PostEffect20h* PostEffect20h_Construct(PostEffect20h* self, Material* material, FrameTargets* frameTargets, Object_35* object) {
+    self->field_0 = kTable_LogicalTextureBase;
+    self->field_4 = 1;
+    self->field_0 = kTable_PostEffect20Owner;
+    self->camera_C.address = 0;
+    self->generatedModel_10.address = 0;
+    self->material_14.address = 0;
+    self->frameTargets_1C.address = addressOf(frameTargets);
+    auto* allocate2 = as<FrameTargets>(allocate(64u));
+    s32 construct{};
+    if (!allocate2) {
+        construct = 0;
+    }
+    else {
+        construct = exe::FrameTargets_Construct(allocate2);
+    }
+    self->field_8 = construct;
+    struct { String part; u8 rest[24]; } string_{};
+    String& string = string_.part;
+    string.construct(pointer<char>(kText_pf44uf42uf41_mvfm));
+    auto* result = callVirtual<Object_36*>(g_F8D394.get(), 14, {&string});
+    string.destroy();
+    auto* result2 = callVirtual<Object_37*>(g_F8D394.get(), 23, {4, 4096, result});
+    letGo(result);
+    auto* allocationContextEntry = exe::MeshObject_AllocationContextEntry();
+    Geometry* construct2{};
+    if (!allocationContextEntry) {
+        construct2 = nullptr;
+    }
+    else {
+        construct2 = exe::MeshObject_Construct(allocationContextEntry);
+    }
+    exe::Geometry_SetVertexStream(construct2, 0, result2);
+    letGo(result2);
+    auto* forEffectName = exe::Material_CreateForEffectName(material);
+    self->material_14.address = addressOf(forEffectName);
+    exe::Material_SetParameterOwner(forEffectName, self, 0);
+    auto* create = exe::DrawSection_Create();
+    create->threshold = 0;
+    create->adoptedSubstreams.address = addressOf(frameTargets);
+    create->actualFileTypeIds0109db58 = 0;
+    create->primitiveType = (frameTargets != pointer<FrameTargets>(0x3)) + 4;
+    create->depth = (frameTargets != pointer<FrameTargets>(0x3)) + 1;
+    exe::DrawSection_SetMaterial(create, self->material_14);
+    exe::DrawSection_RebuildVertexLayout(create, construct2);
+    exe::Geometry_AppendDrawSection(construct2, create);
+    auto* allocateCanonicalSlot = exe::NativeModelPool_AllocateCanonicalSlot();
+    u32 value{};
+    GeneratedModel* construct3{};
+    if (!allocateCanonicalSlot) {
+        value = 0u;
+        construct3 = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(advance(&string, 8), kText_PostEffectSysObj);
+        construct3 = exe::GeneratedModel_Construct(allocateCanonicalSlot, advance(&string, 8));
+        value = 1u;
+    }
+    self->generatedModel_10.address = addressOf(construct3);
+    if (value & 1) {
+        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(&string, 12));
+        value &= 0xFEu;
+        if (sizedStoragePool) {
+            const s32 value2 = at<s32>(&string, 8) + 1;
+            auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool, value2, 1);
+        }
+    }
+    exe::GeneratedModel_SetGeometry(self->generatedModel_10, 0, construct2, -1.0f, -1.0f);
+    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
+    Camera* construct4{};
+    if (!allocateStaticRawSlot) {
+        construct4 = nullptr;
+    }
+    else {
+        const s32 constructPrefixedHeader = exe::NativeString_ConstructPrefixedHeader(advance(&string, 16), kText_PostEffectSysCam, 0, material);
+        value = u8(value | 2);
+        construct4 = exe::Camera_Construct(allocateStaticRawSlot, constructPrefixedHeader);
+    }
+    self->camera_C.address = addressOf(construct4);
+    if (value & 2) advance(&string, 16)->destroy();
+    auto* allocate3 = as<Viewport>(allocate(52u));
+    Viewport* construct5{};
+    if (!allocate3) {
+        construct5 = nullptr;
+    }
+    else {
+        construct5 = exe::Viewport_Construct(allocate3);
+    }
+    if (object) {
+        const s32 result3 = callVirtual<s32>(object, 8);
+        const s32 result4 = callVirtual<s32>(object, 7);
+        at<s32>(&string, 28) = result3;
+        at<s32>(&string, 24) = result4;
+        exe::Viewport_SetDimensions(construct5, advance(&string, 24));
+    }
+    exe::Camera_SetViewport(self->camera_C, construct5);
+    if (construct5 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&construct5->users}) == 0) {
+        callVirtual(construct5, 0 /* InvokeDeletingDestructor */);
+    }
+    auto* allocate4 = as<PostEffectDrawRecord>(allocate(40u));
+    PostEffectDrawRecord* construct6{};
+    if (!allocate4) {
+        construct6 = nullptr;
+    }
+    else {
+        construct6 = exe::PostEffectDrawRecord_Construct(allocate4, 0, create, construct2, self->generatedModel_10, self->camera_C, 1.0f);
+    }
+    self->postEffectDrawRecord_18.address = addressOf(construct6);
+    const s32 global_CE2220 = g_CE2220;
+    if (call<s32>(u32(global_CE2220), 0, {&create->references}) == 0) callVirtual(create, 0 /* InvokeDeletingDestructor */);
+    if (call<s32>(u32(global_CE2220), 0, {&construct2->field_4}) == 0) callVirtual(construct2, 0);
+    return self;
+}
+

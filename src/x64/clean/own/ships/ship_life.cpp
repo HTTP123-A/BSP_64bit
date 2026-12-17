@@ -109,8 +109,13 @@ void sinkNow(Ship* ship, u32) {
 // The health is at its end: small hulls die at once, big ones may break in two
 void healthHasChanged(Ship* ship) {
     showDamage(ship);
-    if (ship->health > 0.0f) return;
-    if (ship->shipClass->mass < 100.0f) { send(ship, Message(154, ::game::exe::vtable::HealthChangedMessage), kToAll); return; }
+    if (!(ship->health <= 0.0f)) return;                                      // 827ABB comiss/jb: an unordered health is alive
+    if (ship->shipClass->mass < 100.0f) {                                   // 827ADC: the message is 20h bytes, its byte at +1C is 0
+        struct HealthChanged : Message { u8 unknown1C, unknown1D[3]; };
+        HealthChanged message{Message(154, ::game::exe::vtable::HealthChangedMessage), 0, {}};
+        send(ship, message, kToAll);
+        return;
+    }
     const auto* const body = reinterpret_cast<const UnitParts*>(ship->body.get());
     if (hasBreakPoints(body) && settings().breakUpChance > randomBetween(0.0f, 1.0f)) sendBreakUp(ship);
 }
@@ -156,6 +161,8 @@ bool landAt(Ship* ship, Unit* base) {
 // ---- one step of every unit with weapons. part = its second base class
 void stepUnit(u8* part, float seconds) {
     auto* const unit = reinterpret_cast<Ship*>(part - 0x310);
+    constexpr u32 kPartNumber = 536, kSlot = 92;                            // +218h of this part, slot 5Ch of the unit
+    if (*reinterpret_cast<const s32*>(part + kPartNumber) >= 0) vcall<void, kSlot>(unit, 9u);   // 953CC4: ? when the part number is set, that slot of the unit with 9
     stepOneself(unit, seconds);
     if (unit->lockedWeapons && !flagAt(unit, 0x61)) unit->lockedWeapons = 0;                          // ?
     if (unit->artilleryPause > 0.0f) unit->artilleryPause -= seconds;

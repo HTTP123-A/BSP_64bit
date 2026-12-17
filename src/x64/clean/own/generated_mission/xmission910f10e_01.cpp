@@ -1,6 +1,7 @@
 // xmission910f10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission910f10e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission910f10e {
@@ -330,20 +331,85 @@ void record_rotate(Object_27* self, s32 extra, Object_27* object, u32, u32) {
 }
 
 // 9462B0
-void spawn_member_pop_heap(Object_28* self, s32 extra, Object_29* object, s32 arg2, s32 arg3, char* to, SizedStoragePool* sizedStoragePool, s32 arg6, s32 arg7) {
-    Object_24& local = argumentObject<Object_24>(2);
-    object->field_0 = self->field_0;
-    auto* string = &self->field_4;
-    auto* string2 = &object->field_4;
-    string2->assign(*string);
-    const s32 value_C = self->field_C;
-    OnGameStack<IntStringIntRecord, 20> intStringIntRecord_;
-    IntStringIntRecord& intStringIntRecord = *intStringIntRecord_.get();
-    intStringIntRecord.field_10 = local.field_10;
-    object->field_C = value_C;
-    exe::IntStringIntRecord_CopyConstruct(&intStringIntRecord, &local);
-    exe::spawn_member_adjust_heap_placed(self, 0, extra - s32(addressOf(self)) >> 4, &intStringIntRecord);
-    local.field_4.destroy();
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_9462B0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg6 = memory<u32>(entry + 0x18), &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg1 = memory<u32>(entry + 4);
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word34 = memory<u32>(entry - 0x34);
+    word4 = 0xFFFFFFFFu;
+    eax = memory<u32>(x32::g_fs);
+    word8 = game::exe::fn::eh::spawn_member_pop_heap_009462b0;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ebx;
+    word14 = ebp;
+    word18 = esi;
+    word1C = edi;
+    ebp = edx;
+    esi = ecx;
+    ebx = arg1;
+    eax = memory<u32>(esi);
+    memory<u32>(ebx) = eax;
+    edi = esi + 4;
+    ebx += 4;
+    { const u32 left = ebx, right = edi, result = u32(left - right); zero = result == 0; }
+    word4 = 0;
+    if (zero) goto at94630B;
+    eax = memory<u32>(edi);
+    word20 = 1;
+    word24 = eax;
+    ecx = ebx;
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::spawn_member_pop_heap_009462b0 + 0x43);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto at94630B;
+    eax = memory<u32>(ebx);
+    ecx = memory<u32>(edi + 4);
+    edx = memory<u32>(ebx + 4);
+    word20 = eax;
+    word24 = ecx;
+    word28 = edx;
+    enter(c, entry - 0x28, game::exe::fn::other::memcpy, game::exe::fn::other::spawn_member_pop_heap_009462b0 + 0x58);  // _memcpy
+at94630B:
+    edx = arg6;
+    eax = memory<u32>(esi + 0xC);
+    ecx = arg1;
+    word20 = edx;
+    memory<u32>(ecx + 0xC) = eax;
+    eax = entry + 8;
+    ecx = (entry - 0x30);
+    arg1 = (entry - 0x30);
+    word34 = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_IntStringIntRecord_CopyConstruct_00660540, game::exe::fn::other::spawn_member_pop_heap_009462b0 + 0x7D);  // IntStringIntRecord_CopyConstruct_00660540
+    ebp -= esi;
+    ebp = u32(s32(ebp) >> 4);
+    word34 = ebp;
+    edx = 0;
+    ecx = esi;
+    enter(c, entry - 0x34, game::exe::fn::other::spawn_member_adjust_heap_00945ee0, game::exe::fn::other::spawn_member_pop_heap_009462b0 + 0x8C);  // spawn_member_adjust_heap_00945ee0
+    eax = arg4;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at946363;
+    ecx = arg3;
+    word20 = 1;
+    ecx += 1;
+    word24 = ecx;
+    word28 = eax;
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::spawn_member_pop_heap_009462b0 + 0xAC);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::spawn_member_pop_heap_009462b0 + 0xB3);  // SizedStoragePool_ReturnBlock
+at946363:
+    ecx = wordC;
+    edi = word1C;
+    esi = word18;
+    ebp = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = word10;
+    c.esp = entry + 0x20; return;
 }
 
 // 946480
@@ -376,7 +442,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::record_fill_00945cf0), "auto_mission", "record_fill", GAME_CDECL(record_fill)},
     {EXE_ROW(fn::other::record_swap_00945e00), "auto_mission", "record_swap", GAME_REGISTERS(record_swap)},
     {EXE_ROW(fn::other::record_rotate_009460b0), "auto_mission", "record_rotate", GAME_REGISTERS(record_rotate)},
-    {EXE_ROW(fn::other::spawn_member_pop_heap_009462b0), "auto_mission", "spawn_member_pop_heap", GAME_REGISTERS(spawn_member_pop_heap)},
+    {EXE_ROW(fn::other::spawn_member_pop_heap_009462b0), "auto_mission", "spawn_member_pop_heap", enter_9462B0},
     {EXE_ROW(fn::app::record_uninit_copy_00946480), "auto_mission", "record_uninit_copy", GAME_REGISTERS(record_uninit_copy)},
 };
 extern "C" const x32::Fn k3a_00911470 = GAME_MEMBER(function_911470); extern "C" void k3_00911470(x32::Cpu& c) { k3a_00911470(c); }   // K3 direct target
@@ -385,7 +451,7 @@ extern "C" const x32::Fn k3a_009444C0 = GAME_CDECL(spawn_member_copy_backward); 
 extern "C" const x32::Fn k3a_00945CF0 = GAME_CDECL(record_fill); extern "C" void k3_00945CF0(x32::Cpu& c) { k3a_00945CF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00945E00 = GAME_REGISTERS(record_swap); extern "C" void k3_00945E00(x32::Cpu& c) { k3a_00945E00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009460B0 = GAME_REGISTERS(record_rotate); extern "C" void k3_009460B0(x32::Cpu& c) { k3a_009460B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009462B0 = GAME_REGISTERS(spawn_member_pop_heap); extern "C" void k3_009462B0(x32::Cpu& c) { k3a_009462B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009462B0 = enter_9462B0; extern "C" void k3_009462B0(x32::Cpu& c) { k3a_009462B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00946480 = GAME_REGISTERS(record_uninit_copy); extern "C" void k3_00946480(x32::Cpu& c) { k3a_00946480(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

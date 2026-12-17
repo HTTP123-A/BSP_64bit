@@ -11,7 +11,7 @@ constexpr s32 kRoleGunner = 0x1FE;                                        // ?
 
 Widget* at(void* s, u32 offset) { return field<Ref<Widget>>(s, offset).get(); }
 template <bool ON, u32... OFFSETS> void showAll(void* s) { (show(at(s, OFFSETS), ON), ...); }
-template <u32... OFFSETS> void showAllAs(void* s, bool on) { (show(at(s, OFFSETS), on), ...); }
+template <u32... OFFSETS> void showAllAs(void* s, u32 on) { (callVirtual(at(s, OFFSETS), 13, {on}), ...); }   // 5BCA30 hands the whole argument word on (not 0/1)
 template <u32 OFFSET> bool isSet(const void* s) { return field<u8>(s, OFFSET) != 0; }
 template <u32 A, u32 B> s32 eitherSet(const void* s) { return isSet<A>(s) || isSet<B>(s); }
 void giveUpRole(void* unit) { if (unit) call(::game::exe::fn::message::sendRole, unit, {kRoleGunner, 0}); }

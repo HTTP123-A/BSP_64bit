@@ -59,7 +59,7 @@ void openRoles(Unit* unit, u32 roles, s32 who) {                             // 
     for (s32 i = 0; i < kRoles; ++i) {
         if (!(roles >> i & 1)) continue;
         unit->roleAvailable[i] = who;
-        if (who == kNobody && unit->roleOwner[i] != kNobody && unit->is(Kind::Networked)) send(unit, RoleNote(1 << i, unit->roleOwner[i], 0), kUsual);     // he must leave
+        if (unit->is(Kind::Networked) && unit->roleOwner[i] != kNobody && unit->roleAvailable[i] == kNobody) send(unit, RoleNote(1 << i, unit->roleOwner[i], 0), kUsual);     // 927D66: the kind is asked first; he must leave
     }
     if (who >= 0 && who < kPlayers) setSideAndNation(unit, theGame()->players[who]->side, unit->nation);
     rolesChanged(unit);

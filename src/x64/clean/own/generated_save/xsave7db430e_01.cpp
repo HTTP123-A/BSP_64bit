@@ -1,17 +1,67 @@
 // xsave7db430e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsave7db430e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsave7db430e {
 namespace {
 // 7DB430
-void PlaneFlightController_LoadFromArchive(PlaneFlightController* self, Object_2* object) {
-    callVirtual(object, 4, {0, s32(game::exe::var::rdata::rdata_D06864), 5, &self->field_18});
-    callVirtual(object, 4, {0, kText_Om, 5, &self->field_24});
-    callVirtual(object, 4, {0, kText_Turbo, 3, &self->field_4});
-    exe::PlaneFlightController_RefreshBodyFrame(self);
-    exe::PlaneFlightController_BodyToWorldVelocity(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_7DB430(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    push(c, esi);
+    push(c, edi);
+    edi = memory<u32>(esp + 0xC);
+    esi = ecx;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 5;
+    ecx = esi + 0x18;
+    memory<u32>(eax + 4) = ecx;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::rdata::rdata_D06864;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx + 0x10);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x34);
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 5;
+    ecx = esi + 0x24;
+    memory<u32>(eax + 4) = ecx;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::Om;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx + 0x10);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x60);
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 3;
+    ecx = esi + 4;
+    memory<u32>(eax + 4) = ecx;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::Turbo;  // "Turbo"
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx + 0x10);
+    ecx = edi;
+    enter(c, esp, eax, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x8C);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::planes::refreshLocal, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x93);  // PlaneFlightController_RefreshBodyFrame
+    ecx = esi;
+    enter(c, esp, game::exe::fn::planes::toWorldVelocity, game::exe::fn::render::BSP_PlaneFlightController_LoadFromArchive + 0x9A);  // PlaneFlightController_BodyToWorldVelocity
+    edi = pop(c);
+    esi = pop(c);
+    c.esp = esp + 8; return;
 }
 
 // 7DE880
@@ -142,7 +192,7 @@ void PlaneStateBlock_LoadFromArchive(PlaneStateBlock* self, s32 arg1, s32 arg2, 
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::render::BSP_PlaneFlightController_LoadFromArchive), "auto_save", "PlaneFlightController_LoadFromArchive", GAME_MEMBER(PlaneFlightController_LoadFromArchive)},
+    {EXE_ROW(fn::render::BSP_PlaneFlightController_LoadFromArchive), "auto_save", "PlaneFlightController_LoadFromArchive", enter_7DB430},
     {EXE_ROW(fn::models::BSP_ActuatorChannel_LoadFromArchive), "auto_save", "ActuatorChannel_LoadFromArchive", GAME_MEMBER(ActuatorChannel_LoadFromArchive)},
     {EXE_ROW(fn::models::BSP_ActuatorChannel_SaveToArchive), "auto_save", "ActuatorChannel_SaveToArchive", GAME_MEMBER(ActuatorChannel_SaveToArchive)},
     {EXE_ROW(fn::models::BSP_ActuatorBlock_LoadFromArchive), "auto_save", "ActuatorBlock_LoadFromArchive", GAME_MEMBER(ActuatorBlock_LoadFromArchive)},

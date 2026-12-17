@@ -106,6 +106,19 @@ inline void composeAffine(Matrix& out, const Matrix& local, const Matrix& parent
     result.r[3] = _mm_or_ps(place, _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f));
     store(out, result);
 }
+// as the exe (B6D4D0) where the sum is zero or below the float range: there the x87's wide exponent counts.
+// row i: (l[i][0] p[0][j] + l[i][1] p[1][j]) + l[i][2] p[2][j], the place row + p[3][j]; Bits24 = the precision of the thread
+template <bool Bits24> void composeAffineLikeX87(Matrix& out, const Matrix& local, const Matrix& parent) {
+    const auto r = [](double x) { return Bits24 ? roundTo24Bits(x) : x; };
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 3; ++j) {
+            if (!(std::fabs(out.row[i][j]) < 1.17549435e-38f)) continue;
+            double sum = r(r(static_cast<double>(local.row[i][0]) * parent.row[0][j]) + r(static_cast<double>(local.row[i][1]) * parent.row[1][j]));
+            sum = r(sum + r(static_cast<double>(local.row[i][2]) * parent.row[2][j]));
+            if (i == 3) sum = r(sum + parent.row[3][j]);
+            out.row[i][j] = static_cast<float>(sum);
+        }
+}
 inline float longestRowSquared(const Matrix& m) {
     float longest = 0.0f;
     for (int i = 0; i < 3; ++i) {
@@ -128,11 +141,13 @@ inline Sphere transformSphere(const Sphere& from, const Matrix& m) {
 }
 
 // ---- nodes
-inline void refreshWorld(Node& node) {
+inline void refreshWorld(Node& node, bool bits24 = false) {              // bits24: the precision of the thread (the exe's B6DB70 uses B6D4D0)
     if (node.flags & kWorldReady) return;
     if (node.parent) {
-        refreshWorld(*node.parent.get());
+        refreshWorld(*node.parent.get(), bits24);
         composeAffine(node.world, node.local, node.parent->world);
+        if (bits24) composeAffineLikeX87<true>(node.world, node.local, node.parent->world);
+        else composeAffineLikeX87<false>(node.world, node.local, node.parent->world);
     } else {
         store(node.world, load(node.local));
     }

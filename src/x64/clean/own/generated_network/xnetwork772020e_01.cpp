@@ -1,6 +1,7 @@
 // xnetwork772020e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork772020e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork772020e {
@@ -77,19 +78,40 @@ void Session_SendChat(Session* self, Object_3* object, s32 arg2, s32 arg3, float
 }
 
 // 7722E0
-void Session_ReceiveChat(Session* self, SessionMessage* sessionMessage, u32) {
-    if (self->role == 1) {
-        exe::Session_HostRelayChat(self, sessionMessage);
-        return;
-    }
-    auto* menuManager = g_E198B4.get();
-    if (!menuManager) return;
-    const s32 value_38 = sessionMessage->field_38;
-    auto* p = &sessionMessage->field_28;
-    const s32 value_24 = sessionMessage->field_24;
-    const s32 entries = sessionMessage->entries;
-    auto* object = &sessionMessage->name;
-    exe::MultiChatScreen_AddMessageUnlessMuted(menuManager->multiChatScreen_54, object, entries, value_24, p, &sessionMessage->field_30, value_38, sessionMessage->field_3C);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_7722E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    if (memory<u32>(ecx + 0xF4) != 1) goto at7722F6;
+    eax = arg1;
+    word4 = eax;
+    enter(c, entry - 4, game::exe::fn::network::BSP_Session_HostRelayChat, game::exe::fn::network::BSP_Session_ReceiveChat + 0x13);  // Session_HostRelayChat
+    c.esp = entry + 0xC; return;
+at7722F6:
+    ecx = memory<u32>(game::exe::var::menus::network);
+    if (ecx == 0) goto at772328;
+    eax = arg1;
+    edx = memory<u32>(eax + 0x3C);
+    ecx = memory<u32>(ecx + 0x54);
+    word4 = edx;
+    edx = memory<u32>(eax + 0x38);
+    word8 = edx;
+    edx = eax + 0x30;
+    wordC = edx;
+    edx = eax + 0x28;
+    word10 = edx;
+    edx = memory<u32>(eax + 0x24);
+    word14 = edx;
+    edx = memory<u32>(eax + 0x20);
+    word18 = edx;
+    eax += 0x18u;
+    word1C = eax;
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_MultiChatScreen_AddMessageUnlessMuted, game::exe::fn::network::BSP_Session_ReceiveChat + 0x48);  // MultiChatScreen_AddMessageUnlessMuted
+at772328:
+    c.esp = entry + 0xC; return;
 }
 
 // 772330
@@ -283,7 +305,7 @@ void enter_7724A0(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ReceiveScene
 x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_Session_HostRelayChat), "auto_network", "Session_HostRelayChat", GAME_MEMBER(Session_HostRelayChat)},
     {EXE_ROW(fn::network::BSP_Session_SendChat), "auto_network", "Session_SendChat", GAME_MEMBER(Session_SendChat)},
-    {EXE_ROW(fn::network::BSP_Session_ReceiveChat), "auto_network", "Session_ReceiveChat", GAME_MEMBER(Session_ReceiveChat)},
+    {EXE_ROW(fn::network::BSP_Session_ReceiveChat), "auto_network", "Session_ReceiveChat", enter_7722E0},
     {s32(game::exe::fn::network::BSP_Session_SendToPlayerSlot), "auto_network", "Session_SendToPlayerSlot", enter_772330},
     {EXE_ROW(fn::network::BSP_Session_BroadcastSceneIndex), "auto_network", "Session_BroadcastSceneIndex", GAME_MEMBER(Session_BroadcastSceneIndex)},
     {EXE_ROW(fn::network::BSP_Session_BroadcastSubScene), "auto_network", "Session_BroadcastSubScene", GAME_MEMBER(Session_BroadcastSubScene)},
@@ -296,7 +318,7 @@ x32::Rep rows[] = {
 };
 extern "C" const x32::Fn k3a_00772020 = GAME_MEMBER(Session_HostRelayChat); extern "C" void k3_00772020(x32::Cpu& c) { k3a_00772020(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772170 = GAME_MEMBER(Session_SendChat); extern "C" void k3_00772170(x32::Cpu& c) { k3a_00772170(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007722E0 = GAME_MEMBER(Session_ReceiveChat); extern "C" void k3_007722E0(x32::Cpu& c) { k3a_007722E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_007722E0 = enter_7722E0; extern "C" void k3_007722E0(x32::Cpu& c) { k3a_007722E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772390 = GAME_MEMBER(Session_BroadcastSceneIndex); extern "C" void k3_00772390(x32::Cpu& c) { k3a_00772390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772430 = GAME_MEMBER(Session_BroadcastSubScene); extern "C" void k3_00772430(x32::Cpu& c) { k3a_00772430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00772710 = GAME_MEMBER(Session_ClientCheckSceneLoad); extern "C" void k3_00772710(x32::Cpu& c) { k3a_00772710(c); }   // K3 direct target

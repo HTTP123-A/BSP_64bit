@@ -363,11 +363,6 @@ Object_29* luaS_newudata(Object_28* self, s32 extra, s32 arg1) {
     return result;
 }
 
-// A8FDC0
-s32 ShadowTarget_GetField1C(ShadowTarget* self) {
-    return self->field_1C;
-}
-
 // BDEE60
 // to polish: 4 places without a name
 VfsMountRecord* VfsMountRecord_CopyForNode(VfsMountRecord* self, s32* to) {
@@ -411,7 +406,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::fn_96B510), "lanec_script", "function_96B510", GAME_STDCALL(function_96B510)},
     {EXE_ROW(fn::menu::revertVideoCall), "lanec_script", "function_A4D46A", GAME_STDCALL(function_A4D46A)},
     {EXE_ROW(fn::script::luaS_newudata), "lanec_script", "luaS_newudata", GAME_REGISTERS(luaS_newudata)},
-    {EXE_ROW(fn::render::BSP_ShadowTarget_GetField1C), "lanec_script", "ShadowTarget_GetField1C", GAME_MEMBER(ShadowTarget_GetField1C)},
     {EXE_ROW(fn::script::VfsMountRecord_CopyForNode), "lanec_script", "VfsMountRecord_CopyForNode", GAME_MEMBER(VfsMountRecord_CopyForNode)},
     {EXE_ROW(fn::script::PcStorage_StateIsZeroOrOne), "lanec_script", "PcStorage_StateIsZeroOrOne", GAME_MEMBER(PcStorage_StateIsZeroOrOne)},
 };
@@ -429,7 +423,6 @@ extern "C" const x32::Fn k3a_0082BAC0 = GAME_CDECL(function_82BAC0); extern "C" 
 extern "C" const x32::Fn k3a_0082E700 = GAME_CDECL(STL_CopyTrafficRecords); extern "C" void k3_0082E700(x32::Cpu& c) { k3a_0082E700(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0082EAB0 = GAME_CDECL(STL_UncheckedCopyTrafficRecords); extern "C" void k3_0082EAB0(x32::Cpu& c) { k3a_0082EAB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0096B510 = GAME_STDCALL(function_96B510); extern "C" void k3_0096B510(x32::Cpu& c) { k3a_0096B510(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A8FDC0 = GAME_MEMBER(ShadowTarget_GetField1C); extern "C" void k3_00A8FDC0(x32::Cpu& c) { k3a_00A8FDC0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

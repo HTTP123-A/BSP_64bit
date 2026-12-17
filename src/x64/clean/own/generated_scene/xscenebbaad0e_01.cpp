@@ -1,6 +1,7 @@
 // xscenebbaad0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebbaad0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebbaad0e {
@@ -161,73 +162,188 @@ void function_BBB2B0(Object_4* self, u32, String* string, u32 arg3, s32 arg4) {
 }
 
 // BBB890
-void MsarProvider_ReadToc(MsarProvider* self) {
-    struct { Object_10 part; u8 rest[8]; } local2_{};
-    Object_10& local2 = local2_.part;
-    exe::MsarProvider_ReadHeader(self, &local2);
-    const s32 value = local2.field_8 + 4;
-    s32 new_ = exe::operator_new(value);
-    auto* child_14 = self->field_14.get();
-    MpakCursor mpakCursor{};
-    mpakCursor.field_C = new_;
-    callVirtual(child_14, 9, {new_, value, 0});
-    Object_12* child_4 = pointer<Object_12>(new_ - 0xd64234);
-    Object_13* object = pointer<Object_13>(new_ + 4);
-    mpakCursor.field_4.address = addressOf(child_4);
-    Object_19* object2 = nullptr;
-    while (child_4->items_D64234[s32(addressOf(object2))] == s8(object2->field_D64234)) {
-        object2 = advance(object2, 1);
-        if (s32(addressOf(object2)) >= 4) break;
-        child_4 = mpakCursor.field_4.get();
-    }
-    Object_12* object3 = pointer<Object_12>(u16(u16(object->field_1 * 256) + object->field_0));
-    auto* child_0 = as<Object_14>(object->items_2);
-    Object_9 local{};
-    struct { String part; u8 rest[16]; } string_{};
-    String& string = string_.part;
-    if (s32(addressOf(object3)) > 0) {
-        mpakCursor.field_8.address = addressOf(&self->field_18);
-        mpakCursor.field_4.address = addressOf(object3);
-        u32 value2{};
-        for (;;) {
-            auto* object4 = as<Object_15>(child_0->items_2);
-            const s32 value3 = (object4->field_3 * 256 + object4->field_2) * 256;
-            const s32 value4 = (value3 + object4->field_1) * 256 + object4->field_0 + local2.field_8 + 16;
-            auto* object5 = as<Object_16>(object4->items_4);
-            const s32 value5 = (object5->field_3 * 256 + object5->field_2) * 256;
-            auto* object6 = as<Object_17>(object5->items_4);
-            const s32 value6 = (value5 + object5->field_1) * 256 + object5->field_0;
-            const s32 value7 = (object6->field_3 * 256 + object6->field_2) * 256;
-            auto* object7 = &object6->field_4;
-            const s32 value8 = (value7 + object6->field_1) * 256 + object6->field_0;
-            const s32 value_0 = object7->field_0;
-            mpakCursor.field_0.address = addressOf(advance(object7, 1));
-            value2 = (value2 & 0xFFFFFFu) | (value_0 != 0) * 0x1000000;
-            exe::MpakCursor_ReadString(&mpakCursor, &local);
-            string.length = 0;
-            string.characters.address = 0;
-            const s32 value_02 = local.field_0;
-            exe::NativeString_Resize(&string, value_02, 1);
-            if (value_02 != 0) std::memcpy(string.characters.get(), pointer<void>(local.field_4), u32(string.length));
-            at<s32>(&string, 8) = value8;
-            at<s32>(&string, 12) = value6;
-            at<u8>(&string, 16) = u8(value2 >> 24);
-            at<s32>(&string, 20) = value4;
-            exe::function_BBB7E0(mpakCursor.field_8, &string);
-            string.destroy();
-            const s32 value_4 = local.field_4;
-            if (value_4 != 0) {
-                auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-                exe::SizedStoragePool_ReturnBlock(singleton, singleton, value_4, value_02 + 1, 1);
-            }
-            auto* child_42 = mpakCursor.field_4.get();
-            mpakCursor.field_4.address = addressOf(advance(child_42, -1));
-            if (child_42 == pointer<Object_12>(0x1)) break;
-            child_0 = mpakCursor.field_0.get();
-        }
-        new_ = mpakCursor.field_C;
-    }
-    exe::free(new_);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_BBB890(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::BSP_MsarProvider_ReadToc);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x48u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    eax = esp + 0x2C;
+    push(c, eax);
+    ebx = ecx;
+    enter(c, esp, game::exe::fn::other::BSP_MsarProvider_ReadHeader, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x28);  // MsarProvider_ReadHeader
+    edi = memory<u32>(esp + 0x34);
+    edi += 4;
+    push(c, edi);
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x35);  // operator_new
+    ecx = memory<u32>(ebx + 0x14);
+    edx = memory<u32>(ecx);
+    esp += 4;
+    ebp = 0;
+    push(c, ebp);
+    esi = eax;
+    eax = memory<u32>(edx + 0x24);
+    push(c, edi);
+    push(c, esi);
+    memory<u32>(esp + 0x2C) = esi;
+    enter(c, esp, eax, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x4D);
+    edx = esi;
+    ecx = 0;
+    edx -= game::exe::var::text::TOC;  // "TOC"
+    eax = esi + 4;
+    memory<u32>(esp + 0x18) = edx;
+    goto atBBB8F4;
+atBBB8F0:
+    edx = memory<u32>(esp + 0x18);
+atBBB8F4:
+    edx = memory<u8>(edx + ecx + game::exe::var::text::TOC);
+    edi = u32(s32(s8(memory<u8>(ecx + game::exe::var::text::TOC))));
+    if (edx != edi) goto atBBB90F;
+    ecx += 1;
+    if (s32(ecx) < 4) goto atBBB8F0;
+atBBB90F:
+    edx = eax;
+    ecx = memory<u8>(edx + 1);
+    edx = memory<u8>(edx);
+    ecx = ecx << 8;
+    ecx += edx;
+    ecx = u16(ecx);
+    eax += 2;
+    if (s32(ecx) <= s32(ebp)) goto atBBBA8D;
+    ebx += 0x18u;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x18) = ecx;
+    goto atBBB946;
+atBBB940:
+    eax = memory<u32>(esp + 0x14);
+    ebp = 0;
+atBBB946:
+    eax += 2;
+    edx = eax;
+    ecx = memory<u8>(edx + 3);
+    esi = memory<u8>(edx + 2);
+    ecx = ecx << 8;
+    ecx += esi;
+    esi = memory<u8>(edx + 1);
+    edx = memory<u8>(edx);
+    ecx = ecx << 8;
+    ecx += esi;
+    ecx = ecx << 8;
+    ecx += edx;
+    edx = memory<u32>(esp + 0x34);
+    ebx = ecx + edx + 0x10;
+    eax += 4;
+    ecx = eax;
+    esi = memory<u8>(ecx + 3);
+    edx = memory<u8>(ecx + 2);
+    esi = esi << 8;
+    esi += edx;
+    edx = memory<u8>(ecx + 1);
+    ecx = memory<u8>(ecx);
+    esi = esi << 8;
+    esi += edx;
+    eax += 4;
+    esi = esi << 8;
+    esi += ecx;
+    ecx = eax;
+    edi = memory<u8>(ecx + 3);
+    edx = memory<u8>(ecx + 2);
+    edi = edi << 8;
+    edi += edx;
+    edx = memory<u8>(ecx + 1);
+    ecx = memory<u8>(ecx);
+    edi = edi << 8;
+    edi += edx;
+    eax += 4;
+    edi = edi << 8;
+    edi += ecx;
+    ecx = eax;
+    eax += 1;
+    { const u8 left = memory<u8>(ecx), right = 0, result = u8(left - right); zero = result == 0; }
+    edx = esp + 0x24;
+    push(c, edx);
+    ecx = esp + 0x18;
+    memory<u32>(esp + 0x18) = eax;
+    memory<u8>(esp + 0x17) = u8((!zero) ? 1 : 0);
+    enter(c, esp, game::exe::fn::files::BSP_MpakCursor_ReadString, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x149);  // MpakCursor_ReadString
+    memory<u32>(esp + 0x60) = ebp;
+    memory<u32>(esp + 0x40) = ebp;
+    memory<u32>(esp + 0x44) = ebp;
+    ebp = memory<u32>(esp + 0x24);
+    push(c, 1);
+    push(c, ebp);
+    ecx = esp + 0x48;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x165);  // NativeString_Resize
+    if (ebp == 0) goto atBBBA10;
+    eax = memory<u32>(esp + 0x40);
+    ecx = memory<u32>(esp + 0x28);
+    edx = memory<u32>(esp + 0x44);
+    push(c, eax);
+    push(c, ecx);
+    push(c, edx);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x17D);  // _memcpy
+    esp += 0xCu;
+atBBBA10:
+    setLow(eax, memory<u8>(esp + 0x13));
+    memory<u32>(esp + 0x48) = edi;
+    memory<u32>(esp + 0x4C) = esi;
+    memory<u8>(esp + 0x50) = u8(u8(eax));
+    memory<u32>(esp + 0x54) = ebx;
+    ecx = esp + 0x40;
+    push(c, ecx);
+    ecx = memory<u32>(esp + 0x20);
+    memory<u8>(esp + 0x64) = u8(1);
+    enter(c, esp, game::exe::fn::other::fn_BBB7E0, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x1A7);
+    ecx = memory<u32>(esp + 0x44);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    memory<u8>(esp + 0x60) = u8(0);
+    if (zero) goto atBBBA5B;
+    eax = memory<u32>(esp + 0x40);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x1C4);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x1CB);  // SizedStoragePool_ReturnBlock
+atBBBA5B:
+    eax = memory<u32>(esp + 0x28);
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(esp + 0x60) = 0xFFFFFFFFu;
+    if (zero) goto atBBBA7E;
+    push(c, 1);
+    ebp += 1;
+    push(c, ebp);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x1E7);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x1EE);  // SizedStoragePool_ReturnBlock
+atBBBA7E:
+    { const u32 left = memory<u32>(esp + 0x18), right = 1, result = u32(left - right); memory<u32>(esp + 0x18) = result; zero = result == 0; }
+    if (!zero) goto atBBB940;
+    esi = memory<u32>(esp + 0x20);
+atBBBA8D:
+    push(c, esi);
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::other::BSP_MsarProvider_ReadToc + 0x203);  // _free
+    ecx = memory<u32>(esp + 0x5C);
+    esp += 4;
+    edi = pop(c);
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x54u;
+    c.esp = esp + 4; return;
 }
 
 // BBBDD0
@@ -382,7 +498,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_BBAF40), "auto_scene", "function_BBAF40", GAME_REGISTERS(function_BBAF40)},
     {EXE_ROW(fn::scene::fn_BBB170), "auto_scene", "function_BBB170", GAME_MEMBER(function_BBB170)},
     {EXE_ROW(fn::scene::function_BBB2B0), "auto_scene", "function_BBB2B0", GAME_MEMBER(function_BBB2B0)},
-    {EXE_ROW(fn::other::BSP_MsarProvider_ReadToc), "auto_scene", "MsarProvider_ReadToc", GAME_MEMBER(MsarProvider_ReadToc)},
+    {EXE_ROW(fn::other::BSP_MsarProvider_ReadToc), "auto_scene", "MsarProvider_ReadToc", enter_BBB890},
     {EXE_ROW(fn::scene::RawInflateStream_GetLength), "auto_scene", "RawInflateStream_GetLength", GAME_MEMBER(RawInflateStream_GetLength)},
     {EXE_ROW(fn::files::BSP_RawInflateStream_ResetDecoderAndCounters), "auto_scene", "RawInflateStream_ResetDecoderAndCounters", GAME_MEMBER(RawInflateStream_ResetDecoderAndCounters)},
     {EXE_ROW(fn::scene::RawInflateStream_GetPosition), "auto_scene", "RawInflateStream_GetPosition", GAME_MEMBER(RawInflateStream_GetPosition)},

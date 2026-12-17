@@ -64,11 +64,6 @@ HudMovieCamera* function_79A370(HudMovieCamera* self, u32 arg1) {
     return hudMovieCamera;
 }
 
-// 7AB9F0
-s32 Paratrooper_GetTypeName() {
-    return kText_Paratrooper;
-}
-
 // 7B05E0
 float function_7B05E0(Object_7* self, s32 index) {
     return self->field_8.get()[index]->field_18;
@@ -100,7 +95,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::function_79A350), "auto_mixed", "function_79A350", GAME_MEMBER(function_79A350)},
     {EXE_ROW(fn::mixed::function_79A360), "auto_mixed", "function_79A360", GAME_MEMBER(function_79A360)},
     {EXE_ROW(fn::mixed::function_79A370), "auto_mixed", "function_79A370", GAME_MEMBER(function_79A370)},
-    {EXE_ROW(fn::mixed::Paratrooper_GetTypeName), "auto_mixed", "Paratrooper_GetTypeName", GAME_STDCALL(Paratrooper_GetTypeName)},
     {EXE_ROW(fn::shared::fn_7B05E0), "auto_mixed", "function_7B05E0", GAME_MEMBER(function_7B05E0)},
     {EXE_ROW(fn::mixed::function_7B32F0), "auto_mixed", "function_7B32F0", GAME_MEMBER(function_7B32F0)},
 };

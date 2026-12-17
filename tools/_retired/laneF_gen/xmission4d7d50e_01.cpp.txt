@@ -1,0 +1,167 @@
+// 4D80D0
+// to polish: 8 places without a name, block left with break, long
+void Game_UpdateMultiplayerInterface(Game* self) {
+    auto* object_10 = g_F8A2FC.get();
+    if (object_10) callVirtual(object_10, 3, {self->frameTime});
+    auto* multiMenu = g_E198B4.get();
+    if (multiMenu) exe::MultiMenu_UpdateOnlineInterface(multiMenu);
+    auto* session = &self->session;
+    Object_9 local{};
+    local.session_4.address = addressOf(session);
+    exe::function_76A750();
+    const s32 sessionMode = self->sessionMode;
+    if (sessionMode == 0) {
+        g_F1B038.address = 0;
+        return;
+    }
+    struct { String part; u8 rest[4]; } string_{};
+    String& string = string_.part;
+    String string2{};
+    struct { String part; u8 rest[4]; } string3_{};
+    String& string3 = string3_.part;
+    do {
+        const s32 value_624 = self->field_624;
+        if (value_624 != 1 && value_624 != 2) {
+            if (sessionMode == 2 && exe::Session_IsClientStage3Or4(session) && value_624 == 0 && self->field_610 == 0) {
+                const s32 state = self->state;
+                const bool yes = self->field_207C->field_9C == 3;
+                part<u8>(local.field_0, 0) = yes;
+                if (state != 13 && state != 12) {
+                    exe::MultiMenu_LeaveToMainInterface(g_E198B4);
+                    if (g_F1B038.get() != pointer<MenuPromptScreen>(0x2)) {
+                        exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 27);
+                        MultiErrorScreen* multiErrorScreen_50{};
+                        s32 value{};
+                        if (!yes) {
+                            if (g_F8ABE8->field_128 == 0) {
+                                auto* object_102 = g_F8A2FC.get();
+                                if (object_102 && !callVirtual<bool>(object_102, 103) && !callVirtual<bool>(g_F8A2FC.get(), 16)) {
+                                    multiErrorScreen_50 = g_E198B4->multiErrorScreen_50.get();
+                                    value = 1;
+                                }
+                                else {
+                                    multiErrorScreen_50 = g_E198B4->multiErrorScreen_50.get();
+                                    value = 2;
+                                }
+                            }
+                            else {
+                                multiErrorScreen_50 = g_E198B4->multiErrorScreen_50.get();
+                                value = 6;
+                            }
+                        }
+                        else {
+                            multiErrorScreen_50 = g_E198B4->multiErrorScreen_50.get();
+                            value = 3;
+                        }
+                        exe::MultiErrorScreen_SetErrorCode(multiErrorScreen_50, value);
+                    }
+                    g_F1B038.address = 0;
+                    exe::MultiplayerInterface_ApplyPendingSize(g_E198B4);
+                }
+                else {
+                    auto* menuPromptScreen = g_F1B038.get();
+                    if (!menuPromptScreen) {
+                        exe::Game_ShowSessionLostMessage(self, local.field_0);
+                    }
+                    else if (menuPromptScreen != pointer<MenuPromptScreen>(0x1)) {
+                        exe::function_4254B0(menuPromptScreen, kText_GGame_MultiInterfaceUpdate_SCENE_TERM);
+                        local.field_0 = 16;
+                        exe::Game_EnqueueStateRequest(advance(self, 1496), &local);
+                    }
+                }
+            }
+        }
+        else if (self->field_610 == 0) {
+            const s32 state2 = self->state;
+            if (state2 != 13 && state2 != 12) {
+                exe::MultiMenu_LeaveToMainInterface(g_E198B4);
+                if (g_F1B038.get() != pointer<MenuPromptScreen>(0x2)) {
+                    exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 27);
+                    exe::MultiErrorScreen_SetErrorCode(g_E198B4->multiErrorScreen_50, 7);
+                }
+                g_F1B038.address = 0;
+                exe::MultiplayerInterface_ApplyPendingSize(g_E198B4);
+            }
+            else {
+                auto* menuPromptScreen2 = g_F1B038.get();
+                if (!menuPromptScreen2) {
+                    if (sessionMode == 2) {
+                        String* string4{};
+                        if (value_624 == 1) {
+                            exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
+                            exe::NativeString_Assign(&string2, kText_FE_multi_terminated_client);
+                            at<s32>(&string, 8) = value_624;
+                            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
+                            auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
+                            exe::MenuPromptScreen_Raise(singleton, 2, &string2, 2, kFunction_PromptResult_LeaveSession_, 0, &string3, 0, 0, string.length, string.characters, at<s32>(&string, 8));
+                            exe::NativeString_DestroyStorage(&string2);
+                            string4 = &string3;
+                        }
+                        else {
+                            exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
+                            exe::NativeString_Assign(&string3, kText_ingame_multi_gameclosed_xbox);
+                            at<s32>(&string, 8) = 1;
+                            exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
+                            auto* singleton2 = exe::MenuPromptScreen_GetSingleton(0);
+                            exe::MenuPromptScreen_Raise(singleton2, 2, &string3, 2, kFunction_PromptResult_LeaveSession_, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
+                            exe::NativeString_DestroyStorage(&string3);
+                            string4 = &string2;
+                        }
+                        exe::NativeString_DestroyStorage(string4);
+                        self->field_608 = 1;
+                        exe::Game_SetCinematicMode(self, 1, 0, 1);
+                        auto* object_15 = g_E19698.get();
+                        if (object_15) object_15->field_4 = 0;
+                    }
+                    else {
+                        if (state2 != 13) break;
+                        exe::MenuPromptScreen_GetSingleton(menuPromptScreen2)->field_288 = 1;
+                        exe::NativeString_Assign(&string2, s32(game::exe::var::strings::empty));
+                        exe::NativeString_Assign(&string3, kText_FE_multi_terminated);
+                        at<s32>(&string, 8) = 1;
+                        exe::NativeString_Assign(&string, s32(game::exe::var::strings::empty));
+                        auto* singleton3 = exe::MenuPromptScreen_GetSingleton(0);
+                        exe::MenuPromptScreen_Raise(singleton3, 2, &string3, 2, kFunction_PromptResult_LeaveSession_, 0, &string2, 0, 0, string.length, string.characters, at<s32>(&string, 8));
+                        exe::NativeString_DestroyStorage(&string3);
+                        exe::NativeString_DestroyStorage(&string2);
+                    }
+                }
+                else {
+                    if (menuPromptScreen2 == pointer<MenuPromptScreen>(0x1)) break;
+                    exe::function_4254B0(state2, kText_GGame_MultiInterfaceUpdate_SCENE_AUTO_TE);
+                    local.field_0 = 16;
+                    exe::Game_EnqueueStateRequest(advance(self, 1496), &local);
+                }
+            }
+            self->field_624 = 3;
+        }
+    } while (false);
+    if (self->state == 13) {
+        bool leave{};
+        do {
+            auto* object_16 = g_E188A8.get();
+            leave = false;
+            s32 value_614{};
+            if (object_16->field_61C == 0) {
+                value_614 = object_16->field_614;
+                if (object_16->field_1FE4 == 0 && value_614 != 9 && value_614 != 8) break;
+            }
+            else {
+                value_614 = object_16->field_614;
+            }
+            if (value_614 == 4 || value_614 == 5 || value_614 == 6 || value_614 == 7) {
+                exe::Game_UpdatePlayerSlotUnitFlags(self);
+                leave = true;
+            }
+        } while (false);
+        if (!leave && !exe::function_6529E0(g_E198C4->field_BC)) exe::Game_UpdatePlayerSlotUnitFlags(self);
+        auto* object = self->players[s32(self->players[8].address)].get();
+        if (s16(object->field_10) > 0 && object->field_18 == 0) {
+            g_E19698->field_4 = 0;
+            self->players[s32(self->players[8].address)]->field_18 = 1;
+        }
+    }
+    const s32 state3 = self->state;
+    if (state3 == 12 || state3 == 13 || state3 == 18) exe::Session_BroadcastQueuedMessages(local.session_4);
+}
+

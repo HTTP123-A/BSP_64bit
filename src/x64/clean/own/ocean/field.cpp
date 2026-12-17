@@ -115,6 +115,39 @@ void writeRing(const Ring& ring, RingPoint* points) {
     for (int i = 0; i < 3; ++i) points[i] = {ring.place + corners[i], ring.place, ring.radius, ring.bornAt, strength, ring.speed};
 }
 
+// ---- where a line meets the waves (a shell or a depth charge that falls in): the line is halved until its piece is at most 1 m long.
+// The two ends come by value; the exe works on them where they lie on the stack. The heights are asked at (x, y) of the middle, not
+// (x, z): kept as the exe does it.
+struct WaterOfWorld { u8 unknown00[0xA8]; Ref<WaveField> field; };
+static_assert(offsetof(WaterOfWorld, field) == 0xA8);
+// 78D1B0
+Vec3* meetWave(WaterOfWorld* self, Vec3* out, float, float, float, float, float, float) {
+    const u32 ends = ::game::cpu().esp + 8;
+    Vec3& from = global<Vec3>(ends);
+    Vec3& to = global<Vec3>(ends + sizeof(Vec3));
+    Vec3 middle = (from + to) * 0.5f;
+    const float rise = to.y - from.y;
+    if (std::fabs(rise) > 0.01) {
+        Vec3 line{to.x - from.x, rise, to.z - from.z};
+        float length = callFloat(::game::exe::fn::math::length, &line);
+        if (length > 1.0f) {
+            bool aboveLast = false;
+            do {
+                const double height = callFloat(::game::exe::fn::ocean::BSP_OceanWaveField_SampleHeight, self->field, {middle.x, middle.y});
+                const double damping = callFloat(::game::exe::fn::ocean::BSP_OceanWaveField_CoverageMask, self->field, {middle.x, middle.y});
+                const float wave = static_cast<float>(damping * height);
+                aboveLast = middle.y > wave;
+                (aboveLast ? from : to) = middle;
+                middle = (from + to) * 0.5f;
+                length = static_cast<float>(0.5 * length);
+            } while (length > 1.0f);
+            if (aboveLast) { *out = to; return out; }
+        }
+    }
+    *out = middle;
+    return out;
+}
+
 x32::Rep rows[] = {
     {0xBA0090, "ocean_field", "update", GAME_MEMBER(update)},
     {0xB9AB60, "ocean_field", "computeProjections", GAME_MEMBER(computeProjections)},
@@ -123,8 +156,10 @@ x32::Rep rows[] = {
     {0xB9E3F0, "ocean_field", "addRing", GAME_MEMBER(addRing)},
     {0xB9E4A0, "ocean_field", "removeRing", GAME_MEMBER(removeRing)},
     {0x78C890, "ocean_field", "sampleHeight", GAME_MEMBER(sampleHeight)},
+    {0x78D1B0, "ocean_field", "meetWave", GAME_MEMBER(meetWave)},
 };
 extern "C" const x32::Fn k3a_0078C890 = GAME_MEMBER(sampleHeight); extern "C" void k3_0078C890(x32::Cpu& c) { k3a_0078C890(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0078D1B0 = GAME_MEMBER(meetWave); extern "C" void k3_0078D1B0(x32::Cpu& c) { k3a_0078D1B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 

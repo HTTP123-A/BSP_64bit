@@ -1,6 +1,7 @@
 // xrenderb0f1c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb0f1c0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb0f1c0e {
@@ -468,63 +469,109 @@ MaterialRecord* MaterialRecord_CopyConstruct(MaterialRecord* self, Object_57* ob
 }
 
 // B13180
-// to polish: 5 places without a name
-RendererRecord* RendererRecord_Assign(RendererRecord* self, Object_64* object) {
-    self->field_0 = object->field_0;
-    auto* object2 = &self->field_4;
-    const s32 value = s32(addressOf(object) - addressOf(self));
-    s32 value2 = 14;
-    for (;;) {
-        object2->field_0 = at<s32>(object2, value);
-        object2 = advance(object2, 4);
-        const s32 value3 = value2 - 1;
-        if (value2 == 1) break;
-        value2 = value3;
-    }
-    auto* object3 = &self->field_3C;
-    s32 value4 = 14;
-    for (;;) {
-        object3->field_0 = at<s32>(object3, value);
-        object3 = advance(object3, 4);
-        const s32 value5 = value4 - 1;
-        if (value4 == 1) break;
-        value4 = value5;
-    }
-    auto* object4 = &self->field_74;
-    s32 value6 = 14;
-    for (;;) {
-        object4->field_0 = at<s32>(object4, value);
-        object4 = advance(object4, 4);
-        const s32 value7 = value6 - 1;
-        if (value6 == 1) break;
-        value6 = value7;
-    }
-    auto* object5 = &self->field_AC;
-    s32 value8 = 14;
-    for (;;) {
-        object5->field_0 = at<s32>(object5, value);
-        object5 = advance(object5, 4);
-        const s32 value9 = value8 - 1;
-        if (value8 == 1) break;
-        value8 = value9;
-    }
-    auto* object6 = &self->field_E4;
-    s32 value10 = 14;
-    for (;;) {
-        object6->field_0 = at<s32>(object6, value);
-        object6 = advance(object6, 4);
-        const s32 value11 = value10 - 1;
-        if (value10 == 1) break;
-        value10 = value11;
-    }
-    auto* string = &object->field_11C;
-    auto* string2 = &self->field_11C;
-    string2->assign(*string);
-    auto* string3 = &object->field_124;
-    auto* string4 = &self->field_124;
-    string4->assign(*string3);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_B13180(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    word4 = ebx;
+    word8 = ebp;
+    ebp = arg1;
+    eax = memory<u32>(ebp);
+    wordC = esi;
+    esi = ecx;
+    memory<u32>(esi) = eax;
+    eax = ebp;
+    word10 = edi;
+    ecx = esi + 4;
+    eax -= esi;
+    edx = 0xEu;
+    goto atB131A0;
+atB131A0:
+    edi = memory<u32>(eax + ecx);
+    memory<u32>(ecx) = edi;
+    ecx += 4;
+    edx -= 1;
+    if (edx != 0) goto atB131A0;
+    ecx = esi + 0x3C;
+    edx = 0xEu;
+atB131B5:
+    edi = memory<u32>(ecx + eax);
+    memory<u32>(ecx) = edi;
+    ecx += 4;
+    edx -= 1;
+    if (edx != 0) goto atB131B5;
+    ecx = esi + 0x74;
+    edx = 0xEu;
+    ebx = ebx;
+atB131D0:
+    edi = memory<u32>(ecx + eax);
+    memory<u32>(ecx) = edi;
+    ecx += 4;
+    edx -= 1;
+    if (edx != 0) goto atB131D0;
+    ecx = esi + 0xAC;
+    edx = 0xEu;
+atB131E8:
+    edi = memory<u32>(ecx + eax);
+    memory<u32>(ecx) = edi;
+    ecx += 4;
+    edx -= 1;
+    if (edx != 0) goto atB131E8;
+    ecx = esi + 0xE4;
+    edx = 0xEu;
+atB13200:
+    edi = memory<u32>(ecx + eax);
+    memory<u32>(ecx) = edi;
+    ecx += 4;
+    edx -= 1;
+    if (edx != 0) goto atB13200;
+    edi = ebp + 0x11C;
+    ebx = esi + 0x11C;
+    if (ebx == edi) goto atB13241;
+    ecx = memory<u32>(edi);
+    word14 = 1;
+    word18 = ecx;
+    ecx = ebx;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_RendererRecord_Assign + 0xA9);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto atB13241;
+    edx = memory<u32>(ebx);
+    eax = memory<u32>(edi + 4);
+    ecx = memory<u32>(ebx + 4);
+    word14 = edx;
+    word18 = eax;
+    word1C = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_RendererRecord_Assign + 0xBE);  // _memcpy
+atB13241:
+    edi = ebp + 0x124;
+    ebx = esi + 0x124;
+    if (ebx == edi) goto atB13275;
+    edx = memory<u32>(edi);
+    word14 = 1;
+    word18 = edx;
+    ecx = ebx;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_RendererRecord_Assign + 0xDD);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto atB13275;
+    eax = memory<u32>(ebx);
+    ecx = memory<u32>(edi + 4);
+    edx = memory<u32>(ebx + 4);
+    word14 = eax;
+    word18 = ecx;
+    word1C = edx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_RendererRecord_Assign + 0xF2);  // _memcpy
+atB13275:
+    edi = word10;
+    eax = esi;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
 }
+
+// B13180 typed name kept for callers in this unit
+RendererRecord* RendererRecord_Assign(RendererRecord* self, Object_64* object) { return callVia<RendererRecord*>(enter_B13180, ::game::exe::fn::render::BSP_RendererRecord_Assign, self, {object}); }   // lane F 17.12: forwards to the plain form at B13180 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // B13280
 RendererRecord* RendererRecords_CopyForward(Object_64* object, Object_64* object2, RendererRecord* rendererRecord) {
@@ -546,7 +593,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::sceneRenderer::drawExcludedMotionBlurNode), "auto_render", "SceneRenderer_DrawExcludedMotionBlurNode", GAME_MEMBER(SceneRenderer_DrawExcludedMotionBlurNode)},
     {EXE_ROW(fn::render::BSP_SceneRenderer_FindStatsFilterName), "auto_render", "SceneRenderer_FindStatsFilterName", GAME_MEMBER(SceneRenderer_FindStatsFilterName)},
     {EXE_ROW(fn::render::BSP_MaterialRecord_CopyConstruct), "auto_render", "MaterialRecord_CopyConstruct", GAME_MEMBER(MaterialRecord_CopyConstruct)},
-    {EXE_ROW(fn::render::BSP_RendererRecord_Assign), "auto_render", "RendererRecord_Assign", GAME_MEMBER(RendererRecord_Assign)},
+    {EXE_ROW(fn::render::BSP_RendererRecord_Assign), "auto_render", "RendererRecord_Assign", enter_B13180},
     {EXE_ROW(fn::render::BSP_RendererRecords_CopyForward), "auto_render", "RendererRecords_CopyForward", GAME_CDECL(RendererRecords_CopyForward)},
 };
 extern "C" const x32::Fn k3a_00B101C0 = GAME_MEMBER(SceneRenderer_SubmitSceneRender); extern "C" void k3_00B101C0(x32::Cpu& c) { k3a_00B101C0(c); }   // K3 direct target
@@ -557,7 +604,7 @@ extern "C" const x32::Fn k3a_00B0FC00 = GAME_MEMBER(RenderResources_ReleaseMembe
 extern "C" const x32::Fn k3a_00B0FEB0 = GAME_MEMBER(RenderResources_ResetRemapTextures); extern "C" void k3_00B0FEB0(x32::Cpu& c) { k3a_00B0FEB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B105B0 = GAME_MEMBER(SceneRenderer_FindStatsFilterName); extern "C" void k3_00B105B0(x32::Cpu& c) { k3a_00B105B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B13070 = GAME_MEMBER(MaterialRecord_CopyConstruct); extern "C" void k3_00B13070(x32::Cpu& c) { k3a_00B13070(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B13180 = GAME_MEMBER(RendererRecord_Assign); extern "C" void k3_00B13180(x32::Cpu& c) { k3a_00B13180(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B13180 = enter_B13180; extern "C" void k3_00B13180(x32::Cpu& c) { k3a_00B13180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B13280 = GAME_CDECL(RendererRecords_CopyForward); extern "C" void k3_00B13280(x32::Cpu& c) { k3a_00B13280(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

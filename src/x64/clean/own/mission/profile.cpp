@@ -96,7 +96,17 @@ void Profile::addBonus(const String& bonus, const String& title, const String& t
     bonusNames.append(bonus);
     newBonuses.append({title, text, picture, 0});
 }
-Checkpoint& Profile::checkpointOf(const String& mission) { return checkpoints.insert({mission, {0, -1, -1, {}}}, NamedCheckpointOrder())->value.checkpoint; }
+// map[mission] of the game (7FBED0): found by lower_bound; a new one is made as a pair with its own copy of the name (7F8FA0), put in next to
+// that place and the pair is ended (fault sim 7FC2C0 case 1207: insert() found nothing on a tree whose root says end, the exe finds the last one)
+static Checkpoint& checkpointInTree(Tree<NamedCheckpoint>& checkpoints, const String& mission) {
+    return checkpoints.findOrInsert(mission, NamedCheckpointOrder(), [&mission] {
+        NamedCheckpoint fresh{{}, {0, -1, -1, {}}};
+        fresh.mission.construct(mission.view());
+        fresh.checkpoint.unlockName.construct();
+        return fresh;
+    })->value.checkpoint;
+}
+Checkpoint& Profile::checkpointOf(const String& mission) { return checkpointInTree(checkpoints, mission); }
 void Profile::setCheckpoint(const String& mission, const Checkpoint& to) {
     Checkpoint& checkpoint = checkpointOf(mission);
     checkpoint.difficulty = to.difficulty;
@@ -111,7 +121,7 @@ void Profile::eraseCheckpoint(const String& mission) {
 
 namespace {
 void eraseCheckpoint(Profile* profile, const String* mission) { profile->eraseCheckpoint(*mission); }
-Checkpoint* checkpointIn(Tree<NamedCheckpoint>* checkpoints, const String* mission) { return &checkpoints->insert({*mission, {0, -1, -1, {}}}, NamedCheckpointOrder())->value.checkpoint; }
+Checkpoint* checkpointIn(Tree<NamedCheckpoint>* checkpoints, const String* mission) { return &checkpointInTree(*checkpoints, *mission); }
 void setCheckpoint(Profile* profile, const String* mission, Checkpoint& to) {            // the name in it now belongs to the function
     profile->setCheckpoint(*mission, to);
     to.unlockName.destroy();

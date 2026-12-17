@@ -1,0 +1,18 @@
+# init_fields.tsv - words that our C++ constructors/readers ZERO where the exe leaves the old memory (B10.71 init rule: the exe's heap was clean, ours is not).
+# The judge may ignore ONLY a difference in exactly these bytes (exe = old memory, C++ = 0) of the object (this) in the listed functions, and judge the
+# whole rest of the row. Offsets are from this; derived from the exe disassembly (stores of the constructors) against the C++ (lane G 18.12).
+# Same columns as moved_fields.tsv: type, class_table, offset, size, functions, reason. Row kinds: 'verified' = seen as the judge's first difference, 'derived' = from the stores.
+# type	class_table	offset	size	functions	reason
+ParticleKind	vtable::EffectsParticle	0x64	1	B01150 AF89E0 B00770 B076F0 B058E0 B08830 B0A0B0	EmitLight switch (verified B01150, B076F0, AF89E0, B00770): ParticleKind::construct zeroes all switches; B01150 never writes +64
+PartKind	vtable::PartKind	0x1C	1	86BC80 86BD30 86BD70 86BDC0 86BE00 86BE40 86CF90 86D030 86FEC0	isNear (verified): PartKind::construct zeroes it, 86BC80 and the others never write it
+EmitterKind	vtable::EffectsEmitter	0x30	4	AFA280 B01CB0 B02B90 B03940	verticalSpeed curve pointer (verified): AFA280 writes the other six curves but not this one
+EmitterKind	vtable::EffectsEmitter	0x38	4	AFA280 B01CB0 B02B90 B03940	wind curve pointer (derived): not written by AFA280
+ConeKind	vtable::EffectsCone	0x80	20	B03940	five own curve pointers innerSpeed..outerRadius (verified +30 only through AFA280; own range derived): the constructor only calls AFA280
+SphereKind	vtable::EffectsSphere	0x80	12	B02B90	three own curve pointers (derived): the constructor only calls AFA280
+AreaKind	vtable::EffectsArea	0x80	16	B01CB0	four own curve pointers (derived): the constructor only calls AFA280
+AxialKind	vtable::AxialBase	0x81	3	B058E0	padding after followsWay (derived: exe writes +80 as a byte)
+AxialKind	vtable::AxialBase	0x94	12	B058E0	axis vector (verified +9C): exe writes +84,+88,+8C,+90,+A0 only
+SpriteKind	vtable::SpriteBase	0x8C	4	B08830	largestSize (verified): exe writes +80,+84,+88
+TracerKind	vtable::EffectsTracer	0x80	24	B0A0B0	own fields before pictureList (verified +84): exe writes only +98,+9C,+A0 (+10)
+TracerKind	vtable::EffectsTracer	0xA4	68	B0A0B0	own fields +A4..+E7 (derived): the readers write the curves after
+ObjectKind	vtable::EffectsObject	0x88	4	AF89E0	sizeAtStart (derived): exe writes +80,+84,+8C,+90,+94

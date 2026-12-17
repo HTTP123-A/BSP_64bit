@@ -1,6 +1,7 @@
 // xeffectsbc3730e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsbc3730e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsbc3730e {
@@ -53,39 +54,93 @@ float CloudClass_PuffTransmittance(CloudClass* self, u32 arg1, float x2, s32 arg
 }
 
 // BC42E0
-void CloudClass_ReadSystemSpheres(CloudClass* self, StructuredNode* structuredNode) {
-    s32 u32_ = exe::StructuredNode_ReadU32(structuredNode);
-    self->field_3C = 0.0f;
-    if (u32_ != 0) {
-        auto* cloudSphereVector = &self->field_30;
-        for (;;) {
-            const float float_ = exe::StructuredNode_ReadFloat(structuredNode);
-            const float float_2 = exe::StructuredNode_ReadFloat(structuredNode);
-            const float float_3 = exe::StructuredNode_ReadFloat(structuredNode);
-            const float float_4 = exe::StructuredNode_ReadFloat(structuredNode);
-            float x_3C = self->field_3C;
-            if (!(x_3C > float_4)) x_3C = float_4;
-            self->field_3C = x_3C;
-            const s32 value_8 = cloudSphereVector->field_8;
-            if (cloudSphereVector->field_4 == value_8) {
-                s32 value = value_8 * 2;
-                if (value <= 1) value = 1;
-                exe::CloudSphereVector_Reserve(cloudSphereVector, value);
-            }
-            Object_12* object = pointer<Object_12>(cloudSphereVector->field_4 * 16 + cloudSphereVector->field_0);
-            if (object) {
-                object->field_0 = float_;
-                object->field_4 = float_2;
-                object->field_8 = float_3;
-                object->field_C = float_4;
-            }
-            ++cloudSphereVector->field_4;
-            const s32 value2 = u32_ - 1;
-            if (u32_ == 1) break;
-            u32_ = value2;
-        }
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_BC42E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    word14 = ebx;
+    ebx = arg1;
+    word18 = edi;
+    edi = ecx;
+    ecx = ebx;
+    enter(c, entry - 0x18, game::exe::fn::scene::fileReadNumber, game::exe::fn::ocean::BSP_CloudClass_ReadSystemSpheres + 0x12);  // StructuredNode_ReadU32
+    { const u32 result = u32(eax); carry = false; zero = result == 0; }
+    x0 = {};
+    memory<u32>(edi + 0x3C) = x0.u[0];
+    if (carry || zero) goto atBC43C4;
+    word1C = ebp;
+    word20 = esi;
+    esi = edi + 0x30;
+    ebp = eax;
+atBC4310:
+    ecx = ebx;
+    enter(c, entry - 0x20, game::exe::fn::scene::fileReadFloat, game::exe::fn::ocean::BSP_CloudClass_ReadSystemSpheres + 0x37);  // StructuredNode_ReadFloat
+    part<float>(wordC, 0) = float(fpu.pop());
+    ecx = ebx;
+    enter(c, entry - 0x20, game::exe::fn::scene::fileReadFloat, game::exe::fn::ocean::BSP_CloudClass_ReadSystemSpheres + 0x42);  // StructuredNode_ReadFloat
+    part<float>(word8, 0) = float(fpu.pop());
+    ecx = ebx;
+    enter(c, entry - 0x20, game::exe::fn::scene::fileReadFloat, game::exe::fn::ocean::BSP_CloudClass_ReadSystemSpheres + 0x4D);  // StructuredNode_ReadFloat
+    part<float>(word4, 0) = float(fpu.pop());
+    ecx = ebx;
+    enter(c, entry - 0x20, game::exe::fn::scene::fileReadFloat, game::exe::fn::ocean::BSP_CloudClass_ReadSystemSpheres + 0x58);  // StructuredNode_ReadFloat
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x3C));
+    part<float>(word10, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    fpu.push(part<float>(word10, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atBC4359;
+    { const u32 bits = word10; x0 = {}; x0.u[0] = bits; }
+    goto atBC435F;
+atBC4359:
+    { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
+atBC435F:
+    memory<u32>(edi + 0x3C) = x0.u[0];
+    eax = memory<u32>(esi + 8);
+    if (memory<u32>(esi + 4) != eax) goto atBC4380;
+    eax += eax;
+    if (s32(eax) > 1) goto atBC4378;
+    eax = 1;
+atBC4378:
+    word24 = eax;
+    ecx = esi;
+    enter(c, entry - 0x24, game::exe::fn::ocean::BSP_CloudSphereVector_Reserve, game::exe::fn::ocean::BSP_CloudClass_ReadSystemSpheres + 0xA0);  // CloudSphereVector_Reserve
+atBC4380:
+    eax = memory<u32>(esi + 4);
+    eax = eax << 4;
+    eax += memory<u32>(esi);
+    if (eax == 0) goto atBC43B5;
+    { const u32 bits = wordC; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax) = x0.u[0];
+    { const u32 bits = word8; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 4) = x0.u[0];
+    { const u32 bits = word4; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 8) = x0.u[0];
+    { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax + 0xC) = x0.u[0];
+atBC43B5:
+    memory<u32>(esi + 4) += 1;
+    ebp -= 1;
+    if (ebp != 0) goto atBC4310;
+    esi = word20;
+    ebp = word1C;
+atBC43C4:
+    edi = word18;
+    ebx = word14;
+    c.esp = entry + 8; return;
 }
+
+// BC42E0 typed name kept for callers in this unit
+void CloudClass_ReadSystemSpheres(CloudClass* self, StructuredNode* structuredNode) { callVia<u32>(enter_BC42E0, ::game::exe::fn::ocean::BSP_CloudClass_ReadSystemSpheres, self, {structuredNode}); }   // lane F 17.12: forwards to the plain form at BC42E0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // BC43D0
 void CloudClass_ReadResource(CloudClass* self, StructuredNode* structuredNode) {
@@ -342,7 +397,7 @@ void CloudRenderModelPool_FreeThunk(CloudRenderModelPool* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::CloudClass_PuffTransmittance), "auto_effects", "CloudClass_PuffTransmittance", GAME_MEMBER(CloudClass_PuffTransmittance)},
-    {EXE_ROW(fn::ocean::BSP_CloudClass_ReadSystemSpheres), "auto_effects", "CloudClass_ReadSystemSpheres", GAME_MEMBER(CloudClass_ReadSystemSpheres)},
+    {EXE_ROW(fn::ocean::BSP_CloudClass_ReadSystemSpheres), "auto_effects", "CloudClass_ReadSystemSpheres", enter_BC42E0},
     {EXE_ROW(fn::files::BSP_CloudClass_ReadResource), "auto_effects", "CloudClass_ReadResource", GAME_MEMBER(CloudClass_ReadResource)},
     {EXE_ROW(fn::files::BSP_CloudClass_ReadResourceFile), "auto_effects", "CloudClass_ReadResourceFile", GAME_MEMBER(CloudClass_ReadResourceFile)},
     {EXE_ROW(fn::files::BSP_CloudClass_LoadResource), "auto_effects", "CloudClass_LoadResource", GAME_MEMBER(CloudClass_LoadResource)},
@@ -354,7 +409,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_CloudRenderModelPool_Free), "auto_effects", "CloudRenderModelPool_Free", GAME_MEMBER(CloudRenderModelPool_Free)},
     {EXE_ROW(fn::effects::CloudRenderModelPool_FreeThunk), "auto_effects", "CloudRenderModelPool_FreeThunk", GAME_MEMBER(CloudRenderModelPool_FreeThunk)},
 };
-extern "C" const x32::Fn k3a_00BC42E0 = GAME_MEMBER(CloudClass_ReadSystemSpheres); extern "C" void k3_00BC42E0(x32::Cpu& c) { k3a_00BC42E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC42E0 = enter_BC42E0; extern "C" void k3_00BC42E0(x32::Cpu& c) { k3a_00BC42E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC43D0 = GAME_MEMBER(CloudClass_ReadResource); extern "C" void k3_00BC43D0(x32::Cpu& c) { k3a_00BC43D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC4480 = GAME_MEMBER(CloudClass_ReadResourceFile); extern "C" void k3_00BC4480(x32::Cpu& c) { k3a_00BC4480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC4530 = GAME_MEMBER(CloudClass_LoadResource); extern "C" void k3_00BC4530(x32::Cpu& c) { k3a_00BC4530(c); }   // K3 direct target

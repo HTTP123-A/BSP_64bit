@@ -1,0 +1,17 @@
+// 5C9CC0
+// to polish: 6 places without a name
+MissionGroup* MissionGroup_Assign(MissionGroup* self, String* string) {
+    as<String>(self)->assign(*string);
+    auto* string2 = advance(string, 8);
+    auto* string3 = &self->field_8;
+    string3->assign(*string2);
+    auto* string4 = advance(string, 16);
+    auto* string5 = &self->field_10;
+    string5->assign(*string4);
+    self->field_18 = at<s32>(string, 24);
+    self->field_1C = at<s32>(string, 28);
+    self->field_20 = at<s32>(string, 32);
+    exe::function_5C9940(&self->missions, advance(string, 36));
+    return self;
+}
+

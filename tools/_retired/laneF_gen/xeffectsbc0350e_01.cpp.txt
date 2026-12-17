@@ -1,0 +1,7 @@
+// BC0440
+s32 Application_CreateLightningModel(s32 arg1, s32 arg2) {
+    auto* allocateThunk = exe::LightningModelPool_AllocateThunk();
+    if (!allocateThunk) return 0;
+    return exe::LightningModel_Construct(allocateThunk, arg1, arg2);
+}
+

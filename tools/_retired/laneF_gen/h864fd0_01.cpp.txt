@@ -1,0 +1,5 @@
+// 864FD0
+u8 function_864FD0(Object_1* self, s32 arg1) {
+    return exe::UnitGunneryVisibility_Test(self->unitGunneryVisibility_68, arg1);
+}
+

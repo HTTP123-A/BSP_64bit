@@ -4,11 +4,6 @@
 
 namespace game::xeffectsb04910 {
 namespace {
-// B04910
-void NativeParticleEmitterRow_Destroy() {
-
-}
-
 // B04AB0
 // to polish: 2 places without a name
 Object_1* NativeParticleEmitterRow_VectorDeletingDtor(Object_1* self, s32 arg1) {
@@ -24,7 +19,6 @@ Object_1* NativeParticleEmitterRow_VectorDeletingDtor(Object_1* self, s32 arg1) 
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::effects::BSP_NativeParticleEmitterRow_Destroy), "lanec_effects", "NativeParticleEmitterRow_Destroy", GAME_STDCALL(NativeParticleEmitterRow_Destroy)},
     {EXE_ROW(fn::effects::NativeParticleEmitterRow_VectorDeletingDtor), "lanec_effects", "NativeParticleEmitterRow_VectorDeletingDtor", GAME_MEMBER(NativeParticleEmitterRow_VectorDeletingDtor)},
 };
 const bool installed = install(rows);

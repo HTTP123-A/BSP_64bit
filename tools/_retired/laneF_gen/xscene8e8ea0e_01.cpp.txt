@@ -1,0 +1,16 @@
+// 8EB4A0
+void* PowerupClassMap_LookupOrInsert(PowerupClassMap* self, Object_4* object) {
+    auto* lowerBound = exe::STL_PowerupClassMap_LowerBound(self, object);
+    Object_2 local{};
+    struct { PowerupClass part; u8 rest[232]; } powerupClass_{};
+    PowerupClass& powerupClass = powerupClass_.part;
+    if (lowerBound == self->field_4.get() || exe::NativeString_LessCaseInsensitive(object, &lowerBound->field_C)) {
+        auto* result = exe::function_8EA780(self, &local, self, lowerBound, exe::STL_PowerupClassPair_Construct(&powerupClass.field_E4, object, exe::PowerupClass_Construct(&powerupClass)));
+        self = as<PowerupClassMap>(result->length_error_std_0.get());
+        lowerBound = result->field_4.get();
+        exe::STL_PowerupClassPair_Destroy(&powerupClass.field_E4);
+        exe::PowerupClass_Destroy(&powerupClass);
+    }
+    return &lowerBound->field_14;
+}
+

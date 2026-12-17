@@ -1,0 +1,7 @@
+// 8D4390
+bool TextScanner_AcceptKeyword(TextScanner* self, s32 arg1) {
+    if (exe::CString_CompareInsensitive(exe::TextScanner_PeekToken(self), arg1) != 0) return false;
+    exe::TextScanner_AcceptToken(self);
+    return true;
+}
+

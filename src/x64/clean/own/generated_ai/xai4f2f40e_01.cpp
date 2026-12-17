@@ -1,6 +1,7 @@
 // xai4f2f40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai4f2f40e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai4f2f40e {
@@ -84,58 +85,195 @@ bool Circle2f_TangentChord(Circle2f* self, Object_8* object, Object_9* object2, 
 }
 
 // 4F3BA0
-s32 Geometry_CircleSegmentIntersections(Geometry* self, Math* math, float x1, Object_11* object, Object_12* object2) {
-    const float x_0 = math->field_0;
-    Object_5 local2{};
-    local2.field_0 = object->field_0 - x_0;
-    const float x_4 = math->field_4;
-    local2.field_4 = object->field_4 - x_4;
-    const float x_02 = local2.field_0;
-    const float x_42 = local2.field_4;
-    const float x = x_02 * x_02 + x_42 * x_42;
-    const float x2 = !(x > 1e-10) ? 0.0f : std::sqrt(x);
-    Vector2f vector2f{};
-    vector2f.field_0 = local2.field_0 / x2;
-    vector2f.field_4 = local2.field_4 / x2;
-    Object_4 local3{};
-    local3.field_0 = -vector2f.field_4;
-    local3.field_4 = vector2f.field_0;
-    Object_6 local{};
-    exe::Math_SegmentParameters2D(math, &vector2f, self, &local3, &local2, &local);
-    const float x_03 = local.field_0;
-    if (!(x_03 > -x1)) return 0;
-    Object_12* object3{};
-    if (x1 > x_03) {
-        const float x_04 = local2.field_0;
-        const float x3 = std::sqrt(x1 * x1 - x_03 * x_03);
-        local2.field_0 = x_04 + x3;
-        const float x4 = x_04 - x3;
-        if (x4 > 0.0f && x2 > x4) {
-            object3 = as<Object_12>(&object2->field_8);
-            local.field_0 = vector2f.field_0 * x4;
-            local.field_4 = x4 * vector2f.field_4;
-            const float x5 = x_4 + local.field_4;
-            object2->field_0 = x_0 + local.field_0;
-            object2->field_4 = x5;
-        }
-        else {
-            object3 = object2;
-        }
-        const float x_05 = local2.field_0;
-        if (x_05 > 0.0f && x2 > x_05) {
-            local2.field_0 = vector2f.field_0 * x_05;
-            local2.field_4 = x_05 * vector2f.field_4;
-            vector2f.field_0 = math->field_0 + local2.field_0;
-            vector2f.field_4 = local2.field_4 + math->field_4;
-            object3->field_0 = vector2f.field_0;
-            object3->field_4 = vector2f.field_4;
-            return s32(addressOf(&object3->field_8) - addressOf(object2)) >> 3;
-        }
-    }
-    else {
-        object3 = object2;
-    }
-    return s32(addressOf(object3) - addressOf(object2)) >> 3;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_4F3BA0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    u32 &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
+    u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
+    u32 &word48 = memory<u32>(entry - 0x48);
+    eax = arg2;
+    word2C = ebx;
+    word30 = ebp;
+    word34 = esi;
+    esi = edx;
+    fpu.push(memory<float>(esi));
+    ebx = arg3;
+    part<float>(word28, 0) = float(fpu.pop());
+    word38 = edi;
+    fpu.push(memory<float>(eax));
+    ebp = ecx;
+    fpu[0] = fpu.sub(fpu[0], part<float>(word28, 0));
+    edi = ebx;
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 4));
+    part<float>(arg2, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 4));
+    fpu[0] = fpu.sub(fpu[0], part<float>(arg2, 0));
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(arg3, 0) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
+    fpu.push(part<float>(arg3, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at4F3C0E;
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    part<float>(arg3, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg3, 0));
+    part<float>(arg3, 0) = float(fpu.pop());
+    goto at4F3C19;
+at4F3C0E:
+    x0 = {};
+     fpu.drop();
+    arg3 = x0.u[0];
+at4F3C19:
+    fpu.push(part<float>(word18, 0));
+    eax = entry - 0x20;
+    fpu.push(part<float>(arg3, 0));
+    word3C = eax;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    ecx = entry - 0x18;
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    word40 = ecx;
+    edx = entry - 8;
+    word44 = edx;
+    word48 = ebp;
+    edx = entry - 0x10;
+    ecx = esi;
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word10, 0) = float(fpu.pop());
+    fpu[0] = fpu.div(part<float>(word14, 0), fpu[0]);
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordC, 0));
+    fpu[0] = -fpu[0];
+    part<float>(word8, 0) = float(fpu.pop());
+    fpu.push(part<float>(word10, 0));
+    part<float>(word4, 0) = float(fpu.pop());
+    enter(c, entry - 0x48, game::exe::fn::other::BSP_Math_SegmentParameters2D, game::exe::fn::other::BSP_Geometry_CircleSegmentIntersections_004F3BA0 + 0xC0);  // Math_SegmentParameters2D
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = -fpu[0];
+    fpu.push(part<float>(word20, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at4F3D67;
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto at4F3D7C;
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(0.0);
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto at4F3D09;
+    fpu.push(part<float>(arg3, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at4F3D09;
+    fpu.push(part<float>(word10, 0));
+    edi = ebx + 8;
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word20, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(wordC, 0));
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word28, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word20, 0));
+    part<float>(word28, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg2, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word1C, 0));
+    part<float>(word24, 0) = float(fpu.pop());
+    fpu.push(part<float>(word28, 0));
+    memory<float>(ebx) = float(fpu.pop());
+    fpu.push(part<float>(word24, 0));
+    memory<float>(ebx + 4) = float(fpu.pop());
+    goto at4F3D0B;
+at4F3D09:
+     fpu.drop();
+at4F3D0B:
+    fpu.push(part<float>(word18, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at4F3D7E;
+    fpu.push(part<float>(arg3, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at4F3D7E;
+    fpu.push(part<float>(word10, 0));
+    eax = edi;
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    edi += 8;
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(wordC, 0));
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi));
+    fpu[0] = fpu.add(fpu[0], part<float>(word18, 0));
+    part<float>(word10, 0) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 4));
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(word10, 0));
+    memory<float>(eax) = float(fpu.pop());
+    fpu.push(part<float>(wordC, 0));
+    memory<float>(eax + 4) = float(fpu.pop());
+    eax = edi;
+    edi = word38;
+    esi = word34;
+    eax -= ebx;
+    ebp = word30;
+    eax = u32(s32(eax) >> 3);
+    ebx = word2C;
+    c.esp = entry + 0x10; return;
+at4F3D67:
+    eax = edi;
+    fpu[1] = fpu[0]; fpu.drop();
+    edi = word38;
+     fpu.drop();
+    esi = word34;
+    eax -= ebx;
+    ebp = word30;
+    eax = u32(s32(eax) >> 3);
+    ebx = word2C;
+    c.esp = entry + 0x10; return;
+at4F3D7C:
+     fpu.drop();
+at4F3D7E:
+    eax = edi;
+     fpu.drop();
+    edi = word38;
+    esi = word34;
+    eax -= ebx;
+    ebp = word30;
+    eax = u32(s32(eax) >> 3);
+    ebx = word2C;
+    c.esp = entry + 0x10; return;
 }
 
 // 4F4130
@@ -245,7 +383,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_Math_RelativeEqualFloat), "auto_ai", "Math_RelativeEqualFloat", GAME_STDCALL(Math_RelativeEqualFloat)},
     {EXE_ROW(fn::other::BSP_Math_SegmentParameters2D), "auto_ai", "Math_SegmentParameters2D", GAME_REGISTERS(Math_SegmentParameters2D)},
     {EXE_ROW(fn::circle2f::tangentChord), "auto_ai", "Circle2f_TangentChord", GAME_MEMBER(Circle2f_TangentChord)},
-    {EXE_ROW(fn::other::BSP_Geometry_CircleSegmentIntersections_004F3BA0), "auto_ai", "Geometry_CircleSegmentIntersections", GAME_REGISTERS(Geometry_CircleSegmentIntersections)},
+    {EXE_ROW(fn::other::BSP_Geometry_CircleSegmentIntersections_004F3BA0), "auto_ai", "Geometry_CircleSegmentIntersections", enter_4F3BA0},
     {EXE_ROW(fn::AI::fn_4F4130), "auto_ai", "function_4F4130", GAME_MEMBER(function_4F4130)},
     {EXE_ROW(fn::circle2f::intersections), "auto_ai", "Circle2f_Intersections", GAME_REGISTERS(Circle2f_Intersections)},
     {EXE_ROW(fn::other::BSP_Circle2D_TangentPointsFrom), "auto_ai", "Circle2D_TangentPointsFrom", GAME_REGISTERS(Circle2D_TangentPointsFrom)},
@@ -254,7 +392,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::AI::fn_4F62C0), "auto_ai", "function_4F62C0", GAME_MEMBER(function_4F62C0)},
     {EXE_ROW(fn::entity::computerHolds), "auto_ai", "Unit_RoleIsAiHeld", GAME_MEMBER(Unit_RoleIsAiHeld)},
 };
-extern "C" const x32::Fn k3a_004F3BA0 = GAME_REGISTERS(Geometry_CircleSegmentIntersections); extern "C" void k3_004F3BA0(x32::Cpu& c) { k3a_004F3BA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004F3BA0 = enter_4F3BA0; extern "C" void k3_004F3BA0(x32::Cpu& c) { k3a_004F3BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F47B0 = GAME_REGISTERS(Circle2f_Intersections); extern "C" void k3_004F47B0(x32::Cpu& c) { k3a_004F47B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F4840 = GAME_REGISTERS(Circle2D_TangentPointsFrom); extern "C" void k3_004F4840(x32::Cpu& c) { k3a_004F4840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004F49F0 = GAME_REGISTERS(Segment2f_SegmentDistance); extern "C" void k3_004F49F0(x32::Cpu& c) { k3a_004F49F0(c); }   // K3 direct target

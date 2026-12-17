@@ -93,11 +93,6 @@ s32 function_42BB30() {
     return 0;
 }
 
-// 42BB40
-bool ReturnFalseByte() {
-    return false;
-}
-
 // 42BB50
 float function_42BB50() {
     return 1.0f;
@@ -155,7 +150,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_42BB10), "lanec_scene", "function_42BB10", GAME_STDCALL(function_42BB10)},
     {EXE_ROW(fn::scene::Entity_AimOffsetStillValid_TrueStub), "lanec_scene", "Entity_AimOffsetStillValid_TrueStub", GAME_STDCALL(Entity_AimOffsetStillValid_TrueStub)},
     {EXE_ROW(fn::scene::function_42BB30), "lanec_scene", "function_42BB30", GAME_STDCALL(function_42BB30)},
-    {EXE_ROW(fn::scene::ReturnFalseByte), "lanec_scene", "ReturnFalseByte", GAME_STDCALL(ReturnFalseByte)},
     {EXE_ROW(fn::scene::function_42BB50), "lanec_scene", "function_42BB50", GAME_STDCALL(function_42BB50)},
     {EXE_ROW(fn::scene::TickElement_PlaceStepPose_Stub), "lanec_scene", "TickElement_PlaceStepPose_Stub", GAME_STDCALL(TickElement_PlaceStepPose_Stub)},
     {EXE_ROW(fn::scene::TickElement_TickAdvance_Stub), "lanec_scene", "TickElement_TickAdvance_Stub", GAME_STDCALL(TickElement_TickAdvance_Stub)},

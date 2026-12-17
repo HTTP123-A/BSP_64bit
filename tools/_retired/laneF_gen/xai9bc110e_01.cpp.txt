@@ -1,0 +1,16 @@
+// 9BC8E0
+void BotStateMoveOnPathPath_Tick(BotApproachMoveOnPath* self, u32) {
+    auto* pilotBot = &self->field_4;
+    self->field_4.field_0->field_18->field_26C = 1;
+    struct { Object_14 part; u8 rest[4]; } local_{};
+    Object_14& local = local_.part;
+    callVirtual(pilotBot->field_0.get(), 0, {&local});
+    auto* child_0 = pilotBot->field_0.get();
+    auto* child_18 = child_0->field_18.get();
+    child_18->field_2B4 = child_0->field_C->field_3A0;
+    child_18->field_2B0 = 0;
+    child_18->field_2D8 = 1;
+    exe::PilotBot_CommandPitchFromAltitude(pilotBot, local.field_4, 1.0f);
+    exe::PilotBot_CommandHeadingToPoint(pilotBot, &local);
+}
+

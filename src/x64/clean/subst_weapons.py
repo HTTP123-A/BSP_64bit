@@ -4,7 +4,11 @@ SUBST += [
  ('guns\\fast\\gun_chain.h',r'static_assert\(sizeof\(Rec\) == 64, "one cache line"\);','static_assert(sizeof(Rec) <= 128);'),
  ('guns\\fast\\gun_chain.h',r'__readfsdword\(0x24\)','static_cast<u32>(__readgsdword(0x48))'),   # thread number in the 64-bit TEB
  # a pointer in guest memory has 4 bytes: At<T*> / Field<T*> give a slot that converts to the pointer
- ('dll\\ultra.h',r'template <class T> inline T& At\(uintptr_t a\) \{[^\n]*','''template <class T> struct Slot4 { uint32_t v; operator T() const { return (T)(uintptr_t)v; } T operator->() const { return (T)(uintptr_t)v; } Slot4& operator=(T p) { v = (uint32_t)(uintptr_t)p; return *this; } };
+ ('dll\\ultra.h',r'template <class T> inline T& At\(uintptr_t a\) \{[^\n]*','''template <class T> struct Slot4 { uint32_t v;
+#ifndef _MSC_VER                                         // g++: `cond ? slot : nullptr` needs nullptr -> Slot4 (MSVC takes it as is); still trivial
+    Slot4() = default; Slot4(std::nullptr_t) : v(0) {}
+#endif
+    operator T() const { return (T)(uintptr_t)v; } T operator->() const { return (T)(uintptr_t)v; } Slot4& operator=(T p) { v = (uint32_t)(uintptr_t)p; return *this; } };
 template <class T> inline decltype(auto) At(uintptr_t a) { if constexpr (std::is_pointer_v<T>) return (*reinterpret_cast<Slot4<T>*>(a)); else return (*reinterpret_cast<T*>(a)); }'''),
  ('dll\\ultra.h',r'template <class T> inline T& Field\(const void\* obj, uintptr_t off\) \{[^\n]*','template <class T> inline decltype(auto) Field(const void* obj, uintptr_t off) { return At<T>(reinterpret_cast<uintptr_t>(obj) + off); }'),
  # settings: the ini of the x64 program; the report of the 64-bit helper processes does not exist here

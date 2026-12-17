@@ -1,0 +1,16 @@
+// 91CC70
+s32 read_extended_mission_score(BSP* self, Object_5* object) {
+    callVirtual(object, 1, {0, kText_sum});
+    exe::MissionScoreRecord_ReadArchive(self, object);
+    callVirtual(object, 2);
+    return callVirtual<s32>(object, 4, {0, kText_count, 1, &self->field_284});
+}
+
+// 91CC70
+s32 read_extended_mission_score(BSP* self, Object_5* object) {
+    callVirtual(object, 1, {0, kText_sum});
+    exe::MissionScoreRecord_ReadArchive(self, object);
+    callVirtual(object, 2);
+    return callVirtual<s32>(object, 4, {0, kText_count, 1, &self->field_284});
+}
+

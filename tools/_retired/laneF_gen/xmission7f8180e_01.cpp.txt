@@ -1,0 +1,15 @@
+// 811960
+void UnitHeadingCommand_SetLimitedTarget(UnitHeadingCommand* self, float desiredHeading) {
+    float result = callVirtualFloat(self->field_50.get(), 20);
+    if (-1.0f >= exe::UnitController_GetBodyAxisSpeed(self->field_50->unitController_1018)) {
+        result = exe::Math_AddWrappedAngle(result, 0x40490fdb);
+    }
+    float subtractWrappedAngle = exe::Math_SubtractWrappedAngle(result, desiredHeading);
+    if (-0.7853982f > subtractWrappedAngle) {
+        subtractWrappedAngle = -0.7853982f;
+    }
+    else if (subtractWrappedAngle > 0.7853982f) subtractWrappedAngle = 0.7853982f;
+    self->field_44 = exe::Math_SubtractWrappedAngle(result, subtractWrappedAngle);
+    self->field_4C = 1;
+}
+

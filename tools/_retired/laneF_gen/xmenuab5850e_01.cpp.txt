@@ -1,0 +1,26 @@
+// AB5850
+void function_AB5850(Object_1* self) {
+    auto* guiTextureRef_4 = self->guiTextureRef_4.get();
+    if (guiTextureRef_4) {
+        auto* guiTextureRef_8 = self->guiTextureRef_8.get();
+        for (; guiTextureRef_4 != guiTextureRef_8; ++guiTextureRef_4) exe::GuiTextureRef_Release(guiTextureRef_4);
+        exe::free(self->guiTextureRef_4);
+    }
+    self->guiTextureRef_4.address = 0;
+    self->guiTextureRef_8.address = 0;
+    self->field_C = 0;
+}
+
+// AB5850
+void function_AB5850(Object_1* self) {
+    auto* guiTextureRef_4 = self->guiTextureRef_4.get();
+    if (guiTextureRef_4) {
+        auto* guiTextureRef_8 = self->guiTextureRef_8.get();
+        for (; guiTextureRef_4 != guiTextureRef_8; ++guiTextureRef_4) exe::GuiTextureRef_Release(guiTextureRef_4);
+        exe::free(self->guiTextureRef_4);
+    }
+    self->guiTextureRef_4.address = 0;
+    self->guiTextureRef_8.address = 0;
+    self->field_C = 0;
+}
+

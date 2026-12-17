@@ -132,16 +132,6 @@ void RefCountedPointerArray_Resize(RefCountedPointerArray* self, s32 count) {
     self->field_4 = count;
 }
 
-// 54D450
-s32 word_ec(BSP* self) {
-    return self->field_EC;
-}
-
-// 553060
-void* member_c(BSP* self) {
-    return &self->particles;
-}
-
 // 5569A0
 // to polish: 5 places without a name
 void TMPL_StringVecPair_Destroy(String* self) {
@@ -163,8 +153,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::TMPL_Rec30Vector_Tidy), "auto_mixed", "TMPL_Rec30Vector_Tidy", GAME_MEMBER(TMPL_Rec30Vector_Tidy)},
     {EXE_ROW(fn::mixed::class_kind_matches_bits), "auto_mixed", "class_kind_matches_bits", GAME_MEMBER(class_kind_matches_bits)},
     {EXE_ROW(fn::mountArray::resize), "auto_mixed", "RefCountedPointerArray_Resize", GAME_MEMBER(RefCountedPointerArray_Resize)},
-    {EXE_ROW(fn::mixed::word_ec), "auto_mixed", "word_ec", GAME_MEMBER(word_ec)},
-    {EXE_ROW(fn::mixed::member_c), "auto_mixed", "member_c", GAME_MEMBER(member_c)},
     {EXE_ROW(fn::mixed::TMPL_StringVecPair_Destroy), "auto_mixed", "TMPL_StringVecPair_Destroy", GAME_MEMBER(TMPL_StringVecPair_Destroy)},
 };
 extern "C" const x32::Fn k3a_005296A0 = GAME_MEMBER(WordArray_Reserve); extern "C" void k3_005296A0(x32::Cpu& c) { k3a_005296A0(c); }   // K3 direct target

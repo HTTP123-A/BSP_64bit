@@ -184,11 +184,6 @@ void enter_993610(Cpu& c) {
     c.esp = entry + 4; return;
 }
 
-// 9940F0
-void XLiveSystemBase_Nop_Slot78() {
-
-}
-
 // 994500
 bool function_994500(u32) {
     return true;
@@ -323,7 +318,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::StdCodecvt_DoInNoConv), "lanec_render", "StdCodecvt_DoInNoConv", GAME_STDCALL(StdCodecvt_DoInNoConv)},
     {EXE_ROW(fn::render::StdCodecvt_ScalarDeletingDtor), "lanec_render", "StdCodecvt_ScalarDeletingDtor", GAME_MEMBER(StdCodecvt_ScalarDeletingDtor)},
     {s32(game::exe::fn::shared::fn_993610), "lanec_render", "sub_993610", enter_993610},
-    {EXE_ROW(fn::render::XLiveSystemBase_Nop_Slot78), "lanec_render", "XLiveSystemBase_Nop_Slot78", GAME_STDCALL(XLiveSystemBase_Nop_Slot78)},
     {EXE_ROW(fn::render::function_994500), "lanec_render", "function_994500", GAME_STDCALL(function_994500)},
     {EXE_ROW(fn::render::DownloadManager_EnumerateContent), "lanec_render", "DownloadManager_EnumerateContent", GAME_MEMBER(DownloadManager_EnumerateContent)},
     {EXE_ROW(fn::render::function_994E90), "lanec_render", "function_994E90", GAME_STDCALL(function_994E90)},

@@ -35,11 +35,6 @@ void VertexShader_SaveBytecodeAndRelease(VertexShader* self) {
     }
 }
 
-// B5FCE0
-s32 OcclusionQuery_GetCachedSamples(D3D9Query* self) {
-    return self->field_C;
-}
-
 // B5FD50
 void NativeTaggedB5_NoOp_B5FD50() {
 
@@ -149,7 +144,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::ShaderConstant_GetRegisterCount), "lanec_render", "ShaderConstant_GetRegisterCount", GAME_MEMBER(ShaderConstant_GetRegisterCount)},
     {EXE_ROW(fn::render::MaterialPassBase_IgnoreEntry), "lanec_render", "MaterialPassBase_IgnoreEntry", GAME_STDCALL(MaterialPassBase_IgnoreEntry)},
     {EXE_ROW(fn::render::BSP_VertexShader_SaveBytecodeAndRelease), "lanec_render", "VertexShader_SaveBytecodeAndRelease", GAME_MEMBER(VertexShader_SaveBytecodeAndRelease)},
-    {EXE_ROW(fn::render::OcclusionQuery_GetCachedSamples), "lanec_render", "OcclusionQuery_GetCachedSamples", GAME_MEMBER(OcclusionQuery_GetCachedSamples)},
     {EXE_ROW(fn::render::NativeTaggedB5_NoOp_B5FD50), "lanec_render", "NativeTaggedB5_NoOp_B5FD50", GAME_STDCALL(NativeTaggedB5_NoOp_B5FD50)},
     {EXE_ROW(fn::render::NativeTaggedB5_NoOp_B5FD60), "lanec_render", "NativeTaggedB5_NoOp_B5FD60", GAME_STDCALL(NativeTaggedB5_NoOp_B5FD60)},
     {EXE_ROW(fn::render::HardwareVertexLayoutPool_FreeTableUnwind), "lanec_render", "HardwareVertexLayoutPool_FreeTableUnwind", GAME_MEMBER(HardwareVertexLayoutPool_FreeTableUnwind)},

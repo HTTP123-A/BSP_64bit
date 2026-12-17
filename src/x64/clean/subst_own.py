@@ -65,7 +65,6 @@ void ChanGuest(x32::Cpu& c) {
 }"""),
  ('hook\\sensorshadow.cpp',r'HookJmp\("sensor", kEval, kOrig, sizeof kOrig, reinterpret_cast<const void\*>\(&EvalThunk\)\)','HookFn("sensor", kEval, kOrig, sizeof kOrig, &EvalGuest)'),
  ('hook\\sensorshadow.cpp',r'g_tramp = reinterpret_cast<EvalFn>\(t\);','g_tramp = reinterpret_cast<EvalFn>(x32::core_va(static_cast<x32::u32>(kEval)));'),
- ('hook\\sensorshadow.cpp',r'if \(IniInt\("sensor", "replace64", 0\)\) InstallR64\(\);',''),                           # the 64-bit worker process is gone
  ('hook\\sensorshadow.cpp',r'^','#include "clean.h"\n'+_HF),
  ('hook\\shipdrive.cpp',r'static_assert\(sizeof\(void\*\) == 4[^\n]*',''),
  ('hook\\shipdrive.cpp',r'g_tramp = reinterpret_cast<DriveFn>\(t\);','g_tramp = reinterpret_cast<DriveFn>(x32::core_va(static_cast<x32::u32>(kDrive)));'),

@@ -776,7 +776,7 @@ struct Iset4BigEnv : GameEnv {
     u8 big[0x800]; u32 bused = 0;
     u32 mark() { return bused; }
     void release(u32 m) { bused = m; }
-    u32 local(u32 n) { u32 p = bused; bused += (n + 15u) & ~15u; return reinterpret_cast<u32>(big) + p; }
+    u32 local(u32 n) { u32 p = bused; bused += (n + 15u) & ~15u; return x32::low32(big) + p; }   // the env lives on the stack (below 4 GB), never static
 };
 #endif
 }  // namespace ci

@@ -1,6 +1,7 @@
 // xai4224c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai4224c0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai4224c0e {
@@ -674,42 +675,109 @@ AvoidZoneRegistry* AvoidZoneRegistry_Construct(AvoidZoneRegistry* self) {
 }
 
 // 4248A0
-void AvoidZoneRegistry_LoadFromStream(AvoidZoneRegistry* self, Ref<Object_40>* to) {
-    Object_41 local{};
-    local.avoidZoneRegistry_4.address = addressOf(self);
-    exe::AvoidZoneRegistry_ClearLayers(self);
-    String string{};
-    callVirtual((*to).get(), 24, {&string, 0});
-    s32 result = callVirtual<s32>((*to).get(), 14, {0});
-    if (result > 0) {
-        auto* object = &self->field_4;
-        for (;;) {
-            auto* allocate2 = as<TerrainGridLayer>(allocate(40u));
-            local.terrainGridLayer_0.address = addressOf(allocate2);
-            if (!allocate2) {
-                allocate2 = nullptr;
-            }
-            else {
-                allocate2->vtable = kTable_TerrainGridLayer;
-                allocate2->gridFirst = 0;
-                allocate2->gridLast = 0;
-                allocate2->gridEnd = 0;
-                exe::TerrainGridLayer_Deserialize(allocate2, to);
-            }
-            local.terrainGridLayer_0.address = addressOf(allocate2);
-            auto* child_4 = object->field_4.get();
-            auto* buyNode = exe::STL_List_BuyNode(child_4, child_4->field_4, &local);
-            exe::STL_List_IncrementSizeChecked(object, 1);
-            const s32 value = result - 1;
-            child_4->field_4.address = addressOf(buyNode);
-            (*buyNode->field_4.get()).address = addressOf(buyNode);
-            if (result == 1) break;
-            result = value;
-        }
-        self = local.avoidZoneRegistry_4.get();
-    }
-    exe::AvoidZoneRegistry_EndLoad(self);
-    string.destroy();
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_4248A0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::BSP_AvoidZoneRegistry_LoadFromStream);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x14u;
+    push(c, ebx);
+    push(c, ebp);
+    ebp = ecx;
+    push(c, edi);
+    memory<u32>(esp + 0x14) = ebp;
+    enter(c, esp, game::exe::fn::ai::BSP_AvoidZoneRegistry_ClearLayers, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0x26);  // AvoidZoneRegistry_ClearLayers
+    edi = memory<u32>(esp + 0x30);
+    ecx = memory<u32>(edi);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x60);
+    ebx = 0;
+    push(c, ebx);
+    edx = esp + 0x1C;
+    push(c, edx);
+    enter(c, esp, eax, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0x3B);
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x38);
+    push(c, ebx);
+    memory<u32>(esp + 0x2C) = ebx;
+    enter(c, esp, eax, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0x49);
+    if (s32(eax) <= s32(ebx)) goto at424973;
+    push(c, esi);
+    ebp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    goto at424904;
+at424900:
+    edi = memory<u32>(esp + 0x34);
+at424904:
+    push(c, 0x28u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0x6B);  // operator_new_00bf681b
+    esi = eax;
+    esp += 4;
+    memory<u32>(esp + 0x14) = esi;
+    if (esi == ebx) goto at424936;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CE38CC;
+    memory<u32>(esi + 0x1C) = ebx;
+    memory<u32>(esi + 0x20) = ebx;
+    memory<u32>(esi + 0x24) = ebx;
+    push(c, edi);
+    ecx = esi;
+    memory<u8>(esp + 0x30) = u8(2);
+    enter(c, esp, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0x94);  // TerrainGridLayer_Deserialize
+    goto at424938;
+at424936:
+    esi = 0;
+at424938:
+    memory<u32>(esp + 0x14) = esi;
+    esi = memory<u32>(ebp + 4);
+    edx = memory<u32>(esi + 4);
+    ecx = esp + 0x14;
+    push(c, ecx);
+    push(c, edx);
+    push(c, esi);
+    ecx = ebp;
+    memory<u8>(esp + 0x38) = u8(u8(ebx));
+    enter(c, esp, game::exe::fn::other::STL_List_BuyNode_0041c1f0, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0xB4);  // STL_List_BuyNode_0041c1f0
+    push(c, 1);
+    ecx = ebp;
+    edi = eax;
+    enter(c, esp, game::exe::fn::other::STL_List_IncrementSizeChecked_00420140, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0xBF);  // STL_List_IncrementSizeChecked_00420140
+    { const u32 left = memory<u32>(esp + 0x10), right = 1, result = u32(left - right); memory<u32>(esp + 0x10) = result; zero = result == 0; }
+    memory<u32>(esi + 4) = edi;
+    eax = memory<u32>(edi + 4);
+    memory<u32>(eax) = edi;
+    if (!zero) goto at424900;
+    ebp = memory<u32>(esp + 0x18);
+    esi = pop(c);
+at424973:
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::ai::BSP_AvoidZoneRegistry_EndLoad, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0xDA);  // AvoidZoneRegistry_EndLoad
+    ecx = memory<u32>(esp + 0x1C);
+    edi = pop(c);
+    ebp = pop(c);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0xFFFFFFFFu;
+    ebx = pop(c);
+    if (zero) goto at4249A4;
+    eax = memory<u32>(esp + 0xC);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0xFD);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ai::BSP_AvoidZoneRegistry_LoadFromStream + 0x104);  // SizedStoragePool_ReturnBlock
+at4249A4:
+    ecx = memory<u32>(esp + 0x14);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x20u;
+    c.esp = esp + 8; return;
 }
 
 // 424A00
@@ -1072,7 +1140,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_ResetLayers), "auto_ai", "AvoidZoneRegistry_ResetLayers", GAME_MEMBER(AvoidZoneRegistry_ResetLayers)},
     {EXE_ROW(fn::ai::BSP_AvoidZoneManager_BuildDraftPhysicsForExistin), "auto_ai", "AvoidZoneManager_BuildDraftPhysicsForExistingGroup", GAME_MEMBER(AvoidZoneManager_BuildDraftPhysicsForExistingGroup)},
     {EXE_ROW(fn::ai::AvoidZoneRegistry_Construct), "auto_ai", "AvoidZoneRegistry_Construct", GAME_MEMBER(AvoidZoneRegistry_Construct)},
-    {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_LoadFromStream), "auto_ai", "AvoidZoneRegistry_LoadFromStream", GAME_MEMBER(AvoidZoneRegistry_LoadFromStream)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneRegistry_LoadFromStream), "auto_ai", "AvoidZoneRegistry_LoadFromStream", enter_4248A0},
     {EXE_ROW(fn::ai::thunk_STL_Vector_TidyDestroy), "auto_ai", "thunk_STL_Vector_TidyDestroy", GAME_MEMBER(thunk_STL_Vector_TidyDestroy)},
     {EXE_ROW(fn::ai::GameplayTuningSettings_Construct), "auto_ai", "GameplayTuningSettings_Construct", GAME_MEMBER(GameplayTuningSettings_Construct)},
     {EXE_ROW(fn::ai::BSP_AvoidZoneManager_RebuildFromScene), "auto_ai", "AvoidZoneManager_RebuildFromScene", GAME_MEMBER(AvoidZoneManager_RebuildFromScene)},

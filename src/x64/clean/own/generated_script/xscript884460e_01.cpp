@@ -1,6 +1,7 @@
 // xscript884460e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript884460e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript884460e {
@@ -79,30 +80,77 @@ MissionLuaVariant* MissionLuaVariant_InitializeRaw20(MissionLuaVariant* self) {
 }
 
 // 884BE0
-void MissionLuaHost_Initialize(MissionLuaHost* self) {
-    auto* allocate2 = as<LuaMachine>(allocate(12u));
-    LuaMachine* construct{};
-    if (!allocate2) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::LuaMachine_Construct(allocate2);
-    }
-    self->luaMachine.address = addressOf(construct);
-    exe::LuaMachine_RunString(construct, kText_PC_true, 0, 0, 2);
-    auto* luaFundamentals = g_E0B7BC.get();
-    Object_10* object = nullptr;
-    s32 value = 0;
-    while (luaFundamentals) {
-        exe::LuaMachine_RegisterGlobalFunction(self->luaMachine, object->field_E0B7B8, luaFundamentals);
-        ++value;
-        object = pointer<Object_10>(value * 8);
-        luaFundamentals = object->luaFundamentals_E0B7BC.get();
-    }
-    auto* singleton = exe::LuaFundamentals_GetSingleton(luaFundamentals);
-    const s32 value_8 = singleton->field_8;
-    auto* singleton2 = exe::LuaFundamentals_GetSingleton(0);
-    exe::LuaMachine_RunChunk(self->luaMachine, singleton2->field_4, value_8, kText_Scripts_fundamentals_lua, 0, 0, 2);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_884BE0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_MissionLuaHost_Initialize;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = esi;
+    word18 = edi;
+    word1C = 0xCu;
+    edi = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::crt::newMemory, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0x21);  // operator_new_00bf681b
+    word10 = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0;
+    if (zero) goto at884C1D;
+    ecx = eax;
+    enter(c, entry - 0x18, game::exe::fn::script::BSP_LuaMachine_Construct, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0x3B);  // LuaMachine_Construct
+    goto at884C1F;
+at884C1D:
+    eax = 0;
+at884C1F:
+    word1C = 2;
+    word20 = 0;
+    word24 = 0;
+    word28 = game::exe::var::text::PC_true;  // "PC=true"
+    ecx = eax;
+    word4 = 0xFFFFFFFFu;
+    memory<u32>(edi + 4) = eax;
+    enter(c, entry - 0x28, game::exe::fn::script::BSP_LuaMachine_RunString, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0x5C);  // LuaMachine_RunString
+    ecx = memory<u32>(game::exe::var::data::data_E0B7BC);
+    esi = 0;
+    if (ecx == 0) goto at884C74;
+    eax = 0;
+    ebx = ebx;
+at884C50:
+    eax = memory<u32>(eax + game::exe::var::data::data_E0B7B8);
+    word1C = ecx;
+    ecx = memory<u32>(edi + 4);
+    word20 = eax;
+    enter(c, entry - 0x20, game::exe::fn::script::BSP_LuaMachine_RegisterGlobalFunction, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0x80);  // LuaMachine_RegisterGlobalFunction
+    esi += 1;
+    eax = esi * 8;
+    ecx = memory<u32>(eax + game::exe::var::data::data_E0B7BC);
+    if (ecx != 0) goto at884C50;
+at884C74:
+    enter(c, entry - 0x18, game::exe::fn::script::BSP_LuaFundamentals_GetSingleton, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0x99);  // LuaFundamentals_GetSingleton
+    esi = memory<u32>(eax + 8);
+    enter(c, entry - 0x18, game::exe::fn::script::BSP_LuaFundamentals_GetSingleton, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0xA1);  // LuaFundamentals_GetSingleton
+    ecx = memory<u32>(eax + 4);
+    word1C = 2;
+    word20 = 0;
+    word24 = 0;
+    word28 = game::exe::var::text::Scripts_fundamentals_lua;
+    word2C = esi;
+    word30 = ecx;
+    ecx = memory<u32>(edi + 4);
+    enter(c, entry - 0x30, game::exe::fn::models::BSP_LuaMachine_RunChunk, game::exe::fn::script::BSP_MissionLuaHost_Initialize + 0xB9);  // LuaMachine_RunChunk
+    ecx = wordC;
+    edi = word18;
+    esi = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // 884D90
@@ -123,12 +171,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionLuaHost_ReleaseMachine), "auto_script", "MissionLuaHost_ReleaseMachine", GAME_MEMBER(MissionLuaHost_ReleaseMachine)},
     {EXE_ROW(fn::script::variant_map_lower_bound), "auto_script", "variant_map_lower_bound", GAME_MEMBER(variant_map_lower_bound)},
     {EXE_ROW(fn::script::BSP_MissionLuaVariant_InitializeRaw20), "auto_script", "MissionLuaVariant_InitializeRaw20", GAME_MEMBER(MissionLuaVariant_InitializeRaw20)},
-    {EXE_ROW(fn::script::BSP_MissionLuaHost_Initialize), "auto_script", "MissionLuaHost_Initialize", GAME_MEMBER(MissionLuaHost_Initialize)},
+    {EXE_ROW(fn::script::BSP_MissionLuaHost_Initialize), "auto_script", "MissionLuaHost_Initialize", enter_884BE0},
     {EXE_ROW(fn::script::lua_key_construct_text_00884d90), "auto_script", "lua_key_construct_text", GAME_MEMBER(lua_key_construct_text)},
 };
 extern "C" const x32::Fn k3a_00884460 = GAME_MEMBER(lua_key_less); extern "C" void k3_00884460(x32::Cpu& c) { k3a_00884460(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008844F0 = GAME_MEMBER(MissionLuaHost_ReleaseMachine); extern "C" void k3_008844F0(x32::Cpu& c) { k3a_008844F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00884BE0 = GAME_MEMBER(MissionLuaHost_Initialize); extern "C" void k3_00884BE0(x32::Cpu& c) { k3a_00884BE0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00884BE0 = enter_884BE0; extern "C" void k3_00884BE0(x32::Cpu& c) { k3a_00884BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_008849B0 = GAME_MEMBER(MissionLuaVariant_InitializeRaw20); extern "C" void k3_008849B0(x32::Cpu& c) { k3a_008849B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

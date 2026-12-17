@@ -1,6 +1,7 @@
 // xrenderb29d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrenderb29d40e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrenderb29d40e {
@@ -109,87 +110,249 @@ void RendererCapabilityHeaders_Resize(RendererCapabilityHeaders* self, s32 arg1)
 }
 
 // B2AEB0
-void D3D9Renderer_InitializeDeviceAndResources(D3D9Renderer* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10) {
-    auto* p = &self->field_1A28;
-    std::memset(p, 0, 56u);
-    self->field_1A34 = arg6;
-    self->field_1A30 = arg5;
-    self->field_1A44 = arg1;
-    self->field_1A38 = arg7;
-    self->field_1A50 = arg8;
-    self->field_1A58 = arg10;
-    auto* child_1990 = self->field_1990.get();
-    *p = arg3;
-    self->field_1A4C = arg8 != 0;
-    self->field_1A5C = ~(arg9 * INT32_MIN) & 0x80000000u;
-    self->field_1A2C = arg4;
-    self->field_1A3C = 0;
-    self->field_1A40 = 1;
-    self->field_1A48 = 1;
-    self->field_1A54 = 2;
-    self->field_1A20 = arg3;
-    self->field_1A24 = arg4;
-    struct { Object_7 part; u8 rest[104]; } local_{};
-    Object_7& local = local_.part;
-    callInterface(child_1990, 14, {0, 1, &local.field_C});
-    const u32 value = local.field_28 & 0x10000u && local.field_D0 >= 257 ? 64u : 32u;
-    auto* p2 = &self->field_1A10;
-    callInterface(self->field_1990.get(), 16, {0, 1, arg1, value | 4, p, p2});
-    self->field_1D8A = 0;
-    self->field_1D8B = 1;
-    self->field_1A48 = u8(arg2) == 0;
-    g_108D4C8 = call<s32>(imported(kImport_GetCurrentThreadId), 0);
-    call(imported(kImport_timeBeginPeriod), 0, {1});
-    const bool yes = arg7 != 0;
-    exe::D3D9Renderer_SetRenderStateCached(self, 161, yes);
-    exe::D3D9Renderer_CaptureDefaultSurfaces(self);
-    exe::D3D9Renderer_InitializeDefaultStates(self);
-    s32 value2 = 0;
-    do {
-        exe::D3D9Renderer_SetStreamFrequencyCached(self, value2, 1);
-        ++value2;
-    } while (value2 < 4);
-    auto* acquireSlot = exe::NativePhysicalVertexPool_AcquireSlot();
-    local.d3D9VertexBuffer_4.address = addressOf(acquireSlot);
-    Object_11* construct{};
-    if (!acquireSlot) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::D3D9VertexBuffer_Construct(acquireSlot);
-    }
-    self->field_1974.address = addressOf(construct);
-    auto* p22 = (*p2).get();
-    local.field_8.address = 0;
-    callInterface(p22, 26, {0x1000000u, 520, 0, 0, &local.field_8, 0});
-    callVirtual(self->field_1974.get(), 5, {local.field_8, 4096, 0x1000000u});
-    callInterface(local.field_8.get(), 2, {});
-    auto* acquireSlot2 = exe::NativePhysicalIndexPool_AcquireSlot();
-    local.d3D9VertexBuffer_4.address = addressOf(acquireSlot2);
-    Object_12* construct2{};
-    if (!acquireSlot2) {
-        construct2 = nullptr;
-    }
-    else {
-        construct2 = exe::D3D9IndexBuffer_Construct(acquireSlot2);
-    }
-    self->field_1978.address = addressOf(construct2);
-    auto* p23 = (*p2).get();
-    local.field_0.address = 0;
-    callInterface(p23, 27, {0x100000, 520, 101, 0, &local, 0});
-    callVirtual(self->field_1978.get(), 5, {local.field_0, 4096, 0x100000});
-    callInterface(local.field_0.get(), 2, {});
-    float x = float(arg3);
-    self->field_1D8C = 1;
-    if (arg3 < 0) x += 4.2949673e+09f;
-    float x2 = float(arg4);
-    if (arg4 < 0) x2 += 4.2949673e+09f;
-    const bool yes2 = x / x2 > 1.3333334f;
-    self->field_1A14 = yes2;
-    callVirtual(self, 60 /* SetGammaRamp */, {0});
-    g_108D4B8 = 1;
-    exe::D3D9Renderer_ProcessDeviceReset(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_B2AEB0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    push(c, 0xFFFFFFFFu);
+    eax = memory<u32>(x32::g_fs);
+    push(c, game::exe::fn::other::EHHandler_00cbd436);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x13Cu;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    esi = ecx;
+    push(c, 0x38u);
+    edi = esi + 0x1A28;
+    push(c, 0);
+    push(c, edi);
+    enter(c, esp, game::exe::fn::other::memset, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x31);  // _memset
+    eax = memory<u32>(esp + 0x178);
+    edx = memory<u32>(esp + 0x17C);
+    memory<u32>(esi + 0x1A34) = edx;
+    edx = memory<u32>(esp + 0x168);
+    memory<u32>(esi + 0x1A30) = eax;
+    eax = memory<u32>(esp + 0x180);
+    ecx = memory<u32>(esp + 0x174);
+    memory<u32>(esi + 0x1A44) = edx;
+    ebp = memory<u32>(esp + 0x170);
+    edx = 0;
+    memory<u32>(esi + 0x1A38) = eax;
+    eax = memory<u32>(esp + 0x184);
+    esp += 0xCu;
+    setLow(edx, (eax != 0) ? 1 : 0);
+    memory<u32>(esi + 0x1A50) = eax;
+    eax = memory<u32>(esp + 0x180);
+    ebx = 1;
+    memory<u32>(esi + 0x1A58) = eax;
+    eax = memory<u32>(esi + 0x1990);
+    memory<u32>(edi) = ebp;
+    memory<u32>(esi + 0x1A4C) = edx;
+    edx = memory<u32>(esp + 0x17C);
+    edx = edx << 31;
+    edx = ~edx;
+    edx &= 0x80000000u;
+    memory<u32>(esi + 0x1A5C) = edx;
+    edx = esp + 0x1C;
+    push(c, edx);
+    push(c, ebx);
+    memory<u32>(esi + 0x1A2C) = ecx;
+    memory<u32>(esi + 0x1A3C) = 0;
+    memory<u32>(esi + 0x1A40) = ebx;
+    memory<u32>(esi + 0x1A48) = ebx;
+    memory<u32>(esi + 0x1A54) = 2;
+    memory<u32>(esi + 0x1A20) = ebp;
+    memory<u32>(esi + 0x1A24) = ecx;
+    ecx = memory<u32>(eax);
+    push(c, 0);
+    push(c, eax);
+    eax = memory<u32>(ecx + 0x38);
+    enter(c, esp, eax, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x104);
+    if ((memory<u32>(esp + 0x38) & 0x10000u) == 0) goto atB2AFD1;
+    ecx = memory<u16>(esp + 0xE0);
+    { const u32 left = ecx, right = 0x101u, result = u32(left - right); carry = left < right; }
+    ecx = ebx + 0x3F;
+    if (!carry) goto atB2AFD6;
+atB2AFD1:
+    ecx = 0x20u;
+atB2AFD6:
+    eax = memory<u32>(esi + 0x1990);
+    edx = memory<u32>(eax);
+    edx = memory<u32>(edx + 0x40);
+    ebp = esi + 0x1A10;
+    push(c, ebp);
+    push(c, edi);
+    ecx |= 4;
+    push(c, ecx);
+    ecx = memory<u32>(esp + 0x168);
+    push(c, ecx);
+    push(c, ebx);
+    push(c, 0);
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x14B);
+    eax = 0;
+    { const u8 left = memory<u8>(esp + 0x160), right = u8(eax), result = u8(left - right); zero = result == 0; }
+    memory<u8>(esi + 0x1D8A) = u8(0);
+    setLow(eax, (zero) ? 1 : 0);
+    memory<u8>(esi + 0x1D8B) = u8(u8(ebx));
+    memory<u32>(esi + 0x1A48) = eax;
+    enter(c, esp, memory<u32>(game::exe::var::import::kernel32_GetCurrentThreadId), game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x170);
+    push(c, ebx);
+    memory<u32>(game::exe::var::data::data_108D4C8) = eax;
+    enter(c, esp, memory<u32>(game::exe::var::import::winmm_timeBeginPeriod), game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x17C);
+    { const u32 left = memory<u32>(esp + 0x174), right = 0, result = u32(left - right); zero = result == 0; }
+    ecx = esi;
+    if (zero) goto atB2B03B;
+    push(c, ebx);
+    goto atB2B03D;
+atB2B03B:
+    push(c, 0);
+atB2B03D:
+    push(c, 0xA1u);
+    enter(c, esp, game::exe::fn::d3D9Renderer::setRenderStateCached, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x197);  // D3D9Renderer_SetRenderStateCached
+    ecx = esi;
+    enter(c, esp, game::exe::fn::render::BSP_D3D9Renderer_CaptureDefaultSurfaces, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x19E);  // D3D9Renderer_CaptureDefaultSurfaces
+    ecx = esi;
+    enter(c, esp, game::exe::fn::render::BSP_D3D9Renderer_InitializeDefaultStates, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x1A5);  // D3D9Renderer_InitializeDefaultStates
+    edi = 0;
+atB2B057:
+    push(c, ebx);
+    push(c, edi);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::render::BSP_D3D9Renderer_SetStreamFrequencyCached, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x1B0);  // D3D9Renderer_SetStreamFrequencyCached
+    edi += ebx;
+    if (s32(edi) < 4) goto atB2B057;
+    ecx = 0x2Cu;
+    enter(c, esp, game::exe::fn::render::BSP_NativePhysicalVertexPool_AcquireSlot, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x1C1);  // NativePhysicalVertexPool_AcquireSlot
+    memory<u32>(esp + 0x14) = eax;
+    edi = 0;
+    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x154) = edi;
+    if (zero) goto atB2B08B;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::render::BSP_D3D9VertexBuffer_Construct, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x1D9);  // D3D9VertexBuffer_Construct
+    goto atB2B08D;
+atB2B08B:
+    eax = 0;
+atB2B08D:
+    push(c, edi);
+    edx = esp + 0x1C;
+    push(c, edx);
+    push(c, edi);
+    push(c, edi);
+    memory<u32>(esi + 0x1974) = eax;
+    eax = memory<u32>(ebp);
+    push(c, 0x208u);
+    memory<u32>(esp + 0x2C) = edi;
+    ecx = memory<u32>(eax);
+    push(c, 1u << 24);
+    push(c, eax);
+    eax = memory<u32>(ecx + 0x68);
+    memory<u32>(esp + 0x170) = 0xFFFFFFFFu;
+    enter(c, esp, eax, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x20F);
+    ecx = memory<u32>(esi + 0x1974);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(esp + 0x18);
+    edx = memory<u32>(edx + 0x14);
+    push(c, 1u << 24);
+    push(c, 0x1000u);
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x22B);
+    eax = memory<u32>(esp + 0x18);
+    ecx = memory<u32>(eax);
+    edx = memory<u32>(ecx + 8);
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x237);
+    ecx = 0x2Cu;
+    enter(c, esp, game::exe::fn::other::BSP_NativePhysicalIndexPool_AcquireSlot, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x241);  // NativePhysicalIndexPool_AcquireSlot
+    memory<u32>(esp + 0x14) = eax;
+    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x154) = ebx;
+    if (zero) goto atB2B109;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::render::BSP_D3D9IndexBuffer_Construct, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x257);  // D3D9IndexBuffer_Construct
+    goto atB2B10B;
+atB2B109:
+    eax = 0;
+atB2B10B:
+    push(c, edi);
+    edx = esp + 0x14;
+    push(c, edx);
+    push(c, edi);
+    push(c, 0x65u);
+    memory<u32>(esi + 0x1978) = eax;
+    eax = memory<u32>(ebp);
+    push(c, 0x208u);
+    memory<u32>(esp + 0x24) = edi;
+    ecx = memory<u32>(eax);
+    push(c, 0x100000u);
+    push(c, eax);
+    eax = memory<u32>(ecx + 0x6C);
+    memory<u32>(esp + 0x170) = 0xFFFFFFFFu;
+    enter(c, esp, eax, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x28E);
+    ecx = memory<u32>(esi + 0x1978);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(esp + 0x10);
+    edx = memory<u32>(edx + 0x14);
+    push(c, 0x100000u);
+    push(c, 0x1000u);
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x2AA);
+    eax = memory<u32>(esp + 0x10);
+    ecx = memory<u32>(eax);
+    edx = memory<u32>(ecx + 8);
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x2B6);
+    fpu.push(memory<s32>(esp + 0x164));
+    eax = memory<u32>(esp + 0x164);
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    memory<u8>(esi + 0x1D8C) = u8(u8(ebx));
+    if (!less) goto atB2B184;
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
+atB2B184:
+    ecx = memory<u32>(esp + 0x168);
+    fpu.push(memory<s32>(esp + 0x168));
+    if (s32(ecx) >= 0) goto atB2B19C;
+    fpu[0] = fpu.add(fpu[0], memory<float>(game::exe::var::rdata::rdata_CE3978));
+atB2B19C:
+    fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CF5750));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto atB2B1B0;
+    eax = ebx;
+    goto atB2B1B2;
+atB2B1B0:
+    eax = 0;
+atB2B1B2:
+    edx = memory<u32>(esi);
+    fpu.push(0.0);
+    push(c, ecx);
+    memory<float>(esp) = float(fpu.pop());
+    memory<u8>(esi + 0x1A14) = u8(u8(eax));
+    eax = memory<u32>(edx + 0xF0);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x31A);
+    ecx = esi;
+    memory<u8>(game::exe::var::data::data_108D4B8) = u8(u8(ebx));
+    enter(c, esp, game::exe::fn::render::checkCard, game::exe::fn::render::D3D9Renderer_InitializeDeviceAndResources + 0x327);  // D3D9Renderer_ProcessDeviceReset
+    ecx = memory<u32>(esp + 0x14C);
+    edi = pop(c);
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x148u;
+    c.esp = esp + 0x2C; return;
 }
+
 
 // B2B270
 // to polish: 20 places without a name
@@ -883,7 +1046,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_RendererCapabilityHeaders_Reserve), "auto_render", "RendererCapabilityHeaders_Reserve", GAME_MEMBER(RendererCapabilityHeaders_Reserve)},
     {EXE_ROW(fn::render::BSP_D3D9Renderer_ChangePresentationMode), "auto_render", "D3D9Renderer_ChangePresentationMode", GAME_MEMBER(D3D9Renderer_ChangePresentationMode)},
     {EXE_ROW(fn::render::BSP_RendererCapabilityHeaders_Resize), "auto_render", "RendererCapabilityHeaders_Resize", GAME_MEMBER(RendererCapabilityHeaders_Resize)},
-    {EXE_ROW(fn::render::D3D9Renderer_InitializeDeviceAndResources), "auto_render", "D3D9Renderer_InitializeDeviceAndResources", GAME_MEMBER(D3D9Renderer_InitializeDeviceAndResources)},
+    {EXE_ROW(fn::render::D3D9Renderer_InitializeDeviceAndResources), "auto_render", "D3D9Renderer_InitializeDeviceAndResources", enter_B2AEB0},
     {EXE_ROW(fn::render::Renderer_DrawDebugLineRecords), "auto_render", "Renderer_DrawDebugLineRecords", GAME_MEMBER(Renderer_DrawDebugLineRecords)},
     {EXE_ROW(fn::render::VertexDeclaration_DecodeFormatName), "auto_render", "VertexDeclaration_DecodeFormatName", GAME_STDCALL(VertexDeclaration_DecodeFormatName)},
     {EXE_ROW(fn::render::D3D9Renderer_EndFrameDefault), "auto_render", "D3D9Renderer_EndFrameDefault", GAME_MEMBER(D3D9Renderer_EndFrameDefault)},

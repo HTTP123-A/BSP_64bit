@@ -39,16 +39,21 @@ void putOurs(bool isOurs) {
     static bool isNow = false;
     if (isNow == isOurs || calleesAreMadeUp) return;
     isNow = isOurs;
-    static const std::vector<x32::Rep*> rows = [] {
-        std::vector<x32::Rep*> all;
-        for (x32::Rep* r = x32::g_rep; r; r = r->next) if (std::strcmp(r->module, "shared_library") != 0) all.push_back(r);
-        return all;
-    }();
-    for (const x32::Rep* r : rows) {
-        if (std::find(standIns.begin(), standIns.end(), r->va) != standIns.end()) continue;
-        const x32::Fn original = x32::core_fn(r->va), now = original ? *ori::slot_of(r->va) : nullptr;
-        if (now && now == (isOurs ? original : r->fn)) x32::set_fn(r->va, isOurs ? r->fn : original, r->name);                        // else a note taker stands there: it stays
+    // the rows with their translation and slot looked up once: a switch is one pass of compares (with every row of the player's game, ~23k,
+    // looking them up again on each switch took most of the 1.5 s CPU budget of a stay and the tests stopped as "endless loop")
+    struct Row { const x32::Rep* rep; x32::Fn original; x32::Fn* slot; };
+    static std::vector<Row> rows;
+    static size_t standInsSeen = static_cast<size_t>(-1), rowsSeen = 0;
+    size_t count = 0; for (x32::Rep* r = x32::g_rep; r; r = r->next) ++count;
+    if (standInsSeen != standIns.size() || rowsSeen != count) {           // stand-ins or rows changed (recorder.h takes rows out): list again
+        standInsSeen = standIns.size(); rowsSeen = count; rows.clear();
+        for (x32::Rep* r = x32::g_rep; r; r = r->next) {
+            if (std::strcmp(r->module, "shared_library") == 0 || std::find(standIns.begin(), standIns.end(), r->va) != standIns.end()) continue;
+            if (const x32::Fn original = x32::core_fn(r->va)) if (x32::Fn* slot = ori::slot_of(r->va)) rows.push_back({r, original, slot});
+        }
     }
+    for (const Row& w : rows)
+        if (*w.slot == (isOurs ? w.original : w.rep->fn)) x32::set_fn(w.rep->va, isOurs ? w.rep->fn : w.original, w.rep->name);   // else a note taker stands there: it stays
     if (isOurs && putNotes) putNotes();
 }
 }  // namespace
@@ -80,8 +85,7 @@ u32 Run::operator()(u32 function, Word self, std::initializer_list<Word> argumen
     if (c.ebx != ebx || c.esi != esi || c.edi != edi || c.ebp != 0x44444444) status = 100;
     if (isCounted) popped = popped * 31 + c.esp - entry;
     number = ((c.top - before.top) & 7) ? c.st[c.top & 7] : 0.0;
-    result = c.eax;
-    putOurs(false);
+    result = c.eax;                                                       // the side stays until the stay ends (check() puts the exe back): all runs
     c.esp = before.esp; c.ebx = before.ebx; c.esi = before.esi; c.edi = before.edi; c.ebp = before.ebp; c.top = before.top;
     return result;
 }
@@ -155,6 +159,7 @@ void compare(const char* name, u32 function, int rounds, const Case& make) {
             c.cw = i & 1 ? 0x27F : 0x7F;
             c.esp = kStackTop - 0x1000;
             const int s = ori::enter(stay, c, 1 << 28);
+            putOurs(false);                                               // outside the stay: the 1.5 s CPU budget is the case's alone
             state[side] = s != 0 ? s : status;
             if (side == 0) { exeFault = ori::g_fault; exeNote = ori::g_note; }
             stack[side] = popped;

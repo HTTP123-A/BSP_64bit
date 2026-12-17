@@ -1,0 +1,32 @@
+// 8E1480
+void SessionMessage55_Destroy(SessionMessage55* self) {
+    self->field_0 = kTable_SessionMessage55;
+    const s32 value_4 = self->field_24.field_4;
+    auto* object = &self->field_24;
+    if (value_4 != 0) {
+        exe::STL_Receive28Range_Destroy(value_4, object->field_8, object, self);
+        exe::free(object->field_4);
+    }
+    object->field_4 = 0;
+    object->field_8 = 0;
+    object->field_C = 0;
+    exe::STL_PointerList_Destroy(&self->field_18);
+    self->field_0 = kTable_SessionMessageRoot;
+}
+
+// 8E1480
+void SessionMessage55_Destroy(SessionMessage55* self) {
+    self->field_0 = kTable_SessionMessage55;
+    const s32 value_4 = self->field_24.field_4;
+    auto* object = &self->field_24;
+    if (value_4 != 0) {
+        exe::STL_Receive28Range_Destroy(value_4, object->field_8, object, self);
+        exe::free(object->field_4);
+    }
+    object->field_4 = 0;
+    object->field_8 = 0;
+    object->field_C = 0;
+    exe::STL_PointerList_Destroy(&self->field_18);
+    self->field_0 = kTable_SessionMessageRoot;
+}
+

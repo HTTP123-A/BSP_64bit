@@ -79,21 +79,6 @@ Object_1* function_A33470(Object_1* self) {
     return self;
 }
 
-// A3A340
-void NetworkConsoleSlot_Destroy() {
-
-}
-
-// A3A3E0
-void NetworkConsoleQueue82c_Destroy() {
-
-}
-
-// A3A520
-void NetworkConsoleQueue820_Destroy() {
-
-}
-
 // A3DA20
 Object_2* function_A3DA20(s32 arg1, s32 arg2, s32* to) {
     auto* allocate2 = as<Object_2>(allocate(12u));
@@ -276,11 +261,6 @@ s32 MNetworkServer_StartHostingAndSetState2(MNetworkServerXLive* self) {
     return result;
 }
 
-// A41320
-bool MNetworkXLive_ReturnTrue() {
-    return true;
-}
-
 // A41BA0
 float MNetworkClientXLive_GetPeerLatency(s32 arg1) {
     s32 local{};
@@ -336,11 +316,6 @@ Object_6* STL_inst(MNetworkServerXLive* self) {
     }
 }
 
-// A42520
-s32 XLiveTaskStub_ReturnZero() {
-    return 0;
-}
-
 // A426E0
 void XLiveSystem_Nop_SlotA0() {
 
@@ -370,9 +345,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_A322B0), "lanec_shared", "sub_A322B0", enter_A322B0},
     {s32(game::exe::fn::shared::fn_A329D0), "lanec_shared", "sub_A329D0", enter_A329D0},
     {EXE_ROW(fn::AI::fn_A33470), "lanec_shared", "function_A33470", GAME_MEMBER(function_A33470)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleSlot_Destroy), "lanec_shared", "NetworkConsoleSlot_Destroy", GAME_STDCALL(NetworkConsoleSlot_Destroy)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleQueue82c_Destroy), "lanec_shared", "NetworkConsoleQueue82c_Destroy", GAME_STDCALL(NetworkConsoleQueue82c_Destroy)},
-    {EXE_ROW(fn::network::BSP_NetworkConsoleQueue820_Destroy), "lanec_shared", "NetworkConsoleQueue820_Destroy", GAME_STDCALL(NetworkConsoleQueue820_Destroy)},
     {EXE_ROW(fn::network::fn_A3DA20), "lanec_shared", "function_A3DA20", GAME_STDCALL(function_A3DA20)},
     {s32(game::exe::fn::shared::fn_A3F750), "lanec_shared", "sub_A3F750", enter_A3F750},
     {s32(game::exe::fn::shared::fn_A3F910), "lanec_shared", "sub_A3F910", enter_A3F910},
@@ -380,13 +352,11 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_A40B40), "lanec_shared", "sub_A40B40", enter_A40B40},
     {EXE_ROW(fn::shared::SessionTransport_ClientStepReturn), "lanec_shared", "SessionTransport_ClientStepReturn", GAME_STDCALL(SessionTransport_ClientStepReturn)},
     {EXE_ROW(fn::shared::MNetworkServer_StartHostingAndSetState2), "lanec_shared", "MNetworkServer_StartHostingAndSetState2", GAME_MEMBER(MNetworkServer_StartHostingAndSetState2)},
-    {EXE_ROW(fn::shared::MNetworkXLive_ReturnTrue), "lanec_shared", "MNetworkXLive_ReturnTrue", GAME_STDCALL(MNetworkXLive_ReturnTrue)},
     {EXE_ROW(fn::shared::MNetworkClientXLive_GetPeerLatency), "lanec_shared", "MNetworkClientXLive_GetPeerLatency", GAME_STDCALL(MNetworkClientXLive_GetPeerLatency)},
     {EXE_ROW(fn::shared::MNetworkClientXLive_GetPeerProfileValue), "lanec_shared", "MNetworkClientXLive_GetPeerProfileValue", GAME_STDCALL(MNetworkClientXLive_GetPeerProfileValue)},
     {EXE_ROW(fn::shared::MNetworkClientXLive_GetPeerPendingCount), "lanec_shared", "MNetworkClientXLive_GetPeerPendingCount", GAME_STDCALL(MNetworkClientXLive_GetPeerPendingCount)},
     {EXE_ROW(fn::other::STL_ListInt_RemoveValue), "lanec_shared", "STL_ListInt_RemoveValue", GAME_MEMBER(STL_ListInt_RemoveValue)},
     {EXE_ROW(fn::shared::STL_inst), "lanec_shared", "STL_inst", GAME_MEMBER(STL_inst)},
-    {EXE_ROW(fn::shared::XLiveTaskStub_ReturnZero), "lanec_shared", "XLiveTaskStub_ReturnZero", GAME_STDCALL(XLiveTaskStub_ReturnZero)},
     {EXE_ROW(fn::shared::XLiveSystem_Nop_SlotA0), "lanec_shared", "XLiveSystem_Nop_SlotA0", GAME_STDCALL(XLiveSystem_Nop_SlotA0)},
     {EXE_ROW(fn::shared::XLiveSystem_Nop_Slot60), "lanec_shared", "XLiveSystem_Nop_Slot60", GAME_STDCALL(XLiveSystem_Nop_Slot60)},
     {EXE_ROW(fn::shared::XLiveSystem_ReturnFalse_Slot70), "lanec_shared", "XLiveSystem_ReturnFalse_Slot70", GAME_STDCALL(XLiveSystem_ReturnFalse_Slot70)},

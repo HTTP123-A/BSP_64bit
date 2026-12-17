@@ -24,11 +24,6 @@ float Weapon_HitProbabilityForRange(Weapon* self, float x1, float x2) {
     return exe::GameSettings_WeaponHitAccuracy(exe::GameSettings_GetSingleton(self), 1, x2, x);
 }
 
-// 6EB1D0
-s32 CargoClass_ReconCategory5() {
-    return 5;
-}
-
 // 6EB1F0
 UnitVehicleBase* function_6EB1F0(Cargo* self, u32 arg1) {
     auto* unitVehicleBase = as<UnitVehicleBase>(advance(self, -16));
@@ -325,7 +320,6 @@ CommandBuilding* CompilerGlue_SessionMessage_CompilerScalarDelete(CommandBuildin
 x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::bullet_class_unavailable_aux), "lanec_weapons", "bullet_class_unavailable_aux", GAME_STDCALL(bullet_class_unavailable_aux)},
     {EXE_ROW(fn::weapons::BSP_Weapon_HitProbabilityForRange), "lanec_weapons", "Weapon_HitProbabilityForRange", GAME_MEMBER(Weapon_HitProbabilityForRange)},
-    {EXE_ROW(fn::weapons::CargoClass_ReconCategory5), "lanec_weapons", "CargoClass_ReconCategory5", GAME_STDCALL(CargoClass_ReconCategory5)},
     {EXE_ROW(fn::weapons::function_6EB1F0), "lanec_weapons", "function_6EB1F0", GAME_MEMBER(function_6EB1F0)},
     {EXE_ROW(fn::weapons::function_6EB200), "lanec_weapons", "function_6EB200", GAME_MEMBER(function_6EB200)},
     {EXE_ROW(fn::weapons::function_6EB210), "lanec_weapons", "function_6EB210", GAME_MEMBER(function_6EB210)},

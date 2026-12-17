@@ -1,4 +1,5 @@
 #include "clean.h"
+#include "rep_rules.h"
 #include <cstdio>
 #include <map>
 #include <set>
@@ -32,8 +33,8 @@ static std::vector<Rep*>& own() { static std::vector<Rep*> v; return v; }
 bool rep_own(Rep* r) { own().push_back(r); return true; }
 Rep* rep_list() { return g_rep; }
 bool rep_has(u32 va) { for (Rep* r = g_rep; r; r = r->next) if (r->va == va) return true; return false; }
-static const std::map<std::string, int>& switches() {
-    static const auto all = [] { std::map<std::string, int> sw; if (FILE* f = _fsopen("clean\\replace.ini", "r", 0x40)) { char l[200], k[100]; int v; while (fgets(l, sizeof l, f)) if (l[0] != ';' && sscanf_s(l, " %99[^= ] = %d", k, 100u, &v) == 2) sw[k] = v; fclose(f); } return sw; }(); return all;
+static const rep_rules::Switches& switches() {                         // rep_rules.h: the same rule in the Linux host
+    static const auto all = [] { FILE* f = _fsopen("clean\\replace.ini", "r", 0x40); auto sw = rep_rules::read(f); if (f) fclose(f); return sw; }(); return all;
 }
 // A row that moved from a module of BSP_Source to our own C++ (modules.json "moved", written by port.py into the wrap of the old module) keeps the
 // switch of the module it came from: a replace.ini that never heard of the new module runs it as before. Its own lines (ADDRESS:new, new) still win.
@@ -41,13 +42,8 @@ static std::map<u32, const char*>& came_from() { static std::map<u32, const char
 void rep_came_from(u32 va, const char* module) { came_from()[va] = module; }
 bool rep_switched_off(const char* module) { auto& sw = switches(); const auto i = sw.find(module); return i != sw.end() && i->second == 0; }   // "module=0" written in replace.ini (16/12: Install() of dll\\features follows it)
 bool rep_on(const char* module, u32 va) {
-    char h[16], one[100], old[100]; snprintf(h, sizeof h, "%08X", va); snprintf(one, sizeof one, "%s:%s", h, module); auto& sw = switches();
     const auto from = va ? came_from().find(va) : came_from().end();
-    const char* before = from != came_from().end() ? from->second : "";
-    snprintf(old, sizeof old, "%s:%s", h, before);
-    // "00B156C0:render_scene=0": two texts for one address, only the one of this module is meant
-    for (const char* k : {va ? (const char*)one : "", va ? (const char*)h : "", module, *before ? (const char*)old : "", before, "all"}) if (*k) if (auto i = sw.find(k); i != sw.end()) return i->second != 0;
-    return false;                                                         // no line, or no replace.ini at all: the translated function
+    return rep_rules::on(switches(), module, va, from != came_from().end() ? from->second : "");
 }
 // at a STOP: which of our functions are on the host stack, the innermost first. tests/boot/train.py reads this line and switches the first one off
 extern void (*g_stop_note)(void** pc, u32 n);

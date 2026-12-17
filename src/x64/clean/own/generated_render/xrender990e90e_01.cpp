@@ -466,11 +466,6 @@ void DirectionalShadow_FitSingleView_Provisional(DirectionalShadow* self, u32, V
     exe::Camera_SetContextDepthScalePointer(self->camera_20, &self->field_4AC);
 }
 
-// A8DDB0
-s32 ShadowJob_Secondary_DeletingDestructor(ShadowJob* self, s32 arg1) {
-    return exe::ShadowJob_DeletingDestructor(advance(self, -4), arg1);
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::function_990E90), "auto_render", "function_990E90", GAME_MEMBER(function_990E90)},
     {EXE_ROW(fn::render::function_990EC0), "auto_render", "function_990EC0", GAME_STDCALL(function_990EC0)},
@@ -483,7 +478,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShadowOwner_BuildViewportMatrix), "auto_render", "ShadowOwner_BuildViewportMatrix", GAME_MEMBER(ShadowOwner_BuildViewportMatrix)},
     {EXE_ROW(fn::render::ShadowFrameJob_Execute), "auto_render", "ShadowFrameJob_Execute", GAME_STDCALL(ShadowFrameJob_Execute)},
     {EXE_ROW(fn::render::BSP_DirectionalShadow_FitSingleView_Provisional), "auto_render", "DirectionalShadow_FitSingleView_Provisional", GAME_MEMBER(DirectionalShadow_FitSingleView_Provisional)},
-    {EXE_ROW(fn::render::ShadowJob_Secondary_DeletingDestructor), "auto_render", "ShadowJob_Secondary_DeletingDestructor", GAME_MEMBER(ShadowJob_Secondary_DeletingDestructor)},
 };
 extern "C" const x32::Fn k3a_00991A90 = GAME_MEMBER(std_basic_istream_Ipfx); extern "C" void k3_00991A90(x32::Cpu& c) { k3a_00991A90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8AEB0 = GAME_MEMBER(DirectionalShadow_FitSingleView_Provisional); extern "C" void k3_00A8AEB0(x32::Cpu& c) { k3a_00A8AEB0(c); }   // K3 direct target

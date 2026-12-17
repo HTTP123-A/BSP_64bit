@@ -1,5 +1,5 @@
 #pragma once
-#include "../auto/auto_support.h"
+#include "../auto/auto_containers.h"
 
 namespace game::h846d90 {
 #pragma pack(push, 1)

@@ -164,6 +164,7 @@ Vec2 sampleSlope(const WaveField& field, float x, float z);
 void computeCorners(WaveField* self);
 void updateRings(WaveField* self);
 void buildGrid(WaveField* self);
+void forgetQuality();                                                     // B9A330: a new sea starts with quality 0 (the 64-bit owner keeps it)
 Level* resizeLevel(Level* self, s32 width, s32 height);
 void renderHeights(HeightGenerator* self, Texture* waves, Camera* eye);
 void addCoverage(WaveField* self, Node* owner, Node* node);

@@ -1,6 +1,7 @@
 // xmission8e6530e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission8e6530e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission8e6530e {
@@ -168,192 +169,257 @@ Object_22* function_8E8370(Object_21* self, Object_22* object, s32 arg2, Object_
 }
 
 // 8E90A0
-// to polish: block left with break, long
-Object_26* function_8E90A0(Out_of_range_std* self, Object_26* object, s32 arg2, Object_27* object2) {
-    Object_30& local = argumentObject<Object_30>(2);
-    auto* child_4 = local.field_4.get();
-    CharacterString characterString{};
-    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
-    Logic_error_std& logic_error_std = logic_error_std_.part;
-    if (child_4->field_F9 != 0) {
-        characterString.field_18 = 15;
-        characterString.field_14 = 0;
-        characterString.field_4 = 0;
-        exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
-        child_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
-        logic_error_std.field_0 = kTable_out_of_range_std;
-        exe::throwException(&logic_error_std, s32(game::exe::var::rdata::logicErrorThrowInfo));
-    }
-    Object_27* child_43{};
-    Object_27* child_8{};
-    do {
-        exe::function_8E4110(&local);
-        auto* child_0 = child_4->field_0.get();
-        if (child_0->field_F9 == 0) {
-            if (child_4->field_8->field_F9 == 0) {
-                auto* child_42 = local.field_4.get();
-                child_8 = child_42->field_8.get();
-                if (child_42 != child_4) {
-                    child_0->field_4.address = addressOf(child_42);
-                    child_42->field_0.address = child_4->field_0.address;
-                    if (child_42 == child_4->field_8.get()) {
-                        child_43 = child_42;
-                    }
-                    else {
-                        child_43 = child_42->field_4.get();
-                        if (child_8->field_F9 == 0) child_8->field_4.address = addressOf(child_43);
-                        child_43->field_0.address = addressOf(child_8);
-                        child_42->field_8.address = child_4->field_8.address;
-                        child_4->field_8->field_4.address = addressOf(child_42);
-                    }
-                    auto* child_44 = self->field_4.get();
-                    if (child_44->field_4.get() == child_4) {
-                        child_44->field_4.address = addressOf(child_42);
-                    }
-                    else {
-                        auto* child_45 = child_4->field_4.get();
-                        if (child_45->field_0.get() == child_4) {
-                            child_45->field_0.address = addressOf(child_42);
-                        }
-                        else {
-                            child_45->field_8.address = addressOf(child_42);
-                        }
-                    }
-                    child_42->field_4.address = child_4->field_4.address;
-                    const s32 value_F8 = child_42->field_F8;
-                    child_42->field_F8 = child_4->field_F8;
-                    child_4->field_F8 = u8(value_F8);
-                    break;
-                }
-            }
-            else {
-                child_8 = child_0;
-            }
-        }
-        else {
-            child_8 = child_4->field_8.get();
-        }
-        child_43 = child_4->field_4.get();
-        if (child_8->field_F9 == 0) child_8->field_4.address = addressOf(child_43);
-        auto* child_46 = self->field_4.get();
-        if (child_46->field_4.get() == child_4) {
-            child_46->field_4.address = addressOf(child_8);
-        }
-        else if (child_43->field_0.get() == child_4) {
-            child_43->field_0.address = addressOf(child_8);
-        }
-        else {
-            child_43->field_8.address = addressOf(child_8);
-        }
-        auto* child_47 = self->field_4.get();
-        if (child_47->field_0.get() == child_4) {
-            Object_27* result{};
-            if (child_8->field_F9 == 0) {
-                result = exe::function_8E3ED0(child_8);
-            }
-            else {
-                result = child_43;
-            }
-            child_47->field_0.address = addressOf(result);
-        }
-        auto* child_48 = self->field_4.get();
-        if (child_48->field_8.get() == child_4) {
-            if (child_8->field_F9 == 0) {
-                child_48->field_8.address = addressOf(exe::function_8E3EB0(child_8));
-            }
-            else {
-                child_48->field_8.address = addressOf(child_43);
-            }
-        }
-    } while (false);
-    if (child_4->field_F8 == 1) {
-        if (child_8 == self->field_4->field_4.get()) {
-            child_8->field_F8 = 1;
-        }
-        else {
-            bool leave = false;
-            Object_27* child_82{};
-            Object_27* child_02{};
-            Object_27* child_03{};
-            while (child_8->field_F8 == 1) {
-                do {
-                    child_02 = child_43->field_0.get();
-                    if (child_8 == child_02) {
-                        child_02 = child_43->field_8.get();
-                        if (child_02->field_F8 == 0) {
-                            child_02->field_F8 = 1;
-                            child_43->field_F8 = 0;
-                            exe::function_8E5360(self, child_43);
-                            child_02 = child_43->field_8.get();
-                        }
-                        if (child_02->field_F9 != 0) break;
-                        child_03 = child_02->field_0.get();
-                        if (child_03->field_F8 != 1 || child_02->field_8->field_F8 != 1) {
-                            if (child_02->field_8->field_F8 == 1) {
-                                child_03->field_F8 = 1;
-                                child_02->field_F8 = 0;
-                                exe::function_8E3D50(self, child_02);
-                                child_02 = child_43->field_8.get();
-                            }
-                            child_02->field_F8 = child_43->field_F8;
-                            child_43->field_F8 = 1;
-                            child_02->field_8->field_F8 = 1;
-                            exe::function_8E5360(self, child_43);
-                            child_8->field_F8 = 1;
-                            leave = true;
-                            break;
-                        }
-                    }
-                    else {
-                        if (child_02->field_F8 == 0) {
-                            child_02->field_F8 = 1;
-                            child_43->field_F8 = 0;
-                            exe::function_8E3D50(self, child_43);
-                            child_02 = child_43->field_0.get();
-                        }
-                        if (child_02->field_F9 != 0) break;
-                        child_82 = child_02->field_8.get();
-                        if (child_82->field_F8 != 1 || child_02->field_0->field_F8 != 1) {
-                            if (child_02->field_0->field_F8 == 1) {
-                                child_82->field_F8 = 1;
-                                child_02->field_F8 = 0;
-                                exe::function_8E5360(self, child_02);
-                                child_02 = child_43->field_0.get();
-                            }
-                            child_02->field_F8 = child_43->field_F8;
-                            child_43->field_F8 = 1;
-                            child_02->field_0->field_F8 = 1;
-                            exe::function_8E3D50(self, child_43);
-                            child_8->field_F8 = 1;
-                            leave = true;
-                            break;
-                        }
-                    }
-                    child_02->field_F8 = 0;
-                } while (false);
-                if (leave) break;
-                auto* child_49 = child_43->field_4.get();
-                if (child_43 == self->field_4->field_4.get()) {
-                    child_8 = child_43;
-                    child_8->field_F8 = 1;
-                    leave = true;
-                    break;
-                }
-                child_8 = child_43;
-                child_43 = child_49;
-            }
-            if (!leave) child_8->field_F8 = 1;
-        }
-    }
-    exe::STL_PowerupClassPair_Destroy(&child_4->field_C);
-    exe::free(child_4);
-    const s32 value_8 = self->field_8;
-    if (value_8 != 0) self->field_8 = value_8 - 1;
-    auto* child_410 = local.field_4.get();
-    object->field_0 = local.field_0;
-    object->field_4.address = addressOf(child_410);
-    return object;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_8E90A0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    u32 &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38);
+    u32 &word3C = memory<u32>(entry - 0x3C), &word4C = memory<u32>(entry - 0x4C), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58);
+    u32 &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::function_8E90A0;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    eax = arg3;
+    { const u8 left = memory<u8>(eax + 0xF9), right = 0, result = u8(left - right); zero = result == 0; }
+    word58 = ebp;
+    word5C = esi;
+    ebp = ecx;
+    if (zero) goto at8E9115;
+    word60 = 0x1Bu;
+    esi = 0;
+    word64 = game::exe::var::text::invalid_map_set_T_iterator;  // "invalid map/set<T> iterator"
+    ecx = entry - 0x50;
+    word38 = 0xFu;
+    word3C = esi;
+    part<u8>(word4C, 0) = u8(0);
+    enter(c, entry - 0x64, game::exe::fn::other::BSP_CharacterString_AssignCounted, game::exe::fn::mission::function_8E90A0 + 0x4C);  // CharacterString_AssignCounted
+    eax = entry - 0x50;
+    word60 = eax;
+    ecx = entry - 0x34;
+    word4 = esi;
+    enter(c, entry - 0x60, game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, game::exe::fn::mission::function_8E90A0 + 0x5E);  // NativeLegacyLogicError_Construct
+    word60 = game::exe::var::rdata::logicErrorThrowInfo;
+    ecx = entry - 0x34;
+    word64 = ecx;
+    word34 = game::exe::var::rdata::logicErrorVtable;
+    enter(c, entry - 0x64, game::exe::fn::other::fn_BF6885, game::exe::fn::mission::function_8E90A0 + 0x75);
+at8E9115:
+    word60 = ebx;
+    ebx = eax;
+    word64 = edi;
+    ecx = entry + 8;
+    word54 = ebx;
+    enter(c, entry - 0x64, game::exe::fn::scene::fn_8E4110, game::exe::fn::mission::function_8E90A0 + 0x86);
+    eax = memory<u32>(ebx);
+    if (memory<u8>(eax + 0xF9) == 0) goto at8E9136;
+    edi = memory<u32>(ebx + 8);
+    goto at8E9151;
+at8E9136:
+    edx = memory<u32>(ebx + 8);
+    if (memory<u8>(edx + 0xF9) == 0) goto at8E9146;
+    edi = eax;
+    goto at8E9151;
+at8E9146:
+    ecx = arg3;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    edi = memory<u32>(ecx + 8);
+    if (!zero) goto at8E91C5;
+at8E9151:
+    { const u8 left = memory<u8>(edi + 0xF9), right = 0, result = u8(left - right); zero = result == 0; }
+    esi = memory<u32>(ebx + 4);
+    if (!zero) goto at8E9160;
+    memory<u32>(edi + 4) = esi;
+at8E9160:
+    eax = memory<u32>(ebp + 4);
+    if (memory<u32>(eax + 4) != ebx) goto at8E916D;
+    memory<u32>(eax + 4) = edi;
+    goto at8E9178;
+at8E916D:
+    if (memory<u32>(esi) != ebx) goto at8E9175;
+    memory<u32>(esi) = edi;
+    goto at8E9178;
+at8E9175:
+    memory<u32>(esi + 8) = edi;
+at8E9178:
+    ebx = memory<u32>(ebp + 4);
+    eax = memory<u32>(ebx);
+    if (eax != word54) goto at8E9199;
+    if (memory<u8>(edi + 0xF9) == 0) goto at8E9190;
+    eax = esi;
+    goto at8E9197;
+at8E9190:
+    ecx = edi;
+    enter(c, entry - 0x64, game::exe::fn::other::fn_8E3ED0, game::exe::fn::mission::function_8E90A0 + 0xF7);
+at8E9197:
+    memory<u32>(ebx) = eax;
+at8E9199:
+    ebx = memory<u32>(ebp + 4);
+    ecx = word54;
+    if (memory<u32>(ebx + 8) != ecx) goto at8E922B;
+    if (memory<u8>(edi + 0xF9) == 0) goto at8E91B9;
+    eax = esi;
+    memory<u32>(ebx + 8) = eax;
+    goto at8E922B;
+at8E91B9:
+    ecx = edi;
+    enter(c, entry - 0x64, game::exe::fn::mission::fn_8E3EB0, game::exe::fn::mission::function_8E90A0 + 0x120);
+    memory<u32>(ebx + 8) = eax;
+    goto at8E922B;
+at8E91C5:
+    memory<u32>(eax + 4) = ecx;
+    edx = memory<u32>(ebx);
+    memory<u32>(ecx) = edx;
+    if (ecx != memory<u32>(ebx + 8)) goto at8E91D5;
+    esi = ecx;
+    goto at8E91F2;
+at8E91D5:
+    { const u8 left = memory<u8>(edi + 0xF9), right = 0, result = u8(left - right); zero = result == 0; }
+    esi = memory<u32>(ecx + 4);
+    if (!zero) goto at8E91E4;
+    memory<u32>(edi + 4) = esi;
+at8E91E4:
+    memory<u32>(esi) = edi;
+    eax = memory<u32>(ebx + 8);
+    memory<u32>(ecx + 8) = eax;
+    edx = memory<u32>(ebx + 8);
+    memory<u32>(edx + 4) = ecx;
+at8E91F2:
+    eax = memory<u32>(ebp + 4);
+    if (memory<u32>(eax + 4) != ebx) goto at8E91FF;
+    memory<u32>(eax + 4) = ecx;
+    goto at8E920D;
+at8E91FF:
+    eax = memory<u32>(ebx + 4);
+    if (memory<u32>(eax) != ebx) goto at8E920A;
+    memory<u32>(eax) = ecx;
+    goto at8E920D;
+at8E920A:
+    memory<u32>(eax + 8) = ecx;
+at8E920D:
+    eax = memory<u32>(ebx + 4);
+    memory<u32>(ecx + 4) = eax;
+    setLow(edx, memory<u8>(ebx + 0xF8));
+    setLow(eax, memory<u8>(ecx + 0xF8));
+    memory<u8>(ecx + 0xF8) = u8(u8(edx));
+    memory<u8>(ebx + 0xF8) = u8(u8(eax));
+at8E922B:
+    eax = word54;
+    setLow(ebx, 1);
+    if (memory<u8>(eax + 0xF8) != u8(ebx)) goto at8E939C;
+    ecx = memory<u32>(ebp + 4);
+    if (edi == memory<u32>(ecx + 4)) goto at8E9396;
+at8E9250:
+    if (memory<u8>(edi + 0xF8) != u8(ebx)) goto at8E9396;
+    eax = memory<u32>(esi);
+    if (edi != eax) goto at8E92FB;
+    eax = memory<u32>(esi + 8);
+    if (memory<u8>(eax + 0xF8) != 0) goto at8E928A;
+    memory<u8>(eax + 0xF8) = u8(u8(ebx));
+    word68 = esi;
+    ecx = ebp;
+    memory<u8>(esi + 0xF8) = u8(0);
+    enter(c, entry - 0x68, game::exe::fn::other::fn_8E5360, game::exe::fn::mission::function_8E90A0 + 0x1E7);
+    eax = memory<u32>(esi + 8);
+at8E928A:
+    if (memory<u8>(eax + 0xF9) != 0) goto at8E9340;
+    edx = memory<u32>(eax);
+    if (memory<u8>(edx + 0xF8) != u8(ebx)) goto at8E92B0;
+    ecx = memory<u32>(eax + 8);
+    if (memory<u8>(ecx + 0xF8) == u8(ebx)) goto at8E9339;
+at8E92B0:
+    ecx = memory<u32>(eax + 8);
+    if (memory<u8>(ecx + 0xF8) != u8(ebx)) goto at8E92D3;
+    memory<u8>(edx + 0xF8) = u8(u8(ebx));
+    word68 = eax;
+    ecx = ebp;
+    memory<u8>(eax + 0xF8) = u8(0);
+    enter(c, entry - 0x68, game::exe::fn::other::fn_8E3D50, game::exe::fn::mission::function_8E90A0 + 0x230);
+    eax = memory<u32>(esi + 8);
+at8E92D3:
+    setLow(ecx, memory<u8>(esi + 0xF8));
+    memory<u8>(eax + 0xF8) = u8(u8(ecx));
+    memory<u8>(esi + 0xF8) = u8(u8(ebx));
+    edx = memory<u32>(eax + 8);
+    word68 = esi;
+    ecx = ebp;
+    memory<u8>(edx + 0xF8) = u8(u8(ebx));
+    enter(c, entry - 0x68, game::exe::fn::other::fn_8E5360, game::exe::fn::mission::function_8E90A0 + 0x256);
+    goto at8E9396;
+at8E92FB:
+    if (memory<u8>(eax + 0xF8) != 0) goto at8E931B;
+    memory<u8>(eax + 0xF8) = u8(u8(ebx));
+    word68 = esi;
+    ecx = ebp;
+    memory<u8>(esi + 0xF8) = u8(0);
+    enter(c, entry - 0x68, game::exe::fn::other::fn_8E3D50, game::exe::fn::mission::function_8E90A0 + 0x279);
+    eax = memory<u32>(esi);
+at8E931B:
+    if (memory<u8>(eax + 0xF9) != 0) goto at8E9340;
+    edx = memory<u32>(eax + 8);
+    if (memory<u8>(edx + 0xF8) != u8(ebx)) goto at8E9353;
+    ecx = memory<u32>(eax);
+    if (memory<u8>(ecx + 0xF8) != u8(ebx)) goto at8E9353;
+at8E9339:
+    memory<u8>(eax + 0xF8) = u8(0);
+at8E9340:
+    edx = memory<u32>(ebp + 4);
+    edi = esi;
+    { const u32 left = edi, right = memory<u32>(edx + 4), result = u32(left - right); zero = result == 0; }
+    esi = memory<u32>(esi + 4);
+    if (!zero) goto at8E9250;
+    goto at8E9396;
+at8E9353:
+    ecx = memory<u32>(eax);
+    if (memory<u8>(ecx + 0xF8) != u8(ebx)) goto at8E9374;
+    memory<u8>(edx + 0xF8) = u8(u8(ebx));
+    word68 = eax;
+    ecx = ebp;
+    memory<u8>(eax + 0xF8) = u8(0);
+    enter(c, entry - 0x68, game::exe::fn::other::fn_8E5360, game::exe::fn::mission::function_8E90A0 + 0x2D2);
+    eax = memory<u32>(esi);
+at8E9374:
+    setLow(ecx, memory<u8>(esi + 0xF8));
+    memory<u8>(eax + 0xF8) = u8(u8(ecx));
+    memory<u8>(esi + 0xF8) = u8(u8(ebx));
+    edx = memory<u32>(eax);
+    word68 = esi;
+    ecx = ebp;
+    memory<u8>(edx + 0xF8) = u8(u8(ebx));
+    enter(c, entry - 0x68, game::exe::fn::other::fn_8E3D50, game::exe::fn::mission::function_8E90A0 + 0x2F6);
+at8E9396:
+    memory<u8>(edi + 0xF8) = u8(u8(ebx));
+at8E939C:
+    ecx = word54;
+    ecx += 0xCu;
+    enter(c, entry - 0x64, game::exe::fn::other::STL_PowerupClassPair_Destroy, game::exe::fn::mission::function_8E90A0 + 0x308);  // STL_PowerupClassPair_Destroy
+    eax = word54;
+    word68 = eax;
+    enter(c, entry - 0x68, game::exe::fn::ship::deleteSlot, game::exe::fn::mission::function_8E90A0 + 0x312);  // _free
+    eax = memory<u32>(ebp + 8);
+    { const u32 result = u32(eax); carry = false; zero = result == 0; }
+    edi = word64;
+    ebx = word60;
+    if (carry || zero) goto at8E93C4;
+    eax += 0xFFFFFFFFu;
+    memory<u32>(ebp + 8) = eax;
+at8E93C4:
+    ecx = arg2;
+    eax = arg1;
+    edx = arg3;
+    memory<u32>(eax) = ecx;
+    ecx = wordC;
+    esi = word5C;
+    memory<u32>(eax + 4) = edx;
+    ebp = word58;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0x10; return;
 }
+
 
 // 8E99F0
 Object_32* function_8E99F0(Object_32* self, Object_33* object) {
@@ -606,7 +672,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_PowerUpManager_OnPowerupBindingMessage), "auto_mission", "PowerUpManager_OnPowerupBindingMessage", GAME_MEMBER(PowerUpManager_OnPowerupBindingMessage)},
     {EXE_ROW(fn::mission::fn_8E7DA0), "auto_mission", "function_8E7DA0", GAME_MEMBER(function_8E7DA0)},
     {EXE_ROW(fn::mission::function_8E8370), "auto_mission", "function_8E8370", GAME_MEMBER(function_8E8370)},
-    {EXE_ROW(fn::mission::function_8E90A0), "auto_mission", "function_8E90A0", GAME_MEMBER(function_8E90A0)},
+    {EXE_ROW(fn::mission::function_8E90A0), "auto_mission", "function_8E90A0", enter_8E90A0},
     {EXE_ROW(fn::mission::fn_8E99F0), "auto_mission", "function_8E99F0", GAME_MEMBER(function_8E99F0)},
     {EXE_ROW(fn::mission::fn_8EBBE0), "auto_mission", "function_8EBBE0", GAME_STDCALL(function_8EBBE0)},
     {EXE_ROW(fn::mission::fn_8EC050), "auto_mission", "function_8EC050", GAME_MEMBER(function_8EC050)},

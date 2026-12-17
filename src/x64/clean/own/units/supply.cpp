@@ -85,7 +85,8 @@ constexpr u8 kStateMessage = 0xBF;
 bool receive(SupplySite* site, const StateMessage* message) {
     if (message->kind != kStateMessage) return false;
     const auto before = [](const PlayerFlag& a, const PlayerFlag& b) { return a.player < b.player; };
-    site->states.insert({message->player, 0, {}}, before)->value.isOn = message->isOn;
+    const PlayerFlag key{message->player, 0, {}};
+    site->states.findOrInsert(key, before, [&key] { return key; })->value.isOn = message->isOn;     // map[player] (lower_bound + insert 5C4800 with the hint)
     return true;
 }
 }  // namespace

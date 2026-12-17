@@ -48,7 +48,8 @@ template <u32 SIZE, u32 ROOMS> void* take(Pool<Slab<SIZE, ROOMS>>* self) {
 template <u32 SIZE, u32 ROOMS> void giveBack(Pool<Slab<SIZE, ROOMS>>* self, typename Slab<SIZE, ROOMS>::Room* room) {
     const Guard guard(&self->lock);
     Slab<SIZE, ROOMS>& slab = *self->slabs[static_cast<s32>(room->slab)].get();
-    slab.free[slab.freeCount++] = static_cast<u16>(room - slab.rooms);
+    const s32 bytes = static_cast<s32>(reinterpret_cast<const u8*>(room) - reinterpret_cast<const u8*>(slab.rooms));
+    slab.free[slab.freeCount++] = static_cast<u16>(bytes / static_cast<s32>(SIZE));   // B49591: a signed division of the bytes (a room pointer off the grid rounds to zero)
     self->firstFree = std::min(self->firstFree, room->slab);              // none = the largest number
 }
 template <u32 SIZE, u32 ROOMS> void freeEmpty(Pool<Slab<SIZE, ROOMS>>* self) {    // the last slab takes the number of an empty one

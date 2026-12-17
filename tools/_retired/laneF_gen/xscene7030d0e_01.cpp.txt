@@ -1,0 +1,16 @@
+// 705C50
+s32 MessageRecordMap_LookupOrInsert(MessageRecordMap* self, String* string) {
+    s32 lowerBound = exe::MessageRecordMap_LowerBound(self, string);
+    u32 local[2]{};
+    struct { MessageRecord part; u8 rest[64]; } messageRecord_{};
+    MessageRecord& messageRecord = messageRecord_.part;
+    if (lowerBound == self->field_4 || exe::NativeString_LessCaseInsensitive(string, lowerBound + 12)) {
+        auto* insertHint = exe::STL_MessageRecordMap_InsertHint(self, local, self, lowerBound, exe::MessageRecordPair_CopyConstruct(&messageRecord.field_40, string, exe::MessageRecord_Construct(&messageRecord)));
+        self = insertHint->messageRecordMap_0.get();
+        lowerBound = insertHint->field_4;
+        exe::MessageRecordPair_Destroy(&messageRecord.field_40);
+        exe::MessageRecord_Destroy(&messageRecord);
+    }
+    return lowerBound + 20;
+}
+

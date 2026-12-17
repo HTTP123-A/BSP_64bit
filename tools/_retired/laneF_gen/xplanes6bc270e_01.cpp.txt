@@ -1,0 +1,8 @@
+// 6C5020
+CallbackOwner* function_6C5020(CallbackOwner* self, u32 arg1) {
+    exe::STL_List_Clear(advance(self, 20));
+    exe::CallbackOwner_Destroy(self);
+    if (arg1 & 1) exe::free_BF65AC(self);
+    return self;
+}
+

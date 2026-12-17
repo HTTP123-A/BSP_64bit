@@ -40,24 +40,9 @@ s32 function_78E720() {
     return 0;
 }
 
-// 78E730
-void modifier_write_noop(u32) {
-
-}
-
-// 78E740
-void modifier_read_noop(u32) {
-
-}
-
 // 78E750
 void function_78E750() {
 
-}
-
-// 78E760
-s32 modifier_type_zero() {
-    return 0;
 }
 
 // 78E800
@@ -427,10 +412,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::function_78E700), "lanec_shared", "function_78E700", GAME_STDCALL(function_78E700)},
     {EXE_ROW(fn::shared::function_78E710), "lanec_shared", "function_78E710", GAME_STDCALL(function_78E710)},
     {EXE_ROW(fn::shared::function_78E720), "lanec_shared", "function_78E720", GAME_STDCALL(function_78E720)},
-    {EXE_ROW(fn::shared::modifier_write_noop), "lanec_shared", "modifier_write_noop", GAME_STDCALL(modifier_write_noop)},
-    {EXE_ROW(fn::shared::modifier_read_noop), "lanec_shared", "modifier_read_noop", GAME_STDCALL(modifier_read_noop)},
     {EXE_ROW(fn::shared::function_78E750), "lanec_shared", "function_78E750", GAME_STDCALL(function_78E750)},
-    {EXE_ROW(fn::shared::modifier_type_zero), "lanec_shared", "modifier_type_zero", GAME_STDCALL(modifier_type_zero)},
     {EXE_ROW(fn::shared::OrbitInputModifier_GetTypeId), "lanec_shared", "OrbitInputModifier_GetTypeId", GAME_STDCALL(OrbitInputModifier_GetTypeId)},
     {EXE_ROW(fn::shared::function_78E810), "lanec_shared", "function_78E810", GAME_STDCALL(function_78E810)},
     {EXE_ROW(fn::shared::function_78E820), "lanec_shared", "function_78E820", GAME_STDCALL(function_78E820)},

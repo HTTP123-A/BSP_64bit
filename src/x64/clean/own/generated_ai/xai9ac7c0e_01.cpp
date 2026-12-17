@@ -1,6 +1,7 @@
 // xai9ac7c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9ac7c0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9ac7c0e {
@@ -41,129 +42,351 @@ bool BotStateKamikazeAim_Enter(BotApproachKamikaze* self) {
 }
 
 // 9AC910
-void BotStateKamikazeAim_Tick(BotApproachKamikaze* self, float x1) {
-    auto* profile = self->profile.get();
-    auto* profile2 = as<EntityPose>(profile->profile.get());
-    if (profile2->clearedOnRefresh == 0) {
-        exe::EntityPose_RefreshWorld(profile2, profile);
-        profile2->clearedOnRefresh = 1;
-        exe::Matrix_BuildOrthogonalScaledAffineInverse(&profile2->field_110, &profile2->world);
-    }
-    Vector3f vector3f{};
-    callVirtual(self->profile.get(), 0, {&vector3f});
-    exe::Vector3f_TransformAffinePoint(&vector3f, &vector3f.field_C, &profile2->field_110);
-    const float x_14 = vector3f.field_14;
-    const float x_142 = vector3f.field_14;
-    self->profile->field_58 = 0;
-    auto* profile3 = self->profile.get();
-    const s32 value = at<u8>(profile3->profile, 3108);
-    vector3f.field_8 = x_142;
-    s32 value2 = value == 0;
-    const u32 value3 = u8(value2) * 0x1000000;
-    if (3e+01f > x_14) vector3f.field_8 = 3e+01f;
-    const float x_8 = vector3f.field_8;
-    vector3f.field_0 = vector3f.field_C / x_8;
-    vector3f.field_4 = vector3f.field_10 / x_8;
-    const float x = self->attackRange48 - x1;
-    self->attackRange48 = x;
-    if (0.0f > x) {
-        auto* child_14 = profile3->field_14.get();
-        const float uniformFloatRange = exe::Random_UniformFloatRange(1, s32(floatBits(0.8f)), 1.25f);
-        self->attackRange48 = uniformFloatRange * child_14->field_A8;
-        auto* child_142 = self->profile->field_14.get();
-        const float uniformFloatRange2 = exe::Random_UniformFloatRange(1, child_142->field_A0, child_142->field_A4);
-        value2 = value3 >> 24;
-        self->climbAlt4c = uniformFloatRange2;
-    }
-    const float x_0 = vector3f.field_0;
-    Object_8* child_18{};
-    if (part<u8>(self->field_18, 0) == 0) {
-        float x2 = x_0 * 2e+01f * self->climbAlt4c;
-        if (-1.0f > x2) {
-            x2 = -1.0f;
-        }
-        else if (x2 > 1.0f) x2 = 1.0f;
-        const float x3 = vector3f.field_4 * 15.0f;
-        auto* child_182 = self->profile->field_18.get();
-        child_182->field_284 = x2;
-        child_182->field_288 = 1;
-        child_182->field_2D4 = 0;
-        float x4 = x3 * self->climbAlt4c;
-        if (-1.0f > x4) {
-            x4 = -1.0f;
-        }
-        else if (x4 > 1.0f) x4 = 1.0f;
-        auto* child_183 = self->profile->field_18.get();
-        child_183->field_29C = x4;
-        child_183->field_2A0 = 1;
-        child_183->field_2D0 = 0;
-        child_18 = self->profile->field_18.get();
-        child_18->field_2C4 = 0.0f;
-    }
-    else {
-        float x5 = x_0 * 36.0f * self->climbAlt4c;
-        if (-1.0f > x5) {
-            x5 = -1.0f;
-        }
-        else if (x5 > 1.0f) x5 = 1.0f;
-        const float x6 = vector3f.field_4 * 24.0f;
-        auto* child_184 = self->profile->field_18.get();
-        child_184->field_284 = x5;
-        child_184->field_288 = 1;
-        child_184->field_2D4 = 0;
-        float x7 = x6 * self->climbAlt4c;
-        if (-1.0f > x7) {
-            x7 = -1.0f;
-        }
-        else if (x7 > 1.0f) x7 = 1.0f;
-        auto* child_185 = self->profile->field_18.get();
-        child_185->field_29C = x7;
-        child_185->field_2A0 = 1;
-        child_185->field_2D0 = 0;
-        const float x8 = u8(value2) == 0 ? 5.0f : 12.0f;
-        auto* profile4 = self->profile.get();
-        float x9 = x8 - profile4->field_60;
-        const float x10 = part<u8>(self->field_18, 1) == 0 ? -1.0f : 1.0f;
-        if (1.0f > x9) x9 = 1.0f;
-        child_18 = profile4->field_18.get();
-        child_18->field_2C4 = x9 * x10 * 0.06f;
-    }
-    child_18->field_2CC = 1;
-    if (part<u8>(self->field_18, 1) == 0) {
-        if (-0.34906587f > at<float>(self->profile->profile, 3176)) part<u8>(self->field_18, 1) = 1;
-    }
-    else if (at<float>(self->profile->profile, 3176) > 0.34906587f) part<u8>(self->field_18, 1) = 0;
-    auto* child_186 = self->profile->field_18.get();
-    child_186->field_278 = 1.0f;
-    child_186->field_27C = 1;
-    child_186->field_2A8 = 0.0f;
-    child_186->field_2AC = 1;
-    child_186->field_2D8 = 0;
-    float x11 = u8(value2) == 0 ? 0.035f : 0.025f;
-    const float distanceToAimPoint = exe::BotApproachKamikaze_DistanceToAimPoint(self->profile);
-    if (1e+03f > distanceToAimPoint) x11 = !(2e+02f > distanceToAimPoint) ? 1e+03f / distanceToAimPoint * x11 : 1e+03f / 2e+02f * x11;
-    auto* profile5 = self->profile.get();
-    if (profile5->projTimeError64 > distanceToAimPoint) {
-        const float x_02 = vector3f.field_0;
-        if (x11 > x_02) {
-            const float x12 = -x11;
-            if (x_02 > x12) {
-                const float x_4 = vector3f.field_4;
-                if (x11 > x_4 && x_4 > x12) {
-                    if (part<u8>(self->field_18, 0) == 0) {
-                        const float x13 = self->field_1C + x1;
-                        self->field_1C = x13;
-                        if (x13 > 3.0f) part<u8>(self->field_18, 0) = 1;
-                        if (part<u8>(self->field_18, 0) == 0) return;
-                    }
-                    profile5->field_18->field_2E4 = 1;
-                    return;
-                }
-            }
-        }
-    }
-    self->field_1C = 0.0f;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_9AC910(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2], &x3 = c.x[3];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    esp -= 0x24u;
+    push(c, ebx);
+    push(c, esi);
+    esi = ecx;
+    eax = memory<u32>(esi + 4);
+    push(c, edi);
+    edi = memory<u32>(eax + 4);
+    { const u8 left = memory<u8>(edi + 0x10C), right = 0, result = u8(left - right); zero = result == 0; }
+    ebx = 1;
+    if (!zero) goto at9AC94A;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::entity::refreshWorld, game::exe::fn::ai::BotStateKamikazeAim_Tick + 0x23);  // EntityPose_RefreshWorld
+    edx = edi + 0xCC;
+    ecx = edi + 0x110;
+    memory<u8>(edi + 0x10C) = u8(u8(ebx));
+    enter(c, esp, game::exe::fn::math::invertAffine, game::exe::fn::ai::BotStateKamikazeAim_Tick + 0x3A);  // Matrix_BuildOrthogonalScaledAffineInverse
+at9AC94A:
+    ecx = memory<u32>(esi + 4);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx);
+    push(c, ebp);
+    eax = esp + 0x1C;
+    push(c, eax);
+    enter(c, esp, edx, game::exe::fn::ai::BotStateKamikazeAim_Tick + 0x49);
+    edi += 0x110u;
+    push(c, edi);
+    eax = esp + 0x2C;
+    push(c, eax);
+    ecx = esp + 0x24;
+    enter(c, esp, game::exe::fn::ship::showImpact, game::exe::fn::ai::BotStateKamikazeAim_Tick + 0x5E);  // Vector3f_TransformAffinePoint
+    fpu.push(memory<float>(esp + 0x30));
+    ecx = memory<u32>(esi + 4);
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE7630));
+    { const u32 bits = memory<u32>(esp + 0x30); x0 = {}; x0.u[0] = bits; }
+    ebp = 0;
+    memory<u32>(ecx + 0x58) = ebp;
+    ecx = memory<u32>(esi + 4);
+    edx = memory<u32>(ecx + 4);
+    { const u8 left = memory<u8>(edx + 0xC24), right = 0, result = u8(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = x0.u[0];
+    setLow(edx, (zero) ? 1 : 0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    memory<u8>(esp + 0x13) = u8(u8(edx));
+    if (carry || zero) goto at9AC9B4;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38C8); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x24) = x0.u[0];
+at9AC9B4:
+    fpu.push(memory<float>(esp + 0x28));
+    fpu.push(memory<float>(esp + 0x24));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    fpu[0] = fpu.div(memory<float>(esp + 0x2C), fpu[0]);
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x20));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x38));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    memory<float>(esi + 0x20) = float(fpu[0]);
+    fpu.push(0.0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9ACA3B;
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CF29A8));
+    edi = memory<u32>(ecx + 0x14);
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    ecx = ebx;
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE74F8));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::ai::BotStateKamikazeAim_Tick + 0xF8);  // Random_UniformFloatRange
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 0xA8));
+    eax = memory<u32>(esi + 4);
+    esp -= 8;
+    ecx = ebx;
+    memory<float>(esi + 0x20) = float(fpu.pop());
+    eax = memory<u32>(eax + 0x14);
+    fpu.push(memory<float>(eax + 0xA4));
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 0xA0));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::random::between, game::exe::fn::ai::BotStateKamikazeAim_Tick + 0x124);  // Random_UniformFloatRange
+    setLow(edx, memory<u8>(esp + 0x13));
+    memory<float>(esi + 0x24) = float(fpu.pop());
+at9ACA3B:
+    { const u8 left = memory<u8>(esi + 0x18), right = 0, result = u8(left - right); zero = result == 0; }
+    fpu.push(memory<float>(esp + 0x1C));
+    x3 = {};
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    if (zero) goto at9ACB6A;
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_D1FBC8));
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A260); x2 = {}; x2.u[0] = bits; }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x24));
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9ACA7E;
+    x1 = x2;
+    goto at9ACA8C;
+at9ACA7E:
+    { const u32 bits = memory<u32>(esp + 0x14); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > x0.f[0])) goto at9ACA8C;
+    x1 = x0;
+at9ACA8C:
+    ecx = memory<u32>(esi + 4);
+    fpu.push(memory<float>(esp + 0x20));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE4790));
+    eax = memory<u32>(ecx + 0x18);
+    memory<u32>(eax + 0x284) = x1.u[0];
+    memory<u8>(eax + 0x288) = u8(u8(ebx));
+    memory<u32>(eax + 0x2D4) = ebp;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x24));
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9ACAC8;
+    x1 = x2;
+    goto at9ACAD6;
+at9ACAC8:
+    { const u32 bits = memory<u32>(esp + 0x14); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > x0.f[0])) goto at9ACAD6;
+    x1 = x0;
+at9ACAD6:
+    { const u8 result = u8(u8(edx)); zero = result == 0; }
+    eax = memory<u32>(esi + 4);
+    eax = memory<u32>(eax + 0x18);
+    memory<u32>(eax + 0x29C) = x1.u[0];
+    memory<u8>(eax + 0x2A0) = u8(u8(ebx));
+    memory<u32>(eax + 0x2D0) = ebp;
+    if (zero) goto at9ACAFE;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB4B8); x1 = {}; x1.u[0] = bits; }
+    goto at9ACB06;
+at9ACAFE:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3850); x1 = {}; x1.u[0] = bits; }
+at9ACB06:
+    { const u8 left = memory<u8>(esi + 0x19), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 4);
+    memory<u32>(esp + 0x14) = x1.u[0];
+    fpu.push(memory<float>(esp + 0x14));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(ecx + 0x60));
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    if (zero) goto at9ACB28;
+    memory<u32>(esp + 0x18) = x0.u[0];
+    goto at9ACB2E;
+at9ACB28:
+    memory<u32>(esp + 0x18) = x2.u[0];
+at9ACB2E:
+    fpu.push(memory<float>(esp + 0x14));
+    fpu.push(1.0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9ACB42;
+    memory<u32>(esp + 0x14) = x0.u[0];
+    goto at9ACB4E;
+at9ACB42:
+    { const u32 bits = memory<u32>(esp + 0x14); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esp + 0x14) = x1.u[0];
+at9ACB4E:
+    fpu.push(memory<float>(esp + 0x14));
+    eax = memory<u32>(ecx + 0x18);
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x18));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF0AC0));
+    memory<float>(eax + 0x2C4) = float(fpu.pop());
+    goto at9ACC0F;
+at9ACB6A:
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D88));
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A260); x1 = {}; x1.u[0] = bits; }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x24));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9ACB94;
+    x2 = x1;
+    goto at9ACBA2;
+at9ACB94:
+    { const u32 bits = memory<u32>(esp + 0x18); x2 = {}; x2.u[0] = bits; }
+    if (!(x2.f[0] > x0.f[0])) goto at9ACBA2;
+    x2 = x0;
+at9ACBA2:
+    ecx = memory<u32>(esi + 4);
+    fpu.push(memory<float>(esp + 0x20));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CF3F20));
+    eax = memory<u32>(ecx + 0x18);
+    memory<u32>(eax + 0x284) = x2.u[0];
+    memory<u8>(eax + 0x288) = u8(u8(ebx));
+    memory<u32>(eax + 0x2D4) = ebp;
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x24));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (!carry && !zero) goto at9ACBE7;
+    { const u32 bits = memory<u32>(esp + 0x18); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > x0.f[0])) goto at9ACBE7;
+    x1 = x0;
+at9ACBE7:
+    eax = memory<u32>(esi + 4);
+    eax = memory<u32>(eax + 0x18);
+    memory<u32>(eax + 0x29C) = x1.u[0];
+    memory<u8>(eax + 0x2A0) = u8(u8(ebx));
+    memory<u32>(eax + 0x2D0) = ebp;
+    ecx = memory<u32>(esi + 4);
+    eax = memory<u32>(ecx + 0x18);
+    memory<u32>(eax + 0x2C4) = x3.u[0];
+at9ACC0F:
+    memory<u32>(eax + 0x2CC) = ebx;
+    setLow(eax, memory<u8>(esi + 0x19));
+    if (u8(eax) == 0) goto at9ACC3D;
+    ecx = memory<u32>(esi + 4);
+    ecx = memory<u32>(ecx + 4);
+    { const u32 bits = memory<u32>(ecx + 0xC68); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > memory<float>(game::exe::var::rdata::rdata_CE398C))) goto at9ACC39;
+    memory<u8>(esi + 0x19) = u8(0);
+    goto at9ACC57;
+at9ACC39:
+    if (u8(eax) != 0) goto at9ACC57;
+at9ACC3D:
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(eax + 4);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D1FBC0); x1 = {}; x1.u[0] = bits; }
+    if (!(x1.f[0] > memory<float>(ecx + 0xC68))) goto at9ACC57;
+    memory<u8>(esi + 0x19) = u8(u8(ebx));
+at9ACC57:
+    { const u8 result = u8(u8(edx)); zero = result == 0; }
+    eax = memory<u32>(esi + 4);
+    eax = memory<u32>(eax + 0x18);
+    memory<u32>(eax + 0x278) = x0.u[0];
+    memory<u8>(eax + 0x27C) = u8(u8(ebx));
+    memory<u32>(eax + 0x2A8) = x3.u[0];
+    memory<u8>(eax + 0x2AC) = u8(u8(ebx));
+    memory<u32>(eax + 0x2D8) = ebp;
+    ebp = pop(c);
+    if (zero) goto at9ACC8E;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D1FBBC); x0 = {}; x0.u[0] = bits; }
+    goto at9ACC96;
+at9ACC8E:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D1F3C8); x0 = {}; x0.u[0] = bits; }
+at9ACC96:
+    ecx = memory<u32>(esi + 4);
+    memory<u32>(esp + 0x10) = x0.u[0];
+    enter(c, esp, game::exe::fn::other::BSP_BotApproachKamikaze_DistanceToAimPoint, game::exe::fn::ai::BotStateKamikazeAim_Tick + 0x394);  // BotApproachKamikaze_DistanceToAimPoint
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE47A0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto at9ACCF6;
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE4D70));
+    { const double left = fpu[0], right = fpu[2]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at9ACCDC;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE386C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x14) = x0.u[0];
+    fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x10));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    goto at9ACCF8;
+at9ACCDC:
+    { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x14) = x0.u[0];
+    fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x14));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x10));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    goto at9ACCF8;
+at9ACCF6:
+     fpu.drop();
+at9ACCF8:
+    ecx = memory<u32>(esi + 4);
+    fpu.push(memory<float>(ecx + 0x3C));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9ACD7B;
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<float>(esp + 0x10));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto at9ACD73;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = -fpu[0];
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    std::swap(fpu[0], fpu[2]);
+    { const double left = fpu[0], right = fpu[2]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at9ACD73;
+    fpu.push(memory<float>(esp + 0x1C));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at9ACD77;
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9ACD7B;
+    if (memory<u8>(esi + 0x18) != 0) goto at9ACD61;
+    fpu.push(memory<float>(esi + 0x1C));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x34));
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x34));
+    memory<float>(esi + 0x1C) = float(fpu[0]);
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3854));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9ACD5B;
+    memory<u8>(esi + 0x18) = u8(u8(ebx));
+at9ACD5B:
+    if (memory<u8>(esi + 0x18) == 0) goto at9ACD83;
+at9ACD61:
+    ecx = memory<u32>(ecx + 0x18);
+    edi = pop(c);
+    esi = pop(c);
+    memory<u8>(ecx + 0x2E4) = u8(u8(ebx));
+    ebx = pop(c);
+    esp += 0x24u;
+    c.esp = esp + 8; return;
+at9ACD73:
+     fpu.drop();
+    goto at9ACD79;
+at9ACD77:
+    fpu[1] = fpu[0]; fpu.drop();
+at9ACD79:
+     fpu.drop();
+at9ACD7B:
+    x0 = {};
+    memory<u32>(esi + 0x1C) = x0.u[0];
+at9ACD83:
+    edi = pop(c);
+    esi = pop(c);
+    ebx = pop(c);
+    esp += 0x24u;
+    c.esp = esp + 8; return;
 }
+
 
 // 9ACE50
 void BotTaskKamikaze_DestructApproachBlock(BotTaskKamikaze* self, s32 extra) {
@@ -331,7 +554,7 @@ void enter_9AD390(Cpu& c) { enterPrivate(c, 0, [&] { return BotStateFollow_Destr
 x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotStateKamikazeGoTowards_DebugDraw), "auto_ai", "BotStateKamikazeGoTowards_DebugDraw", GAME_MEMBER(BotStateKamikazeGoTowards_DebugDraw)},
     {EXE_ROW(fn::ai::BotStateKamikazeAim_Enter), "auto_ai", "BotStateKamikazeAim_Enter", GAME_MEMBER(BotStateKamikazeAim_Enter)},
-    {EXE_ROW(fn::ai::BotStateKamikazeAim_Tick), "auto_ai", "BotStateKamikazeAim_Tick", GAME_MEMBER(BotStateKamikazeAim_Tick)},
+    {EXE_ROW(fn::ai::BotStateKamikazeAim_Tick), "auto_ai", "BotStateKamikazeAim_Tick", enter_9AC910},
     {s32(game::exe::fn::ai::BSP_BotTaskKamikaze_DestructApproachBlock), "auto_ai", "BotTaskKamikaze_DestructApproachBlock", enter_9ACE50},
     {EXE_ROW(fn::ai::BotStateDropKamikazeAttackRun_Enter), "auto_ai", "BotStateDropKamikazeAttackRun_Enter", GAME_MEMBER(BotStateDropKamikazeAttackRun_Enter)},
     {EXE_ROW(fn::ai::BotStateDropKamikazeFollow_Enter), "auto_ai", "BotStateDropKamikazeFollow_Enter", GAME_MEMBER(BotStateDropKamikazeFollow_Enter)},

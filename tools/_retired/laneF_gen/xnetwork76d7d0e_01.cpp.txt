@@ -1,0 +1,63 @@
+// 76E520
+// to polish: 7 places without a name
+void Session_EnqueueIncomingMessage(Session* self, Object_30* object, Object_31* object2) {
+    // the stream and the message where the exe (76E520) has them in its frame, so that what fills the stream sees the same place:
+    // entry esp - 0x444 is the exe's esp after its pushes; the message at +10h, the stream at +28h, its 1024 bytes at +38h
+    auto& c = game::cpu();
+    const u32 keep = c.esp, frame = keep - 0x444;
+    struct Restore { x32::Cpu& c; u32 esp; ~Restore() { c.esp = esp; } } restore{c, keep};
+    c.esp = frame;
+    Object_33& local = *pointer<Object_33>(frame + 0x28);
+    local.field_0.address = addressOf(&local.field_10);
+    local.field_8.address = addressOf(&local.field_10);
+    local.field_4 = 1024;
+    local.field_C = 0;
+    at<u8>(&local, 0x10) = 0;                                               // only the first byte, as the exe
+    callVirtual(object, 1, {&local});
+    SessionMessage& sessionMessage = *pointer<SessionMessage>(frame + 0x10);
+    sessionMessage.field_4.address = addressOf(&local.field_10);
+    sessionMessage.mode = 1024;
+    sessionMessage.kind = 0;
+    sessionMessage.source.address = addressOf(&local.field_10);
+    sessionMessage.vtable = kTable_Session;
+    sessionMessage.sender = 0;
+    auto* fromBitStream = exe::SessionMessage_CreateFromBitStream(&sessionMessage);
+    at<u16>(fromBitStream, 0x18) = at<u16>(object2, 0x174);   // a 16-bit copy in the exe (76E5B2 mov ax / mov word): the upper half stays
+    exe::function_782790(fromBitStream, g_F876B0);
+    fromBitStream->field_14 = object->field_14;
+    if (!self->field_258) {
+        const s32 result = call<s32>(imported(kImport_InterlockedIncrement), 0, {&self->field_250});
+        at<s32>(self->field_24C, result * 4 + -4) = addressOf(fromBitStream);
+    }
+    else {
+        const u32 value = s32(self->field_258.address - self->field_24C.address) >> 2;
+        if (self->field_250 == self->field_254) {
+            const u32 value2 = self->field_254 * 2 + 2;
+            if (value2 > self->field_254) {
+                self->field_254 = value2;
+                auto* new_ = as<Object_16>(exe::operator_new((highProductUnsigned(value2, 4u) != 0u ? -1 : 0) | value2 * 4));
+                if (self->field_24C) {
+                    for (u32 i = 0u; i < self->field_250; ++i) at<s32>(new_, s32(i) * 4) = at<s32>(self->field_24C, s32(i) * 4);
+                    exe::free(self->field_24C);
+                }
+                self->field_24C.address = addressOf(new_);
+            }
+        }
+        u32 value_250 = self->field_250;
+        if (value_250 > value) {
+            for (;;) {
+                auto* child_24C = self->field_24C.get();
+                const u32 value3 = value_250 - 1;
+                at<s32>(child_24C, s32(value_250) * 4) = at<s32>(child_24C, s32(value_250) * 4 + -4);
+                if (value3 <= value) break;
+                value_250 = value3;
+            }
+        }
+        at<s32>(self->field_24C, s32(value) * 4) = addressOf(fromBitStream);
+        ++self->field_250;
+        self->field_258.address = addressOf(advance(self->field_24C.get(), s32(value) * 4 + 4));
+    }
+    sessionMessage.vtable = kTable_Session;
+    if (sessionMessage.sender != 0) exe::free_BF65AC(sessionMessage.field_4);
+}
+

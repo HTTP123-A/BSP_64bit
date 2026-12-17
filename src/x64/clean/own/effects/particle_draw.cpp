@@ -74,8 +74,9 @@ u32 drawAxial(AxialKind* kind, Particle* p, float share, u32, const Matrix* spac
     constexpr u16 kOne = 0x3C00;
     if (p->layer->opacity < kFaintest) return 0;
     ParticleModel& model = *p->layer->model.get();
-    s32& left = kind->distorts ? model.distortingLeft : model.spritesLeft;
-    Ref<SpriteCorner>& next = kind->distorts ? model.nextDistorting : model.nextSprite;
+    const bool distorts = p->kind->distorts;                               // 122F46F: the particle's own kind, not the one drawing it
+    s32& left = distorts ? model.distortingLeft : model.spritesLeft;
+    Ref<SpriteCorner>& next = distorts ? model.nextDistorting : model.nextSprite;
     if (left <= 0) return 0;
     const float life = p->life / 100.0f;
     const Vec3 up = space->up.v;

@@ -44,11 +44,6 @@ bool BotStateLevelBombAim_ShouldAbort(BotStateLevelBombAim* self) {
     return false;
 }
 
-// 9B7B60
-s32 Static00F8A474_Get() {
-    return s32(game::exe::var::data::data_F8A474);
-}
-
 // 9B7B70
 // to polish: 3 places without a name
 bool BotTaskLevelBomb_IsAttackState(BotTaskLevelBomb* self, BotStateLevelBombPrepare* botStateLevelBombPrepare) {
@@ -152,7 +147,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::weapons::BSP_BotStateLevelBombGoAway_IsClear), "auto_ai", "BotStateLevelBombGoAway_IsClear", GAME_MEMBER(BotStateLevelBombGoAway_IsClear)},
     {EXE_ROW(fn::weapons::BSP_BotStateLevelBombAim_ShouldRelease), "auto_ai", "BotStateLevelBombAim_ShouldRelease", GAME_MEMBER(BotStateLevelBombAim_ShouldRelease)},
     {EXE_ROW(fn::weapons::BSP_BotStateLevelBombAim_ShouldAbort), "auto_ai", "BotStateLevelBombAim_ShouldAbort", GAME_MEMBER(BotStateLevelBombAim_ShouldAbort)},
-    {EXE_ROW(fn::ai::Static00F8A474_Get), "auto_ai", "Static00F8A474_Get", GAME_STDCALL(Static00F8A474_Get)},
     {EXE_ROW(fn::weapons::BSP_BotTaskLevelBomb_IsAttackState), "auto_ai", "BotTaskLevelBomb_IsAttackState", GAME_MEMBER(BotTaskLevelBomb_IsAttackState)},
     {EXE_ROW(fn::ai::BotTaskLevelBomb_CommandClass), "auto_ai", "BotTaskLevelBomb_CommandClass", GAME_STDCALL(BotTaskLevelBomb_CommandClass)},
     {EXE_ROW(fn::ai::BotTaskLevelBomb_GetName), "auto_ai", "BotTaskLevelBomb_GetName", GAME_STDCALL(BotTaskLevelBomb_GetName)},

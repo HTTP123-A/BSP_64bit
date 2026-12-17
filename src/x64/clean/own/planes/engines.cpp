@@ -206,9 +206,9 @@ void stepSurface(ControlSurface* s, float wanted) {
     if (s->place == wanted || !(at<float>(s->node.get(), 0xAC) > 0.0f)) return;                               // hidden parts stay where they are
     constexpr float kStep = 0.05f;
     s->place = stepTowards(s->place, wanted, kStep);
-    const float angle = -(s->mostAngle * s->place), sine = std::sin(angle), cosine = std::cos(angle);
-    const Pose rest = s->rest.pose();
-    const Matrix pose = Matrix::of({{rest.turn.apply({cosine, 0.0f, -sine}), rest.turn.apply({0.0f, 1.0f, 0.0f}), rest.turn.apply({sine, 0.0f, cosine})}, rest.place});
+    const float angle = -(s->mostAngle * s->place), sine = static_cast<float>(std::sin(static_cast<double>(angle))), cosine = static_cast<float>(std::cos(static_cast<double>(angle)));   // fsin / fcos
+    const Matrix turn = Matrix::of({{{cosine, 0.0f, -sine}, {0.0f, 1.0f, 0.0f}, {sine, 0.0f, cosine}}, {0.0f, 0.0f, 0.0f}});     // B646E0: about the up axis
+    const Matrix pose = turn.times(s->rest);                              // 413920
     callVirtual(s->node.get(), 14, {&pose});
 }
 enum SurfaceKind : s32 { kLeftAileron = 0, kRightAileron = 1, kElevatorPart = 2, kRudder = 3, kNoSurface = 5 };

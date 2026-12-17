@@ -1,0 +1,12 @@
+// 996C00
+void BotConditionTimed_Load(BotConditionTimed* self, BotCondition* botCondition) {
+    if (callVirtual<bool>(botCondition, 5, {0, kText_decorated})) {
+        callVirtual(botCondition, 1, {0, kText_decorated});
+        self->field_4 = exe::BotCondition_CreateFromArchive(botCondition);
+        callVirtual(botCondition, 2);
+    }
+    float local{};
+    callVirtual(botCondition, 4, {0, kText_timeLeft, 2, &local});
+    self->field_8 = g_F876A4 + local;
+}
+

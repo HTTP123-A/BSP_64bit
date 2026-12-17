@@ -7,121 +7,296 @@
 namespace game::xmenuab9240e {
 namespace {
 // AB9240
-// to polish: 28 places without a name
-void GuiText_PositionCursor(GuiText* self, u32 index) {
-    exe::GuiText_EnsureCursorModel(self);
-    const u32 text2 = self->text;
-    if (index >= text2) index = text2;
-    auto* font = self->font.get();
-    self->field_180 = index;
-    auto* child_F0 = self->field_F0.get();
-    float firstGlyphX = self->firstGlyphX;
-    const float x = float(s16(font->lineHeight));
-    if (!child_F0) child_F0 = pointer<Object_3>(game::exe::var::data::emptyWideText);
-    auto* selectGlyph = exe::Font_SelectGlyph(font, child_F0->field_0);
-    u32 value = 0u;
-    while (value < self->field_180) {
-        selectGlyph = exe::Font_SelectGlyph(self->font, child_F0->field_0);
-        ++value;
-        child_F0 = advance(child_F0, 2);
-        firstGlyphX = float(selectGlyph->field_12) * self->glyphScale + firstGlyphX;
-    }
-    self->field_190 = firstGlyphX / 9.6e+02f;
-    s32 value_14 = s16(selectGlyph->field_10);
-    const float x2 = firstGlyphX + float(value_14);
-    float x3{};
-    if (self->field_17C == 1) {
-        value_14 = selectGlyph->field_14;
-        x3 = x2 + float(value_14);
-    }
-    else {
-        x3 = x2 + 2.0f;
-    }
-    const float x4 = x2 / 9.6e+02f;
-    const float global_E12FD4 = g_E12FD4;
-    const float x5 = 0.0f / 7.2e+02f * global_E12FD4;
-    const float x6 = x3 / 9.6e+02f;
-    const float x7 = (x + 0.0f + 1.0f - 1.0f) / 7.2e+02f * global_E12FD4;
-    auto* vertexStream = exe::Geometry_GetVertexStream(exe::GeneratedModel_GetGeometry(self->generatedModel_184, 0), 0);
-    callVirtual(vertexStream, 4, {0, 0, 0});
-    auto* p = as<Vec3>(&vertexStream->field_8->items_0[vertexStream->field_10]);
-    p->x = x4;
-    p->z = 0.0f;
-    p->y = x7;
-    auto* object = as<Object_9>(&vertexStream->field_8->items_0[vertexStream->field_28]);
-    object->field_0 = 0.0f;
-    object->field_4 = 0.0f;
-    const s32 value_34 = vertexStream->field_34;
-    const u32 value2 = (((((((value_14 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
-    if (value_34 < 0) {
-        auto* child_8 = vertexStream->field_8.get();
-        at<float>(child_8, vertexStream->field_38) = 1.0f;
-        at<float>(child_8, vertexStream->field_3C) = 1.0f;
-        at<float>(child_8, vertexStream->field_40) = 1.0f;
-        at<float>(child_8, vertexStream->field_44) = 1.0f;
-    }
-    else {
-        at<s32>(vertexStream->field_8, value_34) = value2;
-    }
-    auto* object2 = as<Object_8>(advance(vertexStream->field_8.get(), vertexStream->field_10 + vertexStream->field_C));
-    object2->field_0 = x4;
-    object2->field_4 = x5;
-    object2->field_8 = 0.0f;
-    auto* object3 = as<Object_8>(advance(vertexStream->field_8.get(), vertexStream->field_28 + vertexStream->field_C));
-    object3->field_0 = 0.0f;
-    object3->field_4 = 0.0f;
-    const s32 value_342 = vertexStream->field_34;
-    const u32 value3 = (((((((value2 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
-    if (value_342 < 0) {
-        auto* object4 = as<Object_8>(&vertexStream->field_8->items_0[vertexStream->field_C]);
-        at<float>(object4, vertexStream->field_38) = 1.0f;
-        at<float>(object4, vertexStream->field_3C) = 1.0f;
-        at<float>(object4, vertexStream->field_40) = 1.0f;
-        at<float>(object4, vertexStream->field_44) = 1.0f;
-    }
-    else {
-        at<s32>(vertexStream->field_8, value_342 + vertexStream->field_C) = value3;
-    }
-    auto* object5 = as<Object_10>(advance(vertexStream->field_8.get(), vertexStream->field_C * 2 + vertexStream->field_10));
-    object5->field_0 = x6;
-    object5->field_4 = x7;
-    object5->field_8 = 0.0f;
-    auto* object6 = as<Object_10>(advance(vertexStream->field_8.get(), vertexStream->field_C * 2 + vertexStream->field_28));
-    object6->field_0 = 0.0f;
-    object6->field_4 = 0.0f;
-    const s32 value_343 = vertexStream->field_34;
-    const u32 value4 = (((((((value3 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
-    if (value_343 < 0) {
-        auto* object7 = as<Object_10>(advance(vertexStream->field_8.get(), vertexStream->field_C * 2));
-        at<float>(object7, vertexStream->field_38) = 1.0f;
-        at<float>(object7, vertexStream->field_3C) = 1.0f;
-        at<float>(object7, vertexStream->field_40) = 1.0f;
-        at<float>(object7, vertexStream->field_44) = 1.0f;
-    }
-    else {
-        at<s32>(vertexStream->field_8, vertexStream->field_C * 2 + value_343) = value4;
-    }
-    auto* object8 = as<Object_11>(advance(vertexStream->field_8.get(), vertexStream->field_C * 3 + vertexStream->field_10));
-    object8->field_0 = x6;
-    object8->field_4 = x5;
-    object8->field_8 = 0.0f;
-    auto* object9 = as<Object_11>(advance(vertexStream->field_8.get(), vertexStream->field_C * 3 + vertexStream->field_28));
-    const u32 value5 = (((((((value4 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu) | 0xFF000000u;
-    object9->field_0 = 0.0f;
-    object9->field_4 = 0.0f;
-    const s32 value_344 = vertexStream->field_34;
-    if (value_344 >= 0) {
-        const s32 value_C = vertexStream->field_C;
-        at<s32>(vertexStream->field_8, value_C * 2 + value_344 + value_C) = value5;
-        callVirtual(vertexStream, 5);
-        return;
-    }
-    auto* object10 = as<Object_11>(advance(vertexStream->field_8.get(), vertexStream->field_C * 3));
-    at<float>(object10, vertexStream->field_38) = 1.0f;
-    at<float>(object10, vertexStream->field_3C) = 1.0f;
-    at<float>(object10, vertexStream->field_40) = 1.0f;
-    at<float>(object10, vertexStream->field_44) = 1.0f;
-    callVirtual(vertexStream, 5);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_AB9240(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2], &x3 = c.x[3], &x4 = c.x[4];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
+    u32 &word30 = memory<u32>(entry - 0x30);
+    word20 = esi;
+    esi = ecx;
+    enter(c, entry - 0x20, game::exe::fn::guiText::ensureCursorModel, game::exe::fn::guiText::positionCursor + 0xB);  // GuiText_EnsureCursorModel
+    eax = memory<u32>(esi + 0xEC);
+    ecx = arg1;
+    if (ecx >= eax) goto atAB925B;
+    eax = ecx;
+atAB925B:
+    ecx = memory<u32>(esi + 0x108);
+    { const u32 bits = memory<u32>(esi + 0x18C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x180) = eax;
+    eax = u32(s32(s16(memory<u16>(ecx + 0x14))));
+    word24 = edi;
+    edi = memory<u32>(esi + 0xF0);
+    { const u32 result = u32(edi); zero = result == 0; }
+    arg1 = x0.u[0];
+    x0.f[0] = float(s32(eax));
+    word1C = x0.u[0];
+    if (!zero) goto atAB9293;
+    edi = game::exe::var::data::emptyWideText;
+atAB9293:
+    edx = memory<u16>(edi);
+    word28 = ebx;
+    word2C = edx;
+    enter(c, entry - 0x2C, game::exe::fn::menu::glyph, game::exe::fn::guiText::positionCursor + 0x5D);  // Font_SelectGlyph
+    ebx = 0;
+    if (memory<u32>(esi + 0x180) <= ebx) goto atAB92E7;
+    goto atAB92B0;
+atAB92B0:
+    eax = memory<u16>(edi);
+    ecx = memory<u32>(esi + 0x108);
+    word2C = eax;
+    enter(c, entry - 0x2C, game::exe::fn::menu::glyph, game::exe::fn::guiText::positionCursor + 0x7F);  // Font_SelectGlyph
+    ecx = memory<u16>(eax + 0x12);
+    word18 = ecx;
+    ebx += 1;
+    edi += 2;
+    { const u32 left = ebx, right = memory<u32>(esi + 0x180), result = u32(left - right); carry = left < right; }
+    fpu.push(part<s32>(word18, 0));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x1D8));
+    fpu[0] = fpu.add(fpu[0], part<float>(arg1, 0));
+    part<float>(arg1, 0) = float(fpu.pop());
+    if (carry) goto atAB92B0;
+atAB92E7:
+    { const u32 left = memory<u32>(esi + 0x17C), right = 1, result = u32(left - right); zero = result == 0; }
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    ebx = word28;
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CEC380));
+    fpu[1] = fpu.div(fpu[1], fpu[0]);
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esi + 0x190) = float(fpu.pop());
+    edx = u32(s32(s16(memory<u16>(eax + 0x10))));
+    arg1 = edx;
+    fpu.push(part<s32>(arg1, 0));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word10, 0) = float(fpu[0]);
+    if (!zero) goto atAB932B;
+    eax = memory<u16>(eax + 0x14);
+    arg1 = eax;
+    fpu.push(part<s32>(arg1, 0));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    goto atAB9331;
+atAB932B:
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A308));
+atAB9331:
+    part<float>(word8, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x184);
+    fpu.push(part<float>(word1C, 0));
+    word28 = 0;
+    fpu.push(0.0);
+    word2C = 0;
+    fpu[1] = fpu.add(fpu[1], fpu[0]);
+    fpu.push(1.0);
+    fpu[2] = fpu.add(fpu[2], fpu[0]);
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word8, 0));
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu.push(part<float>(word10, 0));
+    fpu[0] = fpu.div(fpu[0], fpu[2]);
+    part<float>(word10, 0) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CEF1B8));
+    fpu[1] = fpu.div(fpu[1], fpu[0]);
+    fpu.push(memory<float>(game::exe::var::menu::inValue));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    fpu[3] = fpu.div(fpu[0], fpu[3]); fpu.drop();
+    std::swap(fpu[0], fpu[2]);
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    fpu[2] = fpu.div(fpu[0], fpu[2]); fpu.drop();
+    fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word14, 0) = float(fpu.pop());
+    enter(c, entry - 0x2C, game::exe::fn::effects::geometry, game::exe::fn::guiText::positionCursor + 0x162);  // GeneratedModel_GetGeometry
+    ecx = eax;
+    enter(c, entry - 0x28, game::exe::fn::effects::vertexStream, game::exe::fn::guiText::positionCursor + 0x169);  // Geometry_GetVertexStream
+    esi = eax;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 0x10);
+    word28 = 0;
+    word2C = 0;
+    word30 = 0;
+    ecx = esi;
+    enter(c, entry - 0x30, eax, game::exe::fn::guiText::positionCursor + 0x17A);
+    fpu.push(part<float>(word10, 0));
+    eax = memory<u32>(esi + 8);
+    eax += memory<u32>(esi + 0x10);
+    x0 = {};
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    memory<float>(eax) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    memory<u32>(eax + 8) = x0.u[0];
+    memory<float>(eax + 4) = float(fpu.pop());
+    eax = memory<u32>(esi + 8);
+    eax += memory<u32>(esi + 0x28);
+    setLow(ecx, 0xFFu);
+    memory<u32>(eax) = x0.u[0];
+    memory<u32>(eax + 4) = x0.u[0];
+    eax = memory<u32>(esi + 0x34);
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    part<u8>(arg1, 2) = u8(u8(ecx));
+    part<u8>(arg1, 1) = u8(u8(ecx));
+    part<u8>(arg1, 0) = u8(u8(ecx));
+    part<u8>(arg1, 3) = u8(u8(ecx));
+    if (less) goto atAB9411;
+    edx = memory<u32>(esi + 8);
+    edi = arg1;
+    memory<u32>(eax + edx) = edi;
+    goto atAB9434;
+atAB9411:
+    edx = memory<u32>(esi + 0x38);
+    eax = memory<u32>(esi + 8);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x3C);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x40);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x44);
+    memory<u32>(eax + edx) = x1.u[0];
+atAB9434:
+    eax = memory<u32>(esi + 8);
+    eax += memory<u32>(esi + 0x10);
+    { const u32 bits = word10; x2 = {}; x2.u[0] = bits; }
+    eax += memory<u32>(esi + 0xC);
+    { const u32 bits = wordC; x3 = {}; x3.u[0] = bits; }
+    memory<u32>(eax) = x2.u[0];
+    memory<u32>(eax + 4) = x3.u[0];
+    memory<u32>(eax + 8) = x0.u[0];
+    eax = memory<u32>(esi + 8);
+    eax += memory<u32>(esi + 0x28);
+    part<u8>(arg1, 2) = u8(u8(ecx));
+    eax += memory<u32>(esi + 0xC);
+    part<u8>(arg1, 1) = u8(u8(ecx));
+    memory<u32>(eax) = x0.u[0];
+    memory<u32>(eax + 4) = x0.u[0];
+    eax = memory<u32>(esi + 0x34);
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    part<u8>(arg1, 0) = u8(u8(ecx));
+    part<u8>(arg1, 3) = u8(u8(ecx));
+    if (less) goto atAB9491;
+    edx = memory<u32>(esi + 8);
+    edi = arg1;
+    edx += eax;
+    eax = memory<u32>(esi + 0xC);
+    memory<u32>(edx + eax) = edi;
+    goto atAB94B7;
+atAB9491:
+    eax = memory<u32>(esi + 8);
+    eax += memory<u32>(esi + 0xC);
+    edx = memory<u32>(esi + 0x38);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x3C);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x40);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x44);
+    memory<u32>(eax + edx) = x1.u[0];
+atAB94B7:
+    edx = memory<u32>(esi + 8);
+    eax = memory<u32>(esi + 0xC);
+    { const u32 bits = word18; x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = word14; x4 = {}; x4.u[0] = bits; }
+    eax = edx + eax * 2;
+    eax += memory<u32>(esi + 0x10);
+    part<u8>(arg1, 2) = u8(u8(ecx));
+    memory<u32>(eax) = x2.u[0];
+    memory<u32>(eax + 4) = x4.u[0];
+    memory<u32>(eax + 8) = x0.u[0];
+    eax = memory<u32>(esi + 0xC);
+    edx = memory<u32>(esi + 8);
+    eax = edx + eax * 2;
+    eax += memory<u32>(esi + 0x28);
+    part<u8>(arg1, 1) = u8(u8(ecx));
+    memory<u32>(eax) = x0.u[0];
+    memory<u32>(eax + 4) = x0.u[0];
+    eax = memory<u32>(esi + 0x34);
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    part<u8>(arg1, 0) = u8(u8(ecx));
+    part<u8>(arg1, 3) = u8(u8(ecx));
+    if (less) goto atAB951B;
+    edx = memory<u32>(esi + 0xC);
+    edi = arg1;
+    eax = eax + edx * 2;
+    edx = memory<u32>(esi + 8);
+    memory<u32>(eax + edx) = edi;
+    goto atAB9544;
+atAB951B:
+    edx = memory<u32>(esi + 8);
+    eax = memory<u32>(esi + 0xC);
+    eax = edx + eax * 2;
+    edx = memory<u32>(esi + 0x38);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x3C);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x40);
+    memory<u32>(eax + edx) = x1.u[0];
+    edx = memory<u32>(esi + 0x44);
+    memory<u32>(eax + edx) = x1.u[0];
+atAB9544:
+    eax = memory<u32>(esi + 0xC);
+    eax = eax + eax * 2;
+    eax += memory<u32>(esi + 8);
+    part<u8>(arg1, 2) = u8(u8(ecx));
+    eax += memory<u32>(esi + 0x10);
+    part<u8>(arg1, 1) = u8(u8(ecx));
+    memory<u32>(eax) = x2.u[0];
+    memory<u32>(eax + 4) = x3.u[0];
+    memory<u32>(eax + 8) = x0.u[0];
+    eax = memory<u32>(esi + 0xC);
+    eax = eax + eax * 2;
+    eax += memory<u32>(esi + 8);
+    part<u8>(arg1, 0) = u8(u8(ecx));
+    eax += memory<u32>(esi + 0x28);
+    part<u8>(arg1, 3) = u8(u8(ecx));
+    memory<u32>(eax) = x0.u[0];
+    memory<u32>(eax + 4) = x0.u[0];
+    eax = memory<u32>(esi + 0x34);
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    edi = word24;
+    if (less) goto atAB95AD;
+    ecx = memory<u32>(esi + 0xC);
+    edx = arg1;
+    eax = eax + ecx * 2;
+    eax += ecx;
+    ecx = memory<u32>(esi + 8);
+    memory<u32>(eax + ecx) = edx;
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x14);
+    ecx = esi;
+    enter(c, entry - 0x20, edx, game::exe::fn::guiText::positionCursor + 0x366);
+    esi = word20;
+    c.esp = entry + 8; return;
+atAB95AD:
+    eax = memory<u32>(esi + 0xC);
+    ecx = memory<u32>(esi + 0x38);
+    eax = eax + eax * 2;
+    eax += memory<u32>(esi + 8);
+    memory<u32>(eax + ecx) = x1.u[0];
+    edx = memory<u32>(esi + 0x3C);
+    memory<u32>(eax + edx) = x1.u[0];
+    ecx = memory<u32>(esi + 0x40);
+    memory<u32>(eax + ecx) = x1.u[0];
+    edx = memory<u32>(esi + 0x44);
+    memory<u32>(eax + edx) = x1.u[0];
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0x14);
+    ecx = esi;
+    enter(c, entry - 0x20, edx, game::exe::fn::guiText::positionCursor + 0x39F);
+    esi = word20;
+    c.esp = entry + 8; return;
 }
 
 // AB9650
@@ -1633,7 +1808,7 @@ GuiSection* GuiSection_CopyConstruct(GuiSection* self, Object_42* object) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::guiText::positionCursor), "auto_menu", "GuiText_PositionCursor", GAME_MEMBER(GuiText_PositionCursor)},
+    {EXE_ROW(fn::guiText::positionCursor), "auto_menu", "GuiText_PositionCursor", enter_AB9240},
     {EXE_ROW(fn::menu::constructText), "auto_menu", "GuiText_Construct", GAME_MEMBER(GuiText_Construct)},
     {EXE_ROW(fn::menu::GuiText_ReadProperties), "auto_menu", "GuiText_ReadProperties", GAME_MEMBER(GuiText_ReadProperties)},
     {EXE_ROW(fn::menu::GuiCurve_DescribeProperties), "auto_menu", "GuiCurve_DescribeProperties", GAME_MEMBER(GuiCurve_DescribeProperties)},
@@ -1646,7 +1821,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::GuiSection_DescribeProperties), "auto_menu", "GuiSection_DescribeProperties", GAME_MEMBER(GuiSection_DescribeProperties)},
     {EXE_ROW(fn::menu::GuiSection_CopyConstruct), "auto_menu", "GuiSection_CopyConstruct", GAME_MEMBER(GuiSection_CopyConstruct)},
 };
-extern "C" const x32::Fn k3a_00AB9240 = GAME_MEMBER(GuiText_PositionCursor); extern "C" void k3_00AB9240(x32::Cpu& c) { k3a_00AB9240(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AB9240 = enter_AB9240; extern "C" void k3_00AB9240(x32::Cpu& c) { k3a_00AB9240(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00ABCA10 = GAME_MEMBER(GuiCurve_RebuildControlPoints); extern "C" void k3_00ABCA10(x32::Cpu& c) { k3a_00ABCA10(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

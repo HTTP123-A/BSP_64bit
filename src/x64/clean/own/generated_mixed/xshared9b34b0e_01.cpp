@@ -21,11 +21,6 @@ BotTaskLand* function_9B34C0(BotTaskLand* self, u32 arg1) {
     return botTaskLand;
 }
 
-// 9BC680
-void Vt00D20838_Destruct(Vt00D20838* self) {
-    self->field_0 = kTable_BotApproachMoveOnPath;
-}
-
 // 9BE2E0
 BotApproachMoveTo* function_9BE2E0(BotApproachMoveTo* self, u32 arg1) {
     self->field_0 = kTable_BotApproachMoveTo;
@@ -120,7 +115,6 @@ void NamedPointerListArray_Resize(NamedPointerListArray* self, s32 arg1) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::mixed::function_9B34B0), "auto_mixed", "function_9B34B0", GAME_MEMBER(function_9B34B0)},
     {EXE_ROW(fn::mixed::function_9B34C0), "auto_mixed", "function_9B34C0", GAME_MEMBER(function_9B34C0)},
-    {EXE_ROW(fn::mixed::Vt00D20838_Destruct), "auto_mixed", "Vt00D20838_Destruct", GAME_MEMBER(Vt00D20838_Destruct)},
     {EXE_ROW(fn::mixed::function_9BE2E0), "auto_mixed", "function_9BE2E0", GAME_MEMBER(function_9BE2E0)},
     {EXE_ROW(fn::mixed::function_9F7620), "auto_mixed", "function_9F7620", GAME_MEMBER(function_9F7620)},
     {EXE_ROW(fn::mixed::GameSingleton_00f8aafc_ResetSingleton), "auto_mixed", "GameSingleton_00f8aafc_ResetSingleton", GAME_MEMBER(GameSingleton_00f8aafc_ResetSingleton)},

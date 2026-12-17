@@ -319,20 +319,6 @@ bool InputBackend_ReadEvent(InputBackend* self, s32* to, s32* to2, s32* to3, Mat
     }
 }
 
-// A90DC0
-void NativeInputBackendClass_Destroy(Object_22* self) {
-    const s32 value_18 = self->field_18;
-    if (value_18 != 0) exe::free(value_18);
-    self->field_18 = 0;
-    self->field_1C = 0;
-    self->field_20 = 0;
-    const s32 value_8 = self->field_8;
-    if (value_8 != 0) exe::free(value_8);
-    self->field_8 = 0;
-    self->field_C = 0;
-    self->field_10 = 0;
-}
-
 // A90E00
 void NativeInputBackendGroups_Destroy(InputBackend* self) {
     self->field_0 = kTable_InputBackend;
@@ -377,17 +363,6 @@ void function_A911A0() {
     logic_error_std.field_0 = kTable_length_error_std;
     exe::throwException(&logic_error_std, s32(game::exe::var::rdata::rdata_D83F98));
     return;
-}
-
-// A914C0
-Object_26* NativeInputBackendClass_Construct(Object_26* self) {
-    self->field_8 = 0;
-    self->field_C = 0;
-    self->field_10 = 0;
-    self->field_18 = 0;
-    self->field_1C = 0;
-    self->field_20 = 0;
-    return self;
 }
 
 // A91570
@@ -481,10 +456,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_InputDeviceTable_ResetSlots), "auto_camera_and_input", "InputDeviceTable_ResetSlots", GAME_MEMBER(InputDeviceTable_ResetSlots)},
     {EXE_ROW(fn::camera::BSP_InputDeviceTable_AttachDevice), "auto_camera_and_input", "InputDeviceTable_AttachDevice", GAME_MEMBER(InputDeviceTable_AttachDevice)},
     {EXE_ROW(fn::camera_and_input::InputBackend_ReadEvent), "auto_camera_and_input", "InputBackend_ReadEvent", GAME_MEMBER(InputBackend_ReadEvent)},
-    {EXE_ROW(fn::camera::BSP_NativeInputBackendClass_Destroy), "auto_camera_and_input", "NativeInputBackendClass_Destroy", GAME_MEMBER(NativeInputBackendClass_Destroy)},
     {EXE_ROW(fn::camera::BSP_NativeInputBackendGroups_Destroy), "auto_camera_and_input", "NativeInputBackendGroups_Destroy", GAME_MEMBER(NativeInputBackendGroups_Destroy)},
     {EXE_ROW(fn::camera_and_input::function_A911A0), "auto_camera_and_input", "function_A911A0", GAME_STDCALL(function_A911A0)},
-    {EXE_ROW(fn::camera::BSP_NativeInputBackendClass_Construct), "auto_camera_and_input", "NativeInputBackendClass_Construct", GAME_MEMBER(NativeInputBackendClass_Construct)},
     {EXE_ROW(fn::camera::BSP_NativeInputBackendGroups_Construct), "auto_camera_and_input", "NativeInputBackendGroups_Construct", GAME_MEMBER(NativeInputBackendGroups_Construct)},
     {EXE_ROW(fn::inputDevices::takeInUse), "auto_camera_and_input", "InputBackend_ActivateDeviceSlot_Provisional", GAME_MEMBER(InputBackend_ActivateDeviceSlot_Provisional)},
 };

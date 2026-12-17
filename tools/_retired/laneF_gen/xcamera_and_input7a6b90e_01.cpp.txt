@@ -1,0 +1,136 @@
+// 7A7200
+// to polish: block left with break
+void MovCam_SetPathWalk(MovCam* self, PathObject* pathObject, s32 arg2, s32 arg3, float x4, s32 arg5, float x6, s32 arg7, s32 arg8) {
+    exe::MovCam_ClearPathRecords(self);
+    const s32 value = arg3 - arg2;
+    const u32 value2 = value >> 31;
+    const s32 value3 = (value ^ value2) - value2 + 1;
+    const s32 value4 = (arg3 >= arg2) * 2 - 1;
+    u32 local[2]{};
+    u32 local2[3]{};
+    float x_2C{};
+    Object_12* entity{};
+    float x_30{};
+    Object_11* result2{};
+    s32 value_20{};
+    Object_11* result3{};
+    Vec3* pointToWorldCached{};
+    Object_13* pathPointPair{};
+    Object_11* result4{};
+    float x_38{};
+    Object_11* result5{};
+    MovCam* movCam{};
+    float x_2C2{};
+    Object_11* result6{};
+    float x_302{};
+    Object_11* result7{};
+    Object_11* result{};
+    Object_11* result8{};
+    for (s32 i = 0; i < value3; ++i) {
+        s32 value5 = i * 4;
+        s32 value6{};
+        if (u8(arg5) == 0) {
+            value6 = i + 2;
+            value5 += 8;
+        }
+        else {
+            value6 = i;
+        }
+        auto* child_4 = self->field_478.field_4.get();
+        auto* object = &self->field_478;
+        const u32 value7 = child_4 ? u32(object->field_8 - s32(addressOf(child_4)) >> 2) : 0u;
+        const u32 value8 = value6 + 1;
+        if (value7 < value8) exe::function_79EB10(object, value8, 0);
+        auto* allocate2 = as<Object_15>(allocate(76u));
+        if (!allocate2) {
+            allocate2 = nullptr;
+        }
+        else {
+            allocate2->field_4 = 0;
+            allocate2->field_8 = 0;
+            allocate2->field_C = 0;
+            allocate2->field_14 = 0;
+            allocate2->field_10 = 0;
+            allocate2->field_0 = kTable_MovCam;
+            allocate2->field_18 = 0.0f;
+            allocate2->field_1C = 0.0f;
+            allocate2->field_20 = 0.0f;
+            allocate2->field_24 = 0;
+            allocate2->field_28 = 0.0f;
+            allocate2->field_2C = 0.0f;
+            allocate2->field_30 = 0.0f;
+            allocate2->field_34 = 0.0f;
+            allocate2->field_38 = 0.0f;
+            allocate2->field_48 = 0;
+            allocate2->field_40 = 0.33333334f;
+            allocate2->field_3C = 0.33333334f;
+            allocate2->field_44 = 0.0f;
+        }
+        do {
+            at<s32>(self->field_478.field_4, value5) = addressOf(allocate2);
+            entity = exe::PathObject_GetEntity(pathObject);
+            allocate2->field_14 = entity->field_3C;
+            pointToWorldCached = exe::ScenePath_PointToWorldCached(pathObject, local2, arg2);
+            allocate2->field_18 = pointToWorldCached->x;
+            allocate2->field_1C = pointToWorldCached->y;
+            allocate2->field_20 = pointToWorldCached->z;
+            if (callVirtual<bool>(exe::PathObject_GetEntity(pathObject), 23, {74})) {
+                movCam = as<MovCam>(exe::PathObject_GetEntity(pathObject)->items_1E4);
+                result6 = exe::function_7AD070(movCam, arg2);
+                allocate2->field_3C = result6->field_3C;
+                result7 = exe::function_7AD070(movCam, arg2);
+                allocate2->field_40 = result7->field_40;
+                result8 = exe::function_7AD070(movCam, arg2);
+                allocate2->field_44 = result8->field_44;
+                result2 = exe::function_7AD070(movCam, arg2);
+                value_20 = result2->field_20;
+                if (value_20 != 0) {
+                    if (value_20 == 1) {
+                        allocate2->field_48 = value_20;
+                        result3 = exe::function_7AD070(movCam, arg2);
+                        allocate2->field_24 = result3->field_24;
+                        break;
+                    }
+                    if (value_20 == 2) {
+                        allocate2->field_48 = value_20;
+                        result = exe::function_7AD070(movCam, arg2);
+                        x_2C = result->field_2C;
+                        x_30 = result->field_30;
+                        allocate2->field_28 = result->field_28;
+                        allocate2->field_2C = x_2C;
+                        allocate2->field_30 = x_30;
+                        break;
+                    }
+                    if (value_20 == 3) {
+                        allocate2->field_48 = value_20;
+                        result5 = exe::function_7AD070(movCam, arg2);
+                        x_2C2 = result5->field_2C;
+                        x_302 = result5->field_30;
+                        allocate2->field_28 = result5->field_28;
+                        allocate2->field_2C = x_2C2;
+                        allocate2->field_30 = x_302;
+                        break;
+                    }
+                    if (value_20 == 4) {
+                        allocate2->field_48 = value_20;
+                        result4 = exe::function_7AD070(movCam, arg2);
+                        x_38 = result4->field_38;
+                        allocate2->field_34 = result4->field_34;
+                        allocate2->field_38 = x_38;
+                        break;
+                    }
+                    if (value_20 != 5) break;
+                    allocate2->field_48 = value_20;
+                    pathPointPair = exe::MovCam_GetPathPointPair(movCam, local, arg2);
+                    allocate2->field_34 = pathPointPair->field_0;
+                    allocate2->field_38 = pathPointPair->field_4;
+                    break;
+                }
+            }
+            allocate2->field_48 = 0;
+        } while (false);
+        arg2 += value4;
+    }
+    exe::MovCam_BeginPathWalk(self, x4, arg5, x6, arg7, arg8);
+}
+

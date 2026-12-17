@@ -63,11 +63,11 @@ void __fastcall fBEC1A0(u32 self, u32) {                // Win32Platform_RunLoop
     B(self + 0x43) = 1;
 }
 const Row kRows[] = {
-    {::game::exe::fn::app::BSP_FrameJobPool_DrainAndWait, 8, {0x53, 0x55, 0x8B, 0x2D, 0x20, 0x22, 0xCE, 0x00}, &fBE2FA0, &n_fBE2FA0, "FrameJobPool_DrainAndWait"},
-    {::game::exe::fn::app::BSP_FrameJobPool_Enqueue, 6, {0x8B, 0x41, 0x20, 0x8B, 0x51, 0x20}, &fBE3020, &n_fBE3020, "FrameJobPool_Enqueue"},
-    {::game::exe::fn::app::BSP_FrameJobScope_Enter, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, &fBF2CE0, &n_fBF2CE0, "FrameJobScope_Enter"},
-    {::game::exe::fn::app::BSP_FrameJobScope_Leave, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, &fBF2CF0, &n_fBF2CF0, "FrameJobScope_Leave"},
-    {::game::exe::fn::other::BSP_Win32Platform_RunLoop, 10, {0x83, 0xEC, 0x1C, 0x53, 0x8B, 0x1D, 0x3C, 0x23, 0xCE, 0x00}, &fBEC1A0, &n_fBEC1A0, "Win32Platform_RunLoop"},
+    {::game::exe::fn::app::BSP_FrameJobPool_DrainAndWait, 8, {0x53, 0x55, 0x8B, 0x2D, 0x20, 0x22, 0xCE, 0x00}, B8_ENTRY(fBE2FA0), &n_fBE2FA0, "FrameJobPool_DrainAndWait"},
+    {::game::exe::fn::app::BSP_FrameJobPool_Enqueue, 6, {0x8B, 0x41, 0x20, 0x8B, 0x51, 0x20}, B8_ENTRY(fBE3020), &n_fBE3020, "FrameJobPool_Enqueue"},
+    {::game::exe::fn::app::BSP_FrameJobScope_Enter, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, B8_ENTRY(fBF2CE0), &n_fBF2CE0, "FrameJobScope_Enter"},
+    {::game::exe::fn::app::BSP_FrameJobScope_Leave, 5, {0x68, 0xE4, 0xDB, 0x09, 0x01}, B8_ENTRY(fBF2CF0), &n_fBF2CF0, "FrameJobScope_Leave"},
+    {::game::exe::fn::other::BSP_Win32Platform_RunLoop, 10, {0x83, 0xEC, 0x1C, 0x53, 0x8B, 0x1D, 0x3C, 0x23, 0xCE, 0x00}, B8_ENTRY(fBEC1A0), &n_fBEC1A0, "Win32Platform_RunLoop"},
 };
 }
 const Table b8::kJobRows = {kRows, sizeof kRows / sizeof *kRows};

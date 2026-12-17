@@ -38,7 +38,8 @@ Vec3* startFromSphere(SphereKind* kind, const FlyingEmitter* from, Vec3* place, 
     const float height = 2.0f * randomFraction() - 1.0f, around = randomFraction() * kFullTurn - 0.5f * kFullTurn, flat = std::sqrt(1.0f - height * height);
     const Vec3 way{std::cos(around) * flat, height, std::sin(around) * flat};
     const float inner = kind->innerRadius->at(share), outer = kind->outerRadius->at(share);
-    *place = from->place + way * (inner == outer ? inner : inner + randomFraction() * (outer - inner));
+    const float gap = outer - inner;                                   // the exe asks for a chance only when the gap is not exactly 0 (not a number too)
+    *place = from->place + way * ((gap == 0.0f ? 0.0f : randomFraction() * gap) + inner);
     *velocity = way * kind->newSpeed->at(share);
     return velocity;
 }
@@ -104,20 +105,33 @@ void EmitterPool::append(const FlyingEmitter& emitter) {
     ++count;
 }
 s32 EmitterPool::setFree(ParticleModel* owner, EmitterKind* kind, const FlyingEmitter* from, float wanted, float time) {
-    const s32 number = std::min(static_cast<s32>(std::floor(wanted)), room());
-    for (s32 i = 0; i < number; ++i) {
+    // as AFD440: the whole part of wanted, at most the room; the place in the last step is i times one step of that number; the start
+    // is worked out in locals and then copied; a full pool ends the loop
+    s32 number = static_cast<s32>(std::floor(wanted));
+    if (number <= 0) return 0;
+    number = std::min(number, room());
+    const float step = 1.0f / static_cast<float>(number);
+    s32 made = 0;
+    for (s32 i = 0; i < number && count < order.count; ++i) {
         FlyingEmitter& e = next();
         e.begin(owner, kind, time, owner->velocity);
         e.life = randomValue(kind->life.get());
-        e.sharePerSecond = 100.0f / e.life;
-        startFrom(from, &e.start, &e.ownVelocity, &e.matrix, i, static_cast<float>(i) / static_cast<float>(number));
-        e.place = e.before = e.start;
+        e.sharePerSecond = static_cast<float>(100.0 / e.life);
+        Vec3 place, velocity;
+        Matrix matrix;
+        startFrom(from, &place, &velocity, &matrix, i, static_cast<float>(i) * step);
+        e.before = place;
+        e.start = e.before;
+        e.place = e.start;
+        e.ownVelocity = velocity;
+        e.matrix = matrix;
         e.speedShare = randomFactor(kind->speed.get());
         e.verticalShare = randomFactor(kind->verticalSpeed.get());
         e.windShare = randomFactor(kind->wind.get());
         ++count;
+        ++made;
     }
-    return std::max(number, 0);
+    return made;
 }
 
 namespace {

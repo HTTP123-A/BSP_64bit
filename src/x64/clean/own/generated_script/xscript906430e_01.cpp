@@ -1,6 +1,7 @@
 // xscript906430e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscript906430e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscript906430e {
@@ -20,12 +21,48 @@ s32 write_extended_mission_score(BSP* self, Object_4* object) {
 }
 
 // 91CC70
-s32 read_extended_mission_score(BSP* self, Object_5* object) {
-    callVirtual(object, 1, {0, kText_sum});
-    exe::MissionScoreRecord_ReadArchive(self, object);
-    callVirtual(object, 2);
-    return callVirtual<s32>(object, 4, {0, kText_count, 1, &self->field_284});
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_91CC70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    push(c, esi);
+    esi = memory<u32>(esp + 8);
+    edx = memory<u32>(esi);
+    push(c, edi);
+    edi = ecx;
+    ecx = game::exe::var::text::sum;  // "sum"
+    eax = 0;
+    push(c, ecx);
+    push(c, eax);
+    eax = memory<u32>(edx + 4);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::script::read_extended_mission_score + 0x1A);
+    push(c, esi);
+    ecx = edi;
+    enter(c, esp, game::exe::fn::script::BSP_MissionScoreRecord_ReadArchive, game::exe::fn::script::read_extended_mission_score + 0x22);  // MissionScoreRecord_ReadArchive
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 8);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::script::read_extended_mission_score + 0x2B);
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 1;
+    edi += 0x284u;
+    memory<u32>(eax + 4) = edi;
+    esp -= 8;
+    eax = esp;
+    memory<u32>(eax) = 0;
+    memory<u32>(eax + 4) = game::exe::var::text::count;  // "count"
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 0x10);
+    ecx = esi;
+    enter(c, esp, eax, game::exe::fn::script::read_extended_mission_score + 0x5A);
+    edi = pop(c);
+    esi = pop(c);
+    c.esp = esp + 8; return;
 }
+
 
 // 9222E0
 void WatchRegistryRemove(BSP* self, s32 arg1, char* to) {
@@ -63,7 +100,7 @@ void SpawnDescriptorDestruct(BSP* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionResult_CallNamedScript), "auto_script", "MissionResult_CallNamedScript", GAME_MEMBER(MissionResult_CallNamedScript)},
     {EXE_ROW(fn::script::write_extended_mission_score), "auto_script", "write_extended_mission_score", GAME_MEMBER(write_extended_mission_score)},
-    {EXE_ROW(fn::script::read_extended_mission_score), "auto_script", "read_extended_mission_score", GAME_MEMBER(read_extended_mission_score)},
+    {EXE_ROW(fn::script::read_extended_mission_score), "auto_script", "read_extended_mission_score", enter_91CC70},
     {EXE_ROW(fn::other::BSP_WatchRegistryRemove), "auto_script", "WatchRegistryRemove", GAME_MEMBER(WatchRegistryRemove)},
     {EXE_ROW(fn::script::BSP_SpawnDescriptorCopy), "auto_script", "SpawnDescriptorCopy", GAME_MEMBER(SpawnDescriptorCopy)},
     {EXE_ROW(fn::script::SpawnDescriptorDestruct), "auto_script", "SpawnDescriptorDestruct", GAME_MEMBER(SpawnDescriptorDestruct)},

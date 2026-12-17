@@ -163,7 +163,7 @@ inline void fillEmission(EmissionDefinition* kind, Emission* emission, const Par
 inline uint8_t mayEmissionGo(EmissionDefinition* kind, Emission* emission, uint32_t argument) { return vcall<uint8_t, 0x1C>(kind, emission, argument); }
 inline bool endEmission(Emission* emission) { return thiscall<bool, ::game::exe::fn::effects::endParticle>(emission, 0); }
 inline void moveRow(Ptr32<EmissionRow>* rows, int32_t from, int32_t to) { thiscall<void, ::game::exe::fn::effects::BSP_NativeParticleEmitterRows_Rotate>(rows, from, to); }
-inline int32_t& spriteCount() { return global<int32_t>(::game::exe::var::data::data_F8D388); }
+inline int32_t& spriteCount() { return global<int32_t>(::game::exe::var::effects::livingSprites); }
 
 inline CountedLock* lightLock() { return cdecl_<LockOwner*, ::game::exe::fn::effect::lockOwner>()->lock; }
 constexpr uint32_t kLightLockSlot = ::game::exe::var::data::lightLockSlot, kLightLockVtable = ::game::exe::var::rdata::rdata_CFDEB4;

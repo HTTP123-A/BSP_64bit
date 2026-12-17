@@ -33,16 +33,22 @@ s32 MissionProgress::onlineScore() const {
     for (const NamedNumber& item : sumOnline) sum += item.value;
     return sum;
 }
+// map[name] of the game (594A70): lower_bound; for a new name an empty record is made first (91D620), then the pair with copies of the name
+// and of that record (5943D0) goes in with the hint (594860); the pair ends (5942A0), then the empty record (593570)
 PlayedMission& MissionProgress::missionOf(const String& name) {
-    auto* node = missions.find(name, PlayedMissionOrder());
-    if (node != missions.endNode()) return node->value;
-    PlayedMission fresh;
-    fresh.name.construct(name.view());
-    fresh.sum.construct();
-    fresh.count = 0;
-    PlayedMission& added = missions.insert(fresh, PlayedMissionOrder())->value;
-    game::Element<PlayedMission>::end(fresh);
-    return added;
+    ScoreRecord empty{};                                                  // the bytes construct() leaves alone are 0, not stack leftovers
+    bool made = false;
+    PlayedMission& found = missions.findOrInsert(name, PlayedMissionOrder(), [&] {
+        empty.construct();
+        made = true;
+        PlayedMission fresh;
+        fresh.name.construct(name.view());
+        fresh.sum.copyFrom(empty);
+        fresh.count = 0;
+        return fresh;
+    })->value;
+    if (made) empty.destruct();
+    return found;
 }
 bool MissionProgress::isCompleted(const String& name) const {
     const auto* node = missions.find(name, PlayedMissionOrder());

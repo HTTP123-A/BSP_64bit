@@ -15,11 +15,6 @@ void function_42B110(u32) {
 
 }
 
-// 42B120
-void NoOpRet4(u32) {
-
-}
-
 // 42B130
 void function_42B130(u32, u32, u32) {
 
@@ -152,7 +147,6 @@ bool Entity_HasDerivedLocalMatrixStub() {
 x32::Rep rows[] = {
     {EXE_ROW(fn::scene::Transform_GetWorldMatrix), "lanec_scene", "Transform_GetWorldMatrix", GAME_MEMBER(Transform_GetWorldMatrix)},
     {EXE_ROW(fn::scene::function_42B110), "lanec_scene", "function_42B110", GAME_STDCALL(function_42B110)},
-    {EXE_ROW(fn::scene::NoOpRet4), "lanec_scene", "NoOpRet4", GAME_STDCALL(NoOpRet4)},
     {EXE_ROW(fn::scene::function_42B130), "lanec_scene", "function_42B130", GAME_STDCALL(function_42B130)},
     {EXE_ROW(fn::scene::function_42B140), "lanec_scene", "function_42B140", GAME_STDCALL(function_42B140)},
     {EXE_ROW(fn::scene::Matrix_SetRotationZNegated), "lanec_scene", "Matrix_SetRotationZNegated", GAME_MEMBER(Matrix_SetRotationZNegated)},

@@ -1,0 +1,68 @@
+// 954650
+Vector3f* Plane_PredictPositionAfter(DummyTargetVehicle* self, Vector3f* vector3f, float x2) {
+    Object_9 local{};
+    const s32 result = callVirtual<s32>(self, 13 /* CopyVector734 */, {&local});
+    if (self->field_C8 == 0) exe::EntityPose_RefreshWorld(self, result);
+    const float x_4 = local.field_4;
+    const float x_0 = local.field_0;
+    local.field_30 = self->field_FC;
+    const float x_8 = local.field_8;
+    local.field_34 = self->field_100;
+    local.field_38 = self->field_104;
+    const float x = x_4 * x_4 + x_0 * x_0 + x_8 * x_8;
+    if (x > 1e-10) {
+        const float x3 = std::sqrt(x);
+        if (x3 > 1.0f) {
+            local.field_C = self->field_654;
+            local.field_10 = self->field_658;
+            local.field_14 = self->field_65C;
+            local.field_24 = local.field_0 / x3;
+            local.field_28 = local.field_4 / x3;
+            local.field_2C = local.field_8 / x3;
+            const float x_28 = local.field_28;
+            const float x_10 = local.field_10;
+            const float x_24 = local.field_24;
+            const float x_C = local.field_C;
+            const float x_2C = local.field_2C;
+            const float x4 = x_24 * x_C + x_28 * x_10 + x_2C * local.field_14;
+            local.field_3C.field_0 = x_24 * x4;
+            local.field_3C.field_4 = x_28 * x4;
+            local.field_3C.field_8 = x_2C * x4;
+            local.field_18.field_0 = x_C - local.field_3C.field_0;
+            local.field_1C = x_10 - local.field_3C.field_4;
+            local.field_20 = local.field_14 - local.field_3C.field_8;
+            const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&local.field_18);
+            local.field_C = local.field_18.field_0 / lengthFloatThreshold;
+            local.field_10 = local.field_1C / lengthFloatThreshold;
+            local.field_14 = local.field_20 / lengthFloatThreshold;
+            auto* cross2 = exe::Vector3f_Cross(&local.field_3C, &local.field_C, &local.field_24);
+            local.field_24 = cross2->x;
+            local.field_28 = cross2->y;
+            local.field_2C = cross2->z;
+            const float x5 = lengthFloatThreshold / x3;
+            if (x5 > 0.008726646502812704) {
+                const float x6 = x3 / x5;
+                local.field_3C.field_0 = local.field_C * x6;
+                local.field_3C.field_4 = local.field_10 * x6;
+                local.field_3C.field_8 = x6 * local.field_14;
+                local.field_18.field_0 = local.field_3C.field_0 + local.field_30;
+                local.field_1C = local.field_3C.field_4 + local.field_34;
+                local.field_20 = local.field_3C.field_8 + local.field_38;
+                exe::Vector3f_RotateAboutPoint(vector3f, &local.field_18, &local.field_24, &local.field_30, -x5 * x2);
+                return vector3f;
+            }
+        }
+    }
+    const s32 value_C8 = self->field_C8;
+    local.field_3C.field_0 = local.field_0 * x2;
+    local.field_3C.field_4 = local.field_4 * x2;
+    local.field_3C.field_8 = x2 * local.field_8;
+    if (value_C8 == 0) exe::EntityPose_RefreshWorld(self, 0);
+    const float x7 = self->field_100 + local.field_3C.field_4;
+    const float x8 = self->field_104 + local.field_3C.field_8;
+    vector3f->field_0 = self->field_FC + local.field_3C.field_0;
+    vector3f->field_4 = x7;
+    vector3f->field_8 = x8;
+    return vector3f;
+}
+

@@ -91,12 +91,14 @@ void luaA_pushobject (lua_State *L, const TValue *o) {
 LUA_API int lua_checkstack (lua_State *L, int size) {
   int res;
   lua_lock(L);
-  if ((L->top - L->base + size) > LUAI_MAXCSTACK)
+  /* vm64: slots and addresses in 32 bits as the exe counts them (A672F0: sar 4, signed compare; the new top wraps) */
+  if ((guestbytes(L->top, L->base) >> 4) + size > LUAI_MAXCSTACK)
     res = 0;  /* stack overflow */
   else {
     luaD_checkstack(L, size);
-    if (L->ci->top < L->top + size)
-      L->ci->top = L->top + size;
+    const unsigned int wanttop = (unsigned int)(uintptr_t)L->top + (unsigned int)size * (unsigned int)sizeof(TValue);
+    if ((unsigned int)(uintptr_t)L->ci->top < wanttop)
+      L->ci->top = (TValue *)(uintptr_t)wanttop;
     res = 1;
   }
   lua_unlock(L);

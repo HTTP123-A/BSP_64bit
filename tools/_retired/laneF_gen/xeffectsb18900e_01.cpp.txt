@@ -1,0 +1,6 @@
+// B18F70
+void MaterialEffect_AssignName(MaterialEffect* self, String* string) {
+    auto* string2 = &self->field_B8;
+    string2->assign(*string);
+}
+

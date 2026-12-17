@@ -327,11 +327,6 @@ Object_24* STL_List_BuyNode(s32 arg1, s32 arg2, s32* to) {
     return allocate2;
 }
 
-// 781080
-bool session_false_slot(u32) {
-    return false;
-}
-
 // 7841A0
 Object_25* function_7841A0(s32 arg1, s32 arg2, s32* to) {
     auto* allocate2 = as<Object_25>(allocate(12u));
@@ -382,7 +377,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::STL_List_Sort_007765a0), "lanec_network", "STL_List_Sort", GAME_MEMBER(STL_List_Sort)},
     {EXE_ROW(fn::network::fn_778800), "lanec_network", "function_778800", GAME_STDCALL(function_778800)},
     {EXE_ROW(fn::other::STL_List_BuyNode_0077bb00), "lanec_network", "STL_List_BuyNode", GAME_STDCALL(STL_List_BuyNode)},
-    {EXE_ROW(fn::network::session_false_slot), "lanec_network", "session_false_slot", GAME_STDCALL(session_false_slot)},
     {EXE_ROW(fn::network::fn_7841A0), "lanec_network", "function_7841A0", GAME_STDCALL(function_7841A0)},
     {EXE_ROW(fn::network::function_784780), "lanec_network", "function_784780", GAME_STDCALL(function_784780)},
     {s32(game::exe::fn::network::fn_786C90), "lanec_network", "function_786C90", enter_786C90},

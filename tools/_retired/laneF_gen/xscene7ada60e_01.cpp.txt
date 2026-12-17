@@ -1,0 +1,82 @@
+// 7AE930
+// to polish: block left with break
+float Point3PtrArray_DistanceToLine(Point3PtrArray* self, s32 arg1, Vector3f* vector3f) {
+    const float length2 = exe::Vector3f_Length(vector3f);
+    const float x = !(length2 > 0.0f) ? 0.0f : 1.0f / length2;
+    const float x2 = vector3f->field_4 * x;
+    const float x3 = x * vector3f->field_8;
+    Object_10 local{};
+    local.field_0 = vector3f->field_0 * x;
+    local.field_4 = x2;
+    local.field_8 = x3;
+    auto* child_0 = self->field_8->items_0[0].get();
+    Geometry geometry{};
+    geometry.field_0 = child_0->x;
+    geometry.field_4 = child_0->y;
+    geometry.field_8 = child_0->z;
+    float pointLineDistance = exe::Geometry_PointLineDistance(&geometry, arg1, &local);
+    Vec3 place{};
+    Vec3 place2{};
+    Vec3 place3{};
+    Geometry geometry2{};
+    Vec3 place4{};
+    Geometry geometry3{};
+    Geometry geometry4{};
+    Vec3* child_02{};
+    Vec3* p{};
+    Vec3* child_03{};
+    Object_11* child_8{};
+    for (s32 i = 1; i < exe::function_415870(self); ++i) {
+        auto* child_04 = self->field_8->items_0[i].get();
+        geometry2.field_0 = child_04->x;
+        geometry2.field_4 = child_04->y;
+        geometry2.field_8 = child_04->z;
+        float pointLineDistance2 = exe::Geometry_PointLineDistance(&geometry2, arg1, &local);
+        if (!(pointLineDistance > pointLineDistance2)) pointLineDistance2 = pointLineDistance;
+        place.x = local.field_0;
+        place.y = local.field_4;
+        place.z = local.field_8;
+        auto* child_82 = self->field_8.get();
+        Vec3* p2 = pointer<Vec3>(at<s32>(child_82, i * 4 + -4));
+        geometry.field_0 = p2->x;
+        geometry.field_4 = p2->y;
+        geometry.field_8 = p2->z;
+        auto* child_05 = self->field_8->items_0[i].get();
+        local.field_C = child_05->x;
+        local.field_10 = child_05->y;
+        local.field_14 = child_05->z;
+        geometry.field_C = local.field_C - geometry.field_0;
+        geometry.field_10 = local.field_10 - geometry.field_4;
+        geometry.field_14 = local.field_14 - geometry.field_8;
+        const float x_10 = geometry.field_10;
+        const float x_C = geometry.field_C;
+        const float x_14 = geometry.field_14;
+        const float x4 = std::sqrt(x_10 * x_10 + x_C * x_C + x_14 * x_14);
+        const float x5 = !(x4 > 0.0f) ? 0.0f : 1.0f / x4;
+        do {
+            place2.x = geometry.field_C * x5;
+            place2.y = geometry.field_10 * x5;
+            place2.z = x5 * geometry.field_14;
+            child_03 = self->field_8->items_0[i].get();
+            geometry3.field_0 = child_03->x;
+            geometry3.field_4 = child_03->y;
+            geometry3.field_8 = child_03->z;
+            pointLineDistance = exe::Geometry_ClosestPointsBetweenLines(&geometry3, &place2, arg1, place.x, place.y, place.z, &geometry4, 0);
+            if (pointLineDistance2 > pointLineDistance) {
+                child_8 = self->field_8.get();
+                child_02 = child_8->items_0[i].get();
+                place3.x = child_02->x;
+                place3.y = child_02->y;
+                place3.z = child_02->z;
+                p = pointer<Vec3>(at<s32>(self->field_8, i * 4 + -4));
+                place4.x = p->x;
+                place4.y = p->y;
+                place4.z = p->z;
+                if (exe::Geometry_PointProjectsOntoSegment(&geometry4, &place4, &place3)) break;
+            }
+            pointLineDistance = pointLineDistance2;
+        } while (false);
+    }
+    return pointLineDistance;
+}
+

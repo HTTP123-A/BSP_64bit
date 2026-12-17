@@ -1,0 +1,8 @@
+// 9B0980
+void BotStateLandAbort_Enter(BotApproachLand* self) {
+    self->field_20 = 0;
+    self->field_21 = 0;
+    auto* entityPose_4 = self->entityPose_4.get();
+    exe::AirOpsBlock_HoldLandingRecord(entityPose_4->airOpsBlock_2C, entityPose_4->field_4);
+}
+

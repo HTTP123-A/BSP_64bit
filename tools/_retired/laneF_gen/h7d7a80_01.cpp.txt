@@ -1,0 +1,5 @@
+// 7D7A80
+u8 function_7D7A80(Object_1* self) {
+    return self->field_94;
+}
+

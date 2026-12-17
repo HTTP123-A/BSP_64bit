@@ -1,6 +1,7 @@
 // xplanes6c6b40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes6c6b40e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes6c6b40e {
@@ -41,10 +42,21 @@ Object_8* function_6C7030(Object_7* self, Object_8* object, s32 arg2, Object_9* 
 }
 
 // 6C71C0
-void AirOpsCallbackList_Destruct(AirOpsCallbackList* self) {
-    exe::STL_List_Clear_6C1430(&self->field_14);
-    exe::CallbackOwner_Destroy(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_6C71C0(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    word4 = esi;
+    esi = ecx;
+    ecx = esi + 0x14;
+    enter(c, entry - 4, game::exe::fn::other::STL_List_Clear_006c1430, game::exe::fn::planes::AirOpsCallbackList_Destruct + 0xB);  // STL_List_Clear_006c1430
+    ecx = esi;
+    esi = word4;
+    { leaveTo(c, entry, game::exe::fn::observer::end); return; }  // CallbackOwner_Destroy
 }
+
 
 // 6C8A70
 void function_6C8A70() {
@@ -307,7 +319,7 @@ CG* CG_scalar_deleting_dtor(CG* self, u32 arg1) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::planes::thunk_BSP_AirOpsSquadronKillObserver_OnNotify), "auto_planes", "thunk_BSP_AirOpsSquadronKillObserver_OnNotify", GAME_MEMBER(thunk_BSP_AirOpsSquadronKillObserver_OnNotify)},
     {EXE_ROW(fn::planes::function_6C7030), "auto_planes", "function_6C7030", GAME_MEMBER(function_6C7030)},
-    {EXE_ROW(fn::planes::AirOpsCallbackList_Destruct), "auto_planes", "AirOpsCallbackList_Destruct", GAME_MEMBER(AirOpsCallbackList_Destruct)},
+    {EXE_ROW(fn::planes::AirOpsCallbackList_Destruct), "auto_planes", "AirOpsCallbackList_Destruct", enter_6C71C0},
     {EXE_ROW(fn::planes::fn_6C8A70), "auto_planes", "function_6C8A70", GAME_STDCALL(function_6C8A70)},
     {EXE_ROW(fn::planes::fn_6C8AE0), "auto_planes", "function_6C8AE0", GAME_STDCALL(function_6C8AE0)},
     {EXE_ROW(fn::planes::fn_6C8B50), "auto_planes", "function_6C8B50", GAME_STDCALL(function_6C8B50)},

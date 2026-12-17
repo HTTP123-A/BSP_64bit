@@ -178,7 +178,7 @@ struct VCfg { bool magenta = true; int preset = 0; uint32_t aniso = 0; bool soft
                     bool dbgShadowOff = false; int dbgShadowBias = 0; float dbgShadowSlope = 0.f; float dbgShadowZBias = 0.f;
                     int upscaler = 0; int cas = 0; int oceanB2 = 0; int dof = 1; int lodbias = 0; int texhd = 0;
                     int oceanV5 = 0, oceanV5Preset = 1, oceanV5Mix = 100, oceanV5Dbg = 0, oceanV5Foam = -1, oceanV5Sun = 100, oceanV5Haze = 1, oceanV5Macro = 45, oceanV5FoamCov = -1, oceanV5SunVis = 0, oceanV5Foam2 = 0;
-                    int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeLight = 50, oceanV5WakeFoam = 100, oceanV5WakeVs = 1, oceanV5WakeFoamLum = 60;   // ship wake S2/S3 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
+                    int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeFoam = 100, oceanV5WakeVs = 1, oceanV5WakeRate = 0, oceanV5WakeLog = 0;   // ship wake S2/S3 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
                     int sceneCull = 0; bool cullAll = false, cullStat = false; float sceneCullPx = 0.f, sceneCullShadowPx = 1.f, sceneCullDist = 0.f; } g_v;   // B1 R7.3/R7.4 scene cull (scull below)   // V7 08/12: upscaler 1 = AMD FSR1 (EASU + RCAS); cas N = AMD CAS sharpen at native size   // debug 08/12 (acne test): off by default
 static int g_lean;                  // see resC()
 static uint64_t g_hiddenSkipped;   // GPU ops skipped on frames not shown (present_every > 1)
@@ -240,7 +240,7 @@ static void parseV(const std::string& s) {
     //   ocean_v5_foam N = Jacobian foam threshold N/100 (default per preset), ocean_v5_sun N = sun glitter x N/100 (default 100),
     //   ocean_v5_haze 0/1 = extra horizon haze (default 1). Off (ocean_v5=0) = nothing changes.
     g_v.oceanV5 = std::clamp(get("ocean_v5", 0), 0, 1); g_v.oceanV5Preset = std::clamp(get("ocean_v5_preset", 3), 1, 3);   // DX11 09/12: user chose preset 3 (overcast colours) as default
-    g_v.oceanV5Mix = std::clamp(get("ocean_v5_mix", 100), 0, 100); g_v.oceanV5Dbg = std::clamp(get("ocean_v5_debug", 0), 0, 14);   // ocean-64 10/12: T1 debug 12 / 13
+    g_v.oceanV5Mix = std::clamp(get("ocean_v5_mix", 100), 0, 100); g_v.oceanV5Dbg = std::clamp(get("ocean_v5_debug", 0), 0, 18);   // 15 - 18: wake terms (ocean_v5_game.hlsl)   // ocean-64 10/12: T1 debug 12 / 13
     g_v.oceanV5Foam = get("ocean_v5_foam", -1) >= 0 ? std::clamp(get("ocean_v5_foam", -1), 0, 150) : -1;
     g_v.oceanV5Sun = std::clamp(get("ocean_v5_sun", 100), 0, 1000); g_v.oceanV5Haze = get("ocean_v5_haze", 1) != 0;
     g_v.oceanV5Macro = std::clamp(get("ocean_v5_macro", 45), 0, 100);   // DX11 09/12: macro variation amplitude in % (100 = claude2 original; 45 = less blotchy)
@@ -252,13 +252,17 @@ static void parseV(const std::string& s) {
     g_v.oceanV5SunVis = get("ocean_v5_sunvis", 0) != 0;
     // ship wake S1 (BSP_Source docs/proposals/ship_wake_design.md): ocean_v5_wake=1 = bow foam, side foam, stern wash and Kelvin lines from the
     //   ship list of the module ship_wake (needs ocean_v5=1); ocean_v5_wake_oldtrail N = share of the game's 2D trail in % (50), ocean_v5_wake_gain N = slope x N/100 (200),
-    //   S1b: ocean_v5_wake_ships N = nearest ships that get a wake (8), ocean_v5_wake_light N = scene light x100 for full foam (50), ocean_v5_wake_foam N = foam % (100)
+    //   S1b: ocean_v5_wake_ships N = nearest ships that get a wake (8), ocean_v5_wake_foam N = foam % (100)
     //   S2/S3 (16/12): ocean_v5_wake_vs=0|1 = the water is lifted by the wake height in the ocean VS (1); the game's ship trails are stopped at their source by the
     //   module ship_wake, so oldtrail now defaults to 100 (it only scales what is left: torpedo and periscope trails); gain is the normal gain of the exact gradient (100)
     g_v.oceanV5Wake = g_v.oceanV5 && get("ocean_v5_wake", 0) != 0; g_v.oceanV5WakeOld = std::clamp(get("ocean_v5_wake_oldtrail", 100), 0, 100);
-    g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 100), 0, 2000); g_v.oceanV5WakeVs = get("ocean_v5_wake_vs", 1) != 0; g_v.oceanV5WakeFoamLum = std::clamp(get("ocean_v5_wake_foamlum", 60), 5, 1000); g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);   // WakeFoamLum: foam <= N/10 x the open sea luminance
-    g_v.oceanV5WakeLight = std::clamp(get("ocean_v5_wake_light", 50), 1, 1000); g_v.oceanV5WakeFoam = std::clamp(get("ocean_v5_wake_foam", 100), 0, 300);
-    if (g_v.oceanV5Wake) Log("ship wake (S2/S3): on, %d ships, old trail %d%%, normal gain %d%%, light %d, foam %d%%, vertex height %d", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam, g_v.oceanV5WakeVs);
+    g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 100), 0, 2000); g_v.oceanV5WakeVs = get("ocean_v5_wake_vs", 1) != 0; g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);
+    //   ocean_v5_wake_rate N (replay, tools/render_replay): the wake clock = game ocean time / (N / 1000) instead of the real clock (0); N = the
+    //   "game ocean dt / real dt" the game's own log printed x 1000, so a replay that runs faster or slower than the game ages foam and paths alike
+    g_v.oceanV5WakeRate = std::clamp(get("ocean_v5_wake_rate", 0), 0, 100000);
+    g_v.oceanV5WakeLog = std::max(get("ocean_v5_wake_log", 0), 0);   // N: log the nearest ship's wake constants every N frames (replay diagnosis)
+    g_v.oceanV5WakeFoam = std::clamp(get("ocean_v5_wake_foam", 100), 0, 300);
+    if (g_v.oceanV5Wake) Log("ship wake (S2/S3): on, %d ships, old trail %d%%, normal gain %d%%, foam %d%%, vertex height %d", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_v.oceanV5WakeVs);
     if (g_v.oceanV5) { if (g_v.ocean) Log("V5 ocean pass on: overlay %s not used (same shaders)", kOcean[g_v.ocean]); g_v.ocean = 0;
                        Log("V5 ocean pass (V5.1): preset %d, mix %d%%, debug %d, foam bias %d, foam cover %d, sun %d%%, sunvis %d, haze %d, macro %d%%", g_v.oceanV5Preset, g_v.oceanV5Mix, g_v.oceanV5Dbg, g_v.oceanV5Foam, g_v.oceanV5FoamCov, g_v.oceanV5Sun, g_v.oceanV5SunVis, g_v.oceanV5Haze, g_v.oceanV5Macro); }
     if (g_v.ocean) g_overlayDirs.push_back(g_analysis / "shader_overlays" / kOcean[g_v.ocean]);
@@ -1434,6 +1438,23 @@ static void autoFoam(float cov) {
     }
     if (!stagePending && csRuns % 30 == 1) { ctx->CopySubresourceRegion(stage.Get(), 0, 0, 0, 0, surf[cur].Get(), 0, nullptr); stagePending = true; stageFrame = g_frame; }
 }
+// trace state (tools/render_replay): the ocean's own time, the automatic foam threshold and the slope / J / foam tiles (foam decays from frame to frame)
+static std::vector<uint8_t> statePending;
+static void stateSave(std::vector<uint8_t>& out) {
+    out.clear(); if (!ready) return;
+    StateOut o; o.put(simTime); o.put(autoBias); o.put(autoScale); o.put(covSeed); o.put(foamFrac); o.put(autoN); o.put(csRuns); o.put(cur);
+    for (int i = 0; i < 2; i++) { std::vector<uint8_t> t; if (!hostTexRead(surf[i].Get(), 0, t)) t.clear(); o.bytes(t); }
+    out = std::move(o.b);
+}
+static void stateApply() {
+    if (statePending.empty() || !ready) return;
+    StateIn in{statePending.data(), statePending.size()};
+    simTime = in.get<float>(); autoBias = in.get<float>(); autoScale = in.get<float>(); covSeed = in.get<float>(); foamFrac = in.get<float>(); autoN = in.get<uint32_t>(); csRuns = in.get<uint32_t>(); cur = in.get<int>();
+    int tex = 0; for (int i = 0; i < 2 && in.ok; i++) { size_t n = 0; const uint8_t* t = in.bytes(n); if (in.ok && n && hostTexWrite(surf[i].Get(), 0, t, n)) { ctx->GenerateMips(surfSrv[i].Get()); tex++; } }
+    Log("V5 ocean pass: state of the trace restored (%s): time %.1f s, foam bias %.3f scale %.2f (%u calibrations), %d tiles", in.ok ? "ok" : "SHORT", simTime, autoBias, autoScale, autoN, tex);
+    statePending.clear();
+}
+static void stateLoad(const uint8_t* p, size_t n) { statePending.assign(p, p + n); stateApply(); }
 static bool init() {
     if (ready || failed) return ready;
     failed = true;
@@ -1452,6 +1473,7 @@ static bool init() {
     }
     failed = false; ready = true;
     Log("V5 ocean pass: ready (CS %zu bytes, PS %zu bytes)", sizeof g_csSurfaceV5, sizeof g_psOceanV5);
+    stateApply();
     return true;
 }
 // oceanheightmapgen draw: HeightMap (s0) = the 64x64 tile, VS c81.x = cLayerScale (tile period, m), PS c77 = cWaveScale
@@ -2762,6 +2784,19 @@ static void traceBegin() {
     for (auto& [id, r] : g_shShader) traceAppend(r.data(), (uint32_t)r.size());
     for (auto& [id, r] : g_shDecl) traceAppend(r.data(), (uint32_t)r.size());
     ocTraceSnapshot();   // R9 ocean spectra
+    {   // host passes' own state (tools/render_replay): a replay starts from what the game had (foam histories, clocks, ship paths)
+        std::vector<uint8_t> st;
+        for (uint32_t kind : {(uint32_t)HOST_STATE_WAKE, (uint32_t)HOST_STATE_V5}) {
+            if (kind == HOST_STATE_WAKE) wakeh::stateSave(st); else v5::stateSave(st);
+            if (st.empty()) continue;
+            std::vector<uint8_t> pl(4 + st.size()); memcpy(pl.data(), &kind, 4); memcpy(pl.data() + 4, st.data(), st.size()); traceEmit(OP_HOST_STATE, pl.data(), (uint32_t)pl.size());
+            Log("trace: host state %u, %zu bytes", kind, st.size());
+            if (kind == HOST_STATE_WAKE && g_v.oceanV5WakeLog > 0) {   // diagnosis (tools/render_replay): the foam history as raw RGBA8 768 x 768 (last bytes of the state)
+                FILE* f = nullptr; const size_t tb = (size_t)wakeh::kTex * wakeh::kTex * 4;
+                if (st.size() >= tb && !fopen_s(&f, (g_tracePath + ".wakefoam.raw").c_str(), "wb") && f) { fwrite(st.data() + st.size() - tb, 1, tb, f); fclose(f); Log("trace: wake foam history -> %s.wakefoam.raw (origin %d %d texels of %.0f m)", g_tracePath.c_str(), wakeh::g_ox, wakeh::g_oz, wakeh::kTexel); }
+            }
+        }
+    }
     // only states the game set: the others keep the D3D9 defaults of the replay device (07/12: writing the host's zero
     // for MULTISAMPLEMASK made every MSAA draw of the D3D9 reference replay invisible)
     for (uint32_t i = 0; i < 256; i++) if (g_rsSet[i >> 5] & (1u << (i & 31))) traceEmitU(OP_SET_RS, {i, RS[i]});
@@ -3428,7 +3463,12 @@ static void routeRecInner(const Rec* r) {
             fphost::onRecord(r); return;
         }
         if (r->op == pt::OP_PT_DEF || r->op == pt::OP_PT_QUADS) { pthost::onRecord(r); return; }
-        if (r->op == wake::OP_SHIP_WAKE) { if (g_traceRec) traceAppend(r, r->size); wakeh::onRecord(r); return; }   // ship wake S0   // becomes an OP_UPLOAD_BUF (traces hold that one)
+        if (r->op == wake::OP_SHIP_WAKE) { if (g_traceRec) traceAppend(r, r->size); wakeh::onRecord(r); return; }
+        if (r->op == OP_HOST_STATE) {   // trace only (traceBegin): restore a host pass's state
+            const uint8_t* p = (const uint8_t*)(r + 1); const size_t n = r->size - sizeof(Rec); uint32_t kind = 0; if (n >= 4) memcpy(&kind, p, 4);
+            if (kind == HOST_STATE_WAKE) wakeh::stateLoad(p + 4, n - 4); else if (kind == HOST_STATE_V5) v5::stateLoad(p + 4, n - 4);
+            return;
+        }   // ship wake S0   // becomes an OP_UPLOAD_BUF (traces hold that one)
         WARN_ONCE("op" + std::to_string(r->op), "unknown record op 0x%X (%u bytes) skipped: DLL newer than this host?", r->op, r->size);
         return;
     }

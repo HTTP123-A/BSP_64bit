@@ -148,6 +148,8 @@ struct Direct3d {                                                         // pla
 };
 inline void releaseDevice(Ref<void>& object) { if (object) { device(object, Direct3d::kRelease); object.address = 0; } }
 inline void addDeviceUser(Ref<void> object) { if (object) device(object, Direct3d::kAddRef); }
+// As the game where it lets go of its device object through a smart pointer: a copy is taken and dropped first (AddRef, Release), then the release (B3D51B, B3DD5D, B3DE6C)
+inline void releaseDeviceAsGame(Ref<void>& object) { if (object) { addDeviceUser(object); device(object, Direct3d::kRelease); } releaseDevice(object); }
 u32 usageOf(u32 flags);                                                   // D3DUSAGE
 inline u32 poolOf(u32 flags) { const u32 pool = flags & TextureFlags::kPoolMask; return pool <= 3 ? pool : 0; }
 

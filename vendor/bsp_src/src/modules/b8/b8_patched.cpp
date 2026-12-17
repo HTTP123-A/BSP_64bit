@@ -572,19 +572,19 @@ u32 __cdecl fBECEE0(u32 platform, u32 title, u32 fullscreen, u32 bits, u32 x, u3
 }
 
 const Row kRows[] = {
-    {::game::exe::fn::ship::yawRateNow, 10, {0xE9, 0x6B, 0xD8, 0xA1, 0x00, 0x90, 0x90, 0x90, 0x90, 0x90}, &f811890, &n_f811890, "UnitInstance_ComputeYawRateFromRudder"},   // bytes of bsp_hybrid.exe (our jmp)
-    {::game::exe::fn::ships::BSP_HudShipScreen45_UpdateDirIcon, 9, {0xE9, 0x99, 0x46, 0xBE, 0x00, 0x90, 0x90, 0x90, 0x90}, &f64AAD0, &n_f64AAD0, "HudShipScreen45_UpdateDirIcon"},                   // same
-    {::game::exe::fn::camera::BSP_CameraMover_ApplyZoom, 6, {0x83, 0xEC, 0x20, 0x56, 0x8B, 0xF1}, &f42C610, &n_f42C610, "CameraMover_ApplyZoom"},
-    {::game::exe::fn::hud::BSP_HudBinoculars_UpdateZoom, 8, {0xF3, 0x0F, 0x10, 0x05, 0x4C, 0xA2, 0xD7, 0x00}, &f51E7E0, &n_f51E7E0, "HudBinoculars_UpdateZoom"},
-    {::game::exe::fn::hud::BSP_HudBinoculars_UpdateRaise, 7, {0x56, 0x8B, 0xF1, 0x83, 0x7E, 0x30, 0x00}, &f51EF00, &n_f51EF00, "HudBinoculars_UpdateRaise"},
-    {::game::exe::fn::ocean::BSP_OceanSpectrum_StepSlot, 5, {0x56, 0x8B, 0xF1, 0x8B, 0x06}, &fB96C80, &n_fB96C80, "OceanSpectrum_StepSlot"},
-    {::game::exe::fn::aiGroup::construct, 7, {0x6A, 0xFF, 0x68, 0x61, 0x28, 0xCB, 0x00}, &fA2DFA0, &n_fA2DFA0, "AiGroup_Construct"},
-    {::game::exe::fn::other::BSP_AiDebug_GroupOverlay, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, &fA31000, &n_fA31000, "AiDebug_GroupOverlay"},
-    {::game::exe::fn::network::BSP_XLiveManager_Destroy, 7, {0x6A, 0xFF, 0x68, 0x76, 0x41, 0xCB, 0x00}, &fA3F9D0, &n_fA3F9D0, "XLiveManager_Destroy"},
-    {::game::exe::fn::network::BSP_XLiveSystem_Initialize, 7, {0x6A, 0xFF, 0x68, 0x7C, 0x42, 0xCB, 0x00}, &fA40DF0, &n_fA40DF0, "XLiveSystem_Initialize"},
-    {::game::exe::fn::planes::BSP_PlaneBot_ApproachBaseStep, 6, {0x0F, 0x57, 0xC0, 0x83, 0xEC, 0x3C}, &f9B22C0, &n_f9B22C0, "PlaneBot_ApproachBaseStep"},
-    {::game::exe::fn::other::BSP_Win32Platform_UpdateCursorFocusState, 8, {0x51, 0x83, 0x3D, 0xE8, 0xAB, 0xF8, 0x00, 0x00}, &fBECB20, &n_fBECB20, "Win32Platform_UpdateCursorFocusState"},
-    {::game::exe::fn::menu::Win32Platform_CreateWindowAndDevice, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, &fBECEE0, &n_fBECEE0, "Win32Platform_CreateWindowAndDevice"},
+    {::game::exe::fn::ship::yawRateNow, 10, {0xE9, 0x6B, 0xD8, 0xA1, 0x00, 0x90, 0x90, 0x90, 0x90, 0x90}, B8_ENTRY(f811890), &n_f811890, "UnitInstance_ComputeYawRateFromRudder"},   // bytes of bsp_hybrid.exe (our jmp)
+    {::game::exe::fn::ships::BSP_HudShipScreen45_UpdateDirIcon, 9, {0xE9, 0x99, 0x46, 0xBE, 0x00, 0x90, 0x90, 0x90, 0x90}, B8_ENTRY(f64AAD0), &n_f64AAD0, "HudShipScreen45_UpdateDirIcon"},                   // same
+    {::game::exe::fn::camera::BSP_CameraMover_ApplyZoom, 6, {0x83, 0xEC, 0x20, 0x56, 0x8B, 0xF1}, B8_ENTRY(f42C610), &n_f42C610, "CameraMover_ApplyZoom"},
+    {::game::exe::fn::hud::BSP_HudBinoculars_UpdateZoom, 8, {0xF3, 0x0F, 0x10, 0x05, 0x4C, 0xA2, 0xD7, 0x00}, B8_ENTRY(f51E7E0), &n_f51E7E0, "HudBinoculars_UpdateZoom"},
+    {::game::exe::fn::hud::BSP_HudBinoculars_UpdateRaise, 7, {0x56, 0x8B, 0xF1, 0x83, 0x7E, 0x30, 0x00}, B8_ENTRY(f51EF00), &n_f51EF00, "HudBinoculars_UpdateRaise"},
+    {::game::exe::fn::ocean::BSP_OceanSpectrum_StepSlot, 5, {0x56, 0x8B, 0xF1, 0x8B, 0x06}, B8_ENTRY(fB96C80), &n_fB96C80, "OceanSpectrum_StepSlot"},
+    {::game::exe::fn::aiGroup::construct, 7, {0x6A, 0xFF, 0x68, 0x61, 0x28, 0xCB, 0x00}, B8_ENTRY(fA2DFA0), &n_fA2DFA0, "AiGroup_Construct"},
+    {::game::exe::fn::other::BSP_AiDebug_GroupOverlay, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, B8_ENTRY(fA31000), &n_fA31000, "AiDebug_GroupOverlay"},
+    {::game::exe::fn::network::BSP_XLiveManager_Destroy, 7, {0x6A, 0xFF, 0x68, 0x76, 0x41, 0xCB, 0x00}, B8_ENTRY(fA3F9D0), &n_fA3F9D0, "XLiveManager_Destroy"},
+    {::game::exe::fn::network::BSP_XLiveSystem_Initialize, 7, {0x6A, 0xFF, 0x68, 0x7C, 0x42, 0xCB, 0x00}, B8_ENTRY(fA40DF0), &n_fA40DF0, "XLiveSystem_Initialize"},
+    {::game::exe::fn::planes::BSP_PlaneBot_ApproachBaseStep, 6, {0x0F, 0x57, 0xC0, 0x83, 0xEC, 0x3C}, B8_ENTRY(f9B22C0), &n_f9B22C0, "PlaneBot_ApproachBaseStep"},
+    {::game::exe::fn::other::BSP_Win32Platform_UpdateCursorFocusState, 8, {0x51, 0x83, 0x3D, 0xE8, 0xAB, 0xF8, 0x00, 0x00}, B8_ENTRY(fBECB20), &n_fBECB20, "Win32Platform_UpdateCursorFocusState"},
+    {::game::exe::fn::menu::Win32Platform_CreateWindowAndDevice, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, B8_ENTRY(fBECEE0), &n_fBECEE0, "Win32Platform_CreateWindowAndDevice"},
 };
 }
 const Table b8::kPatchedRows = {kRows, sizeof kRows / sizeof *kRows};

@@ -1,61 +1,197 @@
 // xeffectsb542d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb542d0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb542d0e {
 namespace {
 // B542D0
-// to polish: 7 places without a name
-void ParticleBlendPass_Initialize(ParticleBlendPass* self, u32, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
-    auto* allocate2 = as<PostEffect20h>(allocate(32u));
-    struct { String part; u8 rest[16]; } string_{};
-    String& string = string_.part;
-    string.length = addressOf(allocate2);
-    RenderChild* construct{};
-    u32 value{};
-    if (!allocate2) {
-        value = 0u;
-        construct = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(advance(&string, 8), kText_blendparticles_mshd);
-        construct = exe::PostEffect20h_Construct(allocate2, advance(&string, 8), 3, 0);
-        value = 1u;
-    }
-    self->renderChild_8.address = addressOf(construct);
-    if (value & 1) advance(&string, 8)->destroy();
-    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 0, arg2);
-    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 1, arg3);
-    float x = float(arg4);
-    if (arg4 < 0) x += 4.2949673e+09f;
-    at<float>(&string, 8) = 0.5f / x;
-    float x2 = float(arg5);
-    if (arg5 < 0) x2 += 4.2949673e+09f;
-    auto* object = &self->field_10;
-    object->field_8 = 0.0f;
-    object->field_C = 0.0f;
-    string.length = 0;
-    string.characters.address = 0;
-    at<float>(&string, 12) = 0.5f / x2;
-    object->field_0 = at<float>(&string, 8);
-    object->field_4 = at<float>(&string, 12);
-    exe::NativeString_Resize(&string, 14, 1);
-    auto* characters = string.characters.get();
-    if (characters) std::memcpy(characters, pointer<void>(kText_cSampleOffsets), u32(string.length + 1));
-    exe::Material_RegisterFloat4ArrayParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, object, 1);
-    string.destroy();
-    auto* allocate3 = as<RenderTextureSurfaceOwner>(allocate(24u));
-    RenderTextureSurfaceOwner* result{};
-    if (!allocate3) {
-        result = nullptr;
-    }
-    else {
-        result = exe::RenderTextureSurfaceOwner_Construct_D61EB8(allocate3, arg4, arg5, arg6, arg7, arg8, arg9);
-    }
-    self->renderTextureSurfaceOwner_C.address = addressOf(result);
-    const s32 primarySurface = exe::RenderTextureSurfaceOwner_GetPrimarySurface(result);
-    exe::PostEffect_SetColor0Surface(self->renderChild_8, primarySurface);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_B542D0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg9 = memory<u32>(entry + 0x24), &arg8 = memory<u32>(entry + 0x20), &arg7 = memory<u32>(entry + 0x1C), &arg6 = memory<u32>(entry + 0x18);
+    u32 &arg5 = memory<u32>(entry + 0x14), &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8);
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    u32 &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38);
+    u32 &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48);
+    u32 &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_ParticleBlendPass_Initialize;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word2C = ebx;
+    word30 = ebp;
+    word34 = esi;
+    word38 = edi;
+    ebx = 0;
+    word3C = 0x20u;
+    edi = ecx;
+    word28 = ebx;
+    enter(c, entry - 0x3C, game::exe::fn::crt::newMemory, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x2B);  // operator_new_00bf681b
+    esi = eax;
+    word24 = esi;
+    { const u32 result = u32(esi); zero = result == 0; }
+    word4 = ebx;
+    if (zero) goto atB5433A;
+    word3C = game::exe::var::text::blendparticles_mshd;  // "blendparticles.mshd"
+    ecx = entry - 0x1C;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x4A);  // NativeString_Assign
+    word3C = 0;
+    word40 = 3;
+    eax = entry - 0x1C;
+    ebx = 1;
+    word44 = eax;
+    ecx = esi;
+    part<u8>(word4, 0) = u8(1);
+    word28 = ebx;
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_PostEffect20h_Construct, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x68);  // PostEffect20h_Construct
+    goto atB5433C;
+atB5433A:
+    eax = 0;
+atB5433C:
+    { const u8 result = u8(u8(ebx) & 1); zero = result == 0; }
+    memory<u32>(edi + 8) = eax;
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto atB5436B;
+    ecx = word18;
+    if (ecx == 0) goto atB5436B;
+    eax = word1C;
+    word3C = 1;
+    eax += 1;
+    word40 = eax;
+    word44 = ecx;
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x94);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x9B);  // SizedStoragePool_ReturnBlock
+atB5436B:
+    ecx = arg2;
+    word3C = ecx;
+    ecx = memory<u32>(edi + 8);
+    word40 = 0;
+    enter(c, entry - 0x40, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0xAA);  // RenderChild_GetMaterial14
+    ecx = eax;
+    enter(c, entry - 0x40, game::exe::fn::material::setTextureSlot, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0xB1);  // Material_SetTextureSlot
+    edx = arg3;
+    ecx = memory<u32>(edi + 8);
+    word3C = edx;
+    word40 = 1;
+    enter(c, entry - 0x40, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0xC0);  // RenderChild_GetMaterial14
+    ecx = eax;
+    enter(c, entry - 0x40, game::exe::fn::material::setTextureSlot, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0xC7);  // Material_SetTextureSlot
+    ebx = arg4;
+    eax = ebx;
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    arg2 = eax;
+    fpu.push(part<s32>(arg2, 0));
+    if (!less) goto atB543AF;
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D57DA0));
+atB543AF:
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A280));
+    ebp = arg5;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    ecx = ebp;
+    { const u32 result = u32(ecx); less = s32(result) < 0; }
+    fpu[2] = fpu.div(fpu[0], fpu[2]); fpu.drop();
+    arg2 = ecx;
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu.push(part<s32>(arg2, 0));
+    if (!less) goto atB543D7;
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D57DA0));
+atB543D7:
+    fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
+    x0 = {};
+    esi = edi + 0x10;
+    eax = 0;
+    word3C = 1;
+    word40 = 0xEu;
+    ecx = entry - 0x24;
+    memory<u32>(esi + 8) = x0.u[0];
+    memory<u32>(esi + 0xC) = x0.u[0];
+    word24 = eax;
+    word20 = eax;
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word1C, 0));
+    memory<float>(esi) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    memory<float>(esi + 4) = float(fpu.pop());
+    enter(c, entry - 0x40, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x141);  // NativeString_Resize
+    eax = word20;
+    if (eax == 0) goto atB5442F;
+    edx = word24;
+    edx += 1;
+    word3C = edx;
+    word40 = game::exe::var::text::cSampleOffsets;  // "cSampleOffsets"
+    word44 = eax;
+    enter(c, entry - 0x44, game::exe::fn::other::memcpy, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x15C);  // _memcpy
+atB5442F:
+    ecx = memory<u32>(edi + 8);
+    word3C = 1;
+    word40 = esi;
+    eax = entry - 0x24;
+    word44 = eax;
+    word4 = 3;
+    enter(c, entry - 0x44, game::exe::fn::render::BSP_RenderChild_GetMaterial14, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x177);  // RenderChild_GetMaterial14
+    ecx = eax;
+    enter(c, entry - 0x44, game::exe::fn::render::floats4, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x17E);  // Material_RegisterFloat4ArrayParameter
+    eax = word20;
+    esi |= 0xFFFFFFFFu;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = esi;
+    if (zero) goto atB54474;
+    ecx = word24;
+    word3C = 1;
+    ecx += 1;
+    word40 = ecx;
+    word44 = eax;
+    enter(c, entry - 0x44, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x19D);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x44, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x1A4);  // SizedStoragePool_ReturnBlock
+atB54474:
+    word3C = 0x18u;
+    enter(c, entry - 0x3C, game::exe::fn::crt::newMemory, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x1AB);  // operator_new_00bf681b
+    arg2 = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 4;
+    if (zero) goto atB544AD;
+    ecx = arg9;
+    edx = arg8;
+    word3C = ecx;
+    ecx = arg7;
+    word40 = edx;
+    edx = arg6;
+    word44 = ecx;
+    word48 = edx;
+    word4C = ebp;
+    word50 = ebx;
+    ecx = eax;
+    enter(c, entry - 0x50, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_Construct_D61EB8, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x1DB);  // RenderTextureSurfaceOwner_Construct_D61EB8
+    goto atB544AF;
+atB544AD:
+    eax = 0;
+atB544AF:
+    ecx = eax;
+    word4 = esi;
+    memory<u32>(edi + 0xC) = eax;
+    enter(c, entry - 0x38, game::exe::fn::render::BSP_RenderTextureSurfaceOwner_GetPrimarySurface, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x1ED);  // RenderTextureSurfaceOwner_GetPrimarySurface
+    ecx = memory<u32>(edi + 8);
+    word3C = eax;
+    enter(c, entry - 0x3C, game::exe::fn::render::BSP_PostEffect_SetColor0Surface, game::exe::fn::effects::BSP_ParticleBlendPass_Initialize + 0x1F6);  // PostEffect_SetColor0Surface
+    ecx = wordC;
+    edi = word38;
+    esi = word34;
+    ebp = word30;
+    ebx = word2C;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0x28; return;
 }
 
 // B84C40
@@ -117,7 +253,7 @@ void SystemFogOwner_SetScalar74(SystemFogOwner* self, float value) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::effects::BSP_ParticleBlendPass_Initialize), "auto_effects", "ParticleBlendPass_Initialize", GAME_MEMBER(ParticleBlendPass_Initialize)},
+    {EXE_ROW(fn::effects::BSP_ParticleBlendPass_Initialize), "auto_effects", "ParticleBlendPass_Initialize", enter_B542D0},
     {EXE_ROW(fn::ocean::fogColour), "auto_effects", "SystemFogOwner_SetColor08", GAME_MEMBER(SystemFogOwner_SetColor08)},
     {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar68_X87), "auto_effects", "FogOwner_LoadScalar68_X87", GAME_MEMBER(FogOwner_LoadScalar68_X87)},
     {EXE_ROW(fn::render::BSP_FogOwner_LoadScalar6C_X87), "auto_effects", "FogOwner_LoadScalar6C_X87", GAME_MEMBER(FogOwner_LoadScalar6C_X87)},

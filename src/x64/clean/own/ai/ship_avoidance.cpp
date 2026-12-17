@@ -349,8 +349,8 @@ void lookAt(Cpu& c, u32 self) {
         c.esp = entry;
         return;
     }
-    const u32 node = callGame(c, slotOf(other, exe::slot::unit::collisionNode), {}, other);
-    if (node) {
+    if (callGame(c, slotOf(other, exe::slot::unit::collisionNode), {}, other)) {
+        const u32 node = callGame(c, slotOf(o.other.address, exe::slot::unit::collisionNode), {}, o.other.address);   // the exe asks again for the bounds (9EB005)
         callGame(c, exe::fn::other::BSP_CollisionNode_CopyCachedWorldBounds, {at(fr.low), at(fr.high)}, node);
         o.top = fr.high[1];
         o.bottom = fr.low[1];
@@ -2381,3 +2381,4 @@ extern "C" const x32::Fn k3a_009F0EA0 = &::ageObstaclesRow; extern "C" void k3_0
 extern "C" const x32::Fn k3a_009F1420 = &::prePassRow; extern "C" void k3_009F1420(x32::Cpu& c) { k3a_009F1420(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_0099F1C0 = avoidTerrainRow; extern "C" void k3_0099F1C0(x32::Cpu& c) { k3a_0099F1C0(c); }   // K3 direct target (17/12 lane A: rebound from generated_ai/h99f1c0_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)
 extern "C" const x32::Fn k3a_009ED6B0 = controlsStepRow; extern "C" void k3_009ED6B0(x32::Cpu& c) { k3a_009ED6B0(c); }   // K3 direct target (17/12 lane A: rebound from generated_ai/h9ed6b0_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)
+extern "C" const x32::Fn k3a_0041BC20 = groundHeightRow; extern "C" void k3_0041BC20(x32::Cpu& c) { k3a_0041BC20(c); }   // K3 direct target (17/12 lane B: the hot_* row wins at runtime since linuxlogic switched it on; was a k3_wrap entry = K3_BYPASS)

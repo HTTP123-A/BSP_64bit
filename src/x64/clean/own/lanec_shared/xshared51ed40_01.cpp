@@ -35,16 +35,6 @@ void function_51F370() {
 
 }
 
-// 51F380
-void callback_noop_51F380() {
-
-}
-
-// 51F390
-void callback_noop_51F390(u32) {
-
-}
-
 // 51F9E0
 bool CheatMenuScreen_IsSelfManaged() {
     return true;
@@ -86,11 +76,6 @@ void SessionMessage87_Write(SessionMessage87* self, BitCursor* bitCursor) {
 void SessionMessage87_Read(SessionMessage87* self, s32 arg1) {
     exe::SessionMessage_ReadExtendedHeader(self, arg1);
     exe::BitCursor_ReadBoolean(arg1 + 4, &self->field_1C);
-}
-
-// 522E90
-s32 ReturnNull() {
-    return 0;
 }
 
 // 522EC0
@@ -187,8 +172,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::shared::fn_51ED40), "lanec_shared", "sub_51ED40", enter_51ED40},
     {EXE_ROW(fn::shared::HudBinocularsScreen_CollectChildren), "lanec_shared", "HudBinocularsScreen_CollectChildren", GAME_MEMBER(HudBinocularsScreen_CollectChildren)},
     {EXE_ROW(fn::shared::function_51F370), "lanec_shared", "function_51F370", GAME_STDCALL(function_51F370)},
-    {EXE_ROW(fn::shared::callback_noop_51F380), "lanec_shared", "callback_noop_51F380", GAME_STDCALL(callback_noop_51F380)},
-    {EXE_ROW(fn::shared::callback_noop_51F390), "lanec_shared", "callback_noop_51F390", GAME_STDCALL(callback_noop_51F390)},
     {EXE_ROW(fn::shared::CheatMenuScreen_IsSelfManaged), "lanec_shared", "CheatMenuScreen_IsSelfManaged", GAME_STDCALL(CheatMenuScreen_IsSelfManaged)},
     {EXE_ROW(fn::shared::callback_collect_member), "lanec_shared", "callback_collect_member", GAME_MEMBER(callback_collect_member)},
     {EXE_ROW(fn::shared::HudScreenSlot2F_Register), "lanec_shared", "HudScreenSlot2F_Register", GAME_MEMBER(HudScreenSlot2F_Register)},
@@ -196,7 +179,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::function_521690), "lanec_shared", "function_521690", GAME_STDCALL(function_521690)},
     {EXE_ROW(fn::shared::SessionMessage87_Write), "lanec_shared", "SessionMessage87_Write", GAME_MEMBER(SessionMessage87_Write)},
     {EXE_ROW(fn::shared::SessionMessage87_Read), "lanec_shared", "SessionMessage87_Read", GAME_MEMBER(SessionMessage87_Read)},
-    {EXE_ROW(fn::shared::ReturnNull), "lanec_shared", "ReturnNull", GAME_STDCALL(ReturnNull)},
     {EXE_ROW(fn::shared::SessionMessage87_ScalarDelete), "lanec_shared", "SessionMessage87_ScalarDelete", GAME_MEMBER(SessionMessage87_ScalarDelete)},
     {EXE_ROW(fn::shared::ControlLayoutScreen_ScreenId), "lanec_shared", "ControlLayoutScreen_ScreenId", GAME_STDCALL(ControlLayoutScreen_ScreenId)},
     {EXE_ROW(fn::shared::HudCountersScreen_BindLayout), "lanec_shared", "HudCountersScreen_BindLayout", GAME_STDCALL(HudCountersScreen_BindLayout)},

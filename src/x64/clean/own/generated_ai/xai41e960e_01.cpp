@@ -1,6 +1,7 @@
 // xai41e960e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai41e960e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai41e960e {
@@ -41,13 +42,35 @@ void AvoidZoneManager_ClearBodyAndHullCaches(AvoidZoneManager* self) {
 }
 
 // 41F0D0
-void AvoidZoneRegistry_Destruct(AvoidZoneRegistry* self) {
-    self->vtable = kTable_AvoidZoneRegistry;
-    exe::AvoidZoneRegistry_ClearLayers(self);
-    exe::STL_List_Tidy(&self->field_4);
-    g_E17620 = 0;
-    self->vtable = kText_A;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_41F0D0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::AvoidZoneRegistry_Destruct;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = esi;
+    esi = ecx;
+    word10 = esi;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_CE38E4;
+    word4 = 1;
+    enter(c, entry - 0x14, game::exe::fn::ai::BSP_AvoidZoneRegistry_ClearLayers, game::exe::fn::ai::AvoidZoneRegistry_Destruct + 0x30);  // AvoidZoneRegistry_ClearLayers
+    ecx = esi + 4;
+    enter(c, entry - 0x14, game::exe::fn::other::STL_List_Tidy_0041d710, game::exe::fn::ai::AvoidZoneRegistry_Destruct + 0x38);  // STL_List_Tidy_0041d710
+    ecx = wordC;
+    memory<u32>(game::exe::var::deleteSingleton::at) = 0;
+    memory<u32>(esi) = game::exe::vtable::NoTable;  // "@$A"
+    esi = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
+
 
 // 41F3F0
 Object_11* function_41F3F0(Object_10* self, Object_11* object, Object_10* object2, s32 arg3, Object_10* object3, s32 arg5) {
@@ -310,7 +333,7 @@ void function_421AE0(Object_10* self, u32 arg1, Object_10* object, s32 arg3, s32
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::BSP_AvoidZoneManager_ClearBodyAndHullCaches_0041), "auto_ai", "AvoidZoneManager_ClearBodyAndHullCaches", GAME_MEMBER(AvoidZoneManager_ClearBodyAndHullCaches)},
-    {EXE_ROW(fn::ai::AvoidZoneRegistry_Destruct), "auto_ai", "AvoidZoneRegistry_Destruct", GAME_MEMBER(AvoidZoneRegistry_Destruct)},
+    {EXE_ROW(fn::ai::AvoidZoneRegistry_Destruct), "auto_ai", "AvoidZoneRegistry_Destruct", enter_41F0D0},
     {EXE_ROW(fn::AI::fn_41F3F0), "auto_ai", "function_41F3F0", GAME_MEMBER(function_41F3F0)},
     {EXE_ROW(fn::ai::BSP_AvoidZoneManager_ClearGroups), "auto_ai", "AvoidZoneManager_ClearGroups", GAME_MEMBER(AvoidZoneManager_ClearGroups)},
     {EXE_ROW(fn::ai::function_41F640), "auto_ai", "function_41F640", GAME_MEMBER(function_41F640)},

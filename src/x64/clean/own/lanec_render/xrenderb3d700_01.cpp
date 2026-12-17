@@ -70,11 +70,6 @@ void enter_B48CF0(Cpu& c) {
     { leaveTo(c, entry, edx); return; }
 }
 
-// B48D00
-s32 LogicalVertex_GetPhysical(LogicalVertex* self) {
-    return self->field_58;
-}
-
 // B48D30
 void function_B48D30(u32, u32) {
 
@@ -91,11 +86,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::function_B489D0), "lanec_render", "function_B489D0", GAME_STDCALL(function_B489D0)},
     {EXE_ROW(fn::render::D3D9LogicalVertexStream_GetFlags), "lanec_render", "D3D9LogicalVertexStream_GetFlags", GAME_MEMBER(D3D9LogicalVertexStream_GetFlags)},
     {s32(game::exe::fn::render::BSP_D3D9LogicalVertexStream_GetBuffer), "lanec_render", "D3D9LogicalVertexStream_GetBuffer", enter_B48CF0},
-    {EXE_ROW(fn::render::BSP_LogicalVertex_GetPhysical), "lanec_render", "LogicalVertex_GetPhysical", GAME_MEMBER(LogicalVertex_GetPhysical)},
     {EXE_ROW(fn::render::function_B48D30), "lanec_render", "function_B48D30", GAME_STDCALL(function_B48D30)},
 };
 extern "C" const x32::Fn k3a_00B3F5D0 = GAME_MEMBER(TextureReloadDiagnostic_Construct); extern "C" void k3_00B3F5D0(x32::Cpu& c) { k3a_00B3F5D0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B48D00 = GAME_MEMBER(LogicalVertex_GetPhysical); extern "C" void k3_00B48D00(x32::Cpu& c) { k3a_00B48D00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

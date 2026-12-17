@@ -1,0 +1,22 @@
+// 4BC580
+void Game_BeginFriendsLeaderboardRead(Game* self, s32 view, u32, u32) {
+    if (self->statsResults != 0) {
+        exe::free(self->statsResults);
+        self->statsResults = 0;
+    }
+    self->request = 2;
+    Xuid players[101]{};
+    for (u32 i = 0; i < self->friendCount; ++i) players[i] = self->friends[i].xuid;
+    const u32 friendCount = self->friendCount;
+    const u64 own = exe::XenonSystemManager_GetActiveXuid(g_F8ABE8);
+    players[friendCount] = {u32(own), u32(own >> 32)};
+    StatsSpec spec{};
+    spec.view = view;
+    spec.columnCount = 1;
+    u32 bytes = 0;
+    if (exe::XUserReadStats(0, friendCount + 1, players, 1, &spec, &bytes, 0, 0) != 122 /* the buffer is too small: bytes says how large */) return;
+    self->statsResults = exe::operator_new(bytes);
+    std::memset(self->statsOverlapped, 0, sizeof(self->statsOverlapped));
+    exe::XUserReadStats(0, self->friendCount + 1, players, 1, &spec, &bytes, self->statsResults, 0);
+}
+

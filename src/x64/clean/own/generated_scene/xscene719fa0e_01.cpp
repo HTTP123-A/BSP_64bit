@@ -1,6 +1,7 @@
 // xscene719fa0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene719fa0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene719fa0e {
@@ -101,42 +102,96 @@ Object_9* Node_CollectChildrenByNamePrefix(Node* self, Object_9* object, s32 arg
 }
 
 // 71BB40
-// to polish: 3 places without a name, block left with break
-Object_11* GameResource_AppendAndClassifyItem(GameResource* self, Object_11* object) {
-    Ref<Object_11> local{};
-    local.address = addressOf(object);
-    auto* local2 = local.get();
-    exe::Resource_AppendRawItem(self, local2);
-    Object_11* object2{};
-    if (local2 && callVirtual<bool>(local2, 3, {g_E19B64})) {
-        object2 = local2;
-    }
-    else {
-        object2 = nullptr;
-    }
-    local.address = addressOf(object2);
-    if (object2) return exe::GameResource_Type64List_AppendRawPointer(advance(self, 100), &local);
-    Object_11* result{};
-    if (local2 && callVirtual<bool>(local2, 3, {exe::GameResource_Type54Token()})) {
-        result = local2;
-    }
-    else {
-        result = nullptr;
-    }
-    local.address = addressOf(result);
-    if (result) return exe::GameResource_Type54List_AppendRawPointer(advance(self, 84), &local);
-    do {
-        if (local2) {
-            result = callVirtual<Object_11*>(local2, 3, {exe::GameResource_Type44Token()});
-            if (u8(addressOf(result)) != 0) break;
-        }
-        local2 = nullptr;
-    } while (false);
-    local.address = addressOf(local2);
-    if (!local2) return result;
-    auto* appendRawPointer = exe::GameResource_Type44List_AppendRawPointer(advance(self, 68), &local);
-    return appendRawPointer;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_71BB40(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10);
+    word4 = ebx;
+    word8 = esi;
+    esi = arg1;
+    wordC = esi;
+    ebx = ecx;
+    enter(c, entry - 0xC, game::exe::fn::render::BSP_Resource_AppendRawItem, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0xE);  // Resource_AppendRawItem
+    if (esi == 0) goto at71BB6A;
+    ecx = memory<u32>(game::exe::var::data::data_E19B64);
+    eax = memory<u32>(esi);
+    edx = memory<u32>(eax + 0xC);
+    wordC = ecx;
+    ecx = esi;
+    enter(c, entry - 0xC, edx, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0x22);
+    if (u8(eax) == 0) goto at71BB6A;
+    eax = esi;
+    goto at71BB6C;
+at71BB6A:
+    eax = 0;
+at71BB6C:
+    { const u32 result = u32(eax); zero = result == 0; }
+    arg1 = eax;
+    if (zero) goto at71BB86;
+    eax = entry + 4;
+    wordC = eax;
+    ecx = ebx + 0x64;
+    enter(c, entry - 0xC, game::exe::fn::render::BSP_GameResource_Type64List_AppendRawPointer, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0x41);  // GameResource_Type64List_AppendRawPointer
+    esi = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
+at71BB86:
+    { const u32 result = u32(esi); zero = result == 0; }
+    wordC = edi;
+    if (zero) goto at71BBA2;
+    edi = memory<u32>(esi);
+    enter(c, entry - 0xC, game::exe::fn::files::BSP_GameResource_Type54Token, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0x52);  // GameResource_Type54Token
+    edx = memory<u32>(edi + 0xC);
+    word10 = eax;
+    ecx = esi;
+    enter(c, entry - 0x10, edx, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0x5A);
+    if (u8(eax) == 0) goto at71BBA2;
+    eax = esi;
+    goto at71BBA4;
+at71BBA2:
+    eax = 0;
+at71BBA4:
+    { const u32 result = u32(eax); zero = result == 0; }
+    arg1 = eax;
+    if (zero) goto at71BBBF;
+    eax = entry + 4;
+    word10 = eax;
+    ecx = ebx + 0x54;
+    enter(c, entry - 0x10, game::exe::fn::render::BSP_GameResource_Type54List_AppendRawPointer, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0x79);  // GameResource_Type54List_AppendRawPointer
+    edi = wordC;
+    esi = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
+at71BBBF:
+    if (esi == 0) goto at71BBD6;
+    edi = memory<u32>(esi);
+    enter(c, entry - 0xC, game::exe::fn::files::BSP_GameResource_Type44Token, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0x8A);  // GameResource_Type44Token
+    edx = memory<u32>(edi + 0xC);
+    word10 = eax;
+    ecx = esi;
+    enter(c, entry - 0x10, edx, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0x92);
+    if (u8(eax) != 0) goto at71BBD8;
+at71BBD6:
+    esi = 0;
+at71BBD8:
+    { const u32 result = u32(esi); zero = result == 0; }
+    arg1 = esi;
+    if (zero) goto at71BBED;
+    eax = entry + 4;
+    word10 = eax;
+    ecx = ebx + 0x44;
+    enter(c, entry - 0x10, game::exe::fn::render::BSP_GameResource_Type44List_AppendRawPointer, game::exe::fn::scene::GameResource_AppendAndClassifyItem + 0xAD);  // GameResource_Type44List_AppendRawPointer
+at71BBED:
+    edi = wordC;
+    esi = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 71BC70
 s32 DirectorPathBase_VSlot10_MinusOne() {
@@ -191,7 +246,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_GameResource_Construct), "auto_scene", "GameResource_Construct", GAME_MEMBER(GameResource_Construct)},
     {EXE_ROW(fn::scene::GameResourceFactory_Create), "auto_scene", "GameResourceFactory_Create", GAME_STDCALL(GameResourceFactory_Create)},
     {EXE_ROW(fn::other::BSP_Node_CollectChildrenByNamePrefix), "auto_scene", "Node_CollectChildrenByNamePrefix", GAME_MEMBER(Node_CollectChildrenByNamePrefix)},
-    {EXE_ROW(fn::scene::GameResource_AppendAndClassifyItem), "auto_scene", "GameResource_AppendAndClassifyItem", GAME_MEMBER(GameResource_AppendAndClassifyItem)},
+    {EXE_ROW(fn::scene::GameResource_AppendAndClassifyItem), "auto_scene", "GameResource_AppendAndClassifyItem", enter_71BB40},
     {EXE_ROW(fn::scene::DirectorPathBase_VSlot10_MinusOne), "auto_scene", "DirectorPathBase_VSlot10_MinusOne", GAME_STDCALL(DirectorPathBase_VSlot10_MinusOne)},
     {EXE_ROW(fn::scene::CG_DirectorPathBase_ScalarDelete), "auto_scene", "CG_DirectorPathBase_ScalarDelete", GAME_MEMBER(CG_DirectorPathBase_ScalarDelete)},
     {EXE_ROW(fn::planes::isOutsideMap), "auto_scene", "Game_PointOutsideMapBounds", GAME_MEMBER(Game_PointOutsideMapBounds)},

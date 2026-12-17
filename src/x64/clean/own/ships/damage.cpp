@@ -83,7 +83,10 @@ void resetCondition(Ship* ship) {
     ship->engineIsJammed = ship->steeringIsJammed = 0;
 }
 void releaseModels(Living* unit) {                                           // it leaves the screen for good
-    if (const Unit* viewed = viewedUnit(unit); viewed && viewed == controlledUnit()) endControl();
+    if (viewedUnit(unit)) {                                                 // 8797B5: the game asks twice, the second answer against the unit under control
+        const Unit* const controlled = controlledUnit();
+        if (viewedUnit(unit) == controlled) endControl();
+    }
     releaseModel(unit);
     deleteObject<4>(reinterpret_cast<Ref<void>&>(unit->wholeBody));
 }

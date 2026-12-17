@@ -1,0 +1,15 @@
+// A939C0
+void NativeInputActionRecord_Destroy(Object_10* self) {
+    auto* child_2C = self->field_2C.get();
+    if (child_2C) {
+        letGo(child_2C);
+        self->field_2C.address = 0;
+    }
+    auto* inputBindingVector = &self->field_10;
+    exe::InputBindingVector_Resize(inputBindingVector, 0);
+    exe::free(inputBindingVector->field_0);
+    auto* object = &self->field_4;
+    exe::NativeDwordVector_Resize(object, 0);
+    exe::free(object->field_0);
+}
+

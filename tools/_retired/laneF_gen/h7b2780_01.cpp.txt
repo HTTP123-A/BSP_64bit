@@ -1,0 +1,8 @@
+// 7B2780
+void point3_vector_load_from_archive(Point3Vector* self, Object_2* archive) {
+    for (s32 i = 0; callVirtual<bool>(archive, 5 /* has entry i */, {1, i}); ++i) {
+        exe::STL_CheckedVector12_Resize(self, i + 1, 0, 0, 0);            // the exe hands over a point that nobody has set
+        callVirtual(archive, 4 /* read */, {1, i, 5, self->points.get() + i});
+    }
+}
+

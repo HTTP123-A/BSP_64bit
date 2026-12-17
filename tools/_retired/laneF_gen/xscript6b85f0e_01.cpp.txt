@@ -1,0 +1,11 @@
+// 6B86B0
+void LuaStack_GetCallerInfo(LuaStack* self, s32 arg1, s32 arg2) {
+    if (exe::function_A6AB10(self->field_4, arg1, arg2) != 0) exe::function_A6B840(self->field_4, kText_nSlu, arg2);
+}
+
+// 6B8720
+s32 function_6B8720(s32 value) {
+    exe::function_A67810(value, exe::function_A673D0(value), 0);
+    return 0;
+}
+

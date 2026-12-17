@@ -1,5 +1,5 @@
 // replay.cpp - plays recorded frames of the game through the same ring.cpp as boot.exe: renderer=1 (bsp_r4host.exe, shared memory) or renderer=2 (bsp_r4.dll, same process). Own window, Esc ends.
-//   replay.exe file=<.bsptrace or .rec> renderer=1|2 [frames=N] [shot=N,png] [sync=0|1] [msaa=4] [options=<[v] keys>] [loops=N]
+//   replay.exe file=<.bsptrace or .rec> renderer=1|2 [frames=N] [shot=N,png] [sync=0|1] [msaa=4] [options=<[v] keys>] [loops=N] [record=<file> record_from=N record_frames=M]
 // Result: one line per 100 frames and a summary (frames a second, ms in our calls) in replay_<renderer>.txt, the picture of frame "shot" as PNG.
 #include "../../d3d9/ring.h"
 #define NOMINMAX
@@ -57,6 +57,9 @@ int main(int argc, char** argv) {
     WNDCLASSW c{}; c.lpfnWndProc = proc; c.hInstance = GetModuleHandleW(nullptr); c.lpszClassName = L"guest64replay"; c.hCursor = LoadCursorW(nullptr, (LPCWSTR)IDC_ARROW); RegisterClassW(&c); RECT q{0, 0, (LONG)w, (LONG)h}; const bool none = gfx::cfg("nowindow", 0) != 0;   // nowindow=1: protocol test with a stand-in renderer
     const DWORD style = WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN; AdjustWindowRect(&q, style, FALSE); HWND wnd = none ? nullptr : CreateWindowW(c.lpszClassName, mode == 2 ? L"renderer=2: same process" : L"renderer=1: bsp_r4host.exe", style, 0, 0, q.right - q.left, q.bottom - q.top, nullptr, nullptr, c.hInstance, nullptr); if (wnd && !gfx::cfg("hidden", 0)) ShowWindow(wnd, SW_SHOW); messages();
     if (!ring::start(h32(wnd), mode)) { glog("the renderer did not start"); return 2; }
+    // record=<file> record_from=<frame> record_frames=<n> (tools/render_replay): the renderer writes a new trace from that frame of this one,
+    // with its own state snapshot (host passes' foam histories, clocks): a short trace that starts mid-flight, or a round-trip test of the snapshot
+    const std::string rec = gfx::cfg_text("record"); const u32 recFrom = (u32)gfx::cfg("record_from", 0); if (!rec.empty()) note("trace on " + std::to_string(gfx::cfg("record_frames", 300)) + " " + rec);
     const std::string look = gfx::cfg_text("prof"); if (!look.empty()) prof::start();   // prof=<file>: share of time per line of the renderer
     const u32 limit = (u32)gfx::cfg("frames", 0); std::string shot = gfx::cfg_text("shot"); const u32 shotAt = shot.empty() ? ~0u : (u32)atoi(shot.c_str()); const std::string png = shot.find(',') == std::string::npos ? dir + "shot_" + std::to_string(mode) + ".png" : shot.substr(shot.find(',') + 1);
     if (!shot.empty()) DeleteFileA(png.c_str());
@@ -68,6 +71,7 @@ int main(int argc, char** argv) {
         const Rec* r = (const Rec*)&piece[o]; if (r->size < 8 || (r->size & 7) || o + r->size > piece.size()) { glog("bad record at %zu: op %u size %u", o, r->op, r->size); g_quit = true; break; } o += r->size; ++records; bytes += r->size; const double a = now();
         if (r->op == OP_FRAME_END) {
             if (frame == shotAt || more.count(frame)) { const std::string png = frame == shotAt ? ::png_of(shot, dir, mode) : gfx::cfg_text("shots_to") + "_" + std::to_string(frame) + ".png"; DeleteFileA(png.c_str()); const std::string note = "capture " + png; if (u8* p = ring::begin(OP_NOTE, (u32)note.size() + 1)) memcpy(p, note.c_str(), note.size() + 1); }
+            if (!rec.empty() && frame + 1 == recFrom) note("trace start");
             if (!gpu.empty() && frame == gpuFrom) note("gpuprof " + gpu); if (!gpu.empty() && limit && frame + 1 == limit) note("gpuprof end");
             if (frame > 10) prof::depth = 1; ring::frame_end(draws); prof::depth = 0; ring::pace(); messages(); ++frame; const double b = now(); inside += b - a; if (frame > 10) calls.push_back(float((inside - before) * 1000)); before = inside; if (frame > 1) ms.push_back(float((b - begun) * 1000)); begun = b; if (frame == 1) t0 = last = b;
             if (frame % 100 == 0) { glog("frame %u: %.1f frames a second, %u draws", frame, 100 / (b - last), draws); last = b; } draws = 0; if (limit && frame >= limit) g_quit = true; if (!ring::on) { glog("the renderer stopped"); break; } continue;

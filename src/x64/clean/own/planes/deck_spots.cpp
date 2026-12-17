@@ -62,7 +62,7 @@ bool isClear(const Spot* s, const Plane* p, u32, float, float) {             // 
 Spot* spotOf(u8* usersWatch) { return reinterpret_cast<Spot*>(usersWatch - 0x20); }
 void appendUser(u8* usersWatch, Plane* p) {
     watch(p, usersWatch);
-    spotOf(usersWatch)->users.append({addressOf(p)});
+    spotOf(usersWatch)->users.append({addressOf(p)}, Array<Ref<Plane>>::Growth::kTwicePlusTwo);   // 6CE929
 }
 void addUser(Spot* s, Plane* p) {
     const u32 end = s->users.items.address + static_cast<u32>(s->users.count) * 4u;   // as 6CED90: std::find over 32-bit addresses (until equal; wraps)

@@ -1,0 +1,26 @@
+// 7B2DD0
+s32 OwnedPointsPathSource_Load(OwnedPointsPathSource* self, Object_11* object) {
+    s32 value = 0;
+    u32 local[3]{};
+    for (;;) {
+        const s32 result = callVirtual<s32>(object, 5, {1, value});
+        if (u8(result) == 0) return result;
+        callVirtual(object, 4, {1, value, 5, local});
+        exe::MSVC_Vector12_PushBack(&self->field_8, local);
+        ++value;
+    }
+}
+
+// 7B2DD0
+s32 OwnedPointsPathSource_Load(OwnedPointsPathSource* self, Object_11* object) {
+    s32 value = 0;
+    u32 local[3]{};
+    for (;;) {
+        const s32 result = callVirtual<s32>(object, 5, {1, value});
+        if (u8(result) == 0) return result;
+        callVirtual(object, 4, {1, value, 5, local});
+        exe::MSVC_Vector12_PushBack(&self->field_8, local);
+        ++value;
+    }
+}
+

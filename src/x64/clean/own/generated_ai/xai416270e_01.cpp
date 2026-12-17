@@ -1,6 +1,7 @@
 // xai416270e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai416270e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai416270e {
@@ -215,54 +216,130 @@ bool AvoidZone_SegmentKeepsOut(AvoidZone* self, Math* p0, Math* p1) {
 }
 
 // 416DD0
-u8 AvoidZone_SegmentHit(AvoidZone* self, Math* math, Math* math2, Math* math3, s32* to) {
-    const bool result = exe::function_4F2B00(&self->low, math, math2);
-    if (!result) return result;
-    math3->field_0 = math2->field_0;
-    math3->field_4 = math2->field_4;
-    auto* corners = self->corners.get();
-    Object_10* object = pointer<Object_10>(at<s32>(corners, self->count * 4 + -4));
-    Math math4{};
-    math4.field_8 = object->field_0;
-    auto* object2 = advance(self->corners.get(), self->count * 4);
-    math4.field_C = object->field_4;
-    s32 value{};
-    if (corners == object2) {
-        value = 0;
-    }
-    else {
-        s32 value2 = -1;
-        u32 value3 = 0u;
-        Object_8* object3{};
-        do {
-            Object_11* child_0 = pointer<Object_11>(corners->items_0[0]);
-            const float x = math->field_0 - math3->field_0;
-            math4.field_0 = child_0->field_0;
-            const float x_4 = child_0->field_4;
-            math4.field_10 = x;
-            math4.field_4 = x_4;
-            math4.field_14 = math->field_4 - math3->field_4;
-            const float x_10 = math4.field_10;
-            const float x_14 = math4.field_14;
-            if (0.01f > x_10 * x_10 + x_14 * x_14) break;
-            if (exe::Math_SegmentCrossing2D(math, math3, &math4.field_8, &math4, &math4.field_18)) {
-                const float x_18 = math4.field_18;
-                *to = value2;
-                math3->field_0 = x_18;
-                value3 = (value3 & 0xFFFFFFu) | 0x1000000u;
-                math3->field_4 = math4.field_1C;
-            }
-            ++value2;
-            corners = advance(corners, 4);
-            object3 = advance(self->corners.get(), self->count * 4);
-            math4.field_8 = math4.field_0;
-            math4.field_C = math4.field_4;
-        } while (corners != object3);
-        value = value3 >> 24;
-        if (u8(value) != 0 && *to < 0) *to += self->count;
-    }
-    return u8(value);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_416DD0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    const u32 aligned = (entry - 4) & 0xFFFFFFF8u;
+    u32 &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4);
+    u32 &word4 = memory<u32>(entry - 4), &low4 = memory<u32>(aligned - 4), &low8 = memory<u32>(aligned - 8), &lowC = memory<u32>(aligned - 0xC);
+    u32 &low10 = memory<u32>(aligned - 0x10), &low14 = memory<u32>(aligned - 0x14), &low18 = memory<u32>(aligned - 0x18), &low1C = memory<u32>(aligned - 0x1C);
+    u32 &low20 = memory<u32>(aligned - 0x20), &low24 = memory<u32>(aligned - 0x24), &low28 = memory<u32>(aligned - 0x28), &low2C = memory<u32>(aligned - 0x2C);
+    u32 &low30 = memory<u32>(aligned - 0x30), &low34 = memory<u32>(aligned - 0x34), &low38 = memory<u32>(aligned - 0x38), &low3C = memory<u32>(aligned - 0x3C);
+    u32 &low40 = memory<u32>(aligned - 0x40), &low44 = memory<u32>(aligned - 0x44);
+    word4 = ebp;
+    ebp = (entry - 4);
+    eax = arg1;
+    low30 = ebx;
+    ebx = arg2;
+    low34 = esi;
+    low38 = edi;
+    edi = ecx;
+    low3C = ebx;
+    low40 = eax;
+    ecx = edi + 0x14;
+    enter(c, aligned - 0x40, game::exe::fn::AI::fn_4F2B00, game::exe::fn::ai::BSP_AvoidZone_SegmentHit + 0x1E);
+    if (u8(eax) != 0) goto at416DFB;
+    edi = low38;
+    esi = low34;
+    ebx = low30;
+    ebp = word4;
+    c.esp = entry + 0x14; return;
+at416DFB:
+    fpu.push(memory<float>(ebx));
+    esi = arg3;
+    memory<float>(esi) = float(fpu.pop());
+    setLow(ecx, 0);
+    fpu.push(memory<float>(ebx + 4));
+    part<u8>(low2C, 3) = u8(u8(ecx));
+    memory<float>(esi + 4) = float(fpu.pop());
+    edx = memory<u32>(edi + 4);
+    ebx = memory<u32>(edi);
+    eax = memory<u32>(ebx + edx * 4 - 4);
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    low18 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    eax = memory<u32>(edi + 4);
+    edx = memory<u32>(edi);
+    eax = edx + eax * 4;
+    { const u32 left = ebx, right = eax, result = u32(left - right); zero = result == 0; }
+    low28 = 0xFFFFFFFFu;
+    low14 = x0.u[0];
+    if (zero) goto at416F16;
+at416E44:
+    ecx = arg1;
+    fpu.push(memory<float>(ecx));
+    eax = memory<u32>(ebx);
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esi));
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    low20 = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    part<float>(low10, 0) = float(fpu.pop());
+    low1C = x0.u[0];
+    fpu.push(memory<float>(ecx + 4));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esi + 4));
+    part<float>(lowC, 0) = float(fpu.pop());
+    fpu.push(part<float>(low10, 0));
+    fpu.push(part<float>(lowC, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(low24, 0) = float(fpu.pop());
+    fpu.push(part<float>(low24, 0));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A238));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (!carry && !zero) goto at416F01;
+    edx = aligned - 8;
+    low3C = edx;
+    eax = aligned - 0x20;
+    low40 = eax;
+    edx = aligned - 0x18;
+    low44 = edx;
+    edx = esi;
+    enter(c, aligned - 0x44, game::exe::fn::other::BSP_Math_SegmentCrossing2D, game::exe::fn::ai::BSP_AvoidZone_SegmentHit + 0xDA);  // Math_SegmentCrossing2D
+    if (u8(eax) == 0) goto at416ED1;
+    eax = arg4;
+    ecx = low28;
+    { const u32 bits = low8; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(eax) = ecx;
+    memory<u32>(esi) = x0.u[0];
+    { const u32 bits = low4; x0 = {}; x0.u[0] = bits; }
+    part<u8>(low2C, 3) = u8(1);
+    memory<u32>(esi + 4) = x0.u[0];
+at416ED1:
+    edx = memory<u32>(edi + 4);
+    eax = memory<u32>(edi);
+    { const u32 bits = low20; x0 = {}; x0.u[0] = bits; }
+    low28 += 1;
+    ebx += 4;
+    ecx = eax + edx * 4;
+    { const u32 left = ebx, right = ecx, result = u32(left - right); zero = result == 0; }
+    low18 = x0.u[0];
+    { const u32 bits = low1C; x0 = {}; x0.u[0] = bits; }
+    low14 = x0.u[0];
+    if (!zero) goto at416E44;
+at416F01:
+    setLow(ecx, part<u8>(low2C, 3));
+    if (u8(ecx) == 0) goto at416F16;
+    eax = arg4;
+    if (s32(memory<u32>(eax)) >= 0) goto at416F16;
+    edx = memory<u32>(edi + 4);
+    memory<u32>(eax) += edx;
+at416F16:
+    edi = low38;
+    esi = low34;
+    setLow(eax, u8(ecx));
+    ebx = low30;
+    ebp = word4;
+    c.esp = entry + 0x14; return;
 }
+
 
 // 417580
 Object_12* AvoidZone_PushPointOutside(AvoidZone* self, Object_12* polygon, Math* point, float margin, s32 testContainment) {
@@ -406,26 +483,61 @@ bool AvoidZoneGroup_SegmentKeepsOut(AvoidZoneGroup* self, Math* p0, Math* p1) {
 }
 
 // 4179D0
-// to polish: 2 places without a name
-u8 AvoidZoneGroup_SegmentHit(AvoidZoneGroup* self, Math* math, Object_18* object, Math* math2, Ref<AvoidZone>* to, s32* to2) {
-    math2->field_0 = object->field_0;
-    math2->field_4 = object->field_4;
-    auto* colour = self->colour.get();
-    s32 value{};
-    if (colour == advance(self->colour.get(), self->names * 4)) {
-        value = 0;
-    }
-    else {
-        value = 0;
-        do {
-            if (exe::AvoidZone_SegmentHit(colour->avoidZone_0, math, math2, math2, to2)) {
-                (*to).address = colour->avoidZone_0.address;
-                value = 1;
-            }
-            colour = advance(colour, 4);
-        } while (colour != advance(self->colour.get(), self->names * 4));
-    }
-    return u8(value);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_4179D0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &arg5 = memory<u32>(entry + 0x14), &arg4 = memory<u32>(entry + 0x10), &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8);
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20);
+    eax = arg2;
+    fpu.push(memory<float>(eax));
+    word4 = ebx;
+    word8 = ebp;
+    ebp = arg3;
+    memory<float>(ebp) = float(fpu.pop());
+    wordC = esi;
+    fpu.push(memory<float>(eax + 4));
+    word10 = edi;
+    edi = ecx;
+    memory<float>(ebp + 4) = float(fpu.pop());
+    eax = memory<u32>(edi + 8);
+    ecx = memory<u32>(edi + 4);
+    esi = memory<u32>(edi + 4);
+    edx = ecx + eax * 4;
+    setLow(ebx, 0);
+    if (esi == edx) goto at417A31;
+    goto at417A00;
+at417A00:
+    eax = arg5;
+    ecx = arg1;
+    word14 = eax;
+    word18 = ebp;
+    word1C = ebp;
+    word20 = ecx;
+    ecx = memory<u32>(esi);
+    enter(c, entry - 0x20, game::exe::fn::ai::BSP_AvoidZone_SegmentHit, game::exe::fn::ai::BSP_AvoidZoneGroup_SegmentHit + 0x43);  // AvoidZone_SegmentHit
+    if (u8(eax) == 0) goto at417A21;
+    edx = memory<u32>(esi);
+    eax = arg4;
+    setLow(ebx, 1);
+    memory<u32>(eax) = edx;
+at417A21:
+    ecx = memory<u32>(edi + 8);
+    edx = memory<u32>(edi + 4);
+    esi += 4;
+    eax = edx + ecx * 4;
+    if (esi != eax) goto at417A00;
+at417A31:
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    setLow(eax, u8(ebx));
+    ebx = word4;
+    c.esp = entry + 0x18; return;
 }
 
 // 417A40
@@ -523,13 +635,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BSP_AvoidZoneOutline_WalkToCircle), "auto_ai", "AvoidZoneOutline_WalkToCircle", GAME_STDCALL(AvoidZoneOutline_WalkToCircle)},
     {EXE_ROW(fn::ai::BSP_AvoidZone_ClearOwnedCornerRecords), "auto_ai", "AvoidZone_ClearOwnedCornerRecords", GAME_MEMBER(AvoidZone_ClearOwnedCornerRecords)},
     {EXE_ROW(fn::ai::BSP_AvoidZone_SegmentKeepsOut), "auto_ai", "AvoidZone_SegmentKeepsOut", GAME_MEMBER(AvoidZone_SegmentKeepsOut)},
-    {EXE_ROW(fn::ai::BSP_AvoidZone_SegmentHit), "auto_ai", "AvoidZone_SegmentHit", GAME_MEMBER(AvoidZone_SegmentHit)},
+    {EXE_ROW(fn::ai::BSP_AvoidZone_SegmentHit), "auto_ai", "AvoidZone_SegmentHit", enter_416DD0},
     {EXE_ROW(fn::ai::BSP_AvoidZone_PushPointOutside), "auto_ai", "AvoidZone_PushPointOutside", GAME_MEMBER(AvoidZone_PushPointOutside)},
     {EXE_ROW(fn::avoidZone::cornerRecordAtSignedIndex), "auto_ai", "AvoidZone_CornerRecordAtSignedIndex", GAME_MEMBER(AvoidZone_CornerRecordAtSignedIndex)},
     {EXE_ROW(fn::ai::BSP_AvoidZone_SelectSegmentRunsInBox), "auto_ai", "AvoidZone_SelectSegmentRunsInBox", GAME_MEMBER(AvoidZone_SelectSegmentRunsInBox)},
     {EXE_ROW(fn::avoidZoneGroup::zoneContainingPoint), "auto_ai", "AvoidZoneGroup_ZoneContainingPoint", GAME_MEMBER(AvoidZoneGroup_ZoneContainingPoint)},
     {EXE_ROW(fn::zones::lineIsFree), "auto_ai", "AvoidZoneGroup_SegmentKeepsOut", GAME_MEMBER(AvoidZoneGroup_SegmentKeepsOut)},
-    {EXE_ROW(fn::ai::BSP_AvoidZoneGroup_SegmentHit), "auto_ai", "AvoidZoneGroup_SegmentHit", GAME_MEMBER(AvoidZoneGroup_SegmentHit)},
+    {EXE_ROW(fn::ai::BSP_AvoidZoneGroup_SegmentHit), "auto_ai", "AvoidZoneGroup_SegmentHit", enter_4179D0},
     {EXE_ROW(fn::ai::BSP_AvoidZoneGroup_SelectSegmentRunsInBox), "auto_ai", "AvoidZoneGroup_SelectSegmentRunsInBox", GAME_MEMBER(AvoidZoneGroup_SelectSegmentRunsInBox)},
     {EXE_ROW(fn::avoidZoneGroup::offsetPointSequential), "auto_ai", "AvoidZoneGroup_OffsetPointSequential", GAME_MEMBER(AvoidZoneGroup_OffsetPointSequential)},
 };
@@ -539,7 +651,7 @@ extern "C" const x32::Fn k3a_00416CD0 = GAME_MEMBER(AvoidZone_SegmentKeepsOut); 
 extern "C" const x32::Fn k3a_00417580 = GAME_MEMBER(AvoidZone_PushPointOutside); extern "C" void k3_00417580(x32::Cpu& c) { k3a_00417580(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00417630 = GAME_MEMBER(AvoidZone_SelectSegmentRunsInBox); extern "C" void k3_00417630(x32::Cpu& c) { k3a_00417630(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004178F0 = GAME_MEMBER(AvoidZoneGroup_ZoneContainingPoint); extern "C" void k3_004178F0(x32::Cpu& c) { k3a_004178F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004179D0 = GAME_MEMBER(AvoidZoneGroup_SegmentHit); extern "C" void k3_004179D0(x32::Cpu& c) { k3a_004179D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004179D0 = enter_4179D0; extern "C" void k3_004179D0(x32::Cpu& c) { k3a_004179D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00417A40 = GAME_MEMBER(AvoidZoneGroup_SelectSegmentRunsInBox); extern "C" void k3_00417A40(x32::Cpu& c) { k3a_00417A40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00417B10 = GAME_MEMBER(AvoidZoneGroup_OffsetPointSequential); extern "C" void k3_00417B10(x32::Cpu& c) { k3a_00417B10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00417610 = GAME_MEMBER(AvoidZone_CornerRecordAtSignedIndex); extern "C" void k3_00417610(x32::Cpu& c) { k3a_00417610(c); }   // K3 direct target

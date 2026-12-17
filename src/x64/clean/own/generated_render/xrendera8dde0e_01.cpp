@@ -1,6 +1,7 @@
 // xrendera8dde0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xrendera8dde0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xrendera8dde0e {
@@ -134,196 +135,445 @@ void DirectionalShadowOwner_RenderSingleView(DirectionalShadowOwner* self, s32 a
 }
 
 // A8E2E0
-// to polish: 27 places without a name, long
-DirectionalShadowBase* DirectionalShadowBase_Construct(DirectionalShadowBase* self, Object_19* object) {
-    self->field_0 = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    self->field_34 = 0;
-    self->field_0 = kTable_DirectionalShadowOwner;
-    self->field_30 = 0;
-    self->field_4F0 = 0;
-    self->field_4F4 = 0;
-    self->field_4F8 = 0;
-    self->field_4FC = 0;
-    self->field_500 = 0;
-    self->viewport_10.address = 0;
-    self->viewport_14.address = 0;
-    self->viewport_18.address = 0;
-    self->viewport_1C.address = 0;
-    self->camera_20.address = 0;
-    self->camera_24.address = 0;
-    self->camera_28.address = 0;
-    self->camera_2C.address = 0;
-    self->viewport_504.address = 0;
-    self->field_388 = g_F8BBF0->field_4;
-    self->field_38C = g_F8BBF0->field_8;
-    self->field_C.address = addressOf(object);
-    self->field_34 = object->field_A4;
-    auto* object_21 = g_F8D394.get();
-    struct { String part; u8 rest[40]; } string_{};
-    String& string = string_.part;
-    string.construct(pointer<char>(kText_white_tga));
-    self->field_384 = callVirtual<s32>(object_21, 25, {&string, 0});
-    string.destroy();
-    auto* allocate2 = as<Viewport>(allocate(52u));
-    Viewport* construct{};
-    if (!allocate2) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::Viewport_Construct(allocate2);
-    }
-    self->viewport_504.address = addressOf(construct);
-    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
-    u32 value{};
-    Camera* construct2{};
-    if (!allocateStaticRawSlot) {
-        value = 0u;
-        construct2 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(advance(&string, 8), kText_ShadowBufferCamera0);
-        construct2 = exe::Camera_Construct(allocateStaticRawSlot, advance(&string, 8));
-        value = 1u;
-    }
-    self->camera_20.address = addressOf(construct2);
-    if (value & 1) {
-        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(&string, 12));
-        value &= 0xFEu;
-        if (sizedStoragePool) {
-            const s32 value2 = at<s32>(&string, 8) + 1;
-            auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool, value2, 1);
-        }
-    }
-    auto* allocateStaticRawSlot2 = exe::CameraPool_AllocateStaticRawSlot();
-    Camera* construct3{};
-    if (!allocateStaticRawSlot2) {
-        construct3 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(advance(&string, 16), kText_ShadowBufferCamera1);
-        value = u8(value | 2);
-        construct3 = exe::Camera_Construct(allocateStaticRawSlot2, advance(&string, 16));
-    }
-    self->camera_24.address = addressOf(construct3);
-    if (value & 2) {
-        SizedStoragePool* sizedStoragePool2 = pointer<SizedStoragePool>(at<s32>(&string, 20));
-        value &= 0xFDu;
-        if (sizedStoragePool2) {
-            const s32 value3 = at<s32>(&string, 16) + 1;
-            auto* singleton2 = exe::SizedStoragePool_GetSingleton(sizedStoragePool2);
-            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, sizedStoragePool2, value3, 1);
-        }
-    }
-    auto* allocateStaticRawSlot3 = exe::CameraPool_AllocateStaticRawSlot();
-    Camera* construct4{};
-    if (!allocateStaticRawSlot3) {
-        construct4 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(advance(&string, 24), kText_ShadowBufferCamera2);
-        value = u8(value | 4);
-        construct4 = exe::Camera_Construct(allocateStaticRawSlot3, advance(&string, 24));
-    }
-    self->camera_28.address = addressOf(construct4);
-    if (value & 4) {
-        SizedStoragePool* sizedStoragePool3 = pointer<SizedStoragePool>(at<s32>(&string, 28));
-        value &= 0xFBu;
-        if (sizedStoragePool3) {
-            const s32 value4 = at<s32>(&string, 24) + 1;
-            auto* singleton3 = exe::SizedStoragePool_GetSingleton(sizedStoragePool3);
-            exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, sizedStoragePool3, value4, 1);
-        }
-    }
-    auto* allocateStaticRawSlot4 = exe::CameraPool_AllocateStaticRawSlot();
-    Camera* construct5{};
-    if (!allocateStaticRawSlot4) {
-        construct5 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(advance(&string, 32), kText_ShadowBufferCamera3);
-        value = u8(value | 8);
-        construct5 = exe::Camera_Construct(allocateStaticRawSlot4, advance(&string, 32));
-    }
-    self->camera_2C.address = addressOf(construct5);
-    if (value & 8) advance(&string, 32)->destroy();
-    exe::Camera_SetRenderModeAndMask(self->camera_20, 2);
-    exe::Camera_SetRenderModeAndMask(self->camera_24, 2);
-    exe::Camera_SetRenderModeAndMask(self->camera_28, 2);
-    exe::Camera_SetRenderModeAndMask(self->camera_2C, 2);
-    exe::Camera_SetClearFlags(self->camera_20, 2);
-    exe::Camera_SetClearFlags(self->camera_24, 2);
-    exe::Camera_SetClearFlags(self->camera_28, 2);
-    exe::Camera_SetClearFlags(self->camera_2C, 2);
-    exe::Camera_SetClearColorWord(self->camera_20, -1);
-    exe::Camera_SetClearColorWord(self->camera_24, -1);
-    exe::Camera_SetClearColorWord(self->camera_28, -1);
-    exe::Camera_SetClearColorWord(self->camera_2C, -1);
-    auto* allocate3 = as<Viewport>(allocate(52u));
-    Viewport* construct6{};
-    if (!allocate3) {
-        construct6 = nullptr;
-    }
-    else {
-        construct6 = exe::Viewport_Construct(allocate3);
-    }
-    self->viewport_10.address = addressOf(construct6);
-    auto* allocate4 = as<Viewport>(allocate(52u));
-    Viewport* construct7{};
-    if (!allocate4) {
-        construct7 = nullptr;
-    }
-    else {
-        construct7 = exe::Viewport_Construct(allocate4);
-    }
-    self->viewport_14.address = addressOf(construct7);
-    auto* allocate5 = as<Viewport>(allocate(52u));
-    Viewport* construct8{};
-    if (!allocate5) {
-        construct8 = nullptr;
-    }
-    else {
-        construct8 = exe::Viewport_Construct(allocate5);
-    }
-    self->viewport_18.address = addressOf(construct8);
-    auto* allocate6 = as<Viewport>(allocate(52u));
-    Viewport* construct9{};
-    if (!allocate6) {
-        construct9 = nullptr;
-    }
-    else {
-        construct9 = exe::Viewport_Construct(allocate6);
-    }
-    self->viewport_1C.address = addressOf(construct9);
-    exe::Camera_SetViewport(self->camera_20, self->viewport_10);
-    exe::Camera_SetViewport(self->camera_24, self->viewport_14);
-    exe::Camera_SetViewport(self->camera_28, self->viewport_18);
-    exe::Camera_SetViewport(self->camera_2C, self->viewport_1C);
-    exe::Viewport_SetMinimumDepth(self->viewport_10, 0);
-    exe::Viewport_SetMinimumDepth(self->viewport_14, 0);
-    exe::Viewport_SetMinimumDepth(self->viewport_18, 0);
-    exe::Viewport_SetMinimumDepth(self->viewport_1C, 0);
-    exe::Viewport_SetMaximumDepth(self->viewport_10, 1.0f);
-    exe::Viewport_SetMaximumDepth(self->viewport_14, 1.0f);
-    exe::Viewport_SetMaximumDepth(self->viewport_18, 1.0f);
-    exe::Viewport_SetMaximumDepth(self->viewport_1C, 1.0f);
-    exe::Viewport_SetMinimumDepth(self->viewport_504, 0);
-    exe::Viewport_SetMaximumDepth(self->viewport_504, 1.0f);
-    const s32 value_38C = self->field_38C;
-    auto* viewport_504 = self->viewport_504.get();
-    at<s32>(&string, 40) = self->field_388;
-    at<s32>(&string, 44) = value_38C;
-    exe::Viewport_SetDimensions(viewport_504, advance(&string, 40));
-    self->field_38 = 0.0f;
-    self->field_3C = 1.0f;
-    self->field_40 = 0.0f;
-    self->field_390 = 0.0f;
-    self->field_394 = 0.0f;
-    self->field_398 = 0.0f;
-    self->field_39C = 0.0f;
-    self->field_8 = 3e+04f;
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_A8E2E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    const Fpu fpu{c};
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
+    u32 &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
+    u32 &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
+    u32 &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_DirectionalShadowBase_Construct;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word48 = ebx;
+    word4C = esi;
+    esi = ecx;
+    ebx = 0;
+    word44 = ebx;
+    memory<u32>(esi) = game::exe::vtable::EffectsCounted;
+    word50 = edi;
+    word40 = esi;
+    memory<u32>(esi + 4) = 1;
+    memory<u32>(esi + 0x34) = ebx;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D5B574;
+    memory<u32>(esi + 0x30) = ebx;
+    memory<u32>(esi + 0x4F0) = ebx;
+    memory<u32>(esi + 0x4F4) = ebx;
+    memory<u32>(esi + 0x4F8) = ebx;
+    memory<u32>(esi + 0x4FC) = ebx;
+    memory<u32>(esi + 0x500) = ebx;
+    memory<u32>(esi + 0x10) = ebx;
+    memory<u32>(esi + 0x14) = ebx;
+    memory<u32>(esi + 0x18) = ebx;
+    memory<u32>(esi + 0x1C) = ebx;
+    memory<u32>(esi + 0x20) = ebx;
+    memory<u32>(esi + 0x24) = ebx;
+    memory<u32>(esi + 0x28) = ebx;
+    memory<u32>(esi + 0x2C) = ebx;
+    memory<u32>(esi + 0x504) = ebx;
+    eax = memory<u32>(game::exe::var::data::waterRenderer);
+    eax = memory<u32>(eax + 4);
+    memory<u32>(esi + 0x388) = eax;
+    ecx = memory<u32>(game::exe::var::data::waterRenderer);
+    eax = memory<u32>(ecx + 8);
+    memory<u32>(esi + 0x38C) = eax;
+    eax = arg1;
+    memory<u32>(esi + 0xC) = eax;
+    edx = memory<u32>(eax + 0xA4);
+    word54 = 1;
+    memory<u32>(esi + 0x34) = edx;
+    edi = memory<u32>(game::exe::var::mission::renderer);
+    word58 = 9;
+    ecx = entry - 0x3C;
+    word4 = ebx;
+    word3C = ebx;
+    word38 = ebx;
+    enter(c, entry - 0x58, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0xC8);  // NativeString_Resize
+    eax = word38;
+    if (eax == ebx) goto atA8E3C6;
+    ecx = word3C;
+    ecx += 1;
+    word54 = ecx;
+    word58 = game::exe::var::text::white_tga;  // "white.tga"
+    word5C = eax;
+    enter(c, entry - 0x5C, game::exe::fn::other::memcpy, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0xE3);  // _memcpy
+atA8E3C6:
+    edx = memory<u32>(edi);
+    edx = memory<u32>(edx + 0x64);
+    word54 = ebx;
+    eax = entry - 0x3C;
+    word58 = eax;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0x58, edx, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0xFA);
+    memory<u32>(esi + 0x384) = eax;
+    eax = word38;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(u8(ebx));
+    if (zero) goto atA8E403;
+    ecx = word3C;
+    word54 = 1;
+    ecx += 1;
+    word58 = ecx;
+    word5C = eax;
+    enter(c, entry - 0x5C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x11C);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x123);  // SizedStoragePool_ReturnBlock
+atA8E403:
+    word54 = 0x34u;
+    enter(c, entry - 0x54, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x12A);  // operator_new_00bf681b
+    arg1 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(2);
+    if (zero) goto atA8E423;
+    ecx = eax;
+    enter(c, entry - 0x50, game::exe::fn::render::startViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x141);  // Viewport_Construct
+    goto atA8E425;
+atA8E423:
+    eax = 0;
+atA8E425:
+    ecx = 0x458u;
+    part<u8>(word4, 0) = u8(u8(ebx));
+    memory<u32>(esi + 0x504) = eax;
+    enter(c, entry - 0x50, game::exe::fn::render::takeCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x159);  // CameraPool_AllocateStaticRawSlot
+    edi = eax;
+    arg1 = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(3);
+    if (zero) goto atA8E471;
+    word54 = game::exe::var::text::ShadowBufferCamera0;  // "ShadowBufferCamera0"
+    ecx = entry - 0x34;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x176);  // NativeString_Assign
+    eax = entry - 0x34;
+    word54 = eax;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(4);
+    word44 = 1;
+    enter(c, entry - 0x54, game::exe::fn::render::startCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x18F);  // Camera_Construct
+    goto atA8E473;
+atA8E471:
+    eax = 0;
+atA8E473:
+    { const u8 result = u8(part<u8>(word44, 0) & 1); zero = result == 0; }
+    memory<u32>(esi + 0x20) = eax;
+    word4 = ebx;
+    if (zero) goto atA8E4A5;
+    ecx = word30;
+    word44 &= 0xFFFFFFFEu;
+    if (ecx == ebx) goto atA8E4A5;
+    eax = word34;
+    word54 = 1;
+    eax += 1;
+    word58 = eax;
+    word5C = ecx;
+    enter(c, entry - 0x5C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x1BE);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x1C5);  // SizedStoragePool_ReturnBlock
+atA8E4A5:
+    ecx = 0x458u;
+    enter(c, entry - 0x50, game::exe::fn::render::takeCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x1CF);  // CameraPool_AllocateStaticRawSlot
+    edi = eax;
+    arg1 = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(6);
+    if (zero) goto atA8E4E4;
+    word54 = game::exe::var::text::ShadowBufferCamera1;  // "ShadowBufferCamera1"
+    ecx = entry - 0x2C;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x1EC);  // NativeString_Assign
+    word44 |= 2;
+    ecx = entry - 0x2C;
+    word54 = ecx;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(7);
+    enter(c, entry - 0x54, game::exe::fn::render::startCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x202);  // Camera_Construct
+    goto atA8E4E6;
+atA8E4E4:
+    eax = 0;
+atA8E4E6:
+    { const u8 result = u8(part<u8>(word44, 0) & 2); zero = result == 0; }
+    memory<u32>(esi + 0x24) = eax;
+    word4 = ebx;
+    if (zero) goto atA8E518;
+    ecx = word28;
+    word44 &= 0xFFFFFFFDu;
+    if (ecx == ebx) goto atA8E518;
+    eax = word2C;
+    word54 = 1;
+    eax += 1;
+    word58 = eax;
+    word5C = ecx;
+    enter(c, entry - 0x5C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x231);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x238);  // SizedStoragePool_ReturnBlock
+atA8E518:
+    ecx = 0x458u;
+    enter(c, entry - 0x50, game::exe::fn::render::takeCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x242);  // CameraPool_AllocateStaticRawSlot
+    edi = eax;
+    arg1 = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(9);
+    if (zero) goto atA8E557;
+    word54 = game::exe::var::text::ShadowBufferCamera2;  // "ShadowBufferCamera2"
+    ecx = entry - 0x24;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x25F);  // NativeString_Assign
+    word44 |= 4;
+    edx = entry - 0x24;
+    word54 = edx;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(0xAu);
+    enter(c, entry - 0x54, game::exe::fn::render::startCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x275);  // Camera_Construct
+    goto atA8E559;
+atA8E557:
+    eax = 0;
+atA8E559:
+    { const u8 result = u8(part<u8>(word44, 0) & 4); zero = result == 0; }
+    memory<u32>(esi + 0x28) = eax;
+    word4 = ebx;
+    if (zero) goto atA8E58B;
+    ecx = word20;
+    word44 &= 0xFFFFFFFBu;
+    if (ecx == ebx) goto atA8E58B;
+    eax = word24;
+    word54 = 1;
+    eax += 1;
+    word58 = eax;
+    word5C = ecx;
+    enter(c, entry - 0x5C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x2A4);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x2AB);  // SizedStoragePool_ReturnBlock
+atA8E58B:
+    ecx = 0x458u;
+    enter(c, entry - 0x50, game::exe::fn::render::takeCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x2B5);  // CameraPool_AllocateStaticRawSlot
+    edi = eax;
+    arg1 = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0xCu);
+    if (zero) goto atA8E5CA;
+    word54 = game::exe::var::text::ShadowBufferCamera3;  // "ShadowBufferCamera3"
+    ecx = entry - 0x1C;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x2D2);  // NativeString_Assign
+    word44 |= 8;
+    eax = entry - 0x1C;
+    word54 = eax;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(0xDu);
+    enter(c, entry - 0x54, game::exe::fn::render::startCamera, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x2E8);  // Camera_Construct
+    goto atA8E5CC;
+atA8E5CA:
+    eax = 0;
+atA8E5CC:
+    { const u8 result = u8(part<u8>(word44, 0) & 8); zero = result == 0; }
+    memory<u32>(esi + 0x2C) = eax;
+    word4 = ebx;
+    if (zero) goto atA8E5F9;
+    ecx = word18;
+    if (ecx == ebx) goto atA8E5F9;
+    eax = word1C;
+    word54 = 1;
+    eax += 1;
+    word58 = eax;
+    word5C = ecx;
+    enter(c, entry - 0x5C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x312);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x5C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x319);  // SizedStoragePool_ReturnBlock
+atA8E5F9:
+    ecx = memory<u32>(esi + 0x20);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::BSP_Camera_SetRenderModeAndMask, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x323);  // Camera_SetRenderModeAndMask
+    ecx = memory<u32>(esi + 0x24);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::BSP_Camera_SetRenderModeAndMask, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x32D);  // Camera_SetRenderModeAndMask
+    ecx = memory<u32>(esi + 0x28);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::BSP_Camera_SetRenderModeAndMask, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x337);  // Camera_SetRenderModeAndMask
+    ecx = memory<u32>(esi + 0x2C);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::BSP_Camera_SetRenderModeAndMask, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x341);  // Camera_SetRenderModeAndMask
+    ecx = memory<u32>(esi + 0x20);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::clearFlags, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x34B);  // Camera_SetClearFlags
+    ecx = memory<u32>(esi + 0x24);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::clearFlags, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x355);  // Camera_SetClearFlags
+    ecx = memory<u32>(esi + 0x28);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::clearFlags, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x35F);  // Camera_SetClearFlags
+    ecx = memory<u32>(esi + 0x2C);
+    word54 = 2;
+    enter(c, entry - 0x54, game::exe::fn::render::clearFlags, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x369);  // Camera_SetClearFlags
+    ecx = memory<u32>(esi + 0x20);
+    eax |= 0xFFFFFFFFu;
+    word54 = eax;
+    enter(c, entry - 0x54, game::exe::fn::render::clearColour, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x375);  // Camera_SetClearColorWord
+    ecx = memory<u32>(esi + 0x24);
+    eax |= 0xFFFFFFFFu;
+    word54 = eax;
+    enter(c, entry - 0x54, game::exe::fn::render::clearColour, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x381);  // Camera_SetClearColorWord
+    ecx = memory<u32>(esi + 0x28);
+    eax |= 0xFFFFFFFFu;
+    word54 = eax;
+    enter(c, entry - 0x54, game::exe::fn::render::clearColour, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x38D);  // Camera_SetClearColorWord
+    ecx = memory<u32>(esi + 0x2C);
+    eax |= 0xFFFFFFFFu;
+    word54 = eax;
+    enter(c, entry - 0x54, game::exe::fn::render::clearColour, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x399);  // Camera_SetClearColorWord
+    word54 = 0x34u;
+    enter(c, entry - 0x54, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x3A0);  // operator_new_00bf681b
+    arg1 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0xFu);
+    if (zero) goto atA8E699;
+    ecx = eax;
+    enter(c, entry - 0x50, game::exe::fn::render::startViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x3B7);  // Viewport_Construct
+    goto atA8E69B;
+atA8E699:
+    eax = 0;
+atA8E69B:
+    word54 = 0x34u;
+    part<u8>(word4, 0) = u8(u8(ebx));
+    memory<u32>(esi + 0x10) = eax;
+    enter(c, entry - 0x54, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x3C9);  // operator_new_00bf681b
+    arg1 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x10u);
+    if (zero) goto atA8E6C2;
+    ecx = eax;
+    enter(c, entry - 0x50, game::exe::fn::render::startViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x3E0);  // Viewport_Construct
+    goto atA8E6C4;
+atA8E6C2:
+    eax = 0;
+atA8E6C4:
+    word54 = 0x34u;
+    part<u8>(word4, 0) = u8(u8(ebx));
+    memory<u32>(esi + 0x14) = eax;
+    enter(c, entry - 0x54, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x3F2);  // operator_new_00bf681b
+    arg1 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x11u);
+    if (zero) goto atA8E6EB;
+    ecx = eax;
+    enter(c, entry - 0x50, game::exe::fn::render::startViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x409);  // Viewport_Construct
+    goto atA8E6ED;
+atA8E6EB:
+    eax = 0;
+atA8E6ED:
+    word54 = 0x34u;
+    part<u8>(word4, 0) = u8(u8(ebx));
+    memory<u32>(esi + 0x18) = eax;
+    enter(c, entry - 0x54, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x41B);  // operator_new_00bf681b
+    arg1 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x12u);
+    if (zero) goto atA8E714;
+    ecx = eax;
+    enter(c, entry - 0x50, game::exe::fn::render::startViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x432);  // Viewport_Construct
+    goto atA8E716;
+atA8E714:
+    eax = 0;
+atA8E716:
+    ecx = memory<u32>(esi + 0x10);
+    word54 = ecx;
+    ecx = memory<u32>(esi + 0x20);
+    part<u8>(word4, 0) = u8(u8(ebx));
+    memory<u32>(esi + 0x1C) = eax;
+    enter(c, entry - 0x54, game::exe::fn::render::setViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x449);  // Camera_SetViewport
+    edx = memory<u32>(esi + 0x14);
+    ecx = memory<u32>(esi + 0x24);
+    word54 = edx;
+    enter(c, entry - 0x54, game::exe::fn::render::setViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x455);  // Camera_SetViewport
+    eax = memory<u32>(esi + 0x18);
+    ecx = memory<u32>(esi + 0x28);
+    word54 = eax;
+    enter(c, entry - 0x54, game::exe::fn::render::setViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x461);  // Camera_SetViewport
+    ecx = memory<u32>(esi + 0x1C);
+    word54 = ecx;
+    ecx = memory<u32>(esi + 0x2C);
+    enter(c, entry - 0x54, game::exe::fn::render::setViewport, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x46D);  // Camera_SetViewport
+    fpu.push(0.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x10);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetNearest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x47B);  // Viewport_SetMinimumDepth
+    fpu.push(0.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x14);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetNearest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x489);  // Viewport_SetMinimumDepth
+    fpu.push(0.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x18);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetNearest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x497);  // Viewport_SetMinimumDepth
+    fpu.push(0.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x1C);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetNearest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x4A5);  // Viewport_SetMinimumDepth
+    fpu.push(1.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x10);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetFarthest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x4B3);  // Viewport_SetMaximumDepth
+    fpu.push(1.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x14);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetFarthest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x4C1);  // Viewport_SetMaximumDepth
+    fpu.push(1.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x18);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetFarthest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x4CF);  // Viewport_SetMaximumDepth
+    fpu.push(1.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x1C);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetFarthest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x4DD);  // Viewport_SetMaximumDepth
+    fpu.push(0.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x504);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetNearest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x4EE);  // Viewport_SetMinimumDepth
+    fpu.push(1.0);
+    word54 = ecx;
+    part<float>(word54, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0x504);
+    enter(c, entry - 0x54, game::exe::fn::scene::viewportSetFarthest, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x4FF);  // Viewport_SetMaximumDepth
+    edx = memory<u32>(esi + 0x388);
+    eax = memory<u32>(esi + 0x38C);
+    ecx = entry - 0x14;
+    word54 = ecx;
+    ecx = memory<u32>(esi + 0x504);
+    word14 = edx;
+    word10 = eax;
+    enter(c, entry - 0x54, game::exe::fn::render::viewportSize, game::exe::fn::render::BSP_DirectionalShadowBase_Construct + 0x523);  // Viewport_SetDimensions
+    x0 = {};
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x38) = x0.u[0];
+    memory<u32>(esi + 0x3C) = x1.u[0];
+    memory<u32>(esi + 0x40) = x0.u[0];
+    ecx = wordC;
+    memory<u32>(esi + 0x390) = x0.u[0];
+    memory<u32>(esi + 0x394) = x0.u[0];
+    memory<u32>(esi + 0x398) = x0.u[0];
+    memory<u32>(esi + 0x39C) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE77FC); x0 = {}; x0.u[0] = bits; }
+    edi = word50;
+    memory<u32>(esi + 8) = x0.u[0];
+    eax = esi;
+    esi = word4C;
+    ebx = word48;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 8; return;
 }
 
 // A8EA20
@@ -405,26 +655,86 @@ Object_10* SystemShadowMap_GetColorTexture(DirectionalShadowOwner* self) {
 }
 
 // A8FD30
-s32 DirectionalLight_CreateShadowOwner(DirectionalLight* self) {
-    auto* allocate2 = as<DirectionalShadowOwner>(allocate(1288u));
-    if (!allocate2) return 0;
-    return exe::DirectionalShadowOwner_Construct(allocate2, self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_A8FD30(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_DirectionalLight_CreateShadowOwner;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = esi;
+    word18 = 0x508u;
+    esi = ecx;
+    enter(c, entry - 0x18, game::exe::fn::crt::newMemory, game::exe::fn::render::BSP_DirectionalLight_CreateShadowOwner + 0x23);  // operator_new_00bf681b
+    word10 = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0;
+    if (zero) goto atA8FD7E;
+    word18 = esi;
+    ecx = eax;
+    enter(c, entry - 0x18, game::exe::fn::render::BSP_DirectionalShadowOwner_Construct, game::exe::fn::render::BSP_DirectionalLight_CreateShadowOwner + 0x3E);  // DirectionalShadowOwner_Construct
+    esi = word14;
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
+atA8FD7E:
+    ecx = wordC;
+    eax = 0;
+    esi = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // A8FDD0
-u8 SystemShadowTarget_ToggleReportedDimensions(ShadowDepthTarget* self, s32 arg1) {
-    s32 setReportedDimensions = u8(arg1);
-    self->field_C = u8(setReportedDimensions);
-    if (self->field_D != 0) {
-        if (u8(setReportedDimensions) != 0) {
-            exe::D3D9Texture_SetReportedDimensions(self->d3D9Texture_10, self->field_4, self->field_8);
-            return u8(exe::D3D9Texture_SetReportedDimensions(self->d3D9Texture_18, self->field_4, self->field_8));
-        }
-        exe::D3D9Texture_SetReportedDimensions(self->d3D9Texture_10, 8, 8);
-        setReportedDimensions = exe::D3D9Texture_SetReportedDimensions(self->d3D9Texture_18, 8, 8);
-    }
-    return u8(setReportedDimensions);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_A8FDD0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    setLow(eax, part<u8>(arg1, 0));
+    word4 = esi;
+    esi = ecx;
+    { const u8 left = memory<u8>(esi + 0xD), right = 0, result = u8(left - right); zero = result == 0; }
+    memory<u8>(esi + 0xC) = u8(u8(eax));
+    if (zero) goto atA8FE20;
+    if (u8(eax) == 0) goto atA8FE08;
+    eax = memory<u32>(esi + 8);
+    ecx = memory<u32>(esi + 4);
+    word8 = eax;
+    wordC = ecx;
+    ecx = memory<u32>(esi + 0x10);
+    enter(c, entry - 0xC, game::exe::fn::render::setTextureSize, game::exe::fn::render::SystemShadowTarget_ToggleReportedDimensions + 0x24);  // D3D9Texture_SetReportedDimensions
+    edx = memory<u32>(esi + 8);
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(esi + 0x18);
+    word8 = edx;
+    wordC = eax;
+    enter(c, entry - 0xC, game::exe::fn::render::setTextureSize, game::exe::fn::render::SystemShadowTarget_ToggleReportedDimensions + 0x34);  // D3D9Texture_SetReportedDimensions
+    esi = word4;
+    c.esp = entry + 8; return;
+atA8FE08:
+    ecx = memory<u32>(esi + 0x10);
+    word8 = 8;
+    wordC = 8;
+    enter(c, entry - 0xC, game::exe::fn::render::setTextureSize, game::exe::fn::render::SystemShadowTarget_ToggleReportedDimensions + 0x44);  // D3D9Texture_SetReportedDimensions
+    ecx = memory<u32>(esi + 0x18);
+    word8 = 8;
+    wordC = 8;
+    enter(c, entry - 0xC, game::exe::fn::render::setTextureSize, game::exe::fn::render::SystemShadowTarget_ToggleReportedDimensions + 0x50);  // D3D9Texture_SetReportedDimensions
+atA8FE20:
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // A8FE30
 ShadowDepthTarget* ShadowDepthTarget_Construct(ShadowDepthTarget* self, s32 arg1, s32 arg2) {
@@ -521,20 +831,20 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::render::BSP_ShadowJob_DeletingDestructor), "auto_render", "ShadowJob_DeletingDestructor", GAME_MEMBER(ShadowJob_DeletingDestructor)},
     {EXE_ROW(fn::render::DirectionalShadowOwner_Destroy), "auto_render", "DirectionalShadowOwner_Destroy", GAME_MEMBER(DirectionalShadowOwner_Destroy)},
     {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_RenderSingleView), "auto_render", "DirectionalShadowOwner_RenderSingleView", GAME_MEMBER(DirectionalShadowOwner_RenderSingleView)},
-    {EXE_ROW(fn::render::BSP_DirectionalShadowBase_Construct), "auto_render", "DirectionalShadowBase_Construct", GAME_MEMBER(DirectionalShadowBase_Construct)},
+    {EXE_ROW(fn::render::BSP_DirectionalShadowBase_Construct), "auto_render", "DirectionalShadowBase_Construct", enter_A8E2E0},
     {EXE_ROW(fn::render::BSP_DirectionalShadowOwner_SubmitCascades), "auto_render", "DirectionalShadowOwner_SubmitCascades", GAME_MEMBER(DirectionalShadowOwner_SubmitCascades)},
     {EXE_ROW(fn::render::SystemShadowMap_GetDepthTexture), "auto_render", "SystemShadowMap_GetDepthTexture", GAME_MEMBER(SystemShadowMap_GetDepthTexture)},
     {EXE_ROW(fn::render::SystemShadowMap_GetColorTexture), "auto_render", "SystemShadowMap_GetColorTexture", GAME_MEMBER(SystemShadowMap_GetColorTexture)},
-    {EXE_ROW(fn::render::BSP_DirectionalLight_CreateShadowOwner), "auto_render", "DirectionalLight_CreateShadowOwner", GAME_MEMBER(DirectionalLight_CreateShadowOwner)},
-    {EXE_ROW(fn::render::SystemShadowTarget_ToggleReportedDimensions), "auto_render", "SystemShadowTarget_ToggleReportedDimensions", GAME_MEMBER(SystemShadowTarget_ToggleReportedDimensions)},
+    {EXE_ROW(fn::render::BSP_DirectionalLight_CreateShadowOwner), "auto_render", "DirectionalLight_CreateShadowOwner", enter_A8FD30},
+    {EXE_ROW(fn::render::SystemShadowTarget_ToggleReportedDimensions), "auto_render", "SystemShadowTarget_ToggleReportedDimensions", enter_A8FDD0},
     {EXE_ROW(fn::render::BSP_ShadowDepthTarget_Construct), "auto_render", "ShadowDepthTarget_Construct", GAME_MEMBER(ShadowDepthTarget_Construct)},
     {EXE_ROW(fn::render::ShadowDepthTarget_CreateResources), "auto_render", "ShadowDepthTarget_CreateResources", GAME_MEMBER(ShadowDepthTarget_CreateResources)},
     {EXE_ROW(fn::render::ShadowDepthTarget_Destroy), "auto_render", "ShadowDepthTarget_Destroy", GAME_MEMBER(ShadowDepthTarget_Destroy)},
 };
-extern "C" const x32::Fn k3a_00A8E2E0 = GAME_MEMBER(DirectionalShadowBase_Construct); extern "C" void k3_00A8E2E0(x32::Cpu& c) { k3a_00A8E2E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8E2E0 = enter_A8E2E0; extern "C" void k3_00A8E2E0(x32::Cpu& c) { k3a_00A8E2E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8DDE0 = GAME_MEMBER(ShadowJob_DeletingDestructor); extern "C" void k3_00A8DDE0(x32::Cpu& c) { k3a_00A8DDE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8E180 = GAME_MEMBER(DirectionalShadowOwner_RenderSingleView); extern "C" void k3_00A8E180(x32::Cpu& c) { k3a_00A8E180(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A8FD30 = GAME_MEMBER(DirectionalLight_CreateShadowOwner); extern "C" void k3_00A8FD30(x32::Cpu& c) { k3a_00A8FD30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8FD30 = enter_A8FD30; extern "C" void k3_00A8FD30(x32::Cpu& c) { k3a_00A8FD30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A8FE30 = GAME_MEMBER(ShadowDepthTarget_Construct); extern "C" void k3_00A8FE30(x32::Cpu& c) { k3a_00A8FE30(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

@@ -1,0 +1,32 @@
+// 9B1300
+float BotApproachLand_MinSpeed(BotApproachLand* self) {
+    struct { Vector3 part; u8 rest[8]; } vector3_{};
+    Vector3& vector3 = vector3_.part;
+    float x{};
+    if (!self->field_30) {
+        x = 0.0f;
+    }
+    else {
+        callVirtual(self->field_4.botApproachLand_0.get(), 13, {&vector3});
+        const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&vector3);
+        auto* child_30 = self->field_30.get();
+        vector3.field_0 /= lengthFloatThreshold;
+        vector3.field_4 /= lengthFloatThreshold;
+        vector3.field_8 /= lengthFloatThreshold;
+        auto* result = callVirtual<Vec3*>(child_30, 13, {&vector3.field_C});
+        x = result->y * vector3.field_4 + result->x * vector3.field_0 + result->z * vector3.field_8;
+    }
+    const float x2 = exe::PlaneClass_LevelFlightSpeed(self->field_4.botApproachLand_0->planeClass_538) + x;
+    const float minControlSpeed = exe::PlaneClass_MinControlSpeed(self->field_4.botApproachLand_0->planeClass_538);
+    if (!(minControlSpeed > x2)) return x2;
+    return minControlSpeed;
+}
+
+// 9B09A0
+void BotStateLandAbort_Exit(BotApproachLand* self) {
+    auto* botApproachLand_0 = self->field_4.botApproachLand_0.get();
+    if (botApproachLand_0->airOpsBlock_2C) {
+        exe::AirOpsBlock_ReleaseLandingRecord(botApproachLand_0->airOpsBlock_2C, botApproachLand_0->field_4.botApproachLand_0);
+    }
+}
+

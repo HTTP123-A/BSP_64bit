@@ -1,0 +1,10 @@
+// A3A320
+s32 cNetworkClient_HandlePacket_Thunk(BSP* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    return exe::cNetworkClient_HandlePacket(self, arg1, arg2, arg3, arg4);
+}
+
+// A3A320
+s32 cNetworkClient_HandlePacket_Thunk(BSP* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    return exe::cNetworkClient_HandlePacket(self, arg1, arg2, arg3, arg4);
+}
+

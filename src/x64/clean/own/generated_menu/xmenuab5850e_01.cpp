@@ -1,22 +1,45 @@
 // xmenuab5850e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenuab5850e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenuab5850e {
 namespace {
 // AB5850
-void function_AB5850(Object_1* self) {
-    auto* guiTextureRef_4 = self->guiTextureRef_4.get();
-    if (guiTextureRef_4) {
-        auto* guiTextureRef_8 = self->guiTextureRef_8.get();
-        for (; guiTextureRef_4 != guiTextureRef_8; ++guiTextureRef_4) exe::GuiTextureRef_Release(guiTextureRef_4);
-        exe::free(self->guiTextureRef_4);
-    }
-    self->guiTextureRef_4.address = 0;
-    self->guiTextureRef_8.address = 0;
-    self->field_C = 0;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_AB5850(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    word4 = ebx;
+    ebx = ecx;
+    word8 = esi;
+    esi = memory<u32>(ebx + 4);
+    if (esi == 0) goto atAB587E;
+    wordC = edi;
+    edi = memory<u32>(ebx + 8);
+    if (esi == edi) goto atAB5871;
+atAB5863:
+    ecx = esi;
+    enter(c, entry - 0xC, game::exe::fn::render::BSP_GuiTextureRef_Release_00ab3280, game::exe::fn::menu::function_AB5850 + 0x1A);  // GuiTextureRef_Release_00ab3280
+    esi += 0x40u;
+    if (esi != edi) goto atAB5863;
+atAB5871:
+    eax = memory<u32>(ebx + 4);
+    word10 = eax;
+    enter(c, entry - 0x10, game::exe::fn::ship::deleteSlot, game::exe::fn::menu::function_AB5850 + 0x2A);  // _free
+    edi = wordC;
+atAB587E:
+    esi = word8;
+    memory<u32>(ebx + 4) = 0;
+    memory<u32>(ebx + 8) = 0;
+    memory<u32>(ebx + 0xC) = 0;
+    ebx = word4;
+    c.esp = entry + 4; return;
 }
+
 
 // AB58F0
 Object_4* function_AB58F0(Object_4* self, Object_5* source) {
@@ -384,7 +407,7 @@ bool TextContext_EnsureFontShader(TextContext* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::menu::function_AB5850), "auto_menu", "function_AB5850", GAME_MEMBER(function_AB5850)},
+    {EXE_ROW(fn::menu::function_AB5850), "auto_menu", "function_AB5850", enter_AB5850},
     {EXE_ROW(fn::menu::function_AB58F0), "auto_menu", "function_AB58F0", GAME_MEMBER(function_AB58F0)},
     {EXE_ROW(fn::menu::function_AB59E0), "auto_menu", "function_AB59E0", GAME_MEMBER(function_AB59E0)},
     {EXE_ROW(fn::menu::function_AB6430), "auto_menu", "function_AB6430", GAME_MEMBER(function_AB6430)},

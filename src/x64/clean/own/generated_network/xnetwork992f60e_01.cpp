@@ -1,20 +1,60 @@
 // xnetwork992f60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork992f60e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork992f60e {
 namespace {
 // 992F60
-XLiveStatRecord* XLiveStatRecord_Assign(XLiveStatRecord* self, Object_3* object) {
-    self->key00 = object->field_0;
-    auto* string = &object->field_8;
-    auto* string2 = &self->field_8;
-    self->field_4 = object->field_4;
-    string2->assign(*string);
-    self->field_10 = object->field_10;
-    std::memcpy(&self->field_18, &object->field_18, 56u);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_992F60(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    esi = arg1;
+    eax = memory<u32>(esi);
+    ebx = ecx;
+    word10 = edi;
+    memory<u32>(ebx) = eax;
+    ecx = memory<u32>(esi + 4);
+    edi = esi + 8;
+    ebp = ebx + 8;
+    { const u32 left = ebp, right = edi, result = u32(left - right); zero = result == 0; }
+    memory<u32>(ebx + 4) = ecx;
+    if (zero) goto at992FA3;
+    edx = memory<u32>(edi);
+    word14 = 1;
+    word18 = edx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::network::BSP_XLiveStatRecord_Assign + 0x2A);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto at992FA3;
+    eax = memory<u32>(ebp);
+    ecx = memory<u32>(edi + 4);
+    edx = memory<u32>(ebp + 4);
+    word14 = eax;
+    word18 = ecx;
+    word1C = edx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::network::BSP_XLiveStatRecord_Assign + 0x40);  // _memcpy
+at992FA3:
+    eax = memory<u32>(esi + 0x10);
+    memory<u32>(ebx + 0x10) = eax;
+    esi += 0x18u;
+    edi = ebx + 0x18;
+    ecx = 0xEu;
+    for (; ecx; --ecx) { memory<u32>(edi) = memory<u32>(esi); edi += 4; esi += 4; }
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    eax = ebx;
+    ebx = word4;
+    c.esp = entry + 8; return;
 }
 
 // 992FC0
@@ -286,7 +326,7 @@ s32 function_993AE0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::BSP_XLiveStatRecord_Assign), "auto_network", "XLiveStatRecord_Assign", GAME_MEMBER(XLiveStatRecord_Assign)},
+    {EXE_ROW(fn::network::BSP_XLiveStatRecord_Assign), "auto_network", "XLiveStatRecord_Assign", enter_992F60},
     {EXE_ROW(fn::network::fn_992FC0), "auto_network", "function_992FC0", GAME_CDECL(function_992FC0)},
     {EXE_ROW(fn::network::fn_9930A0), "auto_network", "function_9930A0", GAME_CDECL(function_9930A0)},
     {EXE_ROW(fn::network::BSP_XLiveStatsField_Construct), "auto_network", "XLiveStatsField_Construct", GAME_MEMBER(XLiveStatsField_Construct)},
@@ -299,7 +339,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_993A00), "auto_network", "function_993A00", GAME_MEMBER(function_993A00)},
     {EXE_ROW(fn::network::fn_993AE0), "auto_network", "function_993AE0", GAME_MEMBER(function_993AE0)},
 };
-extern "C" const x32::Fn k3a_00992F60 = GAME_MEMBER(XLiveStatRecord_Assign); extern "C" void k3_00992F60(x32::Cpu& c) { k3a_00992F60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00992F60 = enter_992F60; extern "C" void k3_00992F60(x32::Cpu& c) { k3a_00992F60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00992FC0 = GAME_CDECL(function_992FC0); extern "C" void k3_00992FC0(x32::Cpu& c) { k3a_00992FC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009930A0 = GAME_CDECL(function_9930A0); extern "C" void k3_009930A0(x32::Cpu& c) { k3a_009930A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00993140 = GAME_MEMBER(XLiveStatsField_Construct); extern "C" void k3_00993140(x32::Cpu& c) { k3a_00993140(c); }   // K3 direct target

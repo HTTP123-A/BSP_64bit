@@ -1,13 +1,14 @@
 // turning.cpp - how fast a class of ships turns: the radius grows with the speed along a curve of three points from the settings;
 // and the speed it turns with: how fast its physics body goes along its own front axis.
 #include "ship_calls.h"
+#include "../shared/geometry.h"
 #include "../physics/physics_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
 namespace {
 float between(float x, float x0, float y0, float x1, float y1) {             // the straight line through two points, never beyond them
-    return x0 == x1 ? y0 : y0 + (y1 - y0) * std::clamp((x - x0) / (x1 - x0), 0.0f, 1.0f);
+    return ::game::interpolateClamped(x0, y0, x1, y1, x);                            // the exe calls 419010
 }
 float turnRadius(const BuildingClass* kind) {
     constexpr s32 kOtherClass = 14;                                          // ? a kind behind all classes of ships
@@ -21,7 +22,8 @@ float radiusFactor(const BuildingClass*, float speedShare) {                 // 
 }
 float yawRateOf(const BuildingClass* kind, float rudder, float speed, float factor) {                  // radians per second
     const float share = speed / kind->topSpeed;
-    return kind->turnRate / radiusFactor(kind, std::fabs(share)) * share * rudder * factor;
+    const float base = static_cast<float>(static_cast<double>(kind->turnRate) / radiusFactor(kind, std::fabs(share)));     // 82ECED: fdivr qword, stored as float
+    return static_cast<float>(static_cast<double>(base) * share * rudder * factor);   // one x87 chain, rounded once at the end (82ECF4..82ED03)
 }
 struct UnitController { u8 unknown00[0x2C]; game::Ref<game::physics::Body> body; };   // the controller of a unit: its physics body at 2Ch
 float speedAhead(const UnitController* controller) {                          // metres per second along the body's front, below 0 = astern

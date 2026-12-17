@@ -1,0 +1,254 @@
+// 616C70
+// to polish: block left with break
+void HudPowerupManagerScreen_FillSecondRows(HudPowerupManagerScreen* self) {
+    auto* child_8 = self->field_194.field_8.get();
+    auto* object = &self->field_194;
+    auto* child_4 = object->field_4.get();
+    s32 local[2]{};
+    exe::STL_CheckedDwordVector_EraseRange(object, local, object, child_4, object, child_8);
+    auto* child_42 = self->lists144.field_4.get();
+    auto* object2 = &self->lists144;
+    for (;;) {
+        auto* child_82 = object2->field_8.get();
+        if (child_42 == child_82) break;
+        if (at<s32>(child_42->items_0[0], 8) == 0) {
+            *local = 0;
+        }
+        else {
+            *local = at<u16>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(child_42->items_0[0], 8)), 4)), 372);
+        }
+        exe::function_442190(object, local);
+        child_42 = advance(child_42, 4);
+    }
+    auto* object3 = &self->field_1A4;
+    if (self->field_200 == 0) {
+        const s32 value_4 = object3->field_4;
+        const s32 value = value_4 != 0 ? object3->field_8 - value_4 >> 2 : 0;
+        auto* child_43 = object->field_4.get();
+        const s32 value2 = child_43 ? s32(object->field_8.address - addressOf(child_43)) >> 2 : 0;
+        s32 value_42{};
+        s32 value_8{};
+        bool leave{};
+        do {
+            leave = false;
+            if (value == value2) {
+                s32 value_43 = object3->field_4;
+                if (value_43 == 0 || object3->field_8 - value_43 >> 2 == 0) {
+                    value_8 = object3->field_8;
+                    value_42 = object3->field_4;
+                    if (value_42 != value_8) break;
+                    leave = true;
+                    break;
+                }
+                auto* child_44 = object->field_4.get();
+                bool leave2 = false;
+                for (;;) {
+                    const s32 value_82 = object3->field_8;
+                    if (value_43 == value_82) {
+                        leave2 = true;
+                        break;
+                    }
+                    if (pointer<String>(value_43)->length != child_44->field_0) break;
+                    value_43 += 4;
+                    child_44 = advance(child_44, 4);
+                }
+                if (leave2) {
+                    value_8 = object3->field_8;
+                    value_42 = object3->field_4;
+                    if (value_42 != value_8) break;
+                    leave = true;
+                    break;
+                }
+                self->secondFading = 1;
+                self->secondFade = 1.0f;
+            }
+            else {
+                self->secondFading = 1;
+                self->secondFade = 1.0f;
+            }
+            value_8 = object3->field_8;
+            value_42 = object3->field_4;
+            if (value_42 == value_8) leave = true;
+        } while (false);
+        if (!leave) {
+            const s32 value3 = object3->field_8 - value_8 >> 2;
+            const s32 value4 = value3 * 4;
+            const s32 value5 = value_42 + value4;
+            if (value3 > 0) exe::memmove_s(value_42, value4, value_8, value4);
+            object3->field_8 = value5;
+        }
+        auto* child_45 = object->field_4.get();
+        for (;;) {
+            auto* child_83 = object->field_8.get();
+            if (child_45 == child_83) break;
+            const s32 value_44 = object3->field_4;
+            const u32 value6 = value_44 != 0 ? u32(object3->field_8 - value_44 >> 2) : 0u;
+            if (value_44 != 0 && value6 < u32(object3->field_C - value_44 >> 2)) {
+                const s32 value_83 = object3->field_8;
+                pointer<String>(value_83)->length = child_45->field_0;
+                object3->field_8 = value_83 + 4;
+            }
+            else {
+                const s32 value_84 = object3->field_8;
+                exe::function_441F30(object3, local, object3, value_84, child_45);
+            }
+            child_45 = advance(child_45, 4);
+        }
+    }
+    else {
+        const s32 value_85 = object3->field_8;
+        const s32 value_45 = object3->field_4;
+        if (value_45 != value_85) {
+            const s32 value7 = object3->field_8 - value_85 >> 2;
+            const s32 value8 = value7 * 4;
+            *local = value8 + value_45;
+            if (value7 > 0) exe::memmove_s(value_45, value8, value_85, value8);
+            object3->field_8 = *local;
+        }
+        auto* child_46 = object->field_4.get();
+        for (;;) {
+            auto* child_84 = object->field_8.get();
+            if (child_46 == child_84) break;
+            const s32 value_46 = object3->field_4;
+            const u32 value9 = value_46 != 0 ? u32(object3->field_8 - value_46 >> 2) : 0u;
+            if (value_46 != 0 && value9 < u32(object3->field_C - value_46 >> 2)) {
+                const s32 value_86 = object3->field_8;
+                pointer<String>(value_86)->length = child_46->field_0;
+                object3->field_8 = value_86 + 4;
+            }
+            else {
+                const s32 value_87 = object3->field_8;
+                exe::function_441F30(object3, local, object3, value_87, child_46);
+            }
+            child_46 = advance(child_46, 4);
+        }
+    }
+}
+
+// 616C70
+// to polish: block left with break
+void HudPowerupManagerScreen_FillSecondRows(HudPowerupManagerScreen* self) {
+    auto* child_8 = self->field_194.field_8.get();
+    auto* object = &self->field_194;
+    auto* child_4 = object->field_4.get();
+    s32 local[2]{};
+    exe::STL_CheckedDwordVector_EraseRange(object, local, object, child_4, object, child_8);
+    auto* child_42 = self->lists144.field_4.get();
+    auto* object2 = &self->lists144;
+    for (;;) {
+        auto* child_82 = object2->field_8.get();
+        if (child_42 == child_82) break;
+        if (at<s32>(child_42->items_0[0], 8) == 0) {
+            *local = 0;
+        }
+        else {
+            *local = at<u16>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(child_42->items_0[0], 8)), 4)), 372);
+        }
+        exe::function_442190(object, local);
+        child_42 = advance(child_42, 4);
+    }
+    auto* object3 = &self->field_1A4;
+    if (self->field_200 == 0) {
+        const s32 value_4 = object3->field_4;
+        const s32 value = value_4 != 0 ? object3->field_8 - value_4 >> 2 : 0;
+        auto* child_43 = object->field_4.get();
+        const s32 value2 = child_43 ? s32(object->field_8.address - addressOf(child_43)) >> 2 : 0;
+        s32 value_42{};
+        s32 value_8{};
+        bool leave{};
+        do {
+            leave = false;
+            if (value == value2) {
+                s32 value_43 = object3->field_4;
+                if (value_43 == 0 || object3->field_8 - value_43 >> 2 == 0) {
+                    value_8 = object3->field_8;
+                    value_42 = object3->field_4;
+                    if (value_42 != value_8) break;
+                    leave = true;
+                    break;
+                }
+                auto* child_44 = object->field_4.get();
+                bool leave2 = false;
+                for (;;) {
+                    const s32 value_82 = object3->field_8;
+                    if (value_43 == value_82) {
+                        leave2 = true;
+                        break;
+                    }
+                    if (pointer<String>(value_43)->length != child_44->field_0) break;
+                    value_43 += 4;
+                    child_44 = advance(child_44, 4);
+                }
+                if (leave2) {
+                    value_8 = object3->field_8;
+                    value_42 = object3->field_4;
+                    if (value_42 != value_8) break;
+                    leave = true;
+                    break;
+                }
+                self->secondFading = 1;
+                self->secondFade = 1.0f;
+            }
+            else {
+                self->secondFading = 1;
+                self->secondFade = 1.0f;
+            }
+            value_8 = object3->field_8;
+            value_42 = object3->field_4;
+            if (value_42 == value_8) leave = true;
+        } while (false);
+        if (!leave) {
+            const s32 value3 = object3->field_8 - value_8 >> 2;
+            const s32 value4 = value3 * 4;
+            const s32 value5 = value_42 + value4;
+            if (value3 > 0) exe::memmove_s(value_42, value4, value_8, value4);
+            object3->field_8 = value5;
+        }
+        auto* child_45 = object->field_4.get();
+        for (;;) {
+            auto* child_83 = object->field_8.get();
+            if (child_45 == child_83) break;
+            const s32 value_44 = object3->field_4;
+            const u32 value6 = value_44 != 0 ? u32(object3->field_8 - value_44 >> 2) : 0u;
+            if (value_44 != 0 && value6 < u32(object3->field_C - value_44 >> 2)) {
+                const s32 value_83 = object3->field_8;
+                pointer<String>(value_83)->length = child_45->field_0;
+                object3->field_8 = value_83 + 4;
+            }
+            else {
+                const s32 value_84 = object3->field_8;
+                exe::function_441F30(object3, local, object3, value_84, child_45);
+            }
+            child_45 = advance(child_45, 4);
+        }
+    }
+    else {
+        const s32 value_85 = object3->field_8;
+        const s32 value_45 = object3->field_4;
+        if (value_45 != value_85) {
+            const s32 value7 = object3->field_8 - value_85 >> 2;
+            const s32 value8 = value7 * 4;
+            *local = value8 + value_45;
+            if (value7 > 0) exe::memmove_s(value_45, value8, value_85, value8);
+            object3->field_8 = *local;
+        }
+        auto* child_46 = object->field_4.get();
+        for (;;) {
+            auto* child_84 = object->field_8.get();
+            if (child_46 == child_84) break;
+            const s32 value_46 = object3->field_4;
+            const u32 value9 = value_46 != 0 ? u32(object3->field_8 - value_46 >> 2) : 0u;
+            if (value_46 != 0 && value9 < u32(object3->field_C - value_46 >> 2)) {
+                const s32 value_86 = object3->field_8;
+                pointer<String>(value_86)->length = child_46->field_0;
+                object3->field_8 = value_86 + 4;
+            }
+            else {
+                const s32 value_87 = object3->field_8;
+                exe::function_441F30(object3, local, object3, value_87, child_46);
+            }
+            child_46 = advance(child_46, 4);
+        }
+    }
+}
+

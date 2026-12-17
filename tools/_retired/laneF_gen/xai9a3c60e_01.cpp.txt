@@ -1,0 +1,107 @@
+// 9A4010
+void BotStateDepthChargeAim_Tick(BotApproachDepthCharge* self, float x1) {
+    auto* planeClass_0 = as<BotApproachDepthCharge>(self->dropBalance2c.planeClass_0.get());
+    auto* pilotBot = &self->dropBalance2c;
+    self->attackRange44 -= x1;
+    const float x_60 = planeClass_0->field_60;
+    const s32 value_4C = planeClass_0->field_4C;
+    const float result = callVirtualFloat(planeClass_0->dropBalance2c.planeClass_0.get(), 20);
+    const float interpolateClamped = exe::Math_InterpolateClamped(8e+01f, s32(floatBits(0.8f)), 3e+02f, 2.0f, x_60);
+    const float interpolateClamped2 = exe::Math_InterpolateClamped(5e+01f, 0x3eb2b8c3, 3.5e+02f, s32(floatBits(1.308997f)), x_60);
+    const float x = interpolateClamped * 1e+02f;
+    auto* planeClass_02 = pilotBot->planeClass_0.get();
+    Vec3 place{};
+    place.x = x;
+    place.y = 1.5e+02f;
+    Object_12 local{};
+    local.field_0 = x * 0.4f;
+    place.z = 2.5e+02f;
+    local.field_4 = 0.0f;
+    local.field_8 = 0.0f;
+    Vec3 place2{};
+    Vec3 place3{};
+    exe::Bot_NearFieldUnitAvoidanceProbe(planeClass_02->bot_C, planeClass_02->entityPose_4, &place, &place2, &place3, &local, 1);
+    float x2{};
+    float x3{};
+    if (std::fabs(place2.x) > 0.05f) {
+        const float y = place3.y;
+        const float x4 = -place2.x * y * place3.z;
+        x2 = y * -place2.z * place3.x;
+        float x5{};
+        if (x4 > 0.5f) {
+            const float x6 = x4 - 0.5f;
+            x5 = x6 + x6;
+        }
+        else if (-0.5f > x4) {
+            const float x7 = x4 + 0.5f;
+            x5 = x7 + x7;
+        }
+        else {
+            x5 = 0.0f;
+        }
+        x3 = exe::Math_InterpolateClamped(1e+02f, 0.25f, 3.5e+02f, 1.0f, x_60) * x5 * 0.2617994f;
+    }
+    else {
+        x3 = 0.0f;
+        x2 = 0.0f;
+    }
+    float subtractWrappedAngle = exe::Math_SubtractWrappedAngle(exe::Math_AddWrappedAngle(value_4C, x3), result);
+    const float x8 = -interpolateClamped2;
+    if (x8 > subtractWrappedAngle) {
+        subtractWrappedAngle = x8;
+    }
+    else if (subtractWrappedAngle > interpolateClamped2) subtractWrappedAngle = interpolateClamped2;
+    const float addWrappedAngle = exe::Math_AddWrappedAngle(result, subtractWrappedAngle);
+    auto* pilotCommand_18 = pilotBot->planeClass_0->pilotCommand_18.get();
+    pilotCommand_18->field_2C0 = addWrappedAngle;
+    pilotCommand_18->field_2CC = 2;
+    const float interpolateClamped3 = exe::Math_InterpolateClamped(2.5e+02f, s32(floatBits(0.2f)), 5e+02f, s32(floatBits(1.2f)), x_60);
+    pilotBot->planeClass_0->pilotCommand_18->field_2C8 = interpolateClamped3;
+    auto* planeClass_03 = pilotBot->planeClass_0.get();
+    auto* entityPose_4 = planeClass_03->entityPose_4.get();
+    float x9 = x_60 - (planeClass_03->field_5C + planeClass_03->field_58 + 1.5e+02f);
+    if (entityPose_4->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_4, planeClass_03);
+    auto* planeClass_04 = pilotBot->planeClass_0.get();
+    if (1.0f > x9) x9 = 1.0f;
+    const float x10 = (entityPose_4->field_100 - (planeClass_04->field_3C + planeClass_04->field_34 - 3e+01f)) / x9;
+    const float interpolateClamped4 = exe::Math_InterpolateClamped(s32(floatBits(0.01f)), s32(floatBits(0.8f)), s32(floatBits(0.35f)), s32(floatBits(1.8f)), x10);
+    exe::PilotBot_CommandCruiseAltitude(pilotBot, planeClass_04->field_3C + planeClass_04->field_34, planeClass_04->field_40, planeClass_04->field_48, interpolateClamped4);
+    auto* planeClass_05 = pilotBot->planeClass_0.get();
+    auto* planeClass_8 = planeClass_05->planeClass_8.get();
+    const float interpolateClamped5 = exe::Math_InterpolateClamped(1e+02f, planeClass_05->field_30, 4.5e+02f, planeClass_8->travelSpeed, x_60);
+    const float interpolateClamped6 = exe::Math_InterpolateClamped(s32(floatBits(0.15f)), 0, s32(floatBits(0.7f)), 2.0f, x10);
+    const float interpolateClamped7 = exe::Math_InterpolateClamped(4.5e+02f, s32(floatBits(1.2f)), 1e+03f, 0, x_60);
+    auto* entityPose_42 = planeClass_05->entityPose_4.get();
+    const float x11 = interpolateClamped7 * interpolateClamped6;
+    if (entityPose_42->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_42, planeClass_8);
+    auto* planeClass_06 = pilotBot->planeClass_0.get();
+    const float x12 = planeClass_06->field_3C + planeClass_06->field_34 + 8e+01f;
+    const float interpolateClamped8 = exe::Math_InterpolateClamped(x12, 0, planeClass_06->field_3C + planeClass_06->field_34 + 1.8e+02f, 1.0f, entityPose_42->field_100);
+    const float interpolateClamped9 = exe::Math_InterpolateClamped(0, interpolateClamped5, 1.0f, exe::PlaneClass_LevelFlightSpeed(planeClass_06->planeClass_8), interpolateClamped8 * x11);
+    auto* pilotCommand_182 = pilotBot->planeClass_0->pilotCommand_18.get();
+    pilotCommand_182->field_2B0 = 0;
+    pilotCommand_182->field_2D8 = 1;
+    pilotCommand_182->field_2B4 = x2 * 15.0f + interpolateClamped9;
+    auto* planeClass_07 = pilotBot->planeClass_0.get();
+    const bool yes = planeClass_07->field_50 > 1.5f;
+    part<u8>(self->flyAbove40.field_0, 0) = yes;
+    if (!(2e+02f > x_60 - (planeClass_07->field_5C + planeClass_07->field_58))) {
+        planeClass_07->field_76 = 0;
+        return;
+    }
+    planeClass_07->field_76 = 1;
+    pilotBot->planeClass_0->field_78 = 3;
+    auto* planeClass_08 = pilotBot->planeClass_0.get();
+    auto* child_94 = planeClass_08->field_94.get();
+    if (child_94 && child_94->field_5D == 0 && planeClass_08->field_74 != 0 && 0.0f > self->attackRange44 && exe::BotApproachDepthCharge_InReleaseWindow(planeClass_08)) {
+        const float x13 = planeClass_08->field_3C + planeClass_08->field_34;
+        auto* worldPositionRefreshed = exe::EntityPose_GetWorldPositionRefreshed(planeClass_08->entityPose_4);
+        if (x13 + 1.5e+02f > worldPositionRefreshed->field_4) {
+            exe::Unit_RequestOrdnanceRelease(pilotBot->planeClass_0->entityPose_4);
+            auto* planeClass_09 = pilotBot->planeClass_0.get();
+            --planeClass_09->field_2C;
+            self->attackRange44 = exe::Random_UniformFloatRange(1, s32(floatBits(0.9f)), s32(floatBits(1.1f))) * 0.4f;
+        }
+    }
+}
+

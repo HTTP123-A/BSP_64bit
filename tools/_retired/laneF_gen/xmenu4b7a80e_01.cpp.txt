@@ -1,0 +1,12 @@
+// 4BC830
+u8 function_4BC830() {
+    auto* object_9 = g_F8BBF4.get();
+    auto* child_4 = object_9->field_B4.field_4.get();
+    auto* object = &object_9->field_B4;
+    if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+        auto* object2 = (*object->field_4.get()).get();
+        if (object2) return u8(callVirtual<s32>(object2, 13));
+    }
+    return 0;
+}
+

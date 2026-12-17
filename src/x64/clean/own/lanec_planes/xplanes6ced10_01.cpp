@@ -33,11 +33,6 @@ ObserverMember* ObserverMember_SetTarget(ObserverMember* self, Observer* observe
     return self;
 }
 
-// 6CF3F0
-bool AirFieldSite_VSlot30_True() {
-    return true;
-}
-
 // 6CF400
 bool function_6CF400(u32) {
     return true;
@@ -99,11 +94,6 @@ BSP* function_6D1900(BSP* self, u32 arg1) {
     return self;
 }
 
-// 6D1D20
-s32 AirFieldClass_ReconCategory16() {
-    return 16;
-}
-
 // 6D1D30
 s32 SensorCategory_SurfaceAirfield() {
     return 1;
@@ -154,7 +144,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::function_6CED10), "lanec_planes", "function_6CED10", GAME_MEMBER(function_6CED10)},
     {EXE_ROW(fn::planes::LandFollow_ObservedSlot04), "lanec_planes", "LandFollow_ObservedSlot04", GAME_MEMBER(LandFollow_ObservedSlot04)},
     {EXE_ROW(fn::planes::ObserverMember_SetTarget), "lanec_planes", "ObserverMember_SetTarget", GAME_MEMBER(ObserverMember_SetTarget)},
-    {EXE_ROW(fn::planes::AirFieldSite_VSlot30_True), "lanec_planes", "AirFieldSite_VSlot30_True", GAME_STDCALL(AirFieldSite_VSlot30_True)},
     {EXE_ROW(fn::planes::function_6CF400), "lanec_planes", "function_6CF400", GAME_STDCALL(function_6CF400)},
     {EXE_ROW(fn::planes::MotherShipSite_VSlot14_Noop), "lanec_planes", "MotherShipSite_VSlot14_Noop", GAME_STDCALL(MotherShipSite_VSlot14_Noop)},
     {EXE_ROW(fn::planes::function_6D0C70), "lanec_planes", "function_6D0C70", GAME_STDCALL(function_6D0C70)},
@@ -165,7 +154,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::function_6D18C0), "lanec_planes", "function_6D18C0", GAME_MEMBER(function_6D18C0)},
     {EXE_ROW(fn::planes::function_6D18E0), "lanec_planes", "function_6D18E0", GAME_MEMBER(function_6D18E0)},
     {EXE_ROW(fn::planes::function_6D1900), "lanec_planes", "function_6D1900", GAME_MEMBER(function_6D1900)},
-    {EXE_ROW(fn::planes::AirFieldClass_ReconCategory16), "lanec_planes", "AirFieldClass_ReconCategory16", GAME_STDCALL(AirFieldClass_ReconCategory16)},
     {EXE_ROW(fn::planes::SensorCategory_SurfaceAirfield), "lanec_planes", "SensorCategory_SurfaceAirfield", GAME_STDCALL(SensorCategory_SurfaceAirfield)},
     {EXE_ROW(fn::planes::AirField_VSlotB4_True), "lanec_planes", "AirField_VSlotB4_True", GAME_STDCALL(AirField_VSlotB4_True)},
     {EXE_ROW(fn::planes::air_field_ignore), "lanec_planes", "air_field_ignore", GAME_STDCALL(air_field_ignore)},

@@ -1,6 +1,7 @@
 // xscenebe79c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebe79c0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebe79c0e {
@@ -77,9 +78,18 @@ s32 FileStoreFactory_Create(FileStoreFactory* self, String* string, u32) {
 }
 
 // BE99D0
-float StructuredNode_ReadFloat(StructuredNode* self) {
-    auto* streams = self->streams.get();
-    return exe::StreamWrapper_ReadFloatAndAccount(streams->streamWrapper_8, &streams->field_20);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_BE99D0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    eax = memory<u32>(ecx);
+    ecx = eax + 0x20;
+    word4 = ecx;
+    ecx = memory<u32>(eax + 8);
+    enter(c, entry - 4, game::exe::fn::files::BSP_StreamWrapper_ReadFloatAndAccount, game::exe::fn::scene::fileReadFloat + 0xE);  // StreamWrapper_ReadFloatAndAccount
+    c.esp = entry + 4; return;
 }
 
 // BE9A20
@@ -96,10 +106,25 @@ void StructuredNode_ReadControlWord(StructuredNode* self) {
 }
 
 // BE9A60
-StructuredNodeHandle* StructuredNodeHandle_ReadFloat(StructuredNodeHandle* self, float* to) {
-    auto* child_0 = self->field_0.get();
-    *to = exe::StreamWrapper_ReadFloatAndAccount(child_0->streamWrapper_8, &child_0->field_20);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_BE9A60(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    esi = ecx;
+    eax = memory<u32>(esi);
+    ecx = eax + 0x20;
+    word8 = ecx;
+    ecx = memory<u32>(eax + 8);
+    enter(c, entry - 8, game::exe::fn::files::BSP_StreamWrapper_ReadFloatAndAccount, game::exe::fn::physics::readFloat + 0x11);  // StreamWrapper_ReadFloatAndAccount
+    edx = arg1;
+    eax = esi;
+    memory<float>(edx) = float(fpu.pop());
+    esi = word4;
+    c.esp = entry + 8; return;
 }
 
 // BE9B20
@@ -132,18 +157,18 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::FileStore_Destroy), "auto_scene", "FileStore_Destroy", GAME_MEMBER(FileStore_Destroy)},
     {EXE_ROW(fn::menu::fileStore), "auto_scene", "FileStoreFactory_GetOrCreate", GAME_MEMBER(FileStoreFactory_GetOrCreate)},
     {EXE_ROW(fn::scene::FileStoreFactory_Create), "auto_scene", "FileStoreFactory_Create", GAME_MEMBER(FileStoreFactory_Create)},
-    {EXE_ROW(fn::scene::fileReadFloat), "auto_scene", "StructuredNode_ReadFloat", GAME_MEMBER(StructuredNode_ReadFloat)},
+    {EXE_ROW(fn::scene::fileReadFloat), "auto_scene", "StructuredNode_ReadFloat", enter_BE99D0},
     {EXE_ROW(fn::scene::readBytes), "auto_scene", "StructuredNode_ReadRawBytes", GAME_MEMBER(StructuredNode_ReadRawBytes)},
     {EXE_ROW(fn::other::BSP_StructuredNode_ReadControlWord), "auto_scene", "StructuredNode_ReadControlWord", GAME_MEMBER(StructuredNode_ReadControlWord)},
-    {EXE_ROW(fn::physics::readFloat), "auto_scene", "StructuredNodeHandle_ReadFloat", GAME_MEMBER(StructuredNodeHandle_ReadFloat)},
+    {EXE_ROW(fn::physics::readFloat), "auto_scene", "StructuredNodeHandle_ReadFloat", enter_BE9A60},
     {EXE_ROW(fn::other::BSP_StructuredNode_GetControlWord), "auto_scene", "StructuredNode_GetControlWord", GAME_MEMBER(StructuredNode_GetControlWord)},
     {EXE_ROW(fn::scene::fileSkip), "auto_scene", "StructuredNode_SkipAndDetach", GAME_MEMBER(StructuredNode_SkipAndDetach)},
 };
 extern "C" const x32::Fn k3a_00BE7AB0 = GAME_MEMBER(FileStore_CacheFromVFS); extern "C" void k3_00BE7AB0(x32::Cpu& c) { k3a_00BE7AB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE80B0 = GAME_MEMBER(FileStoreFactory_GetOrCreate); extern "C" void k3_00BE80B0(x32::Cpu& c) { k3a_00BE80B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE99D0 = GAME_MEMBER(StructuredNode_ReadFloat); extern "C" void k3_00BE99D0(x32::Cpu& c) { k3a_00BE99D0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE99D0 = enter_BE99D0; extern "C" void k3_00BE99D0(x32::Cpu& c) { k3a_00BE99D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE9A40 = GAME_MEMBER(StructuredNode_ReadControlWord); extern "C" void k3_00BE9A40(x32::Cpu& c) { k3a_00BE9A40(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BE9A60 = GAME_MEMBER(StructuredNodeHandle_ReadFloat); extern "C" void k3_00BE9A60(x32::Cpu& c) { k3a_00BE9A60(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BE9A60 = enter_BE9A60; extern "C" void k3_00BE9A60(x32::Cpu& c) { k3a_00BE9A60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE9C40 = GAME_MEMBER(StructuredNode_SkipAndDetach); extern "C" void k3_00BE9C40(x32::Cpu& c) { k3a_00BE9C40(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BE9B20 = GAME_MEMBER(StructuredNode_GetControlWord); extern "C" void k3_00BE9B20(x32::Cpu& c) { k3a_00BE9B20(c); }   // K3 direct target
 const bool installed = install(rows);

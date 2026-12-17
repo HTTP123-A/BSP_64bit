@@ -1,0 +1,14 @@
+// 608EF0
+s32 HudPlaneScreen_CollectChildren(HudPlaneScreen* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->field_B4);
+    exe::function_4D6790(arg1, &self->buffers);
+    return exe::function_4D6790(arg1, &self->field_B8);
+}
+
+// 608EF0
+s32 HudPlaneScreen_CollectChildren(HudPlaneScreen* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->field_B4);
+    exe::function_4D6790(arg1, &self->buffers);
+    return exe::function_4D6790(arg1, &self->field_B8);
+}
+

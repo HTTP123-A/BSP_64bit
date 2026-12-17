@@ -1,0 +1,168 @@
+// AC59A0
+// to polish: long
+void GuiLayer_AcquireCameraStore(GuiLayer* self) {
+    auto* cameraStore = exe::GuiManager_FindCameraStore(exe::GuiManager_GetOrCreate(self), &self->field_108);
+    self->cameraStore.address = addressOf(cameraStore);
+    if (self->field_120 != 0 && cameraStore) {
+        self->firstPair = 0;
+        auto* scene_1C = cameraStore->scene_1C.get();
+        self->sceneRoot.address = addressOf(scene_1C);
+        hold(scene_1C);
+        return;
+    }
+    self->firstPair = 1;
+    auto* allocate2 = as<RefCounted>(allocate(36u));
+    Scene* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::NativeScene_Construct(allocate2, &self->name);
+    }
+    self->sceneRoot.address = addressOf(construct);
+    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
+    struct { String part; u8 rest[8]; } string_{};
+    String& string = string_.part;
+    struct { String part; u8 rest[8]; } string3_{};
+    String& string3 = string3_.part;
+    Node* construct2{};
+    u32 value{};
+    if (!allocateStaticRawSlot) {
+        value = 0u;
+        construct2 = nullptr;
+    }
+    else {
+        construct2 = exe::Camera_Construct(allocateStaticRawSlot, exe::NativeString_Concat(exe::NativeString_Assign(&string, kText_GuiCam), &string3, &self->name));
+        value = 3u;
+    }
+    if (value & 2) {
+        const s32 characters = string3.characters.address;
+        value &= 0xFDu;
+        if (characters != 0) {
+            const s32 value2 = string3.length + 1;
+            auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value2, 1);
+        }
+    }
+    if (value & 1) {
+        const s32 characters2 = string.characters.address;
+        value &= 0xFEu;
+        if (characters2 != 0) {
+            const s32 value3 = string.length + 1;
+            auto* singleton2 = exe::SizedStoragePool_GetSingleton(characters2);
+            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters2, value3, 1);
+        }
+    }
+    auto* orCreate = exe::GuiManager_GetOrCreate(0);
+    self->cameraStore.address = addressOf(exe::GuiManager_CreateCameraStore(orCreate, construct2, self->sceneRoot, &self->field_108));
+    auto* allocate3 = as<SceneResource>(allocate(60u));
+    String string2{};
+    Object_27* construct3{};
+    if (!allocate3) {
+        construct3 = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string2, kText_GuiLights);
+        value = u8(value | 4);
+        construct3 = exe::SceneResource_Construct(allocate3, &string2);
+    }
+    if (value & 4) {
+        const s32 characters3 = string2.characters.address;
+        value &= 0xFBu;
+        if (characters3 != 0) {
+            const s32 value4 = string2.length + 1;
+            auto* singleton3 = exe::SizedStoragePool_GetSingleton(characters3);
+            exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters3, value4, 1);
+        }
+    }
+    exe::Scene_SetSceneResource(self->sceneRoot, construct3);
+    s32 result = call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(construct3, 4)});
+    if (result == 0) result = callVirtual<s32>(construct3, 0);
+    exe::Node_PropagateRootRegistration(construct2, result, self->sceneRoot);
+    exe::Camera_SetClearFlags(construct2, 7);
+    exe::Camera_SetClearColorWord(construct2, 0);
+    auto* allocate4 = as<Viewport>(allocate(52u));
+    Object_29* construct4{};
+    if (!allocate4) {
+        construct4 = nullptr;
+    }
+    else {
+        construct4 = exe::Viewport_Construct(allocate4);
+    }
+    exe::Camera_SetViewport(construct2, construct4);
+    letGo(construct4);
+    auto* allocate5 = as<SystemFogOwner>(allocate(148u));
+    SystemFogOwner* construct5{};
+    if (!allocate5) {
+        construct5 = nullptr;
+    }
+    else {
+        construct5 = exe::SystemFogOwner_Construct(allocate5);
+    }
+    exe::SystemFogOwner_SetScalar68(construct5, 0);
+    exe::SystemFogOwner_SetScalar78(construct5, 0);
+    exe::Camera_SetSystemFogOwner(construct2, construct5);
+    letGo(construct5);
+    const s32 allocateStaticSlot = exe::DirectionalLightPool_AllocateStaticSlot();
+    string.length = allocateStaticSlot;
+    Light* construct6{};
+    if (allocateStaticSlot == 0) {
+        construct6 = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string3, kText_GuiDirectionalLight);
+        value = u8(value | 8);
+        construct6 = exe::DirectionalLight_Construct(allocateStaticSlot, &string3);
+    }
+    if (value & 8) string3.destroy();
+    Object_19 local2{};
+    local2.field_0 = 1.0f;
+    local2.field_4 = 0.0f;
+    local2.field_8 = 0.0f;
+    local2.field_C = 0.0f;
+    local2.field_10 = 0.0f;
+    local2.field_14 = 1.0f;
+    local2.field_18 = 0.0f;
+    local2.field_1C = 0.0f;
+    local2.field_20 = 0.0f;
+    local2.field_24 = 0.0f;
+    local2.field_28 = 1.0f;
+    local2.field_2C = 0.0f;
+    local2.field_30 = 0.0f;
+    local2.field_34 = 0.0f;
+    local2.field_38 = 0.0f;
+    local2.field_3C = 1.0f;
+    callVirtual(construct6, 13 /* SetWorldMatrix */, {&local2});
+    construct6->field_1E0 = 0.0f;
+    construct6->field_1E4 = 0.0f;
+    construct6->field_1E8 = 1.0f;
+    string.length = bitsOf(0.0f);
+    string.characters.address = bitsOf(0.0f);
+    at<float>(&string, 8) = 0.0f;
+    at<float>(&string, 12) = 1.0f;
+    const s32 setBaseDiffuse = exe::Light_SetBaseDiffuse(construct6, &string);
+    exe::Node_PropagateRootRegistration(construct6, setBaseDiffuse, self->sceneRoot);
+    auto* ambientLight_10 = construct3->ambientLight_10.get();
+    string3.length = bitsOf(0.5f);
+    string3.characters.address = bitsOf(0.5f);
+    at<float>(&string3, 8) = 0.5f;
+    at<float>(&string3, 12) = 1.0f;
+    exe::AmbientLight_SetAmbient(ambientLight_10, &string3);
+    exe::Camera_SetClearFlags(self->cameraStore->camera_18, self->field_108 | 6);
+    auto* camera_18 = self->cameraStore->camera_18.get();
+    exe::Camera_SetClearColorWord(camera_18, 0);
+    const s32 currentPriority = self->currentPriority;
+    if (self->priority != currentPriority) {
+        self->priority = currentPriority;
+        exe::GuiManager_RegisterPageByPriority(exe::GuiManager_GetOrCreate(camera_18), self);
+    }
+    if (self->field_74 != 0) return;
+    Object_18 local{};
+    local.field_0 = 0.5f;
+    local.field_4 = 0.5f;
+    local.field_8 = 0.0f;
+    auto* sceneNode = self->sceneNode.get();
+    local.field_C = float(s32(std::sqrt(2.0f)));
+    exe::Group_SetExplicitLocalSphere(sceneNode, &local);
+}
+

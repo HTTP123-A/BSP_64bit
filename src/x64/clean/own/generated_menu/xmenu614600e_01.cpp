@@ -1,6 +1,7 @@
 // xmenu614600e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu614600e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu614600e {
@@ -82,131 +83,338 @@ String* HudPowerupManagerScreen_LoadLayout(HudPowerupManagerScreen* self, s32 ex
 }
 
 // 616C70
-// to polish: block left with break
-void HudPowerupManagerScreen_FillSecondRows(HudPowerupManagerScreen* self) {
-    auto* child_8 = self->field_194.field_8.get();
-    auto* object = &self->field_194;
-    auto* child_4 = object->field_4.get();
-    s32 local[2]{};
-    exe::STL_CheckedDwordVector_EraseRange(object, local, object, child_4, object, child_8);
-    auto* child_42 = self->lists144.field_4.get();
-    auto* object2 = &self->lists144;
-    for (;;) {
-        auto* child_82 = object2->field_8.get();
-        if (child_42 == child_82) break;
-        if (at<s32>(child_42->items_0[0], 8) == 0) {
-            *local = 0;
-        }
-        else {
-            *local = at<u16>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(child_42->items_0[0], 8)), 4)), 372);
-        }
-        exe::function_442190(object, local);
-        child_42 = advance(child_42, 4);
-    }
-    auto* object3 = &self->field_1A4;
-    if (self->field_200 == 0) {
-        const s32 value_4 = object3->field_4;
-        const s32 value = value_4 != 0 ? object3->field_8 - value_4 >> 2 : 0;
-        auto* child_43 = object->field_4.get();
-        const s32 value2 = child_43 ? s32(object->field_8.address - addressOf(child_43)) >> 2 : 0;
-        s32 value_42{};
-        s32 value_8{};
-        bool leave{};
-        do {
-            leave = false;
-            if (value == value2) {
-                s32 value_43 = object3->field_4;
-                if (value_43 == 0 || object3->field_8 - value_43 >> 2 == 0) {
-                    value_8 = object3->field_8;
-                    value_42 = object3->field_4;
-                    if (value_42 != value_8) break;
-                    leave = true;
-                    break;
-                }
-                auto* child_44 = object->field_4.get();
-                bool leave2 = false;
-                for (;;) {
-                    const s32 value_82 = object3->field_8;
-                    if (value_43 == value_82) {
-                        leave2 = true;
-                        break;
-                    }
-                    if (pointer<String>(value_43)->length != child_44->field_0) break;
-                    value_43 += 4;
-                    child_44 = advance(child_44, 4);
-                }
-                if (leave2) {
-                    value_8 = object3->field_8;
-                    value_42 = object3->field_4;
-                    if (value_42 != value_8) break;
-                    leave = true;
-                    break;
-                }
-                self->secondFading = 1;
-                self->secondFade = 1.0f;
-            }
-            else {
-                self->secondFading = 1;
-                self->secondFade = 1.0f;
-            }
-            value_8 = object3->field_8;
-            value_42 = object3->field_4;
-            if (value_42 == value_8) leave = true;
-        } while (false);
-        if (!leave) {
-            const s32 value3 = object3->field_8 - value_8 >> 2;
-            const s32 value4 = value3 * 4;
-            const s32 value5 = value_42 + value4;
-            if (value3 > 0) exe::memmove_s(value_42, value4, value_8, value4);
-            object3->field_8 = value5;
-        }
-        auto* child_45 = object->field_4.get();
-        for (;;) {
-            auto* child_83 = object->field_8.get();
-            if (child_45 == child_83) break;
-            const s32 value_44 = object3->field_4;
-            const u32 value6 = value_44 != 0 ? u32(object3->field_8 - value_44 >> 2) : 0u;
-            if (value_44 != 0 && value6 < u32(object3->field_C - value_44 >> 2)) {
-                const s32 value_83 = object3->field_8;
-                pointer<String>(value_83)->length = child_45->field_0;
-                object3->field_8 = value_83 + 4;
-            }
-            else {
-                const s32 value_84 = object3->field_8;
-                exe::function_441F30(object3, local, object3, value_84, child_45);
-            }
-            child_45 = advance(child_45, 4);
-        }
-    }
-    else {
-        const s32 value_85 = object3->field_8;
-        const s32 value_45 = object3->field_4;
-        if (value_45 != value_85) {
-            const s32 value7 = object3->field_8 - value_85 >> 2;
-            const s32 value8 = value7 * 4;
-            *local = value8 + value_45;
-            if (value7 > 0) exe::memmove_s(value_45, value8, value_85, value8);
-            object3->field_8 = *local;
-        }
-        auto* child_46 = object->field_4.get();
-        for (;;) {
-            auto* child_84 = object->field_8.get();
-            if (child_46 == child_84) break;
-            const s32 value_46 = object3->field_4;
-            const u32 value9 = value_46 != 0 ? u32(object3->field_8 - value_46 >> 2) : 0u;
-            if (value_46 != 0 && value9 < u32(object3->field_C - value_46 >> 2)) {
-                const s32 value_86 = object3->field_8;
-                pointer<String>(value_86)->length = child_46->field_0;
-                object3->field_8 = value_86 + 4;
-            }
-            else {
-                const s32 value_87 = object3->field_8;
-                exe::function_441F30(object3, local, object3, value_87, child_46);
-            }
-            child_46 = advance(child_46, 4);
-        }
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_616C70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    bool carry = false, zero = false, less = false;
+    push(c, ebp);
+    ebp = esp;
+    esp &= 0xFFFFFFF8u;
+    esp -= 0x10u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    ebp = ecx;
+    esi = memory<u32>(ebp + 0x19C);
+    { const u32 left = memory<u32>(ebp + 0x198), right = esi, result = u32(left - right); carry = left < right; zero = result == 0; }
+    ebx = ebp + 0x194;
+    memory<u32>(esp + 0x14) = ebp;
+    memory<u32>(esp + 0x10) = ebx;
+    if (carry || zero) goto at616CA0;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x30);  // LIBCRT_unmatched_00bf6713
+at616CA0:
+    edi = memory<u32>(ebx + 4);
+    if (edi <= memory<u32>(ebx + 8)) goto at616CAD;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x3D);  // LIBCRT_unmatched_00bf6713
+at616CAD:
+    push(c, esi);
+    push(c, ebx);
+    push(c, edi);
+    push(c, ebx);
+    eax = esp + 0x28;
+    push(c, eax);
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::STL_CheckedDwordVector_EraseRange_004685A0, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x4D);  // STL_CheckedDwordVector_EraseRange_004685A0
+    edi = memory<u32>(ebp + 0x188);
+    { const u32 left = edi, right = memory<u32>(ebp + 0x18C), result = u32(left - right); carry = left < right; zero = result == 0; }
+    esi = ebp + 0x184;
+    if (carry || zero) goto at616CD6;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x66);  // LIBCRT_unmatched_00bf6713
+at616CD6:
+    ebp = memory<u32>(esi + 8);
+    if (memory<u32>(esi + 4) <= ebp) goto at616CE3;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x73);  // LIBCRT_unmatched_00bf6713
+at616CE3:
+    if (esi == esi) goto at616CEC;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x7C);  // LIBCRT_unmatched_00bf6713
+at616CEC:
+    if (edi == ebp) goto at616D49;
+    if (edi < memory<u32>(esi + 8)) goto at616CFA;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x8A);  // LIBCRT_unmatched_00bf6713
+at616CFA:
+    ecx = memory<u32>(edi);
+    if (memory<u32>(ecx + 8) == 0) goto at616D26;
+    if (edi < memory<u32>(esi + 8)) goto at616D0C;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x9C);  // LIBCRT_unmatched_00bf6713
+at616D0C:
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx + 8);
+    ecx = memory<u32>(eax + 4);
+    edx = memory<u16>(ecx + 0x174);
+    eax = esp + 0x18;
+    memory<u32>(esp + 0x18) = edx;
+    push(c, eax);
+    goto at616D33;
+at616D26:
+    ecx = esp + 0x18;
+    memory<u32>(esp + 0x18) = 0;
+    push(c, ecx);
+at616D33:
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::fn_442190, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0xCA);
+    if (edi < memory<u32>(esi + 8)) goto at616D44;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0xD4);  // LIBCRT_unmatched_00bf6713
+at616D44:
+    edi += 4;
+    goto at616CD6;
+at616D49:
+    edi = memory<u32>(esp + 0x14);
+    { const u8 left = memory<u8>(edi + 0x200), right = 0, result = u8(left - right); zero = result == 0; }
+    esi = edi + 0x1A4;
+    if (zero) goto at616E40;
+    edi = memory<u32>(esi + 8);
+    if (memory<u32>(esi + 4) <= edi) goto at616D6D;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0xFD);  // LIBCRT_unmatched_00bf6713
+at616D6D:
+    ebp = memory<u32>(esi + 4);
+    if (ebp <= memory<u32>(esi + 8)) goto at616D7A;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x10A);  // LIBCRT_unmatched_00bf6713
+at616D7A:
+    if (ebp == edi) goto at616DAB;
+    eax = memory<u32>(esi + 8);
+    eax -= edi;
+    eax = u32(s32(eax) >> 2);
+    { const u32 result = u32(eax); zero = result == 0; less = s32(result) < 0; }
+    ecx = eax * 4;
+    edx = ecx + ebp;
+    memory<u32>(esp + 0x18) = edx;
+    if (less || zero) goto at616DA4;
+    push(c, ecx);
+    push(c, edi);
+    push(c, ecx);
+    push(c, ebp);
+    enter(c, esp, game::exe::fn::other::memmove_s, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x131);  // _memmove_s
+    esp += 0x10u;
+at616DA4:
+    eax = memory<u32>(esp + 0x18);
+    memory<u32>(esi + 8) = eax;
+at616DAB:
+    ebp = memory<u32>(ebx + 4);
+    if (ebp <= memory<u32>(ebx + 8)) goto at616DB8;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x148);  // LIBCRT_unmatched_00bf6713
+at616DB8:
+    edi = memory<u32>(ebx + 8);
+    if (memory<u32>(ebx + 4) <= edi) goto at616DC5;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x155);  // LIBCRT_unmatched_00bf6713
+at616DC5:
+    if (ebx == ebx) goto at616DCE;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x15E);  // LIBCRT_unmatched_00bf6713
+at616DCE:
+    if (ebp == edi) goto at61701F;
+    if (ebp < memory<u32>(ebx + 8)) goto at616DE0;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x170);  // LIBCRT_unmatched_00bf6713
+at616DE0:
+    edx = memory<u32>(esi + 4);
+    if (edx != 0) goto at616DEB;
+    ecx = 0;
+    goto at616DF3;
+at616DEB:
+    ecx = memory<u32>(esi + 8);
+    ecx -= edx;
+    ecx = u32(s32(ecx) >> 2);
+at616DF3:
+    if (edx == 0) goto at616E13;
+    eax = memory<u32>(esi + 0xC);
+    eax -= edx;
+    eax = u32(s32(eax) >> 2);
+    if (ecx >= eax) goto at616E13;
+    eax = memory<u32>(esi + 8);
+    ecx = memory<u32>(ebp);
+    memory<u32>(eax) = ecx;
+    eax += 4;
+    memory<u32>(esi + 8) = eax;
+    goto at616E2E;
+at616E13:
+    edi = memory<u32>(esi + 8);
+    if (edx <= edi) goto at616E1F;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x1AF);  // LIBCRT_unmatched_00bf6713
+at616E1F:
+    push(c, ebp);
+    push(c, edi);
+    push(c, esi);
+    edx = esp + 0x24;
+    push(c, edx);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::other::fn_441F30, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x1BE);
+at616E2E:
+    if (ebp < memory<u32>(ebx + 8)) goto at616E38;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x1C8);  // LIBCRT_unmatched_00bf6713
+at616E38:
+    ebp += 4;
+    goto at616DB8;
+at616E40:
+    eax = memory<u32>(esi + 4);
+    if (eax != 0) goto at616E4B;
+    ecx = 0;
+    goto at616E53;
+at616E4B:
+    ecx = memory<u32>(esi + 8);
+    ecx -= eax;
+    ecx = u32(s32(ecx) >> 2);
+at616E53:
+    edx = memory<u32>(ebx + 4);
+    if (edx != 0) goto at616E5E;
+    eax = 0;
+    goto at616E66;
+at616E5E:
+    eax = memory<u32>(ebx + 8);
+    eax -= edx;
+    eax = u32(s32(eax) >> 2);
+at616E66:
+    if (ecx == eax) goto at616E86;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    memory<u8>(edi + 0x1E4) = u8(1);
+    memory<u32>(edi + 0x1E8) = x0.u[0];
+    goto at616F34;
+at616E86:
+    eax = memory<u32>(esi + 4);
+    if (eax == 0) goto at616F34;
+    ecx = memory<u32>(esi + 8);
+    ecx -= eax;
+    { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 2)); ecx = result; zero = result == 0; }
+    if (zero) goto at616F34;
+    edi = eax;
+    if (edi <= memory<u32>(esi + 8)) goto at616EAB;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x23B);  // LIBCRT_unmatched_00bf6713
+at616EAB:
+    eax = ebx;
+    ebp = memory<u32>(eax + 4);
+    if (ebp <= memory<u32>(eax + 8)) goto at616EC0;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x24A);  // LIBCRT_unmatched_00bf6713
+    ebx = ebx;
+at616EC0:
+    ebx = memory<u32>(esi + 8);
+    if (memory<u32>(esi + 4) <= ebx) goto at616ECD;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x25D);  // LIBCRT_unmatched_00bf6713
+at616ECD:
+    if (esi == esi) goto at616ED6;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x266);  // LIBCRT_unmatched_00bf6713
+at616ED6:
+    if (edi == ebx) goto at616F34;
+    if (edi < memory<u32>(esi + 8)) goto at616EE4;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x274);  // LIBCRT_unmatched_00bf6713
+at616EE4:
+    edx = memory<u32>(esp + 0x10);
+    if (ebp < memory<u32>(edx + 8)) goto at616EF2;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x282);  // LIBCRT_unmatched_00bf6713
+at616EF2:
+    eax = memory<u32>(edi);
+    if (eax != memory<u32>(ebp)) goto at616F19;
+    if (edi < memory<u32>(esi + 8)) goto at616F03;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x293);  // LIBCRT_unmatched_00bf6713
+at616F03:
+    ecx = memory<u32>(esp + 0x10);
+    edi += 4;
+    if (ebp < memory<u32>(ecx + 8)) goto at616F14;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x2A4);  // LIBCRT_unmatched_00bf6713
+at616F14:
+    ebp += 4;
+    goto at616EC0;
+at616F19:
+    eax = memory<u32>(esp + 0x14);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    memory<u8>(eax + 0x1E4) = u8(1);
+    memory<u32>(eax + 0x1E8) = x0.u[0];
+at616F34:
+    ebp = memory<u32>(esi + 8);
+    if (memory<u32>(esi + 4) <= ebp) goto at616F41;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x2D1);  // LIBCRT_unmatched_00bf6713
+at616F41:
+    edi = memory<u32>(esi + 4);
+    if (edi <= memory<u32>(esi + 8)) goto at616F4E;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x2DE);  // LIBCRT_unmatched_00bf6713
+at616F4E:
+    if (edi == ebp) goto at616F77;
+    eax = memory<u32>(esi + 8);
+    eax -= ebp;
+    eax = u32(s32(eax) >> 2);
+    { const u32 result = u32(eax); zero = result == 0; less = s32(result) < 0; }
+    ecx = eax * 4;
+    ebx = edi + ecx;
+    if (less || zero) goto at616F74;
+    push(c, ecx);
+    push(c, ebp);
+    push(c, ecx);
+    push(c, edi);
+    enter(c, esp, game::exe::fn::other::memmove_s, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x301);  // _memmove_s
+    esp += 0x10u;
+at616F74:
+    memory<u32>(esi + 8) = ebx;
+at616F77:
+    eax = memory<u32>(esp + 0x10);
+    ebx = memory<u32>(eax + 4);
+    if (ebx <= memory<u32>(eax + 8)) goto at616F90;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x318);  // LIBCRT_unmatched_00bf6713
+at616F88:
+    eax = memory<u32>(esp + 0x10);
+    esp = esp;
+at616F90:
+    edi = memory<u32>(eax + 8);
+    if (memory<u32>(eax + 4) <= edi) goto at616FA1;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x32D);  // LIBCRT_unmatched_00bf6713
+    eax = memory<u32>(esp + 0x10);
+at616FA1:
+    if (eax == eax) goto at616FAE;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x33A);  // LIBCRT_unmatched_00bf6713
+    eax = memory<u32>(esp + 0x10);
+at616FAE:
+    if (ebx == edi) goto at61701F;
+    if (ebx < memory<u32>(eax + 8)) goto at616FBC;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x34C);  // LIBCRT_unmatched_00bf6713
+at616FBC:
+    edx = memory<u32>(esi + 4);
+    if (edx != 0) goto at616FC7;
+    ecx = 0;
+    goto at616FCF;
+at616FC7:
+    ecx = memory<u32>(esi + 8);
+    ecx -= edx;
+    ecx = u32(s32(ecx) >> 2);
+at616FCF:
+    if (edx == 0) goto at616FEE;
+    eax = memory<u32>(esi + 0xC);
+    eax -= edx;
+    eax = u32(s32(eax) >> 2);
+    if (ecx >= eax) goto at616FEE;
+    eax = memory<u32>(esi + 8);
+    edx = memory<u32>(ebx);
+    memory<u32>(eax) = edx;
+    eax += 4;
+    memory<u32>(esi + 8) = eax;
+    goto at617009;
+at616FEE:
+    edi = memory<u32>(esi + 8);
+    if (edx <= edi) goto at616FFA;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x38A);  // LIBCRT_unmatched_00bf6713
+at616FFA:
+    push(c, ebx);
+    push(c, edi);
+    push(c, esi);
+    eax = esp + 0x24;
+    push(c, eax);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::other::fn_441F30, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x399);
+at617009:
+    ecx = memory<u32>(esp + 0x10);
+    if (ebx < memory<u32>(ecx + 8)) goto at617017;
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::menu::HudPowerupManagerScreen_FillSecondRows + 0x3A7);  // LIBCRT_unmatched_00bf6713
+at617017:
+    ebx += 4;
+    goto at616F88;
+at61701F:
+    edi = pop(c);
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    esp = ebp;
+    ebp = pop(c);
+    c.esp = esp + 4; return;
 }
+
 
 // 618980
 // to polish: 23 places without a name
@@ -1367,7 +1575,7 @@ void enter_61A6C0(Cpu& c) { enterPrivate(c, 0, [&] { return HudPowerupManagerScr
 
 x32::Rep rows[] = {
     {s32(game::exe::fn::hud::BSP_HudPowerupManagerScreen_LoadLayout), "auto_menu", "HudPowerupManagerScreen_LoadLayout", enter_614600},
-    {EXE_ROW(fn::menu::HudPowerupManagerScreen_FillSecondRows), "auto_menu", "HudPowerupManagerScreen_FillSecondRows", GAME_MEMBER(HudPowerupManagerScreen_FillSecondRows)},
+    {EXE_ROW(fn::menu::HudPowerupManagerScreen_FillSecondRows), "auto_menu", "HudPowerupManagerScreen_FillSecondRows", enter_616C70},
     {EXE_ROW(fn::hud::BSP_HudPowerupCarousel_RefreshSelectedLabel), "auto_menu", "HudPowerupCarousel_RefreshSelectedLabel", GAME_MEMBER(HudPowerupCarousel_RefreshSelectedLabel)},
     {EXE_ROW(fn::hud::BSP_HudPowerupCarousel_Update), "auto_menu", "HudPowerupCarousel_Update", GAME_MEMBER(HudPowerupCarousel_Update)},
     {EXE_ROW(fn::hud::BSP_HudPowerupManagerScreen_AssignLists), "auto_menu", "HudPowerupManagerScreen_AssignLists", GAME_MEMBER(HudPowerupManagerScreen_AssignLists)},

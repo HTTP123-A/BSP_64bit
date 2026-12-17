@@ -1,0 +1,10 @@
+// 6B9F70
+// to polish: 3 places without a name
+String* AwardTable_CopyRecordBuffer14(AwardTable* self, String* string, s32 arg2) {
+    String* string2 = pointer<String>(exe::AwardTable_FindRecord(advance(self, 16), arg2) + 20);
+    string->length = 0;
+    string->characters.address = 0;
+    string->assign(*string2);
+    return string;
+}
+

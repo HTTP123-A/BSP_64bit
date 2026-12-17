@@ -154,14 +154,13 @@ bool hitFromTo(HeightTree* tree, const Vec3* from, const Vec3* to, Vec3* hit) { 
 
 // ---- the same for places in the world
 bool hitGround(HeightField* f, const Vec3* from, const Vec3* to, Vec3* hit) {
-    auto* node = callVirtual<SceneNode*>(f, kNode);
-    const Pose toNode = call<Matrix*>(::game::exe::fn::physics::matrixToPart, node)->pose();
-    const Vec3 start = toNode.toWorld(*from), end = toNode.toWorld(*to), corner{f->startX, 0, f->startZ};
+    const auto toNode = [f] { return call<Matrix*>(::game::exe::fn::physics::matrixToPart, callVirtual<SceneNode*>(f, kNode))->pose(); };   // ADA247 / ADA267: asked again for each point
+    const Vec3 start = toNode().toWorld(*from), end = toNode().toWorld(*to), corner{f->startX, 0, f->startZ};
     if (std::fabs(start.x - end.x) < kLeastSlope && std::fabs(start.z - end.z) < kLeastSlope) return callRegisters<bool>(::game::exe::fn::scene::hitUpright, f, from, {to, hit});
     const Vec3 treeStart = start - corner, treeEnd = end - corner;
     Vec3 found;
     if (!hitFromTo(&f->tree, &treeStart, &treeEnd, &found)) return false;
-    *hit = worldOf(node).pose().toWorld(found + corner);
+    *hit = worldOf(callVirtual<SceneNode*>(f, kNode)).pose().toWorld(found + corner);    // ADA377: the node is asked again after the hit
     return true;
 }
 

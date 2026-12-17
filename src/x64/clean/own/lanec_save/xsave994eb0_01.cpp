@@ -184,11 +184,6 @@ s32 BotTaskCloseToShip_GetTypeId() {
     return 3;
 }
 
-// 9A28A0
-s32 Closetoship_GetTypeName() {
-    return kText_closetoship;
-}
-
 // 9A28C0
 bool BotTaskCloseToShip_VSlot30_ReturnTrue() {
     return true;
@@ -256,7 +251,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::ai::BSP_Bot_LeadPointOnTarget), "lanec_save", "Bot_LeadPointOnTarget", enter_99C3C0},
     {s32(game::exe::fn::shared::fn_9A2710), "lanec_save", "sub_9A2710", enter_9A2710},
     {EXE_ROW(fn::save::BotTaskCloseToShip_GetTypeId), "lanec_save", "BotTaskCloseToShip_GetTypeId", GAME_STDCALL(BotTaskCloseToShip_GetTypeId)},
-    {EXE_ROW(fn::save::Closetoship_GetTypeName), "lanec_save", "Closetoship_GetTypeName", GAME_STDCALL(Closetoship_GetTypeName)},
     {EXE_ROW(fn::save::BotTaskCloseToShip_VSlot30_ReturnTrue), "lanec_save", "BotTaskCloseToShip_VSlot30_ReturnTrue", GAME_STDCALL(BotTaskCloseToShip_VSlot30_ReturnTrue)},
     {EXE_ROW(fn::ships::BSP_BotTaskCloseToShip_SetState), "lanec_save", "BotTaskCloseToShip_SetState", GAME_MEMBER(BotTaskCloseToShip_SetState)},
     {EXE_ROW(fn::save::BotTaskCloseToShip_GetTargetPoint), "lanec_save", "BotTaskCloseToShip_GetTargetPoint", GAME_MEMBER(BotTaskCloseToShip_GetTargetPoint)},

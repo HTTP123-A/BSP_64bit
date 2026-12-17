@@ -1,5 +1,6 @@
 // passes.cpp - a pass of a material: the states of the graphics card it wants, its shaders and textures; shaders and questions about hidden things.
 #include "render_calls.h"
+#include "own/shared/handles.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
@@ -17,8 +18,15 @@ template <class T> bool hasSameStates(const States<T>* self, const States<T>* ot
     if (self->values.count != other->values.count) return false;
     return std::all_of(self->values.begin(), self->values.end(), [&](const T& mine) { return std::any_of(other->values.begin(), other->values.end(), [&](const T& its) { return isSame(mine, its); }); });
 }
+// B41BD0: the lists of plain values end as resize(0) (a capacity below 0 first takes a block of one) and the free of the block; the elements
+// are not touched and the fields keep their words
+template <class T> void destroyArray(Array<T>* self) {
+    if (self->capacity < 0) self->reserve(0);
+    self->count = 0;
+    release(self->items.get());
+}
 template <class T> void destructStates(States<T>* self) {
-    self->values.destroy();
+    destroyArray(&self->values);
     call(::game::exe::fn::counted::end, self);
 }
 template <class T> States<T>* newStates(u32 table) {
@@ -26,7 +34,6 @@ template <class T> States<T>* newStates(u32 table) {
     *states = {{table, 1}, {}};
     return states;
 }
-template <class T> void destroyArray(Array<T>* self) { self->destroy(); }
 template <class T> Array<T>* copyArray(Array<T>* self, const Array<T>* from) {
     if (self->capacity < 0) self->reserve(0);                              // as B41CE0: resize(0) first makes room when the capacity is below 0 (the old elements move)
     self->count = 0;
@@ -34,7 +41,19 @@ template <class T> Array<T>* copyArray(Array<T>* self, const Array<T>* from) {
     for (const T& value : *from) self->append(value);
     return self;
 }
+// the third kind of list (pairs of a state and a value) has its own growth: at least 10 places when made, its resize zeroes new places
 void reservePairs(Array<StateValue>* self, s32 count) { self->reserve(std::max(count, 10)); }
+Array<StateValue>* copyPairs(Array<StateValue>* self, const Array<StateValue>* from) {
+    self->resize(0);                                                      // B41E80 -> B40E00: room when the capacity is below 0; places below a count under 0 are zeroed
+    self->reserve(from->count);
+    for (s32 i = 0; i < from->count; ++i) self->append(from->items[i]);
+    return self;
+}
+void destroyPairs(Array<StateValue>* self) {                              // B41F40: as destroyArray, the room of a capacity below 0 by reservePairs
+    if (self->capacity < 0) reservePairs(self, 0);
+    self->count = 0;
+    release(self->items.get());
+}
 void addOnce(Array<StateValue>* self, u32 state, u32 value) {            // as B567B0: by index while below the count (unsigned), 32-bit places
     constexpr s32 kMore = 5;
     for (u32 i = 0, count = static_cast<u32>(self->count); i < count; ++i) {
@@ -64,9 +83,16 @@ enum State : u32 {                                                        // as 
 };
 enum SamplerState : u32 { kWrapU = 1, kWrapV = 2, kLarger = 5, kSmaller = 6, kSteps = 7, kStepBias = 8 };
 
-void setState(Pass* self, u32 state, u32 value) {
-    for (StateValue& known : self->states->values) if (known.state == state) { known.value = value; return; }
-    self->states->values.append({state, value});
+void setState(Pass* self, u32 state, u32 value) {                         // B5EC40: until the index equals the count; a known one is written when it changes
+    auto& values = self->states->values;
+    const s32 count = values.count;
+    if (count != 0) for (s32 i = 0; i != count; ++i) {
+        StateValue& known = values[i];
+        if (known.state != state) continue;
+        if (known.value != value) known = {state, value};
+        return;
+    }
+    values.append({state, value});
 }
 void setSamplerState(Pass* self, u32 sampler, u32 state, u32 value) {
     auto& values = self->samplers->values;                                // as B5ED60: until the index equals the count; a new one by the array's own growth
@@ -79,8 +105,19 @@ void setSamplerState(Pass* self, u32 sampler, u32 state, u32 value) {
     if (SamplerValue* to = values.place(values.count)) *to = {sampler, state, value};
     ++values.count;
 }
-template <class T> bool removeFirst(Array<T>& all, u32 key) {             // the first word of each element is its key
-    for (s32 i = 0; i < all.count; ++i) if (*reinterpret_cast<const u32*>(&all[i]) == key) { all.removeUnordered(i); return true; }
+// B5EE00 / B5EFF0: the first element with that key (its first word) takes the value of the last one, then the array is resized to one
+// less (which may first take a larger block, if the count was above the room). The search runs until the index equals the count.
+template <class T> bool removeFirst(Array<T>& all, u32 key) {
+    const s32 count = all.count;
+    if (count == 0) return false;
+    for (s32 i = 0; i != count; ++i) {
+        if (*reinterpret_cast<const u32*>(&all[i]) != key) continue;
+        if (count - 1 != i) all[i] = all[count - 1];
+        const s32 wanted = all.count - 1;                                 // the game's inline resize: no lower bound at 0
+        if (wanted > all.capacity) all.reserve(wanted);
+        all.count = wanted;
+        return true;
+    }
     return false;
 }
 void removeState(Pass* self, u32 state) { removeFirst(self->states->values, state); }
@@ -115,9 +152,13 @@ void destructBinding(Binding* self) {
     self->name.destroy();
 }
 void addBinding(Pass* self, u32 unknown0, CountedObject* unknown4, const String* name) {
-    auto* binding = static_cast<Binding*>(allocate(sizeof(Binding)));
-    constructBinding(binding, unknown0, unknown4, name);
-    setRef(self->bindings[self->bindingCount++], binding);
+    auto* memory = static_cast<Binding*>(allocate(sizeof(Binding)));
+    Binding* binding = memory ? constructBinding(memory, unknown0, unknown4, name) : nullptr;
+    // B44CF0: the place first (by 32-bit address: a count of 4 or more writes past the four places, even over the count), then the count
+    Ref<Ref<Binding>> place;
+    place.address = addressOf(&self->bindings[0]) + self->bindingCount * 4u;
+    setRef(*place.get(), binding);
+    ++self->bindingCount;
 }
 Pass* constructPassBase(Pass* self) {
     constexpr u32 kSamplers = 16, kAlphaToCoverage = 0x304D3241; // the last: "A2M0", understood by one maker's cards
@@ -141,10 +182,10 @@ void destructPassBase(Pass* self) {
     self->states.set(nullptr);
     clearAll(self->samplers, self->thirds);
     clearAll(self->vertexShader, self->pixelShader);
-    self->moreSamplers.destroy();
-    self->moreThirds.destroy();
-    self->moreStates.destroy();
-    self->textures.destroy();
+    destroyArray(&self->moreSamplers);                                    // B5F510: the lists of values end without touching their places,
+    destroyArray(&self->moreThirds);
+    destroyArray(&self->moreStates);
+    self->textures.destroy();                                             // the textures by resize(0) (which zeroes places below a count under 0)
     call(::game::exe::fn::counted::end, self);
 }
 Pass* constructPass(Pass* self) {
@@ -203,53 +244,81 @@ template <int MAKE> void makeAgain(Shader* self) {
     release(self->code.get());
     self->code.address = 0;
 }
-template <u32 TABLE, u32 FORGET> void destructShader(Shader* self) {
+template <u32 TABLE, u32 FORGET, bool SUPPORT_FIRST> void destructShader(Shader* self) {   // the pixel shader asks for the resource support before it is forgotten (B5F43B), the vertex shader after (B5F4C7)
+    constexpr bool kSupportFirst = SUPPORT_FIRST;
+    const auto support = [] { call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0); };
     self->table = TABLE;
+    if (kSupportFirst) support();
     call(FORGET, renderer(), {self});
+    if (!kSupportFirst) support();
     letGoOfCard(self->made);
     call(::game::exe::fn::counted::end, self);
 }
 
 // ---- how many points of a thing were seen
+// The query's state lives in a 64-bit owner (shared/handles.h), found by the query's address; the game object keeps only its
+// class table and users. The words at +8..+13h are no longer written: tools/faultsim/gate/moved_fields.tsv tells the judge.
+// Whatever the card writes for us goes to a word on the stack first (the stack is below 4 GB, the owner is not).
 enum QueryState : u32 { kAsked = 0, kNew = 1, kAnswered = 2 };
-struct Query : CountedObject { u32 state, seen; Ref<void> made; };
+struct Query : CountedObject { u32 oldState, oldSeen; Ref<void> oldMade; };   // the layout the exe used: read once, to adopt a query made before us
+static_assert(offsetof(Query, oldState) == 0x8 && offsetof(Query, oldSeen) == 0xC && offsetof(Query, oldMade) == 0x10);
+struct QueryOwner { QueryState state = kNew; u32 seen = 0; Ref<void> made{}; };
+Owners<QueryOwner>& queries() { static Owners<QueryOwner> owners; return owners; }
+QueryOwner& ownerOf(Query* self) {
+    return *queries().adopt(addressOf(self), [self](QueryOwner& o) { o = {static_cast<QueryState>(self->oldState), self->oldSeen, self->oldMade}; });
+}
 namespace query { constexpr int kMake = 118, kIssue = 6, kGetData = 7, kForget = 10; constexpr u32 kOcclusion = 9, kEnd = 1, kBegin = 2; }
-void makeQuery(Query* self) { tell(graphicsCard(), query::kMake, query::kOcclusion, &self->made); }
+void makeQuery(Query* self) {
+    Ref<void> made{};
+    tell(graphicsCard(), query::kMake, query::kOcclusion, &made);
+    ownerOf(self).made = made;
+}
 Query* constructQuery(Query* self) {
-    *self = {{::game::exe::vtable::RenderQuery, 1}, kNew, 0, {}};
+    self->table = ::game::exe::vtable::RenderQuery;
+    self->users = 1;
+    queries().make(addressOf(self));
     makeQuery(self);
     return self;
 }
 void destructQuery(Query* self) {
     self->table = ::game::exe::vtable::RenderQuery;
-    letGoOfCard(self->made);
+    letGoOfCard(ownerOf(self).made);
     callVirtual(renderer(), query::kForget, {self});
     self->table = ::game::exe::vtable::QueryBase;
+    queries().drop(addressOf(self));
     call(::game::exe::fn::counted::end, self);
 }
-void loseQuery(Query* self) { letGoOfCard(self->made); }
-bool beginQuery(Query* self) { return self->state == kAsked || !self->made || tell(self->made, query::kIssue, query::kBegin) == 0; }
+void loseQuery(Query* self) { letGoOfCard(ownerOf(self).made); }
+bool beginQuery(Query* self) {
+    const QueryOwner& o = ownerOf(self);
+    return o.state == kAsked || !o.made || tell(o.made, query::kIssue, query::kBegin) == 0;
+}
 bool endQuery(Query* self) {
-    if (!self->made || self->state == kAsked) return true;
-    const u32 result = tell(self->made, query::kIssue, query::kEnd);
-    self->state = result != 0;
+    QueryOwner& o = ownerOf(self);
+    if (!o.made || o.state == kAsked) return true;
+    const u32 result = tell(o.made, query::kIssue, query::kEnd);
+    o.state = static_cast<QueryState>(result != 0);
     return result == 0;
 }
 bool askQuery(Query* self) {
     constexpr u32 kFlush = 1;
-    if (!self->made) return true;
-    if (tell(self->made, query::kGetData, &self->seen, 4u, kFlush) != 0) return false;
-    self->state = kAnswered;
+    QueryOwner& o = ownerOf(self);
+    if (!o.made) return true;
+    u32 seen = o.seen;
+    if (tell(o.made, query::kGetData, &seen, 4u, kFlush) != 0) return false;
+    o.seen = seen;
+    o.state = kAnswered;
     return true;
 }
+u32 seenOf(Query* self) { return ownerOf(self).seen; }                     // the points seen at the last answer
 
 x32::Rep rows[] = {
     {0xB41BD0, "render_passes", "destroyStateArray", GAME_MEMBER(destroyArray<StateValue>)},
     {0xB41CA0, "render_passes", "destroySamplerArray", GAME_MEMBER(destroyArray<SamplerValue>)},
-    {0xB41F40, "render_passes", "destroyPairArray", GAME_MEMBER(destroyArray<StateValue>)},
+    {0xB41F40, "render_passes", "destroyPairArray", GAME_MEMBER(destroyPairs)},
     {0xB41C10, "render_passes", "copyStateArray", GAME_MEMBER(copyArray<StateValue>)},
     {0xB41CE0, "render_passes", "copySamplerArray", GAME_MEMBER(copyArray<SamplerValue>)},
-    {0xB41E80, "render_passes", "copyPairArray", GAME_MEMBER(copyArray<StateValue>)},
+    {0xB41E80, "render_passes", "copyPairArray", GAME_MEMBER(copyPairs)},
     {0xB40CF0, "render_passes", "reservePairs", GAME_MEMBER(reservePairs)},
     {0xB567B0, "render_passes", "addOnce", GAME_MEMBER(addOnce)},
     {0xB420C0, "render_passes", "destructStates", GAME_MEMBER(destructStates<StateValue>)},
@@ -277,8 +346,8 @@ x32::Rep rows[] = {
     {0xB5E750, "render_shaders", "keepPixelCode", GAME_MEMBER(keepCode)},
     {0xB5E890, "render_shaders", "makePixelAgain", GAME_MEMBER(makeAgain<106>)},
     {0xB5E8E0, "render_shaders", "makeVertexAgain", GAME_MEMBER(makeAgain<91>)},
-    {0xB5F410, "render_shaders", "destructPixel", GAME_MEMBER((destructShader<0xD62A60, 0xB268C0>))},
-    {0xB5F490, "render_shaders", "destructVertex", GAME_MEMBER((destructShader<0xD62A70, 0xB268A0>))},
+    {0xB5F410, "render_shaders", "destructPixel", GAME_MEMBER((destructShader<0xD62A60, 0xB268C0, true>))},
+    {0xB5F490, "render_shaders", "destructVertex", GAME_MEMBER((destructShader<0xD62A70, 0xB268A0, false>))},
     {0xB5FE90, "render_queries", "constructQuery", GAME_MEMBER(constructQuery)},
     {0xB5FDA0, "render_queries", "destructQuery", GAME_MEMBER(destructQuery)},
     {0xB5FE20, "render_queries", "loseQuery", GAME_MEMBER(loseQuery)},
@@ -286,6 +355,7 @@ x32::Rep rows[] = {
     {0xB5FC30, "render_queries", "beginQuery", GAME_MEMBER(beginQuery)},
     {0xB5FC60, "render_queries", "endQuery", GAME_MEMBER(endQuery)},
     {0xB5FCA0, "render_queries", "askQuery", GAME_MEMBER(askQuery)},
+    {0xB5FCE0, "render_queries", "seenOf", GAME_MEMBER(seenOf)},
 };
 extern "C" const x32::Fn k3a_00B5EFF0 = GAME_MEMBER(removeSampler); extern "C" void k3_00B5EFF0(x32::Cpu& c) { k3a_00B5EFF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B40CF0 = GAME_MEMBER(reservePairs); extern "C" void k3_00B40CF0(x32::Cpu& c) { k3a_00B40CF0(c); }   // K3 direct target
@@ -304,6 +374,6 @@ const bool installed = install(rows);
 }  // namespace game::render
 extern "C" const x32::Fn k3a_00B41C10 = &x32::FnT<decltype(&::game::render::copyArray<game::render::StateValue>)>::adapt<x32::CC_THISCALL, &::game::render::copyArray<game::render::StateValue>>; extern "C" void k3_00B41C10(x32::Cpu& c) { k3a_00B41C10(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B41CE0 = &x32::FnT<decltype(&::game::render::copyArray<game::render::SamplerValue>)>::adapt<x32::CC_THISCALL, &::game::render::copyArray<game::render::SamplerValue>>; extern "C" void k3_00B41CE0(x32::Cpu& c) { k3a_00B41CE0(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00B41E80 = &x32::FnT<decltype(&::game::render::copyArray<game::render::StateValue>)>::adapt<x32::CC_THISCALL, &::game::render::copyArray<game::render::StateValue>>; extern "C" void k3_00B41E80(x32::Cpu& c) { k3a_00B41E80(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B41E80 = GAME_MEMBER(::game::render::copyPairs); extern "C" void k3_00B41E80(x32::Cpu& c) { k3a_00B41E80(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B5E890 = &x32::FnT<decltype(&::game::render::makeAgain<106>)>::adapt<x32::CC_THISCALL, &::game::render::makeAgain<106>>; extern "C" void k3_00B5E890(x32::Cpu& c) { k3a_00B5E890(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00B5E8E0 = &x32::FnT<decltype(&::game::render::makeAgain<91>)>::adapt<x32::CC_THISCALL, &::game::render::makeAgain<91>>; extern "C" void k3_00B5E8E0(x32::Cpu& c) { k3a_00B5E8E0(c); }   // K3 direct target (batch 6: adapter of this module)

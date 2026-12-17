@@ -60,11 +60,33 @@ at122F742:
 }
 
 // B66C60
-void LuaStateOwner_ExecuteString(LuaStateOwner* self, Object_2* object) {
-    s32 value_4 = object->field_4;
-    if (value_4 == 0) value_4 = game::exe::var::data::data_108FF2C;
-    const s32 result = exe::function_A6A190(self->state, value_4);
-    if (result == 0) exe::function_A680E0(self->state, 0, -1, result);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_B66C60(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    eax = arg1;
+    eax = memory<u32>(eax + 4);
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = esi;
+    esi = ecx;
+    if (!zero) goto atB66C73;
+    eax = game::exe::var::data::data_108FF2C;
+atB66C73:
+    ecx = memory<u32>(esi + 4);
+    edx = eax;
+    enter(c, entry - 4, game::exe::fn::other::fn_A6A190, game::exe::fn::script::BSP_LuaStateOwner_ExecuteString + 0x1D);
+    if (eax != 0) goto atB66C8E;
+    ecx = memory<u32>(esi + 4);
+    word8 = eax;
+    wordC = 0xFFFFFFFFu;
+    edx = 0;
+    enter(c, entry - 0xC, game::exe::fn::other::fn_A680E0, game::exe::fn::script::BSP_LuaStateOwner_ExecuteString + 0x2E);
+atB66C8E:
+    esi = word4;
+    c.esp = entry + 8; return;
 }
 
 // B66CA0
@@ -202,7 +224,7 @@ atB66DD4:
 
 x32::Rep rows[] = {
     {s32(game::exe::fn::mission::constructScripts), "auto_script", "LuaStateOwner_Construct", enter_B66BD0},
-    {EXE_ROW(fn::script::BSP_LuaStateOwner_ExecuteString), "auto_script", "LuaStateOwner_ExecuteString", GAME_MEMBER(LuaStateOwner_ExecuteString)},
+    {EXE_ROW(fn::script::BSP_LuaStateOwner_ExecuteString), "auto_script", "LuaStateOwner_ExecuteString", enter_B66C60},
     {s32(game::exe::fn::models::BSP_LuaStateOwner_LoadAndCallChunk), "auto_script", "LuaStateOwner_LoadAndCallChunk", enter_B66CA0},
 };
 const bool installed = install(rows);

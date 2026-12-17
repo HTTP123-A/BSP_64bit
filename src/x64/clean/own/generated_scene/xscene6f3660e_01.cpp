@@ -1,6 +1,7 @@
 // xscene6f3660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene6f3660e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene6f3660e {
@@ -239,31 +240,108 @@ Vec3* CommandBuilding_NearestPadStandoffPoint(CommandBuilding* self, AvoidZoneMa
 }
 
 // 6F4A00
-// to polish: 2 places without a name
-bool CommandBuilding_AnyGarrisonOfKindInferiorFailure(CommandBuilding* self, s32 arg1) {
-    const s32 value_77C = self->field_77C;
-    struct { Object_28 part; u8 rest[4]; } local_{};
-    Object_28& local = local_.part;
-    part<s32>(local.items_3, 1) = 0;
-    if (value_77C > 0) {
-        s32 value = 0;
-        s32 value2{};
-        s32 value_77C2{};
-        do {
-            Observer* observer = pointer<Observer>(at<s32>(self->field_778, value + 20));
-            if (observer && callVirtual<bool>(observer, 23, {arg1})) {
-                local.field_8.construct(pointer<char>(kText_InferiorFailure));
-                callVirtual(observer, 102, {&local.field_8, 0, as<Object_29>(local.items_3)});
-                local.field_8.destroy();
-                if (s32(local.items_3[0]) != 0) return true;
-            }
-            value2 = part<s32>(local.items_3, 1) + 1;
-            value += 100;
-            value_77C2 = self->field_77C;
-            part<s32>(local.items_3, 1) = value2;
-        } while (value2 < value_77C2);
-    }
-    return false;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_6F4A00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    bool zero = false, less = false;
+    push(c, ebp);
+    ebp = esp;
+    esp &= 0xFFFFFFF8u;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::hasFailedPart);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x18u;
+    push(c, ebx);
+    push(c, esi);
+    push(c, edi);
+    ebx = 0;
+    edi = ecx;
+    { const u32 left = memory<u32>(edi + 0x77C), right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
+    memory<u32>(esp + 0x14) = ebx;
+    if (less || zero) goto at6F4AF9;
+at6F4A35:
+    eax = memory<u32>(edi + 0x778);
+    esi = memory<u32>(ebx + eax + 0x14);
+    if (esi == 0) goto at6F4ADF;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(ebp + 8);
+    edx = memory<u32>(edx + 0x5C);
+    push(c, eax);
+    ecx = esi;
+    enter(c, esp, edx, game::exe::fn::units::hasFailedPart + 0x54);
+    if (u8(eax) == 0) goto at6F4ADF;
+    eax = 0;
+    push(c, 1);
+    push(c, 0xFu);
+    ecx = esp + 0x20;
+    memory<u32>(esp + 0x20) = eax;
+    memory<u32>(esp + 0x24) = eax;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::units::hasFailedPart + 0x73);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x1C);
+    if (eax == 0) goto at6F4A91;
+    ecx = memory<u32>(esp + 0x18);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::InferiorFailure);  // "InferiorFailure"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::units::hasFailedPart + 0x8E);  // _memcpy
+    esp += 0xCu;
+at6F4A91:
+    edx = memory<u32>(esi);
+    edx = memory<u32>(edx + 0x198);
+    eax = esp + 0x13;
+    push(c, eax);
+    push(c, 0);
+    ecx = esp + 0x20;
+    push(c, ecx);
+    ecx = esi;
+    memory<u32>(esp + 0x38) = 0;
+    enter(c, esp, edx, game::exe::fn::units::hasFailedPart + 0xB1);
+    ecx = memory<u32>(esp + 0x1C);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    memory<u32>(esp + 0x2C) = 0xFFFFFFFFu;
+    if (zero) goto at6F4AD8;
+    eax = memory<u32>(esp + 0x18);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::units::hasFailedPart + 0xD1);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::units::hasFailedPart + 0xD8);  // SizedStoragePool_ReturnBlock
+at6F4AD8:
+    if (memory<u8>(esp + 0x13) != 0) goto at6F4B0F;
+at6F4ADF:
+    eax = memory<u32>(esp + 0x14);
+    eax += 1;
+    ebx += 0x64u;
+    { const u32 left = eax, right = memory<u32>(edi + 0x77C), result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    memory<u32>(esp + 0x14) = eax;
+    if (less) goto at6F4A35;
+at6F4AF9:
+    setLow(eax, 0);
+    ecx = memory<u32>(esp + 0x24);
+    memory<u32>(x32::g_fs) = ecx;
+    edi = pop(c);
+    esi = pop(c);
+    ebx = pop(c);
+    esp = ebp;
+    ebp = pop(c);
+    c.esp = esp + 8; return;
+at6F4B0F:
+    ecx = memory<u32>(esp + 0x24);
+    edi = pop(c);
+    esi = pop(c);
+    setLow(eax, 1);
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = pop(c);
+    esp = ebp;
+    ebp = pop(c);
+    c.esp = esp + 8; return;
 }
 
 // 6F4B30
@@ -317,13 +395,33 @@ void GarrisonVector_Resize(GarrisonVector* self, s32 arg1) {
 }
 
 // 6F4CC0
-Object_13* CommandBuilding_Update(CommandBuilding* self, float x1) {
-    exe::LandFort_FrameUpdate(self, x1);
-    auto* object_13 = g_E188A8.get();
-    if (object_13->field_19C4 != 0) return object_13;
-    auto* singleton = exe::DebugFeatureOwner_GetSingleton(0);
-    return singleton;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_6F4CC0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word18 = memory<u32>(entry - 0x18);
+    eax = memory<u32>(x32::g_fs);
+    fpu.push(part<float>(arg1, 0));
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::CommandBuilding_Update;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word18 = ecx;
+    part<float>(word18, 0) = float(fpu.pop());
+    enter(c, entry - 0x18, game::exe::fn::app::BSP_LandFort_FrameUpdate, game::exe::fn::scene::CommandBuilding_Update + 0x25);  // LandFort_FrameUpdate
+    eax = memory<u32>(game::exe::var::theGame);
+    if (memory<u8>(eax + 0x19C4) != 0) goto at6F4CFE;
+    enter(c, entry - 0x14, game::exe::fn::app::BSP_DebugFeatureOwner_GetSingleton, game::exe::fn::scene::CommandBuilding_Update + 0x38);  // DebugFeatureOwner_GetSingleton
+    if (memory<u8>(eax + 0x2C) == 0) goto at6F4CFE;
+at6F4CFE:
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 8; return;
 }
+
 
 // 6F4D10
 // to polish: 65 places without a name, block left with break, long
@@ -599,10 +697,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_CommandBuilding_AddGarrisonParatrooper), "auto_scene", "CommandBuilding_AddGarrisonParatrooper", GAME_MEMBER(CommandBuilding_AddGarrisonParatrooper)},
     {EXE_ROW(fn::scene::CommandBuilding_AnyPadOccupied), "auto_scene", "CommandBuilding_AnyPadOccupied", GAME_MEMBER(CommandBuilding_AnyPadOccupied)},
     {s32(game::exe::fn::other::BSP_CommandBuilding_NearestPadStandoffPoint), "auto_scene", "CommandBuilding_NearestPadStandoffPoint", enter_6F3AF0},
-    {EXE_ROW(fn::units::hasFailedPart), "auto_scene", "CommandBuilding_AnyGarrisonOfKindInferiorFailure", GAME_MEMBER(CommandBuilding_AnyGarrisonOfKindInferiorFailure)},
+    {EXE_ROW(fn::units::hasFailedPart), "auto_scene", "CommandBuilding_AnyGarrisonOfKindInferiorFailure", enter_6F4A00},
     {EXE_ROW(fn::other::BSP_GarrisonVector_PushBack), "auto_scene", "GarrisonVector_PushBack", GAME_MEMBER(GarrisonVector_PushBack)},
     {EXE_ROW(fn::garrisonVector::resize), "auto_scene", "GarrisonVector_Resize", GAME_MEMBER(GarrisonVector_Resize)},
-    {EXE_ROW(fn::scene::CommandBuilding_Update), "auto_scene", "CommandBuilding_Update", GAME_MEMBER(CommandBuilding_Update)},
+    {EXE_ROW(fn::scene::CommandBuilding_Update), "auto_scene", "CommandBuilding_Update", enter_6F4CC0},
     {EXE_ROW(fn::other::BSP_CommandBuilding_HandleMessageD3), "auto_scene", "CommandBuilding_HandleMessageD3", GAME_MEMBER(CommandBuilding_HandleMessageD3)},
     {EXE_ROW(fn::scene::CommandBuilding_HandleMessage), "auto_scene", "CommandBuilding_HandleMessage", GAME_MEMBER(CommandBuilding_HandleMessage)},
     {EXE_ROW(fn::other::BSP_CommandBuilding_Construct), "auto_scene", "CommandBuilding_Construct", GAME_MEMBER(CommandBuilding_Construct)},

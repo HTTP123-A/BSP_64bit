@@ -32,11 +32,6 @@ s32 ShipUnit_IsAliveAndActive_vt124(DummyTargetVehicle* self) {
     return 0;
 }
 
-// 6D1F20
-void UnitTick_NoOpFloat(u32) {
-
-}
-
 // 6D1F80
 bool function_6D1F80(u32) {
     return false;
@@ -257,7 +252,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::unit_false_hook), "lanec_shared", "unit_false_hook", GAME_STDCALL(unit_false_hook)},
     {EXE_ROW(fn::shared::Unit_VSlot1D4_ReturnZero), "lanec_shared", "Unit_VSlot1D4_ReturnZero", GAME_STDCALL(Unit_VSlot1D4_ReturnZero)},
     {EXE_ROW(fn::shared::ShipUnit_IsAliveAndActive_vt124), "lanec_shared", "ShipUnit_IsAliveAndActive_vt124", GAME_MEMBER(ShipUnit_IsAliveAndActive_vt124)},
-    {EXE_ROW(fn::shared::UnitTick_NoOpFloat), "lanec_shared", "UnitTick_NoOpFloat", GAME_STDCALL(UnitTick_NoOpFloat)},
     {EXE_ROW(fn::shared::function_6D1F80), "lanec_shared", "function_6D1F80", GAME_STDCALL(function_6D1F80)},
     {EXE_ROW(fn::shared::Unit_VSlot1EC_Noop), "lanec_shared", "Unit_VSlot1EC_Noop", GAME_STDCALL(Unit_VSlot1EC_Noop)},
     {EXE_ROW(fn::shared::Unit_ShowsOnMinimap_True), "lanec_shared", "Unit_ShowsOnMinimap_True", GAME_STDCALL(Unit_ShowsOnMinimap_True)},

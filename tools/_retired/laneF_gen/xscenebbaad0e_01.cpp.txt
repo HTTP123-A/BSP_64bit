@@ -1,0 +1,70 @@
+// BBB890
+void MsarProvider_ReadToc(MsarProvider* self) {
+    struct { Object_10 part; u8 rest[8]; } local2_{};
+    Object_10& local2 = local2_.part;
+    exe::MsarProvider_ReadHeader(self, &local2);
+    const s32 value = local2.field_8 + 4;
+    s32 new_ = exe::operator_new(value);
+    auto* child_14 = self->field_14.get();
+    MpakCursor mpakCursor{};
+    mpakCursor.field_C = new_;
+    callVirtual(child_14, 9, {new_, value, 0});
+    Object_12* child_4 = pointer<Object_12>(new_ - 0xd64234);
+    Object_13* object = pointer<Object_13>(new_ + 4);
+    mpakCursor.field_4.address = addressOf(child_4);
+    Object_19* object2 = nullptr;
+    while (child_4->items_D64234[s32(addressOf(object2))] == s8(object2->field_D64234)) {
+        object2 = advance(object2, 1);
+        if (s32(addressOf(object2)) >= 4) break;
+        child_4 = mpakCursor.field_4.get();
+    }
+    Object_12* object3 = pointer<Object_12>(u16(u16(object->field_1 * 256) + object->field_0));
+    auto* child_0 = as<Object_14>(object->items_2);
+    Object_9 local{};
+    struct { String part; u8 rest[16]; } string_{};
+    String& string = string_.part;
+    if (s32(addressOf(object3)) > 0) {
+        mpakCursor.field_8.address = addressOf(&self->field_18);
+        mpakCursor.field_4.address = addressOf(object3);
+        u32 value2{};
+        for (;;) {
+            auto* object4 = as<Object_15>(child_0->items_2);
+            const s32 value3 = (object4->field_3 * 256 + object4->field_2) * 256;
+            const s32 value4 = (value3 + object4->field_1) * 256 + object4->field_0 + local2.field_8 + 16;
+            auto* object5 = as<Object_16>(object4->items_4);
+            const s32 value5 = (object5->field_3 * 256 + object5->field_2) * 256;
+            auto* object6 = as<Object_17>(object5->items_4);
+            const s32 value6 = (value5 + object5->field_1) * 256 + object5->field_0;
+            const s32 value7 = (object6->field_3 * 256 + object6->field_2) * 256;
+            auto* object7 = &object6->field_4;
+            const s32 value8 = (value7 + object6->field_1) * 256 + object6->field_0;
+            const s32 value_0 = object7->field_0;
+            mpakCursor.field_0.address = addressOf(advance(object7, 1));
+            value2 = (value2 & 0xFFFFFFu) | (value_0 != 0) * 0x1000000;
+            exe::MpakCursor_ReadString(&mpakCursor, &local);
+            string.length = 0;
+            string.characters.address = 0;
+            const s32 value_02 = local.field_0;
+            exe::NativeString_Resize(&string, value_02, 1);
+            if (value_02 != 0) std::memcpy(string.characters.get(), pointer<void>(local.field_4), u32(string.length));
+            at<s32>(&string, 8) = value8;
+            at<s32>(&string, 12) = value6;
+            at<u8>(&string, 16) = u8(value2 >> 24);
+            at<s32>(&string, 20) = value4;
+            exe::function_BBB7E0(mpakCursor.field_8, &string);
+            string.destroy();
+            const s32 value_4 = local.field_4;
+            if (value_4 != 0) {
+                auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+                exe::SizedStoragePool_ReturnBlock(singleton, singleton, value_4, value_02 + 1, 1);
+            }
+            auto* child_42 = mpakCursor.field_4.get();
+            mpakCursor.field_4.address = addressOf(advance(child_42, -1));
+            if (child_42 == pointer<Object_12>(0x1)) break;
+            child_0 = mpakCursor.field_0.get();
+        }
+        new_ = mpakCursor.field_C;
+    }
+    exe::free(new_);
+}
+

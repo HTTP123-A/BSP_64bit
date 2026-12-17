@@ -1,0 +1,78 @@
+// B8A200
+s32 CameraPool_CreateCamera(s32 arg1) {
+    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
+    if (!allocateStaticRawSlot) return 0;
+    return exe::Camera_Construct(allocateStaticRawSlot, arg1);
+}
+
+// BECA40
+void Platform_ResetMouseFocus_Provisional() {
+    auto* inputBackend = g_F8BBF4.get();
+    if (!inputBackend) return;
+    auto* child_4 = inputBackend->pointers.field_4.get();
+    auto* object = &inputBackend->pointers;
+    s32 value{};
+    if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+        if (object->field_8 - s32(addressOf(child_4)) >> 2 == 0) inputBackend = g_F8BBF4.get();
+        value = *object->field_4.get();
+    }
+    else {
+        value = 0;
+    }
+    exe::InputBackend_RemoveActiveDevice_Provisional(inputBackend, value);
+    exe::InputBackend_DeleteDeviceClass_Provisional(g_F8BBF4, 1);
+    callVirtual(g_F8BBF4.get(), 3 /* EnumerateNoop */);
+    exe::InputBackend_ActivateDeviceSlot_Provisional(g_F8BBF4, 1, 0);
+    auto* inputBackend2 = g_F8BBF4.get();
+    auto* child_42 = inputBackend2->pointers.field_4.get();
+    auto* object2 = &inputBackend2->pointers;
+    if (child_42) {
+        InputManager* inputManager = pointer<InputManager>(object2->field_8 - s32(addressOf(child_42)) >> 2);
+        if (inputManager) {
+            const s32 value2 = *object2->field_4.get();
+            exe::InputActions_RetargetMouseBindings_Provisional(exe::InputManager_GetSingleton(inputManager), value2);
+            return;
+        }
+    }
+    exe::InputActions_RetargetMouseBindings_Provisional(exe::InputManager_GetSingleton(0), 0);
+}
+
+// B8A200
+s32 CameraPool_CreateCamera(s32 arg1) {
+    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
+    if (!allocateStaticRawSlot) return 0;
+    return exe::Camera_Construct(allocateStaticRawSlot, arg1);
+}
+
+// BECA40
+void Platform_ResetMouseFocus_Provisional() {
+    auto* inputBackend = g_F8BBF4.get();
+    if (!inputBackend) return;
+    auto* child_4 = inputBackend->pointers.field_4.get();
+    auto* object = &inputBackend->pointers;
+    s32 value{};
+    if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+        if (object->field_8 - s32(addressOf(child_4)) >> 2 == 0) inputBackend = g_F8BBF4.get();
+        value = *object->field_4.get();
+    }
+    else {
+        value = 0;
+    }
+    exe::InputBackend_RemoveActiveDevice_Provisional(inputBackend, value);
+    exe::InputBackend_DeleteDeviceClass_Provisional(g_F8BBF4, 1);
+    callVirtual(g_F8BBF4.get(), 3 /* EnumerateNoop */);
+    exe::InputBackend_ActivateDeviceSlot_Provisional(g_F8BBF4, 1, 0);
+    auto* inputBackend2 = g_F8BBF4.get();
+    auto* child_42 = inputBackend2->pointers.field_4.get();
+    auto* object2 = &inputBackend2->pointers;
+    if (child_42) {
+        InputManager* inputManager = pointer<InputManager>(object2->field_8 - s32(addressOf(child_42)) >> 2);
+        if (inputManager) {
+            const s32 value2 = *object2->field_4.get();
+            exe::InputActions_RetargetMouseBindings_Provisional(exe::InputManager_GetSingleton(inputManager), value2);
+            return;
+        }
+    }
+    exe::InputActions_RetargetMouseBindings_Provisional(exe::InputManager_GetSingleton(0), 0);
+}
+

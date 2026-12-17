@@ -1,0 +1,9 @@
+// 7DB430
+void PlaneFlightController_LoadFromArchive(PlaneFlightController* self, Object_2* object) {
+    callVirtual(object, 4, {0, s32(game::exe::var::rdata::rdata_D06864), 5, &self->field_18});
+    callVirtual(object, 4, {0, kText_Om, 5, &self->field_24});
+    callVirtual(object, 4, {0, kText_Turbo, 3, &self->field_4});
+    exe::PlaneFlightController_RefreshBodyFrame(self);
+    exe::PlaneFlightController_BodyToWorldVelocity(self);
+}
+

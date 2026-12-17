@@ -1,0 +1,18 @@
+// 4239E0
+void TerrainGridLayer_Deserialize(TerrainGridLayer* self, Ref<Object_6>* stream) {
+    String string{};
+    callVirtual((*stream).get(), 24, {&string, 0});
+    self->halfExtent = callVirtualFloat((*stream).get(), 17, {0});
+    self->dimension = callVirtual<s32>((*stream).get(), 14, {0});
+    self->cellSize = callVirtualFloat((*stream).get(), 17, {0});
+    self->fileScalar = callVirtualFloat((*stream).get(), 17, {0});
+    self->slopeLimit = callVirtualFloat((*stream).get(), 17, {0});
+    const s32 dimension = self->dimension;
+    auto* object = &self->grid;
+    exe::STL_ByteVector_ResizeFill(object, dimension * dimension, 0);
+    auto* stream2 = (*stream).get();
+    const s32 dimension2 = self->dimension;
+    callVirtual(stream2, 9, {object->field_4, dimension2 * dimension2, 0});
+    string.destroy();
+}
+

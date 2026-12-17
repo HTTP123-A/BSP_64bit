@@ -1,6 +1,7 @@
 // xscene418140e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene418140e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene418140e {
@@ -69,21 +70,110 @@ void TerrainGridLayer_SetDimension(TerrainGridLayer* self, s32 arg1) {
 }
 
 // 4239E0
-void TerrainGridLayer_Deserialize(TerrainGridLayer* self, Ref<Object_6>* stream) {
-    String string{};
-    callVirtual((*stream).get(), 24, {&string, 0});
-    self->halfExtent = callVirtualFloat((*stream).get(), 17, {0});
-    self->dimension = callVirtual<s32>((*stream).get(), 14, {0});
-    self->cellSize = callVirtualFloat((*stream).get(), 17, {0});
-    self->fileScalar = callVirtualFloat((*stream).get(), 17, {0});
-    self->slopeLimit = callVirtualFloat((*stream).get(), 17, {0});
-    const s32 dimension = self->dimension;
-    auto* object = &self->grid;
-    exe::STL_ByteVector_ResizeFill(object, dimension * dimension, 0);
-    auto* stream2 = (*stream).get();
-    const s32 dimension2 = self->dimension;
-    callVirtual(stream2, 9, {object->field_4, dimension2 * dimension2, 0});
-    string.destroy();
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_4239E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    const Fpu fpu{c};
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::BSP_TerrainGridLayer_Deserialize);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 8;
+    push(c, ebx);
+    push(c, esi);
+    push(c, edi);
+    edi = memory<u32>(esp + 0x24);
+    esi = ecx;
+    ecx = memory<u32>(edi);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x60);
+    push(c, 0);
+    edx = esp + 0x10;
+    push(c, edx);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0x31);
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x44);
+    push(c, 0);
+    memory<u32>(esp + 0x20) = 0;
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0x44);
+    memory<float>(esi + 4) = float(fpu.pop());
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x38);
+    push(c, 0);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0x52);
+    memory<u32>(esi + 8) = eax;
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x44);
+    push(c, 0);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0x60);
+    memory<float>(esi + 0xC) = float(fpu.pop());
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x44);
+    push(c, 0);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0x6E);
+    memory<float>(esi + 0x10) = float(fpu.pop());
+    ecx = memory<u32>(edi);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x44);
+    push(c, 0);
+    enter(c, esp, eax, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0x7C);
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    eax = memory<u32>(esi + 8);
+    eax *= eax;
+    push(c, 0);
+    ebx = esi + 0x18;
+    push(c, eax);
+    ecx = ebx;
+    enter(c, esp, game::exe::fn::other::STL_ByteVector_ResizeFill_004219A0, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0x92);  // STL_ByteVector_ResizeFill_004219A0
+    eax = memory<u32>(ebx + 4);
+    { const u32 result = u32(eax); zero = result == 0; }
+    edi = memory<u32>(edi);
+    if (zero) goto at423A82;
+    ecx = memory<u32>(ebx + 8);
+    ecx -= eax;
+    if (ecx != 0) goto at423A87;
+at423A82:
+    enter(c, esp, game::exe::fn::crt::invalidParameter, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0xA7);  // LIBCRT_unmatched_00bf6713
+at423A87:
+    esi = memory<u32>(esi + 8);
+    ecx = memory<u32>(ebx + 4);
+    edx = memory<u32>(edi);
+    edx = memory<u32>(edx + 0x24);
+    eax = esi;
+    eax *= esi;
+    push(c, 0);
+    push(c, eax);
+    push(c, ecx);
+    ecx = edi;
+    enter(c, esp, edx, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0xBF);
+    eax = memory<u32>(esp + 0x10);
+    { const u32 result = u32(eax); zero = result == 0; }
+    edi = pop(c);
+    esi = pop(c);
+    memory<u32>(esp + 0x14) = 0xFFFFFFFFu;
+    ebx = pop(c);
+    if (zero) goto at423AC8;
+    ecx = memory<u32>(esp);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0xE1);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ocean::BSP_TerrainGridLayer_Deserialize + 0xE8);  // SizedStoragePool_ReturnBlock
+at423AC8:
+    ecx = memory<u32>(esp + 8);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x14u;
+    c.esp = esp + 8; return;
 }
 
 // 424680
@@ -147,7 +237,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::fn_41FD60), "auto_scene", "function_41FD60", GAME_STDCALL(function_41FD60)},
     {EXE_ROW(fn::scene::fn_4200D0), "auto_scene", "function_4200D0", GAME_STDCALL(function_4200D0)},
     {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_SetDimension), "auto_scene", "TerrainGridLayer_SetDimension", GAME_MEMBER(TerrainGridLayer_SetDimension)},
-    {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_Deserialize), "auto_scene", "TerrainGridLayer_Deserialize", GAME_MEMBER(TerrainGridLayer_Deserialize)},
+    {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_Deserialize), "auto_scene", "TerrainGridLayer_Deserialize", enter_4239E0},
     {EXE_ROW(fn::ocean::BSP_TerrainGridLayer_Construct), "auto_scene", "TerrainGridLayer_Construct", GAME_MEMBER(TerrainGridLayer_Construct)},
     {EXE_ROW(fn::files::BSP_AutoTest_SelectMpakClasses), "auto_scene", "AutoTest_SelectMpakClasses", GAME_MEMBER(AutoTest_SelectMpakClasses)},
     {EXE_ROW(fn::files::BSP_AutoTest_SelectMpakScenes), "auto_scene", "AutoTest_SelectMpakScenes", GAME_MEMBER(AutoTest_SelectMpakScenes)},
@@ -160,7 +250,7 @@ extern "C" const x32::Fn k3a_0041F870 = GAME_STDCALL(function_41F870); extern "C
 extern "C" const x32::Fn k3a_0041FD60 = GAME_STDCALL(function_41FD60); extern "C" void k3_0041FD60(x32::Cpu& c) { k3a_0041FD60(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004200D0 = GAME_STDCALL(function_4200D0); extern "C" void k3_004200D0(x32::Cpu& c) { k3a_004200D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00423960 = GAME_MEMBER(TerrainGridLayer_SetDimension); extern "C" void k3_00423960(x32::Cpu& c) { k3a_00423960(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_004239E0 = GAME_MEMBER(TerrainGridLayer_Deserialize); extern "C" void k3_004239E0(x32::Cpu& c) { k3a_004239E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004239E0 = enter_4239E0; extern "C" void k3_004239E0(x32::Cpu& c) { k3a_004239E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00424680 = GAME_MEMBER(TerrainGridLayer_Construct); extern "C" void k3_00424680(x32::Cpu& c) { k3a_00424680(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0042D450 = GAME_MEMBER(SpatialIndex_Construct); extern "C" void k3_0042D450(x32::Cpu& c) { k3a_0042D450(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00425560 = GAME_MEMBER(AutoTest_SelectMpakClasses); extern "C" void k3_00425560(x32::Cpu& c) { k3a_00425560(c); }   // K3 direct target

@@ -1,6 +1,7 @@
 // xnetwork76d7d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork76d7d0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork76d7d0e {
@@ -219,66 +220,145 @@ s32 Session_AppendOutgoingMessagePointer(GameEmbeddedState* self, s32 arg1) {
 }
 
 // 76E520
-// to polish: 7 places without a name
-void Session_EnqueueIncomingMessage(Session* self, Object_30* object, Object_31* object2) {
-    // the stream and the message where the exe (76E520) has them in its frame, so that what fills the stream sees the same place:
-    // entry esp - 0x444 is the exe's esp after its pushes; the message at +10h, the stream at +28h, its 1024 bytes at +38h
-    auto& c = game::cpu();
-    const u32 keep = c.esp, frame = keep - 0x444;
-    struct Restore { x32::Cpu& c; u32 esp; ~Restore() { c.esp = esp; } } restore{c, keep};
-    c.esp = frame;
-    Object_33& local = *pointer<Object_33>(frame + 0x28);
-    local.field_0.address = addressOf(&local.field_10);
-    local.field_8.address = addressOf(&local.field_10);
-    local.field_4 = 1024;
-    local.field_C = 0;
-    at<u8>(&local, 0x10) = 0;                                               // only the first byte, as the exe
-    callVirtual(object, 1, {&local});
-    SessionMessage& sessionMessage = *pointer<SessionMessage>(frame + 0x10);
-    sessionMessage.field_4.address = addressOf(&local.field_10);
-    sessionMessage.mode = 1024;
-    sessionMessage.kind = 0;
-    sessionMessage.source.address = addressOf(&local.field_10);
-    sessionMessage.vtable = kTable_Session;
-    sessionMessage.sender = 0;
-    auto* fromBitStream = exe::SessionMessage_CreateFromBitStream(&sessionMessage);
-    at<u16>(fromBitStream, 0x18) = at<u16>(object2, 0x174);   // a 16-bit copy in the exe (76E5B2 mov ax / mov word): the upper half stays
-    exe::function_782790(fromBitStream, g_F876B0);
-    fromBitStream->field_14 = object->field_14;
-    if (!self->field_258) {
-        const s32 result = call<s32>(imported(kImport_InterlockedIncrement), 0, {&self->field_250});
-        at<s32>(self->field_24C, result * 4 + -4) = addressOf(fromBitStream);
-    }
-    else {
-        const u32 value = s32(self->field_258.address - self->field_24C.address) >> 2;
-        if (self->field_250 == self->field_254) {
-            const u32 value2 = self->field_254 * 2 + 2;
-            if (value2 > self->field_254) {
-                self->field_254 = value2;
-                auto* new_ = as<Object_16>(exe::operator_new((highProductUnsigned(value2, 4u) != 0u ? -1 : 0) | value2 * 4));
-                if (self->field_24C) {
-                    for (u32 i = 0u; i < self->field_250; ++i) at<s32>(new_, s32(i) * 4) = at<s32>(self->field_24C, s32(i) * 4);
-                    exe::free(self->field_24C);
-                }
-                self->field_24C.address = addressOf(new_);
-            }
-        }
-        u32 value_250 = self->field_250;
-        if (value_250 > value) {
-            for (;;) {
-                auto* child_24C = self->field_24C.get();
-                const u32 value3 = value_250 - 1;
-                at<s32>(child_24C, s32(value_250) * 4) = at<s32>(child_24C, s32(value_250) * 4 + -4);
-                if (value3 <= value) break;
-                value_250 = value3;
-            }
-        }
-        at<s32>(self->field_24C, s32(value) * 4) = addressOf(fromBitStream);
-        ++self->field_250;
-        self->field_258.address = addressOf(advance(self->field_24C.get(), s32(value) * 4 + 4));
-    }
-    sessionMessage.vtable = kTable_Session;
-    if (sessionMessage.sender != 0) exe::free_BF65AC(sessionMessage.field_4);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_76E520(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    bool carry = false, zero = false, overflow = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::BSP_Session_EnqueueIncomingMessage);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x428u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    edi = memory<u32>(esp + 0x448);
+    edx = memory<u32>(edi);
+    edx = memory<u32>(edx + 4);
+    eax = esp + 0x38;
+    esi = ecx;
+    ecx = eax;
+    memory<u32>(esp + 0x28) = eax;
+    eax = esp + 0x28;
+    ebx = 0;
+    memory<u32>(esp + 0x30) = ecx;
+    ebp = 0x400u;
+    push(c, eax);
+    ecx = edi;
+    memory<u32>(esp + 0x30) = ebp;
+    memory<u32>(esp + 0x38) = ebx;
+    memory<u8>(esp + 0x3C) = u8(u8(ebx));
+    enter(c, esp, edx, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x57);
+    eax = esp + 0x38;
+    ecx = eax;
+    memory<u32>(esp + 0x14) = eax;
+    memory<u32>(esp + 0x18) = ebp;
+    memory<u32>(esp + 0x20) = ebx;
+    memory<u32>(esp + 0x1C) = ecx;
+    memory<u32>(esp + 0x10) = game::exe::var::rdata::rdata_D0385C;
+    memory<u8>(esp + 0x24) = u8(u8(ebx));
+    ecx = esp + 0x10;
+    memory<u32>(esp + 0x440) = ebx;
+    enter(c, esp, game::exe::fn::files::BSP_SessionMessage_CreateFromBitStream, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x89);  // SessionMessage_CreateFromBitStream
+    edx = memory<u32>(esp + 0x44C);
+    ebp = eax;
+    setWord(eax, memory<u16>(edx + 0x174));
+    memory<u16>(ebp + 0x18) = u16(u16(eax));
+    ecx = memory<u32>(game::exe::var::stepNumber);
+    push(c, ecx);
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::network::fn_782790, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0xAB);
+    edx = memory<u32>(edi + 0x14);
+    memory<u32>(ebp + 0x14) = edx;
+    if (memory<u32>(esi + 0x258) != ebx) goto at76E5F5;
+    eax = esi + 0x250;
+    push(c, eax);
+    enter(c, esp, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0xC6);
+    ecx = memory<u32>(esi + 0x24C);
+    memory<u32>(ecx + eax * 4 - 4) = ebp;
+    goto at76E6D6;
+at76E5F5:
+    edi = memory<u32>(esi + 0x258);
+    edi -= memory<u32>(esi + 0x24C);
+    eax = memory<u32>(esi + 0x254);
+    edx = memory<u32>(esi + 0x250);
+    edi = u32(s32(edi) >> 2);
+    if (edx != eax) goto at76E68E;
+    eax = memory<u32>(esi + 0x254);
+    eax = eax + eax + 2;
+    if (eax <= memory<u32>(esi + 0x254)) goto at76E68E;
+    ecx = 0;
+    memory<u32>(esi + 0x254) = eax;
+    edx = 4;
+    { const u64 product = u64(eax) * edx; eax = u32(product); edx = u32(product >> 32); overflow = edx != 0; }
+    setLow(ecx, (overflow) ? 1 : 0);
+    ecx = 0 - ecx;
+    ecx |= eax;
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x122);  // operator_new
+    esp += 4;
+    { const u32 left = memory<u32>(esi + 0x24C), right = 0, result = u32(left - right); zero = result == 0; }
+    ebx = eax;
+    if (zero) goto at76E688;
+    ecx = memory<u32>(esi + 0x250);
+    eax = 0;
+    { const u32 result = u32(ecx); carry = false; zero = result == 0; }
+    if (carry || zero) goto at76E679;
+    esp = esp;
+at76E660:
+    edx = memory<u32>(esi + 0x24C);
+    ecx = memory<u32>(edx + eax * 4);
+    memory<u32>(ebx + eax * 4) = ecx;
+    edx = memory<u32>(esi + 0x250);
+    eax += 1;
+    if (eax < edx) goto at76E660;
+at76E679:
+    eax = memory<u32>(esi + 0x24C);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::crt::free, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x165);  // _free_00bf6989
+    esp += 4;
+at76E688:
+    memory<u32>(esi + 0x24C) = ebx;
+at76E68E:
+    eax = memory<u32>(esi + 0x250);
+    if (eax <= edi) goto at76E6B6;
+    goto at76E6A0;
+at76E6A0:
+    ecx = memory<u32>(esi + 0x24C);
+    edx = memory<u32>(ecx + eax * 4 - 4);
+    ecx = ecx + eax * 4;
+    eax -= 1;
+    { const u32 left = eax, right = edi, result = u32(left - right); carry = left < right; zero = result == 0; }
+    memory<u32>(ecx) = edx;
+    if (!carry && !zero) goto at76E6A0;
+at76E6B6:
+    eax = memory<u32>(esi + 0x24C);
+    memory<u32>(eax + edi * 4) = ebp;
+    memory<u32>(esi + 0x250) += 1;
+    ecx = memory<u32>(esi + 0x24C);
+    edx = ecx + edi * 4 + 4;
+    memory<u32>(esi + 0x258) = edx;
+at76E6D6:
+    { const u8 left = memory<u8>(esp + 0x24), right = 0, result = u8(left - right); zero = result == 0; }
+    edi = pop(c);
+    esi = pop(c);
+    ebp = pop(c);
+    memory<u32>(esp + 4) = game::exe::var::rdata::rdata_D0385C;
+    ebx = pop(c);
+    if (zero) goto at76E6F6;
+    eax = memory<u32>(esp + 4);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_Session_EnqueueIncomingMessage + 0x1D3);  // _free
+    esp += 4;
+at76E6F6:
+    ecx = memory<u32>(esp + 0x428);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x434u;
+    c.esp = esp + 0xC; return;
 }
 
 // ---- functions whose arguments come in registers
@@ -297,10 +377,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::Session_ResetAllSlots), "auto_network", "Session_ResetAllSlots", GAME_MEMBER(Session_ResetAllSlots)},
     {EXE_ROW(fn::network::SessionHostInfo_AppendBlob), "auto_network", "SessionHostInfo_AppendBlob", GAME_MEMBER(SessionHostInfo_AppendBlob)},
     {EXE_ROW(fn::network::Session_AppendOutgoingMessagePointer), "auto_network", "Session_AppendOutgoingMessagePointer", GAME_MEMBER(Session_AppendOutgoingMessagePointer)},
-    {EXE_ROW(fn::network::BSP_Session_EnqueueIncomingMessage), "auto_network", "Session_EnqueueIncomingMessage", GAME_MEMBER(Session_EnqueueIncomingMessage)},
+    {EXE_ROW(fn::network::BSP_Session_EnqueueIncomingMessage), "auto_network", "Session_EnqueueIncomingMessage", enter_76E520},
 };
 extern "C" const x32::Fn k3a_0076DBE0 = GAME_MEMBER(SessionInfo_RecountSlots); extern "C" void k3_0076DBE0(x32::Cpu& c) { k3a_0076DBE0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0076E520 = GAME_MEMBER(Session_EnqueueIncomingMessage); extern "C" void k3_0076E520(x32::Cpu& c) { k3a_0076E520(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0076E520 = enter_76E520; extern "C" void k3_0076E520(x32::Cpu& c) { k3a_0076E520(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D8E0 = GAME_MEMBER(Session_ReceiveMuteRemoteVoice); extern "C" void k3_0076D8E0(x32::Cpu& c) { k3a_0076D8E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076D9C0 = GAME_STDCALL(Session_ReceiveVoiceData); extern "C" void k3_0076D9C0(x32::Cpu& c) { k3a_0076D9C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0076DA10 = GAME_MEMBER(Session_ReceiveVoiceChange); extern "C" void k3_0076DA10(x32::Cpu& c) { k3a_0076DA10(c); }   // K3 direct target

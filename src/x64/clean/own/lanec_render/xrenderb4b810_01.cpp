@@ -4,24 +4,9 @@
 
 namespace game::xrenderb4b810 {
 namespace {
-// B4B810
-void PrivateIndexBuffer_RecreateNoOp(u32) {
-
-}
-
-// B4B840
-s32 D3D9PhysicalIndexBuffer_GetNativeBuffer(D3D9IndexBuffer* self) {
-    return self->field_28;
-}
-
 // B4B9B0
 s32 PhysicalVertexBuffer_GetCapacity(D3D9VertexBuffer* self) {
     return self->field_18;
-}
-
-// B4B9C0
-void PrivateVertexBuffer_RecreateNoOp(u32) {
-
 }
 
 // B4B9D0
@@ -31,11 +16,6 @@ Object_3* D3D9VertexBuffer_Unlock(D3D9VertexBuffer* self) {
     auto* result = callInterface<Object_3*>(child_28, 12, {});
     --self->field_20;
     return result;
-}
-
-// B4B9F0
-Object_3* D3D9PhysicalVertexBuffer_GetNativeBuffer(D3D9VertexBuffer* self) {
-    return self->field_28.get();
 }
 
 // B4BA00
@@ -104,12 +84,8 @@ void NativeTaggedB5_NoOp() {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::render::PrivateIndexBuffer_RecreateNoOp), "lanec_render", "PrivateIndexBuffer_RecreateNoOp", GAME_STDCALL(PrivateIndexBuffer_RecreateNoOp)},
-    {EXE_ROW(fn::render::D3D9PhysicalIndexBuffer_GetNativeBuffer), "lanec_render", "D3D9PhysicalIndexBuffer_GetNativeBuffer", GAME_MEMBER(D3D9PhysicalIndexBuffer_GetNativeBuffer)},
     {EXE_ROW(fn::render::PhysicalVertexBuffer_GetCapacity), "lanec_render", "PhysicalVertexBuffer_GetCapacity", GAME_MEMBER(PhysicalVertexBuffer_GetCapacity)},
-    {EXE_ROW(fn::render::PrivateVertexBuffer_RecreateNoOp), "lanec_render", "PrivateVertexBuffer_RecreateNoOp", GAME_STDCALL(PrivateVertexBuffer_RecreateNoOp)},
     {EXE_ROW(fn::render::D3D9VertexBuffer_Unlock), "lanec_render", "D3D9VertexBuffer_Unlock", GAME_MEMBER(D3D9VertexBuffer_Unlock)},
-    {EXE_ROW(fn::render::D3D9PhysicalVertexBuffer_GetNativeBuffer), "lanec_render", "D3D9PhysicalVertexBuffer_GetNativeBuffer", GAME_MEMBER(D3D9PhysicalVertexBuffer_GetNativeBuffer)},
     {EXE_ROW(fn::render::D3D9VertexBuffer_Lock), "lanec_render", "D3D9VertexBuffer_Lock", GAME_MEMBER(D3D9VertexBuffer_Lock)},
     {EXE_ROW(fn::render::PostEffectOwner_NoOpSlot0C), "lanec_render", "PostEffectOwner_NoOpSlot0C", GAME_STDCALL(PostEffectOwner_NoOpSlot0C)},
     {EXE_ROW(fn::render::function_B4FFD0), "lanec_render", "function_B4FFD0", GAME_STDCALL(function_B4FFD0)},

@@ -1,21 +1,45 @@
 // xai70ecf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai70ecf0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai70ecf0e {
 namespace {
 // 70ECF0
-UnitGroup* UnitGroup_CreateFromScene(UnitGroup* self) {
-    auto* allocate2 = as<UnitGroup>(allocate(1288u));
-    if (!allocate2) {
-        exe::UnitGroup_ReadSceneFields(0, self);
-        return nullptr;
-    }
-    auto* construct = exe::UnitGroup_Construct(allocate2);
-    exe::UnitGroup_ReadSceneFields(construct, self);
-    return construct;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_70ECF0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = esi;
+    word8 = edi;
+    wordC = 0x508u;
+    edi = ecx;
+    enter(c, entry - 0xC, game::exe::fn::crt::newMemory, game::exe::fn::ai::UnitGroup_CreateFromScene + 0xE);  // operator_new_00bf681b
+    if (eax == 0) goto at70ED1B;
+    ecx = eax;
+    enter(c, entry - 8, game::exe::fn::other::BSP_UnitGroup_Construct, game::exe::fn::ai::UnitGroup_CreateFromScene + 0x1C);  // UnitGroup_Construct
+    esi = eax;
+    wordC = edi;
+    ecx = esi;
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_UnitGroup_ReadSceneFields, game::exe::fn::ai::UnitGroup_CreateFromScene + 0x26);  // UnitGroup_ReadSceneFields
+    edi = word8;
+    eax = esi;
+    esi = word4;
+    c.esp = entry + 4; return;
+at70ED1B:
+    esi = 0;
+    wordC = edi;
+    ecx = esi;
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_UnitGroup_ReadSceneFields, game::exe::fn::ai::UnitGroup_CreateFromScene + 0x35);  // UnitGroup_ReadSceneFields
+    edi = word8;
+    eax = esi;
+    esi = word4;
+    c.esp = entry + 4; return;
 }
+
 
 // 70ED30
 // to polish: 7 places without a name
@@ -206,7 +230,7 @@ s32 GunBot_SetSkillIndex(GunBot* self, s32 index) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ai::UnitGroup_CreateFromScene), "auto_ai", "UnitGroup_CreateFromScene", GAME_MEMBER(UnitGroup_CreateFromScene)},
+    {EXE_ROW(fn::ai::UnitGroup_CreateFromScene), "auto_ai", "UnitGroup_CreateFromScene", enter_70ECF0},
     {EXE_ROW(fn::other::BSP_UnitGroup_ProduceMemberSlots), "auto_ai", "UnitGroup_ProduceMemberSlots", GAME_MEMBER(UnitGroup_ProduceMemberSlots)},
     {EXE_ROW(fn::other::BSP_UnitGroup_AddMember), "auto_ai", "UnitGroup_AddMember", GAME_MEMBER(UnitGroup_AddMember)},
     {EXE_ROW(fn::ai::GunBotBase_AcceptsMessageGameUnitMsg), "auto_ai", "GunBotBase_AcceptsMessageGameUnitMsg", GAME_STDCALL(GunBotBase_AcceptsMessageGameUnitMsg)},

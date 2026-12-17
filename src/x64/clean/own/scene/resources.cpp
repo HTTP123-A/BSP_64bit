@@ -7,6 +7,8 @@ namespace game {
 namespace {
 using namespace scene;
 
+void complain() { call(::game::exe::fn::crt::invalidParameter, 0); }   // a checked iterator or index of the library: the game ends
+
 // ---- size
 Box* boxOfSphere(Box* to, const Sphere* s) {
     const float r = s->radius;
@@ -27,18 +29,27 @@ void giveBack(HierarchyItem* item) {
     const Guard guard(&pool.lock);
     const u32 number = *reinterpret_cast<u32*>(item + 1);
     ItemBlock& block = *pool.blocks.get()[number].get();
-    block.freePlaces[block.freeCount++] = static_cast<u16>(reinterpret_cast<decltype(&block.places[0])>(item) - block.places);
+    const s32 bytes = static_cast<s32>(addressOf(item) - addressOf(block.places));       // a signed division of the bytes, as the game
+    block.freePlaces[block.freeCount++] = static_cast<u16>(bytes / static_cast<s32>(sizeof(block.places[0])));
     pool.firstWithSpace = std::min(pool.firstWithSpace, number);
 }
-void destroyHierarchyItem(HierarchyItem* self) {
-    self->items.destroy();
+// the end of an array of these models: resize(0) by the array's own reserve (at least LEAST places when the capacity is below 0; places
+// below a count under 0 are zeroed), then the free of the block; the fields keep their words
+template <class T> void endArray(Array<T>& list, s32 least) {
+    if (list.capacity < 0) list.reserve(least);
+    list.resize(0);
+    release(list.items.get());
+}
+void destroyHierarchyItem(HierarchyItem* self) {                         // B88180
+    endArray(self->items, 8);
     self->name.destroy();
 }
 HierarchyItem* newHierarchyItem() {
     auto* item = callRegisters<HierarchyItem*>(::game::exe::fn::scene::takeHierarchyItem, sizeof(HierarchyItem), 0);
+    if (!item) return nullptr;                                            // no place: nothing is set
     item->parent = -1;
     item->name.construct();
-    item->place = Matrix{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};  // the game leaves old memory here when the file gives no matrix
+    item->place = Matrix{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};  // B7EB90 leaves old memory here when the file gives no matrix; ours is not clean
     item->items = {};
     item->flags = 0;
     item->sphere = {{0, 0, 0}, kFar};
@@ -68,12 +79,16 @@ Resource* constructResource(Resource* self, const String* name) {
 Resource* newResource(void*, const String* name) { return constructResource(static_cast<Resource*>(allocate(sizeof(Resource))), name); }
 void destroyResource(Resource* self) {
     self->table = ::game::exe::vtable::ConstructResourceTable;
-    for (Ref<ResourceItem>& item : self->items) letGo(item.get());
+    // B88430: every item lets go (no test for null), the name is forgotten, every hierarchy item ends and goes back to its pool
+    for (s32 i = 0; i < self->items.count; ++i) {
+        ResourceItem* item = self->items[i].get();
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&item->users)) == 0) callVirtual(item, 0);
+    }
     call(::game::exe::fn::scene::forgetName, call(::game::exe::fn::effects::resources, 0), {&self->name});
-    for (Ref<HierarchyItem>& item : self->hierarchy)
-        if (item) { destroyHierarchyItem(item.get()); giveBack(item.get()); }
-    self->hierarchy.destroy();
-    self->items.destroy();
+    for (s32 i = 0; i < self->hierarchy.count; ++i)
+        if (HierarchyItem* item = self->hierarchy[i].get()) { destroyHierarchyItem(item); giveBack(item); }
+    endArray(self->hierarchy, 16);
+    endArray(self->items, 16);
     self->name.destroy();
     call(::game::exe::fn::counted::end, self);
 }
@@ -120,8 +135,11 @@ ResourceInstance* constructInstance(ResourceInstance* self, Resource* resource) 
     _InterlockedIncrement(reinterpret_cast<long*>(&resource->users));
     return self;
 }
-s32 nodeCount(ResourceInstance* self) { return self->nodes.size(); }
-ResourceItem* boundItem(ResourceInstance* self, s32 number) { return number >= 0 && number < self->bindings.size() ? self->bindings[number].item.get() : nullptr; }
+s32 nodeCount(ResourceInstance* self) { return self->nodes.exactSize(); }     // B76510: an exact division
+ResourceItem* boundItem(ResourceInstance* self, s32 number) {             // B87260: a checked index, read even after the complaint
+    if (!self->bindings.first || static_cast<u32>(number) >= static_cast<u32>(self->bindings.size())) complain();
+    return self->bindings[number].item.get();
+}
 void bindItem(ResourceInstance* self, ResourceItem* item, SceneNode* node) {
     Binding binding;
     setRef(binding.node, node);
@@ -149,30 +167,40 @@ template <u32 TYPE> BindingRange* bindingsOf(BindingRange* self, ResourceInstanc
     const u32 type = call(TYPE, 0);
     setRef(self->owner, owner);
     findType(&owner->byType, &self->place, &type);
-    const auto* node = self->place.node.get();
-    self->count = node->isEnd ? 0 : node->value.list.size();
+    // the checked iterators of the library (B78810): the place must lie in this instance's tree; the end has no list (a node pointer
+    // compare, not the node's end flag); a place that is read must not be the head of its tree
+    if (!self->place.tree || self->place.tree.get() != &owner->byType) complain();
+    if (self->place.node.get() == owner->byType.head.get()) { self->count = 0; return self; }
+    if (!self->place.tree) complain();
+    if (self->place.node.get() == self->place.tree->head.get()) complain();
+    self->count = self->place.node->value.list.exactSize();               // sar 3: an exact division
     return self;
 }
 
 // ---- skinned meshes: each weight of the mesh names a bone; finds the nodes of this instance with these names and gives the bones the size of the mesh around them
 struct VertexStream { u32 table, users, other; s32 stride; };
 struct NamePart { String name; };
+// the node of this instance with that name; the count of the nodes is asked again at every step, each step is a checked index
 SceneNode* nodeNamed(ResourceInstance& instance, const String& name) {
-    for (Ref<SceneNode>& node : instance.nodes)
-        if (sameName(*call<const String*>(::game::exe::fn::node::nameOf, node), name)) return node.get();
+    for (s32 n = 0; n < nodeCount(&instance); ++n) {
+        if (!instance.nodes.first || static_cast<u32>(n) >= static_cast<u32>(instance.nodes.size())) complain();
+        SceneNode* node = instance.nodes[n].get();
+        if (sameName(*call<const String*>(::game::exe::fn::node::nameOf, node), name)) return node;
+    }
     return nullptr;
 }
 Box& boxOf(SceneNode* node) { return *reinterpret_cast<Box*>(reinterpret_cast<u8*>(node) + 0x18); }
+// every vertex of the stream names its bone (a float); the bone's box grows round the vertex
 void includeStream(void* model, VertexStream* stream) {
     constexpr int kBoneNumber = 2;                                        // part of a vertex: the number of its bone, as a float
     const u32 layout = callVirtual(stream, 9, {});
     if (!call<bool>(::game::exe::fn::render::has, layout, {kBoneNumber, 0})) return;
     const s32 offset = call<s32>(::game::exe::fn::render::offsetOf, callVirtual(stream, 9), {kBoneNumber, 0});
-    const u8* vertex = callVirtual<const u8*>(stream, 4, {0, 0, 1});
+    const u8* vertex = callVirtual<const u8*>(stream, 4, {0, 0, 1}) + offset;
+    const s32 stride = stream->stride;
     const s32 count = callVirtual<s32>(stream, 8);
-    for (s32 i = 0; vertex && i < count; ++i, vertex += stream->stride) {
-        auto* bone = call<SceneNode*>(::game::exe::fn::scene::bone, model, {static_cast<s32>(*reinterpret_cast<const float*>(vertex + offset))});
-        if (!bone) continue;                                              // a name without a node: the game would stop here
+    for (s32 i = 0; i < count; ++i, vertex += stride) {
+        auto* bone = call<SceneNode*>(::game::exe::fn::scene::bone, model, {static_cast<s32>(*reinterpret_cast<const float*>(vertex))});
         Box box;
         callVirtual(bone, 19, {&box});
         Vec3 point;
@@ -181,22 +209,27 @@ void includeStream(void* model, VertexStream* stream) {
     }
     callVirtual(stream, 5);
 }
+// B87E80: for every mesh of the instance, its bones are the nodes named by the mesh; a plain node starts empty (a mesh keeps its own
+// size), then every skinned stream gives the bones the size of their vertices
 void bindBones(ResourceInstance* self) {
     BindingRange range;
     bindingsOf<::game::exe::fn::scene::typeMesh>(&range, self);
-    for (s32 b = 0; b < range.count; ++b) {
-        void* model = range.place.node->value.list[b].node.get();
-        const void* mesh = call<const void*>(::game::exe::fn::effects::geometry, model, {0});
-        if (!mesh) continue;
-        const auto& names = *call<const Array<NamePart>*>(::game::exe::fn::scene::boneNames, mesh);
+    for (u32 b = 0; b < static_cast<u32>(range.count); ++b) {
+        if (!range.place.tree) complain();
+        auto* place = range.place.node.get();
+        if (place == range.place.tree->head.get()) complain();
+        if (!place->value.list.first || b >= static_cast<u32>(place->value.list.size())) complain();
+        void* model = place->value.list[static_cast<s32>(b)].node.get();
+        const auto& names = *call<const Array<NamePart>*>(::game::exe::fn::scene::boneNames, call<const void*>(::game::exe::fn::effects::geometry, model, {0}));
         call(::game::exe::fn::scene::setBoneCount, model, {names.count});
         for (s32 i = 0; i < names.count; ++i) {
             SceneNode* node = nodeNamed(*self, names[i].name);
             if (!node) continue;
             call(::game::exe::fn::scene::setBone, model, {i, node});
-            if (!callVirtual<bool>(node, 3, {call(::game::exe::fn::render::modelType, 0)})) boxOf(node) = kNothing;      // a plain node starts empty, a mesh keeps its own size
+            if (!callVirtual<bool>(node, 3, {call(::game::exe::fn::render::modelType, 0)})) boxOf(node) = kNothing;
         }
-        mesh = call<const void*>(::game::exe::fn::effects::geometry, model, {0});
+        const void* mesh = call<const void*>(::game::exe::fn::effects::geometry, model, {0});
+        if (!mesh) continue;
         const s32 streams = call<s32>(::game::exe::fn::scene::streamCount, mesh);
         for (s32 i = 0; i < streams; ++i) includeStream(model, call<VertexStream*>(::game::exe::fn::effects::vertexStream, mesh, {i}));
     }

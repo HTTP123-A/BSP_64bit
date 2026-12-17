@@ -1,17 +1,36 @@
 // xnetwork4c5f10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork4c5f10e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork4c5f10e {
 namespace {
 // 4C5F10
-void SessionMessageE4_Destruct(SessionMessageE4* self) {
-    self->field_0 = kText_bL;
-    if (self->field_18 == 3) exe::function_4C0FD0(&self->field_1C);
-    exe::function_4C1F70(&self->field_1C);
-    self->field_0 = kTable_SessionMessageRoot;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_4C5F10(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    word4 = esi;
+    esi = ecx;
+    { const u8 left = memory<u8>(esi + 0x18), right = 3, result = u8(left - right); zero = result == 0; }
+    memory<u32>(esi) = game::exe::var::text::bL;  // "`bL"
+    if (!zero) goto at4C5F27;
+    ecx = esi + 0x1C;
+    enter(c, entry - 4, game::exe::fn::network::fn_4C0FD0, game::exe::fn::network::BSP_SessionMessageE4_Destruct + 0x17);
+at4C5F27:
+    ecx = esi + 0x1C;
+    enter(c, entry - 4, game::exe::fn::other::fn_4C1F70, game::exe::fn::network::BSP_SessionMessageE4_Destruct + 0x1F);
+    memory<u32>(esi) = game::exe::vtable::Message;
+    esi = word4;
+    c.esp = entry + 4; return;
 }
+
+// 4C5F10 typed name kept for callers in this unit
+void SessionMessageE4_Destruct(SessionMessageE4* self) { callVia<u32>(enter_4C5F10, ::game::exe::fn::network::BSP_SessionMessageE4_Destruct, self, {}); }   // lane F 17.12: forwards to the plain form at 4C5F10 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // 4C5F40
 bool SessionMessageE4_IsId(s32 id) {
@@ -224,7 +243,7 @@ void function_4CE210(LocalisedEntry* localisedEntry, LocalisedEntry* localisedEn
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::network::BSP_SessionMessageE4_Destruct), "auto_network", "SessionMessageE4_Destruct", GAME_MEMBER(SessionMessageE4_Destruct)},
+    {EXE_ROW(fn::network::BSP_SessionMessageE4_Destruct), "auto_network", "SessionMessageE4_Destruct", enter_4C5F10},
     {EXE_ROW(fn::network::SessionMessageE4_IsId), "auto_network", "SessionMessageE4_IsId", GAME_STDCALL(SessionMessageE4_IsId)},
     {EXE_ROW(fn::network::fn_4C6090), "auto_network", "function_4C6090", GAME_STDCALL(function_4C6090)},
     {EXE_ROW(fn::network::SessionMessageE4_Write), "auto_network", "SessionMessageE4_Write", GAME_MEMBER(SessionMessageE4_Write)},
@@ -236,7 +255,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::fn_4CE1E0), "auto_network", "function_4CE1E0", GAME_CDECL(function_4CE1E0)},
     {EXE_ROW(fn::network::fn_4CE210), "auto_network", "function_4CE210", GAME_CDECL(function_4CE210)},
 };
-extern "C" const x32::Fn k3a_004C5F10 = GAME_MEMBER(SessionMessageE4_Destruct); extern "C" void k3_004C5F10(x32::Cpu& c) { k3a_004C5F10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_004C5F10 = enter_4C5F10; extern "C" void k3_004C5F10(x32::Cpu& c) { k3a_004C5F10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C6090 = GAME_STDCALL(function_4C6090); extern "C" void k3_004C6090(x32::Cpu& c) { k3a_004C6090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004C9780 = GAME_MEMBER(SessionMessageE4_BuildSessionManager); extern "C" void k3_004C9780(x32::Cpu& c) { k3a_004C9780(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004CAA90 = GAME_MEMBER(OnlineStats_UpdateWrite); extern "C" void k3_004CAA90(x32::Cpu& c) { k3a_004CAA90(c); }   // K3 direct target

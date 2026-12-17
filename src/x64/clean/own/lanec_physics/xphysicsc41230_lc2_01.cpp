@@ -41,7 +41,7 @@ s32 DynRing_TestPrevious(DynRing* self) {
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_DynRing_TestPrevious_00C41230), "lanec_physics", "DynRing_TestPrevious", GAME_MEMBER(DynRing_TestPrevious)},
 };
-extern "C" const x32::Fn k3a_00C41230 = GAME_MEMBER(DynRing_TestPrevious); extern "C" void k3_00C41230(x32::Cpu& c) { k3a_00C41230(c); }   // K3 direct target
+// k3_00C41230 moved to auto_lanef/lanec_fix.cpp (17/12 lane F: the plain form is the row that runs; this typed text is pinned off)
 const bool installed = install(rows);
 }  // namespace
 }

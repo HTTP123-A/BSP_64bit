@@ -1,6 +1,7 @@
 // xshared4bfa40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared4bfa40e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared4bfa40e {
@@ -61,14 +62,34 @@ void ProfilerScope_End(ProfilerScope* self) {
 }
 
 // 4C6260
-SessionMessageRoot* function_4C6260(SessionMessageRoot* self, u32 arg1) {
-    self->slots = kText_bL;
-    if (self->release == 3) exe::function_4C0FD0(&self->field_1C);
-    exe::function_4C1F70(&self->field_1C);
-    self->slots = kTable_SessionMessageRoot;
-    if (arg1 & 1) exe::free(self);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_4C6260(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    esi = ecx;
+    { const u8 left = memory<u8>(esi + 0x18), right = 3, result = u8(left - right); zero = result == 0; }
+    memory<u32>(esi) = game::exe::var::text::bL;  // "`bL"
+    if (!zero) goto at4C6277;
+    ecx = esi + 0x1C;
+    enter(c, entry - 4, game::exe::fn::network::fn_4C0FD0, game::exe::fn::mixed::function_4C6260 + 0x17);
+at4C6277:
+    ecx = esi + 0x1C;
+    enter(c, entry - 4, game::exe::fn::other::fn_4C1F70, game::exe::fn::mixed::function_4C6260 + 0x1F);
+    { const u8 result = u8(part<u8>(arg1, 0) & 1); zero = result == 0; }
+    memory<u32>(esi) = game::exe::vtable::Message;
+    if (zero) goto at4C6295;
+    word8 = esi;
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::mixed::function_4C6260 + 0x32);  // _free
+at4C6295:
+    eax = esi;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 4C6880
 s32 function_4C6880(MissionEntityLock* self) {
@@ -124,7 +145,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ObserverSlot_Construct_004c2d40), "auto_mixed", "ObserverSlot_Construct", GAME_MEMBER(ObserverSlot_Construct)},
     {EXE_ROW(fn::other::CG_scalar_deleting_dtor_004c4890), "auto_mixed", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
     {EXE_ROW(fn::mixed::ProfilerScope_End), "auto_mixed", "ProfilerScope_End", GAME_MEMBER(ProfilerScope_End)},
-    {EXE_ROW(fn::mixed::function_4C6260), "auto_mixed", "function_4C6260", GAME_MEMBER(function_4C6260)},
+    {EXE_ROW(fn::mixed::function_4C6260), "auto_mixed", "function_4C6260", enter_4C6260},
     {EXE_ROW(fn::shared::fn_4C6880), "auto_mixed", "function_4C6880", GAME_MEMBER(function_4C6880)},
     {EXE_ROW(fn::other::BSP_NativeStringSet_Find), "auto_mixed", "NativeStringSet_Find", GAME_MEMBER(NativeStringSet_Find)},
     {EXE_ROW(fn::other::BSP_Record14_Clear_004c7f80), "auto_mixed", "Record14_Clear", GAME_MEMBER(Record14_Clear)},

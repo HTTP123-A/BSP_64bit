@@ -1,0 +1,16 @@
+// 7722E0
+void Session_ReceiveChat(Session* self, SessionMessage* sessionMessage, u32) {
+    if (self->role == 1) {
+        exe::Session_HostRelayChat(self, sessionMessage);
+        return;
+    }
+    auto* menuManager = g_E198B4.get();
+    if (!menuManager) return;
+    const s32 value_38 = sessionMessage->field_38;
+    auto* p = &sessionMessage->field_28;
+    const s32 value_24 = sessionMessage->field_24;
+    const s32 entries = sessionMessage->entries;
+    auto* object = &sessionMessage->name;
+    exe::MultiChatScreen_AddMessageUnlessMuted(menuManager->multiChatScreen_54, object, entries, value_24, p, &sessionMessage->field_30, value_38, sessionMessage->field_3C);
+}
+

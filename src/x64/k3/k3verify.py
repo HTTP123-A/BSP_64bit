@@ -27,4 +27,7 @@ env = dict(os.environ, K3_ROWS=R + '/out_rows.txt', K3_WINNERS=O + '/winners.tsv
 print(subprocess.run([sys.executable, '-B', W + '/k3/k3audit.py'], env=env, capture_output=True, text=True).stdout.strip())
 bad = [l for l in open(W + '/k3/audit_bad.txt') if l.strip() and '/linux/' not in l]
 print('k3verify: %d K3 targets bind to something that does not run%s' % (len(bad), ''.join('\n  ' + l.rstrip() for l in bad[:30])))
-sys.exit(1 if bad else 0)
+# 17/12 lane B: the POINTER check (k3ptr.py): every k3a_<VA> in regtest.exe must equal the Fn the dispatcher holds (B10.66: 4 k3body_ wrappers passed
+# the module audit above and flew as K3_BYPASS); and a link of the build's objects that leaves a symbol undefined fails the register test link above.
+ptr = subprocess.run([sys.executable, '-B', W + '/k3/k3ptr.py', O], capture_output=True, text=True); print(ptr.stdout.strip())
+sys.exit(1 if bad or ptr.returncode else 0)

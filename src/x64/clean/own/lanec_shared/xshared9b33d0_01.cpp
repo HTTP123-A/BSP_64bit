@@ -592,11 +592,6 @@ s32 BotTaskStop_GetName() {
     return kText_stop;
 }
 
-// 9BB160
-s32 BotTaskManoeuvre_GetTypeId() {
-    return 10;
-}
-
 x32::Rep rows[] = {
     {EXE_ROW(fn::shared::function_9B33D0), "lanec_shared", "function_9B33D0", GAME_STDCALL(function_9B33D0)},
     {EXE_ROW(fn::ai::BSP_BotTaskLand_SwitchState), "lanec_shared", "BotTaskLand_SwitchState", GAME_MEMBER(BotTaskLand_SwitchState)},
@@ -621,7 +616,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::BotTaskStop_Slot30), "lanec_shared", "BotTaskStop_Slot30", GAME_STDCALL(BotTaskStop_Slot30)},
     {EXE_ROW(fn::shared::BotTaskStop_Slot10), "lanec_shared", "BotTaskStop_Slot10", GAME_STDCALL(BotTaskStop_Slot10)},
     {EXE_ROW(fn::shared::BotTaskStop_GetName), "lanec_shared", "BotTaskStop_GetName", GAME_STDCALL(BotTaskStop_GetName)},
-    {EXE_ROW(fn::shared::BotTaskManoeuvre_GetTypeId), "lanec_shared", "BotTaskManoeuvre_GetTypeId", GAME_STDCALL(BotTaskManoeuvre_GetTypeId)},
 };
 extern "C" const x32::Fn k3a_009B3680 = GAME_MEMBER(BotTaskLand_SwitchState); extern "C" void k3_009B3680(x32::Cpu& c) { k3a_009B3680(c); }   // K3 direct target
 const bool installed = install(rows);

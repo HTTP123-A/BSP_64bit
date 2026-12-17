@@ -104,7 +104,7 @@ IMP(user32, CreateWindowExA, 12) {
     const u32 st = A(3), hide = REAL ? 0 : VIS; if (st & hide) ONCE_LOG("CreateWindowEx with WS_VISIBLE: created hidden");
     if (REAL) cursor_start();
     const HWND h = w32([&] { return CreateWindowExA(REAL ? A(0) : A(0) & ~(u32)WS_EX_TOPMOST, AP(char, 1), AP(char, 2), st & ~hide, (int)A(4), (int)A(5), (int)A(6), (int)A(7), h64<HWND>(A(8)), nullptr, GetModuleHandleA(nullptr), (void*)(u64)A(11)); });
-    if (h && (st & VIS)) if (Win* k = win(h)) { k->shown = true; if (REAL) input::window(h); }
+    if (h && (st & VIS)) if (Win* k = win(h)) { k->shown = true; if (REAL) input::window(h); else input::posted(h); }
     RET32(h32(h));
 }
 IMP(user32, DefWindowProcA, 4) {
@@ -125,7 +125,7 @@ IMP(user32, ShowWindow, 2) {
     const bool was = k->shown, on = A(1) != SW_HIDE && A(1) != SW_MINIMIZE && A(1) != SW_SHOWMINIMIZED && A(1) != SW_SHOWMINNOACTIVE && A(1) != SW_FORCEMINIMIZE; k->shown = on;
     if (REAL) { if (on) input::window(h); RETW(ShowWindow(h, (int)A(1))); }
     if (on && !was) {   // what a window hears when it comes up and gets the focus
-        ONCE_LOG("ShowWindow: the window stays hidden, the guest is told it is active"); RECT r{}; GetClientRect(h, &r); POINT p{0, 0}; ClientToScreen(h, &p);
+        ONCE_LOG("ShowWindow: the window stays hidden, the guest is told it is active"); input::posted(h); RECT r{}; GetClientRect(h, &r); POINT p{0, 0}; ClientToScreen(h, &p);
         play(h, WM_SHOWWINDOW, 1, 0); play(h, WM_ACTIVATEAPP, 1, 0); play(h, WM_ACTIVATE, WA_ACTIVE, 0); g_focus = A(0); play(h, WM_SETFOCUS, 0, 0);
         play(h, WM_SIZE, SIZE_RESTORED, (u32)MAKELONG(r.right, r.bottom)); play(h, WM_MOVE, 0, (u32)MAKELONG(p.x, p.y));
     }

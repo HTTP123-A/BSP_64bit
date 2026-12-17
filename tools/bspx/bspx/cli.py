@@ -24,7 +24,7 @@ import tempfile
 from . import core
 from .core import P, IS_WIN, Refused, py, ps1, sh, run
 
-VERSION = '0.4.0'
+VERSION = '0.4.1'
 HOSTS = list(core.CAPS)
 
 # ---------------------------------------------------------------- what bspx wraps (for `bspx list` and `bspx doctor`)
@@ -416,7 +416,7 @@ def c_snapshot(ctx, a):
 
 LIFT = {   # action: (script under tools/lifter, fixed arguments, one line)
     'image':  ('patches/image.py', [], 'out/bsp_guest.exe = bsp_hybrid.exe + the run-time patches (--check: exit 1 when stale)'),
-    'all':    ('gen_all.py', ['out/gen'], 'translate the WHOLE exe into out/gen (minutes; NP = --threads)'),
+    'all':    ('gen_all.py', ['out/gen'], 'translate the WHOLE exe into out/gen as the build does (X32LIFT_BF7420=ftol2; ~1 min; NP = --threads)'),
     'more':   ('gen_more.py', [], 'functions of extra_vas.txt + what they call -> out/gen/g_900.cpp (seconds)'),
     'fns':    ('gen_fns.py', [], 'translate single functions again: VA ... | --with MNEMONIC ...'),
     'missed': ('find_missed.py', [], 'function pointers no translated function covers ([add]: append to extra_vas.txt)'),
@@ -436,6 +436,8 @@ def c_lift(ctx, a):
     if not os.path.isfile(script):
         raise Refused('lift %s: missing %s' % (a.action, script))
     env = {'NP': str(ctx.threads_or(core.local_settings().get('jobs', 6)))}
+    if a.action == 'all':   # as the build (tools/build/core_c.py gen()): BF7420 as ftol2; without it gen_all writes other files than the build's
+        env['X32LIFT_BF7420'] = os.environ.get('X32LIFT_BF7420') or 'ftol2'
     cwd = os.path.join(P['src'], 'tools', 'lifter') if a.action == 'survey' else P['src']   # survey imports its neighbours by plain name
     return run(ctx, py(script, *fixed, *a.rest), cwd=cwd, env=env, what='lift ' + a.action)   # writes obj/ and out/gen only, never the game
 

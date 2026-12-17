@@ -241,22 +241,77 @@ PhysicalReadRequest* PhysicalReadRequest_CopyConstruct(PhysicalReadRequest* self
 }
 
 // BF3D00
-PhysicalPendingRecord* PhysicalPendingRecord_Assign(PhysicalPendingRecord* self, Object_22* object) {
-    self->field_0 = object->field_0;
-    self->field_4 = object->field_4;
-    self->field_8 = object->field_8;
-    self->field_C = object->field_C;
-    self->field_10 = object->field_10;
-    self->field_18 = object->field_18;
-    auto* string = &object->field_20;
-    auto* string2 = &self->field_20;
-    self->field_1C = object->field_1C;
-    string2->assign(*string);
-    auto* string3 = &object->field_28;
-    auto* string4 = &self->field_28;
-    string4->assign(*string3);
-    self->field_30 = object->field_30;
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_BF3D00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    esi = ecx;
+    word10 = edi;
+    edi = arg1;
+    eax = memory<u32>(edi);
+    memory<u32>(esi) = eax;
+    ecx = memory<u32>(edi + 4);
+    memory<u32>(esi + 4) = ecx;
+    edx = memory<u32>(edi + 8);
+    memory<u32>(esi + 8) = edx;
+    eax = memory<u32>(edi + 0xC);
+    memory<u32>(esi + 0xC) = eax;
+    ecx = memory<u32>(edi + 0x10);
+    memory<u32>(esi + 0x10) = ecx;
+    edx = memory<u32>(edi + 0x18);
+    memory<u32>(esi + 0x18) = edx;
+    eax = memory<u32>(edi + 0x1C);
+    ebx = edi + 0x20;
+    ebp = esi + 0x20;
+    { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi + 0x1C) = eax;
+    if (zero) goto atBF3D61;
+    ecx = memory<u32>(ebx);
+    word14 = 1;
+    word18 = ecx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_PhysicalPendingRecord_Assign + 0x48);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto atBF3D61;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(ebx + 4);
+    ecx = memory<u32>(ebp + 4);
+    word14 = edx;
+    word18 = eax;
+    word1C = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_PhysicalPendingRecord_Assign + 0x5E);  // _memcpy
+atBF3D61:
+    ebx = edi + 0x28;
+    ebp = esi + 0x28;
+    if (ebp == ebx) goto atBF3D90;
+    edx = memory<u32>(ebx);
+    word14 = 1;
+    word18 = edx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_PhysicalPendingRecord_Assign + 0x77);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto atBF3D90;
+    eax = memory<u32>(ebp);
+    ecx = memory<u32>(ebx + 4);
+    edx = memory<u32>(ebp + 4);
+    word14 = eax;
+    word18 = ecx;
+    word1C = edx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_PhysicalPendingRecord_Assign + 0x8D);  // _memcpy
+atBF3D90:
+    eax = memory<u32>(edi + 0x30);
+    edi = word10;
+    memory<u32>(esi + 0x30) = eax;
+    eax = esi;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
@@ -270,13 +325,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_PhysicalProviderPool_AcquireSlot), "auto_scene", "PhysicalProviderPool_AcquireSlot", GAME_MEMBER(PhysicalProviderPool_AcquireSlot)},
     {EXE_ROW(fn::scene::PhysicalDirectory_FindIndexedName), "auto_scene", "PhysicalDirectory_FindIndexedName", GAME_MEMBER(PhysicalDirectory_FindIndexedName)},
     {EXE_ROW(fn::other::BSP_PhysicalReadRequest_CopyConstruct), "auto_scene", "PhysicalReadRequest_CopyConstruct", GAME_MEMBER(PhysicalReadRequest_CopyConstruct)},
-    {EXE_ROW(fn::other::BSP_PhysicalPendingRecord_Assign), "auto_scene", "PhysicalPendingRecord_Assign", GAME_MEMBER(PhysicalPendingRecord_Assign)},
+    {EXE_ROW(fn::other::BSP_PhysicalPendingRecord_Assign), "auto_scene", "PhysicalPendingRecord_Assign", enter_BF3D00},
 };
 extern "C" const x32::Fn k3a_00BF1130 = GAME_MEMBER(Substream_ConstructAdoptingSource); extern "C" void k3_00BF1130(x32::Cpu& c) { k3a_00BF1130(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF2980 = GAME_MEMBER(ErrorContextMap_EraseSubtree); extern "C" void k3_00BF2980(x32::Cpu& c) { k3a_00BF2980(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF34D0 = GAME_MEMBER(PhysicalProviderPool_AcquireSlot); extern "C" void k3_00BF34D0(x32::Cpu& c) { k3a_00BF34D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF3C10 = GAME_MEMBER(PhysicalReadRequest_CopyConstruct); extern "C" void k3_00BF3C10(x32::Cpu& c) { k3a_00BF3C10(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BF3D00 = GAME_MEMBER(PhysicalPendingRecord_Assign); extern "C" void k3_00BF3D00(x32::Cpu& c) { k3a_00BF3D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF3D00 = enter_BF3D00; extern "C" void k3_00BF3D00(x32::Cpu& c) { k3a_00BF3D00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

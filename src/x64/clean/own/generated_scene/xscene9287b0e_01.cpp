@@ -1,6 +1,7 @@
 // xscene9287b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene9287b0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene9287b0e {
@@ -239,195 +240,433 @@ void Simple3dScene_Release(Simple3dScene* self) {
 }
 
 // 93CCC0
-// to polish: long
-void Simple3dScene_Init(Simple3dScene* self) {
-    auto* allocate2 = as<RefCounted>(allocate(36u));
-    struct { String part; u8 rest[4]; } string_{};
-    String& string = string_.part;
-    Scene* construct{};
-    u32 value{};
-    if (!allocate2) {
-        value = 0u;
-        construct = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(&string, kText_Simple3dSceneHandler);
-        construct = exe::NativeScene_Construct(allocate2, &string);
-        value = 1u;
-    }
-    self->scene_4.address = addressOf(construct);
-    u32 value2{};
-    if (!(value & 1)) {
-        value2 = value;
-    }
-    else {
-        const s32 characters = string.characters.address;
-        value2 = value & 0xFEu;
-        if (characters != 0) {
-            const s32 value3 = string.length + 1;
-            auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value3, 1);
-        }
-    }
-    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
-    Node* construct2{};
-    if (!allocateStaticRawSlot) {
-        construct2 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(&string, kText_SceneHandlerCamera);
-        value2 = u8(value2 | 2);
-        construct2 = exe::Camera_Construct(allocateStaticRawSlot, &string);
-        value = value2;
-    }
-    self->node_8.address = addressOf(construct2);
-    if (value2 & 2) {
-        const s32 characters2 = string.characters.address;
-        value2 &= 0xFDu;
-        if (characters2 != 0) {
-            const s32 value4 = string.length + 1;
-            auto* singleton2 = exe::SizedStoragePool_GetSingleton(characters2);
-            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters2, value4, 1);
-        }
-    }
-    const s32 value_24 = self->field_24;
-    self->field_18 = 1.0f;
-    self->field_20 = 1.0f;
-    self->field_14 = float(value_24) + 1.0f;
-    const float entry_E0CF40 = table_E0CF40[value_24];
-    self->field_28 = entry_E0CF40;
-    self->field_2C = entry_E0CF40 * 0.75f;
-    auto* allocate3 = as<Viewport>(allocate(52u));
-    Object_31* construct3{};
-    if (!allocate3) {
-        construct3 = nullptr;
-    }
-    else {
-        construct3 = exe::Viewport_Construct(allocate3);
-    }
-    exe::Camera_SetViewport(self->node_8, construct3);
-    const u32 value5 = (((u16((value & 0xFFFF00FFu) | 0x1800u) & 0xFFFFFF00u) | 0x18u) & 0xFF00FFFFu) | 0x80000u;
-    exe::Camera_SetClearColorWord(self->node_8, (value5 & 0xFFFFFFu) | 0x1000000u);
-    exe::Camera_SetClearFlags(self->node_8, 7);
-    auto* allocate4 = as<SystemFogOwner>(allocate(148u));
-    SystemFogOwner* construct4{};
-    if (!allocate4) {
-        construct4 = nullptr;
-    }
-    else {
-        construct4 = exe::SystemFogOwner_Construct(allocate4);
-    }
-    exe::SystemFogOwner_SetScalar68(construct4, 0);
-    exe::SystemFogOwner_SetScalar78(construct4, 0);
-    auto* setSystemFogOwner = exe::Camera_SetSystemFogOwner(self->node_8, construct4);
-    exe::Node_PropagateRootRegistration(self->node_8, setSystemFogOwner, self->scene_4);
-    exe::Camera_SetRenderModeAndMask(self->node_8, 7);
-    const s32 allocate5 = addressOf(allocate(60u));
-    string.length = allocate5;
-    String string2{};
-    SceneResource* construct5{};
-    if (allocate5 == 0) {
-        construct5 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(&string2, kText_MapLights);
-        value2 = u8(value2 | 4);
-        construct5 = exe::SceneResource_Construct(allocate5, &string2);
-    }
-    if (value2 & 4) {
-        const s32 characters3 = string2.characters.address;
-        value2 &= 0xFBu;
-        if (characters3 != 0) {
-            const s32 value6 = string2.length + 1;
-            auto* singleton3 = exe::SizedStoragePool_GetSingleton(characters3);
-            exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters3, value6, 1);
-        }
-    }
-    const s32 allocate6 = addressOf(allocate(152u));
-    string.length = allocate6;
-    Lighting* construct6{};
-    if (allocate6 == 0) {
-        construct6 = nullptr;
-    }
-    else {
-        construct6 = exe::AmbientLight_Construct(allocate6);
-    }
-    self->lighting_C.address = addressOf(construct6);
-    const s32 allocateStaticSlot = exe::DirectionalLightPool_AllocateStaticSlot();
-    string.length = allocateStaticSlot;
-    struct { String part; u8 rest[4]; } string3_{};
-    String& string3 = string3_.part;
-    Node* construct7{};
-    if (allocateStaticSlot == 0) {
-        construct7 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(&string3, kText_TestDirectionalLight);
-        value2 = u8(value2 | 8);
-        construct7 = exe::DirectionalLight_Construct(allocateStaticSlot, &string3);
-    }
-    self->node_10.address = addressOf(construct7);
-    if (value2 & 8) string3.destroy();
-    auto* node_10 = self->node_10.get();
-    Object_27 local{};
-    local.field_0 = 1.0f;
-    local.field_4 = 0.0f;
-    local.field_8 = 0.0f;
-    local.field_C = 0.0f;
-    local.field_10 = 0.0f;
-    local.field_14 = 1.0f;
-    local.field_18 = 0.0f;
-    local.field_1C = 0.0f;
-    local.field_20 = 0.0f;
-    local.field_24 = 0.0f;
-    local.field_28 = 1.0f;
-    local.field_2C = 0.0f;
-    local.field_30 = 0.0f;
-    local.field_34 = 0.0f;
-    local.field_38 = 0.0f;
-    local.field_3C = 1.0f;
-    callVirtual(node_10, 14 /* SetLocalMatrix */, {&local});
-    exe::Lighting_ApplyConfiguration(self->lighting_C, self->node_10, g_E188A8->field_5FC);
-    exe::SceneResource_SetAmbientLight(construct5, self->lighting_C);
-    callVirtual(self->node_10.get(), 20 /* SetScene */, {construct5, 1});
-    exe::Scene_SetSceneResource(self->scene_4, construct5);
-    auto* vector3f2 = &self->node_10->field_1E0;
-    const float length2 = exe::Vector3f_Length(vector3f2);
-    const float x = !(length2 > 0.0f) ? 0.0f : 1.0f / length2;
-    string3.length = bitsOf(x * vector3f2->field_0);
-    string3.characters.address = bitsOf(vector3f2->field_4 * x);
-    at<float>(&string3, 8) = x * vector3f2->field_8;
-    float tangentX87Float{};
-    float characters4{};
-    float characters5{};
-    if (floatOf(string3.characters.address) >= 0.0f) {
-        tangentX87Float = exe::Math_TangentX87Float(0x3fa78d36);
-        characters4 = floatOf(string3.characters.address);
-        characters5 = tangentX87Float;
-    }
-    else {
-        characters4 = -exe::Math_TangentX87Float(0x3fa78d36);
-        tangentX87Float = floatOf(string3.characters.address);
-        characters5 = characters4;
-    }
-    if (characters4 > tangentX87Float) characters5 = floatOf(string3.characters.address);
-    string.characters.address = bitsOf(characters5);
-    string.length = string3.length;
-    at<float>(&string, 8) = at<float>(&string3, 8);
-    Vector3f vector3f{};
-    auto* normalize = exe::Vector3f_Normalize(&vector3f, &string);
-    const float z = normalize->z;
-    const float y = normalize->y;
-    auto* vector3f3 = &self->node_10->field_1E0;
-    vector3f3->field_0 = normalize->x;
-    vector3f3->field_4 = y;
-    vector3f3->field_8 = z;
-    auto* scene_4 = self->scene_4.get();
-    exe::Node_PropagateRootRegistration(self->node_10, scene_4, scene_4);
-    const s32 global_CE2220 = g_CE2220;
-    if (call<s32>(u32(global_CE2220), 0, {advance(construct3, 4)}) == 0) callVirtual(construct3, 0);
-    if (call<s32>(u32(global_CE2220), 0, {&construct5->field_1 + 3}) == 0) callVirtual(construct5, 0 /* InvokeDeletingDestructor */);
-    if (call<s32>(u32(global_CE2220), 0, {&construct4->field_4}) == 0) callVirtual(construct4, 0 /* InvokeDeletingDestructor */);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_93CCC0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
+    u32 &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word5C = memory<u32>(entry - 0x5C);
+    u32 &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
+    u32 &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74), &word78 = memory<u32>(entry - 0x78), &word7C = memory<u32>(entry - 0x7C);
+    u32 &word80 = memory<u32>(entry - 0x80), &word84 = memory<u32>(entry - 0x84), &word88 = memory<u32>(entry - 0x88), &word8C = memory<u32>(entry - 0x8C);
+    u32 &word90 = memory<u32>(entry - 0x90), &word94 = memory<u32>(entry - 0x94), &word98 = memory<u32>(entry - 0x98), &word9C = memory<u32>(entry - 0x9C);
+    u32 &wordA0 = memory<u32>(entry - 0xA0);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_Simple3dScene_Init;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word88 = ebx;
+    word8C = ebp;
+    word90 = esi;
+    word94 = edi;
+    ebx = 0;
+    word98 = 0x24u;
+    esi = ecx;
+    word84 = ebx;
+    enter(c, entry - 0x98, game::exe::fn::crt::newMemory, game::exe::fn::app::BSP_Simple3dScene_Init + 0x2B);  // operator_new_00bf681b
+    edi = eax;
+    word7C = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    word4 = ebx;
+    if (zero) goto at93CD2C;
+    word98 = game::exe::var::text::Simple3dSceneHandler;  // "Simple3dSceneHandler"
+    ecx = entry - 0x78;
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_Simple3dScene_Init + 0x4D);  // NativeString_Assign
+    eax = entry - 0x78;
+    ebx = 1;
+    word98 = eax;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(1);
+    word84 = ebx;
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_NativeScene_Construct, game::exe::fn::app::BSP_Simple3dScene_Init + 0x6A);  // NativeScene_Construct
+    goto at93CD2E;
+at93CD2C:
+    eax = 0;
+at93CD2E:
+    ebp |= 0xFFFFFFFFu;
+    { const u8 result = u8(u8(ebx) & 1); zero = result == 0; }
+    memory<u32>(esi + 4) = eax;
+    word4 = ebp;
+    if (zero) goto at93CD62;
+    ecx = word74;
+    ebx &= 0xFFFFFFFEu;
+    if (ecx == 0) goto at93CD62;
+    eax = word78;
+    word98 = 1;
+    eax += 1;
+    word9C = eax;
+    wordA0 = ecx;
+    enter(c, entry - 0xA0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_Simple3dScene_Init + 0x9B);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0xA0, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_Simple3dScene_Init + 0xA2);  // SizedStoragePool_ReturnBlock
+at93CD62:
+    ecx = 0x458u;
+    enter(c, entry - 0x94, game::exe::fn::render::takeCamera, game::exe::fn::app::BSP_Simple3dScene_Init + 0xAC);  // CameraPool_AllocateStaticRawSlot
+    edi = eax;
+    word7C = edi;
+    { const u32 result = u32(edi); zero = result == 0; }
+    word4 = 3;
+    if (zero) goto at93CDAC;
+    word98 = game::exe::var::text::SceneHandlerCamera;  // "SceneHandlerCamera"
+    ecx = entry - 0x78;
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_Simple3dScene_Init + 0xCF);  // NativeString_Assign
+    ecx = entry - 0x78;
+    ebx |= 2;
+    word98 = ecx;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(4);
+    word84 = ebx;
+    enter(c, entry - 0x98, game::exe::fn::render::startCamera, game::exe::fn::app::BSP_Simple3dScene_Init + 0xEA);  // Camera_Construct
+    goto at93CDAE;
+at93CDAC:
+    eax = 0;
+at93CDAE:
+    { const u8 result = u8(u8(ebx) & 2); zero = result == 0; }
+    memory<u32>(esi + 8) = eax;
+    word4 = ebp;
+    if (zero) goto at93CDDF;
+    ecx = word74;
+    ebx &= 0xFFFFFFFDu;
+    if (ecx == 0) goto at93CDDF;
+    eax = word78;
+    word98 = 1;
+    eax += 1;
+    word9C = eax;
+    wordA0 = ecx;
+    enter(c, entry - 0xA0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_Simple3dScene_Init + 0x118);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0xA0, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_Simple3dScene_Init + 0x11F);  // SizedStoragePool_ReturnBlock
+at93CDDF:
+    eax = memory<u32>(esi + 0x24);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    word7C = eax;
+    fpu.push(part<s32>(word7C, 0));
+    memory<u32>(esi + 0x18) = x0.u[0];
+    memory<u32>(esi + 0x20) = x0.u[0];
+    fpu[0] = fpu.add(fpu[0], memory<double>(game::exe::var::rdata::rdata_D7A210));
+    word98 = 0x34u;
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    { const u32 bits = memory<u32>(eax * 4 + game::exe::var::data::data_E0CF40); x0 = {}; x0.u[0] = bits; }
+    word7C = x0.u[0];
+    fpu.push(part<float>(word7C, 0));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC9D8));
+    memory<u32>(esi + 0x28) = x0.u[0];
+    memory<float>(esi + 0x2C) = float(fpu.pop());
+    enter(c, entry - 0x98, game::exe::fn::crt::newMemory, game::exe::fn::app::BSP_Simple3dScene_Init + 0x16D);  // operator_new_00bf681b
+    word7C = eax;
+    edi = 0;
+    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
+    word4 = 6;
+    if (zero) goto at93CE52;
+    ecx = eax;
+    enter(c, entry - 0x94, game::exe::fn::render::startViewport, game::exe::fn::app::BSP_Simple3dScene_Init + 0x18C);  // Viewport_Construct
+    word80 = eax;
+    goto at93CE56;
+at93CE52:
+    word80 = edi;
+at93CE56:
+    edx = word80;
+    ecx = memory<u32>(esi + 8);
+    word98 = edx;
+    word4 = ebp;
+    enter(c, entry - 0x98, game::exe::fn::render::setViewport, game::exe::fn::app::BSP_Simple3dScene_Init + 0x1AA);  // Camera_SetViewport
+    ecx = memory<u32>(esi + 8);
+    setLow(eax, 0x18u);
+    part<u8>(word84, 1) = u8(u8(eax));
+    part<u8>(word84, 0) = u8(u8(eax));
+    part<u8>(word84, 2) = u8(8);
+    part<u8>(word84, 3) = u8(1);
+    eax = word84;
+    word98 = eax;
+    enter(c, entry - 0x98, game::exe::fn::render::clearColour, game::exe::fn::app::BSP_Simple3dScene_Init + 0x1CB);  // Camera_SetClearColorWord
+    ecx = memory<u32>(esi + 8);
+    word98 = 7;
+    enter(c, entry - 0x98, game::exe::fn::render::clearFlags, game::exe::fn::app::BSP_Simple3dScene_Init + 0x1D5);  // Camera_SetClearFlags
+    word98 = 0x94u;
+    enter(c, entry - 0x98, game::exe::fn::crt::newMemory, game::exe::fn::app::BSP_Simple3dScene_Init + 0x1DF);  // operator_new_00bf681b
+    word7C = eax;
+    { const u32 left = eax, right = edi, result = u32(left - right); zero = result == 0; }
+    word4 = 7;
+    if (zero) goto at93CEC4;
+    ecx = eax;
+    enter(c, entry - 0x94, game::exe::fn::ocean::startFog, game::exe::fn::app::BSP_Simple3dScene_Init + 0x1FC);  // SystemFogOwner_Construct
+    edi = eax;
+    word7C = edi;
+    goto at93CEC8;
+at93CEC4:
+    word7C = edi;
+at93CEC8:
+    fpu.push(0.0);
+    word98 = ecx;
+    ecx = edi;
+    part<float>(word98, 0) = float(fpu.pop());
+    word4 = ebp;
+    enter(c, entry - 0x98, game::exe::fn::ocean::fog68, game::exe::fn::app::BSP_Simple3dScene_Init + 0x21C);  // SystemFogOwner_SetScalar68
+    fpu.push(0.0);
+    word98 = ecx;
+    part<float>(word98, 0) = float(fpu.pop());
+    ecx = edi;
+    enter(c, entry - 0x98, game::exe::fn::ocean::fog78, game::exe::fn::app::BSP_Simple3dScene_Init + 0x229);  // SystemFogOwner_SetScalar78
+    ecx = memory<u32>(esi + 8);
+    word98 = edi;
+    enter(c, entry - 0x98, game::exe::fn::render::BSP_Camera_SetSystemFogOwner, game::exe::fn::app::BSP_Simple3dScene_Init + 0x232);  // Camera_SetSystemFogOwner
+    ecx = memory<u32>(esi + 4);
+    word98 = ecx;
+    ecx = memory<u32>(esi + 8);
+    enter(c, entry - 0x98, game::exe::fn::ship::initModel, game::exe::fn::app::BSP_Simple3dScene_Init + 0x23E);  // Node_PropagateRootRegistration
+    ecx = memory<u32>(esi + 8);
+    word98 = 7;
+    enter(c, entry - 0x98, game::exe::fn::render::BSP_Camera_SetRenderModeAndMask, game::exe::fn::app::BSP_Simple3dScene_Init + 0x248);  // Camera_SetRenderModeAndMask
+    word98 = 0x3Cu;
+    enter(c, entry - 0x98, game::exe::fn::crt::newMemory, game::exe::fn::app::BSP_Simple3dScene_Init + 0x24F);  // operator_new_00bf681b
+    edi = eax;
+    word78 = edi;
+    { const u32 result = u32(edi); zero = result == 0; }
+    word4 = 8;
+    if (zero) goto at93CF54;
+    word98 = game::exe::var::text::MapLights;  // "MapLights"
+    ecx = entry - 0x6C;
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_Simple3dScene_Init + 0x275);  // NativeString_Assign
+    edx = entry - 0x6C;
+    ebx |= 4;
+    word98 = edx;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(9);
+    word84 = ebx;
+    enter(c, entry - 0x98, game::exe::fn::files::BSP_SceneResource_Construct, game::exe::fn::app::BSP_Simple3dScene_Init + 0x290);  // SceneResource_Construct
+    ebp = eax;
+    goto at93CF56;
+at93CF54:
+    ebp = 0;
+at93CF56:
+    edi |= 0xFFFFFFFFu;
+    { const u8 result = u8(u8(ebx) & 4); zero = result == 0; }
+    word4 = edi;
+    if (zero) goto at93CF87;
+    ecx = word68;
+    ebx &= 0xFFFFFFFBu;
+    if (ecx == 0) goto at93CF87;
+    eax = word6C;
+    word98 = 1;
+    eax += 1;
+    word9C = eax;
+    wordA0 = ecx;
+    enter(c, entry - 0xA0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_Simple3dScene_Init + 0x2C0);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0xA0, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_Simple3dScene_Init + 0x2C7);  // SizedStoragePool_ReturnBlock
+at93CF87:
+    word98 = 0x98u;
+    enter(c, entry - 0x98, game::exe::fn::crt::newMemory, game::exe::fn::app::BSP_Simple3dScene_Init + 0x2D1);  // operator_new_00bf681b
+    word78 = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xBu;
+    if (zero) goto at93CFB0;
+    ecx = eax;
+    enter(c, entry - 0x94, game::exe::fn::render::BSP_AmbientLight_Construct, game::exe::fn::app::BSP_Simple3dScene_Init + 0x2EE);  // AmbientLight_Construct
+    goto at93CFB2;
+at93CFB0:
+    eax = 0;
+at93CFB2:
+    ecx = 0x1ECu;
+    word4 = edi;
+    memory<u32>(esi + 0xC) = eax;
+    enter(c, entry - 0x94, game::exe::fn::render::BSP_DirectionalLightPool_AllocateStaticSlot, game::exe::fn::app::BSP_Simple3dScene_Init + 0x306);  // DirectionalLightPool_AllocateStaticSlot
+    edi = eax;
+    word78 = edi;
+    { const u32 result = u32(edi); zero = result == 0; }
+    word4 = 0xCu;
+    if (zero) goto at93D006;
+    word98 = game::exe::var::text::TestDirectionalLight;  // "TestDirectionalLight"
+    ecx = entry - 0x64;
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_Simple3dScene_Init + 0x329);  // NativeString_Assign
+    eax = entry - 0x64;
+    ebx |= 8;
+    word98 = eax;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(0xDu);
+    word84 = ebx;
+    enter(c, entry - 0x98, game::exe::fn::render::BSP_DirectionalLight_Construct, game::exe::fn::app::BSP_Simple3dScene_Init + 0x344);  // DirectionalLight_Construct
+    goto at93D008;
+at93D006:
+    eax = 0;
+at93D008:
+    { const u8 result = u8(u8(ebx) & 8); zero = result == 0; }
+    memory<u32>(esi + 0x10) = eax;
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at93D03A;
+    ecx = word60;
+    if (ecx == 0) goto at93D03A;
+    eax = word64;
+    word98 = 1;
+    eax += 1;
+    word9C = eax;
+    wordA0 = ecx;
+    enter(c, entry - 0xA0, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_Simple3dScene_Init + 0x373);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0xA0, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_Simple3dScene_Init + 0x37A);  // SizedStoragePool_ReturnBlock
+at93D03A:
+    x0 = {};
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    ecx = memory<u32>(esi + 0x10);
+    word4C = x1.u[0];
+    word48 = x0.u[0];
+    word44 = x0.u[0];
+    word40 = x0.u[0];
+    word3C = x0.u[0];
+    word38 = x1.u[0];
+    word34 = x0.u[0];
+    word30 = x0.u[0];
+    word2C = x0.u[0];
+    word28 = x0.u[0];
+    word24 = x1.u[0];
+    word20 = x0.u[0];
+    word1C = x0.u[0];
+    word18 = x0.u[0];
+    word14 = x0.u[0];
+    word10 = x1.u[0];
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x38);
+    eax = entry - 0x4C;
+    word98 = eax;
+    enter(c, entry - 0x98, edx, game::exe::fn::app::BSP_Simple3dScene_Init + 0x3FA);
+    eax = memory<u32>(game::exe::var::theGame);
+    ecx = memory<u32>(eax + 0x5FC);
+    edx = memory<u32>(esi + 0x10);
+    word98 = ecx;
+    ecx = memory<u32>(esi + 0xC);
+    enter(c, entry - 0x98, game::exe::fn::render::BSP_Lighting_ApplyConfiguration, game::exe::fn::app::BSP_Simple3dScene_Init + 0x411);  // Lighting_ApplyConfiguration
+    edx = memory<u32>(esi + 0xC);
+    word98 = edx;
+    ecx = ebp;
+    enter(c, entry - 0x98, game::exe::fn::render::BSP_SceneResource_SetAmbientLight, game::exe::fn::app::BSP_Simple3dScene_Init + 0x41C);  // SceneResource_SetAmbientLight
+    ecx = memory<u32>(esi + 0x10);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x50);
+    word98 = 1;
+    word9C = ebp;
+    enter(c, entry - 0x9C, edx, game::exe::fn::app::BSP_Simple3dScene_Init + 0x429);
+    ecx = memory<u32>(esi + 4);
+    word98 = ebp;
+    enter(c, entry - 0x98, game::exe::fn::files::BSP_Scene_SetSceneResource, game::exe::fn::app::BSP_Simple3dScene_Init + 0x432);  // Scene_SetSceneResource
+    edi = memory<u32>(esi + 0x10);
+    edi += 0x1E0u;
+    ecx = edi;
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Vector3f_Length, game::exe::fn::app::BSP_Simple3dScene_Init + 0x442);  // Vector3f_Length
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(0.0);
+    fpu.push(part<float>(word84, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto at93D11A;
+    fpu.push(1.0);
+    fpu[1] = fpu.div(fpu[0], fpu[1]); fpu.drop();
+    part<float>(word84, 0) = float(fpu.pop());
+    goto at93D125;
+at93D11A:
+    x0 = {};
+     fpu.drop();
+    word84 = x0.u[0];
+at93D125:
+    fpu.push(part<float>(word84, 0));
+    word98 = ecx;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi));
+    part<float>(word64, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 4));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word60, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(edi + 8));
+    part<float>(word5C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word60, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
+     fpu.drop();
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D19728));
+    part<float>(word98, 0) = float(fpu.pop());
+    if (carry) goto at93D168;
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_Math_TangentX87Float, game::exe::fn::app::BSP_Simple3dScene_Init + 0x49A);  // Math_TangentX87Float
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(part<float>(word84, 0));
+    fpu.push(part<float>(word60, 0));
+    goto at93D17B;
+at93D168:
+    enter(c, entry - 0x98, game::exe::fn::other::BSP_Math_TangentX87Float, game::exe::fn::app::BSP_Simple3dScene_Init + 0x4AD);  // Math_TangentX87Float
+    fpu[0] = -fpu[0];
+    part<float>(word84, 0) = float(fpu.pop());
+    fpu.push(part<float>(word60, 0));
+    fpu.push(part<float>(word84, 0));
+at93D17B:
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at93D189;
+    { const u32 bits = word60; x0 = {}; x0.u[0] = bits; }
+    goto at93D18F;
+at93D189:
+    { const u32 bits = word84; x0 = {}; x0.u[0] = bits; }
+at93D18F:
+    { const u32 bits = word64; x1 = {}; x1.u[0] = bits; }
+    word74 = x0.u[0];
+    { const u32 bits = word5C; x0 = {}; x0.u[0] = bits; }
+    edx = entry - 0x78;
+    ecx = entry - 0x58;
+    word78 = x1.u[0];
+    word70 = x0.u[0];
+    enter(c, entry - 0x94, game::exe::fn::other::BSP_Vector3f_Normalize, game::exe::fn::app::BSP_Simple3dScene_Init + 0x4FA);  // Vector3f_Normalize
+    { const u32 bits = memory<u32>(eax + 8); x2 = {}; x2.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax + 4); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    eax = memory<u32>(esi + 0x10);
+    eax += 0x1E0u;
+    memory<u32>(eax) = x0.u[0];
+    memory<u32>(eax + 4) = x1.u[0];
+    memory<u32>(eax + 8) = x2.u[0];
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(esi + 0x10);
+    word98 = eax;
+    enter(c, entry - 0x98, game::exe::fn::ship::initModel, game::exe::fn::app::BSP_Simple3dScene_Init + 0x52A);  // Node_PropagateRootRegistration
+    edi = word80;
+    esi = memory<u32>(game::exe::var::imports::interlockedDecrement);
+    ecx = edi + 4;
+    word98 = ecx;
+    enter(c, entry - 0x98, esi, game::exe::fn::app::BSP_Simple3dScene_Init + 0x53A);
+    if (eax != 0) goto at93D206;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x94, eax, game::exe::fn::app::BSP_Simple3dScene_Init + 0x546);
+at93D206:
+    ecx = ebp + 4;
+    word98 = ecx;
+    enter(c, entry - 0x98, esi, game::exe::fn::app::BSP_Simple3dScene_Init + 0x54C);
+    if (eax != 0) goto at93D219;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(edx);
+    ecx = ebp;
+    enter(c, entry - 0x94, eax, game::exe::fn::app::BSP_Simple3dScene_Init + 0x559);
+at93D219:
+    edi = word7C;
+    ecx = edi + 4;
+    word98 = ecx;
+    enter(c, entry - 0x98, esi, game::exe::fn::app::BSP_Simple3dScene_Init + 0x563);
+    if (eax != 0) goto at93D22F;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x94, eax, game::exe::fn::app::BSP_Simple3dScene_Init + 0x56F);
+at93D22F:
+    ecx = wordC;
+    edi = word94;
+    esi = word90;
+    ebp = word8C;
+    ebx = word88;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // ---- functions whose arguments come in registers
@@ -445,10 +684,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::function_930150), "auto_scene", "function_930150", GAME_STDCALL(function_930150)},
     {EXE_ROW(fn::other::BSP_Simple3dScene_Construct), "auto_scene", "Simple3dScene_Construct", GAME_MEMBER(Simple3dScene_Construct)},
     {EXE_ROW(fn::simple3dScene::release), "auto_scene", "Simple3dScene_Release", GAME_MEMBER(Simple3dScene_Release)},
-    {EXE_ROW(fn::app::BSP_Simple3dScene_Init), "auto_scene", "Simple3dScene_Init", GAME_MEMBER(Simple3dScene_Init)},
+    {EXE_ROW(fn::app::BSP_Simple3dScene_Init), "auto_scene", "Simple3dScene_Init", enter_93CCC0},
 };
 extern "C" const x32::Fn k3a_009295B0 = GAME_MEMBER(SEntity_DefaultInitSlotA4); extern "C" void k3_009295B0(x32::Cpu& c) { k3a_009295B0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0093CCC0 = GAME_MEMBER(Simple3dScene_Init); extern "C" void k3_0093CCC0(x32::Cpu& c) { k3a_0093CCC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0093CCC0 = enter_93CCC0; extern "C" void k3_0093CCC0(x32::Cpu& c) { k3a_0093CCC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00929D70 = GAME_MEMBER(EntityDetachAndKill); extern "C" void k3_00929D70(x32::Cpu& c) { k3a_00929D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093CB10 = GAME_MEMBER(Simple3dScene_Construct); extern "C" void k3_0093CB10(x32::Cpu& c) { k3a_0093CB10(c); }   // K3 direct target
 const bool installed = install(rows);

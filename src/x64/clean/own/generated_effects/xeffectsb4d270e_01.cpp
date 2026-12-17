@@ -1,6 +1,7 @@
 // xeffectsb4d270e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffectsb4d270e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffectsb4d270e {
@@ -398,120 +399,349 @@ void PostEffectOwner_Destroy(PostEffectOwner* self) {
 }
 
 // B4E470
-// to polish: 12 places without a name
-PostEffect20h* PostEffect20h_Construct(PostEffect20h* self, Material* material, FrameTargets* frameTargets, Object_35* object) {
-    self->field_0 = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    self->field_0 = kTable_PostEffect20Owner;
-    self->camera_C.address = 0;
-    self->generatedModel_10.address = 0;
-    self->material_14.address = 0;
-    self->frameTargets_1C.address = addressOf(frameTargets);
-    auto* allocate2 = as<FrameTargets>(allocate(64u));
-    s32 construct{};
-    if (!allocate2) {
-        construct = 0;
-    }
-    else {
-        construct = exe::FrameTargets_Construct(allocate2);
-    }
-    self->field_8 = construct;
-    struct { String part; u8 rest[24]; } string_{};
-    String& string = string_.part;
-    string.construct(pointer<char>(kText_pf44uf42uf41_mvfm));
-    auto* result = callVirtual<Object_36*>(g_F8D394.get(), 14, {&string});
-    string.destroy();
-    auto* result2 = callVirtual<Object_37*>(g_F8D394.get(), 23, {4, 4096, result});
-    letGo(result);
-    auto* allocationContextEntry = exe::MeshObject_AllocationContextEntry();
-    Geometry* construct2{};
-    if (!allocationContextEntry) {
-        construct2 = nullptr;
-    }
-    else {
-        construct2 = exe::MeshObject_Construct(allocationContextEntry);
-    }
-    exe::Geometry_SetVertexStream(construct2, 0, result2);
-    letGo(result2);
-    auto* forEffectName = exe::Material_CreateForEffectName(material);
-    self->material_14.address = addressOf(forEffectName);
-    exe::Material_SetParameterOwner(forEffectName, self, 0);
-    auto* create = exe::DrawSection_Create();
-    create->threshold = 0;
-    create->adoptedSubstreams.address = addressOf(frameTargets);
-    create->actualFileTypeIds0109db58 = 0;
-    create->primitiveType = (frameTargets != pointer<FrameTargets>(0x3)) + 4;
-    create->depth = (frameTargets != pointer<FrameTargets>(0x3)) + 1;
-    exe::DrawSection_SetMaterial(create, self->material_14);
-    exe::DrawSection_RebuildVertexLayout(create, construct2);
-    exe::Geometry_AppendDrawSection(construct2, create);
-    auto* allocateCanonicalSlot = exe::NativeModelPool_AllocateCanonicalSlot();
-    u32 value{};
-    GeneratedModel* construct3{};
-    if (!allocateCanonicalSlot) {
-        value = 0u;
-        construct3 = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(advance(&string, 8), kText_PostEffectSysObj);
-        construct3 = exe::GeneratedModel_Construct(allocateCanonicalSlot, advance(&string, 8));
-        value = 1u;
-    }
-    self->generatedModel_10.address = addressOf(construct3);
-    if (value & 1) {
-        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(at<s32>(&string, 12));
-        value &= 0xFEu;
-        if (sizedStoragePool) {
-            const s32 value2 = at<s32>(&string, 8) + 1;
-            auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
-            exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool, value2, 1);
-        }
-    }
-    exe::GeneratedModel_SetGeometry(self->generatedModel_10, 0, construct2, -1.0f, -1.0f);
-    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
-    Camera* construct4{};
-    if (!allocateStaticRawSlot) {
-        construct4 = nullptr;
-    }
-    else {
-        const s32 constructPrefixedHeader = exe::NativeString_ConstructPrefixedHeader(advance(&string, 16), kText_PostEffectSysCam, 0, material);
-        value = u8(value | 2);
-        construct4 = exe::Camera_Construct(allocateStaticRawSlot, constructPrefixedHeader);
-    }
-    self->camera_C.address = addressOf(construct4);
-    if (value & 2) advance(&string, 16)->destroy();
-    auto* allocate3 = as<Viewport>(allocate(52u));
-    Viewport* construct5{};
-    if (!allocate3) {
-        construct5 = nullptr;
-    }
-    else {
-        construct5 = exe::Viewport_Construct(allocate3);
-    }
-    if (object) {
-        const s32 result3 = callVirtual<s32>(object, 8);
-        const s32 result4 = callVirtual<s32>(object, 7);
-        at<s32>(&string, 28) = result3;
-        at<s32>(&string, 24) = result4;
-        exe::Viewport_SetDimensions(construct5, advance(&string, 24));
-    }
-    exe::Camera_SetViewport(self->camera_C, construct5);
-    if (construct5 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&construct5->users}) == 0) {
-        callVirtual(construct5, 0 /* InvokeDeletingDestructor */);
-    }
-    auto* allocate4 = as<PostEffectDrawRecord>(allocate(40u));
-    PostEffectDrawRecord* construct6{};
-    if (!allocate4) {
-        construct6 = nullptr;
-    }
-    else {
-        construct6 = exe::PostEffectDrawRecord_Construct(allocate4, 0, create, construct2, self->generatedModel_10, self->camera_C, 1.0f);
-    }
-    self->postEffectDrawRecord_18.address = addressOf(construct6);
-    const s32 global_CE2220 = g_CE2220;
-    if (call<s32>(u32(global_CE2220), 0, {&create->references}) == 0) callVirtual(create, 0 /* InvokeDeletingDestructor */);
-    if (call<s32>(u32(global_CE2220), 0, {&construct2->field_4}) == 0) callVirtual(construct2, 0);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_B4E470(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const Fpu fpu{c};
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    u32 &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
+    u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
+    u32 &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54);
+    u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::other::EHHandler_00cbfbab;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word3C = ebx;
+    word40 = ebp;
+    word44 = esi;
+    esi = ecx;
+    ebx = 0;
+    word38 = ebx;
+    memory<u32>(esi) = game::exe::vtable::EffectsCounted;
+    word48 = edi;
+    word30 = esi;
+    memory<u32>(esi + 4) = 1;
+    eax = arg2;
+    word4C = 0x40u;
+    word4 = ebx;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D61EC0;
+    memory<u32>(esi + 0xC) = ebx;
+    memory<u32>(esi + 0x10) = ebx;
+    memory<u32>(esi + 0x14) = ebx;
+    memory<u32>(esi + 0x1C) = eax;
+    enter(c, entry - 0x4C, game::exe::fn::crt::newMemory, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x56);  // operator_new_00bf681b
+    word34 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(1);
+    if (zero) goto atB4E4DF;
+    ecx = eax;
+    enter(c, entry - 0x48, game::exe::fn::render::startTargets, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x6D);  // FrameTargets_Construct
+    goto atB4E4E1;
+atB4E4DF:
+    eax = 0;
+atB4E4E1:
+    word4C = 1;
+    word50 = 0x11u;
+    ecx = entry - 0x2C;
+    part<u8>(word4, 0) = u8(u8(ebx));
+    memory<u32>(esi + 8) = eax;
+    word2C = ebx;
+    word28 = ebx;
+    enter(c, entry - 0x50, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x8D);  // NativeString_Resize
+    eax = word28;
+    if (eax == ebx) goto atB4E51B;
+    ecx = word2C;
+    ecx += 1;
+    word4C = ecx;
+    word50 = game::exe::var::text::pf44uf42uf41_mvfm;  // "pf44uf42uf41.mvfm"
+    word54 = eax;
+    enter(c, entry - 0x54, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_PostEffect20h_Construct + 0xA8);  // _memcpy
+atB4E51B:
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x38);
+    eax = entry - 0x2C;
+    word4C = eax;
+    part<u8>(word4, 0) = u8(2);
+    enter(c, entry - 0x4C, edx, game::exe::fn::other::BSP_PostEffect20h_Construct + 0xC2);
+    ebp = eax;
+    eax = word28;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(u8(ebx));
+    if (zero) goto atB4E557;
+    ecx = word2C;
+    word4C = 1;
+    ecx += 1;
+    word50 = ecx;
+    word54 = eax;
+    enter(c, entry - 0x54, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_PostEffect20h_Construct + 0xE0);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_PostEffect20h_Construct + 0xE7);  // SizedStoragePool_ReturnBlock
+atB4E557:
+    ecx = memory<u32>(game::exe::var::mission::renderer);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x5C);
+    word4C = ebp;
+    word50 = 0x1000u;
+    word54 = 4;
+    enter(c, entry - 0x54, edx, game::exe::fn::other::BSP_PostEffect20h_Construct + 0xFC);
+    edi = eax;
+    eax = ebp + 4;
+    word4C = eax;
+    enter(c, entry - 0x4C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::other::BSP_PostEffect20h_Construct + 0x108);
+    if (eax != 0) goto atB4E585;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(edx);
+    ecx = ebp;
+    enter(c, entry - 0x48, eax, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x115);
+atB4E585:
+    ecx = 0xBCu;
+    enter(c, entry - 0x48, game::exe::fn::menu::allocateMesh, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x11F);  // MeshObject_AllocationContextEntry
+    word34 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(3);
+    if (zero) goto atB4E5AB;
+    ecx = eax;
+    enter(c, entry - 0x48, game::exe::fn::menu::constructMesh, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x133);  // MeshObject_Construct
+    ebp = eax;
+    word34 = ebp;
+    goto atB4E5B1;
+atB4E5AB:
+    word34 = ebx;
+    ebp = ebx;
+atB4E5B1:
+    word4C = edi;
+    word50 = ebx;
+    ecx = ebp;
+    part<u8>(word4, 0) = u8(u8(ebx));
+    enter(c, entry - 0x50, game::exe::fn::menu::setCorners, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x14E);  // Geometry_SetVertexStream
+    ecx = edi + 4;
+    word4C = ecx;
+    enter(c, entry - 0x4C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::other::BSP_PostEffect20h_Construct + 0x158);
+    if (eax != 0) goto atB4E5D4;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x48, eax, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x164);
+atB4E5D4:
+    ecx = arg1;
+    enter(c, entry - 0x48, game::exe::fn::menu::createMaterial, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x16D);  // Material_CreateForEffectName
+    word4C = ebx;
+    word50 = esi;
+    ecx = eax;
+    memory<u32>(esi + 0x14) = eax;
+    enter(c, entry - 0x50, game::exe::fn::menu::setOwner, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x179);  // Material_SetParameterOwner
+    enter(c, entry - 0x48, game::exe::fn::menu::createSection, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x17E);  // DrawSection_Create
+    edi = eax;
+    eax = arg2;
+    ecx = 0;
+    setLow(ecx, (eax != 3) ? 1 : 0);
+    edx = 0;
+    memory<u32>(edi + 0xC) = ebx;
+    memory<u32>(edi + 0x10) = eax;
+    memory<u32>(edi + 0x14) = ebx;
+    ecx += 4;
+    setLow(edx, (eax != 3) ? 1 : 0);
+    memory<u32>(edi + 8) = ecx;
+    ecx = edi;
+    edx += 1;
+    memory<u32>(edi + 0x18) = edx;
+    eax = memory<u32>(esi + 0x14);
+    word4C = eax;
+    enter(c, entry - 0x4C, game::exe::fn::section::setMaterial, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x1B4);  // DrawSection_SetMaterial
+    word4C = ebp;
+    ecx = edi;
+    enter(c, entry - 0x4C, game::exe::fn::menu::rebuildLayout, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x1BC);  // DrawSection_RebuildVertexLayout
+    word4C = edi;
+    ecx = ebp;
+    enter(c, entry - 0x4C, game::exe::fn::menu::appendSection, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x1C4);  // Geometry_AppendDrawSection
+    ecx = 0x184u;
+    enter(c, entry - 0x48, game::exe::fn::menu::allocateNode, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x1CE);  // NativeModelPool_AllocateCanonicalSlot
+    ebp = eax;
+    arg2 = ebp;
+    { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(4);
+    if (zero) goto atB4E676;
+    word4C = game::exe::var::text::PostEffectSysObj;  // "PostEffectSysObj"
+    ecx = entry - 0x24;
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x1EB);  // NativeString_Assign
+    ecx = entry - 0x24;
+    word4C = ecx;
+    ecx = ebp;
+    part<u8>(word4, 0) = u8(5);
+    word38 = 1;
+    enter(c, entry - 0x4C, game::exe::fn::effects::generatedModel, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x204);  // GeneratedModel_Construct
+    goto atB4E678;
+atB4E676:
+    eax = 0;
+atB4E678:
+    { const u8 result = u8(part<u8>(word38, 0) & 1); zero = result == 0; }
+    memory<u32>(esi + 0x10) = eax;
+    word4 = ebx;
+    if (zero) goto atB4E6AA;
+    ecx = word20;
+    word38 &= 0xFFFFFFFEu;
+    if (ecx == ebx) goto atB4E6AA;
+    eax = word24;
+    word4C = 1;
+    eax += 1;
+    word50 = eax;
+    word54 = ecx;
+    enter(c, entry - 0x54, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x233);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x23A);  // SizedStoragePool_ReturnBlock
+atB4E6AA:
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
+    edx = word34;
+    ecx = memory<u32>(esi + 0x10);
+    part<float>(word4C, 0) = float(fpu[0]);
+    part<float>(word50, 0) = float(fpu.pop());
+    word54 = edx;
+    word58 = ebx;
+    enter(c, entry - 0x58, game::exe::fn::menu::setMesh, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x258);  // GeneratedModel_SetGeometry
+    ecx = 0x458u;
+    enter(c, entry - 0x48, game::exe::fn::render::takeCamera, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x262);  // CameraPool_AllocateStaticRawSlot
+    ebp = eax;
+    arg2 = ebp;
+    { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(7);
+    if (zero) goto atB4E708;
+    eax = arg1;
+    word4C = eax;
+    edx = game::exe::var::text::PostEffectSysCam;  // "PostEffectSysCam - "
+    ecx = entry - 0x1C;
+    enter(c, entry - 0x4C, game::exe::fn::other::BSP_NativeString_ConstructPrefixedHeader, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x284);  // NativeString_ConstructPrefixedHeader
+    word38 |= 2;
+    word4C = eax;
+    ecx = ebp;
+    part<u8>(word4, 0) = u8(8);
+    enter(c, entry - 0x4C, game::exe::fn::render::startCamera, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x296);  // Camera_Construct
+    goto atB4E70A;
+atB4E708:
+    eax = 0;
+atB4E70A:
+    { const u8 result = u8(part<u8>(word38, 0) & 2); zero = result == 0; }
+    memory<u32>(esi + 0xC) = eax;
+    word4 = ebx;
+    if (zero) goto atB4E737;
+    ecx = word18;
+    if (ecx == ebx) goto atB4E737;
+    eax = word1C;
+    word4C = 1;
+    eax += 1;
+    word50 = eax;
+    word54 = ecx;
+    enter(c, entry - 0x54, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x2C0);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x54, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x2C7);  // SizedStoragePool_ReturnBlock
+atB4E737:
+    word4C = 0x34u;
+    enter(c, entry - 0x4C, game::exe::fn::crt::newMemory, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x2CE);  // operator_new_00bf681b
+    arg2 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0xAu);
+    if (zero) goto atB4E759;
+    ecx = eax;
+    enter(c, entry - 0x48, game::exe::fn::render::startViewport, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x2E5);  // Viewport_Construct
+    ebp = eax;
+    goto atB4E75B;
+atB4E759:
+    ebp = 0;
+atB4E75B:
+    ecx = arg3;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(u8(ebx));
+    if (zero) goto atB4E795;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x20);
+    enter(c, entry - 0x48, eax, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x2FE);
+    ecx = arg3;
+    edx = memory<u32>(ecx);
+    arg2 = eax;
+    eax = memory<u32>(edx + 0x1C);
+    enter(c, entry - 0x48, eax, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x30D);
+    ecx = arg2;
+    edx = entry - 0x14;
+    word10 = ecx;
+    word4C = edx;
+    ecx = ebp;
+    word14 = eax;
+    enter(c, entry - 0x4C, game::exe::fn::render::viewportSize, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x325);  // Viewport_SetDimensions
+atB4E795:
+    ecx = memory<u32>(esi + 0xC);
+    word4C = ebp;
+    enter(c, entry - 0x4C, game::exe::fn::render::setViewport, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x32E);  // Camera_SetViewport
+    if (ebp == ebx) goto atB4E7B9;
+    eax = ebp + 4;
+    word4C = eax;
+    enter(c, entry - 0x4C, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::other::BSP_PostEffect20h_Construct + 0x33C);
+    if (eax != 0) goto atB4E7B9;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(edx);
+    ecx = ebp;
+    enter(c, entry - 0x48, eax, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x349);
+atB4E7B9:
+    word4C = 0x28u;
+    enter(c, entry - 0x4C, game::exe::fn::crt::newMemory, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x350);  // operator_new_00bf681b
+    arg2 = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    ebp = word34;
+    part<u8>(word4, 0) = u8(0xBu);
+    if (zero) goto atB4E7F3;
+    fpu.push(1.0);
+    edx = memory<u32>(esi + 0x10);
+    word4C = ecx;
+    part<float>(word4C, 0) = float(fpu.pop());
+    ecx = memory<u32>(esi + 0xC);
+    fpu.push(0.0);
+    word50 = ecx;
+    word54 = edx;
+    word58 = ebp;
+    word5C = edi;
+    word60 = ecx;
+    ecx = eax;
+    part<float>(word60, 0) = float(fpu.pop());
+    enter(c, entry - 0x60, game::exe::fn::render::BSP_PostEffectDrawRecord_Construct, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x381);  // PostEffectDrawRecord_Construct
+    goto atB4E7F5;
+atB4E7F3:
+    eax = 0;
+atB4E7F5:
+    memory<u32>(esi + 0x18) = eax;
+    eax = edi + 4;
+    part<u8>(word4, 0) = u8(u8(ebx));
+    ebx = memory<u32>(game::exe::var::imports::interlockedDecrement);
+    word4C = eax;
+    enter(c, entry - 0x4C, ebx, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x398);
+    if (eax != 0) goto atB4E814;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x48, eax, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x3A4);
+atB4E814:
+    ecx = ebp + 4;
+    word4C = ecx;
+    enter(c, entry - 0x4C, ebx, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x3AA);
+    if (eax != 0) goto atB4E827;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(edx);
+    ecx = ebp;
+    enter(c, entry - 0x48, eax, game::exe::fn::other::BSP_PostEffect20h_Construct + 0x3B7);
+atB4E827:
+    ecx = wordC;
+    edi = word48;
+    eax = esi;
+    esi = word44;
+    ebp = word40;
+    ebx = word3C;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0x10; return;
 }
 
 // B4E840
@@ -653,40 +883,98 @@ PostEffectDrawRecord* PostEffectDrawRecord_Construct(PostEffectDrawRecord* self,
 }
 
 // B52860
-void PostEffectState_InitializeDust(PostEffectState* self) {
-    self->field_20 = 0.0f;
-    self->field_34 = 0;
-    self->field_38 = 0.0f;
-    auto* allocate2 = as<PostEffect24h>(allocate(36u));
-    String string{};
-    PostEffect24h* construct{};
-    u32 value{};
-    if (!allocate2) {
-        value = 0u;
-        construct = nullptr;
-    }
-    else {
-        exe::NativeString_Assign(&string, kText_oldfilm_dust_mshd);
-        construct = exe::PostEffect24h_Construct(allocate2, &string, 2, 0);
-        value = 1u;
-    }
-    self->postEffect24h_68.address = addressOf(construct);
-    if (value & 1) string.destroy();
-    const s32 value_3C = self->field_3C;
-    exe::Material_SetTextureSlot(exe::PostEffect_GetMaterial(self->postEffect24h_68), 0, value_3C);
-    self->field_6C = 0.0f;
-    self->field_78 = 0;
-    self->field_A0 = 0.0f;
-    self->field_B4 = 0;
-    self->field_B8 = 0.0f;
-    self->field_8 = 0.0f;
-    self->field_C = 0.0f;
-    self->field_10 = 1.0f;
-    self->field_BC = 1;
-    self->field_C0 = 0.0f;
-    self->field_14 = 0.0f;
-    self->field_C4 = 0.0f;
-    self->field_C8 = 0.0f;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_B52860(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::other::EHHandler_00cc0014;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word20 = ebx;
+    word24 = esi;
+    esi = ecx;
+    ebx = 0;
+    word1C = ebx;
+    x0 = {};
+    word28 = edi;
+    word2C = 0x24u;
+    memory<u32>(esi + 0x20) = x0.u[0];
+    memory<u8>(esi + 0x34) = u8(u8(ebx));
+    memory<u32>(esi + 0x38) = x0.u[0];
+    enter(c, entry - 0x2C, game::exe::fn::crt::newMemory, game::exe::fn::app::BSP_PostEffectState_InitializeDust + 0x3A);  // operator_new_00bf681b
+    edi = eax;
+    word18 = edi;
+    { const u32 result = u32(edi); zero = result == 0; }
+    word4 = ebx;
+    if (zero) goto atB528D9;
+    word2C = game::exe::var::text::oldfilm_dust_mshd;  // "oldfilm_dust.mshd"
+    ecx = entry - 0x14;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::app::BSP_PostEffectState_InitializeDust + 0x59);  // NativeString_Assign
+    word2C = 0;
+    word30 = 2;
+    eax = entry - 0x14;
+    ebx = 1;
+    word34 = eax;
+    ecx = edi;
+    part<u8>(word4, 0) = u8(1);
+    word1C = ebx;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_PostEffect24h_Construct, game::exe::fn::app::BSP_PostEffectState_InitializeDust + 0x77);  // PostEffect24h_Construct
+    goto atB528DB;
+atB528D9:
+    eax = 0;
+atB528DB:
+    { const u8 result = u8(u8(ebx) & 1); zero = result == 0; }
+    memory<u32>(esi + 0x68) = eax;
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto atB5290A;
+    ecx = word10;
+    if (ecx == 0) goto atB5290A;
+    eax = word14;
+    word2C = 1;
+    eax += 1;
+    word30 = eax;
+    word34 = ecx;
+    enter(c, entry - 0x34, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::app::BSP_PostEffectState_InitializeDust + 0xA3);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::app::BSP_PostEffectState_InitializeDust + 0xAA);  // SizedStoragePool_ReturnBlock
+atB5290A:
+    ecx = memory<u32>(esi + 0x3C);
+    word2C = ecx;
+    ecx = memory<u32>(esi + 0x68);
+    word30 = 0;
+    enter(c, entry - 0x30, game::exe::fn::render::BSP_PostEffect_GetMaterial, game::exe::fn::app::BSP_PostEffectState_InitializeDust + 0xB8);  // PostEffect_GetMaterial
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::material::setTextureSlot, game::exe::fn::app::BSP_PostEffectState_InitializeDust + 0xBF);  // Material_SetTextureSlot
+    x0 = {};
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x1 = {}; x1.u[0] = bits; }
+    ecx = wordC;
+    memory<u32>(esi + 0x6C) = x0.u[0];
+    memory<u32>(esi + 0x78) = 0;
+    memory<u32>(esi + 0xA0) = x0.u[0];
+    memory<u8>(esi + 0xB4) = u8(0);
+    memory<u32>(esi + 0xB8) = x0.u[0];
+    memory<u32>(esi + 8) = x0.u[0];
+    memory<u32>(esi + 0xC) = x0.u[0];
+    edi = word28;
+    memory<u32>(esi + 0x10) = x1.u[0];
+    memory<u8>(esi + 0xBC) = u8(1);
+    memory<u32>(esi + 0xC0) = x0.u[0];
+    memory<u32>(esi + 0x14) = x0.u[0];
+    memory<u32>(esi + 0xC4) = x0.u[0];
+    memory<u32>(esi + 0xC8) = x0.u[0];
+    esi = word24;
+    ebx = word20;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
@@ -697,11 +985,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_PostEffect_SubmitCurrentEntry), "auto_effects", "PostEffect_SubmitCurrentEntry", GAME_MEMBER(PostEffect_SubmitCurrentEntry)},
     {EXE_ROW(fn::effects::PostEffect20Owner_Destroy), "auto_effects", "PostEffect20Owner_Destroy", GAME_MEMBER(PostEffect20Owner_Destroy)},
     {EXE_ROW(fn::effects::PostEffectOwner_Destroy), "auto_effects", "PostEffectOwner_Destroy", GAME_MEMBER(PostEffectOwner_Destroy)},
-    {EXE_ROW(fn::other::BSP_PostEffect20h_Construct), "auto_effects", "PostEffect20h_Construct", GAME_MEMBER(PostEffect20h_Construct)},
+    {EXE_ROW(fn::other::BSP_PostEffect20h_Construct), "auto_effects", "PostEffect20h_Construct", enter_B4E470},
     {EXE_ROW(fn::other::BSP_PostEffect24h_Construct), "auto_effects", "PostEffect24h_Construct", GAME_MEMBER(PostEffect24h_Construct)},
     {EXE_ROW(fn::render::sizeOf), "auto_effects", "PostEffectPass_GetExtent", GAME_MEMBER(PostEffectPass_GetExtent)},
     {EXE_ROW(fn::render::BSP_PostEffectDrawRecord_Construct), "auto_effects", "PostEffectDrawRecord_Construct", GAME_MEMBER(PostEffectDrawRecord_Construct)},
-    {EXE_ROW(fn::app::BSP_PostEffectState_InitializeDust), "auto_effects", "PostEffectState_InitializeDust", GAME_MEMBER(PostEffectState_InitializeDust)},
+    {EXE_ROW(fn::app::BSP_PostEffectState_InitializeDust), "auto_effects", "PostEffectState_InitializeDust", enter_B52860},
 };
 extern "C" const x32::Fn k3a_00B4D500 = GAME_STDCALL(PostEffect_SampleOffsetsBloom15); extern "C" void k3_00B4D500(x32::Cpu& c) { k3a_00B4D500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4D980 = GAME_STDCALL(PostEffect_SampleOffsetsGaussBlur5x5); extern "C" void k3_00B4D980(x32::Cpu& c) { k3a_00B4D980(c); }   // K3 direct target
@@ -709,7 +997,7 @@ extern "C" const x32::Fn k3a_00B4DCC0 = GAME_MEMBER(PostEffect_DrawFullscreenPri
 extern "C" const x32::Fn k3a_00B4E840 = GAME_MEMBER(PostEffect24h_Construct); extern "C" void k3_00B4E840(x32::Cpu& c) { k3a_00B4E840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4D270 = GAME_MEMBER(PostEffectCapture_SetSurfaceIndex); extern "C" void k3_00B4D270(x32::Cpu& c) { k3a_00B4D270(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4DEF0 = GAME_MEMBER(PostEffect_SubmitCurrentEntry); extern "C" void k3_00B4DEF0(x32::Cpu& c) { k3a_00B4DEF0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B4E470 = GAME_MEMBER(PostEffect20h_Construct); extern "C" void k3_00B4E470(x32::Cpu& c) { k3a_00B4E470(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4E470 = enter_B4E470; extern "C" void k3_00B4E470(x32::Cpu& c) { k3a_00B4E470(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B51BD0 = GAME_MEMBER(PostEffectDrawRecord_Construct); extern "C" void k3_00B51BD0(x32::Cpu& c) { k3a_00B51BD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B4ED30 = GAME_MEMBER(PostEffectPass_GetExtent); extern "C" void k3_00B4ED30(x32::Cpu& c) { k3a_00B4ED30(c); }   // K3 direct target
 const bool installed = install(rows);

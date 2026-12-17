@@ -184,11 +184,10 @@ void placeTorpedo(Torpedo* torpedo, float seconds) {
     Matrix& local = localOf(torpedo->propeller.get());
     local = torpedo->propellerSettled;
     const Vec3 axis = torpedo->propellerSettled.forward;
-    const float angle = seconds * kPropellerTurns, c = std::cos(angle), s = std::sin(angle);
-    for (Vec3* side : {&local.right, &local.up, &local.forward}) {
-        const Vec3 along = axis * dot(*side, axis), across = *side - along;
-        if (dot(across, across) >= 1e-4f) *side = across * c + along + cross(axis, across) * s;
-    }
+    const float angle = seconds * kPropellerTurns;
+    local.forward = turnedAround(local.forward, axis, angle);              // forward and up go around the axis, right follows from them
+    local.up = turnedAround(local.up, axis, angle);
+    call(exe::fn::math::makeSquare, &local);
 }
 
 // ---- rockets

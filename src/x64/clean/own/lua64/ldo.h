@@ -13,8 +13,11 @@
 #include "lzio.h"
 
 
+/* vm64: the distance of two guest addresses as the exe takes it, 32 bits with a sign (a 64-bit difference would not wrap) */
+#define guestbytes(a,b)	((int)((unsigned int)(uintptr_t)(a) - (unsigned int)(uintptr_t)(b)))
+
 #define luaD_checkstack(L,n)	\
-  if ((char *)L->stack_last - (char *)L->top <= (n)*(int)sizeof(TValue)) \
+  if (guestbytes(L->stack_last, L->top) <= (n)*(int)sizeof(TValue)) \
     luaD_growstack(L, n); \
   else condhardstacktests(luaD_reallocstack(L, L->stacksize - EXTRA_STACK - 1));
 

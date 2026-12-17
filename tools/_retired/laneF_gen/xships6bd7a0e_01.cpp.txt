@@ -1,0 +1,10 @@
+// 6D07B0
+void MotherShipSite_ReadState(MotherShipSite* self, SaveReader* saveReader) {
+    exe::AirOpsSite_ReadState(self, saveReader);
+    callVirtual(saveReader, 4, {0, kText_loadDelay, 2, &self->field_9C});
+    exe::SaveReader_ReadObserverRef(saveReader, &self->field_A0, 0, kText_justLiftedUpID);
+    Object_16 local{};
+    exe::ArchiveReaderRef_Open(saveReader, &local, 0, kText_elevator);
+    exe::ElevatorPlatform_ReadState(&self->field_44, local.field_0, local.field_4, local.field_8);
+}
+

@@ -169,11 +169,6 @@ s32 function_749140() {
     return 5;
 }
 
-// 749150
-s32 VehicleClassDummyTarget_CreateInstanceNull(u32) {
-    return 0;
-}
-
 // 74A000
 // to polish: 38 places without a name
 void STL_Copy4C(Object_17* object, Object_17* object2, Object_18* object3) {
@@ -309,7 +304,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::function_748B10), "lanec_shared", "function_748B10", GAME_MEMBER(function_748B10)},
     {EXE_ROW(fn::shared::function_748FF0), "lanec_shared", "function_748FF0", GAME_STDCALL(function_748FF0)},
     {EXE_ROW(fn::shared::function_749140), "lanec_shared", "function_749140", GAME_STDCALL(function_749140)},
-    {EXE_ROW(fn::shared::VehicleClassDummyTarget_CreateInstanceNull), "lanec_shared", "VehicleClassDummyTarget_CreateInstanceNull", GAME_STDCALL(VehicleClassDummyTarget_CreateInstanceNull)},
     {EXE_ROW(fn::other::STL_Copy4C_0074a000), "lanec_shared", "STL_Copy4C", GAME_CDECL(STL_Copy4C)},
     {EXE_ROW(fn::other::STL_CopyBackward4C_0074a0b0), "lanec_shared", "STL_CopyBackward4C", GAME_CDECL(STL_CopyBackward4C)},
     {EXE_ROW(fn::shared::function_74A1B0), "lanec_shared", "function_74A1B0", GAME_MEMBER(function_74A1B0)},

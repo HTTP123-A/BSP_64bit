@@ -401,11 +401,6 @@ s32 function_93A1C0(Bad_alloc_std* self) {
     return addressOf(allocate(u32(s32(addressOf(self)) * 16)));
 }
 
-// BC3010
-float Raw_LoadF32_2C(Raw* self) {
-    return self->field_2C;
-}
-
 // BC3030
 s32 NativeTaggedBCBD_ReadDword14(Object_32* self) {
     return self->field_14;
@@ -474,7 +469,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::STL_UninitializedFillNRefPtr), "lanec_effects", "STL_UninitializedFillNRefPtr", GAME_REGISTERS(STL_UninitializedFillNRefPtr)},
     {EXE_ROW(fn::other::STL_Vector_InsertN_0081E8C0), "lanec_effects", "STL_Vector_InsertN", GAME_MEMBER(STL_Vector_InsertN)},
     {EXE_ROW(fn::ships::fn_93A1C0), "lanec_effects", "function_93A1C0", GAME_MEMBER(function_93A1C0)},
-    {EXE_ROW(fn::other::BSP_Raw_LoadF32_2C_00bc3010), "lanec_effects", "Raw_LoadF32_2C", GAME_MEMBER(Raw_LoadF32_2C)},
     {EXE_ROW(fn::effects::NativeTaggedBCBD_ReadDword14), "lanec_effects", "NativeTaggedBCBD_ReadDword14", GAME_MEMBER(NativeTaggedBCBD_ReadDword14)},
     {EXE_ROW(fn::other::BSP_NativeTaggedBCBD_ReadDword68_00bc3080), "lanec_effects", "NativeTaggedBCBD_ReadDword68", GAME_MEMBER(NativeTaggedBCBD_ReadDword68)},
     {EXE_ROW(fn::effects::STL_Pod8Range_UninitializedCopy), "lanec_effects", "STL_Pod8Range_UninitializedCopy", GAME_REGISTERS(STL_Pod8Range_UninitializedCopy)},
@@ -492,7 +486,6 @@ extern "C" const x32::Fn k3a_0081C380 = GAME_CDECL(STL_UncheckedCopyBackwardRefP
 extern "C" const x32::Fn k3a_0081C4D0 = GAME_REGISTERS(STL_UninitializedCopyRefPtrPair); extern "C" void k3_0081C4D0(x32::Cpu& c) { k3a_0081C4D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0081E8C0 = GAME_MEMBER(STL_Vector_InsertN); extern "C" void k3_0081E8C0(x32::Cpu& c) { k3a_0081E8C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0093A1C0 = GAME_MEMBER(function_93A1C0); extern "C" void k3_0093A1C0(x32::Cpu& c) { k3a_0093A1C0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BC3010 = GAME_MEMBER(Raw_LoadF32_2C); extern "C" void k3_00BC3010(x32::Cpu& c) { k3a_00BC3010(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC3080 = GAME_MEMBER(NativeTaggedBCBD_ReadDword68); extern "C" void k3_00BC3080(x32::Cpu& c) { k3a_00BC3080(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

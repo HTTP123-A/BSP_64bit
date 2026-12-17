@@ -1,6 +1,7 @@
 // xnetworka3d740e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetworka3d740e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetworka3d740e {
@@ -55,44 +56,141 @@ BSP* cNetworkServer_Construct(BSP* self) {
 }
 
 // A3DCF0
-void cNetworkServer_Destruct(BSP* self) {
-    self->model = kTable_BSP;
-    self->field_819 = 1;
-    if (self->field_868.field_8 != 0) {
-        auto* child_0 = self->field_868.field_4->field_0.get();
-        auto* object = &self->field_868;
-        self->field_874.address = addressOf(object);
-        for (;;) {
-            self->field_878.address = addressOf(child_0);
-            auto* child_4 = object->field_4.get();
-            if (self->field_878.get() == child_4) break;
-            auto* object2 = &self->field_878->field_8->field_D74;
-            exe::NetworkConsoleSend_EnqueuePacket(g_F8ABDC, self->field_858, object2, 7, 0, 0, 0);
-            exe::NetworkConsoleSend_RequestDisconnectByIpv4(g_F8ABDC, &self->field_878->field_8->field_D74, 2.0f);
-            child_0 = self->field_878->field_0.get();
-        }
-    }
-    auto* object_10 = g_F8A2FC.get();
-    if (object_10 && callVirtual<bool>(object_10, 103)) exe::cNetworkConsole_UnregisterKey(self);
-    exe::cNetworkConsole_CloseSockets(self);
-    self->field_818 = 0;
-    auto* child_42 = self->field_868.field_4.get();
-    auto* child_02 = child_42->field_0.get();
-    child_42->field_0.address = addressOf(child_42);
-    auto* child_43 = self->field_868.field_4.get();
-    child_43->field_4.address = addressOf(child_43);
-    self->field_868.field_8 = 0;
-    if (child_02 != self->field_868.field_4.get()) {
-        for (;;) {
-            auto* child_03 = child_02->field_0.get();
-            exe::free(child_02);
-            if (child_03 == self->field_868.field_4.get()) break;
-            child_02 = child_03;
-        }
-    }
-    exe::free(self->field_868.field_4);
-    self->field_868.field_4.address = 0;
-    exe::function_A39550(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_A3DCF0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_cNetworkServer_Destruct;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = esi;
+    esi = ecx;
+    word18 = edi;
+    word10 = esi;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D23F60;
+    eax = 1;
+    word4 = eax;
+    memory<u8>(esi + 0x819) = u8(u8(eax));
+    eax = memory<u32>(esi + 0x870);
+    { const u32 result = u32(eax); carry = false; zero = result == 0; }
+    if (carry || zero) goto atA3DE36;
+    eax = memory<u32>(esi + 0x86C);
+    eax = memory<u32>(eax);
+    word1C = ebp;
+    ebp = esi + 0x868;
+    memory<u32>(esi + 0x874) = ebp;
+atA3DD46:
+    memory<u32>(esi + 0x878) = eax;
+    eax = memory<u32>(esi + 0x874);
+    { const u32 result = u32(eax); zero = result == 0; }
+    edi = memory<u32>(ebp + 4);
+    if (zero) goto atA3DD5D;
+    if (eax == ebp) goto atA3DD62;
+atA3DD5D:
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x72);  // LIBCRT_unmatched_00bf6713
+atA3DD62:
+    if (memory<u32>(esi + 0x878) == edi) goto atA3DE35;
+    if (memory<u32>(esi + 0x874) != 0) goto atA3DD7C;
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x8C);  // LIBCRT_unmatched_00bf6713
+atA3DD7C:
+    eax = memory<u32>(esi + 0x874);
+    ecx = memory<u32>(esi + 0x878);
+    if (ecx != memory<u32>(eax + 4)) goto atA3DD92;
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xA2);  // LIBCRT_unmatched_00bf6713
+atA3DD92:
+    edx = memory<u32>(esi + 0x878);
+    eax = memory<u32>(edx + 8);
+    ecx = memory<u32>(esi + 0x858);
+    word20 = 0;
+    word24 = 0;
+    word28 = 0;
+    word2C = 7;
+    eax += 0xD74u;
+    word30 = eax;
+    word34 = ecx;
+    ecx = memory<u32>(game::exe::var::data::data_F8ABDC);
+    enter(c, entry - 0x34, game::exe::fn::network::BSP_NetworkConsoleSend_EnqueuePacket, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xCB);  // NetworkConsoleSend_EnqueuePacket
+    if (memory<u32>(esi + 0x874) != 0) goto atA3DDC9;
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xD9);  // LIBCRT_unmatched_00bf6713
+atA3DDC9:
+    edx = memory<u32>(esi + 0x874);
+    eax = memory<u32>(esi + 0x878);
+    if (eax != memory<u32>(edx + 4)) goto atA3DDDF;
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0xEF);  // LIBCRT_unmatched_00bf6713
+atA3DDDF:
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_CE3958));
+    word20 = ecx;
+    ecx = memory<u32>(esi + 0x878);
+    part<float>(word20, 0) = float(fpu.pop());
+    edx = memory<u32>(ecx + 8);
+    ecx = memory<u32>(game::exe::var::data::data_F8ABDC);
+    edx += 0xD74u;
+    word24 = edx;
+    enter(c, entry - 0x24, game::exe::fn::network::BSP_NetworkConsoleSend_RequestDisconnectByIpv4, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x114);  // NetworkConsoleSend_RequestDisconnectByIpv4
+    if (memory<u32>(esi + 0x874) != 0) goto atA3DE12;
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x122);  // LIBCRT_unmatched_00bf6713
+atA3DE12:
+    eax = memory<u32>(esi + 0x874);
+    ecx = memory<u32>(esi + 0x878);
+    if (ecx != memory<u32>(eax + 4)) goto atA3DE28;
+    enter(c, entry - 0x1C, game::exe::fn::crt::invalidParameter, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x138);  // LIBCRT_unmatched_00bf6713
+atA3DE28:
+    edx = memory<u32>(esi + 0x878);
+    eax = memory<u32>(edx);
+    goto atA3DD46;
+atA3DE35:
+    ebp = word1C;
+atA3DE36:
+    ecx = memory<u32>(game::exe::var::networkSession);
+    if (ecx == 0) goto atA3DE55;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x19C);
+    enter(c, entry - 0x18, eax, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x15A);
+    if (u8(eax) == 0) goto atA3DE55;
+    ecx = esi;
+    enter(c, entry - 0x18, game::exe::fn::network::BSP_cNetworkConsole_UnregisterKey, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x165);  // cNetworkConsole_UnregisterKey
+atA3DE55:
+    ecx = esi;
+    enter(c, entry - 0x18, game::exe::fn::network::BSP_cNetworkConsole_CloseSockets, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x16C);  // cNetworkConsole_CloseSockets
+    memory<u8>(esi + 0x818) = u8(0);
+    ecx = memory<u32>(esi + 0x86C);
+    eax = memory<u32>(ecx);
+    memory<u32>(ecx) = ecx;
+    ecx = memory<u32>(esi + 0x86C);
+    memory<u32>(ecx + 4) = ecx;
+    { const u32 left = eax, right = memory<u32>(esi + 0x86C), result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi + 0x870) = 0;
+    if (zero) goto atA3DE9D;
+atA3DE88:
+    edi = memory<u32>(eax);
+    word1C = eax;
+    enter(c, entry - 0x1C, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x1A0);  // _free
+    { const u32 left = edi, right = memory<u32>(esi + 0x86C), result = u32(left - right); zero = result == 0; }
+    eax = edi;
+    if (!zero) goto atA3DE88;
+atA3DE9D:
+    eax = memory<u32>(esi + 0x86C);
+    word1C = eax;
+    enter(c, entry - 0x1C, game::exe::fn::ship::deleteSlot, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x1B9);  // _free
+    ecx = esi;
+    memory<u32>(esi + 0x86C) = 0;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x18, game::exe::fn::network::fn_A39550, game::exe::fn::network::BSP_cNetworkServer_Destruct + 0x1D5);
+    ecx = wordC;
+    edi = word18;
+    esi = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // A3DFC0
@@ -105,9 +203,13 @@ void function_A3DFC0(Length_error_std* self, s32 arg1) {
 }
 
 // A3E3A0
-s32 cNetworkServer_HandlePacket_Thunk(BSP* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    return exe::cNetworkServer_HandlePacket(self, arg1, arg2, arg3, arg4);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_A3E3A0(Cpu& c) {
+    using namespace plain;
+    const u32 entry = c.esp;
+    { leaveTo(c, entry, game::exe::fn::network::BSP_cNetworkServer_HandlePacket); return; }  // cNetworkServer_HandlePacket
 }
+
 
 // A3E3B0
 bool XenonSystemManager_IsProfileChangePending(XenonSystemManager* self) {
@@ -167,9 +269,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::cNetworkServer_SetKey), "auto_network", "cNetworkServer_SetKey", GAME_MEMBER(cNetworkServer_SetKey)},
     {EXE_ROW(fn::network::cNetworkServer_ResolvePacketSource), "auto_network", "cNetworkServer_ResolvePacketSource", GAME_MEMBER(cNetworkServer_ResolvePacketSource)},
     {EXE_ROW(fn::network::BSP_cNetworkServer_Construct), "auto_network", "cNetworkServer_Construct", GAME_MEMBER(cNetworkServer_Construct)},
-    {EXE_ROW(fn::network::BSP_cNetworkServer_Destruct), "auto_network", "cNetworkServer_Destruct", GAME_MEMBER(cNetworkServer_Destruct)},
+    {EXE_ROW(fn::network::BSP_cNetworkServer_Destruct), "auto_network", "cNetworkServer_Destruct", enter_A3DCF0},
     {EXE_ROW(fn::network::fn_A3DFC0), "auto_network", "function_A3DFC0", GAME_MEMBER(function_A3DFC0)},
-    {EXE_ROW(fn::network::cNetworkServer_HandlePacket_Thunk), "auto_network", "cNetworkServer_HandlePacket_Thunk", GAME_MEMBER(cNetworkServer_HandlePacket_Thunk)},
+    {EXE_ROW(fn::network::cNetworkServer_HandlePacket_Thunk), "auto_network", "cNetworkServer_HandlePacket_Thunk", enter_A3E3A0},
     {EXE_ROW(fn::other::BSP_XenonSystemManager_IsProfileChangePending), "auto_network", "XenonSystemManager_IsProfileChangePending", GAME_MEMBER(XenonSystemManager_IsProfileChangePending)},
     {EXE_ROW(fn::other::BSP_XenonSystemManager_TakeStorageRemoved), "auto_network", "XenonSystemManager_TakeStorageRemoved", GAME_MEMBER(XenonSystemManager_TakeStorageRemoved)},
     {EXE_ROW(fn::other::BSP_XenonSystemManager_TakeInviteAccepted), "auto_network", "XenonSystemManager_TakeInviteAccepted", GAME_MEMBER(XenonSystemManager_TakeInviteAccepted)},
@@ -178,7 +280,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_XenonSystemManager_FindSlotForInviter), "auto_network", "XenonSystemManager_FindSlotForInviter", GAME_MEMBER(XenonSystemManager_FindSlotForInviter)},
 };
 extern "C" const x32::Fn k3a_00A3DC80 = GAME_MEMBER(cNetworkServer_Construct); extern "C" void k3_00A3DC80(x32::Cpu& c) { k3a_00A3DC80(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00A3DCF0 = GAME_MEMBER(cNetworkServer_Destruct); extern "C" void k3_00A3DCF0(x32::Cpu& c) { k3a_00A3DCF0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A3DCF0 = enter_A3DCF0; extern "C" void k3_00A3DCF0(x32::Cpu& c) { k3a_00A3DCF0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3DFC0 = GAME_MEMBER(function_A3DFC0); extern "C" void k3_00A3DFC0(x32::Cpu& c) { k3a_00A3DFC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3E3B0 = GAME_MEMBER(XenonSystemManager_IsProfileChangePending); extern "C" void k3_00A3E3B0(x32::Cpu& c) { k3a_00A3E3B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A3E420 = GAME_MEMBER(XenonSystemManager_TakeStorageRemoved); extern "C" void k3_00A3E420(x32::Cpu& c) { k3a_00A3E420(c); }   // K3 direct target

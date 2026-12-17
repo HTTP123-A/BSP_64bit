@@ -1,0 +1,172 @@
+// 84BF00
+// to polish: block left with break, long
+s32 Projectile_TraceSegmentAndImpact(Projectile* self, s32 extra, ProjectileTrace* projectileTrace, Object_3* object, Object_4* object2, Object_5* object3, s32 arg5, u32) {
+    struct { Object_6 part; u8 rest[64]; } local_{};
+    Object_6& local = local_.part;
+    s32 value{};
+    Plane* plane_CC{};
+    u32 value2{};
+    do {
+        local.field_18 = extra;
+        value = u8(addressOf(self));
+        local.field_20 = 0;
+        if (object) {
+            plane_CC = object->plane_CC.get();
+            if (plane_CC && callVirtual<bool>(plane_CC, 23, {15})) {
+                local.field_20 = plane_CC->squadron;
+                value2 = 256u;
+                break;
+            }
+        }
+        value2 = 0u;
+        plane_CC = nullptr;
+    } while (false);
+    const float x_8 = projectileTrace->field_8;
+    local.field_8.field_0 = projectileTrace->field_0;
+    const float x_4 = projectileTrace->field_4;
+    local.field_10 = x_8;
+    local.field_C = x_4;
+    local.field_2C = projectileTrace->field_C;
+    local.field_30 = projectileTrace->field_10;
+    local.field_34 = projectileTrace->field_14;
+    exe::HitRecord_Reset(&local.field_54);
+    std::memset(&local.field_38, 0, 112u);
+    local.field_24 = local.field_2C - local.field_8.field_0;
+    const float x_24 = local.field_24;
+    local.field_3C.address = addressOf(object2);
+    local.field_40.address = addressOf(object3);
+    local.field_1C = local.field_30 - local.field_C;
+    local.field_38.address = addressOf(object);
+    const float x_1C = local.field_1C;
+    local.field_8.field_0 = x_24;
+    local.field_28 = local.field_34 - local.field_10;
+    local.field_C = x_1C;
+    const float x_28 = local.field_28;
+    local.field_0 = x_28;
+    local.field_10 = x_28;
+    const float length2 = exe::Vector3f_Length(&local.field_8);
+    const float x = !(length2 > 0.0f) ? 0.0f : 1.0f / length2;
+    auto* plane_CC2 = object->plane_CC.get();
+    local.field_0 = x * local.field_0;
+    local.field_48 = x_24 * x;
+    local.field_4C = x_1C * x;
+    local.field_50 = local.field_0;
+    exe::HitRecord_SetShot(&local.field_54, plane_CC2);
+    local.field_0 = local.field_1C;
+    const float x_0 = local.field_0;
+    const float x_242 = local.field_24;
+    const float x_282 = local.field_28;
+    local.field_0 = x_0 * x_0 + x_242 * x_242 + x_282 * x_282;
+    s32 onImpact{};
+    if (local.field_0 > 1e-07f) {
+        u32 value3 = value2 & 0xFFFFFFu;
+        Object_10* traceWaterSurfaceExit{};
+        if (callVirtual<s32>(object, 11) != 0 && object3->field_74 == 0) {
+            traceWaterSurfaceExit = exe::Projectile_TraceWaterSurfaceExit(&local.field_8, projectileTrace);
+        }
+        else {
+            traceWaterSurfaceExit = exe::Projectile_TraceWaterSurfaceEntry(&local.field_8, projectileTrace);
+        }
+        const float x_02 = traceWaterSurfaceExit->field_0;
+        const float x_42 = traceWaterSurfaceExit->field_4;
+        const float x_82 = traceWaterSurfaceExit->field_8;
+        if (traceWaterSurfaceExit->field_C != 0) {
+            value3 = (value3 & 0xFFFFFFu) | 0x1000000u;
+            local.field_8.field_0 = x_02;
+            local.field_C = x_42;
+            local.field_10 = x_82;
+        }
+        exe::ProjectileTrace_HitLandingTroops(projectileTrace, exe::Random_UniformFloatRange(1, object3->field_AC, object3->field_B0));
+        s32 result{};
+        if (!object2) {
+            result = 0;
+        }
+        else {
+            result = callVirtual<s32>(object2, 44);
+        }
+        const bool sweepSegments = exe::SpatialIndex_SweepSegments(exe::SpatialIndex_GetSingleton(0), projectileTrace, result, &local.field_54);
+        const s32 value_20 = local.field_20;
+        auto* unit2 = local.field_54.unit.get();
+        s32 value4 = sweepSegments;
+        if (value_20 != 0 && u8(value4) != 0 && unit2) {
+            const bool result2 = callVirtual<bool>(unit2, 23, {15});
+            auto* unit3 = local.field_54.unit.get();
+            if (result2 && local.field_40->field_8 == 17 && unit3->field_9D4 == value_20) value4 = 0;
+            if (2.0f > plane_CC->flightTime) {
+                auto* base = plane_CC->base.get();
+                if (base && plane_CC->launchSteps > 0 && base->field_4->projectile_7C.get() == unit3) {
+                    plane_CC->launchSteps = 5;
+                    value4 = 0;
+                }
+            }
+        }
+        else if (plane_CC && plane_CC->launchSteps > 0 && call<bool>(u32(plane_CC->wheels->field_38), &plane_CC->wheels)) {
+            --plane_CC->launchSteps;
+        }
+        auto* object_15 = g_E188A8.get();
+        u32 value5 = value3 & 0xFF00FFFFu;
+        if (object_15 && object_15->field_1FE4 == 2) {
+            auto* child_38 = local.field_38.get();
+            if (child_38) {
+                auto* plane_CC3 = child_38->plane_CC.get();
+                if (plane_CC3 && callVirtual<bool>(plane_CC3, 23, {42})) value5 = (value5 & 0xFF00FFFFu) | 0x10000u;
+            }
+        }
+        if (u8(value4) != 0 && u8(value5 >> 16) == 0) {
+            const s32 value6 = u8(value);
+            if (u8(value6) != 0) {
+                auto* unit4 = local.field_54.unit.get();
+                if (unit4) {
+                    auto* plane_CC4 = object->plane_CC.get();
+                    local.field_0 = 1e-45f;
+                    local.plane_4.address = addressOf(plane_CC4);
+                    exe::Projectile_NotifyEntityHitChain(unit4, &local);
+                }
+            }
+            onImpact = exe::Projectile_OnImpact(u8(value6), local.field_18, &local.field_38, 1, arg5);
+            exe::HitRecord_Destroy(&local.field_54);
+            return onImpact;
+        }
+        if (value5 >> 24 != 0u) {
+            s32 value7{};
+            if (u8(value5 >> 8) == 0) {
+                value7 = u8(value);
+            }
+            else {
+                part<u8>(local.field_18, 0) = 0;
+                if (plane_CC && (plane_CC->dying != 0 || plane_CC->dead != 0)) {
+                    exe::Plane_BindCrashEffect(plane_CC);
+                    value7 = 0;
+                }
+                else {
+                    value7 = 0;
+                }
+            }
+            if (callVirtual<s32>(object, 11) == 0 && callVirtual<bool>(object, 12)) {
+                local.field_5C = local.field_8.field_0;
+                local.field_60 = local.field_C;
+                local.field_64 = local.field_10;
+                if (u8(value5 >> 16) == 0) {
+                    if (u8(value5 >> 8) == 0) {
+                        onImpact = exe::Projectile_OnImpact(u8(value7), local.field_18, &local.field_38, 2, arg5);
+                        exe::HitRecord_Destroy(&local.field_54);
+                        return onImpact;
+                    }
+                    onImpact = 2;
+                    exe::HitRecord_Destroy(&local.field_54);
+                    return onImpact;
+                }
+            }
+            else {
+                const s32 result3 = callVirtual<s32>(object, 11);
+                Object_16* table = pointer<Object_16>(object->table);
+                const s32 value8 = result3 == 0 ? table->field_28 : table->field_24;
+                call(u32(value8), object, {1});
+            }
+        }
+    }
+    onImpact = 0;
+    exe::HitRecord_Destroy(&local.field_54);
+    return onImpact;
+}
+

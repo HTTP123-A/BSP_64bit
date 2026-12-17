@@ -84,7 +84,11 @@ cmd = ('cd %s/builds && rm -rf %s && mkdir %s && for x in gate_%s_*.tar; do tar 
        (R, BUILD, BUILD, rev, BUILD, ('mv %s %s/sw.ini &&' % (os.path.basename(SW), BUILD)) if SW else ('echo all=1 > %s/sw.ini &&' % BUILD), BUILD, BUILD, BUILD, BUILD))
 # 16.12 agent 4: the judge of U1 = o4fs7 rules (build_judge.sh default) WITH the build's own coverage copies (cov_build.sh: cmp edges, |sides); first link -> row list -> copies -> relink
 r = ssh(cmd, timeout=3600); okj = 'link exit 0' in r.stdout
-step('U1', okj, 'judge of %s: %s (%.0f s)' % (BUILD, ' / '.join(l.strip() for l in r.stdout.strip().splitlines()[-3:-1])[:200], time.time() - t))
+nrows = 0
+if okj:   # 17.12 faultsim: a judge that aborts at start (a static initializer calling a function of a file that does not build) lists 0 rows and every row 'died'
+    lr = ssh('cd %s && ORA_SWITCHES=$HOME/%s/builds/%s/sw.ini builds/%s/judge list 2>/dev/null | grep -cE "^[0-9A-F]{8}\\b"' % (R, R.replace('~/', ''), BUILD, BUILD)); nrows = int(lr.stdout.strip() or 0) if lr.stdout.strip().isdigit() else 0
+    if nrows < 1000: okj = False
+step('U1', okj, 'judge of %s (%d rows): %s (%.0f s)' % (BUILD, nrows, ' / '.join(l.strip() for l in r.stdout.strip().splitlines()[-3:-1])[:200], time.time() - t))
 if not okj: print('INFRA: no judge'); sys.exit(2)
 J = '%s/builds/%s' % (R, BUILD)
 CUR[0] = 'U1L'
@@ -130,6 +134,8 @@ def state_put(rr, pre=''):
     upd = ''.join('%s\t%s\t%s\t%s\n' % (pre + l.split('\t')[0], l.split('\t')[3], BUILD, time.strftime('%Y-%m-%d_%H:%M')) for l in rr if l.count('\t') >= 3 and re.match(r'[0-9A-F]{8}\t', l))
     p_ = os.path.join(os.environ.get('TEMP', '.'), 'gate_state_upd.tsv'); open(p_, 'w', newline='\n').write(upd); sh(['scp', '-q', p_, BIG + ':' + R.replace('~/', '') + '/out/gate_state_upd.tsv'])
     ssh('cd %s/out && touch gate_state.tsv && cp gate_state.tsv gate_state.prev && python3 -c "import sys; d={l.split(chr(9))[0]: l for l in open(\'gate_state.tsv\')}; d.update({l.split(chr(9))[0]: l for l in open(\'gate_state_upd.tsv\')}); open(\'gate_state.tsv\',\'w\').write(\'\'.join(d[k] for k in sorted(d)))"' % R)
+died3 = sum(1 for l in res if l.count('\t') >= 3 and l.split('\t')[3] == 'died')   # 17.12 faultsim: most rows died = a broken judge, never a pass
+if res and died3 * 2 > len(res): badrows.append(['DIED', '-', '-', 'died %d of %d rows' % (died3, len(res))])
 state_put(res)
 step('U3', heap == 0 and not badrows, '%s; %d open (open_baseline / previous build, same verdict), %d fixed since the state; %d NEW rows crash/diff/abi not in known.tsv / open_baseline.tsv%s (%.0f s)' % (' '.join(out.strip().splitlines()[:1] + out.strip().splitlines()[-3:-1])[:260], nopen, len(fixed), len(badrows),
      (': ' + ' '.join('%s %s' % (b[0], b[3]) for b in badrows[:8])) if badrows else '', time.time() - t))
@@ -138,7 +144,7 @@ CUR[0] = 'U5'
 # row runs from its REAL states (the cases replay the records) on the shards; FAIL like U3 (heap finding only in our C++, crash / diff / abi not in known.tsv)
 t = time.time(); FDATA = os.path.join(os.path.dirname(OUTD))
 cand = [x for x in FLIGHTS.split(',') if x] if FLIGHTS != 'auto' else [os.path.join(FDATA, d) for d in sorted(os.listdir(FDATA)) if d != 'gate' and os.path.isdir(os.path.join(FDATA, d))]
-caps = []
+caps = []; newcap = False
 for d in cand:
     import glob as _g
     have = _g.glob(os.path.join(d, '**', 'cap_*.bin'), recursive=True); src = os.path.join(d, 'source.txt')
@@ -146,15 +152,22 @@ for d in cand:
     if not have: continue
     b = re.sub(r'\W', '_', os.path.basename(d.rstrip('\\/'))); cs = os.path.join(d, 'fs_cases.tsv')
     if not os.path.exists(cs) or os.path.getmtime(cs) < max(os.path.getmtime(x) for x in have):
-        sh([py, '-B', os.path.join(FS, 'faultsim.py'), 'ingest', d, b])
+        sh([py, '-B', os.path.join(FS, 'faultsim.py'), 'ingest', d, b]); newcap = True
     caps.append(b)
 if caps:
-    r = ssh('cd %s && for b in %s; do awk -F"\\t" \'$2=="cap"{print $4}\' ingest/$b/cases.tsv; done | sort -u > out/gatecap_%s.lst; wc -l < out/gatecap_%s.lst; '
+    # 17.12 (gate time): a capture row runs again only when it is in this gate's U3 selection (changed / impact / critical), its last capture verdict
+    # was not 'equal' or it has none; a newly ingested flight (or U5ALL=1) runs every row. Last gate: 5290 rows, 800 s on 3 hosts.
+    u5all = newcap or os.environ.get('U5ALL') == '1'
+    keepf = ('' if u5all else " | python3 -c \"import sys; s=set(l.split(chr(9))[0].split('@')[0] for l in open('out/gate_%s.lst')); st={}\n"
+             "for l in open('out/gate_state.tsv'):\n p=l.rstrip(chr(10)).split(chr(9))\n if p[0].startswith('cap:') and len(p)>1: st[p[0][4:]]=p[1]\n"
+             "[print(v) for v in (x.strip() for x in sys.stdin) if v and (v in s or st.get(v)!='equal')]\"" % rev)
+    r = ssh('cd %s && for b in %s; do awk -F"\\t" \'$2=="cap"{print $4}\' ingest/$b/cases.tsv; done | sort -u%s > out/gatecap_%s.lst; wc -l < out/gatecap_%s.lst; '
             'CAPFILE=%s SWITCHES=$HOME/%s/sw.ini N=12 T=300 CH=60 bash shard.sh gatecap_%s %s/judge out/gatecap_%s.lst %s 2>&1 | tail -4' %
-            (R, ' '.join(caps), rev, rev, ','.join('ingest/%s/cap_0.bin' % b for b in caps), J.replace('~/', ''), rev, J, rev, HOSTS), timeout=6 * 3600)
+            (R, ' '.join(caps), keepf, rev, rev, ','.join('ingest/%s/cap_0.bin' % b for b in caps), J.replace('~/', ''), rev, J, rev, HOSTS), timeout=6 * 3600)
     o5 = r.stdout; m = re.search(r'heap findings only in our C\+\+: (\d+)', o5); h5 = int(m[1]) if m else -1
     res5 = ssh('cat %s/out/gatecap_%s/res.tsv' % (R, rev), timeout=600).stdout.splitlines()
-    bad5 = [l.split('\t') for l in res5 if l.count('\t') >= 3 and l.split('\t')[3] in ('crash', 'diff', 'abi') and l.split('\t')[0] not in knownrows and l.split('\t')[1] not in knownmods and not is_open(l.split('\t')) and not was(l.split('\t'), 'cap:')]; state_put(res5, 'cap:')
+    died5 = sum(1 for l in res5 if l.count('\t') >= 3 and l.split('\t')[3] == 'died')
+    bad5 = ([['DIED', '-', '-', 'died %d of %d rows' % (died5, len(res5))]] if res5 and died5 * 2 > len(res5) else []) + [l.split('\t') for l in res5 if l.count('\t') >= 3 and l.split('\t')[3] in ('crash', 'diff', 'abi') and l.split('\t')[0] not in knownrows and l.split('\t')[1] not in knownmods and not is_open(l.split('\t')) and not was(l.split('\t'), 'cap:')]; state_put(res5, 'cap:')
     step('U5', h5 == 0 and not bad5, 'captures of %s: %s; %d rows crash/diff/abi not in known.tsv%s (%.0f s)' % (' '.join(caps), ' '.join(o5.strip().splitlines()[:1] + o5.strip().splitlines()[-3:-1])[:240], len(bad5),
          (': ' + ' '.join('%s %s' % (b[0], b[3]) for b in bad5[:8])) if bad5 else '', time.time() - t)); badrows += bad5
 else: lines.append('U5  skip  no flight capture in faultsim_data'); print(lines[-1])

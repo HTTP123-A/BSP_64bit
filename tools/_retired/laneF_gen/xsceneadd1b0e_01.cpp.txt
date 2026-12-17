@@ -1,0 +1,219 @@
+// ADE670
+void TerrainBlockU16_WriteChunk(TerrainBlockU16* self, StreamWriter* streamWriter) {
+    Ref<StreamWriter> local2{};
+    local2.address = addressOf(streamWriter);
+    Object_18 local{};
+    local.field_4.length = 0;
+    local.field_4.characters.address = 0;
+    auto* object = pointer<Object_19>(kText_U16);
+    Object_19* object2{};
+    for (;;) {
+        object2 = advance(object, 1);
+        if (object->field_0 == 0) break;
+        object = object2;
+    }
+    exe::NativeString_Resize(&local.field_4, advance(object2, -0xD5D6A9), 1);
+    auto* characters = local.field_4.characters.get();
+    if (characters) std::memcpy(characters, pointer<void>(kText_U16), u32(local.field_4.length + 1));
+    auto* local22 = local2.get();
+    exe::StreamWriter_BeginChunk(local22, &local.field_4);
+    local.field_4.destroy();
+    exe::StreamWriter_WriteFloatAndDebit(local22, self->field_2C, &local);
+    exe::StreamWriter_WriteFloatAndDebit(local22, self->field_30, &local);
+    if (self->field_3C > 0) {
+        s32 value_38 = self->field_38;
+        s32 value = 0;
+        StreamWriter* streamWriter2{};
+        s32 i{};
+        do {
+            for (i = 0; i < value_38; ++i) {
+                streamWriter2 = pointer<StreamWriter>(self->field_40.get()[self->field_38 * value + i]);
+                local2.address = addressOf(streamWriter2);
+                exe::StreamWriter_WriteBytesAndDebit(local22, &local2, 2, &local);
+                value_38 = self->field_38;
+            }
+            ++value;
+        } while (value < self->field_3C);
+    }
+    local.field_C.length = 0;
+    local.field_C.characters.address = 0;
+    auto* object3 = pointer<Object_20>(kText_U16);
+    Object_20* object4{};
+    for (;;) {
+        object4 = advance(object3, 1);
+        if (object3->field_0 == 0) break;
+        object3 = object4;
+    }
+    exe::NativeString_Resize(&local.field_C, advance(object4, -0xD5D6A9), 1);
+    auto* characters2 = local.field_C.characters.get();
+    if (characters2) std::memcpy(characters2, pointer<void>(kText_U16), u32(local.field_C.length + 1));
+    exe::StreamWriter_EndChunk(local22, &local.field_C);
+    local.field_C.destroy();
+}
+
+// ADE670
+void TerrainBlockU16_WriteChunk(TerrainBlockU16* self, StreamWriter* streamWriter) {
+    Ref<StreamWriter> local2{};
+    local2.address = addressOf(streamWriter);
+    Object_18 local{};
+    local.field_4.length = 0;
+    local.field_4.characters.address = 0;
+    auto* object = pointer<Object_19>(kText_U16);
+    Object_19* object2{};
+    for (;;) {
+        object2 = advance(object, 1);
+        if (object->field_0 == 0) break;
+        object = object2;
+    }
+    exe::NativeString_Resize(&local.field_4, advance(object2, -0xD5D6A9), 1);
+    auto* characters = local.field_4.characters.get();
+    if (characters) std::memcpy(characters, pointer<void>(kText_U16), u32(local.field_4.length + 1));
+    auto* local22 = local2.get();
+    exe::StreamWriter_BeginChunk(local22, &local.field_4);
+    local.field_4.destroy();
+    exe::StreamWriter_WriteFloatAndDebit(local22, self->field_2C, &local);
+    exe::StreamWriter_WriteFloatAndDebit(local22, self->field_30, &local);
+    if (self->field_3C > 0) {
+        s32 value_38 = self->field_38;
+        s32 value = 0;
+        StreamWriter* streamWriter2{};
+        s32 i{};
+        do {
+            for (i = 0; i < value_38; ++i) {
+                streamWriter2 = pointer<StreamWriter>(self->field_40.get()[self->field_38 * value + i]);
+                local2.address = addressOf(streamWriter2);
+                exe::StreamWriter_WriteBytesAndDebit(local22, &local2, 2, &local);
+                value_38 = self->field_38;
+            }
+            ++value;
+        } while (value < self->field_3C);
+    }
+    local.field_C.length = 0;
+    local.field_C.characters.address = 0;
+    auto* object3 = pointer<Object_20>(kText_U16);
+    Object_20* object4{};
+    for (;;) {
+        object4 = advance(object3, 1);
+        if (object3->field_0 == 0) break;
+        object3 = object4;
+    }
+    exe::NativeString_Resize(&local.field_C, advance(object4, -0xD5D6A9), 1);
+    auto* characters2 = local.field_C.characters.get();
+    if (characters2) std::memcpy(characters2, pointer<void>(kText_U16), u32(local.field_C.length + 1));
+    exe::StreamWriter_EndChunk(local22, &local.field_C);
+    local.field_C.destroy();
+}
+
+// ADDA60
+u8 TerrainHeightField_LoadTdt(TerrainHeightField* self, s32 arg1, u32, String* string, u32, u32, u32, u32) {
+    auto* string2 = &self->field_54;
+    string2->assign(*string);
+    auto* result = callVirtual<Stream*>(g_109CEEC.get(), 1, {arg1, 2});
+    auto* convertToMemory = exe::Stream_ConvertToMemory(result);
+    const s32 global_CE2220 = g_CE2220;
+    if (call<s32>(u32(global_CE2220), 0, {&result->actual}) == 0) callVirtual(result, 0);
+    s32 result2 = callVirtual<s32>(convertToMemory, 6);
+    Object_9 local{};
+    StructuredNode structuredNode{};
+    StructuredNode structuredNode2{};
+    Vec3 place{};
+    Vec3 place2{};
+    struct { StructuredReader part; u8 rest[108]; } structuredReader_{};
+    StructuredReader& structuredReader = structuredReader_.part;
+    if (u8(result2) != 0) {
+        exe::StructuredReader_Construct(&structuredReader);
+        exe::StreamReader_AssignStream(&structuredReader, convertToMemory);
+        if (call<s32>(u32(global_CE2220), 0, {&convertToMemory->field_4}) == 0) callVirtual(convertToMemory, 0);
+        exe::StructuredReader_CreateRoot(&structuredReader, &structuredNode2);
+        if (!exe::NativeString_EqualsCStringInsensitive(structuredNode2.streams + 16, kText_TRNV2)) {
+            self->field_80 = 0.0f;
+            self->field_84 = 0.0f;
+        }
+        else {
+            const float x_18 = self->field_18;
+            const float x_0 = self->field_68.field_0;
+            local.field_4 = x_18;
+            structuredNode.streams = bitsOf(x_18);
+            local.field_4 = x_0 / local.field_4 - 1.0f;
+            local.field_4 = std::floor(local.field_4);
+            const float x_4 = local.field_4;
+            local.field_4 = floatOf(structuredNode.streams);
+            local.field_0 = x_4;
+            self->field_80 = local.field_4 * local.field_0;
+            local.field_0 = floatOf(structuredNode.streams);
+            local.field_0 = self->field_68.field_8 / local.field_0 - 1.0f;
+            local.field_0 = std::floor(local.field_0);
+            local.field_4 = local.field_0;
+            local.field_0 = floatOf(structuredNode.streams);
+            self->field_84 = local.field_0 * local.field_4;
+        }
+        s32 dwordSlot38 = exe::StructuredNode_ReadDwordSlot38(&structuredNode2);
+        structuredNode2.strings = floatOf(dwordSlot38);
+        s32 dwordSlot382 = exe::StructuredNode_ReadDwordSlot38(&structuredNode2);
+        auto* terrainGrid = &self->field_38;
+        local.field_4 = floatOf(dwordSlot382);
+        local.field_0 = 0.0f;
+        exe::TerrainGrid_Resize(terrainGrid, dwordSlot38, dwordSlot382, &local);
+        for (;;) {
+            const s32 streams = structuredNode2.streams;
+            if (streams == 0 || pointer<Object_14>(streams)->field_20 == 0) break;
+            exe::StructuredNode_CreateChild(&structuredNode2, &structuredNode);
+            const s32 value = at<s32>(pointer<u8>(structuredNode.streams), 20);
+            if (value != 0 && exe::stricmp(value, kText_NODE) == 0) {
+                const s32 dwordSlot383 = exe::StructuredNode_ReadDwordSlot38(&structuredNode);
+                const s32 dwordSlot384 = exe::StructuredNode_ReadDwordSlot38(&structuredNode);
+                auto* transform_2C = self->transform_2C.get();
+                if (!(transform_2C->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_2C);
+                auto* transform_2C2 = self->transform_2C.get();
+                if (!(transform_2C2->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_2C2);
+                auto* result3 = callVirtual<TerrainTile*>(g_F8C218.get(), 1, {self, dwordSlot383, dwordSlot384});
+                terrainGrid->heightScale.get()[terrainGrid->origin * dwordSlot384 + dwordSlot383].address = addressOf(result3);
+                exe::TerrainTile_ReadChunks(result3, &structuredNode);
+                dwordSlot382 = bitsOf(local.field_4);
+                dwordSlot38 = bitsOf(structuredNode2.strings);
+                exe::StructuredNodeHandle_Release(&structuredNode);
+            }
+            else {
+                s32 value2 = at<s32>(pointer<u8>(structuredNode.streams), 20);
+                if (value2 == 0) value2 = game::exe::var::data::data_F8C21C;
+                exe::function_4254B0(value2, kText_Skip_chunk_s, value2);
+                exe::StructuredNode_SkipAndDetach(&structuredNode);
+                exe::StructuredNodeHandle_Release(&structuredNode);
+            }
+        }
+        callVirtual(self, 2 /* ComputeHeightRange */);
+        if (u32(dwordSlot38) > u32(dwordSlot382)) dwordSlot382 = dwordSlot38;
+        u32 value3{};
+        if (dwordSlot382 <= 1) {
+            value3 = 0u;
+        }
+        else {
+            s32 value4 = dwordSlot382;
+            value3 = 0u;
+            do {
+                value4 = value4 >> 1;
+                ++value3;
+            } while (value4 > 1);
+        }
+        if (s32(1u << s32(value3 & 0x1Fu)) < dwordSlot382) ++value3;
+        const float x_14 = self->field_14;
+        structuredNode2.strings = floatOf(1u << s32(value3 & 0x1Fu));
+        auto* terrainQuadtree = &self->field_88;
+        const float x = float(s32(bitsOf(structuredNode2.strings))) * self->field_18;
+        place2.y = x_14;
+        structuredNode2.strings = x;
+        const float strings = structuredNode2.strings;
+        place2.x = strings;
+        place2.z = strings;
+        place.x = 0.0f;
+        place.y = -1e+03f;
+        place.z = 0.0f;
+        exe::TerrainQuadtree_SetBounds(terrainQuadtree, self, &place, &place2, value3);
+        exe::TerrainQuadtree_BuildRoot(terrainQuadtree);
+        exe::StructuredNodeHandle_Release(&structuredNode2);
+        exe::StructuredReader_Destroy(&structuredReader);
+        result2 = 1;
+    }
+    return u8(result2);
+}
+

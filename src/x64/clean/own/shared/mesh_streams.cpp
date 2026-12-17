@@ -59,7 +59,10 @@ bool put(void* mesh, s32 index, CountedObject* stream) {                 // as t
 void releaseAll(void* mesh) {                                             // as the game's 0xB73E60: lets go, the count stays (the object ends)
     Slots* const s = slotsOf(mesh);
     const s32 n = std::min(s->count, kMaxVertexStreams);
-    for (s32 i = 0; i < std::min(n, kInlineVertexStreams); ++i) s->inside[i].set(nullptr);
+    for (s32 i = 0; i < std::min(n, kInlineVertexStreams); ++i) {        // B73EC0: one user less, the slot keeps its word (the object ends)
+        auto* stream = s->inside[i].get();
+        if (stream && _InterlockedDecrement(reinterpret_cast<long*>(&stream->users)) == 0) callVirtual(stream, 0);
+    }
     if constexpr (kExtra > 0) {
         Extra mine;
         {

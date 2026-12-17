@@ -432,16 +432,16 @@ u32 __fastcall fA5F416(u32 owner, u32) {
     return owner;
 }
 const Row kRows[] = {
-    {::game::exe::fn::app::STL_UninitCopy_MessageTimedKeys_00703680, 5, {0x55, 0x8B, 0xEC, 0x6A, 0xFF}, &f703680, &n_f703680, "MessageTimedKey_UninitCopy"},
-    {::game::exe::fn::app::BSP_Application_ConstructOnlineManagerNonNull, 5, {0x68, 0x20, 0x55, 0x73, 0x00}, &f73DC70, &n_f73DC70, "Application_Initialize_Tail"},
-    {::game::exe::fn::app::BSP_LeakManager_Init, 6, {0x83, 0xEC, 0x14, 0x56, 0x8B, 0xF1}, &f74F490, &n_f74F490, "LeakManager_Init"},
-    {::game::exe::fn::other::BSP_MetricsSystem_BuildTimeStamp, 6, {0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8}, &f752E00, &n_f752E00, "Metrics_BuildTimeStamp"},
-    {::game::exe::fn::other::BSP_MetricsSystem_SendHardware, 7, {0x6A, 0xFF, 0x68, 0xF8, 0x7E, 0xC8, 0x00}, &f753570, &n_f753570, "Metrics_SendHardware"},
-    {::game::exe::fn::sceneFile::handleShipMessage, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, &f821E80, &n_f821E80, "UnitInstance_HandleMessage"},
-    {::game::exe::fn::ship::handleMessage, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, &f95ABE0, &n_f95ABE0, "Unit_HandleMessage"},
-    {::game::exe::fn::ai::BSP_BotTaskMoveOnPath_UpdateCruiseProfile, 9, {0x51, 0x56, 0x8B, 0xF1, 0xE8, 0x57, 0x10, 0xA7, 0xFF}, &f9BD6E0, &n_f9BD6E0, "BotMoveOnPath_CruiseProfile"},
-    {::game::exe::fn::ai::BSP_AutoTarget_BuildPriorityList, 6, {0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8}, &f9F65E0, &n_f9F65E0, "AutoTarget_BuildPriorityList"},
-    {::game::exe::fn::network::BSP_XLivePipeProtocol_Initialize, 5, {0x55, 0x8B, 0xEC, 0x51, 0x51}, &fA5F416, &n_fA5F416, "XLivePipeProtocol_Initialize"},
+    {::game::exe::fn::app::STL_UninitCopy_MessageTimedKeys_00703680, 5, {0x55, 0x8B, 0xEC, 0x6A, 0xFF}, B8_ENTRY(f703680), &n_f703680, "MessageTimedKey_UninitCopy"},
+    {::game::exe::fn::app::BSP_Application_ConstructOnlineManagerNonNull, 5, {0x68, 0x20, 0x55, 0x73, 0x00}, B8_ENTRY(f73DC70), &n_f73DC70, "Application_Initialize_Tail"},
+    {::game::exe::fn::app::BSP_LeakManager_Init, 6, {0x83, 0xEC, 0x14, 0x56, 0x8B, 0xF1}, B8_ENTRY(f74F490), &n_f74F490, "LeakManager_Init"},
+    {::game::exe::fn::other::BSP_MetricsSystem_BuildTimeStamp, 6, {0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8}, B8_ENTRY(f752E00), &n_f752E00, "Metrics_BuildTimeStamp"},
+    {::game::exe::fn::other::BSP_MetricsSystem_SendHardware, 7, {0x6A, 0xFF, 0x68, 0xF8, 0x7E, 0xC8, 0x00}, B8_ENTRY(f753570), &n_f753570, "Metrics_SendHardware"},
+    {::game::exe::fn::sceneFile::handleShipMessage, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, B8_ENTRY(f821E80), &n_f821E80, "UnitInstance_HandleMessage"},
+    {::game::exe::fn::ship::handleMessage, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, B8_ENTRY(f95ABE0), &n_f95ABE0, "Unit_HandleMessage"},
+    {::game::exe::fn::ai::BSP_BotTaskMoveOnPath_UpdateCruiseProfile, 9, {0x51, 0x56, 0x8B, 0xF1, 0xE8, 0x57, 0x10, 0xA7, 0xFF}, B8_ENTRY(f9BD6E0), &n_f9BD6E0, "BotMoveOnPath_CruiseProfile"},
+    {::game::exe::fn::ai::BSP_AutoTarget_BuildPriorityList, 6, {0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8}, B8_ENTRY(f9F65E0), &n_f9F65E0, "AutoTarget_BuildPriorityList"},
+    {::game::exe::fn::network::BSP_XLivePipeProtocol_Initialize, 5, {0x55, 0x8B, 0xEC, 0x51, 0x51}, B8_ENTRY(fA5F416), &n_fA5F416, "XLivePipeProtocol_Initialize"},
 };
 }
 const Table b8::kEntryRows2 = {kRows, sizeof kRows / sizeof *kRows};

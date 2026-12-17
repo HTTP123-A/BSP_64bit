@@ -4,11 +4,6 @@
 
 namespace game::xships759090e {
 namespace {
-// 759090
-s32 instantiate_ship_message_thunk(SessionMessage* self) {
-    return exe::SessionMessage_SHIP_CREATE_Instantiate(self);
-}
-
 // 759120
 void MotherShipClass_BindModelData_Provisional(VehicleClass* self) {
     exe::ShipClass_BindModelData_Provisional(self);
@@ -47,7 +42,6 @@ void MotherShipClass_BindModelData_Provisional(VehicleClass* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ships::instantiate_ship_message_thunk), "auto_ships", "instantiate_ship_message_thunk", GAME_MEMBER(instantiate_ship_message_thunk)},
     {EXE_ROW(fn::ships::MotherShipClass_BindModelData_Provisional), "auto_ships", "MotherShipClass_BindModelData_Provisional", GAME_MEMBER(MotherShipClass_BindModelData_Provisional)},
 };
 const bool installed = install(rows);

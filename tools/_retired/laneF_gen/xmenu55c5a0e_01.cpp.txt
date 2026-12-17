@@ -1,0 +1,40 @@
+// 55F710
+// to polish: 3 places without a name
+void ControlBindingScreen_LoadSelectedPreset(ControlBindingScreen* self) {
+    OnGameStack<LuaObject, 20> luaObject_;
+    LuaObject& luaObject = *luaObject_.get();
+    LuaObject luaObject2{};
+    struct { LuaObject part; u8 rest[1220]; } luaObject3_{};
+    LuaObject& luaObject3 = luaObject3_.part;
+    if (self->field_38 == 0) {
+        exe::LuaStateOwner_Construct(&luaObject3.accuracy40percentRange);
+        exe::LuaStateOwner_Open(&luaObject3.accuracy40percentRange, 1);
+        exe::LuaStateOwner_RunScriptWithOverrides(&luaObject3.accuracy40percentRange, &self->field_3C, 1);
+        exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaObject3.accuracy40percentRange, &luaObject3), &luaObject2, kText_Preset));
+        LuaObject* isNil = pointer<LuaObject>(exe::LuaObject_IsNil(&luaObject2));
+        if (u8(addressOf(isNil)) == 0) {
+            exe::LuaObject_CopyConstruct(&luaObject, &luaObject2);
+            const s32 construct = exe::LuaReader_Construct_placed(&luaObject3.owned, &luaObject);
+            exe::InputSettings_ReadKeyboardArchive(exe::InputSettings_GetSingleton(0), construct);
+            isNil = exe::LuaReader_DestroyStackInstance(&luaObject3.owned);
+        }
+        exe::LuaObject_Destruct(&luaObject2, isNil);
+        exe::LuaStateOwner_Close(&luaObject3.accuracy40percentRange);
+    }
+    else {
+        String* string2 = pointer<String>(exe::STL_inst(self->guiWidget_1C) + 244);
+        struct { String part; u8 rest[4]; } string_{};
+        String& string = string_.part;
+        string.length = 0;
+        string.characters.address = 0;
+        string.assign(*string2);
+        exe::LuaObject_Destruct(&luaObject3.owned, exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_GetByNativeString(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&exe::InputSettings_GetSingleton(0)->field_78, &luaObject3.owned), &luaObject2, kText_ControlPresets), advance(&luaObject3, 40), &string)));
+        exe::LuaObject_CopyConstruct(&luaObject, advance(&luaObject3, 40));
+        const s32 construct2 = exe::LuaReader_Construct_placed(&luaObject3, &luaObject);
+        exe::InputSettings_ReadKeyboardArchive(exe::InputSettings_GetSingleton(0), construct2);
+        exe::LuaObject_Destruct(advance(&luaObject3, 40), exe::LuaReader_DestroyStackInstance(&luaObject3));
+        string.destroy();
+    }
+    exe::ControlBindingScreen_RefreshPage(self, 0);
+}
+

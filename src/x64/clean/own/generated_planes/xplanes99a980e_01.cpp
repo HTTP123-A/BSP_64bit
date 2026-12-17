@@ -1,6 +1,7 @@
 // xplanes99a980e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xplanes99a980e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xplanes99a980e {
@@ -61,15 +62,30 @@ void SquadronLandTask_Tick(BotTaskLand* self, float x1) {
 }
 
 // 9BE050
-void PlaneUnit_CopyLeaderVelocity_Provisional(PlaneUnit* self, Vec3* to) {
-    auto* planeFlightController = &self->field_AB0;
-    planeFlightController->field_18 = to->x;
-    planeFlightController->field_1C = to->y;
-    planeFlightController->field_20 = to->z;
-    planeFlightController->field_24 = g_F87574;
-    planeFlightController->field_28 = g_F87578;
-    planeFlightController->field_2C = g_F8757C;
-    exe::PlaneFlightController_RefreshBodyFrame(planeFlightController);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_9BE050(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4);
+    eax = arg1;
+    fpu.push(memory<float>(eax));
+    ecx += 0xAB0u;
+    memory<float>(ecx + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 4));
+    memory<float>(ecx + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 8));
+    memory<float>(ecx + 0x20) = float(fpu.pop());
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(ecx + 0x24) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(ecx + 0x28) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(ecx + 0x2C) = x0.u[0];
+    enter(c, entry, game::exe::fn::planes::refreshLocal, game::exe::fn::planes::BSP_PlaneUnit_CopyLeaderVelocity_Provisional + 0x47);  // PlaneFlightController_RefreshBodyFrame
+    c.esp = entry + 8; return;
 }
 
 // 9CD390
@@ -159,11 +175,6 @@ TakeoffTask* TakeoffTask_Construct(TakeoffTask* self, Object_17* object, s32 arg
     return self;
 }
 
-// 9CFA00
-s32 Takeoff_GetTypeName() {
-    return kText_takeoff;
-}
-
 // 9F8690
 void function_9F8690(Object_19* self, u32, s32 arg2, u32 arg3, Object_20* object) {
     Object_21 local{};
@@ -220,12 +231,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::BSP_PilotCommand_HeadingDiffFromLivePlane), "auto_planes", "PilotCommand_HeadingDiffFromLivePlane", GAME_MEMBER(PilotCommand_HeadingDiffFromLivePlane)},
     {EXE_ROW(fn::planes::LandTask_EndRetainedSquadronLanding), "auto_planes", "LandTask_EndRetainedSquadronLanding", GAME_MEMBER(LandTask_EndRetainedSquadronLanding)},
     {EXE_ROW(fn::planes::SquadronLandTask_Tick), "auto_planes", "SquadronLandTask_Tick", GAME_MEMBER(SquadronLandTask_Tick)},
-    {EXE_ROW(fn::planes::BSP_PlaneUnit_CopyLeaderVelocity_Provisional), "auto_planes", "PlaneUnit_CopyLeaderVelocity_Provisional", GAME_MEMBER(PlaneUnit_CopyLeaderVelocity_Provisional)},
+    {EXE_ROW(fn::planes::BSP_PlaneUnit_CopyLeaderVelocity_Provisional), "auto_planes", "PlaneUnit_CopyLeaderVelocity_Provisional", enter_9BE050},
     {EXE_ROW(fn::planes::Vt00D21148_Destruct), "auto_planes", "Vt00D21148_Destruct", GAME_MEMBER(Vt00D21148_Destruct)},
     {EXE_ROW(fn::planes::function_9CD3A0), "auto_planes", "function_9CD3A0", GAME_MEMBER(function_9CD3A0)},
     {EXE_ROW(fn::planes::BSP_TakeoffTask_ConstructStates), "auto_planes", "TakeoffTask_ConstructStates", GAME_MEMBER(TakeoffTask_ConstructStates)},
     {EXE_ROW(fn::planes::TakeoffTask_Construct), "auto_planes", "TakeoffTask_Construct", GAME_MEMBER(TakeoffTask_Construct)},
-    {EXE_ROW(fn::planes::Takeoff_GetTypeName), "auto_planes", "Takeoff_GetTypeName", GAME_STDCALL(Takeoff_GetTypeName)},
     {EXE_ROW(fn::planes::function_9F8690), "auto_planes", "function_9F8690", GAME_MEMBER(function_9F8690)},
 };
 extern "C" const x32::Fn k3a_009A19B0 = GAME_MEMBER(PilotCommand_HeadingDiffFromLivePlane); extern "C" void k3_009A19B0(x32::Cpu& c) { k3a_009A19B0(c); }   // K3 direct target

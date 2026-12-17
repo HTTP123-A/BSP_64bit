@@ -138,77 +138,6 @@ float GameWorld_SampleWaterHeight(GameWorld* self, float x1, float x2) {
     return exe::OceanWaveField_CoverageMask(self->oceanWaveField_A8, x1, x2) * sampleHeight;
 }
 
-// 78D1B0
-Vec3* GameWorld_BisectWaterCrossing(GameWorld* self, Vec3* to, float x2, float x3, float x4, s32 arg5, s32 arg6, s32 arg7) {
-    Object_19& local3 = argumentObject<Object_19>(5);
-    const double value_0 = local3.field_0;
-    Object_18 local{};
-    local.field_0 = float(x2 + value_0);
-    const double value_4 = local3.field_4;
-    local.field_4 = float(x3 + value_4);
-    const double value_8 = local3.field_8;
-    local.field_8 = float(x4 + value_8);
-    Object_19 local2{};
-    local2.field_0 = float(local.field_0 * 0.5);
-    local2.field_4 = float(local.field_4 * 0.5);
-    local2.field_8 = float(0.5 * local.field_8);
-    const double value = float(value_4 - x3);
-    const double value2 = !(value > 0.0) ? float(-0.0 - value) : value;
-    Vector3 vector3{};
-    Object_19* object{};
-    if (value2 > 0.01) {
-        vector3.field_4 = float(value);
-        vector3.field_0 = float(value_0 - x2);
-        vector3.field_8 = float(value_8 - x4);
-        double lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&vector3);
-        if (lengthFloatThreshold > 1.0) {
-            s32 value3{};
-            do {
-                const double sampleHeight = exe::OceanWaveField_SampleHeight(self->oceanWaveField_A8, local2.field_0, local2.field_4);
-                auto* oceanWaveField_A8 = self->oceanWaveField_A8.get();
-                at<double>(&local, 0) = sampleHeight;
-                const double coverageMask = exe::OceanWaveField_CoverageMask(oceanWaveField_A8, local2.field_0, local2.field_4);
-                const double value_02 = local2.field_0;
-                local.field_0 = float(coverageMask * at<double>(&local, 0));
-                if (local2.field_4 > local.field_0) {
-                    x3 = local2.field_4;
-                    x4 = local2.field_8;
-                    x2 = float(value_02);
-                    value3 = 1;
-                }
-                else {
-                    local3.field_0 = float(value_02);
-                    local3.field_4 = local2.field_4;
-                    local3.field_8 = local2.field_8;
-                    value3 = 0;
-                }
-                local2.field_C = float(double(x2) + local3.field_0);
-                local2.field_10 = float(double(x3) + local3.field_4);
-                local2.field_14 = float(double(x4) + local3.field_8);
-                vector3.field_0 = float(local2.field_C * 0.5);
-                vector3.field_4 = float(local2.field_10 * 0.5);
-                vector3.field_8 = float(local2.field_14 * 0.5);
-                local2.field_0 = vector3.field_0;
-                local2.field_4 = vector3.field_4;
-                local2.field_8 = vector3.field_8;
-                lengthFloatThreshold = float(0.5 * lengthFloatThreshold);
-            } while (lengthFloatThreshold > 1.0);
-            if (u8(value3) != 0) {
-                object = &local3;
-                to->x = object->field_0;
-                to->y = object->field_4;
-                to->z = object->field_8;
-                return to;
-            }
-        }
-    }
-    object = &local2;
-    to->x = object->field_0;
-    to->y = object->field_4;
-    to->z = object->field_8;
-    return to;
-}
-
 // 7C3700
 // to polish: block left with break
 void Plane_UpdateBowWaveEffect(Plane* self, Object_8* setWorldPoint) {
@@ -339,13 +268,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::WaterMineClass_Destruct), "auto_ocean", "WaterMineClass_Destruct", GAME_MEMBER(WaterMineClass_Destruct)},
     {EXE_ROW(fn::ocean::DepthChargeProjectile_AdvanceInWater), "auto_ocean", "DepthChargeProjectile_AdvanceInWater", GAME_MEMBER(DepthChargeProjectile_AdvanceInWater)},
     {EXE_ROW(fn::sea::waveHeight), "auto_ocean", "GameWorld_SampleWaterHeight", GAME_MEMBER(GameWorld_SampleWaterHeight)},
-    {EXE_ROW(fn::sea::meetWave), "auto_ocean", "GameWorld_BisectWaterCrossing", GAME_MEMBER(GameWorld_BisectWaterCrossing)},
     {s32(game::exe::fn::planes::stepBowWave), "auto_ocean", "Plane_UpdateBowWaveEffect", enter_7C3700},
     {EXE_ROW(fn::planes::touchWater), "auto_ocean", "Plane_OnWaterContact", GAME_MEMBER(Plane_OnWaterContact)},
 };
 extern "C" const x32::Fn k3a_007CB7F0 = GAME_MEMBER(Plane_OnWaterContact); extern "C" void k3_007CB7F0(x32::Cpu& c) { k3a_007CB7F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_006E6450 = GAME_MEMBER(ProjectileShot_SetWaterMode); extern "C" void k3_006E6450(x32::Cpu& c) { k3a_006E6450(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0078D1B0 = GAME_MEMBER(GameWorld_BisectWaterCrossing); extern "C" void k3_0078D1B0(x32::Cpu& c) { k3a_0078D1B0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

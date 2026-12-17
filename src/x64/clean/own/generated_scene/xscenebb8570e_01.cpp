@@ -1,6 +1,7 @@
 // xscenebb8570e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebb8570e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebb8570e {
@@ -179,43 +180,131 @@ void Crc32_Update(Crc32* self, Object_16* object, s32 arg2) {
 }
 
 // BBA090
-void MsarProvider_ReadHeader(MsarProvider* self, Object_18* object) {
-    callVirtual(self->stream_14.get(), 7, {0, 0, 0});
-    Object_19 local{};
-    callVirtual(self->stream_14.get(), 9, {&local, 16, 0});
-    Object_20* object2 = nullptr;
-    bool leave = false;
-    do {
-        if (at<u8>(&local, s32(addressOf(object2))) != s8(object2->field_D643BC)) {
-            leave = true;
-            break;
-        }
-        object2 = advance(object2, 1);
-    } while (s32(addressOf(object2)) < 4);
-    const bool yes = !leave;
-    const s32 value_6 = local.field_6;
-    object->field_0 = yes;
-    const u32 value_A = local.field_A;
-    const u32 value_9 = local.field_9;
-    const s32 value = ((local.field_7 * 256 + value_6) * 256 + local.field_5) * 256 + local.field_4;
-    const u32 value_B = local.field_B;
-    const u32 value_E = local.field_E;
-    object->field_4 = value;
-    const u32 value_8 = local.field_8;
-    const s32 value2 = ((value_B * 256 + value_A) * 256 + value_9) * 256 + value_8;
-    object->field_8 = value2;
-    const u32 value_C = local.field_C;
-    const s32 value3 = ((local.field_F * 256 + s32(value_E)) * 256 + local.field_D) * 256 + s32(value_C);
-    object->field_C = value3;
-    const u32 value4 = table_1090500[s32(value_8 ^ 0x73u)] ^ 0x617469u;
-    const u32 value5 = (value4 >> 8) ^ table_1090500[s32(u8(value4) ^ value_9)];
-    const u32 value6 = (value5 >> 8) ^ table_1090500[s32(u8(value5) ^ value_A)];
-    const u32 value7 = (value6 >> 8) ^ table_1090500[s32(u8(value6) ^ value_B)];
-    const u32 value8 = (value7 >> 8) ^ table_1090500[s32(u8(value7) ^ value_C)];
-    const u32 value9 = (value8 >> 8) ^ table_1090500[s32(u8(value8) ^ local.field_D)];
-    const u32 value10 = (value9 >> 8) ^ table_1090500[s32(u8(value9) ^ local.field_E)];
-    const s32 value11 = ~s32((value10 >> 8) ^ table_1090500[s32(u8(value10) ^ local.field_F)]);
-    object->field_10 = value11;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_BBA090(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    esp -= 0x10u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    esi = ecx;
+    ecx = memory<u32>(esi + 0x14);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x1C);
+    push(c, 0);
+    push(c, 0);
+    push(c, 0);
+    enter(c, esp, edx, game::exe::fn::other::BSP_MsarProvider_ReadHeader + 0x19);
+    ecx = memory<u32>(esi + 0x14);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x24);
+    push(c, 0);
+    push(c, 0x10u);
+    edx = esp + 0x18;
+    push(c, edx);
+    enter(c, esp, eax, game::exe::fn::other::BSP_MsarProvider_ReadHeader + 0x2C);
+    eax = 0;
+    edi = edi;
+atBBA0C0:
+    ecx = u32(s32(s8(memory<u8>(eax + game::exe::var::text::MSAR))));
+    edx = memory<u8>(esp + eax + 0x10);
+    if (edx != ecx) goto atBBA213;
+    eax += 1;
+    if (s32(eax) < 4) goto atBBA0C0;
+    setLow(eax, 1);
+atBBA0DE:
+    ecx = memory<u32>(esp + 0x24);
+    edx = memory<u8>(esp + 0x16);
+    memory<u8>(ecx) = u8(u8(eax));
+    eax = memory<u8>(esp + 0x17);
+    eax = eax << 8;
+    eax += edx;
+    edx = memory<u8>(esp + 0x15);
+    esi = memory<u8>(esp + 0x1A);
+    eax = eax << 8;
+    eax += edx;
+    edx = memory<u8>(esp + 0x14);
+    edi = memory<u8>(esp + 0x19);
+    eax = eax << 8;
+    eax += edx;
+    edx = memory<u8>(esp + 0x1B);
+    ebp = memory<u8>(esp + 0x1E);
+    memory<u32>(ecx + 4) = eax;
+    eax = memory<u8>(esp + 0x18);
+    ebx = edx;
+    ebx = ebx << 8;
+    ebx += esi;
+    ebx = ebx << 8;
+    ebx += edi;
+    ebx = ebx << 8;
+    ebx += eax;
+    memory<u32>(ecx + 8) = ebx;
+    ebx = memory<u8>(esp + 0x1F);
+    ebx = ebx << 8;
+    ebx += ebp;
+    ebx = ebx << 8;
+    eax ^= 0x73u;
+    ebp = ebx;
+    ebx = memory<u8>(esp + 0x1D);
+    ebp += ebx;
+    ebx = memory<u8>(esp + 0x1C);
+    ebp = ebp << 8;
+    ebp += ebx;
+    memory<u32>(ecx + 0xC) = ebp;
+    eax = memory<u32>(eax * 4 + game::exe::var::data::data_1090500);
+    eax ^= 6386793u /* 0x617469 */;
+    ebp = eax;
+    eax = eax >> 8;
+    ebp &= 0xFFu;
+    ebp ^= edi;
+    eax ^= memory<u32>(ebp * 4 + game::exe::var::data::data_1090500);
+    edi = eax;
+    eax = eax >> 8;
+    edi &= 0xFFu;
+    edi ^= esi;
+    eax ^= memory<u32>(edi * 4 + game::exe::var::data::data_1090500);
+    esi = eax;
+    esi &= 0xFFu;
+    esi ^= edx;
+    eax = eax >> 8;
+    eax ^= memory<u32>(esi * 4 + game::exe::var::data::data_1090500);
+    edx = eax;
+    eax = eax >> 8;
+    edx &= 0xFFu;
+    edx ^= ebx;
+    eax ^= memory<u32>(edx * 4 + game::exe::var::data::data_1090500);
+    edx = memory<u8>(esp + 0x1D);
+    esi = eax;
+    esi &= 0xFFu;
+    esi ^= edx;
+    edx = memory<u8>(esp + 0x1E);
+    eax = eax >> 8;
+    eax ^= memory<u32>(esi * 4 + game::exe::var::data::data_1090500);
+    esi = eax;
+    esi &= 0xFFu;
+    esi ^= edx;
+    edx = memory<u8>(esp + 0x1F);
+    eax = eax >> 8;
+    eax ^= memory<u32>(esi * 4 + game::exe::var::data::data_1090500);
+    esi = eax;
+    esi &= 0xFFu;
+    eax = eax >> 8;
+    esi ^= edx;
+    eax ^= memory<u32>(esi * 4 + game::exe::var::data::data_1090500);
+    eax = ~eax;
+    memory<u32>(ecx + 0x10) = eax;
+    edi = pop(c);
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    esp += 0x10u;
+    c.esp = esp + 8; return;
+atBBA213:
+    setLow(eax, 0);
+    goto atBBA0DE;
 }
 
 // BBA500
@@ -303,7 +392,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::scene::MpkgProvider_OpenEntry), "auto_scene", "MpkgProvider_OpenEntry", GAME_MEMBER(MpkgProvider_OpenEntry)},
     {EXE_ROW(fn::scene::MpkgProvider_ContainsEntry), "auto_scene", "MpkgProvider_ContainsEntry", GAME_MEMBER(MpkgProvider_ContainsEntry)},
     {EXE_ROW(fn::scene::Crc32_Update), "auto_scene", "Crc32_Update", GAME_MEMBER(Crc32_Update)},
-    {EXE_ROW(fn::other::BSP_MsarProvider_ReadHeader), "auto_scene", "MsarProvider_ReadHeader", GAME_MEMBER(MsarProvider_ReadHeader)},
+    {EXE_ROW(fn::other::BSP_MsarProvider_ReadHeader), "auto_scene", "MsarProvider_ReadHeader", enter_BBA090},
     {EXE_ROW(fn::other::BSP_MsarProvider_OpenEntryByIndex), "auto_scene", "MsarProvider_OpenEntryByIndex", GAME_MEMBER(MsarProvider_OpenEntryByIndex)},
     {EXE_ROW(fn::files::BSP_MSARFile_FindFileIndex), "auto_scene", "MSARFile_FindFileIndex", GAME_MEMBER(MSARFile_FindFileIndex)},
     {EXE_ROW(fn::scene::MSARFile_ContainsFile), "auto_scene", "MSARFile_ContainsFile", GAME_MEMBER(MSARFile_ContainsFile)},
@@ -311,7 +400,7 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00BB8A90 = GAME_MEMBER(MPKG_ResolveEntryDataOffset); extern "C" void k3_00BB8A90(x32::Cpu& c) { k3a_00BB8A90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB8BE0 = GAME_MEMBER(MPKG_OpenEntryStream); extern "C" void k3_00BB8BE0(x32::Cpu& c) { k3a_00BB8BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB8D60 = GAME_MEMBER(MPKG_OpenNamedEntry); extern "C" void k3_00BB8D60(x32::Cpu& c) { k3a_00BB8D60(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BBA090 = GAME_MEMBER(MsarProvider_ReadHeader); extern "C" void k3_00BBA090(x32::Cpu& c) { k3a_00BBA090(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BBA090 = enter_BBA090; extern "C" void k3_00BBA090(x32::Cpu& c) { k3a_00BBA090(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBA500 = GAME_MEMBER(MsarProvider_OpenEntryByIndex); extern "C" void k3_00BBA500(x32::Cpu& c) { k3a_00BBA500(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBA650 = GAME_MEMBER(MSARFile_FindFileIndex); extern "C" void k3_00BBA650(x32::Cpu& c) { k3a_00BBA650(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BB8850 = GAME_STDCALL(MPKG_ReadFixedHeaderFields); extern "C" void k3_00BB8850(x32::Cpu& c) { k3a_00BB8850(c); }   // K3 direct target

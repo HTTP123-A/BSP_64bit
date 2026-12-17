@@ -1,6 +1,7 @@
 // xnetwork578580e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork578580e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork578580e {
@@ -71,40 +72,170 @@ void SessionBrowserRow_UpdatePingIcons(SessionBrowserRow* self, float x1) {
 }
 
 // 5787E0
-// to polish: 2 places without a name
-s32 MultiSessionBrowserScreen_OnListboxSelectionChanged(MultiSessionBrowserScreen* self, u32, GuiListbox* guiListbox) {
-    s32 result = callVirtual<s32>(self->sessionPanel.get(), 14);
-    String string{};
-    String string2{};
-    if (u8(result) == 0) {
-        result = exe::MultiSessionBrowserScreen_FocusList(advance(self, -8), guiListbox);
-    }
-    else if (part<u8>(self->guiWidget_E8, 1) == 0) {
-        result = 0;
-        do {
-            auto* inst = exe::STL_inst(self->guiListbox_2C, result);
-            s32 value{};
-            if (result == exe::GuiListbox_GetSelectedIndex(self->guiListbox_2C)) {
-                value = 2;
-            }
-            else {
-                value = 0;
-            }
-            string.construct(pointer<char>(kText_scroll_right_Icon));
-            callVirtual(exe::GuiWidget_FindChildByName(inst, &string, 1), 34, {value, 0, 1.0f});
-            string.destroy();
-            string2.construct(pointer<char>(kText_scroll_left_Icon));
-            callVirtual(exe::GuiWidget_FindChildByName(inst, &string2, 1), 34, {value, 0, 1.0f});
-            string2.destroy();
-            ++result;
-        } while (result < 9);
-    }
-    if (guiListbox != self->filterList.get()) return result;
-    auto* multiSessionBrowserScreen = advance(self, -8);
-    self->field_260 = 1e+01f;
-    exe::MultiSessionBrowserScreen_RefreshRowDetails(multiSessionBrowserScreen);
-    const s32 moveSelection = exe::MultiSessionBrowserScreen_MoveSelection(multiSessionBrowserScreen, &self->field_1DC, self->filterList, self->field_7C, 0);
-    return moveSelection;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_5787E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool zero = false, less = false;
+    eax = memory<u32>(x32::g_fs);
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::MultiSessionBrowserScreen_OnListboxSelectionChan);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x14u;
+    push(c, ebx);
+    push(c, ebp);
+    ebp = ecx;
+    ecx = memory<u32>(ebp + 0x24);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x38);
+    push(c, esi);
+    enter(c, esp, edx, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x27);
+    ebx = 0;
+    if (u8(eax) != 0) goto at57881F;
+    eax = memory<u32>(esp + 0x34);
+    push(c, eax);
+    ecx = ebp - 8;
+    enter(c, esp, game::exe::fn::network::BSP_MultiSessionBrowserScreen_FocusList, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x3A);  // MultiSessionBrowserScreen_FocusList
+    goto at57896D;
+at57881F:
+    if (memory<u8>(ebp + 0xE9) != u8(ebx)) goto at57896D;
+    memory<u32>(esp + 0xC) = ebx;
+    push(c, edi);
+at578830:
+    ecx = memory<u32>(esp + 0x10);
+    push(c, ecx);
+    ecx = memory<u32>(ebp + 0x2C);
+    enter(c, esp, game::exe::fn::other::STL_inst_00a9be00, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x5D);  // STL_inst_00a9be00
+    ecx = memory<u32>(ebp + 0x2C);
+    edi = eax;
+    esi = 0;
+    enter(c, esp, game::exe::fn::listbox::selectedRow, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x69);  // GuiListbox_GetSelectedIndex
+    if (memory<u32>(esp + 0x10) != eax) goto at578854;
+    esi = 2;
+at578854:
+    push(c, 1);
+    push(c, 0x11u);
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x1C) = ebx;
+    memory<u32>(esp + 0x20) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x89);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x18);
+    if (eax == ebx) goto at578887;
+    edx = memory<u32>(esp + 0x14);
+    edx += 1;
+    push(c, edx);
+    push(c, game::exe::var::text::scroll_right_Icon);  // "scroll_right_Icon"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0xA4);  // _memcpy
+    esp += 0xCu;
+at578887:
+    push(c, 1);
+    eax = esp + 0x18;
+    push(c, eax);
+    ecx = edi;
+    memory<u32>(esp + 0x34) = ebx;
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0xB9);  // GuiWidget_FindChildByName
+    fpu.push(1.0);
+    edx = memory<u32>(eax);
+    push(c, ecx);
+    memory<float>(esp) = float(fpu.pop());
+    push(c, ebx);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x88);
+    push(c, esi);
+    enter(c, esp, eax, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0xCD);
+    eax = memory<u32>(esp + 0x18);
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x2C) = 0xFFFFFFFFu;
+    if (zero) goto at5788D4;
+    ecx = memory<u32>(esp + 0x14);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0xED);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0xF4);  // SizedStoragePool_ReturnBlock
+at5788D4:
+    push(c, 1);
+    push(c, 0x10u);
+    ecx = esp + 0x24;
+    memory<u32>(esp + 0x24) = ebx;
+    memory<u32>(esp + 0x28) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x109);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x20);
+    if (eax == ebx) goto at578907;
+    ecx = memory<u32>(esp + 0x1C);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::scroll_left_Icon);  // "scroll_left_Icon"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x124);  // _memcpy
+    esp += 0xCu;
+at578907:
+    push(c, 1);
+    edx = esp + 0x20;
+    push(c, edx);
+    ecx = edi;
+    memory<u32>(esp + 0x34) = 1;
+    enter(c, esp, game::exe::fn::widget::findChild, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x13D);  // GuiWidget_FindChildByName
+    fpu.push(1.0);
+    edx = memory<u32>(eax);
+    push(c, ecx);
+    memory<float>(esp) = float(fpu.pop());
+    push(c, ebx);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x88);
+    push(c, esi);
+    enter(c, esp, eax, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x151);
+    eax = memory<u32>(esp + 0x20);
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x2C) = 0xFFFFFFFFu;
+    if (zero) goto at578958;
+    ecx = memory<u32>(esp + 0x1C);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x171);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x178);  // SizedStoragePool_ReturnBlock
+at578958:
+    eax = memory<u32>(esp + 0x10);
+    eax += 1;
+    { const u32 left = eax, right = 9, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    memory<u32>(esp + 0x10) = eax;
+    if (less) goto at578830;
+    edi = pop(c);
+at57896D:
+    ecx = memory<u32>(esp + 0x34);
+    if (ecx != memory<u32>(ebp + 0x28)) goto at5789A7;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE38B8); x0 = {}; x0.u[0] = bits; }
+    esi = ebp - 8;
+    ecx = esi;
+    memory<u32>(ebp + 0x260) = x0.u[0];
+    enter(c, esp, game::exe::fn::network::BSP_MultiSessionBrowserScreen_RefreshRowDetails, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x1B0);  // MultiSessionBrowserScreen_RefreshRowDetails
+    edx = memory<u32>(ebp + 0x7C);
+    eax = memory<u32>(ebp + 0x28);
+    push(c, ebx);
+    push(c, edx);
+    push(c, eax);
+    ebp += 0x1DCu;
+    push(c, ebp);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::network::BSP_MultiSessionBrowserScreen_MoveSelection, game::exe::fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan + 0x1C7);  // MultiSessionBrowserScreen_MoveSelection
+at5789A7:
+    ecx = memory<u32>(esp + 0x20);
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x20u;
+    c.esp = esp + 0xC; return;
 }
 
 // 579980
@@ -718,7 +849,7 @@ void MultiSessionBrowserScreen_Update(MultiSessionBrowserScreen* self, s32 arg1)
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::hud::BSP_SessionBrowserRow_UpdatePingIcons), "auto_network", "SessionBrowserRow_UpdatePingIcons", GAME_MEMBER(SessionBrowserRow_UpdatePingIcons)},
-    {EXE_ROW(fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan), "auto_network", "MultiSessionBrowserScreen_OnListboxSelectionChanged", GAME_MEMBER(MultiSessionBrowserScreen_OnListboxSelectionChanged)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_OnListboxSelectionChan), "auto_network", "MultiSessionBrowserScreen_OnListboxSelectionChanged", enter_5787E0},
     {EXE_ROW(fn::network::MultiSessionBrowserScreen_AppendRecordRows), "auto_network", "MultiSessionBrowserScreen_AppendRecordRows", GAME_MEMBER(MultiSessionBrowserScreen_AppendRecordRows)},
     {EXE_ROW(fn::network::MultiSessionBrowserScreen_Enter), "auto_network", "MultiSessionBrowserScreen_Enter", GAME_MEMBER(MultiSessionBrowserScreen_Enter)},
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_ApplyFilterEdit), "auto_network", "MultiSessionBrowserScreen_ApplyFilterEdit", GAME_MEMBER(MultiSessionBrowserScreen_ApplyFilterEdit)},

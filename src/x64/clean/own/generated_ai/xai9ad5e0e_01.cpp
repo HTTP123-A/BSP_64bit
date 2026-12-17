@@ -187,11 +187,6 @@ bool BotStateDropKamikazeFollow_ReleasePending(BotStateDropKamikazeFollow* self)
     return false;
 }
 
-// 9ADD20
-s32 Static00F8A424_Get() {
-    return s32(game::exe::var::data::data_F8A424);
-}
-
 // 9ADD30
 void thunk_TRIV_body_0099b6e0() {
 
@@ -227,7 +222,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::ai::BSP_BotTaskDropKamikaze_DestructApproachBlock), "auto_ai", "BotTaskDropKamikaze_DestructApproachBlock", enter_9ADAE0},
     {EXE_ROW(fn::ai::BSP_BotTaskDropKamikaze_Construct), "auto_ai", "BotTaskDropKamikaze_Construct", GAME_MEMBER(BotTaskDropKamikaze_Construct)},
     {EXE_ROW(fn::other::BSP_BotStateDropKamikazeFollow_ReleasePending), "auto_ai", "BotStateDropKamikazeFollow_ReleasePending", GAME_MEMBER(BotStateDropKamikazeFollow_ReleasePending)},
-    {EXE_ROW(fn::ai::Static00F8A424_Get), "auto_ai", "Static00F8A424_Get", GAME_STDCALL(Static00F8A424_Get)},
     {EXE_ROW(fn::ai::thunk_TRIV_body_0099b6e0), "auto_ai", "thunk_TRIV_body_0099b6e0", GAME_STDCALL(thunk_TRIV_body_0099b6e0)},
     {EXE_ROW(fn::ai::BSP_BotTaskDropKamikaze_IsAttackState), "auto_ai", "BotTaskDropKamikaze_IsAttackState", GAME_MEMBER(BotTaskDropKamikaze_IsAttackState)},
     {EXE_ROW(fn::ai::BotTaskDropKamikaze_CommandClass), "auto_ai", "BotTaskDropKamikaze_CommandClass", GAME_STDCALL(BotTaskDropKamikaze_CommandClass)},

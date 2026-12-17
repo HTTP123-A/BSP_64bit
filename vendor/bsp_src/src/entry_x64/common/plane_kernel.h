@@ -77,6 +77,13 @@ inline float PowF(float b, float e, uint16_t cw) {
     return b;
 }
 #else
+#ifndef BSP_X87T_ABI   // the bytes read their arguments from rcx, rdx, r8, r9 (Windows x64); g++ (the Linux host) calls them the same way
+#if defined(__GNUC__)
+#define BSP_X87T_ABI __attribute__((ms_abi))
+#else
+#define BSP_X87T_ABI
+#endif
+#endif
 //                                                        fld [rcx]   fsin        fstp dword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kSinF[] = {0xD9, 0x01, 0xD9, 0xFE, 0xD9, 0x1A, 0xC3, 0xCC};
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kCosF[] = {0xD9, 0x01, 0xD9, 0xFF, 0xD9, 0x1A, 0xC3, 0xCC};
@@ -84,11 +91,11 @@ __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kCosF[]
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kPowF[] = {
     0x50, 0xD9, 0x3C, 0x24, 0x41, 0xD9, 0x29, 0xD9, 0x02, 0xD9, 0x01, 0xD9, 0xF1, 0xD9, 0xC0, 0xD9, 0xFC, 0xDC, 0xE9, 0xD9, 0xC9, 0xD9, 0xF0,
     0xD9, 0xE8, 0xDE, 0xC1, 0xD9, 0xFD, 0xDD, 0xD9, 0x41, 0xD9, 0x18, 0xD9, 0x2C, 0x24, 0x58, 0xC3, 0xCC};
-inline float SinF(float a) { float r; reinterpret_cast<void (*)(const float*, float*)>(reinterpret_cast<uintptr_t>(kSinF))(&a, &r); return r; }
-inline float CosF(float a) { float r; reinterpret_cast<void (*)(const float*, float*)>(reinterpret_cast<uintptr_t>(kCosF))(&a, &r); return r; }
+inline float SinF(float a) { float r; reinterpret_cast<void (BSP_X87T_ABI *)(const float*, float*)>(reinterpret_cast<uintptr_t>(kSinF))(&a, &r); return r; }
+inline float CosF(float a) { float r; reinterpret_cast<void (BSP_X87T_ABI *)(const float*, float*)>(reinterpret_cast<uintptr_t>(kCosF))(&a, &r); return r; }
 inline float PowF(float b, float e, uint16_t cw) {
     float r;
-    reinterpret_cast<void (*)(const float*, const float*, float*, const uint16_t*)>(reinterpret_cast<uintptr_t>(kPowF))(&b, &e, &r, &cw);
+    reinterpret_cast<void (BSP_X87T_ABI *)(const float*, const float*, float*, const uint16_t*)>(reinterpret_cast<uintptr_t>(kPowF))(&b, &e, &r, &cw);
     return r;
 }
 #endif

@@ -1,0 +1,127 @@
+// 4ED910
+void SceneFile_ApplyTerrainTextureHeader(SceneFile* self) {
+    String string4{};
+    string4.length = addressOf(self);
+    String string{};
+    string.construct(pointer<char>(kText_ReflectionCubeMap));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_B98);
+    string.destroy();
+    string.construct(pointer<char>(kText_CloudShadowMap));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BA8);
+    string.destroy();
+    string.construct(pointer<char>(kText_DiffAtlas_A));
+    void* p = &self->field_BC4;
+    exe::WorldParameterTable_SetString(g_F8D434, &string, p);
+    string.destroy();
+    string.construct(pointer<char>(kText_DiffAtlas_B));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, p);
+    string.destroy();
+    string.construct(pointer<char>(kText_NormAtlas));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BCC);
+    string.destroy();
+    string.construct(pointer<char>(kText_MaskTexture));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BD4);
+    string.destroy();
+    string.construct(pointer<char>(kText_NoiseTexture));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BDC);
+    string.destroy();
+    string.construct(pointer<char>(kText_TerrainLUT));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, game::exe::var::data::data_E18990);
+    string.destroy();
+    string.construct(pointer<char>(kText_StaticShadowTexture));
+    exe::WorldParameterTable_SetString(g_F8D434, &string, &self->field_BE4);
+    string.destroy();
+    callVirtual(g_F8D394.get(), 72);
+    auto* object = &self->field_D5C;
+    s32 value = 0;
+    do {
+        if (!object->field_0) {
+            auto* p2 = &object->field_4;
+            if (object->field_4 != 0) {
+                auto* acquireByName = exe::SoundSampleCache_AcquireByName(g_F8BBE8, &string, p2);
+                auto* acquireByName2 = (*acquireByName).get();
+                auto* child_0 = object->field_0.get();
+                if (child_0 != acquireByName2) {
+                    object->field_0.address = addressOf(acquireByName2);
+                    hold(acquireByName2);
+                    if (child_0 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_0->field_4}) == 0) callVirtual(child_0, 0);
+                }
+                SceneFile* length2 = pointer<SceneFile>(string.length);
+                if (length2) {
+                    letGo(length2);
+                    string.length = 0;
+                }
+                exe::SoundSystem_SetRetainedChannel(g_F8BBD8, object, value);
+                self = pointer<SceneFile>(string4.length);
+            }
+        }
+        ++value;
+        object = advance(object, 20);
+    } while (value < 3);
+    exe::VFS_ClearAliases(g_109CEEC);
+    string4.length = 0;
+    string4.characters.address = 0;
+    exe::NativeString_Resize(&string4, 0, 1);
+    auto* characters = string4.characters.get();
+    SceneFile* length3 = pointer<SceneFile>(string4.length);
+    if (characters) std::memcpy(characters, pointer<void>(game::exe::var::strings::empty), addressOf(as<Object_12>(length3->items_1)));
+    auto* object2 = &self->field_918;
+    s32 stricmp{};
+    if (object2->field_0 == 0) {
+        stricmp = length3 ? -1 : 0;
+    }
+    else if (!length3) {
+        stricmp = 1;
+    }
+    else {
+        stricmp = exe::stricmp(object2->field_4, characters);
+    }
+    const bool yes = stricmp != 0;
+    if (characters) {
+        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, as<Object_12>(length3->items_1), 1);
+    }
+    if (yes) {
+        struct { LuaStateOwner part; u8 rest[1224]; } luaStateOwner_{};
+        LuaStateOwner& luaStateOwner = luaStateOwner_.part;
+        exe::LuaStateOwner_Construct(&luaStateOwner);
+        exe::LuaStateOwner_Open(&luaStateOwner, 1);
+        exe::LuaStateOwner_RunScriptWithOverrides(&luaStateOwner, object2, 0);
+        char local2[20]{};
+        char local4[17]{};
+        exe::LuaObject_Destruct(local4, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaStateOwner, local4), local2, kText_Files));
+        char local[20]{};
+        const bool isNil = exe::LuaObject_IsNil(exe::LuaObject_GetByIndex(local2, local, 1));
+        auto* destruct = exe::LuaObject_Destruct(local, isNil);
+        String string2{};
+        String string3{};
+        char local3[20]{};
+        char local5[20]{};
+        if (!isNil) {
+            s32 value2 = 1;
+            bool isNil2{};
+            do {
+                exe::LuaObject_GetByIndex(local2, local3, value2);
+                const s32 string5 = exe::LuaObject_GetString(exe::LuaObject_GetByName(local3, local, kText_name));
+                string3.construct(pointer<char>(string5));
+                auto* characters2 = string3.characters.get();
+                exe::LuaObject_Destruct(local, characters2);
+                const s32 string6 = exe::LuaObject_GetString(exe::LuaObject_GetByName(local3, local5, kText_newname));
+                string2.construct(pointer<char>(string6));
+                auto* characters3 = string2.characters.get();
+                exe::LuaObject_Destruct(local5, characters3);
+                auto* addAlias = exe::VFS_AddAlias(g_109CEEC, &string3, &string2);
+                string2.destroy();
+                string3.destroy();
+                exe::LuaObject_Destruct(local3, addAlias);
+                ++value2;
+                isNil2 = exe::LuaObject_IsNil(exe::LuaObject_GetByIndex(local2, local, value2));
+                destruct = exe::LuaObject_Destruct(local, isNil2);
+            } while (!isNil2);
+        }
+        exe::LuaObject_Destruct(local2, destruct);
+        exe::LuaStateOwner_Close(&luaStateOwner);
+    }
+    exe::FoliageSystem_RefreshBushTextures(g_F8C210);
+}
+

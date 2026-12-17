@@ -1,0 +1,80 @@
+// 816C80
+s32 UnitInstance_ApplyShipSyncMessage(SubmarineUnit* self, Object_9* object) {
+    if (callVirtual<bool>(object, 3, {141})) return exe::UnitInstance_ApplyGunSyncMessage(self, object);
+    s32 value_8 = object->field_41.field_8;
+    auto* bsp_1018 = self->bsp_1018.get();
+    const s32 value = object->field_C - g_F876B0;
+    if (u8(value_8) != bsp_1018->field_64) value_8 = exe::UnitController_SetCollisionGroup(bsp_1018, value_8);
+    if (self->field_BCC > 1.0f) return value_8;
+    const float x_3C = object->field_3C;
+    const s32 value2 = -value;
+    Object_21 local{};
+    local.field_1C = 0.0f;
+    local.field_18 = 0.0f;
+    local.field_14 = 0.0f;
+    const float x = float(value2) * 0.05f;
+    local.field_10 = 0.0f;
+    const float x_34 = object->field_34;
+    local.field_0 = x_34;
+    const float x_28 = object->field_28;
+    const float x_30 = object->field_30;
+    local.field_20 = 0;
+    local.field_4 = x_3C;
+    local.field_8 = x_34 * x + x_28;
+    local.field_C = x * x_3C + x_30;
+    const float addWrappedAngle = exe::Math_AddWrappedAngle(at<s32>(object, 32), x * object->field_24);
+    const float x_24 = object->field_24;
+    local.field_10 = addWrappedAngle;
+    auto* bsp_10182 = self->bsp_1018.get();
+    local.field_14 = x_24;
+    local.field_20 = 1;
+    exe::UnitController_ApplyNetworkState(bsp_10182, &local);
+    if (!exe::UnitInstance_IsLocalPlayerRole(self, 1)) {
+        exe::UnitOrderRing_BackfillOrder(&self->field_838, at<s32>(object, 64), object->field_41.field_3, object->field_41.field_9, value2);
+    }
+    if (object->field_41.field_7 != 0) self->field_10D0 = 0.0f;
+    const s32 result = call<s32>(u32(at<s32>(pointer<u8>(self->field_170.table), 0)), &self->field_170);
+    if (result == 2) self->field_118C = object->field_41.field_9;
+    return result;
+}
+
+// 816C80
+s32 UnitInstance_ApplyShipSyncMessage(SubmarineUnit* self, Object_9* object) {
+    if (callVirtual<bool>(object, 3, {141})) return exe::UnitInstance_ApplyGunSyncMessage(self, object);
+    s32 value_8 = object->field_41.field_8;
+    auto* bsp_1018 = self->bsp_1018.get();
+    const s32 value = object->field_C - g_F876B0;
+    if (u8(value_8) != bsp_1018->field_64) value_8 = exe::UnitController_SetCollisionGroup(bsp_1018, value_8);
+    if (self->field_BCC > 1.0f) return value_8;
+    const float x_3C = object->field_3C;
+    const s32 value2 = -value;
+    Object_21 local{};
+    local.field_1C = 0.0f;
+    local.field_18 = 0.0f;
+    local.field_14 = 0.0f;
+    const float x = float(value2) * 0.05f;
+    local.field_10 = 0.0f;
+    const float x_34 = object->field_34;
+    local.field_0 = x_34;
+    const float x_28 = object->field_28;
+    const float x_30 = object->field_30;
+    local.field_20 = 0;
+    local.field_4 = x_3C;
+    local.field_8 = x_34 * x + x_28;
+    local.field_C = x * x_3C + x_30;
+    const float addWrappedAngle = exe::Math_AddWrappedAngle(at<s32>(object, 32), x * object->field_24);
+    const float x_24 = object->field_24;
+    local.field_10 = addWrappedAngle;
+    auto* bsp_10182 = self->bsp_1018.get();
+    local.field_14 = x_24;
+    local.field_20 = 1;
+    exe::UnitController_ApplyNetworkState(bsp_10182, &local);
+    if (!exe::UnitInstance_IsLocalPlayerRole(self, 1)) {
+        exe::UnitOrderRing_BackfillOrder(&self->field_838, at<s32>(object, 64), object->field_41.field_3, object->field_41.field_9, value2);
+    }
+    if (object->field_41.field_7 != 0) self->field_10D0 = 0.0f;
+    const s32 result = call<s32>(u32(at<s32>(pointer<u8>(self->field_170.table), 0)), &self->field_170);
+    if (result == 2) self->field_118C = object->field_41.field_9;
+    return result;
+}
+

@@ -15,7 +15,6 @@ constexpr u32 kText_vector_T_too_long = game::exe::var::text::vector_T_too_long;
 constexpr u32 kText_waterspray_mshd = game::exe::var::text::waterspray_mshd;   // "waterspray.mshd"
 constexpr u32 kText_waterspray_mvfm = game::exe::var::text::waterspray_mvfm;   // "waterspray.mvfm"
 inline s32& g_CE2220 = global<s32>(game::exe::var::imports::interlockedDecrement);
-inline s32& g_E130BC = global<s32>(game::exe::var::ocean::quality);
 inline Ref<D3D9Renderer>& g_F8D394 = global<Ref<D3D9Renderer>>(game::exe::var::mission::renderer);
 inline s32& g_F8D39C = global<s32>(game::exe::var::ship::updateSubmarine);
 namespace exe {

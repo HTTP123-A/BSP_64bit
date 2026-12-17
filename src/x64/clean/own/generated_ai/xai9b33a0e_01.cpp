@@ -1,6 +1,7 @@
 // xai9b33a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9b33a0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9b33a0e {
@@ -199,14 +200,44 @@ void BotTaskLand_Save(BotTaskLand* self, ArchiveWriterRef* archiveWriterRef) {
 }
 
 // 9B3C00
-bool BotStateLandBegin_FinalRule(BotStateLandBegin* self) {
-    auto* singleton = exe::GameTuning_GetSingleton(self);
-    auto* child_4 = self->field_4.get();
-    if (!(child_4->field_24 * singleton->field_4F0 * 0.4f > child_4->field_A8)) {
-        auto* child_42 = child_4->field_4.get();
-        if (call<bool>(u32(child_42->field_72C->field_38), &child_42->field_72C)) return false;
-    }
-    return true;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_9B3C00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = ecx;
+    word8 = esi;
+    esi = ecx;
+    enter(c, entry - 8, game::exe::fn::settings::tuning, game::exe::fn::other::BSP_BotStateLandBegin_FinalRule + 0x9);  // GameTuning_GetSingleton
+    ecx = memory<u32>(esi + 4);
+    fpu.push(memory<float>(ecx + 0xA8));
+    fpu.push(memory<float>(ecx + 0x24));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 0x4F0));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE65D0));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (!carry && !zero) goto at9B3C4E;
+    eax = ecx;
+    eax = memory<u32>(eax + 4);
+    edx = memory<u32>(eax + 0x72C);
+    ecx = eax + 0x72C;
+    eax = memory<u32>(edx + 0x38);
+    enter(c, entry - 8, eax, game::exe::fn::other::BSP_BotStateLandBegin_FinalRule + 0x45);
+    if (u8(eax) == 0) goto at9B3C4E;
+    eax = 0;
+    esi = word8;
+    ecx = word4;
+    c.esp = entry + 4; return;
+at9B3C4E:
+    eax = 1;
+    esi = word8;
+    ecx = word4;
+    c.esp = entry + 4; return;
 }
 
 x32::Rep rows[] = {
@@ -221,13 +252,13 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotApproachLand_Save), "auto_ai", "BotApproachLand_Save", GAME_MEMBER(BotApproachLand_Save)},
     {EXE_ROW(fn::other::BSP_BotApproachLand_Update), "auto_ai", "BotApproachLand_Update", GAME_MEMBER(BotApproachLand_Update)},
     {EXE_ROW(fn::ai::BotTaskLand_Save), "auto_ai", "BotTaskLand_Save", GAME_MEMBER(BotTaskLand_Save)},
-    {EXE_ROW(fn::other::BSP_BotStateLandBegin_FinalRule), "auto_ai", "BotStateLandBegin_FinalRule", GAME_MEMBER(BotStateLandBegin_FinalRule)},
+    {EXE_ROW(fn::other::BSP_BotStateLandBegin_FinalRule), "auto_ai", "BotStateLandBegin_FinalRule", enter_9B3C00},
 };
 extern "C" const x32::Fn k3a_009B3770 = GAME_MEMBER(BotTaskLand_StateRuleParkEdge); extern "C" void k3_009B3770(x32::Cpu& c) { k3a_009B3770(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B34D0 = GAME_MEMBER(BotApproachLand_ValidateSite); extern "C" void k3_009B34D0(x32::Cpu& c) { k3a_009B34D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B37F0 = GAME_MEMBER(BotApproachLand_Save); extern "C" void k3_009B37F0(x32::Cpu& c) { k3a_009B37F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B3900 = GAME_MEMBER(BotApproachLand_Update); extern "C" void k3_009B3900(x32::Cpu& c) { k3a_009B3900(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009B3C00 = GAME_MEMBER(BotStateLandBegin_FinalRule); extern "C" void k3_009B3C00(x32::Cpu& c) { k3a_009B3C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B3C00 = enter_9B3C00; extern "C" void k3_009B3C00(x32::Cpu& c) { k3a_009B3C00(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

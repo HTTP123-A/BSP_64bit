@@ -30,34 +30,31 @@ template <class T> T numberAt(const u8* bytes, int i) { T number; std::memcpy(&n
 template <class T> Vec3 three(const u8* bytes, float whole) {
     return {static_cast<float>(numberAt<T>(bytes, 0)) / whole, static_cast<float>(numberAt<T>(bytes, 1)) / whole, static_cast<float>(numberAt<T>(bytes, 2)) / whole};
 }
-float fromHalf(u16 half) {
-    const int exponent = half >> 10 & 31, part = half & 1023;
-    const float size = exponent == 0 ? std::ldexp(static_cast<float>(part), -24) : std::ldexp(static_cast<float>(part + 1024), exponent - 25);
-    return half & 0x8000 ? -size : size;
-}
 Vec3 threeInOne(u32 packed) { return {static_cast<float>(packed & 0x1FF), static_cast<float>(packed >> 10 & 0x1FF), static_cast<float>(packed >> 20 & 0x1FF)}; }       // the game reads 9 of 10 bits
-Vec3 unpack(const u8* bytes, s32 type) {
+// readPosition (4768D0) knows its own packings (jump table 476B44): float3/float4, bytes, shorts, their parts, three-in-one (read at 4 x the
+// byte place, 476991: [bytes + place * 4]) and half4 through D3DX; any other packing leaves the numbers unset in the exe (stack left-overs, here 0)
+Vec3 unpackPosition(const Stream& s, u32 point) {
     constexpr float kByte = 255, kShort = 32767, kWord = 65535;
-    switch (type) {
-        case kFloat3: case kFloat2: return three<float>(bytes, 1);
+    const u8* bytes = numbersAt(s, s.position, point);
+    switch (s.position.type) {
+        case kFloat3: case kFloat3 + 1: return three<float>(bytes, 1);
         case kBytes: return three<u8>(bytes, 1);
-        case kColour: case kByteParts: return three<u8>(bytes, kByte);
-        case kShort2: case kShort4: return three<s16>(bytes, 1);
-        case kShort2Parts: case kShort4Parts: return three<s16>(bytes, kShort);
-        case kWord2Parts: case kWord4Parts: return three<u16>(bytes, kWord);
-        case kThreeInOne: return threeInOne(numberAt<u32>(bytes, 0));
-        case kHalf2: case kHalf4: return {fromHalf(numberAt<u16>(bytes, 0)), fromHalf(numberAt<u16>(bytes, 1)), fromHalf(numberAt<u16>(bytes, 2))};
+        case kByteParts: return three<u8>(bytes, kByte);
+        case kShort4: return three<s16>(bytes, 1);
+        case kShort4Parts: return three<s16>(bytes, kShort);
+        case kWord4Parts: return three<u16>(bytes, kWord);
+        case kThreeInOne: return threeInOne(*reinterpret_cast<const u32*>(static_cast<uintptr_t>(s.bytes.address + (s.stride * point + static_cast<u32>(s.position.offset)) * 4u)));
+        case kHalf4: { const auto h = halves<3>(s, s.position, point); return {h[0], h[1], h[2]}; }
         default: return {0, 0, 0};
     }
 }
-Vec3 readThree(const Stream& s, const Place& place, u32 point) {
-    const u8* bytes = numbersAt(s, place, point);
-    if (!s.ranges) return numberAt<Vec3>(bytes, 0);
-    const Range& range = s.ranges[place.range];
-    const Vec3 part = unpack(bytes, place.type);
-    return {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y, range.size.z * part.z + range.start.z};
+Vec3* readPosition(Stream* self, Vec3* out, u32 point) {
+    if (!self->ranges) { *out = numberAt<Vec3>(numbersAt(*self, self->position, point), 0); return out; }
+    const Range& range = rangeOf(*self, self->position.range);
+    const Vec3 part = unpackPosition(*self, point);
+    *out = {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y, range.size.z * part.z + range.start.z};
+    return out;
 }
-Vec3* readPosition(Stream* self, Vec3* out, u32 point) { *out = readThree(*self, self->position, point); return out; }
 // readNormal / readPicturePlace (70FDB0 / 7100A0) know fewer packings than readPosition, each its own: a packing they do not know leaves the numbers
 // unset in the exe (stack left-overs, here 0) and reads nothing. readNormal reads the three-in-one word at 4 x the byte place (exe 70FEA7: [bytes + place * 4]).
 Vec3 unpackNormal(const Stream& s, u32 point) {

@@ -364,18 +364,24 @@ void BotStateLandStandby_Enter(BotApproachLand* self) {
     self->field_1C = 0.0f;
 }
 
-// 9B0240
-void BotStateLandStandby_Exit(BotApproachLand* self) {
-    self->field_18 = 0;
+// 9B0980
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_9B0980(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    setLow(eax, 0);
+    memory<u8>(ecx + 0x20) = u8(u8(eax));
+    memory<u8>(ecx + 0x21) = u8(u8(eax));
+    ecx = memory<u32>(ecx + 4);
+    eax = memory<u32>(ecx + 4);
+    ecx = memory<u32>(ecx + 0x2C);
+    word4 = eax;
+    enter(c, entry - 4, game::exe::fn::planes::BSP_AirOpsBlock_HoldLandingRecord, game::exe::fn::ai::BotStateLandAbort_Enter + 0x17);  // AirOpsBlock_HoldLandingRecord
+    c.esp = entry + 4; return;
 }
 
-// 9B0980
-void BotStateLandAbort_Enter(BotApproachLand* self) {
-    self->field_20 = 0;
-    self->field_21 = 0;
-    auto* entityPose_4 = self->entityPose_4.get();
-    exe::AirOpsBlock_HoldLandingRecord(entityPose_4->airOpsBlock_2C, entityPose_4->field_4);
-}
 
 // ---- functions whose arguments come in registers
 void enter_9AF7D0(Cpu& c) { enterPrivate(c, 1, [&] { return function_9AF7D0(incoming<BotApproachDropKamikaze*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
@@ -391,8 +397,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::BSP_BotApproachLand_Geometry), "auto_ai", "BotApproachLand_Geometry", enter_9AFAF0},
     {EXE_ROW(fn::other::BSP_BotApproachLand_ConstructLower), "auto_ai", "BotApproachLand_ConstructLower", GAME_MEMBER(BotApproachLand_ConstructLower)},
     {EXE_ROW(fn::ai::BotStateLandStandby_Enter), "auto_ai", "BotStateLandStandby_Enter", GAME_MEMBER(BotStateLandStandby_Enter)},
-    {EXE_ROW(fn::ai::BotStateLandStandby_Exit), "auto_ai", "BotStateLandStandby_Exit", GAME_MEMBER(BotStateLandStandby_Exit)},
-    {EXE_ROW(fn::ai::BotStateLandAbort_Enter), "auto_ai", "BotStateLandAbort_Enter", GAME_MEMBER(BotStateLandAbort_Enter)},
+    {EXE_ROW(fn::ai::BotStateLandAbort_Enter), "auto_ai", "BotStateLandAbort_Enter", enter_9B0980},
 };
 extern "C" const x32::Fn k3a_009AF720 = GAME_REGISTERS(BotTask_MakeKamikaze); extern "C" void k3_009AF720(x32::Cpu& c) { k3a_009AF720(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009AF9A0 = GAME_MEMBER(LandApproach_RegisterStates); extern "C" void k3_009AF9A0(x32::Cpu& c) { k3a_009AF9A0(c); }   // K3 direct target

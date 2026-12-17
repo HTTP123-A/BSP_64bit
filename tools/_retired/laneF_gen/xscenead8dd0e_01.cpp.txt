@@ -1,0 +1,124 @@
+// AD9570
+void FoliageSystem_Destroy(FoliageSystem* self) {
+    self->table = kTable_FoliageSystem;
+    auto* child_A4 = self->field_A4.get();
+    if (child_A4) {
+        letGo(child_A4);
+        self->field_A4.address = 0;
+    }
+    auto* block = self->field_48.block.get();
+    auto* pointerArray = &self->field_48;
+    if (block != advance(block, self->field_48.count * 4)) {
+        do {
+            auto* foliageRefObject_0 = block->foliageRefObject_0.get();
+            if (foliageRefObject_0) {
+                exe::FoliageRefObject_Destroy_Provisional(foliageRefObject_0);
+                exe::free(foliageRefObject_0);
+                block->foliageRefObject_0.address = 0;
+            }
+            block = advance(block, 4);
+        } while (block != advance(pointerArray->block.get(), pointerArray->count * 4));
+    }
+    auto* node_40 = self->node_40.get();
+    if (node_40) {
+        exe::Node_UnlinkAndRelease(node_40);
+        self->node_40.address = 0;
+    }
+    auto* foliageSystem = g_F8C264.get();
+    if (foliageSystem) callVirtual(foliageSystem, 0 /* ScalarDeletingDestructor */, {1});
+    self->field_94.destroy();
+    self->field_8C.destroy();
+    self->field_84.destroy();
+    self->field_7C.destroy();
+    const s32 value_68 = self->field_68;
+    if (value_68 != 0) exe::free(value_68);
+    self->field_68 = 0;
+    self->field_6C = 0;
+    self->field_70 = 0;
+    auto* child_4 = self->field_54.field_4.get();
+    if (child_4) exe::free(child_4);
+    self->field_54.field_4.address = 0;
+    self->field_54.field_8.address = 0;
+    self->field_54.field_C = 0;
+    exe::PointerArray_Resize(pointerArray, 0);
+    exe::free_BF6989(pointerArray->block);
+    auto* pointerArray2 = &self->field_30;
+    exe::PointerArray_Resize_AD6E00(pointerArray2, 0);
+    exe::free_BF6989(pointerArray2->block);
+    auto* pointerArray3 = &self->field_24;
+    exe::PointerArray_Resize_AD6DB0(pointerArray3, 0);
+    exe::free_BF6989(pointerArray3->block);
+    const s32 value_4 = self->field_14.field_4;
+    auto* object = &self->field_14;
+    if (value_4 != 0) {
+        exe::STL_NativeStringRange_Destroy(value_4, object->field_8, object, self);
+        exe::free(object->field_4);
+    }
+    object->field_4 = 0;
+    object->field_8 = 0;
+    object->field_C = 0;
+    exe::FoliageSystem_DestroyBase(self);
+}
+
+// AD9570
+void FoliageSystem_Destroy(FoliageSystem* self) {
+    self->table = kTable_FoliageSystem;
+    auto* child_A4 = self->field_A4.get();
+    if (child_A4) {
+        letGo(child_A4);
+        self->field_A4.address = 0;
+    }
+    auto* block = self->field_48.block.get();
+    auto* pointerArray = &self->field_48;
+    if (block != advance(block, self->field_48.count * 4)) {
+        do {
+            auto* foliageRefObject_0 = block->foliageRefObject_0.get();
+            if (foliageRefObject_0) {
+                exe::FoliageRefObject_Destroy_Provisional(foliageRefObject_0);
+                exe::free(foliageRefObject_0);
+                block->foliageRefObject_0.address = 0;
+            }
+            block = advance(block, 4);
+        } while (block != advance(pointerArray->block.get(), pointerArray->count * 4));
+    }
+    auto* node_40 = self->node_40.get();
+    if (node_40) {
+        exe::Node_UnlinkAndRelease(node_40);
+        self->node_40.address = 0;
+    }
+    auto* foliageSystem = g_F8C264.get();
+    if (foliageSystem) callVirtual(foliageSystem, 0 /* ScalarDeletingDestructor */, {1});
+    self->field_94.destroy();
+    self->field_8C.destroy();
+    self->field_84.destroy();
+    self->field_7C.destroy();
+    const s32 value_68 = self->field_68;
+    if (value_68 != 0) exe::free(value_68);
+    self->field_68 = 0;
+    self->field_6C = 0;
+    self->field_70 = 0;
+    auto* child_4 = self->field_54.field_4.get();
+    if (child_4) exe::free(child_4);
+    self->field_54.field_4.address = 0;
+    self->field_54.field_8.address = 0;
+    self->field_54.field_C = 0;
+    exe::PointerArray_Resize(pointerArray, 0);
+    exe::free_BF6989(pointerArray->block);
+    auto* pointerArray2 = &self->field_30;
+    exe::PointerArray_Resize_AD6E00(pointerArray2, 0);
+    exe::free_BF6989(pointerArray2->block);
+    auto* pointerArray3 = &self->field_24;
+    exe::PointerArray_Resize_AD6DB0(pointerArray3, 0);
+    exe::free_BF6989(pointerArray3->block);
+    const s32 value_4 = self->field_14.field_4;
+    auto* object = &self->field_14;
+    if (value_4 != 0) {
+        exe::STL_NativeStringRange_Destroy(value_4, object->field_8, object, self);
+        exe::free(object->field_4);
+    }
+    object->field_4 = 0;
+    object->field_8 = 0;
+    object->field_C = 0;
+    exe::FoliageSystem_DestroyBase(self);
+}
+

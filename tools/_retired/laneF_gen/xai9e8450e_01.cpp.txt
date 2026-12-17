@@ -1,0 +1,174 @@
+// 9E8900
+// to polish: 5 places without a name, block left with break
+void ShipAi_DebugDrawStateLabel(ShipAi* self, s32 arg1, s32 arg2) {
+    String string{};
+    struct { String part; u8 rest[4]; } string2_{};
+    String& string2 = string2_.part;
+    s32 characters{};
+    do {
+        string.length = 0;
+        string.characters.address = 0;
+        auto* shipAi_1508 = self->shipAi_1508.get();
+        if (shipAi_1508 == advance(self, 8)) {
+            exe::NativeString_Assign(&string2, kText_move);
+        }
+        else {
+            if (addressOf(shipAi_1508) != addressOf(&self->field_14C0)) {
+                if (addressOf(shipAi_1508) == addressOf(&self->field_14CC)) {
+                    exe::NativeString_Assign(&string2, kText_submerged);
+                }
+                else {
+                    if (addressOf(shipAi_1508) != addressOf(&self->field_14E0)) {
+                        characters = 0;
+                        break;
+                    }
+                    exe::NativeString_Assign(&string2, kText_wandering);
+                }
+                exe::NativeString_Append(&string, &string2);
+                string2.destroy();
+                characters = string.characters.address;
+                break;
+            }
+            exe::NativeString_Assign(&string2, kText_kamikaze);
+        }
+        const s32 length2 = string2.length;
+        const s32 characters2 = string2.characters.address;
+        if (length2 == 0) {
+            characters = 0;
+        }
+        else {
+            exe::NativeString_Resize(&string, length2, 1);
+            characters = string.characters.address;
+            std::memcpy(pointer<void>(characters), pointer<void>(characters2), u32(length2));
+        }
+        if (characters2 != 0) {
+            auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters2, length2 + 1, 1);
+        }
+    } while (false);
+    if (pointer<u8>(at<s32>(self, 4))[2856] == 0) {
+        exe::NativeString_Assign(&string2, kText_target_lost);
+        const s32 length3 = string2.length;
+        const s32 characters3 = string2.characters.address;
+        if (length3 != 0) {
+            const s32 length4 = string.length;
+            exe::NativeString_Resize(&string, length3 + length4, 1);
+            characters = string.characters.address;
+            std::memcpy(pointer<void>(characters + length4), pointer<void>(characters3), u32(length3));
+        }
+        if (characters3 != 0) {
+            auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
+            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters3, length3 + 1, 1);
+        }
+    }
+    const s32 value = characters != 0 ? characters : s32(game::exe::var::data::data_F8A718);
+    exe::DiagnosticPrintf(g_E188A8, float(arg1), float(arg2), kText_s, value);
+    if (!(g_F8A714 & 1)) {
+        global<u32>(game::exe::var::data::data_F8A714) |= 1;
+        g_F8A708 = 0.5f;
+        g_F8A704 = 1.0f;
+        g_F8A70C = 0.0f;
+        g_F8A710 = 1.0f;
+    }
+    const s32 value2 = at<s32>(self, 4);
+    string2.length = bitsOf(pointer<Object_5>(value2)->field_B2C);
+    string2.characters.address = bitsOf(pointer<Object_5>(value2)->field_B30);
+    at<float>(&string2, 8) = pointer<Object_5>(value2)->field_B34;
+    const s32 value_AA8 = pointer<Object_5>(value2)->field_AA8;
+    if (pointer<EntityPose>(value_AA8)->worldValid == 0) exe::EntityPose_RefreshWorld(value_AA8, value2);
+    exe::DebugDraw_ArrowRgbaFloatsOneColour(value_AA8 + 252, &string2, global<s32>(game::exe::var::data::data_F8A704), global<s32>(game::exe::var::data::data_F8A708), global<s32>(game::exe::var::data::data_F8A70C), global<s32>(game::exe::var::data::data_F8A710));
+    callVirtual(self->shipAi_1508.get(), 6 /* DebugDrawNoOp */, {arg1, arg2});
+    if (characters != 0) {
+        const s32 value3 = string.length + 1;
+        auto* singleton3 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters, value3, 1);
+    }
+}
+
+// 9E8900
+// to polish: 5 places without a name, block left with break
+void ShipAi_DebugDrawStateLabel(ShipAi* self, s32 arg1, s32 arg2) {
+    String string{};
+    struct { String part; u8 rest[4]; } string2_{};
+    String& string2 = string2_.part;
+    s32 characters{};
+    do {
+        string.length = 0;
+        string.characters.address = 0;
+        auto* shipAi_1508 = self->shipAi_1508.get();
+        if (shipAi_1508 == advance(self, 8)) {
+            exe::NativeString_Assign(&string2, kText_move);
+        }
+        else {
+            if (addressOf(shipAi_1508) != addressOf(&self->field_14C0)) {
+                if (addressOf(shipAi_1508) == addressOf(&self->field_14CC)) {
+                    exe::NativeString_Assign(&string2, kText_submerged);
+                }
+                else {
+                    if (addressOf(shipAi_1508) != addressOf(&self->field_14E0)) {
+                        characters = 0;
+                        break;
+                    }
+                    exe::NativeString_Assign(&string2, kText_wandering);
+                }
+                exe::NativeString_Append(&string, &string2);
+                string2.destroy();
+                characters = string.characters.address;
+                break;
+            }
+            exe::NativeString_Assign(&string2, kText_kamikaze);
+        }
+        const s32 length2 = string2.length;
+        const s32 characters2 = string2.characters.address;
+        if (length2 == 0) {
+            characters = 0;
+        }
+        else {
+            exe::NativeString_Resize(&string, length2, 1);
+            characters = string.characters.address;
+            std::memcpy(pointer<void>(characters), pointer<void>(characters2), u32(length2));
+        }
+        if (characters2 != 0) {
+            auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters2, length2 + 1, 1);
+        }
+    } while (false);
+    if (pointer<u8>(at<s32>(self, 4))[2856] == 0) {
+        exe::NativeString_Assign(&string2, kText_target_lost);
+        const s32 length3 = string2.length;
+        const s32 characters3 = string2.characters.address;
+        if (length3 != 0) {
+            const s32 length4 = string.length;
+            exe::NativeString_Resize(&string, length3 + length4, 1);
+            characters = string.characters.address;
+            std::memcpy(pointer<void>(characters + length4), pointer<void>(characters3), u32(length3));
+        }
+        if (characters3 != 0) {
+            auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
+            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters3, length3 + 1, 1);
+        }
+    }
+    const s32 value = characters != 0 ? characters : s32(game::exe::var::data::data_F8A718);
+    exe::DiagnosticPrintf(g_E188A8, float(arg1), float(arg2), kText_s, value);
+    if (!(g_F8A714 & 1)) {
+        global<u32>(game::exe::var::data::data_F8A714) |= 1;
+        g_F8A708 = 0.5f;
+        g_F8A704 = 1.0f;
+        g_F8A70C = 0.0f;
+        g_F8A710 = 1.0f;
+    }
+    const s32 value2 = at<s32>(self, 4);
+    string2.length = bitsOf(pointer<Object_5>(value2)->field_B2C);
+    string2.characters.address = bitsOf(pointer<Object_5>(value2)->field_B30);
+    at<float>(&string2, 8) = pointer<Object_5>(value2)->field_B34;
+    const s32 value_AA8 = pointer<Object_5>(value2)->field_AA8;
+    if (pointer<EntityPose>(value_AA8)->worldValid == 0) exe::EntityPose_RefreshWorld(value_AA8, value2);
+    exe::DebugDraw_ArrowRgbaFloatsOneColour(value_AA8 + 252, &string2, global<s32>(game::exe::var::data::data_F8A704), global<s32>(game::exe::var::data::data_F8A708), global<s32>(game::exe::var::data::data_F8A70C), global<s32>(game::exe::var::data::data_F8A710));
+    callVirtual(self->shipAi_1508.get(), 6 /* DebugDrawNoOp */, {arg1, arg2});
+    if (characters != 0) {
+        const s32 value3 = string.length + 1;
+        auto* singleton3 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters, value3, 1);
+    }
+}
+

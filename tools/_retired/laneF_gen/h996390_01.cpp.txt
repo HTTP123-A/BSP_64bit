@@ -1,0 +1,7 @@
+// 996390
+void BotConditionSimpleTimed_Load(BotCondition* self, Object_2* object) {
+    float local{};
+    callVirtual(object, 4, {0, kText_timeLeft, 2, &local});
+    self->field_4 = g_F876A4 + local;
+}
+

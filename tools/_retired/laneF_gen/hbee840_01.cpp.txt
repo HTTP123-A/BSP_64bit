@@ -1,0 +1,16 @@
+// BEE840
+u8 TextScanner_PeekByte(TextScanner* self) {
+    if (self->field_804 != 0) return self->field_803;
+    s32 read{};
+    callVirtual(self->file.get(), 9, {&self->field_803, 1, &read});
+    if (read == 0) {
+        self->field_803 = 0;
+        self->field_805 = 1;                                               // the end
+    }
+    else {
+        self->field_804 = 1;
+        if (self->field_803 == '\n') ++self->line;
+    }
+    return self->field_803;
+}
+

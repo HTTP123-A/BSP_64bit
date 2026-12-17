@@ -147,7 +147,7 @@ void step(Neighbours* n, float seconds) {
     n->sinceRefresh += seconds;
     n->sinceSearch += seconds;
     n->sinceFriendCheck += seconds;
-    if (n->sinceRefresh < n->refreshEvery) return;
+    if (!(n->sinceRefresh >= n->refreshEvery)) return;                       // 7E2051 jb: unordered times wait too
     call(::game::exe::fn::planes::refreshNeighbours, n);
     n->sinceRefresh -= n->refreshEvery;
 }

@@ -1,0 +1,9 @@
+// 43EA00
+// the last string takes the place of the erased one
+void NativeStringVector_EraseUnordered(StringVector* self, const Ref<String>* place) {
+    String* last = self->items.get() + self->count - 1;
+    if (place->get() != last) place->get()->assign(*last);
+    last->destroy();
+    --self->count;
+}
+

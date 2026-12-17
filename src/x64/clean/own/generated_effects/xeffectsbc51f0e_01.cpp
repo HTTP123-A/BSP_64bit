@@ -522,11 +522,24 @@ void LightningModelPool_FreeThunk(LightningModelPool* self) {
 }
 
 // BC6F70
-LightningModel* LightningModel_DeletingDestructor(LightningModel* self, u32 arg1) {
-    self->dir00 = kTable_LightningModel;
-    exe::LightningModel_DestructBody(self);
-    if (arg1 & 1) exe::LightningModelPool_Free(&g_1090A68, self);
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_BC6F70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    esi = ecx;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D64958;
+    enter(c, entry - 4, game::exe::fn::render::BSP_LightningModel_DestructBody, game::exe::fn::effects::LightningModel_DeletingDestructor_BC6F70 + 0xE);  // LightningModel_DestructBody
+    if ((part<u8>(arg1, 0) & 1) == 0) goto atBC6F90;
+    word8 = esi;
+    ecx = game::exe::var::data::data_1090A68;
+    enter(c, entry - 8, game::exe::fn::render::BSP_LightningModelPool_Free, game::exe::fn::effects::LightningModel_DeletingDestructor_BC6F70 + 0x20);  // LightningModelPool_Free
+atBC6F90:
+    eax = esi;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
 
 x32::Rep rows[] = {
@@ -541,7 +554,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::LightningSegment_WriteQuadVertices), "auto_effects", "LightningSegment_WriteQuadVertices", GAME_STDCALL(LightningSegment_WriteQuadVertices)},
     {EXE_ROW(fn::render::BSP_LightningModelPool_Free), "auto_effects", "LightningModelPool_Free", GAME_MEMBER(LightningModelPool_Free)},
     {EXE_ROW(fn::effects::LightningModelPool_FreeThunk), "auto_effects", "LightningModelPool_FreeThunk", GAME_MEMBER(LightningModelPool_FreeThunk)},
-    {EXE_ROW(fn::effects::LightningModel_DeletingDestructor_BC6F70), "auto_effects", "LightningModel_DeletingDestructor", GAME_MEMBER(LightningModel_DeletingDestructor)},
+    {EXE_ROW(fn::effects::LightningModel_DeletingDestructor_BC6F70), "auto_effects", "LightningModel_DeletingDestructor", enter_BC6F70},
 };
 extern "C" const x32::Fn k3a_00BC54E0 = GAME_STDCALL(CloudRenderModelPool_AllocateThunk); extern "C" void k3_00BC54E0(x32::Cpu& c) { k3a_00BC54E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC54F0 = GAME_MEMBER(CloudRenderModel_Construct); extern "C" void k3_00BC54F0(x32::Cpu& c) { k3a_00BC54F0(c); }   // K3 direct target

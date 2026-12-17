@@ -1,6 +1,7 @@
 // xscene696340e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene696340e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene696340e {
@@ -55,93 +56,123 @@ void EntryList_RegisterWithManager21D0(EntryList* self) {
 }
 
 // 6AE280
-// to polish: 4 places without a name, block left with break
-void MissionLoad_ResolveEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, SizedStoragePool* sizedStoragePool) {
-    LuaObject& luaObject2 = argumentObject<LuaObject>(1);
-    Object_17& local2 = argumentObject<Object_17>(6);
-    LuaObject luaObject{};
-    exe::LuaObject_GetByNativeString(&luaObject2, &luaObject, &local2);
-    Object_14 local{};
-    String string{};
-    exe::NativeString_Substring(exe::NativeString_Assign(&string, exe::LuaObject_GetString(&luaObject)), &local, 3, 0x7fffffff);
-    string.destroy();
-    SizedStoragePool* sizedStoragePool_4{};
-    bool leave{};
-    SizedStoragePool* sizedStoragePool2{};
-    SizedStoragePool* singleton{};
-    SizedStoragePool* sizedStoragePool_42{};
-    s32 value2{};
-    SizedStoragePool* sizedStoragePool_43{};
-    SizedStoragePool* setLightUserdata{};
-    do {
-        auto* sizedStoragePool_44 = local.sizedStoragePool_4.get();
-        leave = false;
-        if (sizedStoragePool_44) {
-            if (exe::stricmp(sizedStoragePool_44, s32(game::exe::var::rdata::rdata_CEB488)) == 0) {
-                value2 = 0;
-                setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
-                sizedStoragePool_4 = local.sizedStoragePool_4.get();
-                if (sizedStoragePool_4) {
-                    leave = true;
-                    break;
-                }
-                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
-                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
-                if (sizedStoragePool_43) {
-                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
-                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
-                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
-                }
-                return;
-            }
-            sizedStoragePool_42 = local.sizedStoragePool_4.get();
-            if (sizedStoragePool_42) break;
-        }
-        sizedStoragePool_42 = pointer<SizedStoragePool>(game::exe::var::data::data_E198FC);
-    } while (false);
-    if (!leave) {
-        const s32 value = u16(exe::function_BF8417(sizedStoragePool_42));
-        if (value >= g_F89A10) {
-            value2 = at<s32>(g_F89AA8, (value - g_F89A60) * 16 + 12);
-            setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
-            sizedStoragePool_4 = local.sizedStoragePool_4.get();
-            if (!sizedStoragePool_4) {
-                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
-                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
-                if (sizedStoragePool_43) {
-                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
-                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
-                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
-                }
-                return;
-            }
-        }
-        else {
-            value2 = at<s32>(g_F89A54, (value - g_F89A0C) * 16 + 12);
-            setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
-            sizedStoragePool_4 = local.sizedStoragePool_4.get();
-            if (!sizedStoragePool_4) {
-                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
-                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
-                if (sizedStoragePool_43) {
-                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
-                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
-                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
-                }
-                return;
-            }
-        }
-    }
-    SizedStoragePool* sizedStoragePool3 = pointer<SizedStoragePool>(local.field_0 + 1);
-    auto* singleton2 = exe::SizedStoragePool_GetSingleton(sizedStoragePool_4);
-    setLightUserdata = exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, sizedStoragePool_4, sizedStoragePool3, 1);
-    exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
-    sizedStoragePool_43 = local2.sizedStoragePool_4.get();
-    if (sizedStoragePool_43) {
-        sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
-        singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_6AE280(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg7 = memory<u32>(entry + 0x1C), &arg6 = memory<u32>(entry + 0x18), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
+    u32 &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_MissionLoad_ResolveEntityRefByStringKey;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    eax = entry + 0x18;
+    word34 = eax;
+    ecx = entry - 0x20;
+    word38 = ecx;
+    ecx = entry + 4;
+    word4 = 1;
+    enter(c, entry - 0x38, game::exe::fn::units::valueAtString, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x33);  // LuaObject_GetByNativeString_00b68100
+    ecx = entry - 0x20;
+    part<u8>(word4, 0) = u8(2);
+    enter(c, entry - 0x30, game::exe::fn::lua::text, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x41);  // LuaObject_GetString
+    word34 = eax;
+    ecx = entry - 0x28;
+    enter(c, entry - 0x34, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x4B);  // NativeString_Assign
+    word34 = 0x7FFFFFFFu;
+    word38 = 3;
+    edx = entry - 0x30;
+    word3C = edx;
+    ecx = eax;
+    part<u8>(word4, 0) = u8(3);
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_NativeString_Substring, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x63);  // NativeString_Substring
+    eax = word24;
+    { const u32 result = u32(eax); zero = result == 0; }
+    part<u8>(word4, 0) = u8(5);
+    if (zero) goto at6AE307;
+    ecx = word28;
+    word34 = 1;
+    ecx += 1;
+    word38 = ecx;
+    word3C = eax;
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x80);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x87);  // SizedStoragePool_ReturnBlock
+at6AE307:
+    eax = word2C;
+    if (eax == 0) goto at6AE332;
+    word34 = game::exe::var::rdata::rdata_CEB488;
+    word38 = eax;
+    enter(c, entry - 0x38, game::exe::fn::other::stricmp, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x9A);  // __stricmp
+    setLow(eax, (eax == 0) ? 1 : 0);
+    if (u8(eax) == 0) goto at6AE32A;
+    eax = 0;
+    goto at6AE373;
+at6AE32A:
+    eax = word2C;
+    if (eax != 0) goto at6AE337;
+at6AE332:
+    eax = game::exe::var::data::data_E198FC;
+at6AE337:
+    word34 = eax;
+    enter(c, entry - 0x34, game::exe::fn::other::fn_BF8417, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0xBD);
+    eax = u16(eax);
+    if (s32(eax) >= s32(memory<u32>(game::exe::var::data::endOfFirstUnits))) goto at6AE360;
+    eax -= memory<u32>(game::exe::var::planes::lowNumbers);
+    ecx = memory<u32>(game::exe::var::data::firstUnitTable);
+    eax = eax << 4;
+    eax = memory<u32>(eax + ecx + 0xC);
+    goto at6AE373;
+at6AE360:
+    eax -= memory<u32>(game::exe::var::planes::highNumbers);
+    edx = memory<u32>(game::exe::var::data::secondUnitTable);
+    eax = eax << 4;
+    eax = memory<u32>(eax + edx + 0xC);
+at6AE373:
+    word34 = eax;
+    eax = entry + 0x18;
+    word38 = eax;
+    ecx = entry + 4;
+    enter(c, entry - 0x38, game::exe::fn::mission::setUserdataAtName, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x102);  // LuaObject_SetLightUserdata
+    ecx = word2C;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    part<u8>(word4, 0) = u8(2);
+    if (zero) goto at6AE3A5;
+    eax = word30;
+    word34 = 1;
+    eax += 1;
+    word38 = eax;
+    word3C = ecx;
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x11E);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x125);  // SizedStoragePool_ReturnBlock
+at6AE3A5:
+    ecx = entry - 0x20;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0x30, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x133);  // LuaObject_Destruct
+    ecx = entry + 4;
+    part<u8>(word4, 0) = u8(0);
+    enter(c, entry - 0x30, game::exe::fn::lua::end, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x141);  // LuaObject_Destruct
+    ecx = arg7;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at6AE3E8;
+    eax = arg6;
+    word34 = 1;
+    eax += 1;
+    word38 = eax;
+    word3C = ecx;
+    enter(c, entry - 0x3C, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x161);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x3C, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey + 0x168);  // SizedStoragePool_ReturnBlock
+at6AE3E8:
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0x20; return;
 }
 
 // 6AE870
@@ -298,7 +329,7 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::other::BSP_Entity_ForwardXZNormalized), "auto_scene", "Entity_ForwardXZNormalized", enter_6AC260},
     {EXE_ROW(fn::buildingPad::setOccupant), "auto_scene", "BuildingPad_SetOccupant", GAME_MEMBER(BuildingPad_SetOccupant)},
     {EXE_ROW(fn::other::BSP_EntryList_RegisterWithManager21D0), "auto_scene", "EntryList_RegisterWithManager21D0", GAME_MEMBER(EntryList_RegisterWithManager21D0)},
-    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey), "auto_scene", "MissionLoad_ResolveEntityRefByStringKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByStringKey)},
+    {EXE_ROW(fn::script::BSP_MissionLoad_ResolveEntityRefByStringKey), "auto_scene", "MissionLoad_ResolveEntityRefByStringKey", enter_6AE280},
     {EXE_ROW(fn::script::BSP_MissionLoad_ResolveEntityRefByNumberKey), "auto_scene", "MissionLoad_ResolveEntityRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByNumberKey)},
     {EXE_ROW(fn::units::numberForName), "auto_scene", "EntityNetworkId_FromNameStub", GAME_STDCALL(EntityNetworkId_FromNameStub)},
     {EXE_ROW(fn::script::BSP_MissionEntityNameMap_Construct), "auto_scene", "MissionEntityNameMap_Construct", GAME_MEMBER(MissionEntityNameMap_Construct)},

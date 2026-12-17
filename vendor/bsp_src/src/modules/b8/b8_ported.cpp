@@ -409,18 +409,18 @@ void __fastcall f9030C0(u32 bot, u32, float dt) {   // clean weapon code (module
 }
 
 const Row kRows[] = {
-    {::game::exe::fn::other::BSP_Debug_SwapLocalSide, 5, {0xA1, 0xA8, 0x88, 0xE1, 0x00}, &f6EDB40, &n_f6EDB40, "Debug_SwapLocalSide"},
-    {::game::exe::fn::other::BSP_MetricsSystem_UploadTick, 6, {0x83, 0xEC, 0x14, 0x57, 0x8B, 0xF9}, &f757CE0, &n_f757CE0, "MetricsSystem_UploadTick"},
-    {::game::exe::fn::other::BSP_MetricsSystem_Construct, 7, {0x6A, 0xFF, 0x68, 0x9E, 0x88, 0xC8, 0x00}, &f757FE0, &n_f757FE0, "MetricsSystem_Construct"},
-    {::game::exe::fn::planes::BSP_PilotControl_HandleMessage, 5, {0x83, 0xEC, 0x0C, 0x53, 0x55}, &f7F0030, &n_f7F0030, "PilotControl_HandleMessage"},
-    {::game::exe::fn::ships::STL_CopyBackwardShipyardHangars_00843FD0, 5, {0x53, 0x8B, 0x5C, 0x24, 0x10}, &f843FD0, &n_f843FD0, "STL_CopyBackwardShipyardHangars"},
-    {::game::exe::fn::scene::GunBot_DepthChargeTick, 5, {0x83, 0xEC, 0x48, 0x53, 0x56}, &f8FC080, &n_f8FC080, "GunBot_DepthChargeTick"},
-    {::game::exe::fn::ai::GunBot_BallisticAimAndFireTick, 5, {0x83, 0xEC, 0x20, 0x53, 0x56}, &f9030C0, &n_f9030C0, "GunBot_BallisticAimAndFireTick"},
-    {::game::exe::fn::units::highestPoints, 5, {0xA1, 0xA8, 0x88, 0xE1, 0x00}, &f942130, &n_f942130, "team_support_points_cap"},
-    {::game::exe::fn::planes::BSP_PilotBot_CreateTakeoffTask, 7, {0x6A, 0xFF, 0x68, 0xBB, 0x01, 0xCB, 0x00}, &f9CFF40, &n_f9CFF40, "PilotBot_CreateTakeoffTask"},
-    {::game::exe::fn::cameraInput::lookAt, 6, {0x83, 0xEC, 0x34, 0x56, 0x8B, 0xF1}, &fB63F10, &n_fB63F10, "Matrix_BuildLookAt"},
-    {::game::exe::fn::other::BSP_NativePhysicalIndex_EraseIterator_00BDFD80, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, &fBDFD80, &n_fBDFD80, "NativePhysicalIndex_EraseIterator"},
-    {::game::exe::fn::ships::DYN_ConvexHull_SpliceBackToBack_00C38F90, 5, {0x83, 0xEC, 0x08, 0x55, 0x56}, &fC38F90, &n_nC38F90, "ConvexHull_SpliceBackToBack"},
+    {::game::exe::fn::other::BSP_Debug_SwapLocalSide, 5, {0xA1, 0xA8, 0x88, 0xE1, 0x00}, B8_ENTRY(f6EDB40), &n_f6EDB40, "Debug_SwapLocalSide"},
+    {::game::exe::fn::other::BSP_MetricsSystem_UploadTick, 6, {0x83, 0xEC, 0x14, 0x57, 0x8B, 0xF9}, B8_ENTRY(f757CE0), &n_f757CE0, "MetricsSystem_UploadTick"},
+    {::game::exe::fn::other::BSP_MetricsSystem_Construct, 7, {0x6A, 0xFF, 0x68, 0x9E, 0x88, 0xC8, 0x00}, B8_ENTRY(f757FE0), &n_f757FE0, "MetricsSystem_Construct"},
+    {::game::exe::fn::planes::BSP_PilotControl_HandleMessage, 5, {0x83, 0xEC, 0x0C, 0x53, 0x55}, B8_ENTRY(f7F0030), &n_f7F0030, "PilotControl_HandleMessage"},
+    {::game::exe::fn::ships::STL_CopyBackwardShipyardHangars_00843FD0, 5, {0x53, 0x8B, 0x5C, 0x24, 0x10}, B8_ENTRY(f843FD0), &n_f843FD0, "STL_CopyBackwardShipyardHangars"},
+    {::game::exe::fn::scene::GunBot_DepthChargeTick, 5, {0x83, 0xEC, 0x48, 0x53, 0x56}, B8_ENTRY(f8FC080), &n_f8FC080, "GunBot_DepthChargeTick"},
+    {::game::exe::fn::ai::GunBot_BallisticAimAndFireTick, 5, {0x83, 0xEC, 0x20, 0x53, 0x56}, B8_ENTRY(f9030C0), &n_f9030C0, "GunBot_BallisticAimAndFireTick"},
+    {::game::exe::fn::units::highestPoints, 5, {0xA1, 0xA8, 0x88, 0xE1, 0x00}, B8_ENTRY(f942130), &n_f942130, "team_support_points_cap"},
+    {::game::exe::fn::planes::BSP_PilotBot_CreateTakeoffTask, 7, {0x6A, 0xFF, 0x68, 0xBB, 0x01, 0xCB, 0x00}, B8_ENTRY(f9CFF40), &n_f9CFF40, "PilotBot_CreateTakeoffTask"},
+    {::game::exe::fn::cameraInput::lookAt, 6, {0x83, 0xEC, 0x34, 0x56, 0x8B, 0xF1}, B8_ENTRY(fB63F10), &n_fB63F10, "Matrix_BuildLookAt"},
+    {::game::exe::fn::other::BSP_NativePhysicalIndex_EraseIterator_00BDFD80, 6, {0x64, 0xA1, 0x00, 0x00, 0x00, 0x00}, B8_ENTRY(fBDFD80), &n_fBDFD80, "NativePhysicalIndex_EraseIterator"},
+    {::game::exe::fn::ships::DYN_ConvexHull_SpliceBackToBack_00C38F90, 5, {0x83, 0xEC, 0x08, 0x55, 0x56}, B8_ENTRY(fC38F90), &n_nC38F90, "ConvexHull_SpliceBackToBack"},
 };
 }
 const Table b8::kPortedRows = {kRows, sizeof kRows / sizeof *kRows};

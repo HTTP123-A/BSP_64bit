@@ -1,0 +1,40 @@
+// B3C800
+CockpitHelper* CockpitHelper_Construct(CockpitHelper* self) {
+    self->field_0 = kTable_LogicalTextureBase;
+    self->field_4 = 1;
+    self->field_0 = kTable_CockpitHelper;
+    self->sceneNode_8.address = 0;
+    self->camera_C.address = 0;
+    self->field_18 = 0;
+    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
+    String string{};
+    Camera* construct{};
+    u32 value{};
+    if (!allocateStaticRawSlot) {
+        value = 0u;
+        construct = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(&string, kText_CockpitCamera);
+        construct = exe::Camera_Construct(allocateStaticRawSlot, &string);
+        value = 1u;
+    }
+    self->camera_C.address = addressOf(construct);
+    if (value & 1) string.destroy();
+    exe::Camera_SetNearPlane(self->camera_C, s32(floatBits(0.1f)));
+    exe::Camera_SetFarPlane(self->camera_C, 1e+01f);
+    exe::Camera_SetClearFlags(self->camera_C, 6);
+    exe::Camera_SetClearDepth(self->camera_C, 1.0f);
+    auto* allocate2 = as<Viewport>(allocate(52u));
+    Object_9* construct2{};
+    if (!allocate2) {
+        construct2 = nullptr;
+    }
+    else {
+        construct2 = exe::Viewport_Construct(allocate2);
+    }
+    exe::Camera_SetViewport(self->camera_C, construct2);
+    letGo(construct2);
+    return self;
+}
+

@@ -206,7 +206,7 @@ PSOUT PS_OceanV5(DX9V IN) {
             }
         }
 #if V5_WAKE
-        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0, wkSpk = 0.0, wkAo = 1.0; float2 wkG = 0.0;
+        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0, wkCrest = 0.0, wkSpk = 0.0, wkAo = 1.0; float2 wkG = 0.0; float3 wkDbg = 0.0;
         float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
         [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
@@ -260,6 +260,7 @@ PSOUT PS_OceanV5(DX9V IN) {
                 if (fwBest > 0.02 && (wkCov < 0.5 || max(fh.r, fh.g) <= 0.02)) fa.a = fwDir;   // before fh changes: an empty history texel takes the path's course
                 fh.rb = lerp(fw, fh.rb, wkCov); fh.g *= wkCov;
             }
+            wkDbg = v5Mix.z < 17.5 ? float3(wkNear, fh.g, fh.r) : float3(wkNear, wkArmF.x, 0.0);
             float3 ch = 0.0;
             [branch] if (fh.r > 0.01) ch = wkChurnFlow(xz, fh.r, aChurn, wkAa, wkMap2.w, wkU.xy);   // churn: the wash has relief, carried by its flow (v11)
             wkG = clamp((hs.yz + 0.8 * ch.yz + wkArmF.yz) * wkHead.z, -0.3, 0.3) * wkFade;   // 18/12: churn x0.8 + arm ripples; tilt <= 0.3 (steeper = a white
@@ -278,15 +279,31 @@ PSOUT PS_OceanV5(DX9V IN) {
                 float2 fdir = float2(cos(th * WK_PI), sin(th * WK_PI));
                 float Ft = fh.r * wkLight.y * wkFade, Fn = fh.g * wkLight.y * wkFade;
                 float age = saturate(1.0 - fh.r / max(fh.b, 0.02));
+                // v12 (render_replay B10.63: the wash behind the stern read as one flat white sheet): the turbulent wake breaks into patches of
+                // several metres within seconds (boils, slicks between them); the bubble cells (0.2-0.5 m) are below a pixel at game distances
+                float pat = wkNoiseD(xz / 9.0 + 5.3).x * 0.65 + wkNoiseD(xz / 3.7 + 1.9).x * 0.35;
+                Ft *= lerp(1.0, smoothstep(0.1, 0.6, pat) * 1.15, 0.5 * saturate(0.3 + 1.5 * age));   // v12b: half weight (isotropic: round holes)
                 float s1 = wkStreakAged(xz, th, fpx, age), s2 = wkStreakFixed(xz + 61.7, th, fpx, 0.25);   // v8: fixed stretches (the rings)
                 float tw8 = wkMap2.w;
                 float dT = saturate(Ft * 1.4), dN = saturate(max(Fn * 0.9, wkNear * wkLight.y * wkFade));
                 // one bubble field for both kinds (cost): age / core of the stronger one
                 float bub = wkBubbles(xz, lerp(0.15, age, dT / max(dT + dN, 1e-3)), max(smoothstep(0.75, 1.0, dT), smoothstep(0.8, 1.0, dN)), fpx, tw8, fdir * 0.25 + wkU.xy);   // v11: drift 0.25 m/s along the flow + the wake's own flow
-                float vt = wkLace(Ft, s1, fpx, 0.6) * bub * (0.4 + 0.6 * dT);
-                float vn = max(wkLace(Fn * 0.9, s2, fpx, 0.75) * 0.85, wkLace(saturate(wkNear * wkLight.y * wkFade), s2, fpx, 0.5) * 0.95) * bub * (0.45 + 0.55 * dN);
-                vn = max(vn, wkLace(wkArmF.x * wkLight.y * wkFade, s2, fpx, 0.75) * 0.8 * (0.5 + 0.5 * s1));
-                wkFoam = min(max(vt, vn), 0.92);                           // translucent: only the fresh core near the hull / screws is ~opaque
+                // v12: coverage of a froth pattern (wkCover): wash 2.6 m cells + its streaks, more holes with age; hull / breaking foam 1.2 m cells
+                float bb = lerp(1.0, bub, 0.3);   // v12b: the bubble holes are round; the froth pattern carries the break-up
+                // v12c (coordinator, target = real photo of a destroyer's race): fine dense froth at the stern, coarser and stringier with age
+                // (two FIXED cell sizes blended by age, never a cell size varying per pixel), a soft feathered edge over metres, translucent lace
+                // and only the bright cores near opaque
+                float Dt = 0.7 * pow(saturate(Ft), 1.6) * (1.0 - 0.4 * age) * lerp(0.85, 1.0, saturate(3.0 * age));
+                float Pf = 0.5, Pc = 0.5, wf = 1.0 - smoothstep(0.15, 0.6, age);
+                [branch] if (wf > 0.01) Pf = wkFrothFlow(xz, th, 0.9, 5.0, s1);
+                [branch] if (wf < 0.99) Pc = wkFrothFlow(xz + 13.1, th, 2.4, 7.0, s1);
+                float vt = lerp(wkCover(Dt, Pc, fpx, 2.4, 0.28), wkCover(Dt, Pf, fpx, 0.9, 0.28), wf);
+                vt *= (0.55 + 0.37 * smoothstep(0.3, 0.7, Dt * (0.6 + 0.8 * lerp(Pc, Pf, wf)))) * bb;   // opacity ~0.55, bright cores 0.92 (fresh race near the stern)
+   // even the fresh race keeps holes; thin wash = lace
+                float Dn = max(saturate(Fn * 0.9), saturate(wkNear * wkLight.y * wkFade) * 0.95);
+                float vn = wkCover(Dn, wkFroth(xz + 31.3, 1.2, 11.0, s2), fpx, 1.2, 0.12) * bb;
+                vn = max(vn, wkCover(saturate(wkArmF.x * wkLight.y * wkFade) * 0.8, wkFroth(xz + 7.7, 1.2, 23.0, s2), fpx, 1.2, 0.12) * (0.5 + 0.5 * s1));
+                wkFoam = min(max(vt, vn), 0.9);                            // the densest froth still lets a little water through
                 wkAer = saturate(Ft * 1.0) * (1.0 - wkFoam);   // v8c: 1.6 -> 1.0 (beige sheet)              // aerated water next to the foam (light, not turquoise: see body below)
                 // foam relief: the foam is lumpy, not a decal (normal from the churn noise, x0.45 of the foam)
                 float3 fb = wkNoiseD(xz / 1.7 + 17.0);
@@ -385,16 +402,13 @@ PSOUT PS_OceanV5(DX9V IN) {
         float3 cv = lerp(water, refl * C[90].x, F) + specC;
         cv = lerp(cv, foamC, fm);
 #if V5_WAKE
-        // wake foam: lit like the crest foam but shaded by the waves (N.L) and multiplied by the scene light, so it is not white at night
-        float wkLum = lumW(skyIrr + sunC * saturate(L.y));
-        // 17/12: translucent turquoise in thin raised crests, seen against the light; foam albedo x0.8 (B10.16 was over-exposed)
+        // wake foam (v12, render_replay of B10.63 USN17: the wake read as a tan carpet): lit exactly as the sea's own whitecap foam (foamC),
+        // only shaded more by the wave normal (relief). v8-v11 multiplied it again by saturate(scene luminance x 2) and x 0.8 and capped it at
+        // 6 x the open sea: the scene light counted twice, so under an overcast sky the foam came out at ~1/3 of the whitecaps = sky-tinted grey (tan)
         float wkBack = saturate(dot(V, -float3(L.x, 0.0, L.z))) * 0.6 + 0.4;
-        cv += float3(0.0, 0.20, 0.17) * lumW(sunC) * saturate(L.y + 0.1) * 0.33 * wkCrest * wkBack * (1.0 - wkFoam);
-        // 17/12b: foam is matte (it covers the sun specular) and at most wkDiff.w (ocean_v5_wake_foamlum / 10, default 6) x the luminance of the
-        // open sea at this pixel: WoWs references measure foam ~2.5x the sea in display values (~6x linear); B10.16 was a sky-bright sheet
-        float3 wkFc = 0.8 * v5Foam.z * (sunC * (0.2 + 0.8 * nl) *   // v8b: foam shaded by the wave normal more (0.4 -> 0.2 floor): crests read as relief
-             saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr) * saturate(wkLum * wkLight.x);
-        wkFc *= min(1.0, wkDiff.w * max(lumW(lerp(water, refl * C[90].x, F)), 1e-4) / max(lumW(wkFc), 1e-4));
+        cv += float3(0.0, 0.20, 0.17) * lumW(sunC) * saturate(L.y + 0.1) * 0.33 * wkCrest * wkBack * (1.0 - wkFoam);   // translucent crest seen against the light
+        float3 wkFc = v5Foam.z * (sunC * (0.2 + 0.8 * nl) * saturate(L.y + 0.1) * lerp(0.35, 1.0, sunVis) + skyIrr);
+        wkFc *= lerp(float3(0.80, 0.90, 0.96), 1.0, smoothstep(0.35, 0.8, wkFoam));   // v12c: thin foam = bubbles under water: blue-grey, translucent
         cv = lerp(cv, wkFc, wkFoam);
         cv += sunC * pow(saturate(dot(Nv, H)), 300.0) * 0.25 * wkSpk * sunVis;   // v7: slight sun sparkle on the bubbles (foam otherwise matte)
 #endif
@@ -420,6 +434,8 @@ PSOUT PS_OceanV5(DX9V IN) {
         if (v5Mix.z > 9.5) cv = v5Mix.z < 10.5 ? n0 * 0.5 + 0.5 : float3(saturate(v0.x), saturate(v0.y), (v0.x < 0 || v0.x > 1 || v0.y < 0 || v0.y > 1) ? 1.0 : 0.0);   // DX11 10/12: 10 = grid normal n0, 11 = grid uv (b = outside 0..1)
 #if V5_WAKE
         if (v5Mix.z > 13.5) cv = float3(wkFoam, saturate(length(wkG) * 4.0), wkIn * 0.35);   // debug 14: r = wake foam, g = slope, b = inside a ship's wake footprint
+        if (v5Mix.z > 14.5) cv = v5Mix.z < 15.5 ? float3(wkAer, 1.0 - wkAo, wkCrest) : wkFc;   // debug 15: r = aerated wash, g = trough darkening, b = crest; 16 = wake foam colour (unmixed)
+        if (v5Mix.z > 16.5) { OUT.oC0 = float4(wkDbg, 1.0); return OUT; }   // raw (no fog): 17 = r near foam (per pixel), g history breaking, b history thick; 18 = r near foam, g arm / chop foam
 #endif
         c = lerp(cg, cv, saturate(v5Mix.x));
     }

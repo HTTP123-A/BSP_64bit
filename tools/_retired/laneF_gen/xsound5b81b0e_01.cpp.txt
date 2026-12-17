@@ -1,0 +1,26 @@
+// 5B82C0
+// to polish: 4 places without a name
+VoiceSlot* VoiceSlot_Assign(VoiceSlot* self, Object_6* source) {
+    const s32 global_CE221C = g_CE221C;
+    self->words = source->field_0;
+    auto* child_4 = source->field_4.get();
+    auto* child_42 = self->field_4.get();
+    if (child_42 != child_4) {
+        self->field_4.address = addressOf(child_4);
+        if (child_4) call(u32(global_CE221C), 0, {advance(child_4, 4)});
+        if (child_42 && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(child_42, 4)}) == 0) callVirtual(child_42, 0);
+    }
+    auto* child_8 = source->field_8.get();
+    auto* child_82 = self->field_8.get();
+    if (child_82 != child_8) {
+        self->field_8.address = addressOf(child_8);
+        if (child_8) call(u32(global_CE221C), 0, {advance(child_8, 4)});
+        if (child_82 && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(child_82, 4)}) == 0) callVirtual(child_82, 0);
+    }
+    auto* string = &source->field_C;
+    auto* string2 = &self->field_C;
+    string2->assign(*string);
+    self->field_14 = source->field_14;
+    return self;
+}
+

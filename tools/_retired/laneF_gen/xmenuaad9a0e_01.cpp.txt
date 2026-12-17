@@ -1,0 +1,34 @@
+// AADF40
+void GuiMovie_Update(GuiMovie* self, float x1) {
+    exe::GuiWidget_Update(self, x1);
+    exe::GuiMovie_BindVideoTextures(self);
+    callVirtual(self->source.get(), 11);
+    auto* source = self->source.get();
+    if (source->field_4 != 0) {
+        if (!callVirtual<bool>(source, 8)) {
+            exe::GuiMovie_UpdateSubtitles(self);
+        }
+        else if (self->field_F8 != 0) {
+            callVirtual(self->source.get(), 4);
+            call(u32(self->field_F8), self);
+        }
+    }
+}
+
+// AADF40
+void GuiMovie_Update(GuiMovie* self, float x1) {
+    exe::GuiWidget_Update(self, x1);
+    exe::GuiMovie_BindVideoTextures(self);
+    callVirtual(self->source.get(), 11);
+    auto* source = self->source.get();
+    if (source->field_4 != 0) {
+        if (!callVirtual<bool>(source, 8)) {
+            exe::GuiMovie_UpdateSubtitles(self);
+        }
+        else if (self->field_F8 != 0) {
+            callVirtual(self->source.get(), 4);
+            call(u32(self->field_F8), self);
+        }
+    }
+}
+

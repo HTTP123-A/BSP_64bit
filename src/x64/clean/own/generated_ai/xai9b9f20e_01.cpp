@@ -169,11 +169,6 @@ void BotTaskGainAltitude_Tick(BotTaskGainAltitude* self, s32 refreshWorld, u32) 
     exe::BotTask_Retire(self);
 }
 
-// 9BA820
-s32 Conditioned_GetTypeName() {
-    return kText_conditioned;
-}
-
 // 9BA830
 BotTaskConditioned* BotTaskConditioned_ConstructFromStream(BotTaskConditioned* self, s32 arg1, ArchiveReaderRef* archiveReaderRef) {
     exe::BotTask_ConstructBaseFromStream(self, arg1, archiveReaderRef, 15);
@@ -217,7 +212,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskBarrelRoll_Save), "auto_ai", "BotTaskBarrelRoll_Save", GAME_MEMBER(BotTaskBarrelRoll_Save)},
     {EXE_ROW(fn::ai::BotTaskFlikFlak_Save), "auto_ai", "BotTaskFlikFlak_Save", GAME_MEMBER(BotTaskFlikFlak_Save)},
     {s32(game::exe::fn::ai::BSP_BotTaskGainAltitude_Tick), "auto_ai", "BotTaskGainAltitude_Tick", enter_9BA2F0},
-    {EXE_ROW(fn::ai::Conditioned_GetTypeName), "auto_ai", "Conditioned_GetTypeName", GAME_STDCALL(Conditioned_GetTypeName)},
     {EXE_ROW(fn::ai::BSP_BotTaskConditioned_ConstructFromStream), "auto_ai", "BotTaskConditioned_ConstructFromStream", GAME_MEMBER(BotTaskConditioned_ConstructFromStream)},
     {EXE_ROW(fn::ai::BotTaskImmelmann_FactoryRecord), "auto_ai", "BotTaskImmelmann_FactoryRecord", GAME_STDCALL(BotTaskImmelmann_FactoryRecord)},
     {EXE_ROW(fn::ai::BotTaskImmelmann_GetName), "auto_ai", "BotTaskImmelmann_GetName", GAME_STDCALL(BotTaskImmelmann_GetName)},

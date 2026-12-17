@@ -28,12 +28,6 @@ float Math_MaxFloatByRef(Math* self, float* b) {
     return x_0;
 }
 
-// 415680
-RefCountedHandle* RefCountedHandle_InitializeSlot(RefCountedHandle* self) {
-    self->field_0 = 0;
-    return self;
-}
-
 // 415690
 void Math_ClampInPlace(Math* self, float* low, float* high) {
     const float x_0 = self->field_0;
@@ -154,7 +148,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::fn_415450), "auto_mixed", "function_415450", GAME_MEMBER(function_415450)},
     {EXE_ROW(fn::other::BSP_Math_MinFloatByRef), "auto_mixed", "Math_MinFloatByRef", GAME_REGISTERS(Math_MinFloatByRef)},
     {EXE_ROW(fn::other::BSP_Math_MaxFloatByRef), "auto_mixed", "Math_MaxFloatByRef", GAME_REGISTERS(Math_MaxFloatByRef)},
-    {EXE_ROW(fn::app::BSP_RefCountedHandle_InitializeSlot), "auto_mixed", "RefCountedHandle_InitializeSlot", GAME_MEMBER(RefCountedHandle_InitializeSlot)},
     {EXE_ROW(fn::other::BSP_Math_ClampInPlace), "auto_mixed", "Math_ClampInPlace", GAME_REGISTERS(Math_ClampInPlace)},
     {EXE_ROW(fn::script::pathPointCountCall), "auto_mixed", "function_415870", GAME_MEMBER(function_415870)},
     {EXE_ROW(fn::mixed::GameSettings_DestructSingletonBase), "auto_mixed", "GameSettings_DestructSingletonBase", GAME_MEMBER(GameSettings_DestructSingletonBase)},

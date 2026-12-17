@@ -117,6 +117,7 @@ def unit_boundary():
         if _lockf[0] is not None and not any(k == 'product' for k, _ in waiters()): return
         _paused[0] = True
         while _active[0]: time.sleep(1)                                    # the units already running finish
+        drop_helpers('yielded to a product build')                         # 18/12: the product build gets the helper too (it found it busy)
         log('heavy-build lock: experiment yields to a product build'); _unlock(_lockf[0]); _lockf[0].close(); _lockf[0] = None
         time.sleep(15); heavy_lock(); _paused[0] = False                    # the product build takes it; we wait until it is done and nobody waits
 def log(*a):
@@ -147,10 +148,47 @@ def guest():
         log('guest', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-400:]); r.returncode and sys.exit('image.py failed')
     log('guest: out/bsp_guest.exe sha256', hashlib.sha256(open(REPO + '/out/bsp_guest.exe', 'rb').read()).hexdigest()[:16])
 
+# ---- input stamps (buildfarm 17/12): a step whose inputs did not change since its last good run is skipped. Inputs are a SUPERSET of what the step
+# reads (whole folders); a file's sha1 is remembered by (size, mtime) in out/player/stat_sha.json, so a stamp costs a directory walk, not a full read.
+_stat = [None]
+def stat_sha(p):
+    if _stat[0] is None:
+        try: _stat[0] = json.load(open(OUT + '/stat_sha.json'))
+        except (OSError, ValueError): _stat[0] = {}
+    try: st = os.stat(p)
+    except OSError: return 'missing'
+    e = _stat[0].get(p)
+    if e and e[0] == st.st_size and e[1] == st.st_mtime_ns: return e[2]
+    h = hashlib.sha1(open(p, 'rb').read()).hexdigest(); _stat[0][p] = [st.st_size, st.st_mtime_ns, h]; return h
+def stamp(paths, extra=''):
+    """sha1 over every file below the given folders/files (sorted names + contents) and extra text"""
+    parts = [extra]
+    for q in paths:
+        if os.path.isfile(q): parts.append(q + '=' + stat_sha(q)); continue
+        for dp, dn, fs in os.walk(q):
+            dn[:] = sorted(d for d in dn if d not in ('.git', '__pycache__')); parts += [os.path.join(dp, f) + '=' + stat_sha(os.path.join(dp, f)) for f in sorted(fs) if not f.endswith('.pyc')]
+    try: json.dump(_stat[0] or {}, open(OUT + '/stat_sha.json', 'w'))
+    except OSError: pass
+    return hashlib.sha1('\n'.join(parts).encode()).hexdigest()
+def kept_step(name, inputs, extra, outputs=()):
+    """(skip?, new stamp): skip when the inputs and the step's outputs are what its last good run left"""
+    st = stamp(inputs, extra + '|' + '|'.join(o + '=' + stat_sha(o) for o in outputs)); f = OUT + '/stamp_' + name + '.txt'
+    return (os.path.exists(f) and open(f).read() == st), st
+def save_step(name, inputs, extra, outputs=()):
+    open(OUT + '/stamp_' + name + '.txt', 'w').write(stamp(inputs, extra + '|' + '|'.join(o + '=' + stat_sha(o) for o in outputs)))
+
+CORE_IN = lambda: [REPO + '/tools/lifter', REPO + '/src/x64/k2', REPO + '/src/runtime/x32lift.h', REPO + '/docs/proposals/step10/unreachable_lifted.txt', REPO + '/out/bsp_guest.exe',
+                   REPO + '/out/prebuilt', REPO + '/tools/build/core_c.py', REPO + '/tools/build/core_d16f.py']
 def core():
-    """game_core.lib from tools/lifter (tools/build/core_c.py: gen_all + gen_more, compile with the GEN flags, lib); objects are kept when unchanged"""
+    """game_core.lib from tools/lifter (tools/build/core_c.py: gen_all + gen_more, compile with the GEN flags, lib); objects are kept when unchanged.
+    buildfarm 17/12: the whole step is skipped when its inputs (CORE_IN, the X32/K2/NP variables) and game_core.lib are as after its last good run"""
+    sys.path.insert(0, REPO + '/tools/build'); import core_c as _cc
+    extra = repr(J) + repr(sorted((k, v) for k, v in os.environ.items() if k.startswith(('X32', 'K2_', 'NP', 'GUEST64', 'REF_K2'))))
+    skip, _ = kept_step('core', CORE_IN(), extra, [_cc.LIB])
+    if skip: log('core kept: inputs and game_core.lib unchanged since its last run'); return
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/core_c.py', '--jobs', str(J), 'gen', 'k2', 'compile', 'lib', 'compare'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('core', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-900:]); r.returncode and sys.exit('core_c.py failed')
+    save_step('core', CORE_IN(), extra, [_cc.LIB])
 
 def port_module():
     os.environ['BSP_SRC'] = (OUT + '/bsp_src').replace('/', '\\'); os.environ['BSP_SRC32'] = OUT + '/src32'
@@ -192,7 +230,7 @@ def tokens(p):
     if k not in _tok: _tok[k] = frozenset(re.findall(rb'[A-Za-z_]\w*', open(p, 'rb').read())) if os.path.exists(p) else frozenset()
     return _tok[k]
 _pchdeps = {}                                                         # .pch path -> the note of its /Yc compile (its headers are the units' headers too)
-def deps_sha(note, whole=False):
+def deps_sha(note, whole=False, parts_out=None):
     """the headers (and pch) one compile read, from cl's /sourceDependencies note: their contents now (name tables: only the names the unit uses).
     whole: a /Yc compile (the precompiled header) hashes every header it read in full, name tables too: its units later see the names it froze
     (#pragma once), so a table line no header of the pch itself names must still remake it (B10.48: stale addresses.h in pre_x64.h.pch)"""
@@ -211,13 +249,29 @@ def deps_sha(note, whole=False):
             fixed, names = table(f); used = sorted(e for w in words for e in names.get(w.decode('latin1'), ()))
             parts.append(f + '=' + fixed + '+' + hashlib.sha1('\n'.join(used).encode()).hexdigest())
         else: parts.append(f + '=' + file_sha(f))
+    if parts_out is not None: parts_out.extend(parts)
     return hashlib.sha1('\0'.join(parts).encode()).hexdigest()
+def own_parts(parts):
+    """the parts of deps_sha that name our files (toolchain headers left out): kept in the .key to say later which header made a unit compile again"""
+    return {p.split('=', 1)[0]: p.split('=', 1)[1] for p in parts if 'program files' not in p.lower() and 'windows kits' not in p.lower()}
+WHY = {'units': {}, 'headers': {}}                                     # 17/12 buildfarm: why each cl run happened (logged after the modules, out/player/why.json)
+def why(o, old, key, cmd_src, note, yc):
+    """reason a kept object could not be used: 'new', 'command', 'source', or the headers whose content changed (old .key line 4 vs now)"""
+    if len(old) < 4: r = ['new' if not old[0] else 'old key (no parts kept)']
+    elif old[2].split(' ')[0] != cmd_src[0]: r = ['command']
+    elif old[2].split(' ')[1] != cmd_src[1]: r = ['source']
+    else:
+        parts = []; deps_sha(note, yc, parts); now = own_parts(parts); before = json.loads(old[3])
+        r = sorted(f for f in set(now) | set(before) if now.get(f) != before.get(f)) or ['toolchain header']
+    with _count:
+        WHY['units'][os.path.basename(o)] = r
+        for f in r: WHY['headers'][f] = WHY['headers'].get(f, 0) + 1
 STATS = {'cached': 0, 'ran': 0}                                        # compile_cmd: cl runs saved / done
 TIMES = []                                                             # (seconds, source) of every cl run: the slowest are logged after the modules
 class Result:
     def __init__(s, code, out=b'', err=b''): s.returncode, s.stdout, s.stderr = code, out, err
 def compile_cmd(command, cwd, env):
-    if HELPERS and any(c[:3] == '/Yc' for c in command): [h.pch(command, cwd) for h in list(HELPERS)]   # every helper makes its own .pch (same command)
+    if HELPERS and any(c[:3] == '/Yc' for c in command): [h.pch_async(command, cwd) for h in list(HELPERS)]   # every helper makes its own .pch (same command); units go there when it is done
     text_only = '/E' in command
     obj = next((c[3:] for c in command if c[:3] == '/Fo'), None)
     key = hashlib.sha1('\0'.join(command).encode()).hexdigest()
@@ -229,9 +283,10 @@ def compile_cmd(command, cwd, env):
         fp = next((c[3:] for c in command if c[:3] == '/Fp'), None)
         if fp and any(c[:3] == '/Yc' for c in command): _pchdeps[os.path.normcase(os.path.abspath(os.path.join(cwd, fp)))] = os.path.join(OUT, 'notes', key + '.json')
         # .key = command + source text, then the headers the last compile read (a header-only change, e.g. K3's *_calls.h, must recompile)
-        if os.path.exists(o) and os.path.exists(o + '.key'):
-            old = open(o + '.key').read().split('\n')
-            if old[0] == key and len(old) > 1 and old[1] == (deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc) or 'no-notes'): STATS['cached'] += 1; return Result(0)
+        cmd_src = (hashlib.sha1('\0'.join(command).encode()).hexdigest(), hashlib.sha1(open(src, 'rb').read()).hexdigest())
+        old = open(o + '.key').read().split('\n') if os.path.exists(o) and os.path.exists(o + '.key') else ['']
+        if old[0] == key and len(old) > 1 and old[1] == (deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc) or 'no-notes'): STATS['cached'] += 1; return Result(0)
+        why(o, old, key, cmd_src, os.path.join(OUT, 'notes', key + '.json'), yc)
     pre = None                                                           # 16/12: the /E text of a module (port.py entries) is kept too: same command + source + headers = no cl run
     if text_only and command[0].lower().endswith('cl.exe'):
         src = next((c for c in command[1:] if c.lower().endswith('.cpp') and c[0] != '/'), None)
@@ -266,44 +321,97 @@ def _compile_run(command, cwd, env, text_only, obj, key, pre):
       spot(obj, cwd)
     STATS['ran'] += 1
     if not text_only and obj and not r.returncode:
-        open((obj if os.path.isabs(obj) else os.path.join(cwd, obj)) + '.key', 'w').write(key + '\n' + (deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc) or 'no-notes'))
+        parts = []; d = deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc, parts) or 'no-notes'
+        src = next(c for c in command[1:] if c.lower().endswith(('.cpp', '.asm')) and c[0] != '/'); src = src if os.path.isabs(src) else os.path.join(cwd, src)
+        open((obj if os.path.isabs(obj) else os.path.join(cwd, obj)) + '.key', 'w').write(key + '\n' + d + '\n' + hashlib.sha1('\0'.join(command).encode()).hexdigest() + ' ' +
+            hashlib.sha1(open(src, 'rb').read()).hexdigest() + '\n' + json.dumps(own_parts(parts), separators=(',', ':')))   # lines 3-4: for why()
     d = deps_sha(os.path.join(OUT, 'notes', key + '.json')) if pre else None   # kept only with a header list: without it a header change could not be seen
     if pre and d and not r.returncode and r.stdout:
         os.makedirs(os.path.dirname(pre), exist_ok=True); open(pre + '.txt', 'wb').write(r.stdout); open(pre + '.key', 'w').write(d)
     return Result(r.returncode, r.stdout, r.stderr)
 
-# ---- helper PCs (17/12): main's local.json "helpers": [{"name", "ssh": [...], "worker", "root", "wine", "prefix", "jobs", "maxload"}] (machine names stay
-# out of git). Each runs tools/build/remote_cl.py under Wine 11 with main's own cl binaries, the staged tree at the same absolute paths (C: mirror).
-# Objects come back into this cache. Fail closed: the 1st-3rd and every 100th remote object of a helper is compiled here too and compared with
-# tools/build/objcmp.py (normalises only the time stamp, ?A0x anonymous-namespace hash, PCH symbol); one difference = the build stops (exit 1).
+# ---- helper PCs (17/12): local.json "helpers": [{"name", "ssh": [...], "worker", "root", "wine", "prefix", "jobs", "maxload"}] (machine names stay
+# out of git; this worktree's local.json first, else the main checkout's). Each runs tools/build/remote_cl.py under Wine 11 with main's own cl binaries,
+# the staged tree at the same absolute paths (C: mirror) and main's computer name (env COMPUTERNAME, sent at start, never stored): MSVC hashes
+# anonymous-namespace names from it, so the objects are byte-identical to main's (buildfarm 17/12: 3,118/3,118). The tree goes as a delta: the
+# helper says which files it lacks (sha1). Objects come back into this cache. Fail closed: the 1st-3rd and every 100th remote object of a helper is
+# compiled here too and compared BYTE FOR BYTE; one difference = the build stops (exit 1).
 HELPERS, CHECK, FATAL = [], [], []
+SKIP_SEND = ('.obj', '.pch', '.key', '.lib', '.exe', '.dll', '.pdb', '.remote', '.res', '.ilk', '.exp', '.map', '.zip')
+def tree_manifest():
+    """{C: path of every source file of the staged tree: sha1} (binaries and objects left out; file_sha remembers by size + time)"""
+    out = {}
+    for dp, dn, fs in os.walk(T):
+        dn[:] = [d for d in dn if d not in ('.git',)]
+        for f in fs:
+            if not f.lower().endswith(SKIP_SEND): p = os.path.join(dp, f).replace('/', '\\'); out[p] = stat_sha(p)   # (size, mtime) cache kept between builds
+    try: json.dump(_stat[0] or {}, open(OUT + '/stat_sha.json', 'w'))
+    except OSError: pass
+    return out
 class Helper:
-    def __init__(s, cfg, env, md5):
+    def __init__(s, cfg, env, md5, tree):
         s.name, s.cfg, s.n, s.lock, s.wait, s.res = cfg['name'], cfg, 0, threading.Lock(), {}, {}
-        s.slots = threading.Semaphore(cfg.get('jobs', 8)); s.pchs = set(); s.done = 0
-        s.p = subprocess.Popen(cfg['ssh'] + ['nice -n 19 python3 -u %s %s %s %s %d %s' % (cfg['worker'], cfg['root'], cfg['wine'], cfg['prefix'], cfg.get('jobs', 8), cfg.get('maxload', 0))],
-                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, creationflags=HIDDEN)
-        s.p.stdin.write((json.dumps({'env': env, 'md5': md5}) + '\n').encode()); s.p.stdin.flush()
-        first = json.loads(s.p.stdout.readline() or b'{"ok": false, "why": ["no answer"]}')
-        s.ok = first.get('ok'); s.why = first.get('why')
+        s.slots = threading.Semaphore(cfg.get('jobs', 8)); s.pchs = set(); s.done = 0; s.ok = False; s.why = None; s.sent = 0; s.ram = None; s.pch_busy = 0; s.dead = False
+        try: s.handshake(cfg, env, md5, tree)
+        except Exception as e: s.ok = False; s.why = ['sync failed (%s: %s), compiling here' % (type(e).__name__, str(e)[:200])]
+        if not s.ok and getattr(s, 'p', None):
+            try: s.p.kill()
+            except OSError: pass
         if s.ok: threading.Thread(target=s.reader, daemon=True).start()
-    def reader(s):
+    def answer(s):
+        """next JSON line of the worker; other lines (shell or ssh noise on stdout) are skipped; EOF = no answer"""
         for line in s.p.stdout:
-            d = json.loads(line); s.res[d['id']] = d; s.wait.pop(d['id']).set()
-        for e in list(s.wait.values()): e.set()                          # the worker ended: every waiting unit compiles here
+            if line.lstrip().startswith(b'{'): return json.loads(line)
+        return {'ok': False, 'why': ['no answer (worker ended)']}
+    def handshake(s, cfg, env, md5, tree):
+        """18/12 (lane E: an old player.py streamed a tar into the two-hop ssh and died): every failure here - broken pipe, garbage, no answer,
+        a busy helper, more than cfg['handshake_s'] (default 600 s) - leaves the helper unused and the build compiles here"""
+        s.p = subprocess.Popen(cfg['ssh'] + ['nice -n 19 python3 -u %s %s %s %s %d %s %s %s' % (cfg['worker'], cfg['root'], cfg['wine'], cfg['prefix'], cfg.get('jobs', 8), cfg.get('maxload', 0),
+                                                                                           cfg.get('shm', '-'), cfg.get('shm_cap_gb', 6))],
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, creationflags=HIDDEN)
+        timer = threading.Timer(cfg.get('handshake_s', 600), s.p.kill); timer.daemon = True; timer.start()
+        try:
+            s.p.stdin.write((json.dumps({'proto': 2, 'env': env, 'md5': md5, 'host': os.environ.get('COMPUTERNAME', ''), 'tree': tree}) + '\n').encode()); s.p.stdin.flush()
+        except OSError: pass                                         # a busy/refusing worker answers and exits before reading: read its answer
+        a = s.answer()
+        if 'need' not in a: s.why = a.get('why') or ['refused']; return
+        if a['need']:
+            import tarfile, io
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode='w:gz', compresslevel=1) as tf:
+                for w in a['need']: tf.add(w, arcname=w[3:].replace('\\', '/'))
+            s.p.stdin.write((json.dumps({'tar': base64.b64encode(buf.getvalue()).decode()}) + '\n').encode()); s.p.stdin.flush()
+        a = s.answer(); timer.cancel()
+        s.ok = bool(a.get('ok')); s.why = a.get('why'); s.sent = a.get('sent', 0); s.ram = a.get('ram') or 'no (%s)' % a.get('disk_why')
+    def reader(s):
+        try:
+            for line in s.p.stdout:
+                if not line.lstrip().startswith(b'{'): continue
+                d = json.loads(line); s.res[d['id']] = d; s.wait.pop(d['id']).set()
+        except Exception as e: log('helper', s.name, 'stream broken (%s), the rest compiles here' % type(e).__name__)
+        finally:
+            if s in HELPERS: HELPERS.remove(s)
+            with s.lock:
+                s.dead = True                                            # send() hands no unit to a dead worker (it would wait forever)
+                for e in list(s.wait.values()): e.set()                  # the worker ended: every waiting unit compiles here
     def send(s, cmd, cwd, files):
         with s.lock:
+            if s.dead: return None
             s.n += 1; i = s.n; e = s.wait[i] = threading.Event()
             try: s.p.stdin.write((json.dumps({'id': i, 'cmd': cmd, 'cwd': cwd, 'files': {w: base64.b64encode(open(w, 'rb').read()).decode() for w in files}}) + '\n').encode()); s.p.stdin.flush()
-            except OSError: s.wait.pop(i, None); return None
+            except (OSError, ValueError): s.wait.pop(i, None); return None
         e.wait(); return s.res.pop(i, None)
-    def pch(s, command, cwd):
+    def pch_async(s, command, cwd):
+        """the helper builds this .pch in the background (18/12: B10.68 waited for it under the precompiled-header lock); no unit is sent meanwhile"""
         fp = next(c for c in command if c[:3] == '/Fp')
         with s.lock:
             if fp in s.pchs: return
-            s.pchs.add(fp)
-        d = s.send(command, cwd, [command[-1]])
-        if not d or d['rc']: log('helper', s.name, 'pch failed: helper off', (d or {}).get('out', '')[-300:]); HELPERS.remove(s) if s in HELPERS else None
+            s.pchs.add(fp); s.pch_busy += 1
+        def go():
+            d = s.send(command, cwd, [command[-1]])
+            if not d or d['rc']: log('helper', s.name, 'pch failed: helper off', (d or {}).get('out', '')[-300:]); HELPERS.remove(s) if s in HELPERS else None
+            with s.lock: s.pch_busy -= 1
+        threading.Thread(target=go, daemon=True).start()
     def run(s, real, cwd, src):
         try:
             d = s.send(real, cwd, [src if os.path.isabs(src) else os.path.join(cwd, src)])
@@ -316,32 +424,45 @@ class Helper:
             if w.lower().endswith('.obj') and check: w = w + '.remote'   # spot check: the local compile writes the object, then compares
             open(w, 'wb').write(base64.b64decode(b))
         return 'check' if check else 'ok'
+def drop_helpers(why):
+    """close every helper session (the worker syncs back and frees its lock); later units compile here"""
+    for h in list(HELPERS):
+        HELPERS.remove(h) if h in HELPERS else None
+        try: h.p.stdin.close()
+        except (OSError, ValueError): pass
+        log('helper', h.name, 'closed:', why)
 def remote_slot():
     for h in HELPERS:
-        if h.slots.acquire(blocking=False): return h
+        if not h.pch_busy and h.slots.acquire(blocking=False): return h
     return None
 def spot(obj, cwd):
-    """after a local compile: if this object was a spot check, compare it with the helper's copy (fail closed)"""
+    """after a local compile: if this object was a spot check, compare it with the helper's copy byte for byte (fail closed)"""
     if not obj or not CHECK: return
     o = obj if os.path.isabs(obj) else os.path.join(cwd, obj)
     for h, x in [c for c in CHECK if c[1] == obj]:
-        CHECK.remove((h, x)); sys.path.insert(0, REPO + '/tools/build'); import objcmp
-        d = objcmp.compare(o, o + '.remote') if os.path.exists(o) and os.path.exists(o + '.remote') else ['missing']
+        CHECK.remove((h, x))
+        a = open(o, 'rb').read() if os.path.exists(o) else None; b = open(o + '.remote', 'rb').read() if os.path.exists(o + '.remote') else None
         STATS['checked'] = STATS.get('checked', 0) + 1
-        if d: FATAL.append('%s: %s differs from main: %s' % (h.name, os.path.basename(o), '; '.join(d)[:300])); HELPERS.clear()
+        if a is None or a != b:
+            at = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b))) if a and b else -1
+            FATAL.append('%s: %s differs from main (sizes %s/%s, first byte %d)' % (h.name, os.path.basename(o), len(a or b''), len(b or b''), at)); HELPERS.clear()
+        else: os.remove(o + '.remote')                                  # equal: the helper's copy is not needed any more
+def helper_config():
+    for d in ([REPO] if REPO.lower() != MAIN.lower() else []) + [MAIN]:
+        if os.path.exists(d + '/local.json'):
+            c = json.load(open(d + '/local.json'))
+            if 'helpers' in c or d == MAIN: return c.get('helpers', [])
+    return []
 def start_helpers(port):
-    cfg = json.load(open(MAIN + '/local.json')).get('helpers', []) if os.path.exists(MAIN + '/local.json') else []
+    cfg = helper_config()
     if not cfg or ONLY: return
+    if not os.environ.get('COMPUTERNAME'): log('helpers NOT used: no COMPUTERNAME'); return
     d = os.path.dirname(port.CL); md5 = {d + '\\' + f: hashlib.md5(open(d + '\\' + f, 'rb').read()).hexdigest() for f in ('cl.exe', 'c1.dll', 'c1xx.dll', 'c2.dll')}
     env = {k: v for k, v in port.env.items() if k.upper() in ('INCLUDE', 'LIB')}
-    import tarfile, io
+    t0 = time.time(); tree = tree_manifest(); log('helpers: tree manifest %d files %.0f s' % (len(tree), time.time() - t0))
     for c in cfg:
-        t0 = time.time()
-        p = subprocess.Popen(c['ssh'] + ['mkdir -p %s && tar xzf - -C %s' % (c['root'], c['root'])], stdin=subprocess.PIPE, creationflags=HIDDEN)
-        with tarfile.open(fileobj=p.stdin, mode='w|gz') as tf:                # the staged tree, at its path below C:
-            tf.add(T, arcname=T[3:], filter=lambda i: None if i.name.lower().endswith(('.obj', '.pch', '.key', '.lib', '.exe', '.dll', '.pdb', '.remote')) else i)
-        p.stdin.close(); p.wait()
-        h = Helper(c, env, md5); log('helper', c['name'], 'tree sent %.0f s,' % (time.time() - t0), 'ready' if h.ok else 'NOT used: %s' % h.why)
+        t0 = time.time(); h = Helper(c, env, md5, tree)
+        log('helper', c['name'], 'tree delta %d files, %.0f s,' % (h.sent, time.time() - t0), ('ready, RAM folder: %s' % h.ram) if h.ok else 'NOT used: %s' % h.why)
         if h.ok: HELPERS.append(h)
 
 def modules(port):
@@ -369,15 +490,22 @@ def modules(port):
     if ONLY: names = [x for x in names if ONLY.search(x)]; log('--only: %d units' % len(names))
     start_helpers(port)
     with F.ThreadPoolExecutor(J + sum(h.cfg.get('jobs', 8) for h in HELPERS)) as pool:
-        for name, _, error in pool.map(lambda x: port.extra(x) if x.endswith('.cpp') else port.build(x), names):
+        futs = [pool.submit(lambda x: port.extra(x) if x.endswith('.cpp') else port.build(x), x) for x in names]
+        for fu in F.as_completed(futs):                                 # 18/12: counted as they finish (pool.map waited for the first in list order)
+            name, _, error = fu.result()
             n += 1
             if error: bad[name] = error; log('FAILED', name, error[:400])
             if n % 200 == 0: log('modules %d / %d, %.0f s' % (n, len(names), time.time() - t))
     json.dump({'bad': bad, 'pch': [p[1] for p in heads.values() if p]}, open(OUT + '/modules.json', 'w'), indent=1)
     log('modules', len(port.MOD), 'units', len(names), 'failed', len(bad), 'pch', len(heads), 'cl runs', STATS['ran'], 'kept', STATS['cached'], '%.0f s' % (time.time() - t))
     log('slowest cl runs:' + ''.join('\n  %5.0f s  %s' % (s, os.path.basename(f)) for s, f in sorted(TIMES, reverse=True)[:12]))
+    json.dump(WHY, open(OUT + '/why.json', 'w'), indent=0)
+    top = sorted(WHY['headers'].items(), key=lambda x: -x[1])[:10]
+    log('why recompiled (%d units):' % len(WHY['units']) + ''.join('\n  %5d  %s' % (n, f.replace('\\', '/').split('/tree_')[-1].split('/', 1)[-1] if '/tree_' in f.replace('\\', '/') else f) for f, n in top))
+    WHY['units'].clear(); WHY['headers'].clear()
     if HELPERS or STATS.get('remote'): log('helpers: %d units compiled remotely, %d spot checks equal' % (STATS.get('remote', 0), STATS.get('checked', 0)))
     for h in HELPERS: h.p.stdin.close()
+    drop_helpers('modules done')                                       # runtime/renderer compile here (a closed helper must not get units)
     if FATAL: sys.exit('modules: a helper object differs from main (fail closed): ' + FATAL[0])
     if bad: sys.exit('modules: %d units FAILED (%s): no lib/link/pack from this build' % (len(bad), ' '.join(sorted(bad)[:10])))   # 17/12: B10.41 had 4 FAILED units and exit 0
 
@@ -408,8 +536,11 @@ def lib(port):
     C = port.C; NO = [n for n, m in port.MOD.items() if not os.path.exists(C + '\\obj\\' + n + '.obj') or 'own' in m and 'own/' + m['own'] not in own]
     O = [C + '\\obj\\' + n + '.obj' for n in port.MOD if n not in NO] + sorted({C + '\\obj\\x_' + os.path.basename(x)[:-4] + '.obj' for n, m in port.MOD.items() if n not in NO for x in m.get('extra', [])})
     open(C + '/obj/lib.rsp', 'w').write('\n'.join('"%s"' % o for o in O))
+    skip, _ = kept_step('lib', [C + '/obj/lib.rsp'] + O, '', [C + '/clean.lib'])   # buildfarm 17/12: the same objects in the same order = the same library
+    if skip and not NO: log('clean.lib kept: %d objects unchanged' % len(O)); return
     r = subprocess.run([next(p + '\\lib.exe' for p in port.P if os.path.exists(p + '\\lib.exe')), '/nologo', '/OUT:' + C + '\\clean.lib', '@' + C + '\\obj\\lib.rsp'], env=port.env, capture_output=True, creationflags=HIDDEN | LOW)
     log('clean.lib', len(O), 'objects, left out:', ' '.join(NO) or 'none', r.stdout.decode('mbcs', 'replace')[-400:]); r.returncode and sys.exit('lib failed')
+    save_step('lib', [C + '/obj/lib.rsp'] + O, '', [C + '/clean.lib'])
 
 def link():
     os.chdir(T); s = build_space(); os.makedirs(FREEZE, exist_ok=True); mj = json.load(open(OUT + '/modules.json')); pch = mj['pch']
@@ -433,8 +564,12 @@ def renderer():
 def abi():
     """fault sim B (tools/faultsim/abi): abi_check.py, strict by default (FS_ABI_STRICT=0 = report only): a CERTAIN layout row not in baseline.tsv stops the build"""
     strict = os.environ.get('FS_ABI_STRICT', '1') != '0'
+    ins = [REPO + '/src/game', REPO + '/src/shared', REPO + '/src/x64/clean/own', 'C:/BSP/BSP_Source/out/wrap', REPO + '/tools/faultsim/abi', REPO + '/src/x64/tests/gunbot/host_layout_scan.py']
+    skip, _ = kept_step('abi', ins, repr(strict))                       # buildfarm 17/12: same inputs as the last passing check = same verdict
+    if skip: log('abi kept: inputs unchanged since its last passing run'); return
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/faultsim/abi/abi_check.py', '--out', REPO + '/out/abi_check.tsv'] + (['--strict'] if strict else []), cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('abi code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('abi_check.py --strict failed: see out/abi_check.tsv')
+    if strict: save_step('abi', ins, repr(strict))
 
 def gen():
     """tools/build/gen.py: the generators in their fixed order (names -> K3 batches of k3/batches.txt -> exe headers); what they change is committed here
@@ -461,7 +596,13 @@ def names():
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/k3_names_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('k3 names', r.returncode, r.stdout.decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('k3_names_check.py failed')
     # privacy (16/12): no machine addresses, user or account names in tracked files (they would reach the published source); docs/git_scan.md lists them on purpose
-    r = subprocess.run(['git', 'grep', '-nIE', '|'.join([r'10\.119\.', r'140\.118\.', r'\bngq' r'ua\b', 'M113' '09813', 'phu' 'ong@']), '--', '.', ':!docs/git_scan.md'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    # 18/12 owner rule: the pattern list lives in the UNTRACKED file privacy_patterns.local.txt (one regex per line, # comments; REPO or C:/BSP/BSP_Source); the built-in list below is the fallback
+    pats = []
+    for d in (REPO, 'C:/BSP/BSP_Source'):
+        f = d + '/privacy_patterns.local.txt'
+        if os.path.exists(f): pats = [l.strip() for l in open(f, encoding='utf-8') if l.strip() and not l.startswith('#')]; break
+    if not pats: pats = [r'10\.119\.', r'140\.118\.', r'\bngq' r'ua\b', 'M113' '09813', 'phu' 'ong@']
+    r = subprocess.run(['git', 'grep', '-nIE', '|'.join(pats), '--', '.', ':!docs/git_scan.md'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     hits = r.stdout.decode('utf-8', 'replace').splitlines(); log('privacy', len(hits), 'tracked lines with a machine address or account name' + ''.join('\n  ' + h[:160] for h in hits[:10]))
     if r.returncode not in (0, 1): sys.exit('privacy check: git grep failed')
     if hits: sys.exit('privacy check failed: %d tracked lines name a machine or account (see above)' % len(hits))

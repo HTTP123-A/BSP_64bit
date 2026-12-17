@@ -1,0 +1,35 @@
+// BC42E0
+void CloudClass_ReadSystemSpheres(CloudClass* self, StructuredNode* structuredNode) {
+    s32 u32_ = exe::StructuredNode_ReadU32(structuredNode);
+    self->field_3C = 0.0f;
+    if (u32_ != 0) {
+        auto* cloudSphereVector = &self->field_30;
+        for (;;) {
+            const float float_ = exe::StructuredNode_ReadFloat(structuredNode);
+            const float float_2 = exe::StructuredNode_ReadFloat(structuredNode);
+            const float float_3 = exe::StructuredNode_ReadFloat(structuredNode);
+            const float float_4 = exe::StructuredNode_ReadFloat(structuredNode);
+            float x_3C = self->field_3C;
+            if (!(x_3C > float_4)) x_3C = float_4;
+            self->field_3C = x_3C;
+            const s32 value_8 = cloudSphereVector->field_8;
+            if (cloudSphereVector->field_4 == value_8) {
+                s32 value = value_8 * 2;
+                if (value <= 1) value = 1;
+                exe::CloudSphereVector_Reserve(cloudSphereVector, value);
+            }
+            Object_12* object = pointer<Object_12>(cloudSphereVector->field_4 * 16 + cloudSphereVector->field_0);
+            if (object) {
+                object->field_0 = float_;
+                object->field_4 = float_2;
+                object->field_8 = float_3;
+                object->field_C = float_4;
+            }
+            ++cloudSphereVector->field_4;
+            const s32 value2 = u32_ - 1;
+            if (u32_ == 1) break;
+            u32_ = value2;
+        }
+    }
+}
+

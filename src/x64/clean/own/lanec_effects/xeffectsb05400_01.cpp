@@ -15,21 +15,6 @@ void* Particle_RandomIntInclusive(Particle* self, s32 extra) {
     return as<void>(&self->items_0[s32(exe::RandomThreads_NextU32(0) % u32(extra - s32(addressOf(self)) + 1))]);
 }
 
-// B0A040
-void NativeParticleTracer_SetShaderNoop(u32) {
-
-}
-
-// B0A0F0
-void ParticleTracer_PrepareNoop() {
-
-}
-
-// B0A100
-void ParticleTracer_ClampNoop() {
-
-}
-
 // B0D540
 void function_B0D540() {
 
@@ -72,9 +57,6 @@ void MaterialRecords_FillAssign(RendererRecord* rendererRecord, RendererRecord* 
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::NativeParticleEmitterContainer_UnusedSlot00), "lanec_effects", "NativeParticleEmitterContainer_UnusedSlot00", GAME_STDCALL(NativeParticleEmitterContainer_UnusedSlot00)},
     {EXE_ROW(fn::effects::Particle_RandomIntInclusive), "lanec_effects", "Particle_RandomIntInclusive", GAME_REGISTERS(Particle_RandomIntInclusive)},
-    {EXE_ROW(fn::effects::NativeParticleTracer_SetShaderNoop), "lanec_effects", "NativeParticleTracer_SetShaderNoop", GAME_STDCALL(NativeParticleTracer_SetShaderNoop)},
-    {EXE_ROW(fn::effects::ParticleTracer_PrepareNoop), "lanec_effects", "ParticleTracer_PrepareNoop", GAME_STDCALL(ParticleTracer_PrepareNoop)},
-    {EXE_ROW(fn::effects::ParticleTracer_ClampNoop), "lanec_effects", "ParticleTracer_ClampNoop", GAME_STDCALL(ParticleTracer_ClampNoop)},
     {EXE_ROW(fn::effects::function_B0D540), "lanec_effects", "function_B0D540", GAME_STDCALL(function_B0D540)},
     {EXE_ROW(fn::effects::function_B100B0), "lanec_effects", "function_B100B0", GAME_MEMBER(function_B100B0)},
     {EXE_ROW(fn::other::STL_xlen_throw_00b135c0), "lanec_effects", "STL_xlen_throw", GAME_STDCALL(STL_xlen_throw)},

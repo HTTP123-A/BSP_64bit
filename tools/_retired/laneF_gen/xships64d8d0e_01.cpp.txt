@@ -1,0 +1,16 @@
+// 64DA00
+s32 HudShipStatusScreen_CollectChildren(Unknown* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->field_34);
+    exe::function_4D6790(arg1, &self->field_38);
+    exe::function_4D6790(arg1, &self->field_3C);
+    return exe::function_4D6790(arg1, &self->field_40);
+}
+
+// 64DA00
+s32 HudShipStatusScreen_CollectChildren(Unknown* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->field_34);
+    exe::function_4D6790(arg1, &self->field_38);
+    exe::function_4D6790(arg1, &self->field_3C);
+    return exe::function_4D6790(arg1, &self->field_40);
+}
+

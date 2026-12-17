@@ -1,0 +1,57 @@
+// 74EC50
+// to polish: 8 places without a name
+void LeakManager_ResetForWreck(LeakManager* self) {
+    if (g_E188A8->field_1FE4 == 2) return;
+    const s32 value_14 = self->field_14;
+    struct { Object_4 part; u8 rest[196]; } local_{};
+    Object_4& local = local_.part;
+    local.items_0[0] = 0.0f;
+    if (value_14 > 0) {
+        s32 value = 0;
+        s32 value_142{};
+        do {
+            const float uniformFloatRange = exe::Random_UniformFloatRange(1, 0, 1.0f);
+            auto* child_1C = self->field_1C.get();
+            ++value;
+            value_142 = self->field_14;
+            local.items_0[0] = uniformFloatRange + local.items_0[0];
+            at<float>(&local, value * 4) = uniformFloatRange + at<float>(child_1C, value * 4 + -4);
+        } while (value < value_142);
+    }
+    const s32 value_143 = self->field_14;
+    if (value_143 > 0) {
+        auto* child_18 = self->field_18.get();
+        const float x_8 = self->field_8;
+        const float x = x_8 + x_8;
+        Object_9* object = pointer<Object_9>(s32(addressOf(&local.field_4) - addressOf(child_18)));
+        const s32 value2 = s32(addressOf(&local.field_EC) - addressOf(child_18));
+        const float x2 = self->field_28 + local.items_0[0];
+        s32 value3 = value_143;
+        for (;;) {
+            auto* object2 = advance(child_18, 4);
+            const s32 value4 = value3 - 1;
+            const float x3 = at<float>(object, s32(addressOf(child_18))) * x / x2 + at<float>(object2, -4);
+            at<float>(object2, value2 + -4) = x3;
+            if (value3 == 1) break;
+            child_18 = object2;
+            value3 = value4;
+        }
+    }
+    exe::SessionMessage_ConstructBase(&local.field_4, 146);
+    local.field_4.direction = value_143;
+    local.field_4.name = 0;
+    local.field_4.field_4 = 1;
+    local.field_4.field_1A = 0;
+    local.field_4.vtable = kTable_SessionMessage;
+    if (value_143 != 0) {
+        u32 value5 = 0u;
+        for (;;) {
+            const u32 value6 = value5 + 1;
+            at<float>(&local.field_4, s32(value6) * 4 + 28) = at<float>(&local.field_EC, s32(value5) * 4);
+            if (value6 >= u32(local.field_4.direction)) break;
+            value5 = value6;
+        }
+    }
+    exe::Session_RouteMessage(self->session_10, &local.field_4, 7, 0);
+}
+

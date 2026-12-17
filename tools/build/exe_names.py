@@ -164,6 +164,28 @@ def generated_check(write=False):
     if more: sys.exit('exe_names: new raw addresses in machine-made folders (tools/build/name_generated.py apply FOLDER names them):\n' + '\n'.join('   %s: %d, allowed %d' % m for m in more))
     print('exe_names: %d raw addresses in %d machine-made folders, none new' % (sum(c.values()), len(c)))
 
+def stale_names():                                                            # 17/12 lane B: names used in C++ text that exe.tsv no longer has
+    """game::exe::var|fn|vtable::... written in vendor/bsp_src, src/game or own that addresses.h does not declare (a rename in exe.tsv must change
+    every user; B10.71: vendor/bsp_src effect game_calls.h kept data::data_F8D388 after it became effects::livingSprites, seen only by a full build)"""
+    import subprocess
+    ns, have = [], set()
+    for l in x64_names().splitlines():
+        t = l.split('//')[0].strip(); m = re.match(r'namespace ([\w:]+) \{$', t)
+        if m: ns.append(m[1]); continue
+        if t.startswith('}') and ns: ns.pop(); continue
+        m = re.match(r'inline constexpr \w+ (\w+) =', t)
+        if m: have.add('::'.join(ns) + '::' + m[1])
+    have |= {n.rsplit('::', k)[0] for n in list(have) for k in (1, 2, 3) if n.count('::') > k}   # namespaces (aliases, using) count
+    out = subprocess.run(['git', 'grep', '-nE', r'game::exe::(var|fn|vtable)::[A-Za-z_0-9]+(::[A-Za-z_0-9]+)*', '--', 'vendor/bsp_src', 'src/game', 'src/x64/clean/own', ':!*.md'],
+                         cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace').stdout
+    bad = []
+    for line in out.splitlines():
+        for n in re.findall(r'game::exe::(?:var|fn|vtable)::[A-Za-z_0-9]+(?:::[A-Za-z_0-9]+)*', line):
+            if n not in have: bad.append('   %s: %s' % (line.split(':', 2)[0] + ':' + line.split(':', 2)[1], n))
+    return bad
+def conflict_markers():                                                       # 17/12 lane B: a merge committed with <<<<<<< / >>>>>>> lines
+    import subprocess
+    return subprocess.run(['git', 'grep', '-nIE', r'^(<<<<<<<|>>>>>>>) ', '--', '.', ':!*.md'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace').stdout.splitlines()
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'write'
     if what == 'write':
@@ -192,6 +214,10 @@ def main():
     if what == 'check':
         bad = [p for p, t in [(EXE + '/' + n, t) for n, t in headers().items()] + [(X64_NAMES, x64_names())] if not os.path.exists(p) or open(p, encoding='utf-8').read() != t]
         if bad: sys.exit('exe_names: %s older than exe.tsv: python -B tools/build/exe_names.py' % ', '.join(bad))
+        cm = conflict_markers()
+        if cm: sys.exit('exe_names: merge conflict markers in tracked files:\n' + '\n'.join('   ' + l[:160] for l in cm[:20]))
+        st = stale_names()
+        if st: sys.exit('exe_names: names that exe.tsv no longer has (renamed or removed: change these users too):\n' + '\n'.join(st[:30]))
         allowed = {}
         if os.path.exists(BASELINE):
             for line in open(BASELINE):

@@ -1,0 +1,16 @@
+// 4C5F10
+void SessionMessageE4_Destruct(SessionMessageE4* self) {
+    self->field_0 = kText_bL;
+    if (self->field_18 == 3) exe::function_4C0FD0(&self->field_1C);
+    exe::function_4C1F70(&self->field_1C);
+    self->field_0 = kTable_SessionMessageRoot;
+}
+
+// 4C5F10
+void SessionMessageE4_Destruct(SessionMessageE4* self) {
+    self->field_0 = kText_bL;
+    if (self->field_18 == 3) exe::function_4C0FD0(&self->field_1C);
+    exe::function_4C1F70(&self->field_1C);
+    self->field_0 = kTable_SessionMessageRoot;
+}
+

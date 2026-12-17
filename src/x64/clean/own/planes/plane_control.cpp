@@ -140,27 +140,51 @@ void holdDirection(Plane* p, const Vec3* direction, float seconds) {
 
 // ---- angles of the plane and of its way
 float headingRaw(const Plane* p) { const Vec3 nose = worldPose(p).front.v; return -std::atan2(nose.x, nose.z); }
-float climbOf(Vec3 way) { return std::atan2(way.y, std::hypot(way.x, way.z)); }
-float changePerSecond(float now, float before, float seconds) { return wrapAngle(now - before) / seconds; }
+// as 7C18B0. Lengths as the exe takes them: a square sum of 1e-10 or less counts as length 0 (no root taken)
+float lengthFromSquares(float squares) { return squares > 1e-10 ? std::sqrt(squares) : 0.0f; }
+float climbOf(Vec3 way) { return std::atan2(way.y, lengthFromSquares(way.x * way.x + way.z * way.z)); }
+float turnBetween(float to, float from) { return callFloat(::game::exe::fn::math::turnBetween, 0, {to, from}); }   // to - from, -pi .. pi (438B10)
 void updateAngles(Plane* p, float seconds) {
-    const float pitch = p->pitch, roll = p->roll, heading = p->heading, climb = p->climb, climbBefore = p->climbBefore;
-    const Turn turn = worldPose(p).turn();
-    p->pitch = climbOf(turn.front);
-    if (std::hypot(turn.front.x, turn.front.z) > 0.001f) {                   // straight up or down: the last heading and roll stay
-        p->heading = std::atan2(turn.front.x, turn.front.z);
-        p->roll = std::atan2(turn.right.y, turn.up.y);
-        const float gap = std::fabs(wrapAngle(p->heading - heading));        // more: it was put somewhere else
-        if (seconds > 0.0f && gap < 0.5f) p->headingRate = changePerSecond(p->heading, heading, seconds);
+    constexpr float kQuarterTurn = 1.57079637f, kLevelEnough = 0.001f, kWasPutElsewhere = 0.5f;
+    const float heading = p->heading, pitch = p->pitch, roll = p->roll;
+    const Matrix& world = worldPose(p);
+    const Vec3 front = world.front.v;
+    p->pitch = climbOf(front);
+    // heading and roll: the pose turned about the side axis until the nose is level, then turned back about up by the heading;
+    // nose straight up or down (no side axis): the last heading and roll stay
+    const Vec3 side = cross(front, global<Vec3>(::game::exe::var::data::data_F8758C));   // the world's up, (0, 1, 0) from start-up
+    const float squares = side.x * side.x + side.y * side.y + side.z * side.z;
+    if (squares > 1e-10) {
+        const float sideLength = std::sqrt(squares);
+        if (sideLength > kLevelEnough) {
+            Matrix level;
+            callRegisters(::game::exe::fn::other::BSP_Matrix_RotateByAngularVelocity, &level, &world, {side.x / sideLength, side.y / sideLength, side.z / sideLength, p->pitch});
+            float compass = std::atan2(level.front.v.z, level.front.v.x);
+            Matrix backAboutUp;
+            callRegisters(::game::exe::fn::matrix::buildRotationY, &backAboutUp, &compass);
+            const Matrix unturned = level.times(backAboutUp);
+            p->roll = std::atan2(unturned.up.v.z, unturned.up.v.y);
+            p->heading = turnBetween(kQuarterTurn, compass);
+            if (seconds > 0.0f) {
+                const float turned = turnBetween(p->heading, heading);
+                if (kWasPutElsewhere > std::fabs(turned)) p->headingRate = turned / seconds;   // more: it was put somewhere else
+            }
+        }
     }
-    if (length(p->flight.velocity) > 0.1f) {
-        p->climb = climbOf(p->flight.velocity);
-        p->climbBefore = climbOf(p->flight.velocityBefore);
+    if (seconds > 0.0f) {
+        p->pitchRate = turnBetween(p->pitch, pitch) / seconds;
+        p->rollRate = turnBetween(p->roll, roll) / seconds;
     }
-    if (seconds <= 0.0f) return;
-    p->pitchRate = changePerSecond(p->pitch, pitch, seconds);
-    p->rollRate = changePerSecond(p->roll, roll, seconds);
-    p->climbRate = changePerSecond(p->climb, climb, seconds);
-    p->climbBeforeRate = changePerSecond(p->climbBefore, climbBefore, seconds);
+    const float climb = p->climb, climbBefore = p->climbBefore;
+    const Vec3 way = p->flight.velocity, wayBefore = p->flight.velocityBefore;
+    if (lengthFromSquares(way.x * way.x + way.z * way.z + way.y * way.y) > 0.1) {   // the exe compares with the double 0.1
+        p->climb = climbOf(way);
+        p->climbBefore = climbOf(wayBefore);
+    }
+    if (seconds > 0.0f) {
+        p->climbRate = turnBetween(p->climb, climb) / seconds;
+        p->climbBeforeRate = turnBetween(p->climbBefore, climbBefore) / seconds;
+    }
 }
 float speedOf(const Plane* p) { return p->flight.speed; }
 float forwardSpeedOf(const Plane* p) { return p->flight.forwardBefore; }

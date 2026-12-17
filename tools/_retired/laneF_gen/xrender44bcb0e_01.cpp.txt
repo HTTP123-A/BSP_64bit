@@ -1,0 +1,81 @@
+// 4C9EC0
+void Scene_EnsureDefaultLighting(Scene* self) {
+    auto* lightingOwner = exe::Scene_GetLightingOwner(self->scene_19EC);
+    String string{};
+    u32 value{};
+    if (!lightingOwner) {
+        auto* allocate2 = as<SceneResource>(allocate(60u));
+        if (!allocate2) {
+            value = 0u;
+            lightingOwner = nullptr;
+        }
+        else {
+            exe::NativeString_Assign(&string, kText_AllLights);
+            lightingOwner = exe::SceneResource_Construct(allocate2, &string);
+            value = 1u;
+        }
+        if (value & 1) {
+            auto* characters = string.characters.get();
+            value &= 0xFEu;
+            if (characters) {
+                const s32 value2 = string.length + 1;
+                auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
+                exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value2, 1);
+            }
+        }
+        exe::Scene_SetSceneResource(self->scene_19EC, lightingOwner);
+        letGo(lightingOwner);
+    }
+    else {
+        value = 0u;
+    }
+    if (!self->lighting_19F4) {
+        auto* allocate3 = as<AmbientLight>(allocate(152u));
+        Lighting* construct{};
+        if (!allocate3) {
+            construct = nullptr;
+        }
+        else {
+            construct = exe::AmbientLight_Construct(allocate3);
+        }
+        self->lighting_19F4.address = addressOf(construct);
+    }
+    exe::SceneResource_SetAmbientLight(lightingOwner, self->lighting_19F4);
+    String string2{};
+    if (!self->light_19F8) {
+        auto* allocateStaticSlot = exe::DirectionalLightPool_AllocateStaticSlot();
+        Light* construct2{};
+        if (!allocateStaticSlot) {
+            construct2 = nullptr;
+        }
+        else {
+            exe::NativeString_Assign(&string2, kText_TestDirectionalLight);
+            value = u8(value | 2);
+            construct2 = exe::DirectionalLight_Construct(allocateStaticSlot, &string2);
+        }
+        self->light_19F8.address = addressOf(construct2);
+        if (value & 2) string2.destroy();
+    }
+    auto* light_19F8 = self->light_19F8.get();
+    Object_14 local{};
+    local.field_0 = 1.0f;
+    local.field_4 = 0.0f;
+    local.field_8 = 0.0f;
+    local.field_C = 0.0f;
+    local.field_10 = 0.0f;
+    local.field_14 = 1.0f;
+    local.field_18 = 0.0f;
+    local.field_1C = 0.0f;
+    local.field_20 = 0.0f;
+    local.field_24 = 0.0f;
+    local.field_28 = 1.0f;
+    local.field_2C = 0.0f;
+    local.field_30 = 0.0f;
+    local.field_34 = 0.0f;
+    local.field_38 = 0.0f;
+    local.field_3C = 1.0f;
+    callVirtual(light_19F8, 14 /* SetLocalMatrix */, {&local});
+    exe::Lighting_ApplyConfiguration(self->lighting_19F4, self->light_19F8, self->field_5FC);
+    callVirtual(self->light_19F8.get(), 20 /* AttachRetainedScene */, {lightingOwner, 1});
+}
+

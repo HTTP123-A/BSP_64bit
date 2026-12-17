@@ -1,17 +1,28 @@
 // xai9b09a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9b09a0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9b09a0e {
 namespace {
 // 9B09A0
-void BotStateLandAbort_Exit(BotApproachLand* self) {
-    auto* botApproachLand_0 = self->field_4.botApproachLand_0.get();
-    if (botApproachLand_0->airOpsBlock_2C) {
-        exe::AirOpsBlock_ReleaseLandingRecord(botApproachLand_0->airOpsBlock_2C, botApproachLand_0->field_4.botApproachLand_0);
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_9B09A0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    eax = memory<u32>(ecx + 4);
+    if (memory<u32>(eax + 0x2C) == 0) goto at9B09B5;
+    ecx = memory<u32>(eax + 4);
+    word4 = ecx;
+    ecx = memory<u32>(eax + 0x2C);
+    enter(c, entry - 4, game::exe::fn::planes::BSP_AirOpsBlock_ReleaseLandingRecord, game::exe::fn::ai::BotStateLandAbort_Exit + 0x15);  // AirOpsBlock_ReleaseLandingRecord
+at9B09B5:
+    c.esp = entry + 4; return;
 }
+
 
 // 9B09C0
 // to polish: block left with break, long
@@ -180,27 +191,82 @@ void BotStateLandAbort_Tick(BotApproachLand* self, u32) {
 }
 
 // 9B1300
-float BotApproachLand_MinSpeed(BotApproachLand* self) {
-    struct { Vector3 part; u8 rest[8]; } vector3_{};
-    Vector3& vector3 = vector3_.part;
-    float x{};
-    if (!self->field_30) {
-        x = 0.0f;
-    }
-    else {
-        callVirtual(self->field_4.botApproachLand_0.get(), 13, {&vector3});
-        const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&vector3);
-        auto* child_30 = self->field_30.get();
-        vector3.field_0 /= lengthFloatThreshold;
-        vector3.field_4 /= lengthFloatThreshold;
-        vector3.field_8 /= lengthFloatThreshold;
-        auto* result = callVirtual<Vec3*>(child_30, 13, {&vector3.field_C});
-        x = result->y * vector3.field_4 + result->x * vector3.field_0 + result->z * vector3.field_8;
-    }
-    const float x2 = exe::PlaneClass_LevelFlightSpeed(self->field_4.botApproachLand_0->planeClass_538) + x;
-    const float minControlSpeed = exe::PlaneClass_MinControlSpeed(self->field_4.botApproachLand_0->planeClass_538);
-    if (!(minControlSpeed > x2)) return x2;
-    return minControlSpeed;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_9B1300(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    x0 = {};
+    word24 = esi;
+    esi = ecx;
+    { const u32 left = memory<u32>(esi + 0x30), right = 0, result = u32(left - right); zero = result == 0; }
+    word20 = x0.u[0];
+    if (zero) goto at9B1380;
+    ecx = memory<u32>(esi + 4);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x34);
+    edx = entry - 0x18;
+    word28 = edx;
+    enter(c, entry - 0x28, eax, game::exe::fn::other::BSP_BotApproachLand_MinSpeed + 0x24);
+    ecx = entry - 0x18;
+    enter(c, entry - 0x24, game::exe::fn::math::length, game::exe::fn::other::BSP_BotApproachLand_MinSpeed + 0x2D);  // Vector3_LengthFloatThreshold
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    ecx = memory<u32>(esi + 0x30);
+    fpu.push(part<float>(word1C, 0));
+    eax = entry - 0xC;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    word28 = eax;
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu[0] = fpu.div(part<float>(word10, 0), fpu[0]);
+    part<float>(word10, 0) = float(fpu.pop());
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x34);
+    enter(c, entry - 0x28, edx, game::exe::fn::other::BSP_BotApproachLand_MinSpeed + 0x64);
+    fpu.push(memory<float>(eax + 4));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word14, 0));
+    fpu.push(memory<float>(eax));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word18, 0));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(eax + 8));
+    fpu[0] = fpu.mul(fpu[0], part<float>(word10, 0));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word20, 0) = float(fpu.pop());
+at9B1380:
+    eax = memory<u32>(esi + 4);
+    ecx = memory<u32>(eax + 0x538);
+    enter(c, entry - 0x24, game::exe::fn::planes::levelSpeed, game::exe::fn::other::BSP_BotApproachLand_MinSpeed + 0x8E);  // PlaneClass_LevelFlightSpeed
+    fpu[0] = fpu.add(fpu[0], part<float>(word20, 0));
+    ecx = memory<u32>(esi + 4);
+    ecx = memory<u32>(ecx + 0x538);
+    part<float>(word1C, 0) = float(fpu.pop());
+    enter(c, entry - 0x24, game::exe::fn::planes::BSP_PlaneClass_MinControlSpeed, game::exe::fn::other::BSP_BotApproachLand_MinSpeed + 0xA4);  // PlaneClass_MinControlSpeed
+    part<float>(word20, 0) = float(fpu.pop());
+    esi = word24;
+    fpu.push(part<float>(word1C, 0));
+    fpu.push(part<float>(word20, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9B13C7;
+    { const u32 bits = word20; x0 = {}; x0.u[0] = bits; }
+    word20 = x0.u[0];
+    fpu.push(part<float>(word20, 0));
+    c.esp = entry + 4; return;
+at9B13C7:
+    { const u32 bits = word1C; x0 = {}; x0.u[0] = bits; }
+    word20 = x0.u[0];
+    fpu.push(part<float>(word20, 0));
+    c.esp = entry + 4; return;
 }
 
 // 9B13E0
@@ -419,9 +485,9 @@ bool BotStateLandFinal_ParkRule(BotStateLandFinal* self) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ai::BotStateLandAbort_Exit), "auto_ai", "BotStateLandAbort_Exit", GAME_MEMBER(BotStateLandAbort_Exit)},
+    {EXE_ROW(fn::ai::BotStateLandAbort_Exit), "auto_ai", "BotStateLandAbort_Exit", enter_9B09A0},
     {EXE_ROW(fn::ai::BotStateLandAbort_Tick), "auto_ai", "BotStateLandAbort_Tick", GAME_MEMBER(BotStateLandAbort_Tick)},
-    {EXE_ROW(fn::other::BSP_BotApproachLand_MinSpeed), "auto_ai", "BotApproachLand_MinSpeed", GAME_MEMBER(BotApproachLand_MinSpeed)},
+    {EXE_ROW(fn::other::BSP_BotApproachLand_MinSpeed), "auto_ai", "BotApproachLand_MinSpeed", enter_9B1300},
     {EXE_ROW(fn::ai::BotStateLandBegin_Enter), "auto_ai", "BotStateLandBegin_Enter", GAME_MEMBER(BotStateLandBegin_Enter)},
     {EXE_ROW(fn::ai::BotStateLandFinal_Enter), "auto_ai", "BotStateLandFinal_Enter", GAME_MEMBER(BotStateLandFinal_Enter)},
     {EXE_ROW(fn::ai::BotStateLandFinal_Exit), "auto_ai", "BotStateLandFinal_Exit", GAME_MEMBER(BotStateLandFinal_Exit)},
@@ -433,7 +499,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_BotStateLandFinal_ParkRule), "auto_ai", "BotStateLandFinal_ParkRule", GAME_MEMBER(BotStateLandFinal_ParkRule)},
 };
 extern "C" const x32::Fn k3a_009B2E50 = GAME_MEMBER(BotApproachLand_ConstructComposite); extern "C" void k3_009B2E50(x32::Cpu& c) { k3a_009B2E50(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009B1300 = GAME_MEMBER(BotApproachLand_MinSpeed); extern "C" void k3_009B1300(x32::Cpu& c) { k3a_009B1300(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009B1300 = enter_9B1300; extern "C" void k3_009B1300(x32::Cpu& c) { k3a_009B1300(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B3040 = GAME_MEMBER(BotTaskLand_ConstructApproachBlockFromStream); extern "C" void k3_009B3040(x32::Cpu& c) { k3a_009B3040(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B3240 = GAME_MEMBER(BotTaskLand_Construct); extern "C" void k3_009B3240(x32::Cpu& c) { k3a_009B3240(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009B3370 = GAME_MEMBER(BotStateLandFinal_ParkRule); extern "C" void k3_009B3370(x32::Cpu& c) { k3a_009B3370(c); }   // K3 direct target

@@ -10,7 +10,7 @@ float NodeFile::readFloat() { return callFloat(::game::exe::fn::scene::fileReadF
 void NodeFile::readText(String& to) {
     String text;                                                          // the game makes it, we free it
     call(::game::exe::fn::scene::fileReadText, this, {&text});
-    to.assign(text.view());
+    to.assign(text);                                                      // as B7ED40: resize to its length, then the bytes when it has any
     text.destroy();
 }
 void NodeFile::skip() { call(::game::exe::fn::scene::fileSkip, this); }

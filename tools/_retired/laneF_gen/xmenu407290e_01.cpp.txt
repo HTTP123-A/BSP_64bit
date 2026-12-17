@@ -1,0 +1,26 @@
+// 41F370
+void CountedPtrArray_Resize(CountedPtrArray* self, s32 arg1) {
+    if (arg1 > self->field_8) exe::CountedPtrArray_Reserve(self, arg1);
+    for (s32 i = self->field_4; i < arg1; ++i) {
+        auto* p = as<s32>(self->field_0.get() + i);
+        if (p) *p = 0;
+    }
+    while (arg1 < self->field_4) {
+        --self->field_4;
+        const s32 value_4 = self->field_4;
+        auto* child_0 = self->field_0.get();
+        auto* child_02 = child_0[value_4].get();
+        auto* p2 = as<s32>(child_0 + value_4);
+        if (child_02) {
+            letGo(child_02);
+            *p2 = 0;
+        }
+    }
+    self->field_4 = arg1;
+}
+
+// CE0A80
+s32 GuiTextPool_DestroyGlobal() {
+    return exe::GuiTextPool_Destroy(game::exe::var::menu::textPool);
+}
+

@@ -1,0 +1,5 @@
+// 6529E0
+u8 function_6529E0(Object_14* self) {
+    return self->field_4;
+}
+

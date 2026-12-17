@@ -1,0 +1,90 @@
+// 6AE280
+// to polish: 4 places without a name, block left with break
+void MissionLoad_ResolveEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, SizedStoragePool* sizedStoragePool) {
+    LuaObject& luaObject2 = argumentObject<LuaObject>(1);
+    Object_17& local2 = argumentObject<Object_17>(6);
+    LuaObject luaObject{};
+    exe::LuaObject_GetByNativeString(&luaObject2, &luaObject, &local2);
+    Object_14 local{};
+    String string{};
+    exe::NativeString_Substring(exe::NativeString_Assign(&string, exe::LuaObject_GetString(&luaObject)), &local, 3, 0x7fffffff);
+    string.destroy();
+    SizedStoragePool* sizedStoragePool_4{};
+    bool leave{};
+    SizedStoragePool* sizedStoragePool2{};
+    SizedStoragePool* singleton{};
+    SizedStoragePool* sizedStoragePool_42{};
+    s32 value2{};
+    SizedStoragePool* sizedStoragePool_43{};
+    SizedStoragePool* setLightUserdata{};
+    do {
+        auto* sizedStoragePool_44 = local.sizedStoragePool_4.get();
+        leave = false;
+        if (sizedStoragePool_44) {
+            if (exe::stricmp(sizedStoragePool_44, s32(game::exe::var::rdata::rdata_CEB488)) == 0) {
+                value2 = 0;
+                setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
+                sizedStoragePool_4 = local.sizedStoragePool_4.get();
+                if (sizedStoragePool_4) {
+                    leave = true;
+                    break;
+                }
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+                if (sizedStoragePool_43) {
+                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+                }
+                return;
+            }
+            sizedStoragePool_42 = local.sizedStoragePool_4.get();
+            if (sizedStoragePool_42) break;
+        }
+        sizedStoragePool_42 = pointer<SizedStoragePool>(game::exe::var::data::data_E198FC);
+    } while (false);
+    if (!leave) {
+        const s32 value = u16(exe::function_BF8417(sizedStoragePool_42));
+        if (value >= g_F89A10) {
+            value2 = at<s32>(g_F89AA8, (value - g_F89A60) * 16 + 12);
+            setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
+            sizedStoragePool_4 = local.sizedStoragePool_4.get();
+            if (!sizedStoragePool_4) {
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+                if (sizedStoragePool_43) {
+                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+                }
+                return;
+            }
+        }
+        else {
+            value2 = at<s32>(g_F89A54, (value - g_F89A0C) * 16 + 12);
+            setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
+            sizedStoragePool_4 = local.sizedStoragePool_4.get();
+            if (!sizedStoragePool_4) {
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+                if (sizedStoragePool_43) {
+                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+                }
+                return;
+            }
+        }
+    }
+    SizedStoragePool* sizedStoragePool3 = pointer<SizedStoragePool>(local.field_0 + 1);
+    auto* singleton2 = exe::SizedStoragePool_GetSingleton(sizedStoragePool_4);
+    setLightUserdata = exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, sizedStoragePool_4, sizedStoragePool3, 1);
+    exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+    sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+    if (sizedStoragePool_43) {
+        sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+        singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+    }
+}
+

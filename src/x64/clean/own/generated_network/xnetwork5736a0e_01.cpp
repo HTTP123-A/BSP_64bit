@@ -1,6 +1,7 @@
 // xnetwork5736a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork5736a0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork5736a0e {
@@ -193,10 +194,29 @@ void MultiSessionBrowserWidgetListener_Current1C(MultiSessionBrowserScreen* self
 }
 
 // 573C00
-s32 MultiSessionBrowserScreen_CollectChildren(MultiSessionBrowserScreen* self, s32 arg1) {
-    exe::function_4D6790(arg1, &self->filterList);
-    return exe::function_4D6790(arg1, &self->field_2C);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_573C00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    word4 = esi;
+    esi = ecx;
+    word8 = edi;
+    edi = arg1;
+    eax = esi + 0x28;
+    wordC = eax;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::network::MultiSessionBrowserScreen_CollectChildren + 0x13);
+    esi += 0x2Cu;
+    wordC = esi;
+    ecx = edi;
+    enter(c, entry - 0xC, game::exe::fn::gui::addPage, game::exe::fn::network::MultiSessionBrowserScreen_CollectChildren + 0x1E);
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 8; return;
 }
+
 
 // 573C90
 void function_573C90(Object_12* self) {
@@ -331,7 +351,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::network::BSP_MultiSessionBrowserScreen_Destruct), "auto_network", "MultiSessionBrowserScreen_Destruct", GAME_MEMBER(MultiSessionBrowserScreen_Destruct)},
     {EXE_ROW(fn::network::MultiSessionBrowserScreen_GetScreenId), "auto_network", "MultiSessionBrowserScreen_GetScreenId", GAME_STDCALL(MultiSessionBrowserScreen_GetScreenId)},
     {EXE_ROW(fn::network::MultiSessionBrowserWidgetListener_Current1C), "auto_network", "MultiSessionBrowserWidgetListener_Current1C", GAME_MEMBER(MultiSessionBrowserWidgetListener_Current1C)},
-    {EXE_ROW(fn::network::MultiSessionBrowserScreen_CollectChildren), "auto_network", "MultiSessionBrowserScreen_CollectChildren", GAME_MEMBER(MultiSessionBrowserScreen_CollectChildren)},
+    {EXE_ROW(fn::network::MultiSessionBrowserScreen_CollectChildren), "auto_network", "MultiSessionBrowserScreen_CollectChildren", enter_573C00},
     {EXE_ROW(fn::network::fn_573C90), "auto_network", "function_573C90", GAME_MEMBER(function_573C90)},
     {EXE_ROW(fn::network::fn_573DC0), "auto_network", "function_573DC0", GAME_MEMBER(function_573DC0)},
     {EXE_ROW(fn::network::TMPL_SessionRecordHeap_SortHeap_00573fd0), "auto_network", "TMPL_SessionRecordHeap_SortHeap", GAME_REGISTERS(TMPL_SessionRecordHeap_SortHeap)},

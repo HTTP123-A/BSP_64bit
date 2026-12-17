@@ -1,6 +1,7 @@
 // xmission7f8180e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmission7f8180e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmission7f8180e {
@@ -88,18 +89,74 @@ s32 Party_FromName(s32 arg1, s32 arg2) {
 }
 
 // 811960
-void UnitHeadingCommand_SetLimitedTarget(UnitHeadingCommand* self, float desiredHeading) {
-    float result = callVirtualFloat(self->field_50.get(), 20);
-    if (-1.0f >= exe::UnitController_GetBodyAxisSpeed(self->field_50->unitController_1018)) {
-        result = exe::Math_AddWrappedAngle(result, 0x40490fdb);
-    }
-    float subtractWrappedAngle = exe::Math_SubtractWrappedAngle(result, desiredHeading);
-    if (-0.7853982f > subtractWrappedAngle) {
-        subtractWrappedAngle = -0.7853982f;
-    }
-    else if (subtractWrappedAngle > 0.7853982f) subtractWrappedAngle = 0.7853982f;
-    self->field_44 = exe::Math_SubtractWrappedAngle(result, subtractWrappedAngle);
-    self->field_4C = 1;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_811960(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    push(c, ecx);
+    push(c, esi);
+    esi = ecx;
+    ecx = memory<u32>(esi + 0x50);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x50);
+    enter(c, esp, edx, game::exe::fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget + 0xE);
+    memory<float>(esp + 4) = float(fpu.pop());
+    eax = memory<u32>(esi + 0x50);
+    ecx = memory<u32>(eax + 0x1018);
+    enter(c, esp, game::exe::fn::body::axisSpeed, game::exe::fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget + 0x20);  // UnitController_GetBodyAxisSpeed
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A260));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
+     fpu.drop();
+    if (carry) goto at8119A9;
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A264));
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0xC));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::addWrappedAngle, game::exe::fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget + 0x45);  // Math_AddWrappedAngle
+    memory<float>(esp + 4) = float(fpu.pop());
+at8119A9:
+    fpu.push(memory<float>(esp + 0xC));
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0xC));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::turnBetween, game::exe::fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget + 0x60);  // Math_SubtractWrappedAngle
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0xC));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D09448));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at8119DE;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D09440); x0 = {}; x0.u[0] = bits; }
+     fpu.drop();
+    goto at8119FC;
+at8119DE:
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CEDCD0));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at8119F6;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CEB5A8); x0 = {}; x0.u[0] = bits; }
+    goto at8119FC;
+at8119F6:
+    { const u32 bits = memory<u32>(esp + 0xC); x0 = {}; x0.u[0] = bits; }
+at8119FC:
+    memory<u32>(esp + 0xC) = x0.u[0];
+    fpu.push(memory<float>(esp + 0xC));
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0xC));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, game::exe::fn::math::turnBetween, game::exe::fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget + 0xB9);  // Math_SubtractWrappedAngle
+    memory<float>(esi + 0x44) = float(fpu.pop());
+    memory<u8>(esi + 0x4C) = u8(1);
+    esi = pop(c);
+    ecx = pop(c);
+    c.esp = esp + 8; return;
 }
 
 // 815520
@@ -348,7 +405,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::RaceRecord_ScalarDelete), "auto_mission", "RaceRecord_ScalarDelete", GAME_MEMBER(RaceRecord_ScalarDelete)},
     {EXE_ROW(fn::entity::areHostile), "auto_mission", "Party_RelativeTo", GAME_REGISTERS(Party_RelativeTo)},
     {EXE_ROW(fn::mission::Party_FromName), "auto_mission", "Party_FromName", GAME_STDCALL(Party_FromName)},
-    {EXE_ROW(fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget), "auto_mission", "UnitHeadingCommand_SetLimitedTarget", GAME_MEMBER(UnitHeadingCommand_SetLimitedTarget)},
+    {EXE_ROW(fn::ai::BSP_UnitHeadingCommand_SetLimitedTarget), "auto_mission", "UnitHeadingCommand_SetLimitedTarget", enter_811960},
     {EXE_ROW(fn::ships::BSP_HelmCommand_WriteThrustAndTurn), "auto_mission", "HelmCommand_WriteThrustAndTurn", GAME_MEMBER(HelmCommand_WriteThrustAndTurn)},
     {EXE_ROW(fn::other::BSP_SupportSite_CanSupplyClass), "auto_mission", "SupportSite_CanSupplyClass", GAME_MEMBER(SupportSite_CanSupplyClass)},
     {EXE_ROW(fn::script::BSP_MissionClock_ResetState), "auto_mission", "MissionClock_ResetState", GAME_STDCALL(MissionClock_ResetState)},
@@ -356,7 +413,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::mission::Game_RunFixedSimulationSteps), "auto_mission", "Game_RunFixedSimulationSteps", GAME_STDCALL(Game_RunFixedSimulationSteps)},
 };
 extern "C" const x32::Fn k3a_00815520 = GAME_MEMBER(HelmCommand_WriteThrustAndTurn); extern "C" void k3_00815520(x32::Cpu& c) { k3a_00815520(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00811960 = GAME_MEMBER(UnitHeadingCommand_SetLimitedTarget); extern "C" void k3_00811960(x32::Cpu& c) { k3a_00811960(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00811960 = enter_811960; extern "C" void k3_00811960(x32::Cpu& c) { k3a_00811960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00874D00 = GAME_MEMBER(Game_RunExtraFixedStep); extern "C" void k3_00874D00(x32::Cpu& c) { k3a_00874D00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00803510 = GAME_REGISTERS(Party_RelativeTo); extern "C" void k3_00803510(x32::Cpu& c) { k3a_00803510(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00874640 = GAME_STDCALL(MissionClock_ResetState); extern "C" void k3_00874640(x32::Cpu& c) { k3a_00874640(c); }   // K3 direct target

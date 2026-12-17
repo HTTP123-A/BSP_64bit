@@ -1,0 +1,9 @@
+// BF02C0
+float StreamWrapper_ReadFloatAndAccount(StreamWrapper* self, s32* remaining) {
+    Object_9 local{};
+    local.field_4 = callVirtualFloat(self->field_0.get(), 17, {&local});
+    const float x_4 = local.field_4;
+    *remaining -= local.field_0;
+    return x_4;
+}
+

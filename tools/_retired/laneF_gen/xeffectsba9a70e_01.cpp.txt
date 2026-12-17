@@ -1,0 +1,129 @@
+// BAD6F0
+// to polish: block left with break
+Node* NativeTracer_Construct(Node* self, TaggedLeaf* taggedLeaf, u32, s32 arg3, s32 arg4, Object_13* object) {
+    String string{};
+    string.construct(pointer<char>(kText_SkinedWaterTracer));
+    exe::GeneratedModel_Construct(self, &string);
+    string.destroy();
+    auto* object2 = &self->field_194;
+    self->vtable = kTable_Node;
+    self->field_190.address = 0;
+    object2->field_0 = 0;
+    object2->field_4 = 0;
+    object2->field_8 = 0;
+    self->field_1A0 = 0;
+    self->field_1A4 = 0;
+    self->field_1A8 = 0;
+    self->field_1F4 = 0.8f;
+    self->field_1E0 = 4.0f;
+    self->field_1EC = 0.16666667f;
+    self->field_1E4 = 1.5f;
+    self->taggedLeaf_244.address = addressOf(taggedLeaf);
+    self->field_1F0 = 0.066f;
+    self->field_1E8 = 0.14f;
+    self->field_200 = 1;
+    self->field_201 = 0;
+    self->field_202 = 0;
+    self->node_254.address = 0;
+    self->field_790 = 0;
+    self->field_794 = 0;
+    self->field_788 = 0;
+    self->field_78C = 0;
+    self->field_204 = 0.0f;
+    self->field_1F8 = 0;
+    self->field_1DC = 1.0f;
+    self->field_214 = 0.0f;
+    self->field_1D8 = 1e+01f;
+    self->field_1AC = 0;
+    self->field_1B8 = 0;
+    self->field_1B4 = 0.0f;
+    self->field_18C = object->field_8;
+    self->field_1FC = 1.0f;
+    self->field_224 = 0.0f;
+    self->field_228 = 0.0f;
+    self->field_22C = 0.0f;
+    self->field_1C0 = 1;
+    self->field_248.address = 0;
+    auto* child_190 = self->field_190.get();
+    if (child_190 != object) {
+        self->field_190.address = addressOf(object);
+        hold(object);
+        if (child_190 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_190->field_4}) == 0) callVirtual(child_190, 0);
+    }
+    exe::NativeTracerPoints_Resize(object2, self->field_190->field_10);
+    auto* allocateRawSlot = exe::Material_AllocateRawSlot();
+    string.length = addressOf(allocateRawSlot);
+    Material* constructWithEffect{};
+    if (!allocateRawSlot) {
+        constructWithEffect = nullptr;
+    }
+    else {
+        constructWithEffect = exe::Material_ConstructWithEffect(allocateRawSlot, object->field_14);
+    }
+    void* p{};
+    do {
+        self->material_1BC.address = addressOf(constructWithEffect);
+        exe::Material_SetParameterOwner(constructWithEffect, self, 0);
+        exe::Material_SetTextureSlot(self->material_1BC, 0, arg3);
+        exe::Material_SetTextureSlot(self->material_1BC, 1, arg4);
+        auto* name = exe::Effect_GetName(self->material_1BC->shader);
+        const s32 value_4 = name->field_4;
+        if (value_4 != 0) {
+            const s32 strstr = exe::strstr(value_4, kText_static);
+            if (strstr != 0 && strstr - name->field_4 != -1) {
+                exe::NativeString_Assign(&string, kText_cParams0);
+                p = &self->field_258;
+                break;
+            }
+        }
+        exe::NativeString_Assign(&string, kText_BoneData0);
+        self->field_788 = exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, &self->field_288, 40);
+        string.destroy();
+        exe::NativeString_Assign(&string, kText_BoneData1);
+        self->field_78C = exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, &self->field_508, 40);
+        string.destroy();
+        exe::NativeString_Assign(&string, kText_cZScale0);
+        exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, &self->field_268, 1);
+        string.destroy();
+        exe::NativeString_Assign(&string, kText_cZScale1);
+        p = &self->field_278;
+    } while (false);
+    exe::Material_RegisterFloat4ArrayParameter(self->material_1BC, &string, p, 1);
+    string.destroy();
+    auto* allocationContextEntry = exe::MeshObject_AllocationContextEntry();
+    Geometry* construct{};
+    if (!allocationContextEntry) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::MeshObject_Construct(allocationContextEntry);
+    }
+    auto* vertexStream = exe::Geometry_GetVertexStream(object->geometry_C, 0);
+    const s32 value_30 = object->field_30;
+    auto* global_F8D394 = g_F8D394.get();
+    s32* p2 = pointer<s32>(*global_F8D394 + 92);
+    const s32 result = callVirtual<s32>(vertexStream, 9);
+    auto* result2 = call<Object_11*>(u32(*p2), global_F8D394, {value_30, 1, result});
+    self->field_248.address = addressOf(result2);
+    exe::Geometry_SetVertexStream(construct, 0, result2);
+    exe::Geometry_SetIndexStream(construct, object->geometry_C->field_60);
+    auto* create = exe::DrawSection_Create();
+    create->primitiveType = 4;
+    create->threshold = 0;
+    create->adoptedSubstreams = object->field_30;
+    create->actualFileTypeIds0109db58 = 0;
+    create->depth = object->field_34;
+    exe::DrawSection_RebuildVertexLayout(create, construct);
+    exe::DrawSection_SetMaterial(create, self->material_1BC);
+    exe::Geometry_AppendDrawSection(construct, create);
+    letGo(create);
+    exe::GeneratedModel_SetGeometry(self, 0, construct, -1.0f, -1.0f);
+    const s32 dword0014 = exe::TaggedLeaf_ReadDword0014(taggedLeaf);
+    exe::Node_PropagateRootRegistration(self, dword0014, dword0014);
+    exe::GeneratedModel_SetLocalBounds(self, &object->field_38);
+    if (construct && call<s32>(imported(kImport_InterlockedDecrement), 0, {&construct->field_4}) == 0) callVirtual(construct, 0);
+    self->field_250 = 0;
+    self->field_24C = 1;
+    return self;
+}
+

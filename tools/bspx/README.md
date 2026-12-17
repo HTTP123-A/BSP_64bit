@@ -88,7 +88,7 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 | `farm judge\|run ...`, `farm part JOB` | autocpp `farmjudge.sh`, `farmrun.sh`, `farmpart.py` |
 | `farm caps` | per-host caps of the private hosts.json against the hard caps (exit 1 when over) |
 | `farm replay` | stub |
-| `lift image\|all\|more\|fns\|missed\|list\|survey [args]` | `tools/lifter`: `patches/image.py`, `gen_all.py out/gen` (NP = `--threads`), `gen_more.py`, `gen_fns.py`, `find_missed.py`, `x32lift.py`, `survey.py`. `lift` alone lists them. |
+| `lift image\|all\|more\|fns\|missed\|list\|survey [args]` | `tools/lifter`: `patches/image.py`, `gen_all.py out/gen` (NP = `--threads`; X32LIFT_BF7420=ftol2 as `tools/build/core_c.py`, so the files equal the build's), `gen_more.py`, `gen_fns.py`, `find_missed.py`, `x32lift.py`, `survey.py`. `lift` alone lists them. Checked 17/12: image, all (302 files), more (g_900.cpp) and fns byte-equal to the build tree's `out/gen`. |
 | `run -- COMMAND ...` | any command under `--mem-gb` / `--priority` with a log (not guarded) |
 | `model list`, `model make\|install NAME [args]`, `model tool ARGS` | `tools_mmod\make_*.ps1`, `install_*.ps1`, `mmodtool.exe` |
 | `assets check\|place\|sync\|adopt\|scan` | `tools\build\assets.py` |
@@ -136,6 +136,10 @@ On Linux, `bspx farm status|put|wait|cancel|fill|front` runs the unchanged `farm
 - **On any other Linux host**, it needs `farm.py` + `farm.json` (in `BSPX_FARM_DIR` or `$BSPX_MOD/tools/farm`) and an ssh key to the
   queue host. It never replaces the farm programs or restarts farmd from Linux, unless `BSPX_FARM_PUSH=1`.
 - `BSPX_FARM_REMOTE=1` forces plain ssh, even on the queue host.
+- Files already on the queue host: write them `big:~/PATH` (or an absolute path). ctl.py works in `~/bsp_ci/farm`, so a bare
+  `big:bsp_ci/...` is not found there.
+- Tested for real 17/12 on the queue host: a 39-row fault-sim job (trap judge of g_laneF15, 8 pieces of 5 rows) put + wait with
+  `--on a40,big` (ran on big) and `--on a40` (ran on the A40): both gave the same 39 verdicts and case counts as the sweep.
 
 Thread caps per host are enforced by farmd from `hosts.json` (a40 100, win4060 6 threads / 8 GB). `bspx farm caps` checks that file
 against the hard caps. `farm put` refuses `--cores` above a host's cap, and refuses any put while `hosts.json` is over the caps.

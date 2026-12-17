@@ -1,6 +1,7 @@
 // xsceneb80c70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xsceneb80c70e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xsceneb80c70e {
@@ -148,32 +149,100 @@ void function_B82DD0() {
 }
 
 // B82E90
-void SceneRegistry_DestroyStorage(SceneRegistry* self) {
-    auto* child_14 = self->field_14.get();
-    if (child_14) exe::free_BF65AC(child_14);
-    self->field_14.address = 0;
-    self->field_18 = 0;
-    self->field_1C = 0;
-    exe::SceneRegistry_DestroyList(&self->sceneRegistry_4);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_B82E90(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    esi = ecx;
+    eax = memory<u32>(esi + 0x14);
+    if (eax == 0) goto atB82EA3;
+    word8 = eax;
+    enter(c, entry - 8, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::SceneRegistry_DestroyStorage + 0x10);  // _free
+atB82EA3:
+    memory<u32>(esi + 0x14) = 0;
+    memory<u32>(esi + 0x18) = 0;
+    memory<u32>(esi + 0x1C) = 0;
+    ecx = esi + 4;
+    esi = word4;
+    { leaveTo(c, entry, game::exe::fn::other::BSP_SceneRegistry_DestroyList); return; }  // SceneRegistry_DestroyList
 }
 
+
 // B82ED0
-void SceneResource_Destroy(SceneResource* self) {
-    self->onZero = kTable_SceneResource;
-    auto* child_10 = self->field_10.get();
-    if (child_10) {
-        letGo(child_10);
-        self->field_10.address = 0;
-    }
-    const s32 value_10 = self->field_18.field_10;
-    if (value_10 != 0) exe::free_BF65AC(value_10);
-    self->field_18.field_10 = 0;
-    self->field_18.field_14.address = 0;
-    self->field_18.field_18 = 0;
-    exe::SceneRegistry_DestroyList(&self->field_18);
-    self->field_8.destroy();
-    exe::RefCounted_DestroyBase(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_B82ED0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::files::BSP_SceneResource_DestroyEHBoundary;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    word14 = ebx;
+    word18 = esi;
+    esi = ecx;
+    word1C = edi;
+    word10 = esi;
+    memory<u32>(esi) = game::exe::var::rdata::rdata_D63168;
+    edi = memory<u32>(esi + 0x10);
+    ebx = 0;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    word4 = 2;
+    if (zero) goto atB82F1F;
+    eax = edi + 4;
+    word20 = eax;
+    enter(c, entry - 0x20, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::scene::SceneResource_Destroy + 0x40);
+    if (eax != 0) goto atB82F1C;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x1C, eax, game::exe::fn::scene::SceneResource_Destroy + 0x4C);
+atB82F1C:
+    memory<u32>(esi + 0x10) = ebx;
+atB82F1F:
+    eax = memory<u32>(esi + 0x28);
+    if (eax == ebx) goto atB82F2F;
+    word20 = eax;
+    enter(c, entry - 0x20, game::exe::fn::ship::deleteSlot, game::exe::fn::scene::SceneResource_Destroy + 0x5C);  // _free
+atB82F2F:
+    ecx = esi + 0x18;
+    memory<u32>(esi + 0x28) = ebx;
+    memory<u32>(esi + 0x2C) = ebx;
+    memory<u32>(esi + 0x30) = ebx;
+    enter(c, entry - 0x1C, game::exe::fn::other::BSP_SceneRegistry_DestroyList, game::exe::fn::scene::SceneResource_Destroy + 0x70);  // SceneRegistry_DestroyList
+    eax = memory<u32>(esi + 0xC);
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(u8(ebx));
+    if (zero) goto atB82F61;
+    ecx = memory<u32>(esi + 8);
+    word20 = 1;
+    ecx += 1;
+    word24 = ecx;
+    word28 = eax;
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::scene::SceneResource_Destroy + 0x8A);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::scene::SceneResource_Destroy + 0x91);  // SizedStoragePool_ReturnBlock
+atB82F61:
+    ecx = esi;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x1C, game::exe::fn::counted::end, game::exe::fn::scene::SceneResource_Destroy + 0xA0);  // RefCounted_DestroyBase_00bd30f0
+    ecx = wordC;
+    edi = word1C;
+    esi = word18;
+    ebx = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
+
 
 // B83220
 // to polish: 2 places without a name
@@ -378,8 +447,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_SceneRegistry_EqualRange), "auto_scene", "SceneRegistry_EqualRange", GAME_MEMBER(SceneRegistry_EqualRange)},
     {EXE_ROW(fn::other::BSP_SceneRegistry_EraseListEntry), "auto_scene", "SceneRegistry_EraseListEntry", GAME_MEMBER(SceneRegistry_EraseListEntry)},
     {EXE_ROW(fn::scene::fn_B82DD0), "auto_scene", "function_B82DD0", GAME_STDCALL(function_B82DD0)},
-    {EXE_ROW(fn::scene::SceneRegistry_DestroyStorage), "auto_scene", "SceneRegistry_DestroyStorage", GAME_MEMBER(SceneRegistry_DestroyStorage)},
-    {EXE_ROW(fn::scene::SceneResource_Destroy), "auto_scene", "SceneResource_Destroy", GAME_MEMBER(SceneResource_Destroy)},
+    {EXE_ROW(fn::scene::SceneRegistry_DestroyStorage), "auto_scene", "SceneRegistry_DestroyStorage", enter_B82E90},
+    {EXE_ROW(fn::scene::SceneResource_Destroy), "auto_scene", "SceneResource_Destroy", enter_B82ED0},
     {EXE_ROW(fn::other::BSP_SceneRegistry_ConstructIteratorVector), "auto_scene", "SceneRegistry_ConstructIteratorVector", GAME_MEMBER(SceneRegistry_ConstructIteratorVector)},
     {EXE_ROW(fn::other::BSP_SceneRegistry_ResizeBucketBoundaries), "auto_scene", "SceneRegistry_ResizeBucketBoundaries", GAME_MEMBER(SceneRegistry_ResizeBucketBoundaries)},
     {EXE_ROW(fn::other::BSP_SceneRegistry_AssignBucketBoundaries), "auto_scene", "SceneRegistry_AssignBucketBoundaries", GAME_MEMBER(SceneRegistry_AssignBucketBoundaries)},

@@ -69,13 +69,14 @@ void boxOfNode(const Node* node, Vec3* low, Vec3* high) {
     *low = node->box.low;
     *high = node->box.high;
 }
-Node* startNode(Node* node) {                                             // the box is empty, no parts, in no list
-    const u32 table = *reinterpret_cast<u32*>(node);
-    std::memset(static_cast<void*>(node), 0, offsetof(Node, parts));
-    auto* words = reinterpret_cast<u32*>(node);
-    words[0] = table;
+Node* startNode(Node* node) {                                             // the box is empty, no parts, in no list (4E6480)
+    auto* words = reinterpret_cast<u32*>(node);                           // only the words the exe writes: +8, +3C and the matrices stay as they are
     words[1] = ~0u;
-    for (int link : {5, 8, 11, 14}) words[link] = addressOf(node);        // four places in the tree of the battle
+    for (int list : {3, 6, 9, 12}) {                                      // four places in the tree of the battle: 0, 0, itself
+        words[list] = words[list + 1] = 0;
+        words[list + 2] = addressOf(node);
+    }
+    words[16] = words[17] = words[18] = words[19] = 0;                    // +40 .. +4C
     node->partCount = 0;
     setRef(node->cells.items, allocateArray<u32>(2));
     node->cells.count = node->isFarOut = 0;

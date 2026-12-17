@@ -1,0 +1,20 @@
+// B695E0
+void function_B695E0(String* self, s32 extra, String* string, s32 arg2, char* to, s32 arg4) {
+    String& string3 = argumentObject<String>(2);
+    string->assign(*self);
+    String string2{};
+    string2.length = 0;
+    string2.characters.address = 0;
+    auto* characters = string3.characters.get();
+    if (&string2 != &string3) {
+        exe::NativeString_Resize(&string2, string3.length, 1);
+        if (string3.length != 0) std::memcpy(string2.characters.get(), characters, u32(string2.length));
+    }
+    exe::function_B69420(self, 0, extra - s32(addressOf(self)) >> 3, string2.length, string2.characters);
+    if (characters) {
+        char* p = pointer<char>(string3.length + 1);
+        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+    }
+}
+

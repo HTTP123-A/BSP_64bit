@@ -1,6 +1,7 @@
 // xnetwork561660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xnetwork561660e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xnetwork561660e {
@@ -234,28 +235,102 @@ LeaderboardRow* LeaderboardRow_CopyConstruct(LeaderboardRow* self, Object_11* ob
 }
 
 // 5625A0
-LeaderboardRow* LeaderboardRow_Assign(LeaderboardRow* self, Object_12* from) {
-    auto* string = as<String>(advance(from, 4));
-    auto* string2 = &self->field_4;
-    self->field_0 = from->field_0;
-    string2->assign(*string);
-    auto* string3 = &from->field_C;
-    auto* string4 = &self->field_C;
-    string4->assign(*string3);
-    auto* string5 = &from->field_14;
-    auto* string6 = &self->field_14;
-    string6->assign(*string5);
-    self->field_1C = from->field_1C;
-    self->field_20 = from->field_20;
-    self->field_24 = from->field_24;
-    self->field_28 = from->field_28;
-    self->field_2C = from->field_2C;
-    self->field_30 = from->field_30;
-    self->field_34 = from->field_34;
-    self->field_38 = from->field_38;
-    self->field_3C = from->field_3C;
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_5625A0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    word10 = edi;
+    edi = arg1;
+    eax = memory<u32>(edi);
+    esi = ecx;
+    ebx = edi + 4;
+    ebp = esi + 4;
+    { const u32 left = ebp, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi) = eax;
+    if (zero) goto at5625DD;
+    ecx = memory<u32>(ebx);
+    word14 = 1;
+    word18 = ecx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_LeaderboardRow_Assign + 0x24);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto at5625DD;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(ebx + 4);
+    ecx = memory<u32>(ebp + 4);
+    word14 = edx;
+    word18 = eax;
+    word1C = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_LeaderboardRow_Assign + 0x3A);  // _memcpy
+at5625DD:
+    ebx = edi + 0xC;
+    ebp = esi + 0xC;
+    if (ebp == ebx) goto at56260C;
+    edx = memory<u32>(ebx);
+    word14 = 1;
+    word18 = edx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_LeaderboardRow_Assign + 0x53);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto at56260C;
+    eax = memory<u32>(ebp);
+    ecx = memory<u32>(ebx + 4);
+    edx = memory<u32>(ebp + 4);
+    word14 = eax;
+    word18 = ecx;
+    word1C = edx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_LeaderboardRow_Assign + 0x69);  // _memcpy
+at56260C:
+    ebx = edi + 0x14;
+    ebp = esi + 0x14;
+    if (ebp == ebx) goto at56263B;
+    eax = memory<u32>(ebx);
+    word14 = 1;
+    word18 = eax;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_LeaderboardRow_Assign + 0x82);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto at56263B;
+    ecx = memory<u32>(ebp);
+    edx = memory<u32>(ebx + 4);
+    eax = memory<u32>(ebp + 4);
+    word14 = ecx;
+    word18 = edx;
+    word1C = eax;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_LeaderboardRow_Assign + 0x98);  // _memcpy
+at56263B:
+    ecx = memory<u32>(edi + 0x1C);
+    memory<u32>(esi + 0x1C) = ecx;
+    edx = memory<u32>(edi + 0x20);
+    memory<u32>(esi + 0x20) = edx;
+    eax = memory<u32>(edi + 0x24);
+    memory<u32>(esi + 0x24) = eax;
+    ecx = memory<u32>(edi + 0x28);
+    memory<u32>(esi + 0x28) = ecx;
+    edx = memory<u32>(edi + 0x2C);
+    memory<u32>(esi + 0x2C) = edx;
+    eax = memory<u32>(edi + 0x30);
+    memory<u32>(esi + 0x30) = eax;
+    ecx = memory<u32>(edi + 0x34);
+    memory<u32>(esi + 0x34) = ecx;
+    edx = memory<u32>(edi + 0x38);
+    memory<u32>(esi + 0x38) = edx;
+    eax = memory<u32>(edi + 0x3C);
+    edi = word10;
+    memory<u32>(esi + 0x3C) = eax;
+    eax = esi;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
 }
+
+// 5625A0 typed name kept for callers in this unit
+LeaderboardRow* LeaderboardRow_Assign(LeaderboardRow* self, Object_12* from) { return callVia<LeaderboardRow*>(enter_5625A0, ::game::exe::fn::other::BSP_LeaderboardRow_Assign, self, {from}); }   // lane F 17.12: forwards to the plain form at 5625A0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // 562750
 // to polish: 4 places without a name
@@ -335,7 +410,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_LeaderboardsScreen_RefreshFilterLabel), "auto_network", "LeaderboardsScreen_RefreshFilterLabel", GAME_MEMBER(LeaderboardsScreen_RefreshFilterLabel)},
     {EXE_ROW(fn::network::LeaderboardsScreen_OnListboxSelectionChanged), "auto_network", "LeaderboardsScreen_OnListboxSelectionChanged", GAME_MEMBER(LeaderboardsScreen_OnListboxSelectionChanged)},
     {EXE_ROW(fn::other::BSP_LeaderboardRow_CopyConstruct), "auto_network", "LeaderboardRow_CopyConstruct", GAME_MEMBER(LeaderboardRow_CopyConstruct)},
-    {EXE_ROW(fn::other::BSP_LeaderboardRow_Assign), "auto_network", "LeaderboardRow_Assign", GAME_MEMBER(LeaderboardRow_Assign)},
+    {EXE_ROW(fn::other::BSP_LeaderboardRow_Assign), "auto_network", "LeaderboardRow_Assign", enter_5625A0},
     {EXE_ROW(fn::network::LeaderboardsScreen_Enter), "auto_network", "LeaderboardsScreen_Enter", GAME_MEMBER(LeaderboardsScreen_Enter)},
     {EXE_ROW(fn::network::fn_562BA0), "auto_network", "function_562BA0", GAME_STDCALL(function_562BA0)},
     {EXE_ROW(fn::network::fn_562C10), "auto_network", "function_562C10", GAME_CDECL(function_562C10)},
@@ -346,7 +421,7 @@ extern "C" const x32::Fn k3a_00561860 = GAME_MEMBER(LeaderboardsScreen_MoveSelec
 extern "C" const x32::Fn k3a_00561AD0 = GAME_MEMBER(LeaderboardsScreen_SyncSelection); extern "C" void k3_00561AD0(x32::Cpu& c) { k3a_00561AD0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00561BE0 = GAME_MEMBER(LeaderboardsScreen_RefreshFilterLabel); extern "C" void k3_00561BE0(x32::Cpu& c) { k3a_00561BE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00562490 = GAME_MEMBER(LeaderboardRow_CopyConstruct); extern "C" void k3_00562490(x32::Cpu& c) { k3a_00562490(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005625A0 = GAME_MEMBER(LeaderboardRow_Assign); extern "C" void k3_005625A0(x32::Cpu& c) { k3a_005625A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005625A0 = enter_5625A0; extern "C" void k3_005625A0(x32::Cpu& c) { k3a_005625A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00562BA0 = GAME_STDCALL(function_562BA0); extern "C" void k3_00562BA0(x32::Cpu& c) { k3a_00562BA0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00562C10 = GAME_CDECL(function_562C10); extern "C" void k3_00562C10(x32::Cpu& c) { k3a_00562C10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00562C50 = GAME_CDECL(function_562C50); extern "C" void k3_00562C50(x32::Cpu& c) { k3a_00562C50(c); }   // K3 direct target

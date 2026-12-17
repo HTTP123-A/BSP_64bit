@@ -67,7 +67,7 @@ void Scoring::addUsage(u32 player, Unit* unit, float seconds) {
 }
 void Scoring::recordDropInterval(u32 player, Unit* unit, float seconds) {
     struct Order { bool operator()(const UnitTime& a, const UnitTime& b) const { return a.unit < b.unit; } };
-    if (isPlayer(player)) records[player].dropIntervals.insert({unit->number, 0, static_cast<float>(static_cast<s32>(seconds))}, Order());    // the first one stays
+    if (isPlayer(player)) records[player].dropIntervals.insertEqual({unit->number, 0, static_cast<float>(static_cast<s32>(seconds))}, Order());    // a multiset (insert 90D9D0): every drop is kept
 }
 void Scoring::grantSupportAward(u32 player) {
     const OwnedString award("GA_AE");

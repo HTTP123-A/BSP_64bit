@@ -83,13 +83,13 @@ Holder* endHolder(Holder* h, u32 alsoFree) {
 }
 
 // ---- who waits
-QueuedSquadron* findQueued(const AirBase* base, const Squadron* squadron) {
-    for (QueuedSquadron& one : base->landingQueue) if (one.squadron.get() == squadron) return &one;
-    return nullptr;
+QueuedSquadron* findQueued(const AirBase* base, const Squadron* squadron) {   // with != as the exe (6BEFC9, 6BF0AC)
+    return base->landingQueue.findWalking([squadron](const QueuedSquadron& one) { return one.squadron.get() == squadron; });
 }
 s32 placeInQueue(const AirBase* base, const Plane* plane) {
+    const Squadron* squadron = plane->squadron.get();                     // read before the lock (6BEF75)
     Guard guard(base->queueLock.get());
-    const QueuedSquadron* one = findQueued(base, plane->squadron.get());
+    const QueuedSquadron* one = findQueued(base, squadron);
     return one ? one->place : -1;
 }
 bool isQueued(const AirBase* base, const Squadron* squadron) {
@@ -99,7 +99,7 @@ bool isQueued(const AirBase* base, const Squadron* squadron) {
 Array<QueuedSquadron>& queueBehind(void* watcher) { return at<Array<QueuedSquadron>>(watcher, 0x14); }
 void joinQueue(void* watcher, const QueuedSquadron* one) {
     watch(one->squadron.get(), watcher);
-    queueBehind(watcher).append(*one);
+    queueBehind(watcher).append(*one, Array<QueuedSquadron>::Growth::kTwicePlusTwo);   // 6BF739
 }
 QueuedSquadron* leaveQueue(void* watcher, QueuedSquadron* one) {             // the last one takes its place
     unwatch(one->squadron.get(), watcher);

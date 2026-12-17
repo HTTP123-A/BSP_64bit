@@ -1,0 +1,40 @@
+// BBA090
+void MsarProvider_ReadHeader(MsarProvider* self, Object_18* object) {
+    callVirtual(self->stream_14.get(), 7, {0, 0, 0});
+    Object_19 local{};
+    callVirtual(self->stream_14.get(), 9, {&local, 16, 0});
+    Object_20* object2 = nullptr;
+    bool leave = false;
+    do {
+        if (at<u8>(&local, s32(addressOf(object2))) != s8(object2->field_D643BC)) {
+            leave = true;
+            break;
+        }
+        object2 = advance(object2, 1);
+    } while (s32(addressOf(object2)) < 4);
+    const bool yes = !leave;
+    const s32 value_6 = local.field_6;
+    object->field_0 = yes;
+    const u32 value_A = local.field_A;
+    const u32 value_9 = local.field_9;
+    const s32 value = ((local.field_7 * 256 + value_6) * 256 + local.field_5) * 256 + local.field_4;
+    const u32 value_B = local.field_B;
+    const u32 value_E = local.field_E;
+    object->field_4 = value;
+    const u32 value_8 = local.field_8;
+    const s32 value2 = ((value_B * 256 + value_A) * 256 + value_9) * 256 + value_8;
+    object->field_8 = value2;
+    const u32 value_C = local.field_C;
+    const s32 value3 = ((local.field_F * 256 + s32(value_E)) * 256 + local.field_D) * 256 + s32(value_C);
+    object->field_C = value3;
+    const u32 value4 = table_1090500[s32(value_8 ^ 0x73u)] ^ 0x617469u;
+    const u32 value5 = (value4 >> 8) ^ table_1090500[s32(u8(value4) ^ value_9)];
+    const u32 value6 = (value5 >> 8) ^ table_1090500[s32(u8(value5) ^ value_A)];
+    const u32 value7 = (value6 >> 8) ^ table_1090500[s32(u8(value6) ^ value_B)];
+    const u32 value8 = (value7 >> 8) ^ table_1090500[s32(u8(value7) ^ value_C)];
+    const u32 value9 = (value8 >> 8) ^ table_1090500[s32(u8(value8) ^ local.field_D)];
+    const u32 value10 = (value9 >> 8) ^ table_1090500[s32(u8(value9) ^ local.field_E)];
+    const s32 value11 = ~s32((value10 >> 8) ^ table_1090500[s32(u8(value10) ^ local.field_F)]);
+    object->field_10 = value11;
+}
+

@@ -1,0 +1,20 @@
+// CE0A20
+s32 function_CE0A20() {
+    return exe::GuiWidgetPool_Destroy(game::exe::var::data::guiWidgetPool);
+}
+
+// CE0A30
+s32 function_CE0A30() {
+    return exe::GuiButtonPool_Destroy(game::exe::var::data::allocateButton);
+}
+
+// CE0A50
+s32 function_CE0A50() {
+    return exe::GuiMoviePool_Destroy(game::exe::var::data::data_F8BD4C);
+}
+
+// CE0A70
+s32 function_CE0A70() {
+    return exe::GuiIconPool_Destroy(game::exe::var::data::guiIconPool);
+}
+

@@ -1,6 +1,7 @@
 // xai9ddcc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xai9ddcc0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xai9ddcc0e {
@@ -1160,253 +1161,578 @@ u8 ShipAi_RequestPathPlan(ShipAi* self, Vector2f* vector2f, Object_29* object, s
 }
 
 // 9E3C00
-// to polish: block left with break, long
-void ShipAiPathPlan_NextPathPoint(ShipAiPathPlan* self, Object_37* object) {
-    self->field_60 = object->field_0;
-    self->field_64 = object->field_4;
-    self->field_4C = 1.0f;
-    self->field_50 = object->field_0;
-    self->field_54 = object->field_4;
-    object->shipAiPathNode_1C.address = 0;
-    object->field_18.address = 0;
-    if (!self->first) {
-        self->value2c4 = 0;
-        object->field_8 = object->field_0;
-        object->field_C = object->field_4;
-        object->field_21 = 0;
-        object->field_20 = 0;
-        object->field_10 = object->field_0;
-        object->field_14 = object->field_4;
-        return;
-    }
-    object->field_21 = 1;
-    s32 i = self->value2c4;
-    auto* first = self->first.get();
-    ShipAiPathNode* shipAiPathNode_8{};
-    float x{};
-    ShipAiPathNode* shipAiPathNode_C{};
-    float x2{};
-    for (; i > 0; --i) {
-        do {
-            if (first->choice == 0) {
-                shipAiPathNode_8 = first->place.shipAiPathNode_8.get();
-                if (!shipAiPathNode_8) {
-                    first->choice = first->place.shipAiPathNode_C.address != 0;
-                }
-                else {
-                    shipAiPathNode_C = first->place.shipAiPathNode_C.get();
-                    if (shipAiPathNode_C) {
-                        x = first->nextPenalty + first->nextLength + shipAiPathNode_8->costBehind;
-                        x2 = first->otherPenalty + first->otherLength + shipAiPathNode_C->costBehind;
-                        if (!(x2 >= x)) {
-                            first->choice = 1;
-                            break;
-                        }
-                    }
-                    first->choice = -1;
-                }
-            }
-        } while (false);
-        auto* shipAiPathNode_C2 = first->place.shipAiPathNode_C.get();
-        if (shipAiPathNode_C2 && first->choice == 1) {
-            first = shipAiPathNode_C2;
-        }
-        else {
-            auto* shipAiPathNode_82 = first->place.shipAiPathNode_8.get();
-            first = shipAiPathNode_82 && first->choice == -1 ? shipAiPathNode_82 : nullptr;
-        }
-    }
-    ShipAiPathNode* shipAiPathNode_C3{};
-    ShipAiPathNode* shipAiPathNode_C4{};
-    do {
-        exe::ShipAiPathNode_DecideDirection(first);
-        shipAiPathNode_C3 = first->place.shipAiPathNode_C.get();
-        if (!shipAiPathNode_C3 || first->choice != 1) {
-            shipAiPathNode_C3 = first->place.shipAiPathNode_8.get();
-            if (!shipAiPathNode_C3 || first->choice != -1) {
-                shipAiPathNode_C3 = nullptr;
-                shipAiPathNode_C4 = nullptr;
-                break;
-            }
-        }
-        if (!shipAiPathNode_C3) {
-            shipAiPathNode_C4 = nullptr;
-        }
-        else {
-            exe::ShipAiPathNode_DecideDirection(shipAiPathNode_C3);
-            shipAiPathNode_C4 = shipAiPathNode_C3->place.shipAiPathNode_C.get();
-            if (!shipAiPathNode_C4 || shipAiPathNode_C3->choice != 1) {
-                shipAiPathNode_C4 = shipAiPathNode_C3->place.shipAiPathNode_8.get();
-                if (!shipAiPathNode_C4 || shipAiPathNode_C3->choice != -1) shipAiPathNode_C4 = nullptr;
-            }
-        }
-    } while (false);
-    if (!shipAiPathNode_C4) {
-        object->field_20 = 1;
-        if (!shipAiPathNode_C3) {
-            object->field_8 = object->field_0;
-            object->field_C = object->field_4;
-            object->shipAiPathNode_1C.address = addressOf(shipAiPathNode_C3);
-            return;
-        }
-        shipAiPathNode_C4 = shipAiPathNode_C3;
-    }
-    else {
-        object->field_20 = 0;
-    }
-    auto* cornerRecord = shipAiPathNode_C3->cornerRecord.get();
-    if (!cornerRecord) cornerRecord = &shipAiPathNode_C3->place;
-    Object_38 local{};
-    local.field_0 = cornerRecord->field_0;
-    local.field_4 = cornerRecord->field_4;
-    Object_39 local2{};
-    if (shipAiPathNode_C3->cornerRecord) {
-        auto* child_3C = self->field_3C.get();
-        const float turnLimitAt = exe::UnitAiOrder_TurnLimitAt(advance(child_3C, child_3C->field_B40 * 84 + 2712), &local);
-        auto* object2 = &shipAiPathNode_C3->cornerRecord->field_10;
-        local2.field_8 = turnLimitAt * object2->field_0;
-        local2.field_C = turnLimitAt * object2->field_4;
-        local.field_0 = local2.field_8 + local.field_0;
-        local.field_4 = local2.field_C + local.field_4;
-    }
-    const float x_0 = local.field_0;
-    local2.field_0 = object->field_0;
-    local2.field_4 = object->field_4;
-    auto* object3 = &shipAiPathNode_C4->place;
-    Vector2f vector2f{};
-    vector2f.field_0 = x_0 - first->place.field_0;
-    const float x_4 = local.field_4;
-    vector2f.field_4 = x_4 - first->place.field_4;
-    local2.field_8 = object3->field_0 - x_0;
-    local2.field_C = object3->field_4 - x_4;
-    const float x3 = x_0 - local2.field_0;
-    const float x4 = x_4 - local2.field_4;
-    const float x5 = x3 * x3 + x4 * x4;
-    const float x6 = !(x5 > 1e-10) ? 0.0f : std::sqrt(x5);
-    const float x7 = exe::ShipClass_GetTurnRadius(self->field_3C->shipClass_538) * 1.5f;
-    float x8 = self->field_3C->field_9C8 * 0.75f;
-    const float x_02 = vector2f.field_0;
-    const float x_42 = vector2f.field_4;
-    const float x9 = x_02 * x_02 + x_42 * x_42;
-    const float x10 = !(x9 > 1e-10) ? 0.0f : std::sqrt(x9);
-    const float x_8 = local2.field_8;
-    const float x_C = local2.field_C;
-    const float x11 = x_8 * x_8 + x_C * x_C;
-    float x12 = !(x11 > 1e-10) ? 0.0f : std::sqrt(x11);
-    float x_14{};
-    s32 value{};
-    if ((shipAiPathNode_C3->place.shipAiPathNode_8 || shipAiPathNode_C3->place.shipAiPathNode_C) && !(1.0f > x12)) {
-        const float x_03 = local.field_0;
-        object->field_20 = 0;
-        object->field_10 = x_03;
-        const float x_04 = vector2f.field_0;
-        const float x13 = -x10;
-        object->field_14 = local.field_4;
-        const float x14 = x_04 / x13;
-        local2.field_10 = x14;
-        const float x15 = vector2f.field_4 / x13;
-        local2.field_14 = x15;
-        vector2f.field_0 = x14 + local2.field_8 / x12;
-        vector2f.field_4 = x15 + local2.field_C / x12;
-        const float lengthWithCutoff = exe::Vector2f_LengthWithCutoff(&vector2f);
-        if (1e-06f > lengthWithCutoff) {
-            float x_82{};
-            if (s8(shipAiPathNode_C3->side) >= 0) {
-                vector2f.field_0 = -0.0f - local2.field_C;
-                x_82 = local2.field_8;
-            }
-            else {
-                vector2f.field_0 = local2.field_C;
-                x_82 = -0.0f - local2.field_8;
-            }
-            vector2f.field_4 = x_82;
-        }
-        else {
-            x12 = lengthWithCutoff;
-        }
-        float x_05{};
-        float x_43{};
-        do {
-            const s32 value_20 = object->field_20;
-            vector2f.field_0 /= x12;
-            vector2f.field_4 /= x12;
-            x_43 = vector2f.field_4;
-            x_05 = vector2f.field_0;
-            if (value_20 == 0) {
-                local2.field_18.centre = -local2.field_C;
-                const float centre = local2.field_18.centre;
-                const float x_83 = local2.field_8;
-                const float x16 = (local2.field_4 - shipAiPathNode_C3->place.field_4) * x_83 + (local2.field_0 - shipAiPathNode_C3->place.field_0) * centre;
-                if (-1.0f > x16 * (x_83 * x_43 + centre * x_05)) {
-                    value = 1;
-                    break;
-                }
-            }
-            value = 0;
-        } while (false);
-        vector2f.field_0 = x_05 * x7;
-        local2.field_20 = x7;
-        vector2f.field_4 = x_43 * x7;
-        local2.field_8 = local.field_0 + vector2f.field_0;
-        local2.field_C = local.field_4 + vector2f.field_4;
-        const float x_84 = local2.field_8;
-        local2.field_10 = x_84;
-        const float x_C2 = local2.field_C;
-        local2.field_14 = x_C2;
-        self->field_64 = x_C2;
-        self->field_60 = x_84;
-        self->field_4C = x7;
-        local2.field_18.centre = x_84;
-        local2.field_1C = x_C2;
-        exe::Circle2f_TangentPointPair(&local2.field_18, &local2, &local2.field_10, &vector2f);
-        if (s8(shipAiPathNode_C3->side) < 0) {
-            local2.field_10 = vector2f.field_0;
-            local2.field_14 = vector2f.field_4;
-        }
-        local2.field_8 = local2.field_10 - local2.field_0;
-        x_14 = local2.field_14;
-    }
-    else {
-        const float x_06 = local.field_0;
-        object->field_20 = 1;
-        local2.field_8 = x_06 - local2.field_0;
-        x_14 = local.field_4;
-        value = 0;
-    }
-    auto* shipAiPathNode_83 = shipAiPathNode_C3->place.shipAiPathNode_8.get();
-    local2.field_C = x_14 - local2.field_4;
-    vector2f.field_0 = local2.field_8;
-    vector2f.field_4 = local2.field_C;
-    if (!shipAiPathNode_83 && !shipAiPathNode_C3->place.shipAiPathNode_C) {
-        if (x8 > x6) x8 = x6;
-    }
-    else if (x7 > x6 || u8(value) != 0) {
-        auto* singleton = exe::AvoidZoneManager_GetSingleton(0);
-        if (!exe::AvoidZoneManager_SegmentHitPoint(singleton, self->field_38, &local2, object3, &local2.field_10)) ++self->value2c4;
-    }
-    if (object->field_20 == 0) {
-        const s32 side = shipAiPathNode_C3->side;
-        auto* shipAiPathNode = s8(side) <= 0 ? pointer<ShipAiPathNode>(u8(side) != 0) : pointer<ShipAiPathNode>(0x2);
-        object->shipAiPathNode_1C.address = addressOf(shipAiPathNode);
-        object->field_18.address = shipAiPathNode_C3->cornerRecord.address;
-    }
-    const float x_07 = vector2f.field_0;
-    const float x_44 = vector2f.field_4;
-    const float x17 = x_07 * x_07 + x_44 * x_44;
-    float x18 = !(x17 > 1e-10) ? 0.0f : std::sqrt(x17);
-    if (0.1f > x18) x18 = 0.1f;
-    if (x6 > x8) x8 = x6;
-    const float x19 = x8 / x18;
-    vector2f.field_0 = x19 * vector2f.field_0;
-    vector2f.field_4 = x19 * vector2f.field_4;
-    vector2f.field_0 += local2.field_0;
-    vector2f.field_4 += local2.field_4;
-    const float x_08 = vector2f.field_0;
-    self->field_50 = x_08;
-    const float x_45 = vector2f.field_4;
-    self->field_54 = x_45;
-    object->field_C = x_45;
-    object->field_8 = x_08;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_9E3C00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C);
+    u32 &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C);
+    u32 &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
+    u32 &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C);
+    u32 &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
+    u32 &word70 = memory<u32>(entry - 0x70), &word74 = memory<u32>(entry - 0x74);
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    word58 = ebx;
+    word5C = ebp;
+    ebp = arg1;
+    fpu.push(memory<float>(ebp));
+    ebx = 0;
+    memory<float>(ecx + 0x60) = float(fpu.pop());
+    word38 = ecx;
+    fpu.push(memory<float>(ebp + 4));
+    memory<float>(ecx + 0x64) = float(fpu.pop());
+    memory<u32>(ecx + 0x4C) = x0.u[0];
+    fpu.push(memory<float>(ebp));
+    memory<float>(ecx + 0x50) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 4));
+    memory<float>(ecx + 0x54) = float(fpu.pop());
+    memory<u32>(ebp + 0x1C) = ebx;
+    memory<u32>(ebp + 0x18) = ebx;
+    if (memory<u32>(ecx + 0x20) != ebx) goto at9E3C68;
+    memory<u32>(ecx + 0x34) = ebx;
+    fpu.push(memory<float>(ebp));
+    memory<float>(ebp + 8) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 4));
+    memory<float>(ebp + 0xC) = float(fpu.pop());
+    memory<u8>(ebp + 0x21) = u8(u8(ebx));
+    fpu.push(memory<float>(ebp));
+    memory<u8>(ebp + 0x20) = u8(u8(ebx));
+    memory<float>(ebp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 4));
+    memory<float>(ebp + 0x14) = float(fpu.pop());
+    ebp = word5C;
+    ebx = word58;
+    c.esp = entry + 8; return;
+at9E3C68:
+    memory<u8>(ebp + 0x21) = u8(1);
+    edx = memory<u32>(ecx + 0x34);
+    { const u32 left = edx, right = ebx, result = u32(left - right); zero = result == 0; less = int64_t(s32(left)) - s32(right) < 0; }
+    word60 = esi;
+    esi = memory<u32>(ecx + 0x20);
+    if (less || zero) goto at9E3D10;
+    goto at9E3C80;
+at9E3C80:
+    if (memory<u32>(esi + 4) != ebx) goto at9E3CE1;
+    ecx = memory<u32>(esi + 0x20);
+    if (ecx != ebx) goto at9E3C99;
+    eax = 0;
+    setLow(eax, (memory<u32>(esi + 0x24) != ebx) ? 1 : 0);
+    memory<u32>(esi + 4) = eax;
+    goto at9E3CE1;
+at9E3C99:
+    eax = memory<u32>(esi + 0x24);
+    if (eax != ebx) goto at9E3CA9;
+    memory<u32>(esi + 4) = 0xFFFFFFFFu;
+    goto at9E3CE1;
+at9E3CA9:
+    fpu.push(memory<float>(esi + 0x4C));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x34));
+    fpu[0] = fpu.add(fpu[0], memory<float>(ecx + 0x3C));
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    fpu.push(memory<float>(esi + 0x50));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x38));
+    fpu[0] = fpu.add(fpu[0], memory<float>(eax + 0x3C));
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
+     fpu.drop();
+    if (carry) goto at9E3CDA;
+    memory<u32>(esi + 4) = 0xFFFFFFFFu;
+    goto at9E3CE1;
+at9E3CDA:
+    memory<u32>(esi + 4) = 1;
+at9E3CE1:
+    eax = memory<u32>(esi + 0x24);
+    if (eax == ebx) goto at9E3CF2;
+    if (memory<u32>(esi + 4) != 1) goto at9E3CF2;
+    esi = eax;
+    goto at9E3D05;
+at9E3CF2:
+    eax = memory<u32>(esi + 0x20);
+    if (eax == ebx) goto at9E3D03;
+    if (memory<u32>(esi + 4) != 0xFFFFFFFFu) goto at9E3D03;
+    esi = eax;
+    goto at9E3D05;
+at9E3D03:
+    esi = 0;
+at9E3D05:
+    edx -= 1;
+    if (s32(edx) > s32(ebx)) goto at9E3C80;
+at9E3D10:
+    word64 = edi;
+    ecx = esi;
+    enter(c, entry - 0x64, game::exe::fn::ships::BSP_ShipAiPathNode_DecideDirection, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x118);  // ShipAiPathNode_DecideDirection
+    edi = memory<u32>(esi + 0x24);
+    if (edi == ebx) goto at9E3D25;
+    if (memory<u32>(esi + 4) == 1) goto at9E3D36;
+at9E3D25:
+    edi = memory<u32>(esi + 0x20);
+    if (edi == ebx) goto at9E3D32;
+    if (memory<u32>(esi + 4) == 0xFFFFFFFFu) goto at9E3D36;
+at9E3D32:
+    edi = 0;
+    goto at9E3D5B;
+at9E3D36:
+    if (edi == ebx) goto at9E3D5B;
+    ecx = edi;
+    enter(c, entry - 0x64, game::exe::fn::ships::BSP_ShipAiPathNode_DecideDirection, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x141);  // ShipAiPathNode_DecideDirection
+    eax = memory<u32>(edi + 0x24);
+    if (eax == ebx) goto at9E3D4E;
+    if (memory<u32>(edi + 4) == 1) goto at9E3D5D;
+at9E3D4E:
+    eax = memory<u32>(edi + 0x20);
+    if (eax == ebx) goto at9E3D5B;
+    if (memory<u32>(edi + 4) == 0xFFFFFFFFu) goto at9E3D5D;
+at9E3D5B:
+    eax = 0;
+at9E3D5D:
+    ebx = eax;
+    if (ebx != 0) goto at9E3D88;
+    { const u32 result = u32(edi); zero = result == 0; }
+    memory<u8>(ebp + 0x20) = u8(1);
+    if (!zero) goto at9E3D84;
+    fpu.push(memory<float>(ebp));
+    memory<float>(ebp + 8) = float(fpu.pop());
+    fpu.push(memory<float>(ebp + 4));
+    memory<float>(ebp + 0xC) = float(fpu.pop());
+    memory<u32>(ebp + 0x1C) = edi;
+    edi = word64;
+    esi = word60;
+    ebp = word5C;
+    ebx = word58;
+    c.esp = entry + 8; return;
+at9E3D84:
+    ebx = edi;
+    goto at9E3D8C;
+at9E3D88:
+    memory<u8>(ebp + 0x20) = u8(0);
+at9E3D8C:
+    eax = memory<u32>(edi + 0x10);
+    if (eax != 0) goto at9E3D96;
+    eax = edi + 0x18;
+at9E3D96:
+    { const u32 bits = memory<u32>(eax); x0 = {}; x0.u[0] = bits; }
+    word2C = x0.u[0];
+    { const u32 bits = memory<u32>(eax + 4); x0 = {}; x0.u[0] = bits; }
+    word28 = x0.u[0];
+    if (memory<u32>(edi + 0x10) == 0) goto at9E3E07;
+    ecx = word38;
+    eax = memory<u32>(ecx + 0x3C);
+    edx = memory<u32>(eax + 0xB40);
+    edx = edx * 0x54u;
+    ecx = edx + eax + 0xA98;
+    eax = entry - 0x2C;
+    word68 = eax;
+    enter(c, entry - 0x68, game::exe::fn::other::BSP_UnitAiOrder_TurnLimitAt, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x1D2);  // UnitAiOrder_TurnLimitAt
+    eax = memory<u32>(edi + 0x10);
+    part<float>(arg1, 0) = float(fpu.pop());
+    eax += 0x10u;
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax));
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(eax + 4));
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word1C, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word2C, 0));
+    part<float>(word2C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word28, 0));
+    part<float>(word28, 0) = float(fpu.pop());
+at9E3E07:
+    { const u32 bits = memory<u32>(ebp); x0 = {}; x0.u[0] = bits; }
+    fpu.push(part<float>(word2C, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    word24 = x0.u[0];
+    { const u32 bits = memory<u32>(ebp + 4); x0 = {}; x0.u[0] = bits; }
+    word20 = x0.u[0];
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esi + 0x18));
+    ebx += 0x18u;
+    part<float>(word34, 0) = float(fpu.pop());
+    fpu.push(part<float>(word28, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esi + 0x1C));
+    part<float>(word30, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx));
+    fpu[0] = fpu.sub(fpu[0], fpu[2]);
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu.push(memory<float>(ebx + 4));
+    fpu[0] = fpu.sub(fpu[0], fpu[1]);
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word24, 0));
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word40, 0) = float(fpu.pop());
+    fpu[0] = fpu.sub(fpu[0], part<float>(word20, 0));
+    part<float>(word3C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word40, 0));
+    fpu.push(part<float>(word3C, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9E3E96;
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    part<float>(word54, 0) = float(fpu.pop());
+    goto at9E3EA1;
+at9E3E96:
+    x0 = {};
+     fpu.drop();
+    word54 = x0.u[0];
+at9E3EA1:
+    esi = word38;
+    ecx = memory<u32>(esi + 0x3C);
+    ecx = memory<u32>(ecx + 0x538);
+    enter(c, entry - 0x64, game::exe::fn::ship::turnRadius, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x2B3);  // ShipClass_GetTurnRadius
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CE3D78));
+    edx = memory<u32>(esi + 0x3C);
+    part<float>(word38, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edx + 0x9C8));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(game::exe::var::rdata::rdata_CEC9D8));
+    part<float>(word40, 0) = float(fpu.pop());
+    fpu.push(part<float>(word34, 0));
+    fpu.push(part<float>(word30, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9E3F07;
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    part<float>(word50, 0) = float(fpu.pop());
+    goto at9E3F12;
+at9E3F07:
+    x0 = {};
+     fpu.drop();
+    word50 = x0.u[0];
+at9E3F12:
+    fpu.push(part<float>(word1C, 0));
+    fpu.push(part<float>(word18, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9E3F49;
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    part<float>(word48, 0) = float(fpu.pop());
+    goto at9E3F54;
+at9E3F49:
+    x0 = {};
+     fpu.drop();
+    word48 = x0.u[0];
+at9E3F54:
+    { const u32 left = memory<u32>(edi + 0x20), right = 0, result = u32(left - right); zero = result == 0; }
+    part<u8>(arg1, 0) = u8(0);
+    if (!zero) goto at9E3F69;
+    if (memory<u32>(edi + 0x24) == 0) goto at9E4197;
+at9E3F69:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A24C); x0 = {}; x0.u[0] = bits; }
+    if (x0.f[0] > part<float>(word48, 0)) goto at9E4197;
+    fpu.push(part<float>(word50, 0));
+    { const u32 bits = word2C; x0 = {}; x0.u[0] = bits; }
+    fpu[0] = -fpu[0];
+    memory<u8>(ebp + 0x20) = u8(0);
+    part<float>(word50, 0) = float(fpu.pop());
+    memory<u32>(ebp + 0x10) = x0.u[0];
+    fpu.push(part<float>(word34, 0));
+    { const u32 bits = word28; x0 = {}; x0.u[0] = bits; }
+    fpu.push(part<float>(word50, 0));
+    ecx = entry - 0x34;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    memory<u32>(ebp + 0x14) = x0.u[0];
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word50, 0) = float(fpu.pop());
+    fpu[0] = fpu.div(part<float>(word30, 0), fpu[0]);
+    part<float>(word4C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word50, 0));
+    part<float>(word14, 0) = float(fpu[0]);
+    fpu.push(part<float>(word4C, 0));
+    part<float>(word10, 0) = float(fpu[0]);
+    fpu.push(part<float>(word1C, 0));
+    fpu.push(part<float>(word48, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.div(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word50, 0) = float(fpu.pop());
+    fpu[0] = fpu.div(part<float>(word18, 0), fpu[0]);
+    part<float>(word4C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word50, 0));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word34, 0) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], part<float>(word4C, 0));
+    part<float>(word30, 0) = float(fpu.pop());
+    enter(c, entry - 0x64, game::exe::fn::other::BSP_Vector2f_LengthWithCutoff, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x401);  // Vector2f_LengthWithCutoff
+    part<float>(word50, 0) = float(fpu.pop());
+    fpu.push(part<float>(word50, 0));
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A288));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at9E4067;
+    { const u8 left = memory<u8>(edi + 0x14), right = 0, result = u8(left - right); less = int64_t(s8(left)) - s8(right) < 0; }
+     fpu.drop();
+    if (!less) goto at9E4037;
+    { const u32 bits = word18; x0 = {}; x0.u[0] = bits; }
+    word34 = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
+    x0.f[0] -= part<float>(word1C, 0);
+    goto at9E4051;
+at9E4037:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A208); x0 = {}; x0.u[0] = bits; }
+    x0.f[0] -= part<float>(word18, 0);
+    word34 = x0.u[0];
+    { const u32 bits = word1C; x0 = {}; x0.u[0] = bits; }
+at9E4051:
+    word30 = x0.u[0];
+    { const u32 bits = word48; x0 = {}; x0.u[0] = bits; }
+    word50 = x0.u[0];
+    fpu.push(part<float>(word50, 0));
+at9E4067:
+    { const u8 left = memory<u8>(ebp + 0x20), right = 0, result = u8(left - right); zero = result == 0; }
+    fpu.push(part<float>(word34, 0));
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    part<float>(word34, 0) = float(fpu.pop());
+    fpu[0] = fpu.div(part<float>(word30, 0), fpu[0]);
+    part<float>(word30, 0) = float(fpu.pop());
+    fpu.push(part<float>(word30, 0));
+    fpu.push(part<float>(word34, 0));
+    if (!zero) goto at9E40F2;
+    fpu.push(part<float>(word18, 0));
+    fpu[0] = -fpu[0];
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(word24, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 0x18));
+    part<float>(word48, 0) = float(fpu.pop());
+    fpu.push(part<float>(word20, 0));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 0x1C));
+    part<float>(word44, 0) = float(fpu.pop());
+    fpu.push(part<float>(word48, 0));
+    fpu.push(part<float>(wordC, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(part<float>(word44, 0));
+    fpu.push(part<float>(word1C, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[3]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word48, 0) = float(fpu.pop());
+    fpu.push(part<float>(word48, 0));
+    { const double copy = fpu[3]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[4]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word48, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(word48, 0));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A250));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9E40F2;
+    part<u8>(arg1, 0) = u8(1);
+at9E40F2:
+    fpu.push(part<float>(word38, 0));
+    { const u32 bits = word38; x0 = {}; x0.u[0] = bits; }
+    { const double copy = fpu[0]; fpu.push(copy); }
+    eax = entry - 0x34;
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    word68 = eax;
+    std::swap(fpu[0], fpu[1]);
+    ecx = entry - 0x14;
+    word6C = ecx;
+    part<float>(word34, 0) = float(fpu.pop());
+    edx = entry - 0x24;
+    word70 = edx;
+    fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
+    ecx = entry - 0xC;
+    word4 = x0.u[0];
+    part<float>(word30, 0) = float(fpu.pop());
+    fpu.push(part<float>(word2C, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word34, 0));
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word28, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word30, 0));
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word1C, 0));
+    part<float>(word14, 0) = float(fpu[0]);
+    fpu.push(part<float>(word18, 0));
+    part<float>(word10, 0) = float(fpu[0]);
+    memory<float>(esi + 0x64) = float(fpu[0]);
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esi + 0x60) = float(fpu[0]);
+    memory<u32>(esi + 0x4C) = x0.u[0];
+    part<float>(wordC, 0) = float(fpu.pop());
+    part<float>(word8, 0) = float(fpu.pop());
+    enter(c, entry - 0x70, game::exe::fn::other::BSP_Circle2f_TangentPointPair, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x567);  // Circle2f_TangentPointPair
+    if (s8(memory<u8>(edi + 0x14)) >= 0) goto at9E4185;
+    { const u32 bits = word34; x0 = {}; x0.u[0] = bits; }
+    word14 = x0.u[0];
+    { const u32 bits = word30; x0 = {}; x0.u[0] = bits; }
+    word10 = x0.u[0];
+at9E4185:
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word24, 0));
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word10, 0));
+    goto at9E41AB;
+at9E4197:
+    fpu.push(part<float>(word2C, 0));
+    memory<u8>(ebp + 0x20) = u8(1);
+    fpu[0] = fpu.sub(fpu[0], part<float>(word24, 0));
+    part<float>(word1C, 0) = float(fpu.pop());
+    fpu.push(part<float>(word28, 0));
+at9E41AB:
+    { const u32 left = memory<u32>(edi + 0x20), right = 0, result = u32(left - right); zero = result == 0; }
+    fpu[0] = fpu.sub(fpu[0], part<float>(word20, 0));
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word1C, 0));
+    part<float>(word34, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    part<float>(word30, 0) = float(fpu.pop());
+    if (!zero) goto at9E41EB;
+    if (memory<u32>(edi + 0x24) != 0) goto at9E41EB;
+    fpu.push(part<float>(word54, 0));
+    fpu.push(part<float>(word40, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9E4223;
+    { const u32 bits = word54; x0 = {}; x0.u[0] = bits; }
+    word40 = x0.u[0];
+    goto at9E4223;
+at9E41EB:
+    fpu.push(part<float>(word54, 0));
+    fpu.push(part<float>(word38, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (!carry && !zero) goto at9E4200;
+    if (part<u8>(arg1, 0) == 0) goto at9E4223;
+at9E4200:
+    enter(c, entry - 0x64, game::exe::fn::zones::all, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x605);  // AvoidZoneManager_GetSingleton
+    ecx = entry - 0x14;
+    word68 = ecx;
+    ecx = memory<u32>(esi + 0x38);
+    word6C = ebx;
+    edx = entry - 0x24;
+    word70 = edx;
+    word74 = ecx;
+    ecx = eax;
+    enter(c, entry - 0x74, game::exe::fn::ai::BSP_AvoidZoneManager_SegmentHitPoint, game::exe::fn::shipAiPathPlan::nextPathPoint + 0x61B);  // AvoidZoneManager_SegmentHitPoint
+    if (u8(eax) != 0) goto at9E4223;
+    memory<u32>(esi + 0x34) += 1;
+at9E4223:
+    if (memory<u8>(ebp + 0x20) != 0) goto at9E4249;
+    setLow(eax, memory<u8>(edi + 0x14));
+    if (s8(u8(eax)) <= 0) goto at9E4237;
+    eax = 2;
+    goto at9E4240;
+at9E4237:
+    edx = 0;
+    setLow(edx, (u8(eax) != 0) ? 1 : 0);
+    eax = edx;
+at9E4240:
+    memory<u32>(ebp + 0x1C) = eax;
+    eax = memory<u32>(edi + 0x10);
+    memory<u32>(ebp + 0x18) = eax;
+at9E4249:
+    fpu.push(part<float>(word34, 0));
+    fpu.push(part<float>(word30, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3820));
+    fpu.push(part<float>(arg1, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at9E4280;
+    fpu[0] = fpu.root(fpu[0]);  // sqrt
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    part<float>(arg1, 0) = float(fpu.pop());
+    goto at9E428B;
+at9E4280:
+    x0 = {};
+     fpu.drop();
+    arg1 = x0.u[0];
+at9E428B:
+    fpu.push(part<float>(arg1, 0));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D7A3A0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9E42A5;
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_D7A2F0); x0 = {}; x0.u[0] = bits; }
+    goto at9E42AB;
+at9E42A5:
+    { const u32 bits = arg1; x0 = {}; x0.u[0] = bits; }
+at9E42AB:
+    fpu.push(part<float>(word40, 0));
+    word50 = x0.u[0];
+    fpu.push(part<float>(word54, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at9E42C7;
+    { const u32 bits = word54; x0 = {}; x0.u[0] = bits; }
+    goto at9E42CD;
+at9E42C7:
+    { const u32 bits = word40; x0 = {}; x0.u[0] = bits; }
+at9E42CD:
+    arg1 = x0.u[0];
+    fpu.push(part<float>(arg1, 0));
+    edi = word64;
+    fpu[0] = fpu.div(fpu[0], part<float>(word50, 0));
+    part<float>(arg1, 0) = float(fpu.pop());
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], part<float>(word34, 0));
+    part<float>(word34, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(word30, 0));
+    part<float>(word30, 0) = float(fpu.pop());
+    fpu.push(part<float>(word34, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word24, 0));
+    part<float>(word34, 0) = float(fpu.pop());
+    fpu.push(part<float>(word30, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word20, 0));
+    part<float>(word30, 0) = float(fpu.pop());
+    fpu.push(part<float>(word34, 0));
+    memory<float>(esi + 0x50) = float(fpu[0]);
+    fpu.push(part<float>(word30, 0));
+    memory<float>(esi + 0x54) = float(fpu[0]);
+    esi = word60;
+    memory<float>(ebp + 0xC) = float(fpu.pop());
+    memory<float>(ebp + 8) = float(fpu.pop());
+    ebp = word5C;
+    ebx = word58;
+    c.esp = entry + 8; return;
 }
 
 // 9E4330
@@ -1528,13 +1854,13 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::ships::BSP_ShipAiGoalMember_OnObservedReleased), "auto_ai", "ShipAiGoalMember_OnObservedReleased", enter_9E2F10},
     {EXE_ROW(fn::ships::BSP_ShipAiPathSearch_ExpandEdge), "auto_ai", "ShipAiPathSearch_ExpandEdge", GAME_MEMBER(ShipAiPathSearch_ExpandEdge)},
     {EXE_ROW(fn::ships::BSP_ShipAi_RequestPathPlan), "auto_ai", "ShipAi_RequestPathPlan", GAME_MEMBER(ShipAi_RequestPathPlan)},
-    {EXE_ROW(fn::shipAiPathPlan::nextPathPoint), "auto_ai", "ShipAiPathPlan_NextPathPoint", GAME_MEMBER(ShipAiPathPlan_NextPathPoint)},
+    {EXE_ROW(fn::shipAiPathPlan::nextPathPoint), "auto_ai", "ShipAiPathPlan_NextPathPoint", enter_9E3C00},
     {EXE_ROW(fn::ships::BSP_ShipAi_NavigationBlockConstruct), "auto_ai", "ShipAi_NavigationBlockConstruct", GAME_MEMBER(ShipAi_NavigationBlockConstruct)},
     {EXE_ROW(fn::ai::function_9E4920), "auto_ai", "function_9E4920", GAME_MEMBER(function_9E4920)},
 };
 extern "C" const x32::Fn k3a_009E04E0 = GAME_MEMBER(ShipAi_BuildThrottleCostProfile); extern "C" void k3_009E04E0(x32::Cpu& c) { k3a_009E04E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E3780 = GAME_MEMBER(ShipAi_RequestPathPlan); extern "C" void k3_009E3780(x32::Cpu& c) { k3a_009E3780(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_009E3C00 = GAME_MEMBER(ShipAiPathPlan_NextPathPoint); extern "C" void k3_009E3C00(x32::Cpu& c) { k3a_009E3C00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_009E3C00 = enter_9E3C00; extern "C" void k3_009E3C00(x32::Cpu& c) { k3a_009E3C00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E4330 = GAME_MEMBER(ShipAi_NavigationBlockConstruct); extern "C" void k3_009E4330(x32::Cpu& c) { k3a_009E4330(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009DFCB0 = GAME_MEMBER(ShipAi_NavigationBlockSeedDefaults); extern "C" void k3_009DFCB0(x32::Cpu& c) { k3a_009DFCB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009E0130 = GAME_MEMBER(Unknown_Dtor); extern "C" void k3_009E0130(x32::Cpu& c) { k3a_009E0130(c); }   // K3 direct target

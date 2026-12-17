@@ -1,6 +1,7 @@
 // xships82b970e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships82b970e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xships82b970e {
@@ -21,24 +22,94 @@ void function_82B970() {
 }
 
 // 82C560
-u32 function_82C560(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17) {
-    Object_4& local = argumentObject<Object_4>(2);
-    const s32 value_4 = self->field_4;
-    const u32 value = value_4 != 0 ? u32(self->field_8 - value_4 >> 6) : 0u;
-    if (value < arg1) {
-        const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 6 : 0;
-        const s32 value_8 = self->field_8;
-        return exe::STL_Vector_InsertN(self, self, value_8, s32(arg1) - value2, &local);
-    }
-    if (value_4 == 0) return value;
-    const s32 value_82 = self->field_8;
-    const u32 value3 = value_82 - value_4 >> 6;
-    if (arg1 >= value3) return value3;
-    const s32 value_42 = self->field_4;
-    const s32 value4 = s32(arg1 * 64) + value_42;
-    local.field_4 = value_42;
-    const u32 result = exe::function_82B220(self, &local, self, value4, self, value_82);
-    return result;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_82C560(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    esi = ecx;
+    ecx = memory<u32>(esi + 4);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word10 = edi;
+    if (!zero) goto at82C571;
+    eax = 0;
+    goto at82C579;
+at82C571:
+    eax = memory<u32>(esi + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 6);
+at82C579:
+    edi = arg1;
+    if (eax >= edi) goto at82C5B5;
+    if (ecx != 0) goto at82C589;
+    ebx = 0;
+    goto at82C591;
+at82C589:
+    ebx = memory<u32>(esi + 8);
+    ebx -= ecx;
+    ebx = u32(s32(ebx) >> 6);
+at82C591:
+    ebp = memory<u32>(esi + 8);
+    if (ecx <= ebp) goto at82C59D;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::fn_82C560 + 0x3D);  // LIBCRT_unmatched_00bf6713
+at82C59D:
+    eax = entry + 8;
+    word14 = eax;
+    edi -= ebx;
+    word18 = edi;
+    word1C = ebp;
+    word20 = esi;
+    ecx = esi;
+    enter(c, entry - 0x20, game::exe::fn::other::STL_Vector_InsertN_0082BFF0, game::exe::fn::ships::fn_82C560 + 0x4E);  // STL_Vector_InsertN_0082BFF0
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 0x48; return;
+at82C5B5:
+    if (ecx == 0) goto at82C605;
+    ebp = memory<u32>(esi + 8);
+    eax = ebp;
+    eax -= ecx;
+    eax = u32(s32(eax) >> 6);
+    if (edi >= eax) goto at82C605;
+    if (ecx <= ebp) goto at82C5D0;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::fn_82C560 + 0x70);  // LIBCRT_unmatched_00bf6713
+at82C5D0:
+    ebx = memory<u32>(esi + 4);
+    if (ebx <= memory<u32>(esi + 8)) goto at82C5DD;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::fn_82C560 + 0x7D);  // LIBCRT_unmatched_00bf6713
+at82C5DD:
+    edi = edi << 6;
+    edi += ebx;
+    { const u32 left = edi, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
+    arg3 = ebx;
+    if (!carry && !zero) goto at82C5F0;
+    if (edi >= memory<u32>(esi + 4)) goto at82C5F5;
+at82C5F0:
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::fn_82C560 + 0x95);  // LIBCRT_unmatched_00bf6713
+at82C5F5:
+    word14 = ebp;
+    word18 = esi;
+    word1C = edi;
+    word20 = esi;
+    ecx = entry + 8;
+    word24 = ecx;
+    ecx = esi;
+    enter(c, entry - 0x24, game::exe::fn::ships::fn_82B220, game::exe::fn::ships::fn_82C560 + 0xA5);
+at82C605:
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 0x48; return;
 }
 
 // 82C790
@@ -268,7 +339,7 @@ void ShipClass_AppendModelType54Pointers_Provisional(ShipClass* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::ships::fn_82B970), "auto_ships", "function_82B970", GAME_STDCALL(function_82B970)},
-    {EXE_ROW(fn::ships::fn_82C560), "auto_ships", "function_82C560", GAME_MEMBER(function_82C560)},
+    {EXE_ROW(fn::ships::fn_82C560), "auto_ships", "function_82C560", enter_82C560},
     {EXE_ROW(fn::ships::fn_82C790), "auto_ships", "function_82C790", GAME_CDECL(function_82C790)},
     {EXE_ROW(fn::ships::fn_82CDE0), "auto_ships", "function_82CDE0", GAME_CDECL(function_82CDE0)},
     {EXE_ROW(fn::ships::BSP_ShipClass_BuildBuoyancyElements), "auto_ships", "ShipClass_BuildBuoyancyElements", GAME_MEMBER(ShipClass_BuildBuoyancyElements)},

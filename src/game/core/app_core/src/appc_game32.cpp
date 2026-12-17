@@ -52,16 +52,6 @@ extern "C" u32 __fastcall appc32_profiler_endframe_be34d0(u32 s, u32) { APPC_ENT
 extern "C" u32 __fastcall appc32_framestats_accumulate_53c510(u32 s, u32) { APPC_ENTER(17); Game32Env e; return PCR(framestats_accumulate_53c510, e, s); }
 extern "C" void __fastcall appc32_unit_update_timers_956600(u32 s, u32, u32 dt) { APPC_ENTER(18); Game32Env e; if (pc_mode() == PC53) unit_update_timers_956600<double>(e, s, dt); else unit_update_timers_956600<float>(e, s, dt); }
 extern "C" void __fastcall appc32_dynamics_update_447b80(u32 s, u32, u32 dt) { APPC_ENTER(19); Game32Env e; if (pc_mode() == PC53) dynamics_update_447b80<double>(e, s, dt); else dynamics_update_447b80<float>(e, s, dt); }
-extern "C" u32 __fastcall appc32_singleton_sizedstoragepool_419cc0(u32, u32) { APPC_ENTER(20); Game32Env e; return singleton_get(e, kSingletons[0]); }
-extern "C" u32 __fastcall appc32_singleton_framejobpool_4c1130(u32, u32) { APPC_ENTER(21); Game32Env e; return singleton_get(e, kSingletons[1]); }
-extern "C" u32 __fastcall appc32_singleton_awardtracker_4e1ca0(u32, u32) { APPC_ENTER(22); Game32Env e; return singleton_get(e, kSingletons[2]); }
-extern "C" u32 __fastcall appc32_singleton_gamesettings_424c40(u32, u32) { APPC_ENTER(23); Game32Env e; return singleton_get(e, kSingletons[3]); }
-extern "C" u32 __fastcall appc32_singleton_profilehints_4c1e90(u32, u32) { APPC_ENTER(24); Game32Env e; return singleton_get(e, kSingletons[4]); }
-extern "C" u32 __fastcall appc32_singleton_vehicleclassreg_437f50(u32, u32) { APPC_ENTER(25); Game32Env e; return singleton_get(e, kSingletons[5]); }
-extern "C" u32 __fastcall appc32_singleton_gameclassreg_4a9890(u32, u32) { APPC_ENTER(26); Game32Env e; return singleton_get(e, kSingletons[6]); }
-extern "C" u32 __fastcall appc32_singleton_single_f8998c_4dc200(u32, u32) { APPC_ENTER(27); Game32Env e; return singleton_get(e, kSingletons[7]); }
-extern "C" u32 __fastcall appc32_singleton_gametuning_42e740(u32, u32) { APPC_ENTER(28); Game32Env e; return singleton_get(e, kSingletons[8]); }
-extern "C" u32 __fastcall appc32_singleton_single_f8aafc_4c1c50(u32, u32) { APPC_ENTER(29); Game32Env e; return singleton_get(e, kSingletons[9]); }
 extern "C" u32 __fastcall appc32_singleton_lifetime_mgr_415350(u32, u32) { APPC_ENTER(30); Game32Env e; return singleton_lifetime_mgr_415350(e); }
 extern "C" u32 __fastcall appc32_stl_555000(u32 c, u32 d, u32 a0, u32, u32, u32) { APPC_ENTER(31); Game32Env e; return uninit_copy_dw<1>(e, c, d, a0); }
 extern "C" u32 __fastcall appc32_stl_715af0(u32 c, u32 d, u32 a0, u32, u32, u32) { APPC_ENTER(32); Game32Env e; return uninit_copy_dw<2>(e, c, d, a0); }
@@ -78,18 +68,15 @@ extern "C" u32 __fastcall appc32_command_record_init_7f1000(u32 s, u32, u32 a0, 
 extern "C" u32 __fastcall appc32_allocator_init_bins_bd1000(u32 s, u32) { APPC_ENTER(43); Game32Env e; return allocator_init_bins_bd1000(e, s); }
 extern "C" void __fastcall appc32_release_timer_tick_9fa3a0(u32 s, u32, u32 dt) { APPC_ENTER(44); Game32Env e; if (pc_mode() == PC53) release_timer_tick_9fa3a0<double>(e, s, dt); else release_timer_tick_9fa3a0<float>(e, s, dt); }
 extern "C" u32 __fastcall appc32_spawnref_on_released_8f8700(u32 s, u32, u32 o) { APPC_ENTER(45); Game32Env e; return spawnref_on_released_8f8700(e, s, o); }
-extern "C" u32 __fastcall appc32_singleton_e19b8c_delete_714ff0(u32 s, u32, u32 f) { APPC_ENTER(46); Game32Env e; return singleton_e19b8c_delete_714ff0(e, s, f); }
 extern "C" u32 __fastcall appc32_device_init_health_43f7b0(u32 s, u32) { APPC_ENTER(47); Game32Env e; return device_init_health_43f7b0(e, s); }
 extern "C" void __fastcall appc32_keyframe_set_function_79c000(u32 s, u32, u32 src) { APPC_ENTER(48); Game32Env e; keyframe_set_function_79c000(e, s, src); }
 extern "C" u32 __fastcall appc32_award_find_hint_68e450(u32 s, u32, u32 o, u32 k) { APPC_ENTER(49); Game32Env e; return award_find_hint_68e450(e, s, o, k); }
 extern "C" void __fastcall appc32_powerup_init_from_msg_8e7930(u32 s, u32, u32 m) { APPC_ENTER(50); Game32Env e; powerup_init_from_msg_8e7930(e, s, m); }
 extern "C" u32 __cdecl appc32_copy_backward_ref16_7c3320(u32 f, u32 l, u32 d) { APPC_ENTER(51); Game32Env e; return copy_backward_ref16_7c3320(e, f, l, d); }
 extern "C" u32 __cdecl appc32_uninit_copy_vec16_697fd0(u32 f, u32 l, u32 d) { APPC_ENTER(52); Game32Env e; return uninit_copy_vec16_697fd0(e, f, l, d); }
-extern "C" u32 __fastcall appc32_uninit_fill_strings_44db60(u32, u32, u32 d, u32 n, u32 v) { APPC_ENTER(53); Game32Env e; return uninit_fill_strings_44db60(e, d, n, v); }
 extern "C" u32 __fastcall appc32_tree_init_7f8800(u32 s, u32) { APPC_ENTER(54); Game32Env e; return tree_init_7f8800(e, s); }
 extern "C" u32 __fastcall appc32_tree_init_84f990(u32 s, u32, u32, u32) { APPC_ENTER(55); Game32Env e; return tree_init_84f990(e, s); }
 extern "C" u32 __fastcall appc32_tree_init_8ebbb0(u32 s, u32) { APPC_ENTER(56); Game32Env e; return tree_init_8ebbb0(e, s); }
-extern "C" void __fastcall appc32_typeinfo_3dobject_b74f90(u32 s, u32) { APPC_ENTER(57); Game32Env e; typeinfo_3dobject_b74f90(e, s); }
 extern "C" void __fastcall appc32_typeinfo_convex_ccec00(u32, u32) { APPC_ENTER(58); Game32Env e; typeinfo_convex_ccec00(e); }
 extern "C" void __fastcall appc32_typeinfo_memfile_cd8fc0(u32, u32) { APPC_ENTER(59); Game32Env e; typeinfo_memfile_cd8fc0(e); }
 extern "C" u32 __fastcall appc32_weakhandle_pool_init_cd8a60(u32, u32) { APPC_ENTER(60); Game32Env e; return weakhandle_pool_init_cd8a60(e); }
@@ -129,16 +116,6 @@ extern "C" const Appc32Site appc32_sites[] = {
     S_(17, 0x53C510, 0, appc32_framestats_accumulate_53c510, "FrameStats_Accumulate", 9, 0x51, 0x56, 0x8B, 0xF1, 0xB9, 0x80, 0x8E, 0xE1, 0x00),
     S_(18, 0x956600, 4, appc32_unit_update_timers_956600, "UnitInstance_UpdateTimers", 7, 0x6A, 0xFF, 0x68, 0xE0, 0x8E, 0xCA, 0x00),
     S_(19, 0x447B80, 4, appc32_dynamics_update_447b80, "GameDynamicsList_UpdateFrame", 8, 0x6A, 0xFF, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(20, 0x419CC0, 0, appc32_singleton_sizedstoragepool_419cc0, "SizedStoragePool_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(21, 0x4C1130, 0, appc32_singleton_framejobpool_4c1130, "FrameJobPool_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(22, 0x4E1CA0, 0, appc32_singleton_awardtracker_4e1ca0, "AwardTracker_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(23, 0x424C40, 0, appc32_singleton_gamesettings_424c40, "GameSettings_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(24, 0x4C1E90, 0, appc32_singleton_profilehints_4c1e90, "ProfileHintsOwner_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(25, 0x437F50, 0, appc32_singleton_vehicleclassreg_437f50, "VehicleClassRegistry_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(26, 0x4A9890, 0, appc32_singleton_gameclassreg_4a9890, "GameClassRegistry_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(27, 0x4DC200, 0, appc32_singleton_single_f8998c_4dc200, "GameSingleton_00f8998c_GetOrCreate", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(28, 0x42E740, 0, appc32_singleton_gametuning_42e740, "GameTuning_GetSingleton", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
-    S_(29, 0x4C1C50, 0, appc32_singleton_single_f8aafc_4c1c50, "GameSingleton_00f8aafc_GetOrCreate", 6, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00),
     S_(30, 0x415350, 0, appc32_singleton_lifetime_mgr_415350, "SingletonLifetime_GetManager", 7, 0x6A, 0xFF, 0x68, 0xDB, 0xE0, 0xC5, 0x00),
     S_(31, 0x555000, 16, appc32_stl_555000, "STL_UninitCopy_00555000", 6, 0x3B, 0xCA, 0x8B, 0x44, 0x24, 0x04),
     S_(32, 0x715AF0, 16, appc32_stl_715af0, "STL_UninitCopy8_00715af0", 6, 0x3B, 0xCA, 0x8B, 0x44, 0x24, 0x04),
@@ -155,18 +132,15 @@ extern "C" const Appc32Site appc32_sites[] = {
     S_(43, 0xBD1000, 0, appc32_allocator_init_bins_bd1000, "GameAllocator_InitBins", 10, 0x55, 0x56, 0x8B, 0xC1, 0x8D, 0x88, 0x04, 0x02, 0x20, 0x00),
     S_(44, 0x9FA3A0, 4, appc32_release_timer_tick_9fa3a0, "ReleaseTimer_Tick", 7, 0x56, 0x8B, 0xF1, 0x80, 0x7E, 0x0C, 0x00),
     S_(45, 0x8F8700, 4, appc32_spawnref_on_released_8f8700, "SpawnRefFrame_OnObservedReleased", 7, 0x8B, 0x44, 0x24, 0x04, 0x3B, 0x41, 0x14),
-    S_(46, 0x714FF0, 4, appc32_singleton_e19b8c_delete_714ff0, "SingletonE19B8C_ScalarDelete", 5, 0xF6, 0x44, 0x24, 0x04, 0x01),
     S_(47, 0x43F7B0, 0, appc32_device_init_health_43f7b0, "DeviceEntity_InitHealthAndParts", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x08, 0xC5, 0x43, 0x00),
     S_(48, 0x79C000, 4, appc32_keyframe_set_function_79c000, "KeyframeEvent_SetFunction", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
     S_(49, 0x68E450, 8, appc32_award_find_hint_68e450, "AwardTracker_FindHintDefinition", 8, 0x83, 0xEC, 0x10, 0x53, 0x8B, 0x5C, 0x24, 0x1C),
     S_(50, 0x8E7930, 4, appc32_powerup_init_from_msg_8e7930, "PowerupItem_InitFromMessage67", 6, 0x56, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
     S_(51, 0x7C3320, 0, appc32_copy_backward_ref16_7c3320, "STL_UninitCopy_007c3320", 5, 0x57, 0x8B, 0x7C, 0x24, 0x0C),
     S_(52, 0x697FD0, 0, appc32_uninit_copy_vec16_697fd0, "STL_UninitializedCopyVector16_00697fd0", 5, 0x53, 0x8B, 0x5C, 0x24, 0x0C),
-    S_(53, 0x44DB60, 12, appc32_uninit_fill_strings_44db60, "STL_NativeStringRange_UninitializedFillN", 5, 0x51, 0x8B, 0x54, 0x24, 0x10),
     S_(54, 0x7F8800, 0, appc32_tree_init_7f8800, "STL_Tree_InitHead_007f8800", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x38, 0xFD, 0xFF, 0xFF),
     S_(55, 0x84F990, 8, appc32_tree_init_84f990, "STL_Tree_Init_0084F990", 8, 0x56, 0x8B, 0xF1, 0xE8, 0xB8, 0xF9, 0xFF, 0xFF),
     S_(56, 0x8EBBB0, 0, appc32_tree_init_8ebbb0, "STL_PowerupClassMap_InitHead_008EBBB0", 8, 0x56, 0x8B, 0xF1, 0xE8, 0x98, 0xA0, 0xFF, 0xFF),
-    S_(57, 0xB74F90, 0, appc32_typeinfo_3dobject_b74f90, "TypeInfo_Initialize3dObject", 7, 0x80, 0x3D, 0x30, 0x00, 0x09, 0x01, 0x00),
     S_(58, 0xCCEC00, 0, appc32_typeinfo_convex_ccec00, "InitializeConvexObject_00ccec00", 7, 0x80, 0x3D, 0x94, 0x9A, 0xE1, 0x00, 0x00),
     S_(59, 0xCD8FC0, 0, appc32_typeinfo_memfile_cd8fc0, "MemoryFileType_InitializeStatic", 7, 0x80, 0x3D, 0x94, 0xDB, 0x09, 0x01, 0x00),
     S_(60, 0xCD8A60, 0, appc32_weakhandle_pool_init_cd8a60, "WeakHandlePool_InitializeStatic", 5, 0xB9, 0x94, 0xCE, 0x09, 0x01),
@@ -202,16 +176,6 @@ static const dcall::EntryRow kappc32_dc_rows[] = {
     {0x0053C510u, (const void*)&appc32_framestats_accumulate_53c510, 0, 0, 0u},
     {0x00956600u, (const void*)&appc32_unit_update_timers_956600, 1, 4, 0u},
     {0x00447B80u, (const void*)&appc32_dynamics_update_447b80, 1, 4, 0u},
-    {0x00419CC0u, (const void*)&appc32_singleton_sizedstoragepool_419cc0, 0, 0, 0u},
-    {0x004C1130u, (const void*)&appc32_singleton_framejobpool_4c1130, 0, 0, 0u},
-    {0x004E1CA0u, (const void*)&appc32_singleton_awardtracker_4e1ca0, 0, 0, 0u},
-    {0x00424C40u, (const void*)&appc32_singleton_gamesettings_424c40, 0, 0, 0u},
-    {0x004C1E90u, (const void*)&appc32_singleton_profilehints_4c1e90, 0, 0, 0u},
-    {0x00437F50u, (const void*)&appc32_singleton_vehicleclassreg_437f50, 0, 0, 0u},
-    {0x004A9890u, (const void*)&appc32_singleton_gameclassreg_4a9890, 0, 0, 0u},
-    {0x004DC200u, (const void*)&appc32_singleton_single_f8998c_4dc200, 0, 0, 0u},
-    {0x0042E740u, (const void*)&appc32_singleton_gametuning_42e740, 0, 0, 0u},
-    {0x004C1C50u, (const void*)&appc32_singleton_single_f8aafc_4c1c50, 0, 0, 0u},
     {0x00415350u, (const void*)&appc32_singleton_lifetime_mgr_415350, 0, 0, 0u},
     {0x00555000u, (const void*)&appc32_stl_555000, 4, 16, 0u},
     {0x00715AF0u, (const void*)&appc32_stl_715af0, 4, 16, 0u},
@@ -228,18 +192,15 @@ static const dcall::EntryRow kappc32_dc_rows[] = {
     {0x00BD1000u, (const void*)&appc32_allocator_init_bins_bd1000, 0, 0, 0u},
     {0x009FA3A0u, (const void*)&appc32_release_timer_tick_9fa3a0, 1, 4, 0u},
     {0x008F8700u, (const void*)&appc32_spawnref_on_released_8f8700, 1, 4, 0u},
-    {0x00714FF0u, (const void*)&appc32_singleton_e19b8c_delete_714ff0, 1, 4, 0u},
     {0x0043F7B0u, (const void*)&appc32_device_init_health_43f7b0, 0, 0, 0u},
     {0x0079C000u, (const void*)&appc32_keyframe_set_function_79c000, 1, 4, 0u},
     {0x0068E450u, (const void*)&appc32_award_find_hint_68e450, 2, 8, 0u},
     {0x008E7930u, (const void*)&appc32_powerup_init_from_msg_8e7930, 1, 4, 0u},
     {0x007C3320u, (const void*)&appc32_copy_backward_ref16_7c3320, 3, 0, dcall::F_CDECL},
     {0x00697FD0u, (const void*)&appc32_uninit_copy_vec16_697fd0, 3, 0, dcall::F_CDECL},
-    {0x0044DB60u, (const void*)&appc32_uninit_fill_strings_44db60, 3, 12, 0u},
     {0x007F8800u, (const void*)&appc32_tree_init_7f8800, 0, 0, 0u},
     {0x0084F990u, (const void*)&appc32_tree_init_84f990, 2, 8, 0u},
     {0x008EBBB0u, (const void*)&appc32_tree_init_8ebbb0, 0, 0, 0u},
-    {0x00B74F90u, (const void*)&appc32_typeinfo_3dobject_b74f90, 0, 0, 0u},
     {0x00CCEC00u, (const void*)&appc32_typeinfo_convex_ccec00, 0, 0, 0u},
     {0x00CD8FC0u, (const void*)&appc32_typeinfo_memfile_cd8fc0, 0, 0, 0u},
     {0x00CD8A60u, (const void*)&appc32_weakhandle_pool_init_cd8a60, 0, 0, 0u},

@@ -1,6 +1,7 @@
 // xeffects729420e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects729420e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects729420e {
@@ -348,81 +349,184 @@ void LandFort_CreateDamageEffect(LandFort* self, Object_27* object, s32 arg2) {
 }
 
 // 7460E0
-Object_27* LandFort_CreateStateEffect(LandFort* self, Object_27* object, s32 arg2) {
-    PointEffect& pointEffect2 = argumentObject<PointEffect>(1);
-    Ref<Object_32> local{};
-    PointEffect pointEffect{};
-    Object_27* result{};
-    if (pointEffect2.field_0.get() == pointer<Object_27>(0x7)) {
-        auto* pointEffect_0 = self->field_740.pointEffect_0.get();
-        auto* effectReference = &self->field_740;
-        Object_27* adoptWithoutRetain = pointer<Object_27>(pointEffect_0 ? -1 : 0);
-        if (addressOf(adoptWithoutRetain) & 0xE186ECu) {
-            exe::PointEffect_StopChildren(pointEffect_0);
-            pointEffect_0->field_9 = 1;
-            adoptWithoutRetain = exe::EffectReference_AdoptWithoutRetain(effectReference, 0);
-        }
-        auto* retainedReference = &self->field_744;
-        if (self->field_744.pointEffect_0) return adoptWithoutRetain;
-        auto* child_538 = self->field_538.get();
-        if (!child_538->field_160) return child_538;
-        const s32 result2 = exe::function_744C40(&child_538->field_18, 0);
-        const s32 value_4A4 = self->field_4A4;
-        const s32 value = result2 + 24;
-        auto* child_5382 = self->field_538.get();
-        local.address = 0;
-        auto* child_160 = child_5382->field_160.get();
-        if (child_160) {
-            local.address = addressOf(child_160);
-            hold(child_160);
-        }
-        exe::RetainedReference_Assign(retainedReference, exe::PointEffect_Create(&pointEffect2, value_4A4, local, value, 1, 0, 0));
-        auto* child_0 = pointEffect2.field_0.get();
-        if (!child_0) {
-            result = child_0;
-        }
-        else {
-            result = call<Object_27*>(imported(kImport_InterlockedDecrement), 0, {&child_0->field_4});
-            if (!result) result = callVirtual<Object_27*>(child_0, 0);
-        }
-    }
-    else {
-        auto* pointEffect_02 = self->field_744.pointEffect_0.get();
-        auto* retainedReference2 = &self->field_744;
-        Object_27* adoptWithoutRetain2 = pointer<Object_27>(pointEffect_02 ? -1 : 0);
-        if (addressOf(adoptWithoutRetain2) & 0xE186ECu) {
-            exe::PointEffect_StopChildren(pointEffect_02);
-            pointEffect_02->field_9 = 1;
-            adoptWithoutRetain2 = exe::EffectReference_AdoptWithoutRetain(retainedReference2, 0);
-        }
-        auto* effectReference2 = &self->field_740;
-        if (self->field_740.pointEffect_0) return adoptWithoutRetain2;
-        const s32 result3 = exe::function_744C40(&self->field_538->field_18, 0);
-        auto* child_5383 = self->field_538.get();
-        auto* child_144 = child_5383->field_144.get();
-        const s32 value_4A42 = self->field_4A4;
-        const s32 value2 = result3 + 24;
-        auto* child_1442 = child_5383->field_144.get();
-        local.address = addressOf(child_144);
-        local.address = 0;
-        auto* child_02 = child_1442->items_0[s32(pointEffect2.field_0.address)].get();
-        if (child_02) {
-            local.address = addressOf(child_02);
-            hold(child_02);
-        }
-        exe::RetainedReference_Assign(effectReference2, exe::PointEffect_Create(&pointEffect, value_4A42, local, value2, 1, 0, 0));
-        auto* child_03 = pointEffect.field_0.get();
-        if (!child_03) {
-            result = child_03;
-        }
-        else {
-            result = call<Object_27*>(imported(kImport_InterlockedDecrement), 0, {&child_03->field_4});
-            if (!result) result = callVirtual<Object_27*>(child_03, 0);
-        }
-    }
-    self->field_748 = pointEffect2.field_4;
-    return result;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_7460E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    u32 &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::LandFort_CreateStateEffect;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    { const u32 left = arg1, right = 7, result = u32(left - right); zero = result == 0; }
+    word14 = ebx;
+    word18 = ebp;
+    word1C = esi;
+    word20 = edi;
+    esi = ecx;
+    if (!zero) goto at7461FF;
+    edi = memory<u32>(esi + 0x740);
+    ebp = esi + 0x740;
+    eax = edi;
+    { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    if ((eax & ::game::exe::var::data::data_E186EC) == 0) goto at746134;
+    ecx = edi;
+    enter(c, entry - 0x20, game::exe::fn::pointEffect::stopAllParts, game::exe::fn::effects::LandFort_CreateStateEffect + 0x47);  // PointEffect_StopChildren
+    word24 = 0;
+    ecx = ebp;
+    memory<u8>(edi + 9) = u8(1);
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_EffectReference_AdoptWithoutRetain, game::exe::fn::effects::LandFort_CreateStateEffect + 0x54);  // EffectReference_AdoptWithoutRetain
+at746134:
+    ecx = memory<u32>(esi + 0x744);
+    ebp = esi + 0x744;
+    { const u32 old = ecx, result = u32(0 - old); ecx = result; carry = old != 0; }
+    ecx = carry ? 0xFFFFFFFFu : 0;
+    if ((ecx & ::game::exe::var::data::data_E186EC) != 0) goto at74630B;
+    eax = memory<u32>(esi + 0x538);
+    edx = memory<u32>(eax + 0x160);
+    { const u32 old = edx, result = u32(0 - old); edx = result; carry = old != 0; }
+    edx = carry ? 0xFFFFFFFFu : 0;
+    if ((edx & ::game::exe::var::data::data_E17BF8) == 0) goto at74630B;
+    word24 = 0;
+    word28 = 0;
+    word2C = 1;
+    word30 = 0;
+    ecx = eax + 0x18;
+    enter(c, entry - 0x30, game::exe::fn::effects::fn_744C40, game::exe::fn::effects::LandFort_CreateStateEffect + 0x9C);
+    edi = memory<u32>(esi + 0x4A4);
+    eax += 0x18u;
+    word30 = eax;
+    eax = memory<u32>(esi + 0x538);
+    word34 = ecx;
+    ecx = (entry - 0x34);
+    memory<u32>(ecx) = 0;
+    eax = memory<u32>(eax + 0x160);
+    { const u32 result = u32(eax); zero = result == 0; }
+    word10 = (entry - 0x34);
+    if (zero) goto at7461AF;
+    memory<u32>(ecx) = eax;
+    eax += 4;
+    word38 = eax;
+    enter(c, entry - 0x38, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::effects::LandFort_CreateStateEffect + 0xCF);
+at7461AF:
+    edx = edi;
+    ecx = entry + 4;
+    enter(c, entry - 0x34, game::exe::fn::planes::effectOnPart, game::exe::fn::effects::LandFort_CreateStateEffect + 0xDA);  // PointEffect_Create
+    word24 = eax;
+    ecx = ebp;
+    word4 = 0;
+    enter(c, entry - 0x24, game::exe::fn::effect::keepEffect, game::exe::fn::effects::LandFort_CreateStateEffect + 0xEA);  // RetainedReference_Assign_004845D0
+    eax = arg1;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at7462FD;
+    edi = eax;
+    eax += 4;
+    word24 = eax;
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::LandFort_CreateStateEffect + 0x10A);
+    if (eax != 0) goto at7462FD;
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax);
+    ecx = edi;
+    enter(c, entry - 0x20, edx, game::exe::fn::effects::LandFort_CreateStateEffect + 0x11A);
+    goto at7462FD;
+at7461FF:
+    edi = memory<u32>(esi + 0x744);
+    ebp = esi + 0x744;
+    eax = edi;
+    { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    if ((eax & ::game::exe::var::data::data_E186EC) == 0) goto at74622C;
+    ecx = edi;
+    enter(c, entry - 0x20, game::exe::fn::pointEffect::stopAllParts, game::exe::fn::effects::LandFort_CreateStateEffect + 0x13F);  // PointEffect_StopChildren
+    word24 = 0;
+    ecx = ebp;
+    memory<u8>(edi + 9) = u8(1);
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_EffectReference_AdoptWithoutRetain, game::exe::fn::effects::LandFort_CreateStateEffect + 0x14C);  // EffectReference_AdoptWithoutRetain
+at74622C:
+    ecx = memory<u32>(esi + 0x740);
+    ebx = esi + 0x740;
+    { const u32 old = ecx, result = u32(0 - old); ecx = result; carry = old != 0; }
+    ecx = carry ? 0xFFFFFFFFu : 0;
+    if ((ecx & ::game::exe::var::data::data_E186EC) != 0) goto at74630B;
+    eax = memory<u32>(esi + 0x538);
+    word24 = 0;
+    word28 = 0;
+    word2C = 1;
+    word30 = 0;
+    ecx = eax + 0x18;
+    enter(c, entry - 0x30, game::exe::fn::effects::fn_744C40, game::exe::fn::effects::LandFort_CreateStateEffect + 0x17E);
+    edi = memory<u32>(esi + 0x538);
+    ecx = memory<u32>(edi + 0x144);
+    ebp = memory<u32>(esi + 0x4A4);
+    eax += 0x18u;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word30 = eax;
+    if (zero) goto at746289;
+    eax = memory<u32>(edi + 0x148);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (arg1 < eax) goto at74628E;
+at746289:
+    enter(c, entry - 0x30, game::exe::fn::crt::invalidParameter, game::exe::fn::effects::LandFort_CreateStateEffect + 0x1AE);  // LIBCRT_unmatched_00bf6713
+at74628E:
+    edx = memory<u32>(edi + 0x144);
+    eax = arg1;
+    word34 = ecx;
+    ecx = (entry - 0x34);
+    eax = edx + eax * 4;
+    memory<u32>(ecx) = 0;
+    eax = memory<u32>(eax);
+    { const u32 result = u32(eax); zero = result == 0; }
+    arg1 = (entry - 0x34);
+    if (zero) goto at7462BA;
+    memory<u32>(ecx) = eax;
+    eax += 4;
+    word38 = eax;
+    enter(c, entry - 0x38, memory<u32>(game::exe::var::imports::interlockedIncrement), game::exe::fn::effects::LandFort_CreateStateEffect + 0x1DA);
+at7462BA:
+    edx = ebp;
+    ecx = entry - 0x10;
+    enter(c, entry - 0x34, game::exe::fn::planes::effectOnPart, game::exe::fn::effects::LandFort_CreateStateEffect + 0x1E5);  // PointEffect_Create
+    word24 = eax;
+    ecx = ebx;
+    word4 = 1;
+    enter(c, entry - 0x24, game::exe::fn::effect::keepEffect, game::exe::fn::effects::LandFort_CreateStateEffect + 0x1F5);  // RetainedReference_Assign_004845D0
+    eax = word10;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at7462FD;
+    edi = eax;
+    eax += 4;
+    word24 = eax;
+    enter(c, entry - 0x24, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::effects::LandFort_CreateStateEffect + 0x211);
+    if (eax != 0) goto at7462FD;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x20, eax, game::exe::fn::effects::LandFort_CreateStateEffect + 0x21D);
+at7462FD:
+    { const u32 bits = arg2; x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x748) = x0.u[0];
+at74630B:
+    ecx = wordC;
+    edi = word20;
+    esi = word1C;
+    ebp = word18;
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = word14;
+    c.esp = entry + 0xC; return;
 }
+
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::effects::NativeParticlePopulationLock_ClearBase), "auto_effects", "NativeParticlePopulationLock_ClearBase", GAME_MEMBER(NativeParticlePopulationLock_ClearBase)},
@@ -436,7 +540,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::thunk_BSP_Unit_ReleaseEffects), "auto_effects", "thunk_BSP_Unit_ReleaseEffects", GAME_MEMBER(thunk_BSP_Unit_ReleaseEffects)},
     {EXE_ROW(fn::landFort::setEffectAnchor), "auto_effects", "LandFort_SetEffectAnchor", GAME_MEMBER(LandFort_SetEffectAnchor)},
     {EXE_ROW(fn::effects::LandFort_CreateDamageEffect), "auto_effects", "LandFort_CreateDamageEffect", GAME_MEMBER(LandFort_CreateDamageEffect)},
-    {EXE_ROW(fn::effects::LandFort_CreateStateEffect), "auto_effects", "LandFort_CreateStateEffect", GAME_MEMBER(LandFort_CreateStateEffect)},
+    {EXE_ROW(fn::effects::LandFort_CreateStateEffect), "auto_effects", "LandFort_CreateStateEffect", enter_7460E0},
 };
 extern "C" const x32::Fn k3a_00740840 = GAME_MEMBER(DecalSystem_LoadDefinitions); extern "C" void k3_00740840(x32::Cpu& c) { k3a_00740840(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_007401B0 = GAME_MEMBER(RefPairHolder_ReleaseAll); extern "C" void k3_007401B0(x32::Cpu& c) { k3a_007401B0(c); }   // K3 direct target

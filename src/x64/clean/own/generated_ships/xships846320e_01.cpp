@@ -1,95 +1,250 @@
 // xships846320e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xships846320e_calls.h"
+#include "../auto/plain_support.h"
 
 namespace game::xships846320e {
 namespace {
 // 846320
-void Shipyard_TickAdvance(Shipyard* self, float x1) {
-    exe::UnitGameObject_TickAdvance(self, x1);
-    if (at<u8>(self, -691) == 0) {
-        auto* object = &self->field_470;
-        auto* child_4 = object->field_4.get();
-        s32 value = 0;
-        Object_4 local{};
-        Object_4 local2{};
-        Object_4 local3{};
-        for (;;) {
-            auto* child_8 = object->field_8.get();
-            if (child_4 == child_8) break;
-            if (!child_4->entityPose_C) {
-                auto* child_42 = child_4->field_4.get();
-                if (child_42->field_5C != 0 && child_42->field_5D == 0 && child_42->field_60 == 0 && child_42->field_5E == 0) ++value;
-            }
-            else {
-                auto* transformPointToWorld = exe::ScenePath_TransformPointToWorld(child_4->field_8 + 484, &local, 0);
-                auto* transformPointToWorld2 = exe::ScenePath_TransformPointToWorld(child_4->field_8 + 484, &local2, 1);
-                auto* entityPose_C = child_4->entityPose_C.get();
-                const float x = transformPointToWorld2->y - transformPointToWorld->y;
-                const float x2 = transformPointToWorld2->x - transformPointToWorld->x;
-                const float x3 = transformPointToWorld2->z - transformPointToWorld->z;
-                const float x4 = x * x + x2 * x2 + x3 * x3;
-                if (entityPose_C->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_C, transformPointToWorld2);
-                auto* transformPointToWorld3 = exe::ScenePath_TransformPointToWorld(child_4->field_8 + 484, &local3, 0);
-                const float x5 = entityPose_C->field_100 - transformPointToWorld3->y;
-                const float x6 = entityPose_C->field_FC - transformPointToWorld3->x;
-                const float x7 = entityPose_C->field_104 - transformPointToWorld3->z;
-                if (x5 * x5 + x6 * x6 + x7 * x7 > x4) child_4->entityPose_C.address = 0;
-            }
-            child_4 = advance(child_4, 16);
-        }
-        auto* child_43 = self->field_480.field_4.get();
-        auto* object2 = &self->field_480;
-        for (;;) {
-            auto* child_82 = object2->field_8.get();
-            if (child_43 == child_82) break;
-            if (child_43->field_4 == 3 && child_43->field_2C->field_C == 0) {
-                child_43->field_4 = 4;
-                child_43->field_2C.address = 0;
-                if (g_E188A8->field_1FE4 != 2 && child_43->field_48) {
-                    const bool result = callVirtual<bool>(child_43->entity_30.get(), 23 /* IsKindOf */, {6});
-                    local3.field_8 = g_F87574;
-                    auto* child_48 = child_43->field_48.get();
-                    local3.field_C = g_F87578;
-                    at<u16>(&local3, 0) = 0;
-                    local3.field_10 = g_F8757C;
-                    local3.field_4.address = addressOf(child_48);
-                    s32 value2{};
-                    if (!result) {
-                        if (!child_48) {
-                            local3.field_0 = 0;
-                            local3.field_2 = 0;
-                        }
-                        else {
-                            local3.field_0 = 1;
-                            local3.field_2 = child_48->field_174;
-                        }
-                        value2 = game::exe::var::orders;
-                    }
-                    else if (!child_48) {
-                        local3.field_0 = 0;
-                        local3.field_2 = 0;
-                        value2 = game::exe::var::attackMoveOrder;
-                    }
-                    else {
-                        local3.field_0 = 1;
-                        local3.field_2 = child_48->field_174;
-                        value2 = game::exe::var::attackMoveOrder;
-                    }
-                    auto* entity_30 = child_43->entity_30.get();
-                    local3.field_14 = 0.0f;
-                    exe::Entity_IssueCommand(entity_30, value2, &local3, 1);
-                }
-                ++value;
-            }
-            if (child_43->field_4 == 2 && value > 0) {
-                exe::Shipyard_CreateLaunchedUnit(advance(self, -784), child_43);
-                --value;
-            }
-            child_43 = advance(child_43, 76);
-        }
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_846320(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word34 = memory<u32>(entry - 0x34);
+    u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
+    u32 &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50), &word54 = memory<u32>(entry - 0x54);
+    u32 &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60), &word64 = memory<u32>(entry - 0x64);
+    u32 &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C), &word70 = memory<u32>(entry - 0x70);
+    fpu.push(part<float>(arg1, 0));
+    word58 = ebp;
+    ebp = ecx;
+    word5C = ecx;
+    part<float>(word5C, 0) = float(fpu.pop());
+    word54 = ebp;
+    enter(c, entry - 0x5C, game::exe::fn::ship::stepShip, game::exe::fn::ships::Shipyard_TickAdvance + 0x17);  // UnitGameObject_TickAdvance
+    if (memory<u8>(ebp - 0x2B3) != 0) goto at846631;
+    word5C = ebx;
+    ebp += 0x470u;
+    word60 = esi;
+    esi = memory<u32>(ebp + 4);
+    ebx = 0;
+    { const u32 left = esi, right = memory<u32>(ebp + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
+    arg1 = ebx;
+    if (carry || zero) goto at84635F;
+    enter(c, entry - 0x60, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x3F);  // LIBCRT_unmatched_00bf6713
+at84635F:
+    word64 = edi;
+at846360:
+    edi = memory<u32>(ebp + 8);
+    if (memory<u32>(ebp + 4) <= edi) goto at84636D;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x4D);  // LIBCRT_unmatched_00bf6713
+at84636D:
+    if (ebp == ebp) goto at846376;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x56);  // LIBCRT_unmatched_00bf6713
+at846376:
+    if (esi == edi) goto at8464B4;
+    if (esi < memory<u32>(ebp + 8)) goto at846388;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x68);  // LIBCRT_unmatched_00bf6713
+at846388:
+    if (memory<u32>(esi + 0xC) != ebx) goto at8463BE;
+    eax = memory<u32>(esi + 4);
+    if (memory<u8>(eax + 0x5C) == u8(ebx)) goto at8464A2;
+    if (memory<u8>(eax + 0x5D) != u8(ebx)) goto at8464A2;
+    if (memory<u8>(eax + 0x60) != u8(ebx)) goto at8464A2;
+    if (memory<u8>(eax + 0x5E) != u8(ebx)) goto at8464A2;
+    arg1 += 1;
+    goto at8464A2;
+at8463BE:
+    ecx = memory<u32>(esi + 8);
+    word68 = ebx;
+    eax = entry - 0x30;
+    word6C = eax;
+    ecx += 0x1E4u;
+    enter(c, entry - 0x6C, game::exe::fn::planes::pointOfPath, game::exe::fn::ships::Shipyard_TickAdvance + 0xB2);  // ScenePath_TransformPointToWorld
+    word68 = 1;
+    ecx = entry - 0x24;
+    word6C = ecx;
+    ecx = memory<u32>(esi + 8);
+    ecx += 0x1E4u;
+    edi = eax;
+    enter(c, entry - 0x6C, game::exe::fn::planes::pointOfPath, game::exe::fn::ships::Shipyard_TickAdvance + 0xC9);  // ScenePath_TransformPointToWorld
+    fpu.push(memory<float>(eax));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi));
+    part<float>(word48, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 4));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 4));
+    part<float>(word44, 0) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 8));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 8));
+    edi = memory<u32>(esi + 0xC);
+    { const u8 left = memory<u8>(edi + 0xC8), right = u8(ebx), result = u8(left - right); zero = result == 0; }
+    part<float>(word40, 0) = float(fpu.pop());
+    fpu.push(part<float>(word44, 0));
+    fpu.push(part<float>(word48, 0));
+    fpu.push(part<float>(word40, 0));
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word4C, 0) = float(fpu.pop());
+    if (!zero) goto at846437;
+    ecx = edi;
+    enter(c, entry - 0x64, game::exe::fn::entity::refreshWorld, game::exe::fn::ships::Shipyard_TickAdvance + 0x117);  // EntityPose_RefreshWorld
+at846437:
+    ecx = memory<u32>(esi + 8);
+    word68 = ebx;
+    edx = entry - 0x18;
+    word6C = edx;
+    ecx += 0x1E4u;
+    enter(c, entry - 0x6C, game::exe::fn::planes::pointOfPath, game::exe::fn::ships::Shipyard_TickAdvance + 0x12B);  // ScenePath_TransformPointToWorld
+    fpu.push(memory<float>(edi + 0xFC));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax));
+    part<float>(word3C, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x100));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 4));
+    part<float>(word38, 0) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x104));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(eax + 8));
+    part<float>(word34, 0) = float(fpu.pop());
+    fpu.push(part<float>(word38, 0));
+    fpu.push(part<float>(word3C, 0));
+    fpu.push(part<float>(word34, 0));
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    { const double copy = fpu[2]; fpu.push(copy); }
+    fpu[3] = fpu.mul(fpu[3], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word50, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4C, 0));
+    fpu.push(part<float>(word50, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at8464A2;
+    memory<u32>(esi + 0xC) = ebx;
+at8464A2:
+    if (esi < memory<u32>(ebp + 8)) goto at8464AC;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x18C);  // LIBCRT_unmatched_00bf6713
+at8464AC:
+    esi += 0x10u;
+    goto at846360;
+at8464B4:
+    ebp = word54;
+    esi = memory<u32>(ebp + 0x484);
+    ebp += 0x480u;
+    if (esi <= memory<u32>(ebp + 8)) goto at8464CE;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x1AE);  // LIBCRT_unmatched_00bf6713
+at8464CE:
+    ebx = 2;
+at8464D3:
+    edi = memory<u32>(ebp + 8);
+    if (memory<u32>(ebp + 4) <= edi) goto at8464E0;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x1C0);  // LIBCRT_unmatched_00bf6713
+at8464E0:
+    if (ebp == ebp) goto at8464E9;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x1C9);  // LIBCRT_unmatched_00bf6713
+at8464E9:
+    if (esi == edi) goto at84662E;
+    if (esi < memory<u32>(ebp + 8)) goto at8464FB;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x1DB);  // LIBCRT_unmatched_00bf6713
+at8464FB:
+    edi = 0;
+    if (memory<u32>(esi + 4) != 3) goto at8465FC;
+    eax = memory<u32>(esi + 0x2C);
+    if (memory<u32>(eax + 0xC) != edi) goto at8465FC;
+    memory<u32>(esi + 4) = 4;
+    memory<u32>(esi + 0x2C) = edi;
+    ecx = memory<u32>(game::exe::var::theGame);
+    if (memory<u32>(ecx + 0x1FE4) == ebx) goto at8465F7;
+    if (memory<u32>(esi + 0x48) == edi) goto at8465F7;
+    ecx = memory<u32>(esi + 0x30);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x5C);
+    word68 = 6;
+    enter(c, entry - 0x68, eax, game::exe::fn::ships::Shipyard_TickAdvance + 0x224);
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
+    word10 = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    eax = memory<u32>(esi + 0x48);
+    wordC = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
+    part<u16>(word18, 0) = u16(u16(edi));
+    word8 = x0.u[0];
+    word14 = eax;
+    if (zero) goto at8465B9;
+    if (eax != edi) goto at84659A;
+    word68 = 1;
+    edx = entry - 0x18;
+    word6C = edx;
+    part<u8>(word18, 0) = u8(0);
+    part<u16>(word18, 2) = u16(u16(edi));
+    word70 = game::exe::var::attackMoveOrder;
+    goto at8465E6;
+at84659A:
+    word68 = 1;
+    edx = entry - 0x18;
+    part<u8>(word18, 0) = u8(1);
+    setWord(ecx, memory<u16>(eax + 0x174));
+    word6C = edx;
+    part<u16>(word18, 2) = u16(u16(ecx));
+    word70 = game::exe::var::attackMoveOrder;
+    goto at8465E6;
+at8465B9:
+    if (eax != edi) goto at8465C9;
+    part<u8>(word18, 0) = u8(0);
+    part<u16>(word18, 2) = u16(u16(edi));
+    goto at8465DA;
+at8465C9:
+    part<u8>(word18, 0) = u8(1);
+    setWord(eax, memory<u16>(eax + 0x174));
+    part<u16>(word18, 2) = u16(u16(eax));
+at8465DA:
+    word68 = 1;
+    ecx = entry - 0x18;
+    word6C = ecx;
+    word70 = game::exe::var::orders;
+at8465E6:
+    x0 = {};
+    ecx = memory<u32>(esi + 0x30);
+    word4 = x0.u[0];
+    enter(c, entry - 0x70, game::exe::fn::unit::orderGiven, game::exe::fn::ships::Shipyard_TickAdvance + 0x2D7);  // Entity_IssueCommand
+at8465F7:
+    arg1 += 1;
+at8465FC:
+    if (memory<u32>(esi + 4) != ebx) goto at84661C;
+    if (s32(arg1) <= s32(edi)) goto at84661C;
+    ecx = word54;
+    word68 = esi;
+    ecx += 0xFFFFFCF0u;
+    enter(c, entry - 0x68, game::exe::fn::ships::BSP_Shipyard_CreateLaunchedUnit, game::exe::fn::ships::Shipyard_TickAdvance + 0x2F7);  // Shipyard_CreateLaunchedUnit
+    arg1 -= 1;
+at84661C:
+    if (esi < memory<u32>(ebp + 8)) goto at846626;
+    enter(c, entry - 0x64, game::exe::fn::crt::invalidParameter, game::exe::fn::ships::Shipyard_TickAdvance + 0x306);  // LIBCRT_unmatched_00bf6713
+at846626:
+    esi += 0x4Cu;
+    goto at8464D3;
+at84662E:
+    edi = word64;
+    esi = word60;
+    ebx = word5C;
+at846631:
+    ebp = word58;
+    c.esp = entry + 8; return;
 }
+
 
 // 846640
 // to polish: 4 places without a name
@@ -136,7 +291,7 @@ u8 Shipyard_ReadStockProperties(Shipyard* self, LuaObject* luaObject, Object_14*
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ships::Shipyard_TickAdvance), "auto_ships", "Shipyard_TickAdvance", GAME_MEMBER(Shipyard_TickAdvance)},
+    {EXE_ROW(fn::ships::Shipyard_TickAdvance), "auto_ships", "Shipyard_TickAdvance", enter_846320},
     {EXE_ROW(fn::ships::Shipyard_ReadStockProperties), "auto_ships", "Shipyard_ReadStockProperties", GAME_MEMBER(Shipyard_ReadStockProperties)},
 };
 const bool installed = install(rows);

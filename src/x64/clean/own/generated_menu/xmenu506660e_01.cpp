@@ -1,6 +1,7 @@
 // xmenu506660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu506660e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu506660e {
@@ -292,106 +293,309 @@ AwardRecord* AwardRecord_CopyStringVectorPair(AwardRecord* self, String* from) {
 }
 
 // 5098B0
-TacticalLibraryScreen* TacticalLibraryScreen_Construct(TacticalLibraryScreen* self) {
-    exe::FrontEndScreen_Construct(self);
-    auto* simple3dScene = &self->handle;
-    exe::Simple3dScene_Construct(simple3dScene);
-    self->field_64 = kTable_BriefingScreen;
-    self->widgetHandler = kTable_BriefingScreen_;
-    self->w = kTable_TacticalLibraryScreen;
-    simple3dScene->field_0 = kTable_TacticalLibraryScreen_;
-    self->field_64 = kTable_TacticalLibraryScreen__;
-    self->widgetHandler = kTable_TacticalLibraryScreen___;
-    exe::GuiScroller_Construct(&self->scroller);
-    exe::function_BF7CD1(&self->field_318, 8, 5, kFunction_NativeStringHeader_InitializeEmpty, kFunction_NativeString_DestroyStorage);
-    exe::function_BF7CD1(&self->field_340, 8, 3, kFunction_NativeStringHeader_InitializeEmpty, kFunction_NativeString_DestroyStorage);
-    exe::function_BF7CD1(&self->field_358, 8, 13, kFunction_NativeStringHeader_InitializeEmpty, kFunction_NativeString_DestroyStorage);
-    self->field_3C8 = 0;
-    self->field_3CC = 0;
-    self->field_3D0 = 0;
-    self->field_3D8.address = 0;
-    self->field_3DC = 0;
-    self->field_3E0 = 0;
-    self->field_3E8 = 0;
-    self->field_3EC = 0;
-    self->field_3F0 = 0;
-    self->field_3F8 = 0;
-    self->field_3FC = 0;
-    self->field_400 = 0;
-    self->field_408 = 0;
-    self->field_40C = 0;
-    self->field_410 = 0;
-    self->field_418 = 0;
-    self->field_41C = 0;
-    self->field_420 = 0;
-    self->field_428 = 0;
-    self->field_42C = 0;
-    self->field_430 = 0;
-    self->field_448 = 0;
-    self->field_44C = 0;
-    self->field_450 = 0;
-    self->field_438 = 0.0f;
-    self->field_434 = 0;
-    self->field_460.address = 0;
-    self->field_464 = 0;
-    self->field_468 = 0;
-    self->field_470 = 0;
-    self->field_474 = 0;
-    self->field_478 = 0;
-    self->field_480 = 0;
-    self->field_484 = 0;
-    self->field_488 = 0;
-    self->field_494 = 0;
-    self->field_498 = 0;
-    self->field_49C = 0;
-    self->field_4A4 = 0;
-    self->field_4A8 = 0;
-    self->field_4AC = 0;
-    self->field_5C4 = 0;
-    self->field_5C8 = 0;
-    self->field_5CC = 0;
-    self->field_4BC = 0;
-    self->field_4CC = 0;
-    self->field_508 = 0;
-    self->field_50C = 0;
-    self->field_510 = 0;
-    self->field_5A0 = 0;
-    self->field_5A4 = 0;
-    self->field_5A8 = 0;
-    self->field_51C = 0;
-    self->field_520 = 0;
-    self->field_524 = 0;
-    self->field_3C0 = 0;
-    self->viewMode = 0;
-    self->field_4B8 = 0;
-    self->field_8C = 0.0f;
-    self->field_4B4 = -1;
-    self->field_70 = 0;
-    self->field_74 = 0;
-    self->field_78 = 0;
-    self->models = 0;
-    String string{};
-    string.construct(pointer<char>(kText_white_tga));
-    exe::LuaGlobals_SetFieldsNamedByStringEntries(g_F8D434, &string);
-    string.destroy();
-    self->field_C4 = 0;
-    self->field_88 = 1e+02f;
-    self->field_84 = 1e+02f;
-    self->field_80 = 1e+02f;
-    self->field_7C = 1e+02f;
-    string.construct(pointer<char>(kText_ColourRemap_tga));
-    exe::RenderResources_SetRemapTexture0(g_F8D39C, &string);
-    string.destroy();
-    string.construct(pointer<char>(kText_ColourRemap_tga));
-    exe::RenderResources_SetRemapTexture1(g_F8D39C, &string);
-    string.destroy();
-    string.construct(pointer<char>(kText_ColourRemap_tga));
-    exe::RenderResources_SetRemapTexture2(g_F8D39C, &string);
-    string.destroy();
-    string.construct(pointer<char>(kText_ColourRemap_tga));
-    exe::RenderResources_SetRemapTexture3(g_F8D39C, &string);
-    string.destroy();
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_5098B0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::BSP_TacticalLibraryScreen_Construct;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word1C = ebx;
+    word20 = esi;
+    esi = ecx;
+    word24 = edi;
+    word18 = esi;
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_FrontEndScreen_Construct, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x26);  // FrontEndScreen_Construct
+    edi = esi + 8;
+    ebx = 0;
+    ecx = edi;
+    word4 = ebx;
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_Simple3dScene_Construct, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x36);  // Simple3dScene_Construct
+    memory<u32>(esi + 0x64) = game::exe::vtable::ListListener;
+    memory<u32>(esi + 0x68) = game::exe::vtable::WidgetListener;
+    ecx = esi + 0xCC;
+    part<u8>(word4, 0) = u8(2);
+    memory<u32>(esi) = game::exe::var::rdata::tacticalLibraryScreenVtableCEB9B4;
+    memory<u32>(edi) = game::exe::var::rdata::librarySceneVtable;
+    memory<u32>(esi + 0x64) = game::exe::var::rdata::tacticalLibraryScreenVtableCEB99C;
+    memory<u32>(esi + 0x68) = game::exe::var::rdata::tacticalLibraryScreenVtableCEB97C;
+    enter(c, entry - 0x24, game::exe::fn::menu::constructScroller, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x6E);  // GuiScroller_Construct
+    word28 = game::exe::fn::other::BSP_NativeString_DestroyStorage;
+    word2C = game::exe::fn::app::BSP_NativeStringHeader_InitializeEmpty;
+    word30 = 5;
+    word34 = 8;
+    eax = esi + 0x318;
+    word38 = eax;
+    enter(c, entry - 0x38, game::exe::fn::other::fn_BF7CD1, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x88);
+    word28 = game::exe::fn::other::BSP_NativeString_DestroyStorage;
+    word2C = game::exe::fn::app::BSP_NativeStringHeader_InitializeEmpty;
+    word30 = 3;
+    word34 = 8;
+    ecx = esi + 0x340;
+    word38 = ecx;
+    part<u8>(word4, 0) = u8(3);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_BF7CD1, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0xA7);
+    word28 = game::exe::fn::other::BSP_NativeString_DestroyStorage;
+    word2C = game::exe::fn::app::BSP_NativeStringHeader_InitializeEmpty;
+    word30 = 0xDu;
+    word34 = 8;
+    edx = esi + 0x358;
+    word38 = edx;
+    part<u8>(word4, 0) = u8(4);
+    enter(c, entry - 0x38, game::exe::fn::other::fn_BF7CD1, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0xC6);
+    memory<u32>(esi + 0x3C8) = ebx;
+    memory<u32>(esi + 0x3CC) = ebx;
+    memory<u32>(esi + 0x3D0) = ebx;
+    memory<u32>(esi + 0x3D8) = ebx;
+    memory<u32>(esi + 0x3DC) = ebx;
+    memory<u32>(esi + 0x3E0) = ebx;
+    memory<u32>(esi + 0x3E8) = ebx;
+    memory<u32>(esi + 0x3EC) = ebx;
+    memory<u32>(esi + 0x3F0) = ebx;
+    memory<u32>(esi + 0x3F8) = ebx;
+    memory<u32>(esi + 0x3FC) = ebx;
+    memory<u32>(esi + 0x400) = ebx;
+    memory<u32>(esi + 0x408) = ebx;
+    memory<u32>(esi + 0x40C) = ebx;
+    memory<u32>(esi + 0x410) = ebx;
+    memory<u32>(esi + 0x418) = ebx;
+    memory<u32>(esi + 0x41C) = ebx;
+    memory<u32>(esi + 0x420) = ebx;
+    memory<u32>(esi + 0x428) = ebx;
+    memory<u32>(esi + 0x42C) = ebx;
+    memory<u32>(esi + 0x430) = ebx;
+    x0 = {};
+    memory<u32>(esi + 0x448) = ebx;
+    memory<u32>(esi + 0x44C) = ebx;
+    memory<u32>(esi + 0x450) = ebx;
+    memory<u32>(esi + 0x438) = x0.u[0];
+    memory<u32>(esi + 0x434) = ebx;
+    memory<u32>(esi + 0x460) = ebx;
+    memory<u32>(esi + 0x464) = ebx;
+    memory<u32>(esi + 0x468) = ebx;
+    memory<u32>(esi + 0x470) = ebx;
+    memory<u32>(esi + 0x474) = ebx;
+    memory<u32>(esi + 0x478) = ebx;
+    memory<u32>(esi + 0x480) = ebx;
+    memory<u32>(esi + 0x484) = ebx;
+    memory<u32>(esi + 0x488) = ebx;
+    memory<u32>(esi + 0x494) = ebx;
+    memory<u32>(esi + 0x498) = ebx;
+    memory<u32>(esi + 0x49C) = ebx;
+    memory<u32>(esi + 0x4A4) = ebx;
+    memory<u32>(esi + 0x4A8) = ebx;
+    memory<u32>(esi + 0x4AC) = ebx;
+    memory<u32>(esi + 0x5C4) = ebx;
+    memory<u32>(esi + 0x5C8) = ebx;
+    memory<u32>(esi + 0x5CC) = ebx;
+    word28 = 1;
+    word2C = 9;
+    ecx = entry - 0x14;
+    part<u8>(word4, 0) = u8(0x13u);
+    memory<u32>(esi + 0x4BC) = ebx;
+    memory<u8>(esi + 0x4CC) = u8(u8(ebx));
+    memory<u32>(esi + 0x508) = ebx;
+    memory<u32>(esi + 0x50C) = ebx;
+    memory<u32>(esi + 0x510) = ebx;
+    memory<u32>(esi + 0x5A0) = ebx;
+    memory<u32>(esi + 0x5A4) = ebx;
+    memory<u32>(esi + 0x5A8) = ebx;
+    memory<u32>(esi + 0x51C) = ebx;
+    memory<u32>(esi + 0x520) = ebx;
+    memory<u32>(esi + 0x524) = ebx;
+    memory<u32>(esi + 0x3C0) = ebx;
+    memory<u32>(esi + 0x90) = ebx;
+    memory<u32>(esi + 0x4B8) = ebx;
+    memory<u32>(esi + 0x8C) = x0.u[0];
+    memory<u32>(esi + 0x4B4) = 0xFFFFFFFFu;
+    memory<u32>(esi + 0x70) = ebx;
+    memory<u32>(esi + 0x74) = ebx;
+    memory<u32>(esi + 0x78) = ebx;
+    memory<u32>(esi + 0x6C) = ebx;
+    word14 = ebx;
+    word10 = ebx;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x25F);  // NativeString_Resize
+    eax = word10;
+    if (eax == ebx) goto at509B2D;
+    ecx = word14;
+    ecx += 1;
+    word28 = ecx;
+    word2C = game::exe::var::text::white_tga;  // "white.tga"
+    word30 = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x27A);  // _memcpy
+at509B2D:
+    ecx = memory<u32>(game::exe::var::data::data_F8D434);
+    edx = entry - 0x14;
+    word28 = edx;
+    part<u8>(word4, 0) = u8(0x14u);
+    enter(c, entry - 0x28, game::exe::fn::script::BSP_LuaGlobals_SetFieldsNamedByStringEntries, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x292);  // LuaGlobals_SetFieldsNamedByStringEntries
+    ecx = word10;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x13u);
+    if (zero) goto at509B66;
+    eax = word14;
+    word28 = 1;
+    eax += 1;
+    word2C = eax;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x2AF);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x2B6);  // SizedStoragePool_ReturnBlock
+at509B66:
+    { const u32 bits = memory<u32>(game::exe::var::rdata::rdata_CE3D08); x0 = {}; x0.u[0] = bits; }
+    word28 = 1;
+    word2C = 0xFu;
+    ecx = entry - 0x14;
+    memory<u32>(esi + 0xC4) = ebx;
+    memory<u32>(esi + 0x88) = x0.u[0];
+    memory<u32>(esi + 0x84) = x0.u[0];
+    memory<u32>(esi + 0x80) = x0.u[0];
+    memory<u32>(esi + 0x7C) = x0.u[0];
+    word14 = ebx;
+    word10 = ebx;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x2F6);  // NativeString_Resize
+    eax = word10;
+    if (eax == ebx) goto at509BC4;
+    ecx = word14;
+    ecx += 1;
+    word28 = ecx;
+    word2C = game::exe::var::text::ColourRemap_tga;  // "ColourRemap.tga"
+    word30 = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x311);  // _memcpy
+at509BC4:
+    ecx = memory<u32>(game::exe::var::ship::updateSubmarine);
+    edx = entry - 0x14;
+    word28 = edx;
+    part<u8>(word4, 0) = u8(0x15u);
+    enter(c, entry - 0x28, game::exe::fn::render::BSP_RenderResources_SetRemapTexture0, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x329);  // RenderResources_SetRemapTexture0
+    ecx = word10;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x13u);
+    if (zero) goto at509BFD;
+    eax = word14;
+    word28 = 1;
+    eax += 1;
+    word2C = eax;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x346);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x34D);  // SizedStoragePool_ReturnBlock
+at509BFD:
+    word28 = 1;
+    word2C = 0xFu;
+    ecx = entry - 0x14;
+    word14 = ebx;
+    word10 = ebx;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x362);  // NativeString_Resize
+    eax = word10;
+    if (eax == ebx) goto at509C30;
+    ecx = word14;
+    ecx += 1;
+    word28 = ecx;
+    word2C = game::exe::var::text::ColourRemap_tga;  // "ColourRemap.tga"
+    word30 = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x37D);  // _memcpy
+at509C30:
+    ecx = memory<u32>(game::exe::var::ship::updateSubmarine);
+    edx = entry - 0x14;
+    word28 = edx;
+    part<u8>(word4, 0) = u8(0x16u);
+    enter(c, entry - 0x28, game::exe::fn::render::BSP_RenderResources_SetRemapTexture1, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x395);  // RenderResources_SetRemapTexture1
+    ecx = word10;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x13u);
+    if (zero) goto at509C69;
+    eax = word14;
+    word28 = 1;
+    eax += 1;
+    word2C = eax;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x3B2);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x3B9);  // SizedStoragePool_ReturnBlock
+at509C69:
+    word28 = 1;
+    word2C = 0xFu;
+    ecx = entry - 0x14;
+    word14 = ebx;
+    word10 = ebx;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x3CE);  // NativeString_Resize
+    eax = word10;
+    if (eax == ebx) goto at509C9C;
+    ecx = word14;
+    ecx += 1;
+    word28 = ecx;
+    word2C = game::exe::var::text::ColourRemap_tga;  // "ColourRemap.tga"
+    word30 = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x3E9);  // _memcpy
+at509C9C:
+    ecx = memory<u32>(game::exe::var::ship::updateSubmarine);
+    edx = entry - 0x14;
+    word28 = edx;
+    part<u8>(word4, 0) = u8(0x17u);
+    enter(c, entry - 0x28, game::exe::fn::render::BSP_RenderResources_SetRemapTexture2, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x401);  // RenderResources_SetRemapTexture2
+    ecx = word10;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x13u);
+    if (zero) goto at509CD5;
+    eax = word14;
+    word28 = 1;
+    eax += 1;
+    word2C = eax;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x41E);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x425);  // SizedStoragePool_ReturnBlock
+at509CD5:
+    word28 = 1;
+    word2C = 0xFu;
+    ecx = entry - 0x14;
+    word14 = ebx;
+    word10 = ebx;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x43A);  // NativeString_Resize
+    eax = word10;
+    if (eax == ebx) goto at509D08;
+    ecx = word14;
+    ecx += 1;
+    word28 = ecx;
+    word2C = game::exe::var::text::ColourRemap_tga;  // "ColourRemap.tga"
+    word30 = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x455);  // _memcpy
+at509D08:
+    ecx = memory<u32>(game::exe::var::ship::updateSubmarine);
+    edx = entry - 0x14;
+    word28 = edx;
+    part<u8>(word4, 0) = u8(0x18u);
+    enter(c, entry - 0x28, game::exe::fn::render::BSP_RenderResources_SetRemapTexture3, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x46D);  // RenderResources_SetRemapTexture3
+    ecx = word10;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0x13u);
+    if (zero) goto at509D41;
+    eax = word14;
+    word28 = 1;
+    eax += 1;
+    word2C = eax;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x48A);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x30, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::other::BSP_TacticalLibraryScreen_Construct + 0x491);  // SizedStoragePool_ReturnBlock
+at509D41:
+    ecx = wordC;
+    edi = word24;
+    eax = esi;
+    esi = word20;
+    ebx = word1C;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
 
 // 509DE0
@@ -542,7 +746,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::TMPL_Rec6CVector_InsertN_00509390), "auto_menu", "TMPL_Rec6CVector_InsertN", GAME_MEMBER(TMPL_Rec6CVector_InsertN)},
     {EXE_ROW(fn::menu::fn_5096B0), "auto_menu", "function_5096B0", GAME_CDECL(function_5096B0)},
     {EXE_ROW(fn::other::BSP_AwardRecord_CopyStringVectorPair), "auto_menu", "AwardRecord_CopyStringVectorPair", GAME_MEMBER(AwardRecord_CopyStringVectorPair)},
-    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_Construct), "auto_menu", "TacticalLibraryScreen_Construct", GAME_MEMBER(TacticalLibraryScreen_Construct)},
+    {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_Construct), "auto_menu", "TacticalLibraryScreen_Construct", enter_5098B0},
     {EXE_ROW(fn::other::BSP_TacticalLibraryScreen_BuildMapEntries), "auto_menu", "TacticalLibraryScreen_BuildMapEntries", GAME_MEMBER(TacticalLibraryScreen_BuildMapEntries)},
     {EXE_ROW(fn::menu::function_50A060), "auto_menu", "function_50A060", GAME_MEMBER(function_50A060)},
     {EXE_ROW(fn::menu::fn_50A110), "auto_menu", "function_50A110", GAME_MEMBER(function_50A110)},
@@ -554,7 +758,7 @@ extern "C" const x32::Fn k3a_005071B0 = GAME_MEMBER(function_5071B0); extern "C"
 extern "C" const x32::Fn k3a_00509390 = GAME_MEMBER(TMPL_Rec6CVector_InsertN); extern "C" void k3_00509390(x32::Cpu& c) { k3a_00509390(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005096B0 = GAME_CDECL(function_5096B0); extern "C" void k3_005096B0(x32::Cpu& c) { k3a_005096B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00509830 = GAME_MEMBER(AwardRecord_CopyStringVectorPair); extern "C" void k3_00509830(x32::Cpu& c) { k3a_00509830(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005098B0 = GAME_MEMBER(TacticalLibraryScreen_Construct); extern "C" void k3_005098B0(x32::Cpu& c) { k3a_005098B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005098B0 = enter_5098B0; extern "C" void k3_005098B0(x32::Cpu& c) { k3a_005098B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00509DE0 = GAME_MEMBER(TacticalLibraryScreen_BuildMapEntries); extern "C" void k3_00509DE0(x32::Cpu& c) { k3a_00509DE0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050A110 = GAME_MEMBER(function_50A110); extern "C" void k3_0050A110(x32::Cpu& c) { k3a_0050A110(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0050A210 = GAME_MEMBER(AwardRecord_CopyConstruct); extern "C" void k3_0050A210(x32::Cpu& c) { k3a_0050A210(c); }   // K3 direct target

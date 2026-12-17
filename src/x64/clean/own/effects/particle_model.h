@@ -54,7 +54,7 @@ struct FlyingEmitter {
     Ref<ParticleModel> model;
     float speedShare, verticalShare, windShare, opacity;
     float particlesLeft[12], emittersLeft[8];                             // parts of a birth that wait for the next step
-    float share() const { return std::min(age * sharePerSecond, 100.0f); }
+    float share() const { const float s = age * sharePerSecond; return 100.0f > s ? s : 100.0f; }   // as the exe: not a number counts as the end
     void begin(ParticleModel* owner, EmitterKind* newKind, float time, Vec3 inheritedFrom);
     const Matrix& space() const;                                          // in which its directions are meant
 };

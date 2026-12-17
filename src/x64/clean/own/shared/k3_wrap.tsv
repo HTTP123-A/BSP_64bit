@@ -13,7 +13,6 @@
 004193E0	math_geom	CC_FASTCALL	mg32_vec3_length_sq_4193e0
 00419FC0	ai_clean	EXPR	&x32::FnT<decltype(&::ultra::aiclean::distanceToCoast)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::distanceToCoast>
 0041AEA0	ai_clean	EXPR	&x32::FnT<decltype(&::ultra::aiclean::zoneSide)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::zoneSide>
-0041BC20	ai_clean	EXPR	&x32::FnT<decltype(&::ultra::aiclean::terrainHeight)>::adapt<x32::CC_FASTCALL, &::ultra::aiclean::terrainHeight>
 00427C90	math_geom	CC_FASTCALL	mg32_vec3_sub_427c90
 00427E30	math_geom	CC_FASTCALL	mg32_vec3_length_sq2_427e30
 00427EB0	math_geom	CC_FASTCALL	mg32_pose_world_pos_427eb0
@@ -25,7 +24,6 @@
 0042D5E0	camera_input	CC_FASTCALL	ultra::camport::hook_0042D5E0
 0042D7E0	math_geom	CC_FASTCALL	mg32_pose_world_42d7e0
 0042DFD0	physics_port	EXPR	&::ultra::physport::Guest<80>
-0042ED50	scene_data	CC_FASTCALL	scd32_node_invalidate_pose_42ed50
 0042F800	camera_input	CC_FASTCALL	ultra::camport::hook_0042F800
 0042FEE0	weapon	CC_FASTCALL	weapon32_torp_cam_set_target_42fee0
 00431210	mission_rules	CC_FASTCALL	mr32_mb_cfg_vectors_destroy_431210
@@ -325,7 +323,6 @@
 00862CD0	weapon	CC_FASTCALL	weapon32_gunnery_record_update_862cd0
 008633D0	weapon	CC_FASTCALL	weapon32_gunnery_cat_accepts_8633d0
 00874C90	game_world	CC_FASTCALL	gw32_tickreg_flush_pending_874c90
-008759B0	game_world	CC_FASTCALL	gw32_tick_element_run_subnodes_8759b0
 0087C700	unit_entity	CC_FASTCALL	ue32_damageable_class_destruct_87c700
 00880A60	world_geo	CC_FASTCALL	wgeo32_patchidx_push_880a60
 00884FC0	mission_rules	CC_FASTCALL	mr32_ma_variant_ctor_string_884fc0
@@ -422,7 +419,6 @@
 00984EB0	mission_rules	CC_FASTCALL	mr32_wm_disp_stock_984eb0
 00985C50	audio_port	CC_FASTCALL	aup32_warning_dispatch_music_985c50
 00985F30	mission_rules	CC_FASTCALL	mr32_wm_disp_chat_985f30
-0098A750	game_world	CC_FASTCALL	gw32_spatial_node_rebuild_bounds_98a750
 0098AD60	game_world	CC_FASTCALL	gw32_spatial_cell_of_point_98ad60
 0098ADD0	game_world	CC_FASTCALL	gw32_spatial_query_segment_98add0
 0098B370	game_world	CC_FASTCALL	gw32_spatial_sweep_segments_98b370

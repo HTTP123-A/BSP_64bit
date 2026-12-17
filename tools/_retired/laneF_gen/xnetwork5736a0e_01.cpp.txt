@@ -1,0 +1,12 @@
+// 573C00
+s32 MultiSessionBrowserScreen_CollectChildren(MultiSessionBrowserScreen* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->filterList);
+    return exe::function_4D6790(arg1, &self->field_2C);
+}
+
+// 573C00
+s32 MultiSessionBrowserScreen_CollectChildren(MultiSessionBrowserScreen* self, s32 arg1) {
+    exe::function_4D6790(arg1, &self->filterList);
+    return exe::function_4D6790(arg1, &self->field_2C);
+}
+

@@ -99,9 +99,19 @@ TempAddedAnim* TempAddedAnim_Construct(TempAddedAnim* self, Object_12* object, A
 }
 
 // 499200
-s32 Library_PointerVectorResizeZeroFill(Library* self, s32 arg1) {
-    return exe::function_4958C0(self, arg1, 0);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_499200(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    eax = arg1;
+    word4 = 0;
+    word8 = eax;
+    enter(c, entry - 8, game::exe::fn::other::fn_4958C0, game::exe::fn::scene::Library_PointerVectorResizeZeroFill + 0xC);
+    c.esp = entry + 8; return;
 }
+
 
 // 499320
 void* function_499320(Object_17* self, u32* recordKey) {
@@ -666,7 +676,7 @@ void enter_49CF80(Cpu& c) { enterPrivate(c, 1, [&] { return TrafficRecord_ApplyP
 x32::Rep rows[] = {
     {EXE_ROW(fn::scene::ListGroup_ReleaseMember), "auto_scene", "ListGroup_ReleaseMember", GAME_MEMBER(ListGroup_ReleaseMember)},
     {EXE_ROW(fn::models::BSP_TempAddedAnim_Construct), "auto_scene", "TempAddedAnim_Construct", GAME_MEMBER(TempAddedAnim_Construct)},
-    {EXE_ROW(fn::scene::Library_PointerVectorResizeZeroFill), "auto_scene", "Library_PointerVectorResizeZeroFill", GAME_MEMBER(Library_PointerVectorResizeZeroFill)},
+    {EXE_ROW(fn::scene::Library_PointerVectorResizeZeroFill), "auto_scene", "Library_PointerVectorResizeZeroFill", enter_499200},
     {EXE_ROW(fn::scene::fn_499320), "auto_scene", "function_499320", GAME_MEMBER(function_499320)},
     {s32(game::exe::fn::other::BSP_TrafficRecordOwner_Destruct), "auto_scene", "TrafficRecordOwner_Destruct", enter_49C6E0},
     {s32(game::exe::fn::other::BSP_TrafficRecord_ApplyProperties), "auto_scene", "TrafficRecord_ApplyProperties", enter_49CF80},

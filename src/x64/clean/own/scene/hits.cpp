@@ -76,21 +76,38 @@ void sharesOfCorners(float* first, float* second, float ax, float az, float bx, 
 }
 
 // ---- a line and a square of the ground, made of two triangles that share the edge from corner 1 to corner 3. Only from above; the line has no ends here
-double volume(const Exact& a, const Exact& b, const Exact& c) { return static_cast<float>(dot(a, cross(b, c))); }
-bool lineHitsSquare(const Vec3* corner0, const Vec3* corner1, const Vec3* corner2, const Vec3* corner3, const Vec3* from, const Vec3* to, Vec3* hit) {
-    const auto seen = [from](const Vec3* p) { return exact(*p - *from); };
-    const Exact way = exact(*to - *from), p1 = seen(corner1), p3 = seen(corner3);
-    const double beside = static_cast<float>(dot(cross(p1, way), p3));    // on which side of the shared edge
-    const bool isSecond = !(beside < 0);
+// The exe does this with x87 numbers, and what they round to depends on the precision of the thread (as hot_pose.cpp): T = float at 24 bits (every operation rounds
+// to float), double at 53 bits (a product or a sum is kept until the exe stores it). Every stored value is a float. The cross product (4F9B30) subtracts the
+// products and rounds once; a dot product (ADEB40 and the sums in ADEB80) adds y and x first, then z.
+template <class T> Vec3 crossOfFloats(Vec3 a, Vec3 b) {
+    const auto part = [](float p, float q, float r, float s) { return static_cast<float>(static_cast<T>(static_cast<T>(p) * q) - static_cast<T>(static_cast<T>(r) * s)); };
+    return {part(a.y, b.z, a.z, b.y), part(a.z, b.x, a.x, b.z), part(a.x, b.y, a.y, b.x)};
+}
+template <class T> float dotOfFloats(Vec3 a, Vec3 b) {
+    const T yx = static_cast<T>(static_cast<T>(static_cast<T>(a.y) * b.y) + static_cast<T>(static_cast<T>(a.x) * b.x));
+    return static_cast<float>(static_cast<T>(yx + static_cast<T>(static_cast<T>(a.z) * b.z)));
+}
+template <class T> float volume(Vec3 first, Vec3 second, Vec3 third) { return dotOfFloats<T>(crossOfFloats<T>(second, third), first); }   // ADEB40
+template <class T> bool hitsSquare(const Vec3* corner0, const Vec3* corner1, const Vec3* corner2, const Vec3* corner3, const Vec3* from, const Vec3* to, Vec3* hit) {
+    const Vec3 way = *to - *from, p1 = *corner1 - *from, p3 = *corner3 - *from;
+    const Vec3 edge = crossOfFloats<T>(p1, way);                           // the shared edge seen from the line
+    const float beside = dotOfFloats<T>(edge, p3);                         // on which side of it; no number (NaN) goes with the first triangle
+    const bool isSecond = beside >= 0;
     const Vec3* outer = isSecond ? corner2 : corner0;
-    const Exact p = seen(outer);
-    const double share3 = static_cast<float>(dot(cross(p1, way), p)) * (isSecond ? -1.0 : 1.0);
+    const Vec3 p = *outer - *from;
+    const float edgeToOuter = dotOfFloats<T>(edge, p);
+    const float share3 = isSecond ? -edgeToOuter : edgeToOuter;
     if (share3 < 0) return false;
-    const double share1 = isSecond ? volume(way, p, p3) : volume(way, p3, p);
+    const float share1 = isSecond ? volume<T>(way, p, p3) : volume<T>(way, p3, p);
     if (share1 < 0) return false;
-    const double shareOuter = std::fabs(beside), one = static_cast<float>(1.0 / (share1 + share3 + shareOuter));
-    *hit = rounded(exact(*corner1) * (share1 * one) + exact(*outer) * (shareOuter * one) + exact(*corner3) * (share3 * one));
+    const float shareOuter = isSecond ? beside : -beside;
+    const float one = static_cast<float>(static_cast<T>(1) / static_cast<T>(static_cast<T>(static_cast<T>(share3) + shareOuter) + share1));
+    const float weight3 = share3 * one, weightOuter = shareOuter * one, weight1 = share1 * one;
+    *hit = (*corner3 * weight3 + *outer * weightOuter) + *corner1 * weight1;
     return true;
+}
+bool lineHitsSquare(const Vec3* corner0, const Vec3* corner1, const Vec3* corner2, const Vec3* corner3, const Vec3* from, const Vec3* to, Vec3* hit) {
+    return (cpu().cw & 0x300) == 0 ? hitsSquare<float>(corner0, corner1, corner2, corner3, from, to, hit) : hitsSquare<double>(corner0, corner1, corner2, corner3, from, to, hit);
 }
 
 // ---- a line and the ground of one tile: from square to square, always over the side that is reached first
@@ -99,8 +116,9 @@ struct Axis {                                                             // one
     float next, perSquare;                                                // parts of the line: where the next side is crossed, and how much a square takes
     Axis(float from, float to) {
         constexpr double kSquare = 9.375;                                 // metres
-        at = static_cast<s32>(std::floor(from / kSquare));
-        last = static_cast<s32>(std::floor(to / kSquare));
+        const auto squareOf = [](float v) { return static_cast<s32>(std::floor(static_cast<double>(static_cast<float>(v / kSquare)))); };   // the exe rounds the quotient to a float first
+        at = squareOf(from);
+        last = squareOf(to);
         step = to > from ? 1 : -1;
         const double low = at * kSquare;
         next = static_cast<float>(step > 0 ? (low + kSquare - from) / (double{to} - from) : (from - low) / (double{from} - to));

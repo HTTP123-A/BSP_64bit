@@ -40,8 +40,16 @@ u16 halfOf(float number) {                                                // 16-
     } else size += 0xC8000000;
     return static_cast<u16>(sign | ((size + 0xFFF + (size >> 13 & 1)) >> 13 & 0x7FFF));
 }
+// B00880: the corners and their half floats; the last two words are not set
+void setPicture(Picture& picture, const Picture::Corner& from, const Picture::Corner& to) {
+    picture.from = from;
+    picture.to = to;
+    for (int i = 0; i < 4; ++i) picture.half[i] = halfOf(reinterpret_cast<const float*>(&picture.from)[i]);
+}
 Picture pictureOf(const Picture::Corner& from, const Picture::Corner& to) {
-    return {from, to, {halfOf(from.u), halfOf(from.v), halfOf(to.u), halfOf(to.v)}, {}};
+    Picture picture{};
+    setPicture(picture, from, to);
+    return picture;
 }
 }  // namespace
 
@@ -86,10 +94,9 @@ void ParticleKind::construct(const String& newName, SystemKind* owner, EmitterKi
     unknown58 = 0.0f;
     unknown78 = 1;
     for (const CurveName<ParticleKind>& c : kCurves) (this->*c.place).address = 0;
-    for (const SwitchName& s : kSwitches) this->*s.place = 0;
+    for (const SwitchName& s : kSwitches) this->*s.place = 0;              // also EmitLight, which B01150 left to old memory
     picturesRepeat = 1;
     layer = firstPicture = lastPicture = 0;
-    hasLight = 0;
     addPicture({0.0f, 0.0f}, {0.98f, 0.98f});
 }
 void ParticleKind::destroy() {
@@ -127,22 +134,30 @@ bool ParticleKind::loadPictures(const char* texture) {
 }
 s32 ParticleKind::pictureNumber(s32 wanted) const {
     const s32 count = lastPicture - firstPicture + 1;
-    if (picturesRepeat) return count > 0 ? ((wanted - firstPicture) % count + count) % count + firstPicture : firstPicture;                                          // also before the first one
+    if (picturesRepeat) return count > 0 ? (wanted - firstPicture) % count + firstPicture : firstPicture;                                          // B06A90: idiv, the rest keeps its sign (below the first one it ends below it)
     return wanted < firstPicture ? firstPicture : std::min(wanted, lastPicture);
 }
-void ParticleKind::setShader(const char* shader) { isAdditive = compareNames(shader ? shader : "", "Additive") == 0; }
-void ParticleKind::nameMaterial(const char* file) {
-    if (layer >= 0 && layer < system->layerCount) system->layers[layer]->material.assign(file);                                                                      // the game did not look whether there is a layer
+void ParticleKind::setShader(const char* shader) { isAdditive = isWord(shader, "Additive"); }      // B07C80 and its twins
+void ParticleKind::nameMaterial(const char* file) {                    // B07660 and its twins: no look at whether there is a layer, the place is a 32-bit address
+    Ref<Ref<LayerKind>> place;
+    place.address = system.address + static_cast<u32>(offsetof(SystemKind, layers)) + static_cast<u32>(layer) * 4u;
+    LayerKind* target = place->get();
+    String name;                                                          // a text by value, as B075D0 takes it (and ends it)
+    name.construct(file);
+    target->material.assign(name.view());
+    name.destroy();
 }
-bool ParticleKind::readSwitch(const char* text) {
-    const Words words(text);
-    const Word switchName = words[0], value = words[1];
-    if (switchName.is("Texture")) loadPictures(value.text);
-    else if (switchName.is("Layer")) layer = system->findLayer(value.text, static_cast<s32>(std::strlen(value.text)));
-    else if (switchName.is("Shader")) callVirtual(this, 4, {value.text}); // setShader; models and tracers have none
+bool ParticleKind::readSwitch(const char* line) {
+    // B015C0: the first word is taken again for each name, the value word after a name that fits (readEmitterSwitch's way)
+    if (wordOf(line, 0).is("Texture")) loadPictures(wordOf(line, 1).get());
+    else if (wordOf(line, 0).is("Layer")) {
+        const PoolText value(wordOf(line, 1).get());
+        const OwnedString name(value.get());                              // the game passes the layer's name as a text by value (AF4360)
+        layer = system->findLayer(name.characters.get(), name.length);
+    } else if (wordOf(line, 0).is("Shader")) callVirtual(this, 4, {wordOf(line, 1).get()});   // setShader; models and tracers have none
     else {
         for (const SwitchName& s : kSwitches)
-            if (switchName.is(s.name)) { this->*s.place = value.isOn(); return true; }
+            if (wordOf(line, 0).is(s.name)) { this->*s.place = wordOf(line, 1).whole() > 0; return true; }
         return false;
     }
     return true;
@@ -180,9 +195,21 @@ void AxialKind::setAlignment(const char* name) {                          // as 
     else alignment = kCentre;
     call(exe::fn::other::BSP_NativeString_DestroyStorage, &text);
 }
+// AF8940: from the last one down: let go of it (the last user deletes it), then the place is 0 and the count one less. The capacity is not looked at.
+static void forgetModelsOf(ObjectKind* kind) {
+    while (kind->models.count != 0) {
+        Ref<Counted<CountedObject>> place;
+        place.address = kind->models.items.address + static_cast<u32>(kind->models.count) * 4u - 4u;
+        if (CountedObject* model = place->get()) {
+            if (_InterlockedDecrement(reinterpret_cast<long*>(&model->users)) == 0) callVirtual(model, 0);
+            place->address = 0;
+        }
+        if (kind->models.count != 0) --kind->models.count;                            // read again: the deleted model may have changed it
+    }
+}
 // NAME.mdl, or NAME01.mdl: then all numbers from there on
 void ObjectKind::loadModels(const char* file) {
-    models.resize(0);
+    forgetModelsOf(this);
     void* files = global<Ref<void>>(exe::var::mission::fileSystem).get();
     OwnedString resolved(file ? file : "");
     call(exe::fn::effects::resolveName, files, {&resolved});
@@ -195,8 +222,9 @@ void ObjectKind::loadModels(const char* file) {
         const u32 manager = call(exe::fn::effects::resources, 0), kind = global<u32>(exe::var::effects::resourceKind);
         Counted<CountedObject> model;                                     // ours already: the manager counted it
         model.address = kind ? call(exe::fn::effects::loadResource, manager, {&wanted, kind}) : call(exe::fn::effects::loadDefaultResource, manager, {&wanted});
-        models.reserve(models.count + 1);
-        models.items[models.count++] = model;
+        if (models.count == models.capacity) models.reserve(std::max(models.capacity * 2, 1));   // AF8350: only when full, to twice
+        if (Counted<CountedObject>* to = models.place(models.count)) to->address = model.address;
+        ++models.count;
         return true;
     };
     size_t digits = 0;
@@ -234,74 +262,77 @@ void TracerKind::loadTracerPictures(const char* texture) {
     }
 }
 
-// ---- reading: the lines that only one kind knows
+// ---- reading: the lines that only one kind knows. name: the line's second word; a value word is asked for by the name that fits
 namespace {
-bool readOwnLine(ParticleKind*, const Param&) { return false; }           // a line without a curve
-bool readOwnLine(AxialKind* kind, const Param& param) {
-    if (param.is("FollowDirection")) kind->followsWay = param.value().isOn();
-    else if (param.is("AxialScaleType")) kind->setAlignment(param.value().text);
+bool readOwnLine(ParticleKind*, const PoolText&, const PoolText&) { return false; }                                                                    // a line without a curve
+bool readOwnLine(AxialKind* kind, const PoolText& name, const PoolText& line) {
+    if (name.is("FollowDirection")) kind->followsWay = wordOf(line, 2).whole() > 0;
+    else if (name.is("AxialScaleType")) kind->setAlignment(wordOf(line, 2).get());
     else return false;
     return true;
 }
-bool readOwnLine(ObjectKind* kind, const Param& param) {
-    if (!param.is("Model")) return false;
-    callVirtual(kind, 8, {param.value().text});                           // loadModels
+bool readOwnLine(ObjectKind* kind, const PoolText& name, const PoolText& line) {
+    if (!name.is("Model")) return false;
+    callVirtual(kind, 8, {wordOf(line, 2).get()});                        // loadModels
     return true;
 }
-bool readOwnLine(TracerKind* kind, const Param& param) {
-    if (param.is("ShowBullet")) kind->showsBullet = param.value().isOn();
-    else if (param.is("BulletHeadTexture")) setRef(kind->headPicture, findPicture(param.value().text));
-    else if (param.is("BulletTailTexture")) setRef(kind->tailPicture, findPicture(param.value().text));
-    else if (param.is("TracerTexture")) kind->loadTracerPictures(param.value().text);
+bool readOwnLine(TracerKind* kind, const PoolText& name, const PoolText& line) {
+    if (name.is("ShowBullet")) kind->showsBullet = wordOf(line, 2).whole() > 0;
+    else if (name.is("BulletHeadTexture")) setRef(kind->headPicture, findPicture(wordOf(line, 2).get()));
+    else if (name.is("BulletTailTexture")) setRef(kind->tailPicture, findPicture(wordOf(line, 2).get()));
+    else if (name.is("TracerTexture")) kind->loadTracerPictures(wordOf(line, 2).get());
     else return false;
     return true;
 }
-void readOwnCurve(SpriteKind* kind, const Param& param, CurveParam& curve) {
-    if (param.is("Size")) kind->setSize(makeCurve(curve.keys, curve.spread));
-    else takeCurve(kind, kSpriteCurves, param.name.text, curve.keys, curve.spread);
+// the curves only one kind has; as the game, a curve named twice loses the first one (not ended)
+void readOwnCurve(SpriteKind* kind, const PoolText& name, CurveParam& curve) {
+    if (name.is("Size")) kind->setSize(makeCurve(curve.keys, curve.spread()));
+    else takeCurve(kind, kSpriteCurves, name.get(), curve.keys, curve.spread());
 }
-void readOwnCurve(FloatingKind* kind, const Param& param, CurveParam& curve) { takeCurve(kind, kFloatingCurves, param.name.text, curve.keys, curve.spread); }
-void readOwnCurve(AxialKind* kind, const Param& param, CurveParam& curve) {
-    if (param.is("AngleElevation")) kind->elevation = curve.first();
-    else if (param.is("AngleHeading")) kind->heading = curve.first();
-    else { takeCurve(kind, kAxialCurves, param.name.text, curve.keys, curve.spread); return; }
+void readOwnCurve(FloatingKind* kind, const PoolText& name, CurveParam& curve) { takeCurve(kind, kFloatingCurves, name.get(), curve.keys, curve.spread()); }
+void readOwnCurve(AxialKind* kind, const PoolText& name, CurveParam& curve) {
+    if (name.is("AngleElevation")) kind->elevation = curve.first();
+    else if (name.is("AngleHeading")) kind->heading = curve.first();
+    else { takeCurve(kind, kAxialCurves, name.get(), curve.keys, curve.spread()); return; }
     kind->findAxis();
 }
-void readOwnCurve(ObjectKind* kind, const Param& param, CurveParam& curve) {
-    if (param.is("Size")) kind->setSize(makeCurve(curve.keys, curve.spread));
-    else takeCurve(kind, kObjectCurves, param.name.text, curve.keys, curve.spread);
+void readOwnCurve(ObjectKind* kind, const PoolText& name, CurveParam& curve) {
+    if (name.is("Size")) kind->setSize(makeCurve(curve.keys, curve.spread()));
+    else takeCurve(kind, kObjectCurves, name.get(), curve.keys, curve.spread());
 }
-void readOwnCurve(TracerKind* kind, const Param& param, CurveParam& curve) {
-    if (param.is("MaxSegmentNum")) kind->mostPieces = curve.first();
-    else if (param.is("MinSegmentLength")) kind->shortestPiece = curve.first();
-    else if (param.is("SegmentLifeTime")) kind->pieceLife = curve.first();
-    else if (param.is("BulletLifeTime")) kind->bulletLife = curve.first();
-    else if (param.is("BulletTailLength")) kind->tailLength = curve.first();
-    else if (param.is("TileLength")) takeCurve(kind, kTracerCurves, param.name.text, curve.keys, 0.0f);                                                              // no chance part; the game left it to chance
-    else if (!takeCurve(kind, kTracerCurves, param.name.text, curve.keys, curve.spread))
-        for (const ColourName& c : kTracerColours) {
-            if (!param.is(c.name)) continue;
-            Ref<Curve>& place = (kind->*c.colour)[c.part];
-            endCurve(place);
-            setRef(place, makeCurve(curve.keys, curve.spread));
-        }
+void readOwnCurve(TracerKind* kind, const PoolText& name, CurveParam& curve) {
+    if (name.is("MaxSegmentNum")) kind->mostPieces = curve.first();
+    else if (name.is("MinSegmentLength")) kind->shortestPiece = curve.first();
+    else if (name.is("SegmentLifeTime")) kind->pieceLife = curve.first();
+    else if (name.is("BulletLifeTime")) kind->bulletLife = curve.first();
+    else if (name.is("BulletTailLength")) kind->tailLength = curve.first();
+    else if (name.is("TileLength")) takeCurve(kind, kTracerCurves, name.get(), curve.keys, 0.0f);                                                                  // no chance part; the game left it to the pool's old memory
+    else if (!takeCurve(kind, kTracerCurves, name.get(), curve.keys, curve.spread()))
+        for (const ColourName& c : kTracerColours)
+            if (name.is(c.name)) setRef((kind->*c.colour)[c.part], makeCurve(curve.keys, curve.spread()));
 }
+// B08AC0 and its twins: the lines of the block, each one taken apart word by word in the game's order
 template <class KIND> bool readKind(KIND* kind, TextFile* file) {
     if constexpr (!std::is_same_v<KIND, FloatingKind> && !std::is_same_v<KIND, AxialKind>) kind->hasLight = 0;
-    file->readBlock([&](const Words& words) {
-        if (!words[0].is("Param")) return;
-        const Param param(words);
-        if (kind->readSwitch(param.text()) || readOwnLine(kind, param)) return;
-        CurveParam curve(words);
-        if (!kind->readCurve(param.name.text, curve.keys, curve.spread)) readOwnCurve(kind, param, curve);
+    PoolText line;
+    file->forEachLine(line, [&](const PoolText& text) {
+        if (!wordOf(text, 0).is("Param")) return;
+        if (kind->readSwitch(restOf(text, 1).get())) return;
+        const PoolText name = wordOf(text, 1);
+        if (readOwnLine(kind, name, text)) return;
+        CurveParam curve(text);
+        if (!kind->readCurve(name.get(), curve.keys, curve.spread())) readOwnCurve(kind, name, curve);
     });
     return true;
 }
 
 // ---- beginning and end. TABLE: of the kind that is used; the game has a second one for an empty base class of three kinds
 template <class KIND, u32 TABLE, ParticleKind::Shape SHAPE> KIND* constructKind(KIND* kind, const String* name, SystemKind* system, EmitterKind* emitter) {
-    std::memset(static_cast<void*>(reinterpret_cast<u8*>(kind) + sizeof(ParticleKind)), 0, sizeof(KIND) - sizeof(ParticleKind));
     kind->construct(*name, system, emitter);
+    // the own fields start at 0. The game's constructors set only some of them and its readers then wrote the curves over the
+    // rest; its blocks came from a heap that was still clean. Ours are not: a reader or destroy would end curves of old memory
+    // (B10.71: crash in readTracer at mission load)
+    std::memset(static_cast<void*>(reinterpret_cast<u8*>(kind) + sizeof(ParticleKind)), 0, sizeof(KIND) - sizeof(ParticleKind));
     kind->table = TABLE;
     kind->shape = SHAPE;
     return kind;
@@ -358,7 +389,7 @@ namespace {
 ParticleKind* constructParticle(ParticleKind* kind, const String* name, SystemKind* system, EmitterKind* emitter) { kind->construct(*name, system, emitter); return kind; }
 void destroyParticle(ParticleKind* kind) { kind->destroy(); }
 bool readParticleSwitch(ParticleKind* kind, const Ref<const char>* line) { return kind->readSwitch(line->get()); }
-bool readParticleCurve(ParticleKind* kind, const Ref<const char>* name, CurveKeys* keys, float percent) { return kind->readCurve(name->get(), *keys, percent * 0.01f); }
+bool readParticleCurve(ParticleKind* kind, const Ref<const char>* name, CurveKeys* keys, float percent) { return kind->readCurve(name->get(), *keys, spreadOf(percent)); }
 bool loadPictures(ParticleKind* kind, const char* texture) { return kind->loadPictures(texture); }
 void limitPictures(ParticleKind* kind) { kind->limitPictures(); }
 s32 pictureNumber(const ParticleKind* kind, s32 wanted) { return kind->pictureNumber(wanted); }
@@ -370,14 +401,21 @@ void findAxis(AxialKind* kind) { kind->findAxis(); }
 void setAlignment(AxialKind* kind, const char* name) { kind->setAlignment(name); }
 void setSpriteSize(SpriteKind* kind, Curve* curve) { kind->setSize(curve); }
 void setObjectSize(ObjectKind* kind, Curve* curve) { kind->setSize(curve); }
-void forgetModels(ObjectKind* kind) { kind->models.resize(0); }
+void forgetModels(ObjectKind* kind) { forgetModelsOf(kind); }
 void loadModels(ObjectKind* kind, const char* file) { kind->loadModels(file); }
 void loadTracerPictures(TracerKind* kind, const char* texture) { kind->loadTracerPictures(texture); }
 ParticleKind* createKind(const String* type, const String* name, EmitterKind* emitter, TextFile* file) { return createParticle(*name, *type, emitter, *file); }
-Picture* constructPicture(Picture* picture, const Picture::Corner* from, const Picture::Corner* to) { *picture = pictureOf(*from, *to); return picture; }
+Picture* constructPicture(Picture* picture, const Picture::Corner* from, const Picture::Corner* to) { setPicture(*picture, *from, *to); return picture; }
 void appendPicture(Array<Picture>* pictures, const Picture* picture) { pictures->append(*picture); }
-void destroyPictures(Array<Picture>* pictures) { pictures->count = 0; release(pictures->items.get()); }
-void clearPictures(Array<Picture>* pictures) { pictures->count = 0; }
+// B00F30 / B00F70: resize(0) of plain values (a capacity below 0 first takes a block of one; the places are not touched), then the free
+void clearPictures(Array<Picture>* pictures) {
+    if (pictures->capacity < 0) pictures->reserve(0);
+    pictures->count = 0;
+}
+void destroyPictures(Array<Picture>* pictures) {
+    clearPictures(pictures);
+    release(pictures->items.get());
+}
 int countPictures(const char* texture) { return PictureSeries(texture).count(); }
 String* nameOfPicture(String* to, const char* texture, s32 number) { to->construct(PictureSeries(texture)[number].text); return to; }
 

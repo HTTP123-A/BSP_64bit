@@ -1,0 +1,24 @@
+// 6ADDC0
+// the saved field holds "T:" and the path of a table from the globals: puts the table itself in its place. Object and key are given by value.
+void MissionLoad_ResolveTableRefByStringKey(s32, s32, s32, s32, s32, s32, char*) {
+    LuaObject& owner = argumentObject<LuaObject>(1);
+    String& name = argumentObject<String>(6);
+    LuaObject saved{};
+    exe::LuaObject_GetByNativeString(&owner, &saved, &name);
+    {
+        OwnedString path;
+        {
+            OwnedString text;
+            exe::NativeString_Substring(exe::NativeString_Assign(&text, exe::LuaObject_GetString(&saved)), &path, 3, kToTheEnd);
+        }
+        LuaObject table{};
+        exe::LuaStateOwner_GetGlobals(g_game + kGlobalsOwner, &table);
+        while (path.length != 0) enterNext(path, table);
+        exe::LuaObject_SetObject(&owner, &name, &table);
+        exe::LuaObject_Destruct(&table);
+    }
+    exe::LuaObject_Destruct(&saved);
+    exe::LuaObject_Destruct(&owner);
+    name.destroy();
+}
+

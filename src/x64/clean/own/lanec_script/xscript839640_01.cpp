@@ -89,16 +89,6 @@ bool function_846B60() {
     return true;
 }
 
-// 846B70
-void shipyard_empty_slot95(u32) {
-
-}
-
-// 846B80
-void shipyard_empty_slot96(u32) {
-
-}
-
 // 846B90
 void function_846B90(u32) {
 
@@ -479,8 +469,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::function_846B40), "lanec_script", "function_846B40", GAME_STDCALL(function_846B40)},
     {EXE_ROW(fn::script::function_846B50), "lanec_script", "function_846B50", GAME_STDCALL(function_846B50)},
     {EXE_ROW(fn::script::function_846B60), "lanec_script", "function_846B60", GAME_STDCALL(function_846B60)},
-    {EXE_ROW(fn::script::shipyard_empty_slot95), "lanec_script", "shipyard_empty_slot95", GAME_STDCALL(shipyard_empty_slot95)},
-    {EXE_ROW(fn::script::shipyard_empty_slot96), "lanec_script", "shipyard_empty_slot96", GAME_STDCALL(shipyard_empty_slot96)},
     {EXE_ROW(fn::script::function_846B90), "lanec_script", "function_846B90", GAME_STDCALL(function_846B90)},
     {EXE_ROW(fn::ships::STL_CopyShipyardSlots_008473F0), "lanec_script", "STL_CopyShipyardSlots", GAME_CDECL(STL_CopyShipyardSlots)},
     {EXE_ROW(fn::ships::STL_CopyBackwardShipyardSlots_00847480), "lanec_script", "STL_CopyBackwardShipyardSlots", GAME_CDECL(STL_CopyBackwardShipyardSlots)},

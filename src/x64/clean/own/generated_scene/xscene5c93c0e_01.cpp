@@ -1,6 +1,7 @@
 // xscene5c93c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene5c93c0e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscene5c93c0e {
@@ -250,21 +251,87 @@ Object_6* function_5C9C10(Object_1* self, Object_6* object, s32 arg2, u32 arg3, 
 }
 
 // 5C9CC0
-// to polish: 6 places without a name
-MissionGroup* MissionGroup_Assign(MissionGroup* self, String* string) {
-    as<String>(self)->assign(*string);
-    auto* string2 = advance(string, 8);
-    auto* string3 = &self->field_8;
-    string3->assign(*string2);
-    auto* string4 = advance(string, 16);
-    auto* string5 = &self->field_10;
-    string5->assign(*string4);
-    self->field_18 = at<s32>(string, 24);
-    self->field_1C = at<s32>(string, 28);
-    self->field_20 = at<s32>(string, 32);
-    exe::function_5C9940(&self->missions, advance(string, 36));
-    return self;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_5C9CC0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    word10 = edi;
+    edi = arg1;
+    esi = ecx;
+    if (esi == edi) goto at5C9CF0;
+    eax = memory<u32>(edi);
+    word14 = 1;
+    word18 = eax;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_MissionGroup_Assign + 0x18);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto at5C9CF0;
+    ecx = memory<u32>(esi);
+    edx = memory<u32>(edi + 4);
+    eax = memory<u32>(esi + 4);
+    word14 = ecx;
+    word18 = edx;
+    word1C = eax;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_MissionGroup_Assign + 0x2D);  // _memcpy
+at5C9CF0:
+    ebx = edi + 8;
+    ebp = esi + 8;
+    if (ebp == ebx) goto at5C9D1F;
+    ecx = memory<u32>(ebx);
+    word14 = 1;
+    word18 = ecx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_MissionGroup_Assign + 0x46);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto at5C9D1F;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(ebx + 4);
+    ecx = memory<u32>(ebp + 4);
+    word14 = edx;
+    word18 = eax;
+    word1C = ecx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_MissionGroup_Assign + 0x5C);  // _memcpy
+at5C9D1F:
+    ebx = edi + 0x10;
+    ebp = esi + 0x10;
+    if (ebp == ebx) goto at5C9D4E;
+    edx = memory<u32>(ebx);
+    word14 = 1;
+    word18 = edx;
+    ecx = ebp;
+    enter(c, entry - 0x18, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::BSP_MissionGroup_Assign + 0x75);  // NativeString_Resize
+    if (memory<u32>(ebx) == 0) goto at5C9D4E;
+    eax = memory<u32>(ebp);
+    ecx = memory<u32>(ebx + 4);
+    edx = memory<u32>(ebp + 4);
+    word14 = eax;
+    word18 = ecx;
+    word1C = edx;
+    enter(c, entry - 0x1C, game::exe::fn::other::memcpy, game::exe::fn::script::BSP_MissionGroup_Assign + 0x8B);  // _memcpy
+at5C9D4E:
+    eax = memory<u32>(edi + 0x18);
+    memory<u32>(esi + 0x18) = eax;
+    ecx = memory<u32>(edi + 0x1C);
+    memory<u32>(esi + 0x1C) = ecx;
+    edx = memory<u32>(edi + 0x20);
+    edi += 0x24u;
+    word14 = edi;
+    ecx = esi + 0x24;
+    memory<u32>(esi + 0x20) = edx;
+    enter(c, entry - 0x14, game::exe::fn::scene::fn_5C9940, game::exe::fn::script::BSP_MissionGroup_Assign + 0xAC);
+    edi = word10;
+    eax = esi;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 8; return;
 }
+
+// 5C9CC0 typed name kept for callers in this unit
+MissionGroup* MissionGroup_Assign(MissionGroup* self, String* string) { return callVia<MissionGroup*>(enter_5C9CC0, ::game::exe::fn::script::BSP_MissionGroup_Assign, self, {string}); }   // lane F 17.12: forwards to the plain form at 5C9CC0 (direct), one path; typed text in tools/_retired/laneF_gen
 
 // 5C9F10
 s32 function_5C9F10(String* string, String* string2, s32 arg3) {
@@ -400,7 +467,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_MissionGroup_CopyConstruct), "auto_scene", "MissionGroup_CopyConstruct", GAME_MEMBER(MissionGroup_CopyConstruct)},
     {EXE_ROW(fn::scene::fn_5C9940), "auto_scene", "function_5C9940", GAME_MEMBER(function_5C9940)},
     {EXE_ROW(fn::scene::function_5C9C10), "auto_scene", "function_5C9C10", GAME_MEMBER(function_5C9C10)},
-    {EXE_ROW(fn::script::BSP_MissionGroup_Assign), "auto_scene", "MissionGroup_Assign", GAME_MEMBER(MissionGroup_Assign)},
+    {EXE_ROW(fn::script::BSP_MissionGroup_Assign), "auto_scene", "MissionGroup_Assign", enter_5C9CC0},
     {EXE_ROW(fn::scene::function_5C9F10), "auto_scene", "function_5C9F10", GAME_CDECL(function_5C9F10)},
     {EXE_ROW(fn::scene::fn_5CA1E0), "auto_scene", "function_5CA1E0", GAME_CDECL(function_5CA1E0)},
     {EXE_ROW(fn::scene::fn_5CA480), "auto_scene", "function_5CA480", GAME_MEMBER(function_5CA480)},
@@ -412,7 +479,7 @@ extern "C" const x32::Fn k3a_005C94F0 = GAME_MEMBER(function_5C94F0); extern "C"
 extern "C" const x32::Fn k3a_005C9530 = GAME_MEMBER(function_5C9530); extern "C" void k3_005C9530(x32::Cpu& c) { k3a_005C9530(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C9830 = GAME_MEMBER(MissionGroup_CopyConstruct); extern "C" void k3_005C9830(x32::Cpu& c) { k3a_005C9830(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005C9940 = GAME_MEMBER(function_5C9940); extern "C" void k3_005C9940(x32::Cpu& c) { k3a_005C9940(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_005C9CC0 = GAME_MEMBER(MissionGroup_Assign); extern "C" void k3_005C9CC0(x32::Cpu& c) { k3a_005C9CC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_005C9CC0 = enter_5C9CC0; extern "C" void k3_005C9CC0(x32::Cpu& c) { k3a_005C9CC0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CA1E0 = GAME_CDECL(function_5CA1E0); extern "C" void k3_005CA1E0(x32::Cpu& c) { k3a_005CA1E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CA480 = GAME_MEMBER(function_5CA480); extern "C" void k3_005CA480(x32::Cpu& c) { k3a_005CA480(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_005CA4C0 = GAME_STDCALL(function_5CA4C0); extern "C" void k3_005CA4C0(x32::Cpu& c) { k3a_005CA4C0(c); }   // K3 direct target

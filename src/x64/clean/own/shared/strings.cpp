@@ -39,7 +39,22 @@ void String::append(std::string_view from) {
     resize(before + size, true);
     std::memcpy(characters.get() + before, ownText ? characters.get() + at : from.data(), from.size());
 }
-void String::appendNumber(s32 value) { append(NumberText(value)); }
+// a number as a String, as the exe's constructors do it (4260B0 / 711370 / 43BDF0): printed into a String of its own (a pool block),
+// copied into s, that String freed
+static String* constructPrinted(String* s, const NumberText& number) {
+    s->construct();
+    const OwnedString printed{std::string_view(number)};
+    s->assign(printed);
+    return s;
+}
+void String::appendNumber(s32 value) {                                    // as 4CACA0: the number first as a String of its own (4260B0), appended, freed
+    OwnedString number;
+    constructPrinted(&number, NumberText(value));
+    if (number.length == 0) return;
+    const s32 before = length;
+    resize(before + number.length, true);
+    std::memcpy(characters.get() + before, number.characters.get(), static_cast<size_t>(number.length));
+}
 void String::appendNumber(float value) { append(NumberText(value)); }
 void String::erase(s32 at, s32 count) {
     if (static_cast<u32>(at) >= static_cast<u32>(length) || count <= 0) return;
@@ -97,9 +112,9 @@ String* assignText(String* s, const char* from) { s->assign(viewOf(from)); retur
 String* assignString(String* s, const String* from) { s->assign(from->view()); return s; }
 String* constructText(String* s, const char* from) { s->construct(viewOf(from)); return s; }
 String* constructCopy(String* s, const String* from) { s->construct(s == from ? std::string_view() : from->view()); return s; }
-String* constructInteger(String* s, s32 value) { s->construct(NumberText(value)); return s; }
-String* constructUnsigned(String* s, u32 value) { s->construct(NumberText(value)); return s; }
-String* constructFloat(String* s, float value) { s->construct(NumberText(value)); return s; }
+String* constructInteger(String* s, s32 value) { return constructPrinted(s, NumberText(value)); }
+String* constructUnsigned(String* s, u32 value) { return constructPrinted(s, NumberText(value)); }
+String* constructFloat(String* s, float value) { return constructPrinted(s, NumberText(value)); }
 String* constructWide(String* s, const u16* from) {                       // only the low byte of each character
     s->construct();
     s32 length = 0;
@@ -168,9 +183,10 @@ s32 findLastOf(String* s, const char* set, s32 from) {
     if (s->isEmpty() || !set || from < 0) return kNotFound;
     return static_cast<s32>(s->view().find_last_of(set, static_cast<size_t>(from)));
 }
-s32 findFirstOf(String* s, const char* set, s32 from) {
-    from = std::max(from, 0);
-    if (!s->characters || s->isEmpty() || !set || from > s->length) return kNotFound;
+s32 findFirstOf(String* s, const char* set, s32 from) {                 // as 5B69B0
+    if (!s->characters || s->isEmpty() || !set) return kNotFound;
+    if (from < 0) from = 0;                                               // the exe tests the length only for a start of 0 or more
+    else if (static_cast<u32>(from) > static_cast<u32>(s->length)) return kNotFound;                                         // without a sign (5B69D7 ja)
     const s32 at = from + static_cast<s32>(std::strcspn(s->characters.get() + from, set));                                     // a 0 inside the text ends the search, too
     return at == s->length ? kNotFound : at;
 }
@@ -239,10 +255,12 @@ void destroyBuilder(TextBuilder* b) {
     b->integerFormat.destroy();
     b->text.destroy();
 }
+// as BD1BB0 / BD1D90: printed, the text (up to its first 0) made a string of its own (a pool block), appended, that string freed
 template <class T> TextBuilder* appendFormatted(TextBuilder* b, const String& format, T value) {
-    char text[512];
-    const int length = std::snprintf(text, sizeof text, format.text(), value);
-    if (length > 0) b->text.append({text, std::min<size_t>(static_cast<size_t>(length), sizeof text - 1)});
+    char text[512] = {};
+    std::snprintf(text, sizeof text, format.text(), value);
+    const OwnedString piece(viewOf(text));
+    b->text.append(piece.view());
     return b;
 }
 TextBuilder* buildString(TextBuilder* b, const String* more) { b->text.append(more->view()); return b; }

@@ -69,3 +69,4 @@ x32::Rep replaced[] = {
 const bool registered = [] { for (x32::Rep& r : replaced) x32::rep_own(&r); return true; }();
 }  // namespace
 extern "C" int x64_keep_hot_tick() { return registered; }
+extern "C" const x32::Fn k3a_008759B0 = runAllRow; extern "C" void k3_008759B0(x32::Cpu& c) { k3a_008759B0(c); }   // K3 direct target (17/12 lane B: the hot_* row wins at runtime since linuxlogic switched it on; was a k3_wrap entry = K3_BYPASS)

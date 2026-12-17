@@ -9,11 +9,6 @@ void function_B49480(u32, u32) {
 
 }
 
-// B49B30
-void LogicalStream_PostUploadNoOp() {
-
-}
-
 // B4AAA0
 void function_B4AAA0() {
 
@@ -21,7 +16,6 @@ void function_B4AAA0() {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::render::function_B49480), "lanec_render", "function_B49480", GAME_STDCALL(function_B49480)},
-    {EXE_ROW(fn::render::LogicalStream_PostUploadNoOp), "lanec_render", "LogicalStream_PostUploadNoOp", GAME_STDCALL(LogicalStream_PostUploadNoOp)},
     {EXE_ROW(fn::render::function_B4AAA0), "lanec_render", "function_B4AAA0", GAME_STDCALL(function_B4AAA0)},
 };
 const bool installed = install(rows);

@@ -4,10 +4,18 @@
 #pragma once
 #include "entry.h"
 #include <cstring>
+#if defined(_WIN32)
 extern "C" char __ImageBase;
+#else
+extern "C" char __executable_start, etext;                               // the Linux host (linux_sim.mk links at 0x70000000): its program text, guest pages lie below it
+#endif
 namespace x32 {
 inline bool host_code(u32 a) {                                            // our own machine code. boot.exe starts at 0x3F0000 and holds the guest image, too: that part (to 0x1270000) is not ours
+#if defined(_WIN32)
     static const u64 base = (u64)&__ImageBase; static const u64 size = *(const u32*)(base + *(const u32*)(base + 0x3C) + 24 + 56);   // SizeOfImage
+#else
+    static const u64 base = (u64)&__executable_start, size = (u64)&etext - base;
+#endif
     return a - base < size && a - 0x400000u >= 0xE70000u;
 }
 template <Conv CC, class F> struct GuestFn;
@@ -56,7 +64,12 @@ template <Conv CC, class R, class... P> struct GuestFn<CC, R(P...)> {
 };
 template <class T, class V> inline T fn_cast(V v) { if constexpr (is_guest_fn<T>::value) return T(v); else if constexpr (std::is_integral_v<V> && sizeof(V) == 4) return reinterpret_cast<T>((uintptr_t)(u32)v); else return reinterpret_cast<T>(v); }
 // ultra_x64.cpp. subst_guestfn.py writes port_protect for VirtualProtect: changes of the exe's code are logged, they do not reach the translation
-int port_protect(const char* file, int line, void* at, size_t n, unsigned long prot, unsigned long* old);
+#ifdef _WIN32
+using ProtWord = unsigned long;                       // DWORD of VirtualProtect
+#else
+using ProtWord = unsigned int;                        // DWORD of the Linux host's windows.h (32 bits as on Windows; unsigned long is 64 there)
+#endif
+int port_protect(const char* file, int line, void* at, size_t n, ProtWord prot, ProtWord* old);
 void at_install(void (*fn)(), int order = 251);       // order = line of dll\main.cpp
 bool rep_switched_off(const char* module);             // replace.cpp: "module=0" written in clean\replace.ini
 }

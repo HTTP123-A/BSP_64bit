@@ -11,18 +11,9 @@ s32 function_A61970(s32 value) {
     return 1;
 }
 
-// A619A0
-s32 function_A619A0(s32 value) {
-    exe::luaL_checknumber(value, 1);
-    const float checknumber = exe::luaL_checknumber(value, 2);
-    exe::CRT_PowDispatchCurrentControls();
-    exe::function_A679D0(value, lowWord(checknumber), highWord(checknumber));
-    return 1;
-}
-
+// A619A0 math.pow: lua64.cpp (math_pow_exe), with the exe's pow
 x32::Rep rows[] = {
     {EXE_ROW(fn::shared::function_A61970), "lanec_shared", "function_A61970", GAME_MEMBER(function_A61970)},
-    {EXE_ROW(fn::shared::function_A619A0), "lanec_shared", "function_A619A0", GAME_MEMBER(function_A619A0)},
 };
 const bool installed = install(rows);
 }  // namespace

@@ -1,0 +1,21 @@
+// 82C560
+u32 function_82C560(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17) {
+    Object_4& local = argumentObject<Object_4>(2);
+    const s32 value_4 = self->field_4;
+    const u32 value = value_4 != 0 ? u32(self->field_8 - value_4 >> 6) : 0u;
+    if (value < arg1) {
+        const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 6 : 0;
+        const s32 value_8 = self->field_8;
+        return exe::STL_Vector_InsertN(self, self, value_8, s32(arg1) - value2, &local);
+    }
+    if (value_4 == 0) return value;
+    const s32 value_82 = self->field_8;
+    const u32 value3 = value_82 - value_4 >> 6;
+    if (arg1 >= value3) return value3;
+    const s32 value_42 = self->field_4;
+    const s32 value4 = s32(arg1 * 64) + value_42;
+    local.field_4 = value_42;
+    const u32 result = exe::function_82B220(self, &local, self, value4, self, value_82);
+    return result;
+}
+

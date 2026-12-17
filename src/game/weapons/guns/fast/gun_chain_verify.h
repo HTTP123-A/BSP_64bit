@@ -9,20 +9,20 @@ inline bool Near(const float* a, const float* b, int n, float tol) {
     return true;
 }
 // does `world` (16 floats) hold local * parent.world? A parent that is not valid now cannot be asked: true
-inline bool WorldMatches(u32 node, u32 world) {
+inline bool WorldMatches(u32 node, const float* o) {
     const u32 p = U(node + 0x30);
     float w[16]; float big = 1.0f;
-    if (!p) CopyM44(reinterpret_cast<u32>(w), node + 0xB0);
+    if (!p) CopyM44(w, node + 0xB0);
     else if (!(B(p + 0x5C) & 2)) return true;
     else {
-        ComposeAffine(reinterpret_cast<u32>(w), node + 0xB0, p + 0xF0);
+        ComposeAffine(w, node + 0xB0, p + 0xF0);
         for (int i = 0; i < 3; ++i) big = (std::max)(big, (std::max)(std::fabs(R(p + 0x120 + 4 * i)), std::fabs(R(node + 0xE0 + 4 * i))));
     }
-    const float* o = reinterpret_cast<const float*>(world);
     for (int i = 0; i < 4; ++i)
         if (!Near(w + 4 * i, o + 4 * i, 3, i == 3 ? big * 2e-5f : 2e-5f)) return false;
     return true;
 }
+inline bool WorldMatches(u32 node, u32 world) { return WorldMatches(node, reinterpret_cast<const float*>(static_cast<uintptr_t>(world))); }   // a guest matrix
 struct Verify {
     struct Node { u32 a = 0; Skip s = WRITE; Rows rows; float local[16], world[16]; } n[2];
     u32 gun; float dt; Rec r;
@@ -34,7 +34,7 @@ struct Verify {
         const u32 b = U(gun + 0x3D4);
         nb = (std::min)(static_cast<u32>(Count(b, U(gun + 0x3D8), 0x14)), 32u);
         if (nb) memcpy(barrel, reinterpret_cast<void*>(b), nb * 0x14);
-        for (u32 i = 0; i < nb; ++i) StepBarrel(reinterpret_cast<u32>(barrel) + 0x14 * i, gun, dt);
+        for (u32 i = 0; i < nb; ++i) StepBarrel(reinterpret_cast<uintptr_t>(barrel) + 0x14 * i, gun, dt);
         const u32 ny = U(gun + 0x3BC), np = U(gun + 0x3C8);
         if (0.0f >= dt || !ny || r.sy != r.sy || r.sp != r.sp) return;   // NaN angle: nothing to compare
         Take(n[0], ny, np ? YawRows(r) : BothRows(r), !np);
@@ -57,7 +57,7 @@ struct Verify {
                 if (x.s != WRITE && memcmp(x.local, &R(x.a + 0xB0), 48)) bad = "skipped node";
                 continue;
             }
-            if (x.s == SAME_VALID && !WorldMatches(x.a, reinterpret_cast<u32>(x.world))) bad = "stale world";
+            if (x.s == SAME_VALID && !WorldMatches(x.a, x.world)) bad = "stale world";
         }
         if (bad) ++g.st.bad;
         return bad;

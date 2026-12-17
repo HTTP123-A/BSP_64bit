@@ -1,0 +1,11 @@
+// 88B410
+Object_2* named_pair_assign(Object_2* self, HackInputPress* hackInputPress) {
+    self->field_0 = hackInputPress->duration00;
+    auto* string = &hackInputPress->field_8;
+    auto* string2 = &self->field_8;
+    self->field_4 = hackInputPress->field_4;
+    string2->assign(*string);
+    self->field_10 = hackInputPress->field_10;
+    return self;
+}
+

@@ -1,6 +1,7 @@
 // xscriptb68d70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscriptb68d70e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscriptb68d70e {
@@ -247,23 +248,92 @@ void function_B69420(String* self, s32 extra, s32 arg1, s32 arg2, char* to) {
 }
 
 // B695E0
-void function_B695E0(String* self, s32 extra, String* string, s32 arg2, char* to, s32 arg4) {
-    String& string3 = argumentObject<String>(2);
-    string->assign(*self);
-    String string2{};
-    string2.length = 0;
-    string2.characters.address = 0;
-    auto* characters = string3.characters.get();
-    if (&string2 != &string3) {
-        exe::NativeString_Resize(&string2, string3.length, 1);
-        if (string3.length != 0) std::memcpy(string2.characters.get(), characters, u32(string2.length));
-    }
-    exe::function_B69420(self, 0, extra - s32(addressOf(self)) >> 3, string2.length, string2.characters);
-    if (characters) {
-        char* p = pointer<char>(string3.length + 1);
-        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
-    }
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_B695E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    u32 &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    u32 &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    word4 = 0xFFFFFFFFu;
+    eax = memory<u32>(x32::g_fs);
+    word8 = game::exe::fn::eh::fn_B695E0;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ebx;
+    word14 = ebp;
+    word18 = esi;
+    word1C = edi;
+    ebx = edx;
+    edi = ecx;
+    esi = arg1;
+    ebp = 0;
+    { const u32 left = esi, right = edi, result = u32(left - right); zero = result == 0; }
+    word4 = ebp;
+    if (zero) goto atB6962E;
+    eax = memory<u32>(edi);
+    word20 = 1;
+    word24 = eax;
+    ecx = esi;
+    enter(c, entry - 0x24, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::fn_B695E0 + 0x37);  // NativeString_Resize
+    if (memory<u32>(edi) == ebp) goto atB6962E;
+    eax = memory<u32>(esi);
+    ecx = memory<u32>(esi + 4);
+    word20 = eax;
+    eax = memory<u32>(edi + 4);
+    word24 = eax;
+    word28 = ecx;
+    enter(c, entry - 0x28, game::exe::fn::other::memcpy, game::exe::fn::script::fn_B695E0 + 0x4B);  // _memcpy
+atB6962E:
+    esi = (entry - 0x24);
+    edx = entry + 8;
+    { const u32 left = esi, right = edx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esi) = ebp;
+    memory<u32>(esi + 4) = ebp;
+    ebp = arg3;
+    arg1 = (entry - 0x24);
+    if (zero) goto atB6966D;
+    eax = arg2;
+    word28 = 1;
+    word2C = eax;
+    ecx = esi;
+    enter(c, entry - 0x2C, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::script::fn_B695E0 + 0x76);  // NativeString_Resize
+    if (arg2 == 0) goto atB6966D;
+    eax = memory<u32>(esi);
+    ecx = memory<u32>(esi + 4);
+    word28 = eax;
+    word2C = ebp;
+    word30 = ecx;
+    enter(c, entry - 0x30, game::exe::fn::other::memcpy, game::exe::fn::script::fn_B695E0 + 0x8A);  // _memcpy
+atB6966D:
+    ebx -= edi;
+    ebx = u32(s32(ebx) >> 3);
+    word28 = ebx;
+    edx = 0;
+    ecx = edi;
+    enter(c, entry - 0x28, game::exe::fn::script::fn_B69420, game::exe::fn::script::fn_B695E0 + 0x9C);
+    { const u32 result = u32(ebp); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto atB6969F;
+    edx = arg2;
+    word20 = 1;
+    edx += 1;
+    word24 = edx;
+    word28 = ebp;
+    enter(c, entry - 0x28, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::script::fn_B695E0 + 0xB8);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::script::fn_B695E0 + 0xBF);  // SizedStoragePool_ReturnBlock
+atB6969F:
+    ecx = wordC;
+    edi = word1C;
+    esi = word18;
+    ebp = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = word10;
+    c.esp = entry + 0x14; return;
 }
 
 // B696C0
@@ -306,14 +376,14 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::BSP_LuaObject_ResolveDotPath), "auto_script", "LuaObject_ResolveDotPath", GAME_MEMBER(LuaObject_ResolveDotPath)},
     {EXE_ROW(fn::script::fn_B69380), "auto_script", "function_B69380", GAME_REGISTERS(function_B69380)},
     {EXE_ROW(fn::script::fn_B69420), "auto_script", "function_B69420", GAME_REGISTERS(function_B69420)},
-    {EXE_ROW(fn::script::fn_B695E0), "auto_script", "function_B695E0", GAME_REGISTERS(function_B695E0)},
+    {EXE_ROW(fn::script::fn_B695E0), "auto_script", "function_B695E0", enter_B695E0},
     {EXE_ROW(fn::script::fn_B696C0), "auto_script", "function_B696C0", GAME_REGISTERS(function_B696C0)},
     {EXE_ROW(fn::script::fn_B69740), "auto_script", "function_B69740", GAME_REGISTERS(function_B69740)},
 };
 extern "C" const x32::Fn k3a_00B68D70 = GAME_MEMBER(LuaObject_ResolveDotPath); extern "C" void k3_00B68D70(x32::Cpu& c) { k3a_00B68D70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B69380 = GAME_REGISTERS(function_B69380); extern "C" void k3_00B69380(x32::Cpu& c) { k3a_00B69380(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B69420 = GAME_REGISTERS(function_B69420); extern "C" void k3_00B69420(x32::Cpu& c) { k3a_00B69420(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B695E0 = GAME_REGISTERS(function_B695E0); extern "C" void k3_00B695E0(x32::Cpu& c) { k3a_00B695E0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B695E0 = enter_B695E0; extern "C" void k3_00B695E0(x32::Cpu& c) { k3a_00B695E0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B696C0 = GAME_REGISTERS(function_B696C0); extern "C" void k3_00B696C0(x32::Cpu& c) { k3a_00B696C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B69740 = GAME_REGISTERS(function_B69740); extern "C" void k3_00B69740(x32::Cpu& c) { k3a_00B69740(c); }   // K3 direct target
 const bool installed = install(rows);

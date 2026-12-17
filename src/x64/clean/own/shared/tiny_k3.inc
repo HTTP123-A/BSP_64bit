@@ -1,0 +1,19 @@
+// tiny_k3.inc - K3 direct targets of tiny functions (made by tools/build/tiny_rows.py)
+extern "C" const x32::Fn k3a_004C9C90 = &tiny::nothing<0>; extern "C" void k3_004C9C90(x32::Cpu& c) { k3a_004C9C90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A317F0 = &tiny::nothing<0>; extern "C" void k3_00A317F0(x32::Cpu& c) { k3a_00A317F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00A8FDC0 = &tiny::field<28>; extern "C" void k3_00A8FDC0(x32::Cpu& c) { k3a_00A8FDC0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AD5740 = &tiny::fieldByte<17>; extern "C" void k3_00AD5740(x32::Cpu& c) { k3a_00AD5740(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE0750 = &tiny::nothing<0>; extern "C" void k3_00AE0750(x32::Cpu& c) { k3a_00AE0750(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AE2CA0 = &tiny::nothing<0>; extern "C" void k3_00AE2CA0(x32::Cpu& c) { k3a_00AE2CA0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF10A0 = &tiny::field<4>; extern "C" void k3_00AF10A0(x32::Cpu& c) { k3a_00AF10A0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF10B0 = &tiny::field<28>; extern "C" void k3_00AF10B0(x32::Cpu& c) { k3a_00AF10B0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00AF1120 = &tiny::field<24>; extern "C" void k3_00AF1120(x32::Cpu& c) { k3a_00AF1120(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1BF20 = &tiny::field<4>; extern "C" void k3_00B1BF20(x32::Cpu& c) { k3a_00B1BF20(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B1BF30 = &tiny::field<40>; extern "C" void k3_00B1BF30(x32::Cpu& c) { k3a_00B1BF30(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B48D00 = &tiny::field<88>; extern "C" void k3_00B48D00(x32::Cpu& c) { k3a_00B48D00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4CB10 = &tiny::field<8>; extern "C" void k3_00B4CB10(x32::Cpu& c) { k3a_00B4CB10(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4CB90 = &tiny::field<8>; extern "C" void k3_00B4CB90(x32::Cpu& c) { k3a_00B4CB90(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4D170 = &tiny::field<12>; extern "C" void k3_00B4D170(x32::Cpu& c) { k3a_00B4D170(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00B4EC50 = &tiny::field<24>; extern "C" void k3_00B4EC50(x32::Cpu& c) { k3a_00B4EC50(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC3010 = &tiny::fieldFloat<44>; extern "C" void k3_00BC3010(x32::Cpu& c) { k3a_00BC3010(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BDEF80 = &tiny::forward<72, ::game::exe::fn::stringArray::append>; extern "C" void k3_00BDEF80(x32::Cpu& c) { k3a_00BDEF80(c); }   // K3 direct target

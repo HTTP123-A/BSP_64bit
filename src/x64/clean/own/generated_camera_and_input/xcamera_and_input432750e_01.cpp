@@ -752,11 +752,6 @@ s32 function_48E330(Object_27* self) {
     return self->field_4;
 }
 
-// 4B4820
-void RenderCameraUpdateJob_Run(u32) {
-    exe::Game_SubmitMainSceneRender();
-}
-
 // 4BC410
 void Game_SetCameraMover(Game* self, s32 extra, MissionEntity* missionEntity) {
     auto* missionEntity_1ED4 = self->missionEntity_1ED4.get();
@@ -793,7 +788,6 @@ x32::Rep rows[] = {
     {s32(game::exe::fn::camera::BSP_CameraTrack_FovAt), "auto_camera_and_input", "CameraTrack_FovAt", enter_45A5A0},
     {EXE_ROW(fn::camera::BSP_CameraTrack_UpdateShakes), "auto_camera_and_input", "CameraTrack_UpdateShakes", GAME_MEMBER(CameraTrack_UpdateShakes)},
     {EXE_ROW(fn::camera_and_input::fn_48E330), "auto_camera_and_input", "function_48E330", GAME_MEMBER(function_48E330)},
-    {EXE_ROW(fn::camera_and_input::RenderCameraUpdateJob_Run), "auto_camera_and_input", "RenderCameraUpdateJob_Run", GAME_STDCALL(RenderCameraUpdateJob_Run)},
     {s32(game::exe::fn::camera::BSP_Game_SetCameraMover), "auto_camera_and_input", "Game_SetCameraMover", enter_4BC410},
 };
 extern "C" const x32::Fn k3a_00432750 = GAME_MEMBER(CameraMover_ConstructBase); extern "C" void k3_00432750(x32::Cpu& c) { k3a_00432750(c); }   // K3 direct target

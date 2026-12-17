@@ -196,5 +196,5 @@ extern "C" const x32::Fn k3a_00B51D20 = GAME_MEMBER(constructBatch); extern "C" 
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game::render
-extern "C" const x32::Fn k3a_00B21C20 = &x32::FnT<decltype(&::game::render::bindShader<107,5944,7100>)>::adapt<x32::CC_THISCALL, &::game::render::bindShader<107,5944,7100>>; extern "C" void k3_00B21C20(x32::Cpu& c) { k3a_00B21C20(c); }   // K3 direct target (batch 6: adapter of this module)
-extern "C" const x32::Fn k3a_00B21D10 = &x32::FnT<decltype(&::game::render::bindShader<92,5948,7104>)>::adapt<x32::CC_THISCALL, &::game::render::bindShader<92,5948,7104>>; extern "C" void k3_00B21D10(x32::Cpu& c) { k3a_00B21D10(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B21C20 = GAME_MEMBER((::game::render::bindShader<107, &::game::render::KnownCard::pixelShader, 0x1BBC>));   /* the row's own adapter (the undecorated MSVC name is not C++: g++ refuses it) */ extern "C" void k3_00B21C20(x32::Cpu& c) { k3a_00B21C20(c); }   // K3 direct target (batch 6: adapter of this module)
+extern "C" const x32::Fn k3a_00B21D10 = GAME_MEMBER((::game::render::bindShader<92, &::game::render::KnownCard::vertexShader, 0x1BC0>));   /* the row's own adapter (the undecorated MSVC name is not C++: g++ refuses it) */ extern "C" void k3_00B21D10(x32::Cpu& c) { k3a_00B21D10(c); }   // K3 direct target (batch 6: adapter of this module)

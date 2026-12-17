@@ -15,27 +15,12 @@ InputDevice* InputDevice_Construct(InputDevice* self) {
     return self;
 }
 
-// A95BD0
-s32 GamepadInputDevice_GetClass() {
-    return 2;
-}
-
-// A96350
-s32 KeyboardDevice_Class() {
-    return 0;
-}
-
 // A96370
 KeyboardInputDevice* function_A96370(KeyboardInputDevice* self, u32 arg1) {
     self->assignedSlot = kTable_CG;
     exe::RefCounted_DestroyBase(self);
     if (arg1 & 1) exe::free(self);
     return self;
-}
-
-// A97220
-bool TextListenerBase_Slot00NoOp(u32, u32) {
-    return false;
 }
 
 // A974D0
@@ -595,10 +580,7 @@ GuiNamedWidgetEntry* GuiNamedWidgetEntry_CopyConstruct(GuiNamedWidgetEntry* self
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::camera_and_input::InputDevice_Construct), "lanec_camera_and_input", "InputDevice_Construct", GAME_MEMBER(InputDevice_Construct)},
-    {EXE_ROW(fn::camera_and_input::GamepadInputDevice_GetClass), "lanec_camera_and_input", "GamepadInputDevice_GetClass", GAME_STDCALL(GamepadInputDevice_GetClass)},
-    {EXE_ROW(fn::camera_and_input::KeyboardDevice_Class), "lanec_camera_and_input", "KeyboardDevice_Class", GAME_STDCALL(KeyboardDevice_Class)},
     {EXE_ROW(fn::camera_and_input::function_A96370), "lanec_camera_and_input", "function_A96370", GAME_MEMBER(function_A96370)},
-    {EXE_ROW(fn::camera_and_input::TextListenerBase_Slot00NoOp), "lanec_camera_and_input", "TextListenerBase_Slot00NoOp", GAME_STDCALL(TextListenerBase_Slot00NoOp)},
     {EXE_ROW(fn::menu::fn_A974D0), "lanec_camera_and_input", "function_A974D0", GAME_MEMBER(function_A974D0)},
     {EXE_ROW(fn::camera::BSP_JoystickObject_InitializeName_Provisional), "lanec_camera_and_input", "JoystickObject_InitializeName_Provisional", GAME_MEMBER(JoystickObject_InitializeName_Provisional)},
     {EXE_ROW(fn::camera::BSP_JoystickObject_DestroyName_Provisional), "lanec_camera_and_input", "JoystickObject_DestroyName_Provisional", GAME_MEMBER(JoystickObject_DestroyName_Provisional)},
@@ -627,7 +609,7 @@ extern "C" const x32::Fn k3a_00AA2A30 = GAME_REGISTERS(STL_Med3_WidgetByName); e
 extern "C" const x32::Fn k3a_00AA2C80 = GAME_REGISTERS(STL_insertion_sort); extern "C" void k3_00AA2C80(x32::Cpu& c) { k3a_00AA2C80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA2D90 = GAME_REGISTERS(STL_Median_WidgetByName); extern "C" void k3_00AA2D90(x32::Cpu& c) { k3a_00AA2D90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AA2E30 = GAME_REGISTERS(STL_AdjustHeap_WidgetByName); extern "C" void k3_00AA2E30(x32::Cpu& c) { k3a_00AA2E30(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00AA34A0 = GAME_REGISTERS(STL_UnguardedPartition_WidgetByName); extern "C" void k3_00AA34A0(x32::Cpu& c) { k3a_00AA34A0(c); }   // K3 direct target
+// k3_00AA34A0 moved to auto_lanef/lanec_fix.cpp (17/12 lane F: the plain form is the row that runs; this typed text is pinned off)
 extern "C" const x32::Fn k3a_00AA37D0 = GAME_REGISTERS(STL_MakeHeap_WidgetByName); extern "C" void k3_00AA37D0(x32::Cpu& c) { k3a_00AA37D0(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

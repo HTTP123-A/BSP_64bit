@@ -96,6 +96,8 @@ void endFlat(FlatTexture* self) {
     self->file.address = 0;
     forgetName(self);
     call(::game::exe::fn::scene::unregisterTexture, renderer(), {self});
+    if (self->device) { addDeviceUser(self->device); device(self->device, Direct3d::kRelease); }   // B3F35C: the game takes a copy of the device object and drops it
+    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B3F36C: the resource support (made on first use), the answer dropped
     releaseDevice(self->device);
     letSurfacesGo(self);
     if (self->flags & TextureFlags::kRenderTarget) --global<s32>(::game::exe::var::scene::targetTextures);
@@ -105,16 +107,21 @@ void endFlat(FlatTexture* self) {
 // the device is about to be reset: nothing that lies in its memory may stay
 void beforeReset(FlatTexture* self) {
     constexpr int kSurfaceBeforeReset = 15;
-    for (LevelSurface& s : self->surfaces) callVirtual(s.surface.get(), kSurfaceBeforeReset);
-    releaseDevice(self->device);
+    for (s32 i = 0; i < self->surfaces.count; ++i) callVirtual(self->surfaces.items.get()[i].surface.get(), kSurfaceBeforeReset);   // B3DD40: count and list read again each turn
+    releaseDeviceAsGame(self->device);
 }
 // Safe where the exe was not: when the device cannot make the texture again it stays empty
 void afterReset(FlatTexture* self, Ref<void> device3d) {
     constexpr int kSurfaceUse = 5;
     Ref<void> made{0};
     device(device3d, D::kCreateTexture, {self->width, self->height, self->levels, usageOf(self->flags), self->format, poolOf(self->flags), &made, 0});
-    releaseDevice(self->device);
-    self->device = made;
+    if (self->device.address != made.address) {                             // B3DE73: the game's smart pointer takes the new object (AddRef), lets the old one go,
+        const Ref<void> old = self->device;                                 // then drops its local copy (Release)
+        self->device = made;
+        addDeviceUser(made);
+        if (old) device(old, D::kRelease);
+    }
+    if (made) device(made, D::kRelease);
     if (!made) return;
     for (LevelSurface& s : self->surfaces) {
         Ref<void> level{0};
@@ -216,12 +223,13 @@ Surface* constructSurface(Surface* self, Ref<void> handle, u32 flags, bool isDep
 void endSurface(Surface* self) {
     self->table = ::game::exe::var::scene::tableSurface;
     call(::game::exe::fn::scene::unregisterSurface, renderer(), {self});
+    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);   // B3F517: the exe asks for the resource support (made on first use) and drops the answer
     releaseDevice(self->device);
     if (isTarget(self)) --global<s32>(::game::exe::var::scene::targetSurfaces);
     self->name.destroy();
     call(::game::exe::fn::counted::end, self);
 }
-void dropSurface(Surface* self) { releaseDevice(self->device); }
+void dropSurface(Surface* self) { releaseDeviceAsGame(self->device); }
 void remakeSurface(Surface* self, Ref<void> device3d) {
     constexpr int kCreateDepth = 29;
     device(device3d, self->isDepth ? kCreateDepth : D::kCreateRenderTarget, {self->width, self->height, self->format, self->multisample, 0, self->isDepth, &self->device, 0});

@@ -119,11 +119,6 @@ at9BDBA8:
     c.esp = entry + 8; return;
 }
 
-// 9BE0E0
-s32 VirtualReturnZero() {
-    return 0;
-}
-
 // 9BE2C0
 Vec3* BotApproachMoveTo_GetTargetPoint(BotApproachMoveTo* self, Vec3* to) {
     to->x = self->field_48;
@@ -143,11 +138,6 @@ void BotStateMoveToCircle_DebugDraw(BotStateMoveToCircle* self) {
     auto* child_8 = child_4->field_8.get();
     callVirtual(child_4, 0, {&debugDraw});
     exe::DebugDraw_Circle64(&debugDraw, &debugDraw.field_C, child_8->field_268);
-}
-
-// 9C2B70
-s32 LandMoveTo_CallbackScalarAdjustor(BotStateMoveTo* self, s32 arg1) {
-    return exe::CG_scalar_deleting_dtor(advance(self, -24), arg1);
 }
 
 // 9C2CF0
@@ -206,10 +196,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ai::BotTaskMoveOnPath_GetName), "lanec_ai", "BotTaskMoveOnPath_GetName", GAME_STDCALL(BotTaskMoveOnPath_GetName)},
     {EXE_ROW(fn::ai::BotTaskMoveOnPath_GetSteerPoint), "lanec_ai", "BotTaskMoveOnPath_GetSteerPoint", GAME_MEMBER(BotTaskMoveOnPath_GetSteerPoint)},
     {s32(game::exe::fn::shared::fn_9BDB90), "lanec_ai", "sub_9BDB90", enter_9BDB90},
-    {EXE_ROW(fn::ai::VirtualReturnZero), "lanec_ai", "VirtualReturnZero", GAME_STDCALL(VirtualReturnZero)},
     {EXE_ROW(fn::ai::BotApproachMoveTo_GetTargetPoint), "lanec_ai", "BotApproachMoveTo_GetTargetPoint", GAME_MEMBER(BotApproachMoveTo_GetTargetPoint)},
     {EXE_ROW(fn::ai::BotStateMoveToCircle_DebugDraw), "lanec_ai", "BotStateMoveToCircle_DebugDraw", GAME_MEMBER(BotStateMoveToCircle_DebugDraw)},
-    {EXE_ROW(fn::ai::LandMoveTo_CallbackScalarAdjustor), "lanec_ai", "LandMoveTo_CallbackScalarAdjustor", GAME_MEMBER(LandMoveTo_CallbackScalarAdjustor)},
     {EXE_ROW(fn::ai::function_9C2CF0), "lanec_ai", "function_9C2CF0", GAME_MEMBER(function_9C2CF0)},
     {EXE_ROW(fn::ai::BotTaskMoveTo_Slot10), "lanec_ai", "BotTaskMoveTo_Slot10", GAME_STDCALL(BotTaskMoveTo_Slot10)},
     {EXE_ROW(fn::ai::BotTaskMoveTo_GetName), "lanec_ai", "BotTaskMoveTo_GetName", GAME_STDCALL(BotTaskMoveTo_GetName)},

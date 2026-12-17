@@ -100,18 +100,26 @@ void luaD_throw (lua_State *L, int errcode) {
 /* }====================================================== */
 
 
+/* (p - oldstack) + L->stack as the exe computes it (A68C20: sub, sar 4, shl 4, add): the byte distance rounded down to whole
+   slots. Written out, because a compiler may treat the pointer difference as exact and keep the low bits of a pointer that
+   is not on a slot boundary. Guest addresses are 32 bits. */
+static TValue *movedslot (TValue *p, TValue *oldstack, TValue *stack) {
+  const unsigned int bytes = (unsigned int)(uintptr_t)p - (unsigned int)(uintptr_t)oldstack;
+  return (TValue *)(uintptr_t)((unsigned int)(uintptr_t)stack + (bytes & ~15u));
+}
+
 static void correctstack (lua_State *L, TValue *oldstack) {
   CallInfo *ci;
   GCObject *up;
-  L->top = (L->top - oldstack) + L->stack;
+  L->top = movedslot(L->top, oldstack, L->stack);
   for (up = L->openupval; up != NULL; up = up->gch.next)
-    gco2uv(up)->v = (gco2uv(up)->v - oldstack) + L->stack;
+    gco2uv(up)->v = movedslot(gco2uv(up)->v, oldstack, L->stack);
   for (ci = L->base_ci; ci <= L->ci; ci++) {
-    ci->top = (ci->top - oldstack) + L->stack;
-    ci->base = (ci->base - oldstack) + L->stack;
-    ci->func = (ci->func - oldstack) + L->stack;
+    ci->top = movedslot(ci->top, oldstack, L->stack);
+    ci->base = movedslot(ci->base, oldstack, L->stack);
+    ci->func = movedslot(ci->func, oldstack, L->stack);
   }
-  L->base = (L->base - oldstack) + L->stack;
+  L->base = movedslot(L->base, oldstack, L->stack);
 }
 
 

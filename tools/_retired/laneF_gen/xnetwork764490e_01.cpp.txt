@@ -1,0 +1,35 @@
+// 764960
+SessionMessage* SessionMessage_CAMERA_Construct(SessionMessage* self, Transform* transform, s32 arg2) {
+    self->field_4 = 3;
+    self->mode = 0;
+    self->source = 0;
+    self->vtable = kTable_SessionMessage;
+    self->kind = 85;
+    auto* object_2 = g_E188A8.get();
+    const s32 value_18EC = object_2->field_18EC;
+    if (value_18EC >= 0 && value_18EC <= 7) {
+        self->sender = at<s32>(object_2, value_18EC * 4 + 6348);
+    }
+    else {
+        self->sender = 0;
+    }
+    self->vtable = kTable_SessionMessage85;
+    self->field_4 = 0;
+    if (!(transform->flags & 2)) exe::Transform_RefreshWorldMatrix(transform);
+    const float x_124 = transform->field_124;
+    const float x_128 = transform->field_128;
+    at<float>(self, 24) = transform->field_120;
+    self->direction = x_124;
+    self->entries = x_128;
+    if (!(transform->flags & 2)) exe::Transform_RefreshWorldMatrix(transform);
+    self->field_24 = transform->field_110;
+    self->field_28 = transform->field_114;
+    self->position = transform->field_118;
+    float x_1C4 = transform->field_1C4;
+    const float fovAspectProduct = exe::Camera_GetFovAspectProduct(transform);
+    if (fovAspectProduct > x_1C4) x_1C4 = fovAspectProduct;
+    self->field_34 = u8(arg2);
+    self->field_30 = x_1C4;
+    return self;
+}
+

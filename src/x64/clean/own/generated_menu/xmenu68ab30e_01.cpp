@@ -1,6 +1,7 @@
 // xmenu68ab30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu68ab30e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu68ab30e {
@@ -569,512 +570,1008 @@ bool InGameInterface_BuildTacticalOverlayList() {
 }
 
 // 68CC70
-// to polish: long
-void InGameInterface_Init(InGameInterface* self) {
-    String string{};
-    string.construct(pointer<char>(kText_interface_Textures_game_ats));
-    exe::TextureAtlas_Load(g_F8C26C, &string);
-    string.destroy();
-    g_E198C4.address = addressOf(self);
-    exe::FrontEndManager_InitDefault();
-    auto* allocate2 = as<InGameHudRootScreen>(allocate(372u));
-    InGameHudRootScreen* construct{};
-    if (!allocate2) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::InGameHudRootScreen_Construct(allocate2);
-    }
-    self->screenConstructed.address = addressOf(construct);
-    callVirtual(construct, 4);
-    auto* allocate3 = as<HudCommonOverlayScreen>(allocate(52u));
-    InGameHudRootScreen* construct2{};
-    if (!allocate3) {
-        construct2 = nullptr;
-    }
-    else {
-        construct2 = exe::HudCommonOverlayScreen_Construct(allocate3);
-    }
-    self->inGameHudRootScreen_44.address = addressOf(construct2);
-    callVirtual(construct2, 4);
-    auto* allocate4 = as<HudMarkersScreen>(allocate(176u));
-    InGameHudRootScreen* construct3{};
-    if (!allocate4) {
-        construct3 = nullptr;
-    }
-    else {
-        construct3 = exe::HudMarkersScreen_Construct(allocate4);
-    }
-    self->inGameHudRootScreen_48.address = addressOf(construct3);
-    callVirtual(construct3, 4);
-    auto* allocate5 = as<HudBinocularsScreen>(allocate(80u));
-    InGameHudRootScreen* construct4{};
-    if (!allocate5) {
-        construct4 = nullptr;
-    }
-    else {
-        construct4 = exe::HudBinocularsScreen_Construct(allocate5);
-    }
-    self->inGameHudRootScreen_4C.address = addressOf(construct4);
-    callVirtual(construct4, 4);
-    auto* allocate6 = as<HudScreen2E>(allocate(276u));
-    InGameHudRootScreen* construct5{};
-    if (!allocate6) {
-        construct5 = nullptr;
-    }
-    else {
-        construct5 = exe::HudScreen2E_Construct(allocate6);
-    }
-    self->inGameHudRootScreen_50.address = addressOf(construct5);
-    callVirtual(construct5, 4);
-    auto* allocate7 = as<InGameInterfaceScreen>(allocate(1556u));
-    InGameHudRootScreen* construct6{};
-    if (!allocate7) {
-        construct6 = nullptr;
-    }
-    else {
-        construct6 = exe::InGameInterfaceScreen_Construct(allocate7);
-    }
-    self->inGameHudRootScreen_54.address = addressOf(construct6);
-    callVirtual(construct6, 4);
-    auto* allocate8 = as<HudMinimapScreen>(allocate(432u));
-    InGameHudRootScreen* construct7{};
-    if (!allocate8) {
-        construct7 = nullptr;
-    }
-    else {
-        construct7 = exe::HudMinimapScreen_Construct(allocate8);
-    }
-    self->inGameHudRootScreen_58.address = addressOf(construct7);
-    callVirtual(construct7, 4);
-    auto* allocate9 = as<HudFormationScreen>(allocate(428u));
-    InGameHudRootScreen* construct8{};
-    if (!allocate9) {
-        construct8 = nullptr;
-    }
-    else {
-        construct8 = exe::HudFormationScreen_Construct(allocate9);
-    }
-    self->inGameHudRootScreen_5C.address = addressOf(construct8);
-    callVirtual(construct8, 4);
-    auto* allocate10 = as<HudObjectivesScreen>(allocate(116u));
-    InGameHudRootScreen* construct9{};
-    if (!allocate10) {
-        construct9 = nullptr;
-    }
-    else {
-        construct9 = exe::HudObjectivesScreen_Construct(allocate10);
-    }
-    self->inGameHudRootScreen_60.address = addressOf(construct9);
-    callVirtual(construct9, 4);
-    auto* allocate11 = as<HudOrderScreen>(allocate(144u));
-    InGameHudRootScreen* construct10{};
-    if (!allocate11) {
-        construct10 = nullptr;
-    }
-    else {
-        construct10 = exe::HudOrderScreen_Construct(allocate11);
-    }
-    self->inGameHudRootScreen_64.address = addressOf(construct10);
-    callVirtual(construct10, 4);
-    auto* allocate12 = as<HudPlaneScreen>(allocate(404u));
-    HudPlaneScreen* construct11{};
-    if (!allocate12) {
-        construct11 = nullptr;
-    }
-    else {
-        construct11 = exe::HudPlaneScreen_Construct(allocate12);
-    }
-    self->hudPlaneScreen_68.address = addressOf(construct11);
-    callVirtual(construct11, 4 /* Register */);
-    auto* allocate13 = as<HudPlaneEffectsScreen>(allocate(272u));
-    PlaneHudScreen* construct12{};
-    if (!allocate13) {
-        construct12 = nullptr;
-    }
-    else {
-        construct12 = exe::HudPlaneEffectsScreen_Construct(allocate13);
-    }
-    self->planeHudScreen_6C.address = addressOf(construct12);
-    callVirtual(construct12, 4);
-    auto* allocate14 = as<FrontEndScreen>(allocate(48u));
-    if (!allocate14) {
-        allocate14 = nullptr;
-    }
-    else {
-        exe::FrontEndScreen_Construct(allocate14);
-        allocate14->page = kTable_EntityWarning;
-        allocate14->buffers = 0;
-        allocate14->samples = 0;
-        allocate14->sampleQuality = 0;
-        allocate14->swap = 0;
-        allocate14->table = kTable_HudBomberScreen;
-        allocate14->page = kTable_HudBomberScreen_;
-    }
-    self->ambientSoundSource.address = addressOf(allocate14);
-    callVirtual(allocate14, 4 /* Register */);
-    auto* allocate15 = as<HudPlaneSpawnScreen>(allocate(44u));
-    HudPlaneSpawnScreen* construct13{};
-    if (!allocate15) {
-        construct13 = nullptr;
-    }
-    else {
-        construct13 = exe::HudPlaneSpawnScreen_Construct(allocate15);
-    }
-    self->ambientSoundInstance.address = addressOf(construct13);
-    callVirtual(construct13, 4 /* Stub */);
-    auto* allocate16 = as<Unknown>(allocate(432u));
-    HudShipScreen45* construct14{};
-    if (!allocate16) {
-        construct14 = nullptr;
-    }
-    else {
-        construct14 = exe::Unknown_VtCF5E30_Construct(allocate16);
-    }
-    self->hudShipScreen45_78.address = addressOf(construct14);
-    callVirtual(construct14, 4);
-    auto* allocate17 = as<FrontEndScreen>(allocate(56u));
-    if (!allocate17) {
-        allocate17 = nullptr;
-    }
-    else {
-        exe::FrontEndScreen_Construct(allocate17);
-        allocate17->page = kTable_EntityWarning;
-        allocate17->buffers = 0;
-        allocate17->samples = 0;
-        allocate17->sampleQuality = 0;
-        allocate17->swap = 0;
-        allocate17->table = kTable_HudScreenSlot46;
-        allocate17->page = kTable_HudScreenSlot46_;
-        allocate17->fullScreenMovies = 0;
-        allocate17->isWindowed = 0;
-        allocate17->shrinkWideScreenMovie = 0.0f;
-        allocate17->moviePlayMovie = 0.0f;
-        allocate17->refresh = 0;
-        allocate17->interval = 0.0f;
-    }
-    self->hudShipView_7C.address = addressOf(allocate17);
-    callVirtual(allocate17, 4 /* Register */);
-    auto* allocate18 = as<FrontEndScreen>(allocate(48u));
-    if (!allocate18) {
-        allocate18 = nullptr;
-    }
-    else {
-        exe::FrontEndScreen_Construct(allocate18);
-        allocate18->page = kTable_EntityWarning;
-        allocate18->buffers = 0;
-        allocate18->samples = 0;
-        allocate18->sampleQuality = 0;
-        allocate18->swap = 0;
-        allocate18->table = kTable_HudBinocularsOverlayScreen;
-        allocate18->page = kTable_HudBinocularsOverlayScreen_;
-    }
-    self->hudTorpedoBoatView_80.address = addressOf(allocate18);
-    callVirtual(allocate18, 4 /* Register */);
-    auto* allocate19 = as<HudPeriscopeScreen>(allocate(124u));
-    HudUnitView* construct15{};
-    if (!allocate19) {
-        construct15 = nullptr;
-    }
-    else {
-        construct15 = exe::HudPeriscopeScreen_Construct(allocate19);
-    }
-    self->hudUnitView_84.address = addressOf(construct15);
-    callVirtual(construct15, 4);
-    auto* allocate20 = as<HudSubmarineScreen>(allocate(36u));
-    InGameHudRootScreen* construct16{};
-    if (!allocate20) {
-        construct16 = nullptr;
-    }
-    else {
-        construct16 = exe::HudSubmarineScreen_Construct(allocate20);
-    }
-    self->inGameHudRootScreen_88.address = addressOf(construct16);
-    callVirtual(construct16, 4);
-    auto* allocate21 = as<FrontEndScreen>(allocate(88u));
-    if (!allocate21) {
-        allocate21 = nullptr;
-    }
-    else {
-        exe::FrontEndScreen_Construct(allocate21);
-        allocate21->page = kTable_EntityWarning;
-        allocate21->buffers = 0;
-        allocate21->samples = 0;
-        allocate21->sampleQuality = 0;
-        allocate21->swap = 0;
-        allocate21->table = kTable_HudScreenSlot24;
-        allocate21->page = kTable_HudScreenSlot24_;
-        allocate21->interval = 0.0f;
-        allocate21->field_4C = 0;
-        allocate21->field_50 = 0;
-        allocate21->field_40 = 0.0f;
-        allocate21->field_44 = 0.0f;
-        allocate21->field_48 = 0;
-        allocate21->field_54 = 0.0f;
-    }
-    self->hudBombView_8C.address = addressOf(allocate21);
-    callVirtual(allocate21, 4 /* Register */);
-    auto* allocate22 = as<HudFreeCameraScreen>(allocate(144u));
-    InGameHudRootScreen* construct17{};
-    if (!allocate22) {
-        construct17 = nullptr;
-    }
-    else {
-        construct17 = exe::HudFreeCameraScreen_Construct(allocate22);
-    }
-    self->inGameHudRootScreen_90.address = addressOf(construct17);
-    callVirtual(construct17, 4);
-    auto* allocate23 = as<HudIdleCameraScreen>(allocate(40u));
-    InGameHudRootScreen* construct18{};
-    if (!allocate23) {
-        construct18 = nullptr;
-    }
-    else {
-        construct18 = exe::HudIdleCameraScreen_Construct(allocate23);
-    }
-    self->inGameHudRootScreen_94.address = addressOf(construct18);
-    callVirtual(construct18, 4);
-    auto* allocate24 = as<HudMovieCameraDebugScreen>(allocate(132u));
-    InGameHudRootScreen* construct19{};
-    if (!allocate24) {
-        construct19 = nullptr;
-    }
-    else {
-        construct19 = exe::HudMovieCameraDebugScreen_Construct(allocate24);
-    }
-    self->inGameHudRootScreen_98.address = addressOf(construct19);
-    callVirtual(construct19, 4);
-    auto* allocate25 = as<HudMovieCameraScreen>(allocate(56u));
-    InGameHudRootScreen* construct20{};
-    if (!allocate25) {
-        construct20 = nullptr;
-    }
-    else {
-        construct20 = exe::HudMovieCameraScreen_Construct(allocate25);
-    }
-    self->inGameHudRootScreen_9C.address = addressOf(construct20);
-    callVirtual(construct20, 4);
-    auto* allocate26 = as<HudEngineMovieScreen>(allocate(32u));
-    InGameHudRootScreen* construct21{};
-    if (!allocate26) {
-        construct21 = nullptr;
-    }
-    else {
-        construct21 = exe::HudEngineMovieScreen_Construct(allocate26);
-    }
-    self->inGameHudRootScreen_A0.address = addressOf(construct21);
-    callVirtual(construct21, 4);
-    auto* allocate27 = as<Unknown>(allocate(232u));
-    InGameHudRootScreen* construct22{};
-    if (!allocate27) {
-        construct22 = nullptr;
-    }
-    else {
-        construct22 = exe::Unknown_VtCF0ED8_Construct(allocate27);
-    }
-    self->inGameHudRootScreen_A4.address = addressOf(construct22);
-    callVirtual(construct22, 4);
-    auto* allocate28 = as<HudHintsScreen>(allocate(124u));
-    InGameHudRootScreen* construct23{};
-    if (!allocate28) {
-        construct23 = nullptr;
-    }
-    else {
-        construct23 = exe::HudHintsScreen_Construct(allocate28);
-    }
-    self->inGameHudRootScreen_A8.address = addressOf(construct23);
-    callVirtual(construct23, 4);
-    auto* allocate29 = as<InGameScreen23>(allocate(44u));
-    InGameHudRootScreen* construct24{};
-    if (!allocate29) {
-        construct24 = nullptr;
-    }
-    else {
-        construct24 = exe::InGameScreen23_Construct(allocate29);
-    }
-    self->inGameHudRootScreen_AC.address = addressOf(construct24);
-    callVirtual(construct24, 4);
-    auto* allocate30 = as<FrontEndScreen>(allocate(36u));
-    if (!allocate30) {
-        allocate30 = nullptr;
-    }
-    else {
-        exe::FrontEndScreen_Construct(allocate30);
-        allocate30->page = kTable_EntityWarning;
-        allocate30->buffers = 0;
-        allocate30->samples = 0;
-        allocate30->sampleQuality = 0;
-        allocate30->swap = 0;
-        allocate30->table = kTable_HudScreenSlot2F;
-        allocate30->page = kTable_HudScreenSlot2F_;
-        allocate30->fullScreenMovies = 0;
-        allocate30->isWindowed = 0;
-    }
-    self->hudCommandBuildingView_B0.address = addressOf(allocate30);
-    callVirtual(allocate30, 4 /* Register */);
-    auto* allocate31 = as<HudFollowScreen49>(allocate(12u));
-    InGameHudRootScreen* construct25{};
-    if (!allocate31) {
-        construct25 = nullptr;
-    }
-    else {
-        construct25 = exe::HudFollowScreen49_Construct(allocate31);
-    }
-    self->inGameHudRootScreen_B4.address = addressOf(construct25);
-    callVirtual(construct25, 4);
-    auto* new_ = exe::operator_new(240);
-    std::memset(new_, 0, 240u);
-    InGameHudRootScreen* construct26{};
-    if (!new_) {
-        construct26 = nullptr;
-    }
-    else {
-        construct26 = exe::HudUnitPickScreen_Construct(new_);
-    }
-    self->inGameHudRootScreen_CC.address = addressOf(construct26);
-    callVirtual(construct26, 4);
-    auto* allocate32 = as<HudSceneInitScreen>(allocate(52u));
-    InGameHudRootScreen* construct27{};
-    if (!allocate32) {
-        construct27 = nullptr;
-    }
-    else {
-        construct27 = exe::HudSceneInitScreen_Construct(allocate32);
-    }
-    self->inGameHudRootScreen_D4.address = addressOf(construct27);
-    callVirtual(construct27, 4);
-    auto* allocate33 = as<HudPauseScreen>(allocate(356u));
-    InGameHudRootScreen* construct28{};
-    if (!allocate33) {
-        construct28 = nullptr;
-    }
-    else {
-        construct28 = exe::HudPauseScreen_Construct(allocate33);
-    }
-    self->inGameHudRootScreen_D8.address = addressOf(construct28);
-    callVirtual(construct28, 4);
-    auto* allocate34 = as<HudPauseCheatScreen>(allocate(12u));
-    InGameHudRootScreen* construct29{};
-    if (!allocate34) {
-        construct29 = nullptr;
-    }
-    else {
-        construct29 = exe::HudPauseCheatScreen_Construct(allocate34);
-    }
-    self->inGameHudRootScreen_DC.address = addressOf(construct29);
-    callVirtual(construct29, 4);
-    auto* allocate35 = as<HudScoringScreen>(allocate(72u));
-    InGameHudRootScreen* construct30{};
-    if (!allocate35) {
-        construct30 = nullptr;
-    }
-    else {
-        construct30 = exe::HudScoringScreen_Construct(allocate35);
-    }
-    self->inGameHudRootScreen_E0.address = addressOf(construct30);
-    callVirtual(construct30, 4);
-    auto* allocate36 = as<HudPauseMultiScreen>(allocate(40u));
-    InGameHudRootScreen* construct31{};
-    if (!allocate36) {
-        construct31 = nullptr;
-    }
-    else {
-        construct31 = exe::HudPauseMultiScreen_Construct(allocate36);
-    }
-    self->inGameHudRootScreen_E4.address = addressOf(construct31);
-    callVirtual(construct31, 4);
-    auto* allocate37 = as<HudLimboScreen>(allocate(28u));
-    HudLimboScreen* construct32{};
-    if (!allocate37) {
-        construct32 = nullptr;
-    }
-    else {
-        construct32 = exe::HudLimboScreen_Construct(allocate37);
-    }
-    self->hudLimboScreen_E8.address = addressOf(construct32);
-    callVirtual(construct32, 4);
-    auto* allocate38 = as<HudSpectatorScreen>(allocate(24u));
-    InGameHudRootScreen* construct33{};
-    if (!allocate38) {
-        construct33 = nullptr;
-    }
-    else {
-        construct33 = exe::HudSpectatorScreen_Construct(allocate38);
-    }
-    self->inGameHudRootScreen_B8.address = addressOf(construct33);
-    callVirtual(construct33, 4);
-    auto* allocate39 = as<HudSupportManagerScreen>(allocate(1152u));
-    InGameHudRootScreen* construct34{};
-    if (!allocate39) {
-        construct34 = nullptr;
-    }
-    else {
-        construct34 = exe::HudSupportManagerScreen_Construct(allocate39);
-    }
-    self->inGameHudRootScreen_BC.address = addressOf(construct34);
-    callVirtual(construct34, 4);
-    auto* allocate40 = as<HudPowerupManagerScreen>(allocate(624u));
-    InGameHudRootScreen* construct35{};
-    if (!allocate40) {
-        construct35 = nullptr;
-    }
-    else {
-        construct35 = exe::HudPowerupManagerScreen_Construct(allocate40);
-    }
-    self->inGameHudRootScreen_C0.address = addressOf(construct35);
-    callVirtual(construct35, 4);
-    auto* allocate41 = as<Unknown>(allocate(124u));
-    InGameHudRootScreen* construct36{};
-    if (!allocate41) {
-        construct36 = nullptr;
-    }
-    else {
-        construct36 = exe::Unknown_VtCF7184_Construct(allocate41);
-    }
-    self->inGameHudRootScreen_C4.address = addressOf(construct36);
-    callVirtual(construct36, 4);
-    auto* allocate42 = as<HudCountersScreen>(allocate(44u));
-    InGameHudRootScreen* construct37{};
-    if (!allocate42) {
-        construct37 = nullptr;
-    }
-    else {
-        construct37 = exe::HudCountersScreen_Construct(allocate42);
-    }
-    self->inGameHudRootScreen_C8.address = addressOf(construct37);
-    callVirtual(construct37, 4);
-    exe::FrontEndManager_PushInterfaceRequest(self, 32, 0);
-    exe::InGameInterface_StoreField1C(self->screenConstructed, 0);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3), kept below: still called in this file
+void enter_68CC70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::InGameInterface_Init);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0xCu;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, 1);
+    esi = ecx;
+    ebx = 0;
+    push(c, 0x1Bu);
+    ecx = esp + 0x18;
+    memory<u32>(esp + 0x18) = ebx;
+    memory<u32>(esp + 0x1C) = ebx;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::menu::InGameInterface_Init + 0x34);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x14);
+    if (eax == ebx) goto at68CCC2;
+    ecx = memory<u32>(esp + 0x10);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::interface_Textures_game_ats);  // "interface/Textures/game.ats"
+    push(c, eax);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::menu::InGameInterface_Init + 0x4F);  // _memcpy
+    esp += 0xCu;
+at68CCC2:
+    ecx = memory<u32>(game::exe::var::effects::atlas);
+    edx = esp + 0x10;
+    push(c, edx);
+    memory<u32>(esp + 0x24) = ebx;
+    enter(c, esp, game::exe::fn::scene::loadAtlas, game::exe::fn::menu::InGameInterface_Init + 0x66);  // TextureAtlas_Load
+    ecx = memory<u32>(esp + 0x14);
+    ebp |= 0xFFFFFFFFu;
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = ebp;
+    if (zero) goto at68CCFC;
+    eax = memory<u32>(esp + 0x10);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::menu::InGameInterface_Init + 0x85);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::menu::InGameInterface_Init + 0x8C);  // SizedStoragePool_ReturnBlock
+at68CCFC:
+    ecx = esi;
+    memory<u32>(game::exe::var::view) = esi;
+    enter(c, esp, game::exe::fn::app::BSP_FrontEndManager_InitDefault, game::exe::fn::menu::InGameInterface_Init + 0x99);  // FrontEndManager_InitDefault
+    push(c, 0x174u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0xA3);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 1;
+    if (zero) goto at68CD2F;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_InGameHudRootScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0xBD);  // InGameHudRootScreen_Construct
+    goto at68CD31;
+at68CD2F:
+    eax = 0;
+at68CD31:
+    memory<u32>(esi + 0x40) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0xD1);
+    push(c, 0x34u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0xD8);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 2;
+    if (zero) goto at68CD64;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudCommonOverlayScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0xF2);  // HudCommonOverlayScreen_Construct
+    goto at68CD66;
+at68CD64:
+    eax = 0;
+at68CD66:
+    memory<u32>(esi + 0x44) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x106);
+    push(c, 0xB0u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x110);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 3;
+    if (zero) goto at68CD9C;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudMarkersScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x12A);  // HudMarkersScreen_Construct
+    goto at68CD9E;
+at68CD9C:
+    eax = 0;
+at68CD9E:
+    memory<u32>(esi + 0x48) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x13E);
+    push(c, 0x50u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x145);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 4;
+    if (zero) goto at68CDD1;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudBinocularsScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x15F);  // HudBinocularsScreen_Construct
+    goto at68CDD3;
+at68CDD1:
+    eax = 0;
+at68CDD3:
+    memory<u32>(esi + 0x4C) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x173);
+    push(c, 0x114u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x17D);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 5;
+    if (zero) goto at68CE09;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudScreen2E_Construct, game::exe::fn::menu::InGameInterface_Init + 0x197);  // HudScreen2E_Construct
+    goto at68CE0B;
+at68CE09:
+    eax = 0;
+at68CE0B:
+    memory<u32>(esi + 0x50) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x1AB);
+    push(c, 0x614u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x1B5);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 6;
+    if (zero) goto at68CE41;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_InGameInterfaceScreen_Construct_005aaef0, game::exe::fn::menu::InGameInterface_Init + 0x1CF);  // InGameInterfaceScreen_Construct_005aaef0
+    goto at68CE43;
+at68CE41:
+    eax = 0;
+at68CE43:
+    memory<u32>(esi + 0x54) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x1E3);
+    push(c, 0x1B0u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x1ED);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 7;
+    if (zero) goto at68CE79;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudMinimapScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x207);  // HudMinimapScreen_Construct
+    goto at68CE7B;
+at68CE79:
+    eax = 0;
+at68CE7B:
+    memory<u32>(esi + 0x58) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x21B);
+    push(c, 0x1ACu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x225);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 8;
+    if (zero) goto at68CEB1;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::ai::BSP_HudFormationScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x23F);  // HudFormationScreen_Construct
+    goto at68CEB3;
+at68CEB1:
+    eax = 0;
+at68CEB3:
+    memory<u32>(esi + 0x5C) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x253);
+    push(c, 0x74u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x25A);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 9;
+    if (zero) goto at68CEE6;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::script::BSP_HudObjectivesScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x274);  // HudObjectivesScreen_Construct
+    goto at68CEE8;
+at68CEE6:
+    eax = 0;
+at68CEE8:
+    memory<u32>(esi + 0x60) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x288);
+    push(c, 0x90u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x292);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0xAu;
+    if (zero) goto at68CF1E;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudOrderScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x2AC);  // HudOrderScreen_Construct
+    goto at68CF20;
+at68CF1E:
+    eax = 0;
+at68CF20:
+    memory<u32>(esi + 0x64) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x2C0);
+    push(c, 0x194u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x2CA);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0xBu;
+    if (zero) goto at68CF56;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::planes::BSP_HudPlaneScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x2E4);  // HudPlaneScreen_Construct
+    goto at68CF58;
+at68CF56:
+    eax = 0;
+at68CF58:
+    memory<u32>(esi + 0x68) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x2F8);
+    push(c, 0x110u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x302);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0xCu;
+    if (zero) goto at68CF8E;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::planes::BSP_HudPlaneEffectsScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x31C);  // HudPlaneEffectsScreen_Construct
+    goto at68CF90;
+at68CF8E:
+    eax = 0;
+at68CF90:
+    memory<u32>(esi + 0x6C) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    push(c, edi);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x331);
+    push(c, 0x30u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x338);  // operator_new_00bf681b
+    edi = eax;
+    esp += 4;
+    memory<u32>(esp + 0x10) = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0xDu;
+    if (zero) goto at68CFE8;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_FrontEndScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x354);  // FrontEndScreen_Construct
+    memory<u32>(edi + 8) = game::exe::vtable::Observer;
+    memory<u32>(edi + 0xC) = ebx;
+    memory<u32>(edi + 0x10) = ebx;
+    memory<u32>(edi + 0x14) = ebx;
+    memory<u8>(edi + 0x18) = u8(u8(ebx));
+    memory<u32>(edi) = game::exe::vtable::WeaponGroupBomber;
+    memory<u32>(edi + 8) = game::exe::vtable::WeaponGroupBomberWatcher;
+    ecx = edi;
+    goto at68CFEA;
+at68CFE8:
+    ecx = 0;
+at68CFEA:
+    memory<u32>(esi + 0x70) = ecx;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x388);
+    push(c, 0x2Cu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x38F);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0xEu;
+    if (zero) goto at68D01B;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::planes::BSP_HudPlaneSpawnScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x3A9);  // HudPlaneSpawnScreen_Construct
+    goto at68D01D;
+at68D01B:
+    eax = 0;
+at68D01D:
+    memory<u32>(esi + 0x74) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x3BD);
+    push(c, 0x1B0u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x3C7);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0xFu;
+    if (zero) goto at68D053;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::Unknown_VtCF5E30_Construct_0064b780, game::exe::fn::menu::InGameInterface_Init + 0x3E1);  // Unknown_VtCF5E30_Construct_0064b780
+    goto at68D055;
+at68D053:
+    eax = 0;
+at68D055:
+    memory<u32>(esi + 0x78) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x3F5);
+    push(c, 0x38u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x3FC);  // operator_new_00bf681b
+    edi = eax;
+    esp += 4;
+    memory<u32>(esp + 0x10) = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x10u;
+    if (zero) goto at68D0C7;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_FrontEndScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x418);  // FrontEndScreen_Construct
+    x0 = {};
+    memory<u32>(edi + 8) = game::exe::vtable::Observer;
+    memory<u32>(edi + 0xC) = ebx;
+    memory<u32>(edi + 0x10) = ebx;
+    memory<u32>(edi + 0x14) = ebx;
+    memory<u8>(edi + 0x18) = u8(u8(ebx));
+    memory<u32>(edi) = game::exe::var::rdata::rdata_CF7978;
+    memory<u32>(edi + 8) = game::exe::var::rdata::rdata_CF7960;
+    memory<u32>(edi + 0x1C) = ebx;
+    memory<u32>(edi + 0x20) = ebx;
+    memory<u32>(edi + 0x24) = x0.u[0];
+    memory<u32>(edi + 0x28) = x0.u[0];
+    memory<u8>(edi + 0x30) = u8(u8(ebx));
+    memory<u32>(edi + 0x34) = x0.u[0];
+    ecx = edi;
+    goto at68D0C9;
+at68D0C7:
+    ecx = 0;
+at68D0C9:
+    memory<u32>(esi + 0x7C) = ecx;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x467);
+    push(c, 0x30u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x46E);  // operator_new_00bf681b
+    edi = eax;
+    esp += 4;
+    memory<u32>(esp + 0x10) = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x11u;
+    if (zero) goto at68D11E;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_FrontEndScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x48A);  // FrontEndScreen_Construct
+    memory<u32>(edi + 8) = game::exe::vtable::Observer;
+    memory<u32>(edi + 0xC) = ebx;
+    memory<u32>(edi + 0x10) = ebx;
+    memory<u32>(edi + 0x14) = ebx;
+    memory<u8>(edi + 0x18) = u8(u8(ebx));
+    memory<u32>(edi) = game::exe::var::rdata::rdata_CF79F8;
+    memory<u32>(edi + 8) = game::exe::var::rdata::rdata_CF79E0;
+    ecx = edi;
+    goto at68D120;
+at68D11E:
+    ecx = 0;
+at68D120:
+    memory<u32>(esi + 0x80) = ecx;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x4C1);
+    push(c, 0x7Cu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x4C8);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x12u;
+    if (zero) goto at68D154;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::ships::BSP_HudPeriscopeScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x4E2);  // HudPeriscopeScreen_Construct
+    goto at68D156;
+at68D154:
+    eax = 0;
+at68D156:
+    memory<u32>(esi + 0x84) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x4F9);
+    push(c, 0x24u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x500);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x13u;
+    if (zero) goto at68D18C;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::ships::BSP_HudSubmarineScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x51A);  // HudSubmarineScreen_Construct
+    goto at68D18E;
+at68D18C:
+    eax = 0;
+at68D18E:
+    memory<u32>(esi + 0x88) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x531);
+    push(c, 0x58u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x538);  // operator_new_00bf681b
+    edi = eax;
+    esp += 4;
+    memory<u32>(esp + 0x10) = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x14u;
+    if (zero) goto at68D206;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_FrontEndScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x554);  // FrontEndScreen_Construct
+    x0 = {};
+    memory<u32>(edi + 8) = game::exe::vtable::Observer;
+    memory<u32>(edi + 0xC) = ebx;
+    memory<u32>(edi + 0x10) = ebx;
+    memory<u32>(edi + 0x14) = ebx;
+    memory<u8>(edi + 0x18) = u8(u8(ebx));
+    memory<u32>(edi) = game::exe::var::rdata::rdata_CF7938;
+    memory<u32>(edi + 8) = game::exe::var::rdata::rdata_CF7920;
+    memory<u32>(edi + 0x34) = ebx;
+    memory<u32>(edi + 0x4C) = ebx;
+    memory<u32>(edi + 0x50) = ebx;
+    memory<u32>(edi + 0x40) = x0.u[0];
+    memory<u32>(edi + 0x44) = x0.u[0];
+    memory<u8>(edi + 0x48) = u8(u8(ebx));
+    memory<u32>(edi + 0x54) = x0.u[0];
+    ecx = edi;
+    goto at68D208;
+at68D206:
+    ecx = 0;
+at68D208:
+    memory<u32>(esi + 0x8C) = ecx;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x5A9);
+    push(c, 0x90u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x5B3);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x15u;
+    if (zero) goto at68D23F;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::camera::BSP_HudFreeCameraScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x5CD);  // HudFreeCameraScreen_Construct
+    goto at68D241;
+at68D23F:
+    eax = 0;
+at68D241:
+    memory<u32>(esi + 0x90) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x5E4);
+    push(c, 0x28u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x5EB);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x16u;
+    if (zero) goto at68D277;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::camera::BSP_HudIdleCameraScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x605);  // HudIdleCameraScreen_Construct
+    goto at68D279;
+at68D277:
+    eax = 0;
+at68D279:
+    memory<u32>(esi + 0x94) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x61C);
+    push(c, 0x84u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x626);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x17u;
+    if (zero) goto at68D2B2;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::camera::BSP_HudMovieCameraDebugScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x640);  // HudMovieCameraDebugScreen_Construct
+    goto at68D2B4;
+at68D2B2:
+    eax = 0;
+at68D2B4:
+    memory<u32>(esi + 0x98) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x657);
+    push(c, 0x38u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x65E);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x18u;
+    if (zero) goto at68D2EA;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::camera::BSP_HudMovieCameraScreen_Construct_005cc120, game::exe::fn::menu::InGameInterface_Init + 0x678);  // HudMovieCameraScreen_Construct_005cc120
+    goto at68D2EC;
+at68D2EA:
+    eax = 0;
+at68D2EC:
+    memory<u32>(esi + 0x9C) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x68F);
+    push(c, 0x20u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x696);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x19u;
+    if (zero) goto at68D322;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::planes::BSP_HudEngineMovieScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x6B0);  // HudEngineMovieScreen_Construct
+    goto at68D324;
+at68D322:
+    eax = 0;
+at68D324:
+    memory<u32>(esi + 0xA0) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x6C7);
+    push(c, 0xE8u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x6D1);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x1Au;
+    if (zero) goto at68D35D;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::Unknown_VtCF0ED8_Construct_005ba7b0, game::exe::fn::menu::InGameInterface_Init + 0x6EB);  // Unknown_VtCF0ED8_Construct_005ba7b0
+    goto at68D35F;
+at68D35D:
+    eax = 0;
+at68D35F:
+    memory<u32>(esi + 0xA4) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x702);
+    push(c, 0x7Cu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x709);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x1Bu;
+    if (zero) goto at68D395;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudHintsScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x723);  // HudHintsScreen_Construct
+    goto at68D397;
+at68D395:
+    eax = 0;
+at68D397:
+    memory<u32>(esi + 0xA8) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x73A);
+    push(c, 0x2Cu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x741);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x1Cu;
+    if (zero) goto at68D3CD;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_InGameScreen23_Construct, game::exe::fn::menu::InGameInterface_Init + 0x75B);  // InGameScreen23_Construct
+    goto at68D3CF;
+at68D3CD:
+    eax = 0;
+at68D3CF:
+    memory<u32>(esi + 0xAC) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x772);
+    push(c, 0x24u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x779);  // operator_new_00bf681b
+    edi = eax;
+    esp += 4;
+    memory<u32>(esp + 0x10) = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x1Du;
+    if (zero) goto at68D42F;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::other::BSP_FrontEndScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x795);  // FrontEndScreen_Construct
+    memory<u32>(edi + 8) = game::exe::vtable::Observer;
+    memory<u32>(edi + 0xC) = ebx;
+    memory<u32>(edi + 0x10) = ebx;
+    memory<u32>(edi + 0x14) = ebx;
+    memory<u8>(edi + 0x18) = u8(u8(ebx));
+    memory<u32>(edi) = game::exe::var::rdata::rdata_CF79B8;
+    memory<u32>(edi + 8) = game::exe::var::rdata::rdata_CF79A0;
+    memory<u32>(edi + 0x1C) = ebx;
+    memory<u32>(edi + 0x20) = ebx;
+    ecx = edi;
+    goto at68D431;
+at68D42F:
+    ecx = 0;
+at68D431:
+    memory<u32>(esi + 0xB0) = ecx;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x7D2);
+    push(c, 0xCu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x7D9);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x1Eu;
+    if (zero) goto at68D465;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudFollowScreen49_Construct, game::exe::fn::menu::InGameInterface_Init + 0x7F3);  // HudFollowScreen49_Construct
+    goto at68D467;
+at68D465:
+    eax = 0;
+at68D467:
+    memory<u32>(esi + 0xB4) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x80A);
+    push(c, 0xF0u);
+    enter(c, esp, game::exe::fn::memory::takeBytes, game::exe::fn::menu::InGameInterface_Init + 0x814);  // operator_new
+    push(c, 0xF0u);
+    edi = eax;
+    push(c, ebx);
+    push(c, edi);
+    enter(c, esp, game::exe::fn::other::memset, game::exe::fn::menu::InGameInterface_Init + 0x822);  // _memset
+    esp += 0x10u;
+    memory<u32>(esp + 0x10) = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x1Fu;
+    if (zero) goto at68D4AE;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::hud::BSP_HudUnitPickScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x83C);  // HudUnitPickScreen_Construct
+    goto at68D4B0;
+at68D4AE:
+    eax = 0;
+at68D4B0:
+    memory<u32>(esi + 0xCC) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x24) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x853);
+    push(c, 0x34u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x85A);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0x10) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x24) = 0x20u;
+    edi = pop(c);
+    if (zero) goto at68D4E7;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudSceneInitScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x875);  // HudSceneInitScreen_Construct
+    goto at68D4E9;
+at68D4E7:
+    eax = 0;
+at68D4E9:
+    memory<u32>(esi + 0xD4) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x88C);
+    push(c, 0x164u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x896);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x21u;
+    if (zero) goto at68D522;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudPauseScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x8B0);  // HudPauseScreen_Construct
+    goto at68D524;
+at68D522:
+    eax = 0;
+at68D524:
+    memory<u32>(esi + 0xD8) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x8C7);
+    push(c, 0xCu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x8CE);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x22u;
+    if (zero) goto at68D55A;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudPauseCheatScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x8E8);  // HudPauseCheatScreen_Construct
+    goto at68D55C;
+at68D55A:
+    eax = 0;
+at68D55C:
+    memory<u32>(esi + 0xDC) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x8FF);
+    push(c, 0x48u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x906);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x23u;
+    if (zero) goto at68D592;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudScoringScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x920);  // HudScoringScreen_Construct
+    goto at68D594;
+at68D592:
+    eax = 0;
+at68D594:
+    memory<u32>(esi + 0xE0) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x937);
+    push(c, 0x28u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x93E);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x24u;
+    if (zero) goto at68D5CA;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudPauseMultiScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x958);  // HudPauseMultiScreen_Construct
+    goto at68D5CC;
+at68D5CA:
+    eax = 0;
+at68D5CC:
+    memory<u32>(esi + 0xE4) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x96F);
+    push(c, 0x1Cu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x976);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x25u;
+    if (zero) goto at68D602;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudLimboScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x990);  // HudLimboScreen_Construct
+    goto at68D604;
+at68D602:
+    eax = 0;
+at68D604:
+    memory<u32>(esi + 0xE8) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x9A7);
+    push(c, 0x18u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x9AE);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x26u;
+    if (zero) goto at68D63A;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudSpectatorScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0x9C8);  // HudSpectatorScreen_Construct
+    goto at68D63C;
+at68D63A:
+    eax = 0;
+at68D63C:
+    memory<u32>(esi + 0xB8) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0x9DF);
+    push(c, 0x480u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0x9E9);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x27u;
+    if (zero) goto at68D675;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudSupportManagerScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0xA03);  // HudSupportManagerScreen_Construct
+    goto at68D677;
+at68D675:
+    eax = 0;
+at68D677:
+    memory<u32>(esi + 0xBC) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0xA1A);
+    push(c, 0x270u);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0xA24);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x28u;
+    if (zero) goto at68D6B0;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudPowerupManagerScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0xA3E);  // HudPowerupManagerScreen_Construct
+    goto at68D6B2;
+at68D6B0:
+    eax = 0;
+at68D6B2:
+    memory<u32>(esi + 0xC0) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0xA55);
+    push(c, 0x7Cu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0xA5C);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x29u;
+    if (zero) goto at68D6E8;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::Unknown_VtCF7184_Construct_006821c0, game::exe::fn::menu::InGameInterface_Init + 0xA76);  // Unknown_VtCF7184_Construct_006821c0
+    goto at68D6EA;
+at68D6E8:
+    eax = 0;
+at68D6EA:
+    memory<u32>(esi + 0xC4) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0xA8D);
+    push(c, 0x2Cu);
+    enter(c, esp, game::exe::fn::crt::newMemory, game::exe::fn::menu::InGameInterface_Init + 0xA94);  // operator_new_00bf681b
+    esp += 4;
+    memory<u32>(esp + 0xC) = eax;
+    { const u32 left = eax, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 0x2Au;
+    if (zero) goto at68D720;
+    ecx = eax;
+    enter(c, esp, game::exe::fn::hud::BSP_HudCountersScreen_Construct, game::exe::fn::menu::InGameInterface_Init + 0xAAE);  // HudCountersScreen_Construct
+    goto at68D722;
+at68D720:
+    eax = 0;
+at68D722:
+    memory<u32>(esi + 0xC8) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    memory<u32>(esp + 0x20) = ebp;
+    enter(c, esp, eax, game::exe::fn::menu::InGameInterface_Init + 0xAC5);
+    push(c, ebx);
+    push(c, 0x20u);
+    ecx = esi;
+    enter(c, esp, game::exe::fn::screen::open, game::exe::fn::menu::InGameInterface_Init + 0xACF);  // FrontEndManager_PushInterfaceRequest
+    ecx = memory<u32>(esi + 0x40);
+    push(c, ebx);
+    enter(c, esp, game::exe::fn::other::BSP_InGameInterface_StoreField1C, game::exe::fn::menu::InGameInterface_Init + 0xAD8);  // InGameInterface_StoreField1C
+    ecx = memory<u32>(esp + 0x18);
+    esi = pop(c);
+    ebp = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x18u;
+    c.esp = esp + 4; return;
 }
 
+
 // 68D8D0
-Game* TitleScreen_Activate(TitleScreen* self) {
-    if (g_E198CC != 0) {
-        auto* resetAvailability = exe::StorageOperation_ResetAvailability(g_109CECC);
-        auto* game2 = g_E188A8.get();
-        if (game2->field_5E8 != 0) return resetAvailability;
-        exe::Game_RequestState(game2, 4);
-        auto* game3 = g_E188A8.get();
-        game3->field_5EC = 0;
-        return game3;
-    }
-    auto* allocate2 = as<PressStartScreen>(allocate(24u));
-    FrontEndScreen* construct{};
-    if (!allocate2) {
-        construct = nullptr;
-    }
-    else {
-        construct = exe::PressStartScreen_Construct(allocate2);
-    }
-    self->frontEndScreen_40.address = addressOf(construct);
-    callVirtual(construct, 4 /* Register */);
-    auto* frontEndScreen_40 = self->frontEndScreen_40.get();
-    frontEndScreen_40->field_4 = 1;
-    frontEndScreen_40->field_5 = 1;
-    exe::FrontEndScreen_CommitVisibility(frontEndScreen_40);
-    auto* result = callVirtual<Game*>(frontEndScreen_40, 6 /* BaseEnter */);
-    return result;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_68D8D0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    word4 = 0xFFFFFFFFu;
+    word8 = game::exe::fn::eh::TitleScreen_Activate;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word10 = ecx;
+    { const u8 left = memory<u8>(game::exe::var::data::data_E198CC), right = 0, result = u8(left - right); zero = result == 0; }
+    word14 = esi;
+    esi = ecx;
+    if (zero) goto at68D92F;
+    ecx = memory<u32>(game::exe::var::mission::storage);
+    enter(c, entry - 0x14, game::exe::fn::mission::storageCheckAgain, game::exe::fn::menu::TitleScreen_Activate + 0x2D);  // StorageOperation_ResetAvailability
+    ecx = memory<u32>(game::exe::var::theGame);
+    if (memory<u32>(ecx + 0x5E8) != 0) goto at68D983;
+    word18 = 4;
+    enter(c, entry - 0x18, game::exe::fn::menu::requestState, game::exe::fn::menu::TitleScreen_Activate + 0x43);  // Game_RequestState
+    eax = memory<u32>(game::exe::var::theGame);
+    memory<u8>(eax + 0x5EC) = u8(0);
+    esi = word14;
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
+at68D92F:
+    word18 = 0x18u;
+    enter(c, entry - 0x18, game::exe::fn::crt::newMemory, game::exe::fn::menu::TitleScreen_Activate + 0x66);  // operator_new_00bf681b
+    word10 = eax;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0;
+    if (zero) goto at68D952;
+    ecx = eax;
+    enter(c, entry - 0x14, game::exe::fn::other::BSP_PressStartScreen_Construct, game::exe::fn::menu::TitleScreen_Activate + 0x80);  // PressStartScreen_Construct
+    goto at68D954;
+at68D952:
+    eax = 0;
+at68D954:
+    memory<u32>(esi + 0x40) = eax;
+    edx = memory<u32>(eax);
+    ecx = eax;
+    eax = memory<u32>(edx + 0x10);
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x14, eax, game::exe::fn::menu::TitleScreen_Activate + 0x98);
+    esi = memory<u32>(esi + 0x40);
+    setLow(eax, 1);
+    ecx = esi;
+    memory<u8>(esi + 4) = u8(u8(eax));
+    memory<u8>(esi + 5) = u8(u8(eax));
+    enter(c, entry - 0x14, game::exe::fn::screen::commitVisibility, game::exe::fn::menu::TitleScreen_Activate + 0xAA);  // FrontEndScreen_CommitVisibility
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 0x18);
+    ecx = esi;
+    enter(c, entry - 0x14, eax, game::exe::fn::menu::TitleScreen_Activate + 0xB3);
+at68D983:
+    ecx = wordC;
+    esi = word14;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
 }
+
 
 // 68E730
 s32 function_68E730(Object_75* self) {
@@ -1146,10 +1643,22 @@ void AwardTracker_TouchRecentHint(AwardTracker* self, s32 arg1, s32 arg2) {
 }
 
 // 690B00
-u8 AwardTracker_IsActiveHintBlocking(AwardTracker* self, s32* to) {
-    if (*to == 0) return 0;
-    auto* result = exe::function_5FFB20(&self->field_30, to);
-    return result->field_114;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_690B00(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4);
+    eax = arg1;
+    if (memory<u32>(eax) == 0) goto at690B1B;
+    word4 = eax;
+    ecx += 0x30u;
+    enter(c, entry - 4, game::exe::fn::menu::fn_5FFB20, game::exe::fn::awardTracker::isActiveHintBlocking + 0x12);
+    setLow(eax, memory<u8>(eax + 0x114));
+    c.esp = entry + 8; return;
+at690B1B:
+    setLow(eax, 0);
+    c.esp = entry + 8; return;
 }
 
 // 690C30
@@ -1186,18 +1695,18 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::InGameInterface_ApplyPendingInterface), "auto_menu", "InGameInterface_ApplyPendingInterface", GAME_MEMBER(InGameInterface_ApplyPendingInterface)},
     {EXE_ROW(fn::menu::InGameInterface_Destruct), "auto_menu", "InGameInterface_Destruct", GAME_MEMBER(InGameInterface_Destruct)},
     {EXE_ROW(fn::other::BSP_InGameInterface_BuildTacticalOverlayList), "auto_menu", "InGameInterface_BuildTacticalOverlayList", GAME_STDCALL(InGameInterface_BuildTacticalOverlayList)},
-    {EXE_ROW(fn::menu::InGameInterface_Init), "auto_menu", "InGameInterface_Init", GAME_MEMBER(InGameInterface_Init)},
-    {EXE_ROW(fn::menu::TitleScreen_Activate), "auto_menu", "TitleScreen_Activate", GAME_MEMBER(TitleScreen_Activate)},
+    {EXE_ROW(fn::menu::InGameInterface_Init), "auto_menu", "InGameInterface_Init", enter_68CC70},
+    {EXE_ROW(fn::menu::TitleScreen_Activate), "auto_menu", "TitleScreen_Activate", enter_68D8D0},
     {EXE_ROW(fn::menu::function_68E730), "auto_menu", "function_68E730", GAME_MEMBER(function_68E730)},
     {EXE_ROW(fn::hints::clear), "auto_menu", "AwardTracker_ClearHintQueue", GAME_MEMBER(AwardTracker_ClearHintQueue)},
     {EXE_ROW(fn::other::BSP_AwardTracker_TouchRecentHint), "auto_menu", "AwardTracker_TouchRecentHint", GAME_MEMBER(AwardTracker_TouchRecentHint)},
-    {EXE_ROW(fn::awardTracker::isActiveHintBlocking), "auto_menu", "AwardTracker_IsActiveHintBlocking", GAME_MEMBER(AwardTracker_IsActiveHintBlocking)},
+    {EXE_ROW(fn::awardTracker::isActiveHintBlocking), "auto_menu", "AwardTracker_IsActiveHintBlocking", enter_690B00},
     {EXE_ROW(fn::awardTracker::removeStoredHint), "auto_menu", "AwardTracker_RemoveStoredHint", GAME_MEMBER(AwardTracker_RemoveStoredHint)},
     {EXE_ROW(fn::other::BSP_AwardTracker_ClearNewHintHistory), "auto_menu", "AwardTracker_ClearNewHintHistory", GAME_MEMBER(AwardTracker_ClearNewHintHistory)},
 };
 extern "C" const x32::Fn k3a_0068AB30 = GAME_MEMBER(InGameInterface_LeaveUnitRequestLevel); extern "C" void k3_0068AB30(x32::Cpu& c) { k3a_0068AB30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0068EA70 = GAME_MEMBER(AwardTracker_TouchRecentHint); extern "C" void k3_0068EA70(x32::Cpu& c) { k3a_0068EA70(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00690B00 = GAME_MEMBER(AwardTracker_IsActiveHintBlocking); extern "C" void k3_00690B00(x32::Cpu& c) { k3a_00690B00(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00690B00 = enter_690B00; extern "C" void k3_00690B00(x32::Cpu& c) { k3a_00690B00(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00690C30 = GAME_MEMBER(AwardTracker_RemoveStoredHint); extern "C" void k3_00690C30(x32::Cpu& c) { k3a_00690C30(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00690CA0 = GAME_MEMBER(AwardTracker_ClearNewHintHistory); extern "C" void k3_00690CA0(x32::Cpu& c) { k3a_00690CA0(c); }   // K3 direct target
 const bool installed = install(rows);

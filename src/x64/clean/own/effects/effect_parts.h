@@ -53,7 +53,7 @@ struct Effect : CountedObject {
     Vec3 place() const { return node->world().place.v; }
     void end();
     bool stopPart(Part* part);                                            // false: it does not run
-    Part* partNamed(const String& name);                               // made now if it does not run yet; null: no such part
+    Part* partNamed(const String& name);                                  // made now if it does not run yet, held for the caller; null: no such part
 };
 FIELD_AT(Effect, kind, 0x84); FIELD_AT(Effect, node, 0x110); static_assert(sizeof(Effect) == 0x114);
 

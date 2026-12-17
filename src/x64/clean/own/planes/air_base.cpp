@@ -114,7 +114,13 @@ Stock* stockOf(const AirBase* base, Stock* out, const PlaneClass* cls) {
     s32 all = 0;
     for (const StockItem& item : base->stock) if (item.cls.get() == cls) all += item.planes;
     s32 left = all;
-    for (const Slot& s : *base) if (s.cls.get() == cls && s.isFree()) left -= s.planesOut();
+    for (s32 i = 0;; ++i) {                                                   // the exe asks for the count and the slots again every time, the lock held while it reads the count
+        s32 most;
+        { Guard guard(base->slotLock.get()); most = base->slotCount; }
+        if (i >= most) break;
+        const Slot& s = base->slots.get()[i];
+        if (s.cls.get() == cls && s.isFree()) left -= s.planesOut();
+    }
     *out = {left, all};
     return out;
 }
@@ -176,7 +182,7 @@ s32 roomInSlot(const AirBase* base, u32 number) {                            // 
 s32 freeSlots(const AirBase* base) { return static_cast<s32>(std::count_if(base->begin(), base->end(), [](const Slot& s) { return s.isFree(); })); }
 bool stepSlot(Slot* s, float seconds) {                                      // true: others must be told
     s->seconds += seconds;
-    if (s->startsLate) { s->seconds = std::max(s->seconds, 5.0f); s->startsLate = 0; }
+    if (s->startsLate) { s->seconds = s->seconds > 5.0f ? s->seconds : 5.0f; s->startsLate = 0; }   // 6C0534: an unordered time becomes 5
     if (s->squadron) {
         const s32 planes = s->squadron->planes.count;
         if (planes == s->planes) return false;

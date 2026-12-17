@@ -1,0 +1,41 @@
+// 45A320
+void ShakeList_Add(ShakeList* self, float x1, float x2, float x3, float x4, float x5) {
+    struct { ShakeChannel part; u8 rest[108]; } shakeChannel_{};
+    ShakeChannel& shakeChannel = shakeChannel_.part;
+    exe::ShakeChannel_Construct(&shakeChannel, x1, x2, x3, x4, x5);
+    auto* child_0 = self->field_4->field_0.get();
+    Object_15* object = nullptr;
+    for (;;) {
+        auto* child_4 = self->field_4.get();
+        if (child_0 == child_4) {
+            if (self->field_8 != 0) {
+                const float values00 = shakeChannel.values00;
+                object->field_C = values00;
+            }
+            auto* child_42 = self->field_4.get();
+            auto* result = exe::function_457F30(child_42, child_42->field_4, &shakeChannel);
+            exe::function_459AE0(self, 1);
+            child_42->field_4.address = addressOf(result);
+            (*result->field_4.get()).address = addressOf(result);
+            return;
+        }
+        auto* child_02 = child_0->field_0.get();
+        const float x_8 = child_0->field_8;
+        if (0.1f > std::fabs(x1 - x_8)) {
+            const float x = child_0->field_18 - x2;
+            const float x6 = child_0->field_1C - x3;
+            const float x7 = child_0->field_20 - x4;
+            if (0.1f > std::fabs(child_0->field_10 - x5) && 0.1f > x6 * x6 + x * x + x7 * x7) break;
+        }
+        if (x_8 > x1) {
+            auto* result2 = exe::function_457F30(child_0, child_0->field_4, &shakeChannel);
+            exe::function_459AE0(self, 1);
+            child_0->field_4.address = addressOf(result2);
+            (*result2->field_4.get()).address = addressOf(result2);
+            break;
+        }
+        object = child_0;
+        child_0 = child_02;
+    }
+}
+

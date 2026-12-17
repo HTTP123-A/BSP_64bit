@@ -1,0 +1,226 @@
+// 9C9310
+void BotStateRetreatMoveTo_Tick(BotApproachRetreat* self, float x1) {
+    auto* gameTuning_0 = as<World>(self->field_4.gameTuning_0.get());
+    auto* pilotBot = &self->field_4;
+    auto* gravity = gameTuning_0->gravity.get();
+    if (gravity->worldValid == 0) exe::EntityPose_RefreshWorld(gravity, gameTuning_0);
+    auto* world = g_E188A8.get();
+    auto* gameTuning_02 = pilotBot->gameTuning_0.get();
+    Vector2f vector2f2{};
+    vector2f2.field_4 = gravity->field_104;
+    const float x_FC = gravity->field_FC;
+    vector2f2.field_C = world->field_7124;
+    const float soundWindPitchMaxSpdRatio = gameTuning_02->soundWindPitchMaxSpdRatio;
+    vector2f2.field_0 = x_FC;
+    vector2f2.field_8 = world->field_711C;
+    Vector2f vector2f{};
+    vector2f.field_0 = world->field_7128;
+    const float x_C = vector2f2.field_C;
+    vector2f.field_4 = world->field_7130;
+    vector2f2.field_10 = exe::Math_InterpolateClamped(x_C, 1.0f, x_C - soundWindPitchMaxSpdRatio, 0, vector2f2.field_4);
+    const float x_4 = vector2f.field_4;
+    vector2f2.field_14 = exe::Math_InterpolateClamped(x_4, 1.0f, x_4 + soundWindPitchMaxSpdRatio, 0, vector2f2.field_4);
+    const float x_0 = vector2f.field_0;
+    vector2f2.field_18 = exe::Math_InterpolateClamped(x_0, 1.0f, x_0 - soundWindPitchMaxSpdRatio, 0, vector2f2.field_0);
+    const float x_8 = vector2f2.field_8;
+    vector2f2.field_1C = exe::Math_InterpolateClamped(x_8, 1.0f, x_8 + soundWindPitchMaxSpdRatio, 0, vector2f2.field_0);
+    if (!(g_F8A5DC & 1)) {
+        global<u32>(game::exe::var::data::data_F8A5DC) |= 1;
+        g_F8A5BC = 0.0f;
+        g_F8A5C0 = -1.0f;
+        g_F8A5C4 = 0.0f;
+        g_F8A5C8 = 1.0f;
+        g_F8A5CC = -1.0f;
+        g_F8A5D0 = 0.0f;
+        g_F8A5D4 = 1.0f;
+        g_F8A5D8 = 0.0f;
+    }
+    const float x_10 = vector2f2.field_10;
+    vector2f.field_0 = g_F8A5BC * x_10 + 0.0f;
+    vector2f.field_4 = g_F8A5C0 * x_10 + 0.0f;
+    const float x_14 = vector2f2.field_14;
+    vector2f.field_0 = g_F8A5C4 * x_14 + vector2f.field_0;
+    vector2f.field_4 = g_F8A5C8 * x_14 + vector2f.field_4;
+    const float x_18 = vector2f2.field_18;
+    vector2f.field_0 = g_F8A5CC * x_18 + vector2f.field_0;
+    vector2f.field_4 = g_F8A5D0 * x_18 + vector2f.field_4;
+    const float x_1C = vector2f2.field_1C;
+    vector2f.field_0 = g_F8A5D4 * x_1C + vector2f.field_0;
+    vector2f.field_4 = g_F8A5D8 * x_1C + vector2f.field_4;
+    float x = x_1C + x_18 + x_14 + 0.0f + x_10;
+    if (x > 0.0f) {
+        const float reciprocalLength = exe::Vector2f_ReciprocalLength(&vector2f);
+        vector2f2.field_8 = reciprocalLength * vector2f.field_0;
+        vector2f2.field_C = reciprocalLength * vector2f.field_4;
+        vector2f.field_0 = vector2f2.field_8;
+        vector2f.field_4 = vector2f2.field_C;
+        if (!(1.0f > x)) x = 1.0f;
+    }
+    auto* gameTuning_03 = pilotBot->gameTuning_0.get();
+    auto* closeToCameraDist = gameTuning_03->closeToCameraDist.get();
+    if (closeToCameraDist->field_C8 == 0) {
+        auto* entityPose_3C = closeToCameraDist->entityPose_3C.get();
+        if (entityPose_3C) exe::EntityPose_RefreshWorld(entityPose_3C, world);
+        auto* entityPose_3C2 = closeToCameraDist->entityPose_3C.get();
+        u32 local[16]{};
+        Matrix* multiply4x4{};
+        if (!entityPose_3C2) {
+            multiply4x4 = &closeToCameraDist->field_74;
+        }
+        else {
+            multiply4x4 = exe::Matrix_Multiply4x4(&closeToCameraDist->field_74, local, &entityPose_3C2->world);
+        }
+        exe::Matrix_Copy4x4X87(&closeToCameraDist->field_CC, multiply4x4);
+        closeToCameraDist->field_C8 = 1;
+        closeToCameraDist->field_10C = 0;
+    }
+    vector2f2.field_8 = closeToCameraDist->field_FC;
+    vector2f2.field_C = closeToCameraDist->field_104;
+    vector2f2.field_0 = gameTuning_03->planeCameraYDistMul - vector2f2.field_8;
+    vector2f2.field_4 = gameTuning_03->planeCameraYDistSmoothRate - vector2f2.field_C;
+    const float x_42 = vector2f2.field_4;
+    const float x_02 = vector2f2.field_0;
+    const float x2 = x_42 * x_42 + x_02 * x_02;
+    const float x3 = !(x2 > 1e-10) ? 0.0f : std::sqrt(x2);
+    auto* gameTuning_04 = pilotBot->gameTuning_0.get();
+    if (gameTuning_04->moveDetailLodError->field_268 > x3) self->field_18 -= x1;
+    const float reciprocalLength2 = exe::Vector2f_ReciprocalLength(&vector2f2);
+    vector2f2.field_8 = reciprocalLength2 * vector2f2.field_0;
+    vector2f2.field_C = reciprocalLength2 * vector2f2.field_4;
+    const float x4 = 1.0f - x;
+    vector2f2.field_0 = vector2f2.field_8 * x4;
+    vector2f2.field_4 = x4 * vector2f2.field_C;
+    vector2f2.field_8 = vector2f.field_0 * x;
+    vector2f2.field_C = x * vector2f.field_4;
+    float x5 = 1.5707964f - float(std::atan2(double(vector2f2.field_C + vector2f2.field_4), double(vector2f2.field_8 + vector2f2.field_0)));
+    if (0.0f > x5) x5 += 6.2831855f;
+    auto* deathModeChancesSpinning = gameTuning_04->deathModeChancesSpinning.get();
+    const s32 value_3A0 = gameTuning_04->moveDetailRadius->field_3A0;
+    deathModeChancesSpinning->field_2B4 = exe::Math_InterpolateClamped(0, value_3A0, 1.0f, gameTuning_04->moveDetailLodError->field_188, x);
+    deathModeChancesSpinning->field_2B0 = 0;
+    deathModeChancesSpinning->field_2D8 = 1;
+    exe::PilotBot_CommandPitchFromAltitude(pilotBot, pilotBot->gameTuning_0->soundWindPitchMinSpdRatio, 1.0f);
+    auto* gameTuning_05 = pilotBot->gameTuning_0.get();
+    auto* deathModeChancesSpinning2 = gameTuning_05->deathModeChancesSpinning.get();
+    deathModeChancesSpinning2->field_2C0 = x5;
+    deathModeChancesSpinning2->field_2CC = 2;
+    auto* singleton = exe::GameTuning_GetSingleton(gameTuning_05);
+    pilotBot->gameTuning_0->deathModeChancesPowerloss->field_40 = singleton->field_670;
+    auto* gameTuning_06 = pilotBot->gameTuning_0.get();
+    auto* deathModeChancesPowerloss = gameTuning_06->deathModeChancesPowerloss.get();
+    exe::Bot_SetDirectionFromHeadingPitch(deathModeChancesPowerloss, x5, exe::PilotCommand_GetPitchTargetOrLive(gameTuning_06->deathModeChancesSpinning));
+}
+
+// 9C9310
+void BotStateRetreatMoveTo_Tick(BotApproachRetreat* self, float x1) {
+    auto* gameTuning_0 = as<World>(self->field_4.gameTuning_0.get());
+    auto* pilotBot = &self->field_4;
+    auto* gravity = gameTuning_0->gravity.get();
+    if (gravity->worldValid == 0) exe::EntityPose_RefreshWorld(gravity, gameTuning_0);
+    auto* world = g_E188A8.get();
+    auto* gameTuning_02 = pilotBot->gameTuning_0.get();
+    Vector2f vector2f2{};
+    vector2f2.field_4 = gravity->field_104;
+    const float x_FC = gravity->field_FC;
+    vector2f2.field_C = world->field_7124;
+    const float soundWindPitchMaxSpdRatio = gameTuning_02->soundWindPitchMaxSpdRatio;
+    vector2f2.field_0 = x_FC;
+    vector2f2.field_8 = world->field_711C;
+    Vector2f vector2f{};
+    vector2f.field_0 = world->field_7128;
+    const float x_C = vector2f2.field_C;
+    vector2f.field_4 = world->field_7130;
+    vector2f2.field_10 = exe::Math_InterpolateClamped(x_C, 1.0f, x_C - soundWindPitchMaxSpdRatio, 0, vector2f2.field_4);
+    const float x_4 = vector2f.field_4;
+    vector2f2.field_14 = exe::Math_InterpolateClamped(x_4, 1.0f, x_4 + soundWindPitchMaxSpdRatio, 0, vector2f2.field_4);
+    const float x_0 = vector2f.field_0;
+    vector2f2.field_18 = exe::Math_InterpolateClamped(x_0, 1.0f, x_0 - soundWindPitchMaxSpdRatio, 0, vector2f2.field_0);
+    const float x_8 = vector2f2.field_8;
+    vector2f2.field_1C = exe::Math_InterpolateClamped(x_8, 1.0f, x_8 + soundWindPitchMaxSpdRatio, 0, vector2f2.field_0);
+    if (!(g_F8A5DC & 1)) {
+        global<u32>(game::exe::var::data::data_F8A5DC) |= 1;
+        g_F8A5BC = 0.0f;
+        g_F8A5C0 = -1.0f;
+        g_F8A5C4 = 0.0f;
+        g_F8A5C8 = 1.0f;
+        g_F8A5CC = -1.0f;
+        g_F8A5D0 = 0.0f;
+        g_F8A5D4 = 1.0f;
+        g_F8A5D8 = 0.0f;
+    }
+    const float x_10 = vector2f2.field_10;
+    vector2f.field_0 = g_F8A5BC * x_10 + 0.0f;
+    vector2f.field_4 = g_F8A5C0 * x_10 + 0.0f;
+    const float x_14 = vector2f2.field_14;
+    vector2f.field_0 = g_F8A5C4 * x_14 + vector2f.field_0;
+    vector2f.field_4 = g_F8A5C8 * x_14 + vector2f.field_4;
+    const float x_18 = vector2f2.field_18;
+    vector2f.field_0 = g_F8A5CC * x_18 + vector2f.field_0;
+    vector2f.field_4 = g_F8A5D0 * x_18 + vector2f.field_4;
+    const float x_1C = vector2f2.field_1C;
+    vector2f.field_0 = g_F8A5D4 * x_1C + vector2f.field_0;
+    vector2f.field_4 = g_F8A5D8 * x_1C + vector2f.field_4;
+    float x = x_1C + x_18 + x_14 + 0.0f + x_10;
+    if (x > 0.0f) {
+        const float reciprocalLength = exe::Vector2f_ReciprocalLength(&vector2f);
+        vector2f2.field_8 = reciprocalLength * vector2f.field_0;
+        vector2f2.field_C = reciprocalLength * vector2f.field_4;
+        vector2f.field_0 = vector2f2.field_8;
+        vector2f.field_4 = vector2f2.field_C;
+        if (!(1.0f > x)) x = 1.0f;
+    }
+    auto* gameTuning_03 = pilotBot->gameTuning_0.get();
+    auto* closeToCameraDist = gameTuning_03->closeToCameraDist.get();
+    if (closeToCameraDist->field_C8 == 0) {
+        auto* entityPose_3C = closeToCameraDist->entityPose_3C.get();
+        if (entityPose_3C) exe::EntityPose_RefreshWorld(entityPose_3C, world);
+        auto* entityPose_3C2 = closeToCameraDist->entityPose_3C.get();
+        u32 local[16]{};
+        Matrix* multiply4x4{};
+        if (!entityPose_3C2) {
+            multiply4x4 = &closeToCameraDist->field_74;
+        }
+        else {
+            multiply4x4 = exe::Matrix_Multiply4x4(&closeToCameraDist->field_74, local, &entityPose_3C2->world);
+        }
+        exe::Matrix_Copy4x4X87(&closeToCameraDist->field_CC, multiply4x4);
+        closeToCameraDist->field_C8 = 1;
+        closeToCameraDist->field_10C = 0;
+    }
+    vector2f2.field_8 = closeToCameraDist->field_FC;
+    vector2f2.field_C = closeToCameraDist->field_104;
+    vector2f2.field_0 = gameTuning_03->planeCameraYDistMul - vector2f2.field_8;
+    vector2f2.field_4 = gameTuning_03->planeCameraYDistSmoothRate - vector2f2.field_C;
+    const float x_42 = vector2f2.field_4;
+    const float x_02 = vector2f2.field_0;
+    const float x2 = x_42 * x_42 + x_02 * x_02;
+    const float x3 = !(x2 > 1e-10) ? 0.0f : std::sqrt(x2);
+    auto* gameTuning_04 = pilotBot->gameTuning_0.get();
+    if (gameTuning_04->moveDetailLodError->field_268 > x3) self->field_18 -= x1;
+    const float reciprocalLength2 = exe::Vector2f_ReciprocalLength(&vector2f2);
+    vector2f2.field_8 = reciprocalLength2 * vector2f2.field_0;
+    vector2f2.field_C = reciprocalLength2 * vector2f2.field_4;
+    const float x4 = 1.0f - x;
+    vector2f2.field_0 = vector2f2.field_8 * x4;
+    vector2f2.field_4 = x4 * vector2f2.field_C;
+    vector2f2.field_8 = vector2f.field_0 * x;
+    vector2f2.field_C = x * vector2f.field_4;
+    float x5 = 1.5707964f - float(std::atan2(double(vector2f2.field_C + vector2f2.field_4), double(vector2f2.field_8 + vector2f2.field_0)));
+    if (0.0f > x5) x5 += 6.2831855f;
+    auto* deathModeChancesSpinning = gameTuning_04->deathModeChancesSpinning.get();
+    const s32 value_3A0 = gameTuning_04->moveDetailRadius->field_3A0;
+    deathModeChancesSpinning->field_2B4 = exe::Math_InterpolateClamped(0, value_3A0, 1.0f, gameTuning_04->moveDetailLodError->field_188, x);
+    deathModeChancesSpinning->field_2B0 = 0;
+    deathModeChancesSpinning->field_2D8 = 1;
+    exe::PilotBot_CommandPitchFromAltitude(pilotBot, pilotBot->gameTuning_0->soundWindPitchMinSpdRatio, 1.0f);
+    auto* gameTuning_05 = pilotBot->gameTuning_0.get();
+    auto* deathModeChancesSpinning2 = gameTuning_05->deathModeChancesSpinning.get();
+    deathModeChancesSpinning2->field_2C0 = x5;
+    deathModeChancesSpinning2->field_2CC = 2;
+    auto* singleton = exe::GameTuning_GetSingleton(gameTuning_05);
+    pilotBot->gameTuning_0->deathModeChancesPowerloss->field_40 = singleton->field_670;
+    auto* gameTuning_06 = pilotBot->gameTuning_0.get();
+    auto* deathModeChancesPowerloss = gameTuning_06->deathModeChancesPowerloss.get();
+    exe::Bot_SetDirectionFromHeadingPitch(deathModeChancesPowerloss, x5, exe::PilotCommand_GetPitchTargetOrLive(gameTuning_06->deathModeChancesSpinning));
+}
+

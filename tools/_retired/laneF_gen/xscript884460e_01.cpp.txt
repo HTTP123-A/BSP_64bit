@@ -1,0 +1,27 @@
+// 884BE0
+void MissionLuaHost_Initialize(MissionLuaHost* self) {
+    auto* allocate2 = as<LuaMachine>(allocate(12u));
+    LuaMachine* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::LuaMachine_Construct(allocate2);
+    }
+    self->luaMachine.address = addressOf(construct);
+    exe::LuaMachine_RunString(construct, kText_PC_true, 0, 0, 2);
+    auto* luaFundamentals = g_E0B7BC.get();
+    Object_10* object = nullptr;
+    s32 value = 0;
+    while (luaFundamentals) {
+        exe::LuaMachine_RegisterGlobalFunction(self->luaMachine, object->field_E0B7B8, luaFundamentals);
+        ++value;
+        object = pointer<Object_10>(value * 8);
+        luaFundamentals = object->luaFundamentals_E0B7BC.get();
+    }
+    auto* singleton = exe::LuaFundamentals_GetSingleton(luaFundamentals);
+    const s32 value_8 = singleton->field_8;
+    auto* singleton2 = exe::LuaFundamentals_GetSingleton(0);
+    exe::LuaMachine_RunChunk(self->luaMachine, singleton2->field_4, value_8, kText_Scripts_fundamentals_lua, 0, 0, 2);
+}
+

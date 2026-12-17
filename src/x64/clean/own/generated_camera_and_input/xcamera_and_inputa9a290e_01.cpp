@@ -28,11 +28,6 @@ MouseInputDevice* MouseInputDevice_Construct(MouseInputDevice* self, Object_2* o
     return self;
 }
 
-// A9A380
-float MouseInput_GetDoubleClickSeconds(MouseInputDevice* self) {
-    return self->field_238;
-}
-
 // A9A3E0
 KeyboardInputDevice* KeyboardInputDevice_Construct(KeyboardInputDevice* self, Object_5* object) {
     exe::KeyboardInputDevice_InitializeState_Provisional(self);
@@ -167,7 +162,6 @@ s32 select_native_mouse_control(MouseDevice* self) {
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::camera::BSP_MouseInputDevice_Construct), "auto_camera_and_input", "MouseInputDevice_Construct", GAME_MEMBER(MouseInputDevice_Construct)},
-    {EXE_ROW(fn::camera_and_input::MouseInput_GetDoubleClickSeconds), "auto_camera_and_input", "MouseInput_GetDoubleClickSeconds", GAME_MEMBER(MouseInput_GetDoubleClickSeconds)},
     {EXE_ROW(fn::camera::BSP_KeyboardInputDevice_Construct), "auto_camera_and_input", "KeyboardInputDevice_Construct", GAME_MEMBER(KeyboardInputDevice_Construct)},
     {EXE_ROW(fn::camera_and_input::CG_scalar_deleting_dtor_A9A470), "auto_camera_and_input", "CG_scalar_deleting_dtor_A9A470", GAME_MEMBER(CG_scalar_deleting_dtor_A9A470)},
     {EXE_ROW(fn::camera::BSP_XInputDevice_Construct), "auto_camera_and_input", "XInputDevice_Construct", GAME_MEMBER(XInputDevice_Construct)},

@@ -1,0 +1,59 @@
+// B13180
+// to polish: 5 places without a name
+RendererRecord* RendererRecord_Assign(RendererRecord* self, Object_64* object) {
+    self->field_0 = object->field_0;
+    auto* object2 = &self->field_4;
+    const s32 value = s32(addressOf(object) - addressOf(self));
+    s32 value2 = 14;
+    for (;;) {
+        object2->field_0 = at<s32>(object2, value);
+        object2 = advance(object2, 4);
+        const s32 value3 = value2 - 1;
+        if (value2 == 1) break;
+        value2 = value3;
+    }
+    auto* object3 = &self->field_3C;
+    s32 value4 = 14;
+    for (;;) {
+        object3->field_0 = at<s32>(object3, value);
+        object3 = advance(object3, 4);
+        const s32 value5 = value4 - 1;
+        if (value4 == 1) break;
+        value4 = value5;
+    }
+    auto* object4 = &self->field_74;
+    s32 value6 = 14;
+    for (;;) {
+        object4->field_0 = at<s32>(object4, value);
+        object4 = advance(object4, 4);
+        const s32 value7 = value6 - 1;
+        if (value6 == 1) break;
+        value6 = value7;
+    }
+    auto* object5 = &self->field_AC;
+    s32 value8 = 14;
+    for (;;) {
+        object5->field_0 = at<s32>(object5, value);
+        object5 = advance(object5, 4);
+        const s32 value9 = value8 - 1;
+        if (value8 == 1) break;
+        value8 = value9;
+    }
+    auto* object6 = &self->field_E4;
+    s32 value10 = 14;
+    for (;;) {
+        object6->field_0 = at<s32>(object6, value);
+        object6 = advance(object6, 4);
+        const s32 value11 = value10 - 1;
+        if (value10 == 1) break;
+        value10 = value11;
+    }
+    auto* string = &object->field_11C;
+    auto* string2 = &self->field_11C;
+    string2->assign(*string);
+    auto* string3 = &object->field_124;
+    auto* string4 = &self->field_124;
+    string4->assign(*string3);
+    return self;
+}
+

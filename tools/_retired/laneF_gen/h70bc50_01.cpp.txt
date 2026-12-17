@@ -1,0 +1,11 @@
+// 70BC50
+FlagParams* FlagParams_Assign(FlagParams* self, Object_3* src) {
+    self->field_0 = src->field_0;
+    auto* string = &src->field_8;
+    auto* string2 = &self->field_8;
+    self->field_4 = src->field_4;
+    string2->assign(*string);
+    self->field_10 = src->field_10;
+    return self;
+}
+

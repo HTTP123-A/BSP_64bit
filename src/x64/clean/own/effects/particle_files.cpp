@@ -19,14 +19,25 @@ constexpr CurveName<SphereKind> kSphereCurves[] = {{"EmittedSpeed", &SphereKind:
 constexpr CurveName<AreaKind> kAreaCurves[] = {{"EmittedSpeed", &AreaKind::newSpeed}, {"Radius", &AreaKind::radius}, {"RadiusSpeed", &AreaKind::speedOverRadius},
     {"RadiusAngle", &AreaKind::angleOverRadius}};
 
-EmitterKind::Per perOf(const Word& word, EmitterKind::Per before) {
-    return word.is("PerSec") ? EmitterKind::kPerSecond : word.is("PerMeter") ? EmitterKind::kPerMeter : before;
+// AFA370 / AFA4E0: the whole text against each name (isWord)
+void setPer(EmitterKind::Per& per, const char* word) {
+    if (isWord(word, "PerSec")) per = EmitterKind::kPerSecond;
+    else if (isWord(word, "PerMeter")) per = EmitterKind::kPerMeter;
+}
+// "Emitter NAME TYPE" / "Particle NAME TYPE": the two words become game strings for as long as the new kind is made
+// (B027D4 / AF5306: word, string, word, string; given back the other way round)
+template <class MAKE> auto makeNamed(const PoolText& line, int typeWord, MAKE make) {
+    const PoolText nameText = wordOf(line, 1);
+    const OwnedString name(nameText.view());
+    const PoolText typeText = wordOf(line, typeWord);
+    const OwnedString type(typeText.view());
+    return make(name, type);
 }
 }  // namespace
 
 Curve* makeCurve(CurveKeys& keys, float spread) {
     Curve* curve = keys.makeCurve();
-    curve->spread = spread;
+    if (curve) curve->spread = spread;                                    // the game wrote to no curve too; it cannot happen with the kinds our readers set
     return curve;
 }
 
@@ -53,39 +64,48 @@ void SystemKind::destroy() {
     name.destroy();
     end(this);
 }
-void SystemKind::readParam(const Param& param) {
-    const Word value = param.value();
-    if (param.is("LocalSpace")) isLocal = value.isOn();
-    else if (param.is("FakeLocalSpace")) isFakeLocal = value.isOn();
-    else if (param.is("UnderWater")) isUnderWater = value.isOn();
-    else if (param.is("ColorBurn")) colourBurn = value.number();
-    else if (param.is("PerPixelNormal")) lightsPixels = 0;                // switched off by the makers of the game
-    else if (param.is("SoftParticle")) isSoft = value.isOn();
-    else if (param.is("HasReflection")) isReflected = value.isOn();
-    else if (param.is("MaxParticleSize")) largestParticle = value.number();
+void SystemKind::readParam(const PoolText& line) {
+    // AF4D91: the value word is asked for by each name that fits
+    const PoolText name = wordOf(line, 1);
+    const auto isOn = [&line] { return wordOf(line, 2).whole() > 0; };
+    const auto number = [&line] { return wordOf(line, 2).number(); };
+    if (name.is("LocalSpace")) isLocal = isOn();
+    else if (name.is("FakeLocalSpace")) isFakeLocal = isOn();
+    else if (name.is("UnderWater")) isUnderWater = isOn();
+    else if (name.is("ColorBurn")) colourBurn = number();
+    else if (name.is("PerPixelNormal")) { isOn(); lightsPixels = 0; }    // read, then switched off by the makers of the game
+    else if (name.is("SoftParticle")) isSoft = isOn();
+    else if (name.is("HasReflection")) isReflected = isOn();
+    else if (name.is("MaxParticleSize")) largestParticle = number();
     else {
-        const CurveParam curve(param.words);
-        if (param.is("MaxEmitters")) mostEmitters = curve.firstWhole();
-        else if (param.is("FrameRate")) stepsPerSecond = curve.firstWhole();
-        else if (param.is("LODInnerDistance")) innerDistance = curve.first();
-        else if (param.is("LODOuterDistance")) outerDistance = curve.first();
+        const CurveParam curve(line);                                     // its chance is not used
+        if (name.is("MaxEmitters")) mostEmitters = curve.firstWhole();
+        else if (name.is("FrameRate")) stepsPerSecond = curve.firstWhole();
+        else if (name.is("LODInnerDistance")) innerDistance = curve.first();
+        else if (name.is("LODOuterDistance")) outerDistance = curve.first();
     }
 }
 bool SystemKind::read(TextFile& file) {
+    // AF4BA0: one line for the whole reading; its text goes back to the pool when the next line comes
     file.rewind();
-    Line line;
-    if (!file.next(line) || !Words(line.text)[0].is("ParticleSystem")) return false;
-    file.readBlock([&](const Words& words) {
-        const Word what = words[0];
-        if (what.is("Param")) readParam(Param(words));
-        else if (what.is("Emitter")) {
-            EmitterKind* emitter = createEmitter(OwnedString(words[1].text), OwnedString(words[std::max(words.count() - 1, 0)].text), this, nullptr, file);
+    PoolText line;
+    if (!file.next(line) || !wordOf(line, 0).is("ParticleSystem")) return false;
+    file.forEachLine(line, [&](const PoolText& text) {
+        if (wordOf(text, 0).is("Param")) readParam(text);
+        else if (wordOf(text, 0).is("Emitter")) {
+            // the type is the last word of the line
+            EmitterKind* emitter = makeNamed(text, Words(text.get()).count() - 1,
+                [&](const String& name, const String& type) { return createEmitter(name, type, this, nullptr, file); });
             if (!emitter) return;
             if (emitterCount < kMostEmitters) setRef(emitters[emitterCount++], emitter);
             else letGo(emitter);                                          // the game wrote over the next fields
-        } else if (what.is("Layer")) {
+        } else if (wordOf(text, 0).is("Layer")) {
             auto* layer = newKind<LayerKind>();
-            layer->construct(OwnedString(words[1].text), this);
+            {
+                const PoolText nameText = wordOf(text, 1);
+                const OwnedString name(nameText.view());
+                layer->construct(name, this);
+            }
             layer->read(file);
             if (layerCount < kMostLayers) setRef(layers[layerCount++], layer);
             else letGo(layer);
@@ -96,13 +116,23 @@ bool SystemKind::read(TextFile& file) {
     return true;
 }
 void SystemKind::readBounds(TextFile& file) {
-    Line line;
-    while (file.next(line) && line.text[0] != 0 && !Words(line.text)[0].is("BoundSphere")) {}
-    file.readBlock([&](const Words& words) {
-        if (!words[0].is("Param") || !words[1].is("Coords")) return;
-        centre = {words[2].number(), words[3].number(), words[4].number()};
-        radius = words[5].number();
-        extraRadius = words[6].number();
+    // AF4700: on to the line "BoundSphere" (a line without a first word ends the search too), then its block
+    PoolText line;
+    for (bool more = true; more;) {
+        more = false;
+        if (!file.next(line)) break;
+        const PoolText first = wordOf(line, 0);
+        if (first.get()) more = !wordOf(line, 0).is("BoundSphere");
+    }
+    file.forEachLine(line, [&](const PoolText& text) {
+        if (!wordOf(text, 0).is("Param") || Words(text.get()).count() < 3) return;
+        const PoolText name = wordOf(text, 1), values = restOf(text, 2);
+        if (!name.is("Coords")) return;
+        centre.x = wordOf(values, 0).number();
+        centre.y = wordOf(values, 1).number();
+        centre.z = wordOf(values, 2).number();
+        radius = wordOf(values, 3).number();
+        extraRadius = wordOf(values, 4).number();
     });
 }
 void SystemKind::prepare() { for (s32 i = 0; i < emitterCount; ++i) emitters[i]->prepare(); }
@@ -132,25 +162,32 @@ void LayerKind::destroy() {
     name.destroy();
     end(this);
 }
-void LayerKind::read(TextFile& file) {
-    file.readBlock([&](const Words& words) {
-        if (!words[0].is("Param")) return;
-        const Param param(words);
-        if (param.is("Sort")) { isSorted = param.value().isOn(); return; }
-        const CurveParam curve(words);
-        if (param.is("MaxParticles")) mostParticles = curve.firstWhole();
-        else if (param.is("RenderPriority")) priority = curve.firstWhole();
-        else if (param.is("LODFadeIn")) appearsAt = curve.first();
-        else if (param.is("LODFadeInWidth")) appearsWithin = curve.first();
-        else if (param.is("LODFadeOut")) vanishesAt = curve.first();
-        else if (param.is("LODFadeOutWidth")) vanishesWithin = curve.first();
+void LayerKind::read(TextFile& file) {                                    // AFAD00
+    PoolText line;
+    file.forEachLine(line, [&](const PoolText& text) {
+        if (!wordOf(text, 0).is("Param")) return;
+        const PoolText name = wordOf(text, 1);
+        if (name.is("Sort")) { isSorted = wordOf(text, 2).whole() > 0; return; }
+        const CurveParam curve(text);                                     // its chance is not used
+        if (name.is("MaxParticles")) mostParticles = curve.firstWhole();
+        else if (name.is("RenderPriority")) priority = curve.firstWhole();
+        else if (name.is("LODFadeIn")) appearsAt = curve.first();
+        else if (name.is("LODFadeInWidth")) appearsWithin = curve.first();
+        else if (name.is("LODFadeOut")) vanishesAt = curve.first();
+        else if (name.is("LODFadeOutWidth")) vanishesWithin = curve.first();
     });
 }
 float LayerKind::visibleAt(float distance) const {
-    if (distance <= appearsAt || distance >= vanishesAt + vanishesWithin) return 0.0f;
-    if (distance < appearsAt + appearsWithin) return (distance - appearsAt) / appearsWithin;
-    if (distance > vanishesAt) return std::clamp(1.0f - (distance - vanishesAt) / vanishesWithin, 0.0f, 1.0f);
-    return 1.0f;
+    // AFAA20, with the game's tests as written (a test that fails on a NaN goes the way the game's jumps go)
+    const float x = distance, gone = vanishesAt + vanishesWithin, seen = appearsAt + appearsWithin;
+    if (appearsAt >= x || x >= gone) return 0.0f;
+    const bool appearing = !(x >= seen) || !(vanishesAt >= x);
+    if (!appearing) return 1.0f;
+    if (x > appearsAt && seen > x) return appearsWithin > 0.0f ? (x - appearsAt) / appearsWithin : 0.0f;
+    if (!(x > vanishesAt) || !(gone > x) || !(vanishesWithin > 0.0f)) return 0.0f;   // AFAAFC..AFAB13
+    const float left = 1.0f - (x - vanishesAt) / vanishesWithin;
+    if (0.0f > left) return 0.0f;                                          // 4155B0: a NaN stays
+    return left > 1.0f ? 1.0f : left;
 }
 
 // ---- emitters
@@ -197,16 +234,19 @@ void EmitterKind::prepare() {
         callVirtual(particles[i].get(), 3);                               // limitPictures
     }
 }
-bool EmitterKind::readSwitch(const char* text) {
-    const Words words(text);
-    const Word name = words[0], value = words[1];
-    if (name.is("PartEmissionType")) particlesPer = perOf(value, particlesPer);
-    else if (name.is("EmitEmissionType")) emittersPer = perOf(value, emittersPer);
-    else if (name.is("Looping")) {
-        restarts = value.isOn();
+bool EmitterKind::readSwitch(const char* line) {
+    // AFA650: the first word is taken again for each name, the value word after a name that fits
+    if (wordOf(line, 0).is("PartEmissionType")) {
+        const PoolText value(wordOf(line, 1).get());
+        setPer(particlesPer, value.get());
+    } else if (wordOf(line, 0).is("EmitEmissionType")) {
+        const PoolText value(wordOf(line, 1).get());
+        setPer(emittersPer, value.get());
+    } else if (wordOf(line, 0).is("Looping")) {
+        restarts = wordOf(line, 1).whole() > 0;
         if (restarts) system->isLooping = 1;
-    } else if (name.is("FollowDirection")) followsWay = value.isOn();
-    else if (name.is("Stops")) stops = value.isOn();
+    } else if (wordOf(line, 0).is("FollowDirection")) followsWay = wordOf(line, 1).whole() > 0;
+    else if (wordOf(line, 0).is("Stops")) stops = wordOf(line, 1).whole() > 0;
     else return false;
     return true;
 }
@@ -215,15 +255,17 @@ bool EmitterKind::readCurve(const char* param, CurveKeys& keys, float spread) {
     return takeCurve(this, kEmitterCurves, param, keys, spread);
 }
 void EmitterKind::readBlock(TextFile& file, void* kind, bool (*readOwn)(void*, const char*, CurveKeys&, float)) {
-    file.readBlock([&](const Words& words) {
-        const Word what = words[0];
-        if (what.is("Param")) {
-            const Param param(words);
-            if (readSwitch(param.text())) return;
-            CurveParam curve(words);
-            if (!readCurve(param.name.text, curve.keys, curve.spread)) readOwn(kind, param.name.text, curve.keys, curve.spread);
-        } else if (what.is("Emitter")) add(createEmitter(OwnedString(words[1].text), OwnedString(words[2].text), system.get(), this, file));
-        else if (what.is("Particle")) add(createParticle(OwnedString(words[1].text), OwnedString(words[2].text), this, file));
+    PoolText line;
+    file.forEachLine(line, [&](const PoolText& text) {
+        if (wordOf(text, 0).is("Param")) {
+            if (readSwitch(restOf(text, 1).get())) return;
+            const PoolText name = wordOf(text, 1);
+            CurveParam curve(text);
+            if (!readCurve(name.get(), curve.keys, curve.spread())) readOwn(kind, name.get(), curve.keys, curve.spread());
+        } else if (wordOf(text, 0).is("Emitter"))
+            add(makeNamed(text, 2, [&](const String& name, const String& type) { return createEmitter(name, type, system.get(), this, file); }));
+        else if (wordOf(text, 0).is("Particle"))
+            add(makeNamed(text, 2, [&](const String& name, const String& type) { return createParticle(name, type, this, file); }));
     });
 }
 
@@ -299,9 +341,9 @@ ParticleKind* addParticle(EmitterKind* emitter, ParticleKind* kind) {   // 0xAF9
 }
 void prepareEmitter(EmitterKind* emitter) { emitter->prepare(); }
 bool readEmitterSwitch(EmitterKind* emitter, const Ref<const char>* line) { return emitter->readSwitch(line->get()); }
-bool readEmitterCurve(EmitterKind* emitter, const Ref<const char>* name, CurveKeys* keys, float percent) { return emitter->readCurve(name->get(), *keys, percent * 0.01f); }
-void setParticlesPer(EmitterKind* emitter, const char* word) { emitter->particlesPer = perOf(Words(word)[0], emitter->particlesPer); }
-void setEmittersPer(EmitterKind* emitter, const char* word) { emitter->emittersPer = perOf(Words(word)[0], emitter->emittersPer); }
+bool readEmitterCurve(EmitterKind* emitter, const Ref<const char>* name, CurveKeys* keys, float percent) { return emitter->readCurve(name->get(), *keys, spreadOf(percent)); }
+void setParticlesPer(EmitterKind* emitter, const char* word) { setPer(emitter->particlesPer, word); }
+void setEmittersPer(EmitterKind* emitter, const char* word) { setPer(emitter->emittersPer, word); }
 EmitterKind* createKind(const String* type, const String* name, SystemKind* system, EmitterKind* parent, TextFile* file) { return createEmitter(*name, *type, system, parent, *file); }
 
 x32::Rep rows[] = {

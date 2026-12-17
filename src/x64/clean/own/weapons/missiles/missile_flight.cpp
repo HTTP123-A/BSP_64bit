@@ -318,14 +318,50 @@ void drainInbox() {
         x32::glog("MSL stepShot refused %u calls off the Lua thread", refused);
     }
 }
-// the fixed step's callback list (874DE0): the game's callbacks first, then the Missile shots of this step (thiscall-free, no arguments)
+// The fixed step's callback list (874DE0): a chain of objects, each called once per fixed step with the step length. One that does
+// not keep its place (keep == 0) leaves the chain after its call. The chain starts at the word data_E0B748 and ends at the object
+// data_E0B76C. The exe reads `next` after the call, because a callback may change the chain.
+struct StepCallback {
+    u32 table;                                                             // slot 4: run(float seconds)
+    u8 unknown04[8];
+    Ref<StepCallback> previous;
+    Ref<StepCallback> next;
+    u8 unknown14[4];
+    u8 inChain;                                                            // cleared when it leaves the chain
+    u8 keep;                                                               // 0 = leaves after this call
+};
+static_assert(offsetof(StepCallback, previous) == 0xC && offsetof(StepCallback, next) == 0x10 && offsetof(StepCallback, inChain) == 0x18 &&
+              offsetof(StepCallback, keep) == 0x19);
+void runStepCallbacks(x32::Cpu& c) {
+    const float seconds = global<float>(game::exe::var::rdata::rdata_D0DE84);   // the fixed step, 1/20 s
+    u32 at = global<u32>(game::exe::var::data::data_E0B748);
+    if (at == game::exe::var::data::data_E0B76C) return;
+    do {
+        StepCallback* callback = reinterpret_cast<StepCallback*>(static_cast<uintptr_t>(at));
+        callVirtual(callback, 4, {seconds});
+        const Ref<StepCallback> next = callback->next;
+        if (!callback->keep) {                                             // unlink: previous->next = next, next->previous = previous
+            callback->inChain = 0;
+            callback->previous->next = next;
+            callback->next->previous = callback->previous;
+            c.edx = callback->next.address;
+            c.ecx = callback->previous.address;
+        }
+        at = next.address;
+    } while (at != game::exe::var::data::data_E0B76C);
+    c.eax = game::exe::var::data::data_E0B76C;
+}
+// 874DE0 (no arguments, plain ret): the game's callbacks first, then the Missile shots of this step
 void runFixedStepCallbacks(x32::Cpu& c) {
-    x32::core_fn(game::exe::fn::other::BSP_FixedStepCallbackList_Run)(c);
+    const u32 esi = c.esi;
+    runStepCallbacks(c);
+    c.esi = esi;
     const u32 eax = c.eax, ecx = c.ecx, edx = c.edx;
     drainInbox();
     c.eax = eax;
     c.ecx = ecx;
     c.edx = edx;
+    c.esp += 4;                                                            // ret
 }
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_FixedStepCallbackList_Run), "missile_flight", "FixedStepCallbackList_Run", runFixedStepCallbacks},

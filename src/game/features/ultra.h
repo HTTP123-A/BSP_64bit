@@ -77,7 +77,11 @@ void WriteCallList();
 bool PatchIat(const char* dll, void* real, void* hook, HMODULE mod = nullptr);   // import slot holding `real` -> hook (hook.cpp)
 
 // ---- engine access. Every address here must have evidence (exe disassembly or the decompile repo ledger).
-template <class T> struct Slot4 { uint32_t v; operator T() const { return (T)(uintptr_t)v; } T operator->() const { return (T)(uintptr_t)v; } Slot4& operator=(T p) { v = (uint32_t)(uintptr_t)p; return *this; } };
+template <class T> struct Slot4 { uint32_t v;
+#ifndef _MSC_VER                                         // g++: `cond ? slot : nullptr` needs nullptr -> Slot4 (MSVC takes it as is); still trivial
+    Slot4() = default; Slot4(std::nullptr_t) : v(0) {}
+#endif
+    operator T() const { return (T)(uintptr_t)v; } T operator->() const { return (T)(uintptr_t)v; } Slot4& operator=(T p) { v = (uint32_t)(uintptr_t)p; return *this; } };
 template <class T> inline decltype(auto) At(uintptr_t a) { if constexpr (std::is_pointer_v<T>) return (*reinterpret_cast<Slot4<T>*>(a)); else return (*reinterpret_cast<T*>(a)); }
 template <class T> inline decltype(auto) Field(const void* obj, uintptr_t off) { return At<T>(reinterpret_cast<uintptr_t>(obj) + off); }
 inline bool Ptr(const void* p) { return reinterpret_cast<uintptr_t>(p) >= 0x10000; }

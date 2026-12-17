@@ -370,7 +370,7 @@ struct Lua4GameEnv : EnvBase<Lua4GameEnv> {
     void w32(u32 a, u32 v) { *reinterpret_cast<u32*>(a) = v; }
     u32 mark() { return used; }
     void release(u32 m) { used = m; }
-    u32 local(u32 n) { u32 p = used; used += (n + 15u) & ~15u; return reinterpret_cast<u32>(mem) + p; }
+    u32 local(u32 n) { u32 p = used; used += (n + 15u) & ~15u; return x32::low32(mem) + p; }   // the env lives on the stack (below 4 GB), never static
     Ret raw(u32 t, u32 ecx, u32 edx, const u32* a, int n, int kind) { Ret r{0, 0}; r.eax = CallX86(t, ecx, edx, a, n, kind, &r.st0); return r; }
 };
 #endif

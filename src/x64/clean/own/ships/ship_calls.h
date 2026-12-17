@@ -114,7 +114,7 @@ inline float turnBetween(float a, float b) { return stdcall_<float, ::game::exe:
 inline void approach(SmoothedValue& value, float target, float seconds) { thiscall<void, ::game::exe::fn::math::approach>(&value, target, seconds); }
 inline void directionOf(float heading, float out[2]) { thiscall<void, ::game::exe::fn::math::directionOf>(out, heading); }
 inline void fillInOrder(Helm& helm, float throttle, float rudder, bool isEmergency, s32 steps) { thiscall<void, ::game::exe::fn::helm::fillInOrder>(&helm, throttle, rudder, static_cast<u32>(isEmergency), steps); }
-inline HelmOrder clampedOrder(float throttle, float rudder, u32 isEmergency) { HelmOrder out; thiscall<void, ::game::exe::fn::helm::clampOrder>(&out, throttle, rudder, isEmergency); return out; }
+inline HelmOrder clampedOrder(float throttle, float rudder, u32 isEmergency) { HelmOrder out{}; /* 815440 leaves +8 and +1D..1F unset: zeroed so no reader sees old stack */ thiscall<void, ::game::exe::fn::helm::clampOrder>(&out, throttle, rudder, isEmergency); return out; }
 inline s32 stepNumber() { return global<s32>(::game::exe::var::stepNumber); }
 inline void resetAfterMove(Unit* ship) { thiscall<void, ::game::exe::fn::ship::resetAfterMove>(ship); }
 inline void moveTo(Unit* unit, const Vec3& place) { thiscall<void, ::game::exe::fn::unit::setPlace>(unit, &place); }

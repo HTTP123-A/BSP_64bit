@@ -6,19 +6,9 @@
 
 namespace game::xmenu7001e0 {
 namespace {
-// 7001E0
-bool Class35_ShowsOnMinimap_False() {
-    return false;
-}
-
 // 7001F0
 bool function_7001F0() {
     return true;
-}
-
-// 700200
-s32 DummyTargetVehicleClass_ReconCategory13() {
-    return 19;
 }
 
 // 700210
@@ -268,9 +258,7 @@ void WeaponDirector_VSlot3C_Noop(u32) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::menu::Class35_ShowsOnMinimap_False), "lanec_menu", "Class35_ShowsOnMinimap_False", GAME_STDCALL(Class35_ShowsOnMinimap_False)},
     {EXE_ROW(fn::menu::function_7001F0), "lanec_menu", "function_7001F0", GAME_STDCALL(function_7001F0)},
-    {EXE_ROW(fn::menu::DummyTargetVehicleClass_ReconCategory13), "lanec_menu", "DummyTargetVehicleClass_ReconCategory13", GAME_STDCALL(DummyTargetVehicleClass_ReconCategory13)},
     {EXE_ROW(fn::menu::DummyTargetVehicleClass_VSlot04_Zero), "lanec_menu", "DummyTargetVehicleClass_VSlot04_Zero", GAME_STDCALL(DummyTargetVehicleClass_VSlot04_Zero)},
     {EXE_ROW(fn::menu::DummyTargetVehicle_VSlot17C_NoOp), "lanec_menu", "DummyTargetVehicle_VSlot17C_NoOp", GAME_STDCALL(DummyTargetVehicle_VSlot17C_NoOp)},
     {EXE_ROW(fn::menu::DummyTargetVehicle_VSlot180_NoOp), "lanec_menu", "DummyTargetVehicle_VSlot180_NoOp", GAME_STDCALL(DummyTargetVehicle_VSlot180_NoOp)},

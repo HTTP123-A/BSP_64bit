@@ -14,14 +14,14 @@ u32 sweep(Plane* p, u32 first, u32 second, u32 mask, float seconds) {
     if (p->noContactSeconds > 0.0f || at<u8>(p, 0x61) != 0) { p->noContactSeconds -= seconds; return kFree; }
     const PlaneClass* c = p->cls.get();
     const bool floats = c->hookOrWheels == 0.0f && p->state == kUnderPlayer;
-    const Pose before = at<Matrix>(p, 0x924).pose(), now = worldPose(p).pose();
+    const Pose before = at<Matrix>(p, 0x924).pose();
     Lines lines;
     lines.count = 0;
     p->isSwept = 0;
     for (Vec3 point : at<Vector<Vec3>>(c, 0x5B8)) {
         if (!p->isFlying()) point.x *= 0.75f;                                // folded wings or neighbours on the deck
         const Vec3 from = before.toWorld(point);
-        Vec3 to = now.toWorld(point);
+        Vec3 to = worldPose(p).pose().toWorld(point);                      // 7C0A29: the pose is made fresh for each point, not before the loop
         if (!floats) {
             if (from.y < -1.0f && to.y < -1.0f) return kDeepInWater;
             if (to.y < -2.0f) to = from + (to - from) * ((from.y + 2.0f) / (from.y - to.y));           // the line ends 2 m under the water
@@ -41,8 +41,10 @@ bool isLargeOnScreen(const Plane* p) {                                       // 
     void* camera = at<Ref<void>>(theGame(), 0x19FC).get();
     struct { Vec3 place; float radius; } seen{};
     call(::game::exe::fn::planes::sphereInView, callVirtual<void*>(body, 18), {&seen, call<void*>(::game::exe::fn::planes::viewOfCamera, camera)});
-    const float share = std::fabs(tuningNumber(0x0C) / std::max(seen.place.z, 0.01f)) * at<float>(camera, 0x4C);
-    return tuningNumber(0x08) > std::clamp(1.0f - share, 0.0f, 1.0f);
+    const float depth = seen.place.z > 0.01f ? seen.place.z : 0.01f;          // 7C69E5: an unordered depth takes 0.01
+    const float share = 1.0f - std::fabs(tuningNumber(0x0C) / depth) * at<float>(camera, 0x4C);
+    const float kept = 0.0f > share ? 0.0f : share > 1.0f ? 1.0f : share;     // 7C6A33 / 7C6A69
+    return tuningNumber(0x08) > kept;
 }
 void stepPicture(Plane* p, float seconds) {
     call(::game::exe::fn::ship::updateFort, p, {seconds});

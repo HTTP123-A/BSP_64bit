@@ -1,6 +1,7 @@
 // xscenebef590e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscenebef590e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xscenebef590e {
@@ -129,12 +130,26 @@ Object_5* MemoryStream_CreateFromCopy(MemoryStream* self, s32 arg1, u32) {
 }
 
 // BF02C0
-float StreamWrapper_ReadFloatAndAccount(StreamWrapper* self, s32* remaining) {
-    Object_9 local{};
-    local.field_4 = callVirtualFloat(self->field_0.get(), 17, {&local});
-    const float x_4 = local.field_4;
-    *remaining -= local.field_0;
-    return x_4;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_BF02C0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    u32& esp = c.esp;
+    const Fpu fpu{c};
+    esp -= 8;
+    ecx = memory<u32>(ecx);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x44);
+    edx = esp;
+    push(c, edx);
+    enter(c, esp, eax, game::exe::fn::files::BSP_StreamWrapper_ReadFloatAndAccount + 0x10);
+    memory<float>(esp + 4) = float(fpu.pop());
+    eax = memory<u32>(esp + 0xC);
+    fpu.push(memory<float>(esp + 4));
+    ecx = memory<u32>(esp);
+    memory<u32>(eax) -= ecx;
+    esp += 8;
+    c.esp = esp + 8; return;
 }
 
 // BF0340
@@ -170,7 +185,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::files::BSP_Stream_CopyRangeToMemory), "auto_scene", "Stream_CopyRangeToMemory", GAME_MEMBER(Stream_CopyRangeToMemory)},
     {EXE_ROW(fn::scene::MemoryStream_Destroy), "auto_scene", "MemoryStream_Destroy", GAME_MEMBER(MemoryStream_Destroy)},
     {EXE_ROW(fn::scene::MemoryStream_CreateFromCopy), "auto_scene", "MemoryStream_CreateFromCopy", GAME_MEMBER(MemoryStream_CreateFromCopy)},
-    {EXE_ROW(fn::files::BSP_StreamWrapper_ReadFloatAndAccount), "auto_scene", "StreamWrapper_ReadFloatAndAccount", GAME_MEMBER(StreamWrapper_ReadFloatAndAccount)},
+    {EXE_ROW(fn::files::BSP_StreamWrapper_ReadFloatAndAccount), "auto_scene", "StreamWrapper_ReadFloatAndAccount", enter_BF02C0},
     {EXE_ROW(fn::files::BSP_StreamWriter_WriteDwordAndDebit), "auto_scene", "StreamWriter_WriteDwordAndDebit", GAME_MEMBER(StreamWriter_WriteDwordAndDebit)},
     {EXE_ROW(fn::files::BSP_StreamWriter_WriteFloatAndDebit), "auto_scene", "StreamWriter_WriteFloatAndDebit", GAME_MEMBER(StreamWriter_WriteFloatAndDebit)},
     {EXE_ROW(fn::files::BSP_StreamWriter_WriteBytesAndDebit), "auto_scene", "StreamWriter_WriteBytesAndDebit", GAME_MEMBER(StreamWriter_WriteBytesAndDebit)},
@@ -178,7 +193,7 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00BEF6D0 = GAME_MEMBER(MemoryStream_CreateFromBacking); extern "C" void k3_00BEF6D0(x32::Cpu& c) { k3a_00BEF6D0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEF750 = GAME_MEMBER(Stream_ConvertToMemory); extern "C" void k3_00BEF750(x32::Cpu& c) { k3a_00BEF750(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BEF840 = GAME_MEMBER(Stream_CopyRangeToMemory); extern "C" void k3_00BEF840(x32::Cpu& c) { k3a_00BEF840(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BF02C0 = GAME_MEMBER(StreamWrapper_ReadFloatAndAccount); extern "C" void k3_00BF02C0(x32::Cpu& c) { k3a_00BF02C0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BF02C0 = enter_BF02C0; extern "C" void k3_00BF02C0(x32::Cpu& c) { k3a_00BF02C0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF0340 = GAME_MEMBER(StreamWriter_WriteDwordAndDebit); extern "C" void k3_00BF0340(x32::Cpu& c) { k3a_00BF0340(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF0360 = GAME_MEMBER(StreamWriter_WriteFloatAndDebit); extern "C" void k3_00BF0360(x32::Cpu& c) { k3a_00BF0360(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BF03B0 = GAME_MEMBER(StreamWriter_WriteBytesAndDebit); extern "C" void k3_00BF03B0(x32::Cpu& c) { k3a_00BF03B0(c); }   // K3 direct target

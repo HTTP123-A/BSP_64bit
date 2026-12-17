@@ -28,6 +28,7 @@
 #include <tlhelp32.h>
 #include "capture_probe.h"
 namespace x32 {
+void k3_hooked(Fn direct, u32 va, Cpu& c);   // own/shared/k3_direct.cpp (namespace scope: a block-scope declaration links as ::k3_hooked under MSVC, 17.12 B10.66 LNK2019)
 Rep* rep_list(); bool rep_on(const char* module, u32 va);
 extern bool (*g_read_watch)(); extern void (*g_read_note)(u32 handle, u64 offset, const void* bytes, u32 asked, u32 got);   // imports/imp_kernel32_file.cpp
 namespace {
@@ -175,16 +176,24 @@ DWORD WINAPI writer_thread(void*) {
         if (stop) { AcquireSRWLockExclusive(&g_qlock); const bool empty = g_queue.empty(); ReleaseSRWLockExclusive(&g_qlock); if (empty) return 0; }
     }
 }
-void capture(Cpu& c, u64 idx) {
+void capture_run(Cpu& c, u64 idx, Fn run);
+void capture(Cpu& c, u64 idx) { capture_run(c, idx, g_rows[idx].old); }
+// 17.12: a direct C++ -> C++ call (K3, own/shared/k3_direct.h callRegistersVia) never passes the thunk at the exe entry: k3_hooked asks here.
+std::vector<std::pair<u32, u32>> g_row_index;   // va -> row, sorted
+bool capture_k3(Fn direct, u32 va, Cpu& c) {
+    const auto i = std::lower_bound(g_row_index.begin(), g_row_index.end(), std::pair<u32, u32>{va, 0u}); if (i == g_row_index.end() || i->first != va) return false;
+    capture_run(c, i->second, direct); return true;
+}
+void capture_run(Cpu& c, u64 idx, Fn run) {
     Row& r = g_rows[idx];
-    if (r.left <= 0 || g_written > (LONG64)g_limit) { unwrap(r); r.old(c); return; }
-    if (t_busy || !armed() || !in_budget() || InterlockedDecrement(&r.left) < 0) { r.old(c); return; }
+    if (r.left <= 0 || g_written > (LONG64)g_limit) { unwrap(r); run(c); return; }
+    if (t_busy || !armed() || !in_budget() || InterlockedDecrement(&r.left) < 0) { run(c); return; }
     const LONG64 t0 = now_qpc(); t_busy = true; t_nrc = 0; std::vector<Obj> L; gather(c, L); std::string b; b.reserve(4096); u32 st[32] = {}; copy_guest(st, c.esp, sizeof st);
     const u32 head[2] = {0x31504143u, r.va}; const u32 tid = GetCurrentThreadId(); put(head, 8, b); put(&tid, 4, b); put(&c.eax, 32, b);
     const u16 cw = c.cw, n = (u16)L.size(); put(&cw, 2, b); put(&n, 2, b); put(st, sizeof st, b);
     for (auto& o : L) { put(&o.at, 4, b); put(&o.len, 4, b); put(o.pre.data(), o.len, b); }
     Reads rd; struct Pop { bool on; ~Pop() { if (on) t_reads.pop_back(); } } pop_{g_read_kb != 0}; if (pop_.on) t_reads.push_back(&rd);   // popped also if the call unwinds
-    const LONG64 t1 = now_qpc(); t_busy = false; r.old(c); t_busy = true; const LONG64 t2 = now_qpc();
+    const LONG64 t1 = now_qpc(); t_busy = false; run(c); t_busy = true; const LONG64 t2 = now_qpc();
     if (pop_.on) { t_reads.pop_back(); pop_.on = false; }
     const u32 post[3] = {0x54534F50u, c.eax, c.edx}; put(post, 12, b); t_nrc = 0;
     for (auto& o : L) { std::vector<u8> now(o.len); if (!copy_guest(now.data(), o.at, o.len)) now = o.pre; put(now.data(), o.len, b); }
@@ -243,6 +252,8 @@ void capture_calls_install() {
         const Fn old = wrap_fn(one, (Fn)p); if (!old) { g_rows.pop_back(); continue; } g_rows.back().old = old; g_rows.back().thunk = (Fn)p;
     }
     FlushInstructionCache(GetCurrentProcess(), page, list.size() * sizeof(Thunk));
+    for (u32 i = 0; i < (u32)g_rows.size(); ++i) g_row_index.push_back({g_rows[i].va, i}); std::sort(g_row_index.begin(), g_row_index.end());
+    { extern void (*k3_hook)(Fn, u32, Cpu&); extern bool (*k3_capture)(Fn, u32, Cpu&); k3_capture = capture_k3; k3_hook = k3_hooked; }   // direct C++ -> C++ calls are captured too
     quit_add("capture of calls", stop_capture); glog("capture of calls: %zu functions (%zu skipped by list), %u calls each, budget %u %%, from %s, %s", g_rows.size(), skip.size(), per, g_budget, g_start <= 0 ? "boot" : "the mission clock", name);
 }
 }

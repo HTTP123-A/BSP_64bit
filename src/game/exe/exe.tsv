@@ -1557,6 +1557,8 @@ fn	0xB73260	effects::vertexStream	-	lifted
 fn	0xB74640	effects::geometry	-	lifted	
 fn	0xB732C0	effects::part	-	lifted	
 fn	0xB0D170	effects::showDistortion	-	lifted	
+var	0xF8D380	effects::livingAxials	-	lifted	axial particles alive (s32; only endAxial B00750 counts, down)
+var	0xF8D384	effects::livingFloatings	-	lifted	floating particles alive (s32; beginFloating +1, endFloating -1)
 var	0xF8D38C	effects::tracerResources	-	lifted	
 fn	0xAF11E0	effects::shaderSetEnd	-	lifted	
 fn	0x866440	effects::effectLock	-	lifted	
@@ -1572,6 +1574,7 @@ fn	0x51F6B0	effects::modelOptions	-	lifted
 fn	0x4C1650	effects::effectKinds	-	lifted	
 fn	0x8700E0	effects::effectById	-	lifted	
 fn	0x871750	effects::idOfEffect	-	lifted	
+fn	0x86B100	effects::findPartOfKind	-	lifted	EffectKind: the part kind with that name, held (Counted out) and its number
 fn	0x8742A0	effects::modelPartConstruct	-	lifted	
 fn	0x873EB0	effects::stormPartConstruct	-	lifted	
 fn	0x873090	effects::dropsPartConstruct	-	lifted	
@@ -33109,7 +33112,7 @@ fn	0xA61640	shared::function_A61640	-	-	? auto: row name
 fn	0xA616D0	shared::function_A616D0	-	-	? auto: row name
 fn	0xA618D0	shared::function_A618D0	-	-	? auto: row name
 fn	0xA61970	shared::function_A61970	-	-	? auto: row name
-fn	0xA619A0	shared::function_A619A0	-	-	? auto: row name
+fn	0xA619A0	lua::math_pow	-	lifted	Lua 5.1 lmathlib math.pow: the CRT's x87 pow (BFEB10) of its two arguments
 fn	0xA61AB0	shared::function_A61AB0	-	-	? auto: row name
 fn	0xA61B70	shared::function_A61B70	-	-	? auto: row name
 fn	0xA61C50	network::luaopen_math	-	-	? auto: row name
@@ -37008,7 +37011,7 @@ var	0xF8BC6C	data::lastKnownInput	-	-	? auto: constant of vendor/bsp_src
 var	0xF8BC70	data::hitTest	-	-	? auto: constant of vendor/bsp_src
 var	0xF8BD98	data::delayedLoadsInstance	-	-	? auto: constant of vendor/bsp_src
 var	0xF8C260	data::data_F8C260	-	-	? auto: no name
-var	0xF8D388	data::data_F8D388	-	-	? auto: no name
+var	0xF8D388	effects::livingSprites	-	lifted	sprite particles alive (s32; +1 in the sprite start B094C5, -1 in endSprite B007F0)
 var	0x108DBEC	data::data_108DBEC	-	-	? auto: no name
 var	0x108EBF4	data::data_108EBF4	-	-	? auto: no name
 var	0x108FF28	data::data_108FF28	-	-	? auto: no name
@@ -41120,3 +41123,171 @@ fn	0xBF5100	files::BSP_PhysicalStreamPool_PushBackSlot	-	-	? auto: bsp_names
 fn	0xC30270	render::BSP_TextureSourceBase_ScalarDeletingDestructor	-	-	? auto: bsp_names
 fn	0xC30550	render::BSP_TextureSource_ScalarDeletingDestructor	-	-	? auto: bsp_names
 fn	0xC732FB	eh::BSP_MissionTree_ReadGroupFromLua	-	-	? auto: exception handler of 5C9F70
+fn	0xCAF606	eh::BSP_BotTaskMoveOnPath_Construct	-	-	? auto: exception handler of 9BCE50
+fn	0xCB09B0	eh::ShipAi_DebugDrawStateLabel	-	-	? auto: exception handler of 9E8900
+fn	0xCB2168	eh::function_A216A0	-	-	? auto: exception handler of A216A0
+fn	0xCB2188	eh::function_A21960	-	-	? auto: exception handler of A21960
+var	0xCE3CA8	rdata::rdata_CE3CA8	-	-	? auto: no name
+var	0xCE6454	rdata::rdata_CE6454	-	-	? auto: no name
+var	0xCE77B0	rdata::rdata_CE77B0	-	-	? auto: no name
+var	0xCEB4B4	rdata::rdata_CEB4B4	-	-	? auto: no name
+var	0xD1F97C	rdata::rdata_D1F97C	-	-	? auto: no name
+var	0xD1F984	rdata::rdata_D1F984	-	-	? auto: no name
+var	0xD1F988	rdata::rdata_D1F988	-	-	? auto: no name
+var	0xD1F98C	rdata::rdata_D1F98C	-	-	? auto: no name
+var	0xD1F990	rdata::rdata_D1F990	-	-	? auto: no name
+var	0xD1F998	rdata::rdata_D1F998	-	-	? auto: no name
+var	0xD20CE4	rdata::rdata_D20CE4	-	-	? auto: no name
+fn	0xC8BAC0	eh::MovCam_SetRefPosPointImpl	-	-	? auto: exception handler of 7A63B0
+fn	0xCC2818	eh::CameraPool_CreateCamera	-	-	? auto: exception handler of B8A200
+fn	0xC65E28	eh::SceneRecord_PreloadEffects	-	-	? auto: exception handler of 4D0EE0
+fn	0xC94628	eh::BSP_SubmarinePeriscopeDebris_Init	-	-	? auto: exception handler of 8533E0
+fn	0xCBF588	eh::BSP_MaterialEffect_BuildSecondaryPass	-	-	? auto: exception handler of B45E00
+fn	0xCC0014	other::EHHandler_00cc0014	-	-	? auto: bsp_names
+fn	0xCC3E94	effects::BSP_NativeTracer_Construct_FH3Dispatcher	-	-	? auto: bsp_names
+var	0xCF1748	rdata::rdata_CF1748	-	-	? auto: no name
+var	0xD0BEB0	rdata::rdata_D0BEB0	-	-	? auto: no name
+var	0xD0D918	rdata::rdata_D0D918	-	-	? auto: no name
+var	0xD63400	rdata::rdata_D63400	-	-	? auto: no name
+var	0xD6404C	rdata::rdata_D6404C	-	-	? auto: no name
+fn	0xC6CBD0	eh::TMPL_IntBoolPairVector_InsertN_5440E0	-	-	? auto: exception handler of 5440E0
+fn	0xC6E1D3	eh::loadSelectedPreset	-	-	? auto: exception handler of 55F710
+fn	0xC7E093	eh::InGameInterface_Init	-	-	? auto: exception handler of 68CC70
+fn	0xC85DA8	eh::pushFrontUnlessSame	-	-	? auto: exception handler of 7349C0
+fn	0xC8AEDB	eh::MovieCameraTrack_Destruct	-	-	? auto: exception handler of 79A190
+fn	0xCB84C0	eh::GuiSection_EmitGeometry	-	-	? auto: exception handler of ABF770
+var	0xD5C970	rdata::rdata_D5C970	-	-	? auto: no name
+fn	0xC7FCC3	eh::BSP_MissionLoad_ResolveTableRefByStringKey	-	-	? auto: exception handler of 6ADDC0
+fn	0xCA4028	eh::function_8E90A0	-	-	? auto: exception handler of 8E90A0
+fn	0xC6F500	eh::MultiSessionBrowserScreen_OnListboxSelectionChan	-	-	? auto: exception handler of 5787E0
+fn	0xC88AF8	eh::BSP_SessionMessage_CAMERA_Construct	-	-	? auto: exception handler of 764960
+fn	0xCA3A43	eh::SessionMessage55_Destroy	-	-	? auto: exception handler of 8E1480
+fn	0xCB40D6	eh::BSP_cNetworkServer_Destruct	-	-	? auto: exception handler of A3DCF0
+fn	0xCB41D8	eh::BSP_XenonSystemManager_DrainNotifications	-	-	? auto: exception handler of A40110
+var	0xD0DE84	rdata::rdata_D0DE84	-	-	? auto: no name
+fn	0xCC3CAA	eh::fillPasses	-	-	? auto: exception handler of BA7530
+fn	0xCBD196	eh::D3D9Renderer_DrawDebugPlaneNormals	-	-	? auto: exception handler of B26C60
+var	0xCED070	rdata::rdata_CED070	-	-	? auto: no name
+fn	0xCB64DB	eh::BSP_DirectionalShadowBase_Construct	-	-	? auto: exception handler of A8E2E0
+fn	0xCB656E	eh::BSP_DirectionalShadowOwner_Construct	-	-	? auto: exception handler of A8FA30
+fn	0xCB658B	eh::BSP_DirectionalLight_CreateShadowOwner	-	-	? auto: exception handler of A8FD30
+fn	0xCBC3F3	render::BSP_EH_RenderResourcesConstruct_00cbc3f3	-	-	? auto: bsp_names
+fn	0xCBED14	other::EHHandler_00cbed14	-	-	? auto: bsp_names
+fn	0xCBF4AB	eh::BSP_MaterialPass_CopyStateAndAppendBindings	-	-	? auto: exception handler of B455C0
+fn	0xCC00E7	eh::BSP_DepthDownscalePass_Initialize	-	-	? auto: exception handler of B540B0
+fn	0xCC0247	eh::BSP_BrightPass_Initialize_D5E1B4	-	-	? auto: exception handler of B54940
+fn	0xCC0303	eh::BSP_BloomOwner_Initialize_D62150	-	-	? auto: exception handler of B54F90
+var	0xCE6A04	rdata::rdata_CE6A04	-	-	? auto: no name
+var	0xCE7628	rdata::rdata_CE7628	-	-	? auto: no name
+fn	0xC7FD48	eh::BSP_MissionLoad_ResolveEntityRefByStringKey	-	-	? auto: exception handler of 6AE280
+fn	0xC834A8	eh::CommandBuilding_Update	-	-	? auto: exception handler of 6F4CC0
+fn	0xCB97EF	eh::FoliageSystem_Destroy	-	-	? auto: exception handler of AD9570
+fn	0xCB9C30	eh::TerrainBlockU16_WriteChunk	-	-	? auto: exception handler of ADE670
+fn	0xCB9FE8	eh::BSP_TreeGroupInstance_Construct	-	-	? auto: exception handler of AE5070
+fn	0xCBA104	eh::BSP_TreeGroup_Initialise	-	-	? auto: exception handler of AE5870
+fn	0xCC232E	files::BSP_SceneResource_DestroyEHBoundary	-	-	? auto: bsp_names
+fn	0xC768F8	eh::BSP_HudPauseScreen_RunLuaCommand	-	-	? auto: exception handler of 5FD360
+fn	0xC970FB	eh::BSP_MissionLuaHost_Initialize	-	-	? auto: exception handler of 884BE0
+var	0xE0B7B8	data::data_E0B7B8	-	-	? auto: no name
+fn	0xC93E68	eh::launchSlot	-	-	? auto: exception handler of 846D90
+fn	0xCB5BCF	eh::SoundSample_Destruct	-	-	? auto: exception handler of A82C60
+fn	0xC94248	eh::testLines	-	-	? auto: exception handler of 84BF00
+var	0xD0B9C0	rdata::rdata_D0B9C0	-	-	? auto: no name
+fn	0xC5E283	eh::AvoidZoneRegistry_Destruct	-	-	? auto: exception handler of 41F0D0
+fn	0xC5E6BE	eh::BSP_AvoidZoneRegistry_LoadFromStream	-	-	? auto: exception handler of 4248A0
+fn	0xCAFE86	eh::BotStateStrafeGoAway_Enter	-	-	? auto: exception handler of 9CB8B0
+fn	0xCAFEA6	eh::BotStateStrafeGoAway_Tick	-	-	? auto: exception handler of 9CBB30
+var	0xCE4790	rdata::rdata_CE4790	-	-	? auto: no name
+var	0xCF00A8	rdata::rdata_CF00A8	-	-	? auto: no name
+var	0xD05850	rdata::rdata_D05850	-	-	? auto: no name
+var	0xD05858	rdata::rdata_D05858	-	-	? auto: no name
+var	0xD05AC8	rdata::rdata_D05AC8	-	-	? auto: no name
+var	0xD08B20	rdata::rdata_D08B20	-	-	? auto: no name
+var	0xD1F6C8	rdata::rdata_D1F6C8	-	-	? auto: no name
+var	0xD1F6F4	rdata::rdata_D1F6F4	-	-	? auto: no name
+var	0xD1F6F8	rdata::rdata_D1F6F8	-	-	? auto: no name
+var	0xD1FF30	rdata::rdata_D1FF30	-	-	? auto: no name
+var	0xD1FF38	rdata::rdata_D1FF38	-	-	? auto: no name
+var	0xD1FF40	rdata::rdata_D1FF40	-	-	? auto: no name
+var	0xD21A78	rdata::rdata_D21A78	-	-	? auto: no name
+var	0xD21A88	rdata::rdata_D21A88	-	-	? auto: no name
+var	0xD21A90	rdata::rdata_D21A90	-	-	? auto: no name
+var	0x1252018	ultra::ultra_1252018	-	-	? auto: no name
+var	0x125201C	ultra::ultra_125201C	-	-	? auto: no name
+var	0x1252020	ultra::ultra_1252020	-	-	? auto: no name
+fn	0xC8BA66	eh::BSP_MovCam_EnterMode	-	-	? auto: exception handler of 7A5110
+fn	0xCB67C6	eh::BSP_NativeInputActionRecord_Destroy	-	-	? auto: exception handler of A939C0
+fn	0xCC1E40	eh::ResourceInstance_BindAnimatorsSkinAndCameraTarge	-	-	? auto: exception handler of B79BC0
+fn	0xCC2970	camera::BSP_CameraItemRead_EH_00cc2970	-	-	? auto: bsp_names
+var	0xCE4D78	rdata::rdata_CE4D78	-	-	? auto: no name
+var	0xD04658	rdata::rdata_D04658	-	-	? auto: no name
+var	0xD04678	rdata::rdata_D04678	-	-	? auto: no name
+fn	0xC871A0	eh::LandFort_CreateStateEffect	-	-	? auto: exception handler of 7460E0
+fn	0xC8798B	eh::LeakManager_ResetForWreck	-	-	? auto: exception handler of 74EC50
+fn	0xCA9210	eh::ElementVector_InsertCopies	-	-	? auto: exception handler of 95B130
+fn	0xCBFBAB	other::EHHandler_00cbfbab	-	-	? auto: bsp_names
+fn	0xCC0137	eh::BSP_ParticleBlendPass_Initialize	-	-	? auto: exception handler of B542D0
+fn	0xCC4FC8	eh::Application_CreateLightningModel	-	-	? auto: exception handler of BC0440
+fn	0xC69812	eh::BSP_TacticalLibraryScreen_Construct	-	-	? auto: exception handler of 5098B0
+fn	0xC6A063	eh::findAward	-	-	? auto: exception handler of 50FC30
+fn	0xC6A250	eh::BSP_TacticalLibraryScreen_SelectOrderOfBattleSid	-	-	? auto: exception handler of 511BF0
+fn	0xC6A6C8	eh::BSP_TacticalLibraryScreen_UpdateTutorialMovie	-	-	? auto: exception handler of 515050
+fn	0xC73FE8	eh::HudPauseMultiScreen_OnConfirm	-	-	? auto: exception handler of 5D43C0
+fn	0xC76C26	eh::fn_5FFB20	-	-	? auto: exception handler of 5FFB20
+fn	0xC7E0CB	eh::TitleScreen_Activate	-	-	? auto: exception handler of 68D8D0
+fn	0xC97238	eh::variant_append_text_008855b0	-	-	? auto: exception handler of 8855B0
+fn	0xCB89AD	other::fn_CB89AD	-	-	? auto: bsp_names
+var	0xCE779C	rdata::rdata_CE779C	-	-	? auto: no name
+var	0xCEBE08	rdata::rdata_CEBE08	-	-	? auto: no name
+fn	0xC66498	eh::Game_UpdateMultiplayerInterface	-	-	? auto: exception handler of 4D80D0
+fn	0xCA8208	eh::spawn_member_pop_heap_009462b0	-	-	? auto: exception handler of 9462B0
+var	0xD09440	rdata::rdata_D09440	-	-	? auto: no name
+var	0xD09448	rdata::rdata_D09448	-	-	? auto: no name
+fn	0xC86288	eh::BSP_XLiveApplication_ApplyProfileName	-	-	? auto: exception handler of 737D60
+fn	0xC8918B	eh::BSP_Session_EnqueueIncomingMessage	-	-	? auto: exception handler of 76E520
+fn	0xC8A298	eh::BSP_NetTableKey_SetString	-	-	? auto: exception handler of 781430
+var	0xCE4BD8	rdata::rdata_CE4BD8	-	-	? auto: no name
+var	0xD04368	rdata::rdata_D04368	-	-	? auto: no name
+var	0xD08690	rdata::rdata_D08690	-	-	? auto: no name
+var	0xD08698	rdata::rdata_D08698	-	-	? auto: no name
+var	0xD086A0	rdata::rdata_D086A0	-	-	? auto: no name
+var	0xD1A630	rdata::rdata_D1A630	-	-	? auto: no name
+fn	0xC654F0	eh::ensureDefaultLighting	-	-	? auto: exception handler of 4C9EC0
+fn	0xC67EF1	eh::SceneFile_ApplyTerrainTextureHeader	-	-	? auto: exception handler of 4ED910
+fn	0xCB9600	eh::BSP_FoliageSystem_SetBushTextureName	-	-	? auto: exception handler of AD7FE0
+fn	0xCBD2FB	other::EHHandler_00cbd2fb	-	-	? auto: bsp_names
+fn	0xCBD436	other::EHHandler_00cbd436	-	-	? auto: bsp_names
+fn	0xCBE198	eh::BSP_ShaderBuilder_AppendInterpolatorPack	-	-	? auto: exception handler of B35540
+fn	0xCBE4F8	eh::BSP_ShaderBuilder_AppendInterpolatorUnpack	-	-	? auto: exception handler of B37000
+fn	0xCBEF88	render::EHHandler_TextureReload_00cbef88	-	-	? auto: bsp_names
+var	0xCF5750	rdata::rdata_CF5750	-	-	? auto: no name
+fn	0xC5E5B8	eh::BSP_TerrainGridLayer_Deserialize	-	-	? auto: exception handler of 4239E0
+fn	0xC681C8	eh::BSP_Landscape_Construct	-	-	? auto: exception handler of 4F11C0
+fn	0xC83438	eh::hasFailedPart	-	-	? auto: exception handler of 6F4A00
+fn	0xC842C3	eh::MessageRecordMap_LookupOrInsert	-	-	? auto: exception handler of 705C50
+fn	0xCA4266	eh::BSP_PowerupClassMap_LookupOrInsert	-	-	? auto: exception handler of 8EB4A0
+fn	0xCA7B33	eh::BSP_Simple3dScene_Init	-	-	? auto: exception handler of 93CCC0
+fn	0xCACB88	eh::StdFilebuf_Overflow	-	-	? auto: exception handler of 990340
+fn	0xCB9B6E	eh::BSP_TerrainHeightField_LoadTdt	-	-	? auto: exception handler of ADDA60
+fn	0xCB9CBB	eh::BSP_TerrainTile_CreateFloatBlock	-	-	? auto: exception handler of ADF960
+fn	0xCB9CFB	eh::BSP_TerrainTile_ReadU16Block	-	-	? auto: exception handler of ADFD70
+fn	0xCC23B9	files::BSP_SceneResource_CtorEHBoundary	-	-	? auto: bsp_names
+fn	0xCC4A80	eh::BSP_MsarProvider_ReadToc	-	-	? auto: exception handler of BBB890
+var	0xD19728	rdata::rdata_D19728	-	-	? auto: no name
+var	0xD64234	text::TOC	-	-	? auto: text "TOC"
+var	0xD643BC	text::MSAR	-	-	? auto: text "MSAR"
+fn	0xC97768	eh::BSP_LuaObject_ReadCommandTarget	-	-	? auto: exception handler of 88A810
+fn	0xC9F7DB	eh::LuaBinding_ScoringSetConditionMessage	-	-	? auto: exception handler of 8BBE00
+fn	0xC9FD34	eh::LuaBinding_GetPlayerActWeapon	-	-	? auto: exception handler of 8BE2F0
+fn	0xCB3C35	eh::LuaBinding_AISetQuickSpawnTargetPos	-	-	? auto: exception handler of A38010
+fn	0xCB3D5E	eh::LuaBinding_AISetTargetWeight	-	-	? auto: exception handler of A38430
+fn	0xCC1648	eh::fn_B695E0	-	-	? auto: exception handler of B695E0
+var	0xF8A8D8	data::data_F8A8D8	-	-	? auto: no name
+var	0xF8A8DC	data::data_F8A8DC	-	-	? auto: no name
+var	0xF8A8E0	data::data_F8A8E0	-	-	? auto: no name
+fn	0xC871C0	eh::LandFort_StartFire	-	-	? auto: exception handler of 746320
+fn	0xCC80EE	eh::DYN_ConvexHull_BuildVertexAdjacency_00C389C0	-	-	? auto: exception handler of C389C0
+fn	0xCB6378	eh::SpatialSoundChannel_Configure	-	-	? auto: exception handler of A8A700
+fn	0xC77470	eh::BSP_PlaneHudScreen_UpdateBombFire	-	-	? auto: exception handler of 6082D0
+fn	0x12519E0	mod::landingSpeedLimit	void cdecl()	lifted	a patch of the mod in .ultra2 (JETLAND): the command in eax, keeps all registers
+fn	0x12527F3	mod::unitGone	int cdecl()	lifted	a patch of the mod in .ultra2: a unit is gone (planes, AI sub nodes)

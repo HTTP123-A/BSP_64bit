@@ -5,11 +5,6 @@
 
 namespace game::xships7581f0 {
 namespace {
-// 7581F0
-s32 MotherShipClass_ReconCategory0() {
-    return 0;
-}
-
 // 758610
 // to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
 void enter_758610(Cpu& c) {
@@ -194,7 +189,6 @@ SessionMessage* function_75AE80(SessionMessage* self, u32 arg1) {
 }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::ships::MotherShipClass_ReconCategory0), "lanec_ships", "MotherShipClass_ReconCategory0", GAME_STDCALL(MotherShipClass_ReconCategory0)},
     {s32(game::exe::fn::shared::fn_758610), "lanec_ships", "sub_758610", enter_758610},
     {EXE_ROW(fn::ships::CG_scalar_deleting_dtor_758CD0), "lanec_ships", "CG_scalar_deleting_dtor_758CD0", GAME_MEMBER(CG_scalar_deleting_dtor_758CD0)},
     {EXE_ROW(fn::ships::MotherShip_DetachFromWorldLists), "lanec_ships", "MotherShip_DetachFromWorldLists", GAME_MEMBER(MotherShip_DetachFromWorldLists)},

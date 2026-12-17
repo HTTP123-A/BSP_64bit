@@ -1,6 +1,7 @@
 // xshared410c00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshared410c00e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xshared410c00e {
@@ -47,23 +48,43 @@ s32 function_CE0A00() {
 }
 
 // CE0A20
-s32 function_CE0A20() {
-    return exe::GuiWidgetPool_Destroy(game::exe::var::data::guiWidgetPool);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_CE0A20(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx;
+    const u32 entry = c.esp;
+    ecx = game::exe::var::data::guiWidgetPool;
+    { leaveTo(c, entry, game::exe::fn::hud::BSP_GuiWidgetPool_Destroy); return; }  // GuiWidgetPool_Destroy
 }
 
 // CE0A30
-s32 function_CE0A30() {
-    return exe::GuiButtonPool_Destroy(game::exe::var::data::allocateButton);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_CE0A30(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx;
+    const u32 entry = c.esp;
+    ecx = game::exe::var::data::allocateButton;
+    { leaveTo(c, entry, game::exe::fn::hud::BSP_GuiButtonPool_Destroy); return; }  // GuiButtonPool_Destroy
 }
 
 // CE0A50
-s32 function_CE0A50() {
-    return exe::GuiMoviePool_Destroy(game::exe::var::data::data_F8BD4C);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_CE0A50(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx;
+    const u32 entry = c.esp;
+    ecx = game::exe::var::data::data_F8BD4C;
+    { leaveTo(c, entry, game::exe::fn::hud::BSP_GuiMoviePool_Destroy); return; }  // GuiMoviePool_Destroy
 }
 
 // CE0A70
-s32 function_CE0A70() {
-    return exe::GuiIconPool_Destroy(game::exe::var::data::guiIconPool);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_CE0A70(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx;
+    const u32 entry = c.esp;
+    ecx = game::exe::var::data::guiIconPool;
+    { leaveTo(c, entry, game::exe::fn::hud::BSP_GuiIconPool_Destroy); return; }  // GuiIconPool_Destroy
 }
 
 // CE0B80
@@ -85,10 +106,10 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::shared::fn_CE0510), "auto_mixed", "function_CE0510", GAME_STDCALL(function_CE0510)},
     {EXE_ROW(fn::shared::fn_CE0900), "auto_mixed", "function_CE0900", GAME_STDCALL(function_CE0900)},
     {EXE_ROW(fn::shared::fn_CE0A00), "auto_mixed", "function_CE0A00", GAME_STDCALL(function_CE0A00)},
-    {EXE_ROW(fn::shared::fn_CE0A20), "auto_mixed", "function_CE0A20", GAME_STDCALL(function_CE0A20)},
-    {EXE_ROW(fn::shared::fn_CE0A30), "auto_mixed", "function_CE0A30", GAME_STDCALL(function_CE0A30)},
-    {EXE_ROW(fn::shared::fn_CE0A50), "auto_mixed", "function_CE0A50", GAME_STDCALL(function_CE0A50)},
-    {EXE_ROW(fn::shared::fn_CE0A70), "auto_mixed", "function_CE0A70", GAME_STDCALL(function_CE0A70)},
+    {EXE_ROW(fn::shared::fn_CE0A20), "auto_mixed", "function_CE0A20", enter_CE0A20},
+    {EXE_ROW(fn::shared::fn_CE0A30), "auto_mixed", "function_CE0A30", enter_CE0A30},
+    {EXE_ROW(fn::shared::fn_CE0A50), "auto_mixed", "function_CE0A50", enter_CE0A50},
+    {EXE_ROW(fn::shared::fn_CE0A70), "auto_mixed", "function_CE0A70", enter_CE0A70},
     {EXE_ROW(fn::shared::fn_CE0B80), "auto_mixed", "function_CE0B80", GAME_STDCALL(function_CE0B80)},
     {EXE_ROW(fn::shared::fn_CE0FA0), "auto_mixed", "function_CE0FA0", GAME_STDCALL(function_CE0FA0)},
 };

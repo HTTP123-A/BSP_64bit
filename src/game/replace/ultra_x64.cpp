@@ -28,7 +28,7 @@ void hooks_to_table() {                                                   // fir
     }
 }
 static bool code(uintptr_t a) { return a >= 0x401000 && a < 0xCE3000; }
-int port_protect(const char* file, int line, void* at, size_t n, unsigned long prot, unsigned long* old) {
+int port_protect(const char* file, int line, void* at, size_t n, ProtWord prot, ProtWord* old) {
     static std::map<std::pair<const char*, int>, int> seen;
     if (code((uintptr_t)at) && (prot & 0xCC)) { std::lock_guard<std::mutex> l(lock()); if (seen[{file, line}]++ < 8) glog("OPEN PATCH: %08X, %u bytes, %s:%d (no effect on the translation)", (u32)(uintptr_t)at, (u32)n, file, line); }
     return VirtualProtect(at, n, prot, old);

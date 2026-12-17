@@ -576,12 +576,6 @@ void StreamedDialogManager_DrawDebug(StreamedDialogManager* self) {
     }
 }
 
-// A778C0
-StreamedDialogReference* StreamedDialogReference_Construct(StreamedDialogReference* self) {
-    self->field_0 = 0;
-    return self;
-}
-
 // ---- functions whose arguments come in registers
 void enter_A69110(Cpu& c) { enterPrivate(c, 0, [&] { return resume_error(incoming<s32>(c.edx), incoming<Object_5*>(c.esi)); }); }
 void enter_A692B0(Cpu& c) { enterPrivate(c, 1, [&] { return resetstack(incoming<Object_7*>(c.esi), incomingArgument<s32>(c, 0)); }); }
@@ -615,7 +609,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::script::luaU_dump), "lanec_script", "luaU_dump", GAME_REGISTERS(luaU_dump)},
     {EXE_ROW(fn::script::luaU_header), "lanec_script", "luaU_header", GAME_MEMBER(luaU_header)},
     {EXE_ROW(fn::render::BSP_StreamedDialogManager_DrawDebug), "lanec_script", "StreamedDialogManager_DrawDebug", GAME_MEMBER(StreamedDialogManager_DrawDebug)},
-    {EXE_ROW(fn::files::BSP_StreamedDialogReference_Construct), "lanec_script", "StreamedDialogReference_Construct", GAME_MEMBER(StreamedDialogReference_Construct)},
 };
 extern "C" const x32::Fn k3a_00A69B80 = GAME_STDCALL(adjuststack); extern "C" void k3_00A69B80(x32::Cpu& c) { k3a_00A69B80(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00A69C00 = GAME_MEMBER(luaL_prepbuffer); extern "C" void k3_00A69C00(x32::Cpu& c) { k3a_00A69C00(c); }   // K3 direct target

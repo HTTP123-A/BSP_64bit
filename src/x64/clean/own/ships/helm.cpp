@@ -36,8 +36,11 @@ void giveOrder(Ship* ship, const HelmOrder* order) {
     place.isFilledIn = 0;
 }
 void setNextThrottle(Ship* ship, float throttle) { ship->helm.orders[ship->helm.newest].throttle = throttle; }
-float moved(float value, float target, float most) { return std::fabs(target - value) <= most ? target : value + std::copysign(most, target - value); }
-float within(float value, float low, float high) { return value < low ? low : std::min(value, high); }
+float moved(float value, float target, float most) {                         // 42AC60: a step that is longer than the way lands; else up or down by the step
+    if (most > std::fabs(target - value)) return target;
+    return target > value ? value + most : value - most;
+}
+float within(float value, float low, float high) { return low > value ? low : value > high ? high : value; }   // 81303C
 void stepHelm(Helm* helm, float seconds) {
     const HelmOrder& order = helm->orders[helm->current];
     helm->throttle = moved(helm->throttle, within(order.throttle, order.throttleMin, order.throttleMax), helm->throttleSpeed * seconds);
@@ -48,10 +51,11 @@ void stepHelm(Helm* helm, float seconds) {
         helm->lastRudder = helm->rudder;
         helm->lastIsEmergency = order.isEmergency;
     }
-    const s32 next = (helm->newest + 1) % Helm::kOrders;                     // until a new order comes the last one goes on
+    const auto following = [](s32 i) { return i + 1 >= Helm::kOrders ? 0 : i + 1; };     // 813161 / 8131B6: past the end back to 0 (not a remainder)
+    const s32 next = following(helm->newest);                               // until a new order comes the last one goes on
     helm->orders[next] = helm->orders[helm->newest];
     helm->orders[next].isFilledIn = 1;
-    helm->current = isGuest() ? (helm->current + 1) % Helm::kOrders : helm->newest;                  // only guests wait for late orders
+    helm->current = isGuest() ? following(helm->current) : helm->newest;   // only guests wait for late orders
     helm->newest = next;
 }
 struct HelmMessage : Message { u32 order[8]; HelmMessage() : Message(142, ::game::exe::vtable::HelmMessage) { importance = 0; } };

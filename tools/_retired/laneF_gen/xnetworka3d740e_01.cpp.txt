@@ -1,0 +1,46 @@
+// A3DCF0
+void cNetworkServer_Destruct(BSP* self) {
+    self->model = kTable_BSP;
+    self->field_819 = 1;
+    if (self->field_868.field_8 != 0) {
+        auto* child_0 = self->field_868.field_4->field_0.get();
+        auto* object = &self->field_868;
+        self->field_874.address = addressOf(object);
+        for (;;) {
+            self->field_878.address = addressOf(child_0);
+            auto* child_4 = object->field_4.get();
+            if (self->field_878.get() == child_4) break;
+            auto* object2 = &self->field_878->field_8->field_D74;
+            exe::NetworkConsoleSend_EnqueuePacket(g_F8ABDC, self->field_858, object2, 7, 0, 0, 0);
+            exe::NetworkConsoleSend_RequestDisconnectByIpv4(g_F8ABDC, &self->field_878->field_8->field_D74, 2.0f);
+            child_0 = self->field_878->field_0.get();
+        }
+    }
+    auto* object_10 = g_F8A2FC.get();
+    if (object_10 && callVirtual<bool>(object_10, 103)) exe::cNetworkConsole_UnregisterKey(self);
+    exe::cNetworkConsole_CloseSockets(self);
+    self->field_818 = 0;
+    auto* child_42 = self->field_868.field_4.get();
+    auto* child_02 = child_42->field_0.get();
+    child_42->field_0.address = addressOf(child_42);
+    auto* child_43 = self->field_868.field_4.get();
+    child_43->field_4.address = addressOf(child_43);
+    self->field_868.field_8 = 0;
+    if (child_02 != self->field_868.field_4.get()) {
+        for (;;) {
+            auto* child_03 = child_02->field_0.get();
+            exe::free(child_02);
+            if (child_03 == self->field_868.field_4.get()) break;
+            child_02 = child_03;
+        }
+    }
+    exe::free(self->field_868.field_4);
+    self->field_868.field_4.address = 0;
+    exe::function_A39550(self);
+}
+
+// A3E3A0
+s32 cNetworkServer_HandlePacket_Thunk(BSP* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    return exe::cNetworkServer_HandlePacket(self, arg1, arg2, arg3, arg4);
+}
+

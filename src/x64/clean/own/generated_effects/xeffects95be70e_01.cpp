@@ -1,83 +1,170 @@
 // xeffects95be70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xeffects95be70e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xeffects95be70e {
 namespace {
 // 95BE70
-u32 function_95BE70(Object_1* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17, s32 arg18) {
-    Object_2& local = argumentObject<Object_2>(2);
-    const s32 value_4 = self->field_4;
-    u32 value{};
-    if (value_4 == 0) {
-        value = 0u;
-    }
-    else {
-        const u32 value2 = (self->field_8 - value_4) / 68;
-        value = value2;
-    }
-    if (value < arg1) {
-        s32 value3{};
-        if (value_4 == 0) {
-            value3 = 0;
-        }
-        else {
-            const s32 value4 = (self->field_8 - value_4) / 68;
-            value3 = value4;
-        }
-        const s32 value_8 = self->field_8;
-        return exe::function_95B130(self, self, value_8, s32(arg1) - value3, &local);
-    }
-    if (value_4 == 0) return value;
-    const s32 value_82 = self->field_8;
-    const u32 value5 = (value_82 - value_4) / 68;
-    const u32 value6 = value5;
-    if (arg1 >= value6) return value6;
-    const s32 value_42 = self->field_4;
-    const s32 value7 = value_42 + s32(arg1 * 68);
-    local.field_4 = value_42;
-    const u32 result = exe::function_958F10(self, &local, self, value7, self, value_82);
-    return result;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list), kept below: still called in this file
+void enter_95BE70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg3 = memory<u32>(entry + 0xC), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24);
+    word4 = ebx;
+    word8 = ebp;
+    wordC = esi;
+    esi = ecx;
+    ecx = memory<u32>(esi + 4);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word10 = edi;
+    if (!zero) goto at95BE81;
+    eax = 0;
+    goto at95BE97;
+at95BE81:
+    edx = memory<u32>(esi + 8);
+    edx -= ecx;
+    eax = 0x78787879u;
+    { const int64_t product = int64_t(s32(eax)) * s32(edx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 5);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+at95BE97:
+    ebx = arg1;
+    if (eax >= ebx) goto at95BEE1;
+    if (ecx != 0) goto at95BEA7;
+    edi = 0;
+    goto at95BEBD;
+at95BEA7:
+    edx = memory<u32>(esi + 8);
+    edx -= ecx;
+    eax = 0x78787879u;
+    { const int64_t product = int64_t(s32(eax)) * s32(edx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 5);
+    edi = edx;
+    edi = edi >> 31;
+    edi += edx;
+at95BEBD:
+    ebp = memory<u32>(esi + 8);
+    if (ecx <= ebp) goto at95BEC9;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::effects::fn_95BE70 + 0x59);  // LIBCRT_unmatched_00bf6713
+at95BEC9:
+    eax = entry + 8;
+    word14 = eax;
+    ebx -= edi;
+    word18 = ebx;
+    word1C = ebp;
+    word20 = esi;
+    ecx = esi;
+    enter(c, entry - 0x20, game::exe::fn::effects::ElementVector_InsertCopies, game::exe::fn::effects::fn_95BE70 + 0x6A);
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 0x4C; return;
+at95BEE1:
+    if (ecx == 0) goto at95BF45;
+    edi = memory<u32>(esi + 8);
+    edx = edi;
+    edx -= ecx;
+    eax = 0x78787879u;
+    { const int64_t product = int64_t(s32(eax)) * s32(edx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 5);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+    if (ebx >= eax) goto at95BF45;
+    if (ecx <= edi) goto at95BF0A;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::effects::fn_95BE70 + 0x9A);  // LIBCRT_unmatched_00bf6713
+at95BF0A:
+    ebp = memory<u32>(esi + 4);
+    if (ebp <= memory<u32>(esi + 8)) goto at95BF17;
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::effects::fn_95BE70 + 0xA7);  // LIBCRT_unmatched_00bf6713
+at95BF17:
+    ecx = ebx;
+    ecx = ecx << 4;
+    ecx += ebx;
+    ebx = ebp + ecx * 4;
+    { const u32 left = ebx, right = memory<u32>(esi + 8), result = u32(left - right); carry = left < right; zero = result == 0; }
+    arg3 = ebp;
+    if (!carry && !zero) goto at95BF30;
+    if (ebx >= memory<u32>(esi + 4)) goto at95BF35;
+at95BF30:
+    enter(c, entry - 0x10, game::exe::fn::crt::invalidParameter, game::exe::fn::effects::fn_95BE70 + 0xC5);  // LIBCRT_unmatched_00bf6713
+at95BF35:
+    word14 = edi;
+    word18 = esi;
+    word1C = ebx;
+    word20 = esi;
+    edx = entry + 8;
+    word24 = edx;
+    ecx = esi;
+    enter(c, entry - 0x24, game::exe::fn::effects::fn_958F10, game::exe::fn::effects::fn_95BE70 + 0xD5);
+at95BF45:
+    edi = word10;
+    esi = wordC;
+    ebp = word8;
+    ebx = word4;
+    c.esp = entry + 0x4C; return;
 }
 
+
 // 95D400
-void Unit_ReleaseEffects(DummyTargetVehicle* self) {
-    auto* pointEffect_670 = self->pointEffect_670.get();
-    if (pointEffect_670) {
-        exe::PointEffect_StopChildren(pointEffect_670);
-        pointEffect_670->field_9 = 1;
-        auto* pointEffect_6702 = self->pointEffect_670.get();
-        if (pointEffect_6702) {
-            letGo(pointEffect_6702);
-            self->pointEffect_670.address = 0;
-        }
-        self->pointEffect_670.address = 0;
-    }
-    s32 local2[17]{};
-    *local2 = 0;
-    Object_4 local{};
-    std::memcpy(&local, local2, 68u);
-    auto* object = &self->field_660;
-    const s32 value_0 = local.field_0;
-    const s32 value_4 = local.field_4;
-    const s32 value_8 = local.field_8;
-    const s32 value_C = local.field_C;
-    const s32 value_10 = local.field_10;
-    const s32 value_14 = local.field_14;
-    const s32 value_18 = local.field_18;
-    const s32 value_1C = local.field_1C;
-    const s32 value_20 = local.field_20;
-    const s32 value_24 = local.field_24;
-    const s32 value_28 = local.field_28;
-    const s32 value_2C = local.field_2C;
-    const s32 value_30 = local.field_30;
-    const s32 value_34 = local.field_34;
-    const s32 value_38 = local.field_38;
-    const s32 value_3C = local.field_3C;
-    const s32 value_40 = local.field_40;
-    exe::function_95BE70(object, 0, value_0, value_4, value_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_3C, value_40);
-    exe::UnitInstance_ReleaseDamageStateInstance(self);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (open list); moved to tools/_retired/laneF_gen
+void enter_95D400(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50);
+    u32 &word54 = memory<u32>(entry - 0x54), &word98 = memory<u32>(entry - 0x98);
+    word48 = ebx;
+    word4C = esi;
+    ebx = ecx;
+    esi = memory<u32>(ebx + 0x670);
+    eax = esi;
+    { const u32 old = eax, result = u32(0 - old); eax = result; carry = old != 0; }
+    eax = carry ? 0xFFFFFFFFu : 0;
+    { const u32 result = u32(eax & ::game::exe::var::data::data_E186EC); zero = result == 0; }
+    word50 = edi;
+    if (zero) goto at95D45A;
+    ecx = esi;
+    enter(c, entry - 0x50, game::exe::fn::pointEffect::stopAllParts, game::exe::fn::planes::releaseUnitEffects + 0x22);  // PointEffect_StopChildren
+    memory<u8>(esi + 9) = u8(1);
+    esi = memory<u32>(ebx + 0x670);
+    if (esi == 0) goto at95D450;
+    ecx = esi + 4;
+    word54 = ecx;
+    enter(c, entry - 0x54, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::planes::releaseUnitEffects + 0x3A);
+    if (eax != 0) goto at95D446;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx);
+    ecx = esi;
+    enter(c, entry - 0x50, eax, game::exe::fn::planes::releaseUnitEffects + 0x46);
+at95D446:
+    memory<u32>(ebx + 0x670) = 0;
+at95D450:
+    memory<u32>(ebx + 0x670) = 0;
+at95D45A:
+    edi = (entry - 0x94);
+    ecx = 0x11u;
+    esi = entry - 0x44;
+    word44 = 0;
+    for (; ecx; --ecx) { memory<u32>(edi) = memory<u32>(esi); edi += 4; esi += 4; }
+    word98 = 0;
+    ecx = ebx + 0x660;
+    enter(c, entry - 0x98, game::exe::fn::effects::fn_95BE70, game::exe::fn::planes::releaseUnitEffects + 0x7F);
+    ecx = ebx;
+    edi = word50;
+    esi = word4C;
+    ebx = word48;
+    { leaveTo(c, entry, game::exe::fn::other::BSP_UnitInstance_ReleaseDamageStateInstance); return; }  // UnitInstance_ReleaseDamageStateInstance
 }
 
 // 96AE90
@@ -528,8 +615,8 @@ void ParticleDefinition_AppendEmitter(ParticleDefinition* self, Object_33* objec
 void enter_AF3750(Cpu& c) { enterPrivate(c, 0, [&] { return ParticleTexture_HasFrameSuffix(incoming<u8*>(c.edi)); }); }
 
 x32::Rep rows[] = {
-    {EXE_ROW(fn::effects::fn_95BE70), "auto_effects", "function_95BE70", GAME_MEMBER(function_95BE70)},
-    {EXE_ROW(fn::planes::releaseUnitEffects), "auto_effects", "Unit_ReleaseEffects", GAME_MEMBER(Unit_ReleaseEffects)},
+    {EXE_ROW(fn::effects::fn_95BE70), "auto_effects", "function_95BE70", enter_95BE70},
+    {EXE_ROW(fn::planes::releaseUnitEffects), "auto_effects", "Unit_ReleaseEffects", enter_95D400},
     {EXE_ROW(fn::effects::ShipNoiseInfo_StopAirRaidEffect), "auto_effects", "ShipNoiseInfo_StopAirRaidEffect", GAME_STDCALL(ShipNoiseInfo_StopAirRaidEffect)},
     {EXE_ROW(fn::mission::startRaidSound), "auto_effects", "ShipNoiseInfo_StartAirRaidEffect", GAME_MEMBER(ShipNoiseInfo_StartAirRaidEffect)},
     {EXE_ROW(fn::ocean::BSP_FoliageGroupManager_CreateFloatingParticles), "auto_effects", "FoliageGroupManager_CreateFloatingParticles", GAME_MEMBER(FoliageGroupManager_CreateFloatingParticles)},
@@ -540,9 +627,9 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::NativeParticleModel_Construct), "auto_effects", "NativeParticleModel_Construct", GAME_MEMBER(NativeParticleModel_Construct)},
     {EXE_ROW(fn::effects::ParticleDefinition_AppendEmitter), "auto_effects", "ParticleDefinition_AppendEmitter", GAME_MEMBER(ParticleDefinition_AppendEmitter)},
 };
-extern "C" const x32::Fn k3a_0095D400 = GAME_MEMBER(Unit_ReleaseEffects); extern "C" void k3_0095D400(x32::Cpu& c) { k3a_0095D400(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095D400 = enter_95D400; extern "C" void k3_0095D400(x32::Cpu& c) { k3a_0095D400(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF0F20 = GAME_MEMBER(FoliageGroupManager_CreateFloatingParticles); extern "C" void k3_00AF0F20(x32::Cpu& c) { k3a_00AF0F20(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0095BE70 = GAME_MEMBER(function_95BE70); extern "C" void k3_0095BE70(x32::Cpu& c) { k3a_0095BE70(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0095BE70 = enter_95BE70; extern "C" void k3_0095BE70(x32::Cpu& c) { k3a_0095BE70(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF2650 = GAME_STDCALL(ParticleSystem_DestroyLock); extern "C" void k3_00AF2650(x32::Cpu& c) { k3a_00AF2650(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

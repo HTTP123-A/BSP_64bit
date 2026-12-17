@@ -35,12 +35,6 @@ at54AC08:
     c.esp = entry + 8; return;
 }
 
-// 54D440
-PointerSlot* PointerSlot_ConstructNull(PointerSlot* self) {
-    self->field_0 = 0;
-    return self;
-}
-
 // 54D670
 bool HudHintsScreen_Virtual04True() {
     return true;
@@ -272,7 +266,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::MainMenuCommandOwner_ListenerNoOp1C), "lanec_menu", "MainMenuCommandOwner_ListenerNoOp1C", GAME_STDCALL(MainMenuCommandOwner_ListenerNoOp1C)},
     {EXE_ROW(fn::menu::MainMenuCommandOwner_Virtual04False), "lanec_menu", "MainMenuCommandOwner_Virtual04False", GAME_STDCALL(MainMenuCommandOwner_Virtual04False)},
     {s32(game::exe::fn::shared::fn_54ABF0), "lanec_menu", "sub_54ABF0", enter_54ABF0},
-    {EXE_ROW(fn::other::BSP_PointerSlot_ConstructNull_0054d440), "lanec_menu", "PointerSlot_ConstructNull", GAME_MEMBER(PointerSlot_ConstructNull)},
     {EXE_ROW(fn::menu::HudHintsScreen_Virtual04True), "lanec_menu", "HudHintsScreen_Virtual04True", GAME_STDCALL(HudHintsScreen_Virtual04True)},
     {EXE_ROW(fn::menu::HudHintsScreen_CollectChildren), "lanec_menu", "HudHintsScreen_CollectChildren", GAME_MEMBER(HudHintsScreen_CollectChildren)},
     {EXE_ROW(fn::camera_and_input::fn_54ED10), "lanec_menu", "function_54ED10", GAME_MEMBER(function_54ED10)},

@@ -17,26 +17,23 @@ namespace effects {
 struct SystemKind;
 struct EmitterKind;
 
-// one line "Param NAME ..." of a block
-struct Param {
-    const Words& words;
-    Word name;
-    explicit Param(const Words& line) : words(line), name(line[1]) {}
-    bool is(const char* other) const { return name.is(other); }
-    Word value() const { return words[2]; }
-    const char* text() const { return words.from(1); }
-};
-struct CurveParam {                                                       // the values of the line as a curve; lives on the stack while the line is used
+// the chance part of a curve: the files give percent; the game multiplies by the double 0.01
+inline float spreadOf(float percent) { return static_cast<float>(percent * 0.01); }
+// the values of a line "Param NAME CHANCE curve", taken from the line word by word in the game's order; lives on the stack while
+// the line is used. Every reader of the game takes them so, also where it then does not use the chance
+struct CurveParam {
+    float percent;
     CurveKeys keys;
-    float spread;
-    explicit CurveParam(const Words& words) : spread(words[2].number() * 0.01f) {
+    explicit CurveParam(const PoolText& line) {
+        { const PoolText rest = restOf(line, 2); percent = wordOf(rest, 0).number(); }
         keys.construct();
         keys.startFlat(0.0f, 0.0f);
-        keys.read(words, 3);
+        { const PoolText rest = restOf(line, 2); keys.read(restOf(rest, 1).get()); }
     }
     ~CurveParam() { keys.destroy(); }
     CurveParam(const CurveParam&) = delete;
     CurveParam& operator=(const CurveParam&) = delete;
+    float spread() const { return spreadOf(percent); }
     float first() const { return keys.first(); }
     s32 firstWhole() const { return static_cast<s32>(keys.first()); }
 };
@@ -46,8 +43,7 @@ template <class KIND> struct CurveName { const char* name; Ref<Curve> KIND::* pl
 template <class KIND, size_t N> bool takeCurve(KIND* kind, const CurveName<KIND> (&names)[N], const char* name, CurveKeys& keys, float spread) {
     for (const CurveName<KIND>& n : names) {
         if (compareNames(n.name, name) != 0) continue;
-        endCurve(kind->*n.place);                                         // named twice: the game lost the first one
-        setRef(kind->*n.place, makeCurve(keys, spread));
+        setRef(kind->*n.place, makeCurve(keys, spread));                  // as the game: a curve named twice loses the first one (not ended)
         return true;
     }
     return false;
@@ -184,7 +180,7 @@ struct EmitterKind : CountedObject {
     void add(EmitterKind* kind);
     void add(ParticleKind* kind);
     void prepare();
-    void readBlock(TextFile& file, void* kind, bool (*readOwn)(void* kind, const char* name, CurveKeys& keys, float spread));
+    void readBlock(TextFile& file, void* kind, bool (*readOwn)(void* kind, const char* name, CurveKeys& keys, float spread));    // B02210 / B02FD0 / B03EC0
 };
 FIELD_AT(EmitterKind, share, 0x18); FIELD_AT(EmitterKind, life, 0x20); FIELD_AT(EmitterKind, emitters, 0x3C); FIELD_AT(EmitterKind, particles, 0x54);
 FIELD_AT(EmitterKind, parent, 0x70); static_assert(sizeof(EmitterKind) == 0x80);
@@ -213,7 +209,7 @@ struct SystemKind : CountedObject {
     void construct(const String& newName);
     void destroy();
     bool read(TextFile& file);
-    void readParam(const Param& param);
+    void readParam(const PoolText& line);
     void readBounds(TextFile& file);
     void prepare();
     s32 findLayer(const char* wanted, s32 length) const;                  // 0 if there is none

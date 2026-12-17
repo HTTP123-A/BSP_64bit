@@ -199,13 +199,13 @@ void destroyAnimator(NodeAnimator* self) {
 }
 
 struct PackedFrame { float row[3][4]; };                                  // a matrix lying on its side, without the last row
-Matrix matrixOf(const PackedFrame& f) {
-    return {f.row[0][0], f.row[1][0], f.row[2][0], 0, f.row[0][1], f.row[1][1], f.row[2][1], 0,
-            f.row[0][2], f.row[1][2], f.row[2][2], 0, f.row[0][3], f.row[1][3], f.row[2][3], 1};
-}
 bool packedMatrix(PackedAnimator* self, Matrix* to, s32 movement, float time) {
     if (!self->ready || !self->track) return false;
-    *to = matrixOf(*call<const PackedFrame*>(::game::exe::fn::scene::packedFrame, self->track, {movement, time}));
+    const auto* frame = reinterpret_cast<const float*>(call<const PackedFrame*>(::game::exe::fn::scene::packedFrame, self->track, {movement, time}));
+    auto* out = reinterpret_cast<float*>(to);                               // B75DE0: word by word in the game's order (the frame may lie in the same memory)
+    for (int i = 0; i < 12; ++i) out[(i % 4) * 4 + i / 4] = frame[i];
+    out[3] = out[7] = out[11] = 0.0f;
+    out[15] = 1.0f;
     return true;
 }
 bool packedNumber(PackedAnimator*, float*, s32, s32, float) { return false; }                    // only whole matrices are kept

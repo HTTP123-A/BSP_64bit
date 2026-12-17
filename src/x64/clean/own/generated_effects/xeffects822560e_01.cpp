@@ -369,86 +369,307 @@ void Explosion_ApplyRadialDamage(Explosion* self, s32* to, float* to2, s32 arg2,
 }
 
 // 852970
-void SubmarinePeriscopeDebris_Step(SubmarinePeriscopeDebris* self, float x1) {
-    Vec3 place{};
-    if (self->field_10 == 0) {
-        auto* transform_4 = self->transform_4.get();
-        if (!(transform_4->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_4);
-        exe::Matrix_Copy4x4X87(&self->field_2C, &transform_4->world);
-        auto* result = callVirtual<Vec3*>(self->field_0.get(), 13, {&place});
-        self->field_14 = result->x;
-        self->field_18 = result->y;
-        self->field_1C = result->z;
-    }
-    if (self->field_10 != 1) return;
-    Vector3 vector3{};
-    vector3.field_0 = self->field_14 * x1;
-    vector3.field_4 = self->field_18 * x1;
-    vector3.field_8 = x1 * self->field_1C;
-    self->field_5C += vector3.field_0;
-    self->field_60 += vector3.field_4;
-    self->field_64 = vector3.field_8 + self->field_64;
-    vector3.field_0 = self->field_20;
-    vector3.field_4 = self->field_24;
-    vector3.field_8 = self->field_28;
-    const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&vector3);
-    exe::Geometry_NormalizeVectorWithFloor(&vector3);
-    const float x = lengthFloatThreshold * x1;
-    if (x > 0.001f) {
-        auto* matrix = &self->field_2C;
-        exe::Matrix_RotateBasisAboutAxis(matrix, matrix, &vector3, x);
-    }
-    callVirtual(self->transform_4.get(), 13, {&self->field_2C});
-    self->field_18 -= 2.5f * x1;
-    vector3.field_0 = self->field_14 * 0.45f;
-    vector3.field_4 = self->field_18 * 0.45f;
-    vector3.field_8 = 0.45f * self->field_1C;
-    place.x = vector3.field_0 * x1;
-    place.y = vector3.field_4 * x1;
-    place.z = vector3.field_8 * x1;
-    self->field_14 -= place.x;
-    self->field_18 -= place.y;
-    self->field_1C -= place.z;
-    place.x = self->field_20 * 0.51f;
-    place.y = self->field_24 * 0.51f;
-    place.z = 0.51f * self->field_28;
-    vector3.field_0 = place.x * x1;
-    vector3.field_4 = place.y * x1;
-    vector3.field_8 = x1 * place.z;
-    self->field_20 -= vector3.field_0;
-    self->field_24 -= vector3.field_4;
-    self->field_28 -= vector3.field_8;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_852970(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C);
+    u32 &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    word20 = esi;
+    esi = ecx;
+    if (memory<u32>(esi + 0x10) != 0) goto at8529BC;
+    word24 = edi;
+    edi = memory<u32>(esi + 4);
+    if ((memory<u8>(edi + 0x5C) & 2) != 0) goto at85298D;
+    ecx = edi;
+    enter(c, entry - 0x24, game::exe::fn::node::refreshWorld, game::exe::fn::submarinePeriscopeDebris::step + 0x1D);  // Transform_RefreshWorldMatrix
+at85298D:
+    edi += 0xF0u;
+    word28 = edi;
+    ecx = esi + 0x2C;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::submarinePeriscopeDebris::step + 0x2C);  // Matrix_Copy4x4X87
+    ecx = memory<u32>(esi);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x34);
+    edx = entry - 0xC;
+    word28 = edx;
+    enter(c, entry - 0x28, eax, game::exe::fn::submarinePeriscopeDebris::step + 0x3A);
+    fpu.push(memory<float>(eax));
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    edi = word24;
+    fpu.push(memory<float>(eax + 4));
+    memory<float>(esi + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(eax + 8));
+    memory<float>(esi + 0x1C) = float(fpu.pop());
+at8529BC:
+    if (memory<u32>(esi + 0x10) != 1) goto at852B43;
+    fpu.push(memory<float>(esi + 0x14));
+    ecx = entry - 0x18;
+    fpu.push(part<float>(arg1, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x18));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x1C));
+    part<float>(word10, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x5C));
+    fpu[0] = fpu.add(fpu[0], part<float>(word18, 0));
+    memory<float>(esi + 0x5C) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x60));
+    fpu[0] = fpu.add(fpu[0], part<float>(word14, 0));
+    memory<float>(esi + 0x60) = float(fpu.pop());
+    fpu.push(part<float>(word10, 0));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x64));
+    memory<float>(esi + 0x64) = float(fpu.pop());
+    { const u32 bits = memory<u32>(esi + 0x20); x0 = {}; x0.u[0] = bits; }
+    word18 = x0.u[0];
+    { const u32 bits = memory<u32>(esi + 0x24); x0 = {}; x0.u[0] = bits; }
+    word14 = x0.u[0];
+    { const u32 bits = memory<u32>(esi + 0x28); x0 = {}; x0.u[0] = bits; }
+    word10 = x0.u[0];
+    enter(c, entry - 0x20, game::exe::fn::math::length, game::exe::fn::submarinePeriscopeDebris::step + 0xBF);  // Vector3_LengthFloatThreshold
+    fpu[0] = fpu.mul(fpu[0], part<float>(arg1, 0));
+    ecx = entry - 0x18;
+    part<float>(word1C, 0) = float(fpu.pop());
+    enter(c, entry - 0x20, game::exe::fn::math::normalize, game::exe::fn::submarinePeriscopeDebris::step + 0xD0);  // Geometry_NormalizeVectorWithFloor
+    fpu.push(memory<float>(game::exe::var::rdata::rdata_D7A23C));
+    fpu.push(part<float>(word1C, 0));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at852A65;
+    ecx = esi + 0x2C;
+    word24 = ecx;
+    edx = entry - 0x18;
+    part<float>(word24, 0) = float(fpu.pop());
+    word28 = edx;
+    edx = ecx;
+    enter(c, entry - 0x28, game::exe::fn::other::BSP_Matrix_RotateBasisAboutAxis, game::exe::fn::submarinePeriscopeDebris::step + 0xF3);  // Matrix_RotateBasisAboutAxis
+    goto at852A67;
+at852A65:
+     fpu.drop();
+at852A67:
+    ecx = memory<u32>(esi + 4);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x34);
+    edx = esi + 0x2C;
+    word24 = edx;
+    enter(c, entry - 0x24, eax, game::exe::fn::submarinePeriscopeDebris::step + 0x105);
+    fpu.push(memory<float>(esi + 0x18));
+    fpu.push(part<float>(arg1, 0));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CE3DE0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esi + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x14));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_CF1748));
+    fpu[1] = fpu.mul(fpu[1], fpu[0]);
+    std::swap(fpu[0], fpu[1]);
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x18));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x1C));
+    part<float>(word10, 0) = float(fpu.pop());
+    fpu.push(part<float>(word18, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(word14, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word8, 0) = float(fpu.pop());
+    fpu.push(part<float>(word10, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x14));
+    fpu[0] = fpu.sub(fpu[0], part<float>(wordC, 0));
+    memory<float>(esi + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x18));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word8, 0));
+    memory<float>(esi + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x1C));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word4, 0));
+    memory<float>(esi + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x20));
+    fpu.push(memory<double>(game::exe::var::rdata::rdata_D0BEB0));
+    fpu[1] = fpu.mul(fpu[1], fpu[0]);
+    std::swap(fpu[0], fpu[1]);
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x24));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word8, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x28));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordC, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word18, 0) = float(fpu.pop());
+    fpu.push(part<float>(word8, 0));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    part<float>(word14, 0) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], part<float>(word4, 0));
+    part<float>(word10, 0) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x20));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word18, 0));
+    memory<float>(esi + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x24));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word14, 0));
+    memory<float>(esi + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x28));
+    fpu[0] = fpu.sub(fpu[0], part<float>(word10, 0));
+    memory<float>(esi + 0x28) = float(fpu.pop());
+at852B43:
+    esi = word20;
+    c.esp = entry + 8; return;
 }
 
 // 8533E0
-void SubmarinePeriscopeDebris_Init(SubmarinePeriscopeDebris* self, Transform* host) {
-    self->transform_4.address = addressOf(host);
-    self->field_14 = g_F87574;
-    self->field_18 = g_F87578;
-    self->field_1C = g_F8757C;
-    self->field_20 = g_F87574;
-    self->field_24 = g_F87578;
-    self->field_28 = g_F8757C;
-    self->field_10 = 0;
-    String string2{};
-    exe::NativeString_Assign(&string2, callVirtual<s32>(self->field_0.get(), 4));
-    String string{};
-    string.construct(pointer<char>(kText_PeriszkopSullyesztoDolog));
-    auto* characters = string.characters.get();
-    String string3{};
-    auto* concat = exe::NativeString_Concat(&string, &string3, &string2);
-    auto* string4 = &self->field_8;
-    string4->assign(*concat);
-    string3.destroy();
-    if (characters) {
-        const s32 value = string.length + 1;
-        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
-        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value, 1);
-    }
-    string2.destroy();
-    auto* transform_4 = self->transform_4.get();
-    if (!(transform_4->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_4);
-    exe::Matrix_Copy4x4X87(&self->field_2C, &transform_4->world);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_8533E0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0];
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, game::exe::fn::eh::BSP_SubmarinePeriscopeDebris_Init);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x18u;
+    eax = memory<u32>(esp + 0x28);
+    push(c, ebx);
+    push(c, esi);
+    esi = ecx;
+    memory<u32>(esi + 4) = eax;
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x14) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x18) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x1C) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::nowhere); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x20) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F87578); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x24) = x0.u[0];
+    { const u32 bits = memory<u32>(game::exe::var::data::data_F8757C); x0 = {}; x0.u[0] = bits; }
+    push(c, edi);
+    memory<u32>(esi + 0x28) = x0.u[0];
+    ecx = memory<u32>(esi);
+    edi = 0;
+    memory<u32>(esi + 0x10) = edi;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x10);
+    enter(c, esp, eax, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x80);
+    push(c, eax);
+    ecx = esp + 0x18;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Assign, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x8A);  // NativeString_Assign
+    push(c, 1);
+    push(c, 0x19u);
+    ecx = esp + 0x14;
+    memory<u32>(esp + 0x34) = edi;
+    memory<u32>(esp + 0x14) = edi;
+    memory<u32>(esp + 0x18) = edi;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0xA3);  // NativeString_Resize
+    ebx = memory<u32>(esp + 0x10);
+    if (ebx == edi) goto at8534A1;
+    ecx = memory<u32>(esp + 0xC);
+    ecx += 1;
+    push(c, ecx);
+    push(c, game::exe::var::text::PeriszkopSullyesztoDolog);  // "PeriszkopSullyesztoDolog:"
+    push(c, ebx);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0xBE);  // _memcpy
+    esp += 0xCu;
+at8534A1:
+    push(c, ebp);
+    edx = esp + 0x18;
+    push(c, edx);
+    eax = esp + 0x24;
+    push(c, eax);
+    ecx = esp + 0x18;
+    memory<u8>(esp + 0x38) = u8(1);
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Concat, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0xDA);  // NativeString_Concat
+    edi = eax;
+    ebp = esi + 8;
+    { const u32 left = ebp, right = edi, result = u32(left - right); zero = result == 0; }
+    memory<u8>(esp + 0x30) = u8(2);
+    if (zero) goto at8534ED;
+    eax = memory<u32>(edi);
+    push(c, 1);
+    push(c, eax);
+    ecx = ebp;
+    enter(c, esp, game::exe::fn::other::BSP_NativeString_Resize, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0xF4);  // NativeString_Resize
+    if (memory<u32>(edi) == 0) goto at8534ED;
+    eax = memory<u32>(ebp);
+    ecx = memory<u32>(edi + 4);
+    edx = memory<u32>(ebp + 4);
+    push(c, eax);
+    push(c, ecx);
+    push(c, edx);
+    enter(c, esp, game::exe::fn::other::memcpy, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x10A);  // _memcpy
+    esp += 0xCu;
+at8534ED:
+    ecx = memory<u32>(esp + 0x24);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    memory<u8>(esp + 0x30) = u8(1);
+    ebp = pop(c);
+    if (zero) goto at853512;
+    eax = memory<u32>(esp + 0x1C);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x12B);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x132);  // SizedStoragePool_ReturnBlock
+at853512:
+    { const u32 result = u32(ebx); zero = result == 0; }
+    memory<u8>(esp + 0x2C) = u8(0);
+    if (zero) goto at853532;
+    eax = memory<u32>(esp + 0xC);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ebx);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x14B);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x152);  // SizedStoragePool_ReturnBlock
+at853532:
+    eax = memory<u32>(esp + 0x18);
+    { const u32 result = u32(eax); zero = result == 0; }
+    memory<u32>(esp + 0x2C) = 0xFFFFFFFFu;
+    if (zero) goto at853559;
+    ecx = memory<u32>(esp + 0x14);
+    push(c, 1);
+    ecx += 1;
+    push(c, ecx);
+    push(c, eax);
+    enter(c, esp, game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x172);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x179);  // SizedStoragePool_ReturnBlock
+at853559:
+    edi = memory<u32>(esi + 4);
+    if ((memory<u8>(edi + 0x5C) & 2) != 0) goto at853569;
+    ecx = edi;
+    enter(c, esp, game::exe::fn::node::refreshWorld, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x189);  // Transform_RefreshWorldMatrix
+at853569:
+    edi += 0xF0u;
+    push(c, edi);
+    ecx = esi + 0x2C;
+    enter(c, esp, game::exe::fn::other::BSP_Matrix_Copy4x4X87, game::exe::fn::ships::BSP_SubmarinePeriscopeDebris_Init + 0x198);  // Matrix_Copy4x4X87
+    ecx = memory<u32>(esp + 0x24);
+    edi = pop(c);
+    esi = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x24u;
+    c.esp = esp + 8; return;
 }
 
 // 853590
@@ -547,8 +768,8 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::effects::BSP_UnitDamageSmoke_GrowSlots), "auto_effects", "UnitDamageSmoke_GrowSlots", GAME_MEMBER(UnitDamageSmoke_GrowSlots)},
     {s32(game::exe::fn::effects::BSP_UnitDamageSmoke_Tick), "auto_effects", "UnitDamageSmoke_Tick", enter_8227E0},
     {EXE_ROW(fn::shot::burstDamage), "auto_effects", "Explosion_ApplyRadialDamage", GAME_REGISTERS(Explosion_ApplyRadialDamage)},
-    {EXE_ROW(fn::submarinePeriscopeDebris::step), "auto_effects", "SubmarinePeriscopeDebris_Step", GAME_MEMBER(SubmarinePeriscopeDebris_Step)},
-    {EXE_ROW(fn::ships::BSP_SubmarinePeriscopeDebris_Init), "auto_effects", "SubmarinePeriscopeDebris_Init", GAME_MEMBER(SubmarinePeriscopeDebris_Init)},
+    {EXE_ROW(fn::submarinePeriscopeDebris::step), "auto_effects", "SubmarinePeriscopeDebris_Step", enter_852970},
+    {EXE_ROW(fn::ships::BSP_SubmarinePeriscopeDebris_Init), "auto_effects", "SubmarinePeriscopeDebris_Init", enter_8533E0},
     {EXE_ROW(fn::effects::SubmarineUnit_OnKilledReleasePeriscopeEffects), "auto_effects", "SubmarineUnit_OnKilledReleasePeriscopeEffects", GAME_MEMBER(SubmarineUnit_OnKilledReleasePeriscopeEffects)},
     {EXE_ROW(fn::effects::traceConstruct), "auto_effects", "NativeTraceline_Construct", GAME_MEMBER(NativeTraceline_Construct)},
     {EXE_ROW(fn::effects::RainDescriptor_Construct), "auto_effects", "RainDescriptor_Construct", GAME_MEMBER(RainDescriptor_Construct)},

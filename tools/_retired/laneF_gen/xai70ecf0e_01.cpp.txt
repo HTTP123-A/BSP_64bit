@@ -1,0 +1,12 @@
+// 70ECF0
+UnitGroup* UnitGroup_CreateFromScene(UnitGroup* self) {
+    auto* allocate2 = as<UnitGroup>(allocate(1288u));
+    if (!allocate2) {
+        exe::UnitGroup_ReadSceneFields(0, self);
+        return nullptr;
+    }
+    auto* construct = exe::UnitGroup_Construct(allocate2);
+    exe::UnitGroup_ReadSceneFields(construct, self);
+    return construct;
+}
+

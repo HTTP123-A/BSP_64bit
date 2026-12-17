@@ -1,0 +1,17 @@
+// 534C00
+void HudFormationScreen_RestoreUnitInputContexts() {
+    exe::InGameInterface_CollapseOverlays(g_E198C4, 0, 1);
+    const s32 value_C4 = g_E188D8->field_C4;
+    if (value_C4 == 8) {
+        exe::InGameInterface_SetSubmarineInputContexts();
+    }
+    else if (value_C4 == 14) {
+        exe::InGameInterface_SetTorpedoBoatInputContexts();
+    }
+    else {
+        exe::InGameInterface_SetShipInputContexts();
+    }
+    exe::InGameInterface_CollapseOverlays(g_E198C4, 0, 0);
+    exe::InGameInterface_LeaveUnitRequestLevel(g_E198C4);
+}
+

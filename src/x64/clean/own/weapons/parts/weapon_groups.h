@@ -157,9 +157,10 @@ template <class E> inline bool ownerAllows(E& e, u32 unit, const GroupRow& r) {
 }
 template <class E> inline bool gunMatches(E& e, u32 gun, const GroupRow& row) {
     switch (row.gunTest) {
-    case GunTest::AntiAir: return !missileGroupOf(e, gun) && callAl(e, calls::isAntiAir, gun, {}) != 0;
-    case GunTest::Artillery: return !missileGroupOf(e, gun) && callAl(e, calls::isArtillery, gun, {}) != 0;
-    case GunTest::Function7: return !missileGroupOf(e, gun) && e.r32(e.r32(gun + at::gunClass) + at::classFunction) == 7;
+    // the exe's own test first (954337 / 9543B4 / 954425), then ours: a gun of a missile group (5/6) is not in the old groups
+    case GunTest::AntiAir: return callAl(e, calls::isAntiAir, gun, {}) != 0 && !missileGroupOf(e, gun);
+    case GunTest::Artillery: return callAl(e, calls::isArtillery, gun, {}) != 0 && !missileGroupOf(e, gun);
+    case GunTest::Function7: return e.r32(e.r32(gun + at::gunClass) + at::classFunction) == 7 && !missileGroupOf(e, gun);
     case GunTest::Function8or9: { const u32 f = e.r32(e.r32(gun + at::gunClass) + at::classFunction); return f == 8 || f == 9; }
     case GunTest::Missile: return missileGroupOf(e, gun) == (u32)row.group;
     default: return false;

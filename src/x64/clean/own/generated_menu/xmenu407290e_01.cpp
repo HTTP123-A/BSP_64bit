@@ -1,6 +1,7 @@
 // xmenu407290e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu407290e_calls.h"
+#include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu407290e {
@@ -54,24 +55,65 @@ void CountedRecord_Destruct(CountedRecord* self) {
 }
 
 // 41F370
-void CountedPtrArray_Resize(CountedPtrArray* self, s32 arg1) {
-    if (arg1 > self->field_8) exe::CountedPtrArray_Reserve(self, arg1);
-    for (s32 i = self->field_4; i < arg1; ++i) {
-        auto* p = as<s32>(self->field_0.get() + i);
-        if (p) *p = 0;
-    }
-    while (arg1 < self->field_4) {
-        --self->field_4;
-        const s32 value_4 = self->field_4;
-        auto* child_0 = self->field_0.get();
-        auto* child_02 = child_0[value_4].get();
-        auto* p2 = as<s32>(child_0 + value_4);
-        if (child_02) {
-            letGo(child_02);
-            *p2 = 0;
-        }
-    }
-    self->field_4 = arg1;
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_41F370(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC);
+    u32 &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14);
+    word4 = ebp;
+    ebp = arg1;
+    word8 = esi;
+    esi = ecx;
+    if (s32(ebp) <= s32(memory<u32>(esi + 8))) goto at41F383;
+    wordC = ebp;
+    enter(c, entry - 0xC, game::exe::fn::other::BSP_CountedPtrArray_Reserve, game::exe::fn::other::BSP_CountedPtrArray_Resize + 0x13);  // CountedPtrArray_Reserve
+at41F383:
+    eax = memory<u32>(esi + 4);
+    if (s32(eax) >= s32(ebp)) goto at41F3A6;
+    ebx = ebx;
+at41F390:
+    ecx = memory<u32>(esi);
+    ecx = ecx + eax * 4;
+    if (ecx == 0) goto at41F39F;
+    memory<u32>(ecx) = 0;
+at41F39F:
+    eax += 1;
+    if (s32(eax) < s32(ebp)) goto at41F390;
+at41F3A6:
+    if (s32(ebp) >= s32(memory<u32>(esi + 4))) goto at41F3E6;
+    wordC = ebx;
+    word10 = edi;
+    ecx = ecx;
+at41F3B0:
+    memory<u32>(esi + 4) += 0xFFFFFFFFu;
+    eax = memory<u32>(esi + 4);
+    edx = memory<u32>(esi);
+    edi = memory<u32>(edx + eax * 4);
+    { const u32 result = u32(edi); zero = result == 0; }
+    ebx = edx + eax * 4;
+    if (zero) goto at41F3DF;
+    eax = edi + 4;
+    word14 = eax;
+    enter(c, entry - 0x14, memory<u32>(game::exe::var::imports::interlockedDecrement), game::exe::fn::other::BSP_CountedPtrArray_Resize + 0x5D);
+    if (eax != 0) goto at41F3D9;
+    edx = memory<u32>(edi);
+    eax = memory<u32>(edx);
+    ecx = edi;
+    enter(c, entry - 0x10, eax, game::exe::fn::other::BSP_CountedPtrArray_Resize + 0x69);
+at41F3D9:
+    memory<u32>(ebx) = 0;
+at41F3DF:
+    if (s32(ebp) < s32(memory<u32>(esi + 4))) goto at41F3B0;
+    edi = word10;
+    ebx = wordC;
+at41F3E6:
+    memory<u32>(esi + 4) = ebp;
+    esi = word8;
+    ebp = word4;
+    c.esp = entry + 8; return;
 }
 
 // 4278A0
@@ -196,15 +238,20 @@ s32 DialogCommandPause_Read(DialogCommand* self, Object_20* object) {
 }
 
 // CE0A80
-s32 GuiTextPool_DestroyGlobal() {
-    return exe::GuiTextPool_Destroy(game::exe::var::menu::textPool);
+// lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
+void enter_CE0A80(Cpu& c) {
+    using namespace plain;
+    u32 &ecx = c.ecx;
+    const u32 entry = c.esp;
+    ecx = game::exe::var::menu::textPool;
+    { leaveTo(c, entry, game::exe::fn::hud::BSP_GuiTextPool_Destroy); return; }  // GuiTextPool_Destroy
 }
 
 x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_LegacySboString_ConstructFromCString), "auto_menu", "LegacySboString_ConstructFromCString", GAME_MEMBER(LegacySboString_ConstructFromCString)},
     {EXE_ROW(fn::other::BSP_LegacySboString_CopyConstruct), "auto_menu", "LegacySboString_CopyConstruct", GAME_MEMBER(LegacySboString_CopyConstruct)},
     {EXE_ROW(fn::other::BSP_CountedRecord_Destruct), "auto_menu", "CountedRecord_Destruct", GAME_MEMBER(CountedRecord_Destruct)},
-    {EXE_ROW(fn::other::BSP_CountedPtrArray_Resize), "auto_menu", "CountedPtrArray_Resize", GAME_MEMBER(CountedPtrArray_Resize)},
+    {EXE_ROW(fn::other::BSP_CountedPtrArray_Resize), "auto_menu", "CountedPtrArray_Resize", enter_41F370},
     {EXE_ROW(fn::other::BSP_AutoTest_ParseTestName), "auto_menu", "AutoTest_ParseTestName", GAME_MEMBER(AutoTest_ParseTestName)},
     {EXE_ROW(fn::other::BSP_VehicleClassPartyRows_Reserve), "auto_menu", "VehicleClassPartyRows_Reserve", GAME_MEMBER(VehicleClassPartyRows_Reserve)},
     {EXE_ROW(fn::other::BSP_VehicleClassPartyRows_Resize), "auto_menu", "VehicleClassPartyRows_Resize", GAME_MEMBER(VehicleClassPartyRows_Resize)},
@@ -212,12 +259,12 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::menu::DialogCommand_ReadBase), "auto_menu", "DialogCommand_ReadBase", GAME_MEMBER(DialogCommand_ReadBase)},
     {EXE_ROW(fn::menu::DialogCommandMsg_Read), "auto_menu", "DialogCommandMsg_Read", GAME_MEMBER(DialogCommandMsg_Read)},
     {EXE_ROW(fn::menu::DialogCommandPause_Read), "auto_menu", "DialogCommandPause_Read", GAME_MEMBER(DialogCommandPause_Read)},
-    {EXE_ROW(fn::hud::BSP_GuiTextPool_DestroyGlobal), "auto_menu", "GuiTextPool_DestroyGlobal", GAME_STDCALL(GuiTextPool_DestroyGlobal)},
+    {EXE_ROW(fn::hud::BSP_GuiTextPool_DestroyGlobal), "auto_menu", "GuiTextPool_DestroyGlobal", enter_CE0A80},
 };
 extern "C" const x32::Fn k3a_00407290 = GAME_MEMBER(LegacySboString_ConstructFromCString); extern "C" void k3_00407290(x32::Cpu& c) { k3a_00407290(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004116A0 = GAME_MEMBER(LegacySboString_CopyConstruct); extern "C" void k3_004116A0(x32::Cpu& c) { k3a_004116A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0041E7A0 = GAME_MEMBER(CountedRecord_Destruct); extern "C" void k3_0041E7A0(x32::Cpu& c) { k3a_0041E7A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_0041F370 = GAME_MEMBER(CountedPtrArray_Resize); extern "C" void k3_0041F370(x32::Cpu& c) { k3a_0041F370(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_0041F370 = enter_41F370; extern "C" void k3_0041F370(x32::Cpu& c) { k3a_0041F370(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004278A0 = GAME_MEMBER(AutoTest_ParseTestName); extern "C" void k3_004278A0(x32::Cpu& c) { k3a_004278A0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00435960 = GAME_MEMBER(VehicleClassPartyRows_Reserve); extern "C" void k3_00435960(x32::Cpu& c) { k3a_00435960(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_004359E0 = GAME_MEMBER(VehicleClassPartyRows_Resize); extern "C" void k3_004359E0(x32::Cpu& c) { k3a_004359E0(c); }   // K3 direct target

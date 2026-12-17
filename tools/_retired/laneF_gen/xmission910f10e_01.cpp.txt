@@ -1,0 +1,17 @@
+// 9462B0
+void spawn_member_pop_heap(Object_28* self, s32 extra, Object_29* object, s32 arg2, s32 arg3, char* to, SizedStoragePool* sizedStoragePool, s32 arg6, s32 arg7) {
+    Object_24& local = argumentObject<Object_24>(2);
+    object->field_0 = self->field_0;
+    auto* string = &self->field_4;
+    auto* string2 = &object->field_4;
+    string2->assign(*string);
+    const s32 value_C = self->field_C;
+    OnGameStack<IntStringIntRecord, 20> intStringIntRecord_;
+    IntStringIntRecord& intStringIntRecord = *intStringIntRecord_.get();
+    intStringIntRecord.field_10 = local.field_10;
+    object->field_C = value_C;
+    exe::IntStringIntRecord_CopyConstruct(&intStringIntRecord, &local);
+    exe::spawn_member_adjust_heap_placed(self, 0, extra - s32(addressOf(self)) >> 4, &intStringIntRecord);
+    local.field_4.destroy();
+}
+
