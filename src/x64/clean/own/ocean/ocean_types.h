@@ -115,15 +115,15 @@ static_assert(sizeof(WaveField) == 0x6BC);
 struct PictureSize { float unknown[4]; };
 struct HeightGenerator : CountedObject {
     Counted<Scene> wavesScene; Ref<Camera> wavesCamera; Counted<Texture> waves; Counted<Surface> wavesSurface; Counted<FrameTargets> wavesTargets;
-    Counted<Scene> blurScene; Ref<Node> unknown20; Ref<Camera> blurCamera; Counted<Material> blurMaterial; Counted<FrameTargets> blurTargets;
-    Counted<Scene> heightScene; Ref<Camera> heightCamera; Ref<Node> unknown38; Counted<Material> heightMaterial; Counted<FrameTargets> heightTargets;
-    Counted<Texture> vertexHeights; Counted<Surface> vertexSurface; Counted<Scene> vertexScene; Ref<Node> unknown50; Ref<Camera> vertexCamera; Counted<Material> vertexMaterial; Counted<FrameTargets> vertexTargets;
+    Counted<Scene> blurScene; Ref<Node> blurModel; Ref<Camera> blurCamera; Counted<Material> blurMaterial; Counted<FrameTargets> blurTargets;
+    Counted<Scene> heightScene; Ref<Camera> heightCamera; Ref<Node> heightModel; Counted<Material> heightMaterial; Counted<FrameTargets> heightTargets;
+    Counted<Texture> vertexHeights; Counted<Surface> vertexSurface; Counted<Scene> vertexScene; Ref<Node> vertexModel; Ref<Camera> vertexCamera; Counted<Material> vertexMaterial; Counted<FrameTargets> vertexTargets;
     Counted<Texture> copy; Counted<Surface> copySurface;
     Counted<Texture> targets[2]; Counted<Surface> targetSurfaces[2]; Counted<VertexStream> streams[2];
     u32 filled, shown;                                                    // numbers of the two streams
     Ref<WaveField> field;
     Vec4 look;
-    float fineness, weights[6], unknownB8, unknownBC;
+    float fineness, weights[6], inverseWidth, inverseHeight;
     Vec4 corners[4];
     Vec3 waveScale; Vec3 eye;
 };

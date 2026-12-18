@@ -590,6 +590,8 @@ def names():
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/exe_names.py', 'check'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('names code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])
     if r.returncode: sys.exit('exe_names.py check failed')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/guest_field_addr.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('guest_field_addr (warning only)', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-1:])   # lane E tidy 18/12: known-hit baseline, NEW hits are listed, not fatal yet
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/inputs_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('inputs code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # IC_ numbers once each, ours match Inputs.lua
     if r.returncode: sys.exit('inputs_check.py failed')

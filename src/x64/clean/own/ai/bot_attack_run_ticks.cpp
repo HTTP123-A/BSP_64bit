@@ -1,6 +1,6 @@
-// bot_attack_run_ticks.cpp - one tick of a fighter's attack run in a dogfight: the bearing to the aim point, now and then a
-// new bank from the near-field avoidance probe, the turn toward the bearing; then the height command and the pilot's
-// controls. (The strafing run 9CADB0 shares the first part; it is still the generated text: open.)
+// bot_attack_run_ticks.cpp - one tick of a fighter's attack run, in a dogfight and in a strafing run. Both: the bearing to
+// the aim point, now and then a new bank from the near-field avoidance probe, the turn toward the bearing; then the height
+// command of each, and the pilot's controls.
 #include "ai_calls.h"
 #include "units.h"
 #include "own/shared/exe_frame.h"
@@ -36,6 +36,7 @@ constexpr int kAimPoint = 0;                                    // table slot of
 // the exe's double constants (floats widened where it keeps them so)
 constexpr double kQuarterTurn = 1.5707963705062866, kFullTurn = 6.2831854820251465, kFullBankTurn = 0.5235987901687622;
 constexpr double kSpeedCap = 2000.0, kCeiling = 1400.0, kLowestDrop = 50.0;
+constexpr double kStrafeHeightShare = 0.8999999761581421, kHighestDrop = 400.0;
 constexpr u32 kFrameBytes = 72;                                 // sub esp,38h + ebx, ebp, esi, edi
 
 // x87 CRT helper (_CIatan2): st(1) = y, st(0) = x, the result in st(0)
@@ -48,7 +49,7 @@ float crtAtan2(float y, float x) {
     return callFloat(::game::exe::fn::libcrt::atan2, 0);
 }
 
-// the exe's locals the callees see; the ticks keep them at the same places (sub esp,38h + ebx, ebp, esi, edi)
+// the exe's locals the callees see; both ticks keep them at the same places (sub esp,38h + ebx, ebp, esi, edi)
 struct Frame {
     float& work;                                                // dt's argument slot: carries the last results, too
     Vec3& aim;
@@ -104,8 +105,17 @@ void finishControls(AttackRun* self) {
     Steering* const command = self->pilot.get()->steering.get();
     Controls* const controls = self->pilot.get()->controls.get();
     const float pitchTarget = callFloat(::game::exe::fn::planes::BSP_PilotCommand_GetPitchTargetOrLive, command);
-    const float heading = callFloat(::game::exe::fn::ai::BSP_BotTask_CommandedHeading, command, {pitchTarget});
-    call(::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, controls, {heading});
+    // the exe pushes the pitch target as the second argument of the last call before it asks for the heading (no arguments);
+    // the heading call may use that slot, so the word is read back from it
+    float heading = 0.0f, pitch = 0.0f;
+    {
+        ExeFrame pending(4);
+        float& slot = *x32::gp<float>(cpu().esp);
+        slot = pitchTarget;
+        heading = callFloat(::game::exe::fn::ai::BSP_BotTask_CommandedHeading, command);
+        pitch = slot;
+    }
+    call(::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch, controls, {heading, pitch});
 }
 
 // 9A71E0
@@ -128,8 +138,32 @@ void dogfightTick(AttackRun* self, float dt) {
     self->pilot.get()->unknownE0 = 0.1f;
 }
 
+// 9CADB0
+// strafing: the cruise height from the drop below 90 % of the strafing height (0 .. 400) over the distance to the aim
+// (at most the strafing speed of the settings)
+void strafeTick(AttackRun* self, float dt) {
+    Frame f(cpu().esp);
+    ExeFrame frame(kFrameBytes);
+    steerToAim(self, dt, f);
+    const float distance = callFloat(::game::exe::fn::other::BSP_BotApproachStrafe_HorizontalDistanceToAim, self->pilot);
+    const Tuning* tuning = call<const Tuning*>(::game::exe::fn::settings::tuning, 0);
+    Unit* plane = self->pilot.get()->plane.get();
+    const float height = positionOf(plane).y;
+    f.work = static_cast<float>(double(tuning->strafeHeight) * kStrafeHeightShare - height);
+    if (0.0f > f.work) f.work = 0.0f;
+    else if (f.work > kHighestDrop) f.work = 400.0f;
+    const float most = call<const Tuning*>(::game::exe::fn::settings::tuning, 0)->strafeSpeed;
+    const float over = most > distance ? distance : most;
+    f.work = f.work / over;
+    const float climb = callFloat(::game::exe::fn::math::rampThroughTwo, 0, {0.1f, 0.3f, 0.5f, 1.0f, f.work});
+    const Pilot* pilot = self->pilot.get();
+    call(::game::exe::fn::planes::BSP_PilotBot_CommandCruiseAltitude, &self->pilot, {pilot->cruise40, pilot->cruise38, distance, climb});
+    finishControls(self);
+}
+
 x32::Rep rows[] = {
     {0x9A71E0, "ai_bot_attack_run_ticks", "dogfightTick", GAME_MEMBER(dogfightTick)},
+    {EXE_ROW(fn::ai::BotStateStrafeAttackRun_Tick), "ai_bot_attack_run_ticks", "strafeTick", GAME_MEMBER(strafeTick)},
 };
 const bool installed = install(rows);
 }  // namespace

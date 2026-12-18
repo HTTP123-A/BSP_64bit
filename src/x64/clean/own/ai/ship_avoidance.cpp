@@ -2,6 +2,7 @@
 // frame still in the exe's translation). Each is the exe's function as readable C++; the arithmetic keeps the exe's order and its float stores.
 // Game memory through views (Legacy32_ layouts, AT checks), the game's functions by their exe.tsv names (CONVENTIONS.md).
 #include "../hot_node.h"
+#include "../guest_field.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 #include <cstring>
@@ -1016,7 +1017,7 @@ u32 prePass(Cpu& c, Brain& b, float seconds) {
                 if (!e->worldIsFresh) {
                     if (e->parent) callGame(c, exe::fn::entity::refreshWorld, {}, e->parent.address);
                     const Matrix* source = &e->local;
-                    if (e->parent) source = x32::gp<Matrix>(callGame(c, exe::fn::ship::multiplied, {addressOf(&f.world), addressOf(&e->parent->world)}, addressOf(&e->local)));
+                    if (e->parent) source = x32::gp<Matrix>(callGame(c, exe::fn::ship::multiplied, {addressOf(&f.world), guestField(e->parent, offsetof(SceneEntityView, world))}, addressOf(&e->local)));
                     std::memcpy(&e->world, source, sizeof(Matrix));
                     e->worldIsFresh = 1;
                     e->inverseIsFresh = 0;

@@ -87,7 +87,7 @@ void resize(HeightGenerator* self, u32 width, u32 height) {
 HeightGenerator* constructBase(HeightGenerator* self, WaveField* field, u32 width, u32 height, const Vec4* look) {
     // 0xBA94F0 empties these and leaves the rest (the blur and vertex passes, the numbers) to fillPasses and the first frame
     for (auto* ref : {&self->wavesScene.address, &self->wavesCamera.address, &self->waves.address, &self->wavesSurface.address, &self->wavesTargets.address,
-                      &self->blurScene.address, &self->blurTargets.address, &self->heightScene.address, &self->heightCamera.address, &self->unknown38.address,
+                      &self->blurScene.address, &self->blurTargets.address, &self->heightScene.address, &self->heightCamera.address, &self->heightModel.address,
                       &self->heightTargets.address, &self->vertexHeights.address, &self->vertexSurface.address, &self->vertexTargets.address, &self->copy.address,
                       &self->copySurface.address, &self->targets[0].address, &self->targets[1].address, &self->targetSurfaces[0].address,
                       &self->targetSurfaces[1].address, &self->streams[0].address, &self->streams[1].address, &self->field.address})
@@ -133,17 +133,17 @@ HeightGenerator* create(WaveField* field, u32 width, u32 height, const Vec4* loo
 void destruct(HeightGenerator* self) {
     self->table = ::game::exe::vtable::HeightsBase;
     clearAll(self->heightTargets, self->vertexTargets, self->blurTargets, self->wavesTargets);
-    releaseNode(self->unknown20);
+    releaseNode(self->blurModel);
     self->blurScene.set(nullptr);
     releaseNode(self->blurCamera);
     self->vertexMaterial.set(nullptr);
-    releaseNode(self->unknown50);
+    releaseNode(self->vertexModel);
     self->vertexScene.set(nullptr);
     releaseNode(self->vertexCamera);
     clearAll(self->blurMaterial, self->heightMaterial);
     clearAll(self->copySurface);
     self->copy.set(nullptr);
-    releaseNode(self->unknown38);
+    releaseNode(self->heightModel);
     self->heightScene.set(nullptr);
     releaseNode(self->heightCamera);
     clearAll(self->streams[0], self->streams[1]);
