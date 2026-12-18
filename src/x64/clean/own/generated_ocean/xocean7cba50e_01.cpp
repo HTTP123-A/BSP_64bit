@@ -166,35 +166,6 @@ void function_7CCD80(s32 arg1, s32 arg2, PlaneBowWaveDefinition* planeBowWaveDef
     exe::STL_UninitCopy(arg1, arg2, planeBowWaveDefinition);
 }
 
-// 7CD2F0
-// to polish: 2 places without a name
-void PlaneBowWaveDefinition_FillRetainedCopies(PlaneBowWaveDefinition* self, u32 extra, Object_14* object, u32, u32, u32) {
-    auto* object2 = &self->field_C;
-    for (;;) {
-        if (extra == 0u) return;
-        if (self) {
-            self->effectDefinition.address = 0;
-            auto* child_0 = object->field_0.get();
-            if (child_0) {
-                self->effectDefinition.address = addressOf(child_0);
-                hold(child_0);
-            }
-            at<float>(object2, -8) = object->field_4;
-            at<float>(object2, -4) = object->field_8;
-            object2->field_0 = object->field_C;
-        }
-        --extra;
-        self = advance(self, 16);
-        object2 = advance(object2, 16);
-    }
-}
-
-// 7CDDB0
-void* PlaneBowWave_FillCopiesAt(PlaneBowWave* self, PlaneBowWaveDefinition* planeBowWaveDefinition, u32 arg2, Object_14* object) {
-    exe::PlaneBowWaveDefinition_FillRetainedCopies(planeBowWaveDefinition, arg2, object, self, object, addressOf(self) & 0xFFFFFF00u);
-    return as<void>(advance(planeBowWaveDefinition, s32(arg2) * 16));
-}
-
 // 7CF4B0
 void PlaneBowWaveVector_InsertN(PlaneBowWaveVector* self, u32, s32 arg2, u32 arg3, Object_18* object) {
     auto* child_0 = object->field_0.get();
@@ -646,8 +617,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::planes::swimStep), "auto_ocean", "Plane_WaterSurfaceStep", GAME_MEMBER(Plane_WaterSurfaceStep)},
     {EXE_ROW(fn::ocean::PlaneControlMode_OnWaterContact), "auto_ocean", "PlaneControlMode_OnWaterContact", enter_7CC2D0},
     {EXE_ROW(fn::ocean::fn_7CCD80), "auto_ocean", "function_7CCD80", GAME_CDECL(function_7CCD80)},
-    {EXE_ROW(fn::planes::BSP_PlaneBowWaveDefinition_FillRetainedCopies), "auto_ocean", "PlaneBowWaveDefinition_FillRetainedCopies", GAME_REGISTERS(PlaneBowWaveDefinition_FillRetainedCopies)},
-    {EXE_ROW(fn::planes::BSP_PlaneBowWave_FillCopiesAt), "auto_ocean", "PlaneBowWave_FillCopiesAt", GAME_MEMBER(PlaneBowWave_FillCopiesAt)},
     {EXE_ROW(fn::ocean::PlaneBowWaveVector_InsertN), "auto_ocean", "PlaneBowWaveVector_InsertN", GAME_MEMBER(PlaneBowWaveVector_InsertN)},
     {EXE_ROW(fn::planes::BSP_Plane_CreateBowWaveEffects), "auto_ocean", "Plane_CreateBowWaveEffects", GAME_MEMBER(Plane_CreateBowWaveEffects)},
     {EXE_ROW(fn::unitMessage::setFireOrWaterDamageConstruct), "auto_ocean", "UnitMessage_SetFireOrWaterDamage_Construct", GAME_MEMBER(UnitMessage_SetFireOrWaterDamage_Construct)},
@@ -657,8 +626,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::UnitInstance_UpdateBowWave), "auto_ocean", "UnitInstance_UpdateBowWave", enter_834820},
 };
 extern "C" const x32::Fn k3a_007CCD80 = GAME_CDECL(function_7CCD80); extern "C" void k3_007CCD80(x32::Cpu& c) { k3a_007CCD80(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007CD2F0 = GAME_REGISTERS(PlaneBowWaveDefinition_FillRetainedCopies); extern "C" void k3_007CD2F0(x32::Cpu& c) { k3a_007CD2F0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_007CDDB0 = GAME_MEMBER(PlaneBowWave_FillCopiesAt); extern "C" void k3_007CDDB0(x32::Cpu& c) { k3a_007CDDB0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_0080FA50 = GAME_MEMBER(UnitMessage_SetFireOrWaterDamage_Construct); extern "C" void k3_0080FA50(x32::Cpu& c) { k3a_0080FA50(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00815680 = GAME_MEMBER(UnitWake_CopySamples); extern "C" void k3_00815680(x32::Cpu& c) { k3a_00815680(c); }   // K3 direct target
 const bool installed = install(rows);

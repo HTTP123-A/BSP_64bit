@@ -7,6 +7,7 @@
 0	1	src/x64/clean/own/ai/submarine_attack.cpp
 0	6	src/x64/clean/own/ai/units.h
 0	2	src/x64/clean/own/camera64.cpp
+0	3	src/x64/clean/own/camera_input/shadow_map.cpp
 0	3	src/x64/clean/own/effects/clouds.cpp
 0	13	src/x64/clean/own/effects/effect_library.cpp
 0	1	src/x64/clean/own/effects/part_kinds.cpp
@@ -80,12 +81,17 @@
 0	4	src/x64/clean/own/render/buffers.cpp
 0	19	src/x64/clean/own/render/card.cpp
 0	1	src/x64/clean/own/render/debug_lines.cpp
+0	5	src/x64/clean/own/render/directional_shadow_owner_construct.cpp
 0	1	src/x64/clean/own/render/entries.h
 0	2	src/x64/clean/own/render/geometry.cpp
+0	2	src/x64/clean/own/render/material_pass_copy_state_and_append_bindings.cpp
 0	3	src/x64/clean/own/render/passes.cpp
 0	4	src/x64/clean/own/render/render_calls.h
 0	17	src/x64/clean/own/render/scene_render.cpp
 0	1	src/x64/clean/own/render/service.cpp
+0	8	src/x64/clean/own/render/shader_builder_append_interpolator_pack.cpp
+0	7	src/x64/clean/own/render/shader_builder_append_interpolator_unpack.cpp
+0	1	src/x64/clean/own/render/shader_text_line.h
 0	3	src/x64/clean/own/render/streams.cpp
 0	1	src/x64/clean/own/render/streams.h
 0	1	src/x64/clean/own/scene/camera.cpp

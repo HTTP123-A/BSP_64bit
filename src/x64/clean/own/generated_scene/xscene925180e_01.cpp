@@ -92,35 +92,6 @@ WeakOwner* WeakHandle_Delete(WeakOwner* self, u32 arg1) {
     return self;
 }
 
-// 925490
-WeakOwner* WeakOwner_Construct(WeakOwner* self) {
-    self->field_0 = kTable_LogicalTextureBase;
-    self->field_4 = 1;
-    self->field_0 = kTable_WeakOwner;
-    auto* mutex = exe::WeakOwner_GetMutex(self);
-    auto* child_4 = mutex->field_4.get();
-    if (child_4) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_4});
-        ++child_4->field_18;
-    }
-    auto* allocateSlot = exe::WeakHandlePool_AllocateSlot(game::exe::var::data::data_109CE94);
-    if (!allocateSlot) {
-        allocateSlot = nullptr;
-    }
-    else {
-        allocateSlot->field_0 = kTable_LogicalTextureBase;
-        allocateSlot->field_4 = 1;
-        allocateSlot->field_0 = kTable_WeakOwner_;
-    }
-    self->field_8.address = addressOf(allocateSlot);
-    allocateSlot->weakOwner_8.address = addressOf(self);
-    if (child_4) {
-        --child_4->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
-    }
-    return self;
-}
-
 // 925660
 EntityRegistry* EntityRegistry_DeletePendingInitLock(EntityRegistry* self, u32 arg1) {
     self->field_0 = kTable_EntityRegistry;
@@ -222,7 +193,6 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::other::BSP_ThinkRecordPlacementCopy), "auto_scene", "ThinkRecordPlacementCopy", GAME_REGISTERS(ThinkRecordPlacementCopy)},
     {EXE_ROW(fn::scene::WeakOwnerMutex_Delete), "auto_scene", "WeakOwnerMutex_Delete", GAME_MEMBER(WeakOwnerMutex_Delete)},
     {EXE_ROW(fn::scene::WeakHandle_Delete), "auto_scene", "WeakHandle_Delete", GAME_MEMBER(WeakHandle_Delete)},
-    {EXE_ROW(fn::render::startLinked), "auto_scene", "WeakOwner_Construct", GAME_MEMBER(WeakOwner_Construct)},
     {EXE_ROW(fn::scene::EntityRegistry_DeletePendingInitLock), "auto_scene", "EntityRegistry_DeletePendingInitLock", GAME_MEMBER(EntityRegistry_DeletePendingInitLock)},
     {EXE_ROW(fn::scene::CG_scalar_deleting_dtor_925740), "auto_scene", "CG_scalar_deleting_dtor_925740", GAME_MEMBER(CG_scalar_deleting_dtor_925740)},
     {EXE_ROW(fn::gun::cancelRemoval), "auto_scene", "MissionEntity_CancelPendingDestroy", GAME_MEMBER(MissionEntity_CancelPendingDestroy)},
@@ -232,7 +202,6 @@ x32::Rep rows[] = {
 extern "C" const x32::Fn k3a_00925180 = GAME_MEMBER(EntityRegistryFindByName); extern "C" void k3_00925180(x32::Cpu& c) { k3a_00925180(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009251F0 = GAME_MEMBER(SceneNode_FindByQualifiedName); extern "C" void k3_009251F0(x32::Cpu& c) { k3a_009251F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_009253A0 = GAME_REGISTERS(ThinkRecordPlacementCopy); extern "C" void k3_009253A0(x32::Cpu& c) { k3a_009253A0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00925490 = GAME_MEMBER(WeakOwner_Construct); extern "C" void k3_00925490(x32::Cpu& c) { k3a_00925490(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00925A90 = GAME_MEMBER(EntityRegistry_FindEntityByName); extern "C" void k3_00925A90(x32::Cpu& c) { k3a_00925A90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00925BD0 = GAME_MEMBER(HitRecordListClear); extern "C" void k3_00925BD0(x32::Cpu& c) { k3a_00925BD0(c); }   // K3 direct target
 const bool installed = install(rows);

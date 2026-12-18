@@ -188,24 +188,6 @@ bool ClassIdIsLandFamily(BSP* self) {
     return true;
 }
 
-// 925540
-void WeakOwner_Destroy(WeakOwner* self) {
-    self->field_0 = kTable_WeakOwner;
-    auto* mutex = exe::WeakOwner_GetMutex(self);
-    auto* child_4 = mutex->field_4.get();
-    if (child_4) {
-        call(imported(kImport_EnterCriticalSection), 0, {child_4});
-        ++child_4->field_18;
-    }
-    auto* child_8 = self->field_8.get();
-    child_8->field_8 = 0;
-    letGo(child_8);
-    if (child_4) {
-        --child_4->field_18;
-        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
-    }
-    exe::RefCounted_DestroyBase(self);
-}
 
 // AF3E10
 void ParticleResource_SetUnderWater(ParticleResource* self, s32 value) {
@@ -229,13 +211,11 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::ocean::function_875070), "auto_ocean", "function_875070", GAME_MEMBER(function_875070)},
     {EXE_ROW(fn::ocean::BSP_Landscape_ApplyOceanWaveDamp), "auto_ocean", "Landscape_ApplyOceanWaveDamp", GAME_MEMBER(Landscape_ApplyOceanWaveDamp)},
     {EXE_ROW(fn::ocean::ClassIdIsLandFamily), "auto_ocean", "ClassIdIsLandFamily", GAME_MEMBER(ClassIdIsLandFamily)},
-    {EXE_ROW(fn::render::endLinked), "auto_ocean", "WeakOwner_Destroy", GAME_MEMBER(WeakOwner_Destroy)},
     {EXE_ROW(fn::files::ParticleResource_SetUnderWater_00AF3E10), "auto_ocean", "ParticleResource_SetUnderWater", GAME_MEMBER(ParticleResource_SetUnderWater)},
     {EXE_ROW(fn::ocean::fn_B0D0F0), "auto_ocean", "function_B0D0F0", GAME_MEMBER(function_B0D0F0)},
     {EXE_ROW(fn::ocean::fn_B0D1C0), "auto_ocean", "function_B0D1C0", GAME_MEMBER(function_B0D1C0)},
 };
 extern "C" const x32::Fn k3a_00882420 = GAME_MEMBER(Landscape_ApplyOceanWaveDamp); extern "C" void k3_00882420(x32::Cpu& c) { k3a_00882420(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00925540 = GAME_MEMBER(WeakOwner_Destroy); extern "C" void k3_00925540(x32::Cpu& c) { k3a_00925540(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0D0F0 = GAME_MEMBER(function_B0D0F0); extern "C" void k3_00B0D0F0(x32::Cpu& c) { k3a_00B0D0F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00AF3E10 = GAME_MEMBER(ParticleResource_SetUnderWater); extern "C" void k3_00AF3E10(x32::Cpu& c) { k3a_00AF3E10(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B0D1C0 = GAME_MEMBER(function_B0D1C0); extern "C" void k3_00B0D1C0(x32::Cpu& c) { k3a_00B0D1C0(c); }   // K3 direct target

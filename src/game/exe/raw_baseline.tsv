@@ -7,7 +7,6 @@
 40	src/game/ai/ai/a3_tasks/ports_list.inc
 1	src/game/ai/ai/a4_s2/hook/a4s2_core_pc.h
 29	src/game/ai/ai/game_calls.h
-266	src/game/ai/ai/planner/ports_ai_b16.h
 1	src/game/ai/ai/planner/ports_ai_b17.h
 3	src/game/ai/ai/planner/ports_ai_b8.h
 2	src/game/ai/ai/planner/ports_ai_b9.h
@@ -255,14 +254,9 @@
 5	src/game/features/last3.cpp
 2	src/game/features/last3_flight.h
 1	src/game/features/last3_flight_rows.inc
-3	src/game/features/last3_vanilla.inc
 5	src/game/features/last46.cpp
-12	src/game/features/last46_g1_rows.inc
 6	src/game/features/last46_g3.h
-4	src/game/features/last46_g3_rows.inc
 2	src/game/features/last46_g4.h
-7	src/game/features/last46_g4_rows.inc
-25	src/game/features/last46_vanilla.inc
 1691	src/game/features/lift/x32/camera_00.cpp
 2279	src/game/features/lift/x32/camera_01.cpp
 1797	src/game/features/lift/x32/camera_02.cpp
@@ -271,16 +265,13 @@
 1998	src/game/features/lift/x32/camera_05.cpp
 105	src/game/features/lift/x32/camera_06.cpp
 1	src/game/features/lift_lab.cpp
-110	src/game/features/lift_lab_b8.inc
 7	src/game/features/livein_bad.inc
-23	src/game/features/lua51.h
 129	src/game/features/phy_game32.cpp
 2	src/game/features/plane_law.h
 9	src/game/features/ret_bad.inc
 6	src/game/features/ship_law.h
 2	src/game/features/src/phy_port6_b81f980.h
 11	src/game/features/subai.cpp
-229	src/game/features/weapon_hooks.inc
 3578	src/game/features/x32/lift/phy_00.cpp
 1924	src/game/features/x32/lift/phy_01.cpp
 1734	src/game/features/x32/lift/phy_02.cpp
@@ -414,7 +405,6 @@
 16	src/game/physics/physics_calls.h
 1	src/game/physics/physics_port/include/phy_env.h
 128	src/game/physics/physics_port/src/phy_dispatch.h
-71	src/game/physics/physics_port/src/phy_port6_b81f980.h
 2	src/game/physics/register_physics_port.inc
 3	src/game/physics/trace.cpp
 254	src/game/planes/planes_calls.h
@@ -570,7 +560,6 @@
 28	src/game/weapons/guns/guns_calls.h
 1	src/game/weapons/guns/src/guns_game32.cpp
 1	src/game/weapons/guns/turrets.cpp
-7	src/game/weapons/module_keep.inc
 52	src/game/weapons/racks/launch.cpp
 40	src/game/weapons/racks/racks_types.h
 1	src/game/weapons/register_dmgq.inc
