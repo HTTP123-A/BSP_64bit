@@ -7,13 +7,13 @@
 
 namespace vfsa {
 
-constexpr u32 kStrCtor = 0x41E870;        // BSP_NativeString_Assign = construct from C string (zeroes first) ret 4
-constexpr u32 kStrConcat = 0x4261A0;      // BSP_NativeString_Concat thiscall(this, out, rhs) ret 8 -> out = this+rhs
-constexpr u32 kStrDestroy = 0x41DD20;     // BSP_NativeString_DestroyStorage thiscall(s) ret
-constexpr u32 kIatCreateFileA = 0xCE2260, kIatGetLastError = 0xCE2258, kIatCreateDirectoryA = 0xCE227C,
-              kIatGetFileSizeEx = 0xCE2174;
-constexpr u32 kEmptyStr = 0x109DC40;      // "" used when NativeString ptr == 0 (PhysicalStream)
-constexpr u32 kEmptyStr2 = 0x109DB6C;     // "" (FileStore)
+constexpr u32 kStrCtor = ::game::exe::fn::other::BSP_NativeString_Assign;        // BSP_NativeString_Assign = construct from C string (zeroes first) ret 4
+constexpr u32 kStrConcat = ::game::exe::fn::other::BSP_NativeString_Concat;      // BSP_NativeString_Concat thiscall(this, out, rhs) ret 8 -> out = this+rhs
+constexpr u32 kStrDestroy = ::game::exe::fn::other::BSP_NativeString_DestroyStorage;     // BSP_NativeString_DestroyStorage thiscall(s) ret
+constexpr u32 kIatCreateFileA = ::game::exe::var::imports::createFile, kIatGetLastError = ::game::exe::var::import::kernel32_GetLastError, kIatCreateDirectoryA = ::game::exe::var::imports::createDirectory,
+              kIatGetFileSizeEx = ::game::exe::var::imports::fileSize;
+constexpr u32 kEmptyStr = ::game::exe::var::data::data_109DC40;      // "" used when NativeString ptr == 0 (PhysicalStream)
+constexpr u32 kEmptyStr2 = ::game::exe::var::data::data_109DB6C;     // "" (FileStore)
 
 // inline string literal construct (exe: Resize(s, n, 1); if (ptr) memcpy(ptr, lit, len + 1)); caller zeroed s.
 template <class E>
@@ -41,10 +41,10 @@ void explosion_load_84fce0(E& e, u32 s) {
     if (e.r8(s + 0x1C)) return;
     const u32 m = e.local_mark();
     u32 name = e.r32(s + 0x14);
-    if (!name) name = 0xF87548;
+    if (!name) name = ::game::exe::var::data::data_F87548;
     const u32 str = e.local(8);
     call_v(e, kStrCtor, str, {name});
-    const u32 res = call_i(e, 0x7188A0, str, {});
+    const u32 res = call_i(e, ::game::exe::fn::effect::load, str, {});
     e.w32(s + 0x18, res);
     str_free(e, str);
     // MSVC std::string (0x1C): +4 buf[16] / ptr, +14h size, +18h capacity
@@ -52,16 +52,16 @@ void explosion_load_84fce0(E& e, u32 s) {
     e.w32(ss + 0x18, 0xF);
     e.w32(ss + 0x14, 0);
     e.w8(ss + 4, 0);
-    call_v(e, 0x408720, ss, {0xD05A18, 9});
-    const u32 grp = call_i(e, 0x718870, e.r32(s + 0x18), {ss, 0});
+    call_v(e, ::game::exe::fn::other::BSP_CharacterString_AssignCounted, ss, {::game::exe::var::text::explosion, 9});
+    const u32 grp = call_i(e, ::game::exe::fn::files::BSP_GameResource_LookupNamedPointGroup, e.r32(s + 0x18), {ss, 0});
     if (e.r32(ss + 0x18) >= 0x10) call_v(e, kFree, 0, {e.r32(ss + 4)});
     e.w32(ss + 0x18, 0xF);
     e.w32(ss + 0x14, 0);
     e.w8(ss + 4, 0);
-    u32 v = 0xF87574;
+    u32 v = ::game::exe::var::nowhere;
     if (grp) {
         const u32 tmp = e.local(0xC);
-        v = call_i(e, 0x484270, grp, {tmp, 0});
+        v = call_i(e, ::game::exe::fn::other::STL_inst_00484270, grp, {tmp, 0});
     }
     e.w32(s + 0x2C, x87copy(e.r32(v)));
     e.w32(s + 0x30, x87copy(e.r32(v + 4)));
@@ -95,7 +95,7 @@ void physstream_open_bf52a0(E& e, u32 s, u32 path, u32 flags) {
     e.w32(s + 8, h);
     if (h == 0xFFFFFFFFu) {
         const u32 err = iat_call(e, kIatGetLastError, {});
-        call_v(e, kLogPrintf, 0, {0xD69224, err, cpath()});
+        call_v(e, kLogPrintf, 0, {::game::exe::var::text::Error_code_d_s, err, cpath()});
         if (err == 3 && access == 0x40000000u) {
             u32 pos = err;
             const u32 sub = e.local(8);
@@ -106,7 +106,7 @@ void physstream_open_bf52a0(E& e, u32 s, u32 path, u32 flags) {
                 if ((i32)pos < 0) off = 0;
                 else if (pos > e.r32(path)) break;
                 else off = pos;
-                const u32 f = call_i(e, 0xBF9440, 0, {p + off, 0xCE7894});
+                const u32 f = call_i(e, ::game::exe::fn::other::strstr, 0, {p + off, ::game::exe::var::rdata::rdata_CE7894});
                 if (!f) break;
                 const u32 idx = f - e.r32(path + 4);
                 if (idx == 0xFFFFFFFFu) break;
@@ -128,7 +128,7 @@ void physstream_open_bf52a0(E& e, u32 s, u32 path, u32 flags) {
                 }
                 u32 q = e.r32(sub + 4);
                 if (!q) q = kEmptyStr;
-                call_v(e, kLogPrintf, 0, {0xD69224, err2, q});
+                call_v(e, kLogPrintf, 0, {::game::exe::var::text::Error_code_d_s, err2, q});
                 call_v(e, kStrDestroy, sub, {});
                 break;
             }
@@ -136,7 +136,7 @@ void physstream_open_bf52a0(E& e, u32 s, u32 path, u32 flags) {
             e.w32(s + 8, h);
             if (h == 0xFFFFFFFFu) {
                 const u32 err3 = iat_call(e, kIatGetLastError, {});
-                call_v(e, kLogPrintf, 0, {0xD69224, err3, cpath()});
+                call_v(e, kLogPrintf, 0, {::game::exe::var::text::Error_code_d_s, err3, cpath()});
             }
         }
     }
@@ -163,7 +163,7 @@ void vfs_resolve_cb_bdbc70(E& e, u32 s, u32 mount, u32 name) {
         e.w32(t + 4, 0);
         const u32 pv = e.r32(mount + 8);
         e.w8(s + 4, (u8)call_i(e, vfn(e, pv, 0x24), pv, {name, t}));
-        call_v(e, kStrCtor, sep, {0xCE7898});
+        call_v(e, kStrCtor, sep, {::game::exe::var::rdata::rdata_CE7898});
         const u32 r1 = call_i(e, kStrConcat, mount, {c1, sep});
         const u32 r2 = call_i(e, kStrConcat, r1, {c2, t});
         str_copy(e, s + 8, r2);
@@ -187,7 +187,7 @@ u32 vfs_try_candidate_bdc680(E& e, u32 s, u32 name, u32 a, u32 b) {
     str_copy(e, cand, name);
     e.w32(dot, 0);
     e.w32(dot + 4, 0);
-    str_lit(e, dot, 0xCE3A70, 1);
+    str_lit(e, dot, ::game::exe::var::strings::dot, 1);
     const u32 r1 = call_i(e, kStrConcat, a, {c, dot});
     const u32 r2 = call_i(e, kStrConcat, r1, {d, b});
     const u32 n = e.r32(r2);
@@ -213,63 +213,63 @@ u32 vfs_try_candidate_bdc680(E& e, u32 s, u32 name, u32 a, u32 b) {
 template <class E>
 u32 filestore_request_be7cd0(E& e, u32 s, u32 name, u32 cookie_slot) {
     const u32 m = e.local_mark();
-    call_v(e, kLogPrintf, 0, {0xD68B40});
+    call_v(e, kLogPrintf, 0, {::game::exe::var::text::cFileStore_RequestFile_entry});
     const u32 n = e.local(8);
-    e.call(0xBEE780, n, nullptr, 0, RET_VOID, name);
-    const u32 vfs = e.r32(0x109CEEC);
-    const u32 ok = call_i(e, 0xBDF4C0, vfs, {n}) & 0xFF;
-    call_v(e, kLogPrintf, 0, {0xD68B10});
+    e.call(::game::exe::fn::files::BSP_NativeResourcePath_CopyConstructNormalized, n, nullptr, 0, RET_VOID, name);
+    const u32 vfs = e.r32(::game::exe::var::mission::fileSystem);
+    const u32 ok = call_i(e, ::game::exe::fn::effects::resolveName, vfs, {n}) & 0xFF;
+    call_v(e, kLogPrintf, 0, {::game::exe::var::text::cFileStore_RequestFile_after_getfileloca});
     auto cname = [&]() { const u32 p = e.r32(name + 4); return p ? p : kEmptyStr2; };
     u32 ret = 0;
     if (!ok) {
-        call_v(e, kLogPrintf, 0, {0xD68ADC, cname()});
+        call_v(e, kLogPrintf, 0, {::game::exe::var::text::ERROR_cFileStore_RequestFile_file_s_not, cname()});
         str_free(e, n);
         e.local_release(m);
         return 0;
     }
     const u32 it = e.local(8);
     const u32 open = s + 0x14;
-    const u32 r = call_i(e, 0xBE5E90, open, {it, n});
+    const u32 r = call_i(e, ::game::exe::fn::files::BSP_FileStore_FindNativeOpenName, open, {it, n});
     {
         const u32 c = e.r32(r), node = e.r32(r + 4), head = e.r32(open + 4);
         if (c == 0 || c != open) invalid_param(e);
         if (node != head) {
             u32 p = e.r32(n + 4);
             if (!p) p = kEmptyStr2;
-            call_v(e, kLogPrintf, 0, {0xD68A98, p});
+            call_v(e, kLogPrintf, 0, {::game::exe::var::text::WARNING_cFileStore_RequestFile_File_s_al, p});
             str_free(e, n);
             e.local_release(m);
             return 1;
         }
     }
     const u32 pend = s + 0x20;
-    call_i(e, 0xBE5F00, pend, {it, n});
+    call_i(e, ::game::exe::fn::files::BSP_FindNativeFileStorePendingName, pend, {it, n});
     {
         const u32 c = e.r32(it), head = e.r32(pend + 4);
         if (c == 0 || c != pend) invalid_param(e);
         if (e.r32(it + 4) != head) {
             u32 p = e.r32(n + 4);
             if (!p) p = kEmptyStr2;
-            call_v(e, kLogPrintf, 0, {0xD68A54, p});
+            call_v(e, kLogPrintf, 0, {::game::exe::var::text::WARNING_cFileStore_RequestFile_File_s_al_D68A54, p});
             str_free(e, n);
             e.local_release(m);
             return 1;
         }
     }
     const u32 cp = e.local(0xC), tmp = e.local(0xC), ins = e.local(8);
-    const u32 pr = call_i(e, 0xBE6120, tmp, {n, cookie_slot});
-    call_i(e, 0xBE62E0, cp, {pr});
-    call_i(e, 0xBE7460, pend, {ins, cp});
+    const u32 pr = call_i(e, ::game::exe::fn::scene::ConstructNativeFileStorePendingPair, tmp, {n, cookie_slot});
+    call_i(e, ::game::exe::fn::ships::CopyNativeFileStorePendingPair, cp, {pr});
+    call_i(e, ::game::exe::fn::files::BSP_InsertNativeFileStorePendingPair, pend, {ins, cp});
     str_free(e, cp);
     str_free(e, tmp);
-    const u32 vfs2 = e.r32(0x109CEEC);
-    if (call_i(e, 0xBDDA10, vfs2, {n, name, 0xBE7B20, 2}) & 0xFF) {
+    const u32 vfs2 = e.r32(::game::exe::var::mission::fileSystem);
+    if (call_i(e, ::game::exe::fn::scene::VFS_OpenFileOverlapped, vfs2, {n, name, ::game::exe::fn::scene::FileStore_CompletePendingRequestAdapter, 2}) & 0xFF) {
         str_free(e, n);
         ret = 1;
     } else {
-        call_v(e, kLogPrintf, 0, {0xD68A14, cname()});
-        call_i(e, 0xBE79C0, pend, {n});
-        call_v(e, 0xBD9E30, e.r32(0x109CEEC), {0xFFFFFFFFu});
+        call_v(e, kLogPrintf, 0, {::game::exe::var::text::ERROR_cFileStore_RequestFile_Overlapped, cname()});
+        call_i(e, ::game::exe::fn::scene::EraseNativeFileStorePendingName, pend, {n});
+        call_v(e, ::game::exe::fn::scene::NotifyNativeVfsRequestFailure, e.r32(::game::exe::var::mission::fileSystem), {0xFFFFFFFFu});
         str_free(e, n);
         ret = 0;
     }
@@ -285,50 +285,50 @@ u32 filestore_request_be7cd0(E& e, u32 s, u32 name, u32 cookie_slot) {
 // argslot: address of the exe's tok argument slot (ReadInt writes its int there); harness/game pass a local.
 template <class E>
 void scene_read_header_469bf0(E& e, u32 tok, u32 rec, u32 flag, u32 bag0, u32 argslot) {
-    auto cmpi = [&](u32 a, u32 b) { return e.call(0x438E10, a, nullptr, 0, RET_EAX, b).eax; };
-    call_v(e, 0x8D9930, tok, {0xCE4D38});
+    auto cmpi = [&](u32 a, u32 b) { return e.call(::game::exe::fn::cString::compareInsensitive, a, nullptr, 0, RET_EAX, b).eax; };
+    call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE4D38});
     for (;;) {
-        call_i(e, 0x8D8A70, tok, {});
+        call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {});
         if (e.r8(tok + 0x80A)) break;
         if (e.r8(tok + 5) == 0 && e.r8(tok + 4) == 0) break;
-        if (cmpi(call_i(e, 0x8D8A70, tok, {}), 0xCE4CD4) == 0) break;
-        const u32 t = call_i(e, 0x8D9980, tok, {});
-        if (cmpi(t, 0xCE569C) == 0) {
-            call_i(e, 0x8D9AD0, tok, {argslot});
-            call_v(e, 0x8D9930, tok, {0xCE5698});
+        if (cmpi(call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {}), ::game::exe::var::rdata::rdata_CE4CD4) == 0) break;
+        const u32 t = call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadToken, tok, {});
+        if (cmpi(t, ::game::exe::var::text::NextUID) == 0) {
+            call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadInt, tok, {argslot});
+            call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE5698});
             continue;
         }
         u32 bag = 0;
-        if (cmpi(t, 0xCE568C) == 0) {
-            cmpi(call_i(e, 0x8D8A70, tok, {}), 0xCE4D38);
+        if (cmpi(t, ::game::exe::var::text::properties) == 0) {
+            cmpi(call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {}), ::game::exe::var::rdata::rdata_CE4D38);
             const u32 p = call_i(e, kNew, 0, {0x114});
-            if (p) bag = call_i(e, 0x8F41A0, p, {0});
-            call_v(e, 0x8F5A00, bag, {tok, 1, 0});
-            const u32 v = call_i(e, 0x469B60, e.r32(0xE18678), {0xCE567C});
-            call_v(e, 0x8F54F0, bag, {v, 1});
+            if (p) bag = call_i(e, ::game::exe::fn::bag::make, p, {0});
+            call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_Parse, bag, {tok, 1, 0});
+            const u32 v = call_i(e, ::game::exe::fn::other::BSP_SceneDatabase_LookupNameTableValue, e.r32(::game::exe::var::data::data_E18678), {::game::exe::var::text::SceneRootProps});
+            call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_MergeFrom, bag, {v, 1});
             if (rec) {
-                call_v(e, 0x8F23E0, bag, {bag0});
+                call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_AssignExistingFrom, bag, {bag0});
                 const u32 fa[1] = {flag};
-                e.call(0x4F1D70, bag, fa, 1, RET_VOID, rec);
-                if ((u8)flag) call_v(e, 0x4ED910, rec, {});
+                e.call(::game::exe::fn::scene::SceneRecord_ApplyHeaderProperties, bag, fa, 1, RET_VOID, rec);
+                if ((u8)flag) call_v(e, ::game::exe::fn::render::SceneFile_ApplyTerrainTextureHeader, rec, {});
             }
-        } else if (cmpi(t, 0xCE5670) == 0) {
-            cmpi(call_i(e, 0x8D8A70, tok, {}), 0xCE4D38);
+        } else if (cmpi(t, ::game::exe::var::text::precache) == 0) {
+            cmpi(call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_PeekToken, tok, {}), ::game::exe::var::rdata::rdata_CE4D38);
             if (rec) e.w8(rec + 0x905, 1);
             const u32 p = call_i(e, kNew, 0, {0x114});
-            if (p) bag = call_i(e, 0x8F41A0, p, {0});
-            call_v(e, 0x8F5A00, bag, {tok, 1, 0});
+            if (p) bag = call_i(e, ::game::exe::fn::bag::make, p, {0});
+            call_v(e, ::game::exe::fn::other::BSP_ScenePropertyBag_Parse, bag, {tok, 1, 0});
         } else {
-            if (cmpi(t, 0xCE5664) == 0) {
-                const u32 v = call_i(e, 0x8D9AD0, tok, {argslot});
+            if (cmpi(t, ::game::exe::var::text::uniqueID) == 0) {
+                const u32 v = call_i(e, ::game::exe::fn::other::BSP_SceneTokenizer_ReadInt, tok, {argslot});
                 e.w32(rec + 0x1098, v);
-                call_v(e, 0x8D9930, tok, {0xCE5698});
+                call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE5698});
             }
             continue;
         }
         if (bag) call_v(e, vfn(e, bag, 0), bag, {1});
     }
-    call_v(e, 0x8D9930, tok, {0xCE4CD4});
+    call_v(e, ::game::exe::fn::other::BSP_SceneTokenizer_ExpectToken, tok, {::game::exe::var::rdata::rdata_CE4CD4});
 }
 
 // ================================================================== round 2, small functions
@@ -342,7 +342,7 @@ u32 vfs_inc_block_bd9fa0(E& e, u32 s) {
 // 00BD4FE0 ArchiveReaderRef_Open(out, a1, a2) ret 0Ch: ArchiveReaderRef_Construct(ECX out, this, a1, a2); EAX = out.
 template <class E>
 u32 archive_ref_open_bd4fe0(E& e, u32 s, u32 out, u32 a1, u32 a2) {
-    call_v(e, 0xBD4EB0, out, {s, a1, a2});
+    call_v(e, ::game::exe::fn::files::BSP_ArchiveReaderRef_Construct, out, {s, a1, a2});
     return out;
 }
 // 00B89FE0 Resource_CreateInstance / 0071AED0 GameResource_CreateInstanceOwner() ret: p = new(size);
@@ -369,9 +369,9 @@ u32 physstream_read_bf5030(E& e, u32 s, u32 buf, u32 n, u32 got) {
     const u32 m = e.local_mark();
     const u32 k = e.local(4);
     e.w32(k, 0);
-    if (iat_call(e, 0xCE2208, {e.r32(s + 8), buf, n, k, 0}) == 0) {
-        const u32 vfs = e.r32(0x109CEEC);
-        call_v(e, 0xBD9E30, vfs, {e.r32(vfs + 0x18)});
+    if (iat_call(e, ::game::exe::var::imports::readFile, {e.r32(s + 8), buf, n, k, 0}) == 0) {
+        const u32 vfs = e.r32(::game::exe::var::mission::fileSystem);
+        call_v(e, ::game::exe::fn::scene::NotifyNativeVfsRequestFailure, vfs, {e.r32(vfs + 0x18)});
     }
     const u32 kv = e.r32(k);
     const u32 lo = e.r32(s + 0x10);
@@ -386,11 +386,11 @@ u32 physstream_read_bf5030(E& e, u32 s, u32 buf, u32 n, u32 got) {
 template <class E>
 u32 physstream_delete_bf5090(E& e, u32 s, u32 flags) {
     const u32 h = e.r32(s + 8);
-    e.w32(s, 0xD691B0);
-    iat_call(e, 0xCE225C, {h});
+    e.w32(s, ::game::exe::var::rdata::rdata_D691B0);
+    iat_call(e, ::game::exe::var::imports::closeHandle, {h});
     e.w32(s + 8, 0xFFFFFFFFu);
-    e.w32(s, 0xD5C104);
-    call_v(e, 0xBD30F0, s, {});
+    e.w32(s, ::game::exe::vtable::CountedObject);
+    call_v(e, ::game::exe::fn::counted::end, s, {});
     if (flags & 1) call_v(e, kFree, 0, {s});
     return s;
 }
@@ -414,7 +414,7 @@ u32 zonedesc_destruct_717e00(E& e, u32 s) {
     e.w32(s + 0x30, 0xF);
     e.w32(s + 0x2C, 0);
     e.w8(s + 0x1C, 0);
-    return call_i(e, 0xB86890, s, {});
+    return call_i(e, ::game::exe::fn::physics::endResource, s, {});
 }
 // 00BB6E60 STL_MpakFileVector_Destroy(): begin -> MpakFileRange_Destroy(ECX begin, EDX end, this, this) (exe pushes
 // the saved-ECX slot = this), free(begin); begin = end = cap = 0.
@@ -423,7 +423,7 @@ void mpak_vec_destroy_bb6e60(E& e, u32 s) {
     const u32 b = e.r32(s + 4);
     if (b) {
         const u32 a[2] = {s, s};
-        e.call(0xBB6220, b, a, 2, RET_VOID, e.r32(s + 8));
+        e.call(::game::exe::fn::files::STL_MpakFileRange_Destroy_00bb6220, b, a, 2, RET_VOID, e.r32(s + 8));
         call_v(e, kFree, 0, {e.r32(s + 4)});
     }
     e.w32(s + 4, 0);
@@ -434,16 +434,16 @@ void mpak_vec_destroy_bb6e60(E& e, u32 s) {
 // {3, this+84h}) (two 8-byte structs by value, callee pops 10h); EAX passes through.
 template <class E>
 u32 hitwarning_load_977000(E& e, u32 s, u32 ar) {
-    call_v(e, 0x976C60, s, {ar});
-    return call_i(e, vfn(e, ar, 0x10), ar, {0, 0xD1AFD4, 3, s + 0x84});
+    call_v(e, ::game::exe::fn::files::BSP_EntityWarning_LoadArchive, s, {ar});
+    return call_i(e, vfn(e, ar, 0x10), ar, {0, ::game::exe::var::text::areaexclusion, 3, s + 0x84});
 }
 // 00BE1D80 VfsSearchGroupList_PushFront(v) ret 4: head = [this+4]; first = [head];
 // n = BuyNode(this, first, [first+4], v); BDED80(this, 1); [first+4] = n; [[n+4]] = n; EAX = [n+4].
 template <class E>
 u32 search_list_push_front_be1d80(E& e, u32 s, u32 v) {
     const u32 first = e.r32(e.r32(s + 4));
-    const u32 n = call_i(e, 0xBE1A20, s, {first, e.r32(first + 4), v});
-    call_v(e, 0xBDED80, s, {1});
+    const u32 n = call_i(e, ::game::exe::fn::files::BSP_VfsSearchGroupList_BuyNode, s, {first, e.r32(first + 4), v});
+    call_v(e, ::game::exe::fn::other::fn_BDED80, s, {1});
     e.w32(first + 4, n);
     const u32 pv = e.r32(n + 4);
     e.w32(pv, n);
@@ -453,16 +453,16 @@ u32 search_list_push_front_be1d80(E& e, u32 s, u32 v) {
 // p ? Group_Construct(ECX p, a) : 0.
 template <class E>
 u32 create_group_b86780(E& e, u32 a) {
-    const u32 p = call_i(e, 0xB8F450, 0x188, {});
+    const u32 p = call_i(e, ::game::exe::fn::other::BSP_GroupPool_AllocateStaticRawSlot, 0x188, {});
     if (!p) return 0;
-    return call_i(e, 0xB8F5E0, p, {a});
+    return call_i(e, ::game::exe::fn::other::BSP_Group_Construct, p, {a});
 }
 // 0071ABB0 ResourceItemAux_Construct() ret: base ctor, vt CFD8FC, 2 empty std::string (+8, +28h), +24h = -1,
 // +48h..+50h = 0; EAX = this.
 template <class E>
 u32 item_aux_construct_71abb0(E& e, u32 s) {
-    call_v(e, 0xB868B0, s, {});
-    e.w32(s, 0xCFD8FC);
+    call_v(e, ::game::exe::fn::physics::startResource, s, {});
+    e.w32(s, ::game::exe::var::rdata::rdata_CFD8FC);
     e.w32(s + 0x20, 0xF);
     e.w32(s + 0x1C, 0);
     e.w8(s + 0xC, 0);
@@ -489,15 +489,15 @@ u32 nametree_insert_b7ff80(E& e, u32 s, u32 out, u32 addleft, u32 where, u32 val
         e.w32(str + 0x18, 0xF);
         e.w32(str + 0x14, 0);
         e.w8(str + 4, 0);
-        call_v(e, 0x408720, str, {0xCE47BC, 0x13});
-        call_v(e, 0x411700, ex, {str});
-        e.w32(ex, 0xD69260);
-        call_v(e, 0xBF6885, 0, {ex, 0xD83F98});   // _CxxThrowException: does not return in the game
+        call_v(e, ::game::exe::fn::other::BSP_CharacterString_AssignCounted, str, {::game::exe::var::text::map_set_T_too_long, 0x13});
+        call_v(e, ::game::exe::fn::other::BSP_NativeLegacyLogicError_Construct, ex, {str});
+        e.w32(ex, ::game::exe::var::rdata::rdata_D69260);
+        call_v(e, ::game::exe::fn::other::fn_BF6885, 0, {ex, ::game::exe::var::rdata::rdata_D83F98});   // _CxxThrowException: does not return in the game
         e.local_release(m);
         return 0;
     }
     u32 head = e.r32(s + 4);
-    const u32 nn = call_i(e, 0xB7F6A0, s, {head, where, head, val, 0});
+    const u32 nn = call_i(e, ::game::exe::fn::scene::ResourceNameTree_AllocateNode, s, {head, where, head, val, 0});
     head = e.r32(s + 4);
     e.w32(s + 8, e.r32(s + 8) + 1);
     if (where == head) {
@@ -527,11 +527,11 @@ u32 nametree_insert_b7ff80(E& e, u32 s, u32 out, u32 addleft, u32 where, u32 val
             } else {
                 if (x == e.r32(p + 8)) {
                     x = p;
-                    call_v(e, 0xB7D5F0, s, {x});
+                    call_v(e, ::game::exe::fn::files::BSP_RotateNativeResourceCacheLeft, s, {x});
                 }
                 e.w8(e.r32(x + 4) + 0x18, 1);
                 e.w8(e.r32(e.r32(x + 4) + 4) + 0x18, 0);
-                call_v(e, 0xB7CBD0, s, {e.r32(e.r32(x + 4) + 4)});
+                call_v(e, ::game::exe::fn::files::BSP_RotateNativeResourceCacheRight, s, {e.r32(e.r32(x + 4) + 4)});
             }
         } else {
             const u32 y = e.r32(g);
@@ -543,7 +543,7 @@ u32 nametree_insert_b7ff80(E& e, u32 s, u32 out, u32 addleft, u32 where, u32 val
             } else {
                 if (x == e.r32(p)) {
                     x = p;
-                    call_v(e, 0xB7CBD0, s, {x});
+                    call_v(e, ::game::exe::fn::files::BSP_RotateNativeResourceCacheRight, s, {x});
                 }
                 e.w8(e.r32(x + 4) + 0x18, 1);
                 e.w8(e.r32(e.r32(x + 4) + 4) + 0x18, 0);
@@ -592,7 +592,7 @@ void sound_update_levels_a86150(E& e, u32 s, u32 dt) {
     const u32 m = e.local_mark();
     const u32 A = e.local(0x400);        // A1 = A, A2 = A + 100h, A3 = A + 200h, slack A + 300h .. A + 400h
     const u32 Z = e.local(0x100);
-    u32 sys = e.r32(0xF8BBD8);
+    u32 sys = e.r32(::game::exe::var::mission::sounds);
     const float gain = e.r8(sys + 0x50) ? 0.0f : st<R>(x87_mul((R)fbits(x87copy(e.r32(sys + 0x6C))), (R)fbits(x87copy(e.r32(sys + 0x4C)))));
     for (u32 i = 0; i < 0x300; i += 4) e.w32(A + i, 0);   // order of the 3 rep stosd: A2, A1, A3 (no overlap)
     auto put = [&](u32 arr, u32 idx, u32 bits) {
@@ -605,13 +605,13 @@ void sound_update_levels_a86150(E& e, u32 s, u32 dt) {
         u32 t = e.r32(e.r32(s + 0x3C) + 8) + 8;
         const u32 dtb = x87copy(dt);
         do {
-            call_i(e, 0xA85B50, row, {dtb});
+            call_i(e, ::game::exe::fn::files::BSP_SoundStream_AdvanceRow, row, {dtb});
             const u32 type = e.r32(t + 8);
             const u32 idx = e.r32(t + 4);
             const i32 cnt = (i32)e.r32(t);
             if (vfsa_diag) {
                 const u32 need = type == 1 ? 1u : type == 2 ? 2u : (cnt > 0 ? (u32)cnt : 0u);
-                if (need && (idx > 64 || need > 64 - idx)) diag_log(e, 0xA86150, t, idx, need, 0, 4);
+                if (need && (idx > 64 || need > 64 - idx)) diag_log(e, ::game::exe::fn::files::BSP_SoundStream_UpdateLevels, t, idx, need, 0, 4);
             }
             if (type == 1 || type == 2) {
                 const u32 res = e.r32(s + 0x3C);
@@ -653,7 +653,7 @@ void sound_update_levels_a86150(E& e, u32 s, u32 dt) {
             row += 12;
             t += 0x14;
         } while (row != end);
-        sys = e.r32(0xF8BBD8);
+        sys = e.r32(::game::exe::var::mission::sounds);
     }
     if (e.r32(s + 0x20) != 2 || e.r32(s + 0x44) == 0) { e.local_release(m); return; }
     const u32 mode = call_i(e, vfn(e, sys, 8), sys, {});
@@ -692,8 +692,8 @@ void dialog_update_a789c0(E& e, u32 s, u32 dt) {
     const u32 name = e.local(8);
     const u32 dtq = x87copy(dt);
     const float v = st<R>(x87_mul((R)fbits(x87copy(e.r32(s + 0x228))), (R)fbits(x87copy(dt))));
-    call_v(e, 0x42AC60, s + 0x220, {x87copy(e.r32(s + 0x224)), bitsf(v)});
-    for (u32 i = 0; i < 2; ++i) call_v(e, 0xA78820, e.r32(s + 8 + 4 * i), {dtq, x87copy(e.r32(s + 0x220))});
+    call_v(e, ::game::exe::fn::math::stepTowards, s + 0x220, {x87copy(e.r32(s + 0x224)), bitsf(v)});
+    for (u32 i = 0; i < 2; ++i) call_v(e, ::game::exe::fn::other::BSP_LogicalDialog_Update, e.r32(s + 8 + 4 * i), {dtq, x87copy(e.r32(s + 0x220))});
     if (e.r8(s + 0x215)) { e.local_release(m); return; }
     const u32 slot = e.r32(s + 4);
     u32 cidx = 0, cand = 0;
@@ -701,9 +701,9 @@ void dialog_update_a789c0(E& e, u32 s, u32 dt) {
         if (iat_call(e, kIatInterlockedDec, {obj + 4}) == 0) call_v(e, e.r32(e.r32(obj)), obj, {});
     };
     auto log_name = [&](u32 fmt) {
-        const u32 r = call_i(e, 0xA77FF0, e.r32(slot), {name});
+        const u32 r = call_i(e, ::game::exe::fn::files::BSP_SoundStream_CopyName, e.r32(slot), {name});
         u32 p = e.r32(r + 4);
-        if (!p) p = 0xF8BBD0;
+        if (!p) p = ::game::exe::var::data::data_F8BBD0;
         call_v(e, kLogPrintf, 0, {fmt, p});
         str_free(e, name);
     };
@@ -715,12 +715,12 @@ void dialog_update_a789c0(E& e, u32 s, u32 dt) {
         if (st_) {
             if (e.r8(d + 0x4E)) {
                 const u32 a = e.r32(st_ + 0x20);
-                if (a != 0 && a != 3) call_v(e, 0xA85C00, st_, {});
+                if (a != 0 && a != 3) call_v(e, ::game::exe::fn::files::BSP_SoundStream_RequestFade, st_, {});
             }
             if (e.r32(e.r32(e.r32(dp) + 4) + 0x20) == 3) {
                 const u32 cb = e.r32(s + 0x230);
                 if (cb) {
-                    const u32 r = call_i(e, 0xA77FF0, e.r32(e.r32(dp) + 4), {name});
+                    const u32 r = call_i(e, ::game::exe::fn::files::BSP_SoundStream_CopyName, e.r32(e.r32(dp) + 4), {name});
                     call_v(e, cb, r, {});
                     str_free(e, name);
                 }
@@ -746,8 +746,8 @@ void dialog_update_a789c0(E& e, u32 s, u32 dt) {
                 release(cur);
                 e.w32(slot, 0);
             } else {
-                log_name(0xD58F50);
-                call_v(e, 0xA86F40, e.r32(slot), {});
+                log_name(::game::exe::var::text::Stopping_phys_ch_without_logical_ch_s);
+                call_v(e, ::game::exe::fn::files::BSP_SoundStream_RequestStop, e.r32(slot), {});
             }
         }
         e.local_release(m);
@@ -758,16 +758,16 @@ void dialog_update_a789c0(E& e, u32 s, u32 dt) {
         if (ns == 0 || ns == e.r32(slot)) { e.local_release(m); return; }
     }
     if (e.r32(slot)) {
-        log_name(0xD58F30);
-        call_v(e, 0xA85C00, e.r32(slot), {});
+        log_name(::game::exe::var::text::Fade_out_current_physical_ch_s);
+        call_v(e, ::game::exe::fn::files::BSP_SoundStream_RequestFade, e.r32(slot), {});
         const u32 cur = e.r32(slot);
         if (cur) {
             const u32 a = e.r32(cur + 0x20);
             if (a != 0 && a != 3) { e.local_release(m); return; }
         }
     }
-    call_v(e, kLogPrintf, 0, {0xD58F08, cidx, 0});
-    call_v(e, 0xA783F0, cand, {});
+    call_v(e, kLogPrintf, 0, {::game::exe::var::text::Copying_logical_ch_d_to_physical_ch_d, cidx, 0});
+    call_v(e, ::game::exe::fn::sound::LogicalDialog_Start, cand, {});
     const u32 old = e.r32(slot);
     const u32 ns = e.r32(cand + 4);
     if (old != ns) {
@@ -801,7 +801,7 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
     const u32 size = a + le32(H + 8);
     const u32 nfiles = le16(H + 0xC);
     const u32 ndirs = le16(H + 0xE);
-    const u32 buf = call_i(e, 0xBF55BE, 0, {size + 4});
+    const u32 buf = call_i(e, ::game::exe::fn::memory::takeBytes, 0, {size + 4});
     st = e.r32(s + 0x14);
     call_i(e, vfn(e, st, 0x24), st, {buf, size + 4, 0});
     u32 p = buf + 4;
@@ -813,9 +813,9 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
         const u32 flag = e.r8(p + 8) != 0 ? 1u : 0u;
         p += 9;
         e.w32(cur, p);
-        call_i(e, 0xBB5630, cur, {name});
-        call_i(e, 0xBB6870, rec, {name, sz, off, flag});
-        call_v(e, 0xBB7A20, files, {rec});
+        call_i(e, ::game::exe::fn::files::BSP_MpakCursor_ReadString, cur, {name});
+        call_i(e, ::game::exe::fn::scene::MpakFileRecord_Construct, rec, {name, sz, off, flag});
+        call_v(e, ::game::exe::fn::files::STL_MpakFileVector_PushBack_00bb7a20, files, {rec});
         const u32 vb = e.r32(rec + 0x18);
         if (vb) call_v(e, kFree, 0, {vb});
         e.w32(rec + 0x18, 0);
@@ -847,7 +847,7 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
             } else {
                 const u32 q = e.r32(vec + 8);
                 if (b > q) invalid_param(e);
-                call_i(e, 0xA40D60, vec, {itout, vec, q, val});
+                call_i(e, ::game::exe::fn::other::BSP_StlVectorInt_Insert, vec, {itout, vec, q, val});
             }
         }
         str_free(e, name);
@@ -858,7 +858,7 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
     for (u32 d = 0; d < ndirs; ++d) {
         e.w32(s0, 0);
         e.w32(s0 + 4, 0);
-        str_lit(e, s0, 0xCE3A0C, 0);
+        str_lit(e, s0, ::game::exe::var::strings::empty, 0);
         const u32 s0p = e.r32(s0 + 4), s0n = e.r32(s0);
         e.w32(rec, 0);
         e.w32(rec + 4, 0);
@@ -867,9 +867,9 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
         e.w32(rec + 8, 0);
         e.w32(rec + 0xC, 0);
         e.w32(rec + 0x10, 0);
-        call_v(e, 0xBB7BA0, dirs, {rec});
-        call_v(e, 0x427110, rec + 8, {0});
-        call_v(e, 0xBF6989, 0, {e.r32(rec + 8)});
+        call_v(e, ::game::exe::fn::files::STL_MpakDirectoryVector_PushBack_00bb7ba0, dirs, {rec});
+        call_v(e, ::game::exe::fn::stringArray::resize, rec + 8, {0});
+        call_v(e, ::game::exe::fn::crt::free, 0, {e.r32(rec + 8)});
         str_free(e, rec);
         if (s0p) {
             const u32 pool = call_i(e, kPoolGet, 0, {});
@@ -883,7 +883,7 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
         }
         const u32 r = end - 0x14;
         if (r >= e.r32(dirs + 8)) invalid_param(e);
-        const u32 got = call_i(e, 0xBB5630, cur, {name});
+        const u32 got = call_i(e, ::game::exe::fn::files::BSP_MpakCursor_ReadString, cur, {name});
         str_copy(e, r, got);
         str_free(e, name);
         p = e.r32(cur);
@@ -891,8 +891,8 @@ void mpak_load_directory_bb7c50(E& e, u32 s) {
         p += 2;
         e.w32(cur, p);
         for (u32 k = 0; k < n3; ++k) {
-            const u32 g = call_i(e, 0xBB5630, cur, {nm2});
-            call_v(e, 0x4CDC20, r + 8, {g});
+            const u32 g = call_i(e, ::game::exe::fn::files::BSP_MpakCursor_ReadString, cur, {nm2});
+            call_v(e, ::game::exe::fn::stringArray::append, r + 8, {g});
             str_free(e, nm2);
         }
     }

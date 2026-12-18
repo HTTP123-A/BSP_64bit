@@ -61,7 +61,7 @@ template <class E> u32 JoystickPoll_A98E30(E& e, u32 j, float dt) {
     for (u32 kq = 0; kq < 0x5A; kq++) {
         const float v = std::fabs(e.vf(j, 0x24, {kq}));        // QueryValue
         if (v > 0.25f) {
-            const u32 q = e.v(e.r32(0x01090AB0), 0x14);          // clock: {i64 ticks, i64 frequency}
+            const u32 q = e.v(e.r32(int(::game::exe::var::timer)), 0x14);          // clock: {i64 ticks, i64 frequency}
             const auto i64 = [&](u32 a) { return int64_t(uint64_t(e.r32(a)) | uint64_t(e.r32(a + 4)) << 32); };
             const float t = float(double(i64(q)) / double(i64(q + 8)));
             e.wf(j + 0xB38, float(double(t) + 60.0));
@@ -70,7 +70,7 @@ template <class E> u32 JoystickPoll_A98E30(E& e, u32 j, float dt) {
     }
     if (e.r8(j + 0xB3C)) {
         const u32 mk = e.mark(), st = e.local(16);
-        e.call(0x00C2F166, 0, {0, st});                          // XInputGetState(0, &state)
+        e.call(::game::exe::fn::xinput::getState, 0, {0, st});                          // XInputGetState(0, &state)
         e.wf(j + 0xB40, float(double(e.r8(st + 6)) / 255.0));
         e.wf(j + 0xB44, float(double(e.r8(st + 7)) / 255.0));
         e.release(mk);
@@ -86,14 +86,14 @@ template <class E> void GuidVectorAppend_A97FA0(E& e, u32 v, u32 src) {
     if (b && size < ((e.r32(v + 0xC) - b) >> 4)) {
         const u32 end = e.r32(v + 8);
         const u32 a[4] = {src, v, src, 0};
-        e.raw(0x00A97880, end, 1, a, 4, R_EAX);                  // fastcall(dest, n = 1; src, alloc, src, tag)
+        e.raw(int(::game::exe::fn::guids::put), end, 1, a, 4, R_EAX);                  // fastcall(dest, n = 1; src, alloc, src, tag)
         e.w32(v + 8, end + 16);
         return;
     }
     const u32 end = e.r32(v + 8);
-    if (b > end) e.call(0x00BF6713, 0);                          // _invalid_parameter_noinfo
+    if (b > end) e.call(::game::exe::fn::crt::invalidParameter, 0);                          // _invalid_parameter_noinfo
     const u32 mk = e.mark(), it = e.local(4);
-    e.call(0x00A97F10, v, {it, v, end, src});                    // _Insert_n(out where, vec, end, src)
+    e.call(::game::exe::fn::guids::insert, v, {it, v, end, src});                    // _Insert_n(out where, vec, end, src)
     e.release(mk);
 }
 
@@ -111,20 +111,20 @@ template <class E> bool InputKeyEq(E& e, u32 in, u32 key) {
 // 006A9F70 thiscall(settings, device, input*) ret 8 -> al: is the input one of the two halves of an axis pair of the device.
 //  Device entry = map(settings + 8)[device] (0055C110); pairs vector at entry +60h/+64h (16 B: +4 begin / +8 end of keys).
 template <class E> u32 InputSettingsIsInAxisPair_6A9F70(E& e, u32 st, u32 device, u32 in) {
-    const u32 ent = e.call(0x0055C110, st + 8, {device});
+    const u32 ent = e.call(::game::exe::fn::inputSettings::ofDevice, st + 8, {device});
     const u32 vb = ent + 0x5C;
     u32 it = e.r32(ent + 0x60);
-    if (it > e.r32(ent + 0x64)) e.call(0x00BF6713, 0);
+    if (it > e.r32(ent + 0x64)) e.call(::game::exe::fn::crt::invalidParameter, 0);
     for (;;) {
         const u32 last = e.r32(vb + 8);
-        if (e.r32(vb + 4) > last) e.call(0x00BF6713, 0);
+        if (e.r32(vb + 4) > last) e.call(::game::exe::fn::crt::invalidParameter, 0);
         if (it == last) return 0;
-        if (it >= e.r32(vb + 8)) e.call(0x00BF6713, 0);
-        { const u32 b = e.r32(it + 4); if (!b || !((e.r32(it + 8) - b) >> 3)) e.call(0x00BF6713, 0); }
+        if (it >= e.r32(vb + 8)) e.call(::game::exe::fn::crt::invalidParameter, 0);
+        { const u32 b = e.r32(it + 4); if (!b || !((e.r32(it + 8) - b) >> 3)) e.call(::game::exe::fn::crt::invalidParameter, 0); }
         if (InputKeyEq(e, in, e.r32(it + 4))) return 1;
-        { const u32 b = e.r32(it + 4); if (!b || ((e.r32(it + 8) - b) >> 3) <= 1) e.call(0x00BF6713, 0); }
+        { const u32 b = e.r32(it + 4); if (!b || ((e.r32(it + 8) - b) >> 3) <= 1) e.call(::game::exe::fn::crt::invalidParameter, 0); }
         if (InputKeyEq(e, in, e.r32(it + 4) + 8)) return 1;
-        if (it >= e.r32(vb + 8)) e.call(0x00BF6713, 0);
+        if (it >= e.r32(vb + 8)) e.call(::game::exe::fn::crt::invalidParameter, 0);
         it += 16;
     }
 }

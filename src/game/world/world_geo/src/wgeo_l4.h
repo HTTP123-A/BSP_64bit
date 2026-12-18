@@ -37,7 +37,7 @@ void lum_half_texel(E& e, u32 s, u32 pass) {
         e.wf(r + 8, st((double)e.rf(r + 8) + 0.0));
         e.wf(r + 12, st((double)e.rf(r + 12) + 0.0));
     }
-    call_v(e, 0xB4DCC0, pass, {0});                                   // DrawFullscreenPrimitive(0)
+    call_v(e, ::game::exe::fn::postEffect::drawFullscreenPrimitive, pass, {0});                                   // DrawFullscreenPrimitive(0)
 }
 
 template <class E>
@@ -47,7 +47,7 @@ void lum_measure_adapt_b50050(E& e, u32 s, u32 dt) {
     const u32 tex = ((int16_t)e.r16(mat + 0x34) > 0) ? e.r32(mat + 0x10) : 0;
     const u32 h0 = call_i(e, vfn(e, tex, 0x40), tex, {});
     const u32 w0 = call_i(e, vfn(e, tex, 0x3C), tex, {});
-    call_v(e, 0xB4CDE0, s, {w0, h0, s + 0x10});                      // SampleOffsetsAvgLum3x3
+    call_v(e, ::game::exe::fn::other::BSP_PostEffect_SampleOffsetsAvgLum3x3, s, {w0, h0, s + 0x10});                      // SampleOffsetsAvgLum3x3
     lum_half_texel(e, s, e.r32(s + 0x214));
     static const u32 kHold[3] = {0x234, 0x230, 0x22C}, kPass[3] = {0x218, 0x21C, 0x220};
     for (int k = 0; k < 3; ++k) {
@@ -55,29 +55,29 @@ void lum_measure_adapt_b50050(E& e, u32 s, u32 dt) {
         const u32 t2 = e.r32(e.r32(s + kHold[k]) + 8);
         const u32 h = call_i(e, vfn(e, t1, 0x40), t1, {});
         const u32 w = call_i(e, vfn(e, t2, 0x3C), t2, {});
-        call_v(e, 0xB4CC50, s, {w, h, s + 0x10});                    // SampleOffsetsDownScale4x4
+        call_v(e, ::game::exe::fn::other::BSP_PostEffect_SampleOffsetsDownScale4x4, s, {w, h, s + 0x10});                    // SampleOffsetsDownScale4x4
         lum_half_texel(e, s, e.r32(s + kPass[k]));
     }
     if (e.r8(s + 0x24C)) {
-        call_v(e, 0xB6FE10, e.r32(e.r32(s + 0x210) + 0xC), {1});      // Camera_SetClearFlags(1)
-        call_v(e, 0xB6FE50, e.r32(e.r32(s + 0x210) + 0xC), {0xFFFFFFFFu});   // Camera_SetClearColorWord(white)
+        call_v(e, ::game::exe::fn::render::clearFlags, e.r32(e.r32(s + 0x210) + 0xC), {1});      // Camera_SetClearFlags(1)
+        call_v(e, ::game::exe::fn::render::clearColour, e.r32(e.r32(s + 0x210) + 0xC), {0xFFFFFFFFu});   // Camera_SetClearColorWord(white)
         u32 surf = e.r32(e.r32(s + 0x23C) + 0xC);
-        call_v(e, 0xB4CB70, e.r32(s + 0x210), {surf});                // SetColor0Surface
-        call_v(e, 0xB4DCC0, e.r32(s + 0x210), {0});
+        call_v(e, ::game::exe::fn::render::BSP_PostEffect_SetColor0Surface, e.r32(s + 0x210), {surf});                // SetColor0Surface
+        call_v(e, ::game::exe::fn::postEffect::drawFullscreenPrimitive, e.r32(s + 0x210), {0});
         surf = e.r32(e.r32(s + 0x238) + 0xC);
-        call_v(e, 0xB4CB70, e.r32(s + 0x210), {surf});
-        call_v(e, 0xB4DCC0, e.r32(s + 0x210), {0});
+        call_v(e, ::game::exe::fn::render::BSP_PostEffect_SetColor0Surface, e.r32(s + 0x210), {surf});
+        call_v(e, ::game::exe::fn::postEffect::drawFullscreenPrimitive, e.r32(s + 0x210), {0});
         e.w8(s + 0x24C, 0);
     }
     const u32 a = e.r32(s + 0x238), d = e.r32(s + 0x23C);
     e.w32(s + 0x238, d);
     e.w32(s + 0x23C, a);
-    call_v(e, 0xB4CB70, e.r32(s + 0x224), {e.r32(a + 0xC)});
+    call_v(e, ::game::exe::fn::render::BSP_PostEffect_SetColor0Surface, e.r32(s + 0x224), {e.r32(a + 0xC)});
     const u32 t0 = e.r32(e.r32(s + 0x238) + 8);
-    call_v(e, 0xB189F0, e.r32(e.r32(s + 0x224) + 0x14), {0, t0});    // Material_SetTextureSlot(0, tex)
+    call_v(e, ::game::exe::fn::material::setTextureSlot, e.r32(e.r32(s + 0x224) + 0x14), {0, t0});    // Material_SetTextureSlot(0, tex)
     const u32 t1 = e.r32(e.r32(s + 0x228) + 8);
-    call_v(e, 0xB189F0, e.r32(e.r32(s + 0x224) + 0x14), {1, t1});
-    call_v(e, 0xB4DCC0, e.r32(s + 0x224), {0});
+    call_v(e, ::game::exe::fn::material::setTextureSlot, e.r32(e.r32(s + 0x224) + 0x14), {1, t1});
+    call_v(e, ::game::exe::fn::postEffect::drawFullscreenPrimitive, e.r32(s + 0x224), {0});
 }
 
 // ------------------------------------------------------------------ 00BBDFF0 Atmosphere_Construct(a1 refobj, a2) (ret 8) -> this
@@ -87,36 +87,36 @@ void lum_measure_adapt_b50050(E& e, u32 s, u32 dt) {
 // new(130h) (BF681B) -> SkyBox_Construct(a1, this, a2) (BBF8A0 ret C) -> s+18; new(A8h) -> CloudManager_Construct(this)
 // (BBDA50 ret 4) -> s+3C. EH: the exe frees a new'd block if the constructor throws; the port has no SEH frame
 // (constructor exceptions only on out-of-memory, see HOOK_NOTES).
-constexpr u32 kIatIInc = 0xCE221C;     // [IAT] InterlockedIncrement
+constexpr u32 kIatIInc = ::game::exe::var::imports::interlockedIncrement;     // [IAT] InterlockedIncrement
 template <class E>
 u32 atmosphere_construct_bbdff0(E& e, u32 s, u32 a1, u32 a2) {
-    call_v(e, 0x925490, s, {});                                       // WeakOwner_Construct
-    e.w32(s + 0x1C, 0x471C4000u);                                     // 40000
+    call_v(e, ::game::exe::fn::render::startLinked, s, {});                                       // WeakOwner_Construct
+    e.w32(s + 0x1C, ::game::exe::floatBits(4e+04f));                                     // 40000
     e.w32(s + 0x20, 0x3F000000u);                                     // 0.5
     e.w32(s + 0x24, 0x3F800000u);                                     // 1
-    e.w32(s, 0xD64518u);
+    e.w32(s, ::game::exe::var::rdata::rdata_D64518);
     e.w32(s + 0xC, 0);
     e.w32(s + 0x10, 0);
     e.w32(s + 0x14, 0);
     e.w32(s + 0x18, 0);
-    e.w32(s + 0x28, 0x3DCCCCCDu);                                     // 0.1
+    e.w32(s + 0x28, ::game::exe::floatBits(0.1f));                                     // 0.1
     const float L = sc3::Length3(1.0f, 0.0f, 0.4f, pc_mode() == PC53 ? sc3::Precision::PC53 : sc3::Precision::PC24);
     const float inv = ((double)L > 0.0) ? st(rnd3(1.0 / (double)L)) : 0.0f;
     e.wf(s + 0x2C, inv);
     e.wf(s + 0x30, st(rnd3(0.0 * (double)inv)));
     e.wf(s + 0x34, st(rnd3((double)inv * 0.4000000059604645)));
-    e.w32(s + 0x38, 0x3F19999Au);                                     // 0.6
+    e.w32(s + 0x38, ::game::exe::floatBits(0.6f));                                     // 0.6
     const u32 old = e.r32(s + 0xC);
     if (old != a1) {
         e.w32(s + 0xC, a1);
         if (a1) iat_call1(e, kIatIInc, a1 + 4);
         if (old) release_rc(e, old);
     }
-    u32 p = call_i(e, 0xBF681B, 0, {0x130});                          // operator new
-    if (p) p = call_i(e, 0xBBF8A0, p, {a1, s, a2});                   // SkyBox_Construct
+    u32 p = call_i(e, ::game::exe::fn::crt::newMemory, 0, {0x130});                          // operator new
+    if (p) p = call_i(e, ::game::exe::fn::ocean::BSP_SkyBox_Construct, p, {a1, s, a2});                   // SkyBox_Construct
     e.w32(s + 0x18, p);
-    u32 q = call_i(e, 0xBF681B, 0, {0xA8});
-    if (q) q = call_i(e, 0xBBDA50, q, {s});                           // CloudManager_Construct
+    u32 q = call_i(e, ::game::exe::fn::crt::newMemory, 0, {0xA8});
+    if (q) q = call_i(e, ::game::exe::fn::effects::CloudManager_Construct, q, {s});                           // CloudManager_Construct
     e.w32(s + 0x3C, q);
     return s;
 }
@@ -130,18 +130,18 @@ template <class E>
 void mshd_caps_read_b55f00(E& e, u32 caps, u32 lua) {
     e.w32(caps + 0x2C, 0x101);
     e.w32(caps + 0x28, 0x101);
-    static const u32 kKey[4] = {0xD621E0, 0xD621CC, 0xD621B4, 0xD6219C}, kOff[4] = {0x10, 0x14, 0x2C, 0x28};
+    static const u32 kKey[4] = {::game::exe::var::text::MaxSamplers, ::game::exe::var::text::MaxTextureRegisters, ::game::exe::var::text::MinVertexShaderVersion, ::game::exe::var::text::MinPixelShaderVersion}, kOff[4] = {0x10, 0x14, 0x2C, 0x28};
     const u32 mark = e.local_mark();
     const u32 t1 = e.local(0x14), t2 = e.local(0x14);
     for (int k = 0; k < 4; ++k) {
-        u32 o = call_i(e, 0xB67800, lua, {t1, kKey[k]});
-        const u32 ok = call_i(e, 0xB66A60, o, {}) & 0xFF;
-        call_v(e, 0xB67700, t1, {});
+        u32 o = call_i(e, ::game::exe::fn::lua::byName, lua, {t1, kKey[k]});
+        const u32 ok = call_i(e, ::game::exe::fn::mission::isWhole, o, {}) & 0xFF;
+        call_v(e, ::game::exe::fn::lua::end, t1, {});
         if (!ok) continue;
         const u32 t = (k == 3) ? t2 : t1;
-        o = call_i(e, 0xB67800, lua, {t, kKey[k]});
-        e.w32(caps + kOff[k], call_i(e, 0xB66290, o, {}));
-        call_v(e, 0xB67700, t, {});
+        o = call_i(e, ::game::exe::fn::lua::byName, lua, {t, kKey[k]});
+        e.w32(caps + kOff[k], call_i(e, ::game::exe::fn::scriptArgs::toInteger, o, {}));
+        call_v(e, ::game::exe::fn::lua::end, t, {});
     }
     e.local_release(mark);
 }
@@ -156,7 +156,7 @@ void mshd_caps_read_b55f00(E& e, u32 caps, u32 lua) {
 // v = ((R + U) + a) + node, +C 1.0, +10 FFFFFFh, +18 / +1C 0.5. up.x is the compile-time 0 of the exe (always 0).
 template <class E>
 u32 flare_update_billboard_b8bdd0(E& e, u32 s) {
-    auto refresh = [&](u32 n) { if (!(e.r8(n + 0x5C) & 2)) call_v(e, 0xB6DB70, n, {}); };
+    auto refresh = [&](u32 n) { if (!(e.r8(n + 0x5C) & 2)) call_v(e, ::game::exe::fn::node::refreshWorld, n, {}); };
     auto r3 = [](double v) { return st(rnd3(v)); };
     refresh(s);
     const float vx = e.rf(s + 0x120), vy = e.rf(s + 0x124), vz = e.rf(s + 0x128);
@@ -220,7 +220,7 @@ u32 flare_update_billboard_b8bdd0(E& e, u32 s) {
 // Then uv from [rec+58] +14..+20 and the fixed +20/+24/+48/+4C/+70/+74/+98/+9C (-1 / 2).
 template <class E>
 void flare_write_quad_b8cc90(E& e, u32 s, u32 out, u32 rec) {
-    auto refresh = [&](u32 n) { if (!(e.r8(n + 0x5C) & 2)) call_v(e, 0xB6DB70, n, {}); };
+    auto refresh = [&](u32 n) { if (!(e.r8(n + 0x5C) & 2)) call_v(e, ::game::exe::fn::node::refreshWorld, n, {}); };
     auto r3 = [](double v) { return st(rnd3(v)); };
     u32 node = e.r32(s + 0x1BC);
     refresh(node);
@@ -232,8 +232,8 @@ void flare_write_quad_b8cc90(E& e, u32 s, u32 out, u32 rec) {
     const u32 V = e.local(16), H = e.local(16), C1 = e.local(4), C2 = e.local(4);
     u32 o = out;
     for (u32 k = 0; k < 4; ++k, o += 0x28) {
-        const float px = r3((double)e.rf(0xE13088 + 8 * k) * e.rf(rec + 0x34));
-        const float py = r3((double)e.rf(0xE1308C + 8 * k) * e.rf(rec + 0x38));
+        const float px = r3((double)e.rf(::game::exe::var::data::data_E13088 + 8 * k) * e.rf(rec + 0x34));
+        const float py = r3((double)e.rf(::game::exe::var::data::data_E1308C + 8 * k) * e.rf(rec + 0x38));
         const double a = (double)fbits(x87copy(e.r32(rec + 0x10)));
         const float c = st(std::cos(a)), sn = st(std::sin(a));
         const float x = r3(rnd3((double)c * px) - rnd3((double)sn * py));
@@ -248,17 +248,17 @@ void flare_write_quad_b8cc90(E& e, u32 s, u32 out, u32 rec) {
             e.wf(V + 4 * i, r3((double)e.rf(s + 0x198 + 4 * i) + q));
         }
         e.w32(V + 12, 0x3F800000u);
-        const u32 M = call_i(e, 0xB70490, e.r32(s + 0x1BC), {});      // Camera_GetViewProjectionMatrix
-        const u32 h = call_i(e, 0xB62D10, V, {H, M});                  // Vector4f_Transform -> H
+        const u32 M = call_i(e, ::game::exe::fn::planes::viewOfCamera, e.r32(s + 0x1BC), {});      // Camera_GetViewProjectionMatrix
+        const u32 h = call_i(e, ::game::exe::fn::other::BSP_Vector4f_Transform, V, {H, M});                  // Vector4f_Transform -> H
         const float hx = e.rf(h), hy = e.rf(h + 4), hw = e.rf(h + 12);
         e.wf(o, r3((double)hx / hw));
         e.wf(o + 4, r3((double)hy / hw));
-        e.w32(o + 8, 0x3F7FF972u);                                    // 0.9999
+        e.w32(o + 8, ::game::exe::floatBits(0.9999f));                                    // 0.9999
         e.w32(o + 0xC, 0x3F800000u);
         const float k3 = r3((double)fbits(x87copy(e.r32(s + 0xAC))) * 3.0);
-        u32 r = call_i(e, 0xB8C520, rec + 0x18, {C1, bitsf(k3)});      // Color32_Scale
+        u32 r = call_i(e, ::game::exe::fn::other::BSP_Color32_Scale, rec + 0x18, {C1, bitsf(k3)});      // Color32_Scale
         e.w32(o + 0x10, e.r32(r));
-        r = call_i(e, 0xB8C520, rec + 0x1C, {C2, x87copy(e.r32(s + 0x184))});
+        r = call_i(e, ::game::exe::fn::other::BSP_Color32_Scale, rec + 0x1C, {C2, x87copy(e.r32(s + 0x184))});
         e.w32(o + 0x14, e.r32(r));
     }
     e.local_release(mark);
@@ -274,7 +274,7 @@ void flare_write_quad_b8cc90(E& e, u32 s, u32 out, u32 rec) {
     tb = e.r32(rec + 0x58);
     e.w32(out + 0x90, e.r32(tb + 0x14));
     e.w32(out + 0x94, e.r32(tb + 0x20));
-    const u32 m1 = 0xBF800000u, two = 0x40000000u;
+    const u32 m1 = ::game::exe::floatBits(-1.0f), two = 0x40000000u;
     e.w32(out + 0x20, m1);
     e.w32(out + 0x24, m1);
     e.w32(out + 0x48, m1);
@@ -297,7 +297,7 @@ void wordarr_push(E& e, u32 a, u16 w) {
     if (e.r32(a + 4) == cap) {
         i32 n = (i32)(cap + cap);
         if (!(n > 1)) n = 1;
-        call_v(e, 0x5296A0, a, {(u32)n});                            // WordArray_Reserve
+        call_v(e, ::game::exe::fn::other::BSP_WordArray_Reserve, a, {(u32)n});                            // WordArray_Reserve
     }
     const u32 p = e.r32(a) + e.r32(a + 4) * 2;
     if (p) e.w16(p, w);

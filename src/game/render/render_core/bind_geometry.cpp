@@ -3,7 +3,7 @@
 #include <cstring>
 #include <algorithm>
 #include <cmath>
-#include "../../../shared/n3/n3_shadow_cascade.h"
+#include "../../shared/n3/n3_shadow_cascade.h"
 
 namespace bindgeom {
 template<class T = Word>

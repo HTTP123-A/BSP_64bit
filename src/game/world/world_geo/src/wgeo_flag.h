@@ -7,7 +7,7 @@
 
 namespace wgeo {
 
-constexpr u32 kCrtSqrt = 0xBF7030;   // _CIsqrt (ST0 -> ST0); the port uses std::sqrt (correctly rounded, then FSTP dword)
+constexpr u32 kCrtSqrt = ::game::exe::fn::libcrt::sqrt;   // _CIsqrt (ST0 -> ST0); the port uses std::sqrt (correctly rounded, then FSTP dword)
 
 // cloth object (ECX):
 //   +04 i32 nverts       +18 float3* force      +1C float3* normal     +20 float3 wind

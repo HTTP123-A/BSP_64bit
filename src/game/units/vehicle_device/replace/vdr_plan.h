@@ -53,25 +53,25 @@ enum Op : uint8_t {
 // 00443090 type table (compare order): size, constructor, vptr stored after the constructor (0: the ctor sets it)
 struct TypeInfo { const char* name; uint32_t size, ctor, vptrAfter; };
 inline constexpr TypeInfo kTypes[7] = {
-    {"Rapid_Fixed_Slave_Gun", 0xDC, 0x442B90, 0xCE45E0},
-    {"Rapid_Turning_Gun", 0xDC, 0x442B90, 0xCE4614},
-    {"Single_Turning_Gun", 0xDC, 0x442EC0, 0},
-    {"BombPlatform", 0xE8, 0x442C50, 0},
-    {"MultiBombPlatform", 0x18C, 0x442CE0, 0},
-    {"Depth_Charge_Launcher", 0xDC, 0x442F50, 0},
-    {"Catapult", 0xEC, 0x442FF0, 0},
+    {"Rapid_Fixed_Slave_Gun", 0xDC, ::game::exe::fn::weapons::BSP_GunDescriptor_ConstructCommon, ::game::exe::var::rdata::rdata_CE45E0},
+    {"Rapid_Turning_Gun", 0xDC, ::game::exe::fn::weapons::BSP_GunDescriptor_ConstructCommon, ::game::exe::var::rdata::rdata_CE4614},
+    {"Single_Turning_Gun", 0xDC, ::game::exe::fn::weapons::BSP_ConstructSingleTurningGunClass, 0},
+    {"BombPlatform", 0xE8, ::game::exe::fn::weapons::BSP_ConstructBombPlatformClass, 0},
+    {"MultiBombPlatform", 0x18C, ::game::exe::fn::weapons::BSP_ConstructMultibombPlatformClass, 0},
+    {"Depth_Charge_Launcher", 0xDC, ::game::exe::fn::weapons::BSP_ConstructDepthChargeLauncherClass, 0},
+    {"Catapult", 0xEC, ::game::exe::fn::other::BSP_ConstructCatapultClass, 0},
 };
 
 // exe addresses (vanilla Steam exe = BSP_Modded exe in these functions; checked by the hook against the bytes)
 namespace exe {
-constexpr uint32_t Resolve = 0x443090, World = 0xE188A8, WorldLuaOwner = 0x1A0C, Registry = 0x441780,
-                   RegistryResize = 0x440180, OperatorNew = 0xBF681B, StrDup = 0x438E40, NsResize = 0x41DD40,
-                   NsFromCStr = 0x41E870, NsFree = 0x41DD20, SecPushBack = 0x87C870, FakeResize = 0x87C920,
-                   EmberIndex = 0x87B750, BulletsResize = 0x442A30, Effect = 0x870CD0, EffectByName = 0x871BA0,
-                   Mesh = 0x7188A0, BulletClass = 0x6EA910, Soldier = 0x4B1400, LuaGlobals = 0xB67980,
-                   LuaGetByName = 0xB67800, LuaGetByIndex = 0xB67720, LuaSetBoolean = 0xB673A0,
-                   LuaRelease = 0xB67700, StrDeviceClass = 0xCE44BC, StrGot = 0xCE452C,
-                   IatInterlockedIncrement = 0xCE221C, IatInterlockedDecrement = 0xCE2220;
+constexpr uint32_t Resolve = ::game::exe::fn::weapons::BSP_DeviceClass_ResolveFromLua, World = ::game::exe::var::theGame, WorldLuaOwner = 0x1A0C, Registry = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_GetSingleton,
+                   RegistryResize = ::game::exe::fn::weapons::BSP_DeviceClassRegistry_ResizeSlots, OperatorNew = ::game::exe::fn::crt::newMemory, StrDup = ::game::exe::fn::other::BSP_NativeString_Duplicate, NsResize = ::game::exe::fn::other::BSP_NativeString_Resize,
+                   NsFromCStr = ::game::exe::fn::other::BSP_NativeString_Assign, NsFree = ::game::exe::fn::other::BSP_NativeString_DestroyStorage, SecPushBack = ::game::exe::fn::other::BSP_DamageableSectionVector_Append, FakeResize = ::game::exe::fn::other::resize_native_damageable_fake_effect_vector_0087,
+                   EmberIndex = ::game::exe::fn::script::STL_DamageableCrewTree_Subscript_0087B750, BulletsResize = ::game::exe::fn::weapons::BSP_GunRecordArray_Resize, Effect = ::game::exe::fn::units::effectByName, EffectByName = ::game::exe::fn::other::BSP_EffectHandle_AcquireByName,
+                   Mesh = ::game::exe::fn::effect::load, BulletClass = ::game::exe::fn::weapons::BSP_BulletClass_GetOrCreate, Soldier = ::game::exe::fn::other::SoldierClass_GetOrLoad_004B1400, LuaGlobals = ::game::exe::fn::lua::globals,
+                   LuaGetByName = ::game::exe::fn::lua::byName, LuaGetByIndex = ::game::exe::fn::lua::byIndex, LuaSetBoolean = ::game::exe::fn::lua::setBool,
+                   LuaRelease = ::game::exe::fn::lua::end, StrDeviceClass = ::game::exe::var::text::DeviceClass, StrGot = ::game::exe::var::text::Got,
+                   IatInterlockedIncrement = ::game::exe::var::imports::interlockedIncrement, IatInterlockedDecrement = ::game::exe::var::imports::interlockedDecrement;
 }
 
 // executor status (vdx_Run return value)

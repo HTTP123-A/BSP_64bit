@@ -22,8 +22,6 @@ def check(ok, what):
 
 def table():
     t = open(os.path.join(R, 'src', 'game', 'ui', 'gui', 'mainmenu_map', 'missile_icons.h')).read()
-    v = open(os.path.join(R, 'vendor', 'bsp_src', 'src', 'modules', 'gui', 'mainmenu_map', 'missile_icons.h')).read()
-    check(t == v, 'missile_icons.h: src/game and vendor/bsp_src copies are equal')
     pics = re.findall(r'\{"([^"]+)", "([^"]+)", "([^"]+)"\}', t)
     looks = {int(a): b for a, b in re.findall(r'\{(\d+), (kThick|kSlim)\}', t)}
     stock = int(re.search(r'kStockIcons = (0x[0-9A-Fa-f]+|\d+)', t).group(1), 0)

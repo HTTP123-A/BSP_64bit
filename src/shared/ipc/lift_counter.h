@@ -5,10 +5,10 @@
 namespace lift_bridge {
 __forceinline void Count(volatile long* counter) {
 #if defined(BSP_LIFT_PLAIN_COUNTER) && BSP_LIFT_PLAIN_COUNTER
-    ++*counter;
-
-
-
+    __asm {
+        mov eax, counter
+        inc dword ptr [eax]
+    }
 #else
     _InterlockedIncrement(counter);
 #endif

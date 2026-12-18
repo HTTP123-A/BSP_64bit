@@ -7,8 +7,8 @@
 
 namespace appc {
 
-constexpr u32 kGameSingleton = 0xE188A8;      // BSP_Game* (dword)
-constexpr u32 kInputGetSingleton = 0x4BEC00;  // BSP_InputManager_GetSingleton
+constexpr u32 kGameSingleton = ::game::exe::var::theGame;      // BSP_Game* (dword)
+constexpr u32 kInputGetSingleton = ::game::exe::fn::input::get;  // BSP_InputManager_GetSingleton
 
 // 004C6E30 BSP_Game_ScaleFrameDelta (thiscall Game*, (float* dt), ret 4)
 template <class R, class E>
@@ -28,13 +28,13 @@ void game_scale_dt_4c6e30(E& e, u32 s, u32 dt) {
             bl = n > 1;
         }
         if (e.r32(s + 0x5D4) == 0xD) {
-            const double r = call_d(e, 0x7713A0, s + 0x1EF0, {x87copy(e.r32(dt))});
+            const double r = call_d(e, ::game::exe::fn::network::Session_UpdateStartGate, s + 0x1EF0, {x87copy(e.r32(dt))});
             e.wf(dt, st<R>((R)r));
         }
         const float v = e.rf(dt);
-        if (v > 0.25f && e.r32(0xF876B0) == 0) e.w32(dt, 0x3E800000u);
+        if (v > 0.25f && e.r32(::game::exe::var::stepNumber) == 0) e.w32(dt, ::game::exe::floatBits(0.25f));
         if (bl) {
-            const float t = st<R>((R)e.rf(dt) * (R)e.rf(0xE0B6C8));
+            const float t = st<R>((R)e.rf(dt) * (R)e.rf(::game::exe::var::data::data_E0B6C8));
             e.wf(dt, t);
             e.wf(s + 0x21EC, t);
             e.wf(s + 0x64C, st<R>((R)t + (R)e.rf(s + 0x64C)));
@@ -43,7 +43,7 @@ void game_scale_dt_4c6e30(E& e, u32 s, u32 dt) {
         }
     }
     if (scaled) return;
-    if ((double)e.rf(dt) > 0.05000000074505806) e.w32(dt, 0x3D4CCCCDu);   // fld q 0.05; fld dt; fcompi; jbe
+    if ((double)e.rf(dt) > 0.05000000074505806) e.w32(dt, ::game::exe::floatBits(0.05f));   // fld q 0.05; fld dt; fcompi; jbe
     const u32 xb = e.r32(dt);
     e.w32(s + 0x21EC, xb);
     e.wf(s + 0x64C, st<R>((R)fbits(xb) + (R)e.rf(s + 0x64C)));

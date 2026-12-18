@@ -5,17 +5,17 @@
 //   (c) in native64             : HarnessEnv over a Legacy32 image, or the plain C++ kernels (namespace ci::k).
 // Numbers: float SSE per x87 op (threshold rule of 11/12, not bit-exact). Build /fp:precise.
 #pragma once
-#include "../../../core/argchk/bsp_argchk.h"
-#if defined(BSP_X86)
-#include "../../../core/x32common/include/dcall.h"   // claude2 direct_calls_1312
+#include "../../argchk/bsp_argchk.h"
+#if defined(_M_IX86)
+#include "../../x32common/include/dcall.h"   // claude2 direct_calls_1312
 #endif
+#include "../../../shared/low32.h"
 #include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <initializer_list>
-#include "../../../../shared/low32.h"
-#include "../../../../shared/entry/motion_kernel.h"   // motk::R
-#include "../../../weapons/guns/include/guns_env.h"               // guns::pc_mode(): x87 precision of the caller, set at every entry (CAM_ENTRY)
+#include "../../../entry_x64/common/motion_kernel.h"   // motk::R
+#include "../../guns/include/guns_env.h"               // guns::pc_mode(): x87 precision of the caller, set at every entry (CAM_ENTRY)
 
 namespace ci {
 // What an x87 register holds after one operation: 24 bits on the game thread, 53 on the job threads. A value the exe keeps in a register between two
@@ -75,37 +75,37 @@ struct HarnessEnv : EnvBase<HarnessEnv> {
     Ret raw(u32 t, u32 ecx, u32 edx, const u32* a, int n, int kind) { Ret r{0, 0}; if (c->hook && !c->fault) r.eax = c->hook(c->user, t, ecx, edx, a, n, kind, &r.st0); return r; }
 };
 
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 // x86 call with ECX/EDX + stack args (args[0] = [esp] at the call); callee cleans or not, ESP restored from EDI.
 __declspec(noinline) inline u32 __cdecl CallX86(u32 t, u32 rcx, u32 rdx, const u32* a, int n, int st0, float* out) {
     u32 r;
     int32_t argleft_ = 0;   // bytes of arguments left on the stack (bsp_argchk.h)
-    { x32::u32 e_, d_; double s_ = 0; x32::s32 l_; x32::asm_call(t, rcx, rdx, x32::Regs{t}, a, n, st0 ? 2 : 1, e_, d_, s_, l_); argleft_ = l_; r = e_; if (st0) *(float*)out = (float)s_; }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    __asm {
+        mov edi, esp
+        mov ecx, n
+        mov eax, a
+    next:
+        test ecx, ecx
+        jz go
+        dec ecx
+        push dword ptr [eax + ecx * 4]
+        jmp next
+    go:
+        mov ecx, rcx
+        mov edx, rdx
+        mov eax, t
+        call eax
+        mov ecx, edi
+        sub ecx, esp
+        mov argleft_, ecx
+        mov esp, edi
+        mov r, eax
+        cmp st0, 0
+        je done
+        mov ecx, out
+        fstp dword ptr [ecx]
+    done:
+    }
     BSP_ARGCHK(t, rcx, n, argleft_);
     return r;
 }

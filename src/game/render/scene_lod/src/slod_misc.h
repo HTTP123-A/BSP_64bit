@@ -5,9 +5,9 @@
 
 namespace slod {
 
-constexpr u32 kNodeGetNameHeader = 0xB6D800;   // BSP_Node_GetNameHeader thiscall -> eax (name at +4)
-constexpr u32 kStricmp = 0xBF7FBF;             // CRT __stricmp cdecl(a, b)
-constexpr u32 kMeshHolderName = 0xCFDEA4;      // "MeshHolder"
+constexpr u32 kNodeGetNameHeader = ::game::exe::fn::node::nameOf;   // BSP_Node_GetNameHeader thiscall -> eax (name at +4)
+constexpr u32 kStricmp = ::game::exe::fn::other::stricmp;             // CRT __stricmp cdecl(a, b)
+constexpr u32 kMeshHolderName = ::game::exe::var::text::MeshHolder;      // "MeshHolder"
 
 // ---------------------------------------------------------------- 007297B0 BSP_Gun_ApplyWreckVisibility (gun)
 // Wrecked ([gun+358h] != 0): gun node hidden, its "MeshHolder" children shown; else the opposite.
@@ -31,7 +31,7 @@ void gun_apply_wreck_7297b0(E& e, u32 gun) {
 // Groups = vector of 16-byte records at [obj+16Ch..170h) (node vector begin +4, end +8). Every node of the other groups
 // with visibility == 1.0 is hidden and moved up 100000; every node of group idx with visibility == 0.0 is shown and
 // moved back (vt2C = SetLocalPosition).
-constexpr u32 kNodeCopyLocalPosition = 0xB6E0A0;   // thiscall(node)(vec3* out) -> eax
+constexpr u32 kNodeCopyLocalPosition = ::game::exe::fn::planes::placeOfPart;   // thiscall(node)(vec3* out) -> eax
 template <class R, class E>
 void modelgroups_select_710bb0_t(E& e, u32 obj, u32 idx) {
     if (idx != 0) {                                                     // 710BBB
@@ -123,16 +123,16 @@ void modelgroups_select_710bb0(E& e, u32 obj, u32 idx) {
 // Quad-tree cell: AABB (6 floats at +0) against the plane set (ecx = [ctx], edx = ctx+4); outside -> base; partly
 // inside with children -> recurse (the exe adds `base` once more after the first child, kept as is); inside or leaf
 // -> one draw section (near/far material by distance vs FoliageSystem scalar) and base + item count.
-constexpr u32 kAabbClassify = 0xAE05E0;        // BSP_Aabb_ClassifyPlaneSet(ecx = n planes, edx = planes)(min*, max*)
-constexpr u32 kDrawSectionCreate = 0x533FA0;   // -> eax (refcounted)
-constexpr u32 kFoliageSystem = 0xF8C210;       // global
-constexpr u32 kFoliageScalar0C = 0xAD5720;     // thiscall -> ST0
-constexpr u32 kDrawSectionSetMaterial = 0xB864C0;
-constexpr u32 kDrawSectionAppendVS = 0xB85B80;
-constexpr u32 kDrawSectionSetLayout = 0xB86650;
-constexpr u32 kGeometryAppendSection = 0xB73C60;
-constexpr u32 kImpInterlockedDecrement = 0xCE2220;   // IAT slot
-constexpr u32 kFoliageDrawBox = 0xAE0A50;      // BSP_FoliageEntryNode_DrawBox thiscall(cell)(u32 color, float)
+constexpr u32 kAabbClassify = ::game::exe::fn::planes::BSP_Aabb_ClassifyPlaneSet;        // BSP_Aabb_ClassifyPlaneSet(ecx = n planes, edx = planes)(min*, max*)
+constexpr u32 kDrawSectionCreate = ::game::exe::fn::menu::createSection;   // -> eax (refcounted)
+constexpr u32 kFoliageSystem = ::game::exe::var::hotScene::detailOptions;       // global
+constexpr u32 kFoliageScalar0C = ::game::exe::fn::ocean::BSP_FoliageSystem_GetScalar0C;     // thiscall -> ST0
+constexpr u32 kDrawSectionSetMaterial = ::game::exe::fn::section::setMaterial;
+constexpr u32 kDrawSectionAppendVS = ::game::exe::fn::render::addStream;
+constexpr u32 kDrawSectionSetLayout = ::game::exe::fn::render::setLayout;
+constexpr u32 kGeometryAppendSection = ::game::exe::fn::menu::appendSection;
+constexpr u32 kImpInterlockedDecrement = ::game::exe::var::imports::interlockedDecrement;   // IAT slot
+constexpr u32 kFoliageDrawBox = ::game::exe::fn::scene::showBushCell;      // BSP_FoliageEntryNode_DrawBox thiscall(cell)(u32 color, float)
 template <class R, class E>
 u32 bushcell_cull_ae1a10_t(E& e, u32 cell, u32 ctx, u32 base) {
     const u32 mark = e.local_mark();
@@ -187,14 +187,14 @@ u32 bushcell_cull_ae1a10(E& e, u32 cell, u32 ctx, u32 base) {
 // ---------------------------------------------------------------- 00864680 BSP_UnitGunneryVisibility_TraceLineOfSight
 // thiscall(vis) (float tx, ty, tz) ret 0Ch -> al. Every 0.5 s ([vis+10h] <= 0) refreshes the eye point (unit position
 // + height); then ray-casts eye -> target and is visible when nothing is hit or the hit is within 25 m (625 = 25^2).
-constexpr u32 kShipInHangar = 0x81DE10;        // thiscall(unit) -> al
-constexpr u32 kEntityPoseRefresh = 0x414DB0;
-constexpr u32 kGlobalConfig = 0x432650;        // -> eax
-constexpr u32 kVectorNonEmpty = 0x862C00;      // thiscall -> al
-constexpr u32 kMaxFloatByRef = 0x415550;       // fastcall(ecx = float*, edx = float*) -> ST0
-constexpr u32 kHitRecordReset = 0x470470;
-constexpr u32 kHitRecordDestroy = 0x4704B0;
-constexpr u32 kRayQuery = 0x904400;            // thiscall(world)(0x44, eye*, target*, hit*, 0) -> al
+constexpr u32 kShipInHangar = ::game::exe::fn::ai::ship_in_shipyard_hangar;        // thiscall(unit) -> al
+constexpr u32 kEntityPoseRefresh = ::game::exe::fn::entity::refreshWorld;
+constexpr u32 kGlobalConfig = ::game::exe::fn::score::settings;        // -> eax
+constexpr u32 kVectorNonEmpty = ::game::exe::fn::sight::hasPoints;      // thiscall -> al
+constexpr u32 kMaxFloatByRef = ::game::exe::fn::other::BSP_Math_MaxFloatByRef;       // fastcall(ecx = float*, edx = float*) -> ST0
+constexpr u32 kHitRecordReset = ::game::exe::fn::hit::reset;
+constexpr u32 kHitRecordDestroy = ::game::exe::fn::hit::letGo;
+constexpr u32 kRayQuery = ::game::exe::fn::hit::firstInWorld;            // thiscall(world)(0x44, eye*, target*, hit*, 0) -> al
 template <class R, class E>
 u8 gunnery_trace_los_864680_t(E& e, u32 vis, u32 tx, u32 ty, u32 tz) {
     const u32 unit = e.r32(vis);

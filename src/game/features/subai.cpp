@@ -38,12 +38,12 @@
 
 namespace ultra::subai {
 namespace {
-constexpr uintptr_t kSiteAir = 0x85591C, kAir = 0x855250, kSiteCrush = 0x85592B, kCrush = 0x8551C0, kSettings = 0x424C40;
-using StepFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t* unit, float dt)>;
-using SettingsFn = x32::GuestFn<x32::CC_CDECL, uint8_t*()>;
-const auto AirOrig = x32::fn_cast<StepFn>(x32::core_va(static_cast<x32::u32>(kAir)));
-const auto CrushOrig = x32::fn_cast<StepFn>(x32::core_va(static_cast<x32::u32>(kCrush)));
-const auto Settings = x32::fn_cast<SettingsFn>(static_cast<x32::u32>(kSettings));
+constexpr uintptr_t kSiteAir = 0x85591C, kAir = ::game::exe::fn::submarineUnit::stepAirSupply, kSiteCrush = 0x85592B, kCrush = ::game::exe::fn::submarineUnit::stepCrushDepthDamage, kSettings = ::game::exe::fn::settings::get;
+using StepFn = void(__thiscall*)(uint8_t* unit, float dt);
+using SettingsFn = uint8_t* (*)();
+const auto AirOrig = reinterpret_cast<StepFn>(kAir);
+const auto CrushOrig = reinterpret_cast<StepFn>(kCrush);
+const auto Settings = reinterpret_cast<SettingsFn>(kSettings);
 volatile long g_air, g_airDiff, g_crush, g_crushDiff, g_unclean, g_unread;
 volatile long g_dive, g_diveDiff, g_diveBody, g_diveSkip, g_diveOrphan;
 DWORD g_diveTid;   // thread of the last dive call (diag: device thread vs simulation thread)
@@ -78,7 +78,7 @@ void Comp(ultra::CompStats& s) {   // 09/12 COMP line
 
 int PcMode() {
     uint16_t cw = 0;
-    cw = x32::asm_cw();
+    __asm { fnstcw cw }
     return (cw >> 8) & 3;
 }
 // replace=1: which path this call takes. pc = x87 precision control of the calling thread (0 PC24, 2 PC53).
@@ -154,7 +154,7 @@ void AirShadow(uint8_t* u, float dt, bool check) {
     if (!ok) { InterlockedIncrement(&g_unread); return; }
     if (!clean) { InterlockedIncrement(&g_unclean); return; }
     uint16_t acw = 0;
-    acw = x32::asm_cw();
+    __asm { fnstcw acw }
     if (((acw >> 8) & 3) == 2) sub_air_pc53(&io, dt); else sub_air(&io, dt);
     const float air = Field<float>(u, 0x127C);
     const bool differ = memcmp(&air, &io.air, 4) != 0 || u[0x1281] != io.needAir;
@@ -211,22 +211,22 @@ void __fastcall CrushHook(uint8_t* u, void*, float dt) {
 }
 
 // ---- dive law 0x936DC0 ----
-constexpr uintptr_t kSlotDive = 0xD196EC, kDive = 0x936DC0, kSiteHydro = 0x936DF8, kHydro = 0x9329C0;
-using GetVecFn = x32::GuestFn<x32::CC_THISCALL, float*(void* body, float* out)>;
-using SetVecFn = x32::GuestFn<x32::CC_THISCALL, void*(void* body, const float* v)>;
-using GetMatFn = x32::GuestFn<x32::CC_THISCALL, float*(void* body)>;
-using BoolFn = x32::GuestFn<x32::CC_THISCALL, bool(void* unit)>;
-using SeaFn = x32::GuestFn<x32::CC_THISCALL, bool(void* obj, int cls)>;
-using FloatFn = x32::GuestFn<x32::CC_THISCALL, float(void* unit)>;
-const auto Hydro = x32::fn_cast<StepFn>(kHydro);
-const auto GetLin = x32::fn_cast<GetVecFn>(0xC31F40);
-const auto GetAng = x32::fn_cast<GetVecFn>(0xC31F20);
-const auto GetMat = x32::fn_cast<GetMatFn>(0xC32000);
-const auto SetLin = x32::fn_cast<SetVecFn>(0xC37E50);
-const auto SetAng = x32::fn_cast<SetVecFn>(0xC37E20);
-const auto NeedAirFn = x32::fn_cast<BoolFn>(0x8522C0);
-const auto SeaClass = x32::fn_cast<SeaFn>(0x927F10);
-const auto SpeedRef = x32::fn_cast<FloatFn>(0x80FC30);
+constexpr uintptr_t kSlotDive = ::game::exe::var::rdata::slotDive, kDive = ::game::exe::fn::ships::BSP_SubmarineController_StepDepthPhysics, kSiteHydro = 0x936DF8, kHydro = ::game::exe::fn::other::BSP_UnitController_ApplyHydroForces;
+using GetVecFn = float*(__thiscall*)(void* body, float* out);
+using SetVecFn = void*(__thiscall*)(void* body, const float* v);
+using GetMatFn = float*(__thiscall*)(void* body);
+using BoolFn = bool(__thiscall*)(void* unit);
+using SeaFn = bool(__thiscall*)(void* obj, int cls);
+using FloatFn = float(__thiscall*)(void* unit);
+const auto Hydro = reinterpret_cast<StepFn>(kHydro);
+const auto GetLin = reinterpret_cast<GetVecFn>(0xC31F40);
+const auto GetAng = reinterpret_cast<GetVecFn>(0xC31F20);
+const auto GetMat = reinterpret_cast<GetMatFn>(0xC32000);
+const auto SetLin = reinterpret_cast<SetVecFn>(0xC37E50);
+const auto SetAng = reinterpret_cast<SetVecFn>(0xC37E20);
+const auto NeedAirFn = reinterpret_cast<BoolFn>(0x8522C0);
+const auto SeaClass = reinterpret_cast<SeaFn>(0x927F10);
+const auto SpeedRef = reinterpret_cast<FloatFn>(0x80FC30);
 StepFn g_diveOrig;
 struct DiveSnap { uint8_t* ctrl; bool ok; SubDiveIo io; float dt; uint16_t cw; };
 thread_local DiveSnap g_snap;   // per thread: the dive law runs on several game worker threads (SUBAI_DIVE_DIAG 08/12, 10 thread ids)
@@ -293,7 +293,7 @@ void __fastcall HydroSnap(uint8_t* ctrl, void*, float dt) {
     Hydro(ctrl, dt);
     if (g_noSnap) return;
     uint16_t cw = 0;
-    cw = x32::asm_cw();
+    __asm { fnstcw cw }
     InterlockedIncrement(&g_cw[(cw >> 8) & 3]);
     g_snap.cw = cw;
     g_diveTid = GetCurrentThreadId();
@@ -383,7 +383,7 @@ bool ReadDivePost(uint8_t* ctrl, uint8_t* u, const float* m, SubDiveIo& io, uint
             if (!Ptr(q)) return false;
             (void)Field<int>(q, 0x1B0);
         }
-        if (!Ptr(*reinterpret_cast<const x32::P4*>(u))) return false;    // vtable[34h] is called below
+        if (!Ptr(*reinterpret_cast<void* const*>(u))) return false;    // vtable[34h] is called below
         (void)Field<uint32_t>(u, 0x97C);
         memcpy(io.m, m, 36);
         memcpy(io.bands, u + 0x1200, 16);
@@ -444,8 +444,8 @@ bool DiveReplace(uint8_t* ctrl, float dt, int pc) {
     memcpy(io.m2, m2 + 6, 12);
     io.speedRef = SpeedRef(u);               // 0x9371C1
     float pos[4];
-    using Vt34Fn = x32::GuestFn<x32::CC_THISCALL, float*(void* unit, float* out)>;
-    x32::fn_cast<Vt34Fn>(x32::vtab(u)[0x34 / 4])(u, pos);   // 0x9371E5: result unused by the law
+    using Vt34Fn = float*(__thiscall*)(void* unit, float* out);
+    reinterpret_cast<Vt34Fn>((*reinterpret_cast<void***>(u))[0x34 / 4])(u, pos);   // 0x9371E5: result unused by the law
     const float pitchIn = io.pitch, sink74In = io.sink1274;
     const uint8_t f78In = io.flag1278, f6CIn = io.flag126C;
     if (pc == 2) sub_dive_pc53(&io, dt); else sub_dive(&io, dt);
@@ -481,15 +481,27 @@ void __fastcall DiveHook(uint8_t* ctrl, void*, float dt) {
 bool HookDive() {
     auto* slot = reinterpret_cast<uintptr_t*>(kSlotDive);
     if (*slot != kDive) { Log("subai: slot %08X holds %08X, not %08X - dive not hooked", kSlotDive, *slot, kDive); return false; }
-    g_diveOrig = x32::fn_cast<StepFn>(*slot);
+    g_diveOrig = reinterpret_cast<StepFn>(*slot);
     DWORD old;
-    if (!x32::port_protect(__FILE__, __LINE__, slot, 4, PAGE_READWRITE, &old)) return false;
+    if (!VirtualProtect(slot, 4, PAGE_READWRITE, &old)) return false;
     *slot = reinterpret_cast<uintptr_t>(&DiveHook);
-    x32::port_protect(__FILE__, __LINE__, slot, 4, old, &old);
+    VirtualProtect(slot, 4, old, &old);
     return true;
 }
 
-bool Retarget(uintptr_t, uintptr_t expect, const void* hook) { HookJmp("subai", expect, nullptr, 0, hook); return true; }
+bool Retarget(uintptr_t site, uintptr_t expect, const void* hook) {
+    auto* c = reinterpret_cast<uint8_t*>(site);
+    int32_t rel;
+    memcpy(&rel, c + 1, 4);
+    if (c[0] != 0xE8 || site + 5 + rel != expect) { Log("subai: %08X is not call %08X - not hooked", site, expect); return false; }
+    DWORD old;
+    if (!VirtualProtect(c, 5, PAGE_EXECUTE_READWRITE, &old)) return false;
+    const int32_t nrel = static_cast<int32_t>(reinterpret_cast<uintptr_t>(hook) - (site + 5));
+    memcpy(c + 1, &nrel, 4);
+    VirtualProtect(c, 5, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), c, 5);
+    return true;
+}
 }  // namespace
 
 void Install() {
@@ -498,8 +510,7 @@ void Install() {
     const bool a = Retarget(kSiteAir, kAir, reinterpret_cast<const void*>(&AirHook));
     const bool c = Retarget(kSiteCrush, kCrush, reinterpret_cast<const void*>(&CrushHook));
     bool d = false;
-    if (false)   /* x64: its way back to the exe needs a wrapper inside 936DC0 (HydroSnap); the translated 936DC0 runs */
-     {
+    if (IniInt("subai", "dive", 1)) {
         d = Retarget(kSiteHydro, kHydro, reinterpret_cast<const void*>(&HydroSnap)) && HookDive();
     }
     g_sumAt = GetTickCount();

@@ -8,8 +8,8 @@
 // The two patches are SSE in the exe (plain float here), only the wave clock is x87.
 #pragma once
 #include "plane_kernel.h"
-#include "../../game/physics/physics/include/bsp_ship.h"   // BspsPatch, HEEL2
-#include "../sub_core.h"
+#include "../../modules/physics/include/bsp_ship.h"   // BspsPatch, HEEL2
+#include "../../shared/sub_core.h"
 
 namespace shk {
 
@@ -60,14 +60,21 @@ struct Tuning {                          // the same for every ship of a batch
     float G(uint32_t off) const { return g[(off - 0x220) >> 2]; }
 };
 
-#if defined(BSP_X86)
-inline float SinD(double a) { float r; r = x32::asm_sin(a);
-
- return r; }
+#if defined(_M_IX86)
+inline float SinD(double a) { float r; __asm { fld a
+                                               fsin
+                                               fstp r } return r; }
 #else
+#ifndef BSP_X87T_ABI   // the bytes read their arguments from rcx, rdx, r8, r9 (Windows x64); g++ (the Linux host) calls them the same way
+#if defined(__GNUC__)
+#define BSP_X87T_ABI __attribute__((ms_abi))
+#else
+#define BSP_X87T_ABI
+#endif
+#endif
 //                                                        fld qword [rcx]  fsin  fstp dword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kSinD[] = {0xDD, 0x01, 0xD9, 0xFE, 0xD9, 0x1A, 0xC3, 0xCC};
-inline float SinD(double a) { float r; reinterpret_cast<void (*)(const double*, float*)>(reinterpret_cast<uintptr_t>(kSinD))(&a, &r); return r; }
+inline float SinD(double a) { float r; reinterpret_cast<void (BSP_X87T_ABI *)(const double*, float*)>(reinterpret_cast<uintptr_t>(kSinD))(&a, &r); return r; }
 #endif
 inline float AbsBits(float x) { uint32_t u; memcpy(&u, &x, 4); u &= 0x7FFFFFFFu; memcpy(&x, &u, 4); return x; }
 

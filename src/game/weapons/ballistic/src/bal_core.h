@@ -35,9 +35,9 @@ enum : uint32_t {
     V = 0x80000000u,          // vcall: id = V | slot, ecx = đối tượng
     FSIN = 0xF5100001u,       // fsin x87 (đối số float, kết quả fstp dword)
     FCOS = 0xF5100002u,
-    ATAN2 = 0x00BF701Au,      // _CIatan2: atan2(ST1 = y, ST0 = x)
-    ASIN = 0x0042CF10u,       // asin có kẹp (stdcall float)
-    G_WORLD_FIELD = 0xF87574u // hằng đẩy vào 0x84C430
+    ATAN2 = ::game::exe::fn::libcrt::atan2,      // _CIatan2: atan2(ST1 = y, ST0 = x)
+    ASIN = ::game::exe::fn::other::BSP_Geometry_AsinClamped,       // asin có kẹp (stdcall float)
+    G_WORLD_FIELD = ::game::exe::var::nowhere // hằng đẩy vào 0x84C430
 };
 
 // ------------------------------------------------------------------ kiểu x87
@@ -137,7 +137,7 @@ struct Host {
         return h->callf(h->ctx, id, ecx, edx, a, n);
     }
     template <class M> void refresh(const M& m, uint32_t ent) const {            // if (!ent[C8]) 0x414DB0(ent)
-        if (m.rb(ent + 0xC8) == 0) u(0x414DB0, ent);
+        if (m.rb(ent + 0xC8) == 0) u(::game::exe::fn::entity::refreshWorld, ent);
     }
     float fsin(float x) const { uint32_t a = fb(x); return f(FSIN, 0, 0, &a, 1); }
     float fcos(float x) const { uint32_t a = fb(x); return f(FCOS, 0, 0, &a, 1); }
@@ -351,7 +351,7 @@ template <class M> inline void pose_dirty(const M& m, const Host& H, uint32_t en
     uint32_t c = m.ru(ent + 0x48);
     m.wb(ent + 0xC8, 0);
     m.wb(ent + 0x10C, 0);
-    while (c) { H.u(0x42ED50, c); c = m.ru(c + 0x44); }
+    while (c) { H.u(::game::exe::fn::entity::forgetWorld, c); c = m.ru(c + 0x44); }
 }
 
 // bản trên bộ nhớ game (rec = địa chỉ bản ghi; con trỏ 32 bit)
@@ -396,8 +396,8 @@ template <class R, class M> inline void bullet_tick_6e6490(const M& m, const Hos
     uint32_t mode = H.u(V | 0x2C, rec + BR::SHOT);
     uint32_t slot = mode ? 0x120 : 0x11C;
     uint32_t fn = m.ru(m.ru(rec) + slot);
-    if (fn == 0x6E65F0) m_bullet_drag<R>(m, rec, dt);
-    else if (fn == 0x6E65C0) m_bullet_gravity<R>(m, rec, dt);
+    if (fn == ::game::exe::fn::other::BSP_Projectile_ApplyDragToVelocity) m_bullet_drag<R>(m, rec, dt);
+    else if (fn == ::game::exe::fn::other::BSP_Projectile_ApplyGravityToVelocity) m_bullet_gravity<R>(m, rec, dt);
     else { uint32_t a = fb(dt); H.u(V | slot, rec, 0, &a, 1); }
     uint32_t ent = m.ru(rec + BR::ENT);
     if (m.rb(ent + 0x5C)) {
@@ -408,12 +408,12 @@ template <class R, class M> inline void bullet_tick_6e6490(const M& m, const Hos
         uint32_t a[11] = {m.ru(rec + BR::PREV), m.ru(rec + BR::PREV + 4), m.ru(rec + BR::PREV + 8),
                           m.ru(ent + 0xFC), m.ru(ent + 0x100), m.ru(ent + 0x104),
                           shot, owner, cls, G_WORLD_FIELD, rec + BR::EXTRA};
-        H.u(0x84C430, flagA, 1, a, 11);
+        H.u(::game::exe::fn::hit::testHit, flagA, 1, a, 11);
     }
     if (ja_(L<R>(m.rf(rec + BR::FT)), L<R>(m.rf(cls + 0x54)))) {
         uint32_t z = 0, two = 2;
-        H.u(0x696350, ent, 0, &z, 1);
-        H.u(0x926D90, ent, 0, &two, 1);
+        H.u(::game::exe::fn::entity::runsOut, ent, 0, &z, 1);
+        H.u(::game::exe::fn::entity::remove, ent, 0, &two, 1);
     }
 }
 
@@ -472,7 +472,7 @@ template <class R, class M> inline void shot_grace_6e6900(const M& m, const Host
     if (ja_(R(0.0f), L<R>(t))) {
         uint32_t s = shot + 0xB4;
         uint32_t c = m.ru(s + 0x14);
-        if (c) { H.u(0x6952A0, c, s); m.wu(s + 0x14, 0); }
+        if (c) { H.u(::game::exe::fn::entity::watchEnds, c, s); m.wu(s + 0x14, 0); }
     }
 }
 
@@ -490,9 +490,9 @@ template <class R, class M> inline void bomb_tick_6e1300(const M& m, const Host&
     uint32_t mode = H.u(V | 0x2C, shotp);
     uint32_t slot = mode ? 0x1A0 : 0x19C;
     uint32_t fn = m.ru(m.ru(rec) + slot);
-    if (fn == 0x6E1510) bomb_air_6e1510<R>(m, rec, dt);
-    else if (fn == 0x6E27F0) {}
-    else if (fn == 0x857480) torpedo_swim_857480<R>(m, H, rec, dt, ocean, gate130, gate13c);
+    if (fn == ::game::exe::fn::units::fallOn) bomb_air_6e1510<R>(m, rec, dt);
+    else if (fn == ::game::exe::fn::ships::function_6E27F0) {}
+    else if (fn == ::game::exe::fn::weapons::BSP_TorpedoProjectile_StepMotion) torpedo_swim_857480<R>(m, H, rec, dt, ocean, gate130, gate13c);
     else { uint32_t a = fb(dt); H.u(V | slot, rec, 0, &a, 1); }
     if (m.rb(rec + 0x5C)) {
         float arm = m.rf(te + 0x78);
@@ -501,7 +501,7 @@ template <class R, class M> inline void bomb_tick_6e1300(const M& m, const Host&
         } else {
             uint8_t fa = 1, fbb = 1;                              // 0x6E2800
             uint32_t f14 = m.ru(m.ru(rec) + 0x1A4);
-            if (f14 != 0x6E2800) {
+            if (f14 != ::game::exe::fn::ai::BombProjectile_VSlot1A4_SetBothTrue) {
                 uint8_t o[2] = {0, 0};
                 H.u(V | 0x1A4, rec, 0, nullptr, 0, nullptr, 0, o, 2);
                 fa = o[0]; fbb = o[1];
@@ -513,7 +513,7 @@ template <class R, class M> inline void bomb_tick_6e1300(const M& m, const Host&
             uint32_t a[11] = {m.ru(rec + BB::PREV), m.ru(rec + BB::PREV + 4), m.ru(rec + BB::PREV + 8),
                               m.ru(rec + 0xFC), m.ru(rec + 0x100), m.ru(rec + 0x104),
                               shot, owner, cls, G_WORLD_FIELD, rec + BB::EXTRA};
-            H.u(0x84C430, fa, fbb, a, 11);
+            H.u(::game::exe::fn::hit::testHit, fa, fbb, a, 11);
         }
     }
     if (world_mode != 2) {
@@ -523,13 +523,13 @@ template <class R, class M> inline void bomb_tick_6e1300(const M& m, const Host&
             if (m.ru(cls + 0xD4)) {
                 // review_bullet_step 09/12: dword đẩy ở 0x6E14B7 (trước call 0x427EB0) là đối số của 0x84B6F0 (RET 4,
                 // đọc [esp+4] = con trỏ hướng, hàng F world); 0x427EB0 không đọc stack (RET) và trả con trỏ vị trí.
-                uint32_t dir = H.u(0x42D7E0, rec) + 0x20;
-                uint32_t pos = H.u(0x427EB0, rec);
-                H.u(0x84B6F0, cls + 0xD4, pos, &dir, 1);
+                uint32_t dir = H.u(::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix, rec) + 0x20;
+                uint32_t pos = H.u(::game::exe::fn::entity::worldPosition, rec);
+                H.u(::game::exe::fn::shot::endEffect, cls + 0xD4, pos, &dir, 1);
             }
             uint32_t z = 0, two = 2;
-            H.u(0x696350, rec, 0, &z, 1);
-            H.u(0x926D90, rec, 0, &two, 1);
+            H.u(::game::exe::fn::entity::runsOut, rec, 0, &z, 1);
+            H.u(::game::exe::fn::entity::remove, rec, 0, &two, 1);
             return;
         }
     }
@@ -555,8 +555,8 @@ template <class R, class M> inline void torpedo_steer_856bb0(const M& m, const H
             if (m.ru(rec + 0x3BC)) {
                 uint32_t slot = rec + 0x4FC;
                 uint32_t cur = m.ru(rec + 0x510);
-                if (cur) { H.u(0x6952A0, cur, slot); m.wu(slot + 0x14, 0); }
-                uint32_t obj = H.u(0x8053C0, m.ru(m.ru(rec + 0x3BC) + 0x54));
+                if (cur) { H.u(::game::exe::fn::entity::watchEnds, cur, slot); m.wu(slot + 0x14, 0); }
+                uint32_t obj = H.u(::game::exe::fn::entity::knowledgeOf, m.ru(m.ru(rec + 0x3BC) + 0x54));
                 uint32_t node = m.ru(obj + 0xDE8);
                 while (node) {
                     uint32_t cand = m.ru(m.ru(node + 8) + 4);
@@ -570,7 +570,7 @@ template <class R, class M> inline void torpedo_steer_856bb0(const M& m, const H
                             float d1[3], d2[3];
                             bool rr = m.rb(rec + 0xC8) == 0;
                             for (int i = 0; i < 3; i++) d1[i] = st(L<R>(m.rf(best + 0xFC + 4 * i)) - L<R>(m.rf(rec + 0xFC + 4 * i)));
-                            if (rr) H.u(0x414DB0, rec);
+                            if (rr) H.u(::game::exe::fn::entity::refreshWorld, rec);
                             H.refresh(m, cand);
                             for (int i = 0; i < 3; i++) d2[i] = st(L<R>(m.rf(cand + 0xFC + 4 * i)) - L<R>(m.rf(rec + 0xFC + 4 * i)));
                             float l1 = vlensq_4193e0<R>(d1);
@@ -580,9 +580,9 @@ template <class R, class M> inline void torpedo_steer_856bb0(const M& m, const H
                         if (take) {
                             uint32_t c = m.ru(slot + 0x14);
                             if (c != cand) {
-                                if (c) H.u(0x6952A0, c, slot);
+                                if (c) H.u(::game::exe::fn::entity::watchEnds, c, slot);
                                 m.wu(slot + 0x14, cand);
-                                H.u(0x694A60, cand, slot);
+                                H.u(::game::exe::fn::entity::watch, cand, slot);
                             }
                         }
                     }
@@ -604,7 +604,7 @@ template <class R, class M> inline void torpedo_steer_856bb0(const M& m, const H
             topy_521370<R>(H, n, tPitch, tYaw);
             m.wf(rec + 0x46C, tYaw);
             if (f_ja(m.rf(cls + 0xF4), 0.0f) && H.vflag(m.ru(rec + 0x510), 0x5C, 8) &&
-                !(H.u(0x852820, m.ru(rec + 0x510)) & 0xFF)) {
+                !(H.u(::game::exe::fn::entity::isAtTorpedoDepth, m.ru(rec + 0x510)) & 0xFF)) {
                 float e = wrap_438b10<R>(oPitch, tPitch);
                 float lim = st(L<R>(m.rf(cls + 0xF4)) * L<R>(dt));
                 if (ja_(L<R>(e), L<R>(lim))) e = lim;
@@ -626,7 +626,7 @@ template <class R, class M> inline void torpedo_steer_856bb0(const M& m, const H
     H.refresh(m, rec);
     H.refresh(m, rec);
     uint32_t wa[2] = {m.ru(rec + 0xFC), m.ru(rec + 0x104)};
-    float h = H.f(0x78CF20, ocean, 0, wa, 2);
+    float h = H.f(::game::exe::fn::sea::waveHeight, ocean, 0, wa, 2);
     H.refresh(m, rec);
     float t = st(L<R>(m.rf(rec + 0x100)) - L<R>(m.rf(rec + 0x47C)));
     float a = st(-(L<R>(t) * L<R>(m.rf(rec + 0x480)) - L<R>(m.rf(rec + 0x484)) * L<R>(h)));
@@ -639,7 +639,7 @@ template <class R, class M> inline void torpedo_steer_856bb0(const M& m, const H
     float yaw = H.atan2_(m.rf(rec + 0xEC), m.rf(rec + 0xF4));
     float e = -wrap_438b10<R>(yaw, m.rf(rec + 0x46C));
     float k = 1.0f;
-    if (gate13c) { uint32_t ka[2] = {0xF, rec}; k = H.f(0x8E6430, 0, 0, ka, 2); }
+    if (gate13c) { uint32_t ka[2] = {0xF, rec}; k = H.f(::game::exe::fn::sea::modifierProduct, 0, 0, ka, 2); }
     float rate = st(((L<R>(m.rf(cls + 0xE8)) * K<R>(PI_D)) / K<R>(180.0)) * L<R>(k));
     if (ja_(L<R>(e), L<R>(rate))) e = rate;
     float nr = -rate;
@@ -688,7 +688,7 @@ template <class R, class M> void torpedo_swim_857480(const M& m, const Host& H, 
     m.wf(rec + 0x31C, st(L<R>(s1) + L<R>(r1)));
     m.wf(rec + 0x320, st(L<R>(s2) + L<R>(r2)));
     float k = 1.0f;
-    if (gate130) { uint32_t ka2[2] = {0xE, rec}; k = H.f(0x8E6430, 0, 0, ka2, 2); }
+    if (gate130) { uint32_t ka2[2] = {0xE, rec}; k = H.f(::game::exe::fn::sea::modifierProduct, 0, 0, ka2, 2); }
     float w = m.rf(rec + 0x470);
     float t0 = st(L<R>(Fx) * L<R>(w));
     float t1 = st(L<R>(Fy) * L<R>(w));
@@ -714,11 +714,11 @@ template <class R> inline bool water_trace_84b380(const Host& H, const Segs& sg,
     for (uint32_t i = 0; i < sg.count; i++) {
         const float* q = sg.s + 6 * i;
         uint32_t wa[2] = {fb(q[3]), fb(q[4])};
-        float h = H.f(0x78CF20, ocean, 0, wa, 2);
+        float h = H.f(::game::exe::fn::sea::waveHeight, ocean, 0, wa, 2);
         if (jbe_(L<R>(q[4]), L<R>(h))) {
             float o[3];
             uint32_t a[7] = {pu(o), fb(q[0]), fb(q[1]), fb(q[2]), fb(q[3]), fb(q[4]), fb(q[5])};
-            H.u(0x78D1B0, ocean, 0, a, 7, nullptr, 0, o, 3);
+            H.u(::game::exe::fn::sea::meetWave, ocean, 0, a, 7, nullptr, 0, o, 3);
             out[0] = o[0]; out[1] = o[1]; out[2] = o[2];
             return true;
         }
@@ -762,7 +762,7 @@ template <class R, class M> inline uint32_t sweep_84bf00(const M& m, const Host&
         uint32_t tr;
         if (H.u(V | 0x2C, shot) != 0 && m.rb(cls + 0x74) == 0) {
             uint32_t o[4];
-            H.u(0x84B4B0, pu(buf), pu(&sg), nullptr, 0, &sg, 6, o, 4);
+            H.u(::game::exe::fn::hit::meetSeaFloor, pu(buf), pu(&sg), nullptr, 0, &sg, 6, o, 4);
             std::memcpy(buf, o, 16);
             tr = (uint8_t)o[3];
         } else {
@@ -772,13 +772,13 @@ template <class R, class M> inline uint32_t sweep_84bf00(const M& m, const Host&
         }
         if (tr) wHit = 1;
         uint32_t ra[2] = {m.ru(cls + 0xAC), m.ru(cls + 0xB0)};
-        float r = H.f(0xBD2F10, 1, 0, ra, 2);
+        float r = H.f(::game::exe::fn::random::between, 1, 0, ra, 2);
         uint32_t rb_ = fb(r);
-        H.u(0x428420, pu(&sg), 0, &rb_, 1, &sg, 6);
+        H.u(::game::exe::fn::hit::widen, pu(&sg), 0, &rb_, 1, &sg, 6);
         uint32_t filt = owner ? H.u(V | 0xB0, owner) : 0;
-        uint32_t idx = H.u(0x42E630);
+        uint32_t idx = H.u(::game::exe::fn::hit::space);
         uint32_t sa[3] = {pu(&sg), filt, pu(rec)};
-        uint8_t bl = (uint8_t)H.u(0x98B370, idx, 0, sa, 3, &sg, 6, rec, 4);
+        uint8_t bl = (uint8_t)H.u(::game::exe::fn::hit::meetsObject, idx, 0, sa, 3, &sg, 6, rec, 4);
         uint32_t ent = rec[0];
         if (team && bl && ent) {
             if (H.vflag(ent, 0x5C, 0xF)) {
@@ -800,15 +800,15 @@ template <class R, class M> inline uint32_t sweep_84bf00(const M& m, const Host&
             if (bl && rec[0]) {
                 uint32_t pr[2] = {1, m.ru(shot + 0xCC)};
                 uint32_t a = pu(pr);
-                H.u(0x84AFD0, rec[0], 0, &a, 1, pr, 2);
+                H.u(::game::exe::fn::hit::tellHit, rec[0], 0, &a, 1, pr, 2);
             }
             uint32_t a[4] = {edx, pu(blk), 1, arg5};
-            ret = H.u(0x84BC60, shot, (edx & 0xFFFFFF00u) | bl, a, 4, blk, 28);
+            ret = H.u(::game::exe::fn::hit::shotHits, shot, (edx & 0xFFFFFF00u) | bl, a, 4, blk, 28);
         } else if (wHit) {
             if (hasUnit) {
                 bl = 0;
                 edx &= 0xFFFFFF00u;
-                if (ebp && (m.rb(ebp + 0x60) || m.rb(ebp + 0x5D))) H.u(0x7BC4E0, ebp);
+                if (ebp && (m.rb(ebp + 0x60) || m.rb(ebp + 0x5D))) H.u(::game::exe::fn::hit::planeHitsWater, ebp);
             } else {
                 bl = flagA;
             }
@@ -818,7 +818,7 @@ template <class R, class M> inline uint32_t sweep_84bf00(const M& m, const Host&
                     if (hasUnit) ret = 2;
                     else {
                         uint32_t a[4] = {edx, pu(blk), 2, arg5};
-                        ret = H.u(0x84BC60, shot, (edx & 0xFFFFFF00u) | bl, a, 4, blk, 28);
+                        ret = H.u(::game::exe::fn::hit::shotHits, shot, (edx & 0xFFFFFF00u) | bl, a, 4, blk, 28);
                     }
                 }
             } else {
@@ -828,7 +828,7 @@ template <class R, class M> inline uint32_t sweep_84bf00(const M& m, const Host&
             }
         }
     }
-    if (rec[15]) H.u(0x4704B0, pu(rec));
+    if (rec[15]) H.u(::game::exe::fn::hit::letGo, pu(rec));
     return ret;
 }
 // 0x84C430: một đoạn (start -> end) bằng giá trị, cờ CL/DL

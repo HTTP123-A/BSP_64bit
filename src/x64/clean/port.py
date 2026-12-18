@@ -3,7 +3,7 @@
 # gen_src and wrap are generated: never edit, never commit.
 import sys,os,re,json,subprocess,hashlib,concurrent.futures as F
 C=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,C); import exe_rows   # row keys: 0x... or EXE_ROW(fn::name) (exe_rows.py)
-H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC',os.path.join(os.path.dirname(os.path.dirname(H)),'vendor','bsp_src','src')); G=os.path.join(C,'gen_src')   # BSP_SRC default: the copy in this repository (vendor/bsp_src = world_readers_x64 25d6bca)
+H=os.path.dirname(C); SRC=os.environ.get('BSP_SRC') or (lambda r:(sys.path.insert(0,os.path.join(r,'tools','build')),__import__('stage_bsp_src').stage(os.path.join(r,'out','bsp_src_stage')),os.path.join(r,'out','bsp_src_stage'))[2])(os.path.dirname(os.path.dirname(H))); G=os.path.join(C,'gen_src')   # BSP_SRC default: the copy in this repository (vendor/bsp_src = world_readers_x64 25d6bca)
 ENV64=H+'/proto/env64.txt'   # the MSVC environment: only the compile steps need it (overlay does not: the Linux host runs overlay on Ubuntu-bound trees without it)
 env=dict(l.rstrip('\n').split('=',1) for l in open(ENV64,errors='replace') if '=' in l) if os.path.exists(ENV64) else {}; P=env[next(x for x in env if x.upper()=='PATH')].split(';') if env else []
 CL=next((p+'\\cl.exe' for p in P if os.path.exists(p+'\\cl.exe')),None)

@@ -1,16 +1,24 @@
 #include "ultra.h"
-#include "bspauto.h"   // BSPCHECK: frames + exception count
+#include "features/bspauto.h"   // BSPCHECK: frames + exception count
 #include <cstdlib>
 #include <cstring>
 #include <cstdio>
 #include <tlhelp32.h>   // CPU64 report: child processes
-namespace lg { static long g_brTrips, g_brSkips; }
+#include "lg_breaker_stats.h"   // CPU64 report: lg::Client breaker counters
 #include <powerbase.h>   // CPU64 report: CallNtPowerInformation (clock, throttling)
 #pragma comment(lib, "powrprof.lib")
 
 namespace ultra {
-const char* PortIniPath();
-static const char* IniPath() { return PortIniPath(); }
+static const char* IniPath() {
+    static char path[MAX_PATH];
+    if (!path[0]) {
+        GetModuleFileNameA(nullptr, path, MAX_PATH);           // the exe
+        char* slash = nullptr;
+        for (char* p = path; *p; ++p) if (*p == '\\') slash = p;
+        if (slash) { slash[1] = 0; strcat_s(path, "bsp_ultra.ini"); }
+    }
+    return path;
+}
 
 // [replace_all] enabled=1 (L 09/12, milestone REPLACE_ALL, MOD\SPRINT_64BIT_2026-12-08.md): every ported module runs its
 // C++ replace. A key written in bsp_ultra.ini always wins, so one module can be turned back to the exe for a bisect, for
@@ -210,9 +218,9 @@ void CompPrintAll() {
     // L 10/12 (pipeline numeric checks): DLL-wide counters as key=value. fatal_first_chance = fatal exception codes seen
     // first-chance by the vectored handler (status.cpp; the game's own handlers may still recover from some)
     ultra::bspauto::Snapshot sn{};
-    
+    ultra::bspauto::GetSnapshot(sn);
     WriteCallList();
-    Log("BSPCHECK dll_frames=%u fatal_first_chance=%ld comp_components=%ld", sn.frames, 0L, n);
+    Log("BSPCHECK dll_frames=%u fatal_first_chance=%ld comp_components=%ld", sn.frames, ultra::bspauto::ExceptionCount(), n);
 }
 // CPU64 (logic-64 11/12, CHUA THU in game): user 13:39-13:46 lag spiral (host + 12 bsp_logic64 workers + game threads on
 // 16 logical CPUs). Every report: CPU time of the game and of each child process (workers, r4 host) over the interval, in %
@@ -329,7 +337,7 @@ void LogReplaceAll() {
         if (ReleaseOn()) {
             int over = 0;
             for (const auto& d : kRelease) if (InIni(d.section, d.key)) ++over;
-            Log("preset: release (%d check/shadow/verify/dump keys forced off, %d of them also set in the ini: ignored). untested",
+            Log("preset: release (%d check/shadow/verify/dump keys forced off, %d of them also set in the ini: ignored). CHUA THU",
                 int(sizeof kRelease / sizeof kRelease[0]), over);
             for (const auto& d : kRelease)
                 if (InIni(d.section, d.key)) {

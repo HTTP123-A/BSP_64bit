@@ -5,10 +5,12 @@
 //   pilot=0      what a pilot does next in an attack run, a rocket run or a dogfight
 //   formation=0  planes in a squadron: keep apart, hold the place, catch up (ai_clean_flight.cpp)
 //   clocks=0     clocks of paths and strafing runs (ai_clean_flight.cpp)
+//   target=0     which ship a gun picks (modules/ai64/adapter32/gun_choice.cpp)
 #include "ai_clean.h"
 #include <cstring>
 #include <vector>
-#include "../ai/ai/clean/pilot.h"
+#include "../../modules/ai64/adapter32/ai64_api.h"
+#include "../../modules/ai/clean/pilot.h"
 
 namespace ultra::aiclean {
 namespace {
@@ -177,20 +179,20 @@ void __fastcall dogfightRule(DogfightTask* task, int, float) {
 // ---- installing
 #define ROW(VA, FUNCTION, BYTES, GROUP, CALLS) {VA, #FUNCTION, reinterpret_cast<const void*>(&FUNCTION), BYTES, &GROUP, &CALLS}
 const Row kRows[] = {
-    ROW(0x41BC20, terrainHeight, 8, g_avoid, g_terrainCalls),
-    ROW(0x417FA0, cellAt, 12, g_avoid, g_cellCalls),
-    ROW(0x419FC0, distanceToCoast, 4, g_avoid, g_coastCalls),
-    ROW(0x4158E0, firstCoastHit, 12, g_avoid, g_hitCalls),
-    ROW(0x415970, limitTurn, 16, g_avoid, g_turnCalls),
-    ROW(0x415D70, turnRoom, 24, g_avoid, g_roomCalls),
-    ROW(0x416B50, isInside, 4, g_avoid, g_insideCalls),
-    ROW(0x416F30, nearestBoundary, 20, g_avoid, g_boundaryCalls),
-    ROW(0x4171F0, distanceToWay, 8, g_avoid, g_wayCalls),
-    ROW(0x41AEA0, zoneSide, 12, g_avoid, g_sideCalls),
-    ROW(0x41B290, slideAlong, 12, g_avoid, g_slideCalls),
-    ROW(0x9CC690, strafeRule, 4, g_pilot, g_strafeCalls),
-    ROW(0x7B7050, rocketRule, 4, g_pilot, g_rocketCalls),
-    ROW(0x9AAFA0, dogfightRule, 4, g_pilot, g_dogfightCalls),
+    ROW(::game::exe::fn::planes::groundForPilots, terrainHeight, 8, g_avoid, g_terrainCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZoneLayer_WorldToCell, cellAt, 12, g_avoid, g_cellCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZoneSegmentList_PointDistance, distanceToCoast, 4, g_avoid, g_coastCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZoneSegmentList_NearestHit, firstCoastHit, 12, g_avoid, g_hitCalls),
+    ROW(::game::exe::fn::shipAi::refreshZones, limitTurn, 16, g_avoid, g_turnCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_SelectedEndpointClearance_00415D70, turnRoom, 24, g_avoid, g_roomCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_ContainsPoint, isInside, 4, g_avoid, g_insideCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_ClosestOffsetBoundaryPoint, nearestBoundary, 20, g_avoid, g_boundaryCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_MinSegmentBoundaryDistance, distanceToWay, 8, g_avoid, g_wayCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_DistanceAndBoundaryDirection, zoneSide, 12, g_avoid, g_sideCalls),
+    ROW(::game::exe::fn::ai::BSP_AvoidZone_SlackTangent, slideAlong, 12, g_avoid, g_slideCalls),
+    ROW(::game::exe::fn::ai::BSP_BotTaskStrafe_StateRule, strafeRule, 4, g_pilot, g_strafeCalls),
+    ROW(::game::exe::fn::weapons::BSP_BotTaskRocket_Rule, rocketRule, 4, g_pilot, g_rocketCalls),
+    ROW(::game::exe::fn::ai::BSP_BotTaskDogfight_UpdateTransitions_Provisiona, dogfightRule, 4, g_pilot, g_dogfightCalls),
 };
 template <class F> void forEachRow(F f) {
     for (const Row& r : kRows) f(r);
@@ -209,17 +211,24 @@ void report(CompStats& s) {
 }
 }  // namespace
 
-bool replaceOlderCopy(uintptr_t va, const char* name, const void* function, unsigned, volatile long* calls) {
-    return HookRetarget(name, va, function, calls) || HookJmp(name, va, nullptr, 0, function);
+bool replaceOlderCopy(uintptr_t va, const char* name, const void* function, unsigned stackBytes, volatile long* calls) {
+    uintptr_t known = 0;
+    const char* const owner = HookOwner(va, &known);
+    const auto* const code = reinterpret_cast<const uint8_t*>(va);
+    int32_t way;
+    std::memcpy(&way, code + 1, 4);
+    if (owner == nullptr || code[0] != 0xE9 || va + 5 + static_cast<uintptr_t>(way) != known) { Log("ai_clean: %s left alone, %s", name, owner != nullptr ? "its jump was changed" : "no older copy there"); return false; }
+    const void* const target = HookKeepThunk(va, 6, stackBytes, 0xFF, function);      // some callers count on ecx, edx and the xmm registers
+    return target != nullptr && HookRetarget(name, va, target, calls);
 }
 void Install() {
-    
+    ai64::InstallSwitch();                                                   // [ai_clean] target
     bool any = false;
-    for (Switch* s : {&g_avoid, &g_pilot, &g_formation, &g_clocks}) any |= s->on = true;
+    for (Switch* s : {&g_avoid, &g_pilot, &g_formation, &g_clocks}) any |= s->on = IniInt("ai_clean", s->key, 0) != 0;
     if (!any) return;
     int count = 0;
     forEachRow([&count](const Row& r) { if (r.group->on) count += replaceOlderCopy(r.va, r.name, r.function, r.stackBytes, r.calls); });
     CompRegister("ai_clean", "own", &report);
-    Log("ai_clean: avoid=%d pilot=%d formation=%d clocks=%d, %d functions on - untested", g_avoid.on, g_pilot.on, g_formation.on, g_clocks.on, count);
+    Log("ai_clean: avoid=%d pilot=%d formation=%d clocks=%d, %d functions on - CHUA THU", g_avoid.on, g_pilot.on, g_formation.on, g_clocks.on, count);
 }
 }  // namespace ultra::aiclean

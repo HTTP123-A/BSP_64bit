@@ -5,8 +5,8 @@
 
 namespace ue {
 
-constexpr u32 kFree = 0xBF65AC;            // cdecl free
-constexpr u32 kFree2 = 0xBF6989;           // cdecl free (second CRT entry)
+constexpr u32 kFree = ::game::exe::fn::ship::deleteSlot;            // cdecl free
+constexpr u32 kFree2 = ::game::exe::fn::crt::free;           // cdecl free (second CRT entry)
 
 // ---------------------------------------------------------------- casts: o && vt5C(k) ? o : 0
 template <class E> inline u32 cast_if_kind(E& e, u32 o, u32 k) {
@@ -34,7 +34,7 @@ template <class E> u32 stationary_part_scene_84efe0(E& e, u32 s) {
 template <class E> u32 landfort_get_name_6f5980(E& e, u32 f) {
     if (e.r32(f + 0x15C) == 0) return e.r32(e.r32(f + 0x538) + 0x54);  // 6F5999 class name
     const u32 n = e.r32(f + 0x160);
-    return n ? n : 0xE19A60u;                                           // 6F5993 "" default
+    return n ? n : ::game::exe::var::data::data_E19A60;                                           // 6F5993 "" default
 }
 
 // ---------------------------------------------------------------- 006BC120 BSP_AirOpsBlock_OwnerMissingOrTornDown
@@ -55,39 +55,39 @@ template <class E> void unit_raise_secondary_load_9d4fe0(E& e, u32 u, u32 f) {
 }
 
 // ---------------------------------------------------------------- constructors (vtables from the exe)
-constexpr u32 kGunDescriptorConstructCommon = 0x442B90, kShipClassConstructBase = 0x963380;
+constexpr u32 kGunDescriptorConstructCommon = ::game::exe::fn::weapons::BSP_GunDescriptor_ConstructCommon, kShipClassConstructBase = ::game::exe::fn::shipClass::construct;
 template <class E> u32 construct_catapult_class_442ff0(E& e, u32 p) {
     call_v(e, kGunDescriptorConstructCommon, p, {});
-    e.w32(p, 0xCE46C0);
+    e.w32(p, ::game::exe::var::rdata::rdata_CE46C0);
     e.w32(p + 0x80, 0xB);
     return p;
 }
 template <class E> u32 destroyer_class_construct_963b20(E& e, u32 p) {
     call_v(e, kShipClassConstructBase, p, {});
-    e.w32(p, 0xD1ACF8);
-    e.w32(p + 0x6C, 0xD1ACF4);
+    e.w32(p, ::game::exe::var::rdata::rdata_D1ACF8);
+    e.w32(p + 0x6C, ::game::exe::var::rdata::rdata_D1ACF4);
     return p;
 }
 
 // ---------------------------------------------------------------- destructors
-constexpr u32 kPartEntryPointersResizeCleared = 0x710420;   // thiscall(v)(n) ret 4
+constexpr u32 kPartEntryPointersResizeCleared = ::game::exe::fn::other::BSP_UnitPartEntryPointers_ResizeCleared;   // thiscall(v)(n) ret 4
 template <class E> void part_entry_ptrs_destroy_711000(E& e, u32 v) {
     call_v(e, kPartEntryPointersResizeCleared, v, {0});
     call_v(e, kFree2, 0, {e.r32(v)});
 }
 // 006BDD80 airbase message: scalar deleting destructor (vtable reset to the base message, free on flag bit 0)
 template <class E> u32 airbase_message_delete_6bdd80(E& e, u32 m, u32 flags) {
-    e.w32(m, 0xCE4974);
+    e.w32(m, ::game::exe::vtable::Message);
     if (flags & 1) call_v(e, kFree, 0, {m});
     return m;
 }
-constexpr u32 kUnitVehicleBaseDestruct = 0x81F3A0;
+constexpr u32 kUnitVehicleBaseDestruct = ::game::exe::fn::unitLife::destructShip;
 template <class E> u32 mdestroyer_sdtor_6fe570(E& e, u32 p, u32 flags) {
     call_v(e, kUnitVehicleBaseDestruct, p, {});
     if (flags & 1) call_v(e, kFree2, 0, {p});
     return p;
 }
-constexpr u32 kStlListClear6c1430 = 0x6C1430, kCallbackOwnerDestroy = 0x695870;
+constexpr u32 kStlListClear6c1430 = ::game::exe::fn::other::STL_List_Clear_006c1430, kCallbackOwnerDestroy = ::game::exe::fn::observer::end;
 template <class E> u32 airops_callback_list_destruct_6c5000(E& e, u32 p) {
     call_v(e, kStlListClear6c1430, p + 0x14, {});
     return call_i(e, kCallbackOwnerDestroy, p, {});                    // 6C500E tail jmp
@@ -95,19 +95,19 @@ template <class E> u32 airops_callback_list_destruct_6c5000(E& e, u32 p) {
 
 // ---------------------------------------------------------------- 006EF860 BSP_Object_AcceptsRuntimeTypeToken stdcall(tok)
 template <class E> u32 accepts_rtt_token_6ef860(E& e, u32 tok) {
-    for (u32 a = 0x1090034; a != 0x1090040; a += 4)
+    for (u32 a = ::game::exe::var::describeType::base2; a != ::game::exe::var::data::data_1090040; a += 4)
         if (e.r32(a) == tok) return 1;
     return 0;
 }
 
 // ---------------------------------------------------------------- 0070F090 BSP_UnitPartNode_SphereOverlapForward
-constexpr u32 kCollisionNodeSphereOverlapDefault = 0x98AAE0;   // thiscall(node)(a0, f, a2, a3) ret 10h -> al
+constexpr u32 kCollisionNodeSphereOverlapDefault = ::game::exe::fn::other::BSP_CollisionNode_SphereOverlapDefault;   // thiscall(node)(a0, f, a2, a3) ret 10h -> al
 template <class E> u32 partnode_sphere_overlap_70f090(E& e, u32 n, u32 a0, u32 f, u32 a2, u32 a3) {
     return (call_i(e, kCollisionNodeSphereOverlapDefault, n, {a0, x87copy(f), a2, a3}) & 0xFF) ? 1u : 0u;
 }
 
 // ---------------------------------------------------------------- 0080DF90 BSP_UnitInstanceSkill_SetLevel (u)(lvl)
-constexpr u32 kUnitSkillApplyLevel = 0x9565A0;   // thiscall(u)(lvl) ret 4
+constexpr u32 kUnitSkillApplyLevel = ::game::exe::fn::planes::setSkill;   // thiscall(u)(lvl) ret 4
 template <class E> void unit_skill_set_level_80df90(E& e, u32 u, u32 lvl) {
     const u32 s = e.r32(u + 0x3B4);
     if (s) call_v(e, vfn(e, s, 0x18), s, {lvl});
@@ -129,7 +129,7 @@ template <class E> void part_release_selected_711080(E& e, u32 slot) {
 }
 
 // ---------------------------------------------------------------- 00740270 BSP_EntityLifeRef_Release (owner)(ref)
-constexpr u32 kPointerArrayEraseValue = 0x7400C0;   // thiscall(arr)(const T* v) ret 4
+constexpr u32 kPointerArrayEraseValue = ::game::exe::fn::scene::PointerArray_EraseValue;   // thiscall(arr)(const T* v) ret 4
 template <class E> void life_ref_release_740270(E& e, u32 o, u32 r) {
     const u32 mark = e.local_mark();
     const u32 slot = e.local(4);                                        // the argument slot ([esp+8])
@@ -141,9 +141,9 @@ template <class E> void life_ref_release_740270(E& e, u32 o, u32 r) {
 }
 
 // ---------------------------------------------------------------- 006E6BB0 BSP_Projectile_BindOwner (proj)(owner)
-constexpr u32 kAttackerHandleRepoint = 0x6E1B90;   // thiscall(h)(owner) ret 4
-constexpr u32 kObserverUnregisterPair = 0x6952A0;  // ECX = subject, EDX = pair
-constexpr u32 kObserverRegisterPair = 0x694A60;    // ECX = subject, EDX = pair
+constexpr u32 kAttackerHandleRepoint = ::game::exe::fn::mission::AttackerHandle_Repoint;   // thiscall(h)(owner) ret 4
+constexpr u32 kObserverUnregisterPair = ::game::exe::fn::entity::watchEnds;  // ECX = subject, EDX = pair
+constexpr u32 kObserverRegisterPair = ::game::exe::fn::entity::watch;    // ECX = subject, EDX = pair
 template <class E> void projectile_bind_owner_6e6bb0(E& e, u32 p, u32 owner) {
     if (e.r8(e.r32(p + 0xCC) + 0x5D) != 0) return;                     // 6E6BBD
     if (!owner) return;
@@ -155,7 +155,7 @@ template <class E> void projectile_bind_owner_6e6bb0(E& e, u32 p, u32 owner) {
         e.w32(pair + 0x14, owner);                                      // 6E6BF4 ([p+C8h])
         e.call(kObserverRegisterPair, owner, nullptr, 0, RET_VOID, pair);            // 6E6BF7
     }
-    e.w32(p + 0x94, 0x40400000u);                                       // 6E6BFC 3.0f
+    e.w32(p + 0x94, ::game::exe::floatBits(3.0f));                                       // 6E6BFC 3.0f
 }
 
 // ---------------------------------------------------------------- 0042BA00 BSP_Entity_GetWorldPosition (ent)(out) -> eax
@@ -178,9 +178,9 @@ template <class R, class E> float capture_ring_fill_6f1f90(E& e, u32 c) {
 
 // ---------------------------------------------------------------- 0074E7B0 BSP_UnitLeakManager_Construct (flooding)
 template <class E> u32 leak_manager_construct_74e7b0(E& e, u32 m) {
-    e.w32(m + 0x38, 0x43480000u);                                       // 200.0 (0xCE386C)
-    e.w32(m + 0x3C, 0x42700000u);                                       // 60.0 (0xCEB4B0)
-    e.w32(m, 0xD00514);
+    e.w32(m + 0x38, ::game::exe::floatBits(2e+02f));                                       // 200.0 (0xCE386C)
+    e.w32(m + 0x3C, ::game::exe::floatBits(6e+01f));                                       // 60.0 (0xCEB4B0)
+    e.w32(m, ::game::exe::var::rdata::rdata_D00514);
     e.w32(m + 0x1C, 0); e.w32(m + 0x18, 0); e.w32(m + 0x20, 0);
     e.w8(m + 0x24, 0);
     e.w32(m + 0x28, 0); e.w32(m + 0x2C, 0);
@@ -188,43 +188,43 @@ template <class E> u32 leak_manager_construct_74e7b0(E& e, u32 m) {
 }
 
 // ---------------------------------------------------------------- 00808200 BSP_SensorTableRow_Construct (7 cells of 0Ch)
-constexpr u32 kEhVectorCtor = 0xBF7CD1;   // stdcall(p, size, n, ctor, dtor) ret 14h
+constexpr u32 kEhVectorCtor = ::game::exe::fn::other::fn_BF7CD1;   // stdcall(p, size, n, ctor, dtor) ret 14h
 template <class E> u32 sensor_row_construct_808200(E& e, u32 r) {
-    call_v(e, kEhVectorCtor, 0, {r, 0xC, 7, 0x807B60, 0x808080});
+    call_v(e, kEhVectorCtor, 0, {r, 0xC, 7, ::game::exe::fn::scene::SensorEntryList_Construct, ::game::exe::fn::other::BSP_SensorEntryList_Destroy});
     e.w32(r + 0x54, 0); e.w32(r + 0x58, 0); e.w32(r + 0x5C, 0);
     return r;
 }
 
 // ---------------------------------------------------------------- 0095FFC0 BSP_VehicleClass_ConstructLandVehicle
-constexpr u32 kVehicleClassConstructBase = 0x749050;
+constexpr u32 kVehicleClassConstructBase = ::game::exe::fn::other::BSP_VehicleClass_ConstructBase;
 template <class E> u32 land_vehicle_class_construct_95ffc0(E& e, u32 p) {
     call_v(e, kVehicleClassConstructBase, p, {});
-    e.w32(p, 0xD1AA18);
-    e.w32(p + 0x6C, 0xD1AA14);
+    e.w32(p, ::game::exe::var::rdata::rdata_D1AA18);
+    e.w32(p + 0x6C, ::game::exe::var::rdata::rdata_D1AA14);
     for (u32 o : {0x138u, 0x140u, 0x144u, 0x148u, 0x14Cu}) e.w32(p + o, 0);
     return p;
 }
 
 // ---------------------------------------------------------------- 006F8A00 BSP_CommandClass_Cruise_Construct
-constexpr u32 kCommandIdCounter = 0xE19A68, kCommandList = 0xE19A6C;
-constexpr u32 kCommandListAppend = 0x6F7D40;   // thiscall(list)(cmd) ret 4
+constexpr u32 kCommandIdCounter = ::game::exe::var::data::data_E19A68, kCommandList = ::game::exe::var::data::data_E19A6C;
+constexpr u32 kCommandListAppend = ::game::exe::fn::other::BSP_CommandList_Append;   // thiscall(list)(cmd) ret 4
 template <class E> u32 command_cruise_construct_6f8a00(E& e, u32 p) {
-    e.w32(p, 0xCFB378);
+    e.w32(p, ::game::exe::var::rdata::rdata_CFB378);
     const u32 id = e.r32(kCommandIdCounter) + 1;
     e.w32(kCommandIdCounter, id);
     e.w32(p + 4, id);
     call_v(e, kCommandListAppend, kCommandList, {p});
-    e.w32(p, 0xCFB554);
+    e.w32(p, ::game::exe::var::rdata::rdata_CFB554);
     return p;
 }
 
 // ---------------------------------------------------------------- 00442AE0 BSP_Device_ApplyScaledDamage (dev)(f)
 // Single player, owner unit of kind 5 played by the local player: f *= difficulty damage scale (GlobalConfig+4Ch
 // table, index [game+6ACh]); then 0x87D730 ScaleDamageForPlayerUnit(dev, f).
-constexpr u32 kUnitIsLocalPlayerRole = 0x927F30;     // thiscall(u)(0) ret 4 -> al
-constexpr u32 kGlobalConfigGet = 0x432650;           // -> eax
-constexpr u32 kConfigDamageScale = 0x43F880;         // thiscall(cfg+4Ch)(idx) ret 4 -> float*
-constexpr u32 kScaleDamageForPlayerUnit = 0x87D730;  // thiscall(dev)(f) ret 4
+constexpr u32 kUnitIsLocalPlayerRole = ::game::exe::fn::unit::isLocalPlayersRole;     // thiscall(u)(0) ret 4 -> al
+constexpr u32 kGlobalConfigGet = ::game::exe::fn::score::settings;           // -> eax
+constexpr u32 kConfigDamageScale = ::game::exe::fn::script::function_43F880;         // thiscall(cfg+4Ch)(idx) ret 4 -> float*
+constexpr u32 kScaleDamageForPlayerUnit = ::game::exe::fn::other::BSP_UnitInstance_ScaleDamageForPlayerUnit;  // thiscall(dev)(f) ret 4
 template <class R, class E> void device_apply_scaled_damage_442ae0(E& e, u32 d, u32 fb) {
     u32 f = x87copy(fb);                                                // 442B42 fld / 442B49 fstp
     if (e.r32(e.r32(kGame) + 0x1FE4) == 0) {                            // 442AEF
@@ -254,8 +254,8 @@ template <class E> void unit_skill_apply_level_9565a0(E& e, u32 sk, u32 lvl) {
 }
 
 // ---------------------------------------------------------------- 00954580 entity_reset_impulse
-constexpr u32 kMatrixCopy4x4X87 = 0x4134F0;   // thiscall(dst)(src) ret 4
-constexpr u32 kZeroVec = 0xF87574;            // global vec3 (zero)
+constexpr u32 kMatrixCopy4x4X87 = ::game::exe::fn::other::BSP_Matrix_Copy4x4X87;   // thiscall(dst)(src) ret 4
+constexpr u32 kZeroVec = ::game::exe::var::nowhere;            // global vec3 (zero)
 template <class E> void entity_reset_impulse_954580(E& e, u32 s) {
     e.w8(s + 0x4D8, 0);
     call_v(e, kMatrixCopy4x4X87, s + 0x4E0, {s + 0x74});                // 954594
@@ -274,36 +274,36 @@ template <class E> void entity_reset_impulse_954580(E& e, u32 s) {
 // ---------------------------------------------------------------- 006F8960 MoveTo_DefaultWords (cmd)(out[4]) -> eax
 // Function-static {0, 0, 1, 1} (guard bit 0 of 0xE19A8C), copied to out.
 template <class E> u32 moveto_default_words_6f8960(E& e, u32 out) {
-    if (!(e.r32(0xE19A8C) & 1)) {                                       // 6F8965
-        e.w32(0xE19A8C, e.r32(0xE19A8C) | 1);
-        e.w32(0xE19A7C, 0); e.w32(0xE19A80, 0);
-        e.w32(0xE19A84, 0x3F800000u); e.w32(0xE19A88, 0x3F800000u);
+    if (!(e.r32(::game::exe::var::data::data_E19A8C) & 1)) {                                       // 6F8965
+        e.w32(::game::exe::var::data::data_E19A8C, e.r32(::game::exe::var::data::data_E19A8C) | 1);
+        e.w32(::game::exe::var::data::data_E19A7C, 0); e.w32(::game::exe::var::data::data_E19A80, 0);
+        e.w32(::game::exe::var::data::data_E19A84, 0x3F800000u); e.w32(::game::exe::var::data::data_E19A88, 0x3F800000u);
     }
-    for (u32 i = 0; i < 4; ++i) e.w32(out + 4 * i, e.r32(0xE19A7C + 4 * i));
+    for (u32 i = 0; i < 4; ++i) e.w32(out + 4 * i, e.r32(::game::exe::var::data::data_E19A7C + 4 * i));
     return out;
 }
 
 // ---------------------------------------------------------------- 006F9070 BSP_CommandClass_Disband_Construct
 template <class E> u32 command_disband_construct_6f9070(E& e, u32 p) {
-    e.w32(p, 0xCFB378);
+    e.w32(p, ::game::exe::var::rdata::rdata_CFB378);
     const u32 id = e.r32(kCommandIdCounter) + 1;
     e.w32(kCommandIdCounter, id);
     e.w32(p + 4, id);
     call_v(e, kCommandListAppend, kCommandList, {p});
-    e.w32(p, 0xCFB67C);
+    e.w32(p, ::game::exe::var::rdata::rdata_CFB67C);
     return p;
 }
 
 // ---------------------------------------------------------------- 006BC690 BSP_AirOpsSlotRecord_Destruct
-constexpr u32 kObserverRefDestruct = 0x653400, kObserverMemberCleanup = 0x653390;
+constexpr u32 kObserverRefDestruct = ::game::exe::fn::other::BSP_ObserverRef_Destruct_00653400, kObserverMemberCleanup = ::game::exe::fn::other::BSP_ObserverMember_Cleanup;
 template <class E> u32 airops_slot_record_destruct_6bc690(E& e, u32 r) {
-    e.w32(r, 0xCF6564);
+    e.w32(r, ::game::exe::vtable::PlanesSlot);
     call_v(e, kObserverRefDestruct, r + 0x38, {});
     return call_i(e, kObserverMemberCleanup, r + 0x14, {});
 }
 
 // ---------------------------------------------------------------- 006F5A50 BSP_CommandBuilding_RegisterInWorldLists
-constexpr u32 kRegisterInParentEntityList = 0x928560, kUnitListPushBack = 0x484540;   // thiscall(list)(ent) ret 4
+constexpr u32 kRegisterInParentEntityList = ::game::exe::fn::entity::enterWorld, kUnitListPushBack = ::game::exe::fn::list::append;   // thiscall(list)(ent) ret 4
 template <class E> u32 command_building_register_6f5a50(E& e, u32 b) {
     call_v(e, kRegisterInParentEntityList, b, {});
     u32 r = 0;
@@ -312,7 +312,7 @@ template <class E> u32 command_building_register_6f5a50(E& e, u32 b) {
 }
 
 // ---------------------------------------------------------------- 006D3620 / 006DFFC0 detach from world lists
-constexpr u32 kUnlinkFromParentList = 0x928570, kUnitListEraseNode = 0x4837D0;   // thiscall(list)(node) ret 4
+constexpr u32 kUnlinkFromParentList = ::game::exe::fn::entity::leaveWorld, kUnitListEraseNode = ::game::exe::fn::list::erase;   // thiscall(list)(node) ret 4
 template <class E> void unit_list_erase_value(E& e, u32 u, u32 off) {
     const u32 list = e.r32(u + 0x30) + off;
     for (u32 n = e.r32(list + 4); n; n = e.r32(n + 4)) {
@@ -334,9 +334,9 @@ template <class E> void unit_detach_mid_6dffc0(E& e, u32 u) {
 }
 
 // ---------------------------------------------------------------- 006EBFF0 BSP_MCatapult_FireIfReady -> al
-constexpr u32 kGunFireIfReady = 0x727E30;                 // thiscall(gun) -> al
-constexpr u32 kCatapultFireMsgConstruct = 0x6EBB90;       // thiscall(msg)(launcher, f) ret 8 -> eax = msg
-constexpr u32 kSessionOwnerBroadcast = 0x77C7B0;          // thiscall(owner)(msg, 0) ret 8
+constexpr u32 kGunFireIfReady = ::game::exe::fn::gun::fires;                 // thiscall(gun) -> al
+constexpr u32 kCatapultFireMsgConstruct = ::game::exe::fn::network::SessionMessage_CATAPULT_FIRE_Construct;       // thiscall(msg)(launcher, f) ret 8 -> eax = msg
+constexpr u32 kSessionOwnerBroadcast = ::game::exe::fn::unit::sendToOthers;          // thiscall(owner)(msg, 0) ret 8
 template <class E> u32 catapult_fire_if_ready_6ebff0(E& e, u32 c) {
     const u32 r = call_i(e, kGunFireIfReady, c, {}) & 0xFF;             // 6EC00C
     if (r && e.r32(e.r32(kGame) + 0x1FE4) == 1) {                       // 6EC01C multiplayer host
@@ -350,13 +350,13 @@ template <class E> u32 catapult_fire_if_ready_6ebff0(E& e, u32 c) {
 }
 
 // ---------------------------------------------------------------- 0084B000 BSP_ProjectileHitMessage_Construct (m)(a, b, pv0, pv1)
-constexpr u32 kSessionMessageConstructBase = 0x75B430;   // thiscall(m)(type) ret 4
+constexpr u32 kSessionMessageConstructBase = ::game::exe::fn::message::construct;   // thiscall(m)(type) ret 4
 template <class E> u32 projectile_hit_msg_construct_84b000(E& e, u32 m, u32 a, u32 b, u32 p0, u32 p1) {
     call_v(e, kSessionMessageConstructBase, m, {0xBA});
     e.w16(m + 0x18, 0);
     e.w8(m + 0x1A, 0);
     e.w32(m + 0x1C, a);
-    e.w32(m, 0xD02D80);
+    e.w32(m, ::game::exe::var::rdata::rdata_D02D80);
     e.w32(m + 0x20, b);
     e.w32(m + 4, 1);
     for (u32 i = 0; i < 3; ++i) e.w32(m + 0x24 + 4 * i, x87copy(e.r32(p0 + 4 * i)));
@@ -366,8 +366,8 @@ template <class E> u32 projectile_hit_msg_construct_84b000(E& e, u32 m, u32 a, u
 }
 
 // ---------------------------------------------------------------- 006C1170 BSP_AirOps_SetSlotClassAndCount (ops)(slot, cls, n)
-constexpr u32 kAirOpsStockAvailable = 0x6BF230;   // thiscall(ops)(out*, cls) ret 8
-constexpr u32 kAirOpsPublishSlot = 0x6BF150;      // thiscall(ops)(slot) ret 4
+constexpr u32 kAirOpsStockAvailable = ::game::exe::fn::planes::stockOf;   // thiscall(ops)(out*, cls) ret 8
+constexpr u32 kAirOpsPublishSlot = ::game::exe::fn::planes::publishSlot;      // thiscall(ops)(slot) ret 4
 template <class E> void airops_set_slot_class_6c1170(E& e, u32 ops, u32 slot, u32 cls, u32 n) {
     const u32 r = slot * 0x58 + e.r32(ops + 0x4C);
     const u32 old = e.r32(r + 4);
@@ -383,10 +383,10 @@ template <class E> void airops_set_slot_class_6c1170(E& e, u32 ops, u32 slot, u3
 }
 
 // ---------------------------------------------------------------- 006F2FB0 BSP_CommandBuilding_ReleasePadUnderLock (b)(unit, pad)
-constexpr u32 kIatEnterCs = 0xCE2218, kIatLeaveCs = 0xCE2210;
-constexpr u32 kBuildingPadOccupant = 0x6AC220;      // thiscall(pad) -> eax
-constexpr u32 kReleaseUnitPads = 0x6F2DE0;          // thiscall(b)(unit) ret 4
-constexpr u32 kBuildingPadSetOccupant = 0x6AC490;   // thiscall(pad)(unit) ret 4
+constexpr u32 kIatEnterCs = ::game::exe::var::imports::enterCriticalSection, kIatLeaveCs = ::game::exe::var::imports::leaveCriticalSection;
+constexpr u32 kBuildingPadOccupant = ::game::exe::fn::ai::buildingPadOccupant;      // thiscall(pad) -> eax
+constexpr u32 kReleaseUnitPads = ::game::exe::fn::other::BSP_CommandBuilding_ReleaseUnitPads;          // thiscall(b)(unit) ret 4
+constexpr u32 kBuildingPadSetOccupant = ::game::exe::fn::buildingPad::setOccupant;   // thiscall(pad)(unit) ret 4
 template <class E> void building_release_pad_6f2fb0(E& e, u32 b, u32 unit, u32 pad) {
     if (pad && call_i(e, kBuildingPadOccupant, pad, {}) == unit) return;   // 6F2FC3
     const u32 cs = e.r32(b + 0x764);
@@ -401,8 +401,8 @@ template <class E> void building_release_pad_6f2fb0(E& e, u32 b, u32 unit, u32 p
 
 // ---------------------------------------------------------------- 00747000 BSP_LandFort_Allocate (cls)(arg) -> eax
 // operator_new == 0: the exe calls SetVehicleClass(0) and writes [0+354h] (crash) -- reproduced as is.
-constexpr u32 kLandFortConstruct = 0x745940;   // thiscall(p)(arg) ret 4 -> eax
-constexpr u32 kUnitSetVehicleClass = 0x9553D0; // thiscall(u)(cls) ret 4
+constexpr u32 kLandFortConstruct = ::game::exe::fn::other::BSP_LandFort_Construct;   // thiscall(p)(arg) ret 4 -> eax
+constexpr u32 kUnitSetVehicleClass = ::game::exe::fn::unit::setVehicleClass; // thiscall(u)(cls) ret 4
 template <class E> u32 landfort_allocate_747000(E& e, u32 cls, u32 arg) {
     u32 p = call_i(e, kOperatorNew, 0, {0x758});
     call_v(e, kMemset, 0, {p, 0, 0x758});

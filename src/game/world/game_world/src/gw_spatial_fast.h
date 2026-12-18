@@ -66,7 +66,7 @@ template <class E> void RefreshNode(E& e, u32 s, u32 stamp) {
     Copy64(s + 0x50, p + 0xCC);
     if (!e.r8(p + 0x10C)) {                                       // the exe refreshes again here: a no-op, +C8h is set
         e.w8(p + 0x10C, 1);
-        e.call(0xB63D50, p + 0x110, nullptr, 0, RET_VOID, p + 0xCC);
+        e.call(::game::exe::fn::math::invertAffine, p + 0x110, nullptr, 0, RET_VOID, p + 0xCC);
     }
     Copy64(s + 0x90, p + 0x110);
     if (e.r32(s + 0x154) != stamp) {
@@ -81,11 +81,11 @@ template <class E> void RefreshNode(E& e, u32 s, u32 stamp) {
             const u32 mk = e.local_mark();
             const u32 hi = e.local(8), lo = e.local(8);
             for (u32 k = 0; k < 2; ++k) { e.w32(lo + 4 * k, c.lo[k]); e.w32(hi + 4 * k, c.hi[k]); }
-            u32 si = call_i(e, 0x42E630, 0, {});
-            e.call(0x98A3D0, si, nullptr, 0, RET_VOID, s);
-            si = call_i(e, 0x42E630, 0, {});
+            u32 si = call_i(e, ::game::exe::fn::hit::space, 0, {});
+            e.call(::game::exe::fn::other::BSP_SpatialIndex_UnregisterNodeCells, si, nullptr, 0, RET_VOID, s);
+            si = call_i(e, ::game::exe::fn::hit::space, 0, {});
             const u32 a[2] = {lo, hi};
-            e.call(0x98A310, si, a, 2, RET_VOID, s);
+            e.call(::game::exe::fn::other::BSP_SpatialIndex_RegisterNodeCells, si, a, 2, RET_VOID, s);
             e.local_release(mk);
         }
     }

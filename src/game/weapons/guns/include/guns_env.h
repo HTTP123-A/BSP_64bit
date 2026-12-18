@@ -11,9 +11,9 @@
 // Luat (MIGRATE_MAP muc 11): khong con tro qua bien, float 32-bit, phep x87 PC24 = phep float SSE
 // tung buoc (store/reload) -> viet tung phep float rieng, khong gop, build /fp:precise, khong FMA.
 #pragma once
-#include "../../../core/argchk/bsp_argchk.h"
-#if defined(BSP_X86)
-#include "../../../core/x32common/include/dcall.h"   // claude2 direct_calls_1312
+#include "../../argchk/bsp_argchk.h"
+#if defined(_M_IX86)
+#include "../../x32common/include/dcall.h"   // claude2 direct_calls_1312
 #endif
 #include <cstdint>
 #include <cstring>
@@ -48,14 +48,14 @@ struct PcScope {
     explicit PcScope(int m) : old(pc_mode()) { pc_mode() = m; }
     ~PcScope() { pc_mode() = old; }
 };
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 // PC = bit 8..9 cua CW: 0 = 24, 2 = 53, 3 = 64 (64 khong gap trong game; xu ly nhu 53 va dem rieng).
 // (MSVC __asm 1 dong: ';' la chu thich asm -> phai dung khoi { } rieng dong; ban 08/12 nuot mat "return ...; }")
 inline unsigned pc_bits_now() {
     unsigned short cw = 0;
-    cw = x32::asm_cw();
-
-
+    __asm {
+        fnstcw cw
+    }
     return (cw >> 8) & 3u;
 }
 #endif
@@ -129,7 +129,7 @@ struct HarnessEnv {
 };
 
 // ------------------------------------------------------------------ Game32Env (chi x86, trong DLL)
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 struct Game32Env {
     u8 r8(u32 a) { return *reinterpret_cast<volatile u8*>(a); }
     u16 r16(u32 a) { return *reinterpret_cast<volatile u16*>(a); }
@@ -174,54 +174,54 @@ struct Game32Env {
         // PC53 (08/12): luu qword de giu ST0 53 bit (ham exe khong FSTP truoc RET).
         double st0v = 0.0;
         int32_t argleft_ = 0;   // bytes of arguments left on the stack (bsp_argchk.h)
-        x32::asm_call(target, ecx_, edx_, x32::Regs{target, 0, 0, 0}, args, n, kind, eax_, edxr_, st0v, argleft_);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        __asm {
+            push esi
+            push edi
+            sub esp, 128
+            movups xmmword ptr [esp], xmm0
+            movups xmmword ptr [esp + 16], xmm1
+            movups xmmword ptr [esp + 32], xmm2
+            movups xmmword ptr [esp + 48], xmm3
+            movups xmmword ptr [esp + 64], xmm4
+            movups xmmword ptr [esp + 80], xmm5
+            movups xmmword ptr [esp + 96], xmm6
+            movups xmmword ptr [esp + 112], xmm7
+            mov esi, esp
+            mov ecx, n
+            mov edx, args
+        lp:
+            test ecx, ecx
+            jz go
+            dec ecx
+            push dword ptr [edx + ecx * 4]
+            jmp lp
+        go:
+            mov ecx, ecx_
+            mov edx, edx_
+            mov eax, target
+            call eax
+            mov edxr_, edx
+            mov ecx, esi
+            sub ecx, esp
+            mov argleft_, ecx
+            mov esp, esi
+            mov eax_, eax
+            cmp kind, 2
+            jne nost
+            fstp qword ptr [st0v]
+        nost:
+            movups xmm0, xmmword ptr [esp]
+            movups xmm1, xmmword ptr [esp + 16]
+            movups xmm2, xmmword ptr [esp + 32]
+            movups xmm3, xmmword ptr [esp + 48]
+            movups xmm4, xmmword ptr [esp + 64]
+            movups xmm5, xmmword ptr [esp + 80]
+            movups xmm6, xmmword ptr [esp + 96]
+            movups xmm7, xmmword ptr [esp + 112]
+            add esp, 128
+            pop edi
+            pop esi
+        }
         BSP_ARGCHK(target, ecx_, n, argleft_);
         CallRet r{eax_, st0v, edxr_};
         return r;

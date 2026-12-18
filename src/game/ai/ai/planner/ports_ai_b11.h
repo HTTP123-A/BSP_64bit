@@ -8,14 +8,14 @@ namespace aip {
 // 007B80C0 BSP_Target_FlagE4ClearOrGlobalF874FD: thiscall -> EAX = (byte +E4h == 0 || byte [F874FD] != 0)
 template <class M> uint32_t tgt_flage4_7b80c0(M& m, uint32_t t, const uint32_t*) {
     if (m.u8(t + 0xE4) == 0) return 1;
-    return m.u8(0xF874FD) != 0 ? 1u : 0u;
+    return m.u8(::game::exe::var::anyHoming) != 0 ? 1u : 0u;
 }
 
 // 00960050 BSP_VehicleClass_ConstructDummyTarget: thiscall -> EAX = this (base ctor 749050, vtables D1AA58/D1AA54)
 template <class M> uint32_t vc_dummyctor_960050(M& m, uint32_t t, const uint32_t*) {
-    m.call(0x749050, t);
-    m.w32(t, 0xD1AA58);
-    m.w32(t + 0x6C, 0xD1AA54);
+    m.call(::game::exe::fn::other::BSP_VehicleClass_ConstructBase, t);
+    m.w32(t, ::game::exe::var::rdata::rdata_D1AA58);
+    m.w32(t + 0x6C, ::game::exe::var::rdata::rdata_D1AA54);
     m.w32(t + 0x140, 0);
     return t;
 }
@@ -35,7 +35,7 @@ template <class M> uint32_t bot_retreatpos_9ca0c0(M& m, uint32_t t, const uint32
 // 0074FFE0 BSP_ProximityTrigger_OnTargetGone: thiscall(this = trigger+30h, entity), RET 4.
 // When the resolved target (+14h) is the entity: (this-30h)->vt+10h().
 template <class M> uint32_t prox_targetgone_74ffe0(M& m, uint32_t t, const uint32_t* a) {
-    uint32_t o = m.call(0x521EA0, t + 0x14);
+    uint32_t o = m.call(::game::exe::fn::crew::orderedTarget, t + 0x14);
     if (a[0] != o) return 0;
     uint32_t b = t - 0x30;
     m.call(m.u32(m.u32(b) + 0x10), b);
@@ -44,22 +44,22 @@ template <class M> uint32_t prox_targetgone_74ffe0(M& m, uint32_t t, const uint3
 
 // 006F7FE0 BSP_CommandClass_SetTarget_Construct: thiscall -> EAX = this. Id = ++[E19A68], registered in list E19A6C.
 template <class M> uint32_t cmd_settarget_ctor_6f7fe0(M& m, uint32_t t, const uint32_t*) {
-    m.w32(t, 0xCFB378);
-    uint32_t id = m.u32(0xE19A68) + 1;
-    m.w32(0xE19A68, id);
+    m.w32(t, ::game::exe::var::rdata::rdata_CFB378);
+    uint32_t id = m.u32(::game::exe::var::data::data_E19A68) + 1;
+    m.w32(::game::exe::var::data::data_E19A68, id);
     m.w32(t + 4, id);
-    m.call(0x6F7D40, 0xE19A6C, {t});
-    m.w32(t, 0xCFB3A4);
+    m.call(::game::exe::fn::other::BSP_CommandList_Append, ::game::exe::var::data::data_E19A6C, {t});
+    m.w32(t, ::game::exe::var::rdata::rdata_CFB3A4);
     return t;
 }
 
 // 006FB6A0 BSP_UnitDebugInspector_SetTarget: thiscall(inspector, target), RET 4. Observer pair at +1Ch (EDX = this).
 template <class M> uint32_t dbg_settarget_6fb6a0(M& m, uint32_t t, const uint32_t* a) {
     uint32_t c = m.u32(t + 0x1C);
-    if (c) m.callr(0x6952A0, c, t, {});
+    if (c) m.callr(::game::exe::fn::entity::watchEnds, c, t, {});
     uint32_t n = a[0];
     m.w32(t + 0x1C, n);
-    if (n) m.callr(0x694A60, n, t, {});
+    if (n) m.callr(::game::exe::fn::entity::watch, n, t, {});
     return 0;
 }
 
@@ -68,9 +68,9 @@ template <class M> uint32_t dbg_settarget_6fb6a0(M& m, uint32_t t, const uint32_
 template <class M> uint32_t obs_settarget_6c4990(M& m, uint32_t t, const uint32_t* a) {
     uint32_t c = m.u32(t + 0x14), n = a[0];
     if (c == n) return t;
-    if (c) m.callr(0x6952A0, c, t, {});
+    if (c) m.callr(::game::exe::fn::entity::watchEnds, c, t, {});
     m.w32(t + 0x14, n);
-    if (n) m.callr(0x694A60, n, t, {});
+    if (n) m.callr(::game::exe::fn::entity::watch, n, t, {});
     return t;
 }
 template <class M> uint32_t obs_settarget_6c49d0(M& m, uint32_t t, const uint32_t* a) { return obs_settarget_6c4990(m, t, a); }
@@ -95,7 +95,7 @@ template <class M> uint32_t sess_histinit_782f40(M& m, uint32_t t, const uint32_
     m.w32(t + 4, n);
     m.w32(t + 8, a[1]);
     uint64_t sz = (uint64_t)n * 4u;
-    uint32_t p = m.call(0xBF55BE, 0, {(sz >> 32) ? 0xFFFFFFFFu : (uint32_t)sz});
+    uint32_t p = m.call(::game::exe::fn::memory::takeBytes, 0, {(sz >> 32) ? 0xFFFFFFFFu : (uint32_t)sz});
     m.w32(t + 0xC, p);
     for (int32_t i = 0; i < (int32_t)n; ++i) m.w32(m.u32(t + 0xC) + 4u * (uint32_t)i, a[1]);
     m.w32(t + 0x10, 0);
@@ -108,9 +108,9 @@ template <class M> uint32_t sess_histinit_782f40(M& m, uint32_t t, const uint32_
 template <class M> uint32_t msg_resolvetarget_720fe0(M& m, uint32_t t, const uint32_t*) {
     uint32_t h = (uint32_t)m.u8(t + 0x20) | ((uint32_t)m.u8(t + 0x21) << 8);
     if (!h) return 0;
-    if ((int32_t)h < (int32_t)m.u32(0xF89A10))
-        return m.u32(((h - m.u32(0xF89A0C)) << 4) + m.u32(0xF89A54) + 0xC);
-    return m.u32(((h - m.u32(0xF89A60)) << 4) + m.u32(0xF89AA8) + 0xC);
+    if ((int32_t)h < (int32_t)m.u32(::game::exe::var::data::endOfFirstUnits))
+        return m.u32(((h - m.u32(::game::exe::var::planes::lowNumbers)) << 4) + m.u32(::game::exe::var::data::firstUnitTable) + 0xC);
+    return m.u32(((h - m.u32(::game::exe::var::planes::highNumbers)) << 4) + m.u32(::game::exe::var::data::secondUnitTable) + 0xC);
 }
 
 // 00545C20 TMPL_Rec18Array_IndexOfTarget: thiscall(array {data, count}, rec), RET 4 -> EAX = index of the first
@@ -129,41 +129,41 @@ template <class M> uint32_t rec18_indexof_545c20(M& m, uint32_t t, const uint32_
 // value) and, when it returns AL != 0, LoadTarget 996F50 (ECX = stream, EDX = cond+4, same key by value).
 template <class M> uint32_t bot_tgtcond_load_996fb0(M& m, uint32_t t, const uint32_t* a) {
     uint32_t s = a[0];
-    if (!(uint8_t)m.call(m.u32(m.u32(s) + 0x14), s, {0, 0xD1EA94})) return 0;
-    m.callr(0x996F50, s, t + 4, {0, 0xD1EA94});
+    if (!(uint8_t)m.call(m.u32(m.u32(s) + 0x14), s, {0, ::game::exe::var::text::pID})) return 0;
+    m.callr(::game::exe::fn::ai::BSP_BotTargetCondition_LoadTarget, s, t + 4, {0, ::game::exe::var::text::pID});
     return 0;
 }
 
 // 009C3CA0 BSP_BotTaskMoveToFactory_Create: (ECX unused), stack (stream, a2), RET 8 -> EAX = new 550h-byte task
 // constructed from the stream (9C3990), or 0.
 template <class M> uint32_t bot_movetofactory_9c3ca0(M& m, uint32_t, const uint32_t* a) {
-    uint32_t p = m.call(0xBF681B, 0, {0x550});
+    uint32_t p = m.call(::game::exe::fn::crt::newMemory, 0, {0x550});
     if (!p) return 0;
-    return m.call(0x9C3990, p, {a[0], a[1]});
+    return m.call(::game::exe::fn::ai::BotTaskMoveTo_ConstructFromStream, p, {a[0], a[1]});
 }
 
 // 009BBF60 BSP_BotTaskSplitS_Create: (ECX = owner) -> EAX = new 404h-byte SplitS task (9BBAD0) or 0.
 template <class M> uint32_t bot_splits_create_9bbf60(M& m, uint32_t c, const uint32_t*) {
-    uint32_t p = m.call(0xBF681B, 0, {0x404});
+    uint32_t p = m.call(::game::exe::fn::crt::newMemory, 0, {0x404});
     if (!p) return 0;
-    return m.call(0x9BBAD0, p, {c});
+    return m.call(::game::exe::fn::ai::BotTaskSplitS_Construct, p, {c});
 }
 
 // 009C3BE0 BSP_BotTask_MakeMoveTo: fastcall(ECX = owner, EDX = command) -> EAX = new 550h-byte MoveTo task or 0.
 // a[0] = EDX.
 template <class M> uint32_t bot_makemoveto_9c3be0(M& m, uint32_t c, const uint32_t* a) {
-    uint32_t p = m.call(0xBF681B, 0, {0x550});
+    uint32_t p = m.call(::game::exe::fn::crt::newMemory, 0, {0x550});
     if (!p) return 0;
-    uint32_t tg = m.call(0x9BE310, a[0]);
-    return m.call(0x9C3000, p, {c, tg});
+    uint32_t tg = m.call(::game::exe::fn::ai::BSP_MoveToTarget_CreateFromCommand, a[0]);
+    return m.call(::game::exe::fn::ai::BSP_BotTaskMoveTo_Construct, p, {c, tg});
 }
 
 // 009BBFC0 BSP_BotTaskLeaveAlone_Create: fastcall(ECX, EDX) -> EAX = new 418h-byte LeaveAlone task (9BB640(ECX, EDX))
 // or 0. a[0] = EDX.
 template <class M> uint32_t bot_leavealone_create_9bbfc0(M& m, uint32_t c, const uint32_t* a) {
-    uint32_t p = m.call(0xBF681B, 0, {0x418});
+    uint32_t p = m.call(::game::exe::fn::crt::newMemory, 0, {0x418});
     if (!p) return 0;
-    return m.call(0x9BB640, p, {c, a[0]});
+    return m.call(::game::exe::fn::ai::BotTaskLeaveAlone_Construct, p, {c, a[0]});
 }
 
 // 009CA130 BSP_BotTaskRetreat_Tick: thiscall(task, float dt), RET 4. Zone timer (+3F8h approach block: +42Ch period,
@@ -178,12 +178,12 @@ template <class M> uint32_t bot_retreattick_9ca130(M& m, uint32_t t, const uint3
         double r1;
         { float r; r1 = a3::x87_nan2(dt, pr, r, true) ? (double)r : x87_reg(m, (double)pr - (double)dt); }
         m.w32(z + 0x38, fst(xr_add(m, (double)tv, r1)));
-        m.call(0x9C8D40, z);
-        m.call(0x9C8F40, z);
+        m.call(::game::exe::fn::other::BSP_BotApproachZone_RefreshZone, z);
+        m.call(::game::exe::fn::ai::BSP_BotApproachZone_RefreshTarget, z);
     } else {
         m.w32(z + 0x38, fst(xr_sub(m, (double)tv, (double)dt)));
     }
-    m.call(0x9C9FB0, t, {qb(dt)});
+    m.call(::game::exe::fn::ai::BSP_BotTaskRetreat_Arm, t, {qb(dt)});
     uint32_t s = m.u32(t + 0x310);
     m.call(m.u32(m.u32(s) + 0xC), s, {qb(q(a[0]))});
     return 0;
@@ -197,9 +197,9 @@ template <class M> uint32_t bot_tgtref_destroyed_9faf90(M& m, uint32_t t, const 
     uint32_t e = m.call(m.u32(m.u32(o) + 4), o);
     uint32_t ent = m.u32(t + 0x18);
     if (e != ent) return 0;
-    if (m.u8(ent + 0xC8) == 0) m.call(0x414DB0, ent);
+    if (m.u8(ent + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, ent);
     uint32_t L = m.local(12);
-    m.call(0x4142E0, t + 0x1C, {L, ent + 0xCC});
+    m.call(::game::exe::fn::ship::showImpact, t + 0x1C, {L, ent + 0xCC});
     uint32_t x = m.u32(L), y = m.u32(L + 4), z = m.u32(L + 8);
     m.w32(t + 0x1C, x);
     m.w32(t + 0x20, y);
@@ -214,13 +214,13 @@ template <class M> uint32_t bot_tgtref_destroyed_9faf90(M& m, uint32_t t, const 
 // 009F7590 BSP_SquadronAutoTarget_Construct: thiscall(at, owner, squadron), RET 8 -> EAX = this.
 template <class M> uint32_t sq_autotarget_ctor_9f7590(M& m, uint32_t t, const uint32_t* a) {
     m.w32(t + 4, a[0]);
-    m.w32(t, 0xD21C00);
+    m.w32(t, ::game::exe::var::rdata::rdata_D21C00);
     m.w32(t + 8, a[1]);
     m.w32(t + 0x10, t);
-    m.w32(t + 0xC, 0xD21BC8);
+    m.w32(t + 0xC, ::game::exe::var::rdata::rdata_D21BC8);
     m.w32(t + 0x18, t);
-    m.w32(t + 0x14, 0xD21B98);
-    m.call(0x9F7210, t + 0x1C, {t});
+    m.w32(t + 0x14, ::game::exe::var::rdata::rdata_D21B98);
+    m.call(::game::exe::fn::ai::BSP_AutoTargetFilterC_Construct, t + 0x1C, {t});
     m.w8(t + 0x28, 0);
     m.w32(t + 0x30, t + 0x14);
     m.w32(t + 0x34, 0);
@@ -236,22 +236,22 @@ template <class M> uint32_t sq_autotarget_ctor_9f7590(M& m, uint32_t t, const ui
 // root, reset head links, size F8A748 = 0), then the 8 maps F8A750..F8A7AC (12 bytes each): walk the left spine
 // (node byte +15h = nil flag), erasing each right subtree and freeing the node, then reset head and size.
 template <class M> uint32_t ai_cleartree_a03a60(M& m, uint32_t, const uint32_t*) {
-    m.call(0x96BD60, 0xF8A740, {m.u32(m.u32(0xF8A744) + 4)});
-    uint32_t h = m.u32(0xF8A744);
+    m.call(::game::exe::fn::other::fn_96BD60, ::game::exe::var::ai::hintsForAllValue, {m.u32(m.u32(::game::exe::var::data::data_F8A744) + 4)});
+    uint32_t h = m.u32(::game::exe::var::data::data_F8A744);
     m.w32(h + 4, h);
-    h = m.u32(0xF8A744);
-    m.w32(0xF8A748, 0);
+    h = m.u32(::game::exe::var::data::data_F8A744);
+    m.w32(::game::exe::var::data::data_F8A748, 0);
     m.w32(h, h);
-    h = m.u32(0xF8A744);
+    h = m.u32(::game::exe::var::data::data_F8A744);
     m.w32(h + 8, h);
-    for (uint32_t s = 0xF8A750; s < 0xF8A7B0; s += 0xC) {
+    for (uint32_t s = ::game::exe::var::ai::hintsOfPartyValue; s < ::game::exe::var::data::data_F8A7B0; s += 0xC) {
         uint32_t bp = m.u32(m.u32(s + 4) + 4);
         uint32_t d = bp;
         if (m.u8(bp + 0x15) == 0) {
             do {
-                m.call(0x96BD60, s, {m.u32(d + 8)});
+                m.call(::game::exe::fn::other::fn_96BD60, s, {m.u32(d + 8)});
                 d = m.u32(d);
-                m.call(0xBF65AC, 0, {bp});
+                m.call(::game::exe::fn::ship::deleteSlot, 0, {bp});
                 bp = d;
             } while (m.u8(d + 0x15) == 0);
         }
@@ -270,29 +270,29 @@ template <class M> uint32_t ai_cleartree_a03a60(M& m, uint32_t, const uint32_t*)
 // -> EAX = this. Base ctor A1EE50, vtable, name string (+14h NativeString) assigned through a temporary
 // NativeString {len, data} (resize 41DD40, memcpy BF7680, returned to SizedStoragePool 419CC0/BD1510).
 template <class M> uint32_t aip_named_ctor(M& m, uint32_t t, uint32_t owner, uint32_t vt, uint32_t str, uint32_t len) {
-    m.call(0xA1EE50, t, {owner});
+    m.call(::game::exe::fn::ai::BSP_AiPlanner_ConstructBase, t, {owner});
     m.w32(t, vt);
     uint32_t S = m.local(8);
     m.w32(S, 0);
     m.w32(S + 4, 0);
-    m.call(0x41DD40, S, {len, 1});
+    m.call(::game::exe::fn::other::BSP_NativeString_Resize, S, {len, 1});
     uint32_t data = m.u32(S + 4);
     uint32_t n = m.u32(S);
-    if (data) m.call(0xBF7680, 0, {data, str, n + 1});
+    if (data) m.call(::game::exe::fn::other::memcpy, 0, {data, str, n + 1});
     uint32_t d = t + 0x14;
-    m.call(0x41DD40, d, {n, 1});
-    if (n) m.call(0xBF7680, 0, {m.u32(d + 4), data, m.u32(d)});
+    m.call(::game::exe::fn::other::BSP_NativeString_Resize, d, {n, 1});
+    if (n) m.call(::game::exe::fn::other::memcpy, 0, {m.u32(d + 4), data, m.u32(d)});
     if (data) {
-        uint32_t pool = m.call(0x419CC0, 0);
-        m.call(0xBD1510, pool, {data, n + 1, 1});
+        uint32_t pool = m.call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0);
+        m.call(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {data, n + 1, 1});
     }
     return t;
 }
 template <class M> uint32_t aip_defendctor_a1efc0(M& m, uint32_t t, const uint32_t* a) {
-    return aip_named_ctor(m, t, a[0], 0xD22D44, 0xD22D3C, 6);
+    return aip_named_ctor(m, t, a[0], ::game::exe::vtable::DefendPlanner, ::game::exe::var::text::Defend, 6);
 }
 template <class M> uint32_t aip_duelctor_a1f500(M& m, uint32_t t, const uint32_t* a) {
-    return aip_named_ctor(m, t, a[0], 0xD22E7C, 0xCE73BC, 4);
+    return aip_named_ctor(m, t, a[0], ::game::exe::vtable::DuelPlanner, ::game::exe::var::text::Duel, 4);
 }
 
 // 009C3000 BSP_BotTaskMoveTo_Construct: thiscall(task, owner, target), RET 8 -> EAX = this. Base ctor (kind 7),
@@ -300,24 +300,24 @@ template <class M> uint32_t aip_duelctor_a1f500(M& m, uint32_t t, const uint32_t
 // bind approach, free the target object.
 template <class M> uint32_t bot_movetoctor_9c3000(M& m, uint32_t t, const uint32_t* a) {
     uint32_t own = a[0], tg = a[1];
-    m.call(0x99C6F0, t, {own, 7});
+    m.call(::game::exe::fn::ai::BSP_BotTask_ConstructBase, t, {own, 7});
     uint32_t ap = t + 0x3F8;
-    m.call(0x9C2DF0, ap, {own, tg});
-    m.w32(t, 0xD20B68);
-    m.w32(ap, 0xD20B58);
-    m.w32(t + 0x468, 0xD20B54);
-    m.w32(t + 0x548, m.u32(0xD7A24C));
-    float r = m.callf(0xBD2F10, 1, {0x00000000u, 0x3F800000u});
+    m.call(::game::exe::fn::ai::BotTaskMoveTo_ConstructApproachBlock, ap, {own, tg});
+    m.w32(t, ::game::exe::var::rdata::rdata_D20B68);
+    m.w32(ap, ::game::exe::var::rdata::rdata_D20B58);
+    m.w32(t + 0x468, ::game::exe::var::rdata::rdata_D20B54);
+    m.w32(t + 0x548, m.u32(::game::exe::var::rdata::rdata_D7A24C));
+    float r = m.callf(::game::exe::fn::random::between, 1, {0x00000000u, 0x3F800000u});
     m.w32(t + 0x54C, qb(r) ^ 0x80000000u);
     uint32_t s;
-    if ((uint8_t)m.call(0x7B8AD0, m.u32(t + 0x3FC)))
+    if ((uint8_t)m.call(::game::exe::fn::plane::isLeader, m.u32(t + 0x3FC)))
         s = m.u8(t + 0x454) ? t + 0x52C : t + 0x47C;
     else
         s = t + 0x494;
     m.w32(t + 0x310, s);
     m.call(m.u32(m.u32(s) + 4), s);
-    m.call(0x9F9980, ap, {t});
-    m.call(0xBF65AC, 0, {tg});
+    m.call(::game::exe::fn::ai::BSP_BotApproach_BindToTask, ap, {t});
+    m.call(::game::exe::fn::ship::deleteSlot, 0, {tg});
     return t;
 }
 
@@ -330,18 +330,18 @@ template <class M> uint32_t bot_kamikazerun_9acfc0(M& m, uint32_t t, const uint3
     m.w32(C + 0x2CC, 2);
     uint32_t P2 = m.u32(t + 4);
     uint32_t tmp = x87_pass(m.u32(P2 + 0xB4));
-    uint32_t v = (m.f64(0xCF0DD8) > (double)a3::bitsf(tmp)) ? tmp : m.u32(0xCFFD60);
+    uint32_t v = (m.f64(::game::exe::var::rdata::rdata_CF0DD8) > (double)a3::bitsf(tmp)) ? tmp : m.u32(::game::exe::var::rdata::rdata_CFFD60);
     uint32_t E = m.u32(P2 + 4);
-    if (m.u8(E + 0xC8) == 0) m.call(0x414DB0, E);
-    uint32_t w = fst(x87_reg(m, m.f64(0xD1F8D0) - (double)q(m.u32(E + 0x100))));
-    uint32_t u = (m.f64(0xCE3938) > (double)q(w)) ? m.u32(0xCEB4D4) : w;
+    if (m.u8(E + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, E);
+    uint32_t w = fst(x87_reg(m, m.f64(::game::exe::var::rdata::rdata_D1F8D0) - (double)q(m.u32(E + 0x100))));
+    uint32_t u = (m.f64(::game::exe::var::rdata::rdata_CE3938) > (double)q(w)) ? m.u32(::game::exe::var::rdata::rdata_CEB4D4) : w;
     uint32_t P3 = m.u32(t + 4);
     uint32_t qv = x87_pass(fst(xm_div(m, (double)q(u), a3::bitsf(v))));
-    float r = m.callf(0x419010, 0, {x87_pass(m.u32(0xD7A2F0)), x87_pass(m.u32(0xCE7804)),
-                                    x87_pass(m.u32(0xCF6560)), 0x3F800000u, qv});
-    m.call(0x9FBA50, t + 4, {x87_pass(m.u32(P3 + 0xA8)), x87_pass(m.u32(P3 + 0xAC)), tmp, qb(r)});
+    float r = m.callf(::game::exe::fn::math::rampThroughTwo, 0, {x87_pass(m.u32(::game::exe::var::rdata::rdata_D7A2F0)), x87_pass(m.u32(::game::exe::var::rdata::rdata_CE7804)),
+                                    x87_pass(m.u32(::game::exe::var::rdata::rdata_CF6560)), 0x3F800000u, qv});
+    m.call(::game::exe::fn::planes::BSP_PilotBot_CommandCruiseAltitude, t + 4, {x87_pass(m.u32(P3 + 0xA8)), x87_pass(m.u32(P3 + 0xAC)), tmp, qb(r)});
     uint32_t c2 = m.u32(m.u32(t + 4) + 0x18);
-    m.w32(c2 + 0x278, m.u32(0xD7A24C));
+    m.w32(c2 + 0x278, m.u32(::game::exe::var::rdata::rdata_D7A24C));
     m.w8(c2 + 0x27C, 1);
     m.w32(c2 + 0x2A8, 0);
     m.w8(c2 + 0x2AC, 1);
@@ -360,7 +360,7 @@ template <class M> uint32_t bot_immelmann_9b9af0(M& m, uint32_t t, const uint32_
         float f = q(m.u32(A + 0xC68));
         float c = q(a3::fbits(m.fcosf(q(roll))));
         double x1 = xm_mul(m, (double)c, f);
-        double x2 = x87_reg(m, (double)b * m.f64(0xCE3D10));
+        double x2 = x87_reg(m, (double)b * m.f64(::game::exe::var::rdata::rdata_CE3D10));
         m.w32(t + 0x294, fst(xr_sub(m, x1, x2)));
     } else {
         m.w32(t + 0x294, 0);
@@ -370,7 +370,7 @@ template <class M> uint32_t bot_immelmann_9b9af0(M& m, uint32_t t, const uint32_
     m.w32(t + 0x288, 0);
     m.w8(t + 0x28C, 1);
     m.w32(t + 0x2D8, 0);
-    m.w32(t + 0x27C, m.u32(0xD7A24C));
+    m.w32(t + 0x27C, m.u32(::game::exe::var::rdata::rdata_D7A24C));
     m.w8(t + 0x280, 1);
     m.w32(t + 0x2AC, 0);
     m.w8(t + 0x2B0, 1);
@@ -379,9 +379,9 @@ template <class M> uint32_t bot_immelmann_9b9af0(M& m, uint32_t t, const uint32_
         uint32_t A = m.u32(t + 0x2F4);
         float ap = a3::bitsf(m.u32(A + 0xC68) & 0x7FFFFFFFu);
         bool to1 = true;
-        if (ap > m.f32(0xCEC724)) {
+        if (ap > m.f32(::game::exe::var::rdata::rdata_CEC724)) {
             float ar = q(m.u32(A + 0xC64) & 0x7FFFFFFFu);
-            if (m.f64(0xCE3938) > (double)ar) to1 = false;
+            if (m.f64(::game::exe::var::rdata::rdata_CE3938) > (double)ar) to1 = false;
         }
         if (!to1) {
             m.w32(t + 0x2A0, 0);
@@ -391,12 +391,12 @@ template <class M> uint32_t bot_immelmann_9b9af0(M& m, uint32_t t, const uint32_
         }
         m.w32(t + 0x3F8, 1);
     }
-    m.w32(t + 0x2A0, m.u32(0xD7A24C));
+    m.w32(t + 0x2A0, m.u32(::game::exe::var::rdata::rdata_D7A24C));
     m.w8(t + 0x2A4, 1);
     m.w32(t + 0x2D4, 0);
     uint32_t A = m.u32(t + 0x2F4);
-    if (m.f32(A + 0xC64) > m.f32(0xCE7D20)) m.w32(t + 0x3F8, 2);
-    if (m.u32(t + 0x3F8) == 2 && m.f32(0xCE3990) > m.f32(A + 0xC64)) m.call(0x99B690, t);
+    if (m.f32(A + 0xC64) > m.f32(::game::exe::var::rdata::rdata_CE7D20)) m.w32(t + 0x3F8, 2);
+    if (m.u32(t + 0x3F8) == 2 && m.f32(::game::exe::var::rdata::rdata_CE3990) > m.f32(A + 0xC64)) m.call(::game::exe::fn::ai::BSP_BotTask_Retire, t);
     m.w32(t + 0x2E4, m.u32(t + 0x2E4) & 0xFBu);
     return 0;
 }

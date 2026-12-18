@@ -1,0 +1,17 @@
+# L 12/12: arg count (dword) of INDIRECT calls the stack-balance solver can't split (several vcalls consume earlier pushes).
+# call_insn_va  n   # evidence: the class vtable slot -> function and its ret N (fxan.callee_pop), never a guess.
+# D3D9LogicalVertexStream_Clone 0xB72A70 (A19e USN01 crash: CreateRegisteredVertexStream got decl NULL):
+#   stream vtable 0xD61D6C: +0x10 Lock ret 0xC, +0x14 Unlock ret 0, +0x1C GetFlags ret 0, +0x20 GetVertexCount ret 0,
+#   +0x24 GetDeclaration ret 0; renderer vtable 0xD5F0A8 +0x5C = Renderer_CreateRegisteredVertexStream ret 0xC
+0xb72a84 0
+0xb72a8e 0
+0xb72a98 0
+0xb72aa0 3
+0xb72aaf 0
+0xb72ab7 3
+0xb72ac8 0
+0xb72ad0 3
+0xb72adb 0
+0xb72aee 0
+0xb72b07 0
+0xb72b10 0

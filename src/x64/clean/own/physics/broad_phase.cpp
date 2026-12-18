@@ -130,11 +130,16 @@ void sortEverything(BroadPhase& list) {
 }
 }  // namespace
 
-Proxy* addProxy(BroadPhase& list, Body* body, const Box& box, bool isFixed) {
+Proxy* addProxy(BroadPhase& list, Body* body, const Box& box, u8 isFixed) {   // any byte but 0 means fixed, and the byte is stored as it came
     Proxy* proxy = (isFixed ? list.fixed : list.movable).take();
     setRef(proxy->body, body);
-    proxy->box = box;
     proxy->isFixed = isFixed;
+    proxy->box.low.x = box.low.x;                                         // one number after the other: the box may lie in the proxy's memory
+    proxy->box.low.y = box.low.y;
+    proxy->box.low.z = box.low.z;
+    proxy->box.high.x = box.high.x;
+    proxy->box.high.y = box.high.y;
+    proxy->box.high.z = box.high.z;
     proxy->isSorted = 0;
     proxy->pairs = {};
     proxy->pairs.reserve(10);
@@ -181,7 +186,7 @@ void sortProxies(BroadPhase& list) {
 }
 
 // ---- the table of the list
-static Proxy* addEntry(BroadPhase* list, Body* body, const Box* box, u8 isFixed) { return addProxy(*list, body, *box, isFixed != 0); }
+static Proxy* addEntry(BroadPhase* list, Body* body, const Box* box, u8 isFixed) { return addProxy(*list, body, *box, isFixed); }
 static void removeEntry(BroadPhase* list, Proxy* proxy) { removeProxy(*list, proxy); }
 static void moveEntry(BroadPhase* list, Proxy* proxy) { moveProxy(*list, proxy); }
 static void sortEntry(BroadPhase* list) { sortProxies(*list); }

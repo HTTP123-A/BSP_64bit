@@ -9,7 +9,7 @@
 //                  (BSPCHECK last3_bad, "last3: DIFFERENT" lines)
 // Installed after every other installer (with last46): an address is hooked ONLY when its first bytes are still the vanilla ones. The arrestor
 // module hooks the three CALL sites of 7DB680 (not the function) and then calls 0x7DB680: that call reaches the body.
-#include "ultra.h"
+#include "../ultra.h"
 #include "last3_core.h"
 #include <cstring>
 #include <cstdio>
@@ -42,7 +42,16 @@ uint8_t* Alloc(size_t n) {
     g_used += (n + 15) & ~size_t(15);
     return p;
 }
-u32 MakeTramp(const Row& r) { return x32::core_va(r.va); }
+u32 MakeTramp(const Row& r) {
+    uint8_t* t = Alloc(r.len + 5u);
+    if (!t) return 0;
+    memcpy(t, r.orig, r.len);
+    t[r.len] = 0xE9;
+    const int32_t rel = static_cast<int32_t>((r.va + r.len) - (reinterpret_cast<u32>(t) + r.len + 5));
+    memcpy(t + r.len + 1, &rel, 4);
+    FlushInstructionCache(GetCurrentProcess(), t, r.len + 5u);
+    return reinterpret_cast<u32>(t);
+}
 
 // ---- mode 2: [xmm0-7][pushad][back into the entry][id][return address][arguments]
 struct ShimFrame { float xmm[8][4]; u32 edi, esi, ebp, esp, ebx, edx, ecx, eax, back, id, ret, a[8]; };
@@ -61,36 +70,46 @@ extern "C" void __cdecl l3_compare(ShimFrame* s) {
     }
 }
 extern "C" __declspec(naked) void __cdecl l3_shim() {
-    X64_ASM_OPEN("dll/features/last3.cpp:64");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    __asm {
+        pushad
+        sub esp, 128
+        movups xmmword ptr [esp], xmm0
+        movups xmmword ptr [esp + 16], xmm1
+        movups xmmword ptr [esp + 32], xmm2
+        movups xmmword ptr [esp + 48], xmm3
+        movups xmmword ptr [esp + 64], xmm4
+        movups xmmword ptr [esp + 80], xmm5
+        movups xmmword ptr [esp + 96], xmm6
+        movups xmmword ptr [esp + 112], xmm7
+        mov eax, esp
+        push eax
+        call l3_compare
+        add esp, 4
+        movups xmm0, xmmword ptr [esp]
+        movups xmm1, xmmword ptr [esp + 16]
+        movups xmm2, xmmword ptr [esp + 32]
+        movups xmm3, xmmword ptr [esp + 48]
+        movups xmm4, xmmword ptr [esp + 64]
+        movups xmm5, xmmword ptr [esp + 80]
+        movups xmm6, xmmword ptr [esp + 96]
+        movups xmm7, xmmword ptr [esp + 112]
+        add esp, 128
+        popad
+        ret
+    }
 }
 // entry of mode 2: push id; call l3_shim; lea esp, [esp + 4]; ret n
-uint8_t* MakeShim(int) { return nullptr; }
+uint8_t* MakeShim(int i) {
+    uint8_t* const t = Alloc(32);
+    if (!t) return nullptr;
+    uint8_t* p = t;
+    *p++ = 0x68; const u32 id = static_cast<u32>(i); memcpy(p, &id, 4); p += 4;
+    *p = 0xE8; const int32_t rel = static_cast<int32_t>(reinterpret_cast<u32>(&l3_shim) - (reinterpret_cast<u32>(p) + 5)); memcpy(p + 1, &rel, 4); p += 5;
+    *p++ = 0x8D; *p++ = 0x64; *p++ = 0x24; *p++ = 0x04;
+    *p++ = 0xC2; const uint16_t n = static_cast<uint16_t>(kRows[i].pops); memcpy(p, &n, 2); p += 2;
+    FlushInstructionCache(GetCurrentProcess(), t, 32);
+    return t;
+}
 
 // The whole vanilla body must still be there, not only its first bytes (as [last46] after the A74 crash): a patch of ours INSIDE one of
 // these functions would be lost with the function. tools/gen_last3_vanilla.py writes the fingerprints.
@@ -102,7 +121,7 @@ const Vanilla kVanilla[] = {
 static_assert(sizeof(kVanilla) / sizeof(kVanilla[0]) == kN, "run tools/gen_last3_vanilla.py");
 bool BodyVanilla(const Vanilla& v) {
     u32 h = 0x811C9DC5;
-    for (u32 a = v.va; a < v.va + v.len; ++a) h = (h ^ (v.va == 0x7DB680 && a - 0x7DBE34 < 6 ? 0u : *reinterpret_cast<const u8*>(static_cast<uintptr_t>(a)))) * 0x01000193u;
+    for (u32 a = v.va; a < v.va + v.len; ++a) h = (h ^ (v.va == ::game::exe::fn::planes::coreLaw && a - 0x7DBE34 < 6 ? 0u : *reinterpret_cast<const u8*>(static_cast<uintptr_t>(a)))) * 0x01000193u;
     return h == v.hash;
 }
 // 7DBE34: vanilla, or CEILJET (jmp 1251900 + nop, and its code there unchanged: the body then follows it); anything else -> left alone
@@ -151,10 +170,10 @@ void Install() {
             continue;
         }
         if (kVanilla[i].va != r.va || !BodyVanilla(kVanilla[i])) { Log("%s: %08X is patched inside its body, left alone", nm, r.va); g_mode[i] = 0; continue; }
-        if (r.va == 0x7DB680 && !CeilSite()) { Log("%s: %08X holds another patch at 007DBE34, left alone", nm, r.va); g_mode[i] = 0; continue; }
-        if (r.va == 0x7DB680 && l3_ceiljet) Log("%s: exe patch CEILJET at 007DBE34 is in, the body follows it", nm);
+        if (r.va == ::game::exe::fn::planes::coreLaw && !CeilSite()) { Log("%s: %08X holds another patch at 007DBE34, left alone", nm, r.va); g_mode[i] = 0; continue; }
+        if (r.va == ::game::exe::fn::planes::coreLaw && l3_ceiljet) Log("%s: exe patch CEILJET at 007DBE34 is in, the body follows it", nm);
         if (!l3_orig[i] && !(l3_orig[i] = MakeTramp(r))) { Log("%s: no trampoline memory", nm); g_mode[i] = 0; continue; }
-        const void* target = r.body;   // x64: no compare entries, the oracle does that
+        const void* target = m == 2 ? static_cast<const void*>(MakeShim(i)) : r.body;
         if (!target) { Log("%s: no entry memory", nm); g_mode[i] = 0; continue; }
         if (HookLast46(nm, r.va, r.orig, r.len, target, (r.flags & l3::F_EAXKEEP) != 0, (r.flags & l3::F_INNERKEEP) != 0)) ++g_installed;
         else g_mode[i] = 0;
@@ -162,6 +181,6 @@ void Install() {
     if (g_installed) CompRegister("last3", "replace", &Report);
     char line[160]; int k = 0;
     for (int i = 0; i < kN; ++i) k += snprintf(line + k, sizeof line - k, "%s%s=%d", i ? " " : "", kRows[i].key, g_mode[i]);
-    Log("last3: %s, installed %d of %d rows - untested", kN ? line : "(no rows)", g_installed, kN);
+    Log("last3: %s, installed %d of %d rows - CHUA THU", kN ? line : "(no rows)", g_installed, kN);
 }
 }  // namespace ultra::last3

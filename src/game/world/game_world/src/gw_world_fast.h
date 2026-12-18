@@ -9,14 +9,14 @@ namespace gw {
 template <class E> void fast_world_update(E& e, u32 s, u32 dt) {     // 0x904BF0
     const u32 a = x87copy(dt);
     fast_lists::world_update(e, s, fast_lists::worldTrail, [&](u32 n) { call_v(e, vfn(e, n, 0xDC), n, {a}); },
-                             [&] { call_v(e, 0x904600, s, {a}); });
+                             [&] { call_v(e, ::game::exe::fn::other::BSP_World_UpdateMatrixInterpolators, s, {a}); });
 }
 template <class E> void fast_world_flush(E& e, u32 s) {               // 0x903670
-    fast_lists::world_flush(e, s, fast_lists::worldTrail, fast_lists::world_on > 1, [&](u32 n) { call_v(e, 0x922FD0, n, {}); });
+    fast_lists::world_flush(e, s, fast_lists::worldTrail, fast_lists::world_on > 1, [&](u32 n) { call_v(e, ::game::exe::fn::other::BSP_SceneNode_Kill, n, {}); });
 }
 template <class E> void fast_world_release(E& e, u32 s) {             // 0x903610
     fast_lists::world_release(e, s, fast_lists::worldTrail, fast_lists::world_on > 1, [&](u32 n) {
-        while (e.r32(n + 0x50)) call_v(e, 0x9035E0, e.r32(n + 0x48), {});
+        while (e.r32(n + 0x50)) call_v(e, ::game::exe::fn::other::BSP_SceneNode_DestroySubtree, e.r32(n + 0x48), {});
         call_v(e, vfn(e, n, 0), n, {1});
     });
 }

@@ -88,7 +88,6 @@
 00B9E3F0	crash	crash	laneE	B10.23
 00B9E6B0	crash	crash	laneE	B10.23
 00BAC8A0	crash	crash	laneE	B10.23
-00BBD310	diff	crash	laneE	B10.23 (verdict now diff, B10.64)
 00BC33B0	crash	crash	laneE	B10.23
 00BC3EF0	crash	crash	laneE	B10.23
 00BD3530	crash	crash	laneE	B10.23
@@ -99,7 +98,6 @@
 00C32250	crash	crash	laneE	B10.23
 00C35480	crash	crash	laneE	B10.23
 00C50470	crash	crash	laneE	B10.23
-00C54AA0	crash	crash	laneE	B10.23
 00C55FC0	crash	crash	laneE	B10.23
 00C57880	crash	crash	laneE	B10.23
 00C58520	crash	crash	laneE	B10.23
@@ -380,13 +378,11 @@
 00C313A0	diff	diff	laneE	B10.25
 00C36F10	diff	heapkeep	laneE	B10.23
 00C37D30	diff	diff	laneE	B10.23
-00C37E70	diff	diff	laneE	B10.23
 00C37F40	diff	diff	laneE	B10.23
 00C38070	diff	heapkeep	laneE	B10.23
 00C41AD0	diff	heapkeep	laneE	B10.23
 00C420E0	diff	heapkeep	laneE	B10.23
 00C43C00	diff	diff	laneE	B10.23
-00C43CA0	diff	diff	laneE	B10.23
 00C44780	diff	diff	laneE	B10.23
 00C48330	diff	diff	laneE	B10.23
 00C49A30	diff	diff	laneE	B10.23
@@ -403,7 +399,6 @@
 00C585B0	diff	diff	laneE	B10.23
 00C58690	diff	diff	laneE	B10.23
 00C58840	diff	diff	laneE	B10.23
-00C5D580	diff	diff	laneE	B10.23
 00CD6E16	diff	diff	laneE	B10.23
 00CD6E2C	diff	heapkeep	laneE	B10.23
 00CD6E47	diff	heapkeep	laneE	B10.23
@@ -976,7 +971,6 @@
 00A939C0	crash	fault	laneB(generated)	B10.64
 00AB9FD0	diff	call	laneE	B10.64
 00ADB6F0	crash	fault	laneE	B10.64
-00B31090	crash	fault	laneE	B10.64
 00B48A00	diff	call	laneE	B10.64
 00B4E470	diff	call	laneB(generated)	B10.64
 00B5FCA0	diff	call	laneE	B10.64

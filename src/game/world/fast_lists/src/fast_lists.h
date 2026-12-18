@@ -72,10 +72,10 @@ template <class PfFn> inline Follow<PfFn> follow(Trail& t, PfFn f) { return Foll
 // Descriptor getters and the pool getter return the same static object for the whole walk: asked once per group.
 struct TickEnv {
     u32 sent0, stride, flagAddr, enqueueVa;                 // 0xF876F4, 0x68, 0xE0B6CE, 0xBE3020
-    x32::GuestFn<x32::CC_CDECL, u32()> pool;                                    // 0x4C1130
+    u32(__cdecl* pool)();                                    // 0x4C1130
     u32 queueCap;                                            // 10000 entries in the exe's job list
 };
-using Getter = x32::GuestFn<x32::CC_CDECL, u32()>;
+using Getter = u32(__cdecl*)();
 // bullets (world_projectiles, dll\features\world_flight.cpp): nodes of group 0 in step wave 1 that are done in a few jobs together instead of one job each.
 struct Batch {
     void (*begin)();

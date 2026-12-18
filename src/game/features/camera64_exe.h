@@ -2,13 +2,13 @@
 // x86 only, no dependency on the DLL (also used by the offline test). Gather = read, Apply = write back what a step may change.
 #pragma once
 #include <stddef.h>
-#include "../camera/camera64/cam_mover.h"
+#include "../../modules/camera64/cam_mover.h"
 
 namespace camx {
 using u8 = uint8_t;
 using u32 = uint32_t;
 template <class T> __forceinline T& M(u32 a) { return *reinterpret_cast<T*>(static_cast<uintptr_t>(a)); }
-template <class R, class... A> __forceinline R This(u32 va, u32 self, A... a) { return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, A...)>>(static_cast<uintptr_t>(va))(self, 0, a...); }
+template <class R, class... A> __forceinline R This(u32 va, u32 self, A... a) { return reinterpret_cast<R(__fastcall*)(u32, u32, A...)>(static_cast<uintptr_t>(va))(self, 0, a...); }
 template <class R, class... A> __forceinline R VCall(u32 obj, u32 slot, A... a) { return This<R>(M<u32>(M<u32>(obj) + slot), obj, a...); }
 inline u32 A(const void* p) { return static_cast<u32>(reinterpret_cast<uintptr_t>(p)); }
 
@@ -66,10 +66,10 @@ inline cam64::Mat4 WorldOf(u32 obj) {
 inline void ReadObject(cam64::Object& o, u32 obj) { o.id = obj; o.world = obj ? WorldOf(obj) : cam64::Identity(); }
 // game = [E188A8]; focus = what vt+130 of the camera answers
 inline void ReadMoment(cam64::StepIn& in, u32 cam, float dt) {
-    const u32 game = M<u32>(0xE188A8);
+    const u32 game = M<u32>(int(::game::exe::var::theGame));
     in.dt = dt;
     in.paused = game ? M<u8>(game + 0x634) : 0;
-    in.shakeOn = M<u8>(0xF88990);
+    in.shakeOn = M<u8>(int(::game::exe::var::data::data_F88990));
     in.hasSea = game && M<u32>(game + 0x19F0);
     const u32 parent = M<u32>(cam + 0x3C);
     in.hasParent = parent != 0;
@@ -99,11 +99,11 @@ inline cam64::Mat4 PartWorld(u32 part) {
 }
 // is the object of this kind (the numbers of the game's own "is kind" question, vt+5C)
 inline bool IsKind(u32 obj, u32 kind) { return obj && static_cast<u8>(VCall<u32>(obj, 0x5C, kind)) != 0; }
-inline u32 Tuning() { return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, u32()>>(0x42E740)(); }         // GameTuning
+inline u32 Tuning() { return reinterpret_cast<u32(__cdecl*)()>(0x42E740)(); }         // GameTuning
 
 // what the render camera gets, as the exe does it (0x432B04..0x432C6A)
 inline void Deliver(const cam64::Published& p, u32 cam) {
-    if (p.pose) for (u32 c = M<u32>(cam + 0x48); c; c = M<u32>(c + 0x44)) This<void>(0x42ED50, c);
+    if (p.pose) for (u32 c = M<u32>(cam + 0x48); c; c = M<u32>(c + 0x44)) This<void>(int(::game::exe::fn::entity::forgetWorld), c);
     const u32 node = M<u32>(cam + 0x1BC);
     if (p.pose) VCall<u32>(node, 0x34, A(&p.world));
     if (p.speed && node) memcpy(&M<u8>(node + 0x1B8), &p.velocity, 12);
@@ -113,32 +113,32 @@ inline void Deliver(const cam64::Published& p, u32 cam) {
 class GameWorld {
 public:
     explicit GameWorld(u32 focus) : focus_(focus) {}
-    float Water(float x, float z) { return This<float>(0x78CF20, M<u32>(M<u32>(0xE188A8) + 0x19F0), x, z); }
+    float Water(float x, float z) { return This<float>(int(::game::exe::fn::sea::waveHeight), M<u32>(M<u32>(int(::game::exe::var::theGame)) + 0x19F0), x, z); }
     bool Ground(float x, float z, float& h) {
         const float p[3] = {x, 0, z};
         h = 0;
-        return This<u8>(0x903860, M<u32>(M<u32>(0xE188A8) + 0x19CC), A(p), A(&h)) != 0;
+        return This<u8>(int(::game::exe::fn::planes::groundHeight), M<u32>(M<u32>(int(::game::exe::var::theGame)) + 0x19CC), A(p), A(&h)) != 0;
     }
     cam64::Hit Sweep(const cam64::Vec3& f, const cam64::Vec3& t) {
         struct { float p[6]; u8 other[0xC0 - 24]; u32 n; } seg = {{f.x, f.y, f.z, t.x, t.y, t.z}, {}, 1};
         Record rec;
         cam64::Hit h;
-        h.hit = This<u8>(0x98B370, Index(), A(&seg), VCall<u32>(focus_, 0xB0), A(rec.w)) != 0;
+        h.hit = This<u8>(int(::game::exe::fn::hit::meetsObject), Index(), A(&seg), VCall<u32>(focus_, 0xB0), A(rec.w)) != 0;
         if (h.hit) memcpy(&h.at, &rec.w[2], 12);
         return h;
     }
     cam64::Obstacle Segment(const cam64::Vec3& f, const cam64::Vec3& t) {
         Record rec;
-        if (!This<u8>(0x98ADD0, Index(), A(&f), A(&t), 0u, A(rec.w), 0u) || !rec.w[0x38 / 4]) return {};
-        if (!M<u8>(rec.w[0] + 0xC8)) This<void>(0x414DB0, rec.w[0]);
+        if (!This<u8>(int(::game::exe::fn::hit::lineThroughTree), Index(), A(&f), A(&t), 0u, A(rec.w), 0u) || !rec.w[0x38 / 4]) return {};
+        if (!M<u8>(rec.w[0] + 0xC8)) This<void>(int(::game::exe::fn::entity::refreshWorld), rec.w[0]);
         return {1, M<float>(M<u32>(rec.w[0x38 / 4] + 0x24) + 4), M<float>(rec.w[0] + 0x100)};
     }
     float Random(float lo, float hi) { return Random(0, lo, hi); }
 protected:
-    static float Random(u32 stream, float lo, float hi) { return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, float(u32, u32, float, float)>>(0xBD2F10)(stream, 0, lo, hi); }
+    static float Random(u32 stream, float lo, float hi) { return reinterpret_cast<float(__fastcall*)(u32, u32, float, float)>(0xBD2F10)(stream, 0, lo, hi); }
 private:
-    static u32 Index() { return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, u32()>>(0x42E630)(); }
-    struct Record { alignas(16) u32 w[0x58 / 4]; Record() { This<void>(0x470470, A(w)); } ~Record() { This<void>(0x4704B0, A(w)); } };
+    static u32 Index() { return reinterpret_cast<u32(__cdecl*)()>(0x42E630)(); }
+    struct Record { alignas(16) u32 w[0x58 / 4]; Record() { This<void>(int(::game::exe::fn::hit::reset), A(w)); } ~Record() { This<void>(int(::game::exe::fn::hit::letGo), A(w)); } };
     u32 focus_;
 };
 

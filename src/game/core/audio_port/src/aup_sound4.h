@@ -7,65 +7,65 @@
 
 namespace aup {
 
-constexpr u32 kStrAssign = 0x0041E870;        // thiscall(str)(const char*) -> eax, ret 4
-constexpr u32 kStrDestroyStorage = 0x0041DD20; // thiscall(str)
-constexpr u32 kStrSubstring = 0x00469840;     // thiscall(str)(out, pos, count) -> eax = out, ret 0xC
-constexpr u32 kStrConcat = 0x004261A0;        // thiscall(str)(out, const NativeString*) -> eax, ret 8
-constexpr u32 kStrCopyConstruct = 0x00426060; // thiscall(str)(const NativeString*), ret 4
-constexpr u32 kStrEqualsCI = 0x00425850;      // thiscall(str)(const char*) -> al, ret 4
-constexpr u32 kStrAppend = 0x00425E10;        // thiscall(str)(const NativeString*), ret 4
-constexpr u32 kStrAssignHeader = 0x00425F40;  // thiscall(str)(const NativeString*), ret 4
-constexpr u32 kStrNotEqualCI = 0x00449AF0;    // thiscall(str)(const NativeString*) -> al, ret 4
-constexpr u32 kStrAssignCStr = 0x0041E350;    // thiscall(str)(const char*), ret 4
-constexpr u32 kStrRFindHeader = 0x00467CF0;   // thiscall(str)(const NativeString*, pos) -> eax, ret 8
-constexpr u32 kStrMatchesAt = 0x0043E9A0;     // thiscall(str)(const NativeString*, off) -> al, ret 8
-constexpr u32 kStrstr = 0x00BF9440;           // cdecl strstr
-constexpr u32 kStrcspn = 0x00BF9A50;          // cdecl strcspn
-constexpr u32 kMemmove = 0x00BF87E0;          // cdecl memmove
-constexpr u32 kFindClassByName = 0x00A7ACF0;  // thiscall(mgr)(const NativeString*) -> eax, ret 4
-constexpr u32 kFindTypeByName = 0x00A7B0A0;   // thiscall(mgr)(const NativeString*) -> eax, ret 4
-constexpr u32 kSetClassDuckLevels = 0x00A7AC70; // thiscall(mgr)(mask, float), ret 8
-constexpr u32 kStopRetainedPointers = 0x00A7B9C0;
-constexpr u32 kClassArrayGrowingSlot = 0x00A7F0F0; // thiscall(array)(class) -> eax, ret 4
-constexpr u32 kRetainedCtorAir = 0x00A7DA40;  // thiscall(obj)(sampleRef*, slot) -> eax, ret 8
-constexpr u32 kRetainedCtorScaledAir = 0x00A7DB80;
-constexpr u32 kRetainedCtorUnderwater = 0x00A7DCD0;
-constexpr u32 kSoundRefAdopt = 0x0054D510;    // thiscall(ref*)(SoundInstance*), ret 4
-constexpr u32 kVoiceSoundRefAssign = 0x0054D4C0; // thiscall(ref*)(const ref*), ret 4
-constexpr u32 kSampleRefAssign = 0x004E7BB0;  // thiscall(ref*)(const ref*), ret 4
-constexpr u32 kDescriptorCopy = 0x00A82AE0;   // thiscall(opts)(const desc*), ret 4
-constexpr u32 kSndSet3DMinMax = 0x00C2DE9C;   // FMOD::Sound::set3DMinMaxDistance(min, max)
-constexpr u32 kSndSetDefaults4 = 0x00C2DE96;  // FMOD::Sound (3 floats)
-constexpr u32 kSndGetMode = 0x00C2DEA8;
-constexpr u32 kSndSetMode = 0x00C2DE8A;
-constexpr u32 kVfsG = 0x0109CEEC;             // VFS / file system object
-constexpr u32 kVfsResolve = 0x00BDF4C0;       // thiscall(vfs)(NativeString*) -> al, ret 4
-constexpr u32 kSbConstruct = 0x00426500;      // StringBuilder
-constexpr u32 kSbAppendCStr = 0x00BD1A60;     // thiscall(sb)(const char*) -> eax = sb, ret 4
-constexpr u32 kSbAppendFloat = 0x00BD1D90;    // thiscall(sb)(float) -> eax, ret 4
-constexpr u32 kSbAppendInt = 0x00BD1BB0;      // thiscall(sb)(int) -> eax, ret 4
-constexpr u32 kSbDestroy = 0x00425F80;
-constexpr u32 kTreeIncChecked = 0x00A81AD0;   // thiscall(iterator)
-constexpr u32 kTreeInsertUnique = 0x00A83EB0; // thiscall(tree)(out pair*, const value*), ret 8
-constexpr u32 kGetResourceOwner = 0x00A79910; // thiscall(sys) -> eax
-constexpr u32 kLoadOrClone = 0x00A84740;      // thiscall(owner)(name*, opts*, 0, 1) -> eax, ret 0x10
-constexpr u32 kLoadEventGroup = 0x00A83850;
-constexpr u32 kReadEventParameters = 0x00A828B0;
-constexpr u32 kTsConstructForFile = 0x00BEF2E0; // thiscall(scanner)(NativeString by value, 0) -> eax, ret 0xC
-constexpr u32 kTsPeek = 0x00BEE8E0;           // -> const char*
-constexpr u32 kTsAccept = 0x00BEE800;
-constexpr u32 kTsAcceptKeyword = 0x008D4390;  // thiscall(scanner)(const char*) -> al, ret 4
-constexpr u32 kTsReadFloat = 0x00BEF170;      // thiscall(scanner)(bool* ok) -> ST0, ret 4
-constexpr u32 kTsReadInt = 0x00BEF100;        // thiscall(scanner)(bool* ok) -> eax, ret 4
-constexpr u32 kTsUnknown = 0x008D5B20;
-constexpr u32 kTsDestruct = 0x00BEF220;
-constexpr u32 kLuaGetString = 0x00B662B0;     // thiscall(ref) -> const char*
-constexpr u32 kSysCreateDspByType = 0x00C2DE54; // FMOD::System::createDSPByType(type, DSP**)
-constexpr u32 kDspSetParameter = 0x00C2DE4E;  // FMOD::DSP::setParameter(index, float)
-constexpr u32 kIatEnterCs = 0x00CE2218;       // IAT EnterCriticalSection
-constexpr u32 kIatLeaveCs = 0x00CE2210;       // IAT LeaveCriticalSection
-constexpr u32 kFtolSse2G = 0x0109EEA4;
-constexpr u32 kSampleParamsResize = 0x0093F950;   // thiscall(vector)(n), ret 4 (exe child; ported as 93f950 too)        // CRT __sse2_available (read by _ftol2 0xBF7420)
+constexpr u32 kStrAssign = ::game::exe::fn::other::BSP_NativeString_Assign;        // thiscall(str)(const char*) -> eax, ret 4
+constexpr u32 kStrDestroyStorage = ::game::exe::fn::other::BSP_NativeString_DestroyStorage; // thiscall(str)
+constexpr u32 kStrSubstring = ::game::exe::fn::other::BSP_NativeString_Substring;     // thiscall(str)(out, pos, count) -> eax = out, ret 0xC
+constexpr u32 kStrConcat = ::game::exe::fn::other::BSP_NativeString_Concat;        // thiscall(str)(out, const NativeString*) -> eax, ret 8
+constexpr u32 kStrCopyConstruct = ::game::exe::fn::other::BSP_NativeString_CopyConstruct; // thiscall(str)(const NativeString*), ret 4
+constexpr u32 kStrEqualsCI = ::game::exe::fn::nativeString::equalsCStringInsensitive;      // thiscall(str)(const char*) -> al, ret 4
+constexpr u32 kStrAppend = ::game::exe::fn::other::BSP_NativeString_Append;        // thiscall(str)(const NativeString*), ret 4
+constexpr u32 kStrAssignHeader = ::game::exe::fn::other::BSP_NativeString_AssignHeader;  // thiscall(str)(const NativeString*), ret 4
+constexpr u32 kStrNotEqualCI = ::game::exe::fn::other::BSP_NativeString_NotEqualCaseInsensitive;    // thiscall(str)(const NativeString*) -> al, ret 4
+constexpr u32 kStrAssignCStr = ::game::exe::fn::other::BSP_NativeString_AssignCString;    // thiscall(str)(const char*), ret 4
+constexpr u32 kStrRFindHeader = ::game::exe::fn::other::BSP_NativeString_ReverseFindHeader;   // thiscall(str)(const NativeString*, pos) -> eax, ret 8
+constexpr u32 kStrMatchesAt = ::game::exe::fn::other::BSP_NativeString_MatchesAtOffset;     // thiscall(str)(const NativeString*, off) -> al, ret 8
+constexpr u32 kStrstr = ::game::exe::fn::other::strstr;           // cdecl strstr
+constexpr u32 kStrcspn = ::game::exe::fn::other::strcspn;          // cdecl strcspn
+constexpr u32 kMemmove = ::game::exe::fn::other::memmove;          // cdecl memmove
+constexpr u32 kFindClassByName = ::game::exe::fn::mission::findSoundClass;  // thiscall(mgr)(const NativeString*) -> eax, ret 4
+constexpr u32 kFindTypeByName = ::game::exe::fn::sound::BSP_SoundManager_FindTypeByName;   // thiscall(mgr)(const NativeString*) -> eax, ret 4
+constexpr u32 kSetClassDuckLevels = ::game::exe::fn::sound::SoundManager_SetClassDuckLevels; // thiscall(mgr)(mask, float), ret 8
+constexpr u32 kStopRetainedPointers = ::game::exe::fn::sound::SoundSystem_StopRetainedPointers;
+constexpr u32 kClassArrayGrowingSlot = ::game::exe::fn::sound::SoundClassArray_GetGrowingSlot; // thiscall(array)(class) -> eax, ret 4
+constexpr u32 kRetainedCtorAir = ::game::exe::fn::sound::RetainedSoundChannel_ConstructAir;  // thiscall(obj)(sampleRef*, slot) -> eax, ret 8
+constexpr u32 kRetainedCtorScaledAir = ::game::exe::fn::sound::RetainedSoundChannel_ConstructScaledAir;
+constexpr u32 kRetainedCtorUnderwater = ::game::exe::fn::sound::RetainedSoundChannel_ConstructUnderwater;
+constexpr u32 kSoundRefAdopt = ::game::exe::fn::sound::BSP_SoundReference_Adopt;    // thiscall(ref*)(SoundInstance*), ret 4
+constexpr u32 kVoiceSoundRefAssign = ::game::exe::fn::sound::BSP_VoiceSoundReference_Assign; // thiscall(ref*)(const ref*), ret 4
+constexpr u32 kSampleRefAssign = ::game::exe::fn::sound::BSP_SoundSampleReference_Assign;  // thiscall(ref*)(const ref*), ret 4
+constexpr u32 kDescriptorCopy = ::game::exe::fn::sound::SoundSampleDescriptor_Copy;   // thiscall(opts)(const desc*), ret 4
+constexpr u32 kSndSet3DMinMax = ::game::exe::fn::other::fn_C2DE9C;   // FMOD::Sound::set3DMinMaxDistance(min, max)
+constexpr u32 kSndSetDefaults4 = ::game::exe::fn::other::fn_C2DE96;  // FMOD::Sound (3 floats)
+constexpr u32 kSndGetMode = ::game::exe::fn::other::fn_C2DEA8;
+constexpr u32 kSndSetMode = ::game::exe::fn::other::fn_C2DE8A;
+constexpr u32 kVfsG = ::game::exe::var::mission::fileSystem;             // VFS / file system object
+constexpr u32 kVfsResolve = ::game::exe::fn::effects::resolveName;       // thiscall(vfs)(NativeString*) -> al, ret 4
+constexpr u32 kSbConstruct = ::game::exe::fn::other::BSP_StringBuilder_Construct;      // StringBuilder
+constexpr u32 kSbAppendCStr = ::game::exe::fn::other::BSP_StringBuilder_AppendCString;     // thiscall(sb)(const char*) -> eax = sb, ret 4
+constexpr u32 kSbAppendFloat = ::game::exe::fn::other::BSP_StringBuilder_AppendFloat;    // thiscall(sb)(float) -> eax, ret 4
+constexpr u32 kSbAppendInt = ::game::exe::fn::other::BSP_StringBuilder_AppendInt;      // thiscall(sb)(int) -> eax, ret 4
+constexpr u32 kSbDestroy = ::game::exe::fn::other::BSP_StringBuilder_Destroy;
+constexpr u32 kTreeIncChecked = ::game::exe::fn::sound::STL_SoundSampleTree_IncrementCheckedIterator;   // thiscall(iterator)
+constexpr u32 kTreeInsertUnique = ::game::exe::fn::sound::STL_SoundSampleTree_InsertUnique; // thiscall(tree)(out pair*, const value*), ret 8
+constexpr u32 kGetResourceOwner = ::game::exe::fn::files::BSP_SoundSystem_GetResourceOwner; // thiscall(sys) -> eax
+constexpr u32 kLoadOrClone = ::game::exe::fn::files::BSP_SoundResourceCache_LoadOrClone_Provisional;      // thiscall(owner)(name*, opts*, 0, 1) -> eax, ret 0x10
+constexpr u32 kLoadEventGroup = ::game::exe::fn::sound::BSP_SoundSample_LoadEventGroup;
+constexpr u32 kReadEventParameters = ::game::exe::fn::sound::SoundSample_ReadEventParameters;
+constexpr u32 kTsConstructForFile = ::game::exe::fn::mission::openScanner; // thiscall(scanner)(NativeString by value, 0) -> eax, ret 0xC
+constexpr u32 kTsPeek = ::game::exe::fn::mission::peekWord;           // -> const char*
+constexpr u32 kTsAccept = ::game::exe::fn::mission::takeWord;
+constexpr u32 kTsAcceptKeyword = ::game::exe::fn::menu::TextScanner_AcceptKeyword;  // thiscall(scanner)(const char*) -> al, ret 4
+constexpr u32 kTsReadFloat = ::game::exe::fn::menu::TextScanner_ReadFloat;      // thiscall(scanner)(bool* ok) -> ST0, ret 4
+constexpr u32 kTsReadInt = ::game::exe::fn::menu::TextScanner_ReadInteger;        // thiscall(scanner)(bool* ok) -> eax, ret 4
+constexpr u32 kTsUnknown = ::game::exe::fn::hud::BSP_TextScanner_UnknownTokenNoop;
+constexpr u32 kTsDestruct = ::game::exe::fn::mission::endScanner;
+constexpr u32 kLuaGetString = ::game::exe::fn::lua::text;     // thiscall(ref) -> const char*
+constexpr u32 kSysCreateDspByType = ::game::exe::fn::other::fn_C2DE54; // FMOD::System::createDSPByType(type, DSP**)
+constexpr u32 kDspSetParameter = ::game::exe::fn::other::fn_C2DE4E;  // FMOD::DSP::setParameter(index, float)
+constexpr u32 kIatEnterCs = ::game::exe::var::imports::enterCriticalSection;       // IAT EnterCriticalSection
+constexpr u32 kIatLeaveCs = ::game::exe::var::imports::leaveCriticalSection;       // IAT LeaveCriticalSection
+constexpr u32 kFtolSse2G = ::game::exe::var::data::data_109EEA4;
+constexpr u32 kSampleParamsResize = ::game::exe::fn::sound::BSP_SoundSampleParameters_Resize;   // thiscall(vector)(n), ret 4 (exe child; ported as 93f950 too)        // CRT __sse2_available (read by _ftol2 0xBF7420)
 
 // ---------------------------------------------------------------- NativeString helpers (inlined exe sequences)
 // copy-assign: if (dst != src) { Resize(dst, src.len, 1); if (src.len) memcpy(dst.ptr, src.ptr, dst.len); }
@@ -137,7 +137,7 @@ template <class E> void set_retained_channel_a7f2f0(E& e, u32 s, u32 smpref, u32
         const u32 obj = call_i(e, kOpNew, 0, {size});
         u32 r = 0;
         if (obj) {
-            call_i(e, kStrAssign, str, {0xCE7860});
+            call_i(e, kStrAssign, str, {::game::exe::var::text::n3DEffect});
             const u32 cls = call_i(e, kFindClassByName, e.r32(kSoundSys), {str});
             const u32 slot = call_i(e, kClassArrayGrowingSlot, s + 0x98, {cls});
             r = call_i(e, ctor, obj, {smpref, slot});
@@ -170,9 +170,9 @@ template <class E> void push_pop_speech_duck_a7d120(E& e, u32 s, u32 push) {
     }
     const u32 mk = e.local_mark();
     const u32 A = e.local(8), Y = e.local(8), C = e.local(8);
-    call_i(e, kStrAssign, A, {0xCE7848});
-    call_i(e, kStrAssign, Y, {0xCEF890});
-    call_i(e, kStrAssign, C, {0xD15B08});
+    call_i(e, kStrAssign, A, {::game::exe::var::text::Warnings});
+    call_i(e, kStrAssign, Y, {::game::exe::var::text::GUITestSpeech});
+    call_i(e, kStrAssign, C, {::game::exe::var::text::GUIMusic});
     const u32 sys = e.r32(kSoundSys);
     u32 m = 0xFFFFFFFFu << (call_i(e, kFindClassByName, sys, {Y}) & 31);
     m -= 1u << (call_i(e, kFindClassByName, sys, {A}) & 31);
@@ -207,35 +207,35 @@ template <class E> void apply_settings_a83120(E& e, u32 s, u32 desc) {
     fm_check_mem(e, r);
     const u32 nm = s + 0x50;
     if (const u32 p = e.r32(s + 0x54)) {
-        const u32 q = call_i(e, kStrstr, 0, {p, 0xCF779C});
+        const u32 q = call_i(e, kStrstr, 0, {p, ::game::exe::var::text::def});
         if (q && q - e.r32(nm + 4) != 0xFFFFFFFFu) {
             const u32 fs = e.r32(kVfsG);
             const u32 file = call_i(e, vfn(e, fs, 4), fs, {nm, 0x35});
             if (file) {
                 const u32 sb = e.local(0x20);
                 call_v(e, kSbConstruct, sb, {});
-                const u32 sEbp = e.r8(s + 0x28) ? 0xD5B108u : 0xCE3A0Cu;
-                const u32 sEdx = e.r8(s + 0x40) ? 0xD5B0FCu : 0xCE3A0Cu;
-                const u32 sEcx = e.r8(s + 0x1d) ? 0xD5B0F4u : 0xCE3A0Cu;
-                const u32 sEax = e.r32(opt) == 1 ? 0xD5B0F0u : 0xD5B0ECu;
+                const u32 sEbp = e.r8(s + 0x28) ? ::game::exe::var::rdata::rdata_D5B108 : ::game::exe::var::strings::empty;
+                const u32 sEdx = e.r8(s + 0x40) ? ::game::exe::var::rdata::rdata_D5B0FC : ::game::exe::var::strings::empty;
+                const u32 sEcx = e.r8(s + 0x1d) ? ::game::exe::var::rdata::rdata_D5B0F4 : ::game::exe::var::strings::empty;
+                const u32 sEax = e.r32(opt) == 1 ? ::game::exe::var::rdata::rdata_D5B0F0 : ::game::exe::var::rdata::rdata_D5B0EC;
                 // operands are pushed (FLD/FSTP copies) before the chain runs: read in push order
                 const u32 f3c = x87copy(e.r32(s + 0x3c)), f38 = x87copy(e.r32(s + 0x38)), f18 = x87copy(e.r32(s + 0x18));
                 const u32 b1c = e.r8(s + 0x1c);
                 const u32 f14 = x87copy(e.r32(s + 0x14)), f10 = x87copy(e.r32(s + 0x10)), f0c = x87copy(e.r32(s + 0xc));
                 struct Op { u32 fn, v; };
-                const Op ops[18] = {{kSbAppendCStr, sEax}, {kSbAppendCStr, 0xD5B094}, {kSbAppendFloat, f0c},
-                                    {kSbAppendCStr, 0xD5B09C}, {kSbAppendFloat, f10}, {kSbAppendCStr, sEcx},
-                                    {kSbAppendCStr, 0xD5B0A4}, {kSbAppendFloat, f14}, {kSbAppendCStr, 0xD5B0B4},
-                                    {kSbAppendFloat, f18}, {kSbAppendCStr, 0xD5B0C4}, {kSbAppendInt, b1c},
-                                    {kSbAppendCStr, sEdx}, {kSbAppendCStr, sEbp}, {kSbAppendCStr, 0xD5B0D4},
-                                    {kSbAppendFloat, f38}, {kSbAppendCStr, 0xD5B0E0}, {kSbAppendFloat, f3c}};
+                const Op ops[18] = {{kSbAppendCStr, sEax}, {kSbAppendCStr, ::game::exe::var::rdata::rdata_D5B094}, {kSbAppendFloat, f0c},
+                                    {kSbAppendCStr, ::game::exe::var::rdata::rdata_D5B09C}, {kSbAppendFloat, f10}, {kSbAppendCStr, sEcx},
+                                    {kSbAppendCStr, ::game::exe::var::rdata::rdata_D5B0A4}, {kSbAppendFloat, f14}, {kSbAppendCStr, ::game::exe::var::rdata::rdata_D5B0B4},
+                                    {kSbAppendFloat, f18}, {kSbAppendCStr, ::game::exe::var::rdata::rdata_D5B0C4}, {kSbAppendInt, b1c},
+                                    {kSbAppendCStr, sEdx}, {kSbAppendCStr, sEbp}, {kSbAppendCStr, ::game::exe::var::rdata::rdata_D5B0D4},
+                                    {kSbAppendFloat, f38}, {kSbAppendCStr, ::game::exe::var::rdata::rdata_D5B0E0}, {kSbAppendFloat, f3c}};
                 u32 c = sb;
                 for (const Op& o : ops) c = call_i(e, o.fn, c, {o.v});
                 if (e.r8(s + 0x1e)) {
                     const u32 f24 = x87copy(e.r32(s + 0x24)), f20 = x87copy(e.r32(s + 0x20));
-                    c = call_i(e, kSbAppendCStr, sb, {0xD5B07C});
+                    c = call_i(e, kSbAppendCStr, sb, {::game::exe::var::rdata::rdata_D5B07C});
                     c = call_i(e, kSbAppendFloat, c, {f20});
-                    c = call_i(e, kSbAppendCStr, c, {0xCE3A90});
+                    c = call_i(e, kSbAppendCStr, c, {::game::exe::var::rdata::rdata_CE3A90});
                     call_i(e, kSbAppendFloat, c, {f24});
                 }
                 call_v(e, vfn(e, file, 0x5c), file, {sb, 0});
@@ -332,12 +332,12 @@ template <class E> u32 find_distance_type_a7ec60(E& e, u32 s, u32 type, u32 band
     str_zero(e, T);
     call_v(e, kStrResize, T, {1, 1});
     const u32 tp = e.r32(T + 4);
-    if (tp) call_i(e, kMemcpy, 0, {tp, 0xCE7890, e.r32(T) + 1});
+    if (tp) call_i(e, kMemcpy, 0, {tp, ::game::exe::var::rdata::rdata_CE7890, e.r32(T) + 1});
     const u32 pos = call_i(e, kStrRFindHeader, S, {T, 0x7FFFFFFF});
     if (tp) pool_return(e, tp, e.r32(T) + 1);
     u32 src, flag;
     if (pos != 0xFFFFFFFFu) { src = call_i(e, kStrSubstring, S, {U, pos + 1, 0x7FFFFFFF}); flag = 1; }
-    else { src = call_i(e, kStrAssign, V, {0xCE3A0C}); flag = 2; }
+    else { src = call_i(e, kStrAssign, V, {::game::exe::var::strings::empty}); flag = 2; }
     if (W != src) {
         str_zero(e, W);
         call_v(e, kStrResize, W, {e.r32(src), 1});
@@ -348,10 +348,10 @@ template <class E> u32 find_distance_type_a7ec60(E& e, u32 s, u32 type, u32 band
     if (flag & 2) str_destroy(e, V);
     if (flag & 1) str_destroy(e, U);
     bool m = false;
-    if (const u32 wp = e.r32(W + 4)) m = call_i(e, kStricmp, 0, {wp, 0xD5AEBC}) == 0;
-    if (!m) m = al_of(e, kStrEqualsCI, W, {0xD1EAA0});
-    if (!m) m = al_of(e, kStrEqualsCI, W, {0xD5AEB4});
-    if (!m) m = al_of(e, kStrEqualsCI, W, {0xD5AEAC});
+    if (const u32 wp = e.r32(W + 4)) m = call_i(e, kStricmp, 0, {wp, ::game::exe::var::text::dist1}) == 0;
+    if (!m) m = al_of(e, kStrEqualsCI, W, {::game::exe::var::text::dist2});
+    if (!m) m = al_of(e, kStrEqualsCI, W, {::game::exe::var::text::dist3});
+    if (!m) m = al_of(e, kStrEqualsCI, W, {::game::exe::var::text::dist4});
     if (m) {
         const u32 sl = e.r32(S);
         if (pos < sl) {
@@ -364,7 +364,7 @@ template <class E> u32 find_distance_type_a7ec60(E& e, u32 s, u32 type, u32 band
         }
     }
     if (band == 1 || band == 2) {
-        call_i(e, kStrAssign, X, {band == 1 ? 0xD5AEA4u : 0xD5AE9Cu});
+        call_i(e, kStrAssign, X, {band == 1 ? ::game::exe::var::text::dist1_D5AEA4 : ::game::exe::var::text::dist2_D5AE9C});
         const u32 xl = e.r32(X), xp = e.r32(X + 4);
         if (xl) {
             const u32 sl = e.r32(S);
@@ -373,7 +373,7 @@ template <class E> u32 find_distance_type_a7ec60(E& e, u32 s, u32 type, u32 band
         }
         if (xp) pool_return(e, xp, xl + 1);
     } else if (band == 3 || band == 4) {
-        call_i(e, kStrAssign, X, {band == 3 ? 0xD5AE94u : 0xD5AE8Cu});
+        call_i(e, kStrAssign, X, {band == 3 ? ::game::exe::var::text::dist3_D5AE94 : ::game::exe::var::text::dist4_D5AE8C});
         call_v(e, kStrAppend, S, {X});
         str_destroy(e, X);
     }
@@ -391,12 +391,12 @@ template <class E> u32 find_distance_type_a7ec60(E& e, u32 s, u32 type, u32 band
 template <class E> u32 sample_construct_a84d70(E& e, u32 s, u32 name) {
     e.w32(s, kVtRefCounted);
     e.w32(s + 4, 1);
-    e.w32(s, 0xD5B074);
+    e.w32(s, ::game::exe::var::rdata::rdata_D5B074);
     const u32 opt = s + 8;
     e.w32(opt + 0x3c, 0); e.w32(opt + 0x40, 0); e.w32(opt + 0x44, 0);
     e.w32(opt + 4, kOne); e.w32(opt + 8, kOne);
-    e.w32(opt + 0xc, 0x41200000u);   // 10
-    e.w32(opt + 0x10, 0x4E6E6B28u);  // 1e9
+    e.w32(opt + 0xc, ::game::exe::floatBits(1e+01f));   // 10
+    e.w32(opt + 0x10, ::game::exe::floatBits(1e+09f));  // 1e9
     e.w32(opt, 0);
     e.w8(opt + 0x15, 0); e.w8(opt + 0x16, 0); e.w8(opt + 0x14, 0);
     e.w32(opt + 0x1c, 0); e.w32(opt + 0x18, 0);
@@ -409,7 +409,7 @@ template <class E> u32 sample_construct_a84d70(E& e, u32 s, u32 name) {
     e.w32(s + 0x68, 0);
     const u32 mk = e.local_mark();
     if (const u32 p = e.r32(s + 0x5c)) {
-        const u32 q = call_i(e, kStrstr, 0, {p, 0xCF00B0});
+        const u32 q = call_i(e, kStrstr, 0, {p, ::game::exe::var::rdata::rdata_CF00B0});
         if (q) {
             const u32 pos = q - e.r32(s + 0x5c);
             if ((i32)pos > -1) {
@@ -433,7 +433,7 @@ template <class E> u32 sample_construct_a84d70(E& e, u32 s, u32 name) {
     }
     call_i(e, kVfsResolve, e.r32(kVfsG), {s + 0x58});
     const u32 R = e.local(8), T = e.local(8), U = e.local(8);
-    call_i(e, kStrAssign, R, {0xCF779C});
+    call_i(e, kStrAssign, R, {::game::exe::var::text::def});
     const u32 t = call_i(e, kStrSubstring, s + 0x58, {T, 0, e.r32(s + 0x58) - 4u});
     const u32 u = call_i(e, kStrConcat, t, {U, R});
     str_copy(e, s + 0x50, u);
@@ -444,7 +444,7 @@ template <class E> u32 sample_construct_a84d70(E& e, u32 s, u32 name) {
     if (!al_of(e, kVfsResolve, e.r32(kVfsG), {s + 0x50})) {
         u32 np = e.r32(name + 4);
         if (!np) np = kEmptyStrC;
-        call_v(e, kDebugPrintf, 0, {0xD5B1CC, np});
+        call_v(e, kDebugPrintf, 0, {::game::exe::var::text::ERROR_SOUND_NOT_FOUND_s, np});
         const u32 owner = call_i(e, kGetResourceOwner, e.r32(kSoundSys), {});
         res = call_i(e, kLoadOrClone, owner, {name, opt, 0, 1});
         e.w32(s + 0x78, res);
@@ -466,22 +466,22 @@ template <class E> u32 sample_construct_a84d70(E& e, u32 s, u32 name) {
             if (e.r8(sc + 0x806)) break;
             if (e.r8(sc + 1) == 0 && e.r8(sc) == 0) break;
             e.w8(ok, 1);
-            if (tok(0xD5B0F0)) { call_v(e, kTsAccept, sc, {}); e.w32(opt, 1); continue; }
-            if (tok(0xD5B0EC)) { call_v(e, kTsAccept, sc, {}); e.w32(opt, 0); continue; }
-            if (tok(0xD5B1C8) || tok(0xD5AE30)) { call_v(e, kTsAccept, sc, {}); e.w32(s + 0xc, rf()); continue; }
-            if (tok(0xD059C4)) { call_v(e, kTsAccept, sc, {}); e.w32(s + 0x10, rf()); continue; }
-            if (kw(0xD5B1BC)) e.w32(s + 0x38, rf());
-            else if (kw(0xD5B1B4)) e.w32(s + 0x3c, rf());
-            else if (kw(0xD5B1AC)) e.w8(s + 0x28, 1);
-            else if (kw(0xD5B1A4)) e.w8(s + 0x1d, 1);
-            else if (kw(0xD5B190)) { e.w8(s + 0x1d, 1); e.w8(s + 0x1e, 1); e.w32(s + 0x20, rf()); e.w32(s + 0x24, rf()); }
-            else if (kw(0xD5B180)) e.w8(s + 0x29, 1);
-            else if (kw(0xD5B170)) e.w8(s + 0x2a, 1);
-            else if (kw(0xCE66BC)) e.w32(s + 0x14, rf());
-            else if (kw(0xCE66B0)) e.w32(s + 0x18, rf());
-            else if (kw(0xD5B164)) e.w8(s + 0x1c, 1);
-            else if (kw(0xD5B154)) e.w32(s + 0x2c, call_i(e, kTsReadInt, sc, {ok}));
-            else if (kw(0xCE60DC)) { e.w8(s + 0x1d, 1); e.w8(s + 0x40, 1); e.w32(opt, 0); }
+            if (tok(::game::exe::var::rdata::rdata_D5B0F0)) { call_v(e, kTsAccept, sc, {}); e.w32(opt, 1); continue; }
+            if (tok(::game::exe::var::rdata::rdata_D5B0EC)) { call_v(e, kTsAccept, sc, {}); e.w32(opt, 0); continue; }
+            if (tok(::game::exe::var::text::Vol) || tok(::game::exe::var::text::Volume)) { call_v(e, kTsAccept, sc, {}); e.w32(s + 0xc, rf()); continue; }
+            if (tok(::game::exe::var::text::Pitch)) { call_v(e, kTsAccept, sc, {}); e.w32(s + 0x10, rf()); continue; }
+            if (kw(::game::exe::var::text::FreqRndHz)) e.w32(s + 0x38, rf());
+            else if (kw(::game::exe::var::text::VolRnd)) e.w32(s + 0x3c, rf());
+            else if (kw(::game::exe::var::text::Linear)) e.w8(s + 0x28, 1);
+            else if (kw(::game::exe::var::text::Loop)) e.w8(s + 0x1d, 1);
+            else if (kw(::game::exe::var::text::LoopPointsMillisec)) { e.w8(s + 0x1d, 1); e.w8(s + 0x1e, 1); e.w32(s + 0x20, rf()); e.w32(s + 0x24, rf()); }
+            else if (kw(::game::exe::var::text::StopAtLoopEnd)) e.w8(s + 0x29, 1);
+            else if (kw(::game::exe::var::text::StopAtSampleEnd)) e.w8(s + 0x2a, 1);
+            else if (kw(::game::exe::var::text::MinDistance)) e.w32(s + 0x14, rf());
+            else if (kw(::game::exe::var::text::MaxDistance)) e.w32(s + 0x18, rf());
+            else if (kw(::game::exe::var::text::Decompress)) e.w8(s + 0x1c, 1);
+            else if (kw(::game::exe::var::text::mActiveLimit)) e.w32(s + 0x2c, call_i(e, kTsReadInt, sc, {ok}));
+            else if (kw(::game::exe::var::text::Ambient)) { e.w8(s + 0x1d, 1); e.w8(s + 0x40, 1); e.w32(opt, 0); }
             else call_v(e, kTsUnknown, sc, {});
         }
         call_v(e, kTsDestruct, sc, {});
@@ -501,15 +501,15 @@ template <class E> u32 sample_construct_a84d70(E& e, u32 s, u32 name) {
 // Result codes: 'S' = FMOD_Memory_GetStats on 0x2B, 'M' = SoundSystem memory log on 0x2B (both as in the exe).
 struct DspParam { u32 name, def, idx; };
 struct DspKind { u32 type; char ccheck, pcheck; int n; const DspParam* p; };
-constexpr DspParam kDsp0[] = {{0xD5AD48, 0x459C4000u, 0}, {0xD5AD3C, kOne, 1}};
-constexpr DspParam kDsp1[] = {{0xD5AD48, 0x459C4000u, 0}};
-constexpr DspParam kDsp2[] = {{0xCFAE70, 0x3F000000u, 0}};
-constexpr DspParam kDsp3[] = {{0xD5AD08, 0, 0}, {0xD22D8C, 0x42480000u, 1}, {0xD5AD00, 0x42480000u, 2}, {0xD08F54, 0, 3}};
-constexpr DspParam kDsp4[] = {{0xD5ACE8, 0, 0}, {0xD5ACE0, 0, 1}, {0xD5ACD8, 0, 2}, {0xD5ACCC, 0x41200000u, 3},
-                              {0xD5ACC0, kOne, 4}, {0xD5ACB0, 0x3F000000u, 5}, {0xD5AC9C, 0x461C4000u, 6},
-                              {0xD5AC88, 0x3CA3D70Au, 7}, {0xD5AC7C, 0, 8}, {0xD5AC70, 0x3D23D70Au, 9},
-                              {0xD5AC64, 0x42C80000u, 10}, {0xCE60C0, 0x42C80000u, 11}, {0xD5AC58, 0x459C4000u, 12},
-                              {0xD5AC50, 0, 13}, {0xD5AC44, 0x437A0000u, 14}};
+constexpr DspParam kDsp0[] = {{::game::exe::var::text::Cutoff, ::game::exe::floatBits(5e+03f), 0}, {::game::exe::var::text::Resonance, kOne, 1}};
+constexpr DspParam kDsp1[] = {{::game::exe::var::text::Cutoff, ::game::exe::floatBits(5e+03f), 0}};
+constexpr DspParam kDsp2[] = {{::game::exe::var::text::Level, 0x3F000000u, 0}};
+constexpr DspParam kDsp3[] = {{::game::exe::var::text::Threshold, 0, 0}, {::game::exe::var::text::Attack, ::game::exe::floatBits(5e+01f), 1}, {::game::exe::var::text::Release, ::game::exe::floatBits(5e+01f), 2}, {::game::exe::var::text::Gain, 0, 3}};
+constexpr DspParam kDsp4[] = {{::game::exe::var::text::DryLevel, 0, 0}, {::game::exe::var::text::Room, 0, 1}, {::game::exe::var::text::RoomHF, 0, 2}, {::game::exe::var::text::RoomRolloff, ::game::exe::floatBits(1e+01f), 3},
+                              {::game::exe::var::text::DecayTime, kOne, 4}, {::game::exe::var::text::DecayHFRatio, 0x3F000000u, 5}, {::game::exe::var::text::ReflectionsLevel, ::game::exe::floatBits(1e+04f), 6},
+                              {::game::exe::var::text::ReflectionsDelay, ::game::exe::floatBits(0.02f), 7}, {::game::exe::var::text::ReverbLevel, 0, 8}, {::game::exe::var::text::ReverbDelay, ::game::exe::floatBits(0.04f), 9},
+                              {::game::exe::var::text::Diffusion, ::game::exe::floatBits(1e+02f), 10}, {::game::exe::var::text::Density, ::game::exe::floatBits(1e+02f), 11}, {::game::exe::var::text::HFReference, ::game::exe::floatBits(5e+03f), 12},
+                              {::game::exe::var::text::RoomLF, 0, 13}, {::game::exe::var::text::LFReference, ::game::exe::floatBits(2.5e+02f), 14}};
 constexpr DspKind kDspKinds[5] = {{3, 'S', 'S', 2, kDsp0}, {0x13, 'S', 'S', 1, kDsp1}, {8, 'S', 'M', 1, kDsp2},
                                   {0x11, 'M', 'M', 4, kDsp3}, {0x12, 'M', 'M', 15, kDsp4}};
 template <class E> inline void fm_check(E& e, char kind, u32 r) {
@@ -520,16 +520,16 @@ template <class E> u32 create_configured_dsp_a7c740(E& e, u32 sys, u32 cfg) {
     const u32 mk = e.local_mark();
     const u32 dsp = e.local(4), N = e.local(8), tmp = e.local(kLuaObjSize), pt = e.local(kLuaObjSize);
     e.w32(dsp, 0);
-    const u32 ref = call_i(e, kLuaGetByName, cfg, {tmp, 0xCE4780});
+    const u32 ref = call_i(e, kLuaGetByName, cfg, {tmp, ::game::exe::var::planes::nameType});
     call_i(e, kStrAssign, N, {call_i(e, kLuaGetString, ref, {})});
     call_v(e, kLuaDestruct, tmp, {});
     int k = -1;
     const u32 np = e.r32(N + 4);
-    if (np && call_i(e, kStricmp, 0, {np, 0xD5AD50}) == 0) k = 0;
-    else if (al_of(e, kStrEqualsCI, N, {0xD5AD2C})) k = 1;
-    else if (al_of(e, kStrEqualsCI, N, {0xD5AD20})) k = 2;
-    else if (al_of(e, kStrEqualsCI, N, {0xD5AD14})) k = 3;
-    else if (al_of(e, kStrEqualsCI, N, {0xD5ACF4})) k = 4;
+    if (np && call_i(e, kStricmp, 0, {np, ::game::exe::var::text::Lowpass}) == 0) k = 0;
+    else if (al_of(e, kStrEqualsCI, N, {::game::exe::var::text::LowpassSimple})) k = 1;
+    else if (al_of(e, kStrEqualsCI, N, {::game::exe::var::text::Distortion})) k = 2;
+    else if (al_of(e, kStrEqualsCI, N, {::game::exe::var::text::Compressor})) k = 3;
+    else if (al_of(e, kStrEqualsCI, N, {::game::exe::var::text::SFXReverb})) k = 4;
     if (k >= 0) {
         const DspKind& d = kDspKinds[k];
         fm_check(e, d.ccheck, call_i(e, kSysCreateDspByType, 0, {e.r32(sys + 0x44), d.type, dsp}));
@@ -561,25 +561,25 @@ template <class E> void retained_src_destruct_4c7fa0(E& e, u32 s) {
 // ================================================================== 004C9870 SoundRecordSet_Destruct (4 pointer arrays)
 template <class E> void record_set_destruct_4c9870(E& e, u32 s) {
     for (u32 off : {0x28u, 0x1cu, 0x10u, 4u}) {
-        call_v(e, 0x00468050, s + off, {0});      // PodPointerArray_Resize(0)
+        call_v(e, ::game::exe::fn::other::BSP_PodPointerArray_Resize, s + off, {0});      // PodPointerArray_Resize(0)
         call_v(e, kFree2, 0, {e.r32(s + off)});
     }
 }
 
 // ================================================================== 004C1B90 SoundRequestQueue_GetSingleton -> queue*
 template <class E> u32 request_queue_singleton_4c1b90(E& e, u32 /*ecx*/) {
-    constexpr u32 kG = 0x00F89B34;
+    constexpr u32 kG = ::game::exe::var::data::soundRequestsSlot;
     if (const u32 g = e.r32(kG)) return g;
-    const u32 lk = e.r32(call_i(e, 0x00415350, 0, {}) + 0x10);   // SingletonLifetime manager lock
+    const u32 lk = e.r32(call_i(e, ::game::exe::fn::shared::getSingletons, 0, {}) + 0x10);   // SingletonLifetime manager lock
     if (lk) {
         call_i(e, e.r32(kIatEnterCs), 0, {lk});
         e.w32(lk + 0x18, e.r32(lk + 0x18) + 1);
     }
     if (e.r32(kG) == 0) {
         const u32 p = call_i(e, kOpNew, 0, {0x28});
-        e.w32(kG, p ? call_i(e, 0x00940DD0, p, {}) : 0u);       // GuiSoundSet_Construct
-        const u32 mgr = call_i(e, 0x00415350, 0, {});
-        call_v(e, 0x00BD0C30, mgr, {e.r32(kG)});                  // SingletonLifetime_Register
+        e.w32(kG, p ? call_i(e, ::game::exe::fn::hud::BSP_GuiSoundSet_Construct, p, {}) : 0u);       // GuiSoundSet_Construct
+        const u32 mgr = call_i(e, ::game::exe::fn::shared::getSingletons, 0, {});
+        call_v(e, ::game::exe::fn::scene::endSingleton, mgr, {e.r32(kG)});                  // SingletonLifetime_Register
     }
     if (lk) {
         e.w32(lk + 0x18, e.r32(lk + 0x18) - 1u);
@@ -606,12 +606,12 @@ template <class E> u32 overlay_compare_93f4b0(E& e, u32 /*a0*/, u32 pa, u32 pb) 
 // ================================================================== 0098D360 HardwareInfo_DirectSoundEnumFirst (stdcall callback, 4 args)
 // first enumerated device: DirectSoundCreate probe (A4C29C), copy its description to 0xF8A0E8, count +1.
 template <class E> u32 ds_enum_first_98d360(E& e, u32 /*guid*/, u32 desc, u32 /*module*/, u32 /*ctx*/) {
-    constexpr u32 kCount = 0x00F8A0E0, kName = 0x00F8A0E8;
+    constexpr u32 kCount = ::game::exe::var::data::data_F8A0E0, kName = ::game::exe::var::data::data_F8A0E8;
     if (e.r32(kCount) == 0) {
         const u32 mk = e.local_mark();
         const u32 ds = e.local(4);
         e.w32(ds, 0);
-        const u32 r = call_i(e, 0x00A4C29C, 0, {0, ds, 0});
+        const u32 r = call_i(e, ::game::exe::fn::network::function_A4C29C, 0, {0, ds, 0});
         if ((i32)r < 0) {
             if (const u32 o = e.r32(ds)) { const u32 f = vfn(e, o, 8); call_i(e, f, e.r32(o), {o}); }
             e.local_release(mk);
@@ -633,7 +633,7 @@ template <class E> u32 ds_enum_first_98d360(E& e, u32 /*guid*/, u32 desc, u32 /*
 // pending slot +20h (6 = none) -> PlaySlot; else the highest set flag byte +18h..+1Dh; slot 1 only when one of the two
 // managers' first entry (vt+2C) is still active (else 0). Then flags cleared, +20h = 6.
 template <class E> void request_queue_apply_941140(E& e, u32 q) {
-    constexpr u32 kPlaySlot = 0x00941070;
+    constexpr u32 kPlaySlot = ::game::exe::fn::sound::GuiSoundSet_PlaySlot;
     const u32 k = e.r32(q + 0x20);
     auto clear = [&]() { e.w32(q + 0x18, 0); e.w16(q + 0x1c, 0); e.w32(q + 0x20, 6); };
     if (k != 6) { call_v(e, kPlaySlot, q, {k}); clear(); return; }
@@ -642,7 +642,7 @@ template <class E> void request_queue_apply_941140(E& e, u32 q) {
     if (slot < 0) { clear(); return; }
     if (slot == 1) {
         auto first = [&](u32 off) -> u32 {
-            const u32 v = e.r32(0x00F8BBF4) + off;
+            const u32 v = e.r32(::game::exe::var::inputDevices) + off;
             const u32 b = e.r32(v + 4);
             if (b == 0 || ((i32)(e.r32(v + 8) - b) >> 2) == 0) return 0;
             if (b == 0 || ((i32)(e.r32(v + 8) - b) >> 2) == 0) invalid_param(e);

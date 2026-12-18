@@ -2,7 +2,7 @@
 // x86 only. Gather only reads: the game's lazily refreshed poses stay as they are.
 #pragma once
 #include "camera64_exe.h"
-#include "../camera/camera64/cam_plane.h"
+#include "../../modules/camera64/cam_plane.h"
 
 namespace camx {
 using cam64::ChaseCam; using cam64::ChasePlane; using cam64::ChaseTuning; using cam64::CockpitCam; using cam64::SpawnCam;
@@ -45,7 +45,7 @@ inline void GatherChase(u32 cam, float dt, void* s, void* i) {
     LoadChase(cam, s);
     auto& in = *static_cast<cam64::ChaseIn*>(i); in = {};
     ReadMoment(in, cam, dt);                      // vt+130 = the plane
-    const u32 game = M<u32>(0xE188A8);
+    const u32 game = M<u32>(int(::game::exe::var::theGame));
     in.hasGround = game && M<u32>(game + 0x19CC);
     Load(&in.tune, Tuning(), kChaseTuning);
     const u32 plane = M<u32>(cam + 0x388);
@@ -83,7 +83,7 @@ inline void GatherCockpit(u32 cam, float dt, void* s, void* i) {
 }
 inline void ApplyCockpit(u32 cam, const void* s, const void* b, const cam64::Published& out) {
     const auto &c = *static_cast<const CockpitCam*>(s), &before = *static_cast<const CockpitCam*>(b);
-    if (before.seat && !c.seat) This<u32>(0x42D9A0, cam + 0x3C0, 0u);         // gives the reference back
+    if (before.seat && !c.seat) This<u32>(int(::game::exe::fn::effects::PointEffect_ConsumeParentReference), cam + 0x3C0, 0u);         // gives the reference back
     Store(static_cast<const Mover*>(&c), static_cast<const Mover*>(&before), cam, kMover); Store(&c, &before, cam, kCockpit);
     Deliver(out, cam);
 }
@@ -99,7 +99,7 @@ inline void GatherSpawn(u32 cam, float dt, void* s, void* i) {                //
     const auto point = [&](u32 from) { memcpy(&in.point, &M<u8>(from), 12); };
     if (site && IsKind(site, 9)) { point(M<u32>(site + 0x538) + 0x808); return; }                // a carrier: the point of its class
     if (!M<u8>(plane + 0x5C) && M<u32>(plane + 0x900) == 1) {                 // the plane waits: where the airfield is going to put it
-        const u32 ops = x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32)>>(0x6BCD20)(site, 0);
+        const u32 ops = reinterpret_cast<u32(__fastcall*)(u32, u32)>(0x6BCD20)(site, 0);
         if (!ops) return;                         // point 0 0 0
         alignas(16) cam64::Mat4 pose;
         point(VCall<u32>(M<u32>(ops + 0x3C), 0x40, A(&pose), plane) + 0x30);

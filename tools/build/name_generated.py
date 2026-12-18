@@ -621,5 +621,5 @@ if __name__ == '__main__':
     elif a[0] == 'text': text_files(a[1:])
     elif a[0] == 'dedupe': dedupe()
     elif a[0] == 'values': values(a[1:])
-    elif a[0] == 'vendor': vendor(a[1:])
+    elif a[0] == 'vendor': sys.exit('name_generated vendor: retired 18/12 (one tree). The player compiles src/game through src/game/vendor_map.tsv; run this naming over src/game files directly.')
     else: sys.exit('unknown step %s' % a[0])

@@ -26,8 +26,8 @@ template <class M> inline double x87_reg(M& m, double v) {
 }
 
 // IAT slots used by the scheduler (kernel32)
-static const uint32_t IAT_ENTERCS = 0xCE2218, IAT_RELSEM = 0xCE2150, IAT_LEAVECS = 0xCE2210, IAT_WAIT = 0xCE22B0;
-static const uint32_t CRT_NEW = 0xBF55BE, CRT_FREE_C33 = 0xBF6989, CRT_INVPARAM = 0xBF6713;
+static const uint32_t IAT_ENTERCS = ::game::exe::var::imports::enterCriticalSection, IAT_RELSEM = ::game::exe::var::import::kernel32_ReleaseSemaphore, IAT_LEAVECS = ::game::exe::var::imports::leaveCriticalSection, IAT_WAIT = ::game::exe::var::import::kernel32_WaitForSingleObject;
+static const uint32_t CRT_NEW = ::game::exe::fn::memory::takeBytes, CRT_FREE_C33 = ::game::exe::fn::crt::free, CRT_INVPARAM = ::game::exe::fn::crt::invalidParameter;
 
 // 00C33140 Dyn_TaskScheduler_RunBatchAndWait: custom conv (esi = scheduler, eax = task**), stack n, RET 4.
 // a[0] = n, a[1] = eax (tasks), a[2] = esi (scheduler). Appends n tasks to the pending vector (+0Ch data, +10h size,
@@ -85,30 +85,30 @@ template <class M> uint32_t sch_runbatch_c33140(M& m, uint32_t ecx, const uint32
 template <class M> uint32_t aip_competitive_a265f0(M& m, uint32_t t, const uint32_t*) {
     if (m.u32(t + 0x28) == 0) {
         uint32_t str = m.local(8);                       // NativeString {len, buf}
-        m.call(0x41E870, str, {0xD2301C});
-        m.call(0xA25B90, t, {str, 0, 1, 0xFFFFFFFFu});   // QuickSpawn(name, 0, 1, -1)
+        m.call(::game::exe::fn::other::BSP_NativeString_Assign, str, {::game::exe::var::text::competitive});
+        m.call(::game::exe::fn::ai::BSP_AiPlanner_QuickSpawn, t, {str, 0, 1, 0xFFFFFFFFu});   // QuickSpawn(name, 0, 1, -1)
         uint32_t buf = m.u32(str + 4);
         uint32_t c = 0;
         if (buf) {
             uint32_t len1 = m.u32(str) + 1;
-            uint32_t pool = m.call(0x419CC0, len1);      // singleton getter (args below are for ReturnBlock)
-            m.call(0xBD1510, pool, {buf, len1, 1});
+            uint32_t pool = m.call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, len1);      // singleton getter (args below are for ReturnBlock)
+            m.call(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {buf, len1, 1});
         }
         (void)c;
-        m.call(0xA16450, m.u32(0xE0E344), {x87_pass(m.u32(0xCE3800))});
+        m.call(::game::exe::fn::other::BSP_AiParty_ScheduleThinkWithin, m.u32(::game::exe::var::ai::whoseValue), {x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3800))});
         return 0;
     }
     uint32_t head = m.u32(t + 0x24);
     uint32_t first = m.u32(head);
     if (first == head) m.call(CRT_INVPARAM, head);
-    m.call(0xA1CB80, t, {m.u32(first + 8), 0x3F800000u, 0});   // ChooseAttackTarget(group, 1.0f, 0)
+    m.call(::game::exe::fn::aiPlanner::chooseAttackTarget, t, {m.u32(first + 8), 0x3F800000u, 0});   // ChooseAttackTarget(group, 1.0f, 0)
     return 0;
 }
 
 // 00A1CF90 BSP_AiPlanner_AttackThink: thiscall(planner), RET 0. Weight = table F8A8D0[mode*7] (28-byte rows).
 template <class M> uint32_t aip_attackthink_a1cf90(M& m, uint32_t t, const uint32_t*) {
     uint32_t mode = m.u32(m.u32(t + 0x1C) + 0x20);
-    uint32_t w = m.u32(0xF8A8D0 + mode * 28);
+    uint32_t w = m.u32(::game::exe::var::data::data_F8A8D0 + mode * 28);
     uint32_t lst = t + 0x20;
     uint32_t it = m.u32(m.u32(t + 0x24));
     uint32_t c = mode * 7;                               // ECX left by lea/sub (row index)
@@ -117,7 +117,7 @@ template <class M> uint32_t aip_attackthink_a1cf90(M& m, uint32_t t, const uint3
         if (lst == 0) m.call(CRT_INVPARAM, c);
         if (it == end) break;
         if (it == m.u32(lst + 4)) m.call(CRT_INVPARAM, c);
-        m.call(0xA1CB80, t, {m.u32(it + 8), x87_pass(w), 0});
+        m.call(::game::exe::fn::aiPlanner::chooseAttackTarget, t, {m.u32(it + 8), x87_pass(w), 0});
         c = 0;
         if (it == m.u32(lst + 4)) m.call(CRT_INVPARAM, 0);
         it = m.u32(it);
@@ -133,7 +133,7 @@ template <class M> uint32_t aip_needsreplan_a1d1a0(M& m, uint32_t t, const uint3
     uint32_t head = m.u32(t + 0x24);
     uint32_t first = m.u32(head);
     if (first == head) m.call(CRT_INVPARAM, t);
-    if ((uint8_t)m.call(0xA2CB10, m.u32(first + 8)) == 0) return 1;   // group no longer engaged
+    if ((uint8_t)m.call(::game::exe::fn::other::BSP_AiGroup_CommandIsEngaged, m.u32(first + 8)) == 0) return 1;   // group no longer engaged
     return flag;
 }
 
@@ -142,8 +142,8 @@ template <class M> uint32_t aip_needsreplan_a1d1a0(M& m, uint32_t t, const uint3
 // a[0] = edx. Callee 00A010F0 BSP_Ai_DangerCostAtPoint is fastcall(ecx, edx) -> ST0.
 template <class M> uint32_t ai_netdanger_a01230(M& m, uint32_t ecx, const uint32_t* a) {
     uint32_t side = a[0];
-    float c1 = m.callrf(0xA010F0, ecx, side, {});
-    float c2 = m.callrf(0xA010F0, ecx, side == 0 ? 1u : 0u, {});
+    float c1 = m.callrf(::game::exe::fn::ai::BSP_Ai_DangerCostAtPoint, ecx, side, {});
+    float c2 = m.callrf(::game::exe::fn::ai::BSP_Ai_DangerCostAtPoint, ecx, side == 0 ? 1u : 0u, {});
     float r;
     if (!a3::x87_nan2(c2, c1, r, false)) r = (float)((double)c1 - (double)c2);
     return a3::fbits(r);
@@ -162,11 +162,11 @@ template <class M> uint32_t ai_recordctor_a00020(M& m, uint32_t t, const uint32_
     m.w32(t + 0x1C, a[3]);
     float f18 = a3::bitsf(a[4]);
     if (0.0f > f18) {
-        uint32_t tu1 = m.call(0xA371A0, (t & 0xFFFFFF00u) | (a[5] & 0xFF));
+        uint32_t tu1 = m.call(::game::exe::fn::ai::activeModeTuning, (t & 0xFFFFFF00u) | (a[5] & 0xFF));
         uint32_t hi = x87_pass(m.u32(tu1 + 0x54));
-        uint32_t tu2 = m.call(0xA371A0, 0);
+        uint32_t tu2 = m.call(::game::exe::fn::ai::activeModeTuning, 0);
         uint32_t lo = x87_pass(m.u32(tu2 + 0x50));
-        float v = m.callf(0xBD2F10, 1, {lo, hi});
+        float v = m.callf(::game::exe::fn::random::between, 1, {lo, hi});
         m.w32(t + 0x18, x87_pass(a3::fbits(v)));
     } else {
         m.w32(t + 0x18, a[4]);
@@ -190,36 +190,36 @@ template <class M> uint32_t unit_isfollower_7788b0(M& m, uint32_t t, const uint3
 template <class M> uint32_t aip_threatsnear_a24870(M& m, uint32_t t, const uint32_t* a) {
     uint32_t e = a[0], vec = a[1];
     uint32_t c = t;                                      // ECX: planner, or clobbered by the pose refresh
-    if (m.u8(e + 0xC8) == 0) { m.call(0x414DB0, e); c = 0; }
-    uint32_t tu = m.call(0xA371A0, c);
+    if (m.u8(e + 0xC8) == 0) { m.call(::game::exe::fn::entity::refreshWorld, e); c = 0; }
+    uint32_t tu = m.call(::game::exe::fn::ai::activeModeTuning, c);
     float r = a3::bitsf(x87_pass(m.u32(tu + 0x1A4)));
     uint32_t q = m.local(20);
     m.w32(q + 4, m.u32(e + 0xFC));
     m.w32(q + 8, m.u32(e + 0x100));
     m.w32(q + 16, a3::fbits((float)((double)r * (double)r)));
-    m.w32(q, 0xD22CC0);
+    m.w32(q, ::game::exe::var::rdata::rdata_D22CC0);
     m.w32(q + 12, m.u32(e + 0x104));
-    m.callr(0xA07D40, m.u32(t + 0x34), vec, {q, 0});
+    m.callr(::game::exe::fn::ai::BSP_Ai_CollectTeamEntityRecords, m.u32(t + 0x34), vec, {q, 0});
     uint32_t b = m.u32(vec + 4);
     if (b == 0 || ((int32_t)(m.u32(vec + 8) - b) >> 5) == 0) {
         uint32_t rec = m.local(32);
-        uint32_t p = m.callr(0xA04560, rec, e, {1});
-        m.call(0xA078F0, vec, {p});
+        uint32_t p = m.callr(::game::exe::fn::ai::BSP_Ai_EntityRecordBuild, rec, e, {1});
+        m.call(::game::exe::fn::other::fn_A078F0, vec, {p});
     }
     return 0;
 }
 
 // 007EEC00 BSP_Unit_AttackCommandAppliesWithLoadout: thiscall(unit, cmd, target, b, out*), RET 10h -> AL.
 template <class M> uint32_t unit_atkapplies_lo_7eec00(M& m, uint32_t t, const uint32_t* a) {
-    uint32_t lo = (m.u8(t + 0x369) && m.u8(0xE17BF2)) ? 1u : 0u;
-    if ((uint8_t)m.call(0x7EE8F0, t, {a[0], a[1], a[2], lo})) { m.w32(a[3], a[0]); return 1; }
+    uint32_t lo = (m.u8(t + 0x369) && m.u8(::game::exe::var::ai::squadronsStayValue)) ? 1u : 0u;
+    if ((uint8_t)m.call(::game::exe::fn::unit::attackCommandApplies, t, {a[0], a[1], a[2], lo})) { m.w32(a[3], a[0]); return 1; }
     return 0;
 }
 
 // 007EEC50 BSP_Unit_ChooseAttackCommand: thiscall(unit, target, allowPrimary, allowFallback), RET 0Ch -> command*.
 // Order of the exe's command table: E08F28, E08F30, E08F20, E08F18, E08F48, E08F50, E08F38; fallback E08F58, E08F40.
 template <class M> uint32_t unit_chooseatk_7eec50(M& m, uint32_t t, const uint32_t* a) {
-    if (m.u32(t + 0x3D0) == 0) return 0xE08F68;
+    if (m.u32(t + 0x3D0) == 0) return ::game::exe::var::ai::moveOrder;
     uint32_t e = a[0];
     if (e == 0) return 0;
     uint32_t side = m.u32(e + 0x54);
@@ -227,23 +227,23 @@ template <class M> uint32_t unit_chooseatk_7eec50(M& m, uint32_t t, const uint32
         if ((uint8_t)m.call(m.u32(m.u32(e) + 0x5C), e, {0x1C}) == 0) return 0;
         if (m.u32(e + 0x54) == m.u32(t + 0x54)) return 0;
     }
-    uint8_t surf = (uint8_t)m.call(0x922DC0, e);
+    uint8_t surf = (uint8_t)m.call(::game::exe::fn::entity::isSurfaceTargetThunk, e);
     uint32_t ebp = (t & 0xFFFFFF00u) | surf;          // dword of the pushed ECX slot whose low byte got AL
     uint32_t out = m.local(4);
     m.w32(out, 0);
     uint32_t r;
-    if ((uint8_t)m.call(0x922B10, e)) {
+    if ((uint8_t)m.call(::game::exe::fn::planes::isFlyingTarget, e)) {
         r = 0;
     } else {
-        static const uint32_t CMDS[7] = {0xE08F28, 0xE08F30, 0xE08F20, 0xE08F18, 0xE08F48, 0xE08F50, 0xE08F38};
+        static constexpr uint32_t CMDS[7] = {::game::exe::var::ai::cmdBombDive, ::game::exe::var::ai::cmdBombKamikaze, ::game::exe::var::ai::cmdBomb, ::game::exe::var::ai::withValue, ::game::exe::var::ai::withValue3, ::game::exe::var::ai::withValue2, ::game::exe::var::ai::captureAttack};
         for (uint32_t c : CMDS)
-            if ((uint8_t)m.call(0x7EEC00, t, {c, e, ebp, out})) break;
+            if ((uint8_t)m.call(::game::exe::fn::ai::BSP_Unit_AttackCommandAppliesWithLoadout, t, {c, e, ebp, out})) break;
         r = m.u32(out);
     }
     if ((uint8_t)a[1] && r) return r;
     uint32_t out2 = m.local(4);
     m.w32(out2, 0);
-    if (!(uint8_t)m.call(0x7EEC00, t, {0xE08F58, e, ebp, out2})) m.call(0x7EEC00, t, {0xE08F40, e, ebp, out2});
+    if (!(uint8_t)m.call(::game::exe::fn::ai::BSP_Unit_AttackCommandAppliesWithLoadout, t, {::game::exe::var::ai::land, e, ebp, out2})) m.call(::game::exe::fn::ai::BSP_Unit_AttackCommandAppliesWithLoadout, t, {::game::exe::var::script::setTurnsValue, e, ebp, out2});
     if ((uint8_t)a[2] && m.u32(out2)) return m.u32(out2);
     return 0;
 }
@@ -251,11 +251,11 @@ template <class M> uint32_t unit_chooseatk_7eec50(M& m, uint32_t t, const uint32
 // 00A1A6D0 BSP_AiPlanner_OrderDefendGroup: stdcall(group, entity), RET 8.
 template <class M> uint32_t aip_orderdefend_a1a6d0(M& m, uint32_t, const uint32_t* a) {
     uint32_t g = a[0], e = a[1];
-    if ((uint8_t)m.call(0xA2C5A0, g)) {
-        if (m.u8(e + 0xC8) == 0) m.call(0x414DB0, e);
-        m.call(0xA2C310, g, {e + 0xFC});
+    if ((uint8_t)m.call(::game::exe::fn::other::BSP_AiGroup_HasGroupableCombatant, g)) {
+        if (m.u8(e + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, e);
+        m.call(::game::exe::fn::other::BSP_AiGroup_OrderPatrolTo, g, {e + 0xFC});
     } else {
-        m.call(0xA2BE20, g);
+        m.call(::game::exe::fn::other::BSP_AiGroup_IssueDefendPosition, g);
     }
     return 0;
 }
@@ -263,16 +263,16 @@ template <class M> uint32_t aip_orderdefend_a1a6d0(M& m, uint32_t, const uint32_
 // 0077C880 BSP_UnitGroup_BroadcastFormation: thiscall(group, msg), RET 4.
 template <class M> uint32_t grp_bcastform_77c880(M& m, uint32_t t, const uint32_t* a) {
     uint32_t msg = a[0];
-    if (m.u32(m.u32(0xE188A8) + 0x1FE4) != 2) { m.call(0x77C7B0, t, {msg, 0}); return 0; }
+    if (m.u32(m.u32(::game::exe::var::theGame) + 0x1FE4) != 2) { m.call(::game::exe::fn::unit::sendToOthers, t, {msg, 0}); return 0; }
     w16(m, msg + 0x18, m.u16(t + 0x174));
-    m.tail(0x770AF0, m.u32(0xE188A8) + 0x1EF0, {msg});
+    m.tail(::game::exe::fn::planes::sendBySecondWay, m.u32(::game::exe::var::theGame) + 0x1EF0, {msg});
     return 0;
 }
 
 // 009F52F0 BSP_AutoTarget_SwitchAllowed: stdcall(float cur, float cand) -> EAX = cand * k > cur (k = double CE3D40).
 template <class M> uint32_t at_switchallowed_9f52f0(M& m, uint32_t, const uint32_t* a) {
     double cur = a3::bitsf(a[0]);
-    double v = m.r((double)a3::bitsf(a[1]) * m.f64(0xCE3D40));
+    double v = m.r((double)a3::bitsf(a[1]) * m.f64(::game::exe::var::rdata::rdata_CE3D40));
     return v > cur ? 1u : 0u;
 }
 
@@ -280,16 +280,16 @@ template <class M> uint32_t at_switchallowed_9f52f0(M& m, uint32_t, const uint32
 // Walks the session's capture-point list (E188A8 -> +19CCh -> +16Ch) skipping points of the planner's side (+30h).
 template <class M> uint32_t aip_contested_a1a7a0(M& m, uint32_t t, const uint32_t* a) {
     uint32_t g = a[0];
-    for (uint32_t n = m.u32(m.u32(m.u32(0xE188A8) + 0x19CC) + 0x16C); n; n = m.u32(n + 4)) {
+    for (uint32_t n = m.u32(m.u32(m.u32(::game::exe::var::theGame) + 0x19CC) + 0x16C); n; n = m.u32(n + 4)) {
         uint32_t p = m.u32(n + 8);
         if (m.u32(p + 0x54) == m.u32(t + 0x30)) continue;
-        if ((uint8_t)m.call(0xA2BDB0, g, {m.u32(p + 0x16C)})) return p;
-        if (m.u8(p + 0xC8) == 0) m.call(0x414DB0, p);
-        if ((uint8_t)m.call(0xA2C150, g, {p + 0xFC})) return p;
-        if (m.u8(p + 0xC8) == 0) m.call(0x414DB0, p);
-        if ((uint8_t)m.call(0xA2C230, g, {p + 0xFC})) return p;
-        if (m.u8(p + 0xC8) == 0) m.call(0x414DB0, p);
-        if ((uint8_t)m.call(0xA2C1C0, g, {p + 0xFC})) return p;
+        if ((uint8_t)m.call(::game::exe::fn::ai::BSP_AiGroup_IsAttackingTarget, g, {m.u32(p + 0x16C)})) return p;
+        if (m.u8(p + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, p);
+        if ((uint8_t)m.call(::game::exe::fn::other::BSP_AiGroup_IsMovingTo, g, {p + 0xFC})) return p;
+        if (m.u8(p + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, p);
+        if ((uint8_t)m.call(::game::exe::fn::other::BSP_AiGroup_IsPatrollingTo, g, {p + 0xFC})) return p;
+        if (m.u8(p + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, p);
+        if ((uint8_t)m.call(::game::exe::fn::other::BSP_AiGroup_IsRegroupingTo, g, {p + 0xFC})) return p;
     }
     return 0;
 }

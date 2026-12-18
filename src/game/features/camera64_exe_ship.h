@@ -2,7 +2,7 @@
 // Gather reads the game and never writes; Apply writes back what a step changed.
 #pragma once
 #include "camera64_exe.h"
-#include "../camera/camera64/cam_ship.h"
+#include "../../modules/camera64/cam_ship.h"
 
 namespace camx {
 using cam64::BomberCam;
@@ -21,7 +21,7 @@ constexpr Field kSubmarine[] = {
     CAM64_F(SubmarineCam, scope, 0x3F4), CAM64_F(SubmarineCam, scopePoint, 0x3F8), CAM64_B(SubmarineCam, fresh, 0x404),
     CAM64_B(SubmarineCam, keepHeight, 0x405), CAM64_F(SubmarineCam, lastHeight, 0x408), CAM64_F(SubmarineCam, depth, 0x40C),
 };
-constexpr u32 kBomberView = 0xE17670;             // three floats: newView, newPitch, newYaw
+constexpr u32 kBomberView = ::game::exe::var::script::bomberView;             // three floats: newView, newPitch, newYaw
 
 inline void LoadCam(Orbit& c, u32 cam) { Load(static_cast<Mover*>(&c), cam, kMover); Load(&c, cam, kOrbit); }
 inline void LoadCam(ShipCam& c, u32 cam) { LoadCam(static_cast<Orbit&>(c), cam); Load(&c, cam, kShip); }
@@ -38,7 +38,7 @@ inline void StoreCam(const BomberCam& c, const BomberCam& b, u32 cam) {
     if (memcmp(&c.newView, &b.newView, 4)) M<float>(kBomberView) = c.newView;
 }
 
-inline u32 Settings() { return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, u32()>>(0x424C40)(); }
+inline u32 Settings() { return reinterpret_cast<u32(__cdecl*)()>(0x424C40)(); }
 inline void ReadSeat(cam64::CameraSeat& s, u32 unit) {
     const u32 cls = M<u32>(unit + 0x538);
     s.height = M<float>(cls + 0x538); s.along = M<float>(cls + 0x53C); s.aside = M<float>(cls + 0x540); s.up = M<float>(cls + 0x544);

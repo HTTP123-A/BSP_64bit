@@ -7,11 +7,11 @@
 
 namespace ue {
 
-constexpr u32 kPointEffectStopChildren = 0x867B10;     // thiscall(fx)
-constexpr u32 kEffectHandleRequestStop = 0x866B70;     // thiscall(fx)
-constexpr u32 kVector4fTransform = 0xB62D10;           // thiscall(in4)(out4, mat) ret 8 -> eax = out
-constexpr u32 kSampleWaterHeight = 0x78CF20;           // thiscall(water)(x, z) ret 8 -> st0
-constexpr u32 kPointEffectSetWorldPoint = 0x4842C0;    // thiscall(fx)(vec3*) ret 4
+constexpr u32 kPointEffectStopChildren = ::game::exe::fn::pointEffect::stopAllParts;     // thiscall(fx)
+constexpr u32 kEffectHandleRequestStop = ::game::exe::fn::effect::stop;     // thiscall(fx)
+constexpr u32 kVector4fTransform = ::game::exe::fn::other::BSP_Vector4f_Transform;           // thiscall(in4)(out4, mat) ret 8 -> eax = out
+constexpr u32 kSampleWaterHeight = ::game::exe::fn::sea::waveHeight;           // thiscall(water)(x, z) ret 8 -> st0
+constexpr u32 kPointEffectSetWorldPoint = ::game::exe::fn::shot::touchWater;    // thiscall(fx)(vec3*) ret 4
 
 // Target of the E8 call at `site` (a hybrid DLL may have re-pointed it, e.g. arrestor 0x825D7E); `def` if not E8.
 template <class E> inline u32 call_site(E& e, u32 site, u32 def) {
@@ -42,7 +42,7 @@ void unit_prop_spray_834a70(E& e, u32 s, u32 dtb) {
         const u32 fx = e.r32(s + 0xA00 + 4 * (u32)i);                   // 834ADA
         if (!fx) continue;                                              // 834AE8
         if (0.01f > ax) e.wf(s + 0xA10, st<R>(ld<R>(e, s + 0xA10) - (R)fbits(dtb)));   // 834AFB
-        else e.w32(s + 0xA10, 0x3F19999Au);                             // 834B0D 0.6f (0xCE3D30)
+        else e.w32(s + 0xA10, ::game::exe::floatBits(0.6f));                             // 834B0D 0.6f (0xCE3D30)
         if (0.0f > e.rf(s + 0xA10)) {                                   // 834B20 comiss; jbe
             call_v(e, kPointEffectStopChildren, fx, {});                // 834B2B
             continue;
@@ -69,7 +69,7 @@ void unit_prop_spray_834a70(E& e, u32 s, u32 dtb) {
             if (!(hm > Y)) Y = hm;                                      // 834C28 fcompi; ja
             const float v = st<R>((R)ax + (R)ax);                       // 834C46 fadd st0, st0
             float sz;
-            if (0.10000000149011612 > (double)v) sz = fbits(0x3DCCCCCDu);   // 834C50 fld qword 0.1; 834C5C 0.1f
+            if (0.10000000149011612 > (double)v) sz = fbits(::game::exe::floatBits(0.1f));   // 834C50 fld qword 0.1; 834C5C 0.1f
             else sz = v > 1.0f ? 1.0f : v;                              // 834C6C comiss; jbe
             e.wf(fx + 0x54, sz);                                        // 834C7B
             e.w32(fx + 0x50, 0x3F800000u);                              // 834C80
@@ -97,16 +97,16 @@ template <class E> inline void ident16(E& e, u32 m) {
 // stop their spray effect (+B44h+4i), and get a Z rotation; then bow / stern wave and spray (00834A70).
 // Hybrid RUDDER_LAG (bsp_hybrid.exe: 0x834ED7 = call 0x122F132): the step is dt * C3 / clamp(C0*sqrt(mass), C1, C2)
 // with C0..C3 at 0x122F004 (0.06, 1, 15, pi/4) and mass = [[ship+538h]+B0h]; rudder_lag_state() tells the variant.
-constexpr u32 kStepTowards = 0x42AC60;                // thiscall(float* v)(target, maxstep) ret 8
-constexpr u32 kNodeCopyLocalPosition = 0xB6E0A0;      // thiscall(node)(vec3* out) ret 4 -> eax
-constexpr u32 kMatrixSetRotationFromEuler = 0x467050; // thiscall(m)(x, y, z) ret 0Ch
-constexpr u32 kMatrixBuildRotationZ = 0xB64780;       // ECX = out, EDX = float* angle -> eax
-constexpr u32 kNodeGetLocalMatrix = 0xB6DB60;         // thiscall(node) -> eax
-constexpr u32 kMatrixMultiply4x4 = 0x413920;          // thiscall(a)(out, b) ret 8 -> eax
-constexpr u32 kPointEffectCreateWithParentMatrix = 0x8687C0;   // ECX = out holder, EDX = parent, (tmpl, m*, 1, 0, 0) ret 14h
-constexpr u32 kRetainedReferenceAssign = 0x4845D0;    // thiscall(slot)(holder*) ret 4
-constexpr u32 kUpdateBowWave = 0x834820, kUpdateSternWave = 0x834CC0, kUpdatePropellerSpray = 0x834A70;
-constexpr u32 kRudderLagSite = 0x834ED7, kRudderLagFn = 0x122F132, kRudderLagConst = 0x122F004;
+constexpr u32 kStepTowards = ::game::exe::fn::math::stepTowards;                // thiscall(float* v)(target, maxstep) ret 8
+constexpr u32 kNodeCopyLocalPosition = ::game::exe::fn::planes::placeOfPart;      // thiscall(node)(vec3* out) ret 4 -> eax
+constexpr u32 kMatrixSetRotationFromEuler = ::game::exe::fn::matrix::setRotationFromEuler; // thiscall(m)(x, y, z) ret 0Ch
+constexpr u32 kMatrixBuildRotationZ = ::game::exe::fn::matrix::buildRotationZ;       // ECX = out, EDX = float* angle -> eax
+constexpr u32 kNodeGetLocalMatrix = ::game::exe::fn::ship::movePeriscope;         // thiscall(node) -> eax
+constexpr u32 kMatrixMultiply4x4 = ::game::exe::fn::ship::multiplied;          // thiscall(a)(out, b) ret 8 -> eax
+constexpr u32 kPointEffectCreateWithParentMatrix = ::game::exe::fn::effect::startOnNode;   // ECX = out holder, EDX = parent, (tmpl, m*, 1, 0, 0) ret 14h
+constexpr u32 kRetainedReferenceAssign = ::game::exe::fn::effect::keepEffect;    // thiscall(slot)(holder*) ret 4
+constexpr u32 kUpdateBowWave = ::game::exe::fn::ocean::UnitInstance_UpdateBowWave, kUpdateSternWave = ::game::exe::fn::ocean::UnitInstance_UpdateSternWave, kUpdatePropellerSpray = ::game::exe::fn::other::BSP_UnitInstance_UpdatePropellerSpray;
+constexpr u32 kRudderLagSite = 0x834ED7, kRudderLagFn = ::game::exe::var::ultra::ultra_122F132, kRudderLagConst = ::game::exe::var::ultra::ultra_122F004;
 
 // 0 = vanilla bytes (fld dword [esp+120h]), 1 = hybrid RUDDER_LAG call, -1 = something else (do not hook 00834E90).
 template <class E> inline int rudder_lag_state(E& e) {
@@ -133,10 +133,10 @@ float rudder_step_dt(E& e, u32 s, u32 dtb) {
 // 0x122F361 = RADAR3 "radar_3"). Table [0x109FF90]: 2048 x 32-byte entries {ship, model [ship+360h], item1, item2,
 // ang1, ang2, item3, ang3}, open addressing from (ship >> 4) & 7FFh, 32 probes. Spin 0xCE1E8E (SSE): dt kept only in
 // (0, 0.5], ang = dt*omega + ang wrapped to [0, 2pi), item pose = rotation (0, ang, 0) at its local position.
-constexpr u32 kRadarSite = 0x8350BD, kRadarCave = 0xCE1E00, kRadarRet = 0xCE1FD4, kRadarRet0 = 0x8350C2,
-              kRadar3 = 0x122F361, kRadarTable = 0x109FF90;
-constexpr u32 kRadarOmega1 = 0xCE1FC0, kRadarOmega2 = 0xCE1FC4, kRadarTwoPi = 0xCE1FC8, kRadarDtMax = 0xCE1FD0,
-              kRadarOmega3 = 0xCE1FD8;
+constexpr u32 kRadarSite = 0x8350BD, kRadarCave = ::game::exe::var::rdata::rdata_CE1E00, kRadarRet = ::game::exe::var::rdata::rdata_CE1FD4, kRadarRet0 = 0x8350C2,
+              kRadar3 = ::game::exe::var::ultra::ultra_122F361, kRadarTable = ::game::exe::var::data::data_109FF90;
+constexpr u32 kRadarOmega1 = ::game::exe::var::rdata::rdata_CE1FC0, kRadarOmega2 = ::game::exe::var::rdata::rdata_CE1FC4, kRadarTwoPi = ::game::exe::var::rdata::rdata_CE1FC8, kRadarDtMax = ::game::exe::var::rdata::rdata_CE1FD0,
+              kRadarOmega3 = ::game::exe::var::rdata::rdata_CE1FD8;
 // first bytes of the caves (capstone listing in HOOK_NOTES.md): mov eax,[109FF90h]; test eax,eax / pushfd; pushad
 constexpr u8 kRadarCaveSig[8] = {0xA1, 0x90, 0xFF, 0x09, 0x01, 0x85, 0xC0, 0x74};
 constexpr u8 kRadar3Sig[8] = {0x9C, 0x60, 0x8B, 0x3D, 0x90, 0xFF, 0x09, 0x01};
@@ -304,22 +304,22 @@ void unit_update_propellers_834e90(E& e, u32 s, u32 dtb) {
 // camera is under water, 3 controller flag shift + effect intensity, 4 bow wakes (+9F0h/+9F4h) on the water,
 // 5 damage smoke, 6 sinking: debris once both ends are 5 m under, hide flag node, hull-breach effects (5 points),
 // 7 engine audio, timers, propellers (call site 0x825D7E, re-pointed by the arrestor DLL), effect group scalars.
-constexpr u32 kTransformRefreshWorldMatrix = 0xB6DB70;   // thiscall(node)
-constexpr u32 kGameSettingsGet = 0x424C40;               // -> eax
-constexpr u32 kRandomUniformFloatRange = 0xBD2F10;       // ECX = stream, (lo, hi) ret 8 -> st0
-constexpr u32 kPointEffectCreate = 0x8689C0;             // ECX = out holder, EDX = parent, (tmpl, vec3*, 1, 0, 0) ret 14h
-constexpr u32 kPublishEffectIntensity = 0x815AA0;        // thiscall(unit)(f) ret 4
-constexpr u32 kUnitControllerUpdateStub = 0x92BE80;      // thiscall(ctrl)(dt) ret 4 (body is `ret 4`)
-constexpr u32 kPruneFinishedEffects = 0x81C050;          // thiscall(unit)
-constexpr u32 kUnitDamageSmokeTick = 0x8227E0;           // thiscall(unit+10A0h)(dt) ret 4
-constexpr u32 kDynTransformExpand = 0xC33650;            // thiscall(xf)(out4x4) ret 4
-constexpr u32 kDynBodyGetMass = 0xC31FC0;                // thiscall(body) -> st0
-constexpr u32 kSpawnSinkingWreckDebris = 0x935540;       // ECX = [unit+C4h], EDX = m4x4*, (mass, dx, dy, dz) ret 10h
-constexpr u32 kSceneNodeSetVisibilityFactor = 0xB6DA70;  // thiscall(node)(f, rec) ret 8 (port: scene_lod fn 12)
-constexpr u32 kVector3fTransformAffinePoint = 0x4142E0;  // thiscall(p)(out, m) ret 8 -> eax
-constexpr u32 kUpdateEngineAudio = 0x8252C0, kUpdateTimers = 0x956600;   // thiscall(unit)(dt) ret 4
-constexpr u32 kPropellersSite = 0x825D7E;                // call 0x834E90 (arrestor visual re-points it)
-constexpr u32 kEffectGroupSetScalar = 0x815370;          // thiscall(grp)(f) ret 4
+constexpr u32 kTransformRefreshWorldMatrix = ::game::exe::fn::node::refreshWorld;   // thiscall(node)
+constexpr u32 kGameSettingsGet = ::game::exe::fn::settings::get;               // -> eax
+constexpr u32 kRandomUniformFloatRange = ::game::exe::fn::random::between;       // ECX = stream, (lo, hi) ret 8 -> st0
+constexpr u32 kPointEffectCreate = ::game::exe::fn::planes::effectOnPart;             // ECX = out holder, EDX = parent, (tmpl, vec3*, 1, 0, 0) ret 14h
+constexpr u32 kPublishEffectIntensity = ::game::exe::fn::effects::UnitInstance_PublishEffectIntensity;        // thiscall(unit)(f) ret 4
+constexpr u32 kUnitControllerUpdateStub = ::game::exe::fn::other::BSP_UnitController_UpdateStub;      // thiscall(ctrl)(dt) ret 4 (body is `ret 4`)
+constexpr u32 kPruneFinishedEffects = ::game::exe::fn::other::BSP_UnitInstance_PruneFinishedEffects;          // thiscall(unit)
+constexpr u32 kUnitDamageSmokeTick = ::game::exe::fn::effects::BSP_UnitDamageSmoke_Tick;           // thiscall(unit+10A0h)(dt) ret 4
+constexpr u32 kDynTransformExpand = ::game::exe::fn::other::Dyn_Transform_Expand3x4To4x4;            // thiscall(xf)(out4x4) ret 4
+constexpr u32 kDynBodyGetMass = ::game::exe::fn::other::Dyn_Body_GetMass;                // thiscall(body) -> st0
+constexpr u32 kSpawnSinkingWreckDebris = ::game::exe::fn::ships::BSP_UnitInstance_SpawnSinkingWreckDebris;       // ECX = [unit+C4h], EDX = m4x4*, (mass, dx, dy, dz) ret 10h
+constexpr u32 kSceneNodeSetVisibilityFactor = ::game::exe::fn::node::setVisibility;  // thiscall(node)(f, rec) ret 8 (port: scene_lod fn 12)
+constexpr u32 kVector3fTransformAffinePoint = ::game::exe::fn::ship::showImpact;  // thiscall(p)(out, m) ret 8 -> eax
+constexpr u32 kUpdateEngineAudio = ::game::exe::fn::script::UnitInstance_UpdateEngineAudio, kUpdateTimers = ::game::exe::fn::ship::updateFort;   // thiscall(unit)(dt) ret 4
+constexpr u32 kPropellersSite = ::game::exe::fn::other::fn_825D7E;                // call 0x834E90 (arrestor visual re-points it)
+constexpr u32 kEffectGroupSetScalar = ::game::exe::fn::other::BSP_EffectGroup_SetScalar;          // thiscall(grp)(f) ret 4
 
 template <class E> inline void refresh_node(E& e, u32 n) {
     if (!(e.r8(n + 0x5C) & 2)) call_v(e, kTransformRefreshWorldMatrix, n, {});   // e.g. 825600
@@ -497,7 +497,7 @@ void unit_instance_update_8255b0(E& e, u32 s, u32 dtb) {
     // ---- 7 (825D4D)
     call_v(e, kUpdateEngineAudio, s, {dtc});                            // 825D5A
     call_v(e, kUpdateTimers, s, {dtc});                                 // 825D6C
-    call_v(e, call_site(e, kPropellersSite, 0x834E90), s, {dtc});       // 825D7E (arrestor may re-point it)
+    call_v(e, call_site(e, kPropellersSite, ::game::exe::fn::other::BSP_UnitInstance_UpdatePropellers), s, {dtc});       // 825D7E (arrestor may re-point it)
     const u32 b = e.r32(s + 0xA14), n = e.r32(s + 0xA18);
     for (u32 p = b; p != b + 4 * n; p += 4) {                           // 825D94 cmp edi, ebp
         const u32 grp = e.r32(p);

@@ -20,8 +20,8 @@ template <class M> inline int32_t b10_cnt34(M& m, uint32_t v) {
 // list<T>::push_back through the exe helpers: node = A16AB0(head, head->prev, &val), size += 1 (A172A0), link
 template <class M> inline uint32_t b10_list_push(M& m, uint32_t obj, uint32_t pval) {
     uint32_t head = m.u32(obj + 4);
-    uint32_t node = m.call(0xA16AB0, obj, {head, m.u32(head + 4), pval});
-    m.call(0xA172A0, obj, {1});
+    uint32_t node = m.call(::game::exe::fn::ai::function_A16AB0, obj, {head, m.u32(head + 4), pval});
+    m.call(::game::exe::fn::other::fn_A172A0, obj, {1});
     m.w32(head + 4, node);
     m.w32(m.u32(node + 4), node);
     return node;
@@ -42,17 +42,17 @@ template <class M> inline void b10_list_free(M& m, uint32_t obj) {
 }
 // position of a group's first member (+5640h list, +5644h count) or F87574; pose refresh by call (414DB0) only
 template <class M> inline uint32_t b10_lead_pos(M& m, uint32_t g) {
-    if (m.u32(g + 0x5644) == 0) return 0xF87574;
+    if (m.u32(g + 0x5644) == 0) return ::game::exe::var::nowhere;
     uint32_t mh = m.u32(g + 0x5640);
     uint32_t mn = m.u32(mh);
     if (mn == mh) m.call(CRT_INVPARAM, 0);
     uint32_t le = m.u32(mn + 8);
-    if (!m.u8(le + 0xC8)) m.call(0x414DB0, le);
+    if (!m.u8(le + 0xC8)) m.call(::game::exe::fn::entity::refreshWorld, le);
     return le + 0xFC;
 }
 // same with the inline full pose refresh (414DB0 on the parent, 413920 matrix product)
 template <class M> inline uint32_t b10_lead_pos_inline(M& m, uint32_t g, uint32_t tmp) {
-    if (m.u32(g + 0x5644) == 0) return 0xF87574;
+    if (m.u32(g + 0x5644) == 0) return ::game::exe::var::nowhere;
     uint32_t mh = m.u32(g + 0x5640);
     uint32_t mn = m.u32(mh);
     if (mn == mh) m.call(CRT_INVPARAM, 0);
@@ -65,20 +65,20 @@ template <class M> inline void b10_str_free(M& m, uint32_t s) {
     uint32_t p = m.u32(s + 4);
     if (!p) return;
     uint32_t n1 = m.u32(s) + 1;
-    uint32_t pool = m.call(0x419CC0, n1);
-    m.call(0xBD1510, pool, {p, n1, 1});
+    uint32_t pool = m.call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, n1);
+    m.call(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {p, n1, 1});
 }
 // planner +1Ch -> +0Ch (owner planner) takes group g: list push (value at pval), g+5654h = owner,
 // Observer_RegisterPair(ECX = g, EDX = owner), owner+2Ch = 1. `keep_node`: the exe stores the node in *pval.
 template <class M> inline void b10_claim(M& m, uint32_t own, uint32_t g, uint32_t pval, bool keep_node) {
     uint32_t head = m.u32(own + 0x24);
-    uint32_t node = m.call(0xA16AB0, own + 0x20, {head, m.u32(head + 4), pval});
+    uint32_t node = m.call(::game::exe::fn::ai::function_A16AB0, own + 0x20, {head, m.u32(head + 4), pval});
     if (keep_node) m.w32(pval, node);
-    m.call(0xA172A0, own + 0x20, {1});
+    m.call(::game::exe::fn::other::fn_A172A0, own + 0x20, {1});
     m.w32(head + 4, node);
     m.w32(m.u32(node + 4), node);
     m.w32(g + 0x5654, own);
-    m.callr(0x694A60, g, own);
+    m.callr(::game::exe::fn::entity::watch, g, own);
     m.w8(own + 0x2C, 1);
 }
 
@@ -101,11 +101,11 @@ template <class M> inline void b10_claim(M& m, uint32_t own, uint32_t g, uint32_
 template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*) {
     // ---- 1: member list L (+78h)
     uint32_t L = m.local(12);
-    uint32_t hL = m.call(0x4C1630, L);
+    uint32_t hL = m.call(::game::exe::fn::other::fn_4C1630, L);
     m.w32(L + 4, hL);
     m.w32(L + 8, 0);
     for (uint32_t n = m.u32(m.u32(t + 0x24)); n != m.u32(t + 0x24); n = m.u32(n))
-        m.call(0xA2DEF0, m.u32(n + 8), {m.u32(t + 0x30), L});
+        m.call(::game::exe::fn::other::BSP_AiGroup_CollectMembersInWorldSet, m.u32(n + 8), {m.u32(t + 0x30), L});
     // ---- 2: records V (+1Ch)
     uint32_t V = m.local(16);
     m.w32(V + 4, 0); m.w32(V + 8, 0); m.w32(V + 12, 0);
@@ -113,7 +113,7 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
     for (uint32_t nd = m.u32(m.u32(L + 4)); nd != m.u32(L + 4); nd = m.u32(nd)) {
         m.w32(tmp + 0x24, 0); m.w32(tmp + 0x28, 0); m.w32(tmp + 0x2C, 0);
         for (uint32_t o = 4; o <= 0x1C; o += 4) m.w32(tmp + o, 0);
-        m.call(0xA28710, V, {tmp});
+        m.call(::game::exe::fn::other::fn_A28710, V, {tmp});
         if (uint32_t p = m.u32(tmp + 0x24)) m.call(CRT_FREE_, 0, {p});
         uint32_t last = m.u32(V + 8);
         if (m.u32(V + 4) > last) m.call(CRT_INVPARAM, 0);
@@ -122,7 +122,7 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
         if (rec >= m.u32(V + 8)) m.call(CRT_INVPARAM, 0);
         uint32_t ent = m.u32(nd + 8);
         m.w32(rec, ent);
-        m.callrf(0xA243D0, m.u32(t + 0x30), ent, {rec + 4, 0});
+        m.callrf(::game::exe::fn::ai::BSP_AiPlanner_StrategicGain, m.u32(t + 0x30), ent, {rec + 4, 0});
         m.w32(rec + 0x30, fcopy(m.u32(rec + 0x1C)));
         if (m.f32(rec + 0x10) <= 0.0f && m.u32(V + 4) && b10_cnt34(m, V) != 0) {   // comiss 0, +10h: drop
             uint32_t l = m.u32(V + 8);
@@ -135,19 +135,19 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
     }
     // ---- 3: free groups F (+54h)
     uint32_t F = m.local(12);
-    uint32_t hF = m.call(0xA168A0, F);
+    uint32_t hF = m.call(::game::exe::fn::other::fn_A168A0, F);
     m.w32(F + 4, hF);
     m.w32(F + 8, 0);
     uint32_t gv = m.local(4);                                     // [esp+10h]
     for (uint32_t n = m.u32(m.u32(t + 0x24)); n != m.u32(t + 0x24); n = m.u32(n)) {
         uint32_t g = m.u32(n + 8);
         m.w32(gv, g);
-        if (!(m.call(0xA2C5A0, g) & 0xFF)) continue;
-        if (m.call(0xA2C450, g, {m.u32(t + 0x30)}) & 0xFF) continue;
-        uint32_t anchor = m.call(0xA1CF10, t, {g, L});
+        if (!(m.call(::game::exe::fn::other::BSP_AiGroup_HasGroupableCombatant, g) & 0xFF)) continue;
+        if (m.call(::game::exe::fn::other::BSP_AiGroup_HasMemberInWorldSet, g, {m.u32(t + 0x30)}) & 0xFF) continue;
+        uint32_t anchor = m.call(::game::exe::fn::other::BSP_AiGroup_PickAnchorEntity, t, {g, L});
         if (!anchor) continue;
         bool found = false;
-        for (uint32_t i = 0; i < m.call(0xA186F0, V); ++i) {
+        for (uint32_t i = 0; i < m.call(::game::exe::fn::other::fn_A186F0, V); ++i) {
             if (!m.u32(V + 4) || i >= (uint32_t)b10_cnt34(m, V)) m.call(CRT_INVPARAM, 0);
             if (m.u32(m.u32(V + 4) + 0x34 * i) == anchor) { found = true; break; }
         }
@@ -157,10 +157,10 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
         for (uint32_t n = m.u32(m.u32(t + 0x24)); n != m.u32(t + 0x24); n = m.u32(n)) {
             uint32_t g = m.u32(n + 8);
             m.w32(gv, g);
-            if ((m.call(0xA2C5A0, g) & 0xFF) && !(m.call(0xA2C450, g, {m.u32(t + 0x30)}) & 0xFF))
+            if ((m.call(::game::exe::fn::other::BSP_AiGroup_HasGroupableCombatant, g) & 0xFF) && !(m.call(::game::exe::fn::other::BSP_AiGroup_HasMemberInWorldSet, g, {m.u32(t + 0x30)}) & 0xFF))
                 b10_list_push(m, F, gv);
             else
-                m.call(0xA2BE20, g);
+                m.call(::game::exe::fn::other::BSP_AiGroup_IssueDefendPosition, g);
         }
     }
     // ---- 4: hand the free groups to the owner planner
@@ -170,8 +170,8 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
         uint32_t g = m.u32(nd + 8);
         m.w32(g14, g);
         uint32_t own = m.u32(m.u32(t + 0x1C) + 0xC);
-        m.call(0xA2C600, g);
-        if (!(m.call(0xA1C8B0, own, {g}) & 0xFF)) b10_claim(m, own, g, g14, false);
+        m.call(::game::exe::fn::other::BSP_AiGroup_AnyMemberMatches009FE0B0, g);
+        if (!(m.call(::game::exe::fn::ai::BSP_AiPlanner_OwnsGroup, own, {g}) & 0xFF)) b10_claim(m, own, g, g14, false);
     }
     // ---- 5a: no record -> free everything
     if (!m.u32(V + 4) || b10_cnt34(m, V) == 0) {
@@ -198,12 +198,12 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
             first = m.u32(V + 4); last = m.u32(V + 8);
             if (first > last) m.call(CRT_INVPARAM, 0);
         }
-        m.callr(0xA28300, first, last, {(uint32_t)((int32_t)(last - first) / 0x34)});
+        m.callr(::game::exe::fn::other::STL_IntroSortLoop52_00a28300, first, last, {(uint32_t)((int32_t)(last - first) / 0x34)});
     }
     uint32_t P = m.local(16);                                     // vector<{group, cp}> (+68h)
     m.w32(P + 4, 0); m.w32(P + 8, 0); m.w32(P + 12, 0);
     uint32_t A = m.local(12);                                     // map<entity, list<group>> (+38h)
-    uint32_t hA = m.call(0xA1C140, A);
+    uint32_t hA = m.call(::game::exe::fn::other::fn_A1C140, A);
     m.w32(A + 4, hA);
     m.w8(hA + 0x1D, 1);
     m.w32(hA + 4, hA); m.w32(hA, hA); m.w32(hA + 8, hA);
@@ -213,21 +213,21 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
     for (uint32_t n = m.u32(m.u32(t + 0x24)); n != m.u32(t + 0x24); n = m.u32(n)) {
         uint32_t g = m.u32(n + 8);
         m.w32(g18, g);
-        uint32_t anchor = m.call(0xA1CF10, t, {g, L});
+        uint32_t anchor = m.call(::game::exe::fn::other::BSP_AiGroup_PickAnchorEntity, t, {g, L});
         m.w32(g14, anchor);
         if (!anchor) {
             uint32_t cp = 0;
             bool patrol = false;
-            for (uint32_t cn = m.u32(m.u32(m.u32(0xE188A8) + 0x19CC) + 0x16C); cn; cn = m.u32(cn + 4)) {
+            for (uint32_t cn = m.u32(m.u32(m.u32(::game::exe::var::theGame) + 0x19CC) + 0x16C); cn; cn = m.u32(cn + 4)) {
                 cp = m.u32(cn + 8);
                 if (m.u32(cp + 0x54) == m.u32(t + 0x30)) continue;
                 pose_refresh_inline(m, cp, tmp1);
-                if (m.call(0xA2C230, g, {cp + 0xFC}) & 0xFF) { patrol = true; break; }
+                if (m.call(::game::exe::fn::other::BSP_AiGroup_IsPatrollingTo, g, {cp + 0xFC}) & 0xFF) { patrol = true; break; }
             }
             if (patrol) {
                 uint32_t p8 = m.local(8);
                 m.w32(p8, 0); m.w32(p8 + 4, 0);
-                m.call(0xA22EA0, P, {p8});
+                m.call(::game::exe::fn::other::fn_A22EA0, P, {p8});
                 uint32_t last = m.u32(P + 8);
                 if (m.u32(P + 4) > last) m.call(CRT_INVPARAM, 0);
                 uint32_t r = last - 8;
@@ -237,7 +237,7 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
                 m.w32(r + 4, cp);
                 continue;
             }
-            uint32_t best = m.u32(0xCE4970);                      // movss: bits kept
+            uint32_t best = m.u32(::game::exe::var::rdata::rdata_CE4970);                      // movss: bits kept
             for (uint32_t i = 0;; ++i) {
                 uint32_t first = m.u32(V + 4);
                 if (!first || i >= (uint32_t)b10_cnt34(m, V)) break;
@@ -258,16 +258,16 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
             uint32_t rec = first + 0x34 * i;
             if (m.u32(rec) != anchor) continue;
             double v = dq(m.u32(rec + 0x30));
-            double rs = (double)q(qb(m.callf(0xA2C530, g)));
+            double rs = (double)q(qb(m.callf(::game::exe::fn::files::BSP_AiGroup_ResourceSum, g)));
             m.w32(rec + 0x30, fst(xr_sub(m, v, rs)));
         }
-        if (m.call(0xA2C5A0, g) & 0xFF) {
+        if (m.call(::game::exe::fn::other::BSP_AiGroup_HasGroupableCombatant, g) & 0xFF) {
             pose_refresh_inline(m, anchor, tmp4);
-            m.call(0xA2C310, g, {anchor + 0xFC});
+            m.call(::game::exe::fn::other::BSP_AiGroup_OrderPatrolTo, g, {anchor + 0xFC});
         } else {
-            m.call(0xA2BE20, g);
+            m.call(::game::exe::fn::other::BSP_AiGroup_IssueDefendPosition, g);
         }
-        uint32_t lst = m.call(0xA27A00, A, {g14});
+        uint32_t lst = m.call(::game::exe::fn::ai::function_A27A00, A, {g14});
         b10_list_push(m, lst, g18);
     }
     // ---- 6: patrol pairs
@@ -280,9 +280,9 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
         uint32_t g = m.u32(ent);
         m.w32(e44, g);
         uint32_t own = m.u32(m.u32(t + 0x1C) + 0xC);
-        m.call(0xA2C600, g);
-        if (!(m.call(0xA1C8B0, own, {g}) & 0xFF)) b10_claim(m, own, g, e44, true);
-        m.call(0xA1A720, m.u32(m.u32(t + 0x1C) + 0xC), {m.u32(ent), m.u32(ent + 4)});
+        m.call(::game::exe::fn::other::BSP_AiGroup_AnyMemberMatches009FE0B0, g);
+        if (!(m.call(::game::exe::fn::ai::BSP_AiPlanner_OwnsGroup, own, {g}) & 0xFF)) b10_claim(m, own, g, e44, true);
+        m.call(::game::exe::fn::ai::BSP_AiPlanner_OrderCaptureGroup, m.u32(m.u32(t + 0x1C) + 0xC), {m.u32(ent), m.u32(ent + 4)});
     }
     // ---- 7: merge groups that share an anchor
     uint32_t it = m.local(8), g10 = m.local(4);
@@ -317,24 +317,24 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
                     float ddz = x_sub(m.f32(p1 + 8), m.f32(p2 + 8), true);
                     uint32_t dd = fst(xr_add(m, xr_mul(m, ddx, ddx), xr_mul(m, ddz, ddz)));
                     if (q(rr2) > q(dd)) {
-                        m.call(0xA2DB80, g1, {g2});
-                        m.call(0xA1D1D0, lst, {g10});
+                        m.call(::game::exe::fn::other::BSP_AiGroup_Merge, g1, {g2});
+                        m.call(::game::exe::fn::ai::function_A1D1D0, lst, {g10});
                     }
                 }
             }
         }
-        m.call(0xA1B130, it);
+        m.call(::game::exe::fn::other::fn_A1B130, it);
     }
     // ---- 8: spawn for the best record, then free everything
     uint32_t ret48 = m.local(8);
-    float sum = q(qb(m.callf(0x946970, m.u32(0xF89B3C), {m.u32(m.u32(t + 0x1C) + 0x20)})));
+    float sum = q(qb(m.callf(::game::exe::fn::spawnManager::sumRequestValue, m.u32(::game::exe::var::units::spawnManager), {m.u32(m.u32(t + 0x1C) + 0x20)})));
     if (!(sum > 0.0f)) {
-        uint32_t k = m.call(0x9FFC80, 0);
-        uint32_t f = fcopy(m.u32(0xF8A8BC + 4 * k));
-        double cap = (double)q(qb(m.callf(0x942130, m.u32(m.u32(t + 0x1C) + 0x20))));
+        uint32_t k = m.call(::game::exe::fn::ai::BSP_Ai_EffectiveGameModeIndex, 0);
+        uint32_t f = fcopy(m.u32(::game::exe::var::data::data_F8A8BC + 4 * k));
+        double cap = (double)q(qb(m.callf(::game::exe::fn::units::highestPoints, m.u32(m.u32(t + 0x1C) + 0x20))));
         uint32_t prod = fst(xm_mul(m, cap, q(f)));
         s2c = prod;
-        double own = (double)q(qb(m.callf(0xA1C900, t)));
+        double own = (double)q(qb(m.callf(::game::exe::fn::ai::BSP_AiPlanner_OwnedResourceSum, t)));
         uint32_t avail = fst(xr_sub(m, dq(prod), own));
         if (!(1.0f > q(avail))) {
             for (uint32_t i = 0, off = 0;; ++i, off += 0x34) {
@@ -342,16 +342,16 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
                 if (!first || i >= (uint32_t)b10_cnt34(m, V)) break;
                 uint32_t rec = first + off;
                 uint32_t f30 = m.u32(rec + 0x30);
-                if (!(a3::bitsf(f30) > m.f32(0xD7A218))) continue;
+                if (!(a3::bitsf(f30) > m.f32(::game::exe::var::rdata::rdata_D7A218))) continue;
                 uint32_t val = fcopy(f30);
                 uint32_t use = q(val) > q(avail) ? avail : val;
                 uint32_t s48 = m.local(8), s60 = m.local(8);
-                uint32_t sr = m.call(0x41E870, s48, {0xD22C9C});
-                m.call(0x4263B0, sr, {s60, (uint32_t)m.u16(m.u32(rec) + 0x174)});
+                uint32_t sr = m.call(::game::exe::fn::other::BSP_NativeString_Assign, s48, {::game::exe::var::text::defend});
+                m.call(::game::exe::fn::other::BSP_NativeString_ConcatInt, sr, {s60, (uint32_t)m.u16(m.u32(rec) + 0x174)});
                 b10_str_free(m, s48);
                 uint32_t ent = m.u32(rec);
-                if (!m.u8(ent + 0xC8)) m.call(0x414DB0, ent);
-                m.call(0xA25A30, t, {ent + 0xFC, fcopy(use), rec + 0x20, s60, 1});
+                if (!m.u8(ent + 0xC8)) m.call(::game::exe::fn::entity::refreshWorld, ent);
+                m.call(::game::exe::fn::ai::BSP_AiPlanner_TrySpawnGroup, t, {ent + 0xFC, fcopy(use), rec + 0x20, s60, 1});
                 b10_str_free(m, s60);
                 break;
             }
@@ -359,20 +359,20 @@ template <class M> uint32_t aip_defend_a28a60(M& m, uint32_t t, const uint32_t*)
     }
     {
         uint32_t head = m.u32(A + 4);
-        m.call(0xA230F0, A, {ret48, A, m.u32(head), A, head});
+        m.call(::game::exe::fn::other::fn_A230F0, A, {ret48, A, m.u32(head), A, head});
     }
     m.call(CRT_FREE_, 0, {m.u32(A + 4)});
     m.w32(A + 8, 0);
     m.w32(A + 4, 0);
     if (uint32_t f = m.u32(P + 4)) m.call(CRT_FREE_, 0, {f});
     m.w32(P + 4, 0); m.w32(P + 8, 0); m.w32(P + 12, 0);
-    m.call(0xA16B60, F);
+    m.call(::game::exe::fn::other::fn_A16B60, F);
     if (uint32_t f = m.u32(V + 4)) {
-        m.callr(0xA23320, f, m.u32(V + 8), {V, s2c});
+        m.callr(::game::exe::fn::AI::fn_A23320, f, m.u32(V + 8), {V, s2c});
         m.call(CRT_FREE_, 0, {m.u32(V + 4)});
     }
     m.w32(V + 4, 0); m.w32(V + 8, 0); m.w32(V + 12, 0);
-    m.call(0x4C4900, L);
+    m.call(::game::exe::fn::other::fn_4C4900, L);
     return 0;
 }
 
@@ -409,13 +409,13 @@ template <class M> inline void b10_vcheck20(M& m, uint32_t v, uint32_t i) {
 // Result = clamp(sum (x3 for flag F without 14h) / target+48h, 0, tuning+50h+0Ch), stored in the cache.
 template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uint32_t* a) {
     const uint32_t tgt = a[0], mode = a[1], slot = a[2];
-    const double K2 = m.f64(0xD7A280);
+    const double K2 = m.f64(::game::exe::var::rdata::rdata_D7A280);
     uint32_t key = m.local(16);
     m.w32(key, att); m.w32(key + 4, slot); m.w32(key + 8, tgt); m.w32(key + 12, mode);
     uint32_t it = m.local(8);
-    m.call(0xA03B90, 0xF8A734, {it, key});
-    uint32_t head = m.u32(0xF8A738);
-    if (m.u32(it) == 0 || m.u32(it) != 0xF8A734) m.call(CRT_INVPARAM, 0);
+    m.call(::game::exe::fn::ai::function_A03B90, ::game::exe::var::data::data_F8A734, {it, key});
+    uint32_t head = m.u32(::game::exe::var::data::data_F8A738);
+    if (m.u32(it) == 0 || m.u32(it) != ::game::exe::var::data::data_F8A734) m.call(CRT_INVPARAM, 0);
     if (m.u32(it + 4) != head) {
         if (m.u32(it) == 0) m.call(CRT_INVPARAM, 0);
         if (m.u32(it + 4) == m.u32(m.u32(it) + 4)) m.call(CRT_INVPARAM, 0);
@@ -423,8 +423,8 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
     }
     if (!att || !tgt) return 0;
     uint32_t s94 = m.local(4);
-    if (m.callr(0xA31DB0, att, slot, {tgt, mode, s94}) & 0xFF) {
-        uint32_t p = m.call(0xA079B0, 0xF8A734, {key});
+    if (m.callr(::game::exe::fn::ai::BSP_Ai_ForcedTargetWeightLookup, att, slot, {tgt, mode, s94}) & 0xFF) {
+        uint32_t p = m.call(::game::exe::fn::ai::function_A079B0, ::game::exe::var::data::data_F8A734, {key});
         m.w32(p, m.u32(s94));
         return fcopy(m.u32(s94));
     }
@@ -450,13 +450,13 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
         s11 = s1e ? 0 : 1;
         s2b = (int32_t)slot > 0 ? 1 : 0;
         if ((int32_t)slot > 0) {
-            uint32_t rec = m.call(0x9552E0, att, {slot});
-            uint32_t s20 = m.u32(0xCE4C04), gun0 = 0, bul = 0, s18 = 0;
+            uint32_t rec = m.call(::game::exe::fn::rack::loadoutOf, att, {slot});
+            uint32_t s20 = m.u32(::game::exe::var::rdata::rdata_CE4C04), gun0 = 0, bul = 0, s18 = 0;
             for (uint32_t nd = m.u32(rec + 4); nd; nd = m.u32(nd + 4)) {
                 uint32_t ent = m.u32(nd + 8);
-                uint32_t gun = m.callr(0x443490, m.u32(ent + 4), 0);
+                uint32_t gun = m.callr(::game::exe::fn::gun::loadedClass, m.u32(ent + 4), 0);
                 if (!gun || !b10_flag(m, gun, 0x25)) continue;
-                uint32_t b = m.call(0x731040, gun);
+                uint32_t b = m.call(::game::exe::fn::weapons::BSP_Gun_CurrentBullet, gun);
                 if (!bul) { bul = b; gun0 = gun; }
                 uint32_t v = fcopy(m.u32(ent + 0xC));
                 if (q(s20) > q(v)) s20 = v;
@@ -478,17 +478,17 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
                 };
                 if (typ == 0xA) {
                     if (!b10_flag(m, tgt, 6)) break;
-                    if (!(m.f32(gun0 + 0xF4) > m.f32(0xD7A218)) && s12) break;
-                    st = stdf(0x64, 0x68); tag = 0xE08F18; tail = 1;
+                    if (!(m.f32(gun0 + 0xF4) > m.f32(::game::exe::var::rdata::rdata_D7A218)) && s12) break;
+                    st = stdf(0x64, 0x68); tag = ::game::exe::var::ai::withValue; tail = 1;
                 } else if (typ == 0xB) {
                     if (!s12) break;
-                    st = stdf(0x70, 0x74); tag = 0xE08F38; tail = 1;
+                    st = stdf(0x70, 0x74); tag = ::game::exe::var::ai::captureAttack; tail = 1;
                 } else if (typ == 0xD) {
                     if (s13 || s12) break;
                     double x = q(m.u32(T50 + 0x58));
                     s18 = fst(b10_xr_div(m, 1.0, x));
                     s20 = fst(xm_div(m, 1.0, a3::bitsf(s20)));
-                    tag = 0xE08F50; tail = 2;
+                    tag = ::game::exe::var::ai::withValue2; tail = 2;
                 } else if (typ == 0xF) {
                     if (!b10_flag(m, tgt, 0x1C)) break;
                     uint32_t s3c = fst((double)(int32_t)s18);
@@ -497,25 +497,25 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
                     s20 = fst(b10_xr_div(m, q(s3c), xr_add(m, q(s20), xk)));
                     uint32_t s14 = fst(b10_xm_subr(m, xk, m.f32(T50 + 0x10)));
                     m.w32(L30, 0); m.w32(L14, s14);
-                    double mx = q(qb(m.callrf(0x415550, L30, L14, {})));
+                    double mx = q(qb(m.callrf(::game::exe::fn::other::BSP_Math_MaxFloatByRef, L30, L14, {})));
                     st = xm_add(m, xm_mul(m, mx, a3::bitsf(s20)), a3::bitsf(s3c));
-                    tag = 0xE08F28; tail = 4;
+                    tag = ::game::exe::var::ai::cmdBombDive; tail = 4;
                 } else if (typ == 0x12) {
-                    if (m.call(0x6E3260, bul) & 0xFF) {
+                    if (m.call(::game::exe::fn::ai::BSP_TargetState_FieldE0NotPositive, bul) & 0xFF) {
                         s2b = 0;
-                        uint8_t f1 = (s13 && (m.call(0x7B80A0, bul) & 0xFF)) ? 1 : 0;
-                        uint8_t c = (uint8_t)m.call(0x7B80C0, bul);
+                        uint8_t f1 = (s13 && (m.call(::game::exe::fn::ai::BSP_Target_FlagE4SetOrGlobalF874FD, bul) & 0xFF)) ? 1 : 0;
+                        uint8_t c = (uint8_t)m.call(::game::exe::fn::ai::BSP_Target_FlagE4ClearOrGlobalF874FD, bul);
                         uint8_t e = (c && !s13 && !s12) ? 1 : 0;
                         if (!(e | f1)) break;
                         s20 = fst(xm_div(m, (double)(int32_t)s18, a3::bitsf(s20)));
                         s11 = 1;
-                        tag = 0xE08F48;
+                        tag = ::game::exe::var::ai::withValue3;
                         s18 = s13 ? fst(xm_div(m, q(m.u32(T50 + 0x30)), m.f32(T50 + 0x28)))
                                   : fst(xm_div(m, q(m.u32(T50 + 0x3C)), m.f32(T50 + 0x34)));
                         tail = 3;
                     } else {
                         if (s13 || s12) break;
-                        st = stdf(0x7C, 0x80); tag = 0xE08F48; tail = 1;
+                        st = stdf(0x7C, 0x80); tag = ::game::exe::var::ai::withValue3; tail = 1;
                     }
                 } else if (typ == 9) {
                     if (s13 || s12) break;
@@ -523,13 +523,13 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
                         if (!b10_flag(m, tgt, 6)) break;
                         uint32_t t5c = fcopy(m.u32(T50 + 0x5C));
                         s11 = 0;
-                        uint32_t i = m.call(0x9FF3A0, s18, {t5c});
+                        uint32_t i = m.call(::game::exe::fn::shared::Math_MinFloatToInt, s18, {t5c});
                         double y = xm_add(m, x87_reg(m, (double)q(m.u32(T50 + 0x58)) * K2), a3::bitsf(s20));
                         s20 = fst(b10_xr_div(m, (double)(int32_t)i, y));
                         st = xm_mul(m, q(m.u32(T50 + 0x10)), a3::bitsf(s20));
-                        tag = 0xE08F28; tail = 4;
+                        tag = ::game::exe::var::ai::cmdBombDive; tail = 4;
                     } else {
-                        st = stdf(0x4C, 0x50); tag = 0xE08F20; tail = 1;
+                        st = stdf(0x4C, 0x50); tag = ::game::exe::var::ai::cmdBomb; tail = 1;
                     }
                 } else {
                     break;
@@ -538,28 +538,28 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
                 if (tail == 2) { s11 = 0; tail = 3; }
                 if (tail == 3) {
                     m.w32(L20, s20); m.w32(L18, s18);
-                    st = xm_mul(m, q(qb(m.callrf(0x415510, L20, L18, {}))), m.f32(T50 + 0x10));
+                    st = xm_mul(m, q(qb(m.callrf(::game::exe::fn::other::BSP_Math_MinFloatByRef, L20, L18, {}))), m.f32(T50 + 0x10));
                 }
                 s18 = fst(st);
                 if (s1e && m.u32(bul + 8) != 0xF) break;
                 push = true;
             } while (0);
             if (push) {
-                m.call(0xA07A60, V, {1});
-                m.w32(m.call(0xA001D0, V, {0}), gun0);
-                m.w32(m.call(0xA001D0, V, {0}) + 4, bul);
-                m.w32(m.call(0xA001D0, V, {0}) + 0x10, s18);
-                m.w32(m.call(0xA001D0, V, {0}) + 0xC, tag);
+                m.call(::game::exe::fn::ai::function_A07A60, V, {1});
+                m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}), gun0);
+                m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}) + 4, bul);
+                m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}) + 0x10, s18);
+                m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}) + 0xC, tag);
                 n = 1;
             }
         } else if (s12) {
             s11 = 0;
         } else if ((b10_flag(m, att, 0x17)) && !s13) {
-            m.call(0xA07A60, V, {1});
-            m.w32(m.call(0xA001D0, V, {0}), 0);
-            m.w32(m.call(0xA001D0, V, {0}) + 4, 0);
-            m.w32(m.call(0xA001D0, V, {0}) + 0x10, m.u32(0xD7A24C));
-            m.w32(m.call(0xA001D0, V, {0}) + 0xC, 0xE08F50);
+            m.call(::game::exe::fn::ai::function_A07A60, V, {1});
+            m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}), 0);
+            m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}) + 4, 0);
+            m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}) + 0x10, m.u32(::game::exe::var::rdata::rdata_D7A24C));
+            m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {0}) + 0xC, ::game::exe::var::ai::withValue2);
             s11 = 0;
             n = 1;
         }
@@ -572,38 +572,38 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
             for (int32_t i = 0; i < (int32_t)m.u32(att + 0x98); ++i) {
                 uint32_t mt = m.u32(m.u32(att + 0x94) + 4 * (uint32_t)i);
                 if (!mt || m.u32(mt + 0x38) == 0xFFFFFFFFu || m.u32(mt + 0x18) != 1) continue;
-                uint32_t gun = m.u32(m.call(0xA03B00, mt + 0x1C));
+                uint32_t gun = m.u32(m.call(::game::exe::fn::ai::function_A03B00, mt + 0x1C));
                 if (!gun || !b10_flag(m, gun, 0x20) || b10_flag(m, gun, 0x25)) continue;
-                uint32_t md = m.call(0x731050, gun);
+                uint32_t md = m.call(::game::exe::fn::weapons::BSP_Gun_CurrentModeRecord, gun);
                 if (!md || m.u32(md + 0x34) == 0) continue;
                 if (m.u8(mt + 0xC)) {
                     if (s1f) nb = s14;
                     uint32_t nn = nb + 1;
                     s12 = 1;
-                    m.call(0xA07A60, V, {nn});
-                    m.w32(m.call(0xA001D0, V, {nb}), gun);
+                    m.call(::game::exe::fn::ai::function_A07A60, V, {nn});
+                    m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {nb}), gun);
                     uint32_t b = m.u32(md + 0x34);
-                    m.w32(m.call(0xA001D0, V, {nb}) + 4, b);
-                    uint32_t e3 = m.call(0xA001D0, V, {nb});
-                    m.w32(e3 + 0xC, s13 ? 0xE08F58u : 0xE08F40u);
+                    m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {nb}) + 4, b);
+                    uint32_t e3 = m.call(::game::exe::fn::shared::function_A001D0, V, {nb});
+                    m.w32(e3 + 0xC, s13 ? ::game::exe::var::ai::land : ::game::exe::var::script::setTurnsValue);
                     uint32_t o1 = s13 ? 0x28 : 0x34, o2 = s13 ? 0x2C : 0x38;
                     uint32_t s30 = fst(xm_mul(m, xm_div(m, q(m.u32(T50 + 0x10)), m.f32(T50 + o1)), m.f32(T50 + o2)));
                     s30 = fst(xm_div(m, q(s30), m.f32(md + 0x2C)));
-                    m.w32(m.call(0xA001D0, V, {nb}) + 0x10, fcopy(s30));
+                    m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {nb}) + 0x10, fcopy(s30));
                     nb = nn;
                 } else {
                     if (m.u32(gun + 0x80) != 1) continue;
                     s1f = 1;
                     if (!s13 || s12) continue;
                     uint32_t nn = nb + 1;
-                    m.call(0xA07A60, V, {nn});
-                    m.w32(m.call(0xA001D0, V, {nb}), gun);
+                    m.call(::game::exe::fn::ai::function_A07A60, V, {nn});
+                    m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {nb}), gun);
                     uint32_t b = m.u32(md + 0x34);
-                    m.w32(m.call(0xA001D0, V, {nb}) + 4, b);
+                    m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {nb}) + 4, b);
                     uint32_t s30 = fst(xm_mul(m, xm_div(m, q(m.u32(T50 + 0x10)), m.f32(T50 + 0x40)), m.f32(T50 + 0x44)));
                     s30 = fst(xm_div(m, q(s30), m.f32(md + 0x2C)));
-                    m.w32(m.call(0xA001D0, V, {nb}) + 0x10, fcopy(s30));
-                    m.w32(m.call(0xA001D0, V, {nb}) + 0xC, 0xE08F58);
+                    m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {nb}) + 0x10, fcopy(s30));
+                    m.w32(m.call(::game::exe::fn::shared::function_A001D0, V, {nb}) + 0xC, ::game::exe::var::ai::land);
                     nb = nn;
                 }
             }
@@ -618,52 +618,52 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
             b10_vcheck20(m, V, i);
             const uint32_t b = m.u32(m.u32(V + 4) + off + 4);
             double st;
-            if (tag == 0xE08F50) {
+            if (tag == ::game::exe::var::ai::withValue2) {
                 uint32_t y = m.u32((b ? m.u32(b + 0xDC) : att) + 0x210);
-                double dmg = q(qb(m.callf(0x9FE200, 0, {fcopy(m.u32(y + 0xB4)), fcopy(m.u32(y + 0xB8)), fcopy(s70),
+                double dmg = q(qb(m.callf(::game::exe::fn::ai::BSP_Ai_ExpectedHitDamage, 0, {fcopy(m.u32(y + 0xB4)), fcopy(m.u32(y + 0xB8)), fcopy(s70),
                                                        fcopy(s68)})));
                 uint32_t s14 = fst(dmg);
                 b10_vcheck20(m, V, i);
                 uint32_t e = m.u32(V + 4) + off;
-                double acc = q(qb(m.callrf(0x9FE270, att, y, {tgt})));
+                double acc = q(qb(m.callrf(::game::exe::fn::shared::Ai_BulletTypeAccuracyForTarget, att, y, {tgt})));
                 s14 = fst(xm_mul(m, xm_mul(m, acc, m.f32(e + 0x10)), a3::bitsf(s14)));
                 st = q(s14);
-            } else if (tag == 0xE08F28 && m.u32(b + 8) == 0xF) {
-                uint32_t e = m.call(0xA001D0, V, {i});
+            } else if (tag == ::game::exe::var::ai::cmdBombDive && m.u32(b + 8) == 0xF) {
+                uint32_t e = m.call(::game::exe::fn::shared::function_A001D0, V, {i});
                 float v = q(m.u32(e + 0x10));
                 uint32_t T = m.call(TUNING, 0);
                 uint32_t s3c = fst(xm_mul(m, q(m.u32(T + 0x14C)), v));
                 st = xm_mul(m, xm_mul(m, q(m.u32(b + (s1e ? 0xD8 : 0xFC))), a3::bitsf(s3c)), m.f32(b + 0xF8));
-            } else if (tag == 0xE08F28 || tag == 0xE08F20 || tag == 0xE08F48) {
+            } else if (tag == ::game::exe::var::ai::cmdBombDive || tag == ::game::exe::var::ai::cmdBomb || tag == ::game::exe::var::ai::withValue3) {
                 uint32_t s2c = fcopy(m.u32(b + 0xB8));
                 uint32_t s88 = m.u32(b + 0xB4), s80 = m.u32(b + 0xAC);
                 uint32_t s3c = fcopy(m.u32(b + 0xB0));
                 uint32_t s44 = q(s3c) > q(s2c) ? s3c : s2c;
                 uint32_t s20 = q(s80) > q(s88) ? s80 : s88;
-                double dmg = q(qb(m.callf(0x9FE200, 0, {fcopy(s20), fcopy(s44), fcopy(s70), fcopy(s68)})));
+                double dmg = q(qb(m.callf(::game::exe::fn::ai::BSP_Ai_ExpectedHitDamage, 0, {fcopy(s20), fcopy(s44), fcopy(s70), fcopy(s68)})));
                 uint32_t s14 = fst(dmg);
                 b10_vcheck20(m, V, i);
                 uint32_t e = m.u32(V + 4) + off;
-                double acc = q(qb(m.callrf(0x9FE270, att, b, {tgt})));
+                double acc = q(qb(m.callrf(::game::exe::fn::shared::Ai_BulletTypeAccuracyForTarget, att, b, {tgt})));
                 s14 = fst(xm_mul(m, xm_mul(m, acc, m.f32(e + 0x10)), a3::bitsf(s14)));
                 st = q(s14);
-            } else if (tag == 0xE08F18 || tag == 0xE08F38) {
+            } else if (tag == ::game::exe::var::ai::withValue || tag == ::game::exe::var::ai::captureAttack) {
                 m.w32(L6c, m.u32(b + 0xB8)); m.w32(L84, m.u32(b + 0xB0));
                 m.w32(L74, m.u32(b + 0xB4)); m.w32(L7c, m.u32(b + 0xAC));
-                float acc = q(qb(m.callrf(0x9FE270, att, b, {tgt})));
-                double mx1 = q(qb(m.callrf(0x415550, L84, L6c, {})));
-                double mx2 = q(qb(m.callrf(0x415550, L7c, L74, {})));
-                double dmg = q(qb(m.callf(0x9FE200, 0, {fst(mx2), fst(mx1), fcopy(s48), fcopy(s68)})));
+                float acc = q(qb(m.callrf(::game::exe::fn::shared::Ai_BulletTypeAccuracyForTarget, att, b, {tgt})));
+                double mx1 = q(qb(m.callrf(::game::exe::fn::other::BSP_Math_MaxFloatByRef, L84, L6c, {})));
+                double mx2 = q(qb(m.callrf(::game::exe::fn::other::BSP_Math_MaxFloatByRef, L7c, L74, {})));
+                double dmg = q(qb(m.callf(::game::exe::fn::ai::BSP_Ai_ExpectedHitDamage, 0, {fst(mx2), fst(mx1), fcopy(s48), fcopy(s68)})));
                 uint32_t s14 = fst(dmg);
-                uint32_t e = m.call(0xA001D0, V, {i});
+                uint32_t e = m.call(::game::exe::fn::shared::function_A001D0, V, {i});
                 s14 = fst(xm_mul(m, xm_mul(m, q(m.u32(e + 0x10)), acc), a3::bitsf(s14)));
                 st = q(s14);
-            } else if (tag == 0xE08F40 || tag == 0xE08F58) {
+            } else if (tag == ::game::exe::var::script::setTurnsValue || tag == ::game::exe::var::ai::land) {
                 uint32_t s14 = fcopy(m.u32(b + 0xB0)), s30 = fcopy(m.u32(b + 0xAC));
-                float acc = q(qb(m.callrf(0x9FE270, att, b, {tgt})));
-                double dmg = q(qb(m.callf(0x9FE200, 0, {fcopy(s30), fcopy(s14), fcopy(s70), fcopy(s68)})));
+                float acc = q(qb(m.callrf(::game::exe::fn::shared::Ai_BulletTypeAccuracyForTarget, att, b, {tgt})));
+                double dmg = q(qb(m.callf(::game::exe::fn::ai::BSP_Ai_ExpectedHitDamage, 0, {fcopy(s30), fcopy(s14), fcopy(s70), fcopy(s68)})));
                 s14 = fst(dmg);
-                uint32_t e = m.call(0xA001D0, V, {i});
+                uint32_t e = m.call(::game::exe::fn::shared::function_A001D0, V, {i});
                 uint32_t s2c = fst(xm_mul(m, xm_mul(m, q(m.u32(e + 0x10)), acc), a3::bitsf(s14)));
                 if (s2b) s2c = fst(xm_mul(m, q(m.u32(T50 + 8)), a3::bitsf(s2c)));
                 st = q(s2c);
@@ -687,7 +687,7 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
         for (int32_t i = 0; i < (int32_t)m.u32(att + 0x98); ++i) {
             uint32_t mt = m.u32(m.u32(att + 0x94) + 4 * (uint32_t)i);
             if (!mt || m.u32(mt + 0x38) == 0xFFFFFFFFu || m.u32(mt + 0x18) != 1) continue;
-            uint32_t gun = m.u32(m.call(0xA03B00, mt + 0x1C));
+            uint32_t gun = m.u32(m.call(::game::exe::fn::ai::function_A03B00, mt + 0x1C));
             if (!gun || !b10_flag(m, gun, 0x20) || b10_flag(m, gun, 0x25)) continue;
             uint32_t s20 = 0;
             for (int32_t j = 0; j < (int32_t)m.u32(gun + 0x78); ++j) {
@@ -704,18 +704,18 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
                 if (!ok) continue;
                 uint32_t s2c = typ == 0xA ? s48 : s70;
                 m.w32(L88, m.u32(b + 0xB4)); m.w32(L80, m.u32(b + 0xAC));
-                uint32_t s8c = qb(m.callrf(0x415550, L80, L88, {}));
+                uint32_t s8c = qb(m.callrf(::game::exe::fn::other::BSP_Math_MaxFloatByRef, L80, L88, {}));
                 m.w32(L7c, m.u32(b + 0xB8)); m.w32(L74, m.u32(b + 0xB0));
-                uint32_t s6c = qb(m.callrf(0x415550, L74, L7c, {}));
+                uint32_t s6c = qb(m.callrf(::game::exe::fn::other::BSP_Math_MaxFloatByRef, L74, L7c, {}));
                 if (q(s2c) > q(s6c)) continue;
-                uint32_t s3c = qb(m.callrf(0x9FE270, att, b, {tgt}));
+                uint32_t s3c = qb(m.callrf(::game::exe::fn::shared::Ai_BulletTypeAccuracyForTarget, att, b, {tgt}));
                 if (0.0f >= q(s3c)) continue;
-                int32_t mc = (int32_t)m.call(0x72AB80, gun);
+                int32_t mc = (int32_t)m.call(::game::exe::fn::weapons::BSP_GunClass_MuzzleCount, gun);
                 uint32_t s84 = m.u32(rec + 0x2C);
-                uint32_t s98 = a3::bitsf(s84) > m.f32(0xD7A218)
+                uint32_t s98 = a3::bitsf(s84) > m.f32(::game::exe::var::rdata::rdata_D7A218)
                                    ? fst(xm_div(m, q(m.u32(T50 + 0x10)), a3::bitsf(s84))) : a3::fbits(1.0f);
                 uint32_t s78 = fst(b10_xi_mul(m, xm_mul(m, q(s98), a3::bitsf(s3c)), mc));
-                double dmg = q(qb(m.callf(0x9FE200, 0, {fcopy(s8c), fcopy(s6c), fcopy(s2c), fcopy(s68)})));
+                double dmg = q(qb(m.callf(::game::exe::fn::ai::BSP_Ai_ExpectedHitDamage, 0, {fcopy(s8c), fcopy(s6c), fcopy(s2c), fcopy(s68)})));
                 s6c = fst(xr_mul(m, dmg, q(s78)));
                 if (q(s6c) > q(s20)) s20 = s6c;
                 s44 = fst(xm_add(m, xm_mul(m, q(s78), m.f32(b + 0xBC)), a3::bitsf(s44)));
@@ -724,7 +724,7 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
         }
         uint32_t t10 = fcopy(m.u32(T50 + 0x10));
         uint32_t s14 = q(s44) > q(t10) ? t10 : s44;
-        uint32_t gs = m.call(0x424C40, 0);
+        uint32_t gs = m.call(::game::exe::fn::settings::get, 0);
         s24 = fst(xm_add(m, xm_mul(m, q(m.u32(gs + 0x3B0)), a3::bitsf(s14)), a3::bitsf(s24)));
         uint32_t c = fcopy(m.u32(T50 + 0xC));
         double h = q(s68);
@@ -732,7 +732,7 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
         if (ttype == 0x1C && b10_flag(m, att, 6)) {
             uint32_t x48 = 0, ec = 0;
             if (bl) {
-                x48 = m.u32(0xD7A24C);
+                x48 = m.u32(::game::exe::var::rdata::rdata_D7A24C);
                 ec = att;
             } else {
                 if (uint32_t p = m.u32(att + 0x78C)) {
@@ -764,14 +764,14 @@ template <class M> uint32_t ai_targetweight_a08460(M& m, uint32_t att, const uin
     // ---- A09737: result, cache
     uint32_t res = 0;
     if (a3::bitsf(s24) > 0.0f) {
-        if (b10_flag(m, att, 0xF) && !b10_flag(m, att, 0x14)) s24 = fst(x87_reg(m, (double)q(s24) * m.f64(0xD7A2B0)));
+        if (b10_flag(m, att, 0xF) && !b10_flag(m, att, 0x14)) s24 = fst(x87_reg(m, (double)q(s24) * m.f64(::game::exe::var::rdata::rdata_D7A2B0)));
         uint32_t s60 = m.u32(T50 + 0xC);
         uint32_t s14 = fst(xm_div(m, q(s24), a3::bitsf(s68)));
         if (0.0f > q(s14)) res = 0;
         else if (q(s14) > q(s60)) res = s60;
         else res = s14;
     }
-    uint32_t p = m.call(0xA079B0, 0xF8A734, {key});
+    uint32_t p = m.call(::game::exe::fn::ai::function_A079B0, ::game::exe::var::data::data_F8A734, {key});
     m.w32(p, res);
     if (uint32_t f = m.u32(V + 4)) m.call(CRT_FREE_, 0, {f});
     return fcopy(res);

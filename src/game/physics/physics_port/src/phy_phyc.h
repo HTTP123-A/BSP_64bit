@@ -24,8 +24,8 @@ inline std::atomic<long long> g_phyc_diff{0};       // mode 2: calls where old !
 inline std::atomic<int> g_phyc_logged{0};           // lines written to g_phyc_log (max 20)
 inline void (*g_phyc_log)(const char* line) = nullptr;
 constexpr int kPhycFns = 10;
-constexpr u32 kPhycFn[kPhycFns] = {0xB650B0, 0xB65BA0, 0xB999F0, 0xB651E0, 0xC48170,
-                                   0xC51740, 0x6D2040, 0x9F9ED0, 0x99B940, 0x9D80C0};
+constexpr u32 kPhycFn[kPhycFns] = {::game::exe::fn::weapons::Plane_Normalize, ::game::exe::fn::planes::BSP_Plane_Transform, ::game::exe::fn::planes::BSP_Plane_IntersectSegment, ::game::exe::fn::planes::BSP_NativePlaneSet_ClassifySphere, ::game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170,
+                                   ::game::exe::fn::ships::DYN_ConvexHull_PointAboveTriangle_00C51740, ::game::exe::fn::shared::AirField_GetHeading, ::game::exe::fn::planes::BSP_PilotBot_CommandPitchToPoint_Provisional, ::game::exe::fn::planes::BSP_PilotAvoidBands_Search, ::game::exe::fn::ships::BSP_ShipAi_ObstacleNodePointInNearBox};
 inline std::atomic<long long> g_phyc_fn_diff[kPhycFns];   // per-function differences (mode 2)
 
 inline int phyc_index(u32 fn) {
@@ -61,14 +61,14 @@ int run(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0) {
     *eax = 0;
     *st0 = 0.0f;
     switch (fn) {
-    case 0xB650B0: {   // Plane_Normalize(ecx = plane) in place -> eax = plane
+    case ::game::exe::fn::weapons::Plane_Normalize: {   // Plane_Normalize(ecx = plane) in place -> eax = plane
         Vec4f p = load<Vec4f>(e, self);
         phyc::plane_normalize<R>(p);
         store(e, self, p);
         *eax = self;
         return 0;
     }
-    case 0xB65BA0: {   // Plane_Transform(ecx = plane, [4] out, [8] M) -> eax = out
+    case ::game::exe::fn::planes::BSP_Plane_Transform: {   // Plane_Transform(ecx = plane, [4] out, [8] M) -> eax = out
         const Vec4f pl = load<Vec4f>(e, self);
         const Mat44f M = load<Mat44f>(e, A(1));
         Vec4f out;
@@ -77,7 +77,7 @@ int run(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0) {
         *eax = A(0);
         return 0;
     }
-    case 0xB999F0: {   // Plane_IntersectSegment(ecx = plane, [4] out, [8] p0, [C] p1) -> eax = out
+    case ::game::exe::fn::planes::BSP_Plane_IntersectSegment: {   // Plane_IntersectSegment(ecx = plane, [4] out, [8] p0, [C] p1) -> eax = out
         const Vec4f pl = load<Vec4f>(e, self);
         const Vec3f p0 = load<Vec3f>(e, A(1)), p1 = load<Vec3f>(e, A(2));
         Vec3f out;
@@ -86,7 +86,7 @@ int run(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0) {
         *eax = A(0);
         return 0;
     }
-    case 0xB651E0: {   // NativePlaneSet_ClassifySphere(ecx = set, [4] sphere*, [8] mask) -> eax; count +140h, stride 14h
+    case ::game::exe::fn::planes::BSP_NativePlaneSet_ClassifySphere: {   // NativePlaneSet_ClassifySphere(ecx = set, [4] sphere*, [8] mask) -> eax; count +140h, stride 14h
         const int count = (int)e.r32(self + 0x140);
         if (count <= 0) { *eax = A(1); return 0; }
         const Vec4f s = load<Vec4f>(e, A(0));
@@ -98,7 +98,7 @@ int run(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0) {
         *eax = phyc::classify_sphere<R>(pr, count, s, A(1));
         return 0;
     }
-    case 0xC48170: {   // ConvexHull_TriangleNormal(ecx = a, eax = b, edx = c, esi = out) -> eax = out; args {b, c, out}
+    case ::game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170: {   // ConvexHull_TriangleNormal(ecx = a, eax = b, edx = c, esi = out) -> eax = out; args {b, c, out}
         const Vec3f pa = load<Vec3f>(e, self), pb = load<Vec3f>(e, A(0)), pc = load<Vec3f>(e, A(1));
         Vec3f out;
         phyc::triangle_normal<R>(out, pa, pb, pc);
@@ -106,17 +106,17 @@ int run(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0) {
         *eax = A(2);
         return 0;
     }
-    case 0xC51740: {   // ConvexHull_PointAboveTriangle(ecx = int tri[3], edx = verts, ebx = p, [4] eps); args {edx, ebx, eps}
+    case ::game::exe::fn::ships::DYN_ConvexHull_PointAboveTriangle_00C51740: {   // ConvexHull_PointAboveTriangle(ecx = int tri[3], edx = verts, ebx = p, [4] eps); args {edx, ebx, eps}
         const u32 i0 = e.r32(self), i1 = e.r32(self + 4), i2 = e.r32(self + 8);
         const Vec3f v0 = load<Vec3f>(e, A(0) + 12u * i0), v1 = load<Vec3f>(e, A(0) + 12u * i1),
                     v2 = load<Vec3f>(e, A(0) + 12u * i2), p = load<Vec3f>(e, A(1));
         *eax = phyc::point_above_triangle<R>(v0, v1, v2, p, mgf::float_of(A(2))) ? 1u : 0u;
         return 0;
     }
-    case 0x6D2040:   // AirField_GetHeading(ecx = field) -> ST0 = atan2(+94h, +9Ch)
+    case ::game::exe::fn::shared::AirField_GetHeading:   // AirField_GetHeading(ecx = field) -> ST0 = atan2(+94h, +9Ch)
         *st0 = phyc::airfield_heading(ldf(e, self + 0x94), ldf(e, self + 0x9C));
         return 0;
-    case 0x9F9ED0: {   // PilotBot_CommandPitchToPoint(ecx = ctx, a, b): [[ctx]+18h]+2BCh = min(h, limit), +2D0h = 2
+    case ::game::exe::fn::planes::BSP_PilotBot_CommandPitchToPoint_Provisional: {   // PilotBot_CommandPitchToPoint(ecx = ctx, a, b): [[ctx]+18h]+2BCh = min(h, limit), +2D0h = 2
         const u32 c = e.r32(self), t8 = e.r32(c + 8), bot = e.r32(c + 0x18);
         const float r = phyc::pitch_command<R>(mgf::float_of(A(0)), mgf::float_of(A(1)), ldf(e, t8 + 0x1E4));
         e.w32(bot + 0x2BC, mgf::bits_of(r));
@@ -124,7 +124,7 @@ int run(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0) {
         *eax = t8 + 0x1E4;   // exe leaves &limit in eax (same as phy_flight1.h pilot_command_pitch)
         return 0;
     }
-    case 0x99B940: {   // PilotAvoidBands_Search(ecx = bands, [4] float* v) -> al; count +C4h, bands at +4 (8 bytes)
+    case ::game::exe::fn::planes::BSP_PilotAvoidBands_Search: {   // PilotAvoidBands_Search(ecx = bands, [4] float* v) -> al; count +C4h, bands at +4 (8 bytes)
         const int count = (int)e.r32(self + 0xC4);
         if (count <= 0) { *eax = 1; return 0; }
         phyc::AvoidBand fixed[24];
@@ -138,7 +138,7 @@ int run(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0) {
         if (mgf::bits_of(v) != v0) e.w32(A(0), mgf::bits_of(v));   // exe writes only when it moves v
         return 0;
     }
-    case 0x9D80C0: {   // ShipAi_ObstacleNodePointInNearBox(ecx = node, [4] p) -> al; +68h disabled, box +20h..+3Ch
+    case ::game::exe::fn::ships::BSP_ShipAi_ObstacleNodePointInNearBox: {   // ShipAi_ObstacleNodePointInNearBox(ecx = node, [4] p) -> al; +68h disabled, box +20h..+3Ch
         if (e.r8(self + 0x68)) { *eax = 0; return 0; }
         const phyc::NearBox box = load<phyc::NearBox>(e, self + 0x20);
         const Vec2f p = load<Vec2f>(e, A(0));
@@ -154,12 +154,12 @@ struct OutSpan { u32 addr, words; };
 template <class E> inline int outputs(E& e, u32 fn, u32 self, const u32* a, int n, OutSpan* o) {
     auto A = [&](int i) { return i < n ? a[i] : 0u; };
     switch (fn) {
-    case 0xB650B0: o[0] = {self, 4}; return 1;
-    case 0xB65BA0: o[0] = {A(0), 4}; return 1;
-    case 0xB999F0: o[0] = {A(0), 3}; return 1;
-    case 0xC48170: o[0] = {A(2), 3}; return 1;
-    case 0x99B940: if ((int)e.r32(self + 0xC4) <= 0) return 0; o[0] = {A(0), 1}; return 1;
-    case 0x9F9ED0: {
+    case ::game::exe::fn::weapons::Plane_Normalize: o[0] = {self, 4}; return 1;
+    case ::game::exe::fn::planes::BSP_Plane_Transform: o[0] = {A(0), 4}; return 1;
+    case ::game::exe::fn::planes::BSP_Plane_IntersectSegment: o[0] = {A(0), 3}; return 1;
+    case ::game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170: o[0] = {A(2), 3}; return 1;
+    case ::game::exe::fn::planes::BSP_PilotAvoidBands_Search: if ((int)e.r32(self + 0xC4) <= 0) return 0; o[0] = {A(0), 1}; return 1;
+    case ::game::exe::fn::planes::BSP_PilotBot_CommandPitchToPoint_Provisional: {
         const u32 bot = e.r32(e.r32(self) + 0x18);
         o[0] = {bot + 0x2BC, 1}; o[1] = {bot + 0x2D0, 1}; return 2;
     }
@@ -175,14 +175,14 @@ inline void in_layout(u32 fn, u32 self, const u32* a, int n, InSnap& s) {
     auto A = [&](int i) { return i < n ? a[i] : 0u; };
     u32 w0 = 4, w1 = 0, w2 = 0, w3 = 0;   // dwords at self, a[0], a[1], a[2]
     switch (fn) {
-    case 0xB65BA0: w1 = 4; w2 = 4; break;               // plane, out, M
-    case 0xB999F0: w1 = 3; w2 = 3; w3 = 3; break;       // plane, out, p0, p1
-    case 0xB651E0: w1 = 4; break;                       // set, sphere
-    case 0xC48170: w0 = 3; w1 = 3; w2 = 3; break;       // a, b, c (a[2] = out)
-    case 0xC51740: w0 = 3; w1 = 3; w2 = 3; break;       // tri, verts, p (a[2] = eps, a float)
-    case 0x9F9ED0: w0 = 1; break;                       // ctx (a[0], a[1] = floats)
-    case 0x99B940: w1 = 1; break;                       // bands, float* v
-    case 0x9D80C0: w1 = 2; break;                       // node, vec2 p
+    case ::game::exe::fn::planes::BSP_Plane_Transform: w1 = 4; w2 = 4; break;               // plane, out, M
+    case ::game::exe::fn::planes::BSP_Plane_IntersectSegment: w1 = 3; w2 = 3; w3 = 3; break;       // plane, out, p0, p1
+    case ::game::exe::fn::planes::BSP_NativePlaneSet_ClassifySphere: w1 = 4; break;                       // set, sphere
+    case ::game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170: w0 = 3; w1 = 3; w2 = 3; break;       // a, b, c (a[2] = out)
+    case ::game::exe::fn::ships::DYN_ConvexHull_PointAboveTriangle_00C51740: w0 = 3; w1 = 3; w2 = 3; break;       // tri, verts, p (a[2] = eps, a float)
+    case ::game::exe::fn::planes::BSP_PilotBot_CommandPitchToPoint_Provisional: w0 = 1; break;                       // ctx (a[0], a[1] = floats)
+    case ::game::exe::fn::planes::BSP_PilotAvoidBands_Search: w1 = 1; break;                       // bands, float* v
+    case ::game::exe::fn::ships::BSP_ShipAi_ObstacleNodePointInNearBox: w1 = 2; break;                       // node, vec2 p
     default: break;                                     // B650B0 plane, 6D2040 field: self only
     }
     const u32 ad[4] = {self, A(0), A(1), A(2)}, wd[4] = {w0, w1, w2, w3};
@@ -249,7 +249,7 @@ int phyc_entry(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0
             static const char* const kTagTri[4] = {" in a", " b", " c", " out"};
             for (int q = 0; q < 4; ++q) {
                 if (!is.words[q]) continue;
-                phyc_ad::cat(line, sizeof line, &at, fn == 0xC48170 ? kTagTri[q] : kTag[q], 0);
+                phyc_ad::cat(line, sizeof line, &at, fn == ::game::exe::fn::ships::DYN_ConvexHull_TriangleNormal_00C48170 ? kTagTri[q] : kTag[q], 0);
                 for (u32 k = 0; k < is.words[q]; ++k) phyc_ad::cat(line, sizeof line, &at, k ? ",%08X" : "=%08X", is.w[q][k]);
             }
             for (int s = 0; s < ns; ++s) {
@@ -259,7 +259,7 @@ int phyc_entry(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0
                 for (u32 k = 0; k < sp[s].words; ++k) phyc_ad::cat(line, sizeof line, &at, k ? ",%08X" : "=%08X", wn[s][k]);
             }
         }
-        phyc_ad::cat(line, sizeof line, &at, " (untested)", 0);
+        phyc_ad::cat(line, sizeof line, &at, " (CHUA THU)", 0);
         phyc_ad::log_line(slot, line);
     }
     *eax = eo;

@@ -16,19 +16,19 @@ template <class E> inline u32 sender_slot_80f710(E& e, u32 m) {
 // 00521E30 BSP_EntityHandleTable_Resolve (ECX low word = handle): two 16-byte-record tables, eax = record+0Ch.
 template <class E> inline u32 handle_resolve_521e30(E& e, u32 h16) {
     const i32 h = (i32)(h16 & 0xFFFF);
-    if (h < (i32)e.r32(0xF89A10)) return e.r32(((u32)(h - (i32)e.r32(0xF89A0C)) << 4) + e.r32(0xF89A54) + 0xC);
-    return e.r32(((u32)(h - (i32)e.r32(0xF89A60)) << 4) + e.r32(0xF89AA8) + 0xC);
+    if (h < (i32)e.r32(::game::exe::var::data::endOfFirstUnits)) return e.r32(((u32)(h - (i32)e.r32(::game::exe::var::planes::lowNumbers)) << 4) + e.r32(::game::exe::var::data::firstUnitTable) + 0xC);
+    return e.r32(((u32)(h - (i32)e.r32(::game::exe::var::planes::highNumbers)) << 4) + e.r32(::game::exe::var::data::secondUnitTable) + 0xC);
 }
 
 // ---------------------------------------------------------------- 0095ABE0 BSP_Unit_HandleMessage (unit)(msg) -> al
-constexpr u32 kAssignDeviceSet156 = 0x953F60, kAssignDeviceSet2346 = 0x954000;   // thiscall(u)(msg) ret 4
-constexpr u32 kAssignCollectionA = 0x9540D0, kAssignCollectionB = 0x954170;
-constexpr u32 kApplyGunAimMessage = 0x959C20;
-constexpr u32 kNativeStringAssign = 0x41E870;       // thiscall(str)(const char*) ret 4
-constexpr u32 kNativeStringDestroy = 0x41DD20;      // thiscall(str)
-constexpr u32 kWarningManager = 0xF8A0C4;
-constexpr u32 kWarningFireFailure = 0x982C50;       // thiscall(mgr)(unit, str*, f) ret 0Ch
-constexpr u32 kEntityHandleMessageFallback = 0x878350;   // thiscall(ent)(msg) ret 4 -> al
+constexpr u32 kAssignDeviceSet156 = ::game::exe::fn::ships::Unit_AssignRoleOwnerDeviceSet156, kAssignDeviceSet2346 = ::game::exe::fn::other::BSP_Unit_AssignRoleOwnerDeviceSet2346;   // thiscall(u)(msg) ret 4
+constexpr u32 kAssignCollectionA = ::game::exe::fn::other::BSP_Unit_AssignRoleOwnerCollectionA, kAssignCollectionB = ::game::exe::fn::ships::Unit_AssignRoleOwnerCollectionB;
+constexpr u32 kApplyGunAimMessage = ::game::exe::fn::unit::applyGunAim;
+constexpr u32 kNativeStringAssign = ::game::exe::fn::other::BSP_NativeString_Assign;       // thiscall(str)(const char*) ret 4
+constexpr u32 kNativeStringDestroy = ::game::exe::fn::other::BSP_NativeString_DestroyStorage;      // thiscall(str)
+constexpr u32 kWarningManager = ::game::exe::var::missionEvents;
+constexpr u32 kWarningFireFailure = ::game::exe::fn::other::BSP_WarningManager_FireFailure;       // thiscall(mgr)(unit, str*, f) ret 0Ch
+constexpr u32 kEntityHandleMessageFallback = ::game::exe::fn::other::BSP_Entity_HandleMessageFallback;   // thiscall(ent)(msg) ret 4 -> al
 template <class E> u32 unit_handle_message_95abe0(E& e, u32 s, u32 m) {
     switch (e.r8(m + 0x10)) {
     case 0x4B: {                                                        // 95AC1D
@@ -51,7 +51,7 @@ template <class E> u32 unit_handle_message_95abe0(E& e, u32 s, u32 m) {
         if ((call_i(e, vfn(e, s, 0x5C), s, {0x45}) & 0xFF) || (call_i(e, vfn(e, s, 0x5C), s, {0x46}) & 0xFF)) {
             const u32 mark = e.local_mark();
             const u32 str = e.local(8);                                 // NativeString [esp+8]
-            call_v(e, kNativeStringAssign, str, {0xCF0B74});            // 95AD2F
+            call_v(e, kNativeStringAssign, str, {::game::exe::var::text::InferiorFailure});            // 95AD2F
             const u32 f = x87copy(e.r32(s + 0x728));                    // 95AD34 fld / fstp
             call_v(e, kWarningFireFailure, e.r32(kWarningManager), {s, str, f});   // 95AD52
             call_v(e, kNativeStringDestroy, str, {});                   // 95AD63
@@ -85,26 +85,26 @@ template <class E> u32 unit_handle_message_95abe0(E& e, u32 s, u32 m) {
 }
 
 // ---------------------------------------------------------------- 00821E80 BSP_UnitInstance_HandleMessage (unit)(msg) -> al
-constexpr u32 kUnitHandleMessage = 0x95ABE0;          // thiscall(u)(msg) ret 4 (port above, called through the exe)
-constexpr u32 kBackfillHelmOrder = 0x8141A0;          // thiscall(u)(msg) ret 4
-constexpr u32 kAddLaunchedChild = 0x957450;           // thiscall(u)(ent) ret 4
-constexpr u32 kSetTorpedoStock = 0x81F8B0, kDetachPart = 0x80E440;   // thiscall(u)(x) ret 4
-constexpr u32 kOnBreakupMessage = 0x814520, kOnDeathMessage = 0x814560;   // thiscall(u)
-constexpr u32 kRepairSetSectionFailureEffect = 0x93AA90;   // thiscall(u+A20h)(a, b, byte) ret 0Ch
-constexpr u32 kRepairAddWater = 0x93A4F0, kRepairSetWater = 0x939FA0;    // thiscall(u+A20h)(f) ret 4
-constexpr u32 kRepairAddFire = 0x93A470, kRepairSetFire = 0x939F90;
-constexpr u32 kRepairSetHullEnabled = 0x939FD0, kRepairSetPriority = 0x64A270;   // thiscall(u+A20h)(x) ret 4
-constexpr u32 kRepairSettingsApply = 0x80DC10;        // thiscall(msg)(u) ret 4
-constexpr u32 kKamikazeDetonate = 0x819A20;           // thiscall(u)(ent, vec*) ret 8
-constexpr u32 kLeakAddAtPoint = 0x74F440;             // thiscall(u+10D4h)(f, vec*) ret 8
-constexpr u32 kLeakClearAll = 0x74E830;               // thiscall(u+10D4h)
-constexpr u32 kLeakLoadZones = 0x74E860;              // thiscall(u+10D4h)(n, p) ret 8
-constexpr u32 kAddHullTorque = 0x92BF30;              // thiscall(ctrl)(vec*) ret 4 (tail jmp C35330)
-constexpr u32 kNarrowToClass6 = 0x815010;             // thiscall(ent) -> eax
-constexpr u32 kHeadingToDirXZ = 0x7BA2E0;             // thiscall(vec3*)(f) ret 4
-constexpr u32 kBulletAcquire = 0x6EAFE0;              // ECX = holder*, EDX = class id -> eax = holder*
-constexpr u32 kHolderRelease = 0x4404F0;              // thiscall(holder*)
-constexpr u32 kBombSetVisible = 0x6E0B40;             // thiscall(bomb)(1) ret 4
+constexpr u32 kUnitHandleMessage = ::game::exe::fn::ship::handleMessage;          // thiscall(u)(msg) ret 4 (port above, called through the exe)
+constexpr u32 kBackfillHelmOrder = ::game::exe::fn::ships::BSP_UnitInstance_BackfillHelmOrder;          // thiscall(u)(msg) ret 4
+constexpr u32 kAddLaunchedChild = ::game::exe::fn::other::BSP_UnitInstance_AddLaunchedChild;           // thiscall(u)(ent) ret 4
+constexpr u32 kSetTorpedoStock = ::game::exe::fn::unitInstance::setTorpedoStock, kDetachPart = ::game::exe::fn::other::BSP_UnitInstance_DetachPart;   // thiscall(u)(x) ret 4
+constexpr u32 kOnBreakupMessage = ::game::exe::fn::unitInstance::onBreakupMessage, kOnDeathMessage = ::game::exe::fn::other::BSP_UnitInstance_OnDeathMessage;   // thiscall(u)
+constexpr u32 kRepairSetSectionFailureEffect = ::game::exe::fn::effects::RepairTask_SetSectionFailureEffect;   // thiscall(u+A20h)(a, b, byte) ret 0Ch
+constexpr u32 kRepairAddWater = ::game::exe::fn::ai::BSP_RepairTask_AddWaterSeconds, kRepairSetWater = ::game::exe::fn::ai::BSP_RepairTask_SetWaterSeconds;    // thiscall(u+A20h)(f) ret 4
+constexpr u32 kRepairAddFire = ::game::exe::fn::ai::BSP_RepairTask_AddFireSeconds, kRepairSetFire = ::game::exe::fn::ai::BSP_RepairTask_SetFireSeconds;
+constexpr u32 kRepairSetHullEnabled = ::game::exe::fn::ships::BSP_RepairTask_SetHullRepairEnabled, kRepairSetPriority = ::game::exe::fn::ai::BSP_RepairTask_SetRepairPriority;   // thiscall(u+A20h)(x) ret 4
+constexpr u32 kRepairSettingsApply = ::game::exe::fn::ships::BSP_ShipRepairSettingsMessage_ApplyToUnit;        // thiscall(msg)(u) ret 4
+constexpr u32 kKamikazeDetonate = ::game::exe::fn::other::BSP_UnitInstance_KamikazeDetonate;           // thiscall(u)(ent, vec*) ret 8
+constexpr u32 kLeakAddAtPoint = ::game::exe::fn::other::BSP_LeakManager_AddLeakAtPoint;             // thiscall(u+10D4h)(f, vec*) ret 8
+constexpr u32 kLeakClearAll = ::game::exe::fn::other::BSP_LeakManager_ClearAllZones;               // thiscall(u+10D4h)
+constexpr u32 kLeakLoadZones = ::game::exe::fn::other::BSP_LeakManager_LoadZoneArray;              // thiscall(u+10D4h)(n, p) ret 8
+constexpr u32 kAddHullTorque = ::game::exe::fn::camera_and_input::UnitController_AddHullTorque;              // thiscall(ctrl)(vec*) ret 4 (tail jmp C35330)
+constexpr u32 kNarrowToClass6 = ::game::exe::fn::camera_and_input::Entity_NarrowToClass6;             // thiscall(ent) -> eax
+constexpr u32 kHeadingToDirXZ = ::game::exe::fn::other::BSP_Math_HeadingToDirectionXZ;             // thiscall(vec3*)(f) ret 4
+constexpr u32 kBulletAcquire = ::game::exe::fn::shot::classOf;              // ECX = holder*, EDX = class id -> eax = holder*
+constexpr u32 kHolderRelease = ::game::exe::fn::other::fn_4404F0;              // thiscall(holder*)
+constexpr u32 kBombSetVisible = ::game::exe::fn::shot::setVisible;             // thiscall(bomb)(1) ret 4
 template <class R, class E> u32 unit_instance_handle_message_821e80(E& e, u32 s, u32 m) {
     switch (e.r8(m + 0x10)) {
     case 0x4B: call_i(e, kUnitHandleMessage, s, {m}); return 1;        // 821EEA
@@ -178,7 +178,7 @@ template <class R, class E> u32 unit_instance_handle_message_821e80(E& e, u32 s,
         call_v(e, kHolderRelease, slot, {});                            // 82232D
         if (bomb) {
             call_v(e, kBombSetVisible, bomb, {1});
-            call_v(e, vfn(e, bomb + 0x310, 0x34), bomb + 0x310, {0xF87574, 0xF87574});
+            call_v(e, vfn(e, bomb + 0x310, 0x34), bomb + 0x310, {::game::exe::var::nowhere, ::game::exe::var::nowhere});
             e.w32(bomb + 0x32C, e.r32(s + 0x180));
         }
         e.local_release(mark);

@@ -73,12 +73,12 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
             if (n) idx = (u32)(((i32)(e.r32(obj + 0x170) - gc) >> 4) - 1);
         }
         vchk(e, s, i, 3);
-        call_v(e, 0x710BB0, e.r32(e.r32(s + 4) + i * 8u), {idx});
+        call_v(e, ::game::exe::fn::models::BSP_ModelGroups_SelectVisibleGroup, e.r32(e.r32(s + 4) + i * 8u), {idx});
         erase_swap_last(e, s, i, 3);
     }
     // ---------------- bodies
     const u32 h = e.r32(e.r32(kGameSingleton) + 0x18);
-    const u32 gbits = e.r32(0xF876AC);
+    const u32 gbits = e.r32(::game::exe::var::stepSeconds);
     const u32 v = s + 0x10;
     const u32 mk = e.local_mark();
     const u32 m3 = e.local(48), m4 = e.local(64), vel = e.local(16), hnd = e.local(4), out = e.local(4),
@@ -96,8 +96,8 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
             e.wf(p, st<R>((R)e.rf(p) - dt));
         }
         const float q = st<R>((R)fbits(gbits) / (R)0.0500000007f);   // fdiv dword [0D0DE84]
-        call_v(e, 0xC43EA0, body, {m3, bitsf(q)});
-        call_v(e, 0xC33650, m3, {m4});
+        call_v(e, ::game::exe::fn::shared::fn_C43EA0, body, {m3, bitsf(q)});
+        call_v(e, ::game::exe::fn::other::Dyn_Transform_Expand3x4To4x4, m3, {m4});
         vchk(e, v, j, 5);
         u32 rec = e.r32(v + 4) + so;
         const R ry = (R)e.rf(rec + 0x14), rx = (R)e.rf(rec + 0x10), rz = (R)e.rf(rec + 0x18);
@@ -114,10 +114,10 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
         e.wf(m4 + 0x38, st<R>((R)e.rf(m4 + 0x38) - (R)p2));
         vchk(e, v, j, 5);
         const u32 n1 = e.r32(e.r32(v + 4) + so);
-        if (!(e.r8(n1 + 0x5C) & 2)) call_v(e, 0xB6DB70, n1, {});
+        if (!(e.r8(n1 + 0x5C) & 2)) call_v(e, ::game::exe::fn::node::refreshWorld, n1, {});
         vchk(e, v, j, 5);
         const u32 n2 = e.r32(e.r32(v + 4) + so);
-        if (!(e.r8(n2 + 0x5C) & 2)) call_v(e, 0xB6DB70, n2, {});
+        if (!(e.r8(n2 + 0x5C) & 2)) call_v(e, ::game::exe::fn::node::refreshWorld, n2, {});
         vchk(e, v, j, 5);
         vchk(e, v, j, 5);
         rec = e.r32(v + 4) + so;
@@ -126,8 +126,8 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
             const float w = st<R>(((R)e.rf(n2 + 0xF4) * x + (R)e.rf(n2 + 0x104) * y) + (R)e.rf(n2 + 0x114) * z);
             const float hh = st<R>((R)e.rf(n1 + 0x124) + (R)w);
             if (hh > 0.0f && 0.0f > fbits(t13)) {
-                call_v(e, 0xC31F40, body, {vel});
-                const u32 gs = call_i(e, 0x424C40, 0, {});
+                call_v(e, ::game::exe::fn::ship::velocity, body, {vel});
+                const u32 gs = call_i(e, ::game::exe::fn::settings::get, 0, {});
                 const float vy = e.rf(vel + 4);
                 i32 id;
                 bool go = true;
@@ -140,7 +140,7 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
                     id = 0;
                 }
                 if (go && id > -1) {
-                    e.call(0x870CD0, hnd, std::initializer_list<u32>{1}.begin(), 1, RET_EAX, (u32)id);
+                    e.call(::game::exe::fn::units::effectByName, hnd, std::initializer_list<u32>{1}.begin(), 1, RET_EAX, (u32)id);
                     const u32 parent = e.r32(e.r32(kGameSingleton) + 0x19EC);
                     e.w32(slot, 0);
                     const u32 hv = e.r32(hnd);
@@ -150,7 +150,7 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
                         if (h2) e.xinc(h2 + 4);
                     }
                     const u32 a4[4] = {e.r32(slot), vecl, 0, 0};
-                    e.call(0x8685E0, out, a4, 4, RET_EAX, parent);   // returns out (both exe return paths)
+                    e.call(::game::exe::fn::effect::startAtPlace, out, a4, 4, RET_EAX, parent);   // returns out (both exe return paths)
                     const u32 fx = e.r32(out);
                     const u32 o = e.r32(out);
                     if (o) {
@@ -176,8 +176,8 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
         if (!remove && -50.0 > (double)fbits(t13)) remove = true;
         if (remove) {
             vchk(e, v, j, 5);
-            call_v(e, 0xB6DFA0, e.r32(so + e.r32(v + 4)), {});
-            call_v(e, 0xC34F70, h, {body});
+            call_v(e, ::game::exe::fn::effects::endNode, e.r32(so + e.r32(v + 4)), {});
+            call_v(e, ::game::exe::fn::ship::releaseBody, h, {body});
             erase_swap_last(e, v, j, 5);
             continue;
         }
@@ -192,7 +192,7 @@ void dynamics_update_447b80(E& e, u32 s, u32 dtb) {
             const u32 r2 = e.r32(v + 4) + so;
             vchk(e, v, j, 5);
             const float fade = st<R>((R)e.rf(r2 + 4) / (R)5.0);
-            call_v(e, 0xB6DA70, e.r32(so + e.r32(v + 4)), {bitsf(fade), 0});
+            call_v(e, ::game::exe::fn::node::setVisibility, e.r32(so + e.r32(v + 4)), {bitsf(fade), 0});
         }
         ++j;
     }

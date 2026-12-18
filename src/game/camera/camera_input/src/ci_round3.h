@@ -43,7 +43,7 @@ template <class E> u32 MatPerspective_B642F0(E& e, u32 out, float fov, float asp
     e.wm(out, m); return out;
 }
 
-enum : u32 { kInvertOrthoScaled = 0x00B63B30 };
+enum : u32 { kInvertOrthoScaled = int(::game::exe::fn::cameraInput::inverseOfPose) };
 
 // 00B0DB00 thiscall(history, float time, node) ret 8: delayed view-projection (CameraHistory).
 //  history: +0 delay, +4 count (0..8), +8 + i*48h entries {world matrix 16 floats, +40h fov, +44h time}, +248h VP out, +288h last pos.
@@ -122,11 +122,11 @@ template <class E> void CameraHistoryUpdate_B0DB00(E& e, u32 h, float time, u32 
 
 // ---- 00982540 WarningManager_PumpInputChannel
 enum : u32 {
-    kStrResize = 0x0041DD40, kMemmove = 0x00BF7680, kChannelIndex = 0x00980150, kPoolGet = 0x00419CC0, kPoolReturn = 0x00BD1510,
-    kInputMgrGet = 0x004BEC00, kStrVecAppend = 0x00450540, kDwordVecAppend = 0x00697F40, kFloatVecInsert = 0x0045A120,
-    kSetIterNext = 0x00969B50, kMapIterNext = 0x00966960, kOpNew = 0x00BF681B, kVariantInt = 0x00884A00, kVariantNumber = 0x008849D0,
-    kVariantVecPush = 0x006EDF00, kVariantDtor = 0x00884AF0, kLuaCallNamedTS = 0x00887E50, kVariantVecResize = 0x006B88E0,
-    kCrtFree = 0x00BF6989, kOpDelete = 0x00BF65AC, kLuaHostHolder = 0x00E188A8, kStrInput = 0x00D1B894
+    kStrResize = ::game::exe::fn::other::BSP_NativeString_Resize, kMemmove = ::game::exe::fn::other::memcpy, kChannelIndex = ::game::exe::fn::mission::listenersOf, kPoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock,
+    kInputMgrGet = ::game::exe::fn::input::get, kStrVecAppend = ::game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, kDwordVecAppend = ::game::exe::fn::other::LIBSTL_CheckedDwordVector_Append_00697F40, kFloatVecInsert = ::game::exe::fn::other::STL_CheckedFloatVector_InsertOne_0045A120,
+    kSetIterNext = ::game::exe::fn::other::fn_969B50, kMapIterNext = ::game::exe::fn::other::fn_966960, kOpNew = ::game::exe::fn::crt::newMemory, kVariantInt = ::game::exe::fn::other::variant_construct_int_00884a00, kVariantNumber = ::game::exe::fn::mixed::variant_construct_number,
+    kVariantVecPush = ::game::exe::fn::luaVariantVector::pushBack, kVariantDtor = ::game::exe::fn::other::variant_destruct_00884af0, kLuaCallNamedTS = ::game::exe::fn::menu::callLua, kVariantVecResize = ::game::exe::fn::script::BSP_LuaVariantVector_Resize,
+    kCrtFree = ::game::exe::fn::crt::free, kOpDelete = ::game::exe::fn::ship::deleteSlot, kLuaHostHolder = ::game::exe::var::theGame, kStrInput = int(::game::exe::var::text::input)
 };
 // 00982540 thiscall(warningMgr) ret 0: channel "input" ([this+F8h] ChannelIndex) is a map name -> {+4 name string, +10h set<action idx>}.
 //  For every action idx with InputManager action (+28h) set and (+20h) clear: collect (name, idx, action +24h value).
@@ -207,7 +207,7 @@ template <class E> u32 BitIterAdvance_48D3B0(E& e, u32 it, u32 n) {
     if (i32(n) < 0 && off < 0u - n) {
         const u32 a = off + n;
         const u32 back = ((0xFFFFFFFFu - a) >> 5) * 4;
-        e.w32(it + 4, e.r32(it + 4) + (0xFFFFFFFCu - back)); e.w32(it + 8, a & 31);
+        e.w32(it + 4, e.r32(it + 4) + (uint32_t(-4) - back)); e.w32(it + 8, a & 31);
     } else {
         const u32 a = off + n;
         e.w32(it + 4, e.r32(it + 4) + (a >> 5) * 4); e.w32(it + 8, a & 31);
@@ -215,8 +215,8 @@ template <class E> u32 BitIterAdvance_48D3B0(E& e, u32 it, u32 n) {
     return it;
 }
 enum : u32 {
-    kDeviceMapIndex = 0x0055C110, kDescMapIndex = 0x006A45C0, kBitMapIndex = 0x006A4CA0, kBitRefAt = 0x0048F930,
-    kDwordVecPush = 0x00442190, kStrConcat = 0x004261A0, kStrConflictClose = 0x00CF81D8, kStrConflictOpen = 0x00CF81D0
+    kDeviceMapIndex = ::game::exe::fn::inputSettings::ofDevice, kDescMapIndex = ::game::exe::fn::script::STL_DescriptorVectorMap_Index_N28_006A45C0, kBitMapIndex = ::game::exe::fn::other::STL_BitVectorMap_Index_N2C_006A4CA0, kBitRefAt = ::game::exe::fn::shared::fn_48F930,
+    kDwordVecPush = ::game::exe::fn::other::fn_442190, kStrConcat = ::game::exe::fn::other::BSP_NativeString_Concat, kStrConflictClose = ::game::exe::var::rdata::rdata_CF81D8, kStrConflictOpen = int(::game::exe::var::rdata::rdata_CF81D0)
 };
 // 006AAC50 thiscall(settings, devKey*, inKey*, descIdx, outMsg*) ret 10h -> al: 1 when the binding (dev, in) descriptor descIdx
 //  conflicts with another binding of the same action group (or settings +50h set). Steps (exe order):
@@ -323,8 +323,8 @@ template <class E> u32 InputSettingsFindBindingConflict_6AAC50(E& e, u32 st, u32
 
 // ---- ControlBindingScreen (UI). Gui calls stay exe calls (widgets, listbox, scroller).
 enum : u32 {
-    kGuiResolvedPos = 0x00AA6750, kGuiGetSize = 0x00AA6740, kListItem = 0x00A9BE00, kListGetSel = 0x00A9C920, kListFirstItem = 0x00425E50,
-    kScrollTowardStart = 0x00683680, kScrollTowardEnd = 0x00683700, kListSelectSilent = 0x00A9C8F0, kCbsRefreshSelected = 0x0055C3B0
+    kGuiResolvedPos = ::game::exe::fn::widget::place, kGuiGetSize = ::game::exe::fn::hud::BSP_GuiWidget_GetSize, kListItem = ::game::exe::fn::other::STL_inst_00a9be00, kListGetSel = ::game::exe::fn::listbox::selectedRow, kListFirstItem = ::game::exe::fn::other::STL_inst_00425e50,
+    kScrollTowardStart = ::game::exe::fn::hud::BSP_GuiScroller_ScrollTowardStart, kScrollTowardEnd = ::game::exe::fn::hud::BSP_GuiScroller_ScrollTowardEnd, kListSelectSilent = ::game::exe::fn::hud::BSP_GuiListbox_SelectIndexSilently, kCbsRefreshSelected = int(::game::exe::fn::camera::BSP_ControlBindingScreen_RefreshSelectedBinding)
 };
 // 0055CEC0 thiscall(screen, bool keepSelection) ret 4 -> al. Listbox [+20h] (count +104h), clip widget [+218h].
 //  Top-left = resolved pos - size * anchor(+18h/+1Ch). Item i visible when top_i > clip top and clip top + clip h > top_i + h_i;
@@ -402,8 +402,8 @@ template <class E> u32 Cross_4F9B30(E& e, u32 out, u32 pa, u32 pb) {
 // 0042CF10 stdcall(x) ret 4 -> st0: x > 1 -> [CE3C64] (pi/2), -1 > x -> [CE3CCC] (-pi/2); else
 //  2 * atan(x / (sqrt(1 - x*x) + 1)) with float roundings after x*x, 1 - xx, sqrt, the division, atan and the doubling.
 template <class E> float AsinClamped_42CF10(E& e, float x) {
-    if (x > 1.0f) return e.rf(0x00CE3C64);
-    if (-1.0f > x) return e.rf(0x00CE3CCC);
+    if (x > 1.0f) return e.rf(int(::game::exe::var::rdata::rdata_CE3C64));
+    if (-1.0f > x) return e.rf(int(::game::exe::var::rdata::rdata_CE3CCC));
     const float xx = x * x, s = 1.0f - xx, r = float(std::sqrt(double(s)));
     const float q = float(double(x) / Reg()(double(r) + 1.0));
     const float t = float(std::atan(double(q)));
@@ -420,7 +420,7 @@ template <class E> void ExtractAngles_42D2E0(E& e, u32 m, u32 pitch, u32 yaw, u3
     const float p = -AsinClamped_42CF10(e, e.rf(r2 + 4));
     e.wf(pitch, p);
     const float c = float(std::cos(double(p)));
-    if (double(std::fabs(c)) > rd(e, 0x00D7A268)) {
+    if (double(std::fabs(c)) > rd(e, int(::game::exe::var::rdata::rdata_D7A268))) {
         const float a = float(double(e.rf(r0 + 4)) / c), b = float(double(e.rf(r1 + 4)) / c);
         e.wf(roll, float(std::atan2(double(a), double(b))));
         const float u = float(double(e.rf(r2)) / c), w = float(double(e.rf(r2 + 8)) / c);
@@ -444,7 +444,7 @@ template <class E> void OrthonormalizeBasisRows_85DC80(E& e, u32 m) {
     const Reg rg;
     const float d = float(rg(rg(rg(double(u.y) * f.y) + rg(double(u.x) * f.x)) + rg(double(u.z) * f.z)));
     auto copyBack = [&](u32 dst, u32 src) { for (u32 o = 0; o < 12; o += 4) e.w32(dst + o, k::FldCopy(e.r32(src + o))); };
-    if (double(std::fabs(d)) > rd(e, 0x00D0D0A0)) {
+    if (double(std::fabs(d)) > rd(e, int(::game::exe::var::rdata::rdata_D0D0A0))) {
         const V3 r = e.rv(m);
         const float d2 = float((double(f.y) * r.y + double(f.x) * r.x) + double(f.z) * r.z);
         e.wv(m, {r.x - f.x * d2, r.y - f.y * d2, r.z - d2 * f.z});
@@ -463,7 +463,7 @@ template <class E> void OrthonormalizeBasisRows_85DC80(E& e, u32 m) {
     e.release(mk);
 }
 
-enum : u32 { kEntityRefreshWorld = 0x00414DB0, kCameraRefToWorld = 0x00793F10 };
+enum : u32 { kEntityRefreshWorld = ::game::exe::fn::entity::refreshWorld, kCameraRefToWorld = int(::game::exe::fn::camera::BSP_CameraRef_TransformToWorld) };
 // 0042DCD0 thiscall(mover, float rateScale, bool addTargetYaw) ret 8 -> al: CameraMover focus on a target.
 //  No target object (+3ACh) or +3D4h <= 0, or "follow entity" (+3D8h) without entity (+3C4h; then +3D4h = -1, +3D8h = 0):
 //  offsets +3E0h/+3E4h = 0 -> 0. Else T = entity world pos (+FCh) or +3C8h; D = T - mover pos; yaw = WrapSub(atan2(D.z, D.x), pi/2)
@@ -487,7 +487,7 @@ template <class E> u32 MoverUpdateFocus_42DCD0(E& e, u32 m, float scale, u32 add
     const u32 D = e.local(16), N = e.local(16), op = e.local(4), oy = e.local(4), orl = e.local(4);
     const V3 d = {T.x - e.rf(m + 0xFC), T.y - e.rf(m + 0x100), T.z - e.rf(m + 0x104)};
     e.wv(D, d);
-    float yaw = k::WrapSub(float(std::atan2(double(d.z), double(d.x))), e.rf(0x00CE3C64));
+    float yaw = k::WrapSub(float(std::atan2(double(d.z), double(d.x))), e.rf(int(::game::exe::var::rdata::rdata_CE3C64)));
     if (u8(addYaw)) {
         if (const u32 t = e.r32(m + 0x3AC)) {
             if (!e.r8(t + 0xC8)) e.call(kEntityRefreshWorld, t);
@@ -542,7 +542,7 @@ template <class E> void CameraPathRecordOnEntityReleased_796F40(E& e, u32 r, u32
     e.release(mk);
 }
 
-enum : u32 { kScrollerSetAutoScroll = 0x00683300, kScrollerEndThumbDrag = 0x00683320 };
+enum : u32 { kScrollerSetAutoScroll = ::game::exe::fn::hud::BSP_GuiScroller_SetAutoScroll, kScrollerEndThumbDrag = int(::game::exe::fn::hud::BSP_GuiScroller_EndThumbDrag) };
 // 005539E0 thiscall(screen, widget) ret 4: widget released. Screen state +15Ch == 3 -> nothing. Widget type (vt +5Ch, asked again
 //  before every test as the exe does): 10h / 2 -> nothing; 3 -> vt +4Ch(+D4h ? 0.5 : 1.0); else scroller (+194h): widgets +1F8h /
 //  +1F4h -> SetAutoScroll(0, 0.0, 0), +200h -> EndThumbDrag; type 6 -> vt +88h(+D4h != 0, 0, 1.0); type 12h -> vt +84h(+D4h != 0).
@@ -550,14 +550,14 @@ template <class E> void CbsOnWidgetReleased_5539E0(E& e, u32 s, u32 w) {
     if (e.r32(s + 0x15C) == 3) return;
     if (e.v(w, 0x5C) == 0x10) return;
     if (e.v(w, 0x5C) == 2) return;
-    if (e.v(w, 0x5C) == 3) { e.v(w, 0x4C, {e.r32(e.r8(w + 0xD4) ? 0x00CE3800 : 0x00D7A24C)}); return; }
+    if (e.v(w, 0x5C) == 3) { e.v(w, 0x4C, {e.r32(e.r8(w + 0xD4) ? int(::game::exe::var::rdata::rdata_CE3800) : int(::game::exe::var::rdata::rdata_D7A24C))}); return; }
     if (w == e.r32(s + 0x1F8) || w == e.r32(s + 0x1F4)) e.call(kScrollerSetAutoScroll, s + 0x194, {0, bf(0.0f), 0});
     else if (w == e.r32(s + 0x200)) e.call(kScrollerEndThumbDrag, s + 0x194);
     if (e.v(w, 0x5C) == 6) { e.v(w, 0x88, {u32(e.r8(w + 0xD4) != 0), 0, bf(1.0f)}); return; }
     if (e.v(w, 0x5C) == 0x12) e.v(w, 0x84, {u32(e.r8(w + 0xD4) != 0)});
 }
-enum : u32 { kGuiPointerMgr = 0x00F8BBF4, kStrAssign = 0x0041E870, kStrConcatInt = 0x004263B0, kGuiFindChild = 0x00AA7E00,
-             kGuiContainsPointer = 0x00AA6A40, kStrIconSuffix = 0x00CED1BC, kStrSlider0 = 0x00CF39E0 };
+enum : u32 { kGuiPointerMgr = ::game::exe::var::inputDevices, kStrAssign = ::game::exe::fn::other::BSP_NativeString_Assign, kStrConcatInt = ::game::exe::fn::other::BSP_NativeString_ConcatInt, kGuiFindChild = ::game::exe::fn::widget::findChild,
+             kGuiContainsPointer = ::game::exe::fn::menu::pointerIsOver, kStrIconSuffix = ::game::exe::var::text::Icon, kStrSlider0 = int(::game::exe::var::text::slider0) };
 // 005F2290 thiscall(row) -> eax: slider row hit test. Pointer = first entry of vector [F8BBF4]+90h (none -> 0); row type
 //  (vt +5Ch) must be 2 and pointer vt +20h(0) true. Child i = "slider0" + i + "_Icon" (i = 1..9) under the pointer
 //  (FindChildByName(name, 1), ContainsPointer); state = child vt +94h (16 bit): 0 -> i != 1; 1 -> (i != 9 ? -1 : 0);
@@ -590,16 +590,16 @@ template <class E> u32 CbsSliderValueFromRow_5F2290(E& e, u32 row) {
     return i == 9;
 }
 
-enum : u32 { kGuiMgrGetOrCreate = 0x004C12B0, kGuiRemoveDestroyPage = 0x00AA31F0, kFrontEndScreenDestruct = 0x004F71A0 };
+enum : u32 { kGuiMgrGetOrCreate = ::game::exe::fn::gui::managerOf, kGuiRemoveDestroyPage = ::game::exe::fn::gui::removePage, kFrontEndScreenDestruct = int(::game::exe::fn::weaponGroups::endScreen) };
 // 00555820 thiscall(screen) ret 0: destructor. vtables (CEE524 / CEE510 / CEE4F0), GUI pages +14h and +18h removed and destroyed,
 //  strings +184h and +3Ch freed (pool blocks len+1), +8 vtable CEB0FC, then FrontEndScreen destructor.
 template <class E> void CbsDestruct_555820(E& e, u32 s) {
-    e.w32(s, 0x00CEE524); e.w32(s + 8, 0x00CEE510); e.w32(s + 0xC, 0x00CEE4F0);
+    e.w32(s, int(::game::exe::var::rdata::rdata_CEE524)); e.w32(s + 8, int(::game::exe::var::rdata::rdata_CEE510)); e.w32(s + 0xC, int(::game::exe::var::rdata::rdata_CEE4F0));
     e.call(kGuiRemoveDestroyPage, e.call(kGuiMgrGetOrCreate, s), {e.r32(s + 0x14)});
     e.call(kGuiRemoveDestroyPage, e.call(kGuiMgrGetOrCreate, 0), {e.r32(s + 0x18)});
     for (u32 o : {0x184u, 0x3Cu})
         if (const u32 p = e.r32(s + o + 4)) { const u32 pool = e.call(kPoolGet, 0); e.call(kPoolReturn, pool, {p, e.r32(s + o) + 1, 1}); }
-    e.w32(s + 8, 0x00CEB0FC);
+    e.w32(s + 8, int(::game::exe::vtable::ListListener));
     e.call(kFrontEndScreenDestruct, s);
 }
 
@@ -639,12 +639,12 @@ template <class E> void SubCamPlaceSurfaced_433800(E& e, u32 c, u32 unused) {
     (void)unused;
     const u32 ship = e.r32(c + 0x3AC), prof = e.r32(ship + 0x538);
     auto fresh = [&](u32 x) { if (!e.r8(x + 0xC8)) e.call(kEntityRefreshWorld, x); return x; };
-    u32 pp = 0x00F87574;
+    u32 pp = ::game::exe::var::nowhere;
     if (ship) { fresh(ship); pp = ship + 0xFC; }
     float px = e.rf(pp), pz = e.rf(pp + 8);
     u32 s = fresh(e.r32(c + 0x3AC));
     const float k1 = float(double(e.rf(s + 0xF0)) * e.rf(prof + 0xA0));
-    const float k2 = float(double(k1) * rd(e, 0x00CE3DC8));
+    const float k2 = float(double(k1) * rd(e, int(::game::exe::var::rdata::rdata_CE3DC8)));
     s = fresh(e.r32(c + 0x3AC));
     const float t0 = float(double(e.rf(s + 0x100)) - k2);
     float py = float(double(t0) + e.rf(prof + 0x538));
@@ -675,11 +675,11 @@ template <class E> void SubCamPlaceSubmerged_433CB0(E& e, u32 c, u32 unused, u32
     (void)unused;
     const u32 ship = e.r32(c + 0x3AC), prof = e.r32(ship + 0x538);
     auto fresh = [&](u32 x) { if (!e.r8(x + 0xC8)) e.call(kEntityRefreshWorld, x); return x; };
-    u32 pp = 0x00F87574;
+    u32 pp = ::game::exe::var::nowhere;
     if (ship) { fresh(ship); pp = ship + 0xFC; }
     float px = e.rf(pp), py = e.rf(pp + 4), pz = e.rf(pp + 8);
     u32 s = fresh(e.r32(c + 0x3AC));
-    const float q = float(double(e.rf(s + 0x100)) / rd(e, 0x00CE3938));
+    const float q = float(double(e.rf(s + 0x100)) / rd(e, int(::game::exe::var::rdata::rdata_CE3938)));
     const float pitch = e.rf(c + 0x388);
     const float p = pitch > q ? pitch : q;
     if (u8(storePitch)) e.wf(c + 0x388, p);
@@ -708,8 +708,8 @@ template <class E> void SubCamPlaceSubmerged_433CB0(E& e, u32 c, u32 unused, u32
 
 // ---- InputActionDeadlineMap (global std::map at E18A7Ch: head E18A80h, size E18A84h). In native64 this is a plain static map;
 // the ports keep the exe's order for the hybrid hook.
-enum : u32 { kDeadlineMap = 0x00E18A7C, kTreeAllocBlank = 0x004C27A0, kTreeEraseRange = 0x004D2000, kCrtAtexit = 0x00BF6FF5,
-             kDeadlineMapDestroy = 0x00CD9EC0 };
+enum : u32 { kDeadlineMap = ::game::exe::var::data::nextRepeatTimes, kTreeAllocBlank = ::game::exe::fn::other::STL_GameTree_AllocateBlank_004c27a0, kTreeEraseRange = ::game::exe::fn::other::STL_GameTree_EraseRange_N18_004D2000, kCrtAtexit = ::game::exe::fn::scene::atEnd,
+             kDeadlineMapDestroy = int(::game::exe::fn::camera::BSP_InputActionDeadlineMap_StaticDestroy) };
 // 00CC9E30 static initializer -> eax (atexit result): head = AllocateBlank(map), head isnil (+15h) = 1, left/parent/right = head,
 //  size = 0, atexit(00CD9EC0).
 template <class E> u32 DeadlineMapStaticInit_CC9E30(E& e) {

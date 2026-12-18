@@ -164,7 +164,7 @@ void Sky::step(SceneNode* camera, float seconds) {
     Vec3 &right = axes[1], &up = axes[2];
     up = unit(cross(cross(front, up), front));
     right = unit(cross(front, up));
-    if (!(length(up) >= 0.5f)) { up = {0, 1, 0}; right = {1, 0, 0}; }      // it looks straight up or down
+    if (0.5f > length(up)) { up = {0, 1, 0}; right = {1, 0, 0}; }      // it looks straight up or down (a not-a-number length keeps the unit vectors, as the exe's jbe)
     unknown5C = 1.0f;
     unknown90 = 0;
     for (const Ref<Cloud>& cloud : clouds) cloud->step(camera, seconds);

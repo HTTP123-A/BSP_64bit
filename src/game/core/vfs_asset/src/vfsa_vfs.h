@@ -6,7 +6,7 @@
 
 namespace vfsa {
 
-constexpr u32 kAdvanceMountIt = 0xBD97E0, kNormalize = 0xBEE690, kVisitMounts = 0xBDD0A0;
+constexpr u32 kAdvanceMountIt = ::game::exe::fn::files::BSP_VFS_AdvanceMountIterator, kNormalize = ::game::exe::fn::effects::normalizePath, kVisitMounts = ::game::exe::fn::files::BSP_VFS_VisitMatchingMounts;
 
 // 00BD97E0 BSP_VFS_AdvanceMountIterator (map iterator ++). it = {container*, node*}. plain ret.
 template <class E>
@@ -85,11 +85,11 @@ u32 vfs_exists_cb_bd90d0(E& e, u32 s, u32 mount, u32 name) {
 // [this+4] = provider vt+8(name, mode [this+8]); if found [this+0Ch] = [mount+0Ch] (AL takes that byte).
 template <class E>
 u32 vfs_open_cb_bda690(E& e, u32 s, u32 mount, u32 name) {
-    const u32 g = e.r32(0x109CEEC);
+    const u32 g = e.r32(::game::exe::var::mission::fileSystem);
     if (e.r8(g + 0x20) && e.r8(mount + 0xC) && !(e.r8(s + 8) & 1)) {
         u32 p = e.r32(name + 4);
-        if (!p) p = 0x109CEF0;
-        call_v(e, kLogPrintf, s, {0xD683BC, p});
+        if (!p) p = ::game::exe::var::data::data_109CEF0;
+        call_v(e, kLogPrintf, s, {::game::exe::var::text::ERROR_Missing_file_from_pak_files_s, p});
     }
     const u32 prov = e.r32(mount + 8);
     u32 r = call_i(e, vfn(e, prov, 8), prov, {name, e.r32(s + 8)});
@@ -153,8 +153,8 @@ u32 vfs_resolve_existing_bdf4c0(E& e, u32 s, u32 name) {
     e.w32(C, 0);
     e.w32(C + 4, 0);
     str_copy(e, C, name);
-    const u32 bl = call_i(e, 0xBDDC80, s, {name}) & 0xFFu;
-    if (bl) call_v(e, 0xBDEB40, s, {C, name});
+    const u32 bl = call_i(e, ::game::exe::fn::files::BSP_VFS_ResolveOrderedCandidates, s, {name}) & 0xFFu;
+    if (bl) call_v(e, ::game::exe::fn::files::BSP_VFS_BuildSuccessfulSearchDiagnostic, s, {C, name});
     str_free(e, C);
     return bl;
 }
@@ -166,11 +166,11 @@ u32 vfs_exists_bdd440(E& e, u32 s, u32 name) {
     e.w32(C + 4, 0);
     str_copy(e, C, name);
     call_v(e, kNormalize, C, {});
-    e.w32(V, 0xD68398);
+    e.w32(V, ::game::exe::var::rdata::rdata_D68398);
     e.w8(V + 4, 0);
     call_v(e, kVisitMounts, s, {C, V});
     const u32 bl = e.r8(V + 4);
-    e.w32(V, 0xD68380);
+    e.w32(V, ::game::exe::var::rdata::rdata_D68380);
     str_free(e, C);
     return bl;
 }
@@ -179,7 +179,7 @@ u32 vfs_exists_bdd440(E& e, u32 s, u32 name) {
 template <class E>
 u32 vfs_resolve_bdd6e0(E& e, u32 s, u32 name, u32 out) {
     const u32 C = e.local(8), V = e.local(0x14);
-    e.w32(V, 0xD683F4);
+    e.w32(V, ::game::exe::var::rdata::rdata_D683F4);
     e.w8(V + 4, 0);
     e.w32(V + 8, 0);
     e.w32(V + 0xC, 0);
@@ -195,7 +195,7 @@ u32 vfs_resolve_bdd6e0(E& e, u32 s, u32 name, u32 out) {
         if (e.r32(V + 8) != 0) crt_memcpy(e, e.r32(out + 4), e.r32(V + 0xC), e.r32(out));
     }
     str_free(e, C);
-    call_v(e, 0xBDB680, V, {});
+    call_v(e, ::game::exe::fn::files::BSP_VfsDeviceRouteVisitor_Destroy, V, {});
     return found ? 1u : 0u;
 }
 // 00BDF310 BSP_VFS_OpenResource(name, mode) ret 8 -> EAX stream (0 = not found). Visitor {vt D6838C, result, mode,
@@ -208,8 +208,8 @@ u32 vfs_open_bdf310(E& e, u32 s, u32 name, u32 mode) {
     e.w32(C + 4, 0);
     str_copy(e, C, name);
     call_v(e, kNormalize, C, {});
-    call_v(e, 0xBDCA80, s, {C});
-    e.w32(V, 0xD6838C);
+    call_v(e, ::game::exe::fn::scene::VFS_ApplyFirstAlias, s, {C});
+    e.w32(V, ::game::exe::var::rdata::rdata_D6838C);
     e.w32(V + 4, 0);
     e.w32(V + 8, mode);
     call_v(e, kVisitMounts, s, {C, V});
@@ -217,20 +217,20 @@ u32 vfs_open_bdf310(E& e, u32 s, u32 name, u32 mode) {
     if (res == 0) {
         if (!(mode & 1)) {
             u32 p = e.r32(name + 4);
-            if (!p) p = 0x109CEF0;
-            call_v(e, kLogPrintf, s, {0xD68504, p});
-            const u32 g = e.r32(0x109CEEC);
+            if (!p) p = ::game::exe::var::data::data_109CEF0;
+            call_v(e, kLogPrintf, s, {::game::exe::var::text::ERROR_Failed_to_open_s, p});
+            const u32 g = e.r32(::game::exe::var::mission::fileSystem);
             call_v(e, e.r32(g + 0x90), g, {});
         }
     } else if (mode & 1) {
         e.w32(s + 0x24, e.r32(s + 0x24) + 1);
     } else {
-        call_v(e, 0xBDE9C0, e.r32(0x109CEEC), {C, res, e.r32(V + 0xC)});
+        call_v(e, ::game::exe::fn::files::BSP_VFS_LogOpenedResource, e.r32(::game::exe::var::mission::fileSystem), {C, res, e.r32(V + 0xC)});
         e.w32(s + 0x28, e.r32(s + 0x28) + 1);
         const u32 sz = call_i(e, vfn(e, res, 0x2C), res, {0});
         e.w32(s + 0x2C, e.r32(s + 0x2C) + sz);
     }
-    e.w32(V, 0xD68380);
+    e.w32(V, ::game::exe::var::rdata::rdata_D68380);
     str_free(e, C);
     return res;
 }

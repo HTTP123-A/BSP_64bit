@@ -9,12 +9,12 @@
 namespace slod {
 
 // ---------------------------------------------------------------- children that stay in the exe (e.call)
-constexpr u32 kTransformRefreshWorld = 0xB6DB70;   // BSP_Transform_RefreshWorldMatrix (thiscall, no arg)
-constexpr u32 kCamGetViewProj = 0xB70490;          // BSP_Camera_GetViewProjectionMatrix (thiscall) -> eax
-constexpr u32 kCamGetView = 0xB6FCB0;              // BSP_Camera_GetViewMatrix
-constexpr u32 kSphereTransformAffine = 0x7C1180;   // thiscall(sphere in) (out, mat) -> eax
-constexpr u32 kTanX87 = 0x412E20;                  // BSP_Math_TangentX87Float stdcall(float) -> ST0 (fsincos, kept in exe)
-constexpr u32 kClassifySphere = 0xB71530;          // BSP_NativeCamera_ClassifySphere thiscall(cam)(sphere*) -> eax
+constexpr u32 kTransformRefreshWorld = ::game::exe::fn::node::refreshWorld;   // BSP_Transform_RefreshWorldMatrix (thiscall, no arg)
+constexpr u32 kCamGetViewProj = ::game::exe::fn::planes::viewOfCamera;          // BSP_Camera_GetViewProjectionMatrix (thiscall) -> eax
+constexpr u32 kCamGetView = ::game::exe::fn::cameraInput::viewOfCamera;              // BSP_Camera_GetViewMatrix
+constexpr u32 kSphereTransformAffine = ::game::exe::fn::planes::sphereInView;   // thiscall(sphere in) (out, mat) -> eax
+constexpr u32 kTanX87 = ::game::exe::fn::other::BSP_Math_TangentX87Float;                  // BSP_Math_TangentX87Float stdcall(float) -> ST0 (fsincos, kept in exe)
+constexpr u32 kClassifySphere = ::game::exe::fn::effects::isInView;          // BSP_NativeCamera_ClassifySphere thiscall(cam)(sphere*) -> eax
 constexpr u32 kSphereOutside = 0xAAA;              // ClassifySphere "outside" code (0xAF3FC5, 0xAF0D0B)
 
 // ---------------------------------------------------------------- SHARED with native64 (no second copy)
@@ -239,14 +239,14 @@ u32 particle_sphere_visible_af3f80(E& e, u32 ps, u32 cx, u32 cy, u32 cz, u32 cam
 
 // ---------------------------------------------------------------- 00AF0C50 BSP_FoliageGroups_BuildVisibleSet
 // thiscall(groups) (cam, cam2) ret 8. Three passes over the model pointer array [groups+4] (count [groups+8]).
-constexpr u32 kPointersResize = 0xAF0900;      // BSP_ParticleManagerPointers_Resize thiscall(this+10h)(0)
-constexpr u32 kDebugRenderFlags = 0x51F520;    // BSP_DebugRenderFlags_GetSingleton -> eax
-constexpr u32 kRendererObj = 0xF8D394;         // [renderer] (vtable slot C8h = debug sphere draw)
-constexpr u32 kGetGeometry = 0xB74640;         // BSP_GeneratedModel_GetGeometry thiscall(lod), ret 4
-constexpr u32 kMeshGetElement = 0xB732C0;      // BSP_MeshObject_GetElement thiscall(index), ret 4 (L 13/12: the exe pushes both arguments before the first call)
-constexpr u32 kFrameJobPool = 0x4C1130;        // BSP_FrameJobPool_GetSingleton -> eax
-constexpr u32 kGraphicsSingleton = 0xAF0990;   // BSP_GraphicsSingleton_00f8c278_Get -> eax
-constexpr u32 kBuildFrameGeometry = 0xAF63A0;  // BSP_NativeParticleModel_BuildFrameGeometry thiscall(model)(cam)
+constexpr u32 kPointersResize = ::game::exe::fn::effects::BSP_ParticleManagerPointers_Resize;      // BSP_ParticleManagerPointers_Resize thiscall(this+10h)(0)
+constexpr u32 kDebugRenderFlags = ::game::exe::fn::hotScene::makeDebugOptions;    // BSP_DebugRenderFlags_GetSingleton -> eax
+constexpr u32 kRendererObj = ::game::exe::var::mission::renderer;         // [renderer] (vtable slot C8h = debug sphere draw)
+constexpr u32 kGetGeometry = ::game::exe::fn::effects::geometry;         // BSP_GeneratedModel_GetGeometry thiscall(lod), ret 4
+constexpr u32 kMeshGetElement = ::game::exe::fn::effects::part;      // BSP_MeshObject_GetElement thiscall(index), ret 4 (L 13/12: the exe pushes both arguments before the first call)
+constexpr u32 kFrameJobPool = ::game::exe::fn::app::BSP_FrameJobPool_GetSingleton;        // BSP_FrameJobPool_GetSingleton -> eax
+constexpr u32 kGraphicsSingleton = ::game::exe::fn::app::BSP_GraphicsSingleton_00f8c278_Get;   // BSP_GraphicsSingleton_00f8c278_Get -> eax
+constexpr u32 kBuildFrameGeometry = ::game::exe::fn::models::BSP_NativeParticleModel_BuildFrameGeometry;  // BSP_NativeParticleModel_BuildFrameGeometry thiscall(model)(cam)
 template <class E>
 void foliage_build_visible_af0c50(E& e, u32 g, u32 cam, u32 cam2) {
     e.w32(g + 0x20, e.r32(g + 0x20) + 1);                                    // AF0C5D

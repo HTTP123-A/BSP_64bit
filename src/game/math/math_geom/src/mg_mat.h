@@ -116,7 +116,7 @@ template <class R, class E> inline u32 sphere_xform_7c1180(E& e, u32 sph, u32 ou
 // ENV remains: the whole body is the exe child 0042D2E0 BSP_Matrix_ExtractNormalizedBasisAngles (ecx = M, edx = out,
 // [4] = out+4, [8] = out+8; ret 8), no arithmetic of its own
 template <class E> inline u32 angle_vector_6e47a0(E& e, u32 M, u32 out) {
-    cv(e, 0x42D2E0, M, {out + 4, out + 8}, out);
+    cv(e, ::game::exe::fn::matrix::extractNormalizedBasisAngles, M, {out + 4, out + 8}, out);
     return out;
 }
 
@@ -143,7 +143,7 @@ template <class R, class E> inline u32 rotate_about_point_952340(E& e, u32 out, 
     const u32 mk = e.local_mark();
     const u32 d = e.local(12);
     stv3(e, d, mgf::offset_from_pivot<R>(ldv3(e, p), ldv3(e, pv)));
-    cv(e, 0x85C3F0, d, {axis, xcopy(ang)}, d);
+    cv(e, ::game::exe::fn::turningGun::turnVector, d, {axis, xcopy(ang)}, d);
     const mgf::Vec3f rotated = ldv3(e, d);
     e.local_release(mk);
     stv3(e, out, mgf::add_to_pivot<R>(ldv3(e, pv), rotated));   // pivot read after the child call, like the exe

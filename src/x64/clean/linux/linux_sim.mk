@@ -36,7 +36,7 @@ sim_static: $(O) o/k3_exe.o o/host_assets.o o/host_mmod.o o/host_hull.o $(LUA)/l
 o/host_assets.o: clean/linux/assets.cpp clean/linux/assets.h
 	@mkdir -p o
 	g++ -std=c++20 -O2 -g1 -I$(LUA) -c $< -o $@
-# the model reader of the tree (vendor/bsp_src/src/modules/mmod, plain C++17) and the hull lines on it: host side, no guest memory
+# the model reader of the tree (src/game/mmod, plain C++17) and the hull lines on it: host side, no guest memory
 o/host_mmod.o: mmod/mmod.cpp mmod/mmod.h
 	@mkdir -p o
 	g++ -std=c++20 -O2 -g1 -Immod -c $< -o $@

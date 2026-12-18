@@ -15,35 +15,35 @@
 namespace mr {
 
 // ------------------------------------------------------------------ exe addresses (strings read with capstone/PE)
-constexpr u32 MSG_S_EMPTY = 0xCE3A0C;      // ""
-constexpr u32 MSG_S_TEXT = 0xCF1010;       // "text"
-constexpr u32 MSG_S_SUBTITLES = 0xCFD348;  // "subtitles"
-constexpr u32 MSG_S_VOICE = 0xCFD340;      // "voice"
-constexpr u32 MSG_S_TUTORIALS = 0xCFD334;  // "tutorials"
-constexpr u32 MSG_S_SLASH = 0xCE7898;      // "/"
-constexpr u32 MSG_S_ACTOR = 0xCFD32C;      // "actor"
-constexpr u32 MSG_S_LANGUAGE = 0xCFD320;   // "LANGUAGE"
-constexpr u32 MSG_S_FSB = 0xCFD318;        // ".fsb"
-constexpr u32 MSG_S_STREAMED = 0xCFD2F4;   // "sound/messages/streamed_dialogs/"
-constexpr u32 MSG_S_D358 = 0xCFD358;       // ResolveNamed suffix
-constexpr u32 MSG_S_D354 = 0xCFD354;       // ResolveNamed prefix
-constexpr u32 MSG_VOICE_DIRS = 0xE08FCC;   // const char*[4] "sound/messages/LANGUAGE/..."
-constexpr u32 MSG_FILESYS = 0x109CEEC;     // file system* (vt+8 VoiceFileExists(NativeString*), vt+C StreamExists)
-constexpr u32 MSG_SOUNDCACHE = 0xF8BBE8;   // SoundSampleCache*
-constexpr u32 MSG_SETTINGS = 0xF88980;     // GameSettings (ecx of 8D57A0)
-constexpr u32 MSG_IAT_INC = 0xCE221C;      // [IAT] InterlockedIncrement (stdcall)
-constexpr u32 MSG_IAT_DEC = 0xCE2220;      // [IAT] InterlockedDecrement (stdcall)
-constexpr u32 MSG_ASSIGN = 0x41E870;       // NativeString_Assign(const char*) (ctor of an uninitialised local), ret 4
-constexpr u32 MSG_SUBSTR = 0x469840;       // NativeString_Substring(out, pos, n) -> out, ret 0Ch
-constexpr u32 MSG_CONCAT = 0x4261A0;       // NativeString_Concat(out, rhs) -> out = this + rhs, ret 8
-constexpr u32 MSG_REPLACE = 0x4CAD40;      // String_ReplaceSubstrings(what, with, max), ret 0Ch
-constexpr u32 MSG_LANGNAME = 0x8D57A0;     // GameSettings_GetVoiceLanguageName() -> char*
-constexpr u32 MSG_ACQUIRE = 0xA83FD0;      // SoundSampleCache_AcquireByName(out ref, NativeString*) -> out, ret 8
-constexpr u32 MSG_SNDREF_ASSIGN = 0x4E7BB0;  // SoundSampleReference_Assign(const ref*), ret 4
-constexpr u32 MSG_KEYS_RESIZE = 0x704190;  // MessageTimedKeys_Resize(n, TimedKey by value 1Ch), ret 20h
-constexpr u32 MSG_STRSTR = 0xBF9440;       // strstr (cdecl)
-constexpr u32 MSG_STRICMP = 0xBF7FBF;      // _stricmp (cdecl)
-constexpr u32 MSG_EH_VEC_CTOR = 0xBF7CD1;  // `eh vector constructor iterator' (stdcall, ret 14h)
+constexpr u32 MSG_S_EMPTY = ::game::exe::var::strings::empty;      // ""
+constexpr u32 MSG_S_TEXT = ::game::exe::var::text::text;       // "text"
+constexpr u32 MSG_S_SUBTITLES = ::game::exe::var::text::subtitles;  // "subtitles"
+constexpr u32 MSG_S_VOICE = ::game::exe::var::text::voice;      // "voice"
+constexpr u32 MSG_S_TUTORIALS = ::game::exe::var::text::tutorials;  // "tutorials"
+constexpr u32 MSG_S_SLASH = ::game::exe::var::rdata::rdata_CE7898;      // "/"
+constexpr u32 MSG_S_ACTOR = ::game::exe::var::text::actor;      // "actor"
+constexpr u32 MSG_S_LANGUAGE = ::game::exe::var::text::LANGUAGE;   // "LANGUAGE"
+constexpr u32 MSG_S_FSB = ::game::exe::var::text::fsb;        // ".fsb"
+constexpr u32 MSG_S_STREAMED = ::game::exe::var::text::sound_messages_streamed_dialogs;   // "sound/messages/streamed_dialogs/"
+constexpr u32 MSG_S_D358 = ::game::exe::var::rdata::rdata_CFD358;       // ResolveNamed suffix
+constexpr u32 MSG_S_D354 = ::game::exe::var::rdata::rdata_CFD354;       // ResolveNamed prefix
+constexpr u32 MSG_VOICE_DIRS = ::game::exe::var::data::data_E08FCC;   // const char*[4] "sound/messages/LANGUAGE/..."
+constexpr u32 MSG_FILESYS = ::game::exe::var::mission::fileSystem;     // file system* (vt+8 VoiceFileExists(NativeString*), vt+C StreamExists)
+constexpr u32 MSG_SOUNDCACHE = ::game::exe::var::data::soundSamples;   // SoundSampleCache*
+constexpr u32 MSG_SETTINGS = ::game::exe::var::settingsObject;     // GameSettings (ecx of 8D57A0)
+constexpr u32 MSG_IAT_INC = ::game::exe::var::imports::interlockedIncrement;      // [IAT] InterlockedIncrement (stdcall)
+constexpr u32 MSG_IAT_DEC = ::game::exe::var::imports::interlockedDecrement;      // [IAT] InterlockedDecrement (stdcall)
+constexpr u32 MSG_ASSIGN = ::game::exe::fn::other::BSP_NativeString_Assign;       // NativeString_Assign(const char*) (ctor of an uninitialised local), ret 4
+constexpr u32 MSG_SUBSTR = ::game::exe::fn::other::BSP_NativeString_Substring;       // NativeString_Substring(out, pos, n) -> out, ret 0Ch
+constexpr u32 MSG_CONCAT = ::game::exe::fn::other::BSP_NativeString_Concat;       // NativeString_Concat(out, rhs) -> out = this + rhs, ret 8
+constexpr u32 MSG_REPLACE = ::game::exe::fn::other::BSP_String_ReplaceSubstrings;      // String_ReplaceSubstrings(what, with, max), ret 0Ch
+constexpr u32 MSG_LANGNAME = ::game::exe::fn::sound::BSP_GameSettings_GetVoiceLanguageName;     // GameSettings_GetVoiceLanguageName() -> char*
+constexpr u32 MSG_ACQUIRE = ::game::exe::fn::sound::BSP_SoundSampleCache_AcquireByName;      // SoundSampleCache_AcquireByName(out ref, NativeString*) -> out, ret 8
+constexpr u32 MSG_SNDREF_ASSIGN = ::game::exe::fn::sound::BSP_SoundSampleReference_Assign;  // SoundSampleReference_Assign(const ref*), ret 4
+constexpr u32 MSG_KEYS_RESIZE = ::game::exe::fn::mission::MessageTimedKeys_Resize;  // MessageTimedKeys_Resize(n, TimedKey by value 1Ch), ret 20h
+constexpr u32 MSG_STRSTR = ::game::exe::fn::other::strstr;       // strstr (cdecl)
+constexpr u32 MSG_STRICMP = ::game::exe::fn::other::stricmp;      // _stricmp (cdecl)
+constexpr u32 MSG_EH_VEC_CTOR = ::game::exe::fn::other::fn_BF7CD1;  // `eh vector constructor iterator' (stdcall, ret 14h)
 
 // NativeString dtor with the exe's cached ptr / len: pool->ReturnBlock(ptr, len + 1, 1)
 template <class E>
@@ -124,7 +124,7 @@ void msg_read_record_704590(E& e, u32 s, u32 rd, u32 flags) {
             msg_vcall(e, rd, 0xC, {1, 4, 0, el + 8, 0, MSG_S_EMPTY});
             // default {3, false}: the exe writes only the low byte, the upper 3 come from the previous call's
             // descriptor in that slot (00CE3A0C) -> 00CE3A00
-            msg_vcall(e, rd, 0xC, {1, 5, 3, el + 0x18, 3, 0x00CE3A00u});
+            msg_vcall(e, rd, 0xC, {1, 5, 3, el + 0x18, 3, ::game::exe::var::rdata::rdata_CE3A00});
             msg_vcall(e, rd, 8, {});
         }
         msg_vcall(e, rd, 8, {});
@@ -292,7 +292,7 @@ u32 msg_record_ctor_703ff0(E& e, u32 s) {
     e.w32(s + 0x10, 0);
     e.w32(s + 0x18, 0);
     e.w32(s + 0x1C, 0);
-    call_v(e, MSG_EH_VEC_CTOR, s, {s + 0x20, 4, 4, 0x4BA0D0, 0x4C3810});   // SoundSampleReference[4] ctor / dtor
+    call_v(e, MSG_EH_VEC_CTOR, s, {s + 0x20, 4, 4, ::game::exe::fn::other::BSP_PointerSlot_ConstructNull_004ba0d0, ::game::exe::fn::other::BSP_RefCountedPointerSlot_Destroy_004c3810});   // SoundSampleReference[4] ctor / dtor
     e.w32(s + 0x34, 0);
     e.w32(s + 0x38, 0);
     e.w32(s + 0x3C, 0);
@@ -307,7 +307,7 @@ u32 msg_resolve_named_705e00_t(E& e, u32 s, u32 name) {
     const u32 mk = e.local_mark();
     const u32 it = e.local(8), lA = e.local(8), lB = e.local(8), lC = e.local(8), lD = e.local(8);
     const u32 map = s + 4;
-    call_v(e, 0x702910, map, {it, name});   // MessageRecordMap_Find(out iterator {cont, node}, key)
+    call_v(e, ::game::exe::fn::menu::MessageRecordMap_Find, map, {it, name});   // MessageRecordMap_Find(out iterator {cont, node}, key)
     const u32 cont = e.r32(it);
     const u32 head = e.r32(map + 4);
     if (cont == 0 || cont != map) invalid_param(e);
@@ -318,13 +318,13 @@ u32 msg_resolve_named_705e00_t(E& e, u32 s, u32 name) {
         e.local_release(mk);
         return r;
     }
-    const u32 rec = call_i(e, 0x705C50, map, {name});   // MessageRecordMap_LookupOrInsert
+    const u32 rec = call_i(e, ::game::exe::fn::scene::MessageRecordMap_LookupOrInsert, map, {name});   // MessageRecordMap_LookupOrInsert
     // TimedKey by value: 16 zero bytes + 12 bytes the exe never writes = the stack slots of the previous call
     u32 z4 = 0xFFFFFFFFu, z5 = 0x705E56u, z6 = name;   // rec == name: 705C50's push -1 / return address / name
     if (rec != name) {
         const u32 nl = e.r32(name);
         call_v(e, G_STR_RESIZE, rec, {nl, 1});
-        z4 = 0x705E69u;   // Resize: return address, n, 1
+        z4 = ::game::exe::fn::other::fn_705E69;   // Resize: return address, n, 1
         z5 = nl;
         z6 = 1;
         if (e.r32(name) != 0) {

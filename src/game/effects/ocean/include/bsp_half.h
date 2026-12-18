@@ -97,7 +97,7 @@ static inline uint16_t bsp_float_to_half_d3dx_scalar_fast(float in) {
     return (uint16_t)(s | h);
 }
 
-#if defined(_M_X64) || defined(BSP_X86) || defined(__SSE2__)
+#if defined(_M_X64) || defined(_M_IX86) || defined(__SSE2__)
 #include <emmintrin.h>
 // n float -> n half nhu bsp_float_to_half_d3dx_scalar (duong n < 8 cua D3DX), SSE2 4 lan / vong; lan subnormal -> ban goc.
 static inline void bsp_float_to_half_d3dx_scalar_sse2(uint16_t* out, const float* in, unsigned n) {

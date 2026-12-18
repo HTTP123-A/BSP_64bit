@@ -10,14 +10,14 @@ void __fastcall f941C20(u32 centre, u32 dir, float len, u32 origin, float radius
     B8_IN(f941C20);
     F(origin + 4) = F(centre + 4);               // same height: a flat test
     float t0 = 0, t1 = 0;
-    if (!Fast<u8>(0x941AA0u, centre, dir, origin, radius, A(&t0), A(&t1))) return;
+    if (!Fast<u8>(::game::exe::fn::script::LuaSpawn_RaySphere, centre, dir, origin, radius, A(&t0), A(&t1))) return;
     const auto clamp = [len](float t) { if (0.0f > t) t = 0.0f; return t > len ? len : t; };
     const auto cell = [len](float t) { return static_cast<i32>(static_cast<i64>(std::floor(static_cast<float>(t / len * 255.0)))); };
     const i32 lo = cell(clamp(t0)), hi = cell(clamp(t1));
     memset(reinterpret_cast<void*>(mask + lo), 0, static_cast<u32>(hi - lo + 1));
 }
 const Row kRows[] = {
-    {0x941C20, 7, {0x8B, 0x44, 0x24, 0x08, 0xD9, 0x41, 0x04}, B8_ENTRY(f941C20), &n_f941C20, "LuaSpawn_ClearMaskInSphere"},
+    {::game::exe::fn::models::BSP_LuaSpawn_ClearMaskInSphere, 7, {0x8B, 0x44, 0x24, 0x08, 0xD9, 0x41, 0x04}, B8_ENTRY(f941C20), &n_f941C20, "LuaSpawn_ClearMaskInSphere"},
 };
 }
 const Table b8::kFixedRows = {kRows, sizeof kRows / sizeof *kRows};

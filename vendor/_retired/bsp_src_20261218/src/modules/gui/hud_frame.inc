@@ -1,0 +1,7 @@
+GUI_ROW(0x668770, "rest_lift2", rebuildUnitMarkers, "BSP_HudSupportManagerScreen_RebuildUnitMarkers", void)
+GUI_ROW(0x43ABA0, "rest_lift2", rollDigit, "BSP_HudDigitIcon_RollUv", void)
+GUI_ROW(0x640620, "rest_lift2", resetMarkerPools, "BSP_InGameHudMarkers_ResetMarkerPools", void)
+GUI_ROW(0x683020, "ui_menu", updateWarnings, "BSP_HudWarningScreen_Update", void)
+GUI_ROW(0x6435D0, "ui_menu", updateMarkersScreen, "BSP_InGameHudMarkersScreen_Update", void)
+GUI_ROW(0x649860, "ui_menu", updateRootScreen, "BSP_InGameHudRootScreen_Update", void)
+GUI_ROW(0x648C20, "ui_menu", updateUnitRow, "BSP_InGameHudRootScreen_UpdateUnitRowWidgets", void)

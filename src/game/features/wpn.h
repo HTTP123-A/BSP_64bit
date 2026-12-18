@@ -7,7 +7,7 @@ namespace ultra::wpn {
 void Install();
 // Extra key source for test automation (features\autostart.cpp): fn(vk) = true while that virtual key is injected-down.
 // Injected keys work without window focus. nullptr (default) = keys exactly as the asm read them (GetFocus + GetAsyncKeyState).
-using KeySourceFn = x32::GuestFn<x32::CC_CDECL, bool(int vk)>;
+using KeySourceFn = bool(__cdecl*)(int vk);
 void SetExtraKeySource(KeySourceFn fn);
 // What our patch at 0x8BE3DA inside luaMW_GetPlayerActWeapon answers, for a C++ version of that whole function ([last46]): the address of the role's
 // name; "look" for a garbage index (a mission is loading), "planeaim" in the aim modes 4..7. OwnsAimSite: that patch is ours and active.

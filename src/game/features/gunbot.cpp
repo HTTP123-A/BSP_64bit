@@ -27,26 +27,27 @@
 #include <cstring>
 #include "ultra.h"
 #include "gunbot_core.h"
+#include "ai64_api.h"
 
 namespace ultra::gunbot {
 namespace {
-using ScoreFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t* state, uint8_t* cand)>;
-using BetterFn = x32::GuestFn<x32::CC_STDCALL, bool(float score, float retained)>;
-using TriggerFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t* bot, int want, float dt)>;
-using ZoneFn = x32::GuestFn<x32::CC_THISCALL, bool(void* world, const float* pos)>;
-using Zone2Fn = x32::GuestFn<x32::CC_THISCALL, bool(void* cand, int a)>;
-using WeaponFn = x32::GuestFn<x32::CC_THISCALL, bool(void* state, void* owner, void* cand)>;
-using FlagFn = x32::GuestFn<x32::CC_THISCALL, uint8_t*(void* it)>;
-using KindFn = x32::GuestFn<x32::CC_THISCALL, bool(void* obj, int kind)>;
-using ObjFn = x32::GuestFn<x32::CC_THISCALL, void*(void* obj)>;
-using SetFireFn = x32::GuestFn<x32::CC_THISCALL, void(void* gun, uint32_t on)>;
-const auto ScoreOrig = x32::fn_cast<ScoreFn>(x32::core_va(static_cast<x32::u32>(0x9F5B70)));
-const auto BetterOrig = x32::fn_cast<BetterFn>(x32::core_va(static_cast<x32::u32>(0x9F52F0)));
-const auto TriggerOrig = x32::fn_cast<TriggerFn>(x32::core_va(static_cast<x32::u32>(0x8FEF40)));
-const auto ZoneOrig = x32::fn_cast<ZoneFn>(0x71C4F0);
-const auto Zone2Orig = x32::fn_cast<Zone2Fn>(0x811F50);
-const auto WeaponOrig = x32::fn_cast<WeaponFn>(0x9F59F0);
-const auto FlagOrig = x32::fn_cast<FlagFn>(0x9F5860);
+using ScoreFn = void(__thiscall*)(uint8_t* state, uint8_t* cand);
+using BetterFn = bool(__stdcall*)(float score, float retained);
+using TriggerFn = void(__thiscall*)(uint8_t* bot, int want, float dt);
+using ZoneFn = bool(__thiscall*)(void* world, const float* pos);
+using Zone2Fn = bool(__thiscall*)(void* cand, int a);
+using WeaponFn = bool(__thiscall*)(void* state, void* owner, void* cand);
+using FlagFn = uint8_t* (__thiscall*)(void* it);
+using KindFn = bool(__thiscall*)(void* obj, int kind);
+using ObjFn = void*(__thiscall*)(void* obj);
+using SetFireFn = void(__thiscall*)(void* gun, uint32_t on);
+const auto ScoreOrig = reinterpret_cast<ScoreFn>(0x9F5B70);
+const auto BetterOrig = reinterpret_cast<BetterFn>(0x9F52F0);
+const auto TriggerOrig = reinterpret_cast<TriggerFn>(0x8FEF40);
+const auto ZoneOrig = reinterpret_cast<ZoneFn>(0x71C4F0);
+const auto Zone2Orig = reinterpret_cast<Zone2Fn>(0x811F50);
+const auto WeaponOrig = reinterpret_cast<WeaponFn>(0x9F59F0);
+const auto FlagOrig = reinterpret_cast<FlagFn>(0x9F5860);
 
 volatile long g_score, g_scoreDiff, g_scoreSkip, g_acc, g_better, g_betterDiff, g_trig, g_trigDiff, g_trigSkip;
 DWORD g_sumAt;
@@ -80,7 +81,7 @@ void Comp(ultra::CompStats& s) {   // 09/12 COMP line
 
 int PcMode() {
     uint16_t cw = 0;
-    cw = x32::asm_cw();
+    __asm { fnstcw cw }
     return (cw >> 8) & 3;
 }
 Route RouteFor(Fn fn, int& pc) {
@@ -127,7 +128,7 @@ bool ReadScore(uint8_t* st, uint8_t* cand, GbScoreIo& io) {
         const int n = b ? static_cast<int>((e - b) / 8) : 0;
         if (n < 0 || n > 32) return false;
         io.count = n;
-        auto kind = x32::fn_cast<KindFn>(x32::vtab(cand)[0x5C / 4]);
+        auto kind = reinterpret_cast<KindFn>((*reinterpret_cast<void***>(cand))[0x5C / 4]);
         io.kind6 = kind(cand, 6) ? 1 : 0;
         io.dead = cand[0x5D];
         for (int i = 0; i < n; ++i)
@@ -171,9 +172,9 @@ bool ScorePre(uint8_t* st, uint8_t* cand, Precheck& p) {
     __try {
         p.owner = Field<uint8_t*>(st, 0x14);
         if (!Ptr(p.owner) || !Ptr(cand) || !p.owner[0xC8] || !cand[0xC8]) return false;   // 0x414DB0 refreshes: exe
-        const x32::P4* vt = x32::vtab(cand);
-        if (!Ptr(vt) || !Ptr(*reinterpret_cast<const x32::P4*>(0xE188A8))) return false;
-        p.kind = x32::fn_cast<KindFn>(vt[0x5C / 4]);
+        void** vt = *reinterpret_cast<void***>(cand);
+        if (!Ptr(vt) || !Ptr(*reinterpret_cast<void* const*>(0xE188A8))) return false;
+        p.kind = reinterpret_cast<KindFn>(vt[0x5C / 4]);
         uint8_t* b = Field<uint8_t*>(st, 4);
         uint8_t* e = Field<uint8_t*>(st, 8);
         if (b > e || (!b && e) || ((e - b) & 7) != 0 || (e - b) / 8 > 32) return false;  // 0xBF6713 paths / mask width
@@ -194,7 +195,7 @@ bool ScoreReplace(uint8_t* st, uint8_t* cand, int pc) {
     if (!ScorePre(st, cand, p)) return false;
     if (!p.kind(cand, 6)) return true;                                           // 0x9F5B85
     p.io.kind6 = 1;
-    p.io.zone = ZoneOrig(*reinterpret_cast<const x32::P4*>(0xE188A8), reinterpret_cast<const float*>(cand + 0xFC)) ? 1 : 0;   // 0x9F5BB4
+    p.io.zone = ZoneOrig(*reinterpret_cast<void* const*>(0xE188A8), reinterpret_cast<const float*>(cand + 0xFC)) ? 1 : 0;   // 0x9F5BB4
     if (p.io.zone && Zone2Orig(cand, 0)) return true;                           // 0x9F5BC1
     int hit = -1;
     if (!p.dead)
@@ -204,14 +205,15 @@ bool ScoreReplace(uint8_t* st, uint8_t* cand, int pc) {
     p.io.matchMask = 1u << hit;
     GbScoreIo io = p.io;
     io.weaponOk = 1;                                                             // provisional: tells whether 0x9F59F0 is asked
-    const float dist = gb_dist(reinterpret_cast<const float*>(p.owner + 0xFC), reinterpret_cast<const float*>(cand + 0xFC), pc == 2);
+    float dist;
+    if (!ultra::ai64::MirrorDist(Key(p.owner), Key(cand), pc, dist))
+        dist = gb_dist(reinterpret_cast<const float*>(p.owner + 0xFC), reinterpret_cast<const float*>(cand + 0xFC), pc == 2);
     gb_score_dist(&io, dist);
     if (!io.askedWeapon) return true;
     if (!WeaponOrig(st, p.owner, cand)) return true;                             // 0x9F5CDE
     Field<uint8_t*>(st, 0x18) = cand;                                            // 0x9F5CF1
     if (memcmp(st + 0x1C, &io.best, 4) != 0) memcpy(st + 0x1C, &io.best, 4);     // 0x9F5CF4
-    struct { uint32_t st, entry; } it{Key(st), Key(p.b + 8 * hit)};             // the exe iterator {vector, element}, 4 bytes each (was the overlay subst_gunbot.py)
-    static_assert(sizeof(it) == 8, "0x9F5860 reads [it] and [it+4]");
+    struct { uint8_t* st; uint8_t* entry; } it{st, p.b + 8 * hit};
     st[0x20] = *FlagOrig(&it);                                                   // 0x9F5CF9 / 0x9F5D02
     return true;
 }
@@ -282,9 +284,9 @@ void TriggerShadow(uint8_t* bot, int want, float dt, bool check) {
 bool TriggerReplace(uint8_t* bot, int want, float dt, int pc) {
     GbTriggerIo io{};
     __try {
-        if (!Ptr(*reinterpret_cast<const x32::P4*>(bot))) return false;
+        if (!Ptr(*reinterpret_cast<void* const*>(bot))) return false;
         void* gun = Field<void*>(bot, 0x68);
-        if (!Ptr(gun) || !Ptr(*reinterpret_cast<const x32::P4*>(gun))) return false;
+        if (!Ptr(gun) || !Ptr(*reinterpret_cast<void* const*>(gun))) return false;
         io.timer = Field<float>(bot, 0x5C); io.req = bot[0x59]; io.committed = bot[0x58];
     } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
     const GbTriggerIo in = io;
@@ -292,11 +294,11 @@ bool TriggerReplace(uint8_t* bot, int want, float dt, int pc) {
     if (io.req != in.req) bot[0x59] = io.req;                                    // 0x8FEF50
     if (memcmp(&io.timer, &in.timer, 4) != 0) memcpy(bot + 0x5C, &io.timer, 4);  // 0x8FEF5D / 0x8FEF6C / 0x8FEF8E
     if (io.committed != in.committed) bot[0x58] = io.committed;                  // 0x8FEF97
-    const x32::P4* bvt = x32::vtab(bot);
-    if (void* o = x32::fn_cast<ObjFn>(bvt[0x44 / 4])(bot))                   // 0x8FEFA1
-        x32::fn_cast<KindFn>(x32::vtab(o)[0x5C / 4])(o, 2);  // 0x8FEFB0, result unused
+    void** bvt = *reinterpret_cast<void***>(bot);
+    if (void* o = reinterpret_cast<ObjFn>(bvt[0x44 / 4])(bot))                   // 0x8FEFA1
+        reinterpret_cast<KindFn>((*reinterpret_cast<void***>(o))[0x5C / 4])(o, 2);  // 0x8FEFB0, result unused
     void* gun = Field<void*>(bot, 0x68);
-    x32::fn_cast<SetFireFn>(x32::vtab(gun)[0x1E8 / 4])(gun, bot[0x58]);   // 0x8FEFC2
+    reinterpret_cast<SetFireFn>((*reinterpret_cast<void***>(gun))[0x1E8 / 4])(gun, bot[0x58]);   // 0x8FEFC2
     return true;
 }
 void __fastcall TriggerHook(uint8_t* bot, void*, int want, float dt) {
@@ -313,20 +315,32 @@ void __fastcall TriggerHook(uint8_t* bot, void*, int want, float dt) {
     Summary();
 }
 
-bool Retarget(uintptr_t, uintptr_t expect, const void* hook) { HookJmp("gunbot", expect, nullptr, 0, hook); return true; }
+bool Retarget(uintptr_t site, uintptr_t expect, const void* hook) {
+    auto* c = reinterpret_cast<uint8_t*>(site);
+    int32_t rel;
+    memcpy(&rel, c + 1, 4);
+    if (c[0] != 0xE8 || site + 5 + rel != expect) { Log("gunbot: %08X is not call %08X - not hooked", site, expect); return false; }
+    DWORD old;
+    if (!VirtualProtect(c, 5, PAGE_EXECUTE_READWRITE, &old)) return false;
+    const int32_t nrel = static_cast<int32_t>(reinterpret_cast<uintptr_t>(hook) - (site + 5));
+    memcpy(c + 1, &nrel, 4);
+    VirtualProtect(c, 5, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), c, 5);
+    return true;
+}
 }  // namespace
 
 void Install() {
     g_replace = IniInt("gunbot", "replace", 0) != 0;
     g_checkEvery = IniInt("gunbot", "check_every", 64);
     int n = 0;
-
-
-
-
-    n += Retarget(0x9F5D8E, 0x9F5B70, reinterpret_cast<const void*>(&ScoreHook));
-    n += Retarget(0x9F5EA7, 0x9F52F0, reinterpret_cast<const void*>(&BetterHook));
-    n += Retarget(0x8FFF12, 0x8FEF40, reinterpret_cast<const void*>(&TriggerHook));
+    n += Retarget(0x9F5BB4, 0x71C4F0, reinterpret_cast<const void*>(&ZoneHook));
+    n += Retarget(0x9F5BC1, 0x811F50, reinterpret_cast<const void*>(&Zone2Hook));
+    n += Retarget(0x9F5CDE, 0x9F59F0, reinterpret_cast<const void*>(&WeaponHook));
+    n += Retarget(0x9F5CF9, 0x9F5860, reinterpret_cast<const void*>(&FlagHook));
+    n += Retarget(0x9F5D8E, int(::game::exe::fn::autoTarget::scoreCandidate), reinterpret_cast<const void*>(&ScoreHook));
+    n += Retarget(0x9F5EA7, int(::game::exe::fn::ai::BSP_AutoTarget_SwitchAllowed), reinterpret_cast<const void*>(&BetterHook));
+    n += Retarget(0x8FFF12, int(::game::exe::fn::crew::holdTrigger), reinterpret_cast<const void*>(&TriggerHook));
     g_sumAt = GetTickCount();
     ultra::AddFlush(&Summary);
     ultra::CompRegister("gunbot", g_replace ? "replace" : "shadow", &Comp);

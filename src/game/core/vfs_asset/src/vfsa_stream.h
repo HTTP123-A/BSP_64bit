@@ -69,7 +69,7 @@ u32 physstream_file_size_bf4fa0(E& e, u32 s) {
 // Full EAX like the exe: AL over the table pointer (found: entry address, else end 0109DC3C).
 template <class E>
 u32 physstream_query_type_bf4ff0(E& e, u32 type) {
-    for (u32 a = 0x109DC30; a != 0x109DC3C; a += 4)
+    for (u32 a = ::game::exe::var::data::data_109DC30; a != ::game::exe::var::data::data_109DC3C; a += 4)
         if (e.r32(a) == type) return (a & 0xFFFFFF00u) | 1u;
     return 0x109DC3Cu & 0xFFFFFF00u;
 }
@@ -78,13 +78,13 @@ u32 physstream_query_type_bf4ff0(E& e, u32 type) {
 template <class E>
 void physstream_recycle_bf55a0(E& e, u32 s) {
     call_v(e, vfn(e, s, 4), s, {0});
-    const u32 pool = call_i(e, 0xBF42A0, s, {});
-    call_v(e, 0xBF5190, pool + 4, {s});
+    const u32 pool = call_i(e, ::game::exe::fn::scene::PhysicalStreamPool_GetSingleton, s, {});
+    call_v(e, ::game::exe::fn::files::BSP_PhysicalStreamPool_AppendDeadSlot, pool + 4, {s});
 }
 // 00BF3770 BSP_PhysicalStreamPool_Acquire() -> EAX: pop a dead stream (re-construct 00BF50D0) or new(20h) + construct.
 template <class E>
 u32 physpool_acquire_bf3770(E& e, u32 pool) {
-    const u32 lock = call_i(e, 0xB1CD90, pool, {});
+    const u32 lock = call_i(e, ::game::exe::fn::render::lockOf, pool, {});
     const u32 cs = e.r32(lock + 4);
     if (cs) cs_enter(e, cs);
     u32 res;
@@ -92,10 +92,10 @@ u32 physpool_acquire_bf3770(E& e, u32 pool) {
     if (n) {
         res = e.r32(e.r32(pool) + n * 4 - 4);
         e.w32(pool + 4, n - 1);
-        if (res) call_v(e, 0xBF50D0, res, {});
+        if (res) call_v(e, ::game::exe::fn::scene::PhysicalStream_Construct, res, {});
     } else {
         const u32 p = call_i(e, kNew, pool, {0x20});
-        res = p ? call_i(e, 0xBF50D0, p, {}) : 0;
+        res = p ? call_i(e, ::game::exe::fn::scene::PhysicalStream_Construct, p, {}) : 0;
     }
     if (cs) cs_leave(e, cs);
     return res;
@@ -103,14 +103,14 @@ u32 physpool_acquire_bf3770(E& e, u32 pool) {
 // 00BF5190 BSP_PhysicalStreamPool_AppendDeadSlot(stream) ret 4 (vector push_back under the render batch lock).
 template <class E>
 void physpool_append_bf5190(E& e, u32 vec, u32 item) {
-    const u32 lock = call_i(e, 0xB1CD90, vec, {});
+    const u32 lock = call_i(e, ::game::exe::fn::render::lockOf, vec, {});
     const u32 cs = e.r32(lock + 4);
     if (cs) cs_enter(e, cs);
     const u32 cap = e.r32(vec + 8);
     if (e.r32(vec + 4) == cap) {
         i32 m = (i32)(cap + cap);
         if (m <= 1) m = 1;
-        call_v(e, 0xBF30C0, vec, {(u32)m});
+        call_v(e, ::game::exe::fn::files::BSP_PhysicalStreamPool_ReserveSlots, vec, {(u32)m});
     }
     const u32 slot = e.r32(vec) + e.r32(vec + 4) * 4;
     if (slot) e.w32(slot, item);
@@ -157,7 +157,7 @@ u32 inflate_refill_bbbf00(E& e, u32 s) {
             else flush = e.r32(s + 0x30) > e.r32(e.r32(s + 0x28) + 0x10) ? 2u : 4u;
             const u32 z = e.r32(s + 0x28);
             const u32 before = e.r32(z + 0x14);
-            const u32 st = e.call(0xBC9890, z, nullptr, 0, RET_EAX, flush).eax;
+            const u32 st = e.call(::game::exe::fn::scene::fn_BC9890, z, nullptr, 0, RET_EAX, flush).eax;
             const u32 z2 = e.r32(s + 0x28);
             const u32 d = e.r32(z2 + 0x14) - before;
             e.w32(e.r32(s + 0x1C) + 0xC, e.r32(z2));
@@ -198,7 +198,7 @@ u32 stream_read_lpstring_be4620(E& e, u32 s, u32 out, u32 total) {
     const u32 tl = e.r32(T), tp = e.r32(T + 4);
     if (tl > 0) crt_memset(e, tp, 0x20, tl);
     e.w32(c2, 0);
-    call_v(e, vfn(e, s, 0x24), s, {tp ? tp : 0x109DB64u, len, c2});
+    call_v(e, vfn(e, s, 0x24), s, {tp ? tp : ::game::exe::var::data::data_109DB64, len, c2});
     if (total) e.w32(total, e.r32(c1) + e.r32(c2));
     e.w32(out, 0);
     e.w32(out + 4, 0);

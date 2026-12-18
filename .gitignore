@@ -61,3 +61,4 @@ src/x64/k3/link_b2/*.map
 
 # 18/12 privacy pattern list (build check reads it)
 /privacy_patterns.local.txt
+obj/

@@ -65,8 +65,8 @@ inline void freeArray(void* memory) { game::freeArray(memory); }
 // a function of Windows or of the film player, reached through the import table of the game
 template <class R = int32_t, class... A> inline R callImport(uint32_t importSlot, A... a) {
     const uint32_t target = global<uint32_t>(importSlot);
-#if defined(BSP_X86)
-    return x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, R(A...)>>(target)(a...);
+#if defined(_M_IX86)
+    return reinterpret_cast<R(__stdcall*)(A...)>(target)(a...);
 #else
     return detail::call<R>(target, 0, 0, a...);
 #endif

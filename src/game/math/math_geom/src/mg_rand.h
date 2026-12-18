@@ -12,9 +12,9 @@
 
 namespace mg {
 
-constexpr u32 kIatGetCurrentThreadId = 0xCE223C, kIatEnterCS = 0xCE2218, kIatLeaveCS = 0xCE2210;
-constexpr u32 kRngTids = 0x1090AC4, kRngCount = 0x1090AEC, kRngStates = 0x1090AF0, kRngFallback = 0xE14748,
-              kRngLock = 0x1090AC0;
+constexpr u32 kIatGetCurrentThreadId = ::game::exe::var::import::kernel32_GetCurrentThreadId, kIatEnterCS = ::game::exe::var::imports::enterCriticalSection, kIatLeaveCS = ::game::exe::var::imports::leaveCriticalSection;
+constexpr u32 kRngTids = ::game::exe::var::data::data_1090AC4, kRngCount = ::game::exe::var::data::data_1090AEC, kRngStates = ::game::exe::var::data::data_1090AF0, kRngFallback = ::game::exe::var::data::data_E14748,
+              kRngLock = ::game::exe::var::data::data_1090AC0;
 constexpr u32 kRngStateSize = sizeof(mgf::RandomState);   // 0x9C8
 
 // ENV: the crash write to address 0 of the exe's state check

@@ -12,6 +12,8 @@
 #include "lua51.h"
 #include "msl_stepglue.h"
 
+namespace weapons::missile { int luaMissilesInFlight(ultra::lua::State* L); int luaShotPosition(ultra::lua::State* L); int luaShotKill(ultra::lua::State* L); int luaSalvoRoom(ultra::lua::State* L); }   // own/weapons/missiles/missile_flight.cpp (M3)
+
 namespace ultra::msl {
 ::msl::GuideState& GuideSlot(double key, double now);   // msl.cpp
 const ::msl::GuideState* PeekSlot(double key);           // msl.cpp
@@ -95,6 +97,10 @@ void InstallStep() {
     luab::Add("FcCan", &FcCan);
     luab::Add("FcLaunch", &FcLaunch);
     luab::Add("FcSeen", &FcSeen);
+    luab::Add("ShotPosition", &::weapons::missile::luaShotPosition);   // M5: GetPosition / Kill on a shot entry
+    luab::Add("ShotKill", &::weapons::missile::luaShotKill);
+    luab::Add("GetMissilesInFlight", &::weapons::missile::luaMissilesInFlight);   // M3: Missile shots as a list like recon.kamikaze
+    luab::Add("SalvoRoom", &::weapons::missile::luaSalvoRoom);   // salvo plan: how many the next salvo may launch (lua_sys_auto.h)
     luab::OnNewState(&G::Reset);
 }
 }  // namespace ultra::msl

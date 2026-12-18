@@ -30,87 +30,87 @@ void wr_capture_point_9781e0(E& e, u32 m, u32 u, u32 a2, u32 a3) {
         const i32 ls0 = (i32)e.r32(g + 0x18EC);
         if (ls0 < 0 || ls0 > 7) break;
         if (!(e.rf(G_TIME) > 4.0f)) break;                                  // comiss [CE3D34] = 4.0f, jbe
-        if ((call_i(e, 0x9761D0, m, {u}) & 0xFF) == 0) break;              // IsEntityReportable
+        if ((call_i(e, ::game::exe::fn::scene::WarningManager_IsEntityReportable, m, {u}) & 0xFF) == 0) break;              // IsEntityReportable
         g = e.r32(G_GAME);
         const u32 ls = e.r32(g + 0x18EC);
         const u32 team = e.r32(e.r32(g + ls * 4 + 0x18CC) + 0x28);
         const u32 k7b0 = e.r32(u + 0x7B0);
         const u32 u54 = e.r32(u + 0x54);
         const u32 M = e.local(8), T = e.local(8), V = e.local(16);
-        call_v(e, 0x41E870, M, {0xD1B654});                                  // NativeString_Assign
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, M, {::game::exe::var::text::capture_D1B654});                                  // NativeString_Assign
         if (call_i(e, vfn(e, u, 0x5C), u, {0x1C}) & 0xFF) {
-            hw_append_free(e, M, T, 0xD1B644);
+            hw_append_free(e, M, T, ::game::exe::var::text::commandbuilding);
             const bool blockB = e.r32(u + 0x54) != 2;
             if ((k7b0 == 2 || a3 == 2) && !blockB) goto known;
             if (!blockB) {   // block A (978347): u+54 == 2, u+7B0 != 2, a3 != 2
-                hw_append_destroy(e, M, T, 0xD1B638);
-                if (call_x(e, 0x803510, team, a3, {}) == 1) {               // Party_RelativeTo (fastcall)
-                    const u32 r2 = call_x(e, 0x803510, team, a3, {});
-                    hw_append_destroy(e, M, T, e.r32(0xE0CFE0 + r2 * 4));
+                hw_append_destroy(e, M, T, ::game::exe::var::text::neutralize);
+                if (call_x(e, ::game::exe::fn::entity::areHostile, team, a3, {}) == 1) {               // Party_RelativeTo (fastcall)
+                    const u32 r2 = call_x(e, ::game::exe::fn::entity::areHostile, team, a3, {});
+                    hw_append_destroy(e, M, T, e.r32(::game::exe::var::data::data_E0CFE0 + r2 * 4));
                     if (e.r32(u + 0x78C) != 0) {
-                        hw_append_destroy(e, M, T, 0xCFACD8);
-                        const u32 p = e.r32(0xE188D8);
+                        hw_append_destroy(e, M, T, ::game::exe::var::text::base);
+                        const u32 p = e.r32(::game::exe::var::playerObject);
                         if (p == 0) goto known;
                         if ((call_i(e, vfn(e, p, 0x5C), p, {6}) & 0xFF) == 0) goto known;
-                        const u32 pa = call_i(e, 0x427EB0, u, {});           // EntityPose_GetWorldPositionRefreshed
-                        const u32 pb = call_i(e, 0x427EB0, e.r32(0xE188D8), {});
-                        const u32 d = call_i(e, 0x427C90, pb, {V, pa});      // Vector3f_SubtractTo(out, rhs)
-                        const double d2 = call_d(e, 0x427E30, d, {});        // LengthSquared, FSTP qword
+                        const u32 pa = call_i(e, ::game::exe::fn::entity::worldPosition, u, {});           // EntityPose_GetWorldPositionRefreshed
+                        const u32 pb = call_i(e, ::game::exe::fn::entity::worldPosition, e.r32(::game::exe::var::playerObject), {});
+                        const u32 d = call_i(e, ::game::exe::fn::other::BSP_Vector3f_SubtractTo, pb, {V, pa});      // Vector3f_SubtractTo(out, rhs)
+                        const double d2 = call_d(e, ::game::exe::fn::other::BSP_Vector3f_LengthSquared_00427e30, d, {});        // LengthSquared, FSTP qword
                         const double rg = e.call(vfn(e, u, 0x218), u, nullptr, 0, RET_ST0).st0;
-                        if (rg > d2) hw_append_destroy(e, M, T, 0xD199D0);   // fcompi: jbe skips (<=, unordered)
+                        if (rg > d2) hw_append_destroy(e, M, T, ::game::exe::var::text::player);   // fcompi: jbe skips (<=, unordered)
                     } else {
-                        hw_append_destroy(e, M, T, 0xD1B5BC);
+                        hw_append_destroy(e, M, T, ::game::exe::var::text::supply);
                     }
                 } else {
-                    if (call_x(e, 0x803510, team, a3, {}) != 0) goto known;
-                    const u32 r4 = call_x(e, 0x803510, team, a3, {});
-                    hw_append_destroy(e, M, T, e.r32(0xE0CFE0 + r4 * 4));
+                    if (call_x(e, ::game::exe::fn::entity::areHostile, team, a3, {}) != 0) goto known;
+                    const u32 r4 = call_x(e, ::game::exe::fn::entity::areHostile, team, a3, {});
+                    hw_append_destroy(e, M, T, e.r32(::game::exe::var::data::data_E0CFE0 + r4 * 4));
                     if (e.r32(u + 0x78C) == 0) goto known;
-                    hw_append_destroy(e, M, T, 0xCFACD8);
+                    hw_append_destroy(e, M, T, ::game::exe::var::text::base);
                     const u32 gg = e.r32(G_GAME);
                     u32 n = e.r32(e.r32(gg + 0x19CC) + 0x16C);
                     u32 cnt = 0;
                     for (; n; n = e.r32(n + 4))
                         if (e.r32(e.r32(n + 8) + 0x180) == ls) ++cnt;
                     if (cnt == 1 && a2 == ls) {
-                        hw_append_destroy(e, M, T, 0xD1B630);
+                        hw_append_destroy(e, M, T, ::game::exe::var::text::oneleft);
                     } else if (cnt == 0 && a2 == ls) {
-                        hw_append_destroy(e, M, T, 0xD1B628);
+                        hw_append_destroy(e, M, T, ::game::exe::var::text::last);
                     } else if (a2 == e.r32(gg + 0x18EC)) {
-                        hw_append_destroy(e, M, T, 0xD199D0);
+                        hw_append_destroy(e, M, T, ::game::exe::var::text::player);
                     }
                 }
                 goto known;
             }
             // block B (9785DF)
-            hw_append_destroy(e, M, T, 0xCE8308);
+            hw_append_destroy(e, M, T, ::game::exe::var::text::cap);
             if (k7b0 == 2) {
-                hw_append_destroy(e, M, T, 0xD1B620);
+                hw_append_destroy(e, M, T, ::game::exe::var::text::neut);
             } else {
                 if (a3 != 2) goto known;
-                hw_append_destroy(e, M, T, 0xD1AF14);
+                hw_append_destroy(e, M, T, ::game::exe::var::text::nmy);
             }
             if (u54 == team) {
-                hw_append_destroy(e, M, T, 0xD08E60);
+                hw_append_destroy(e, M, T, ::game::exe::var::text::own_D08E60);
                 if (e.r32(u + 0x78C) != 0) {
-                    hw_append_destroy(e, M, T, 0xCFACD8);
+                    hw_append_destroy(e, M, T, ::game::exe::var::text::base);
                     if (e.r32(u + 0x180) != e.r32(e.r32(G_GAME) + 0x18EC)) goto known;
-                    hw_append_destroy(e, M, T, 0xD199D0);
+                    hw_append_destroy(e, M, T, ::game::exe::var::text::player);
                 } else {
-                    hw_append_destroy(e, M, T, 0xD1B5BC);
+                    hw_append_destroy(e, M, T, ::game::exe::var::text::supply);
                 }
             } else {
-                hw_append_destroy(e, M, T, 0xD1AF14);
-                hw_append_destroy(e, M, T, e.r32(u + 0x78C) != 0 ? 0xCFACD8u : 0xD1B5BCu);
+                hw_append_destroy(e, M, T, ::game::exe::var::text::nmy);
+                hw_append_destroy(e, M, T, e.r32(u + 0x78C) != 0 ? ::game::exe::var::text::base : ::game::exe::var::text::supply);
             }
         }
     known:
-        if (call_i(e, 0x96DBB0, e.r32(G_WARNMGR), {M}) & 0xFF) {          // IsMessageIdKnown
+        if (call_i(e, ::game::exe::fn::other::BSP_WarningManager_IsMessageIdKnown, e.r32(G_WARNMGR), {M}) & 0xFF) {          // IsMessageIdKnown
             const u32 o = call_i(e, G_NEW, 0, {0x84});
-            const u32 w = o ? call_i(e, 0x974150, o, {u, M}) : 0u;          // EntityWarning_ConstructWithId
-            call_v(e, 0x9763E0, m, {w});                                     // Report
+            const u32 w = o ? call_i(e, ::game::exe::fn::other::BSP_EntityWarning_ConstructWithId, o, {u, M}) : 0u;          // EntityWarning_ConstructWithId
+            call_v(e, ::game::exe::fn::mission::reportWarning, m, {w});                                     // Report
         } else {
-            call_v(e, G_STR_ASSIGN_C, M, {0xCE3A0C});                        // M = ""
+            call_v(e, G_STR_ASSIGN_C, M, {::game::exe::var::strings::empty});                        // M = ""
         }
         str_free(e, M);
     } while (false);
@@ -133,10 +133,10 @@ void wr_command_building_978a70(E& e, u32 m, u32 obj) {
     e.w32(S + 4, 0);
     call_v(e, G_STR_RESIZE, S, {0x13, 1});
     u32 slen = e.r32(S), sptr = e.r32(S + 4);
-    if (sptr) call_v(e, G_MEMCPY, 0, {sptr, 0xD1B65C, slen + 1});
+    if (sptr) call_v(e, G_MEMCPY, 0, {sptr, ::game::exe::var::text::hitweareunderattack, slen + 1});
     const u32 kind = e.r32(obj + 0x18);
     if (kind == 2 || kind == 0) {
-        call_v(e, 0x41E870, T, {kind == 2 ? 0xD1B3F8u : 0xD1B3E0u});
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Assign, T, {kind == 2 ? ::game::exe::var::text::navalsupply : ::game::exe::var::text::commandbuildingplayer});
         const u32 tlen = e.r32(T), tptr = e.r32(T + 4);
         if (tlen) {
             call_v(e, G_STR_RESIZE, S, {tlen + slen, 1});
@@ -149,13 +149,13 @@ void wr_command_building_978a70(E& e, u32 m, u32 obj) {
             call_v(e, G_POOL_RET, pool, {tptr, tlen + 1, 1});
         }
     } else if (kind == 1) {
-        hw_append_free(e, S, T, 0xD1B3CC);
+        hw_append_free(e, S, T, ::game::exe::var::text::commandbuildinglast);
         slen = e.r32(S);
         sptr = e.r32(S + 4);
     }
     const u32 o = call_i(e, G_NEW, 0, {0x6C});
-    const u32 w = o ? call_i(e, 0x975AC0, o, {S}) : 0u;                      // MessageWarning_ConstructWithId
-    call_v(e, 0x9763E0, m, {w});                                             // Report
+    const u32 w = o ? call_i(e, ::game::exe::fn::mission::makeTextWarning, o, {S}) : 0u;                      // MessageWarning_ConstructWithId
+    call_v(e, ::game::exe::fn::mission::reportWarning, m, {w});                                             // Report
     if (sptr) {
         const u32 pool = call_i(e, G_POOL_GET, 0, {});
         call_v(e, G_POOL_RET, pool, {sptr, slen + 1, 1});
@@ -174,7 +174,7 @@ void wr_command_building_978a70(E& e, u32 m, u32 obj) {
 template <class E>
 u32 wr_map_find_count(E& e, u32 mp, u32 key) {   // map<NativeString, int>::find -> count or 0 (exe inline)
     const u32 h0 = e.r32(mp + 4);
-    const u32 nd = call_i(e, 0x4BF370, mp, {key});                         // lower_bound
+    const u32 nd = call_i(e, ::game::exe::fn::other::STL_CaseInsensitiveStringIntMap_LowerBound, mp, {key});                         // lower_bound
     u32 it = nd;
     if (nd == e.r32(mp + 4)) {
         it = e.r32(mp + 4);
@@ -182,11 +182,11 @@ u32 wr_map_find_count(E& e, u32 mp, u32 key) {   // map<NativeString, int>::find
         i32 c;
         if (e.r32(key) == 0) c = e.r32(nd + 0xC) ? -1 : 0;
         else if (e.r32(nd + 0xC) == 0) c = 0;
-        else c = (i32)call_i(e, 0xBF7FBF, 0, {e.r32(key + 4), e.r32(nd + 0x10)});   // _stricmp (cdecl)
+        else c = (i32)call_i(e, ::game::exe::fn::other::stricmp, 0, {e.r32(key + 4), e.r32(nd + 0x10)});   // _stricmp (cdecl)
         if (c < 0) it = e.r32(mp + 4);
     }
     if (it == h0) return 0;
-    return e.r32(call_i(e, 0x5070C0, mp, {key}));                          // operator[]
+    return e.r32(call_i(e, ::game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, mp, {key}));                          // operator[]
 }
 template <class E>
 inline void wr_check_index(E& e, u32 v, u32 i) {
@@ -207,7 +207,7 @@ u32 wr_pick_variant_979b50(E& e, u32 t, u32 v) {
         i32 minc = 0x7FFFFFFF;
         u32 ties = 0;
         u32 best = 0xD01502F9u;                                              // [CE4ADC] = -1e10f
-        u32 n = call_i(e, 0x427AC0, v, {});                                   // NativeStringVector_Size
+        u32 n = call_i(e, ::game::exe::fn::other::BSP_NativeStringVector_Size, v, {});                                   // NativeStringVector_Size
         if (n) {
             for (u32 i = 0;;) {
                 wr_check_index(e, v, i);
@@ -216,23 +216,23 @@ u32 wr_pick_variant_979b50(E& e, u32 t, u32 v) {
                 if (c < minc) {
                     minc = c;
                     ties = 1;
-                    if (c > 0) best = e.r32(call_i(e, 0x444BE0, t + 0x150, {key}));   // movss copy
+                    if (c > 0) best = e.r32(call_i(e, ::game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, t + 0x150, {key}));   // movss copy
                 } else if (c == minc) {
                     ++ties;
                     if (c > 0) {
-                        const u32 tb = fcopy(e.r32(call_i(e, 0x444BE0, t + 0x150, {key})));   // fld / fstp
+                        const u32 tb = fcopy(e.r32(call_i(e, ::game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, t + 0x150, {key})));   // fld / fstp
                         if (fbits(tb) > fbits(best)) best = tb;
                     }
                 }
                 ++i;
-                n = call_i(e, 0x427AC0, v, {});
+                n = call_i(e, ::game::exe::fn::other::BSP_NativeStringVector_Size, v, {});
                 if (!(i < n)) break;
             }
         }
         u32 chosen = 0xFFFFFFFFu;
         const u32 dv = ((i32)ties > 1 && minc > 0) ? ties - 1 : ties;
-        u32 r = call_i(e, 0xBD2FC0, 1, {}) % dv;                            // RandomThreads_NextU32, div
-        n = call_i(e, 0x427AC0, v, {});
+        u32 r = call_i(e, ::game::exe::fn::random::bits, 1, {}) % dv;                            // RandomThreads_NextU32, div
+        n = call_i(e, ::game::exe::fn::other::BSP_NativeStringVector_Size, v, {});
         if (n) {
             for (u32 i = 0;;) {
                 wr_check_index(e, v, i);
@@ -241,7 +241,7 @@ u32 wr_pick_variant_979b50(E& e, u32 t, u32 v) {
                 if (c == minc) {
                     bool take = ties == 1 || c == 0;
                     if (!take) {
-                        const float tv = e.rf(call_i(e, 0x444BE0, t + 0x150, {key}));
+                        const float tv = e.rf(call_i(e, ::game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, t + 0x150, {key}));
                         take = fbits(best) >= tv;                            // jb skips (<, unordered)
                     }
                     if (take) {
@@ -250,7 +250,7 @@ u32 wr_pick_variant_979b50(E& e, u32 t, u32 v) {
                     }
                 }
                 ++i;
-                n = call_i(e, 0x427AC0, v, {});
+                n = call_i(e, ::game::exe::fn::other::BSP_NativeStringVector_Size, v, {});
                 if (!(i < n)) break;
             }
         }
@@ -262,10 +262,10 @@ u32 wr_pick_variant_979b50(E& e, u32 t, u32 v) {
     }
 done:
     {
-        const u32 pc = call_i(e, 0x5070C0, t + 0x144, {sel});
+        const u32 pc = call_i(e, ::game::exe::fn::other::STL_CaseInsensitiveStringIntMap_Index, t + 0x144, {sel});
         e.w32(pc, e.r32(pc) + 1);
         const u32 now = e.r32(G_TIME);
-        const u32 pt = call_i(e, 0x444BE0, t + 0x150, {sel});
+        const u32 pt = call_i(e, ::game::exe::fn::ocean::BSP_WeatherFloatMap_LookupOrInsert, t + 0x150, {sel});
         e.w32(pt, now);
     }
     return sel;

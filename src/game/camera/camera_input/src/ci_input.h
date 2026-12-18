@@ -10,8 +10,8 @@
 #include "ci_env.h"
 
 namespace ci {
-enum : u32 { kMgr = 0x00F8BBF8, kBackend = 0x00F8BBF4, kAfterUpdate = 0x00F8BBFC, kRumbleOn = 0x00E12F2C, kMouseInvert = 0x00F8BC04,
-             kTap = 0x00E12F20, kRepeat = 0x00E12F24, kRepeatStep = 0x00E12F28, kMouseScale = 0x00E12FB0, kApp = 0x0109CF04 };
+enum : u32 { kMgr = ::game::exe::var::input::manager, kBackend = ::game::exe::var::inputDevices, kAfterUpdate = ::game::exe::var::input::afterUpdate, kRumbleOn = ::game::exe::var::input::shakesPads, kMouseInvert = ::game::exe::var::input::mouseInverted,
+             kTap = ::game::exe::var::input::tapSeconds, kRepeat = ::game::exe::var::input::repeatSeconds, kRepeatStep = ::game::exe::var::input::repeatStepSeconds, kMouseScale = ::game::exe::var::input::mouseSpeed, kApp = int(::game::exe::var::application) };
 
 namespace k {   // plain kernels, native64 may call these directly
 // 00A91D60: stick pair -> square response
@@ -131,7 +131,7 @@ template <class E> void FeedListener(E& e, u32 a, float dt) {
 template <class E> void ManagerUpdate_A92C40(E& e, u32 mgr, float dt) {
     e.v(e.r32(kBackend), 4, {bf(dt)});
     const u32 be = e.r32(kBackend); const u8 rebind = e.r8(be + 0xD4); e.w8(be + 0xD4, 0);
-    if (rebind) e.call(0x00A922A0, mgr);
+    if (rebind) e.call(::game::exe::fn::input::bindAgain, mgr);
     for (u32 a = e.r32(mgr + 4), n = 0; a != e.r32(mgr + 4) + e.r32(mgr + 8) * 0x30 && n < 0x10000; a += 0x30, ++n)
         if (e.r8(a + 1)) { PollBindings_A92370(e, a); FeedListener(e, a, dt); }
     if (u32 cb = e.r32(kAfterUpdate)) e.call(cb, 0);
@@ -177,7 +177,7 @@ template <class E> void UpdateDevices_A918A0(E& e, u32 be, float dt) {
         e.v(dev, 0x10, {bf(dt)});
         if (ActiveCountReached_A90490(e, be, c)) continue;
         if (!e.r8(be + 0x64) && c == 2 && !e.vb(dev, 0x28)) continue;
-        e.call(0x00A91620, be, {c, s});
+        e.call(::game::exe::fn::inputDevices::takeInUse, be, {c, s});
     }
 }
 template <class E> u32 GetDevice_4BA6D0(E& e, u32 be, u32 cls, u32 idx) {
@@ -237,11 +237,11 @@ template <class E> float MouseValue_A99FE0(E& e, u32 m, u32 ctl) {
 }
 // 00A9A7F0: +220h pad index, +228h XINPUT_STATE (sticks +230h..236h), +238h XINPUT_VIBRATION, +23Ch connected (r != ERROR_DEVICE_NOT_CONNECTED)
 template <class E> u32 XInputPoll_A9A7F0(E& e, u32 d, float) {
-    const u32 r = e.call(0x00C2F166, 0, {e.r32(d + 0x220), d + 0x228});
+    const u32 r = e.call(::game::exe::fn::xinput::getState, 0, {e.r32(d + 0x220), d + 0x228});
     e.w8(d + 0x23C, r != 0x48F);   // connected
     if (r) return 0;
     if (!e.r8(kRumbleOn)) { e.w16(d + 0x238, 0); e.w16(d + 0x23A, 0); }
-    e.call(0x00C2F16C, 0, {e.r32(d + 0x220), d + 0x238});
+    e.call(::game::exe::fn::xinput::setState, 0, {e.r32(d + 0x220), d + 0x238});
     for (u32 o = 0x230; o <= 0x236; o += 2) e.w16(d + o, u16(k::StickAxis(i16(e.r16(d + o)))));
     return 1;
 }
@@ -288,7 +288,7 @@ template <class E> void PumpRequests_A954C0(E& e, u32 dev, float dt) {
         e.v(e.r32(n + 0x10), 0x10, {bf(dt)});
         if (e.vb(e.r32(n + 0x10), 0xC)) {
             if (u32 q = e.r32(n + 0x10)) e.v(q, 0, {1});
-            const u32 mk = e.mark(); e.call(0x00A94E90, map, {e.local(16), map, n}); e.release(mk);   // std::map::erase(iterator)
+            const u32 mk = e.mark(); e.call(::game::exe::fn::input::eraseShake, map, {e.local(16), map, n}); e.release(mk);   // std::map::erase(iterator)
         } else if (e.r8(kRumbleOn)) {
             const u32 ch = e.v(e.r32(n + 0x10), 4); const float s = e.vf(e.r32(n + 0x10), 8);
             if (s > e.rf(dev + 0x218 + ch * 4)) e.wf(dev + 0x218 + ch * 4, s);
@@ -302,19 +302,19 @@ template <class E> u32 FadingExpired_8723D0(E& e, u32 r) { return e.rf(r + 0x14)
 template <class E> void AlternatingUpdate_A94510(E& e, u32 r, float dt) { e.wf(r + 0x24, float(std::fmod(double(dt + e.rf(r + 0x24)), double(e.rf(r + 0x1C) + e.rf(r + 0x18))))); }
 template <class E> void InsertRequest_A95780(E& e, u32 dev, u32 key, u32 req) {
     const u32 mk = e.mark(), pair = e.local(16), out = e.local(16); e.w32(pair, key); e.w32(pair + 4, req);
-    e.call(0x00A95680, dev + 0x20C, {out, pair}); e.release(mk);      // std::map::insert
+    e.call(::game::exe::fn::input::insertShake, dev + 0x20C, {out, pair}); e.release(mk);      // std::map::insert
     RefreshChannel_A949A0(e, dev, e.v(req, 4));
 }
 // ---- devices / bindings (11/12 second batch)
 // 00A97390 backend pre-tick: no-op ; 00A96360 keyboard device name -> "Keyboard" (00D5B6FC) ; 00A90EC0 backend slot 08h -> al 0
 inline void BackendPreTickNoOp_A97390() {}
-inline u32 KeyboardDeviceName_A96360() { return 0x00D5B6FC; }
+inline u32 KeyboardDeviceName_A96360() { return int(::game::exe::var::input::keyboardName); }
 inline u32 BackendDefaultSlot08False_A90EC0() { return 0; }
 // 00A934B0 thiscall(vector {+0 data, +4 count} of 34h bindings, binding** it): move the last binding into *it, destroy the last
 template <class E> void BindingVectorSwapRemove_A934B0(E& e, u32 v, u32 it) {
     const u32 last = e.r32(v) + (e.r32(v + 4) - 1) * 0x34;
-    if (e.r32(it) != last) e.call(0x00A931A0, e.r32(it), {last});      // InputBinding_Assign
-    e.call(0x00A93070, e.r32(v) + e.r32(v + 4) * 0x34 - 0x34);           // InputBinding_Destruct
+    if (e.r32(it) != last) e.call(::game::exe::fn::binding::assign, e.r32(it), {last});      // InputBinding_Assign
+    e.call(::game::exe::fn::binding::end, e.r32(v) + e.r32(v + 4) * 0x34 - 0x34);           // InputBinding_Destruct
     e.w32(v + 4, e.r32(v + 4) - 1);
 }
 // 00A91E80 thiscall(action): re-resolve every binding's device (+4 class, +8 index -> +0Ch) and its modifiers (+0 class,
@@ -343,7 +343,7 @@ template <class E> void RebindDeviceReferences_A91E80(E& e, u32 a) {
 // (DIJOYSTATE dwords). Binding: +0 kind, +4 index, +8 "against rest".
 template <class E> u32 JoystickBindingDown_A98780(E& e, u32 j, u32 b) {
     const u32 kind = e.r32(b), i = e.r32(b + 4);
-    const i32 v = kind - 1u < 8u ? e.ri(e.r32(j + 0x298) + i * 4) : 0;   // the exe reads nothing for an empty binding
+    const i32 v = e.ri(e.r32(j + 0x298) + i * 4);
     auto range = [&]() { return e.ri(e.r32(j + 0x290) + i * 28 + 0x18); };
     auto any = [&](std::initializer_list<i32> l) { for (i32 x : l) if (v == x) return 1u; return 0u; };
     switch (kind) {
@@ -367,15 +367,15 @@ template <class E> u32 MousePoll_A9A180(E& e, u32 m, float) {
     u32 d = e.r32(m + 0x20C);
     if (!d) return 0;
     if (!e.r8(m + 0x234)) {
-        const u32 hwnd = e.call(0x00BEC230, e.r32(kApp));                       // Platform_GetWindow
+        const u32 hwnd = e.call(::game::exe::fn::application::window, e.r32(kApp));                       // Platform_GetWindow
         e.call(e.slot(d, 0x34), 0, {e.r32(m + 0x20C), hwnd, 5});                // SetCooperativeLevel(EXCLUSIVE|FOREGROUND)
         e.w8(m + 0x234, 1);
     }
     const u32 app = e.r32(kApp);
     if (e.r8(app + 0x2C)) {
         e.w8(app + 0x2C, 0);
-        e.w8(m + 0x235, e.call(e.r32(0x00CE230C), 0, {0x17}) != 0);          // GetSystemMetrics(SM_SWAPBUTTON)
-        e.wf(m + 0x238, float(double(e.call(e.r32(0x00CE2308), 0)) / 1000.0)); // GetDoubleClickTime() ms -> s
+        e.w8(m + 0x235, e.call(e.r32(int(::game::exe::var::imports::getSystemMetrics)), 0, {0x17}) != 0);          // GetSystemMetrics(SM_SWAPBUTTON)
+        e.wf(m + 0x238, float(double(e.call(e.r32(int(::game::exe::var::imports::getDoubleClickTime)), 0)) / 1000.0)); // GetDoubleClickTime() ms -> s
     }
     d = e.r32(m + 0x20C);
     if (i32(e.call(e.slot(d, 0x64), 0, {d})) < 0) { d = e.r32(m + 0x20C); e.call(e.slot(d, 0x1C), 0, {d}); return 0; }   // Poll / Acquire
@@ -385,23 +385,23 @@ template <class E> u32 MousePoll_A9A180(E& e, u32 m, float) {
         e.w8(m + 0x210, 1);
     }
     for (u32 k = 0; k < 3; k++) e.w32(m + 0x228 + 4 * k, e.r32(m + 0x228 + 4 * k) + e.r32(m + 0x214 + 4 * k));
-    e.call(0x00A99E90, m);   // MouseDevice_UpdateButtonHistory
+    e.call(::game::exe::fn::mouse::updateButtonHistory, m);   // MouseDevice_UpdateButtonHistory
     return 1;
 }
 // 00A93440 thiscall(vector {+0 data, +4 count, +8 capacity} of 34h bindings, const binding* src): push_back (grow x2, min 1)
 template <class E> void BindingVectorAppendCopy_A93440(E& e, u32 v, u32 src) {
-    if (e.r32(v + 4) == e.r32(v + 8)) { i32 c = i32(e.r32(v + 8)) * 2; e.call(0x00A93220, v, {u32(c > 1 ? c : 1)}); }   // Reserve
+    if (e.r32(v + 4) == e.r32(v + 8)) { i32 c = i32(e.r32(v + 8)) * 2; e.call(::game::exe::fn::binding::reserve, v, {u32(c > 1 ? c : 1)}); }   // Reserve
     const u32 dst = e.r32(v + 4) * 0x34 + e.r32(v);
-    if (dst) e.call(0x00A93100, dst, {src});   // InputBinding_CopyConstruct
+    if (dst) e.call(::game::exe::fn::binding::copy, dst, {src});   // InputBinding_CopyConstruct
     e.w32(v + 4, e.r32(v + 4) + 1);
 }
 // 00A92E70 thiscall(dword vector {+0 data, +4 count, +8 capacity}, const vector* src) -> eax this: assign
 template <class E> u32 ContextWordsAssign_A92E70(E& e, u32 v, u32 src) {
-    e.call(0x00696E70, v, {0});                    // DwordVector_Resize(0)
-    e.call(0x00696D80, v, {e.r32(src + 4)});       // DwordVector_Reserve(n)
+    e.call(::game::exe::fn::words::resize, v, {0});                    // DwordVector_Resize(0)
+    e.call(::game::exe::fn::words::reserve, v, {e.r32(src + 4)});       // DwordVector_Reserve(n)
     for (i32 i = 0; i < e.ri(src + 4); i++) {
         const u32 from = e.r32(src) + 4 * u32(i);
-        if (e.r32(v + 4) == e.r32(v + 8)) { i32 c = i32(e.r32(v + 8)) * 2; e.call(0x00696D80, v, {u32(c > 1 ? c : 1)}); }
+        if (e.r32(v + 4) == e.r32(v + 8)) { i32 c = i32(e.r32(v + 8)) * 2; e.call(::game::exe::fn::words::reserve, v, {u32(c > 1 ? c : 1)}); }
         const u32 p = e.r32(v) + e.r32(v + 4) * 4;
         if (p) e.w32(p, e.r32(from));
         e.w32(v + 4, e.r32(v + 4) + 1);
@@ -418,7 +418,7 @@ template <class E> void BackendRemoveActiveDevice_A90EE0(E& e, u32 be, u32 dev) 
     if (it == e.r32(vec + 8)) return;
     e.w8(be + 0xD4, 1);
     const i32 n = i32(e.r32(vec + 8) - (it + 4)) >> 2;
-    if (n > 0) e.call(0x00BF67A7, 0, {it, u32(n) * 4, it + 4, u32(n) * 4});   // memmove_s(dst, size, src, count)
+    if (n > 0) e.call(::game::exe::fn::other::memmove_s, 0, {it, u32(n) * 4, it + 4, u32(n) * 4});   // memmove_s(dst, size, src, count)
     e.w32(vec + 8, e.r32(vec + 8) - 4);
     if (u32 cb = e.r32(be + 0xD8)) { const u32 a[1] = {0}; e.raw(cb, cls, 0xFFFFFFFFu, a, 0, R_EAX); }
 }

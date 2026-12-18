@@ -54,15 +54,15 @@ template <class E> struct Ctx {
     }
     void free_vec(u32 o) {   // free(begin) neu khac 0; begin/end/cap = 0
         const u32 p = r(o + 4);
-        if (p) call_v(e, 0xBF65AC, 0, {p});
+        if (p) call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {p});
         w(o + 4, 0); w(o + 8, 0); w(o + 0xC, 0);
     }
     void str_release() {     // NativeString F+34h {len, ptr} -> SizedStoragePool.ReturnBlock(ptr, len+1, 1)
         const u32 p = r(0x38);
         if (p) {
             const u32 n = r(0x34) + 1;
-            const u32 pool = call_i(e, 0x419CC0, 0, {});
-            call_v(e, 0xBD1510, pool, {p, n, 1});
+            const u32 pool = call_i(e, ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0, {});
+            call_v(e, ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {p, n, 1});
         }
     }
     // day *elem vao vector 4 byte obj F+o (fast path ghi tai end; day -> InsertOne(&tmp, &vec, end, elem) cua exe)
@@ -104,7 +104,7 @@ template <class E> struct Ctx {
     }
     // P = Node_CopyLocalPosition(&F[21Ch]); node.vt2C(P + 1e5) (manh vo day ra xa)
     void push_far(u32 node_for_pos, u32 node, bool v40) {
-        const u32 P = call_i(e, 0xB6E0A0, node_for_pos, {F + 0x21C});
+        const u32 P = call_i(e, ::game::exe::fn::planes::placeOfPart, node_for_pos, {F + 0x21C});
         const float p4 = (float)xr((double)e.rf(P + 4) + 100000.0);
         const float p8 = (float)xr((double)e.rf(P + 8) + 100000.0);
         const float p0 = (float)xr(100000.0 + (double)e.rf(P));
@@ -120,13 +120,13 @@ template <class E> struct Ctx {
         if (r(0x194) == cap) {
             const u32 nc = cap * 2 + 2;
             w(0x198, nc);
-            const u32 nb = call_i(e, 0xBF55BE, 0, {nc * 4});
+            const u32 nb = call_i(e, ::game::exe::fn::memory::takeBytes, 0, {nc * 4});
             for (u32 q = 0; q < r(0x194); ++q) {
                 const u32 d = nb + 4 * q;
                 if (d) e.w32(d, e.r32(r(0x190) + 4 * q));
             }
             const u32 ob = r(0x190);
-            if (ob) call_v(e, 0xBF6989, 0, {ob});
+            if (ob) call_v(e, ::game::exe::fn::crt::free, 0, {ob});
             w(0x190, nb);
         }
         const u32 a = r(0x190) + 4 * r(0x194);
@@ -153,10 +153,10 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
         else lvl = 100.0f > e.rf(c.cls() + 0xB0) ? 1u : 0u;
     }
     c.w(0xAC, lvl);
-    e.w32(s + 0x74, e.r32(0xF87574));
+    e.w32(s + 0x74, e.r32(::game::exe::var::nowhere));
     const u32 t74 = x87copy(e.r32(s + 0x74));
-    e.w32(s + 0x78, e.r32(0xF87578));
-    e.w32(s + 0x7C, e.r32(0xF8757C));
+    e.w32(s + 0x78, e.r32(::game::exe::var::data::data_F87578));
+    e.w32(s + 0x7C, e.r32(::game::exe::var::data::data_F8757C));
     e.w32(s + 0x68, t74);
     e.w32(s + 0x6C, x87copy(e.r32(s + 0x78)));
     e.w32(s + 0x70, x87copy(e.r32(s + 0x7C)));
@@ -180,7 +180,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
             const u32 C2 = c.cls();
             const u32 bb = e.r32(C2 + 0x52C);
             if (!bb || i >= szd(bb, e.r32(C2 + 0x530), 36)) break;
-            const u32 gs = call_i(e, 0x424C40, 0, {});
+            const u32 gs = call_i(e, ::game::exe::fn::settings::get, 0, {});
             const float a = e.rf(el + 0xC), bf = e.rf(el + 4);
             const float sel = e.rf(gs + 56 * lvl2 + 0x50C);
             const double q = xr(xr((double)a - (double)e.rf(el + 8)) / xr((double)bf - (double)a));
@@ -191,7 +191,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
             const u32 db = bitsf((float)xr((double)bf - (double)e.rf(el + 0xC))) & 0x7FFFFFFFu;
             const float p = (float)xr((double)fbits(db) * (double)fbits(r10));
             r10 = bitsf(p);
-            const u32 gs2 = call_i(e, 0x424C40, 0, {});
+            const u32 gs2 = call_i(e, ::game::exe::fn::settings::get, 0, {});
             const float v = (float)xr(xr(xr((double)e.rf(el) * (double)p) * (double)e.rf(gs2 + 56 * lvl2 + 0x510)) / 10.0);
             sum = (float)xr((double)v + (double)sum);
             el += 0x24;
@@ -202,22 +202,22 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
     // ---- C
     {
         const u32 C3 = c.cls();
-        const u32 gs3 = call_i(e, 0x424C40, 0, {});
+        const u32 gs3 = call_i(e, ::game::exe::fn::settings::get, 0, {});
         const float g = e.rf(gs3 + 56 * lvl2 + 0x510);
         const float t = (float)xr((double)sum - xr((double)g * (double)e.rf(C3 + 0xB0)));
         c.w(0x34, 0); c.w(0x38, 0);
         e.wf(s + 0x84, t);
-        call_v(e, 0x41DD40, F + 0x34, {4, 1});
+        call_v(e, ::game::exe::fn::other::BSP_NativeString_Resize, F + 0x34, {4, 1});
         const u32 p = c.r(0x38);
-        if (p) call_v(e, 0xBF7680, 0, {p, 0xD09494, c.r(0x34) + 1});   // "rope"
-        call_v(e, 0xB6F9A0, e.r32(c.unit() + 0x4A4), {s + 4, F + 0x34});
+        if (p) call_v(e, ::game::exe::fn::other::memcpy, 0, {p, ::game::exe::var::text::rope, c.r(0x34) + 1});   // "rope"
+        call_v(e, ::game::exe::fn::other::BSP_Node_CollectDescendantsMatching, e.r32(c.unit() + 0x4A4), {s + 4, F + 0x34});
         c.str_release();
     }
 
     // ---- D
     {
         const u32 fv = s + 0x30C;
-        call_v(e, 0x4A8F10, fv, {0x14, bitsf(0.0f)});
+        call_v(e, ::game::exe::fn::other::STL_CheckedFloatVector_Resize_004a8f10, fv, {0x14, bitsf(0.0f)});
         for (u32 i = 0;; ++i) {
             const u32 b = e.r32(fv + 4);
             if (!b || i >= sz4(b, e.r32(fv + 8))) break;
@@ -228,25 +228,25 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
     // ---- E: k = 0..19
     u32 ngrp = 0;
     for (u32 k = 0; (i32)k < 20; ++k) {
-        call_v(e, 0x4F9A80, 0, {F + 0x228, 0xCEB90C, k});   // "fizika_%02d"
+        call_v(e, ::game::exe::fn::other::BSP_FormatString128, 0, {F + 0x228, ::game::exe::var::text::fizika_02d, k});   // "fizika_%02d"
         c.w(0x34, 0); c.w(0x38, 0);
         u32 len = 0;
         while (e.r8(F + 0x228 + len)) ++len;
         if (len) {
-            const u32 pool = call_i(e, 0x419CC0, 0, {});
-            const u32 np = call_i(e, 0xBD1120, pool, {len + 1, 1});
+            const u32 pool = call_i(e, ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0, {});
+            const u32 np = call_i(e, ::game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock, pool, {len + 1, 1});
             const u32 old = c.r(0x38);
             if (old) {
                 const u32 n1 = c.r(0x34) + 1;
-                const u32 pl = call_i(e, 0x419CC0, 0, {});
-                call_v(e, 0xBD1510, pl, {old, n1, 1});
+                const u32 pl = call_i(e, ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, 0, {});
+                call_v(e, ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pl, {old, n1, 1});
             }
             c.w(0x38, np); c.w(0x34, len);
             e.w8(len + np, 0);
-            if (c.r(0x38)) call_v(e, 0xBF7680, 0, {c.r(0x38), F + 0x228, c.r(0x34)});
+            if (c.r(0x38)) call_v(e, ::game::exe::fn::other::memcpy, 0, {c.r(0x38), F + 0x228, c.r(0x34)});
         }
         for (u32 o : {0x28u, 0x2Cu, 0x30u, 0x74u, 0x78u, 0x7Cu, 0x44u, 0x48u, 0x4Cu}) c.w(o, 0);
-        call_v(e, 0xB6F9A0, e.r32(c.unit() + 0x4A4), {F + 0x24, F + 0x34});
+        call_v(e, ::game::exe::fn::other::BSP_Node_CollectDescendantsMatching, e.r32(c.unit() + 0x4A4), {F + 0x24, F + 0x34});
         e.w8(s + k + 0x34C, 0xFF);
         {
             const u32 b24 = c.r(0x28);
@@ -264,31 +264,31 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
         for (u32 j = 0;;) {
             const u32 b = c.r(0x28);
             if (!b || j >= sz4(b, c.r(0x2C))) break;
-            u32 hdr = call_i(e, 0xB6D800, e.r32(b + 4 * j), {});
+            u32 hdr = call_i(e, ::game::exe::fn::node::nameOf, e.r32(b + 4 * j), {});
             u32 dst = 0;
             u32 nm = e.r32(hdr + 4);
             if (nm) {
-                const u32 rr = call_i(e, 0xBF9440, 0, {nm, 0xCEB900});
+                const u32 rr = call_i(e, ::game::exe::fn::other::strstr, 0, {nm, ::game::exe::var::text::ep_fizika});
                 if (rr && rr - e.r32(hdr + 4) != 0xFFFFFFFFu) dst = 0x70;
             }
             if (!dst) {
                 c.chk4(0x24, j);
-                hdr = call_i(e, 0xB6D800, e.r32(c.r(0x28) + 4 * j), {});
+                hdr = call_i(e, ::game::exe::fn::node::nameOf, e.r32(c.r(0x28) + 4 * j), {});
                 nm = e.r32(hdr + 4);
                 if (nm) {
-                    const u32 rr = call_i(e, 0xBF9440, 0, {nm, 0xD196DC});
+                    const u32 rr = call_i(e, ::game::exe::fn::other::strstr, 0, {nm, ::game::exe::var::text::roncs_fizika});
                     if (rr && rr - e.r32(hdr + 4) != 0xFFFFFFFFu) dst = 0x40;
                 }
                 if (!dst) { ++j; continue; }
             }
             c.chk4(0x24, j);
-            c.push4(dst, c.r(0x28) + 4 * j, 0x505D50, dst == 0x70 ? 0xDCu : 0xB8u);
+            c.push4(dst, c.r(0x28) + 4 * j, ::game::exe::fn::other::STL_CheckedDwordVector_InsertOne_00505d50, dst == 0x70 ? 0xDCu : 0xB8u);
             u32 es = c.r(0x28);               // erase V24[j]
             if (es > c.r(0x2C)) c.inv();
             es += 4 * j;
             if (es > c.r(0x2C) || es < c.r(0x28)) c.inv();
             const i32 n = (i32)(c.r(0x2C) - (es + 4)) >> 2;
-            if (n > 0) call_v(e, 0xBF67A7, 0, {es, (u32)n * 4, es + 4, (u32)n * 4});
+            if (n > 0) call_v(e, ::game::exe::fn::other::memmove_s, 0, {es, (u32)n * 4, es + 4, (u32)n * 4});
             c.w(0x2C, c.r(0x2C) - 4);
         }
         // ---- float[0..19] = C.48h / so nhom
@@ -311,7 +311,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
         {
             const u32 b = c.r(0x28);
             const u32 n24 = b ? sz4(b, c.r(0x2C)) : 0u;
-            call_v(e, 0x931450, F + 0x9C, {n24, c.r(0x104), c.r(0x108), c.r(0x10C), c.r(0x110), c.r(0x114)});
+            call_v(e, ::game::exe::fn::other::BSP_UnitController_PartNodeEntryVector_Resize, F + 0x9C, {n24, c.r(0x104), c.r(0x108), c.r(0x10C), c.r(0x110), c.r(0x114)});
         }
         for (u32 j = 0, off = 0;; ++j, off += 0x14) {
             const u32 b = c.r(0x28);
@@ -320,7 +320,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
             c.chkd(0x9C, j, 20);
             e.w32(c.r(0xA0) + off, e.r32(pe));
             c.chk4(0x24, j);
-            call_v(e, 0xB6DA70, e.r32(c.r(0x28) + 4 * j), {bitsf(0.0f), 0});
+            call_v(e, ::game::exe::fn::node::setVisibility, e.r32(c.r(0x28) + 4 * j), {bitsf(0.0f), 0});
             c.chkd(0x9C, j, 20);
             e.w32(c.r(0xA0) + off + 4, 0);
             u32 R = 0;
@@ -332,9 +332,9 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
                 c.chkd(0x9C, j, 20);
                 e.w32(c.r(0xA0) + off + 4, R + 0xC);
             }
-            call_v(e, 0x4B8490, 0, {F + 0x2A8, 0xD196A8, k, j + 1});   // chuoi debug (khong dung)
+            call_v(e, ::game::exe::fn::other::BSP_FormatString256, 0, {F + 0x2A8, ::game::exe::var::text::Hajodarabnak_nincs_utkozoje_fizika_d_kb, k, j + 1});   // chuoi debug (khong dung)
         }
-        call_v(e, 0x937B70, s + 0x31C, {F + 0x9C});
+        call_v(e, ::game::exe::fn::other::BSP_UnitController_PartGroupVector_PushBack, s + 0x31C, {F + 0x9C});
         // ---- Debris (V60): luot 0 tu V70 -> self+32Ch, luot 1 tu V40 (an node, day xa) -> self+33Ch
         c.w(0x64, 0); c.w(0x68, 0); c.w(0x6C, 0);
         for (int pass = 0; pass < 2; ++pass) {
@@ -342,7 +342,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
             {
                 const u32 b = c.r(vo + 4);
                 const u32 n = b ? sz4(b, c.r(vo + 8)) : 0u;
-                call_v(e, 0x931530, F + 0x60, {n, 0, c.r(0x108), c.r(0x10C), c.r(0x110), 0});
+                call_v(e, ::game::exe::fn::other::BSP_UnitController_DebrisNodeEntryVector_Resize, F + 0x60, {n, 0, c.r(0x108), c.r(0x10C), c.r(0x110), 0});
             }
             for (u32 j = 0, off = 0;; ++j, off += 0x14) {
                 const u32 b = c.r(vo + 4);
@@ -352,7 +352,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
                 e.w32(c.r(0x64) + off, e.r32(pe));
                 if (pass == 1) {
                     c.chk4(0x40, j);
-                    call_v(e, 0xB6DA70, e.r32(c.r(0x44) + 4 * j), {bitsf(0.0f), 0});
+                    call_v(e, ::game::exe::fn::node::setVisibility, e.r32(c.r(0x44) + 4 * j), {bitsf(0.0f), 0});
                     c.chk4(0x40, j);
                     const u32 node = e.r32(c.r(0x44) + 4 * j);
                     c.chk4(0x40, j);
@@ -368,7 +368,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
                     e.w32(a, t0); e.w32(a + 4, t1); e.w32(a + 8, t2);
                 }
             }
-            call_v(e, 0x937C00, s + (pass == 0 ? 0x32Cu : 0x33Cu), {F + 0x60});
+            call_v(e, ::game::exe::fn::other::BSP_UnitController_DebrisGroupVector_PushBack, s + (pass == 0 ? 0x32Cu : 0x33Cu), {F + 0x60});
         }
         c.free_vec(0x60);
         c.free_vec(0x9C);
@@ -379,21 +379,21 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
     }
 
     // ---- F
-    e.w32(s + 0x370, call_i(e, 0x71AD50, c.model(), {0xD196A0}));   // "front"
-    e.w32(s + 0x374, call_i(e, 0x71AD50, c.model(), {0xD19698}));   // "back"
-    call_v(e, 0x71BA20, c.model(), {F + 0xF4, 0xCEB8F4});           // "hajobelso" -> VF4 (tra ve theo gia tri)
+    e.w32(s + 0x370, call_i(e, ::game::exe::fn::node::find, c.model(), {::game::exe::var::text::front}));   // "front"
+    e.w32(s + 0x374, call_i(e, ::game::exe::fn::node::find, c.model(), {::game::exe::var::text::back}));   // "back"
+    call_v(e, ::game::exe::fn::other::BSP_Node_CollectChildrenByNamePrefix, c.model(), {F + 0xF4, ::game::exe::var::text::hajobelso});           // "hajobelso" -> VF4 (tra ve theo gia tri)
     for (u32 i = 0;; ++i) {
         const u32 b = c.r(0xF8);
         if (!b || i >= sz4(b, c.r(0xFC))) break;
-        call_v(e, 0xB6DA70, e.r32(b + 4 * i), {bitsf(0.0f), 0});
+        call_v(e, ::game::exe::fn::node::setVisibility, e.r32(b + 4 * i), {bitsf(0.0f), 0});
         c.chk4(0xF4, i);
         const u32 node = e.r32(c.r(0xF8) + 4 * i);
         c.chk4(0xF4, i);
         c.push_far(e.r32(c.r(0xF8) + 4 * i), node, false);
     }
     c.w(0x54, 0); c.w(0x58, 0); c.w(0x5C, 0);
-    const u32 first = call_i(e, 0x71AD50, c.model(), {0xD1968C});   // "firstnode"
-    call_v(e, 0x931300, s + 0x30, {0, 0});
+    const u32 first = call_i(e, ::game::exe::fn::node::find, c.model(), {::game::exe::var::text::firstnode});   // "firstnode"
+    call_v(e, ::game::exe::fn::other::BSP_UnitController_NodePtrVector_Resize, s + 0x30, {0, 0});
     c.w(0x3C, first);
     c.w(0xCC, 0); c.w(0xD0, 0); c.w(0xD4, 0);
     c.w(0x8C, e.r32(c.model() + 0xC));
@@ -437,9 +437,9 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
                 } else {
                     const u32 en = e.r32(s + 0x38);
                     if (vb > en) c.inv();
-                    call_v(e, 0x9313C0, s + 0x30, {F + 0xB8, s + 0x30, en, F + 0xD8});
+                    call_v(e, ::game::exe::fn::other::BSP_UnitController_NodePtrVector_InsertOne, s + 0x30, {F + 0xB8, s + 0x30, en, F + 0xD8});
                 }
-                c.push4(0xC8, F + 0xC4, 0x71B2C0, 0xDC);
+                c.push4(0xC8, F + 0xC4, ::game::exe::fn::files::BSP_GameResource_Type54List_InsertOne, 0xDC);
             }
             if (it >= e.r32(cont + 8)) c.inv();
             it += 8;
@@ -450,7 +450,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
         const u32 n30 = vb ? sz4(vb, e.r32(s + 0x38)) : 0u;
         const u32 gb = e.r32(s + 0x330);
         const u32 n330 = gb ? (u32)((i32)(e.r32(s + 0x334) - gb) >> 4) : 0u;
-        call_v(e, 0x931A10, F + 0x50, {n330 + n30});
+        call_v(e, ::game::exe::fn::other::BSP_DynShapeDescVector_ResizeWithDefault, F + 0x50, {n330 + n30});
     }
     // body desc tai F+118h
     for (u32 o : {0x11Cu, 0x120u, 0x124u, 0x128u, 0x14Cu, 0x13Cu, 0x12Cu}) e.wf(F + o, 1.0f);
@@ -465,7 +465,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
     for (u32 i = 0, off = 0;; ++i, off += 0x48) {   // shape desc V50 cho moi note trong self+30h
         const u32 vb = e.r32(s + 0x34);
         if (!vb || i >= sz4(vb, e.r32(s + 0x38))) break;
-        const u32 gs = call_i(e, 0x424C40, 0, {});
+        const u32 gs = call_i(e, ::game::exe::fn::settings::get, 0, {});
         c.chkd(0x50, i, 72);
         e.w32(c.r(0x54) + off + 4, x87copy(e.r32(gs + 56 * lvl + 0x514)));
         {
@@ -512,7 +512,7 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
     }
     // ---- kinh tiem vong (shape thu 2: desc tai F+1B8h, con tro F+1B8h vao mang shape)
     {
-        const u32 peri = call_i(e, 0x71AD50, c.model(), {0xD0C1F0});   // "periszkop"
+        const u32 peri = call_i(e, ::game::exe::fn::node::find, c.model(), {::game::exe::var::text::periszkop});   // "periszkop"
         c.w(0x18, peri);
         const u32 C = c.cls();
         if (!(e.rf(C + 0x510) > 0.0f) && !(e.rf(C + 0x514) > 0.0f) && peri) {
@@ -526,8 +526,8 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
                 e.wf(F + 0x1BC, 1.0f);
                 e.w32(s + 0x18, R + 0xC);
                 c.w(0x1CC, R + 0xC);
-                const u32 mat = call_i(e, 0xB6DB60, c.r(0x18), {});
-                call_v(e, 0xC336C0, F + 0x1D0, {mat});
+                const u32 mat = call_i(e, ::game::exe::fn::ship::movePeriscope, c.r(0x18), {});
+                call_v(e, ::game::exe::fn::planes::makePhysicsPose, F + 0x1D0, {mat});
                 const float t0 = e.rf(R + 0x14), t1 = e.rf(R + 0x18), t2 = e.rf(R + 0x1C);
                 c.w(0x1C0, 2); c.w(0x1C4, 5);
                 e.wf(F + 0x1F4, (float)xr((double)t0 + (double)e.rf(F + 0x1F4)));
@@ -541,8 +541,8 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
     // ---- than tau: body + quan tinh
     {
         u32 u = c.unit();
-        if (e.r8(u + 0xC8) == 0) call_v(e, 0x414DB0, u, {});
-        call_v(e, 0xC336C0, F + 0x12C, {u + 0xCC});
+        if (e.r8(u + 0xC8) == 0) call_v(e, ::game::exe::fn::entity::refreshWorld, u, {});
+        call_v(e, ::game::exe::fn::planes::makePhysicsPose, F + 0x12C, {u + 0xCC});
         u = c.unit();
         const u32 C = e.r32(u + 0x538);
         c.w(0x11C, x87copy(e.r32(C + 0xB0)));
@@ -551,15 +551,15 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
         c.w(0x18C, u);
         c.w(0x188, s + 0x20);
         if (100.0f > e.rf(F + 0x11C)) e.w8(F + 0x118, 1);
-        const u32 G = e.r32(0xE188A8);
-        const u32 body = call_i(e, 0xC5D580, e.r32(G + 0x18), {F + 0x118});
+        const u32 G = e.r32(::game::exe::var::theGame);
+        const u32 body = call_i(e, ::game::exe::fn::other::Dyn_World_CreateBody, e.r32(G + 0x18), {F + 0x118});
         e.w32(s + 0x2C, body);
-        call_v(e, 0xC31F90, body, {F + 0x210, F + 0x204});
+        call_v(e, ::game::exe::fn::ship::sprayAbove, body, {F + 0x210, F + 0x204});
         const float a0 = (float)xr((double)e.rf(F + 0x204) - (double)e.rf(F + 0x210));
         const float a1 = (float)xr((double)e.rf(F + 0x208) - (double)e.rf(F + 0x214));
         const float a2 = (float)xr((double)e.rf(F + 0x20C) - (double)e.rf(F + 0x218));
         const float s0 = (float)xr((double)a0 * a0), s1 = (float)xr((double)a1 * a1), s2 = (float)xr((double)a2 * a2);
-        const u32 gs = call_i(e, 0x424C40, 0, {});
+        const u32 gs = call_i(e, ::game::exe::fn::settings::get, 0, {});
         const u32 ga = gs + 56 * lvl + 0x500;
         float i0 = (float)xr((double)s2 + s1), i1 = (float)xr((double)s2 + s0), i2 = (float)xr((double)s0 + s1);
         const float m = (float)xr((double)e.rf(c.cls() + 0xB0) / 12.0);
@@ -570,13 +570,13 @@ template <class E> void unit_build_subobjects_hull(E& e, u32 s) {
         i1 = (float)xr((double)e.rf(ga + 4) * i1);
         i2 = (float)xr((double)e.rf(ga + 8) * i2);
         e.wf(F + 0x90, i0); e.wf(F + 0x94, i1); e.wf(F + 0x98, i2);
-        call_v(e, 0xC37E70, e.r32(s + 0x2C), {F + 0x90});
+        call_v(e, ::game::exe::fn::other::Dyn_Body_SetInertia, e.r32(s + 0x2C), {F + 0x90});
     }
     // ---- don dep
-    if (c.r(0x190)) call_v(e, 0xBF6989, 0, {c.r(0x190)});
-    if (c.r(0xCC)) call_v(e, 0xBF65AC, 0, {c.r(0xCC)});
-    if (c.r(0x54)) call_v(e, 0xBF65AC, 0, {c.r(0x54)});
-    if (c.r(0xF8)) call_v(e, 0xBF65AC, 0, {c.r(0xF8)});
+    if (c.r(0x190)) call_v(e, ::game::exe::fn::crt::free, 0, {c.r(0x190)});
+    if (c.r(0xCC)) call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {c.r(0xCC)});
+    if (c.r(0x54)) call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {c.r(0x54)});
+    if (c.r(0xF8)) call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {c.r(0xF8)});
     e.local_release(mk);
 }
 
@@ -586,7 +586,7 @@ int dispatch6_d937c90(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, flo
     auto F = [&](int i) { return fbits(A(i)); };
     (void)e; (void)self; (void)eax; (void)st0; (void)A; (void)F;
     switch (fn) {
-    case 0x937C90: unit_build_subobjects_hull(e, self); return 0;
+    case ::game::exe::fn::ships::BSP_UnitController_BuildSubObjectsAndHullBody: unit_build_subobjects_hull(e, self); return 0;
     default: return 1;
     }
 }

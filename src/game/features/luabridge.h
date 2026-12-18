@@ -6,7 +6,7 @@
 #include "lua51.h"
 
 namespace ultra::luab {
-void Add(const char* name, lua::HostC fn);   // before Install()
+void Add(const char* name, lua::CFunction fn);   // before Install()
 void OnNewState(void (*fn)());                   // called when a new Lua state opens its libraries (reset per-mission data)
 bool Install();                                  // hook luaL_register (once)
 void Sandbox();                                  // before Install(): os.execute/os.exit/io.popen/package.loadlib -> logging stubs

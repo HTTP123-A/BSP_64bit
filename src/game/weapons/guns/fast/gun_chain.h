@@ -10,7 +10,7 @@
 // not written and not invalidated again (proof in SetNodeRotation).
 #pragma once
 #include <intrin.h>
-#include "../../../../shared/low32.h"
+#include "../../../shared/low32.h"
 #include <cmath>
 #include <cstdint>
 #include <cstring>
@@ -20,21 +20,21 @@ namespace fg {
 using u8 = uint8_t; using u32 = uint32_t; using i32 = int32_t;
 
 enum : u32 {
-    X_REFRESH_WORLD = 0xB6DB70,      // thiscall(node)
-    X_SET_LOCAL = 0xB6DB10,          // thiscall(node, M), the only vt[38h] in the exe (28 vtables)
-    X_GROUP_INVALIDATE = 0xB6DBC0,   // thiscall(group): group vt[3Ch]: clear +138h bits 2..5, then the same for its group
-    X_NODE_NOTIFY = 0xB6DBE0,        // thiscall(node): node vt[40h]: clear +138h bits 4,5, then its group's vt[3Ch]
-    X_WRECK_VIS = 0x7297B0, X_SHOW_MESH_HOLDER = 0x729870,   // thiscall(gun)
-    X_INVALID_PARAM = 0xBF6713,      // CRT _invalid_parameter_noinfo
-    A_CLOCK = 0xF876A4,              // float, animation clock
+    X_REFRESH_WORLD = ::game::exe::fn::node::refreshWorld,      // thiscall(node)
+    X_SET_LOCAL = ::game::exe::fn::cameraInput::setLocalMatrix,          // thiscall(node, M), the only vt[38h] in the exe (28 vtables)
+    X_GROUP_INVALIDATE = ::game::exe::fn::other::BSP_Transform_InvalidateBoundsAndNotifyGroup,   // thiscall(group): group vt[3Ch]: clear +138h bits 2..5, then the same for its group
+    X_NODE_NOTIFY = ::game::exe::fn::other::BSP_Transform_NotifyWorldChanged,        // thiscall(node): node vt[40h]: clear +138h bits 4,5, then its group's vt[3Ch]
+    X_WRECK_VIS = ::game::exe::fn::gun::showState, X_SHOW_MESH_HOLDER = ::game::exe::fn::gun::showWreck,   // thiscall(gun)
+    X_INVALID_PARAM = ::game::exe::fn::crt::invalidParameter,      // CRT _invalid_parameter_noinfo
+    A_CLOCK = ::game::exe::var::gameTime,              // float, animation clock
 };
 inline u32& U(uintptr_t a) { return *reinterpret_cast<u32*>(a); }   // guest addresses (u32) or a host buffer of the verify (17/12: no 32-bit cut)
 inline u8& B(uintptr_t a) { return *reinterpret_cast<u8*>(a); }
 inline float& R(uintptr_t a) { return *reinterpret_cast<float*>(a); }
 inline u32 bits(float f) { u32 u; memcpy(&u, &f, 4); return u; }
 inline u32 Vfn(u32 o, u32 off) { return U(U(o) + off); }
-template <class... A> inline void Call(u32 fn, u32 self, A... a) { x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, void(u32, u32, A...)>>(fn)(self, 0u, a...); }
-template <class... A> inline u32 CallI(u32 fn, u32 self, A... a) { return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, A...)>>(fn)(self, 0u, a...); }
+template <class... A> inline void Call(u32 fn, u32 self, A... a) { reinterpret_cast<void(__fastcall*)(u32, u32, A...)>(fn)(self, 0u, a...); }
+template <class... A> inline u32 CallI(u32 fn, u32 self, A... a) { return reinterpret_cast<u32(__fastcall*)(u32, u32, A...)>(fn)(self, 0u, a...); }
 inline void Pf(u32 a) { _mm_prefetch(reinterpret_cast<const char*>(a), _MM_HINT_T0); }
 
 // ------------------------------------------------------------------ scene node (Transform)
@@ -133,7 +133,7 @@ struct alignas(64) Rec {
     u32 pf[8];            // data addresses of the last update (prefetch only): +360h mesh, its +160h, +Ch model, +130h track, +2Ch;
                           // yaw node, pitch node, barrel records
 };
-static_assert(sizeof(Rec) <= 128);
+static_assert(sizeof(Rec) == 64, "one cache line");
 constexpr u32 kRecs = 8192, kWays = 4;       // hashed by gun address, 4 neighbouring slots; 1,900 guns in the film = 120 KB touched
 struct Stats { long long guns, sameAngles, nodes, skipDirty, skipValid, animated, bad, checked; };
 struct State { u32 tid, seen; Rec* last; Rec* tab /* kRecs + kWays */; Stats st; bool skipValid; };
@@ -158,7 +158,7 @@ inline u32 Ticks() {                         // = GetTickCount, from KUSER_SHARE
 // tmp: used by any thread other than the one that called first (no such caller was seen in the profiles)
 __forceinline Rec& Enter(u32 gun, Rec& tmp) {
     ++g.st.guns;
-    const u32 tid = static_cast<u32>(__readgsdword(0x48));
+    const u32 tid = __readfsdword(0x24);
     if (tid != g.tid) {                      // rebind only when the owner was silent for 2 s (a loader thread came first)
         if (g.tid && Ticks() - g.seen < 2000) { RecInit(tmp, gun); return tmp; }
         g.tid = tid; g.seen = Ticks();

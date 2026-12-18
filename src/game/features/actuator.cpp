@@ -1,5 +1,3 @@
-#include "../replace/clean.h"
-namespace ultra { bool HookFn(const char* name, uintptr_t at, const uint8_t* orig, size_t len, x32::Fn fn); }
 // ACTUATOR (08/12, session L, B9 sprint S0): shadow of BSP_ActuatorChannel_Step 0x7DE1E0 against the C++ core
 // (src\shared\actuator_core.*, bit-exact with the exe bytes at PC24 in Unicorn: MOD\migrate\anim\harness_anim.py, 8000 cases,
 // 4/4 mutations caught). ActuatorBlock_Step 0x7DE3A0 calls it with call rel32 at 0x7DE3B1 / 0x7DE3D8 / 0x7DE400; the three calls
@@ -32,10 +30,10 @@ namespace ultra { bool HookFn(const char* name, uintptr_t at, const uint8_t* ori
 
 namespace ultra::actuator {
 namespace {
-constexpr uintptr_t kChanStep = 0x7DE1E0, kClock = 0xF876A4;
-constexpr uintptr_t kSiteChan1 = 0x7DE3B1, kSiteChan2 = 0x7DE3D8, kSiteChan3 = 0x7DE400;
-using StepFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t* ch, float dt)>;
-const auto ChanOrig = x32::fn_cast<StepFn>(x32::core_va(kChanStep));
+constexpr uintptr_t kChanStep = ::game::exe::fn::planes::stepActuator, kClock = ::game::exe::var::gameTime;
+constexpr uintptr_t kSiteChan1 = 0x7DE3B1, kSiteChan2 = 0x7DE3D8, kSiteChan3 = ::game::exe::fn::other::fn_7DE400;
+using StepFn = void(__thiscall*)(uint8_t* ch, float dt);
+const auto ChanOrig = reinterpret_cast<StepFn>(kChanStep);
 volatile long g_calls, g_moving, g_diff, g_unread;
 volatile long g_sumAt;                  // GetTickCount of the last summary
 
@@ -102,7 +100,7 @@ int CwPc() {   // 24 / 53, 0 = other (x87 rounding / precision / masks, or MXCSR
     static int s_any = -1;
     if (s_any < 0) s_any = IniInt("x87", "any_pc", 1) != 0;
     uint16_t cw = 0;
-    cw = x32::asm_cw();
+    __asm { fnstcw cw }
     if ((_mm_getcsr() & 0xFFC0u) != 0x1F80u) return 0;
     switch (cw & 0x0F3Fu) {
     case 0x003Fu: return 24;
@@ -197,17 +195,66 @@ void* g_decideFn = reinterpret_cast<void*>(&ChanDecide);
 void* g_checkFn = reinterpret_cast<void*>(&ChanCheck);
 
 // thiscall(ch) float dt, ret 4 (as 0x7DE1E0)
-void ChanThunk() {}
-void ChanGuest(x32::Cpu& c) {
-    ChanCtx x{}; const x32::u32 sp = c.esp, ax = c.eax, cx = c.ecx, dx = c.edx; float dt; memcpy(&dt, x32::gp(sp + 4), 4);
-    const int k = ChanDecide(reinterpret_cast<uint8_t*>(static_cast<uintptr_t>(cx)), &x, dt, ax);
-    c.ecx = cx; c.edx = dx;
-    if (!k) { c.eax = x.eaxOut; c.esp = sp + 8; return; }
-    c.eax = ax; x32::core_fn(kChanStep)(c);
-    if (k == 2) { const x32::Cpu keep = c; ChanCheck(&x, c.eax); c.eax = keep.eax; c.ecx = keep.ecx; c.edx = keep.edx; }
+__declspec(naked) void ChanThunk() {
+    __asm {
+        push ebp
+        mov ebp, esp                    ; [ebp+8] = dt
+        sub esp, 48                     ; ChanCtx at [ebp-48]
+        push eax
+        push ecx
+        push edx
+        lea edx, [ebp-48]
+        push eax                        ; eaxIn
+        push dword ptr [ebp+8]          ; dt
+        call dword ptr [g_decideFn]     ; __fastcall(ecx = ch, edx = ctx, dt, eaxIn)
+        test eax, eax
+        jnz exe
+        pop edx
+        pop ecx
+        mov eax, [ebp-48]               ; ctx.eaxOut
+        mov esp, ebp
+        pop ebp
+        ret 4
+    exe:
+        cmp eax, 1
+        pop edx
+        pop ecx
+        pop eax
+        jne check
+        mov esp, ebp
+        pop ebp
+        jmp dword ptr [g_chanOrig]      ; the exe, as if called by the caller
+    check:
+        push dword ptr [ebp+8]
+        call dword ptr [g_chanOrig]
+        push eax
+        push ecx
+        push edx
+        lea ecx, [ebp-48]
+        mov edx, eax
+        call dword ptr [g_checkFn]      ; __fastcall(ctx, exe EAX)
+        pop edx
+        pop ecx
+        pop eax
+        mov esp, ebp
+        pop ebp
+        ret 4
+    }
 }
 
-bool Retarget(uintptr_t, const void* hook) { HookJmp("actuator", kChanStep, nullptr, 0, hook); return true; }
+bool Retarget(uintptr_t site, const void* hook) {
+    auto* c = reinterpret_cast<uint8_t*>(site);
+    int32_t rel;
+    memcpy(&rel, c + 1, 4);
+    if (c[0] != 0xE8 || site + 5 + rel != kChanStep) { Log("actuator: %08X is not call %08X - not hooked", site, kChanStep); return false; }
+    DWORD old;
+    if (!VirtualProtect(c, 5, PAGE_EXECUTE_READWRITE, &old)) return false;
+    const int32_t nrel = static_cast<int32_t>(reinterpret_cast<uintptr_t>(hook) - (site + 5));
+    memcpy(c + 1, &nrel, 4);
+    VirtualProtect(c, 5, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), c, 5);
+    return true;
+}
 }  // namespace
 
 void Install() {
@@ -216,7 +263,7 @@ void Install() {
     const void* hook = g_replace ? reinterpret_cast<const void*>(&ChanThunk) : reinterpret_cast<const void*>(&ChanHook);
     int n = 0;
     const uintptr_t sites[3] = {kSiteChan1, kSiteChan2, kSiteChan3};
-    if (g_replace) n = HookFn("actuator", kChanStep, nullptr, 0, &ChanGuest) ? 3 : 0; else for (uintptr_t s : sites) n += Retarget(s, hook) ? 1 : 0;
+    for (uintptr_t s : sites) n += Retarget(s, hook) ? 1 : 0;
     g_sumAt = static_cast<long>(GetTickCount());
     ultra::AddFlush(&Summary);
     ultra::CompRegister("actuator", g_replace ? "replace" : "shadow", &Comp);

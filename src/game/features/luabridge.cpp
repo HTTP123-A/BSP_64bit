@@ -4,16 +4,6 @@
 #include <cstring>
 #include <windows.h>
 
-namespace ultra::lua {
-static HostC g_host[96]; static CFunction g_guest[96]; static int g_hosts;
-template <int K> static void Entry(x32::Cpu& c) { const x32::u32 sp = c.esp; const int r = g_host[K](reinterpret_cast<State*>(static_cast<uintptr_t>(c.ecx))); c.eax = static_cast<x32::u32>(r); c.esp = sp + 4; }
-template <int... K> static x32::Fn Pick(int k, std::integer_sequence<int, K...>) { static const x32::Fn all[] = {&Entry<K>...}; return all[k]; }
-CFunction lua_fn(HostC f) {
-    for (int i = 0; i < g_hosts; ++i) if (g_host[i] == f) return g_guest[i];
-    if (g_hosts == 96) { Log("luab: no room for another Lua function"); return g_guest[0]; }
-    g_host[g_hosts] = f; return g_guest[g_hosts++] = CFunction(x32::host_fn("lua function", Pick(g_hosts, std::make_integer_sequence<int, 96>())));
-}
-}
 namespace ultra::luab {
 namespace {
 constexpr int kMax = 64;
@@ -55,8 +45,8 @@ int __fastcall BlockedLoadlib(lua::State* L) {
     lua::pushstring(L, "absent");
     return r + 1;
 }
-void SetStub(lua::State* L, const char* name, lua::HostC fn) {   // library table on top of the stack
-    lua::pushcclosure(L, lua::lua_fn(fn), 0);
+void SetStub(lua::State* L, const char* name, lua::CFunction fn) {   // library table on top of the stack
+    lua::pushcclosure(L, fn, 0);
     lua::setfield(L, -2, name);
 }
 
@@ -82,9 +72,9 @@ void __fastcall RegisterHook(lua::State* L, const char* libname, const lua::Reg*
 }
 }  // namespace
 
-void Add(const char* name, lua::HostC fn) {
+void Add(const char* name, lua::CFunction fn) {
     if (g_n >= kMax) { Log("luab: too many functions (%s)", name); return; }
-    g_regs[g_n++] = {name, lua::lua_fn(fn)};
+    g_regs[g_n++] = {name, fn};
     g_regs[g_n] = {nullptr, nullptr};
 }
 

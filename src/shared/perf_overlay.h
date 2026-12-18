@@ -46,7 +46,6 @@ Config LoadConfigW(const wchar_t* iniPath, const wchar_t* section = L"perf");   
 struct ProcStat { double cpuPct = -1, thrPct = -1, privMB = -1; };
 struct Snapshot {                       // background sampler output (values < 0 = not available)
     ProcStat proc[2];
-    double pcPct = -1;                  // processor, the whole PC
     double gpuPct = -1;                 // renderer process, busiest engine type (PDH)
     double gpu3dPct = -1;               // renderer process, 3D engines (PDH)
     double gpuAllPct = -1;              // every process, 3D engines (PDH)
@@ -56,7 +55,7 @@ struct Snapshot {                       // background sampler output (values < 0
     uint32_t seq = 0;
     bool pdhOk = false;
 };
-struct FrameStats { double avgMs = 0, fps = 0, low1Ms = 0, low1Fps = 0, maxMs = 0, worst1 = 0; int frames = 0; };
+struct FrameStats { double avgMs = 0, fps = 0, low1Ms = 0, low1Fps = 0, maxMs = 0; int frames = 0; };
 
 class Overlay {
 public:
@@ -280,7 +279,7 @@ struct Overlay::Impl {
     HANDLE hideEv = nullptr;   // DX11 11/12: Local\BSP_PERF_HIDE (manual reset), set by screen_grab.ps1: no panel on screen grabs
     std::thread th; HANDLE wake = nullptr; std::atomic<bool> quit{false};
     Pdh pdh; bool pdhTried = false; double pdhOpenMs = 0;
-    unsigned long long lastTsc = 0, lastIdle = 0, lastAll = 0; int ncpu = 1;
+    unsigned long long lastTsc = 0; int ncpu = 1;
 
     ~Impl() { shutdown(); }
     void shutdown() {
@@ -327,10 +326,6 @@ struct Overlay::Impl {
             if (SUCCEEDED(ad3->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &li))) { s.vramMB = li.CurrentUsage / 1048576.0; s.vramBudgetMB = li.Budget / 1048576.0; }
             if (SUCCEEDED(ad3->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL, &nl))) s.sharedMB = nl.CurrentUsage / 1048576.0;
         }
-        if (FILETIME i, k, u; GetSystemTimes(&i, &k, &u)) {   // k contains the idle time
-            const auto v = [](const FILETIME& f) { return (unsigned long long)f.dwHighDateTime << 32 | f.dwLowDateTime; }; const unsigned long long idle = v(i), all = v(k) + v(u);
-            if (lastAll && all > lastAll) s.pcPct = std::clamp(100.0 * (1.0 - double(idle - lastIdle) / double(all - lastAll)), 0.0, 100.0); lastIdle = idle; lastAll = all;
-        }
         const long long tD = qpcNow(); long long t1 = tD;
         if (cfg.pdh) {
             if (!pdhTried) { pdhTried = true; pdh.open(); const long long to = qpcNow(); pdhOpenMs = 1000.0 * (to - t1) / qpcFreq(); t1 = to; }   // PdhAddCounter: ~0.8 s once
@@ -344,7 +339,7 @@ struct Overlay::Impl {
         s.seq = snap.seq + 1; snap = s;
     }
     void threadMain() {
-        // normal priority: on a full PC a thread below normal gets no turn to end, and the whole program stays (14/12)
+        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
         while (!quit) {
             if (visible) sampleOnce(); else { lastTsc = 0; std::lock_guard<std::mutex> l(mu); for (auto& p : proc) p.have = false; }
             WaitForSingleObject(wake, (DWORD)cfg.intervalMs);
@@ -454,7 +449,7 @@ struct Overlay::Impl {
             const double age = (now - ftAt[i]) / f;
             if (age > 10.0 && k > 0) break;
             tmp.push_back(ft[i]);
-            if (sum1 < 1000.0) { sum1 += ft[i]; n1++; r.worst1 = std::max(r.worst1, (double)ft[i]); }   // average: the newest frames up to 1 s
+            if (sum1 < 1000.0) { sum1 += ft[i]; n1++; }   // average: the newest frames up to 1 s
         }
         r.frames = (int)tmp.size(); r.avgMs = n1 ? sum1 / n1 : 0; r.fps = r.avgMs > 0 ? 1000.0 / r.avgMs : 0;
         const size_t k = std::max<size_t>(1, tmp.size() / 100);
@@ -473,11 +468,11 @@ struct Overlay::Impl {
     void buildLines(const Snapshot& s) {
         std::vector<std::string> L;
         if (cfg.compact) {   // DX11 11/12: one short line; CPU = game process over all cores (+ host), GPU = PDH or timestamps
-            std::string l; if (!title.empty()) add(l, C_DIM, "%s  ", title.c_str()); add(l, C_LABEL, "FPS "); add(l, fpsCol(fs.fps), "%.1f", fs.fps); add(l, C_VALUE, "  %.1f ms", fs.avgMs); add(l, C_DIM, " (max %.1f)", fs.worst1);
-            add(l, C_LABEL, "  CPU "); if (s.pcPct >= 0) add(l, pctCol(s.pcPct), "%.0f%%", s.pcPct); else add(l, C_DIM, "n/a"); if (proc[0].pid && s.proc[0].cpuPct >= 0) add(l, C_DIM, " (game %.0f%%)", s.proc[0].cpuPct);
+            std::string l; add(l, C_LABEL, "FPS "); add(l, fpsCol(fs.fps), "%.1f", fs.fps); add(l, C_DIM, " %.1f ms", fs.avgMs);
+            add(l, C_LABEL, "  CPU "); if (proc[0].pid && s.proc[0].cpuPct >= 0) add(l, pctCol(s.proc[0].cpuPct), "%.0f%%", s.proc[0].cpuPct); else add(l, C_DIM, "n/a");
             if (proc[1].pid && s.proc[1].cpuPct >= 0) add(l, C_DIM, " (host %.0f%%)", s.proc[1].cpuPct);
             add(l, C_LABEL, "  GPU ");
-            if (s.gpuPct >= 0) { add(l, pctCol(s.gpuPct), "%.0f%%", s.gpuPct); if (s.gpuAllPct > s.gpuPct + 10) add(l, C_DIM, " (all %.0f%%)", s.gpuAllPct); }
+            if (s.gpuPct >= 0) add(l, pctCol(s.gpuPct), "%.0f%%", s.gpuPct);
             else if (gpuAvg >= 0 && fs.avgMs > 0) { const double p = std::min(100.0, 100.0 * gpuAvg / fs.avgMs); add(l, pctCol(p), "~%.0f%%", p); }
             else add(l, C_DIM, "n/a");
             L.push_back(l);

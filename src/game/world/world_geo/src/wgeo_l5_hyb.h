@@ -19,12 +19,12 @@ inline float neg_sub(float x) { volatile float mz = -0.0f; return mz - x; }
 // unsigned compares like >= 3): out+30+10k = light+1EC..1F8 (movss), out+60+10k = light+184..190 (mov), then out+6C =
 // x87copy(inst+18), out+7C = (float)(u32)n, out+8C = x87copy(diffuse.w) with diffuse = [[inst+4]+20]+38 (B179F0 inlined).
 // Getter inlined: B6DC50 node+164 (vector {begin, count}). Child through the exe: B6DB70 RefreshWorldMatrix.
-constexpr u32 kHybW2 = 0xCE1C00;     // hybrid cave: VirtualQuery writable-range check (stdcall 2, eax)
+constexpr u32 kHybW2 = ::game::exe::var::rdata::rdata_CE1C00;     // hybrid cave: VirtualQuery writable-range check (stdcall 2, eax)
 template <class E>
 void bldg_write_record_b55780(E& e, u32 inst, u32 out) {
     if (!call_i(e, kHybW2, 0, {out, 0x90})) return;                 // hybrid INSTGUARD (cave CE17FD)
     const u32 node = e.r32(inst + 0xC);
-    if (!(e.r8(node + 0x5C) & 2)) call_v(e, 0xB6DB70, node, {});
+    if (!(e.r8(node + 0x5C) & 2)) call_v(e, ::game::exe::fn::node::refreshWorld, node, {});
     static const u32 kM[12] = {0xF0, 0x100, 0x110, 0x120, 0xF4, 0x104, 0x114, 0x124, 0xF8, 0x108, 0x118, 0x128};
     for (int i = 0; i < 12; ++i) e.w32(out + 4 * i, x87copy(e.r32(node + kM[i])));
     const u32 lv = e.r32(inst + 0xC) + 0x164;                       // Node_GetPointLights
@@ -56,7 +56,7 @@ void bldg_write_record_b55780(E& e, u32 inst, u32 out) {
 // Children through the exe: vt[[1090AB0]]+14 timer (-> {i64 count, i64 freq}), vt+48 (trace), B71530 ClassifySphere,
 // Lock vt+10 / Unlock vt+14 of the vertex stream, B6DB70 RefreshWorldMatrix (camera), B748E0 Render (ret 10h), BF681B new,
 // BF65AC free. Getters inlined: B74640 [t+180], B73260 [g+64], B732C0 [[g+54]].
-constexpr u32 kTrBuf = 0x109FF80, kTrCap = 0x109FF84, kTrVb = 0x109FF88;
+constexpr u32 kTrBuf = ::game::exe::var::data::data_109FF80, kTrCap = ::game::exe::var::data::data_109FF84, kTrVb = ::game::exe::var::data::data_109FF88;
 template <class E>
 inline void copy48(E& e, u32 dst, u32 src) {
     for (u32 i = 0; i < 48; i += 4) e.w32(dst + i, e.r32(src + i));
@@ -67,7 +67,7 @@ void trace_fill_submit_af26a0(E& e, u32 t, u32 ctx, u32 f1, u32 f2, u32 a3) {
     const u32 cam = e.r32(ctx + 8);
     if (e.r32(cam + 0x198) != 0) return;
     {
-        const u32 tm = e.r32(0x1090AB0);
+        const u32 tm = e.r32(::game::exe::var::timer);
         const u32 q = call_i(e, vfn(e, tm, 0x14), tm, {});
         const int64_t q0 = (int64_t)((uint64_t)e.r32(q) | ((uint64_t)e.r32(q + 4) << 32));
         const int64_t q1 = (int64_t)((uint64_t)e.r32(q + 8) | ((uint64_t)e.r32(q + 12) << 32));
@@ -76,7 +76,7 @@ void trace_fill_submit_af26a0(E& e, u32 t, u32 ctx, u32 f1, u32 f2, u32 a3) {
     if ((i32)e.r32(t + 0x190) < 2) return;
     {
         const u32 sph = call_i(e, vfn(e, t, 0x48), t, {});
-        if (call_i(e, 0xB71530, cam, {sph}) == 0xAAA) return;      // NativeCamera_ClassifySphere
+        if (call_i(e, ::game::exe::fn::effects::isInView, cam, {sph}) == 0xAAA) return;      // NativeCamera_ClassifySphere
     }
     const u32 geom = e.r32(t + 0x180);                               // GetGeometry(0)
     const u32 stream = e.r32(geom + 0x64);                           // GetVertexStream(0)
@@ -92,8 +92,8 @@ void trace_fill_submit_af26a0(E& e, u32 t, u32 ctx, u32 f1, u32 f2, u32 a3) {
         bool direct = false;
         if (sz > e.r32(kTrCap)) {
             const u32 nb = sz + sz;
-            if (const u32 old = e.r32(kTrBuf)) call_v(e, 0xBF65AC, 0, {old});   // free
-            const u32 p = call_i(e, 0xBF681B, 0, {nb});                       // operator new
+            if (const u32 old = e.r32(kTrBuf)) call_v(e, ::game::exe::fn::ship::deleteSlot, 0, {old});   // free
+            const u32 p = call_i(e, ::game::exe::fn::crt::newMemory, 0, {nb});                       // operator new
             e.w32(kTrBuf, p);
             if (p) {
                 e.w32(kTrCap, nb);
@@ -200,7 +200,7 @@ void trace_fill_submit_af26a0(E& e, u32 t, u32 ctx, u32 f1, u32 f2, u32 a3) {
         for (int k = 0; k < 3; ++k) e.wf(v + 0x9C + 4 * k, neg_sub(e.rf(v + 0xC + 4 * k)));
         pair(v + 0xB4, v + 0xAC, e.r32(desc + 0x5C) + 0x1C);
         pair(v + 0xB8, v + 0xB0, e.r32(desc + 0x5C) + 0x20);
-        if (!(e.r8(cam + 0x5C) & 2)) call_v(e, 0xB6DB70, cam, {});  // RefreshWorldMatrix(camera)
+        if (!(e.r8(cam + 0x5C) & 2)) call_v(e, ::game::exe::fn::node::refreshWorld, cam, {});  // RefreshWorldMatrix(camera)
         float f[3], g[3], nf[3];
         for (int k = 0; k < 3; ++k) {
             f[k] = e.rf(cam + 0xF0 + 4 * k);
@@ -257,7 +257,7 @@ void trace_fill_submit_af26a0(E& e, u32 t, u32 ctx, u32 f1, u32 f2, u32 a3) {
     e.w32(el + 0x18, prim);
     e.w32(el + 0x10, vert);
     call_v(e, vfn(e, stream, 0x14), stream, {});                     // Unlock
-    call_v(e, 0xB748E0, t, {ctx, x87copy(f1), x87copy(f2), a3});     // NativeGeneratedModel_Render
+    call_v(e, ::game::exe::fn::hotScene::drawMeshNode, t, {ctx, x87copy(f1), x87copy(f2), a3});     // NativeGeneratedModel_Render
 }
 
 }  // namespace wgeo

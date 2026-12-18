@@ -149,7 +149,7 @@ template <class Mem> RowStatus SerializeRow(uint32_t L, int32_t id, std::vector<
 }
 
 // L of the game: [[0xE188A8] + 1A10h] (worldPtr: the selftest points it at its own block)
-template <class Mem> uint32_t GameLuaState(uint32_t worldPtr = 0xE188A8u) {
+template <class Mem> uint32_t GameLuaState(uint32_t worldPtr = ::game::exe::var::theGame) {
     uint32_t world = 0, L = 0;
     if (!Mem::Copy(&world, worldPtr, 4) || !world) return 0;
     if (!Mem::Copy(&L, world + 0x1A10u, 4)) return 0;

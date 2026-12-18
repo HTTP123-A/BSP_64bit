@@ -27,25 +27,25 @@
 
 namespace ultra::shipphys {
 namespace {
-
+static_assert(sizeof(void*) == 4, "exe structs exist only in the 32-bit DLL");
 
 // ---- addresses (MOD\migrate\physics\SHIP_MAP.md; exe bytes checked by tools\exe.py)
-constexpr uintptr_t kHydro = 0x9329C0;           // thiscall (ctrl, float dt), ret 4; first insn sub esp,25Ch (6 bytes)
+constexpr uintptr_t kHydro = ::game::exe::fn::other::BSP_UnitController_ApplyHydroForces;           // thiscall (ctrl, float dt), ret 4; first insn sub esp,25Ch (6 bytes)
 const uint8_t kOrig[6] = {0x81, 0xEC, 0x5C, 0x02, 0x00, 0x00};
-constexpr uintptr_t kWater = 0x78CF20;           // float thiscall (world, x, z), ret 8
-constexpr uintptr_t kHealth = 0x923BE0;          // float thiscall (unit)
-constexpr uintptr_t kAddForce = 0xC35360, kAddTorque = 0xC35330, kSetLin = 0xC37E50, kSetAng = 0xC37E20;
-constexpr uintptr_t kGame = 0xE188A8;            // [game]+19F0h = world for the water sampler
-constexpr uintptr_t kShipGlobals = 0xF8753C;     // singleton 0x424C40 returns this when set
-constexpr uintptr_t kStepCounter = 0xF876B0, kSimClock = 0xF876A4;
-constexpr uintptr_t kHeelSite = 0x933AA7, kHeelCave = 0xCE1220, kWrSite = 0xCE135B, kWrCave = 0xCE19C0;
-constexpr uintptr_t kEnv = 0x109FF00, kInterruptTime = 0x7FFE0008;
+constexpr uintptr_t kWater = ::game::exe::fn::sea::waveHeight;           // float thiscall (world, x, z), ret 8
+constexpr uintptr_t kHealth = ::game::exe::fn::entity::health;          // float thiscall (unit)
+constexpr uintptr_t kAddForce = ::game::exe::fn::physics::addForce, kAddTorque = ::game::exe::fn::physics::addTorque, kSetLin = ::game::exe::fn::physics::setSpeed, kSetAng = ::game::exe::fn::physics::setSpin;
+constexpr uintptr_t kGame = ::game::exe::var::theGame;            // [game]+19F0h = world for the water sampler
+constexpr uintptr_t kShipGlobals = ::game::exe::var::data::shipGlobals;     // singleton 0x424C40 returns this when set
+constexpr uintptr_t kStepCounter = ::game::exe::var::stepNumber, kSimClock = ::game::exe::var::gameTime;
+constexpr uintptr_t kHeelSite = 0x933AA7, kHeelCave = ::game::exe::var::rdata::rdata_CE1220, kWrSite = ::game::exe::var::rdata::rdata_CE135B, kWrCave = ::game::exe::var::rdata::rdata_CE19C0;
+constexpr uintptr_t kEnv = ::game::exe::var::weather::waveHeight, kInterruptTime = 0x7FFE0008;
 
-using HydroFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t*, float)>;
-using WaterFn = x32::GuestFn<x32::CC_THISCALL, float(void*, float, float)>;
-using HealthFn = x32::GuestFn<x32::CC_THISCALL, float(void*)>;
-using KindFn = x32::GuestFn<x32::CC_THISCALL, bool(void*, int)>;
-using VecFn = x32::GuestFn<x32::CC_THISCALL, void(void*, const float*)>;
+using HydroFn = void(__thiscall*)(uint8_t*, float);
+using WaterFn = float(__thiscall*)(void*, float, float);
+using HealthFn = float(__thiscall*)(void*);
+using KindFn = bool(__thiscall*)(void*, int);
+using VecFn = void(__thiscall*)(void*, const float*);
 
 HydroFn g_tramp;                                 // sub esp,25Ch ; jmp 0x9329C6
 bool g_replace;
@@ -74,7 +74,7 @@ double Us(const LARGE_INTEGER& a, const LARGE_INTEGER& b) { return double(b.Quad
 struct WaterCtx { void* world; float h[BSPS_MAX_ELEM]; float xz[BSPS_MAX_ELEM][2]; unsigned n; };
 float __cdecl WaterCb(void* p, float x, float z) {
     WaterCtx* c = static_cast<WaterCtx*>(p);
-    const float h = x32::fn_cast<WaterFn>(kWater)(c->world, x, z);
+    const float h = reinterpret_cast<WaterFn>(kWater)(c->world, x, z);
     if (c->n < BSPS_MAX_ELEM) { c->h[c->n] = h; c->xz[c->n][0] = x; c->xz[c->n][1] = z; ++c->n; }
     return h;
 }
@@ -125,9 +125,9 @@ bool Snapshot(uint8_t* ctrl, float dt, BspsHydroIn& in, const char** why) {
         memcpy(in.leak_point, Field<float*>(L, 0x20), 12 * nl);
     }
     // two virtual reads the original makes (no side effects): IsKindOf(8) and health (0x923BE0)
-    const uint32_t* vt = At<const uint32_t*>(reinterpret_cast<uintptr_t>(unit));
-    in.is_sub = x32::fn_cast<KindFn>(vt[0x5C / 4])(unit, 8) ? 1 : 0;
-    in.health = x32::fn_cast<HealthFn>(kHealth)(unit);
+    void** vt = *reinterpret_cast<void***>(unit);
+    in.is_sub = reinterpret_cast<KindFn>(vt[0x5C / 4])(unit, 8) ? 1 : 0;
+    in.health = reinterpret_cast<HealthFn>(kHealth)(unit);
     in.patch = g_patch;
     in.patch.is_rain = At<uint8_t>(kEnv + 8);
     in.patch.wave_height = At<float>(kEnv);
@@ -210,8 +210,8 @@ void Apply(uint8_t* ctrl, const BspsHydroOut& o, uint32_t nLeak) {
     uint8_t* body = Field<uint8_t*>(ctrl, 0x2C);
     if (o.disabled_path) {                                   // 0x9329CF..0x932A1A
         const float z[3] = {0, 0, 0};
-        x32::fn_cast<VecFn>(kSetLin)(body, z);
-        x32::fn_cast<VecFn>(kSetAng)(body, z);
+        reinterpret_cast<VecFn>(kSetLin)(body, z);
+        reinterpret_cast<VecFn>(kSetAng)(body, z);
         Field<uint32_t>(body, 0x50) |= 4;
     } else {
         uint8_t* L = unit + 0x10D4;
@@ -220,8 +220,8 @@ void Apply(uint8_t* ctrl, const BspsHydroOut& o, uint32_t nLeak) {
         Field<float>(L, 0x2C) = o.leak_total_rate;
         if (nLeak) { memcpy(Field<float*>(L, 0x18), o.leak_rate, 4 * nLeak); memcpy(Field<float*>(L, 0x1C), o.leak_water, 4 * nLeak); }
         memcpy(ctrl + 0x68, o.scratch, sizeof o.scratch);
-        x32::fn_cast<VecFn>(kAddForce)(body, o.force);
-        x32::fn_cast<VecFn>(kAddTorque)(body, o.torque);
+        reinterpret_cast<VecFn>(kAddForce)(body, o.force);
+        reinterpret_cast<VecFn>(kAddTorque)(body, o.torque);
     }
     memset(ctrl + 0x378, 0, 24);                             // 0x933B40: from the zero vector 0xF87574
 }
@@ -229,9 +229,9 @@ void Apply(uint8_t* ctrl, const BspsHydroOut& o, uint32_t nLeak) {
 // loai don vi tu IsKindOf (vt[5Ch]); id cua 0x746B90: DD 7, SS 8, CV 9, Cruiser 0Ah, Cargo 0Bh, LS 0Ch, BB 0Dh, PT 0Eh
 uint32_t UnitType(uint8_t* unit) {
     static const int kIds[] = {8, 0x0E, 0x0C, 0x0B, 9, 0x0D, 0x0A, 7};
-    const uint32_t* vt = At<const uint32_t*>(reinterpret_cast<uintptr_t>(unit));
+    void** vt = *reinterpret_cast<void***>(unit);
     for (int id : kIds)
-        if (x32::fn_cast<KindFn>(vt[0x5C / 4])(unit, id)) return uint32_t(id);
+        if (reinterpret_cast<KindFn>(vt[0x5C / 4])(unit, id)) return uint32_t(id);
     return 0;
 }
 
@@ -306,7 +306,7 @@ void __fastcall HydroHook(uint8_t* ctrl, void*, float dt) {
         return;
     }
     uint16_t cw = 0;
-    cw = x32::asm_cw();
+    __asm { fnstcw cw }
     WaterCtx wc{};
     wc.world = Field<void*>(At<uint8_t*>(kGame), 0x19F0);
     BspsHydroOut o;
@@ -386,7 +386,7 @@ void __fastcall HydroHook(uint8_t* ctrl, void*, float dt) {
         if (HeelTorque(ctrl, in, wc, hq)) {
             bsps_heel_legacy(&in, old);                  // 0 neu exe khong co cave HEEL
             const float d[3] = {hq[0] - old[0], hq[1] - old[1], hq[2] - old[2]};
-            x32::fn_cast<VecFn>(kAddTorque)(body, d);
+            reinterpret_cast<VecFn>(kAddTorque)(body, d);
         }
     }
     if (call == 1) {
@@ -398,7 +398,16 @@ void __fastcall HydroHook(uint8_t* ctrl, void*, float dt) {
     Stats();
 }
 
-x32::u32 MakeTrampoline() { return x32::host_fn("original", x32::core_fn(static_cast<x32::u32>(kHydro))); }
+uint8_t* MakeTrampoline() {
+    auto* t = static_cast<uint8_t*>(VirtualAlloc(nullptr, 16, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+    if (!t) return nullptr;
+    memcpy(t, kOrig, 6);                                    // sub esp,25Ch
+    t[6] = 0xE9;
+    const int32_t rel = int32_t((kHydro + 6) - (uintptr_t(t) + 11));
+    memcpy(t + 7, &rel, 4);
+    FlushInstructionCache(GetCurrentProcess(), t, 16);
+    return t;
+}
 
 void ReadPatchConstants() {
     memset(&g_patch, 0, sizeof g_patch);
@@ -418,21 +427,35 @@ void ReadPatchConstants() {
 }
 
 // ---------------------------------------------------------------- P3c: lai 0x92E8C0 + toc do doc 0x92D300
-constexpr uintptr_t kSteer = 0x92E8C0, kAxial = 0x92D300, kYawRate = 0x811890, kAtanCrt = 0xBF8490;
+constexpr uintptr_t kSteer = ::game::exe::fn::unitController::applySteering, kAxial = ::game::exe::fn::ship::drive, kYawRate = ::game::exe::fn::ship::yawRateNow, kAtanCrt = ::game::exe::fn::libcrt::atan;
 const uint8_t kSteerOrig[7] = {0x83, 0xEC, 0x58, 0xD9, 0x44, 0x24, 0x60};   // sub esp,58h ; fld [esp+60h]
 const uint8_t kAxialOrig[6] = {0x83, 0xEC, 0x44, 0x56, 0x8B, 0xF1};         // sub esp,44h ; push esi ; mov esi,ecx
-using MotionFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t*, float, float)>;
-using YawFn = x32::GuestFn<x32::CC_THISCALL, float(void*, float)>;
+using MotionFn = void(__thiscall*)(uint8_t*, float, float);
+using YawFn = float(__thiscall*)(void*, float);
 MotionFn g_steerTramp, g_axialTramp;
 
-float __cdecl YawCb(void* unit, float rudder) { return x32::fn_cast<YawFn>(kYawRate)(unit, rudder); }
+float __cdecl YawCb(void* unit, float rudder) { return reinterpret_cast<YawFn>(kYawRate)(unit, rudder); }
 float __cdecl AtanCb(void*, float x) {                 // CRT _CIatan: doi so va ket qua o ST(0)
     float r;
-    r = static_cast<float>(x32::asm_crt(static_cast<x32::u32>(kAtanCrt), x));
+    __asm {
+        fld x
+        mov eax, kAtanCrt
+        call eax
+        fstp r
+    }
     return r;
 }
 
-MotionFn MakeTramp(const uint8_t*, size_t, uintptr_t fn) { return MotionFn(x32::host_fn("original", x32::core_fn(static_cast<x32::u32>(fn)))); }
+MotionFn MakeTramp(const uint8_t* orig, size_t n, uintptr_t fn) {
+    auto* t = static_cast<uint8_t*>(VirtualAlloc(nullptr, 32, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+    if (!t) return nullptr;
+    memcpy(t, orig, n);
+    t[n] = 0xE9;
+    const int32_t rel = int32_t((fn + n) - (uintptr_t(t) + n + 5));
+    memcpy(t + n + 1, &rel, 4);
+    FlushInstructionCache(GetCurrentProcess(), t, 32);
+    return reinterpret_cast<MotionFn>(t);
+}
 
 void __fastcall SteerHook(uint8_t* ctrl, void*, float toTurn, float dt) {
     InterlockedIncrement(&g_steerCalls);
@@ -445,15 +468,15 @@ void __fastcall SteerHook(uint8_t* ctrl, void*, float toTurn, float dt) {
     in.dt = dt; in.to_turn = toTurn; in.rudder = Field<float>(ctrl, 0x80);
     memcpy(in.body, body + 8, 48);
     memcpy(in.w, mot + 0x0C, 12);
-    const uint32_t* vt = At<const uint32_t*>(reinterpret_cast<uintptr_t>(unit));
-    in.kind0e = x32::fn_cast<KindFn>(vt[0x5C / 4])(unit, 0x0E) ? 1 : 0;
+    void** vt = *reinterpret_cast<void***>(unit);
+    in.kind0e = reinterpret_cast<KindFn>(vt[0x5C / 4])(unit, 0x0E) ? 1 : 0;
     in.unit_1030 = Field<float>(unit, 0x1030);
     in.g220 = Field<float>(st, 0x220); in.g224 = Field<float>(st, 0x224);
     BspsSteerOut o;
     if (g_replace) {
         bsps_steer(&in, YawCb, AtanCb, unit, &o);
         Field<float>(ctrl, 0x80) = o.rudder;
-        x32::fn_cast<VecFn>(kSetAng)(body, o.w);
+        reinterpret_cast<VecFn>(kSetAng)(body, o.w);
         return;
     }
     g_steerTramp(ctrl, toTurn, dt);
@@ -483,7 +506,7 @@ void __fastcall AxialHook(uint8_t* ctrl, void*, float target, float dt) {
     BspsAxialOut o;
     if (g_replace) {
         bsps_axial(&in, &o);
-        x32::fn_cast<VecFn>(kSetLin)(body, o.v);
+        reinterpret_cast<VecFn>(kSetLin)(body, o.v);
         return;
     }
     g_axialTramp(ctrl, target, dt);
@@ -516,7 +539,7 @@ void Install() {
     if (bsps_sizeof_in() != sizeof(BspsHydroIn)) { Log("shipphys: library struct size mismatch - NOT installed"); return; }
     ReadPatchConstants();
     HeelIni();
-    g_tramp = x32::fn_cast<HydroFn>(MakeTrampoline());
+    g_tramp = reinterpret_cast<HydroFn>(MakeTrampoline());
     if (!g_tramp) { Log("shipphys: trampoline alloc failed - NOT installed"); return; }
     if (g_traceLeft > 0) g_trace = fopen("shiptrace.bin", "wb");
     if (!HookJmpCounted("shipphys", kHydro, kOrig, sizeof kOrig, reinterpret_cast<const void*>(&HydroHook), &g_calls)) return;
@@ -543,5 +566,3 @@ void SetReplace(bool on) { g_replace = on; }
 bool HeelLaw(BspsHeelParams& p, bool& subFade) { p = g_heelP; subFade = g_heelSubWr; return g_heelModel != 0; }
 BspsHeelState* HeelOf(uint8_t* ctrl, uint8_t* unit, uint32_t& type) { HeelSlot* s = HeelFind(ctrl, unit); type = s->type; return &s->st; }
 }  // namespace ultra::shipphys
-
-#include "../../register_shipphys.inc"

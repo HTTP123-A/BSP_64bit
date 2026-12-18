@@ -14,20 +14,20 @@
 
 namespace mr {
 
-constexpr u32 WL_LUA_CTOR = 0xB65F50;      // LuaObject_Construct (ecx), ret 0
-constexpr u32 WL_LUA_FIRST = 0xB67080;     // LuaObject_IterateFirst(key, value), ret 8
-constexpr u32 WL_LUA_NEXT = 0xB67190;      // LuaObject_IterateNext(key, value), ret 8
-constexpr u32 WL_LUA_UNBOUND = 0xB66420;   // LuaObject_IsUnbound(key) -> al, ret 4
-constexpr u32 WL_LUA_ISTABLE = 0xB661B0;   // LuaObject_IsTable() -> al
-constexpr u32 WL_LUA_GETSTR = 0xB662B0;    // LuaObject_GetString() -> const char*
-constexpr u32 WL_LUA_DTOR = 0xB67700;      // LuaObject_Destruct
-constexpr u32 WL_STRMAP_AT = 0x49C9C0;     // map<NativeString, NativeString>::operator[](const NativeString*) -> value*, ret 4
-constexpr u32 WL_POOL_ALLOC = 0xBD1120;    // SizedStoragePool::AllocateBlock(size, 1) -> ptr, ret 8
-constexpr u32 WL_VEC_PUSH = 0x450540;      // vector<NativeString>::push_back(const NativeString*), ret 4 (ecx = {?, first, last, end})
-constexpr u32 WL_NAMEMAP_AT = 0x8EC460;    // PowerupRandomNameMap_LookupOrInsert(const NativeString*) -> vector*, ret 4
-constexpr u32 WL_VEC_ASSIGN = 0x506C80;    // StringVector_Assign(const vector*), ret 4
-constexpr u32 WL_RANGE_DESTROY = 0x432050; // NativeStringRange_Destroy (ecx = first, edx = last, 2 dead stack args), ret 8
-constexpr u32 WL_STREQ_I = 0x425850;       // NativeString_EqualsCStringInsensitive(const char*) -> al, ret 4
+constexpr u32 WL_LUA_CTOR = ::game::exe::fn::luaObject::construct;      // LuaObject_Construct (ecx), ret 0
+constexpr u32 WL_LUA_FIRST = ::game::exe::fn::mission::firstPair;     // LuaObject_IterateFirst(key, value), ret 8
+constexpr u32 WL_LUA_NEXT = ::game::exe::fn::mission::nextPair;      // LuaObject_IterateNext(key, value), ret 8
+constexpr u32 WL_LUA_UNBOUND = ::game::exe::fn::mission::pairsOver;   // LuaObject_IsUnbound(key) -> al, ret 4
+constexpr u32 WL_LUA_ISTABLE = ::game::exe::fn::luaObject::isTable;   // LuaObject_IsTable() -> al
+constexpr u32 WL_LUA_GETSTR = ::game::exe::fn::lua::text;    // LuaObject_GetString() -> const char*
+constexpr u32 WL_LUA_DTOR = ::game::exe::fn::lua::end;      // LuaObject_Destruct
+constexpr u32 WL_STRMAP_AT = ::game::exe::fn::other::BSP_TrafficPairMap_LookupOrInsert;     // map<NativeString, NativeString>::operator[](const NativeString*) -> value*, ret 4
+constexpr u32 WL_POOL_ALLOC = ::game::exe::fn::other::BSP_SizedStoragePool_AllocateBlock;    // SizedStoragePool::AllocateBlock(size, 1) -> ptr, ret 8
+constexpr u32 WL_VEC_PUSH = ::game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540;      // vector<NativeString>::push_back(const NativeString*), ret 4 (ecx = {?, first, last, end})
+constexpr u32 WL_NAMEMAP_AT = ::game::exe::fn::mission::variantsOf;    // PowerupRandomNameMap_LookupOrInsert(const NativeString*) -> vector*, ret 4
+constexpr u32 WL_VEC_ASSIGN = ::game::exe::fn::other::BSP_StringVector_Assign;    // StringVector_Assign(const vector*), ret 4
+constexpr u32 WL_RANGE_DESTROY = ::game::exe::fn::other::STL_NativeStringRange_Destroy_00432050; // NativeStringRange_Destroy (ecx = first, edx = last, 2 dead stack args), ret 8
+constexpr u32 WL_STREQ_I = ::game::exe::fn::nativeString::equalsCStringInsensitive;       // NativeString_EqualsCStringInsensitive(const char*) -> al, ret 4
 
 // inline strlen of the exe (byte loop, no null check)
 template <class E>
@@ -61,7 +61,7 @@ template <class E>
 void wl_escape_tree_979730(E& e, u32 s, u32 sec, u32 tbl, u32 prefix);
 template <class E>
 inline void wl_escape_tree_recurse(E& e, u32 s, u32 sec, u32 tbl, u32 prefix) { wl_escape_tree_979730(e, s, sec, tbl, prefix); }
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 template <u32 K>
 inline void wl_escape_tree_recurse(Game32EnvT<K>&, u32 s, u32 sec, u32 tbl, u32 prefix) {
     Game32EnvT<K> e2;
@@ -136,7 +136,7 @@ void wl_escape_section_979990(E& e, u32 s, u32 sec, u32 tbl) {
                 msg_append(e, s + 0x114, np, nl);
                 msg_append(e, sec, np, nl);
             }
-            call_v(e, 0x979730, s, {sec, V, N});   // WarningManager_LoadEscapeTree
+            call_v(e, ::game::exe::fn::other::BSP_WarningManager_LoadEscapeTree, s, {sec, V, N});   // WarningManager_LoadEscapeTree
             if (np) msg_free(e, np, nl);
             call_v(e, WL_LUA_NEXT, tbl, {K, V});
         } while (!wl_al(e, WL_LUA_UNBOUND, tbl, {K}));
@@ -153,28 +153,28 @@ struct WlEventKind {
     u32 name, size, ctor;
 };
 constexpr WlEventKind WL_EVENTS[22] = {
-    {0xD18A84, 0x3C, 0x97A450},  // "kill"          KillSubscription
-    {0xD1B438, 0x80, 0x97C2C0},  // "hit"           HitSubscription
-    {0xD19074, 0x2C, 0x97A620},  // "exitzone"      ExitZoneSubscription
-    {0xD1B894, 0x1C, 0x97A790},  // "input"         InputSubscription
-    {0xD03A6C, 0x1C, 0x97A8B0},  // "surrender"     SurrenderSubscription
-    {0xD1B88C, 0x38, 0x97C560},  // "failure"       FailureSubscription
-    {0xD0054C, 0x28, 0x97A9D0},  // "leak"          LeakSubscription
-    {0xCE6798, 0x28, 0x97AAF0},  // "fire"          FireSubscription
-    {0xCFD994, 0x2C, 0x97AC10},  // "repair"        RepairSubscription
-    {0xD1B884, 0x3C, 0x97C6D0},  // "zone"          ZoneSubscription
-    {0xD186C4, 0x4C, 0x97C8A0},  // "command"       CommandEventSubscription
-    {0xCFD964, 0x2C, 0x97AD80},  // "target"        TargetSubscription
-    {0xD08770, 0x2C, 0x97AEF0},  // "ammoType"      AmmoTypeSubscription
-    {0xCF86B8, 0x3C, 0x97B060},  // "stock"         StockSubscription
-    {0xD1B880, 0x2C, 0x97CAD0},  // "gui"           GuiSubscription
-    {0xD1B874, 0x2C, 0x97CC40},  // "generate"      GenerateSubscription
-    {0xD199D0, 0x2C, 0x97CDB0},  // "player"        PlayerSubscription
-    {0xD1B868, 0x1C, 0x97CF20},  // "musicOver"     MusicOverSubscription
-    {0xD1B860, 0x3C, 0x97D040},  // "chat"          ChatSubscription
-    {0xD1B850, 0x2C, 0x97D210},  // "entityKilled"  EntityKilledSubscription
-    {0xD1B844, 0x1C, 0x97B230},  // "shipLanded"    ShipLandedSubscription
-    {0xD1B83C, 0x30, 0x97D380},  // "hpEvent"       HpEventSubscription
+    {::game::exe::var::text::kill, 0x3C, ::game::exe::fn::script::KillSubscription_Construct},  // "kill"          KillSubscription
+    {::game::exe::var::text::hit, 0x80, ::game::exe::fn::script::HitSubscription_Construct},  // "hit"           HitSubscription
+    {::game::exe::var::text::exitzone, 0x2C, ::game::exe::fn::script::ExitZoneSubscription_Construct},  // "exitzone"      ExitZoneSubscription
+    {::game::exe::var::text::input, 0x1C, ::game::exe::fn::camera_and_input::InputSubscription_Construct},  // "input"         InputSubscription
+    {::game::exe::var::text::surrender, 0x1C, ::game::exe::fn::render::SurrenderSubscription_Construct},  // "surrender"     SurrenderSubscription
+    {::game::exe::var::text::failure, 0x38, ::game::exe::fn::script::FailureSubscription_Construct},  // "failure"       FailureSubscription
+    {::game::exe::var::text::leak, 0x28, ::game::exe::fn::ships::LeakSubscription_Construct},  // "leak"          LeakSubscription
+    {::game::exe::var::text::fire, 0x28, ::game::exe::fn::script::FireSubscription_Construct},  // "fire"          FireSubscription
+    {::game::exe::var::text::repair, 0x2C, ::game::exe::fn::ships::RepairSubscription_Construct},  // "repair"        RepairSubscription
+    {::game::exe::var::text::zone, 0x3C, ::game::exe::fn::script::BSP_ZoneSubscription_Construct},  // "zone"          ZoneSubscription
+    {::game::exe::var::text::command, 0x4C, ::game::exe::fn::mission::CommandEventSubscription_Construct},  // "command"       CommandEventSubscription
+    {::game::exe::var::text::target, 0x2C, ::game::exe::fn::ai::TargetSubscription_Construct},  // "target"        TargetSubscription
+    {::game::exe::var::text::ammoType, 0x2C, ::game::exe::fn::scene::AmmoTypeSubscription_Construct},  // "ammoType"      AmmoTypeSubscription
+    {::game::exe::var::text::stock, 0x3C, ::game::exe::fn::script::StockSubscription_Construct},  // "stock"         StockSubscription
+    {::game::exe::var::text::gui_D1B880, 0x2C, ::game::exe::fn::menu::GuiSubscription_Construct},  // "gui"           GuiSubscription
+    {::game::exe::var::text::generate, 0x2C, ::game::exe::fn::script::GenerateSubscription_Construct},  // "generate"      GenerateSubscription
+    {::game::exe::var::text::player, 0x2C, ::game::exe::fn::script::PlayerSubscription_Construct},  // "player"        PlayerSubscription
+    {::game::exe::var::text::musicOver, 0x1C, ::game::exe::fn::sound::MusicOverSubscription_Construct},  // "musicOver"     MusicOverSubscription
+    {::game::exe::var::text::chat, 0x3C, ::game::exe::fn::script::BSP_ChatSubscription_Construct},  // "chat"          ChatSubscription
+    {::game::exe::var::text::entityKilled, 0x2C, ::game::exe::fn::scene::EntityKilledSubscription_Construct},  // "entityKilled"  EntityKilledSubscription
+    {::game::exe::var::text::shipLanded, 0x1C, ::game::exe::fn::ships::ShipLandedSubscription_Construct},  // "shipLanded"    ShipLandedSubscription
+    {::game::exe::var::text::hpEvent, 0x30, ::game::exe::fn::script::BSP_HpEventSubscription_Construct},  // "hpEvent"       HpEventSubscription
 };
 template <class E>
 inline u32 wl_new_ctor(E& e, u32 size, u32 ctor) {
@@ -185,8 +185,8 @@ template <class E>
 u32 wl_parse_event_97e360(E& e, u32 name, u32 arg) {
     u32 obj = 0;
     const u32 p = e.r32(name + 4);
-    if (p && call_i(e, MSG_STRICMP, 0, {p, 0xCE74A0}) == 0) {   // "recon"
-        obj = wl_new_ctor(e, 0x4C, 0x97A220);                      // ReconSubscription
+    if (p && call_i(e, MSG_STRICMP, 0, {p, ::game::exe::var::text::recon}) == 0) {   // "recon"
+        obj = wl_new_ctor(e, 0x4C, ::game::exe::fn::ships::ReconSubscription_Construct);                      // ReconSubscription
     } else {
         for (const WlEventKind& k : WL_EVENTS) {
             if (wl_al(e, WL_STREQ_I, name, {k.name})) {
@@ -208,7 +208,7 @@ template <class E>
 void wl_msg_tree_97f570(E& e, u32 s, u32 map, u32 tbl, u32 prefix);
 template <class E>
 inline void wl_msg_tree_recurse(E& e, u32 s, u32 map, u32 tbl, u32 prefix) { wl_msg_tree_97f570(e, s, map, tbl, prefix); }
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 template <u32 K>
 inline void wl_msg_tree_recurse(Game32EnvT<K>&, u32 s, u32 map, u32 tbl, u32 prefix) {
     Game32EnvT<K> e2;

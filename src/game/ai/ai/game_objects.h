@@ -1,7 +1,7 @@
 // game_objects.h - the game's objects that only the AI touches: the pilot of a plane, its tasks, coast lines, avoid zones. Units: ../lua_cpp/game_types.h.
 // "?" = guessed from its use.
 #pragma once
-#include "../../script/lua_cpp/game_types.h"
+#include "../lua_cpp/game_types.h"
 #include "clean/avoid.h"
 #include "clean/formation.h"
 

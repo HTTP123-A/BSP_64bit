@@ -203,8 +203,12 @@ bool packedMatrix(PackedAnimator* self, Matrix* to, s32 movement, float time) {
     if (!self->ready || !self->track) return false;
     const auto* frame = reinterpret_cast<const float*>(call<const PackedFrame*>(::game::exe::fn::scene::packedFrame, self->track, {movement, time}));
     auto* out = reinterpret_cast<float*>(to);                               // B75DE0: word by word in the game's order (the frame may lie in the same memory)
-    for (int i = 0; i < 12; ++i) out[(i % 4) * 4 + i / 4] = frame[i];
-    out[3] = out[7] = out[11] = 0.0f;
+    for (int i = 0; i < 11; ++i) out[(i % 4) * 4 + i / 4] = frame[i];       // the frame may lie in the same memory: the order is the game's
+    const float last = frame[11];                                         // loaded before the first zero is written
+    out[3] = 0.0f;
+    out[7] = 0.0f;
+    out[14] = last;
+    out[11] = 0.0f;
     out[15] = 1.0f;
     return true;
 }

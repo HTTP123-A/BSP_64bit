@@ -6,23 +6,23 @@
 namespace vfsa {
 
 // ---- exe children that stay in the exe (called through Env::call)
-constexpr u32 kStrResize = 0x41DD40;     // BSP_NativeString_Resize      thiscall(str, len, 1) ret 8
-constexpr u32 kStrAssign = 0x41E870;     // BSP_NativeString_Assign      thiscall(str, cstr) ret 4
-constexpr u32 kStrSubstring = 0x469840;  // BSP_NativeString_Substring   thiscall(str, out, pos, n) ret 0Ch -> EAX
-constexpr u32 kStrEqualsI = 0x435C40;    // BSP_NativeString_EqualsInsensitive thiscall(str, other) ret 4 -> AL
-constexpr u32 kStrLower = 0x4BCC00;      // BSP_String_LowercaseAscii    thiscall(str) ret
-constexpr u32 kPoolGet = 0x419CC0;       // BSP_SizedStoragePool_GetSingleton () -> EAX
-constexpr u32 kPoolReturn = 0xBD1510;    // BSP_SizedStoragePool_ReturnBlock thiscall(pool, ptr, size, 1) ret 0Ch
-constexpr u32 kFree = 0xBF65AC;          // _free cdecl(p)
-constexpr u32 kNew = 0xBF681B;           // operator new cdecl(n) -> EAX
-constexpr u32 kLogPrintf = 0x4254B0;     // empty debug printf (cdecl, plain ret)
-constexpr u32 kGuardEnter = 0xB33AD0;    // BSP_Renderer_EnterOptionalGuard thiscall(r) ret -> AL
-constexpr u32 kGuardLeave = 0xB33B00;    // BSP_Renderer_LeaveOptionalGuard thiscall(r, dword(AL + stack garbage)) ret 4
-constexpr u32 kGuardFlag = 0x108D6DC;    // u8: renderer guard enabled
-constexpr u32 kRenderer = 0xF8D394;      // u32: renderer singleton
+constexpr u32 kStrResize = ::game::exe::fn::other::BSP_NativeString_Resize;     // BSP_NativeString_Resize      thiscall(str, len, 1) ret 8
+constexpr u32 kStrAssign = ::game::exe::fn::other::BSP_NativeString_Assign;     // BSP_NativeString_Assign      thiscall(str, cstr) ret 4
+constexpr u32 kStrSubstring = ::game::exe::fn::other::BSP_NativeString_Substring;  // BSP_NativeString_Substring   thiscall(str, out, pos, n) ret 0Ch -> EAX
+constexpr u32 kStrEqualsI = ::game::exe::fn::menu::equalNames;    // BSP_NativeString_EqualsInsensitive thiscall(str, other) ret 4 -> AL
+constexpr u32 kStrLower = ::game::exe::fn::other::BSP_String_LowercaseAscii;      // BSP_String_LowercaseAscii    thiscall(str) ret
+constexpr u32 kPoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton;       // BSP_SizedStoragePool_GetSingleton () -> EAX
+constexpr u32 kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;    // BSP_SizedStoragePool_ReturnBlock thiscall(pool, ptr, size, 1) ret 0Ch
+constexpr u32 kFree = ::game::exe::fn::ship::deleteSlot;          // _free cdecl(p)
+constexpr u32 kNew = ::game::exe::fn::crt::newMemory;           // operator new cdecl(n) -> EAX
+constexpr u32 kLogPrintf = ::game::exe::fn::planes::complain;     // empty debug printf (cdecl, plain ret)
+constexpr u32 kGuardEnter = ::game::exe::fn::renderer::enterOptionalGuard;    // BSP_Renderer_EnterOptionalGuard thiscall(r) ret -> AL
+constexpr u32 kGuardLeave = ::game::exe::fn::renderer::leaveOptionalGuard;    // BSP_Renderer_LeaveOptionalGuard thiscall(r, dword(AL + stack garbage)) ret 4
+constexpr u32 kGuardFlag = ::game::exe::var::render::guardFlag;    // u8: renderer guard enabled
+constexpr u32 kRenderer = ::game::exe::var::mission::renderer;      // u32: renderer singleton
 // ---- kernel32 imports (IAT slots of bsp_vanilla.exe, stdcall)
-constexpr u32 kIatGetFileSize = 0xCE2114, kIatLeaveCS = 0xCE2210, kIatEnterCS = 0xCE2218;
-constexpr u32 kIatInterlockedInc = 0xCE221C, kIatInterlockedDec = 0xCE2220;
+constexpr u32 kIatGetFileSize = ::game::exe::var::import::kernel32_GetFileSize, kIatLeaveCS = ::game::exe::var::imports::leaveCriticalSection, kIatEnterCS = ::game::exe::var::imports::enterCriticalSection;
+constexpr u32 kIatInterlockedInc = ::game::exe::var::imports::interlockedIncrement, kIatInterlockedDec = ::game::exe::var::imports::interlockedDecrement;
 
 template <class E>
 inline u32 iat_call(E& e, u32 slot, std::initializer_list<u32> a, u32 ecx = 0) {

@@ -1,1 +1,18 @@
 # abi_check baseline: KIND<TAB>severity<TAB>name accepted on purpose (one line each, with the reason after a tab)
+SIZE	CERTAIN	Legacy32_Device	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+SIZE	CERTAIN	Legacy32_DeviceClass	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+SIZE	CERTAIN	Legacy32_FloatVec	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+SIZE	CERTAIN	Legacy32_HangItem	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+SIZE	CERTAIN	Legacy32_Plane	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+SIZE	CERTAIN	Legacy32_StrRef	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_AsmWpnBss	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_Device	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_DeviceClass	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_FloatVec	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_Game	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_HangItem	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_NarrNode	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_Narrative	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_Plane	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_PlaneHud	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64
+WIDE	CERTAIN	Legacy32_StrRef	32-bit dll/features source (moved from vendor/bsp_src into src/game, one tree 18/12): latent, not built in x64

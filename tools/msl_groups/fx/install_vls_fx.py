@@ -63,18 +63,18 @@ def system(emitters, biggest, sort=1):
     return '\r\n'.join(rows + ['}', 'BoundSphere ', '{', '\tParam Coords 0.0000 10.0000 0.0000 %.4f 1000.0000' % (biggest * 2), '}', ''])
 
 FIRE, GLOW, SMOKE = 'p_fireball_a0000.tga', 'p_glow_add.tga', 'p_animsmoke_0000.tga'   # textures the game's own effects use (missile_booster.pes, smoke_giant.pes)
-ORANGE, WHITE_HOT, SMOKE_WHITE, SPARK = (1.0, 0.62, 0.22), (1.0, 0.95, 0.75), (0.86, 0.86, 0.84), (1.0, 0.7, 0.3)
+ORANGE, WHITE_HOT, SMOKE_WHITE, SPARK = (1.0, 0.42, 0.10), (1.0, 0.85, 0.55), (0.92, 0.91, 0.89), (1.0, 0.55, 0.2)   # 18/12 owner: redder flame, less smoke
 
 FLAME = system([
-    emitter('curtain', 0.6, 1.3, 90.0, [                                   # rises ~10 m/s for 0.6 s: a column ~6 m over the cell
-        particle('flame', FIRE, 'Additive', 0.6, [(0, 1.6), (60, 2.8), (100, 2.0)], [(0, 0.0), (10, 0.9), (70, 0.7), (100, 0.0)], ORANGE, 0.6, 10.0,
+    emitter('curtain', 0.9, 1.3, 120.0, [                                   # rises ~10 m/s for 0.6 s: a column ~6 m over the cell
+        particle('flame', FIRE, 'Additive', 0.7, [(0, 1.8), (60, 3.2), (100, 2.2)], [(0, 0.0), (10, 1.0), (70, 0.85), (100, 0.0)], ORANGE, 0.6, 10.0,
                  anim=(0, 12, 1.0))]),
     emitter('flash', 0.3, 0.35, 40.0, [                                    # the white-yellow foot while the missile clears the deck
         particle('core', GLOW, 'Additive', 0.25, [(0, 3.0), (100, 4.5)], [(0, 1.0), (100, 0.0)], WHITE_HOT, 0.2, 2.0)]),
 ], 6.0)
 SMOKE_CLOUD = system([
-    emitter('cloud', 2.0, 1.5, 24.0, [                                     # grows to ~25 m, rises, drifts, 4..8 s
-        particle('smoke', SMOKE, 'Alpha', 6.0, [(0, 4.0), (25, 14.0), (100, 26.0)], [(0, 0.0), (8, 0.75), (60, 0.45), (100, 0.0)], SMOKE_WHITE,
+    emitter('cloud', 1.6, 1.5, 12.0, [                                     # grows to ~25 m, rises, drifts, 4..8 s
+        particle('smoke', SMOKE, 'Alpha', 4.5, [(0, 3.5), (25, 11.0), (100, 18.0)], [(0, 0.0), (8, 0.40), (60, 0.22), (100, 0.0)], SMOKE_WHITE,
                  2.5, 3.5, wind=1.5, anim=(0, 23, 7.0), rnd_life=33.0)]),
     emitter('sparks', 0.4, 0.6, 30.0, [                                    # a few embers thrown out
         particle('spark', GLOW, 'Additive', 0.9, [(0, 0.35), (100, 0.15)], [(0, 1.0), (100, 0.0)], SPARK, 9.0, 6.0)]),

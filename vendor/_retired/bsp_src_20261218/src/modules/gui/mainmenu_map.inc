@@ -1,0 +1,7 @@
+GUI_ROW(0x588C70, "ui_menu", updateMapPoints, "MainMenuScreen_UpdateMapPointGeometry", void)
+GUI_ROW(0x590600, "ui_menu", destructMainMenu, "MainMenuScreen_Destruct_00590600", void)
+GUI_ROW(0x598B60, "ui_menu", onMenuRowChosen, "MainMenu_OnListboxActivate", void)
+GUI_ROW(0x59CB90, "ui_menu", unitIconIndex, "Unit_GetHudIconIndex", eax)
+GUI_ROW(0x59DD20, "ui_menu", setArrowLine, "HudMapArrowWidget_SetLine", void)
+GUI_ROW(0x5A1C60, "rest_lift2", releaseIconWidgets, "HudMapIcon_ReleaseWidgets", void)
+GUI_ROW(0x5A4200, "rest_lift2", exitMapScreen, "HudMapScreen_Exit", void)

@@ -36,7 +36,7 @@ using u32 = uint32_t;
 template <class T> struct GPtr {
     u32 addr;
 };
-#if defined(BSP_X86) || defined(__i386__)
+#if defined(_M_IX86) || defined(__i386__)
 template <class T> inline T* at(GPtr<T> p) { return reinterpret_cast<T*>(static_cast<uintptr_t>(p.addr)); }
 #else
 inline uintptr_t g_legacy32_base = 0;   // set by the x64 host once the 32-bit image is mapped

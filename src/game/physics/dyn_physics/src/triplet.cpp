@@ -1,4 +1,4 @@
-#include "../../../core/common/port_export.h"
+#include "../../common/port_export.h"
 #include <cstdint>
 
 extern "C" BSP_PORT_EXPORT int BSP_PORT_CDECL dyn_cyclic_equal(
@@ -11,20 +11,20 @@ extern "C" BSP_PORT_EXPORT int BSP_PORT_CDECL dyn_cyclic_equal(
     return 0;
 }
 
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 // Integer-only routine. Neither the adapter nor the core touches x87.
 extern "C" { volatile long dyn_triplet_calls = 0; }
 extern "C" __declspec(naked) void dyn_cyclic_equal_game32() {
-    X64_ASM_OPEN("modules/dyn_physics/src/triplet.cpp:18");
-
-
-
-
-
-
-
-
-
+    __asm {
+        pushfd
+        lock inc dword ptr [dyn_triplet_calls]
+        popfd
+        push edx
+        push eax
+        call dyn_cyclic_equal
+        add esp, 8
+        ret
+    }
 }
 struct DynPhysicsSite {
     std::uint32_t va;
@@ -32,6 +32,6 @@ struct DynPhysicsSite {
     unsigned patch_length;
 };
 extern "C" BSP_PORT_EXPORT const DynPhysicsSite dyn_physics_sites[] = {
-    {0x00c39040, dyn_cyclic_equal_game32, 5}
+    {::game::exe::fn::other::BSP_DynTriplet_CyclicEqual_00C39040, dyn_cyclic_equal_game32, 5}
 };
 #endif

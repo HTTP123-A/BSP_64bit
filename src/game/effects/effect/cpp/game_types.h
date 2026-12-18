@@ -2,7 +2,7 @@
 // The memory is the game's, so places are fixed: unknownXXX fills the gap that starts at XXX, AT() checks a place when compiling.
 // "?" behind a name = guessed from its use.
 #pragma once
-#include "../../../ui/gui/gui_types.h"
+#include "../../gui/gui_types.h"
 #ifndef AT
 #define AT(TYPE, FIELD, OFFSET) static_assert(offsetof(TYPE, FIELD) == OFFSET)
 #endif

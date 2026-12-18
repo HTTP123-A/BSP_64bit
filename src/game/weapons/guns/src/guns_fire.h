@@ -11,23 +11,23 @@
 
 namespace guns {
 
-constexpr u32 X_InputManager = 0x004BEC00;        // static -> mgr*
-constexpr u32 X_MatrixMultiply = 0x00413920;      // thiscall(a, out*, b*) RET 8 -> out*
-constexpr u32 X_MatrixCopy = 0x004134F0;          // thiscall(dst, src*) RET 4
-constexpr u32 X_MuzzleCountRaw = 0x006FDD70;      // thiscall(guncls) -> int
-constexpr u32 X_NextReadyBarrel = 0x007298D0;     // thiscall(gun, idx) RET 4 -> int
-constexpr u32 X_GameSettings = 0x00424C40;        // static -> settings*
-constexpr u32 X_RoleIsAiHeld = 0x00521E70;        // thiscall(unit, role) RET 4 -> AL
-constexpr u32 X_RotateAboutAxis = 0x0085C3F0;     // LTCG: ecx = out*, EDX = vec vao*, [esp] axis*, [esp+4] angle; RET 8
+constexpr u32 X_InputManager = ::game::exe::fn::input::get;        // static -> mgr*
+constexpr u32 X_MatrixMultiply = ::game::exe::fn::ship::multiplied;      // thiscall(a, out*, b*) RET 8 -> out*
+constexpr u32 X_MatrixCopy = ::game::exe::fn::other::BSP_Matrix_Copy4x4X87;          // thiscall(dst, src*) RET 4
+constexpr u32 X_MuzzleCountRaw = ::game::exe::fn::weapons::BSP_GunClass_MuzzleCountRaw;      // thiscall(guncls) -> int
+constexpr u32 X_NextReadyBarrel = ::game::exe::fn::weapons::BSP_Gun_NextReadyBarrel;     // thiscall(gun, idx) RET 4 -> int
+constexpr u32 X_GameSettings = ::game::exe::fn::settings::get;        // static -> settings*
+constexpr u32 X_RoleIsAiHeld = ::game::exe::fn::entity::computerHolds;        // thiscall(unit, role) RET 4 -> AL
+constexpr u32 X_RotateAboutAxis = ::game::exe::fn::turningGun::turnVector;     // LTCG: ecx = out*, EDX = vec vao*, [esp] axis*, [esp+4] angle; RET 8
                                                   // (0x85C3F3 fld [edx+4] dau tien; Gun_Fire 0x73050E: ecx = edx = &D)
-constexpr u32 X_TanF = 0x00412E20;                // (x) RET 4 -> st0
-constexpr u32 X_PowerupMul = 0x00470440;          // thiscall([F88C30], kind, unit) RET 8 -> st0
-constexpr u32 X_VecAt = 0x004181A0;               // thiscall(vector, i) RET 4 -> elem*
-constexpr u32 X_TransformPoint = 0x004142E0;      // thiscall(pt*, out*, mat*) RET 8
-constexpr u32 X_SpawnShot = 0x0072F830;           // thiscall(gun, pos*, local*, dir*, last) RET 10h
-constexpr u32 X_BarrelAt = 0x00728180;            // thiscall(gun+3D0h, i) RET 4 -> elem*
-constexpr u32 X_RearmBarrel = 0x0072D520;         // thiscall(gun, i, 1) RET 8
-constexpr u32 kModifiersGlobal = 0x00F88C30;
+constexpr u32 X_TanF = ::game::exe::fn::other::BSP_Math_TangentX87Float;                // (x) RET 4 -> st0
+constexpr u32 X_PowerupMul = ::game::exe::fn::sea::scatterModifier;          // thiscall([F88C30], kind, unit) RET 8 -> st0
+constexpr u32 X_VecAt = ::game::exe::fn::weapons::fn_4181A0;               // thiscall(vector, i) RET 4 -> elem*
+constexpr u32 X_TransformPoint = ::game::exe::fn::ship::showImpact;      // thiscall(pt*, out*, mat*) RET 8
+constexpr u32 X_SpawnShot = ::game::exe::fn::gun::spawnShot;           // thiscall(gun, pos*, local*, dir*, last) RET 10h
+constexpr u32 X_BarrelAt = ::game::exe::fn::weapons::function_728180;            // thiscall(gun+3D0h, i) RET 4 -> elem*
+constexpr u32 X_RearmBarrel = ::game::exe::fn::gun::rearmBarrel;         // thiscall(gun, i, 1) RET 8
+constexpr u32 kModifiersGlobal = ::game::exe::var::modifiers;
 constexpr float kFireRandA = 6.2831854820251465f; // [0xCE3D9C] = 2pi
 
 // FIX HOUSTON 10/12: Gun_Fire gap sung co DistMax != 0 nhung khong co ban ghi giat nong cho nong idx.
@@ -152,7 +152,7 @@ inline void gun_fire_730160(E& e, u32 self, u8 forced, u32 forced_a, u32 forced_
                 const float qi = (float)((double)q * (double)idx);                // FIMUL
                 spread = qi + (-spread * 0.5f);
             }
-#if defined(BSP_X86)
+#if defined(_M_IX86)
             if (gun_shot_fn f = gun_shot_cb()) f(false, 0, whole, 0.0f, n1 + 1, idx, (u32)(uintptr_t)&spread);
 #endif
         }
@@ -196,7 +196,7 @@ inline void gun_fire_730160(E& e, u32 self, u8 forced, u32 forced_a, u32 forced_
         e.wf(D + 0, bx0 + e.rf(D + 0));
         e.wf(D + 4, bx1 + e.rf(D + 4));
         e.wf(D + 8, bx2 + e.rf(D + 8));
-#if defined(BSP_X86)
+#if defined(_M_IX86)
         if (gun_shot_fn f = gun_shot_cb()) f(true, M, A, B, 0, 0, D);
 #endif
     }

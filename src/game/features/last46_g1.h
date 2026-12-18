@@ -6,7 +6,7 @@
 
 namespace l46 {
 template <class R, class... T> __forceinline R VCallE(u32 self, u32 edx, u32 off, T... a) {   // as VCall, with the EDX the exe passes
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(M<u32>(M<u32>(self) + off)))(self, edx, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(M<u32>(M<u32>(self) + off)))(self, edx, a...);
 }
 }  // namespace l46
 
@@ -24,21 +24,21 @@ __declspec(safebuffers) u32 __fastcall l46_414db0_dirty(u32 self) {   // no /GS 
     u32 src = self + 0x74;
     if (const u32 p = M<u32>(self + 0x3C)) {                    // 414DBF
         if (!M<u8>(p + 0xC8)) l46_414db0_dirty(p);              // 414DC6: parent first (direct, same chain; its clean test inlined)
-        src = l46::ExeThis<u32>(0x413920, self + 0x74, A(tmp), M<u32>(self + 0x3C) + 0xCC);   // 414DCB re-reads the parent
+        src = l46::ExeThis<u32>(int(::game::exe::fn::ship::multiplied), self + 0x74, A(tmp), M<u32>(self + 0x3C) + 0xCC);   // 414DCB re-reads the parent
     }
-    const u32 r = l46::ExeThis<u32>(0x4134F0, self + 0xCC, src);  // Matrix_Copy4x4X87(src) -> this
+    const u32 r = l46::ExeThis<u32>(int(::game::exe::fn::other::BSP_Matrix_Copy4x4X87), self + 0xCC, src);  // Matrix_Copy4x4X87(src) -> this
     M<u8>(self + 0xC8) = 1;
     M<u8>(self + 0x10C) = 0;
     return r;
 }
 __declspec(naked) void l46_414db0_entry() {
-    X64_ASM_OPEN("dll/features/last46_g1.h:35");
-
-
-
-
-
-
+    __asm {
+        cmp byte ptr [ecx + 0xC8], 0
+        jne clean
+        jmp l46_414db0_dirty
+    clean:
+        ret
+    }
 }
 
 // B6DA70 thiscall SceneNode_SetVisibilityFactor(float f, bool all) ret 8: own factor (ACh), then every child (34h first, 3Ch next) if `all`.
@@ -50,14 +50,14 @@ void __fastcall l46_b6da70(u32 self, u32, u32 f, u32 all) {    // f as bits: mov
         l46_b6da70(c, 0, f, all);                               // the exe passes f through fld / fstp (an SNaN becomes a QNaN there)
 }
 __declspec(naked) void l46_b6da70_entry() {
-    X64_ASM_OPEN("dll/features/last46_g1.h:53");
-
-
-
-
-
-
-
+    __asm {
+        push eax
+        push dword ptr [esp + 12]    // all
+        push dword ptr [esp + 12]    // f
+        call l46_b6da70
+        pop eax
+        ret 8
+    }
 }
 
 // B6DAE0 thiscall Transform_SetWorldPosition(const float* p) ret 4: copy xyz to 120h, then tail call vt+34h(this + F0h) with EDX = this + F0h
@@ -74,14 +74,14 @@ u32 __fastcall l46_b6dbc0(u32 self, u32) {
     const u32 g = M<u32>(self + 0xA0);
     if (!g) return 0;                                           // exe: EAX as it came in (no reader: not in ret_bad.inc)
     const u32 fn = M<u32>(M<u32>(g) + 0x3C);
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32)>>(static_cast<uintptr_t>(fn))(g, fn);
+    return reinterpret_cast<u32(__fastcall*)(u32, u32)>(static_cast<uintptr_t>(fn))(g, fn);
 }
 u32 __fastcall l46_b6dbe0(u32 self, u32) {
     M<u32>(self + 0x138) &= 0xFFFFFFCFu;
     const u32 g = M<u32>(self + 0xA0);
     if (!g) return 0;
     const u32 fn = M<u32>(M<u32>(g) + 0x3C);
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32)>>(static_cast<uintptr_t>(fn))(g, fn);
+    return reinterpret_cast<u32(__fastcall*)(u32, u32)>(static_cast<uintptr_t>(fn))(g, fn);
 }
 // getters (keepregs.inc: callers keep ECX / EDX across them; the compiled bodies touch EAX only - checked by the offline test)
 u32 __fastcall l46_b6dc50(u32 self) { return self + 0x164; }            // Node_GetPointLights
@@ -91,7 +91,7 @@ u32 __fastcall l46_b200b0(u32 self) { return M<u32>(self + 0x1B48); }   // D3D9R
 
 // AF0990 GraphicsSingleton_00f8c278_Get(): the object once it exists; the first call (creation under the lifetime manager's lock) runs the exe code
 u32 __cdecl l46_af0990() {
-    if (const u32 g = M<u32>(0xF8C278)) return g;
+    if (const u32 g = M<u32>(int(::game::exe::var::data::data_F8C278))) return g;
     ++l46_fallback[l46::L46_AF0990];
     return l46::OldCdecl<u32>(l46::L46_AF0990);
 }
@@ -104,12 +104,12 @@ u32 __fastcall l46_b73c60(u32 self, u32, u32 sec) {
     if (M<int>(self + 0x58) == cap) {
         int n = cap + cap;
         if (n <= 4) n = 4;                                      // B73C6E jg: signed
-        l46::ExeThis<void>(0xB72E10, v, n);                     // MeshSectionPointers_Reserve
+        l46::ExeThis<void>(int(::game::exe::fn::sectionArray::reserve), v, n);                     // MeshSectionPointers_Reserve
     }
     const u32 p = M<u32>(v) + M<u32>(v + 4) * 4;
     if (p) M<u32>(p) = sec;
     M<u32>(v + 4) += 1;
-    return l46::ExeStd<u32>(M<u32>(0xCE221C), sec + 4);
+    return l46::ExeStd<u32>(M<u32>(int(::game::exe::var::imports::interlockedIncrement)), sec + 4);
 }
 
 // ---- mode 2 checks: run the exe code once, compare what the body would have done

@@ -7,14 +7,14 @@
 
 namespace slod {
 
-constexpr u32 kMemcpy = 0xBF7680;               // CRT memcpy cdecl(dst, src, n)
-constexpr u32 kOperatorNew = 0xBF681B;          // cdecl(size)
-constexpr u32 kCrtFree = 0xBF65AC;              // cdecl(p)
-constexpr u32 kStrResize = 0x41DD40;            // BSP_NativeString_Resize thiscall(str)(len, keep)
-constexpr u32 kStrAssign = 0x41E870;            // BSP_NativeString_Assign thiscall(str)(const char*): constructs
-constexpr u32 kStringPool = 0x419CC0;           // BSP_SizedStoragePool_GetSingleton -> eax
-constexpr u32 kPoolReturn = 0xBD1510;           // thiscall(pool)(block, size, 1)
-constexpr u32 kImpInterlockedDecrement2 = 0xCE2220;
+constexpr u32 kMemcpy = ::game::exe::fn::other::memcpy;               // CRT memcpy cdecl(dst, src, n)
+constexpr u32 kOperatorNew = ::game::exe::fn::crt::newMemory;          // cdecl(size)
+constexpr u32 kCrtFree = ::game::exe::fn::ship::deleteSlot;              // cdecl(p)
+constexpr u32 kStrResize = ::game::exe::fn::other::BSP_NativeString_Resize;            // BSP_NativeString_Resize thiscall(str)(len, keep)
+constexpr u32 kStrAssign = ::game::exe::fn::other::BSP_NativeString_Assign;            // BSP_NativeString_Assign thiscall(str)(const char*): constructs
+constexpr u32 kStringPool = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton;           // BSP_SizedStoragePool_GetSingleton -> eax
+constexpr u32 kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;           // thiscall(pool)(block, size, 1)
+constexpr u32 kImpInterlockedDecrement2 = ::game::exe::var::imports::interlockedDecrement;
 
 // NativeString destructor, inlined everywhere in the exe: if (ptr) pool->ReturnBlock(ptr, len + 1, 1)
 template <class E>
@@ -32,10 +32,10 @@ void ref_release(E& e, u32 p) {
 // ---------------------------------------------------------------- 00AB6120 BSP_GuiIcon_VisibilityChanged (icon)(a0)
 // States = vector [icon+F4h, F8h) of 40h-byte records: +4 texture name (NativeString), +3Ch load when shown, +3Dh drop
 // when hidden. [icon+ECh] (i16) = current state.
-constexpr u32 kIconApplyTexture = 0xAB3840;     // thiscall(icon)(NativeString by value, texture) ret 0Ch
-constexpr u32 kIconDelayedLoads = 0xAB5700;     // -> eax singleton
-constexpr u32 kIconDelayedRequest = 0xAB5F00;   // thiscall(loads)(NativeString by value, icon) ret 0Ch
-constexpr u32 kIconPlaceholder = 0xAB3B30;      // BSP_GuiIconState_SetDelayedPlaceholder thiscall(state)
+constexpr u32 kIconApplyTexture = ::game::exe::fn::render::BSP_GuiIcon_ApplyDelayedTexture;     // thiscall(icon)(NativeString by value, texture) ret 0Ch
+constexpr u32 kIconDelayedLoads = ::game::exe::fn::guiIconDelayedLoads::getSingleton;     // -> eax singleton
+constexpr u32 kIconDelayedRequest = ::game::exe::fn::hud::BSP_GuiIconDelayedLoads_Request;   // thiscall(loads)(NativeString by value, icon) ret 0Ch
+constexpr u32 kIconPlaceholder = ::game::exe::fn::menu::GuiIconState_SetDelayedPlaceholder;      // BSP_GuiIconState_SetDelayedPlaceholder thiscall(state)
 template <class E>
 void gui_icon_visibility_changed_ab6120(E& e, u32 icon, u32 a0) {
     for (u32 i = 0, off = 0;; ++i, off += 0x40) {
@@ -79,12 +79,12 @@ void gui_icon_visibility_changed_ab6120(E& e, u32 icon, u32 a0) {
 }
 
 // ---------------------------------------------------------------- 00ACDF10 BSP_GuiSound_SetVisible (w)(a0) ret 4
-constexpr u32 kSoundManager = 0xF8BBD8;         // global
-constexpr u32 kNormalName = 0xCECD20;           // "Normal"
-constexpr u32 kSoundFindType = 0xA7B0A0;        // thiscall(mgr)(NativeString*) -> eax
-constexpr u32 kSoundCreate = 0xA7E490;          // thiscall(mgr)(out ref*, sample, [w+F4h], type, 1) -> eax = out
-constexpr u32 kSoundRefAssign = 0x54D4C0;       // thiscall(ref*)(ref*)
-constexpr u32 kSoundRefAdopt = 0x54D510;        // thiscall(ref*)(p)
+constexpr u32 kSoundManager = ::game::exe::var::mission::sounds;         // global
+constexpr u32 kNormalName = ::game::exe::var::text::Normal;           // "Normal"
+constexpr u32 kSoundFindType = ::game::exe::fn::sound::BSP_SoundManager_FindTypeByName;        // thiscall(mgr)(NativeString*) -> eax
+constexpr u32 kSoundCreate = ::game::exe::fn::sound::BSP_SoundManager_CreateTrackedSound;          // thiscall(mgr)(out ref*, sample, [w+F4h], type, 1) -> eax = out
+constexpr u32 kSoundRefAssign = ::game::exe::fn::sound::BSP_VoiceSoundReference_Assign;       // thiscall(ref*)(ref*)
+constexpr u32 kSoundRefAdopt = ::game::exe::fn::sound::BSP_SoundReference_Adopt;        // thiscall(ref*)(p)
 template <class E>
 void gui_sound_set_visible_acdf10(E& e, u32 w, u32 a0) {
     gui_set_visible_aa8530(e, w, a0);                                             // ACDF31
@@ -112,19 +112,19 @@ void gui_sound_set_visible_acdf10(E& e, u32 w, u32 a0) {
 
 // ---------------------------------------------------------------- 00B5B240 BSP_MshdLodPhase_ReadLua
 // thiscall(reader)(LuaObject* t) ret 4 -> eax = new LodPhase {vt D621F0, +8 LodValue, +C version array {ptr, n, cap}}.
-constexpr u32 kLuaGetByName = 0xB67800;         // thiscall(t)(tmp*, name) -> eax = tmp
-constexpr u32 kLuaIsNil = 0xB65FB0;             // thiscall -> al
-constexpr u32 kLuaDestruct = 0xB67700;          // thiscall
-constexpr u32 kLuaGetNumber = 0xB66270;         // thiscall -> ST0
-constexpr u32 kLuaConstruct = 0xB65F50;         // thiscall
-constexpr u32 kLuaIterFirst = 0xB67080;         // thiscall(t)(key*, val*)
-constexpr u32 kLuaIterNext = 0xB67190;          // thiscall(t)(key*, val*)
-constexpr u32 kLuaIsUnbound = 0xB66420;         // thiscall(t)(val*) -> al
-constexpr u32 kLuaIsInteger = 0xB66A60;         // thiscall(key) -> al
-constexpr u32 kMshdVersionRead = 0xB5AFF0;      // thiscall(reader)(val*) -> eax
-constexpr u32 kVersionReserve = 0xB562C0;       // thiscall(array)(cap)
-constexpr u32 kLodValueName = 0xD626E8;         // "LodValue"
-constexpr u32 kLodPhaseVt = 0xD621F0;
+constexpr u32 kLuaGetByName = ::game::exe::fn::lua::byName;         // thiscall(t)(tmp*, name) -> eax = tmp
+constexpr u32 kLuaIsNil = ::game::exe::fn::planes::luaIsNil;             // thiscall -> al
+constexpr u32 kLuaDestruct = ::game::exe::fn::lua::end;          // thiscall
+constexpr u32 kLuaGetNumber = ::game::exe::fn::scriptArgs::toNumber;         // thiscall -> ST0
+constexpr u32 kLuaConstruct = ::game::exe::fn::luaObject::construct;         // thiscall
+constexpr u32 kLuaIterFirst = ::game::exe::fn::mission::firstPair;         // thiscall(t)(key*, val*)
+constexpr u32 kLuaIterNext = ::game::exe::fn::mission::nextPair;          // thiscall(t)(key*, val*)
+constexpr u32 kLuaIsUnbound = ::game::exe::fn::mission::pairsOver;         // thiscall(t)(val*) -> al
+constexpr u32 kLuaIsInteger = ::game::exe::fn::mission::isWhole;         // thiscall(key) -> al
+constexpr u32 kMshdVersionRead = ::game::exe::fn::script::BSP_MshdVersion_ReadLua;      // thiscall(reader)(val*) -> eax
+constexpr u32 kVersionReserve = ::game::exe::fn::other::BSP_MshdVersionPointers_Reserve;       // thiscall(array)(cap)
+constexpr u32 kLodValueName = ::game::exe::var::text::LodValue;         // "LodValue"
+constexpr u32 kLodPhaseVt = ::game::exe::var::rdata::rdata_D621F0;
 template <class E>
 u32 mshd_lodphase_read_b5b240(E& e, u32 rd, u32 t) {
     const u32 p = call_i(e, kOperatorNew, 0, {0x1C});                             // B5B262
@@ -169,17 +169,17 @@ u32 mshd_lodphase_read_b5b240(E& e, u32 rd, u32 t) {
 }
 
 // ---------------------------------------------------------------- Lua bindings 008A13D0 / 0088E1B0 (ecx = lua_State*)
-constexpr u32 kLuaOwnerBorrow = 0xB66C00;       // BSP_LuaStateOwner_ConstructBorrowed thiscall(owner)(L)
-constexpr u32 kLuaOpenFrame = 0xB679B0;         // thiscall(owner)(frame*)
-constexpr u32 kLuaArgumentAt = 0xB677E0;        // thiscall(frame)(tmp*, index) -> eax = tmp
-constexpr u32 kLuaGetBoolean = 0xB66250;        // thiscall -> al
-constexpr u32 kLuaGetPtrField = 0x888D20;       // thiscall -> eax (entity)
-constexpr u32 kLuaResultCount = 0xB66400;       // thiscall(frame) -> eax
-constexpr u32 kLuaOwnerClose = 0xB669A0;        // thiscall(owner)
-constexpr u32 kPlaneSetElevator = 0x951F40;     // BSP_Plane_SetElevatorAttachment thiscall(unit)(u32 bool)
-constexpr u32 kObjectHandleFromLua = 0x888AA0;  // thiscall(tmp) -> eax
-constexpr u32 kUnitGetParts = 0x80E490;         // thiscall(unit) -> eax
-constexpr u32 kPartsDetachAll = 0x935C70;       // thiscall(parts)
+constexpr u32 kLuaOwnerBorrow = ::game::exe::fn::script::BSP_LuaStateOwner_ConstructBorrowed;       // BSP_LuaStateOwner_ConstructBorrowed thiscall(owner)(L)
+constexpr u32 kLuaOpenFrame = ::game::exe::fn::script::BSP_LuaObject_OpenCallFrame;         // thiscall(owner)(frame*)
+constexpr u32 kLuaArgumentAt = ::game::exe::fn::scriptArgs::argument;        // thiscall(frame)(tmp*, index) -> eax = tmp
+constexpr u32 kLuaGetBoolean = ::game::exe::fn::mission::yesNo;        // thiscall -> al
+constexpr u32 kLuaGetPtrField = ::game::exe::fn::script::BSP_LuaTable_GetPtrField;       // thiscall -> eax (entity)
+constexpr u32 kLuaResultCount = ::game::exe::fn::script::BSP_LuaObject_ResultCount;       // thiscall(frame) -> eax
+constexpr u32 kLuaOwnerClose = ::game::exe::fn::mission::endScripts;        // thiscall(owner)
+constexpr u32 kPlaneSetElevator = ::game::exe::fn::plane::setElevatorAttachment;     // BSP_Plane_SetElevatorAttachment thiscall(unit)(u32 bool)
+constexpr u32 kObjectHandleFromLua = ::game::exe::fn::script::BSP_ObjectHandle_FromLuaTable;  // thiscall(tmp) -> eax
+constexpr u32 kUnitGetParts = ::game::exe::fn::unitInstance::getPartsObject;         // thiscall(unit) -> eax
+constexpr u32 kPartsDetachAll = ::game::exe::fn::hullBody::detachAllParts;       // thiscall(parts)
 constexpr u32 kLuaOwnerSize = 0x4C8;            // frame layout: [esp+40h] .. SEH record [esp+508h]
 // The binding prologue (a debug name string built and dropped, plus a "luakod" function-static): s = NativeString local.
 template <class E>
@@ -195,7 +195,7 @@ void lua_binding_prologue(E& e, u32 s, u32 lit, u32 len, u32 flag, u32 var) {
     }
     if (!(e.r8(flag) & 1)) {                                                      // 8A1436 / 88E219
         e.w32(flag, e.r32(flag) | 1u);
-        call_v(e, kStrAssign, s, {0xD11294});                                     // "luakod"
+        call_v(e, kStrAssign, s, {::game::exe::var::text::luakod});                                     // "luakod"
         const u32 q = e.r32(s + 4);
         e.w32(var, 0);
         str_free(e, e.r32(s), q);
@@ -205,7 +205,7 @@ template <class E>
 u32 lua_set_visibility_8a13d0(E& e, u32 L) {
     const u32 mark = e.local_mark();
     const u32 s = e.local(8), frame = e.local(0x14), tmp = e.local(0x14), owner = e.local(kLuaOwnerSize);
-    lua_binding_prologue(e, s, 0xD12A6C, 0x1B, 0xF87ECC, 0xF87EC8);
+    lua_binding_prologue(e, s, ::game::exe::var::text::luaMW_SetVisibility_failed, 0x1B, ::game::exe::var::data::data_F87ECC, ::game::exe::var::data::data_F87EC8);
     call_v(e, kLuaOwnerBorrow, owner, {L});                                       // 8A1490
     call_v(e, kLuaOpenFrame, owner, {frame});                                     // 8A14A9
     u32 r = call_i(e, kLuaArgumentAt, frame, {tmp, 1});
@@ -231,7 +231,7 @@ template <class E>
 u32 lua_explode_to_parts_88e1b0(E& e, u32 L) {
     const u32 mark = e.local_mark();
     const u32 s = e.local(8), frame = e.local(0x14), tmp = e.local(0x14), owner = e.local(kLuaOwnerSize);
-    lua_binding_prologue(e, s, 0xD115B4, 0x1C, 0xF879C4, 0xF879C0);
+    lua_binding_prologue(e, s, ::game::exe::var::text::luaMW_ExplodeToParts_failed, 0x1C, ::game::exe::var::data::data_F879C4, ::game::exe::var::data::data_F879C0);
     call_v(e, kLuaOwnerBorrow, owner, {L});                                       // 88E26F
     call_v(e, kLuaOpenFrame, owner, {frame});                                     // 88E288
     const u32 r = call_i(e, kLuaArgumentAt, frame, {tmp, 0});                     // 88E2A0
@@ -249,11 +249,11 @@ u32 lua_explode_to_parts_88e1b0(E& e, u32 L) {
 // ---------------------------------------------------------------- 004D9830 BSP_Game_SetGuiLayersVisible (game)(a0) ret 4
 // [game+61Eh] = a0. Hide (a0 = 0): every root node of every GUI layer's scene except "_Console" / "_Fps" gets visibility
 // 0, its old value saved in the map at [game+628h]. Show: the saved values go back and the map is cleared.
-constexpr u32 kMapNext = 0x4BE010;              // std::map<Node*, float> iterator ++ thiscall({map, node}*)
-constexpr u32 kMapDestroySubtree = 0x4C1910;    // thiscall(map)(node)
-constexpr u32 kMapIndex = 0x4D69D0;             // operator[] thiscall(map)(Node**) -> eax = float*
-constexpr u32 kLayerNext = 0x4BDA70;            // GUI layer map iterator ++ thiscall({map, node}*)
-constexpr u32 kStrConsole = 0xCE7AA0, kStrFps = 0xCE7A98;
+constexpr u32 kMapNext = ::game::exe::fn::other::fn_4BE010;              // std::map<Node*, float> iterator ++ thiscall({map, node}*)
+constexpr u32 kMapDestroySubtree = ::game::exe::fn::other::STL_GameTree_DestroySubtree_N18_004C1910;    // thiscall(map)(node)
+constexpr u32 kMapIndex = ::game::exe::fn::menu::function_4D69D0;             // operator[] thiscall(map)(Node**) -> eax = float*
+constexpr u32 kLayerNext = ::game::exe::fn::guiCameraStoreTree::incrementIterator;            // GUI layer map iterator ++ thiscall({map, node}*)
+constexpr u32 kStrConsole = ::game::exe::var::text::Console_CE7AA0, kStrFps = ::game::exe::var::text::Fps;
 template <class E>
 void game_set_gui_layers_visible_4d9830(E& e, u32 game, u32 a0) {
     e.w8(game + 0x61E, (u8)a0);                                                   // 4D985C
@@ -348,12 +348,12 @@ void game_set_gui_layers_visible_4d9830(E& e, u32 game, u32 a0) {
 // REPORT.md). One 33x33 u16 block per 32x32 cell that has any sample > 0 (edge rows/columns read as 0; a sample <= 0.01
 // also counts the 8 clamped neighbours). 64-bit rule: the source getters vt1C / vt20 (width / height) are read once
 // instead of about 10000 times per block (pure getters, results unchanged).
-constexpr u32 kGridU32Resize = 0xADACF0;        // thiscall(grid)(w, h)
-constexpr u32 kGridU16Resize = 0xADAF50;
-constexpr u32 kTerrainTileFactory = 0xF8C218;   // global; vt4(group, col, row) -> tile
-constexpr u32 kTerrainBlockCtor = 0xAED9A0;     // thiscall(block)(0x21, 0x21)
-constexpr u32 kTerrainTileSetBlock = 0xADF8B0;
-constexpr u32 kTerrainTileRefresh = 0xADEB00;
+constexpr u32 kGridU32Resize = ::game::exe::fn::menu::TerrainGridU32_Resize;        // thiscall(grid)(w, h)
+constexpr u32 kGridU16Resize = ::game::exe::fn::ocean::BSP_TerrainGridU16_Resize;
+constexpr u32 kTerrainTileFactory = ::game::exe::var::data::data_F8C218;   // global; vt4(group, col, row) -> tile
+constexpr u32 kTerrainBlockCtor = ::game::exe::fn::ocean::BSP_TerrainBlock_ConstructBase;     // thiscall(block)(0x21, 0x21)
+constexpr u32 kTerrainTileSetBlock = ::game::exe::fn::ocean::BSP_TerrainTile_SetBlock;
+constexpr u32 kTerrainTileRefresh = ::game::exe::fn::ocean::BSP_TerrainTile_RefreshHeightRange;
 template <class R, class E>
 void terrain_visgroup_build_adc930_t(E& e, u32 g, u32 src, u32 dims) {
     const u32 mark = e.local_mark();
@@ -407,12 +407,12 @@ void terrain_visgroup_build_adc930_t(E& e, u32 g, u32 src, u32 dims) {
             const u32 blk = call_i(e, kOperatorNew, 0, {0x44});                   // ADCE99
             if (blk) {
                 call_v(e, kTerrainBlockCtor, blk, {0x21, 0x21});
-                e.w32(blk, 0xD5D2DC);
+                e.w32(blk, ::game::exe::var::rdata::rdata_D5D2DC);
                 e.w32(blk + 0x38, 0);
                 e.w32(blk + 0x3C, 0);
                 e.w32(blk + 0x40, 0);
                 call_v(e, kGridU16Resize, blk + 0x38, {0x21, 0x21});              // ADCEDD
-                e.w32(blk, 0xD5D314);
+                e.w32(blk, ::game::exe::var::rdata::rdata_D5D314);
                 e.w32(blk + 0xC, 2);
             }
             const float d = st<R>((R)top - (R)base);                              // ADCEFD

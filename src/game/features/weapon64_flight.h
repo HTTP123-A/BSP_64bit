@@ -2,15 +2,15 @@
 // 14/12/2026). CHUA THU in game. Same rules as weapon64_exe.h: read, ask the library, write the words the exe's function writes, call what it calls.
 #pragma once
 #include "weapon64_exe.h"
-#include "../weapons/weapon64/weapon_flight.h"
+#include "../../modules/weapon64/weapon_flight.h"
 
 namespace weapon64::exe {
 
 enum : u32 {
-    kWaveHeight = 0x78CF20, kWaveMeets = 0x78D1B0, kDifficulty = 0x8E6430, kWeakRefDrop = 0x6952A0, kWeakRefTake = 0x694A60, kOwnDepthIsShallow = 0x852820, kSideRecon = 0x8053C0,
-    kLandMeets = 0x84B4B0, kGrowLine = 0x428420, kWorldGrid = 0x42E630, kGridMeets = 0x98B370, kTellHit = 0x84AFD0, kShotHits = 0x84BC60, kPlaneInWater = 0x7BC4E0, kFreeHit = 0x4704B0,
-    kPrepareHit = 0x470350, kHitTest = 0x84C430, kSetActive = 0x696350, kKill = 0x926D90, kEffectAt = 0x84B6F0, kFlakBursts = 0x70C210, kPlaneLead = 0x901C20, kWaterTouched = 0x4842C0, kWaterSplash = 0x53D9C0,
-    kShellTick = 0x6E6490, kGame = 0xE188A8, kRulesOn = 0xE0C978, kRules = 0xF88C30,
+    kWaveHeight = ::game::exe::fn::sea::waveHeight, kWaveMeets = ::game::exe::fn::sea::meetWave, kDifficulty = ::game::exe::fn::sea::modifierProduct, kWeakRefDrop = ::game::exe::fn::entity::watchEnds, kWeakRefTake = ::game::exe::fn::entity::watch, kOwnDepthIsShallow = ::game::exe::fn::entity::isAtTorpedoDepth, kSideRecon = ::game::exe::fn::entity::knowledgeOf,
+    kLandMeets = ::game::exe::fn::hit::meetSeaFloor, kGrowLine = ::game::exe::fn::hit::widen, kWorldGrid = ::game::exe::fn::hit::space, kGridMeets = ::game::exe::fn::hit::meetsObject, kTellHit = ::game::exe::fn::hit::tellHit, kShotHits = ::game::exe::fn::hit::shotHits, kPlaneInWater = ::game::exe::fn::hit::planeHitsWater, kFreeHit = ::game::exe::fn::hit::letGo,
+    kPrepareHit = ::game::exe::fn::hit::setShot, kHitTest = ::game::exe::fn::hit::testHit, kSetActive = ::game::exe::fn::entity::runsOut, kKill = ::game::exe::fn::entity::remove, kEffectAt = ::game::exe::fn::shot::endEffect, kFlakBursts = ::game::exe::fn::shot::flakBursts, kPlaneLead = ::game::exe::fn::crew::leadTarget, kWaterTouched = ::game::exe::fn::shot::touchWater, kWaterSplash = ::game::exe::fn::shot::splash,
+    kShellTick = ::game::exe::fn::shot::shellStep, kGame = ::game::exe::var::theGame, kRulesOn = ::game::exe::var::modifiersOn, kRules = ::game::exe::var::modifiers,
 };
 inline bool NetworkGuest() { return U(U(kGame) + 0x1FE4) == 2; }                                          // a client: the host decides about hits
 inline float WaveHeight(float x, float z) { return static_cast<float>(CallF(kWaveHeight, U(U(kGame) + 0x19F0), 0, x, z)); }
@@ -85,7 +85,7 @@ inline Vec3 ShellVelocity(u32 e, bool water, float dt, Sample* sample) {
     if (Record w(sample, Kind::ShellStep, p); w) { w.in.put(before); w.in.put(water); w.in.put(falls); w.in.put(dt); w.out.put(v); }
     return v;
 }
-enum : u32 { kShellFalls = 0x6E65C0, kShellBrakes = 0x6E65F0 };
+enum : u32 { kShellFalls = ::game::exe::fn::other::BSP_Projectile_ApplyGravityToVelocity, kShellBrakes = ::game::exe::fn::other::BSP_Projectile_ApplyDragToVelocity };
 inline void Dies(u32 e) { Call(kSetActive, e, 0, 0u); Call(kKill, e, 0, 2u); }
 inline void ShellTick(u32 e, float step, Sample* sample) {
     const u32 shell = U(e + 0x174), shot = e + 0x170; const float dt = F(shell + 0x5C) * step;
@@ -160,7 +160,7 @@ inline void BombFlies(u32 e, float dt, Vec3& v, Axes& a, Sample* sample) {   // 
     with_precision(p, [&](auto r) { bomb_flies<decltype(r)>(v, a, push, falls, dt); });
     if (Record w(sample, Kind::BombStep, p); w) { w.in.put(before); w.in.put(was); w.in.put(push); w.in.put(falls); w.in.put(dt); w.out.put(v); w.out.put(a); }
 }
-enum : u32 { kBombFlies = 0x6E1510, kBombRests = 0x6E27F0 };
+enum : u32 { kBombFlies = ::game::exe::fn::units::fallOn, kBombRests = ::game::exe::fn::ships::function_6E27F0 };
 inline void BombTick(u32 e, float step, Sample* sample) {  // the caller has checked that slot 1A4h is the exe's 0x6E2800
     const float wait = F(e + 0x410);
     if (0.0f > wait) { At<float>(e + 0x410) = wait + step; return; }

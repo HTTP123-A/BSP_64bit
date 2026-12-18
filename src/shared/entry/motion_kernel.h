@@ -33,32 +33,29 @@ struct PosIn {
 struct PosOut { float pose[12], v[3], w[3]; uint32_t flags, counter; };
 static_assert(sizeof(VelIn) == 128 && sizeof(PosIn) == 128 && sizeof(VelOut) == 60 && sizeof(PosOut) == 80, "motion records");
 
-#if 0   // x64: the machine code below
-inline double FSin(float a) { double r; r = x32::asm_sin(a);
-
- return r; }
-inline double FCos(float a) { double r; r = x32::asm_cos(a);
-
- return r; }
-#elif defined(_MSC_VER)
+#if defined(_M_IX86)
+inline double FSin(float a) { double r; __asm { fld a
+                                                fsin
+                                                fstp r } return r; }
+inline double FCos(float a) { double r; __asm { fld a
+                                                fcos
+                                                fstp r } return r; }
+#else
+#ifndef BSP_X87T_ABI   // the bytes read their arguments from rcx, rdx, r8, r9 (Windows x64); g++ (the Linux host) calls them the same way
+#if defined(__GNUC__)
+#define BSP_X87T_ABI __attribute__((ms_abi))
+#else
+#define BSP_X87T_ABI
+#endif
+#endif
 #pragma section(".x87t", read, execute)
 //                                                        fld [rcx]   fsin        fstp qword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kFSin[] = {0xD9, 0x01, 0xD9, 0xFE, 0xDD, 0x1A, 0xC3, 0xCC};
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kFCos[] = {0xD9, 0x01, 0xD9, 0xFF, 0xDD, 0x1A, 0xC3, 0xCC};
-using TrigFn = void (*)(const float*, double*);
+using TrigFn = void (BSP_X87T_ABI *)(const float*, double*);
 inline double Trig(const uint8_t* code, float a) { double r; reinterpret_cast<TrigFn>(reinterpret_cast<uintptr_t>(code))(&a, &r); return r; }
 inline double FSin(float a) { return Trig(kFSin, a); }
 inline double FCos(float a) { return Trig(kFCos, a); }
-#elif defined(__GNUC__) && defined(__x86_64__)
-// gcc/clang x64: the same bytes as kFSin / kFCos above, as naked functions with the Microsoft convention (rcx, rdx): the same instructions
-__attribute__((naked, ms_abi)) inline void TrigSin(const float*, double*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFE, 0xDD, 0x1A, 0xC3"); }
-__attribute__((naked, ms_abi)) inline void TrigCos(const float*, double*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFF, 0xDD, 0x1A, 0xC3"); }
-inline double FSin(float a) { double r; TrigSin(&a, &r); return r; }
-inline double FCos(float a) { double r; TrigCos(&a, &r); return r; }
-#else
-// no x87 (ARM, ...): the C library; may differ from fsin in the last bits (tolerance tests, not bit-equal)
-inline double FSin(float a) { return sin(static_cast<double>(a)); }
-inline double FCos(float a) { return cos(static_cast<double>(a)); }
 #endif
 
 __declspec(noinline) inline double RSlow(double x) {   // outside float's normal range: 24 bits, double's exponent

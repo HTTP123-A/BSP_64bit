@@ -42,7 +42,7 @@ template <class E> inline float dot3(E& e, u32 a, u32 b) {   // (a0*b0 + a1*b1) 
     const double p0 = xr((double)e.rf(a) * e.rf(b));
     return st(xr(xr(p0 + p1) + xr((double)e.rf(a + 8) * e.rf(b + 8))));
 }
-constexpr u32 kLen = 0x42B2F0, kInterp = 0x419010, kBand = 0x99B790, kRefresh = 0x414DB0, kTDir = 0x42D0D0;
+constexpr u32 kLen = ::game::exe::fn::math::length, kInterp = ::game::exe::fn::math::rampThroughTwo, kBand = ::game::exe::fn::planes::BSP_PilotAvoidBands_Insert, kRefresh = ::game::exe::fn::entity::refreshWorld, kTDir = ::game::exe::fn::entity::intoWorld;
 
 // ---- o la may bay (7DF9AF..7DFE85). B = khung, pl = may bay minh, o = lang gieng, pv = pilot (edi).
 //  P' = 4142E0(ecx = o.pos; out B+34h, M) (diem trong khung M), RV = 42D0D0(o.vel - V0; M, 0).
@@ -57,7 +57,7 @@ template <class E> void nb_plane(E& e, u32 B, u32 pl, u32 o, u32 pv) {
     call_i(e, vfn(e, o, 0x34), o, {B + 0x58});
     for (u32 i = 0; i < 3; ++i)
         e.wf(B + 0x58 + 4 * i, st(xr((double)e.rf(B + 0x58 + 4 * i) - e.rf(B + 0x8C + 4 * i))));
-    call_i(e, 0x4142E0, B + 0x68, {B + 0x34, B + 0xE0});
+    call_i(e, ::game::exe::fn::ship::showImpact, B + 0x68, {B + 0x34, B + 0xE0});
     cp_raw(e, B + 0x68, B + 0x34, 3);
     const u32 r = cr(e, kTDir, B + 0x230, B + 0x58, {B + 0xE0, 0}, RET_EAX).eax;
     cp_x87(e, B + 0x58, r, 3);
@@ -68,7 +68,7 @@ template <class E> void nb_plane(E& e, u32 B, u32 pl, u32 o, u32 pv) {
     e.wf(B + 0xBC, 80.0f);
     e.wf(B + 0xC0, 2.0f);
     e.wf(B + 0x10, st(call_d(e, kLen, B + 0x58, {})));
-    const float rsc = st(cr(e, 0x415620, B + 0x10, B + 0xC0, {B + 0xBC}, RET_ST0).st0);
+    const float rsc = st(cr(e, ::game::exe::fn::other::BSP_Math_ClampFloatByRef, B + 0x10, B + 0xC0, {B + 0xBC}, RET_ST0).st0);
     e.wf(B + 0x10, rsc);
     if (dist > R) {
         if (9.9999997473787516e-05 > (double)rsc) return;
@@ -135,19 +135,19 @@ template <class E> void nb_other(E& e, u32 B, u32 pl, u32 o, u32 pv, float limx,
     const double d2 = call_d(e, kLen, B + 0x98, {});
     const double rr = xr((double)e.rf(e.r32(pl + 0x538) + 0x500) + 5.0);
     const float g = st(xr(d2 - rr));
-    const u32 H = call_i(e, 0x816410, o, {B + 0x26C, B + 0x80});
+    const u32 H = call_i(e, ::game::exe::fn::ships::BSP_Unit_ClampPointToHullBox, o, {B + 0x26C, B + 0x80});
     for (u32 i = 0; i < 3; ++i)
         e.wf(B + 0x124 + 4 * i, st(xr((double)e.rf(B + 0x4C + 4 * i) - e.rf(H + 4 * i))));
     float g2 = st(xr((double)g - call_d(e, kLen, B + 0x124, {})));
     if (1.0f > g2) g2 = 1.0f;
     e.wf(B + 0x10, st(call_d(e, kLen, B + 0x74, {})));
     e.wf(B + 0xA8, 1.0f);
-    const double mx = cr(e, 0x415550, B + 0xA8, B + 0x10, {}, RET_ST0).st0;
+    const double mx = cr(e, ::game::exe::fn::other::BSP_Math_MaxFloatByRef, B + 0xA8, B + 0x10, {}, RET_ST0).st0;
     const float tc = st(xr((double)g2 / mx));
     e.wf(B + 0x10, tc);
     if ((double)tc > xr(1.5 / e.rf(e.r32(pl + 0x538) + 0x1AC))) return;
     {
-        const u32 r = cr(e, 0x414D10, B + 0x284, B + 0x4C, {B + 0xE0}, RET_EAX).eax;
+        const u32 r = cr(e, ::game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, B + 0x284, B + 0x4C, {B + 0xE0}, RET_EAX).eax;
         const u32 v0 = e.r32(r), v1 = e.r32(r + 4);
         e.w32(B + 0x4C, x87copy(v0));
         e.w32(B + 0x50, v1);
@@ -162,7 +162,7 @@ template <class E> void nb_other(E& e, u32 B, u32 pl, u32 o, u32 pv, float limx,
     }
     static constexpr u32 kAx[3][3] = {{0x20, 0x248, 0x13C}, {0x10, 0x278, 0x19C}, {0x00, 0x260, 0xD4}};
     for (const auto& ax : kAx) {
-        const u32 wm = call_i(e, 0x42D7E0, o, {});
+        const u32 wm = call_i(e, ::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix, o, {});
         const u32 r = cr(e, kTDir, B + ax[1], wm + ax[0], {B + 0xE0, 0}, RET_EAX).eax;
         cp_raw(e, B + ax[2], r, 2);
     }
@@ -174,7 +174,7 @@ template <class E> void nb_other(E& e, u32 B, u32 pl, u32 o, u32 pv, float limx,
     e.wf(B + 0x10, st(xr((double)e.rf(B + 0x10) * 1.25)));
     e.wf(B + 0xD0, 2.0f);
     e.wf(B + 0xAC, 0.7f);
-    const float tcl = st(cr(e, 0x415620, B + 0x10, B + 0xAC, {B + 0xD0}, RET_ST0).st0);
+    const float tcl = st(cr(e, ::game::exe::fn::other::BSP_Math_ClampFloatByRef, B + 0x10, B + 0xAC, {B + 0xD0}, RET_ST0).st0);
     const u32 hb = c2 + 0x28;   // edi = c2 + 28h
     auto hv = [&](u32 off) { return fbits(x87copy(e.r32(hb + off))); };   // fld / fstp [esp+10h] / fld
     auto mul = [](float x, float y) { return st(xr((double)x * y)); };
@@ -258,26 +258,26 @@ template <class E> void plane_neighbours_insert_bands(E& e, u32 s, u32 pv) {
             e.wf(B + 0x74 + 4 * i, t);
             e.wf(B + 0x34 + 4 * i, t);
         }
-        u32 r = cr(e, 0x419510, B + 0xC4, B + 0x34, {}, RET_EAX).eax;
+        u32 r = cr(e, ::game::exe::fn::other::BSP_Vector3f_Normalize, B + 0xC4, B + 0x34, {}, RET_EAX).eax;
         const bool c8 = e.r8(pl + 0xC8) == 0;
         cp_raw(e, B + 0x34, r, 3);
         if (c8) call_v(e, kRefresh, pl, {});
         cp_raw(e, B + 0x40, pl + 0xCC, 3);
-        r = cr(e, 0x419510, B + 0xC4, B + 0x40, {}, RET_EAX).eax;
+        r = cr(e, ::game::exe::fn::other::BSP_Vector3f_Normalize, B + 0xC4, B + 0x40, {}, RET_EAX).eax;
         cp_x87(e, B + 0x40, r, 3);
         const float dt = p6c7df4f0::dot3(e, B + 0x40, B + 0x34);
         const float ad = dt > 0.0f ? dt : -dt;
         if (0.99000000953674316 > (double)ad) {
             static constexpr float kI[16] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
             for (u32 i = 0; i < 16; ++i) e.wf(B + 0x1F0 + 4 * i, kI[i]);
-            call_v(e, 0x4134F0, B + 0xE0, {B + 0x1F0});
+            call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, B + 0xE0, {B + 0x1F0});
             cp_raw(e, B + 0x100, B + 0x34, 3);
             cp_raw(e, B + 0xE0, B + 0x40, 3);
-            call_v(e, 0x85D770, B + 0xE0, {});
+            call_v(e, ::game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowZ, B + 0xE0, {});
             cp_raw(e, B + 0x110, B + 0x80, 3);
-            inv = cr(e, 0xB632D0, B + 0x1F0, B + 0xE0, {}, RET_EAX).eax;
+            inv = cr(e, ::game::exe::fn::cameraInput::inverse, B + 0x1F0, B + 0xE0, {}, RET_EAX).eax;
         } else {
-            inv = call_i(e, 0x414E10, pl, {});
+            inv = call_i(e, ::game::exe::fn::entity::inverseOf, pl, {});
         }
         done = true;
     }
@@ -285,11 +285,11 @@ template <class E> void plane_neighbours_insert_bands(E& e, u32 s, u32 pv) {
         if (e.r8(pl + 0x10C) == 0) {
             call_v(e, kRefresh, pl, {});
             e.w8(pl + 0x10C, 1);
-            cr(e, 0xB63D50, pl + 0x110, pl + 0xCC, {}, RET_EAX);
+            cr(e, ::game::exe::fn::math::invertAffine, pl + 0x110, pl + 0xCC, {}, RET_EAX);
         }
         inv = pl + 0x110;
     }
-    call_v(e, 0x4134F0, B + 0xE0, {inv});              // M
+    call_v(e, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, B + 0xE0, {inv});              // M
     u32 it = e.r32(s + 0x30);
     if (it != it + e.r32(s + 0x34) * 4u) {
         do {
@@ -310,7 +310,7 @@ int dispatch6_c7df4f0(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, flo
     auto F = [&](int i) { return fbits(A(i)); };
     (void)e; (void)self; (void)eax; (void)st0; (void)A; (void)F;
     switch (fn) {
-    case 0x7DF4F0: plane_neighbours_insert_bands(e, self, A(0)); return 0;
+    case ::game::exe::fn::planes::BSP_PlaneNeighbours_InsertCollisionBands: plane_neighbours_insert_bands(e, self, A(0)); return 0;
     default: return 1;
     }
 }

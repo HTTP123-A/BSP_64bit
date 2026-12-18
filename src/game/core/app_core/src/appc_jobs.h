@@ -53,7 +53,7 @@ u32 jobpool_enqueue_be3020(E& e, u32 self, u32 target, u32 arg) {
 }
 
 // 00BF2CE0 / 00BF2CF0 BSP_FrameJobScope_Enter / Leave: Interlocked on the global job-scope counter 0x109DBE4.
-constexpr u32 kJobScopeCounter = 0x109DBE4;
+constexpr u32 kJobScopeCounter = ::game::exe::var::shared::scopeCount;
 template <class E>
 u32 jobscope_enter_bf2ce0(E& e) { return (u32)e.xinc(kJobScopeCounter, kIatInterlockedIncrement); }
 template <class E>
@@ -64,7 +64,7 @@ template <class E>
 u32 platform_runframe_bece70(E& e, u32 self) {
     const u32 app = e.r32(self + 0x48);
     call_v(e, vfn(e, app, 0x10), app, {});
-    return call_i(e, 0xBECB20, self, {0});
+    return call_i(e, ::game::exe::fn::other::BSP_Win32Platform_UpdateCursorFocusState, self, {0});
 }
 
 // 008E2560 BSP_FlagCloth_ProcessFrame (ret 4, ECX unused): three flag models (globals E19B08, E19B04, E19B0C):
@@ -73,12 +73,12 @@ u32 platform_runframe_bece70(E& e, u32 self) {
 template <class E>
 u32 flagcloth_process_8e2560(E& e, u32 dt) {
     const u32 d = x87copy(dt);
-    call_v(e, 0x70AA70, e.r32(0xE19B08), {d});
-    call_v(e, 0x70AA70, e.r32(0xE19B04), {d});
-    call_v(e, 0x70AA70, e.r32(0xE19B0C), {d});
-    call_v(e, 0x70A710, e.r32(0xE19B08), {});
-    call_v(e, 0x70A710, e.r32(0xE19B04), {});
-    return call_i(e, 0x70A710, e.r32(0xE19B0C), {});
+    call_v(e, ::game::exe::fn::flagModel::updateWave, e.r32(::game::exe::var::data::data_E19B08), {d});
+    call_v(e, ::game::exe::fn::flagModel::updateWave, e.r32(::game::exe::var::data::data_E19B04), {d});
+    call_v(e, ::game::exe::fn::flagModel::updateWave, e.r32(::game::exe::var::data::data_E19B0C), {d});
+    call_v(e, ::game::exe::fn::effects::FlagCloth_LockVertexBuffer, e.r32(::game::exe::var::data::data_E19B08), {});
+    call_v(e, ::game::exe::fn::effects::FlagCloth_LockVertexBuffer, e.r32(::game::exe::var::data::data_E19B04), {});
+    return call_i(e, ::game::exe::fn::effects::FlagCloth_LockVertexBuffer, e.r32(::game::exe::var::data::data_E19B0C), {});
 }
 
 // 00737870 BSP_frame_hook_process_cloth (ret 4): forwards dt (FLD/FSTP copy) to 008E2560 (ported above).

@@ -16,10 +16,10 @@
 
 namespace appc {
 
-constexpr u32 kIatEnterCriticalSection = 0xCE2218;
-constexpr u32 kIatLeaveCriticalSection = 0xCE2210;
-constexpr u32 kOperatorNew = 0xBF681B;
-constexpr u32 kSingletonLifetimeMgr = 0x1090AA0;
+constexpr u32 kIatEnterCriticalSection = ::game::exe::var::imports::enterCriticalSection;
+constexpr u32 kIatLeaveCriticalSection = ::game::exe::var::imports::leaveCriticalSection;
+constexpr u32 kOperatorNew = ::game::exe::fn::crt::newMemory;
+constexpr u32 kSingletonLifetimeMgr = ::game::exe::var::shared::singletons;
 
 // 00415350 BSP_SingletonLifetime_GetManager (ret 0)
 template <class E>
@@ -31,7 +31,7 @@ u32 singleton_lifetime_mgr_415350(E& e) {
         e.w32(kSingletonLifetimeMgr, 0);
         return 0;
     }
-    const u32 r = call_i(e, 0xBD0960, p, {});
+    const u32 r = call_i(e, ::game::exe::fn::sound::SingletonLifetime_Construct, p, {});
     e.w32(kSingletonLifetimeMgr, r);
     return r;
 }
@@ -54,7 +54,7 @@ u32 singleton_get(E& e, const SingletonDef& d) {
         const u32 o = p ? call_i(e, d.ctor, p, {}) : 0u;
         e.w32(d.global, o);
         const u32 mgr = singleton_lifetime_mgr_415350(e);
-        call_v(e, 0xBD0C30, mgr, {e.r32(d.global)});
+        call_v(e, ::game::exe::fn::scene::endSingleton, mgr, {e.r32(d.global)});
     }
     if (cs) {
         e.w32(cs + 0x18, e.r32(cs + 0x18) - 1);
@@ -65,16 +65,16 @@ u32 singleton_get(E& e, const SingletonDef& d) {
 
 // fn id = 20 + index (HOOK_NOTES / appc_game32.cpp sites)
 constexpr SingletonDef kSingletons[] = {
-    {0x419CC0, 0x1090AA8, 0x8AD4A0, 0xBD1480},   // SizedStoragePool_GetSingleton
-    {0x4C1130, 0x109CF08, 0x138A8, 0x4BFA40},    // FrameJobPool_GetSingleton
-    {0x4E1CA0, 0xE198D0, 0xA0, 0x4E18E0},        // AwardTracker_GetSingleton
-    {0x424C40, 0xF8753C, 0x76C, 0x424A10},       // GameSettings_GetSingleton
-    {0x4C1E90, 0xE17664, 0x50, 0x426250},        // ProfileHintsOwner_GetSingleton
-    {0x437F50, 0xF8A0B8, 0x401C, 0x437E10},      // VehicleClassRegistry_GetSingleton
-    {0x4A9890, 0xE187BC, 0x10, 0x4A9790},        // GameClassRegistry_GetSingleton
-    {0x4DC200, 0xF8998C, 0x34, 0x4D9D10},        // GameSingleton_00f8998c_GetOrCreate
-    {0x42E740, 0xF87440, 0x6D0, 0x7E2A20},       // GameTuning_GetSingleton
-    {0x4C1C50, 0xF8AAFC, 0xFD8, 0xA37130},       // GameSingleton_00f8aafc_GetOrCreate
+    {::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, ::game::exe::var::shared::pool, 0x8AD4A0, ::game::exe::fn::other::BSP_NativeStringPool_Construct},   // SizedStoragePool_GetSingleton
+    {::game::exe::fn::app::BSP_FrameJobPool_GetSingleton, ::game::exe::var::data::data_109CF08, 0x138A8, ::game::exe::fn::mixed::FrameJobOwner_Construct},    // FrameJobPool_GetSingleton
+    {::game::exe::fn::hud::awards, ::game::exe::var::data::presenceInstance, 0xA0, ::game::exe::fn::menu::AwardTracker_Construct},        // AwardTracker_GetSingleton
+    {::game::exe::fn::settings::get, ::game::exe::var::data::shipGlobals, 0x76C, ::game::exe::fn::ai::GameplayTuningSettings_Construct},       // GameSettings_GetSingleton
+    {::game::exe::fn::mission::hintsOwner, ::game::exe::var::data::data_E17664, 0x50, ::game::exe::fn::menu::ProfileHintsOwner_Construct},        // ProfileHintsOwner_GetSingleton
+    {::game::exe::fn::mission::unitClasses, ::game::exe::var::data::data_F8A0B8, 0x401C, ::game::exe::fn::save::VehicleClassRegistry_Construct},      // VehicleClassRegistry_GetSingleton
+    {::game::exe::fn::app::BSP_GameClassRegistry_GetSingleton, ::game::exe::var::data::data_E187BC, 0x10, ::game::exe::fn::planes::GameClassRegistry_Construct},        // GameClassRegistry_GetSingleton
+    {::game::exe::fn::app::BSP_GameSingleton_00f8998c_GetOrCreate, ::game::exe::var::data::data_F8998C, 0x34, ::game::exe::fn::mission::GameRecord_00ce7aac_Construct},        // GameSingleton_00f8998c_GetOrCreate
+    {::game::exe::fn::settings::tuning, ::game::exe::var::data::data_F87440, 0x6D0, ::game::exe::fn::planes::BSP_GameTuning_LoadFromPlaneGlobals},       // GameTuning_GetSingleton
+    {::game::exe::fn::gameSingleton::classPairsGetOrCreate, ::game::exe::var::data::data_F8AAFC, 0xFD8, ::game::exe::fn::ai::Unknown_VtD232C4_Construct},       // GameSingleton_00f8aafc_GetOrCreate
 };
 constexpr int kNumSingletons = (int)(sizeof(kSingletons) / sizeof(kSingletons[0]));
 

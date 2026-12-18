@@ -14,7 +14,7 @@
 // by step in exe order; build /fp:precise, x86 /arch:SSE2, no FMA.
 #pragma once
 #include "../../argchk/bsp_argchk.h"
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 #include "../../x32common/include/dcall.h"   // claude2 direct_calls_1312
 #endif
 #include <cstdint>
@@ -45,12 +45,12 @@ struct PcScope {
     explicit PcScope(int m) : old(pc_mode()) { pc_mode() = m; }
     ~PcScope() { pc_mode() = old; }
 };
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 inline unsigned pc_bits_now() {
     unsigned short cw = 0;
-    cw = x32::asm_cw();
-
-
+    __asm {
+        fnstcw cw
+    }
     return (cw >> 8) & 3u;
 }
 #endif
@@ -161,10 +161,10 @@ struct HarnessEnv {
     // _CIsqrt, 0xBF7420 _ftol2) or a double on the stack (0xBFA7B0 ceil). The harness runs the REAL exe CRT in Unicorn
     // on the exe side and computes these natively on the C++ side (ULP / relative threshold); the game calls the exe CRT.
     static bool crt_native(u32 target, double in, const u32* args, int n, CallRet& r) {
-        if (target == 0xBFA910) { r.st0 = std::log(in); return true; }
-        if (target == 0xBF7030) { r.st0 = std::sqrt(in); return true; }
-        if (target == 0xBF7420) { r.eax = (u32)ftol2(in); return true; }
-        if (target == 0xBFA7B0 && n == 2) {
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bfa910) { r.st0 = std::log(in); return true; }
+        if (target == ::game::exe::fn::libcrt::sqrt) { r.st0 = std::sqrt(in); return true; }
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bf7420) { r.eax = (u32)ftol2(in); return true; }
+        if (target == ::game::exe::fn::other::LIBCRT_unmatched_00bfa7b0 && n == 2) {
             const uint64_t b = (uint64_t)args[0] | ((uint64_t)args[1] << 32);
             double v;
             std::memcpy(&v, &b, 8);
@@ -199,7 +199,7 @@ struct HarnessEnv {
 };
 
 // ------------------------------------------------------------------ Game32Env (x86 only, inside the DLL)
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 template <u32 kLocal>
 struct Game32EnvT {
     u8 r8(u32 a) { return *reinterpret_cast<volatile u8*>(a); }
@@ -234,55 +234,55 @@ struct Game32EnvT {
         u32 eax_ = 0, edxr_ = 0;
         double st0v = 0.0;
         int32_t argleft_ = 0;   // bytes of arguments left on the stack (bsp_argchk.h)
-        x32::asm_call(target, ecx_, edx_, x32::Regs{target, 0, 0, edi_}, args, n, kind, eax_, edxr_, st0v, argleft_);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        __asm {
+            push esi
+            push edi
+            sub esp, 128
+            movups xmmword ptr [esp], xmm0
+            movups xmmword ptr [esp + 16], xmm1
+            movups xmmword ptr [esp + 32], xmm2
+            movups xmmword ptr [esp + 48], xmm3
+            movups xmmword ptr [esp + 64], xmm4
+            movups xmmword ptr [esp + 80], xmm5
+            movups xmmword ptr [esp + 96], xmm6
+            movups xmmword ptr [esp + 112], xmm7
+            mov esi, esp
+            mov ecx, n
+            mov edx, args
+        lp:
+            test ecx, ecx
+            jz go
+            dec ecx
+            push dword ptr [edx + ecx * 4]
+            jmp lp
+        go:
+            mov edi, edi_
+            mov ecx, ecx_
+            mov edx, edx_
+            mov eax, target
+            call eax
+            mov edxr_, edx
+            mov ecx, esi
+            sub ecx, esp
+            mov argleft_, ecx
+            mov esp, esi
+            mov eax_, eax
+            cmp kind, 2
+            jne nost
+            fstp qword ptr [st0v]
+        nost:
+            movups xmm0, xmmword ptr [esp]
+            movups xmm1, xmmword ptr [esp + 16]
+            movups xmm2, xmmword ptr [esp + 32]
+            movups xmm3, xmmword ptr [esp + 48]
+            movups xmm4, xmmword ptr [esp + 64]
+            movups xmm5, xmmword ptr [esp + 80]
+            movups xmm6, xmmword ptr [esp + 96]
+            movups xmm7, xmmword ptr [esp + 112]
+            add esp, 128
+            pop edi
+            pop esi
+        }
         BSP_ARGCHK(target, ecx_, n, argleft_);
         CallRet r{eax_, st0v, edxr_};
         return r;
@@ -294,55 +294,55 @@ struct Game32EnvT {
         u32 eax_ = 0, edxr_ = 0;
         double st0v = 0.0;
         int32_t argleft_ = 0;   // bytes of arguments left on the stack (bsp_argchk.h)
-        x32::asm_call(target, ecx_, 0, x32::Regs{target, 0, 0, 0}, args, n, kind, eax_, edxr_, st0v, argleft_, &v_in);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        __asm {
+            push esi
+            push edi
+            sub esp, 128
+            movups xmmword ptr [esp], xmm0
+            movups xmmword ptr [esp + 16], xmm1
+            movups xmmword ptr [esp + 32], xmm2
+            movups xmmword ptr [esp + 48], xmm3
+            movups xmmword ptr [esp + 64], xmm4
+            movups xmmword ptr [esp + 80], xmm5
+            movups xmmword ptr [esp + 96], xmm6
+            movups xmmword ptr [esp + 112], xmm7
+            mov esi, esp
+            mov ecx, n
+            mov edx, args
+        lp2:
+            test ecx, ecx
+            jz go2
+            dec ecx
+            push dword ptr [edx + ecx * 4]
+            jmp lp2
+        go2:
+            mov ecx, ecx_
+            mov eax, target
+            fld qword ptr [v_in]
+            xor edx, edx   // L 12/12 audit E: callee sees edx = 0, not the push-loop base / previous callee's edx
+            call eax
+            mov edxr_, edx
+            mov ecx, esi
+            sub ecx, esp
+            mov argleft_, ecx
+            mov esp, esi
+            mov eax_, eax
+            cmp kind, 2
+            jne nost2
+            fstp qword ptr [st0v]
+        nost2:
+            movups xmm0, xmmword ptr [esp]
+            movups xmm1, xmmword ptr [esp + 16]
+            movups xmm2, xmmword ptr [esp + 32]
+            movups xmm3, xmmword ptr [esp + 48]
+            movups xmm4, xmmword ptr [esp + 64]
+            movups xmm5, xmmword ptr [esp + 80]
+            movups xmm6, xmmword ptr [esp + 96]
+            movups xmm7, xmmword ptr [esp + 112]
+            add esp, 128
+            pop edi
+            pop esi
+        }
         BSP_ARGCHK(target, ecx_, n, argleft_);
         CallRet r{eax_, st0v, edxr_};
         return r;
@@ -355,62 +355,62 @@ struct Game32EnvT {
         u32 eax_ = 0, edxr_ = 0;
         double st0v = 0.0;
         int32_t argleft_ = 0;   // bytes of arguments left on the stack (bsp_argchk.h)
-        x32::asm_call_inplace(ctor, ca, nc, nbytes, target, tecx, kind, eax_, edxr_, st0v, argleft_);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        __asm {
+            push esi
+            push edi
+            sub esp, 128
+            movups xmmword ptr [esp], xmm0
+            movups xmmword ptr [esp + 16], xmm1
+            movups xmmword ptr [esp + 32], xmm2
+            movups xmmword ptr [esp + 48], xmm3
+            movups xmmword ptr [esp + 64], xmm4
+            movups xmmword ptr [esp + 80], xmm5
+            movups xmmword ptr [esp + 96], xmm6
+            movups xmmword ptr [esp + 112], xmm7
+            mov esi, esp
+            sub esp, nbytes
+            mov edi, esp
+            mov ecx, nc
+            mov edx, ca
+        lp3:
+            test ecx, ecx
+            jz go3
+            dec ecx
+            push dword ptr [edx + ecx * 4]
+            jmp lp3
+        go3:
+            mov ecx, edi
+            mov eax, ctor
+            xor edx, edx   // L 12/12 audit E: callee sees edx = 0, not the push-loop base / previous callee's edx
+            call eax
+            mov edxr_, edx
+            mov esp, edi
+            mov ecx, tecx
+            mov eax, target
+            xor edx, edx   // L 12/12 audit E: callee sees edx = 0, not the push-loop base / previous callee's edx
+            call eax
+            mov edxr_, edx
+            mov ecx, esi
+            sub ecx, esp
+            mov argleft_, ecx
+            mov esp, esi
+            mov eax_, eax
+            cmp kind, 2
+            jne nost3
+            fstp qword ptr [st0v]
+        nost3:
+            movups xmm0, xmmword ptr [esp]
+            movups xmm1, xmmword ptr [esp + 16]
+            movups xmm2, xmmword ptr [esp + 32]
+            movups xmm3, xmmword ptr [esp + 48]
+            movups xmm4, xmmword ptr [esp + 64]
+            movups xmm5, xmmword ptr [esp + 80]
+            movups xmm6, xmmword ptr [esp + 96]
+            movups xmm7, xmmword ptr [esp + 112]
+            add esp, 128
+            pop edi
+            pop esi
+        }
         BSP_ARGCHK(target, tecx, nbytes / 4, argleft_);
         CallRet r{eax_, st0v, edxr_};
         return r;
@@ -437,17 +437,17 @@ template <class E>
 inline u32 vfn(E& e, u32 obj, u32 off) { return e.r32(e.r32(obj) + off); }
 
 // _invalid_parameter_noinfo (checked iterators): never returns in the game; called through the exe like the original.
-constexpr u32 kInvalidParam = 0xBF6713;
+constexpr u32 kInvalidParam = ::game::exe::fn::crt::invalidParameter;
 template <class E>
 inline void invalid_param(E& e) { call_v(e, kInvalidParam, 0, {}); }
 
 // CRT memcpy (0xBF7680) / memset (0xBF79F0), cdecl. In the game (Game32Env, x86 only) the copy is done here with
 // std::memmove / std::memset on the real pointers (the CRT memcpy of the exe is a memmove too). In the harness the
 // copy goes through the hook as a logged child (exe side = stub with the same effect), so dst/src/n are compared.
-constexpr u32 kMemcpy = 0xBF7680, kMemset = 0xBF79F0;
+constexpr u32 kMemcpy = ::game::exe::fn::other::memcpy, kMemset = ::game::exe::fn::other::memset;
 inline void crt_memcpy(HarnessEnv& e, u32 dst, u32 src, u32 n) { call_v(e, kMemcpy, 0, {dst, src, n}); }
 inline void crt_memset(HarnessEnv& e, u32 dst, u32 v, u32 n) { call_v(e, kMemset, 0, {dst, v, n}); }
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 template <u32 K>
 inline void crt_memcpy(Game32EnvT<K>&, u32 dst, u32 src, u32 n) {
     std::memmove(reinterpret_cast<void*>((uintptr_t)dst), reinterpret_cast<const void*>((uintptr_t)src), n);
@@ -470,7 +470,7 @@ inline void diag_log(HarnessEnv& e, u32 site, u32 a, u32 b, u32 c, u32 d, u32 re
 }
 }  // namespace vfsa
 extern "C" volatile long vfsa_diag;
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 #include <cstdio>
 extern "C" void(__cdecl* volatile vfsa_diag_log)(const char* line);
 namespace vfsa {

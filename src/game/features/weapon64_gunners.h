@@ -3,14 +3,14 @@
 // Every tick is cut into "what does the gunner want" (reads only, compare mode asks it, too) and "do it".
 #pragma once
 #include "weapon64_exe.h"
-#include "../weapons/weapon64/weapon_gunners.h"
+#include "../../modules/weapon64/weapon_gunners.h"
 
 namespace weapon64::exe {
 
 enum : u32 {
-    kAvoidZones = 0x4218E0, kAvoidZonesOf = 0x4120D0, kZonesLetPass = 0x417940, kIsAboveDepth = 0x852820, kNewMemory = 0xBF681B, kSwimDepth = 0x72C970, kNewTorpedoOrder = 0x7311B0,
-    kGiveShotOrder = 0x72AC20, kNextSpread = 0x951FC0, kRandomBits = 0xBD2FC0, kReconOfSide = 0x8053C0, kNewNavalError = 0x8FDBE0,
-    kDepthChargeLevels = 0xE19988, kTorpedoLevels = 0xE1998C, kSpotLevels = 0xE199A0, kTubeSearch = 0xE0B588,
+    kAvoidZones = ::game::exe::fn::zones::all, kAvoidZonesOf = ::game::exe::fn::zones::ofKind, kZonesLetPass = ::game::exe::fn::zones::lineIsFree, kIsAboveDepth = ::game::exe::fn::entity::isAtTorpedoDepth, kNewMemory = ::game::exe::fn::crt::newMemory, kSwimDepth = ::game::exe::fn::gun::torpedoDepthFor, kNewTorpedoOrder = ::game::exe::fn::shotOrder::torpedoOrder,
+    kGiveShotOrder = ::game::exe::fn::gun::giveOrder, kNextSpread = ::game::exe::fn::crew::nextTorpedoSpread, kRandomBits = ::game::exe::fn::random::bits, kReconOfSide = ::game::exe::fn::entity::knowledgeOf, kNewNavalError = ::game::exe::fn::crew::newError,
+    kDepthChargeLevels = ::game::exe::var::skills::depthCharge, kTorpedoLevels = ::game::exe::var::skills::torpedo, kSpotLevels = ::game::exe::var::skills::spot, kTubeSearch = ::game::exe::var::torpedoYawSearch,
 };
 // bot + 34h level, 38h handle of the ordered target, 50h the bot's unit; slots + 38h SetTarget, + 44h Target
 inline u32 TargetOf(u32 bot) { return Virtual(bot, 0x44); }
@@ -223,7 +223,7 @@ inline void TorpedoTick(u32 bot, float dt, Sample* sample) {
         const Point2 from{t.tube.x, t.tube.z}, to = t.course.aim;
         if (!(Call(kZonesLetPass, zones, 0, A(&from), A(&to)) & 0xFF)) { Trigger(gun, false); return; }
     }
-    u32 order = x32::fn_cast<x32::GuestFn<x32::CC_CDECL, u32(u32)>>(kNewMemory)(0x24u);
+    u32 order = reinterpret_cast<u32(__cdecl*)(u32)>(kNewMemory)(0x24u);
     if (order) { const float depth = static_cast<float>(CallF(kSwimDepth, gun, 0)); order = Call(kNewTorpedoOrder, order, 0, yaw, depth, ship); }
     Call(kGiveShotOrder, gun, 0, order);
     Virtual(gun, 0x1F0);

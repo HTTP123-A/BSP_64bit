@@ -5,11 +5,11 @@
 
 namespace ue {
 
-constexpr u32 kModifiersOn = 0xE0C978;            // byte
-constexpr u32 kGameplayModifiers = 0xF88C30;      // GameplayModifiers*
-constexpr u32 kModifiersProductForUnit = 0x8E6430;   // thiscall(mods)(kind, unit) ret 8 -> st0
-constexpr u32 kCrtAtan2 = 0xBF701A;               // _CIatan2: st1 = y, st0 = x -> st0 (port: std::atan2)
-constexpr u32 kSubtractWrappedAngle = 0x438B10;   // stdcall(a, b) ret 8 -> st0 = wrap(a - b)
+constexpr u32 kModifiersOn = ::game::exe::var::modifiersOn;            // byte
+constexpr u32 kGameplayModifiers = ::game::exe::var::modifiers;      // GameplayModifiers*
+constexpr u32 kModifiersProductForUnit = ::game::exe::fn::sea::modifierProduct;   // thiscall(mods)(kind, unit) ret 8 -> st0
+constexpr u32 kCrtAtan2 = ::game::exe::fn::libcrt::atan2;               // _CIatan2: st1 = y, st0 = x -> st0 (port: std::atan2)
+constexpr u32 kSubtractWrappedAngle = ::game::exe::fn::math::turnBetween;   // stdcall(a, b) ret 8 -> st0 = wrap(a - b)
 
 // ---------------------------------------------------------------- 00804350 BSP_Unit_SensorsDetectUnit
 // ECX = observer, EDX = target, stack mask (bit per sensor kind); al = 1 when a sensor of the observer class table

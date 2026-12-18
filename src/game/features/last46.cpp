@@ -8,7 +8,7 @@
 // vanilla ones. A jump of another module, an asm patch or our own patch inside the function (inner_patch.inc, e.g. r7 / r4 at B47611) keeps its
 // place and is logged ("left alone" / "refused"). r7 / r4 / render_core replace renderer vtable slots and call the exe address afterwards:
 // that call then reaches the body, the slot hook stays theirs.
-#include "ultra.h"
+#include "../ultra.h"
 #include "last46_core.h"
 #include "wpn.h"
 #include <cstring>
@@ -49,7 +49,16 @@ uint8_t* Alloc(size_t n) {
     g_used += (n + 15) & ~size_t(15);
     return p;
 }
-u32 MakeTramp(const Row& r) { return x32::core_va(r.va); }
+u32 MakeTramp(const Row& r) {
+    uint8_t* t = Alloc(r.len + 5u);
+    if (!t) return 0;
+    memcpy(t, r.orig, r.len);
+    t[r.len] = 0xE9;
+    const int32_t rel = static_cast<int32_t>((r.va + r.len) - (reinterpret_cast<u32>(t) + r.len + 5));
+    memcpy(t + r.len + 1, &rel, 4);
+    FlushInstructionCache(GetCurrentProcess(), t, r.len + 5u);
+    return reinterpret_cast<u32>(t);
+}
 
 // ---- mode 2: [xmm0-7][pushad][back into the entry][id][return address][arguments]
 struct ShimFrame { float xmm[8][4]; u32 edi, esi, ebp, esp, ebx, edx, ecx, eax, back, id, ret, a[8]; };
@@ -57,37 +66,38 @@ static_assert(offsetof(ShimFrame, id) == 164 && offsetof(ShimFrame, a) == 172, "
 
 u32 CallN(u32 f, u32 c, u32 d, const u32* a, u32 n) {        // thiscall / stdcall / cdecl without stack arguments: same call
     switch (n) {
-    case 0: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32)>>(f)(c, d);
-    case 1: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, u32)>>(f)(c, d, a[0]);
-    case 2: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, u32, u32)>>(f)(c, d, a[0], a[1]);
-    case 3: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, u32, u32, u32)>>(f)(c, d, a[0], a[1], a[2]);
-    case 4: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, u32, u32, u32, u32)>>(f)(c, d, a[0], a[1], a[2], a[3]);
-    default: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, u32, u32, u32, u32, u32, u32)>>(f)(c, d, a[0], a[1], a[2], a[3], a[4], a[5]);
+    case 0: return reinterpret_cast<u32(__fastcall*)(u32, u32)>(f)(c, d);
+    case 1: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32)>(f)(c, d, a[0]);
+    case 2: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32)>(f)(c, d, a[0], a[1]);
+    case 3: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32)>(f)(c, d, a[0], a[1], a[2]);
+    case 4: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32, u32)>(f)(c, d, a[0], a[1], a[2], a[3]);
+    default: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32, u32, u32, u32)>(f)(c, d, a[0], a[1], a[2], a[3], a[4], a[5]);
     }
 }
 float CallNF(u32 f, u32 c, u32 d, const u32* a, u32 n) {
     switch (n) {
-    case 0: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, float(u32, u32)>>(f)(c, d);
-    case 1: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, float(u32, u32, u32)>>(f)(c, d, a[0]);
-    default: return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, float(u32, u32, u32, u32)>>(f)(c, d, a[0], a[1]);
+    case 0: return reinterpret_cast<float(__fastcall*)(u32, u32)>(f)(c, d);
+    case 1: return reinterpret_cast<float(__fastcall*)(u32, u32, u32)>(f)(c, d, a[0]);
+    default: return reinterpret_cast<float(__fastcall*)(u32, u32, u32, u32)>(f)(c, d, a[0], a[1]);
     }
 }
-// the C++ body is a function of this program (x64: one convention, no 32-bit address): called as itself, not as game code
+// the C++ body is a function of this program: called as itself (x86: __fastcall as declared; x64: the one convention), never through
+// a 32-bit address
 u32 BodyN(const void* b, u32 c, u32 d, const u32* a, u32 n) {
     switch (n) {
-    case 0: return reinterpret_cast<u32 (*)(u32, u32)>(b)(c, d);
-    case 1: return reinterpret_cast<u32 (*)(u32, u32, u32)>(b)(c, d, a[0]);
-    case 2: return reinterpret_cast<u32 (*)(u32, u32, u32, u32)>(b)(c, d, a[0], a[1]);
-    case 3: return reinterpret_cast<u32 (*)(u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2]);
-    case 4: return reinterpret_cast<u32 (*)(u32, u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2], a[3]);
-    default: return reinterpret_cast<u32 (*)(u32, u32, u32, u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2], a[3], a[4], a[5]);
+    case 0: return reinterpret_cast<u32(__fastcall*)(u32, u32)>(b)(c, d);
+    case 1: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32)>(b)(c, d, a[0]);
+    case 2: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32)>(b)(c, d, a[0], a[1]);
+    case 3: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2]);
+    case 4: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2], a[3]);
+    default: return reinterpret_cast<u32(__fastcall*)(u32, u32, u32, u32, u32, u32, u32, u32)>(b)(c, d, a[0], a[1], a[2], a[3], a[4], a[5]);
     }
 }
 float BodyNF(const void* b, u32 c, u32 d, const u32* a, u32 n) {
     switch (n) {
-    case 0: return reinterpret_cast<float (*)(u32, u32)>(b)(c, d);
-    case 1: return reinterpret_cast<float (*)(u32, u32, u32)>(b)(c, d, a[0]);
-    default: return reinterpret_cast<float (*)(u32, u32, u32, u32)>(b)(c, d, a[0], a[1]);
+    case 0: return reinterpret_cast<float(__fastcall*)(u32, u32)>(b)(c, d);
+    case 1: return reinterpret_cast<float(__fastcall*)(u32, u32, u32)>(b)(c, d, a[0]);
+    default: return reinterpret_cast<float(__fastcall*)(u32, u32, u32, u32)>(b)(c, d, a[0], a[1]);
     }
 }
 extern "C" void __cdecl l46_compare(ShimFrame* s) {
@@ -112,36 +122,47 @@ extern "C" void __cdecl l46_compare(ShimFrame* s) {
     }
 }
 extern "C" __declspec(naked) void __cdecl l46_shim() {
-    X64_ASM_OPEN("dll/features/last46.cpp:97");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    __asm {
+        pushad
+        sub esp, 128
+        movups xmmword ptr [esp], xmm0
+        movups xmmword ptr [esp + 16], xmm1
+        movups xmmword ptr [esp + 32], xmm2
+        movups xmmword ptr [esp + 48], xmm3
+        movups xmmword ptr [esp + 64], xmm4
+        movups xmmword ptr [esp + 80], xmm5
+        movups xmmword ptr [esp + 96], xmm6
+        movups xmmword ptr [esp + 112], xmm7
+        mov eax, esp
+        push eax
+        call l46_compare
+        add esp, 4
+        movups xmm0, xmmword ptr [esp]
+        movups xmm1, xmmword ptr [esp + 16]
+        movups xmm2, xmmword ptr [esp + 32]
+        movups xmm3, xmmword ptr [esp + 48]
+        movups xmm4, xmmword ptr [esp + 64]
+        movups xmm5, xmmword ptr [esp + 80]
+        movups xmm6, xmmword ptr [esp + 96]
+        movups xmm7, xmmword ptr [esp + 112]
+        add esp, 128
+        popad
+        ret
+    }
 }
 // entry of mode 2: push id; call l46_shim; [fld dword ptr [esp]]; lea esp, [esp + 4]; ret n
-uint8_t* MakeShim(int) { return nullptr; }
+uint8_t* MakeShim(int i) {
+    uint8_t* const t = Alloc(32);
+    if (!t) return nullptr;
+    uint8_t* p = t;
+    *p++ = 0x68; const u32 id = static_cast<u32>(i); memcpy(p, &id, 4); p += 4;
+    *p = 0xE8; const int32_t rel = static_cast<int32_t>(reinterpret_cast<u32>(&l46_shim) - (reinterpret_cast<u32>(p) + 5)); memcpy(p + 1, &rel, 4); p += 5;
+    if (kRows[i].flags & l46::F_FLOAT) { *p++ = 0xD9; *p++ = 0x04; *p++ = 0x24; }
+    *p++ = 0x8D; *p++ = 0x64; *p++ = 0x24; *p++ = 0x04;
+    *p++ = 0xC2; const uint16_t n = static_cast<uint16_t>(kRows[i].pops); memcpy(p, &n, 2); p += 2;
+    FlushInstructionCache(GetCurrentProcess(), t, 32);
+    return t;
+}
 
 // The whole vanilla body must still be there, not only its first bytes: a patch of ours INSIDE a function is lost with the function (A74 crash 13/12:
 // wpn's AimThunk in 8BE2F0). Patches the C++ body honours are holes here and in tools/gen_last46_vanilla.py.
@@ -150,7 +171,7 @@ const Vanilla kVanilla[] = {
 #include "last46_vanilla.inc"
 };
 static_assert(sizeof(kVanilla) / sizeof(kVanilla[0]) == kN, "run tools/gen_last46_vanilla.py");
-bool Hole(u32 va, u32 a) { return (va == 0x8BE2F0 && a - 0x8BE3DA < 7) || (va == 0xB46A70 && (a - 0xB47612 < 4 || a - 0xB4762A < 4)); }
+bool Hole(u32 va, u32 a) { return (va == ::game::exe::fn::script::LuaBinding_GetPlayerActWeapon && a - 0x8BE3DA < 7) || (va == ::game::exe::fn::shaderConstants::gatherAndUploadSystemPrefix && (a - 0xB47612 < 4 || a - 0xB4762A < 4)); }
 bool BodyVanilla(const Vanilla& v) {
     u32 h = 0x811C9DC5;
     for (u32 a = v.va; a < v.va + v.len; ++a) h = (h ^ (Hole(v.va, a) ? 0u : *reinterpret_cast<const u8*>(static_cast<uintptr_t>(a)))) * 0x01000193u;
@@ -211,14 +232,14 @@ void Install() {
             continue;
         }
         if (kVanilla[i].va != r.va || !BodyVanilla(kVanilla[i])) { Log("%s: %08X is patched inside its body, left alone", nm, r.va); ++g_patched; continue; }
-        if (r.va == 0x8BE2F0 && !RoleSite()) { Log("%s: %08X holds another patch at 008BE3DA, left alone", nm, r.va); ++g_patched; continue; }
+        if (r.va == ::game::exe::fn::script::LuaBinding_GetPlayerActWeapon && !RoleSite()) { Log("%s: %08X holds another patch at 008BE3DA, left alone", nm, r.va); ++g_patched; continue; }
         if (!l46_orig[i] && !(l46_orig[i] = MakeTramp(r))) { Log("%s: no trampoline memory", nm); continue; }
-        const void* target = r.body;   // x64: no compare entries, the oracle does that
+        const void* target = m == 2 ? static_cast<const void*>(MakeShim(i)) : r.body;
         if (!target) { Log("%s: no entry memory", nm); continue; }
         if (HookLast46(nm, r.va, r.orig, r.len, target, (r.flags & l46::F_EAXKEEP) != 0, (r.flags & l46::F_INNERKEEP) != 0)) { ++g_installed; ++g_on[r.group]; }
     }
     if (g_installed) CompRegister("last46", "replace", &Report);
-    Log("last46: g1=%d g2=%d g3=%d g4=%d g5=%d, installed %d/%d/%d/%d/%d of %d rows, %d patched inside - untested", g_mode[1], g_mode[2], g_mode[3], g_mode[4], g_mode[5],
+    Log("last46: g1=%d g2=%d g3=%d g4=%d g5=%d, installed %d/%d/%d/%d/%d of %d rows, %d patched inside - CHUA THU", g_mode[1], g_mode[2], g_mode[3], g_mode[4], g_mode[5],
         g_on[1], g_on[2], g_on[3], g_on[4], g_on[5], kN, g_patched);
 }
 }  // namespace ultra::last46

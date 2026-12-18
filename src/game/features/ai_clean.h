@@ -5,7 +5,7 @@
 #define NOMINMAX
 #endif
 #include "ultra.h"
-#include "../ai/ai/game_calls.h"
+#include "../../modules/ai/game_calls.h"
 
 namespace ultra::aiclean {
 struct Switch { const char* key; bool on; };                                 // [ai_clean] key

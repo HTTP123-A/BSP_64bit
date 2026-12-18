@@ -12,14 +12,14 @@ template <class E> inline u32 world_pos_427eb0(E& e, u32 o) {
     return o + 0xFC;
 }
 
-constexpr u32 kHitRecordReset = 0x470470;          // thiscall(hr)
-constexpr u32 kHitRecordDestroy = 0x4704B0;        // thiscall(hr)
-constexpr u32 kSpatialIndexGet = 0x42E630;         // -> eax
-constexpr u32 kSpatialQuerySegment = 0x98ADD0;     // thiscall(idx)(from*, to*, filter, hr*, 0) ret 14h -> al
-constexpr u32 kEntityAncestor = 0x923810;          // thiscall(ent)(1) ret 4 -> eax
-constexpr u32 kTurningShipLead = 0x902290;         // ECX = pos*, EDX = target, (f, vec*, aim*, m4*, f*) ret 14h
-constexpr u32 kInterceptSolution = 0x901C20;       // ECX = pos*, EDX = target, (f, vec*, aim*, f*) ret 10h
-constexpr u32 kNormalizeWithFloor = 0x42B260;      // thiscall(vec3*)
+constexpr u32 kHitRecordReset = ::game::exe::fn::hit::reset;          // thiscall(hr)
+constexpr u32 kHitRecordDestroy = ::game::exe::fn::hit::letGo;        // thiscall(hr)
+constexpr u32 kSpatialIndexGet = ::game::exe::fn::hit::space;         // -> eax
+constexpr u32 kSpatialQuerySegment = ::game::exe::fn::hit::lineThroughTree;     // thiscall(idx)(from*, to*, filter, hr*, 0) ret 14h -> al
+constexpr u32 kEntityAncestor = ::game::exe::fn::entity::ancestor;          // thiscall(ent)(1) ret 4 -> eax
+constexpr u32 kTurningShipLead = ::game::exe::fn::planes::GunBot_TurningShipLead_Provisional;         // ECX = pos*, EDX = target, (f, vec*, aim*, m4*, f*) ret 14h
+constexpr u32 kInterceptSolution = ::game::exe::fn::crew::leadTarget;       // ECX = pos*, EDX = target, (f, vec*, aim*, f*) ret 10h
+constexpr u32 kNormalizeWithFloor = ::game::exe::fn::math::normalize;      // thiscall(vec3*)
 // exe constants (.rdata, read-only): [D1A648] = -99999.0f, [D119AC] = 99999.0f, [CE3CB8] = 20000.0 (double),
 // [D7A218] = 0.0f -> literals here (the harness C++ side has no image mapping).
 constexpr float kAimClampLo = -99999.0f, kAimClampHi = 99999.0f, kAimZero = 0.0f;
@@ -73,7 +73,7 @@ void aim_resolve_ray_957740(E& e, u32 self, u32 org, u32 dir, u32 out, u32 aimer
                 const u32 gcls = e.r32(e.r32(aimer + 0x3F8) + 0x34);
                 const bool ship = (call_i(e, vfn(e, tgt, 0x5C), tgt, {6}) & 0xFF) != 0;   // 957904
                 const bool lead = e.r8(e.r32(aimer + 0x3F4) + 0x95) != 0;   // 957914 / 9579B8
-                u32 vec = 0xF87574;                                     // zero vec3
+                u32 vec = ::game::exe::var::nowhere;                                     // zero vec3
                 if (lead) vec = call_i(e, vfn(e, self, 0x34), self, {ship ? v38 : v2c});   // 95792B / 9579CF
                 const u32 P = bitsf(st<R>((R)e.rf(gcls + 0x5C) * (R)e.rf(gcls + 0x50)));   // 957934 fmul; fstp
                 const u32 pos = world_pos_427eb0(e, aimer);             // 95795B / 9579F7
@@ -141,7 +141,7 @@ void aim_resolve_ray_957740(E& e, u32 self, u32 org, u32 dir, u32 out, u32 aimer
 
 // ---------------------------------------------------------------- 00878D60 BSP_DamageableSection_CopyBackward
 // cdecl(first, last, dest_end) -> eax = dest_end - (last - first); elements of 30h, Assign = 0x878790 thiscall(dst)(src).
-constexpr u32 kDamageableSectionAssign = 0x878790;
+constexpr u32 kDamageableSectionAssign = ::game::exe::fn::other::BSP_DamageableSection_Assign;
 template <class E> u32 section_copy_backward_878d60(E& e, u32 first, u32 last, u32 dend) {
     const i32 n = (i32)(last - first) / 48;                             // 878D74 imul 2AAAAAABh; sar 3 (trunc)
     const u32 r = dend - (u32)n * 48u;

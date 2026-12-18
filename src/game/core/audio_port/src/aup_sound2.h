@@ -12,34 +12,34 @@
 namespace aup {
 
 // ------------------------------------------------------------------ globals / children (turn 2)
-constexpr u32 kClockG = 0x01090AB0;            // clock object (vt+14 -> const Timestamp*)
-constexpr u32 kFrameHookG = 0x00F8BBCC;        // optional listener of the sound frame (vt+04(dt))
-constexpr u32 kInstanceSerialG = 0x00F8BBD4;   // running id of SoundInstance (+08)
-constexpr u32 kInterfaceG = 0x00E198C4;        // Interface* (RunJob -> GetSoundListener this)
-constexpr u32 kCameraHostG = 0x00E188A8;       // +1ED4 active camera, +19FC transform
-constexpr u32 kVelocitySrcG = 0x00E188D8;      // optional velocity provider (vt+34)
-constexpr u32 kDefaultVelG = 0x00F87574;       // 3 floats
-constexpr u32 kEmptyStrG = 0x00F8BBEF;         // "" used when a sample has no event name
-constexpr u32 kIatInc = 0x00CE221C;            // IAT InterlockedIncrement
-constexpr u32 kIatDec = 0x00CE2220;            // IAT InterlockedDecrement
-constexpr u32 kTimestampSubtract = 0x00530890; // thiscall(Timestamp*)(out, other) -> eax = out, ret 8
-constexpr u32 kSysGetChannelsPlaying = 0x00A4C296; // FMOD::System::getChannelsPlaying(int*) thunk
-constexpr u32 kEntryEraseSwapLast = 0x00A7D680; // thiscall(array)(iterator*), ret 4
-constexpr u32 kEntryAppend = 0x00A7D5C0;       // thiscall(array)(SoundInstance**), ret 4
-constexpr u32 kRefreshWorld = 0x00B6DB70;      // thiscall(Transform), ret 0
-constexpr u32 kEvStart = 0x00C2DFA4;           // FMOD::Event::start thunk
-constexpr u32 kFree = 0x00BF65AC;              // cdecl free (operator delete)
-constexpr u32 kFree2 = 0x00BF6989;             // cdecl free (vector storage)
-constexpr u32 kMemcpy = 0x00BF7680;            // cdecl memcpy(dst, src, n)
-constexpr u32 kStrResize = 0x0041DD40;         // thiscall(NativeString)(len, keep), ret 8
-constexpr u32 kPoolGet = 0x00419CC0;           // SizedStoragePool* GetSingleton() (no args)
-constexpr u32 kPoolReturn = 0x00BD1510;        // thiscall(pool)(ptr, size, 1), ret 0x0C
-constexpr u32 kRefDestroyBase = 0x00BD30F0;    // thiscall(obj), ret 0
-constexpr u32 kRetainedSrcDestruct = 0x004C7FA0; // thiscall(record), ret 0
-constexpr u32 kChannelDestruct = 0x00A7BF40;   // thiscall(channel), ret 0
-constexpr u32 kVtSoundInstance = 0x00D5ABB8;
-constexpr u32 kVtRefCounted = 0x00CEB130;
-constexpr u32 kVtSoundEvent = 0x00D5B480;
+constexpr u32 kClockG = ::game::exe::var::timer;            // clock object (vt+14 -> const Timestamp*)
+constexpr u32 kFrameHookG = ::game::exe::var::mission::dialogs;        // optional listener of the sound frame (vt+04(dt))
+constexpr u32 kInstanceSerialG = ::game::exe::var::data::data_F8BBD4;   // running id of SoundInstance (+08)
+constexpr u32 kInterfaceG = ::game::exe::var::view;        // Interface* (RunJob -> GetSoundListener this)
+constexpr u32 kCameraHostG = ::game::exe::var::theGame;       // +1ED4 active camera, +19FC transform
+constexpr u32 kVelocitySrcG = ::game::exe::var::playerObject;      // optional velocity provider (vt+34)
+constexpr u32 kDefaultVelG = ::game::exe::var::nowhere;       // 3 floats
+constexpr u32 kEmptyStrG = ::game::exe::var::data::data_F8BBEF;         // "" used when a sample has no event name
+constexpr u32 kIatInc = ::game::exe::var::imports::interlockedIncrement;            // IAT InterlockedIncrement
+constexpr u32 kIatDec = ::game::exe::var::imports::interlockedDecrement;            // IAT InterlockedDecrement
+constexpr u32 kTimestampSubtract = ::game::exe::fn::other::BSP_Timestamp_Subtract; // thiscall(Timestamp*)(out, other) -> eax = out, ret 8
+constexpr u32 kSysGetChannelsPlaying = ::game::exe::fn::sound::fn_A4C296; // FMOD::System::getChannelsPlaying(int*) thunk
+constexpr u32 kEntryEraseSwapLast = ::game::exe::fn::sound::BSP_SoundEntryArray_EraseSwapLast; // thiscall(array)(iterator*), ret 4
+constexpr u32 kEntryAppend = ::game::exe::fn::sound::SoundEntryArray_Append;       // thiscall(array)(SoundInstance**), ret 4
+constexpr u32 kRefreshWorld = ::game::exe::fn::node::refreshWorld;      // thiscall(Transform), ret 0
+constexpr u32 kEvStart = ::game::exe::fn::other::fn_C2DFA4;           // FMOD::Event::start thunk
+constexpr u32 kFree = ::game::exe::fn::ship::deleteSlot;              // cdecl free (operator delete)
+constexpr u32 kFree2 = ::game::exe::fn::crt::free;             // cdecl free (vector storage)
+constexpr u32 kMemcpy = ::game::exe::fn::other::memcpy;            // cdecl memcpy(dst, src, n)
+constexpr u32 kStrResize = ::game::exe::fn::other::BSP_NativeString_Resize;         // thiscall(NativeString)(len, keep), ret 8
+constexpr u32 kPoolGet = ::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton;           // SizedStoragePool* GetSingleton() (no args)
+constexpr u32 kPoolReturn = ::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock;        // thiscall(pool)(ptr, size, 1), ret 0x0C
+constexpr u32 kRefDestroyBase = ::game::exe::fn::counted::end;    // thiscall(obj), ret 0
+constexpr u32 kRetainedSrcDestruct = ::game::exe::fn::sound::BSP_SoundRetainedSourceRecord_Destruct; // thiscall(record), ret 0
+constexpr u32 kChannelDestruct = ::game::exe::fn::sound::BSP_SoundChannel_Destruct;   // thiscall(channel), ret 0
+constexpr u32 kVtSoundInstance = ::game::exe::var::rdata::soundVtable;
+constexpr u32 kVtRefCounted = ::game::exe::vtable::EffectsCounted;
+constexpr u32 kVtSoundEvent = ::game::exe::var::rdata::soundEventVtable;
 
 inline double dv(double x) { return x; }
 inline double dv(X24 x) { return x.v; }

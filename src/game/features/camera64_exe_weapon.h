@@ -2,7 +2,7 @@
 // x86 only. Gather = read, Store = write back.
 #pragma once
 #include "camera64_exe.h"
-#include "../camera/camera64/cam_weapon.h"
+#include "../../modules/camera64/cam_weapon.h"
 
 namespace camx {
 using cam64::BombView;
@@ -29,7 +29,7 @@ inline void ReadWeaponMoment(cam64::StepIn& in, u32 cam, float dt) {          //
 inline void ReadTorpedoIn(cam64::TorpedoViewIn& in, u32 cam, float dt) {
     ReadWeaponMoment(in, cam, dt);
     ReadObject(in.target, M<u32>(cam + 0x398));
-    in.opt = {M<float>(0xE08074), M<float>(0xE08078), M<float>(0xE0807C), M<float>(0xE08080), M<float>(0xE08084)};
+    in.opt = {M<float>(int(::game::exe::var::data::data_E08074)), M<float>(int(::game::exe::var::data::data_E08078)), M<float>(int(::game::exe::var::data::data_E0807C)), M<float>(int(::game::exe::var::data::data_E08080)), M<float>(int(::game::exe::var::data::data_E08084))};
 }
 inline void ReadBombIn(cam64::BombViewIn& in, u32 cam, float dt) {
     ReadWeaponMoment(in, cam, dt);

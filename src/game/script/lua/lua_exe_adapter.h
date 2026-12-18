@@ -16,11 +16,11 @@
 
 namespace ultra::luasys_exe {
 namespace lua = ultra::lua;
-inline const auto settable = x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, void(lua::State*, int)>>(0xA67E10);
-inline const auto rawseti = x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, void(lua::State*, int, int)>>(0xA67F00);
-inline const auto next = x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, int(lua::State*, int)>>(0xA683A0);
-inline const auto objlen = x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, uint32_t(lua::State*, int)>>(0xA67880);
-inline const auto replace = x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, void(lua::State*, int)>>(0xA674C0);
+inline const auto settable = reinterpret_cast<void(__fastcall*)(lua::State*, int)>(0xA67E10);
+inline const auto rawseti = reinterpret_cast<void(__fastcall*)(lua::State*, int, int)>(0xA67F00);
+inline const auto next = reinterpret_cast<int(__fastcall*)(lua::State*, int)>(0xA683A0);
+inline const auto objlen = reinterpret_cast<size_t(__fastcall*)(lua::State*, int)>(0xA67880);
+inline const auto replace = reinterpret_cast<void(__fastcall*)(lua::State*, int)>(0xA674C0);
 
 struct ExeAdapt {
     using S = lua::State;

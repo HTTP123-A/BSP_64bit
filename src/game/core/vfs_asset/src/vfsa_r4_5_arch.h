@@ -37,19 +37,19 @@ inline u32 cstrlen(E& e, u32 p) {
 // {0, &str}); CreateSubtitleWidgets(this, &str); [+18h] = -1; free str; EAX = this.
 template <class E>
 u32 voiceline_ctor_5baf30(E& e, u32 s, u32 ar) {
-    e.w32(s, 0xCF0ED4);
+    e.w32(s, ::game::exe::var::rdata::rdata_CF0ED4);
     e.w32(s + 8, 0);
     e.w32(s + 0xC, 0);
     e.w32(s + 0x10, 0);
     const u32 m = e.local_mark();
     const u32 v = e.local(4), str = e.local(8);
     e.w32(v, v);   // exe: the slot holds a stack address (ESP) before the read
-    ar_vt(e, ar, 0x10, {0, 0xCF0DF8, 4, v});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::shortcut, 4, v});
     e.w32(s + 0x2C, e.r32(v));
     e.w32(str, 0);
     e.w32(str + 4, 0);
-    ar_vt(e, ar, 0x10, {0, 0xCF1010, 0, str});
-    call_v(e, 0x5B8510, s, {str});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::text, 0, str});
+    call_v(e, ::game::exe::fn::hud::BSP_VoiceLine_CreateSubtitleWidgets, s, {str});
     e.w32(s + 0x18, 0xFFFFFFFFu);
     str_free(e, str);
     e.local_release(m);
@@ -64,44 +64,44 @@ u32 voiceline_ctor_5baf30(E& e, u32 s, u32 ar) {
 // exactly one destroy as in the exe, where the ref is built in place in the callee's arg area).
 template <class R, class E>
 u32 botapproach_land_ctor_9afff0(E& e, u32 s, u32 a0, u32 ar, u32 slot) {
-    const u32 t = call_i(e, 0x42E740, s, {});
-    call_v(e, 0x9F9CE0, s, {a0, x87copy(e.r32(t + 0x52C))});
-    e.w32(s, 0xD1FDB8);
+    const u32 t = call_i(e, ::game::exe::fn::settings::tuning, s, {});
+    call_v(e, ::game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, s, {a0, x87copy(e.r32(t + 0x52C))});
+    e.w32(s, ::game::exe::var::rdata::rdata_D1FDB8);
     e.w8(s + 0x44, 0);
     e.w32(s + 0x4C, 0x3F800000);
     e.w32(s + 0x48, 0x3F800000);
     e.w32(s + 0x50, 1);
     const float x = e.rf(e.r32(s + 8) + 0x18C);
-    e.w32(s + 0x64, 0x41200000);
+    e.w32(s + 0x64, ::game::exe::floatBits(1e+01f));
     e.wf(s + 0x5C, st<R>((R)x * (R)0.75));
     e.w32(s + 0xA4, 0);
     e.w32(s + 0xAC, 0x3F800000);
-    const double r = call_d(e, 0xBD2F10, 1, {0, 0x3F800000});
+    const double r = call_d(e, ::game::exe::fn::random::between, 1, {0, 0x3F800000});
     e.wf(s + 0xB0, (float)(-r));
     e.w32(slot, slot);   // exe: ESP written into the a0 slot before the read
-    ar_vt(e, ar, 0x10, {0, 0xD1FE78, 4, slot});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::airBaseEntity, 4, slot});
     const u32 tgt = e.r32(slot);
     e.w32(s + 0x30, tgt);
-    const u32 blk = call_edx(e, 0x6BCD20, tgt, 0);
+    const u32 blk = call_edx(e, ::game::exe::fn::planes::airBaseOf, tgt, 0);
     e.w32(s + 0x2C, blk);
-    e.w32(s + 0x34, call_i(e, 0x6C0B50, blk, {e.r32(a0 + 0x9D4)}));
+    e.w32(s + 0x34, call_i(e, ::game::exe::fn::planes::joinLanding, blk, {e.r32(a0 + 0x9D4)}));
     const u32 m = e.local_mark();
     const u32 ref = e.local(12);
-    call_i(e, 0xBD4FE0, ar, {ref, 0, 0xD1FE60});
-    call_v(e, 0x410D80, s + 0xAC, {e.r32(ref), e.r32(ref + 4), e.r32(ref + 8)});
+    call_i(e, ::game::exe::fn::files::BSP_ArchiveReaderRef_Open, ar, {ref, 0, ::game::exe::var::text::updateLandQueueTimer});
+    call_v(e, ::game::exe::fn::other::BSP_TimeFreqPair_Read, s + 0xAC, {e.r32(ref), e.r32(ref + 4), e.r32(ref + 8)});
     e.local_release(m);
-    ar_vt(e, ar, 0x10, {0, 0xD1FE50, 2, s + 0x54});
-    ar_vt(e, ar, 0x10, {0, 0xD1FE40, 2, s + 0x58});
-    ar_vt(e, ar, 0x10, {0, 0xD1FE2C, 2, s + 0x60});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::approachAngle, 2, s + 0x54});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::approachPitch, 2, s + 0x58});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::standbyheightadd, 2, s + 0x60});
     u32 p = e.r32(s + 0x30);
-    if (!e.r8(p + 0xC8)) call_v(e, 0x414DB0, p, {});
+    if (!e.r8(p + 0xC8)) call_v(e, ::game::exe::fn::entity::refreshWorld, p, {});
     e.w32(s + 0x38, x87copy(e.r32(p + 0xFC)));
     e.w32(s + 0x3C, x87copy(e.r32(p + 0x100)));
     e.w32(s + 0x40, x87copy(e.r32(p + 0x104)));
     p = e.r32(s + 4);
-    if (!e.r8(p + 0xC8)) call_v(e, 0x414DB0, p, {});
+    if (!e.r8(p + 0xC8)) call_v(e, ::game::exe::fn::entity::refreshWorld, p, {});
     e.w32(s + 0x3C, x87copy(e.r32(p + 0x100)));
-    call_v(e, 0x9AFAF0, s, {0});
+    call_v(e, ::game::exe::fn::other::BSP_BotApproachLand_Geometry, s, {0});
     return s;
 }
 
@@ -113,7 +113,7 @@ u32 botapproach_land_ctor_9afff0(E& e, u32 s, u32 a0, u32 ar, u32 slot) {
 template <class E>
 u32 scene_tokenizer_ctor_8d9f20(E& e, u32 s, u32 stm, u32 suffix) {
     const u32 str = s + 0x820;
-    e.w32(s, 0xD15FE4);
+    e.w32(s, ::game::exe::var::rdata::rdata_D15FE4);
     e.w32(str, 0);
     e.w32(str + 4, 0);
     e.w32(s + 0x81C, 0);
@@ -131,7 +131,7 @@ u32 scene_tokenizer_ctor_8d9f20(E& e, u32 s, u32 stm, u32 suffix) {
     e.w8(s + 0x806, 0);
     call_v(e, kStrResize, str, {0xC, 0});
     const u32 p = e.r32(str + 4);
-    if (p) crt_memcpy(e, p, 0xD15FE8, e.r32(str));
+    if (p) crt_memcpy(e, p, ::game::exe::var::text::unknown_file, e.r32(str));
     e.w32(s + 0x828, stm);
     iat_call(e, kIatInterlockedInc, {stm + 4});
     const u32 st1 = e.r32(s + 0x828);
@@ -145,14 +145,14 @@ u32 scene_tokenizer_ctor_8d9f20(E& e, u32 s, u32 stm, u32 suffix) {
     e.w32(s + 0x834, 0);
     call_v(e, vfn(e, st2, 0x24), st2, {buf, n, 0});
     if (!suffix) {
-        e.w32(s + 0x818, e.r32(0xE0C944));
+        e.w32(s + 0x818, e.r32(::game::exe::var::data::data_E0C944));
         return s;
     }
-    const u32 l1 = cstrlen(e, e.r32(0xE0C944));
+    const u32 l1 = cstrlen(e, e.r32(::game::exe::var::data::data_E0C944));
     const u32 l2 = cstrlen(e, suffix);
     const u32 q = call_i(e, kNewB, 0, {l2 + l1 + 2});
     e.w32(s + 0x818, q);
-    u32 src = e.r32(0xE0C944), d = q;
+    u32 src = e.r32(::game::exe::var::data::data_E0C944), d = q;
     for (;;) {
         const u8 c = e.r8(src++);
         e.w8(d++, c);
@@ -170,35 +170,35 @@ u32 scene_tokenizer_ctor_8d9f20(E& e, u32 s, u32 stm, u32 suffix) {
 // end; 3 tagged floats written only when != default (TaggedValue_Equals({2, field}, {2, default}) == 0); flags.
 template <class E>
 u32 vehicle_load_common_95bb10(E& e, u32 s, u32 ar) {
-    call_v(e, 0x8776E0, s, {ar});
+    call_v(e, ::game::exe::fn::other::BSP_UnitTickableEntity_WriteState, s, {ar});
     const u32 b = e.r32(s + 0x538);
     u32 cls = 0;
     if (b) {
-        const u32 reg = call_i(e, 0x437F50, 0, {});
+        const u32 reg = call_i(e, ::game::exe::fn::mission::unitClasses, 0, {});
         cls = e.r32(reg + 4 * e.r32(b + 0x70) + 0x2010);
     }
-    ar_vt(e, ar, 0xC, {0, 0xD1A93C, 1, cls});
-    ar_vt(e, ar, 4, {0, 0xD1A930});
-    ar_vt(e, ar, 4, {0, 0xD1A91C});
-    call_v(e, 0x6E63A0, s + 0x38C, {ar});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::vehicleclass, 1, cls});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::vehicle_D1A930});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::botLevelHandler});
+    call_v(e, ::game::exe::fn::save::SkillLevel_Write, s + 0x38C, {ar});
     ar_vt(e, ar, 8, {});
     const u32 m = e.local_mark();
     const u32 A = e.local(8), B = e.local(8);
-    static const u32 kTv[3][3] = {{0x6F0, 0x42B40000, 0xD1A90C}, {0x700, 0xD01502F9, 0xD1A8FC},
-                                  {0x704, 0xD01502F9, 0xD1A8EC}};   // 90.0f, -1e10f (movss: bit copies)
+    static constexpr u32 kTv[3][3] = {{0x6F0, ::game::exe::floatBits(9e+01f), ::game::exe::var::text::exitTimer}, {0x700, 0xD01502F9, ::game::exe::var::text::lastFireTime},
+                                  {0x704, 0xD01502F9, ::game::exe::var::text::lastSmokeTime}};   // 90.0f, -1e10f (movss: bit copies)
     for (int k = 0; k < 3; ++k) {
         e.w32(B + 4, kTv[k][1]);
         e.w32(B, 2);
         e.w32(A, 2);
         e.w32(A + 4, e.r32(s + kTv[k][0]));
-        if (!(call_i(e, 0xBD5680, A, {B}) & 0xFF)) ar_vt(e, ar, 0xC, {0, kTv[k][2], e.r32(A), e.r32(A + 4)});
+        if (!(call_i(e, ::game::exe::fn::taggedValue::equals, A, {B}) & 0xFF)) ar_vt(e, ar, 0xC, {0, kTv[k][2], e.r32(A), e.r32(A + 4)});
     }
     e.local_release(m);
-    ar_vt(e, ar, 0xC, {0, 0xD1A8D8, 3, e.r8(s + 0x6C8)});
-    ar_vt(e, ar, 0xC, {0, 0xD1A8CC, 1, e.r32(s + 0x6E4)});
-    ar_vt(e, ar, 0xC, {0, 0xD1A8B8, 2, e.r32(s + 0x6D4)});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::enablePlayerSteer, 3, e.r8(s + 0x6C8)});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::fireState, 1, e.r32(s + 0x6E4)});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::torpedoDeviation, 2, e.r32(s + 0x6D4)});
     const u32 p = e.r32(s + 0x6DC);
-    if (p && !e.r8(p + 0x10)) ar_vt(e, ar, 0xC, {0, 0xD1A8A8, 3, 1});
+    if (p && !e.r8(p + 0x10)) ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::weaponDirector, 3, 1});
     return ar_vt(e, ar, 8, {});
 }
 
@@ -209,9 +209,9 @@ u32 vehicle_load_common_95bb10(E& e, u32 s, u32 ar) {
 template <class E>
 u32 pathsource_ref_load_7b3000(E& e, u32 s, u32 ar, u32 slot) {
     e.w32(slot, ar);
-    if (ar_vt(e, ar, 0x14, {0, 0xD05398}) & 0xFF) {
-        ar_vt(e, ar, 4, {0, 0xD05398});
-        const u32 r = call_edx(e, 0x7B2EC0, slot, ar);
+    if (ar_vt(e, ar, 0x14, {0, ::game::exe::var::text::pathIntf}) & 0xFF) {
+        ar_vt(e, ar, 4, {0, ::game::exe::var::text::pathIntf});
+        const u32 r = call_edx(e, ::game::exe::fn::save::PathSource_CreateFromArchiveKind, slot, ar);
         const u32 nw = e.r32(r);
         const u32 old = e.r32(s + 4);
         if (old != nw) {
@@ -223,10 +223,10 @@ u32 pathsource_ref_load_7b3000(E& e, u32 s, u32 ar, u32 slot) {
         if (tmp && iat_call(e, kIatInterlockedDec, {tmp + 4}) == 0) call_v(e, vfn(e, tmp, 0), tmp, {});
         ar_vt(e, ar, 8, {});
     }
-    ar_vt(e, ar, 0x10, {0, 0xD05390, 1, s + 8});
-    ar_vt(e, ar, 0x10, {0, 0xD05388, 1, slot});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::index_D05390, 1, s + 8});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::mode, 1, slot});
     e.w32(s + 0xC, e.r32(slot));
-    return ar_vt(e, ar, 0x10, {0, 0xD05380, 3, s + 0x10});
+    return ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::forward, 3, s + 0x10});
 }
 
 // ------------------------------------------------------------------ 00970FF0 / 009721C0 ArchiveReader_LoadStringSet /
@@ -254,7 +254,7 @@ u32 load_string_set_970ff0(E& e, u32 ar, u32 owner, u32 a0, u32 a1) {
         e.w32(str, 0);
         e.w32(str + 4, 0);
         ar_vt(e, ar, 0x10, {e.r32(ent), e.r32(ent + 4), 0, str});
-        call_v(e, 0x4D0640, owner + 4, {out, str});
+        call_v(e, ::game::exe::fn::stl::nativeStringSetCIInsert, owner + 4, {out, str});
         str_free(e, str);
     }
     const u32 r = ar_vt(e, ar, 8, {});
@@ -281,7 +281,7 @@ u32 load_entity_set_9721c0(E& e, u32 ar, u32 owner, u32 a0, u32 a1) {
                 v = e.r16(W);
             }
             e.w32(id, v);
-            call_v(e, 0x971190, owner + 4, {out, id});
+            call_v(e, ::game::exe::fn::save::function_971190, owner + 4, {out, id});
         }
     }
     const u32 r = ar_vt(e, ar, 8, {});
@@ -300,35 +300,35 @@ u32 dialog_command_create_44be50(E& e, u32 ar) {
     const u32 str = e.local(8);
     e.w32(str, 0);
     e.w32(str + 4, 0);
-    ar_vt(e, ar, 0xC, {0, 0xCE4AD0, 0, str, 0, 0xCE4AD8});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::strings::type, 0, str, 0, ::game::exe::var::text::msg});
     u32 o = 0;
     const u32 p = e.r32(str + 4);
-    if (p && call_i(e, 0xBF7FBF, 0, {p, 0xCE4AD8}) == 0) {
+    if (p && call_i(e, ::game::exe::fn::other::stricmp, 0, {p, ::game::exe::var::text::msg}) == 0) {
         o = call_i(e, kNew, 0, {0x10});
         if (o) {
-            e.w32(o, 0xCE49CC);
+            e.w32(o, ::game::exe::var::rdata::rdata_CE49CC);
             e.w32(o + 8, 0);
             e.w32(o + 0xC, 0);
         }
-    } else if (call_i(e, 0x425850, str, {0xCE4AC4}) & 0xFF) {
+    } else if (call_i(e, ::game::exe::fn::nativeString::equalsCStringInsensitive, str, {::game::exe::var::text::setpanel}) & 0xFF) {
         o = call_i(e, kNew, 0, {0x18});
         if (o) {
-            e.w32(o, 0xCE49DC);
+            e.w32(o, ::game::exe::var::rdata::rdata_CE49DC);
             e.w32(o + 8, 0);
             e.w32(o + 0xC, 0);
             e.w32(o + 0x10, 0);
             e.w32(o + 0x14, 0);
         }
-    } else if (call_i(e, 0x425850, str, {0xCE4AB8}) & 0xFF) {
+    } else if (call_i(e, ::game::exe::fn::nativeString::equalsCStringInsensitive, str, {::game::exe::var::text::hidepanel}) & 0xFF) {
         o = call_i(e, kNew, 0, {8});
-        if (o) e.w32(o, 0xCE4950);
-    } else if (call_i(e, 0x425850, str, {0xCE4AB0}) & 0xFF) {
+        if (o) e.w32(o, ::game::exe::var::rdata::rdata_CE4950);
+    } else if (call_i(e, ::game::exe::fn::nativeString::equalsCStringInsensitive, str, {::game::exe::var::text::pause}) & 0xFF) {
         o = call_i(e, kNew, 0, {0xC});
-        if (o) e.w32(o, 0xCE4960);
-    } else if (call_i(e, 0x425850, str, {0xCE49C0}) & 0xFF) {
+        if (o) e.w32(o, ::game::exe::var::rdata::rdata_CE4960);
+    } else if (call_i(e, ::game::exe::fn::nativeString::equalsCStringInsensitive, str, {::game::exe::var::text::callback}) & 0xFF) {
         o = call_i(e, kNew, 0, {0x10});
         if (o) {
-            e.w32(o, 0xCE49EC);
+            e.w32(o, ::game::exe::var::rdata::rdata_CE49EC);
             e.w32(o + 8, 0);
             e.w32(o + 0xC, 0);
         }
@@ -352,12 +352,12 @@ u32 recon_detection_read_804f10(E& e, u32 s, u32 ar, u32 slot) {
         eax = ar_vt(e, ar, 0x14, {1, i});
         if (!(eax & 0xFF)) continue;
         ar_vt(e, ar, 4, {1, i});
-        ar_vt(e, ar, 0x10, {0, 0xD06BF4, 2, ed});
+        ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::value, 2, ed});
         const float x = e.rf(ed);
         e.w32(ed - 8, (0.25f > x) ? 0u : (0.5f > x) ? 1u : 2u);
-        if (ar_vt(e, ar, 0x14, {0, 0xD08E7C}) & 0xFF) {
+        if (ar_vt(e, ar, 0x14, {0, ::game::exe::var::text::forcedLevel}) & 0xFF) {
             e.w8(ed + 4, 1);
-            ar_vt(e, ar, 0x10, {0, 0xD08E7C, 1, slot});
+            ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::forcedLevel, 1, slot});
             e.w32(ed - 4, e.r32(slot));
         }
         eax = ar_vt(e, ar, 8, {});
@@ -373,13 +373,13 @@ u32 recon_detection_read_804f10(E& e, u32 s, u32 ar, u32 slot) {
 template <class E>
 u32 warning_save_96cf10(E& e, u32 s, u32 ar) {
     const u32 id = call_i(e, vfn(e, s, 0x10), s, {});
-    ar_vt(e, ar, 0xC, {0, 0xCE4AD0, 1, id});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::strings::type, 1, id});
     u32 nm = e.r32(s + 8);
-    if (!nm) nm = 0xF8A0C8;
-    ar_vt(e, ar, 0xC, {0, 0xCF16BC, 0, nm});
-    ar_vt(e, ar, 0xC, {0, 0xCE7324, 1, e.r32(s + 0xC)});
-    ar_vt(e, ar, 0xC, {0, 0xD1AFAC, 2, e.r32(s + 0x10)});
-    ar_vt(e, ar, 4, {0, 0xCE49A4});
+    if (!nm) nm = ::game::exe::var::data::data_F8A0C8;
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::id, 0, nm});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::state, 1, e.r32(s + 0xC)});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::validityRefTime, 2, e.r32(s + 0x10)});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::message});
     for (u32 i = 0, off = 0;; ++i, off += 12) {
         u32 b = e.r32(s + 0x18);
         if (!b) break;
@@ -393,7 +393,7 @@ u32 warning_save_96cf10(E& e, u32 s, u32 ar) {
         ar_vt(e, ar, 8, {});
     }
     ar_vt(e, ar, 8, {});
-    static const u32 kObs[3][2] = {{0x38, 0xCF0DF8}, {0x50, 0xD1AFA4}, {0x68, 0xD1AF98}};
+    static constexpr u32 kObs[3][2] = {{0x38, ::game::exe::var::text::shortcut}, {0x50, ::game::exe::var::text::ambient}, {0x68, ::game::exe::var::text::reporter}};
     const u32 m = e.local_mark();
     u32 r = 0;
     for (int k = 0; k < 3; ++k) {
@@ -402,20 +402,20 @@ u32 warning_save_96cf10(E& e, u32 s, u32 ar) {
         e.w32(T + 8, 0);
         e.w32(T + 0xC, 0);
         const u32 p = e.r32(s + kObs[k][0]);
-        e.w32(T, 0xCE74FC);
+        e.w32(T, ::game::exe::vtable::EntityWatcher);
         e.w32(T + 0x14, p);
         e.w8(T + 0x10, 1);
         u32 c = p;
         if (p) {
-            call_edx(e, 0x694A60, p, T);
+            call_edx(e, ::game::exe::fn::entity::watch, p, T);
             c = e.r32(T + 0x14);
         }
-        e.w32(T, 0xCE75CC);
+        e.w32(T, ::game::exe::vtable::EntityWatcherB);
         ar_vt(e, ar, 0xC, {0, kObs[k][1], 4, c});
-        e.w32(T, 0xCE74FC);
+        e.w32(T, ::game::exe::vtable::EntityWatcher);
         const u32 c2 = e.r32(T + 0x14);
-        if (c2) call_edx(e, 0x6952A0, c2, T);
-        r = call_i(e, 0x695870, T, {});
+        if (c2) call_edx(e, ::game::exe::fn::entity::watchEnds, c2, T);
+        r = call_i(e, ::game::exe::fn::observer::end, T, {});
     }
     e.local_release(m);
     return r;
@@ -427,14 +427,14 @@ u32 warning_save_96cf10(E& e, u32 s, u32 ar) {
 // MatrixInterpolator_ReadArchive(last+8, ar), end. end; begin(0, D184B0); Stationaries_ReadArchive(ECX ar); end.
 template <class E>
 u32 world_read_904f70(E& e, u32 s, u32 ar) {
-    ar_vt(e, ar, 4, {0, 0xD184C0});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::matrixInterpolators});
     const u32 m = e.local_mark();
     const u32 val = e.local(0x64);
     const u32 list = s + 0x4B0;
     for (u32 i = 0;; ++i) {
         if (!(ar_vt(e, ar, 0x14, {1, i}) & 0xFF)) break;
         const u32 head = e.r32(s + 0x4B4);
-        const u32 node = call_i(e, 0x9045C0, list, {head, e.r32(head + 4), val});
+        const u32 node = call_i(e, ::game::exe::fn::ai::STL_list_buynode, list, {head, e.r32(head + 4), val});
         call_v(e, 0x904E50, list, {1});
         e.w32(head + 4, node);
         e.w32(e.r32(node + 4), node);
@@ -443,13 +443,13 @@ u32 world_read_904f70(E& e, u32 s, u32 ar) {
         if (last == h2) invalid_param(e);
         if (last == e.r32(list + 4)) invalid_param(e);
         ar_vt(e, ar, 4, {1, i});
-        call_v(e, 0x903C60, last + 8, {ar});
+        call_v(e, ::game::exe::fn::files::BSP_MatrixInterpolator_ReadArchive, last + 8, {ar});
         ar_vt(e, ar, 8, {});
     }
     e.local_release(m);
     ar_vt(e, ar, 8, {});
-    ar_vt(e, ar, 4, {0, 0xD184B0});
-    call_v(e, 0x84F080, ar, {});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::stationaries});
+    call_v(e, ::game::exe::fn::files::BSP_Stationaries_ReadArchive, ar, {});
     return ar_vt(e, ar, 8, {});
 }
 
@@ -461,13 +461,13 @@ u32 world_read_904f70(E& e, u32 s, u32 ar) {
 template <class R, class E>
 void stationaries_read_84f080(E& e, u32 ar) {
     for (u32 i = 0;; ++i) {
-        const u32 b = e.r32(0xF87560);
+        const u32 b = e.r32(::game::exe::var::data::data_F87560);
         if (!b) return;
-        if (i >= (u32)((i32)(e.r32(0xF87564) - b) >> 2)) return;
+        if (i >= (u32)((i32)(e.r32(::game::exe::var::data::data_F87564) - b) >> 2)) return;
         const u32 stn = e.r32(b + 4 * i);
         ar_vt(e, ar, 4, {1, i});
         const u32 vp = stn + 0x1A0;
-        ar_vt(e, ar, 0x10, {0, 0xCFD7C8, 2, vp});
+        ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::damage, 2, vp});
         const float x = e.rf(stn + 0x150);
         if (x > 0.0f) {
             const float t = st<R>((R)1 - (R)x);
@@ -492,23 +492,23 @@ void stationaries_read_84f080(E& e, u32 ar) {
 template <class E>
 u32 warning_load_9768f0(E& e, u32 s, u32 ar, u32 slot) {
     e.w32(slot, ar);
-    ar_vt(e, ar, 0x10, {0, 0xCF16BC, 0, s + 4});
-    ar_vt(e, ar, 0x10, {0, 0xCE7324, 1, slot});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::id, 0, s + 4});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::state, 1, slot});
     e.w32(s + 0xC, e.r32(slot));
-    ar_vt(e, ar, 0x10, {0, 0xD1AFAC, 2, s + 0x10});
-    ar_vt(e, ar, 4, {0, 0xCE49A4});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::validityRefTime, 2, s + 0x10});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::message});
     const u32 m = e.local_mark();
     const u32 out = e.local(12);
     for (u32 i = 0;; ++i) {
         if (!(ar_vt(e, ar, 0x14, {1, i}) & 0xFF)) break;
         ar_vt(e, ar, 4, {1, i});
-        const u32 r = call_edx(e, 0x706060, out, ar);
-        call_v(e, 0x5BB020, s + 0x14, {r});
+        const u32 r = call_edx(e, ::game::exe::fn::save::MessageRef_ReadArchive, out, ar);
+        call_v(e, ::game::exe::fn::other::fn_5BB020, s + 0x14, {r});
         ar_vt(e, ar, 8, {});
     }
     e.local_release(m);
     ar_vt(e, ar, 8, {});
-    static const u32 kObs[3][2] = {{0x24, 0xCF0DF8}, {0x3C, 0xD1AFA4}, {0x54, 0xD1AF98}};
+    static constexpr u32 kObs[3][2] = {{0x24, ::game::exe::var::text::shortcut}, {0x3C, ::game::exe::var::text::ambient}, {0x54, ::game::exe::var::text::reporter}};
     u32 eax = 0;
     for (int k = 0; k < 3; ++k) {
         ar_vt(e, ar, 0x10, {0, kObs[k][1], 4, slot});
@@ -517,9 +517,9 @@ u32 warning_load_9768f0(E& e, u32 s, u32 ar, u32 slot) {
         const u32 old = e.r32(f + 0x14);
         eax = v;
         if (old != v) {
-            if (old) eax = call_edx(e, 0x6952A0, old, f);
+            if (old) eax = call_edx(e, ::game::exe::fn::entity::watchEnds, old, f);
             e.w32(f + 0x14, v);
-            if (v) eax = call_edx(e, 0x694A60, v, f);
+            if (v) eax = call_edx(e, ::game::exe::fn::entity::watch, v, f);
         }
     }
     return eax;
@@ -528,12 +528,12 @@ u32 warning_load_9768f0(E& e, u32 s, u32 ar, u32 slot) {
 // ------------------------------------------------------------------ 00903C60 MatrixInterpolator_ReadArchive(ar) ret 4
 template <class E>
 u32 matrix_interp_read_903c60(E& e, u32 s, u32 ar) {
-    ar_vt(e, ar, 0x10, {0, 0xCE5818, 4, s});
-    ar_vt(e, ar, 0x10, {0, 0xD184A4, 5, s + 4});
-    ar_vt(e, ar, 0x10, {0, 0xD18498, 5, s + 0x10});
-    ar_vt(e, ar, 0x10, {0, 0xCE37A8, 2, s + 0x1C});
-    ar_vt(e, ar, 0x10, {0, 0xD18488, 7, s + 0x20});
-    return ar_vt(e, ar, 0x10, {0, 0xD1847C, 2, s + 0x60});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::entity, 4, s});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::translation, 5, s + 4});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::rotation, 5, s + 0x10});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::time, 2, s + 0x1C});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::initialMatrix, 7, s + 0x20});
+    return ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::initialTime, 2, s + 0x60});
 }
 
 // ------------------------------------------------------------------ 0096D3E0 ReconWarning_SaveArchive(ar) ret 4
@@ -541,12 +541,12 @@ u32 matrix_interp_read_903c60(E& e, u32 s, u32 ar) {
 // {3, byte [+98h]} (byte: see top of file). EAX = last write's EAX.
 template <class E>
 u32 recon_warning_save_96d3e0(E& e, u32 s, u32 ar) {
-    call_v(e, 0x96CF10, s, {ar});
-    ar_vt(e, ar, 0xC, {0, 0xCE5818, 4, e.r32(s + 0x80)});
-    ar_vt(e, ar, 0xC, {0, 0xD1AFC8, 1, e.r32(s + 0x84)});
-    ar_vt(e, ar, 0xC, {0, 0xD1AFBC, 1, e.r32(s + 0x88)});
-    ar_vt(e, ar, 0xC, {0, 0xD04E40, 5, s + 0x8C});
-    return ar_vt(e, ar, 0xC, {0, 0xD199D0, 3, e.r8(s + 0x98)});
+    call_v(e, ::game::exe::fn::files::BSP_Warning_SaveArchive, s, {ar});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::entity, 4, e.r32(s + 0x80)});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::oldLevel, 1, e.r32(s + 0x84)});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::newLevel, 1, e.r32(s + 0x88)});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::position, 5, s + 0x8C});
+    return ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::player, 3, e.r8(s + 0x98)});
 }
 
 // ------------------------------------------------------------------ 0097B4D0 StringListWarning_LoadArchive(ar) ret 4
@@ -554,8 +554,8 @@ u32 recon_warning_save_96d3e0(E& e, u32 s, u32 ar) {
 // CheckedNativeStringVector_Append(this+6Ch, &str), free str; EAX = end().
 template <class E>
 u32 stringlist_warning_load_97b4d0(E& e, u32 s, u32 ar) {
-    call_v(e, 0x9768F0, s, {ar});
-    ar_vt(e, ar, 4, {0, 0xCE4AD8});
+    call_v(e, ::game::exe::fn::files::BSP_Warning_LoadArchive, s, {ar});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::msg});
     const u32 m = e.local_mark();
     const u32 str = e.local(8);
     for (u32 i = 0;; ++i) {
@@ -563,7 +563,7 @@ u32 stringlist_warning_load_97b4d0(E& e, u32 s, u32 ar) {
         e.w32(str, 0);
         e.w32(str + 4, 0);
         ar_vt(e, ar, 0x10, {1, i, 0, str});
-        call_v(e, 0x450540, s + 0x6C, {str});
+        call_v(e, ::game::exe::fn::other::STL_CheckedNativeStringVector_Append_00450540, s + 0x6C, {str});
         str_free(e, str);
     }
     e.local_release(m);
@@ -581,11 +581,11 @@ u32 stringlist_warning_load_97b4d0(E& e, u32 s, u32 ar) {
 // The exe keeps the section-1/2/3 counter and the section-4/7 container in its ar ARG SLOT; here C++ variables.
 template <class E>
 u32 warningmgr_save_96dd30(E& e, u32 s, u32 ar) {
-    ar_vt(e, ar, 0xC, {0, 0xD1B07C, 3, e.r8(s + 0xD0)});
-    ar_vt(e, ar, 4, {0, 0xD1B06C});
+    ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::disableAll, 3, e.r8(s + 0xD0)});
+    ar_vt(e, ar, 4, {0, ::game::exe::var::text::disableEntity});
     const u32 m = e.local_mark();
     const u32 it = e.local(8), it2 = e.local(8);
-    auto nm = [&](u32 p) -> u32 { const u32 v = e.r32(p); return v ? v : 0xF8A0C8u; };
+    auto nm = [&](u32 p) -> u32 { const u32 v = e.r32(p); return v ? v : ::game::exe::var::data::data_F8A0C8; };
     {   // 1
         const u32 c = s + 0xD4;
         e.w32(it, c);
@@ -606,7 +606,7 @@ u32 warningmgr_save_96dd30(E& e, u32 s, u32 ar) {
         }
     }
     ar_vt(e, ar, 8, {});
-    static const u32 kLists[2][2] = {{0xE0, 0xD1B05C}, {0xEC, 0xD1B050}};
+    static constexpr u32 kLists[2][2] = {{0xE0, ::game::exe::var::text::waitingQueue}, {0xEC, ::game::exe::var::text::disableList}};
     for (int k = 0; k < 2; ++k) {   // 2, 3
         ar_vt(e, ar, 4, {0, kLists[k][1]});
         const u32 c = s + kLists[k][0];
@@ -625,7 +625,7 @@ u32 warningmgr_save_96dd30(E& e, u32 s, u32 ar) {
         ar_vt(e, ar, 8, {});
     }
     {   // 4
-        ar_vt(e, ar, 4, {0, 0xD1B040});
+        ar_vt(e, ar, 4, {0, ::game::exe::var::text::luaListeners});
         const u32 c4 = s + 0xF8;
         e.w32(it2, c4);
         e.w32(it2 + 4, e.r32(e.r32(s + 0xFC)));
@@ -658,14 +658,14 @@ u32 warningmgr_save_96dd30(E& e, u32 s, u32 ar) {
                 ar_vt(e, ar, 4, {0, name});
                 call_v(e, vfn(e, ob, 8), ob, {ar});
                 ar_vt(e, ar, 8, {});
-                call_v(e, 0x966960, it, {});
+                call_v(e, ::game::exe::fn::other::fn_966960, it, {});
             }
             ar_vt(e, ar, 8, {});
             call_v(e, 0x96A280, it2, {});
         }
         ar_vt(e, ar, 8, {});
     }
-    static const u32 kMaps[2][4] = {{0x144, 0xD1B034, 1, 0x4FBD20}, {0x150, 0xD1B02C, 2, 0x443880}};
+    static constexpr u32 kMaps[2][4] = {{0x144, ::game::exe::var::text::useCount, 1, ::game::exe::fn::other::STL_NativeStringIntTree_IncrementIterator}, {0x150, ::game::exe::var::text::lastUse, 2, ::game::exe::fn::other::BSP_increment_native_soldier_loop_iterator_00443}};
     for (int k = 0; k < 2; ++k) {   // 5, 6
         ar_vt(e, ar, 4, {0, kMaps[k][1]});
         const u32 c = s + kMaps[k][0];
@@ -686,7 +686,7 @@ u32 warningmgr_save_96dd30(E& e, u32 s, u32 ar) {
         ar_vt(e, ar, 8, {});
     }
     {   // 7
-        ar_vt(e, ar, 4, {0, 0xD1B01C});
+        ar_vt(e, ar, 4, {0, ::game::exe::var::text::shipNoiseInfo});
         const u32 c = s + 0x184;
         e.w32(it, c);
         e.w32(it + 4, e.r32(e.r32(s + 0x188)));
@@ -701,10 +701,10 @@ u32 warningmgr_save_96dd30(E& e, u32 s, u32 ar) {
                 if (n == e.r32(ic + 4)) invalid_param(e);
             }
             ar_vt(e, ar, 4, {1, e.r16(e.r32(n + 0xC) + 0x174)});
-            ar_vt(e, ar, 0xC, {0, 0xD1B000, 2, e.r32(n + 0x10)});
-            if (e.r32(n + 0x18)) ar_vt(e, ar, 0xC, {0, 0xD1AFEC, 2, e.r32(n + 0x14)});
+            ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::collisionSoundDisableTime, 2, e.r32(n + 0x10)});
+            if (e.r32(n + 0x18)) ar_vt(e, ar, 0xC, {0, ::game::exe::var::text::airRaidSoundExpires, 2, e.r32(n + 0x14)});
             ar_vt(e, ar, 8, {});
-            call_v(e, 0x9669E0, it, {});
+            call_v(e, ::game::exe::fn::other::fn_9669E0, it, {});
         }
     }
     e.local_release(m);
@@ -727,25 +727,25 @@ float dist_sqrt(E& e, R sum) {
     const float l = st<R>(sum);
     if (!((double)l > 1e-10)) return 0.0f;
     const u32 none[1] = {0};
-    return (float)e.call_st0in(0xBF7030, 0, (double)l, none, 0, RET_ST0).st0;
+    return (float)e.call_st0in(::game::exe::fn::libcrt::sqrt, 0, (double)l, none, 0, RET_ST0).st0;
 }
 template <class E>
 void observer_set(E& e, u32 f, u32 v) {
     const u32 old = e.r32(f + 0x14);
     if (old == v) return;
-    if (old) call_edx(e, 0x6952A0, old, f);
+    if (old) call_edx(e, ::game::exe::fn::entity::watchEnds, old, f);
     e.w32(f + 0x14, v);
-    if (v) call_edx(e, 0x694A60, v, f);
+    if (v) call_edx(e, ::game::exe::fn::entity::watch, v, f);
 }
 template <class R, class E>
 u32 botapproach_dogfight_ctor_9a6d40(E& e, u32 s, u32 a0, u32 ar, u32 slot) {
-    const u32 t = call_i(e, 0x42E740, s, {});
-    call_v(e, 0x9F9CE0, s, {e.r32(a0 + 0x50), x87copy(e.r32(t + 0x650))});
+    const u32 t = call_i(e, ::game::exe::fn::settings::tuning, s, {});
+    call_v(e, ::game::exe::fn::other::BSP_BotApproach_ConstructSpeedReference, s, {e.r32(a0 + 0x50), x87copy(e.r32(t + 0x650))});
     const u32 m = e.local_mark();
     const u32 ref = e.local(12);
-    e.w32(s, 0xD1F844);
-    call_i(e, 0xBD4FE0, ar, {ref, 0, 0xD1F624});
-    call_v(e, 0x9FB3E0, s + 0x2C, {e.r32(ref), e.r32(ref + 4), e.r32(ref + 8)});
+    e.w32(s, ::game::exe::var::rdata::rdata_D1F844);
+    call_i(e, ::game::exe::fn::files::BSP_ArchiveReaderRef_Open, ar, {ref, 0, ::game::exe::var::text::targetLock});
+    call_v(e, ::game::exe::fn::ai::BSP_BotApproachTargetRef_ConstructFromStream, s + 0x2C, {e.r32(ref), e.r32(ref + 4), e.r32(ref + 8)});
     e.local_release(m);
     const u32 fa = s + 0xA0, fb = s + 0xB8;
     e.w32(fa + 4, 0);
@@ -753,19 +753,19 @@ u32 botapproach_dogfight_ctor_9a6d40(E& e, u32 s, u32 a0, u32 ar, u32 slot) {
     e.w32(fa + 0xC, 0);
     e.w32(fa + 0x14, 0);
     e.w8(fa + 0x10, 1);
-    e.w32(fa, 0xCF89B4);
+    e.w32(fa, ::game::exe::vtable::Watcher);
     e.w32(fb + 4, 0);
     e.w32(fb + 8, 0);
     e.w32(fb + 0xC, 0);
     e.w32(fb + 0x14, 0);
     e.w8(fb + 0x10, 1);
-    e.w32(fb, 0xCF6514);
+    e.w32(fb, ::game::exe::vtable::SquadronWatcher);
     e.w32(slot, slot);   // exe: ESP written into the a0 slot before the read
-    ar_vt(e, ar, 0x10, {0, 0xD1F888, 4, slot});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::squadName, 4, slot});
     observer_set(e, fb, e.r32(slot));
     const u32 c = e.r32(fa + 0x14);
     if (c) {
-        call_edx(e, 0x6952A0, c, fa);
+        call_edx(e, ::game::exe::fn::entity::watchEnds, c, fa);
         e.w32(fa + 0x14, 0);
     }
     u32 p = e.r32(s + 0x44);
@@ -776,18 +776,18 @@ u32 botapproach_dogfight_ctor_9a6d40(E& e, u32 s, u32 a0, u32 ar, u32 slot) {
     }
     const float px = e.rf(s + 0x48), py = e.rf(s + 0x4C), pz = e.rf(s + 0x50);
     const u32 en = e.r32(s + 4);
-    if (!e.r8(en + 0xC8)) call_v(e, 0x414DB0, en, {});
+    if (!e.r8(en + 0xC8)) call_v(e, ::game::exe::fn::entity::refreshWorld, en, {});
     const float d0 = st<R>(x87_sub<R>((R)e.rf(en + 0xFC), (R)px));
     const float d1 = st<R>(x87_sub<R>((R)e.rf(en + 0x100), (R)py));
     const float d2 = st<R>(x87_sub<R>((R)e.rf(en + 0x104), (R)pz));
     const R A = x87_mul<R>((R)d0, (R)d0), C = x87_mul<R>((R)d2, (R)d2), B = x87_mul<R>((R)d1, (R)d1);
     e.wf(s + 0xD4, dist_sqrt<R>(e, x87_add<R>(x87_add<R>(B, A), C)));
     e.wf(s + 0xD8, dist_sqrt<R>(e, x87_add<R>(C, x87_add<R>(A, (R)0))));
-    ar_vt(e, ar, 0x10, {0, 0xD1F878, 3, s + 0xD0});
-    ar_vt(e, ar, 0x10, {0, 0xD1F868, 2, s + 0xDC});
-    ar_vt(e, ar, 0x10, {0, 0xD1F854, 2, s + 0xE0});
-    ar_vt(e, ar, 0x10, {0, 0xD1F848, 2, s + 0xE8});
-    e.w32(s + 0xE4, 0xBF800000);
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::inattackrange, 3, s + 0xD0});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::targetfindangle, 2, s + 0xDC});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::targetfindweight, 2, s + 0xE0});
+    ar_vt(e, ar, 0x10, {0, ::game::exe::var::text::washittimer, 2, s + 0xE8});
+    e.w32(s + 0xE4, ::game::exe::floatBits(-1.0f));
     return s;
 }
 

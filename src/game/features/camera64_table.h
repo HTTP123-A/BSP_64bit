@@ -3,7 +3,7 @@
 #include "camera64_exe_plane.h"
 #include "camera64_exe_ship.h"
 #include "camera64_exe_weapon.h"
-#include "../camera/camera64/cam_modes.h"
+#include "../../modules/camera64/cam_modes.h"
 
 namespace camx {
 // One camera class of the game. `slot` holds its step: thiscall(camera, float dt).
@@ -39,18 +39,18 @@ template <class State, const auto& fields, bool deliver> void ApplyView(u32 cam,
 #define CAM64_VIEW_ROW(name, vtable, slot, step, Mode, part, State, fields, In, Read, deliver) \
     {name, vtable, slot, step, cam64::kMode##Mode, part, GatherView<State, fields, In, Read>, LoadView<State, fields>, ApplyView<State, fields, deliver>}
 inline const Kind kKinds[] = {
-    CAM64_SHIP_ROW("ship", 0xCEC440, 0x432CB0, Orbit, Orbit, cam64::OrbitIn),
-    CAM64_SHIP_ROW("shipyard", 0xD044B8, 0x433560, Fixed, Orbit, cam64::OrbitIn),
-    CAM64_SHIP_ROW("airfield", 0xCEC1F8, 0x433590, Fixed, Orbit, cam64::OrbitIn),
-    CAM64_SHIP_ROW("captain", 0xCF5CE8, 0x432ED0, Captain, CaptainCam, cam64::CaptainIn),
-    CAM64_SHIP_ROW("submarine", 0xCF6250, 0x434140, Submarine, SubmarineCam, cam64::SubmarineIn),
-    CAM64_SHIP_ROW("bomber", 0xCEC5F0, 0x4335C0, Bomber, BomberCam, cam64::OrbitIn),
-    {"plane_chase", 0xCF4238, 0xCF4314, 0x434E50, cam64::kModePlaneChase, 0, GatherChase, LoadChase, ApplyChase},
-    {"cockpit", 0xCF4410, 0xCF44EC, 0x434810, cam64::kModeCockpit, 0, GatherCockpit, LoadCockpit, ApplyCockpit},
-    {"plane_spawn", 0xCF4930, 0xCF4A0C, 0x60CC90, cam64::kModePlaneSpawn, 0, GatherSpawn, LoadSpawn, ApplySpawn},
-    CAM64_VIEW_ROW("torpedo", 0xCE3E60, 0xCE3F3C, 0x430020, TorpedoView, 0, TorpedoView, kTorpedoView, cam64::TorpedoViewIn, ReadTorpedoIn, true),
-    CAM64_VIEW_ROW("bomb", 0xCE3FD0, 0xCE40AC, 0x430DA0, BombView, 0, BombView, kBombView, cam64::BombViewIn, ReadBombIn, true),
-    CAM64_VIEW_ROW("bomb_tick", 0xCE3FD0, 0xCE3F98, 0x430970, BombViewTick, 0x170, BombView, kBombView, cam64::BombTickIn, ReadBombTickIn, false),
+    CAM64_SHIP_ROW("ship", int(::game::exe::var::rdata::rdata_CEC440), int(::game::exe::fn::ships::BSP_ShipCamera_StepBase), Orbit, Orbit, cam64::OrbitIn),
+    CAM64_SHIP_ROW("shipyard", int(::game::exe::var::rdata::rdata_D044B8), int(::game::exe::fn::ships::BSP_ShipyardCamera_Step), Fixed, Orbit, cam64::OrbitIn),
+    CAM64_SHIP_ROW("airfield", int(::game::exe::var::rdata::rdata_CEC1F8), int(::game::exe::fn::planes::BSP_AirfieldCamera_Step), Fixed, Orbit, cam64::OrbitIn),
+    CAM64_SHIP_ROW("captain", int(::game::exe::var::rdata::rdata_CF5CE8), int(::game::exe::fn::ships::BSP_ShipCaptainCamera_Update), Captain, CaptainCam, cam64::CaptainIn),
+    CAM64_SHIP_ROW("submarine", int(::game::exe::var::rdata::rdata_CF6250), int(::game::exe::fn::ships::BSP_SubmarineCamera_Step), Submarine, SubmarineCam, cam64::SubmarineIn),
+    CAM64_SHIP_ROW("bomber", int(::game::exe::var::rdata::rdata_CEC5F0), int(::game::exe::fn::weapons::BSP_BomberViewCamera_Step), Bomber, BomberCam, cam64::OrbitIn),
+    {"plane_chase", int(::game::exe::var::text::PR), int(::game::exe::var::text::PNC), int(::game::exe::fn::planes::BSP_PlaneChaseCamera_Step), cam64::kModePlaneChase, 0, GatherChase, LoadChase, ApplyChase},
+    {"cockpit", int(::game::exe::var::rdata::rdata_CF4410), int(::game::exe::var::rdata::rdata_CF44EC), int(::game::exe::fn::planes::BSP_PlaneCockpitCamera_Step), cam64::kModeCockpit, 0, GatherCockpit, LoadCockpit, ApplyCockpit},
+    {"plane_spawn", int(::game::exe::var::rdata::rdata_CF4930), int(::game::exe::var::rdata::rdata_CF4A0C), int(::game::exe::fn::planes::BSP_PlaneSpawnCamera_UpdatePose), cam64::kModePlaneSpawn, 0, GatherSpawn, LoadSpawn, ApplySpawn},
+    CAM64_VIEW_ROW("torpedo", int(::game::exe::var::text::RC), int(::game::exe::var::rdata::rdata_CE3F3C), int(::game::exe::fn::weapons::BSP_TorpedoViewCamera_Step), TorpedoView, 0, TorpedoView, kTorpedoView, cam64::TorpedoViewIn, ReadTorpedoIn, true),
+    CAM64_VIEW_ROW("bomb", int(::game::exe::var::rdata::rdata_CE3FD0), int(::game::exe::var::rdata::rdata_CE40AC), int(::game::exe::fn::weapons::BSP_BombViewCamera_Step), BombView, 0, BombView, kBombView, cam64::BombViewIn, ReadBombIn, true),
+    CAM64_VIEW_ROW("bomb_tick", int(::game::exe::var::rdata::rdata_CE3FD0), int(::game::exe::var::rdata::rdata_CE3F98), int(::game::exe::fn::weapons::BSP_BombViewCamera_UpdateVelocity), BombViewTick, 0x170, BombView, kBombView, cam64::BombTickIn, ReadBombTickIn, false),
 };
 constexpr size_t kKindCount = sizeof kKinds / sizeof kKinds[0];
 }  // namespace camx

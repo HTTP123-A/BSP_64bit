@@ -37,19 +37,18 @@
 
 #include "vdr_core.h"
 #include "vdr_walk.h"
-#include "vdc_r64.h"
-namespace ultra::vdclass { void GuestResolve(x32::Cpu& c); }   // x64\vdclass.inc
+#include "vdc_r64.h"   // [vdclass] remote64=1: vdr::BuildPlan on the 64-bit worker (logic-64 09/12)
 
 extern "C" uint32_t __cdecl vdx_Run(const uint8_t* plan, uint32_t size, uint32_t* result);   // vdr_exec.cpp
 
 namespace ultra::vdclass {
 namespace {
-
+static_assert(sizeof(void*) == 4, "vdclass replace hooks exe code: 32-bit DLL only");
 
 const uint8_t kOrigResolve[8] = {0x6A, 0xFF, 0x64, 0xA1, 0x00, 0x00, 0x00, 0x00};   // push -1; mov eax, fs:[0]
 // exe addresses as variables only so that test\vdr_selftest.cpp can run the real hook on synthetic memory
-uint32_t g_registryPtr = 0xE17BF4;   // DeviceClass registry pointer
-uint32_t g_worldPtr = 0xE188A8;      // world (L = [world + 1A10h])
+uint32_t g_registryPtr = ::game::exe::var::data::data_E17BF4;   // DeviceClass registry pointer
+uint32_t g_worldPtr = ::game::exe::var::theGame;      // world (L = [world + 1A10h])
 
 struct SehMem {
     static bool Copy(void* dst, uint32_t src, uint32_t n) {
@@ -251,7 +250,7 @@ void __cdecl vdr_EntryC(Regs* r) {
     if (ex != vdr::EX_OK) {   // stopped half way (the exe would have failed at the same place): no fallback possible
         _InterlockedIncrement(&g_execErr);
         _InterlockedExchange(&g_on, 0);
-        Log("vdclass: EXEC ERROR %u id %d - replace OFF for the rest of the session (untested)", unsigned(ex), int(id));
+        Log("vdclass: EXEC ERROR %u id %d - replace OFF for the rest of the session (CHUA THU)", unsigned(ex), int(id));
     }
     if (result) _InterlockedIncrement(&g_replaced);
     else _InterlockedIncrement(&g_null);
@@ -259,9 +258,59 @@ void __cdecl vdr_EntryC(Regs* r) {
     r->word = uint32_t(uintptr_t(&vdr_RetStub));
 }
 
-void vdr_Entry() {}
-void vdr_RetStub() {}
-void vdr_ExitThunk() {}
+#define VDR_SAVE                                       \
+    __asm pushfd                                       \
+    __asm pushad                                       \
+    __asm sub esp, 236                                 \
+    __asm movups xmmword ptr [esp], xmm0               \
+    __asm movups xmmword ptr [esp + 16], xmm1          \
+    __asm movups xmmword ptr [esp + 32], xmm2          \
+    __asm movups xmmword ptr [esp + 48], xmm3          \
+    __asm movups xmmword ptr [esp + 64], xmm4          \
+    __asm movups xmmword ptr [esp + 80], xmm5          \
+    __asm movups xmmword ptr [esp + 96], xmm6          \
+    __asm movups xmmword ptr [esp + 112], xmm7         \
+    __asm fnsave [esp + 128]                           \
+    __asm fldcw word ptr [esp + 128]                   \
+    __asm lea eax, [esp + 236]                         \
+    __asm push eax
+#define VDR_RESTORE                                    \
+    __asm add esp, 4                                   \
+    __asm frstor [esp + 128]                           \
+    __asm movups xmm0, xmmword ptr [esp]               \
+    __asm movups xmm1, xmmword ptr [esp + 16]          \
+    __asm movups xmm2, xmmword ptr [esp + 32]          \
+    __asm movups xmm3, xmmword ptr [esp + 48]          \
+    __asm movups xmm4, xmmword ptr [esp + 64]          \
+    __asm movups xmm5, xmmword ptr [esp + 80]          \
+    __asm movups xmm6, xmmword ptr [esp + 96]          \
+    __asm movups xmm7, xmmword ptr [esp + 112]         \
+    __asm add esp, 236                                 \
+    __asm popad                                        \
+    __asm popfd
+
+// [esp] = return address of 0x443090 (reached by the jmp at 0x443090)
+__declspec(naked) void vdr_Entry() {
+    __asm {
+        push 0                  // target word: trampoline (exe) or vdr_RetStub (replaced)
+        VDR_SAVE
+        call vdr_EntryC
+        VDR_RESTORE
+        ret                     // pops the target word
+    }
+}
+__declspec(naked) void vdr_RetStub() {
+    __asm ret                   // back to the caller of 0x443090 with EAX = the class
+}
+__declspec(naked) void vdr_ExitThunk() {
+    __asm {
+        push eax                // target word = the real return address (set by vdr_ExitC)
+        VDR_SAVE
+        call vdr_ExitC
+        VDR_RESTORE
+        ret
+    }
+}
 
 // COMP line (MOD\native\COMP_LINE.md, claude2 comp_lines 09/12): reporter thread / exit, reads the counters only.
 //   calls = classes built by the C++ plan (incl. a null result for an unknown Type, as the exe returns),
@@ -308,7 +357,7 @@ bool InstallAt(uintptr_t at) {   // trampoline (original 8 bytes + jmp at+8), th
     FlushInstructionCache(GetCurrentProcess(), t, 64);
     g_tramp = t;
     g_on = 1;
-    if (!HookFn("vdclass replace 443090", at, kOrigResolve, sizeof kOrigResolve, &::ultra::vdclass::GuestResolve)) {
+    if (!HookJmpCounted("vdclass replace 443090", at, kOrigResolve, sizeof kOrigResolve, reinterpret_cast<const void*>(&vdr_Entry), &g_calls)) {
         Log("vdclass: 443090 bytes differ - replace NOT installed");
         return false;
     }
@@ -320,16 +369,14 @@ void InstallReplace() {
     InitializeCriticalSection(&g_cs);
     g_reportS = IniInt("vdclass", "report_s", 60);
     if (g_reportS < 5) g_reportS = 5;
-    g_verifyEvery = 0;   // its comparison hangs on the return address of the exe
+    g_verifyEvery = IniInt("vdclass", "verify_every", 0);
     g_logFallback = IniInt("vdclass", "log_fallback", 10);
     g_logDiff = IniInt("vdclass", "log_diff", 10);
     if (!InstallAt(vdr::exe::Resolve)) return;
     ::ultra::vdc64::Init();
     ultra::CompRegister("vdclass", ::ultra::vdc64::On() ? "remote64" : "replace", &Comp);
     CloseHandle(CreateThread(nullptr, 0, &ReportThread, nullptr, 0, nullptr));
-    Log("vdclass: replace on (443090 -> C++ plan + exe helpers), verify_every %d (untested)", g_verifyEvery);
+    Log("vdclass: replace on (443090 -> C++ plan + exe helpers), verify_every %d (CHUA THU)", g_verifyEvery);
 }
 
 }  // namespace ultra::vdclass
-
-#include "../../register_vdclass.inc"

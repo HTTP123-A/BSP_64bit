@@ -7,46 +7,46 @@
 
 namespace aup {
 
-constexpr u32 kDspPtrReserve = 0x00A7A8B0;     // thiscall(vector)(n), ret 4
-constexpr u32 kGroupFxResize = 0x00A7A930;     // thiscall(vector)(n), ret 4
-constexpr u32 kGroupFxReserve = 0x00A7A850;    // thiscall(vector)(n), ret 4
-constexpr u32 kCreateConfiguredDsp = 0x00A7C740; // thiscall(sys)(LuaObject*) -> FMOD::DSP*, ret 4
-constexpr u32 kLuaIsTable = 0x00B661B0;        // thiscall(obj) -> al
-constexpr u32 kLuaConstruct = 0x00B65F50;      // thiscall(obj)
-constexpr u32 kLuaIterFirst = 0x00B67080;      // thiscall(table)(key*, value*), ret 8
-constexpr u32 kLuaIsUnbound = 0x00B66420;      // thiscall(table)(key*) -> al, ret 4
-constexpr u32 kLuaToDisplay = 0x00B68630;      // thiscall(obj)(NativeString* out), ret 4
-constexpr u32 kLuaIterNext = 0x00B67190;       // thiscall(table)(key*, value*), ret 8
-constexpr u32 kLuaDestruct = 0x00B67700;       // thiscall(obj)
-constexpr u32 kLuaGetByName = 0x00B67800;      // thiscall(table)(out, name) -> eax, ret 8
-constexpr u32 kLuaGetFloat = 0x00B66330;       // thiscall(ref)(float default) -> ST0, ret 4
-constexpr u32 kSysAddDsp = 0x00C2DE72;         // FMOD::System::addDSP(dsp, connection*)
-constexpr u32 kSysCreateChannelGroup = 0x00C2DE6C;
-constexpr u32 kCgSetVolume = 0x00C2DE66;
-constexpr u32 kCgSetPitch = 0x00C2DE60;
-constexpr u32 kCgAddDsp = 0x00C2DE5A;
-constexpr u32 kStrVolume = 0x00D5AE30;         // "Volume"
-constexpr u32 kStrPitch = 0x00D059C4;          // "Pitch"
-constexpr u32 kStrDSP = 0x00D5AE2C;            // "DSP"
-constexpr u32 kEmptyStrB = 0x00F8BBE0;         // "" (channel group without a name)
-constexpr u32 kEmptyStrC = 0x00F8BBEC;         // "" (sample without event / group name)
-constexpr u32 kOpNew = 0x00BF681B;             // cdecl operator new
-constexpr u32 kOpNew2 = 0x00BF55BE;            // cdecl operator new (vectors)
-constexpr u32 kSampleConstruct = 0x00A84D70;   // thiscall(sample)(arg) -> eax, ret 4
-constexpr u32 kTreeDecChecked = 0x00A81B80;    // thiscall(iterator)
-constexpr u32 kExcCtor = 0x00BF6340;           // std::exception(const char* const&), ret 4
-constexpr u32 kCxxThrow = 0x00BF6885;          // _CxxThrowException(obj, info) (no return)
-constexpr u32 kBadAllocVt = 0x00D6923C;
-constexpr u32 kBadAllocInfo = 0x00E03CC0;
-constexpr u32 kSampleParamsReserve = 0x0093F6E0; // thiscall(vector)(n), ret 4
-constexpr u32 kEvGetNumParameters = 0x00C2DF7A;
-constexpr u32 kEpGetRange = 0x00C2DF6E;
-constexpr u32 kEpGetInfo = 0x00C2DF68;
-constexpr u32 kStrVecReserve = 0x00426520;     // thiscall(vector<NativeString>)(n), ret 4
-constexpr u32 kStrVecResize = 0x00427110;      // thiscall(vector<NativeString>)(n), ret 4
-constexpr u32 kSplitOnByte = 0x00BD20A0;       // ecx = string, dl = separator, (vector* out), ret 4
-constexpr u32 kDebugPrintf = 0x004254B0;       // cdecl (fmt, ...)
-constexpr u32 kFmtLoadGroup = 0x00D5B13C;
+constexpr u32 kDspPtrReserve = ::game::exe::fn::sound::BSP_SoundSystemDspPointers_Reserve;     // thiscall(vector)(n), ret 4
+constexpr u32 kGroupFxResize = ::game::exe::fn::sound::BSP_SoundGroupEffectPointers_Resize;     // thiscall(vector)(n), ret 4
+constexpr u32 kGroupFxReserve = ::game::exe::fn::sound::BSP_SoundGroupEffectPointers_Reserve;    // thiscall(vector)(n), ret 4
+constexpr u32 kCreateConfiguredDsp = ::game::exe::fn::sound::BSP_SoundSystem_CreateConfiguredDsp; // thiscall(sys)(LuaObject*) -> FMOD::DSP*, ret 4
+constexpr u32 kLuaIsTable = ::game::exe::fn::luaObject::isTable;        // thiscall(obj) -> al
+constexpr u32 kLuaConstruct = ::game::exe::fn::luaObject::construct;      // thiscall(obj)
+constexpr u32 kLuaIterFirst = ::game::exe::fn::mission::firstPair;      // thiscall(table)(key*, value*), ret 8
+constexpr u32 kLuaIsUnbound = ::game::exe::fn::mission::pairsOver;      // thiscall(table)(key*) -> al, ret 4
+constexpr u32 kLuaToDisplay = ::game::exe::fn::script::BSP_LuaObject_ToDisplayString;      // thiscall(obj)(NativeString* out), ret 4
+constexpr u32 kLuaIterNext = ::game::exe::fn::mission::nextPair;       // thiscall(table)(key*, value*), ret 8
+constexpr u32 kLuaDestruct = ::game::exe::fn::lua::end;       // thiscall(obj)
+constexpr u32 kLuaGetByName = ::game::exe::fn::lua::byName;      // thiscall(table)(out, name) -> eax, ret 8
+constexpr u32 kLuaGetFloat = ::game::exe::fn::luaReference::getFloatOrDefault;       // thiscall(ref)(float default) -> ST0, ret 4
+constexpr u32 kSysAddDsp = ::game::exe::fn::other::fn_C2DE72;         // FMOD::System::addDSP(dsp, connection*)
+constexpr u32 kSysCreateChannelGroup = ::game::exe::fn::other::fn_C2DE6C;
+constexpr u32 kCgSetVolume = ::game::exe::fn::other::fn_C2DE66;
+constexpr u32 kCgSetPitch = ::game::exe::fn::other::fn_C2DE60;
+constexpr u32 kCgAddDsp = ::game::exe::fn::other::fn_C2DE5A;
+constexpr u32 kStrVolume = ::game::exe::var::text::Volume;         // "Volume"
+constexpr u32 kStrPitch = ::game::exe::var::text::Pitch;          // "Pitch"
+constexpr u32 kStrDSP = ::game::exe::var::text::DSP;            // "DSP"
+constexpr u32 kEmptyStrB = ::game::exe::var::data::data_F8BBE0;         // "" (channel group without a name)
+constexpr u32 kEmptyStrC = ::game::exe::var::data::data_F8BBEC;         // "" (sample without event / group name)
+constexpr u32 kOpNew = ::game::exe::fn::crt::newMemory;             // cdecl operator new
+constexpr u32 kOpNew2 = ::game::exe::fn::memory::takeBytes;            // cdecl operator new (vectors)
+constexpr u32 kSampleConstruct = ::game::exe::fn::sound::BSP_SoundSample_Construct;   // thiscall(sample)(arg) -> eax, ret 4
+constexpr u32 kTreeDecChecked = ::game::exe::fn::sound::STL_SoundSampleTree_DecrementCheckedIterator;    // thiscall(iterator)
+constexpr u32 kExcCtor = ::game::exe::fn::other::exception;           // std::exception(const char* const&), ret 4
+constexpr u32 kCxxThrow = ::game::exe::fn::other::fn_BF6885;          // _CxxThrowException(obj, info) (no return)
+constexpr u32 kBadAllocVt = ::game::exe::var::rdata::rdata_D6923C;
+constexpr u32 kBadAllocInfo = ::game::exe::var::rdata::rdata_E03CC0;
+constexpr u32 kSampleParamsReserve = ::game::exe::fn::sound::BSP_SoundSampleParameters_Reserve; // thiscall(vector)(n), ret 4
+constexpr u32 kEvGetNumParameters = ::game::exe::fn::other::fn_C2DF7A;
+constexpr u32 kEpGetRange = ::game::exe::fn::other::fn_C2DF6E;
+constexpr u32 kEpGetInfo = ::game::exe::fn::other::fn_C2DF68;
+constexpr u32 kStrVecReserve = ::game::exe::fn::stringArray::reserve;     // thiscall(vector<NativeString>)(n), ret 4
+constexpr u32 kStrVecResize = ::game::exe::fn::stringArray::resize;      // thiscall(vector<NativeString>)(n), ret 4
+constexpr u32 kSplitOnByte = ::game::exe::fn::other::BSP_String_SplitNonemptyOnByte;       // ecx = string, dl = separator, (vector* out), ret 4
+constexpr u32 kDebugPrintf = ::game::exe::fn::planes::complain;       // cdecl (fmt, ...)
+constexpr u32 kFmtLoadGroup = ::game::exe::var::text::SOUND_s_mem_d_D5B13C;
 constexpr u32 kLuaObjSize = 0x14;
 
 // "key -> display string -> free" leftover of the exe loops (no visible effect except the pool calls)

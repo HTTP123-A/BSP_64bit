@@ -176,7 +176,7 @@ def stale_names():                                                            # 
         m = re.match(r'inline constexpr \w+ (\w+) =', t)
         if m: have.add('::'.join(ns) + '::' + m[1])
     have |= {n.rsplit('::', k)[0] for n in list(have) for k in (1, 2, 3) if n.count('::') > k}   # namespaces (aliases, using) count
-    out = subprocess.run(['git', 'grep', '-nE', r'game::exe::(var|fn|vtable)::[A-Za-z_0-9]+(::[A-Za-z_0-9]+)*', '--', 'vendor/bsp_src', 'src/game', 'src/x64/clean/own', ':!*.md'],
+    out = subprocess.run(['git', 'grep', '-nE', r'game::exe::(var|fn|vtable)::[A-Za-z_0-9]+(::[A-Za-z_0-9]+)*', '--', 'src/game', 'src/x64/clean/own', ':!*.md'],
                          cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace').stdout
     bad = []
     for line in out.splitlines():
@@ -186,6 +186,11 @@ def stale_names():                                                            # 
 def conflict_markers():                                                       # 17/12 lane B: a merge committed with <<<<<<< / >>>>>>> lines
     import subprocess
     return subprocess.run(['git', 'grep', '-nIE', r'^(<<<<<<<|>>>>>>>) ', '--', '.', ':!*.md'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace').stdout.splitlines()
+RETIRED_TREES = {'vendor/_retired/bsp_src_20261218': 'aee060be1f28b38c75e35baf22c38ab6b275d210'}   # 18/12 one tree: retired copies are frozen; their git tree hash is pinned here
+def retired_changed():
+    import subprocess
+    return [d for d, h in RETIRED_TREES.items() if subprocess.run(['git', 'rev-parse', 'HEAD:' + d], cwd=ROOT, capture_output=True, text=True).stdout.strip() != h
+            or subprocess.run(['git', 'status', '--porcelain', '--', d], cwd=ROOT, capture_output=True, text=True).stdout.strip()]
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'write'
     if what == 'write':
@@ -214,6 +219,8 @@ def main():
     if what == 'check':
         bad = [p for p, t in [(EXE + '/' + n, t) for n, t in headers().items()] + [(X64_NAMES, x64_names())] if not os.path.exists(p) or open(p, encoding='utf-8').read() != t]
         if bad: sys.exit('exe_names: %s older than exe.tsv: python -B tools/build/exe_names.py' % ', '.join(bad))
+        rc = retired_changed()
+        if rc: sys.exit('exe_names: retired source tree changed (frozen, edit src/game): ' + ', '.join(rc))
         cm = conflict_markers()
         if cm: sys.exit('exe_names: merge conflict markers in tracked files:\n' + '\n'.join('   ' + l[:160] for l in cm[:20]))
         st = stale_names()

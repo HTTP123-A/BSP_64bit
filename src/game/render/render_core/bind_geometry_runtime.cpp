@@ -22,20 +22,20 @@ struct AdapterT final : bindgeom::Host {
         return rt.invoke(target,self,args.begin(),static_cast<Word>(args.size()));
     }
     Word slot(Word object,Word offset) { return read(read(object)+offset); }
-    Word renderer() override { return read(0xf8d394); }
-    Word& lastMaterial() override { return *reinterpret_cast<Word*>(resolve(0x108fbf4)); }
+    Word renderer() override { return read(::game::exe::var::mission::renderer); }
+    Word& lastMaterial() override { return *reinterpret_cast<Word*>(resolve(::game::exe::var::hotDraw::drawCounter)); }
     Word streamStatus(Word stream) override { return call(slot(stream,0x28),stream,{}); }
     Word vertexCount(Word stream) override { return call(slot(stream,0x20),stream,{}); }
     void bindStream(Word r,Word i,Word stream) override { call(slot(r,0x134),r,{i,stream}); }
-    void frequency(Word r,Word i,Word value) override { call(0xb24a40,r,{i,value}); }
+    void frequency(Word r,Word i,Word value) override { call(::game::exe::fn::render::BSP_D3D9Renderer_SetStreamFrequencyCached,r,{i,value}); }
     Word allocate(Word bytes) {
-        Word p=call(0xbf681b,0,{bytes});
+        Word p=call(::game::exe::fn::crt::newMemory,0,{bytes});
         if (!p) throw std::bad_alloc();
         return p;
     }
-    void release(Word p) { call(0xbf65ac,0,{p}); }
+    void release(Word p) { call(::game::exe::fn::ship::deleteSlot,0,{p}); }
     Word registry() { // 415350 -> BD0960, BD0600, BD1860
-        Word reg=read(0x1090aa0);
+        Word reg=read(::game::exe::var::shared::singletons);
         if (reg) return reg;
         reg=allocate(0x14);
         Word entries=0, lock=0;
@@ -45,7 +45,7 @@ struct AdapterT final : bindgeom::Host {
             write(reg+8,entries);
             write(reg+12,entries+0x400);
             lock=allocate(0x1c);
-            call(read(0xce220c),0,{lock});
+            call(read(::game::exe::var::scene::startLock),0,{lock});
             write(lock+0x18,0);
             write(reg+16,lock);
         } catch (...) {
@@ -54,7 +54,7 @@ struct AdapterT final : bindgeom::Host {
             release(reg);
             throw;
         }
-        write(0x1090aa0,reg);
+        write(::game::exe::var::shared::singletons,reg);
         return reg;
     }
     void appendManager(Word reg,Word manager) { // BD0C30 -> BD0BC0
@@ -75,49 +75,49 @@ struct AdapterT final : bindgeom::Host {
         write(reg+8,end+4);
     }
     Word sceneManager() override { // 4C11F0, B1F280
-        Word manager=read(0xf8d440);
+        Word manager=read(::game::exe::var::data::data_F8D440);
         if (manager) return manager;
         Word lock=read(registry()+16);
         if (lock) {
-            call(read(0xce2218),0,{lock});
+            call(read(::game::exe::var::imports::enterCriticalSection),0,{lock});
             add(lock+0x18,1);
         }
         try {
-            if (!read(0xf8d440)) {
+            if (!read(::game::exe::var::data::data_F8D440)) {
                 manager=allocate(0x34);
-                write(manager,0xd5e5f4);
+                write(manager,::game::exe::var::rdata::rdata_D5E5F4);
                 for (Word offset : {8u,0x10u,0x14u,0x18u,0x1cu,0x24u,0x28u,0x2cu,0x30u})
                     write(manager+offset,0);
                 *resolve(manager+4)=0;
                 *resolve(manager+12)=0;
                 if (read(manager+0x20)==2) {
-                    Word r=read(0xf8d394);
+                    Word r=read(::game::exe::var::mission::renderer);
                     call(slot(r,0x11c),r,{});
                 }
                 write(manager+0x20,0);
                 *resolve(manager+4)=1;
                 *resolve(manager+12)=1;
-                write(0xf8d440,manager);
+                write(::game::exe::var::data::data_F8D440,manager);
                 appendManager(registry(),manager);
             }
         } catch (...) {
             if (lock) {
                 add(lock+0x18,Word(-1));
-                call(read(0xce2210),0,{lock});
+                call(read(::game::exe::var::imports::leaveCriticalSection),0,{lock});
             }
             throw;
         }
         if (lock) {
             add(lock+0x18,Word(-1));
-            call(read(0xce2210),0,{lock});
+            call(read(::game::exe::var::imports::leaveCriticalSection),0,{lock});
         }
-        return read(0xf8d440);
+        return read(::game::exe::var::data::data_F8D440);
     }
     void enablePlane(Word r,const float plane[4]) override {
         std::memcpy(resolve(scratch),plane,16);
-        call(0xb25040,r,{scratch});
+        call(::game::exe::fn::planes::Renderer_AppendClipPlane,r,{scratch});
     }
-    void disablePlane(Word r) override { call(0xb25080,r,{}); }
+    void disablePlane(Word r) override { call(::game::exe::fn::planes::Renderer_RestorePendingClipPlanes,r,{}); }
     void bindLayout(Word r,Word layout) override { call(slot(r,0xe0),r,{layout}); }
     void bindIndices(Word r,Word indices,Word base) override { call(slot(r,0x138),r,{indices,base}); }
     void applyDraw(Word self,Word packet,Word arg,Word indexed,Word indices,Word count,Word base) override {
@@ -134,7 +134,7 @@ void BindGeometryAndDraw(Runtime* runtime,Word pass,Word packet,Word arg,Word sc
 void ApplyPassStateLinear(const LinearRuntime* runtime,Word pass,Word packet,Word stages,Word scratchPlane) {
     AdapterT<ViaLinear> adapter(*runtime,scratchPlane);
     // (applyClip does the same test; the common case "same effect" costs two loads here)
-    if (adapter.read(pass+0x14)!=adapter.read(0x108fbf4)) bindgeom::applyClip(adapter,pass,packet);
+    if (adapter.read(pass+0x14)!=adapter.read(::game::exe::var::hotDraw::drawCounter)) bindgeom::applyClip(adapter,pass,packet);
     ApplyStateOnlyLinear(runtime,pass,packet,stages);
 }
 Word BindMeshLinear(const LinearRuntime* runtime,Word packet,Word scratchPlane) {

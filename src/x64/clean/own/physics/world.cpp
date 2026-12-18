@@ -17,35 +17,35 @@ void releaseStorage(Body* body) {                                         // wha
     release(body->manifolds.items.get());
     body->manifolds = {};
 }
-void startMotion(Motion& motion, const BodyDescription& d) {
-    Motion fresh{};
-    fresh.previous = motion.previous;
-    fresh.next = motion.next;
-    fresh.hasNoSpin = d.hasNoSpin;
-    fresh.before = d.pose;
-    fresh.speed = d.speed;
-    fresh.spin = d.spin;
-    fresh.topSpeed = d.topSpeed;
-    fresh.topSpin = d.topSpin;
-    fresh.speedDamping = d.speedDamping;
-    fresh.spinDamping = d.spinDamping;
-    fresh.inverseMass = inverse(d.mass);
-    fresh.inverseInertia = {inverse(d.inertia.x), inverse(d.inertia.y), inverse(d.inertia.z)};
-    motion = fresh;
+void startMotion(Body* body, const BodyDescription& d) {                  // as C43CA0: the three unused bytes and the list links stay
+    Motion& m = *body->motion.get();
+    m.hasNoSpin = d.hasNoSpin;
+    m.before = d.pose;
+    m.speed = d.speed;
+    m.spin = d.spin;
+    m.topSpin = d.topSpin;
+    m.topSpeed = d.topSpeed;
+    m.force = m.torque = m.push = m.pushSpin = Vec3{0.0f, 0.0f, 0.0f};
+    m.speedDamping = d.speedDamping;
+    m.spinDamping = d.spinDamping;
+    m.inverseMass = 1.0f / d.mass;                                        // no test: a mass of 0 gives infinity
+    m.inverseInertia = Vec3{inverse(d.inertia.x), inverse(d.inertia.y), inverse(d.inertia.z)};
+    m.inverseInertiaWorld.right = m.inverseInertiaWorld.up = m.inverseInertiaWorld.front = Vec3{0.0f, 0.0f, 0.0f};
 }
-void startBody(Body* body, const BodyDescription& d) {
-    if (!(d.flags & kFixed)) startMotion(*body->motion.get(), d);
-    Body fresh{};
-    fresh.world = body->world;
-    fresh.motion = body->motion;
-    fresh.previous = body->previous;
-    fresh.next = body->next;
-    fresh.pose = d.pose;
-    fresh.flags = d.flags;
-    fresh.stepsToSleep = kStepsBeforeSleep;
-    fresh.listener = d.listener;
-    fresh.owner = d.owner;
-    *body = fresh;
+void startBody(Body* body, const BodyDescription& d) {                    // as C43CA0: the world, the motion, the list links and the unused word stay
+    body->manifolds = {};
+    body->flags = d.flags;
+    if (!(d.flags & kFixed)) startMotion(body, d);
+    body->pose = d.pose;
+    body->stepsToSleep = kStepsBeforeSleep;
+    body->box.low = body->box.high = Vec3{0.0f, 0.0f, 0.0f};
+    body->solverStep = 0;
+    body->solverIndex = 0;
+    body->groupMark = 0;
+    body->proxy.address = 0;
+    body->listener.address = d.listener.address;
+    body->firstShape.address = 0;
+    body->owner.address = d.owner.address;
 }
 void removeBody(World* world, Body* body) {
     if (body->proxy) callVirtual(body->world->collisions->broadPhase.get(), static_cast<int>(ListSlot::remove), {body->proxy.get()});     // the body's own world, as C4D980
@@ -111,9 +111,9 @@ void simulate(World* world, float seconds) {
 Body* createBody(World* world, const BodyDescription* d) {
     const bool isFixed = (d->flags & kFixed) != 0;
     Body* body = (isFixed ? world->fixed : world->movable).take();
-    setRef(body->world, world);
     setRef(body->motion, isFixed ? world->motions.head.next.get() : world->motions.take());
     startBody(body, *d);
+    setRef(body->world, world);                                           // after the start, as the exe
     for (const Ref<void>& shape : d->shapes) attachShape(body, *static_cast<const ShapeDescription*>(shape.get()));
     return body;
 }
@@ -155,7 +155,12 @@ static void setSpeedDamping(Body* body, float damping) { body->motion->speedDamp
 static void setSpinDamping(Body* body, float damping) { body->motion->spinDamping = damping; }
 void setMass(Body* body, float mass) { body->motion->inverseMass = inverse(mass); }
 static float massOf(const Body* body) { return body->is(kFixed) ? 0.0f : inverse(body->motion->inverseMass); }
-void setInertia(Body* body, const Vec3* inertia) { body->motion->inverseInertia = {inverse(inertia->x), inverse(inertia->y), inverse(inertia->z)}; }
+static float inverseUnlessZero(float v) { return v == 0.0f ? 0.0f : 1.0f / v; }  // C37E70 tests for equal to 0 only: a negative number and a NaN are divided into
+void setInertia(Body* body, const Vec3* inertia) {
+    body->motion->inverseInertia.x = inverseUnlessZero(inertia->x);
+    body->motion->inverseInertia.y = inverseUnlessZero(inertia->y);
+    body->motion->inverseInertia.z = inverseUnlessZero(inertia->z);
+}
 static void setBox(Body* body, const Vec3* low, const Vec3* high) { body->box = {*low, *high}; }
 static Shape* firstShapeOf(const Body* body) { return body->firstShape.get(); }
 static void boxOf(const Body* body, Vec3* low, Vec3* high) {

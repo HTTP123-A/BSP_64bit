@@ -101,7 +101,7 @@ struct Ent {
     unsigned char type, mod, pad0, pad1;
     const void* aux;   // DC_BODY: the module's RunBody<Env, CallRet> (dcall_body.h); DC_LIFT: the stub (build check)
 };
-// x64: no size rule
+static_assert(sizeof(Ent) == 28, "Ent");
 }  // namespace dcall
 
 extern "C" {

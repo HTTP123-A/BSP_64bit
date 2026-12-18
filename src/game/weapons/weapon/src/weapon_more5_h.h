@@ -9,49 +9,49 @@
 namespace weapon { namespace w5h {
 
 enum : u32 {
-    X5H_CMDTARGET_RESOLVE = 0x521EA0,       // thiscall(t) -> eax
-    X5H_OBS_UNREGISTER = 0x6952A0,          // fastcall(ecx = doi tuong, edx = cap)
-    X5H_OBS_REGISTER = 0x694A60,            // fastcall(ecx = doi tuong, edx = cap)
-    X5H_POSE_REFRESH = 0x414DB0,            // thiscall(ent)
-    X5H_WD_CLEAR_OVERRIDE = 0x71E610,       // thiscall(wd)
-    X5H_WD_CLEAR_ALL_SLOTS = 0x720CA0,      // thiscall(wd) (fn 71)
-    X5H_WD_INTERNAL_CLEAR = 0x720850,       // thiscall(wd, idx), ret 4 (fn 237)
-    X5H_WD_SET_OVERRIDE_CMD = 0x71E7F0,     // thiscall(wd, cmd, desc), ret 8
-    X5H_WD_SET_PATH_FOLLOW = 0x71C1B0,      // thiscall(wd, p), ret 4
-    X5H_WD_STORE_FIRE_TARGET = 0x836240,    // thiscall(wd, ent, byte), ret 8
-    X5H_WD_71C0B0 = 0x71C0B0,               // thiscall(wd, x), ret 4
-    X5H_WD_ADD_USER_PATH_POINT = 0x7207C0,  // thiscall(wd, p), ret 4
-    X5H_WD_CLEAR_USER_PATH_POINTS = 0x71F5D0,  // thiscall(wd)
-    X5H_GUM_RESOLVE_ENTITY_F20 = 0x720FA0,  // thiscall(msg) -> eax
-    X5H_GUM_READ_TARGET_DESC = 0x721030,    // thiscall(msg, out*), ret 4 -> eax
-    X5H_GUM_CMD_FROM_ORDINAL = 0x7216D0,    // thiscall(msg) -> eax
-    X5H_MSG_RESOLVE_TARGET_ENTITY = 0x720FE0,  // thiscall(msg) -> eax
-    X5H_CMDTARGET_FROM_ENTITY = 0x465080,   // thiscall(out, ent, float), ret 8 -> eax
-    X5H_DEBUG_PRINTF = 0x4254B0,            // cdecl(fmt, ...)
-    X5H_OPERATOR_NEW = 0xBF681B,            // cdecl(size) -> eax
-    X5H_DIRECTOR_PATH_CTOR = 0x71FB90,      // thiscall(p, wd), ret 4 -> eax
-    X5H_RANDOM_UNIFORM = 0xBD2F10,          // ecx = 1, (lo, hi), ret 8 -> st0
-    X5H_MATRIX_INVERT = 0xB632D0,           // fastcall(ecx = out, edx = src) -> eax
-    X5H_BIT_WRITE_BOOL = 0x4290B0,          // thiscall(cur, v), ret 4
-    X5H_BIT_WRITE_FLOAT = 0x4295C0,         // thiscall(cur, v, 0, 1, max, nbits), ret 14h
-    X5H_BIT_WRITE_SDWORD = 0x429090,        // thiscall(cur, v, nbits), ret 8
-    X5H_LUA_GET_BY_NAME = 0xB67800,         // thiscall(lua, out*, name), ret 8 -> eax
-    X5H_LUA_GET_BY_INDEX = 0xB67720,        // thiscall(obj, out*, idx), ret 8 -> eax
-    X5H_LUA_GET_NUMBER = 0xB66270,          // thiscall(obj) -> st0
-    X5H_LUA_DESTRUCT = 0xB67700,            // thiscall(obj)
-    X5H_IAT_INC = 0xCE221C,                 // [IAT] stdcall(long*) -> eax
-    X5H_IAT_DEC = 0xCE2220,                 // [IAT] stdcall(long*) -> eax
-    X5H_TREE_ERASE_RANGE = 0x441E50,        // thiscall(c, it*, c, first, c, head), ret 14h -> eax
-    X5H_TREE_INSERT_RANGE = 0x440D90,       // thiscall(c, src), ret 4
-    X5H_UNIT_ROLE_OPEN = 0x59BBD0,          // thiscall(u, 2, slot), ret 8 -> al
-    X5H_GUN_IS_AA = 0x728A90,               // thiscall(gun) -> al
-    X5H_GUN_IS_ARTILLERY = 0x5459B0,        // thiscall(gun) -> al
-    X5H_SUB_SHALLOW = 0x8527E0,             // thiscall(sub) -> al
-    G5H_GAME = 0xE188A8,
-    G5H_NOW = 0xF876A4,                     // float thoi gian game
-    G5H_F876B0 = 0xF876B0,
-    G5H_ZERO_V3 = 0xF87574,                 // 3 float (vector 0 dung chung)
-    G5H_GUNNERY_TBL = 0xE19994,             // con tro bang 28h byte / lop
+    X5H_CMDTARGET_RESOLVE = ::game::exe::fn::crew::orderedTarget,       // thiscall(t) -> eax
+    X5H_OBS_UNREGISTER = ::game::exe::fn::entity::watchEnds,          // fastcall(ecx = doi tuong, edx = cap)
+    X5H_OBS_REGISTER = ::game::exe::fn::entity::watch,            // fastcall(ecx = doi tuong, edx = cap)
+    X5H_POSE_REFRESH = ::game::exe::fn::entity::refreshWorld,            // thiscall(ent)
+    X5H_WD_CLEAR_OVERRIDE = ::game::exe::fn::weapons::BSP_WeaponDirector_ClearOverrideCommand,       // thiscall(wd)
+    X5H_WD_CLEAR_ALL_SLOTS = ::game::exe::fn::weapons::BSP_WeaponDirector_ClearAllCommandSlots,      // thiscall(wd) (fn 71)
+    X5H_WD_INTERNAL_CLEAR = ::game::exe::fn::director::clearQueued,       // thiscall(wd, idx), ret 4 (fn 237)
+    X5H_WD_SET_OVERRIDE_CMD = ::game::exe::fn::weapons::BSP_WeaponDirector_SetOverrideCommand,     // thiscall(wd, cmd, desc), ret 8
+    X5H_WD_SET_PATH_FOLLOW = ::game::exe::fn::weapons::BSP_WeaponDirector_SetPathFollowMode,      // thiscall(wd, p), ret 4
+    X5H_WD_STORE_FIRE_TARGET = ::game::exe::fn::weapons::BSP_WeaponDirector_StoreFireTarget,    // thiscall(wd, ent, byte), ret 8
+    X5H_WD_71C0B0 = ::game::exe::fn::other::fn_71C0B0,               // thiscall(wd, x), ret 4
+    X5H_WD_ADD_USER_PATH_POINT = ::game::exe::fn::weapons::BSP_WeaponDirector_ApplyAddUserPathPoint,  // thiscall(wd, p), ret 4
+    X5H_WD_CLEAR_USER_PATH_POINTS = ::game::exe::fn::weapons::BSP_WeaponDirector_ClearUserPathPoints,  // thiscall(wd)
+    X5H_GUM_RESOLVE_ENTITY_F20 = ::game::exe::fn::other::BSP_GameUnitMessage_ResolveEntityAtField20,  // thiscall(msg) -> eax
+    X5H_GUM_READ_TARGET_DESC = ::game::exe::fn::ai::BSP_GameUnitMessage_ReadTargetDescriptor,    // thiscall(msg, out*), ret 4 -> eax
+    X5H_GUM_CMD_FROM_ORDINAL = ::game::exe::fn::other::BSP_GameUnitMessage_CommandFromOrdinal,    // thiscall(msg) -> eax
+    X5H_MSG_RESOLVE_TARGET_ENTITY = ::game::exe::fn::ai::BSP_SessionMessage_ResolveTargetEntity,  // thiscall(msg) -> eax
+    X5H_CMDTARGET_FROM_ENTITY = ::game::exe::fn::planes::targetOfUnit,   // thiscall(out, ent, float), ret 8 -> eax
+    X5H_DEBUG_PRINTF = ::game::exe::fn::planes::complain,            // cdecl(fmt, ...)
+    X5H_OPERATOR_NEW = ::game::exe::fn::crt::newMemory,            // cdecl(size) -> eax
+    X5H_DIRECTOR_PATH_CTOR = ::game::exe::fn::other::BSP_DirectorPathObject_Construct,      // thiscall(p, wd), ret 4 -> eax
+    X5H_RANDOM_UNIFORM = ::game::exe::fn::random::between,          // ecx = 1, (lo, hi), ret 8 -> st0
+    X5H_MATRIX_INVERT = ::game::exe::fn::cameraInput::inverse,           // fastcall(ecx = out, edx = src) -> eax
+    X5H_BIT_WRITE_BOOL = ::game::exe::fn::other::BSP_BitCursor_WriteBoolean,          // thiscall(cur, v), ret 4
+    X5H_BIT_WRITE_FLOAT = ::game::exe::fn::other::BSP_BitCursor_WriteNumericFloat,         // thiscall(cur, v, 0, 1, max, nbits), ret 14h
+    X5H_BIT_WRITE_SDWORD = ::game::exe::fn::other::BSP_BitCursor_WriteSignedDwordBits,        // thiscall(cur, v, nbits), ret 8
+    X5H_LUA_GET_BY_NAME = ::game::exe::fn::lua::byName,         // thiscall(lua, out*, name), ret 8 -> eax
+    X5H_LUA_GET_BY_INDEX = ::game::exe::fn::lua::byIndex,        // thiscall(obj, out*, idx), ret 8 -> eax
+    X5H_LUA_GET_NUMBER = ::game::exe::fn::scriptArgs::toNumber,          // thiscall(obj) -> st0
+    X5H_LUA_DESTRUCT = ::game::exe::fn::lua::end,            // thiscall(obj)
+    X5H_IAT_INC = ::game::exe::var::imports::interlockedIncrement,                 // [IAT] stdcall(long*) -> eax
+    X5H_IAT_DEC = ::game::exe::var::imports::interlockedDecrement,                 // [IAT] stdcall(long*) -> eax
+    X5H_TREE_ERASE_RANGE = ::game::exe::fn::other::fn_441E50,        // thiscall(c, it*, c, first, c, head), ret 14h -> eax
+    X5H_TREE_INSERT_RANGE = ::game::exe::fn::other::fn_440D90,       // thiscall(c, src), ret 4
+    X5H_UNIT_ROLE_OPEN = ::game::exe::fn::unit::roleOpenToSlot,          // thiscall(u, 2, slot), ret 8 -> al
+    X5H_GUN_IS_AA = ::game::exe::fn::gun::isAntiAir,               // thiscall(gun) -> al
+    X5H_GUN_IS_ARTILLERY = ::game::exe::fn::gun::isArtillery,        // thiscall(gun) -> al
+    X5H_SUB_SHALLOW = ::game::exe::fn::submarine::tubesCanFire,             // thiscall(sub) -> al
+    G5H_GAME = ::game::exe::var::theGame,
+    G5H_NOW = ::game::exe::var::gameTime,                     // float thoi gian game
+    G5H_F876B0 = ::game::exe::var::stepNumber,
+    G5H_ZERO_V3 = ::game::exe::var::nowhere,                 // 3 float (vector 0 dung chung)
+    G5H_GUNNERY_TBL = ::game::exe::var::skills::aimErrors,             // con tro bang 28h byte / lop
 };
 
 template <class E> inline void refresh5(E& e, u32 ent) {
@@ -155,11 +155,11 @@ template <class E> inline void wd_new_last_path(E& e, u32 wd) {
 }
 template <class E> inline void wd_internal_clear_primary_720850(E& e, u32 wd, u32 idx) {
     const u32 slot = e.r32(wd + (idx + 3) * 0x1C);
-    const u32 name = slot != 0 ? call_i(e, vfn(e, slot, 4), slot, {}) : 0xCFDB80u;   // "EmptyCommand"
+    const u32 name = slot != 0 ? call_i(e, vfn(e, slot, 4), slot, {}) : ::game::exe::var::text::EmptyCommand;   // "EmptyCommand"
     const u32 u = e.r32(wd + 0x34);
     const u32 f6b0 = e.r32(G5H_F876B0);
     const u32 m = call_i(e, vfn(e, u, 0x10), u, {f6b0});   // vt10 khong don stack: f6b0 o lai lam doi so thu 6 cua printf
-    call_v(e, X5H_DEBUG_PRINTF, 0, {0xCFDB44u, name, idx, e.r32(wd + 0x30), m, f6b0});
+    call_v(e, X5H_DEBUG_PRINTF, 0, {::game::exe::var::text::InternalClearPrimaryCommand_s_d_mode_d_s, name, idx, e.r32(wd + 0x30), m, f6b0});
     if (e.r32(wd + 0x30) == 0) {
         if (e.r32(wd + 0x188) != 0) e.w32(wd + 0x30, 2);
         else if (e.r32(wd + 0x54) == 0) return;
@@ -238,7 +238,7 @@ template <class E> inline void wd_apply_game_unit_msg_721a40(E& e, u32 h, u32 ms
         const u32 vt = e.r32(e.r32(h));
         const u32 ent = call_i(e, X5H_GUM_RESOLVE_ENTITY_F20, msg, {});
         const u32 ct = call_i(e, X5H_CMDTARGET_FROM_ENTITY, L, {ent, bitsf(0.0f)});
-        call_v(e, e.r32(vt + 0x60), e.r32(h), {0xE08F80u, ct});
+        call_v(e, e.r32(vt + 0x60), e.r32(h), {::game::exe::var::ai::followPath, ct});
         call_v(e, X5H_WD_SET_PATH_FOLLOW, e.r32(h), {msg + 0x24});
     } else if (is(0x5C)) {
         bool go = true;
@@ -495,8 +495,8 @@ inline void gun_platform_arc_routed_step_7f6530(E& e, u32 p, float y0, float p0,
 // [2] -> +30h + 4k (bang doc boi 0x838530 fn 154). Moi so: GetByName -> GetByIndex -> GetNumber (fstp float), huy
 // doi tuong index roi doi tuong ten. SEH: nTryBlocks = 0 (44 unwind = Destruct doi tuong tam).
 template <class E> inline void hit_accuracy_load_lua_836f80(E& e, u32 o, u32 lua) {
-    static const u32 names[10] = {0xD0A160, 0xD0A144, 0xD0A128, 0xD0A10C, 0xD0A0F0,
-                                  0xD0A0D4, 0xD0A0B8, 0xD0A09C, 0xD0A080, 0xD0A064};
+    static constexpr u32 names[10] = {::game::exe::var::text::Accuracy_10percent_Range, ::game::exe::var::text::Accuracy_20percent_Range, ::game::exe::var::text::Accuracy_30percent_Range, ::game::exe::var::text::Accuracy_40percent_Range, ::game::exe::var::text::Accuracy_50percent_Range,
+                                  ::game::exe::var::text::Accuracy_60percent_Range, ::game::exe::var::text::Accuracy_70percent_Range, ::game::exe::var::text::Accuracy_80percent_Range, ::game::exe::var::text::Accuracy_90percent_Range, ::game::exe::var::text::Accuracy_100percent_Range};
     auto rd = [&](u32 name, u32 idx, u32 off) {
         const u32 mk = e.local_mark();
         const u32 a = e.local(0x14), b = e.local(0x14);
@@ -507,8 +507,8 @@ template <class E> inline void hit_accuracy_load_lua_836f80(E& e, u32 o, u32 lua
         call_v(e, X5H_LUA_DESTRUCT, a, {});
         e.local_release(mk);
     };
-    rd(0xD0A17C, 1, 0);   // "TargetReferenceSizes"
-    rd(0xD0A17C, 2, 4);
+    rd(::game::exe::var::text::TargetReferenceSizes, 1, 0);   // "TargetReferenceSizes"
+    rd(::game::exe::var::text::TargetReferenceSizes, 2, 4);
     for (u32 k = 0; k < 10; ++k) {
         rd(names[k], 1, 8 + 4 * k);
         rd(names[k], 2, 0x30 + 4 * k);

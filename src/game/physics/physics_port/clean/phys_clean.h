@@ -8,7 +8,7 @@
 // more with X87Ops (x87 NaN rule). Build /O2 /fp:precise, x86 /arch:SSE2, no FMA.
 // Helpers marked "DUP mgf" repeat a math_geom function; the coordinator can swap them for the mgf_* one later.
 #pragma once
-#include "../../../math/math_geom/src/mg_fast.h"
+#include "../../math_geom/src/mg_fast.h"
 
 namespace phyc {
 

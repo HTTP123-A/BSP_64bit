@@ -36,7 +36,7 @@ template <class T> struct Ptr32 {
 };
 static_assert(sizeof(Ptr32<int>) == 4);
 // target, ecx, edx, stack arguments (32-bit words), their number, what comes back: 0 = eax (low half), 1 = float bits of st0, 2 = double bits of st0
-uint64_t gui_game_call(uint32_t target, uint32_t ecx, uint32_t edx, const uint32_t* args, uint32_t count, uint32_t result);
+extern "C" uint64_t gui_game_call(uint32_t target, uint32_t ecx, uint32_t edx, const uint32_t* args, uint32_t count, uint32_t result);
 #endif
 
 // one 32-bit register: a number or an address
@@ -60,11 +60,11 @@ namespace detail {
 // nullptr and Ptr32 arrive as their pointer type; everything else as it is
 template <class A> using Pushed = std::decay_t<A>;
 }
-template <class R, class... A> inline R icall(uint32_t target, const void* self, A... a) { return x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, R(const void*, A...)>>(target)(self, a...); }
-template <class R, uint32_t VA, class... A> inline R thiscall(const void* self, A... a) { return x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, R(const void*, A...)>>(VA)(self, a...); }
-template <class R, uint32_t VA, class... A> inline R fastcall(const void* self, Word second, A... a) { return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(const void*, uint32_t, A...)>>(VA)(self, second.value, a...); }
-template <class R, uint32_t VA, class... A> inline R cdecl_(A... a) { return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, R(A...)>>(VA)(a...); }
-template <class R, uint32_t VA, class... A> inline R stdcall_(A... a) { return x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, R(A...)>>(VA)(a...); }
+template <class R, class... A> inline R icall(uint32_t target, const void* self, A... a) { return reinterpret_cast<R(__thiscall*)(const void*, A...)>(target)(self, a...); }
+template <class R, uint32_t VA, class... A> inline R thiscall(const void* self, A... a) { return reinterpret_cast<R(__thiscall*)(const void*, A...)>(VA)(self, a...); }
+template <class R, uint32_t VA, class... A> inline R fastcall(const void* self, Word second, A... a) { return reinterpret_cast<R(__fastcall*)(const void*, uint32_t, A...)>(VA)(self, second.value, a...); }
+template <class R, uint32_t VA, class... A> inline R cdecl_(A... a) { return reinterpret_cast<R(__cdecl*)(A...)>(VA)(a...); }
+template <class R, uint32_t VA, class... A> inline R stdcall_(A... a) { return reinterpret_cast<R(__stdcall*)(A...)>(VA)(a...); }
 #else
 namespace detail {
 struct Words {
@@ -114,11 +114,11 @@ inline double squareRoot(double v) { return _mm_cvtsd_f64(_mm_sqrt_sd(_mm_setzer
 #pragma warning(push)
 #pragma warning(disable: 4725)
 inline double arcTangent2(double y, double x) {
-    return x32::asm_patan(y, x);
-
-
-
-
+    __asm {
+        fld y
+        fld x
+        fpatan
+    }
 }
 #pragma warning(pop)
 #elif defined(GUI_FUZZ)

@@ -75,24 +75,24 @@ extern "C" volatile long l46_fallback[l46::L46_COUNT + 1];   // rare paths sent 
 namespace l46 {
 // call the exe's own code of row `id` (trampoline). Same convention helpers for every body.
 template <class R, class... T> __forceinline R OldThis(int id, u32 self, u32 edx, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(l46_orig[id]))(self, edx, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(l46_orig[id]))(self, edx, a...);
 }
 template <class R, class... T> __forceinline R OldStd(int id, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, R(T...)>>(static_cast<uintptr_t>(l46_orig[id]))(a...);
+    return reinterpret_cast<R(__stdcall*)(T...)>(static_cast<uintptr_t>(l46_orig[id]))(a...);
 }
 template <class R, class... T> __forceinline R OldCdecl(int id, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, R(T...)>>(static_cast<uintptr_t>(l46_orig[id]))(a...);
+    return reinterpret_cast<R(__cdecl*)(T...)>(static_cast<uintptr_t>(l46_orig[id]))(a...);
 }
 // virtual call through the object's table: vt offset in bytes, thiscall
 template <class R, class... T> __forceinline R VCall(u32 self, u32 off, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(M<u32>(M<u32>(self) + off)))(self, 0, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(M<u32>(M<u32>(self) + off)))(self, 0, a...);
 }
 // exe function by address (not one of ours), thiscall / stdcall / cdecl
 template <class R, class... T> __forceinline R ExeThis(u32 va, u32 self, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(va))(self, 0, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(va))(self, 0, a...);
 }
-template <class R, class... T> __forceinline R ExeStd(u32 va, T... a) { return x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, R(T...)>>(static_cast<uintptr_t>(va))(a...); }
-template <class R, class... T> __forceinline R ExeCdecl(u32 va, T... a) { return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, R(T...)>>(static_cast<uintptr_t>(va))(a...); }
+template <class R, class... T> __forceinline R ExeStd(u32 va, T... a) { return reinterpret_cast<R(__stdcall*)(T...)>(static_cast<uintptr_t>(va))(a...); }
+template <class R, class... T> __forceinline R ExeCdecl(u32 va, T... a) { return reinterpret_cast<R(__cdecl*)(T...)>(static_cast<uintptr_t>(va))(a...); }
 }  // namespace l46
 
 #include "last46_g1.h"

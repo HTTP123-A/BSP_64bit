@@ -13,6 +13,6 @@
 #include <stdint.h>
 
 namespace bspe {
-using DrivenFrameFn = int(*)(uint32_t self);
+using DrivenFrameFn = int(__cdecl*)(uint32_t self);
 inline DrivenFrameFn volatile g_drivenFrame = nullptr;
 }  // namespace bspe

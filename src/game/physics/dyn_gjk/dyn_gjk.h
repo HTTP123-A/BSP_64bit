@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <emmintrin.h>
-#include "../../../shared/entry/motion_kernel.h"   // motk::R
+#include "../../entry_x64/common/motion_kernel.h"   // motk::R
 
 namespace gjk {
 

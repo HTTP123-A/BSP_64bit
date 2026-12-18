@@ -2,7 +2,7 @@
 // 11/12/2026). Kiem theo NGUONG. CHUA THU trong game.
 #pragma once
 #include "phy_math.h"
-#include "../../../math/math_geom/src/mg_fast.h"   // mgf::X87Ops (x87 NaN rule), cung file phys_clean.h dung
+#include "../../math_geom/src/mg_fast.h"   // mgf::X87Ops (x87 NaN rule), cung file phys_clean.h dung
 
 namespace phy {
 
@@ -52,14 +52,14 @@ template <class E> u32 ship_command_available(E& e, u32 s, u32 name) {
     if (is("stop")) return 1;
     if (is("artillery")) {
         for (u32 g = e.r32(s + 0x48); g; g = e.r32(g + 0x44))
-            if (vcb(e, g, 0x5C, {0x20}) && (call_i(e, 0x5459B0, g, {}) & 0xFF) && (call_i(e, 0x729F10, g, {}) & 0xFF))
+            if (vcb(e, g, 0x5C, {0x20}) && (call_i(e, ::game::exe::fn::gun::isArtillery, g, {}) & 0xFF) && (call_i(e, ::game::exe::fn::gun::isOperational, g, {}) & 0xFF))
                 return 1;
         return 0;
     }
     if (is("moveto") || is("attackmove") || is("stop") || is("retreat") || is("repair") || is("ZigZag")) return 1;
     if (!is("torpedo")) return 0;
     for (u32 g = e.r32(s + 0x48); g; g = e.r32(g + 0x44))
-        if (vcb(e, g, 0x5C, {0x20}) && e.r32(e.r32(g + 0x3F4) + 0x80) == 7 && (call_i(e, 0x729F10, g, {}) & 0xFF))
+        if (vcb(e, g, 0x5C, {0x20}) && e.r32(e.r32(g + 0x3F4) + 0x80) == 7 && (call_i(e, ::game::exe::fn::gun::isOperational, g, {}) & 0xFF))
             return 1;
     return 0;
 }
@@ -105,12 +105,12 @@ template <class E> u32 shipai_point_in_near_box(E& e, u32 o, u32 pt) {
 template <class E> u32 shipai_sync_state(E& e, u32 s) {
     u32 unit = e.r32(s + 0xB00);
     u32 wd = vc(e, unit, 0x114);
-    u32 cmd = call_i(e, 0x71BE40, wd, {});
-    if (e.r8(e.r32(s + 0xB00) + 0x184)) cmd = 0xE08F70;
+    u32 cmd = call_i(e, ::game::exe::fn::director::currentOrder, wd, {});
+    if (e.r8(e.r32(s + 0xB00) + 0x184)) cmd = ::game::exe::var::script::setTurnsValue2;
     else if (!cmd) return 0;
     u32 sub = e.r32(s + 0x2264);
     if (vc(e, sub, 0x24) == cmd) return 0;
-    call_v(e, 0x9F3D00, s, {cmd});
+    call_v(e, ::game::exe::fn::ai::BSP_Bot_SubControllerForCommand, s, {cmd});
     return 1;
 }
 
@@ -119,9 +119,9 @@ template <class E> u32 plane_stall_warning(E& e, u32 p) {
     if (!vcb(e, p + 0x72C, 0x38)) return 0;
     u32 cls = e.r32(p + 0x538);
     float v = (float)(vcf(e, p, 0x38) / (double)e.rf(cls + 0x184));
-    u32 t = call_i(e, 0x42E740, 0, {});
+    u32 t = call_i(e, ::game::exe::fn::settings::tuning, 0, {});
     if (e.rf(t + 0x22C) > v) return 2;
-    t = call_i(e, 0x42E740, 0, {});
+    t = call_i(e, ::game::exe::fn::settings::tuning, 0, {});
     if (e.rf(t + 0x230) > v) return 1;
     return 0;
 }
@@ -162,8 +162,8 @@ template <class E> u32 hull_triangle_normal(E& e, u32 a, u32 b, u32 c, u32 out) 
 // 00C32860 ConvexHull_SelectExtrudable(eps) cdecl-thiscall ret 4 -> eax: mang con tro toan cuc 109EA00 (n o
 // 109EA04); chon phan tu co +20h lon nhat (bo qua null); tra ve neu +20h > eps, khong thi 0.
 template <class E> u32 hull_select_extrudable(E& e, float eps) {
-    const u32 arr = e.r32(0x109EA00);
-    const i32 n = (i32)e.r32(0x109EA04);
+    const u32 arr = e.r32(::game::exe::var::data::data_109EA00);
+    const i32 n = (i32)e.r32(::game::exe::var::data::data_109EA04);
     u32 best = 0;
     for (i32 i = 0; i < n; ++i) {
         u32 p = e.r32(arr + 4 * i);
@@ -178,8 +178,8 @@ template <class E> u32 hull_select_extrudable(E& e, float eps) {
 // 487940 TrafficGroup_FlushPendingVisibility (ca hai thiscall khong doi so).
 // exe ret 4: 1 tham so stack khong doc (chi push esi) -> nhan va bo qua.
 template <class E> void ship_idle_actors_tick(E& e, u32 s, u32 /*arg0_khong_dung*/) {
-    if (vcb(e, s, 0xC)) call_v(e, 0x494F30, s, {});
-    else call_v(e, 0x487940, s, {});
+    if (vcb(e, s, 0xC)) call_v(e, ::game::exe::fn::ships::BSP_ShipIdleActors_Update, s, {});
+    else call_v(e, ::game::exe::fn::other::BSP_TrafficGroup_FlushPendingVisibility, s, {});
 }
 
 // 004462D0 GameDynamicsList_ApplyBuoyancyStep(arg bo qua) thiscall ret 4. vector<32 byte> o +14h..+18h, moi ban ghi:
@@ -192,12 +192,12 @@ template <class E> void dyn_apply_buoyancy(E& e, u32 s, u32 /*arg0_khong_dung*/)
         u32 b = e.r32(s + 0x14);
         if (!b || i >= ((e.r32(s + 0x18) - b) >> 5)) break;
         const u32 body = e.r32(b + i * 32 + 0xC);
-        const u32 box = call_i(e, 0xC32000, body, {});
+        const u32 box = call_i(e, ::game::exe::fn::object::fieldAt8Accessor, body, {});
         const u32 world = e.r32(e.r32(gGame) + 0x19F0);
-        const float hw = (float)call_d(e, 0x78CF20, world, {x87copy(e.r32(box + 0x24)), x87copy(e.r32(box + 0x2C))});
+        const float hw = (float)call_d(e, ::game::exe::fn::sea::waveHeight, world, {x87copy(e.r32(box + 0x24)), x87copy(e.r32(box + 0x2C))});
         u32 mk = e.local_mark();
         u32 lo = e.local(16), hi = e.local(16);
-        call_v(e, 0xC31F90, body, {lo, hi});
+        call_v(e, ::game::exe::fn::ship::sprayAbove, body, {lo, hi});
         const float sx = (float)((double)e.rf(hi) - e.rf(lo)), sy = (float)((double)e.rf(hi + 4) - e.rf(lo + 4)),
                     sz = (float)((double)e.rf(hi + 8) - e.rf(lo + 8));
         e.local_release(mk);
@@ -209,16 +209,16 @@ template <class E> void dyn_apply_buoyancy(E& e, u32 s, u32 /*arg0_khong_dung*/)
         if (0.0f > frac) frac = 0.0f;
         else if (frac > 1.0f) frac = 1.0f;
         const u32 rec = e.r32(s + 0x14) + i * 32;
-        const double mass = call_d(e, 0xC31FC0, body, {});
+        const double mass = call_d(e, ::game::exe::fn::other::Dyn_Body_GetMass, body, {});
         mk = e.local_mark();
         u32 f = e.local(16);
         e.wf(f, 0.0f);
         e.wf(f + 4, (float)(mass * 10.0 * frac / e.rf(rec + 0x1C)));
         e.wf(f + 8, 0.0f);
-        call_v(e, 0xC32050, body, {f});
+        call_v(e, ::game::exe::fn::ships::fn_C32050, body, {f});
         e.local_release(mk);
-        call_v(e, 0xC37DE0, body, {bitsf((float)((double)e.rf(0xE0819C) * frac))});
-        call_v(e, 0xC37E00, body, {bitsf((float)((double)e.rf(0xE0819C) * frac))});
+        call_v(e, ::game::exe::fn::other::Dyn_Body_SetAngularDamping, body, {bitsf((float)((double)e.rf(::game::exe::var::data::data_E0819C) * frac))});
+        call_v(e, ::game::exe::fn::other::Dyn_Body_SetLinearDamping, body, {bitsf((float)((double)e.rf(::game::exe::var::data::data_E0819C) * frac))});
     }
 }
 
@@ -226,10 +226,10 @@ template <class E> void dyn_apply_buoyancy(E& e, u32 s, u32 /*arg0_khong_dung*/)
 // ---------------------------------------------------------------- la nho (tau / san bay / ship AI)
 // 0082E960 ShipClass_TurnCircleRadiusAtThrottle(t) -> st0 = 82E890(t) * +520h
 template <class E> float ship_turn_radius_at_throttle(E& e, u32 cls, u32 t) {
-    return (float)(call_d(e, 0x82E890, cls, {x87copy(t)}) * (double)e.rf(cls + 0x520));
+    return (float)(call_d(e, ::game::exe::fn::ships::BSP_ShipClass_ComputeRudderCurveDenominator, cls, {x87copy(t)}) * (double)e.rf(cls + 0x520));
 }
 // 0092BF30 UnitController_AddHullTorque(v*) -> jmp C35330 Dyn_Body_AddTorque(ecx = +2Ch)
-template <class E> void unit_add_hull_torque(E& e, u32 c, u32 v) { call_v(e, 0xC35330, e.r32(c + 0x2C), {v}); }
+template <class E> void unit_add_hull_torque(E& e, u32 c, u32 v) { call_v(e, ::game::exe::fn::physics::addTorque, e.r32(c + 0x2C), {v}); }
 // 00828F20 ShipClass_DeriveTurnFields -> al. Can +4FCh > 0 va +4F8h > 0 (NaN di tiep): +524h = 4F8/4FC*0.5,
 // +520h = 500/4F8, roi jmp 951F20 VehicleClass_DeriveConstantsDefault.
 template <class E> u32 ship_derive_turn_fields(E& e, u32 c) {
@@ -237,11 +237,11 @@ template <class E> u32 ship_derive_turn_fields(E& e, u32 c) {
     if (0.0f >= a || 0.0f >= b) return 0;
     e.wf(c + 0x524, (float)((double)b / a * 0.5));
     e.wf(c + 0x520, (float)((double)e.rf(c + 0x500) / b));
-    return call_i(e, 0x951F20, c, {});
+    return call_i(e, ::game::exe::fn::planes::deriveOfVehicle, c, {});
 }
 // 006D2A90 AirField_GetWorldPosition(out) -> eax = out. Co hangar dung duoc (6D2730) -> vcall +C4h(out).
 template <class E> u32 airfield_world_position(E& e, u32 a, u32 out) {
-    u32 h = call_i(e, 0x6D2730, a, {});
+    u32 h = call_i(e, ::game::exe::fn::planes::BSP_AirField_FindUsableHangarObject, a, {});
     if (h) { call_v(e, vfn(e, h, 0xC4), h, {out}); return out; }
     world_pose(e, a);
     for (int i = 0; i < 3; ++i) e.w32(out + 4 * i, x87copy(e.r32(a + 0xFC + 4 * i)));
@@ -254,7 +254,7 @@ template <class E> float airfield_heading(E& e, u32 a) { return (float)std::atan
 template <class E> void shipai_set_heading(E& e, u32 c, float h) {
     const u32 s = e.r32(c) + 8;
     if (e.r32(s + 0x1C4) != 1) { e.wf(s + 0x368, 0.0f); e.wf(s + 0x360, 0.0f); e.w32(s + 0x1C4, 1); }
-    call_v(e, 0x9DA4E0, s, {});
+    call_v(e, ::game::exe::fn::ships::BSP_ShipAi_ClearPathPlan, s, {});
     e.wf(s + 0x1D8, wrap_angle(h));
     e.w32(s + 0x1CC, 0);
 }
@@ -262,7 +262,7 @@ template <class E> void shipai_set_heading(E& e, u32 c, float h) {
 template <class E> void shipai_set_steering(E& e, u32 c, float v) {
     const u32 s = e.r32(c) + 8;
     if (e.r32(s + 0x1C4) != 0) { e.wf(s + 0x368, 0.0f); e.wf(s + 0x360, 0.0f); e.w32(s + 0x1C4, 0); }
-    call_v(e, 0x9DA4E0, s, {});
+    call_v(e, ::game::exe::fn::ships::BSP_ShipAi_ClearPathPlan, s, {});
     if (-1.0f > v) v = -1.0f;
     else if (v > 1.0f) v = 1.0f;
     e.wf(s + 0x1D4, v);
@@ -270,11 +270,11 @@ template <class E> void shipai_set_steering(E& e, u32 c, float v) {
 // 00837DE0 GameplaySettings_GetShipTuningBlock -> eax = ecx + (choi don ? 80h : F0h)
 template <class E> u32 ship_tuning_block(E& e, u32 c) { return c + (net_role(e) == 0 ? 0x80u : 0xF0u); }
 // 00852FF0 SubmarineUnit_GetNavigationGroupAtDepth -> 82ADA0(ecx = class +538h, do sau +1268h)
-template <class E> u32 sub_nav_group(E& e, u32 u) { return call_i(e, 0x82ADA0, e.r32(u + 0x538), {e.r32(u + 0x1268)}); }
+template <class E> u32 sub_nav_group(E& e, u32 u) { return call_i(e, ::game::exe::fn::ship::createBody, e.r32(u + 0x538), {e.r32(u + 0x1268)}); }
 // 0082ADC0 ShipClass_NavigationGroup570 -> 4120D0(ecx = 4218E0(), +570h)
 template <class E> u32 ship_nav_group570(E& e, u32 c) {
-    u32 m = call_i(e, 0x4218E0, 0, {});
-    return call_i(e, 0x4120D0, m, {e.r32(c + 0x570)});
+    u32 m = call_i(e, ::game::exe::fn::zones::all, 0, {});
+    return call_i(e, ::game::exe::fn::zones::ofKind, m, {e.r32(c + 0x570)});
 }
 
 

@@ -9,12 +9,12 @@ namespace ue {
 // R = float (PC24 caller) / double (PC53 caller): one x87 op = one R op, FSTP dword = st<R>().
 template <class R, class E> inline R ld(E& e, u32 a) { return (R)e.rf(a); }
 
-constexpr u32 kGame = 0xE188A8;            // g_Game*
-constexpr u32 kPlayerUnit = 0xE188D8;      // current player unit*
-constexpr u32 kForceFullIntensity = 0xF87152;   // byte
-constexpr u32 kOperatorNew = 0xBF55BE;     // cdecl(size) -> eax
-constexpr u32 kMemset = 0xBF79F0;          // cdecl(p, v, n)
-constexpr u32 kIatInc = 0xCE221C, kIatDec = 0xCE2220;   // InterlockedIncrement / Decrement (stdcall via IAT)
+constexpr u32 kGame = ::game::exe::var::theGame;            // g_Game*
+constexpr u32 kPlayerUnit = ::game::exe::var::playerObject;      // current player unit*
+constexpr u32 kForceFullIntensity = ::game::exe::var::showsAll;   // byte
+constexpr u32 kOperatorNew = ::game::exe::fn::memory::takeBytes;     // cdecl(size) -> eax
+constexpr u32 kMemset = ::game::exe::fn::other::memset;          // cdecl(p, v, n)
+constexpr u32 kIatInc = ::game::exe::var::imports::interlockedIncrement, kIatDec = ::game::exe::var::imports::interlockedDecrement;   // InterlockedIncrement / Decrement (stdcall via IAT)
 
 // ---------------------------------------------------------------- leaves run inline (exe side runs the real code)
 // 00C32000 BSP_Object_FieldAt8Accessor: eax = ecx + 8 (2 instructions, < 5 bytes: native only, not hooked).
@@ -64,7 +64,7 @@ u32 unit_is_current_player_965810(E& e, u32 u) {
 
 // ---------------------------------------------------------------- 00645060 BSP_Unit_IsSelectableForControl
 // thiscall(unit) + EDX = player slot, stack byte allowShared; ret 4; result in al (high bytes garbage on "no").
-constexpr u32 kUnitHasOpenOrRoleWord = 0x927C50;   // thiscall(unit)(slot) -> al
+constexpr u32 kUnitHasOpenOrRoleWord = ::game::exe::fn::ship::leaveMission;   // thiscall(unit)(slot) -> al
 template <class E>
 u32 unit_is_selectable_645060(E& e, u32 u, u32 slot, u32 flag) {
     const u32 g = e.r32(kGame);                                         // 645060
@@ -152,8 +152,8 @@ u32 unit_small_turn_roll_47b880(E& e, u32 u) {
 }
 
 // ---------------------------------------------------------------- 006EC620 BSP_catapult_update_pose (cat)(float dt)
-constexpr u32 kGunUpdateBarrelRecoil = 0x72B2D0;   // thiscall(gun)(float dt) ret 4 (port: weapon module)
-constexpr u32 kCatapultPoseLaunchingPlane = 0x6EC240;   // thiscall(cat)
+constexpr u32 kGunUpdateBarrelRecoil = ::game::exe::fn::gun::updateRecoil;   // thiscall(gun)(float dt) ret 4 (port: weapon module)
+constexpr u32 kCatapultPoseLaunchingPlane = ::game::exe::fn::script::MCatapult_PoseLaunchingPlane;   // thiscall(cat)
 template <class E>
 void catapult_update_pose_6ec620(E& e, u32 c, u32 dt) {
     call_v(e, kGunUpdateBarrelRecoil, c, {x87copy(dt)});                // 6EC62B (fld/fstp copy of dt)
@@ -161,17 +161,17 @@ void catapult_update_pose_6ec620(E& e, u32 c, u32 dt) {
 }
 
 // ---------------------------------------------------------------- 00479FE0 BSP_VehicleVisualClass_CreateEntity (cls) -> eax
-constexpr u32 kClassEntity37ConstructBase = 0x489F30;   // thiscall(p)
-constexpr u32 kClassEntitySetClass = 0x47B9E0;          // thiscall(ent)(cls)
+constexpr u32 kClassEntity37ConstructBase = ::game::exe::fn::ship::createBuoy;   // thiscall(p)
+constexpr u32 kClassEntitySetClass = ::game::exe::fn::classEntity::setClass;          // thiscall(ent)(cls)
 template <class E>
 u32 vehicle_visual_create_entity_479fe0(E& e, u32 cls) {
     u32 p = call_i(e, kOperatorNew, 0, {0x190});                        // 479FFF
     call_v(e, kMemset, 0, {p, 0, 0x190});                               // 47A00E
     if (p) {                                                            // 47A01A
         call_v(e, kClassEntity37ConstructBase, p, {});                  // 47A028
-        e.w32(p, 0xCE6130);                                             // 47A02D vtables
-        e.w32(p + 0x10, 0xCE6114);
-        e.w32(p + 0x24, 0xCE610C);
+        e.w32(p, ::game::exe::var::rdata::rdata_CE6130);                                             // 47A02D vtables
+        e.w32(p + 0x10, ::game::exe::var::rdata::rdata_CE6114);
+        e.w32(p + 0x24, ::game::exe::var::rdata::rdata_CE610C);
         e.w32(p + 0xC4, 0x38);
     }
     call_v(e, kClassEntitySetClass, p, {cls});                          // 47A05A
@@ -182,11 +182,11 @@ u32 vehicle_visual_create_entity_479fe0(E& e, u32 cls) {
 // ---------------------------------------------------------------- 006EB320 BSP_Cargo_Update (cargo)(float dt)
 // UnitInstance_Update first; then a live cargo ship with capture timer [+1188h] > 1 that is not docked asks for the
 // nearest landing site of its side: found -> capture warning, timer 0; else timer += dt. Timer > 2 -> 0.
-constexpr u32 kUnitInstanceUpdate = 0x8255B0;
-constexpr u32 kEntityPoseRefreshWorld = 0x414DB0;   // thiscall(ent)
-constexpr u32 kFindNearestLandingSite = 0x6F2C30;   // fastcall-ish: ecx = ent+FCh, edx = side, stack (2, &dist) ret 8
-constexpr u32 kWarningMgr = 0xF8A0C4;
-constexpr u32 kReportCaptureShip = 0x977DA0;        // thiscall(mgr)(0, ship) ret 8
+constexpr u32 kUnitInstanceUpdate = ::game::exe::fn::unit::update;
+constexpr u32 kEntityPoseRefreshWorld = ::game::exe::fn::entity::refreshWorld;   // thiscall(ent)
+constexpr u32 kFindNearestLandingSite = ::game::exe::fn::base::nearestLandingPlace;   // fastcall-ish: ecx = ent+FCh, edx = side, stack (2, &dist) ret 8
+constexpr u32 kWarningMgr = ::game::exe::var::missionEvents;
+constexpr u32 kReportCaptureShip = ::game::exe::fn::warningManager::reportCaptureShip;        // thiscall(mgr)(0, ship) ret 8
 template <class E>
 void cargo_update_6eb320(E& e, u32 s, u32 dt) {
     call_v(e, kUnitInstanceUpdate, s, {x87copy(dt)});                   // 6EB32C

@@ -7,9 +7,9 @@ namespace aip {
 
 // copy the three "up" floats F8758C..F87594 into matrix row +10h..+18h (movss: bits kept)
 template <class M> inline void b17_uprow(M& m, uint32_t mx) {
-    m.w32(mx + 0x10, m.u32(0xF8758C));
-    m.w32(mx + 0x14, m.u32(0xF87590));
-    m.w32(mx + 0x18, m.u32(0xF87594));
+    m.w32(mx + 0x10, m.u32(::game::exe::var::data::data_F8758C));
+    m.w32(mx + 0x14, m.u32(::game::exe::var::data::data_F87590));
+    m.w32(mx + 0x18, m.u32(::game::exe::var::data::data_F87594));
 }
 
 // 00701460 BSP_DummyTarget_FixedStepTick: thiscall(this = vehicle+3E4h, float dt), RET 4, void.
@@ -18,36 +18,36 @@ template <class M> inline void b17_uprow(M& m, uint32_t mx) {
 // CFC85C), DummyTargetVehicle_Create 701170, bag ref (new 0Ch, 922E20) at +C0h, observer +A4h -> 700940.
 template <class M> uint32_t dt_fixedtick_701460(M& m, uint32_t t, const uint32_t* a) {
     if (0.0f > m.f32(t + 0x9C)) {
-        if (m.call(0x923810, t - 0x3E4, {1}) == 0) m.w32(t + 0x9C, m.u32(0xF876A4));
+        if (m.call(::game::exe::fn::entity::ancestor, t - 0x3E4, {1}) == 0) m.w32(t + 0x9C, m.u32(::game::exe::var::gameTime));
     }
     uint32_t c = m.u32(m.u32(t + 0x80) + 0xC);
     m.call(m.u32(m.u32(c) + 0x24), c, {0, 0, 1});            // (0, 0.0f, 1)
     uint32_t di = t - 0x370;
     b17_uprow(m, di);
-    m.call(0x85DAD0, di);
-    m.call(0x6E1300, t, {x87_pass(a[0])});
-    if (m.u32(m.u32(0xE188A8) + 0x1FE4) == 2) return 0;
+    m.call(::game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, di);
+    m.call(::game::exe::fn::bomb::step, t, {x87_pass(a[0])});
+    if (m.u32(m.u32(::game::exe::var::theGame) + 0x1FE4) == 2) return 0;
     uint32_t bp = t - 0x3E4;
-    if (m.call(0x923810, bp, {1}) != 0) return 0;
+    if (m.call(::game::exe::fn::entity::ancestor, bp, {1}) != 0) return 0;
     if (m.u32(t + 0xB8) != 0) return 0;
     uint32_t cl = m.u32(t - 0xD0);
-    double el = xm_sub(m, dq(m.u32(0xF876A4)), m.f32(t + 0x9C));
+    double el = xm_sub(m, dq(m.u32(::game::exe::var::gameTime)), m.f32(t + 0x9C));
     if (!(el > (double)m.f32(cl + 0xDC))) return 0;
     if (!(-(double)m.f32(cl + 0xD8) > (double)m.f32(t - 0xC8))) return 0;
     uint32_t bag = m.local(0x114);
-    m.call(0x8F41A0, bag, {0});
-    m.call(0x8F3710, bag, {0xCE8EE0, m.u32(t - 0x38C)});
-    m.call(0x8F3710, bag, {0xCE5804, m.u32(t - 0x390) == 0 ? 1u : 0u});
-    m.call(0x8F3710, bag, {0xCFC840, m.u32(t + 0xA0)});
-    m.call(0x8F3710, bag, {0xCF882C, 8});
-    m.call(0x8F37E0, bag, {0xCFC85C, x87_pass(m.u32(t - 0xCC)), x87_pass(m.u32(t - 0xC8)), x87_pass(m.u32(t - 0xC4))});
+    m.call(::game::exe::fn::bag::make, bag, {0});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameRace, m.u32(t - 0x38C)});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameParty, m.u32(t - 0x390) == 0 ? 1u : 0u});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::text::DummyObjectID, m.u32(t + 0xA0)});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameOwnerPlayer, 8});
+    m.call(::game::exe::fn::bag::addVector, bag, {::game::exe::var::text::Vel3D, x87_pass(m.u32(t - 0xCC)), x87_pass(m.u32(t - 0xC8)), x87_pass(m.u32(t - 0xC4))});
     uint32_t own = m.call(m.u32(m.u32(bp) + 0x10), bp);    // vt+10h(), args of 701170 already pushed
-    uint32_t v = m.call(0x701170, m.u32(m.u32(t - 0xD0) + 0xE0), {0, own, 0, di, bag});
-    uint32_t nb = m.call(0xBF681B, 0, {0xC});
-    uint32_t ref = nb ? m.call(0x922E20, nb, {bag}) : 0;
+    uint32_t v = m.call(::game::exe::fn::ai::BSP_DummyTargetVehicle_Create, m.u32(m.u32(t - 0xD0) + 0xE0), {0, own, 0, di, bag});
+    uint32_t nb = m.call(::game::exe::fn::crt::newMemory, 0, {0xC});
+    uint32_t ref = nb ? m.call(::game::exe::fn::bag::keep, nb, {bag}) : 0;
     m.w32(v + 0xC0, ref);
-    m.call(0x700940, t + 0xA4, {v});
-    m.call(0x8F5410, bag);
+    m.call(::game::exe::fn::ai::BSP_ObserverMember_SetTarget_00700940, t + 0xA4, {v});
+    m.call(::game::exe::fn::bag::end, bag);
     return 0;
 }
 
@@ -56,27 +56,27 @@ template <class M> uint32_t dt_fixedtick_701460(M& m, uint32_t t, const uint32_t
 // (NativeString len 0Bh), point effect from the world pose (868420 fastcall, EDX = [E188A8]+19ECh, smart pointer
 // arg from [+538h]+140h by value), effect flag +9 = 1, Kill(2).
 template <class M> uint32_t dtv_hitonthefly_701250(M& m, uint32_t t, const uint32_t*) {
-    uint32_t lk = m.call(0x4C1570, t);
+    uint32_t lk = m.call(::game::exe::fn::unitLife::unitsLock, t);
     uint32_t cs = m.u32(lk + 4);
     if (cs) { m.call(m.u32(IAT_ENTERCS), 0, {cs}); m.w32(cs + 0x18, m.u32(cs + 0x18) + 1); }
     uint32_t str = m.local(8);                               // NativeString {len, buf}
     m.w32(str, 0);
     m.w32(str + 4, 0);
-    m.call(0x41DD40, str, {0xB, 1});
+    m.call(::game::exe::fn::other::BSP_NativeString_Resize, str, {0xB, 1});
     uint32_t buf = m.u32(str + 4);
-    if (buf) { uint32_t n1 = m.u32(str) + 1; m.call(0xBF7680, n1, {buf, 0xCFD208, n1}); }
+    if (buf) { uint32_t n1 = m.u32(str) + 1; m.call(::game::exe::fn::other::memcpy, n1, {buf, ::game::exe::var::text::HitOnTheFly, n1}); }
     uint32_t lo = m.local(0x14);                             // LuaObject (destroyed below, never moved)
-    uint32_t o = m.call(0x927B40, t, {lo});
-    m.call(0xB673A0, o, {str, 1});
-    m.call(0xB67700, lo);
+    uint32_t o = m.call(::game::exe::fn::scriptArgs::thisTableOf, t, {lo});
+    m.call(::game::exe::fn::lua::setBool, o, {str, 1});
+    m.call(::game::exe::fn::lua::end, lo);
     buf = m.u32(str + 4);
     if (buf) {
         uint32_t n1 = m.u32(str) + 1;
-        uint32_t pool = m.call(0x419CC0, n1);
-        m.call(0xBD1510, pool, {buf, n1, 1});
+        uint32_t pool = m.call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, n1);
+        m.call(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {buf, n1, 1});
     }
-    if (m.u8(t + 0xC8) == 0) m.call(0x414DB0, t);
-    uint32_t one = m.u32(0xD7A24C);
+    if (m.u8(t + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, t);
+    uint32_t one = m.u32(::game::exe::var::rdata::rdata_D7A24C);
     uint32_t mx = m.local(64);                               // identity rotation, translation = world pos
     for (uint32_t i = 0; i < 16; ++i) m.w32(mx + 4 * i, 0);
     m.w32(mx, one);
@@ -86,20 +86,20 @@ template <class M> uint32_t dtv_hitonthefly_701250(M& m, uint32_t t, const uint3
     m.w32(mx + 0x34, m.u32(t + 0x100));
     m.w32(mx + 0x38, m.u32(t + 0x104));
     m.w32(mx + 0x3C, one);
-    uint32_t fx = m.u32(m.u32(0xE188A8) + 0x19EC);
+    uint32_t fx = m.u32(m.u32(::game::exe::var::theGame) + 0x19EC);
     uint32_t sp = m.u32(m.u32(t + 0x538) + 0x140);
     uint32_t slot = m.local(4);                              // smart pointer passed by value (refcount +4)
     m.w32(slot, 0);
-    if (sp) { m.w32(slot, sp); m.call(m.u32(0xCE221C), slot, {sp + 4}); }
+    if (sp) { m.w32(slot, sp); m.call(m.u32(::game::exe::var::imports::interlockedIncrement), slot, {sp + 4}); }
     uint32_t out = m.local(4);
-    uint32_t r = m.callr(0x868420, out, fx, {m.u32(slot), mx, 0, 0});
+    uint32_t r = m.callr(::game::exe::fn::effect::startAtMatrix, out, fx, {m.u32(slot), mx, 0, 0});
     uint32_t e = m.u32(r);
     uint32_t h = m.u32(out);
     if (h) {
-        if (m.call(m.u32(0xCE2220), 0, {h + 4}) == 0) m.call(m.u32(m.u32(h)), h);
+        if (m.call(m.u32(::game::exe::var::imports::interlockedDecrement), 0, {h + 4}) == 0) m.call(m.u32(m.u32(h)), h);
     }
     m.w8(e + 9, 1);
-    m.call(0x926D90, t, {2});
+    m.call(::game::exe::fn::entity::remove, t, {2});
     if (cs) { m.w32(cs + 0x18, m.u32(cs + 0x18) - 1); m.call(m.u32(IAT_LEAVECS), 0, {cs}); }
     return 0;
 }
@@ -108,9 +108,9 @@ template <class M> uint32_t dtv_hitonthefly_701250(M& m, uint32_t t, const uint3
 // UnitGameObject tick 953CC0; ramp +420h += dt / cls+138h (set to [D7A24C] once >= 1); +428h -= dt * double CF9058;
 // k = 1 - min(dt * ramp * cls+13Ch, 1) scales +424h/+428h/+42Ch; Kill(2) when [this-268h] < 0.
 template <class M> uint32_t dtv_tickadvance_700660(M& m, uint32_t t, const uint32_t* a) {
-    m.call(0x953CC0, t, {x87_pass(a[0])});
+    m.call(::game::exe::fn::ship::stepShip, t, {x87_pass(a[0])});
     double dt = dq(a[0]);
-    uint32_t one = m.u32(0xD7A24C);
+    uint32_t one = m.u32(::game::exe::var::rdata::rdata_D7A24C);
     float r0 = m.f32(t + 0x420);
     if (a3::bitsf(one) > r0) {
         uint32_t v = fst(xm_add(m, xm_div(m, dt, m.f32(m.u32(t + 0x228) + 0x138)), r0));
@@ -118,7 +118,7 @@ template <class M> uint32_t dtv_tickadvance_700660(M& m, uint32_t t, const uint3
         if (a3::bitsf(v) >= 1.0f) m.w32(t + 0x420, one);
     }
     uint32_t c = m.u32(t + 0x228);
-    double k = x87_reg(m, dt * m.f64(0xCF9058));
+    double k = x87_reg(m, dt * m.f64(::game::exe::var::rdata::rdata_CF9058));
     m.w32(t + 0x428, fst(xr_sub(m, dq(m.u32(t + 0x428)), k)));
     uint32_t b = fst(xm_mul(m, xm_mul(m, dt, m.f32(t + 0x420)), m.f32(c + 0x13C)));
     uint32_t cb = a3::bitsf(b) > 1.0f ? one : b;
@@ -127,7 +127,7 @@ template <class M> uint32_t dtv_tickadvance_700660(M& m, uint32_t t, const uint3
     m.w32(t + 0x424, fst(xr_mul(m, dq(m.u32(t + 0x424)), dd)));
     m.w32(t + 0x428, fst(xr_mul(m, dq(m.u32(t + 0x428)), dd)));
     m.w32(t + 0x42C, fst(xm_mul(m, dd, m.f32(t + 0x42C))));
-    if (0.0f > m.f32(t - 0x268)) m.call(0x926D90, t - 0x310, {2});
+    if (0.0f > m.f32(t - 0x268)) m.call(::game::exe::fn::entity::remove, t - 0x310, {2});
     return 0;
 }
 
@@ -137,9 +137,9 @@ template <class M> uint32_t dtv_tickadvance_700660(M& m, uint32_t t, const uint3
 // entity vt+D8h().
 template <class M> uint32_t dtv_commitpose_700f70(M& m, uint32_t t, const uint32_t* a) {
     uint32_t di = t - 0x29C;
-    m.call(0x4134F0, di, {t + 0x364});
+    m.call(::game::exe::fn::other::BSP_Matrix_Copy4x4X87, di, {t + 0x364});
     b17_uprow(m, di);
-    m.call(0x85DAD0, di);
+    m.call(::game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, di);
     double dt = dq(a[0]);
     uint32_t v0 = fst(xr_mul(m, dq(m.u32(t + 0x424)), dt));
     uint32_t v1 = fst(xr_mul(m, dq(m.u32(t + 0x428)), dt));
@@ -151,7 +151,7 @@ template <class M> uint32_t dtv_commitpose_700f70(M& m, uint32_t t, const uint32
     uint32_t s = m.u32(e + 0x48);
     m.w8(e + 0xC8, 0);
     m.w8(e + 0x10C, 0);
-    for (; s; s = m.u32(s + 0x44)) m.call(0x42ED50, s);
+    for (; s; s = m.u32(s + 0x44)) m.call(::game::exe::fn::entity::forgetWorld, s);
     m.call(m.u32(m.u32(e) + 0xD8), e);
     return 0;
 }
@@ -159,9 +159,9 @@ template <class M> uint32_t dtv_commitpose_700f70(M& m, uint32_t t, const uint32
 // 00700B10 BSP_DummyTarget_RegisterInWorldLists: thiscall(entity), RET 0. Parent list 928560, then the side
 // lists +30h, +210h, +234h, +240h of [this+30h] (UnitList_PushBack 484540).
 template <class M> uint32_t dt_registerlists_700b10(M& m, uint32_t t, const uint32_t*) {
-    m.call(0x928560, t);
+    m.call(::game::exe::fn::entity::enterWorld, t);
     static const uint32_t OFF[4] = {0x30, 0x210, 0x234, 0x240};
-    for (uint32_t o : OFF) m.call(0x484540, m.u32(t + 0x30) + o, {t});
+    for (uint32_t o : OFF) m.call(::game::exe::fn::list::append, m.u32(t + 0x30) + o, {t});
     return 0;
 }
 
@@ -197,7 +197,7 @@ template <class M> uint32_t airops_slotstate_6cd550(M& m, uint32_t t, const uint
     if (k == 3) {
         uint32_t sq = m.u32(r + 0x28);
         if (s == 2) return 1;
-        if ((uint8_t)m.call(0x6BC5E0, sq)) return s == 3 ? 1u : 0u;
+        if ((uint8_t)m.call(::game::exe::fn::ai::BSP_AirOps_SquadronTargetWithinRange, sq)) return s == 3 ? 1u : 0u;
         return s == 1 ? 1u : 0u;
     }
     return 0;
@@ -213,60 +213,60 @@ template <class M> uint32_t airops_buildlaunch_6c5050(M& m, uint32_t t, const ui
     uint8_t launch = (uint8_t)a[0];
     if (!launch && m.u32(t + 0x38) != 0) return 0;
     uint32_t cid = a[2];
-    uint32_t cls = m.call(0x7B8A80, cid);
+    uint32_t cls = m.call(::game::exe::fn::plane::classOf, cid);
     uint32_t name = m.u32(cls + 0x13C);
-    if (!name) name = 0xE19940;
+    if (!name) name = ::game::exe::var::planes::emptyText;
     uint32_t bag = m.local(0x114);
-    m.call(0x8F41A0, bag, {0});
-    m.call(0x8F3710, bag, {0xCE4780, cid});
-    m.call(0x8F3710, bag, {0xCF8840, a[3]});
+    m.call(::game::exe::fn::bag::make, bag, {0});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameType, cid});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameWingCount, a[3]});
     uint32_t e = m.u32(t + 0x7C);
     uint32_t v = m.call(m.u32(m.u32(e) + 0x12C), e);
-    m.call(0x8F3710, bag, {0xCF8838, v});
-    m.call(0x8F3710, bag, {0xCE8EE0, m.u32(m.u32(t + 0x7C) + 0x58)});
-    m.call(0x8F3710, bag, {0xCE5804, m.u32(m.u32(t + 0x7C) + 0x54)});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameSkill, v});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameRace, m.u32(m.u32(t + 0x7C) + 0x58)});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameParty, m.u32(m.u32(t + 0x7C) + 0x54)});
     uint32_t n = a[6];
     if (n == 9) n = m.u32(m.u32(t + 0x7C) + 0x188);
-    m.call(0x8F3710, bag, {0xCF882C, n});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameOwnerPlayer, n});
     uint32_t str = m.local(8);                               // NativeString written by 926420
-    uint32_t sp = m.callr(0x926420, str, m.u32(t + 0x7C), {});
+    uint32_t sp = m.callr(::game::exe::fn::planes::pathOfUnit, str, m.u32(t + 0x7C), {});
     uint32_t p = m.u32(sp + 4);
-    if (!p) p = 0xE19940;
-    m.call(0x8F3AC0, bag, {0xCF8820, p, m.u32(t + 0x7C), 0});
+    if (!p) p = ::game::exe::var::planes::emptyText;
+    m.call(::game::exe::fn::planes::addReference, bag, {::game::exe::var::planes::nameHomeBase, p, m.u32(t + 0x7C), 0});
     uint32_t buf = m.u32(str + 4);
     if (buf) {
         uint32_t n1 = m.u32(str) + 1;
-        uint32_t pool = m.call(0x419CC0, buf);
-        m.call(0xBD1510, pool, {buf, n1, 1});
+        uint32_t pool = m.call(::game::exe::fn::app::BSP_SizedStoragePool_GetSingleton, buf);
+        m.call(::game::exe::fn::other::BSP_SizedStoragePool_ReturnBlock, pool, {buf, n1, 1});
     }
-    m.call(0x8F3710, bag, {0xCF8818, launch ? 7u : 1u});
+    m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameState, launch ? 7u : 1u});
     uint32_t fv = launch ? m.u32(cls + 0x18C) : 0u;
-    m.call(0x8F3770, bag, {0xCF880C, x87_pass(fv)});
-    m.call(0x8F3770, bag, {0xCF8800, 0});
-    if ((int32_t)a[4] > 0) m.call(0x8F3710, bag, {0xCF69AC, a[4]});
-    if (a[5]) m.call(0x8F3710, bag, {0xCF87EC, m.u16(a[5] + 0x174)});
+    m.call(::game::exe::fn::bag::addFloat, bag, {::game::exe::var::planes::nameVelocity, x87_pass(fv)});
+    m.call(::game::exe::fn::bag::addFloat, bag, {::game::exe::var::planes::nameInvincible, 0});
+    if ((int32_t)a[4] > 0) m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameEquipment, a[4]});
+    if (a[5]) m.call(::game::exe::fn::bag::addInt, bag, {::game::exe::var::planes::nameAutoAttack, m.u16(a[5] + 0x174)});
     uint32_t s = m.u32(t + 0x7C);
-    if (m.u8(s + 0xC8) == 0) m.call(0x414DB0, s);
+    if (m.u8(s + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, s);
     uint32_t mx = m.local(64);
     for (uint32_t i = 0; i < 16; ++i) m.w32(mx + 4 * i, m.u32(s + 0xCC + 4 * i));
     if (launch) {
-        uint32_t tu = m.call(0x42E740, 0);                   // ECX = 0 after rep movsd
-        float rv = m.callf(0xBD2F10, 1, {x87_pass(m.u32(0xCE3D08)), x87_pass(m.u32(0xCE3AE8))});
+        uint32_t tu = m.call(::game::exe::fn::settings::tuning, 0);                   // ECX = 0 after rep movsd
+        float rv = m.callf(::game::exe::fn::random::between, 1, {x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3D08)), x87_pass(m.u32(::game::exe::var::rdata::rdata_CE3AE8))});
         m.w32(mx + 0x34, fst(xm_add(m, (double)rv, m.f32(tu + 0x210))));
     }
-    uint32_t sq = m.callr(0x4F0AD0, cid, name, {0, mx, bag, 0});
-    uint32_t nb = m.call(0xBF681B, 0, {0xC});
-    uint32_t ref = nb ? m.call(0x922E20, nb, {bag}) : 0;
+    uint32_t sq = m.callr(::game::exe::fn::squadron::create, cid, name, {0, mx, bag, 0});
+    uint32_t nb = m.call(::game::exe::fn::crt::newMemory, 0, {0xC});
+    uint32_t ref = nb ? m.call(::game::exe::fn::bag::keep, nb, {bag}) : 0;
     m.w32(sq + 0xC0, ref);
     if (!launch) {
         uint32_t c = m.u32(t + 0x38);
         if (c != sq) {
-            if (c) m.callr(0x6952A0, c, t + 0x24, {});
+            if (c) m.callr(::game::exe::fn::entity::watchEnds, c, t + 0x24, {});
             m.w32(t + 0x38, sq);
-            m.callr(0x694A60, sq, t + 0x24, {});
+            m.callr(::game::exe::fn::entity::watch, sq, t + 0x24, {});
         }
     }
-    m.call(0x8F5410, bag);
+    m.call(::game::exe::fn::bag::end, bag);
     return sq;
 }
 
@@ -278,7 +278,7 @@ template <class M> uint32_t airops_buildlaunch_6c5050(M& m, uint32_t t, const ui
 template <class M> uint32_t para_update_7ab360(M& m, uint32_t t, const uint32_t* a) {
     uint32_t c = t - 0x370;
     b17_uprow(m, c);
-    m.call(0x85DAD0, c);
+    m.call(::game::exe::fn::other::BSP_Matrix_OrthonormalizeFromRowYThenZ, c);
     float dt = a3::bitsf(a[0]);                              // memory operand of fadd/fmul
     if (m.u8(t + 0x74) == 0) {
         uint32_t o = m.u32(t + 0x80);
@@ -296,17 +296,17 @@ template <class M> uint32_t para_update_7ab360(M& m, uint32_t t, const uint32_t*
     m.w32(t + 0xB0, fst(xm_add(m, dq(m.u32(t + 0xB0)), dt)));
     if (fall) {
         uint32_t e = t - 0x3E4;
-        if (m.u8(t - 0x31C) == 0) m.call(0x414DB0, e);
+        if (m.u8(t - 0x31C) == 0) m.call(::game::exe::fn::entity::refreshWorld, e);
         uint32_t L = m.local(4);
-        m.call(0x903860, m.u32(m.u32(0xE188A8) + 0x19CC), {e + 0xFC, L});
+        m.call(::game::exe::fn::planes::groundHeight, m.u32(m.u32(::game::exe::var::theGame) + 0x19CC), {e + 0xFC, L});
         if (0.0f > m.f32(L)) m.w32(L, 0);
-        if (m.u8(e + 0xC8) == 0) m.call(0x414DB0, e);
+        if (m.u8(e + 0xC8) == 0) m.call(::game::exe::fn::entity::refreshWorld, e);
         double h = xm_sub(m, dq(m.u32(e + 0x100)), m.f32(L));
         if ((double)m.f32(t + 0x84) >= h) {
             uint32_t c0 = m.u32(t + 0xC0);
             m.w32(t + 0xD0, 0);
             m.w32(t + 0xB4, c0);
-            m.w32(t + 0x88, m.u32(0xD7A24C));
+            m.w32(t + 0x88, m.u32(::game::exe::var::rdata::rdata_D7A24C));
         }
     } else if (st == m.u32(t + 0xC0)) {
         if (m.u8(t + 0x8C) != 0 || m.u8(t + 0x8E) != 0) {
@@ -314,13 +314,13 @@ template <class M> uint32_t para_update_7ab360(M& m, uint32_t t, const uint32_t*
             m.w32(t + 0xD0, 0);
         }
     }
-    if (m.u32(m.u32(0xE188A8) + 0x1FE4) != 2) {
+    if (m.u32(m.u32(::game::exe::var::theGame) + 0x1FE4) != 2) {
         uint32_t tg = m.u32(t + 0xA8);
         if (tg) {
             uint32_t ps = m.u32(tg + 0x54), my = m.u32(t - 0x390);
             if (ps == my) {
-                m.call(0x926D90, t - 0x3E4, {2});
-            } else if (m.callr(0x803510, my, ps, {}) == 1) {
+                m.call(::game::exe::fn::entity::remove, t - 0x3E4, {2});
+            } else if (m.callr(::game::exe::fn::entity::areHostile, my, ps, {}) == 1) {
                 uint32_t tg2 = m.u32(t + 0xA8);
                 uint32_t dx = fst(xm_sub(m, dq(m.u32(m.u32(t - 0xD0) + 0xFC)), m.f32(tg2 + 0x368)));
                 if (a3::bitsf(dx) > 0.0f) {
@@ -344,14 +344,14 @@ template <class M> uint32_t para_update_7ab360(M& m, uint32_t t, const uint32_t*
 template <class M> uint32_t repair_failures_93c520(M& m, uint32_t t, const uint32_t* a) {
     uint32_t rate;
     if (m.u8(t + 0x46) == 0) rate = 0;
-    else if (m.u32(t + 0x24) == 1) rate = m.u32(m.call(0x424C40, t) + 0x3D0);
-    else rate = m.u32(0xD7A24C);
-    uint32_t g = m.u32(0xF88C30);
+    else if (m.u32(t + 0x24) == 1) rate = m.u32(m.call(::game::exe::fn::settings::get, t) + 0x3D0);
+    else rate = m.u32(::game::exe::var::rdata::rdata_D7A24C);
+    uint32_t g = m.u32(::game::exe::var::modifiers);
     if (g) {
         uint32_t u = m.u32(t);
         uint32_t p;
-        if (m.u8(0xE0C978) != 0 && m.u32(g + 0xAC) != 0) p = x87_pass(a3::fbits(m.callf(0x8E6430, g, {3, u})));
-        else p = m.u32(0xD7A24C);
+        if (m.u8(::game::exe::var::modifiersOn) != 0 && m.u32(g + 0xAC) != 0) p = x87_pass(a3::fbits(m.callf(::game::exe::fn::sea::modifierProduct, g, {3, u})));
+        else p = m.u32(::game::exe::var::rdata::rdata_D7A24C);
         rate = fst(xm_mul(m, dq(p), a3::bitsf(rate)));
     }
     float dt = a3::bitsf(a[0]);
@@ -370,17 +370,17 @@ template <class M> uint32_t repair_failures_93c520(M& m, uint32_t t, const uint3
         m.call(m.u32(m.u32(u) + 0x19C), u, {r + 4, 0});
         uint32_t id = m.u32(r);
         uint32_t msg = m.local(0x2C);
-        m.call(0x75B430, msg, {0x9B});
+        m.call(::game::exe::fn::message::construct, msg, {0x9B});
         w16(m, msg + 0x18, 0);
         m.w8(msg + 0x1A, 0);
         m.w32(msg + 4, 1);
         m.w8(msg + 0x1C, 0);
-        m.w32(msg, 0xD03400);
+        m.w32(msg, ::game::exe::vtable::RepairOverMessage);
         m.w32(msg + 0x20, id);
         m.w32(msg + 0x24, 0);
         m.w8(msg + 0x28, 0);
-        m.call(0x77C2A0, m.u32(t), {msg, 7, 0});
-        m.w32(msg, 0xCE4974);                                // inline ~SessionMessage (base vtable)
+        m.call(::game::exe::fn::message::sendToHost, m.u32(t), {msg, 7, 0});
+        m.w32(msg, ::game::exe::vtable::Message);                                // inline ~SessionMessage (base vtable)
         uint32_t last = m.u32(v + 8);
         if (m.u32(v + 4) > last) m.call(CRT_INVPARAM, 0);
         uint32_t lp = last - 0x10;
@@ -389,14 +389,14 @@ template <class M> uint32_t repair_failures_93c520(M& m, uint32_t t, const uint3
         m.w32(r, m.u32(lp));
         uint32_t sp = lp + 4;
         if (r + 4 != sp) {
-            m.call(0x41DD40, r + 4, {m.u32(sp), 1});
-            if (m.u32(sp) != 0) m.call(0xBF7680, m.u32(r + 4), {m.u32(r + 8), m.u32(sp + 4), m.u32(r + 4)});
+            m.call(::game::exe::fn::other::BSP_NativeString_Resize, r + 4, {m.u32(sp), 1});
+            if (m.u32(sp) != 0) m.call(::game::exe::fn::other::memcpy, m.u32(r + 4), {m.u32(r + 8), m.u32(sp + 4), m.u32(r + 4)});
         }
         m.w32(r + 0xC, x87_pass(m.u32(lp + 0xC)));
         uint32_t f2 = m.u32(v + 4);
         uint32_t cnt = f2 ? (uint32_t)((int32_t)(m.u32(v + 8) - f2) >> 4) : 0u;
         // default record by value {?, NativeString{0, 0}, ?}: +0 / +0Ch are stack garbage in the exe (unused: shrink)
-        m.call(0x93BA80, v, {cnt - 1, 0, 0, 0, 0});
+        m.call(::game::exe::fn::ships::function_93BA80, v, {cnt - 1, 0, 0, 0, 0});
     }
     return 0;
 }
@@ -406,7 +406,7 @@ template <class M> uint32_t repair_failures_93c520(M& m, uint32_t t, const uint3
 // water * +2Ch + +38h * +30h > unit+370h: tail jump 90E6C0(unit) on [E188A8]+21A0h.
 template <class M> uint32_t repair_addwater_93a4f0(M& m, uint32_t t, const uint32_t* a) {
     float s = a3::bitsf(a[0]);
-    if (s > m.f32(0xD7A218)) m.call(0x9832F0, m.u32(0xF8A0C4), {m.u32(t), x87_pass(a[0])});
+    if (s > m.f32(::game::exe::var::rdata::rdata_D7A218)) m.call(::game::exe::fn::events::reportWater, m.u32(::game::exe::var::missionEvents), {m.u32(t), x87_pass(a[0])});
     uint32_t w = fst(xm_add(m, dq(m.u32(t + 0x34)), s));
     uint32_t u = m.u32(t);
     m.w8(t + 0x44, 0);
@@ -415,7 +415,7 @@ template <class M> uint32_t repair_addwater_93a4f0(M& m, uint32_t t, const uint3
     double cap = dq(m.u32(u + 0x370));
     double b = xm_mul(m, dq(m.u32(t + 0x38)), m.f32(t + 0x30));
     double x = xr_add(m, xr_mul(m, dq(w), dq(m.u32(t + 0x2C))), b);
-    if (x > cap) m.tail(0x90E6C0, m.u32(m.u32(0xE188A8) + 0x21A0), {u});
+    if (x > cap) m.tail(0x90E6C0, m.u32(m.u32(::game::exe::var::theGame) + 0x21A0), {u});
     return 0;
 }
 
@@ -426,15 +426,15 @@ template <class M> uint32_t fort_mayfollow_744b30(M& m, uint32_t t, const uint32
     uint32_t cmd = a[0], tg = a[1];
     if ((uint8_t)m.call(m.u32(m.u32(t) + 0x168), t, {cmd}) == 0) return 0;
     if (!tg) {
-        uint32_t c = m.call(0x467170, cmd);
+        uint32_t c = m.call(::game::exe::fn::commandRegistry::findByName, cmd);
         return (uint8_t)m.call(m.u32(m.u32(c) + 8), c) ? 0u : 1u;
     }
     auto has = [&](uint32_t f) { return (uint8_t)m.call(m.u32(m.u32(tg) + 0x5C), tg, {f}) != 0; };
     if (!(has(5) || has(0x18) || has(0x1A))) return 0;
     if (m.u8(tg + 0x5D) != 0) return 0;
-    if (m.callr(0x803510, m.u32(t + 0x54), m.u32(tg + 0x54), {}) == 0) return 0;
+    if (m.callr(::game::exe::fn::entity::areHostile, m.u32(t + 0x54), m.u32(tg + 0x54), {}) == 0) return 0;
     if (!has(8)) return 1;
-    return (uint8_t)m.call(0x852820, tg) ? 1u : 0u;
+    return (uint8_t)m.call(::game::exe::fn::entity::isAtTorpedoDepth, tg) ? 1u : 0u;
 }
 
 // 006E1B90 BSP_AttackerHandle_Repoint: thiscall(handle, entity), RET 4 -> EAX = this.
@@ -442,10 +442,10 @@ template <class M> uint32_t fort_mayfollow_744b30(M& m, uint32_t t, const uint32
 template <class M> uint32_t atkhandle_repoint_6e1b90(M& m, uint32_t t, const uint32_t* a) {
     uint32_t c = m.u32(t + 0x14), e = a[0];
     if (c != e) {
-        if (c) m.callr(0x6952A0, c, t, {});
+        if (c) m.callr(::game::exe::fn::entity::watchEnds, c, t, {});
         m.w32(t + 0x14, e);
         if (!e) { w16(m, t + 0x18, 0); return t; }
-        m.callr(0x694A60, e, t, {});
+        m.callr(::game::exe::fn::entity::watch, e, t, {});
     }
     w16(m, t + 0x18, e ? m.u16(e + 0x174) : (uint16_t)0);
     return t;
@@ -464,12 +464,12 @@ template <class M> uint32_t order_firetarget_8438b0(M& m, uint32_t t, const uint
     m.w32(s + 0xC, m.u32(o + 0x30));
     m.w32(s + 0x10, m.u32(o + 0x34));
     m.w32(s + 0x14, m.u32(o + 0x38));
-    uint32_t c = m.call(0x77A050, o);
-    if (c == 0xE08EF8) {
-        uint32_t r = m.call(0x521EA0, s);
-        m.call(0x835860, m.u32(t + 0x7A0), {r, 1});
-    } else if (c == 0xE08F08 || c == 0xE08F00) {
-        m.call(0x835860, m.u32(t + 0x7A0), {0, 1});
+    uint32_t c = m.call(::game::exe::fn::planes::orderOfMessage, o);
+    if (c == ::game::exe::var::orders) {
+        uint32_t r = m.call(::game::exe::fn::crew::orderedTarget, s);
+        m.call(::game::exe::fn::weaponDirector::setFireTarget, m.u32(t + 0x7A0), {r, 1});
+    } else if (c == ::game::exe::var::ai::stopOrder || c == ::game::exe::var::planes::orderCancel) {
+        m.call(::game::exe::fn::weaponDirector::setFireTarget, m.u32(t + 0x7A0), {0, 1});
     }
     return 0;
 }
@@ -479,13 +479,13 @@ template <class M> uint32_t order_firetarget_8438b0(M& m, uint32_t t, const uint
 // free +0Ch when set.
 template <class M> uint32_t dyn_taskmgr_destroy_c40ff0(M& m, uint32_t ecx, const uint32_t* a) {
     uint32_t s = a[0];
-    m.call(0xC37690, ecx, {0});
-    uint32_t ch = m.u32(0xCE225C);
+    m.call(::game::exe::fn::ai::DYN_TaskManager_SetWorkerCount_00C37690, ecx, {0});
+    uint32_t ch = m.u32(::game::exe::var::imports::closeHandle);
     m.call(ch, 0, {m.u32(s + 0x354)});
     uint32_t h = m.u32(s + 0x350);
     m.call(ch, h, {h});
     m.call(CRT_FREE_C33, 0, {m.u32(s)});
-    m.call(m.u32(0xCE2214), 0, {s + 0x18});
+    m.call(m.u32(::game::exe::var::imports::deleteCriticalSection), 0, {s + 0x18});
     uint32_t p = m.u32(s + 0xC);
     if (p) m.call(CRT_FREE_C33, 0, {p});
     return 0;
@@ -526,11 +526,11 @@ template <class M> uint32_t input_retarget_a92840(M& m, uint32_t t, const uint32
 // World matrix refresh B6DB70 when flag 2 of +5Ch is clear (twice); +1ACh = +110h..+118h (direction), target +1A0h =
 // +1ACh + offset +120h..+128h.
 template <class M> uint32_t cam_refreshdir_b70660(M& m, uint32_t t, const uint32_t*) {
-    if ((m.u8(t + 0x5C) & 2) == 0) m.call(0xB6DB70, t);
+    if ((m.u8(t + 0x5C) & 2) == 0) m.call(::game::exe::fn::node::refreshWorld, t);
     m.w32(t + 0x1AC, x87_pass(m.u32(t + 0x110)));
     m.w32(t + 0x1B0, x87_pass(m.u32(t + 0x114)));
     m.w32(t + 0x1B4, x87_pass(m.u32(t + 0x118)));
-    if ((m.u8(t + 0x5C) & 2) == 0) m.call(0xB6DB70, t);
+    if ((m.u8(t + 0x5C) & 2) == 0) m.call(::game::exe::fn::node::refreshWorld, t);
     uint32_t o0 = x87_pass(m.u32(t + 0x120)), o1 = x87_pass(m.u32(t + 0x124)), o2 = x87_pass(m.u32(t + 0x128));
     uint32_t s0 = fst(xm_add(m, dq(o0), m.f32(t + 0x1AC)));
     uint32_t s1 = fst(xm_add(m, dq(m.u32(t + 0x1B0)), a3::bitsf(o1)));
@@ -554,10 +554,10 @@ template <class M> uint32_t ai_spawnclassrecs_a08020(M& m, uint32_t ecx, const u
     uint32_t CL = m.local(12);                               // class id list
     uint32_t tmp = m.local(64);                              // 4x4 product
     uint32_t rec = m.local(0x20);
-    uint32_t head = m.call(0x6599C0, L);
+    uint32_t head = m.call(::game::exe::fn::other::fn_6599C0, L);
     m.w32(L + 4, head);
     m.w32(L + 8, 0);
-    m.callr(0x66E590, ecx, L, {0xFFFFFFFFu});
+    m.callr(::game::exe::fn::supportSites::collectNonEmpty, ecx, L, {0xFFFFFFFFu});
     uint32_t it = m.u32(m.u32(L + 4));
     // the iterator container checks (ebp == &list) and `it == end` checks right after the loop tests never fire
     while (it != m.u32(L + 4)) {
@@ -568,9 +568,9 @@ template <class M> uint32_t ai_spawnclassrecs_a08020(M& m, uint32_t ecx, const u
             if (flt) {
                 if (m.u8(ent + 0xC8) == 0) {
                     uint32_t par = m.u32(ent + 0x3C);
-                    if (par) m.call(0x414DB0, par);
+                    if (par) m.call(::game::exe::fn::entity::refreshWorld, par);
                     par = m.u32(ent + 0x3C);
-                    uint32_t src = par ? m.call(0x413920, ent + 0x74, {tmp, par + 0xCC}) : ent + 0x74;
+                    uint32_t src = par ? m.call(::game::exe::fn::ship::multiplied, ent + 0x74, {tmp, par + 0xCC}) : ent + 0x74;
                     for (uint32_t i = 0; i < 16; ++i) m.w32(ent + 0xCC + 4 * i, x87_pass(m.u32(src + 4 * i)));
                     m.w8(ent + 0xC8, 1);
                     m.w8(ent + 0x10C, 0);
@@ -578,10 +578,10 @@ template <class M> uint32_t ai_spawnclassrecs_a08020(M& m, uint32_t ecx, const u
                 if ((uint8_t)m.call(m.u32(m.u32(flt)), flt, {ent + 0xFC})) skip = true;
             }
             if (!skip && m.u8(ent + 0x340) != 0) {
-                m.call(0x84D560, ent, {CL, ecx, 0});
+                m.call(::game::exe::fn::supportSite::buildSupplyClassList, ent, {CL, ecx, 0});
                 uint32_t n2 = m.u32(m.u32(CL + 4));
                 while (n2 != m.u32(CL + 4)) {
-                    uint32_t cls = m.callr(0x964790, m.u32(n2 + 8), 1, {});   // DL = 1 (bool), upper EDX bytes unused
+                    uint32_t cls = m.callr(::game::exe::fn::unitClass::byNumber, m.u32(n2 + 8), 1, {});   // DL = 1 (bool), upper EDX bytes unused
                     auto flag = [&](uint32_t f) { return (uint8_t)m.call(m.u32(m.u32(cls) + 0x18), cls, {f}) != 0; };
                     int32_t md = (int32_t)mode;
                     bool acc;
@@ -595,7 +595,7 @@ template <class M> uint32_t ai_spawnclassrecs_a08020(M& m, uint32_t ecx, const u
                     else acc = true;
                     if (acc) {
                         uint32_t id = m.call(m.u32(m.u32(cls) + 0x1C), cls);
-                        uint32_t w = x87_pass(a3::fbits(m.callf(0x9FDF30, id)));
+                        uint32_t w = x87_pass(a3::fbits(m.callf(::game::exe::fn::ai::classWeightForClassId, id)));
                         m.w32(rec + 0x14, x87_pass(w));
                         m.w32(rec, cls);
                         m.w32(rec + 4, 0);
@@ -603,12 +603,12 @@ template <class M> uint32_t ai_spawnclassrecs_a08020(M& m, uint32_t ecx, const u
                         m.w8(rec + 0xC, 0);
                         m.w32(rec + 0x10, m.u32(cls + 0x134));
                         m.w32(rec + 0x1C, 0);
-                        uint32_t tu = m.call(0xA371A0, 0);                // ECX = +134h (ignored, CRT_ANY)
+                        uint32_t tu = m.call(::game::exe::fn::ai::activeModeTuning, 0);                // ECX = +134h (ignored, CRT_ANY)
                         uint32_t hi = x87_pass(m.u32(tu + 0x54));
-                        uint32_t tu2 = m.call(0xA371A0, 0);
-                        float rv = m.callf(0xBD2F10, 1, {x87_pass(m.u32(tu2 + 0x50)), hi});
+                        uint32_t tu2 = m.call(::game::exe::fn::ai::activeModeTuning, 0);
+                        float rv = m.callf(::game::exe::fn::random::between, 1, {x87_pass(m.u32(tu2 + 0x50)), hi});
                         m.w32(rec + 0x18, x87_pass(a3::fbits(rv)));
-                        m.call(0xA078F0, outv, {rec});
+                        m.call(::game::exe::fn::other::fn_A078F0, outv, {rec});
                     }
                     uint32_t h2 = m.u32(CL + 4);
                     if (n2 == h2) m.call(CRT_INVPARAM, 0);
@@ -623,11 +623,11 @@ template <class M> uint32_t ai_spawnclassrecs_a08020(M& m, uint32_t ecx, const u
                 h2 = m.u32(CL + 4);
                 while (x != h2) {
                     uint32_t nx = m.u32(x);
-                    m.call(0xBF65AC, 0, {x});
+                    m.call(::game::exe::fn::ship::deleteSlot, 0, {x});
                     h2 = m.u32(CL + 4);
                     x = nx;
                 }
-                m.call(0xBF65AC, 0, {h2});
+                m.call(::game::exe::fn::ship::deleteSlot, 0, {h2});
                 m.w32(CL + 4, 0);
             }
             if (node == m.u32(it + 0x10)) m.call(CRT_INVPARAM, 0);
@@ -635,9 +635,9 @@ template <class M> uint32_t ai_spawnclassrecs_a08020(M& m, uint32_t ecx, const u
         }
         it = m.u32(it);
     }
-    m.call(0x6654C0, L);
+    m.call(::game::exe::fn::other::STL_List_ClearNested_006654C0, L);
     uint32_t hd = m.u32(L + 4);
-    m.call(0xBF65AC, 0, {hd});
+    m.call(::game::exe::fn::ship::deleteSlot, 0, {hd});
     return 0;
 }
 
@@ -654,25 +654,25 @@ template <class M> inline uint32_t b17_circ(M& m, uint32_t trig, uint32_t r, uin
     return fst(xm_add(m, xm_mul(m, dq(trig), a3::bitsf(r)), a3::bitsf(base)));
 }
 template <class M> uint32_t turnpath_plan_80cfb0(M& m, uint32_t t, const uint32_t* a) {
-    if ((int32_t)m.u32(t + 8) < 0) m.call(0x80BC20, t, {0});
+    if ((int32_t)m.u32(t + 8) < 0) m.call(::game::exe::fn::other::TMPL_Array44_Reserve_0080BC20, t, {0});
     if ((int32_t)m.u32(t + 4) > 0) m.w32(t + 4, 0);          // exe: decrement loop down to 0
     m.w32(t + 0xC, 0);
     m.w32(t + 4, 0);
     m.w8(t + 0x10, 0);
-    m.w32(0xF87500, a[0]);
-    m.w32(0xF87504, a[1]);
-    m.w32(0xF87508, a[2]);
-    m.w32(0xF87510, a[4]);
-    m.w32(0xF87514, a[5]);
-    m.w32(0xF87518, a[6]);
-    m.w8(0xF8750C, (uint8_t)a[3]);
-    m.w8(0xF87520, (uint8_t)a[8]);
-    m.w32(0xF8751C, a[7]);
-    m.w32(0xF87524, a[9]);
-    m.w32(0xE0B510, a[10]);
-    m.w32(0xE0B514, a[11]);
-    m.w32(0xE0B518, a[12]);
-    const double K = m.f64(0xCE3830);
+    m.w32(::game::exe::var::data::data_F87500, a[0]);
+    m.w32(::game::exe::var::data::data_F87504, a[1]);
+    m.w32(::game::exe::var::data::data_F87508, a[2]);
+    m.w32(::game::exe::var::data::data_F87510, a[4]);
+    m.w32(::game::exe::var::data::data_F87514, a[5]);
+    m.w32(::game::exe::var::data::data_F87518, a[6]);
+    m.w8(::game::exe::var::data::data_F8750C, (uint8_t)a[3]);
+    m.w8(::game::exe::var::data::data_F87520, (uint8_t)a[8]);
+    m.w32(::game::exe::var::data::data_F8751C, a[7]);
+    m.w32(::game::exe::var::data::data_F87524, a[9]);
+    m.w32(::game::exe::var::data::data_E0B510, a[10]);
+    m.w32(::game::exe::var::data::data_E0B514, a[11]);
+    m.w32(::game::exe::var::data::data_E0B518, a[12]);
+    const double K = m.f64(::game::exe::var::rdata::rdata_CE3830);
     uint32_t V = m.local(4);                                 // candidate list pointer
     m.w32(V, 0);
     // start circles: C1 = heading - K (side 0), C2 = [F87510] + K (side 1)
@@ -681,9 +681,9 @@ template <class M> uint32_t turnpath_plan_80cfb0(M& m, uint32_t t, const uint32_
     uint32_t p60 = b17_circ(m, a[10], s18, a[0]);
     s18 = a3::fbits(m.fsinf(q(s14)));
     uint32_t p64 = b17_circ(m, a[10], s18, a[2]);
-    uint32_t r4c = m.u32(0xE0B510);
-    uint32_t s10 = x87_pass(m.u32(0xE0B510));
-    s18 = b17_addk(m, m.u32(0xF87510), K);
+    uint32_t r4c = m.u32(::game::exe::var::data::data_E0B510);
+    uint32_t s10 = x87_pass(m.u32(::game::exe::var::data::data_E0B510));
+    s18 = b17_addk(m, m.u32(::game::exe::var::data::data_F87510), K);
     uint32_t tr = a3::fbits(m.fcosf(q(s18)));
     uint32_t p44 = b17_circ(m, tr, s10, a[0]);
     tr = a3::fbits(m.fsinf(q(s18)));
@@ -697,30 +697,30 @@ template <class M> uint32_t turnpath_plan_80cfb0(M& m, uint32_t t, const uint32_
     m.w32(c2 + 4, x87_pass(p48));
     m.w32(c2 + 8, r4c);
     m.w8(c2 + 0xC, 1);
-    m.callr(0x80C8C0, c1, V, {});
-    m.callr(0x80C8C0, c2, V, {});
-    if (m.u8(0xF87520) != 0) {
+    m.callr(::game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToPointCandidate, c1, V, {});
+    m.callr(::game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToPointCandidate, c2, V, {});
+    if (m.u8(::game::exe::var::data::data_F87520) != 0) {
         // goal circles around (a5, a7): B- = goal heading - K, B+ = goal heading + K
-        uint32_t s54 = x87_pass(m.u32(0xF87514));
-        uint32_t s58 = m.u32(0xF8751C);
-        uint32_t r2c = m.u32(0xE0B510);
+        uint32_t s54 = x87_pass(m.u32(::game::exe::var::data::data_F87514));
+        uint32_t s58 = m.u32(::game::exe::var::data::data_F8751C);
+        uint32_t r2c = m.u32(::game::exe::var::data::data_E0B510);
         uint32_t sr = x87_pass(r2c);
-        uint32_t g14 = b17_addk(m, m.u32(0xF87524), -K);
+        uint32_t g14 = b17_addk(m, m.u32(::game::exe::var::data::data_F87524), -K);
         uint32_t g10 = a3::fbits(m.fcosf(q(g14)));
         uint32_t p24 = b17_circ(m, g10, sr, s54);
         g10 = a3::fbits(m.fsinf(q(g14)));
-        uint32_t r3c = m.u32(0xE0B510);
+        uint32_t r3c = m.u32(::game::exe::var::data::data_E0B510);
         uint32_t p28 = b17_circ(m, g10, sr, s58);
-        uint32_t sr2 = x87_pass(m.u32(0xE0B510));
-        g14 = b17_addk(m, m.u32(0xF87524), K);
+        uint32_t sr2 = x87_pass(m.u32(::game::exe::var::data::data_E0B510));
+        g14 = b17_addk(m, m.u32(::game::exe::var::data::data_F87524), K);
         g10 = a3::fbits(m.fcosf(q(g14)));
         uint32_t p34 = b17_circ(m, g10, sr2, s54);
         g10 = a3::fbits(m.fsinf(q(g14)));
         uint32_t p38 = b17_circ(m, g10, sr2, s58);
-        m.call(0x80CA60, V, {p44, p48, r4c, 1, x87_pass(p34), x87_pass(p38), r3c, 1});
-        m.call(0x80CA60, V, {p60, p64, a[10], 0, p34, x87_pass(p38), r3c, 1});
-        m.call(0x80CA60, V, {p44, p48, r4c, 1, p24, p28, r2c, 0});
-        m.call(0x80CA60, V, {p60, p64, a[10], 0, p24, p28, r2c, 0});
+        m.call(::game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, V, {p44, p48, r4c, 1, x87_pass(p34), x87_pass(p38), r3c, 1});
+        m.call(::game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, V, {p60, p64, a[10], 0, p34, x87_pass(p38), r3c, 1});
+        m.call(::game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, V, {p44, p48, r4c, 1, p24, p28, r2c, 0});
+        m.call(::game::exe::fn::ai::BSP_TurnPathPlanner_AddCircleToCircleCandidate, V, {p60, p64, a[10], 0, p24, p28, r2c, 0});
     }
     uint32_t vo = m.u32(V);
     if (vo) {
@@ -743,7 +743,7 @@ template <class M> uint32_t turnpath_plan_80cfb0(M& m, uint32_t t, const uint32_
         if (best) {
             if (bflag) {
                 uint32_t seg = m.local(0x44);                // straight segment; +20h.. is stack garbage in the exe
-                uint32_t x = m.u32(0xF87500), y = m.u32(0xF87504), z = m.u32(0xF87508);
+                uint32_t x = m.u32(::game::exe::var::data::data_F87500), y = m.u32(::game::exe::var::data::data_F87504), z = m.u32(::game::exe::var::data::data_F87508);
                 uint32_t cap = m.u32(t + 8);
                 m.w32(seg, 0);
                 m.w32(seg + 4, 1);
@@ -751,19 +751,19 @@ template <class M> uint32_t turnpath_plan_80cfb0(M& m, uint32_t t, const uint32_
                 m.w32(seg + 0xC, y);
                 m.w32(seg + 0x10, z);
                 m.w32(seg + 0x14, x);
-                m.w32(seg + 0x18, m.u32(0xF87518));
+                m.w32(seg + 0x18, m.u32(::game::exe::var::data::data_F87518));
                 m.w32(seg + 0x1C, z);
                 if (m.u32(t + 4) == cap) {
                     int32_t n = (int32_t)(cap * 2);
                     if (n <= 1) n = 1;
-                    m.call(0x80BC20, t, {(uint32_t)n});
+                    m.call(::game::exe::fn::other::TMPL_Array44_Reserve_0080BC20, t, {(uint32_t)n});
                 }
                 uint32_t dst = m.u32(t) + m.u32(t + 4) * 0x44u;
-                if (dst) m.call(0x80B890, dst, {seg});
+                if (dst) m.call(::game::exe::fn::other::BSP_TurnPathSegment_Copy, dst, {seg});
                 m.w32(t + 4, m.u32(t + 4) + 1);
                 m.w8(t + 0x10, 1);
             } else {
-                m.call(0x80C830, t, {best});
+                m.call(::game::exe::fn::other::BSP_TurnPathAssign, t, {best});
             }
         }
         // free the candidates (Array44 dtor inline, then the object)
@@ -773,29 +773,29 @@ template <class M> uint32_t turnpath_plan_80cfb0(M& m, uint32_t t, const uint32_
         for (; p != end; p += 4) {
             uint32_t c = m.u32(p);
             if (!c) continue;
-            if ((int32_t)m.u32(c + 8) < 0) m.call(0x80BC20, c, {0});
+            if ((int32_t)m.u32(c + 8) < 0) m.call(::game::exe::fn::other::TMPL_Array44_Reserve_0080BC20, c, {0});
             if ((int32_t)m.u32(c + 4) > 0) m.w32(c + 4, 0);
             uint32_t d = m.u32(c);
             m.w32(c + 4, 0);
-            m.call(0xBF6989, 0, {d});
-            m.call(0xBF65AC, 0, {c});
+            m.call(::game::exe::fn::crt::free, 0, {d});
+            m.call(::game::exe::fn::ship::deleteSlot, 0, {c});
             m.w32(p, 0);
         }
     }
     uint32_t P = m.local(12);
-    m.call(0x80B1F0, m.u32(t), {P});
-    for (int32_t i = 1; i < (int32_t)m.u32(t + 4); ++i) m.call(0x80B1F0, m.u32(t) + 0x44u * (uint32_t)i, {P});
-    m.w32(t + 0x14, m.u32(0xF87500));
-    m.w32(t + 0x18, m.u32(0xF87504));
-    m.w32(t + 0x1C, m.u32(0xF87508));
-    m.w8(t + 0x20, m.u8(0xF8750C));
-    m.w32(t + 0x24, m.u32(0xF87510));
-    m.w32(t + 0x28, m.u32(0xF87514));
-    m.w32(t + 0x2C, m.u32(0xF87518));
-    m.w32(t + 0x30, m.u32(0xF8751C));
-    m.w8(t + 0x34, m.u8(0xF87520));
-    m.w32(t + 0x38, m.u32(0xF87524));
-    m.call(0xBF6989, 0, {m.u32(V)});
+    m.call(::game::exe::fn::other::BSP_TurnPathSegmentEndPoint, m.u32(t), {P});
+    for (int32_t i = 1; i < (int32_t)m.u32(t + 4); ++i) m.call(::game::exe::fn::other::BSP_TurnPathSegmentEndPoint, m.u32(t) + 0x44u * (uint32_t)i, {P});
+    m.w32(t + 0x14, m.u32(::game::exe::var::data::data_F87500));
+    m.w32(t + 0x18, m.u32(::game::exe::var::data::data_F87504));
+    m.w32(t + 0x1C, m.u32(::game::exe::var::data::data_F87508));
+    m.w8(t + 0x20, m.u8(::game::exe::var::data::data_F8750C));
+    m.w32(t + 0x24, m.u32(::game::exe::var::data::data_F87510));
+    m.w32(t + 0x28, m.u32(::game::exe::var::data::data_F87514));
+    m.w32(t + 0x2C, m.u32(::game::exe::var::data::data_F87518));
+    m.w32(t + 0x30, m.u32(::game::exe::var::data::data_F8751C));
+    m.w8(t + 0x34, m.u8(::game::exe::var::data::data_F87520));
+    m.w32(t + 0x38, m.u32(::game::exe::var::data::data_F87524));
+    m.call(::game::exe::fn::crt::free, 0, {m.u32(V)});
     return 0;
 }
 

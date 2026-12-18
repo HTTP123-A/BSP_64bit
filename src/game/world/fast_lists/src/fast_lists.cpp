@@ -16,8 +16,8 @@ Trail tickTrail, worldTrail, movedTrail;
 const Batch* volatile wave1Batch = nullptr;
 namespace {
 volatile long g_steps, g_frames;
-const TickEnv kEnv{0xF876F4, 0x68, 0xE0B6CE, 0xBE3020, x32::fn_cast<x32::GuestFn<x32::CC_CDECL, u32()>>(0x4C1130), 10000};
-inline Getter G(u32 va) { return Getter(va); }
+const TickEnv kEnv{int(::game::exe::var::data::data_F876F4), 0x68, int(::game::exe::var::data::data_E0B6CE), int(::game::exe::fn::app::BSP_FrameJobPool_Enqueue), reinterpret_cast<u32(__cdecl*)()>(0x4C1130), 10000};
+inline Getter G(u32 va) { return reinterpret_cast<Getter>(static_cast<uintptr_t>(va)); }
 void Flush() {
     const auto pct = [](const Trail& t) { return t.steps ? 100.0 * double(t.hits) / double(t.steps) : 0.0; };
     ultra::Log("FASTLISTS steps=%ld frames=%ld tick nodes=%llu (order known %.1f%%) world nodes=%llu (%.1f%%) moved nodes=%llu (%.1f%%) bad=%ld",
@@ -32,24 +32,24 @@ u32 TickWaves(CallFn call, void* ctx) {
     const bool v = tick_on > 1;
     const auto c = [&](u32 target, u32 self, const u32* a, int n) { call(ctx, target, self, a, n); };
     if (step_ahead) step_ahead();
-    tick_walk<true>(kEnv, G(0x8755A0), tickTrail, v, c, wave1Batch);
+    tick_walk<true>(kEnv, G(int(::game::exe::fn::script::BSP_StepJobWave1_GetDescriptor)), tickTrail, v, c, wave1Batch);
     if (after_wave) after_wave(1);
-    tick_walk<true>(kEnv, G(0x875750), tickTrail, v, c);
+    tick_walk<true>(kEnv, G(int(::game::exe::fn::script::BSP_StepJobWave2_GetDescriptor)), tickTrail, v, c);
     if (after_wave) after_wave(2);
     if (step_ahead) step_ahead();
     const StepWave* const ws[2] = {stepWave, stepWave2};
     if (ws[0] || ws[1]) {
         for (const StepWave* w : ws) if (w) w->begin();
-        const u32 n = tick_walk<true>(kEnv, G(0x8754D0), tickTrail, v, c, nullptr, [&](u32 queue, u32 arg) { for (const StepWave* w : ws) if (w) w->group(queue, arg, call, ctx); });
+        const u32 n = tick_walk<true>(kEnv, G(int(::game::exe::fn::script::BSP_StepJobWave3_GetDescriptor)), tickTrail, v, c, nullptr, [&](u32 queue, u32 arg) { for (const StepWave* w : ws) if (w) w->group(queue, arg, call, ctx); });
         for (const StepWave* w : ws) if (w) w->end();
         return n;
     }
-    return tick_walk<true>(kEnv, G(0x8754D0), tickTrail, v, c);
+    return tick_walk<true>(kEnv, G(int(::game::exe::fn::script::BSP_StepJobWave3_GetDescriptor)), tickTrail, v, c);
 }
 // The interpolation walk of one frame (0x875F62..0x875FC0).
 u32 TickInterp(CallFn call, void* ctx) {
     ++g_frames;
-    return tick_walk<false>(kEnv, G(0x875670), tickTrail, tick_on > 1,
+    return tick_walk<false>(kEnv, G(int(::game::exe::fn::script::BSP_StepJobInterpolation_GetDescriptor)), tickTrail, tick_on > 1,
                             [&](u32 target, u32 self, const u32* a, int n) { call(ctx, target, self, a, n); });
 }
 
@@ -60,7 +60,7 @@ void Install() {
     ultra::AddFlush(&Flush);
     const bool lifted = *reinterpret_cast<const volatile u8*>(0x875BB0) == 0xE9;
     const bool ported = *reinterpret_cast<const volatile u8*>(0x903670) == 0xE9;
-    ultra::Log("FASTLISTS: [fast_lists] tick=%ld%s world=%ld%s (untested)", tick_on,
+    ultra::Log("FASTLISTS: [fast_lists] tick=%ld%s world=%ld%s (CHUA THU)", tick_on,
                tick_on && !lifted ? " (no effect: 0x875BB0 is the exe's own)" : "", world_on,
                world_on && !ported ? " (no effect: 0x903670 is the exe's own)" : "");
 }

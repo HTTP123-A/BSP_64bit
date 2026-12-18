@@ -2,7 +2,7 @@
 Run after tools/build/player.py, before every Lenovo flight (lane B): nothing flies until it says PASS. Steps (each one line in the report):
   L1 abi_check --strict over the tree (struct layout / pointer-size fields / by-value structs; new CERTAIN rows fail)
   L2 conv_check --selftest, then conv_check of every call into exe code against the callee's real convention (rows not in abi/conv_baseline.tsv fail)
-  U1 the tree's src/x64/clean (+ vendor/bsp_src/src, src/game, src/x64/d3d9) to big; judge/build_judge.sh builds ONE judge of this build (static: runs on all 3 hosts)
+  U1 the tree's src/x64/clean (+ src/game through vendor_map.tsv, src/x64/d3d9) to big; judge/build_judge.sh builds ONE judge of this build (static: runs on all 3 hosts)
   U2 regress_A (the lane C quit crash, BCCB20 zalloc without edx) with the bodies the game runs (--switches = the replace.ini that flies)
   U3 the guarded-heap sweep of every row the game runs (judge list under the switches), sharded on big + pctest + a40 (shard/shard.sh)
   U5 every flight capture in faultsim_data ingested (faultsim.py) and its rows run from the REAL captured states, sharded (ORA_CAPTURE, cut per chunk)
@@ -73,8 +73,18 @@ step('L2', s.returncode == 0 and not new, '%s; %d convention rows, %d new%s (%.0
 CUR[0] = 'U1'
 # U1: the tree to big, one judge
 t = time.time(); tmps = []
-for k, (pre, tree) in enumerate([('clean', REV + ':src/x64/clean'), ('gs/src', REV + ':vendor/bsp_src/src'), ('sg', REV + ':src/game'), ('d3d9', REV + ':src/x64/d3d9')]):
+def vendor_layout_tar(p):   # 18.12 one tree: the old vendor/bsp_src/src layout (gs/src) = src/game files renamed by src/game/vendor_map.tsv
+    import io, tarfile
+    mp = dict(l.rstrip('\n').split('\t') for l in subprocess.run(['git', '-C', TREE, 'show', REV + ':src/game/vendor_map.tsv'], capture_output=True, text=True, encoding='utf-8').stdout.splitlines() if l and not l.startswith('#'))
+    back = {g: v for v, g in mp.items()}
+    raw = subprocess.run(['git', '-C', TREE, 'archive', '--format=tar', REV, 'src/game', 'src/shared', 'src/entry_x64'], capture_output=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(raw)) as a, tarfile.open(p, 'w') as o:
+        for m in a:
+            if m.isfile() and m.name in back:
+                m.name = 'gs/src/' + back[m.name]; o.addfile(m, a.extractfile(m))
+for k, (pre, tree) in enumerate([('clean', REV + ':src/x64/clean'), ('gs/src', None), ('sg', REV + ':src/game'), ('d3d9', REV + ':src/x64/d3d9')]):
     p = os.path.join(os.environ.get('TEMP', '.'), 'gate_%s_%d.tar' % (rev, k)); tmps.append(p)
+    if tree is None: vendor_layout_tar(p); continue
     if subprocess.run(['git', '-C', TREE, 'archive', '--format=tar', '--prefix=' + pre + '/', '-o', p, tree]).returncode: print('INFRA: git archive %s' % tree); sys.exit(2)
 sw_up = None
 if SW: sw_up = 'sw_%s.ini' % rev

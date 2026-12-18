@@ -8,7 +8,7 @@
 //       shadow=0: thay han bang fast.
 //   Tang B (10 StepAim, 33 LeadAimTick): chi thay han, va chi khi bit fn trong guns_enable_mask = 1 (nhu ban khop bit).
 // Moi diem vao doc PC cua luong goi (fnstcw) -> duong roi ve chay ban khop bit dung che do (PC24/PC53).
-#if defined(BSP_X86)
+#if defined(_M_IX86)
 #include <algorithm>
 #include <cstdarg>
 #include <cstdio>
@@ -77,7 +77,7 @@ extern "C" float __stdcall guns32f_sub_wrapped_438b10(float a, float b) {
     if (!On()) return sub_wrapped_438b10(a, b);
     const float c = sub_wrapped_fast(a, b);
     if (!Shadow(2)) return c;
-    const float r = x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, float(float, float)>>(guns32_orig[2])(a, b);
+    const float r = reinterpret_cast<float(__stdcall*)(float, float)>(guns32_orig[2])(a, b);
     char w[96] = "";
     const bool ok = CloseAng(c, r, 2);
     if (!ok) snprintf(w, sizeof w, "a=%08X b=%08X exe=%08X fast=%08X", bitsf(a), bitsf(b), bitsf(r), bitsf(c));
@@ -89,7 +89,7 @@ extern "C" float __stdcall guns32f_add_wrapped_438aa0(float a, float b) {
     if (!On()) return add_wrapped_438aa0(a, b);
     const float c = add_wrapped_fast(a, b);
     if (!Shadow(34)) return c;
-    const float r = x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, float(float, float)>>(guns32_orig[34])(a, b);
+    const float r = reinterpret_cast<float(__stdcall*)(float, float)>(guns32_orig[34])(a, b);
     char w[96] = "";
     const bool ok = CloseAng(c, r, 2);
     if (!ok) snprintf(w, sizeof w, "a=%08X b=%08X exe=%08X fast=%08X", bitsf(a), bitsf(b), bitsf(r), bitsf(c));
@@ -103,7 +103,7 @@ extern "C" float __stdcall guns32f_interp_clamped_419010(float x0, float y0, flo
     // goi tung lan: dung ban khop bit theo PC (nhu fn 30/31). Ban float lech qua luat o luong PC53 (FASTCHK game 09/12).
     const float o = interp_clamped_419010(x0, y0, x1, y1, x);
     if (!Shadow(3)) return o;
-    const float r = x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, float(float, float, float, float, float)>>(guns32_orig[3])(x0, y0, x1, y1, x);
+    const float r = reinterpret_cast<float(__stdcall*)(float, float, float, float, float)>(guns32_orig[3])(x0, y0, x1, y1, x);
     const bool ok = Close(o, r, 5, 1e-7, std::fabs(y0) + std::fabs(y1));
     char w[96] = "";
     if (!ok) snprintf(w, sizeof w, "x=%08X exe=%08X fast=%08X", bitsf(x), bitsf(r), bitsf(o));
@@ -117,7 +117,7 @@ extern "C" void __fastcall guns32f_wrap_angle_605070(u32 p, u32) {
     if (!On()) { wrap_angle_605070(e, p); return; }
     if (!Shadow(1)) { wrap_angle_fast(e, p); return; }
     float l = e.rf(p);
-    x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, void(u32, u32)>>(guns32_orig[1])(p, 0);
+    reinterpret_cast<void(__fastcall*)(u32, u32)>(guns32_orig[1])(p, 0);
     wrap_angle_fast(e, (u32)(uintptr_t)&l);
     const bool ok = CloseAng(l, e.rf(p), 1);
     char w[96] = "";
@@ -131,7 +131,7 @@ extern "C" u32 __fastcall guns32f_intercept_time_8fb8d0(u32 p1, u32 p2, float s,
     if (!On()) return solve_intercept_time_8fb8d0(e, p1, p2, s, vel, o1, o2);
     if (!Shadow(30)) return intercept_time_fast(e, p1, p2, s, vel, o1, o2);
     float l[2] = {e.rf(o1), e.rf(o2)};
-    const u32 r = x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, float, u32, u32, u32)>>(guns32_orig[30])(p1, p2, s, vel, o1, o2);
+    const u32 r = reinterpret_cast<u32(__fastcall*)(u32, u32, float, u32, u32, u32)>(guns32_orig[30])(p1, p2, s, vel, o1, o2);
     const u32 c = intercept_time_fast(e, p1, p2, s, vel, (u32)(uintptr_t)&l[0], (u32)(uintptr_t)&l[1]);
     const bool ok = r == c && Close(l[0], e.rf(o1), 12, 1e-6) && Close(l[1], e.rf(o2), 12, 1e-6);
     char w[160] = "";
@@ -146,7 +146,7 @@ extern "C" bool __fastcall guns32f_intercept_point_8fbb00(u32 p1, u32 p2, float 
     if (!On()) return solve_intercept_point_8fbb00(e, p1, p2, s, vel, out);
     if (!Shadow(31)) return intercept_point_fast(e, p1, p2, s, vel, out);
     float l[3] = {e.rf(out), e.rf(out + 4), e.rf(out + 8)};
-    const bool r = (x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, float, u32, u32)>>(guns32_orig[31])(p1, p2, s, vel, out) & 0xFF) != 0;
+    const bool r = (reinterpret_cast<u32(__fastcall*)(u32, u32, float, u32, u32)>(guns32_orig[31])(p1, p2, s, vel, out) & 0xFF) != 0;
     const bool c = intercept_point_fast(e, p1, p2, s, vel, (u32)(uintptr_t)l);
     bool ok = r == c;
     for (int k = 0; k < 3; ++k) {
@@ -165,7 +165,7 @@ extern "C" void __fastcall guns32f_intercept_solution_901c20(u32 p, u32 tgt, flo
     if (!On()) { intercept_solution_901c20(e, p, tgt, s, own, out, out_d); return; }
     if (!Shadow(32)) { intercept_solution_fast(e, p, tgt, s, own, out, out_d); return; }
     float l[4] = {e.rf(out), e.rf(out + 4), e.rf(out + 8), e.rf(out_d)};
-    x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, void(u32, u32, float, u32, u32, u32)>>(guns32_orig[32])(p, tgt, s, own, out, out_d);
+    reinterpret_cast<void(__fastcall*)(u32, u32, float, u32, u32, u32)>(guns32_orig[32])(p, tgt, s, own, out, out_d);
     intercept_solution_fast(e, p, tgt, s, own, (u32)(uintptr_t)l, (u32)(uintptr_t)&l[3]);
     bool ok = true;
     double sd = 0;
@@ -204,15 +204,15 @@ struct Guns32FastSite {
     const char* name;
 };
 extern "C" const Guns32FastSite guns32_fast_sites[] = {
-    {1, 0x605070, 6, 'A', (void*)guns32f_wrap_angle_605070, "WrapAngle"},
-    {2, 0x438B10, 8, 'A', (void*)guns32f_sub_wrapped_438b10, "SubWrappedAngle"},
-    {3, 0x419010, 6, 'A', (void*)guns32f_interp_clamped_419010, "InterpClamped"},
-    {34, 0x438AA0, 8, 'A', (void*)guns32f_add_wrapped_438aa0, "AddWrappedAngle"},
-    {30, 0x8FB8D0, 5, 'A', (void*)guns32f_intercept_time_8fb8d0, "SolveInterceptTime"},
-    {31, 0x8FBB00, 7, 'A', (void*)guns32f_intercept_point_8fbb00, "SolveInterceptPoint"},
-    {32, 0x901C20, 8, 'A', (void*)guns32f_intercept_solution_901c20, "InterceptSolution"},
-    {10, 0x85AD80, 0, 'B', (void*)guns32f_step_aim_85ad80, "TurningGun_StepAim"},
-    {33, 0x902920, 0, 'B', (void*)guns32f_lead_aim_tick_902920, "GunBot_LeadAimTick"},
+    {1, ::game::exe::fn::other::BSP_Math_WrapAngleInPlace_Provisional, 6, 'A', (void*)guns32f_wrap_angle_605070, "WrapAngle"},
+    {2, ::game::exe::fn::math::turnBetween, 8, 'A', (void*)guns32f_sub_wrapped_438b10, "SubWrappedAngle"},
+    {3, ::game::exe::fn::math::rampThroughTwo, 6, 'A', (void*)guns32f_interp_clamped_419010, "InterpClamped"},
+    {34, ::game::exe::fn::math::addWrappedAngle, 8, 'A', (void*)guns32f_add_wrapped_438aa0, "AddWrappedAngle"},
+    {30, ::game::exe::fn::network::Math_SolveInterceptTime, 5, 'A', (void*)guns32f_intercept_time_8fb8d0, "SolveInterceptTime"},
+    {31, ::game::exe::fn::other::BSP_Math_SolveInterceptPoint, 7, 'A', (void*)guns32f_intercept_point_8fbb00, "SolveInterceptPoint"},
+    {32, ::game::exe::fn::crew::leadTarget, 8, 'A', (void*)guns32f_intercept_solution_901c20, "InterceptSolution"},
+    {10, ::game::exe::fn::weapons::BSP_TurningGun_StepAim, 0, 'B', (void*)guns32f_step_aim_85ad80, "TurningGun_StepAim"},
+    {33, ::game::exe::fn::ai::GunBot_LeadAimTick, 0, 'B', (void*)guns32f_lead_aim_tick_902920, "GunBot_LeadAimTick"},
 };
 extern "C" const int guns32_fast_nsites = (int)(sizeof(guns32_fast_sites) / sizeof(guns32_fast_sites[0]));
 #endif

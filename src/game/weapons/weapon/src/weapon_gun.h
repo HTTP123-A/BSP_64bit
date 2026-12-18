@@ -9,13 +9,13 @@ namespace weapon {
 
 // ------------------------------------------------------------------ ham con exe (chua port, goi qua Env)
 enum : u32 {
-    X_NODE_GET_LOCAL_MATRIX = 0xB6DB60,   // thiscall(node) -> eax = &M44 local
-    X_NODE_REFRESH_WORLD = 0xB6DB70,      // thiscall(node)
-    X_NODE_GET_NAME_HEADER = 0xB6D800,    // thiscall(node) -> eax; [eax+4] = char* ten
-    X_NODE_SET_VISIBILITY = 0xB6DA70,     // thiscall(node, float f, int 0), ret 8
-    X_GUN_SYNC_ANIM_CLOCK = 0x43FF40,     // thiscall(gun, float dt), ret 4
-    X_GUN_APPLY_WRECK_VIS = 0x7297B0,     // thiscall(gun) - da port: wreck_vis_7297b0
-    X_GUN_SHOW_MESH_HOLDER = 0x729870,    // thiscall(gun) - da port: show_mesh_holder_729870
+    X_NODE_GET_LOCAL_MATRIX = ::game::exe::fn::ship::movePeriscope,   // thiscall(node) -> eax = &M44 local
+    X_NODE_REFRESH_WORLD = ::game::exe::fn::node::refreshWorld,      // thiscall(node)
+    X_NODE_GET_NAME_HEADER = ::game::exe::fn::node::nameOf,    // thiscall(node) -> eax; [eax+4] = char* ten
+    X_NODE_SET_VISIBILITY = ::game::exe::fn::node::setVisibility,     // thiscall(node, float f, int 0), ret 8
+    X_GUN_SYNC_ANIM_CLOCK = ::game::exe::fn::gun::syncAnimation,     // thiscall(gun, float dt), ret 4
+    X_GUN_APPLY_WRECK_VIS = ::game::exe::fn::gun::showState,     // thiscall(gun) - da port: wreck_vis_7297b0
+    X_GUN_SHOW_MESH_HOLDER = ::game::exe::fn::gun::showWreck,    // thiscall(gun) - da port: show_mesh_holder_729870
 };
 
 // _stricmp(ten, "MeshHolder") == 0, locale "C" (exe goi 0xBF7FBF __stricmp).
@@ -188,7 +188,7 @@ inline float wrap_value(float x) {
     return r;
 }
 
-enum : u32 { X_PTR_ARRAY_RESIZE = 0x5471B0 };   // thiscall(vec, n), ret 4
+enum : u32 { X_PTR_ARRAY_RESIZE = ::game::exe::fn::mountArray::resize };   // thiscall(vec, n), ret 4
 
 // 0x85ABA0 BSP_TurningGun_SetTargetAngles (thiscall tg, yaw, pitch; ret 8) -> al.
 // [4A0h] = -1; wrap 2 goc; platform = unit[538h]+94h [ [38Ch] ] (mo rong mang neu thieu);
@@ -211,7 +211,7 @@ inline bool turning_gun_set_target_85aba0(E& e, u32 tg, float yaw, float pitch) 
     return true;
 }
 
-enum : u32 { X_GUN_TARGET_IN_FIRE_WINDOW = 0x85A9A0 };   // thiscall(gun, tgt, &a, &b, &c), ret 10h -> al
+enum : u32 { X_GUN_TARGET_IN_FIRE_WINDOW = ::game::exe::fn::weapons::BSP_Gun_TargetInFireWindow };   // thiscall(gun, tgt, &a, &b, &c), ret 10h -> al
 
 // 0x8FBFC0 BSP_AAFlakBot_AcceptsTarget (thiscall bot, tgt; ret 4) -> al.
 // tgt != 0 va gun [bot+68h] TargetInFireWindow(tgt, ...) -> al = gun->vt[1D4h](tgt) (al nguyen, khong chuan hoa).
@@ -238,12 +238,12 @@ inline u32 weapon_director_path_cursor_71bff0(E& e, u32 d, u32 idx) {
 }
 
 enum : u32 {
-    X_BIT_WRITE_BYTE = 0x428FF0,      // thiscall(cur, v, nbits), ret 8
-    X_BIT_WRITE_WORD = 0x429120,      // thiscall(cur, v, nbits), ret 8
-    X_BIT_WRITE_BOOL = 0x4290B0,      // thiscall(cur, v), ret 4
-    X_BIT_WRITE_DWORD = 0x429070,     // thiscall(cur, v, nbits), ret 8
-    X_BIT_WRITE_FLOATS = 0x429790,    // thiscall(cur, float*, n, 0, 1, max, nbits), ret 18h
-    X_BIT_WRITE_FLOAT = 0x4295C0,     // thiscall(cur, v, 0, 1, max, nbits), ret 14h
+    X_BIT_WRITE_BYTE = ::game::exe::fn::other::BSP_BitCursor_WriteByteBits,      // thiscall(cur, v, nbits), ret 8
+    X_BIT_WRITE_WORD = ::game::exe::fn::other::BSP_BitCursor_WriteWordBits,      // thiscall(cur, v, nbits), ret 8
+    X_BIT_WRITE_BOOL = ::game::exe::fn::other::BSP_BitCursor_WriteBoolean,      // thiscall(cur, v), ret 4
+    X_BIT_WRITE_DWORD = ::game::exe::fn::other::BSP_BitCursor_WriteUnsignedDwordBits,     // thiscall(cur, v, nbits), ret 8
+    X_BIT_WRITE_FLOATS = ::game::exe::fn::other::BSP_BitCursor_WriteNumericFloatArray,    // thiscall(cur, float*, n, 0, 1, max, nbits), ret 18h
+    X_BIT_WRITE_FLOAT = ::game::exe::fn::other::BSP_BitCursor_WriteNumericFloat,     // thiscall(cur, v, 0, 1, max, nbits), ret 14h
 };
 // 0x75FFF0 BSP_SessionMessage_VEHICLE_GUN_CONTROL_Write (thiscall msg, bitcursor; ret 4). Dinh dang goi tin (giu nguyen
 // thu tu/so bit): u8[10h]:8, u16[18h]:12, bool[1Ah], u32[1Ch]:3, float3[20h] (max FLT_MAX, 32 bit),
@@ -265,14 +265,14 @@ inline void vehicle_gun_control_write_75fff0(E& e, u32 msg, u32 cur) {
 
 // ------------------------------------------------------------------ ham nho (batch 11/12)
 enum : u32 {
-    X_DEVICE_APPLY_SCALED_DAMAGE = 0x442AE0,   // thiscall(dev, float), ret 4
-    X_SHIP_COUNT_LOADED_TUBES = 0x810E90,      // thiscall(unit) -> eax
-    X_PROJ_IGNITE_MOTOR = 0x6E1CD0,            // thiscall(proj)
-    X_EFFECT_REQUEST_STOP = 0x866B70,          // thiscall(effect) (tail-jmp)
-    X_UNIT_SET_NODES_VISIBLE = 0x8781F0,       // thiscall(ent, bool), ret 4
-    X_MISSION_CANCEL_DESTROY = 0x925A00,       // thiscall(ent)
-    X_UNIT_REBUILD_WEAPON_INDEX = 0x956C20,    // thiscall(unit)
-    X_VEHCLASS_TORPEDO_PROOF = 0x828EC0,       // thiscall(cls) -> al
+    X_DEVICE_APPLY_SCALED_DAMAGE = ::game::exe::fn::gun::damageDevice,   // thiscall(dev, float), ret 4
+    X_SHIP_COUNT_LOADED_TUBES = ::game::exe::fn::unit::loadedTubes,      // thiscall(unit) -> eax
+    X_PROJ_IGNITE_MOTOR = ::game::exe::fn::other::BSP_ProjectileShot_IgniteMotor,            // thiscall(proj)
+    X_EFFECT_REQUEST_STOP = ::game::exe::fn::effect::stop,          // thiscall(effect) (tail-jmp)
+    X_UNIT_SET_NODES_VISIBLE = ::game::exe::fn::gun::showParts,       // thiscall(ent, bool), ret 4
+    X_MISSION_CANCEL_DESTROY = ::game::exe::fn::gun::cancelRemoval,       // thiscall(ent)
+    X_UNIT_REBUILD_WEAPON_INDEX = ::game::exe::fn::gun::listWeaponsAgain,    // thiscall(unit)
+    X_VEHCLASS_TORPEDO_PROOF = ::game::exe::fn::vehicleClass::isTorpedoProofSmallCraft,       // thiscall(cls) -> al
 };
 // 0x728080 BSP_gun_apply_damage_if_enabled (thiscall gun, float dmg; ret 4): [3B8h] == 0 -> Device_ApplyScaledDamage.
 template <class E>
@@ -358,11 +358,11 @@ inline void gun_clear_bot_fire_target_728000(E& e, u32 gun) {
 
 // ------------------------------------------------------------------ batch 2 (11/12)
 enum : u32 {
-    X_GUN_CAN_FIRE = 0x729A80,          // thiscall(gun, x), ret 4 -> al
-    X_BOMBPLAT_ROUND_COUNT = 0x6E3500,  // thiscall(plat) -> eax
-    X_BOMBPLAT_COUNT_B = 0x6E3520,      // thiscall(plat) -> eax (so ong/slot)
-    X_RANDOM_UNIFORM = 0xBD2F10,        // ecx = kenh (1), (lo, hi), ret 8 -> st0
-    X_GUN_SET_BARREL_RELOAD = 0x72CF00, // thiscall(gun, barrel, float t, bool), ret 0Ch
+    X_GUN_CAN_FIRE = ::game::exe::fn::gun::baseCanFire,          // thiscall(gun, x), ret 4 -> al
+    X_BOMBPLAT_ROUND_COUNT = ::game::exe::fn::planes::roundsIn,  // thiscall(plat) -> eax
+    X_BOMBPLAT_COUNT_B = ::game::exe::fn::planes::fn_6E3520,      // thiscall(plat) -> eax (so ong/slot)
+    X_RANDOM_UNIFORM = ::game::exe::fn::random::between,        // ecx = kenh (1), (lo, hi), ret 8 -> st0
+    X_GUN_SET_BARREL_RELOAD = ::game::exe::fn::gun::setReload, // thiscall(gun, barrel, float t, bool), ret 0Ch
 };
 // Platform cua thap phao: unit[538h]+94h la mang con tro; mo rong neu [38Ch] >= so phan tu (nhu exe).
 template <class E>
@@ -431,17 +431,17 @@ inline void gun_rearm_barrel_72d520(E& e, u32 gun, u32 barrel, u32 rnd) {
 
 // ------------------------------------------------------------------ batch 4: message mang / co (11/12)
 enum : u32 {
-    X_MSG_READ_EXT_HEADER = 0x75B4C0,      // thiscall(msg, cur), ret 4
-    X_BIT_READ_BOOL = 0x428D70,            // thiscall(cur+4, u8*), ret 4
-    X_BIT_READ_DWORD = 0x428D10,           // thiscall(cur+4, u32*, nbits), ret 8
-    X_GUN_SELECT_FIRE_MODE = 0x72D5B0,     // thiscall(gun, mode, 0), ret 8
-    X_ENTITY_HANDLE_MSG_4B4C = 0x43F860,   // thiscall(ent, msg), ret 4 -> al
-    X_RTG_APPLY_AIM_FIRE = 0x84C6E0,       // thiscall(gun, msg), ret 4
-    X_MSG_BASE_CONSTRUCT = 0x75B430,       // thiscall(msg, type), ret 4
-    X_SESSION_BROADCAST = 0x77C7B0,        // thiscall(owner, msg*, 0), ret 8
-    X_GUN_STOP_FIRING_FX = 0x72B4C0,       // thiscall(gun)
-    X_RANDOM_UNIFORM_F = 0xBD2F10,         // ecx = 1, (lo, hi), ret 8 -> st0
-    X_OBSERVER_UNREGISTER_G = 0x6952A0,    // fastcall(ecx, edx)
+    X_MSG_READ_EXT_HEADER = ::game::exe::fn::message::readHeader,      // thiscall(msg, cur), ret 4
+    X_BIT_READ_BOOL = ::game::exe::fn::other::BSP_BitCursor_ReadBoolean,            // thiscall(cur+4, u8*), ret 4
+    X_BIT_READ_DWORD = ::game::exe::fn::other::BSP_BitCursor_ReadUnsignedDword,           // thiscall(cur+4, u32*, nbits), ret 8
+    X_GUN_SELECT_FIRE_MODE = ::game::exe::fn::gun::selectMode,     // thiscall(gun, mode, 0), ret 8
+    X_ENTITY_HANDLE_MSG_4B4C = ::game::exe::fn::scene::Entity_HandleMessages4B4C,   // thiscall(ent, msg), ret 4 -> al
+    X_RTG_APPLY_AIM_FIRE = ::game::exe::fn::weapons::RapidTurningGun_ApplyAimAndFireMessage,       // thiscall(gun, msg), ret 4
+    X_MSG_BASE_CONSTRUCT = ::game::exe::fn::message::construct,       // thiscall(msg, type), ret 4
+    X_SESSION_BROADCAST = ::game::exe::fn::unit::sendToOthers,        // thiscall(owner, msg*, 0), ret 8
+    X_GUN_STOP_FIRING_FX = ::game::exe::fn::gun::stopFiringEffects,       // thiscall(gun)
+    X_RANDOM_UNIFORM_F = ::game::exe::fn::random::between,         // ecx = 1, (lo, hi), ret 8 -> st0
+    X_OBSERVER_UNREGISTER_G = ::game::exe::fn::entity::watchEnds,    // fastcall(ecx, edx)
 };
 // 0x6E3980 BSP_SessionMessage_GUN_FIRE_IsType (stdcall type; ret 4) -> eax: type in {ADh, 49h, 46h}.
 inline u32 gun_fire_is_type_6e3980(u32 t) { return (t == 0xAD || t == 0x49 || t == 0x46) ? 1u : 0u; }
@@ -481,7 +481,7 @@ inline u32 st_gun_fire_msg_construct_7290d0(E& e, u32 msg, const u32* a) {
     e.w8(msg + 0x1A, 0);
     e.w8(msg + 0x1C, 0);
     e.w32(msg + 4, 1);
-    e.w32(msg, 0xCFDE8C);
+    e.w32(msg, ::game::exe::var::rdata::rdata_CFDE8C);
     e.wf(msg + 0x20, e.rf(gun + 0x488));
     e.w32(msg + 0x28, a[1]);
     e.wf(msg + 0x24, e.rf(gun + 0x48C));
@@ -514,10 +514,10 @@ inline void gun_set_trigger_held_72d2c0(E& e, u32 gun, u32 held) {
         e.w8(m + 0x1A, 0);
         e.w32(m + 4, 1);
         e.w8(m + 0x1C, 0);
-        e.w32(m, 0xCFDE50);
+        e.w32(m, ::game::exe::vtable::TriggerMessage);
         e.w8(m + 0x20, bl);
         call_v(e, X_SESSION_BROADCAST, gun, {m, 0u});
-        e.w32(m, 0xCE4974);
+        e.w32(m, ::game::exe::vtable::Message);
         e.local_release(mk);
     }
     e.w8(gun + 0x454, bl);

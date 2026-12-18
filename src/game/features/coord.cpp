@@ -31,21 +31,21 @@
 
 namespace ultra::coord {
 namespace {
-using EngageFn = x32::GuestFn<x32::CC_THISCALL, bool(uint8_t* group, const float* pos)>;
-using AttackFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t* group, uint8_t* target, float thr)>;
-using BalanceFn = x32::GuestFn<x32::CC_FASTCALL, float(const float* mid, int flag)>;
-using RollFn = x32::GuestFn<x32::CC_FASTCALL, float(int n)>;
-using KindFn = x32::GuestFn<x32::CC_THISCALL, bool(void* obj, int kind)>;
-using GateFn = x32::GuestFn<x32::CC_THISCALL, bool(uint32_t slot)>;
+using EngageFn = bool(__thiscall*)(uint8_t* group, const float* pos);
+using AttackFn = void(__thiscall*)(uint8_t* group, uint8_t* target, float thr);
+using BalanceFn = float(__fastcall*)(const float* mid, int flag);
+using RollFn = float(__fastcall*)(int n);
+using KindFn = bool(__thiscall*)(void* obj, int kind);
+using GateFn = bool(__thiscall*)(uint32_t slot);
 using TuneFn = uint8_t* (*)();
-using TickFn = x32::GuestFn<x32::CC_THISCALL, void(void* node, float dt)>;
-const auto EngageOrig = x32::fn_cast<EngageFn>(x32::core_va(static_cast<x32::u32>(0xA2C9F0)));
-const auto AttackOrig = x32::fn_cast<AttackFn>(x32::core_va(static_cast<x32::u32>(0xA2CBD0)));
-const auto BalanceOrig = x32::fn_cast<BalanceFn>(0xA01230);
-const auto RollOrig = x32::fn_cast<RollFn>(0xBD2F40);
-const auto Gate = x32::fn_cast<GateFn>(x32::core_va(static_cast<x32::u32>(0x9FFE50)));
+using TickFn = void(__thiscall*)(void* node, float dt);
+const auto EngageOrig = reinterpret_cast<EngageFn>(0xA2C9F0);
+const auto AttackOrig = reinterpret_cast<AttackFn>(0xA2CBD0);
+const auto BalanceOrig = reinterpret_cast<BalanceFn>(0xA01230);
+const auto RollOrig = reinterpret_cast<RollFn>(0xBD2F40);
+const auto Gate = reinterpret_cast<GateFn>(0x9FFE50);
 const auto Tune = reinterpret_cast<TuneFn>(0xA371A0);
-constexpr uintptr_t kSlotTick = 0xD23170, kTick = 0xA32D50, kVtCautious = 0xD22C04, kVtMoveto = 0xD22BBC;
+constexpr uintptr_t kSlotTick = ::game::exe::var::rdata::slotTick, kTick = ::game::exe::fn::ai::AiCoordinator_FixedStepAdvance, kVtCautious = ::game::exe::vtable::CautiousAttack, kVtMoveto = ::game::exe::vtable::MoveToAttack;
 TickFn g_tickOrig;
 
 volatile long g_ticks, g_eng, g_engDiff, g_engSkip, g_att, g_attDiff, g_attSkip, g_keep, g_caut, g_move, g_gateDiff;
@@ -77,7 +77,7 @@ bool IsCheck(int f) {
 // 0 = PC24, 2 = PC53, both round-to-nearest; anything else (PC64, RC down/up/chop) -> the exe
 int PcClass() {
     unsigned short cw;
-    cw = x32::asm_cw();
+    __asm fnstcw cw
     return (cw >> 8) & 0xF;
 }
 // x87 with precision control 24 bits (exponent unbounded): round to a 24-bit significand (a4s2_core.h pc24)
@@ -93,9 +93,34 @@ inline float X87f(double exact53, bool pc53) { return pc53 ? float(exact53) : fl
 int RFilter(DWORD code) { return code == 0xE06D7363u ? EXCEPTION_CONTINUE_SEARCH : EXCEPTION_EXECUTE_HANDLER; }
 
 // 0xA01230(ECX = &mid, EDX = flag) -> ST0; then fldz / fcomip / fstp / jb exactly as 0xA2CAF2: AL = (0 < balance or NaN)
-bool BalancePositive(const float* mid, int flag) { x32::u32 e, d; double s; x32::s32 l; x32::asm_call(0xA01230, (x32::u32)(uintptr_t)mid, (x32::u32)flag, x32::Regs{0xA01230}, nullptr, 0, 2, e, d, s, l); return !(0.0 >= s); }
+__declspec(naked) bool __fastcall BalancePositive(const float* /*mid*/, int /*flag*/) {
+    __asm {
+        mov eax, 0xA01230
+        call eax
+        fldz
+        fcomip st, st(1)
+        fstp st(0)
+        setb al
+        ret
+    }
+}
 // 0xBD2F40(ECX = 1) -> ST0 roll; fld thr; fxch; fcomip; fstp; ja as 0xA2CC5B: AL = roll > thr (ordered)
-bool RollAbove(const float* thr) { x32::u32 e, d; double s; x32::s32 l; x32::asm_call(0xBD2F40, 1, 0, x32::Regs{0xBD2F40}, nullptr, 0, 2, e, d, s, l); return s > static_cast<double>(*thr); }
+__declspec(naked) bool __fastcall RollAbove(const float* /*thr*/) {
+    __asm {
+        push esi
+        mov esi, ecx
+        mov ecx, 1
+        mov eax, 0xBD2F40
+        call eax
+        fld dword ptr [esi]
+        fxch st(1)
+        fcomip st, st(1)
+        fstp st(0)
+        seta al
+        pop esi
+        ret
+    }
+}
 
 // engage with the x87 precision of the caller (coord_core.cpp is the PC24 form of the same function)
 void EngCore(CoordEngageIo* io, bool pc53) {
@@ -137,14 +162,14 @@ void Summary() {
     if (!ultra::Flushing()) __try {   // 09/12: not at exit: these exe calls rebuild the mission Lua host after VFS is gone (B8 AV 0xB683A6)
         if (const uint8_t* t = Tune(); Ptr(t)) { r = Field<float>(t, 0x1F0); m = Field<float>(t, 0x208); }
         for (uint32_t s = 0; s < 8; ++s) {               // party gate: game vs core
-            const uint8_t* w = *reinterpret_cast<const x32::P4*>(0xE188A8);
+            const uint8_t* w = *reinterpret_cast<uint8_t**>(0xE188A8);
             if (!Ptr(w)) break;
             const bool game = Gate(s);
             uint8_t called = 0;
-            const uint32_t mode = w[0x61C] ? x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, uint32_t(const void*)>>(0x4BCA50)(w) : 0;
+            const uint32_t mode = w[0x61C] ? reinterpret_cast<uint32_t(__thiscall*)(const void*)>(0x4BCA50)(w) : 0;
             uint8_t pf = 0;
             if (!w[0x61C] && Field<uint32_t>(w, 0x1FE4) && s <= 7)
-                pf = x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, bool(void*)>>(0x4B5510)(Field<void*>(w, 0x18CC + 4 * s)) ? 1 : 0;
+                pf = reinterpret_cast<bool(__thiscall*)(void*)>(0x4B5510)(Field<void*>(w, 0x18CC + 4 * s)) ? 1 : 0;
             const uint8_t core = coord_party_gate(w[0x61C], mode, s, Field<uint32_t>(w, 0x1FE4), pf, &called);
             if (core != (game ? 1 : 0)) {
                 const long k = InterlockedIncrement(&g_gateDiff);
@@ -240,12 +265,12 @@ int EngageReplace(uint8_t* g, const float* pos, bool pc53, uint32_t* effects, DW
         const float r = Field<float>(t, 0x1F0);
         const float* lead = reinterpret_cast<const float*>(0xF87574);
         if (members) {
-            if (u[0xC8] == 0) x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, void(void*)>>(0x414DB0)(u);
+            if (u[0xC8] == 0) reinterpret_cast<void(__thiscall*)(void*)>(0x414DB0)(u);
             lead = reinterpret_cast<const float*>(u + 0xFC);
         }
         if (::ai64::EngNear(lead, pos, r, pc53)) return 0;   // fcompi r2, d2; ja (r*r > dx*dx + dz*dz)
         const int flag = side == 0;
-        const float* p = x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, const float*(void*)>>(0xA10C20)(g);
+        const float* p = reinterpret_cast<const float*(__thiscall*)(void*)>(0xA10C20)(g);
         float mid[3];
         ::ai64::EngMid(pos, p, pc53, mid);      // X87f((pos + p) * 0.5) per component
         return BalancePositive(mid, flag) ? 1 : 0;
@@ -293,14 +318,14 @@ bool ReadAttack(uint8_t* g, uint8_t* target, CoordAttackIo& io, void** order) {
         io.hasOrder = *order != nullptr;
         if (!io.hasMembers) return true;
         if (!Ptr(*order)) return false;                  // the original would call through a null order
-        io.curKind6 = x32::fn_cast<KindFn>(x32::vtab(*order)[2])(*order, 6) ? 1 : 0;
+        io.curKind6 = reinterpret_cast<KindFn>((*reinterpret_cast<void***>(*order))[2])(*order, 6) ? 1 : 0;
         io.curSameTarget = Field<uint8_t*>(*order, 0x1C) == target;
         const uint8_t* head = Field<uint8_t*>(g, 0x5640);
         const uint8_t* node = Ptr(head) ? Field<uint8_t*>(head, 0) : nullptr;
         if (!Ptr(node) || node == head) return false;
         void* u = Field<void*>(node, 8);
         if (!Ptr(u)) return false;
-        io.firstKind6 = x32::fn_cast<KindFn>(x32::vtab(u)[0x5C / 4])(u, 6) ? 1 : 0;
+        io.firstKind6 = reinterpret_cast<KindFn>((*reinterpret_cast<void***>(u))[0x5C / 4])(u, 6) ? 1 : 0;
         return true;
     } __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
 }
@@ -338,7 +363,7 @@ void AttackShadow(uint8_t* g, uint8_t* target, float thr, bool check) {
 }
 
 // replace of 0xA2CBD0 (thiscall group, target, float thr; RET 8). Returns false when the exe must run (nothing done).
-using VKind = x32::GuestFn<x32::CC_THISCALL, uint8_t(void*, int)>;
+using VKind = uint8_t(__thiscall*)(void*, int);
 bool AttackReplace(uint8_t* g, uint8_t* target, float thr, uint32_t* effects, DWORD* code) {
     *effects = 0;
     __try {
@@ -350,22 +375,22 @@ bool AttackReplace(uint8_t* g, uint8_t* target, float thr, uint32_t* effects, DW
             if (Field<uint8_t*>(head, 0) == head) return false;   // _invalid_parameter_noinfo in the exe
         }
         ++*effects;
-        const uint8_t k6 = x32::fn_cast<VKind>(x32::vtab(order)[2])(order, 6);
+        const uint8_t k6 = reinterpret_cast<VKind>((*reinterpret_cast<void***>(order))[2])(order, 6);
         if (k6 && Field<uint8_t*>(Field<uint8_t*>(g, 0x564C), 0x1C) == target) return true;
         uint8_t* head = Field<uint8_t*>(g, 0x5640);
         uint8_t* node = Field<uint8_t*>(head, 0);
-        if (node == head) x32::fn_cast<x32::GuestFn<x32::CC_CDECL, void()>>(0xBF6713)();
+        if (node == head) reinterpret_cast<void(__cdecl*)()>(0xBF6713)();
         void* u = Field<void*>(node, 8);
         bool cautious = false;
-        if (!x32::fn_cast<VKind>(x32::vtab(u)[0x5C / 4])(u, 6)) {
-            const float* p = x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, const float*(void*)>>(0xA10C20)(target);
+        if (!reinterpret_cast<VKind>((*reinterpret_cast<void***>(u))[0x5C / 4])(u, 6)) {
+            const float* p = reinterpret_cast<const float*(__thiscall*)(void*)>(0xA10C20)(target);
             if (EngageHook(g, nullptr, p)) cautious = RollAbove(&thr);   // the exe's call 0xA2CC48 goes to the engage hook too
         }
-        void* mem = x32::fn_cast<x32::GuestFn<x32::CC_CDECL, void*(uint32_t)>>(0xBF681B)(cautious ? 0x2Cu : 0x20u);
+        void* mem = reinterpret_cast<void*(__cdecl*)(uint32_t)>(0xBF681B)(cautious ? 0x2Cu : 0x20u);
         void* neu = nullptr;
-        if (mem) neu = x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, void*(void*, void*, void*)>>(cautious ? 0xA109B0 : 0xA10890)(mem, g, target);
+        if (mem) neu = reinterpret_cast<void*(__thiscall*)(void*, void*, void*)>(cautious ? int(::game::exe::fn::ai::BSP_AiCommand_CautiousAttack_Construct) : int(::game::exe::fn::ai::BSP_AiCommand_MoveToAttack_Construct))(mem, g, target);
         void* old = Field<void*>(g, 0x564C);
-        if (old) x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, void(void*, int)>>(x32::vtab(old)[0])(old, 1);
+        if (old) reinterpret_cast<void(__thiscall*)(void*, int)>((*reinterpret_cast<void***>(old))[0])(old, 1);
         Field<void*>(g, 0x564C) = neu;
         return true;
     } __except (RFilter(*code = GetExceptionCode())) {
@@ -389,15 +414,15 @@ void __fastcall AttackHook(uint8_t* g, void*, uint8_t* target, float thr) {
 // party gate 0x9FFE50 (thiscall slot) -> AL. No float, no state: the check calls both and compares.
 int GateReplace(uint32_t slot, DWORD* code) {
     __try {
-        uint8_t* w = *reinterpret_cast<const x32::P4*>(0xE188A8);
+        uint8_t* w = *reinterpret_cast<uint8_t**>(0xE188A8);
         if (w[0x61C]) {
-            const uint32_t mode = x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, uint32_t(void*)>>(0x4BCA50)(w);
+            const uint32_t mode = reinterpret_cast<uint32_t(__thiscall*)(void*)>(0x4BCA50)(w);
             if (mode > 3) return 1;
             return (slot == 0 || slot == 4) ? 1 : 0;
         }
         if (Field<uint32_t>(w, 0x1FE4) == 0) return slot != 0;
         if (slot > 7) return 0;
-        return x32::fn_cast<x32::GuestFn<x32::CC_THISCALL, bool(void*)>>(0x4B5510)(Field<void*>(w, 0x18CC + 4 * slot)) ? 1 : 0;
+        return reinterpret_cast<bool(__thiscall*)(void*)>(0x4B5510)(Field<void*>(w, 0x18CC + 4 * slot)) ? 1 : 0;
     } __except (RFilter(*code = GetExceptionCode())) {
         return -1;
     }
@@ -428,7 +453,19 @@ void __fastcall TickHook(void* node, void*, float dt) {
     Summary();
 }
 
-bool Retarget(uintptr_t, uintptr_t expect, const void* hook) { HookJmp("coord", expect, nullptr, 0, hook); return true; }
+bool Retarget(uintptr_t site, uintptr_t expect, const void* hook) {
+    auto* c = reinterpret_cast<uint8_t*>(site);
+    int32_t rel;
+    memcpy(&rel, c + 1, 4);
+    if (c[0] != 0xE8 || site + 5 + rel != expect) { Log("coord: %08X is not call %08X - not hooked", site, expect); return false; }
+    DWORD old;
+    if (!VirtualProtect(c, 5, PAGE_EXECUTE_READWRITE, &old)) return false;
+    const int32_t nrel = static_cast<int32_t>(reinterpret_cast<uintptr_t>(hook) - (site + 5));
+    memcpy(c + 1, &nrel, 4);
+    VirtualProtect(c, 5, old, &old);
+    FlushInstructionCache(GetCurrentProcess(), c, 5);
+    return true;
+}
 }  // namespace
 
 void Install() {
@@ -436,32 +473,32 @@ void Install() {
     g_checkEvery = IniInt("coord", "check_every", 64);
     if (g_checkEvery < 0) g_checkEvery = 0;
     int n = 0;
-
-
+    n += Retarget(0xA2CAED, 0xA01230, reinterpret_cast<const void*>(&BalanceHook));
+    n += Retarget(0xA2CC56, 0xBD2F40, reinterpret_cast<const void*>(&RollHook));
     static const uintptr_t kEngSites[] = {0xA2CC48, 0xA2CD39}, kAttSites[] = {0xA1A74E, 0xA1CEEF, 0xA261BA, 0xA2649C};
-    for (uintptr_t s : kEngSites) n += Retarget(s, 0xA2C9F0, reinterpret_cast<const void*>(&EngageHook));
-    for (uintptr_t s : kAttSites) n += Retarget(s, 0xA2CBD0, reinterpret_cast<const void*>(&AttackHook));
+    for (uintptr_t s : kEngSites) n += Retarget(s, int(::game::exe::fn::aiGroup::shouldRouteCautiously), reinterpret_cast<const void*>(&EngageHook));
+    for (uintptr_t s : kAttSites) n += Retarget(s, int(::game::exe::fn::aiGroup::orderAttackOnGroup), reinterpret_cast<const void*>(&AttackHook));
     auto* slot = reinterpret_cast<uintptr_t*>(kSlotTick);
     bool tick = false;
-    if (false) {
-        g_tickOrig = x32::fn_cast<TickFn>(*slot);
+    if (*slot == kTick) {
+        g_tickOrig = reinterpret_cast<TickFn>(*slot);
         DWORD old;
-        if (x32::port_protect(__FILE__, __LINE__, slot, 4, PAGE_READWRITE, &old)) {
+        if (VirtualProtect(slot, 4, PAGE_READWRITE, &old)) {
             *slot = reinterpret_cast<uintptr_t>(&TickHook);
-            x32::port_protect(__FILE__, __LINE__, slot, 4, old, &old);
+            VirtualProtect(slot, 4, old, &old);
             tick = true;
         }
     }
     int ng = 0;
     if (g_replace) {
         static const uintptr_t kGateSites[] = {0xA18361, 0xA2E124, 0xA3155E, 0xA32A63};
-        for (uintptr_t s : kGateSites) ng += Retarget(s, 0x9FFE50, reinterpret_cast<const void*>(&GateHook));
+        for (uintptr_t s : kGateSites) ng += Retarget(s, int(::game::exe::fn::ai::isPartyAiEnabled), reinterpret_cast<const void*>(&GateHook));
     }
     g_sumAt = GetTickCount();
     ultra::AddFlush(&Summary);
     ultra::CompRegister("coord", g_replace ? "replace" : "shadow", &Comp);
     Log("coord: AI coordinator shadow: %d/8 call sites hooked, tick %s (core coord_core)", n, tick ? "hooked" : "OFF");
     if (g_replace)
-        Log("coord: AI coordinator replace on (engage, attack order, party gate %d/4 sites), check_every %ld (untested)", ng, g_checkEvery);
+        Log("coord: AI coordinator replace on (engage, attack order, party gate %d/4 sites), check_every %ld (CHUA THU)", ng, g_checkEvery);
 }
 }  // namespace ultra::coord

@@ -8,12 +8,12 @@
 
 namespace wgeo {
 
-constexpr u32 kTrStrResize = 0x41DD40;   // BSP_NativeString_Resize thiscall(len, keep) ret 8; NativeString = {u32 len, char* data}
-constexpr u32 kTrStrAssignC = 0x41E870;  // BSP_NativeString_Assign thiscall(const char*) ret 4
-constexpr u32 kTrStricmp = 0xBF7FBF;     // __stricmp (cdecl)
-constexpr u32 kTrMatForEffect = 0x535320;   // BSP_Material_CreateForEffectName thiscall(NativeString*) ret 0 -> material
-constexpr u32 kTrSetTexSlot = 0xB189F0;     // BSP_Material_SetTextureSlot thiscall(slot, tex) ret 8
-constexpr u32 kTrDevice = 0xF8D394;         // [device] (vt+5C CreateVertexStream, vt+64 LoadTexture)
+constexpr u32 kTrStrResize = ::game::exe::fn::other::BSP_NativeString_Resize;   // BSP_NativeString_Resize thiscall(len, keep) ret 8; NativeString = {u32 len, char* data}
+constexpr u32 kTrStrAssignC = ::game::exe::fn::other::BSP_NativeString_Assign;  // BSP_NativeString_Assign thiscall(const char*) ret 4
+constexpr u32 kTrStricmp = ::game::exe::fn::other::stricmp;     // __stricmp (cdecl)
+constexpr u32 kTrMatForEffect = ::game::exe::fn::menu::createMaterial;   // BSP_Material_CreateForEffectName thiscall(NativeString*) ret 0 -> material
+constexpr u32 kTrSetTexSlot = ::game::exe::fn::material::setTextureSlot;     // BSP_Material_SetTextureSlot thiscall(slot, tex) ret 8
+constexpr u32 kTrDevice = ::game::exe::var::mission::renderer;         // [device] (vt+5C CreateVertexStream, vt+64 LoadTexture)
 
 // dst = src (NativeString copy, inlined in the exe): skipped when dst == src; Resize(src.len, 1) then memcpy(dst.data,
 // src.data, dst.len) only if src.len != 0 (no NUL copied).
@@ -52,12 +52,12 @@ u32 treegroup_construct_ae5160(E& e, u32 s, u32 name) {
     e.w32(s + 0x38, 0);
     e.w32(s + 0x3C, 0);
     tr_nstr_assign(e, s + 0x38, name);
-    const u32 rm = call_i(e, 0x4C1400, 0, {});                      // ResourceManager_GetSingleton
-    const u32 fac = call_i(e, 0xB80D70, rm, {name});                // LoadDefaultFactory
+    const u32 rm = call_i(e, ::game::exe::fn::effects::resources, 0, {});                      // ResourceManager_GetSingleton
+    const u32 fac = call_i(e, ::game::exe::fn::effects::loadDefaultResource, rm, {name});                // LoadDefaultFactory
     e.w32(s, fac);
     const u32 r = call_i(e, vfn(e, fac, 8), fac, {0, 0x3F800000u}); // fld1 / fstp -> 1.0f
     e.w32(s + 4, r);
-    call_v(e, 0xAE2CB0, s, {e.r32(r + 0xC)});                       // GeneratedModelFinder_Visit
+    call_v(e, ::game::exe::fn::models::BSP_GeneratedModelFinder_Visit, s, {e.r32(r + 0xC)});                       // GeneratedModelFinder_Visit
     auto geom = [&]() { return e.r32(e.r32(s + 8) + 0x180); };
     auto elem = [&](u32 i) { return e.r32(e.r32(geom() + 0x54) + 4 * i); };
     if (e.r32(geom() + 0x50) != 0) {
@@ -78,13 +78,13 @@ u32 treegroup_construct_ae5160(E& e, u32 s, u32 name) {
         e.w32(s + 0xC, e.r32(s + 0xC) + e.r32(elem(i) + 0x10));
         e.w32(s + 0x10, e.r32(s + 0x10) + e.r32(elem(i) + 0x18));
     }
-    call_v(e, 0xB732D0, geom(), {});                                // ComputeBounds
+    call_v(e, ::game::exe::fn::other::BSP_TreeGroupType_ComputeBounds_Provisional, geom(), {});                                // ComputeBounds
     const u32 b = geom() + 0x98;
     const float lo = x87copy_f(e.r32(b + 4)), hi = x87copy_f(e.r32(b + 0x10));
     e.wf(s + 0x14, st(rnd3((double)hi - (double)lo)));
     e.w32(s + 0x40, call_i(e, kTrMatForEffect, s + 0x28, {}));
     u32 src = e.r32(s + 0x34);
-    if (src == 0) src = 0xF8C260;
+    if (src == 0) src = ::game::exe::var::data::data_F8C260;
     const u32 m = e.local_mark();
     const u32 L = e.local(8);
     e.w32(L, 0);
@@ -126,8 +126,8 @@ template <class E> inline u32 tr_nstr_cmp(E& e, u32 a, u32 b) {
 // (4CE780 ret 4), head->prev = node, node->prev->next = node. list = record + 8 (head at list + 4).
 template <class E> inline void tr_alias_push_back(E& e, u32 list, u32 str) {
     const u32 head = e.r32(list + 4);
-    const u32 node = call_i(e, 0x4CE6F0, list, {head, e.r32(head + 4), str});
-    call_v(e, 0x4CE780, list, {1});
+    const u32 node = call_i(e, ::game::exe::fn::render::BSP_NativeRenderResourceAliasNode_AllocateCopy, list, {head, e.r32(head + 4), str});
+    call_v(e, ::game::exe::fn::other::BSP_NativeAliasList_GrowCount, list, {1});
     e.w32(head + 4, node);
     e.w32(e.r32(node + 4), node);
 }
@@ -138,13 +138,13 @@ template <class E> inline bool tr_nstr_node_eq(E& e, u32 nm, u32 str) {
 }
 template <class E>
 u32 rescache_find_or_load_b1a4f0(E& e, u32 s, u32 name, u32 arg, u32 addref, u32 create) {
-    call_v(e, 0xBECCD0, e.r32(0x109CF04), {});                      // Win32Platform_PumpLoadMessages
+    call_v(e, ::game::exe::fn::effects::pumpMessages, e.r32(::game::exe::var::application), {});                      // Win32Platform_PumpLoadMessages
     const u32 m = e.local_mark();
     const u32 N = e.local(8), R = e.local(8), T = e.local(8), rec = e.local(0x2C), D = e.local(0x14);
     e.w32(N, 0);
     e.w32(N + 4, 0);
     tr_nstr_assign(e, N, name);
-    call_v(e, 0xBEE690, N, {});                                     // Path_NormalizeResourceName
+    call_v(e, ::game::exe::fn::effects::normalizePath, N, {});                                     // Path_NormalizeResourceName
     u32 found = 0;
     {
         const u32 beg = e.r32(s + 4), end = e.r32(s + 8) * 0x2C + beg;
@@ -176,7 +176,7 @@ u32 rescache_find_or_load_b1a4f0(E& e, u32 s, u32 name, u32 arg, u32 addref, u32
         const u32 ts = call_i(e, vfn(e, s, 4), s, {T, N, arg});
         tr_nstr_assign(e, R, ts);
         tr_nstr_free(e, T);
-        call_v(e, 0xBEE690, R, {});
+        call_v(e, ::game::exe::fn::effects::normalizePath, R, {});
         if (tr_nstr_cmp(e, R, N) != 0) {
             const u32 beg = e.r32(s + 4), end = e.r32(s + 8) * 0x2C + beg;
             for (u32 b = beg; b != end; b += 0x2C) {
@@ -202,19 +202,19 @@ u32 rescache_find_or_load_b1a4f0(E& e, u32 s, u32 name, u32 arg, u32 addref, u32
         const u32 res = call_i(e, vfn(e, s, 8), s, {R, arg});
         e.w32(rec, 0);
         e.w32(rec + 4, 0);
-        e.w32(rec + 0xC, call_i(e, 0x4C3020, rec + 8, {}));         // PooledStringList_AllocateSentinel
+        e.w32(rec + 0xC, call_i(e, ::game::exe::fn::other::BSP_PooledStringList_AllocateSentinel, rec + 8, {}));         // PooledStringList_AllocateSentinel
         e.w32(rec + 0x10, 0);
         for (u32 k = 0x24; k >= 0x14; k -= 4) e.w32(rec + k, 0);
         call_v(e, kTrStrResize, rec, {e.r32(R), 1});
         if (e.r32(R) != 0) call_v(e, kMemcpy, 0, {e.r32(rec + 4), e.r32(R + 4), e.r32(rec)});
         tr_alias_push_back(e, rec + 8, R);
-        const u32 dt = call_i(e, 0xBDD340, e.r32(0x109CEEC), {D, R});   // VFS_GetFileDate(out, name) -> out
+        const u32 dt = call_i(e, ::game::exe::fn::effects::fileDate, e.r32(::game::exe::var::mission::fileSystem), {D, R});   // VFS_GetFileDate(out, name) -> out
         for (u32 k = 0; k < 0x14; k += 4) e.w32(rec + 0x14 + k, e.r32(dt + k));
         if (tr_nstr_cmp(e, N, R) != 0) tr_alias_push_back(e, rec + 8, N);
         e.w32(rec + 0x28, res);
-        call_v(e, 0xB1A3C0, s + 4, {rec});                           // NativeResourceRecordVector_Append
+        call_v(e, ::game::exe::fn::scene::NativeResourceRecordVector_Append, s + 4, {rec});                           // NativeResourceRecordVector_Append
         result = ((addref & 0xFF) && res) ? call_i(e, vfn(e, s, 0xC), s, {res}) : res;
-        call_v(e, 0x4D45A0, rec, {});                                // StringAliasRecord_Destroy
+        call_v(e, ::game::exe::fn::other::BSP_StringAliasRecord_Destroy, rec, {});                                // StringAliasRecord_Destroy
     }
     tr_nstr_free(e, R);
     tr_nstr_free(e, N);
@@ -237,7 +237,7 @@ u32 rescache_find_or_load_b1a4f0(E& e, u32 s, u32 name, u32 arg, u32 addref, u32
 // The exe's eax at return is whatever LeaveCriticalSection left (or 0): the hook entry is void.
 template <class E>
 void trace_attach_geometry_af3440(E& e, u32 s, u32 src, u32 a1) {
-    const u32 cs = e.r32(0xF8C284);
+    const u32 cs = e.r32(::game::exe::var::data::data_F8C284);
     if (cs) {
         iat_call1(e, kIatEnterCS, cs);
         e.w32(cs + 0x18, e.r32(cs + 0x18) + 1);
@@ -249,39 +249,39 @@ void trace_attach_geometry_af3440(E& e, u32 s, u32 src, u32 a1) {
     e.w32(s + 0x188, p);
     e.w32(s + 0x190, 0);
     e.w32(s + 0x18C, 0);
-    const u32 ms = call_i(e, 0xB73B60, 0xBC, {});                   // MeshObject_AllocationContextEntry
-    const u32 mesh = ms ? call_i(e, 0xB73D70, ms, {}) : 0;          // MeshObject_Construct
-    call_v(e, 0xB75170, s, {0, mesh, 0xBF800000u, 0xBF800000u});    // SetGeometry(0, mesh, -1, -1)
+    const u32 ms = call_i(e, ::game::exe::fn::menu::allocateMesh, 0xBC, {});                   // MeshObject_AllocationContextEntry
+    const u32 mesh = ms ? call_i(e, ::game::exe::fn::menu::constructMesh, ms, {}) : 0;          // MeshObject_Construct
+    call_v(e, ::game::exe::fn::menu::setMesh, s, {0, mesh, ::game::exe::floatBits(-1.0f), ::game::exe::floatBits(-1.0f)});    // SetGeometry(0, mesh, -1, -1)
     const u32 dev = e.r32(kTrDevice);
     const u32 vs = call_i(e, vfn(e, dev, 0x5C), dev, {2 * e.r32(src + 0x20) + 2, 0x1000, e.r32(src + 0x40)});
-    call_v(e, 0xB73BB0, mesh, {0, vs});                              // Geometry_SetVertexStream
+    call_v(e, ::game::exe::fn::menu::setCorners, mesh, {0, vs});                              // Geometry_SetVertexStream
     release_rc(e, vs);
-    const u32 ds = call_i(e, 0x533FA0, 0, {});                      // DrawSection_Create
+    const u32 ds = call_i(e, ::game::exe::fn::menu::createSection, 0, {});                      // DrawSection_Create
     const u32 m = e.local_mark();
     const u32 L = e.local(8), P = e.local(8);
-    call_v(e, kTrStrAssignC, L, {0xD5D934});                           // "traceline.mshd"
+    call_v(e, kTrStrAssignC, L, {::game::exe::var::text::traceline_mshd});                           // "traceline.mshd"
     const u32 mat = call_i(e, kTrMatForEffect, L, {});
     tr_nstr_free(e, L);
     e.w32(P, 0);
     e.w32(P + 4, 0);
     call_v(e, kTrStrResize, P, {8, 1});
-    if (e.r32(P + 4)) call_v(e, kMemcpy, 0, {e.r32(P + 4), 0xD5D928, e.r32(P) + 1});   // "AnimFrac"
-    call_v(e, 0xB18B20, mat, {P, s + 0x1AC});                        // Material_RegisterFloatParameter
+    if (e.r32(P + 4)) call_v(e, kMemcpy, 0, {e.r32(P + 4), ::game::exe::var::text::AnimFrac, e.r32(P) + 1});   // "AnimFrac"
+    call_v(e, ::game::exe::fn::effects::numberOfMaterial, mat, {P, s + 0x1AC});                        // Material_RegisterFloatParameter
     tr_nstr_free(e, P);
     call_v(e, kTrSetTexSlot, mat, {0, e.r32(e.r32(e.r32(src + 0x4C)) + 8)});
-    call_v(e, 0xB864C0, ds, {mat});                                  // DrawSection_SetMaterial
+    call_v(e, ::game::exe::fn::section::setMaterial, ds, {mat});                                  // DrawSection_SetMaterial
     release_rc(e, mat);
     e.w32(ds + 8, 5);
     e.w32(ds + 0xC, 0);
     e.w32(ds + 0x14, 0);
     e.w32(ds + 0x10, 0);
     e.w32(ds + 0x18, 0);
-    call_v(e, 0xB85B80, ds, {e.r32(mesh + 0x64)});                   // AppendVertexStream(GetVertexStream(0))
-    call_v(e, 0xB86650, ds, {e.r32(src + 0x44)});                    // SetVertexLayout
-    call_v(e, 0xB73C60, mesh, {ds});                                 // Geometry_AppendDrawSection
+    call_v(e, ::game::exe::fn::render::addStream, ds, {e.r32(mesh + 0x64)});                   // AppendVertexStream(GetVertexStream(0))
+    call_v(e, ::game::exe::fn::render::setLayout, ds, {e.r32(src + 0x44)});                    // SetVertexLayout
+    call_v(e, ::game::exe::fn::menu::appendSection, mesh, {ds});                                 // Geometry_AppendDrawSection
     release_rc(e, ds);
     release_rc(e, mesh);
-    call_v(e, 0xB6D890, s, {a1});                                    // Node_PropagateRootRegistration
+    call_v(e, ::game::exe::fn::ship::initModel, s, {a1});                                    // Node_PropagateRootRegistration
     if (cs) {
         e.w32(cs + 0x18, e.r32(cs + 0x18) - 1);
         iat_call1(e, kIatLeaveCS, cs);

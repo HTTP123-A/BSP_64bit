@@ -29,14 +29,14 @@
 
 namespace ultra::shipdrive {
 namespace {
-
-constexpr uintptr_t kDrive = 0x9F3F80;
+static_assert(sizeof(void*) == 4, "32-bit DLL only");
+constexpr uintptr_t kDrive = ::game::exe::fn::ships::BSP_ShipAi_DriveOrderRing;
 const uint8_t kOrig[7] = {0x83, 0xEC, 0x24, 0x0F, 0x57, 0xC9, 0x56};   // sub esp,24h ; xorps xmm1,xmm1 ; push esi
-constexpr uintptr_t kShipGlobalsFn = 0x424C40, kHullHeading = 0x6DFD60;
+constexpr uintptr_t kShipGlobalsFn = ::game::exe::fn::settings::get, kHullHeading = ::game::exe::fn::shared::UnitInstance_GetHullHeading;
 constexpr uint32_t kBlkSpan = 0xA90, kUnitLo = 0x800, kUnitHi = 0x1040;
 
-using DriveFn = x32::GuestFn<x32::CC_THISCALL, void(uint8_t*, float)>;
-using GlobalsFn = x32::GuestFn<x32::CC_CDECL, uint8_t*()>;
+using DriveFn = void(__thiscall*)(uint8_t*, float);
+using GlobalsFn = uint8_t*(__cdecl*)();
 DriveFn g_tramp;
 bool g_replace;
 int g_checkEvery = 64;
@@ -48,17 +48,17 @@ LARGE_INTEGER g_freq;
 uint8_t* UnitOf(uint8_t* blk) {
     uint8_t* u = Field<uint8_t*>(blk, 0x3FC);
     if (!Ptr(u)) return nullptr;
-    const x32::P4* vt = x32::vtab(u);
-    if (!Ptr(vt) || vt[0x50 / 4].v != kHullHeading) return nullptr;
+    void** vt = *reinterpret_cast<void***>(u);
+    if (!Ptr(vt) || reinterpret_cast<uintptr_t>(vt[0x50 / 4]) != kHullHeading) return nullptr;
     const int idx = Field<int>(u, 0x97C);
     if (idx < 0 || 0x838u + 32u * uint32_t(idx) + 8u > kUnitHi) return nullptr;
     return u;
 }
 uint32_t A(const void* p) { return uint32_t(reinterpret_cast<uintptr_t>(p)); }
-uint32_t Globals() { return A(x32::fn_cast<GlobalsFn>(kShipGlobalsFn)()); }
+uint32_t Globals() { return A(reinterpret_cast<GlobalsFn>(kShipGlobalsFn)()); }
 int PcMode() {   // 0 = PC24, 1 = PC53, -1 = khac
     unsigned short cw;
-    cw = x32::asm_cw();
+    __asm { fnstcw cw }
     const unsigned pc = cw & 0x0300u;
     return pc == 0 ? 0 : pc == 0x0200u ? 1 : -1;
 }
@@ -170,7 +170,7 @@ void Install() {
     const int32_t rel = int32_t((kDrive + sizeof kOrig) - (uintptr_t(t) + sizeof kOrig + 5));
     memcpy(t + sizeof kOrig + 1, &rel, 4);
     FlushInstructionCache(GetCurrentProcess(), t, 32);
-    g_tramp = x32::fn_cast<DriveFn>(x32::core_va(static_cast<x32::u32>(kDrive)));
+    g_tramp = reinterpret_cast<DriveFn>(t);
     if (HookJmp("shipdrive", kDrive, kOrig, sizeof kOrig, reinterpret_cast<const void*>(&DriveHook))) {
     RegisterCalls(nullptr, kDrive, "shipdrive", nullptr, [](unsigned long long& n) -> bool {
         n = static_cast<unsigned long long>(static_cast<unsigned long>(g_calls))

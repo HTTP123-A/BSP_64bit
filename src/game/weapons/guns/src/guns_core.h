@@ -13,20 +13,20 @@ constexpr float kNegPi = -3.1415927410125732f;     // [0xCE3D18]
 constexpr float kPi = 3.1415927410125732f;         // [0xCE3D28]
 constexpr float kAimEps = 0.0001745329354889691f;  // [0xCFAA48] 0.01 do
 constexpr float kAimSlowArc = 0.1745329350233078f; // [0xCE3990] 10 do
-constexpr u32 kGunFireMsgVtbl = 0x00CF9628;
-constexpr u32 kMsgBaseVtbl = 0x00D02C68;
-constexpr u32 kGameGlobal = 0x00E188A8;
+constexpr u32 kGunFireMsgVtbl = ::game::exe::vtable::FireOnceMessage;
+constexpr u32 kMsgBaseVtbl = ::game::exe::var::rdata::rdata_D02C68;
+constexpr u32 kGameGlobal = ::game::exe::var::theGame;
 
 // Ham exe chua port (goi qua e.call)
-constexpr u32 X_SetBarrelReloadTimer = 0x0072CF00;  // thiscall(owner, barrel, t, 0)
-constexpr u32 X_SessionSend = 0x0077C2A0;           // thiscall(owner, &msg, 1, 0)
-constexpr u32 X_GunBaseTick = 0x0072B2D0;           // thiscall(gun, dt)
-constexpr u32 X_TurningGunPostTick = 0x00859550;    // thiscall(gun)
-constexpr u32 X_NodeWorldMatrix = 0x00B6DB60;       // thiscall(node) -> mat*
-constexpr u32 X_InvalidParam = 0x00BF6713;          // _invalid_parameter_noinfo (vector[] ngoai bien)
-constexpr u32 X_PtrArrayResize = 0x005471B0;        // thiscall(vec, n)
-constexpr u32 X_ArcRoutedStepDeltas = 0x007F6530;   // thiscall(arc, curY, curP, tgtY, tgtP, &dY, &dP)
-constexpr u32 X_FindTraverseWindow = 0x007F6840;    // thiscall(arc, y, p) -> eax
+constexpr u32 X_SetBarrelReloadTimer = ::game::exe::fn::gun::setReload;  // thiscall(owner, barrel, t, 0)
+constexpr u32 X_SessionSend = ::game::exe::fn::message::sendToHost;           // thiscall(owner, &msg, 1, 0)
+constexpr u32 X_GunBaseTick = ::game::exe::fn::gun::updateRecoil;           // thiscall(gun, dt)
+constexpr u32 X_TurningGunPostTick = ::game::exe::fn::turningGun::turnModel;    // thiscall(gun)
+constexpr u32 X_NodeWorldMatrix = ::game::exe::fn::ship::movePeriscope;       // thiscall(node) -> mat*
+constexpr u32 X_InvalidParam = ::game::exe::fn::crt::invalidParameter;          // _invalid_parameter_noinfo (vector[] ngoai bien)
+constexpr u32 X_PtrArrayResize = ::game::exe::fn::mountArray::resize;        // thiscall(vec, n)
+constexpr u32 X_ArcRoutedStepDeltas = ::game::exe::fn::scene::GunPlatform_ArcRoutedStepDeltas;   // thiscall(arc, curY, curP, tgtY, tgtP, &dY, &dP)
+constexpr u32 X_FindTraverseWindow = ::game::exe::fn::weapons::BSP_GunPlatform_FindTraverseWindow;    // thiscall(arc, y, p) -> eax
 
 // ------------------------------------------------------------------ la thuan (da port)
 // 0x419010 BSP_Math_InterpClamped (stdcall RET 14h): ban cua harness vat ly (0 lech 50k mau)

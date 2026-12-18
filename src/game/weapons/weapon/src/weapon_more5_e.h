@@ -8,56 +8,56 @@
 namespace weapon { namespace w5e {
 
 enum : u32 {
-    X_GAME_TUNING = 0x42E740,              // () -> eax (ecx bo qua)
-    X_UNIT_LARGEST_AA_RANGE = 0x7B5BE0,    // thiscall(unit) -> st0
-    X_GOAWAY_REPLAN_BANK = 0x7B5AF0,       // thiscall(state)
-    X_GOAWAY_REPLAN_PITCH = 0x7B59D0,      // thiscall(state)
-    X_COND_POINT_DISTANCE_CTOR = 0x7B5E20, // thiscall(cond, ent, V3*, float), ret 0Ch -> eax
-    X_COND_BASE_CTOR = 0x7B5C70,           // thiscall(cond, ent), ret 4
-    X_COND_POINT_OFF_NOSE_CTOR = 0x7B5D30, // thiscall(cond, ent, V3 theo gia tri), ret 10h -> eax
-    X_BOTTASK_MAKE_FLIKFLAK = 0x9BC0A0,    // fastcall(ecx = pilot, edx = cond) -> eax
-    X_BOTTASK_MAKE_TIGHT_TURN = 0x9BC030,  // fastcall(ecx = pilot, edx = cond, flag), ret 4 -> eax
-    X_PILOT_PREPEND_TASK = 0x999F50,       // thiscall(pilot, task), ret 4
-    X_BOTTASK_COMMANDED_HEADING = 0x9A1A20,// thiscall(cmd) -> st0
-    X_BOT_SET_DIR_HEADING_PITCH = 0x9FABE0,// thiscall(bot, heading, pitch), ret 8
-    X_PILOTCMD_PITCH_TARGET = 0x99B630,    // thiscall(cmd) -> st0
-    X_BOT_NEARFIELD_PROBE = 0x7F0280,      // thiscall(x, ent, V3*, out*, out*, V3*, 0), ret 18h
-    X_PILOT_CMD_CRUISE_ALT = 0x9FBA50,     // thiscall(state+4, f, f, f, f), ret 10h
-    X_PILOT_CMD_PITCH_TO_POINT = 0x9F9ED0, // thiscall(state+4, f, f), ret 8
-    X_GUNBOT_INTERCEPT_SOLUTION = 0x901C20,// fastcall(ecx = P*, edx = tgt, f spd, V3* vel, V3* out, float* dist), ret 10h
-    X_SHIPCLASS_RUDDER_DEN = 0x82E890,     // (f), ret 4 -> st0 (ecx khong dung)
-    X_GUNBOT_DIR_TO_ANGLES = 0x8FDAF0,     // fastcall(ecx = W*, edx = N*, Minv, out*), ret 8
-    X_GUNBOT_DEBOUNCED_TRIGGER = 0x8FEF40, // thiscall(bot, flag, f dt), ret 8
-    X_AAFLAK_ROLL_ERROR = 0x8FDBE0,        // thiscall(bot)
-    X_GUNBOT_READ_BASE = 0x8FE660,         // thiscall(bot, reader), ret 4
-    X_GUNBOT_WRITE_BASE = 0x8FE6D0,        // thiscall(bot, writer), ret 4
-    X_UNIT_FIND_GUN_TARGET = 0x7B96F0,     // thiscall(unit, 7 dword), ret 1Ch -> eax
-    X_UNIT_ALIVE_VISIBLE = 0x43F080,       // thiscall(u) -> al
-    X_UNIT_MIN_K21_SPEED = 0x7C2610,       // thiscall(unit) -> st0
-    X_BOTTASKGUN_AIM_WANDER = 0x9FA7E0,    // thiscall(t+4, f dt), ret 4
-    X_BOTTASKGUN_SET_STICKS = 0x9F9FC0,    // fn 214 - goi qua exe
-    X_UNIT_GUN_FIRE_BLOCKED = 0x7BA760,    // thiscall(unit) -> al
-    X_UNIT_FRIENDLY_IN_LOF = 0x7B96D0,     // thiscall(unit) -> al
-    X_PILOT_ROBOTS_ROW = 0x99C210,         // thiscall(pilot) -> eax
-    X_UNIT_IS_FORMATION_FOLLOWER = 0x7788B0,// thiscall(u) -> al
-    X_UNITGROUP_RELEASE_MEMBER = 0x77C980, // thiscall(u, x), ret 4
-    X_WD_AUTOTARGET_ENABLED = 0x9F5610,    // thiscall(o) -> al
-    X_WD_RAISE_OVERRIDE_STAGE = 0x71D9E0,  // thiscall(wd, n), ret 4 (exe: jmp duoi)
-    X_CMDTARGET_FROM_ENTITY = 0x465080,    // thiscall(ct, ent, float), ret 8 -> eax
-    X_WD_CMD_ACCEPTS_TARGET = 0x71D6D0,    // thiscall(wd, slot, ct), ret 8 -> al
-    X_AUTOTARGET_SCAN_PARTY = 0x9F5D30,    // thiscall(o+10h)
-    X_AUTOTARGET_SWITCH_ALLOWED = 0x9F52F0,// (f, f), ret 8 -> al (ecx khong dung)
-    X_WD_ACCEPTS_NEW_TARGET = 0x71DF70,    // thiscall(wd) -> al
-    X_WD_SEND_OVERRIDE_CMD = 0x71D980,     // thiscall(wd, slot, ct), ret 8
-    X_WD_SET_FIRE_TARGET = 0x835860,       // thiscall(wd, tgt, 0), ret 8
-    G_DC_TABLE = 0xE19988,                 // bang 20 byte/muc (do sau bom chim)
-    G_TURRET_ERR_TABLE = 0xE199A0,         // bang 36 byte/muc
-    G_FRAME_COUNTER = 0xF876B0,
-    G_F876B8 = 0xF876B8,                   // word chi so
-    G_E17BF2 = 0xE17BF2,                   // byte
-    G_ZERO_V3 = 0xF87574,
-    G_WD_SLOT = 0xE08F78,
-    G_WD_NO_GROUP = 0xE08F60,
+    X_GAME_TUNING = ::game::exe::fn::settings::tuning,              // () -> eax (ecx bo qua)
+    X_UNIT_LARGEST_AA_RANGE = ::game::exe::fn::weapons::BSP_Unit_LargestAaGunRange,    // thiscall(unit) -> st0
+    X_GOAWAY_REPLAN_BANK = ::game::exe::fn::weapons::BSP_BotStateRocketGoAway_ReplanBank,       // thiscall(state)
+    X_GOAWAY_REPLAN_PITCH = ::game::exe::fn::weapons::BSP_BotStateRocketGoAway_ReplanPitch,      // thiscall(state)
+    X_COND_POINT_DISTANCE_CTOR = ::game::exe::fn::other::BSP_BotCondition_PointDistance_Construct, // thiscall(cond, ent, V3*, float), ret 0Ch -> eax
+    X_COND_BASE_CTOR = ::game::exe::fn::other::BSP_BotCondition_ConstructBase,           // thiscall(cond, ent), ret 4
+    X_COND_POINT_OFF_NOSE_CTOR = ::game::exe::fn::other::BSP_BotCondition_PointOffNose_Construct, // thiscall(cond, ent, V3 theo gia tri), ret 10h -> eax
+    X_BOTTASK_MAKE_FLIKFLAK = ::game::exe::fn::weapons::BSP_BotTask_MakeFlikFlak,    // fastcall(ecx = pilot, edx = cond) -> eax
+    X_BOTTASK_MAKE_TIGHT_TURN = ::game::exe::fn::ai::BSP_BotTask_MakeTightTurn,  // fastcall(ecx = pilot, edx = cond, flag), ret 4 -> eax
+    X_PILOT_PREPEND_TASK = ::game::exe::fn::planes::BSP_PilotBot_PrependActiveTask,       // thiscall(pilot, task), ret 4
+    X_BOTTASK_COMMANDED_HEADING = ::game::exe::fn::ai::BSP_BotTask_CommandedHeading,// thiscall(cmd) -> st0
+    X_BOT_SET_DIR_HEADING_PITCH = ::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch,// thiscall(bot, heading, pitch), ret 8
+    X_PILOTCMD_PITCH_TARGET = ::game::exe::fn::planes::BSP_PilotCommand_GetPitchTargetOrLive,    // thiscall(cmd) -> st0
+    X_BOT_NEARFIELD_PROBE = ::game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe,      // thiscall(x, ent, V3*, out*, out*, V3*, 0), ret 18h
+    X_PILOT_CMD_CRUISE_ALT = ::game::exe::fn::planes::BSP_PilotBot_CommandCruiseAltitude,     // thiscall(state+4, f, f, f, f), ret 10h
+    X_PILOT_CMD_PITCH_TO_POINT = ::game::exe::fn::planes::BSP_PilotBot_CommandPitchToPoint_Provisional, // thiscall(state+4, f, f), ret 8
+    X_GUNBOT_INTERCEPT_SOLUTION = ::game::exe::fn::crew::leadTarget,// fastcall(ecx = P*, edx = tgt, f spd, V3* vel, V3* out, float* dist), ret 10h
+    X_SHIPCLASS_RUDDER_DEN = ::game::exe::fn::ships::BSP_ShipClass_ComputeRudderCurveDenominator,     // (f), ret 4 -> st0 (ecx khong dung)
+    X_GUNBOT_DIR_TO_ANGLES = ::game::exe::fn::weapons::BSP_GunBot_WorldDirectionToGunAngles,     // fastcall(ecx = W*, edx = N*, Minv, out*), ret 8
+    X_GUNBOT_DEBOUNCED_TRIGGER = ::game::exe::fn::crew::holdTrigger, // thiscall(bot, flag, f dt), ret 8
+    X_AAFLAK_ROLL_ERROR = ::game::exe::fn::crew::newError,        // thiscall(bot)
+    X_GUNBOT_READ_BASE = ::game::exe::fn::weapons::BSP_GunBot_ReadBaseProperties,         // thiscall(bot, reader), ret 4
+    X_GUNBOT_WRITE_BASE = ::game::exe::fn::weapons::BSP_GunBot_WriteBaseProperties,        // thiscall(bot, writer), ret 4
+    X_UNIT_FIND_GUN_TARGET = ::game::exe::fn::weapons::BSP_Unit_FindGunTarget,     // thiscall(unit, 7 dword), ret 1Ch -> eax
+    X_UNIT_ALIVE_VISIBLE = ::game::exe::fn::entity::isAliveAndVisible,       // thiscall(u) -> al
+    X_UNIT_MIN_K21_SPEED = ::game::exe::fn::other::BSP_Unit_MinKind21ComponentSpeed,       // thiscall(unit) -> st0
+    X_BOTTASKGUN_AIM_WANDER = ::game::exe::fn::weapons::BSP_BotTaskGun_AimWanderStep,    // thiscall(t+4, f dt), ret 4
+    X_BOTTASKGUN_SET_STICKS = ::game::exe::fn::weapons::BSP_BotTaskGun_SetAimSticks,    // fn 214 - goi qua exe
+    X_UNIT_GUN_FIRE_BLOCKED = ::game::exe::fn::weapons::BSP_Unit_GunFireBlocked,    // thiscall(unit) -> al
+    X_UNIT_FRIENDLY_IN_LOF = ::game::exe::fn::other::BSP_Unit_FriendlyInLineOfFire,     // thiscall(unit) -> al
+    X_PILOT_ROBOTS_ROW = ::game::exe::fn::planes::BSP_BotTask_PilotRobotsRow,         // thiscall(pilot) -> eax
+    X_UNIT_IS_FORMATION_FOLLOWER = ::game::exe::fn::unit::isFormationFollower,// thiscall(u) -> al
+    X_UNITGROUP_RELEASE_MEMBER = ::game::exe::fn::unitLife::leaveGroup, // thiscall(u, x), ret 4
+    X_WD_AUTOTARGET_ENABLED = ::game::exe::fn::weapons::BSP_WeaponDirector_AutoTargetEnabled,    // thiscall(o) -> al
+    X_WD_RAISE_OVERRIDE_STAGE = ::game::exe::fn::planes::raiseStage,  // thiscall(wd, n), ret 4 (exe: jmp duoi)
+    X_CMDTARGET_FROM_ENTITY = ::game::exe::fn::planes::targetOfUnit,    // thiscall(ct, ent, float), ret 8 -> eax
+    X_WD_CMD_ACCEPTS_TARGET = ::game::exe::fn::weapons::BSP_WeaponDirector_CommandAcceptsTarget,    // thiscall(wd, slot, ct), ret 8 -> al
+    X_AUTOTARGET_SCAN_PARTY = ::game::exe::fn::ai::BSP_AutoTarget_ScanPartyList,    // thiscall(o+10h)
+    X_AUTOTARGET_SWITCH_ALLOWED = ::game::exe::fn::ai::BSP_AutoTarget_SwitchAllowed,// (f, f), ret 8 -> al (ecx khong dung)
+    X_WD_ACCEPTS_NEW_TARGET = ::game::exe::fn::weaponDirector::acceptsNewTarget,    // thiscall(wd) -> al
+    X_WD_SEND_OVERRIDE_CMD = ::game::exe::fn::weaponDirector::sendOverrideCommand,     // thiscall(wd, slot, ct), ret 8
+    X_WD_SET_FIRE_TARGET = ::game::exe::fn::weaponDirector::setFireTarget,       // thiscall(wd, tgt, 0), ret 8
+    G_DC_TABLE = ::game::exe::var::skills::depthCharge,                 // bang 20 byte/muc (do sau bom chim)
+    G_TURRET_ERR_TABLE = ::game::exe::var::skills::spot,         // bang 36 byte/muc
+    G_FRAME_COUNTER = ::game::exe::var::stepNumber,
+    G_F876B8 = ::game::exe::var::pictureParity,                   // word chi so
+    G_E17BF2 = ::game::exe::var::ai::squadronsStayValue,                   // byte
+    G_ZERO_V3 = ::game::exe::var::nowhere,
+    G_WD_SLOT = ::game::exe::var::attackMoveOrder,
+    G_WD_NO_GROUP = ::game::exe::var::data::data_E08F60,
 };
 
 constexpr double kPiD5 = 3.1415927410125732;   // [0xCE3D28]
@@ -157,7 +157,7 @@ template <class R, class E> inline void rocket_goaway_enter_t(E& e, u32 s) {
             const u32 out = e.local(16);
             call_i(e, vfn(e, task, 0), task, {out});
             call_v(e, X_COND_BASE_CTOR, p, {e.r32(e.r32(s + 4) + 4)});
-            e.w32(p, 0xD05870);
+            e.w32(p, ::game::exe::var::rdata::rdata_D05870);
             e.w32(p + 0x1C, e.r32(out));
             e.w32(p + 0x20, e.r32(out + 4));
             e.w32(p + 0x24, e.r32(out + 8));
@@ -681,18 +681,18 @@ template <class E> inline void gunbot_turret_aim_fire_tick_8ffa20(E& e, u32 bot,
 // doc vt[10h](key, kieu, &truong); ghi vt[0Ch](key, kieu, gia tri) (kieu 3 = byte: exe day dword voi 3 byte rac; 6 = con tro).
 struct TurretProp { u32 key, type, off; };
 constexpr TurretProp kTurretProps[11] = {
-    {0xD18210, 3, 0x58}, {0xD18200, 3, 0x59}, {0xD181F4, 2, 0x5C}, {0xD181E4, 2, 0x60},
-    {0xD181D4, 2, 0x64}, {0xD181CC, 2, 0x6C}, {0xD181C8, 6, 0x70}, {0xD181BC, 2, 0x84},
-    {0xD181AC, 2, 0x88}, {0xD1819C, 2, 0x8C}, {0xD18190, 2, 0x90}};
+    {::game::exe::var::text::actFireState, 3, 0x58}, {::game::exe::var::text::nextFireState, 3, 0x59}, {::game::exe::var::text::fireDelay, 2, 0x5C}, {::game::exe::var::text::horzAngleError, 2, 0x60},
+    {::game::exe::var::text::vertAngleError, 2, 0x64}, {::game::exe::var::text::aimTime, 2, 0x6C}, {::game::exe::var::text::tr, 6, 0x70}, {::game::exe::var::text::angleError, 2, 0x84},
+    {::game::exe::var::text::aimPeriodMin, 2, 0x88}, {::game::exe::var::text::aimPeriodMax, 2, 0x8C}, {::game::exe::var::text::shootRange, 2, 0x90}};
 template <class E> inline void gunbot_read_props_turret_8feac0(E& e, u32 bot, u32 v) {
-    call_v(e, vfn(e, v, 4), v, {0u, 0xCF904Cu});
+    call_v(e, vfn(e, v, 4), v, {0u, ::game::exe::var::text::bot});
     call_v(e, X_GUNBOT_READ_BASE, bot, {v});
     call_v(e, vfn(e, v, 8), v, {});
     for (const TurretProp& p : kTurretProps) call_v(e, vfn(e, v, 0x10), v, {0u, p.key, p.type, bot + p.off});
     e.w32(bot + 0x68, e.r32(bot + 0x50));
 }
 template <class E> inline void gunbot_write_props_turret_8fecf0(E& e, u32 bot, u32 v) {
-    call_v(e, vfn(e, v, 4), v, {0u, 0xCF904Cu});
+    call_v(e, vfn(e, v, 4), v, {0u, ::game::exe::var::text::bot});
     call_v(e, X_GUNBOT_WRITE_BASE, bot, {v});
     call_v(e, vfn(e, v, 8), v, {});
     for (const TurretProp& p : kTurretProps) {

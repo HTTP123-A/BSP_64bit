@@ -129,7 +129,7 @@ def robocopy(a, b, *more):
 def stage():
     keep = [T + '/' + d for d in ('obj', 'clean/obj', 'clean/gen_src', 'clean/wrap', 'game_core', 'clean/clean.lib', 'proto/env64.txt')]
     robocopy(TREE, T, '/XD', *[k.replace('/', '\\') for k in keep[:-2]], '/XF', *[k.replace('/', '\\') for k in keep[-2:]])
-    robocopy(REPO + '/vendor/bsp_src/src', OUT + '/bsp_src')
+    sys.path.insert(0, REPO + '/tools/build'); import stage_bsp_src; stage_bsp_src.stage(OUT + '/bsp_src')   # one tree: src/game through src/game/vendor_map.tsv (vendor/bsp_src retired 18/12)
     robocopy(REPO + '/vendor/src32/src', OUT + '/src32/src')
     sys.path.insert(0, REPO + '/tools/build'); import core_c
     for src, dst in ((core_c.LIB, 'game_core/game_core.lib'), (REPO + '/out/bsp_guest.exe', 'obj/bsp_guest.exe'), (REPO + '/out/prebuilt/env64.txt', 'proto/env64.txt')):

@@ -7,8 +7,8 @@
 // Installs after camera_input and physics_port: their 12 shared addresses stay theirs (HookJmp refuses the second hook).
 // [math_geom] replace=1 (default 0 = nothing), leaves=1 to add the trivial leaves, skip=<VAs> to leave
 // chosen sites to the exe (o_port_entry_cost). CHUA THU in game.
-#include "ultra.h"
-#include "../core/lift_lab/bsp_lift_lab.h"
+#include "../ultra.h"
+#include "../../modules/lift_lab/bsp_lift_lab.h"
 #include <windows.h>
 #include <cstdint>
 #include <cstdio>
@@ -28,9 +28,9 @@ extern "C" void mg32_log_clean_setlocal() { ultra::Log("math_geom: clean_cpp cam
 
 namespace ultra::mgport {
 namespace {
-const uint32_t kNoHook[] = {0xB6DBC0, 0xB6DBE0, 0xB6DAE0};   // virtual tail jump
-const uint32_t kLeaf[] = {0x401170, 0x411FF0, 0x453F40, 0x475DF0, 0x4134F0, 0x42AEB0, 0x427C90, 0x709AC0, 0xB50020,
-                          0xB6D630, 0x93EFC0};   // abs, float/vec3/vec4 equals, m4 copy, vec3 add/sub/sub2, vec4/m4 add, m4 !=
+const uint32_t kNoHook[] = {::game::exe::fn::other::BSP_Transform_InvalidateBoundsAndNotifyGroup, ::game::exe::fn::other::BSP_Transform_NotifyWorldChanged, ::game::exe::fn::scene::setNodeWorldPosition};   // virtual tail jump
+const uint32_t kLeaf[] = {::game::exe::fn::other::BSP_Math_AbsFloat, ::game::exe::fn::physics::Float_Equals, ::game::exe::fn::other::BSP_Vector3_ExactEquals, ::game::exe::fn::other::BSP_Vector4_ExactEquals, ::game::exe::fn::other::BSP_Matrix_Copy4x4X87, ::game::exe::fn::other::BSP_Vector3f_AddInPlace, ::game::exe::fn::other::BSP_Vector3f_SubtractTo, ::game::exe::fn::menu::Vector3f_Sub, ::game::exe::fn::render::vector4_add,
+                          ::game::exe::fn::other::BSP_matrix_add_00b6d630, ::game::exe::fn::other::BSP_Matrix44_NotEqual};   // abs, float/vec3/vec4 equals, m4 copy, vec3 add/sub/sub2, vec4/m4 add, m4 !=
 bool In(const uint32_t* a, size_t n, uint32_t v) { for (size_t i = 0; i < n; i++) if (a[i] == v) return true; return false; }
 // o_port_entry_cost step d: [math_geom] skip=<exe VAs, hex, comma or space separated> leaves those functions to the exe
 // (no hook). Default empty = no change. For the functions that stay slower than the exe even after the cheap entry.
@@ -71,10 +71,8 @@ void Install() {
         if (HookJmpCounted(nm, s.addr, s.prolog, s.n, s.entry, &mg32_calls[k])) ++ok; else ++bad;
     }
     g_ok = ok;
-    Log("math_geom port: %d of %d sites REPLACED by the C++ port (%d not hookable, %d trivial leaves off - leaves=1, %d refused/failed: shared with an earlier port, %d left to the exe by skip=) - claude3 port_math_geom_1211, lift_checks=%d, untested",
+    Log("math_geom port: %d of %d sites REPLACED by the C++ port (%d not hookable, %d trivial leaves off - leaves=1, %d refused/failed: shared with an earlier port, %d left to the exe by skip=) - claude3 port_math_geom_1211, lift_checks=%d, CHUA THU",
         ok, mg32_nsites, out, leafOff, bad, skipped, (int)mg32_lift_checks);
     if (ok) CompRegister("mathport", "replace", &Comp);
 }
 }  // namespace ultra::mgport
-
-#include "../math/register_math_geom.inc"

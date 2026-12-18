@@ -197,6 +197,7 @@ template <class H> bool SamStepBody(H& h, Ent unit, bool vls = false, const SamF
     Vec3 p;
     if (!h.Pos(unit, p)) return false;
     if (h.Truthy(unit, "SmSpentSince")) return SamCoast(h, unit, pr, p, now);
+    if (h.Truthy(unit, "MslLostAt")) return LostClimb(h, unit, p, "SmSpeed", launchSpeed, pr.name + " lost");   // climbing to its air burst
     double born;
     if (!h.Num(unit, "SmBorn", born)) return false;
     const double age = now - born;
@@ -207,9 +208,8 @@ template <class H> bool SamStepBody(H& h, Ent unit, bool vls = false, const SamF
         lost = !byId || !h.Same(byId, targetPlane);
     }
     if (lost) {
-        SamAirburst(h, unit, pr, p, "target-lost", false);
-        h.Kill(unit);
-        return true;
+        SamLog(h, unit, pr, "target-lost plane=" + h.Str(unit, "SmTargetID"));
+        return LostClimb(h, unit, p, "SmSpeed", launchSpeed, pr.name + " lost");   // bursts in the air above the masts, not at them
     }
     Vec3 tp, prev, tprev;
     if (!h.Pos(targetPlane, tp) || !h.Vec(unit, "SmPrev", prev)) return false;

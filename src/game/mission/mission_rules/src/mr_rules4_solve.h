@@ -28,7 +28,7 @@ inline void copy16(E& e, u32 dst, u32 src) {
 template <class E>
 inline void rot_y(E& e, u32 F, u32 dst, u32 buf, u32 slot, u32 angle) {
     e.w32(F + slot, angle);
-    call_x(e, 0xB646E0, F + buf, F + slot, {}, RET_VOID);
+    call_x(e, ::game::exe::fn::matrix::buildRotationY, F + buf, F + slot, {}, RET_VOID);
     copy16(e, F + dst, F + buf);
 }
 // translation matrix at F+D0: identity, [14] (row 3 z) = z
@@ -40,9 +40,9 @@ inline void trans_z(E& e, u32 F, u32 z) {
 // three chained 413920 calls: ecx of the next = eax of the previous (as the exe)
 template <class E>
 inline u32 mul3(E& e, u32 F, u32 a, u32 o1, u32 b1, u32 o2, u32 b2, u32 o3, u32 b3) {
-    u32 r = call_i(e, 0x413920, F + a, {F + o1, F + b1});
-    r = call_i(e, 0x413920, r, {F + o2, F + b2});
-    return call_i(e, 0x413920, r, {F + o3, F + b3});
+    u32 r = call_i(e, ::game::exe::fn::ship::multiplied, F + a, {F + o1, F + b1});
+    r = call_i(e, ::game::exe::fn::ship::multiplied, r, {F + o2, F + b2});
+    return call_i(e, ::game::exe::fn::ship::multiplied, r, {F + o3, F + b3});
 }
 // vector at this+4 (16-byte elements) must not be empty, then vt+18(k) of element 0's object -> al
 template <class E>
@@ -56,8 +56,8 @@ inline u32 first_class_vt18(E& e, u32 s, u32 k) {
 // true = request done ([this+C0] set)
 template <class E>
 inline bool try_commit(E& e, u32 s, u32 F) {
-    if (call_i(e, 0x941350, s, {}) != 0 && first_class_vt18(e, s, 6)) e.w32(F + 0x20C, 0);
-    call_i(e, 0x949300, s, {F + 0x1D8, F + 0x158});
+    if (call_i(e, ::game::exe::fn::other::fn_941350, s, {}) != 0 && first_class_vt18(e, s, 6)) e.w32(F + 0x20C, 0);
+    call_i(e, ::game::exe::fn::app::BSP_SpawnRequest_TryFrame, s, {F + 0x1D8, F + 0x158});
     return e.r8(s + 0xC0) != 0;
 }
 
@@ -67,10 +67,10 @@ inline bool try_commit(E& e, u32 s, u32 F) {
 template <class R, class E>
 void avoid(E& e, u32 s, u32 F, u32 c20, u32 a1C, u32 a150) {
     copy16(e, F + 0x110, F + 0x1D8);
-    u32 cfg = call_i(e, 0x432650, 0, {});
+    u32 cfg = call_i(e, ::game::exe::fn::score::settings, 0, {});
     const float d = fbits(fcopy(e.r32(cfg + 0x2E0)));
     u32 l2c = 0;              // float bits
-    u32 l154 = 0xBF800000u;   // -1.0f
+    u32 l154 = ::game::exe::floatBits(-1.0f);   // -1.0f
     const float lim2 = (float)xmul<R>((double)d, (double)d);
     for (i32 cnt = 12;;) {
         if (fbits(l154) == fbits(l2c)) break;   // fucompi + lahf/jnp: ordered equal
@@ -84,9 +84,9 @@ void avoid(E& e, u32 s, u32 F, u32 c20, u32 a1C, u32 a150) {
             const u32 o = e.r32(n + 8);
             if (e.r32(o + 0x54) != e.r32(s + 0x78)) continue;
             if (e.r8(o + 0xC8) == 0) {
-                if (e.r32(o + 0x3C)) call_v(e, 0x414DB0, e.r32(o + 0x3C), {});
+                if (e.r32(o + 0x3C)) call_v(e, ::game::exe::fn::entity::refreshWorld, e.r32(o + 0x3C), {});
                 u32 src = o + 0x74;
-                if (e.r32(o + 0x3C)) src = call_i(e, 0x413920, o + 0x74, {F + 0x2B0, e.r32(o + 0x3C) + 0xCC});
+                if (e.r32(o + 0x3C)) src = call_i(e, ::game::exe::fn::ship::multiplied, o + 0x74, {F + 0x2B0, e.r32(o + 0x3C) + 0xCC});
                 for (u32 k = 0; k < 16; ++k) e.w32(o + 0xCC + 4 * k, fcopy(e.r32(src + 4 * k)));
                 e.w8(o + 0xC8, 1);
                 e.w8(o + 0x10C, 0);
@@ -102,7 +102,7 @@ void avoid(E& e, u32 s, u32 F, u32 c20, u32 a1C, u32 a150) {
             const double s2 = xadd<R>(xmul<R>(dx, dx), xmul<R>(dy0, dy0));
             const float d2 = (float)xadd<R>(s2, xmul<R>(dz, dz));
             if (!(lim2 > d2)) continue;
-            cfg = call_i(e, 0x432650, 0, {});
+            cfg = call_i(e, ::game::exe::fn::score::settings, 0, {});
             l2c = bitsf((float)xsub<R>((double)fbits(l2c), (double)e.rf(cfg + 0x2E4)));
             rot_y(e, F, 0x50, 0x2B0, 0x15C, a150);
             const float z2 = (float)xadd<R>((double)fbits(l2c), (double)fbits(c20));
@@ -120,7 +120,7 @@ template <class R, class E>
 void normalize_rows(E& e, u32 F) {
     for (u32 r = 0; r < 3; ++r) {
         const u32 v = F + 0x198 + 0x10 * r;
-        const float len = (float)call_d(e, 0x419440, v, {});
+        const float len = (float)call_d(e, ::game::exe::fn::other::BSP_Vector3f_Length, v, {});
         const float inv = len > 0.0f ? (float)xdiv<R>(1.0, (double)len) : 0.0f;
         for (u32 k = 0; k < 3; ++k) e.wf(v + 4 * k, (float)xmul<R>((double)e.rf(v + 4 * k), (double)inv));
     }
@@ -131,7 +131,7 @@ void solve_t(E& e, u32 s) {
     const u32 mk = e.local_mark();
     const u32 F = e.local(kFrame);
     e.w32(F + 0x158, 0);
-    copy16(e, F + 0x198, call_i(e, 0x8F8680, s + 0x10, {}));
+    copy16(e, F + 0x198, call_i(e, ::game::exe::fn::spawnRefFrame::getMatrix, s + 0x10, {}));
     normalize_rows<R>(e, F);
     // arc [a, b] = this+68 / +6C: centre h, half width hw
     const double a = (double)fbits(fcopy(e.r32(s + 0x68)));

@@ -9,30 +9,30 @@
 namespace weapon { namespace w5d {
 
 enum : u32 {
-    X_GOAWAY_UPDATE_GEOMETRY = 0x9D0C10,    // thiscall(state)
-    X_PILOT_PITCH_FROM_ALT = 0x9FB800,      // thiscall(&state+4, float alt, float k; ret 8)
-    X_GAME_TUNING = 0x42E740,               // () -> eax
-    X_BOT_SET_DIR_HP = 0x9FABE0,            // thiscall(dir, float heading, float pitch; ret 8)
-    X_PILOT_PITCH_TARGET = 0x99B630,        // thiscall(ctrl) -> st0
-    X_BOTTASK_CMD_HEADING = 0x9A1A20,       // thiscall(ctrl) -> st0
-    X_NEARFIELD_PROBE = 0x7F0280,           // thiscall(x, unit, prm*, float* o, V3* o, V3* z, 0; ret 18h)
-    X_PILOT_CRUISE_ALT = 0x9FBA50,          // thiscall(&state+4, f, f, f, f; ret 10h)
-    X_APPROACH_TIME_TO_TARGET = 0x9D1500,   // thiscall(appr) -> st0
-    X_APPROACH_UPDATE_RUNTIME = 0x9D1360,   // thiscall(appr)
-    X_WORLD_GROUND_HEIGHT = 0x903860,       // thiscall(world, V3* pos, float* out; ret 8)
-    X_RELEASE_TIMER_TICK = 0x9FA3A0,        // thiscall(timer, float dt; ret 4)
-    X_TARGETREF_UPDATE = 0x9FADA0,          // thiscall(ref, float dt; ret 4)
-    X_WC_HAS_TORPEDO = 0x7B93F0,            // thiscall(unit, 0; ret 4) -> al
-    X_ZONE_SAMPLE = 0x41BC20,               // thiscall(layer, float x, float z; ret 8) -> st0
-    X_LOS_CLEAR = 0x7DF360,                 // thiscall(nb, tgt, V3*; ret 8) -> al
-    X_SEG_BLOCKED = 0x903BC0,               // thiscall(world, V3* a, V3* b; ret 8) -> al
-    X_APPROACH_RESET = 0x9D0380,            // thiscall(appr, a, b; ret 8)
-    X_STATE_REGISTRY_CTOR = 0x411E20,       // thiscall(reg)
-    X_STATE_REGISTRY_ADD = 0x411E70,        // thiscall(reg, const char*, state; ret 8)
-    X_MOVETO_CTOR = 0x9C2AC0,               // thiscall(st, owner, a, f, f, f; ret 14h)
-    X_FOLLOW_CTOR = 0x9C2980,               // thiscall(st, owner, float; ret 8)
-    X_ATTACKRUN_CTOR = 0x9D06D0,            // thiscall(st, owner; ret 4)
-    G_E17BF2 = 0xE17BF2,                    // byte
+    X_GOAWAY_UPDATE_GEOMETRY = ::game::exe::fn::weapons::BSP_BotStateTorpedoGoAway_UpdateGeometry,    // thiscall(state)
+    X_PILOT_PITCH_FROM_ALT = ::game::exe::fn::planes::BSP_PilotBot_CommandPitchFromAltitude,      // thiscall(&state+4, float alt, float k; ret 8)
+    X_GAME_TUNING = ::game::exe::fn::settings::tuning,               // () -> eax
+    X_BOT_SET_DIR_HP = ::game::exe::fn::ai::BSP_Bot_SetDirectionFromHeadingPitch,            // thiscall(dir, float heading, float pitch; ret 8)
+    X_PILOT_PITCH_TARGET = ::game::exe::fn::planes::BSP_PilotCommand_GetPitchTargetOrLive,        // thiscall(ctrl) -> st0
+    X_BOTTASK_CMD_HEADING = ::game::exe::fn::ai::BSP_BotTask_CommandedHeading,       // thiscall(ctrl) -> st0
+    X_NEARFIELD_PROBE = ::game::exe::fn::ai::BSP_Bot_NearFieldUnitAvoidanceProbe,           // thiscall(x, unit, prm*, float* o, V3* o, V3* z, 0; ret 18h)
+    X_PILOT_CRUISE_ALT = ::game::exe::fn::planes::BSP_PilotBot_CommandCruiseAltitude,          // thiscall(&state+4, f, f, f, f; ret 10h)
+    X_APPROACH_TIME_TO_TARGET = ::game::exe::fn::weapons::BSP_BotApproachTorpedo_TimeToTarget,   // thiscall(appr) -> st0
+    X_APPROACH_UPDATE_RUNTIME = ::game::exe::fn::weapons::BSP_BotApproachTorpedo_UpdateRunTime,   // thiscall(appr)
+    X_WORLD_GROUND_HEIGHT = ::game::exe::fn::planes::groundHeight,       // thiscall(world, V3* pos, float* out; ret 8)
+    X_RELEASE_TIMER_TICK = ::game::exe::fn::app::BSP_ReleaseTimer_Tick,        // thiscall(timer, float dt; ret 4)
+    X_TARGETREF_UPDATE = ::game::exe::fn::ai::BSP_BotApproachTargetRef_Update,          // thiscall(ref, float dt; ret 4)
+    X_WC_HAS_TORPEDO = ::game::exe::fn::armedPlane::carriesTorpedo,            // thiscall(unit, 0; ret 4) -> al
+    X_ZONE_SAMPLE = ::game::exe::fn::planes::groundForPilots,               // thiscall(layer, float x, float z; ret 8) -> st0
+    X_LOS_CLEAR = ::game::exe::fn::planes::BSP_PlaneNeighbours_LineOfSightClear,                 // thiscall(nb, tgt, V3*; ret 8) -> al
+    X_SEG_BLOCKED = ::game::exe::fn::planes::groundBetween,               // thiscall(world, V3* a, V3* b; ret 8) -> al
+    X_APPROACH_RESET = ::game::exe::fn::weapons::BSP_BotApproachTorpedo_Reset,            // thiscall(appr, a, b; ret 8)
+    X_STATE_REGISTRY_CTOR = ::game::exe::fn::other::BSP_BotStateRegistry_Construct,       // thiscall(reg)
+    X_STATE_REGISTRY_ADD = ::game::exe::fn::other::BSP_BotStateRegistry_Add,        // thiscall(reg, const char*, state; ret 8)
+    X_MOVETO_CTOR = ::game::exe::fn::other::BSP_BotStateMoveTo_Construct,               // thiscall(st, owner, a, f, f, f; ret 14h)
+    X_FOLLOW_CTOR = ::game::exe::fn::other::BSP_BotStateFollow_Construct,               // thiscall(st, owner, float; ret 8)
+    X_ATTACKRUN_CTOR = ::game::exe::fn::weapons::BSP_BotStateTorpedoAttackRun_Construct,            // thiscall(st, owner; ret 4)
+    G_E17BF2 = ::game::exe::var::ai::squadronsStayValue,                    // byte
 };
 
 template <class E> inline float fcp(E& e, u32 a) { return fbits(x87_fcopy(e.r32(a))); }   // fld/fstp dword
@@ -192,15 +192,15 @@ template <class E> inline u32 torpedo_construct_states_9d2da0(E& e, u32 t, u32 a
     const u32 reg = t + 0x138;
     call_v(e, X_STATE_REGISTRY_CTOR, reg, {});
     const bool near15 = 15.0f > e.rf(t + 0x134);
-    e.w32(t, 0xD213B8);
-    e.w32(reg, 0xD213B4);
+    e.w32(t, ::game::exe::var::rdata::rdata_D213B8);
+    e.w32(reg, ::game::exe::var::rdata::rdata_D213B4);
     const u32 v = near15 ? e.r32(t + 0x80) : e.r32(t + 0x7C);
     const u32 sum = bitsf(e.rf(t + 0x78) + e.rf(t + 0x74));
     call_v(e, X_MOVETO_CTOR, t + 0x14C, {t, a2, sum, sum, x87_fcopy(v)});
     call_v(e, X_FOLLOW_CTOR, t + 0x188, {t, bitsf(100.0f)});
     const u32 dn = t + 0x220;
     call_v(e, X_FOLLOW_CTOR, dn, {t, bitsf(100.0f)});
-    e.w32(dn, 0xD21320);
+    e.w32(dn, ::game::exe::var::rdata::rdata_D21320);
     e.wf(dn + 0x98, -1.0f);
     call_v(e, X_ATTACKRUN_CTOR, t + 0x2BC, {t});
     const u32 ga = t + 0x2E0;
@@ -210,7 +210,7 @@ template <class E> inline u32 torpedo_construct_states_9d2da0(E& e, u32 t, u32 a
     e.w32(ga + 0x14, 0);
     e.wf(ga + 0x28, 100.0f);
     e.w32(ga + 8, 0);
-    e.w32(ga, 0xD212E0);
+    e.w32(ga, ::game::exe::var::rdata::rdata_D212E0);
     e.wf(ga + 0x34, 0.0f);
     e.wf(ga + 0x30, 0.0f);
     e.wf(ga + 0x20, 120.0f);
@@ -223,7 +223,7 @@ template <class E> inline u32 torpedo_construct_states_9d2da0(E& e, u32 t, u32 a
     e.w32(am + 0x14, 0);
     e.w32(am + 8, 0);
     const u32 ow = e.r32(am + 4);
-    e.w32(am, 0xD212FC);
+    e.w32(am, ::game::exe::var::rdata::rdata_D212FC);
     const u32 u = e.r32(ow + 4);
     e.wf(am + 0x1C, 0.5f);
     e.w32(am + 0x18, u);
@@ -232,15 +232,15 @@ template <class E> inline u32 torpedo_construct_states_9d2da0(E& e, u32 t, u32 a
     e.w8(am + 0x25, 0);
     e.wf(am + 0x28, 0.0f);
     call_v(e, X_FOLLOW_CTOR, t + 0x348, {t, bitsf(100.0f)});
-    e.w32(t + 0x348, 0xD21320);
+    e.w32(t + 0x348, ::game::exe::var::rdata::rdata_D21320);
     e.wf(t + 0x3E0, -1.0f);
-    call_v(e, X_STATE_REGISTRY_ADD, reg, {0xD213A0u, t + 0x14C});   // "moveto (torpedo)"
-    call_v(e, X_STATE_REGISTRY_ADD, reg, {0xD2138Cu, t + 0x188});   // "follow (torpedo)"
-    call_v(e, X_STATE_REGISTRY_ADD, reg, {0xD2137Cu, t + 0x220});   // "torpedo/done"
-    call_v(e, X_STATE_REGISTRY_ADD, reg, {0xD2136Cu, ga});          // "torpedo/goaway"
-    call_v(e, X_STATE_REGISTRY_ADD, reg, {0xD21360u, am});          // "torpedo/aim"
-    call_v(e, X_STATE_REGISTRY_ADD, reg, {0xD2134Cu, t + 0x2BC});   // "torpedo/attackrun"
-    call_v(e, X_STATE_REGISTRY_ADD, reg, {0xD2133Cu, t + 0x348});   // "torpedo/prepare"
+    call_v(e, X_STATE_REGISTRY_ADD, reg, {::game::exe::var::text::moveto_torpedo, t + 0x14C});   // "moveto (torpedo)"
+    call_v(e, X_STATE_REGISTRY_ADD, reg, {::game::exe::var::text::follow_torpedo, t + 0x188});   // "follow (torpedo)"
+    call_v(e, X_STATE_REGISTRY_ADD, reg, {::game::exe::var::text::torpedo_done, t + 0x220});   // "torpedo/done"
+    call_v(e, X_STATE_REGISTRY_ADD, reg, {::game::exe::var::text::torpedo_goaway, ga});          // "torpedo/goaway"
+    call_v(e, X_STATE_REGISTRY_ADD, reg, {::game::exe::var::text::torpedo_aim, am});          // "torpedo/aim"
+    call_v(e, X_STATE_REGISTRY_ADD, reg, {::game::exe::var::text::torpedo_attackrun, t + 0x2BC});   // "torpedo/attackrun"
+    call_v(e, X_STATE_REGISTRY_ADD, reg, {::game::exe::var::text::torpedo_prepare, t + 0x348});   // "torpedo/prepare"
     return t;
 }
 

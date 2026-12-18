@@ -64,10 +64,10 @@ void grid_build_patch_b98be0(E& e, u32 s, u32 N, u32 flags) {
     };
     auto push = [&](u16 w) { wordarr_push(e, arr, w); };
     if (flags == 0) {
-        call_v(e, 0xB978B0, s, {N});                                    // WriteEdgeStripA
+        call_v(e, ::game::exe::fn::other::BSP_GridIndices_WriteEdgeStripA, s, {N});                                    // WriteEdgeStripA
     } else {
         grid_edge_strip_b_b97c80(e, s, N);                                // fn 82 (C++)
-        call_v(e, 0xB980A0, s, {1, N, e1});                               // WriteEdgeStripC
+        call_v(e, ::game::exe::fn::other::BSP_GridIndices_WriteEdgeStripC, s, {1, N, e1});                               // WriteEdgeStripC
         // ---- bit4: bottom row W, x = W .. 0 step st, inner row R = W - q, c from W - q down by q
         {
             const u32 W = e.r32(s + 4);
@@ -168,7 +168,7 @@ void grid_build_patch_b98be0(E& e, u32 s, u32 N, u32 flags) {
         }
     }
     const u32 n = (e.r32(s + 0xC) - start) / 3;
-    call_v(e, 0xB974B0, vec, {1});                                        // Vector14_Reserve
+    call_v(e, ::game::exe::fn::other::BSP_Vector14_Reserve, vec, {1});                                        // Vector14_Reserve
     const u32 size = e.r32(vec + 4);
     const u32 p = e.r32(vec) + size * 0x14;
     if (p) {
@@ -180,10 +180,10 @@ void grid_build_patch_b98be0(E& e, u32 s, u32 N, u32 flags) {
     }
     e.w32(vec + 4, size + 1);
     const u32 Nr = e.r32(rec);
-    if ((i32)Nr >= (i32)e.r32(s + 0x18)) call_v(e, 0xB989F0, s + 0x14, {Nr + 1});   // Vector0C_Resize
-    call_v(e, 0xB98770, e.r32(s + 0x14) + Nr * 12, {rec});              // Vector20_PushBack
-    call_v(e, 0xB97560, vec, {0});                                        // Vector14_Resize(0)
-    call_v(e, 0xBF6989, 0, {e.r32(vec)});                                 // free
+    if ((i32)Nr >= (i32)e.r32(s + 0x18)) call_v(e, ::game::exe::fn::vector0C::resize, s + 0x14, {Nr + 1});   // Vector0C_Resize
+    call_v(e, ::game::exe::fn::other::BSP_Vector20_PushBack, e.r32(s + 0x14) + Nr * 12, {rec});              // Vector20_PushBack
+    call_v(e, ::game::exe::fn::other::BSP_Vector14_Resize, vec, {0});                                        // Vector14_Resize(0)
+    call_v(e, ::game::exe::fn::crt::free, 0, {e.r32(vec)});                                 // free
     e.local_release(mark);
 }
 
@@ -227,7 +227,7 @@ u32 bushnode_read_ae0f10(E& e, u32 s, u32 strm, u32 pc, u32 ph, u32 a3) {
                 continue;
             }
             e.w32(s + 0x34, e.r32(s + 0x34) + 1);
-            u32 p = call_i(e, 0xBF681B, 0, {0x38});                       // operator new
+            u32 p = call_i(e, ::game::exe::fn::crt::newMemory, 0, {0x38});                       // operator new
             if (p) {
                 const double cx = e.rf(s), cy = e.rf(s + 4), cz = e.rf(s + 8);
                 float x, y, z;

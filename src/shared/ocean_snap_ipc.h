@@ -85,7 +85,7 @@ inline float FromBits(uint32_t u) { float f; memcpy(&f, &u, 4); return f; }
 inline void Barrier() {
 #if defined(_MSC_VER)
     _ReadWriteBarrier();
-#if defined(_M_X64) || defined(BSP_X86)
+#if defined(_M_X64) || defined(_M_IX86)
     _mm_mfence();
 #endif
 #else

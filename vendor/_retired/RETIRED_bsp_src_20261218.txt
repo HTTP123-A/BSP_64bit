@@ -1,0 +1,5 @@
+vendor/bsp_src retired 18/12/2026 (one-tree cleanup, lane B).
+Why: the player compiled this copy while everyone edited src/game; edits made in only one of the two never reached the other.
+Last state: identical to the files now in src/game (the vendor copy won every difference; the old src/game text is in git history before this commit).
+Now: src/game is the only source tree. tools/build/stage_bsp_src.py builds the old vendor layout (the player's BSP_SRC) from src/game
+through src/game/vendor_map.tsv. Do not edit files here; exe_names.py check and build.sh refuse changes under vendor/_retired.

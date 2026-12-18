@@ -59,21 +59,21 @@ extern "C" uint32_t l3_ceiljet;   // 1: the exe patch CEILJET sits at 7DBE34 (je
 
 namespace l3 {
 template <class R, class... T> __forceinline R OldThis(int id, u32 self, u32 edx, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(l3_orig[id]))(self, edx, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(l3_orig[id]))(self, edx, a...);
 }
 // virtual call through the object's table: vt offset in bytes, thiscall
 template <class R, class... T> __forceinline R VCall(u32 self, u32 off, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(M<u32>(M<u32>(self) + off)))(self, 0, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(M<u32>(M<u32>(self) + off)))(self, 0, a...);
 }
 // exe function by address, thiscall / stdcall / cdecl; ExeFast: ECX and EDX both arguments (exe __fastcall)
 template <class R, class... T> __forceinline R ExeThis(u32 va, u32 self, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(va))(self, 0, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(va))(self, 0, a...);
 }
 template <class R, class... T> __forceinline R ExeFast(u32 va, u32 c, u32 d, T... a) {
-    return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, R(u32, u32, T...)>>(static_cast<uintptr_t>(va))(c, d, a...);
+    return reinterpret_cast<R(__fastcall*)(u32, u32, T...)>(static_cast<uintptr_t>(va))(c, d, a...);
 }
-template <class R, class... T> __forceinline R ExeStd(u32 va, T... a) { return x32::fn_cast<x32::GuestFn<x32::CC_STDCALL, R(T...)>>(static_cast<uintptr_t>(va))(a...); }
-template <class R, class... T> __forceinline R ExeCdecl(u32 va, T... a) { return x32::fn_cast<x32::GuestFn<x32::CC_CDECL, R(T...)>>(static_cast<uintptr_t>(va))(a...); }
+template <class R, class... T> __forceinline R ExeStd(u32 va, T... a) { return reinterpret_cast<R(__stdcall*)(T...)>(static_cast<uintptr_t>(va))(a...); }
+template <class R, class... T> __forceinline R ExeCdecl(u32 va, T... a) { return reinterpret_cast<R(__cdecl*)(T...)>(static_cast<uintptr_t>(va))(a...); }
 }  // namespace l3
 
 #ifndef L3_NO_MENU

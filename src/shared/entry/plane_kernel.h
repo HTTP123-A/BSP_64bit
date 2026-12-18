@@ -47,36 +47,43 @@ struct Rec {                                      // one plane; every field 4 by
 static_assert(sizeof(Rec) == 4 * (64 + 52 + 1 + 7 + 16 + 44 + 3 + 4 + 14 + 9), "Rec: no padding");
 
 // ---- x87
-#if 0   // x64: the machine code below
-inline float SinF(float a) { a = x32::asm_sin(a);
-
- return a; }
-inline float CosF(float a) { a = x32::asm_cos(a);
-
- return a; }
+#if defined(_M_IX86)
+inline float SinF(float a) { __asm { fld a
+                                     fsin
+                                     fstp a } return a; }
+inline float CosF(float a) { __asm { fld a
+                                     fcos
+                                     fstp a } return a; }
 inline float PowF(float b, float e, uint16_t cw) {
     uint16_t old;
-    X64_ASM_OPEN("entry_x64/common/plane_kernel.h:59");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    __asm {
+        fnstcw old
+        fldcw cw
+        fld e
+        fld b
+        fyl2x
+        fld st(0)
+        frndint
+        fsub st(1), st(0)
+        fxch st(1)
+        f2xm1
+        fld1
+        faddp st(1), st(0)
+        fscale
+        fstp st(1)
+        fstp b
+        fldcw old
+    }
     return b;
 }
-#elif defined(_MSC_VER)
+#else
+#ifndef BSP_X87T_ABI   // the bytes read their arguments from rcx, rdx, r8, r9 (Windows x64); g++ (the Linux host) calls them the same way
+#if defined(__GNUC__)
+#define BSP_X87T_ABI __attribute__((ms_abi))
+#else
+#define BSP_X87T_ABI
+#endif
+#endif
 //                                                        fld [rcx]   fsin        fstp dword [rdx]  ret
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kSinF[] = {0xD9, 0x01, 0xD9, 0xFE, 0xD9, 0x1A, 0xC3, 0xCC};
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kCosF[] = {0xD9, 0x01, 0xD9, 0xFF, 0xD9, 0x1A, 0xC3, 0xCC};
@@ -84,25 +91,13 @@ __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kCosF[]
 __declspec(allocate(".x87t")) __declspec(selectany) extern const uint8_t kPowF[] = {
     0x50, 0xD9, 0x3C, 0x24, 0x41, 0xD9, 0x29, 0xD9, 0x02, 0xD9, 0x01, 0xD9, 0xF1, 0xD9, 0xC0, 0xD9, 0xFC, 0xDC, 0xE9, 0xD9, 0xC9, 0xD9, 0xF0,
     0xD9, 0xE8, 0xDE, 0xC1, 0xD9, 0xFD, 0xDD, 0xD9, 0x41, 0xD9, 0x18, 0xD9, 0x2C, 0x24, 0x58, 0xC3, 0xCC};
-inline float SinF(float a) { float r; reinterpret_cast<void (*)(const float*, float*)>(reinterpret_cast<uintptr_t>(kSinF))(&a, &r); return r; }
-inline float CosF(float a) { float r; reinterpret_cast<void (*)(const float*, float*)>(reinterpret_cast<uintptr_t>(kCosF))(&a, &r); return r; }
+inline float SinF(float a) { float r; reinterpret_cast<void (BSP_X87T_ABI *)(const float*, float*)>(reinterpret_cast<uintptr_t>(kSinF))(&a, &r); return r; }
+inline float CosF(float a) { float r; reinterpret_cast<void (BSP_X87T_ABI *)(const float*, float*)>(reinterpret_cast<uintptr_t>(kCosF))(&a, &r); return r; }
 inline float PowF(float b, float e, uint16_t cw) {
     float r;
-    reinterpret_cast<void (*)(const float*, const float*, float*, const uint16_t*)>(reinterpret_cast<uintptr_t>(kPowF))(&b, &e, &r, &cw);
+    reinterpret_cast<void (BSP_X87T_ABI *)(const float*, const float*, float*, const uint16_t*)>(reinterpret_cast<uintptr_t>(kPowF))(&b, &e, &r, &cw);
     return r;
 }
-#elif defined(__GNUC__) && defined(__x86_64__)
-// gcc/clang x64: the same bytes as kSinF / kCosF / kPowF above, as naked functions with the Microsoft convention (rcx, rdx, r8, r9)
-__attribute__((naked, ms_abi)) inline void ThunkSinF(const float*, float*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFE, 0xD9, 0x1A, 0xC3"); }
-__attribute__((naked, ms_abi)) inline void ThunkCosF(const float*, float*) { __asm__(".byte 0xD9, 0x01, 0xD9, 0xFF, 0xD9, 0x1A, 0xC3"); }
-__attribute__((naked, ms_abi)) inline void ThunkPowF(const float*, const float*, float*, const uint16_t*) {
-    __asm__(".byte 0x50, 0xD9, 0x3C, 0x24, 0x41, 0xD9, 0x29, 0xD9, 0x02, 0xD9, 0x01, 0xD9, 0xF1, 0xD9, 0xC0, 0xD9, 0xFC, 0xDC, 0xE9, 0xD9, 0xC9, 0xD9, 0xF0\n"
-            ".byte 0xD9, 0xE8, 0xDE, 0xC1, 0xD9, 0xFD, 0xDD, 0xD9, 0x41, 0xD9, 0x18, 0xD9, 0x2C, 0x24, 0x58, 0xC3"); }
-inline float SinF(float a) { float r; ThunkSinF(&a, &r); return r; }
-inline float CosF(float a) { float r; ThunkCosF(&a, &r); return r; }
-inline float PowF(float b, float e, uint16_t cw) { float r; ThunkPowF(&b, &e, &r, &cw); return r; }
-#else
-#error "plane_kernel.h: x87 code for this compiler/CPU (sin, cos, pow at the game's precision) is not written yet"
 #endif
 
 template <int PC> struct X {                      // PC = 24 or 53
@@ -198,7 +193,7 @@ template <int PC> struct Law {
     float Authority() {                           // 7D9A70
         const float top = In(3.0f, 0.0f, 6.0f, 0.25f, p.u908);
         const float q = F(V(ForwardSpeed()) / K(0x184));
-        const float b = In(G(0xF8731C), 0.0f, G(0xF87320), 1.0f, q);
+        const float b = In(G(::game::exe::var::planes::authorityFrom), 0.0f, G(::game::exe::var::planes::authorityTo), 1.0f, q);
         const float c = F(V(D(0xC0)) * 0.6f + b);
         const float v = top > c ? top : c > 1.0f ? 1.0f : c;
         return F(V(p.bomb) * F(V(v) * v));
@@ -213,23 +208,23 @@ template <int PC> struct Law {
         if (mode == 2) {
             b = 1.0f;
             const float up = F((V(p.wDC) * 0.0 + p.wE0) + V(0.0) * p.wE4);
-            a = In(G(0xF873CC), 1.0f, G(0xF873D0), 0.0f, up);
-            const float g8 = G(0xF873A8), gc = G(0xF873AC), g0 = G(0xF873B0);
+            a = In(G(::game::exe::var::planes::waterUpFrom), 1.0f, G(::game::exe::var::planes::waterUpTo), 0.0f, up);
+            const float g8 = G(::game::exe::var::planes::waterFast), gc = G(::game::exe::var::planes::waterSlow), g0 = G(::game::exe::var::planes::waterYawShare);
             if (g8 > w) {
                 if (!(p.u9f0 > 0.0f)) b = In(0.0f, 0.0f, F(V(gc) * 0.8f), 1.0f, w);
                 else if (w > gc) b = In(F(V(gc) * 1.25f), g0, g8, 1.0f, w);
                 else b = In(0.0f, 0.0f, F(V(gc) * 0.8f), g0, w);
             }
             a = F(V(a) * auth);
-            b = F(V(b) * G(0xF873A4));
+            b = F(V(b) * G(::game::exe::var::planes::waterYaw));
             return;
         }
         a = auth; b = 1.0f;
-        if (!(G(0xF8738C) > w)) return;
-        const float c = K(0x1B0), lo = F(V(0.8726646304130554) / c), hi = F(V(c) * G(0xF87390));
+        if (!(G(::game::exe::var::planes::taxiTo) > w)) return;
+        const float c = K(0x1B0), lo = F(V(0.8726646304130554) / c), hi = F(V(c) * G(::game::exe::var::planes::taxiTurn));
         float y = hi > lo ? hi : lo;
         if (Is(G_PARKBOMBER) && Is(U_904)) y = F(V(y) * 0.5f);
-        b = In(G(0xF87388), y, G(0xF8738C), 1.0f, w);
+        b = In(G(::game::exe::var::planes::taxiFrom), y, G(::game::exe::var::planes::taxiTo), 1.0f, w);
         const float h = p.u9f0;
         const float r1 = F(V(In(0.01f, 15.0f, 0.1f, 6.0f, h)) / 3.6f);
         const float r2 = F(V(In(0.001f, 6.0f, 0.1f, 1.0f, h)) / 3.6f);
@@ -243,7 +238,7 @@ template <int PC> struct Law {
         return lo > n ? lo : n > hi ? hi : n;
     }
     float Rate(float diff, float limit) {
-        return F((((V(diff) * G(0xF872FC)) * diff + V(Abs(diff)) * G(0xF87300)) + G(0xF87304)) * Abs(limit));
+        return F((((V(diff) * G(::game::exe::var::planes::gainSquare)) * diff + V(Abs(diff)) * G(::game::exe::var::planes::gainLinear)) + G(::game::exe::var::planes::gainConstant)) * Abs(limit));
     }
     static bool Against(float diff, float w) { return (diff >= 0.0f && w <= 0.0f) || (diff <= 0.0f && w >= 0.0f); }
     void ControlRates() {                         // 7DA710
@@ -254,10 +249,10 @@ template <int PC> struct Law {
         if (Is(U_900IS6)) k = In(0.0f, 1.0f, 0.10471975803375244f, -0.1f, Abs(p.uc68));
         float yaw = F(((V(K(0x1A8)) * a) * k) * s);
         if (Is(U_5D)) {
-            yaw = F(V(In(0.0f, 1.0f, G(0xF8733C), G(0xF87340), p.uc3c)) * yaw);
+            yaw = F(V(In(0.0f, 1.0f, G(::game::exe::var::planes::wreckRollEnd), G(::game::exe::var::planes::wreckRollLeft), p.uc3c)) * yaw);
             if (Is(U_C36)) {
                 const float q = F(V(p.uc3c) * 4.0f), q1 = 1.0f > q ? q : 1.0f;
-                const V add = V(MaxOf(0.35f, K(0x1A8))) * (V(q1) * G(0xF87338));
+                const V add = V(MaxOf(0.35f, K(0x1A8))) * (V(q1) * G(::game::exe::var::planes::wreckSpin));
                 yaw = Is(U_C37) ? F(add + yaw) : F(V(yaw) - add);
             }
         }
@@ -280,8 +275,8 @@ template <int PC> struct Law {
         const float np = Neg(pitch);
         const float lim0 = F(V(K(0x1C0)) * a), lim1 = F(V(K(0x1C4)) * -V(b)), lim2 = F(V(a) * K(0x1BC));
         const float q = F(V(ForwardSpeed()) / K(0x184));
-        const float i1 = In(G(0xF87314), 1.0f, G(0xF87318), 0.0f, p.uc64);
-        const float fade = F(V(In(G(0xF8730C), 1.0f, G(0xF87310), 0.0f, q)) * i1);
+        const float i1 = In(G(::game::exe::var::planes::steepFrom), 1.0f, G(::game::exe::var::planes::steepTo), 0.0f, p.uc64);
+        const float fade = F(V(In(G(::game::exe::var::planes::stallFrom), 1.0f, G(::game::exe::var::planes::stallTo), 0.0f, q)) * i1);
         const float d0 = F(V(roll) - C(0x48)), d1 = F(V(np) - C(0x4C)), d2 = F(V(yaw) - C(0x50));
         float r = Rate(d0, lim0);
         if (!air) r = r > 0.6f ? r : 0.6f;
@@ -299,7 +294,7 @@ template <int PC> struct Law {
         for (int i = 0; i < 3; ++i) {
             const uint32_t o = 4 * i;
             D(0x4C + o) = C(0x18 + o); D(0x64 + o) = C(0x3C + o);
-            D(0x1C + o) = D(0x28 + o) = D(0x04 + o) = D(0x10 + o) = D(0x40 + o) = D(0x34 + o) = G(0xF87574 + o);
+            D(0x1C + o) = D(0x28 + o) = D(0x04 + o) = D(0x10 + o) = D(0x40 + o) = D(0x34 + o) = G(::game::exe::var::nowhere + o);
         }
         D(0x94) = 0.0f;
     }
@@ -308,11 +303,11 @@ template <int PC> struct Law {
         q0 = F(V(ForwardSpeed()) / K(0x184));
         if (!(throttle > 0.01f)) return;
         float f = F(V(K(0x164)) * throttle);
-        if (Byte(p.ctl, 4)) f = F(V(G(0xF87410)) * f);
+        if (Byte(p.ctl, 4)) f = F(V(G(::game::exe::var::planes::turboThrust)) * f);
         if (Byte(p.ctl, 5)) f = F(V(p.cls604) * f);
         if (0.0f > p.uc64) {
-            const float s = SinF(In(G(0xF87408), 0.0f, G(0xF8740C), 1.5707963705062866f, Neg(p.uc64)));
-            f = F(((V(G(0xF87404)) - 1.0f) * s + 1.0f) * f);
+            const float s = SinF(In(G(::game::exe::var::planes::diveFrom), 0.0f, G(::game::exe::var::planes::diveTo), 1.5707963705062866f, Neg(p.uc64)));
+            f = F(((V(G(::game::exe::var::planes::diveThrust)) - 1.0f) * s + 1.0f) * f);
         }
         f = 0.0f > f ? 0.0f : f > 100.0f ? 100.0f : f;
         f = F(V(p.ucc8) * f);
@@ -325,12 +320,12 @@ template <int PC> struct Law {
         else if (6.0f > ramp) C(0x90) = F(V(p.dt) * 3.0f + ramp);
         const float vz = C(0x44);
         const float aoa = 0.1f > Abs(vz) ? 0.0f : F(-V(C(0x40)) / vz);
-        const float q = F(V(F(V(q0) / G(0xF8732C))) * C(0x9C));
+        const float q = F(V(F(V(q0) / G(::game::exe::var::planes::liftSpeed))) * C(0x9C));
         const float qq = 1.0f > q ? F(V(q) * q) : 1.0f;
         const float coef = F((V(1.0f) + aoa) * qq);
-        const float scaled = F(V(-2.0f > coef ? -2.0f : coef > 2.0f ? 2.0f : coef) * G(0xF873FC));
+        const float scaled = F(V(-2.0f > coef ? -2.0f : coef > 2.0f ? 2.0f : coef) * G(::game::exe::var::planes::weight));
         D(0x20) = F(V(scaled > C(0x90) ? C(0x90) : scaled) * 9.81f + D(0x20));
-        D(0x2C) = F(V(D(0x2C)) - (V(G(0xF873FC)) * 9.81f) * In(0.0f, 1.0f, G(0xF87344), G(0xF87348), p.uc3c));
+        D(0x2C) = F(V(D(0x2C)) - (V(G(::game::exe::var::planes::weight)) * 9.81f) * In(0.0f, 1.0f, G(::game::exe::var::data::data_F87344), G(::game::exe::var::data::data_F87348), p.uc3c));
         if (Byte(p.ctl, 0x94)) D(0x2C) = F(V(D(0x2C)) - V(In(1.0f, 0.0f, 2.5f, 3.0f, p.uc3c)) * 9.81f);
     }
     float DragAccel(float c64) {                  // 7D9140
@@ -340,7 +335,7 @@ template <int PC> struct Law {
         const float a = F((V(K(0x1D4)) * Abs(p.ubb4) + (V(s0) + 1.0f)) * p.cls50c);
         const float d = F(V(a) * (V(K(0x1DC)) * p.ubc0 + 1.0f));
         const float w = K(0x188);
-        const float top = In(0.0f, F(V(w) * G(0xF873F4)), G(0xF873F8), F(V(w) * G(0xF873F0)), c64);
+        const float top = In(0.0f, F(V(w) * G(::game::exe::var::planes::dragFrom)), G(::game::exe::var::planes::dragSpeed), F(V(w) * G(::game::exe::var::planes::dragTo)), c64);
         const float z = top > speed ? top : speed;
         const int s = 0.0f > z ? 1 : z > 0.0f ? -1 : 0;
         return F(((V(s) * z) * z) * d);
@@ -353,7 +348,7 @@ template <int PC> struct Law {
         speed = Sqrt(sq);
         if (!(speed > 0.001f)) return;
         for (float& x : dir) x = F(V(x) / speed);
-        const float late = In(0.0f, 1.0f, G(0xF87344), 0.0f, p.uc3c);
+        const float late = In(0.0f, 1.0f, G(::game::exe::var::data::data_F87344), 0.0f, p.uc3c);
         const float factor = In(-0.3f, late, 0.1f, 1.0f, p.uc64);
         float mag = F(V(DragAccel(p.uc64)) * factor);
         if (0.0f > C(0x44)) mag = F(V(mag) * 5.0f);
@@ -370,15 +365,15 @@ template <int PC> struct Law {
     }
     void Damping() {                              // 7DBD37, 7D92B0
         const float dx = F(V(K(0x174)) * -V(C(0x3C))), dy = F(-V(C(0x40)) * K(0x170));
-        float c = In(G(0xF87324), 0.0f, G(0xF87328), 1.0f, q0);
-        c = c == 0.0f ? 0.0f : Pow(0.0f > c ? Neg(c) : c, G(0xF87308));
+        float c = In(G(::game::exe::var::planes::responseFrom), 0.0f, G(::game::exe::var::planes::responseTo), 1.0f, q0);
+        c = c == 0.0f ? 0.0f : Pow(0.0f > c ? Neg(c) : c, G(::game::exe::var::planes::responsePower));
         D(0x04) = F(V(c) * dx + D(0x04));
         D(0x08) = F(V(c) * dy + D(0x08));
         const float lim = In(0.5f, 1.0f, 20.0f, 100.0f, p.u908), y = D(0x08);
         D(0x08) = -lim > y ? -lim : y > lim ? lim : y;
     }
     void Ceiling() {                              // 7DBE1C, mode 0
-        const float force = F(V(F(V(p.w100) - p.ceiling)) * -V(G(0xF872F4)));
+        const float force = F(V(F(V(p.w100) - p.ceiling)) * -V(G(::game::exe::var::data::data_F872F4)));
         if (!(0.0f > force)) return;
         AddTo(D(0x2C), force);
         D(0x0C) = F(V(In(1.5f, 1.0f, 0.5f, 0.0f, q0)) * force + D(0x0C));
@@ -406,13 +401,13 @@ template <int PC> struct Law {
         float& ac = C(0xAC);
         if (!Is(U_904)) ac = 0.0f;
         else if (ac > 0.1f && !Steer(ac)) ac = 0.0f;
-        float cl = ClampOf(C(0x68), G(0xF8737C), G(0xF87380));
+        float cl = ClampOf(C(0x68), G(::game::exe::var::data::data_F8737C), G(::game::exe::var::data::data_F87380));
         if (Is(G_PARENT)) {
             const float z = p.parentZ;
             cl = F(V(0.0f > z ? In(-5.555555820465088f, 0.35f, 0.0f, 1.0f, z) : In(1.388888955116272f, 1.0f, 6.94444465637207f, 1.3f, z)) * cl);
         }
         const float stall = K(0x184);
-        cl = F(V(In(F(V(stall) * G(0xF87374)), G(0xF87370), F(V(stall) * G(0xF87378)), 0.0f, speed)) * cl);
+        cl = F(V(In(F(V(stall) * G(::game::exe::var::data::data_F87374)), G(::game::exe::var::data::data_F87370), F(V(stall) * G(::game::exe::var::data::data_F87378)), 0.0f, speed)) * cl);
         D(0x48) = F((V(cl) + brake) + D(0x48));
         if (ac > 0.0f) D(0x0C) = F(V(D(0x0C)) - ac);
         const float w = F(V(C(0x3C)) + C(0x3C));
@@ -424,22 +419,22 @@ template <int PC> struct Law {
         float u2, f, push = 0.0f;
         if (a2 > 0.0f) {
             const float u = F(V(1.0f) + a2);
-            u2 = ClampOf(u == 0.0f ? 0.0f : Pow(0.0f > u ? Neg(u) : u, G(0xF873B8)), 1.0f, G(0xF873BC));
+            u2 = ClampOf(u == 0.0f ? 0.0f : Pow(0.0f > u ? Neg(u) : u, G(::game::exe::var::data::data_F873B8)), 1.0f, G(::game::exe::var::data::data_F873BC));
             f = 1.0f;
         } else {
-            const float m = MaxOf(0.0f, F(V(a2) / F(V(p.cls508) * G(0xF873E0)) + 1.0f));
+            const float m = MaxOf(0.0f, F(V(a2) / F(V(p.cls508) * G(::game::exe::var::data::data_F873E0)) + 1.0f));
             u2 = f = F(V(m) * m);
         }
-        if (f > 0.0f && 0.0f > acc) push = MinOf(F(((V(acc) * acc) * G(0xF873C0)) * f), 6.0f);
+        if (f > 0.0f && 0.0f > acc) push = MinOf(F(((V(acc) * acc) * G(::game::exe::var::data::data_F873C0)) * f), 6.0f);
         const float om = F(V(1.0f) - ClampOf(F(V(p.a1) / 10.0f), 0.0f, 1.0f));
         const V omk = V(om) * kc;
         const float lf = F(V(u2) * omk), pf = F(omk * push);
         if (lf > 0.0f) {
-            const float l = F((V(G(0xF873FC)) * 9.81f) * lf);
+            const float l = F((V(G(::game::exe::var::planes::weight)) * 9.81f) * lf);
             for (int i = 0; i < 3; ++i) AddTo(D(0x28 + 4 * i), F(V(p.a3[i]) * l));
         }
         if (pf > 0.0f) {
-            const float l = F((V(G(0xF873FC)) * 9.81f) * pf);
+            const float l = F((V(G(::game::exe::var::planes::weight)) * 9.81f) * pf);
             for (int i = 0; i < 3; ++i) AddTo(D(0x10 + 4 * i), F(V(p.a3[i]) * l));
         }
         if (!(static_cast<double>(speed) > 0.01)) return;
@@ -447,13 +442,13 @@ template <int PC> struct Law {
         const float w = a2b > 0.0f ? MaxOf(2.0f, p.cls508) : p.cls508;
         float rc = ClampOf(F((V(w) + a2b) / w), 0.0f, 1.8f);
         if (!(rc > 0.0f)) return;
-        speed = MaxOf(speed, G(0xF873DC));
+        speed = MaxOf(speed, G(::game::exe::var::data::data_F873DC));
         if (1.0f > rc) { const V n = V(1.0f) - rc; rc = F(V(1.0f) - n * n); }
         const float lift = F(((V(rc) * speed) * speed) * K(0x1A0));
         AddTo(D(0x34), F(V(dir[0]) * lift)); AddTo(D(0x38), F(V(0.0) * lift)); AddTo(D(0x3C), F(V(lift) * dir[2]));
-        const float x = C(0x3C), top = G(0xF873C8);
+        const float x = C(0x3C), top = G(::game::exe::var::data::data_F873C8);
         const int s = 0.0f > x ? 1 : x > 0.0f ? -1 : 0;
-        AddTo(D(0x04), ClampOf(F((((V(rc) * s) * x) * x) * G(0xF873C4)), Neg(top), top));
+        AddTo(D(0x04), ClampOf(F((((V(rc) * s) * x) * x) * G(::game::exe::var::data::data_F873C4)), Neg(top), top));
     }
     static void Small(float& x, float eps) { if (fabsf(x) < eps) x = 0.0f; }
     static void Unit(float* v) { const float l = Sqrt(Len2S<PC>(v)), i = l > 0.0f ? F(V(1.0f) / l) : 0.0f; for (int k = 0; k < 3; ++k) v[k] = F(V(v[k]) * i); }
@@ -533,7 +528,7 @@ template <int PC> struct Law {
         const float now = C(0x44);
         if (dt == 0.0f) {
             C(0x78) = 0.0f; C(0x7C) = now;
-            for (int i = 0; i < 3; ++i) C(0x54 + 4 * i) = C(0x60 + 4 * i) = G(0xF87574 + 4 * i);
+            for (int i = 0; i < 3; ++i) C(0x54 + 4 * i) = C(0x60 + 4 * i) = G(::game::exe::var::nowhere + 4 * i);
         } else {
             const float old = C(0x7C);
             C(0x7C) = now;

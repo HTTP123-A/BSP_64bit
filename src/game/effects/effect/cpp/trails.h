@@ -165,7 +165,7 @@ inline void waitForSpeed(FoamInstance* self, const FoamDefinition& definition, f
 }
 inline void stopWhenSlow(FoamInstance* self, const FoamDefinition& definition, float speed, float dt) {
     self->stopTime = definition.stopSpeed > speed ? self->stopTime + dt : 0.0f;
-    const bool turned = (self->forwards != 0) != (speed > kMoving);
+    const bool turned = self->forwards == 0 && speed > kMoving;              // our patch at 872B3F: a ship that stops for a moment keeps its wake; the original broke it
     if (self->stopTime <= definition.stopDelay && !turned) return;
     self->running = 0;
     stopPart(self);

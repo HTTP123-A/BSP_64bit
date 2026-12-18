@@ -3,7 +3,7 @@
 // Sample* (may be null) gets the calculation written down, kind = Kind::Count means nothing was written.
 #pragma once
 #include <intrin.h>
-#include "../weapons/weapon64/weapon_sample.h"
+#include "../../modules/weapon64/weapon_sample.h"
 
 namespace weapon64::exe {
 using u32 = uint32_t; using u8 = uint8_t;
@@ -13,22 +13,22 @@ inline float F(u32 a) { return At<const volatile float>(a); }
 inline u32 U(u32 a) { return At<const volatile u32>(a); }
 inline u8 B(u32 a) { return At<const volatile u8>(a); }
 inline u32 A(const void* p) { return static_cast<u32>(reinterpret_cast<uintptr_t>(p)); }
-template <class... T> inline u32 Call(u32 fn, u32 ecx, u32 edx, T... a) { return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, u32(u32, u32, T...)>>(fn)(ecx, edx, a...); }
-template <class... T> inline double CallF(u32 fn, u32 ecx, u32 edx, T... a) { return x32::fn_cast<x32::GuestFn<x32::CC_FASTCALL, double(u32, u32, T...)>>(fn)(ecx, edx, a...); }   // ST0 as it is
+template <class... T> inline u32 Call(u32 fn, u32 ecx, u32 edx, T... a) { return reinterpret_cast<u32(__fastcall*)(u32, u32, T...)>(fn)(ecx, edx, a...); }
+template <class... T> inline double CallF(u32 fn, u32 ecx, u32 edx, T... a) { return reinterpret_cast<double(__fastcall*)(u32, u32, T...)>(fn)(ecx, edx, a...); }   // ST0 as it is
 template <class... T> inline u32 Virtual(u32 obj, u32 slot, T... a) { return Call(U(U(obj) + slot), obj, 0, a...); }
 inline bool IsKind(u32 obj, u32 kind) { return (Virtual(obj, 0x5C, kind) & 0xFF) != 0; }
 
 // the precision of this thread's x87, like the exe's own code would have it
 inline Precision ThreadPrecision() {
     unsigned short cw = 0;
-    cw = x32::asm_cw();
+    __asm fnstcw cw
     return cw & 0x300 ? Precision::Double : Precision::Single;
 }
 
 enum : u32 {
-    kEntityPlaceRefresh = 0x414DB0, kNodeRefresh = 0xB6DB70, kGameSettings = 0x424C40, kGrowArray = 0x5471B0,
-    kAffineInverse = 0xB63D50, kEntityInverse = 0x414E10, kEntityMatrix = 0x42D7E0, kTransformInto = 0x414D10, kHandleTarget = 0x521EA0, kRoleIsComputer = 0x521E70, kSidesHostile = 0x803510,
-    kRoleSlotIsComputer = 0x927F10, kBotRestTimer = 0x8FBCE0, kRandom = 0xBD2F10, kRandomBell = 0xBD2F90, kSetTarget = 0x85ABA0, kAimLevels = 0xE19998, kZeroVector = 0xF87574,
+    kEntityPlaceRefresh = ::game::exe::fn::entity::refreshWorld, kNodeRefresh = ::game::exe::fn::node::refreshWorld, kGameSettings = ::game::exe::fn::settings::get, kGrowArray = ::game::exe::fn::mountArray::resize,
+    kAffineInverse = ::game::exe::fn::math::invertAffine, kEntityInverse = ::game::exe::fn::entity::inverseOf, kEntityMatrix = ::game::exe::fn::other::BSP_EntityPose_GetWorldMatrix, kTransformInto = ::game::exe::fn::other::BSP_Vector3f_TransformAffinePointViaScratch, kHandleTarget = ::game::exe::fn::crew::orderedTarget, kRoleIsComputer = ::game::exe::fn::entity::computerHolds, kSidesHostile = ::game::exe::fn::entity::areHostile,
+    kRoleSlotIsComputer = ::game::exe::fn::entity::isComputerPlayer, kBotRestTimer = ::game::exe::fn::crew::rest, kRandom = ::game::exe::fn::random::between, kRandomBell = ::game::exe::fn::random::bell, kSetTarget = ::game::exe::fn::turningGun::orderAngles, kAimLevels = ::game::exe::var::skills::bullet, kZeroVector = ::game::exe::var::nowhere,
 };
 
 inline Vec3 ReadVec(u32 a) { return {F(a), F(a + 4), F(a + 8)}; }

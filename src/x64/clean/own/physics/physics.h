@@ -6,7 +6,7 @@ namespace game::physics {
 Engine& engine();
 
 // broad_phase.cpp
-Proxy* addProxy(BroadPhase& list, Body* body, const Box& box, bool isFixed);
+Proxy* addProxy(BroadPhase& list, Body* body, const Box& box, u8 isFixed);
 void removeProxy(BroadPhase& list, Proxy* proxy);
 void moveProxy(BroadPhase& list, Proxy* proxy);                           // its box has changed
 void sortProxies(BroadPhase& list);                                       // all movable ones, and the new ones; afterwards pairs holds all overlaps

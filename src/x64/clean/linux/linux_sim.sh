@@ -24,7 +24,7 @@ python -I -B "$H/settings_keys.py" own/generated_script/xscript83b5e0l_01.cpp > 
 rm -rf "$OUT/stage" && mkdir -p "$OUT/stage/game/scripts/datatables/autoload" "$OUT/stage/game/scripts/global" "$OUT/stage/msl" "$OUT/stage/shared"
 S="$GAME/scripts"; cp "$S/fundamentals.lua" "$OUT/stage/game/scripts/"; cp "$S/datatables/shipglobals.lua" "$S/datatables/scriptoptions.lua" "$OUT/stage/game/scripts/datatables/"
 cp "$S/datatables/autoload/vehicleclasses.lua" "$OUT/stage/game/scripts/datatables/autoload/"; mkdir -p "$OUT/stage/game/scripts/datatables/classtables/realistic"; cp "$S/datatables/classtables/realistic/"*.lua "$OUT/stage/game/scripts/datatables/classtables/realistic/"; cp "$S/global/smartweapons.lua" "$OUT/stage/game/scripts/global/"
-cp "$MSL/step_diff.cpp" "$MSL/step_world.lua" "$OUT/stage/msl/"; mkdir -p "$OUT/stage/mmod" "$OUT/stage/game/universe/scenes/missions/bsm"; cp "$GAME/universe/scenes/missions/bsm/bsm_01_stationed_at_pearl.scn" "$OUT/stage/game/universe/scenes/missions/bsm/"; cp "$R"/vendor/bsp_src/src/modules/mmod/mmod.* "$OUT/stage/mmod/"
+cp "$MSL/step_diff.cpp" "$MSL/step_world.lua" "$OUT/stage/msl/"; mkdir -p "$OUT/stage/mmod" "$OUT/stage/game/universe/scenes/missions/bsm"; cp "$GAME/universe/scenes/missions/bsm/bsm_01_stationed_at_pearl.scn" "$OUT/stage/game/universe/scenes/missions/bsm/"; cp "$R"/src/game/mmod/mmod.* "$OUT/stage/mmod/"
 python -I -B - "$S/datatables/autoload/vehicleclasses.lua" "$GAME" "$OUT/stage/game" <<'PY'
 import os, re, shutil, sys
 text = open(sys.argv[1], encoding='latin1').read()
@@ -41,7 +41,7 @@ PY
 cp "$R"/src/shared/msl_*.h "$R"/src/shared/r4_ipc.h "$R"/src/shared/r7_ipc.h "$OUT/stage/shared/"; cp "$H/linux_sim.mk" "$OUT/linux_sources.txt" "$OUT/player_units.mk" "$OUT/stage/"; case " $LH_EXTRA " in *" player "*) cp "$R/config/game/replace.ini" "$R/config/game/bsp_ultra.ini" "$OUT/stage/";; esac   # a player build picks rows as the player does (bsp_linux_sim.cpp SERVE_INI)
 # lua/: the Lua and GUI headers of this tree: gen_src/modules (generated, untracked) when present, else the tracked src/game/script/lua_cpp and src/game/ui/gui
 # (a fresh worktree such as the pre-flight's has no gen_src)
-# gen_src/: port.py overlay = the player build's clean/gen_src (vendor/bsp_src/src with the inline asm replaced, untracked); own/ai/ports, gun_fire.h,
+# gen_src/: port.py overlay = the player build's clean/gen_src (src/game through vendor_map.tsv with the inline asm replaced, untracked); own/ai/ports, gun_fire.h,
 # motion.cpp and the Lua headers include it. overlay needs no MSVC (no env64.txt).
 # wrap/: the wrap modules are written on the host (linux/wraps_gen.py: port.py wrap_text over g++ -E), so port.py, its tables and
 # modules.json go along; nothing is borrowed from a player tree.
