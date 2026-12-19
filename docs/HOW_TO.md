@@ -13,7 +13,7 @@ Example: on a landing beach a soldier falls when a shot passes closer than 2 met
    {0x428420, "weapon_impact", "hitSoldiers", GAME_MEMBER(hitSoldiers)},
    ```
    The second word is the name of the part. `config/replace.ini` must have `weapon_impact=1`; without a line the translated function of the game runs and the change does nothing.
-4. Build and look: `python -B build.py`, then `python -B tools/run.py test mission=IJN11 play=60` (take a mission where the thing happens). The log `out/run/test/guest64.log` names at the start every function that is on.
+4. (Source of the renderer/host/imports is `src/x64/...`; `src/platform` is retired, see `src/_retired/platform_render_20261219/README.txt`.) Build and look: `python -B build.py`, then `python -B tools/_retired/old_build_20261219/run.py test mission=IJN11 play=60` (take a mission where the thing happens). The log `out/run/test/guest64.log` names at the start every function that is on.
 5. Write one line in `docs/BEHAVIOUR_CHANGES.md`: what, why, where.
 
 ## Add something new
@@ -25,7 +25,7 @@ void fell(Landing& landing, Soldier& soldier) {
     ...
 ```
 - A switch for the player: `ultra::IniInt("my_part", "enabled", 0)` reads `[my_part] enabled=` from `bsp_ultra.ini`.
-- A new file: put it into the folder of its subject and add it to `src/game/modules.json`: `"my_part": { "source": "src/game/weapons/my_part.cpp", "include": [] }`.
+- A new file: put it into the folder of its subject and add its row to `src/game/vendor_map.tsv` (`<path in the staged BSP_SRC>`, TAB, `<path in the repository>`); `tools/build/tree_drift.py` fails the build for an unmapped file.
   The build takes it from there.
 
 ## Replace one more translated function

@@ -101,7 +101,7 @@ clean.lib + same modules.json order ⇒ same `.CRT$XCU` order ⇒ same winners.
 `build.py` (main e641aa1): `tools/lifter/gen_all.py` → `out/gen` (69,716 + 1,626 = 71,342 functions: newer lifter than TRAIN3, which has 71,417),
 `tools/build/wrap.py` for **210** modules of `src/game/modules.json` (reorganised layout `src/game/<subject>/<module>`), the same MODULE/PLAIN/CODE flags,
 **no** precompiled header, objects named `out/obj/<path with __>.obj`, link order = `ours` sorted by folder, extras, modules in modules.json order,
-`out/gen` sorted; output `out/bin/bsp64.exe`, `bsp_r4.dll` (+ bink64.dll) from `src/platform/render`. It is a periodic import ("Pull guest64 63bbfad,
+`out/gen` sorted; output `out/bin/bsp64.exe`, `bsp_r4.dll` (+ bink64.dll) from `src/platform/render` (retired 19.12, B10.91, to `src/_retired/platform_render_20261219`; the live renderer is `src/x64/renderer`, and `tools/build/tree_drift.py` now fails the build on a second copy of a live renderer/host/imports file outside `src/x64`). It is a periodic import ("Pull guest64 63bbfad,
 BSP_Source 817f16c") of older states, not the player build.
 
 ## 3. Migration plan

@@ -31,12 +31,16 @@ P = 'builds/' + PREV if PREV and os.path.isdir('builds/' + PREV) else None
 cmd = lambda b: open(b + '/judge.cmd').read() if os.path.exists(b + '/judge.cmd') else ''
 if P and cmd(B) != cmd(P) and not os.environ.get('FAST_FORCE'): full('judge objects / core differ from %s' % PREV)
 cov = lambda b: sorted((f, md5(b + '/o_cov/' + f)) for f in os.listdir(b + '/o_cov')) if os.path.isdir(b + '/o_cov') else []
-if P and cov(B) != cov(P) and not os.environ.get('FAST_FORCE'): full('coverage copies differ from %s' % PREV)
+FNI = not os.environ.get('NOFNIDX')   # 16.12 agent 7: function-level change detection (fnidx.py); the coverage copies differ in EVERY build that changed anything (they hold the row list), so that test made every real build LIGHT: the change rows never ran
+if not FNI and P and cov(B) != cov(P) and not os.environ.get('FAST_FORCE'): full('coverage copies differ from %s' % PREV)
 changed = []
 for f in (sorted(os.listdir(B + '/o')) if P and not LIGHT else []):   # LIGHT: the judge itself changed (every row moves): no object diff, the critical set only
     if f.endswith('.o') and md5(B + '/o/' + f) != md5(P + '/o/' + f): changed.append(f)
 names = set()
-for f in changed:
+if FNI and P and not LIGHT:
+    fr = subprocess.run([sys.executable, 'fnidx.py', BUILD, PREV], capture_output=True, text=True, errors='replace'); sys.stderr.write(fr.stderr)
+    names = {n.split('::')[-1] for n in fr.stdout.split('\n') if n}; changed = [x for x in changed]
+for f in ([] if FNI else changed):
     nm = subprocess.run(['nm', '-C', B + '/o/' + f], capture_output=True, text=True, errors='replace').stdout
     names |= {m.split('::')[-1] for m in re.findall(r'x32::FnT<.+?>::adapt<\(x32::Conv\)\d+, &(.+?)>\(x32::Cpu&\)', nm)}
 ch = {v for n in names for v in byname.get(n, [])}
@@ -75,10 +79,27 @@ random.seed(BUILD)
 mem = [v for v in allva if re.search(r'memory|alloc|container|library|heap|pool|strings', mod.get(v, ''))]; random.shuffle(mem)
 sub = {k: [v for v in allva if re.search(k, mod.get(v, ''))] for k in ('physics', r'\bai|_ai|ai_', 'weapon|gun|missile|torpedo', 'ship', 'mission')}
 [random.shuffle(x) for x in sub.values()]
+hot = [l.split('\t')[0] for l in open('gate/hot_rows.tsv') if l[:1] != '#'] if os.path.exists('gate/hot_rows.tsv') else []   # 17.12 agent 8: the most-called rows of the flights (hot path), always
+CRIT += min(len(hot), int(os.environ.get('HOT', '300'))); add(hot, 'hot path', int(os.environ.get('HOT', '300')))
 add(ever, 'ever found', 150); add(random.sample(ob, len(ob)), 'open baseline', 60); add([v for v, _ in capn.most_common()], 'most captured', 80); add(mem, 'memory/containers', 60)
 for k, vs in sub.items(): add(vs, 'subsystem ' + k.split('|')[0].strip('\\b_'), 25)
 cs = {v for v, _ in crit}
-L = sorted(ch | imp | cs); open(out, 'w').write('\n'.join(L) + '\n')
+# 17.12 faultsim (owner: gate <= 15 min): a budget of FAST_MAX row units (a row at the full case count = 1, an impact row at FAST_NLOW cases = 0.4).
+# Critical rows always run in full; changed rows in full while they fit (a mass change, e.g. a header every K3 caller inlines, is sampled by BUILD seed);
+# changed rows that did not fit go to out/gate_deferred.lst and run first in the next gates (nothing is dropped); impact rows run with FAST_NLOW cases.
+MAXR = int(os.environ.get('FAST_MAX', '4500')); NLOW = int(os.environ.get('FAST_NLOW', '12')); DEF = 'out/gate_deferred.lst'
+carried = [l.strip() for l in open(DEF)] if os.path.exists(DEF) else []
+carried = [v for v in dict.fromkeys(carried) if v in ALL and v not in cs and v not in ch]
+room = MAXR - len(cs); full_rows = set(cs); later = []
+for group in (carried, sorted(ch)):
+    g = list(group)
+    if len(g) > room: random.Random(BUILD + str(len(g))).shuffle(g)
+    take = g[:max(room, 0)]; later += g[len(take):]; full_rows |= set(take); room -= len(take)
+low = sorted(imp - full_rows); nlow = int(max(room, 0) / 0.4)
+if len(low) > nlow: random.Random(BUILD + 'imp').shuffle(low); low = sorted(low[:nlow])
+open(DEF, 'w').write(''.join(v + '\n' for v in dict.fromkeys(later)))
+L = sorted(full_rows) + ['%s@%d' % (v, NLOW) for v in low]; open(out, 'w').write('\n'.join(L) + '\n')
+sys.stderr.write('fastlist budget: %d full (%d critical, %d changed+carried), %d impact at %d cases, %d deferred to the next gate\n' % (len(full_rows), len(cs), len(full_rows) - len(cs), len(low), NLOW, len(later)))
 why = collections.Counter(w for _, w in crit)
 open(out[:-4] + '.sel', 'w').write(''.join('%s\tchanged\n' % v for v in sorted(ch)) + ''.join('%s\timpact\n' % v for v in sorted(imp)) + ''.join('%s\t%s\n' % x for x in crit))
-print(out, 'LIGHT (%s)' % LIGHT if LIGHT else 'FAST', len(L), 'rows: %d changed (%d objects vs %s), %d impact (callers, depth %s), %d critical (%s)' % (len(ch), len(changed), PREV, len(imp), os.environ.get('IMPACT_DEPTH', '2'), len(cs), ', '.join('%s %d' % kv for kv in why.items())))
+print(out, 'LIGHT (%s)' % LIGHT if LIGHT else 'FAST', len(L), 'rows (%d deferred, %d impact at %d cases): %d changed (%d objects vs %s), %d impact (callers, depth %s), %d critical (%s)' % (len(later), len(low), NLOW, len(ch), len(changed), PREV, len(imp), os.environ.get('IMPACT_DEPTH', '2'), len(cs), ', '.join('%s %d' % kv for kv in why.items())))

@@ -56,10 +56,17 @@ struct DX9V { float4 pos : SV_Position; float4 t0 : TEXCOORD0; float4 t1 : TEXCO
 // ------------------------------------------------------------------ tien ich
 // gap p ve +-256 truoc khi bam: xa goc ban do p * 456 vuot do chinh xac float32, frac() ra gan hang so (nhieu bot thanh
 // khoi / phang tu ~1-3 km). |p| < 256 cho ket qua y het ban cu (nen mang macro xz/700 khong doi).
+// oceanopt 19/12 (hash lattice): hash21 runs only in CS_HashLattice (end of this file), once at V5 init, into a 513 x 513 R32F table:
+// entry (x + 256, y + 256) = hash21(x, y), x, y = -256..256. The PS needs hash21 only at integer points (value noise corners, and
+// wake_s2.hlsli's wkNoiseD / Worley through wkHashL): it wraps the point as hash21 does (exact for integers) and Loads the entry.
+// Same values, ~10 ALU less per hash. tools/checks/ocean_ps_check.py: no PS variant may contain the ALU hash outside Worley's off-lattice one.
 float hash21(float2 p) { p -= 512.0 * round(p / 512.0); p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
+Texture2D<float> tHashLattice : register(t11);
+float latticeHash(float2 i) { float2 w = i - 512.0 * round(i / 512.0); return tHashLattice.Load(int3(int2(w) + 256, 0)); }   // i: integer-valued
+#define WK_LATTICE 1
 float vnoise(float2 p) {
     float2 i = floor(p), f = frac(p); float2 w = f * f * (3.0 - 2.0 * f);
-    return lerp(lerp(hash21(i), hash21(i + float2(1, 0)), w.x), lerp(hash21(i + float2(0, 1)), hash21(i + float2(1, 1)), w.x), w.y);
+    return lerp(lerp(latticeHash(i), latticeHash(i + float2(1, 0)), w.x), lerp(latticeHash(i + float2(0, 1)), latticeHash(i + float2(1, 1)), w.x), w.y);
 }
 // cube troi cua game, xu ly nhu ocean0F3 (C91: x cong, y mu, z chia, w do bao hoa), lod theo roughness
 float3 skyGame(float3 d, float lod) {
@@ -450,10 +457,16 @@ PSOUT PS_OceanV5(DX9V IN) {
     o = dc.x * (o - refr) + refr;
     if (0.5 < C[34].y) o = min(o * 120.0, pow(abs(o), 0.25) * 23.0);
     float4 oC0 = float4(o, 1.0);
+#ifndef V5_ATEST
+#define V5_ATEST 1
+#endif
+#if V5_ATEST   // oceanopt 19/12: V5_ATEST=0 = the same PS without the alpha-test discard. The host binds it when the game's alpha test passes alpha 1.0
+                // (the sea always writes 1.0): no discard in the PS lets the GPU test depth / stencil BEFORE shading (early Z) although the sea writes depth
     { float a_ = oC0.w; float r_ = g_fix.y; int f_ = (int)g_fix.x;
       bool p_ = f_ == 0 || f_ == 8 || (f_ == 2 && a_ < r_) || (f_ == 3 && a_ == r_) || (f_ == 4 && a_ <= r_) ||
                 (f_ == 5 && a_ > r_) || (f_ == 6 && a_ != r_) || (f_ == 7 && a_ >= r_);
       if (!p_) discard; }
+#endif
     OUT.oC0 = oC0;
     return OUT;
 }
@@ -482,4 +495,12 @@ void CS_SurfaceV5(uint3 id : SV_DispatchThreadID) {
     float prev = csPrev.Load(int3(p, 0)).w;
     float foam = max(prev * exp(-csFoam.w * csFoam.x), saturate((csFoam.y - J) * csFoam.z));
     csOut[p] = float4(slope, J, foam);
+}
+
+// oceanopt 19/12: the hash lattice table (see hash21): one thread per entry, 513 x 513, run once by the host at V5 init
+RWTexture2D<float> latOut : register(u0);
+[numthreads(8, 8, 1)]
+void CS_HashLattice(uint3 id : SV_DispatchThreadID) {
+    if (id.x > 512 || id.y > 512) return;
+    latOut[id.xy] = hash21(float2(id.xy) - 256.0);
 }

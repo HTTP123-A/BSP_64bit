@@ -55,12 +55,9 @@ P = {
     'src': SRC,
     'mod': MOD,
     'build_py': j(SRC, 'tools', 'build', 'product.py'),   # 17/12: THE product build (player.py -> pack_player.py); the old build.py is retired
-    'package_py': j(SRC, 'tools', 'package.py'),
     'pack_player_py': j(SRC, 'tools', 'build', 'pack_player.py'),   # player package from a player.py build (G6 layout; --layout old)
     'assets_py': j(SRC, 'tools', 'build', 'assets.py'),
     'playing_py': j(SRC, 'tools', 'build', 'playing.py'),
-    'gate_py': j(SRC, 'tools', 'gate.py'),
-    'run_py': j(SRC, 'tools', 'run.py'),
     'translated_py': j(SRC, 'tools', 'translated.py'),
     'setup_ps1': j(SRC, 'tools', 'setup', 'setup.ps1'),
     'build_game_ps1': j(SRC, 'tools', 'setup', 'build_game.ps1'),   # the old setup.ps1 (build + place game data), 16/12

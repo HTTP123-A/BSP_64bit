@@ -15,7 +15,8 @@ void String::resize(s32 newLength, bool keepText) {
         return;
     }
     char* block = static_cast<char*>(poolAllocate(static_cast<u32>(newLength) + 1));
-    if (keepText && characters) std::memcpy(block, characters.get(), static_cast<size_t>(std::min(length, newLength)));
+    if (keepText && characters)                                           // the exe takes the smaller length UNSIGNED (41DDA0 cmp/jbe): an old length of -1 keeps newLength bytes, not 4 GB
+        std::memcpy(block, characters.get(), std::min(static_cast<u32>(length), static_cast<u32>(newLength)));
     destroy();
     block[newLength] = 0;
     length = newLength;

@@ -5,7 +5,7 @@ import filecmp, glob, os, re, shutil, subprocess, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/'); os.chdir(ROOT); sys.path.insert(0, 'tools/build')
 import toolchain, assets
 from locks import SET, compiler_slot, playing
-P = 'out/package/BSP64'; FILMS = 'src/platform/films/bink64/'; opt = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
+P = 'out/package/BSP64'; FILMS = 'src/x64/imports/films/bink64/'; opt = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
 def put(a, b): os.makedirs(os.path.dirname(P + '/' + b), exist_ok=True); shutil.copy2(a, P + '/' + b)
 def starter():
     cmd = [toolchain.tool('cl.exe'), '/nologo', '/O1', '/EHsc', '/std:c++20', '/utf-8', '/MT', '/Brepro', 'src/start/start.cpp', '/Foout/obj/start.obj', '/Feout/bin/start.exe', '/link', '/Brepro', '/SUBSYSTEM:WINDOWS', 'user32.lib']

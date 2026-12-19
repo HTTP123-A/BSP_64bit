@@ -3,6 +3,7 @@
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 #include "../shared/geometry.h"
+#include "own/shared/exe_frame.h"
 
 namespace game::physics {
 namespace {
@@ -45,10 +46,18 @@ bool meetsWay(const Node* node, const Vec3* start, const Vec3* end, u32 hit, u32
     if (!enterBox(node->box, {*start, *end}, place)) return false;
     return call<bool>(::game::exe::fn::hit::traceInTree, node, {start, end, hit, flags, 0});
 }
+// 87FEC0: the exe's frame is 24 bytes of locals and the saved esi, edi; the end of the shot's way (entry - 12) and the point met (entry - 24)
+// lie in it, where the drawn part's virtual call finds them
+constexpr u32 kThingMeetsShotFrame = 32;
+constexpr s32 kWayEnd = -12, kPointMet = -24;
 bool drawnThingMeetsShot(void* thing, const Shot* shot, Hit* hit) {
+    const u32 entry = cpu().esp;
+    ExeFrame frame(kThingMeetsShotFrame);
     void* drawn = field<0x3D0>(thing);
-    const Vec3 end = shot->start + shot->direction * shot->length;
-    Vec3 place;
+    Vec3& place = frameWord<Vec3>(entry, kPointMet);
+    place = shot->direction * shot->length;                               // the exe makes the three products in the words of the point met, then adds the start
+    Vec3& end = frameWord<Vec3>(entry, kWayEnd);
+    end = shot->start + place;
     return drawn && callVirtual<bool>(drawn, kMeetsWay, {&shot->start, &end, &place}) && tell(*hit, thing, place);
 }
 constexpr u32 kPartInThing = 0x344, kPartInFallen = 0x1A4;

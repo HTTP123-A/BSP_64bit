@@ -2,7 +2,7 @@
 
 Not changed yet: ad7c builds B10.6 from this tree. Found with a search for Vietnamese letters and for common unaccented Vietnamese words
 in string literals of `src/`, `tools/`, `build.py`, `config/`. Comments for developers are not listed. `tools/setup/setup.ps1` is already English.
-The overlay (`src/shared/perf_overlay.h`, `src/platform/render/host_dx11/bsp_r4host_perf.inl`) prints only English; their Vietnamese is in comments only.
+The overlay (`src/shared/perf_overlay.h`, `src/x64/renderer/src/host_dx11/bsp_r4host_perf.inl`) prints only English; their Vietnamese is in comments only.
 
 Total: **12** launcher message strings (11 error boxes), **1** log file suffix, **7** boot.ini comment lines (6 in `src/start/boot.ini`, 1 only in
 installed `boot.ini` files), **1** help file (19 Vietnamese lines, renamed), **18** log lines with "CHUA THU" = **39** items.
@@ -106,12 +106,12 @@ These go into `logs\guest64.log` / `engine.log` that players send. Proposal: rep
 | src/game/units/vehicle_device/replace/vdclass_replace.cpp:254 | `(CHUA THU)` |
 | src/game/units/vehicle_device/replace/vdclass_replace.cpp:330 | `(CHUA THU)` |
 | src/game/world/fast_lists/src/fast_lists.cpp:63 | `(CHUA THU)` |
-| src/platform/render/host_dx11/bsp_r4host.cpp:2893 | `(CHUA THU)` |
-| src/platform/render/host_dx11/bsp_r4host_fp.inl:79 | `(CHUA THU)` |
-| src/platform/render/host_dx11/bsp_r4host_pt.inl:26 | `CHUA THU` |
-| src/platform/render/host_dx11/hitch_host_frame.inl:17 | `(CHUA THU)` |
+| src/x64/renderer/src/host_dx11/bsp_r4host.cpp:2893 | `(CHUA THU)` |
+| src/x64/renderer/src/host_dx11/bsp_r4host_fp.inl:79 | `(CHUA THU)` |
+| src/x64/renderer/src/host_dx11/bsp_r4host_pt.inl:26 | `CHUA THU` |
+| src/x64/renderer/src/host_dx11/hitch_host_frame.inl:17 | `(CHUA THU)` |
 
 ## Not user-facing (no change needed)
 - Vietnamese in comments of `src/game/**` (ballistic, guns, AI planner, physics) and of the overlay sources.
-- `src/platform/films/bink64/ffmpeg/**`: non-ASCII letters in author names of the FFmpeg headers.
+- `src/x64/imports/films/bink64/ffmpeg/**`: non-ASCII letters in author names of the FFmpeg headers.
 - Install/build tools (`build.py`, `tools/package.py`, `tools/build/*.py`, `tools/run.py`, `tools/gate.py`) already print English.

@@ -9,7 +9,7 @@
 //   double KeyNum(Ent, key)  (lua_tonumber of e.key: numeric strings convert, else 0);
 //   double ClassNum(Ent, key, double def)  (e.Class and e.Class.key or def);  bool PartyDiffers(Ent, Ent);
 //   std::string Str(Ent, key)  (tostring(e.key));  bool CanAsk(Ent);  bool AttackTarget(Ent, Ent& cur);
-//   bool FindTarget(Ent, Ent& out);  bool TomahawkAllowed(Ent);  double Lerp(const char* table, double x);
+//   bool Retarget(Ent unit, Ent spec, Ent& out)  (msl_policy.h: the new target of a datalink missile, 0 = none; false = Lua error);  bool TomahawkAllowed(Ent);  double Lerp(const char* table, double x);
 //   bool GN(table, key, double&);  bool GB(table, key);  double FuzeDamage(double classId, double def);
 //   GuideState& GuideFor(double key, double now);
 //   void SetNum/SetNil/SetTrue/SetEnt/SetVec(Ent, key, ...);
@@ -24,6 +24,7 @@
 #include <cstdio>
 #include <string>
 #include "msl_core.h"
+#include "msl_policy.h"
 
 // MSVC x86 returns a double through st(0) and may do the next multiply on the x87, which the game runs at 24-bit precision
 // (LOGIC64 found 20 such fmul/fdiv in msl_step.cpp, 08/12): every helper that returns a double is forced inline.
@@ -180,11 +181,24 @@ template <class H> bool MissileStepBody(H& h, Ent unit, Ent spec) {
     double specCruise0 = 0;
     h.Num(spec, "cruise", specCruise0);
     const double lostSpeed = NumOr(h, unit, "MslCruise", specCruise0);
-    // Tomahawk: only ships and forts; no target or target lost: it climbs and blows itself up in the air (LostClimb)
+    const bool datalink = policy::retargets(static_cast<int>(cid));       // msl_policy.h: may be given a new target in flight
+    // Tomahawk: only ships and forts. No target or target lost: a datalink missile asks for a new one (Retarget, every kRetargetRetrySeconds);
+    // none found (or no link): it climbs and blows itself up in the air (LostClimb)
     if (tomahawk && !selected && !h.TomahawkAllowed(t)) {
-        if (!h.Truthy(unit, "MslLostAt")) h.Log(std::string("MSL Tomahawk end ") + (t ? "target-lost" : "no-lock"));
-        h.SetNil(unit, "MslTarget");
-        return LostClimb(h, unit, p, "MslSpeed", lostSpeed, "Tomahawk");
+        Ent nt = 0;
+        if (datalink && now - NumOr(h, unit, "MslOrder", -100) >= policy::kRetargetRetrySeconds) {
+            h.SetNum(unit, "MslOrder", now);
+            if (!h.Retarget(unit, spec, nt)) return false;
+        }
+        if (nt) {
+            h.Log("MSL " + h.Str(spec, "name") + " retarget -> " + h.Str(nt, "Name") + " (datalink)");
+            h.SetEnt(unit, "MslTarget", nt);
+            t = nt;
+        } else {
+            if (!h.Truthy(unit, "MslLostAt")) h.Log(std::string("MSL Tomahawk end ") + (t ? "target-lost" : "no-lock"));
+            h.SetNil(unit, "MslTarget");
+            return LostClimb(h, unit, p, "MslSpeed", lostSpeed, "Tomahawk");
+        }
     }
     if (t && h.Truthy(t, "Dead")) {
         t = 0;
@@ -207,22 +221,22 @@ template <class H> bool MissileStepBody(H& h, Ent unit, Ent spec) {
         Ent cur = 0;
         if (h.CanAsk(unit)) okC = h.AttackTarget(unit, cur);
         double order;
-        if (okC && cur && !h.Truthy(cur, "Dead") && h.PartyDiffers(cur, unit)) {
+        if (okC && cur && !h.Truthy(cur, "Dead") && h.PartyDiffers(cur, unit) && (t || datalink)) {   // fire and forget: what it lost stays lost
             t = cur;
             h.SetEnt(unit, "MslTarget", cur);
         } else if (!h.Num(unit, "MslOrder", order)) {
             return false;   // Lua: arithmetic on nil
         } else if (now - order >= 2) {
             h.SetNum(unit, "MslOrder", now);
-            if (!t) {
-                if (!h.FindTarget(unit, t)) return false;
+            if (!t && datalink) {
+                if (!h.Retarget(unit, spec, t)) return false;
                 h.SetEnt(unit, "MslTarget", t);
             }
             if (t) h.PilotSetTarget(unit, t);
         }
     }
     if (!t && !selected && !boosting) return LostClimb(h, unit, p, "MslSpeed", lostSpeed, h.Str(spec, "name") + " no target");   // nothing left to hit
-    if (t && h.Truthy(unit, "MslLostAt")) h.SetNil(unit, "MslLostAt");     // a new target (FindTarget of a unit missile): the climb is off
+    if (t && h.Truthy(unit, "MslLostAt")) h.SetNil(unit, "MslLostAt");     // a new target (Retarget of a datalink missile): the climb is off
     double last;
     Vec3 prev;
     if (!h.Num(unit, "MslLast", last)) return false;

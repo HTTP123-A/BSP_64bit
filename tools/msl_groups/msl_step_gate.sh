@@ -12,7 +12,7 @@ G="$GAME/scripts"; [ -f "$G/global/smartweapons.lua" ] || { echo "INFRA: no $G/g
 O="$(mktemp -d)"; S="$O/stage"; mkdir -p "$S/game/scripts/datatables/autoload" "$S/game/scripts/global" "$S/msl" "$S/shared"
 cp "$G/fundamentals.lua" "$S/game/scripts/"; cp "$G/datatables/shipglobals.lua" "$G/datatables/scriptoptions.lua" "$S/game/scripts/datatables/"
 cp "$G/datatables/autoload/vehicleclasses.lua" "$S/game/scripts/datatables/autoload/"; cp "$G/global/smartweapons.lua" "$S/game/scripts/global/"
-cp "$MSL/step_diff.cpp" "$MSL/step_world.lua" "$S/msl/"; cp "$R"/src/shared/msl_*.h "$S/shared/"
+cp "$MSL/step_diff.cpp" "$MSL/step_world.lua" "$S/msl/"; cp "$R"/src/shared/msl_*.h "$R/src/shared/salvo_plan.h" "$S/shared/"
 cp "$R/tools/msl_groups/shot_test.cpp" "$R/src/x64/clean/own/weapons/missiles/missile_host.h" "$R/src/x64/clean/own/weapons/missiles/shot_inbox.h" "$S/msl/"
 cat > "$S/run.sh" <<'EOS'
 renice -n 19 $$ >/dev/null

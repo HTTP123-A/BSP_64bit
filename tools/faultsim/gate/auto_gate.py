@@ -9,21 +9,48 @@ local trees (git archive, abi_check) and g2_status.txt; big only runs the shards
 import os, re, sys, time, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); SUB = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub'
 ST = SUB + r'\g2_status.txt'; DONE = SUB + r'\faultsim_data\gate\auto_done.txt'
-HOSTS = os.environ.get('GATE_HOSTS', 'a40:100,big:14,pctest:6')
+HOSTS = os.environ.get('GATE_HOSTS', 'a40:84,big:14,pctest:4')
 def packages():
     out = {}
     for l in open(ST, encoding='utf-8', errors='replace'):
         if not re.search(r'packag', l, re.I) or 'never packaged' in l: continue
         m = re.search(r'\b(B10\.\d+)\b', l); t = re.search(r'(\w+_wt)', l); r = re.search(r'\b([0-9a-f]{9})\b', l)
         if m and t and r: out[m.group(1)] = (t.group(1), r.group(1))
+    # 18.12 faultsim2: lane B's lines since B10.62 read '=== dd.mm hh:mm LANE B: B10.NN INSTALLED (... merged into main <9-hex>)': nothing matched, B10.62..B10.84 were never gated.
+    # Safety net behind the pack_player.py hook (gate_on_pack.py): the first 9-hex word after 'main ' / 'branch ... =' counts as the revision (tree BSP_Source); done.txt dedupes by label.
+    for l in open(ST, encoding='utf-8', errors='replace'):
+        m = re.search(r'LANE B: (B10\.\d+) INSTALLED\b', l)
+        if m and m.group(1) not in out:
+            r = re.search(r'\bmain ([0-9a-f]{9})\b', l) or re.search(r'\b([0-9a-f]{9})\b', l[m.end():])
+            if r: out[m.group(1)] = ('BSP_Source', r.group(1))
     return out
 def done(): return set(l.split()[0] for l in open(DONE, encoding='utf-8') if l.strip()) if os.path.exists(DONE) else set()
 def post(line):
     with open(ST, 'a', encoding='utf-8') as f: f.write(line + '\n')
     print(line, flush=True)
+LOCK = SUB + r'\faultsim_data\gate\gate_run.lock'
+def take_lock(b):
+    # 18.12 faultsim2: one gate at a time (the hook of pack_player.py and the --loop poller can both ask); a lock whose pid is dead is stale
+    while True:
+        try:
+            fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(fd, ('%d %s %s\n' % (os.getpid(), b, time.strftime('%H:%M'))).encode()); os.close(fd); return
+        except FileExistsError:
+            try: old = int(open(LOCK).read().split()[0])
+            except Exception: old = 0
+            if not old or not alive(old):
+                try: os.replace(LOCK, LOCK + '.stale')
+                except OSError: pass
+                continue
+            time.sleep(30)
 def gate(b, tree, rev):
     import playing_wait; playing_wait.wait_not_playing('gate ' + b)
-    T = 'C:\\BSP\\' + tree; sw = os.path.join(T, 'out', 'package', b, 'BSP64', 'bin', 'clean', 'replace.ini'); t0 = time.time()
+    take_lock(b)
+    try: gate1(b, tree, rev)
+    finally:
+        try: os.remove(LOCK)
+        except OSError: pass
+def gate1(b, tree, rev):
+    T = tree if os.path.isabs(tree) else 'C:\\BSP\\' + tree; sw = os.path.join(T, 'out', 'package', b, 'BSP64', 'bin', 'clean', 'replace.ini'); t0 = time.time()
     if not os.path.exists(sw): sw = None
     cmd = [sys.executable, '-B', os.path.join(HERE, 'gate.py'), '--tree', T, '--rev', rev, '--hosts', HOSTS] + (['--switches', sw] if sw else [])
     r = subprocess.run(cmd, capture_output=True, text=True, errors='replace')

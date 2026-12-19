@@ -501,10 +501,10 @@ int strnicmp(const char* a, const char* b, size_t n) {   // __ascii_strnicmp 0xC
     if (g_mut == 12) return x - y;
     return x < y ? -1 : 1;
 }
-const wchar_t* wcsstr(const wchar_t* s, const wchar_t* k) {
+const wchar16* wcsstr(const wchar16* s, const wchar16* k) {
     if (!*k) return s;
     for (; *s; ++s) {
-        const wchar_t* p = s; const wchar_t* q = k;
+        const wchar16* p = s; const wchar16* q = k;
         while (*p && *q && *p == *q) { ++p; ++q; }
         if (!*q) return s;
     }

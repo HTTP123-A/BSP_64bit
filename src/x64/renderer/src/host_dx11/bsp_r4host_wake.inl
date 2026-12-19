@@ -49,7 +49,7 @@ constexpr int kTrailN = 128;   // WAKE_TRAIL_N
 static std::vector<wake::Ship2> g_ships; static wake::Head g_head{};
 static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_csRuns = 0, g_lastShipFrame = 0, g_vsPatched = 0;
 static bool g_have = false, g_failed = false, g_foamOk = false;
-static ComPtr<ID3D11PixelShader> g_ps; static ComPtr<ID3D11Buffer> g_cb; static ComPtr<ID3D11ComputeShader> g_cs; static ComPtr<ID3D11SamplerState> g_smp;
+static ComPtr<ID3D11PixelShader> g_ps, g_psNoAT; static ComPtr<ID3D11Buffer> g_cb; static ComPtr<ID3D11ComputeShader> g_cs; static ComPtr<ID3D11SamplerState> g_smp;
 static ComPtr<ID3D11ComputeShader> g_csTrail; static ComPtr<ID3D11Texture2D> g_trail; static ComPtr<ID3D11ShaderResourceView> g_trailSrv; static ComPtr<ID3D11UnorderedAccessView> g_trailUav;
 static ComPtr<ID3D11Texture2D> g_foam[2]; static ComPtr<ID3D11ShaderResourceView> g_foamSrv[2]; static ComPtr<ID3D11UnorderedAccessView> g_foamUav[2];
 static int g_cur = 0, g_ox = 0, g_oz = 0; static bool g_originSet = false; static uint32_t g_csFrame = ~0u;
@@ -169,6 +169,7 @@ static bool init() {
     if (g_failed) return false;
     g_failed = true;
     if (FAILED(dev->CreatePixelShader(g_psOceanV5Wake, sizeof g_psOceanV5Wake, nullptr, &g_ps))) { Log("ship wake: CreatePixelShader failed: off"); return false; }
+    if (!oceanPsCheck(g_psOceanV5WakeNoAT, sizeof g_psOceanV5WakeNoAT, false, "PS_OceanV5 wake no-discard") || FAILED(dev->CreatePixelShader(g_psOceanV5WakeNoAT, sizeof g_psOceanV5WakeNoAT, nullptr, &g_psNoAT))) g_psNoAT.Reset();   // oceanopt
     D3D11_BUFFER_DESC bd{sizeof(Cb), D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0};
     if (FAILED(dev->CreateBuffer(&bd, nullptr, &g_cb))) { g_ps.Reset(); Log("ship wake: constant buffer failed: off"); return false; }
     D3D11_SAMPLER_DESC sd{D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, 0, 1, D3D11_COMPARISON_NEVER, {0, 0, 0, 0}, 0, D3D11_FLOAT32_MAX};
@@ -291,6 +292,7 @@ static void runTrail(uint32_t ships) {
 }
 // once per frame: scroll + spread + decay + seed (CS_WakeFoam), from g_foam[g_cur] into g_foam[g_cur ^ 1]; uploads c (cbWake)
 static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick, float Dslick) {
+    GpuSection gpuTrails(PG_TRAILS);   // gpuprof: trail + foam CS go to "trails", not to the sea draw that asked for them
     const int ox = (int)floorf(eye[0] / kTexel) - kTex / 2, oz = (int)floorf(eye[2] / kTexel) - kTex / 2;
     const int sx = g_originSet ? ox - g_ox : kTex, sz = g_originSet ? oz - g_oz : kTex;   // first run: nothing to keep
     g_ox = ox; g_oz = oz; g_originSet = true;
@@ -357,7 +359,7 @@ static void stateApply() {   // after init(): textures exist
 static void stateLoad(const uint8_t* p, size_t n) { g_statePending.assign(p, p + n); if (g_ps) stateApply(); }
 
 // called at the end of v5::beforeDraw: the ocean PS and its inputs are bound. eye = cEyePos (PS c6) of the ocean draw
-static void beforeOcean(const float eye[3]) {
+static bool beforeOcean(const float eye[3]) {   // true = the wake PS is bound for this draw
     static bool vsBound = false;
     const bool fresh = g_v.oceanV5Wake && g_have && g_frame - g_listFrame <= kStale;
     static Prep pick[wake::kMaxShips]; uint32_t n = 0;
@@ -371,7 +373,7 @@ static void beforeOcean(const float eye[3]) {
     const bool foamLeft = g_foamOk && g_csRuns && g_frame - g_lastShipFrame < 60u * 120u;   // foam still fading for up to ~2 minutes after the last ship
     if ((!n && !foamLeft) || !g_v.oceanV5Wake || !init()) {
         if (vsBound) { ID3D11Buffer* z = nullptr; ctx->VSSetConstantBuffers(3, 1, &z); vsBound = false; }   // the patched VS reads 0 ships
-        return;
+        return false;
     }
     const uint32_t most = (uint32_t)std::clamp(g_v.oceanV5WakeShips, 1, (int)kMost);
     if (n > most) { std::partial_sort(pick, pick + most, pick + n, [](const Prep& a, const Prep& b) { return a.d < b.d; }); n = most; }
@@ -397,7 +399,7 @@ static void beforeOcean(const float eye[3]) {
     if (g_foamOk && g_csFrame != g_frame) { g_csFrame = g_frame; g_foamDt = 0.0; uploaded = runFoam(c, eye, dt, Hs, n ? pick[0].D[0] : 0.5f, n ? pick[0].D[1] : 1.f); }
     if (!uploaded) {   // second ocean draw of the frame (or no foam history): same origin, no CS
         c.map[0] = g_ox * kTexel; c.map[1] = g_oz * kTexel; c.map[2] = kTexel; c.map[3] = g_foamOk && g_originSet ? 1.f / (kTex * kTexel) : 0.f;
-        D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
+        D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return false;
         memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
         runTrail(n);
     }
@@ -406,7 +408,8 @@ static void beforeOcean(const float eye[3]) {
     ctx->PSSetShaderResources(14, 2, fs); g_b.srv[14] = fs[0]; g_b.srv[15] = fs[1]; ctx->VSSetShaderResources(14, 2, fs);
     ctx->PSSetSamplers(13, 1, g_smp.GetAddressOf()); g_b.smp[13] = g_smp.Get(); ctx->VSSetSamplers(13, 1, g_smp.GetAddressOf());
     g_texDirty = true;
-    ctx->PSSetShader(g_ps.Get(), nullptr, 0); g_b.ps = g_ps.Get();   // the next draw binds its own PS again (g_b.ps differs)
+    ID3D11PixelShader* ps = g_v5NoAT && g_psNoAT ? g_psNoAT.Get() : g_ps.Get();   // oceanopt 19/12: no discard when the alpha test passes 1.0 (early Z)
+    ctx->PSSetShader(ps, nullptr, 0); g_b.ps = ps;   // the next draw binds its own PS again (g_b.ps differs)
     g_draws++; g_shipsDrawn += n;
     if (g_v.oceanV5WakeLog > 0 && n && g_frame % (uint32_t)g_v.oceanV5WakeLog == 0) {   // ocean_v5_wake_log N (replays): the nearest ship's constants every N frames
         const Prep& p = pick[0]; auto v4 = [](const float* x) { static char b[4][96]; static int k; k = (k + 1) & 3; snprintf(b[k], 96, "%.4g %.4g %.4g %.4g", x[0], x[1], x[2], x[3]); return b[k]; };
@@ -415,6 +418,7 @@ static void beforeOcean(const float eye[3]) {
     if (g_draws <= 2) Log("ship wake: ocean draw %u frame %u: %u of %zu ships, Hs %.2f, nearest %.0f m (L %.0f B %.1f v %.1f m/s, h_bow %.2f, turn radius %.0f), box %.0f..%.0f x %.0f..%.0f",
                           g_draws, g_frame, n, g_ships.size(), Hs, n ? pick[0].d : 0.f, n ? pick[0].b[0] : 0.f, n ? pick[0].b[1] : 0.f, n ? pick[0].b[2] : 0.f,
                           n ? pick[0].c[2] : 0.f, n ? pick[0].dd[1] : 0.f, c.box[0], c.box[2], c.box[1], c.box[3]);
+    return true;
 }
 static void summary() {
     if (g_lists || g_v.oceanV5Wake) Log("ship wake: %u lists (%u refused), %u ocean draws with the wake, %.1f ships each, %u foam runs, sea VS patched %u", g_lists, g_bad, g_draws,

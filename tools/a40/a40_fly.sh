@@ -18,10 +18,11 @@ mkdir -p $WINEPREFIX/dosdevices; ln -sfn $B $WINEPREFIX/dosdevices/g:
 { sed 's/\r$//; s/^game=.*/game=G:\\game/' $P/boot.ini.base; echo; echo box=0; echo "$BINI" | tr ';' '\n' | grep .; } | sed 's/$/\r/' > $P/boot.ini
 SHM=/dev/shm/bsp_farm/bspgame; mkdir -p $SHM; U=$(du -sm /dev/shm/bsp_farm | cut -f1); [ "$U" -le 25000 ] || { echo "INFRA: /dev/shm/bsp_farm holds $U MB (limit 30 GB): move old runs out of $SHM/logs first"; exit 2; }
 # 17/12: the package's whole logs folder (guest64.log, calls.txt, captures + snapshot) lives in RAM: writes to the shared /E disk (often 100 % busy)
+# 19/12 faultsim4: cpp_globals.txt (capture_calls.txt gfile=boot\\cpp_globals.txt) is copied too: without it no global was ever captured.
 # stalled the game for minutes and made the quit miss its 20 s (exit 259). The train's own logs folder stays as logs_disk (capture_calls.txt read from it).
 [ -L $P/logs ] || { [ -d $P/logs ] && mv $P/logs $P/logs_disk; }; mkdir -p $P/logs_disk/boot
 L=$SHM/logs/$NAME; rm -rf $L; mkdir -p $L/boot/captures; ln -sfn $L $P/logs
-cp $P/logs_disk/boot/capture_calls.txt $L/boot/ 2>/dev/null; [ -n "$A40_COUNT_KEEP" ] && cp $P/logs_disk/boot/count_calls.txt $L/boot/ 2>/dev/null
+cp $P/logs_disk/boot/capture_calls.txt $P/logs_disk/boot/cpp_globals.txt $L/boot/ 2>/dev/null; [ -n "$A40_COUNT_KEEP" ] && cp $P/logs_disk/boot/count_calls.txt $L/boot/ 2>/dev/null
 rm -rf $P/bin/test
 [ -n "$A40_COUNT_KEEP" ] || printf '*\r\n' > $P/logs/boot/count_calls.txt
 if [ -n "$TINI" ] || [ -n "$A40_TESTALWAYS" ]; then mkdir -p $P/bin/test; cp $B/tools/bsp_test.dll $P/bin/test/; { echo enabled=1; echo "$TINI" | tr ';' '\n' | grep .; } | sed 's/$/\r/' > $P/bin/test/test.ini; cp $P/bin/test/test.ini $O/; fi

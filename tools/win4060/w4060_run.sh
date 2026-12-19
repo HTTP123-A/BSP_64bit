@@ -1,6 +1,7 @@
 # w4060_run.sh - lane B tools: one HIDDEN flight on win4060, the second Windows test machine (17/12). Parallel to the Lenovo; its own lock.
 #   bash tools/win4060/w4060_run.sh NAME PACKAGE_DIR [MISSION] [PLAY_S] [STEPS] [LIMIT_S]
 #     PACKAGE_DIR = folder with BSP64 (e.g. out/package/B10.66). STEPS = hidden_run.ps1 steps ';' separated (empty = smoke: picker, title, MISSION start, RESULT).
+#   W4060_HR_ARGS = more hidden_run.ps1 arguments (e.g. "-Shots '' -ShotClock 0 -D3d9Extra 'gpu_file=...'", gpuprof 18/12).
 #   Result: out/w4060/NAME/{VERDICT.txt,hidden_run.txt,guest64.log,...,shots/*.png}; one line to g2_status.txt; exit 0 PASS, 1 FAIL, 2 INCONCLUSIVE / INFRA, 3 busy.
 # Owner's rule for win4060 (17/12): background only, NOTHING on the screen of the owner (who uses it by remote desktop). So everything runs from an ssh
 # session = Windows session 0 (hidden_run.ps1 refuses any other session): window=0, no SendInput, keys posted to the game's own hidden windows (posted=1),
@@ -32,7 +33,7 @@ J "mkdir -p w4060_xfer" && scp -q -o BatchMode=yes "${BSP_TESTDLL:-C:/BSP/Battle
   && J "scp -q -o BatchMode=yes w4060_xfer/bsp_test.dll w4060_xfer/hidden_run.ps1 $ALIAS:D:/test/w4060/" || { say "INFRA: copy of the driver failed"; exit 2; }
 # 4 the flight (the ssh session waits for it: session 0 ends with it)
 say "flight $NAME on win4060 (hidden), package $RP, mission $MISSION play $PLAY"
-W "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\test\\w4060\\hidden_run.ps1 -Name '$NAME' -Pkg '$RP' -Mission '$MISSION' -Play '$PLAY' -Limit $LIMIT${STEPS:+ -Steps '$STEPS'}" > $O/ssh_out.txt
+W "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\test\\w4060\\hidden_run.ps1 -Name '$NAME' -Pkg '$RP' -Mission '$MISSION' -Play '$PLAY' -Limit $LIMIT${STEPS:+ -Steps '$STEPS'} ${W4060_HR_ARGS:-}" > $O/ssh_out.txt
 # 5 results back
 R="D:/test/w4060/runs/$NAME"; J "rm -rf w4060_xfer/r_$NAME && mkdir -p w4060_xfer/r_$NAME && scp -q -r -o BatchMode=yes '$ALIAS:$R/VERDICT.txt' '$ALIAS:$R/hidden_run.txt' '$ALIAS:$R/logs' '$ALIAS:$R/shots' w4060_xfer/r_$NAME/" ; scp -q -r -o BatchMode=yes "$JUMP:w4060_xfer/r_$NAME/*" $O/; J "rm -rf w4060_xfer/r_$NAME"
 cp $O/logs/*.log $O/logs/*.txt $O/ 2>/dev/null

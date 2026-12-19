@@ -1,5 +1,6 @@
 // flight_controller.cpp - the flight model of one plane: what the stick does at its speed, stall, wrecks that tumble, speeds against a carrier.
 #include "planes_types.h"
+#include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::planes {
@@ -59,16 +60,23 @@ void setWorldVelocity(FlightController* f, const Vec3* velocity) {
     call(::game::exe::fn::planes::refreshLocal, f);
     call(::game::exe::fn::planes::updateForward, f, {0.0f});
 }
+// 7D9CE0: the exe's frame is 12 bytes of locals and the saved ebx, ebp, edi, esi; the parents' velocity (virtual slot 13) is asked into the
+// local at entry - 12 and read through the pointer the call returns, as the exe does
+constexpr u32 kChangeParentFrame = 28;
+constexpr s32 kParentVelocity = -12;
 void changeParent(FlightController* f, Unit* to) {                           // from the air onto a moving deck and back: the speed is against the parent
+    const u32 entry = cpu().esp;
+    ExeFrame frame(kChangeParentFrame);
+    Vec3& room = frameWord<Vec3>(entry, kParentVelocity);
     Unit* from = parentOf(f->plane.get());
     if (from == to) return;
     if (from) {
         const Turn turn = worldPose(from).turn();
-        f->velocity = turn.apply(f->velocity) + velocityOf(from);
+        f->velocity = turn.apply(f->velocity) + *callVirtual<const Vec3*>(from, 13, {&room});
         f->spin = turn.apply(f->spin);
     }
     if (to) {
-        const Vec3 left = f->velocity - velocityOf(to);
+        const Vec3 left = f->velocity - *callVirtual<const Vec3*>(to, 13, {&room});
         const Turn turn = worldInverse(to).turn();
         f->velocity = turn.apply(left);
         f->spin = turn.apply(f->spin);

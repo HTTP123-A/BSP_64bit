@@ -220,27 +220,27 @@ char* strncpy(char* d, const char* s, size_t n) {
     for (; i < n; ++i) d[i] = 0;
     return d;
 }
-int wcsncmp(const wchar_t* a, const wchar_t* b, size_t n) {
+int wcsncmp(const wchar16* a, const wchar16* b, size_t n) {
     if (!n) return 0;
     while (--n && *a && *a == *b) { ++a; ++b; }
     return static_cast<int>(static_cast<unsigned short>(*a)) - static_cast<int>(static_cast<unsigned short>(*b));
 }
-const wchar_t* wcschr(const wchar_t* s, wchar_t c) {
+const wchar16* wcschr(const wchar16* s, wchar16 c) {
     for (; *s && *s != c; ++s) {}
     return *s == c ? s : nullptr;
 }
-size_t wcscspn(const wchar_t* s, const wchar_t* set) {
+size_t wcscspn(const wchar16* s, const wchar16* set) {
     size_t n = 0;
-    for (; s[n]; ++n) { const wchar_t* p = set; while (*p && *p != s[n]) ++p; if (*p) break; }
+    for (; s[n]; ++n) { const wchar16* p = set; while (*p && *p != s[n]) ++p; if (*p) break; }
     return n;
 }
-wchar_t* wcsncpy(wchar_t* d, const wchar_t* s, size_t n) {
+wchar16* wcsncpy(wchar16* d, const wchar16* s, size_t n) {
     size_t i = 0;
     for (; i < n && s[i]; ++i) d[i] = s[i];
     for (; i < n; ++i) d[i] = 0;
     return d;
 }
-int wcsicmp(const wchar_t* a, const wchar_t* b) {   // __ascii_wcsicmp
+int wcsicmp(const wchar16* a, const wchar16* b) {   // __ascii_wcsicmp
     unsigned f, l;
     do {
         f = static_cast<unsigned short>(*a++); if (f >= L'A' && f <= L'Z') f += L'a' - L'A';

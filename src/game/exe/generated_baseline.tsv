@@ -1,5 +1,5 @@
 # generated_baseline.tsv - raw addresses of the game per machine-made folder of src/x64/clean/own (exe_names.py count). Only goes down.
-27	generated_ai
+26	generated_ai
 7	generated_camera_and_input
 102	generated_effects
 92	generated_menu

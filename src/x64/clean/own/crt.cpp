@@ -15,7 +15,7 @@ namespace k = crt2008;
 inline u32 a(const Cpu& c, int i) { return m32(c.esp + 4 + 4 * i); }
 inline double ad(const Cpu& c, int i) { return *gp<double>(c.esp + 4 + 4 * i); }
 inline char* as(const Cpu& c, int i) { return gp<char>(a(c, i)); }
-inline wchar_t* aw(const Cpu& c, int i) { return gp<wchar_t>(a(c, i)); }
+inline k::wchar16* aw(const Cpu& c, int i) { return gp<k::wchar16>(a(c, i)); }   // 16-bit on every platform (Linux wchar_t is 32-bit)
 inline u32 w32(const void* p) { return (u32)(uintptr_t)p; }
 template <u32 VA> void old(Cpu& c) { static const x32::Fn f = x32::core_fn(VA); f(c); }
 inline bool c_locale() { return m32(0x109DE1C) == 0; }
@@ -51,7 +51,7 @@ INT_(strcpy_s_, a(c, 0) && a(c, 1) && a(c, 2) && strnlen(as(c, 2), a(c, 1)) < a(
 inline bool cat_fits(const Cpu& c) { if (!a(c, 0) || !a(c, 1) || !a(c, 2)) return false; const size_t n = a(c, 1), h = strnlen(as(c, 0), n); return h < n && strnlen(as(c, 2), n - h) < n - h; }
 INT_(strcat_s_, cat_fits(c), k::strcat_s(as(c, 0), a(c, 1), as(c, 2)))
 INT_(wcsncmp_, true, k::wcsncmp(aw(c, 0), aw(c, 1), a(c, 2)))
-INT_(wcschr_, true, w32(k::wcschr(aw(c, 0), (wchar_t)a(c, 1))))
+INT_(wcschr_, true, w32(k::wcschr(aw(c, 0), (k::wchar16)a(c, 1))))
 INT_(wcscspn_, true, k::wcscspn(aw(c, 0), aw(c, 1)))
 INT_(wcsncpy_, true, w32(k::wcsncpy(aw(c, 0), aw(c, 1), a(c, 2))))
 INT_(wcsicmp_, c_locale() && a(c, 0) && a(c, 1), k::wcsicmp(aw(c, 0), aw(c, 1)))

@@ -180,7 +180,7 @@ template <class Inner> struct DryHost {
     }
     bool CanAsk(Ent u) { return in.CanAsk(u); }
     bool AttackTarget(Ent u, Ent& cur) { return in.AttackTarget(u, cur); }
-    bool FindTarget(Ent u, Ent& out) { return in.FindTarget(u, out); }
+    bool Retarget(Ent u, Ent spec, Ent& out) { return in.Retarget(u, spec, out); }
     bool TomahawkAllowed(Ent t) { return in.TomahawkAllowed(t); }
     MSL_INLINE double Lerp(const char* t, double x) { return in.Lerp(t, x); }
     bool GN(const char* t, const char* k, double& v) { return in.GN(t, k, v); }

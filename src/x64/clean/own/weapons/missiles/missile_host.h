@@ -12,8 +12,8 @@
 //   game: missile_flight.cpp (a Rocket object); offline: tools/msl_groups/shot_test.cpp (a point that turns and changes speed at once,
 //   as EntityTurnToPosition + SquadronSetSpeed do with a missile plane, BURKE_MSL 16/12).
 // Not (yet): fire-control channels, submarine SpawnNew launches, tube put, SAM magazine / VLS cell relocation (local in smartweapons.lua),
-// a new target when the first one is lost (FindTarget gives none; the launch tick picks one, see pickShipTarget), booster flame on shots
-// (needs AirTravelEfx in bulletclasses.lua).
+// booster flame on shots (needs AirTravelEfx in bulletclasses.lua).
+// A new target when the first one is lost: only a datalink missile asks (msl_policy.h, ShotHost::Retarget); the others burst high (LostClimb).
 #pragma once
 #include <cmath>
 #include <cstdio>
@@ -105,7 +105,8 @@ template <class A, class Body> struct ShotHost : msl::LuaHost<A> {
         cur = Base::Get(e, "MslLaunchTarget");
         return true;
     }
-    bool FindTarget(Ent e, Ent& out) { if (e != self) return Base::FindTarget(e, out); out = 0; return true; }
+    // msl_policy.h: a datalink missile (Tomahawk, AGM-109) whose target is lost asks for a new one; defined below (own rule, no Lua call)
+    bool Retarget(Ent e, Ent spec, Ent& out);
 };
 
 // What the launcher gives a new missile: its vehicle (SmartMissile / SmartSamProfiles / SmartAamFlights key),
@@ -179,25 +180,25 @@ template <class A> double globalNumber(typename A::S* L, const char* table, cons
     A::settop(L, base);
     return v;
 }
-template <class A, class H> void planTargets(H& h, Ent owner, double vehicle, const Vec3& p, PlanResult& r) {
+// GetHpPercentage(e) (1 when the call fails or gives no number)
+template <class A, class H> double healthOf(H& h, Ent e) {
     typename A::S* const L = h.L;
     const int base = A::gettop(L);
-    if (!owner || h.Truthy(owner, "Dead") || !h.Num(owner, "Party", r.side)) return;
-    A::getglobal(L, "SmartMissile");
-    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
-    A::pushnumber(L, vehicle);
-    A::gettable(L, -2);
-    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
-    const Ent spec = A::gettop(L);
-    double range = 0;
-    if (!h.Num(spec, "range", range) || range <= 0) { A::settop(L, base); return; }
-    const bool land = h.Truthy(spec, "land"), tomahawk = vehicle == 972;
-    const double minRange = globalNumber<A>(L, "SmartAuto", "minRange", 0);
-    Ent locked = 0;
-    if (h.CanAsk(owner)) h.AttackTarget(owner, locked);
+    double hp = 1;
+    A::getglobal(L, "GetHpPercentage");
+    A::pushvalue(L, e);
+    if (A::pcall(L, 1, 1) == 0 && A::type(L, -1) == kNumberType) hp = A::tonumber(L, -1);
+    A::settop(L, base);
+    return hp;
+}
+// fn(e, kind) for every table e of recon[side].enemy[kind], kind over MissileShipTypes (+ "landfort" when `land`: a land-attack missile),
+// in the order of Lua's pairs (the global next). e is on the Lua stack while fn runs; the stack is put back after each call.
+template <class A, class H, class F> void forEachEnemy(H& h, double side, bool land, F&& fn) {
+    typename A::S* const L = h.L;
+    const int base = A::gettop(L);
     A::getglobal(L, "recon");
     if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
-    A::pushnumber(L, r.side);
+    A::pushnumber(L, side);
     A::gettable(L, -2);
     if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
     A::getfield(L, -1, "enemy");
@@ -227,34 +228,49 @@ template <class A, class H> void planTargets(H& h, Ent owner, double vehicle, co
             A::pushvalue(L, key);
             if (A::pcall(L, 2, 2) != 0 || A::type(L, key + 1) == kNilType) break;
             const Ent e = key + 2;
-            Vec3 tp;
-            if (A::type(L, e) == kTable && !h.Truthy(e, "Dead") && (!tomahawk || h.TomahawkAllowed(e)) && h.Pos(e, tp)) {
-                const double d = std::sqrt((tp.x - p.x) * (tp.x - p.x) + (tp.z - p.z) * (tp.z - p.z));
-                if (d <= range * msl::salvo::kAntiShipMargin && d >= minRange) {
-                    double score = globalNumber<A>(L, "SmartAutoWeight", kind.c_str(), 1) - d / range;
-                    if (locked && A::rawequal(L, e, locked)) score += 10;
-                    double hp = 1;
-                    A::getglobal(L, "GetHpPercentage");
-                    A::pushvalue(L, e);
-                    if (A::pcall(L, 1, 1) == 0 && A::type(L, -1) == kNumberType) hp = A::tonumber(L, -1);
-                    A::settop(L, key + 2);
-                    const double id = h.KeyNum(e, "ID");
-                    const int wanted = msl::salvo::wanted(kind.c_str(), hp);
-                    const int committed = planEnv().committedOn ? planEnv().committedOn(static_cast<int32_t>(id), static_cast<int32_t>(r.side)) : 0;
-                    if (wanted > committed) r.room += wanted - committed;
-                    if (score > r.anyScore) { r.anyScore = score; r.any = id; }
-                    if (wanted > committed && score > r.bestScore) {
-                        r.bestScore = score; r.best = id; r.name = h.Str(e, "Name"); r.kind = kind; r.health = hp;
-                        r.wanted = wanted; r.committed = committed;
-                    }
-                }
-            }
+            if (A::type(L, e) == kTable) fn(e, kind);
             A::settop(L, key + 1);                                         // the new key ...
             A::insert(L, key);                                             // ... where the old one was
             A::settop(L, key);
         }
         A::settop(L, top);
     }
+    A::settop(L, base);
+}
+template <class A, class H> void planTargets(H& h, Ent owner, double vehicle, const Vec3& p, PlanResult& r) {
+    typename A::S* const L = h.L;
+    const int base = A::gettop(L);
+    if (!owner || h.Truthy(owner, "Dead") || !h.Num(owner, "Party", r.side)) return;
+    A::getglobal(L, "SmartMissile");
+    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
+    A::pushnumber(L, vehicle);
+    A::gettable(L, -2);
+    if (A::type(L, -1) != kTable) { A::settop(L, base); return; }
+    const Ent spec = A::gettop(L);
+    double range = 0;
+    if (!h.Num(spec, "range", range) || range <= 0) { A::settop(L, base); return; }
+    const bool land = h.Truthy(spec, "land"), tomahawk = vehicle == 972;
+    const double minRange = globalNumber<A>(L, "SmartAuto", "minRange", 0);
+    Ent locked = 0;
+    if (h.CanAsk(owner)) h.AttackTarget(owner, locked);
+    forEachEnemy<A>(h, r.side, land, [&](Ent e, const std::string& kind) {
+        Vec3 tp;
+        if (h.Truthy(e, "Dead") || (tomahawk && !h.TomahawkAllowed(e)) || !h.Pos(e, tp)) return;
+        const double d = std::sqrt((tp.x - p.x) * (tp.x - p.x) + (tp.z - p.z) * (tp.z - p.z));
+        if (d > range * msl::salvo::kAntiShipMargin || d < minRange) return;
+        double score = globalNumber<A>(L, "SmartAutoWeight", kind.c_str(), 1) - d / range;
+        if (locked && A::rawequal(L, e, locked)) score += 10;
+        const double hp = healthOf<A>(h, e);
+        const double id = h.KeyNum(e, "ID");
+        const int wanted = msl::salvo::wanted(kind.c_str(), hp);
+        const int committed = planEnv().committedOn ? planEnv().committedOn(static_cast<int32_t>(id), static_cast<int32_t>(r.side)) : 0;
+        if (wanted > committed) r.room += wanted - committed;
+        if (score > r.anyScore) { r.anyScore = score; r.any = id; }
+        if (wanted > committed && score > r.bestScore) {
+            r.bestScore = score; r.best = id; r.name = h.Str(e, "Name"); r.kind = kind; r.health = hp;
+            r.wanted = wanted; r.committed = committed;
+        }
+    });
     A::settop(L, base);
 }
 // a ship's SAMs guided at once: SmartFc.ships[ship.Class.ID].midcourse when FC is on and the class has one (the FC channels, owner 17/12:
@@ -292,6 +308,37 @@ template <class A> Ent pushUnitById(typename A::S* L, double id) {
     A::settop(L, -2);
     if (A::type(L, -1) != kTable) { A::settop(L, -2); return 0; }
     return A::gettop(L);
+}
+// msl_policy.h retarget rule, the C++ twin of luaMissileRetarget (smartweapons.lua): the nearest alive enemy surface target (TomahawkAllowed) inside the
+// cone ahead of the nose and the fuel the shot has left, that the salvo plan has not given all it wants yet (wanted - committed > 0). The new
+// target also becomes the shot's launch target (what UnitGetAttackTarget answers for a shot) so the Tomahawk law does not "reject" it.
+template <class A, class Body> bool ShotHost<A, Body>::Retarget(Ent e, Ent spec, Ent& out) {
+    if (e != self) return Base::Retarget(e, spec, out);
+    out = 0;
+    double range = 0, specCruise = 0, side = 0, deg = 0;
+    this->Num(spec, "range", range);
+    this->Num(spec, "cruise", specCruise);
+    this->Num(e, "Party", side);
+    if (!this->RotY(e, deg)) return false;
+    const double now = this->Now();
+    const double remain = msl::policy::remainingRange(range, now - msl::NumOr(*this, e, "MslBorn", now), msl::NumOr(*this, e, "MslCruise", specCruise));
+    const double a = deg * msl::kRadPerDeg, fx = std::sin(a), fz = std::cos(a);
+    const Vec3 p = body->place();
+    double bestId = 0, bestDist = 0;
+    forEachEnemy<A>(*this, side, this->Truthy(spec, "land"), [&](Ent t, const std::string& kind) {
+        Vec3 tp;
+        if (this->Truthy(t, "Dead") || !this->TomahawkAllowed(t) || !this->Pos(t, tp)) return;
+        const double ex = tp.x - p.x, ez = tp.z - p.z, el = std::sqrt(ex * ex + ez * ez);
+        if (!(el > 1 && el <= remain && (fx * ex + fz * ez) / el >= msl::policy::kRetargetConeCos)) return;
+        const double id = this->KeyNum(t, "ID");
+        const int committed = planEnv().committedOn ? planEnv().committedOn(static_cast<int32_t>(id), static_cast<int32_t>(side)) : 0;
+        if (committed >= msl::salvo::wanted(kind.c_str(), healthOf<A>(*this, t))) return;
+        if (bestId == 0 || el < bestDist) { bestId = id; bestDist = el; }
+    });
+    if (bestId == 0) return true;
+    out = pushUnitById<A>(this->L, bestId);
+    if (out) this->SetEnt(e, "MslLaunchTarget", out);
+    return true;
 }
 // a ship missile that the player did not aim takes the best target with room; none: its launcher's target, else the best at all (it is
 // in the air already; gun_fire.h shipHolds keeps that rare). Logged for the gate: "AUTO <ship> plan <target> id <T> (<dd/ca..> hp N%):

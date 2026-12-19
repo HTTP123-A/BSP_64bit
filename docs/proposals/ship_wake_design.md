@@ -50,7 +50,7 @@ Reference pictures: `C:\BSP\CONTEXT\reference\ship_wakes\` (60-64 World of Warsh
   -> **the wake only changes colour**: no height, no normal, no lighting of its own. This is the "painted 2D" look.
 
 ### 1.4 Host DX11 ocean (what we control)
-- `src\platform\render\host_dx11\bsp_r4host.cpp:387-392`: with `[v] ocean_v5=1` the PS of `ocean0F3/0T3` and
+- `src\x64\renderer\src\host_dx11\bsp_r4host.cpp:387-392`: with `[v] ocean_v5=1` the PS of `ocean0F3/0T3` and
   `ocean_vertexsampler0F3/0T3` is replaced by `PS_OceanV5` (`ocean_v5\ocean_v5_game.hlsl`). The VS is still the game's (translated).
 - `bsp_r4host.cpp:1322-1460` (`namespace v5`): extra inputs bound only for the ocean draw: `b2 = cbV5`, `t12` wave tile, `t13` slope/J/foam
   from `CS_SurfaceV5` with **ping-pong foam decay** (the same pattern we need for the foam history, S3).

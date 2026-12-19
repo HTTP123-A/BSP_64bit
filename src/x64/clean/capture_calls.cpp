@@ -6,6 +6,9 @@
 //   | bytes=N (bytes kept of each object an argument points to, default 512) | depth=N (pointer levels followed, default 2) | objects=N (per call, default 48)
 //   | mb=N (file size limit, default 512) | g ADDRESS LENGTH (a global range kept with every call)
 //   | budget=P (at most P % of wall time capturing, default 4) | skipfile=PATH (addresses never captured, e.g. fault sim's certified/tested list)
+//   | gr ROW ADDRESS LENGTH (17.12 evening): a global range kept with every call of that row only | gfile=PATH: lines "ROW ADDRESS LENGTH" (the same, many rows;
+//     tools/faultsim/capture/cpp_globals.py writes it: the globals OUR C++ of the row reads, which the exe's row may never touch). The pointer words of every
+//     kept global (g and gr) are followed like the registers (depth, objects): replay gets the objects our C++ reaches through them.
 //   | reads=KB (17.12: file bytes kept per captured call, default 256, 0 = off): every synchronous ReadFile the call makes (in nested calls too)
 // Output boot\captures\cap_<pid>.bin, records "CAP1": va, thread, eax..edi, x87 control word, 32 stack words from esp, the objects before the call
 // (address, length, bytes); then "POST": eax, edx and the same objects after the call (what the row wrote). A row never sampled = one more reason to fly it.
@@ -19,6 +22,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <map>
 #include <set>
 #include <share.h>
 #include <string>
@@ -46,7 +50,7 @@ void read_note(u32 handle, u64 offset, const void* bytes, u32 asked, u32 got) {
     }
 }
 std::vector<Row> g_rows; u32 g_bytes = 512, g_depth = 2, g_objects = 48; u64 g_limit = 512ull << 20; volatile LONG64 g_written = 0;
-std::vector<std::pair<u32, u32>> g_globals; SRWLOCK g_lock = SRWLOCK_INIT; FILE* g_out = nullptr; thread_local bool t_busy = false;
+std::vector<std::pair<u32, u32>> g_globals; std::map<u32, std::vector<std::pair<u32, u32>>> g_row_globals; SRWLOCK g_lock = SRWLOCK_INIT; FILE* g_out = nullptr; thread_local bool t_busy = false;
 // B10.21 (16.12): the first version read through __try; the runtime's VECTORED handler sees the access violation first (before any __try frame) and stops the
 // game ("guest fault C0000005 at 10000A80", a reserved but uncommitted guest page, at CRT start). So never touch memory that is not committed and readable.
 // 16.12 (fps): one VirtualQuery per object was ~50 system calls per captured call. Regions found readable are kept for the rest of ONE capture
@@ -67,19 +71,29 @@ bool copy_guest(void* to, u32 from, u32 n) {          // false: not readable (no
 float g_start = 1.0f; constexpr u32 kGameTime = 0xF876A4;
 bool armed() { return g_start <= 0 || *(volatile const float*)(uintptr_t)kGameTime >= g_start - 1.0f + 0.001f; }   // in the image's data: always there, read on every call (no system call)
 struct Obj { u32 at, len; std::vector<u8> pre; };
-void gather(const Cpu& c, std::vector<Obj>& L) {
+bool is_code(u32 p) {   // an executable region (the exe's code is skipped by address already; this catches host DLLs mapped below 4 GB)
+    MEMORY_BASIC_INFORMATION m; if (!VirtualQuery((const void*)(uintptr_t)p, &m, sizeof m)) return false;
+    return (m.Protect & 0xFF) == PAGE_EXECUTE || (m.Protect & 0xFF) == PAGE_EXECUTE_READ; }   // read-only code only: a writable RWX region may be guest data
+void gather(const Cpu& c, std::vector<Obj>& L, u32 va) {
     std::vector<u32> todo = {c.ecx, c.edx, c.eax, c.esi, c.edi, c.ebx}; u32 st[32] = {}; copy_guest(st, c.esp, sizeof st);
     for (int i = 1; i < 17; ++i) todo.push_back(st[i]);
-    for (auto& g : g_globals) { Obj o{g.first, g.second, std::vector<u8>(g.second)}; if (copy_guest(o.pre.data(), g.first, g.second)) L.push_back(std::move(o)); }
+    size_t nglob = 0; const auto keep_global = [&](const std::pair<u32, u32>& g) { if (nglob >= 64) return; Obj o{g.first, g.second, std::vector<u8>(g.second)}; if (!copy_guest(o.pre.data(), g.first, g.second)) return;
+        for (u32 k = 0; k + 4 <= o.len; k += 4) { u32 w; memcpy(&w, &o.pre[k], 4); if (w >= 0x10000 && !(w & 3)) todo.push_back(w); }   // 17.12 evening: followed like a register
+        L.push_back(std::move(o)); ++nglob; };   // the globals do not count against objects=N
+    for (auto& g : g_globals) keep_global(g);
+    if (const auto it = g_row_globals.find(va); it != g_row_globals.end()) for (auto& g : it->second) keep_global(g);
     for (u32 level = 0; level <= g_depth && !todo.empty(); ++level) {
         std::vector<u32> next;
         for (u32 p : todo) {
-            if (L.size() >= g_objects) return;
+            if (L.size() >= g_objects + nglob) return;
             if (p < 0x10000 || (p & 3) || (p >= 0x400000 && p < 0x1270000)) continue;          // small numbers; the image itself is the same on the replay side
             bool have = false; for (auto& o : L) if (p >= o.at && p < o.at + o.len) { have = true; break; }
             if (have) continue;
+            if (is_code(p)) continue;                                                          // 17.12 evening: host code pages (DLLs below 4 GB) are no object
             Obj o{p, g_bytes, std::vector<u8>(g_bytes)};
-            if (!copy_guest(o.pre.data(), p, g_bytes)) { o.len = 64; o.pre.resize(64); if (!copy_guest(o.pre.data(), p, 64)) continue; }
+            if (!copy_guest(o.pre.data(), p, g_bytes)) {                                       // 17.12 evening: as much as is readable (was: 64 bytes), so a big
+                const u32 k = readable(p, g_bytes) & ~3u; o.len = k >= 64 ? k : 64; o.pre.resize(o.len);   // bytes=N does not lose objects near a region end
+                if (!copy_guest(o.pre.data(), p, o.len)) continue; }
             if (level < g_depth) for (u32 k = 0; k + 4 <= o.len; k += 4) { u32 w; memcpy(&w, &o.pre[k], 4); if (w >= 0x10000 && !(w & 3)) next.push_back(w); }
             L.push_back(std::move(o));
         }
@@ -188,7 +202,7 @@ void capture_run(Cpu& c, u64 idx, Fn run) {
     Row& r = g_rows[idx];
     if (r.left <= 0 || g_written > (LONG64)g_limit) { unwrap(r); run(c); return; }
     if (t_busy || !armed() || !in_budget() || InterlockedDecrement(&r.left) < 0) { run(c); return; }
-    const LONG64 t0 = now_qpc(); t_busy = true; t_nrc = 0; std::vector<Obj> L; gather(c, L); std::string b; b.reserve(4096); u32 st[32] = {}; copy_guest(st, c.esp, sizeof st);
+    const LONG64 t0 = now_qpc(); t_busy = true; t_nrc = 0; std::vector<Obj> L; gather(c, L, r.va); std::string b; b.reserve(4096); u32 st[32] = {}; copy_guest(st, c.esp, sizeof st);
     const u32 head[2] = {0x31504143u, r.va}; const u32 tid = GetCurrentThreadId(); put(head, 8, b); put(&tid, 4, b); put(&c.eax, 32, b);
     const u16 cw = c.cw, n = (u16)L.size(); put(&cw, 2, b); put(&n, 2, b); put(st, sizeof st, b);
     for (auto& o : L) { put(&o.at, 4, b); put(&o.len, 4, b); put(o.pre.data(), o.len, b); }
@@ -225,6 +239,8 @@ void capture_calls_install() {
         else if (s.rfind("modules=", 0) == 0) { for (size_t a = 8, b; a < s.size(); a = b + 1) { b = s.find(',', a); if (b == s.npos) b = s.size(); if (b > a) wanted.insert(s.substr(a, b - a)); } }
         else if (s[0] == '-') skip.insert(s.substr(1));                // -module or -ADDRESS: never captured
         else if (s == "g" && fscanf_s(f, " %x %x", &a, &n) == 2) g_globals.push_back({a, n});
+        else if (u32 row = 0; s == "gr" && fscanf_s(f, " %x %x %x", &row, &a, &n) == 3) g_row_globals[row].push_back({a, n});
+        else if (s.rfind("gfile=", 0) == 0) { if (FILE* k = _fsopen(s.c_str() + 6, "r", 0x40)) { u32 rr = 0; while (fscanf_s(k, " %x %x %x", &rr, &a, &n) == 3) if (n && n <= 0x10000) g_row_globals[rr].push_back({a, n}); fclose(k); } }
         else wanted.insert(s);
     }
     fclose(f); if (g_bytes < 64) g_bytes = 64;

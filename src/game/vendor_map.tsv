@@ -1348,6 +1348,7 @@ shared/msl_core.h	src/shared/msl_core.h
 shared/msl_dryhost.h	src/shared/msl_dryhost.h
 shared/msl_fc.h	src/shared/msl_fc.h
 shared/msl_luahost.h	src/shared/msl_luahost.h
+shared/msl_policy.h	src/shared/msl_policy.h
 shared/msl_sam.h	src/shared/msl_sam.h
 shared/msl_step.h	src/shared/msl_step.h
 shared/msl_stepglue.h	src/shared/msl_stepglue.h

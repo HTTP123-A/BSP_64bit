@@ -115,5 +115,12 @@ inline bool hasQueueRecords(const void* airBase) { return script::thiscall<bool,
 namespace mod {
 inline void landingSpeedLimit() { return script::cdecl_<void, 0x12519E0>(); }   // lifted; a patch of the mod in .ultra2 (JETLAND): the command in eax, keeps all registers
 inline int unitGone() { return script::cdecl_<int, 0x12527F3>(); }   // lifted; a patch of the mod in .ultra2: a unit is gone (planes, AI sub nodes)
+inline void luaSlotRecordsOf() { return script::cdecl_<void, 0x122F4A0>(); }   // readable; LUASLOT_C in .ultra: ebx = the Lua state owner, answers esi = its first slot record and eax = how many fit (50 in the owner, 340 in its block)
+inline void luaSlotBlockRelease() { return script::cdecl_<void, 0x122F4BE>(); }   // readable; LUASLOT_C in .ultra: ecx = the owner being destroyed; gives its slot block back, keeps all registers
+inline void luaSlotMoveToBlock() { return script::cdecl_<void, 0x122F4F5>(); }   // readable; LUASLOT_C in .ultra: ebx = the owner; moves its slots into a free block (eax = the block, 0 = none), keeps the other registers
+inline void luaSlotRegister(u32 owner, s32 slot, u32 object) { return script::stdcall_<void, 0x122F5E7>(owner, slot, object); }   // readable; LUASLOT_C in .ultra: an object starts looking at a slot of the owner; keeps all registers
+inline int luaGetPositionGuarded(u32 lua) { return script::fastcall<int, 0x12524A2>(reinterpret_cast<const void*>(static_cast<uintptr_t>(lua))); }   // readable; safepos in .ultra2: Lua GetPosition of a unit the engine has freed answers nil
+inline int unitReadable(u32 unit) { return script::fastcall<int, 0x12526A3>(reinterpret_cast<const void*>(static_cast<uintptr_t>(unit))); }   // readable; safepos in .ultra2: the unit and its end lie in readable memory
+inline bool memoryReadable(u32 address) { return script::cdecl_<bool, 0x1252AF7>(address); }   // readable; safepos in .ultra2: the page of the address is committed and readable (VirtualQuery, remembered for the tick)
 }  // namespace mod
 }  // namespace exe

@@ -6,9 +6,9 @@
 # Steps (subset of probe.exe): w:S  key:VK[:MS]  click  rclick  move:DX:DY  until:TEXT:S (text in logs\guest64.log)  end (stop event = a clean quit)
 # Verdict: $R\VERDICT.txt (PASS / FAIL / INCONCLUSIVE + facts), as the Lenovo gate's base() + the smoke's mission lines.
 # Pictures: the renderer's own PNG path (d3d9.ini shot_clock / shots / shot_dir), never a screen grab.
-# Usage: powershell -File hidden_run.ps1 -Name RUN [-Pkg dir_with_BSP64] [-Mission IJN12] [-Play 60] [-Limit 900] [-Shots "600,1800"] [-ShotClock 10] [-Extra "k=v;k=v"]
+# Usage: powershell -File hidden_run.ps1 -Name RUN [-Pkg dir_with_BSP64] [-Mission IJN12] [-Play 60] [-Limit 900] [-Shots "600,1800"] [-ShotClock 10] [-Extra "k=v;k=v"] [-D3d9Extra "k=v;k=v"]
 param([Parameter(Mandatory)][string]$Name, [string]$Pkg = '', [string]$Mission = 'IJN12', [string]$Play = '60', [int]$Limit = 900,
-      [string]$Shots = '600,1800,3000', [int]$ShotClock = 10, [string]$Extra = '', [string]$Data = '', [string]$TestDll = '', [string]$Steps = '')
+      [string]$Shots = '600,1800,3000', [int]$ShotClock = 10, [string]$Extra = '', [string]$D3d9Extra = '', [string]$Data = '', [string]$TestDll = '', [string]$Steps = '')
 $ErrorActionPreference = 'Stop'
 $W = Split-Path -Parent $MyInvocation.MyCommand.Path                       # D:\test\w4060 (this file, data, packages, runs)
 if (-not $Pkg) { $Pkg = Join-Path $W 'pkg' }; if (-not $Data) { $Data = Join-Path $W 'game' }; if (-not $TestDll) { $TestDll = Join-Path $W 'bsp_test.dll' }
@@ -56,7 +56,7 @@ $ini += @('', 'box=0', 'posted=1'); foreach ($x in ($Extra -split ';' | ? { $_ }
 $ini | Set-Content "$B\boot.ini" -Encoding UTF8
 New-Item -ItemType Directory -Force "$B\bin\test", "$B\logs\boot" | Out-Null; Copy-Item $TestDll "$B\bin\test\bsp_test.dll"
 "enabled=1`nmission=$Mission`nplay=$Play`nend=1`n" | Set-Content "$B\bin\test\test.ini" -Encoding ASCII
-"[d3d9]`r`nrenderer=2`r`nsync=0`r`nmsaa=4`r`nrender_thread=1`r`noverlay=0`r`npacket=0`r`nshort_path=1`r`nshort_many=5`r`nshots=$Shots`r`nshot_clock=$ShotClock`r`nshot_dir=$R\shots`r`n" | Set-Content "$R\d3d9.ini" -Encoding ASCII
+"[d3d9]`r`nrenderer=2`r`nsync=0`r`nmsaa=4`r`nrender_thread=1`r`noverlay=0`r`npacket=0`r`nshort_path=1`r`nshort_many=5`r`nshots=$Shots`r`nshot_clock=$ShotClock`r`nshot_dir=$R\shots`r`n" + (($D3d9Extra -split ';' | ? { $_ } | % { $_ + "`r`n" }) -join '') | Set-Content "$R\d3d9.ini" -Encoding ASCII   # -D3d9Extra "gpu_file=...;gpu_clock=15": renderer keys (gpuprof 18/12)
 $env:G64_D3D9_INI = "$R\d3d9.ini"
 $me.PriorityClass = 'BelowNormal'                                         # the launcher and the game inherit it (CreateProcess without a priority flag)
 $exe = "$B\Battlestations Pacific x64.exe"; $p = Start-Process -FilePath $exe -WorkingDirectory $B -PassThru; $null = $p.Handle   # the handle keeps ExitCode readable

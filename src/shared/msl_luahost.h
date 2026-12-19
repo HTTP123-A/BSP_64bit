@@ -220,10 +220,10 @@ template <class A> struct LuaHost {
         cur = KeepTop();
         return true;
     }
-    bool FindTarget(Ent u, Ent& out) {
+    bool Retarget(Ent u, Ent /*spec*/, Ent& out) {   // msl_policy.h: luaMissileRetarget reads the class's SmartMissile row itself
         out = 0;
         PushEnt(u);
-        if (!Call("luaMissileFindTarget", 1, 1)) return false;
+        if (!Call("luaMissileRetarget", 1, 1)) return false;
         out = KeepTop();
         return true;
     }

@@ -1,7 +1,7 @@
 # build_game.ps1 - after the tools are installed (tools\setup\setup.ps1 -Mode Builder calls this at its end): check, build, put the game data in place,
 # install the program into the game folder (out\game), verify. 17/12 (lane D): the build is THE product build, tools\build\product.py
 # (player.py -> pack_player.py, the same as lane B's packages), installed by bspx install (game guard, backup, byte compare, rollback);
-# the old build.py + tools\package.py path (out\bin, old layout) is retired. Running it again on an existing out\game is safe:
+# the old build.py + tools\_retired\old_build_20261219\package.py path (out\bin, old layout) is retired. Running it again on an existing out\game is safe:
 # identical copies become links again, our shaders stay, nothing is deleted.
 #   powershell -ExecutionPolicy Bypass -File tools\setup\build_game.ps1             everything
 #   powershell -ExecutionPolicy Bypass -File tools\setup\build_game.ps1 -CheckOnly  only the checks, changes nothing

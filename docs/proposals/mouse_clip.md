@@ -8,16 +8,16 @@ clicks hit other programs (owner report; ROADMAP.md:14).
 
 | Where | What |
 |---|---|
-| `src/platform/windows/imp_user32.cpp:59-63` `host_proc` | The real window procedure of the guest window. Every message goes to the guest's 32-bit WndProc (0xBEC3B0) via `guest_proc`. **Nothing calls ClipCursor anywhere in `src/`** (grep: no hit). |
+| `src/x64/imports/imp_user32.cpp:59-63` `host_proc` | The real window procedure of the guest window. Every message goes to the guest's 32-bit WndProc (0xBEC3B0) via `guest_proc`. **Nothing calls ClipCursor anywhere in `src/`** (grep: no hit). |
 | `imp_user32.cpp:145` `IMP(user32, ShowCursor)` | With `window=1` (REAL), forwards to the real `ShowCursor`. The return value is the display count: `< 0` means the game hid the OS cursor. |
 | `imp_user32.cpp:84-89, 103-113` | `CreateWindowExA` / `ShowWindow`: in REAL mode the window is real, and `input::window(h)` starts the Raw Input listener. |
 | `src/game/core/b8/b8_patched.cpp:459-497` `fBECB20` (Win32Platform_UpdateCursorFocusState) | The game's own rule: show the OS cursor when the window is not active (`platform+0x41 == 0`) or the xlive overlay is open, else hide it. It calls ShowCursor through the import slot 0xCE2344 (`ShowCursorAt`), which ends up in the IMP above. |
-| `src/platform/windows/imp_input.cpp:49-51` | DirectInput is a stub. `IDirectInputDevice8A` slot 13 (`SetCooperativeLevel`) is `m_Ok3`: it does nothing. In the 32-bit original, the mouse was DISCL_EXCLUSIVE \| DISCL_FOREGROUND, and Windows itself held the cursor while the game had the focus. **That hold is gone in the 64-bit port.** That is why the problem is much easier to hit now than in the original. |
-| `src/platform/windows/imp_live.cpp:39-62` | Real mouse = Raw Input (`RIDEV_INPUTSINK`, message-only window, own thread). The camera and the game's own menu cursor are both driven by **relative deltas** (`g_x += dx`, `take()` -> `DIMOUSESTATE2`). The OS cursor position is never read. |
+| `src/x64/imports/imp_input.cpp:49-51` | DirectInput is a stub. `IDirectInputDevice8A` slot 13 (`SetCooperativeLevel`) is `m_Ok3`: it does nothing. In the 32-bit original, the mouse was DISCL_EXCLUSIVE \| DISCL_FOREGROUND, and Windows itself held the cursor while the game had the focus. **That hold is gone in the 64-bit port.** That is why the problem is much easier to hit now than in the original. |
+| `src/x64/imports/imp_live.cpp:39-62` | Real mouse = Raw Input (`RIDEV_INPUTSINK`, message-only window, own thread). The camera and the game's own menu cursor are both driven by **relative deltas** (`g_x += dx`, `take()` -> `DIMOUSESTATE2`). The OS cursor position is never read. |
 | `out/game/bin/boot/live.ini` | `window=1 input=1`: the real window and real input are on in the shipped game. |
 | `tools/lifter/patches/changes.tsv:7` | Row `MOUSE 00BECF3E open later`: "belongs to the window of the 64-bit program (imports/imp_user32.cpp, owner: helper A)". This proposal closes that row. |
 | `assets/src32/src/shared/mouse_clip_core.h` (279 lines) | The finished, header-only, x86+x64 clip logic from the 32-bit hybrid (`mclip::Clipper`, `Decide()`, unit-tested rule, every OS call through an `Os` table). The 32-bit DLL used it in `assets/src32/src/dll/features/mouseclip.cpp`. In the 64-bit build only the declaration is left (`src/game/features/ultra.h:116`), and the guest-side `HookWndProc` cannot work, because the guest WndProc is 32-bit code. |
-| `src/platform/render/host_dx11/bsp_r4host.cpp:2009` | The DX11 present window is a `WS_CHILD \| WS_DISABLED` child of the game window. Its clicks go to the parent, and `GetAncestor(GA_ROOT)` gives the game window. The clip foreground test therefore still holds. |
+| `src/x64/renderer/src/host_dx11/bsp_r4host.cpp:2009` | The DX11 present window is a `WS_CHILD \| WS_DISABLED` child of the game window. Its clicks go to the parent, and `GetAncestor(GA_ROOT)` gives the game window. The clip foreground test therefore still holds. |
 
 Conclusion: the right place is the **host side** of the window, `imp_user32.cpp`. It sees every real message
 before and after the guest, and it sees every ShowCursor call. Raw Input still delivers deltas while the cursor is
@@ -44,14 +44,14 @@ the clip by the "cursor shown" rule.
 
 ## 3. Proposed change
 
-### 3a. New file `src/platform/windows/mouse_clip_core.h`
+### 3a. New file `src/x64/imports/mouse_clip_core.h`
 Copy `assets/src32/src/shared/mouse_clip_core.h` unchanged. It is header-only, and its comment already says x86 + x64.
 It does not use the guest macros `A`, `AP`, `RET32` or `RETW` (checked), so it can be included after `imp.h`.
 
-### 3b. `src/platform/windows/imp_user32.cpp`
+### 3b. `src/x64/imports/imp_user32.cpp`
 ```diff
---- a/src/platform/windows/imp_user32.cpp
-+++ b/src/platform/windows/imp_user32.cpp
+--- a/src/x64/imports/imp_user32.cpp
++++ b/src/x64/imports/imp_user32.cpp
 @@ -4,6 +4,7 @@
  #include "imp.h"
  #include "../../runtime/quit.h"

@@ -1,5 +1,6 @@
 // field.cpp - the sea of every frame: the waves at this moment, where the picture's corners meet the water, rings of splashes, the numbers the shaders read.
 #include "ocean_types.h"
+#include "own/shared/exe_frame.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../exe/addresses.h"
 
@@ -45,18 +46,26 @@ void computePixelSteps(WaveField* self) {                                 // the
     const float x = 1 / static_cast<float>(screen.width), y = 1 / static_cast<float>(screen.height);
     for (int i = 0; i < 9; ++i) self->pixelSteps[i] = {static_cast<float>(i % 3 - 1) * x, static_cast<float>(i / 3 - 1) * y, 0, 0};
 }
+// B9AB60: the exe's frame is 152 bytes of locals and the saved esi. The size asked of the field (entry - 152), the matrix that moves the
+// clip space into the picture (entry - 144) and its product with the camera's view (entry - 64) lie in it, where the callees get them
+constexpr u32 kProjectionsFrame = 156;
+constexpr s32 kFieldSize = -152, kHalfMatrix = -144, kScreenHeightSize = -80, kPictureMatrix = -64;
 void computeProjections(WaveField* self) {                                // from the world into the pictures of what is above and below
-    constexpr int kReflectionSize = 5;
-    const auto toPicture = [](Camera* camera, u32 width, u32 height) {
-        const Matrix half{{{0.5f, 0, 0}, 0}, {{0, -0.5f, 0}, 0}, {{0, 0, 1}, 0}, {{0.5f + 0.5f / static_cast<float>(width), 0.5f + 0.5f / static_cast<float>(height), 0}, 1}};
-        Matrix result;
+    constexpr int kReflectionSize = 5, kScreenSize = 32;
+    const u32 entry = cpu().esp;
+    ExeFrame frame(kProjectionsFrame);
+    const auto toPicture = [entry](Camera* camera, u32 width, u32 height) {
+        Matrix& half = frameWord<Matrix>(entry, kHalfMatrix);
+        half = Matrix{{{0.5f, 0, 0}, 0}, {{0, -0.5f, 0}, 0}, {{0, 0, 1}, 0}, {{0.5f + 0.5f / static_cast<float>(width), 0.5f + 0.5f / static_cast<float>(height), 0}, 1}};
+        Matrix& result = frameWord<Matrix>(entry, kPictureMatrix);
         call(::game::exe::fn::ship::multiplied, call(::game::exe::fn::planes::viewOfCamera, camera), {&result, &half});
         return result;
     };
-    Size room;
-    const Size reflection = *callVirtual<const Size*>(self, kReflectionSize, {&room}), screen = renderer()->screen();
+    const Size reflection = *callVirtual<const Size*>(self, kReflectionSize, {&frameWord<Size>(entry, kFieldSize)});
     self->reflectionToPicture = toPicture(self->reflectionCamera.get(), reflection.width, reflection.width);
-    self->refractionToPicture = toPicture(self->refractionCamera.get(), screen.width, screen.height);
+    const u32 width = callVirtual<const Size*>(renderer(), kScreenSize, {&frameWord<Size>(entry, kFieldSize)})->width;   // the exe asks twice: the width, then the height
+    const u32 height = callVirtual<const Size*>(renderer(), kScreenSize, {&frameWord<Size>(entry, kScreenHeightSize)})->height;
+    self->refractionToPicture = toPicture(self->refractionCamera.get(), width, height);
     const FoamLook& foam = self->foam;
     self->look = {self->unknown40C, self->unknown40C, self->unknown40C, 1};
     self->foamData = {1 / foam.sizeX, foam.unknown94, 1 / foam.sizeZ, 1};

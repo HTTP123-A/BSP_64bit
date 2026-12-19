@@ -25,8 +25,8 @@ On the rendering side, the engine walks the scene tree for each camera (main vie
 | `src/x64/clean/own/render/scene_render.cpp`, `batches.cpp`, `order_check.cpp` | Frame pass orchestration (`SceneRenderer`, `Queue`, `Command`, `drawQueue`, `drawCommand`), batch sorting (`Batch`, `Entry`, `sortBatch`, `sortEntries`), cached device state binding, and optional sort-order verification (`OrderCheck`). |
 | `src/x64/clean/own/render/card.h`, `card.cpp`, `passes.cpp`, `streams.cpp`, `buffers.cpp`, `geometry.cpp`, `lights.cpp`, `pools.cpp`, `slabs.cpp`, `service.cpp`, `vertices.cpp`, `debug_lines.cpp` | Engine renderer layer: `Device` and `KnownCard` state cache, `Pass` state pruning (`removeUnused`), `Section`/`Geometry`/`Material`/`VertexStream`/`IndexStream`, slab pools, scene lights, packed vertex decoding, and debug primitives. |
 | `src/x64/clean/own/generated_effects/`, `src/x64/clean/own/generated_render/` | Per-address generated C++ replacements (231 files for effects, e.g. `LensFlare_PowResponse`; 279 files for render, e.g. `ShakeChannel_ShiftAndRedrawKeys`). |
-| `src/platform/render/d3d9/facade.h`, `ring.h`, `packet.cpp`, `device.cpp`, `objects.cpp` | Direct3D 9 guest vtable facade (`x32::gfx::Dev`, `Obj`, `Tex`, `Buf`), `x32::ring` command encoder, and optional frame-packet fast path (`packet.cpp`). |
-| `src/platform/render/r4dll.cpp`, `r4core.cpp`, `host_dx11/bsp_r4host.cpp` | In-process DX11 renderer DLL (`r4_init`, `r4_submit`, `r4_close`) replaying `r4_ipc.h` / `r7_ipc.h` records with SM5 shaders and `fxc.exe`-compiled `ocean_v5` shaders. |
+| `src/x64/d3d9/facade.h`, `ring.h`, `packet.cpp`, `device.cpp`, `objects.cpp` | Direct3D 9 guest vtable facade (`x32::gfx::Dev`, `Obj`, `Tex`, `Buf`), `x32::ring` command encoder, and optional frame-packet fast path (`packet.cpp`). |
+| `src/x64/renderer/r4dll.cpp`, `r4core.cpp`, `host_dx11/bsp_r4host.cpp` | In-process DX11 renderer DLL (`r4_init`, `r4_submit`, `r4_close`) replaying `r4_ipc.h` / `r7_ipc.h` records with SM5 shaders and `fxc.exe`-compiled `ocean_v5` shaders. |
 
 ## Data flow
 
@@ -40,15 +40,15 @@ flowchart TD
     E --> F
     F --> G["own/render/scene_render.cpp & batches.cpp (sort passes)"]
     G --> H["own/hot_draw.cpp & own/render_core.cpp (Bind & Apply)"]
-    H --> I["src/platform/render/d3d9/ (facade, packet & ring)"]
-    I --> J["src/platform/render/r4dll.cpp -> host_dx11/bsp_r4host.cpp (DX11)"]
+    H --> I["src/x64/d3d9/ (facade, packet & ring)"]
+    I --> J["src/x64/renderer/r4dll.cpp -> host_dx11/bsp_r4host.cpp (DX11)"]
 ```
 
 ## How it is tested
 
 - **Fault simulator (`tools/faultsim`)**: `tools/faultsim/faultsim.py` ingests flight logs (`guest64.log`, `probe.txt` (generated at run time)) and call captures (`cap_*.bin` produced via `src/x64/clean/capture_calls.cpp`) into `fs_cases.tsv` (generated at run time), then replays failing chains under a guarded-heap oracle judge. Static checks in `tools/faultsim/abi/abi_check.py`, `regargs_check.py`, and `conv_check.py` (invoked by `build.py` alongside `tools/build/exe_names.py check`) catch 64-bit struct-layout and calling-convention mismatches before runtime.
 - **Linux host and oracle tests (`src/x64/clean/linux`, `src/x64/clean/tests`)**: `src/x64/clean/linux/r4null.cpp` is a headless null renderer that consumes `r4_ipc.h` / `r7_ipc.h` record streams (unpacked by `trace_unpack.py`), validates bound shaders, declarations, streams, render states, and index bounds, and hashes the per-frame draw list with no GPU. Function-level parity tests under `src/x64/clean/tests/writer/` (`effects_*_test.cpp`, `render_test.cpp`, `render_more_test.cpp`, `scene_render_test.cpp`, `card_test.cpp`, `geometry_test.cpp`, `streams_test.cpp`) and `src/x64/clean/tests/hottest.cpp` link via `src/x64/clean/tests/linux/effects.mk` against the translated game functions; branch coverage is tracked under `src/x64/clean/tests/writer/coverage/`.
-- **Short flights on Windows (`tools/run.py`, `tools/gate.py`)**: `python -B tools/run.py test mission=IJN11 play=60` runs a headless mission slice (with `picture=1` enabling `bsp_r4.dll` screenshot capture), while `python -B tools/gate.py` runs five missions (`IJN01`, `IJN15`, `IJN30`, `USN15`, `USN20`) for 60 s and 300 s at 2x speed, requiring clean exit code 0 and no modifications to guarded game folders. `src/x64/renderer/tests/r4test.cpp` smoke-tests DX11 `r4_init`/`r4_close`/`r4_reset` on a hidden window.
+- **Short flights on Windows (`tools/_retired/old_build_20261219/run.py`, `tools/_retired/old_build_20261219/gate.py`)**: `python -B tools/_retired/old_build_20261219/run.py test mission=IJN11 play=60` runs a headless mission slice (with `picture=1` enabling `bsp_r4.dll` screenshot capture), while `python -B tools/_retired/old_build_20261219/gate.py` runs five missions (`IJN01`, `IJN15`, `IJN30`, `USN15`, `USN20`) for 60 s and 300 s at 2x speed, requiring clean exit code 0 and no modifications to guarded game folders. `src/x64/renderer/tests/r4test.cpp` smoke-tests DX11 `r4_init`/`r4_close`/`r4_reset` on a hidden window.
 
 ## Notes / gotchas
 

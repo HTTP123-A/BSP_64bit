@@ -13,6 +13,9 @@ for cap in sys.argv[2:]:
         va = int.from_bytes(b[i + 4:i + 8], 'little'); k = int.from_bytes(b[i + 46:i + 48], 'little'); j = i + 48 + 128; L = []
         for _ in range(k): ln = int.from_bytes(b[j + 4:j + 8], 'little'); L.append(ln); j += 8 + ln
         if b[j:j + 4] == b'POST': j += 12 + sum(L)
+        if b[j:j + 4] == b'RDF1':          # 17.12: file reads of the call (handle, offset, asked, got, kept + bytes)
+            cnt = int.from_bytes(b[j + 8:j + 12], 'little'); j += 12
+            for _ in range(cnt): j += 24 + int.from_bytes(b[j + 20:j + 24], 'little')
         c = where.get(va)
         if c: (outs.get(c) or outs.setdefault(c, open(c + '.cap', 'wb'))).write(b[i:j]); n += 1
         i = j

@@ -53,14 +53,23 @@ void append(IntegerVector* vector, Frame& frame, s32 value) {
     exe::function_441F30(vector, &frame.place, vector, vector->last, &value);
 }
 
+// The exe checks every vector it empties (first <= last, else _invalid_parameter_noinfo, which stops the game) before it erases the range.
+void checkRange(u32 first, u32 last) {
+    if (first > last) call(::game::exe::fn::crt::invalidParameter, 0);
+}
+
 void openLeaderboards(Frame& frame) {
     exe::LuaStateOwner_Construct(&frame.lua);
     exe::LuaStateOwner_Open(&frame.lua, 4);
     frame.path.construct(pointer<char>(kText_Scripts_datatables_Leaderboards_lua));
     exe::LuaStateOwner_RunScriptWithOverrides(&frame.lua, &frame.path, 0);
     frame.path.destroy();
-    for (auto& ids : g_E19434) ids.last = ids.first;
+    for (auto& ids : g_E19434) {
+        checkRange(ids.first.address, ids.last.address);
+        ids.last = ids.first;
+    }
     auto* rows = &g_E19464;
+    checkRange(rows->first.address, rows->last.address);
     VectorPlace erased{};
     exe::STL_LeaderboardRowVector_EraseRange(rows, &erased, rows, rows->first, rows, rows->last);
     exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&frame.lua, &frame.globals), &frame.root, kText_Leaderboards);

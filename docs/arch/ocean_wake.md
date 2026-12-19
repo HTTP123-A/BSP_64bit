@@ -51,7 +51,7 @@ flowchart TD
 - **Unit comparisons against the original exe**: `src/x64/clean/tests/writer/ocean_test.cpp` and `ocean_more_test.cpp` test spectrum transforms, height/slope sampling, `WaveField`, `HeightGenerator`, `Coast`, `Trail`, `sky`, and `Environment` functions directly against `bsp_hybrid.exe` using a mock renderer (`render_world.h`).
 - **Fault sim (`tools/faultsim`)**: `tools/faultsim/gate/gate.py` runs `abi/abi_check.py --strict`, `abi/conv_check.py`, guarded-heap sweeps across enabled rows, and replay of captured flight calls (`faultsim.py ingest` / `list` / `repro`) before builds fly.
 - **Linux test host (`src/x64/clean/linux`)**: `linux_sim.sh` compiles `own/ocean/spectrum.cpp`, `coverage.cpp`, `field.cpp`, and `heights.cpp` into `bsp_linux_sim` and runs `ships`, `captain`, `gunnery`, `integrate`, `lead`, `snap`, and `r4null` against the exe.
-- **Short flights on a real PC**: `python -B tools/run.py test mission=IJN11 play=60` and `python -B tools/gate.py` (five missions, 60 s and 300 s) verify end-to-end stability; `docs/proposals/ship_wake_s1_test.md` and `docs/proposals/water_rounds_impl.md` describe visual A/B runs (including `ocean_v5_debug=14` footprints and underwater camera checks).
+- **Short flights on a real PC**: `python -B tools/_retired/old_build_20261219/run.py test mission=IJN11 play=60` and `python -B tools/_retired/old_build_20261219/gate.py` (five missions, 60 s and 300 s) verify end-to-end stability; `docs/proposals/ship_wake_s1_test.md` and `docs/proposals/water_rounds_impl.md` describe visual A/B runs (including `ocean_v5_debug=14` footprints and underwater camera checks).
 
 ## Notes / gotchas
 

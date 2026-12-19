@@ -32,7 +32,6 @@ HOSTS = list(core.CAPS)
 WRAPPED = [
     ('build',           'build_py',        'THE product build: tools/build/product.py = player.py + pack_player.py (--install: bspx install)'),
     ('setup',           'setup_ps1',       'fresh-clone setup and checks (-CheckOnly changes nothing)'),
-    ('pack',            'package_py',      'player package out/package/BSP64 (--to, --compare)'),
     ('pack --train',    'pack_py',         'autotrain: package of obj/trains/NAME with the start program of tree X'),
     ('check player',    'playercheck_py',  'autotrain: a player package carries no test hook (exit 1 if one is found)'),
     ('check twice',     'twicecheck_py',   'autotrain: offline register test, no address with two own rows on'),
@@ -45,7 +44,6 @@ WRAPPED = [
     ('progress --source', 'translated_py', 'docs/TRANSLATED.md from a fn_tools coverage JSON'),
     ('gate lenovo',     'tour_py',         'autotrain: plain start of a train package on the Lenovo (real window there)'),
     ('gate lenovo',     'battle_py',       'autotrain: short/long/truk/cam/menu/fight/water battles on the Lenovo'),
-    ('gate source',     'gate_py',         'BSP_Source gate (runs the game locally: printed only, never started by bspx)'),
     ('farm',            'farm_py',         'one job queue for all simulate hosts: put/wait/status/cancel/fill'),
     ('farm judge',      'farmjudge_sh',    'autocpp: judge candidates on the farm'),
     ('farm run',        'farmrun_sh',      'autocpp: pieces of piece.py on the farm'),
@@ -177,12 +175,7 @@ def c_pack(ctx, a):
         if len(a.train) != 2:
             raise Refused('pack --train NAME LABEL')
         return run(ctx, py(P['pack_py'], *a.train), cwd=P['autotrain'], what='pack --train')
-    cmd = py(P['package_py'])
-    if a.to:
-        cmd += ['--to', a.to]
-    if a.compare:
-        cmd += ['--compare', a.compare]
-    return run(ctx, cmd + a.rest, cwd=P['src'], what='pack', writes_game=True)   # package.py runs assets.py check and may copy --to anywhere
+    raise Refused('pack: tools/package.py (old out/bin layout) is retired 19/12 (tools/_retired/old_build_20261219); use pack --player LABEL')
 
 
 def c_check(ctx, a):
@@ -279,12 +272,7 @@ BATTLES = ('short', 'long', 'truk', 'cam', 'menu', 'fight', 'water')
 
 def c_gate(ctx, a):
     if a.where in ('main', 'local', 'source'):
-        cmd = py(P['gate_py'], *a.args)
-        print('bspx never runs the game on this PC. The BSP_Source gate, for a test machine only:')
-        print('  ' + core.show(cmd) + '   (in %s)' % P['src'])
-        print('Use: bspx gate lenovo SCENARIO TRAIN [N] [--go]')
-        ctx.log.write('gate %s printed only' % a.where)
-        return 2 if a.where != 'source' else 0
+        raise Refused('gate %s: tools/gate.py (old out/bin layout) is retired 19/12 (tools/_retired/old_build_20261219); use: bspx gate lenovo SCENARIO TRAIN [N] [--go]' % a.where)
     if len(a.args) < 2:
         raise Refused('gate lenovo SCENARIO TRAIN [N]   scenarios: plain %s' % ' '.join(BATTLES))
     scen, train = a.args[0], a.args[1]
@@ -565,7 +553,7 @@ def parser():
     s = add('setup', c_setup, 'tools/setup/setup.ps1 (--check: checks only, changes nothing)')
     s.add_argument('--check', action='store_true')
     s.add_argument('rest', nargs=argparse.REMAINDER)
-    s = add('pack', c_pack, 'player package (tools/package.py) or, with --train NAME LABEL, the autotrain package')
+    s = add('pack', c_pack, 'player package (the old tools/package.py is retired; use --player LABEL) or, with --train NAME LABEL, the autotrain package')
     s.add_argument('--to')
     s.add_argument('--compare')
     s.add_argument('--train', nargs='+', metavar='NAME LABEL')

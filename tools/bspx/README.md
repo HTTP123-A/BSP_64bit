@@ -72,7 +72,7 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 | `doctor [--net]` | read-only check: python, paths, local.json, bash/powershell/git/ssh, PyInstaller, host caps, game state, log folder. With `--net`, it also tries a 10 s ssh to each farm host alias. |
 | `build [--only PATH...] [--translate]` | `build.py --jobs N` |
 | `setup [--check]` | `tools\setup\setup.ps1` (`-CheckOnly`) |
-| `pack [--to F] [--compare F]` | `tools\package.py` |
+| `pack [--to F] [--compare F]` | `tools\_retired\old_build_20261219\package.py` |
 | `pack --train NAME LABEL` | autotrain `obj\pack.py` |
 | `pack --player LABEL --ini FILE` | `tools\build\pack_player.py`: player package from a `player.py` build (the exe in the root, data in bin\, bink64.dll beside) |
 | `check player TRAIN [log]`, `check twice INI` | autotrain `obj\playercheck.py`, `obj\twicecheck.py` |
@@ -83,7 +83,7 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 | `progress [args]` | `bsptool.py progress` |
 | `progress --source COVERAGE.json` | `tools\translated.py` |
 | `gate lenovo SCENARIO TRAIN [N] [--go]` | `plain`: autotrain `tour.py` with `TOUR_ON=Lap`. `short long truk cam menu fight water`: `obj\battle.py`. |
-| `gate main\|local\|source` | prints `tools\gate.py` for a test machine; never starts it |
+| `gate main\|local\|source` | prints `tools\_retired\old_build_20261219\gate.py` for a test machine; never starts it |
 | `farm status\|put\|wait\|cancel\|fill ...` | `MOD\tools\farm\farm.py` |
 | `farm judge\|run ...`, `farm part JOB` | autocpp `farmjudge.sh`, `farmrun.sh`, `farmpart.py` |
 | `farm caps` | per-host caps of the private hosts.json against the hard caps (exit 1 when over) |
@@ -150,12 +150,12 @@ against the hard caps. `farm put` refuses `--cores` above a host's cap, and refu
 |---|---|
 | `bspx build` | `python -B build.py --jobs N`; `tools/build/*.py` called by it |
 | `bspx setup` | `powershell -File tools\setup\setup.ps1` |
-| `bspx pack` / `pack --train` | `python tools/package.py`; autotrain `obj\pack.py` |
+| `bspx pack` / `pack --train` | `python tools/_retired/old_build_20261219/package.py`; autotrain `obj\pack.py` |
 | `bspx check player\|twice` | autotrain `obj\playercheck.py`, `obj\twicecheck.py` |
 | `bspx install` | `bash tools/maintenance/install_pkg.sh` (now ported); `bsptool.py install` (`--package`); the older `install_*.ps1` replaced by bsptool before |
 | `bspx ini on\|off\|file\|show` | `maintenance/apply_off.py`; editing `replace.ini` by hand |
 | `bspx progress` | `bsptool.py progress` (after editing `dash/exit32.json`); `tools/translated.py` |
-| `bspx gate lenovo ...` | autotrain `tour.py` with `TOUR_ON=Lap`, `obj\battle.py`; `tools/gate.py` (printed only) |
+| `bspx gate lenovo ...` | autotrain `tour.py` with `TOUR_ON=Lap`, `obj\battle.py`; `tools/_retired/old_build_20261219/gate.py` (printed only) |
 | `bspx farm ...` | `MOD/tools/farm/farm.py` (Windows), and now on Linux too; autocpp `farmjudge.sh`, `farmrun.sh`, `farmpart.py` |
 | `bspx lift ...` | `tools/lifter/patches/image.py`, `gen_all.py`, `gen_more.py`, `gen_fns.py`, `find_missed.py`, `x32lift.py`, `survey.py` |
 | `bspx model ...` | `tools_mmod\make_*.ps1`, `install_*.ps1`, `mmodtool.exe` |

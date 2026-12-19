@@ -41291,3 +41291,14 @@ fn	0xCB6378	eh::SpatialSoundChannel_Configure	-	-	? auto: exception handler of A
 fn	0xC77470	eh::BSP_PlaneHudScreen_UpdateBombFire	-	-	? auto: exception handler of 6082D0
 fn	0x12519E0	mod::landingSpeedLimit	void cdecl()	lifted	a patch of the mod in .ultra2 (JETLAND): the command in eax, keeps all registers
 fn	0x12527F3	mod::unitGone	int cdecl()	lifted	a patch of the mod in .ultra2: a unit is gone (planes, AI sub nodes)
+fn	0x122F4A0	mod::luaSlotRecordsOf	void cdecl()	readable	LUASLOT_C in .ultra: ebx = the Lua state owner, answers esi = its first slot record and eax = how many fit (50 in the owner, 340 in its block)
+fn	0x122F4BE	mod::luaSlotBlockRelease	void cdecl()	readable	LUASLOT_C in .ultra: ecx = the owner being destroyed; gives its slot block back, keeps all registers
+fn	0x122F4F5	mod::luaSlotMoveToBlock	void cdecl()	readable	LUASLOT_C in .ultra: ebx = the owner; moves its slots into a free block (eax = the block, 0 = none), keeps the other registers
+fn	0x122F5E7	mod::luaSlotRegister	void stdcall(u32 owner, s32 slot, u32 object)	readable	LUASLOT_C in .ultra: an object starts looking at a slot of the owner; keeps all registers
+fn	0x12524A2	mod::luaGetPositionGuarded	int fastcall(u32 lua)	readable	safepos in .ultra2: Lua GetPosition of a unit the engine has freed answers nil
+fn	0x12526A3	mod::unitReadable	int fastcall(u32 unit)	readable	safepos in .ultra2: the unit and its end lie in readable memory
+fn	0x1252AF7	mod::memoryReadable	bool cdecl(u32 address)	readable	safepos in .ultra2: the page of the address is committed and readable (VirtualQuery, remembered for the tick)
+var	0x1230000	ultra::luaSlotBlockStats	-	-	LUASLOT_C: lock, blocks taken, failures, blocks reclaimed, blocks given back (5 words)
+var	0x12530AC	ultra::unitUnreadable	-	-	safepos: set when a unit was not readable
+var	0x12530B0	ultra::readableSeen	-	-	safepos: 64 x (page, tick) of pages found readable this tick
+var	0xCE2070	import::kernel32_VirtualQuery	-	-	import table

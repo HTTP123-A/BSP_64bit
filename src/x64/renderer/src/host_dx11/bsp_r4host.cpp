@@ -8,7 +8,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <d3d11_1.h>
-#include <dxgi1_5.h>
+#include <dxgi1_6.h>   // IDXGIFactory6::EnumAdapterByGpuPreference (hostPickAdapter)
 #include <d3d9types.h>
 #include <d3dcompiler.h>
 #include <wincodec.h>
@@ -44,12 +44,16 @@
 #endif
 #include "ocean_v5/v5_ocean_ps.h"   // V5 ocean pass: PS_OceanV5 + CS_SurfaceV5 bytecode (fxc in build.ps1, ocean_v5\ocean_v5_game.hlsl)
 #include "ocean_v5/v5_ocean_cs.h"
+#include "ocean_v5/v5_hash_cs.h"   // oceanopt 19/12: CS_HashLattice (hash lattice table of the sea PS, t11)
+#include "ocean_v5/v5_ocean_noat_ps.h"        // oceanopt 19/12: PS_OceanV5 / wake variant without the alpha-test discard (V5_ATEST=0): early Z
+#include "ocean_v5/v5_ocean_wake_noat_ps.h"
 #include "ocean_v5/v5_ocean_wake_ps.h"   // ship wake S1: PS_OceanV5 with V5_WAKE=1 (g_psOceanV5Wake), bound only with ocean_v5_wake=1 and ships
 #include "ship_wake_packet.h"   // ship wake S0: OP_SHIP_WAKE from clean\own\fx\ship_wake.cpp
 #include "shared/r4_vini.h"   // L 10/12: [v] host keys + [r7] modes, shared with native64 (DX11 item 11)
 #include "shared/particle_packet.h"   // particles64_1412
 #include "fp_host_core.h"   // parallel_frame_1312: frame packet core (Shader::fpRead below; the rest in bsp_r4host_fp.inl)
 #pragma comment(lib, "d3d11.lib")
+#pragma comment(lib, "dxgi.lib")
 #pragma comment(lib, "d3dcompiler.lib")
 #pragma comment(lib, "windowscodecs.lib")
 #pragma comment(lib, "ole32.lib")
@@ -114,6 +118,7 @@ static ComPtr<ID3D11DeviceContext> ctx;
 struct VSIn { std::string sem; int idx; };
 struct Shader {
     uint32_t stage = 0; std::string name; bool tried = false, ok = false; uint8_t pass = 0; uint32_t top = 256;   // pass: GPU profile bucket (passes.tsv); top: constants 0 .. top-1 are all it reads (multiple of 16)
+    uint8_t prof = 254;   // gpuprof group of a pixel shader (gpu_detail.inl profGroup), 254 = not decided yet
     uint8_t v5 = 0;   // V5 ocean pass (ocean_v5=1): 1 = ocean PS replaced by PS_OceanV5, 2 = oceanheightmapgen PS (wave tile + scales)
     ComPtr<ID3D11VertexShader> vs; ComPtr<ID3D11PixelShader> ps; ComPtr<ID3DBlob> blob;
     std::vector<VSIn> inputs; uint32_t cmpMask = 0;   // PS/VS registers declared SamplerComparisonState
@@ -161,6 +166,13 @@ static void loadShaderDB() {
 // "clear", copies "misc", the resolve + blit + Present of the frame "present". One CSV row per frame, read 6 frames later.
 enum : uint8_t { P_WORLD, P_OCEAN, P_SKY, P_PARTICLE, P_SHADOW, P_REFLECT, P_UNDERWATER, P_POST, P_HUD, P_CLEAR, P_MISC, P_PRESENT, P_COUNT, P_END = 255 };
 static const char* kPassName[P_COUNT] = {"world", "ocean", "sky", "particle", "shadow", "reflect", "underwater", "post", "hud", "clear", "misc", "present"};
+// gpuprof 18/12: the profile groups. The pass above stays what the renderer itself decides with (aniso, culls); the profile splits it finer:
+// the ocean's wave-tile work and the wake / water trails apart from the sea surface, the world pass into terrain, ships, planes, the rest,
+// and every alpha-blended world draw into "transparent". Host-made GPU work (sea CS, wake CS) is charged to its group by GpuSection.
+enum : uint8_t { PG_SHADOW, PG_OCEAN, PG_OCEAN_SIM, PG_TRAILS, PG_SKY, PG_TERRAIN, PG_SHIPS, PG_PLANES, PG_WORLD, PG_TRANSPARENT, PG_PARTICLE, PG_REFLECT, PG_UNDERWATER,
+                 PG_POST, PG_HUD, PG_CLEAR, PG_MISC, PG_PRESENT, PG_COUNT, PG_UNSET = 254 };
+static const char* kGroupName[PG_COUNT] = {"shadow", "ocean", "ocean_sim", "trails", "sky", "terrain", "ships", "planes", "world_other", "transparent", "particles",
+                                          "reflect", "underwater", "post", "hud", "clear", "misc", "present"};
 static std::unordered_map<std::string, uint8_t> g_passByName;
 static void loadPassMap() {
     std::ifstream f(g_analysis / "shaders_bin" / "passes.tsv"); std::string line; int n = 0;
@@ -201,6 +213,7 @@ static bool scaleDims(uint32_t w, uint32_t h, uint32_t& w11, uint32_t& h11) {
 static bool g_aaPending;   // V4: the draw just issued was the game's hdrfinalpass -> run the post AA on its target
 static bool g_directResolve = true;   // StretchRect MSAA -> same-size texture: ResolveSubresource into it (--v direct_resolve=0)
 static bool g_resolveCache = false; static uint32_t g_resolves, g_resolvesSaved;   // MSAA resolve cache (see resolve())
+static int g_dumpAt = -1;   // oceanopt 19/12: [v] dump_at=N = log every command of host frame N (replay: the order of passes, targets and textures of one frame)
 namespace r7post { extern int g_mode; void onFrameEnd(); void summary(); }
 struct Res;
 namespace wrg { extern int g_every, g_heal, g_test, g_minSide, g_minPx, g_fillPct, g_frameDump, g_dumpSmall, g_attr; extern bool g_recTex, g_attrOn, g_attrPending; void noteDraw(const char* psName); void attrNote(const char* psName); void attrAfterDraw(); void onPresent(Res* bb, ID3D11ShaderResourceView* srv); void summary(); }   // white-rect guard: bsp_r4host_wrg.inl   // R7.4b post (OCEAN-64): bsp_r4host_post.inl
@@ -323,25 +336,34 @@ static void parseV(const std::string& s) {
     g_upBatch = get("up_batch", 1) != 0;              // P-b: batched buffer uploads (pure optimisation, same data)   // present_every > 1: no GPU work for frames that are not shown
     g_directResolve = get("direct_resolve", 1) != 0;
     g_resolveCache = get("resolve_cache", 0) != 0;   // measured 07/12: the game draws into the scene between its StretchRects, ~0.3% hits -> off
+    g_dumpAt = get("dump_at", -1);
     Log("V: a2c %d, msaa cap %u, post aa %d", (int)g_v.a2c, g_v.msaa, g_v.aa);
     Log("V: preset %d, aniso %u, soft particles %d, tonemap %d, direct resolve %d, resolve cache %d (from \"%s\")", g_v.preset, g_v.aniso, (int)g_v.soft, g_v.tonemap, (int)g_directResolve, (int)g_resolveCache, s.c_str());
 }
 static inline bool vAnisoPass(uint8_t pass) { return pass == P_WORLD || pass == P_OCEAN || pass == P_SKY || pass == P_REFLECT || pass == P_UNDERWATER; }
 
-struct GpuFrame { ComPtr<ID3D11Query> disj; std::vector<ComPtr<ID3D11Query>> ts; std::vector<uint8_t> pass; std::vector<uint16_t> lab; uint32_t n = 0, frame = 0, draws = 0; bool open = false, pending = false; };
+// One slot per frame in flight: the timestamp queries of a frame are read kGpuSlots frames later, when the GPU has long finished them (no stall).
+struct GpuFrame { ComPtr<ID3D11Query> disj; std::vector<ComPtr<ID3D11Query>> ts; std::vector<uint8_t> group; std::vector<uint16_t> lab; uint32_t n = 0, frame = 0, draws = 0;
+                  uint32_t groupDraws[PG_COUNT] = {}; double frameMs = 0, presentMs = 0; bool open = false, pending = false; };
 static constexpr int kGpuSlots = 6; static constexpr uint32_t kGpuMaxStamps = 8192;
 static GpuFrame g_gf[kGpuSlots]; static int g_gfCur; static bool g_gpuProf; static uint8_t g_gpuPass = P_END;
 static FILE* g_gpuCsv; static std::string g_gpuCsvPath;
-static double g_gpuWin[P_COUNT + 1]; static uint32_t g_gpuWinN, g_gpuDisjoint, g_gpuOverflow;   // window for the 10 s log line ([P_COUNT] = total)
-// guest64 (render_gpu): beside the pass also a label = pass + target + viewport (renderer/src/host_dx11/gpu_detail.inl), mean over the whole run at "gpuprof end"
-static std::vector<std::string> g_labName{"-"}; static std::vector<double> g_labMs{0}; static std::vector<uint64_t> g_labDraws{0}; static uint32_t g_labFrames; static uint16_t g_gpuLab; static uint16_t gpuLabel(uint8_t pass, const std::string& ps); static void gpuLabelReport();
+static double g_gpuWin[PG_COUNT + 1]; static uint32_t g_gpuWinN, g_gpuDisjoint, g_gpuOverflow;   // window for the 10 s log line ([PG_COUNT] = total)
+static long long g_gpuLastEnd; static double g_gpuPresentMs;   // CPU side: time of the last frame end (QPC), ms the last Present blocked
+static std::vector<float> g_gpuRunMs[PG_COUNT + 1]; static std::vector<float> g_gpuRunFrameMs;   // whole run, for the summary at "gpuprof end"
+// guest64 (render_gpu): beside the group also a label = group + target + viewport (renderer/src/host_dx11/gpu_detail.inl), mean over the whole run at "gpuprof end"
+static std::vector<std::string> g_labName{"-"}; static std::vector<double> g_labMs{0}; static std::vector<uint64_t> g_labDraws{0}; static uint32_t g_labFrames; static uint16_t g_gpuLab; static uint16_t gpuLabel(uint8_t group, const std::string& ps); static void gpuLabelReport();
 static uint16_t gpuLabelId(const std::string& n) { for (size_t i = 1; i < g_labName.size(); i++) if (g_labName[i] == n) return (uint16_t)i; g_labName.push_back(n); g_labMs.push_back(0); g_labDraws.push_back(0); return (uint16_t)(g_labName.size() - 1); }
-static void gpuStamp(GpuFrame& f, uint8_t pass, uint16_t lab = 0) {
-    if (f.n >= kGpuMaxStamps - (pass == P_END ? 0 : 1)) { g_gpuOverflow++; return; }   // keep charging the last pass (the end stamp always fits)
-    if (f.n == f.ts.size()) { D3D11_QUERY_DESC d{D3D11_QUERY_TIMESTAMP, 0}; ComPtr<ID3D11Query> q; if (FAILED(dev->CreateQuery(&d, &q))) return; f.ts.push_back(q); f.pass.push_back(0); f.lab.push_back(0); }
-    ctx->End(f.ts[f.n].Get()); f.pass[f.n] = pass; f.lab[f.n] = lab ? lab : pass < P_COUNT ? gpuLabelId(kPassName[pass]) : 0; f.n++; g_gpuPass = pass; g_gpuLab = lab;
+static double gpuQpcMs(long long a, long long b) { static const double f = [] { LARGE_INTEGER q; QueryPerformanceFrequency(&q); return (double)q.QuadPart; }(); return (b - a) * 1000.0 / f; }
+static long long gpuQpc() { LARGE_INTEGER q; QueryPerformanceCounter(&q); return q.QuadPart; }
+static void gpuStamp(GpuFrame& f, uint8_t group, uint16_t lab = 0) {
+    if (f.n >= kGpuMaxStamps - (group == P_END ? 0 : 1)) { g_gpuOverflow++; return; }   // keep charging the last group (the end stamp always fits)
+    if (f.n == f.ts.size()) { D3D11_QUERY_DESC d{D3D11_QUERY_TIMESTAMP, 0}; ComPtr<ID3D11Query> q; if (FAILED(dev->CreateQuery(&d, &q))) return; f.ts.push_back(q); f.group.push_back(0); f.lab.push_back(0); }
+    ctx->End(f.ts[f.n].Get()); f.group[f.n] = group; f.lab[f.n] = lab ? lab : group < PG_COUNT ? gpuLabelId(kGroupName[group]) : 0; f.n++; g_gpuPass = group; g_gpuLab = lab;
 }
-static void gpuCollect(GpuFrame& f) {   // blocking: the slot is kGpuSlots frames old, normally long finished
+// CSV, one row per frame and group that had GPU time or draws, plus a "total" row:
+//   frame, pass, gpu_ms, draws, frame_ms (CPU: time between two frame ends on the renderer thread), present_ms (CPU: time Present blocked)
+static void gpuCollect(GpuFrame& f) {   // blocking only in theory: the slot is kGpuSlots frames old
     f.pending = false;
     D3D11_QUERY_DATA_TIMESTAMP_DISJOINT dj{};
     const ULONGLONG t0 = GetTickCount64();
@@ -349,47 +371,64 @@ static void gpuCollect(GpuFrame& f) {   // blocking: the slot is kGpuSlots frame
     if (dj.Disjoint || !dj.Frequency || f.n < 2) { g_gpuDisjoint++; return; }
     std::vector<uint64_t> t(f.n);
     for (uint32_t i = 0; i < f.n; i++) while (ctx->GetData(f.ts[i].Get(), &t[i], 8, 0) != S_OK) { if (GetTickCount64() - t0 > 500) { g_gpuDisjoint++; return; } Sleep(0); }
-    double ms[P_COUNT] = {}; const double toMs = 1000.0 / (double)dj.Frequency;
-    for (uint32_t i = 0; i + 1 < f.n; i++) if (f.pass[i] < P_COUNT && t[i + 1] >= t[i]) { ms[f.pass[i]] += (t[i + 1] - t[i]) * toMs; g_labMs[f.lab[i]] += (t[i + 1] - t[i]) * toMs; }
+    double ms[PG_COUNT] = {}; const double toMs = 1000.0 / (double)dj.Frequency;
+    for (uint32_t i = 0; i + 1 < f.n; i++) if (f.group[i] < PG_COUNT && t[i + 1] >= t[i]) { ms[f.group[i]] += (t[i + 1] - t[i]) * toMs; g_labMs[f.lab[i]] += (t[i + 1] - t[i]) * toMs; }
     const double total = t[f.n - 1] >= t[0] ? (t[f.n - 1] - t[0]) * toMs : 0;
-    for (int i = 0; i < P_COUNT; i++) g_gpuWin[i] += ms[i]; g_gpuWin[P_COUNT] += total; g_gpuWinN++; g_labFrames++;
-    if (g_gpuCsv) {
-        fprintf(g_gpuCsv, "%u,%u,%u,%.4f", f.frame, f.draws, f.n, total); for (double v : ms) fprintf(g_gpuCsv, ",%.4f", v); fputs("\r\n", g_gpuCsv);
+    if (g_labFrames == 120) {   // oceanopt 19/12: the order of the GPU work in one frame (stamp by stamp), once per run
+        Log("gpuseq frame %u: %u stamps, %.3f ms", f.frame, f.n, total);
+        for (uint32_t i = 0; i + 1 < f.n; i++) Log("gpuseq %4u %8.3f ms  %s", i, t[i + 1] >= t[i] ? (t[i + 1] - t[i]) * toMs : 0.0, f.lab[i] < g_labName.size() ? g_labName[f.lab[i]].c_str() : "?");
     }
+    for (int i = 0; i < PG_COUNT; i++) { g_gpuWin[i] += ms[i]; g_gpuRunMs[i].push_back((float)ms[i]); }
+    g_gpuWin[PG_COUNT] += total; g_gpuRunMs[PG_COUNT].push_back((float)total); g_gpuRunFrameMs.push_back((float)f.frameMs); g_gpuWinN++; g_labFrames++;
+    if (!g_gpuCsv) return;
+    for (int i = 0; i < PG_COUNT; i++)
+        if (ms[i] > 0 || f.groupDraws[i]) fprintf(g_gpuCsv, "%u,%s,%.4f,%u,%.3f,%.3f\r\n", f.frame, kGroupName[i], ms[i], f.groupDraws[i], f.frameMs, f.presentMs);
+    fprintf(g_gpuCsv, "%u,total,%.4f,%u,%.3f,%.3f\r\n", f.frame, total, f.draws, f.frameMs, f.presentMs);
+}
+static void gpuRunSummary() {   // log: mean and p95 GPU ms per group over the whole run, against the CPU frame time
+    const size_t n = g_gpuRunFrameMs.size(); if (!n) return;
+    auto stat = [](std::vector<float> v, double& mean, double& p95) { double s = 0; for (float x : v) s += x; mean = s / v.size(); std::sort(v.begin(), v.end()); p95 = v[std::min(v.size() - 1, v.size() * 95 / 100)]; };
+    double fm, fp, tm, tp; stat(g_gpuRunFrameMs, fm, fp); stat(g_gpuRunMs[PG_COUNT], tm, tp);
+    Log("gpuprof summary over %zu frames: CPU frame %.2f ms (p95 %.2f), GPU total %.2f ms (p95 %.2f) = %.0f%% of the frame", n, fm, fp, tm, tp, fm > 0 ? 100 * tm / fm : 0);
+    for (int i = 0; i < PG_COUNT; i++) { double m, p; stat(g_gpuRunMs[i], m, p); if (m >= 0.005) Log("gpuprof   %-12s %7.3f ms  p95 %7.3f  %5.1f%% of the frame", kGroupName[i], m, p, fm > 0 ? 100 * m / fm : 0); }
+    for (auto& v : g_gpuRunMs) v.clear(); g_gpuRunFrameMs.clear();
 }
 static void gpuOpen(const std::string& path) {
     if (g_gpuCsv) fclose(g_gpuCsv);
     g_gpuCsvPath = path; g_gpuCsv = nullptr; fopen_s(&g_gpuCsv, path.c_str(), "wb");
-    if (g_gpuCsv) { fputs("frame,draws,stamps,total_ms", g_gpuCsv); for (auto* n : kPassName) fprintf(g_gpuCsv, ",%s", n); fputs("\r\n", g_gpuCsv); }
+    if (g_gpuCsv) fputs("frame,pass,gpu_ms,draws,frame_ms,present_ms\r\n", g_gpuCsv);
     if (g_passByName.empty()) loadPassMap();
-    g_gpuProf = true;
-    for (auto& s : g_shaders) if (s.second.stage == 1) { auto it = g_passByName.find(s.second.name); s.second.pass = it == g_passByName.end() ? P_WORLD : it->second; }
+    g_gpuProf = true; g_gpuLastEnd = 0;
+    for (auto& s : g_shaders) if (s.second.stage == 1) { auto it = g_passByName.find(s.second.name); s.second.pass = it == g_passByName.end() ? P_WORLD : it->second; s.second.prof = PG_UNSET; }
     Log("gpuprof: on -> %s", g_gpuCsv ? path.c_str() : "(log only: cannot write the CSV)");
 }
 static void gpuFlush(bool close) {
     for (int k = 1; k <= kGpuSlots; k++) { GpuFrame& f = g_gf[(g_gfCur + k) % kGpuSlots]; if (f.pending) gpuCollect(f); }
     if (g_gpuCsv) { fflush(g_gpuCsv); if (close) { fputs("#end\r\n", g_gpuCsv); fclose(g_gpuCsv); g_gpuCsv = nullptr; } }
-    if (close) gpuLabelReport();
+    if (close) { gpuLabelReport(); gpuRunSummary(); }
 }
-static inline void gpuMark(uint8_t pass, uint16_t lab = 0) {
+static inline void gpuMark(uint8_t group, uint16_t lab = 0) {
     if (!g_gpuProf) return;
     GpuFrame& f = g_gf[g_gfCur];
     if (!f.open) {
         if (f.pending) gpuCollect(f);
         if (!f.disj) { D3D11_QUERY_DESC d{D3D11_QUERY_TIMESTAMP_DISJOINT, 0}; if (FAILED(dev->CreateQuery(&d, &f.disj))) { g_gpuProf = false; return; } }
-        ctx->Begin(f.disj.Get()); f.n = 0; f.draws = 0; f.open = true; g_gpuPass = P_END;
+        ctx->Begin(f.disj.Get()); f.n = 0; f.draws = 0; std::fill(std::begin(f.groupDraws), std::end(f.groupDraws), 0u); f.open = true; g_gpuPass = P_END;
     }
-    if (pass != g_gpuPass || lab != g_gpuLab) gpuStamp(f, pass, lab);
+    if (group != g_gpuPass || lab != g_gpuLab) gpuStamp(f, group, lab);
 }
-static inline void gpuDraw(uint32_t ps) {
-    if (!g_gpuProf) return;
-    auto it = g_shaders.find(ps); const uint8_t pass = it == g_shaders.end() ? P_WORLD : it->second.pass; const uint16_t lab = gpuLabel(pass, it == g_shaders.end() ? std::string() : it->second.name); gpuMark(pass, lab); g_gf[g_gfCur].draws++; g_labDraws[lab]++;
-}
+// GPU work the host adds itself (sea wave tile CS, wake CS): charged to its own group, then back to the group of the draw around it
+struct GpuSection {
+    uint8_t group; uint16_t lab;
+    explicit GpuSection(uint8_t g) : group(g_gpuPass), lab(g_gpuLab) { gpuMark(g); }
+    ~GpuSection() { if (group < PG_COUNT) gpuMark(group, lab); }
+};
 static void gpuFrameEnd(uint32_t frame) {
     if (!g_gpuProf) return;
+    const long long now = gpuQpc(); const double frameMs = g_gpuLastEnd ? gpuQpcMs(g_gpuLastEnd, now) : 0; g_gpuLastEnd = now;
     GpuFrame& f = g_gf[g_gfCur];
     if (!f.open) return;
-    gpuStamp(f, P_END); ctx->End(f.disj.Get()); f.frame = frame; f.open = false; f.pending = true;
+    gpuStamp(f, P_END); ctx->End(f.disj.Get()); f.frame = frame; f.frameMs = frameMs; f.presentMs = g_gpuPresentMs; f.open = false; f.pending = true; g_gpuPresentMs = 0;
     g_gfCur = (g_gfCur + 1) % kGpuSlots;
 }
 #include "hitch_host_pre.inl"
@@ -1374,6 +1413,29 @@ static void initCbRing() {
     g_cbOffsets = SUCCEEDED(dev->CreateBuffer(&d, nullptr, &cbRing));
 }
 
+// oceanopt 19/12: the sea PS emulates the D3D9 alpha test with discard, and the sea draw writes depth: a PS with discard + depth write makes
+// the GPU test depth / stencil AFTER shading (late Z), so every sea pixel behind the ships (drawn before the sea) and outside the stencil
+// mask was shaded for nothing. The sea always writes alpha 1.0, so when the game's alpha test passes 1.0 (USN17: alpha test off) the host
+// binds the same PS built without the discard (V5_ATEST=0): same picture, early Z. g_v5NoAT = this draw may use it.
+// Bug check (owner rule): oceanPsCheck runs once at V5 init on all four sea PS blobs (disassembly): none may shade per sample
+// (SV_SampleIndex / sample interpolation: MSAA x4 = 4x the cost), the two V5_ATEST=0 ones must have no discard, the two others must have
+// one; a failing no-discard blob is not used (the discard variant stays) and the log says "BSPCHECK ocean_ps FAIL".
+// tools/checks/ocean_ps_check.py checks the same at build time.
+static bool g_v5NoAT;
+static bool alphaTestPassesOne() {   // same rule as the PS (g_fix.x = func, g_fix.y = ref) for alpha = 1.0
+    if (!RS[D3DRS_ALPHATESTENABLE] || atocActive()) return true;
+    const uint32_t f = RS[D3DRS_ALPHAFUNC]; const float a = 1.f, r = (RS[D3DRS_ALPHAREF] & 255) / 255.f;
+    return f == 0 || f == 8 || (f == 2 && a < r) || (f == 3 && a == r) || (f == 4 && a <= r) || (f == 5 && a > r) || (f == 6 && a != r) || (f == 7 && a >= r);
+}
+static bool oceanPsCheck(const void* bc, size_t n, bool wantDiscard, const char* name) {
+    ComPtr<ID3DBlob> dis; if (FAILED(D3DDisassemble(bc, n, 0, nullptr, &dis)) || !dis) { Log("BSPCHECK ocean_ps FAIL %s: cannot disassemble", name); return false; }
+    const std::string t((const char*)dis->GetBufferPointer(), dis->GetBufferSize());
+    const bool perSample = t.find("SV_SampleIndex") != std::string::npos || t.find("linear sample") != std::string::npos || t.find("constant sample") != std::string::npos;
+    const bool discard = t.find("discard") != std::string::npos;
+    const bool ok = !perSample && discard == wantDiscard;
+    Log("BSPCHECK ocean_ps %s %s: per-sample %d, discard %d (want %d)", ok ? "ok" : "FAIL", name, (int)perSample, (int)discard, (int)wantDiscard);
+    return ok;
+}
 #include "bsp_r4host_wake.inl"   // ship wake S1 (namespace wakeh), used by v5::beforeDraw
 
 // ------------------------------------------------------------------ V5 ocean pass (ocean_v5=1, ban patch 09/12)
@@ -1383,6 +1445,40 @@ static void initCbRing() {
 // GGX sun, Jacobian foam). Extra inputs, bound only for that draw: b2 = cbV5, t12 = the game's 64x64 wave tile (the HeightMap
 // of oceanheightmapgen), t13 = slope / J / foam (CS_SurfaceV5, once per frame, ping-pong for the foam decay), s12 = linear wrap.
 namespace v5 {
+static ComPtr<ID3D11PixelShader> psNoAT; static unsigned g_v5NoATDraws = 0;
+// oceanopt 19/12 hash lattice: 513 x 513 R32F, entry (x + 256, y + 256) = hash21(x, y) (ocean_v5_game.hlsl), filled once by CS_HashLattice at
+// init and bound at t11 for every sea draw. latOk = filled and the self-check passed (BSPCHECK ocean_hash); the sea PS has no other hash path.
+static ComPtr<ID3D11Texture2D> latTex; static ComPtr<ID3D11ShaderResourceView> latSrv; static bool latOk; static unsigned latUnbound;
+static float cpuHash21(float x, float y) {   // hash21 of ocean_v5_game.hlsl on the CPU (self-check only; the GPU may fuse a mad: +-1e-2 allowed)
+    auto wrap = [](float v) { return v - 512.f * std::nearbyint(v / 512.f); };   // HLSL round = round half to even (default FP mode)
+    auto frc = [](float v) { return v - std::floor(v); };
+    x = frc(wrap(x) * 123.34f); y = frc(wrap(y) * 456.21f);
+    const float d = x * (x + 45.32f) + y * (y + 45.32f); x += d; y += d;
+    return frc(x * y);
+}
+static bool latticeInit() {
+    D3D11_TEXTURE2D_DESC td{513, 513, 1, 1, DXGI_FORMAT_R32_FLOAT, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS, 0, 0};
+    ComPtr<ID3D11ComputeShader> c; ComPtr<ID3D11UnorderedAccessView> u;
+    if (FAILED(dev->CreateComputeShader(g_csHashLattice, sizeof g_csHashLattice, nullptr, &c)) || FAILED(dev->CreateTexture2D(&td, nullptr, &latTex)) ||
+        FAILED(dev->CreateShaderResourceView(latTex.Get(), nullptr, &latSrv)) || FAILED(dev->CreateUnorderedAccessView(latTex.Get(), nullptr, &u))) { Log("BSPCHECK ocean_hash FAIL: cannot create the lattice"); return false; }
+    ctx->CSSetShader(c.Get(), nullptr, 0); ctx->CSSetUnorderedAccessViews(0, 1, u.GetAddressOf(), nullptr); ctx->Dispatch(65, 65, 1);
+    ID3D11UnorderedAccessView* nu = nullptr; ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetShader(nullptr, nullptr, 0);
+    // self-check: 64 entries (corners, the +-256 tie rows, spread) read back and compared with the CPU hash
+    td.Usage = D3D11_USAGE_STAGING; td.BindFlags = 0; td.CPUAccessFlags = D3D11_CPU_ACCESS_READ; ComPtr<ID3D11Texture2D> st;
+    if (FAILED(dev->CreateTexture2D(&td, nullptr, &st))) { Log("BSPCHECK ocean_hash FAIL: no staging texture"); return false; }
+    ctx->CopyResource(st.Get(), latTex.Get()); D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(st.Get(), 0, D3D11_MAP_READ, 0, &ms))) { Log("BSPCHECK ocean_hash FAIL: map"); return false; }
+    int exact = 0, nearN = 0, nonzero = 0; float worst = 0.f;
+    for (int k = 0; k < 64; k++) {
+        const int x = k < 4 ? (k & 1) * 512 : (k * 97 + 13) % 513, y = k < 4 ? (k >> 1) * 512 : (k * 61 + 7) % 513;
+        const float g = ((const float*)((const uint8_t*)ms.pData + y * ms.RowPitch))[x], h = cpuHash21((float)(x - 256), (float)(y - 256));
+        const float d = std::fabs(g - h); worst = std::max(worst, std::min(d, 1.f - d)); exact += g == h; nearN += std::min(d, 1.f - d) < 0.02f; nonzero += g != 0.f;
+    }
+    ctx->Unmap(st.Get(), 0);
+    const bool ok = nearN == 64 && nonzero >= 60;
+    Log("BSPCHECK ocean_hash %s: lattice 513x513 filled by CS_HashLattice, 64 entries vs CPU hash: %d exact, %d within 0.02 (worst %.4g), %d non-zero",
+        ok ? "ok" : "FAIL", exact, nearN, worst, nonzero);
+    return ok;
+}   // oceanopt 19/12: PS_OceanV5 without discard; draws that could use it
 struct Cb { float scatter[4], sss[4], absorb[4], rough[4], foam[4], tile[4], sun[4], sunCol[4], haze[4], mix[4], foam2[4], ext[4]; };   // ext: V5.1 (cbV5.v5Ext); foam2: DX11 10/12
 static_assert(sizeof(Cb) == 192, "cbV5");
 struct Preset { float scatter[4], sss[4], absorb[4], rough[4], foam[3], haze[4], skyGain, sunSpec, sunMax, csBias, csScale, csDecay, foamCov, specRough; };
@@ -1473,6 +1569,10 @@ static bool init() {
     }
     failed = false; ready = true;
     Log("V5 ocean pass: ready (CS %zu bytes, PS %zu bytes)", sizeof g_csSurfaceV5, sizeof g_psOceanV5);
+    latOk = latticeInit();
+    oceanPsCheck(g_psOceanV5, sizeof g_psOceanV5, true, "PS_OceanV5");   // oceanopt: the discard variants only report (they stay the fallback)
+    oceanPsCheck(g_psOceanV5Wake, sizeof g_psOceanV5Wake, true, "PS_OceanV5 wake");
+    if (!oceanPsCheck(g_psOceanV5NoAT, sizeof g_psOceanV5NoAT, false, "PS_OceanV5 no-discard") || FAILED(dev->CreatePixelShader(g_psOceanV5NoAT, sizeof g_psOceanV5NoAT, nullptr, &psNoAT))) psNoAT.Reset();
     stateApply();
     return true;
 }
@@ -1497,6 +1597,7 @@ static void beforeDraw() {
     float dt = PSC[34][0];   // cElapsedTime = seconds since the previous frame (log 09/12: 0.0167..0.0173)
     if (!(dt >= 0.f && dt < 0.5f)) dt = 0.f;
     if (tileOk && lastCsFrame != g_frame) {   // once per frame: slope / J / foam of the tile (+ foam decay from the previous one)
+        GpuSection gpuSim(PG_OCEAN_SIM);   // gpuprof: the CS + mips go to ocean_sim, not to the sea draw that asked for them
         lastCsFrame = g_frame; simTime += dt;
         const float cov = g_v.oceanV5FoamCov >= 0 ? g_v.oceanV5FoamCov / 1000.f : P.foamCov;
         const bool useAuto = g_v.oceanV5Foam < 0 && cov > 0.f && autoN > 0;   // autoN, not autoBias >= 0: the J threshold is negative on a folding sea
@@ -1535,13 +1636,17 @@ static void beforeDraw() {
     ctx->PSSetShaderResources(12, 2, srv); g_b.srv[12] = srv[0]; g_b.srv[13] = srv[1];
     ctx->PSSetSamplers(12, 1, smp.GetAddressOf()); g_b.smp[12] = smp.Get();
     g_texDirty = true;   // the next draw rebinds the game's t12/t13/s12 if it uses them
-    wakeh::beforeOcean(PSC[6]);   // ship wake S1: other PS + b3, only with ocean_v5_wake=1 and ships (else nothing)
+    { ID3D11ShaderResourceView* l = latOk ? latSrv.Get() : nullptr; ctx->PSSetShaderResources(11, 1, &l); g_b.srv[11] = l; if (!l && latUnbound++ == 0) Log("BSPCHECK ocean_hash FAIL: sea draw without the hash lattice (noise reads 0)"); }
+    g_v5NoAT = alphaTestPassesOne(); if (g_v5NoAT) ++g_v5NoATDraws;
+    const bool wakePs = wakeh::beforeOcean(PSC[6]);   // ship wake S1: other PS + b3, only with ocean_v5_wake=1 and ships (else nothing)
+    if (!wakePs && g_v5NoAT && psNoAT) { ctx->PSSetShader(psNoAT.Get(), nullptr, 0); g_b.ps = psNoAT.Get(); }   // oceanopt: early Z (the next draw binds its own PS again)
     if (draws++ < 2) Log("V5 ocean pass: draw %u frame %u: sun dir %.3f %.3f %.3f col %.3f %.3f %.3f | C6 eye %.1f %.1f %.1f, C28 %g, C34 %g %g, C74 %.3f %.3f %.3f, C87 %.3f %.3f %.3f, C89 %g %g %g, C90 %g %g %g %g, C91 %g %g %g %g, tile %s",
         draws, g_frame, c.sun[0], c.sun[1], c.sun[2], c.sunCol[0], c.sunCol[1], c.sunCol[2], PSC[6][0], PSC[6][1], PSC[6][2], PSC[28][0], PSC[34][0], PSC[34][1],
         PSC[74][0], PSC[74][1], PSC[74][2], PSC[87][0], PSC[87][1], PSC[87][2], PSC[89][0], PSC[89][1], PSC[89][2], PSC[90][0], PSC[90][1], PSC[90][2], PSC[90][3],
         PSC[91][0], PSC[91][1], PSC[91][2], PSC[91][3], tileOk ? "ok" : "missing (no foam / SSS height)");
 }
-static void summary() { if (g_v.oceanV5) Log("V5 ocean pass: %u ocean draws, CS %u runs, %u draws without the wave tile, foam bias %s %.3f scale %.2f (%u readbacks; J p1 %.3f p50 %.3f)",
+static void summary() { if (g_v.oceanV5) Log("V5 ocean pass: %u draws without the alpha-test discard (early Z; PS %s), hash lattice %s, %u draws without it", g_v5NoATDraws, psNoAT ? "ok" : "not built: discard kept", latOk ? "ok" : "FAILED", latUnbound);
+    if (g_v.oceanV5) Log("V5 ocean pass: %u ocean draws, CS %u runs, %u draws without the wave tile, foam bias %s %.3f scale %.2f (%u readbacks; J p1 %.3f p50 %.3f)",
     draws, csRuns, noTile, autoN ? "auto" : "preset", autoBias, autoScale, autoN, jP[1], jP[3]);
     if (g_v.oceanV5 && autoN) Log("V5 ocean pass: foam %.1f%% of the wave tile at the last readback (seeds %.2f%%)", foamFrac * 100.f, covSeed * 100.f); }
 }   // namespace v5
@@ -1948,15 +2053,18 @@ static void stretch(const StretchRec& s) {
                       g_surf[s.dst].res, rb->fmt, bw, bh, rb->samples, b.level, sr[0], sr[1], sr[2], sr[3], dr[0], dr[1], dr[2], dr[3], s.filter);
         WARN_ONCE(k, "%s", k);
     }
+    // gpuprof (oceanopt 19/12): one label per kind of StretchRect, so "misc" splits into resolves, copies and blits
+    auto mark = [&](const char* how) { if (!g_gpuProf) return; char k[128]; sprintf_s(k, "misc stretch %ux%u x%u -> %ux%u x%u %s", aw11, ah11, ra->samples, bw11, bh11, rb->samples, how); gpuMark(PG_MISC, gpuLabelId(k)); };
     // MSAA -> MSAA of the same kind: whole-surface copy only (D3D11 rule)
-    if (ra->samples > 1 && rb->samples == ra->samples && whole && ra->fm.res == rb->fm.res) { ctx->CopySubresourceRegion(rb->tex.Get(), 0, 0, 0, 0, ra->tex.Get(), 0, nullptr); return; }
+    if (ra->samples > 1 && rb->samples == ra->samples && whole && ra->fm.res == rb->fm.res) { mark("copy"); ctx->CopySubresourceRegion(rb->tex.Get(), 0, 0, 0, 0, ra->tex.Get(), 0, nullptr); return; }
     // MSAA source (the game's scene resolve, 5886 -> texture): resolve first, then copy / scale from the resolved copy
     ID3D11Resource* srcTex = ra->tex.Get(); ID3D11ShaderResourceView* srcSrv = nullptr;
     if (ra->samples > 1 && rb->samples == 1 && whole && ra->fm.res == rb->fm.res && !rb->fm.depth && !ra->fm.depth && rb->w11 == ra->w11 && rb->h11 == ra->h11 && g_directResolve) {
         // luong V clear/copy: resolve straight into the destination (saves the copy out of the resolve texture, 1080p FP16 = 16 MB r+w)
-        ctx->ResolveSubresource(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), ra->tex.Get(), 0, ra->fm.lin); g_resolves++; return;
+        mark("resolve"); ctx->ResolveSubresource(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), ra->tex.Get(), 0, ra->fm.lin); g_resolves++; return;
     }
     if (ra->samples > 1) {
+        mark(ra->fm.depth ? "depth" : "resolve+");
         if (!resolve(ra, &srcTex, &srcSrv)) { WARN_ONCE("stretchmsdepth", "StretchRect from a multisampled depth surface not mirrored"); return; }
         if (rb->samples == 1 && whole && ra->fm.res == rb->fm.res && !rb->fm.depth && rb->w11 == ra->w11 && rb->h11 == ra->h11) {
             ctx->CopySubresourceRegion(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), 0, 0, 0, srcTex, 0, nullptr); return;
@@ -1965,7 +2073,7 @@ static void stretch(const StretchRec& s) {
     if (ra->fm.depth || rb->fm.depth || (sameSize && ra->fm.res == rb->fm.res && rb->samples == 1)) {
         if (!sameSize || ra->fm.res != rb->fm.res || rb->samples != 1) { WARN_ONCE("stretchdepth", "depth StretchRect with scaling/format/MSAA change not mirrored"); return; }
         D3D11_BOX box{(UINT)sr[0], (UINT)sr[1], 0, (UINT)sr[2], (UINT)sr[3], 1};
-        ctx->CopySubresourceRegion(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), dr[0], dr[1], 0, srcTex, ra->samples > 1 ? 0 : D3D11CalcSubresource(a.level, a.face, ra->levels), &box);
+        mark("copy rect"); ctx->CopySubresourceRegion(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), dr[0], dr[1], 0, srcTex, ra->samples > 1 ? 0 : D3D11CalcSubresource(a.level, a.face, ra->levels), &box);
         return;
     }
     ID3D11RenderTargetView* v = rtvOf(s.dst, false);
@@ -1981,7 +2089,7 @@ static void stretch(const StretchRec& s) {
     else { sv.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; sv.Texture2D.MostDetailedMip = a.level; sv.Texture2D.MipLevels = 1; }
     if (ra->type == RT_CUBE) { WARN_ONCE("stretchcube", "StretchRect from a cube face not mirrored"); return; }
     if (!srcSrv) { dev->CreateShaderResourceView(ra->tex.Get(), &sv, &one); srcSrv = one.Get(); }
-    fsQuad(blitPS.Get(), srcSrv, s.filter >= D3DTEXF_LINEAR ? sampLinear.Get() : sampPoint.Get(), uv, col, 0);
+    mark("blit"); fsQuad(blitPS.Get(), srcSrv, s.filter >= D3DTEXF_LINEAR ? sampLinear.Get() : sampPoint.Get(), uv, col, 0);
 }
 // V4 post AA ([v] aa=fxaa): copy the hdrfinalpass target, then run kFxaa from the copy back into it (same encoding both ways).
 static ComPtr<ID3D11Texture2D> g_aaTmp; static ComPtr<ID3D11ShaderResourceView> g_aaTmpSrv; static D3D11_TEXTURE2D_DESC g_aaDesc{};
@@ -2235,8 +2343,8 @@ static void presentFrame(bool dropped) {
     {   // only for frames that are shown or captured (present_every > 1 skips the others)
         const uint32_t ev = std::max(1u, (uint32_t)H->presentEvery);
         const bool shown = !(ev > 1 && H->hostPresenting && (g_frame % ev) != 0);
-        if (bb && bb->tex && bb->w11 != bb->w && !dropped && (shown || !g_capturePath.empty() || g_saveNext)) { gpuMark(P_PRESENT); v7Out = v7Upscale(bb); }
-        else if (bb && bb->tex && g_v.cas > 0 && !dropped && (shown || !g_capturePath.empty() || g_saveNext)) { gpuMark(P_PRESENT); v7Out = v7Cas(bb); }
+        if (bb && bb->tex && bb->w11 != bb->w && !dropped && (shown || !g_capturePath.empty() || g_saveNext)) { gpuMark(PG_PRESENT); v7Out = v7Upscale(bb); }
+        else if (bb && bb->tex && g_v.cas > 0 && !dropped && (shown || !g_capturePath.empty() || g_saveNext)) { gpuMark(PG_PRESENT); v7Out = v7Cas(bb); }
         g_v7Shown = v7Out != nullptr;
     }
     if (wrg::g_every) {   // DX11 09/12: white-rect guard on the finished frame (also in replays, which may not present)
@@ -2282,7 +2390,7 @@ static void presentFrame(bool dropped) {
     const uint32_t every = std::max(1u, (uint32_t)H->presentEvery);
     if (every > 1 && H->hostPresenting && (g_frame % every) != 0) { g_frame++; g_frameDraws = 0; return; }
     ID3D11Resource* bbTex = nullptr; ID3D11ShaderResourceView* bbSrv = nullptr;
-    gpuMark(P_PRESENT);
+    gpuMark(PG_PRESENT);
     if (bb && bb->tex && g_scRTV && resolve(bb, &bbTex, &bbSrv) && bbSrv) {
         RECT cr; GetClientRect(g_wnd, &cr);
         ID3D11RenderTargetView* v = g_scRTV.Get(); ctx->OMSetRenderTargets(1, &v, nullptr);
@@ -2297,9 +2405,10 @@ static void presentFrame(bool dropped) {
         r4perfh::beforePresent(v, (int)cr.right, (int)cr.bottom);   // perf panel over the blit (restores the state it touches)
         // R5: the game's D3D9 Present waits for vsync. R5b null device: nothing else does, the host's Present paces the game.
         const UINT interval = H->nullDevice ? std::min(4u, (uint32_t)H->syncInterval) : g_benchVsync ? 1 : 0;
-        const long long pq0 = r4perfh::now();
+        const long long pq0 = r4perfh::now(), gq0 = g_gpuProf ? gpuQpc() : 0;
         const HRESULT hr = g_sc->Present(interval, interval == 0 && g_scFlags ? DXGI_PRESENT_ALLOW_TEARING : 0);
         r4perfh::afterPresent(pq0);
+        if (g_gpuProf) g_gpuPresentMs = gpuQpcMs(gq0, gpuQpc());   // CPU ms Present blocked: queue full (GPU behind) or vsync
         if (g_presentMode) {
             if (SUCCEEDED(hr)) {
                 if (!H->hostPresenting) Log("present: frame %u shown in the game window", g_frame);
@@ -3217,7 +3326,8 @@ static void dispatch(const Rec* rec) {
         if (g_benchMode && g_frame % 100 == 0) { oc::summary(true); r7h::summary(true); r7sSummary(); thd::report(); }   // replay runs are short: totals every 100 frames
         if (g_benchMode && r7gh::g_on && (g_frame % 100 == 0 || g_frame % 30 == 29)) r7gh::summary(true);   // B2: replay kills the host at the end
         if (g_traceRec) { if (--g_traceLeft == 0) traceEnd(); }
-        else if (g_traceOn && (g_traceStartReq || (g_traceStartFrame >= 0 && (int64_t)g_frame >= g_traceStartFrame))) { g_traceStartFrame = -1; traceBegin(); } if (g_dump == 2) { g_dump = 1; g_dumpShot = 0; g_dumpDirty = false; Log("---- dump of frame %u", g_frame); probeLoad(); } break;
+        else if (g_traceOn && (g_traceStartReq || (g_traceStartFrame >= 0 && (int64_t)g_frame >= g_traceStartFrame))) { g_traceStartFrame = -1; traceBegin(); } if (g_dumpAt >= 0 && g_frame + 1 == (uint32_t)g_dumpAt && !g_dump) g_dump = 2;
+        if (g_dump == 2) { g_dump = 1; g_dumpShot = 0; g_dumpDirty = false; Log("---- dump of frame %u", g_frame); probeLoad(); } break;
     case OP_RESET: for (Res*& w : g_rtW) w = nullptr; onReset(*(const ResetRec*)p); break;
     case OP_CREATE_TEX: { auto& t = *(const TexRec*)p; createTexture(t.id, t); } break;
     case OP_DESTROY: { const long long t0 = dsplit::now();
@@ -3290,7 +3400,7 @@ static void dispatch(const Rec* rec) {
     case OP_SET_DS: DS = u[0]; break;
     case OP_VIEWPORT: { float z[2]; memcpy(z, p + 16, 8); VP = {(float)u[0], (float)u[1], (float)u[2], (float)u[3], z[0], z[1]}; } break;
     case OP_SCISSOR: { const int32_t* r = (const int32_t*)p; SCISSOR = {r[0], r[1], r[2], r[3]}; } break;
-    case OP_CLEAR: { gpuMark(P_CLEAR); auto& c = *(const ClearRec*)p; doClear(c, (const int32_t*)(p + sizeof(ClearRec))); } break;
+    case OP_CLEAR: { gpuMark(PG_CLEAR); auto& c = *(const ClearRec*)p; doClear(c, (const int32_t*)(p + sizeof(ClearRec))); } break;
     case OP_SET_VSC: if (u[0] < 256) { const uint32_t n = std::min(u[1], 256 - u[0]); memcpy(VSC[u[0]], p + 8, n * 16); vscDirty = true; g_vscTop = std::max(g_vscTop, (u[0] + n + 15) & ~15u);
         if (g_v.dbgShadowZBias > 0)   // debug: receivers compare z = row 2 of cShadowMapMat0..3 (c53/57/61/65) -> pull the reference towards the light
             for (uint32_t r = 55; r <= 67; r += 4) if (r >= u[0] && r < u[0] + n) VSC[r][3] -= g_v.dbgShadowZBias; } break;
@@ -3338,10 +3448,10 @@ static void dispatch(const Rec* rec) {
         }
         STREAM[0] = {0, 0, 0}; curIB = 0;
     } break;
-    case OP_STRETCH: gpuMark(P_MISC); stretch(*(const StretchRec*)p); break;
-    case OP_UPDATE_SURF: gpuMark(P_MISC); updateSurface(*(const UpdateSurfRec*)p); break;
-    case OP_UPDATE_TEX: gpuMark(P_MISC); updateTexture(u[0], u[1]); break;
-    case OP_COLORFILL: gpuMark(P_MISC); colorFill(u[0], u[1] ? (const int32_t*)(u + 2) : nullptr, u[6]); break;
+    case OP_STRETCH: gpuMark(PG_MISC); stretch(*(const StretchRec*)p); break;
+    case OP_UPDATE_SURF: gpuMark(PG_MISC); updateSurface(*(const UpdateSurfRec*)p); break;
+    case OP_UPDATE_TEX: gpuMark(PG_MISC); updateTexture(u[0], u[1]); break;
+    case OP_COLORFILL: gpuMark(PG_MISC); colorFill(u[0], u[1] ? (const int32_t*)(u + 2) : nullptr, u[6]); break;
     case OP_GEN_MIPS: { Res* r = res(u[0]); if (r && r->srv) ctx->GenerateMips(r->srv.Get()); } break;
     case OP_CLIPPLANE: if (u[0] < 6) memcpy(CLIPPLANE[u[0]], p + 4, 16); break;
     case OP_NOTE: {
@@ -3478,13 +3588,47 @@ static void routeRecInner(const Rec* r) {
     QueryPerformanceCounter(&q1); g_opTime[r->op] += q1.QuadPart - q0.QuadPart; g_opCount[r->op]++;
 }
 
+// Adapter choice: a PC with an iGPU and a dGPU must not render on whatever D3D11CreateDevice(nullptr) takes first (the adapter of the primary
+// display, the iGPU when the monitor is plugged into the motherboard). Order: BSP_ADAPTER=<part of the name> (read once), else the system's
+// HIGH_PERFORMANCE answer (IDXGIFactory6), else the adapter with the most dedicated video memory. Software adapters (WARP) are skipped.
+// Every adapter and the choice are logged ("adapter: using ..."; tools/checks/adapter_check.py pins both).
+static std::string adapterName(const DXGI_ADAPTER_DESC1& d) { char nm[128] = {}; WideCharToMultiByte(CP_UTF8, 0, d.Description, -1, nm, sizeof nm, nullptr, nullptr); return nm; }
+static ComPtr<IDXGIAdapter1> hostPickAdapter() {
+    static const std::string forced = [] { char v[128] = {}; GetEnvironmentVariableA("BSP_ADAPTER", v, sizeof v); return std::string(v); }();
+    ComPtr<IDXGIFactory1> f1;
+    if (FAILED(CreateDXGIFactory1(IID_PPV_ARGS(&f1)))) { Log("adapter: CreateDXGIFactory1 failed, default adapter"); return nullptr; }
+    ComPtr<IDXGIAdapter1> byName, byMem, preferred; SIZE_T mostMem = 0;
+    ComPtr<IDXGIFactory6> f6;
+    if (SUCCEEDED(f1.As(&f6))) f6->EnumAdapterByGpuPreference(0, DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE, IID_PPV_ARGS(&preferred));
+    for (UINT i = 0;; ++i) {
+        ComPtr<IDXGIAdapter1> a;
+        if (f1->EnumAdapters1(i, &a) == DXGI_ERROR_NOT_FOUND) break;
+        DXGI_ADAPTER_DESC1 d; a->GetDesc1(&d);
+        const bool soft = (d.Flags & DXGI_ADAPTER_FLAG_SOFTWARE) != 0;
+        const std::string nm = adapterName(d);
+        Log("adapter %u: %s, %llu MB dedicated%s", i, nm.c_str(), (unsigned long long)(d.DedicatedVideoMemory >> 20), soft ? " (software, skipped)" : "");
+        if (soft) continue;
+        if (!byName && !forced.empty() && nm.find(forced) != std::string::npos) byName = a;
+        if (d.DedicatedVideoMemory > mostMem || !byMem) { byMem = a; mostMem = d.DedicatedVideoMemory; }
+    }
+    const char* why = "BSP_ADAPTER";
+    ComPtr<IDXGIAdapter1> pick = byName;
+    if (!pick) { pick = preferred; why = "high-performance"; }
+    if (!pick) { pick = byMem; why = "most video memory"; }
+    if (!pick) return nullptr;
+    DXGI_ADAPTER_DESC1 d; pick->GetDesc1(&d);
+    Log("adapter: using %s (%s)", adapterName(d).c_str(), why);
+    return pick;
+}
+
 // device + tables + [v] options (main and the lib). ext: share the caller's device (its immediate context then carries
 // this renderer's state between Submit calls: the caller must set its own state again before it draws).
 static bool hostInitDevice(const std::string& vArg, ID3D11Device* ext) {
     if (ext) { dev = ext; ext->GetImmediateContext(&ctx); Log("device: the caller's (shared)"); }
     else {
         D3D_FEATURE_LEVEL fl = D3D_FEATURE_LEVEL_11_0;
-        if (FAILED(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT, &fl, 1, D3D11_SDK_VERSION, &dev, nullptr, &ctx))) { Log("D3D11CreateDevice failed"); return false; }
+        ComPtr<IDXGIAdapter1> pick = hostPickAdapter();   // null = the old behaviour (default adapter), logged
+        if (FAILED(D3D11CreateDevice(pick.Get(), pick ? D3D_DRIVER_TYPE_UNKNOWN : D3D_DRIVER_TYPE_HARDWARE, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT, &fl, 1, D3D11_SDK_VERSION, &dev, nullptr, &ctx))) { Log("D3D11CreateDevice failed"); return false; }
         // DX11 10/12: dxgi.dll must be the system one (a wrapper next to the game exe = log it and stop, never die silently)
         wchar_t dp[MAX_PATH] = {}, sys[MAX_PATH] = {};
         if (HMODULE dm = GetModuleHandleW(L"dxgi.dll")) GetModuleFileNameW(dm, dp, MAX_PATH);
@@ -3638,9 +3782,9 @@ static int hostMain(int argc, char** argv) {
             if (g_segN) { const double k = 1e6 / fq.QuadPart / g_segN;
                 Log("  prepareDraw us/draw: shaders+layout %.2f, targets %.2f, ia/vs/ps/cb %.2f, textures %.2f, om %.2f", g_seg[0] * k, g_seg[1] * k, g_seg[2] * k, g_seg[3] * k, g_seg[4] * k); }
             memset(g_seg, 0, sizeof g_seg); g_segN = 0;
-            if (g_gpuProf && g_gpuWinN) {   // GPU ms per frame by pass over the window
-                std::string s; for (int i = 0; i < P_COUNT; i++) if (g_gpuWin[i] / g_gpuWinN >= 0.005) { char b[48]; sprintf_s(b, "  %s %.2f", kPassName[i], g_gpuWin[i] / g_gpuWinN); s += b; }
-                Log("  gpu %.2f ms/frame over %u frames:%s%s  (MSAA resolves %u, cached %u)", g_gpuWin[P_COUNT] / g_gpuWinN, g_gpuWinN, s.c_str(), g_gpuDisjoint ? "  (disjoint frames dropped)" : "", g_resolves, g_resolvesSaved);
+            if (g_gpuProf && g_gpuWinN) {   // GPU ms per frame by group over the window
+                std::string s; for (int i = 0; i < PG_COUNT; i++) if (g_gpuWin[i] / g_gpuWinN >= 0.005) { char b[48]; sprintf_s(b, "  %s %.2f", kGroupName[i], g_gpuWin[i] / g_gpuWinN); s += b; }
+                Log("  gpu %.2f ms/frame over %u frames:%s%s  (MSAA resolves %u, cached %u)", g_gpuWin[PG_COUNT] / g_gpuWinN, g_gpuWinN, s.c_str(), g_gpuDisjoint ? "  (disjoint frames dropped)" : "", g_resolves, g_resolvesSaved);
                 if (g_gpuCsv) fflush(g_gpuCsv);
                 memset(g_gpuWin, 0, sizeof g_gpuWin); g_gpuWinN = 0;
             }

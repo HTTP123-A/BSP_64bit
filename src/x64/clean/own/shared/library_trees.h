@@ -113,15 +113,25 @@ template <int COLOUR, class END> void eraseBranch(TreeObject* tree, TreeNode* no
         node = left;
     }
 }
-template <u32 ERASE_BRANCH, u32 STEP, u32 ERASE_ONE> TreeSpot* eraseRange(TreeObject* tree, TreeSpot* out, TreeObject* owner, TreeNode* from, TreeObject*, TreeNode* to) {
+// The checked iterators of the exe: an iterator whose owner is not this tree (or has none) stops the game in _invalid_parameter_noinfo (00BF6713) before anything is erased.
+inline void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
+inline bool ownedBy(const TreeObject* owner, const TreeObject* tree) { return owner && owner == tree; }
+template <u32 ERASE_BRANCH, u32 STEP, u32 ERASE_ONE> TreeSpot* eraseRange(TreeObject* tree, TreeSpot* out, TreeObject* owner, TreeNode* from, TreeObject* ownerOfTo, TreeNode* to) {
     TreeNode* end = tree->end.get();
-    if (from == end->left.get() && to == end) {
-        call(ERASE_BRANCH, tree, {end->parent});
-        end->left = end->parent = end->right = tree->end;
-        tree->count = 0;
-        return answer(out, tree, end);
+    TreeNode* begin = end->left.get();
+    if (!ownedBy(owner, tree)) checkedIteratorFailed();
+    if (from == begin) {
+        if (!ownedBy(ownerOfTo, tree)) checkedIteratorFailed();
+        if (to == end) {
+            call(ERASE_BRANCH, tree, {end->parent});
+            end->left = end->parent = end->right = tree->end;
+            tree->count = 0;
+            return answer(out, tree, end);
+        }
     }
-    while (from != to) {
+    for (;;) {                                                            // the iterators are compared again before every step
+        if (!owner || owner != ownerOfTo) checkedIteratorFailed();
+        if (from == to) break;
         TreeSpot next, ignored;
         answer(&next, owner, from);
         call(STEP, &next);

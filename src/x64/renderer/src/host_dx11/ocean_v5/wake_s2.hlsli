@@ -198,10 +198,21 @@ float3 wkFlow(int i, float x, float y, float age, float2 tg) {
 }
 // value noise with its derivative (world-fixed churn of the stern wash): (n 0..1, dn/dx, dn/dz)
 float wkHash(float2 p) { p -= 512.0 * round(p / 512.0); p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
+// oceanopt 19/12 (hash lattice): the sea PS (WK_LATTICE, ocean_v5_game.hlsl) reads wkHash of INTEGER points from a 513 x 513 R32F table
+// filled once by CS_HashLattice with this very function: entry (x + 256, y + 256) = wkHash(x, y) for the wrapped point x, y in -256..256.
+// wkHash wraps p first (p - 512 round(p / 512)); for an integer p that step is exact, so the PS does the same wrap and loads the entry:
+// the same value without ~10 ALU per hash (value noise = 4 hashes, Worley = 9). Off-lattice points (Worley's second hash, c + seed + 17.3:
+// its rounding depends on |c|) keep the ALU hash: wkHashOff. Shaders without WK_LATTICE (CS_WakeFoam, the sea VS) use the ALU hash.
+#ifdef WK_LATTICE
+float wkHashL(float2 i) { return latticeHash(i); }   // i: integer-valued (ocean_v5_game.hlsl: tHashLattice at t11)
+#else
+float wkHashL(float2 i) { return wkHash(i); }
+#endif
+float wkHashOff(float2 p) { return wkHash(p); }   // not on the lattice: ALU only
 float3 wkNoiseD(float2 p) {
     float2 i = floor(p), f = frac(p);
     float2 w = f * f * (3.0 - 2.0 * f), dw = 6.0 * f * (1.0 - f);
-    float a = wkHash(i), b = wkHash(i + float2(1, 0)), c = wkHash(i + float2(0, 1)), e = wkHash(i + float2(1, 1));
+    float a = wkHashL(i), b = wkHashL(i + float2(1, 0)), c = wkHashL(i + float2(0, 1)), e = wkHashL(i + float2(1, 1));
     float k1 = b - a, k2 = c - a, k4 = a - b - c + e;
     return float3(a + k1 * w.x + k2 * w.y + k4 * w.x * w.y, dw.x * (k1 + k4 * w.y), dw.y * (k2 + k4 * w.x));
 }
@@ -366,7 +377,7 @@ float2 wkFarWashT(int i, float x, float y, float age) {
 float2 wkWorley(float2 p, float cell, float seed) {
     float2 q = p / cell, iq = floor(q); float f1 = 9.0, id = 0.0;
     [unroll] for (int dz = -1; dz <= 1; dz++) [unroll] for (int dx = -1; dx <= 1; dx++) {
-        float2 c = iq + float2(dx, dz), h = float2(wkHash(c + seed), wkHash(c + seed + 17.3));
+        float2 c = iq + float2(dx, dz), h = float2(wkHashL(c + seed), wkHashOff(c + seed + 17.3));   // seed: an integer at every call (3, 7, 5, 8, 7, 10, 11, 14, 23, 26)
         float2 d = q - (c + 0.15 + 0.7 * h); float dd = dot(d, d);
         if (dd < f1) { f1 = dd; id = h.x * 0.618 + h.y * 0.382; }
     }

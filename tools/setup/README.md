@@ -89,8 +89,8 @@ says where to get it and stops.
 After the checks, Player mode finds the package's `boot.ini`, prints the `game=` value before and after, makes a backup
 `boot.ini.bak_<time>` and writes `game=<game folder>`; every other line, the BOM and the line ends stay as they were. Only when the game
 folder passed the data check. Same value already there: nothing is written. `-CheckOnly` / `-DryRun` only print it. The template
-`src/start/boot.ini` ships with an empty `game=`; the launcher then says "Game folder not found: (empty)" and where to set it.
-Static check of the template: `python -B tools/build/test_boot_template.py`.
+`src/_retired/old_build_20261219/start/boot.ini` ships with an empty `game=`; the launcher then says "Game folder not found: (empty)" and where to set it.
+Static check of the template: `python -B tools/_retired/old_build_20261219/test_boot_template.py`.
 
 ## Safety
 Never uninstalls or downgrades (a too-new package is left as it is); never changes antivirus, long paths or other system settings; never

@@ -2,7 +2,9 @@
 # The game reads Lua strings one byte per glyph and its font maps bytes 0x80..0x9F to icons, so a curly quote (E2 80 99) shows as "a-circumflex" +
 # two icons. Allowed: plain ASCII and single Latin-1 bytes 0xA0..0xFF. A lone 0x80..0x9F byte is reported too (a deliberate icon code must be
 # listed in ICON_OK as "relative/path:line").
-#   python -B tools/checks/text_bytes.py [game dir]      exit 0 = clean, 1 = findings (printed), 2 = bad usage
+# 18/12: the game now decodes valid UTF-8 where it widens text (own/text/widen_text.cpp, 4C5E60), so a UTF-8 sequence is only a WARN (exit stays 0);
+# a lone 0x80..0x9F byte in the listed tables is still a FAIL. Keep the data fix (install_text_fix.py) until the decode is tested in the game.
+#   python -B tools/checks/text_bytes.py [game dir]      exit 0 = clean or only UTF-8 warnings, 1 = failures (printed), 2 = bad usage
 # Fix: python -B tools/mod/text_fix/install_text_fix.py install
 import os, re, sys
 GAME = r'C:\BSP\BSP_Source\out\game'
@@ -32,16 +34,18 @@ def scan(game):
             if UTF8.search(code) or icon.search(code):
                 if '%s:%d' % (rel, n) in ICON_OK:
                     continue
-                m = UTF8.search(code) or icon.search(code)
-                out.append('%s:%d: bytes %s near "%s"' % (rel, n, m.group().hex(), line[max(0, m.start() - 20):m.end() + 10].decode('latin-1').replace('\r', '')))
+                m = icon.search(code) or UTF8.search(code)
+                kind = 'FAIL' if icon.search(code) else 'WARN'                  # UTF-8 is decoded by the game now; a lone icon byte in a table is still a bug
+                out.append((kind, '%s:%d: bytes %s near "%s"' % (rel, n, m.group().hex(), line[max(0, m.start() - 20):m.end() + 10].decode('latin-1').replace('\r', ''))))
     return out
 
 if __name__ == '__main__':
     game = sys.argv[1] if len(sys.argv) > 1 else GAME
     if not os.path.isdir(game):
         print('no game dir', game); sys.exit(2)
-    bad = scan(game)
-    for b in bad[:60]:
-        print('FAIL', ascii(b))
-    print('text_bytes: %d finding(s)' % len(bad))
+    found = scan(game)
+    bad = [m for k, m in found if k == 'FAIL']
+    for k, m in found[:60]:
+        print(k, ascii(m))
+    print('text_bytes: %d failure(s), %d UTF-8 warning(s)' % (len(bad), len(found) - len(bad)))
     sys.exit(1 if bad else 0)

@@ -1,130 +1,33 @@
 # open_baseline.tsv - TRUE rows (real or not yet explained) of the newest triaged build, sent to their owners: va<TAB>verdict<TAB>kind<TAB>owner<TAB>since. gate.py: same verdict = open (tracked), not a FAIL; new rows / worse verdicts still FAIL.
 # source: faultsim_data/B10.25/true_list_1612.tsv (B10.25 U3 rows re-run on B10.28 judge_o7, 16.12 fault-sim agent 4). Remove a row when its owner fixes it.
 # 17.12 lane F: the B10.64 FAST sweep reached 254 rows no earlier gate had swept; the same verdict on the B10.63 judge (g_d53ca2810) and mostly on o4fs18 = old, not new (laneF/data/b1064_triage.tsv)
-005FFB20	diff	diff	laneB(generated)	B10.23
-006D07B0	diff	diff	laneB(generated)	B10.23
-00745A60	diff	diff	laneB(generated)	B10.23
-00745A80	diff	diff	laneB(generated)	B10.23
-00745A90	diff	diff	laneB(generated)	B10.23
-0088A810	diff	diff	laneB(generated)	B10.23
 008D6C00	diff	diff	laneB(generated)	B10.23
-0095D400	diff	diff	laneB(generated)	B10.23
 0098C940	diff	diff	laneB(generated)	B10.25
-009A71E0	diff	diff	laneB(generated)	B10.23
 009D1360	diff	diff	laneB(generated)	B10.25
 009ED6B0	abi	abi	laneB(generated)	B10.23
 00BC6F70	diff	diff	laneB(generated)	B10.23
 00C347D0	diff	diff	laneB(generated)	B10.23
-00C34BA0	diff	diff	laneB(generated)	B10.23
 00C51C20	diff	diff	laneB(generated)	B10.23
-00436730	crash	crash	laneE	B10.23
-004BFFA0	crash	crash	laneE	B10.23
-00593CA0	diff	crash	laneE	B10.23
-0063E5C0	crash	crash	laneE	B10.25
 006AF2B0	crash	crash	laneE	B10.23
-006BCD80	crash	crash	laneE	B10.23
-006BCE60	crash	crash	laneE	B10.23
-006BD080	crash	crash	laneE	B10.23
-006C65B0	crash	crash	laneE	B10.23
-006C7540	crash	crash	laneE	B10.23
-006C77E0	crash	crash	laneE	B10.23
-006CC9F0	crash	crash	laneE	B10.23
-006D40F0	crash	crash	laneE	B10.23
-0074A8D0	crash	crash	laneE	B10.23
 007DC830	diff	crash	laneE	B10.23 (verdict now diff, B10.64)
-007DF360	crash	crash	laneE	B10.23
-007FA710	crash	crash	laneE	B10.23
-00812960	crash	crash	laneE	B10.23
 0081DCB0	crash	crash	laneE	B10.23
 0085A9A0	diff	crash	laneE	B10.23
 0085CDB0	crash	crash	laneE	B10.23
-0086E670	crash	crash	laneE	B10.23
-00870AC0	crash	crash	laneE	B10.23
-00876E20	crash	crash	laneE	B10.23
-008781F0	crash	crash	laneE	B10.23
 008D6AF0	crash	crash	laneE	B10.23
 0092AAE0	diff	crash	laneE	B10.23
-00935C70	crash	crash	laneE	B10.23
 00936DC0	diff	crash	laneE	B10.23
-0093A570	crash	crash	laneE	B10.23
-00976DB0	crash	crash	laneE	B10.23
-009DB8F0	crash	crash	laneE	B10.23
-009E26C0	crash	crash	laneE	B10.23
 009E46F0	crash	crash	laneE	B10.23
-00A03900	crash	crash	laneE	B10.23
-00A07C10	crash	crash	laneE	B10.23
-00A0D1D0	crash	crash	laneE	B10.23
-00A10C20	crash	crash	laneE	B10.23
-00A10C60	crash	crash	laneE	B10.23
-00A10DC0	crash	crash	laneE	B10.23
-00A10EC0	crash	crash	laneE	B10.23
 00A113D0	diff	crash	laneE	B10.23
-00A11530	diff	crash	laneE	B10.23
-00A12430	crash	crash	laneE	B10.23
-00A124E0	crash	crash	laneE	B10.23
-00A126C0	crash	crash	laneE	B10.23
-00A12A90	diff	crash	laneE	B10.23
-00A152B0	crash	crash	laneE	B10.23
-00A156E0	diff	crash	laneE	B10.23
-00A267E0	diff	crash	laneE	B10.25
-00A2CB10	crash	crash	laneE	B10.23
-00A2DDE0	crash	crash	laneE	B10.23
-00AF4360	crash	crash	laneE	B10.23
-00AF5E90	crash	crash	laneE	B10.23
-00AF9FB0	crash	crash	laneE	B10.23
-00B00CE0	crash	crash	laneE	B10.23
-00B09510	crash	crash	laneE	B10.23
-00B47D20	crash	crash	laneE	B10.23
-00B5F100	crash	crash	laneE	B10.25
-00B6F8F0	crash	crash	laneE	B10.23
-00B72300	crash	crash	laneE	B10.23
-00B7BD50	crash	crash	laneE	B10.23
-00B825D0	crash	crash	laneE	B10.23
-00B87AA0	crash	crash	laneE	B10.23
-00B87AE0	crash	crash	laneE	B10.23
-00B8A330	crash	crash	laneE	B10.23
-00B93800	crash	crash	laneE	B10.23
-00B9D7B0	crash	crash	laneE	B10.23
-00B9E3F0	crash	crash	laneE	B10.23
-00B9E6B0	crash	crash	laneE	B10.23
-00BAC8A0	crash	crash	laneE	B10.23
-00BC33B0	crash	crash	laneE	B10.23
-00BC3EF0	crash	crash	laneE	B10.23
-00BD3530	crash	crash	laneE	B10.23
-00BD37B0	crash	crash	laneE	B10.23
-00BD8C80	crash	crash	laneE	B10.23
 00BEB630	diff	crash	laneE	B10.23 (verdict now diff, B10.64)
-00BEB810	crash	crash	laneE	B10.23
-00C32250	crash	crash	laneE	B10.23
 00C35480	crash	crash	laneE	B10.23
-00C50470	crash	crash	laneE	B10.23
-00C55FC0	crash	crash	laneE	B10.23
-00C57880	crash	crash	laneE	B10.23
-00C58520	crash	crash	laneE	B10.23
-00C5C940	crash	crash	laneE	B10.23
-004043D0	diff	diff	laneE	B10.23
-004043F0	diff	diff	laneE	B10.23
-00406F20	diff	diff	laneE	B10.23
-00419510	diff	diff	laneE	B10.23
-004414B0	diff	diff	laneE	B10.25
-00441FE0	diff	diff	laneE	B10.25
-0044D540	diff	diff	laneE	B10.25
 0048A010	diff	diff	laneE	B10.23
-004998A0	diff	heapkeep	laneE	B10.25
-004B0A70	diff	diff	laneE	B10.25
-004CACA0	diff	diff	laneE	B10.23
 004CD0F0	diff	diff	laneE	B10.23
-004CEB40	diff	diff	laneE	B10.23
 004F4B50	diff	diff	laneE	B10.23
-0051C890	diff	heapkeep	laneE	B10.25
-00570F60	diff	diff	laneE	B10.25
 006BCA80	diff	diff	laneE	B10.23
-006BEE40	diff	diff	laneE	B10.23
 006BF720	diff	diff	laneE	B10.23
 006C3B10	diff	diff	laneE	B10.23
 006C4B30	diff	diff	laneE	B10.23
 006C7210	crash	heapkeep	laneE	B10.23 (verdict now crash, B10.64)
-006C9060	diff	diff	laneE	B10.25
 006CDF70	abi	abi	laneE	B10.23
 006D0470	diff	diff	laneE	B10.23
 006E0A70	diff	diff	laneE	B10.23
@@ -133,9 +36,6 @@
 006E4410	diff	diff	laneE	B10.23
 006FAA20	diff	diff	laneE	B10.23
 006FC0D0	diff	diff	laneE	B10.23
-006FDD70	diff	diff	laneE	B10.23
-0070FDB0	diff	diff	laneE	B10.23
-007100A0	diff	diff	laneE	B10.23
 0071BED0	diff	diff	laneE	B10.23
 0071BF20	diff	diff	laneE	B10.23
 0071BF70	diff	diff	laneE	B10.23
@@ -153,8 +53,7 @@
 007524D0	diff	diff	laneE	B10.23
 00757EA0	diff	pool	laneE	B10.23
 00758EB0	diff	diff	laneE	B10.23
-00781740	diff	diff	laneE	B10.23
-0078C890	diff	diff	laneE	B10.23
+00781740	diff	REAL-MEMORY	u3regress1912(appendFloat: the heap overrun was the String::resize signed-min bug, fixed; left: seeds 1/3 case 2 the C++ writes one more text byte (2D/35) at allocated memory +2074 that the exe leaves alone; code owner: read first)	B10.23
 0078DBA0	diff	diff	laneE	B10.23
 0078DCF0	diff	diff	laneE	B10.23
 007AEEC0	diff	diff	laneE	B10.23
@@ -162,37 +61,24 @@
 007BAE90	diff	diff	laneE	B10.23
 007BE9B0	diff	diff	laneE	B10.23
 007C07A0	diff	diff	laneE	B10.23
-007C11E0	diff	diff	laneE	B10.23
 007C18B0	diff	diff	laneE	B10.23
 007C71E0	diff	diff	laneE	B10.23
-007C74A0	diff	pool	laneE	B10.23
 007C7750	diff	diff	laneE	B10.23
 007CA3F0	diff	diff	laneE	B10.23
 007CC8E0	diff	diff	laneE	B10.23
-007D7C00	diff	diff	laneE	B10.23
-007D8020	diff	diff	laneE	B10.23
-007D80C0	diff	diff	laneE	B10.23
-007D9C80	diff	diff	laneE	B10.23
 007D9CE0	diff	diff	laneE	B10.25
 007DA710	diff	diff	laneE	B10.23
-007DB2C0	diff	diff	laneE	B10.23
-007EB270	diff	pool	laneE	B10.23
-007EC1F0	diff	diff	laneE	B10.25
 007ECF80	diff	diff	laneE	B10.23
 007ED0D0	diff	diff	laneE	B10.23
 007ED1D0	diff	diff	laneE	B10.23
 007ED6E0	diff	heapkeep	laneE	B10.23
-007F16D0	diff	diff	laneE	B10.23
 007F44E0	diff	pool	laneE	B10.23
 007F5A10	diff	pool	laneE	B10.23
-007F6B10	diff	diff	laneE	B10.23
 007F9290	diff	diff	laneE	B10.23
 007F9340	diff	diff	laneE	B10.23
 007FEE20	diff	pool	laneE	B10.23
 0080F9F0	diff	diff	laneE	B10.23
 008141A0	diff	diff	laneE	B10.23
-00826F10	abi	abi	laneE	B10.23
-0082E890	diff	diff	laneE	B10.23
 00835740	diff	diff	laneE	B10.23
 008366D0	diff	diff	laneE	B10.23
 008383D0	diff	diff	laneE	B10.23
@@ -202,12 +88,9 @@
 0085FB70	diff	diff	laneE	B10.23
 00864D90	diff	diff	laneE	B10.23
 008674A0	diff	diff	laneE	B10.23
-00867C00	diff	pool	laneE	B10.23
-0086EB60	diff	diff	laneE	B10.23
 00870D00	diff	pool	laneE	B10.23
 00877A50	diff	diff	laneE	B10.23
 0087FEC0	diff	diff	laneE	B10.23
-008B0540	diff	diff	laneE	B10.25
 008C2AC0	diff	heapkeep	laneE	B10.25
 008D4EA0	diff	diff	laneE	B10.23
 008D9150	diff	diff	laneE	B10.23
@@ -215,16 +98,12 @@
 008E1E60	diff	heapkeep	laneE	B10.23
 008E2390	diff	diff	laneE	B10.23
 00910480	diff	diff	laneE	B10.23
-00913D80	diff	diff	laneE	B10.23
 00916A00	diff	diff	laneE	B10.23
 00929B80	diff	diff	laneE	B10.23
-009329C0	diff	diff	laneE	B10.23
 00953B80	diff	diff	laneE	B10.23
 00955830	diff	diff	laneE	B10.23
 0095A880	diff	heapkeep	laneE	B10.23
-009703E0	diff	diff	laneE	B10.25
 00975340	diff	diff	laneE	B10.23
-00980D30	diff	pool	laneE	B10.23
 0098B9C0	diff	diff	laneE	B10.23
 009D6B40	diff	diff	laneE	B10.23
 009D9150	diff	diff	laneE	B10.23
@@ -245,7 +124,6 @@
 009E86F0	diff	diff	laneE	B10.23
 009E8820	diff	diff	laneE	B10.23
 009E9190	diff	diff	laneE	B10.23
-009F3670	diff	diff	laneE	B10.23
 009F7010	diff	diff	laneE	B10.23
 009F7480	diff	diff	laneE	B10.23
 00A03760	diff	diff	laneE	B10.23
@@ -260,50 +138,37 @@
 00A1F630	diff	diff	laneE	B10.23
 00A1F760	diff	diff	laneE	B10.23
 00A1F890	diff	diff	laneE	B10.23
-00A27FB0	diff	diff	laneE	B10.25
 00A2B8F0	diff	diff	laneE	B10.23
 00A2B950	diff	diff	laneE	B10.23
 00A2BCC0	diff	diff	laneE	B10.23
 00A2C790	diff	diff	laneE	B10.23
-00A2CCF0	diff	pool	laneE	B10.23
 00A2D8E0	diff	diff	laneE	B10.23
 00A3B870	diff	diff	laneE	B10.23
 00A4CD70	diff	diff	laneE	B10.25
-00A96C90	diff	diff	laneE	B10.25
 00AADBA0	diff	diff	laneE	B10.25
 00AE1C80	diff	diff	laneE	B10.23
-00AE9D80	diff	diff	laneE	B10.23
 00AEA590	diff	pool	laneE	B10.23
 00AF5850	diff	diff	laneE	B10.23
 00AF85B0	diff	diff	laneE	B10.23
 00AF9F20	diff	diff	laneE	B10.23
 00AFBDB0	diff	diff	laneE	B10.23
 00AFBED0	diff	diff	laneE	B10.23
-00AFBF20	diff	diff	laneE	B10.23
 00AFC1D0	diff	diff	laneE	B10.23
 00AFC260	diff	pool	laneE	B10.23
 00B001A0	diff	diff	laneE	B10.23
 00B01EC0	diff	diff	laneE	B10.23
-00B21690	diff	diff	laneE	B10.23
 00B238D0	crash	diff	laneE	B10.23 (verdict now crash, B10.64)
-00B23D80	diff	diff	laneE	B10.23
 00B295C0	diff	pool	laneE	B10.23
-00B41C10	diff	diff	laneE	B10.23
-00B41CE0	diff	diff	laneE	B10.23
 00B49180	diff	diff	laneE	B10.23
 00B492B0	diff	diff	laneE	B10.23
 00B4C250	diff	heapkeep	laneE	B10.23
 00B4C370	diff	heapkeep	laneE	B10.23
 00B600B0	diff	diff	laneE	B10.23
-00B6E0D0	diff	diff	laneE	B10.23
 00B6E110	diff	diff	laneE	B10.23
-00B6E7E0	diff	diff	laneE	B10.23
 00B6FE10	diff	diff	laneE	B10.23
-00B700E0	diff	diff	laneE	B10.23
 00B72BD0	diff	diff	laneE	B10.23
 00B73270	diff	diff	laneE	B10.23
 00B732D0	diff	diff	laneE	B10.23
-00B76CE0	diff	diff	laneE	B10.23
 00B771C0	diff	diff	laneE	B10.23
 00B78530	diff	diff	laneE	B10.23
 00B7C160	diff	pool	laneE	B10.23
@@ -312,34 +177,23 @@
 00B860E0	diff	diff	laneE	B10.23
 00B861D0	diff	diff	laneE	B10.23
 00B87200	diff	diff	laneE	B10.23
-00B89A50	diff	heapkeep	laneE	B10.25
 00B8A0A0	diff	diff	laneE	B10.23
 00B8A680	diff	diff	laneE	B10.23
 00B8A990	diff	pool	laneE	B10.23
 00B8FDE0	diff	diff	laneE	B10.25
 00B917D0	diff	diff	laneE	B10.23
-00B937A0	diff	diff	laneE	B10.25
 00B93E60	diff	pool	laneE	B10.23
 00B952D0	diff	diff	laneE	B10.23
-00B960C0	diff	diff	laneE	B10.23
-00B962E0	diff	diff	laneE	B10.23
-00B96450	diff	diff	laneE	B10.23
 00B9AB60	diff	diff	laneE	B10.23
-00B9E0C0	diff	diff	laneE	B10.23
 00B9E5D0	diff	diff	laneE	B10.23
-00BA24B0	crash	diff	laneE	B10.23 (verdict now crash, B10.64)
-00BA2B50	diff	diff	laneE	B10.23
 00BA2FF0	diff	diff	laneE	B10.23
 00BA3A60	diff	diff	laneE	B10.23
 00BA43B0	diff	diff	laneE	B10.23
-00BA5030	diff	diff	laneE	B10.25
-00BA94F0	diff	diff	laneE	B10.23
 00BAA0F0	diff	diff	laneE	B10.23
 00BAED40	diff	diff	laneE	B10.23
 00BAF0C0	diff	diff	laneE	B10.23
 00BAFAA0	diff	diff	laneE	B10.23
 00BB0240	diff	diff	laneE	B10.23
-00BB3C60	diff	diff	laneE	B10.23
 00BBE640	diff	diff	laneE	B10.23
 00BBF440	diff	diff	laneE	B10.23
 00BBF690	diff	diff	laneE	B10.23
@@ -352,14 +206,9 @@
 00BC84A0	diff	diff	laneE	B10.23
 00BC9160	diff	diff	laneE	B10.23
 00BC9390	diff	diff	laneE	B10.23
-00BD3450	diff	diff	laneE	B10.23
 00BD4140	diff	diff	laneE	B10.23
 00BD48F0	diff	heapkeep	laneE	B10.23
-00BD6CC0	diff	diff	laneE	B10.23
 00BD8CD0	diff	diff	laneE	B10.23
-00BD8D70	diff	diff	laneE	B10.23
-00BD8DD0	diff	diff	laneE	B10.25
-00BD8DF0	diff	diff	laneE	B10.25
 00BEAB50	diff	diff	laneE	B10.23
 00BEABA0	diff	diff	laneE	B10.23
 00BEACB0	diff	diff	laneE	B10.23
@@ -420,11 +269,9 @@
 008EB350	diff	crash	vendor/gen_src (lane E?)	B10.23
 008FFF20	crash	crash	vendor/gen_src (lane E?)	B10.23
 00944FD0	diff	crash	vendor/gen_src (lane E?)	B10.23
-00AA30C0	crash	crash	vendor/gen_src (lane E?)	B10.23
 00ABA270	crash	crash	vendor/gen_src (lane E?)	B10.23
 00ADB550	crash	crash	vendor/gen_src (lane E?)	B10.23
 00AEE150	crash	crash	vendor/gen_src (lane E?)	B10.23
-00AEF090	crash	crash	vendor/gen_src (lane E?)	B10.23
 00AEF280	crash	crash	vendor/gen_src (lane E?)	B10.23
 00AEFB20	crash	crash	vendor/gen_src (lane E?)	B10.23
 00AF0060	crash	crash	vendor/gen_src (lane E?)	B10.23
@@ -432,27 +279,17 @@
 00B30130	crash	crash	vendor/gen_src (lane E?)	B10.23
 00B301A0	crash	crash	vendor/gen_src (lane E?)	B10.23
 00B31C20	crash	crash	vendor/gen_src (lane E?)	B10.23
-00B8F460	crash	crash	vendor/gen_src (lane E?)	B10.23
 00B8F4F0	crash	crash	vendor/gen_src (lane E?)	B10.23
-00B91000	crash	crash	vendor/gen_src (lane E?)	B10.23
 00438AA0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00438B10	diff	diff	vendor/gen_src (lane E?)	B10.23
-0043B0A0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00549620	diff	diff	vendor/gen_src (lane E?)	B10.23
 0054AA40	diff	diff	vendor/gen_src (lane E?)	B10.23
-0067CA40	diff	diff	vendor/gen_src (lane E?)	B10.23
-0068D8A0	diff	diff	vendor/gen_src (lane E?)	B10.23
-007079A0	diff	diff	vendor/gen_src (lane E?)	B10.23
-0070ACB0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00729BC0	diff	diff	vendor/gen_src (lane E?)	B10.23
 0072BF10	diff	diff	vendor/gen_src (lane E?)	B10.23
 0072DD20	diff	diff	vendor/gen_src (lane E?)	B10.23
-00736090	diff	diff	vendor/gen_src (lane E?)	B10.23
-0078B370	diff	diff	vendor/gen_src (lane E?)	B10.23
 007F5FC0	diff	diff	vendor/gen_src (lane E?)	B10.23
 007F60A0	diff	diff	vendor/gen_src (lane E?)	B10.23
 0081B010	diff	diff	vendor/gen_src (lane E?)	B10.23
-0084B380	diff	diff	vendor/gen_src (lane E?)	B10.23
 0086FCF0	diff	diff	vendor/gen_src (lane E?)	B10.23
 0088BD20	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 0088BF80	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
@@ -834,25 +671,15 @@
 008FEF40	diff	diff	vendor/gen_src (lane E?)	B10.23
 0094CAB0	diff	pool	vendor/gen_src (lane E?)	B10.23
 00955630	diff	diff	vendor/gen_src (lane E?)	B10.23
-00A7AAA0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00A896E0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00AA3F70	diff	diff	vendor/gen_src (lane E?)	B10.23
-00AA75F0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AA8200	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AB1860	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AB6A70	abi	abi	vendor/gen_src (lane E?)	B10.23
-00AB75A0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00AB98F0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00ABC920	diff	pool	vendor/gen_src (lane E?)	B10.23
-00AC47F0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00AC7260	diff	diff	vendor/gen_src (lane E?)	B10.23
-00AC9640	diff	diff	vendor/gen_src (lane E?)	B10.23
 00ACBBF0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00ACF070	diff	diff	vendor/gen_src (lane E?)	B10.23
 00ACF9B0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AD2FF0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AD32B0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00AE13D0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AEE0F0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AEE4D0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00AEF3C0	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
@@ -865,15 +692,8 @@
 00B2A5A0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B30270	diff	pool	vendor/gen_src (lane E?)	B10.23
 00B30340	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B305C0	diff	pool	vendor/gen_src (lane E?)	B10.23
-00B305D0	diff	pool	vendor/gen_src (lane E?)	B10.23
-00B305E0	diff	pool	vendor/gen_src (lane E?)	B10.23
-00B31630	diff	pool	vendor/gen_src (lane E?)	B10.23
 00B316C0	diff	pool	vendor/gen_src (lane E?)	B10.23
 00B31750	diff	pool	vendor/gen_src (lane E?)	B10.23
-00B32030	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B320F0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B32200	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B33FC0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B34020	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B340A0	diff	diff	vendor/gen_src (lane E?)	B10.23
@@ -888,47 +708,27 @@
 00B3D720	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B3D7C0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B3D800	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B3D860	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B3EB70	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B3F630	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 00B3F7B0	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 00B3F930	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 00B3FD80	diff	heapkeep	vendor/gen_src (lane E?)	B10.23
 00B67630	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B6E490	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B70DE0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B71A80	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B8EB50	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B8ED40	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B90020	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B90150	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B90C30	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B90EA0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00B91460	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B925D0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B944E0	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B94850	diff	diff	vendor/gen_src (lane E?)	B10.23
-00B94900	diff	diff	vendor/gen_src (lane E?)	B10.23
 00BA9DA0	diff	diff	vendor/gen_src (lane E?)	B10.23
 00BEEF60	diff	diff	vendor/gen_src (lane E?)	B10.23
 00C30470	diff	diff	vendor/gen_src (lane E?)	B10.23
 00C304A0	diff	pool	vendor/gen_src (lane E?)	B10.23
-005062E0	diff	heapkeep	laneE	B10.25 U5
-0070AA70	diff	diff	laneE	B10.25 U5
 00912A60	diff	crash	laneB(generated)	B10.25 U5
-00AFDAF0	diff	diff	laneE	B10.25 U5
-00B496A0	diff	diff	laneE	B10.25 U5
-00B4B5D0	diff	diff	laneE	B10.25 U5
-0041F0D0	diff	memory	laneB(generated)	B10.64
 00447060	diff	memory	laneE	B10.64
 004C89A0	diff	memory	laneE	B10.64
-004DC4E0	diff	memory	laneE	B10.64
 004DC5C0	diff	throws	laneB(generated)	B10.64
-004ED910	diff	memory	laneB(generated)	B10.64
-005098B0	diff	memory	laneB(generated)	B10.64
 005558F0	diff	pool	laneE	B10.64
-006C5020	diff	memory	laneB(generated)	B10.64
-006C71C0	diff	memory	laneB(generated)	B10.64
 006C71E0	diff	memory	laneC	B10.64
 006D0530	diff	other	laneE	B10.64
 006D2980	diff	memory	laneE	B10.64
@@ -941,18 +741,15 @@
 007DEDB0	diff	call	laneE	B10.64
 007EEE50	crash	fault	laneE	B10.64
 007FCBC0	crash	fault	laneE	B10.64
-00804620	crash	fault	laneE	B10.64
 00814560	crash	fault	laneE	B10.64
 008145B0	crash	fault	laneE	B10.64
 0085AB50	diff	other	laneE	B10.64
-00864880	diff	call	laneE	B10.64 (judge_change(o18 equal), triage asked)
 008679D0	diff	memory	laneE	B10.64
 00870DD0	diff	memory	laneE	B10.64
 008D8190	diff	memory	laneB(generated)	B10.64
 0090BE30	diff	memory	laneE	B10.64
 0090EC40	crash	fault	laneE	B10.64
 0093A4F0	diff	memory	laneE	B10.64
-009A4010	diff	memory	laneB(generated)	B10.64
 009DA8D0	crash	fault	laneE	B10.64
 009DACD0	diff	other	laneE	B10.64
 009DB820	diff	other	laneE	B10.64
@@ -960,7 +757,6 @@
 009E4D90	diff	memory	laneE	B10.64
 009E6640	diff	other	laneE	B10.64
 009E76D0	diff	memory	laneE	B10.64
-009F3F80	diff	memory	laneE	B10.64 (judge_change(o18 equal), triage asked)
 009F7F40	diff	other	laneE	B10.64
 00A11FF0	crash	fault	laneE	B10.64
 00A15500	diff	memory	laneE	B10.64
@@ -968,12 +764,9 @@
 00A64780	diff	memory	laneC	B10.64
 00A67E40	diff	memory	laneE	B10.64
 00A6B840	diff	memory	laneE	B10.64
-00A939C0	crash	fault	laneB(generated)	B10.64
 00AB9FD0	diff	call	laneE	B10.64
 00ADB6F0	crash	fault	laneE	B10.64
 00B48A00	diff	call	laneE	B10.64
-00B4E470	diff	call	laneB(generated)	B10.64
-00B5FCA0	diff	call	laneE	B10.64
 00B70EA0	diff	memory	laneE	B10.64
 00B70FE0	diff	memory	laneE	B10.64
 00B734D0	crash	fault	laneE	B10.64
@@ -983,3 +776,71 @@
 00BD1BB0	diff	pool	laneE	B10.64
 00BD1CA0	diff	memory	laneE	B10.64
 00B2A7C0	crash	diff	vendor/gen_src (lane E?)	B10.23
+# 18.12 faultsim3: the 46 rows the B10.86 gate (cab708e82) flagged, triaged by class (triage_open.py rules); re-run on the same judge gave the same verdicts (not flaky). MODEL-*/NOCASE = judge work, REAL-* = read by the code owner.
+0042B0E0	nocase	NOCASE	triage1812(judge work)	B10.86
+00548410	diff	REAL-MEMORY	triage1812(code owner: read first)	B10.86
+0057C090	crash	MODEL-WILD	triage1812(judge work)	B10.86
+005B9D40	nocase	NOCASE	triage1812(judge work)	B10.86
+006506E0	nocase	NOCASE	triage1812(judge work)	B10.86
+006681D0	nocase	NOCASE	triage1812(judge work)	B10.86
+006BECF0	nocase	NOCASE	triage1812(judge work)	B10.86
+006C7B10	nocase	NOCASE	triage1812(judge work)	B10.86
+006CC690	nocase	NOCASE	triage1812(judge work)	B10.86
+006ED1C0	nocase	NOCASE	triage1812(judge work)	B10.86
+006FBF00	nocase	NOCASE	triage1812(judge work)	B10.86
+0071E200	diff	REAL-RESULT	triage1812(code owner: read first)	B10.86
+007323E0	crash	MODEL-WILD	triage1812(judge work)	B10.86
+00758150	nocase	NOCASE	triage1812(judge work)	B10.86
+00851FA0	crash	MODEL-WILD	triage1812(judge work)	B10.86
+00852140	crash	MODEL-WILD	triage1812(judge work)	B10.86
+00857480	nocase	NOCASE	triage1812(judge work)	B10.86
+00867790	crash	MODEL-WILD	triage1812(judge work)	B10.86
+00901C20	diff	OTHER	triage1812(code owner: read first)	B10.86
+00949750	diff	MODEL-CALL	triage1812(judge work)	B10.86
+00951FB0	diff	MODEL-CALL	triage1812(judge work)	B10.86
+00959450	nocase	NOCASE	triage1812(judge work)	B10.86
+0098BC70	nocase	NOCASE	triage1812(judge work)	B10.86
+00996200	diff	REAL-RESULT	triage1812(code owner: read first)	B10.86
+009B9CA0	diff	REAL-MEMORY	triage1812(code owner: read first)	B10.86
+009CC230	diff	REAL-MEMORY	triage1812(code owner: read first)	B10.86
+00A2C8D0	diff	REAL-RESULT	triage1812(code owner: read first)	B10.86
+00A82C00	nocase	NOCASE	triage1812(judge work)	B10.86
+00AB1150	nocase	NOCASE	triage1812(judge work)	B10.86
+00AF6C50	nocase	NOCASE	triage1812(judge work)	B10.86
+00AFE290	diff	ROUNDING	heapfix1812(not a regression: the same 4 of 304 cases differ on the g_d03a756d8 judge with today's case list; this+2C = -983.66 + cancellation, exe 10A50240 vs C++ 10A50280 is x87 vs float rounding noise at 1e-29; the function text is byte-identical since d03a756d8 and 54f749af5 does not touch a callee of it)	B10.86
+00B51090	nocase	NOCASE	triage1812(judge work)	B10.86
+00B51D50	diff	REAL-MEMORY	triage1812(code owner: read first)	B10.86
+00B5E380	crash	MODEL-WILD	triage1812(judge work)	B10.86
+00B77360	diff	REAL-MEMORY	triage1812(code owner: read first)	B10.86
+00B8F4C0	crash	MODEL-WILD	triage1812(judge work)	B10.86
+00B9FFF0	crash	MODEL-WILD	triage1812(judge work)	B10.86
+00C35020	nocase	NOCASE	triage1812(judge work)	B10.86
+00928F50	nocase	NOCASE	triage1812(judge work)	B10.86
+00951F30	nocase	NOCASE	triage1812(judge work)	B10.86
+00A8AE50	nocase	NOCASE	triage1812(judge work)	B10.86
+00C07C45	nocase	NOCASE	triage1812(judge work)	B10.86
+# 18.12 faultsim3: first-sight rows of the 2nd B10.86 gate run (deferred rows the 4500-row budget never reached)
+00407000	diff	REAL-MEMORY	triage(code owner: read first)	B10.86
+004B1F30	diff	MODEL-WILD	triage(judge work)	B10.86
+006051C0	nocase	NOCASE	triage(judge work)	B10.86
+0067C1A0	nocase	NOCASE	triage(judge work)	B10.86
+007052F0	nocase	NOCASE	triage(judge work)	B10.86
+0072D5B0	crash	MODEL-WILD	triage(judge work)	B10.86
+00742180	diff	MODEL-CALL	triage(judge work)	B10.86
+007810D0	nocase	NOCASE	triage(judge work)	B10.86
+007C4DD0	diff	REAL-MEMORY	triage(code owner: read first)	B10.86
+007C6820	diff	MODEL-WILD	triage(judge work)	B10.86
+0086FA90	diff	REAL-MEMORY	triage(code owner: read first)	B10.86
+008E45D0	diff	REAL-RESULT	triage(code owner: read first)	B10.86
+009BDBB0	nocase	NOCASE	triage(judge work)	B10.86
+009BFEE0	diff	REAL-MEMORY	triage(code owner: read first)	B10.86
+00ABE1D0	diff	MODEL-CALL	triage(judge work)	B10.86
+00AEFA30	diff	REAL-POOL	triage(code owner: read first)	B10.86
+00AF9F00	diff	REAL-MEMORY	triage(code owner: read first)	B10.86
+00B14F60	nocase	NOCASE	triage(judge work)	B10.86
+00B67190	diff	REAL-MEMORY	triage(code owner: read first)	B10.86
+00B68D70	diff	REAL-MEMORY	triage(code owner: read first)	B10.86
+# 18.12 faultsim3: heap findings only in the C++ with the alloc-time poison judge (o4fs30), rows not tracked before; code owner reads first (several are string/array rows: an off-by-one write past a block, e.g. Localization_ResolveKey byte +160 of a 160-byte block)
+00870D00	heap	HEAP	triage(heap finding: code owner reads first)	B10.86
+# 18.12 faultsim3: 3rd B10.86 gate run
+0042A830	nocase	NOCASE	triage(judge work)	B10.86

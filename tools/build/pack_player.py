@@ -52,6 +52,18 @@ def player_check():   # autotrain obj/playercheck.py (class 45): no test hooks i
     return bad
 
 
+def gate_on_pack(bad):
+    """18.12 faultsim2 (fault-sim criterion 1): every package starts the fault-sim gate, detached, and the verdict lands in OUT/FAULTSIM_GATE.txt (+ g2_status line).
+    FAULTSIM_GATE=0 skips it (the package then says SKIPPED); no gate tool in this tree = NO-GATE-TOOL printed, never silent."""
+    g = REPO + '/tools/faultsim/gate/gate_on_pack.py'; f = OUT + '/FAULTSIM_GATE.txt'
+    if bad: return
+    if os.environ.get('FAULTSIM_GATE') == '0': open(f, 'w').write('SKIPPED (FAULTSIM_GATE=0)\n'); print('FAULTSIM_GATE skipped on request'); return
+    if not os.path.exists(g): open(f, 'w').write('NO-GATE-TOOL in this tree\n'); print('FAULTSIM_GATE: NO-GATE-TOOL (tools/faultsim/gate/gate_on_pack.py missing)'); return
+    fl = 0x00000008 | 0x00000200 | 0x08000000 if os.name == 'nt' else 0      # DETACHED_PROCESS | NEW_PROCESS_GROUP | NO_WINDOW; the gate outlives this script
+    subprocess.Popen([sys.executable, '-B', g, LABEL, '--tree', REPO, '--out', OUT], stdin=subprocess.DEVNULL, stdout=open(OUT + '/faultsim_gate.log', 'w'), stderr=subprocess.STDOUT, creationflags=fl, close_fds=True)
+    print('FAULTSIM_GATE started (detached); verdict -> %s' % f)
+
+
 def main():
     for n in ('boot.exe', 'boot.pdb', 'bink64.dll'):
         if not os.path.exists(FZ + '/' + n): sys.exit('missing %s/%s: run tools/build/player.py first' % (FZ, n))
@@ -84,6 +96,7 @@ def main():
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, x in os.walk(P) for f in x)
     print('package %s (%s layout) %.0f MB, saves from %s' % (P, LAYOUT, size / 1e6, saves)); print(open(OUT + '/SHA256.txt').read().strip())
     print('PLAYERCHECK', 'ok' if not bad else 'FAIL', *bad, sep='\n  ')
+    gate_on_pack(bad)
     sys.exit(1 if bad else 0)
 
 

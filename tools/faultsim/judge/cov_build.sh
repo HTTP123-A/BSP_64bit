@@ -17,5 +17,5 @@ V = [int(l, 16) for l in open('cov_rows.txt') if l.strip()]; os.makedirs('cov', 
 PY
 python3 ~/bsp_ci/agents/faultsim/builds/covcmp.py cov   # compare-guided boundary cases: fs_cmp() at every compare with a memory operand (judge ORA_CMP_EDGE)
 F="-std=c++20 -I$A/rt -I$A/rt_gcc -I$A -w -fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks -ffp-contract=off -fno-math-errno -fno-stack-protector -fcf-protection=none -fno-tree-vectorize -fno-pie -O1"
-ls cov/*.cpp | nice -n 19 xargs -P $J -I{} sh -c "g++ $F -c {} -o o_cov/\$(basename {} .cpp).o || echo BAD {}"
+ls cov/*.cpp | nice -n 19 xargs -P $J -I{} sh -c "python3 $HOME/bsp_ci/agents/faultsim/builds/ccwrap.py g++ $F -c {} -o o_cov/\$(basename {} .cpp).o || echo BAD {}"
 echo "coverage objects: $(ls o_cov/*.o | wc -l) of $(ls cov/*.cpp | wc -l)"

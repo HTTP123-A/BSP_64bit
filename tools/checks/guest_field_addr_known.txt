@@ -111,3 +111,9 @@ weapons/shots/impact.cpp:64: via local cls: if (const s32 deaths = cls->deaths.s
 weapons/shots/impact.cpp:126: via local cls: callRegisters(exe::fn::shot::burstDamage, &place, &cls->burst, {&strength, isFlak, impact->shooter, impact->hit.shot});
 weapons/sight/sight.cpp:195: via local aimedAt: call(exe::fn::other::BSP_Matrix_Copy4x4X87, &e->targetBefore, {&aimedAt->world});
 # 111 hit(s) in 1686 files
+# 18/12 night: safe, the object was dereferenced (worldFresh/refresh read) on the line before, so the pointer is a live object, not garbage; the field offset is small
+ai/bot_state_dogfight_maneuver_tick.cpp:102: via local plane: const bool outside = (call(fn::planes::isOutsideMap, global<u32>(exe::var::theGame), {&plane->place}) & 255) != 0;
+ai/plane_squadron_formation_station_point.cpp:96: via local leader: call(fn::other::BSP_Matrix_Copy4x4X87, &w.basis, {&leader->world});
+planes/plane_fx_component_step.cpp:165: via local plane: u32 world = addressOf(&plane->local);
+planes/plane_fx_component_step.cpp:167: via local plane: if (parent != 0) world = call(fn::ship::multiplied, &plane->local, {&w.turned, parent + static_cast<u32>(offsetof(Parent, world))});
+planes/plane_fx_component_step.cpp:168: via local plane: call(fn::other::BSP_Matrix_Copy4x4X87, &plane->world, {world});

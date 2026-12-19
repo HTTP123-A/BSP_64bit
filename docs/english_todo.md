@@ -1,13 +1,13 @@
 # User-facing Vietnamese text -> English
 
 **Status (16/12/2026, branch `english`): done except the items marked LEFT below.**
-- Part 1 (12 launcher strings): done in `src/start/start.cpp` with the English below; compiled with cl (toolchain) OK. Header comment now says "in English".
+- Part 1 (12 launcher strings): done in `src/_retired/old_build_20261219/start/start.cpp` with the English below; compiled with cl (toolchain) OK. Header comment now says "in English".
 - Part 2: logs of the run before are now `*.previous`; README.md "Logs" updated. No tool reads `*.truoc` (searched BSP_Source and MOD tools).
-- Part 3: the 6 Vietnamese comment lines of `src/start/boot.ini` are English. LEFT: `game=C:\BSP\BSP_Source\out\game` (a behaviour change,
+- Part 3: the 6 Vietnamese comment lines of `src/_retired/old_build_20261219/start/boot.ini` are English. LEFT: `game=C:\BSP\BSP_Source\out\game` (a behaviour change,
   belongs to `docs/portability_todo.md` item 2), and installed `out\game\boot.ini` (out/ is not touched; whoever adds `less_draws` to the template
   writes it in English).
-- Part 4: `src/start/HUONG_DAN.txt` -> `src/start/README_x64.txt` (English, private path gone). NOT `README.txt`: the original game folder already has
-  its own `README.txt` (game data, `assets\docs\README.txt`), so `readme.txt` in `assets.py` SKIP_ROOT would hide it. `tools/package.py` writes
+- Part 4: `src/_retired/old_build_20261219/start/HUONG_DAN.txt` -> `src/_retired/old_build_20261219/start/README_x64.txt` (English, private path gone). NOT `README.txt`: the original game folder already has
+  its own `README.txt` (game data, `assets\docs\README.txt`), so `readme.txt` in `assets.py` SKIP_ROOT would hide it. `tools/_retired/old_build_20261219/package.py` writes
   `README_x64.txt` and `--to` deletes a stale `HUONG_DAN.txt`; `tools/build/assets.py` SKIP_ROOT has `readme_x64.txt` (and keeps `huong_dan.txt`);
   `tools/pull/layout.py` target updated.
 - Part 5: all 17 log strings with `CHUA THU` -> `untested` (bsp_r4host.cpp:2893 was a comment, not the log text). No tool parses `CHUA THU` from
@@ -22,12 +22,12 @@ Original list (as found before the change):
 
 Not changed yet: ad7c builds B10.6 from this tree. Found with a search for Vietnamese letters and for common unaccented Vietnamese words
 in string literals of `src/`, `tools/`, `build.py`, `config/`. Comments for developers are not listed. `tools/setup/setup.ps1` is already English.
-The overlay (`src/shared/perf_overlay.h`, `src/platform/render/host_dx11/bsp_r4host_perf.inl`) prints only English; their Vietnamese is in comments only.
+The overlay (`src/shared/perf_overlay.h`, `src/x64/renderer/src/host_dx11/bsp_r4host_perf.inl`) prints only English; their Vietnamese is in comments only.
 
-Total: **12** launcher message strings (11 error boxes), **1** log file suffix, **7** boot.ini comment lines (6 in `src/start/boot.ini`, 1 only in
+Total: **12** launcher message strings (11 error boxes), **1** log file suffix, **7** boot.ini comment lines (6 in `src/_retired/old_build_20261219/start/boot.ini`, 1 only in
 installed `boot.ini` files), **1** help file (19 Vietnamese lines, renamed), **18** log lines with "CHUA THU" = **39** items.
 
-## 1. Launcher error boxes: `src/start/start.cpp` (MessageBox title is already English: "Battlestations Pacific x64")
+## 1. Launcher error boxes: `src/_retired/old_build_20261219/start/start.cpp` (MessageBox title is already English: "Battlestations Pacific x64")
 
 | file:line | Current text | Proposed English |
 |---|---|---|
@@ -44,13 +44,13 @@ installed `boot.ini` files), **1** help file (19 Vietnamese lines, renamed), **1
 | start.cpp:70 | Không mở được bộ vẽ hình (Direct3D 11). / Hãy cập nhật driver card màn hình rồi thử lại. / Chi tiết: bin\bsp_r4lib.log | Cannot start the renderer (Direct3D 11). / Update the graphics card driver and try again. / Details: bin\bsp_r4lib.log |
 | start.cpp:74 | Game dừng vì lỗi (mã X). ... Hãy gửi thư mục logs: `<folder>` | The game stopped because of an error (code X). ... Please send the logs folder: `<folder>` |
 
-## 2. Log file names: `src/start/start.cpp:62`
+## 2. Log file names: `src/_retired/old_build_20261219/start/start.cpp:62`
 
 | file:line | Current | Proposed |
 |---|---|---|
 | start.cpp:62 | the previous run's logs are kept as `guest64.log.truoc`, `engine.log.truoc`, `out.txt.truoc` | `.previous` (`guest64.log.previous` ...). Update README.md "Logs" (`*.truoc`) at the same time. |
 
-## 3. Settings file comments: `src/start/boot.ini` (copied into every package as `boot.ini`)
+## 3. Settings file comments: `src/_retired/old_build_20261219/start/boot.ini` (copied into every package as `boot.ini`)
 
 | file:line | Current text | Proposed English |
 |---|---|---|
@@ -61,18 +61,18 @@ installed `boot.ini` files), **1** help file (19 Vietnamese lines, renamed), **1
 | boot.ini:10 | 2 = bộ vẽ Direct3D 11. sync: 1 = chờ màn hình (không xé hình). msaa: khử răng cưa 1, 2, 4 | 2 = Direct3D 11 renderer. sync: 1 = wait for the display (no tearing). msaa: anti-aliasing 1, 2, 4 |
 | boot.ini:14 | 1 = vẽ hình trên luồng riêng (nhanh hơn), 0 = cách cũ: thử 0 nếu hình có gì lạ | 1 = draw on its own thread (faster), 0 = the old way: try 0 if the picture looks wrong |
 | boot.ini:16 | 1 = hiện dòng số ở góc phải trên: tên bản, tốc độ, khung hình mỗi giây, CPU, card màn hình (phím Scroll Lock tắt/bật). 0 = không | 1 = show a line of numbers at the top right: build, speed, frames per second, CPU, graphics card (Scroll Lock turns it off/on). 0 = hide |
-| installed `out\game\boot.ini:19` (not in `src/start/boot.ini`; whoever adds `less_draws` to the template) | 1 = bot ve bong o xa (nhanh hon); thu 0 neu bong o xa nhap nhay | 1 = draw fewer distant shadows (faster); try 0 if distant shadows flicker |
+| installed `out\game\boot.ini:19` (not in `src/_retired/old_build_20261219/start/boot.ini`; whoever adds `less_draws` to the template) | 1 = bot ve bong o xa (nhanh hon); thu 0 neu bong o xa nhap nhay | 1 = draw fewer distant shadows (faster); try 0 if distant shadows flicker |
 
 The other boot.ini lines (`window=1` ... `overlay=1`) are keys and values only.
 
-## 4. Help file of the package: `src/start/HUONG_DAN.txt` -> rename to `README.txt`
+## 4. Help file of the package: `src/_retired/old_build_20261219/start/HUONG_DAN.txt` -> rename to `README.txt`
 
 Keep Vietnamese file names out of the game package. When the tree is free:
-- `git mv src/start/HUONG_DAN.txt src/start/README.txt`, English content below.
-- `tools/package.py:2` (comment) and `tools/package.py:30` (`'HUONG_DAN.txt'` -> `'README.txt'`).
+- `git mv src/_retired/old_build_20261219/start/HUONG_DAN.txt src/_retired/old_build_20261219/start/README.txt`, English content below.
+- `tools/_retired/old_build_20261219/package.py:2` (comment) and `tools/_retired/old_build_20261219/package.py:30` (`'HUONG_DAN.txt'` -> `'README.txt'`).
 - `tools/build/assets.py:12`: `SKIP_ROOT` has `'huong_dan.txt'`; add `'readme.txt'` (otherwise `assets.py check/sync` treat the package's README.txt in the
   game folder as game data, root files map to `assets\docs\`). Keep `'huong_dan.txt'` until old installs are gone, and delete a stale `HUONG_DAN.txt` in `package.py --to`.
-- `tools/pull/layout.py:34`: target `src/start/README.txt`.
+- `tools/pull/layout.py:34`: target `src/_retired/old_build_20261219/start/README.txt`.
 - `README.md`, "What is where": `src/start` "its boot.ini and help text" stays true.
 
 Proposed `README.txt` (replaces all 19 Vietnamese lines; line 15 also drops a private absolute path):
@@ -126,12 +126,12 @@ These go into `logs\guest64.log` / `engine.log` that players send. Proposal: rep
 | src/game/units/vehicle_device/replace/vdclass_replace.cpp:254 | `(CHUA THU)` |
 | src/game/units/vehicle_device/replace/vdclass_replace.cpp:330 | `(CHUA THU)` |
 | src/game/world/fast_lists/src/fast_lists.cpp:63 | `(CHUA THU)` |
-| src/platform/render/host_dx11/bsp_r4host.cpp:2893 | `(CHUA THU)` |
-| src/platform/render/host_dx11/bsp_r4host_fp.inl:79 | `(CHUA THU)` |
-| src/platform/render/host_dx11/bsp_r4host_pt.inl:26 | `CHUA THU` |
-| src/platform/render/host_dx11/hitch_host_frame.inl:17 | `(CHUA THU)` |
+| src/x64/renderer/src/host_dx11/bsp_r4host.cpp:2893 | `(CHUA THU)` |
+| src/x64/renderer/src/host_dx11/bsp_r4host_fp.inl:79 | `(CHUA THU)` |
+| src/x64/renderer/src/host_dx11/bsp_r4host_pt.inl:26 | `CHUA THU` |
+| src/x64/renderer/src/host_dx11/hitch_host_frame.inl:17 | `(CHUA THU)` |
 
 ## Not user-facing (no change needed)
 - Vietnamese in comments of `src/game/**` (ballistic, guns, AI planner, physics) and of the overlay sources.
-- `src/platform/films/bink64/ffmpeg/**`: non-ASCII letters in author names of the FFmpeg headers.
-- Install/build tools (`build.py`, `tools/package.py`, `tools/build/*.py`, `tools/run.py`, `tools/gate.py`) already print English.
+- `src/x64/imports/films/bink64/ffmpeg/**`: non-ASCII letters in author names of the FFmpeg headers.
+- Install/build tools (`build.py`, `tools/_retired/old_build_20261219/package.py`, `tools/build/*.py`, `tools/_retired/old_build_20261219/run.py`, `tools/_retired/old_build_20261219/gate.py`) already print English.

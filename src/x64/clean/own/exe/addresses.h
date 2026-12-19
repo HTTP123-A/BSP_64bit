@@ -27926,6 +27926,13 @@ inline constexpr uint32_t deleteSingleton_BF3070 = 0xBF3070;   // ? auto: row na
 namespace mod {
 inline constexpr uint32_t landingSpeedLimit = 0x12519E0;   // lifted; a patch of the mod in .ultra2 (JETLAND): the command in eax, keeps all registers
 inline constexpr uint32_t unitGone = 0x12527F3;   // lifted; a patch of the mod in .ultra2: a unit is gone (planes, AI sub nodes)
+inline constexpr uint32_t luaSlotRecordsOf = 0x122F4A0;   // readable; LUASLOT_C in .ultra: ebx = the Lua state owner, answers esi = its first slot record and eax = how many fit (50 in the owner, 340 in its block)
+inline constexpr uint32_t luaSlotBlockRelease = 0x122F4BE;   // readable; LUASLOT_C in .ultra: ecx = the owner being destroyed; gives its slot block back, keeps all registers
+inline constexpr uint32_t luaSlotMoveToBlock = 0x122F4F5;   // readable; LUASLOT_C in .ultra: ebx = the owner; moves its slots into a free block (eax = the block, 0 = none), keeps the other registers
+inline constexpr uint32_t luaSlotRegister = 0x122F5E7;   // readable; LUASLOT_C in .ultra: an object starts looking at a slot of the owner; keeps all registers
+inline constexpr uint32_t luaGetPositionGuarded = 0x12524A2;   // readable; safepos in .ultra2: Lua GetPosition of a unit the engine has freed answers nil
+inline constexpr uint32_t unitReadable = 0x12526A3;   // readable; safepos in .ultra2: the unit and its end lie in readable memory
+inline constexpr uint32_t memoryReadable = 0x1252AF7;   // readable; safepos in .ultra2: the page of the address is committed and readable (VirtualQuery, remembered for the tick)
 }  // namespace mod
 }  // namespace fn
 namespace var {                                                              // variables
@@ -38779,6 +38786,7 @@ inline constexpr uint32_t user32_DispatchMessageA = 0xCE2338;   // ? auto: impor
 inline constexpr uint32_t user32_TranslateMessage = 0xCE233C;   // ? auto: import table
 inline constexpr uint32_t user32_ShowCursor = 0xCE2344;   // ? auto: import table
 inline constexpr uint32_t binkw32_BinkWait_4 = 0xCE23B0;   // ? auto: import table
+inline constexpr uint32_t kernel32_VirtualQuery = 0xCE2070;   // import table
 }  // namespace import
 namespace data {
 inline constexpr uint32_t data_E08040 = 0xE08040;   // ? auto: no name
@@ -41695,6 +41703,9 @@ inline constexpr uint32_t ultra_122F361 = 0x122F361;   // ? auto: no name
 inline constexpr uint32_t ultra_1252018 = 0x1252018;   // ? auto: no name
 inline constexpr uint32_t ultra_125201C = 0x125201C;   // ? auto: no name
 inline constexpr uint32_t ultra_1252020 = 0x1252020;   // ? auto: no name
+inline constexpr uint32_t luaSlotBlockStats = 0x1230000;   // LUASLOT_C: lock, blocks taken, failures, blocks reclaimed, blocks given back (5 words)
+inline constexpr uint32_t unitUnreadable = 0x12530AC;   // safepos: set when a unit was not readable
+inline constexpr uint32_t readableSeen = 0x12530B0;   // safepos: 64 x (page, tick) of pages found readable this tick
 }  // namespace ultra
 }  // namespace var
 namespace vtable {                                                              // class tables

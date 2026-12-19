@@ -24,17 +24,19 @@ OUT = REPO + '/out/player'; T = OUT + '/tree'; T += '_' * (len(REF_TREE) - len(T
 FREEZE = OUT + '/freeze'
 # 17/12 lane B: -h/--help prints usage and exits; unknown flags or steps stop here (agents ran "player.py --help" and got a real full build)
 ALL_STEPS = ('gen', 'names', 'abi', 'guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link', 'compare')
+OVERRIDE_FLAG = '--while-playing=I_AM_THE_OWNER'   # owner only: build while the game runs. The long spelling is on purpose (no accidental use by a worker)
+COMPILE_STEPS = ('core', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link')   # steps that run a compiler or the linker
 def _check_args(av):
     if any(x in ('-h', '--help', '/?', 'help') for x in av):
         print(''.join(l[2:] if l.startswith('# ') else '' for l in open(__file__, encoding='utf-8').read().split('\n# Inputs')[0].splitlines(True)[:4]).strip())
-        print('flags: --jobs N, --only REGEX, --experiment; steps: ' + ' '.join(ALL_STEPS) + ' (no step = all)'); sys.exit(0)
+        print('flags: --jobs N, --only REGEX, --experiment, --max-wait MINUTES (give up waiting for the owner to stop playing); steps: ' + ' '.join(ALL_STEPS) + ' (no step = all)'); sys.exit(0)
     i = 0
     while i < len(av):
         x = av[i]
-        if x in ('--jobs', '--only'):
+        if x in ('--jobs', '--only', '--max-wait'):
             if i + 1 >= len(av): sys.exit('player.py: %s needs a value (try --help)' % x)
             i += 2; continue
-        if x == '--experiment': i += 1; continue
+        if x == '--experiment' or x == OVERRIDE_FLAG: i += 1; continue
         if x.startswith('-'): sys.exit('player.py: unknown flag %s (try --help); nothing was built' % x)
         if x not in ALL_STEPS: sys.exit('player.py: unknown step %s (try --help); nothing was built' % x)
         i += 1
@@ -43,7 +45,7 @@ args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args
 # --only REGEX: build only the module units whose name matches (re.search), for an agent checking its own modules: steps names, stage, overlay, modules;
 #   no lib/link (the other objects may be stale); no heavy-build lock. Without --only every build that compiles modules/core takes the heavy-build lock.
 ONLY = re.compile(args[args.index('--only') + 1]) if '--only' in args else None
-_opt = {args[args.index(o) + 1] for o in ('--jobs', '--only') if o in args}   # --experiment: see heavy_lock()
+_opt = {args[args.index(o) + 1] for o in ('--jobs', '--only', '--max-wait') if o in args}   # --experiment: see heavy_lock()
 STEPS = [a for a in args if not a.startswith('--') and a not in _opt] or (['gen', 'names', 'stage', 'overlay', 'modules'] if ONLY else ['gen', 'names', 'abi', 'guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'renderer', 'films', 'link', 'compare'])
 if ONLY and any(s in STEPS for s in ('lib', 'link')): sys.exit('--only builds some modules: lib/link would use stale objects of the others')
 HIDDEN, IDLE, LOW = 0x08000000, 0x40, 0x4000
@@ -59,6 +61,19 @@ def owner_playing():
         _play[1] = os.path.exists(MAIN + '/local.json') and subprocess.run([sys.executable, '-B', p], capture_output=True, creationflags=HIDDEN).returncode != 1
         _play[0] = time.time()
     return _play[1]
+def wait_owner_stops(steps, max_wait_min=None, override=False, poll=60, say=print, sleep=time.sleep, ask=None):
+    """20/12 tidy: the guard "do not compile or link while the owner plays" lives HERE, so it holds however player.py is started (build.sh, lane workers, by hand).
+    Only a build with a compile/link step waits: polls every `poll` s (one line per wait) until playing.py (main checkout) answers 1 = closed; with max_wait_min
+    it gives up (exit 3) instead of waiting for ever. override (--while-playing=I_AM_THE_OWNER) skips the wait: for the owner only. Returns seconds waited."""
+    if not any(s in COMPILE_STEPS for s in steps): return 0
+    if override: say('player.py: --while-playing given: building while the owner may play (owner override)'); return 0
+    ask = ask or (lambda: (_play.__setitem__(0, 0.0), owner_playing())[1])
+    t0 = time.time()
+    while ask():
+        waited = time.time() - t0
+        if max_wait_min is not None and waited >= max_wait_min * 60: sys.exit('player.py: owner still playing after %.0f min (--max-wait): nothing was built' % (waited / 60))
+        say('player.py: owner is playing (or playing.py cannot tell): waiting %ds before a compile/link step, %.0f min so far' % (poll, waited / 60)); sleep(poll)
+    return time.time() - t0
 # Heavy-build lock (17/12): one heavy build (core / all modules / link) at a time for every worktree; a Windows file lock in the shared .git folder,
 # gone with the process. Priority: a PRODUCT build (default: what lane B packs) comes first. A build started with --experiment (measurements, trials)
 # does not take the lock while a product build waits, and yields it at the next unit boundary when one starts waiting (in-flight cl runs finish,
@@ -587,11 +602,30 @@ def gen():
 
 def names():
     """tools/build/exe_names.py check (lane E): headers made from exe.tsv are current, no new raw game addresses in src/game or src/x64/clean/own"""
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/tree_drift.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('tree_drift', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 18/12 one path: src/game = the files of vendor_map.tsv + src/game/exe (data); an unmapped, unretired file fails
+    if r.returncode: sys.exit('tree_drift.py failed: a file of src/game is not in vendor_map.tsv (git mv it to src/_retired/ or map it)')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/exe_names.py', 'check'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('names code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])
     if r.returncode: sys.exit('exe_names.py check failed')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/guest_field_addr.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    log('guest_field_addr (warning only)', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-1:])   # lane E tidy 18/12: known-hit baseline, NEW hits are listed, not fatal yet
+    log('guest_field_addr', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-6:])   # 18/12: known-hit baseline (tools/checks/guest_field_addr_known.txt); a NEW hit fails the build: use guestField(ref, offsetof(T, f)) or list it as known with a reason
+    if r.returncode: sys.exit('guest_field_addr.py: new guest-field address formed in 64 bits (see log); fix with guestField() or list it as known with a reason')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/msl_rule_drift.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('msl_rule_drift', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-500:])   # 18/12: C++ missile rules (src/shared/msl_*.h) = shipped smartweapons.lua; 2 = no Lua here (build farm), not fatal
+    if r.returncode == 1: sys.exit('msl_rule_drift.py failed: the shipped smartweapons.lua lacks a rule the C++ has (or the reverse); fix the Lua, then tools/msl_groups/msl_step_gate.sh')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/host_locals.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('host_locals', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # 18/12: a C++ local whose address goes to a game call must be at the exe's frame place or listed with a reason (host_locals_known.txt)
+    if r.returncode: sys.exit('host_locals.py failed: a new host-local hit (see the log line; fix it with ExeFrame + frameWord or list it with a reason)')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/test_utf8_widen.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('utf8_widen test', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-400:])   # 18/12: mod text is decoded as UTF-8 where the game widens it (own/text/utf8_widen.h); a broken decode or a changed single-byte case fails the build
+    if r.returncode: sys.exit('test_utf8_widen.py failed: own/text/utf8_widen.h does not decode as the test says')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/adapter_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('adapter_check', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # 19/12: the renderer picks its GPU adapter and logs it; D3D11CreateDevice(nullptr, ...) fails the build
+    if r.returncode: sys.exit('adapter_check.py failed: the live renderer creates its device on an unspecified adapter or does not log which one')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/ocean_ps_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('ocean_ps_check', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # oceanopt 19/12: sea PS per pixel, no discard in the early-Z variants
+    if r.returncode: sys.exit('ocean_ps_check.py failed: a sea pixel shader shades per MSAA sample or an early-Z variant has a discard')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/inputs_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('inputs code', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # IC_ numbers once each, ours match Inputs.lua
     if r.returncode: sys.exit('inputs_check.py failed')
@@ -660,6 +694,7 @@ def compare():
     open(OUT + '/compare.txt', 'w').write('\n'.join(lines) + '\n'); [log(l) for l in lines]
 
 if __name__ == '__main__':
+    wait_owner_stops(STEPS, float(args[args.index('--max-wait') + 1]) if '--max-wait' in args else None, OVERRIDE_FLAG in args)
     os.makedirs(OUT, exist_ok=True); log('steps', STEPS, 'jobs', J, 'only', ONLY.pattern if ONLY else '-')
     if 'gen' in STEPS: gen()
     if 'names' in STEPS: names()

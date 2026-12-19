@@ -4,6 +4,11 @@
 
 namespace game::xmenu62c2c0f {
 namespace {
+// The exe checks the range of a vector it empties (first <= last) before it erases it; a made-up vector stops the game in _invalid_parameter_noinfo.
+void checkRange(s32 first, s32 last) {
+    if (u32(first) > u32(last)) call(::game::exe::fn::crt::invalidParameter, 0);
+}
+
 // 62C2C0
 // to polish: 956 places without a name, block left with break, long
 void RewardsScreen_Enter(RewardsScreen* self) {
@@ -20,10 +25,12 @@ void RewardsScreen_Enter(RewardsScreen* self) {
     auto* p = &self->field_238;
     const s32 value2 = at<s32>(p, 4);
     Object_6 local2{};
+    checkRange(value2, value);
     exe::function_625A50(p, &local2, p, value2, p, value);
     const s32 value3 = at<s32>(&self->field_238, 24);
     auto* p2 = &self->field_238 + 16;
     const s32 value4 = at<s32>(p2, 4);
+    checkRange(value4, value3);
     exe::function_625A50(p2, &local2, p2, value4, p2, value3);
     const s32 commitRecord = exe::MissionScoring_GetCommitRecord(g_E188A8);
     const bool yes = at<float>(pointer<String>(commitRecord), 12) == 0.0;

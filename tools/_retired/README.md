@@ -21,3 +21,6 @@
   made-up object +638 (exe leaves it) and misses the count 4 the exe writes at +CDC/+CE0 (block C4F9EF). The one path now: the exe plain form
   enter_C4F140 in src/x64/clean/own/lanec_shared/lanec6_plain.cpp (ini 00C4F140:lanec6_plain=1, judged equal 3 seeds). A readable rewrite starts
   from that plain form / the exe, NOT from this text. (k3/batch5.tsv still names the old _calls.h sites: applied history, lane A's file, untouched.)
+- wrap.py and pull/ (18/12, cleanup "gameold"): wrap.py built out/wrap adapters for the 210 modules of src/game/modules.json (only _retired/build.py called it);
+  pull/ brought work of the two older source trees in and generated src/game/modules.json. The module group they served is in src/_retired/game_old_20261218
+  (src/game/modules.json included). The player compiles src/game through src/game/vendor_map.tsv only.

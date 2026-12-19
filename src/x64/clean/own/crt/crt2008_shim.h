@@ -22,6 +22,14 @@
 
 namespace crt2008 {
 
+// The game's wide strings are 16-bit (MSVC wchar_t). On Linux wchar_t is 32-bit, so the judge/Linux host would read and write twice the bytes
+// (heap overrun of every wcsncpy into a pool block, fault-sim heap rows 18.12). wchar16 is 16-bit on every platform; on Windows it stays wchar_t.
+#ifdef _WIN32
+using wchar16 = wchar_t;
+#else
+using wchar16 = char16_t;
+#endif
+
 enum Group : uint32_t {
     kMath = 1u << 0,    // sqrt floor ceil _ftol2(_sse) _finite _isnan + sin..fmod (libm_crt2008)
     kInt64 = 1u << 1,   // _allmul _alldiv _allrem _aulldiv _aullrem _allshl _allshr _aullshr div
@@ -91,11 +99,11 @@ size_t strspn(const char* s, const char* set);
 size_t strcspn(const char* s, const char* set);
 const char* strpbrk(const char* s, const char* set);
 char* strncpy(char* d, const char* s, size_t n);
-int wcsncmp(const wchar_t* a, const wchar_t* b, size_t n);
-const wchar_t* wcschr(const wchar_t* s, wchar_t c);
-size_t wcscspn(const wchar_t* s, const wchar_t* set);
-wchar_t* wcsncpy(wchar_t* d, const wchar_t* s, size_t n);
-int wcsicmp(const wchar_t* a, const wchar_t* b);
+int wcsncmp(const wchar16* a, const wchar16* b, size_t n);
+const wchar16* wcschr(const wchar16* s, wchar16 c);
+size_t wcscspn(const wchar16* s, const wchar16* set);
+wchar16* wcsncpy(wchar16* d, const wchar16* s, size_t n);
+int wcsicmp(const wchar16* a, const wchar16* b);
 
 // ---- ctype ("C" locale): the exe returns the MASK bits (e.g. isspace(' ') == 8), not 1
 int isupper(int c); int islower(int c); int isdigit(int c); int isspace(int c); int ispunct(int c);
@@ -133,7 +141,7 @@ int strcpy_s(char* d, size_t n, const char* s);                  // errno codes 
 int strcat_s(char* d, size_t n, const char* s);
 char* strncat(char* d, const char* s, size_t n);
 int strnicmp(const char* a, const char* b, size_t n);
-const wchar_t* wcsstr(const wchar_t* s, const wchar_t* k);
+const wchar16* wcsstr(const wchar16* s, const wchar16* k);
 const char* strerror(int e);
 int iswdigit(wchar_t c);                                          // mask bit like the exe; >= 256 asks the OS
 int iswspace(wchar_t c);

@@ -60,11 +60,7 @@ Result: `out/bin`. A first build translates about 44,900 functions and compiles 
 
 | Command | What it does |
 |---|---|
-| `python -B tools/run.py test mission=IJN11 play=60` | plays 60 seconds of a mission without window; log in `out/run/test` |
-| `python -B tools/gate.py` | five missions, 60 s and then 300 s each; ends with `GATE PASS` or `GATE FAIL` |
-| `python -B tools/gate.py package=1 IJN11 play=60` | one mission with the packed program |
-| `python -B tools/package.py` | the folder for the player: `out/package/BSP64`; saves and `boot.ini` already there are kept |
-| `python -B tools/package.py --to FOLDER` | installs the package into FOLDER (the setup script uses `out\game`); `user\` and `boot.ini` there are kept |
+| (retired 19/12) `tools/run.py`, `tools/gate.py`, `tools/package.py` | belonged to the old `build.py` / `out/bin` layout; they are in `tools/_retired/old_build_20261219/`. Today: `tools/build/product.py` (= `player.py` + `pack_player.py`), the gate scripts (`tools/lenovo`, `tools/win4060`, `tools/faultsim`) |
 | `python -B tools/build/assets.py check` | lists game files of `out\game` that are not the same files as `assets\` |
 
 Needed: the program file of the game `bsp_hybrid.exe` (environment variable `BSP_GAME_EXE`, default `assets\ref\bsp_hybrid.exe`); it is only read,
@@ -81,7 +77,7 @@ More keys, all optional: `guard` (folders that a test must not change), `locks` 
 
 ## Rebuild
 
-All commands run in PowerShell in the repository folder (`cd C:\BSP\BSP_Source`). Close the game first: `package.py --to` replaces
+All commands run in PowerShell in the repository folder (`cd C:\BSP\BSP_Source`). Close the game first: installing the package (`bspx install`, `tools/setup/build_game.ps1`) replaces
 `out\game\bin`, and `assets.py place` skips its work while the game runs.
 
 **What `build.py` makes** (each step only when its inputs changed): `out\bsp_guest.exe` (the game's program with our patches, `out\image`),
@@ -105,30 +101,28 @@ from what; `out\stamps\built` = the commit). At the end it runs `tools\build\ass
    slashes; several paths allowed); then `python -B build.py` to link.
 3. **Only one part**
    - **Program (`boot.exe` in the package = `out\bin\bsp64.exe`)** and **renderer (`out\bin\renderer\bsp_r4.dll`)**: `python -B build.py`. There is
-     no separate target; each is linked only when one of its objects changed, so a change in `src\platform\render` relinks only the renderer.
+     no separate target; each is linked only when one of its objects changed, so a change in `src\x64\renderer` relinks only the renderer (the old `src\platform` copy was retired 19.12 to `src\_retired\platform_render_20261219`).
      To force the renderer and the film decoder: delete `out\obj\dll__*` and run `python -B build.py`.
-   - **Launcher (`Battlestations Pacific x64.exe` = `src\start\start.cpp`)**: it is not built by `build.py`; `python -B tools\package.py` compiles it
-     every time into `out\bin\start.exe`.
+   - **Launcher (`Battlestations Pacific x64.exe`)**: the old `src\start\start.cpp` and `tools\package.py` are retired 19/12 (`src\_retired\old_build_20261219`); `pack_player.py` packs the launcher of `src\x64\boot`.
    - **Translated game code again**: `python -B build.py --translate`.
 4. **Repack and install into `out\game`**
    ```
-   python -B tools\package.py --to out\game
+   bspx install   (old `python -B tools\package.py --to out\game` retired 19/12)
    ```
-   Builds the launcher, makes `out\package\BSP64` and copies it into `out\game`: its `bin\` is replaced, `boot.ini` and `user\` there are kept.
+   Makes `out\package\BSP64` and copies it into `out\game`: its `bin\` is replaced, `boot.ini` and `user\` there are kept.
    `powershell -ExecutionPolicy Bypass -File tools\setup\build_game.ps1 -SkipBuild` does the same plus `assets.py place` and the `game=` line of `boot.ini`.
 5. **Cleaning: what is safe to delete**
    | Safe (made again by the next build) | Keep |
    |---|---|
    | `out\obj` (objects and their `.dep`), `out\gen`, `out\wrap`, `out\image`, `out\shaders`, `out\stamps`, `out\bin`, `out\env64.json`, `out\bsp_guest.exe`, `out\bsp_guest.json` | `out\game` (the installed game: `boot.ini`, saves in `user\`, data hard-linked from `assets\`) |
-   | `out\package` (made again by `package.py`), `out\run` (test runs), `out\locks`, `*.log` in `out\` | `assets\` (the game data, not in git) |
+   | `out\package` (made again by `pack_player.py`), `out\run` (test runs), `out\locks`, `*.log` in `out\` | `assets\` (the game data, not in git) |
    | `__pycache__` folders | `local.json` |
    Deleting `out\obj` or `out\gen` means the next build takes an hour again; deleting `out\stamps` alone makes it redo the translation.
 6. **Verify a build**
    - `python -B build.py` ends with `ready: out/bin`; `type out\stamps\built` shows the commit it was built from (empty when there were uncommitted
      changes).
    - `python -B tools\build\assets.py check` ends with `check: 0 problems` (the game data in `out\game` are the files of `assets\`).
-   - `python -B tools\gate.py` (five missions, 60 s then 300 s) ends with `GATE PASS`; its first line `program <hash>` is the start of the
-     SHA-256 of `out\bin\bsp64.exe` (`package=1`: of the packed `boot.exe`). A quick single test: `python -B tools\run.py test mission=IJN11 play=60`.
+   - Short flights: the gate scripts (`tools/lenovo`, `tools/win4060`); the old `tools\gate.py` / `tools\run.py` are retired 19/12 (`tools\_retired\old_build_20261219`).
    - Hashes by hand: `Get-FileHash out\bin\bsp64.exe, out\bin\renderer\bsp_r4.dll, out\game\bin\boot.exe`. In a package, `bin\build.txt` holds the
      `git describe` of the build (`-dirty` = built with uncommitted changes).
 
@@ -139,7 +133,7 @@ from what; `out\stamps\built` = the commit). At the end it runs `tools\build\ass
 | `out\game\logs\out.txt`, `engine.log` | console output and engine messages |
 | `out\game\logs\start.txt` | what the launcher found wrong when `box=0` in `boot.ini` |
 | `out\game\bin\bsp_r4lib.log` | the Direct3D 11 renderer |
-| `out\run\<name>\` | test runs of `tools/run.py` and `tools/gate.py` |
+| `out\run\<name>\` | test runs of the retired `tools/run.py` and `tools/gate.py` |
 
 When something goes wrong in the game, keep the whole `logs` folder (it only holds the last run and the one before), the mission name and what happened.
 
@@ -162,20 +156,12 @@ When something goes wrong in the game, keep the whole `logs` folder (it only hol
 | `src/game/shared` | lists, trees, strings, memory and calls of the game, used by all subjects |
 | `src/game/features`, `src/game/<subject>/<name>/` | older modules, partly machine-made; they leave one by one |
 | `src/game/replace` | how one of our functions takes the place of a translated one |
-| `src/game/modules.json` | the list of all modules |
-| `src/runtime` | the ground the translated code stands on: memory below 4 GB, threads, exceptions, start and end of the program |
-| `src/platform` | windows, input, files, sound, films, Direct3D 11 renderer |
-| `src/start` | the small program that the player opens, its `boot.ini` and help text |
-| `tools/lifter` | the translator; `tools/build`, `tools/pull`: parts of the build; `tools/setup`: setup of a new PC (`setup.cmd`, `tools.json`) |
+| `src/game/vendor_map.tsv`, `src/game/exe` | the player's source list (each file of `src/game` and its place in the staged BSP_SRC, `tools/build/stage_bsp_src.py`) and the data of the name tools (`exe.tsv`, headers, baselines). Old files: `src/_retired/game_old_20261218` |
+| `src/runtime` | only `x32lift.h` (read by `tools/build/core_c.py`); the old runtime is in `src/_retired/old_build_20261219/runtime`, the live one is `src/x64/runtime` |
+| `src/x64` (renderer, d3d9, imports) | the live windows/input/files/sound/films imports, Direct3D 9 facade and Direct3D 11 renderer (old `src/platform` copy: `src/_retired/platform_render_20261219`) |
+| `src/entry_x64` | 12 shared headers of the BSP.exe link (`common/`), staged through `src/game/vendor_map.tsv` |
+| `tools/lifter` | the translator; `tools/build`: the build; `tools/setup`: setup of a new PC (`setup.cmd`, `tools.json`) |
 | `config/replace.ini` | which of our functions run (`0` = the translated one); `config/game/bsp_ultra.ini`: game settings |
 | `assets/` | game data sorted by kind (not in git, only `assets/layout.tsv`, the map of every file to its place in the game folder) |
 | `docs` | `HOW_TO.md` change a rule, add a feature; `BEHAVIOUR_CHANGES.md`; `CHANGES.md`; `TRANSLATED.md`; `portability_todo.md`; `git_scan.md` |
 | `out` | everything made: translated code `out/gen`, adapters `out/wrap`, objects, program, runs, package. Can be deleted, except `out/game`: the installed game (its data files are hard links of `assets/`, see `tools/build/assets.py`) |
-
-## Bringing newer work of the two older trees in
-```
-python -B tools/pull/pull.py [guest64 commit] [BSP_Source commit]
-```
-It moves every file to its place (`tools/pull/layout.py`), corrects the includes, commits the result on the branch `one64_import` and merges that here.
-Own changes stay; where both sides changed the same lines git asks. Only on the development PC (`tools/pull/sources.json` names its folders).
-This ends when everybody works in this tree.

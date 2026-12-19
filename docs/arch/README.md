@@ -54,4 +54,4 @@ flowchart TD
 - **Shared memory and calling rules**: read [containers_memory](containers_memory.md) to see how 64-bit C++ shares 32-bit structs, pools, and direct calls with translated code.
 - **Gameplay loop**: follow [lua_bridge](lua_bridge.md) and [ai](ai.md) into [ships_physics](ships_physics.md), [planes](planes.md), [weapons](weapons.md), and [missiles](missiles.md).
 - **Visuals and player interface**: read [ocean_wake](ocean_wake.md), [effects_render](effects_render.md), and [hud_gui](hud_gui.md) for sea simulation, DX11 rendering, cameras, and menus.
-- **Running checks before flying**: see [test_tools](test_tools.md) for the fault sim, Linux host (`src/x64/clean/linux/linux_sim.sh`), and five-mission Windows gate (`tools/gate.py`).
+- **Running checks before flying**: see [test_tools](test_tools.md) for the fault sim, Linux host (`src/x64/clean/linux/linux_sim.sh`), and five-mission Windows gate (`tools/_retired/old_build_20261219/gate.py`).
