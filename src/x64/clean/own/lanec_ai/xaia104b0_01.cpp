@@ -1,5 +1,6 @@
 // xaia104b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia104b0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -59,6 +60,7 @@ Object_3* AiCommand_MoveTo_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup->field_5644 != 0) {
         auto* child_5640 = ownerGroup->field_5640.get();
         auto* child_56402 = (*child_5640).get();
+        checked::checkIterator(addressOf(child_56402) != addressOf(child_5640));
         auto* entityPose_8 = child_56402->entityPose_8.get();
         if (entityPose_8->worldValid == 0) return exe::EntityPose_RefreshWorld(entityPose_8, ownerGroup);
     }
@@ -71,6 +73,7 @@ Object_3* AiCommand_RegroupingMove_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup->field_5644 != 0) {
         auto* child_5640 = ownerGroup->field_5640.get();
         auto* child_56402 = (*child_5640).get();
+        checked::checkIterator(addressOf(child_56402) != addressOf(child_5640));
         auto* entityPose_8 = child_56402->entityPose_8.get();
         if (entityPose_8->worldValid == 0) return exe::EntityPose_RefreshWorld(entityPose_8, ownerGroup);
     }
@@ -83,6 +86,7 @@ Object_3* AiCommand_MoveToAttack_DebugDrawStripped(AiCommand* self) {
     if (routeCounter28->field_5644 != 0) {
         auto* child_5640 = routeCounter28->field_5640.get();
         auto* child_56402 = (*child_5640).get();
+        checked::checkIterator(addressOf(child_56402) != addressOf(child_5640));
         auto* entityPose_8 = child_56402->entityPose_8.get();
         if (entityPose_8->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_8, routeCounter28);
     }
@@ -90,6 +94,7 @@ Object_3* AiCommand_MoveToAttack_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup->field_5644 != 0) {
         auto* child_56403 = ownerGroup->field_5640.get();
         auto* child_564032 = (*child_56403).get();
+        checked::checkIterator(addressOf(child_564032) != addressOf(child_56403));
         auto* entityPose_82 = child_564032->entityPose_8.get();
         if (entityPose_82->worldValid == 0) return exe::EntityPose_RefreshWorld(entityPose_82, ownerGroup);
     }
@@ -102,6 +107,7 @@ Object_3* AiCommand_CloseAttack_DebugDrawStripped(AiCommand* self) {
     if (routeCounter28->field_5644 != 0) {
         auto* child_5640 = routeCounter28->field_5640.get();
         auto* child_56402 = (*child_5640).get();
+        checked::checkIterator(addressOf(child_56402) != addressOf(child_5640));
         auto* entityPose_8 = child_56402->entityPose_8.get();
         if (entityPose_8->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_8, routeCounter28);
     }
@@ -109,6 +115,7 @@ Object_3* AiCommand_CloseAttack_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup->field_5644 != 0) {
         auto* child_56403 = ownerGroup->field_5640.get();
         auto* child_564032 = (*child_56403).get();
+        checked::checkIterator(addressOf(child_564032) != addressOf(child_56403));
         auto* entityPose_82 = child_564032->entityPose_8.get();
         if (entityPose_82->worldValid == 0) return exe::EntityPose_RefreshWorld(entityPose_82, ownerGroup);
     }
@@ -121,6 +128,7 @@ Object_3* AiCommand_PatrolTo_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup->field_5644 != 0) {
         auto* child_5640 = ownerGroup->field_5640.get();
         auto* child_56402 = (*child_5640).get();
+        checked::checkIterator(addressOf(child_56402) != addressOf(child_5640));
         auto* entityPose_8 = child_56402->entityPose_8.get();
         if (entityPose_8->worldValid == 0) return exe::EntityPose_RefreshWorld(entityPose_8, ownerGroup);
     }
@@ -313,6 +321,7 @@ void STL_vector_push_back(Object_12* self, s32 arg1) {
         }
     }
     const s32 value_82 = self->field_8;
+    checked::checkIteratorRange(value_4, value_82);
     exe::function_A176A0(self, &local, self, value_82, arg1);
 }
 

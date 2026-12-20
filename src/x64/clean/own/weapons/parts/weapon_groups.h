@@ -410,6 +410,10 @@ template <class E> inline const char* missileLine(E& e, u32 unit, u32 group) {
 }
 // the HUD line of the screen's group 6 / 7 (weapon_groups.cpp; used by 00648C20); nullptr for the other groups
 const char* missileHudText(u32 screen);
+// 00547A20 (the sight icons of the stock groups 2..5, one per gun of the group): is this gun a missile launcher of group 6 / 7? Then it is no gun of a stock
+// group whatever its device Function says (Harpoon = TORPEDO, Tomahawk = LIGHTARTILLERY, SM-2 = FLAK). = missileGroupOf(gun) != 0, the test of gunMatches
+// and missileAccepts, so an icon is drawn exactly for the guns Unit_HasWeaponGroup and the aim message give to the group. Reads memory only (weapon_groups.cpp).
+bool isMissileLauncher(u32 gun);
 
 // 005484F0, the key chain: the first group (in table order) whose key was pressed this frame; -1 = none.
 // wasPressed(actionId) is the game's InputAction_WasPressedThisFrame.

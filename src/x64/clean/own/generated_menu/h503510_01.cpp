@@ -1,5 +1,6 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 #include "h503510_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h503510 {
@@ -36,11 +37,14 @@ void setCamera(FrontEndPreview* self, const Matrix* view) { exe::Camera_SetViewM
 
 void turnRotors(FrontEndPreview* self) {
     for (u32 i = 0; self->rotors && i < u32(self->rotorsEnd - s32(self->rotors.address) >> 2); ++i) {
+        checked::checkIndex<4>(advance(self, 1060), i);
         auto& rotor = self->rotors.get()[s32(i)];
         exe::function_4254B0(kText_Rotor_d_0x_x, i, rotor);
         Vec3 place{};
-        exe::Node_CopyLocalPosition(rotor, &place);
-        auto* node = rotor.get();
+        checked::checkIndex<4>(advance(self, 1060), i);
+        exe::Node_CopyLocalPosition(self->rotors.get()[s32(i)], &place);
+        checked::checkIndex<4>(advance(self, 1060), i);
+        auto* node = self->rotors.get()[s32(i)].get();
         const float seconds = g_E188A8->seconds;
         const float angle = -(seconds + seconds);
         const Matrix moved{{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, place.x, place.y, place.z, 1}};
@@ -119,7 +123,9 @@ void FrontEndPreview_Draw(FrontEndPreview* self) {
     exe::Camera_SetAspectRatio(self->camera_10, g_109CF04->aspectRatio);
     const ScreenSize screen = g_109CF04->size;
     exe::Viewport_SetDimensions(exe::Camera_GetViewport(self->camera_10), &screen);
-    auto* light = exe::Scene_GetLightingOwner(self->scene_C)->field_1C->get();
+    auto* head = exe::Scene_GetLightingOwner(self->scene_C)->field_1C.get();
+    auto* light = head->get();
+    checked::checkIterator(addressOf(light) != addressOf(head));
     auto* camera = self->camera_10.get();
     exe::ShadowMap_UpdateViewFromCamera(exe::Light_GetShadowMapOwner(light->light_8), camera);
     if (self->environment_4B8) exe::Environment_ApplyToCamera(self->environment_4B8, self->camera_10, g_E188A8->seconds);

@@ -1,5 +1,6 @@
 // xshared5569f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared5569f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -32,6 +33,7 @@ void TMPL_StringVecPair_Destroy_556BD0(String* self) {
 String* PooledStringList_PopFront(PooledStringList* self, String* string) {
     auto* child_4 = self->field_4.get();
     const s32 child_42 = *child_4;
+    checked::checkIterator(u32(child_42) != addressOf(child_4));
     String* string2 = pointer<String>(child_42 + 8);
     string->length = 0;
     string->characters.address = 0;
@@ -62,6 +64,7 @@ CG* CG_scalar_deleting_dtor(CG* self, u32 arg1) {
 
 // 581290
 void function_581290(Object_5* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
     if (child_4->field_29D != 0) return;
     auto* child_8 = child_4->field_8.get();
@@ -102,11 +105,9 @@ Vec3* OptionalVector3_GetOrDefault(OptionalVector3* self, Vec3* to) {
 
 // 59CAE0
 Vec3* function_59CAE0(Object_8* self, Vec3* out, s32 zero) {
-    auto* child_4 = self->field_4.get();
-    auto* child_42 = self->field_4.get();
-    const s32 value = zero * 3;
-    auto* p = as<Vec3>(child_42 + value);
-    out->x = child_42[value];
+    checked::checkIndex<12>(self, zero);
+    auto* p = as<Vec3>(advance(self->field_4, s32(u32(zero) * 12)));
+    out->x = p->x;
     out->y = p->y;
     out->z = p->z;
     return out;

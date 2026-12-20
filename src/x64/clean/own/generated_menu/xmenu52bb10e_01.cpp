@@ -1,5 +1,6 @@
 // xmenu52bb10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu52bb10e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -489,7 +490,7 @@ void HudCountersScreen_RemoveEntryWidget(HudCountersScreen* self, s32 arg1) {
 
 // 52D290
 s32 function_52D290(Object_31* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<36>(self, arg1);
     return self->field_4 + arg1 * 36;
 }
 
@@ -546,6 +547,7 @@ u32 CreditsScreen_Exit(CreditsScreen* self) {
         if (!child_28) return result;
         const u32 value2 = self->field_2C - s32(addressOf(child_28)) >> 2;
         if (value >= value2) return value2;
+        checked::checkIndex<4>(advance(self, 0x24), value);
         result = self->field_2C - s32(addressOf(child_28)) >> 2;
         auto* child_282 = self->field_28.get();
         auto* child_2822 = child_282[s32(value)].get();

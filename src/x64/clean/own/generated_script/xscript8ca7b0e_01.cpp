@@ -1,5 +1,6 @@
 // xscript8ca7b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript8ca7b0e_calls.h"
 
 namespace game::xscript8ca7b0e {
@@ -13,6 +14,7 @@ void function_8CA7B0(s32 value, s32 arg1) {
     exe::STL_IntSet_Find_N14(out_of_range_std, &local, &local2);
     const s32 value_0 = local.field_0;
     const s32 value_4 = out_of_range_std->field_4;
+    checked::checkIteratorOwner(u32(value_0), addressOf(out_of_range_std));
     const s32 value_42 = local.field_4;
     if (value_42 != value_4) exe::function_4CDEC0(out_of_range_std, &local, value_0, value_42);
 }

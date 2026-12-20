@@ -9,9 +9,18 @@ const Sector* firstSector(const Mount* mount, float yaw) {
     return nullptr;
 }
 void insertSector(Array<Sector>& sectors, s32 at, const Sector& sector) {
-    sectors.append(sector);
-    for (s32 i = sectors.count - 1; i > at; --i) sectors[i] = sectors[i - 1];
-    sectors[at] = sector;
+    if (sectors.count == sectors.capacity) {
+        const Sector saved = sector;
+        sectors.reserve(static_cast<s32>(2u * static_cast<u32>(sectors.capacity) + 1u));
+        for (s32 i = sectors.count; i > at; --i) sectors[i] = sectors[i - 1];
+        sectors[at] = saved;
+    } else {
+        // Open the slot before reading the source, which can be in the same array.
+        if (Sector* last = sectors.place(sectors.count)) *last = sectors[sectors.count - 1];
+        for (s32 i = sectors.count - 1; i > at; --i) sectors[i] = sectors[i - 1];
+        sectors[at] = sector;
+    }
+    ++sectors.count;
 }
 bool holdsYaw(const Sector* sector, float yaw) { return sector->holdsYaw(yaw); }
 }  // namespace
@@ -31,17 +40,23 @@ float nearestFiringYaw(const Mount* mount, float yaw, float most) {
     if (!at) return kNever;
     if (at->allows & kMayFire) return yaw;
     float best = kNever, way = kTwoPi;
+    bool backwards = true;
     const s32 count = mount->sectors.count, here = static_cast<s32>(at - mount->sectors.begin());
     for (const s32 step : {count - 1, 1}) {                               // one back, one on, around the ring
         for (s32 i = (here + step) % count; i != here && mount->sectors[i].allows & kMayTurn; i = (i + step) % count) {
             const Sector& s = mount->sectors[i];
             if (!(s.allows & kMayFire)) continue;
-            const float edge = gapBetween(yaw, s.yawMin) <= gapBetween(yaw, s.yawMax) ? s.yawMin : s.yawMax;
-            if (gapBetween(yaw, edge) < way) { best = edge; way = gapBetween(yaw, edge); }
+            const float left = gapBetween(yaw, s.yawMin), right = gapBetween(yaw, s.yawMax);
+            if (backwards) {
+                best = left <= right ? s.yawMin : s.yawMax;
+                way = left <= right ? left : right;
+            } else if (way > left && right >= left) best = s.yawMin;
+            else if (way > right && left >= right) best = s.yawMax;
             break;
         }
+        backwards = false;
     }
-    return way > most ? kNever : best;
+    return best == kNever || gapBetween(yaw, best) > most ? kNever : best;
 }
 
 namespace {
@@ -51,15 +66,16 @@ void cutSector(Mount* mount, const Sector* piece) {
     s32 at = -1;
     for (s32 i = 0; i < sectors.count; ++i) if (sectors[i].holdsYaw(piece->yawMin) && sectors[i].holdsYaw(piece->yawMax)) at = i;
     if (at < 0) return;                                                   // overlaps two sectors: the game wrote to address 0 here
-    const Sector old = sectors[at], added = *piece;
-    if (gapBetween(old.yawMin, added.yawMin) < kHalfDegree) sectors[at] = added;
+    const Sector old = sectors[at];
+    if (gapBetween(old.yawMin, piece->yawMin) < kHalfDegree) sectors[at] = *piece;
     else {
-        sectors[at].yawMax = added.yawMin;
-        insertSector(sectors, ++at, added);
+        sectors[at].yawMax = piece->yawMin;
+        insertSector(sectors, ++at, *piece);
     }
-    if (gapBetween(old.yawMax, added.yawMax) < kHalfDegree) return;
+    const float end = sectors[at].yawMax;
+    if (gapBetween(old.yawMax, end) < kHalfDegree) return;
     Sector rest = old;
-    rest.yawMin = added.yawMax;
+    rest.yawMin = end;
     insertSector(sectors, at + 1, rest);
 }
 }  // namespace
@@ -73,7 +89,7 @@ void addSector(Mount* mount, Sector* s) {
     }
     s->yawMin = std::clamp(s->yawMin, -kAlmostPi, kAlmostPi);
     s->yawMax = std::clamp(s->yawMax, -kAlmostPi, kAlmostPi);
-    if (s->yawMax < s->yawMin) {                                          // goes over the seam of the ring: two pieces
+    if (!(s->yawMax >= s->yawMin)) {                                          // goes over the seam of the ring: two pieces
         const float end = s->yawMax;
         s->yawMax = kAlmostPi;
         cutSector(mount, s);

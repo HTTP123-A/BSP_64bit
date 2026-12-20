@@ -51,10 +51,13 @@ template <u32 KEPT_AT> u32* deleteSingleton(u32* self, u32 flags) {
     if (flags & 1) release(self);
     return self;
 }
-template <u32 END_CONTENT, u32 TABLE = 0> u32* deleteWith(u32* self, u32 flags) {
+void releaseOrderedMap(void* block) {
+    callVirtual(global<Ref<void>>(exe::var::data::data_F8AF18).get(), 3, {block});
+}
+template <u32 END_CONTENT, u32 TABLE = 0, void (*freeBlock)(void*) = release> u32* deleteWith(u32* self, u32 flags) {
     if (TABLE != 0) *self = TABLE;
     call(END_CONTENT, self);
-    if (flags & 1) release(self);
+    if (flags & 1) freeBlock(self);
     return self;
 }
 void tooLong() { x32::gstop(&cpu(), "a list of the game has grown too long"); }

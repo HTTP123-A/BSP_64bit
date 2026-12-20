@@ -49,6 +49,9 @@ import csv
 MAP={}
 for r in csv.reader(open(sys.argv[2],encoding='utf-8'),delimiter='\t'):
     if len(r)>3 and r[1]=='Lua': f,_,n=r[3].partition(':'); MAP[f,n]=int(r[0],16)
+# libs.tsv (MOD world_motion\libs) is gone from the disk and lacked most of the math library: the exe's mathlib table (luaL_Reg at 0xD57240, read 19/12 from the exe) is kept here.
+# math_pow (0xA619A0) is left out on purpose: lua64.cpp names it by hand (math_pow_exe: the CRT's x87 pow, as the VM's ^).
+for n,va in (('abs',0xA61640),('acos',0xA617C0),('asin',0xA61790),('atan2',0xA61820),('atan',0xA617F0),('ceil',0xA61870),('cosh',0xA61700),('cos',0xA616D0),('deg',0xA61A80),('exp',0xA61A50),('floor',0xA618A0),('fmod',0xA618D0),('frexp',0xA61AE0),('ldexp',0xA61B30),('log10',0xA61A20),('log',0xA619F0),('max',0xA61BE0),('min',0xA61B70),('modf',0xA61920),('rad',0xA61AB0),('sinh',0xA616A0),('sin',0xA61670),('sqrt',0xA61970),('tanh',0xA61760),('tan',0xA61730)): MAP.setdefault(('lmathlib.c','math_'+n),va)
 N=[]
 for f,tab in(('lbaselib.c','base_funcs'),('lbaselib.c','co_funcs'),('lmathlib.c','mathlib'),('lstrlib.c','strlib'),('ltablib.c','tab_funcs')):
     t=F[f]; a=t.index('static const luaL_Reg '+tab); N+=[(f,n) for n in re.findall(r'\{"\w+", (\w+)\}',t[a:t.index('};',a)])]

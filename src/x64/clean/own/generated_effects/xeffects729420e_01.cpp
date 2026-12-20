@@ -1,5 +1,6 @@
 // xeffects729420e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects729420e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -327,11 +328,12 @@ void LandFort_CreateDamageEffect(LandFort* self, Object_27* object, s32 arg2) {
     local2.field_34 = 0.0f;
     local2.field_38 = 0.0f;
     local2.field_3C = 1.0f;
+    checked::checkIndex<4>(object2, addressOf(child_0));
     auto* child_4 = object2->field_4.get();
     Ref<Object_30> local{};
     local.address = addressOf(child_4);
     local.address = 0;
-    auto* child_02 = child_4->items_0[s32(addressOf(child_0))].get();
+    auto* child_02 = advance(&child_4->items_0[0], s32(addressOf(child_0) * 4))->get();
     if (child_02) {
         local.address = addressOf(child_02);
         hold(child_02);

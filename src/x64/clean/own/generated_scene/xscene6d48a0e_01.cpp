@@ -1,5 +1,6 @@
 // xscene6d48a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene6d48a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -24,7 +25,9 @@ void function_6D48A0() {
 // to polish: 2 places without a name
 void MarkerGroupVector_Clear(MarkerGroupVector* self, Object_4* object) {
     const s32 value_8 = object->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(object, 4), value_8);
     const s32 value_4 = object->field_4;
+    ::game::checked::checkIteratorRange(value_4, at<u32>(object, 8));
     u32 local[2]{};
     exe::function_6D3A50(object, local, object, value_4, object, value_8);
     auto* child_830 = self->field_830.get();

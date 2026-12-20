@@ -23,6 +23,7 @@ void VFS_RegisterExtensionPrefix(VFS* self, s32 arg1, s32 arg2) {
     auto* vfsExtensionPrefixTree = &self->field_54;
     u32 local[2]{};
     auto* extensionPrefixPair = exe::VFS_FindExtensionPrefixPair(self, local, arg1, arg2);
+    if (at<u32>(extensionPrefixPair, 0) == 0 || at<u32>(extensionPrefixPair, 0) != addressOf(vfsExtensionPrefixTree)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (extensionPrefixPair->field_4.get() != child_4) return;
     struct { String part; u8 rest[24]; } string_{};
     String& string = string_.part;
@@ -32,8 +33,8 @@ void VFS_RegisterExtensionPrefix(VFS* self, s32 arg1, s32 arg2) {
     if (s32(addressOf(object)) > 0) {
         s32 value = 0;
         do {
-            if (object2->items_0[value] == 92) {
-                object2->items_0[value] = 47;
+            if (at<u8>(object2, value) == 92) {
+                at<u8>(object2, value) = 47;
                 object2 = pointer<Object_13>(at<s32>(&string, 12));
             }
             ++value;
@@ -112,6 +113,8 @@ void VFSRequestList_ClearStorage(VFSRequestList* self) {
 
 // BE1AC0
 Object_22* VfsSearchGroupList_EraseNode(VfsSearchGroupList* self, Object_22* object, VfsSearchGroupList* vfsSearchGroupList, Object_23* object2) {
+    if (addressOf(vfsSearchGroupList) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(object2) == at<u32>(addressOf(vfsSearchGroupList), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         object2->field_4->field_0.address = addressOf(child_0);
@@ -147,10 +150,10 @@ void VFS_UnregisterSearchGroupValue(VFS* self, String* string, String* string2, 
     exe::String_LowercaseAscii(&string3, resize);
     if (arg3 == 1) {
         for (s32 i = 0; i < length2; ++i) {
-            if (characters[i] == 92) characters[i] = 47;
+            if (at<char>(characters, i) == 92) at<char>(characters, i) = 47;
         }
         if (!characters) characters = pointer<char>(game::exe::var::data::data_109CEF0);
-        if (characters[length2 - 1] != 47) {
+        if (at<char>(characters, s32(u32(length2) - 1)) != 47) {
             exe::NativeString_AppendByte(&string3, 47);
             length2 = string3.length;
         }
@@ -163,6 +166,7 @@ void VFS_UnregisterSearchGroupValue(VFS* self, String* string, String* string2, 
     auto* vfsSearchGroupList_0 = local.vfsSearchGroupList_0.get();
     Object_22 local2{};
     char* characters2{};
+    if (addressOf(vfsSearchGroupList_0) == 0 || addressOf(vfsSearchGroupList_0) != addressOf(vfsSearchGroupList)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (local.field_4.get() == child_4) {
         characters2 = string3.characters.get();
         if (!characters2) return;
@@ -189,12 +193,20 @@ void VFS_UnregisterSearchGroupValue(VFS* self, String* string, String* string2, 
                 }
                 if (stricmp == 0) break;
             }
+            if (addressOf(child_0) == addressOf(selectValueList->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
             child_0 = child_0->field_0.get();
         }
         if (!leave) {
             exe::RenderAliasList_EraseNode(selectValueList, &local2, selectValueList, child_0);
+            if (addressOf(vfsSearchGroupList_0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
             auto* child_42 = local.field_4.get();
-            if (child_42->field_18 == 0 && child_42->field_24 == 0) {
+            if (addressOf(child_42) == addressOf(vfsSearchGroupList_0->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
+            bool empty = child_42->field_18 == 0;
+            if (empty) {
+                if (addressOf(child_42) == addressOf(vfsSearchGroupList_0->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
+                empty = child_42->field_24 == 0;
+            }
+            if (empty) {
                 exe::VfsSearchGroupList_EraseNode(vfsSearchGroupList, &local2, vfsSearchGroupList_0, child_42);
                 characters2 = string3.characters.get();
                 if (!characters2) return;
@@ -321,10 +333,10 @@ void VFS_RegisterSearchGroupValue(VFS* self, String* string, String* string2, s3
     exe::String_LowercaseAscii(&string3, searchGroup);
     if (arg3 == 1) {
         for (s32 i = 0; i < length2; ++i) {
-            if (characters[i] == 92) characters[i] = 47;
+            if (at<char>(characters, i) == 92) at<char>(characters, i) = 47;
         }
         if (!characters) characters = pointer<char>(game::exe::var::data::data_109CEF0);
-        if (characters[length2 - 1] != 47) {
+        if (at<char>(characters, s32(u32(length2) - 1)) != 47) {
             exe::NativeString_AppendByte(&string3, 47);
             length2 = string3.length;
         }
@@ -338,6 +350,7 @@ void VFS_RegisterSearchGroupValue(VFS* self, String* string, String* string2, s3
     s32 value{};
     char* characters2{};
     RenderAliasList* selectValueList{};
+    if (local.vfsSearchGroupList_0.address == 0 || local.vfsSearchGroupList_0.address != addressOf(vfsSearchGroupList)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (local.field_4.get() == child_4) {
         string4.length = 0;
         string4.characters.address = 0;
@@ -392,6 +405,7 @@ void VFS_RegisterSearchGroupValue(VFS* self, String* string, String* string2, s3
                 }
                 if (stricmp == 0) break;
             }
+            if (addressOf(child_02) == addressOf(selectValueList->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
             child_02 = child_02->field_0.get();
         }
         if (!leave) {

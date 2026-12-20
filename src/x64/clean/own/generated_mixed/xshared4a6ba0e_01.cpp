@@ -1,5 +1,6 @@
 // xshared4a6ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared4a6ba0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -65,13 +66,17 @@ void PtrVectorOwner00CE6F68_Destruct(PtrVectorOwner00CE6F68* self) {
     for (;;) {
         auto* child_18 = self->field_18.get();
         if (!child_18 || value >= u32(s32(self->field_1C.address - addressOf(child_18)) >> 2)) break;
-        auto* child_0 = self->field_18->items_0[s32(value)].get();
+        checked::checkIndex<4>(advance(self, 0x14), value);
+        auto* child_0 = advance(self->field_18, s32(value * 4))->items_0[0].get();
         if (child_0) callVirtual(child_0, 0, {1});
-        self->field_18->items_0[s32(value)].address = 0;
+        checked::checkIndex<4>(advance(self, 0x14), value);
+        at<u32>(self->field_18, s32(value * 4)) = 0;
         ++value;
     }
     auto* child_1C = self->field_1C.get();
+    checked::checkIteratorRange(self->field_18.address, addressOf(child_1C));
     auto* child_182 = self->field_18.get();
+    checked::checkIteratorRange(addressOf(child_182), self->field_1C.address);
     if (child_182 != child_1C) {
         const s32 value2 = s32(self->field_1C.address - addressOf(child_1C)) >> 2;
         const s32 value3 = value2 * 4;

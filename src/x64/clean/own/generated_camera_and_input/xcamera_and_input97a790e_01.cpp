@@ -1,5 +1,6 @@
 // xcamera_and_input97a790e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input97a790e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -86,6 +87,7 @@ bool InputBackend_ReadEvent(InputBackend* self, s32* to, s32* to2, s32* to3, Mat
     for (;;) {
         auto* child_0 = object->field_0.get();
         if (child_0 && object->field_4 - s32(addressOf(child_0)) >> 2 != 0) {
+            checked::checkIndex<4>(advance(object, -4), 0);
             auto* object2 = (*object->field_0.get()).get();
             if (object2) {
                 const s32 result = callVirtual<s32>(object2, 12);
@@ -186,36 +188,49 @@ InputBackend* NativeInputBackendGroups_Construct(InputBackend* self) {
 
 // A91620
 void InputBackend_ActivateDeviceSlot_Provisional(InputBackend* self, s32 arg1, s32 arg2) {
-    auto* object = as<Object_28>(advance(self, arg1 * 36 + 104));
-    auto* child_4 = object->field_14.field_4.get();
-    auto* object2 = &object->field_14;
+    auto* object = as<Object_28>(advance(self, s32(u32(arg1) * 36 + 104)));
+    auto* object2 = as<decltype(object->field_14)>(advance(object, 20));
+    auto* child_4 = object2->field_4.get();
     struct { Object_27 part; u8 rest[4]; } local_{};
     Object_27& local = local_.part;
     local.field_4.address = addressOf(self);
-    local.field_0.address = at<s32>(&self->field_4, (arg2 + arg1 * 8) * 4);
+    local.field_0.address = at<s32>(self, s32(4 + ((u32(arg2) + u32(arg1) * 8) << 2)));
     s32 value = 0;
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object2, 8));
     for (;;) {
         auto* child_8 = object2->field_8.get();
+        checked::checkIteratorRange(at<u32>(object2, 4), addressOf(child_8));
+        checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (child_4 == child_8) break;
+        checked::checkIterator(object2 != nullptr);
+        checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
         if (child_4->field_0 != -1) {
+            checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
             const s32 result = callVirtual<s32>(local.field_0.get(), 13);
-            if (child_4->field_0 != result) {
-                child_4 = advance(child_4, 4);
-                continue;
-            }
+            if (child_4->field_0 == result) value = 1;
         }
-        value = 1;
+        else value = 1;
+        checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
         child_4 = advance(child_4, 4);
     }
     if (u8(value) != 0) {
-        auto* child_42 = object->field_4.field_4.get();
-        auto* object3 = &object->field_4;
+        auto* object3 = as<decltype(object->field_4)>(advance(object, 4));
+        auto* child_42 = object3->field_4.get();
+        checked::checkIteratorRange(addressOf(child_42), at<u32>(object3, 8));
         for (;;) {
             auto* child_82 = object3->field_8.get();
-            if (child_42 == child_82 || child_42->field_0.get() == local.field_0.get()) break;
+            checked::checkIteratorRange(at<u32>(object3, 4), addressOf(child_82));
+            checked::checkIteratorOwner(addressOf(object3), addressOf(object3));
+            if (child_42 == child_82) break;
+            checked::checkIterator(object3 != nullptr);
+            checked::checkIterator(addressOf(child_42) < at<u32>(object3, 8));
+            if (child_42->field_0.get() == local.field_0.get()) break;
+            checked::checkIterator(addressOf(child_42) < at<u32>(object3, 8));
             child_42 = advance(child_42, 4);
         }
         auto* child_83 = object3->field_8.get();
+        checked::checkIteratorRange(at<u32>(object3, 4), addressOf(child_83));
+        checked::checkIteratorOwner(addressOf(object3), addressOf(object3));
         if (child_42 == child_83) {
             auto* child_43 = local.field_4.get();
             child_43->field_D4 = 1;
@@ -225,10 +240,11 @@ void InputBackend_ActivateDeviceSlot_Provisional(InputBackend* self, s32 arg1, s
             if (child_44 && value3 < u32(object3->field_C - s32(addressOf(child_44)) >> 2)) {
                 auto* child_84 = object3->field_8.get();
                 child_84->field_0.address = local.field_0.address;
-                object3->field_8.address = addressOf(&child_84->field_4);
+                object3->field_8.address = addressOf(child_84) + 4;
             }
             else {
                 auto* child_85 = object3->field_8.get();
+                checked::checkIteratorRange(addressOf(child_44), addressOf(child_85));
                 exe::function_A91430(object3, &local.field_4, object3, child_85, &local);
             }
             const s32 value_D8 = child_43->field_D8;

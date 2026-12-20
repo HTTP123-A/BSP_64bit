@@ -1,5 +1,6 @@
 // xscript968790e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript968790e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -41,8 +42,11 @@ at9687AE:
 
 // 968810
 s32 FailureSubscription_Matches(FailureSubscription* self, Object_2* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->failureType.get()), &self->failureType, {object->field_4->field_4})) {
+            checked::checkIndex<4>(object, 2);
             if (call<bool>(u32(*self->duration.get()), &self->duration, {object->field_4->field_8})) return 1;
         }
     }
@@ -64,9 +68,12 @@ void Subscription_LoadMinMax(Subscription* self, s32 extra, s32 arg1, s32 arg2) 
 
 // 96ACE0
 bool KillSubscription_Matches(KillSubscription* self, Object_7* object) {
+    checked::checkIndex<4>(object, 0);
     const s32 result = call<s32>(u32(*self->conditions.get()), &self->conditions, {object->field_4->field_0});
     const s32 value = u8(result);
+    checked::checkIndex<4>(object, 1);
     const s32 value2 = u8(call<s32>(u32(*self->lastAttacker.get()), &self->lastAttacker, {object->field_4->field_4}));
+    checked::checkIndex<4>(object, 2);
     const s32 result2 = call<s32>(u32(*self->lastAttackerPlayerIndex.get()), &self->lastAttackerPlayerIndex, {object->field_4->field_8});
     if (u8(value) == 0 || u8(value2) == 0 || u8(result2) == 0) return false;
     s32 value_8 = self->field_8;

@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h5021e0_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5021e0 {
@@ -24,7 +25,7 @@ void TacticalLibraryScreen_LoadDownloadableClasses(TacticalLibraryScreen* self) 
         if (value >= value3) break;
         string3.length = 0;
         string3.characters.address = 0;
-        auto* sizedStoragePool_3F82 = self->sizedStoragePool_3F8.get();
+        checked::checkIndex<108>(advance(self, 1012), value);
         exe::VehicleClassLua_GetUnlockDlcMinimum(at<s32>(self->sizedStoragePool_3F8, value2 + 72), &string3);
         string.construct(pointer<char>(game::exe::var::strings::empty));
         auto* characters = string.characters.get();
@@ -46,7 +47,7 @@ void TacticalLibraryScreen_LoadDownloadableClasses(TacticalLibraryScreen* self) 
         auto* object_4 = g_E188A8.get();
         const s32 value6 = object_4->field_2064 & u32(value5 >> 32);
         const bool yes = (object_4->field_2060 & u32(value5)) == u32(value5) && value6 == s32(u32(value5 >> 32));
-        auto* sizedStoragePool_3F83 = self->sizedStoragePool_3F8.get();
+        checked::checkIndex<108>(advance(self, 1012), value);
         auto* sizedStoragePool_3F84 = self->sizedStoragePool_3F8.get();
         sizedStoragePool_3F84->items_46[value2] = yes;
         if (characters3) {

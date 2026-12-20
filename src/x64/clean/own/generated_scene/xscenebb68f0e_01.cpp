@@ -27,11 +27,17 @@ bool MpakProvider_SelectMemberDirectory(MpakProvider* self, String* string, Stri
     at<s32>(&string3, 8) = 0;
     at<s32>(&string3, 12) = 0;
     at<s32>(&string3, 16) = 0;
+    if (at<u32>(object, 4) > addressOf(child_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* mpakDirectoryVector_4 = object->mpakDirectoryVector_4.get();
+    if (addressOf(mpakDirectoryVector_4) > at<u32>(object, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* member = exe::MpakDirectoryVector_FindMember(mpakDirectoryVector_4, child_8, resize, &string3);
     exe::MpakDirectoryRecord_Destroy(&string3, child_8);
     auto* child_82 = object->field_8.get();
+    if (at<u32>(object, 4) > addressOf(child_82)) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(object) == 0 || addressOf(object) != addressOf(object)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (member == child_82) return false;
+    if (addressOf(object) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(member) >= at<u32>(object, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
     self->field_3C.address = addressOf(member);
     string2->assign(*member);
     return true;

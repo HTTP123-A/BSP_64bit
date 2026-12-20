@@ -1,0 +1,24 @@
+{
+ "_": "bsppipeline PREFLIGHT (09/12). Owners extend this file. missions: ids a scenario may name (regex, full match); an id that does not match is still fine when the scenario script names it literally (shadow_all run keys, mission_smoke aliases). checks: when a spec regex (pass/log_pass/host_pass 'must') matches 'when', the package ini must have every need_ini line [section, key, value] (need_any: at least one of them), and the scenario args must match need_args (regex over the args joined by spaces). 'why' is shown in the failure.",
+ "missions": ["(IJN|USN)\\d{2}", "TRN\\d{1,2}", "(BSM|CHG|ESMP|LOMP)\\d{2}"],
+ "exit_only": ["\\bexit:", "atexit", "at exit", "on exit", "shutdown:"],
+ "checks": [
+  {"when": "DYN64 (shadow|replace)|DYN64 fast|manifold", "need_ini": [["dyn64", "shadow", "1"]], "or_ini": [["replace_all", "enabled", "1"]],
+   "why": "dyn64 runs only with [dyn64] shadow=1 (LOGIC64_DR1/DR1J 09/12: replace=1 alone, dyn64 never started)"},
+  {"when": "DYN64 replace", "need_ini": [["dyn64", "replace", "1"]], "or_ini": [["replace_all", "enabled", "1"]], "why": "DYN64 replace lines need [dyn64] replace=1"},
+  {"when": "DYN64 fast|fast 1", "need_ini": [["dyn64", "fast", "1"]], "why": "the fast path needs [dyn64] fast=1"},
+  {"when": "manifold", "need_args": "-Segments\\s+\\S*(land|ram|collide|cvops)|-Mission\\s+\\S+",
+   "why": "manifold counts need contacts: give -Segments with a contact segment (land/ram/collide/cvops) or a -Mission with contacts (LOGIC64_D4 09/12: default run, manifold 0)"},
+  {"when": "r7 S0:|r7\\.3 scene|r7\\.4a state", "need_ini": [["r7", "shadow", "1"]], "why": "r7 lines need [r7] shadow=1"},
+  {"when": "r7g terrain +mode 2", "need_ini": [["r7", "terrain", "replace"]], "why": "mode 2 = [r7] terrain=replace"},
+  {"when": "r7g gui +mode 2", "need_ini": [["r7", "gui", "replace"]], "why": "mode 2 = [r7] gui=replace"},
+  {"when": "r7g post +mode 2", "need_ini": [["r7", "post", "replace"]], "why": "mode 2 = [r7] post=replace"},
+  {"when": "r7g weather +mode 2", "need_ini": [["r7", "weather", "replace"]], "why": "mode 2 = [r7] weather=replace"},
+  {"when": "scene cull replace", "need_any": [["v", "scene_cull", "1"], ["v", "scene_cull", "2"]], "why": "needs [v] scene_cull"},
+  {"when": "LUASYS|luasys:", "need_ini": [["luasys", "enabled", "1"]], "why": "needs [luasys] enabled=1"},
+  {"when": "DYNCAP|dyncap", "need_ini": [["dyncap", "enabled", "1"]], "why": "needs [dyncap] enabled=1"},
+  {"when": "FLIGHT64|flight (shadow|replace|fast)", "need_any": [["flight", "shadow", "1"], ["flight", "replace", "1"], ["flight", "fast", "1"], ["replace_all", "enabled", "1"]],
+   "why": "flight lines need [flight] shadow, replace or fast = 1"},
+  {"when": "LOGIC64 guide|guide64", "need_ini": [["logic64", "enabled", "1"], ["logic64", "guide", "1"]], "why": "guide needs [logic64] enabled=1 guide=1"}
+ ]
+}

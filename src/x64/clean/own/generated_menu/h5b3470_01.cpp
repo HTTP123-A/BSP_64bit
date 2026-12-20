@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h5b3470_calls.h"
 
 namespace game::h5b3470 {
@@ -78,7 +79,9 @@ void HudMapScreen_BuildPlayerList(HudMapScreen* self, s32 extra) {
     callVirtual(pointer<void>(self->field_D0), 13, {0});
     const s32 value_DC = self->field_DC;
     auto* object = &self->field_D4;
+    checked::checkIteratorRange(object->node_4.address, value_DC);
     auto* node_4 = object->node_4.get();
+    checked::checkIteratorRange(addressOf(node_4), self->field_DC);
     string2.length = addressOf(node_4);
     struct { String part; u8 rest[8]; } string3_{};
     String& string3 = string3_.part;
@@ -86,9 +89,11 @@ void HudMapScreen_BuildPlayerList(HudMapScreen* self, s32 extra) {
     exe::function_5A5A80(object, 11, 0);
     String string{};
     string.construct(pointer<char>(kText_popup_FrameBox));
+    checked::checkIndex<4>(object, 0);
     auto* node_42 = object->node_4.get();
     at<s32>(node_42, 0) = exe::GuiWidget_FindChildByName(self->arrowLayer, &string, 1);
     string.destroy();
+    checked::checkIndex<4>(object, 0);
     callVirtual(pointer<void>(at<s32>(object->node_4, 0)), 13, {0});
     string2.construct(pointer<char>(kText_select_Icon));
     self->field_E4 = exe::GuiWidget_FindChildByName(self->arrowLayer, &string2, 1);

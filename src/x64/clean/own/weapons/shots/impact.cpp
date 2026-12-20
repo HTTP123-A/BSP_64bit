@@ -37,12 +37,20 @@ bool isKind(const Entity* e, s32 kind) { return e && e->isKindOf(kind); }
 // ---- soldiers on a beach: one of them falls when a shot passes closer than two metres
 bool passesNear(const Vec3* middle, const Vec3* from, float radius, const Vec3* to) {
     const Vec3 way = *to - *from, gap = *from - *middle;
-    const float a = dot(way, way), b = 2.0f * dot(way, gap), c = dot(gap, gap) - radius * radius;
+    // The x87 spills each dot product, but keeps the products in the discriminant.
+    const auto projection = [](const Vec3& v, const Vec3& w) {
+        return static_cast<float>(double(v.x) * w.x + double(v.y) * w.y + double(v.z) * w.z);
+    };
+    const float a = projection(way, way), b = 2.0f * projection(way, gap);
+    const float c = static_cast<float>(projection(gap, gap) - double(radius) * radius);
     if (a == 0.0f) return c <= 0.0f;                                      // no way at all; the game divided by zero and called it a hit
-    const float inside = b * b - 4.0f * a * c;
+    const float inside = static_cast<float>(double(b) * b - 4.0 * a * c);
     if (inside < 0.0f) return false;
     const float root = std::sqrt(inside);
-    return (-b - root) / (2.0f * a) <= 1.0f && (-b + root) / (2.0f * a) >= 0.0f;
+    const float first = static_cast<float>((-double(b) - root) / (2.0 * a));
+    if (first > 1.0f) return false;
+    if (!(first < 0.0f)) return true;
+    return !(static_cast<float>((double(root) - b) / (2.0 * a)) < 0.0f);
 }
 struct Animation { u32 unknown00, unknown04; };
 struct SoldierClass { u8 unknown00[0x1C]; float fear; u8 unknown20[0x19]; u8 isAlone, unknown3A[0x22]; Vector<Animation> deaths; };                          // ? words

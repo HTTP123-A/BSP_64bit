@@ -36,8 +36,8 @@ void insertScore(ScoreList* list, const Group* target, u32 unknownA0, const Scor
     if (!isFull) ++list->count;
 }
 void markChosen(ScoreList* list, const Group* target) {
-    ScoreEntry* const found = entryFor(list, target);
-    if (found != list->entries + list->count) found->isChosen = 1;
+    for (s32 i = 0; i < list->count; ++i)
+        if (list->entries[i].target.get() == target) list->entries[i].isChosen = 1;
 }
 
 namespace {

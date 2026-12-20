@@ -1,5 +1,6 @@
 // xscene943ec0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene943ec0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -13,11 +14,14 @@ void SpawnManager_RemoveRequestForEntity(SpawnManager* self, Object_2* object) {
         u32 local[2]{};
         for (;;) {
             auto* child_4 = self->field_4.get();
+            ::game::checked::checkIteratorOwner(addressOf(self), addressOf(self));
             if (child_0 == child_4) break;
+            ::game::checked::checkIteratorNode(addressOf(self), addressOf(child_0));
             if (child_0->field_8->field_7C == value_28C) {
                 exe::function_9439B0(self, local, self, child_0);
                 return;
             }
+            ::game::checked::checkIterator(child_0 != self->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }
@@ -36,9 +40,14 @@ Object_5* spawn_manager_construct(Object_5* self) {
 float members_resource_usage(Object_7* self) {
     auto* child_4 = self->field_4.get();
     float x = 0.0f;
+    ::game::checked::checkIteratorRange(addressOf(child_4), self->field_8.address);
     for (;;) {
         auto* child_8 = self->field_8.get();
+        ::game::checked::checkIteratorRange(self->field_4.address, addressOf(child_8));
+        ::game::checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_4 == child_8) return x;
+        ::game::checked::checkIterator(addressOf(self) != 0);
+        ::game::checked::checkIterator(addressOf(child_4) < self->field_8.address);
         auto* scenePropertyBag_C = child_4->scenePropertyBag_C.get();
         float x2{};
         if (!exe::ScenePropertyBag_Contains(scenePropertyBag_C, self, kText_ResourceUsage)) {
@@ -49,6 +58,7 @@ float members_resource_usage(Object_7* self) {
             x2 = find->field_4 != 1 ? float(find->field_C) : floatOf(find->field_C);
         }
         x = x2 + x;
+        ::game::checked::checkIterator(addressOf(child_4) < self->field_8.address);
         child_4 = advance(child_4, 16);
     }
 }
@@ -57,9 +67,14 @@ float members_resource_usage(Object_7* self) {
 float members_resource_usage_for_player(Object_7* self, s32 arg1) {
     auto* child_4 = self->field_4.get();
     float x = 0.0f;
+    ::game::checked::checkIteratorRange(addressOf(child_4), self->field_8.address);
     for (;;) {
         auto* child_8 = self->field_8.get();
+        ::game::checked::checkIteratorRange(self->field_4.address, addressOf(child_8));
+        ::game::checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_4 == child_8) return x;
+        ::game::checked::checkIterator(addressOf(self) != 0);
+        ::game::checked::checkIterator(addressOf(child_4) < self->field_8.address);
         auto* scenePropertyBag_C = child_4->scenePropertyBag_C.get();
         s32 value_C{};
         if (!exe::ScenePropertyBag_Contains(scenePropertyBag_C, self, kText_OwnerPlayer)) {
@@ -70,6 +85,7 @@ float members_resource_usage_for_player(Object_7* self, s32 arg1) {
             value_C = find->field_C;
         }
         if (value_C == arg1) {
+            ::game::checked::checkIterator(addressOf(child_4) < self->field_8.address);
             auto* scenePropertyBag_C2 = child_4->scenePropertyBag_C.get();
             float x2{};
             if (!exe::ScenePropertyBag_Contains(scenePropertyBag_C2, self, kText_ResourceUsage)) {
@@ -81,6 +97,7 @@ float members_resource_usage_for_player(Object_7* self, s32 arg1) {
             }
             x = x2 + x;
         }
+        ::game::checked::checkIterator(addressOf(child_4) < self->field_8.address);
         child_4 = advance(child_4, 16);
     }
 }
@@ -93,8 +110,14 @@ float queued_resource_usage_for_team(s32 team) {
     float x = 0.0f;
     for (;;) {
         auto* child_4 = object_52->field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(object_5), addressOf(object_52));
         if (child_0 == child_4) return x;
-        if (child_0->field_8->field_78 == team) x = exe::members_resource_usage(child_0->field_8) + x;
+        ::game::checked::checkIteratorNode(addressOf(object_5), addressOf(child_0));
+        if (child_0->field_8->field_78 == team) {
+            ::game::checked::checkIterator(child_0 != object_5->field_4.get());
+            x = exe::members_resource_usage(child_0->field_8) + x;
+        }
+        ::game::checked::checkIterator(child_0 != object_5->field_4.get());
         child_0 = child_0->field_0.get();
         object_52 = g_F89B3C.get();
     }
@@ -110,6 +133,7 @@ void spawn_manager_destroy(Object_11* self) {
             exe::spawn_request_destroy(value_8);
             exe::free(value_8);
         }
+        ::game::checked::checkIterator(child_0 != self->field_4.get());
     }
     auto* child_4 = self->field_4.get();
     auto* child_02 = child_4->field_0.get();

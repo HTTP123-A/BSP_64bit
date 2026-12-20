@@ -1,5 +1,6 @@
 // xships84f7f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships84f7f0e_calls.h"
 
 namespace game::xships84f7f0e {
@@ -21,7 +22,7 @@ void function_84F7F0(Object_1* self, Object_2* object) {
     if (value_1C != 0) {
         const s32 value = (object->field_20 - value_1C) / 48;
         if (value != 0) {
-            const s32 value_1C2 = object->field_1C;
+            checked::checkIndex<48>(advance(object, 0x18), 0);
             p = pointer<Vec3>(object->field_1C + 12);
             self->field_188 = p->x;
             self->field_18C = p->y;

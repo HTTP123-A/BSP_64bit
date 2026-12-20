@@ -1,5 +1,6 @@
 // xscenead5730e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscenead5730e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -62,18 +63,30 @@ void FoliageSystem_SetEnabled(FoliageSystem* self, s32 arg1) {
     auto* object = &self->field_54;
     g_F8C20C = u8(arg1);
     auto* child_4 = object->field_4.get();
+    ::game::checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        ::game::checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        ::game::checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_4 == child_8) break;
+        ::game::checked::checkIterator(addressOf(object) != 0);
+        ::game::checked::checkIterator(addressOf(child_4) < object->field_8.address);
         exe::TerrainRenderObject_SetFlag40(child_4->terrainRenderObject_0, g_F8C20C);
+        ::game::checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 4);
     }
     auto* child_42 = self->field_64.field_4.get();
     auto* object2 = &self->field_64;
+    ::game::checked::checkIteratorRange(addressOf(child_42), object2->field_8.address);
     for (;;) {
         auto* child_82 = object2->field_8.get();
+        ::game::checked::checkIteratorRange(object2->field_4.address, addressOf(child_82));
+        ::game::checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (child_42 == child_82) return;
+        ::game::checked::checkIterator(addressOf(object2) != 0);
+        ::game::checked::checkIterator(addressOf(child_42) < object2->field_8.address);
         exe::TerrainRenderObject_SetFlag38(child_42->treeGroupInstance_0[0], g_F8C20C);
+        ::game::checked::checkIterator(addressOf(child_42) < object2->field_8.address);
         child_42 = advance(child_42, 4);
     }
 }
@@ -173,11 +186,14 @@ TreeGroupInstance* FoliageSystem_FindOrCreateTreeGroup(FoliageSystem* self, s32 
     for (;;) {
         auto* child_4 = object->field_4.get();
         if (!child_4 || value >= u32(s32(object->field_8.address - addressOf(child_4)) >> 2)) break;
+        ::game::checked::checkIndex<4>(object, value);
         auto* child_42 = object->field_4.get();
-        if (at<s32>(pointer<u8>(at<s32>(child_42, s32(value) * 4)), 0) == arg1) {
+        if (at<s32>(pointer<u8>(at<s32>(child_42, s32(value * 4))), 0) == arg1) {
+            ::game::checked::checkIndex<4>(object, value);
             auto* child_43 = object->field_4.get();
-            if (at<s32>(pointer<u8>(at<s32>(child_43, s32(value) * 4)), 4) == s32(addressOf(treeGroupInstance_0))) {
-                return pointer<TreeGroupInstance>(at<s32>(object->field_4, s32(value) * 4));
+            if (at<s32>(pointer<u8>(at<s32>(child_43, s32(value * 4))), 4) == s32(addressOf(treeGroupInstance_0))) {
+                ::game::checked::checkIndex<4>(object, value);
+                return pointer<TreeGroupInstance>(at<s32>(object->field_4, s32(value * 4)));
             }
         }
         ++value;
@@ -196,6 +212,7 @@ TreeGroupInstance* FoliageSystem_FindOrCreateTreeGroup(FoliageSystem* self, s32 
     const u32 value2 = child_44 ? u32(s32(object->field_8.address - addressOf(child_44)) >> 2) : 0u;
     if (!child_44 || value2 >= u32(object->field_C - s32(addressOf(child_44)) >> 2)) {
         auto* child_8 = object->field_8.get();
+        ::game::checked::checkIteratorRange(addressOf(child_44), addressOf(child_8));
         exe::STL_TreeGroupVector_InsertAt(object, local, object, child_8, &local2);
         return construct;
     }

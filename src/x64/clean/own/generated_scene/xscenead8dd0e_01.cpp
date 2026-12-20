@@ -1,5 +1,6 @@
 // xscenead8dd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscenead8dd0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -16,15 +17,17 @@ BushGroup* FoliageSystem_FindOrCreateBushGroup(FoliageSystem* self, BushGroup* b
         auto* child_4 = object->field_4.get();
         leave = false;
         if (!child_4 || value >= u32(s32(object->field_8.address - addressOf(child_4)) >> 2)) break;
+        ::game::checked::checkIndex<4>(object, value);
         auto* child_42 = object->field_4.get();
-        if (child_42[s32(value)]->bushGroup_0.get() == local2.bushGroup_0.get()) {
+        if (advance(child_42, s32(value * 4))[0]->bushGroup_0.get() == local2.bushGroup_0.get()) {
             leave = true;
             break;
         }
         ++value;
     }
     if (leave) {
-        auto* bushGroup2 = object->field_4.get()[s32(value)].get();
+        ::game::checked::checkIndex<4>(object, value);
+        auto* bushGroup2 = advance(object->field_4.get(), s32(value * 4))->get();
         local2.field_4.destroy();
         local2.field_C.destroy();
         return bushGroup2;
@@ -59,6 +62,7 @@ BushGroup* FoliageSystem_FindOrCreateBushGroup(FoliageSystem* self, BushGroup* b
     }
     else {
         auto* child_82 = object->field_8.get();
+        ::game::checked::checkIteratorRange(addressOf(child_43), addressOf(child_82));
         exe::STL_BushGroupVector_InsertAt(object, local, object, child_82, &local2);
     }
     local2.field_4.destroy();

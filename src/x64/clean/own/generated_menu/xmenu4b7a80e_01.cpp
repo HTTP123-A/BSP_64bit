@@ -1,5 +1,6 @@
 // xmenu4b7a80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu4b7a80e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -19,8 +20,12 @@ Object_1* function_4B7A80(Object_1* self) {
 
 // 4B7D60
 void function_4B7D60(Object_2* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
-    if (child_4->field_13D != 0) return;
+    if (child_4->field_13D != 0) {
+        checked::checkIterator(false);
+        return;
+    }
     auto* child_8 = child_4->field_8.get();
     if (child_8->field_13D != 0) {
         auto* child_42 = child_4->field_4.get();
@@ -139,8 +144,9 @@ at4BC87D:
 
 // 4BCDF0
 u32 function_4BCDF0(Object_12* self) {
+    checked::checkIterator(self->field_0.address != 0);
     const u32 value_4 = self->field_4;
-    if (value_4 < self->field_0->field_8) return value_4;
+    checked::checkIterator(value_4 < self->field_0->field_8);
     return self->field_4;
 }
 
@@ -150,13 +156,17 @@ Object_15* function_4BCE80(Object_14* self, Object_15* object, u32) {
     const s32 value_4 = self->field_4;
     object->field_0 = value_0;
     object->field_4 = value_4;
+    checked::checkIterator(value_0 != 0);
+    checked::checkIterator(at<u32>(self, 4) < at<u32>(at<u32>(self, 0), 8));
     self->field_4 += 28;
     return object;
 }
 
 // 4BCEC0
 Object_16* function_4BCEC0(Object_16* self, s32 arg1) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     const s32 value = arg1 * 28;
+    checked::checkIteratorPoint(pointer<u8>(at<u32>(self, 0)), at<u32>(self, 4) + u32(value));
     self->field_4 += value;
     return self;
 }

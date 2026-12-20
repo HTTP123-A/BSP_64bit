@@ -1,5 +1,6 @@
 // xscene77d580e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene77d580e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -216,7 +217,9 @@ Object_26* function_79EE20(Object_26* self, Object_27* source) {
     self->field_8.address = addressOf(result);
     self->field_C = addressOf(advance(result, s32(value) * 8));
     auto* child_8 = source->field_8.get();
+    ::game::checked::checkIteratorRange(at<u32>(source, 4), addressOf(child_8));
     auto* child_42 = source->field_4.get();
+    ::game::checked::checkIteratorRange(addressOf(child_42), at<u32>(source, 8));
     const s32 value2 = addressOf(child_42) & 0xFFFFFF00u;
     self->field_8.address = addressOf(exe::function_793500(child_42, child_8, self->field_4, self, value2, value2));
     return self;

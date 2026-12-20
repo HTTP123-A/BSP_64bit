@@ -1,5 +1,6 @@
 // xshared4407e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared4407e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -62,21 +63,26 @@ Object_6* entity_track_find_time(BSP* self, Object_6* object, float x2) {
     self->field_118.address = addressOf(child_0);
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        checked::checkIteratorOwner(self->field_114.address, addressOf(object2));
         if (self->field_118.get() == child_4) break;
+        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         auto* child_118 = self->field_118.get();
         if (child_118->field_8->field_4 > x2) {
             object->field_0.address = self->field_114.address;
             object->field_4.address = addressOf(child_118);
             value = (value & 0xFFFFFFu) | 0x1000000u;
         }
+        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         self->field_118.address = self->field_118->field_0.address;
     }
     if (value >> 24 != 0u) return object;
     auto* child_42 = object2->field_4.get();
     self->field_114.address = addressOf(object2);
     self->field_118.address = addressOf(child_42);
+    checked::checkIterator(addressOf(object2) != 0);
     auto* child_43 = self->field_118->field_4.get();
     self->field_118.address = addressOf(child_43);
+    checked::checkIterator(addressOf(child_43) != at<u32>(self->field_114.address, 4));
     auto* child_1182 = self->field_118.get();
     object->field_0.address = self->field_114.address;
     object->field_4.address = addressOf(child_1182);
@@ -110,6 +116,7 @@ void function_45AFD0(Object_11* self, float* to) {
     const u32 value = value_4 != 0 ? u32(s32(self->field_8.address) - value_4 >> 2) : 0u;
     if (value_4 == 0 || value >= u32(self->field_C - value_4 >> 2)) {
         auto* child_8 = self->field_8.get();
+        checked::checkIteratorRange(value_4, addressOf(child_8));
         u32 local[2]{};
         exe::STL_CheckedFloatVector_InsertOne(self, local, self, child_8, to);
         return;

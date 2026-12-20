@@ -1,5 +1,6 @@
 // xscene8dfc00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene8dfc00e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -40,10 +41,15 @@ void ObjectiveSet_RemoveUnitExpandingGroups(ObjectiveSet* self, void* to, Shipya
     if (callVirtual<bool>(shipyard, 23, {26})) {
         auto* child_4 = shipyard->field_394.field_4.get();
         auto* object2 = &shipyard->field_394;
+        ::game::checked::checkIteratorRange(addressOf(child_4), object2->field_8.address);
         for (;;) {
             auto* child_8 = object2->field_8.get();
+            ::game::checked::checkIteratorRange(object2->field_4.address, addressOf(child_8));
+            ::game::checked::checkIterator(addressOf(object2) == addressOf(object2));
             if (child_4 == child_8) return;
+            ::game::checked::checkIterator(addressOf(child_4) < object2->field_8.address);
             exe::ObjectiveSet_RemoveUnitFromNamedObjective(self, to, child_4->shipyard_0);
+            ::game::checked::checkIterator(addressOf(child_4) < object2->field_8.address);
             child_4 = advance(child_4, 4);
         }
     }
@@ -211,6 +217,7 @@ CommandBuildingPowerupBinding* CommandBuildingPowerupBinding_Construct(CommandBu
 
 // 8E4070
 void function_8E4070(Object_24* self) {
+    ::game::checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
     if (child_4->field_F9 != 0) {
         auto* child_8 = child_4->field_8.get();
@@ -248,6 +255,7 @@ void function_8E4070(Object_24* self) {
 
 // 8E4110
 void function_8E4110(Object_26* self) {
+    ::game::checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
     if (child_4->field_F9 != 0) return;
     auto* child_8 = child_4->field_8.get();
@@ -281,6 +289,8 @@ void function_8E4110(Object_26* self) {
 s32 function_8E5ED0(Object_28* self) {
     auto* child_4 = self->field_4.get();
     const s32 value_4 = child_4->field_4;
+    ::game::checked::checkIterator(u32(value_4) != addressOf(child_4));
+    ::game::checked::checkIterator(u32(value_4) != self->field_4.address);
     return value_4 + 8;
 }
 

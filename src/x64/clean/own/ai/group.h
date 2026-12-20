@@ -17,11 +17,10 @@ template <class T> void removeFrom(List<Ref<T>>& list, const T* item) { if (auto
 template <class T> void appendTo(List<Ref<T>>& list, T* item) { list.append(Ref<T>{addressOf(item)}); }
 
 // ---- members
-// front() of the member list as the command ticks of the exe use it (A124E0, A14DD0, A11070, A11690): no count test, the checked library
-// complains about an empty ring. leader() (count 0 = nobody) is the other way of the exe (leaderPoint A10C20); each caller takes the one its exe code takes.
+// front() of the member list as the command ticks of the exe use it (A124E0, A14DD0, A11070, A11690): no count test. Guard: an empty ring gives nobody,
+// every caller asks for that (the checked library of the exe ends the game). leader() (count 0 = nobody) is the other way of the exe (leaderPoint A10C20).
 inline Unit* frontMember(const Group* group) {
-    if (group->firstNode() == group->members.head.get()) call(::game::exe::fn::crt::invalidParameter, 0);
-    return group->firstNode()->value.get();
+    return group->firstNode() == group->members.head.get() ? nullptr : group->firstNode()->value.get();
 }
 const Vec3& leaderPoint(const Group* group);                                 // (0, 0, 0) when nobody is left
 void addMember(Group* group, Unit* unit);

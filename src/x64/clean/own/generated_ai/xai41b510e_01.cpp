@@ -1,5 +1,6 @@
 // xai41b510e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai41b510e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -69,8 +70,9 @@ float AvoidZoneLayer_CellHeight(AvoidZoneLayer* self, s32 x, s32 z) {
     else {
         z = 0;
     }
-    const s32 value2 = value_8 * z + x;
-    const float x2 = float(self->field_1C.get()[value2]) * self->field_10;
+    const s32 value2 = s32(u32(value_8) * u32(z) + u32(x));
+    checked::checkIndex<1>(advance(self, 0x18), value2);
+    const float x2 = float(*advance(self->field_1C, value2)) * self->field_10;
     return x2;
 }
 
@@ -306,10 +308,12 @@ void AvoidZoneRegistry_ClearLayers(AvoidZoneRegistry* self) {
     while (self->size != 0) {
         auto* child_4 = self->field_4.field_4.get();
         auto* child_0 = child_4->field_0.get();
+        checked::checkIterator(child_0 != child_4);
         auto* child_8 = child_0->field_8.get();
         if (child_8) callVirtual(child_8, 0, {1});
         auto* child_42 = self->field_4.field_4.get();
         auto* child_02 = child_42->field_0.get();
+        checked::checkIterator(child_02 != child_42);
         if (child_02 != self->field_4.field_4.get()) {
             (*child_02->field_4.get()).address = child_02->field_0.address;
             child_02->field_0->field_4.address = child_02->field_4.address;
@@ -325,18 +329,22 @@ Object_19* AvoidZoneRegistry_SelectLayerBySlope(AvoidZoneRegistry* self, float s
     auto* child_4 = self->field_4.field_4.get();
     auto* child_0 = child_4->field_0.get();
     auto* object = &self->field_4;
+    checked::checkIterator(child_0 != child_4);
     auto* child_42 = object->field_4.get();
     auto* child_8 = child_0->field_8.get();
     auto* child_02 = child_42->field_0.get();
     float x = 0.0f;
     for (;;) {
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_02 == child_42) return child_8;
+        checked::checkIterator(child_02 != object->field_4.get());
         auto* child_82 = child_02->field_8.get();
         const float x_14 = child_82->field_14;
         if (x_14 > x && slope > x_14) {
             child_8 = child_82;
             x = x_14;
         }
+        checked::checkIterator(child_02 != object->field_4.get());
         child_02 = child_02->field_0.get();
     }
 }

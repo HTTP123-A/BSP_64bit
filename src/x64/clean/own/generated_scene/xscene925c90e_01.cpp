@@ -1,5 +1,6 @@
 // xscene925c90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene925c90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -58,8 +59,12 @@ void DeferredEntityEventQueue_Drain() {
         do {
             auto* child_42 = object_9->field_4.get();
             if (child_42 == object_9) {
+                ::game::checked::checkIterator(child_42 != object_9);
                 object_9 = g_F899C4.get();
-                if (child_42 == object_9) object_9 = g_F899C4.get();
+                if (child_42 == object_9) {
+                    ::game::checked::checkIterator(child_42 != object_9);
+                    object_9 = g_F899C4.get();
+                }
             }
             auto* unit2 = child_42->field_8.unit.get();
             auto* hitRecord = &child_42->field_8;
@@ -69,9 +74,14 @@ void DeferredEntityEventQueue_Drain() {
             }
             do {
                 child_4 = object_9->field_4.get();
-                if (child_4 == object_9 && child_4 == g_F899C4.get()) {
+                if (child_4 == object_9) {
+                    ::game::checked::checkIterator(child_4 != object_9);
                     object_9 = g_F899C4.get();
-                    if (child_4 == object_9) break;
+                    if (child_4 == object_9) {
+                        ::game::checked::checkIterator(child_4 != object_9);
+                        object_9 = g_F899C4.get();
+                        if (child_4 == object_9) break;
+                    }
                 }
                 child_4->field_4->field_0.address = child_4->field_0.address;
                 child_4->field_0->field_4.address = child_4->field_4.address;
@@ -165,6 +175,10 @@ void DeferredEntityEventQueue_Push(DeferredEntityEventQueue* self, Vec3* to) {
     buyNodeHitRecord->field_4->field_0.address = addressOf(buyNodeHitRecord);
     auto* object_92 = g_F899C4.get();
     auto* child_42 = object_92->field_4.get();
+    if (child_42 == object_92) {
+        ::game::checked::checkIterator(child_42 != object_92);
+        ::game::checked::checkIterator(child_42 != g_F899C4.get());
+    }
     auto* hitRecord2 = &child_42->field_8;
     exe::HitRecord_Assign(hitRecord2, self);
     hitRecord2->field_54 = to->x;

@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h65bf00_calls.h"
 
 namespace game::h65bf00 {
@@ -56,6 +57,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
             callVirtual(pointer<void>(value_0), 19, {local.field_8});
             const float x = floatOf(at<s32>(&self->icon, 808));
             const float x_0 = pointer<Object_7>(bitsOf(x))->field_0;
+            checked::checkIterator(bitsOf(x_0) != bitsOf(x));
             const s32 value_02 = self->icon.field_0;
             Object_10* table = pointer<Object_10>(pointer<Object_9>(value_02)->table);
             const s32 value_03 = pointer<Object_7>(bitsOf(x_0))->field_8.field_0;
@@ -70,18 +72,25 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
         float x_02 = floatOf(at<s32>(pointer<u8>(at<s32>(&self->icon, 808)), 0));
         auto* object3 = as<Object_13>(advance(&self->icon, 804));
         if (u32(self->icon.field_208) >= value) self->icon.field_208 = value - 1;
-        for (s32 i = 0; i < self->icon.field_208; ++i) x_02 = pointer<Object_7>(bitsOf(x_02))->field_0;
+        for (s32 i = 0; i < self->icon.field_208; ++i) {
+            checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
+            x_02 = pointer<Object_7>(bitsOf(x_02))->field_0;
+        }
         self->field_68.address = at<s32>(&self->icon, 616);
+        checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
         const s32 value_C = pointer<Object_7>(bitsOf(x_02))->field_8.field_C;
         auto* entityPose_102 = pointer<Object_7>(bitsOf(x_02))->field_8.entityPose_10.get();
         const s32 unitIconFrame2 = exe::Hud_UnitIconFrame(self, pointer<Object_7>(bitsOf(x_02))->field_8.field_0, pointer<Object_7>(bitsOf(x_02))->field_8.field_4, pointer<Object_7>(bitsOf(x_02))->field_8.field_8, value_C, entityPose_102);
         local2.items_0[at<s32>(&self->icon, 616)] = unitIconFrame2;
+        checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
         if (part<u8>(pointer<Object_7>(bitsOf(x_02))->field_8.field_C, 0) == 0) {
             at<s32>(&self->icon, at<s32>(&self->icon, 616) * 4 + 892) = -1;
             callVirtual(self->icon.guiWidget_6C.get(), 13 /* SetVisible */, {0});
         }
         else {
+            checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
             at<s32>(&self->icon, at<s32>(&self->icon, 616) * 4 + 892) = pointer<Object_7>(bitsOf(x_02))->field_8.entityPose_10->field_174;
+            checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
             auto* entityPose_103 = pointer<Object_7>(bitsOf(x_02))->field_8.entityPose_10.get();
             if (entityPose_103->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_103);
             local.field_0 = entityPose_103->field_FC;
@@ -107,16 +116,22 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
             value4 = addressOf(advance(object5, 2));
             do {
                 local4.items_0[1] = at<s32>(pointer<u8>(bitsOf(object3->field_4)), 0);
+                checked::checkIteratorOwner(addressOf(object3), addressOf(object3));
                 if (bitsOf(x_02) == u32(local4.items_0[1])) x_02 = object3->field_4;
+                checked::checkIterator(addressOf(object3) != 0);
                 x_02 = pointer<Object_7>(bitsOf(x_02))->field_4;
+                checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
                 self->field_68.address = addressOf(object5);
+                checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
                 const s32 value_C2 = pointer<Object_7>(bitsOf(x_02))->field_8.field_C;
                 auto* entityPose_104 = pointer<Object_7>(bitsOf(x_02))->field_8.entityPose_10.get();
                 local2.items_0[s32(addressOf(object5))] = exe::Hud_UnitIconFrame(self, pointer<Object_7>(bitsOf(x_02))->field_8.field_0, pointer<Object_7>(bitsOf(x_02))->field_8.field_4, pointer<Object_7>(bitsOf(x_02))->field_8.field_8, value_C2, entityPose_104);
+                checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
                 if (part<u8>(pointer<Object_7>(bitsOf(x_02))->field_8.field_C, 0) == 0) {
                     object6->field_0 = -1;
                 }
                 else {
+                    checked::checkIterator(bitsOf(x_02) != bitsOf(object3->field_4));
                     object6->field_0 = pointer<Object_7>(bitsOf(x_02))->field_8.entityPose_10->field_174;
                 }
                 object6 = advance(object6, -4);
@@ -132,6 +147,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
             s32 value_2082{};
             Object_10* object7{};
             do {
+                checked::checkIteratorNode(addressOf(object3), bitsOf(x_03));
                 x_03 = pointer<Object_7>(bitsOf(x_03))->field_0;
                 object7 = advance(local2.field_10.get(), 1);
                 value_2082 = self->icon.field_208;
@@ -142,21 +158,26 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
         if (s32(addressOf(object8)) <= 3) {
             auto* object9 = as<Object_14>(advance(self, s32(addressOf(object8)) * 4 + 1080));
             while (addressOf(object8) < u32(at<s32>(&self->icon, 812))) {
+                checked::checkIteratorNode(addressOf(object3), bitsOf(x_03));
                 x_03 = pointer<Object_7>(bitsOf(x_03))->field_0;
                 local4.items_0[1] = at<s32>(&self->icon, 808);
+                checked::checkIterator(addressOf(object3) == addressOf(advance(&self->icon, 804)));
                 if (bitsOf(x_03) == u32(local4.items_0[1])) {
                     x_03 = floatOf(at<s32>(pointer<u8>(at<s32>(&self->icon, 808)), 0));
                     object3 = as<Object_13>(advance(&self->icon, 804));
                 }
                 self->field_68.address = addressOf(object8);
+                checked::checkIteratorNode(addressOf(object3), bitsOf(x_03));
                 const s32 value_C3 = pointer<Object_7>(bitsOf(x_03))->field_8.field_C;
                 auto* entityPose_105 = pointer<Object_7>(bitsOf(x_03))->field_8.entityPose_10.get();
                 const s32 unitIconFrame3 = exe::Hud_UnitIconFrame(self, pointer<Object_7>(bitsOf(x_03))->field_8.field_0, pointer<Object_7>(bitsOf(x_03))->field_8.field_4, pointer<Object_7>(bitsOf(x_03))->field_8.field_8, value_C3, entityPose_105);
                 local2.items_0[s32(addressOf(object8))] = unitIconFrame3;
+                checked::checkIterator(bitsOf(x_03) != bitsOf(object3->field_4));
                 if (part<u8>(pointer<Object_7>(bitsOf(x_03))->field_8.field_C, 0) == 0) {
                     object9->field_0 = -1;
                 }
                 else {
+                    checked::checkIterator(bitsOf(x_03) != bitsOf(object3->field_4));
                     object9->field_0 = pointer<Object_7>(bitsOf(x_03))->field_8.entityPose_10->field_174;
                 }
                 ++value4;
@@ -194,6 +215,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
     }
     if (self->icon.field_138 == 0) return;
     auto* object11 = as<Object_15>(advance(&self->icon, 580));
+    checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
     if (!callVirtual<bool>(object11->field_4->field_8.get(), 23, {69})) {
         auto* result = exe::function_658A60(object11);
         if (!callVirtual<bool>((*result).get(), 23, {9})) {
@@ -213,6 +235,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
             UnitSlotEntry& unitSlotEntry = unitSlotEntry_.part;
             for (;;) {
                 local2.field_10.address = addressOf(child_10);
+                checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                 Object_18* object15 = pointer<Object_18>(at<s32>(pointer<u8>(at<s32>(&self->icon, 584)), 8));
                 const s32 value_4 = object15->field_790.field_4;
                 auto* object16 = &object15->field_790;
@@ -225,6 +248,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
                     value8 = value9;
                 }
                 if (s32(addressOf(child_10)) >= value8) return;
+                checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                 exe::function_846FD0(at<s32>(pointer<u8>(at<s32>(&self->icon, 584)), 8), &unitSlotEntry, child_10);
                 if (self->field_5C == 0 && addressOf(child_10) == u32(at<s32>(&self->icon, 616))) {
                     auto* guiWidget_6C3 = self->icon.guiWidget_6C.get();
@@ -273,6 +297,7 @@ void HudSupportManagerScreen_UpdateMapIcons(HudSupportManagerScreen* self) {
     s32 value_09{};
     do {
         self->icon.field_1DC = 0u;
+        checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
         if (!callVirtual<bool>(object11->field_4->field_8.get(), 23, {69})) {
             auto* result2 = exe::function_658A60(object11);
             auto* result22 = (*result2).get();

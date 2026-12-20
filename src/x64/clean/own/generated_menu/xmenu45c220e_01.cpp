@@ -1,5 +1,6 @@
 // xmenu45c220e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu45c220e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -30,6 +31,7 @@ void EngineMovie_UpdateTracks(EngineMovie* self) {
     for (;;) {
         auto* child_68 = self->field_68.get();
         if (!child_68 || value >= u32(s32(self->field_6C.address - addressOf(child_68)) >> 2)) return;
+        checked::checkIndex<4>(advance(self, 0x64), value);
         callVirtual(self->field_68->movieEntityTrack_0[s32(value)].get(), 3 /* Update */, {self->field_4});
         ++value;
     }
@@ -41,6 +43,7 @@ void EngineMovie_Rewind(EngineMovie* self) {
     for (;;) {
         auto* child_68 = self->field_68.get();
         if (!child_68 || value >= u32(s32(self->field_6C.address - addressOf(child_68)) >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x64), value);
         callVirtual(self->field_68->movieEntityTrack_0[s32(value)].get(), 2 /* Rewind */);
         ++value;
     }
@@ -74,8 +77,12 @@ MovieEntityTrack* EngineMovie_FindTrackByEntity(EngineMovie* self, s32 arg1) {
     for (;;) {
         auto* child_68 = self->field_68.get();
         if (!child_68 || value >= u32(s32(self->field_6C.address - addressOf(child_68)) >> 2)) return nullptr;
+        checked::checkIndex<4>(advance(self, 0x64), value);
         auto* child_682 = self->field_68.get();
-        if (child_682->movieEntityTrack_0[s32(value)]->field_11C == arg1) return self->field_68->movieEntityTrack_0[s32(value)].get();
+        if (child_682->movieEntityTrack_0[s32(value)]->field_11C == arg1) {
+            checked::checkIndex<4>(advance(self, 0x64), value);
+            return self->field_68->movieEntityTrack_0[s32(value)].get();
+        }
         ++value;
     }
 }
@@ -115,24 +122,30 @@ void CutscenePlayer_Destruct(CutscenePlayer* self) {
         auto* child_68 = self->field_68.get();
         if (!child_68 || value >= u32(s32(self->field_6C.address - addressOf(child_68)) >> 2)) break;
         do {
+            checked::checkIndex<4>(advance(self, 0x64), value);
             result = callVirtual<bool>(self->field_68->movieEntityTrack_0[s32(value)].get(), 0);
             if (!result) {
+                checked::checkIndex<4>(advance(self, 0x64), value);
                 movieEntityTrack_0 = self->field_68->movieEntityTrack_0[s32(value)].get();
                 if (!movieEntityTrack_0) break;
                 exe::MovieEntityTrack_Destroy(movieEntityTrack_0);
             }
             else {
+                checked::checkIndex<4>(advance(self, 0x64), value);
                 movieEntityTrack_0 = self->field_68->movieEntityTrack_0[s32(value)].get();
                 if (!movieEntityTrack_0) break;
                 exe::MovieCameraTrack_Destroy(movieEntityTrack_0);
             }
             exe::free(movieEntityTrack_0);
         } while (false);
+        checked::checkIndex<4>(advance(self, 0x64), value);
         self->field_68->movieEntityTrack_0[s32(value)].address = 0;
         ++value;
     }
     auto* child_6C = self->field_6C.get();
+    checked::checkIteratorRange(at<u32>(advance(self, 0x64), 4), addressOf(child_6C));
     auto* child_682 = self->field_68.get();
+    checked::checkIteratorRange(addressOf(child_682), at<u32>(advance(self, 0x64), 8));
     if (child_682 != child_6C) {
         const s32 value2 = s32(self->field_6C.address - addressOf(child_6C)) >> 2;
         const s32 value3 = value2 * 4;
@@ -266,6 +279,7 @@ void EngineMovie_Reset(EngineMovie* self) {
     for (;;) {
         auto* child_68 = self->field_68.get();
         if (!child_68 || value >= u32(s32(self->field_6C.address - addressOf(child_68)) >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x64), value);
         auto* movieEntityTrack_0 = self->field_68->movieEntityTrack_0[s32(value)].get();
         if (movieEntityTrack_0) {
             exe::MovieEntityTrack_Destroy(movieEntityTrack_0);
@@ -274,7 +288,9 @@ void EngineMovie_Reset(EngineMovie* self) {
         ++value;
     }
     auto* child_6C = self->field_6C.get();
+    checked::checkIteratorRange(at<u32>(advance(self, 0x64), 4), addressOf(child_6C));
     auto* child_682 = self->field_68.get();
+    checked::checkIteratorRange(addressOf(child_682), at<u32>(advance(self, 0x64), 8));
     if (child_682 != child_6C) {
         const s32 value2 = s32(self->field_6C.address - addressOf(child_6C)) >> 2;
         const s32 value3 = value2 * 4;
@@ -349,7 +365,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
                 value3 = (g_E18558 - s32(addressOf(object_14))) / 88;
                 if (value < value3) break;
             }
-            object_14 = g_E18554.get();
+            checked::checkIterator(false);
         } while (false);
         u8* p3 = pointer<u8>(at<s32>(object_14, value2 + 4));
         if (!p3) p3 = pointer<u8>(game::exe::var::data::data_E18511);
@@ -389,7 +405,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
             const u32 value4 = (g_E18558 - s32(addressOf(object_14))) / 88;
             if (value_10 < value4) break;
         }
-        object_14 = g_E18554.get();
+        checked::checkIterator(false);
     } while (false);
     if (at<u8>(object_14, s32(value_10) * 88 + 16) != 0) {
         exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_ReferPath);
@@ -421,7 +437,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
             const u32 value5 = (g_E18558 - s32(addressOf(object_14))) / 88;
             if (value_102 < value5) break;
         }
-        object_14 = g_E18554.get();
+        checked::checkIterator(false);
     } while (false);
     if (at<u8>(object_14, s32(value_102) * 88 + 72) != 0) {
         exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_Enum);
@@ -453,7 +469,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
             const u32 value6 = (g_E18558 - s32(addressOf(object_14))) / 88;
             if (value_103 < value6) break;
         }
-        object_14 = g_E18554.get();
+        checked::checkIterator(false);
     } while (false);
     if (at<u8>(object_14, s32(value_103) * 88 + 28) != 0) {
         exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_Num1);
@@ -468,7 +484,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
             const u32 value7 = (g_E18558 - s32(addressOf(object_14))) / 88;
             if (value_104 < value7) break;
         }
-        object_14 = g_E18554.get();
+        checked::checkIterator(false);
     } while (false);
     if (at<u8>(object_14, s32(value_104) * 88 + 40) != 0) {
         exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_Num2);
@@ -483,7 +499,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
             const u32 value8 = (g_E18558 - s32(addressOf(object_14))) / 88;
             if (value_105 < value8) break;
         }
-        object_14 = g_E18554.get();
+        checked::checkIterator(false);
     } while (false);
     if (at<u8>(object_14, s32(value_105) * 88 + 52) != 0) {
         exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_Num3);
@@ -498,7 +514,7 @@ void MovieAnimation_ReadAction(SceneTokenizer* sceneTokenizer, MovieTrack* movie
             const u32 value9 = (g_E18558 - s32(addressOf(object_14))) / 88;
             if (value_106 < value9) break;
         }
-        object_14 = g_E18554.get();
+        checked::checkIterator(false);
     } while (false);
     if (at<u8>(object_14, s32(value_106) * 88 + 84) != 0) {
         exe::SceneTokenizer_ExpectToken(sceneTokenizer_0, kText_OffsetX);

@@ -24,9 +24,8 @@ void arrow(const Vec3* from, const Vec3* to, const Vec4& a, const Vec4& b) {    
     drawLine(*from, *to, packed(a), end);
     const Vec3 way = *to - *from;
     const float size = length(way);
-    if (size <= 0) return;
     const Vec3 direction = way * (1 / size), side = cross(worldOf(global<Ref<Camera>>(global<u32>(::game::exe::var::theGame) + kCameraAt).get()).front.v, direction);
-    if (length(side) <= 0.01f) return;
+    if (!(length(side) > 0.01f)) return;                                    // 85FE28 jbe: not a number (an arrow without length) draws no head
     const Vec3 back = *to - direction * (0.1f * size), wing = unit(side) * (0.1f * 0.1f * size);
     const Vec3 left = back + wing, right = back - wing;
     drawLine(left, *to, end, end);

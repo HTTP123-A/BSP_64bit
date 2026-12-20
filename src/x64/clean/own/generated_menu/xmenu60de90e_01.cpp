@@ -1,5 +1,6 @@
 // xmenu60de90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu60de90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -127,22 +128,22 @@ void HudScoringScreen_Update(HudScoringScreen* self, u32) {
         if (!child_30) break;
         const u32 value3 = (self->field_34 - s32(addressOf(child_30))) / 36;
         if (value >= value3) break;
-        auto* child_302 = self->field_30.get();
+        checked::checkIndex<36>(advance(self, 44), value);
         if (at<s32>(pointer<u8>(at<s32>(self->field_30, value2 + 28)), 32) != -1) {
-            auto* child_303 = self->field_30.get();
             const s32 value4 = g_E188A8->field_21A0 + 4;
+            checked::checkIndex<36>(advance(self, 44), value);
             Object_17* object = pointer<Object_17>(at<s32>(pointer<u8>(at<s32>(self->field_30, value2 + 28)), 32) * 644 + value4);
             string3.construct(pointer<char>(kText_Player_point_Text));
             auto* fromInt = exe::NativeString_FromInt(&string6, object->field_1E0);
-            auto* child_304 = self->field_30.get();
+            checked::checkIndex<36>(advance(self, 44), value);
             exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(at<s32>(self->field_30, value2 + 32), &string3, 1), value, fromInt, 1);
             string6.destroy();
             string3.destroy();
-            auto* child_305 = self->field_30.get();
             string.length += object->field_1E0;
+            checked::checkIndex<36>(advance(self, 44), value);
             if (!exe::PlayerRecord_IsTalking(at<s32>(self->field_30, value2 + 28))) {
                 exe::NativeString_Assign(&string4, kText_mic_Icon);
-                auto* child_306 = self->field_30.get();
+                checked::checkIndex<36>(advance(self, 44), value);
                 callVirtual(exe::GuiWidget_FindChildByName(at<s32>(self->field_30, value2 + 32), &string4, 1), 13 /* SetVisible */, {0});
                 auto* characters = string4.characters.get();
                 if (characters) {
@@ -156,9 +157,9 @@ void HudScoringScreen_Update(HudScoringScreen* self, u32) {
             }
             else {
                 exe::NativeString_Assign(&string5, kText_mic_Icon);
-                auto* child_307 = self->field_30.get();
+                checked::checkIndex<36>(advance(self, 44), value);
                 auto* childByName = exe::GuiWidget_FindChildByName(at<s32>(self->field_30, value2 + 32), &string5, 1);
-                auto* child_308 = self->field_30.get();
+                checked::checkIndex<36>(advance(self, 44), value);
                 auto* frontEnd = g_E188A8.get();
                 PlayerRecord* playerRecord = pointer<PlayerRecord>(at<s32>(self->field_30, value2 + 28));
                 const s32 value_802 = playerRecord->field_80;
@@ -183,22 +184,22 @@ void HudScoringScreen_Update(HudScoringScreen* self, u32) {
         if (!child_20) break;
         const u32 value7 = (self->field_24 - s32(addressOf(child_20))) / 36;
         if (value5 >= value7) break;
-        auto* child_202 = self->field_20.get();
+        checked::checkIndex<36>(advance(self, 28), value5);
         if (at<s32>(pointer<u8>(at<s32>(self->field_20, value6 + 28)), 32) != -1) {
-            auto* child_203 = self->field_20.get();
             const s32 value8 = g_E188A8->field_21A0 + 4;
+            checked::checkIndex<36>(advance(self, 28), value5);
             Object_20* object3 = pointer<Object_20>(at<s32>(pointer<u8>(at<s32>(self->field_20, value6 + 28)), 32) * 644 + value8);
             string3.construct(pointer<char>(kText_Player_point_Text));
             auto* fromInt2 = exe::NativeString_FromInt(&string6, object3->field_1E0);
-            auto* child_204 = self->field_20.get();
+            checked::checkIndex<36>(advance(self, 28), value5);
             exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(at<s32>(self->field_20, value6 + 32), &string3, 1), value5, fromInt2, 1);
             string6.destroy();
             string3.destroy();
-            auto* child_205 = self->field_20.get();
             string2.length += object3->field_1E0;
+            checked::checkIndex<36>(advance(self, 28), value5);
             if (!exe::PlayerRecord_IsTalking(at<s32>(self->field_20, value6 + 28))) {
                 string5.construct(pointer<char>(kText_mic_Icon));
-                auto* child_206 = self->field_20.get();
+                checked::checkIndex<36>(advance(self, 28), value5);
                 callVirtual(exe::GuiWidget_FindChildByName(at<s32>(self->field_20, value6 + 32), &string5, 1), 13 /* SetVisible */, {0});
                 auto* characters2 = string5.characters.get();
                 if (characters2) {
@@ -212,9 +213,9 @@ void HudScoringScreen_Update(HudScoringScreen* self, u32) {
             }
             else {
                 string4.construct(pointer<char>(kText_mic_Icon));
-                auto* child_207 = self->field_20.get();
+                checked::checkIndex<36>(advance(self, 28), value5);
                 auto* childByName2 = exe::GuiWidget_FindChildByName(at<s32>(self->field_20, value6 + 32), &string4, 1);
-                auto* child_208 = self->field_20.get();
+                checked::checkIndex<36>(advance(self, 28), value5);
                 auto* frontEnd2 = g_E188A8.get();
                 PlayerRecord* playerRecord2 = pointer<PlayerRecord>(at<s32>(self->field_20, value6 + 28));
                 const s32 value_803 = playerRecord2->field_80;

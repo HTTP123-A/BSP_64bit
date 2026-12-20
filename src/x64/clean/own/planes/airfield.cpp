@@ -104,8 +104,10 @@ void checkLosses(Airfield* a) {
 // ---- hangars
 void findTargets(Airfield* a) {
     a->targetCount = 0;
-    for (const Hangar& h : a->hangars) {
-        if (a->targetCount == kMostTargets) return;
+    const u32 end = a->hangars.items.address + static_cast<u32>(a->hangars.count) * static_cast<u32>(sizeof(Hangar));   // as 6D2980: walks until the address equals the end (32 bits); targets full = stop (jge)
+    for (u32 place = a->hangars.items.address; place != end; place += sizeof(Hangar)) {
+        if (a->targetCount >= kMostTargets) return;
+        const Hangar& h = *reinterpret_cast<const Hangar*>(static_cast<uintptr_t>(place));
         if (stands(h)) a->targets[a->targetCount++] = placeInField(a, h);
     }
 }

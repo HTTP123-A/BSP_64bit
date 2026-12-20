@@ -1,5 +1,6 @@
 // xmenu601200f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu601200f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -72,6 +73,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
     for (;;) {
         auto* singleton4 = exe::AwardTracker_GetSingleton(0);
         auto* blocks3 = singleton4->field_94.blocks.get();
+        checked::checkIteratorOwner(local.awardTracker_0.address, addressOf(&singleton4->field_94));
         if (local.awardTracker_4.get() == blocks3) break;
         auto* cloneSubtree2 = exe::GuiWidget_CloneSubtree(self->guiWidget_38, 0);
         pooledStringList.guiWidget_38.address = addressOf(cloneSubtree2);
@@ -81,11 +83,13 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
         pooledStringList.field_3C.construct(pointer<char>(kText_felkialtojel_Text));
         callVirtual(exe::GuiWidget_FindChildByName(cloneSubtree2, &pooledStringList.field_3C, 1), 13 /* SetVisible */, {0});
         pooledStringList.field_3C.destroy();
+        checked::checkIteratorNode(local.awardTracker_0.address, local.awardTracker_4.address);
         auto* string4 = as<String>(&local.awardTracker_4->blockCount.field_4);
         at<s32>(&string, 12) = addressOf(string4);
         string.length = 0;
         string.characters.address = 0;
         string.assign(*string4);
+        checked::checkIterator(u32(local.awardTracker_4.address) != at<u32>(local.awardTracker_0.get(), 4));
         auto* characters2 = string4->characters.get();
         if (characters2) {
             const s32 strstr = exe::strstr(characters2, kText_AAAAAA);
@@ -112,6 +116,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
         pooledStringList.field_94 = x_44;
         callVirtual(childByName2, 22 /* SetSize */, {&pooledStringList.field_90});
         exe::GuiListbox_InsertRow(self->cheatList, pooledStringList.guiWidget_38, 0, 0);
+        checked::checkIterator(u32(local.awardTracker_4.address) != at<u32>(local.awardTracker_0.get(), 4));
         auto* result2 = exe::function_5FF5D0(&self->rowNames, &local2);
         result2->assign(*string4);
         do {
@@ -121,9 +126,11 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
             singleton2 = exe::AwardTracker_GetSingleton(0);
             awardTracker_02 = local.awardTracker_0.get();
             blocks2 = singleton2->field_7C.blocks.get();
+            checked::checkIterator(u32(local.awardTracker_4.address) != at<u32>(local.awardTracker_0.get(), 4));
             awardTracker = &exe::AwardTracker_GetSingleton(awardTracker_02)->field_7C;
             result = exe::function_5FD120(awardTracker, at<s32>(&string, 12));
             pooledStringList.field_78.awardTracker_4.address = addressOf(result);
+            checked::checkIterator(addressOf(awardTracker) != 0);
             blocks = awardTracker->blocks.get();
             pooledStringList.field_78.awardTracker_0.address = addressOf(awardTracker);
             if (result != blocks) {
@@ -149,7 +156,9 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
         } while (false);
         auto* awardTracker_03 = object4->awardTracker_0.get();
         auto* awardTracker_4 = object4->awardTracker_4.get();
+        checked::checkIteratorOwner(addressOf(awardTracker_03), addressOf(&singleton2->field_7C));
         if (awardTracker_4 != blocks2) {
+            checked::checkIterator(u32(local.awardTracker_4.address) != at<u32>(local.awardTracker_0.get(), 4));
             auto* singleton5 = exe::AwardTracker_GetSingleton(awardTracker_03);
             String* string5 = pointer<String>(at<s32>(&string, 12));
             auto* subscript = exe::STL_StringMapCI_Subscript(&singleton5->field_7C, string5);
@@ -158,7 +167,9 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                 callVirtual(exe::GuiWidget_FindChildByName(pooledStringList.guiWidget_38, &pooledStringList.field_28, 1), 13 /* SetVisible */, {1});
                 pooledStringList.field_28.destroy();
                 auto* awardTracker_42 = local.awardTracker_4.get();
+                checked::checkIterator(u32(local.awardTracker_4.address) != at<u32>(local.awardTracker_0.get(), 4));
                 auto* result3 = exe::function_5FD4B0(&exe::AwardTracker_GetSingleton(awardTracker_42)->field_7C, &pooledStringList.field_98, string5);
+                checked::checkIteratorNode(at<u32>(result3, 0), result3->field_4);
                 PooledStringList* pooledStringList2 = pointer<PooledStringList>(result3->field_4 + 20);
                 if (&pooledStringList != pooledStringList2) {
                     auto* child_45 = pooledStringList2->field_4.get();
@@ -168,6 +179,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                 }
             }
         }
+        checked::checkIterator(u32(local.awardTracker_4.address) != at<u32>(local.awardTracker_0.get(), 4));
         String* string6 = pointer<String>(at<s32>(&string, 12));
         string2.length = 0;
         string2.characters.address = 0;
@@ -182,10 +194,12 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
         bool leave2 = false;
         for (;;) {
             child_44 = object2->field_4.get();
+            checked::checkIterator(addressOf(object2) == addressOf(object2));
             if (child_02 == child_44) {
                 leave2 = true;
                 break;
             }
+            checked::checkIterator(u32(addressOf(child_02)) != at<u32>(object2, 4));
             value_82 = child_02->field_8;
             length2 = string2.length;
             if (value_82 == length2) {
@@ -200,6 +214,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                 }
                 if (stricmp3 == 0) break;
             }
+            checked::checkIterator(u32(addressOf(child_02)) != at<u32>(object2, 4));
             child_02 = child_02->field_0.get();
         }
         do {
@@ -207,12 +222,14 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                 pooledStringList.field_10.construct(pointer<char>(kText_button_Icon));
                 callVirtual(exe::GuiWidget_FindChildByName(guiWidget_38, &pooledStringList.field_10, 1), 34, {1, 0, 1.0f});
                 pooledStringList.field_10.destroy();
+                checked::checkIterator(u32(local.awardTracker_4.address) != at<u32>(local.awardTracker_0.get(), 4));
                 exe::PooledStringList_CopyConstruct(advance(&pooledStringList, 84), at<s32>(&string, 12) + 8);
                 vtable2 = pooledStringList.awardTracker_58->vtable.get();
                 at<s32>(&string, 16) = addressOf(advance(&pooledStringList, 84));
                 at<s32>(&string, 20) = addressOf(vtable2);
                 for (;;) {
                     awardTracker_58 = pooledStringList.awardTracker_58.get();
+                    checked::checkIteratorOwner(at<u32>(&string, 16), addressOf(advance(&pooledStringList, 84)));
                     if (at<s32>(&string, 20) == s32(addressOf(awardTracker_58))) break;
                     cloneSubtree = exe::GuiWidget_CloneSubtree(pooledStringList.hudPauseScreen_C->guiWidget_3C, 0);
                     pooledStringList.field_18.construct(pointer<char>(kText_hint_Text));
@@ -221,6 +238,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                     pooledStringList.field_20.construct(pointer<char>(kText_felkialtojel_Text));
                     callVirtual(exe::GuiWidget_FindChildByName(cloneSubtree, &pooledStringList.field_20, 1), 13 /* SetVisible */, {0});
                     pooledStringList.field_20.destroy();
+                    checked::checkIteratorNode(at<u32>(&string, 16), at<u32>(&string, 20));
                     awardTracker3 = pointer<AwardTracker>(at<s32>(&string, 20));
                     hintDefinition2 = pointer<HintDefinition>(at<s32>(&string, 20) + 8);
                     exe::HintDefinition_CopyConstruct(&pooledStringList.field_A0, exe::function_5FFB20(&exe::AwardTracker_GetSingleton(awardTracker3)->field_30, hintDefinition2));
@@ -241,6 +259,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                         hintDefinition = &pooledStringList.field_D8;
                     }
                     else {
+                        if (pooledStringList.field_A0.title == 0) checked::checkIterator(u32(at<u32>(&string, 20)) != at<u32>(pointer<u8>(at<u32>(&string, 16)), 4));
                         hintDefinition = pooledStringList.field_A0.title == 0 ? hintDefinition2 : &pooledStringList.field_A0;
                     }
                     exe::GuiText_SetEllipsizedSource(childByName, cloneSubtree, hintDefinition, -1.0f, 1);
@@ -260,6 +279,8 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                             leave = true;
                             break;
                         }
+                        checked::checkIterator(u32(at<u32>(&string, 20)) != at<u32>(pointer<u8>(at<u32>(&string, 16)), 4));
+                        checked::checkIterator(u32(addressOf(child_0)) != at<u32>(&pooledStringList, 4));
                         value_8 = child_0->field_8;
                         title = hintDefinition2->title;
                         if (value_8 == title) {
@@ -274,6 +295,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                             }
                             if (stricmp2 == 0) break;
                         }
+                        checked::checkIterator(u32(addressOf(child_0)) != at<u32>(&pooledStringList, 4));
                         child_0 = child_0->field_0.get();
                     }
                     if (!leave) {
@@ -284,6 +306,7 @@ void HudPauseScreen_BuildHintList(HudPauseScreen* self) {
                     ++local2;
                     exe::HintDefinition_Destruct(&pooledStringList.field_A0);
                     awardTracker2 = pointer<AwardTracker>(at<s32>(&string, 20));
+                    checked::checkIterator(u32(at<u32>(&string, 20)) != at<u32>(pointer<u8>(at<u32>(&string, 16)), 4));
                     at<s32>(&string, 20) = awardTracker2->vtable.address;
                 }
                 exe::PooledStringList_ClearStorage(advance(&pooledStringList, 84));

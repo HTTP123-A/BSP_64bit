@@ -1,5 +1,6 @@
 // xmenu53ed60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu53ed60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -671,11 +672,15 @@ Object_7* function_540AF0(Object_1* self, Object_7* object, s32 arg2, FreeCamera
         auto* freeCameraEffectRecord_8 = self->freeCameraEffectRecord_8.get();
         const s32 value2 = s32(addressOf(freeCameraEffectRecord_8) - addressOf(freeCameraEffectRecord_4)) / 48;
         if (value2 != 0) {
+            checked::checkIteratorRange(addressOf(freeCameraEffectRecord_4), addressOf(freeCameraEffectRecord_8));
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value3 = s32(addressOf(freeCameraEffectRecord) - addressOf(freeCameraEffectRecord_4)) / 48;
             value = value3;
             exe::TMPL_Rec30Vector_InsertN(self, arg2, freeCameraEffectRecord, 1, arg4);
             freeCameraEffectRecord_42 = self->freeCameraEffectRecord_4.get();
+            checked::checkIteratorRange(addressOf(freeCameraEffectRecord_42), at<u32>(self, 8));
             p = as<void>(advance(freeCameraEffectRecord_42, value * 48));
+            checked::checkIteratorPoint(self, addressOf(p));
             object->field_4.address = addressOf(p);
             object->field_0.address = addressOf(self);
             return object;
@@ -684,7 +689,9 @@ Object_7* function_540AF0(Object_1* self, Object_7* object, s32 arg2, FreeCamera
     value = 0;
     exe::TMPL_Rec30Vector_InsertN(self, arg2, freeCameraEffectRecord, 1, arg4);
     freeCameraEffectRecord_42 = self->freeCameraEffectRecord_4.get();
+    checked::checkIteratorRange(addressOf(freeCameraEffectRecord_42), at<u32>(self, 8));
     p = as<void>(advance(freeCameraEffectRecord_42, value * 48));
+    checked::checkIteratorPoint(self, addressOf(p));
     object->field_4.address = addressOf(p);
     object->field_0.address = addressOf(self);
     return object;

@@ -1,0 +1,24 @@
+{
+    "_": "first real pipeline smoke (08/12, agreed with auto-test, option a): MSL_ASM0 air part on the laptop through msl_shadow",
+    "package": "MSL_ASM0",
+    "owner": "native-logic",
+    "main": false,
+    "machines": ["laptop"],
+    "build": [],
+    "offline": [
+        { "cmd": "py -3 tools/bsptool/bsptool.py verify MSL_ASM0 --offline", "cwd": ".", "timeout_min": 10 }
+    ],
+    "scenario": {
+        "script": "analysis/automation/scenarios/msl_shadow.ps1",
+        "args": ["-Parts", "air", "-Duration", "120", "-IgnoreIdle"],
+        "installs_package": true,
+        "timeout_min": 40
+    },
+    "pass": {
+        "rc": 0,
+        "must": ["MSLSTEP lines"],
+        "must_not": ["ERROR", "DLL mismatch", "crash: game not running", "MSLERR lines: [1-9]", "differ [1-9]",
+                     "Windows crash events: \\S", "Crash: yes", "exception C0000"],
+        "reports": "analysis/bench/*_mslshadow_Lap/report.md"
+    }
+}

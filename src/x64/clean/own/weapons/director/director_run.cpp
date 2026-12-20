@@ -169,7 +169,7 @@ void step(Director* d) {
 }
 
 // ---- life of a director
-Director* constructBase(Director* d, Entity* unit, bool flag) {
+Director* constructBase(Director* d, Entity* unit, u8 flag) {
     call(exe::fn::director::constructBase, d, {unit});
     d->table = exe::vtable::DirectorBase;
     d->watcher.table = exe::vtable::DirectorBaseWatcher;

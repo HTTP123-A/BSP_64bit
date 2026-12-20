@@ -1,5 +1,6 @@
 // xscriptb6d1b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscriptb6d1b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -14,8 +15,10 @@ void LuaScriptCache_BuildCompressed(LuaScriptCache* self, s32 extra) {
     local3.field_8 = 0;
     local3.field_C = 0;
     for (u32 i = 0u; i < exe::NativeStringVector_Size(self); ++i) {
+        checked::checkIndexShift<3>(self, i);
         const s32 value = i * 8;
         exe::NativeStringVector_Append(&local3.field_4, self->field_4 + value);
+        checked::checkIndexShift<3>(self, i);
         exe::VfsManager_AppendLuaScriptOverrides(g_109CEEC, self->field_4 + value, &local3.field_4);
     }
     Object_2 local{};

@@ -1,5 +1,6 @@
 // xcamera_and_input7a6b90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input7a6b90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -426,7 +427,8 @@ void MovCam_SetPathWalkPointProperty(MovCam* self, s32 arg1, s32 arg2, s32 arg3,
                 allocate2->field_3C = 0.33333334f;
                 allocate2->field_44 = 0.0f;
             }
-            object->field_4->cameraRef_0[value].address = addressOf(allocate2);
+            checked::checkIndex<4>(object, value);
+            at<u32>(object->field_4, s32(u32(value) << 2)) = addressOf(allocate2);
             exe::LuaObject_GetByName(advance(&luaObject, 52), &luaObject, kText_parent);
             if (exe::LuaObject_IsNil(&luaObject) == 0) {
                 const s32 fromLuaTable = exe::ObjectHandle_FromLuaTable(&luaObject);

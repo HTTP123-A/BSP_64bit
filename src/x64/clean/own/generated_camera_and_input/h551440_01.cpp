@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h551440_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -12,11 +13,15 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
     Ref<ScenePropertyBag> local2[2]{};
     do {
         const s32 value_E19330 = object->field_E19330;
+        checked::checkIteratorRange(object->field_E1932C, value_E19330);
         const s32 value_E1932C = object->field_E1932C;
+        checked::checkIteratorRange(value_E1932C, object->field_E19330);
         auto* idleCameraShotVector = &object->field_E19328;
         exe::IdleCameraShotVector_Erase(idleCameraShotVector, local, idleCameraShotVector, value_E1932C, idleCameraShotVector, value_E19330);
         const s32 value_E193B0 = object->field_E193B0;
+        checked::checkIteratorRange(object->field_E193AC, value_E193B0);
         const s32 value_E193AC = object->field_E193AC;
+        checked::checkIteratorRange(value_E193AC, object->field_E193B0);
         auto* idleCameraShotVector2 = &object->field_E193A8;
         exe::IdleCameraShotVector_Erase(idleCameraShotVector2, local2, idleCameraShotVector2, value_E193AC, idleCameraShotVector2, value_E193B0);
         object = advance(object, 16);
@@ -126,8 +131,12 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
                 exe::IdleCameraShotVector_PushBack(idleCameraShotVector4, advance(&idleCameraShot, 28));
                 exe::IdleCameraShot_Destroy(advance(&idleCameraShot, 28));
                 value_E193302 = object3->field_E19330;
+                checked::checkIteratorRange(at<u32>(idleCameraShotVector4, 4), value_E193302);
+                checked::checkIterator(idleCameraShotVector4 != nullptr);
                 local3.field_24 = value_E193302;
-                object5 = pointer<Object_11>(value_E193302 - 28);
+                object5 = pointer<Object_11>(u32(value_E193302) - 28);
+                checked::checkIteratorPoint(idleCameraShotVector4, addressOf(object5));
+                checked::checkIterator(addressOf(object5) < at<u32>(idleCameraShotVector4, 8));
                 p3 = &stringValue3->field_1;
                 object7 = stringValue3;
                 do {
@@ -215,8 +224,12 @@ void IdleCamera_LoadShotPairs(IdleCamera* self) {
                 exe::IdleCameraShotVector_PushBack(idleCameraShotVector3, &idleCameraShot);
                 exe::IdleCameraShot_Destroy(&idleCameraShot);
                 value_E193B02 = object3->field_E193B0;
+                checked::checkIteratorRange(at<u32>(idleCameraShotVector3, 4), value_E193B02);
+                checked::checkIterator(idleCameraShotVector3 != nullptr);
                 local3.field_24 = value_E193B02;
-                object4 = pointer<Object_9>(value_E193B02 - 28);
+                object4 = pointer<Object_9>(u32(value_E193B02) - 28);
+                checked::checkIteratorPoint(idleCameraShotVector3, addressOf(object4));
+                checked::checkIterator(addressOf(object4) < at<u32>(idleCameraShotVector3, 8));
                 p = &stringValue->field_1;
                 object6 = stringValue;
                 do {

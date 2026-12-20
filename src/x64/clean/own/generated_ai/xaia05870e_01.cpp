@@ -1,5 +1,6 @@
 // xaia05870e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia05870e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -205,15 +206,19 @@ void function_A06260(Object_11* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     if (value < arg1) {
         const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 5 : 0;
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::function_A05600(self, self, value_8, s32(arg1) - value2, &local);
         return;
     }
     if (value_4 != 0) {
         const s32 value_82 = self->field_8;
         if (arg1 < u32(value_82 - value_4 >> 5)) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
-            const s32 value3 = s32(arg1 * 32) + value_42;
+            checked::checkIteratorRange(value_42, self->field_8);
+            const s32 value3 = s32(arg1 * 32 + value_42);
             local.field_4 = value_42;
+            checked::checkIteratorPoint(self, value3);
             exe::function_A03DE0(self, &local, self, value3, self, value_82);
         }
     }
@@ -241,6 +246,7 @@ u32 function_A065A0(Object_7* self, u32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 
             value3 = value4;
         }
         const u32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         return exe::function_A05990(self, self, value_8, s32(arg1) - value3, &local);
     }
     if (value_4 == 0u) return value;
@@ -248,9 +254,12 @@ u32 function_A065A0(Object_7* self, u32 arg1, s32 arg2, u32 arg3, s32 arg4, s32 
     const u32 value5 = s32(value_82 - value_4) / 20;
     const u32 value6 = value5;
     if (arg1 >= value6) return value6;
+    checked::checkIteratorRange(value_4, value_82);
     const u32 value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, self->field_8);
     const s32 value7 = value_42 + arg1 * 20;
     local.field_4 = value_42;
+    checked::checkIteratorPoint(self, value7);
     const u32 result = exe::function_A04400(self, &local, self, value7, self, value_82);
     return result;
 }
@@ -265,6 +274,7 @@ void AiCautiousApproach_VisitRoutePoints(AiCommand* self, AiGroup* aiGroup, u32)
     if (part<u8>(self->ownerGroup, 0) != 0) {
         auto* aiGroup_5640 = aiGroup->aiGroup_5640.get();
         auto* vtable = aiGroup_5640->vtable.get();
+        checked::checkIterator(addressOf(vtable) != addressOf(aiGroup_5640));
         auto* directorPathObject0 = exe::Unit_DirectorPathObject0(vtable->entityPose_8);
         if (callVirtual<bool>(directorPathObject0, 3)) {
             auto* result = callVirtual<Object_17*>(directorPathObject0, 2);
@@ -272,8 +282,8 @@ void AiCautiousApproach_VisitRoutePoints(AiCommand* self, AiGroup* aiGroup, u32)
             exe::function_59CAE0(result, local, 0);
             exe::AiGroup_LeaderPoint(aiGroup);
             for (s32 i = 0; i < exe::function_59CAC0(result) - 1; ++i) {
-                const s32 value_4 = result->field_4;
-                const s32 value_42 = result->field_4;
+                checked::checkIndex<12>(result, u32(i) + 1);
+                checked::checkIndex<12>(result, i);
             }
         }
     }
@@ -288,6 +298,7 @@ void function_A12660(AiCommand* self) {
         if (ownerGroup->field_5644 != 0) {
             auto* aiGroup_5640 = ownerGroup->aiGroup_5640.get();
             auto* vtable = aiGroup_5640->vtable.get();
+            checked::checkIterator(addressOf(vtable) != addressOf(aiGroup_5640));
             auto* entityPose_8 = as<Unit>(vtable->entityPose_8.get());
             if (entityPose_8->poseIsFresh == 0) exe::EntityPose_RefreshWorld(entityPose_8, visitRoutePoints);
         }
@@ -303,6 +314,7 @@ AiGroup* AiCommand_CautiousAttack_DebugDrawStripped(AiCommand* self) {
     if (routeCounter28->field_5644 != 0) {
         auto* aiGroup_5640 = routeCounter28->aiGroup_5640.get();
         auto* vtable = aiGroup_5640->vtable.get();
+        checked::checkIterator(addressOf(vtable) != addressOf(aiGroup_5640));
         auto* entityPose_8 = vtable->entityPose_8.get();
         if (entityPose_8->worldValid == 0) routeCounter28 = exe::EntityPose_RefreshWorld(entityPose_8, routeCounter28);
     }
@@ -310,6 +322,7 @@ AiGroup* AiCommand_CautiousAttack_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup->field_5644 == 0) return routeCounter28;
     auto* aiGroup_56402 = ownerGroup->aiGroup_5640.get();
     auto* vtable2 = aiGroup_56402->vtable.get();
+    checked::checkIterator(addressOf(vtable2) != addressOf(aiGroup_56402));
     auto* entityPose_82 = as<Unit>(vtable2->entityPose_8.get());
     if (entityPose_82->poseIsFresh != 0) return aiGroup_56402;
     auto* refreshWorld = exe::EntityPose_RefreshWorld(entityPose_82, aiGroup_56402);
@@ -363,6 +376,7 @@ AiGroup* AiCommand_Retreat_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup->field_5644 != 0) {
         auto* aiGroup_5640 = ownerGroup->aiGroup_5640.get();
         auto* vtable = aiGroup_5640->vtable.get();
+        checked::checkIterator(addressOf(vtable) != addressOf(aiGroup_5640));
         auto* entityPose_8 = as<Unit>(vtable->entityPose_8.get());
         if (entityPose_8->poseIsFresh == 0) exe::EntityPose_RefreshWorld(entityPose_8, ownerGroup);
     }
@@ -372,6 +386,7 @@ AiGroup* AiCommand_Retreat_DebugDrawStripped(AiCommand* self) {
     if (ownerGroup2->field_5644 != 0) {
         auto* aiGroup_56402 = ownerGroup2->aiGroup_5640.get();
         auto* vtable2 = aiGroup_56402->vtable.get();
+        checked::checkIterator(addressOf(vtable2) != addressOf(aiGroup_56402));
         auto* entityPose_82 = vtable2->entityPose_8.get();
         if (entityPose_82->worldValid == 0) {
             auto* refreshWorld = exe::EntityPose_RefreshWorld(entityPose_82, ownerGroup2);

@@ -1,5 +1,6 @@
 // xmenu51aa70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu51aa70e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -33,6 +34,7 @@ void BriefingScreen_OnWidgetActivated(BriefingScreen* self, s32 arg1) {
     for (;;) {
         auto* child_AC = self->field_AC.get();
         if (!child_AC || value >= u32(self->field_B0 - s32(addressOf(child_AC)) >> 2)) return;
+        checked::checkIndex<4>(advance(self, 0xA8), value);
         if (arg1 == self->field_AC.get()[s32(value)]) exe::GuiListbox_SelectIndex(self->guiListbox_60, value);
         ++value;
     }
@@ -42,12 +44,16 @@ void BriefingScreen_OnWidgetActivated(BriefingScreen* self, s32 arg1) {
 s32 BriefingScreen_Exit(BriefingScreen* self) {
     const s32 value_34 = self->field_34;
     auto* object = &self->field_2C;
+    checked::checkIteratorRange(at<u32>(object, 4), value_34);
     const s32 value_4 = object->field_4;
+    checked::checkIteratorRange(value_4, at<u32>(object, 8));
     u32 local[2]{};
     exe::function_51AEB0(object, local, object, value_4, object, value_34);
     const s32 value_44 = self->field_44;
     auto* object2 = &self->field_3C;
+    checked::checkIteratorRange(at<u32>(object2, 4), value_44);
     const s32 value_42 = object2->field_4;
+    checked::checkIteratorRange(value_42, at<u32>(object2, 8));
     exe::function_51AEB0(object2, local, object2, value_42, object2, value_44);
     callVirtual(self->field_28.get(), 13, {0});
     callVirtual(self->objectivesA.get(), 13 /* SetVisible */, {0});
@@ -61,20 +67,26 @@ void BriefingScreen_OnListboxActivate(BriefingScreen* self, u32, u32) {
     const s32 selectedIndex = exe::GuiListbox_GetSelectedIndex(self->guiListbox_10);
     if (selectedIndex == self->field_48 + self->field_44) return;
     const s32 value_4C = self->field_4C;
+    checked::checkIndex<4>(advance(self, 0x24), value_4C);
     exe::SceneNode_SetVisibilityFactor(self->field_28->guiWidget_0[value_4C]->sceneNode, 0.5f, 1);
     String string{};
     exe::NativeString_Assign(&string, kText_Text);
     const s32 value_4C2 = self->field_4C;
+    checked::checkIndex<4>(advance(self, 0x24), value_4C2);
     callVirtual(exe::GuiWidget_FindChildByNameSuffix(self->field_28->guiWidget_0[value_4C2], &string), 13, {0});
     string.destroy();
     const s32 value_4C3 = self->field_4C;
+    checked::checkIndex<4>(advance(self, 0x34), value_4C3);
     exe::SceneNode_SetVisibilityFactor(self->field_38->items_0[value_4C3]->sceneNode_4C, 0.5f, 1);
     const s32 value = selectedIndex * 4;
+    checked::checkIndex<4>(advance(self, 0x24), selectedIndex);
     exe::SceneNode_SetVisibilityFactor(at<s32>(pointer<u8>(at<s32>(self->field_28, value)), 76), 1.0f, 1);
     String string2{};
     exe::NativeString_Assign(&string2, kText_Text);
+    checked::checkIndex<4>(advance(self, 0x24), selectedIndex);
     callVirtual(exe::GuiWidget_FindChildByNameSuffix(at<s32>(self->field_28, value), &string2), 13, {1});
     string2.destroy();
+    checked::checkIndex<4>(advance(self, 0x34), selectedIndex);
     exe::SceneNode_SetVisibilityFactor(at<s32>(pointer<u8>(at<s32>(self->field_38, value)), 76), 1.0f, 1);
     self->field_4C = selectedIndex;
 }

@@ -205,7 +205,7 @@ void findMeshSize(MeshParts* self) {
         const u8* vertex = callVirtual<const u8*>(stream, 4, {0, 0, 0});
         if (!vertex) continue;
         vertex += offset;
-        for (s32 left = callVirtual<s32>(stream, 8); left > 0; --left, vertex += bytes) include(size, *reinterpret_cast<const Vec3*>(vertex));
+        for (s32 corner = 0; corner < callVirtual<s32>(stream, 8); ++corner, vertex += bytes) include(size, *reinterpret_cast<const Vec3*>(vertex));
         callVirtual(stream, 5);
     }
     self->size = size;
@@ -220,7 +220,11 @@ void applyRatio(RatioItem* self, u32, u32, SceneNode* node, u32) {
     if (callVirtual<bool>(node, kIsKind, {global<u32>(::game::exe::var::scene::applyRatioValue)})) *reinterpret_cast<float*>(reinterpret_cast<u8*>(node) + 0x184) = self->value;
 }
 template <u32 TABLE> ResourceItem* constructItem(ResourceItem* self) { *self = {TABLE, 1}; return self; }
-s32 itemCount(ResourceInstance* self) { return self->bindings.size(); }
+s32 itemCount(ResourceInstance* self) {                                    // B87200: (last - first) >> 3 (a pointer difference: the shift, not a signed division), 0 without a first
+    const auto& list = self->bindings;
+    static_assert(sizeof(Binding) == 8);
+    return list.first ? static_cast<s32>(list.last.address - list.first.address) >> 3 : 0;
+}
 struct AnimatorPlace { u8 a[8]; Vec3 place; };
 void setAnimatorPlace(AnimatorPlace* self, const Vec3* place) { self->place = *place; }
 Matrix* matrixFromRows(Matrix* to, const float* row) {                    // three rows of four, lying on their side

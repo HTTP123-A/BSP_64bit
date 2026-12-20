@@ -1,5 +1,6 @@
 // xmenu67cb40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu67cb40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -249,8 +250,11 @@ void UnitLibraryScreen_ResetSelection(UnitLibraryScreen* self) {
     for (;;) {
         auto* page2 = self->page.get();
         auto* child_68 = page2->field_68.get();
+        checked::checkIterator(addressOf(page) == addressOf(page2));
         if (child_0 == child_68) break;
+        checked::checkIterator(child_0 != page->field_68.get());
         callVirtual(child_0->field_8.get(), 13, {1});
+        checked::checkIterator(child_0 != page->field_68.get());
         child_0 = child_0->field_0.get();
     }
     callVirtual(self->field_78.get(), 13, {0});
@@ -270,8 +274,11 @@ void UnitLibraryScreen_ToggleDescription(UnitLibraryScreen* self) {
     for (;;) {
         auto* page2 = self->page.get();
         auto* child_68 = page2->field_68.get();
+        checked::checkIterator(addressOf(page) == addressOf(page2));
         if (child_0 == child_68) break;
+        checked::checkIterator(child_0 != page->field_68.get());
         callVirtual(child_0->field_8.get(), 13, {0});
+        checked::checkIterator(child_0 != page->field_68.get());
         child_0 = child_0->field_0.get();
     }
     callVirtual(self->field_78.get(), 13, {1});
@@ -313,6 +320,7 @@ void UnitLibraryScreen_ReleaseModelParts(UnitLibraryScreen* self) {
     for (;;) {
         const s32 value_114 = self->field_114;
         if (value_114 == 0 || value >= u32(self->field_118 - value_114 >> 2)) break;
+        checked::checkIndex<4>(advance(self, 288), value);
         auto* child_124 = self->field_124.get();
         const s32 value2 = value * 4;
         Object_20* object = pointer<Object_20>(at<s32>(child_124, value2));
@@ -321,6 +329,7 @@ void UnitLibraryScreen_ReleaseModelParts(UnitLibraryScreen* self) {
             callVirtual(object, 1, {1});
             object2->field_0 = 0;
         }
+        checked::checkIndex<4>(advance(self, 272), value);
         Ref<Object_21>* p = pointer<Ref<Object_21>>(self->field_114 + value2);
         auto* p2 = (*p).get();
         if (p2) {
@@ -330,7 +339,9 @@ void UnitLibraryScreen_ReleaseModelParts(UnitLibraryScreen* self) {
         ++value;
     }
     auto* child_128 = self->field_128.get();
+    checked::checkIteratorRange(self->field_124.address, addressOf(child_128));
     auto* child_1242 = self->field_124.get();
+    checked::checkIteratorRange(addressOf(child_1242), self->field_128.address);
     if (child_1242 != child_128) {
         const s32 value3 = s32(self->field_128.address - addressOf(child_128)) >> 2;
         const s32 value4 = value3 * 4;
@@ -339,7 +350,9 @@ void UnitLibraryScreen_ReleaseModelParts(UnitLibraryScreen* self) {
         self->field_128.address = addressOf(object3);
     }
     const s32 value_118 = self->field_118;
+    checked::checkIteratorRange(self->field_114, value_118);
     const s32 value_1142 = self->field_114;
+    checked::checkIteratorRange(value_1142, self->field_118);
     if (value_1142 != value_118) {
         const s32 value5 = self->field_118 - value_118 >> 2;
         const s32 value6 = value5 * 4;
@@ -382,6 +395,7 @@ void UnitLibraryScreen_Register(UnitLibraryScreen* self) {
     auto* lightingOwner = exe::Scene_GetLightingOwner(self->scene);
     auto* child_1C = lightingOwner->field_1C.get();
     auto* child_1C2 = (*child_1C).get();
+    checked::checkIterator(addressOf(child_1C2) != addressOf(child_1C));
     auto* light_8 = child_1C2->light_8.get();
     const float x = std::sqrt(0.0f * 0.0f + 5.0f);
     const float x2 = !(x > 0.0f) ? 0.0f : 1.0f / x;

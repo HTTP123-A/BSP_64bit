@@ -1,5 +1,6 @@
 // xai536800m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai536800m_calls.h"
 
 namespace game::xai536800m {
@@ -15,11 +16,15 @@ Object_10* HudFormationScreen_Exit(HudFormationScreen* self) {
     local.field_0.address = addressOf(object);
     for (;;) {
         local.field_C.address = object->field_4.address;
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == local.field_C.get()) break;
+        checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
         if (child_0->field_10->observer_4) {
             auto* callbackOwner = !self ? nullptr : &self->field_64;
+            checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0, 4));
             exe::Observer_UnregisterPair(child_0->field_10->observer_4, callbackOwner);
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0, 4));
         auto* child_10 = child_0->field_10.get();
         if (child_10) callVirtual(child_10, 0, {1});
         exe::function_535110(&local);
@@ -48,7 +53,9 @@ Object_10* HudFormationScreen_Exit(HudFormationScreen* self) {
     local.field_0.address = addressOf(object2);
     for (;;) {
         local.field_C.address = object2->field_4.address;
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object2));
         if (child_03 == local.field_C.get()) break;
+        checked::checkIteratorNode(local.field_0.address, addressOf(child_03));
         auto* child_102 = child_03->field_10.get();
         if (child_102) callVirtual(child_102, 0, {1});
         exe::function_535110(&local);
@@ -78,9 +85,10 @@ Object_10* HudFormationScreen_Exit(HudFormationScreen* self) {
         if (!child_12C) break;
         clearRows = pointer<Object_10>(s32(self->field_130.address - addressOf(child_12C)) >> 2);
         if (value >= addressOf(clearRows)) break;
+        checked::checkIndex<4>(advance(self, 0x128), value);
         clearRows = self->field_12C.get();
-        Object_11* child_05 = pointer<Object_11>(clearRows->items_0[s32(value)]);
-        auto* p = &clearRows->items_0[s32(value)];
+        Object_11* child_05 = pointer<Object_11>(at<s32>(clearRows, s32(value << 2)));
+        auto* p = &at<s32>(clearRows, s32(value << 2));
         if (child_05) {
             clearRows = callVirtual<Object_10*>(child_05, 1, {1});
             *p = 0;
@@ -88,7 +96,9 @@ Object_10* HudFormationScreen_Exit(HudFormationScreen* self) {
         ++value;
     }
     auto* child_130 = self->field_130.get();
+    checked::checkIteratorRange(self->field_12C.address, addressOf(child_130));
     auto* child_12C2 = self->field_12C.get();
+    checked::checkIteratorRange(addressOf(child_12C2), self->field_130.address);
     if (child_12C2 == child_130) return clearRows;
     Object_10* s = pointer<Object_10>(s32(self->field_130.address - addressOf(child_130)) >> 2);
     const s32 value2 = s32(addressOf(s)) * 4;
@@ -118,9 +128,12 @@ void HudFormationScreen_Destruct(HudFormationScreen* self) {
     auto* object = &self->field_1A0;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIterator(child_0 != object->field_4.get());
         auto* child_8 = child_0->field_8.get();
         letGo(child_8);
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
     auto* child_42 = object->field_4.get();

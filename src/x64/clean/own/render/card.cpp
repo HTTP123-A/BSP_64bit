@@ -294,10 +294,21 @@ CardObject askCard(Device* self, int slot) {
 }
 constexpr int kGetRenderTarget = 38, kGetDepthStencil = 40;
 template <int SLOT> void takeScreen(Device* self, Counted<CardSurface>& out) {
+    // B238F8, B23906, B2392C, B239E2: the card and the surface are each held by a pointer of their own for a moment (AddRef, Release)
+    constexpr int kAddRef = 1, kRelease = 2;
+    const auto touch = [](CardObject object) { if (object) { tell(object, kAddRef); tell(object, kRelease); } };
+    touch(self->card);
     CardObject made = askCard(self, SLOT);
+    if constexpr (SLOT == kGetRenderTarget) {                              // B23930, B2394F: only this one is held and asked for its description (the answer is not used)
+        constexpr int kDescription = 12;
+        u32 description[8]{};
+        touch(made);
+        tell(made, kDescription, description);
+    }
     auto* surface = static_cast<CardSurface*>(constructSurface(made, 0, 0));
     out.set(surface);
     if (surface && --surface->users == 0) callVirtual(surface, 0);
+    if constexpr (SLOT == kGetRenderTarget) touch(made); else if (made) { tell(made, kRelease); touch(made); return; }                           // B23AC7: let go before the last look (the surface holds it)
     letGoOfCard(made);
 }
 void takeScreens(Device* self) {

@@ -1,5 +1,6 @@
 // xscript889940e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript889940e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -143,7 +144,9 @@ void variant_map_walk(Object_7* self) {
     missionLuaVariant.field_0.address = addressOf(self);
     for (;;) {
         auto* child_4 = self->field_4.get();
+        checked::checkIteratorOwner(missionLuaVariant.field_0.address, addressOf(self));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(missionLuaVariant.field_0.address, addressOf(child_0));
         exe::variant_walk(&child_0->field_1C);
         exe::MissionLuaVariant_AdvancePair(&missionLuaVariant);
         child_0 = missionLuaVariant.field_4.get();

@@ -1,5 +1,6 @@
 // xeffectsbc0350e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffectsbc0350e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -82,6 +83,7 @@ LightningStorm* LightningStorm_Construct(LightningStorm* self, Object_5* math) {
         advance(&string, 16)->destroy();
         auto* result2 = callVirtual<Object_10*>(defaultFactory, 2, {0, 1.0f});
         at<s32>(object, -28) = addressOf(result2);
+        checked::checkIndex<4>(advance(result2, 0x10), 0);
         auto* node = (*result2->field_14.get()).get();
         object->node_0.address = addressOf(node);
         exe::Node_PropagateRootRegistration(node, math, math->field_A4);

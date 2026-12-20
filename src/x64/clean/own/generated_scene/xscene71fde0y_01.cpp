@@ -1,5 +1,6 @@
 // xscene71fde0y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene71fde0y_calls.h"
 
 namespace game::xscene71fde0y {
@@ -31,7 +32,9 @@ void DirectorPathObject_AddPoint(DirectorPathObject* self, Object_3* object, s32
     }
     else {
         const s32 value_8 = point3Vector->field_8;
+        ::game::checked::checkIteratorRange(point3Vector->field_4, value_8);
         const s32 value_42 = point3Vector->field_4;
+        ::game::checked::checkIteratorRange(value_42, point3Vector->field_8);
         exe::STL_CheckedVector12_Erase(point3Vector, &place, point3Vector, value_42, point3Vector, value_8);
     }
     const s32 value_43 = point3Vector->field_4;

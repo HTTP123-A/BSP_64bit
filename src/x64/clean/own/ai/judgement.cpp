@@ -71,10 +71,19 @@ static float dangerAtPointer(const Vec3* place, s32 side) { return dangerAt(*pla
 float netDangerAt(const Vec3& place, s32 side) { return dangerAt(place, side) - dangerAt(place, side == 0 ? 1 : 0); }
 
 // How much a unit counts in the fight for a headquarters: nothing until it is inside the circle. The game also means to count units on their way, less the longer
-// they need (Capture_ArriveToRangeTime), but asks for a top speed BELOW 0.1 there, so the number never had an effect. Left out, because the battles are tuned without it.
+// they need (Capture_ArriveToRangeTime), but asks for a top speed BELOW 0.1 there, so the number never had an effect. Here as in the exe (JUDGE1219).
 float arrivalValue(const Unit* unit, const Headquarters* goal) {
-    const float weight = captureWeight(unit);
-    return mapDistance(positionOf(unit), positionOf(goal)) <= static_cast<float>(goal->captureRadius) ? weight : 0.0f;
+    constexpr double kHardlyMoves = 0.1f;
+    const float weight = captureWeight(unit), radius = static_cast<float>(goal->captureRadius);
+    const float far = mapDistance(positionOf(unit), positionOf(goal));
+    if (!(far > radius)) return weight;
+    float speed = 0.0f;
+    if (isKind(unit, kShip)) speed = static_cast<const Ship*>(unit)->type->topSpeed;
+    else if (isKind(unit, kSquadron)) speed = static_cast<const Squadron*>(unit)->type->cruiseSpeed;
+    if (speed > kHardlyMoves) return 0.0f;
+    const float seconds = (far - radius) / speed;
+    const float tuned = tuning().captureArriveTime, longest = 1.0f > tuned ? 1.0f : tuned;
+    return seconds >= longest ? 0.0f : weight * (1.0f - seconds / longest);
 }
 
 // ---- sending units
@@ -119,7 +128,7 @@ static float effectGain(const Unit* unit, s32 effect, float gain) {
     case kTwiceAsGood: return gain * 2.0f;
     case kRepairs: return health(unit) > 0.9999f ? 0.0f : gain;
     case kHeals: return (1.0f - health(unit)) * gain;
-    case kTorpedoA: case kTorpedoB: return isShip(unit) && isTorpedoProof(static_cast<const Ship*>(unit)) ? 0.0f : gain;
+    case kTorpedoA: case kTorpedoB: return isShip(unit) && isTorpedoProof(static_cast<const Ship*>(unit)) ? 0.0f : gain;   // guard: A04768 reads a field of ships from any unit
     case kLessIsBetter: return -gain;
     case kShipStores: return isShip(unit) && static_cast<const Ship*>(unit)->type->repairGoods > 0.0f ? gain : 0.0f;
     case kForHeadquarters: return isKind(unit, kHeadquarters) ? gain : 0.0f;

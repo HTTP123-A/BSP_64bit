@@ -1,5 +1,6 @@
 // xscene7b23c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7b23c0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -27,7 +28,9 @@ Object_1* function_7B23C0(Object_1* self, Object_2* object) {
     self->field_8 = allocate2;
     self->field_C = allocate2 + s32(value * 12);
     const s32 value_8 = object->field_8;
+    ::game::checked::checkIteratorRange(object->field_4, value_8);
     const u32 value_42 = object->field_4;
+    ::game::checked::checkIteratorRange(value_42, object->field_8);
     const s32 value3 = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_7B1560(value_42, value_8, self->field_4, self, value3, value3);
     return self;
@@ -43,8 +46,10 @@ void Point3PtrArray_InsertAt(Point3PtrArray* self, s32 arg1, Vec3* to) {
     result->y = to->y;
     result->z = to->z;
     const s32 value_4 = object->field_4;
+    ::game::checked::checkIteratorRange(value_4, at<u32>(object, 8));
     local.field_8 = value_4;
-    const s32 value = value_4 + arg1 * 4;
+    const s32 value = s32(u32(value_4) + u32(arg1) * 4);
+    ::game::checked::checkIteratorPoint(object, value);
     exe::function_7B26F0(object, &local.field_4, object, value, &local);
 }
 
@@ -68,11 +73,10 @@ MSVC* function_7B2B10(OwnedPointsPathSource* self) {
 
 // 7B2B20
 Vec3* function_7B2B20(OwnedPointsPathSource* self, Vec3* to, s32 arg2) {
-    auto* child_C = self->field_C.get();
+    ::game::checked::checkIndex<12>(advance(self, 8), arg2);
     auto* child_C2 = self->field_C.get();
-    const s32 value = arg2 * 3;
-    auto* p = as<Vec3>(child_C2 + value);
-    to->x = at<float>(child_C2, value * 4);
+    auto* p = as<Vec3>(advance(child_C2, s32(u32(arg2) * 12)));
+    to->x = p->x;
     to->y = p->y;
     to->z = p->z;
     return to;
@@ -87,11 +91,10 @@ Vec3* Point3Vector_LastPoint(OwnedPointsPathSource* self, Vec3* to) {
         child_C = object;
     }
     void* p = as<void>(advance(child_C, -1));
-    auto* child_C2 = self->field_C.get();
+    ::game::checked::checkIndex<12>(advance(self, 8), addressOf(p));
     auto* child_C3 = self->field_C.get();
-    const s32 value = s32(addressOf(p)) * 3;
-    auto* p2 = as<Vec3>(child_C3 + value);
-    to->x = at<float>(child_C3, value * 4);
+    auto* p2 = as<Vec3>(advance(child_C3, s32(u32(addressOf(p)) * 12)));
+    to->x = p2->x;
     to->y = p2->y;
     to->z = p2->z;
     return to;
@@ -110,9 +113,9 @@ Object_9* OwnedPointsPathSource_Save(OwnedPointsPathSource* self, Object_10* arc
             child_C = object;
         }
         if (value >= s32(addressOf(child_C))) return child_C;
-        auto* child_C2 = self->field_C.get();
+        ::game::checked::checkIndex<12>(advance(self, 8), value);
         auto* child_C3 = self->field_C.get();
-        auto* p = as<Vec3>(&child_C3->items_0[value2]);
+        auto* p = as<Vec3>(advance(child_C3, value2));
         place.x = at<float>(child_C3, value2);
         place.y = p->y;
         place.z = p->z;
@@ -239,8 +242,8 @@ void ScenePath_LoadSourceHolder(Path* self, Object_13* object) {
                 if (value_114 == 0) break;
                 const u32 value3 = (pointer<ScenePropertyBag>(bitsOf(x_8))->field_118 - value_114) / 12;
                 if (value >= value3) break;
-                const s32 value_1142 = pointer<ScenePropertyBag>(bitsOf(x_8))->field_114;
-                callVirtual(self, 2, {pointer<ScenePropertyBag>(bitsOf(x_8))->field_114 + value2});
+                ::game::checked::checkIndex<12>(pointer<void>(bitsOf(x_8) + 0x110), value);
+                callVirtual(self, 2, {s32(u32(pointer<ScenePropertyBag>(bitsOf(x_8))->field_114) + u32(value2))});
                 ++value;
                 value2 += 12;
             }

@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h7d3e60_calls.h"
 
 namespace game::h7d3e60 {
@@ -46,7 +47,7 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
         if (child_48) {
             const s32 value3 = (lastNamedPointGroup->field_4C - s32(addressOf(child_48))) / 12;
             if (value3 > 2) {
-                auto* matrix = &self->items_27C[s32(bitsOf(self->items_27C[10].row))];
+                auto* matrix = advance(&self->items_27C[0], s32(bitsOf(self->items_27C[10].row) << 6));
                 matrix->row = 1.0f;
                 matrix->field_4 = 0.0f;
                 matrix->field_8 = 0.0f;
@@ -63,25 +64,26 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
                 matrix->field_34 = 0.0f;
                 matrix->field_38 = 0.0f;
                 matrix->one = 1.0f;
-                auto* child_482 = lastNamedPointGroup->field_48.get();
+                checked::checkIndex<12>(advance(lastNamedPointGroup, 68), 0);
                 auto* child_483 = lastNamedPointGroup->field_48.get();
                 const float x_4 = child_483->field_4;
                 const float x_8 = child_483->field_8;
-                auto* p = as<Vec3>(&self->items_27C[s32(bitsOf(self->items_27C[10].row))].place);
+                auto* p = as<Vec3>(&advance(&self->items_27C[0], s32(bitsOf(self->items_27C[10].row) << 6))->place);
                 p->x = child_483->field_0;
                 p->y = x_4;
                 p->z = x_8;
-                auto* child_484 = lastNamedPointGroup->field_48.get();
+                checked::checkIndex<12>(advance(lastNamedPointGroup, 68), 0);
                 auto* child_485 = lastNamedPointGroup->field_48.get();
                 characterString.field_C4 = child_485->field_0;
                 characterString.field_C8 = child_485->field_4;
                 characterString.field_CC = child_485->field_8;
+                checked::checkIndex<12>(advance(lastNamedPointGroup, 68), 2);
                 auto* child_486 = lastNamedPointGroup->field_48.get();
                 const s32 row = bitsOf(self->items_27C[10].row);
                 characterString.field_44 = child_486->field_18.x;
                 auto* p2 = &child_486->field_18;
                 characterString.field_48 = p2->y;
-                auto* p3 = as<Vec3>(&self->items_27C[row].forward);
+                auto* p3 = as<Vec3>(&advance(&self->items_27C[0], s32(u32(row) << 6))->forward);
                 characterString.field_4C = p2->z;
                 characterString.field_D0 = characterString.field_44 - characterString.field_C4;
                 characterString.field_D4 = characterString.field_48 - characterString.field_C8;
@@ -89,24 +91,26 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
                 p3->x = characterString.field_D0;
                 p3->y = characterString.field_D4;
                 p3->z = characterString.field_D8;
-                auto* child_487 = lastNamedPointGroup->field_48.get();
+                checked::checkIndex<12>(advance(lastNamedPointGroup, 68), 0);
                 auto* child_488 = lastNamedPointGroup->field_48.get();
                 characterString.field_60 = child_488->field_0;
                 characterString.field_64 = child_488->field_4;
                 characterString.field_68 = child_488->field_8;
+                checked::checkIndex<12>(advance(lastNamedPointGroup, 68), 1);
                 auto* child_489 = lastNamedPointGroup->field_48.get();
                 auto* p4 = &child_489->field_C;
                 characterString.field_DC = child_489->field_C.x;
                 characterString.field_E0 = p4->y;
-                auto* child_4810 = lastNamedPointGroup->field_48.get();
                 characterString.field_E4 = p4->z;
                 characterString.field_24 = characterString.field_DC - characterString.field_60;
                 characterString.field_28 = characterString.field_E0 - characterString.field_64;
                 characterString.field_2C = characterString.field_E4 - characterString.field_68;
+                checked::checkIndex<12>(advance(lastNamedPointGroup, 68), 0);
                 auto* child_4811 = lastNamedPointGroup->field_48.get();
                 characterString.field_38 = child_4811->field_0;
                 characterString.field_3C = child_4811->field_4;
                 characterString.field_40 = child_4811->field_8;
+                checked::checkIndex<12>(advance(lastNamedPointGroup, 68), 2);
                 auto* child_4812 = lastNamedPointGroup->field_48.get();
                 auto* p5 = &child_4812->field_18;
                 characterString.field_54 = child_4812->field_18.x;
@@ -118,11 +122,11 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
                 auto* cross2 = exe::Vector3f_Cross(&characterString.field_B8, &characterString.field_6C, &characterString.field_24);
                 const float y = cross2->y;
                 const float z = cross2->z;
-                auto* p6 = as<Vec3>(&self->items_27C[s32(bitsOf(self->items_27C[10].row))].up);
+                auto* p6 = as<Vec3>(&advance(&self->items_27C[0], s32(bitsOf(self->items_27C[10].row) << 6))->up);
                 p6->x = cross2->x;
                 p6->y = y;
                 p6->z = z;
-                exe::Matrix_OrthonormalizeBasisRows(&self->items_27C[s32(bitsOf(self->items_27C[10].row))]);
+                exe::Matrix_OrthonormalizeBasisRows(advance(&self->items_27C[0], s32(bitsOf(self->items_27C[10].row) << 6)));
             }
         }
         ++value;
@@ -143,7 +147,7 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
             characterString.field_18 = 15u;
             characterString.field_14 = 0;
             characterString.field_4 = 0;
-            auto* child_4813 = lastNamedPointGroup2->field_48.get();
+            checked::checkIndex<12>(advance(lastNamedPointGroup2, 68), 0);
             auto* child_4814 = lastNamedPointGroup2->field_48.get();
             const float x_42 = child_4814->field_4;
             const float x_82 = child_4814->field_8;
@@ -216,7 +220,7 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
         characterString.field_4 = 0;
         exe::CharacterString_AssignCounted(&characterString, kText_enginefire, 10);
         auto* lastNamedPointGroup3 = exe::GameResource_FindLastNamedPointGroup(part<s32>(self->items_0, 80), &characterString, i);
-        auto* child_4815 = lastNamedPointGroup3->field_48.get();
+        checked::checkIndex<12>(advance(lastNamedPointGroup3, 68), 0);
         auto* child_4816 = lastNamedPointGroup3->field_48.get();
         characterString.field_24 = child_4816->field_0;
         characterString.field_28 = child_4816->field_4;
@@ -239,11 +243,12 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
         characterString.field_18 = 15u;
         characterString.field_14 = 0;
         characterString.field_4 = 0;
-        auto* child_4817 = lastNamedPointGroup4->field_48.get();
+        checked::checkIndex<12>(advance(lastNamedPointGroup4, 68), 0);
         auto* child_4818 = lastNamedPointGroup4->field_48.get();
         characterString.field_38 = child_4818->field_0;
         characterString.field_3C = child_4818->field_4;
         characterString.field_40 = child_4818->field_8;
+        checked::checkIndexShift<4>(advance(self, 0x550), value6);
         const s32 value_1C = bitsOf(characterString.field_1C);
         Vec3* p7 = pointer<Vec3>(value_1C + self->field_554 + 4);
         p7->x = characterString.field_38;
@@ -286,18 +291,19 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
         characterString.field_78.field_34 = 0.0f;
         characterString.field_78.field_38 = 0.0f;
         characterString.field_78.one = 1.0f;
-        auto* child_4819 = lastNamedPointGroup5->field_48.get();
+        checked::checkIndex<12>(advance(lastNamedPointGroup5, 68), 0);
         auto* child_4820 = lastNamedPointGroup5->field_48.get();
         const float x_45 = child_4820->field_4;
         const float x_84 = child_4820->field_8;
         characterString.field_78.place = child_4820->field_0;
         characterString.field_78.field_34 = x_45;
         characterString.field_78.field_38 = x_84;
-        auto* child_4821 = lastNamedPointGroup5->field_48.get();
+        checked::checkIndex<12>(advance(lastNamedPointGroup5, 68), 0);
         auto* child_4822 = lastNamedPointGroup5->field_48.get();
         characterString.field_54 = child_4822->field_0;
         characterString.field_58 = child_4822->field_4;
         characterString.field_5C = child_4822->field_8;
+        checked::checkIndex<12>(advance(lastNamedPointGroup5, 68), 2);
         auto* child_4823 = lastNamedPointGroup5->field_48.get();
         auto* p8 = &child_4823->field_18;
         characterString.field_38 = child_4823->field_18.x;
@@ -309,24 +315,26 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
         characterString.field_78.forward = characterString.field_60;
         characterString.field_78.field_24 = characterString.field_64;
         characterString.field_78.field_28 = characterString.field_68;
-        auto* child_4824 = lastNamedPointGroup5->field_48.get();
+        checked::checkIndex<12>(advance(lastNamedPointGroup5, 68), 0);
         auto* child_4825 = lastNamedPointGroup5->field_48.get();
         characterString.field_D0 = child_4825->field_0;
         characterString.field_D4 = child_4825->field_4;
         characterString.field_D8 = child_4825->field_8;
+        checked::checkIndex<12>(advance(lastNamedPointGroup5, 68), 1);
         auto* child_4826 = lastNamedPointGroup5->field_48.get();
         auto* p9 = &child_4826->field_C;
         characterString.field_DC = child_4826->field_C.x;
         characterString.field_E0 = p9->y;
-        auto* child_4827 = lastNamedPointGroup5->field_48.get();
         characterString.field_E4 = p9->z;
         characterString.field_B8.field_0 = characterString.field_DC - characterString.field_D0;
         characterString.field_BC = characterString.field_E0 - characterString.field_D4;
         characterString.field_C0 = characterString.field_E4 - characterString.field_D8;
+        checked::checkIndex<12>(advance(lastNamedPointGroup5, 68), 0);
         auto* child_4828 = lastNamedPointGroup5->field_48.get();
         characterString.field_44 = child_4828->field_0;
         characterString.field_48 = child_4828->field_4;
         characterString.field_4C = child_4828->field_8;
+        checked::checkIndex<12>(advance(lastNamedPointGroup5, 68), 2);
         auto* child_4829 = lastNamedPointGroup5->field_48.get();
         auto* p10 = &child_4829->field_18;
         characterString.field_C4 = child_4829->field_18.x;
@@ -391,18 +399,19 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
             characterString.field_78.field_34 = 0.0f;
             characterString.field_78.field_38 = 0.0f;
             characterString.field_78.one = 1.0f;
-            auto* child_4830 = lastNamedPointGroup6->field_48.get();
+            checked::checkIndex<12>(advance(lastNamedPointGroup6, 68), 0);
             auto* child_4831 = lastNamedPointGroup6->field_48.get();
             const float x_46 = child_4831->field_4;
             const float x_85 = child_4831->field_8;
             characterString.field_78.place = child_4831->field_0;
             characterString.field_78.field_34 = x_46;
             characterString.field_78.field_38 = x_85;
-            auto* child_4832 = lastNamedPointGroup6->field_48.get();
+            checked::checkIndex<12>(advance(lastNamedPointGroup6, 68), 0);
             auto* child_4833 = lastNamedPointGroup6->field_48.get();
             characterString.field_6C = child_4833->field_0;
             characterString.field_70 = child_4833->field_4;
             characterString.field_74 = child_4833->field_8;
+            checked::checkIndex<12>(advance(lastNamedPointGroup6, 68), 2);
             auto* child_4834 = lastNamedPointGroup6->field_48.get();
             auto* p11 = &child_4834->field_18;
             characterString.field_24 = child_4834->field_18.x;
@@ -413,24 +422,26 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
             characterString.field_78.forward = characterString.field_24 - characterString.field_6C;
             characterString.field_78.field_24 = characterString.field_20;
             characterString.field_78.field_28 = characterString.field_34;
-            auto* child_4835 = lastNamedPointGroup6->field_48.get();
+            checked::checkIndex<12>(advance(lastNamedPointGroup6, 68), 0);
             auto* child_4836 = lastNamedPointGroup6->field_48.get();
             characterString.field_38 = child_4836->field_0;
             characterString.field_3C = child_4836->field_4;
             characterString.field_40 = child_4836->field_8;
+            checked::checkIndex<12>(advance(lastNamedPointGroup6, 68), 1);
             auto* child_4837 = lastNamedPointGroup6->field_48.get();
             auto* p12 = &child_4837->field_C;
             characterString.field_B8.field_0 = child_4837->field_C.x;
             characterString.field_BC = p12->y;
-            auto* child_4838 = lastNamedPointGroup6->field_48.get();
             characterString.field_C0 = p12->z;
             const float x9 = characterString.field_B8.field_0 - characterString.field_38;
             characterString.field_50 = characterString.field_BC - characterString.field_3C;
             characterString.field_20 = characterString.field_C0 - characterString.field_40;
+            checked::checkIndex<12>(advance(lastNamedPointGroup6, 68), 0);
             auto* child_4839 = lastNamedPointGroup6->field_48.get();
             characterString.field_60 = child_4839->field_0;
             characterString.field_64 = child_4839->field_4;
             characterString.field_68 = child_4839->field_8;
+            checked::checkIndex<12>(advance(lastNamedPointGroup6, 68), 2);
             auto* child_4840 = lastNamedPointGroup6->field_48.get();
             auto* p13 = &child_4840->field_18;
             characterString.field_54 = child_4840->field_18.x;
@@ -495,7 +506,7 @@ void PlaneClass_BindModelData_Provisional(PlaneClassBase* self) {
                 characterString.field_24 = floatOf(value_5A4);
                 hold(pointer<void>(value_5A4));
             }
-            auto* child_4841 = lastNamedPointGroup7->field_48.get();
+            checked::checkIndex<12>(advance(lastNamedPointGroup7, 68), 0);
             auto* child_4842 = lastNamedPointGroup7->field_48.get();
             const float x_47 = child_4842->field_4;
             const float x_86 = child_4842->field_8;

@@ -1,5 +1,6 @@
 // xeffects7caad0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects7caad0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -10,6 +11,7 @@ void Plane_SpawnDebrisParts(Plane* self, Transform* transform, u32) {
     auto* child_360 = self->field_360.get();
     auto* object = !child_360 ? nullptr : child_360->field_160.get();
     auto* child_4 = object->field_4C.field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), object->field_4C.field_8.address);
     const s32 value = addressOf(&object->field_4C);
     struct { Object_4 part; u8 rest[4]; } local_{};
     Object_4& local = local_.part;
@@ -18,14 +20,17 @@ void Plane_SpawnDebrisParts(Plane* self, Transform* transform, u32) {
         auto* visualClassField160 = exe::Entity_GetVisualClassField160(self);
         auto* child_8 = visualClassField160->field_4C.field_8.get();
         const s32 value2 = addressOf(&visualClassField160->field_4C);
+        checked::checkIteratorRange(visualClassField160->field_4C.field_4.address, addressOf(child_8));
         s32 value_0 = local.field_0;
-        if (value_0 == 0 || value_0 != value2) value_0 = local.field_0;
+        checked::checkIteratorOwner(value_0, value2);
         if (child_4 == child_8) return;
-        if (value_0 == 0) value_0 = local.field_0;
-        if (child_4 >= pointer<Object_7>(value_0)->field_8.get()) value_0 = local.field_0;
+        checked::checkIterator(value_0 != 0);
+        checked::checkIterator(addressOf(child_4) < at<u32>(pointer<u8>(value_0), 8));
         if (child_4->transform_4.get() == transform) break;
+        checked::checkIterator(addressOf(child_4) < at<u32>(pointer<u8>(value_0), 8));
         child_4 = advance(child_4, 8);
     }
+    checked::checkIterator(addressOf(child_4) < at<u32>(pointer<u8>(local.field_0), 8));
     const s32 value_02 = child_4->field_0;
     if (value_02 == 0) return;
     local.field_10 = 0.0f;

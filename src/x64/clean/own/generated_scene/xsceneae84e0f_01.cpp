@@ -14,6 +14,8 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
     String& string6 = string6_.part;
     at<s32>(&string6, 176) = addressOf(object);
     const s32 value_4 = object->field_4;
+    // the exe's checked iterators (_invalid_parameter_noinfo, 00BF6713; the game ends) before it empties the vector: first <= last (AE8517 / AE8524)
+    if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     exe::function_AE7EB0(object, advance(&string6, 124), object, value_4, object, value_8);
     at<s32>(&string6, 44) = 0;
     at<s32>(&string6, 48) = 0;
@@ -216,7 +218,7 @@ void FoliageSystem_ParseTypeTable(FoliageSystem* self) {
             exe::LuaObject_Destruct(advance(&string6, 60), returnBlock2);
             FoliageTypeRecord* foliageTypeRecord3 = pointer<FoliageTypeRecord>(at<s32>(&string6, 32));
             FoliageTypeRecord* foliageTypeRecord4 = pointer<FoliageTypeRecord>(at<s32>(&string6, 28));
-            if (foliageTypeRecord4 > foliageTypeRecord3) foliageTypeRecord4 = pointer<FoliageTypeRecord>(at<s32>(&string6, 28));
+            if (foliageTypeRecord4 > foliageTypeRecord3) call(::game::exe::fn::crt::invalidParameter, 0);   // AE8807 / AE881A: first <= last, as above
             exe::function_AE6FB0(advance(&string6, 24), local, advance(&string6, 24), foliageTypeRecord4, advance(&string6, 24), foliageTypeRecord3);
             s32 value11 = 1;
             for (;;) {

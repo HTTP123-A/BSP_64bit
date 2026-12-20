@@ -1,5 +1,6 @@
 // xai411940e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai411940e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -21,7 +22,9 @@ void BotStateVector_Reserve(BotStateVector* self, BotStatePairs* botStatePairs) 
     if (value >= addressOf(botStatePairs)) return;
     auto* allocate2 = exe::BotStatePairs_Allocate(botStatePairs);
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->botStatePairs_4.address, value_8);
     auto* botStatePairs_42 = self->botStatePairs_4.get();
+    checked::checkIteratorRange(addressOf(botStatePairs_42), self->field_8);
     exe::BotStatePairs_CopyForward(botStatePairs_42, value_8, allocate2, self, botStatePairs, addressOf(botStatePairs_42) & 0xFFFFFF00u);
     auto* botStatePairs_43 = self->botStatePairs_4.get();
     const s32 value2 = botStatePairs_43 ? self->field_8 - s32(addressOf(botStatePairs_43)) >> 3 : 0;

@@ -69,7 +69,13 @@ namespace {
 using Languages = game::Array<Language>;
 Language* constructLanguage(Language* to, const Language* from) { game::Element<Language>::copy(*to, *from); return to; }
 void reserveLanguages(Languages* list, s32 count) { list->reserve(count); }
-void appendLanguage(Languages* list, const Language* language) { list->append(*language); }
+// 8D6AF0: a full list grows to twice its room (8D59C0), then the new place (a 32-bit address; null is skipped) is made from language, which is
+// read where it was given even when it lay in the old block (no test for an element of the list itself)
+void appendLanguage(Languages* list, const Language* language) {
+    if (list->count == list->capacity) list->reserve(static_cast<s32>(2u * static_cast<u32>(list->capacity)));
+    if (Language* const to = list->place(list->count)) game::Element<Language>::copy(*to, *language);
+    ++list->count;
+}
 
 x32::Rep rows[] = {
     {0x8D7BC0, "mission_languages", "findLanguages", GAME_CDECL(findLanguages)},

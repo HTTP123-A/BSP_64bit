@@ -1,5 +1,6 @@
 // xscene4969d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4969d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -15,9 +16,11 @@ Object_2* ListGroup_ReleaseMember(PathRuntime* self, Object_4* object) {
     while (self->field_80 != 0) {
         auto* child_4 = self->field_78.field_4.get();
         auto* child_0 = child_4->field_0.get();
+        ::game::checked::checkIterator(child_0 != child_4);
         if (child_0->field_8 >= self->field_88) break;
         auto* child_42 = self->field_78.field_4.get();
         auto* child_02 = child_42->field_0.get();
+        ::game::checked::checkIterator(child_02 != child_42);
         if (child_02 != self->field_78.field_4.get()) {
             child_02->field_4->field_0.address = child_02->field_0.address;
             child_02->field_0->field_4.address = child_02->field_4.address;
@@ -36,25 +39,35 @@ Object_2* ListGroup_ReleaseMember(PathRuntime* self, Object_4* object) {
     auto* child_43 = child_10;
     for (;;) {
         local.field_1C.address = child_43->field_4.address;
+        ::game::checked::checkIteratorOwner(addressOf(child_10), addressOf(child_43));
         if (child_04 == local.field_1C.get()) return child_43;
         local.field_24.address = length_error_std->field_4.address;
-        if (child_03 != local.field_24.get() && child_03->field_8 == local.field_0) {
+        ::game::checked::checkIterator(addressOf(length_error_std) == addressOf(length_error_std));
+        if (child_03 != local.field_24.get() &&
+            (::game::checked::checkIterator(child_03 != length_error_std->field_4.get()), child_03->field_8 == local.field_0)) {
+            ::game::checked::checkIterator(child_03 != length_error_std->field_4.get());
             child_03 = child_03->field_0.get();
             ++local.field_0;
             child_43 = local.field_4.get();
         }
-        else if (child_04->field_8.get() == object) {
+        else if ((::game::checked::checkIteratorNode(addressOf(child_10), addressOf(child_04)), child_04->field_8.get() == object)) {
             auto* child_44 = child_03->field_4.get();
             local.field_2C.address = addressOf(child_03);
             auto* result = exe::function_4857F0(child_03, child_44, &local);
             exe::function_48FC80(length_error_std, 1);
             child_03->field_4.address = addressOf(result);
             (*result->field_4.get()).address = addressOf(result);
+            ::game::checked::checkIterator(child_03->field_4.address != length_error_std->field_4.address);
             auto* child_45 = length_error_std->field_4.get();
-            if (child_03 != child_45) child_03 = child_03->field_0.get();
+            ::game::checked::checkIterator(addressOf(length_error_std) == addressOf(length_error_std));
+            if (child_03 != child_45) {
+                ::game::checked::checkIterator(child_03 != length_error_std->field_4.get());
+                child_03 = child_03->field_0.get();
+            }
             auto* child_8 = local.field_8.get();
             local.field_10.address = addressOf(child_8);
             local.field_14.address = addressOf(child_04);
+            ::game::checked::checkIterator(child_04 != child_8->field_4.get());
             auto* child_05 = child_04->field_0.get();
             if (child_04 != local.field_4->field_4.get()) {
                 (*child_04->field_4.get()).address = addressOf(child_05);
@@ -70,6 +83,7 @@ Object_2* ListGroup_ReleaseMember(PathRuntime* self, Object_4* object) {
             child_04 = child_05;
         }
         else {
+            ::game::checked::checkIterator(child_04 != child_10->field_4.get());
             child_04 = child_04->field_0.get();
             ++local.field_0;
             child_43 = local.field_4.get();
@@ -139,6 +153,7 @@ void* function_499320(Object_17* self, u32* recordKey) {
         self = insertHint->field_0.get();
         child_4 = insertHint->field_4.get();
     }
+    ::game::checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 

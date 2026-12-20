@@ -1,5 +1,6 @@
 // xmenu622870e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu622870e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -125,6 +126,7 @@ void function_6255E0(RewardsScoreRow* rewardsScoreRow, RewardsScoreRow* rewardsS
 
 // 625980
 Object_9* function_625980(Object_8* self, Object_9* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* rewardsScoreRow = exe::STL_Copy_RewardsScoreRow(arg5, self->rewardsScoreRow_8, arg3);
         auto* rewardsScoreRow_8 = self->rewardsScoreRow_8.get();

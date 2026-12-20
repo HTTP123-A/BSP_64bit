@@ -33,8 +33,11 @@ void GamePayloadLists_ClearActualStorage(GamePayloadLists* self) {
         auto* child_05 = object->field_0->field_0.get();
         for (;;) {
             child_04 = object->field_0.get();
+            if (addressOf(object) - 4u != addressOf(object) - 4u) call(::game::exe::fn::crt::invalidParameter, 0);
             if (child_05 == child_04) break;
+            if (child_05 == object->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
             exe::free(child_05->field_8);
+            if (child_05 == object->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
             child_05 = child_05->field_0.get();
         }
         auto* child_0 = object->field_0.get();
@@ -86,6 +89,7 @@ s32 STL_BitVectorMap_Index_N2C(Object_28* self, s32 arg1) {
     u32 local[2]{};
     Object_29 local2{};
     Object_30 local3{};
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     if (n2CB == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, n2CB + 12)) {
         local2.field_0 = 0;
         local2.field_8 = 0;
@@ -113,6 +117,8 @@ s32 STL_BitVectorMap_Index_N2C(Object_28* self, s32 arg1) {
         local2.field_C = 0;
         local2.field_10 = 0;
     }
+    if (!addressOf(self)) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (n2CB == at<u32>(u32(addressOf(self)), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return n2CB + 20;
 }
 
@@ -467,6 +473,7 @@ Object_7* STL_robot_registry_find(Object_6* self, Object_7* object, void* to) {
     const s32 bound = exe::STL_robot_registry_lower_bound(self, to);
     Object_8 local{};
     local.field_4 = bound;
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_8 local2{};
@@ -487,6 +494,8 @@ Object_7* STL_robot_registry_find(Object_6* self, Object_7* object, void* to) {
 
 // 96C220
 Object_24* function_96C220(Object_23* self, Object_24* object, s32 arg2, Object_25* object2) {
+    if (!arg2) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(object2) == at<u32>(u32(arg2), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);
@@ -532,8 +541,10 @@ Object_34* function_A9AF90(Object_33* self, Object_34* object, u32) {
     auto* child_4 = self->field_4.get();
     object->field_0 = value_0;
     object->field_4.address = addressOf(child_4);
+    if (value_0 == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_42 = self->field_4->field_4.get();
     self->field_4.address = addressOf(child_42);
+    if (addressOf(child_42) == at<u32>(u32(self->field_0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return object;
 }
 
@@ -542,6 +553,7 @@ Object_2* ResourceParserMap_Find(ResourceParserMap* self, Object_2* object, s32 
     const s32 lowerBound = exe::ResourceParserMap_LowerBound(self, arg2);
     Object_3 local{};
     local.field_4 = lowerBound;
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
     local.resourceParserMap_0.address = addressOf(self);
     Object_3 local2{};

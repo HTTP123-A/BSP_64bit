@@ -1,5 +1,6 @@
 // xmenu68ab30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu68ab30e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -347,13 +348,15 @@ void InGameInterface_Destruct(InGameInterface* self) {
     exe::function_686C20(advance(&string, 12), &string);
     Object_17* object = pointer<Object_17>(at<s32>(&string, 16));
     Object_17* object2 = pointer<Object_17>(at<s32>(&string, 20));
-    if (object > object2) object2 = pointer<Object_17>(at<s32>(&string, 20));
+    checked::checkIteratorRange(addressOf(object), addressOf(object2));
     Object_17* object3{};
     for (;;) {
-        object3 = u32(at<s32>(&string, 16)) <= addressOf(object2) ? object2 : pointer<Object_17>(at<s32>(&string, 20));
+        checked::checkIteratorRange(at<u32>(&string, 16), addressOf(object2));
+        object3 = object2;
         if (object == object2) break;
-        if (object >= object3) object3 = pointer<Object_17>(at<s32>(&string, 20));
+        checked::checkIterator(addressOf(object) < addressOf(object3));
         if (object->frontEndScreen_0) {
+            checked::checkIterator(addressOf(object) < addressOf(object3));
             auto* frontEndScreen_0 = object->frontEndScreen_0.get();
             if (frontEndScreen_0->field_5 != 0) callVirtual(frontEndScreen_0, 7 /* BaseExit */);
             frontEndScreen_0->field_4 = 0;
@@ -361,21 +364,24 @@ void InGameInterface_Destruct(InGameInterface* self) {
             exe::FrontEndScreen_CommitVisibility(frontEndScreen_0);
             object3 = pointer<Object_17>(at<s32>(&string, 20));
         }
-        object2 = object < object3 ? object3 : pointer<Object_17>(at<s32>(&string, 20));
+        checked::checkIterator(addressOf(object) < addressOf(object3));
+        object2 = object3;
         object = advance(object, 4);
     }
     Object_17* object4 = pointer<Object_17>(at<s32>(&string, 16));
-    if (object4 > object3) object3 = pointer<Object_17>(at<s32>(&string, 20));
+    checked::checkIteratorRange(addressOf(object4), addressOf(object3));
     for (;;) {
-        auto* object5 = u32(at<s32>(&string, 16)) <= addressOf(object3) ? object3 : pointer<Object_17>(at<s32>(&string, 20));
+        checked::checkIteratorRange(at<u32>(&string, 16), addressOf(object3));
+        auto* object5 = object3;
         if (object4 == object3) break;
-        if (object4 >= object5) object5 = pointer<Object_17>(at<s32>(&string, 20));
+        checked::checkIterator(addressOf(object4) < addressOf(object5));
         auto* frontEndScreen_02 = object4->frontEndScreen_0.get();
         if (frontEndScreen_02) {
             callVirtual(frontEndScreen_02, 3, {1});
             object5 = pointer<Object_17>(at<s32>(&string, 20));
         }
-        object3 = object4 < object5 ? object5 : pointer<Object_17>(at<s32>(&string, 20));
+        checked::checkIterator(addressOf(object4) < addressOf(object5));
+        object3 = object5;
         object4 = advance(object4, 4);
     }
     g_E198C4.address = 0;
@@ -452,7 +458,7 @@ bool InGameInterface_BuildTacticalOverlayList() {
                     exe::free(child_43);
                     child_10 = local.field_10.get();
                     local.field_4.address = 0;
-                    if (child_05 == child_10) child_10 = local.field_10.get();
+                    checked::checkIterator(child_05 != child_10);
                     child_05 = child_05->field_0.get();
                 }
                 if (leave2) break;
@@ -1576,11 +1582,13 @@ at68D983:
 // 68E730
 s32 function_68E730(Object_75* self) {
     const u32 value_C = self->field_C;
+    checked::checkIteratorRange(value_C, value_C + at<u32>(self, 16));
     u32 value = value_C >> 1;
     const s32 value2 = value_C & 1;
+    checked::checkIterator(value_C < self->field_C + at<u32>(self, 16));
     const u32 value_8 = self->field_8;
     if (value_8 <= value) value -= value_8;
-    const s32 value3 = self->field_4.get()[s32(value)] + value2 * 8;
+    const s32 value3 = at<s32>(self->field_4.get(), s32(value * 4)) + value2 * 8;
     return value3;
 }
 
@@ -1607,7 +1615,9 @@ void AwardTracker_TouchRecentHint(AwardTracker* self, s32 arg1, s32 arg2) {
     auto* renderAliasList = &self->field_54;
     for (;;) {
         auto* child_4 = renderAliasList->field_4.get();
+        checked::checkIteratorOwner(addressOf(renderAliasList), addressOf(renderAliasList));
         if (child_0 == child_4) break;
+        checked::checkIteratorNode(addressOf(renderAliasList), addressOf(child_0));
         const s32 value_8 = child_0->field_8;
         const s32 value_0 = local2.field_0;
         if (value_8 == value_0) {
@@ -1623,9 +1633,11 @@ void AwardTracker_TouchRecentHint(AwardTracker* self, s32 arg1, s32 arg2) {
             }
             if (stricmp == 0) break;
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(renderAliasList, 4));
         child_0 = child_0->field_0.get();
     }
     auto* child_42 = renderAliasList->field_4.get();
+    checked::checkIteratorOwner(addressOf(renderAliasList), addressOf(renderAliasList));
     if (child_0 != child_42) {
         u32 local[2]{};
         exe::RenderAliasList_EraseNode(renderAliasList, local, renderAliasList, child_0);

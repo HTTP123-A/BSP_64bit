@@ -21,6 +21,10 @@ constexpr NamedMap kScoreMaps[] = {
     {"mission", &ScoreRecord::missionScores}, {"action", &ScoreRecord::actionScores}, {"plane", &ScoreRecord::planeScores}, {"ship", &ScoreRecord::shipScores},
     {"command", &ScoreRecord::commandScores}, {"actionMedals", &ScoreRecord::actionMedals}, {"missionMedals", &ScoreRecord::missionMedals},
 };
+constexpr NamedMap kScoreMapsRead[] = {                                   // the read asks ship before plane (916A00: D186D4 "ship", then D186CC "plane")
+    {"mission", &ScoreRecord::missionScores}, {"action", &ScoreRecord::actionScores}, {"ship", &ScoreRecord::shipScores}, {"plane", &ScoreRecord::planeScores},
+    {"command", &ScoreRecord::commandScores}, {"actionMedals", &ScoreRecord::actionMedals}, {"missionMedals", &ScoreRecord::missionMedals},
+};
 constexpr NamedMap kLossMaps[] = {{"allied_losses", &ScoreRecord::alliedLosses}, {"japanese_losses", &ScoreRecord::japaneseLosses}};
 constexpr const char* kObjectiveMaps[] = {"allied_primary_objectives", "allied_secondary_objectives", "allied_hidden_objectives", "japanese_primary_objectives", "japanese_secondary_objectives", "japanese_hidden_objectives"};
 
@@ -192,7 +196,7 @@ void ScoreRecord::read(const Archive& archive) {
     readTotals(archive, *this);
     if (archive.has("ScoreMaps")) {
         const ArchivePart part(archive, "ScoreMaps");
-        for (const NamedMap& map : kScoreMaps) readMap(archive, map.name, this->*map.map);
+        for (const NamedMap& map : kScoreMapsRead) readMap(archive, map.name, this->*map.map);
     }
     {
         const ArchivePart part(archive, "trace");

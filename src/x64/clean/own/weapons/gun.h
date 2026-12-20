@@ -57,8 +57,8 @@ inline bool missileCanHit(Gun* gun, const ShotClass* shot, Actor* target) {
 }
 inline bool __fastcall crewAcceptsTarget(Gun* gun, Edx, Actor* target) {
     constexpr int32_t kNeutral = 2;
+    const bool againstPlane = gun->cls->kind == kDualPurpose && isKind(target, kPlane);                   // these guns have shells and flak (729BD4: asked first)
     if (target == nullptr || (isKind(target, kUnit) && target->side == kNeutral)) return false;
-    const bool againstPlane = gun->cls->kind == kDualPurpose && isKind(target, kPlane);                   // these guns have shells and flak
     const ShotClass* const shot = gun->cls->ammunition[againstPlane ? 1 : 0].shot;
     if (lengthOf(positionOf(gun) - positionOf(target)) > shot->range) return false;
     if (shot->kind == weapons::missile::kMissileShot && !missileCanHit(gun, shot, target)) return false;
@@ -83,7 +83,7 @@ inline void storeReload(Gun* gun, int32_t barrel, float seconds, bool wholeTime)
     if (seconds < kNeverLoaded && modifiersOn() && modifiers()->reload != nullptr) seconds /= modifierProduct(kReloadModifier, gun->unit);
     gun->reloadLeft[barrel] = seconds;
     if (wholeTime) gun->reloadTime[barrel] = seconds;
-    showLoaded(gun, barrel, seconds <= 0.0f);
+    showLoaded(gun, barrel, !(seconds > 0.0f));                              // 72CFC5 jbe: a time that is no number counts as loaded, as in the game
 }
 inline void __fastcall setReload(Gun* gun, Edx, int32_t barrel, float seconds, bool wholeTime) {
     storeReload(gun, barrel, seconds, wholeTime);
@@ -148,10 +148,10 @@ inline bool __fastcall fireIfReady(Gun* gun, Edx) {
     fire(gun);
     return true;
 }
-inline void __fastcall holdTrigger(Gun* gun, Edx, bool wish) {
-    const bool holds = wish && gun->unit != nullptr && gun->unit->dead == 0 && gun->dead == 0;
+inline void __fastcall holdTrigger(Gun* gun, Edx, uint8_t wish) {
+    const uint8_t holds = gun->unit != nullptr && gun->unit->dead == 0 && gun->dead == 0 ? wish : 0;
     if (!holds && gun->target.object != nullptr) watchEnds(gun->target.object, &gun->target);
-    if ((gun->triggerHeld != 0) == holds) return;
+    if (gun->triggerHeld == holds) return;
     if (isKind(gun, kRemoteGun)) {
         struct { Message base; uint8_t held, unknown21[3]; } m;
         startMessage(&m.base, kTriggerMessage, exe::vtable::TriggerMessage);
@@ -223,8 +223,9 @@ inline float __fastcall torpedoDepth(Gun* tube, Edx) {
     constexpr float kUsual = -2.5f;
     if (tube->unit == nullptr || !isKind(tube->unit, kSubmarine) || tube->torpedoCrew == nullptr || tube->cls->kind != kTorpedoTube) return kUsual;
     Entity* const submarine = submarineToHit(tube);
+    if (submarine == nullptr) return kUsual;
     const ShotClass* const shot = tube->cls->ammunition->shot;
-    if (submarine == nullptr || shot == nullptr || shot->kind != kTorpedoShot) return kUsual;
+    if (shot == nullptr || shot->kind != kTorpedoShot) return kUsual;
     return depthInFuture(submarine, lengthOf(positionOf(submarine) - positionOf(tube)) / shot->swimSpeed);
 }
 }  // namespace weapon_cpp::gun

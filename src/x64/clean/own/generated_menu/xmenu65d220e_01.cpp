@@ -1,5 +1,6 @@
 // xmenu65d220e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu65d220e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -27,6 +28,7 @@ void HudSupportManagerScreen_SyncCatalogCursor(HudSupportManagerScreen* self) {
     if (self->field_58 == 0) {
         Object_8* object = pointer<Object_8>(at<s32>(&self->field_15C, 548));
         auto* child_0 = object->field_0.get();
+        checked::checkIterator(child_0 != object);
         const s32 value_8 = child_0->field_8;
         at<s32>(&self->field_15C, 584) = value_8;
         exe::HudSupportManagerScreen_SelectValue(self, value_8);
@@ -38,7 +40,9 @@ void HudSupportManagerScreen_SyncCatalogCursor(HudSupportManagerScreen* self) {
     s32 value = 0;
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_02 == child_4) break;
+        checked::checkIterator(child_02 != object2->field_4.get());
         if (child_02->field_8 == at<s32>(&self->field_15C, 584)) {
             self->field_15C.field_1B4 = value;
             if (value >= 3) {
@@ -51,10 +55,12 @@ void HudSupportManagerScreen_SyncCatalogCursor(HudSupportManagerScreen* self) {
             return;
         }
         ++value;
+        checked::checkIterator(child_02 != object2->field_4.get());
         child_02 = child_02->field_0.get();
     }
     auto* child_42 = object2->field_4.get();
     auto* child_03 = child_42->field_0.get();
+    checked::checkIterator(child_03 != child_42);
     const s32 value_82 = child_03->field_8;
     at<s32>(&self->field_15C, 584) = value_82;
     exe::HudSupportManagerScreen_SelectValue(self, value_82);
@@ -84,32 +90,34 @@ void HudSupportManagerScreen_UpdateSlotHighlights(HudSupportManagerScreen* self,
         for (;;) {
             auto* child_4 = self->field_15C.field_4.get();
             auto* hudSupportManager2 = &self->field_15C;
-            if (!hudSupportManager || hudSupportManager != hudSupportManager2) {
-                hudSupportManager = pointer<HudSupportManager>(at<s32>(&string4, 8));
-            }
+            checked::checkIteratorOwner(addressOf(hudSupportManager), addressOf(hudSupportManager2));
             if (child_0 == child_4) {
                 leave = true;
                 break;
             }
             auto* child_02 = hudSupportManager2->field_4->field_0.get();
-            if (!hudSupportManager || hudSupportManager != hudSupportManager2) {
-                hudSupportManager = pointer<HudSupportManager>(at<s32>(&string4, 8));
-            }
+            checked::checkIteratorOwner(addressOf(hudSupportManager), addressOf(hudSupportManager2));
             if (child_0 != child_02) {
                 local.field_4.address = addressOf(child_0);
+                checked::checkIterator(hudSupportManager != nullptr);
                 auto* child_42 = child_0->field_4.get();
+                checked::checkIterator(addressOf(child_42) != hudSupportManager->field_4.address);
                 string5.construct(pointer<char>(kText_circle_HL_Icon));
+                checked::checkIterator(addressOf(child_42) != hudSupportManager->field_4.address);
                 auto* result = callVirtual<Object_13*>(exe::GuiWidget_FindChildByName(child_42->guiWidget_8, &string5, 1), 21 /* GetCurrentColor */, {&local.field_10});
                 const bool yes = 0.5f > result->field_C;
                 string5.destroy();
                 if (yes) break;
             }
             string6.construct(pointer<char>(kText_circle_HL_Icon));
+            checked::checkIterator(hudSupportManager != nullptr);
+            checked::checkIterator(addressOf(child_0) != hudSupportManager->field_4.address);
             auto* result2 = callVirtual<Object_14*>(exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string6, 1), 21 /* GetCurrentColor */, {&local.field_20});
             const bool yes2 = result2->field_C != 1.0f;
             string6.destroy();
             if (yes2) {
                 string4.construct(pointer<char>(kText_circle_HL_Icon));
+                checked::checkIterator(addressOf(child_0) != hudSupportManager->field_4.address);
                 auto* result3 = callVirtual<Object_15*>(exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string4, 1), 21 /* GetCurrentColor */, {&local.field_30});
                 auto* characters = string4.characters.get();
                 string.length = bitsOf(result3->field_C);
@@ -121,33 +129,35 @@ void HudSupportManagerScreen_UpdateSlotHighlights(HudSupportManagerScreen* self,
                 local.field_0 = x1 * 4.0f + floatOf(string.length);
                 if (local.field_0 > 1.0f) local.field_0 = 1.0f;
                 string2.construct(pointer<char>(kText_circle_HL_Icon));
+                checked::checkIterator(addressOf(child_0) != hudSupportManager->field_4.address);
                 auto* childByName = exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string2, 1);
                 callVirtual(childByName, 19 /* SetAlpha */, {local.field_0});
                 string2.destroy();
                 string3.construct(pointer<char>(kText_circle_s_Icon));
+                checked::checkIterator(addressOf(child_0) != hudSupportManager->field_4.address);
                 auto* childByName2 = exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string3, 1);
                 callVirtual(childByName2, 19 /* SetAlpha */, {local.field_0});
                 string3.destroy();
                 string7.construct(pointer<char>(kText_icon_s_Icon));
+                checked::checkIterator(addressOf(child_0) != hudSupportManager->field_4.address);
                 auto* childByName3 = exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string7, 1);
                 callVirtual(childByName3, 19 /* SetAlpha */, {local.field_0});
                 string7.destroy();
             }
+            checked::checkIterator(addressOf(child_0) != hudSupportManager->field_4.address);
             child_0 = child_0->field_0.get();
             self = pointer<HudSupportManagerScreen>(at<s32>(&string7, 8));
             hudSupportManager = pointer<HudSupportManager>(at<s32>(&string4, 8));
         }
-        do {
-            if (!leave) {
-                self = pointer<HudSupportManagerScreen>(at<s32>(&string7, 8));
-                hudSupportManager = pointer<HudSupportManager>(at<s32>(&string4, 8));
-                if (hudSupportManager) break;
-            }
-            else if (hudSupportManager) break;
+        if (!leave) {
+            self = pointer<HudSupportManagerScreen>(at<s32>(&string7, 8));
             hudSupportManager = pointer<HudSupportManager>(at<s32>(&string4, 8));
-        } while (false);
+        }
+        checked::checkIterator(hudSupportManager != nullptr);
         auto* child_43 = child_0->field_4.get();
+        checked::checkIterator(addressOf(child_43) != hudSupportManager->field_4.address);
         string.construct(pointer<char>(kText_circle_HL_Icon));
+        checked::checkIterator(addressOf(child_43) != hudSupportManager->field_4.address);
         auto* result4 = callVirtual<Object_16*>(exe::GuiWidget_FindChildByName(child_43->guiWidget_8, &string, 1), 21 /* GetCurrentColor */, {&local});
         const bool yes3 = result4->field_C == 1.0f;
         string.destroy();
@@ -302,6 +312,7 @@ void HudSupportManager_HighlightLoadout(HudSupportManager* self) {
         do {
             if (!callVirtual<bool>(self->field_3A4.get(), 6, {16})) {
                 string2.construct(pointer<char>(kText_circle_HL_Icon));
+                checked::checkIterator(addressOf(child_0) != bitsOf(self->field_160));
                 childByName = exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string2, 1);
                 callVirtual(childByName, 13 /* SetVisible */, {value == self->field_334});
                 characters = string2.characters.get();
@@ -311,6 +322,7 @@ void HudSupportManager_HighlightLoadout(HudSupportManager* self) {
             else {
                 value2 = self->field_334 - 1;
                 string.construct(pointer<char>(kText_circle_HL_Icon));
+                checked::checkIterator(addressOf(child_0) != bitsOf(self->field_160));
                 callVirtual(exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string, 1), 13 /* SetVisible */, {value == value2});
                 characters = string.characters.get();
                 if (!characters) break;
@@ -320,6 +332,7 @@ void HudSupportManager_HighlightLoadout(HudSupportManager* self) {
             singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
         } while (false);
+        checked::checkIterator(addressOf(child_0) != bitsOf(self->field_160));
         child_0 = child_0->field_0.get();
         ++value;
         if (value >= self->field_164) break;
@@ -397,7 +410,8 @@ void* function_667D60(Object_24* self, u32* key) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
-    return &child_4->field_10;
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
+    return advance(child_4, 16);
 }
 
 // 667E30
@@ -426,7 +440,8 @@ void* function_667E30(Object_28* self, u32* key) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
-    return &child_4->field_10;
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
+    return advance(child_4, 16);
 }
 
 x32::Rep rows[] = {

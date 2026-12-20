@@ -249,6 +249,15 @@ static const bool g_reg = [] {
     return true;
 }();
 extern "C" int x64_keep_lua64() { return g_reg; }
+// the script line that runs now (the nearest Lua function in the call list), for log lines: "scripts/global/smartweapons.lua:3292"
+extern "C" void x64_lua_where(void* state, char* out, unsigned size) {
+    lua64::lua_State* L = static_cast<lua64::lua_State*>(state);
+    lua64::lua_Debug ar;
+    for (int level = 1; level < 8 && lua64::lua_getstack(L, level, &ar); ++level) {
+        lua64::lua_getinfo(L, "Sl", &ar);
+        if (ar.currentline > 0) { snprintf(out, size, "%s:%d", ar.short_src, ar.currentline); return; }
+    }
+}
 void (*lua64_register_hook)(void* L, const char* libname, const void* l) = nullptr;
 extern "C" const x32::Fn k3a_00A672F0 = &::lua64::api<&lua64::lua_checkstack>; extern "C" void k3_00A672F0(x32::Cpu& c) { k3a_00A672F0(c); }   // K3 direct target (batch 6: adapter of this module)
 extern "C" const x32::Fn k3a_00A67390 = &::lua64::api<&lua64::lua_atpanic>; extern "C" void k3_00A67390(x32::Cpu& c) { k3a_00A67390(c); }   // K3 direct target (batch 6: adapter of this module)

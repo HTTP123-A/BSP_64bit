@@ -57,7 +57,9 @@ Object_1* STL_VectorU16_CopyConstruct(Object_1* self, Object_2* src) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 2;
     const s32 value_8 = src->field_8;
+    if (at<u32>(src, 4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_42 = src->field_4;
+    if (u32(value_42) > at<u32>(src, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 1;
     const s32 value2 = value * 2;
@@ -78,6 +80,8 @@ void function_59BEB0(Ref<Object_35>* self) {
 
 // 658A60
 s32 function_658A60(Object_22* self) {
+    if (at<u32>(self, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (at<u32>(self, 4) == at<u32>(at<u32>(self, 0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return self->field_4 + 8;
 }
 
@@ -215,11 +219,12 @@ void STL_PowerupRandomNameMapValue_Destroy(String* self) {
 // 90CA30
 // to polish: 2 places without a name
 Object_25* function_90CA30(Object_24* self, Object_25* object, s32 arg2, Object_26* object2, s32 arg4, Object_26* object3) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (object2 != object3) {
         auto* child_8 = self->field_8.get();
-        auto* object4 = object2 + (s32(addressOf(child_8) - addressOf(object3)) >> 3);
+        auto* object4 = advance(object2, s32((addressOf(child_8) - addressOf(object3)) & ~7u));
         Object_27* object5 = pointer<Object_27>(s32(addressOf(object2) - addressOf(object3)));
-        for (; object3 != child_8; ++object3) {
+        for (; object3 != child_8; object3 = advance(object3, 8)) {
             at<s32>(object5, s32(addressOf(object3))) = object3->field_0;
             at<s32>(object5, s32(addressOf(object3)) + 4) = object3->field_4;
         }
@@ -251,6 +256,7 @@ Object_28* function_92F080(Object_28* object, Object_28* object2, Object_28* obj
 
 // 92FE70
 Object_30* function_92FE70(Object_29* self, Object_30* object, s32 arg2, Object_28* object2, s32 arg4, Object_28* object3) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (object2 != object3) self->field_8.address = addressOf(exe::function_92F080(object3, self->field_8, object2));
     object->field_4.address = addressOf(object2);
     object->field_0 = arg2;

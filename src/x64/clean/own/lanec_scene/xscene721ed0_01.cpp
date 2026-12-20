@@ -49,6 +49,7 @@ void STL_Fill6(Object_6* object, Object_6* object2, Object_7* object3) {
 // 724A20
 void GeomMesh_DebugDrawWireframe(GeomMesh* self, void* to, Object_5* object) {
     auto* triangles = self->triangles.get();
+    if (u32(addressOf(triangles)) > u32(self->field_30.address)) call(::game::exe::fn::crt::invalidParameter, 0);
     Vector3f vector3f{};
     Vector3f vector3f2{};
     Vector3f vector3f3{};
@@ -60,31 +61,40 @@ void GeomMesh_DebugDrawWireframe(GeomMesh* self, void* to, Object_5* object) {
     u32 local6[3]{};
     for (;;) {
         auto* child_30 = self->field_30.get();
+        if (u32(self->triangles.address) > u32(addressOf(child_30))) call(::game::exe::fn::crt::invalidParameter, 0);
+        const u32 owner = addressOf(self) + 0x28;
+        if (owner != owner) call(::game::exe::fn::crt::invalidParameter, 0); // cmp eax, eax
         if (triangles == child_30) return;
+        if (addressOf(triangles) >= self->field_30.address) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 value = s16(triangles->field_0);
-        auto* positions = self->positions.get();
+        const u32 positions = self->positions.address;
+        if (!positions || u32(value) >= u32(s32(at<u32>(self, 0x20) - positions) / 12)) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 value2 = value * 3;
         auto* positions2 = self->positions.get();
-        auto* p = as<Vec3>(positions2 + value2);
-        vector3f3.field_0 = positions2[value2];
+        auto* p = as<Vec3>(advance(positions2, value2 * 4));
+        vector3f3.field_0 = p->x;
         vector3f3.field_4 = p->y;
         vector3f3.field_8 = p->z;
+        if (addressOf(triangles) >= self->field_30.address) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 value3 = s16(triangles->field_2);
-        auto* positions3 = self->positions.get();
+        const u32 positions3 = self->positions.address;
+        if (!positions3 || u32(value3) >= u32(s32(at<u32>(self, 0x20) - positions3) / 12)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* positions4 = self->positions.get();
         const s32 value4 = value3 * 3;
-        auto* p2 = as<Vec3>(positions4 + value4);
-        vector3f.field_0 = positions4[value4];
+        auto* p2 = as<Vec3>(advance(positions4, value4 * 4));
+        vector3f.field_0 = p2->x;
         vector3f.field_4 = p2->y;
         vector3f.field_8 = p2->z;
-        auto* positions5 = self->positions.get();
+        if (addressOf(triangles) >= self->field_30.address) call(::game::exe::fn::crt::invalidParameter, 0);
+        const u32 positions5 = self->positions.address;
         const s32 value5 = s16(triangles->field_4);
+        if (!positions5 || u32(value5) >= u32(s32(at<u32>(self, 0x20) - positions5) / 12)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* positions6 = self->positions.get();
         const s32 value6 = value5 * 3;
-        auto* p3 = as<Vec3>(positions6 + value6);
+        auto* p3 = as<Vec3>(advance(positions6, value6 * 4));
         const s32 value_0 = object->field_0;
         const s32 value_4 = object->field_4;
-        vector3f2.field_0 = positions6[value6];
+        vector3f2.field_0 = p3->x;
         vector3f2.field_4 = p3->y;
         const s32 value_8 = object->field_8;
         const s32 value_C = object->field_C;
@@ -115,6 +125,7 @@ void GeomMesh_DebugDrawWireframe(GeomMesh* self, void* to, Object_5* object) {
         const s32 value_C6 = object->field_C;
         auto* transformAffinePoint3 = exe::Vector3f_TransformAffinePoint(&vector3f2, local5, to);
         exe::DebugDraw_LineRgbaFloats(exe::Vector3f_TransformAffinePoint(&vector3f3, local6, to), transformAffinePoint3, value_06, value_46, value_86, value_C6, value_05, value_45, value_85, value_C5);
+        if (addressOf(triangles) >= self->field_30.address) call(::game::exe::fn::crt::invalidParameter, 0);
         triangles = advance(triangles, 6);
     }
 }

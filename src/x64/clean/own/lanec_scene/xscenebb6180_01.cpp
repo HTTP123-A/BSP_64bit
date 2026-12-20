@@ -20,7 +20,9 @@ Object_1* STL_DwordVector_CopyConstruct(Object_1* self, Object_2* actualSource) 
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
     const s32 value_8 = actualSource->field_8;
+    if (u32(actualSource->field_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_42 = actualSource->field_4;
+    if (u32(value_42) > u32(actualSource->field_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 2;
     const s32 value2 = value * 4;

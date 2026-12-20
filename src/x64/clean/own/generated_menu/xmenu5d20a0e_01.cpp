@@ -1,5 +1,6 @@
 // xmenu5d20a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5d20a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -289,12 +290,15 @@ void MultiErrorScreen_Enter(MultiErrorScreen* self) {
         exe::GuiText_SetLocalisedCString(self->guiWidget_28, 0, s32(game::exe::var::strings::empty), 1);
         const s32 value = (self->field_50 + 3) * 16;
         auto* object = as<Object_2>(&self->base[value]);
+        checked::checkIterator(at<u32>(object, 4) && u32(0) < u32(s32(at<u32>(object, 8) - at<u32>(object, 4)) >> 3));
         exe::GuiText_SetLocalisedSource(self->guiWidget_20, 0, object->field_4, 1);
         const s32 value2 = (self->field_50 + 3) * 16;
         auto* object2 = as<Object_2>(&self->base[value2]);
+        checked::checkIterator(at<u32>(object2, 4) && u32(1) < u32(s32(at<u32>(object2, 8) - at<u32>(object2, 4)) >> 3));
         exe::GuiText_SetLocalisedSource(self->guiWidget_24, 0, object2->field_4 + 8, 1);
         const s32 value3 = (self->field_50 + 3) * 16;
         auto* object3 = as<Object_2>(&self->base[value3]);
+        checked::checkIterator(at<u32>(object3, 4) && u32(2) < u32(s32(at<u32>(object3, 8) - at<u32>(object3, 4)) >> 3));
         exe::GuiText_SetLocalisedSource(self->guiWidget_28, 0, object3->field_4 + 16, 1);
         exe::GuiListbox_SetListener(self->guiWidget_1C, 0);
         callVirtual(self->guiWidget_1C.get(), 24 /* SetActive */, {0});
@@ -303,9 +307,11 @@ void MultiErrorScreen_Enter(MultiErrorScreen* self) {
         if (self->field_54 == 4 && g_E08898 == 4) {
             const s32 value4 = (self->field_50 + 3) * 16;
             auto* object4 = as<Object_2>(&self->base[value4]);
+            checked::checkIterator(at<u32>(object4, 4) && u32(3) < u32(s32(at<u32>(object4, 8) - at<u32>(object4, 4)) >> 3));
             exe::GuiText_SetLocalisedSource(self->guiWidget_20, 0, object4->field_4 + 24, 1);
             const s32 value5 = (self->field_50 + 3) * 16;
             auto* object5 = as<Object_2>(&self->base[value5]);
+            checked::checkIterator(at<u32>(object5, 4) && u32(4) < u32(s32(at<u32>(object5, 8) - at<u32>(object5, 4)) >> 3));
             exe::GuiText_SetLocalisedSource(self->guiWidget_24, 0, object5->field_4 + 32, 1);
             callVirtual(self->guiWidget_20.get(), 13 /* SetVisible */, {1});
             callVirtual(self->guiWidget_24.get(), 13 /* SetVisible */, {1});

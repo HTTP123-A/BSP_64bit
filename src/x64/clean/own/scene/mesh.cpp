@@ -67,7 +67,7 @@ void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the
     constexpr u32 kOftenWritten = 1;
     const s32 count = static_cast<s32>(readCount(file));
     OwnedString name;
-    file->readText(name);
+    call(::game::exe::fn::scene::fileReadText, file, {&name});
     auto* layout = callVirtual<CountedObject*>(renderer(), kFindLayout, {&name});
     const s32 bytes = count * bytesOfVertex(addressOf(layout));
     auto* stream = callVirtual<Stream*>(renderer(), kNewVertices, {count, kOftenWritten, layout});
@@ -82,9 +82,11 @@ void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the
 }
 void readPackedLayout(void*, Mesh* mesh, NodeFile* file) {                // how the numbers of the last stream were made smaller
     constexpr u32 kBytesOfElement = 32;
-    // as the game: the last stream without a test (the count is the mesh's own), new[] of the 32-byte elements (an overflow asks for all), the stream read again
+    // as the game: the last stream (guard: a mesh without one leaves this part out, the exe calls through address 0), new[] of the 32-byte elements (an overflow asks for all), the stream read again
     const auto lastStream = [mesh] { return call<Stream*>(::game::exe::fn::effects::vertexStream, mesh, {call(::game::exe::fn::scene::streamCount, mesh) - 1}); };
-    const u32 elements = call(::game::exe::fn::scene::elements, callVirtual(lastStream(), kVertexLayout));
+    Stream* const stream = lastStream();
+    if (!stream) return file->skip();
+    const u32 elements = call(::game::exe::fn::scene::elements, callVirtual(stream, kVertexLayout));
     const u64 wanted = static_cast<u64>(elements) * kBytesOfElement;
     void* packing = call<void*>(::game::exe::fn::memory::takeBytes, 0, {wanted > 0xFFFFFFFFull ? 0xFFFFFFFFu : static_cast<u32>(wanted)});
     call(::game::exe::fn::scene::readBytes, file, {packing, elements * kBytesOfElement});
@@ -130,10 +132,20 @@ Section* assignSection(Section* self, const Section* from) {
     self->distance = from->distance;
     keep(self->next, from->next);
     self->unknown54 = from->unknown54;
-    self->streamCount = std::clamp(from->streamCount, 0, 4);
-    for (s32 i = 0; i < 4; ++i)
-        if (i < self->streamCount) keep(self->streams[i], from->streams[i]);
-        else self->streams[i].set(nullptr);
+    for (s32 i = 0; i < self->streamCount && i < 4; ++i) {
+        auto& slot = self->streams[i];
+        if (auto* stream = slot.get()) {
+            if (_InterlockedDecrement(reinterpret_cast<long*>(&stream->users)) == 0) callVirtual(stream, 0);
+            slot.address = 0;
+        }
+    }
+    self->streamCount = 0;
+    for (s32 i = 0; i < from->streamCount && i < 4; ++i) {
+        auto* stream = from->streams[i].get();
+        _InterlockedIncrement(reinterpret_cast<long*>(&stream->users));
+        setRef(self->streams[self->streamCount], stream);
+        ++self->streamCount;
+    }
     keep(self->layout, from->layout);
     keep(self->generator, from->generator);
     return self;
@@ -176,7 +188,7 @@ void findSphere(Mesh* self) {                                             // aro
         const u8* vertex = callVirtual<const u8*>(stream, kLockVertices, {0, 0, 0});
         if (!vertex) continue;
         vertex += offset;
-        for (s32 left = callVirtual<s32>(stream, kVertexCount); left > 0; --left, vertex += bytes) include(size, *reinterpret_cast<const Vec3*>(vertex));
+        for (s32 corner = 0; corner < callVirtual<s32>(stream, kVertexCount); ++corner, vertex += bytes) include(size, *reinterpret_cast<const Vec3*>(vertex));
         callVirtual(stream, kUnlockVertices);
     }
     const Vec3 half{(size.high.x - size.low.x) * 0.5f, (size.high.y - size.low.y) * 0.5f, (size.high.z - size.low.z) * 0.5f};

@@ -1,5 +1,6 @@
 // xmenu910570e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu910570e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -14,7 +15,8 @@ s32 ScoreTable_SuicidePoints(ScoreTable* self, s32 arg1, s32 arg2, s32 arg3) {
     const s32 singleton = exe::GlobalConfig_GetSingleton(0);
     const s32 value_4 = local.field_4;
     Object_4* object = pointer<Object_4>(singleton + 44);
-    local.field_8 = object->field_4.get()[value_4] * local.field_8;
+    checked::checkIndex<4>(object, value_4);
+    local.field_8 = at<float>(object->field_4.get(), s32(u32(value_4) * 4)) * local.field_8;
     local.field_0 = s32(std::rint(local.field_8));
     return local.field_0;
 }
@@ -66,6 +68,7 @@ void* function_9119E0(Object_2* self, s32* key) {
         local3.field_4.address = 0;
         local3.field_8 = 0;
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -101,7 +104,8 @@ s32 ScoreTable_KillPoints(ScoreTable* self, s32 arg1, s32 arg2, s32 arg3, s32 ar
     const s32 value_8 = local2.field_8;
     Object_12* object = pointer<Object_12>(singleton + 44);
     const float x_C = local2.field_C;
-    const float x = object->field_4.get()[value_8] * local2.field_0 * local2.field_4 * x_C;
+    checked::checkIndex<4>(object, value_8);
+    const float x = at<float>(object->field_4.get(), s32(u32(value_8) * 4)) * local2.field_0 * local2.field_4 * x_C;
     local2.field_0 = x;
     local2.field_C = floatOf(s32(std::rint(local2.field_0)));
     return bitsOf(local2.field_C);
@@ -139,7 +143,8 @@ s32 ScoreTable_DamagePoints(ScoreTable* self, s32 arg1, s32 arg2, s32 arg3, s32 
     const s32 singleton = exe::GlobalConfig_GetSingleton(0);
     const s32 value_C = local2.field_C;
     Object_14* object = pointer<Object_14>(singleton + 44);
-    const float x = object->field_4.get()[value_C] * local2.field_0 * local2.field_10;
+    checked::checkIndex<4>(object, value_C);
+    const float x = at<float>(object->field_4.get(), s32(u32(value_C) * 4)) * local2.field_0 * local2.field_10;
     local2.field_0 = x;
     local2.field_10 = floatOf(s32(std::rint(local2.field_0)));
     return bitsOf(local2.field_10);
@@ -150,7 +155,7 @@ void MissionScoring_SpawnAwards(MissionScoring* self, s32 arg1, s32 arg2) {
     String string2{};
     if (arg2 == 15) {
         exe::NativeString_Assign(&string2, kText_Counter_RUA_MU);
-        auto* index = exe::STL_CaseInsensitiveStringIntMap_Index(&self->items_70[arg1], &string2);
+        auto* index = exe::STL_CaseInsensitiveStringIntMap_Index(advance(&self->items_70[0], s32(u32(arg1) * 644)), &string2);
         ++*index;
         string2.destroy();
     }
@@ -159,8 +164,9 @@ void MissionScoring_SpawnAwards(MissionScoring* self, s32 arg1, s32 arg2) {
     string2.construct(pointer<char>(kText_RUA_MU));
     auto* characters = string2.characters.get();
     auto* record = exe::AwardTable_FindRecord(g_E19900 + 16, &string2);
+    checked::checkIndex<4>(advance(record, 68), 0);
     auto* child_48 = record->field_48.get();
-    auto* object = &self->items_70[arg1];
+    auto* object = advance(&self->items_70[0], s32(u32(arg1) * 644));
     auto* index2 = exe::STL_CaseInsensitiveStringIntMap_Index(object, &string);
     const bool yes = *index2 == *child_48;
     if (characters) {
@@ -179,6 +185,7 @@ void MissionScoring_SpawnAwards(MissionScoring* self, s32 arg1, s32 arg2) {
     const s32 value_4 = object->field_4;
     String string3{};
     auto* result = exe::function_4C8B80(object, &string3, &string2);
+    checked::checkIteratorOwner(at<u32>(result, 0), addressOf(object));
     const bool yes2 = result->field_4 == value_4;
     if (characters2) {
         const s32 value2 = string2.length + 1;

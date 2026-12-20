@@ -1,6 +1,7 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
 // h849f70_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/generated.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "h849f70_calls.h"
 
 namespace game::h849f70 {
@@ -84,7 +85,6 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
             Shipyard* shipyard_42{};
             Object_2* object5{};
             Shipyard* shipyard_43{};
-            s32 observer_142{};
             LandFort* entityByName2{};
             ScenePropertyBag* scenePropertyBag_C2{};
             SceneProperty* find5{};
@@ -94,7 +94,6 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
             Object_9* object7{};
             Object_9* valueText2{};
             Shipyard* shipyard_44{};
-            s32 observer_143{};
             VehicleClass* vehicleClass_4{};
             SceneProperty* find7{};
             Shipyard* shipyard_45{};
@@ -123,7 +122,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                     entityByName2 = exe::EntityRegistry_FindEntityByName(g_E188A8->entityRegistry_19CC, valueText);
                                     if (entityByName2) {
                                         shipyard_42 = vehicleClass2.shipyard_4.get();
-                                        observer_142 = shipyard_42->field_780.observer_14.address;
+                                        checked::checkIndex<76>(advance(shipyard_42, 0x790), local2.vehicleClass_0.address - 1);
                                         shipyard_45 = vehicleClass2.shipyard_4.get();
                                         object9 = as<Object_15>(advance(local.get(), s32(shipyard_45->field_780.observer_14.address)));
                                         object9->field_4 = 4;
@@ -133,13 +132,22 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                         object9->shipyard_8.address = addressOf(shipyard_538);
                                         object9->field_C = 0;
                                         object9->field_2C = 0;
+                                        checked::checkIteratorRange(object5->vehicleClass_4.address, object5->vehicleClass_8.address);
                                         vehicleClass_4 = object5->vehicleClass_4.get();
                                         for (;;) {
                                             vehicleClass_82 = object5->vehicleClass_8.get();
                                             vehicleClass2.vtable.address = addressOf(vehicleClass_82);
-                                            if (vehicleClass_4 == vehicleClass2.vtable.get() || vehicleClass_4->shipyard_4.get() == object9->shipyard_8.get()) break;
+                                            checked::checkIteratorRange(object5->vehicleClass_4.address, vehicleClass2.vtable.address);
+                                            checked::checkIteratorOwner(addressOf(object5), addressOf(object5));
+                                            if (vehicleClass_4 == vehicleClass2.vtable.get()) break;
+                                            checked::checkIterator(object5 != nullptr);
+                                            checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
+                                            if (vehicleClass_4->shipyard_4.get() == object9->shipyard_8.get()) break;
+                                            checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
                                             vehicleClass_4 = advance(vehicleClass_4, 32);
                                         }
+                                        checked::checkIterator(object5 != nullptr);
+                                        checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
                                         vehicleClass_4->shipyard_8.address = addressOf(advance(vehicleClass_4->shipyard_8.get(), -1));
                                         break;
                                     }
@@ -149,7 +157,7 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                 find6 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_UnitClass);
                                 if (s32(find6->scenePropertyBag_C.address) > 0) {
                                     shipyard_44 = vehicleClass2.shipyard_4.get();
-                                    observer_143 = shipyard_44->field_780.observer_14.address;
+                                    checked::checkIndex<76>(advance(shipyard_44, 0x790), local2.vehicleClass_0.address - 1);
                                     shipyard_43 = vehicleClass2.shipyard_4.get();
                                     object6 = as<Object_14>(advance(local.get(), s32(shipyard_43->field_780.observer_14.address)));
                                     object6->field_4 = 1;
@@ -157,13 +165,22 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                                     find7 = exe::ScenePropertyBag_Find(scenePropertyBag_C2, kText_UnitEquipment);
                                     object5 = &vehicleClass2.shipyard_4->field_770;
                                     object6->scenePropertyBag_C.address = find7->scenePropertyBag_C.address;
+                                    checked::checkIteratorRange(object5->vehicleClass_4.address, object5->vehicleClass_8.address);
                                     vehicleClass_4 = object5->vehicleClass_4.get();
                                     for (;;) {
                                         vehicleClass_8 = object5->vehicleClass_8.get();
                                         vehicleClass2.vtable.address = addressOf(vehicleClass_8);
-                                        if (vehicleClass_4 == vehicleClass2.vtable.get() || vehicleClass_4->shipyard_4.get() == object6->shipyard_8.get()) break;
+                                        checked::checkIteratorRange(object5->vehicleClass_4.address, vehicleClass2.vtable.address);
+                                        checked::checkIteratorOwner(addressOf(object5), addressOf(object5));
+                                        if (vehicleClass_4 == vehicleClass2.vtable.get()) break;
+                                        checked::checkIterator(object5 != nullptr);
+                                        checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
+                                        if (vehicleClass_4->shipyard_4.get() == object6->shipyard_8.get()) break;
+                                        checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
                                         vehicleClass_4 = advance(vehicleClass_4, 32);
                                     }
+                                    checked::checkIterator(object5 != nullptr);
+                                    checked::checkIterator(addressOf(vehicleClass_4) < object5->vehicleClass_8.address);
                                     vehicleClass_4->shipyard_8.address = addressOf(advance(vehicleClass_4->shipyard_8.get(), -1));
                                 }
                             }
@@ -214,7 +231,10 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
                 exe::free(stockRecord.field_10);
             }
             auto* vehicleClass_83 = object10->vehicleClass_8.get();
+            checked::checkIteratorRange(at<u32>(object10, 4), addressOf(vehicleClass_83));
             local2.vehicleClass_4.address = addressOf(vehicleClass_83);
+            checked::checkIteratorPoint(object10, addressOf(vehicleClass_83) - 32);
+            checked::checkIterator(addressOf(vehicleClass_83) - 32 < at<u32>(object10, 8));
             auto* object11 = as<Object_16>(advance(vehicleClass_83, -32));
             vehicleClass.vehicleClass_10.address = local.address;
             local2.vehicleClass_0.address = addressOf(&vehicleClass.field_C);
@@ -288,8 +308,11 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
             exe::function_848150(vehicleClass12, &vehicleClass5);
             vehicleClass5.vtable.address = addressOf(pointer<VehicleClass>(kTable_Shipyard));
             auto* shipyard_8 = vehicleClass12->shipyard_8.get();
+            checked::checkIteratorRange(at<u32>(vehicleClass12, 4), addressOf(shipyard_8));
             vehicleClass4.vtable.address = addressOf(vehicleClass12);
             vehicleClass4.shipyard_4.address = addressOf(shipyard_8);
+            checked::checkIteratorPoint(vehicleClass12, addressOf(shipyard_8) - 16);
+            checked::checkIterator(addressOf(shipyard_8) - 16 < at<u32>(vehicleClass12, 8));
             auto* object12 = as<Object_17>(advance(shipyard_8, -16));
             local2.vehicleClass_0.address = addressOf(&vehicleClass.field_C);
             exe::LuaReader_EnterKey(&luaReader, 1, vehicleClass11);
@@ -335,7 +358,10 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
             exe::CallbackOwner_Destroy(&local3.field_34);
             if (local3.field_28 >= 16u) exe::free(at<s32>(&local3, 20));
             auto* shipyard_82 = object13->shipyard_8.get();
+            checked::checkIteratorRange(at<u32>(object13, 4), addressOf(shipyard_82));
             vehicleClass4.shipyard_4.address = addressOf(shipyard_82);
+            checked::checkIteratorPoint(object13, addressOf(shipyard_82) - 76);
+            checked::checkIterator(addressOf(shipyard_82) - 76 < at<u32>(object13, 8));
             auto* object14 = as<Object_20>(advance(shipyard_82, -76));
             exe::LuaReader_EnterKey(&luaReader, 1, local);
             exe::LuaReader_ReadField(&luaReader, 0, kText_state, 1, &object14->field_4);
@@ -354,7 +380,8 @@ s32 Shipyard_LoadFromProperties(Shipyard* self) {
             auto* vtable3 = vehicleClass3.vtable.get();
             auto* shipyard_48 = vehicleClass2.shipyard_4.get();
             if (vtable3 != pointer<VehicleClass>(0xFFFFFFFF)) {
-                at<s32>(object14, 44) = addressOf(advance(shipyard_48->field_780.shipyard_4.get(), s32(addressOf(vtable3)) * 16));
+                checked::checkIndexShift<4>(&shipyard_48->field_780, addressOf(vtable3));
+                at<s32>(object14, 44) = addressOf(advance(shipyard_48->field_780.shipyard_4.get(), s32(addressOf(vtable3) << 4)));
             }
             callVirtual(&luaReader, 4, {0, kText_entity, 4, &local2});
             auto* vehicleClass_0 = local2.vehicleClass_0.get();

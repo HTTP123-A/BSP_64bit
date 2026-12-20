@@ -4,11 +4,15 @@
 // Owners<T>::adopt makes one for an object the game made before the owner existed (a captured state, a load).
 // Owners, their tables and their OwnedVectors live in owner memory (below), never in the low 4 GB.
 #pragma once
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <functional>
 #include <mutex>
 #include <new>
+#include <string>
 #include <unordered_map>
 #include <utility>
 #include <vector>
@@ -24,40 +28,145 @@
 namespace game {
 
 // ---- memory of the 64-bit owners: never in the low 4 GB, where the exe's objects live (and a test harness keeps its copies of them).
-// Windows: a heap of our own, made after the game has reserved its low 4 GB. Elsewhere: pages of their own, which the system places high.
+constexpr std::uint64_t kOwnerLimit = std::uint64_t(1) << 32;         // owner memory lies at or above this
+constexpr std::size_t kOwnerGranule = std::size_t(1) << 16;           // Windows' allocation granularity; the first granule below 4 GB is never mapped
+using OwnerSink = void (*)(const char* text, bool fatal);       // boot/main.cpp sets it to glog / gstop; without it the text goes to stderr
+inline OwnerSink& ownerSink() { static OwnerSink sink = nullptr; return sink; }
+inline std::uintptr_t& ownerFirstBlock() { static std::uintptr_t first = 0; return first; }
+inline bool ownerAbove4GB(const void* block) { return (reinterpret_cast<std::uintptr_t>(block) >> 32) != 0; }
+inline void ownerSay(const char* text, bool fatal) {
+    if (ownerSink()) ownerSink()(text, fatal);
+    else { std::fprintf(stderr, "%s\n", text); std::fflush(stderr); }
+}
+[[noreturn]] inline void ownerStop(const char* what, const void* block) {
+    char text[300]; std::snprintf(text, sizeof text, "native64: owner memory stops: %s (block at %p, must be at or above 4 GB)", what, block);
+    ownerSay(text, true); std::abort();
+}
+// Reserve exact addresses only. Never replace a mapping belonging to the host or guest.
+inline void* ownerMap(std::uintptr_t address, std::size_t size, bool writable) {
+    void* at = reinterpret_cast<void*>(address);
 #if defined(_WIN32)
-inline HANDLE ownerHeap() { static const HANDLE heap = HeapCreate(0, 0, 0); return heap; }
+    return VirtualAlloc(at, size, writable ? MEM_RESERVE | MEM_COMMIT : MEM_RESERVE,
+                        writable ? PAGE_READWRITE : PAGE_NOACCESS);
+#else
+    void* got = mmap(at, size, writable ? PROT_READ | PROT_WRITE : PROT_NONE,
+                     MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    if (got == at) return got;
+    if (got != MAP_FAILED) munmap(got, size);
+    return nullptr;
+#endif
+}
+inline void ownerReserveBand() {
+    static const auto band = ownerMap(kOwnerLimit, kOwnerLimit, false);
+    if (!band) ownerStop("cannot reserve 4-8 GB", nullptr);
+}
+#if defined(BSP_CHECK_ADDRESSES)
+// A zero-extended cast cannot reach the 4-8 GB guard. Protect a second window just
+// beyond runtime/mem.cpp's guest pool and place checked pages at matching offsets.
+constexpr auto kOwnerWindow = kOwnerLimit / 16;
+constexpr auto kOwnerLow = kOwnerLimit - 2 * kOwnerWindow;
+inline void ownerGuards() {
+    ownerReserveBand();
+    static const auto low = ownerMap(kOwnerLow, kOwnerWindow, false);
+    if (!low) ownerStop("cannot reserve truncated owner addresses", nullptr);
+}
+#if !defined(_WIN32)
+inline const bool ownerGuardsAtStartup = (ownerGuards(), true);
+#endif
+inline void* ownerCheckedPage(std::size_t size) {
+    ownerGuards();
+    if (size > kOwnerWindow) throw std::bad_alloc();
+    static std::atomic<std::uintptr_t> next{0};
+    const auto stride = (size + kOwnerGranule - 1) & ~(kOwnerGranule - 1);
+    for (unsigned i = 0; i < 32768; ++i) {
+        const auto pos = next.fetch_add(stride, std::memory_order_relaxed);
+        const auto offset = pos % kOwnerWindow + size <= kOwnerWindow ? pos % kOwnerWindow : 0;
+        const auto base = (2 + (pos / kOwnerWindow) % 30000) * kOwnerLimit;
+        if (void* page = ownerMap(base + kOwnerLow + offset, size, true)) return page;
+    }
+    throw std::bad_alloc();
+}
+#endif
+#if defined(_WIN32)
+inline HANDLE ownerHeapMade() {
+#if defined(BSP_CHECK_ADDRESSES)
+    ownerGuards();
+#endif
+    for (int attempt = 0; ; ++attempt) {
+        HANDLE heap = HeapCreate(0, 0, 0);
+        void* probe = heap ? HeapAlloc(heap, 0, 16) : nullptr;
+        if (!probe) ownerStop("cannot allocate first heap block", nullptr);
+        if (ownerAbove4GB(probe)) {
+            ownerFirstBlock() = reinterpret_cast<std::uintptr_t>(probe);
+            HeapFree(heap, 0, probe);
+            return heap;
+        }
+        if (attempt) ownerStop("heap first block below 4 GB after retry", probe);
+        HeapDestroy(heap);
+        ownerReserveBand();
+    }
+}
+inline HANDLE ownerHeap() { static const HANDLE heap = ownerHeapMade(); return heap; }
 #endif
 inline void* ownerAllocate(std::size_t bytes) {
-#if defined(_WIN32)
+#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
     void* block = HeapAlloc(ownerHeap(), 0, bytes);
+    if (!block) throw std::bad_alloc();
+    if (!ownerAbove4GB(block)) ownerStop("heap block is below 4 GB", block);
+    return block;
+#else
+    if (bytes > SIZE_MAX - 16) throw std::bad_alloc();
+#if defined(BSP_CHECK_ADDRESSES)
+    void* block = ownerCheckedPage(bytes + 16);
 #else
     void* block = mmap(nullptr, bytes + 16, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    if (block == MAP_FAILED) block = nullptr;
-    else { *static_cast<std::size_t*>(block) = bytes + 16; block = static_cast<char*>(block) + 16; }
+    if (block == MAP_FAILED) throw std::bad_alloc();
 #endif
-    if (!block) throw std::bad_alloc();
-    return block;
+    if (!ownerAbove4GB(block)) ownerStop("owner page is below 4 GB", block);
+    *static_cast<std::size_t*>(block) = bytes + 16;
+    return static_cast<char*>(block) + 16;
+#endif
 }
 inline void ownerRelease(void* block) {
     if (!block) return;
-#if defined(_WIN32)
+#if defined(_WIN32) && !defined(BSP_CHECK_ADDRESSES)
     HeapFree(ownerHeap(), 0, block);
+#elif defined(_WIN32)
+    VirtualFree(static_cast<char*>(block) - 16, 0, MEM_RELEASE);
 #else
     char* start = static_cast<char*>(block) - 16;
     munmap(start, *reinterpret_cast<std::size_t*>(start));
 #endif
 }
+inline std::uintptr_t ownerHeapStart() {
+    static const bool said = [] {
+#if defined(_WIN32)
+        (void)ownerHeap();
+#else
+        void* probe = ownerAllocate(1);
+        ownerFirstBlock() = reinterpret_cast<std::uintptr_t>(probe);
+        ownerRelease(probe);
+#endif
+        char line[120]; std::snprintf(line, sizeof line, "native64: owner heap at 0x%llx", static_cast<unsigned long long>(ownerFirstBlock()));
+        ownerSay(line, false); return true;
+    }();
+    (void)said;
+    return ownerFirstBlock();
+}
 template <class T> struct OwnerMemory {
     using value_type = T;
     OwnerMemory() = default;
     template <class U> OwnerMemory(const OwnerMemory<U>&) {}
-    T* allocate(std::size_t n) { return static_cast<T*>(ownerAllocate(n * sizeof(T))); }
+    T* allocate(std::size_t n) {
+        if (n > SIZE_MAX / sizeof(T)) throw std::bad_array_new_length();
+        return static_cast<T*>(ownerAllocate(n * sizeof(T)));
+    }
     void deallocate(T* p, std::size_t) { ownerRelease(p); }
     template <class U> bool operator==(const OwnerMemory<U>&) const { return true; }
     template <class U> bool operator!=(const OwnerMemory<U>&) const { return false; }
 };
 template <class T> using OwnedVector = std::vector<T, OwnerMemory<T>>;
+using OwnedText = std::basic_string<char, std::char_traits<char>, OwnerMemory<char>>;   // the text of an owner (marshal rule String->std::string)
 
 struct Handle {
     std::uint32_t slot = 0, generation = 0;                      // generation 0 = no owner
@@ -125,6 +234,22 @@ public:
         std::lock_guard<std::mutex> lock(mutex_);
         const auto found = byAddress_.find(address);
         return found == byAddress_.end() ? Handle{} : found->second;
+    }
+    // The shell (the game's object) of a live handle, 0 for none: the way back of handleOf, for the twin marshallers' ptr->handle export (own/native64).
+    std::uint32_t shellOf(Handle handle) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!at(handle)) return 0;
+        for (const auto& entry : byAddress_) if (entry.second == handle) return entry.first;
+        return 0;
+    }
+    // f(shell address, owner) for every owner there is (the twin marshallers' export of a row that makes its object itself). f must not make or drop owners.
+    template <class F> void each(F&& f) {
+        std::vector<std::pair<std::uint32_t, T*>> all;                    // f runs with the lock let go: a function that stops the case by a jump (the judge's fault handler, a giant block) must not leave the lock held (S3b 20.12: the next case waited for ever)
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            for (const auto& entry : byAddress_) if (T* owner = at(entry.second)) all.emplace_back(entry.first, owner);
+        }
+        for (const auto& one : all) f(one.first, *one.second);
     }
     std::size_t size() {
         std::lock_guard<std::mutex> lock(mutex_);

@@ -17,11 +17,11 @@ L.DIR = ROOT + r'\w4060.lock'
 L.WAITERS = 'C:/BSP/g2d_wt/out/win4060_waiters'
 
 
-def ps(script):
+def ps(script, timeout=None, tries=2):   # lenovo_lock (lockfix 20/12) calls ps(script, tries=1): same signature, win4060's own bounded transport
     script = script.replace(r"New-Item -ItemType Directory -Path 'D:\BSP_test' -Force", "New-Item -ItemType Directory -Path '%s' -Force" % ROOT).replace("'lenovo.lock.stale_'", "'w4060.lock.stale_'")
     enc = base64.b64encode(script.encode('utf-16-le')).decode()
     r = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', JUMP, 'ssh -o BatchMode=yes %s "powershell -NoProfile -EncodedCommand %s"' % (ALIAS, enc)],
-                       stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=90)
+                       stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout or 90)
     return r.returncode, '\n'.join(l for l in (r.stdout or '').splitlines() if not l.startswith('#< CLIXML') and not l.startswith('<Objs')).strip()
 
 

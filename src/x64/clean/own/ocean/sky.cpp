@@ -1,5 +1,6 @@
 // sky.cpp - colours of the sky, objects of the weather, and the pictures of moving light and surf that the game paints itself.
 #include "ocean_types.h"
+#include "own/effects/cloud_puffs.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::ocean {
@@ -49,15 +50,16 @@ Vec4* mix(Vec4* out, const Vec4* from, const Vec4* to, const float* part) {
 struct Colour { u8 blue, green, red, alpha; };
 Vec4* sampleStrip(Vec4* out, const Array<Colour>* strip, float at, bool isRing) {
     const s32 count = strip->count;
-    const float place = static_cast<float>(count) * at - 0.5f;
+    const float place = static_cast<float>(static_cast<double>(count) * at - 0.5);
     const s32 first = static_cast<s32>(place);
-    const s32 second = isRing ? (first + 1) % count : std::clamp(first + 1, 0, count - 1);
+    const s32 next = static_cast<s32>(static_cast<u32>(first) + 1);
+    const s32 second = isRing ? next % count : next < 0 ? 0 : std::min(next, static_cast<s32>(static_cast<u32>(count) - 1));
     const auto colourAt = [&](s32 i) {
-        const Colour c = (*strip)[i];
+        const Colour c = *strip->place(i);
         return Vec4{static_cast<float>(c.red) / 255, static_cast<float>(c.green) / 255, static_cast<float>(c.blue) / 255, static_cast<float>(c.alpha) / 255};
     };
     const Vec4 a = colourAt(first), b = colourAt(second);
-    const float part = place - static_cast<float>(first);
+    const float part = static_cast<float>(static_cast<double>(place) - first);
     mix(out, &a, &b, &part);
     return out;
 }
@@ -82,13 +84,13 @@ WeatherObject* createWeather(void*, u32 unknown8, const Vec3* unknownC, float un
     constexpr u32 kRoom = 0x38;
     return constructWeather(static_cast<WeatherObject*>(allocate(kRoom)), unknown8, unknownC, unknown18, unknown1C);
 }
-struct Layer { u32 table, unknown4, number; };
-struct LayerSet { u8 a[0x1C]; Array<Ref<Layer>> layers; u8 b[0x6C - 0x28]; u8 first[0x18], second[4]; };
-AT(LayerSet, second, 0x84);
-void drawLayers(LayerSet* self, u32 buffer) {
-    for (const Ref<Layer>& layer : self->layers) callVirtual(layer.get(), 2, {(layer->number << 7) + buffer, self->first, self->second});
+// the puffs of a kind of cloud are the "layers" the exe draws: its list lies in the kind's owner (effects/cloud_puffs.h)
+void drawLayers(::effects::CloudKind* self, u32 buffer) { ::effects::puffsOf(self).writeQuads(buffer); }
+u32 layerNumber(::effects::CloudKind* self, s32 i) {
+    u32 number = 0;
+    ::effects::puffsOf(self).numberAt(i, number);                          // a place outside the list (the exe reads a wild word there): 0
+    return number;
 }
-u32 layerNumber(LayerSet* self, s32 i) { return self->layers[i]->number; }
 
 x32::Rep rows[] = {
     {0xBBC5F0, "ocean_sky", "registerCaustics", GAME_MEMBER(registerFactory<::game::exe::vtable::OceanCaustics>)},

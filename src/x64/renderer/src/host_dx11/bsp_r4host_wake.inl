@@ -15,6 +15,8 @@
 #include "ocean_v5/wake_s2_src.h"   // g_wakeS2Src: wake_s2.hlsli as text (renderer/build.py), for the VS patch
 #include "ocean_v5/v5_wake_cs.h"    // g_csWakeFoam: CS_WakeFoam (wake_foam_cs.hlsl)
 #include "ocean_v5/v5_wake_trail_cs.h"   // g_csWakeTrail: CS_WakeTrail (wake_trail_cs.hlsl), v9b
+#include "ocean_v5/v5_wakebuf_cs.h"         // wakebuf 19/12: g_csWakeBuf (CS_WakeBuf, wake_buf_cs.hlsl): the per-ship wake terms once per texel of the cascades
+#include "ocean_v5/v5_wakebuf_check_cs.h"   // wakebuf 19/12: g_csWakeBufCheck (CS_WakeBufCheck): startup self-test, buffer vs the analytic per-ship loop
 // ---- trace state (tools/render_replay, 17/12): host passes that keep state from frame to frame (foam histories, clocks, ship paths) write
 // it into a trace when the recording starts (OP_HOST_STATE: u32 kind + bytes), so a replay starts from what the game had, not from empty.
 constexpr uint16_t OP_HOST_STATE = 0x1B3;   // only in traces (bsp_r4host traceBegin); the game never sends it
@@ -54,6 +56,31 @@ static ComPtr<ID3D11ComputeShader> g_csTrail; static ComPtr<ID3D11Texture2D> g_t
 static ComPtr<ID3D11Texture2D> g_foam[2]; static ComPtr<ID3D11ShaderResourceView> g_foamSrv[2]; static ComPtr<ID3D11UnorderedAccessView> g_foamUav[2];
 static int g_cur = 0, g_ox = 0, g_oz = 0; static bool g_originSet = false; static uint32_t g_csFrame = ~0u;
 static void stateApply();   // trace state (below): applied once init() has the textures
+// ---- wakebuf 19/12 (ocean step 3, MOD\docs\perf\OCEAN_OPT_1219.md; spec E:/BSP_wt/wakebuf_art/SPEC.md): world-space wake buffer.
+// The only wake path (19/12: the per-pixel loop over the ships and its ini switch are gone): CS_WakeBuf evaluates the per-ship wake code
+// (height, arms, near foam, flow, far wash) once per texel of N camera-centred cascades (S x S texels, t_c = t0 4^c, RGBA16F
+// Texture2DArray, 6 slices per cascade) after the trail maps; the sea PS (g_psOceanV5Wake: V5_WAKE=1) reads it at t16 with cbWakeBuf at b4.
+// v2 (19/12, Lenovo A/B of v1: the fill wrote all 3 x 768^2 texels, 85 MB of stores, +1.1-1.3 ms a frame whatever was on screen, and salvo
+// got 2.5 fps slower): one CS group per 8 x 8 tile, a tile is filled only when the PS can read it this frame (a ship's circle, inside the
+// sea draw's frustum, not under the finer cascade) or is a neighbour of such a tile; a byte per tile (t17) tells the PS which tiles it
+// reads (wake_buf.hlsli wbTileBits; the rest reads as "no wake", exactly what a full fill holds there).
+// Guards (owner rule: bugs become checks): BSPCHECK wakebuf at startup (self-test: a synthetic ship; 64 texel centres vs the analytic
+// loop; the PS read at 256 screen points of a synthetic camera, full fill vs culled fill over a NaN-cleared buffer, bit for bit; tile-mask
+// scan: every mask byte this frame's, every neighbour of a read tile filled), per sea draw (buffer + mask filled this frame and bound at
+// t16 / t17 / b4; the draw's view-projection the one the fill was culled with, else a full refill), per frame (the view-projection
+// passes the eye test, else no view cull); FAIL logged once and counted, exit summary.
+// Fault proofs (compile-time, default off): WAKEBUF_PLANT_NOFILL (no dispatch), WAKEBUF_PLANT_NOBIND (t16 not bound), WAKEBUF_PLANT_VPT
+// (view-projection transposed), in HLSL WAKEBUF_PLANT_NODILATE (neighbours of a read tile not filled).
+struct WbCb { float c[3][4], head[4], aa[4], test[4], cull[4], vp[4][4]; };   // cbWakeBuf (wake_buf.hlsli): wbC[3], wbHead, wbAa, wbTest, wbCull, wbVP
+static_assert(sizeof(WbCb) == 176, "cbWakeBuf");
+static ComPtr<ID3D11ComputeShader> g_csBuf, g_csBufChk; static ComPtr<ID3D11Buffer> g_bufCb;
+static ComPtr<ID3D11Texture2D> g_buf, g_mask; static ComPtr<ID3D11ShaderResourceView> g_bufSrv, g_maskSrv; static ComPtr<ID3D11UnorderedAccessView> g_bufUav, g_maskUav;
+static bool g_bufOk = false; static int g_bufTest = -1;   // -1 not run, 0 FAIL, 1 ok
+static int g_bufS = 0, g_bufN = 0; static uint32_t g_bufFrame = ~0u, g_bufFills = 0, g_bufDraws = 0, g_bufFail = 0; static float g_bufWorst = 0.f;
+static float g_bufVp[16]; static bool g_bufCulled = false;   // the view-projection the last fill was culled with (g_bufCulled = view cull on)
+static uint32_t g_bufRefills = 0, g_bufVpBad = 0, g_bufNoCullUntil = 0, g_bufCulledFills = 0;   // full refills (a sea draw with another view), frames whose view failed the eye test
+static bool bufActive() { return g_bufOk && g_bufTest == 1; }
+static void bufInit();   // below (after prepShip / runTrail): called by init()
 
 // v9 (21/12, owner on B10.47: the V turned with the ship and jumped after a turn): the path each ship really sailed. The midship
 // (hull origin of the list) lays an anchor every ds metres of travel (ds = L / 4, 6..80 m); an anchor never moves; its tangent is the
@@ -189,6 +216,7 @@ static bool init() {
             g_ps.Reset(); Log("ship wake: trail maps (CS / texture array) failed: off"); return false; }
     }
     g_failed = false;
+    bufInit();   // wakebuf 19/12 (the only wake path): buffer, tile mask, shaders, startup self-test (needs g_cb + trail maps)
     stateApply();
     Log("ship wake: ready (PS %zu bytes, CS %zu bytes, foam %dx%d x %.0f m), at most %d ships, old trail %d%%, normal gain %d%%, foam %d%%, sea VS patched %u",
         sizeof g_psOceanV5Wake, sizeof g_csWakeFoam, kTex, kTex, kTexel, g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_vsPatched);
@@ -358,8 +386,254 @@ static void stateApply() {   // after init(): textures exist
 }
 static void stateLoad(const uint8_t* p, size_t n) { g_statePending.assign(p, p + n); if (g_ps) stateApply(); }
 
-// called at the end of v5::beforeDraw: the ocean PS and its inputs are bound. eye = cEyePos (PS c6) of the ocean draw
-static bool beforeOcean(const float eye[3]) {   // true = the wake PS is bound for this draw
+// cbWake head + ships (beforeOcean and the wakebuf self-test)
+static void fillShips(Cb& c, const Prep* pick, uint32_t n, float Hs) {
+    c.head[0] = (float)n; c.head[1] = g_v.oceanV5WakeOld / 100.f; c.head[2] = g_v.oceanV5WakeGain / 100.f; c.head[3] = g_wakeFadeEnd - 1000.f;
+    c.box[0] = c.box[1] = 1e30f; c.box[2] = c.box[3] = -1e30f;
+    c.light[0] = 0.f; c.light[1] = g_v.oceanV5WakeFoam / 100.f; c.light[2] = g_v.oceanV5WakeVs ? 1.f : 0.f; c.light[3] = Hs;
+    for (uint32_t k = 0; k < n; k++) {
+        const Prep& p = pick[k];
+        memcpy(c.P[k * kPts], p.P, sizeof p.P); memcpy(c.Q[k * kPts], p.Q, sizeof p.Q);   // v9 path (unused anchors: 0, wkH.w says how many)
+        memcpy(c.M[k], p.m, 16);
+        memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16); memcpy(c.h[k], p.h, 16);
+        c.box[0] = std::min(c.box[0], p.box[0]); c.box[1] = std::min(c.box[1], p.box[1]); c.box[2] = std::max(c.box[2], p.box[2]); c.box[3] = std::max(c.box[3], p.box[3]);
+    }
+}
+
+// view-projection rows (clip_i = dot(row_i, (x, y, z, 1)), the sea VS's r3 . C[15..18]): inverse, NDC -> world
+static bool vpInverse(const float m[16], double inv[16]) {   // Gauss-Jordan, partial pivot
+    double a[4][8]; for (int r = 0; r < 4; r++) for (int c = 0; c < 8; c++) a[r][c] = c < 4 ? (double)m[r * 4 + c] : (c - 4 == r ? 1.0 : 0.0);
+    for (int c = 0; c < 4; c++) {
+        int p = c; for (int r = c + 1; r < 4; r++) if (fabs(a[r][c]) > fabs(a[p][c])) p = r;
+        if (!(fabs(a[p][c]) > 1e-12)) return false;
+        if (p != c) for (int k = 0; k < 8; k++) std::swap(a[p][k], a[c][k]);
+        const double d = a[c][c]; for (int k = 0; k < 8; k++) a[c][k] /= d;
+        for (int r = 0; r < 4; r++) if (r != c) { const double f = a[r][c]; if (f != 0.0) for (int k = 0; k < 8; k++) a[r][k] -= f * a[c][k]; }
+    }
+    for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) inv[r * 4 + c] = a[r][c + 4];
+    return true;
+}
+static bool vpUnproject(const double inv[16], double x, double y, double z, double o[3]) {
+    double v[4]; for (int r = 0; r < 4; r++) v[r] = inv[r * 4] * x + inv[r * 4 + 1] * y + inv[r * 4 + 2] * z + inv[r * 4 + 3];
+    if (!(fabs(v[3]) > 1e-12)) return false;
+    for (int k = 0; k < 3; k++) o[k] = v[k] / v[3];
+    return std::isfinite(o[0]) && std::isfinite(o[1]) && std::isfinite(o[2]);
+}
+// BSPCHECK wakebuf (per frame, before the view cull is used): in the row convention CS_WakeBuf culls with, NDC (0, 0, 0) = the centre of
+// the near plane lies next to the eye and NDC (0, 0, 0.9) straight ahead of it along the same ray as (0, 0, 0.5). A transposed / foreign
+// matrix fails: the fill then runs without the view cull (correct, only slower)
+static bool vpEyeOk(const float vp[16], const float eye[3]) {
+    double inv[16], a[3], b[3], c[3]; if (!vpInverse(vp, inv) || !vpUnproject(inv, 0, 0, 0, a) || !vpUnproject(inv, 0, 0, 0.5, b) || !vpUnproject(inv, 0, 0, 0.9, c)) return false;
+    double da = 0, db = 0, dc = 0, dot = 0;
+    for (int k = 0; k < 3; k++) { da += (a[k] - eye[k]) * (a[k] - eye[k]); db += (b[k] - eye[k]) * (b[k] - eye[k]); dc += (c[k] - eye[k]) * (c[k] - eye[k]); dot += (b[k] - eye[k]) * (c[k] - eye[k]); }
+    return da < 20.0 * 20.0 && dc > db && db > 0.0 && dot > 0.999 * sqrt(db * dc);
+}
+// ---- wakebuf: cascades + CS_WakeBuf (b3 = cbWake of this frame and its trail maps at t15 must be current)
+// vp = the view-projection to cull with (nullptr = no view cull); inner = skip the tiles deep inside the finer cascade
+static void bufCascades(WbCb& w, const float eye[3], const Prep* pick, uint32_t n, const float* vp, bool inner) {
+    w = WbCb{};
+    const float S = (float)g_bufS, t0 = g_v.oceanV5WakeBufNear / 100.f;
+    float ox = 0.f, oz = 0.f;   // cascade 0: toward the nearest ship's midship (chase camera: the hull and the water before it), at most 0.3 S t0
+    if (n) {
+        const Prep& p = pick[0]; const float mx = p.a[0] - p.a[2] * 0.5f * p.b[0], mz = p.a[1] - p.a[3] * 0.5f * p.b[0];
+        ox = mx - eye[0]; oz = mz - eye[2]; const float l = sqrtf(ox * ox + oz * oz), lim = 0.3f * S * t0;
+        if (l > lim) { ox *= lim / l; oz *= lim / l; }
+    }
+    float ac = 0.f; for (uint32_t k = 0; k < n; k++) ac += pick[k].dd[3];
+    for (int ci = 0; ci < g_bufN; ci++) {
+        const float t = t0 * (float)(1 << (2 * ci)), cx = eye[0] + (ci == 0 ? ox : 0.f), cz = eye[2] + (ci == 0 ? oz : 0.f);
+        w.c[ci][0] = floorf((cx - 0.5f * S * t) / t) * t; w.c[ci][1] = floorf((cz - 0.5f * S * t) / t) * t;   // corner on the cascade's world grid
+        w.c[ci][2] = t; w.c[ci][3] = 1.f / (S * t);
+        w.aa[ci] = 0.6f * t * g_v.oceanV5WakeBufAa / 100.f;
+    }
+    w.head[0] = S; w.head[1] = (float)g_bufN; w.head[2] = ac / std::max((float)n, 1.f); w.head[3] = 8.f; w.aa[3] = 1.f;
+    // view cull: the sea's world xz (v5.zw) is the projected point itself; the slab +-30 m holds every wave and wake height, the 20 m
+    // margin the pixel footprint and rounding
+    w.cull[0] = vp ? 1.f : 0.f; w.cull[1] = 20.f; w.cull[2] = 30.f; w.cull[3] = inner ? 1.f : 0.f;
+    if (vp) memcpy(w.vp, vp, 64);
+}
+static bool bufUpload(const WbCb& w) {
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_bufCb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return false;
+    memcpy(ms.pData, &w, sizeof w); ctx->Unmap(g_bufCb.Get(), 0); return true;
+}
+static void bufDispatch() {
+    ID3D11ShaderResourceView* ns[2] = {nullptr, nullptr}; ctx->PSSetShaderResources(16, 2, ns);   // the UAVs are never bound while the PS still has the SRVs
+    ID3D11UnorderedAccessView* out[2] = {g_bufUav.Get(), g_maskUav.Get()}; ID3D11ShaderResourceView* tr = g_trailSrv.Get(); ID3D11Buffer* cbs[2] = {g_cb.Get(), g_bufCb.Get()};
+    ctx->CSSetShader(g_csBuf.Get(), nullptr, 0); ctx->CSSetConstantBuffers(3, 2, cbs); ctx->CSSetShaderResources(15, 1, &tr); ctx->CSSetUnorderedAccessViews(0, 2, out, nullptr);
+    ctx->Dispatch((UINT)g_bufS / 8, (UINT)g_bufS / 8, (UINT)g_bufN);
+    ID3D11UnorderedAccessView* nu[2] = {nullptr, nullptr}; ID3D11Buffer* nb[2] = {nullptr, nullptr};
+    ctx->CSSetUnorderedAccessViews(0, 2, nu, nullptr); ctx->CSSetShaderResources(15, 1, ns); ctx->CSSetConstantBuffers(3, 2, nb); ctx->CSSetShader(nullptr, nullptr, 0);
+}
+// once per frame, after the cbWake upload + runTrail; vp = the sea draw's view-projection (nullptr = unknown). A later sea draw of the
+// same frame with another view-projection than the one the fill was culled with: filled again without the view cull (and no view cull
+// for the next 600 frames), so no draw ever reads a tile culled for another view
+static void bufRun(const float eye[3], const Prep* pick, uint32_t n, const float* vp) {
+    bool cull = vp != nullptr && g_frame >= g_bufNoCullUntil;
+    if (g_bufFrame == g_frame) {
+        if (!g_bufCulled || (vp && !memcmp(vp, g_bufVp, sizeof g_bufVp))) return;
+        g_bufNoCullUntil = g_frame + 600u; cull = false;
+        if (g_bufRefills++ == 0) Log("ship wake buffer: frame %u has sea draws with two views: filled again without the view cull (none for 600 frames)", g_frame);
+    }
+    float m[16] = {};
+    if (cull) {
+        memcpy(m, vp, sizeof m);
+#ifdef WAKEBUF_PLANT_VPT
+        for (int r = 0; r < 4; r++) for (int c = r + 1; c < 4; c++) std::swap(m[r * 4 + c], m[c * 4 + r]);   // fault proof: the matrix transposed
+#endif
+        if (!vpEyeOk(m, eye)) {
+            cull = false;
+            if (g_bufVpBad++ == 0) Log("BSPCHECK wakebuf FAIL: the sea draw's view-projection does not put the near plane at the eye %.1f %.1f %.1f (frame %u): filled without the view cull",
+                                       eye[0], eye[1], eye[2], g_frame);
+        }
+    }
+    GpuSection gpuTrails(PG_TRAILS);   // gpuprof: charged to "trails" with the trail / foam CS, not to the sea draw
+    WbCb w; bufCascades(w, eye, pick, n, cull ? m : nullptr, true);
+    if (!bufUpload(w)) return;
+#ifndef WAKEBUF_PLANT_NOFILL
+    bufDispatch();
+    g_bufFrame = g_frame; g_bufFills++; g_bufCulled = cull; g_bufCulledFills += cull ? 1u : 0u;
+    if (vp) memcpy(g_bufVp, vp, sizeof g_bufVp); else memset(g_bufVp, 0, sizeof g_bufVp);
+#endif
+}
+// self-test helpers: run CS_WakeBufCheck (mode, points) into g_chk (+ counters), read back
+static ComPtr<ID3D11Buffer> g_chkBuf, g_chkStage, g_cntBuf, g_cntStage, g_ptsBuf; static ComPtr<ID3D11UnorderedAccessView> g_chkUav, g_cntUav; static ComPtr<ID3D11ShaderResourceView> g_ptsSrv;
+constexpr int kChk = 768;   // float4 entries: mode 0 2 x 64, mode 1 3 x 256
+static bool bufCheckRun(WbCb w, float mode, float count, UINT groups, std::vector<float>& out, uint32_t cnt[4]) {
+    w.test[0] = count; w.test[1] = mode; if (!bufUpload(w)) return false;
+    const UINT zero[4] = {0, 0, 0, 0}; ctx->ClearUnorderedAccessViewUint(g_cntUav.Get(), zero);
+    const float z4[4] = {0, 0, 0, 0}; ctx->ClearUnorderedAccessViewFloat(g_chkUav.Get(), z4);
+    ID3D11ShaderResourceView* in[4] = {g_trailSrv.Get(), g_bufSrv.Get(), g_maskSrv.Get(), g_ptsSrv.Get()}; ID3D11UnorderedAccessView* o[2] = {g_chkUav.Get(), g_cntUav.Get()};
+    ID3D11Buffer* cbs[2] = {g_cb.Get(), g_bufCb.Get()}; const UINT keep[2] = {0, 0};
+    ctx->CSSetShader(g_csBufChk.Get(), nullptr, 0); ctx->CSSetConstantBuffers(3, 2, cbs); ctx->CSSetShaderResources(15, 4, in); ctx->CSSetSamplers(13, 1, g_smp.GetAddressOf());
+    ctx->CSSetUnorderedAccessViews(2, 2, o, keep);
+    ctx->Dispatch(groups, 1, 1);
+    ID3D11UnorderedAccessView* nu[2] = {nullptr, nullptr}; ID3D11ShaderResourceView* ns[4] = {nullptr, nullptr, nullptr, nullptr}; ID3D11Buffer* nb[2] = {nullptr, nullptr};
+    ctx->CSSetUnorderedAccessViews(2, 2, nu, nullptr); ctx->CSSetShaderResources(15, 4, ns); ctx->CSSetConstantBuffers(3, 2, nb); ctx->CSSetShader(nullptr, nullptr, 0);
+    ctx->CopyResource(g_chkStage.Get(), g_chkBuf.Get()); ctx->CopyResource(g_cntStage.Get(), g_cntBuf.Get());
+    D3D11_MAPPED_SUBRESOURCE ms;
+    if (FAILED(ctx->Map(g_chkStage.Get(), 0, D3D11_MAP_READ, 0, &ms))) return false;
+    out.assign((const float*)ms.pData, (const float*)ms.pData + kChk * 4); ctx->Unmap(g_chkStage.Get(), 0);
+    if (FAILED(ctx->Map(g_cntStage.Get(), 0, D3D11_MAP_READ, 0, &ms))) return false;
+    memcpy(cnt, ms.pData, 16); ctx->Unmap(g_cntStage.Get(), 0);
+    return true;
+}
+// a synthetic camera in the sea VS's row convention (clip_i = dot(row_i, P), D3D clip: |x|, |y| <= w, 0 <= z <= w)
+struct TestCam { float vp[16], eye[3], f[3], r[3], u[3], th, tv; };
+static void testCamera(TestCam& k, const float eye[3], const float at[3], float fovV, float aspect) {
+    float f[3] = {at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]}; float l = sqrtf(f[0] * f[0] + f[1] * f[1] + f[2] * f[2]); for (float& x : f) x /= l;
+    float r[3] = {f[2], 0.f, -f[0]}; l = sqrtf(r[0] * r[0] + r[2] * r[2]); r[0] /= l; r[2] /= l;   // up x f (LH: x right)
+    const float u[3] = {f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]};   // f x r
+    k.tv = tanf(0.5f * fovV); k.th = k.tv * aspect; const float sx = 1.f / k.th, sy = 1.f / k.tv, zn = 1.f, zf = 20000.f, A = zf / (zf - zn), B = -zn * A;
+    auto d = [&](const float* v) { return v[0] * eye[0] + v[1] * eye[1] + v[2] * eye[2]; };
+    const float rows[4][4] = {{r[0] * sx, r[1] * sx, r[2] * sx, -d(r) * sx}, {u[0] * sy, u[1] * sy, u[2] * sy, -d(u) * sy}, {f[0] * A, f[1] * A, f[2] * A, -d(f) * A + B}, {f[0], f[1], f[2], -d(f)}};
+    memcpy(k.vp, rows, 64); memcpy(k.eye, eye, 12); memcpy(k.f, f, 12); memcpy(k.r, r, 12); memcpy(k.u, u, 12);
+}
+// startup self-test (BSPCHECK wakebuf): one synthetic ship at the origin (L 180, B 18, 15 m/s, straight: no path).
+// 1. the buffer filled for it without view cull; CS_WakeBufCheck mode 0: 64 texel centres (cascade 0 / 1 / 2), the analytic per-ship
+//    loop with the cascade's bake aa against the PS reconstruction; ok = all within 0.02 (height 0.02 + 1 %), >= 16 points non-trivial.
+// 2. a synthetic camera looking down the wake: the PS read (wbSample) at a 16 x 16 grid of screen points (edges included) on the sea
+//    after a full fill, then after a culled fill (view + inner cull) into a buffer cleared to NaN: bit-equal at every point (a tile the
+//    PS reads that the culled fill skipped, or a stale tap, shows as a difference / NaN). ok = all equal, >= 128 points, >= 24 non-trivial.
+// 3. CS_WakeBufCheck mode 2 on the culled fill: every mask byte this fill's, every neighbour of a CORE tile written, CORE tiles > 0.
+static bool bufSelfTest() {
+    wake::Ship2 s{}; s.x = 0.f; s.z = 0.f; s.fwdX = 0.f; s.fwdZ = 1.f; s.speed = 15.f; s.yawRate = 0.f; s.length = 180.f; s.beam = 18.f; s.mass = 0.f; s.spare = 0.f;
+    const float eye[3] = {0.f, 30.f, 0.f}; Prep p{};
+    if (!prepShip(s, 0u, eye, p)) { Log("BSPCHECK wakebuf FAIL: self-test ship refused by prepShip"); return false; }
+    Cb c{}; fillShips(c, &p, 1, 1.5f);
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) { Log("BSPCHECK wakebuf FAIL: self-test map"); return false; }
+    memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
+    runTrail(1);
+    {   // check buffers: output (structured, 768 float4), counters (raw, 4 uint), points (structured, 256 float4), staging copies
+        D3D11_BUFFER_DESC bd{kChk * 16, D3D11_USAGE_DEFAULT, D3D11_BIND_UNORDERED_ACCESS, 0, D3D11_RESOURCE_MISC_BUFFER_STRUCTURED, 16};
+        D3D11_BUFFER_DESC cd{16, D3D11_USAGE_DEFAULT, D3D11_BIND_UNORDERED_ACCESS, 0, D3D11_RESOURCE_MISC_BUFFER_ALLOW_RAW_VIEWS, 0};
+        D3D11_UNORDERED_ACCESS_VIEW_DESC ud{}; ud.Format = DXGI_FORMAT_R32_TYPELESS; ud.ViewDimension = D3D11_UAV_DIMENSION_BUFFER; ud.Buffer.NumElements = 4; ud.Buffer.Flags = D3D11_BUFFER_UAV_FLAG_RAW;
+        D3D11_BUFFER_DESC sd = bd; sd.Usage = D3D11_USAGE_STAGING; sd.BindFlags = 0; sd.CPUAccessFlags = D3D11_CPU_ACCESS_READ; sd.MiscFlags = 0; sd.StructureByteStride = 0;
+        D3D11_BUFFER_DESC sc = cd; sc.Usage = D3D11_USAGE_STAGING; sc.BindFlags = 0; sc.CPUAccessFlags = D3D11_CPU_ACCESS_READ; sc.MiscFlags = 0;
+        if (FAILED(dev->CreateBuffer(&bd, nullptr, &g_chkBuf)) || FAILED(dev->CreateUnorderedAccessView(g_chkBuf.Get(), nullptr, &g_chkUav)) || FAILED(dev->CreateBuffer(&sd, nullptr, &g_chkStage))
+            || FAILED(dev->CreateBuffer(&cd, nullptr, &g_cntBuf)) || FAILED(dev->CreateUnorderedAccessView(g_cntBuf.Get(), &ud, &g_cntUav)) || FAILED(dev->CreateBuffer(&sc, nullptr, &g_cntStage))) {
+            Log("BSPCHECK wakebuf FAIL: self-test buffers"); return false; }
+    }
+    std::vector<float> r; uint32_t cnt[4] = {};
+    // 1. analytic texel centres, full fill
+    WbCb w; bufCascades(w, eye, &p, 1, nullptr, false); if (!bufUpload(w)) { Log("BSPCHECK wakebuf FAIL: self-test cbuffer"); return false; }
+    bufDispatch();
+    if (!bufCheckRun(w, 0.f, 64.f, 1, r, cnt)) { Log("BSPCHECK wakebuf FAIL: self-test read-back"); return false; }
+    int used = 0, nontriv = 0, worstK = -1, bad = 0; float worst = 0.f; const char* what = "";
+    static const char* kName[4] = {"height", "near foam", "arm foam", "arm slope"};
+    for (int k = 0; k < 64; k++) {
+        const int ci = k < 40 ? 0 : (k < 56 ? 1 : 2); if (ci >= g_bufN) continue;
+        used++; const float* a = &r[(2 * k) * 4]; const float* b = &r[(2 * k + 1) * 4];
+        if (fabsf(a[0]) > 0.01f || a[1] > 0.01f || a[2] > 0.01f) nontriv++;
+        for (int j = 0; j < 4; j++) {
+            const float tol = j == 0 ? 0.02f + 0.01f * fabsf(a[0]) : 0.02f, d = fabsf(a[j] - b[j]);
+            const bool fin = std::isfinite(a[j]) && std::isfinite(b[j]);
+            if (!fin || d > tol) bad++;
+            const float e = fin ? d / tol : 1e9f; if (e > worst) { worst = e; worstK = k; what = kName[j]; }
+        }
+    }
+    const bool ok1 = used > 0 && bad == 0 && nontriv >= 16;
+    g_bufWorst = worst;
+    Log("BSPCHECK wakebuf %s: %d texels vs the analytic wake (synthetic ship L 180 B 18 15 m/s, %d cascades of %d^2): %d out of tolerance, %d non-trivial (need 16), worst %.3g x tol (%s, point %d)",
+        ok1 ? "ok" : "FAIL", used, g_bufN, g_bufS, bad, nontriv, worst, what, worstK);
+    // 2. a camera 120 m up, off the starboard quarter, looking down the wake; 16 x 16 screen points on the sea plane
+    TestCam k; { const float e2[3] = {150.f, 120.f, 120.f}, at[3] = {0.f, 0.f, -250.f}; testCamera(k, e2, at, 0.75f, 1.6f); }
+    float pts[256][4] = {}; int np = 0;
+    for (int j = 0; j < 16; j++) for (int i = 0; i < 16; i++) {
+        const float nx = -0.995f + 1.99f * i / 15.f, ny = -0.995f + 1.99f * j / 15.f;
+        float d[3]; for (int q = 0; q < 3; q++) d[q] = k.f[q] + k.r[q] * nx * k.th + k.u[q] * ny * k.tv;
+        if (!(d[1] < -1e-3f)) continue;   // above the horizon
+        const float t = -k.eye[1] / d[1], dist = t * sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+        pts[np][0] = k.eye[0] + d[0] * t; pts[np][1] = k.eye[2] + d[2] * t; pts[np][2] = std::max(0.6f * dist * 0.0006f, 0.03f); np++;
+    }
+    {
+        D3D11_BUFFER_DESC pd{256 * 16, D3D11_USAGE_IMMUTABLE, D3D11_BIND_SHADER_RESOURCE, 0, D3D11_RESOURCE_MISC_BUFFER_STRUCTURED, 16}; D3D11_SUBRESOURCE_DATA sd{pts, 0, 0};
+        if (FAILED(dev->CreateBuffer(&pd, &sd, &g_ptsBuf)) || FAILED(dev->CreateShaderResourceView(g_ptsBuf.Get(), nullptr, &g_ptsSrv))) { Log("BSPCHECK wakebuf FAIL: self-test points"); return false; }
+    }
+    std::vector<float> full, culled;
+    bufCascades(w, k.eye, &p, 1, nullptr, false); if (!bufUpload(w)) return false;
+    bufDispatch();
+    if (!bufCheckRun(w, 1.f, (float)np, 4, full, cnt)) { Log("BSPCHECK wakebuf FAIL: self-test read-back"); return false; }
+    const float nan[4] = {NAN, NAN, NAN, NAN}; ctx->ClearUnorderedAccessViewFloat(g_bufUav.Get(), nan);
+    bufCascades(w, k.eye, &p, 1, k.vp, true); if (!bufUpload(w)) return false;
+    bufDispatch();
+    if (!bufCheckRun(w, 1.f, (float)np, 4, culled, cnt)) { Log("BSPCHECK wakebuf FAIL: self-test read-back"); return false; }
+    int diff = 0, firstDiff = -1, nt2 = 0;
+    for (int q = 0; q < np; q++) {
+        if (memcmp(&full[q * 12], &culled[q * 12], 48)) { diff++; if (firstDiff < 0) firstDiff = q; }
+        const float* a = &full[q * 12]; if (fabsf(a[0]) > 0.01f || a[4] > 0.01f || a[7] > 0.01f) nt2++;
+    }
+    const bool ok2 = np >= 128 && diff == 0 && nt2 >= 24;
+    Log("BSPCHECK wakebuf %s: culled fill vs full fill, PS read at %d screen points of a test camera: %d differ%s (first: point %d), %d non-trivial (need 24)",
+        ok2 ? "ok" : "FAIL", np, diff, diff ? " (a read tile skipped, or a stale / NaN tap)" : "", firstDiff, nt2);
+    // 3. tile-mask scan of the culled fill
+    const int nT = g_bufS / 8, tiles = nT * nT * g_bufN;
+    if (!bufCheckRun(w, 2.f, 0.f, (UINT)(tiles + 63) / 64, r, cnt)) { Log("BSPCHECK wakebuf FAIL: self-test read-back"); return false; }
+    const bool ok3 = cnt[0] == 0 && cnt[1] == 0 && cnt[2] > 0;
+    Log("BSPCHECK wakebuf %s: tile mask of the culled fill: %u of %d tiles read by the PS, %u filled (%.1f %%), %u neighbours of a read tile not filled, %u stale / wrong mask bytes",
+        ok3 ? "ok" : "FAIL", cnt[2], tiles, cnt[3], 100.0 * cnt[3] / std::max(tiles, 1), cnt[0], cnt[1]);
+    return ok1 && ok2 && ok3;
+}
+static void bufInit() {   // after init(): g_cb, g_trail exist. Any failure: no ship wake is drawn (one path, no fallback), BSPCHECK wakebuf FAIL
+    if (g_bufOk || g_bufTest >= 0) return;
+    g_bufTest = 0; g_bufS = g_v.oceanV5WakeBufTex; g_bufN = g_v.oceanV5WakeBufN;
+    D3D11_TEXTURE2D_DESC td{(UINT)g_bufS, (UINT)g_bufS, 1, (UINT)(6 * g_bufN), DXGI_FORMAT_R16G16B16A16_FLOAT, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS, 0, 0};
+    D3D11_TEXTURE2D_DESC md{(UINT)g_bufS / 8, (UINT)g_bufS / 8, 1, (UINT)g_bufN, DXGI_FORMAT_R8_UINT, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS, 0, 0};
+    D3D11_BUFFER_DESC bd{sizeof(WbCb), D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0};
+    if (FAILED(dev->CreateComputeShader(g_csWakeBuf, sizeof g_csWakeBuf, nullptr, &g_csBuf))
+        || FAILED(dev->CreateComputeShader(g_csWakeBufCheck, sizeof g_csWakeBufCheck, nullptr, &g_csBufChk)) || FAILED(dev->CreateBuffer(&bd, nullptr, &g_bufCb))
+        || FAILED(dev->CreateTexture2D(&td, nullptr, &g_buf)) || FAILED(dev->CreateShaderResourceView(g_buf.Get(), nullptr, &g_bufSrv)) || FAILED(dev->CreateUnorderedAccessView(g_buf.Get(), nullptr, &g_bufUav))
+        || FAILED(dev->CreateTexture2D(&md, nullptr, &g_mask)) || FAILED(dev->CreateShaderResourceView(g_mask.Get(), nullptr, &g_maskSrv)) || FAILED(dev->CreateUnorderedAccessView(g_mask.Get(), nullptr, &g_maskUav))) {
+        Log("BSPCHECK wakebuf FAIL: shaders / %dx%dx%d buffer / tile mask could not be created: no ship wake drawn", g_bufS, g_bufS, 6 * g_bufN); return; }
+    g_bufOk = true;
+    g_bufTest = bufSelfTest() ? 1 : 0;
+    g_chkBuf.Reset(); g_chkStage.Reset(); g_cntBuf.Reset(); g_cntStage.Reset(); g_ptsBuf.Reset(); g_chkUav.Reset(); g_cntUav.Reset(); g_ptsSrv.Reset();   // self-test only
+    Log("ship wake buffer: %s (%d cascades of %d x %d RGBA16F x 6 slices = %.1f MB, texel %.2f m x 4^c, filled per 8 x 8 tile)", g_bufTest == 1 ? "ready" : "self-test FAILED: no ship wake drawn (BSPCHECK wakebuf FAIL)",
+        g_bufN, g_bufS, g_bufS, g_bufS * g_bufS * 6.0 * g_bufN * 8.0 / 1048576.0, g_v.oceanV5WakeBufNear / 100.0);
+}
+
+// called at the end of v5::beforeDraw: the ocean PS and its inputs are bound. eye = cEyePos (PS c6) of the ocean draw, vp = its
+// cViewProjMat (VS constants, nullptr = unknown: the wake buffer is filled without the view cull)
+static bool beforeOcean(const float eye[3], const float* vp) {   // true = the wake PS is bound for this draw
     static bool vsBound = false;
     const bool fresh = g_v.oceanV5Wake && g_have && g_frame - g_listFrame <= kStale;
     static Prep pick[wake::kMaxShips]; uint32_t n = 0;
@@ -371,7 +645,7 @@ static bool beforeOcean(const float eye[3]) {   // true = the wake PS is bound f
     if (fresh) for (uint32_t i = 0; i < (uint32_t)g_ships.size() && n < wake::kMaxShips; i++) if (prepShip(g_ships[i], i < g_keys.size() ? g_keys[i] : 0u, eye, pick[n])) n++;
     if (n) g_lastShipFrame = g_frame;
     const bool foamLeft = g_foamOk && g_csRuns && g_frame - g_lastShipFrame < 60u * 120u;   // foam still fading for up to ~2 minutes after the last ship
-    if ((!n && !foamLeft) || !g_v.oceanV5Wake || !init()) {
+    if ((!n && !foamLeft) || !g_v.oceanV5Wake || !init() || !bufActive()) {   // one path (19/12): no buffer = no wake drawn
         if (vsBound) { ID3D11Buffer* z = nullptr; ctx->VSSetConstantBuffers(3, 1, &z); vsBound = false; }   // the patched VS reads 0 ships
         return false;
     }
@@ -379,16 +653,7 @@ static bool beforeOcean(const float eye[3]) {   // true = the wake PS is bound f
     if (n > most) { std::partial_sort(pick, pick + most, pick + n, [](const Prep& a, const Prep& b) { return a.d < b.d; }); n = most; }
     else std::sort(pick, pick + n, [](const Prep& a, const Prep& b) { return a.d < b.d; });
     Cb c{};
-    c.head[0] = (float)n; c.head[1] = g_v.oceanV5WakeOld / 100.f; c.head[2] = g_v.oceanV5WakeGain / 100.f; c.head[3] = g_wakeFadeEnd - 1000.f;
-    c.box[0] = c.box[1] = 1e30f; c.box[2] = c.box[3] = -1e30f;
-    c.light[0] = 0.f; c.light[1] = g_v.oceanV5WakeFoam / 100.f; c.light[2] = g_v.oceanV5WakeVs ? 1.f : 0.f; c.light[3] = Hs;
-    for (uint32_t k = 0; k < n; k++) {
-        const Prep& p = pick[k];
-        memcpy(c.P[k * kPts], p.P, sizeof p.P); memcpy(c.Q[k * kPts], p.Q, sizeof p.Q);   // v9 path (unused anchors: 0, wkH.w says how many)
-        memcpy(c.M[k], p.m, 16);
-        memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16); memcpy(c.h[k], p.h, 16);
-        c.box[0] = std::min(c.box[0], p.box[0]); c.box[1] = std::min(c.box[1], p.box[1]); c.box[2] = std::max(c.box[2], p.box[2]); c.box[3] = std::max(c.box[3], p.box[3]);
-    }
+    fillShips(c, pick, n, Hs);
     c.diff[3] = 0.f;   // unused since v12 (was the foam luminance cap)
     // v7 (19/12): decay / spreading on the real clock. PSC[34][0] (cElapsedTime of the game's ocean pass) runs with the ocean time, which
     // is ~0.06 x real seconds in this game (memory: ocean time rate): foam then lived ~500 s instead of 30 s and spread into one wide flat
@@ -403,12 +668,30 @@ static bool beforeOcean(const float eye[3]) {   // true = the wake PS is bound f
         memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
         runTrail(n);
     }
+    bufRun(eye, pick, n, vp);   // wakebuf: once per frame (again for another view), after the cbWake upload + trail maps above
     ctx->PSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); ctx->VSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); vsBound = true;
     ID3D11ShaderResourceView* fs[2] = {g_foamOk ? g_foamSrv[g_cur].Get() : nullptr, g_trailSrv.Get()};
     ctx->PSSetShaderResources(14, 2, fs); g_b.srv[14] = fs[0]; g_b.srv[15] = fs[1]; ctx->VSSetShaderResources(14, 2, fs);
     ctx->PSSetSamplers(13, 1, g_smp.GetAddressOf()); g_b.smp[13] = g_smp.Get(); ctx->VSSetSamplers(13, 1, g_smp.GetAddressOf());
     g_texDirty = true;
     ID3D11PixelShader* ps = g_v5NoAT && g_psNoAT ? g_psNoAT.Get() : g_ps.Get();   // oceanopt 19/12: no discard when the alpha test passes 1.0 (early Z)
+    {   // wakebuf: b4 + t16 + t17 for the wake PS (no per-ship loop); check what the context really holds (BSPCHECK wakebuf)
+        ctx->PSSetConstantBuffers(4, 1, g_bufCb.GetAddressOf());
+        ID3D11ShaderResourceView* bs[2] = {g_bufSrv.Get(), g_maskSrv.Get()};
+#ifdef WAKEBUF_PLANT_NOBIND
+        bs[0] = nullptr;
+#endif
+        ctx->PSSetShaderResources(16, 2, bs);
+        g_bufDraws++;
+        ID3D11ShaderResourceView* gs[2] = {nullptr, nullptr}; ID3D11Buffer* gc = nullptr; ctx->PSGetShaderResources(16, 2, gs); ctx->PSGetConstantBuffers(4, 1, &gc);
+        const bool bound = gs[0] && gs[0] == g_bufSrv.Get() && gs[1] && gs[1] == g_maskSrv.Get() && gc == g_bufCb.Get(), filled = g_bufFrame == g_frame;
+        const bool sameView = !g_bufCulled || (vp && !memcmp(vp, g_bufVp, sizeof g_bufVp));   // a culled fill read by a draw of another view
+        for (ID3D11ShaderResourceView* v : gs) if (v) v->Release(); if (gc) gc->Release();
+        if (!bound || !filled || !sameView) {
+            if (g_bufFail++ == 0) Log("BSPCHECK wakebuf FAIL: sea draw with the wake buffer %s (frame %u)",
+                                      !filled ? "not filled this frame" : !bound ? "not bound at t16 / t17 / b4" : "culled for another view", g_frame);
+        }
+    }
     ctx->PSSetShader(ps, nullptr, 0); g_b.ps = ps;   // the next draw binds its own PS again (g_b.ps differs)
     g_draws++; g_shipsDrawn += n;
     if (g_v.oceanV5WakeLog > 0 && n && g_frame % (uint32_t)g_v.oceanV5WakeLog == 0) {   // ocean_v5_wake_log N (replays): the nearest ship's constants every N frames
@@ -423,5 +706,8 @@ static bool beforeOcean(const float eye[3]) {   // true = the wake PS is bound f
 static void summary() {
     if (g_lists || g_v.oceanV5Wake) Log("ship wake: %u lists (%u refused), %u ocean draws with the wake, %.1f ships each, %u foam runs, sea VS patched %u", g_lists, g_bad, g_draws,
                                         g_draws ? g_shipsDrawn / double(g_draws) : 0.0, g_csRuns, g_vsPatched);
+    if (g_v.oceanV5Wake) Log("ship wake buffer: %u sea draws with the buffer (no per-ship loop), %u fills (%u view-culled, %u full refills for a second view), %u draws not filled / not bound / other view, %u frames whose view failed the eye test, self-test %s (worst %.3g x tol)%s",
+                             g_bufDraws, g_bufFills, g_bufCulledFills, g_bufRefills, g_bufFail, g_bufVpBad, g_bufTest == 1 ? "ok" : g_bufTest == 0 ? "FAIL" : "not run", g_bufWorst,
+                             g_bufFail || g_bufVpBad || g_bufTest != 1 ? " - BSPCHECK wakebuf FAIL" : "");
 }
 }   // namespace wakeh

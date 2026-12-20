@@ -1,6 +1,7 @@
 // xshareda626b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshareda626b0_calls.h"
+#include "lua_math.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -1158,10 +1159,10 @@ atA640A5:
 
 // A640C0
 s32 function_A640C0(s32 value) {
-    const float optnumber = exe::luaL_optnumber(value, 2, lowWord(0.0f), highWord(0.0f));
-    const float result = exe::function_BFF210(s32(exe::luaL_checknumber(value, 1)), 0, s32(optnumber), 0);
-    exe::function_A679D0(value, lowWord(result), highWord(result));
-    return 1;
+    const u64 from = static_cast<u64>(static_cast<int64_t>(lua_math::option(value, 2, 0.0)));                // BF7456: whole numbers of 64 bits
+    const u64 to = static_cast<u64>(static_cast<int64_t>(lua_math::check(value, 1)));
+    callVia<u32>(k3_00BFF210, game::exe::fn::other::fn_BFF210, 0, {static_cast<u32>(to), static_cast<u32>(to >> 32), static_cast<u32>(from), static_cast<u32>(from >> 32)});
+    return lua_math::push(value, lua_math::pop());
 }
 
 // A64120

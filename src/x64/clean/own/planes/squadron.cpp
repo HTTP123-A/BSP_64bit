@@ -29,7 +29,7 @@ ai::Target* orderedTarget(const Squadron* s, ai::Target* out) {
 }
 
 // ---- the same to every plane
-void setSkill(const Squadron* s, u32 level) { for (Ref<Plane> p : s->planes) callVirtual(p.get(), 74, {level}); }
+void setSkill(const Squadron* s, u32 level) { for (s32 i = 0; i < s->planes.count; ++i) callVirtual(s->planes.items[i].get(), 74, {level}); }   // 7ECFB3: the count is read again after every call
 void setRole(const Squadron* s, s32 role, u32 available) {
     call(::game::exe::fn::ship::openRolesAndShow, s, {role, available});
     for (Ref<Plane> p : s->planes) callVirtual(p.get(), 82, {role, available});
@@ -38,7 +38,7 @@ void shareRoles(const Squadron* s, u32 from, u32 to, u32 roles) {
     call(::game::exe::fn::planes::shareRoles, s, {from, to, roles});
     for (Ref<Plane> p : s->planes) callVirtual(p.get(), 83, {from, to, roles});
 }
-void setShown(const Squadron* s, u32 value) { for (Ref<Plane> p : s->planes) callVirtual(p.get(), 16, {value}); }     // ?
+void setShown(const Squadron* s, u32 value) { for (s32 i = 0; i < s->planes.count; ++i) callVirtual(s->planes.items[i].get(), 16, {value}); }     // ?
 void reEquip(Squadron* s, u32 loadout) {
     for (Ref<Plane> p : s->planes) call(::game::exe::fn::planes::reEquip, p.get(), {loadout});
     s->racksHaveChanged = 1;

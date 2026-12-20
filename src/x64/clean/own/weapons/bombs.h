@@ -73,28 +73,40 @@ inline void __fastcall steer(Torpedo* torpedo, Edx, float dt) {
     const ShotClass* const cls = torpedo->shot.cls;
     Actor* target = nullptr;
     if (cls->homingYawRate > 0.0f) {
-        torpedo->untilSearch -= dt;
-        if (torpedo->untilSearch <= 0.0f) { torpedo->untilSearch += torpedo->searchPause; searchTarget(torpedo); }
+        if (dt >= torpedo->untilSearch) {
+            torpedo->untilSearch += torpedo->searchPause - dt;
+            searchTarget(torpedo);
+        } else torpedo->untilSearch -= dt;
         target = static_cast<Actor*>(torpedo->target.object);
     }
     Axes axes = torpedo->local.axes();
     const Vec3 place = positionOf(torpedo);
-    const Angles is = anglesOf(torpedo->world.forward);
     if (target != nullptr) {
-        const Angles wanted = anglesOf(unitOf(positionOf(target) - place));
+        const Angles is = anglesOf(torpedo->world.forward);
+        const Vec3 gap = positionOf(target) - place;
+        const float length = rootOf(length2(gap));
+        // Multiplying by zero preserves the signs used by atan2.
+        const Angles wanted = anglesOf(gap * (length > 0.0f ? 1.0f / length : 0.0f));
         torpedo->heading = wanted.yaw;
         if (cls->homingPitchRate > 0.0f && isKind(target, kSubmarine) && !isAtTorpedoDepth(target)) {                  // it may leave its depth
             const float mostPitch = cls->homingPitchRate * dt, mostYaw = cls->homingYawRate * dt;
             turnBody(axes, axes.right, held(turnBetween(wanted.pitch, is.pitch), -mostPitch, mostPitch));
-            turnBody(axes, axes.up, held(turnBetween(is.yaw, wanted.yaw), -mostYaw, mostYaw));
+            turnBody(axes, axes.up, held(-wrappedByTurns(is.yaw - wanted.yaw), -mostYaw, mostYaw));
             torpedo->local.setAxes(axes);
             return;
         }
         turnBody(axes, axes.right, is.pitch);                                // back to level
     }
     torpedo->shot.velocity.y = holdDepth(torpedo, place, torpedo->shot.velocity.y, dt);
-    const float most = cls->turnRate * kDegree * difficulty(modifiers()->torpedoTurn, kTorpedoTurnModifier, torpedo) * dt;
-    turnBody(axes, axes.up, held(turnBetween(is.yaw, torpedo->heading), -most, most));
+    // Limit the rate first, then turn for this step.
+    refresh(torpedo);
+    const float yaw = arcTangent(torpedo->world.forward.x, torpedo->world.forward.z);
+    float rate = -wrapped(yaw - torpedo->heading);
+    const float scale = difficulty(modifiers()->torpedoTurn, kTorpedoTurnModifier, torpedo);
+    const float most = static_cast<float>(double(cls->turnRate) * kPi / 180.0 * scale);
+    if (rate > most) rate = most;
+    if (rate < -most) rate = -most;
+    turnBody(axes, axes.up, rate * dt);
     torpedo->local.setAxes(axes);
 }
 // the water brakes more across than along, the engine pushes forward

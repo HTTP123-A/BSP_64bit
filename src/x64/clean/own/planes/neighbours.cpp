@@ -50,16 +50,17 @@ AT(Neighbours, near.units, 0x30); AT(Neighbours, enemies.units, 0x50); AT(Neighb
 Vec3 seenFrom(const Unit* self, const Unit* other) { const Vec3 place = placeOf(other); return worldInverse(self).pose().toWorld(place); }
 
 bool friendInLineOfFire(Neighbours* n) {                                     // looked up from time to time, remembered in between
-    if (n->sinceFriendCheck <= n->friendCheckEvery) return n->friendInFire;
+    if (!(n->sinceFriendCheck > n->friendCheckEvery)) return n->friendInFire;                                                                  // 7DEDD4
     n->friendInFire = 0;
     n->sinceFriendCheck -= n->friendCheckEvery;
     const Unit* self = n->self();
-    for (const auto& one : n->friends.units) {
-        if (!one || !isKind(one.get(), kWarPlane) || one->removed) continue;
-        if (!self) break;
+    n->friends.units.findWalking([&](const auto& one) {                   // 7DEE85: until the end is met (!=)
+        if (!one || !isKind(one.get(), kWarPlane) || one->removed) return false;
+        if (!self) return true;
         const Vec3 local = seenFrom(self, one.get());
-        if (local.z > 1.0f && local.x * local.x + local.y * local.y < n->fireRadiusSquare) { n->friendInFire = 1; break; }
-    }
+        if (local.z > 1.0f && local.x * local.x + local.y * local.y < n->fireRadiusSquare) n->friendInFire = 1;
+        return n->friendInFire != 0;
+    });
     return n->friendInFire;
 }
 float score(const Neighbours* n, const Unit* u) {                            // 1 = straight ahead at the best distance

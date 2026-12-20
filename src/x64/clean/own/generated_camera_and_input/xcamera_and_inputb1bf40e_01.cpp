@@ -1,5 +1,6 @@
 // xcamera_and_inputb1bf40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_inputb1bf40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -229,7 +230,9 @@ ResourceInstance* ResourceInstance_GetCameraBindingRange(ResourceInstance* self,
     Object_43* object = pointer<Object_43>(self->table + 48);
     self->resource.address = provisional->field_4.address;
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorOwner(value_0, addressOf(object));
     if (self->resource.get() != child_4) {
+        checked::checkIteratorNode(self->users, self->resource.address);
         auto* resource = self->resource.get();
         const s32 value_4 = resource->field_10.field_4;
         auto* object2 = &resource->field_10;

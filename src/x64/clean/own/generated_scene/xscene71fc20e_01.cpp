@@ -1,5 +1,6 @@
 // xscene71fc20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene71fc20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -116,16 +117,12 @@ void GeomMeshPart_BuildTreeNode(GeomMeshPart* self, s32 arg1, s32 arg2, s32 arg3
     Object_13* object3{};
     s32 value5{};
     Vec3* p{};
-    s32 value_4{};
-    u16* child_42{};
     s32 value6{};
     Object_12* object4{};
     Object_10* object{};
     Vec3* p3{};
-    s32 value_42{};
     Object_12* object5{};
     float x2{};
-    s32 value_43{};
     float y2{};
     s32 value7{};
     float z2{};
@@ -156,22 +153,22 @@ void GeomMeshPart_BuildTreeNode(GeomMeshPart* self, s32 arg1, s32 arg2, s32 arg3
             for (;;) {
                 child_C = self->field_C.get();
                 value5 = at<s32>(g_E19BD8, value4 + 12);
-                child_42 = child_C->field_28.field_4.get();
                 object = &child_C->field_28;
+                ::game::checked::checkIndex<6>(object, value5);
                 child_4 = object->field_4.get();
                 value = value5 * 3;
-                value2 = s16(child_4[value]);
+                value2 = s16(*advance(child_4, s32(u32(value) * 2u)));
                 object2 = &self->field_C->field_18;
-                object3 = as<Object_13>(child_4 + value);
-                value_4 = object2->field_4;
+                object3 = as<Object_13>(advance(child_4, s32(u32(value) * 2u)));
+                ::game::checked::checkIndex<12>(object2, value2);
                 value3 = s16(object3->field_2);
                 p = pointer<Vec3>(object2->field_4 + value2 * 12);
                 object4 = &self->field_C->field_18;
-                value_42 = object4->field_4;
+                ::game::checked::checkIndex<12>(object4, value3);
                 value6 = s16(object3->field_4);
                 p3 = pointer<Vec3>(object4->field_4 + value3 * 12);
                 object5 = &self->field_C->field_18;
-                value_43 = object5->field_4;
+                ::game::checked::checkIndex<12>(object5, value6);
                 p2 = pointer<Vec3>(object5->field_4 + value6 * 12);
                 x = p->x;
                 if (x3 > x) x3 = x;
@@ -242,7 +239,9 @@ void GeomMeshPart_BuildTreeNode(GeomMeshPart* self, s32 arg1, s32 arg2, s32 arg3
 // 725620
 void function_725620(Object_16* self) {
     const s32 value_8 = self->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const s32 value_4 = self->field_4;
+    ::game::checked::checkIteratorRange(value_4, at<u32>(self, 8));
     if (value_4 == value_8) return;
     const s32 value = self->field_8 - value_8 >> 1;
     const s32 value2 = value * 2;
@@ -268,7 +267,9 @@ void function_725B40(Object_17* self, u32 capacity) {
     if (value_4 >= capacity) return;
     const u32 allocate2 = exe::STL_Vector12_Allocate(capacity);
     const s32 value_8 = self->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const u32 value_42 = self->field_4;
+    ::game::checked::checkIteratorRange(value_42, at<u32>(self, 8));
     exe::STL_Vector12_UninitializedCopy(value_42, value_8, allocate2, self, capacity, 0);
     const u32 value_43 = self->field_4;
     s32 value2{};

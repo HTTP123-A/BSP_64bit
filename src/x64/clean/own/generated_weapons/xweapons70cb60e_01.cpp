@@ -1,5 +1,6 @@
 // xweapons70cb60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xweapons70cb60e_calls.h"
 #include "../auto/plain_support.h"
 
@@ -57,7 +58,7 @@ CommandControllerBase* function_71D5F0(CommandControllerBase* self, u32 arg1) {
 
 // 728180
 s32 function_728180(Object_6* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<20>(self, arg1);
     return self->field_4 + arg1 * 20;
 }
 

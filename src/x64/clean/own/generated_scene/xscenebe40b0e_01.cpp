@@ -120,6 +120,7 @@ void DistanceNativeFileStorePendingIterators(s32 arg1, s32 arg2, s32 arg3, s32 a
     const s32 value_C = fileStorePendingIterator.field_C;
     auto* child_10 = fileStorePendingIterator.field_10.get();
     for (;;) {
+        if (u32(fileStorePendingIterator.field_0) == 0 || u32(fileStorePendingIterator.field_0) != u32(arg3)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (fileStorePendingIterator.field_4 == value_C) return;
         ++*child_10;
         exe::FileStorePendingIterator_Advance(&fileStorePendingIterator);
@@ -137,6 +138,7 @@ Object_16* FileStore_GetFileDateSentinel(FileStore* self, Object_16* object, s32
     object->field_0 = 0;
     u32 local[2]{};
     auto* nativeName = exe::FileStore_FindNativeName(fileStore, local, arg2);
+    if (at<u32>(nativeName, 0) == 0 || at<u32>(nativeName, 0) != addressOf(fileStore)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (nativeName->field_4 == value_18) return object;
     object->field_10 = -1;
     object->field_C = -1;

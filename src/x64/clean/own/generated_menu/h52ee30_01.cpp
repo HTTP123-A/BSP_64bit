@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h52ee30_calls.h"
 
 namespace game::h52ee30 {
@@ -109,11 +110,11 @@ void CreditsScreen_Enter(CreditsScreen* self, s32 extra) {
         if (value_44 == 0) break;
         const u32 value10 = (object3->field_8 - value_44) / 36;
         if (value >= value10) break;
-        const s32 value_45 = object3->field_4;
         at<s32>(&string2, 12) = 0;
         value3 &= 0xFFFFFFu;
         string2.length = bitsOf(float(0.0));
         bool leave2 = false;
+        checked::checkIndex<36>(object3, value);
         const s32 value_46 = object3->field_4;
         const s32 value11 = at<s32>(pointer<u8>(at<s32>(&string2, 8)), value_46);
         bool leave3 = false;

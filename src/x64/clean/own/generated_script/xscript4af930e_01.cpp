@@ -1,5 +1,6 @@
 // xscript4af930e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript4af930e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -286,6 +287,7 @@ void Game_NilScriptAddedGlobals(Game* self) {
                 auto* luaObject_4 = length2->field_1930.luaObject_4.get();
                 auto* object = &length2->field_1930;
                 auto* find = exe::NativeStringSet_Find(object, local, &string2);
+                checked::checkIteratorOwner(at<u32>(find, 0), addressOf(object));
                 if (find->luaObject_4.get() == luaObject_4) exe::NativeStringVector_Append(&local2, &string2);
             }
             if (characters) {

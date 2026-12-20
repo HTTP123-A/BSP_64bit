@@ -1,4 +1,5 @@
 // by hand: fix_ai, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h53a8e0_calls.h"
 
 namespace game::h53a8e0 {
@@ -430,12 +431,14 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                             auto* unitGroup_8 = local.unitGroup_8.get();
                             diffuseColor2->field_C = value_C;
                             if (local.field_0 == unitGroup_8->field_14) {
-                                callVirtual(self->field_128.field_4.get()[at<s32>(&string, 8)].get(), 13 /* SetVisible */, {0});
+                                checked::checkIndex<4>(&self->field_128, at<s32>(&string, 8));
+                                callVirtual((*advance(self->field_128.field_4, s32(u32(at<s32>(&string, 8)) << 2))).get(), 13 /* SetVisible */, {0});
                             }
                             else {
                                 const s32 value5 = at<s32>(&string, 8);
                                 auto* object4 = &self->field_128;
-                                exe::GuiCurve_ClearPoints(object4->field_4.get()[value5]);
+                                checked::checkIndex<4>(object4, value5);
+                                exe::GuiCurve_ClearPoints((*advance(object4->field_4, s32(u32(value5) << 2))));
                                 const s32 value_03 = local.field_0;
                                 const s32 value_145 = local.unitGroup_8->field_14;
                                 if (pointer<EntityPose>(value_03)->worldValid == 0) exe::EntityPose_RefreshWorld(value_03);
@@ -449,10 +452,14 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                                 string.characters.address = bitsOf(-place.z / x_102 + 0.5f);
                                 string2.length = bitsOf(local4.field_0 / x_10 + 0.5f);
                                 string2.characters.address = bitsOf(0.5f + -local4.field_8 / x_102);
-                                callVirtual(object4->field_4.get()[value5].get(), 21 /* GetCurrentColor */, {&local5.field_10});
-                                callVirtual(object4->field_4.get()[value5].get(), 13 /* SetVisible */, {1});
-                                exe::GuiCurve_AddPoint(object4->field_4.get()[value5], &string, s32(floatBits(0.01f)));
-                                exe::GuiCurve_AddPoint(object4->field_4.get()[value5], &string2, s32(floatBits(0.01f)));
+                                checked::checkIndex<4>(object4, value5);
+                                callVirtual((*advance(object4->field_4, s32(u32(value5) << 2))).get(), 21 /* GetCurrentColor */, {&local5.field_10});
+                                checked::checkIndex<4>(object4, value5);
+                                callVirtual((*advance(object4->field_4, s32(u32(value5) << 2))).get(), 13 /* SetVisible */, {1});
+                                checked::checkIndex<4>(object4, value5);
+                                exe::GuiCurve_AddPoint((*advance(object4->field_4, s32(u32(value5) << 2))), &string, s32(floatBits(0.01f)));
+                                checked::checkIndex<4>(object4, value5);
+                                exe::GuiCurve_AddPoint((*advance(object4->field_4, s32(u32(value5) << 2))), &string2, s32(floatBits(0.01f)));
                                 float x15 = floatOf(string.characters.address) - floatOf(string2.characters.address);
                                 if (!(x15 > 0.0f)) x15 = -0.0f - x15;
                                 local2.field_14 = x15;
@@ -480,7 +487,8 @@ void HudFormationScreen_Update(HudFormationScreen* self, float x1) {
                                     commandTarget.field_C = math.field_0;
                                     callVirtual(result42, 20, {&commandTarget});
                                 }
-                                exe::GuiCurve_RebuildControlPoints(object4->field_4.get()[value5]);
+                                checked::checkIndex<4>(object4, value5);
+                                exe::GuiCurve_RebuildControlPoints((*advance(object4->field_4, s32(u32(value5) << 2))));
                             }
                         }
                         value2 = local.field_4 + 1;

@@ -1,5 +1,6 @@
 // xscript5b7f60_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript5b7f60_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -214,6 +215,7 @@ void STL_Tree_MapIndex_IntKey_N18B(Object_6* self, s32* to) {
         self = n18B->field_0.get();
         child_4 = n18B->field_4.get();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
 }
 
 // 6A6EE0

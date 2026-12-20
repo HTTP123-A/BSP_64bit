@@ -1,5 +1,6 @@
 // xscene87fb90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene87fb90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -552,7 +553,8 @@ void Landscape_ReleaseTerrain(Landscape* self) {
     for (;;) {
         auto* child_4 = object->field_4.get();
         if (!child_4 || value >= u32(object->field_8 - s32(addressOf(child_4)) >> 2)) break;
-        exe::DYN_QueueBodyRelease_Provisional(g_E188A8->dyn_18, object->field_4.get()[s32(value)]);
+        ::game::checked::checkIndex<4>(object, value);
+        exe::DYN_QueueBodyRelease_Provisional(g_E188A8->dyn_18, *advance(object->field_4.get(), s32(value * 4)));
         ++value;
     }
     exe::function_882620(object, 0, 0);
@@ -561,7 +563,8 @@ void Landscape_ReleaseTerrain(Landscape* self) {
     for (;;) {
         auto* child_42 = object2->field_4.get();
         if (!child_42 || value2 >= u32(object2->field_8 - s32(addressOf(child_42)) >> 2)) break;
-        exe::DYN_QueueBodyRelease_Provisional(g_E188A8->dyn_18, object2->field_4.get()[s32(value2)]);
+        ::game::checked::checkIndex<4>(object2, value2);
+        exe::DYN_QueueBodyRelease_Provisional(g_E188A8->dyn_18, *advance(object2->field_4.get(), s32(value2 * 4)));
         ++value2;
     }
     exe::function_882620(object2, 0, 0);

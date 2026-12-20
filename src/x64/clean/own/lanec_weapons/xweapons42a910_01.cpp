@@ -1,5 +1,6 @@
 // xweapons42a910_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xweapons42a910_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -243,8 +244,11 @@ void function_781260(Object_19* self, s32* to) {
     const s32 to2 = *to;
     auto* child_0 = child_4->field_0.get();
     for (;;) {
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
         if (child_0->field_8 == to2) {
+            checked::checkIterator(child_0 != self->field_4.get());
             auto* child_02 = child_0->field_0.get();
             if (child_0 != self->field_4.get()) {
                 (*child_0->field_4.get()).address = addressOf(child_02);
@@ -255,6 +259,7 @@ void function_781260(Object_19* self, s32* to) {
             child_0 = child_02;
         }
         else {
+            checked::checkIterator(child_0 != self->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }
@@ -262,7 +267,8 @@ void function_781260(Object_19* self, s32* to) {
 
 // 80E620
 s32 function_80E620(Object_14* self, s32 arg1) {
-    return self->field_4 + arg1 * 4;
+    checked::checkIndex<4>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 4);
 }
 
 // 812B00

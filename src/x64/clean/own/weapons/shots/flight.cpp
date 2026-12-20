@@ -57,7 +57,7 @@ struct Bomb : Entity {
 FIELD_AT(Bomb, flight, 0x310); FIELD_AT(Bomb, step, 0x3E4); FIELD_AT(Bomb, waitsInRack, 0x410); FIELD_AT(Bomb, settled, 0x418); FIELD_AT(Bomb, hasLeftRack, 0x458); FIELD_AT(Bomb, model, 0x464);
 Bomb* bombOf(StepPart* step) { return reinterpret_cast<Bomb*>(reinterpret_cast<u8*>(step) - 0x3E4); }
 
-void setVisible(Bomb* bomb, bool visible) {
+void setVisible(Bomb* bomb, u8 visible) {
     bomb->isVisible = visible;
     if (const Model* model = bomb->model.get()) call(exe::fn::node::setVisibility, model->node.get(), {visible ? 1.0f : 0.0f, 0});
 }
@@ -79,7 +79,7 @@ void fall(Bomb* bomb, float seconds) {                                    // in 
     }
     const float speed = std::sqrt(dot(velocity, velocity));
     Matrix& local = localOf(bomb);                                        // the nose follows the way slowly
-    local.forward.y = local.forward.y * 0.9f + (speed > 0.0f ? velocity.y / speed : 0.0f) * 0.1f;
+    local.forward.y = local.forward.y * 0.9f + velocity.y * (speed > 0.0f ? 1.0f / speed : 0.0f) * 0.1f;
     call(exe::fn::math::makeSquare, &local);
 }
 float bombSpeed(const Bomb* bomb) { return flightSpeed(&bomb->flight); }

@@ -1,5 +1,6 @@
 // xai401170_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai401170_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -186,6 +187,7 @@ s32 STL_StringMapCI_Subscript(Object_28* self, s32 arg1) {
     PooledStringList pooledStringList{};
     struct { StringMapCI part; u8 rest[16]; } stringMapCI_{};
     StringMapCI& stringMapCI = stringMapCI_.part;
+    checked::checkIterator(addressOf(self) != 0);
     if (result == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, result + 12)) {
         pooledStringList.field_4 = exe::PooledStringList_AllocateSentinel();
         pooledStringList.field_8 = 0;
@@ -197,6 +199,7 @@ s32 STL_StringMapCI_Subscript(Object_28* self, s32 arg1) {
         exe::free(pooledStringList.field_4);
         pooledStringList.field_4 = 0;
     }
+    checked::checkIteratorNode(addressOf(self), result);
     return result + 20;
 }
 
@@ -240,6 +243,7 @@ Object_33* AwardTracker_FindCooldown(AwardTracker* self, Object_33* object, s32 
     const s32 lowerBound = exe::WeatherFloatMap_LowerBound(self, arg2);
     Object_34 local{};
     local.field_4 = lowerBound;
+    checked::checkIterator(addressOf(self) != 0);
     const s32 blocks = self->blocks;
     local.awardTracker_0.address = addressOf(self);
     Object_34 local2{};

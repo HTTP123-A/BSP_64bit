@@ -1,0 +1,12 @@
+{
+  "name": "Fubuki thu (bsptool)",
+  "from": 73,
+  "set": {"HP": 2600},
+  "model": {"dst": "models/ships/japan/fubuki_bsptool_test.mmod"},
+  "hardpoints": {"34": null, "35": null,
+                 "30": {"like": 34, "direction": "AFT"},
+                 "31": {"like": 35, "direction": "AFT"},
+                 "28": [46]},
+  "devices": {"46": "new"},
+  "unitlib": {"name": "Fubuki thu (bsptool)"}
+}

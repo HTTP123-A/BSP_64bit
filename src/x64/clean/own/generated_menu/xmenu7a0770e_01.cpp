@@ -1,5 +1,6 @@
 // xmenu7a0770e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu7a0770e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -23,6 +24,10 @@ void MovieCameraTrack_Append(MovieCameraTrack* self, MovieCameraKeyframe* movieC
     else {
         auto* child_4 = self->field_68.field_4->field_4.get();
         auto* length_error_std = &self->field_68;
+        if (addressOf(child_4) == at<u32>(length_error_std, 4)) {
+            checked::checkIterator(false);
+            checked::checkIterator(addressOf(child_4) != at<u32>(length_error_std, 4));
+        }
         if (child_4->field_8->field_F0 == local2->field_F0) {
             const float x2 = local2->field_F0 + 0.001f;
             local2->field_F0 = x2;
@@ -416,6 +421,7 @@ void AwardTracker_RecordAtLeast(AwardTracker* self, s32 arg1, s32 arg2) {
     void* p = &self->field_A0;
     u32 local[2]{};
     auto* result = exe::function_4C8B80(p, local, arg1);
+    checked::checkIteratorOwner(at<u32>(result, 0), addressOf(p));
     if (result->field_4 == value_A4) {
         *exe::STL_CaseInsensitiveStringIntMap_Index(p, arg1) = arg2;
         return;

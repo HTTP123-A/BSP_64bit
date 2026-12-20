@@ -1,5 +1,6 @@
 // xshared96f240e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared96f240e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -48,6 +49,7 @@ void* function_975D00(Object_1* self, u32* to) {
         child_4 = result->field_4.get();
         if (child_C && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(child_C, 4)}) == 0) callVirtual(child_C, 0);
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -95,6 +97,7 @@ s32 function_979320(KillSubscription* self, s32 arg1) {
         auto* object = &self->values;
         Object_8 local{};
         auto* result = exe::function_9792B0(object, &local, arg1 + 4);
+        checked::checkIteratorOwner(at<u32>(result, 0), addressOf(object));
         if (result->field_4.get() == child_4) return 0;
     }
     return 1;
@@ -149,6 +152,7 @@ s32 function_979510(ExitZoneSubscription* self, Object_18* object) {
         local2.field_0 = at<s32>(pointer<u8>(at<s32>(&local2, 0)), 4) != 0;
         Object_13 local{};
         auto* result = exe::function_979490(object2, &local, &local2);
+        checked::checkIteratorOwner(at<u32>(result, 0), addressOf(object2));
         if (result->field_4.get() == child_4) return 0;
     }
     return 1;
@@ -161,6 +165,7 @@ s32 function_97BC70(HitSubscription* self, s32 arg1) {
         void* p = &self->values;
         u32 local[2]{};
         auto* find = exe::NativeStringSet_Find(p, local, arg1 + 4);
+        checked::checkIteratorOwner(at<u32>(find, 0), addressOf(p));
         if (find->field_4 == value_8) return 0;
     }
     return 1;
@@ -189,7 +194,12 @@ Object_23* function_98E850(Vtable_D1D20C* self, u32 arg1) {
 // 98F0C0
 s32 function_98F0C0(Object_25* self) {
     const s32 value_0 = self->field_0;
-    if (value_0 != -2) const s32 value_02 = self->field_0;
+    if (value_0 != -2) {
+        checked::checkIterator(value_0 != 0);
+        const u32 owner = self->field_0;
+        const u32 first = at<u32>(owner, 24) < 16u ? owner + 4 : at<u32>(owner, 4);
+        checked::checkIterator(u32(self->field_4) < first + at<u32>(owner, 20));
+    }
     return self->field_4;
 }
 
@@ -201,12 +211,12 @@ s32 function_98FC20(StdBasicStreambuf* self) {
     local.stdBasicStreambuf_8.address = addressOf(self);
     if (p) {
         auto* p2 = (*self->field_20.get()).get();
-        if (p2 < p2 + *self->field_30.get()) {
+        if (addressOf(p2) < addressOf(p2) + u32(*self->field_30.get())) {
             auto* child_30 = self->field_30.get();
             --*child_30;
             auto* child_20 = self->field_20.get();
             auto* child_202 = (*child_20).get();
-            (*child_20).address = addressOf(child_202 + 1);
+            (*child_20).address = addressOf(child_202) + 1;
             return *child_202;
         }
     }
@@ -222,88 +232,22 @@ s32 function_98FC20(StdBasicStreambuf* self) {
             local.field_24.items_0[0] = 0;
             s32 result2 = exe::function_BFC5F7(value_4C);
             if (result2 != -1) {
-                Object_29* object{};
-                Object_29* object2{};
-                Object_29* object3{};
                 s32 value{};
-                Object_29* object4{};
-                Object_29* object5{};
-                u32 value_38{};
-                Object_29* object6{};
-                Object_29* object7{};
-                Object_29* object8{};
-                u32 value_382{};
-                s32 value_34{};
-                Object_29* object9{};
-                Object_29* object10{};
-                Object_29* object11{};
+                auto checkedBegin = [&]() {
+                    auto* first = local.field_38 < 16u ? &local.field_24 : pointer<Object_29>(at<u32>(&local.field_24, 0));
+                    const u32 point = addressOf(first);
+                    const u32 last = point + u32(local.field_34);
+                    checked::checkIterator((local.field_38 < 16u || point != 0) && point <= last);
+                    if (addressOf(&local.field_20) != u32(-2)) checked::checkIterator(point < last);
+                    return first;
+                };
                 for (;;) {
-                    bool leave = false;
-                    do {
-                        exe::function_98F9A0(&local.field_20, 1, result2);
-                        value_38 = local.field_38;
-                        object8 = pointer<Object_29>(at<s32>(&local.field_24, 0));
-                        if (value_38 < 16u) {
-                            object = &local.field_24;
-                        }
-                        else {
-                            if (!object8) {
-                                object = object8;
-                                break;
-                            }
-                            object = object8;
-                        }
-                        object7 = value_38 >= 16u ? object8 : &local.field_24;
-                        if (object7 <= object) {
-                            object10 = value_38 >= 16u ? object8 : &local.field_24;
-                            value_34 = local.field_34;
-                            if (addressOf(object) <= addressOf(&object10->items_0[value_34])) {
-                                leave = true;
-                                break;
-                            }
-                        }
-                    } while (false);
-                    if (!leave) {
-                        value_38 = local.field_38;
-                        value_34 = local.field_34;
-                        object8 = pointer<Object_29>(at<s32>(&local.field_24, 0));
-                    }
-                    if (&local.field_20 != pointer<LegacySboString>(u32(-2))) {
-                        auto* object12 = value_38 >= 16u ? object8 : &local.field_24;
-                        if (addressOf(object) >= addressOf(&object12->items_0[value_34])) {
-                            value_38 = local.field_38;
-                            value_34 = local.field_34;
-                            object8 = pointer<Object_29>(at<s32>(&local.field_24, 0));
-                        }
-                    }
-                    bool leave2 = false;
-                    do {
-                        if (value_38 < 16u) {
-                            object5 = &local.field_24;
-                        }
-                        else {
-                            if (!object8) {
-                                object5 = object8;
-                                break;
-                            }
-                            object5 = object8;
-                        }
-                        object11 = value_38 >= 16u ? object8 : &local.field_24;
-                        if (object11 <= object5) {
-                            object3 = value_38 >= 16u ? object8 : &local.field_24;
-                            if (addressOf(object5) <= addressOf(&object3->items_0[value_34])) {
-                                leave2 = true;
-                                break;
-                            }
-                        }
-                    } while (false);
-                    if (!leave2) {
-                        value_38 = local.field_38;
-                        object8 = pointer<Object_29>(at<s32>(&local.field_24, 0));
-                    }
-                    if (&local.field_20 != pointer<LegacySboString>(u32(-2)) && value_38 < 16u) object8 = &local.field_24;
+                    exe::function_98F9A0(&local.field_20, 1, result2);
+                    auto* object = checkedBegin();
+                    const s32 value_34 = local.field_34;
+                    auto* object5 = checkedBegin();
                     auto* stdBasicStreambuf_8 = local.stdBasicStreambuf_8.get();
-                    const s32 result3 = callVirtual<s32>(stdBasicStreambuf_8->field_3C.get(), 4, {&stdBasicStreambuf_8->field_44, object5, &object->items_0[value_34], &local.field_4, &local.field_3, &local.field_4, &local.field_C});
+                    const s32 result3 = callVirtual<s32>(stdBasicStreambuf_8->field_3C.get(), 4, {&stdBasicStreambuf_8->field_44, object5, advance(&object->items_0[0], value_34), &local.field_4, &local.field_3, &local.field_4, &local.field_C});
                     if (result3 < 0) {
                         exe::LegacySboString_Destroy(&local.field_20);
                         return -1;
@@ -325,34 +269,7 @@ s32 function_98FC20(StdBasicStreambuf* self) {
                             exe::LegacySboString_Destroy(&local.field_20);
                             return value_3;
                         }
-                        bool leave3 = false;
-                        do {
-                            value_382 = local.field_38;
-                            object9 = pointer<Object_29>(at<s32>(&local.field_24, 0));
-                            if (value_382 < 16u) {
-                                object6 = &local.field_24;
-                            }
-                            else {
-                                if (!object9) {
-                                    object6 = object9;
-                                    break;
-                                }
-                                object6 = object9;
-                            }
-                            object2 = value_382 >= 16u ? object9 : &local.field_24;
-                            if (object2 <= object6) {
-                                object4 = value_382 >= 16u ? object9 : &local.field_24;
-                                if (addressOf(object6) <= addressOf(&object4->items_0[local.field_34])) {
-                                    leave3 = true;
-                                    break;
-                                }
-                            }
-                        } while (false);
-                        if (!leave3) {
-                            value_382 = local.field_38;
-                            object9 = pointer<Object_29>(at<s32>(&local.field_24, 0));
-                        }
-                        if (&local.field_20 != pointer<LegacySboString>(u32(-2)) && value_382 < 16u) object9 = &local.field_24;
+                        auto* object6 = checkedBegin();
                         exe::LegacySboString_Erase(&local.field_20, 0, s32(local.field_4.address - addressOf(object6)));
                     }
                     else {

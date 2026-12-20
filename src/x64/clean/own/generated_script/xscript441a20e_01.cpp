@@ -1,5 +1,6 @@
 // xscript441a20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript441a20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -179,7 +180,9 @@ void DialogRegistry_CollectActiveIds(DialogRegistry* self, s32 arg1) {
     local.field_0.address = addressOf(object);
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
         exe::STL_CheckedNativeStringVector_Append(arg1, advance(child_0, 12));
         exe::function_448C10(&local);
         child_0 = local.field_4.get();
@@ -316,9 +319,15 @@ Vec3* ShakeList_Evaluate(ShakeList* self, Vec3* to, float x2) {
     Vec3 place{};
     for (;;) {
         auto* child_4 = self->field_4.get();
-        if (child_0 == child_4 || part<float>(child_0->field_8.values00, 0) > x2) break;
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
+        if (child_0 == child_4) break;
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
+        if (part<float>(child_0->field_8.values00, 0) > x2) break;
+        checked::checkIterator(child_0 != self->field_4.get());
         auto* child_02 = child_0->field_0.get();
+        checked::checkIterator(child_0 != self->field_4.get());
         float x = part<float>(child_0->field_8.values00, 4) + 0.5f - x2;
+        checked::checkIterator(child_0 != self->field_4.get());
         auto* shakeChannel = &child_0->field_8;
         const float x3 = x2 - part<float>(shakeChannel->values00, 0);
         if (x > x3) x = x3;
@@ -334,6 +343,7 @@ Vec3* ShakeList_Evaluate(ShakeList* self, Vec3* to, float x2) {
                 child_0 = child_02;
                 continue;
             }
+            checked::checkIterator(child_0 != self->field_4.get());
             auto* evaluate = exe::ShakeChannel_Evaluate(shakeChannel, &place, x2);
             global_F87574 = evaluate->x * x4 + global_F87574;
             global_F87578 = evaluate->y * x4 + global_F87578;

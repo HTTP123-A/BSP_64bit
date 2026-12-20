@@ -1,5 +1,6 @@
 // xscript95ca70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript95ca70e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -32,8 +33,8 @@ void VehicleClassRegistry_ClearLuaClassTables() {
     u32 local2[11]{};
     while (value < addressOf(result)) {
         auto* child_4 = local.field_4.get();
-        if (!child_4 || value >= u32(local.field_8 - s32(addressOf(child_4)) >> 2)) child_4 = local.field_4.get();
-        exe::String_FormatBuffer2A(local2, kText_VehicleClass_d_nil, child_4[s32(value)]);
+        checked::checkIndex<4>(&local, value);
+        exe::String_FormatBuffer2A(local2, kText_VehicleClass_d_nil, *advance(child_4, s32(value * 4u)));
         exe::LuaMachine_RunString(g_E188A8->field_1A08->luaMachine_4, local2, 0, 0, 2);
         ++value;
         result = exe::function_415450(&local);
@@ -156,10 +157,13 @@ void function_95D850(Object_5* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, cha
             const s32 value_8 = self->field_8;
             const u32 value3 = (value_8 - value_4) / 20;
             if (arg1 < value3) {
+                checked::checkIteratorRange(u32(value_4), u32(value_8));
                 const s32 value_42 = self->field_4;
-                const s32 value4 = value_42 + s32(arg1 * 20);
+                checked::checkIteratorRange(u32(value_42), at<u32>(self, 8));
+                const s32 value4 = s32(u32(value_42) + arg1 * 20u);
                 Object_10 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, u32(value4));
                 exe::function_95C090(self, &local, self, value4, self, value_8);
             }
         }
@@ -174,6 +178,7 @@ void function_95D850(Object_5* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, cha
             value5 = value6;
         }
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(u32(value_4), u32(value_82));
         exe::function_95D510(self, self, value_82, s32(arg1) - value5, &local2);
     }
     local2.field_8.destroy();

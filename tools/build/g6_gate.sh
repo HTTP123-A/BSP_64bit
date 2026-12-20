@@ -8,7 +8,7 @@ set -u
 G=$(cd "$(dirname "$0")/../.." && pwd); T=$1; PK=$(cd "$G" && cd "$2" && pwd) && FZ=$(cd "$G" && cd "$3" && pwd) || { echo "G6 STOP: no package $2 or freeze $3 (paths relative to the repository root)"; exit 1; }
 [ -f "$PK/BSP64/Battlestations Pacific x64.exe" ] && [ -f "$FZ/boot.exe" ] || { echo "G6 STOP: $PK/BSP64 has no root exe or $FZ no boot.exe"; exit 1; }
  LOSE=${LOSE_FRAME:-3000}; ST=" ${STAGES:-plain lose truk cam menu idle} "   # STAGES="plain lose": a rerun of some stages only
-cd "C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain"; say() { echo "$(date +%T) $*"; }
+cd "${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/autotrain"; say() { echo "$(date +%T) $*"; }
 D=obj/trains/$T
 [ -e $D ] && { say "G6 STOP: $D exists already (pick a new train name)"; echo "G6 GATE FINISHED $(date +%T)"; exit 1; }
 mkdir -p $D/freeze && cp -r "$PK/BSP64" $D/BSP64 && for n in boot.exe boot.pdb boot.map bsp_guest.exe bsp_r4.dll bink64.dll; do cp "$FZ/$n" $D/freeze/; done

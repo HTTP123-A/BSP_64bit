@@ -1,5 +1,6 @@
 // xshared67e4b6m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared67e4b6m_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -16,12 +17,20 @@ void CallbackOwner_DetachAll(CallbackOwner* self) {
     }
     auto* object_5 = g_E198E4.get();
     auto* child_42 = object_5->field_4.get();
+    checked::checkIteratorRange(addressOf(child_42), object_5->field_8.address);
     for (;;) {
         auto* object_52 = g_E198E4.get();
         auto* child_8 = object_52->field_8.get();
+        checked::checkIteratorRange(object_52->field_4.address, addressOf(child_8));
+        checked::checkIterator(object_5 == object_52);
         if (child_42 == child_8) break;
+        checked::checkIterator(addressOf(child_42) < object_5->field_8.address);
         auto* child_0 = child_42->field_0.get();
-        if (child_0 && child_0->callbackOwner_8.get() == self) child_42->field_0.address = 0;
+        if (child_0 && child_0->callbackOwner_8.get() == self) {
+            checked::checkIterator(addressOf(child_42) < object_5->field_8.address);
+            child_42->field_0.address = 0;
+        }
+        checked::checkIterator(addressOf(child_42) < object_5->field_8.address);
         child_42 = advance(child_42, 4);
     }
     ObserverEdgeArray observerEdgeArray{};

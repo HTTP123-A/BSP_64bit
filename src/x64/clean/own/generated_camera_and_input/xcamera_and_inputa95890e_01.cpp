@@ -1,5 +1,6 @@
 // xcamera_and_inputa95890e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_inputa95890e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -14,7 +15,9 @@ void GamepadForce_ClearRequests(GamepadForce* self) {
     local.field_0.address = addressOf(object);
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
         auto* child_10 = child_0->field_10.get();
         if (child_10) callVirtual(child_10, 0, {1});
         exe::function_A94230(&local);
@@ -51,7 +54,9 @@ void GamepadForce_DestroyState(GamepadForce* self) {
     Object_6 local2{};
     for (;;) {
         local2.field_4.address = object->field_4.address;
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == local2.field_4.get()) break;
+        checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
         auto* child_10 = child_0->field_10.get();
         if (child_10) callVirtual(child_10, 0, {1});
         exe::function_A94230(&local);
@@ -94,7 +99,8 @@ s32 GamepadForce_SubmitRequest(GamepadForce* self, Object_7* object) {
     auto* object2 = as<Object_10>(advance(g_F8BBF4.get(), 180));
     auto* child_4 = object2->field_4.get();
     if (child_4 && addressOf(self) < u32(object2->field_8 - s32(addressOf(child_4)) >> 2)) {
-        auto* gamepadForce = object2->field_4.get()[s32(addressOf(self))].get();
+        checked::checkIndex<4>(object2, addressOf(self));
+        auto* gamepadForce = advance(object2->field_4, s32(addressOf(self) << 2))->get();
         if (gamepadForce) {
             const s32 global_E12F30 = g_E12F30;
             const s32 value = global_E12F30 + 1;
@@ -124,8 +130,8 @@ void GamepadForce_ClearAllChannels() {
             auto* child_B82 = object_9->field_B8.get();
             GamepadForce* gamepadForce{};
             if (child_B82 && u32(value2) < u32(object_9->field_BC - s32(addressOf(child_B82)) >> 2)) {
-                auto* p = &object_9->field_B8;
-                gamepadForce = (*p).get()[value2].get();
+                checked::checkIndex<4>(advance(object_9, 180), value2);
+                gamepadForce = advance(object_9->field_B8, s32(u32(value2) << 2))->get();
             }
             else {
                 gamepadForce = nullptr;
@@ -238,7 +244,9 @@ s32 InputDeviceManager_OnDeviceEnumerated(InputDeviceTable* inputDeviceTable, Ob
             s32 value7 = 0;
             for (;;) {
                 const s32 value_4 = inputGuidVector->field_4;
-                if (value_4 == 0 || value6 >= u32(inputGuidVector->field_8 - value_4 >> 4) || exe::InputInstanceGuid_Equals(inputGuidVector->field_4 + value7, &object->field_4) != 0) {
+                if (value_4 == 0 || value6 >= u32(s32(u32(inputGuidVector->field_8) - value_4) >> 4)) break;
+                checked::checkIndexShift<4>(inputGuidVector, value6);
+                if (exe::InputInstanceGuid_Equals(u32(inputGuidVector->field_4) + value7, &object->field_4) != 0) {
                     break;
                 }
                 ++value6;
@@ -248,7 +256,7 @@ s32 InputDeviceManager_OnDeviceEnumerated(InputDeviceTable* inputDeviceTable, Ob
             const u32 value8 = value_42 != 0 ? u32(inputGuidVector->field_8 - value_42 >> 4) : 0u;
             if (value6 == value8) {
                 exe::InputGuidVector_Append_Provisional(inputGuidVector, &object->field_4);
-                if (value5 >> 24 == 0u && inputDeviceTable->items_44[s32(value6)] == 0) {
+                if (value5 >> 24 == 0u && *advance(&inputDeviceTable->items_44[0], s32(value6 << 2)) == 0) {
                     auto* allocate3 = as<JoystickInputDevice>(allocate(2888u));
                     s32 construct2{};
                     if (!allocate3) {

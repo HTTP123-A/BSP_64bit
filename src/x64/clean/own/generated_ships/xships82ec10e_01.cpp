@@ -1,5 +1,6 @@
 // xships82ec10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships82ec10e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -25,6 +26,7 @@ void function_82F390(TrafficRecord* trafficRecord, TrafficRecord* trafficRecord2
 
 // 82F3C0
 Object_6* function_82F3C0(Object_5* self, Object_6* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* result = exe::STL_UncheckedCopyIdleRecords(arg5, self->shipIdleRecord_8, arg3);
         auto* shipIdleRecord_8 = self->shipIdleRecord_8.get();
@@ -46,6 +48,7 @@ s32 function_82F440(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 
 // 82F4E0
 Object_8* function_82F4E0(Object_7* self, Object_8* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* result = exe::STL_UncheckedCopyTrafficRecords(arg5, self->trafficRecord_8, arg3);
         auto* trafficRecord_8 = self->trafficRecord_8.get();

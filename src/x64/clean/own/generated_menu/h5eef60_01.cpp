@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h5eef60_calls.h"
 
 namespace game::h5eef60 {
@@ -22,6 +23,7 @@ void HudObjectivesScreen_Update(HudObjectivesScreen* self, u32) {
                 for (;;) {
                     auto* child_54 = self->field_54.get();
                     if (!child_54 || value >= u32(self->field_58 - s32(addressOf(child_54)) >> 2)) break;
+                    checked::checkIndex<4>(advance(self, 80), value);
                     if (self->field_54.get()[s32(value)].get() == self->field_68.get()) self->field_60 = value;
                     ++value;
                 }
@@ -48,12 +50,15 @@ void HudObjectivesScreen_Update(HudObjectivesScreen* self, u32) {
             }
             const u32 selectedIndex2 = exe::GuiListbox_GetSelectedIndex(self->guiListbox_34);
             self->field_60 = selectedIndex2;
+            checked::checkIndex<4>(advance(self, 80), selectedIndex2);
             const s32 value4 = addressOf(advance(self->field_54.get()[s32(selectedIndex2)].get(), 12));
             exe::GuiText_SetLocalisedSource(self->guiText_28, 1, value4, 1);
             const u32 value_60 = self->field_60;
+            checked::checkIndex<4>(advance(self, 80), value_60);
             auto* guiText_28 = self->guiText_28.get();
             exe::GuiText_SetLocalisedSource(guiText_28, 1, advance(self->field_54.get()[s32(value_60)].get(), 12), 1);
             const u32 value_602 = self->field_60;
+            checked::checkIndex<4>(advance(self, 64), value_602);
             auto* resolvedPosition = exe::GuiWidget_GetResolvedPosition(self->field_44.get()[s32(value_602)], &local.field_2C);
             auto* guiWidget_3C = self->guiWidget_3C.get();
             const float x = resolvedPosition->y + 0.0f;
@@ -110,6 +115,7 @@ void HudObjectivesScreen_Update(HudObjectivesScreen* self, u32) {
             exe::GuiElement_ApplyHighlightPulse(self->guiWidget_3C, self->field_70, 0, 1, 1.0f);
             return;
         }
+        checked::checkIndex<4>(advance(self, 80), value5);
         if (self->field_54.get()[s32(value5)]->field_1C == 1) {
             local.field_1C = 0.0f;
             local.field_20 = 0.45f;
@@ -120,7 +126,7 @@ void HudObjectivesScreen_Update(HudObjectivesScreen* self, u32) {
             local.field_34 = bitsOf(local.field_24);
             local.field_38 = bitsOf(local.field_28);
         }
-        else if (self->field_54.get()[s32(value5)]->field_1C == 2) {
+        else if ((checked::checkIndex<4>(advance(self, 80), value5), self->field_54.get()[s32(value5)]->field_1C == 2)) {
             local.field_C = 0.75f;
             local.field_10 = 0.0f;
             local.field_14 = 0.0f;
@@ -143,6 +149,7 @@ void HudObjectivesScreen_Update(HudObjectivesScreen* self, u32) {
             local.field_34 = global<s32>(game::exe::var::data::data_E19624);
             local.field_38 = global<s32>(game::exe::var::data::data_E19628);
         }
+        checked::checkIndex<4>(advance(self, 64), value5);
         callVirtual(self->field_44.get()[s32(value5)].get(), 20 /* SetColor */, {&local.field_2C});
         ++value5;
     }

@@ -81,9 +81,15 @@ Unit* PowerupClass::targetNow() const {
     if (target != kOwnUnit && target != kEnemyUnit) return nullptr;
     Unit* selected = hud().selection->unit.get();
     if (selected) selected = selected->whole();
-    const bool isOwn = selected && theGame().hasLocalPlayer() && selected->side == theGame().players[theGame().localPlayer]->side;
-    if (target == kEnemyUnit) return isOwn ? nullptr : selected;
-    return isOwn ? selected : game::global<Ref<Unit>>(exe::var::playerObject).get();
+    bool isOwn = false;
+    if (selected && theGame().hasLocalPlayer()) {                         // guard: 4B54F0 sets the local player to -1. 8E4615: the slot for any index, a 32-bit address
+        Ref<Ref<Player>> local;
+        local.address = addressOf(&theGame().players[0]) + static_cast<u32>(theGame().localPlayer) * static_cast<u32>(sizeof(Ref<Player>));
+        isOwn = selected->side == local.get()->get()->side;
+    }
+    const s32 now = target;                                               // 8E4631: read again after the calls; any other value gives nothing
+    if (now == kOwnUnit) return isOwn ? selected : game::global<Ref<Unit>>(exe::var::playerObject).get();
+    return now == kEnemyUnit && !isOwn ? selected : nullptr;
 }
 
 // ---- modifiers

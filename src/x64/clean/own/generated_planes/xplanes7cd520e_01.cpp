@@ -1,5 +1,6 @@
 // xplanes7cd520e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes7cd520e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -33,13 +34,18 @@ void Plane_ScanModelPartRecords(Plane* self) {
             auto* object = &model_160->field_7C;
             Object_10 local{};
             LegacySboString legacySboString{};
+            checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
             for (;;) {
                 auto* child_8 = object->field_8.get();
+                checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+                checked::checkIterator(addressOf(object) == addressOf(object));
                 if (child_4 == child_8) break;
                 legacySboString.field_18 = 15u;
                 legacySboString.field_14 = 0;
                 legacySboString.field_4 = 0;
+                checked::checkIterator(addressOf(child_4) < object->field_8.address);
                 const s32 value_4 = child_4->field_4;
+                checked::checkIterator(addressOf(child_4) < object->field_8.address);
                 exe::LegacySboString_AssignSubstring(&legacySboString, exe::PartNamedRecord_CopyLegacyName(child_4->partNamedRecord_0, &legacySboString.field_1C), 0, -1);
                 if (legacySboString.field_34 >= 16u) exe::free(legacySboString.field_20);
                 const s32 firstOf = exe::STL_LegacySboString_FindFirstOf(&legacySboString, s32(game::exe::var::rdata::rdata_CE3A90), 0, 1);
@@ -68,15 +74,17 @@ void Plane_ScanModelPartRecords(Plane* self) {
                     else {
                         construct = exe::PartRecordRef_Construct(allocate2, indexFromName, value_4, x);
                     }
-                    const s32 value = self->items_DDC[indexFromName] + indexFromName * 4;
-                    self->items_D9C[value] = construct;
-                    ++self->items_DDC[indexFromName];
+                    auto* count = advance(&self->items_DDC[0], s32(u32(indexFromName) << 2));
+                    const s32 value = s32(u32(*count) + (u32(indexFromName) << 2));
+                    *advance(&self->items_D9C[0], s32(u32(value) << 2)) = construct;
+                    ++*count;
                 }
                 if (local.field_18 >= 16u) exe::free(local.field_4.field_0);
                 local.field_18 = 15u;
                 local.field_14 = 0;
                 part<u8>(local.field_4.field_0, 0) = 0;
                 if (legacySboString.field_18 >= 16u) exe::free(at<s32>(&legacySboString, 4));
+                checked::checkIterator(addressOf(child_4) < object->field_8.address);
                 child_4 = advance(child_4, 8);
             }
         }
@@ -91,6 +99,7 @@ s32 function_7CDE40(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 
 // 7CF280
 Object_22* function_7CF280(Object_21* self, Object_22* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 result = exe::function_7C93B0(arg5, self->field_8, arg3);
         exe::STL_DestroyRange(result, self->field_8, self, object);
@@ -440,8 +449,11 @@ void Plane_HideOtherMeshHolders(Plane* self) {
     s32 value2{};
     while (node_34) {
         Object_43* object = pointer<Object_43>(at<s32>(&string, 36));
+        checked::checkIteratorRange(at<u32>(&string, 32), addressOf(object));
         Object_43* object2 = pointer<Object_43>(at<s32>(&string, 36));
+        checked::checkIteratorRange(at<u32>(&string, 32), addressOf(object2));
         Object_43* object3 = pointer<Object_43>(at<s32>(&string, 32));
+        checked::checkIteratorRange(addressOf(object3), at<u32>(&string, 36));
         at<s32>(&string, 12) = addressOf(object3);
         if (object3 != object2) {
             while (object3->node_0.get() != node_34) {
@@ -449,6 +461,7 @@ void Plane_HideOtherMeshHolders(Plane* self) {
                 if (object3 == object2) break;
             }
         }
+        checked::checkIteratorOwner(addressOf(advance(&string, 28)), addressOf(advance(&string, 28)));
         do {
             if (object3 == object) {
                 string.length = 0;

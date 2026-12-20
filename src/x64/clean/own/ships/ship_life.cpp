@@ -88,7 +88,11 @@ void leaveInTime(Living* unit) {                                             // 
 }
 
 // ---- the end
-bool hasPieces(const BuildingClass* kind) { return kind->piecesAEnd - kind->piecesA >= 80 || kind->piecesBEnd - kind->piecesB >= 28; }
+// 80F9F0: a list counts when its begin is not 0 and (end - begin) / size, signed, is not 0 (a negative length of a whole size or more counts too)
+bool hasPieces(const BuildingClass* kind) {
+    const auto counts = [](u32 begin, u32 end, s32 size) { return begin != 0 && static_cast<s32>(end - begin) / size != 0; };
+    return counts(kind->piecesA, kind->piecesAEnd, 80) || counts(kind->piecesB, kind->piecesBEnd, 28);
+}
 void breakUp(Ship* ship) {
     if (hasPieces(ship->shipClass.get())) forgetPieces(ship);
     breakInTwo(ship->body.get());

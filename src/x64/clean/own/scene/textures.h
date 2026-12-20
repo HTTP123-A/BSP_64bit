@@ -69,7 +69,7 @@ static_assert(sizeof(CachedResource) == 0x2C);
 template <> struct Element<CachedResource> {
     static void begin(CachedResource& r) { r.name.construct(); r.names.construct(); r.date = {}; r.resource.address = 0; }
     static void copy(CachedResource& to, const CachedResource& from) {
-        to.name.construct(from.name.view());
+        to.name.construct(from.name);
         to.names.construct();
         for (const String& name : from.names) to.names.append(name);
         to.date = from.date;
@@ -115,7 +115,7 @@ inline constexpr u32 kDeclarationCacheAt = 0x1A60, kTextureCacheAt = 0x1A74, kEf
 inline constexpr int kRendererLoadTexture = 25, kRendererForgetName = 27;                                                                     // functions in its table
 class RendererGuard {                                                     // holds the renderer, when the game draws in a thread of its own
 public:
-    RendererGuard() : isThreaded_(global<u8>(::game::exe::var::render::guardFlag) != 0) { if (isThreaded_) { renderer_ = renderer(); isHeld_ = callVia<bool>(k3_00B33AD0, ::game::exe::fn::renderer::enterOptionalGuard, renderer_); } }
+    explicit RendererGuard(Renderer* of = nullptr) : isThreaded_(global<u8>(::game::exe::var::render::guardFlag) != 0) { if (isThreaded_) { renderer_ = of ? of : renderer(); isHeld_ = callVia<bool>(k3_00B33AD0, ::game::exe::fn::renderer::enterOptionalGuard, renderer_); } }
     ~RendererGuard() { if (isThreaded_) call(::game::exe::fn::renderer::leaveOptionalGuard, renderer_, {isHeld_}); }
     RendererGuard(const RendererGuard&) = delete;
     RendererGuard& operator=(const RendererGuard&) = delete;

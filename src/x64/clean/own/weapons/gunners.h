@@ -154,6 +154,7 @@ inline void __fastcall holdTriggerFor(SpotCrew* crew, Edx, bool wish, float dt) 
         if (crew->wishLeft >= 0.0f) crew->wishLeft -= dt;
         if (crew->wishLeft <= 0.0f) crew->firing = crew->wishesToFire;
     }
+    if (Actor* const target = targetOf(crew)) (void)isKind(target, 2);       // the exe asks and drops the answer (8FEF9A..8FEFB0)
     trigger(crew->gun, crew->firing != 0);
 }
 inline void chooseSpot(SpotCrew* crew, Actor* target) {

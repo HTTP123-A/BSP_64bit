@@ -1,5 +1,6 @@
 // xweapons81d0c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xweapons81d0c0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -14,7 +15,9 @@ void function_81D0C0(Object_1* self, Bad_alloc_std* bad_alloc_std) {
     if (value >= addressOf(bad_alloc_std)) return;
     const u32 result = exe::function_80F110(bad_alloc_std);
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const u32 value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, self->field_8);
     exe::STL_UninitializedCopy8(value_42, value_8, result, self, bad_alloc_std, value_42 & 0xFFFFFF00u);
     const u32 value_43 = self->field_4;
     const s32 value2 = value_43 != 0u ? self->field_8 - s32(value_43) >> 3 : 0;

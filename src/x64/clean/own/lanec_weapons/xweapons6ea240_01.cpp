@@ -1,5 +1,6 @@
 // xweapons6ea240_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xweapons6ea240_calls.h"
 
 namespace game::xweapons6ea240 {
@@ -136,12 +137,17 @@ void function_6EC7A0(u32) {
 // to polish: block left with break
 void FogCloudField_Update(FogCloudField* self, Vec3* to, float x2) {
     s32 value_4 = bitsOf(self->field_4);
+    checked::checkIteratorRange(value_4, at<u32>(self, 8));
     u32 value = 0u;
     Vec3 place{};
     u32 value_18{};
     for (;;) {
         const s32 value_8 = bitsOf(self->field_8);
+        checked::checkIteratorRange(at<u32>(self, 4), value_8);
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (value_4 == value_8) break;
+        checked::checkIterator(addressOf(self) != 0);
+        checked::checkIterator(u32(value_4) < at<u32>(self, 8));
         auto* transform_0 = pointer<Object_11>(value_4)->transform_0.get();
         if (!(transform_0->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_0);
         value_18 = self->field_18;
@@ -168,23 +174,29 @@ void FogCloudField_Update(FogCloudField* self, Vec3* to, float x2) {
             x11 += x5;
         }
         else if (x11 > floatOf(value_18)) x11 -= x5;
+        checked::checkIterator(u32(value_4) < at<u32>(self, 8));
         auto* transform_02 = pointer<Object_11>(value_4)->transform_0.get();
         place.x = to->x + x7;
         place.y = to->y + x10;
         place.z = x11 + to->z;
         callVirtual(transform_02, 12, {&place});
+        checked::checkIterator(u32(value_4) < at<u32>(self, 8));
         auto* transform_03 = pointer<Object_11>(value_4)->transform_0.get();
         if (!(transform_03->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_03);
         const u32 value2 = bitsOf(transform_03->field_124 - to->y);
         const u32 value3 = bitsOf(transform_03->field_128 - to->z);
         const s32 value4 = (bitsOf(transform_03->field_120 - to->x)) & 0x7FFFFFFFu;
+        checked::checkIterator(u32(value_4) < at<u32>(self, 8));
         if (pointer<Object_11>(value_4)->transform_0->field_184 > floatOf(value4)) {
             const s32 value5 = value2 & 0x7FFFFFFFu;
+            checked::checkIterator(u32(value_4) < at<u32>(self, 8));
             if (pointer<Object_11>(value_4)->transform_0->field_188 > floatOf(value5)) {
                 const s32 value6 = value3 & 0x7FFFFFFFu;
+                checked::checkIterator(u32(value_4) < at<u32>(self, 8));
                 if (pointer<Object_11>(value_4)->transform_0->field_18C > floatOf(value6)) value = (value & 0xFFFFFFu) | 0x1000000u;
             }
         }
+        checked::checkIterator(u32(value_4) < at<u32>(self, 8));
         value_4 += 4;
     }
     do {
@@ -287,8 +299,9 @@ Object_23* FogCloudField_Build(FogCloudField* self) {
     Vec3 place{};
     u32 value2{};
     for (s32 i = 0; i < value; ++i) {
+        checked::checkIndex<4>(allocate2, i);
         const float x_0 = self->field_0;
-        allocate2->field_4.get()[i].address = 0;
+        advance(allocate2->field_4, s32(u32(i) << 2))->address = 0;
         const float uniformFloatRange = exe::Random_UniformFloatRange(0, 0, x_0 + x_0);
         place.x = uniformFloatRange - self->field_0 * 2.0f * 0.5f;
         const float uniformFloatRange2 = exe::Random_UniformFloatRange(0, 0, 2.0f * self->field_4);
@@ -297,7 +310,8 @@ Object_23* FogCloudField_Build(FogCloudField* self) {
         const float x_02 = self->field_0;
         value2 = bitsOf(x_02 + x_02);
         place.z = uniformFloatRange3 - floatOf(value2) * 0.5f;
-        callVirtual(allocate2->field_4.get()[i].get(), 12, {&place});
+        checked::checkIndex<4>(allocate2, i);
+        callVirtual(advance(allocate2->field_4, s32(u32(i) << 2))->get(), 12, {&place});
     }
     const s32 value3 = ((((((value2 & 0xFF00FFFFu) | 0xFF0000u) & 0xFFFF00FFu) | 0xFF00u) & 0xFFFFFF00u) | 0xFFu) & 0xFFFFFFu;
     allocate2->field_14 = 0.0f;

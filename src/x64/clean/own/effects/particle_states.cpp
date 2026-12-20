@@ -124,8 +124,11 @@ void beginModel(const ObjectKind& kind, Particle& p, const FlyingEmitter& from) 
     constexpr int kMakeInstance = 2;
     p.object.address = p.turnAtStart.address = 0;
     if (kind.models.isEmpty()) return;
-    const s32 number = static_cast<s32>(randomBetween(0.0f, static_cast<float>(kind.models.count)));   // AF94D3: truncated, no clamp
-    setRef(p.object, callVirtual<ModelOfParticle*>(kind.models[number].get(), kMakeInstance, {0, 1.0f}));
+    // AF94D3: truncated. Guard: a random number that rounds up to the end takes the last one, and a model that could not be loaded gives no object
+    const s32 number = static_cast<s32>(randomBetween(0.0f, static_cast<float>(kind.models.count)));
+    CountedObject* const model = kind.models[number == kind.models.count ? number - 1 : number].get();
+    if (!model) return;
+    setRef(p.object, callVirtual<ModelOfParticle*>(model, kMakeInstance, {0, 1.0f}));
     setRef(p.turnAtStart, anyTurn(static_cast<Matrix*>(allocate(sizeof(Matrix)))));
     if (!p.object) return;
     const Guard guard(sceneLock());

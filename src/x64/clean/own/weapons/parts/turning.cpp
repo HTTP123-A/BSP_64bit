@@ -5,19 +5,15 @@
 namespace weapons::parts {
 using namespace weapons::racks;
 namespace {
-Vec3 turnedAbout(const Vec3& v, const Vec3& axis, float angle) {          // axis has length 1
-    const Vec3 along = axis * dot(v, axis), side = v - along;
-    return along + side * std::cos(angle) + cross(axis, side) * std::sin(angle);
-}
 void turnInPlace(Matrix* out, const Matrix* from, const Vec3* axis, float angle) {
-    out->forward = turnedAbout(from->forward, *axis, angle);
-    out->up = turnedAbout(from->up, *axis, angle);
+    out->forward = turnedAround(from->forward, *axis, angle);
+    out->up = turnedAround(from->up, *axis, angle);
     call(exe::fn::math::makeSquare, out);
 }
 void turnAround(Matrix* out, const Matrix* from, const Vec3* centre, const Vec3* axis, float angle) {
-    const Vec3 arm = from->place - *centre;                               // out may be the same matrix
     turnInPlace(out, from, axis, angle);
-    out->place = *centre + turnedAbout(arm, *axis, angle);
+    const Vec3 arm = from->place - *centre;
+    out->place = *centre + turnedAround(arm, *axis, angle);
 }
 Matrix* turnBy(Matrix* m, const Vec3* centre, const Vec3* turn, float seconds) {                                                        // turn: direction = axis, length = angle for each second
     const float xx = turn->x * turn->x, yy = turn->y * turn->y, zz = turn->z * turn->z;   // 419440: each square a float, the sum in extended precision

@@ -1,5 +1,6 @@
 // xplanes90f6c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes90f6c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -24,6 +25,7 @@ void MissionScoring_PlaneAchievement(MissionScoring* self, Object_3* plane, s32 
     if (value_4 == 4) {
         const s32 length2 = string.length;
         auto* child_4 = out_of_range_std->field_4.get();
+        checked::checkIteratorOwner(length2, addressOf(out_of_range_std));
         auto* characters = string.characters.get();
         if (characters != child_4) exe::function_58A3A0(out_of_range_std, &string, length2, characters);
         return;
@@ -33,6 +35,7 @@ void MissionScoring_PlaneAchievement(MissionScoring* self, Object_3* plane, s32 
     char* characters2{};
     if (value_4 == 1) {
         auto* child_42 = out_of_range_std->field_4.get();
+        checked::checkIteratorOwner(string.length, addressOf(out_of_range_std));
         if (string.characters.get() == child_42) return;
         exe::NativeString_Assign(&string, kText_SA_IM);
         exe::MissionScoring_GrantAward(self, value_1AC, &string, 1, 0);

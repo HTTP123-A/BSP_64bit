@@ -1,5 +1,6 @@
 // xscene6f3660e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene6f3660e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -167,12 +168,15 @@ bool CommandBuilding_AnyPadOccupied(CommandBuilding* self) {
         auto* child_0 = object->field_4->field_0.get();
         for (;;) {
             child_4 = object->field_4.get();
+            ::game::checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_0 == child_4) break;
+            ::game::checked::checkIterator(child_0 != object->field_4.get());
             child_8 = child_0->field_8.get();
             value_0 = child_8->field_0;
             if (value_0 == 0) value_0 = child_8->field_8;
             value = value_0 == 0 ? 0 : value_0 + 484;
             if (exe::Manager21D0_IsEntryActiveAndSet(g_E188A8->manager21D0_21D0, value)) return true;
+            ::game::checked::checkIterator(child_0 != object->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }

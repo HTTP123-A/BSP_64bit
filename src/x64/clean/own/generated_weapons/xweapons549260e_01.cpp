@@ -1,5 +1,6 @@
 // xweapons549260e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xweapons549260e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -532,6 +533,7 @@ void function_6502C0(Object_15* self, s32 arg1) {
 
 // 669170
 void HudSupportManagerScreen_SelectWeaponValue(HudSupportManagerScreen* self) {
+    checked::checkIteratorNode(at<u32>(self, 0x300), self->selectedNode.address);
     const s32 value_174 = self->selectedNode->field_8->field_174;
     auto* child_0 = self->field_40C->field_0.get();
     void* child_02 = &self->field_408;
@@ -545,18 +547,26 @@ void HudSupportManagerScreen_SelectWeaponValue(HudSupportManagerScreen* self) {
     Object_24* child_4{};
     for (;;) {
         auto* child_40C = self->field_40C.get();
+        checked::checkIteratorOwner(addressOf(child_02), addressOf(&self->field_408));
         if (child_0 == child_40C) break;
         if (value >> 24 != 0u) return;
+        checked::checkIteratorNode(addressOf(child_02), addressOf(child_0));
         if (child_0->field_C == u16(value_174)) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(child_02, 4));
             auto* object = &child_0->field_10;
             exe::function_665340(&local4, object);
+            checked::checkIterator(addressOf(child_0) != at<u32>(child_02, 4));
             auto* child_03 = object->field_4->field_0.get();
             local2.field_4.address = addressOf(child_03);
             local2.field_0.address = addressOf(object);
             for (;;) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(child_02, 4));
                 child_4 = object->field_4.get();
+                checked::checkIteratorOwner(local2.field_0.address, addressOf(object));
                 if (child_03 == child_4 || value >> 24 != 0u) break;
+                checked::checkIteratorNode(local2.field_0.address, addressOf(child_03));
                 if (child_03->field_C.get() == self->field_2A0.get()) {
+                    checked::checkIterator(addressOf(child_03) != at<u32>(local2.field_0.address, 4));
                     self->field_334 = child_03->field_10;
                     value = (value & 0xFFFFFFu) | 0x1000000u;
                 }

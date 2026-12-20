@@ -1,4 +1,5 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h66dd00_calls.h"
 
 namespace game::h66dd00 {
@@ -23,6 +24,8 @@ void SupportSites_Build(SupportSites* self) {
             exe::function_5A0B80(&local3.units);
             auto* child_42 = self->field_4.get();
             auto* child_43 = child_42->field_4.get();
+            checked::checkIterator(addressOf(child_43) != addressOf(child_42));
+            checked::checkIterator(addressOf(child_43) != at<u32>(self, 4));
             auto* local4 = local.get();
             child_43->field_8.address = addressOf(local4);
             auto* length_error_std = &local4->field_784;
@@ -67,6 +70,8 @@ void SupportSites_Build(SupportSites* self) {
             auto* child_46 = self->field_4.get();
             auto* child_47 = child_46->field_4.get();
             local2.units.head.address = 0;
+            checked::checkIterator(addressOf(child_47) != addressOf(child_46));
+            checked::checkIterator(addressOf(child_47) != at<u32>(self, 4));
             child_47->field_8.address = 0;
             auto* child_48 = child_47->field_C.field_4.get();
             auto* result = exe::function_5A0650(child_48, child_48->field_4, &local);

@@ -27,6 +27,7 @@ bool MainMenu_CheckLiveConnection() {
     auto* result2 = callVirtual<Object_5*>(g_F8A2FC.get(), 32);
     auto* child_4 = result2->field_4.get();
     auto* child_42 = (*child_4).get();
+    if (addressOf(child_42) == addressOf(child_4)) call(::game::exe::fn::crt::invalidParameter, 0);   // 5E760F: the checked iterator (*begin() of an empty list) stops the game
     const s32 value_2C = child_42->field_2C;
     auto* object = as<Object_9>(&g_E188A8->profile);
     object->field_48 = child_42->field_28;

@@ -1,5 +1,6 @@
 // xships665cc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships665cc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -12,6 +13,7 @@ void function_665CC0(s32 arg1, s32 arg2, s32 arg3) {
 
 // 6680B0
 Object_2* function_6680B0(Object_1* self, Object_2* object, Object_1* object2, s32 arg3, Object_1* object3, s32 arg5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (arg3 != arg5) {
         const s32 tagDispatch = exe::STL_TagDispatch(arg5, self->field_8, arg3);
         exe::STL_StringRange_Destroy_1C(tagDispatch, self->field_8, self, object);
@@ -25,8 +27,10 @@ Object_2* function_6680B0(Object_1* self, Object_2* object, Object_1* object2, s
 // 669490
 void function_669490(Object_1* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
     Object_2 local{};
+    checked::checkIteratorRange(value_4, self->field_8);
     exe::function_6680B0(self, &local, self, value_4, self, value_8);
 }
 
@@ -51,7 +55,9 @@ void LandingPoint_UpdatePaths(LandingPoint* self, Vector3f* position) {
     u32 local2[16]{};
     for (;;) {
         auto* child_42 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_42) return;
+        checked::checkIterator(child_0 != object->field_4.get());
         auto* object2 = (*child_0->field_8.get()).get();
         Matrix* matrix2{};
         if (object2->field_C8 == 0) {
@@ -79,7 +85,9 @@ void LandingPoint_UpdatePaths(LandingPoint* self, Vector3f* position) {
         const s32 transformAffinePoint = exe::Vector3f_TransformAffinePoint(position, local, &matrix);
         call(u32(object3->field_4), cameraPath, {0, transformAffinePoint});
         if (cameraPath->field_18 == 0) exe::CameraPath_DeriveKnots(cameraPath);
+        checked::checkIterator(child_0 != object->field_4.get());
         child_4 = exe::Manager21D0_CountEntryEvent(g_E188A8->manager21D0_21D0, child_0->field_8, 1);
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }

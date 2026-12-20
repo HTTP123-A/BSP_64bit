@@ -325,16 +325,36 @@ template <class A, class Body> bool ShotHost<A, Body>::Retarget(Ent e, Ent spec,
     const double a = deg * msl::kRadPerDeg, fx = std::sin(a), fz = std::cos(a);
     const Vec3 p = body->place();
     double bestId = 0, bestDist = 0;
+    int bestCommitted = 0, bestWanted = 0, seen = 0, inReach = 0, full = 0;   // seen = alive allowed targets, inReach = also in cone + fuel, full = of those, planned full
     forEachEnemy<A>(*this, side, this->Truthy(spec, "land"), [&](Ent t, const std::string& kind) {
         Vec3 tp;
         if (this->Truthy(t, "Dead") || !this->TomahawkAllowed(t) || !this->Pos(t, tp)) return;
+        ++seen;
         const double ex = tp.x - p.x, ez = tp.z - p.z, el = std::sqrt(ex * ex + ez * ez);
         if (!(el > 1 && el <= remain && (fx * ex + fz * ez) / el >= msl::policy::kRetargetConeCos)) return;
+        ++inReach;
         const double id = this->KeyNum(t, "ID");
         const int committed = planEnv().committedOn ? planEnv().committedOn(static_cast<int32_t>(id), static_cast<int32_t>(side)) : 0;
-        if (committed >= msl::salvo::wanted(kind.c_str(), healthOf<A>(*this, t))) return;
-        if (bestId == 0 || el < bestDist) { bestId = id; bestDist = el; }
+        const int wanted = msl::salvo::wanted(kind.c_str(), healthOf<A>(*this, t));
+        if (committed >= wanted) { ++full; return; }
+        if (bestId == 0 || el < bestDist) { bestId = id; bestDist = el; bestCommitted = committed; bestWanted = wanted; }
     });
+    // The gate line (tools/checks/grade_retarget.py reads it in guest64.log): one per ask that finds a target, one per missile when nothing is
+    // left (the asks repeat every kRetargetRetrySeconds while it climbs, only the first is logged). Grammar, kept in step with the grader:
+    //   RETARGET <class> <s id> old <name|none> -> id <T> dist <m> fuel <m> committed <C> of <W>
+    //   RETARGET <class> <s id> old <name|none> -> none seen <n> in-reach <n> plan-full <n> fuel <m>
+    if (planEnv().log && (bestId != 0 || !this->Truthy(e, "MslLostAt"))) {
+        const Ent old = this->Get(e, "MslTarget");
+        const std::string oldName = old ? this->Str(old, "Name") : std::string("none");
+        char line[320];
+        if (bestId != 0)
+            std::snprintf(line, sizeof line, "RETARGET %s old %s -> id %.0f dist %.0f fuel %.0f committed %d of %d", this->Str(spec, "name").c_str(), oldName.c_str(),
+                          bestId, bestDist, remain, bestCommitted, bestWanted);
+        else
+            std::snprintf(line, sizeof line, "RETARGET %s old %s -> none seen %d in-reach %d plan-full %d fuel %.0f", this->Str(spec, "name").c_str(), oldName.c_str(),
+                          seen, inReach, full, remain);
+        planEnv().log(line);
+    }
     if (bestId == 0) return true;
     out = pushUnitById<A>(this->L, bestId);
     if (out) this->SetEnt(e, "MslLaunchTarget", out);

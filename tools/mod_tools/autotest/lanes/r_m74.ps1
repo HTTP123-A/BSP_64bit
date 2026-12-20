@@ -1,0 +1,1 @@
+$W='C:\BSP\Battlestation Pacifics\MOD\tools\autotest'; $env:PYTHONIOENCODING='utf-8'; $q=Start-Process python -ArgumentList '-u','main61.py','main74.json' -WorkingDirectory $W -WindowStyle Hidden -RedirectStandardOutput "$W\main74.out.txt" -RedirectStandardError "$W\main74.err.txt" -PassThru; "main74 PID $($q.Id)"

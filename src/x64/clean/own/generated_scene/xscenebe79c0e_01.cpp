@@ -12,7 +12,9 @@ void EraseNativeFileStorePendingName(BSP* self, s32 arg1) {
     local2 = arg1;
     const s32 local22 = local2;
     auto* result = exe::UpperBoundNativeFileStorePendingName(self, local22);
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 result2 = exe::LowerBoundNativeFileStorePendingName(self, local22);
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     local2 = 0;
     exe::DistanceNativeFileStorePendingIterators(self, result2, self, result, &local2);
     u32 local[2]{};

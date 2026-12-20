@@ -1,5 +1,6 @@
 // xmenu4cfe20_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu4cfe20_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -22,6 +23,8 @@ void STL_xlen_throw() {
 
 // 69CB40
 s32 function_69CB40(Object_1* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(at<u32>(self, 4) != at<u32>(at<u32>(self, 0), 4));
     return self->field_4 + 12;
 }
 
@@ -30,6 +33,7 @@ Object_3* STL_Tree_Find_StrKeyCI_N24(Object_2* self, Object_3* object, s32 arg2)
     const s32 n24 = exe::STL_Tree_Lbound_StrKeyCI_N24(self, arg2);
     Object_4 local{};
     local.field_4 = n24;
+    checked::checkIterator(self != nullptr);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_4 local2{};
@@ -351,6 +355,7 @@ void function_8F9B30(s32 arg1, s32 arg2, s32 arg3) {
 
 // 8F9FD0
 Object_43* function_8F9FD0(Object_42* self, Object_43* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 value_8 = self->field_8;
         exe::STL_RefPtrRange_Copy(arg5, value_8, arg3);
@@ -365,6 +370,7 @@ Object_43* function_8F9FD0(Object_42* self, Object_43* object, s32 arg2, s32 arg
 
 // 8FA1A0
 Object_45* function_8FA1A0(Object_44* self, Object_45* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 value_8 = self->field_8;
         exe::STL_RefPtrRange_Copy_8F9420(arg5, value_8, arg3);
@@ -379,6 +385,7 @@ Object_45* function_8FA1A0(Object_44* self, Object_45* object, s32 arg2, s32 arg
 
 // 8FA220
 Object_47* function_8FA220(Object_46* self, Object_47* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 value_8 = self->field_8;
         exe::STL_RefPtrRange_Copy_8F8F90(arg5, value_8, arg3);

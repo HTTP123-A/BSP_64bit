@@ -1,5 +1,6 @@
 // xmission425ac0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission425ac0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,6 +8,8 @@ namespace game::xmission425ac0e {
 namespace {
 // 425AC0
 s32 function_425AC0(Object_8* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(at<u32>(self, 4) != at<u32>(at<u32>(self, 0), 4));
     return self->field_4 + 8;
 }
 

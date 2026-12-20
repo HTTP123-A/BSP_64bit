@@ -1,0 +1,24 @@
+# OceanLife (ocean/ocean_life.h): the sea. Shell = WaveField = Legacy32_OceanLife (exe layout, class table D63E10), owner = OceanLife (S3a 20.12).
+# Which fields are owned: tools/native64/fieldscan.py lists every function of the exe that uses each offset. Owned = touched only by the rows below and by the
+# base constructor BA1400 (generated, writes 0). Everything else is read or written by other files, generated or translated code: it stays in the shell.
+type	OceanLife
+shell	Legacy32_OceanLife	0x6BC
+native	OceanLife
+field	0x0	124	-	-	ignore(shared with other code: lives in the shell only)
+field	0x124	4	gridPoints	gridPoints	ptr->ptr
+field	0x128	370	-	-	ignore(shared with other code: lives in the shell only)
+field	0x498	4	shadow	shadow	ptr->ptr
+field	0x49C	4	shadowCamera	shadowCamera	ptr->ptr
+field	0x4A0	16C	-	-	ignore(shared with other code: lives in the shell only)
+field	0x60C	4	shadowTargets	shadowTargets	ptr->ptr
+field	0x610	AC	-	-	ignore(shared with other code: lives in the shell only)
+row	BA6C40	construct	make
+row	BA6FB0	create	make
+row	BA24B0	destruct	end
+row	BA6BD0	setQuality	use
+row	BA5240	buildGrid	use
+row	BA5030	uploadHeights	use
+# not a row of OceanLife, but it builds the grid (BA5240) of the sea it gets: without import and export the judge would miss the owned words
+row	BA5610	createMaterials	use
+# the drawing of the sea asks the owner for the shadow parts (ocean/shadow_parts.h)
+row	B9F0A0	drawReflections	use

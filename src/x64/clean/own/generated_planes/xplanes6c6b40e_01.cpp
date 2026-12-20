@@ -1,5 +1,6 @@
 // xplanes6c6b40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes6c6b40e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -14,8 +15,10 @@ s32 thunk_BSP_AirOpsSquadronKillObserver_OnNotify(AirOpsBlock* self, s32 arg1) {
 // 6C7030
 Object_8* function_6C7030(Object_7* self, Object_8* object, s32 arg2, Object_9* object2, Object_7* object3, Object_9* object4) {
     auto* child_0 = self->field_4->field_0.get();
+    checked::checkIteratorOwner(arg2, addressOf(self));
     if (object2 == child_0) {
         auto* child_4 = self->field_4.get();
+        checked::checkIteratorOwner(addressOf(object3), addressOf(self));
         if (object4 == child_4) {
             exe::STL_List_Clear(self);
             auto* child_42 = self->field_4.get();
@@ -25,11 +28,13 @@ Object_8* function_6C7030(Object_7* self, Object_8* object, s32 arg2, Object_9* 
         }
     }
     for (;;) {
+        checked::checkIteratorOwner(arg2, addressOf(object3));
         if (object2 == object4) {
             object->field_0.address = addressOf(object3);
             object->field_4.address = addressOf(object4);
             return object;
         }
+        checked::checkIteratorNode(arg2, addressOf(object2));
         auto* child_02 = object2->field_0.get();
         if (object2 != self->field_4.get()) {
             (*object2->field_4.get()).address = addressOf(child_02);
@@ -130,6 +135,7 @@ void function_6CA010(Object_13* self, u32 count, s32 fill0, s32 fill1, s32 fill2
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::STL_Vector_InsertN(self, self, value_8, s32(count) - value3, &local);
         return;
     }
@@ -137,9 +143,12 @@ void function_6CA010(Object_13* self, u32 count, s32 fill0, s32 fill1, s32 fill2
         const s32 value_82 = self->field_8;
         const u32 value5 = (value_82 - value_4) / 12;
         if (count < value5) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
+            checked::checkIteratorRange(value_42, self->field_8);
             const s32 value6 = value_42 + s32(count * 12);
             local.field_4 = value_42;
+            checked::checkIteratorPoint(self, value6);
             exe::function_6C6BB0(self, &local, self, value6, self, value_82);
         }
     }
@@ -167,6 +176,7 @@ u32 function_6CA0F0(Object_15* self, s32 count, s32 fill0, s32 fill1, s32 fill2,
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         return exe::STL_Vector_InsertN_6C9A50(self, self, value_8, count - value3, &local);
     }
     if (value_4 == 0) return value;
@@ -174,9 +184,12 @@ u32 function_6CA0F0(Object_15* self, s32 count, s32 fill0, s32 fill1, s32 fill2,
     const u32 value5 = (value_82 - value_4) / 20;
     const u32 value6 = value5;
     if (u32(count) >= value6) return value6;
+    checked::checkIteratorRange(value_4, value_82);
     const s32 value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, self->field_8);
     const s32 value7 = value_42 + count * 20;
     local.field_4 = value_42;
+    checked::checkIteratorPoint(self, value7);
     const u32 result = exe::function_6C6C10(self, &local, self, value7, self, value_82);
     return result;
 }
@@ -257,11 +270,15 @@ void AirOpsStockSnapshot_Capture(AirOpsStockSnapshot* self, Object_19* sourceSto
     s32 value = 0;
     s32 value2 = 0;
     while (child_0 != sourceStock->field_44.get()) {
-        const s32 value_4 = object->field_4;
+        checked::checkIndex<12>(object, value);
         Object_21* object2 = pointer<Object_21>(object->field_4 + value2);
+        checked::checkIterator(addressOf(child_0) != sourceStock->field_44.address);
         object2->field_0 = exe::VehicleClass_GetRegistryId(child_0->vehicleClass_8);
+        checked::checkIterator(addressOf(child_0) != sourceStock->field_44.address);
         object2->field_4 = child_0->field_C;
+        checked::checkIterator(addressOf(child_0) != sourceStock->field_44.address);
         object2->field_8 = child_0->field_10;
+        checked::checkIterator(addressOf(child_0) != sourceStock->field_44.address);
         ++value;
         child_0 = child_0->field_0.get();
         value2 += 12;
@@ -293,8 +310,8 @@ void AirOpsStockSnapshot_Capture(AirOpsStockSnapshot* self, Object_19* sourceSto
             call(imported(kImport_LeaveCriticalSection), 0, {child_C2});
         }
         if (value3 >= value_502) return;
-        const s32 value_42 = object3->field_4;
         Object_23* object4 = pointer<Object_23>(sourceStock->field_4C + value4);
+        checked::checkIndex<20>(object3, value3);
         Object_24* object5 = pointer<Object_24>(object3->field_4 + value5);
         object5->field_0 = exe::VehicleClass_GetRegistryId(object4->vehicleClass_4);
         object5->field_4 = object4->field_8;

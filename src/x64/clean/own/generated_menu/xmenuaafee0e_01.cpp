@@ -1,5 +1,6 @@
 // xmenuaafee0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuaafee0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -19,7 +20,9 @@ void GuiMovie_ClearSubtitles(GuiMovie* self, s32 extra) {
     auto* guiMovie = advance(self, 268);
     self->subtitleText.address = 0;
     const u32 layoutX = guiMovie->layoutX;
+    checked::checkIteratorRange(guiMovie->playerF0, layoutX);
     const u32 playerF0 = guiMovie->playerF0;
+    checked::checkIteratorRange(playerF0, guiMovie->layoutX);
     Object_3 local{};
     exe::function_AAF580(guiMovie, &local, guiMovie, playerF0, guiMovie, layoutX);
     auto* guiMovie2 = advance(self, 288);
@@ -30,7 +33,7 @@ void GuiMovie_ClearSubtitles(GuiMovie* self, s32 extra) {
         if (playerF02 == 0u) break;
         const u32 value3 = s32(guiMovie2->layoutX - playerF02) / 36;
         if (value >= value3) break;
-        const u32 playerF03 = guiMovie2->playerF0;
+        checked::checkIndex<36>(guiMovie2, value);
         Ref<Object_5>* p = pointer<Ref<Object_5>>(value2 + s32(guiMovie2->playerF0) + 24);
         auto* p2 = (*p).get();
         if (p2) {
@@ -41,7 +44,9 @@ void GuiMovie_ClearSubtitles(GuiMovie* self, s32 extra) {
         value2 += 36;
     }
     const u32 layoutX2 = guiMovie2->layoutX;
+    checked::checkIteratorRange(guiMovie2->playerF0, layoutX2);
     const u32 playerF04 = guiMovie2->playerF0;
+    checked::checkIteratorRange(playerF04, guiMovie2->layoutX);
     if (playerF04 == layoutX2) return;
     const u32 layoutX3 = guiMovie2->layoutX;
     part<u8>(local.field_0, 0) = 0;
@@ -69,10 +74,13 @@ void GuiMovie_ResizeSubtitles(GuiMovie* self, u32 arg1, s32 arg2, char* to, u32 
             const u32 layoutX = self->layoutX;
             const u32 value3 = s32(layoutX - playerF0) / 20;
             if (arg1 < value3) {
+                checked::checkIteratorRange(playerF0, layoutX);
                 const u32 playerF02 = self->playerF0;
+                checked::checkIteratorRange(playerF02, self->layoutX);
                 const u32 value4 = playerF02 + arg1 * 20;
                 Object_3 local{};
                 local.field_4 = playerF02;
+                checked::checkIteratorPoint(self, value4);
                 exe::function_AAF580(self, &local, self, value4, self, layoutX);
             }
         }
@@ -87,6 +95,7 @@ void GuiMovie_ResizeSubtitles(GuiMovie* self, u32 arg1, s32 arg2, char* to, u32 
             value5 = value6;
         }
         const u32 layoutX2 = self->layoutX;
+        checked::checkIteratorRange(playerF0, layoutX2);
         exe::function_AAF820(self, self, layoutX2, s32(arg1) - value5, &string);
     }
     string.destroy();
@@ -109,10 +118,13 @@ void GuiMovie_ResizeExtratitles(GuiMovie* self, u32 arg1, s32 arg2, char* to, u3
             const u32 layoutX = self->layoutX;
             const u32 value3 = s32(layoutX - playerF0) / 36;
             if (arg1 < value3) {
+                checked::checkIteratorRange(playerF0, layoutX);
                 const u32 playerF02 = self->playerF0;
+                checked::checkIteratorRange(playerF02, self->layoutX);
                 const s32 value4 = playerF02 + arg1 * 36;
                 Object_6 local{};
                 local.field_4 = playerF02;
+                checked::checkIteratorPoint(self, value4);
                 exe::function_AAF620(self, &local, self, value4, self, layoutX);
             }
         }
@@ -127,6 +139,7 @@ void GuiMovie_ResizeExtratitles(GuiMovie* self, u32 arg1, s32 arg2, char* to, u3
             value5 = value6;
         }
         const u32 layoutX2 = self->layoutX;
+        checked::checkIteratorRange(playerF0, layoutX2);
         exe::function_AAFB20(self, self, layoutX2, s32(arg1) - value5, &string);
     }
     string.destroy();
@@ -174,7 +187,9 @@ void GuiMovie_LoadSubtitles(GuiMovie* self, String* string) {
         string2.destroy();
         const u32 value_114 = self->field_114;
         auto* guiMovie = advance(self, 268);
+        checked::checkIteratorRange(guiMovie->playerF0, value_114);
         const u32 playerF0 = guiMovie->playerF0;
+        checked::checkIteratorRange(playerF0, guiMovie->layoutX);
         exe::function_AAF580(guiMovie, &local.field_1C, guiMovie, playerF0, guiMovie, value_114);
         exe::LuaStateOwner_Construct(&luaStateOwner);
         exe::LuaStateOwner_Open(&luaStateOwner, 4);
@@ -189,8 +204,11 @@ void GuiMovie_LoadSubtitles(GuiMovie* self, String* string) {
             auto* guiMovie2 = advance(self, 268);
             exe::GuiMovie_ResizeSubtitles(guiMovie2, value3, 0, 0, 0, 0, 0);
             const u32 layoutX = guiMovie2->layoutX;
+            checked::checkIteratorRange(guiMovie2->playerF0, layoutX);
             local.field_1C.field_4 = layoutX;
             Object_11* object = pointer<Object_11>(layoutX - 20);
+            checked::checkIteratorPoint(guiMovie2, layoutX - 20);
+            checked::checkIterator(layoutX - 20 < guiMovie2->layoutX);
             const u32 string3 = exe::LuaObject_GetString(exe::LuaObject_GetByIndex(&luaObject, &local.field_24, 1));
             char* p2{};
             if (string3 == 0u) {
@@ -266,8 +284,11 @@ void GuiMovie_LoadSubtitles(GuiMovie* self, String* string) {
                 auto* guiMovie3 = advance(self, 288);
                 exe::GuiMovie_ResizeExtratitles(guiMovie3, value5, 0, 0, 0, 0, 0, 0, 0, 0, 0);
                 const u32 layoutX2 = guiMovie3->layoutX;
+                checked::checkIteratorRange(guiMovie3->playerF0, layoutX2);
                 at<s32>(&string2, 12) = layoutX2;
                 Object_14* object2 = pointer<Object_14>(layoutX2 - 36);
+                checked::checkIteratorPoint(guiMovie3, layoutX2 - 36);
+                checked::checkIterator(layoutX2 - 36 < guiMovie3->layoutX);
                 object2->field_10 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(&luaObject, &local.field_8, 1));
                 exe::LuaObject_Destruct(&local.field_8, 0);
                 object2->field_14 = exe::LuaObject_GetNumber(exe::LuaObject_GetByIndex(&luaObject, &local.field_8, 2));
@@ -507,6 +528,7 @@ void GuiIcon_DescribeProperties(GuiIcon* self, Object_18* object) {
             const u32 value2 = tag + 1;
             taggedValue.tag = value2;
             callVirtual(object, 1, {1, value2});
+            checked::checkIndexShift<6>(advance(self, 0xF0), tag);
             Object_21* object2 = pointer<Object_21>(self->firstPair + value);
             taggedValue5.tag = 0u;
             s32 value_8 = object2->field_8;
@@ -607,6 +629,7 @@ void GuiIcon_ApplyDelayedTexture(GuiIcon* self, s32 arg1, char* to, Object_23* o
     for (;;) {
         const s32 firstPair = self->firstPair;
         if (firstPair == 0 || value2 >= u32(self->field_F8 - firstPair >> 6)) break;
+        checked::checkIndexShift<6>(advance(self, 0xF0), value2);
         Object_24* object2 = pointer<Object_24>(self->firstPair + value + 4);
         const s32 value_0 = object2->field_0;
         if (value_0 == arg1) {
@@ -621,6 +644,7 @@ void GuiIcon_ApplyDelayedTexture(GuiIcon* self, s32 arg1, char* to, Object_23* o
                 stricmp = exe::stricmp(object2->field_4, to);
             }
             if (stricmp == 0) {
+                checked::checkIndexShift<6>(advance(self, 0xF0), value2);
                 Object_25* object3 = pointer<Object_25>(self->firstPair + value);
                 auto* child_0 = object3->field_0.get();
                 if (child_0 != object) {

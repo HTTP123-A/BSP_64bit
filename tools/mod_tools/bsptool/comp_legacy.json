@@ -1,0 +1,57 @@
+{
+ "_doc": "09/12 bsptool: component status lines from before the COMP line (MOD/native/COMP_LINE.md). Per section: regex with named groups calls / fallback / bad (bad2.. added to bad), agg 'last' (cumulative counters) or 'sum' (one line per event), mode the line proves. bsppipeline.comp_extract uses a real COMP line first, these only when a section has none.",
+ "dmgq": [
+  {
+   "rx": "dmgq replace: goi (?P<calls>\\d+), C\\+\\+ \\d+, ban goc \\(fallback\\) (?P<fallback>\\d+)",
+   "agg": "last",
+   "mode": "replace"
+  }
+ ],
+ "missionload": [
+  {
+   "rx": "missionload replace: header \\d+ .*?: (?P<calls>\\d+) replaced, (?P<fallback>\\d+) fallback, \\d+ checked, (?P<bad>\\d+) diff",
+   "agg": "sum",
+   "mode": "replace"
+  },
+  {
+   "rx": "missionload replace: \\d+ headers, (?P<calls>\\d+) reader calls replaced.*?fallback: (?P<fallback>\\d+), \\d+ checked, (?P<bad>\\d+) diff",
+   "agg": "last",
+   "mode": "replace"
+  }
+ ],
+ "vdclass": [
+  {
+   "rx": "vdclass: \\d+ calls, (?P<bad>\\d+) differences.*?replace: (?P<calls>\\d+) replaced, \\d+ null, (?P<fallback>\\d+) fallback, \\d+ cached, \\d+ verified, (?P<bad2>\\d+) exec errors",
+   "agg": "last",
+   "mode": "replace"
+  }
+ ],
+ "remote64.guns": [
+  {
+   "rx": "REMOTE64 guns periodic: (?P<calls>\\d+) calls run by the 64-bit worker.*?broken (?P<bad>\\d+);.*?faults (?P<bad2>\\d+)",
+   "agg": "last",
+   "mode": "remote64"
+  }
+ ],
+ "vfshook": [
+  {
+   "rx": "VFSHOOK source=(?:wrap|reopen) ctx: opened (?P<calls>\\d+) failed (?P<bad>\\d+)",
+   "agg": "last",
+   "mode": "replace"
+  }
+ ],
+ "sensor64": [
+  {
+   "rx": "sensor64: 0x[0-9A-Fa-f]+ entries.*?no plan (?P<fb2>\\d+) \\(.*?calls by 64-bit (?P<calls>\\d+), planned but local (?P<fallback>\\d+), stale input (?P<fb3>\\d+)",
+   "agg": "last",
+   "mode": "remote64"
+  }
+ ],
+ "ai64.a3": [
+  {
+   "rx": "ai64: .*?worker: kernels \\d+ differ (?P<bad>\\d+), a3 replays (?P<calls>\\d+) ok \\d+ differ (?P<bad2>\\d+), bad (?P<bad3>\\d+)",
+   "agg": "last",
+   "mode": "remote64"
+  }
+ ]
+}

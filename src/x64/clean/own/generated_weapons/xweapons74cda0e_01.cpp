@@ -1,5 +1,6 @@
 // xweapons74cda0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xweapons74cda0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -27,7 +28,9 @@ void Profile_FlushPendingUnlocks(Profile* self) {
     u32 local[3]{};
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(rawStringTree.field_0.address, addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIteratorNode(rawStringTree.field_0.address, addressOf(child_0));
         exe::STL_NativeStringSetCI_Insert(&self->field_70, local, advance(child_0, 12));
         exe::RawStringTree_Increment(&rawStringTree);
         child_0 = rawStringTree.field_4.get();

@@ -1,0 +1,19 @@
+# OcclusionQuery (render/passes.cpp): the card's question "how many points of a thing were seen". The first type with a 64-bit owner (lane E 17.12, shared/handles.h).
+# Shell = struct Query (exe layout, class tables D62AD0 RenderQuery / D62AB0 QueryBase), owner = QueryOwner. Rows B5FC30..B5FE90 (exe disassembly checked 20.12).
+# Columns: field OFFSET SIZE SHELL-MEMBER NATIVE-MEMBER RULE  /  row VA NAME MODE [mask(OFFSET SIZE: REASON)]   (tools/native64/marshal_gen.py)
+type	OcclusionQuery
+shell	Query	0x14
+native	QueryOwner
+field	0x0	4	-	-	ignore(class table: stays in the shell, the C++ writes it there itself and lifted code reads it)
+field	0x4	4	-	-	ignore(users (reference count): stays in the shell, counted::end of the exe keeps it)
+field	0x8	4	oldState	state	copy
+field	0xC	4	oldSeen	seen	copy
+field	0x10	4	oldMade	made	ptr->ptr
+row	B5FE90	constructQuery	make
+row	B5FDA0	destructQuery	end	mask(10 4: the exe zeroes the card pointer of the dying query after Release (B5FDDA); the owner and its pointer end with the query)
+row	B5FE20	loseQuery	use
+row	B5FE60	makeQuery	use
+row	B5FC30	beginQuery	use
+row	B5FC60	endQuery	use
+row	B5FCA0	askQuery	use
+row	B5FCE0	seenOf	use

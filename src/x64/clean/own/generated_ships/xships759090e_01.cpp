@@ -1,5 +1,6 @@
 // xships759090e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships759090e_calls.h"
 
 namespace game::xships759090e {
@@ -13,7 +14,7 @@ void MotherShipClass_BindModelData_Provisional(VehicleClass* self) {
     characterString.field_4 = 0;
     exe::CharacterString_AssignCounted(&characterString, kText_liftexitpoint, 13);
     auto* lastNamedPointGroup = exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString, 2);
-    auto* child_4 = lastNamedPointGroup->field_44.field_4.get();
+    checked::checkIndex<12>(&lastNamedPointGroup->field_44, 0);
     const u32 value_18 = characterString.field_18;
     auto* child_42 = lastNamedPointGroup->field_44.field_4.get();
     const float y = child_42->y;
@@ -28,7 +29,7 @@ void MotherShipClass_BindModelData_Provisional(VehicleClass* self) {
     characterString2.field_4 = 0;
     exe::CharacterString_AssignCounted(&characterString2, kText_runwaycenter, 12);
     auto* lastNamedPointGroup2 = exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &characterString2, 0);
-    auto* child_43 = lastNamedPointGroup2->field_44.field_4.get();
+    checked::checkIndex<12>(&lastNamedPointGroup2->field_44, 0);
     auto* object = &lastNamedPointGroup2->field_44;
     const u32 value_182 = characterString2.field_18;
     auto* child_44 = object->field_4.get();

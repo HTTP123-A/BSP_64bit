@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h8023b0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -30,11 +31,21 @@ float anywhere(float radius) {
 void scatterDrops(RainModel* model, const RainParameters& rain, s32 count) {
     Drops& drops = model->drops;
     exe::Drops_Resize(&drops, count, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    for (Drop* drop = drops.first.get(); drop != drops.last.get(); ++drop) {
+    for (u32 i = 0; drops.first && i < u32(s32(drops.last.address - drops.first.address) / 20); ++i) {
+        checked::checkIndex<20>(&drops, i);
+        auto* drop = advance(drops.first, s32(i * 20));
         drop->speed = exe::Random_UniformFloatRange(0.0f, rain.speedSpread) + rain.speed;
+        checked::checkIndex<20>(&drops, i);
+        drop = advance(drops.first, s32(i * 20));
         drop->length = exe::Random_UniformFloatRange(0.0f, rain.lengthSpread) + rain.length;
+        checked::checkIndex<20>(&drops, i);
+        drop = advance(drops.first, s32(i * 20));
         drop->place.y = anywhere(rain.boxRadius);
+        checked::checkIndex<20>(&drops, i);
+        drop = advance(drops.first, s32(i * 20));
         drop->place.x = anywhere(rain.boxRadius);
+        checked::checkIndex<20>(&drops, i);
+        drop = advance(drops.first, s32(i * 20));
         drop->place.z = anywhere(rain.boxRadius);
     }
 }
@@ -59,19 +70,22 @@ void fillVertices(VertexBuffer* buffer, const Drops& drops, const RainParameters
     const float square = x + y + z;
     const float gust = std::sqrt(square) / 5.0f;
     for (s32 i = 0; i < count; ++i) {
-        const Drop& drop = drops.first.get()[i];
         Vec3 wind = rain.wind;
         wind.x += exe::Random_UniformFloatRange(-gust, gust);
         wind.z += exe::Random_UniformFloatRange(-gust, gust);
-        const float part = drop.speed / highestSpeed;
         for (const auto& corner : kCorners) {
-            vertex->place = drop.place;
+            checked::checkIndex<20>(&drops, i);
+            vertex->place = advance(drops.first, s32(u32(i) * 20))->place;
             vertex->color = rain.color;
+            checked::checkIndex<20>(&drops, i);
+            const float part = advance(drops.first, s32(u32(i) * 20))->speed / highestSpeed;
             vertex->wind = {part * wind.x, wind.y * part, part * wind.z};
             vertex->u = corner[0];
             vertex->v = corner[1];
-            vertex->width = drop.length * corner[0];
-            vertex->height = drop.speed * -corner[1];
+            checked::checkIndex<20>(&drops, i);
+            vertex->width = advance(drops.first, s32(u32(i) * 20))->length * corner[0];
+            checked::checkIndex<20>(&drops, i);
+            vertex->height = advance(drops.first, s32(u32(i) * 20))->speed * -corner[1];
             ++vertex;
         }
     }

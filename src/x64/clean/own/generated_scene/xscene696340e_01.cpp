@@ -1,5 +1,6 @@
 // xscene696340e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene696340e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -44,12 +45,15 @@ void EntryList_RegisterWithManager21D0(EntryList* self) {
         auto* child_0 = object->field_4->field_0.get();
         for (;;) {
             auto* child_4 = object->field_4.get();
+            ::game::checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_0 == child_4) break;
+            ::game::checked::checkIterator(child_0 != object->field_4.get());
             auto* child_8 = child_0->field_8.get();
             s32 value_0 = child_8->field_0;
             if (value_0 == 0) value_0 = child_8->field_8;
             const s32 value = value_0 == 0 ? 0 : value_0 + 484;
             exe::LandingTroopManager_RemoveShip(g_E188A8->landingTroopManager_21D0, value, 0);
+            ::game::checked::checkIterator(child_0 != object->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }
@@ -292,9 +296,11 @@ s32 Entity_NthPartOfType0C(Entity* self, s32 arg1) {
     for (;;) {
         auto* child_348 = self->field_348.get();
         if (!child_348 || value >= u32(self->field_34C - s32(addressOf(child_348)) >> 2)) return 0;
+        ::game::checked::checkIndex<4>(advance(self, 0x344), value);
         auto* child_3482 = self->field_348.get();
-        const s32 value3 = addressOf(child_3482 + s32(value));
-        if (child_3482[s32(value)]->field_4 == 12) {
+        auto* slot = advance(child_3482, s32(value * 4u));
+        const s32 value3 = addressOf(slot);
+        if ((*slot)->field_4 == 12) {
             if (value2 == arg1) return value3;
             ++value2;
         }

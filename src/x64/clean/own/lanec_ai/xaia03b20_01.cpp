@@ -1,5 +1,6 @@
 // xaia03b20_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia03b20_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -1092,6 +1093,7 @@ void AiDebug_ParseClassList(AiDebug* self, Object_25* object, Object_26* object2
             }
             else {
                 auto* child_82 = object->field_8.get();
+                checked::checkIteratorRange(value_4, addressOf(child_82));
                 exe::function_441F30(object, &local.field_50, object, child_82, &local);
             }
             const s32 value_42 = object2->field_4;
@@ -1103,6 +1105,7 @@ void AiDebug_ParseClassList(AiDebug* self, Object_25* object, Object_26* object2
             }
             else {
                 auto* child_84 = object2->field_8.get();
+                checked::checkIteratorRange(value_42, addressOf(child_84));
                 exe::function_441F30(object2, &local.field_58, object2, child_84, &local.field_4);
             }
         }
@@ -1141,6 +1144,7 @@ void function_A07AB0(Object_5* self, void* to) {
         }
     }
     const s32 value_82 = self->field_8;
+    checked::checkIteratorRange(value_4, value_82);
     exe::function_A06680(self, &local, self, value_82, to);
 }
 
@@ -1169,6 +1173,7 @@ void function_A07B60(Object_6* self, void* to) {
         }
     }
     const s32 value_82 = self->field_8;
+    checked::checkIteratorRange(value_4, value_82);
     exe::function_A06740(self, &local, self, value_82, to);
 }
 
@@ -1244,10 +1249,10 @@ void AiDebug_WriteVsTable(AiDebug* self) {
         auto* child_4 = local.field_4.get();
         if (!child_4 || addressOf(vehicleClass) >= u32(local.field_8 - s32(addressOf(child_4)) >> 2)) break;
         auto* child_14 = local.field_14.get();
-        auto* child_42 = child_4[s32(addressOf(vehicleClass))].get();
+        auto* child_42 = advance(child_4, s32(addressOf(vehicleClass) << 2))->get();
         at<s32>(&string4, 8) = addressOf(child_42);
-        if (!child_14 || addressOf(vehicleClass) >= u32(local.field_18 - s32(addressOf(child_14)) >> 2)) child_14 = local.field_14.get();
-        auto* child_142 = child_14[at<s32>(&string, 8)].get();
+        checked::checkIndex<4>(&local.field_10, addressOf(vehicleClass));
+        auto* child_142 = advance(child_14, s32(at<u32>(&string, 8) << 2))->get();
         exe::sprintf(&local.field_28, kText__6d_d, child_42, child_142);
         string5.length = 0;
         string5.characters.address = 0;
@@ -1329,9 +1334,9 @@ void AiDebug_WriteVsTable(AiDebug* self) {
         auto* child_44 = local.field_4.get();
         if (!child_44 || addressOf(length7) >= u32(local.field_8 - s32(addressOf(child_44)) >> 2)) break;
         auto* child_143 = local.field_14.get();
-        auto* child_442 = child_44[s32(addressOf(length7))].get();
-        if (!child_143 || addressOf(length7) >= u32(local.field_18 - s32(addressOf(child_143)) >> 2)) child_143 = local.field_14.get();
-        auto* child_1432 = child_143[s32(addressOf(length7))].get();
+        auto* child_442 = advance(child_44, s32(addressOf(length7) << 2))->get();
+        checked::checkIndex<4>(&local.field_10, addressOf(length7));
+        auto* child_1432 = advance(child_143, s32(addressOf(length7) << 2))->get();
         at<s32>(&string4, 8) = addressOf(child_1432);
         exe::sprintf(&local.field_28, kText__6d_d, child_442, child_1432);
         string.construct(as<char>(&local.field_28));

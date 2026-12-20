@@ -1,5 +1,6 @@
 // xmenu638b20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu638b20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -162,9 +163,10 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
     for (;;) {
         auto* child_50 = self->field_50.get();
         if (!child_50 || value >= u32(s32(self->field_54.address - addressOf(child_50)) >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x4C), value);
         auto* child_502 = self->field_50.get();
-        Object_23* child_0 = pointer<Object_23>(child_502->items_0[s32(value)]);
-        auto* p = &child_502->items_0[s32(value)];
+        auto* p = pointer<s32>(addressOf(child_502) + value * 4);
+        Object_23* child_0 = pointer<Object_23>(*p);
         if (child_0) {
             callVirtual(child_0, 0, {1});
             *p = 0;
@@ -172,7 +174,9 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
         ++value;
     }
     auto* child_54 = self->field_54.get();
+    checked::checkIteratorRange(at<u32>(self, 0x50), addressOf(child_54));
     auto* child_503 = self->field_50.get();
+    checked::checkIteratorRange(at<u32>(self, 0x50), at<u32>(self, 0x54));
     if (child_503 != child_54) {
         const s32 value2 = s32(self->field_54.address - addressOf(child_54)) >> 2;
         const s32 value3 = value2 * 4;
@@ -184,6 +188,7 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
     for (;;) {
         const s32 value_60 = self->field_60;
         if (value_60 == 0 || value4 >= u32(self->field_64 - value_60 >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x5C), value4);
         Ref<Object_24>* p2 = pointer<Ref<Object_24>>(self->field_60 + s32(value4 * 4));
         auto* p22 = (*p2).get();
         if (p22) {
@@ -193,7 +198,9 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
         ++value4;
     }
     const s32 value_64 = self->field_64;
+    checked::checkIteratorRange(at<u32>(self, 0x60), value_64);
     const s32 value_602 = self->field_60;
+    checked::checkIteratorRange(at<u32>(self, 0x60), at<u32>(self, 0x64));
     if (value_602 != value_64) {
         const s32 value5 = self->field_64 - value_64 >> 2;
         const s32 value6 = value5 * 4;
@@ -205,6 +212,7 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
     for (;;) {
         const s32 value_70 = self->field_70;
         if (value_70 == 0 || value8 >= u32(self->field_74 - value_70 >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x6C), value8);
         Ref<Object_25>* p3 = pointer<Ref<Object_25>>(self->field_70 + s32(value8 * 4));
         auto* p32 = (*p3).get();
         if (p32) {
@@ -214,7 +222,9 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
         ++value8;
     }
     const s32 value_74 = self->field_74;
+    checked::checkIteratorRange(at<u32>(self, 0x70), value_74);
     const s32 value_702 = self->field_70;
+    checked::checkIteratorRange(at<u32>(self, 0x70), at<u32>(self, 0x74));
     if (value_702 != value_74) {
         const s32 value9 = self->field_74 - value_74 >> 2;
         const s32 value10 = value9 * 4;
@@ -226,6 +236,7 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
     for (;;) {
         const s32 value_94 = self->field_94;
         if (value_94 == 0 || value12 >= u32(self->field_98 - value_94 >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x90), value12);
         Ref<Object_26>* p4 = pointer<Ref<Object_26>>(self->field_94 + s32(value12 * 4));
         auto* p42 = (*p4).get();
         if (p42) {
@@ -235,7 +246,9 @@ void HudMarkersScreen_Exit(HudMarkersScreen* self) {
         ++value12;
     }
     const s32 value_98 = self->field_98;
+    checked::checkIteratorRange(at<u32>(self, 0x94), value_98);
     const s32 value_942 = self->field_94;
+    checked::checkIteratorRange(at<u32>(self, 0x94), at<u32>(self, 0x98));
     if (value_942 == value_98) return;
     const s32 value13 = self->field_98 - value_98 >> 2;
     const s32 value14 = value13 * 4;

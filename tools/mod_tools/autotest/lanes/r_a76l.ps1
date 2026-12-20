@@ -1,0 +1,1 @@
+$W='C:\BSP\Battlestation Pacifics\MOD\tools\autotest'; $env:PYTHONIOENCODING='utf-8'; $q=Start-Process python -ArgumentList '-u','fly_build.py','a76l.json' -WorkingDirectory $W -WindowStyle Hidden -RedirectStandardOutput "$W\a76l.out.txt" -RedirectStandardError "$W\a76l.err.txt" -PassThru; "a76l PID $($q.Id)"

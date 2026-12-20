@@ -50,11 +50,7 @@ template <int COLOUR> TreeNode* previousOf(TreeNode* node) {
     }
     return above;                                                         // before the first element: the end
 }
-template <int COLOUR> void stepForward(TreeSpot* spot) {                 // ++ of the exe's checked iterator (B20DC0): at the end it stays (invalid-parameter path)
-    if (isEnd<COLOUR>(spot->node.get())) return;
-    setRef(spot->node, nextOf<COLOUR>(spot->node.get()));
-}
-template <int COLOUR> void stepBack(TreeSpot* spot) { setRef(spot->node, previousOf<COLOUR>(spot->node.get())); }
+// stepForward / stepBack (the exe's checked ++ / --) are in library_trees.h: they stop the game in _invalid_parameter_noinfo as the exe (poison1219 19.12)
 inline bool isSameSpot(TreeSpot* a, const TreeSpot* b) { return a->node.address == b->node.address; }
 
 // ---- balance

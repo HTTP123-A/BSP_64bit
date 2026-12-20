@@ -13,7 +13,11 @@
 #                  ./sim ships|captain|gunnery [CLASS]   env TICKS DT SWELL HEEL2 HULL=box STUB_YAW SHOW_SPLIT
 #                  ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua SEEDS TICKS
 H="$(cd "$(dirname "$0")" && pwd)"; C="$H/.."; R="$(cd "$C/../../.." && pwd)"; OUT="$R/out/linux/sim"; mkdir -p "$OUT"
-GAME="${GAME:-$R/out/game}"; MSL="$R/../Battlestation Pacifics/MOD/native/test/msl/step"
+GAME="${GAME:-$R/out/game}"; if [ -z "$MOD" ]; then
+  common=$(git -C "$R" rev-parse --path-format=absolute --git-common-dir) || { echo "INFRA: no git common dir"; exit 2; }
+  MOD="$(dirname "$(dirname "$common")")/Battlestation Pacifics/MOD"
+fi
+MSL="$MOD/native/test/msl/step"
 [ -f "$GAME/scripts/datatables/autoload/vehicleclasses.lua" ] || { echo "INFRA: no game data in $GAME"; exit 2; }
 # LH_EXTRA=player: every unit of the player's game (linux/player_sources.py from modules.json, minus linux/left_out.txt) with its module's include folders
 python -I -B "$H/player_sources.py" "$OUT" > /dev/null || exit 1
@@ -72,7 +76,7 @@ echo \"LINUXHOST \$( [ -z \"\$bad\" ] && echo PASS || echo FAIL\$bad ) (run \$((
 fi
 CMD="${1:-for g in ships captain gunnery; do nice -n 19 setarch -R ./sim \$g | tail -1; done; nice -n 19 ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua 20 600 | tail -6}"
 LH_HOST="${LH_HOST:-big}"; ORA="${LH_ORA:-fn_ora}"
-bash "$R/../Battlestation Pacifics/MOD/tools/autotest/ub.sh" "$LH_HOST" "${LH_NAME:-linuxhost}" "exec 9>.run.lock; flock 9; renice -n 19 \$\$ >/dev/null; rm -f replace.ini bsp_ultra.ini; cp -r stage/. . && rm -rf stage
+bash "$MOD/tools/autotest/ub.sh" "$LH_HOST" "${LH_NAME:-linuxhost}" "exec 9>.run.lock; flock 9; renice -n 19 \$\$ >/dev/null; rm -f replace.ini bsp_ultra.ini; cp -r stage/. . && rm -rf stage
 ln -sfn ../$ORA/bodies/runtime runtime; mkdir -p clean new && rm -rf new/* && tar -xzf clean.tgz -C new && tar -xzf gen.tgz -C new && mv new/clean_gen new/gen_src && rsync -rc new/ clean/
 [ -f lua51/liblua.a ] || { rm -rf lua51 && cp -r ~/lua51src/lua-5.1.5/src lua51 && sed -i \"s/^#define LUA_COMPAT_LSTR\t\t1/#define LUA_COMPAT_LSTR\t\t2/\" lua51/luaconf.h && make -C lua51 -j8 liblua.a CFLAGS=\"-O2 -DLUA_USE_LINUX\" > lua51.log 2>&1; }
 $PRE; [ \"$LH_CORE\" = \"\$(cat core_used.txt 2>/dev/null)\" ] || rm -f sim sim_static bspserver; echo \"$LH_CORE\" > core_used.txt; BSP_SRC=/unused python3 -B clean/linux/wraps_gen.py ../$ORA > wraps.log 2>&1 || { echo BUILD FAILED; tail -20 wraps.log; }; CORE=\"${LH_CORE:-o/core.a}\" make -k -j${LH_J:-8} -f linux_sim.mk R=../$ORA all > make.log 2>&1 || echo BUILD FAILED; grep -E 'error|undefined|multiple' make.log | sort -u | head -40 | cut -c1-260

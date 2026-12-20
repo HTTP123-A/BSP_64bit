@@ -1,4 +1,5 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h690fd0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -21,6 +22,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
     auto* awardTracker = advance(self, 48);
     wideString.field_20.characters.address = self->sizedStoragePool_34.address;
     auto* hintDefinition = exe::AwardTracker_FindHintDefinition(awardTracker, &wideString.field_2C, name);
+    checked::checkIteratorOwner(at<u32>(hintDefinition, 0), addressOf(awardTracker));
     if (hintDefinition->sizedStoragePool_4.get() == wideString.field_20.characters.get()) return;
     do {
         exe::HintDefinition_CopyConstruct(&wideString.field_5C, exe::function_5FFB20(awardTracker, name));
@@ -57,7 +59,9 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
         for (;;) {
             auto* awardTracker_28 = wideString.awardTracker_28.get();
             auto* child_4C = awardTracker_28->field_4C.get();
+            checked::checkIterator(addressOf(advance(awardTracker_28, 72)) == addressOf(advance(awardTracker_28, 72)));
             if (child_0 == child_4C) break;
+            checked::checkIterator(child_0 != awardTracker_28->field_4C.get());
             auto* string3 = &child_0->field_8;
             wideString.field_10.length = 0;
             wideString.field_10.characters.address = 0;
@@ -79,6 +83,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
                 exe::HintDefinition_Destruct(&wideString.field_5C);
                 return;
             }
+            checked::checkIterator(child_0 != wideString.awardTracker_28->field_4C.get());
             child_0 = child_0->field_0.get();
         }
     }
@@ -88,6 +93,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
         auto* awardTracker2 = advance(awardTracker_282, 60);
         wideString.field_20.characters.address = awardTracker_282->sizedStoragePool_40.address;
         auto* cooldown = exe::AwardTracker_FindCooldown(awardTracker2, &wideString.field_10, name);
+        checked::checkIteratorOwner(at<u32>(cooldown, 0), addressOf(awardTracker2));
         if (cooldown->sizedStoragePool_4.get() != wideString.field_20.characters.get()) {
             exe::HintDefinition_Destruct(&wideString.field_5C);
             return;
@@ -319,6 +325,7 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
         const s32 value_98 = awardTracker_284->field_98;
         void* p2 = &awardTracker_284->field_94;
         auto* result = exe::function_5FD4B0(p2, &wideString.field_20, &wideString);
+        checked::checkIteratorOwner(at<u32>(result, 0), addressOf(p2));
         if (result->field_4 == value_98) {
             wideString.field_4C.field_4.address = addressOf(exe::PooledStringList_AllocateSentinel());
             wideString.field_54 = 0;
@@ -362,12 +369,15 @@ void AwardTracker_TriggerHint(AwardTracker* self, String* name, s32 forced) {
             for (;;) {
                 auto* subscript4 = as<Object_18>(exe::STL_StringMapCI_Subscript(p2, &wideString));
                 wideString.field_20.characters.address = subscript4->sizedStoragePool_4.address;
+                checked::checkIterator(addressOf(subscript3) == addressOf(subscript4));
                 if (p5 == wideString.field_20.characters.get()) break;
+                checked::checkIterator(addressOf(p5) != subscript3->field_4.address);
                 if (exe::NativeString_EqualsInsensitive(p5 + 8, name) != 0) {
                     exe::RenderAliasList_EraseNode(exe::STL_StringMapCI_Subscript(p2, &wideString), &wideString.field_20, subscript3, p5);
                     leave3 = true;
                     break;
                 }
+                checked::checkIterator(addressOf(p5) != subscript3->field_4.address);
                 p5 = pointer<char>(at<s32>(p5, 0));
             }
             if (!leave3) {

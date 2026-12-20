@@ -1,0 +1,7 @@
+#!/bin/sh
+# Tracked pre-commit hook: refuse a commit whose staged (added) lines carry a machine address / account name.
+# Enable once per clone (covers all worktrees): python tools/hooks/install.py   (sets core.hooksPath=tools/hooks)
+# Bypass for a genuine emergency only: git commit --no-verify (publish re-runs the same check on the whole tree).
+root=$(git rev-parse --show-toplevel) || exit 0
+py=python; command -v python >/dev/null 2>&1 || py=python3
+exec "$py" -B "$root/tools/checks/privacy_check.py" --staged

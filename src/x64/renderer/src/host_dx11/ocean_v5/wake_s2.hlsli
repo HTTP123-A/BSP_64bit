@@ -245,25 +245,45 @@ float3 wkChurn(float2 p, float thick, float aChurn, float aa) { return wkChurn1(
 // ---- 18/12 (owner on B10.17: "cow spots", no Kelvin V, no bow wave, the stern wash a puddle). Offline: wakeviz.py mode v4, README 6.
 // Foam fixed to the hull, at pixel resolution (the 2 m history cannot hold a 1 m hull line): bow roll on the outer face of the bow
 // ridge, stem cushion, thin hull line, stern quarter. 0..1 before the lace.
-float wkNearFoam(int i, float2 p) {
+// wakebuf (19/12, ocean step 3): the near foam split into smooth AMPLITUDES and LINEAR coordinates across its two sharp lines, so the
+// world-space wake buffer (wake_buf.hlsli) can store them per texel and the sea PS evaluates the sharp profile from the interpolated
+// coordinate (a bilinear read of a linear coordinate is exact: the 1-pixel crest and hull lines keep their width at any texel size).
+// The per-pixel loop path uses the very same two functions: wkNearFoam = wkNearEval(wkNearParts(...)).
+//   Ar = roll amplitude, qR = dr / wr (crest line coordinate), Ah = hull-line amplitude, qH = out_ / (0.3 + 0.02 B), rest = max(stem, quarter)
+// Returns false outside the near box (amplitudes 0; the coordinates are still those of this ship).
+bool wkNearParts(int i, float2 p, out float Ar, out float qR, out float Ah, out float qH, out float rest) {
     float L = wkB[i].x, B = wkB[i].y, sb = wkE[i].w, sw = wkF[i].x, wr = wkD[i].x;
     float2 F = wkA[i].zw, n = float2(F.y, -F.x), d = p - wkA[i].xy;
     float u = -dot(d, F), v = dot(d, n), av = abs(v);
-    if (u < -0.1 * L || u > 1.1 * L || av > 2.0 * B + 0.35 * L) return 0.0;
     float out_ = max(av - wkHalfBeam(u, L, B), 0.0);
     float dr = av - (0.15 * B + wkRidgeS(i) * u);   // metres outside the bow-wave crest line (v6: per hull)
+    qR = dr / wr; qH = out_ / (0.3 + 0.02 * B);
+    Ar = 0.0; Ah = 0.0; rest = 0.0;
+    if (u < -0.1 * L || u > 1.1 * L || av > 2.0 * B + 0.35 * L) return false;
     // v8b (owner on B10.43 Iowa 33 kn: "the bow wave height is not readable", flat white): white water on the crest line and a lighter spill
     // down the outer face only; the inner slope toward the hull and the trough behind stay clear water, so the light (wave normal) shows relief
     // v12 (render_replay B10.63: near foam ~1 B wide along the whole hull): crest line 0.25 wr, spill 0.4 wr x 0.35; hull line e-fold 0.3 + 0.02 B
-    float rc = (dr - 0.1 * wr) / (0.25 * wr), rs = (dr - 0.5 * wr) / (0.4 * wr);
-    float roll = wkKa(i) * sb * (1.4 * exp(-rc * rc) + 0.35 * exp(-rs * rs)) * exp(-max(u, 0.0) / (0.8 * wkRidgeL(i))) * smoothstep(-0.01 * L, 0.005 * L, u);
+    Ar = wkKa(i) * sb * exp(-max(u, 0.0) / (0.8 * wkRidgeL(i))) * smoothstep(-0.01 * L, 0.005 * L, u);
     float su = (u + 0.01 * L) / (0.025 * L + 0.1 * B), sv = v / (0.45 * B);
     float stem = sb * exp(-su * su - sv * sv) * (1.0 + 0.6 * smoothstep(0.25, 0.4, wkH[i].y));   // v8b: whiter stem at high Froude
     // v11 (references): the waterline band is strongest over the forward third, where the bow wave runs along the side
-    float hull = 0.75 * sb * lerp(1.0, 0.45, smoothstep(0.3 * L, 0.8 * L, u)) * exp(-out_ / (0.3 + 0.02 * B)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
+    Ah = 0.75 * sb * lerp(1.0, 0.45, smoothstep(0.3 * L, 0.8 * L, u)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
     float qo = out_ / (0.15 * B + 0.3), qu = (u - 0.92 * L) / (0.08 * L);
     float quarter = 0.6 * sw * exp(-qo * qo - qu * qu);
-    return saturate(max(max(roll, stem), max(hull, quarter)));
+    rest = max(stem, quarter);
+    return true;
+}
+// the sharp profiles: roll = crest line (0.25 wr) + spill (0.4 wr x 0.35), hull line e-fold 0.3 + 0.02 B
+float wkNearEval(float Ar, float qR, float Ah, float qH, float rest) {
+    float rc = (qR - 0.1) / 0.25, rs = (qR - 0.5) / 0.4;
+    float roll = Ar * (1.4 * exp(-rc * rc) + 0.35 * exp(-rs * rs));
+    float hull = Ah * exp(-qH);
+    return saturate(max(max(roll, rest), hull));
+}
+float wkNearFoam(int i, float2 p) {
+    float Ar, qR, Ah, qH, rest;
+    if (!wkNearParts(i, p, Ar, qR, Ah, qH, rest)) return 0.0;
+    return wkNearEval(Ar, qR, Ah, qH, rest);
 }
 
 // Kelvin arms as the references show them: a thin broken foam line on the cusp (19.47 deg, tan = 0.3536) with its echelon crests, and
@@ -276,23 +296,47 @@ float wkNearFoam(int i, float2 p) {
 //   - length: e-fold 2.5 L, gone by 8 L (was e-fold 3 L, to the reach); the foam line narrows with distance instead of widening;
 //   - the foam line keeps at least 1.5 pixels of width far away (visible from the air at 1-2 km).
 // Returns (foam, dh/dx, dh/dz, h) world.
+// wakebuf (19/12): the foam line = a smooth amplitude Aa (wkArmAmp) x the sharp profile across the cusp line (wkArmFoam of dm, the LINEAR
+// coordinate across it, and the pixel's aa); the wake buffer stores Aa, dm, wl0 and the PS evaluates wkArmFoam with its own aa.
+// fx: the crest amplitude along the arm (v11: decays as r^-1/3 from 0.5 L, divergent waves at the cusp, stationary phase / Airy; drawn
+// while it stands above the ambient sea (wkVis), at most 4 L)
+float wkArmFx(int i, float x) {
+    float L = wkB[i].x, hb = wkC[i].z, x0 = 0.5 * L, Ad = 0.25 * hb * exp2(-log2(max(x, x0) / x0) / 3.0), vis = wkVis(Ad) * (1.0 - smoothstep(3.0 * L, 4.0 * L, x));
+    return smoothstep(0.05 * L, 0.2 * L, x) * (Ad / max(0.25 * hb, 1e-3)) * vis;
+}
+// v12 (render_replay, arms visible again with the real sea state): the cusp breaks in short echelon dashes, not a continuous white line
+float wkArmAmp(int i, float x, float ay) {
+    float L = wkB[i].x, kc = 1.2247 * wkB[i].w, pc = kc * (x - ay * 0.7071), dsh = 0.5 + 0.5 * cos(2.0 * pc + 0.7854);
+    return 0.4 * wkKa(i) * smoothstep(0.14, 0.32, wkH[i].y) * wkArmFx(i, x) * dsh * dsh * (1.0 - smoothstep(0.3 * L, 1.0 * L, x));
+}
+// line width wl0 (m) at x; v8c: a pixel widens it to at most 2 wl0 (grazing pixels are long: wide pale bands) and dims it to keep its area
+float wkArmWl0(int i, float x) { return 0.025 * wkB[i].y + 0.4 + 0.002 * x; }
+float wkArmFoam(float Aa, float dm, float wl0, float aa) {
+    float wl = clamp(2.5 * aa, wl0, 2.0 * wl0), lq = dm / wl;
+    return Aa * exp(-lq * lq) * sqrt(wl0 / wl);
+}
+// the parts for the buffer: false (Aa = 0) where wkArmT returns 0; dm, wl0 are this ship's even then (x > 0)
+bool wkArmParts(int i, float x, float y, out float Aa, out float dm, out float wl0) {
+    float L = wkB[i].x, B = wkB[i].y, ay = abs(y);
+    dm = ay - wkH[i].x * x; wl0 = wkArmWl0(i, x); Aa = 0.0;
+    if (x <= 0.0 || x > min(wkF[i].w, 4.0 * L)) return false;
+    if (dm > 4.0 * (0.5 * B + 0.03 * x) || dm < -12.0 * (0.5 * B + 0.03 * x)) return false;
+    Aa = wkArmAmp(i, x, ay);
+    return true;
+}
 float4 wkArmT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy) {
     float L = wkB[i].x, k0 = wkB[i].w, Fr = wkH[i].y, tA = wkH[i].x;
     if (x <= 0.0 || x > min(wkF[i].w, 4.0 * L)) return 0.0;
     float B = wkB[i].y, ka = wkKa(i), ay = abs(y), dm = ay - tA * x;   // metres across the cusp line
     if (dm > 4.0 * (0.5 * B + 0.03 * x) || dm < -12.0 * (0.5 * B + 0.03 * x)) return 0.0;   // v10 cost: > 4 band widths off the arm (< 1e-7)
-    float wl0 = 0.025 * B + 0.4 + 0.002 * x, wl = clamp(2.5 * aa, wl0, 2.0 * wl0), wb = 0.5 * B + 0.03 * x;   // v8c: at most 2x wider far away (grazing pixels are long: wide pale bands)
-    float wq = dm / (dm < 0.0 ? 3.0 * wb : wb), lq = dm / wl;
-    float win = exp(-wq * wq), lineW = exp(-lq * lq) * sqrt(wl0 / wl);
-    // v11 (owner on v10: still a big long V; choppier crests): the crest amplitude along the arm decays as r^-1/3 (divergent waves at the
-    // cusp, stationary phase / Airy) from 0.5 L; the arm is drawn while it stands above the ambient sea (wkVis), at most 4 L
-    float hb = wkC[i].z, x0 = 0.5 * L, Ad = 0.25 * hb * exp2(-log2(max(x, x0) / x0) / 3.0), vis = wkVis(Ad) * (1.0 - smoothstep(3.0 * L, 4.0 * L, x));
-    float fx = smoothstep(0.05 * L, 0.2 * L, x) * (Ad / max(0.25 * hb, 1e-3)) * vis;
-    float sp = smoothstep(0.10, 0.25, Fr), spf = smoothstep(0.14, 0.32, Fr);
+    float wl0 = wkArmWl0(i, x), wb = 0.5 * B + 0.03 * x;
+    float wq = dm / (dm < 0.0 ? 3.0 * wb : wb);
+    float win = exp(-wq * wq);
+    float hb = wkC[i].z;
+    float fx = wkArmFx(i, x);
+    float sp = smoothstep(0.10, 0.25, Fr);
     float kc = 1.2247 * k0, pc = kc * (x - ay * 0.7071);
-    float dsh = 0.5 + 0.5 * cos(2.0 * pc + 0.7854);
-    // v12 (render_replay, arms visible again with the real sea state): the cusp breaks in short echelon dashes, not a continuous white line
-    float foam = 0.4 * ka * spf * fx * lineW * dsh * dsh * (1.0 - smoothstep(0.3 * L, 1.0 * L, x));
+    float foam = wkArmFoam(wkArmAmp(i, x, ay), dm, wl0, aa);
     float hA = 0.25 * hb * sp * fx * win * exp(-(kc * aa) * (kc * aa)), sn, cs; sincos(pc, sn, cs);
     // the fundamental slope is the derivative of the crest height (-sin: brightest on the lifted crest), the 3x chop stays normal only
     // v11: the arm is surface shape: its slope is the derivative of the crest (no extra slope term), a faint 3x chop
@@ -372,6 +416,43 @@ float2 wkFarWashT(int i, float x, float y, float age) {
     float sl = saturate(1.2 * sw) * ramp * exp(-t / tauS) * (w0 / wS) * exp(-(y * y) / (wS * wS));
     float end = 1.0 - smoothstep(0.8 * wkF[i].w, wkF[i].w, x);
     return float2(th, max(sl, th)) * end;
+}
+// ---- what the sea PS needs from the ships at one point (wakebuf 19/12: one struct for both paths)
+//   hs = (h clamped as wkStruct, dh/dx, dh/dz) of the hulls + Kelvin; hbMax = max(0.2, h_bow of the ships whose circle covers p);
+//   armF = (arm foam max, arm slope sum); nearF = near foam (max); nearDir = flow angle / pi (0..1) of the ship whose own foam is
+//   strongest (v7; on the arms the path's angle there, v9); U = flow of the strongest wash (v11); fw = far wash (thick, slick, max),
+//   fwDir = flow angle of the ship with the most thick far wash.
+struct WkSum { float3 hs; float hbMax; float3 armF; float nearF; float nearDir; float2 U; float2 fw; float fwDir; };
+WkSum wkSumZero() { WkSum o; o.hs = 0.0; o.hbMax = 0.2; o.armF = 0.0; o.nearF = 0.0; o.nearDir = 0.0; o.U = 0.0; o.fw = 0.0; o.fwDir = 0.0; return o; }
+float wkAngle(float2 t) { return frac(atan2(t.y, t.x) / WK_PI + 1.0); }   // a direction as angle / pi, 0..1 (mod pi)
+// the per-ship loop of the sea PS (18/12 .. v12): one walk of the ship's trail map per ship and point serves the height, the arms, the
+// flow and the far wash. farWash = 0: the far wash is skipped (the foam history covers the point). The loop PS calls it per pixel;
+// CS_WakeBufCheck calls it as the reference of the wake buffer.
+WkSum wkSumShips(float2 p, float aa, bool farWash) {
+    WkSum o = wkSumZero(); float nearBest = 0.0, fwBest = 0.0; float3 u3 = 0.0;
+    [loop] for (int wi = 0; wi < (int)wkHead.x; wi++) {
+        float2 q0 = p - wkE[wi].xy;
+        [branch] if (dot(q0, q0) < wkE[wi].z) {
+            float tx, ty, tage; float2 tgx, tgy, ttg; wkTrailA(wi, p, tx, ty, tgx, tgy, tage, ttg);
+            o.hs += wkShipT(wi, p, aa, tx, ty, tgx, tgy);
+            float nf = wkNearFoam(wi, p);
+            float4 am = wkArmT(wi, p, aa, tx, ty, tgx, tgy);
+            o.nearF = max(o.nearF, nf);
+            o.armF = float3(max(o.armF.x, am.x), o.armF.yz + am.yz);
+            o.hbMax = max(o.hbMax, wkC[wi].z);
+            // v7: the flow angle of the ship whose own foam is here; v9: on the arms that of the path there (not the heading now)
+            float own = max(nf, am.x);
+            if (own > nearBest) { nearBest = own; o.nearDir = frac(atan2(nf >= am.x ? wkA[wi].w : ttg.y, nf >= am.x ? wkA[wi].z : ttg.x) / WK_PI + 1.0); }
+            float3 uf = wkFlow(wi, tx, ty, tage, ttg); if (uf.z > u3.z) u3 = uf;
+            [branch] if (farWash) {
+                float2 fo = wkFarWashT(wi, tx, ty, tage); o.fw = max(o.fw, fo);
+                if (fo.x > fwBest) { fwBest = fo.x; o.fwDir = frac(atan2(ttg.y, ttg.x) / WK_PI + 1.0); }
+            }
+        }
+    }
+    o.hs.x = clamp(o.hs.x, -1.5, 4.5);   // as wkStruct: no wave climbs over a deck
+    o.U = u3.xy;
+    return o;
 }
 // nearest point of a jittered grid (3 x 3): x = F1 distance / cell, y = 0..1 id of that point
 float2 wkWorley(float2 p, float cell, float seed) {

@@ -8,12 +8,13 @@ Grades of one build (one row = one address, the body the game runs):
 CERTIFIED (criteria in MOD/docs/FAULT_SIM_PLAN.md): PROVEN or TESTED in each of the last 3 graded builds (no FAIL in any of them) AND the row was captured in
 >= 2 real flights (faultsim_data/<build>/fs_cases.tsv capture cases, rows with records). Lane B may leave CERTIFIED rows out of flights.
 Writes OUT/<BUILD>.tsv (va, module, grade, why) and OUT/certified.tsv; prints the table per module and the totals."""
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os, re, sys, glob, collections
 a = sys.argv[1:]
 def opt(n, d=None, many=False):
     if n not in a: return d
     i = a.index(n); v = a[i + 1]; del a[i:i + 2]; return v
-OUT = opt('--out', r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data\grades'); Z = []
+OUT = opt('--out', _OPS + r'\agents\sub\faultsim_data\grades'); Z = []
 while '--z3' in a: Z.append(opt('--z3'))
 BUILD, RES = a[0], a[1]; FSF = a[2] if len(a) > 2 else None; NB = 3; COV = 0.90; CASES = 20
 heap = {l.split('\t')[0] for l in open(FSF, encoding='utf-8', errors='replace') if '\tCPP\t' in l} if FSF and os.path.exists(FSF) else set()

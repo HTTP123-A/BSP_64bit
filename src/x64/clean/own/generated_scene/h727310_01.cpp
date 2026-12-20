@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h727310_calls.h"
 
 namespace game::h727310 {
@@ -80,8 +81,8 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
         s32 value3 = 0;
         s32 value4 = 0;
         do {
-            auto* child_4 = geomMeshElementVector->field_4.get();
-            exe::STL_VectorU16_Reserve(&geomMeshElementVector->field_4->items_10[value4], local2.field_0);
+            ::game::checked::checkIndex<44>(geomMeshElementVector, value3);
+            exe::STL_VectorU16_Reserve(advance(&geomMeshElementVector->field_4->items_10[0], value4), local2.field_0);
             ++value3;
             value4 += 44;
         } while (value3 < u32_);
@@ -96,18 +97,21 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
             at<u16>(&local3, 20) = 0;
             exe::function_726670(object, &local3.field_C.field_4);
             auto* child_8 = object->field_8.get();
+            ::game::checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
             local3.field_1C.address = addressOf(child_8);
             auto* object2 = advance(child_8, -6);
+            ::game::checked::checkIteratorPoint(object, addressOf(object2));
             local3.field_1C.address = addressOf(object2);
+            ::game::checked::checkIterator(addressOf(object2) < object->field_8.address);
             exe::StructuredNode_ReadU32ToOutParam(nodeHandle, &local2);
             const s32 value6 = u16(value5);
-            auto* child_42 = geomMeshElementVector->field_4.get();
             const s32 value_0 = local2.field_0;
             local3.field_0 = u16(value6);
+            ::game::checked::checkIndex<44>(geomMeshElementVector, value_0);
             auto* child_43 = geomMeshElementVector->field_4.get();
-            const s32 value7 = value_0 * 44;
-            const s32 value8 = at<s32>(child_43, value7 + 20);
-            auto* object3 = as<Object_10>(&child_43->items_10[value7]);
+            const s32 value7 = s32(u32(value_0) * 44);
+            const s32 value8 = at<s32>(child_43, s32(u32(value7) + 20));
+            auto* object3 = as<Object_10>(advance(child_43, s32(u32(value7) + 16)));
             const u32 value9 = value8 != 0 ? u32(s32(object3->field_8.address) - value8 >> 1) : 0u;
             if (value8 != 0 && value9 < u32(object3->field_C - value8 >> 1)) {
                 auto* child_82 = object3->field_8.get();
@@ -116,6 +120,7 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
             }
             else {
                 auto* child_83 = object3->field_8.get();
+                ::game::checked::checkIteratorRange(value8, addressOf(child_83));
                 exe::STL_CheckedWordVector_InsertOne(object3, &local3.field_20, object3, child_83, &local3);
             }
             if (exe::StructuredNode_GetControlWord(nodeHandle) >= 7u) exe::StructuredNode_ReadU32Discarded(nodeHandle);
@@ -132,15 +137,11 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
     }
     s32 value10 = 0;
     s32 value_02 = 0;
-    Object_8* child_44{};
-    Object_8* child_45{};
     Object_13* child_84{};
     Object_10* object5{};
     Object_9* object6{};
-    Object_8* child_46{};
     Object_14* object4{};
     s32 value_43{};
-    Object_8* child_47{};
     Object_11* object7{};
     Object_8* child_48{};
     Object_13* child_85{};
@@ -155,20 +156,20 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
         if (!child_410) break;
         const u32 value13 = s32(geomMeshElementVector->field_8.address - addressOf(child_410)) / 44;
         if (u32(value_02) >= value13) break;
-        auto* child_411 = geomMeshElementVector->field_4.get();
+        ::game::checked::checkIndex<44>(geomMeshElementVector, value_02);
         auto* child_412 = geomMeshElementVector->field_4.get();
         if (at<s32>(child_412, value10 + 4) == 13) {
             ++value_02;
             value10 += 44;
         }
-        else if (at<s32>(geomMeshElementVector->field_4, value10 + 4) != 14 && value_02 > 0) {
+        else if ((::game::checked::checkIndex<44>(geomMeshElementVector, value_02), at<s32>(geomMeshElementVector->field_4, value10 + 4) != 14) && value_02 > 0) {
             local.field_4 = 0;
             s32 value14 = 0;
             bool leave = false;
             do {
-                child_46 = geomMeshElementVector->field_4.get();
-                child_44 = geomMeshElementVector->field_4.get();
+                ::game::checked::checkIndex<44>(geomMeshElementVector, value_02);
                 object6 = as<Object_9>(advance(geomMeshElementVector->field_4.get(), value10));
+                ::game::checked::checkIndex<44>(geomMeshElementVector, value14);
                 if (object6->field_4 == at<s32>(geomMeshElementVector->field_4, local.field_4 + 4)) {
                     leave = true;
                     break;
@@ -185,16 +186,18 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
                 local.field_4 = 0;
                 s32 value_44 = 0;
                 for (;;) {
-                    child_45 = geomMeshElementVector->field_4.get();
+                    ::game::checked::checkIndex<44>(geomMeshElementVector, value_02);
                     child_48 = geomMeshElementVector->field_4.get();
                     value11 = at<s32>(child_48, value10 + 20);
-                    object8 = as<Object_10>(&child_48->items_10[value10]);
+                    object8 = as<Object_10>(advance(child_48, value10 + 16));
                     if (value11 == 0 || u32(value_44) >= u32(s32(object8->field_8.address) - value11 >> 1)) break;
+                    ::game::checked::checkIndex<44>(geomMeshElementVector, value_02);
                     child_49 = geomMeshElementVector->field_4.get();
-                    object5 = as<Object_10>(&child_49->items_10[value10]);
-                    child_47 = geomMeshElementVector->field_4.get();
-                    p2 = pointer<u16>(object5->field_4 + local.field_4 * 2);
-                    object4 = as<Object_14>(advance(geomMeshElementVector->field_4.get(), local.field_0 * 44 + 16));
+                    object5 = as<Object_10>(advance(child_49, value10 + 16));
+                    ::game::checked::checkIndexShift<1>(object5, value_44);
+                    p2 = pointer<u16>(u32(object5->field_4) + u32(local.field_4) * 2);
+                    ::game::checked::checkIndex<44>(geomMeshElementVector, local.field_0);
+                    object4 = as<Object_14>(advance(geomMeshElementVector->field_4.get(), s32(u32(local.field_0) * 44 + 16)));
                     value_43 = object4->field_4;
                     value12 = value_43 != 0 ? u32(s32(object4->field_8.address) - value_43 >> 1) : 0u;
                     if (value_43 != 0 && value12 < u32(object4->field_C - value_43 >> 1)) {
@@ -207,6 +210,7 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
                     }
                     else {
                         child_84 = object4->field_8.get();
+                        ::game::checked::checkIteratorRange(value_43, addressOf(child_84));
                         exe::STL_CheckedWordVector_InsertOne(object4, &local3.field_20, object4, child_84, p2);
                         ++local.field_4;
                         value_44 = local.field_4;
@@ -214,9 +218,12 @@ void GeomMeshResourceParser_ParsePayload(GeomMeshResourceParser* self, Structure
                     }
                 }
                 auto* child_86 = geomMeshElementVector->field_8.get();
+                ::game::checked::checkIteratorRange(geomMeshElementVector->field_4.address, addressOf(child_86));
                 local3.field_1C.address = addressOf(child_86);
                 auto* object9 = advance(child_86, -44);
-                auto* child_413 = geomMeshElementVector->field_4.get();
+                ::game::checked::checkIteratorPoint(geomMeshElementVector, addressOf(object9));
+                ::game::checked::checkIterator(addressOf(object9) < geomMeshElementVector->field_8.address);
+                ::game::checked::checkIndex<44>(geomMeshElementVector, value_02);
                 auto* object10 = as<Object_9>(advance(geomMeshElementVector->field_4.get(), value10));
                 object10->field_4 = object9->field_4;
                 object10->field_8 = object9->field_8;

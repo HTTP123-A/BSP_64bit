@@ -7,11 +7,9 @@ constexpr s32 kMostPoints = 8;
 
 struct Ground { float height, slopeX, slopeZ; };                          // the slopes are those of the whole cell
 bool groundAt(const Terrain& t, Vec3 at, Ground& ground) {                // at in the axes of the terrain; false: beside the field
-    if (t.stepX <= 0.0f || t.stepZ <= 0.0f) return false;
     const float x = at.x / t.stepX, z = at.z / t.stepZ;
-    if (!(x >= 0.0f && z >= 0.0f && x <= static_cast<float>(t.columns - 1) && z <= static_cast<float>(t.rows - 1))) return false;
-    const s32 column = std::min(static_cast<s32>(x), t.columns - 2), row = std::min(static_cast<s32>(z), t.rows - 2);
-    if (column < 0 || row < 0) return false;
+    if (x < 0.0f || x > t.columns - 1 || z < 0.0f || z > t.rows - 1) return false;
+    const s32 column = static_cast<s32>(x), row = static_cast<s32>(z);
     const float inX = x - static_cast<float>(column), inZ = z - static_cast<float>(row);
     const float h00 = t.height(column, row), h10 = t.height(column + 1, row), h01 = t.height(column, row + 1), h11 = t.height(column + 1, row + 1);
     const float near = h00 + (h10 - h00) * inX, far = h01 + (h11 - h01) * inX;
@@ -56,7 +54,10 @@ bool touch(const Solid& a, const Solid& b, Touches& found) {
     return touchConvex(a, b, found);
 }
 
-static bool terrainEntry(void*, Touches* found, const Shape* a, const Pose* bodyA, const Shape* b, const Pose* bodyB) { return touch({a, bodyA}, {b, bodyB}, *found); }
+static bool terrainEntry(void*, Touches* found, const Shape* a, const Pose* bodyA, const Shape* b, const Pose* bodyB) {
+    if (a->kind == ShapeKind::terrain) return touchTerrain({a, bodyA}, {b, bodyB}, *found);
+    return swapped(touchTerrain, {a, bodyA}, {b, bodyB}, *found);
+}
 static x32::Rep rows[] = {{0xC53630, "physics", "terrain", GAME_MEMBER(terrainEntry)}};
 static const bool registered = install(rows);
 extern "C" int x64_keep_physics_touch_terrain() { return registered; }

@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h46b730_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -37,6 +38,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
             auto* object2 = &self->field_158;
             exe::STL_inst(object2, &local3, &local2);
             auto* child_44 = object2->field_4.get();
+            ::game::checked::checkIteratorOwner(part<u32>(local3, 0), addressOf(object2));
             if (local3.field_4.get() == child_44) {
                 local2.sizedStoragePool_0.address = addressOf(sizedStoragePool_44);
                 exe::PointerVector_PushBack(&pointerVector, &local2);
@@ -61,6 +63,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
                     local2.sizedStoragePool_0.address = sizedStoragePool_48->sizedStoragePool_C4.address;
                     exe::STL_inst(object, &string2, &local2);
                     child_42 = object->field_4.get();
+                    ::game::checked::checkIteratorOwner(u32(string2.length), addressOf(object));
                     if (string2.characters.get() == child_42) {
                         if (i >= 0 && sizedStoragePool_44->field_50 > i) {
                             sizedStoragePool_482 = sizedStoragePool_44->sizedStoragePool_48.get();
@@ -84,6 +87,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
                             pointerVector.field_8.address = addressOf(&child_8->field_4);
                         }
                         else {
+                            ::game::checked::checkIteratorRange(addressOf(child_43), addressOf(child_8));
                             exe::function_4322D0(&pointerVector, &string, &pointerVector, child_8, &local2);
                         }
                     }
@@ -109,6 +113,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
     auto* game2 = g_E188A8.get();
     exe::Game_SetGameMode(game2, 8, 0);
     auto* child_45 = self->field_24.field_4.get();
+    ::game::checked::checkIteratorRange(addressOf(child_45), self->field_24.field_8.address);
     local3.field_4.address = addressOf(child_45);
     s32 local{};
     u32 local4[2]{};
@@ -116,7 +121,10 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
     for (;;) {
         auto* child_82 = self->field_24.field_8.get();
         object3 = &self->field_24;
+        ::game::checked::checkIteratorRange(object3->field_4.address, addressOf(child_82));
+        ::game::checked::checkIterator(addressOf(object3) == addressOf(object3));
         if (child_45 == child_82) break;
+        ::game::checked::checkIterator(addressOf(child_45) < object3->field_8.address);
         Object_14* object4 = pointer<Object_14>(at<s32>(child_45, 0));
         const s32 value_C = object4->field_C;
         string.length = 0;
@@ -135,6 +143,7 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
         auto* object5 = &self->field_158;
         local = local2.sizedStoragePool_0->config;
         Object_16* inst = pointer<Object_16>(exe::STL_inst(object5, local4, &local));
+        ::game::checked::checkIteratorOwner(part<u32>(*inst, 0), addressOf(object5));
         if (inst->field_4.get() == child_46) {
             local = 0;
             string2.length = 0;
@@ -174,7 +183,8 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
             }
             result->field_C0 = construct;
         }
-        local3.field_4.address = addressOf(local3.field_4.get() + 4);
+        ::game::checked::checkIterator(local3.field_4.address < self->field_24.field_8.address);
+        local3.field_4.address += 4;
         child_45 = local3.field_4.get();
     }
     exe::SEntity_InitAll(0);
@@ -190,15 +200,22 @@ void SceneDatabase_KillPass(SceneDatabase* self) {
     callVirtual(g_E188A8->world.get(), 3, {0});
     exe::Game_RunExtraFixedStep(1);
     auto* child_47 = object3->field_4.get();
+    ::game::checked::checkIteratorRange(addressOf(child_47), object3->field_8.address);
     for (;;) {
         auto* child_83 = object3->field_8.get();
+        ::game::checked::checkIteratorRange(object3->field_4.address, addressOf(child_83));
+        ::game::checked::checkIterator(addressOf(object3) == addressOf(object3));
         if (child_47 == child_83) break;
+        ::game::checked::checkIterator(addressOf(child_47) < object3->field_8.address);
         Object_14* object6 = pointer<Object_14>(at<s32>(child_47, 0));
         if (object6) callVirtual(object6, 0, {1});
-        child_47 += 4;
+        ::game::checked::checkIterator(addressOf(child_47) < object3->field_8.address);
+        child_47 = advance(child_47, 4);
     }
     auto* child_84 = object3->field_8.get();
+    ::game::checked::checkIteratorRange(object3->field_4.address, addressOf(child_84));
     auto* child_48 = object3->field_4.get();
+    ::game::checked::checkIteratorRange(addressOf(child_48), object3->field_8.address);
     if (child_48 != child_84) {
         const s32 value3 = s32(object3->field_8.address - addressOf(child_84)) >> 2;
         const s32 value4 = value3 * 4;

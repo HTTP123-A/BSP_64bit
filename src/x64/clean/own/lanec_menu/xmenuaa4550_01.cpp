@@ -1,5 +1,6 @@
 // xmenuaa4550_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuaa4550_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -29,7 +30,9 @@ Object_2* STL_PointerVector_CopyConstruct(Object_2* self, Object_3* object) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const s32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 2;
     const s32 value2 = value * 4;
@@ -95,9 +98,10 @@ void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
     exe::STL_CheckedDwordVector_Resize(&local.field_1C, value, 0);
     for (u32 i = 0u; i < exe::function_519D50(object); ++i) {
         Object_11* object2 = pointer<Object_11>(i * 4);
-        auto* child_20 = local.field_20.get();
+        checked::checkIndex<4>(object, i);
         const float x = at<float>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(object->field_4, s32(addressOf(object2)))), 76)), 172);
-        if (!child_20 || i >= u32(local.field_24 - s32(addressOf(child_20)) >> 2)) child_20 = local.field_20.get();
+        auto* child_20 = local.field_20.get();
+        checked::checkIterator(child_20 && i < u32(s32(u32(local.field_24) - addressOf(child_20)) >> 2));
         at<s32>(object2, s32(addressOf(child_20))) = s32(x);
     }
     local.field_10.address = 0;
@@ -108,29 +112,13 @@ void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
     auto* object3 = &guiManager_0->pages;
     Ref<Object_13>* child_10{};
     Object_14* child_14{};
-    if (child_42 <= object3->field_8.get()) {
-        child_10 = nullptr;
-        child_14 = nullptr;
-    }
-    else {
-        child_14 = local.field_14.get();
-        child_10 = local.field_10.get();
-    }
+    checked::checkIteratorRange(addressOf(child_42), object3->field_8.address);
     for (;;) {
         auto* child_8 = object3->field_8.get();
-        if (object3->field_4.get() > child_8) {
-            child_14 = local.field_14.get();
-            child_10 = local.field_10.get();
-        }
-        if (object3 != object3) {
-            child_14 = local.field_14.get();
-            child_10 = local.field_10.get();
-        }
+        checked::checkIteratorRange(object3->field_4.address, addressOf(child_8));
+        checked::checkIterator(object3 == object3);
         if (child_42 == child_8) break;
-        if (child_42 >= object3->field_8.get()) {
-            child_14 = local.field_14.get();
-            child_10 = local.field_10.get();
-        }
+        checked::checkIterator(addressOf(child_42) < object3->field_8.address);
         auto* guiManager_02 = child_42->guiManager_0.get();
         local.guiManager_0.address = addressOf(guiManager_02);
         if (child_10 && u32(s32(addressOf(child_14) - addressOf(child_10)) >> 2) < u32(local.field_18 - s32(addressOf(child_10)) >> 2)) {
@@ -139,10 +127,11 @@ void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
             local.field_14.address = addressOf(child_14);
         }
         else {
+            checked::checkIteratorRange(addressOf(child_10), addressOf(child_14));
             exe::function_52EB90(&local.field_C, &local.field_4, &local.field_C, child_14, &local);
             child_14 = local.field_14.get();
         }
-        if (child_42 >= object3->field_8.get()) child_14 = local.field_14.get();
+        checked::checkIterator(addressOf(child_42) < object3->field_8.address);
         child_42 = advance(child_42, 4);
         child_10 = local.field_10.get();
     }
@@ -150,7 +139,7 @@ void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
     Object_15* child_43{};
     Ref<Object_13>* child_102{};
     for (u32 j = 0u; child_10 && j < u32(s32(addressOf(child_14) - addressOf(child_10)) >> 2); ++j) {
-        auto* child_103 = child_10[j].get();
+        auto* child_103 = advance(child_10, s32(j * 4))->get();
         exe::SceneNode_SetVisibilityFactor(child_103->sceneNode_4C, 0, 0);
         auto* child_0 = child_103->field_64.field_4->field_0.get();
         child_14 = local.field_14.get();
@@ -158,9 +147,9 @@ void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
         local.guiManager_0.address = addressOf(guiManager_03);
         for (;;) {
             child_43 = guiManager_03->field_4.get();
-            if (guiManager_03 != guiManager_03) child_14 = local.field_14.get();
+            checked::checkIterator(guiManager_03 == guiManager_03);
             if (child_0 == child_43) break;
-            if (child_0 == guiManager_03->field_4.get()) child_14 = local.field_14.get();
+            checked::checkIterator(child_0 != guiManager_03->field_4.get());
             child_102 = local.field_10.get();
             object4 = as<Object_9>(advance(child_0, 8));
             if (child_102 && u32(s32(addressOf(child_14) - addressOf(child_102)) >> 2) < u32(local.field_18 - s32(addressOf(child_102)) >> 2)) {
@@ -169,11 +158,12 @@ void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
                 local.field_14.address = addressOf(child_14);
             }
             else {
+                checked::checkIteratorRange(addressOf(child_102), addressOf(child_14));
                 exe::function_52EB90(&local.field_C, &local.field_4, &local.field_C, child_14, object4);
                 child_14 = local.field_14.get();
                 guiManager_03 = local.guiManager_0.get();
             }
-            if (child_0 == guiManager_03->field_4.get()) child_14 = local.field_14.get();
+            checked::checkIterator(child_0 != guiManager_03->field_4.get());
             child_0 = child_0->field_0.get();
         }
         child_10 = local.field_10.get();
@@ -182,11 +172,12 @@ void GuiManager_ShowOnlyWidgets(GuiManager* self, Object_8* object) {
         u32 value2 = 0u;
         s32* child_202{};
         do {
-            auto* child_02 = object->field_4->items_0[s32(value2)].get();
+            checked::checkIndex<4>(object, value2);
+            auto* child_02 = advance(object->field_4, s32(value2 * 4))->items_0[0].get();
             while (child_02) {
                 child_202 = local.field_20.get();
-                if (!child_202 || value2 >= u32(local.field_24 - s32(addressOf(child_202)) >> 2)) child_202 = local.field_20.get();
-                exe::SceneNode_SetVisibilityFactor(child_02->sceneNode_4C, float(child_202[s32(value2)]), 0);
+                checked::checkIterator(child_202 && value2 < u32(s32(u32(local.field_24) - addressOf(child_202)) >> 2));
+                exe::SceneNode_SetVisibilityFactor(child_02->sceneNode_4C, float(*advance(child_202, s32(value2 * 4))), 0);
                 child_02 = child_02->field_70.get();
             }
             ++value2;
@@ -707,8 +698,11 @@ void STL_ButtonList_Remove(Object_54* self, s32* to) {
     const s32 to2 = *to;
     auto* child_0 = child_4->field_0.get();
     for (;;) {
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
         if (child_0->field_8 == to2) {
+            checked::checkIterator(child_0 != self->field_4.get());
             auto* child_02 = child_0->field_0.get();
             if (child_0 != self->field_4.get()) {
                 (*child_0->field_4.get()).address = addressOf(child_02);
@@ -719,6 +713,7 @@ void STL_ButtonList_Remove(Object_54* self, s32* to) {
             child_0 = child_02;
         }
         else {
+            checked::checkIterator(child_0 != self->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }

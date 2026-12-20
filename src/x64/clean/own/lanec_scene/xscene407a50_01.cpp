@@ -1,5 +1,6 @@
 // xscene407a50_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene407a50_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -58,7 +59,8 @@ void DYN_EdgeHashMap_FindOrInsert(DYN* dyn, Object_78* object) {
 
 // 43F8E0
 s32 function_43F8E0(Object_53* self, s32 arg1) {
-    return self->field_4 + arg1 * 4;
+    checked::checkIndex<4>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 4u);
 }
 
 // 553300
@@ -123,7 +125,9 @@ Object_38* STL_CheckedWordVector_CopyConstruct(Object_38* self, Object_39* objec
     self->field_8 = allocate2;
     self->field_C = allocate2 + s32(value * 4);
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(at<u32>(object, 4), value_8);
     const u32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, at<u32>(object, 8));
     const s32 value2 = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::STL_UninitCopy(value_42, value_8, self->field_4, self, value2, value2);
     return self;
@@ -157,7 +161,9 @@ Object_70* STL_CheckedStringVectorVector_CopyConstruct(Object_70* self, Object_7
     self->field_8 = allocate2;
     self->field_C = s32(value * 16) + allocate2;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(at<u32>(object, 4), value_8);
     const u32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, at<u32>(object, 8));
     const s32 value2 = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::TMPL_NativeStringVector_UninitCopy(value_42, value_8, self->field_4, self, value2, value2);
     return self;
@@ -187,7 +193,9 @@ Object_3* STL_MessageTimedKeys_CopyConstruct(Object_3* self, Object_4* object) {
     }
     if (exe::STL_Vector_Buy_MessageTimedKeys(self, value_4)) {
         const s32 value_8 = object->field_8;
+        checked::checkIteratorRange(at<u32>(object, 4), value_8);
         const u32 value_42 = object->field_4;
+        checked::checkIteratorRange(value_42, at<u32>(object, 8));
         const s32 value3 = value_42 & 0xFFFFFF00u;
         self->field_8 = exe::STL_UninitCopy_MessageTimedKeys(value_42, value_8, self->field_4, self, value3, value3);
     }
@@ -212,13 +220,22 @@ void Gun_Destruct(Gun* self) {
         auto* child_4 = object->field_4.get();
         if (!child_4 || object->field_8 - s32(addressOf(child_4)) >> 2 == 0) break;
         const s32 value_8 = object->field_8;
-        s32* p = pointer<s32>(value_8 - 4);
+        checked::checkIteratorRange(at<u32>(object, 4), value_8);
+        checked::checkIteratorPoint(object, u32(value_8) - 4u);
+        checked::checkIterator(u32(value_8) - 4u < at<u32>(object, 8));
+        s32* p = pointer<s32>(u32(value_8) - 4u);
         if (*p != 0) {
             const s32 value_82 = object->field_8;
-            Ref<Object_50>* p2 = pointer<Ref<Object_50>>(value_82 - 4);
+            checked::checkIteratorRange(at<u32>(object, 4), value_82);
+            checked::checkIteratorPoint(object, u32(value_82) - 4u);
+            checked::checkIterator(u32(value_82) - 4u < at<u32>(object, 8));
+            Ref<Object_50>* p2 = pointer<Ref<Object_50>>(u32(value_82) - 4u);
             const s32 value_83 = object->field_8;
             auto* child_C = (*p2)->field_C.get();
-            Ref<Object_52>* p3 = pointer<Ref<Object_52>>(value_83 - 4);
+            checked::checkIteratorRange(at<u32>(object, 4), value_83);
+            checked::checkIteratorPoint(object, u32(value_83) - 4u);
+            checked::checkIterator(u32(value_83) - 4u < at<u32>(object, 8));
+            Ref<Object_52>* p3 = pointer<Ref<Object_52>>(u32(value_83) - 4u);
             auto* p32 = (*p3).get();
             if (p32) {
                 callVirtual(p32, 1, {1});
@@ -334,7 +351,10 @@ void Gun_SetupFromDescriptor(Gun* self) {
     if (self->gunClass->reloadEffectFactory != 0) {
         auto* object = &self->barrelEffects;
         exe::function_72E370(object, self->barrelCount, 0);
-        for (s32 j = 0; j < s32(bitsOf(self->barrelCount)); ++j) object->field_4.get()[j] = 0;
+        for (s32 j = 0; j < s32(bitsOf(self->barrelCount)); ++j) {
+            checked::checkIndex<4>(object, j);
+            object->field_4.get()[j] = 0;
+        }
     }
     auto* descriptor = self->descriptor.get();
     if (descriptor->field_4A4 != 0) {
@@ -403,7 +423,7 @@ void Gun_SetupFromDescriptor(Gun* self) {
                             string2.length = addressOf(&node);
                             exe::STL_CheckedVector12_Resize(&gunClass->barrelPlaces, value9, node.vtable, local.field_0, local.field_4);
                             auto* gunClass2 = self->gunClass.get();
-                            const s32 value_4 = gunClass2->barrelPlaces.field_4;
+                            checked::checkIndex<12>(&gunClass2->barrelPlaces, value9 - 1);
                             auto* object2 = &gunClass2->barrelPlaces;
                             Vec3* p5 = pointer<Vec3>(object2->field_4 + at<s32>(&string2, 8));
                             auto* copyLocalPosition = exe::Node_CopyLocalPosition(noteNode3, advance(&string2, 120));
@@ -412,7 +432,7 @@ void Gun_SetupFromDescriptor(Gun* self) {
                             p5->z = copyLocalPosition->z;
                             auto* object3 = &self->carrier;
                             exe::function_72E430(object3, value9, 0, 0, 0, 0, 0);
-                            const s32 value_42 = object3->field_4;
+                            checked::checkIndex<20>(object3, value9 - 1);
                             const s32 value_43 = self->carrier.field_4;
                             const s32 value10 = at<s32>(&string2, 12);
                             const s32 length2 = string.length;
@@ -491,6 +511,7 @@ void Gun_SetupFromDescriptor(Gun* self) {
     string2.destroy();
     s32* p6 = pointer<s32>(at<s32>(&string2, 28));
     if (p6 && at<s32>(&string2, 32) - s32(addressOf(p6)) >> 2 != 0) {
+        checked::checkIndex<4>(advance(&string2, 24), 0);
         const s32 p62 = *p6;
         local.field_0 = p62;
         local.field_0 = bitsOf(float(0.0));
@@ -546,11 +567,11 @@ void Gun_LoadSavedState(Gun* self) {
             const u32 value5 = (self->barrelsEnd - value_4) / 20;
             if (value3 >= value5) break;
             exe::LuaReader_EnterKey(&local2.field_4, 1, value3);
-            const s32 value_42 = self->carrier.field_4;
+            checked::checkIndex<20>(&self->carrier, value3);
             exe::LuaReader_ReadField(&local2.field_4, 0, kText_dist, 2, self->carrier.field_4 + value4 + 4);
-            const s32 value_43 = self->carrier.field_4;
+            checked::checkIndex<20>(&self->carrier, value3);
             exe::LuaReader_ReadField(&local2.field_4, 0, kText_speed, 2, self->carrier.field_4 + value4 + 8);
-            const s32 value_44 = self->carrier.field_4;
+            checked::checkIndex<20>(&self->carrier, value3);
             exe::LuaReader_ReadField(&local2.field_4, 0, kText_DT, 2, self->carrier.field_4 + value4 + 12);
             exe::LuaReader_LeaveKeyThunk(&local2.field_4);
             ++value3;

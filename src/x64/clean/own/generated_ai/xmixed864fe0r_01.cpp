@@ -1,5 +1,6 @@
 // xmixed864fe0r_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmixed864fe0r_calls.h"
 
 namespace game::xmixed864fe0r {
@@ -36,12 +37,15 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                     leave = false;
                     for (;;) {
                         entity_4 = object->entity_4.get();
+                        checked::checkIteratorOwner(addressOf(child_0), addressOf(object));
                         if (table == entity_4) {
                             leave = true;
                             break;
                         }
+                        checked::checkIteratorNode(addressOf(child_0), addressOf(table));
                         gunneryTargetRecord_10 = table->gunneryTargetRecord_10.get();
                         if (gunneryTargetRecord_10->field_1C == 0 || gunneryTargetRecord_10->field_18 == 0) {
+                            checked::checkIterator(addressOf(table) != child_0->entity_4.address);
                             gunneryTargetRecord_102 = table->gunneryTargetRecord_10.get();
                             if (gunneryTargetRecord_102) callVirtual(gunneryTargetRecord_102, 0, {1});
                             local.field_0.address = addressOf(child_0);
@@ -52,6 +56,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                             table = local.entity_4.get();
                             break;
                         }
+                        checked::checkIterator(addressOf(table) != child_0->entity_4.address);
                         exe::GunneryTargetRecord_Update(table->gunneryTargetRecord_10);
                         exe::function_862110(&local.field_C);
                         table = local.entity_10.get();
@@ -212,7 +217,12 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                 callVirtual(local.entity_14.get(), 63, {p});
                                 exe::function_42EE00(p, advance(&local, 32));
                                 exe::function_42EDD0(p, &local.field_4C);
-                                for (child_24 = local.field_24.get(); child_24 != local.field_50.get(); ++child_24) {
+                                for (child_24 = local.field_24.get(); ; child_24 = advance(child_24, 4)) {
+                                    const u32 owner = at<u32>(&local, 0x20);
+                                    checked::checkIteratorOwner(owner, local.field_4C);
+                                    if (child_24 == local.field_50.get()) break;
+                                    checked::checkIterator(owner != 0);
+                                    checked::checkIterator(addressOf(child_24) < at<u32>(owner, 8));
                                     child_242 = (*child_24).get();
                                     test2 = exe::UnitGunneryVisibility_Test(self->unitGunneryVisibility_68, child_242);
                                     if (test2) {
@@ -225,6 +235,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                         local.items_6C[value6] = value6;
                                         ++value6;
                                     }
+                                    checked::checkIterator(addressOf(child_24) < at<u32>(at<u32>(&local, 0x20), 8));
                                 }
                                 local.field_24.address = addressOf(child_24);
                             }
@@ -240,7 +251,12 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                     callVirtual(result2, 63, {p2});
                                     exe::function_42EE00(p2, &local);
                                     exe::function_42EDD0(p2, &local.field_28);
-                                    for (entity_42 = local.entity_4.get(); entity_42 != local.entity_2C.get(); entity_42 = advance(entity_42, 4)) {
+                                    for (entity_42 = local.entity_4.get(); ; entity_42 = advance(entity_42, 4)) {
+                                        const u32 owner = local.field_0.address;
+                                        checked::checkIteratorOwner(owner, local.field_28);
+                                        if (entity_42 == local.entity_2C.get()) break;
+                                        checked::checkIterator(owner != 0);
+                                        checked::checkIterator(addressOf(entity_42) < at<u32>(owner, 8));
                                         table2 = pointer<Entity>(entity_42->table);
                                         test = exe::UnitGunneryVisibility_Test(self->unitGunneryVisibility_68, table2);
                                         if (test) {
@@ -253,6 +269,7 @@ void UnitGunneryAi_Tick(UnitGunneryAi* self, float x1) {
                                             local.items_6C[value6] = value6;
                                             ++value6;
                                         }
+                                        checked::checkIterator(addressOf(entity_42) < at<u32>(local.field_0.address, 8));
                                     }
                                     local.entity_4.address = addressOf(entity_42);
                                 }

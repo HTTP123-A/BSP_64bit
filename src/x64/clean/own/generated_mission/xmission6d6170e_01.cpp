@@ -1,5 +1,6 @@
 // xmission6d6170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission6d6170e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -192,6 +193,7 @@ Object_10* function_6DDD00(s32 value, Object_10* object, s32 arg2, Object_3* obj
     }
     auto* child_0 = pointer<Length_error_std>(value)->field_4->field_0.get();
     const s32 value_0 = local2.field_0;
+    checked::checkIteratorOwner(value_0, value);
     auto* child_4 = local2.field_4.get();
     Object_9 local{};
     Object_1* child_8{};
@@ -204,6 +206,7 @@ Object_10* function_6DDD00(s32 value, Object_10* object, s32 arg2, Object_3* obj
     }
     else {
         auto* child_42 = pointer<Length_error_std>(value)->field_4.get();
+        checked::checkIteratorOwner(value_0, value);
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             auto* child_82 = pointer<Length_error_std>(value)->field_4->field_8.get();
@@ -260,6 +263,7 @@ void* function_6DE150(s32 value, Object_1* object) {
     auto* result = exe::function_6D7880(value, object);
     Object_10 local2{};
     Object_5 local3{};
+    checked::checkIterator(value != 0);
     if (result == pointer<Length_error_std>(value)->field_4.get() || exe::Vec3_LexicographicLess(object, &result->field_C)) {
         const s32 result2 = exe::function_6D8700();
         local3.field_4 = result2;
@@ -289,6 +293,7 @@ void* function_6DE150(s32 value, Object_1* object) {
         local3.field_4 = 0;
         local3.field_8 = 0;
     }
+    checked::checkIteratorNode(value, addressOf(result));
     return &result->field_18;
 }
 
@@ -316,7 +321,9 @@ void MarkerManager_DropUnitMarker(MarkerManager* self, s32 arg1, u32 arg2) {
     for (;;) {
         auto* result4 = exe::function_6DE000(object, &local2);
         auto* child_4 = result4->field_4.get();
+        checked::checkIteratorOwner(local.field_0.address, addressOf(result4));
         if (child_0 == child_4) break;
+        checked::checkIteratorNode(local.field_0.address, local.field_4.address);
         if (child_0->field_14 != 0) return;
         exe::function_6D7D20(&local);
         child_0 = local.field_4.get();

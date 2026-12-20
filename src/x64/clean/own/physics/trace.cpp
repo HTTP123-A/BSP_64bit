@@ -42,8 +42,7 @@ bool meetsSphere(const Node* node, const Vec3* middle, float radius, u32, u32 fo
     return isMet;
 }
 bool meetsWay(const Node* node, const Vec3* start, const Vec3* end, u32 hit, u32 flags) {
-    Vec3 place;
-    if (!enterBox(node->box, {*start, *end}, place)) return false;
+    if (!callRegisters<bool>(::game::exe::fn::other::BSP_Geometry_SegmentOverlapsAabb, &node->box.low, &node->box.high, {start, end})) return false;         // 98B9DB
     return call<bool>(::game::exe::fn::hit::traceInTree, node, {start, end, hit, flags, 0});
 }
 // 87FEC0: the exe's frame is 24 bytes of locals and the saved esi, edi; the end of the shot's way (entry - 12) and the point met (entry - 24)

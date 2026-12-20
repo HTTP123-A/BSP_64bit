@@ -1,5 +1,6 @@
 // xscene8e8ea0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene8e8ea0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -203,6 +204,7 @@ Object_2* function_8EA780(Length_error_std* self, Object_2* object, Length_error
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_7 local{};
     Object_4* child_8{};
@@ -215,6 +217,7 @@ Object_2* function_8EA780(Length_error_std* self, Object_2* object, Length_error
     }
     else {
         auto* child_42 = self->field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             if (exe::NativeString_LessCaseInsensitive(&self->field_4->field_8->field_C, child_8)) {
@@ -372,6 +375,7 @@ s32 PowerupRandomNameMap_LookupOrInsert(PowerupRandomNameMap* self, Object_4* ke
     u32 local[2]{};
     Object_18 local2{};
     u32 local3[6]{};
+    ::game::checked::checkIterator(self != nullptr);
     if (lowerBound == self->field_4 || exe::NativeString_LessCaseInsensitive(key, lowerBound + 12)) {
         local2.field_4 = 0;
         local2.field_8 = 0;
@@ -386,6 +390,7 @@ s32 PowerupRandomNameMap_LookupOrInsert(PowerupRandomNameMap* self, Object_4* ke
             exe::free(value_4);
         }
     }
+    ::game::checked::checkIteratorNode(addressOf(self), lowerBound);
     return lowerBound + 20;
 }
 

@@ -1,5 +1,6 @@
 // xships48b120f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships48b120f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -81,154 +82,229 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
         local.field_8.address = addressOf(child_0);
         do {
             local.field_0.address = addressOf(child_0);
+            const auto checkMember = [&] { checked::checkIterator(child_02 != child_0->field_4.get()); };
             leave2 = false;
             leave = false;
             for (;;) {
                 child_84 = local.field_8.get();
                 child_4 = child_84->field_4.get();
                 local.field_4.address = addressOf(child_02);
+                checked::checkIteratorOwner(addressOf(child_0), addressOf(child_84));
                 if (child_02 == child_4) {
                     leave2 = true;
                     break;
                 }
                 do {
+                    checked::checkIteratorNode(addressOf(child_0), addressOf(child_02));
                     child_02->field_38 -= x1;
-                    if (child_02->field_34 != 0 && child_02->field_34 != 6 && child_02->field_34 != 3 && self->field_DC == 0 && child_02->field_8->field_39 == 0) {
+                    checkMember();
+                    if (child_02->field_34 != 0 && (checkMember(), child_02->field_34 != 6) && (checkMember(), child_02->field_34 != 3) && self->field_DC == 0 && (checkMember(), child_02->field_8->field_39 == 0)) {
+                        checkMember();
                         if (0.2 >= child_02->field_40) {
+                            checkMember();
                             uniformFloatRange4 = exe::Random_UniformFloatRange(0, 3.0f, 15.0f);
                         }
                         else {
+                            checkMember();
                             if (1.0f > child_02->field_40) {
+                                checkMember();
                                 child_02->field_34 = 3;
+                                checkMember();
                                 child_02->field_38 = exe::Random_UniformFloatRange(0, 8.0f, 14.0f);
+                                checkMember();
                                 if (child_02->field_8->field_38 == 0) break;
+                                checkMember();
                                 child_82 = child_02->field_8.get();
                                 value_4 = child_82->field_5C.field_4;
                                 object3 = &child_82->field_5C;
                                 value12 = value_4 != 0 ? u32(object3->field_8 - value_4 >> 3) : 0u;
+                                checkMember();
                                 value13 = exe::RandomThreads_NextU32(0) % value12;
                                 child_88 = child_02->field_8.get();
                                 object8 = &child_88->field_5C;
-                                value7 = object8->field_4 + value13 * 8;
+                                checked::checkIndexShift<3>(object8, value13);
+                                value7 = object8->field_4 + u32(value13) * 8;
+                                checkMember();
                                 exe::Soldier_StartAnimation(child_02->soldier_C, value7, 0, 0);
                                 break;
                             }
+                            checkMember();
                             uniformFloatRange4 = child_02->field_40 - x1;
                         }
                         child_02->field_40 = uniformFloatRange4;
                     }
                 } while (false);
-                if (1.0f > child_02->field_44 && child_02->field_44 > 0.0f) {
+                checkMember();
+                if (1.0f > child_02->field_44 && (checkMember(), child_02->field_44 > 0.0f)) {
+                    checkMember();
                     child_02->field_44 -= x1 / 3.0f;
+                    checkMember();
                     if (child_02->field_44 > 0.0f) {
+                        checkMember();
+                        checkMember();
                         sceneNode_C4 = child_02->soldier_C->model->field_160->sceneNode_C.get();
                         exe::SceneNode_SetVisibilityFactor(sceneNode_C4, child_02->field_44, 1);
                     }
                     else {
+                        checkMember();
                         sceneNode_C5 = child_02->soldier_C->model->field_160->sceneNode_C.get();
                         exe::SceneNode_SetVisibilityFactor(sceneNode_C5, 0, 1);
+                        checkMember();
                         child_02->field_34 = 6;
+                        checkMember();
                         child_02->field_38 = -1.0f;
                     }
                 }
+                checkMember();
                 value_34 = child_02->field_34;
                 switch (value_34) {
                 case 0: {
+                    checkMember();
                     if (child_02->field_40 > 0.0f) {
+                        checkMember();
                         child_02->field_14 = 0.0f;
+                        checkMember();
                         child_02->field_40 -= x1;
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     if (!(0.0f > child_02->field_40)) {
+                        checkMember();
                         x = self->field_24 * x1 + child_02->field_14;
                         child_02->field_14 = x;
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     child_02->field_34 = 1;
+                    checkMember();
                     child_02->field_40 = 0.0f;
+                    checkMember();
                     if (child_02->field_8->field_38 == 0) {
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     child_8 = child_02->field_8.get();
                     value_42 = child_8->field_3C.field_4;
                     object2 = &child_8->field_3C;
                     value9 = value_42 != 0 ? u32(object2->field_8 - value_42 >> 3) : 0u;
+                    checkMember();
                     value14 = exe::RandomThreads_NextU32(0) % value9;
                     child_89 = child_02->field_8.get();
                     object10 = &child_89->field_3C;
-                    value8 = object10->field_4 + value14 * 8;
+                    checked::checkIndexShift<3>(object10, value14);
+                    value8 = object10->field_4 + u32(value14) * 8;
+                    checkMember();
                     exe::Soldier_StartAnimation(child_02->soldier_C, value8, 1, 0);
+                    checkMember();
                     child_02 = child_02->field_0.get();
                     continue;
                 }
                 case 1: {
+                    checkMember();
                     child_02->field_14 = self->field_24 * x1 + child_02->field_14;
+                    checkMember();
+                    checkMember();
                     if (!(child_02->field_14 > child_02->cameraPath_18->field_1C)) {
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     child_02->field_34 = 4;
+                    checkMember();
                     matrix.field_48 = child_02->cameraPath_18->field_1C;
+                    checkMember();
                     x = matrix.field_48 - 0.01f;
                     child_02->field_14 = x;
+                    checkMember();
                     child_02 = child_02->field_0.get();
                     continue;
                 }
                 case 2: {
+                    checkMember();
                     if (!callVirtual<bool>(child_02->soldier_C.get(), 23 /* IsKindOf */, {58})) {
+                        checkMember();
                         uniformFloatRange2 = exe::Random_UniformFloatRange(0, 0, 1.0f);
                         if (!(uniformFloatRange2 >= child_02->field_8->field_18 * x1)) exe::SoldierEntity_SpawnMuzzleEffect(child_02->soldier_C, 0);
                     }
+                    checkMember();
                     if (!(0.0f >= child_02->field_38)) {
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     child_02->field_38 = exe::Random_UniformFloatRange(0, self->field_30, self->field_34);
+                    checkMember();
                     pointEffect_180 = child_02->soldier_C->pointEffect_180.get();
                     if (pointEffect_180) {
                         exe::PointEffect_StopChildren(pointEffect_180);
                         pointEffect_180->field_9 = 1;
                     }
+                    checkMember();
                     matrix.field_44 = child_02->cameraPath_18->field_1C;
+                    checkMember();
                     if (!(5.0f > std::fabs(matrix.field_44 - child_02->field_14))) {
+                        checkMember();
                         child_87 = child_02->field_8.get();
                         value_45 = child_87->field_3C.field_4;
                         object9 = &child_87->field_3C;
                         value4 = value_45 != 0 ? u32(object9->field_8 - value_45 >> 3) : 0u;
+                        checkMember();
                         value5 = exe::RandomThreads_NextU32(0) % value4;
                         child_85 = child_02->field_8.get();
                         object7 = &child_85->field_3C;
-                        value3 = object7->field_4 + value5 * 8;
+                        checked::checkIndexShift<3>(object7, value5);
+                        value3 = object7->field_4 + u32(value5) * 8;
+                        checkMember();
                         exe::Soldier_StartAnimation(child_02->soldier_C, value3, 1, 0);
+                        checkMember();
                         child_02->field_34 = 1;
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     child_86 = child_02->field_8.get();
                     object4 = &child_86->field_6C;
+                    checked::checkIndexShift<3>(object4, 0);
                     value_44 = object4->field_4;
+                    checkMember();
                     exe::Soldier_StartAnimation(child_02->soldier_C, value_44, 1, 0);
                     break;
                 }
                 case 3: {
-                    if (6.0f > child_02->field_38 && child_02->field_38 > 1.0f) {
+                    checkMember();
+                    if (6.0f > child_02->field_38 && (checkMember(), child_02->field_38 > 1.0f)) {
+                        checkMember();
+                        checkMember();
                         sceneNode_C7 = child_02->soldier_C->model->field_160->sceneNode_C.get();
                         exe::SceneNode_SetVisibilityFactor(sceneNode_C7, (child_02->field_38 - 1.0f) / 6.0f, 1);
+                        checkMember();
                         child_02->soldier_C->field_184 = 1;
                     }
-                    else if (1.0f > child_02->field_38) {
+                    else if (checkMember(), 1.0f > child_02->field_38) {
+                        checkMember();
                         sceneNode_C2 = child_02->soldier_C->model->field_160->sceneNode_C.get();
                         exe::SceneNode_SetVisibilityFactor(sceneNode_C2, 0, 0);
                     }
+                    checkMember();
                     if (!(0.0f >= child_02->field_38)) {
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     if (child_02->field_8->field_39 == 0) {
+                        checkMember();
                         callVirtual(child_02->soldier_C.get(), 69, {0});
+                        checkMember();
                         exe::MissionEntity_Kill(child_02->soldier_C, 2);
                         result = exe::function_484F10(local.field_8, &matrix.field_54, child_0, child_02);
                         child_0 = result->field_0.get();
@@ -236,12 +312,19 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                         leave = true;
                         break;
                     }
+                    checkMember();
                     child_02->field_34 = 0;
+                    checkMember();
                     child_02->field_14 = 0.0f;
+                    checkMember();
+                    checkMember();
                     child_02->field_40 = exe::Random_UniformFloatRange(0, 0, child_02->field_8->field_28);
+                    checkMember();
                     sceneNode_C = child_02->soldier_C->model->field_160->sceneNode_C.get();
                     exe::SceneNode_SetVisibilityFactor(sceneNode_C, 1.0f, 0);
+                    checkMember();
                     child_02->soldier_C->field_184 = 0;
+                    checkMember();
                     child_02 = child_02->field_0.get();
                     continue;
                 }
@@ -262,7 +345,9 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                     matrix.field_34 = 0.0f;
                     matrix.field_38 = 0.0f;
                     matrix.one = 1.0f;
+                    checkMember();
                     matrix.field_40 = child_02->cameraPath_18->field_1C;
+                    checkMember();
                     exe::CameraPath_SampleWorld(child_02->cameraPath_18, matrix.field_40 - 0.01f, &matrix.place, &matrix.forward, 1);
                     matrix.up = g_F8758C;
                     matrix.field_14 = g_F87590;
@@ -271,6 +356,7 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                     landscape_54 = self->landscape_54.get();
                     forwardLocalHeight = exe::Landscape_ForwardLocalHeight(landscape_54, matrix.place, matrix.field_38);
                     matrix.field_34 = forwardLocalHeight - landscape_54->spatialShapes;
+                    checkMember();
                     if (child_02->field_8->field_38 == 0) {
                         forwardLocalNormal = exe::Landscape_ForwardLocalNormal(self->landscape_54, &matrix.field_5C, matrix.place, matrix.field_38);
                         matrix.up = forwardLocalNormal->x;
@@ -278,6 +364,7 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                         matrix.field_18 = forwardLocalNormal->z;
                         exe::Matrix_OrthonormalizeFromRowYThenZ(&matrix);
                     }
+                    checkMember();
                     object6 = &child_02->soldier_C->field_74;
                     object6->field_0 = matrix.row;
                     object6->field_4 = matrix.field_4;
@@ -295,6 +382,7 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                     object6->field_34 = matrix.field_34;
                     object6->field_38 = matrix.field_38;
                     object6->field_3C = matrix.one;
+                    checkMember();
                     soldier_C = child_02->soldier_C.get();
                     sceneNode_48 = soldier_C->sceneNode_48.get();
                     soldier_C->field_C8 = 0;
@@ -306,13 +394,17 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                     break;
                 }
                 case 5: {
+                    checkMember();
                     if (child_02->field_8->field_38 == 0) {
+                        checkMember();
                         uniformFloatRange3 = exe::Random_UniformFloatRange(0, 0, 1.0f);
                         if (uniformFloatRange3 >= child_02->field_8->field_18 * x1) {
+                            checkMember();
                             child_02 = child_02->field_0.get();
                             continue;
                         }
                         exe::SoldierEntity_SpawnMuzzleEffect(child_02->soldier_C, 0);
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
@@ -320,43 +412,63 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                         exe::function_428260(&local)->field_2C = 6;
                         uniformFloatRange = exe::Random_UniformFloatRange(0, 1e+01f, 2e+01f);
                         exe::function_428260(&local)->field_30 = uniformFloatRange;
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     if (!(0.0f >= child_02->field_38) || !(self->field_3C > 0.0f)) {
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     child_02->field_34 = 2;
+                    checkMember();
                     child_02->field_38 = exe::Random_UniformFloatRange(0, self->field_38, self->field_3C);
+                    checkMember();
                     child_83 = child_02->field_8.get();
                     value_43 = child_83->field_4C.field_4;
                     object5 = &child_83->field_4C;
                     value6 = value_43 != 0 ? u32(object5->field_8 - value_43 >> 3) : 0u;
                     value11 = exe::RandomThreads_NextU32(0) % value6;
+                    checkMember();
                     child_810 = child_02->field_8.get();
                     object = &child_810->field_4C;
-                    value10 = object->field_4 + value11 * 8;
+                    checked::checkIndexShift<3>(object, value11);
+                    value10 = object->field_4 + u32(value11) * 8;
+                    checkMember();
                     exe::Soldier_StartAnimation(child_02->soldier_C, value10, 1, 0);
+                    checkMember();
                     exe::SoldierEntity_SpawnMuzzleEffect(child_02->soldier_C, value11 + 1);
+                    checkMember();
                     child_02 = child_02->field_0.get();
                     continue;
                 }
                 case 6: {
+                    checkMember();
                     if (child_02->field_38 > 1.0f) {
+                        checkMember();
+                        checkMember();
                         sceneNode_C3 = child_02->soldier_C->model->field_160->sceneNode_C.get();
                         exe::SceneNode_SetVisibilityFactor(sceneNode_C3, (child_02->field_38 - 2.0f) / 1e+01f, 1);
+                        checkMember();
                         child_02->soldier_C->field_184 = 1;
                     }
-                    else if (0.5f > child_02->field_38) {
+                    else if (checkMember(), 0.5f > child_02->field_38) {
+                        checkMember();
                         sceneNode_C6 = child_02->soldier_C->model->field_160->sceneNode_C.get();
                         exe::SceneNode_SetVisibilityFactor(sceneNode_C6, 0, 0);
                     }
+                    checkMember();
                     if (!(0.0f >= child_02->field_38)) {
+                        checkMember();
                         child_02 = child_02->field_0.get();
                         continue;
                     }
+                    checkMember();
                     callVirtual(child_02->soldier_C.get(), 69, {0});
+                    checkMember();
                     exe::MissionEntity_Kill(child_02->soldier_C, 2);
                     result2 = exe::function_484F10(local.field_8, &matrix.field_4C, child_0, child_02);
                     child_0 = result2->field_0.get();
@@ -365,12 +477,15 @@ void LandingTroop_TickMembers(LandingTroop* self, float x1) {
                     break;
                 }
                 default: {
+                    checkMember();
                     child_02 = child_02->field_0.get();
                     continue;
                 }
                 }
                 if (leave) break;
+                checkMember();
                 child_02->field_34 = 5;
+                checkMember();
                 child_02 = child_02->field_0.get();
             }
         } while (!leave2);

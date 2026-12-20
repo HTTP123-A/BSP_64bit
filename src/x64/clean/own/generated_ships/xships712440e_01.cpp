@@ -1,5 +1,6 @@
 // xships712440e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships712440e_calls.h"
 #include "../auto/plain_support.h"
 
@@ -457,10 +458,14 @@ void UnitPartInstance_BuildDamageGroups(UnitPartInstance* self) {
     auto* child_80 = child_160->field_80.get();
     Object_11 local{};
     Object_12 local2{};
+    checked::checkIteratorRange(addressOf(child_80), at<u32>(advance(child_160, 0x7C), 8));
     for (;;) {
         auto* child_1602 = self->field_160.get();
         auto* child_84 = child_1602->field_84.get();
+        checked::checkIteratorRange(at<u32>(advance(child_1602, 0x7C), 4), addressOf(child_84));
+        checked::checkIterator(addressOf(advance(child_160, 0x7C)) == addressOf(advance(child_1602, 0x7C)));
         if (child_80 == child_84) return;
+        checked::checkIterator(addressOf(child_80) < at<u32>(advance(child_160, 0x7C), 8));
         exe::PartNamedRecord_CopyLegacyName(child_80->partNamedRecord_0, &local2);
         auto* constructSubstring = exe::STL_LegacySboString_ConstructSubstring(&local2, &local, 0, 6);
         const u32 value_14 = constructSubstring->field_14;
@@ -489,10 +494,13 @@ void UnitPartInstance_BuildDamageGroups(UnitPartInstance* self) {
             if (value_4 == 0 || u32(object3->field_8 - value_4 >> 4) <= value4) {
                 exe::STL_PartGroupRows_Resize(object3, value4 + 1, 0, 0, 0, 0);
             }
+            checked::checkIndexShift<4>(object3, value4);
             const s32 value5 = s32(value4 * 16) + object3->field_4;
+            checked::checkIterator(addressOf(child_80) < at<u32>(advance(child_160, 0x7C), 8));
             exe::STL_CheckedDwordVector_Append(value5, &child_80->field_4);
         }
         if (local2.field_18 >= 16u) exe::free(local2.field_4);
+        checked::checkIterator(addressOf(child_80) < at<u32>(advance(child_160, 0x7C), 8));
         child_80 = advance(child_80, 8);
     }
 }

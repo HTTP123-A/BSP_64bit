@@ -1,5 +1,6 @@
 // xshared700430e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared700430e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -92,6 +93,7 @@ Object_7* function_7265E0(Object_6* self, u16* value) {
     const u32 value2 = value_4 != 0 ? u32(s32(self->field_8.address) - value_4 >> 1) : 0u;
     if (value_4 == 0 || value2 >= u32(self->field_C - value_4 >> 1)) {
         auto* child_8 = self->field_8.get();
+        checked::checkIteratorRange(value_4, addressOf(child_8));
         u32 local[2]{};
         return exe::STL_CheckedWordVector_InsertOne(self, local, self, child_8, value);
     }

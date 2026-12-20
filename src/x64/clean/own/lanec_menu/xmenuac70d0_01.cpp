@@ -1,5 +1,6 @@
 // xmenuac70d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuac70d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -27,11 +28,16 @@ void GuiScrollbar_CreateGeometryNoOp() {
 void STL_inst(Object_3* self) {
     auto* child_4 = self->field_4.field_4.get();
     auto* object = &self->field_4;
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(object == object);
         if (child_4 == child_8) return;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         auto* child_0 = child_4->field_0.get();
         if (child_0) callVirtual(child_0, 1, {1});
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 4);
     }
 }
@@ -108,7 +114,9 @@ Object_8* STL_GridColumnVector_CopyConstruct(Object_8* self, Object_9* source) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 20;
     const s32 value_8 = source->field_8;
+    checked::checkIteratorRange(source->field_4, value_8);
     const u32 value_42 = source->field_4;
+    checked::checkIteratorRange(value_42, source->field_8);
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_ACABA0(value_42, value_8, self->field_4, self, value, value);
     return self;

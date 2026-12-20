@@ -1,5 +1,6 @@
 // xships846970e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships846970e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -93,6 +94,7 @@ s32 function_8481E0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 
 // 848220
 Object_11* function_848220(Object_10* self, Object_11* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* result = exe::STL_UncheckedCopyShipyardSlots(arg5, self->field_8, arg3);
         auto* child_8 = self->field_8.get();

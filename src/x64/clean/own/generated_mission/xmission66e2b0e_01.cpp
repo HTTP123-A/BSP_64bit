@@ -1,5 +1,6 @@
 // xmission66e2b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission66e2b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -14,10 +15,13 @@ void SupportSites_Filter(SupportSites* self, Object_2* object, Length_error_std*
         if (child_0 == object->field_4.get()) return;
         auto* p = &child_0->field_8;
         if (!child_0->field_8) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             auto* child_10 = child_0->field_10.get();
             auto* child_102 = (*child_10).get();
+            checked::checkIterator(addressOf(child_102) != addressOf(child_10));
             auto* supportSite_8 = child_102->supportSite_8.get();
             if (supportSite_8->supportSites_54.get() == self && (arg2 == -1 || exe::SupportSite_CanSupplyClass(supportSite_8, p, arg2))) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
                 auto* child_4 = length_error_std->field_4.get();
                 auto* buyNode = exe::STL_List_BuyNode(length_error_std, child_4, child_4->field_4, p);
                 exe::function_663CC0(length_error_std, 1);
@@ -25,13 +29,18 @@ void SupportSites_Filter(SupportSites* self, Object_2* object, Length_error_std*
                 (*buyNode->field_4.get()).address = addressOf(buyNode);
             }
         }
-        else if ((*p)->supportSites_54.get() == self) {
-            auto* child_42 = length_error_std->field_4.get();
-            auto* buyNode2 = exe::STL_List_BuyNode(length_error_std, child_42, child_42->field_4, p);
-            exe::function_663CC0(length_error_std, 1);
-            child_42->field_4.address = addressOf(buyNode2);
-            (*buyNode2->field_4.get()).address = addressOf(buyNode2);
+        else {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+            if ((*p)->supportSites_54.get() == self) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+                auto* child_42 = length_error_std->field_4.get();
+                auto* buyNode2 = exe::STL_List_BuyNode(length_error_std, child_42, child_42->field_4, p);
+                exe::function_663CC0(length_error_std, 1);
+                child_42->field_4.address = addressOf(buyNode2);
+                (*buyNode2->field_4.get()).address = addressOf(buyNode2);
+            }
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -55,6 +64,7 @@ bool Game_AcceptPendingInvite() {
         auto* object = as<Object_13>(advance(g_F8BBF4.get(), 180));
         auto* child_4 = object->field_4.get();
         if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+            checked::checkIndex<4>(object, 0);
             auto* object2 = (*object->field_4.get()).get();
             if (object2) {
                 if (callVirtual<s32>(object2, 13) == slotForInvitee) break;

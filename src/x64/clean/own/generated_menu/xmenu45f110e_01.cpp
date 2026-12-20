@@ -1,5 +1,6 @@
 // xmenu45f110e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu45f110e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -585,11 +586,15 @@ Object_19* function_460A20(Object_18* self, Object_19* object, s32 arg2, s32 arg
         const s32 value_8 = self->field_8;
         const s32 value3 = (value_8 - value_4) / 88;
         if (value3 != 0) {
+            checked::checkIteratorRange(value_4, value_8);
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = (arg3 - value_4) / 88;
             value2 = value4;
             exe::STL_Vector_InsertN(self, arg2, arg3, 1, arg4);
             value_42 = self->field_4;
+            checked::checkIteratorRange(value_42, at<u32>(self, 8));
             value = value2 * 88 + value_42;
+            checked::checkIteratorPoint(self, value);
             object->field_0.address = addressOf(self);
             object->field_4 = value;
             return object;
@@ -598,7 +603,9 @@ Object_19* function_460A20(Object_18* self, Object_19* object, s32 arg2, s32 arg
     value2 = 0;
     exe::STL_Vector_InsertN(self, arg2, arg3, 1, arg4);
     value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, at<u32>(self, 8));
     value = value2 * 88 + value_42;
+    checked::checkIteratorPoint(self, value);
     object->field_0.address = addressOf(self);
     object->field_4 = value;
     return object;

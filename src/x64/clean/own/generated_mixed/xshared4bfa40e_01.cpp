@@ -1,5 +1,6 @@
 // xshared4bfa40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared4bfa40e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -102,6 +103,7 @@ Object_11* NativeStringSet_Find(Object_10* self, Object_11* object, s32 arg2) {
     const s32 result = exe::function_4C2140(self, arg2);
     Object_12 local{};
     local.field_4 = result;
+    checked::checkIterator(addressOf(self) != 0);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_12 local2{};

@@ -1,5 +1,6 @@
 // xscene480c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene480c20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -137,7 +138,8 @@ s32 function_484660(Object_16* self) {
     u32 value2 = 0u;
     for (;;) {
         const s32 value3 = value * 4241;
-        value = value3 + self->field_4.get()[s32(value2)];
+        ::game::checked::checkIndex<4>(self, value2);
+        value = value3 + *advance(self->field_4, s32(value2 * 4));
         ++value2;
         if (value2 >= u32(exe::function_415450(self))) return value;
     }

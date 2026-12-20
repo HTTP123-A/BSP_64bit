@@ -11,7 +11,9 @@ One module per file (`ocean_*` in `../modules.json`). `sea_grid.cpp` (module `ho
 | `field.cpp` | `ocean_field` | the sea of every frame: the waves at this moment, where the picture's corners meet the water, rings of splashes, the numbers the shaders read. |
 | `heights.cpp` | `ocean_heights` | the height generator: small waves are drawn into one picture, then heights around the camera, then slopes; and the copy of the heights for the points of the gri |
 | `under_water.cpp` | `ocean_under_water` | what the camera sees below the surface: shafts of light that come and go, and floating dust. |
-| `field_life.cpp` | `ocean_life` | making and ending the sea: its grid of points, cameras and pictures; the copy of the heights in the graphics card. |
+| `ocean_life.h`, `field_life.cpp` | `ocean_life_native` | `OceanLife`, a native 64-bit object: making and ending the sea, its grid of points, its shadow camera and picture, the copy of the heights in the graphics card. |
+| `field_life_bridge.cpp` | `ocean_life` | the exe's rows of `OceanLife`, its owners, and everything it still asks of the 32-bit game. |
+| `ocean_settings.h` | | `OceanSettings`: what the exe kept about the sea in fixed data. |
 | `environment.cpp` | `ocean_environment` | the sea of a mission: the waves, light beams, dust and the fog under water, made from the settings of the scene file. |
 | `coast.cpp` | `ocean_coast` | lines of surf along a coast, and the trail of foam behind a ship. |
 | `sky.cpp` | `ocean_sky` | colours of the sky, objects of the weather, and the pictures of moving light and surf that the game paints itself. |
@@ -60,3 +62,14 @@ To judge it, the judge would need a fake device that hands out buffers (fault-si
   the exe; x87 blends), destruct BA24B0 (Array resize places new elements at 32-bit addresses, shared/containers.h).
   Judge e9 (o4fs20): all ocean_life rows equal or nocase on made-up states; on the real dump BA5240 equal 1104, BA24B0 128, BA5030 12, BA2B50 200.
 * 17/12 later: the generated buildGrid (BA5240, xoceanba44f0y) is removed too and the K3 direct target of BA5240 points at field_life's build (it pointed at the pinned-off generated text, so direct C++ callers ran the old text).
+
+## OceanLife as a native 64-bit object (20/12, step 2a S3a)
+
+* The exe-layout sea (`WaveField`, also called `Legacy32_OceanLife`) stays as the shell: other files here, generated and translated code read and write most of it.
+* Only what nothing else touches moved into the owner: the grid's points (+124), the shadow picture (+498), its camera (+49C) and targets (+60C). The shell's words of
+  these four stay 0 in the game. The drawing of the sea (B9F0A0, generated_ocean) asks the owner for the shadow parts (`shadow_parts.h`); tools/checks/owned_fields.py finds forgotten users. Proof of "nothing else": every function of the exe that uses each offset was listed from the machine code (fieldscan.py in the task folder).
+  Everything else is reached through `shell`, so there is one copy of each value.
+* `OceanSettings` holds hasHalfFloats (the exe's F8D398) and the quality last asked for (E130BC). Each sea takes F8D398 when it is made, where the exe reads it
+  (20/12: filling it in our C++ of 73D410 stopped every start, the boot markers own that function and run the translated code). `render/card.cpp` still reads the exe's F8D398 (step S5).
+* The waiver of 17/12 for B9A330 / BA6BD0 (E130BC not written) is gone: the twin judge exports the settings to the exe's words and compares them.
+* Types: tools/native64/types/OceanLife.tsv, OceanSettings.tsv. Test without the game: tools/checks/native64_unit.py.

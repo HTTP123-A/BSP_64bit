@@ -138,9 +138,10 @@ void getPlaneLandingAborted(Call& call) {
 }
 // GetSquadronPlanes(squadron) -> {"number", ...}: keys of thisTable
 void getSquadronPlanes(Call& call) {
+    Squadron* const squadron = call.object<Squadron>(0);                     // the exe reads the argument (888AA0) and frees its reference before it pushes the table (B67930): the order decides which freed blocks the table takes
     lua_cpp::LuaTable table(call);
     int32_t index = 1;
-    forEachPlane(call.object<Squadron>(0), [&](const Plane* plane) {
+    forEachPlane(squadron, [&](const Plane* plane) {
         setText(&table.value, index++, game::OwnedString(game::NumberText(static_cast<int32_t>(plane->number))));
     });
 }

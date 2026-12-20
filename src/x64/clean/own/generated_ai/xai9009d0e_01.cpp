@@ -1,5 +1,6 @@
 // xai9009d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai9009d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -27,8 +28,13 @@ Object_3* find_robot_config(s32 value) {
     exe::STL_robot_registry_find(game::exe::var::data::data_F89994, &local2, local);
     exe::destroy_cstring_key(local);
     auto* object_1 = g_F89998.get();
+    const u32 owner = at<u32>(&local2, 0);
+    checked::checkIteratorOwner(owner, game::exe::var::data::data_F89994);
     auto* child_4 = local2.field_4.get();
-    if (child_4 != object_1) return child_4->field_14.get();
+    if (child_4 != object_1) {
+        checked::checkIteratorNode(owner, addressOf(child_4));
+        return child_4->field_14.get();
+    }
     return nullptr;
 }
 
@@ -40,7 +46,9 @@ Object_1* clear_robot_registry() {
     local.field_0 = game::exe::var::data::data_F89994;
     for (;;) {
         auto* object_1 = g_F89998.get();
+        ::game::checked::checkIteratorOwner(local.field_0, game::exe::var::data::data_F89994);
         if (child_0 == object_1) break;
+        ::game::checked::checkIteratorNode(local.field_0, addressOf(child_0));
         auto* child_14 = child_0->field_14.get();
         if (child_14) callVirtual(child_14, 0, {1});
         exe::function_8FE0B0(&local);

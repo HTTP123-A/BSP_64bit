@@ -1,5 +1,6 @@
 // xweapons429b00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xweapons429b00e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -32,7 +33,7 @@ void VoiceDataPayload_WriteBits(VoiceDataPayload* self, Object_2* payload) {
         s32 value4 = 0;
         s32 value5 = 0;
         for (;;) {
-            const s32 value_C2 = child_0->field_C;
+            checked::checkIndex<10>(advance(child_0, 8), value4);
             exe::BitCursor_WriteBits(self, child_0->field_C + value5, 80);
             ++value4;
             value5 += 10;
@@ -45,6 +46,7 @@ void VoiceDataPayload_WriteBits(VoiceDataPayload* self, Object_2* payload) {
 
 // 429E50
 Object_5* function_429E50(Object_4* self, Object_5* object, Object_4* object2, s32 arg3, Object_4* object3, s32 arg5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (arg3 != arg5) self->field_8 = exe::STL_Pod10Range_Copy(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0.address = addressOf(object2);
@@ -187,7 +189,7 @@ void VoiceDataPayload_ReadBits(VoiceDataPayload* self, Object_6* payload) {
         s32 value4 = 0;
         for (;;) {
             exe::BitCursor_ReadBits(self, &local, 80);
-            const s32 value_42 = object->field_4;
+            checked::checkIndex<10>(object, value3);
             const s32 value_43 = local.field_4;
             Object_8* object2 = pointer<Object_8>(object->field_4 + value4);
             object2->field_0.address = local.field_0.address;

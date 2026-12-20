@@ -1,5 +1,6 @@
 // xmenu46a400_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu46a400_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -53,12 +54,14 @@ Color* Color_ScaleRgbaByScalar(Color* self, float s) {
 
 // 57D4A0
 s32 function_57D4A0(Object_1* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<1076>(self, arg1);
     return arg1 * 1076 + self->field_4;
 }
 
 // 582130
 s32 function_582130(Object_2* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(at<u32>(self, 4) != at<u32>(at<u32>(self, 0), 4));
     return self->field_4 + 8;
 }
 
@@ -68,6 +71,8 @@ Object_4* function_582160(Object_3* self, Object_4* object, u32) {
     auto* child_4 = self->field_4.get();
     object->field_0 = value_0;
     object->field_4.address = addressOf(child_4);
+    checked::checkIterator(value_0 != 0);
+    checked::checkIterator(at<u32>(self, 4) != at<u32>(at<u32>(self, 0), 4));
     self->field_4.address = self->field_4->field_0.address;
     return object;
 }
@@ -105,6 +110,7 @@ Object_27* MessageRecordMap_Find(MessageRecordMap* self, Object_27* object, s32 
     const s32 lowerBound = exe::MessageRecordMap_LowerBound(self, arg2);
     Object_28 local{};
     local.field_4 = lowerBound;
+    checked::checkIterator(self != nullptr);
     const s32 value_4 = self->field_4;
     local.messageRecordMap_0.address = addressOf(self);
     Object_28 local2{};

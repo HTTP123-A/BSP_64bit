@@ -1,5 +1,6 @@
 // xshared92bea0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared92bea0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -37,8 +38,11 @@ float SpawnManager_SumRequestValue(SpawnManager* self, s32 arg1) {
     float x = 0.0f;
     for (;;) {
         auto* child_4 = self->field_4.get();
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_0 == child_4) return x;
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
         x = exe::members_resource_usage_for_player(child_0->field_8, arg1) + x;
+        checked::checkIterator(child_0 != self->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }

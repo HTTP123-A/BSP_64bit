@@ -1,5 +1,6 @@
 // xmenuad1880e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuad1880e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -13,6 +14,8 @@ void function_AD1880(GuiRecord2C* guiRecord2C, GuiRecord2C* guiRecord2C2, GuiRec
 // AD1A80
 void GuiFrameBox_VisitChildPaths(GuiFrameBox* self, String* string) {
     auto* child_4 = self->states.field_4.get();
+    auto* states = advance(self, 0xF0);
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(states, 8));
     s32 value = 0;
     String string2{};
     String string3{};
@@ -27,10 +30,14 @@ void GuiFrameBox_VisitChildPaths(GuiFrameBox* self, String* string) {
     String string12{};
     for (;;) {
         auto* child_8 = self->states.field_8.get();
+        checked::checkIteratorRange(at<u32>(states, 4), addressOf(child_8));
+        checked::checkIteratorOwner(addressOf(states), addressOf(states));
         if (child_4 == child_8) {
             exe::GuiWidget_VisitChildPaths(self, string);
             return;
         }
+        checked::checkIterator(addressOf(states) != 0);
+        checked::checkIterator(addressOf(child_4) < at<u32>(states, 8));
         string4.construct(pointer<char>(game::exe::var::rdata::rdata_CE584C));
         string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE5850));
         string2.construct(pointer<char>(game::exe::var::rdata::rdata_CF00B0));
@@ -53,6 +60,7 @@ void GuiFrameBox_VisitChildPaths(GuiFrameBox* self, String* string) {
         string3.destroy();
         string4.destroy();
         string12.destroy();
+        checked::checkIterator(addressOf(child_4) < at<u32>(states, 8));
         child_4 = advance(child_4, 44);
         ++value;
     }
@@ -170,25 +178,22 @@ Object_9* function_AD2900(Object_7* self, Object_9* object, s32 arg2, GuiRecord2
     auto* guiRecord2C_4 = self->guiRecord2C_4.get();
     GuiRecord2C* guiRecord2C_42{};
     void* p{};
-    s32 value{};
+    s32 value = 0;
     if (guiRecord2C_4) {
         auto* guiRecord2C_8 = self->guiRecord2C_8.get();
         const s32 value2 = s32(addressOf(guiRecord2C_8) - addressOf(guiRecord2C_4)) / 44;
         if (value2 != 0) {
+            checked::checkIteratorRange(addressOf(guiRecord2C_4), addressOf(guiRecord2C_8));
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value3 = s32(addressOf(guiRecord2C) - addressOf(guiRecord2C_4)) / 44;
             value = value3;
-            exe::function_AD2330(self, arg2, guiRecord2C, 1, arg4);
-            guiRecord2C_42 = self->guiRecord2C_4.get();
-            p = as<void>(advance(guiRecord2C_42, value * 44));
-            object->field_0.address = addressOf(self);
-            object->field_4.address = addressOf(p);
-            return object;
         }
     }
-    value = 0;
     exe::function_AD2330(self, arg2, guiRecord2C, 1, arg4);
     guiRecord2C_42 = self->guiRecord2C_4.get();
+    checked::checkIteratorRange(addressOf(guiRecord2C_42), self->guiRecord2C_8.address);
     p = as<void>(advance(guiRecord2C_42, value * 44));
+    checked::checkIteratorPoint(self, addressOf(p));
     object->field_0.address = addressOf(self);
     object->field_4.address = addressOf(p);
     return object;
@@ -208,7 +213,7 @@ void GuiFrameBox_InsertStateRecord(GuiFrameBox* self, GuiRecord2C* guiRecord2C, 
         exe::function_AD29D0(object, guiRecord2C);
     }
     else {
-        auto* child_42 = object->field_4.get();
+        checked::checkIndex<44>(object, addressOf(object3));
         exe::GuiRecord2C_Assign(advance(object->field_4.get(), s32(addressOf(object3)) * 44), guiRecord2C);
     }
     if (self->stateIndex == u16(arg2)) callVirtual(self, 34 /* RebuildCurrentState */);

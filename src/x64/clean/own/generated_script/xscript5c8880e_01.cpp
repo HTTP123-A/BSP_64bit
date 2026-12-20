@@ -1,5 +1,6 @@
 // xscript5c8880e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript5c8880e_calls.h"
 #include "own/shared/k3_direct.h"
 #include "../auto/plain_support.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -15,6 +16,7 @@ MissionRecord* function_5C8880(MissionRecord* missionRecord, MissionRecord* miss
 
 // 5C92F0
 Object_3* function_5C92F0(MissionTree* self, Object_3* object, MissionTree* missionTree, MissionRecord* missionRecord, MissionTree* missionTree2, MissionRecord* missionRecord2) {
+    checked::checkIteratorOwner(addressOf(missionTree), addressOf(missionTree2));
     if (missionRecord != missionRecord2) {
         auto* result = exe::function_5C8880(missionRecord2, self->field_8, missionRecord);
         auto* child_8 = self->field_8.get();

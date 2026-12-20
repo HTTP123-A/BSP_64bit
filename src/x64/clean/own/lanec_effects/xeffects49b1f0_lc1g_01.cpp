@@ -1,5 +1,6 @@
 // xeffects49b1f0_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects49b1f0_lc1g_calls.h"
 
 namespace game::xeffects49b1f0_lc1g {
@@ -76,7 +77,10 @@ u32 PlaneDebris_Tick(PlaneDebrisSpawner* self, float x1) {
         }
         result->field_50 = value5;
         auto* global_E187602 = g_E18760.get();
-        if (!global_E187602 || u32(value5) >= u32(g_E18764 - s32(addressOf(global_E187602)) >> 2)) global_E187602 = g_E18760.get();
+        if (!global_E187602 || u32(value5) >= u32(g_E18764 - s32(addressOf(global_E187602)) >> 2)) {
+            checked::checkIterator(false);
+            global_E187602 = g_E18760.get();
+        }
         const s32 value_F = vector3f.field_F;
         result->field_4.address = global_E187602[value5].address;
         result->field_0 = 0;
@@ -253,7 +257,7 @@ u32 PlaneDebris_Tick(PlaneDebrisSpawner* self, float x1) {
         const u32 value9 = (self->field_20.field_8 - s32(value_43)) / 84;
         value_43 = value9;
         if (value7 >= value_43) break;
-        const u32 value_44 = self->field_20.field_4;
+        checked::checkIndex<84>(&self->field_20, value7);
         bool leave = false;
         do {
             object3 = pointer<Object_14>(s32(self->field_20.field_4) + value8);

@@ -82,7 +82,10 @@ void FileStore_AppendFilteredNames(FileStore* self, Object_6* object, Object_7* 
     s32 value{};
     s32 strstr{};
     for (;;) {
+        if (fileStoreResidentIterator.fileStore_0.address == 0 || fileStoreResidentIterator.fileStore_0.address != addressOf(fileStore)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == fileStoreResidentIterator.field_C.get()) return;
+        if (fileStoreResidentIterator.fileStore_0.address == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(child_0) == at<u32>(fileStoreResidentIterator.fileStore_0.address, 4)) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 value_42 = child_0->field_C.field_4;
         const s32 value_43 = object->field_4;
         auto* object3 = &child_0->field_C;
@@ -141,6 +144,7 @@ void FileStore_RemoveFile(FileStore* self, String* string) {
     exe::FileStore_FindNativeOpenName(fileStore, &copyNativeFileStoreResidentPair_2, &string2);
     auto* fileStore_0 = copyNativeFileStoreResidentPair_2.fileStore_0.get();
     auto* child_4 = fileStore->field_4.get();
+    if (addressOf(fileStore_0) == 0 || addressOf(fileStore_0) != addressOf(fileStore)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_42 = copyNativeFileStoreResidentPair_2.field_4.get();
     char* characters{};
     s32 value{};
@@ -166,8 +170,11 @@ void FileStore_ClearStore(FileStore* self) {
     while (self->field_1C != 0) {
         auto* child_4 = fileStore->field_4.get();
         auto* child_0 = child_4->field_0.get();
+        if (addressOf(child_0) == addressOf(child_4)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0->field_14->field_4 != 1) {
+            if (addressOf(child_0) == addressOf(fileStore->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
             const s32 value_4 = child_0->field_14->field_4;
+            if (addressOf(child_0) == addressOf(fileStore->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
             s32 value_10 = child_0->field_10;
             if (value_10 == 0) value_10 = game::exe::var::data::data_109DB6C;
             exe::function_4254B0_3(value_10, kText_WARNING_cFileStore_ClearStore_remove_fil, value_10, value_4);
@@ -184,8 +191,10 @@ void FileStore_AddFile(FileStore* self, String* string, String* string2) {
     auto* fileStore = advance(self, 20);
     CopyNativeFileStoreResidentPair_2 copyNativeFileStoreResidentPair_2{};
     auto* nativeOpenName = exe::FileStore_FindNativeOpenName(fileStore, &copyNativeFileStoreResidentPair_2, &string3);
+    const u32 owner = at<u32>(nativeOpenName, 0);
     auto* child_4 = nativeOpenName->field_4.get();
     auto* child_42 = fileStore->field_4.get();
+    if (owner == 0 || owner != addressOf(fileStore)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (child_4 == child_42) {
         auto* child_43 = local2.field_4.get();
         const s32 value = addressOf(&child_43->characters);
@@ -215,7 +224,10 @@ void FileStore_CompletePendingRequest(FileStore* self, String* string, s32 arg2,
     exe::NativeResourcePath_CopyConstructNormalized(&string3, string);
     auto* bsp = &self->field_20;
     exe::FindNativeFileStorePendingName(bsp, advance(&string3, 8), &string3);
+    const u32 owner = at<u32>(&string3, 8);
+    if (owner == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     Object_17* object = pointer<Object_17>(at<s32>(&string3, 12));
+    if (addressOf(object) == at<u32>(owner, 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_14 = object->field_14;
     exe::FileStorePendingTree_EraseIterator(bsp, advance(&string3, 8), at<s32>(&string3, 8), object);
     exe::FileStore_AddFile(self, &string3, string2);

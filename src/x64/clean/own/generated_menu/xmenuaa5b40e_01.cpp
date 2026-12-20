@@ -1,5 +1,6 @@
 // xmenuaa5b40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuaa5b40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -85,12 +86,18 @@ void GuiManager_Destroy_Provisional(GuiManager* self) {
     self->field_0 = kTable_GuiManager;
     auto* child_4 = self->pages.field_4.get();
     auto* object = &self->pages;
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         callVirtual(child_4->field_0.get(), 8);
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         auto* child_0 = child_4->field_0.get();
         if (child_0) callVirtual(child_0, 1, {1});
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 4);
     }
     auto* child_28 = self->field_28.get();
@@ -234,7 +241,9 @@ void GuiWidget_VisitChildPaths(GuiButton* self, String* prefix) {
     String string3{};
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return;
+        checked::checkIterator(child_0 != object->field_4.get());
         auto* child_8 = child_0->field_8.get();
         string.construct(pointer<char>(game::exe::var::strings::dot));
         const s32 characters = string.characters.address;
@@ -248,6 +257,7 @@ void GuiWidget_VisitChildPaths(GuiButton* self, String* prefix) {
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
         }
         Object_23* object2 = pointer<Object_23>(at<s32>(&string, 12));
+        checked::checkIterator(object2 != object->field_4.get());
         child_0 = object2->field_0.get();
         at<s32>(&string, 12) = addressOf(child_0);
     }
@@ -263,7 +273,9 @@ Object_24* GuiWidget_FindChildByNameSuffix(GuiWidget* self, Object_26* object) {
     at<s32>(&string, 12) = addressOf(child_0);
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_0 == child_4) return nullptr;
+        checked::checkIterator(child_0 != object2->field_4.get());
         auto* nameHeader = exe::Node_GetNameHeader(child_0->field_8->node_4C);
         const s32 value_0 = object->field_0;
         const u32 value_02 = nameHeader->field_0;
@@ -298,8 +310,12 @@ Object_24* GuiWidget_FindChildByNameSuffix(GuiWidget* self, Object_26* object) {
                 exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
             }
             child_0 = pointer<Object_23>(at<s32>(&string, 12));
-            if (yes) return child_0->field_8.get();
+            if (yes) {
+                checked::checkIterator(child_0 != object2->field_4.get());
+                return child_0->field_8.get();
+            }
         }
+        checked::checkIterator(child_0 != object2->field_4.get());
         child_0 = child_0->field_0.get();
         at<s32>(&string, 12) = addressOf(child_0);
     }
@@ -612,12 +628,21 @@ void GuiWidget_DescribeProperties(GuiWidget* self, Object_34* sink) {
     const u32 size = guiWidget.size;
     u32 head = guiWidget.head;
     const s32 value3 = addressOf(object) & 0xFFFFFF00u;
-    if (head > size) head = guiWidget.head;
+    if (head > size) {
+        checked::checkIterator(false);
+        head = guiWidget.head;
+        checked::checkIteratorRange(head, guiWidget.size);
+    }
     exe::STL_sort_loop(head, size, s32(size - head) >> 2, value3);
     u32 i = guiWidget.head;
     u32 size2 = guiWidget.size;
-    if (i > size2) size2 = guiWidget.size;
-    for (; i != size2; i += 4) {
+    checked::checkIteratorRange(i, size2);
+    for (;; i += 4) {
+        checked::checkIteratorRange(guiWidget.head, size2);
+        checked::checkIteratorOwner(addressOf(&guiWidget), addressOf(&guiWidget));
+        if (i == size2) break;
+        checked::checkIterator(addressOf(&guiWidget) != 0);
+        checked::checkIterator(i < guiWidget.size);
         auto* object2 = (*pointer<Ref<Object_38>>(i)).get();
         auto* result = callVirtual<Object_39*>(object2, 10);
         s32 value_4 = result->field_4;
@@ -625,6 +650,7 @@ void GuiWidget_DescribeProperties(GuiWidget* self, Object_34* sink) {
         callVirtual(sink, 1, {0, value_4});
         callVirtual(object2, 7, {sink});
         callVirtual(sink, 2);
+        checked::checkIterator(i < guiWidget.size);
         size2 = guiWidget.size;
     }
     const u32 head2 = guiWidget.head;

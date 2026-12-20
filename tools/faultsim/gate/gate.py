@@ -2,26 +2,29 @@
 Run after tools/build/player.py, before every Lenovo flight (lane B): nothing flies until it says PASS. Steps (each one line in the report):
   L1 abi_check --strict over the tree (struct layout / pointer-size fields / by-value structs; new CERTAIN rows fail)
   L2 conv_check --selftest, then conv_check of every call into exe code against the callee's real convention (rows not in abi/conv_baseline.tsv fail)
+  L3 iter_check: a generated row whose exe has checked-iterator tests (call 00BF6713) keeps one in the C++ (rows not in iter_baseline.tsv fail)
   U1 the tree's src/x64/clean (+ src/game through vendor_map.tsv, src/x64/d3d9) to big; judge/build_judge.sh builds ONE judge of this build (static: runs on all 3 hosts)
   U2 regress_A (the lane C quit crash, BCCB20 zalloc without edx) with the bodies the game runs (--switches = the replace.ini that flies)
   U3 the guarded-heap sweep of every row the game runs (judge list under the switches), sharded on big + pctest + a40 (shard/shard.sh)
+  U3c a nocase row after an earlier equal is re-run alone on big (as the gate, and with the giant filter off); equal again = not failing (gate_verdicts.confirm_nocase)
   U5 every flight capture in faultsim_data ingested (faultsim.py) and its rows run from the REAL captured states, sharded (ORA_CAPTURE, cut per chunk)
   U4 the Linux host gate (src/x64/clean/linux/linux_sim.sh gate: ships, captain, gunnery, r4null); exit 2 = INFRA, reported, not a FAIL
 PASS = L1, L2, U2 clean and in U3 no heap finding only in our C++ and no crash / diff / abi row that is not in gate/known.tsv (rows triaged before; one address a line + why).
 Writes MOD/agents/sub/faultsim_data/gate/<build>.txt and prints it; exit 0 = PASS, 1 = FAIL, 2 = the gate itself could not run (INFRA)."""
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os, sys, subprocess, time, tarfile, io, re, threading
 for _s in (sys.stdout, sys.stderr):   # 16.12 agent 6: a redirected Windows console is cp1252: a non-ASCII char from big must not kill the gate
     try: _s.reconfigure(encoding='utf-8', errors='replace')
     except Exception: pass
 def _big():   # Ubuntu host: BSP_BIG env, else faultsim_data/bsp_big.env (outside git), else the ssh alias "big"
-    import os as _o; e = _o.environ.get('BSP_BIG'); f = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data\bsp_big.env'
+    import os as _o; e = _o.environ.get('BSP_BIG'); f = _OPS + r'\agents\sub\faultsim_data\bsp_big.env'
     if e: return e
     if _o.path.exists(f):
         for l in open(f):
             if l.startswith('BSP_BIG='): return l.split('=', 1)[1].strip()
     return 'big'
 HERE = os.path.dirname(os.path.abspath(__file__)); FS = os.path.dirname(HERE); BIG = _big(); R = '~/bsp_ci/agents/faultsim'
-OUTD = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data\gate'
+OUTD = _OPS + r'\agents\sub\faultsim_data\gate'
 a = sys.argv[1:]
 if any(x in ('-h', '--help', '/?', 'help') for x in a): print(__doc__); sys.exit(0)   # 17/12 lane B: --help ran a real gate before
 def opt(n, d=None):
@@ -75,6 +78,9 @@ def run_L():
     known = {key(l) for l in open(FS + '/abi/conv_baseline.tsv', encoding='utf-8') if l.count('\t') >= 3} if os.path.exists(FS + '/abi/conv_baseline.tsv') else set()
     rows = [l for l in r.stdout.splitlines() if l.startswith('CERTAIN')]; new = [l for l in rows if key(l) not in known]
     step_l('L2', s.returncode == 0 and not new, '%s; %d convention rows, %d new%s (%.0f s)' % (s.stdout.strip(), len(rows), len(new), (': ' + ' | '.join(x.split('\t')[2] + ' ' + x.split('\t')[1] for x in new[:4])) if new else '', time.time() - t))
+    # L3 (gate1095 19.12, iter_check.py): generated / lane C rows whose exe calls 00BF6713 (checked iterator) must keep a test in the C++; rows not in iter_baseline.tsv fail. exit 2 = INFRA (no capstone / exe): reported, not failing
+    t = time.time(); r = sh([py, '-B', HERE + '/iter_check.py', '--tree', TREE])
+    step_l('L3', r.returncode != 1, ((r.stdout + r.stderr).strip().splitlines() or ['?'])[-1][:220] + ' (%.0f s)' % (time.time() - t))
 TL = threading.Thread(target=run_L, daemon=True); TL.start()
 CUR[0] = 'U1'
 playing_wait.wait_not_playing('U1 (git archive, upload)')
@@ -89,24 +95,41 @@ def vendor_layout_tar(p):   # 18.12 one tree: the old vendor/bsp_src/src layout 
         for m in a:
             if m.isfile() and m.name in back:
                 m.name = 'gs/src/' + back[m.name]; o.addfile(m, a.extractfile(m))
-for k, (pre, tree) in enumerate([('clean', REV + ':src/x64/clean'), ('gs/src', None), ('sg', REV + ':src/game'), ('d3d9', REV + ':src/x64/d3d9')]):
+for k, (pre, tree) in enumerate([('clean', REV + ':src/x64/clean'), ('gs/src', None), ('sg', REV + ':src/game'), ('d3d9', REV + ':src/x64/d3d9'), ('starts', REV + ':tools/faultsim/judge/starts'), ('gatedata', REV + ':tools/faultsim/gate')]):   # misc1219b: gate/ goes to <build>/gatedata/ (moved_fields.tsv + init_fields.tsv -> moved_all.tsv, the judge's ORA_MOVED)   # crit5_1219: the tree's hand start states (judge/starts) go to <build>/starts/
     p = os.path.join(os.environ.get('TEMP', '.'), 'gate_%s_%d.tar' % (rev, k)); tmps.append(p)
     if tree is None: vendor_layout_tar(p); continue
     if subprocess.run(['git', '-C', TREE, 'archive', '--format=tar', '--prefix=' + pre + '/', '-o', p, tree]).returncode: print('INFRA: git archive %s' % tree); sys.exit(2)
+# poison1219 19.12 (judge_pin.py): the judge is built by the TREE's judge/build_judge.sh (uploaded as builds/bj_<rev>.sh), not by big's deployed copy: that copy stayed at o4fs27
+# while the tree said o4fs30, so every gate from 18.12 judged with older rules than the tree (gate1095's 23 POISON-RDTSC rows). After the link, judge_pin checks the objects dir.
+BJ = os.path.join(os.environ.get('TEMP', '.'), 'bj_%s.sh' % rev); open(BJ, 'wb').write(subprocess.run(['git', '-C', TREE, 'show', REV + ':tools/faultsim/judge/build_judge.sh'], capture_output=True).stdout); tmps.append(BJ)
 sw_up = None
 if SW: sw_up = 'sw_%s.ini' % rev
 up = sh(['scp', '-q'] + tmps + ([SW] if SW else []) + [BIG + ':' + R.replace('~/', '') + '/builds/'])
 if up.returncode: print('INFRA: upload: ' + up.stderr[-300:]); sys.exit(2)
-cmd = ('cd %s/builds && rm -rf %s && mkdir %s && for x in gate_%s_*.tar; do tar xf $x -C %s && rm $x; done && %s bash build_judge.sh %s 14 > /dev/null 2>&1; bash cov_build.sh %s 14 > %s/cov.log 2>&1; bash build_judge.sh %s 14 2>&1 | tail -3' %
-       (R, BUILD, BUILD, rev, BUILD, ('mv %s %s/sw.ini &&' % (os.path.basename(SW), BUILD)) if SW else ('echo all=1 > %s/sw.ini &&' % BUILD), BUILD, BUILD, BUILD, BUILD))
+cmd = ('cd %s/builds && rm -rf %s && mkdir %s && for x in gate_%s_*.tar; do tar xf $x -C %s && rm $x; done && %s bash bj_%s.sh %s 14 > /dev/null 2>&1; bash cov_build.sh %s 14 > %s/cov.log 2>&1; bash bj_%s.sh %s 14 2>&1 | tail -3; rm -f bj_%s.sh' %
+       (R, BUILD, BUILD, rev, BUILD, ('mv %s %s/sw.ini &&' % (os.path.basename(SW), BUILD)) if SW else ('echo all=1 > %s/sw.ini &&' % BUILD), rev, BUILD, BUILD, BUILD, rev, BUILD, rev))
 # 16.12 agent 4: the judge of U1 = o4fs7 rules (build_judge.sh default) WITH the build's own coverage copies (cov_build.sh: cmp edges, |sides); first link -> row list -> copies -> relink
 r = ssh(cmd, timeout=3600); okj = 'link exit 0' in r.stdout
-nrows = 0
+nrows = 0; PIN = []
 if okj:   # 17.12 faultsim: a judge that aborts at start (a static initializer calling a function of a file that does not build) lists 0 rows and every row 'died'
     lr = ssh('cd %s && ORA_SWITCHES=$HOME/%s/builds/%s/sw.ini builds/%s/judge list 2>/dev/null | grep -cE "^[0-9A-F]{8}\\b"' % (R, R.replace('~/', ''), BUILD, BUILD)); nrows = int(lr.stdout.strip() or 0) if lr.stdout.strip().isdigit() else 0
     if nrows < 1000: okj = False
+    import judge_pin   # poison1219: the judge must carry the tree's judge rules (objects dir = build_judge.sh default, SOURCE.txt = the tree's eps patches)
+    _bj = subprocess.run(['git', '-C', TREE, 'show', REV + ':tools/faultsim/judge/build_judge.sh'], capture_output=True, text=True, encoding='utf-8').stdout; _d = judge_pin.tree_default(_bj) or 'o4fs?'
+    _jc = ssh('cat %s/builds/%s/judge.cmd' % (R, BUILD)).stdout; _src = ssh('cat ~/bsp_ci/agents/autocpp_judge/%s/SOURCE.txt' % _d).stdout
+    def _gread(rel):
+        g_ = subprocess.run(['git', '-C', TREE, 'show', REV + ':tools/faultsim/judge/' + rel], capture_output=True)
+        if g_.returncode: raise OSError(rel)
+        return g_.stdout
+    try: _exp = judge_pin.expected_source(None, _d, _gread)
+    except OSError: _exp = None
+    _sf = {}
+    for _n in subprocess.run(['git', '-C', TREE, 'ls-tree', '--name-only', REV, 'tools/faultsim/judge/starts/'], capture_output=True, text=True).stdout.split():
+        _sf[os.path.basename(_n)] = subprocess.run(['git', '-C', TREE, 'show', REV + ':' + _n], capture_output=True).stdout
+    PIN = judge_pin.problems(_bj, _jc, _src, _exp, judge_pin.starts_sum(_sf))
+    if PIN: okj = False
 TL.join(); [step(*x_) for x_ in LRES]   # L1 / L2 report before U1
-step('U1', okj, 'judge of %s (%d rows): %s (%.0f s)' % (BUILD, nrows, ' / '.join(l.strip() for l in r.stdout.strip().splitlines()[-3:-1])[:200], time.time() - t))
+step('U1', okj, 'judge of %s (%d rows): %s (%.0f s)' % (BUILD, nrows, ' / '.join(l.strip() for l in r.stdout.strip().splitlines()[-3:-1])[:200] + ((' | JUDGE PIN: ' + '; '.join(PIN)) if PIN else ''), time.time() - t))
 if not okj: print('INFRA: no judge'); sys.exit(2)
 J = '%s/builds/%s' % (R, BUILD)
 CUR[0] = 'U1L'
@@ -193,6 +216,15 @@ def was(b, pre=''): return STATE.get(pre + b[0], [b[0], ''])[1] == b[3]   # U5 r
 CHANGED = {l.split('\t')[0] for l in ssh('cat %s/out/gate_%s.sel 2>/dev/null' % (R, rev)).stdout.splitlines() if l.endswith('\tchanged')}
 def untested(b): return b[3] == 'nocase' and STATE.get(b[0], [b[0], ''])[1] != 'equal' and b[0] not in CHANGED
 badrows = [b for b in badall if not is_open(b) and not was(b) and not untested(b)]; nopen = len(badall) - len(badrows); nuntested = sum(1 for b in badall if untested(b) and not is_open(b) and not was(b))
+NOC = sorted({b[0] for b in badrows if b[3] == 'nocase'})
+if NOC:   # gate1095 19.12 (gate_verdicts.confirm_nocase): a nocase row after an earlier equal is re-run alone on big, as the gate and with the giant filter off; equal again = not lost, not failing
+    tc = time.time(); p_ = os.path.join(os.environ.get('TEMP', '.'), 'gate_noc.lst'); open(p_, 'w', newline='\n').write('\n'.join(NOC) + '\n')
+    sh(['scp', '-q', p_, BIG + ':' + R.replace('~/', '') + '/out/gate_noc_%s.lst' % rev]); rr = []
+    for k_, g_ in enumerate(('0x8000000', '0xFFFFFFFF')):
+        ssh('cd %s && GIANT=%s SWITCHES=$HOME/%s/sw.ini N=%s T=300 bash shard.sh gate_%sn%d %s/judge out/gate_noc_%s.lst big:14 2>&1 | tail -1' % (R, g_, J.replace('~/', ''), NC, rev, k_, J, rev), timeout=3600)
+        rr += gv.normalize(ssh('cat %s/out/gate_%sn%d/res.tsv 2>/dev/null' % (R, rev, k_), timeout=600).stdout.splitlines())
+    badrows, okn = gv.confirm_nocase(badrows, rr)
+    lines.append('U3c  info  %d nocase row(s) after an earlier equal re-run alone on big (as the gate / giant filter off): %d equal again, not failing (%s); %d still nocase (%.0f s)' % (len(NOC), len(okn), ' '.join(okn[:12]), len(NOC) - len(okn), time.time() - tc)); print(lines[-1])
 fixed = [v for v, p in STATE.items() if not v.startswith('cap:') and p[1] in ('crash', 'diff', 'abi') and any(l.startswith(v + '\t') and l.split('\t')[3] == 'equal' for l in res)]
 def state_put(rr, pre=''):
     upd = ''.join('%s\t%s\t%s\t%s\n' % (pre + l.split('\t')[0], l.split('\t')[3], BUILD, time.strftime('%Y-%m-%d_%H:%M')) for l in rr if l.count('\t') >= 3 and re.match(r'[0-9A-F]{8}\t', l))
@@ -207,6 +239,13 @@ def heap_new(tag):   # 18.12 faultsim3: heap findings only in our C++ count per 
 hn3 = heap_new('gate_' + rev) if heap > 0 else []
 step('U3', (heap == 0 or (heap > 0 and not hn3)) and not badrows, '%s; %d open (open_baseline / previous build, same verdict), %d fixed since the state; %d NEW rows crash/diff/abi not in known.tsv / open_baseline.tsv%s%s; %d first-sight nocase rows untested, not failing (%.0f s)' % (' '.join(out.strip().splitlines()[:1] + out.strip().splitlines()[-3:-1])[:260], nopen, len(fixed), len(badrows),
      (': ' + ' '.join('%s %s' % (b[0], b[3]) for b in badrows[:8])) if badrows else '', ('; heap findings only in C++: %d, NEW rows %s' % (heap, ' '.join(hn3[:10]))) if hn3 else '', nuntested, time.time() - t))
+CUR[0] = 'U3w'
+# LUA-S00 19.12 (U3w): a known.tsv 'wostatic' line waives its row in U3 for ANY difference. This step keeps those waivers honest: lua_static_prove.sweep judges every such row again with the guard bit of its
+# write-only static set and the pool singleton present (o4fs33 ORA_PRESET); each must be equal (a wrapper that really differs fails here, planted in LUA-S00 REPORT.md).
+try:
+    import lua_static_prove as _lsp; _okw, _txtw = _lsp.sweep(BUILD, max(int(NC), 100), HOSTS)
+except Exception as _ew: _okw, _txtw = False, 'U3w could not run: %r' % (_ew,)
+step('U3w', _okw, _txtw[:600])
 CUR[0] = 'U5'
 T5.join()
 if U5.get('caps'):
@@ -222,28 +261,36 @@ else: lines.append('U5  skip  no flight capture in faultsim_data'); print(lines[
 import hot_cov
 T6.join(); hl = list(U6R.get('res') or []) + list(res) + list(U5.get('res5') or []); hot = hot_cov.load_hot(); fl = hot_cov.load_floors()   # own run first; U3 / U5 lines only add branch bits (a union cannot lower the percent)
 hc_f, hc_w, hc_r, hc_i = hot_cov.check(hl, hot, fl); hc_n, hc_ok = hot_cov.summary(hl, hot, fl)
-if hc_f:   # CONFIRM before failing: the judge is not bit-for-bit repeatable (2 of 900 hot lines flipped one case between two identical runs: 1 branch of 20); a row that looks dropped runs 6 more times (seeds 1 2 3 twice) and only a drop that stays is a FAIL
+if hc_f:   # CONFIRM before failing: the judge is not bit-for-bit repeatable (2 of 900 hot lines flipped one case between two identical runs: 1 branch of 20); a row that looks dropped runs 6 more times (seeds 1 2 3 again + fresh seeds 4 5 6, all unioned) and only a drop that stays is a FAIL. 19.12 B10.94: the made-up cases depend on the judge BINARY (link layout), so a C++ change anywhere can move a branch of a row out of seeds 1-3 (0072B2D0 bit 9: lost in seed 2, reached by seed 5); a branch no seed of 1-6 reaches is still a FAIL
     bad_va = [x.split()[0] for x in hc_f]; open(lst_c := os.path.join(os.environ.get('TEMP', '.'), 'gate_hot_conf.txt'), 'w', newline='\n').write('\n'.join(bad_va) + '\n')
     sh(['scp', '-q', lst_c, BIG + ':' + R.replace('~/', '') + '/out/hot_conf.txt']); tc = time.time()
-    ssh('cd %s && PAR=1 bash out/hot_run.sh %s %sc out/hot_conf.txt "1 2 3 1 2 3" 3 2>&1 | tail -1' % (R, J, rev), timeout=1800)
+    ssh('cd %s && PAR=1 bash out/hot_run.sh %s %sc out/hot_conf.txt "1 2 3 4 5 6" 3 2>&1 | tail -1' % (R, J, rev), timeout=1800)
     hl += gv.normalize(ssh('cat %s/out/hotcov_%sc.tsv 2>/dev/null' % (R, rev), timeout=600).stdout.splitlines())
     hc_f0 = hc_f; hc_f, hc_w, hc_r, hc_i = hot_cov.check(hl, hot, fl); hc_n, hc_ok = hot_cov.summary(hl, hot, fl)
-    lines.append('U6c  info  %d row(s) looked dropped (%s), confirmed by 6 more runs (%.0f s): %d still dropped' % (len(hc_f0), ' '.join(bad_va[:6]), time.time() - tc, len(hc_f))); print(lines[-1])
+    lines.append('U6c  info  %d row(s) looked dropped (%s), confirmed by 6 more runs (seeds 1 2 3 4 5 6, union, %.0f s): %d still dropped' % (len(hc_f0), ' '.join(bad_va[:6]), time.time() - tc, len(hc_f))); print(lines[-1])
 step('U6', not hc_f and bool(U6R.get('res')), 'hot rows %d of %d run (own run: host big, seeds 1 2 3, %d lines, %.0f s), %d at >= 50 %% of branches; %d dropped under their floor%s; %d INCONCLUSIVE (too few cases)%s; %d WARN under 50 %% with no reason%s; %d rows could raise their floor (python hot_cov.py update RES)' % (hc_n, len(hot), len(U6R.get('res') or []), U6R.get('t', 0), hc_ok, len(hc_f), (': ' + '; '.join(hc_f[:6])) if hc_f else '', len(hc_i), (' (' + '; '.join(hc_i[:4]) + ')') if hc_i else '', len(hc_w), (' (' + '; '.join(hc_w[:6]) + ')') if hc_w else '', len(hc_r)))
 if hc_w: lines.append('U6  WARN  ' + str(len(hc_w)) + ' hot rows under 50 % with no reason in hot_cov.tsv: ' + ' '.join(w.split()[0] for w in hc_w[:20]))
+CUR[0] = 'U3z'
+# zerocase1219 19.12 (U3z, REPORT ONLY, grade/zero_case.py): rows that ran in this gate (U3 sweep + U5 captures + U6 hot run) and got NO real case anywhere: their 'equal' (if any lane
+# credits one) came from --calls / made-up callees, never from the exe and the C++ side by side (9A71E0 dogfightTick, lane E-b 18.12). They are never counted equal (gate_verdicts.normalize
+# turns 'equal 0' into nocase) and are listed in faultsim_data/gate/<build>_zerocase.txt with the verdicts seen; gate/zero_case_waive.tsv = rows with a recorded reason (va + why).
+# Not failing (most are first-sight nocase rows U3 already counts as untested); the count is the bar to bring down.
+sys.path.insert(0, os.path.join(FS, 'grade')); import zero_case as _zc
+_zr, _zw = _zc.zero_rows(list(res) + list(U5.get('res5') or []) + list(U6R.get('res') or []), _zc.load_waive(HERE + '/zero_case_waive.tsv'))
+os.makedirs(OUTD, exist_ok=True); open(os.path.join(OUTD, BUILD + '_zerocase.txt'), 'w', encoding='utf-8').write('# rows of %s with 0 real cases in U3/U5/U6 (va, module, name, verdicts seen); waived ones last\n' % BUILD + ''.join('%s\t%s\t%s\t%s\n' % z for z in _zr) + ''.join('%s\t%s\t%s\t%s\twaived\n' % z for z in _zw))
+lines.append('U3z info  %d rows ran 0 real cases (U3/U5/U6; never equal, report only) + %d waived in zero_case_waive.tsv: %s%s' % (len(_zr), len(_zw), ' '.join(z[0] for z in _zr[:12]), ' ...' if len(_zr) > 12 else '')); print(lines[-1])
 CUR[0] = 'U4'
 playing_wait.wait_not_playing('U4')
 # U4 the Linux host gate (lane linuxhost): ships / captain / gunnery groups against the exe + r4null on the recorded trace. exit 2 = INFRA (not a FAIL)
-t = time.time(); lx = os.path.join(TREE, 'src', 'x64', 'clean', 'linux', 'linux_sim.sh')
-if os.path.exists(lx):
-    try: r = sh(['bash', lx, 'gate'], cwd=TREE, env={**os.environ, 'GAME': TREE + r'\out\game'})
-    except OSError as e: r = subprocess.CompletedProcess([], 2, 'bash not runnable: %s' % e, '')   # 16.12 agent 6: no bash on PATH = INFRA of U4, not the end of the gate (g_22528279f lost its verdict)
-    last = ((r.stdout.strip().splitlines() or ['?'])[-1])[:200]
-    if r.returncode == 2: lines.append('U4  INFRA %s (%.0f s): not counted' % (last, time.time() - t)); print(lines[-1])
-    else: step('U4', r.returncode == 0, last + ' (%.0f s)' % (time.time() - t))
-else: lines.append('U4  skip  no src/x64/clean/linux/linux_sim.sh in this tree (linuxhost not merged yet)'); print(lines[-1])
-verdict = 'PASS' if not bad else 'FAIL (%s)' % ', '.join(bad)
+import gate_linux
+t = time.time()
+rc, last = gate_linux.run(TREE, sh)
+if rc == 2:
+    lines.append('U4 NOT RUN: ' + last); print(lines[-1])
+else: step('U4', rc == 0, last + ' (%.0f s)' % (time.time() - t))
+verdict = 'FAIL (%s)' % ', '.join(bad) if bad else 'INFRA' if rc == 2 else 'PASS'
+if rc == 2: verdict += ' ' + lines[-1]
 rep = 'fault sim gate %s (%s %s, switches %s): %s, wall %.0f s (of it %.0f s waiting for the game: work %.0f s)\n' % (BUILD, TREE, REV, SW or 'all=1', verdict, time.time() - T0, playing_wait.WAITED[0], time.time() - T0 - playing_wait.WAITED[0]) + '\n'.join(lines) + '\n'
 if badrows: rep += 'rows to triage (add to gate/known.tsv only when understood):\n' + ''.join('  %s\n' % '\t'.join(b[:6])[:300] for b in badrows)
 os.makedirs(OUTD, exist_ok=True); open(os.path.join(OUTD, BUILD + '.txt'), 'w', encoding='utf-8').write(rep); print(rep)
-sys.exit(0 if not bad else 1)
+sys.exit(1 if bad else rc)

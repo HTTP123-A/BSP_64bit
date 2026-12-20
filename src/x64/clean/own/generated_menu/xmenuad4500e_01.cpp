@@ -1,5 +1,6 @@
 // xmenuad4500e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuad4500e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -12,6 +13,7 @@ bool Font_HasGlyph(Font* self, s32 key) {
     const s32 glyphMapHead = self->glyphMapHead;
     u32 local[2]{};
     auto* lboundU16 = exe::STL_Tree_LboundU16(self, local, &local2);
+    checked::checkIteratorOwner(at<u32>(lboundU16, 0), addressOf(self));
     return lboundU16->field_4 != glyphMapHead;
 }
 
@@ -26,7 +28,9 @@ void FontRegistry_ReplacePath(FontRegistry* self, s32 arg1, s32 arg2) {
     local.fontRegistry_0.address = addressOf(self);
     for (;;) {
         auto* child_4 = self->field_4.get();
+        checked::checkIteratorOwner(local.fontRegistry_0.address, addressOf(self));
         if (child_0 == child_4) break;
+        checked::checkIteratorNode(local.fontRegistry_0.address, addressOf(child_0));
         const s32 value_10 = child_0->field_10;
         if (value_10 != 0) {
             exe::free(value_10);
@@ -216,7 +220,7 @@ bool TextBuffer_ReadNormalizedLine(TextBuffer* self, Ref<SizedStoragePool>* to) 
                 do {
                     auto* text3 = self->text.get();
                     const s32 value2 = (addressOf(text3) & 0xFFFFFF00u) | text3[position];
-                    if (s8(value2) >= 32) {
+                    if (s8(value2) >= 32 && addressOf(object) < 4095u) {       // guard by hand: the line buffer has 4096 places, the exe writes a longer line over the data behind it
                         object->field_F8C2C8 = u8(value2);
                         object = advance(object, 1);
                     }

@@ -1,5 +1,6 @@
 // xscene4a6830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4a6830e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -23,12 +24,13 @@ void UnitTraffic_Create(UnitTraffic* self, Object_2* unit2) {
         if (value_6E0 == 0) break;
         const u32 value3 = (child_538->field_6E4 - value_6E0) / 80;
         if (value >= value3) break;
-        const s32 value_6E02 = child_538->field_6E0;
+        ::game::checked::checkIndex<80>(advance(child_538, 0x6DC), value);
         Object_7* object = pointer<Object_7>(child_538->field_6E0 + value2);
         exe::TrafficRecord_Copy(&local.field_C, object);
         const s32 value_4C = object->field_4C;
         local.field_58 = value_4C;
-        const s32 value4 = local22->field_117C.get()[value_4C];
+        ::game::checked::checkIndex<4>(advance(local22, 0x1178), value_4C);
+        const s32 value4 = *advance(local22->field_117C.get(), s32(u32(value_4C) * 4u));
         auto* object2 = value4 == 0 ? nullptr : pointer<Object_8>(value4 + 368);
         local.field_C.unit.address = addressOf(object2);
         if (local.field_14 <= local.field_10) {
@@ -77,6 +79,7 @@ void UnitTraffic_Create(UnitTraffic* self, Object_2* unit2) {
         }
         else {
             auto* child_82 = result->field_8.get();
+            ::game::checked::checkIteratorRange(value_4, addressOf(child_82));
             exe::function_496110(result, &local.field_4, result, child_82, &local);
         }
         exe::TrafficRecord_Destruct(&local.field_C);
@@ -309,6 +312,7 @@ Object_25* Library_CaseInsensitiveStringIntMapLowerBound(Library* self, Object_2
     const s32 lowerBound = exe::STL_CaseInsensitiveStringIntMap_LowerBound(self, arg2);
     object->library_0.address = 0;
     object->field_4 = lowerBound;
+    ::game::checked::checkIterator(self != nullptr);
     object->library_0.address = addressOf(self);
     return object;
 }

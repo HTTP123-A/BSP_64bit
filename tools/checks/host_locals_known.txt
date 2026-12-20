@@ -9,8 +9,6 @@ ai/bot_approach_kamikaze_distance_to_aim_point.cpp|Vec3 local|SAFE|value read or
 ai/bot_approach_kamikaze_update.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/bot_approach_rocket_update.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/bot_state_depth_charge_done_tick.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-ai/bot_state_dogfight_maneuver_tick.cpp|Ref<Plane> plane|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
-ai/bot_state_rocket_aim.cpp|Ref<Plane> plane|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 ai/bot_state_strafe_go_away_bank.cpp|Vec3 aim|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/bot_state_torpedo_prepare_release_gated.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/bot_task_dogfight_update_approach.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -27,7 +25,6 @@ ai/captain_moves.cpp|Vec3 next|SAFE|value read or filled by the callee during th
 ai/director.h|Target target|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/formation_members_on_station.cpp|Vec3 across|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/path_nodes.cpp|Point room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-ai/plane_squadron_formation_station_point.cpp|Ref<Leader> leader|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 ai/ship_avoidance.cpp|Ref<PlaneClassView> planeClass|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 ai/ship_avoidance.cpp|Ref<PlaneView> plane|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 ai/ship_avoidance.cpp|Ref<UnitView> ship|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
@@ -38,12 +35,10 @@ ai/ship_neighbours.cpp|UnitMessage message|SAFE|message sent synchronously (copi
 ai/ship_steering.cpp|Box box|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/squadron_targets.cpp|GuardPlace out|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ai/squadron_targets.cpp|Picker picker|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-ai/squadron_targets.cpp|Ref<Director> director|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 ai/unit_values.cpp|Ref<const Unit> key|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 camera_input/shadow_map.cpp|Work w|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 effects/camera_particles.cpp|Ref<Camera> camera|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 effects/camera_particles.cpp|Ref<SpriteLight> light|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
-effects/clouds.cpp|Matrix view|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 effects/clouds.cpp|OwnedString text|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 effects/effect_library.cpp|FileDate date|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 effects/effect_library.cpp|OwnedString nameText|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
@@ -56,7 +51,6 @@ effects/fog_cloud_model_create.cpp|OwnedString name|SAFE|text read or copied by 
 effects/game_grid_initialize_buffers.cpp|String string|SAFE|text read or copied by the callee during the call, no destructor run by the game on it
 effects/lightning.cpp|OwnedString name|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 effects/live_effects.cpp|Counted<PartKind> partKind|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
-effects/particle_looks.cpp|Counted<CountedObject> model|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
 effects/particle_looks.cpp|OwnedString file|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 effects/particle_looks.cpp|OwnedString resolved|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 effects/particle_looks.cpp|OwnedString wanted|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
@@ -143,7 +137,7 @@ ocean/environment.cpp|Counted<Handle> sceneHandle|SAFE|out slot of a call that r
 ocean/field.cpp|Sphere everywhere|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ocean/field.cpp|Vec3 line|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ocean/field.cpp|Vec4 corner|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-ocean/field_life.cpp|Size size|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+ocean/field_life_bridge.cpp|Size size|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ocean/heights.cpp|Matrix memory|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ocean/heights.cpp|Matrix projection|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 ocean/heights.cpp|Matrix toClip|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -182,7 +176,6 @@ planes/plane_body.cpp|Lines lines|SAFE|value read or filled by the callee during
 planes/plane_control.cpp|Matrix backAboutUp|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 planes/plane_control.cpp|Matrix level|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 planes/plane_control.cpp|Message m|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
-planes/plane_fx_component_step.cpp|Ref<Plane> plane|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 planes/plane_handle_state_message_kinds.cpp|Box24 box|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 planes/plane_handle_state_message_kinds.cpp|Vec3 center|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 planes/plane_send_create_message.cpp|CreateState state|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -224,7 +217,6 @@ scene/landscape_init_attach_terrain.cpp|Box box|SAFE|value read or filled by the
 scene/landscape_init_attach_terrain.cpp|OwnedString texture|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 scene/landscape_init_attach_terrain.cpp|Vec2 middle|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/landscape_init_attach_terrain.cpp|Vec2 size|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-scene/mesh.cpp|Ref<CountedObject> used|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 scene/mesh.cpp|Ref<FilePart> part|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 scene/mesh.cpp|String name|SAFE|text read or copied by the callee during the call, no destructor run by the game on it
 scene/mission_tree_read_string_vector.cpp|OwnedString name|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
@@ -239,9 +231,7 @@ scene/resource_manager.cpp|Named entry|SAFE|value read or filled by the callee d
 scene/resource_manager.cpp|Ref<NameTree> tree|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 scene/resource_manager.cpp|String name|SAFE|text read or copied by the callee during the call, no destructor run by the game on it
 scene/resources.cpp|Box box|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-scene/resources.cpp|HierarchyItem item|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/resources.cpp|Vec3 point|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-scene/step_jobs.cpp|Ref<PoseOfThing> pose|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 scene/terrain_heights.cpp|Limits limits|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/terrain_heights.cpp|Sample s|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/texture_animation.cpp|OwnedString path|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
@@ -254,7 +244,6 @@ scene/texture_cache.cpp|OwnedString name|SAFE|text read or copied by the callee 
 scene/texture_cache.cpp|OwnedString small|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 scene/texture_loading.cpp|PictureInfo info|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/texture_loading.cpp|Ref<void> made|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
-scene/textures.h|Ref<Texture> texture|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 scene/visibility.cpp|Box box|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 scene/visibility.cpp|Matrix identity|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 script/calls.h|String text|SAFE|text read or copied by the callee during the call, no destructor run by the game on it
@@ -263,13 +252,11 @@ shared/library_trees.h|TreeSpot spot|SAFE|value read or filled by the callee dur
 shared/memory.cpp|Lock lock|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 shared/name_map_contains.cpp|MapIterator place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 shared/save_reader_watched.cpp|Ref<void> object|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
-shared/weak_owner.cpp|Ref<Slot> slot|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 ships/command_building_repair.cpp|OwnedString key|SAFE|text read or copied by the callee during the call; OwnedString frees its own block, the callee does not keep the address
 ships/landing_troop_group_tick.cpp|Vec3 room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 units/failures.cpp|Message message|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
 units/mission_things.cpp|Counted<Effect> made|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
 units/mission_things.cpp|Counted<EffectClass> found|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
-units/mission_things.cpp|Ref<Entity> thing|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 units/power_ups.cpp|PowerUpMessage message|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
 units/unit_common.cpp|Counted<Effect> made|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
 weapons/director/director_queue.cpp|RoomForMessage room|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
@@ -280,7 +267,6 @@ weapons/director/director_run.cpp|OwnedString text|SAFE|text read or copied by t
 weapons/director/director_run.cpp|Ref<void> source|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 weapons/director/director_run.cpp|Vec3 next|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/guns/gun_setup.cpp|Counted<CountedObject> held|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
-weapons/guns/gun_setup.cpp|Ref<Gun> gun|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 weapons/guns/turrets.cpp|Sector along|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/missiles/aam_lock.cpp|Counted<CountedObject> kind|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
 weapons/missiles/aam_lock.cpp|Vec3 along|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -295,7 +281,6 @@ weapons/parts/devices.cpp|Matrix frame|SAFE|value read or filled by the callee d
 weapons/parts/devices.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/parts/movie.cpp|Message m|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
 weapons/parts/shot_values.cpp|Vec3 room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
-weapons/parts/world_lists.cpp|Ref<Thing> thing|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 weapons/racks/catapult.cpp|Message m|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
 weapons/racks/catapult.cpp|PropertyBag bag|SAFE|reviewed: squadron::create reads it, bag::keep copies it to a heap block, bag::end frees its tree before return
 weapons/racks/launch.cpp|Counted<Effect> made|SAFE|out slot of a call that returns a counted reference; the C++ moves the count explicitly (set / set(nullptr)), nothing keeps the slot address
@@ -311,7 +296,6 @@ weapons/shots/flight.cpp|Matrix start|SAFE|value read or filled by the callee du
 weapons/shots/impact.cpp|HitMessage message|SAFE|message sent synchronously (copied or serialised in the call); the exe also builds it in its frame
 weapons/shots/impact.cpp|Impact impact|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/shots/impact.cpp|Ref<Landing> landing|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
-weapons/shots/impact.cpp|Ref<SoldierClass> cls|SAFE|a 32-bit pointer cell used as key or out slot of a container or call; the callee reads or fills it during the call (or the scan took a same-named parameter)
 weapons/shots/impact.cpp|Vec3 place|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/shots/impact.cpp|WaterCrossing room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/shots/shots_types.h|Vec3 room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
@@ -319,3 +303,12 @@ weapons/sight/sight.cpp|Hit hit|SAFE|value read or filled by the callee during t
 weapons/sight/sight.cpp|Vec3 direction|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/sight/sight.cpp|Vec3 room|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
 weapons/sight/sight.cpp|Vec3 up|SAFE|value read or filled by the callee during the call; the exe also holds it in its frame; no host-local judge diff
+camera_input/camera_node.cpp|Vec3 from|SAFE|struct taken by value (seen since 20.12, the scan learned parameters); lookAt B63F10 only computes with it
+effects/clouds.cpp|Vec3 place|SAFE|struct taken by value; read: the puff factory (BC03C0 -> constructWeather, BC6430 in the exe) copies the place into the new puff during the call and does not keep the address (S3b, callee read)
+effects/clouds.cpp|Vec3 eye|SAFE|struct taken by value; lookAt B63F10 only computes with it during the call (as camera_node.cpp Vec3 from) (S3b)
+effects/clouds.cpp|Vec3 middle|SAFE|struct taken by value; lookAt B63F10 only computes with it during the call (S3b)
+effects/lightning.cpp|Vec3 at|SAFE|second name of one declaration (seen since 20.12); a node copies the place it is given
+menu/hud/marker_drawing.cpp|Vec2 size|SAFE|struct taken by value (seen since 20.12, the scan learned parameters); widget slot 22 sets a size, as setScale
+menu/menu.h|Vec2 scale|SAFE|struct taken by value (seen since 20.12, the scan learned parameters); widget slot 18 sets a scale, as setSize
+planes/plane_control.cpp|Vec3 way|SAFE|struct taken by value (seen since 20.12, the scan learned parameters); holdDirection 7D83D0 copies it (flight_model.cpp)
+scene/texture_atlas.cpp|Text file|SAFE|the scan took a same-named parameter: the argument is an element of the list, read by addFile

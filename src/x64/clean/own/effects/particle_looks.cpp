@@ -101,9 +101,15 @@ void ParticleKind::construct(const String& newName, SystemKind* owner, EmitterKi
 }
 void ParticleKind::destroy() {
     table = exe::vtable::EffectsParticle;
-    endCurves(this, kCurves);
+    // DIFFS1219: as B00FB0: the curves go back in the order of kCurves and only InheritedSpeed (+48) is cleared after; the pictures as B010B5..B010E6
+    // (the block freed) with items / room left as they are (a cleared +68 / +70 was the zero-case diff)
+    for (const CurveName<ParticleKind>& n : kCurves) {
+        if (n.place == &ParticleKind::inheritedSpeed) endCurve(this->*n.place);
+        else giveBackCurve(this->*n.place);
+    }
+    if (pictures.capacity < 0) pictures.reserve(0);                       // B010B5: a room below 0 gets one place
+    pictures.count = 0;                                                   // B010CC..B010DC: only counts down; Array::resize(0) would clear places of a count below 0
     release(pictures.items.get());
-    pictures = {};
     name.destroy();
     call(exe::fn::counted::end, this);
 }
@@ -138,10 +144,9 @@ s32 ParticleKind::pictureNumber(s32 wanted) const {
     return wanted < firstPicture ? firstPicture : std::min(wanted, lastPicture);
 }
 void ParticleKind::setShader(const char* shader) { isAdditive = isWord(shader, "Additive"); }      // B07C80 and its twins
-void ParticleKind::nameMaterial(const char* file) {                    // B07660 and its twins: no look at whether there is a layer, the place is a 32-bit address
-    Ref<Ref<LayerKind>> place;
-    place.address = system.address + static_cast<u32>(offsetof(SystemKind, layers)) + static_cast<u32>(layer) * 4u;
-    LayerKind* target = place->get();
+void ParticleKind::nameMaterial(const char* file) {                    // B07660 and its twins
+    LayerKind* target = layer >= 0 && layer < SystemKind::kMostLayers ? system->layers[layer].get() : nullptr;
+    if (!target) return;                                                  // guard: a file without a layer before its particles; the exe writes to address 0
     String name;                                                          // a text by value, as B075D0 takes it (and ends it)
     name.construct(file);
     target->material.assign(name.view());
@@ -339,32 +344,49 @@ template <class KIND, u32 TABLE, ParticleKind::Shape SHAPE> KIND* constructKind(
 }
 void destroySprite(SpriteKind* kind) {
     kind->table = exe::vtable::SpriteBase;
-    endCurves(kind, kSpriteCurves);
-    endCurve(kind->size);
+    giveBackCurve(kind->turning);                                         // DIFFS1219: as B088B0: +84, +80, +88, none cleared
+    giveBackCurve(kind->angle);
+    giveBackCurve(kind->size);
     kind->destroy();
 }
 void destroyFloating(FloatingKind* kind) {
     kind->table = exe::vtable::FloatingBase;
-    endCurves(kind, kFloatingCurves);
+    giveBackCurve(kind->turning);                                         // DIFFS1219: as B07730: +84, +80, +88, none cleared
+    giveBackCurve(kind->angle);
+    giveBackCurve(kind->size);
     kind->destroy();
 }
 void destroyAxial(AxialKind* kind) {
     kind->table = exe::vtable::AxialBase;
-    endCurves(kind, kAxialCurves);
+    giveBackCurve(kind->length);                                          // DIFFS1219: as B05940: +8C, +90, not cleared
+    giveBackCurve(kind->width);
     kind->destroy();
 }
 void destroyObject(ObjectKind* kind) {
     kind->table = exe::vtable::EffectsObject;
     endCurves(kind, kObjectCurves);
     endCurve(kind->size);
-    kind->models.destroy();
+    forgetModelsOf(kind);                                                 // DIFFS1219: as AF8AB2: AF8940 (count read again, each place cleared), then AF83B0(0) and the block freed
+    if (kind->models.capacity < 0) kind->models.reserve(0);
+    kind->models.count = 0;
+    release(kind->models.items.get());
     kind->destroy();
 }
 void destroyTracer(TracerKind* kind) {
     kind->table = exe::vtable::EffectsTracer;
-    endCurves(kind, kTracerCurves);
+    // DIFFS1219: as B0A4E0: every curve cleared, in the order of the fields from +B4 (outer, glow, tail, width, widthSpeed, widthSpeedAtEnd, tileLength),
+    // then BulletRadius +8C and BulletFadeBegin +94; the picture list freed and cleared only when it is there
     for (const ColourName& c : kTracerColours) endCurve((kind->*c.colour)[c.part]);
-    release(kind->pictureList.get());
+    endCurve(kind->width);
+    endCurve(kind->widthSpeed);
+    endCurve(kind->widthSpeedAtEnd);
+    endCurve(kind->tileLength);
+    endCurve(kind->bulletRadius);
+    endCurve(kind->bulletFade);
+    if (kind->pictureList) {
+        release(kind->pictureList.get());
+        kind->pictureList.address = 0;
+    }
     kind->destroy();
 }
 template <class KIND, u32 TABLE, ParticleKind::Shape SHAPE> ParticleKind* makeKind(const String& name, EmitterKind* emitter) {

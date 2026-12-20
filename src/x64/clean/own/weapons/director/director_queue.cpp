@@ -96,7 +96,7 @@ void tellDone(const Director* d, bool queue) {                            // the
     route(d, call<const void*>(exe::fn::message::clearOrder, &room, {queue, 0}));
 }
 void sendOverride(const Director* d, const OrderObject* order, const OrderTarget* target) {
-    if (d->overrideLock >= 0.0f) return;
+    if (!(d->overrideLock < 0.0f)) return;
     RoomForMessage room;
     route(d, call<const void*>(exe::fn::message::setOrder, &room, {order, target, 0}));
 }
@@ -145,10 +145,16 @@ void watch(Director* d, const OrderTarget& target) {
 void stopWatching(Director* d, const OrderTarget& target) {
     if (Entity* e = target.resolve()) callRegisters(exe::fn::entity::watchEnds, e, &d->watcher);
 }
+// 71E27B: the differences as floats, then x*x + y*y, + z*z in the x87 precision, stored as a float
+template <class T> float targetDistance2(const Vec3& p, const Vec3& q) {
+    const float dx = static_cast<float>(static_cast<T>(p.x) - q.x), dy = static_cast<float>(static_cast<T>(p.y) - q.y), dz = static_cast<float>(static_cast<T>(p.z) - q.z);
+    return static_cast<float>(static_cast<T>(static_cast<T>(static_cast<T>(dx) * dx) + static_cast<T>(static_cast<T>(dy) * dy)) + static_cast<T>(static_cast<T>(dz) * dz));
+}
 bool sameTarget(const OrderTarget* a, const OrderTarget* b) {             // the same entity, and places no more than 1 m apart
     if (a->resolve() != b->resolve()) return false;
     const Vec3 nowhere = global<Vec3>(exe::var::nowhere), p = a->isPlace ? a->place : nowhere, q = b->isPlace ? b->place : nowhere;
-    return flatDistance2(p, q) + (p.y - q.y) * (p.y - q.y) <= 1.0f;
+    const float distance2 = (game::cpu().cw & 0x300) == 0 ? targetDistance2<float>(p, q) : targetDistance2<double>(p, q);
+    return !(distance2 > 1.0f);                                           // 71E2C9 ja: no number is the same target
 }
 OrderTarget* copyTarget(OrderTarget* to, const OrderTarget* from) { *to = *from; return to; }
 void setOverride(Director* d, OrderObject* order, const OrderTarget* target) {

@@ -1,0 +1,553 @@
+{
+ "_doc": "bsptool progress: muc B (INVENTORY_32BIT_2026-12-08.md) + A/P (KE_HOACH_VATLY_AI_CPP_2026-12-08.md). packages = regex ten goi pipeline cua muc; shadow = ten muc trong dong 'SHADOWALL <ten> PASS' cua SHADOW_ALL*; replace = regex goi dieu khien that; offline/bit64 = danh dau tay (true/false) khi chua co nguon tu dong. skip = muc khong chuyen (khong tinh %). Sua file nay khi muc doi trang thai. 09/12: offline_src/bit64_src = nguon bang chung khi danh dau tay; bit64_packages = regex goi 64-bit (dat = co 64-bit); goi ten REPLACE_* / *_REPLACE: dong SHADOWALL <ten> PASS trong bao cao do tinh la replace cua muc co ten do. replace_src = bang chung replace ghi tay (khi report tu dong khong the hien). replace_not = regex goi REPLACE_* ma muc nay chi chay shadow trong do (khong tinh replace).",
+ "weights": {
+  "offline": 0.4,
+  "shadow": 0.2,
+  "replace": 0.2,
+  "bit64": 0.2
+ },
+ "items": [
+  {
+   "id": "B1",
+   "name": "Scene renderer, lenh ve engine, cull",
+   "packages": "^(R7|B1)_",
+   "shadow": [],
+   "replace": "^R7_.*(REPLACE|ON)",
+   "offline": false,
+   "bit64": true,
+   "bit64_src": "render host 64-bit (r4host, game chay het DX11 R5b)",
+   "comp": [
+    "r7.groups",
+    "r7.scene",
+    "r7.state"
+   ]
+  },
+  {
+   "id": "B2",
+   "name": "Dia hinh, thoi tiet, GUI, post (bien B2)",
+   "packages": "^(OCEAN_B2|B2_)",
+   "shadow": [],
+   "replace": "^OCEAN_B2$",
+   "offline": false,
+   "bit64": true,
+   "bit64_src": "bien OCEAN_B2 o host 64-bit dat main + LG; OCEAN_V5_TEXHD 09/12 06:15 may chinh DAT (host 64-bit)",
+   "note": "patch offline dang lam",
+   "replace_src": [
+    "R7_REPLACE 09/12 06:33 may chinh: r7 terrain/weather/gui/post = replace, DAT",
+    "REPLACE_ALL_B2 09/12 06:21 win4060: r7 replace (dieu phoi chap nhan DAT theo tol moi)"
+   ]
+  },
+  {
+   "id": "B3",
+   "name": "PlaneTickElement + integrator P2",
+   "packages": "^(FLIGHT_P1P2|B3_|LOGIC64_)",
+   "shadow": [
+    "flight"
+   ],
+   "replace": "^(FLIGHT|B3).*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "bit64_packages": "^LOGIC64_",
+   "bit64_src": "LOGIC64_D2 dat; GuideStep guide=1 dat laptop",
+   "note": "FLIGHT_F1 09/12 05:49 laptop: flight fast (replace=0) behavior PASS",
+   "comp": [
+    "flight"
+   ]
+  },
+  {
+   "id": "B4",
+   "name": "Lua VM + binding + script he thong",
+   "packages": "^(LUA_B4|LUA_)",
+   "shadow": [
+    "luasys"
+   ],
+   "replace": "^(LUA_B4|MSL_STABLE)",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "danh dau tay (INVENTORY)",
+   "comp": [
+    "luasys",
+    "luabindhot",
+    "luasys64"
+   ]
+  },
+  {
+   "id": "B5",
+   "name": "Phao, thap phao, flak, AA lead",
+   "packages": "^(B5_GUNS|GUNS_B5)",
+   "shadow": [
+    "guns"
+   ],
+   "replace": "^(B5_GUNS|GUNS).*(REPLACE|_ON|_B)",
+   "offline": true,
+   "bit64": true,
+   "offline_src": "migrate/guns 18 ham khop bit",
+   "replace_src": [
+    "REPLACE_ALL_B1 09/12 05:48 may chinh: guns replace_mask, DAT"
+   ],
+   "bit64_src": "REMOTE64_G1 09/12 12:19 LG (TRUOT gia: dong exit chi in o atexit, runner giet game truoc; cham lai tay): 7/7 ham phao (AgePending FixedStep TurnFixedStep MSTGunTick StepAim TurnUpdate FlakTick) chay trong bsp_logic64.exe 64-bit, 8 405 533 lan goi, broken 0, faults 0; SHADOWALL done + behavior PASS TRN3+IJN02P",
+   "comp": [
+    "guns",
+    "remote64.guns"
+   ]
+  },
+  {
+   "id": "B6",
+   "name": "Sat thuong, vung trung, giap",
+   "packages": "^(DMG|B6_)",
+   "shadow": [
+    "dmgq"
+   ],
+   "replace": "^DMG.*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "comp": [
+    "dmgq",
+    "dmgq64"
+   ]
+  },
+  {
+   "id": "B7",
+   "name": "Va cham Dyn (SAP + LCP)",
+   "packages": "^(COLLIDE|DYNCAP)",
+   "shadow": [
+    "dyncap"
+   ],
+   "replace": "^(COLLIDE|DYNC).*(REPLACE|_ON)",
+   "offline": true,
+   "bit64": true,
+   "offline_src": "collide/dyncap offline",
+   "replace_src": "REPLACE_ALL_A 09/12 03:40 win4060: dyn64 replace, khong van, behavior TRN3 15/15 (dieu phoi chap nhan DAT ~03:45)",
+   "bit64_src": "REPLACE_ALL_B1 09/12 05:48 may chinh DAT: DYN64 replace BAT trong bsp_logic64.exe (64-bit), worker 3700 buoc, tra loi 3775, bad 0, lech 0 (bench 0536_shadowall_Main); truoc do REPLACE_ALL_A win4060 03:40",
+   "comp": [
+    "dyn64"
+   ]
+  },
+  {
+   "id": "B8",
+   "name": "AI con lai (coordinator, tau ngam, GunBot, pilot)",
+   "packages": "^(AILAND|SUBAI|COORD|GUNBOT|A4S2CAP|SHIPAVOID)",
+   "shadow": [
+    "subai",
+    "coord",
+    "gunbot",
+    "a4s2cap"
+   ],
+   "replace": "^(AI|SUBAI|AILAND).*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "replace_src": [
+    "REPLACE_ALL_B1 09/12 05:48 may chinh: coord replace, DAT"
+   ],
+   "comp": [
+    "subai",
+    "coord",
+    "gunbot",
+    "a4s2",
+    "a3tasks",
+    "ai64",
+    "ai64.a3"
+   ]
+  },
+  {
+   "id": "B9",
+   "name": "Animation/actuator",
+   "packages": "^(ACTUATOR|ANIM)",
+   "shadow": [
+    "actuator"
+   ],
+   "replace": "^(ACTUATOR|ANIM).*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "replace_src": [
+    "REPLACE_3 09/12 03:28 laptop: actuator replace 171475 goi, 0 bad (L + dieu phoi duyet)",
+    "REPLACE_5B 09/12 05:52 win4060 + REPLACE_ALL_B2: animdrive replace"
+   ],
+   "comp": [
+    "actuator",
+    "anim64",
+    "animdrive"
+   ]
+  },
+  {
+   "id": "B10",
+   "name": "Bang class doc tu Lua",
+   "packages": "^B10_",
+   "shadow": [],
+   "replace": "^B10_.*(REPLACE|_ON)",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "classdb offline",
+   "shadow_src": [
+    "REPLACE_ALL_B6 09/12 11:08 laptop (TRUOT gia: regex HydroHook o bsp_ultra.log, khong o output; cham lai tay, moi SHADOWALL PASS, behavior PASS): vdclass capture trong game 9216 lan goi, 0 lech tai cho (so day du vd_capcmp offline)"
+   ],
+   "comp": [
+    "vdclass"
+   ],
+   "comp_machines_replace": [
+    "main"
+   ]
+  },
+  {
+   "id": "B11",
+   "name": "Nap model .mmod",
+   "packages": "^(B11|LODFAR|MMOD)",
+   "shadow": [],
+   "replace": "^B11.*_ON",
+   "offline": false,
+   "bit64": true,
+   "comp": [
+    "mmodload"
+   ],
+   "bit64_src": "MMOD64_LAP 09/12 14:52 laptop (TRUOT gia: must_not /SHADOWALL \\S+ FAIL/ bat dong 'camshadow FAIL calls=0 hook line missing', khong lien quan; dieu phoi cham lai tay): COMP mmodload mode=remote64 calls=346 fallback=25 (7%) bad=0"
+  },
+  {
+   "id": "B12",
+   "name": "VFS/stream nap man",
+   "packages": "^(B12|VFS)",
+   "shadow": [],
+   "replace": "^(B12|VFS).*_ON",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "claude2 s2_vfs: so voi exe trong Unicorn, lech 0",
+   "shadow_src": [
+    "REPLACE_ALL_B6 09/12 11:08 laptop (TRUOT gia: regex HydroHook o bsp_ultra.log, khong o output; cham lai tay, moi SHADOWALL PASS, behavior PASS): VFSHOOK mode=REPLACE, 3303 file mo, 0 loi"
+   ],
+   "replace_src": [
+    "REPLACE_ALL_B6 09/12 11:08 laptop (TRUOT gia: regex HydroHook o bsp_ultra.log, khong o output; cham lai tay, moi SHADOWALL PASS, behavior PASS): VFSHOOK mode=REPLACE (thu vien phuc vu read), 3303 mo 0 loi"
+   ],
+   "comp": [
+    "vfshook",
+    "vfs64"
+   ]
+  },
+  {
+   "id": "B13",
+   "name": "Map/man (nap scene)",
+   "packages": "^(B13|MISSION)",
+   "shadow": [],
+   "replace": "^(B13|MISSION).*_ON",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "claude2 mission_load: T2 khop bit (water 263/263)",
+   "shadow_src": [
+    "REPLACE_ALL_B6 09/12 11:08 laptop (TRUOT gia: regex HydroHook o bsp_ultra.log, khong o output; cham lai tay, moi SHADOWALL PASS, behavior PASS): missionload capture trong game, 0 lech tai cho (so day du ml_compare offline)"
+   ],
+   "comp": [
+    "missionload",
+    "missionload64"
+   ]
+  },
+  {
+   "id": "B14",
+   "name": "Cam bien, tam nhin, radar",
+   "packages": "^(SENSOR|B14)",
+   "shadow": [
+    "sensor"
+   ],
+   "replace": "^SENSOR.*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "replace_src": "REPLACE_3 09/12 03:28 laptop: sensor replace 307060 goi, 0 bad (L + dieu phoi duyet)",
+   "comp": [
+    "sensor",
+    "sensor64"
+   ]
+  },
+  {
+   "id": "B15",
+   "name": "Hat/khoi/effect",
+   "packages": "^(B15|EFX)",
+   "shadow": [
+    "fxshadow"
+   ],
+   "replace": "^B15.*_ON",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "claude2 b15b16_regs selftest PASS + Codex",
+   "replace_src": "REPLACE_3 09/12 03:28 laptop: fxshadow replace_mask 3E hook, 0 bad, behavior 30/30 (L + dieu phoi duyet)",
+   "comp": [
+    "fxshadow",
+    "fxcam64"
+   ]
+  },
+  {
+   "id": "B16",
+   "name": "Camera, HUD/GUI logic",
+   "packages": "^(B16|CAM)",
+   "shadow": [
+    "camshadow"
+   ],
+   "replace": "^B16.*_ON",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "claude2 b15b16_regs + b16_denorm PASS + Codex",
+   "replace_src": "REPLACE_3 09/12 03:28 laptop: camshadow replace_mask 1E0001E hook, 0 bad, behavior 30/30 (L + dieu phoi duyet)",
+   "comp": [
+    "camshadow",
+    "fxcam64"
+   ]
+  },
+  {
+   "id": "B17",
+   "name": "Vong frame app, fixed step, allocator, CRT",
+   "packages": "^(FRAME|B17)",
+   "shadow": [
+    "frame"
+   ],
+   "replace": "^(FRAME|B17).*(REPLACE|_ON)",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "claude2 frame_b17 REPORT: vong frame C++ shadow, frame_shadow_test 2M frame 0 lech",
+   "note": "09/12 duoc chuyen; [frame] shadow da ghep DLL, chua chay trong game; allocator/CRT dang lam (claude2 allocator_crt_b17)",
+   "comp": [
+    "frame",
+    "alloc",
+    "frame64"
+   ]
+  },
+  {
+   "id": "B18",
+   "name": "Am thanh FMOD, mang xlive",
+   "packages": "^(AUDIO|XLIVE|B18)",
+   "shadow": [],
+   "replace": "^(AUDIO|XLIVE|B18).*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "wip": true,
+   "note": "09/12 duoc chuyen; dang lam: claude2 audio_b18 (ban do FMOD + miniaudio/Opus, REPORT_partial) va xlive_b18 (ban do 106 ordinal, stub dang lam)",
+   "comp": [
+    "audio",
+    "audio_inproc",
+    "audio64"
+   ],
+   "comp_machines": [
+    "main"
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "AI tau: lai + ne",
+   "group": "A",
+   "packages": "^(SHIPDRIVE|SHIPAVOID|A1_)",
+   "shadow": [
+    "shipdrive"
+   ],
+   "replace": "^(SHIPDRIVE|A1).*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "replace_not": "^REPLACE_ALL_A$",
+   "replace_src": [
+    "SHIPDRIVE_REPLACE r2 09/12 05:21 laptop: shipdrive mode=replace, DAT",
+    "REPLACE_ALL_B1 09/12 05:48 may chinh: shipdrive replace, DAT"
+   ],
+   "comp": [
+    "shipdrive"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "AI tau ngam",
+   "group": "A",
+   "packages": "^SUBAI",
+   "shadow": [
+    "subai"
+   ],
+   "replace": "^SUBAI.*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "comp": [
+    "subai"
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "Pilot bot (ha canh, task)",
+   "group": "A",
+   "packages": "^(AILAND|A3_)",
+   "shadow": [],
+   "replace": "^(AILAND|A3_).*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "replace_src": [
+    "REPLACE_ALL_B1 09/12 05:48 may chinh: a3tasks replace, DAT",
+    "REPLACE_ALL_B2 09/12 06:21 win4060: a3tasks replace (DAT theo tol moi)"
+   ],
+   "comp": [
+    "a3tasks",
+    "ai64.a3"
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "AiCoordinator",
+   "group": "A",
+   "packages": "^(COORD|A4S2CAP|GUNBOT)",
+   "shadow": [
+    "coord",
+    "a4s2cap",
+    "gunbot"
+   ],
+   "replace": "^COORD.*(REPLACE|_ON)",
+   "offline": false,
+   "bit64": false,
+   "replace_src": [
+    "REPLACE_ALL_B1 09/12 05:48 may chinh: coord + a4s2 replace, DAT"
+   ],
+   "comp": [
+    "coord",
+    "a4s2",
+    "gunbot"
+   ]
+  },
+  {
+   "id": "P1",
+   "name": "Luat bay (CoreLaw)",
+   "group": "P",
+   "packages": "^(P1_|CORELAW)",
+   "shadow": [
+    "flight"
+   ],
+   "replace": "^(CORELAW|P1).*_ON",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "claude2 corelaw_pc53: DAT lech=0",
+   "comp": [
+    "flight"
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "Integrator bay",
+   "group": "P",
+   "packages": "^FLIGHT_P1P2",
+   "shadow": [
+    "flight"
+   ],
+   "replace": "^FLIGHT.*_ON",
+   "offline": false,
+   "bit64": false,
+   "comp": [
+    "flight"
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "Vat ly tau",
+   "group": "P",
+   "packages": "^SHIPPHYS",
+   "shadow": [],
+   "replace": "^SHIPPHYS.*(REPLACE|_ON)",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "physics khop bit PC24",
+   "replace_src": [
+    "REPLACE_ALL_B6 09/12 11:08 laptop (TRUOT gia: regex HydroHook o bsp_ultra.log, khong o output; cham lai tay, moi SHADOWALL PASS, behavior PASS): shipphys HydroHook mode replace, 269943 lan goi, 0 fallback, 0 lech"
+   ],
+   "comp": [
+    "shipphys"
+   ]
+  },
+  {
+   "id": "P4",
+   "name": "Dan dao",
+   "group": "P",
+   "packages": "^(BULLET|P4)",
+   "shadow": [],
+   "replace": "^(BULLET|P4).*_ON",
+   "offline": true,
+   "bit64": false,
+   "offline_src": "claude2 bullet_step",
+   "replace_src": [
+    "REPLACE_5B 09/12 05:52 win4060: ballistic replace, DAT",
+    "REPLACE_ALL_B2 09/12 06:21 win4060: ballistic replace (DAT theo tol moi)"
+   ],
+   "comp": [
+    "ballistic",
+    "remote64.bal"
+   ]
+  },
+  {
+   "id": "P5",
+   "name": "Va cham/raycast",
+   "group": "P",
+   "packages": "^(COLLIDE|DYNCAP)",
+   "shadow": [
+    "dyncap"
+   ],
+   "replace": "^(COLLIDE|DYNC).*_ON",
+   "offline": true,
+   "bit64": true,
+   "offline_src": "collide/dyncap offline",
+   "replace_src": "REPLACE_ALL_A 09/12 03:40 win4060: dyn64 replace, khong van, behavior TRN3 15/15 (dieu phoi chap nhan DAT ~03:45)",
+   "bit64_src": "REPLACE_ALL_B1 09/12 05:48 may chinh DAT: DYN64 replace BAT trong bsp_logic64.exe (64-bit), worker 3700 buoc, tra loi 3775, bad 0, lech 0 (bench 0536_shadowall_Main); truoc do REPLACE_ALL_A win4060 03:40",
+   "comp": [
+    "dyn64"
+   ]
+  }
+ ],
+ "reference_bundle": {
+  "package": "REPLACE_ALL_B18",
+  "machine": "main",
+  "report": "REPLACE_ALL_B18_replace_all_b18_main_20261209_182857.md",
+  "when": "09/12 18:11-18:29",
+  "dll": "9CCC6808",
+  "worker": "3643C50A",
+  "host": "1830",
+  "note": "3 seed, moi thanh phan bat, hanh vi 15/15 TRN3/IJN02P/BSM04, whiterect 0, audio64 remote64 0 fallback 0 bad"
+ },
+ "top_weights": {
+  "hybrid": 0.4,
+  "native": 0.6
+ },
+ "native_items": [
+  {
+   "id": "N1",
+   "name": "cua so / input / vong lap chinh"
+  },
+  {
+   "id": "N2",
+   "name": "VFS + bo nap asset (mmod, bspd, texture)"
+  },
+  {
+   "id": "N3",
+   "name": "renderer trong process (code host DX11)"
+  },
+  {
+   "id": "N4",
+   "name": "mo hinh object/entity (khong dung layout struct cua exe)"
+  },
+  {
+   "id": "N5",
+   "name": "Lua 5.1 x64 + bindings"
+  },
+  {
+   "id": "N6",
+   "name": "mo phong trong process (vat ly/bay/phao/va cham/AI/anim/sensor)"
+  },
+  {
+   "id": "N7",
+   "name": "nap mission/scene + script"
+  },
+  {
+   "id": "N8",
+   "name": "UI / menu / HUD"
+  },
+  {
+   "id": "N9",
+   "name": "am thanh"
+  },
+  {
+   "id": "N10",
+   "name": "save/profile, thay xlive"
+  },
+  {
+   "id": "N11",
+   "name": "1 mission choi tron ven tu dau den cuoi"
+  },
+  {
+   "id": "N12",
+   "name": "build tren Ubuntu"
+  }
+ ]
+}

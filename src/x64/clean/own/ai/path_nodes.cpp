@@ -16,11 +16,20 @@ float costOfNext(const PathNode* node) { return node->next->costBehind + node->n
 float costOfOther(const PathNode* node) { return node->other->costBehind + node->otherLength + node->otherPenalty; }
 
 PathNode* constructNode(PathNode* node, const Point* place, u32 unknown) {
-    std::memset(static_cast<void*>(node), 0, sizeof *node);
     node->table = ::game::exe::vtable::ShipAiPathNode;
-    node->corner = -1;
     node->place = *place;
+    node->zone.address = 0;
+    node->corner = -1;
+    node->cornerRecord.address = 0;
+    node->side = 0;
+    node->next.address = node->other.address = 0;
+    node->before.address = node->beforeOther.address = 0;
+    node->isNextDone = node->isOtherDone = 0;
+    node->nextLength = node->otherLength = node->costBehind = 0.0f;
+    node->choice = node->unknown30 = node->wasMoved = 0;
     node->unknown40 = unknown;
+    node->unknown45 = 0;
+    node->unknown48 = node->nextPenalty = node->otherPenalty = 0.0f;
     return node;
 }
 void linkNext(PathNode* node, PathNode* next) {

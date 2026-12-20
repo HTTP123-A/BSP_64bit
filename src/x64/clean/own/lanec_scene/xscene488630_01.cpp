@@ -58,24 +58,31 @@ Object_12* LandingTroop_OnMemberEntityReleased(Unknown* self, Object_11* object)
         bool leave = false;
         for (;;) {
             child_0 = object2->field_0.get();
+            if (addressOf(object2) - 4u != addressOf(object2) - 4u) call(::game::exe::fn::crt::invalidParameter, 0);
             if (child_03 == child_0) {
                 leave = true;
                 break;
             }
+            if (child_03 == object2->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
             if (child_03->field_C.get() == object) break;
+            if (child_03 == object2->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
             child_03 = child_03->field_0.get();
         }
         s32 value2{};
         if (!leave) {
+            if (child_03 == object2->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
             if (child_03->field_8->field_38 != 0) {
                 child_02 = (*self->field_D8.get()).get();
                 auto* object3 = !child_02 ? nullptr : &child_02->field_1E4;
+                if (child_03 == object2->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
                 if (child_03->field_18.get() != object3) {
+                    if (child_03 == object2->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
                     auto* child_18 = child_03->field_18.get();
                     if (child_18) child_02 = callVirtual<Object_12*>(child_18, 0, {1});
                 }
             }
-            if (child_03 == object2->field_0.get() && child_03 == object2->field_0.get()) {
+            if (child_03 == object2->field_0.get()) call(::game::exe::fn::crt::invalidParameter, 0);
+            if (child_03 == object2->field_0.get()) {
                 object2 = advance(object2, 12);
                 value2 = value - 1;
                 if (value == 1) break;
@@ -102,27 +109,28 @@ Object_12* LandingTroop_OnMemberEntityReleased(Unknown* self, Object_11* object)
 
 // 48C6A0
 Object_18* LayeredEntity_GetLayerMember(LayeredEntity* self, s32 arg1, s32 arg2) {
-    const s32 value = arg1 * 16;
-    auto* object = as<Object_16>(&self->items_18C[value]);
-    auto* object2 = object->field_4.get()[arg2].get();
+    const s32 value = s32(u32(arg1) << 4);
+    auto* object = as<Object_16>(advance(&self->items_18C[0], value));
+    if (!object->field_4.address || u32(arg2) >= u32(s32(at<u32>(object, 8) - object->field_4.address) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+    auto* object2 = (*advance(object->field_4, s32(u32(arg2) << 2))).get();
     if (object2) return object2;
-    auto* p = as<Vec3>(advance(self, (arg1 * 3 + 63) * 4));
-    const float x = at<float>(self, arg1 * 4 + 364) * float(arg2);
+    auto* p = as<Vec3>(advance(self, (u32(arg1) * 3 + 63) * 4));
+    const float x = at<float>(self, s32(u32(arg1) * 4 + 364)) * float(arg2);
     Object_17 local{};
     local.field_0 = p->x * x;
     local.field_4 = p->y * x;
-    auto* p2 = as<Vec3>(advance(self, (arg1 * 3 + 51) * 4));
+    auto* p2 = as<Vec3>(advance(self, (u32(arg1) * 3 + 51) * 4));
     local.field_8 = x * p->z;
     const float x2 = p2->x + local.field_0;
     const float x3 = p2->y + local.field_4;
-    auto* p3 = as<Vec3>(advance(self, (arg1 * 3 + 75) * 4));
+    auto* p3 = as<Vec3>(advance(self, (u32(arg1) * 3 + 75) * 4));
     const float x4 = p2->z + local.field_8;
     local.field_0 = p3->x + x2;
     local.field_4 = p3->y + x3;
     local.field_8 = p3->z + x4;
     auto* result = exe::function_489C40(g_E188A8, &local);
     const s32 relativeToLocalPlayer = exe::Party_RelativeToLocalPlayer(result->party_4);
-    auto* result2 = callVirtual<Object_18*>(self->items_20[relativeToLocalPlayer].get(), 2);
+    auto* result2 = callVirtual<Object_18*>(advance(&self->items_20[0], s32(u32(relativeToLocalPlayer) << 2))->get(), 2);
     local.field_C = 1.0f;
     local.field_10 = 0.0f;
     local.field_14 = 0.0f;
@@ -162,14 +170,17 @@ Object_18* LayeredEntity_GetLayerMember(LayeredEntity* self, s32 arg1, s32 arg2)
     result2->field_A4 = x2;
     result2->field_A8 = x3;
     result2->field_AC = x4;
-    object->field_4.get()[arg2].address = addressOf(result2);
+    if (!object->field_4.address || u32(arg2) >= u32(s32(at<u32>(object, 8) - object->field_4.address) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+    (*advance(object->field_4, s32(u32(arg2) << 2))).address = addressOf(result2);
     return result2;
 }
 
 // 48D010
 void function_48D010(Object_22* self) {
     const s32 value_8 = self->field_8;
+    if (at<u32>(self, 4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
+    if (u32(value_4) > at<u32>(self, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
     u32 local[2]{};
     exe::STL_inst(self, local, self, value_4, self, value_8);
 }
@@ -182,6 +193,7 @@ s32 STL_inst_48D2F0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 
 // 48E400
 Object_24* STL_inst_48E400(Object_23* self, Object_24* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (arg3 != arg5) self->field_8 = exe::STL_TagDispatch(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;
@@ -242,21 +254,32 @@ void function_4914A0(Object_29* self, Object_29* object, u32, u32) {
 
 // 491950
 void ShipIdleActor_Instantiate(ShipIdleActor* self, s32 arg1) {
-    const s32 value = arg1 * 4;
-    Ref<Soldier>* p = pointer<Ref<Soldier>>(self->field_74 + value);
+    if (!self->field_74 || u32(arg1) >= u32(s32(at<u32>(self, 120) - self->field_74) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+    const s32 value = s32(u32(arg1) << 2);
+    Ref<Soldier>* p = pointer<Ref<Soldier>>(u32(self->field_74) + value);
     u32 local[3]{};
     const bool result = exe::function_48F230(exe::function_48F930(&self->field_28, local, arg1));
     const s32 value2 = result;
     if (!*p) {
+        if (result) {
+            if (!self->field_54.address || u32(arg1) >= u32(s32(at<u32>(self, 88) - self->field_54.address) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+        }
+        else {
+            if (!self->field_44.address || u32(arg1) >= u32(s32(at<u32>(self, 72) - self->field_44.address) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+        }
         auto* object = !result ? self->field_44.get() : self->field_54.get();
         (*p).address = addressOf(callVirtual<Soldier*>(pointer<void>(at<s32>(object, value)), 2));
         const s32 value_538 = self->field_20->field_538;
         Object_34* object2 = pointer<Object_34>(value_538 + 1772);
+        if (!object2->field_4 || u32(arg1) >= u32(s32(at<u32>(object2, 8) - object2->field_4) >> 6)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* child_20 = self->field_20.get();
-        callVirtual((*p).get(), 38, {child_20, child_20->field_30, arg1 * 64 + object2->field_4});
+        callVirtual((*p).get(), 38, {child_20, child_20->field_30, (u32(arg1) << 6) + object2->field_4});
         callVirtual((*p).get(), 69, {self});
         callVirtual((*p).get(), 40);
-        if (u8(value2) != 0) exe::Soldier_StartAnimation(*p, self->field_64 + arg1 * 8, 1, 0);
+        if (u8(value2) != 0) {
+            if (!self->field_64 || u32(arg1) >= u32(s32(at<u32>(self, 104) - self->field_64) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+            exe::Soldier_StartAnimation(*p, u32(self->field_64) + (u32(arg1) << 3), 1, 0);
+        }
         callVirtual((*p).get(), 71);
     }
     callVirtual((*p).get(), 54);
@@ -280,7 +303,6 @@ void LayeredWaterEntity_Update(Unknown* self, u32) {
     u32* child_4{};
     u32 value_82{};
     u32* child_82{};
-    s32 value_4{};
     s32 value2{};
     u32* child_42{};
     s32 j{};
@@ -301,13 +323,25 @@ void LayeredWaterEntity_Update(Unknown* self, u32) {
         else {
             const s32 value4 = 0;
             for (i = 0; i < self->field_38; ++i) {
-                value_4 = object3->field_4;
-                if (!exe::Game_IsAabbInView(g_E188A8, object3->field_4 + i * 24)) {
+                if (!object3->field_4 || u32(i) >= u32(s32(at<u32>(object3, 8) - object3->field_4) / 24)) call(::game::exe::fn::crt::invalidParameter, 0);
+                if (!exe::Game_IsAabbInView(g_E188A8, u32(object3->field_4) + u32(i) * 24u)) {
                     child_82 = object2->field_8.get();
+                    if (addressOf(child_82) > at<u32>(object2, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+                    if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
                     local.field_4.address = addressOf(child_82);
                     local.field_8 = 0u;
+                    if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
                     local.field_0.address = addressOf(object2);
                     exe::STL_BitIterator_Advance(&local, i);
+                    const u32 owner = local.field_0.address;
+                    if (!owner) {
+                        call(::game::exe::fn::crt::invalidParameter, 0);
+                        call(::game::exe::fn::crt::invalidParameter, 0);
+                    }
+                    if (!owner || !local.field_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
+                    const u32 firstWord = at<u32>(owner, 8);
+                    if (firstWord > at<u32>(owner, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+                    if ((u32(s32(local.field_4.address - firstWord) >> 2) << 5) + local.field_8 >= at<u32>(owner, 0)) call(::game::exe::fn::crt::invalidParameter, 0);
                     value_82 = local.field_8;
                     if (*local.field_4.get() & (1u << s32(value_82 & 0x1Fu))) {
                         value_0 = object->field_0;
@@ -315,10 +349,22 @@ void LayeredWaterEntity_Update(Unknown* self, u32) {
                         value3 = (i + 1) * value_0 / value_38 - 1;
                         for (k = value_0 * i / value_38; k <= value3; ++k) exe::SceneEntityLayer_ResetChild(self, value, k);
                         child_8 = object2->field_8.get();
+                        if (addressOf(child_8) > at<u32>(object2, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+                        if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
                         local3.field_4.address = addressOf(child_8);
                         local3.field_8 = 0u;
+                        if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
                         local3.field_0.address = addressOf(object2);
                         exe::STL_BitIterator_Advance(&local3, i);
+                        const u32 owner = local3.field_0.address;
+                        if (!owner) {
+                            call(::game::exe::fn::crt::invalidParameter, 0);
+                            call(::game::exe::fn::crt::invalidParameter, 0);
+                        }
+                        if (!owner || !local3.field_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
+                        const u32 firstWord = at<u32>(owner, 8);
+                        if (firstWord > at<u32>(owner, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+                        if ((u32(s32(local3.field_4.address - firstWord) >> 2) << 5) + local3.field_8 >= at<u32>(owner, 0)) call(::game::exe::fn::crt::invalidParameter, 0);
                         child_42 = local3.field_4.get();
                         value_8 = local3.field_8;
                         *child_42 = *child_42 & ~s32(1u << s32(value_8 & 0x1Fu));
@@ -334,10 +380,22 @@ void LayeredWaterEntity_Update(Unknown* self, u32) {
                         callVirtual(layerMember, 54);
                     }
                     child_83 = object2->field_8.get();
+                    if (addressOf(child_83) > at<u32>(object2, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+                    if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
                     local2.field_4.address = addressOf(child_83);
                     local2.field_8 = 0u;
+                    if (!addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
                     local2.field_0.address = addressOf(object2);
                     exe::STL_BitIterator_Advance(&local2, i);
+                    const u32 owner = local2.field_0.address;
+                    if (!owner) {
+                        call(::game::exe::fn::crt::invalidParameter, 0);
+                        call(::game::exe::fn::crt::invalidParameter, 0);
+                    }
+                    if (!owner || !local2.field_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
+                    const u32 firstWord = at<u32>(owner, 8);
+                    if (firstWord > at<u32>(owner, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+                    if ((u32(s32(local2.field_4.address - firstWord) >> 2) << 5) + local2.field_8 >= at<u32>(owner, 0)) call(::game::exe::fn::crt::invalidParameter, 0);
                     child_4 = local2.field_4.get();
                     *child_4 = *child_4 | (1u << s32(local2.field_8 & 0x1Fu));
                 }
@@ -546,10 +604,16 @@ Object_56* ShipIdleActors_Update(ShipIdleActors* self) {
     u32 local2[4]{};
     for (;;) {
         Object_57* result = pointer<Object_57>(exe::function_48F930(&self->field_80, &local, value));
+        if (!at<u32>(result, 0) || !result->field_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
+        const u32 owner = at<u32>(result, 0);
+        const u32 firstWord = at<u32>(owner, 8);
+        if (firstWord > at<u32>(owner, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+        if ((u32(s32(result->field_4.address - firstWord) >> 2) << 5) + result->field_8 >= at<u32>(owner, 0)) call(::game::exe::fn::crt::invalidParameter, 0);
         Object_56* camera = pointer<Object_56>(1u << s32(result->field_8 & 0x1Fu));
         if (!(*result->field_4.get() & addressOf(camera))) {
             void* p = &self->field_20->field_74;
             auto* child_4 = object->field_4.get();
+            if (!child_4 || u32(value) >= u32(s32(at<u32>(object, 8) - addressOf(child_4)) >> 6)) call(::game::exe::fn::crt::invalidParameter, 0);
             auto* p2 = as<Vec3>(advance(child_4, value2 + 48));
             vector4f.field_0 = at<float>(child_4, value2 + 48);
             vector4f.field_4 = p2->y;
@@ -572,7 +636,8 @@ Object_56* ShipIdleActors_Update(ShipIdleActors* self) {
             else {
                 const s32 value_74 = self->field_74;
                 if (value_74 != 0) camera = pointer<Object_56>(self->field_78 - value_74 >> 2);
-                Ref<MissionEntity>* p3 = pointer<Ref<MissionEntity>>(self->field_74 + value * 4);
+                if (!value_74 || u32(value) >= u32(s32(u32(self->field_78) - value_74) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+                Ref<MissionEntity>* p3 = pointer<Ref<MissionEntity>>(u32(self->field_74) + u32(value) * 4u);
                 auto* p32 = (*p3).get();
                 if (p32) {
                     callVirtual(p32, 69, {0});
@@ -658,12 +723,21 @@ void STL_List_Sort(Length_error_std* self, Length_error_std* length_error_std, s
         auto* child_02 = child_42->field_0.get();
         // pred(*first2, *first1): both 64-byte values (node +8..+47) by value on the stack, cdecl (exe 499ECF..499FB1); ecx = first word of *first2, as the exe leaves it
         const auto v = [](auto* node, int k) -> u32 { return at<u32>(node, 8 + 4 * k); };
-        while (child_0 != child_4 && child_02 != child_42) {
+        while (child_0 != child_4) {
+            if (!addressOf(length_error_std) || addressOf(length_error_std) != addressOf(length_error_std)) call(::game::exe::fn::crt::invalidParameter, 0);
+            if (child_02 == child_42) break;
+            if (child_0 == self->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
+            u32 firstValue[16];
+            for (int k = 0; k < 16; ++k) firstValue[k] = v(child_0, k);
+            if (!addressOf(length_error_std)) call(::game::exe::fn::crt::invalidParameter, 0);
+            if (addressOf(child_02) == at<u32>(u32(addressOf(length_error_std)), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
             if (!call<bool>(u32(arg2), v(child_02, 0), {v(child_02, 0), v(child_02, 1), v(child_02, 2), v(child_02, 3), v(child_02, 4), v(child_02, 5), v(child_02, 6), v(child_02, 7), v(child_02, 8), v(child_02, 9), v(child_02, 10), v(child_02, 11), v(child_02, 12), v(child_02, 13), v(child_02, 14), v(child_02, 15),
-                                 v(child_0, 0), v(child_0, 1), v(child_0, 2), v(child_0, 3), v(child_0, 4), v(child_0, 5), v(child_0, 6), v(child_0, 7), v(child_0, 8), v(child_0, 9), v(child_0, 10), v(child_0, 11), v(child_0, 12), v(child_0, 13), v(child_0, 14), v(child_0, 15)})) {
+                                 firstValue[0], firstValue[1], firstValue[2], firstValue[3], firstValue[4], firstValue[5], firstValue[6], firstValue[7], firstValue[8], firstValue[9], firstValue[10], firstValue[11], firstValue[12], firstValue[13], firstValue[14], firstValue[15]})) {
+                if (child_0 == self->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
                 child_0 = child_0->field_0.get();
             }
             else {
+                if (child_02 == length_error_std->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
                 auto* child_03 = child_02->field_0.get();
                 exe::function_490130(self, 1);
                 --length_error_std->field_8;
@@ -677,6 +751,7 @@ void STL_List_Sort(Length_error_std* self, Length_error_std* length_error_std, s
                 child_02 = child_03;
             }
         }
+        if (!addressOf(length_error_std) || addressOf(length_error_std) != addressOf(length_error_std)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_02 != child_42) {
             exe::STL_List_Splice(self, self, child_4, length_error_std, length_error_std, child_02, length_error_std, child_42, length_error_std->field_8, 0);
         }

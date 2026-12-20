@@ -82,6 +82,8 @@ bool FileStore_ContainsName(FileStore* self, s32 arg1) {
     Object_7 local{};
     exe::FileStore_FindNativeName(fileStore, &local, arg1);
     const s32 value_4 = fileStore->field_4;
+    const u32 owner = part<u32>(local, 0);
+    if (!owner || owner != addressOf(fileStore)) call(::game::exe::fn::crt::invalidParameter, 0);
     return local.field_4 != value_4;
 }
 

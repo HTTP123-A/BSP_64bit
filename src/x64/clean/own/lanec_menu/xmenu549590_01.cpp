@@ -1,5 +1,6 @@
 // xmenu549590_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu549590_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -143,6 +144,8 @@ SessionSearchResult* CG_scalar_deleting_dtor(SessionSearchResult* self, u32 arg1
 
 // 568F00
 bool function_568F00(Object_11* self, Object_12* object) {
+    const u32 owner = at<u32>(self, 0);
+    checked::checkIterator(owner && owner == at<u32>(object, 0));
     return self->field_4 != object->field_4;
 }
 
@@ -156,15 +159,18 @@ float Math_RemapLinear(Math* self, float* to, float* to2, float* to3, float* to4
 
 // 569FF0
 u32 function_569FF0(Object_14* self) {
+    checked::checkIterator(self->field_0.address != 0);
     const u32 value_4 = self->field_4;
-    if (value_4 < self->field_0->field_8) return value_4;
-    return self->field_4;
+    checked::checkIterator(value_4 < self->field_0->field_8);
+    return value_4;
 }
 
 // 56AB80
 Object_17* function_56AB80(Object_16* self, Object_17* object) {
     const s32 value_4 = self->field_4;
+    const u32 value_8 = at<u32>(self, 8);
     object->field_0.address = 0;
+    checked::checkIteratorRange(value_4, value_8);
     object->field_0.address = addressOf(self);
     object->field_4 = value_4;
     return object;
@@ -173,7 +179,9 @@ Object_17* function_56AB80(Object_16* self, Object_17* object) {
 // 56AC70
 Object_19* function_56AC70(Object_18* self, Object_19* object) {
     const s32 value_4 = self->field_4;
+    const u32 value_8 = at<u32>(self, 8);
     object->field_0.address = 0;
+    checked::checkIteratorRange(value_4, value_8);
     object->field_0.address = addressOf(self);
     object->field_4 = value_4;
     return object;
@@ -182,7 +190,9 @@ Object_19* function_56AC70(Object_18* self, Object_19* object) {
 // 56ACA0
 Object_21* function_56ACA0(Object_20* self, Object_21* object) {
     const s32 value_8 = self->field_8;
+    const u32 value_4 = at<u32>(self, 4);
     object->field_0.address = 0;
+    checked::checkIteratorRange(value_4, value_8);
     object->field_0.address = addressOf(self);
     object->field_4 = value_8;
     return object;
@@ -230,16 +240,15 @@ Object_23* function_56B930(Object_22* self, Object_23* object, s32* to) {
 s32 STL_WString_EraseRange(Object_26* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     const u32 value_18 = self->field_18;
     auto* object = value_18 < 8u ? &self->field_4 : pointer<Object_27>(at<s32>(&self->field_4, 0));
-    if (object) {
-        auto* object2 = &self->field_4;
-        auto* object3 = value_18 < 8u ? object2 : pointer<Object_27>(at<s32>(object2, 0));
-        if (object3 <= object && value_18 >= 8u) object2 = pointer<Object_27>(at<s32>(object2, 0));
-    }
+    const auto data = [&] { return value_18 < 8u ? addressOf(&self->field_4) : at<u32>(self, 4); };
+    checked::checkIterator(object && data() <= addressOf(object) && addressOf(object) <= data() + at<u32>(self, 0x14) * 2);
+    if (arg3 != 0 && arg2 != -2) checked::checkIteratorOwner(arg2, addressOf(self));
     const s32 value = arg3 != 0 ? arg3 - s32(addressOf(object)) >> 1 : 0;
+    if (arg5 != 0 && arg4 != -2) checked::checkIteratorOwner(arg4, arg2);
     if (arg5 != 0) arg5 = arg5 - arg3 >> 1;
     exe::STL_WString_Erase(self, value, arg5);
     auto* object4 = self->field_18 < 8u ? &self->field_4 : pointer<Object_27>(at<s32>(&self->field_4, 0));
-    exe::function_569F30(arg1, object4 + value, self);
+    exe::function_569F30(arg1, advance(object4, s32(u32(value) * 2)), self);
     return arg1;
 }
 
@@ -249,15 +258,13 @@ void STL_WString_Clear(Object_28* self) {
     const u32 value_18 = self->field_18;
     auto* object = &self->field_4;
     auto* object2 = value_18 < 8u ? object : pointer<Object_29>(at<s32>(object, 0));
-    const s32 value = self->field_14 * 2;
-    void* p = as<void>(&object2->items_0[value]);
-    if (p) auto* object3 = value_18 < 8u ? object : pointer<Object_29>(at<s32>(object, 0));
+    const u32 value = u32(self->field_14) * 2;
+    void* p = advance(object2, s32(value));
+    const auto data = [&](u32 capacity) { return capacity < 8u ? addressOf(object) : at<u32>(object, 0); };
+    checked::checkIterator(p && data(value_18) <= addressOf(p) && addressOf(p) <= data(value_18) + value);
     const u32 value_182 = self->field_18;
     auto* object4 = value_182 < 8u ? object : pointer<Object_29>(at<s32>(object, 0));
-    if (object4) {
-        auto* object5 = value_182 < 8u ? object : pointer<Object_29>(at<s32>(object, 0));
-        if (object5 <= object4 && value_182 >= 8u) object = pointer<Object_29>(at<s32>(object, 0));
-    }
+    checked::checkIterator(object4 && data(value_182) <= addressOf(object4) && addressOf(object4) <= data(value_182) + u32(self->field_14) * 2);
     u32 local[2]{};
     exe::STL_WString_EraseRange(self, local, self, object4, self, p);
 }

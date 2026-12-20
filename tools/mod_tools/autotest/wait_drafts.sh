@@ -1,0 +1,3 @@
+# wait_drafts.sh MARKFILE : waits for a new patch / DONE of the running jobs, gives a little time for its text file
+cd "/c/BSP/Battlestation Pacifics/MOD/agents"; F='find claude2/finish4_files_1412 claude2/finish8_input_1412 claude2/finish9_sea_1412 claude2/finish10_world_1412 claude2/loadtime_1412 claude2/hitch_1412 claude3/finish6_fx_1412 claude3/render64_scne_1412 -maxdepth 1 ( -name DRAFT_*.patch -o -name REMOVE_OLD*.patch -o -name FIX*.patch -o -name DONE.txt ) -newer'
+set -f; for i in $(seq 1 1300); do $F $1 2>/dev/null | grep -q . && break; sleep 10; done; sleep 60; date; $F $1 2>/dev/null

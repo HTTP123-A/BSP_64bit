@@ -99,6 +99,7 @@ void WeaponDirector_Step(WeaponDirector* self) {
                     exe::WeaponDirector_RaiseCommandStage(self, 2);
                 }
                 else if (order == pointer<Object_18>(game::exe::var::ai::followPath)) {
+                    if (!self->field_1A4) { exe::WeaponDirector_RaiseCommandStage(self, 2); break; }   // guard by hand: an order "move on path" without a path ends at once; the exe reads address 0x10
                     do {
                         const s32 value_24C5 = self->field_24C;
                         auto* shipClass_538 = pointer<EntityPose>(value_24C5)->shipClass_538.get();
@@ -133,7 +134,7 @@ void WeaponDirector_Step(WeaponDirector* self) {
                         exe::WeaponDirector_RaiseCommandStage(self, 2);
                         exe::NativeString_Assign(&string, kText_finished);
                         const s32 initializeRawStorage = exe::CommandTarget_InitializeRawStorage(advance(&string, 32));
-                        exe::MissionEvents_ReportCommand(g_F8A0C4, self->field_24C, initializeRawStorage, &g_E08F80, &string);
+                        if (g_F8A0C4) exe::MissionEvents_ReportCommand(g_F8A0C4, self->field_24C, initializeRawStorage, &g_E08F80, &string);
                         exe::NativeString_DestroyStorage(&string);
                     }
                 }

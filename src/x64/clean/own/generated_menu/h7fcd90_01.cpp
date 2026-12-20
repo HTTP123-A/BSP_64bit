@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h7fcd90_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h7fcd90 {
@@ -13,36 +14,52 @@ void Rewards_EvaluateRankAward(Rewards* self, bool onlyNew) {
     Object_3 iterator{};
     iterator.field_0.address = addressOf(&record.field_6C);
     iterator.field_4 = record.field_70->field_0;
-    for (; iterator.field_4.get() != record.field_70.get(); exe::STL_NativeStringIntTree_IncrementIterator(&iterator)) {
+    for (;; exe::STL_NativeStringIntTree_IncrementIterator(&iterator)) {
+        checked::checkIteratorOwner(iterator.field_0.address, addressOf(&record.field_6C));
+        if (iterator.field_4.get() == record.field_70.get()) break;
+        checked::checkIteratorNode(iterator.field_0.address, iterator.field_4.address);
         auto* badge = iterator.field_4.get();
         String name{};                                                     // the callee destroys it
         name.assign(badge->name);
         const bool earned = exe::ScoreTable_IsBadgeEarned(g_E188A8->scoreTable, name.length, name.characters);
         if (!onlyNew && earned) {
-            *exe::STL_CaseInsensitiveStringIntMap_Index(awards, &badge->name) += badge->value;
+            checked::checkIterator(iterator.field_4.address != at<u32>(iterator.field_0.address, 4));
+            auto* award = exe::STL_CaseInsensitiveStringIntMap_Index(awards, &badge->name);
+            checked::checkIterator(iterator.field_4.address != at<u32>(iterator.field_0.address, 4));
+            *award += badge->value;
             continue;
         }
         String rank{};
         rank.construct(pointer<char>(kText_RANK));
+        checked::checkIterator(iterator.field_4.address != at<u32>(iterator.field_0.address, 4));
         bool isRank = false;
         if (badge->name.length == 0) isRank = rank.length == 0;
         else if (rank.length != 0) isRank = exe::stricmp(badge->name.characters, rank.characters) == 0;
         const bool take = !isRank && !earned;
         rank.destroy();
         if (take) {
+            if (iterator.field_4.address == at<u32>(iterator.field_0.address, 4)) {
+                checked::checkIterator(false);
+                checked::checkIterator(iterator.field_4.address != at<u32>(iterator.field_0.address, 4));
+            }
             const s32 value = badge->value;
             *exe::STL_CaseInsensitiveStringIntMap_Index(awards, &badge->name) = value;
             continue;
         }
+        checked::checkIterator(iterator.field_4.address != at<u32>(iterator.field_0.address, 4));
         if (!badge->name.characters.get() || exe::stricmp(badge->name.characters, kText_RANK) != 0) continue;
         String key{};
         key.construct(pointer<char>(kText_RANK));
-        const bool higher = badge->value > *exe::STL_CaseInsensitiveStringIntMap_Index(awards, &key);
+        checked::checkIterator(iterator.field_4.address != at<u32>(iterator.field_0.address, 4));
+        auto* previous = exe::STL_CaseInsensitiveStringIntMap_Index(awards, &key);
+        const bool higher = badge->value > *previous;
         key.destroy();
         if (!higher) continue;
         String key2{};
         key2.construct(pointer<char>(kText_RANK));
-        *exe::STL_CaseInsensitiveStringIntMap_Index(awards, &key2) = badge->value;
+        checked::checkIterator(iterator.field_4.address != at<u32>(iterator.field_0.address, 4));
+        auto* current = exe::STL_CaseInsensitiveStringIntMap_Index(awards, &key2);
+        *current = badge->value;
         key2.destroy();
     }
     exe::MissionScoreRecord_Destruct(&record);

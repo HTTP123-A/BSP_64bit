@@ -1,5 +1,6 @@
 // xmenu5b2d70m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5b2d70m_calls.h"
 #include "../auto/plain_support.h"
 
@@ -21,7 +22,9 @@ void VoiceOwner_StopAndClear(VoiceOwner* self) {
     auto* object = &self->field_64;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         auto* voiceSlot_8 = child_0->voiceSlot_8.get();
         exe::VoiceSlot_Stop(voiceSlot_8);
         if (voiceSlot_8) {
@@ -33,6 +36,7 @@ void VoiceOwner_StopAndClear(VoiceOwner* self) {
             exe::VoiceSlot_Destroy(voiceSlot_8);
             exe::free(voiceSlot_8);
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
     auto* child_42 = object->field_4.get();

@@ -1,5 +1,6 @@
 // xscene42e630e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene42e630e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -208,6 +209,7 @@ s32 WeatherFloatMap_LookupOrInsert(WeatherFloatMap* self, String* string) {
     u32 local[2]{};
     struct { String part; u8 rest[4]; } string2_{};
     String& string2 = string2_.part;
+    ::game::checked::checkIterator(self != nullptr);
     if (lowerBound == self->field_4 || exe::NativeString_LessCaseInsensitive(string, lowerBound + 12)) {
         string2.length = 0;
         string2.characters.address = 0;
@@ -230,6 +232,7 @@ s32 WeatherFloatMap_LookupOrInsert(WeatherFloatMap* self, String* string) {
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value, 1);
         }
     }
+    ::game::checked::checkIteratorNode(addressOf(self), lowerBound);
     return lowerBound + 20;
 }
 
@@ -239,8 +242,10 @@ Object_20* function_454340(Object_19* self, Object_20* object, u32) {
     auto* child_4 = self->field_4.get();
     object->field_0 = value_0;
     object->field_4.address = addressOf(child_4);
+    ::game::checked::checkIterator(value_0 != 0);
     auto* child_42 = self->field_4->field_4.get();
     self->field_4.address = addressOf(child_42);
+    ::game::checked::checkIterator(addressOf(child_42) != at<u32>(u32(self->field_0), 4));
     return object;
 }
 

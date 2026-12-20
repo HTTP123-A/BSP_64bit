@@ -1,5 +1,6 @@
 // xmenu4f8cf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu4f8cf0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -79,13 +80,13 @@ s32 TacticalLibraryScreen_OnFocus(TacticalLibraryScreen* self, Object_9* object,
 
 // 4F9300
 s32 function_4F9300(Object_10* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<108>(self, arg1);
     return arg1 * 108 + self->field_4;
 }
 
 // 4F9360
 s32 function_4F9360(Object_11* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<44>(self, arg1);
     return arg1 * 44 + self->field_4;
 }
 
@@ -147,15 +148,15 @@ s32 Color_StaticWhite() {
 
 // 4FA890
 s32 function_4FA890(Object_15* self) {
-    const s32 value_14 = self->field_14;
     const s32 value_0 = self->field_0;
+    checked::checkIndex<108>(advance(self, 0x10), value_0);
     return value_0 * 108 + self->field_14 + 72;
 }
 
 // 4FA9C0
 s32 function_4FA9C0(Object_16* self) {
-    const s32 value_14 = self->field_14;
     const s32 value_0 = self->field_0;
+    checked::checkIndex<108>(advance(self, 0x10), value_0);
     return value_0 * 108 + self->field_14;
 }
 
@@ -175,7 +176,7 @@ s32 TacticalLibraryView_NextEntry(TacticalLibraryView* self) {
         }
         value = value_142 - 1;
     }
-    const u32 value_143 = self->field_14;
+    checked::checkIndex<108>(advance(self, 0x10), value);
     return value * 108 + s32(self->field_14);
 }
 

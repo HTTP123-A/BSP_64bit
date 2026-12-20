@@ -1,0 +1,320 @@
+[
+ {
+  "id": "verdict_00AADBA0",
+  "kind": "verdict",
+  "answer": "crash",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 24, 24 bit: exe returns, C++ faults at address 0000401C (code 677EC1B6, last exe block 425850) |branches 21/44 |onlyexe 2/60 case 122, exe faults at address 0000401C (block 425850) |sides 1110101\"\nFunction: GuiMovie_UpdateSubtitles\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00AADBA0",
+  "kind": "class",
+  "answer": "MODEL-WILD",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: crash\nJudge text: \"case 24, 24 bit: exe returns, C++ faults at address 0000401C (code 677EC1B6, last exe block 425850) |branches 21/44 |onlyexe 2/60 case 122, exe faults at address 0000401C (block 425850) |sides 1110101\"\nFunction: GuiMovie_UpdateSubtitles\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00BC33B0",
+  "kind": "verdict",
+  "answer": "equal",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"20 exe faults (6 times at BC33C0, address 0) |branches 4/4 |sides 1111\"\nFunction: drawLayers\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00BC33B0",
+  "kind": "class",
+  "answer": "FIXED",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: equal\nJudge text: \"20 exe faults (6 times at BC33C0, address 0) |branches 4/4 |sides 1111\"\nFunction: drawLayers\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00AA8200",
+  "kind": "verdict",
+  "answer": "diff",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 1, 53 bit: memory this+8: before 00000007, exe 00D5C124, C++ 6F95EC6D; the exe writes it last in block AA8200 |branches 2/2 |sides 11\"\nFunction: GuiElement_TypeIdInit\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00AA8200",
+  "kind": "class",
+  "answer": "REAL-MEMORY",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: diff\nJudge text: \"case 1, 53 bit: memory this+8: before 00000007, exe 00D5C124, C++ 6F95EC6D; the exe writes it last in block AA8200 |branches 2/2 |sides 11\"\nFunction: GuiElement_TypeIdInit\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_009ED6B0",
+  "kind": "verdict",
+  "answer": "abi",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 20, 24 bit: x87 stack: the exe leaves 0 values, C++ 7 |branches 124/304 |sides 11111111111011111111101111111110000000111111111111111101111111110100111111111111111101111111010100111011111101000000\"\nFunction: controlsStep\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_009ED6B0",
+  "kind": "class",
+  "answer": "MODEL-LOCAL",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: abi\nJudge text: \"case 20, 24 bit: x87 stack: the exe leaves 0 values, C++ 7 |branches 124/304 |sides 11111111111011111111101111111110000000111111111111111101111111110100111111111111111101111111010100111011111101000000\"\nFunction: controlsStep\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_0089A8B0",
+  "kind": "verdict",
+  "answer": "crash",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 0, 24 bit: exe returns, C++ faults at address 00000004 (code 67C4D189, last exe block 484562) |branches 7/8 |onlyexe 24/60 case 12, exe faults at address 0000001C (block A6EEA0) |room 8 |sides 11\"\nFunction: SetFireTarget\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_0089A8B0",
+  "kind": "class",
+  "answer": "MODEL-WILD",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: crash\nJudge text: \"case 0, 24 bit: exe returns, C++ faults at address 00000004 (code 67C4D189, last exe block 484562) |branches 7/8 |onlyexe 24/60 case 12, exe faults at address 0000001C (block A6EEA0) |room 8 |sides 11\"\nFunction: SetFireTarget\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00B0C8B0",
+  "kind": "verdict",
+  "answer": "abi",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 0, 24 bit: x87 stack: the exe leaves 0 values, C++ 1 |branches 16/16 |sides 1111111111111111\"\nFunction: ParticleState_AdvanceTextureFrame\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00B0C8B0",
+  "kind": "class",
+  "answer": "MODEL-LOCAL",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: abi\nJudge text: \"case 0, 24 bit: x87 stack: the exe leaves 0 values, C++ 1 |branches 16/16 |sides 1111111111111111\"\nFunction: ParticleState_AdvanceTextureFrame\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_006BCA80",
+  "kind": "verdict",
+  "answer": "diff",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 0, 24 bit: memory made-up object 0, +0: before 06030000, exe C7E0F0CD (-115169.602), C++ FEB9B664; the exe writes it last in block 4142E0 |branches 10/10 |sides 1111111111\"\nFunction: foresee\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_006BCA80",
+  "kind": "class",
+  "answer": "REAL-MEMORY",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: diff\nJudge text: \"case 0, 24 bit: memory made-up object 0, +0: before 06030000, exe C7E0F0CD (-115169.602), C++ FEB9B664; the exe writes it last in block 4142E0 |branches 10/10 |sides 1111111111\"\nFunction: foresee\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00AB1860",
+  "kind": "verdict",
+  "answer": "diff",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 4, 24 bit: memory made-up object 2, +10: before BF800000 (-1), exe 2AA08EC2, C++ 88CB38C2; the exe writes it last in block AB1D9D |branches 6/6 |sides 111111\"\nFunction: writeIcon\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00AB1860",
+  "kind": "class",
+  "answer": "REAL-MEMORY",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: diff\nJudge text: \"case 4, 24 bit: memory made-up object 2, +10: before BF800000 (-1), exe 2AA08EC2, C++ 88CB38C2; the exe writes it last in block AB1D9D |branches 6/6 |sides 111111\"\nFunction: writeIcon\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_008A0630",
+  "kind": "verdict",
+  "answer": "diff",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 4, 24 bit: memory global F87EA8: before 0F8040C0, exe 00000000, C++ 0F8040C0; the exe writes it last in block 41E8BC |branches 6/6 |onlyexe 30/54 case 16, exe faults at address 00000388 (block 8A\"\nFunction: SquadronSetTravelSpeed\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_008A0630",
+  "kind": "class",
+  "answer": "REAL-MEMORY",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: diff\nJudge text: \"case 4, 24 bit: memory global F87EA8: before 0F8040C0, exe 00000000, C++ 0F8040C0; the exe writes it last in block 41E8BC |branches 6/6 |onlyexe 30/54 case 16, exe faults at address 00000388 (block 8A\"\nFunction: SquadronSetTravelSpeed\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00BD8D70",
+  "kind": "verdict",
+  "answer": "equal",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"16 exe faults (6 times at BF7A37, address 0) |branches 0/0 |onlyexe 5/16 case 3, exe faults at address 0F000000 (block BF7A37)\"\nFunction: writeInFile\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00BD8D70",
+  "kind": "class",
+  "answer": "FIXED",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: equal\nJudge text: \"16 exe faults (6 times at BF7A37, address 0) |branches 0/0 |onlyexe 5/16 case 3, exe faults at address 0F000000 (block BF7A37)\"\nFunction: writeInFile\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_008A0F10",
+  "kind": "verdict",
+  "answer": "crash",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 0, 24 bit: exe returns, C++ faults at address 3F096506 (code 604B1F0C, last exe block 419543) |branches 23/34 |sides 1111111111111111111101000000010001\"\nFunction: EntityTurnToPosition\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_008A0F10",
+  "kind": "class",
+  "answer": "MODEL-WILD",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: crash\nJudge text: \"case 0, 24 bit: exe returns, C++ faults at address 3F096506 (code 604B1F0C, last exe block 419543) |branches 23/34 |sides 1111111111111111111101000000010001\"\nFunction: EntityTurnToPosition\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_008145B0",
+  "kind": "verdict",
+  "answer": "crash",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 14, 24 bit: exe returns, C++ faults at address 00000004 (code 60641E55, last exe block 779AC6) |branches 25/26 |sides 11111111111111011111111111\"\nFunction: touch\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_008145B0",
+  "kind": "class",
+  "answer": "MODEL-WILD",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: crash\nJudge text: \"case 14, 24 bit: exe returns, C++ faults at address 00000004 (code 60641E55, last exe block 779AC6) |branches 25/26 |sides 11111111111111011111111111\"\nFunction: touch\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00B8F460",
+  "kind": "verdict",
+  "answer": "equal",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"9 exe faults, 1 exe throws (4 times at B8F460, address 183) |branches 8/8 |sides 11111111\"\nFunction: enterGroup\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00B8F460",
+  "kind": "class",
+  "answer": "FIXED",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: equal\nJudge text: \"9 exe faults, 1 exe throws (4 times at B8F460, address 183) |branches 8/8 |sides 11111111\"\nFunction: enterGroup\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00B30130",
+  "kind": "verdict",
+  "answer": "crash",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 2, 24 bit: exe returns, C++ faults at address 00000000 (code 6F8BAC7C, last exe block BF9FC0) |branches 3/6 |sides 010011\"\nFunction: appendEntry\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00B30130",
+  "kind": "class",
+  "answer": "MODEL-WILD",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: crash\nJudge text: \"case 2, 24 bit: exe returns, C++ faults at address 00000000 (code 6F8BAC7C, last exe block BF9FC0) |branches 3/6 |sides 010011\"\nFunction: appendEntry\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00B734D0",
+  "kind": "verdict",
+  "answer": "crash",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 11, 53 bit: exe returns, C++ faults at address 15831A7F (code 603A6C26, last exe block B47C40) |branches 24/24 |onlyexe 6/19 case 25, exe faults at address 0000000B (block B73537) |stopkind 6/19 \"\nFunction: findSphere\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00B734D0",
+  "kind": "class",
+  "answer": "MODEL-WILD",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: crash\nJudge text: \"case 11, 53 bit: exe returns, C++ faults at address 15831A7F (code 603A6C26, last exe block B47C40) |branches 24/24 |onlyexe 6/19 case 25, exe faults at address 0000000B (block B73537) |stopkind 6/19 \"\nFunction: findSphere\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00C5C940",
+  "kind": "verdict",
+  "answer": "equal",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"4 exe faults, 136 exe runs too long (32 times at C5605D, address 0) |branches 7/10 |sides 1101100111\"\nFunction: attach_shape\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00C5C940",
+  "kind": "class",
+  "answer": "FIXED",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: equal\nJudge text: \"4 exe faults, 136 exe runs too long (32 times at C5605D, address 0) |branches 7/10 |sides 1101100111\"\nFunction: attach_shape\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_0072F6E0",
+  "kind": "verdict",
+  "answer": "diff",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 2, 24 bit: exe returns, C++ throws (near BF68B8) |branches 21/22 |sides 1111111111111110111111\"\nFunction: mayShootAt\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_0072F6E0",
+  "kind": "class",
+  "answer": "OTHER",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: diff\nJudge text: \"case 2, 24 bit: exe returns, C++ throws (near BF68B8) |branches 21/22 |sides 1111111111111110111111\"\nFunction: mayShootAt\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00A2B8F0",
+  "kind": "verdict",
+  "answer": "diff",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 42, 24 bit: memory this+56B0: before C453E4F7 (-847.577576), exe C453E4F7 (-847.577576), C++ 0F800C00; the exe leaves it alone |branches 10/10 |sides 1111111111\"\nFunction: removeScore\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00A2B8F0",
+  "kind": "class",
+  "answer": "REAL-MEMORY",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: diff\nJudge text: \"case 42, 24 bit: memory this+56B0: before C453E4F7 (-847.577576), exe C453E4F7 (-847.577576), C++ 0F800C00; the exe leaves it alone |branches 10/10 |sides 1111111111\"\nFunction: removeScore\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_007B9080",
+  "kind": "verdict",
+  "answer": "abi",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"case 2, 24 bit: x87 stack: the exe leaves 0 values, C++ 7 |branches 2/2 |sides 11\"\nFunction: isFasterThanLevelFlight\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_007B9080",
+  "kind": "class",
+  "answer": "MODEL-LOCAL",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: abi\nJudge text: \"case 2, 24 bit: x87 stack: the exe leaves 0 values, C++ 7 |branches 2/2 |sides 11\"\nFunction: isFasterThanLevelFlight\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "verdict_00864880",
+  "kind": "verdict",
+  "answer": "equal",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Each row ends with a verdict:\n- equal: the rewrite behaves like the exe (differences seen are exe-side faults only)\n- diff: results differ (memory, pool, call or result mismatch)\n- crash: the C++ faults/crashes where the exe returns normally\n- abi: calling-convention / x87 stack / register mismatch\nJudge text: \"1550 exe faults, 16 exe throws (48 times at 69491E, address 4D80C7D0) |branches 10/12 |sides 111111110101\"\nFunction: beginAim\nAnswer with exactly one word: equal, diff, crash or abi."
+ },
+ {
+  "id": "class_00864880",
+  "kind": "class",
+  "answer": "FIXED",
+  "prompt": "A fault-simulation judge compares a function of the original game exe against our C++ rewrite. Classes: FIXED, REAL-MEMORY, REAL-POOL, REAL-RESULT, MODEL-CALL, MODEL-WILD, MODEL-LOCAL, OTHER.\nHints: REAL-* = a real difference in memory/pool/result; MODEL-* = the simulator's model of the exe was wrong (wild pointer, bad call model, local); FIXED = already fixed/equal.\nVerdict: equal\nJudge text: \"1550 exe faults, 16 exe throws (48 times at 69491E, address 4D80C7D0) |branches 10/12 |sides 111111110101\"\nFunction: beginAim\nAnswer with exactly one class name from the list."
+ },
+ {
+  "id": "gate_q1",
+  "kind": "gate",
+  "answer": [
+   "B18g6e",
+   "09:03"
+  ],
+  "prompt": "Status block:\n=== 16/12 09:57 (lane B): B10.18 gate PASS, main updated, install_pkg g6, msl test FAIL ===\n- B10.18 g6 gate (train B18g6e, boot 88f60880) PASS 09:03: plain, lose_frame=3000 (renderer restarted, drew on), Truk, cam BSM03+IJN12, menu (known \"way out wrong\"), idle;\n  7 verdicts K3 706/0 bypass, K2_DEAD_CALL 0, no STOP, renderer \"linked into boot.exe\". Two bugs found on the way and fixed:\n  f964c80a r4session markers were in .rdata (no renderer initialiser ran -> crash at start); d3077376 ring restart cleared g_gone after the new thread had started (hang after device loss).\n- main: g2d fast-forwarded (b8c3c8e03), then profile_fix2 + 93c35e80 (ui hand-over in r4dll.cpp, outside the renderer session) = main 93c35e800. Picker test 29/0, player.py build OK.\n- install_pkg.sh -> install_pkg.py (both layouts, moves only, same-drive rename via out\\_install_backup when the backup is on E:, rollback); test_install_pkg.py 8/8 (same drive + D:).\n\nQuestion: Which train name was used for the B10.18 g6 gate, and what time did it PASS?\nAnswer in one short sentence."
+ },
+ {
+  "id": "gate_q2",
+  "kind": "gate",
+  "answer": [
+   "88f60880"
+  ],
+  "prompt": "Status block:\n=== 16/12 09:57 (lane B): B10.18 gate PASS, main updated, install_pkg g6, msl test FAIL ===\n- B10.18 g6 gate (train B18g6e, boot 88f60880) PASS 09:03: plain, lose_frame=3000 (renderer restarted, drew on), Truk, cam BSM03+IJN12, menu (known \"way out wrong\"), idle;\n  7 verdicts K3 706/0 bypass, K2_DEAD_CALL 0, no STOP, renderer \"linked into boot.exe\". Two bugs found on the way and fixed:\n  f964c80a r4session markers were in .rdata (no renderer initialiser ran -> crash at start); d3077376 ring restart cleared g_gone after the new thread had started (hang after device loss).\n- main: g2d fast-forwarded (b8c3c8e03), then profile_fix2 + 93c35e80 (ui hand-over in r4dll.cpp, outside the renderer session) = main 93c35e800. Picker test 29/0, player.py build OK.\n- install_pkg.sh -> install_pkg.py (both layouts, moves only, same-drive rename via out\\_install_backup when the backup is on E:, rollback); test_install_pkg.py 8/8 (same drive + D:).\n\nQuestion: What was the boot hash of the B10.18 g6 gate train?\nAnswer in one short sentence."
+ },
+ {
+  "id": "gate_q3",
+  "kind": "gate",
+  "answer": [
+   "d3077376"
+  ],
+  "prompt": "Status block:\n=== 16/12 09:57 (lane B): B10.18 gate PASS, main updated, install_pkg g6, msl test FAIL ===\n- B10.18 g6 gate (train B18g6e, boot 88f60880) PASS 09:03: plain, lose_frame=3000 (renderer restarted, drew on), Truk, cam BSM03+IJN12, menu (known \"way out wrong\"), idle;\n  7 verdicts K3 706/0 bypass, K2_DEAD_CALL 0, no STOP, renderer \"linked into boot.exe\". Two bugs found on the way and fixed:\n  f964c80a r4session markers were in .rdata (no renderer initialiser ran -> crash at start); d3077376 ring restart cleared g_gone after the new thread had started (hang after device loss).\n- main: g2d fast-forwarded (b8c3c8e03), then profile_fix2 + 93c35e80 (ui hand-over in r4dll.cpp, outside the renderer session) = main 93c35e800. Picker test 29/0, player.py build OK.\n- install_pkg.sh -> install_pkg.py (both layouts, moves only, same-drive rename via out\\_install_backup when the backup is on E:, rollback); test_install_pkg.py 8/8 (same drive + D:).\n\nQuestion: Which commit fixed the renderer hang after device loss (g_gone cleared after new thread started)?\nAnswer in one short sentence."
+ },
+ {
+  "id": "gate_q4",
+  "kind": "gate",
+  "answer": [
+   "FAIL",
+   "nextType"
+  ],
+  "prompt": "Status block:\n=== 16/12 09:57 (lane B): B10.18 gate PASS, main updated, install_pkg g6, msl test FAIL ===\n- B10.18 g6 gate (train B18g6e, boot 88f60880) PASS 09:03: plain, lose_frame=3000 (renderer restarted, drew on), Truk, cam BSM03+IJN12, menu (known \"way out wrong\"), idle;\n  7 verdicts K3 706/0 bypass, K2_DEAD_CALL 0, no STOP, renderer \"linked into boot.exe\". Two bugs found on the way and fixed:\n  f964c80a r4session markers were in .rdata (no renderer initialiser ran -> crash at start); d3077376 ring restart cleared g_gone after the new thread had started (hang after device loss).\n- main: g2d fast-forwarded (b8c3c8e03), then profile_fix2 + 93c35e80 (ui hand-over in r4dll.cpp, outside the renderer session) = main 93c35e800. Picker test 29/0, player.py build OK.\n- install_pkg.sh -> install_pkg.py (both layouts, moves only, same-drive rename via out\\_install_backup when the backup is on E:, rollback); test_install_pkg.py 8/8 (same drive + D:).\n\nQuestion: What was the result of the msl_groups test B18msl and where did it crash?\nAnswer in one short sentence."
+ },
+ {
+  "id": "gate_q5",
+  "kind": "gate",
+  "answer": [
+   "29/0",
+   "93c35e8"
+  ],
+  "prompt": "Status block:\n=== 16/12 09:57 (lane B): B10.18 gate PASS, main updated, install_pkg g6, msl test FAIL ===\n- B10.18 g6 gate (train B18g6e, boot 88f60880) PASS 09:03: plain, lose_frame=3000 (renderer restarted, drew on), Truk, cam BSM03+IJN12, menu (known \"way out wrong\"), idle;\n  7 verdicts K3 706/0 bypass, K2_DEAD_CALL 0, no STOP, renderer \"linked into boot.exe\". Two bugs found on the way and fixed:\n  f964c80a r4session markers were in .rdata (no renderer initialiser ran -> crash at start); d3077376 ring restart cleared g_gone after the new thread had started (hang after device loss).\n- main: g2d fast-forwarded (b8c3c8e03), then profile_fix2 + 93c35e80 (ui hand-over in r4dll.cpp, outside the renderer session) = main 93c35e800. Picker test 29/0, player.py build OK.\n- install_pkg.sh -> install_pkg.py (both layouts, moves only, same-drive rename via out\\_install_backup when the backup is on E:, rollback); test_install_pkg.py 8/8 (same drive + D:).\n\nQuestion: What was the picker test result and which main commit includes profile_fix2?\nAnswer in one short sentence."
+ },
+ {
+  "id": "bug_1",
+  "kind": "bug",
+  "answer": [
+   "<=",
+   "off-by-one",
+   "out of bounds",
+   "i<n",
+   "i < n"
+  ],
+  "prompt": "There is exactly one bug in this C++ code. Name the bug in at most two sentences.\n```cpp\nint sum_pos(const int* a, int n){ int s=0; for(int i=0;i<=n;i++){ if(a[i]>0) s+=a[i]; } return s; }\n```"
+ },
+ {
+  "id": "bug_2",
+  "kind": "bug",
+  "answer": [
+   "use-after-free",
+   "after delete",
+   "freed",
+   "use after"
+  ],
+  "prompt": "There is exactly one bug in this C++ code. Name the bug in at most two sentences.\n```cpp\nstruct Node{int v; Node* next;};\nvoid drop_all(Node* h){ while(h){ delete h; h = h->next; } }\n```"
+ },
+ {
+  "id": "bug_3",
+  "kind": "bug",
+  "answer": [
+   "signed",
+   "unsigned",
+   "conver",
+   "negative",
+   "wrap"
+  ],
+  "prompt": "There is exactly one bug in this C++ code. Name the bug in at most two sentences.\n```cpp\nbool has_room(unsigned used, unsigned cap, int want){ return used + want <= cap; }\n// called with want = -5 when releasing\n```"
+ }
+]

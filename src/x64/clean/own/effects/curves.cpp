@@ -12,7 +12,7 @@ using CurvePool = Pool<PoolBlock<sizeof(Curve), 128>>;
 CurvePool& pool() { return global<CurvePool>(exe::var::effects::curvePool); }
 
 // the piece that holds the share: the game walks on while the share lies behind a piece's end, without a last one (AFFA70 / AFFAE0);
-// the last piece ends at 100
+// the last piece ends at 100, CurveKeys::readPoints sees to that
 template <class PIECE> const PIECE& pieceAt(const Curve& c, float share) {
     const PIECE* piece = c.piecesAs<PIECE>();
     while (share > piece->to) ++piece;
@@ -122,6 +122,11 @@ void endCurve(Ref<Curve>& curve) {
     pool().give(curve.get());
     curve.address = 0;
 }
+void giveBackCurve(const Ref<Curve>& curve) {
+    if (!curve) return;
+    curve->destroy();
+    pool().give(curve.get());
+}
 
 // ---- points
 void CurveKey::findPiece(const CurveKey& next) {                         // 0xAFB3A0, in the exe's order and roundings
@@ -194,14 +199,23 @@ bool CurveKeys::readPoints(const char* line, bool smooth) {
         return read;
     };
     const int wordsEach = smooth ? 6 : 2;
+    // guard: the exe leaves a bad line here with the points read so far. Its curve then has no piece, or none that ends at 100, and every look at it
+    // walks behind the block. The last value goes on to 100; a first point that is not at 0 gives its value everywhere
+    const auto closed = [this](float value) {
+        if (keys.count == 0) insert({0.0f, value, {}, {1.0f, 0.0f}, CurveKey::kFirst});
+        insert({kWhole, value, {-1.0f, 0.0f}, {}, CurveKey::kLast});
+        return false;
+    };
+    constexpr s32 kMostPieces = 255;                                      // guard: AFBF60 keeps the room of the pieces in a byte and writes behind a smaller block
     for (s32 i = 0; i < count; ++i) {
+        if (i == kMostPieces && count > kMostPieces + 1) return closed(keys[i - 1].value);
         const int at = 2 + i * wordsEach;
         CurveKey key{};                                                   // the piece fields are the game's stack junk; findPiece sets them
         key.time = wordOf(line, at).number();
         key.value = wordOf(line, at + 1).number();
         key.place = i == 0 ? CurveKey::kFirst : i == count - 1 ? CurveKey::kLast : CurveKey::kMiddle;
-        if (key.place == CurveKey::kFirst && key.time != 0.0f) return false;
-        if (key.place == CurveKey::kLast && key.time != kWhole) return false;
+        if (key.place == CurveKey::kFirst && key.time != 0.0f) return closed(key.value);
+        if (key.place == CurveKey::kLast && key.time != kWhole) return closed(keys[i - 1].value);
         key.in = smooth ? direction(at + 2) : CurveKey::Direction{-1.0f, 0.0f};
         key.out = smooth ? direction(at + 4) : CurveKey::Direction{1.0f, 0.0f};
         insert(key);

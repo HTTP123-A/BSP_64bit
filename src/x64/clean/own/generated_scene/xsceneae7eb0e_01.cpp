@@ -1,5 +1,6 @@
 // xsceneae7eb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsceneae7eb0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,6 +8,7 @@ namespace game::xsceneae7eb0e {
 namespace {
 // AE7EB0
 FoliageTypeRecordVector* function_AE7EB0(Object_1* self, FoliageTypeRecordVector* foliageTypeRecordVector, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    ::game::checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* result = exe::function_AE7AE0(arg5, self->foliageTypeRecordVector_8, arg3);
         exe::FoliageTypeRecordVector_EraseAll(result, self->foliageTypeRecordVector_8, self, foliageTypeRecordVector);

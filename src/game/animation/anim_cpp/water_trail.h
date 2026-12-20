@@ -202,7 +202,9 @@ inline void followCourse(WaterTrail* self, const Vec3* position, const Vec3* vel
     }
     const float size = length(velocity), k = size > 0.0f ? 1.0f / size : 0.0f;
     const Vec3 ahead = {k * velocity->x, k * velocity->y, k * velocity->z}, old = self->heading;
-    const float cosine = old.y * ahead.y + old.x * ahead.x + old.z * ahead.z;
+    float cosine = old.y * ahead.y + old.x * ahead.x + old.z * ahead.z;
+    // the exe's x87 sum keeps products too small for a float and rounds at the end, so the zero has the sign of the sum (1 / -0 = -infinity)
+    if (cosine == 0.0f) cosine = static_cast<float>(double(old.y) * ahead.y + double(old.x) * ahead.x + double(old.z) * ahead.z);
     self->turnFactor = 1.0f / cosine;
     self->heading = ahead;
 }

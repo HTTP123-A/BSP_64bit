@@ -66,7 +66,7 @@ struct Flow {
     Game& game() { return *reinterpret_cast<Game*>(this); }
     bool isAlone() { return game().sessionMode == kAlone; }
     bool soundStaysOff() const { return state == kLeaving || (next.count != 0 && next.last() == kLeaving); }
-    void setPaused(bool paused, bool isSilent, bool stopsDialogs);
+    void setPaused(u8 paused, u8 isSilent, bool stopsDialogs);
     void setMenuOpen(u32 isOpen);
     void setMode(s32 mode, bool isForced);
     void setView(float angle, s32 kind);
@@ -92,14 +92,14 @@ void pauseSounds(const char* kind, bool paused) {
 }
 
 // ---- pause
-void Flow::setPaused(bool paused, bool isSilent, bool stopsDialogs) {
+void Flow::setPaused(u8 paused, u8 isSilent, bool stopsDialogs) {
     if (paused && !isAlone() && !mayPauseOnline && hasHud() && !isStarting) return;
     auto* prompt = call<u8*>(exe::fn::mission::promptScreen, 0);
     if (prompt[0x25C]) {                                                  // a question is open: the pause comes or goes with it
         prompt[0x261] = paused;
         return;
     }
-    if (paused != (isPaused != 0)) {
+    if (paused != isPaused) {
         isPaused = paused;
         const bool isQuiet = paused || soundStaysOff();
         pauseSounds("3DEffect", isQuiet);
@@ -112,7 +112,7 @@ void Flow::setPaused(bool paused, bool isSilent, bool stopsDialogs) {
             unknown21F0 = 0;
         } else pauseDialogs(isQuiet);
     }
-    isPausedSilently = isPaused && isSilent;
+    isPausedSilently = isPaused ? isSilent : 0;
 }
 void pauseForWindow(u32 isAway) {                                         // the window of the game lost or got the focus
     const bool paused = (isAway & 0xFF) != 0;

@@ -1,5 +1,6 @@
 // xshared6dd9d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared6dd9d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -31,16 +32,19 @@ void MarkerManager_Destruct(MarkerManager* self) {
     while (self->guiHighlights.field_8 != 0) {
         auto* child_4 = self->guiHighlights.field_4.get();
         auto* child_42 = (*child_4).get();
+        checked::checkIterator(addressOf(child_42) != addressOf(child_4));
         exe::MarkerManager_RemoveGuiHighlight(self, child_42->field_C);
     }
     while (self->recursiveGuiHighlights.field_8 != 0) {
         auto* child_43 = self->recursiveGuiHighlights.field_4.get();
         auto* child_432 = (*child_43).get();
+        checked::checkIterator(addressOf(child_432) != addressOf(child_43));
         exe::MarkerManager_RemoveGuiHighlight(self, child_432->field_C);
     }
     while (self->tintedHighlights.field_8 != 0) {
         auto* child_44 = self->tintedHighlights.field_4.get();
         auto* child_442 = (*child_44).get();
+        checked::checkIterator(addressOf(child_442) != addressOf(child_44));
         exe::MarkerManager_RemoveGuiHighlight(self, child_442->field_C);
     }
     auto* child_45 = self->tintedHighlights.field_4.get();

@@ -1,5 +1,6 @@
 // xmenu648060e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu648060e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -15,6 +16,7 @@ void InGameHudRootScreen_AdvanceAwardTicker(InGameHudRootScreen* self) {
     string2.construct(pointer<char>(kText_fe));
     const s32 characters = string2.characters.address;
     auto* object = &self->field_AC;
+    checked::checkIterator(object->field_4 != 0 && (s32(at<u32>(object, 8) - u32(object->field_4)) >> 4) != 0);
     exe::String_ReplaceSubstrings(object->field_4 + 8, &string2, &string, 0x7fffffff);
     if (characters != 0) {
         const s32 value = string2.length + 1;
@@ -26,9 +28,12 @@ void InGameHudRootScreen_AdvanceAwardTicker(InGameHudRootScreen* self) {
     string2.characters.address = bitsOf(0.0f);
     at<float>(&string2, 8) = 1.0f;
     at<float>(&string2, 12) = 1.0f;
+    checked::checkIterator(object->field_4 != 0 && (s32(at<u32>(object, 8) - u32(object->field_4)) >> 4) != 0);
     exe::GUI_SetStateTexture(self->gui_5C, 0, object->field_4 + 8, &string2);
+    checked::checkIterator(object->field_4 != 0 && (s32(at<u32>(object, 8) - u32(object->field_4)) >> 4) != 0);
     exe::GuiText_SetLocalisedSource(self->guiText_60, 0, object->field_4, 1);
     const s32 value_4 = object->field_4;
+    checked::checkIteratorRange(value_4, at<u32>(object, 8));
     exe::STL_Vector_Erase(object, &string2, object, value_4);
     callVirtual(self->gui_5C.get(), 19, {1.0f});
     auto* orCreate = exe::GuiTimedEntry_GetOrCreate(self->gui_5C, 0, 0);

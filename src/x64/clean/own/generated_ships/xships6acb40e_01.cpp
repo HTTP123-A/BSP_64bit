@@ -1,5 +1,6 @@
 // xships6acb40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships6acb40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,12 +16,15 @@ void LandingPoint_Destruct(LandingPoint* self, s32 extra) {
     auto* object = &self->field_1FC;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIterator(child_0 != object->field_4.get());
         const s32 value_8 = child_0->field_8;
         if (value_8 != 0) {
             exe::free(value_8);
             child_0->field_8 = 0;
         }
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
     auto* child_42 = object->field_4.get();

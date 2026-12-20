@@ -1,5 +1,6 @@
 // xmenuab3cb0y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuab3cb0y_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -120,6 +121,7 @@ s32 GUIStatefulImage_RebuildStateGeometry(GuiIcon* self, s32 arg1) {
     }
     else {
         const s32 value6 = s16(self->currentState);
+        checked::checkIndexShift<6>(advance(self, 0xF0), value6);
         Object_10* object = pointer<Object_10>(value6 * 64 + self->firstPair);
         exe::Material_SetTextureSlot(material, 0, object->field_0);
         self->size = object->field_34;
@@ -141,6 +143,7 @@ s32 GUIStatefulImage_RebuildStateGeometry(GuiIcon* self, s32 arg1) {
         }
         else {
             const s32 value7 = s16(self->currentState);
+            checked::checkIndexShift<6>(advance(self, 0xF0), value7);
             Object_11* object2 = pointer<Object_11>(value7 * 64 + self->firstPair);
             auto* object3 = as<Object_12>(advance(object2, 52));
             self->pivot = object2->field_2C;

@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h879ad0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -17,9 +18,9 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
     for (;;) {
         auto* child_64 = self->field_64.get();
         void* p = &self->field_60;
-        if (!child_0 || child_0 != p) child_0 = local.field_0.get();
+        ::game::checked::checkIteratorOwner(addressOf(child_0), addressOf(p));
         if (child_02 == child_64) break;
-        if (!child_0) child_0 = local.field_0.get();
+        ::game::checked::checkIteratorNode(addressOf(child_0), addressOf(child_02));
         const s32 value_C = child_02->field_C;
         characterString.field_18 = 15u;
         characterString.field_14 = 0;
@@ -46,18 +47,19 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
         matrix.field_34 = 0.0f;
         matrix.field_38 = 0.0f;
         matrix.one = 1.0f;
-        auto* child_48 = namedPointGroup->field_48.get();
+        ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
         auto* child_482 = namedPointGroup->field_48.get();
         const float x_4 = child_482->field_4;
         const float x_8 = child_482->field_8;
         matrix.place = child_482->field_0;
         matrix.field_34 = x_4;
         matrix.field_38 = x_8;
-        auto* child_483 = namedPointGroup->field_48.get();
+        ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
         auto* child_484 = namedPointGroup->field_48.get();
         characterString.field_58 = child_484->field_0;
         characterString.field_5C = child_484->field_4;
         characterString.field_60 = child_484->field_8;
+        ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 2);
         auto* child_485 = namedPointGroup->field_48.get();
         auto* p2 = &child_485->field_18;
         local.field_8 = child_485->field_18.x;
@@ -69,24 +71,26 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
         matrix.forward = characterString.field_34;
         matrix.field_24 = characterString.field_38;
         matrix.field_28 = characterString.field_3C;
-        auto* child_486 = namedPointGroup->field_48.get();
+        ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
         auto* child_487 = namedPointGroup->field_48.get();
         characterString.field_64 = child_487->field_0;
         characterString.field_68 = child_487->field_4;
         characterString.field_6C = child_487->field_8;
+        ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 1);
         auto* child_488 = namedPointGroup->field_48.get();
         auto* p3 = &child_488->field_C;
         characterString.field_4C = child_488->field_C.x;
         characterString.field_50 = p3->y;
-        auto* child_489 = namedPointGroup->field_48.get();
         characterString.field_54 = p3->z;
         characterString.field_70 = characterString.field_4C - characterString.field_64;
         characterString.field_74 = characterString.field_50 - characterString.field_68;
         characterString.field_78 = characterString.field_54 - characterString.field_6C;
+        ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
         auto* child_4810 = namedPointGroup->field_48.get();
         characterString.field_40 = child_4810->field_0;
         characterString.field_44 = child_4810->field_4;
         characterString.field_48 = child_4810->field_8;
+        ::game::checked::checkIndex<12>(advance(namedPointGroup, 0x44), 2);
         auto* child_4811 = namedPointGroup->field_48.get();
         auto* p4 = &child_4811->field_18;
         characterString.field_1C = child_4811->field_18.x;
@@ -108,6 +112,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
         matrix.field_14 = local.field_18;
         matrix.field_18 = local.field_1C;
         exe::Matrix_OrthonormalizeBasisRows(&matrix);
+        ::game::checked::checkIterator(addressOf(child_02) != at<u32>(local.field_0.address, 4));
         child_02->field_10 = matrix.row;
         child_02->field_14 = matrix.field_4;
         child_02->field_18 = matrix.field_8;
@@ -130,6 +135,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
     }
     auto* gameResource_50 = self->gameResource_50.get();
     const s32 value_68 = gameResource_50->field_68;
+    ::game::checked::checkIteratorRange(value_68, gameResource_50->field_6C);
     local.field_C = value_68;
     bool leave{};
     bool leave2{};
@@ -138,8 +144,11 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
     for (;;) {
         auto* gameResource_502 = self->gameResource_50.get();
         const s32 value_6C = gameResource_502->field_6C;
+        ::game::checked::checkIteratorRange(gameResource_502->field_68, value_6C);
+        ::game::checked::checkIterator(addressOf(gameResource_50) == addressOf(gameResource_502));
         const s32 value_C2 = local.field_C;
         if (value_C2 == value_6C) break;
+        ::game::checked::checkIterator(u32(value_C2) < u32(gameResource_50->field_6C));
         PointGroup* pointGroup = pointer<PointGroup>(at<s32>(pointer<u8>(local.field_C), 0));
         exe::PointGroup_CopyCategoryString(pointGroup, &characterString);
         if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
@@ -179,7 +188,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
             if (!leave) exe::free(at<s32>(&characterString, 4));
             auto* firstEffectRow = exe::DamageableClass_FindFirstEffectRow(self, value, pointGroup->field_24);
             if (firstEffectRow) {
-                auto* child_4812 = pointGroup->field_48.get();
+                ::game::checked::checkIndex<12>(advance(pointGroup, 0x44), 0);
                 auto* child_4813 = pointGroup->field_48.get();
                 const float y = child_4813->y;
                 const float z = child_4813->z;
@@ -188,6 +197,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
                 firstEffectRow->field_14 = z;
             }
         }
+        ::game::checked::checkIterator(u32(local.field_C) < u32(gameResource_50->field_6C));
         local.field_C += 4;
     }
     s32 value3 = 1;
@@ -203,7 +213,7 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
         characterString2.field_14 = 0;
         characterString2.field_4 = 0;
         if (!namedPointGroup2) break;
-        auto* child_4814 = namedPointGroup2->field_48.get();
+        ::game::checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 0);
         auto* child_4815 = namedPointGroup2->field_48.get();
         const s32 buf54 = self->buf54;
         const s32 value_4 = self->str3cData.field_4;
@@ -232,10 +242,10 @@ void DamageableClass_BindModelPoints(DamageableClass* self) {
         if (pointsCapacitySign == 0) break;
         const u32 value7 = (self->pointsBuf - pointsCapacitySign) / 48;
         if (value5 >= value7) break;
-        const s32 pointsCapacitySign2 = self->pointsCapacitySign;
-        const s32 pointsCapacitySign3 = self->pointsCapacitySign;
-        Object_15* object2 = pointer<Object_15>(self->pointsCapacitySign + value6);
-        Vec3* p7 = pointer<Vec3>(self->pointsCapacitySign + value6 + 24);
+        ::game::checked::checkIndex<48>(advance(self, 0x18), value5);
+        Object_15* object2 = pointer<Object_15>(u32(self->pointsCapacitySign) + u32(value6));
+        ::game::checked::checkIndex<48>(advance(self, 0x18), value5);
+        Vec3* p7 = pointer<Vec3>(u32(self->pointsCapacitySign) + u32(value6) + 24);
         p7->x = object2->field_C;
         ++value5;
         value6 += 48;

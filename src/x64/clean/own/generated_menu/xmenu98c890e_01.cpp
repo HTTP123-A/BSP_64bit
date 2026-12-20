@@ -1,5 +1,6 @@
 // xmenu98c890e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu98c890e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -219,7 +220,8 @@ Object_2* HardwareInfo_BuildDefaultOptionsText(HardwareInfo* self) {
             if (child_14 && self->field_18 - s32(addressOf(child_14)) >> 2 != 0) {
                 const s32 value11 = self->field_18 - s32(addressOf(child_14)) >> 2;
                 const s32 value12 = value11 - 1;
-                exe::sprintf(&local, kText_Antialias_i, self->field_14.get()[value12]);
+                checked::checkIndex<4>(advance(self, 16), value12);
+                exe::sprintf(&local, kText_Antialias_i, at<s32>(self->field_14.get(), s32(u32(value12) * 4)));
                 object18 = &local;
                 break;
             }

@@ -1,5 +1,6 @@
 // xships93b460e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships93b460e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -18,6 +19,7 @@ Object_1* function_93B4F0(Object_2* self, Object_1* object, u32 arg2, Object_3* 
 
 // 93B5C0
 Object_1* function_93B5C0(Object_2* self, Object_1* object, Object_2* object2, Object_1* object3, Object_2* object4, Object_1* object5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object4));
     if (object3 != object5) {
         auto* result = exe::function_93B1C0(object5, self->field_8, object3);
         exe::function_93B300(result, self->field_8, self, object);
@@ -99,10 +101,13 @@ void function_93BA80(Object_2* self, u32 arg1, s32 arg2, s32 arg3, char* to, s32
         if (child_4) {
             auto* child_8 = self->field_8.get();
             if (arg1 < u32(s32(addressOf(child_8) - addressOf(child_4)) >> 4)) {
+                checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
                 auto* child_42 = self->field_4.get();
-                auto* object = advance(child_42, s32(arg1) * 16);
+                checked::checkIteratorRange(addressOf(child_42), at<u32>(self, 8));
+                auto* object = advance(child_42, s32(arg1 * 16));
                 Object_1 local{};
                 local.field_4.address = addressOf(child_42);
+                checked::checkIteratorPoint(self, addressOf(object));
                 exe::function_93B5C0(self, &local, self, object, self, child_8);
             }
         }
@@ -110,6 +115,7 @@ void function_93BA80(Object_2* self, u32 arg1, s32 arg2, s32 arg3, char* to, s32
     else {
         const s32 value2 = !child_4 ? 0 : s32(self->field_8.address - addressOf(child_4)) >> 4;
         auto* child_82 = self->field_8.get();
+        checked::checkIteratorRange(addressOf(child_4), addressOf(child_82));
         exe::insert_n_named_row(self, self, child_82, s32(arg1) - value2, &local2);
     }
     local2.field_4.destroy();

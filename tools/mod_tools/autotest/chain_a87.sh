@@ -1,0 +1,1 @@
+cd "/c/BSP/Battlestation Pacifics/MOD/tools/autotest"; timeout 7100 bash -c 'until grep -qE "A85S_S2 .*(CLEAN|BLACK)|Traceback" a85s.out.txt a85s.err.txt 2>/dev/null; do sleep 5; done'; powershell -NoProfile -ExecutionPolicy Bypass -File lanes/r_a87.ps1; date; tail -n 14 a85s.out.txt | cut -c1-260; grep -v "entry|" ../../analysis/campaign_matrix/a85s_s2/flight.txt | cut -c1-160

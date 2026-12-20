@@ -206,7 +206,8 @@ void EmitterKind::construct(const String& newName, SystemKind* owner, EmitterKin
 }
 void EmitterKind::destroy() {
     table = exe::vtable::EffectsEmitter;
-    endCurves(this, kEmitterCurves);
+    // DIFFS1219: as AFA100: +24 +28 +2C, then Lifetime +20, then +30 +34 +38, each cleared (the pool's free list keeps this order)
+    for (Ref<Curve>* c : {&particleRate, &emitterRate, &speed, &life, &verticalSpeed, &inheritedSpeed, &wind}) endCurve(*c);
     for (s32 i = 0; i < emitterCount; ++i) letGo(emitters[i].get());
     for (s32 i = 0; i < particleCount; ++i) letGo(particles[i].get());
     name.destroy();
@@ -272,9 +273,9 @@ void EmitterKind::readBlock(TextFile& file, void* kind, bool (*readOwn)(void*, c
 // ---- the three ways to set particles free
 namespace {
 template <class KIND> struct Description;
-template <> struct Description<ConeKind> { static constexpr u32 table() { return exe::vtable::EffectsCone; } static constexpr const auto& kCurves = kConeCurves; };
-template <> struct Description<SphereKind> { static constexpr u32 table() { return exe::vtable::EffectsSphere; } static constexpr const auto& kCurves = kSphereCurves; };
-template <> struct Description<AreaKind> { static constexpr u32 table() { return exe::vtable::EffectsArea; } static constexpr const auto& kCurves = kAreaCurves; };
+template <> struct Description<ConeKind> { static constexpr u32 table() { return exe::vtable::EffectsCone; } static constexpr const auto& kCurves = kConeCurves; static constexpr u32 kCleared = 0x1F; };
+template <> struct Description<SphereKind> { static constexpr u32 table() { return exe::vtable::EffectsSphere; } static constexpr const auto& kCurves = kSphereCurves; static constexpr u32 kCleared = 0; };          // B02C40: none cleared
+template <> struct Description<AreaKind> { static constexpr u32 table() { return exe::vtable::EffectsArea; } static constexpr const auto& kCurves = kAreaCurves; static constexpr u32 kCleared = 0xC; };          // B01D60: +88, +8C cleared
 
 template <class KIND> KIND* constructKind(KIND* kind, const String* name, SystemKind* system, EmitterKind* parent, u8 flag) {
     kind->construct(*name, system, parent, flag);
@@ -282,9 +283,15 @@ template <class KIND> KIND* constructKind(KIND* kind, const String* name, System
     for (const CurveName<KIND>& c : Description<KIND>::kCurves) (kind->*c.place).address = 0;
     return kind;
 }
+// DIFFS1219: the curves go back in the order of the fields; kCleared = those whose field the exe clears after (bit = place in kCurves), the others keep their word
 template <class KIND> void destroyKind(KIND* kind) {
     kind->table = Description<KIND>::table();
-    endCurves(kind, Description<KIND>::kCurves);
+    u32 bit = 1;
+    for (const CurveName<KIND>& c : Description<KIND>::kCurves) {
+        if (Description<KIND>::kCleared & bit) endCurve(kind->*c.place);
+        else giveBackCurve(kind->*c.place);
+        bit <<= 1;
+    }
     kind->destroy();
 }
 template <class KIND> bool readOwnCurve(void* kind, const char* name, CurveKeys& keys, float spread) {

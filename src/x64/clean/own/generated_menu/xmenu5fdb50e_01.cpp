@@ -1,5 +1,6 @@
 // xmenu5fdb50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5fdb50e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -159,7 +160,10 @@ void function_5FE8B0(RenderAliasList* self, String* key) {
     auto* child_0 = child_4->field_0.get();
     auto* renderAliasList_0 = self;
     u32 local[2]{};
-    while (child_0 != child_4) {
+    for (;;) {
+        checked::checkIteratorOwner(addressOf(renderAliasList_0), addressOf(self));
+        if (child_0 == child_4) break;
+        checked::checkIteratorNode(addressOf(renderAliasList_0), addressOf(child_0));
         const s32 value_8 = child_0->field_8;
         if (value_8 == length2) {
             s32 stricmp{};
@@ -179,6 +183,7 @@ void function_5FE8B0(RenderAliasList* self, String* key) {
                 continue;
             }
         }
+        checked::checkIterator(u32(addressOf(child_0)) != at<u32>(renderAliasList_0, 4));
         child_0 = child_0->field_0.get();
     }
     auto* characters = string.characters.get();
@@ -394,6 +399,7 @@ void* function_5FF5D0(Object_22* self, s32* key) {
         child_4 = result->field_4.get();
         idNamePair.field_4.destroy();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -406,6 +412,7 @@ Object_17* function_5FF6F0(Length_error_std* self, Object_17* object, Length_err
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_21 local{};
     String* child_8{};
@@ -418,6 +425,7 @@ Object_17* function_5FF6F0(Length_error_std* self, Object_17* object, Length_err
     }
     else {
         auto* child_42 = self->field_4.get();
+        checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             if (exe::NativeString_LessCaseInsensitive(&self->field_4->field_8->field_C, child_8)) {

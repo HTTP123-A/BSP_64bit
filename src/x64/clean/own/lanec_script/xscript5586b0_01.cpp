@@ -1,5 +1,6 @@
 // xscript5586b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript5586b0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -19,6 +20,7 @@ String* STL_StringSensitivityPair_Construct(String* self, String* string, Object
 // 55A9A0
 s32 STL_Tree_MapIndex_StringSensitivity_N2C(Object_5* self, s32 arg1) {
     s32 n2C = exe::STL_Tree_Lbound_StringSensitivity_N2C(self, arg1);
+    checked::checkIterator(addressOf(self) != 0);
     u32 local[2]{};
     Object_6 local2{};
     Object_7 local3{};
@@ -43,6 +45,7 @@ s32 STL_Tree_MapIndex_StringSensitivity_N2C(Object_5* self, s32 arg1) {
         const s32 value_8 = local2.field_8;
         if (value_8 != 0) exe::free(value_8);
     }
+    checked::checkIteratorNode(addressOf(self), n2C);
     return n2C + 20;
 }
 
@@ -244,6 +247,7 @@ void STL_CheckedInputDescriptorVector_Resize(Object_21* self, u32 arg1, s32 arg2
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::STL_CheckedInputDescriptorVector_InsertCount(self, self, value_8, s32(arg1) - value3, &local);
         return;
     }
@@ -251,9 +255,12 @@ void STL_CheckedInputDescriptorVector_Resize(Object_21* self, u32 arg1, s32 arg2
         const s32 value_82 = self->field_8;
         const u32 value5 = (value_82 - value_4) / 20;
         if (arg1 < value5) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
-            const s32 value6 = value_42 + s32(arg1 * 20);
+            checked::checkIteratorRange(value_42, self->field_8);
+            const s32 value6 = s32(u32(value_42) + arg1 * 20);
             local.field_4 = value_42;
+            checked::checkIteratorPoint(self, value6);
             exe::function_69E750(self, &local, self, value6, self, value_82);
         }
     }
@@ -262,6 +269,7 @@ void STL_CheckedInputDescriptorVector_Resize(Object_21* self, u32 arg1, s32 arg2
 // 6A1E70
 s32 STL_Tree_MapIndex_StrKeyCI_N2C(Object_23* self, s32 arg1) {
     s32 n2C = exe::STL_Tree_Lbound_StrKeyCI_N2C(self, arg1);
+    checked::checkIterator(addressOf(self) != 0);
     u32 local[2]{};
     Object_24 local2{};
     struct { String part; u8 rest[20]; } string_{};
@@ -277,6 +285,7 @@ s32 STL_Tree_MapIndex_StrKeyCI_N2C(Object_23* self, s32 arg1) {
         n2C = n2C2->field_4;
         string.destroy();
     }
+    checked::checkIteratorNode(addressOf(self), n2C);
     return n2C + 20;
 }
 
@@ -308,6 +317,7 @@ void* STL_Tree_MapIndex_IntKey_N1C(Object_26* self, s32* to) {
         child_4 = n1C->field_4.get();
         local3.field_4.destroy();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -381,6 +391,7 @@ s32 STL_TagDispatch(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 
 // 6A5BF0
 Object_36* STL_CheckedStringVectorVector_EraseRange(Object_35* self, Object_36* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 copyStringVectors = exe::STL_CopyStringVectors(arg5, self->field_8, arg3);
         exe::STL_StringVectorRange_Destroy(copyStringVectors, self->field_8, self, object);
@@ -459,7 +470,9 @@ void STL_CheckedStringVectorVector_InsertCount(Object_37* self, u32, s32 arg2, u
 // 6A6310
 void STL_CheckedStringVectorVector_Clear(Object_39* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::STL_CheckedStringVectorVector_EraseRange(self, local, self, value_4, self, value_8);
 }
@@ -473,10 +486,13 @@ void STL_CheckedStringVectorVector_Resize(Object_40* self, u32 arg1, s32 arg2, s
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (arg1 < u32(value_8 - value_4 >> 4)) {
+                checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
-                const s32 value2 = s32(arg1 * 16) + value_42;
+                checked::checkIteratorRange(value_42, self->field_8);
+                const s32 value2 = s32(arg1 * 16 + u32(value_42));
                 Object_41 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, value2);
                 exe::STL_CheckedStringVectorVector_EraseRange(self, &local, self, value2, self, value_8);
             }
         }
@@ -484,6 +500,7 @@ void STL_CheckedStringVectorVector_Resize(Object_40* self, u32 arg1, s32 arg2, s
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(value_4, value_82);
         exe::STL_CheckedStringVectorVector_InsertCount(self, self, value_82, s32(arg1) - value3, &local2);
     }
     const s32 value_43 = local2.field_4;

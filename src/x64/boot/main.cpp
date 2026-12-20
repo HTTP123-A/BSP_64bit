@@ -7,6 +7,7 @@ namespace x32 { void host_stacks_report(); }
 #define NOMINMAX
 #include <windows.h>
 #include "../clean/lowstack.h"
+#include "../clean/own/shared/handles.h"
 #include <cstdio>
 #include <share.h>
 namespace x32 { void load_image(const char* path); void bind_imports(); int patches_gate(bool); void patches_args(const char*); void boot_hooks(); void boot_stop(u32); void test_after(); void replace_install(); void boot_report(const char* why); void engine_log(); int start_high(const char*& why); const std::string& home(); bool launcher_wanted(); int launcher_main(); void test_load(const std::string& here, const std::string& paths); extern std::string g_args; extern void (*g_exit)(u32); extern __declspec(thread) u32 g_fs; }
@@ -24,6 +25,8 @@ int main(int argc, char** argv) {
     const std::string here = home(), file = argc > 1 ? argv[1] : here + "boot\\paths.txt"; std::string v[7]; const char* const key[7] = {"exe=",   /* exe= is ignored: the image is inside boot.exe */ "base=", "overlay=", "args=", "stop=", "strict=", "limit="};   // stop=VA: end the run when the guest enters this function
     const char* why; if (const int r = start_high(why); r != -1) return r;   // launcher.cpp: once more, with the memory of the host above 4 GB
     glog("boot"); if (why) glog("boot: the host stays below 4 GB, %s failed", why);
+    game::ownerSink() = [](const char* text, bool fatal) { if (fatal) gstop(nullptr, "%s", text); glog("%s", text); };
+    game::ownerHeapStart();                        // own/shared/handles.h: owner memory is at or above 4 GB or the program stops here; logs "native64: owner heap at 0x..." once (tools/checks/owner_high.py log)
     if (FILE* f = _fsopen(file.c_str(), "r", 0x40)) { char l[600]; while (fgets(l, sizeof l, f)) for (int k = 0; k < 7; ++k) if (!strncmp(l, key[k], strlen(key[k]))) { v[k] = l + strlen(key[k]); while (!v[k].empty() && (u8)v[k].back() <= ' ') v[k].pop_back(); } fclose(f); }
     if (!v[0].empty()) glog("boot: exe=%s in %s is ignored, the image is inside boot.exe", v[0].c_str(), file.c_str());
     for (int k = 1; k < 3; ++k) { auto& s = v[k]; if (s.empty()) gstop(nullptr, "%s: base=, overlay= needed", file.c_str()); if (s[1] != ':') s = here + s; }

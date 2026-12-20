@@ -9,13 +9,41 @@
 #   env    CAPFILE=flight captures (cut per chunk by capsplit.py), SWITCHES=replace.ini of the build (the judge keeps the body the game runs), GUARD=0 (no guarded heap), GIANT=N (default 0x8000000: a case where the exe asks the heap for a block of N bytes or more is dropped, counted '|giant', 18.12 heapfree: such a made-up size cannot exist in the game and the exe's malloc fails there while the judge's hook hands the C++ a block), N=cases a row (80), T=timeout a row (300 s)
 # Every host gets one bundle (judge, orabatch.py, the exe, dict, cases, recipes, zdata, the switches) by rsync from big; nothing else is touched there.
 cd ~/bsp_ci/agents/faultsim || exit 2
-TAG=$1; JUDGE=$(readlink -f $2); LIST=$(readlink -f $3); HOSTS=${4:-big:14,pctest:6,a40:24}; shift 3; [ $# -gt 0 ] && [ "$1" != "--" ] && shift; [ "$1" = "--" ] && shift; MORE="$*"
+TAG=$1; JUDGE=$(readlink -f "$2"); LIST=$(readlink -f "$3"); HOSTS=big:14,pctest:6,a40:24; shift 3
+if [ $# -gt 0 ] && [ "$1" != "--" ]; then HOSTS=$1; shift; fi
+[ "$1" = "--" ] && shift
+MORE=; if [ $# -gt 0 ]; then printf -v MORE ' %q' "$@"; fi
+die() { echo "shard: $*" >&2; exit 2; }
+EXTRA=; inputs=()
+for key in "${!ORA_@}"; do
+  case $key in
+    ORA_PRESET|ORA_TWIN|ORA_CASE_SHOW|ORA_CALLMATCH|ORA_FAST|ORA_GIANT|ORA_GUARD|ORA_TRAP_HOST|ORA_EDGE|ORA_CMP_EDGE|ORA_ABS_EPS|ORA_BUDGET|ORA_ALARM_MS)
+      printf -v value '%q' "${!key}"; EXTRA+=" $key=$value";;
+    ORA_MOVED|ORA_ONLY|ORA_SWITCHES|ORA_EXE|ORA_CASES)
+      [ -f "${!key}" ] || die "$key: missing file ${!key}"
+      inputs+=("$key"); EXTRA+=" $key=\$PWD/$key";;
+    ORA_CAPTURE) [ -n "$ORA_CAPTURE" ] && [ -z "$CAPFILE" ] || die "ORA_CAPTURE needs files and no CAPFILE";;
+    *) die "unsupported $key";;
+  esac
+done
 [ -x "$JUDGE" ] && [ -f "$LIST" ] || { echo "shard: no judge $JUDGE or list $LIST"; exit 2; }
 file "$JUDGE" | grep -q "statically linked" || { echo "shard: $JUDGE is not linked -static (pctest / a40 have glibc 2.35)"; exit 2; }
 O=out/$TAG; rm -rf $O; mkdir -p $O/b; t0=$(date +%s)
 B=$O/b; cp -lL "$JUDGE" $B/judge 2>/dev/null || cp -L "$JUDGE" $B/judge; cp -lL orabatch.py dict.txt bsp_hybrid.exe cases.txt recipes.txt $B/ 2>/dev/null || cp -L orabatch.py dict.txt bsp_hybrid.exe cases.txt recipes.txt $B/; cp -rL zdata $B/; [ -n "$SWITCHES" ] && cp -L "$SWITCHES" $B/sw.ini   # 16.12 agent 4: hard links on big; laneAC 19:55: these two copies stood behind the comment
+[ -f "$(dirname "$JUDGE")/moved_all.tsv" ] && cp -L "$(dirname "$JUDGE")/moved_all.tsv" $B/zdata/moved_fields.tsv   # misc1219b: moved_fields.tsv + init_fields.tsv of the tree (build_judge.sh), the judge reads FS_DATA/moved_fields.tsv
 [ -f "$(dirname "$JUDGE")/results.txt" ] && cp -L "$(dirname "$JUDGE")/results.txt" $B/results.txt   # return registers claimed by the C++ (judge/claims.py, 16.12 agent 4): the judge reads $JUDGE/results.txt
-CAPS=; if [ -n "$ORA_CAPTURE" ]; then mkdir -p $B/caps; k=0; for c in ${ORA_CAPTURE//,/ }; do cp -L $c $B/caps/c$k.bin; CAPS="$CAPS,\$PWD/caps/c$k.bin"; k=$((k+1)); done; CAPS=${CAPS#,}; fi   # flight captures go along
+for key in "${inputs[@]}"; do cp -L -- "${!key}" "$B/$key" || die "cannot copy $key"; done
+CAPS=
+if [ -n "$ORA_CAPTURE" ]; then
+  mkdir -p "$B/caps"; k=0
+  [[ $ORA_CAPTURE != *$'\n'* && $ORA_CAPTURE != *, ]] || die "invalid ORA_CAPTURE"
+  IFS=, read -ra captures <<< "$ORA_CAPTURE"
+  for c in "${captures[@]}"; do
+    cp -L -- "$c" "$B/caps/c$k.bin" || die "cannot copy ORA_CAPTURE: $c"
+    CAPS="$CAPS,\$PWD/caps/c$k.bin"; k=$((k+1))
+  done
+  CAPS=${CAPS#,}
+fi
 dir_of() { case $1 in big) echo $HOME/bsp_ci/agents/faultsim/$O/run_big;; pctest) echo bsp_ci/agents/faultsim_shard/$TAG;; a40) echo bsp_farm/bspfs/$TAG;; esac; }
 ssh_of() { case $1 in pctest) echo pctest;; a40) echo eac_a40;; esac; }
 # threads now: a40 by its load
@@ -49,7 +77,7 @@ run_one() { h=$1; c=${CAP[$h]}; d=$(dir_of $h); s=$(ssh_of $h); a=$(date +%s); n
     fi
     [ ${#QS[@]} = 0 ] && break
     k=$(basename ${QS[0]})m${#QS[@]}; M=$O/m_$k.lst; cat ${QS[@]} > $M; MC=; for q in ${QS[@]}; do [ -f $q.cap ] && MC="$MC $q.cap"; done; [ -n "$MC" ] && cat $MC > $O/m_$k.cap
-    cmd="cd $d && rm -f res.tsv res.fs times.tsv && cp part_$k.lst part.lst && env $ENVS nice -n 19 python3 orabatch.py --list part.lst -j $c --timeout ${T:-300} --n ${N:-80} --tol 1e-5 --out res.tsv $MORE > run.log 2>&1"
+    cmd="cd $d && rm -f res.tsv res.fs times.tsv && cp part_$k.lst part.lst && env $ENVS $EXTRA nice -n 19 python3 orabatch.py --list part.lst -j $c --timeout ${T:-300} --n ${N:-80} --tol 1e-5 --out res.tsv $MORE > run.log 2>&1"
     CE=; [ -n "$MC" ] && CE="ORA_CAPTURE=\$PWD/part_$k.cap"; cmd=${cmd/env /env $CE }
     if [ $h = big ]; then cp $M $d/part_$k.lst && { [ -n "$MC" ] && cp $O/m_$k.cap $d/part_$k.cap; true; } && bash -c "$cmd"; cp $d/res.tsv $O/r_$k.tsv 2>/dev/null; cp $d/res.fs $O/r_$k.fs 2>/dev/null; cp $d/times.tsv $O/r_$k.times 2>/dev/null
     else rsync -a $M $s:$d/part_$k.lst && { [ -n "$MC" ] && rsync -a $O/m_$k.cap $s:$d/part_$k.cap; true; } && ssh $s "$cmd"; rsync -a $s:$d/res.tsv $O/r_$k.tsv 2>/dev/null; rsync -a $s:$d/res.fs $O/r_$k.fs 2>/dev/null; rsync -a $s:$d/times.tsv $O/r_$k.times 2>/dev/null; fi

@@ -1,5 +1,6 @@
 // xmenuab3c10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuab3c10e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -106,6 +107,8 @@ void function_AB4AF0(GuiRecord40* guiRecord40, GuiRecord40* guiRecord402, Object
 // AB4CE0
 void GuiAnimIcon_VisitChildPaths(GuiIcon* self, String* string) {
     auto* firstPair = self->firstPair.get();
+    auto* states = advance(self, 0xF0);
+    checked::checkIteratorRange(addressOf(firstPair), at<u32>(states, 8));
     s32 value = 0;
     String string2{};
     String string3{};
@@ -120,10 +123,14 @@ void GuiAnimIcon_VisitChildPaths(GuiIcon* self, String* string) {
     String string12{};
     for (;;) {
         auto* child_F8 = self->field_F8.get();
+        checked::checkIteratorRange(at<u32>(states, 4), addressOf(child_F8));
+        checked::checkIteratorOwner(addressOf(states), addressOf(states));
         if (firstPair == child_F8) {
             exe::GuiWidget_VisitChildPaths(self, string);
             return;
         }
+        checked::checkIterator(addressOf(states) != 0);
+        checked::checkIterator(addressOf(firstPair) < at<u32>(states, 8));
         string4.construct(pointer<char>(game::exe::var::rdata::rdata_CE584C));
         string3.construct(pointer<char>(game::exe::var::rdata::rdata_CE5850));
         string2.construct(pointer<char>(game::exe::var::rdata::rdata_CF00B0));
@@ -146,6 +153,7 @@ void GuiAnimIcon_VisitChildPaths(GuiIcon* self, String* string) {
         string3.destroy();
         string4.destroy();
         string12.destroy();
+        checked::checkIterator(addressOf(firstPair) < at<u32>(states, 8));
         firstPair = advance(firstPair, 64);
         ++value;
     }

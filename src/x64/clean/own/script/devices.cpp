@@ -21,9 +21,10 @@ template <class Work> void untilFound(Unit* unit, Work isFound) {
     }
 }
 template <Kind kind> void listParts(Call& call) {
+    Unit* const unit = call.object(0);                                       // the exe reads the argument (888AA0) and frees its reference before it pushes the table (B67930)
     lua_cpp::LuaTable table(call);
     int32_t next = 1;
-    untilFound(call.object(0), [&](Unit* part) {
+    untilFound(unit, [&](Unit* part) {
         if (!part->is(kind)) return false;
         LuaValue self;
         table.set(next++, selfTable(part, &self));
@@ -107,11 +108,15 @@ void getSquadTorpedoes(Call& call) {
     const UnitList& torpedoes = world()->lists[kTorpedoList];
     int32_t next = 1;
     const UnitNode* node = torpedoes.first.get();
-    for (int32_t left = torpedoes.count; left > 0 && node != nullptr && squadron != nullptr; --left, node = node->next.get()) {
+    // DIFFS1219: as 8BF11F..8BF1CD: the squadron is first read after the torpedo test (8BF14F), the planes by an INDEX loop over planeCount
+    // where a place past the five reads as 0 (8BF170 `cmp eax,4; ja`), so a null launcher matches there; null node / squadron = where the exe faults.
+    for (int32_t left = torpedoes.count; left > 0 && node != nullptr; --left, node = node->next.get()) {
         Torpedo* const torpedo = static_cast<Torpedo*>(node->unit.get());
         if (torpedo->isRemoved != 0 || !(runsInWater(torpedo) || all)) continue;
-        for (const Ref<Plane>& plane : *squadron) {
-            if (plane.get() != torpedo->launcher.get()) continue;
+        if (squadron == nullptr) break;
+        const int32_t planes = squadron->planeCount;
+        for (int32_t i = 0; i < planes; ++i) {
+            if ((static_cast<uint32_t>(i) <= 4 ? squadron->planes[i].get() : nullptr) != torpedo->launcher.get()) continue;
             LuaValue self;
             table.set(next++, selfTable(torpedo, &self));
             break;
@@ -158,14 +163,25 @@ void removeTrigger(Call& call) {
     call.push(unit != nullptr && fireTriggers(triggersOf(unit), Text(call, 1)));
 }
 // AddProximityTrigger(unit, function or nil, name, unit or place, metres). ? first text
+// DIFFS1219: in the order of 8C9813..8C9969: place, metres, the trigger; then the function text as 8C9350 reads it (nil: no text at all; else a text, a copy
+// of it, the copy into the result, copy and text given back); then the name; the unit is read LAST (8C993A) and not tested (the exe faults on null);
+// the name goes back to the pool before the function text, both after addTrigger
 void addProximityTrigger(Call& call) {
-    Unit* const unit = call.object(0);
-    if (unit == nullptr) return;
-    const bool hasFunction = !call.isNil(1);
-    const game::OwnedString function(hasFunction ? call.text(1) : "");
     const CommandTarget target = call.target(3);
     Trigger* const trigger = makeProximityTrigger(target, call.number(4));
-    nameTrigger(trigger, function, hasFunction, Text(call, 2));
+    game::OwnedString function;
+    bool hasFunction = false;
+    if (!call.isNil(1)) {
+        const game::OwnedString text(call.text(1));
+        game::OwnedString copy;
+        copy.assign(static_cast<const game::String&>(text));
+        function.assign(static_cast<const game::String&>(copy));
+        hasFunction = true;
+    }
+    const Text name(call, 2);
+    nameTrigger(trigger, function, hasFunction, name);
+    Unit* const unit = call.object(0);
+    if (unit == nullptr) return;
     addTrigger(triggersOf(unit), trigger);
 }
 // CheatMaxRepair(unit): whole again, also all planes of a squadron or all members of a group

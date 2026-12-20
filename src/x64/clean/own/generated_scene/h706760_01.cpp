@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h706760_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -23,6 +24,7 @@ void MessageManager_LoadMessageMap(MessageManager* self, String* name, s32 side)
     struct { String part; u8 rest[4]; } string10_{};
     String& string10 = string10_.part;
     auto* find = exe::NativeStringSet_Find(p2, &string10, &string2);
+    ::game::checked::checkIteratorOwner(part<u32>(*find, 0), addressOf(p2));
     if (find->field_4 == value_68) {
         auto* singleton = exe::ProfileHintsOwner_GetSingleton(0);
         String string3{};

@@ -1,5 +1,6 @@
 // xmenu673a10f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu673a10f_calls.h"
 
 namespace game::xmenu673a10f {
@@ -21,6 +22,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
             }
         }
         if (self->field_2A0.field_21 != 0 || self->field_2A0.field_3C != 0) return;
+        checked::checkIteratorNode(at<u32>(self, 848), at<u32>(self, 852));
         Object_12* object = pointer<Object_12>(at<s32>(&self->field_2A0, 180));
         auto* object2 = as<Object_13>(&object->field_8);
         local.field_78.vtable = object->field_8;
@@ -36,7 +38,9 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
         char* p4{};
         for (;;) {
             auto* child_70 = local.field_70.get();
+            checked::checkIteratorOwner(addressOf(&local.field_6C), addressOf(&local.field_6C));
             if (child_0 == child_70) break;
+            checked::checkIteratorNode(addressOf(&local.field_6C), addressOf(child_0));
             auto* supportSite_8 = child_0->supportSite_8.get();
             exe::SupportSite_BuildSupplyClassList(supportSite_8, &local, string.length, 1);
             char* p = pointer<char>(part<s32>(local.items_0, 4));
@@ -44,7 +48,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
                 if (at<s32>(p2, 8) == at<s32>(pointer<u8>(at<s32>(&self->field_2A0, 260)), 112)) {
                     at<s32>(&self->field_2A0, 312) = addressOf(supportSite_8);
                 }
-                if (p2 == p) p = pointer<char>(part<s32>(local.items_0, 4));
+                checked::checkIterator(p2 != p);
             }
             char* p3 = pointer<char>(at<s32>(p, 0));
             at<s32>(p, 0) = addressOf(p);
@@ -63,6 +67,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
             }
             exe::free(p6);
             part<s32>(local.items_0, 4) = 0;
+            checked::checkIterator(addressOf(child_0) != at<u32>(&local.field_6C, 4));
             child_0 = child_0->field_0.get();
         }
         SupportSite* supportSite = pointer<SupportSite>(at<s32>(&self->field_2A0, 312));
@@ -83,6 +88,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
                 auto* object5 = as<Object_2>(self->items_40);
                 string.length = addressOf(object5);
                 auto* find = exe::STL_Tree_Find(object5, &local.field_18, &local.field_30);
+                checked::checkIteratorOwner(at<u32>(find, 0), string.length);
                 if (find->field_4.get() == p7) {
                     exe::STL_Tree_Construct(&local.field_38);
                     object4 = pointer<Object_16>(at<s32>(&string, 8));
@@ -107,8 +113,10 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
                     char* p8{};
                     for (;;) {
                         char* p9 = pointer<char>(part<s32>(self->items_40, 4));
+                        checked::checkIteratorOwner(addressOf(length2), addressOf(object5));
                         if (characters == p9) break;
-                        auto* object7 = as<Object_21>(characters + 12);
+                        checked::checkIteratorNode(addressOf(length2), addressOf(characters));
+                        auto* object7 = as<Object_21>(advance(characters, 12));
                         if (at<u16>(characters, 12) == part<u16>(local.field_30.field_0, 0)) {
                             auto* result2 = exe::function_659B40();
                             local.field_28.address = addressOf(result2);
@@ -121,11 +129,13 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
                             at<s32>(child_283, 8) = addressOf(child_283);
                             local.field_2C = 0;
                             local.field_20.address = at<s32>(pointer<u8>(at<s32>(&string, 8)), 0);
+                            checked::checkIterator(addressOf(characters) != at<u32>(length2, 4));
                             local.field_38.field_0.address = object7->field_4.field_0.address;
                             exe::function_665040(&local.field_3C, as<Object_2>(object7->items_8));
                             exe::function_665040(advance(&local, 12), &local.field_3C);
                             char* p10 = pointer<char>(part<s32>(local.items_0, 16));
                             auto* find2 = exe::STL_Tree_Find_65B0F0(advance(&local, 12), local8, at<s32>(&string, 8));
+                            checked::checkIteratorOwner(at<u32>(find2, 0), addressOf(advance(&local, 12)));
                             if (find2->field_4.get() == p10) {
                                 auto* result3 = exe::function_667D60(advance(&local, 12), at<s32>(&string, 8));
                                 *result3 = at<s32>(&self->field_2A0, 148);
@@ -138,12 +148,19 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
                                 string.characters.address = addressOf(characters2);
                                 for (;;) {
                                     p8 = pointer<char>(part<s32>(local.items_0, 16));
+                                    checked::checkIteratorOwner(string.length, addressOf(advance(&local, 12)));
                                     if (characters2 == p8) break;
-                                    object6 = as<Object_16>(characters2 + 12);
+                                    checked::checkIteratorNode(string.length, addressOf(characters2));
+                                    object6 = as<Object_16>(advance(characters2, 12));
                                     if (at<s32>(characters2, 12) == at<s32>(pointer<u8>(at<s32>(&string, 8)), 0)) {
+                                        checked::checkIterator(addressOf(characters2) != at<u32>(string.length, 4));
                                         value_4 = at<s32>(&self->field_2A0, 148);
                                     }
                                     else {
+                                        if (addressOf(characters2) == at<u32>(string.length, 4)) {
+                                            checked::checkIterator(false);
+                                            checked::checkIterator(addressOf(characters2) != at<u32>(string.length, 4));
+                                        }
                                         value_4 = object6->field_4;
                                     }
                                     *exe::function_667D60(advance(&local, 88), object6) = value_4;
@@ -194,6 +211,10 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
                             length2 = pointer<Object_2>(local.field_18.length);
                         }
                         else {
+                            if (addressOf(characters) == at<u32>(length2, 4)) {
+                                checked::checkIterator(false);
+                                checked::checkIterator(addressOf(characters) != at<u32>(length2, 4));
+                            }
                             exe::IntMapRecord_Assign(exe::STL_Map_U16Map_Subscript(&local, object7), &object7->field_4);
                             exe::function_654F20(&local.field_18);
                             characters = local.field_18.characters.get();
@@ -253,7 +274,10 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
     auto* object12 = as<Object_25>(advance(&self->field_2A0, 96));
     struct { AirOpsSlotRecord part; u8 rest[48]; } airOpsSlotRecord_{};
     AirOpsSlotRecord& airOpsSlotRecord = airOpsSlotRecord_.part;
-    if (!callVirtual<bool>(object12->field_4->shipyard_8.get(), 23, {69}) && !callVirtual<bool>(object12->field_4->shipyard_8.get(), 23, {9})) {
+    checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
+    const bool isCarrier = callVirtual<bool>(object12->field_4->shipyard_8.get(), 23, {69});
+    if (!isCarrier) checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
+    if (!isCarrier && !callVirtual<bool>(object12->field_4->shipyard_8.get(), 23, {9})) {
         auto* result4 = exe::function_658A60(object12);
         if (!callVirtual<bool>((*result4).get(), 23, {70})) return;
         auto* result5 = exe::function_658A60(object12);
@@ -291,6 +315,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
             local.field_98 = value2;
             local.field_9C = 1;
             exe::Session_RouteMessage(result52, &local.field_78, 0, 0);
+            checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
             auto* copyStockRecord = exe::Shipyard_CopyStockRecord(object12->field_4->shipyard_8, &local.field_78, string.length);
             local.field_3C.address = copyStockRecord->field_4.address;
             local.field_40.address = copyStockRecord->field_8.address;
@@ -337,6 +362,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
     }
     AirOps* airOps{};
     do {
+        checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
         if (!callVirtual<bool>(object12->field_4->shipyard_8.get(), 23, {69})) {
             auto* result9 = exe::function_658A60(object12);
             auto* result92 = (*result9).get();
@@ -355,6 +381,7 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
         }
         airOps = nullptr;
     } while (false);
+    checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
     const s32 value5 = at<s32>(&self->field_2A0, 144) + at<s32>(&self->field_2A0, 140);
     string.length = object12->field_4->shipyard_8->field_174;
     *exe::STL_Map_U16Int_Subscript(&self->field_2A0.field_174, &string) = value5;
@@ -428,10 +455,12 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
         bool leave = false;
         for (;;) {
             local.field_34.address = part<s32>(object16->items_0, 4);
+            checked::checkIteratorOwner(local.field_18.length, addressOf(object16));
             if (characters5 == local.field_34.get()) {
                 leave = true;
                 break;
             }
+            checked::checkIteratorNode(local.field_18.length, addressOf(characters5));
             if (at<u16>(characters5, 12) == part<u16>(string.length, 0)) break;
             exe::function_6582D0(&local.field_18);
             characters5 = local.field_18.characters.get();
@@ -439,7 +468,8 @@ void HudSupportManager_ConfirmOrder(HudSupportManager* self) {
         Session* session{};
         char* p17{};
         if (!leave) {
-            exe::function_665340(&local, characters5 + 16);
+            checked::checkIterator(addressOf(characters5) != at<u32>(local.field_18.length, 4));
+            exe::function_665340(&local, advance(characters5, 16));
             session = &self->field_2A0;
             auto* result14 = exe::function_667FB0(&local, session);
             *result14 = at<s32>(&self->field_2A0, 148);

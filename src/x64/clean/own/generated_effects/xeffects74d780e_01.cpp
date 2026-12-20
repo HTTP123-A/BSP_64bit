@@ -1,5 +1,6 @@
 // xeffects74d780e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects74d780e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -522,6 +523,7 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                 if (!(0.9f > pointEffect2.field_0) && self->dead == 0) break;
             }
             Object_34* object6 = pointer<Object_34>(part<s32>(self->fire.items_2, 2));
+            checked::checkIteratorRange(addressOf(object6), self->fire.field_8.address);
             PointEffect* pointEffect_04{};
             PointEffect* pointEffect_05{};
             float x_0{};
@@ -529,9 +531,13 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
             s32 value_03{};
             for (;;) {
                 auto* child_8 = self->fire.field_8.get();
+                checked::checkIteratorRange(at<u32>(&self->fire, 4), addressOf(child_8));
+                checked::checkIterator(addressOf(&self->fire) == addressOf(&self->fire));
                 if (object6 == child_8) break;
+                checked::checkIterator(addressOf(object6) < self->fire.field_8.address);
                 if (object6->pointEffect_0) {
                     do {
+                        checked::checkIterator(addressOf(object6) < self->fire.field_8.address);
                         exe::PointEffect_FindChildByType(object6->pointEffect_0, &pointEffect2, 3);
                         value_03 = bitsOf(pointEffect2.field_0);
                         if (value_03 != 0) {
@@ -551,9 +557,11 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                             callVirtual(pointer<void>(value_03), 5, {local.field_C});
                             if (pointEffect.field_0 != 0.0f) break;
                         }
+                        checked::checkIterator(addressOf(object6) < self->fire.field_8.address);
                         pointEffect_04 = object6->pointEffect_0.get();
                         exe::PointEffect_StopChildren(pointEffect_04);
                         pointEffect_04->field_9 = 1;
+                        checked::checkIterator(addressOf(object6) < self->fire.field_8.address);
                         pointEffect_05 = object6->pointEffect_0.get();
                         if (pointEffect_05) {
                             letGo(pointEffect_05);
@@ -567,19 +575,24 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                         pointEffect2.field_0 = 0.0f;
                     }
                 }
+                checked::checkIterator(addressOf(object6) < self->fire.field_8.address);
                 object6 = advance(object6, 16);
             }
-            object5 = pointer<Object_34>(part<s32>(self->fire.items_2, 2));
             leave = true;
         }
     } while (false);
     if (!leave) {
         Object_34* object7 = pointer<Object_34>(part<s32>(self->fire.items_2, 2));
+        checked::checkIteratorRange(addressOf(object7), self->fire.field_8.address);
         pointEffect4.field_4 = 0.0f;
         pointEffect2.field_0 = 0.0f;
         for (;;) {
             auto* child_82 = self->fire.field_8.get();
+            checked::checkIteratorRange(at<u32>(&self->fire, 4), addressOf(child_82));
+            checked::checkIteratorOwner(addressOf(&self->fire), addressOf(&self->fire));
             if (object7 == child_82) break;
+            checked::checkIterator(addressOf(&self->fire) != 0);
+            checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
             Object_14* object8 = pointer<Object_14>(object7->pointEffect_0 ? -1 : 0);
             if (!(addressOf(object8) & 0xE186ECu)) {
                 const s32 poseIsFresh3 = self->poseIsFresh;
@@ -601,6 +614,7 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                 local2.field_54 = 1.0f;
                 if (poseIsFresh3 == 0) exe::EntityPose_RefreshWorld(self, object8);
                 auto* object9 = &self->axisX;
+                checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                 exe::Vector3f_TransformAffinePoint(&object7->field_4, &local2, object9);
                 auto* child_5384 = self->field_538.get();
                 local2.field_48 = local2.field_0;
@@ -611,6 +625,7 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                 local.field_C = 0;
                 local.field_8 = 0;
                 local.field_4.address = addressOf(&local2.field_18);
+                checked::checkIndexShift<4>(advance(child_5384, 0x560), bitsOf(pointEffect4.field_4));
                 auto* p = as<Ref<Object_33>>(advance(child_5384->field_564.get(), s32(bitsOf(pointEffect2.field_0))));
                 local.field_0.address = addressOf(child_564);
                 local.field_0.address = 0;
@@ -620,6 +635,7 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                     hold(p2);
                 }
                 auto* fromMatrix3 = exe::PointEffect_CreateFromMatrix(&pointEffect4, value_19EC2, local.field_0, local.field_4, local.field_8, local.field_C);
+                checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                 auto* fromMatrix32 = (*fromMatrix3).get();
                 auto* pointEffect_06 = object7->pointEffect_0.get();
                 if (pointEffect_06 != fromMatrix32) {
@@ -634,8 +650,11 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                     letGo(pointer<void>(value_05));
                     pointEffect4.field_0 = 0.0f;
                 }
+                checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                 if (object7->pointEffect_0) {
+                    checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                     object7->pointEffect_0->field_9 = 0;
+                    checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                     exe::PointEffect_FindChildByType(object7->pointEffect_0, &pointEffect3, 3);
                     s32 value_06 = bitsOf(pointEffect3.field_0);
                     if (value_06 != 0) {
@@ -651,12 +670,15 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                 }
             }
             else {
+                checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                 exe::PointEffect_FindChildByType(object7->pointEffect_0, &pointEffect5, 3);
                 const s32 value_07 = bitsOf(pointEffect5.field_0);
                 if (value_07 == 0) {
+                    checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                     auto* pointEffect_07 = object7->pointEffect_0.get();
                     exe::PointEffect_StopChildren(pointEffect_07);
                     pointEffect_07->field_9 = 1;
+                    checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
                     auto* pointEffect_08 = object7->pointEffect_0.get();
                     if (pointEffect_08) {
                         letGo(pointEffect_08);
@@ -689,17 +711,22 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
                     pointEffect5.field_0 = 0.0f;
                 }
             }
+            checked::checkIterator(addressOf(object7) < self->fire.field_8.address);
             pointEffect4.field_4 = floatOf(s32(bitsOf(pointEffect4.field_4)) + 1);
             object7 = advance(object7, 16);
             pointEffect2.field_0 = floatOf(s32(bitsOf(pointEffect2.field_0)) + 16);
         }
-        object5 = pointer<Object_34>(part<s32>(self->fire.items_2, 2));
     }
+    object5 = pointer<Object_34>(part<s32>(self->fire.items_2, 2));
+    checked::checkIteratorRange(addressOf(object5), self->fire.field_8.address);
     Object_14* setWorldPoint{};
     for (;;) {
         auto* child_83 = self->fire.field_8.get();
         setWorldPoint = &self->fire;
+        checked::checkIteratorRange(at<u32>(&self->fire, 4), addressOf(child_83));
+        checked::checkIterator(addressOf(&self->fire) == addressOf(&self->fire));
         if (object5 == child_83) break;
+        checked::checkIterator(addressOf(object5) < self->fire.field_8.address);
         if (object5->pointEffect_0) {
             Object_13* object10{};
             if (self->poseIsFresh == 0) {
@@ -736,12 +763,15 @@ void Plane_UpdateEngineEffects(Plane* self, float x1) {
             else {
                 object10 = &self->axisX;
             }
+            checked::checkIterator(addressOf(object5) < self->fire.field_8.address);
             exe::Vector3f_TransformAffinePoint(&object5->field_4, &local2, object10);
             local2.field_C = local2.field_0;
             local2.field_10 = local2.field_4;
             local2.field_14 = local2.field_8;
+            checked::checkIterator(addressOf(object5) < self->fire.field_8.address);
             exe::PointEffect_SetWorldPoint(object5->pointEffect_0, &local2.field_C);
         }
+        checked::checkIterator(addressOf(object5) < self->fire.field_8.address);
         object5 = advance(object5, 16);
     }
     auto* object11 = as<Object_31>(advance(&self->fire, 16));

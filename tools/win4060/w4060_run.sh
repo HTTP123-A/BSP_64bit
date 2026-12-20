@@ -10,7 +10,7 @@
 set -o pipefail
 NAME=${1:?name}; PK=${2:?package dir with BSP64}; MISSION=${3:-IJN12}; PLAY=${4:-60}; STEPS=${5:-}; LIMIT=${6:-900}
 HERE=$(cd "$(dirname "$0")" && pwd); G=${G:-C:/BSP/g2d_wt}; CFG=$G/out/win4060_ssh.txt; [ -f "$CFG" ] || CFG=$HERE/../../out/win4060_ssh.txt
-read JUMP ALIAS < "$CFG"; S="C:/BSP/Battlestation Pacifics/MOD/agents/sub/g2_status.txt"; O=$G/out/w4060/$NAME; mkdir -p $O
+read JUMP ALIAS < "$CFG"; S="${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/g2_status.txt"; O=$G/out/w4060/$NAME; mkdir -p $O
 J() { ssh -o BatchMode=yes -o ConnectTimeout=15 $JUMP "$@"; }
 W() { local e; e=$(printf '%s' "$1" | iconv -f utf-8 -t utf-16le | base64 -w0); J "ssh -o BatchMode=yes $ALIAS \"powershell -NoProfile -EncodedCommand $e\"" 2>&1 | grep -av '^#< CLIXML\|^<Objs'; }
 say() { echo "$(date +%T) $*"; }
@@ -29,7 +29,7 @@ fi
 MH=$(md5sum $G/out/lenovo_sync/main_manifest.tsv 2>/dev/null | cut -c1-32); RH=$(W "Get-Content D:\\test\\w4060\\game\\_sync_manifest.txt -EA 0" | tr -d '\r' | head -1)
 [ -n "$MH" ] && [ "$MH" != "$RH" ] && say "WARNING: win4060 data at manifest ${RH:-none}, main at $MH (bash tools/win4060/w4060_sync.sh before trusting data-dependent results)"
 # 3 the newest test module and driver
-J "mkdir -p w4060_xfer" && scp -q -o BatchMode=yes "${BSP_TESTDLL:-C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_x/obj/test_module/bsp_test.dll}" $HERE/hidden_run.ps1 $JUMP:w4060_xfer/ \
+J "mkdir -p w4060_xfer" && scp -q -o BatchMode=yes "${BSP_TESTDLL:-${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/autotrain_x/obj/test_module/bsp_test.dll}" $HERE/hidden_run.ps1 $JUMP:w4060_xfer/ \
   && J "scp -q -o BatchMode=yes w4060_xfer/bsp_test.dll w4060_xfer/hidden_run.ps1 $ALIAS:D:/test/w4060/" || { say "INFRA: copy of the driver failed"; exit 2; }
 # 4 the flight (the ssh session waits for it: session 0 ends with it)
 say "flight $NAME on win4060 (hidden), package $RP, mission $MISSION play $PLAY"

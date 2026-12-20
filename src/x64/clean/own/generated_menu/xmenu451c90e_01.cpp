@@ -1,6 +1,7 @@
 // xmenu451c90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu451c90e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu451c90e {
@@ -28,7 +29,7 @@ void PanelSequence_PublishRows(PanelSequence* self, u32 extra) {
         if (child_4) {
             const u32 value5 = (orInsert->field_28.field_8 - s32(addressOf(child_4))) / 20;
             if (u32(value) < value5) {
-                auto* child_42 = orInsert->field_28.field_4.get();
+                checked::checkIndex<20>(&orInsert->field_28, value);
                 auto* object2 = as<Object_11>(advance(orInsert->field_28.field_4.get(), value2));
                 if (object2->field_0 != 0 && g_F88989 != 0) {
                     extra = (extra & 0xFFFFFF00u) | 1;
@@ -55,6 +56,7 @@ void PanelSequence_PublishRows(PanelSequence* self, u32 extra) {
 void PanelSequence_ConsumeCommands(PanelSequence* self, u32 extra) {
     auto* orInsert = exe::PanelSequenceMap_LookupOrInsert(&self->field_1C, &self->states);
     const u32 value_24 = orInsert->field_24;
+    checked::checkIndex<4>(advance(orInsert, 20), value_24);
     auto* object = orInsert->field_18.get()[s32(value_24)].get();
     for (;;) {
         if (callVirtual<s32>(object, 1) != 1 && callVirtual<s32>(object, 1) != 2 && callVirtual<s32>(object, 1) != 4) {
@@ -74,19 +76,19 @@ void PanelSequence_ConsumeCommands(PanelSequence* self, u32 extra) {
             }
             const u32 value_4 = object->field_4;
             if (value <= value_4) exe::STL_PanelSequenceSlotVector_Resize(object2, value_4 + 1, 0, 0, 0, 0, 0);
-            auto* child_42 = object2->field_4.get();
             const u32 value_42 = object->field_4;
+            checked::checkIndex<20>(object2, value_42);
             at<u8>(object2->field_4, s32(value_42) * 20) = 1;
-            auto* child_43 = object2->field_4.get();
             const u32 value_43 = object->field_4;
+            checked::checkIndex<20>(object2, value_43);
             auto* string = &object->field_8;
             auto* string2 = as<String>(advance(object2->field_4.get(), s32(value_43) * 20 + 4));
             if (string2 != string) {
                 exe::NativeString_Resize(string2, string->length, 1);
                 if (object->field_8.length != 0) std::memcpy(string2->characters.get(), object->field_8.characters.get(), u32(string2->length));
             }
-            auto* child_44 = object2->field_4.get();
             const u32 value_44 = object->field_4;
+            checked::checkIndex<20>(object2, value_44);
             auto* string3 = &object->field_10;
             auto* string4 = as<String>(advance(object2->field_4.get(), s32(value_44) * 20 + 12));
             if (string4 != string3) {
@@ -107,7 +109,7 @@ void PanelSequence_ConsumeCommands(PanelSequence* self, u32 extra) {
             }
             const u32 value_45 = object->field_4;
             if (value3 > value_45) {
-                auto* child_46 = orInsert->field_28.field_4.get();
+                checked::checkIndex<20>(&orInsert->field_28, value_45);
                 at<u8>(orInsert->field_28.field_4, s32(value_45) * 20) = 0;
             }
         }
@@ -120,6 +122,7 @@ void PanelSequence_ConsumeCommands(PanelSequence* self, u32 extra) {
         auto* child_18 = orInsert->field_18.get();
         const u32 value_242 = orInsert->field_24;
         if (!child_18 || value_242 >= u32(orInsert->field_1C - s32(addressOf(child_18)) >> 2)) return;
+        checked::checkIndex<4>(advance(orInsert, 20), value_242);
         object = orInsert->field_18.get()[s32(value_242)].get();
     }
 }
@@ -173,6 +176,7 @@ void PanelSequence_Step(PanelSequence* self) {
     const u32 value = child_18 ? u32(orInsert->field_1C - s32(addressOf(child_18)) >> 2) : 0u;
     const u32 value_24 = orInsert->field_24;
     if (value_24 < value) {
+        checked::checkIndex<4>(advance(orInsert, 20), value_24);
         auto* object = orInsert->field_18.get()[s32(value_24)].get();
         if (callVirtual<s32>(object, 1) == 0) {
             exe::PanelSequence_RequestVoice(orInsert, object->field_4, &object->field_8);
@@ -186,8 +190,10 @@ void PanelSequence_Step(PanelSequence* self) {
 
 // 454310
 Object_21* function_454310(Object_21* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4->field_4.get();
     self->field_4.address = addressOf(child_4);
+    checked::checkIterator(self->field_4.address != at<u32>(at<u32>(self, 0), 4));
     return self;
 }
 
@@ -207,9 +213,16 @@ void MovieTrack_RunDueActions(MovieTrack* self, float x1) {
     auto* object = &self->actions;
     for (;;) {
         auto* child_4 = object->field_4.get();
-        if (self->field_144.get() == child_4 || !(x1 > self->field_144->field_8->field_4)) return;
+        checked::checkIteratorOwner(at<u32>(self, 320), addressOf(object));
+        if (self->field_144.get() == child_4) return;
+        checked::checkIteratorNode(at<u32>(self, 320), self->field_144.address);
+        if (!(x1 > self->field_144->field_8->field_4)) return;
         auto* entity = self->entity.get();
-        if (entity && entity->field_5E == 0 && entity->field_5D == 0) callVirtual(self->field_144->field_8.get(), 0, {self->entity});
+        if (entity && entity->field_5E == 0 && entity->field_5D == 0) {
+            checked::checkIteratorNode(at<u32>(self, 320), self->field_144.address);
+            callVirtual(self->field_144->field_8.get(), 0, {self->entity});
+        }
+        checked::checkIteratorNode(at<u32>(self, 320), self->field_144.address);
         self->field_144.address = self->field_144->field_0.address;
     }
 }
@@ -223,8 +236,11 @@ Object_30* MovieTrack_StopActions(MovieEntityTrack* self) {
     for (;;) {
         auto* child_114 = self->field_114.get();
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(self->field_114.address, addressOf(object));
         if (self->field_118.get() == child_4) return child_114;
+        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         callVirtual(self->field_118->field_8.get(), 1);
+        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         self->field_118.address = self->field_118->field_0.address;
     }
 }

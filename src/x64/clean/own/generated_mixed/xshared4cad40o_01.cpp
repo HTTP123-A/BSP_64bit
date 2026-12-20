@@ -19,6 +19,7 @@ void enter_4CAD40(Cpu& c) {
     u32 &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34);
     u32 &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40), &word44 = memory<u32>(entry - 0x44);
     u32 &word48 = memory<u32>(entry - 0x48);
+    if (memory<u32>(arg1) == 0 && memory<u32>(arg1 + 4) != 0) { c.esp = entry + 0x10; return; }   // guard by hand: an empty text is replaced nowhere; the exe finds it at every place and never comes back
     eax = memory<u32>(x32::g_fs);
     word4 = 0xFFFFFFFFu;
     word8 = game::exe::fn::eh::BSP_String_ReplaceSubstrings;

@@ -1,5 +1,6 @@
 // xmission8e6530e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission8e6530e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -11,6 +12,7 @@ Object_2* function_8E6530(Object_1* self, Object_2* object, s32 arg2) {
     const s32 lowerBound = exe::STL_PowerupClassMap_LowerBound(self, arg2);
     Object_3 local{};
     local.field_4 = lowerBound;
+    checked::checkIterator(addressOf(self) != 0);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_3 local2{};
@@ -54,23 +56,25 @@ void PowerupModifier_InitFromMessage68(PowerupModifier* self, Object_6* msg68) {
     }
     if (object && callVirtual<bool>(object, 23, {28})) {
         auto* powerUpManager = g_F88C30.get();
-        const s32 value = msg68->field_2C * 3;
-        Object_13* child_0 = pointer<Object_13>(at<s32>(pointer<u8>(at<s32>(powerUpManager, value * 4 + 36)), 0));
-        auto* object2 = as<Object_15>(advance(powerUpManager, value * 4 + 32));
-        for (; child_0 != object2->field_4.get(); child_0 = child_0->field_0.get()) {
+        const s32 value = s32(u32(msg68->field_2C) * 12 + 32);
+        auto* object2 = as<Object_15>(advance(powerUpManager, value));
+        Object_13* child_0 = pointer<Object_13>(at<s32>(pointer<u8>(at<s32>(object2, 4)), 0));
+        while (child_0 != object2->field_4.get()) {
             auto* child_10 = child_0->field_10.get();
             auto* object3 = &child_0->field_8;
             if (child_10 && child_10->field_4 != 0 && !exe::NativeString_NotEqualCaseInsensitive(&self->field_20, object3->field_4) && child_10 == &object->field_758) {
                 self->item.address = addressOf(object3);
                 return;
             }
+            checked::checkIterator(child_0 != object2->field_4.get());
+            child_0 = child_0->field_0.get();
         }
     }
     else {
         auto* powerUpManager2 = g_F88C30.get();
-        const s32 value2 = msg68->field_2C * 3;
-        Object_13* child_02 = pointer<Object_13>(at<s32>(pointer<u8>(at<s32>(powerUpManager2, value2 * 4 + 36)), 0));
-        auto* object4 = as<Object_15>(advance(powerUpManager2, value2 * 4 + 32));
+        const s32 value2 = s32(u32(msg68->field_2C) * 12 + 32);
+        auto* object4 = as<Object_15>(advance(powerUpManager2, value2));
+        Object_13* child_02 = pointer<Object_13>(at<s32>(pointer<u8>(at<s32>(object4, 4)), 0));
         while (child_02 != object4->field_4.get()) {
             auto* child_4 = child_02->field_8.field_4.get();
             auto* object5 = &child_02->field_8;
@@ -79,19 +83,11 @@ void PowerupModifier_InitFromMessage68(PowerupModifier* self, Object_6* msg68) {
                 stricmp = child_4->field_0 != 0 ? -1 : 0;
             }
             else {
-                if (child_4->field_0 == 0) {
-                    child_02 = child_02->field_0.get();
-                    continue;
-                }
-                stricmp = exe::stricmp(string2->characters, child_4->field_4);
+                stricmp = child_4->field_0 == 0 ? -1 : exe::stricmp(string2->characters, child_4->field_4);
             }
-            if (stricmp == 0) {
-                self->item.address = addressOf(object5);
-                child_02 = child_02->field_0.get();
-            }
-            else {
-                child_02 = child_02->field_0.get();
-            }
+            if (stricmp == 0) self->item.address = addressOf(object5);
+            checked::checkIterator(child_02 != object4->field_4.get());
+            child_02 = child_02->field_0.get();
         }
     }
 }
@@ -103,7 +99,8 @@ void PowerUpManager_OnPowerupBindingMessage(PowerUpManager* self, Object_17* obj
     for (;;) {
         auto* child_1C = object->field_1C.get();
         if (!child_1C || value >= u32(object->field_20 - s32(addressOf(child_1C)) >> 1)) return;
-        const s32 value2 = object->field_1C.get()[s32(value)];
+        checked::checkIndexShift<1>(advance(object, 24), value);
+        const s32 value2 = at<u16>(object->field_1C, s32(value << 1));
         Object_7* object2{};
         if (value2 >= g_F89A10) {
             object2 = pointer<Object_7>(at<s32>(g_F89AA8, (value2 - g_F89A60) * 16 + 12));
@@ -111,7 +108,8 @@ void PowerUpManager_OnPowerupBindingMessage(PowerUpManager* self, Object_17* obj
         else {
             object2 = pointer<Object_7>(at<s32>(g_F89A54, (value2 - g_F89A0C) * 16 + 12));
         }
-        const s32 classByName = exe::PowerUpManager_FindClassByName(self, object->field_2C + s32(value * 8));
+        checked::checkIndexShift<3>(advance(object, 40), value);
+        const s32 classByName = exe::PowerUpManager_FindClassByName(self, s32(u32(object->field_2C) + (value << 3)));
         if (object2 && callVirtual<bool>(object2, 23, {28}) && classByName != 0) object2->field_760 = classByName;
         ++value;
     }
@@ -154,6 +152,7 @@ void function_8E7DA0(Object_18* self) {
 
 // 8E8370
 Object_22* function_8E8370(Object_21* self, Object_22* object, s32 arg2, Object_23* object2) {
+    checked::checkIteratorNode(arg2, addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);
@@ -495,15 +494,16 @@ void PowerUpManager_OnPowerupMessage(PowerUpManager* self, String* string) {
     auto* local22 = local2.get();
     String* string5 = pointer<String>(at<s32>(local22, 24));
     local2.address = addressOf(string5);
-    auto* object = as<Object_12>(advance(self, s32(addressOf(string5)) * 12));
+    auto* object = as<Object_12>(advance(self, s32(addressOf(string5) * 12)));
     const s32 value_1FE4 = g_E188A8->field_1FE4;
-    auto* string6 = &object->field_20;
+    auto* string6 = as<String>(advance(object, 32));
     if (value_1FE4 != 2) {
         if (value_1FE4 != 1 || at<s32>(local22, 40) != value_1FE4) return;
         char* p = pointer<char>(at<s32>(string6->characters.get(), 0));
         for (;;) {
             if (p == string6->characters.get()) return;
             if (at<s32>(p, 20) == at<s32>(local22, 36) && exe::NativeString_EqualsInsensitive(at<s32>(p, 12), advance(local22, 28))) break;
+            checked::checkIterator(addressOf(p) != at<u32>(string6, 4));
             p = pointer<char>(at<s32>(p, 0));
         }
         const s32 value = at<u16>(local22, 44);
@@ -514,7 +514,8 @@ void PowerUpManager_OnPowerupMessage(PowerUpManager* self, String* string) {
         else {
             object2 = pointer<Object_7>(at<s32>(g_F89A54, (value - g_F89A0C) * 16 + 12));
         }
-        exe::PowerUpManager_UseItem(self, p + 8, local2, object2);
+        checked::checkIterator(addressOf(p) != at<u32>(string6, 4));
+        exe::PowerUpManager_UseItem(self, advance(p, 8), local2, object2);
         return;
     }
     const s32 value2 = at<s32>(local22, 40);

@@ -1,5 +1,6 @@
 // xrender4fc490_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrender4fc490_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -17,7 +18,9 @@ s32 function_4FC490(s32 arg1, s32 arg2, s32 arg3) {
 // 4FDCA0
 void function_4FDCA0(Object_35* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::STL_CheckedDwordVector_EraseRange(self, local, self, value_4, self, value_8);
 }

@@ -79,10 +79,10 @@ Resource* constructResource(Resource* self, const String* name) {
 Resource* newResource(void*, const String* name) { return constructResource(static_cast<Resource*>(allocate(sizeof(Resource))), name); }
 void destroyResource(Resource* self) {
     self->table = ::game::exe::vtable::ConstructResourceTable;
-    // B88430: every item lets go (no test for null), the name is forgotten, every hierarchy item ends and goes back to its pool
+    // B88430: every item lets go (guard: an empty place has nothing to let go), the name is forgotten, every hierarchy item ends and goes back to its pool
     for (s32 i = 0; i < self->items.count; ++i) {
         ResourceItem* item = self->items[i].get();
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&item->users)) == 0) callVirtual(item, 0);
+        if (item && _InterlockedDecrement(reinterpret_cast<long*>(&item->users)) == 0) callVirtual(item, 0);
     }
     call(::game::exe::fn::scene::forgetName, call(::game::exe::fn::effects::resources, 0), {&self->name});
     for (s32 i = 0; i < self->hierarchy.count; ++i)
@@ -136,8 +136,8 @@ ResourceInstance* constructInstance(ResourceInstance* self, Resource* resource) 
     return self;
 }
 s32 nodeCount(ResourceInstance* self) { return self->nodes.exactSize(); }     // B76510: an exact division
-ResourceItem* boundItem(ResourceInstance* self, s32 number) {             // B87260: a checked index, read even after the complaint
-    if (!self->bindings.first || static_cast<u32>(number) >= static_cast<u32>(self->bindings.size())) complain();
+ResourceItem* boundItem(ResourceInstance* self, s32 number) {             // B87260: guard: no such binding = nothing (the checked index of the exe ends the game)
+    if (!self->bindings.first || static_cast<u32>(number) >= static_cast<u32>(self->bindings.size())) return nullptr;
     return self->bindings[number].item.get();
 }
 void bindItem(ResourceInstance* self, ResourceItem* item, SceneNode* node) {
@@ -196,11 +196,14 @@ void includeStream(void* model, VertexStream* stream) {
     const u32 layout = callVirtual(stream, 9, {});
     if (!call<bool>(::game::exe::fn::render::has, layout, {kBoneNumber, 0})) return;
     const s32 offset = call<s32>(::game::exe::fn::render::offsetOf, callVirtual(stream, 9), {kBoneNumber, 0});
-    const u8* vertex = callVirtual<const u8*>(stream, 4, {0, 0, 1}) + offset;
+    const u8* vertex = callVirtual<const u8*>(stream, 4, {0, 0, 1});
+    if (!vertex) { callVirtual(stream, 5); return; }                      // guard: a buffer that cannot be locked
+    vertex += offset;
     const s32 stride = stream->stride;
     const s32 count = callVirtual<s32>(stream, 8);
     for (s32 i = 0; i < count; ++i, vertex += stride) {
         auto* bone = call<SceneNode*>(::game::exe::fn::scene::bone, model, {static_cast<s32>(*reinterpret_cast<const float*>(vertex))});
+        if (!bone) continue;                                              // guard: a bone name without a node in the file; the exe calls through address 0
         Box box;
         callVirtual(bone, 19, {&box});
         Vec3 point;
@@ -220,7 +223,9 @@ void bindBones(ResourceInstance* self) {
         if (place == range.place.tree->head.get()) complain();
         if (!place->value.list.first || b >= static_cast<u32>(place->value.list.size())) complain();
         void* model = place->value.list[static_cast<s32>(b)].node.get();
-        const auto& names = *call<const Array<NamePart>*>(::game::exe::fn::scene::boneNames, call<const void*>(::game::exe::fn::effects::geometry, model, {0}));
+        const void* const bones = call<const void*>(::game::exe::fn::effects::geometry, model, {0});
+        if (!bones) continue;                                             // guard: a model without a mesh has no bone names
+        const auto& names = *call<const Array<NamePart>*>(::game::exe::fn::scene::boneNames, bones);
         call(::game::exe::fn::scene::setBoneCount, model, {names.count});
         for (s32 i = 0; i < names.count; ++i) {
             SceneNode* node = nodeNamed(*self, names[i].name);

@@ -1,5 +1,6 @@
 // xcamera_and_input7a4590e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input7a4590e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -12,6 +13,7 @@ s32 function_7A4590(Object_1* self, s32 arg1) {
     u32 local[2]{};
     PodPointerArray podPointerArray{};
     u32 local2[5]{};
+    checked::checkIterator(self != nullptr);
     if (result == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, result + 12)) {
         podPointerArray.data = 0;
         podPointerArray.size = 0;
@@ -23,6 +25,7 @@ s32 function_7A4590(Object_1* self, s32 arg1) {
         exe::PodPointerArray_Resize(&podPointerArray, 0);
         exe::free(podPointerArray.data);
     }
+    checked::checkIteratorNode(addressOf(self), result);
     return result + 20;
 }
 
@@ -86,6 +89,7 @@ void MovCam_BeginPathWalk(MovCam* self, float x1, s32 arg2, s32 arg3, u32 arg4, 
         allocate2->field_48 = 4;
         allocate2->field_34 = self->field_3C4;
         allocate2->field_38 = self->field_3C8;
+        checked::checkIndex<4>(advance(self, 0x478), 0);
         self->field_47C->items_0[0].address = addressOf(allocate2);
         auto* allocate3 = as<Object_20>(allocate(76u));
         if (!allocate3) {
@@ -131,6 +135,7 @@ void MovCam_BeginPathWalk(MovCam* self, float x1, s32 arg2, s32 arg3, u32 arg4, 
             x_8 = self->field_9C;
         }
         place.z = x_8;
+        checked::checkIndex<4>(advance(self, 0x478), 2);
         auto* transformToWorld = exe::CameraRef_TransformToWorld(self->field_47C->items_0[2], &vector3f, 1);
         local.field_4 = self->field_394 - transformToWorld->x;
         local.field_8 = self->field_398 - transformToWorld->y;
@@ -153,6 +158,7 @@ void MovCam_BeginPathWalk(MovCam* self, float x1, s32 arg2, s32 arg3, u32 arg4, 
         allocate3->field_1C = local.field_8;
         allocate3->field_20 = floatOf(string.length);
         allocate3->field_48 = 0;
+        checked::checkIndex<4>(advance(self, 0x478), 1);
         self->field_47C->items_0[1].address = addressOf(allocate3);
     }
     const u32 new_ = exe::operator_new(528);
@@ -194,7 +200,8 @@ void MovCam_BeginPathWalk(MovCam* self, float x1, s32 arg2, s32 arg3, u32 arg4, 
         local.field_8 = floatOf(value_8);
         if (!child_47C || value_8 >= u32(self->field_480 - s32(addressOf(child_47C)) >> 2)) break;
         const s32 value2 = self->field_480 - s32(addressOf(child_47C)) >> 2;
-        auto* child_0 = self->field_47C->items_0[s32(value_8)].get();
+        checked::checkIndex<4>(advance(self, 0x478), value_8);
+        auto* child_0 = advance(&self->field_47C->items_0[0], s32(value_8 << 2))->get();
         auto* entityPose_14 = child_0->entityPose_14.get();
         float x_82{};
         if (!entityPose_14) {

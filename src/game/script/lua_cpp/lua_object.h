@@ -33,8 +33,12 @@ inline NativeString* __fastcall getTypeName(const LuaObject* self, Edx, NativeSt
     typeName(out, typeOf(self));
     return out;
 }
-inline LuaObject* __fastcall copyConstructObject(LuaObject* self, Edx, const LuaObject* from) {
-    *self = *from;
+inline LuaObject* __fastcall copyConstructObject(LuaObject* self, Edx, const LuaObject* from) {   // B66FA0: four dwords and the byte at +10; +11..13 are left as they are
+    self->owner = from->owner;
+    self->kind = from->kind;
+    self->index = from->index;
+    self->value0C = from->value0C;
+    self->tracked = from->tracked;
     if (self->tracked != 0) track(self);
     return self;
 }
@@ -103,9 +107,15 @@ inline void __fastcall iterateNext(const LuaObject* self, Edx, LuaObject* key, L
     if (!keyOnTop) luaPushValue(L, key->index);
     untrack(key, !keyOnTop);
     if (!luaNext(L, self->index)) return;
-    const int32_t top = luaGetTop(L);
-    becomePlace(key, self->owner, top - 1, true);
-    becomePlace(value, self->owner, top, true);
+    const auto placeOnStack = [self](LuaObject* object, int32_t index) {    // B67227 / B67273: as becomePlace, but +0C is left as it is
+        object->owner = self->owner;
+        object->kind = kOnStack;
+        object->index = index;
+        object->tracked = true;
+        track(object);
+    };
+    placeOnStack(key, luaGetTop(L) - 1);
+    placeOnStack(value, luaGetTop(L));
 }
 // {r, g, b, a}, each 0 .. 255 -> the four bytes of a D3D colour
 inline uint8_t* __fastcall readPackedBgra(const LuaObject* self, Edx, uint8_t* colour) {

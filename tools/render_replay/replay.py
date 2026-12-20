@@ -15,6 +15,7 @@ header has the renderer's frame at the start, and `check` searches +-4 frames ar
 counters can differ by a frame or two).
 crops.json: {"<frame>": {"<name>": [x0, y0, x1, y1], ...}, ...}  (pixels of the full frame; any number of frames and crops).
 """
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import argparse, glob, json, os, re, shutil, struct, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -125,7 +126,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('cmd', choices=['run', 'check', 'sheet'])
     p.add_argument('--trace'); p.add_argument('--out', required=True); p.add_argument('--frames', default='')
     p.add_argument('--variant', action='append', default=[]); p.add_argument('--rate', type=int, default=0); p.add_argument('--opt', default='')
-    p.add_argument('--analysis', default=r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\B1063\BSP64\bin\renderer\analysis')
+    p.add_argument('--analysis', default=_OPS + r'\agents\sub\autotrain\obj\trains\B1063\BSP64\bin\renderer\analysis')
     p.add_argument('--game-dir', default=''); p.add_argument('--crops'); p.add_argument('--sheet'); p.add_argument('--title', default=''); p.add_argument('--cell', type=int, default=420)
     p.add_argument('--game-map', type=json.loads, default={})
     a = p.parse_args(); {'run': run, 'check': check, 'sheet': sheet}[a.cmd](a)

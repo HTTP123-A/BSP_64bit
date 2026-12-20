@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <string>
 #include <tuple>
+#include <vector>
 #include "msl_luahost.h"
 #include "missile_host.h"
 
@@ -187,8 +188,12 @@ static int CountLogs(lua_State* L, bool cpp, const char* pat) {
     lua_settop(L, 0);
     return n;
 }
+static std::vector<std::string> g_planLog;                                       // what the shot host writes to guest64.log (planEnv().log)
+static void PlanLog(const char* line) { g_planLog.emplace_back(line); }
 static int Case(const std::string& sw, const std::string& world, int seed, double cid, double dist, double& maxGap, Result& rl, Result& rc,
                 double killAt = -1, const Expect* expect = nullptr, int expects = 0, int* expectBad = nullptr) {
+    g_planLog.clear();
+    weapons::missile::planEnv().log = &PlanLog;
     lua_State* L = luaL_newstate();
     luaL_openlibs(L);
     if (!Run(L, sw, "smartweapons.lua") || !Run(L, world, "step_world.lua") || !Run(L, kScenario, "scenario")) { lua_close(L); return 2; }
@@ -242,6 +247,16 @@ static int Case(const std::string& sw, const std::string& world, int seed, doubl
                 std::printf("  %s path: log \"%s\" %s (%d lines)\n", cpp ? "C++" : "Lua", expect[i].pat, expect[i].want ? "missing" : "present", n);
             }
         }
+    if (killAt >= 0) {   // the RETARGET line of guest64.log (tools/checks/grade_retarget.py reads it): a datalink class writes one with a new target, the others none
+        int found = 0, other = 0;
+        for (const std::string& l : g_planLog) {
+            if (l.rfind("RETARGET ", 0) != 0) continue;
+            if (l.find(" -> id ") != std::string::npos) { ++found; if (found == 1) std::printf("  guest64.log line: %s\n", l.c_str()); } else ++other;
+        }
+        const bool want = msl::policy::retargets(static_cast<int>(cid));
+        if ((found > 0) != want) { if (expectBad) ++*expectBad; std::printf("  C++ path: %d RETARGET line(s) with a target, class %g %s\n", found, cid, want ? "should write one" : "must write none"); }
+    }
+    weapons::missile::planEnv().log = nullptr;
     if (std::getenv("SHOT_DEBUG") && std::atoi(std::getenv("SHOT_DEBUG")) == seed) {
         Run(L, "for i = math.max(1, #LOGS - 50), #LOGS do print(LOGS[i]) end", "logs");
     }

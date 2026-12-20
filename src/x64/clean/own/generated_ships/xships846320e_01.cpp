@@ -1,5 +1,6 @@
 // xships846320e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships846320e_calls.h"
 #include "../auto/plain_support.h"
 
@@ -264,9 +265,14 @@ u8 Shipyard_ReadStockProperties(Shipyard* self, LuaObject* luaObject, Object_14*
             auto* p = &self->field_770;
             Object_16* object2 = pointer<Object_16>(at<s32>(p, 4));
             s32 value = 1;
+            checked::checkIteratorRange(addressOf(object2), at<u32>(p, 8));
             for (;;) {
                 Object_16* object3 = pointer<Object_16>(at<s32>(p, 8));
+                checked::checkIteratorRange(at<u32>(p, 4), addressOf(object3));
+                checked::checkIteratorOwner(addressOf(p), addressOf(p));
                 if (object2 == object3) break;
+                checked::checkIterator(addressOf(p) != 0);
+                checked::checkIterator(addressOf(object2) < at<u32>(p, 8));
                 exe::LuaObject_SetNewTableAtIndex(&luaObject3, value);
                 exe::LuaObject_GetByIndex(&luaObject3, &luaObject2, value);
                 ++value;
@@ -282,6 +288,7 @@ u8 Shipyard_ReadStockProperties(Shipyard* self, LuaObject* luaObject, Object_14*
                     characters = exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
                 }
                 exe::LuaObject_Destruct(&luaObject2, characters);
+                checked::checkIterator(addressOf(object2) < at<u32>(p, 8));
                 object2 = advance(object2, 32);
             }
             value_4 = exe::LuaObject_Destruct(&luaObject3, p);

@@ -1,5 +1,6 @@
 // xscene878990e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene878990e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -131,6 +132,7 @@ void UnitTickableEntity_SEntityInitSlotA4(UnitTickableEntity* self) {
             const s32 value_348 = self->field_348;
             if (value_348 == 0 || value >= u32(self->field_34C - value_348 >> 2)) break;
             if (exe::LuaReader_HasKey(&local2.field_10, 1, value)) {
+                ::game::checked::checkIndex<4>(advance(self, 0x344), value);
                 exe::LuaReader_EnterKey(&local2.field_10, 1, value);
                 exe::LuaReader_ReadField(&local2.field_10, 0, kText_fire, 2, &local2.field_8);
                 exe::LuaReader_LeaveKeyThunk(&local2.field_10);
@@ -152,7 +154,9 @@ void UnitTickableEntity_SEntityInitSlotA4(UnitTickableEntity* self) {
         for (;;) {
             auto* child_3542 = self->field_354.get();
             auto* child_64 = child_3542->field_64.get();
+            ::game::checked::checkIteratorOwner(addressOf(child_8), addressOf(child_3542) + 0x60);
             if (child_02 == child_64) break;
+            ::game::checked::checkIteratorNode(addressOf(child_8), addressOf(child_02));
             auto* result = callVirtual<Object_12*>(child_02->field_50->field_10.get(), 2, {0, 1.0f});
             local2.field_0.address = addressOf(result);
             exe::function_87B840(&self->field_37C, &local2);

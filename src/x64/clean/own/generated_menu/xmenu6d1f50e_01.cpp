@@ -1,5 +1,6 @@
 // xmenu6d1f50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu6d1f50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -40,6 +41,7 @@ void MarkerManager_RemoveGuiHighlight(MarkerManager* self, GuiElement* guiElemen
     exe::function_6D8870(out_of_range_std, &local, &local3);
     auto* out_of_range_std_0 = local.out_of_range_std_0.get();
     const s32 value_4 = out_of_range_std->field_4;
+    checked::checkIteratorOwner(addressOf(out_of_range_std_0), addressOf(out_of_range_std));
     const s32 value_42 = local.field_4;
     auto* local32 = local3.get();
     Object_7 local2{};
@@ -54,7 +56,7 @@ void MarkerManager_RemoveGuiHighlight(MarkerManager* self, GuiElement* guiElemen
     const s32 value_44 = out_of_range_std2->field_4;
     local.field_4 = value_43;
     local2.field_4 = value_44;
-    if (!out_of_range_std_02 || out_of_range_std_02 != out_of_range_std2) value_43 = local.field_4;
+    checked::checkIteratorOwner(addressOf(out_of_range_std_02), addressOf(out_of_range_std2));
     if (value_43 != local2.field_4) {
         exe::function_6D9BF0(out_of_range_std2, &local2, out_of_range_std_02, value_43);
         exe::GuiElement_ApplyHighlightPulse(local32, 0, 1, 0, 1.0f);
@@ -64,6 +66,7 @@ void MarkerManager_RemoveGuiHighlight(MarkerManager* self, GuiElement* guiElemen
     auto* out_of_range_std_03 = result2->out_of_range_std_0.get();
     const s32 value_45 = result2->field_4;
     local2.field_4 = out_of_range_std3->field_4;
+    checked::checkIteratorOwner(addressOf(out_of_range_std_03), addressOf(out_of_range_std3));
     if (value_45 != local2.field_4) {
         exe::function_6D9BF0(out_of_range_std3, &local2, out_of_range_std_03, value_45);
         callVirtual(local32, 21, {&local2});
@@ -125,6 +128,7 @@ void UnitDebugInspector_PrintUnitPanel(UnitDebugInspector* self, Object_10* unit
     for (;;) {
         const s32 value_348 = unit2->field_348;
         if (value_348 == 0 || value >= u32(unit2->field_34C - value_348 >> 2)) break;
+        checked::checkIndex<4>(advance(unit2, 836), value);
         ++value;
     }
     self->field_4 += 2e+01f;

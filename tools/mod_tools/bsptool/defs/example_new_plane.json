@@ -1,0 +1,19 @@
+{
+ "name": "F-15E thu (vi du)",
+ "vehicles": [
+  {"id": 1099, "comment": "F-15E Strike Eagle (vi du new-plane, khong cai)", "base": 1024,
+   "set": {"Name": "F-15E Strike Eagle", "ShortName": "F-15E", "MaxSpd": 165, "HP": 2600,
+           "Comment": "F-15E Strike Eagle",
+           "Platforms": {"60": {"$delete": true}},
+           "DropAngle": {"$call": "DEG", "args": [15]}}}
+ ],
+ "devices": [
+  {"id": 2099, "mode": "arcade", "comment": "AIM-9X (vi du)", "base": 775, "set": {"Name": "AIM-9X Sidewinder"}}
+ ],
+ "bullets": [],
+ "unitlib": [
+  {"vc": 1099, "group": 4, "after_vc": 1024, "comment": "USA - F-15E Strike Eagle (vi du)",
+   "fields": {"Name": "USA - McDonnell Douglas F-15E Strike Eagle", "GUITextureBackGround": "f15eagle_ul.tga",
+              "GUITextureForeGround": "fighter_l.tga", "Description": ["", "", "F-15E (vi du bsptool new-plane)."]}}
+ ]
+}

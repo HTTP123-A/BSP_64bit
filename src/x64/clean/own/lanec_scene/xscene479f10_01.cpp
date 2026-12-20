@@ -136,8 +136,9 @@ void STL_Pod18Range_Copy(float* to, float* to2, Object_9* object) {
 
 // 4803A0
 s32 function_4803A0(Object_12* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
-    return self->field_4 + arg1 * 12;
+    const u32 first = at<u32>(self, 4);
+    if (!first || u32(arg1) >= u32(s32(at<u32>(self, 8) - first) / 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+    return s32(u32(self->field_4) + u32(arg1) * 12u);
 }
 
 // 481D40

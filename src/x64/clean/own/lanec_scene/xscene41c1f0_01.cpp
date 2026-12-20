@@ -97,6 +97,7 @@ Object_12* function_5357E0(s32 arg1, s32 arg2, s32* to) {
 
 // 562F80
 Object_21* STL_LeaderboardRowVector_EraseRange(Object_20* self, Object_21* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (arg3 != arg5) {
         auto* result = exe::function_562C10(arg5, self->leaderboardRow_8, arg3);
         auto* leaderboardRow_8 = self->leaderboardRow_8.get();
@@ -172,11 +173,12 @@ Object_7* STL_WString_AssignSubstr(Object_7* self, Object_7* source, u32 pos, u3
 
 // 6226F0
 Object_34* function_6226F0(Object_33* self, Object_34* object, s32 arg2, s32* to, s32 arg4, s32* to2) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (to != to2) {
         auto* child_8 = self->field_8.get();
-        auto* p = to + (s32(addressOf(child_8) - addressOf(to2)) >> 2);
+        auto* p = advance(to, s32((addressOf(child_8) - addressOf(to2)) & ~3u));
         Object_35* object2 = pointer<Object_35>(s32(addressOf(to) - addressOf(to2)));
-        for (; to2 != child_8; ++to2) at<s32>(object2, s32(addressOf(to2))) = *to2;
+        for (; to2 != child_8; to2 = advance(to2, 4)) at<s32>(object2, s32(addressOf(to2))) = *to2;
         self->field_8.address = addressOf(p);
     }
     object->field_4.address = addressOf(to);

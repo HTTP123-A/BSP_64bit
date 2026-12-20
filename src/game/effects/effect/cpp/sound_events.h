@@ -65,10 +65,6 @@ inline void __fastcall sendEventParameters(SoundEvent* self, Edx) {
 // the range of a parameter; the first one when the name is unknown
 inline ParameterRange* __fastcall findEventParameter(const SoundEvent* self, Edx, ParameterRange* out, const char* name) {
     const SoundOptions* const options = optionsOf(self->sample);
-    if (options->parameterCount <= 0) {
-        *out = {0, 0.0f, 0.0f, nullptr};
-        return out;
-    }
     int32_t found = 0;
     for (int32_t i = 0; i < options->parameterCount; ++i)
         if (compareNoCase(options->parameters[i].name, name) == 0) { found = i; break; }

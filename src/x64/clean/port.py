@@ -180,8 +180,8 @@ if __name__=='__main__':
     if a[0]=='overlay': overlay()
     elif a[0]=='changes':                                                # clean\\changes\\*.tsv -> MOD_CHANGES.tsv
         L=sorted({l.rstrip('\r\n') for f in sorted(os.listdir(C+'/changes')) if f.endswith('.tsv') for l in open(C+'/changes/'+f,encoding='utf-8') if l.strip()})
-        bad=[l for l in L if l.count('\t')!=6]; assert not bad,bad[:3]
-        open(C+'/MOD_CHANGES.tsv','w',encoding='utf-8',newline='\n').write('va\tmodule\tkind\tdifference\tsource\tswitch\tstate\n'+'\n'.join(L)+'\n'); print('MOD_CHANGES.tsv:',len(L),'rows,',sum(l.endswith('open') for l in L),'open')
+        bad=[l for l in L if l.count('\t')!=7]; assert not bad,bad[:3]
+        open(C+'/MOD_CHANGES.tsv','w',encoding='utf-8',newline='\n').write('va\tmodule\tkind\tdifference\tsource\tswitch\tstate\tproof\n'+'\n'.join(L)+'\n'); print('MOD_CHANGES.tsv:',len(L),'rows,',sum(l.split('\t')[6]=='open' for l in L),'open')
     elif a[0]=='lib':                                                    # clean.lib = every module object; the lead's build.py links it whole
         tr=subprocess.run(['git','ls-files',C+'/own'],cwd=C,capture_output=True,text=True).stdout.split(); NO=[n for n,m in MOD.items() if not os.path.exists(C+'\\obj\\'+n+'.obj') or 'own' in m and 'own/'+m['own'] not in tr]; print('left out (not committed or no object):',*NO)
         O=[C+'\\obj\\'+n+'.obj' for n in MOD if n not in NO]+sorted({C+'\\obj\\x_'+os.path.basename(x)[:-4]+'.obj' for n,m in MOD.items() if n not in NO for x in m.get('extra',[])}); r=next(p+'\\lib.exe' for p in P if os.path.exists(p+'\\lib.exe'))

@@ -1,5 +1,6 @@
 // xmenuab5850e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuab5850e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -55,7 +56,9 @@ Object_4* function_AB58F0(Object_4* self, Object_5* source) {
     self->field_8 = result;
     self->field_C = s32(addressOf(bad_alloc_std)) * 64 + result;
     const s32 value_8 = source->field_8;
+    checked::checkIteratorRange(source->field_4, value_8);
     const u32 value_42 = source->field_4;
+    checked::checkIteratorRange(value_42, source->field_8);
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_AB4B80(value_42, value_8, self->field_4, self, value, value);
     return self;
@@ -133,6 +136,7 @@ void function_AB6430(GuiIcon* self, GuiTextureRef* guiTextureRef, s32 arg2) {
         exe::function_AB63A0(object, guiTextureRef);
     }
     else {
+        checked::checkIndexShift<6>(object, value2);
         exe::GuiRecord40_Assign(value2 * 64 + object->field_4, guiTextureRef);
     }
     if (self->currentState == u16(arg2)) callVirtual(self, 35 /* RebuildCurrentState */);
@@ -291,8 +295,11 @@ void GuiText_RegisterClipParameters(GuiText* self) {
     auto* child_0 = self->children.field_4->field_0.get();
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return;
+        checked::checkIterator(child_0 != object->field_4.get());
         callVirtual(child_0->field_8.get(), 28);
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }
@@ -304,8 +311,10 @@ void TextContext_ClearGlyphChildren(TextContext* self) {
     for (;;) {
         auto* child_198 = self->field_198.get();
         if (!child_198 || value >= u32(s32(self->field_19C.address - addressOf(child_198)) >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x194), value);
         const s32 value2 = value * 4;
-        exe::GuiWidget_DetachChild(self, self->field_198->items_0[s32(value)]);
+        exe::GuiWidget_DetachChild(self, advance(self->field_198.get(), value2)->items_0[0]);
+        checked::checkIndex<4>(advance(self, 0x194), value);
         auto* child_1982 = self->field_198.get();
         Object_22* object = pointer<Object_22>(at<s32>(child_1982, value2));
         auto* object2 = advance(child_1982, value2);
@@ -316,7 +325,9 @@ void TextContext_ClearGlyphChildren(TextContext* self) {
         ++value;
     }
     auto* child_19C = self->field_19C.get();
+    checked::checkIteratorRange(self->field_198.address, addressOf(child_19C));
     auto* child_1983 = self->field_198.get();
+    checked::checkIteratorRange(addressOf(child_1983), self->field_19C.address);
     if (child_1983 == child_19C) return;
     const s32 value3 = s32(self->field_19C.address - addressOf(child_19C)) >> 2;
     const s32 value4 = value3 * 4;

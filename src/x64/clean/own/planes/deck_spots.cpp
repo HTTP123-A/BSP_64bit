@@ -10,9 +10,13 @@ Vec3 localPlace(const Unit* to, const Unit* u) { const Vec3 place = placeOf(u); 
 // ---- one plane stands still, the other comes down behind it: does the second one have to wait?
 bool isInTheWay(const Plane* behind, const Plane* ahead) {
     if (!behind || !ahead || behind == ahead || (!behind->isLanding && ahead->isLanding)) return false;
-    const bool isBomber = call<bool>(::game::exe::fn::planes::isParkBomber, ahead);           // needs more room
-    const float rolls = std::max(isBomber ? 1.8f : 0.0f, speedOf(behind) - 4.1666667f);
-    const float room = std::max(isBomber ? 12.0f : 2.0f, rolls * (isBomber ? 5.0f : 2.0f));
+    const auto isBomber = [ahead] { return call<bool>(::game::exe::fn::planes::isParkBomber, ahead); };   // needs more room; the exe asks three times (6CDFDB, 6CE00A, 6CE039)
+    (void)callVirtualFloat(behind, 20);                                        // 6CDFB2: asked, the answer is dropped
+    (void)placeOf(behind);                                                     // 6CDFC1: its place in the world is brought up to date
+    const float faster = speedOf(behind) - 4.1666667f;                        // 6CDFCD: the speed comes before the question what plane is ahead
+    const float rolls = std::max(isBomber() ? 1.8f : 0.0f, faster);
+    const float braked = rolls * (isBomber() ? 5.0f : 2.0f);
+    const float room = std::max(isBomber() ? 12.0f : 2.0f, braked);
     const auto size = [](const Plane* p, u32 offset) { return at<float>(p->cls.get(), offset); };
     const float reach = (size(behind, 0xA0) + size(ahead, 0xA0)) * 0.5f + room;    // how far ahead of its middle it needs the deck to be free
     const Vec3 local = localPlace(behind, ahead);
@@ -171,8 +175,11 @@ enum Motion : s32 { kRests = 0, kGoesUp = 1, kGoesDown = 2 };
 void carry(Elevator* e) {                                                    // the plane stands on it
     Plane* p = e->plane.get();
     if (!p) return;
+    const float depth = e->depth < 0.0f ? 0.0f : e->depth > e->deepest ? e->deepest : e->depth;
+    const Vec3 place = e->place - Vec3{0.0f, depth, 0.0f} + e->offset;
     call(::game::exe::fn::planes::foldWings, p);
-    at<Matrix>(p, 0x74).place.v = e->place - Vec3{0.0f, std::clamp(e->depth, 0.0f, std::max(e->deepest, 0.0f)), 0.0f} + e->offset;
+    p = e->plane.get();
+    at<Matrix>(p, 0x74).place.v = place;
     call(::game::exe::fn::entity::forgetWorld, p);
     callVirtual(&at<u32>(p, 0x310), 3);
     callVirtual(p, 54);
@@ -235,7 +242,9 @@ bool mayRollToLift(const CarrierSpot* s, const Plane* p, u32, float, float) {
     return left >= stop + room + 5.0f || call<bool>(::game::exe::fn::planes::liftIsFree, s, {p});
 }
 bool runwayIsFree(const CarrierSpot* s) {                                    // all have rolled far enough for one more to come down
-    for (const auto& one : s->users) {
+    const u32 end = s->users.items.address + static_cast<u32>(s->users.count) * static_cast<u32>(sizeof(Ref<Plane>));   // 6D0540 / 6D05E6: a walk until the address equals the end (jne), 32 bits
+    for (u32 at = s->users.items.address; at != end; at += sizeof(Ref<Plane>)) {
+        const Ref<Plane>& one = *reinterpret_cast<const Ref<Plane>*>(static_cast<uintptr_t>(at));
         const Vec3 place = placeOf(one.get());
         Vec3 room;
         if (call<const Vec3*>(::game::exe::fn::planes::fromTouchdown, s->airSide()->holder.get(), {&room, &place})->z < tuningNumber(0x520)) return false;

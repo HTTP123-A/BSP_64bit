@@ -1,5 +1,6 @@
 // xmenuac85a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuac85a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -274,6 +275,7 @@ void function_ACAFD0(Object_19* self, s32 extra, Object_20* object, u32, u32, u3
 
 // ACB170
 Object_22* function_ACB170(Object_21* self, Object_22* object, s32 arg2, Object_14* object2, s32 arg4, Object_14* object3) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (object2 != object3) {
         auto* result = exe::function_ACAF10(object3, self->field_8, object2);
         exe::STL_DwordVectorRecordRange_Destroy(result, self->field_8, self, object);

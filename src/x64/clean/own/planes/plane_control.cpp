@@ -6,8 +6,14 @@ namespace game::planes {
 void Follower::step(float wanted, float seconds) {
     if (seconds <= 0.0f) return;
     const float wantedRate = (wanted - value) / std::max(seconds, 0.2f);
-    rate = std::clamp(stepTowards(rate, wantedRate, acceleration * seconds), -mostRate, mostRate);
-    value = std::clamp(value + rate * seconds, low, high);
+    const float step = acceleration * seconds;
+    if (wantedRate >= rate) rate = std::min(wantedRate, rate + step);
+    else rate = std::max(wantedRate, rate - step);
+    if (rate < -mostRate) rate = -mostRate;
+    else if (rate > mostRate) rate = mostRate;
+    value += rate * seconds;
+    if (value < low) value = low;
+    else if (value > high) value = high;
 }
 namespace {
 // ---- the stick
@@ -130,7 +136,8 @@ void stepFollower(Follower* f, float wanted, float seconds) { f->step(wanted, se
 
 // ---- after a push from outside the plane keeps a direction; the more it has to turn, the shorter
 void holdDirection(Plane* p, const Vec3* direction, float seconds) {
-    Vec3 way = unit(*direction);
+    const float size = lengthAsExe(*direction);
+    Vec3 way = *direction * (size > 0.0f ? 1.0f / size : 0.0f);
     if (std::fabs(way.x) + std::fabs(way.z) > 0.1f) {
         const float gap = std::fabs(wrapAngle(std::atan2(way.x, way.z) - callVirtualFloat(p, 20)));
         seconds *= interpolateClamped(0.2617994f, 1.0f, 1.0471976f, 0.4f, gap);
@@ -177,7 +184,7 @@ void updateAngles(Plane* p, float seconds) {
     }
     const float climb = p->climb, climbBefore = p->climbBefore;
     const Vec3 way = p->flight.velocity, wayBefore = p->flight.velocityBefore;
-    if (lengthFromSquares(way.x * way.x + way.z * way.z + way.y * way.y) > 0.1) {   // the exe compares with the double 0.1
+    if (lengthFromSquares(way.y * way.y + way.x * way.x + way.z * way.z) > 0.1) {   // 7C1C0B: (y*y + x*x) + z*z in this order   // the exe compares with the double 0.1
         p->climb = climbOf(way);
         p->climbBefore = climbOf(wayBefore);
     }

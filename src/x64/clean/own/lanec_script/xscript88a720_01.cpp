@@ -1,5 +1,6 @@
 // xscript88a720_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript88a720_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -551,28 +552,25 @@ EntityPose* LuaBinding_SortByDistance(LuaBinding* self) {
     }
     const u32 value_8 = local.field_8;
     auto* entityPose_4 = local.entityPose_4.get();
-    if (addressOf(entityPose_4) > value_8) entityPose_4 = local.entityPose_4.get();
+    checked::checkIteratorRange(addressOf(entityPose_4), value_8);
+    if (addressOf(entityPose_4) > value_8) {
+        entityPose_4 = local.entityPose_4.get();
+        checked::checkIteratorRange(addressOf(entityPose_4), local.field_8);
+    }
     exe::STL_Sort_IntroLoop8(entityPose_4, value_8, s32(value_8) - s32(addressOf(entityPose_4)) >> 3);
     LuaObject luaObject3{};
     exe::LuaObject_NewTable(&local.field_2C.owned, &luaObject3);
     u32 value3 = 0u;
     LuaObject* luaObject_14{};
     u32 value4{};
-    u32 value5{};
     for (;;) {
         auto* entityPose_42 = local.entityPose_4.get();
         if (!entityPose_42 || value3 >= u32(s32(local.field_8) - s32(addressOf(entityPose_42)) >> 3)) break;
-        do {
-            luaObject_14 = local.luaObject_14.get();
-            value4 = at<s32>(entityPose_42, s32(value3) * 8);
-            if (luaObject_14) {
-                value5 = s32(local.luaObject_18.address - addressOf(luaObject_14)) / 20;
-                if (value4 < value5) break;
-            }
-            luaObject_14 = local.luaObject_14.get();
-        } while (false);
+        luaObject_14 = local.luaObject_14.get();
+        value4 = at<s32>(entityPose_42, s32(value3 * 8));
+        checked::checkIterator(luaObject_14 && value4 < u32(s32(local.luaObject_18.address - addressOf(luaObject_14)) / 20));
         ++value3;
-        exe::LuaObject_SetObjectAtIndex(&luaObject3, value3, advance(luaObject_14, s32(value4) * 20));
+        exe::LuaObject_SetObjectAtIndex(&luaObject3, value3, advance(luaObject_14, s32(value4 * 20)));
     }
     auto* resultCount = exe::LuaObject_ResultCount(&local.field_2C.owned);
     auto* destruct3 = exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, exe::LuaObject_Destruct(&luaObject3, resultCount)));

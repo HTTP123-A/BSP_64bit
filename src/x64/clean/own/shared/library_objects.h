@@ -138,7 +138,8 @@ template <int SIZE, int OWNER, int STACK, int HEIGHT> void giveBack(ObjectPool* 
     const u32 number = *reinterpret_cast<u32*>(object + OWNER);
     u8* block = pool->blocks[static_cast<s32>(number)].get();
     u16& height = freeCount<HEIGHT>(block);
-    reinterpret_cast<u16*>(block + STACK)[height++] = static_cast<u16>((object - block) / SIZE);
+    reinterpret_cast<u16*>(block + STACK)[height] = static_cast<u16>((object - block) / SIZE);
+    ++height;
     pool->firstFree = std::min(pool->firstFree, number);
 }
 template <int COUNT, int SIZE, int OWNER, int HEIGHT> void freeEmptyBlocks(ObjectPool* pool) {

@@ -65,6 +65,10 @@ void StringTableRows_Resize(StringTableRows* self, s32 argument2) {
 // B82650
 // to polish: 4 places without a name
 Object_5* SceneRegistry_EqualRange(SceneRegistry* self, Object_5* object, u32* to) {
+    const auto checkIndex = [self](u32 index) {
+        const u32 first = self->field_14.address;
+        if (!first || index >= u32(s32(self->field_18 - first) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+    };
     const s32 value = *to ^ 0xDEADBEEFu;
     const s32 value2 = value % 0x1f31d * 16807;
     const s32 value3 = value / 0x1f31d * 2836;
@@ -73,15 +77,27 @@ Object_5* SceneRegistry_EqualRange(SceneRegistry* self, Object_5* object, u32* t
     const u32 value_20 = self->field_20;
     u32 value5 = value_20 & value4;
     if (self->field_24 <= value5) value5 = s32(value5) + -1 - s32(value_20 >> 1);
-    SceneRegistry* sceneRegistry_0 = pointer<SceneRegistry>(at<s32>(self->field_14, s32(value5) * 8 + 4));
+    checkIndex(value5);
+    SceneRegistry* sceneRegistry_0 = pointer<SceneRegistry>(at<s32>(self->field_14, s32(u32(value5) * 8 + 4)));
     auto* sceneRegistry = as<SceneRegistry>(&self->sceneRegistry_4);
+    if (addressOf(sceneRegistry) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value6 = value5 + 1;
-    for (; at<s32>(self->field_14, value6 * 8 + 4) != s32(addressOf(sceneRegistry_0)); sceneRegistry_0 = sceneRegistry_0->sceneRegistry_0.get()) {
+    for (;;) {
+        checkIndex(value6);
+        if (at<s32>(self->field_14, s32(u32(value6) * 8 + 4)) == s32(addressOf(sceneRegistry_0))) break;
+        if (addressOf(sceneRegistry) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(sceneRegistry_0) == at<u32>(addressOf(sceneRegistry), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (sceneRegistry_0->sceneRegistry_8.address >= *to) {
             auto* sceneRegistry_02 = sceneRegistry_0;
-            while (at<s32>(self->field_14, value6 * 8 + 4) != s32(addressOf(sceneRegistry_02)) && *to >= sceneRegistry_02->sceneRegistry_8.address) {
+            for (;;) {
+                checkIndex(value6);
+                if (at<s32>(self->field_14, s32(u32(value6) * 8 + 4)) == s32(addressOf(sceneRegistry_02))) break;
+                if (sceneRegistry_02 == sceneRegistry->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
+                if (*to < sceneRegistry_02->sceneRegistry_8.address) break;
+                if (sceneRegistry_02 == sceneRegistry->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
                 sceneRegistry_02 = sceneRegistry_02->sceneRegistry_0.get();
             }
+            if (addressOf(sceneRegistry) == 0 || addressOf(sceneRegistry) != addressOf(sceneRegistry)) call(::game::exe::fn::crt::invalidParameter, 0);
             if (sceneRegistry_0 == sceneRegistry_02) break;
             object->sceneRegistry_C.address = addressOf(sceneRegistry_02);
             object->sceneRegistry_0.address = addressOf(sceneRegistry);
@@ -89,6 +105,8 @@ Object_5* SceneRegistry_EqualRange(SceneRegistry* self, Object_5* object, u32* t
             object->sceneRegistry_4.address = addressOf(sceneRegistry_0);
             return object;
         }
+        if (sceneRegistry_0 == sceneRegistry->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
+        sceneRegistry_0 = sceneRegistry_0->sceneRegistry_0.get();
     }
     auto* sceneRegistry_4 = sceneRegistry->sceneRegistry_4.get();
     object->sceneRegistry_4.address = addressOf(sceneRegistry_4);
@@ -101,6 +119,12 @@ Object_5* SceneRegistry_EqualRange(SceneRegistry* self, Object_5* object, u32* t
 // B827C0
 // to polish: 5 places without a name
 Object_7* SceneRegistry_EraseListEntry(SceneRegistry* self, Object_7* object, s32 arg2, SceneRegistry* sceneRegistry) {
+    const auto checkIndex = [self](u32 index) {
+        const u32 first = self->field_14.address;
+        if (!first || index >= u32(s32(self->field_18 - first) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+    };
+    if (u32(arg2) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(sceneRegistry) == at<u32>(u32(arg2), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value = sceneRegistry->sceneRegistry_8.address ^ 0xDEADBEEFu;
     const s32 value2 = value % 0x1f31d * 16807;
     const s32 value3 = value / 0x1f31d * 2836;
@@ -110,17 +134,24 @@ Object_7* SceneRegistry_EraseListEntry(SceneRegistry* self, Object_7* object, s3
     u32 value5 = value_20 & value4;
     if (self->field_24 <= value5) value5 = s32(value5) + -1 - s32(value_20 >> 1);
     for (;;) {
+        checkIndex(value5);
         auto* child_14 = self->field_14.get();
-        if (at<s32>(child_14, s32(value5) * 8 + 4) != s32(addressOf(sceneRegistry))) break;
-        SceneRegistry* sceneRegistry2 = pointer<SceneRegistry>(at<s32>(self->field_14, s32(value5) * 8 + 4));
+        if (at<s32>(child_14, s32(u32(value5) * 8 + 4)) != s32(addressOf(sceneRegistry))) break;
+        checkIndex(value5);
+        SceneRegistry* sceneRegistry2 = pointer<SceneRegistry>(at<s32>(self->field_14, s32(u32(value5) * 8 + 4)));
         auto* sceneRegistry3 = as<SceneRegistry>(&self->sceneRegistry_4);
+        if (addressOf(sceneRegistry3) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(sceneRegistry3) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(sceneRegistry2) == at<u32>(addressOf(sceneRegistry3), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* sceneRegistry_0 = sceneRegistry2->sceneRegistry_0.get();
+        checkIndex(value5);
         auto* child_142 = self->field_14.get();
-        at<s32>(child_142, s32(value5) * 8) = addressOf(sceneRegistry3);
-        at<s32>(child_142, s32(value5) * 8 + 4) = addressOf(sceneRegistry_0);
+        at<s32>(child_142, s32(u32(value5) * 8)) = addressOf(sceneRegistry3);
+        at<s32>(child_142, s32(u32(value5) * 8 + 4)) = addressOf(sceneRegistry_0);
         if (value5 == 0u) break;
         --value5;
     }
+    if (addressOf(sceneRegistry) == at<u32>(u32(arg2), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* sceneRegistry_02 = sceneRegistry->sceneRegistry_0.get();
     if (sceneRegistry != self->sceneRegistry_8.get()) {
         sceneRegistry->sceneRegistry_4->sceneRegistry_0.address = addressOf(sceneRegistry_02);
@@ -269,15 +300,19 @@ void SceneRegistry_ResizeBucketBoundaries(SceneRegistry* self, u32 arg1, SceneRe
     if (value < arg1) {
         const s32 value2 = sceneRegistry_4 ? s32(self->sceneRegistry_8.address - addressOf(sceneRegistry_4)) >> 3 : 0;
         auto* sceneRegistry_8 = self->sceneRegistry_8.get();
+        if (addressOf(sceneRegistry_4) > addressOf(sceneRegistry_8)) call(::game::exe::fn::crt::invalidParameter, 0);
         exe::SceneRegistryVector_InsertRepeatedPair(self, self, sceneRegistry_8, s32(arg1) - value2, &local);
         return;
     }
     if (sceneRegistry_4) {
         auto* sceneRegistry_82 = self->sceneRegistry_8.get();
         if (arg1 < u32(s32(addressOf(sceneRegistry_82) - addressOf(sceneRegistry_4)) >> 3)) {
+            if (addressOf(sceneRegistry_4) > addressOf(sceneRegistry_82)) call(::game::exe::fn::crt::invalidParameter, 0);
             auto* sceneRegistry_42 = self->sceneRegistry_4.get();
+            if (addressOf(sceneRegistry_42) > self->sceneRegistry_8.address) call(::game::exe::fn::crt::invalidParameter, 0);
             local.sceneRegistry_4.address = addressOf(sceneRegistry_42);
-            auto* sceneRegistry3 = advance(sceneRegistry_42, s32(arg1) * 8);
+            auto* sceneRegistry3 = advance(sceneRegistry_42, s32(arg1 * 8));
+            if (addressOf(sceneRegistry3) > self->sceneRegistry_8.address || addressOf(sceneRegistry3) < self->sceneRegistry_4.address) call(::game::exe::fn::crt::invalidParameter, 0);
             exe::SceneRegistryVector_ErasePairRange(self, &local, self, sceneRegistry3, self, sceneRegistry_82);
         }
     }
@@ -290,10 +325,13 @@ void SceneRegistry_AssignBucketBoundaries(SceneRegistry* self, s32 arg1, Object_
     Object_14 local{};
     local.sceneRegistry_0.address = object->sceneRegistry_0.address;
     local.sceneRegistry_4.address = addressOf(sceneRegistry_4);
+    if (self->sceneRegistry_4.address > addressOf(sceneRegistry_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* sceneRegistry_42 = self->sceneRegistry_4.get();
+    if (addressOf(sceneRegistry_42) > self->sceneRegistry_8.address) call(::game::exe::fn::crt::invalidParameter, 0);
     Object_14 local2{};
     exe::SceneRegistryVector_ErasePairRange(self, &local2, self, sceneRegistry_42, self, sceneRegistry_8);
     auto* sceneRegistry_43 = self->sceneRegistry_4.get();
+    if (addressOf(sceneRegistry_43) > self->sceneRegistry_8.address) call(::game::exe::fn::crt::invalidParameter, 0);
     exe::SceneRegistryVector_InsertRepeatedPair(self, self, sceneRegistry_43, arg1, &local);
 }
 
@@ -315,6 +353,10 @@ SceneRegistry* SceneRegistry_Construct(SceneRegistry* self, u8* to, u32) {
 // B83700
 // to polish: 17 places without a name
 Object_16* SceneRegistry_InsertUnique(SceneRegistry* self, Object_16* object, u32* to) {
+    const auto checkIndex = [self](u32 index) {
+        const u32 first = self->field_14.address;
+        if (!first || index >= u32(s32(self->field_18 - first) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+    };
     const u32 value_24 = self->field_24;
     if (value_24 <= self->field_C >> 2) {
         auto* child_14 = self->field_14.get();
@@ -331,33 +373,45 @@ Object_16* SceneRegistry_InsertUnique(SceneRegistry* self, Object_16* object, u3
         }
         const u32 value3 = self->field_24 - (self->field_20 >> 1) - 1;
         auto* sceneRegistry2 = as<SceneRegistry>(&self->sceneRegistry_4);
-        SceneRegistry* sceneRegistry_0 = pointer<SceneRegistry>(at<s32>(sceneRegistry->sceneRegistry_4, s32(value3) * 8 + 4));
+        checkIndex(value3);
+        SceneRegistry* sceneRegistry_0 = pointer<SceneRegistry>(at<s32>(sceneRegistry->sceneRegistry_4, s32(u32(value3) * 8 + 4)));
+        if (addressOf(sceneRegistry2) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
         u32 i{};
         SceneRegistry* sceneRegistry_4{};
         SceneRegistry* sceneRegistry_42{};
         SceneRegistry* sceneRegistry_43{};
         SceneRegistry* sceneRegistry_44{};
         SceneRegistry* sceneRegistry_45{};
-        while (at<s32>(sceneRegistry->sceneRegistry_4, s32(value3) * 8 + 12) != s32(addressOf(sceneRegistry_0))) {
+        for (;;) {
+            checkIndex(value3 + 1);
+            if (at<s32>(sceneRegistry->sceneRegistry_4, s32(value3 * 8 + 12)) == s32(addressOf(sceneRegistry_0))) break;
+            if (addressOf(sceneRegistry2) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+            if (addressOf(sceneRegistry_0) == at<u32>(addressOf(sceneRegistry2), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
             const s32 value4 = sceneRegistry_0->sceneRegistry_8.address ^ 0xDEADBEEFu;
             const s32 value5 = value4 % 0x1f31d * 16807;
             const s32 value6 = value4 / 0x1f31d * 2836;
             u32 value7 = value5 - value6;
             if (value5 - value6 < 0) value7 += 0x7FFFFFFFu;
             if ((value7 & self->field_20) == value3) {
+                if (sceneRegistry_0 == sceneRegistry2->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
                 sceneRegistry_0 = sceneRegistry_0->sceneRegistry_0.get();
             }
             else {
                 auto* sceneRegistry_46 = sceneRegistry2->sceneRegistry_4.get();
+                auto* const iteratorOwner = sceneRegistry2;
+                if (sceneRegistry_0 == sceneRegistry2->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
                 auto* sceneRegistry_02 = sceneRegistry_0->sceneRegistry_0.get();
+                if (iteratorOwner != sceneRegistry2) call(::game::exe::fn::crt::invalidParameter, 0);
                 if (sceneRegistry_02 != sceneRegistry_46) {
                     u32 value8 = value3;
                     for (;;) {
+                        checkIndex(value8);
                         sceneRegistry_45 = sceneRegistry->sceneRegistry_4.get();
-                        if (at<s32>(sceneRegistry_45, s32(value8) * 8 + 4) != s32(addressOf(sceneRegistry_0))) break;
+                        if (at<s32>(sceneRegistry_45, s32(u32(value8) * 8 + 4)) != s32(addressOf(sceneRegistry_0))) break;
+                        checkIndex(value8);
                         sceneRegistry_42 = sceneRegistry->sceneRegistry_4.get();
-                        at<s32>(sceneRegistry_42, s32(value8) * 8) = addressOf(sceneRegistry2);
-                        at<s32>(sceneRegistry_42, s32(value8) * 8 + 4) = addressOf(sceneRegistry_02);
+                        at<s32>(sceneRegistry_42, s32(u32(value8) * 8)) = addressOf(sceneRegistry2);
+                        at<s32>(sceneRegistry_42, s32(u32(value8) * 8 + 4)) = addressOf(sceneRegistry_02);
                         if (value8 == 0u) break;
                         --value8;
                     }
@@ -372,21 +426,26 @@ Object_16* SceneRegistry_InsertUnique(SceneRegistry* self, Object_16* object, u3
                     sceneRegistry_0->sceneRegistry_4.address = addressOf(sceneRegistry_48);
                     auto* sceneRegistry_49 = sceneRegistry2->sceneRegistry_4.get();
                     sceneRegistry_0 = sceneRegistry_49->sceneRegistry_4.get();
+                    if (sceneRegistry_0 == sceneRegistry_49) call(::game::exe::fn::crt::invalidParameter, 0);
                     auto* sceneRegistry_410 = sceneRegistry2->sceneRegistry_4.get();
                     const s32 value9 = self->field_24 + 1;
+                    checkIndex(value9);
                     auto* sceneRegistry_411 = sceneRegistry->sceneRegistry_4.get();
-                    at<s32>(sceneRegistry_411, value9 * 8) = addressOf(sceneRegistry2);
-                    at<s32>(sceneRegistry_411, value9 * 8 + 4) = addressOf(sceneRegistry_410);
+                    at<s32>(sceneRegistry_411, s32(u32(value9) * 8)) = addressOf(sceneRegistry2);
+                    at<s32>(sceneRegistry_411, s32(u32(value9) * 8 + 4)) = addressOf(sceneRegistry_410);
                 }
                 for (i = self->field_24; value3 < i; --i) {
                     sceneRegistry_44 = sceneRegistry2->sceneRegistry_4.get();
+                    checkIndex(i);
                     sceneRegistry_4 = sceneRegistry->sceneRegistry_4.get();
-                    if (at<s32>(sceneRegistry_4, s32(i) * 8 + 4) != s32(addressOf(sceneRegistry_44))) break;
+                    if (at<s32>(sceneRegistry_4, s32(u32(i) * 8 + 4)) != s32(addressOf(sceneRegistry_44))) break;
+                    checkIndex(i);
                     sceneRegistry_43 = sceneRegistry->sceneRegistry_4.get();
-                    at<s32>(sceneRegistry_43, s32(i) * 8) = addressOf(sceneRegistry2);
-                    at<s32>(sceneRegistry_43, s32(i) * 8 + 4) = addressOf(sceneRegistry_0);
+                    at<s32>(sceneRegistry_43, s32(u32(i) * 8)) = addressOf(sceneRegistry2);
+                    at<s32>(sceneRegistry_43, s32(u32(i) * 8 + 4)) = addressOf(sceneRegistry_0);
                 }
                 auto* sceneRegistry_412 = sceneRegistry2->sceneRegistry_4.get();
+                if (iteratorOwner != sceneRegistry2) call(::game::exe::fn::crt::invalidParameter, 0);
                 if (sceneRegistry_02 == sceneRegistry_412) break;
                 sceneRegistry_0 = sceneRegistry_02;
             }
@@ -402,36 +461,50 @@ Object_16* SceneRegistry_InsertUnique(SceneRegistry* self, Object_16* object, u3
     u32 value14 = value13 & value_202;
     if (self->field_24 <= value14) value14 = s32(value14) + -1 - s32(value_202 >> 1);
     const s32 value15 = value14 + 1;
-    SceneRegistry* sceneRegistry_413 = pointer<SceneRegistry>(at<s32>(self->field_14, value15 * 8 + 4));
+    checkIndex(value15);
+    SceneRegistry* sceneRegistry_413 = pointer<SceneRegistry>(at<s32>(self->field_14, s32(u32(value15) * 8 + 4)));
     auto* sceneRegistry3 = as<SceneRegistry>(&self->sceneRegistry_4);
+    if (addressOf(sceneRegistry3) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     bool leave = false;
     do {
-        if (at<s32>(self->field_14, s32(value14) * 8 + 4) == s32(addressOf(sceneRegistry_413))) {
+        checkIndex(value14);
+        if (at<s32>(self->field_14, s32(u32(value14) * 8 + 4)) == s32(addressOf(sceneRegistry_413))) {
             leave = true;
             break;
         }
+        if (addressOf(sceneRegistry3) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
         sceneRegistry_413 = sceneRegistry_413->sceneRegistry_4.get();
+        if (sceneRegistry_413 == sceneRegistry3->sceneRegistry_4.get()) {
+            call(::game::exe::fn::crt::invalidParameter, 0);
+            if (sceneRegistry_413 == sceneRegistry3->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
+        }
     } while (*to < sceneRegistry_413->sceneRegistry_8.address);
     if (!leave) {
+        if (sceneRegistry_413 == sceneRegistry3->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
         if (sceneRegistry_413->sceneRegistry_8.address >= *to) {
             object->sceneRegistry_0.address = addressOf(sceneRegistry3);
             object->sceneRegistry_4.address = addressOf(sceneRegistry_413);
             object->field_8 = 0;
             return object;
         }
+        if (sceneRegistry_413 == sceneRegistry3->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
         sceneRegistry_413 = sceneRegistry_413->sceneRegistry_0.get();
     }
     auto* allocateListNode = exe::SceneRegistry_AllocateListNode(sceneRegistry_413, sceneRegistry_413->sceneRegistry_4, to);
     exe::SceneRegistry_GrowListSizeChecked(sceneRegistry3, 1);
     sceneRegistry_413->sceneRegistry_4.address = addressOf(allocateListNode);
     allocateListNode->sceneRegistry_4->sceneRegistry_0.address = addressOf(allocateListNode);
+    if (addressOf(sceneRegistry3) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* sceneRegistry_414 = sceneRegistry_413->sceneRegistry_4.get();
+    if (sceneRegistry_414 == sceneRegistry3->sceneRegistry_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
     for (;;) {
+        checkIndex(value14);
         auto* child_142 = self->field_14.get();
-        if (at<s32>(child_142, s32(value14) * 8 + 4) != s32(addressOf(sceneRegistry_413))) break;
+        if (at<s32>(child_142, s32(u32(value14) * 8 + 4)) != s32(addressOf(sceneRegistry_413))) break;
+        checkIndex(value14);
         auto* child_143 = self->field_14.get();
-        at<s32>(child_143, s32(value14) * 8) = addressOf(sceneRegistry3);
-        at<s32>(child_143, s32(value14) * 8 + 4) = addressOf(sceneRegistry_414);
+        at<s32>(child_143, s32(u32(value14) * 8)) = addressOf(sceneRegistry3);
+        at<s32>(child_143, s32(u32(value14) * 8 + 4)) = addressOf(sceneRegistry_414);
         if (value14 == 0u) break;
         --value14;
     }

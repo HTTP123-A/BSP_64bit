@@ -153,8 +153,8 @@ World* createWorld(Engine& e, const WorldDescription& d) {
     return world;
 }
 void removeWorld(Engine& e, World* world) {
-    if (!world || indexOf(e.worlds, world) < 0) return;
-    removeItem(e.worlds, world);
+    world = replaceWithLast(e.worlds, world).get();
+    if (!world) return;
     endWorld(world);
     release(world);
 }

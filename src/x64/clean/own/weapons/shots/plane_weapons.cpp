@@ -28,7 +28,7 @@ bool carriesBombs(const Plane* plane, u32 which) {                        // bom
 bool carriesDroppedRockets(const Plane* plane, u32 which) {               // rockets that fall before their motor starts
     for (s32 i = 0; i < plane->rackCount; ++i) {
         const ShotClass* cls = ordnanceOf(plane->racks[i].get(), which);
-        if (cls && isKind(cls, kRocket) && cls->valueE0 > 0.0f) return true;
+        if (cls && isKind(cls, kRocket) && !(0.0f >= cls->valueE0)) return true;   // 7B94BF comiss / jb: NaN counts
     }
     return false;
 }
@@ -56,7 +56,7 @@ s32 rocketsLeft(const Plane* plane) {
     forParts(plane, kRackKind, [&](const Gun& rack) { rockets += callVirtual<s32>(&rack, 135, {kRocket}); });
     return rockets;
 }
-void* rocketToAim(const Plane* plane, bool startsAtOnce, bool homing) {
+void* rocketToAim(const Plane* plane, u8 startsAtOnce, bool homing) {
     for (Entity* part = plane->firstChild.get(); part; part = part->next.get()) {
         if (!part->isKindOf(kRackKind)) continue;
         const Gun* rack = static_cast<const Gun*>(part);

@@ -1,5 +1,6 @@
 // xcamera_and_input432750e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input432750e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -143,11 +144,14 @@ Object_16* ActionList_FindBefore(Object_16* object, float x2, Object_17* object2
     bool leave = false;
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (child_0 == child_4) {
             leave = true;
             break;
         }
+        checked::checkIteratorNode(addressOf(object2), addressOf(child_0));
         if (child_0->field_8->field_4 > x2) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
         child_0 = child_0->field_0.get();
     }
     s32 value_4{};
@@ -158,6 +162,7 @@ Object_16* ActionList_FindBefore(Object_16* object, float x2, Object_17* object2
         auto* child_42 = object2->field_4.get();
         value_4 = child_42->field_4;
     }
+    checked::checkIterator(u32(value_4) != at<u32>(object2, 4));
     object->field_4 = value_4;
     object->field_0.address = addressOf(object2);
     return object;
@@ -749,6 +754,12 @@ void CameraTrack_UpdateShakes(CameraTrack* self) {
 
 // 48E330
 s32 function_48E330(Object_27* self) {
+    checked::checkIterator(at<u32>(self, 0) && self->field_4);
+    const u32 owner = at<u32>(self, 0);
+    const u32 bit = at<u32>(self, 8);
+    const u32 first = at<u32>(owner, 8);
+    checked::checkIteratorRange(first, at<u32>(owner, 12));
+    checked::checkIterator(bit + (u32(s32(u32(self->field_4) - first) >> 2) << 5) < at<u32>(owner, 0));
     return self->field_4;
 }
 

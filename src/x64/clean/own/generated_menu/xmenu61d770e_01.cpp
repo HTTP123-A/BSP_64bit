@@ -1,5 +1,6 @@
 // xmenu61d770e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu61d770e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -65,12 +66,14 @@ u8 RewardsScreen_IsSelectedEntryFlagged(RewardsScreen* self) {
 
 // 61E350
 s32 function_61E350(Object_8* self) {
+    checked::checkIteratorNode(at<u32>(self, 0), self->field_4);
     return self->field_4 + 12;
 }
 
 // 61E610
 Object_9* function_61E610(Object_9* self, s32 arg1, s32 arg2) {
     self->field_0 = 0;
+    checked::checkIterator(arg2 && at<u32>(pointer<u8>(arg2), 4) <= u32(arg1) && u32(arg1) <= at<u32>(pointer<u8>(arg2), 8));
     self->field_0 = arg2;
     self->field_4 = arg1;
     return self;
@@ -169,6 +172,7 @@ u32 RewardsScreen_Exit(RewardsScreen* self) {
     for (;;) {
         auto* child_FC = self->field_FC.get();
         if (!child_FC || value2 >= u32(s32(self->field_100.address - addressOf(child_FC)) >> 2)) break;
+        checked::checkIndex<4>(advance(self, 248), value2);
         auto* child_FC2 = self->field_FC.get();
         Object_24* child_0 = pointer<Object_24>(child_FC2->items_0[s32(value2)]);
         auto* p = &child_FC2->items_0[s32(value2)];
@@ -179,7 +183,9 @@ u32 RewardsScreen_Exit(RewardsScreen* self) {
         ++value2;
     }
     auto* child_100 = self->field_100.get();
+    checked::checkIteratorRange(self->field_FC.address, addressOf(child_100));
     auto* child_FC3 = self->field_FC.get();
+    checked::checkIteratorRange(addressOf(child_FC3), self->field_100.address);
     if (child_FC3 != child_100) {
         const s32 value3 = s32(self->field_100.address - addressOf(child_100)) >> 2;
         const s32 value4 = value3 * 4;
@@ -308,7 +314,7 @@ void RewardsScreen_RefreshPage(RewardsScreen* self, s32 page) {
     struct { String part; u8 rest[76]; } string_{};
     String& string = string_.part;
     string.length = addressOf(self);
-    if (global_E196C0 == 0 || u32(page) >= u32(g_E196C4 - global_E196C0 >> 3)) global_E196C0 = g_E196C0;
+    checked::checkIterator(global_E196C0 && u32(page) < u32(s32(u32(g_E196C4) - u32(global_E196C0)) >> 3));
     exe::FrontEndFrame_SetTitle(global_E196C0 + page * 8, page);
     auto* object = &self->field_40;
     s32 value = 0;

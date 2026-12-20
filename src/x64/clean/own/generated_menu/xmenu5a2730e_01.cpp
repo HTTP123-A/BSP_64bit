@@ -1,5 +1,6 @@
 // xmenu5a2730e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5a2730e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -166,8 +167,12 @@ void HudMapScreen_RefreshUnitIconTexture(HudMapScreen* self, s32 arg1) {
         Object_17 local{};
         exe::function_5A1800(object, &local, &local2);
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(at<u32>(&local, 0), addressOf(&self->field_4F4));
         auto* child_42 = local.field_4.get();
-        if (child_42 != child_4) exe::HudMapIcon_RefreshSideTexture(child_42->hudMapIcon_10);
+        if (child_42 != child_4) {
+            checked::checkIteratorNode(at<u32>(&local, 0), addressOf(child_42));
+            exe::HudMapIcon_RefreshSideTexture(child_42->hudMapIcon_10);
+        }
     }
 }
 
@@ -239,7 +244,9 @@ void HudMapScreen_UpdatePointerPick(HudMapScreen* self) {
     float x = 1e+10f;
     for (;;) {
         auto* child_4 = self->field_4F4.field_4.get();
+        checked::checkIteratorOwner(value_0, addressOf(&self->field_4F4));
         if (child_0 == child_4) break;
+        checked::checkIteratorNode(value_0, addressOf(child_0));
         hudMapIcon_10 = child_0->hudMapIcon_10.get();
         if (hudMapIcon_10->field_8 != 0) {
             auto* child_42 = hudMapIcon_10->field_4.get();
@@ -286,6 +293,7 @@ void HudMapScreen_DeleteMarkerObjects(HudMapScreen* self) {
     for (;;) {
         auto* child_580 = self->field_580.get();
         if (!child_580 || value >= u32(s32(self->field_584.address - addressOf(child_580)) >> 2)) break;
+        checked::checkIndex<4>(advance(&self->field_580, -4), value);
         auto* child_5802 = self->field_580.get();
         Object_27* child_0 = pointer<Object_27>(child_5802->items_0[s32(value)]);
         auto* p = &child_5802->items_0[s32(value)];
@@ -296,7 +304,9 @@ void HudMapScreen_DeleteMarkerObjects(HudMapScreen* self) {
         ++value;
     }
     auto* child_584 = self->field_584.get();
+    checked::checkIteratorRange(self->field_580.address, addressOf(child_584));
     auto* child_5803 = self->field_580.get();
+    checked::checkIteratorRange(addressOf(child_5803), self->field_584.address);
     if (child_5803 == child_584) return;
     const s32 value2 = s32(self->field_584.address - addressOf(child_584)) >> 2;
     const s32 value3 = value2 * 4;
@@ -441,11 +451,15 @@ void HudMapScreen_SetNodeVisibleByName(HudMapScreen* self, GeneratedModel* gener
     auto* child_4 = self->field_500.field_4.get();
     auto* object = &self->field_500;
     at<float>(&string2, 8) = x;
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     auto* child_8 = object->field_8.get();
     GeneratedModel* length2 = pointer<GeneratedModel>(string2.length);
     struct { String part; u8 rest[4]; } string_{};
     String& string = string_.part;
-    for (; child_4 != child_8; ++child_4) {
+    checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+    for (;; ++child_4) {
+        checked::checkIterator(addressOf(object) == addressOf(object));
+        if (child_4 == child_8) break;
         at<float>(&string, 8) = at<float>(&string2, 8);
         string.length = 0;
         string.characters.address = 0;
@@ -453,12 +467,18 @@ void HudMapScreen_SetNodeVisibleByName(HudMapScreen* self, GeneratedModel* gener
             exe::NativeString_Resize(&string, length2, 1);
             if (length2) std::memcpy(string.characters.get(), string2.characters.get(), u32(string.length));
         }
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         exe::Node_FindChildByName(*child_4, string.length, string.characters, at<s32>(&string, 8));
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
     }
     auto* child_42 = self->field_510.field_4.get();
     auto* object2 = &self->field_510;
+    checked::checkIteratorRange(addressOf(child_42), object2->field_8.address);
     auto* child_82 = object2->field_8.get();
-    for (; child_42 != child_82; ++child_42) {
+    checked::checkIteratorRange(object2->field_4.address, addressOf(child_82));
+    for (;; ++child_42) {
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
+        if (child_42 == child_82) break;
         at<float>(&string, 8) = at<float>(&string2, 8);
         string.length = 0;
         string.characters.address = 0;
@@ -466,7 +486,9 @@ void HudMapScreen_SetNodeVisibleByName(HudMapScreen* self, GeneratedModel* gener
             exe::NativeString_Resize(&string, length2, 1);
             if (length2) std::memcpy(string.characters.get(), string2.characters.get(), u32(string.length));
         }
+        checked::checkIterator(addressOf(child_42) < at<u32>(object2, 8));
         exe::Node_FindChildByName(*child_42, string.length, string.characters, at<s32>(&string, 8));
+        checked::checkIterator(addressOf(child_42) < at<u32>(object2, 8));
     }
     auto* characters = string2.characters.get();
     if (characters) {

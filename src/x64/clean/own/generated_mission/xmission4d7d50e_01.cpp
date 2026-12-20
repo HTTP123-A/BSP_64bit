@@ -1,5 +1,6 @@
 // xmission4d7d50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission4d7d50e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -539,17 +540,20 @@ ObserverHandle* ObserverHandle_Assign(ObserverHandle* self, Object_41* object) {
 void CommandBar_SetButton(CommandBar* self, s32 arg1) {
     String string{};
     string.construct(pointer<char>(kText_ButtonLamp_Icon));
-    const s32 value = arg1 * 8;
+    checked::checkIndexShift<3>(advance(self, 4), arg1);
+    const s32 value = s32(u32(arg1) << 3);
     exe::GuiWidget_FindChildByName(at<s32>(self->field_8, value), &string, 1);
     string.destroy();
     string.construct(pointer<char>(kText_ButtonText_Text));
+    checked::checkIndexShift<3>(advance(self, 4), arg1);
     auto* childByName = exe::GuiWidget_FindChildByName(at<s32>(self->field_8, value), &string, 1);
     string.destroy();
     Object_44 local{};
     Object_45 local2{};
     Object_44* object{};
     s32 value2{};
-    if (self->field_8->items_4[value] == 0) {
+    checked::checkIndexShift<3>(advance(self, 4), arg1);
+    if (at<u8>(self->field_8, s32(u32(value) + 4)) == 0) {
         value2 = at<s32>(pointer<u8>(childByName->table), 80);
         local.field_0 = 32.0f;
         local.field_4 = 32.0f;
@@ -563,6 +567,7 @@ void CommandBar_SetButton(CommandBar* self, s32 arg1) {
         local2.field_8 = 2.3e+02f;
         local2.field_C = 1.0f;
         callVirtual(childByName, 20 /* SetColor */, {&local2});
+        checked::checkIndexShift<3>(advance(self, 4), arg1);
         auto* child_8 = self->field_8.get();
         childByName = pointer<GuiWidget>(at<s32>(child_8, value));
         value2 = at<s32>(pointer<u8>(childByName->table), 96);

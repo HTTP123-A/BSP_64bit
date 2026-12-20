@@ -1,4 +1,5 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h640860_calls.h"
 
 namespace game::h640860 {
@@ -24,10 +25,7 @@ s32 InGameHudMarkers_AcquireObjectiveMarker(InGameHudMarkers* self) {
     }
     const u32 usedCommandMarkers = self->usedCommandMarkers;
     self->usedCommandMarkers = usedCommandMarkers + 1;
-    auto* child_42 = object->field_4.get();
-    if (child_42 && usedCommandMarkers < u32(object->field_8 - s32(addressOf(child_42)) >> 2)) {
-        return child_42[s32(usedCommandMarkers)];
-    }
+    checked::checkIndex<4>(object, usedCommandMarkers);
     return object->field_4.get()[s32(usedCommandMarkers)];
 }
 

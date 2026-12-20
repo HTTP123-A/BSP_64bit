@@ -78,10 +78,12 @@ void frameSelectWithTitle(u32 page, u32 entry, u32 variant, const String* title)
     if (!title->isEmpty()) call(::game::exe::fn::frontEndFrame::setTitle, title);
 }
 void rankIcon(Widget* icon, s32 rank) { setFrame(icon, std::clamp(rank - 1, 0, 0x13)); }
-void setHelpVariant(u8* s, bool other) {
-    show(at(s, 0x2C), !other);
-    show(at(s, 0x30), other);
-    s[0x20] = other;
+// 549620: the argument is a whole word (callers pass a byte of the game, 5F54F0 the byte 61F with the rest of the word unset): the first page gets
+// (low byte == 0), the second the WORD as it came, and +20 keeps the low byte. gate1095: a bool here turned 0C into 1 (5F54F0 diff, call 2 arg 1).
+void setHelpVariant(u8* s, u32 other) {
+    callVirtual(at(s, 0x2C), 13, {u32(u8(other) == 0)});
+    callVirtual(at(s, 0x30), 13, {other});
+    s[0x20] = u8(other);
 }
 void commandBarHideOthers(u8* bar) { for (u32 i = 0; i < 5; ++i) { show(at(bar, 0x84 + 4 * i), false); show(at(bar, 0x98 + 4 * i), false); } }
 

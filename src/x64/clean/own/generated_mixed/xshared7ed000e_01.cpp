@@ -1,5 +1,6 @@
 // xshared7ed000e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared7ed000e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -56,6 +57,7 @@ bool function_7F8D60(Object_9* self, s32 arg1) {
     void* p = &self->field_94;
     u32 local[2]{};
     auto* result = exe::function_7F8980(p, local, arg1);
+    checked::checkIteratorOwner(at<u32>(result, 0), addressOf(p));
     return result->field_4 != value_98;
 }
 

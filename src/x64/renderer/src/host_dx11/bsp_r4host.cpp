@@ -190,7 +190,8 @@ struct VCfg { bool magenta = true; int preset = 0; uint32_t aniso = 0; bool soft
                     bool dbgShadowOff = false; int dbgShadowBias = 0; float dbgShadowSlope = 0.f; float dbgShadowZBias = 0.f;
                     int upscaler = 0; int cas = 0; int oceanB2 = 0; int dof = 1; int lodbias = 0; int texhd = 0;
                     int oceanV5 = 0, oceanV5Preset = 1, oceanV5Mix = 100, oceanV5Dbg = 0, oceanV5Foam = -1, oceanV5Sun = 100, oceanV5Haze = 1, oceanV5Macro = 45, oceanV5FoamCov = -1, oceanV5SunVis = 0, oceanV5Foam2 = 0;
-                    int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeFoam = 100, oceanV5WakeVs = 1, oceanV5WakeRate = 0, oceanV5WakeLog = 0;   // ship wake S2/S3 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
+                    int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeFoam = 100, oceanV5WakeVs = 1, oceanV5WakeRate = 0, oceanV5WakeLog = 0;   // ship wake S2/S3 (bsp_r4host_wake.inl)
+                    int oceanV5WakeBufN = 3, oceanV5WakeBufTex = 768, oceanV5WakeBufNear = 50, oceanV5WakeBufAa = 100;   // wakebuf 19/12: world-space wake buffer (bsp_r4host_wake.inl wakeh::buf*)   // V5.1: foam cover, sun visibility
                     int sceneCull = 0; bool cullAll = false, cullStat = false; float sceneCullPx = 0.f, sceneCullShadowPx = 1.f, sceneCullDist = 0.f; } g_v;   // B1 R7.3/R7.4 scene cull (scull below)   // V7 08/12: upscaler 1 = AMD FSR1 (EASU + RCAS); cas N = AMD CAS sharpen at native size   // debug 08/12 (acne test): off by default
 static int g_lean;                  // see resC()
 static uint64_t g_hiddenSkipped;   // GPU ops skipped on frames not shown (present_every > 1)
@@ -275,6 +276,16 @@ static void parseV(const std::string& s) {
     g_v.oceanV5WakeRate = std::clamp(get("ocean_v5_wake_rate", 0), 0, 100000);
     g_v.oceanV5WakeLog = std::max(get("ocean_v5_wake_log", 0), 0);   // N: log the nearest ship's wake constants every N frames (replay diagnosis)
     g_v.oceanV5WakeFoam = std::clamp(get("ocean_v5_wake_foam", 100), 0, 300);
+    // wakebuf 19/12 (ocean step 3, MOD\docs\perf\OCEAN_OPT_1219.md), the only wake path: CS_WakeBuf (ocean_v5/wake_buf_cs.hlsl) evaluates the
+    //   per-ship wake terms (height, arms, near foam, flow, far wash) once per texel of N camera-centred cascades, only in the 8 x 8 tiles
+    //   the sea PS can read this frame, and the sea PS (V5_WAKE=1) samples them (no loop over the ships per pixel, no ini switch).
+    //   Tuning: ocean_v5_wakebuf_n N = cascades (3, 1..3), ocean_v5_wakebuf_tex S = texels per side (768, 256..2048, multiple of 8),
+    //   ocean_v5_wakebuf_near N = texel of cascade 0 in cm (50; cascade c = 4^c x), ocean_v5_wakebuf_aa N = bake anti-alias length in % of 0.6 x texel (100)
+    g_v.oceanV5WakeBufN = std::clamp(get("ocean_v5_wakebuf_n", 3), 1, 3);
+    g_v.oceanV5WakeBufTex = std::clamp(get("ocean_v5_wakebuf_tex", 768), 256, 2048) / 8 * 8; g_v.oceanV5WakeBufNear = std::clamp(get("ocean_v5_wakebuf_near", 50), 5, 1000);
+    g_v.oceanV5WakeBufAa = std::clamp(get("ocean_v5_wakebuf_aa", 100), 0, 1000);
+    if (g_v.oceanV5Wake) Log("ship wake buffer: %d cascades of %d x %d, texel %.2f m x 4^c, bake aa %d%%", g_v.oceanV5WakeBufN, g_v.oceanV5WakeBufTex, g_v.oceanV5WakeBufTex,
+                             g_v.oceanV5WakeBufNear / 100.0, g_v.oceanV5WakeBufAa);
     if (g_v.oceanV5Wake) Log("ship wake (S2/S3): on, %d ships, old trail %d%%, normal gain %d%%, foam %d%%, vertex height %d", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeFoam, g_v.oceanV5WakeVs);
     if (g_v.oceanV5) { if (g_v.ocean) Log("V5 ocean pass on: overlay %s not used (same shaders)", kOcean[g_v.ocean]); g_v.ocean = 0;
                        Log("V5 ocean pass (V5.1): preset %d, mix %d%%, debug %d, foam bias %d, foam cover %d, sun %d%%, sunvis %d, haze %d, macro %d%%", g_v.oceanV5Preset, g_v.oceanV5Mix, g_v.oceanV5Dbg, g_v.oceanV5Foam, g_v.oceanV5FoamCov, g_v.oceanV5Sun, g_v.oceanV5SunVis, g_v.oceanV5Haze, g_v.oceanV5Macro); }
@@ -1436,6 +1447,7 @@ static bool oceanPsCheck(const void* bc, size_t n, bool wantDiscard, const char*
     Log("BSPCHECK ocean_ps %s %s: per-sample %d, discard %d (want %d)", ok ? "ok" : "FAIL", name, (int)perSample, (int)discard, (int)wantDiscard);
     return ok;
 }
+static const float* oceanViewProj();   // wakebuf v2: cViewProjMat of the sea draw (defined after loadVsRegs)
 #include "bsp_r4host_wake.inl"   // ship wake S1 (namespace wakeh), used by v5::beforeDraw
 
 // ------------------------------------------------------------------ V5 ocean pass (ocean_v5=1, ban patch 09/12)
@@ -1638,7 +1650,7 @@ static void beforeDraw() {
     g_texDirty = true;   // the next draw rebinds the game's t12/t13/s12 if it uses them
     { ID3D11ShaderResourceView* l = latOk ? latSrv.Get() : nullptr; ctx->PSSetShaderResources(11, 1, &l); g_b.srv[11] = l; if (!l && latUnbound++ == 0) Log("BSPCHECK ocean_hash FAIL: sea draw without the hash lattice (noise reads 0)"); }
     g_v5NoAT = alphaTestPassesOne(); if (g_v5NoAT) ++g_v5NoATDraws;
-    const bool wakePs = wakeh::beforeOcean(PSC[6]);   // ship wake S1: other PS + b3, only with ocean_v5_wake=1 and ships (else nothing)
+    const bool wakePs = wakeh::beforeOcean(PSC[6], oceanViewProj());   // ship wake S1: other PS + b3, only with ocean_v5_wake=1 and ships (else nothing)
     if (!wakePs && g_v5NoAT && psNoAT) { ctx->PSSetShader(psNoAT.Get(), nullptr, 0); g_b.ps = psNoAT.Get(); }   // oceanopt: early Z (the next draw binds its own PS again)
     if (draws++ < 2) Log("V5 ocean pass: draw %u frame %u: sun dir %.3f %.3f %.3f col %.3f %.3f %.3f | C6 eye %.1f %.1f %.1f, C28 %g, C34 %g %g, C74 %.3f %.3f %.3f, C87 %.3f %.3f %.3f, C89 %g %g %g, C90 %g %g %g %g, C91 %g %g %g %g, tile %s",
         draws, g_frame, c.sun[0], c.sun[1], c.sun[2], c.sunCol[0], c.sunCol[1], c.sunCol[2], PSC[6][0], PSC[6][1], PSC[6][2], PSC[28][0], PSC[34][0], PSC[34][1],
@@ -2461,6 +2473,14 @@ static void loadVsRegs() {
         g_vsRegs[name] = r; n++;
     }
     Log("R7.1: vs_regs %d vertex shaders%s", n, n ? "" : " (vs_regs.tsv missing: run make_vs_regs.ps1; shadow cull off)");
+}
+// wakebuf v2 (bsp_r4host_wake.inl bufRun): cViewProjMat of the sea draw's VS (vs_regs.tsv; ocean_vertexsampler*: c15..c18), rows as
+// cornerClip reads them; nullptr = unknown (the wake buffer is then filled without the view cull)
+static const float* oceanViewProj() {
+    static bool tried = false; if (g_vsRegs.empty() && !tried) { tried = true; loadVsRegs(); }
+    auto vs = g_shaders.find(curVS); if (vs == g_shaders.end()) return nullptr;
+    auto rg = g_vsRegs.find(vs->second.name); if (rg == g_vsRegs.end() || rg->second.vp < 0 || rg->second.vp > 252) return nullptr;
+    return VSC[rg->second.vp];
 }
 
 // ------------------------------------------------------------------ P-b: batched buffer uploads

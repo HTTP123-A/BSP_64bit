@@ -7,7 +7,7 @@
 namespace game::xeffectsbc3730e {
 constexpr u32 kImport_EnterCriticalSection = game::exe::var::imports::enterCriticalSection;   // import
 constexpr u32 kImport_LeaveCriticalSection = game::exe::var::imports::leaveCriticalSection;   // import
-constexpr u32 kTable_CloudClass = game::exe::var::rdata::rdata_D64860;   // table of functions
+constexpr u32 kTable_CloudClass = game::exe::vtable::CloudKind;   // table of functions
 constexpr u32 kTable_LogicalTextureBase = game::exe::vtable::EffectsCounted;   // table of functions
 constexpr u32 kText_CloudSystem = game::exe::var::text::CloudSystem;   // "CloudSystem"
 constexpr u32 kText_Resource = game::exe::var::text::Resource;   // "Resource"

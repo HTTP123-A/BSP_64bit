@@ -43,7 +43,8 @@ template <class BLOCK> struct Pool : PoolHead {
         auto* place = static_cast<typename std::remove_extent_t<decltype(BLOCK::places)>*>(object);
         BLOCK& block = *blocks[static_cast<s32>(place->block)].get();
         const s32 bytes = static_cast<s32>(addressOf(place) - addressOf(block.places));   // the game divides the bytes (signed, AF60B0), no pointer difference
-        block.freePlaces[block.freeCount++] = static_cast<u16>(bytes / static_cast<s32>(sizeof(*place)));
+        constexpr u32 size = sizeof(*place);                              // DIFFS1219: a size that is a power of two is a bare shift (924449 `sar ecx,4`): rounds down, not to 0
+        block.freePlaces[block.freeCount++] = static_cast<u16>(std::has_single_bit(size) ? bytes >> std::countr_zero(size) : bytes / static_cast<s32>(size));
         firstWithSpace = std::min(firstWithSpace, place->block);
     }
     void trim() {                                                         // blocks that are all free go back to the heap

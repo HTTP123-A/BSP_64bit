@@ -12,7 +12,10 @@ void clearLeaks(Leaks* l) {
     std::fill_n(l->water.get(), l->count, 0.0f);
     std::fill_n(l->leak.get(), l->count, 0.0f);
 }
-void setLeaks(Leaks* l, s32 count, const float* values) { std::copy_n(values, std::clamp(count, 0, l->count), l->leak.get()); }
+void setLeaks(Leaks* l, s32 count, const float* values) {
+    float* const leak = l->leak.get();
+    for (s32 i = 0; i < count; ++i) leak[i] = values[i];
+}
 void addLeakAt(Leaks* l, float amount, const Vec3* placeOnShip) { leakAt(l, amount, transformed(*placeOnShip, l->ship->matrix())); }
 
 // the leaks lie in rows over the length of the ship; the scripts see six zones
@@ -24,17 +27,19 @@ float* sumOfZones(const Leaks* l, float* zone2, float* zone5, float* zone1, floa
 }
 float mostWater(const Leaks* l) { return settings().floodedShare * l->displacement; }
 void stepLeaks(Leaks* l, float seconds) {
+    const Settings& tuning = settings();
     float* const leak = l->leak.get();
     float* const water = l->water.get();
-    l->waterSum = l->leakSum = 0.0f;
+    l->waterSum = 0.0f;
+    l->leakSum = 0.0f;
     for (s32 i = 0; i < l->count; ++i) {
         if (leak[i] < 0.001f) leak[i] = 0.0f;
         l->leakSum += leak[i];
         water[i] += std::min(leak[i], l->mostPerSecond) * seconds;
-        l->waterSum += water[i];
     }
+    for (s32 i = 0; i < l->count; ++i) l->waterSum += water[i];
     if (l->waterSum > 0.0f && !l->ship->isDead) {
-        const float fits = (1.0f - health(l->ship.get())) * mostWater(l) / l->waterSum;
+        const float fits = (1.0f - health(l->ship.get())) * tuning.floodedShare * l->displacement / l->waterSum;
         if (fits < 1.0f) {                                                   // full: the leaks are closed, too
             for (s32 i = 0; i < l->count; ++i) { water[i] *= fits; leak[i] = 0.0f; }
             l->waterSum *= fits;

@@ -1,5 +1,6 @@
 // xplanes953740e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes953740e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -289,9 +290,10 @@ void VehicleClass_DestructBase(VehicleClass* self) {
         if (!child_4) break;
         const u32 value3 = (object->field_8 - s32(addressOf(child_4))) / 20;
         if (value2 >= value3) break;
-        auto* child_42 = object->field_4.get();
+        checked::checkIndex<20>(object, value2);
         auto* child_43 = object->field_4.get();
         if (at<s32>(child_43, value + 16) != 0) {
+            checked::checkIndex<20>(object, value2);
             Object_15* object2 = pointer<Object_15>(at<s32>(object->field_4, value + 16));
             letGo(object2);
         }

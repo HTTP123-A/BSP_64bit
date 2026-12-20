@@ -1,5 +1,6 @@
 // xmenu6003a0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu6003a0f_calls.h"
 
 namespace game::xmenu6003a0f {
@@ -18,6 +19,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
     struct { String part; u8 rest[12]; } string7_{};
     String& string7 = string7_.part;
     auto* result = exe::function_5FD220(value, &string7, &string3);
+    checked::checkIteratorOwner(at<u32>(result, 0), value);
     auto* guiScroller = &self->thumbSize;
     String string2{};
     String string4{};
@@ -41,11 +43,14 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
         for (;;) {
             characters3 = pointer<String>(value)->characters.address;
             string7.characters.address = characters3;
+            checked::checkIteratorOwner(length2, value);
             if (characters2 == s32(string7.characters.address)) break;
+            checked::checkIteratorNode(length2, characters2);
             s32 length3 = string3.length;
             if (at<s32>(pointer<char>(characters2), 12) < length3) {
-                if (characters2 == s32(pointer<String>(length2)->characters.address)) length3 = string3.length;
+                checked::checkIterator(u32(characters2) != at<u32>(pointer<u8>(length2), 4));
                 if (length3 - string5.length > length3 - at<s32>(pointer<char>(characters2), 12)) {
+                    checked::checkIterator(u32(characters2) != at<u32>(pointer<u8>(length2), 4));
                     string5.length = at<s32>(pointer<char>(characters2), 12);
                 }
             }
@@ -61,15 +66,18 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
         bool leave = false;
         for (;;) {
             string7.characters.address = bitsOf(pooledStringList.field_4);
+            checked::checkIteratorOwner(addressOf(&pooledStringList), addressOf(&pooledStringList));
             if (value2 == s32(string7.characters.address)) {
                 leave = true;
                 break;
             }
             if (string3.length - string5.length == value3) break;
             ++value3;
+            checked::checkIteratorNode(addressOf(&pooledStringList), value2);
             value2 = at<s32>(pointer<char>(value2), 0);
         }
         if (!leave) {
+            checked::checkIteratorNode(addressOf(&pooledStringList), value2);
             exe::HintDefinition_AssignFull(&pooledStringList.field_24, exe::function_5FFB20(exe::AwardTracker_GetSingleton(0) + 48, value2 + 8));
         }
         string6.construct(pointer<char>(game::exe::var::strings::empty));
@@ -257,11 +265,13 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
         const s32 firstOfPage3 = guiListbox_243->firstOfPage;
         string3.length = exe::GuiListbox_GetSelectedIndex(guiListbox_243) + firstOfPage3;
         auto* result2 = exe::function_5FD220(value, &string7, &string3);
+        checked::checkIteratorNode(at<u32>(result2, 0), result2->field_4);
         exe::NativeString_CopyConstruct(&string6, result2->field_4 + 16);
         auto* guiListbox_244 = self->guiListbox_24.get();
         const s32 firstOfPage4 = guiListbox_244->firstOfPage;
         string3.length = exe::GuiListbox_GetSelectedIndex(guiListbox_244) + firstOfPage4;
         auto* result3 = exe::function_5FD220(value, &string4, &string3);
+        checked::checkIteratorNode(at<u32>(result3, 0), result3->field_4);
         const s32 value_4 = result3->field_4;
         const s32 value7 = at<s32>(pointer<char>(value_4), 20);
         Object_15* object2 = pointer<Object_15>(value_4 + 12);
@@ -280,6 +290,7 @@ void HudPauseListboxListener_Current08(HudPauseScreen* self, u32, u32) {
         const s32 characters9 = self->field_114.characters.address;
         string2.length = self->guiListbox_24->firstOfPage + i;
         auto* result4 = exe::function_5FD220(&self->field_114, &string7, &string2);
+        checked::checkIteratorOwner(at<u32>(result4, 0), value);
         if (result4->field_4 == characters9) {
             auto* inst = exe::STL_inst(self->guiListbox_24, i);
             exe::GuiWidget_GetResolvedPosition(inst, &pooledStringList.field_C);

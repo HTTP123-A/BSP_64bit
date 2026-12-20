@@ -69,7 +69,7 @@ void steer(Ship* ship, float throttle, float rudder, u32 isEmergency) {
 }
 struct ArrivedOrder { union { FIELD(0x0C, s32, step); FIELD(0x1C, float, throttle); FIELD(0x20, float, rudder); FIELD(0x38, u8, isEmergency); }; };
 void takeLateOrder(Ship* ship, const ArrivedOrder* order) {
-    fillInOrder(ship->helm, order->throttle, order->rudder, order->isEmergency != 0, std::min(stepNumber() - order->step, global<s32>(exe::var::helmDelay)));
+    fillInOrder(ship->helm, order->throttle, order->rudder, order->isEmergency, std::min(stepNumber() - order->step, global<s32>(exe::var::helmDelay)));
 }
 
 // ---- levers judged by the movement of a ship that another machine steers

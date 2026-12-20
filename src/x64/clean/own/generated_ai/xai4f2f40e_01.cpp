@@ -1,5 +1,6 @@
 // xai4f2f40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai4f2f40e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -367,7 +368,8 @@ float Segment2f_SegmentDistance(Segment2f* self, Segment2f* segment2f, Segment2f
 
 // 4F62C0
 s32 function_4F62C0(Object_18* self, s32 arg1, s32 arg2) {
-    exe::STL_CheckedDwordVector_CopyConstruct(arg1, arg2 * 16 + self->field_48);
+    checked::checkIndexShift<4>(advance(self, 0x44), arg2);
+    exe::STL_CheckedDwordVector_CopyConstruct(arg1, s32((u32(arg2) << 4) + self->field_48));
     return arg1;
 }
 

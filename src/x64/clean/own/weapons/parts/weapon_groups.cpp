@@ -257,11 +257,11 @@ void resume(Screen* s) {
     }
     call(exe::fn::weaponGroups::hideSlots, s);
 }
+struct FirstUseColour { float rgba[4]; u32 made; };                       // made: bit 0, set by the first use
 float* red() {
-    float* colour = &global<float>(exe::var::weaponGroups::red);
-    colour[0] = colour[3] = 1.0f;
-    colour[1] = colour[2] = 0.0f;
-    return colour;
+    auto& colour = global<FirstUseColour>(exe::var::weaponGroups::red);
+    if (!(colour.made & 1)) colour = {{1.0f, 0.0f, 0.0f, 1.0f}, colour.made | 1};
+    return colour.rgba;
 }
 
 // ---- the screen of the man at the bombs
@@ -336,6 +336,7 @@ const bool movedFromAutoAi = (x32::rep_came_from(game::exe::fn::weaponGroups::se
 }  // namespace weapons::groups
 
 namespace weapon_groups {
+bool isMissileLauncher(u32 gun) { return missileGroupOf(weapons::groups::memory, gun) != 0; }
 const char* missileHudText(u32 screen) {
     const u32 group = weapons::groups::memory.r32(screen + at::screenGroup);
     if (!isMissileGroup(group)) return nullptr;

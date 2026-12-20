@@ -1,5 +1,6 @@
 // xmenu61c7f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu61c7f0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -75,6 +76,7 @@ void function_61E880(Object_5* self, s32 i, s32* to, u32, u32, u32) {
 // 61EBC0
 Object_6* function_61EBC0(Object_6* self, s32 arg1, s32 arg2) {
     self->field_0 = 0;
+    checked::checkIterator(arg2 && at<u32>(u32(arg2), 4) <= u32(arg1) && u32(arg1) <= at<u32>(u32(arg2), 8));
     self->field_0 = arg2;
     self->field_4 = arg1;
     return self;
@@ -85,6 +87,7 @@ Object_8* function_61EC70(Object_7* self, Object_8* object, s32 arg2) {
     const s32 lowerBound = exe::STL_CaseInsensitiveStringIntMap_LowerBound(self, arg2);
     Object_9 local{};
     local.field_4 = lowerBound;
+    checked::checkIterator(self != nullptr);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_9 local2{};
@@ -122,6 +125,7 @@ Object_13* function_61F340(Object_12* self, Object_13* object, s32 arg2) {
     const s32 result = exe::function_61E650(self, arg2);
     Object_14 local{};
     local.field_4 = result;
+    checked::checkIterator(self != nullptr);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_14 local2{};
@@ -305,7 +309,9 @@ void STL_PopHeap_RewardsScoreRow(RewardsScoreRow* self, s32 extra, RewardsScoreR
 // 622F50
 void function_622F50(Object_22* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::function_6226F0(self, local, self, value_4, self, value_8);
 }

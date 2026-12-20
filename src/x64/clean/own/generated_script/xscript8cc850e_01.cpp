@@ -1,5 +1,6 @@
 // xscript8cc850e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript8cc850e_calls.h"
 
 namespace game::xscript8cc850e {
@@ -198,10 +199,8 @@ char* LuaObjectives_Add(LuaObjectives* self) {
     LuaObject* luaObject_4{};
     u32 value8{};
     bool isEntityHandle2{};
-    u32 value9{};
     LuaObject* luaObject_42{};
     char* toUserdata{};
-    u32 value10{};
     do {
         if (value5 & (1u << s32(value6 & 0x1Fu))) {
             exe::ObjectiveSet_Add(at<s32>(g_E188A8, value7), &string2, &string3, at<s32>(&string3, 8), at<s32>(&string3, 12));
@@ -212,30 +211,18 @@ char* LuaObjectives_Add(LuaObjectives* self) {
                 if (!luaObject_4) break;
                 value8 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_4)) / 20;
                 if (value11 >= value8) break;
-                isEntityHandle2 = exe::LuaValue_IsEntityHandle(&luaObject_4->words[value12]);
+                isEntityHandle2 = exe::LuaValue_IsEntityHandle(advance(&luaObject_4->words[0], value12));
                 luaObject_42 = luaObjectVector.luaObject_4.get();
                 if (!isEntityHandle2) {
-                    do {
-                        if (luaObject_42) {
-                            value10 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_42)) / 20;
-                            if (value11 < value10) break;
-                        }
-                        luaObject_42 = luaObjectVector.luaObject_4.get();
-                    } while (false);
-                    exe::LuaObject_ReadVector3(advance(&string3, 16), &luaObject_42->words[value12]);
+                    checked::checkIndex<20>(&luaObjectVector, value11);
+                    exe::LuaObject_ReadVector3(advance(&string3, 16), advance(&luaObject_42->words[0], value12));
                     exe::ObjectiveSet_AddPositionToNamedObjective(at<s32>(g_E188A8, value7), &string2, at<s32>(&string3, 16), at<s32>(&string3, 20), at<s32>(&string3, 24));
                     ++value11;
                     value12 += 20;
                 }
                 else {
-                    do {
-                        if (luaObject_42) {
-                            value9 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_42)) / 20;
-                            if (value11 < value9) break;
-                        }
-                        luaObject_42 = luaObjectVector.luaObject_4.get();
-                    } while (false);
-                    toUserdata = exe::LuaObject_ToUserdata(exe::LuaObject_GetByName(&luaObject_42->words[value12], &luaObject, kText_Ptr));
+                    checked::checkIndex<20>(&luaObjectVector, value11);
+                    toUserdata = exe::LuaObject_ToUserdata(exe::LuaObject_GetByName(advance(&luaObject_42->words[0], value12), &luaObject, kText_Ptr));
                     exe::LuaObject_Destruct(&luaObject, toUserdata);
                     exe::ObjectiveSet_AddUnitExpandingGroups(at<s32>(g_E188A8, value7), &string2, toUserdata);
                     ++value11;
@@ -414,11 +401,9 @@ char* LuaObjectives_AddUnit(LuaObjectives* self) {
     auto* luaObject_4 = luaObjectVector.luaObject_4.get();
     u32 value6 = 0u;
     s32 value7 = 8612;
-    u32 value8{};
     bool isEntityHandle2{};
     LuaObject* luaObject_42{};
     char* toUserdata{};
-    u32 value9{};
     u32 value10{};
     do {
         if (value5 & (1u << s32(value6 & 0x1Fu))) {
@@ -427,31 +412,19 @@ char* LuaObjectives_AddUnit(LuaObjectives* self) {
             while (luaObject_4) {
                 value10 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_4)) / 20;
                 if (value11 >= value10) break;
-                isEntityHandle2 = exe::LuaValue_IsEntityHandle(&luaObject_4->words[value12]);
+                isEntityHandle2 = exe::LuaValue_IsEntityHandle(advance(&luaObject_4->words[0], value12));
                 luaObject_42 = luaObjectVector.luaObject_4.get();
                 if (!isEntityHandle2) {
-                    do {
-                        if (luaObject_42) {
-                            value9 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_42)) / 20;
-                            if (value11 < value9) break;
-                        }
-                        luaObject_42 = luaObjectVector.luaObject_4.get();
-                    } while (false);
-                    exe::LuaObject_ReadVector3(&luaObject, &luaObject_42->words[value12]);
+                    checked::checkIndex<20>(&luaObjectVector, value11);
+                    exe::LuaObject_ReadVector3(&luaObject, advance(&luaObject_42->words[0], value12));
                     exe::ObjectiveSet_AddPositionToNamedObjective(at<s32>(g_E188A8, value7), &luaObjectVector.field_18, part<s32>(luaObject.words, 0), part<s32>(luaObject.words, 4), part<s32>(luaObject.words, 8));
                     luaObject_4 = luaObjectVector.luaObject_4.get();
                     ++value11;
                     value12 += 20;
                 }
                 else {
-                    do {
-                        if (luaObject_42) {
-                            value8 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_42)) / 20;
-                            if (value11 < value8) break;
-                        }
-                        luaObject_42 = luaObjectVector.luaObject_4.get();
-                    } while (false);
-                    toUserdata = exe::LuaObject_ToUserdata(exe::LuaObject_GetByName(&luaObject_42->words[value12], advance(&luaObjectVector.field_18, 8), kText_Ptr));
+                    checked::checkIndex<20>(&luaObjectVector, value11);
+                    toUserdata = exe::LuaObject_ToUserdata(exe::LuaObject_GetByName(advance(&luaObject_42->words[0], value12), advance(&luaObjectVector.field_18, 8), kText_Ptr));
                     exe::LuaObject_Destruct(advance(&luaObjectVector.field_18, 8), toUserdata);
                     exe::ObjectiveSet_AddUnitExpandingGroups(at<s32>(g_E188A8, value7), &luaObjectVector.field_18, toUserdata);
                     luaObject_4 = luaObjectVector.luaObject_4.get();
@@ -632,9 +605,7 @@ char* LuaObjectives_RemoveUnit(LuaObjectives* self) {
     s32 value7 = 8612;
     u32 value8{};
     bool isEntityHandle2{};
-    u32 value9{};
     LuaObject* luaObject_42{};
-    u32 value10{};
     char* toUserdata{};
     do {
         if (value5 & (1u << s32(value6 & 0x1Fu))) {
@@ -643,31 +614,19 @@ char* LuaObjectives_RemoveUnit(LuaObjectives* self) {
             while (luaObject_4) {
                 value8 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_4)) / 20;
                 if (value11 >= value8) break;
-                isEntityHandle2 = exe::LuaValue_IsEntityHandle(&luaObject_4->words[value12]);
+                isEntityHandle2 = exe::LuaValue_IsEntityHandle(advance(&luaObject_4->words[0], value12));
                 luaObject_42 = luaObjectVector.luaObject_4.get();
                 if (!isEntityHandle2) {
-                    do {
-                        if (luaObject_42) {
-                            value10 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_42)) / 20;
-                            if (value11 < value10) break;
-                        }
-                        luaObject_42 = luaObjectVector.luaObject_4.get();
-                    } while (false);
-                    exe::LuaObject_ReadVector3(&luaObject, &luaObject_42->words[value12]);
+                    checked::checkIndex<20>(&luaObjectVector, value11);
+                    exe::LuaObject_ReadVector3(&luaObject, advance(&luaObject_42->words[0], value12));
                     exe::ObjectiveSet_RemovePositionFromNamedObjective(at<s32>(g_E188A8, value7), &luaObjectVector.field_18, part<s32>(luaObject.words, 0), part<s32>(luaObject.words, 4), part<s32>(luaObject.words, 8));
                     luaObject_4 = luaObjectVector.luaObject_4.get();
                     ++value11;
                     value12 += 20;
                 }
                 else {
-                    do {
-                        if (luaObject_42) {
-                            value9 = s32(luaObjectVector.luaObject_8.address - addressOf(luaObject_42)) / 20;
-                            if (value11 < value9) break;
-                        }
-                        luaObject_42 = luaObjectVector.luaObject_4.get();
-                    } while (false);
-                    toUserdata = exe::LuaObject_ToUserdata(exe::LuaObject_GetByName(&luaObject_42->words[value12], advance(&luaObjectVector.field_18, 8), kText_Ptr));
+                    checked::checkIndex<20>(&luaObjectVector, value11);
+                    toUserdata = exe::LuaObject_ToUserdata(exe::LuaObject_GetByName(advance(&luaObject_42->words[0], value12), advance(&luaObjectVector.field_18, 8), kText_Ptr));
                     exe::LuaObject_Destruct(advance(&luaObjectVector.field_18, 8), toUserdata);
                     exe::ObjectiveSet_RemoveUnitExpandingGroups(at<s32>(g_E188A8, value7), &luaObjectVector.field_18, toUserdata);
                     luaObject_4 = luaObjectVector.luaObject_4.get();
@@ -817,10 +776,10 @@ char* LuaBinding_DisplayMessage(LuaBinding* self) {
         exe::WarningManager_ReportFirstString(g_F8A0C4, &local, at<s32>(&local, 60), local.sizedStoragePool_40);
     }
     else {
-        auto* players2 = g_E188A8->players[s32(addressOf(sizedStoragePool_44))].get();
+        auto* players2 = advance(&g_E188A8->players[0], s32(addressOf(sizedStoragePool_44) << 2))->get();
         if (players2[8] != 0 && (players2[9] == 0 || players2[10] != 0) && at<s32>(players2, 80) != 0) {
             s32 value_4 = local.field_4;
-            if (value_4 == 0 || local.field_8 - value_4 >> 3 == 0) value_4 = local.field_4;
+            checked::checkIndexShift<3>(&local, 0);
             const s32 construct = exe::named_message_e7_construct(&local.field_70, value_4);
             exe::Session_SendMessageToNonlocalPeer(&g_E188A8->session, at<s32>(players2, 80), construct);
             exe::SessionMessage_VOICEOVER_Destruct(&local.field_70);

@@ -1,5 +1,6 @@
 // xscene7b3920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7b3920e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -26,7 +27,7 @@ void Node_AppendChildrenByNamePrefix(Node* self, s32 extra, Object_4* object) {
             return;
         }
         const s32 value_42 = object->field_4;
-        s32* p = pointer<s32>(value_4 + s32(value * 4));
+        s32* p = pointer<s32>(u32(value_4) + value * 4);
         const u32 value2 = value_42 != 0 ? u32(s32(object->field_8.address) - value_42 >> 2) : 0u;
         if (value_42 != 0 && value2 < u32(object->field_C - value_42 >> 2)) {
             auto* child_8 = object->field_8.get();
@@ -36,6 +37,7 @@ void Node_AppendChildrenByNamePrefix(Node* self, s32 extra, Object_4* object) {
         }
         else {
             auto* child_82 = object->field_8.get();
+            ::game::checked::checkIteratorRange(value_42, addressOf(child_82));
             exe::STL_CheckedDwordVector_InsertOne(object, local, object, child_82, p);
             ++value;
         }
@@ -68,6 +70,7 @@ void Model_CollectNumberedNoteNodes(Model* self, s32 extra, Object_8* object) {
         }
         else {
             auto* child_82 = object->field_8.get();
+            ::game::checked::checkIteratorRange(value_4, addressOf(child_82));
             exe::STL_CheckedDwordVector_InsertOne(object, &local.field_20, object, child_82, &local);
         }
         if (local.field_1C >= 16u) exe::free(local.field_8.field_0);
@@ -150,6 +153,7 @@ void function_7F8650(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32* to) {
     const s32 value_C = local.field_C;
     auto* child_10 = local.field_10.get();
     for (;;) {
+        ::game::checked::checkIteratorOwner(at<u32>(&local, 0), arg3);
         if (local.field_4 == value_C) return;
         ++*child_10;
         exe::function_7F78C0(&local);
@@ -162,7 +166,9 @@ bool Profile_OwnsContentId(Profile* self, Object_21* object) {
     auto* child_0 = self->field_CC.field_4->field_0.get();
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        ::game::checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_0 == child_4) return false;
+        ::game::checked::checkIterator(child_0 != object2->field_4.get());
         const s32 value_8 = child_0->field_8;
         const s32 value_0 = object->field_0;
         if (value_8 == value_0) {
@@ -178,6 +184,7 @@ bool Profile_OwnsContentId(Profile* self, Object_21* object) {
             }
             if (stricmp == 0) return true;
         }
+        ::game::checked::checkIterator(child_0 != object2->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }
@@ -185,10 +192,14 @@ bool Profile_OwnsContentId(Profile* self, Object_21* object) {
 // 7FC820
 bool Profile_TestUnlockRequirements(Profile* self, Object_23* requirements) {
     s32 value_4 = requirements->field_4;
+    ::game::checked::checkIteratorRange(value_4, requirements->field_8);
     for (;;) {
         const s32 value_8 = requirements->field_8;
+        ::game::checked::checkIteratorRange(requirements->field_4, value_8);
         if (value_4 == value_8) return true;
+        ::game::checked::checkIterator(u32(value_4) < u32(requirements->field_8));
         if (!exe::Profile_IsUnlockSatisfied(self, value_4)) return false;
+        ::game::checked::checkIterator(u32(value_4) < u32(requirements->field_8));
         value_4 += 8;
     }
 }

@@ -1,5 +1,6 @@
 // xmenu5d38a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5d38a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -38,7 +39,7 @@ u32 MenuRecords_FindForEntryKind(MenuRecords* self) {
             if (value_28 == 0) break;
             const u32 value3 = (child_5C->field_2C - value_28) / 1076;
             if (value >= value3) break;
-            const s32 value_282 = child_5C->field_28;
+            checked::checkIndex<1076>(advance(child_5C, 36), value);
             Object_9* object = pointer<Object_9>(child_5C->field_28 + value2);
             auto* fromInt = exe::NativeString_FromInt(&string, value_1098);
             const s32 value_0 = object->field_0;

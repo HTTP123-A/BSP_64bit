@@ -1,5 +1,6 @@
 // xmenu63ee50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu63ee50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -308,7 +309,8 @@ Object_39* InGameHudRootScreen_FindPrimaryUnitSelection(InGameHudRootScreen* sel
             const u32 value2 = child_4 ? u32(self->units.field_8 - s32(addressOf(child_4)) >> 2) : 0u;
             const u32 value3 = s16(value);
             if (value3 >= value2) break;
-            if (self->units.field_4.get()[s32(value3)].get() == formationLeader) {
+            checked::checkIndex<4>(&self->units, value3);
+            if (advance(self->units.field_4.get(), s32(value3 * 4))->get() == formationLeader) {
                 part<u16>(object->field_0, 2) = u16(value);
                 return object;
             }
@@ -343,8 +345,9 @@ Object_39* InGameHudRootScreen_FindUnitSelection(InGameHudRootScreen* self, Obje
             object->field_0 = value;
             return object;
         }
+        checked::checkIndex<4>(&self->formation, value4);
         child_4 = self->formation.field_4.get();
-        if (addressOf(child_4[s32(value4)].get()) == addressOf(unitInstance)) break;
+        if (addressOf(advance(child_4, s32(value4 * 4))->get()) == addressOf(unitInstance)) break;
         ++value2;
     }
     const u32 value5 = u16(value) | u16(value2) * 65536;

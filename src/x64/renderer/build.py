@@ -11,11 +11,14 @@ def run(c):
     t=(r.stdout+r.stderr).decode('mbcs','replace')
     if r.returncode: sys.exit(' '.join(c)[:300]+'\n'+t[-4000:])
     return t
-fxc=sorted(glob.glob('C:/Program Files (x86)/Windows Kits/10/bin/*/x64/fxc.exe'))[-1]; hl=R+'/host_dx11/ocean_v5/ocean_v5_game.hlsl'; wi=R+'/host_dx11/ocean_v5/wake_s2.hlsli'
-for e,t,v,o,d in (('PS_OceanV5','ps_5_0','g_psOceanV5','v5_ocean_ps.h',[]),('CS_SurfaceV5','cs_5_0','g_csSurfaceV5','v5_ocean_cs.h',[]),('CS_HashLattice','cs_5_0','g_csHashLattice','v5_hash_cs.h',[]),('PS_OceanV5','ps_5_0','g_psOceanV5Wake','v5_ocean_wake_ps.h',['/D','V5_WAKE=1']),('PS_OceanV5','ps_5_0','g_psOceanV5NoAT','v5_ocean_noat_ps.h',['/D','V5_ATEST=0']),('PS_OceanV5','ps_5_0','g_psOceanV5WakeNoAT','v5_ocean_wake_noat_ps.h',['/D','V5_WAKE=1','/D','V5_ATEST=0'])):   # the last: ship wake S1; oceanopt 19/12: + both without the alpha-test discard (early Z)
-    if mt(O+'/gen/ocean_v5/'+o)<max(mt(hl),mt(wi)): run([fxc,'/nologo','/T',t,'/O3','/E',e,'/Vn',v]+d+['/Fh',O+'/gen/ocean_v5/'+o,hl])
+fxc=sorted(glob.glob('C:/Program Files (x86)/Windows Kits/10/bin/*/x64/fxc.exe'))[-1]; hl=R+'/host_dx11/ocean_v5/ocean_v5_game.hlsl'; wi=R+'/host_dx11/ocean_v5/wake_s2.hlsli'; wb=R+'/host_dx11/ocean_v5/wake_buf.hlsli'
+for e,t,v,o,d in (('PS_OceanV5','ps_5_0','g_psOceanV5','v5_ocean_ps.h',[]),('CS_SurfaceV5','cs_5_0','g_csSurfaceV5','v5_ocean_cs.h',[]),('CS_HashLattice','cs_5_0','g_csHashLattice','v5_hash_cs.h',[]),('PS_OceanV5','ps_5_0','g_psOceanV5Wake','v5_ocean_wake_ps.h',['/D','V5_WAKE=1']),('PS_OceanV5','ps_5_0','g_psOceanV5NoAT','v5_ocean_noat_ps.h',['/D','V5_ATEST=0']),('PS_OceanV5','ps_5_0','g_psOceanV5WakeNoAT','v5_ocean_wake_noat_ps.h',['/D','V5_WAKE=1','/D','V5_ATEST=0'])):   # ship wake S1; oceanopt 19/12: + both without the alpha-test discard (early Z); wakebuf 19/12: the sea PS reading the world-space wake buffer (no ship loop)
+    if mt(O+'/gen/ocean_v5/'+o)<max(mt(hl),mt(wi),mt(wb)): run([fxc,'/nologo','/T',t,'/O3','/E',e,'/Vn',v]+d+['/Fh',O+'/gen/ocean_v5/'+o,hl])
 wc=R+'/host_dx11/ocean_v5/wake_foam_cs.hlsl'   # ship wake S3: foam history CS; wake_s2.hlsli also goes into the host as text (the sea VS patch)
 if mt(O+'/gen/ocean_v5/v5_wake_cs.h')<max(mt(wc),mt(wi)): run([fxc,'/nologo','/T','cs_5_0','/O3','/E','CS_WakeFoam','/Vn','g_csWakeFoam','/Fh',O+'/gen/ocean_v5/v5_wake_cs.h',wc])
+wbc=R+'/host_dx11/ocean_v5/wake_buf_cs.hlsl'   # wakebuf 19/12: CS_WakeBuf (fills the world-space wake buffer per frame) + CS_WakeBufCheck (startup self-test, BSPCHECK wakebuf)
+for e,v,o in (('CS_WakeBuf','g_csWakeBuf','v5_wakebuf_cs.h'),('CS_WakeBufCheck','g_csWakeBufCheck','v5_wakebuf_check_cs.h')):
+    if mt(O+'/gen/ocean_v5/'+o)<max(mt(wbc),mt(wi),mt(wb)): run([fxc,'/nologo','/T','cs_5_0','/O3','/E',e,'/Vn',v,'/Fh',O+'/gen/ocean_v5/'+o,wbc])
 wt=R+'/host_dx11/ocean_v5/wake_trail_cs.hlsl'   # ship wake v9b: trail map per ship (the path walk once per texel, not per pixel)
 if mt(O+'/gen/ocean_v5/v5_wake_trail_cs.h')<max(mt(wt),mt(wi)): run([fxc,'/nologo','/T','cs_5_0','/O3','/E','CS_WakeTrail','/Vn','g_csWakeTrail','/Fh',O+'/gen/ocean_v5/v5_wake_trail_cs.h',wt])
 if mt(O+'/gen/ocean_v5/wake_s2_src.h')<mt(wi):

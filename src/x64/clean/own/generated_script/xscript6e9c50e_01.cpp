@@ -1,5 +1,6 @@
 // xscript6e9c50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript6e9c50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -32,8 +33,8 @@ void BulletClasses_ReloadFromLua() {
     u32 local2[11]{};
     while (value < addressOf(result)) {
         auto* child_4 = local.field_4.get();
-        if (!child_4 || value >= u32(local.field_8 - s32(addressOf(child_4)) >> 2)) child_4 = local.field_4.get();
-        exe::String_FormatBuffer2A(local2, kText_Bullets_d_nil, child_4[s32(value)]);
+        checked::checkIndex<4>(&local, value);
+        exe::String_FormatBuffer2A(local2, kText_Bullets_d_nil, *advance(child_4, s32(value * 4u)));
         exe::LuaMachine_RunString(g_E188A8->field_1A08->luaMachine_4, local2, 0, 0, 2);
         ++value;
         result = exe::function_415450(&local);

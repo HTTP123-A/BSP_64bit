@@ -1,5 +1,6 @@
 // xscene93de10y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene93de10y_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -175,8 +176,8 @@ void Warning_SaveArchive(Warning* self, Object_16* object) {
         if (value_18 == 0) break;
         const u32 value3 = (self->clipCount - value_18) / 12;
         if (value >= value3) break;
-        const s32 value_182 = self->field_18;
-        Object_19* object2 = pointer<Object_19>(self->field_18 + value2);
+        ::game::checked::checkIndex<12>(advance(self, 0x14), value);
+        Object_19* object2 = pointer<Object_19>(u32(self->field_18) + u32(value2));
         callVirtual(object, 1, {1, value});
         callVirtual(object2, 0, {object});
         callVirtual(object, 2);

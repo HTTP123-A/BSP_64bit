@@ -39,8 +39,8 @@ struct FlashList {
         lives.append(life);
     }
     void removeEnded() {
-        for (s32 i = lives.count; i-- > 0;) {                             // from the end: the last one takes the free place
-            if (lives[i].left > 0.0f) continue;
+        for (s32 i = lives.count; i-- > 0;) {                             // from the end: the last one takes the free place. BC8553 / BC9200 take the old numbers upwards and drop living ones
+            if (!(lives[i].left <= 0.0f)) continue;
             lives.removeUnordered(i);
             flashes.removeUnordered(i);
         }
@@ -113,7 +113,7 @@ void stepBranches(LightningModel* model, float seconds) {
         for (s32 left = static_cast<s32>(randomBetween(0.0f, static_cast<float>(look.mostBranches))); left > 0; --left) addFlash(*model);
         model->pause = randomBetween(0.0f, look.longestPause);
     }
-    for (s32 i = 0; i < old; ++i) {
+    for (u32 i = 0; i < static_cast<u32>(old); ++i) {
         FlashLife& life = model->branches.lives[i];
         life.left -= seconds;
         model->branches.flashes[i].opacity -= life.fading * seconds;
@@ -122,7 +122,8 @@ void stepBranches(LightningModel* model, float seconds) {
 }
 void stepBolts(LightningModel* model, float seconds) {
     model->bolts.removeEnded();
-    for (FlashLife& life : model->bolts.lives) life.left -= seconds;
+    auto& lives = model->bolts.lives;
+    for (u32 i = 0; i < static_cast<u32>(lives.count); ++i) lives[i].left -= seconds;
 }
 
 // ---- drawing
@@ -191,7 +192,7 @@ struct Storm {
     Ref<SceneNode> nodes[kModels];
     float untilFlash, sinceFlash;                                         // since: kNever while it is dark
     Ref<StormLight> light;
-    s32 flashesLeft;                                                      // of this strike
+    u32 flashesLeft;                                                      // of this strike
     s32 shown;                                                            // number of the model
     SceneNode* node() const { return nodes[shown].get(); }
     void destroy();
@@ -254,7 +255,7 @@ bool stepStorm(Storm* storm, StormCamera* camera, float seconds, Vec3* sound) { 
     storm->untilFlash -= seconds;
     if (storm->sinceFlash >= 0.0f) {
         storm->sinceFlash += seconds;
-        ageOfFlash() = 1.0f - static_cast<float>(Storm::kFlashes - storm->flashesLeft) * 0.14f;
+        ageOfFlash() = 1.0f - (Storm::kFlashes - static_cast<float>(storm->flashesLeft)) * 0.14f;
     }
     const bool strikes = storm->untilFlash <= 0.0f && storm->flashesLeft == 0;
     if (strikes) {

@@ -1,5 +1,6 @@
 // xmenua9ba90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenua9ba90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -8,6 +9,7 @@ namespace game::xmenua9ba90e {
 namespace {
 // A9BA90
 void GuiListbox_ApplyRowState(s32 arg1, Object_1* object, s32 arg3) {
+    checked::checkIteratorNode(arg1, addressOf(object));
     auto* child_8 = object->field_8.get();
     if (callVirtual<s32>(child_8, 23) != 2) {
         exe::GuiListbox_ApplyWidgetState(child_8, arg3);
@@ -17,8 +19,11 @@ void GuiListbox_ApplyRowState(s32 arg1, Object_1* object, s32 arg3) {
     auto* child_0 = child_8->field_64.field_4->field_0.get();
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_0 == child_4) return;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
         exe::GuiListbox_ApplyWidgetState(child_0->field_8, arg3);
+        checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -49,9 +54,12 @@ bool GuiListbox_LayoutItem(GuiListbox* self, GuiWidget* row, s32 flag) {
         GuiWidget* guiWidget_8{};
         for (;;) {
             auto* child_4 = object->field_4.get();
+            checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_0 == child_4) return false;
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             guiWidget_8 = child_0->guiWidget_8.get();
             if (callVirtual<s32>(guiWidget_8, 23 /* GetTypeId */) == 3) break;
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             child_0 = child_0->field_0.get();
         }
         if (u8(flag) != 0) {
@@ -82,9 +90,12 @@ void GuiListbox_ClearRows(GuiListbox* self) {
     auto* guiWidget = as<GuiWidget>(self->items);
     for (;;) {
         auto* head = guiWidget->head.get();
+        checked::checkIterator(addressOf(guiWidget) == addressOf(guiWidget));
         if (child_0 == head) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
         auto* guiWidget_8 = child_0->guiWidget_8.get();
         if (guiWidget_8) callVirtual(guiWidget_8, 1 /* Provisional */, {1});
+        checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
         child_0 = child_0->field_0.get();
     }
     auto* head2 = guiWidget->head.get();
@@ -117,18 +128,24 @@ void GuiListbox_LayoutRows(GuiListbox* self) {
         float x = 0.0f;
         for (;;) {
             auto* head = guiWidget->head.get();
+            checked::checkIterator(addressOf(guiWidget) == addressOf(guiWidget));
             if (child_0 == head) break;
             float x2{};
             if (s32(self->items[35]) == 0) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
                 exe::GuiWidget_SetLocalXYAndBounds(child_0->guiWidget_8, 0, x);
+                checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
                 auto* size = exe::GuiWidget_GetSize(child_0->guiWidget_8);
                 x2 = size->field_4 + part<float>(self->items, 64);
             }
             else {
+                checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
                 exe::GuiWidget_SetLocalXYAndBounds(child_0->guiWidget_8, x, 0);
+                checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
                 x2 = child_0->guiWidget_8->field_114 / 9.6e+02f + 0.02f;
             }
             x = x2 + x;
+            checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
             child_0 = child_0->field_0.get();
         }
         if (s32(self->items[33]) != 0) {
@@ -136,10 +153,14 @@ void GuiListbox_LayoutRows(GuiListbox* self) {
             float x3 = -x * 0.5f;
             for (;;) {
                 auto* head2 = guiWidget->head.get();
+                checked::checkIterator(addressOf(guiWidget) == addressOf(guiWidget));
                 if (child_02 == head2) break;
+                checked::checkIterator(addressOf(child_02) != at<u32>(guiWidget, 4));
                 exe::GuiWidget_SetLocalY(child_02->guiWidget_8, x3);
+                checked::checkIterator(addressOf(child_02) != at<u32>(guiWidget, 4));
                 auto* size2 = exe::GuiWidget_GetSize(child_02->guiWidget_8);
                 x3 = size2->field_4 + part<float>(self->items, 64) + x3;
+                checked::checkIterator(addressOf(child_02) != at<u32>(guiWidget, 4));
                 child_02 = child_02->field_0.get();
             }
         }
@@ -157,16 +178,19 @@ void GuiListbox_ResetHighlight(GuiListbox* self, s32 arg1, s32 arg2) {
     auto* guiWidget = as<GuiWidget>(self->items);
     for (;;) {
         auto* head = guiWidget->head.get();
+        checked::checkIteratorOwner(addressOf(guiWidget), addressOf(guiWidget));
         if (child_0 == head) {
             exe::GuiListbox_SetField124(self, part<s32>(self->items, 40), arg2);
             return;
         }
+        checked::checkIteratorNode(addressOf(guiWidget), addressOf(child_0));
         exe::GuiWidget_FitRelativeToSource(child_0->guiWidget_8, selectHighlightWidget, 0);
         auto* size = exe::GuiWidget_GetSize(selectHighlightWidget);
         if (size->field_0 > part<float>(self->items, 40)) {
             auto* size2 = exe::GuiWidget_GetSize(selectHighlightWidget);
             part<float>(self->items, 40) = size2->field_0;
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(guiWidget, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -181,6 +205,7 @@ void GuiListbox_ScrollToItem(GuiListbox* self, s32 arg1, float x2, s32 arg3) {
     if (!(x2 > 0.001f)) {
         Object_11* object = pointer<Object_11>(part<s32>(self->items, 4));
         auto* child_0 = object->field_0.get();
+        checked::checkIterator(child_0 != object);
         auto* size = exe::GuiWidget_GetSize(child_0->guiWidget_8);
         x2 = size->field_4 * 0.25f;
     }
@@ -189,11 +214,14 @@ void GuiListbox_ScrollToItem(GuiListbox* self, s32 arg1, float x2, s32 arg3) {
     s32 value = 0;
     for (;;) {
         auto* head = guiWidget->head.get();
+        checked::checkIteratorOwner(addressOf(guiWidget), addressOf(guiWidget));
         if (child_02 == head) return;
+        checked::checkIteratorNode(addressOf(guiWidget), addressOf(child_02));
         auto* guiWidget_8 = child_02->guiWidget_8.get();
         const float x = value >= arg1 ? x2 : -0.0f - x2;
         auto* localPosition = exe::GuiWidget_GetLocalPosition(guiWidget_8);
         exe::GuiWidget_SetLocalY(guiWidget_8, localPosition->field_4 + x);
+        checked::checkIterator(addressOf(child_02) != at<u32>(guiWidget, 4));
         child_02 = child_02->field_0.get();
         ++value;
     }
@@ -205,7 +233,9 @@ Object_14* function_A9D6C0(GuiWidget* self, Object_14* object, s32 arg2, Object_
     exe::STL_xlen_throw(self, 1);
     object2->field_4.address = addressOf(listAllocateNode);
     listAllocateNode->field_4->field_0.address = addressOf(listAllocateNode);
+    checked::checkIterator(arg2 != 0);
     auto* child_4 = object2->field_4.get();
+    checked::checkIterator(addressOf(child_4) != at<u32>(arg2, 4));
     object->field_4.address = addressOf(child_4);
     object->field_0 = arg2;
     return object;
@@ -234,7 +264,7 @@ void GuiListbox_InsertRow(GuiListbox* self, Object_16* row, Object_17* where, s3
         local.field_0 = value_0;
         local.field_4.address = addressOf(child_42);
         if (local2.field_8 != 0) {
-            if (value_0 == 0) value_0 = local.field_0;
+            checked::checkIteratorNode(value_0, addressOf(child_42));
             local.field_4.address = local.field_4->field_0.address;
         }
         exe::GuiWidget_AttachChild(self, child_0, &local);
@@ -244,6 +274,7 @@ void GuiListbox_InsertRow(GuiListbox* self, Object_16* row, Object_17* where, s3
     if (part<s32>(self->items, 8) == 1) {
         auto* head = guiWidget->head.get();
         auto* child_02 = head->field_0.get();
+        checked::checkIterator(child_02 != head);
         auto* head2 = guiWidget->head.get();
         if (child_02->guiWidget_8->field_77 == 0) head2 = head2->field_0.get();
         part<s32>(self->items, 16) = addressOf(head2);

@@ -1,5 +1,6 @@
 // xscene4552f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4552f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -11,6 +12,8 @@ Object_2* function_4552F0(Object_1* self, Object_2* object, u32) {
     auto* child_4 = self->field_4.get();
     object->field_0 = value_0;
     object->field_4.address = addressOf(child_4);
+    ::game::checked::checkIterator(value_0 != 0);
+    ::game::checked::checkIterator(self->field_4.address != at<u32>(u32(self->field_0), 4));
     self->field_4.address = self->field_4->field_0.address;
     return object;
 }
@@ -24,11 +27,14 @@ Object_7* EntityTrack_FindSampleBefore(EntityTrack* self, Object_7* object, floa
     bool leave = false;
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        ::game::checked::checkIteratorOwner(self->field_100.address, addressOf(object2));
         if (self->field_104.get() == child_4) {
             leave = true;
             break;
         }
+        ::game::checked::checkIteratorNode(self->field_100.address, self->field_104.address);
         if (self->field_104->field_8.field_0 > x2) break;
+        ::game::checked::checkIteratorNode(self->field_100.address, self->field_104.address);
         self->field_104.address = self->field_104->field_0.address;
     }
     if (leave) {
@@ -36,8 +42,10 @@ Object_7* EntityTrack_FindSampleBefore(EntityTrack* self, Object_7* object, floa
         self->field_100.address = addressOf(object2);
         self->field_104.address = addressOf(child_42);
     }
+    ::game::checked::checkIterator(self->field_100.address != 0);
     auto* child_43 = self->field_104->field_4.get();
     self->field_104.address = addressOf(child_43);
+    ::game::checked::checkIterator(self->field_104.address != at<u32>(self->field_100.address, 4));
     auto* child_100 = self->field_100.get();
     object->field_4.address = self->field_104.address;
     object->field_0.address = addressOf(child_100);
@@ -53,24 +61,30 @@ Object_11* EntityTrack_FindActionBefore(EntityTrack* self, Object_11* object, fl
     bool leave = false;
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        ::game::checked::checkIteratorOwner(self->field_114.address, addressOf(object2));
         if (self->field_118.get() == child_4) {
             leave = true;
             break;
         }
+        ::game::checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         if (self->field_118->field_8->field_4 > x2) break;
+        ::game::checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         self->field_118.address = self->field_118->field_0.address;
     }
     Object_12* child_42{};
     if (!leave) {
+        ::game::checked::checkIterator(self->field_114.address != 0);
         child_42 = self->field_118->field_4.get();
     }
     else {
         auto* child_43 = object2->field_4.get();
         self->field_114.address = addressOf(object2);
         self->field_118.address = addressOf(child_43);
+        ::game::checked::checkIterator(self->field_114.address != 0);
         child_42 = self->field_118->field_4.get();
     }
     self->field_118.address = addressOf(child_42);
+    ::game::checked::checkIterator(self->field_118.address != at<u32>(self->field_114.address, 4));
     auto* child_114 = self->field_114.get();
     object->field_4.address = self->field_118.address;
     object->field_0.address = addressOf(child_114);
@@ -110,9 +124,12 @@ float EntityTrack_LastSampleTime(EntityTrack* self) {
     auto* object = &self->field_F4;
     auto* child_4 = object->field_4.get();
     auto* child_0 = child_4->field_0.get();
+    ::game::checked::checkIterator(addressOf(object) == addressOf(object));
     if (child_0 == child_4) return 0.0f;
     auto* child_42 = object->field_4.get();
     auto* child_43 = child_42->field_4.get();
+    ::game::checked::checkIterator(child_43 != child_42);
+    ::game::checked::checkIterator(child_43 != object->field_4.get());
     Object_14 local{};
     exe::function_457FF0(&local, &child_43->field_8);
     local.field_4.destroy();

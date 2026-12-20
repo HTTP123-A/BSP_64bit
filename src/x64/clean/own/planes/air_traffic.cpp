@@ -33,11 +33,17 @@ void foresee(Holder* h, Foreseen* out, float seconds) {                      // 
     Vec3 local = h->touchdown;
     h->touchdown.z = std::min(h->touchdown.z, -20.0f);                       // ? for the next time, not for this one
     if (turn != 0.0f) {
-        const float away = flatLength(local), angle = wrapAngle(headingOf(local) + turn);
-        local = {away * std::sin(angle), local.y, away * std::cos(angle)};
+        const auto complement = [](float angle) {
+            const float result = 1.5707964f - angle;
+            return result < 0.0f ? result + 6.2831855f : result;
+        };
+        const float away = flatLength(local);
+        const float heading = complement(std::atan2(local.z, local.x));
+        const float angle = complement(callFloat(::game::exe::fn::math::addWrappedAngle, 0, {heading, turn}));
+        local = {away * std::cos(angle), local.y, away * std::sin(angle)};
     }
     out->place = h->pose.pose().toWorld(local) + velocityOf(ownerOf(h)) * seconds;
-    out->heading = wrapAngle(h->heading + turn);
+    out->heading = callFloat(::game::exe::fn::math::addWrappedAngle, 0, {h->heading, turn});
 }
 Holder* makeHolder(Holder* h, AirBase* base, const Vec3* offset, float width, float length) {
     h->table = ::game::exe::vtable::PlanesHolder;
@@ -97,9 +103,9 @@ bool isQueued(const AirBase* base, const Squadron* squadron) {
     return findQueued(base, squadron) != nullptr;
 }
 Array<QueuedSquadron>& queueBehind(void* watcher) { return at<Array<QueuedSquadron>>(watcher, 0x14); }
-void joinQueue(void* watcher, const QueuedSquadron* one) {
+QueuedSquadron* joinQueue(void* watcher, const QueuedSquadron* one) {       // eax = the place of the new one (6BF7B9)
     watch(one->squadron.get(), watcher);
-    queueBehind(watcher).append(*one, Array<QueuedSquadron>::Growth::kTwicePlusTwo);   // 6BF739
+    return &queueBehind(watcher).append(*one, Array<QueuedSquadron>::Growth::kTwicePlusTwo);   // 6BF739
 }
 QueuedSquadron* leaveQueue(void* watcher, QueuedSquadron* one) {             // the last one takes its place
     unwatch(one->squadron.get(), watcher);

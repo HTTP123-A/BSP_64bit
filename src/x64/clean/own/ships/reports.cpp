@@ -160,10 +160,17 @@ s32 categoryOfSquadron(const u8* sensedPart) {                               // 
     const u8* const leader = reinterpret_cast<const Ref<const u8>*>(sensedPart + 0x1EC)->get();
     return leader ? vcall<s32, exe::slot::sensedPart::category>(leader + 0x1E4) : kNoCategory;
 }
+// 85BCE0 compares as the exe's inline String == text: no text in the String = same when the name is null or ""; no name (null) = same
+// only when the String's LENGTH is 0 (not its first character: a String of length 4 whose text starts with 0 is not "no name"); else stricmp
 s32 categoryNamed(const String* name) {
     constexpr int kNames = 19;
     const auto* const names = &global<Ref<const char>>(::game::exe::var::ship::categoryNamed);
-    return static_cast<s32>(std::find_if(names, names + kNames, [name](const Ref<const char>& n) { return game::sameName(*name, n.get()); }) - names);
+    const auto same = [name](const char* n) {
+        if (!name->characters) return !n || *n == 0;
+        if (!n) return name->length == 0;
+        return game::compareNames(name->characters.get(), n) == 0;
+    };
+    return static_cast<s32>(std::find_if(names, names + kNames, [&](const Ref<const char>& n) { return same(n.get()); }) - names);
 }
 
 // ---- a script waits for a report: four conditions, each an object of 16 bytes behind 12 others

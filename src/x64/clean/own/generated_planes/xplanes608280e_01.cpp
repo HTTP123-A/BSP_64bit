@@ -1,5 +1,6 @@
 // xplanes608280e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes608280e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -69,7 +70,7 @@ s32 HudPlaneScreen_Exit(HudPlaneScreen* self) {
         if (!child_4) break;
         result = s32(self->field_94.field_8.address - addressOf(child_4)) >> 2;
         if (value >= u32(result)) break;
-        result = s32(self->field_94.field_8.address - addressOf(child_4)) >> 2;
+        checked::checkIndex<4>(&self->field_94, value);
         auto* p = as<Ref<Object_12>>(advance(self->field_94.field_4.get(), s32(value) * 4));
         auto* p2 = (*p).get();
         if (p2) {
@@ -79,7 +80,9 @@ s32 HudPlaneScreen_Exit(HudPlaneScreen* self) {
         ++value;
     }
     auto* child_8 = self->field_94.field_8.get();
+    checked::checkIteratorRange(at<u32>(&self->field_94, 4), addressOf(child_8));
     auto* child_42 = self->field_94.field_4.get();
+    checked::checkIteratorRange(addressOf(child_42), at<u32>(&self->field_94, 8));
     if (child_42 != child_8) {
         result = s32(self->field_94.field_8.address - addressOf(child_8)) >> 2;
         const s32 value2 = result * 4;
@@ -93,7 +96,7 @@ s32 HudPlaneScreen_Exit(HudPlaneScreen* self) {
         if (!child_43) break;
         result = s32(self->field_A4.field_8.address - addressOf(child_43)) >> 2;
         if (value3 >= u32(result)) break;
-        result = s32(self->field_A4.field_8.address - addressOf(child_43)) >> 2;
+        checked::checkIndex<4>(&self->field_A4, value3);
         auto* p3 = as<Ref<Object_14>>(advance(self->field_A4.field_4.get(), s32(value3) * 4));
         auto* p32 = (*p3).get();
         if (p32) {
@@ -103,7 +106,9 @@ s32 HudPlaneScreen_Exit(HudPlaneScreen* self) {
         ++value3;
     }
     auto* child_82 = self->field_A4.field_8.get();
+    checked::checkIteratorRange(at<u32>(&self->field_A4, 4), addressOf(child_82));
     auto* child_44 = self->field_A4.field_4.get();
+    checked::checkIteratorRange(addressOf(child_44), at<u32>(&self->field_A4, 8));
     if (child_44 == child_82) return result;
     s32 s = s32(self->field_A4.field_8.address - addressOf(child_82)) >> 2;
     const s32 value4 = s * 4;
@@ -221,8 +226,9 @@ void HudPlaneScreen_RebuildWidgets(HudPlaneScreen* self) {
     for (;;) {
         auto* child_4 = self->field_94.field_4.get();
         if (!child_4 || value >= u32(s32(self->field_94.field_8.address - addressOf(child_4)) >> 2)) break;
+        checked::checkIndex<4>(&self->field_94, value);
         auto* child_42 = self->field_94.field_4.get();
-        Object_22* child_0 = pointer<Object_22>(child_42->items_0[s32(value)]);
+        Object_22* child_0 = pointer<Object_22>(at<s32>(child_42, s32(value << 2)));
         auto* p = as<s32>(advance(child_42, s32(value) * 4));
         if (child_0) {
             callVirtual(child_0, 1, {1});
@@ -231,7 +237,9 @@ void HudPlaneScreen_RebuildWidgets(HudPlaneScreen* self) {
         ++value;
     }
     auto* child_8 = self->field_94.field_8.get();
+    checked::checkIteratorRange(at<u32>(&self->field_94, 4), addressOf(child_8));
     auto* child_43 = self->field_94.field_4.get();
+    checked::checkIteratorRange(addressOf(child_43), at<u32>(&self->field_94, 8));
     if (child_43 != child_8) {
         const s32 value2 = s32(self->field_94.field_8.address - addressOf(child_8)) >> 2;
         const s32 value3 = value2 * 4;
@@ -244,6 +252,7 @@ void HudPlaneScreen_RebuildWidgets(HudPlaneScreen* self) {
     for (;;) {
         auto* child_44 = object2->field_4.get();
         if (!child_44 || value4 >= u32(s32(object2->field_8.address - addressOf(child_44)) >> 2)) break;
+        checked::checkIndex<4>(object2, value4);
         auto* p2 = as<Ref<Object_23>>(advance(object2->field_4.get(), s32(value4) * 4));
         auto* p22 = (*p2).get();
         if (p22) {
@@ -253,7 +262,9 @@ void HudPlaneScreen_RebuildWidgets(HudPlaneScreen* self) {
         ++value4;
     }
     auto* child_82 = object2->field_8.get();
+    checked::checkIteratorRange(at<u32>(object2, 4), addressOf(child_82));
     auto* child_45 = object2->field_4.get();
+    checked::checkIteratorRange(addressOf(child_45), at<u32>(object2, 8));
     if (child_45 != child_82) {
         const s32 value5 = s32(object2->field_8.address - addressOf(child_82)) >> 2;
         const s32 value6 = value5 * 4;
@@ -390,6 +401,7 @@ void HudPlaneScreen_RebuildWidgets(HudPlaneScreen* self) {
             }
             else {
                 auto* child_84 = object4->field_8.get();
+                checked::checkIteratorRange(addressOf(child_46), addressOf(child_84));
                 exe::function_43DB60(object4, &local.field_4, object4, child_84, &local);
             }
             auto* cloneSubtree2 = exe::GuiWidget_CloneSubtree(self->guiWidget_90, 0);
@@ -407,6 +419,7 @@ void HudPlaneScreen_RebuildWidgets(HudPlaneScreen* self) {
             }
             else {
                 auto* child_86 = object2->field_8.get();
+                checked::checkIteratorRange(addressOf(child_47), addressOf(child_86));
                 exe::function_52EB90(object2, &local.field_C, object2, child_86, &local);
             }
         }

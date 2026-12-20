@@ -1,5 +1,6 @@
 // xmission4bcaa0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission4bcaa0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -30,12 +31,15 @@ void Game_AdjustMissionStartCounters(Game* self, s32 arg1) {
 // 4BCB10
 // to polish: 4 places without a name
 void* function_4BCB10(Object_4* self, s32 arg1) {
+    checked::checkIterator(u32(arg1) <= at<u32>(self, 20));
     if (self->field_18 < 16u) return as<void>(advance(self, arg1 + 4));
     return pointer<void>(at<s32>(self, 4) + arg1);
 }
 
 // 4BCE50
 Object_5* function_4BCE50(Object_5* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(at<u32>(self, 4) < at<u32>(at<u32>(self, 0), 8));
     self->field_4 += 28;
     return self;
 }
@@ -337,20 +341,24 @@ void Game_UpdatePlayerSlotUnitFlags(Game* self) {
         if (localPlayer >= 0 && localPlayer <= 7) {
             auto* object_7 = g_E198C4.get();
             if (object_7 && object_7->inGameHudRoot_40) exe::InGameHudRoot_EnsureSelectableControlledUnit(object_7->inGameHudRoot_40);
+            const u32 owner = game::exe::var::data::data_F87194;
             auto* child_0 = g_F87198->field_0.get();
             const u32 value = pointer<u8>(at<s32>(self, self->localPlayer * 4 + 6348))[25] * 0x1000000;
             bool leave = false;
             Unit* unit_8{};
             for (;;) {
                 auto* object_18 = g_F87198.get();
+                checked::checkIteratorOwner(owner, game::exe::var::data::data_F87194);
                 if (child_0 == object_18) {
                     leave = true;
                     break;
                 }
+                checked::checkIteratorNode(owner, addressOf(child_0));
                 unit_8 = child_0->unit_8.get();
                 if ((callVirtual<bool>(unit_8, 23, {5}) || callVirtual<bool>(unit_8, 23, {24})) && exe::Unit_IsSelectableForCurrentPlayer(unit_8, 0)) {
                     break;
                 }
+                checked::checkIterator(addressOf(child_0) != at<u32>(owner, 4));
                 child_0 = child_0->field_0.get();
             }
             s32 value2{};
@@ -377,11 +385,14 @@ void Game_UpdatePlayerSlotUnitFlags(Game* self) {
             bool leave2 = false;
             for (;;) {
                 auto* object_182 = g_F87198.get();
+                checked::checkIteratorOwner(owner, game::exe::var::data::data_F87194);
                 if (child_02 == object_182) {
                     leave2 = true;
                     break;
                 }
+                checked::checkIteratorNode(owner, addressOf(child_02));
                 if (exe::Unit_IsSelectableForControl(child_02->unit_8, g_E188C4, 0)) break;
+                checked::checkIterator(addressOf(child_02) != at<u32>(owner, 4));
                 child_02 = child_02->field_0.get();
             }
             const bool yes = leave2;

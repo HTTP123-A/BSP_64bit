@@ -1,10 +1,16 @@
 // xmenu50a380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu50a380e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu50a380e {
 namespace {
+// The exe's checked iterators (_invalid_parameter_noinfo, 00BF6713): a range whose first is past its last, or an index outside its vector,
+// stops the game there, before the vector is erased, read or written (gate1095: 50B440 / 50B730 freed made-up blocks without them).
+void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
+// index i of the s32 vector at +4 (first) / +8 (last) of an Object_36 (50B5C6 50B60D 50B644 50B67F)
+void checkIndex(Object_36* o, u32 i) { const s32 first = at<s32>(o, 4); if (first == 0 || i >= u32(at<s32>(o, 8) - first >> 2)) checkedIteratorFailed(); }
 // 50A380
 AwardTable* AwardTable_CopyStringRecordPair(AwardTable* self, String* string) {
     self->field_0 = 0;
@@ -113,7 +119,9 @@ void TacticalLibrary_ReadVehicleClassRow(s32 arg1, s32 arg2, s32 arg3, u32) {
 s32 TacticalLibraryPreview_ClearRotors(TacticalLibraryPreview* self) {
     auto* object = &self->field_424;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(at<u32>(object, 4), value_8);
     auto* loadingQueue_4 = object->loadingQueue_4.get();
+    checked::checkIteratorRange(addressOf(loadingQueue_4), at<u32>(object, 8));
     u32 local[2]{};
     exe::function_4254B0(exe::STL_CheckedDwordVector_EraseRange(object, local, object, loadingQueue_4, object, value_8), kText_Rotor_clear);
     u32 value = 0u;
@@ -121,6 +129,7 @@ s32 TacticalLibraryPreview_ClearRotors(TacticalLibraryPreview* self) {
     for (;;) {
         loadingQueue_42 = object->loadingQueue_4.get();
         if (!loadingQueue_42 || value >= u32(object->field_8 - s32(addressOf(loadingQueue_42)) >> 2)) break;
+        checked::checkIndex<4>(object, value);
         const s32 value2 = object->field_8 - s32(addressOf(loadingQueue_42)) >> 2;
         exe::function_4254B0_3(value2, kText_Rotor_d_0x_x, value, at<s32>(object->loadingQueue_4, s32(value) * 4));
         ++value;
@@ -277,6 +286,7 @@ void TacticalLibraryScreen_RebuildEntryList(TacticalLibraryScreen* self) {
     const s32 value2 = addressOf(&self->field_3C4 + 128);
     const s32 value3 = at<s32>(pointer<char>(value2), 4);
     u32 local[2]{};
+    if (u32(value3) > u32(value)) checkedIteratorFailed();                         // 50B47C 50B489 / 50B766 50B773
     exe::function_505DE0(value2, local, value2, value3, value2, value);
     if (exe::function_A9CA00(self->listbox) != 0) {
         auto* result = callVirtual<Object_32*>(pointer<void>(exe::function_A9CA00(self->listbox)), 10);
@@ -314,17 +324,21 @@ void TacticalLibraryScreen_RebuildEntryList(TacticalLibraryScreen* self) {
             do {
                 for (i = 0u; i < u32(exe::function_415450(&local3)); ++i) {
                     value_42 = local3.field_4;
-                    if (value_42 == 0 || i >= u32(s32(local3.field_8.address) - value_42 >> 2)) value_42 = local3.field_4;
+                    if (value_42 == 0 || i >= u32(s32(local3.field_8.address) - value_42 >> 2)) checkedIteratorFailed();   // 50B5A6
                     p2 = pointer<s32>(value_42 + s32(i * 4));
+                    checkIndex(object, value10);                                                                   // 50B5C6
                     if (*p2 == at<s32>(object->field_4, s32(value10) * 4)) value5 = (value5 & 0xFFFFFFu) | 0x1000000u;
                 }
                 if (value5 >> 24 == 0u) {
                     value6 = value10 * 4;
+                    checkIndex(object, value10);                                                                   // 50B60D
                     entryById = exe::TacticalLibrary_FindEntryById(self, at<s32>(object->field_4, value6));
-                    if (!entryById && at<s32>(object->field_4, value6) == -1) {
-                        entryById = pointer<TacticalLibraryEntry>(at<s32>(&self->field_3C4, 492));
+                    if (!entryById) {
+                        checkIndex(object, value10);                                                               // 50B644
+                        if (at<s32>(object->field_4, value6) == -1) entryById = pointer<TacticalLibraryEntry>(at<s32>(&self->field_3C4, 492));
                     }
                     exe::function_50AD00(&self->field_3C4 + 128, entryById);
+                    checkIndex(object, value10);                                                                   // 50B67F
                     child_8 = local3.field_8.get();
                     p = as<s32>(&object->field_4->items_0[value6]);
                     value_43 = local3.field_4;
@@ -333,6 +347,7 @@ void TacticalLibraryScreen_RebuildEntryList(TacticalLibraryScreen* self) {
                         local3.field_8.address = addressOf(&child_8->field_4);
                     }
                     else {
+                        if (u32(value_43) > addressOf(child_8)) checkedIteratorFailed();                                 // 50B6BE
                         exe::function_441F30(&local3, local2, &local3, child_8, p);
                     }
                 }
@@ -354,6 +369,7 @@ void TacticalLibraryScreen_ShowSelectedGroup(TacticalLibraryScreen* self) {
     const s32 value2 = addressOf(&self->field_3C4 + 128);
     const s32 value3 = at<s32>(pointer<char>(value2), 4);
     u32 local[2]{};
+    if (u32(value3) > u32(value)) checkedIteratorFailed();                         // 50B47C 50B489 / 50B766 50B773
     exe::function_505DE0(value2, local, value2, value3, value2, value);
     u32 result{};
     if (exe::function_A9CA00(self->listbox) == 0) {
@@ -384,6 +400,8 @@ void TacticalLibraryScreen_ShowSelectedGroup(TacticalLibraryScreen* self) {
         if (!child_1C || value6 >= u32(result3->field_20 - s32(addressOf(child_1C)) >> 2)) break;
         const s32 value7 = value6 * 4;
         exe::function_442190(&local2, advance(result3->field_1C.get(), value7));
+        child_1C = result3->field_1C.get();
+        if (!child_1C || value6 >= u32(result3->field_20 - s32(addressOf(child_1C)) >> 2)) checkedIteratorFailed();   // 50B891
         exe::function_50AD00(value2, exe::TacticalLibrary_FindEntryById(self, at<s32>(result3->field_1C, value7)));
         ++value6;
     }
@@ -503,8 +521,11 @@ void TacticalLibraryScreen_LoadPowerUpLib(TacticalLibraryScreen* self) {
                 exe::function_50AD00(value2, advance(&string, 112));
                 exe::TacticalLibraryEntry_Destruct(advance(&string, 112));
                 value5 = at<s32>(pointer<char>(value2), 8);
+                checked::checkIteratorRange(at<u32>(pointer<char>(value2), 4), u32(value5));
                 string.characters.address = value5;
+                checked::checkIteratorPoint(pointer<char>(value2), u32(value5) - 108u);
                 object2 = pointer<Object_45>(value5 - 108);
+                checked::checkIterator(addressOf(object2) < at<u32>(pointer<char>(value2), 8));
                 exe::LuaObject_GetByIndex(advance(&string, 44), advance(&string, 64), at<s32>(&string, 8));
                 exe::LuaObject_CopyConstruct(&luaObject, advance(&string, 64));
                 exe::LuaObject_ReadStringField_placed(kText_name, &object2->field_28, &luaObject);

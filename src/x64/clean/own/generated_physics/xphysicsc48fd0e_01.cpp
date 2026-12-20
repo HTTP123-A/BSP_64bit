@@ -825,7 +825,7 @@ void DYN_GeneralConvex_SelectFallbackDirection(Object_30* work) {
             const double value10 = at<double>(&local2, 8);
             const double value_38 = local2.field_38;
             const double value11 = (local2.field_10 - local2.field_40) * object3->field_10;
-            const double value12 = value11 + (value9 - value_30) * object3->field_0 + (value10 - value_38) * object3->field_8;
+            const double value12 = (value9 - value_30) * object3->field_0 + (value10 - value_38) * object3->field_8 + value11;
             if (at<double>(&local, 0) > value12) {
                 at<double>(&local, 0) = value12;
                 work->field_80 = object3->field_0;

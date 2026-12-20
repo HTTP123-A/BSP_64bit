@@ -1,5 +1,6 @@
 // xshared48dfd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared48dfd0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -46,17 +47,21 @@ s32 EnumTable_ReadWord(EnumTable* self, s32 arg1) {
 // 48F930
 Object_9* function_48F930(Object_8* self, Object_9* object, s32 arg2) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(value_8, at<u32>(self, 12));
     Object_10 local{};
     local.field_4 = value_8;
     local.field_8 = 0;
+    checked::checkIterator(addressOf(self) != 0);
     local.field_0.address = addressOf(self);
     u32 local2[3]{};
     auto* copyAdvance = exe::STL_CheckedBitIterator_CopyAdvance(&local, local2, arg2);
+    const bool validOwner = copyAdvance->field_0 != 0;
     const s32 value_4 = copyAdvance->field_4;
     const s32 value_82 = copyAdvance->field_8;
     object->field_0 = 0;
     object->field_4 = value_4;
     object->field_8 = value_82;
+    checked::checkIterator(validOwner);
     object->field_0 = copyAdvance->field_0;
     return object;
 }
@@ -67,11 +72,13 @@ s32 function_4946E0(s32 arg1, s32 arg2, s32 arg3, Object_12* object, s32 arg5, s
     local2.field_0.address = 0;
     local2.field_4 = arg5;
     local2.field_8 = arg6;
+    checked::checkIterator(addressOf(object) != 0);
     local2.field_0.address = addressOf(object);
     Object_13 local{};
     local.field_0 = 0;
     local.field_4 = arg2;
     local.field_8 = arg3;
+    checked::checkIterator(arg1 != 0);
     local.field_0 = arg1;
     return exe::function_4913B0(local.field_0, local.field_4, local.field_8, local2.field_0, local2.field_4, local2.field_8, to);
 }
@@ -89,18 +96,21 @@ void function_494770(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6,
     local3.field_0 = 0;
     local3.field_4 = local5.field_4;
     local3.field_8 = local5.field_8;
+    checked::checkIterator(value_0 != 0);
     local3.field_0 = value_0;
     Object_16 local2{};
     local2.field_4 = value_10;
     const s32 value_C = local4.field_C;
     local2.field_0 = 0;
     local2.field_8 = value_14;
+    checked::checkIterator(value_C != 0);
     local2.field_0 = value_C;
     const s32 value_02 = local4.field_0;
     Object_15 local{};
     local.field_0 = 0;
     local.field_4 = local4.field_4;
     local.field_8 = local4.field_8;
+    checked::checkIterator(value_02 != 0);
     local.field_0 = value_02;
     const s32 value_03 = local3.field_0;
     const s32 value_4 = local3.field_4;
@@ -134,6 +144,7 @@ void* function_499030(Object_25* self, s32* to) {
         self = insertHint->field_0.get();
         child_4 = insertHint->field_4.get();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -141,7 +152,9 @@ void* function_499030(Object_25* self, s32* to) {
 s32 function_499AC0(Object_12* self, Object_12* object, s32 arg2, s32 arg3, u32 arg4) {
     Object_32& local5 = argumentObject<Object_32>(1);
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(value_8, at<u32>(self, 12));
     void* p = &self->field_4;
+    checked::checkIterator(addressOf(self) != 0);
     const u32 value_C = local5.field_C;
     const s32 value = (local5.field_4 - value_8 >> 2) * 32 + local5.field_8;
     if (value_C == 0u) return value;
@@ -179,16 +192,21 @@ s32 function_49CC50(Object_12* self, Object_12* object, s32 arg2, s32 arg3, u32 
     local2.field_0.address = 0;
     local2.field_4 = local4.field_4;
     local2.field_8 = local4.field_8;
+    checked::checkIterator(addressOf(child_0) != 0);
     local2.field_0.address = addressOf(child_0);
     const s32 result = exe::function_499AC0(self, local2.field_0, local2.field_4, local2.field_8, value_C);
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(value_8, at<u32>(self, 12));
     local4.field_4 = value_8;
     local4.field_8 = 0;
+    checked::checkIterator(addressOf(self) != 0);
     const s32 value_82 = self->field_8;
     local4.field_0.address = addressOf(self);
+    checked::checkIteratorRange(value_82, at<u32>(self, 12));
     Object_35 local3{};
     local3.field_4 = value_82;
     local3.field_8 = 0;
+    checked::checkIterator(addressOf(self) != 0);
     local3.field_0.address = addressOf(self);
     exe::STL_CheckedBitIterator_CopyAdvance(&local4, &local2, result + s32(value_C));
     Object_33 local{};

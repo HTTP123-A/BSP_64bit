@@ -5,6 +5,36 @@
 #include "containers.h"
 
 namespace game::library {
+// The checked iterators of the exe: an iterator whose owner is not this tree (or has none) stops the game in _invalid_parameter_noinfo (00BF6713) before
+// anything is changed. MSVC 2008 _SECURE_SCL: every std::map / std::set function of the exe has them (all 90 insert(hint) rows: 2 owner tests each; every
+// ++ / -- row: owner test + end test).
+inline void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
+inline bool ownedBy(const TreeObject* owner, const TreeObject* tree) { return owner && owner == tree; }
+// -- of the checked iterator (_Dec, e.g. 47DD10, 448EE0): no owner, or -- of end() of an empty tree, stops the game; the walk is previousOf's
+template <int COLOUR> TreeNode* previousOfChecked(const TreeObject* owner, TreeNode* node) {
+    if (!owner) checkedIteratorFailed();
+    if (isEnd<COLOUR>(node)) {                                            // end() - 1 = the last element (the end node's right)
+        TreeNode* const last = node->right.get();
+        if (isEnd<COLOUR>(last)) checkedIteratorFailed();                 // the tree is empty
+        return last;
+    }
+    if (!isEnd<COLOUR>(node->left.get())) return rightmost<COLOUR>(node->left.get());
+    TreeNode* above = node->parent.get();
+    while (!isEnd<COLOUR>(above) && node == above->left.get()) {
+        node = above;
+        above = above->parent.get();
+    }
+    if (isEnd<COLOUR>(node)) checkedIteratorFailed();
+    return above;                                                         // before the first element: the end
+}
+// ++ of the checked iterator (_Inc, e.g. 47D750, 449000, B20DC0): no owner, or ++ of end(), stops the game (the node stays where it is)
+template <int COLOUR> TreeNode* nextOfChecked(const TreeObject* owner, TreeNode* node) {
+    if (!owner) checkedIteratorFailed();
+    if (isEnd<COLOUR>(node)) { checkedIteratorFailed(); return node; }
+    return nextOf<COLOUR>(node);
+}
+template <int COLOUR> void stepForward(TreeSpot* spot) { setRef(spot->node, nextOfChecked<COLOUR>(spot->tree.get(), spot->node.get())); }
+template <int COLOUR> void stepBack(TreeSpot* spot) { setRef(spot->node, previousOfChecked<COLOUR>(spot->tree.get(), spot->node.get())); }
 // ---- adding. MAKE_NODE and LINK are functions of the game for this kind of element; they are called by address, so a replacement there is used
 template <int COLOUR, u32 MAKE_NODE> TreeSpot* linkNew(TreeObject* tree, TreeSpot* out, bool toLeft, TreeNode* parent, const void* element) {
     TreeNode* end = tree->end.get();
@@ -35,7 +65,7 @@ template <int COLOUR, class KEY, u32 LINK> Inserted* insertUnique(TreeObject* tr
         node = toLeft ? node->left.get() : node->right.get();
     }
     TreeNode* before = parent;                                            // the element that must be smaller than the new one
-    if (toLeft) before = parent == tree->end->left.get() ? nullptr : previousOf<COLOUR>(parent);
+    if (toLeft) before = parent == tree->end->left.get() ? nullptr : previousOfChecked<COLOUR>(tree, parent);   // the exe's checked -- (49F5E0 -> 47DD10)
     if (before && !Less<KEY>::is(*elementOf<KEY>(before), *element)) {    // already there
         answer(&out->spot, tree, before);
         out->isNew = 0;
@@ -49,21 +79,25 @@ template <int COLOUR, class KEY, u32 LINK> Inserted* insertUnique(TreeObject* tr
 // insert(hint, element) as the exe (std::_Tree::insert(where, value) of MSVC 2008, e.g. 572B00): an empty tree, or a hint the new element fits
 // next to, links it there at once without comparing with the rest; anything else is the plain insertUnique. With a sound tree both give the same
 // place; the exe's way is kept because the game also calls it on a tree whose count says 0 or with a hint that is off (fault sim B10.58).
-template <int COLOUR, class KEY, u32 LINK> TreeSpot* insertHint(TreeObject* tree, TreeSpot* out, TreeObject*, TreeNode* hint, const KEY* element) {
+template <int COLOUR, class KEY, u32 LINK> TreeSpot* insertHint(TreeObject* tree, TreeSpot* out, TreeObject* owner, TreeNode* hint, const KEY* element) {
     const auto linkAt = [&](bool toLeft, TreeNode* parent) { TreeSpot spot; *out = *call<TreeSpot*>(LINK, tree, {&spot, toLeft, parent, element}); return out; };
     TreeNode* const end = tree->end.get();
     if (tree->count == 0) return linkAt(true, end);
+    if (!ownedBy(owner, tree)) checkedIteratorFailed();                  // where == begin() (4A49E8): the hint must belong to this tree
     if (hint == end->left.get()) {                                        // at the first element: the new one goes before it
         if (Less<KEY>::is(*element, *elementOf<KEY>(hint))) return linkAt(true, hint);
-    } else if (hint == end) {                                             // at the end: the new one goes behind the last
-        TreeNode* const last = end->right.get();
-        if (Less<KEY>::is(*elementOf<KEY>(last), *element)) return linkAt(false, last);
-    } else if (Less<KEY>::is(*element, *elementOf<KEY>(hint))) {          // between the one before the hint and the hint
-        TreeNode* const before = previousOf<COLOUR>(hint);
-        if (Less<KEY>::is(*elementOf<KEY>(before), *element)) return isEnd<COLOUR>(before->right.get()) ? linkAt(false, before) : linkAt(true, hint);
-    } else if (Less<KEY>::is(*elementOf<KEY>(hint), *element)) {          // between the hint and the one after it
-        TreeNode* const after = nextOf<COLOUR>(hint);
-        if (after == end || Less<KEY>::is(*element, *elementOf<KEY>(after))) return isEnd<COLOUR>(hint->right.get()) ? linkAt(false, hint) : linkAt(true, after);
+    } else {
+        if (!ownedBy(owner, tree)) checkedIteratorFailed();              // where == end() (4A4A29): the same test once more
+        if (hint == end) {                                                // at the end: the new one goes behind the last
+            TreeNode* const last = end->right.get();
+            if (Less<KEY>::is(*elementOf<KEY>(last), *element)) return linkAt(false, last);
+        } else if (Less<KEY>::is(*element, *elementOf<KEY>(hint))) {      // between the one before the hint and the hint
+            TreeNode* const before = previousOfChecked<COLOUR>(owner, hint);
+            if (Less<KEY>::is(*elementOf<KEY>(before), *element)) return isEnd<COLOUR>(before->right.get()) ? linkAt(false, before) : linkAt(true, hint);
+        } else if (Less<KEY>::is(*elementOf<KEY>(hint), *element)) {      // between the hint and the one after it
+            TreeNode* const after = nextOfChecked<COLOUR>(owner, hint);
+            if (after == end || Less<KEY>::is(*element, *elementOf<KEY>(after))) return isEnd<COLOUR>(hint->right.get()) ? linkAt(false, hint) : linkAt(true, after);
+        }
     }
     Inserted inserted;
     *out = insertUnique<COLOUR, KEY, LINK>(tree, &inserted, element)->spot;
@@ -72,12 +106,17 @@ template <int COLOUR, class KEY, u32 LINK> TreeSpot* insertHint(TreeObject* tree
 // operator[] of a map from names to one word: a new name gets 0
 template <u32 LOWER_BOUND, u32 INSERT> u32* valueOfName(TreeObject* tree, const String* name) {
     TreeNode* node = call<TreeNode*>(LOWER_BOUND, tree, {name});
+    if (!tree) checkedIteratorFailed();                                   // the checked iterator of lower_bound (8CFB47)
+    TreeObject* owner = tree;
     if (node == tree->end.get() || compareNames(*name, *elementOf<String>(node)) < 0) {
         struct { OwnedString name; u32 value = 0; } element;
         element.name.assign(name->view());
         TreeSpot spot;
-        node = call<TreeSpot*>(INSERT, tree, {&spot, tree, node, &element})->node.get();
+        const TreeSpot* const at = call<TreeSpot*>(INSERT, tree, {&spot, tree, node, &element});
+        owner = at->tree.get();
+        node = at->node.get();
     }
+    if (!owner || node == owner->end.get()) checkedIteratorFailed();      // *where: no owner, or end() (8CFBE4, 8CFBED)
     return elementOf<u32>(node) + 2;
 }
 
@@ -113,9 +152,7 @@ template <int COLOUR, class END> void eraseBranch(TreeObject* tree, TreeNode* no
         node = left;
     }
 }
-// The checked iterators of the exe: an iterator whose owner is not this tree (or has none) stops the game in _invalid_parameter_noinfo (00BF6713) before anything is erased.
-inline void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
-inline bool ownedBy(const TreeObject* owner, const TreeObject* tree) { return owner && owner == tree; }
+// (checkedIteratorFailed / ownedBy: top of this file.) The checked iterators of the exe: an iterator whose owner is not this tree (or has none) stops the game in _invalid_parameter_noinfo (00BF6713) before anything is erased.
 template <u32 ERASE_BRANCH, u32 STEP, u32 ERASE_ONE> TreeSpot* eraseRange(TreeObject* tree, TreeSpot* out, TreeObject* owner, TreeNode* from, TreeObject* ownerOfTo, TreeNode* to) {
     TreeNode* end = tree->end.get();
     TreeNode* begin = end->left.get();

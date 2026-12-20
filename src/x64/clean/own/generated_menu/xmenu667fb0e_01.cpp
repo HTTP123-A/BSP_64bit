@@ -1,5 +1,6 @@
 // xmenu667fb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu667fb0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -31,7 +32,8 @@ void* function_667FB0(Object_1* self, u32* to) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
-    return &child_4->field_10;
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
+    return advance(child_4, 16);
 }
 
 // 6681D0
@@ -167,8 +169,12 @@ IntListIntRecord* IntListIntRecord_Assign_668540(IntListIntRecord* self, Object_
 float HudSupportManagerScreen_SelectionHealth(HudSupportManagerScreen* self) {
     Object_24 local{};
     UnitInstance* unitInstance_8{};
-    if (self->field_1F4 != 0 && self->selectedNode->unitInstance_8 && self->selectedNode->unitInstance_8->field_5D == 0) {
-        unitInstance_8 = self->selectedNode->unitInstance_8.get();
+    auto selected = [&]() {
+        checked::checkIteratorNode(at<u32>(self, 0x300), self->selectedNode.address);
+        return self->selectedNode.get();
+    };
+    if (self->field_1F4 != 0 && selected()->unitInstance_8 && selected()->unitInstance_8->field_5D == 0) {
+        unitInstance_8 = selected()->unitInstance_8.get();
     }
     else {
         u32 value{};
@@ -178,6 +184,7 @@ float HudSupportManagerScreen_SelectionHealth(HudSupportManagerScreen* self) {
                 value = 0u;
             }
             else {
+                checked::checkIteratorNode(at<u32>(self, 0x350), self->field_354.address);
                 auto* child_354 = self->field_354.get();
                 auto* unitInstance_0 = child_354->field_8.unitInstance_0.get();
                 auto* object = &child_354->field_8;
@@ -194,6 +201,7 @@ float HudSupportManagerScreen_SelectionHealth(HudSupportManagerScreen* self) {
         } while (false);
         if (value & 1) exe::function_5A0B80(&local);
         if (u8(value2) != 0) {
+            checked::checkIteratorNode(at<u32>(self, 0x350), self->field_354.address);
             auto* child_3542 = self->field_354.get();
             auto* object2 = &child_3542->field_8;
             local.unitInstance_10.address = child_3542->field_8.unitInstance_0.address;
@@ -226,11 +234,13 @@ IntListIntRecord* IntListIntRecord_Assign_6697A0(IntListIntRecord* self, Object_
 // to polish: block left with break, long
 void HudSupportManager_CollectCatalog(HudSupportManager* self) {
     auto* object_36 = g_E188A8.get();
-    s32 value_C = at<s32>(pointer<u8>(at<s32>(object_36, object_36->field_18EC * 4 + 6348)), 40);
+    const u32 selectedOwner = at<u32>(self, 0x350);
+    s32 value_C = at<s32>(pointer<u8>(at<s32>(object_36, s32(u32(object_36->field_18EC) * 4 + 6348))), 40);
     struct { Object_33 part; u8 rest[4]; } local_{};
     Object_33& local = local_.part;
     part<s32>(local.items_3, 1) = addressOf(self);
     local.field_C = value_C;
+    checked::checkIteratorNode(selectedOwner, self->field_354.address);
     auto* child_354 = self->field_354.get();
     auto* object = as<Object_38>(&child_354->field_8);
     local.field_64 = child_354->field_8;
@@ -289,14 +299,19 @@ void HudSupportManager_CollectCatalog(HudSupportManager* self) {
         Object_43* child_45{};
         Object_46* find{};
         for (;;) {
-            if (child_02->supportSite_8->field_54 == value_C || (child_02->supportSite_8->field_344 && child_02->supportSite_8->field_344->field_54 == value_C)) {
+            auto siteNode = [&]() {
+                checked::checkIterator(child_02 != local.field_50.get());
+                return child_02;
+            };
+            if (siteNode()->supportSite_8->field_54 == value_C || (siteNode()->supportSite_8->field_344 && siteNode()->supportSite_8->field_344->field_54 == value_C)) {
                 do {
-                    supportSite_8 = child_02->supportSite_8.get();
+                    supportSite_8 = siteNode()->supportSite_8.get();
                     object4 = &self->field_40;
                     child_45 = object4->field_4.get();
                     local.field_10 = supportSite_8->field_174;
                     find = exe::STL_Tree_Find(object4, &local.field_3C, &local.field_10);
                     leave = false;
+                    checked::checkIteratorOwner(at<u32>(find, 0), addressOf(object4));
                     if (find->field_4.get() == child_45) {
                         if (!supportSite_8->field_3C) break;
                     }
@@ -307,16 +322,19 @@ void HudSupportManager_CollectCatalog(HudSupportManager* self) {
                         leave2 = false;
                         for (;;) {
                             local.field_38.address = object4->field_4.address;
+                            checked::checkIteratorOwner(local.field_24.address, addressOf(object4));
                             if (child_06 == local.field_38.get()) {
                                 leave2 = true;
                                 break;
                             }
+                            checked::checkIteratorNode(local.field_24.address, addressOf(child_06));
                             if (child_06->field_C == supportSite_8->field_174) break;
                             exe::function_654F20(&local.field_24);
                             child_06 = local.field_28.get();
                         }
                         if (!leave2) {
                             hudSupportManager2 = pointer<HudSupportManager>(part<s32>(local.items_3, 1));
+                            checked::checkIterator(addressOf(child_06) != at<u32>(local.field_24.address, 4));
                             hudSupportManager2->field_4C = child_06->field_10;
                             object3 = &child_06->field_14;
                             object5 = &hudSupportManager2->field_50;
@@ -367,7 +385,7 @@ void HudSupportManager_CollectCatalog(HudSupportManager* self) {
                         child_3744->field_4.address = addressOf(buyNode);
                         buyNode->field_4->field_0.address = addressOf(buyNode);
                         child_5C = local.field_5C.get();
-                        if (child_07 == child_5C) child_5C = local.field_5C.get();
+                        checked::checkIterator(child_07 != child_5C);
                     }
                     auto* child_04 = child_5C->field_0.get();
                     child_5C->field_0.address = addressOf(child_5C);
@@ -391,6 +409,7 @@ void HudSupportManager_CollectCatalog(HudSupportManager* self) {
                 self = pointer<HudSupportManager>(part<s32>(local.items_3, 1));
             }
             ++local.field_8;
+            checked::checkIterator(child_02 != local.field_50.get());
             local.field_30.address = child_02->field_0.address;
             if (local.field_8 >= local.field_54) break;
             child_02 = local.field_30.get();

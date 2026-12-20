@@ -1,5 +1,6 @@
 // xsceneae6d00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsceneae6d00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -20,6 +21,7 @@ FoliageTypeRecord* function_AE6F40(Object_2* self, FoliageTypeRecord* foliageTyp
 
 // AE6FB0
 Object_4* function_AE6FB0(Object_3* self, Object_4* object, s32 arg2, FoliageTypeRecord* foliageTypeRecord, s32 arg4, FoliageTypeRecord* foliageTypeRecord2) {
+    ::game::checked::checkIteratorOwner(arg2, arg4);
     if (foliageTypeRecord != foliageTypeRecord2) {
         auto* result = exe::function_AE6A40(foliageTypeRecord2, self->foliageTypeRecord_8, foliageTypeRecord);
         auto* foliageTypeRecord_8 = self->foliageTypeRecord_8.get();
@@ -54,7 +56,9 @@ Object_5* function_AE7030(Object_5* self, Object_2* object) {
     self->foliageTypeRecord_8.address = addressOf(result);
     self->field_C = addressOf(advance(result, s32(addressOf(bad_alloc_std)) * 48));
     auto* foliageTypeRecord_8 = object->foliageTypeRecord_8.get();
+    ::game::checked::checkIteratorRange(object->foliageTypeRecord_4.address, addressOf(foliageTypeRecord_8));
     auto* foliageTypeRecord_42 = object->foliageTypeRecord_4.get();
+    ::game::checked::checkIteratorRange(addressOf(foliageTypeRecord_42), object->foliageTypeRecord_8.address);
     const s32 value = addressOf(foliageTypeRecord_42) & 0xFFFFFF00u;
     self->foliageTypeRecord_8.address = addressOf(exe::function_AE6B60(foliageTypeRecord_42, foliageTypeRecord_8, self->foliageTypeRecord_4, self, value, value));
     return self;
@@ -239,20 +243,17 @@ Object_9* function_AE7700(Object_2* self, Object_9* object, s32 arg2, FoliageTyp
         auto* foliageTypeRecord_8 = self->foliageTypeRecord_8.get();
         const s32 value2 = s32(addressOf(foliageTypeRecord_8) - addressOf(foliageTypeRecord_4)) / 48;
         if (value2 != 0) {
+            ::game::checked::checkIteratorRange(addressOf(foliageTypeRecord_4), addressOf(foliageTypeRecord_8));
+            ::game::checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value3 = s32(addressOf(foliageTypeRecord) - addressOf(foliageTypeRecord_4)) / 48;
             value = value3;
-            exe::function_AE7190(self, arg2, foliageTypeRecord, 1, arg4);
-            foliageTypeRecord_42 = self->foliageTypeRecord_4.get();
-            foliageTypeRecord2 = advance(foliageTypeRecord_42, value * 48);
-            object->foliageTypeRecord_4.address = addressOf(foliageTypeRecord2);
-            object->field_0.address = addressOf(self);
-            return object;
         }
     }
-    value = 0;
     exe::function_AE7190(self, arg2, foliageTypeRecord, 1, arg4);
     foliageTypeRecord_42 = self->foliageTypeRecord_4.get();
-    foliageTypeRecord2 = advance(foliageTypeRecord_42, value * 48);
+    ::game::checked::checkIteratorRange(addressOf(foliageTypeRecord_42), self->foliageTypeRecord_8.address);
+    foliageTypeRecord2 = advance(foliageTypeRecord_42, s32(u32(value) * 48));
+    ::game::checked::checkIteratorPoint(self, addressOf(foliageTypeRecord2));
     object->foliageTypeRecord_4.address = addressOf(foliageTypeRecord2);
     object->field_0.address = addressOf(self);
     return object;

@@ -1,6 +1,7 @@
 // xmenu44ef30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu44ef30e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu44ef30e {
@@ -26,7 +27,9 @@ Object_1* function_44EF30(Object_1* self, Object_1* src) {
     self->field_8 = result;
     self->field_C = s32(result) + s32(addressOf(bad_alloc_std)) * 20;
     const u32 value_8 = src->field_8;
+    checked::checkIteratorRange(src->field_4, value_8);
     const u32 value_42 = src->field_4;
+    checked::checkIteratorRange(value_42, src->field_8);
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_44CFE0(value_42, value_8, self->field_4, self, value, value);
     return self;
@@ -34,6 +37,7 @@ Object_1* function_44EF30(Object_1* self, Object_1* src) {
 
 // 44F020
 Object_4* function_44F020(Object_3* self, Object_4* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* copy = exe::STL_PanelSequenceSlotRange_Copy(arg5, self->panelSequenceSlot_8, arg3);
         auto* panelSequenceSlot_8 = self->panelSequenceSlot_8.get();
@@ -213,6 +217,7 @@ void PanelSequence_ReadProperties(PanelSequence* self, DialogCommand* dialogComm
     local2->field_4 = 0;
     auto* child_8 = g_E188A8->field_21E4->field_8.get();
     const s32 child_82 = *child_8;
+    checked::checkIterator(u32(child_82) != addressOf(child_8));
     String* string = pointer<String>(child_82 + 12);
     auto* string2 = &local2->field_10;
     if (string2 != string) {
@@ -243,7 +248,7 @@ void PanelSequence_ReadProperties(PanelSequence* self, DialogCommand* dialogComm
         else {
             auto* child_84 = object->field_8.get();
             local.field_4.address = addressOf(child_84);
-            if (value_4 > addressOf(child_84)) child_84 = local.field_4.get();
+            checked::checkIteratorRange(value_4, addressOf(child_84));
             exe::function_44E6E0(object, &local.field_8, object, child_84, &local);
             callVirtual(local22, 2 /* ReadBase */);
             local2.address = addressOf(advance(local2.get(), 1));
@@ -273,13 +278,13 @@ void PanelSequence_ReadProperties(PanelSequence* self, DialogCommand* dialogComm
             u32 value_8 = object2->field_8;
             const u32 value_42 = object2->field_4;
             local.field_0 = value_8;
-            if (value_42 > value_8) value_8 = local.field_0;
+            checked::checkIteratorRange(value_42, value_8);
             const u32 value2 = value_8 - 20;
-            const u32 value_82 = object2->field_8;
             local.field_8.address = addressOf(object2);
             local.field_C = value_8;
-            if (value2 > value_82 || value2 < object2->field_4) value_8 = local.field_0;
+            checked::checkIteratorPoint(object2, value2);
             const s32 value3 = value_8 - 20;
+            checked::checkIterator(u32(value3) < object2->field_8);
             callVirtual(local22, 4, {0, kText_active, 3, value3});
             callVirtual(local22, 4, {0, kText_name, 0, value3 + 4});
             callVirtual(local22, 4, {0, kText_characterID, 0, value3 + 12});
@@ -314,6 +319,7 @@ void PanelOwner_KillDialog(PanelOwner* self, s32 arg1, char* to) {
     auto* panelSequenceMap = &self->sequences;
     u32 local[2]{};
     auto* find = exe::PanelSequenceMap_Find(panelSequenceMap, local, &string);
+    checked::checkIteratorOwner(find->field_0, addressOf(panelSequenceMap));
     if (find->field_4 != head) {
         auto* find2 = exe::PanelSequenceMap_Find(panelSequenceMap, local, &string);
         u32 local2[2]{};
@@ -335,6 +341,7 @@ Object_31* PanelSequenceMap_LookupOrInsert(PanelSequenceMap* self, String* strin
     u32 local[2]{};
     struct { String part; u8 rest[64]; } string2_{};
     String& string2 = string2_.part;
+    checked::checkIterator(self != nullptr);
     if (result == self->head || exe::NativeString_LessCaseInsensitive(string, result + 12)) {
         record40.field_0 = kTable_Record40;
         record40.field_4 = 0.0f;
@@ -356,6 +363,7 @@ Object_31* PanelSequenceMap_LookupOrInsert(PanelSequenceMap* self, String* strin
         exe::PanelSequencePair_Destroy(&string2);
         exe::PanelSequenceEntry_Destroy(&record40);
     }
+    checked::checkIteratorNode(addressOf(self), result);
     return pointer<Object_31>(result + 20);
 }
 
@@ -366,6 +374,7 @@ void PanelSequenceMap_BreakDialog(PanelSequenceMap* self, s32 name, char* host) 
     auto* panelSequenceMap = advance(self, 28);
     u32 local[2]{};
     auto* find = exe::PanelSequenceMap_Find(panelSequenceMap, local, &string);
+    checked::checkIteratorOwner(find->field_0, addressOf(panelSequenceMap));
     if (find->field_4 != value_20) {
         if (!exe::NativeString_EqualsInsensitive(&string, &self->field_28)) {
             auto* find2 = exe::PanelSequenceMap_Find(panelSequenceMap, local, &string);

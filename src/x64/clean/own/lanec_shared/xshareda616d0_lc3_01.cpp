@@ -1,22 +1,20 @@
 // xshareda616d0_lc3_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshareda616d0_lc3_calls.h"
+#include "lua_math.h"
 
 namespace game::xshareda616d0_lc3 {
 namespace {
 // A616D0
 s32 function_A616D0(s32 value) {
-    const float x = float(std::cos(double(exe::luaL_checknumber(value, 1))));
-    exe::function_A679D0(value, lowWord(x), highWord(x));
-    return 1;
+    return lua_math::push(value, lua_math::viaCrt(game::exe::fn::libcrt::cos, {lua_math::check(value, 1)}));
 }
 
 // A618D0
 s32 function_A618D0(s32 value) {
-    const float checknumber = exe::luaL_checknumber(value, 1);
-    const float x = std::fmod(checknumber, exe::luaL_checknumber(value, 2));
-    exe::function_A679D0(value, lowWord(x), highWord(x));
-    return 1;
+    const double number = lua_math::check(value, 1);
+    const double by = lua_math::check(value, 2);
+    return lua_math::push(value, lua_math::viaCrt(game::exe::fn::libcrt::fmod, {number, by}));
 }
 
 x32::Rep rows[] = {

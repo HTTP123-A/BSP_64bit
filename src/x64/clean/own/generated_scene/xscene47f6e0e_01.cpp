@@ -1,5 +1,6 @@
 // xscene47f6e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene47f6e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -110,7 +111,8 @@ void TrafficWeights_Normalize(TrafficWeights* self) {
         x = 0.0f;
         for (;;) {
             const u32 value2 = value + 1;
-            x = self->field_4.get()[s32(value)] + x;
+            ::game::checked::checkIndex<4>(self, value);
+            x = *advance(self->field_4, s32(value * 4)) + x;
             if (value2 >= u32(exe::STL_Vector_Size(self))) break;
             value = value2;
         }
@@ -118,9 +120,10 @@ void TrafficWeights_Normalize(TrafficWeights* self) {
     if (exe::STL_Vector_Size(self) != 0) {
         u32 value3 = 0u;
         for (;;) {
+            ::game::checked::checkIndex<4>(self, value3);
             auto* child_4 = self->field_4.get();
             const u32 value4 = value3 + 1;
-            child_4[s32(value3)] /= x;
+            *advance(child_4, s32(value3 * 4)) /= x;
             if (value4 >= u32(exe::STL_Vector_Size(self))) break;
             value3 = value4;
         }

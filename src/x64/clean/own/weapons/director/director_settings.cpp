@@ -60,7 +60,7 @@ bool isCopiedCategoryOfShip(int category) { return category == 0 || category == 
 // ---- the target the guns shall fire at
 struct FireTargetMessage : Message { u16 id; u8 isEntity, isPrimary; };
 static_assert(sizeof(FireTargetMessage) == 0x24);
-FireTargetMessage* makeFireTargetMessage(FireTargetMessage* message, const Entity* target, bool isPrimary) {
+FireTargetMessage* makeFireTargetMessage(FireTargetMessage* message, const Entity* target, u8 isPrimary) {
     startMessage(*message, 94, exe::vtable::FireTargetMessage);
     message->id = target ? target->id : 0;
     message->isEntity = target && isKind(target, kEntity);
@@ -78,7 +78,7 @@ void storeFireTarget(Director* d, Entity* target, u32 isPrimary) {      // the e
     d->fireTargetIsPrimary = static_cast<u8>(isPrimary);
     if (d->fireTarget.entity.get() != target) watchFireTarget(d, target);
 }
-void storeMayFire(Director* d, bool allowed) {
+void storeMayFire(Director* d, u8 allowed) {
     d->mayFire = allowed;
     if (!allowed && d->fireTarget.entity) watchFireTarget(d, nullptr);
 }

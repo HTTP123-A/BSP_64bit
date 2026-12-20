@@ -1,5 +1,6 @@
 // xscript831840_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript831840_lc1g_calls.h"
 
 namespace game::xscript831840_lc1g {
@@ -263,10 +264,11 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
         pointer<ShipClass>(value)->field_660 = 0;
         const s32 value_8 = refCountedPointerVector->field_8;
         local.field_C.field_0 = value_8;
+        checked::checkIteratorRange(refCountedPointerVector->field_4, value_8);
         s32 value_44 = refCountedPointerVector->field_4;
         const s32 value_82 = refCountedPointerVector->field_8;
         effectHandle.field_0 = value_44;
-        if (u32(value_44) > u32(value_82)) value_44 = effectHandle.field_0;
+        checked::checkIteratorRange(value_44, value_82);
         exe::function_4D17C0(refCountedPointerVector, &local.field_43C, refCountedPointerVector, value_44, refCountedPointerVector, local.field_C.field_0);
     }
     else {
@@ -357,6 +359,7 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                         }
                         else {
                             child_82 = object3->field_8.get();
+                            checked::checkIteratorRange(value7, addressOf(child_82));
                             exe::function_441F30(object3, &local.field_424, object3, child_82, &local.field_108);
                         }
                         exe::LuaObject_IterateNext(&local.field_170, &local.field_120, &local.field_58);
@@ -385,6 +388,7 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                         }
                         else {
                             child_8 = object2->field_8.get();
+                            checked::checkIteratorRange(value6, addressOf(child_8));
                             exe::function_441F30(object2, &local.field_434, object2, child_8, &local.field_114);
                         }
                         exe::LuaObject_IterateNext(&local.field_148, &local.field_120, &local.field_58);
@@ -494,9 +498,12 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                 trafficRecord.field_4C = 0;
                 exe::ShipClass_ResizeTrafficRecords_placed(value_07, value13, &trafficRecord);
                 const s32 maxSpeed = pointer<ShipClass>(value_07)->maxSpeed;
+                checked::checkIteratorRange(at<u32>(pointer<u8>(value_07), 4), maxSpeed);
                 local.field_24.field_4 = value_07;
                 at<s32>(&local, 44) = maxSpeed;
                 TrafficRecord* trafficRecord2 = pointer<TrafficRecord>(maxSpeed - 80);
+                checked::checkIteratorPoint(pointer<u8>(value_07), addressOf(trafficRecord2));
+                checked::checkIterator(addressOf(trafficRecord2) < at<u32>(pointer<u8>(value_07), 8));
                 const s32 value14 = exe::LuaObject_GetInteger(exe::LuaObject_GetByName(&local.field_33C, &local.field_5C8, kText_pathID)) - 1;
                 trafficRecord2->field_4C = value14;
                 exe::LuaObject_Destruct(&local.field_5C8, value14);
@@ -534,8 +541,11 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                 trafficRecord.field_30 = value15;
                 exe::ShipClass_ResizeIdleRecords_placed(shipClass, &trafficRecord.field_30);
                 const s32 maxSpeed2 = shipClass->maxSpeed;
+                checked::checkIteratorRange(at<u32>(shipClass, 4), maxSpeed2);
                 at<s32>(&local, 44) = maxSpeed2;
                 Object_23* object4 = pointer<Object_23>(maxSpeed2 - 28);
+                checked::checkIteratorPoint(shipClass, addressOf(object4));
+                checked::checkIterator(addressOf(object4) < at<u32>(shipClass, 8));
                 const s32 value16 = exe::LuaObject_GetInteger(exe::LuaObject_GetByName(&local.field_2B0, &local.field_5F0, kText_posID)) - 1;
                 object4->field_C.maxAccel = value16;
                 exe::LuaObject_Destruct(&local.field_5F0, value16);
@@ -636,16 +646,18 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                     allocate2->field_10 = 0;
                     allocate2->field_14 = 0;
                 }
+                checked::checkIndex<4>(child_110, integer5);
                 auto* child_4 = child_110->field_4.get();
-                const s32 value18 = effectHandle.field_4 * 4;
+                const s32 value18 = s32(u32(effectHandle.field_4) * 4);
                 Object_28* object5 = pointer<Object_28>(at<s32>(child_4, value18));
-                auto* p2 = as<Ref<Object_26>>(&child_4->items_0[value18]);
+                auto* p2 = as<Ref<Object_26>>(advance(child_4, value18));
                 local.field_88.field_4 = value18;
                 if (object5) {
                     letGo(object5);
                     (*p2).address = 0;
                 }
                 (*p2).address = addressOf(allocate2);
+                checked::checkIndex<4>(child_110, effectHandle.field_4);
                 Object_28* object6 = pointer<Object_28>(at<s32>(child_110->field_4, local.field_88.field_4));
                 exe::LuaObject_GetByName(&local.field_238, &local.field_1C0, kText_TextureRemaps);
                 if (exe::LuaObject_IsNil(&local.field_1C0) == 0) {
@@ -793,6 +805,7 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                 }
                 else {
                     auto* child_86 = object8->field_8.get();
+                    checked::checkIteratorRange(value_47, addressOf(child_86));
                     exe::function_441F30(object8, &local.field_42C, object8, child_86, &local.field_11C);
                 }
                 exe::LuaObject_IterateNext(&local.field_44, &local.field_B4, &local.field_DC);
@@ -817,6 +830,7 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                 }
                 else {
                     auto* child_88 = object9->field_8.get();
+                    checked::checkIteratorRange(value_48, addressOf(child_88));
                     exe::function_441F30(object9, &local.field_404, object9, child_88, &local.field_104);
                 }
                 exe::LuaObject_IterateNext(&local.field_44, &local.field_B4, &local.field_DC);
@@ -843,6 +857,7 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
                 }
                 else {
                     auto* child_810 = object10->field_8.get();
+                    checked::checkIteratorRange(value_49, addressOf(child_810));
                     exe::function_441F30(object10, &local.field_444, object10, child_810, &local.field_10C);
                 }
                 exe::LuaObject_IterateNext(&local.field_44, &local.field_B4, &local.field_DC);
@@ -873,6 +888,7 @@ void ShipClass_ReadLuaFields(s32 value, LuaObject* luaObject) {
             }
             else {
                 auto* child_812 = object11->field_8.get();
+                checked::checkIteratorRange(value_410, addressOf(child_812));
                 exe::function_441F30(object11, &local.field_40C, object11, child_812, &local);
             }
             exe::RefCountedPointerVector_PushBack(refCountedPointerVector2, exe::EffectHandle_Acquire(&local.field_C, exe::LuaObject_GetInteger(&local.field_210), 1));

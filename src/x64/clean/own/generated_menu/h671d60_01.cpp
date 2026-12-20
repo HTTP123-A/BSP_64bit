@@ -1,4 +1,5 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h671d60_calls.h"
 
 namespace game::h671d60 {
@@ -12,11 +13,15 @@ void showName(HudSupportManager* self, s32 name) { exe::GuiText_SetLocalisedCStr
 bool groupHasClass(HudSupportManager* self) {
     if (self->groupCount == 0) return false;
     UnitList units{};
+    checked::checkIteratorNode(at<u32>(self, 848), self->selectedGroup.node.address);
     exe::UnitList_CopyConstruct(&units, &self->selectedGroup.node->group.units);
     bool result = false;
+    checked::checkIterator(units.head->next.address != units.head.address);
     if (units.first()->unitClass) {
         UnitList again{};
+        checked::checkIteratorNode(at<u32>(self, 848), self->selectedGroup.node.address);
         exe::UnitList_CopyConstruct(&again, &self->selectedGroup.node->group.units);
+        checked::checkIterator(again.head->next.address != again.head.address);
         result = callVirtual<bool>(again.first()->unitClass.get(), kSlotIsKind, {9});
         exe::UnitList_Destroy(&again);
     }
@@ -27,6 +32,7 @@ bool groupHasClass(HudSupportManager* self) {
 void showGroupName(HudSupportManager* self) {
     if (self->groupCount != 0) {
         SelectedGroup group{};
+        checked::checkIteratorNode(at<u32>(self, 848), self->selectedGroup.node.address);
         const SelectedGroup& selected = self->selectedGroup.node->group;
         group.single = selected.single;
         exe::UnitList_CopyConstruct(&group.units, &selected.units);
@@ -34,6 +40,7 @@ void showGroupName(HudSupportManager* self) {
         const bool single = bool(group.single);
         exe::UnitList_Destroy(&group.units);
         if (single) {
+            checked::checkIteratorNode(at<u32>(self, 848), self->selectedGroup.node.address);
             const SelectedGroup& current = self->selectedGroup.node->group;
             group.single = current.single;
             exe::UnitList_CopyConstruct(&group.units, &current.units);
@@ -45,16 +52,21 @@ void showGroupName(HudSupportManager* self) {
     }
     UnitList units{};
     if (groupHasClass(self)) {
+        checked::checkIteratorNode(at<u32>(self, 848), self->selectedGroup.node.address);
         exe::UnitList_CopyConstruct(&units, &self->selectedGroup.node->group.units);
+        checked::checkIterator(units.head->next.address != units.head.address);
         showName(self, callVirtual<s32>(units.first()->unitClass.get(), kSlotName));
         exe::UnitList_Destroy(&units);
         return;
     }
     if (self->groupCount == 0) {
+        checked::checkIteratorNode(at<u32>(self, 768), self->selectedUnit.node.address);
         showName(self, callVirtual<s32>(self->selectedUnit.node->unit.get(), kSlotName));
         return;
     }
+    checked::checkIteratorNode(at<u32>(self, 848), self->selectedGroup.node.address);
     exe::UnitList_CopyConstruct(&units, &self->selectedGroup.node->group.units);
+    checked::checkIterator(units.head->next.address != units.head.address);
     const bool known = units.first()->field_15C != 0;
     exe::UnitList_Destroy(&units);
     if (!known) {
@@ -91,12 +103,15 @@ void HudSupportManager_ShowSelectionInfo(HudSupportManager* self) {
         number.destroy();
         return;
     }
-    if (!selectedUnitIs(self, 9) && !selectedUnitIs(self, 69)) {
+    checked::checkIteratorNode(at<u32>(self, 768), self->selectedUnit.node.address);
+    if (!selectedUnitIs(self, 9) &&
+        (checked::checkIteratorNode(at<u32>(self, 768), self->selectedUnit.node.address), !selectedUnitIs(self, 69))) {
         exe::NativeString_Assign(&label, kText_ingame_sm_slots);
         const s32 slots = exe::Shipyard_CountIdleSlots(*exe::UnitNodeIterator_Shipyard(&self->selectedUnit));
         exe::GuiText_SetLocalisedSource(self->widgets[51], exe::NativeString_ConcatInt(&label, &whole, slots), 1);
     }
     else {
+        checked::checkIteratorNode(at<u32>(self, 768), self->selectedUnit.node.address);
         const bool carrier = selectedUnitIs(self, 69);
         Shipyard* yard = exe::UnitNodeIterator_Shipyard(&self->selectedUnit)->get();
         AirOps* airOps = !yard ? nullptr : carrier ? &yard->airOps_72C : &yard->airOps_1188;

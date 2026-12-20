@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h5162b0_calls.h"
 
 namespace game::h5162b0 {
@@ -67,10 +68,10 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
             s32 value_42 = result4->field_4;
             if (value_42 == 0) value_42 = game::exe::var::data::emptyText;
             const s32 result = exe::function_BF8417(value_42);
-            auto* child_42 = object2->field_4.get();
+            checked::checkIndex<44>(object2, result);
             const s32 value4 = result * 44;
             exe::TacticalLibrary_FindEntryById(self, at<s32>(object2->field_4, value4));
-            auto* child_43 = object2->field_4.get();
+            checked::checkIndex<44>(object2, result);
             if (object2->field_4->items_C[value4] == 0) {
                 callVirtual(pointer<void>(at<s32>(&self->orderWidgets, result * 4)), 13, {0});
                 callVirtual(pointer<void>(at<s32>(&self->orderWidgets, result * 4 + 160)), 13, {0});
@@ -181,7 +182,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
             if (value_470 == 0) break;
             const u32 value8 = (self->field_474 - value_470) / 44;
             if (value6 >= value8) break;
-            const s32 value_4702 = self->field_470;
+            checked::checkIndex<44>(advance(self, 1132), value6);
             Object_19* object7 = pointer<Object_19>(self->field_470 + string.length + 24);
             const s32 value_45 = object7->field_4;
             if (value_45 != 0 && object7->field_8 - value_45 >> 2 != 0) {
@@ -220,7 +221,7 @@ void TacticalLibraryScreen_Update(TacticalLibraryScreen* self, s32 extra, float 
                 at<float>(&string, 20) = float(at<float>(&string, 20) - 0.023000000044703484);
                 exe::GuiWidget_SetResolvedPosition(guiWidget_A0, advance(&string, 16));
                 callVirtual(object6->guiWidget_A0.get(), 13 /* SetVisible */, {1});
-                const s32 value_4703 = self->field_470;
+                checked::checkIndex<44>(advance(self, 1132), value6);
                 Object_20* object8 = pointer<Object_20>(self->field_470 + string.length + 24);
                 const s32 value_46 = object8->field_4;
                 const s32 value9 = value_46 != 0 ? object8->field_8 - value_46 >> 2 : 0;

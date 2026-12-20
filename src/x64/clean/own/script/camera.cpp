@@ -21,25 +21,50 @@ public:
 };
 
 // MovCam_HandMode_Targeted([unit [, flag [, flag]]])
-void handMode(Call& call) { followWithHand(movieCamera(), unitOrNone(call, 0), flagOr(call, 1, true), flagOr(call, 2, true)); }
+// DIFFS1219: in the four orders below the exe reads the arguments from the first to the last and takes the camera (5CD160) after them; inside one argument
+// list the compiler chooses the order, and the text and the values take blocks from the pool
+void handMode(Call& call) {
+    Unit* const unit = unitOrNone(call, 0);
+    const bool first = flagOr(call, 1, true), second = flagOr(call, 2, true);
+    followWithHand(movieCamera(), unit, first, second);
+}
 // MovCam_RefPos_Radius(unit, radius [, flag [, number [, function [, values ...]]]])
 void refPosRadius(Call& call) {
+    Unit* const unit = unitOrNone(call, 0);
+    const float radius = call.number(1);
+    const bool flag = flagOr(call, 2, true);
+    const float number = numberOr(call, 3, 0.0f);
     const WhenDone done(call, 4);
-    circleAround(movieCamera(), unitOrNone(call, 0), call.number(1), flagOr(call, 2, true), numberOr(call, 3, 0.0f), done.function, done.values);
+    circleAround(movieCamera(), unit, radius, flag, number, done.function, done.values);
 }
 // MovCam_PathWalkPathPointPropertyPotlekokkal(path or places, speed [, flag [, number [, function [, values ...]]]])
 void pathWalk(Call& call) {
-    const WhenDone done(call, 4);
-    call.read(0, [&](const LuaObject* path) { walkPath(movieCamera(), *path, call.number(1), flagOr(call, 2, true), numberOr(call, 3, 0.0f), done.function, done.values); });
+    call.read(0, [&](const LuaObject* path) {
+        const float speed = call.number(1);
+        const bool flag = flagOr(call, 2, true);
+        const float number = numberOr(call, 3, 0.0f);
+        const WhenDone done(call, 4);
+        walkPath(movieCamera(), *path, speed, flag, number, done.function, done.values);
+    });
 }
 // MovCam_SetSecondaryTarget([unit [, flag [, number [, function [, values ...]]]]])
 void setSecondaryTarget(Call& call) {
+    Unit* const unit = unitOrNone(call, 0);
+    const bool flag = flagOr(call, 1, true);
+    const float number = numberOr(call, 2, 0.0f);
     const WhenDone done(call, 3);
-    setSecondTarget(movieCamera(), unitOrNone(call, 0), flagOr(call, 1, true), numberOr(call, 2, 0.0f), done.function, done.values);
+    setSecondTarget(movieCamera(), unit, flag, number, done.function, done.values);
 }
 void setZoomOf(Call& call) { setZoom(movieCamera(), call.number(0)); }
 // MovCam_PickSnittDeckPosition(name of the place, ship [, unit to look at])
-void pickDeckPosition(Call& call) { goToDeck(movieCamera(), Text(call, 0), call.object(1), unitOrNone(call, 2)); }
+// the exe reads the arguments in their order (8B6BCF + the copy of the name while its argument is held, 8B6C09, 8B6C3D), then takes the camera
+void pickDeckPosition(Call& call) {
+    game::OwnedString name;
+    call.read(0, [&name](const LuaObject* o) { const char* const text = lua_cpp::toText(o); name.assign(text != nullptr ? std::string_view(text) : std::string_view()); });
+    Unit* const ship = call.object(1);
+    Unit* const target = unitOrNone(call, 2);
+    goToDeck(movieCamera(), name, ship, target);
+}
 
 void* movieSettings() { return hud()->movieCamera.get(); }
 void setSpeedLimitsOf(Call& call) { setSpeedLimits(movieSettings(), call.number(0), call.number(1)); }

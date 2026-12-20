@@ -1,5 +1,6 @@
 // xai419960_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai419960_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -81,7 +82,9 @@ void STL_xlen_throw() {
 void STL_CheckedDwordVector_ClearEmbedded8(s32 value) {
     Object_9* object = pointer<Object_9>(value + 8);
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const s32 value_4 = object->field_4;
+    checked::checkIteratorRange(value_4, object->field_8);
     u32 local[2]{};
     exe::STL_CheckedDwordVector_EraseRange(object, local, object, value_4, object, value_8);
 }

@@ -25,7 +25,10 @@ s32 nextReadyBarrel(const Gun* gun, s32 from) {                           // fro
 }
 float shortestReload(const Gun* gun) {
     float shortest = 3600.0f;
-    for (s32 i = 0; i < gun->barrelCount; ++i) shortest = std::min(shortest, gun->reloadLeft.get()[i]);
+    for (s32 i = 0; i < gun->barrelCount; ++i) {
+        const float left = gun->reloadLeft.get()[i];
+        if (!(left > shortest)) shortest = left;                          // equal or unordered takes the new value
+    }
     return shortest;
 }
 bool hasAmmunitionLoaded(const Gun* gun) {

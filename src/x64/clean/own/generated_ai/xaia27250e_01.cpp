@@ -1,5 +1,6 @@
 // xaia27250e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia27250e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -84,6 +85,7 @@ void* function_A27A00(Object_3* self, u32* to) {
         exe::function_A16B60(&local.field_18);
         exe::function_A16B60(&local.field_8);
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -117,6 +119,7 @@ void* function_A27AE0(Object_7* self, u32* to) {
         exe::function_A16B60(&local.field_18);
         exe::function_A16B60(&local.field_8);
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -257,11 +260,15 @@ Object_20* function_A28430(Object_11* self, Object_20* object, s32 arg2, s32 arg
         const s32 value_8 = self->field_8;
         const s32 value3 = (value_8 - value_4) / 52;
         if (value3 != 0) {
+            checked::checkIteratorRange(value_4, value_8);
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = (arg3 - value_4) / 52;
             value2 = value4;
             exe::function_A27BC0(self, arg2, arg3, 1, object2);
             value_42 = self->field_4;
-            value = value2 * 52 + value_42;
+            checked::checkIteratorRange(value_42, self->field_8);
+            value = s32(u32(value2) * 52 + value_42);
+            checked::checkIteratorPoint(self, value);
             object->field_0.address = addressOf(self);
             object->field_4 = value;
             return object;
@@ -270,7 +277,9 @@ Object_20* function_A28430(Object_11* self, Object_20* object, s32 arg2, s32 arg
     value2 = 0;
     exe::function_A27BC0(self, arg2, arg3, 1, object2);
     value_42 = self->field_4;
-    value = value2 * 52 + value_42;
+    checked::checkIteratorRange(value_42, self->field_8);
+    value = s32(u32(value2) * 52 + value_42);
+    checked::checkIteratorPoint(self, value);
     object->field_0.address = addressOf(self);
     object->field_4 = value;
     return object;

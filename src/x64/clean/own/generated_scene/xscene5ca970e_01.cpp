@@ -1,5 +1,6 @@
 // xscene5ca970e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene5ca970e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,11 +16,15 @@ Object_2* function_5CA970(Object_1* self, Object_2* object, s32 arg2, s32 arg3, 
         const s32 value_8 = self->field_8;
         const s32 value3 = (value_8 - value_4) / 52;
         if (value3 != 0) {
+            ::game::checked::checkIteratorRange(value_4, value_8);
+            ::game::checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = (arg3 - value_4) / 52;
             value2 = value4;
             exe::function_5CA5B0(self, arg2, arg3, 1, arg4);
             value_42 = self->field_4;
-            value = value2 * 52 + value_42;
+            ::game::checked::checkIteratorRange(value_42, self->field_8);
+            value = s32(u32(value_42) + u32(value2) * 52u);
+            ::game::checked::checkIteratorPoint(self, value);
             object->field_0.address = addressOf(self);
             object->field_4 = value;
             return object;
@@ -28,7 +33,9 @@ Object_2* function_5CA970(Object_1* self, Object_2* object, s32 arg2, s32 arg3, 
     value2 = 0;
     exe::function_5CA5B0(self, arg2, arg3, 1, arg4);
     value_42 = self->field_4;
-    value = value2 * 52 + value_42;
+    ::game::checked::checkIteratorRange(value_42, self->field_8);
+    value = s32(u32(value_42) + u32(value2) * 52u);
+    ::game::checked::checkIteratorPoint(self, value);
     object->field_0.address = addressOf(self);
     object->field_4 = value;
     return object;
@@ -176,6 +183,7 @@ Object_15* function_6658D0(Length_error_std* self, Object_15* object, Length_err
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_14 local{};
     u16* child_8{};
@@ -188,6 +196,7 @@ Object_15* function_6658D0(Length_error_std* self, Object_15* object, Length_err
     }
     else {
         auto* child_42 = self->field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             auto* child_82 = self->field_4->field_8.get();

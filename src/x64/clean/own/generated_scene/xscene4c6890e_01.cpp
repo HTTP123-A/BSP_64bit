@@ -1,5 +1,6 @@
 // xscene4c6890e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4c6890e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -130,13 +131,18 @@ s32 Game_SpawnEntityByName(Game* self, s32 extra, s32 arg1, s32 arg2, s32 arg3) 
 
 // 4C7150
 void World_SetBorderZoneSide(World* self, s32 arg1, s32 arg2, s32 arg3) {
-    auto* object = as<Object_14>(advance(self, (arg1 * 3 + 7245) * 4));
+    auto* object = as<Object_14>(advance(self, s32((u32(arg1) * 3u + 7245u) * 4u)));
     auto* child_0 = object->field_4->field_0.get();
     s32 value = 0;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        ::game::checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return;
-        if (value == arg2) child_0->field_8->field_4 = arg3;
+        if (value == arg2) {
+            ::game::checked::checkIterator(child_0 != object->field_4.get());
+            child_0->field_8->field_4 = arg3;
+        }
+        ::game::checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
         ++value;
     }
@@ -145,11 +151,13 @@ void World_SetBorderZoneSide(World* self, s32 arg1, s32 arg2, s32 arg3) {
 // 4C80A0
 s32 function_4C80A0(Object_17* self) {
     const u32 value_C = self->field_C;
+    ::game::checked::checkIteratorRange(value_C, value_C + at<u32>(self, 16));
     u32 value = value_C >> 2;
     const s32 value2 = value_C & 3;
+    ::game::checked::checkIterator(value_C < at<u32>(self, 12) + at<u32>(self, 16));
     const u32 value_8 = self->field_8;
     if (value_8 <= value) value -= value_8;
-    const s32 value3 = self->field_4.get()[s32(value)] + value2 * 4;
+    const s32 value3 = *advance(self->field_4.get(), s32(value * 4u)) + value2 * 4;
     return value3;
 }
 

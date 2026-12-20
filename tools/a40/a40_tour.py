@@ -11,9 +11,10 @@ Env: A40_PKGDIR = a BSP64 folder to ship instead of the train's; BSP_COUNT_KEEP=
 Results -> autotrain obj/tour/NAME (guest64.log, engine.log, probe.txt, calls.txt, shots, a40.txt, LABEL.txt), like tour.py.
 The ssh hop is in out/a40_ssh.txt (two words: jump host, A40 alias), kept out of git (privacy).
 """
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os, shlex, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-AT = 'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain'
+AT = _OPS + '/agents/sub/autotrain'
 JUMP, A40 = open(os.path.join(HERE, '../../out/a40_ssh.txt')).read().split()[:2]
 TAR = r'C:\Windows\System32\tar.exe'
 TK = ('mission', 'play', 'end', 'dump', 'fixed', 'speed')

@@ -1,5 +1,6 @@
 // xmenu610070f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu610070f_calls.h"
 
 namespace game::xmenu610070f {
@@ -24,13 +25,17 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
     if (object_5->field_1FE4 != 0 || object_5->field_218C != 0) {
         const s32 value_8 = self->field_1C.field_8;
         auto* object = &self->field_1C;
+        checked::checkIteratorRange(object->sizedStoragePool_4.address, value_8);
         auto* sizedStoragePool_4 = object->sizedStoragePool_4.get();
         String string6{};
+        checked::checkIteratorRange(addressOf(sizedStoragePool_4), object->field_8);
         exe::STL_HudScoreRowVector_Erase(object, &string6, object, sizedStoragePool_4, object, value_8);
         HudScoringScreen* hudScoringScreen = pointer<HudScoringScreen>(at<s32>(&string5, 8));
         const s32 value_34 = hudScoringScreen->field_34;
         auto* hudScoringScreen2 = advance(hudScoringScreen, 44);
+        checked::checkIteratorRange(at<u32>(hudScoringScreen2, 4), value_34);
         const s32 value = part<s32>(hudScoringScreen2->vtable, 4);
+        checked::checkIteratorRange(value, at<u32>(hudScoringScreen2, 8));
         exe::STL_HudScoreRowVector_Erase(hudScoringScreen2, &string6, hudScoringScreen2, value, hudScoringScreen2, value_34);
         struct { String part; u8 rest[12]; } string2_{};
         String& string2 = string2_.part;
@@ -190,11 +195,12 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                     if (!sizedStoragePool_44) break;
                     const u32 value8 = (object->field_8 - s32(addressOf(sizedStoragePool_44))) / 36;
                     if (value7 >= value8) break;
-                    auto* sizedStoragePool_45 = object->sizedStoragePool_4.get();
+                    checked::checkIndex<36>(object, value7);
                     auto* sizedStoragePool_46 = object->sizedStoragePool_4.get();
                     if (sizedStoragePool_46->system[s32(addressOf(hudScoringScreen3))] == 0) break;
                     string.length = 0;
                     string.characters.address = 0;
+                    checked::checkIndex<36>(object, value7);
                     if (sizedStoragePool_46) sizedStoragePool_46 = pointer<SizedStoragePool>(object->field_8 - s32(addressOf(sizedStoragePool_46)));
                     do {
                         sizedStoragePool_43 = object->sizedStoragePool_4.get();
@@ -212,6 +218,7 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                             characters4 = kText_FE_multi_lobby_normalai;
                         }
                         else {
+                            checked::checkIndex<36>(object, value7);
                             string11 = as<String>(advance(object->sizedStoragePool_4.get(), s32(addressOf(hudScoringScreen3))));
                             if (&string == string11) break;
                             exe::NativeString_Resize(&string, string11->length, 1);
@@ -224,14 +231,14 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                     } while (false);
                     HudScoringScreen* hudScoringScreen7 = pointer<HudScoringScreen>(at<s32>(&string5, 8));
                     auto* cloneSubtree = exe::GuiWidget_CloneSubtree(part<s32>(hudScoringScreen7->vtable, 20), 0);
-                    auto* sizedStoragePool_47 = object->sizedStoragePool_4.get();
+                    checked::checkIndex<36>(object, value7);
                     callVirtual(cloneSubtree, 11 /* AssignNodeName */, {exe::NativeString_FromInt(&string9, at<s32>(object->sizedStoragePool_4, at<s32>(&string, 8) + 24))});
                     string9.destroy();
                     cloneSubtree->field_D8 = at<s32>(pointer<u8>(part<s32>(hudScoringScreen7->vtable, 24)), 260);
                     exe::GuiListbox_InsertRow(part<s32>(hudScoringScreen7->vtable, 24), cloneSubtree, 0, 0);
                     exe::GuiListbox_SelectRow(part<s32>(hudScoringScreen7->vtable, 24), cloneSubtree);
                     callVirtual(cloneSubtree, 13 /* SetVisible */, {1});
-                    auto* sizedStoragePool_48 = object->sizedStoragePool_4.get();
+                    checked::checkIndex<36>(object, value7);
                     HudScoringScreen* hudScoringScreen8 = pointer<HudScoringScreen>(at<s32>(&string, 8));
                     at<s32>(object->sizedStoragePool_4, s32(addressOf(hudScoringScreen8)) + 32) = addressOf(cloneSubtree);
                     auto* resolvedPosition2 = exe::GuiWidget_GetResolvedPosition(cloneSubtree, advance(&string10, 36));
@@ -242,13 +249,13 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                     string7.characters.address = bitsOf(at<float>(&string2, 12));
                     at<float>(&string7, 8) = floatOf(string5.length);
                     exe::GuiWidget_SetResolvedPosition(cloneSubtree, &string7);
-                    auto* sizedStoragePool_49 = object->sizedStoragePool_4.get();
                     at<float>(&string, 12) += 0.03f;
+                    checked::checkIndex<36>(object, value7);
                     exe::NativeString_FromInt(&string8, at<s32>(object->sizedStoragePool_4, s32(addressOf(hudScoringScreen8)) + 16));
                     string3.construct(pointer<char>(kText_Player_point_Text));
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree, &string3, 1), hudScoringScreen8, &string8, 1);
                     string3.destroy();
-                    auto* sizedStoragePool_410 = object->sizedStoragePool_4.get();
+                    checked::checkIndex<36>(object, value7);
                     do {
                         if (pointer<u8>(at<s32>(object->sizedStoragePool_4, s32(addressOf(hudScoringScreen8)) + 28))[9] == 0) {
                             characters5 = string.characters.address;
@@ -263,7 +270,7 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree, &string4, 1), hudScoringScreen6, &string, hudScoringScreen6);
                     string4.destroy();
                     string2.construct(pointer<char>(kText_Player_clan_Text));
-                    auto* sizedStoragePool_411 = object->sizedStoragePool_4.get();
+                    checked::checkIndex<36>(object, value7);
                     auto* string12 = as<String>(advance(object->sizedStoragePool_4.get(), at<s32>(&string, 8) + 8));
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree, &string2, 1), 0, string12, 1);
                     string2.destroy();
@@ -329,10 +336,11 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                     if (value_302 == 0) break;
                     const u32 value12 = (part<s32>(hudScoringScreen11->vtable, 8) - value_302) / 36;
                     if (value10 >= value12) break;
-                    const s32 value13 = part<s32>(hudScoringScreen11->vtable, 4);
+                    checked::checkIndex<36>(hudScoringScreen11, value10);
                     if (at<u8>(hudScoringScreen10, part<s32>(hudScoringScreen11->vtable, 4) + 20) == 0) break;
                     string.length = 0;
                     string.characters.address = 0;
+                    checked::checkIndex<36>(hudScoringScreen11, value10);
                     const s32 value14 = part<s32>(hudScoringScreen11->vtable, 4);
                     auto* sizedStoragePool = value14 == 0 ? nullptr : pointer<SizedStoragePool>(part<s32>(hudScoringScreen11->vtable, 8) - value14);
                     do {
@@ -351,6 +359,7 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                             characters9 = kText_FE_multi_lobby_normalai;
                         }
                         else {
+                            checked::checkIndex<36>(hudScoringScreen11, value10);
                             string13 = pointer<String>(part<s32>(hudScoringScreen11->vtable, 4) + at<s32>(&string, 8));
                             if (&string == string13) break;
                             exe::NativeString_Resize(&string, string13->length, 1);
@@ -362,14 +371,14 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                         std::memcpy(pointer<void>(characters8), pointer<void>(characters9), u32(length3));
                     } while (false);
                     auto* cloneSubtree2 = exe::GuiWidget_CloneSubtree(part<s32>(hudScoringScreen9->vtable, 20), 0);
-                    const s32 value15 = part<s32>(hudScoringScreen11->vtable, 4);
+                    checked::checkIndex<36>(hudScoringScreen11, value10);
                     callVirtual(cloneSubtree2, 11 /* AssignNodeName */, {exe::NativeString_FromInt(&string6, at<s32>(pointer<u8>(part<s32>(hudScoringScreen11->vtable, 4)), at<s32>(&string, 8) + 24))});
                     string6.destroy();
                     cloneSubtree2->field_D8 = at<s32>(pointer<u8>(part<s32>(hudScoringScreen9->vtable, 24)), 260);
                     exe::GuiListbox_InsertRow(part<s32>(hudScoringScreen9->vtable, 24), cloneSubtree2, 0, 0);
                     exe::GuiListbox_SelectRow(part<s32>(hudScoringScreen9->vtable, 24), cloneSubtree2);
                     callVirtual(cloneSubtree2, 13 /* SetVisible */, {1});
-                    const s32 value16 = part<s32>(hudScoringScreen11->vtable, 4);
+                    checked::checkIndex<36>(hudScoringScreen11, value10);
                     HudScoringScreen* hudScoringScreen13 = pointer<HudScoringScreen>(at<s32>(&string, 8));
                     at<s32>(&hudScoringScreen13->field_1C, part<s32>(hudScoringScreen11->vtable, 4) + 4) = addressOf(cloneSubtree2);
                     auto* resolvedPosition4 = exe::GuiWidget_GetResolvedPosition(cloneSubtree2, advance(&string10, 36));
@@ -380,13 +389,13 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                     string7.characters.address = bitsOf(at<float>(&string5, 12));
                     at<float>(&string7, 8) = at<float>(&string2, 16);
                     exe::GuiWidget_SetResolvedPosition(cloneSubtree2, &string7);
-                    const s32 value17 = part<s32>(hudScoringScreen11->vtable, 4);
                     at<float>(&string, 12) += 0.03f;
+                    checked::checkIndex<36>(hudScoringScreen11, value10);
                     exe::NativeString_FromInt(&string8, at<s32>(hudScoringScreen13, part<s32>(hudScoringScreen11->vtable, 4) + 16));
                     string2.construct(pointer<char>(kText_Player_point_Text));
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree2, &string2, 1), hudScoringScreen11, &string8, 1);
                     string2.destroy();
-                    const s32 value18 = part<s32>(hudScoringScreen11->vtable, 4);
+                    checked::checkIndex<36>(hudScoringScreen11, value10);
                     do {
                         if (pointer<u8>(at<s32>(&hudScoringScreen13->field_1C, part<s32>(hudScoringScreen11->vtable, 4)))[9] == 0) {
                             characters10 = string.characters.address;
@@ -402,8 +411,8 @@ void HudScoringScreen_Enter(HudScoringScreen* self) {
                     string4.destroy();
                     string3.construct(pointer<char>(kText_Player_clan_Text));
                     HudScoringScreen* hudScoringScreen14 = pointer<HudScoringScreen>(at<s32>(&string5, 8));
-                    const s32 value_303 = hudScoringScreen14->field_30;
                     auto* hudScoringScreen15 = advance(hudScoringScreen14, 44);
+                    checked::checkIndex<36>(hudScoringScreen15, value10);
                     String* string14 = pointer<String>(part<s32>(hudScoringScreen15->vtable, 4) + at<s32>(&string, 8) + 8);
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree2, &string3, 1), hudScoringScreen15, string14, 1);
                     string3.destroy();

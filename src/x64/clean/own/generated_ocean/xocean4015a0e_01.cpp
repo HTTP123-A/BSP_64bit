@@ -1,6 +1,7 @@
 // xocean4015a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xocean4015a0e_calls.h"
+#include "own/ocean/shadow_parts.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
@@ -95,6 +96,7 @@ Vector2f* Vector2f_ComponentMaximum(Vector2f* self, Object_8* object, Object_9* 
 void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transform* transform) {
     double value_1D4 = transform->field_1D4;
     if (1.5 > value_1D4) value_1D4 = 1.5;
+    const ::game::ocean::ShadowParts shadow = ::game::ocean::shadowPartsOf(self);   // by hand 20.12: +498, +49C and +60C belong to the 64-bit owner of the sea
     auto* sceneNode_11C = self->sceneNode_11C.get();
     struct { Object_17 part; u8 rest[60]; } local3_{};
     Object_17& local3 = local3_.part;
@@ -241,22 +243,22 @@ void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transfor
         void* projectionMatrix = pointer<void>(exe::Camera_GetProjectionMatrix(transform));
         exe::Camera_SetProjectionMatrix(self->camera_D0, projectionMatrix);
     }
-    exe::Camera_SetSystemFogOwner(self->camera_49C, transform->ambientLight_184);
-    exe::Material_SetTextureSlot(self->material_12C, 1, self->field_498);
+    exe::Camera_SetSystemFogOwner(shadow.camera, transform->ambientLight_184);
+    exe::Material_SetTextureSlot(self->material_12C, 1, shadow.picture);
     const s32 result5 = exe::function_B0D0F0(g_F8D39C);
     exe::Material_SetTextureSlot(self->material_12C, 6, result5);
     auto* viewMatrix2 = exe::Camera_GetViewMatrix(self->camera_D0);
-    exe::Camera_SetViewMatrix(self->camera_49C, viewMatrix2);
+    exe::Camera_SetViewMatrix(shadow.camera, viewMatrix2);
     void* projectionMatrix2 = pointer<void>(exe::Camera_GetProjectionMatrix(self->camera_D0));
-    exe::Camera_SetProjectionMatrix(self->camera_49C, projectionMatrix2);
-    exe::Camera_SetRenderModeAndMask(self->camera_49C, 4);
-    exe::Camera_SetClearColorWord(self->camera_49C, 0);
+    exe::Camera_SetProjectionMatrix(shadow.camera, projectionMatrix2);
+    exe::Camera_SetRenderModeAndMask(shadow.camera, 4);
+    exe::Camera_SetClearColorWord(shadow.camera, 0);
     Material* material_12C{};
     if (self->field_CC == 0) {
         string.construct(pointer<char>(game::exe::var::rdata::passName));
         auto* singleton3 = exe::RenderCommandQueue_GetSingleton(0);
         auto* characters2 = string.characters.get();
-        exe::RenderCommandQueue_SubmitScene(singleton3, self->field_14, self->camera_49C, self->frameTargets_60C, string.length, characters2);
+        exe::RenderCommandQueue_SubmitScene(singleton3, self->field_14, shadow.camera, shadow.targets, string.length, characters2);
         exe::Matrix_Copy4x4X87(&self->field_67C, exe::Camera_GetViewMatrix(transform));
         local3.field_0 = float(2.0);
         local3.field_14 = float(-2.0);
@@ -277,9 +279,9 @@ void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transfor
         local3.field_3C = float(1.0);
         exe::Matrix_Multiply4x4(matrix, &local3.field_50, &local3);
         exe::Matrix_Copy4x4X87(&self->field_234, matrix);
-        exe::Camera_SetProjectionMatrix(self->camera_49C, &local3.field_50);
+        exe::Camera_SetProjectionMatrix(shadow.camera, &local3.field_50);
         if (!(transform->flags & 2)) exe::Transform_RefreshWorldMatrix(transform);
-        auto* camera_49C = self->camera_49C.get();
+        auto* camera_49C = pointer<Camera>(shadow.camera);
         local3.field_44 = transform->field_120;
         local3.field_48 = transform->field_124;
         local3.field_4C = transform->field_128;
@@ -296,7 +298,7 @@ void OceanWaveField_RenderReflectionAndRefraction(OceanWaveField* self, Transfor
         }
     }
     exe::Material_SetTextureSlot(self->material_130, 0, self->field_E8);
-    exe::Material_SetTextureSlot(self->material_130, 3, self->field_498);
+    exe::Material_SetTextureSlot(self->material_130, 3, shadow.picture);
     const s32 target2 = exe::OceanHeightGenerator_GetTarget(self->oceanHeightGenerator_2BC, 1);
     exe::Material_SetTextureSlot(self->material_130, 4, target2);
     material_12C = self->material_130.get();

@@ -82,8 +82,10 @@ void Scene_ResolvePreloadAliases(s32 extra) {
         auto* string = &child_0->field_8;
         exe::PakRegistry_ConstructBlockPackageName(&pakRegistry, string, extra);
         exe::VFS_ResolveExistingName(g_109CEEC, &pakRegistry);
+        if (addressOf(child_0) == addressOf(g_10904E8.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         string->assign(*as<String>(&pakRegistry));
         as<String>(&pakRegistry)->destroy();
+        if (addressOf(child_0) == addressOf(g_10904E8.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         child_0 = child_0->field_0.get();
     }
 }

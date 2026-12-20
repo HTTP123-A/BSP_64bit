@@ -1,5 +1,6 @@
 // xscene7b1800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7b1800e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -26,7 +27,8 @@ Object_6* Point3PtrArray_Destruct(Point3PtrArray* self) {
     for (;;) {
         child_4 = self->field_4.field_4.get();
         if (!child_4 || value >= u32(self->field_4.field_8 - s32(addressOf(child_4)) >> 2)) break;
-        auto* p = as<s32>(advance(self->field_4.field_4.get(), s32(value) * 4));
+        ::game::checked::checkIndex<4>(&self->field_4, value);
+        auto* p = as<s32>(advance(self->field_4.field_4.get(), s32(value * 4)));
         const s32 p2 = *p;
         if (p2 != 0) {
             exe::free(p2);
@@ -53,17 +55,20 @@ Vec3* Point3PtrArray_AllocPoint() {
 
 // 7B1B40
 void Point3PtrArray_EraseAt(Point3PtrArray* self, s32 arg1) {
-    const s32 value = arg1 * 4;
+    ::game::checked::checkIndex<4>(&self->field_4, arg1);
+    const s32 value = s32(u32(arg1) * 4);
     auto* child_4 = self->field_4.field_4.get();
     const s32 value2 = at<s32>(child_4, value);
-    auto* object = as<Object_7>(&child_4->items_0[value]);
+    auto* object = as<Object_7>(advance(child_4, value));
     if (value2 != 0) {
         exe::free(value2);
         object->field_0 = 0;
     }
     auto* child_42 = self->field_4.field_4.get();
-    auto* object2 = as<Object_7>(&child_42->items_0[value]);
-    void* p = &object2->field_4;
+    ::game::checked::checkIteratorRange(addressOf(child_42), self->field_4.field_8);
+    auto* object2 = as<Object_7>(advance(child_42, value));
+    ::game::checked::checkIteratorPoint(&self->field_4, addressOf(object2));
+    void* p = advance(object2, 4);
     const s32 value3 = self->field_4.field_8 - s32(addressOf(p)) >> 2;
     if (value3 > 0) {
         const s32 value4 = value3 * 4;
@@ -135,25 +140,16 @@ void Point3Vector_ClipToWorldBounds(Point3Vector* self) {
         s32 value2 = 0;
         s32 value3{};
         float x{};
-        Object_16* child_43{};
         Object_16* child_42{};
-        u32 value4{};
         Object_19* object{};
         float x_8{};
         while (value2 < size) {
-            do {
-                child_43 = self->field_4.get();
-                if (child_43) {
-                    value4 = s32(self->field_8.address - addressOf(child_43)) / 12;
-                    if (u32(value2) < value4) break;
-                }
-                object_15 = g_E188A8.get();
-            } while (false);
+            ::game::checked::checkIndex<12>(self, value2);
             do {
                 child_42 = self->field_4.get();
-                value3 = value2 * 3;
-                object = as<Object_19>(advance(child_42, value3 * 4));
-                x = at<float>(child_42, value3 * 4);
+                value3 = s32(u32(value2) * 3);
+                object = as<Object_19>(advance(child_42, s32(u32(value3) * 4)));
+                x = at<float>(child_42, s32(u32(value3) * 4));
                 if (!(object_15->field_711C > x) && !(x > object_15->field_7128)) {
                     x_8 = object->field_8;
                     if (!(x_8 > object_15->field_7124) && !(object_15->field_7130 > x_8)) break;
@@ -179,14 +175,15 @@ void Point3Vector_PruneFromIndex(Point3Vector* self, s32 arg1) {
     }
     auto* object2 = as<Object_20>(advance(child_4, -1));
     auto* object3 = as<Object_21>(advance(object2, -1));
-    s32 value = s32(addressOf(object2)) * 12 - 12;
+    s32 value = s32(addressOf(object2) * 12 - 12);
     Object_18* object4{};
     for (; s32(addressOf(object2)) > arg1; object2 = advance(object2, -1)) {
-        auto* child_42 = self->field_4.get();
+        ::game::checked::checkIndex<12>(self, addressOf(object2));
         auto* child_43 = self->field_4.get();
         const float x = at<float>(child_43, value + 12);
         const float x2 = at<float>(child_43, value + 16);
         const float x3 = at<float>(child_43, value + 20);
+        ::game::checked::checkIndex<12>(self, addressOf(object3));
         auto* child_44 = self->field_4.get();
         const float x4 = at<float>(child_44, value + 4) - x2;
         const float x5 = at<float>(child_44, value) - x;
@@ -194,9 +191,11 @@ void Point3Vector_PruneFromIndex(Point3Vector* self, s32 arg1) {
         const float x7 = x4 * x4 + x5 * x5 + x6 * x6;
         const float x8 = !(x7 > 1e-10) ? 0.0f : std::sqrt(x7);
         if (32.0f > x8) {
-            auto* object5 = as<Object_17>(&child_44->items_0[value]);
+            ::game::checked::checkIteratorRange(addressOf(child_44), self->field_8.address);
+            auto* object5 = as<Object_17>(advance(child_44, value));
+            ::game::checked::checkIteratorPoint(self, addressOf(object5));
             auto* child_8 = self->field_8.get();
-            auto* object6 = &object5->field_C;
+            auto* object6 = as<Object_18>(advance(object5, 12));
             if (object6 != child_8) {
                 auto* object7 = as<Object_22>(advance(object6, -4));
                 for (;;) {
@@ -223,7 +222,10 @@ Object_6* Point3PtrArray_Clear(Point3PtrArray* self) {
         auto* child_4 = object->field_4.get();
         if (!child_4 || object->field_8 - s32(addressOf(child_4)) >> 2 == 0) return child_4;
         const s32 value_8 = object->field_8;
-        s32* p = pointer<s32>(value_8 - 4);
+        ::game::checked::checkIteratorRange(addressOf(child_4), value_8);
+        s32* p = pointer<s32>(u32(value_8) - 4);
+        ::game::checked::checkIteratorPoint(object, addressOf(p));
+        ::game::checked::checkIterator(addressOf(p) < u32(object->field_8));
         const s32 p2 = *p;
         if (p2 != 0) exe::free(p2);
         auto* child_42 = object->field_4.get();

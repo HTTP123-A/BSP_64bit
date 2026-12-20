@@ -25,7 +25,7 @@ template <class T> struct Element {
 };
 template <> struct Element<String> {
     static void begin(String& item) { item.construct(); }
-    static void copy(String& to, const String& from) { to.construct(from.view()); }
+    static void copy(String& to, const String& from) { to.construct(from); }
     static void end(String& item) { item.destroy(); }
     static void assign(String& to, const String& from) { to.assign(from.view()); }
 };

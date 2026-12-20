@@ -1,5 +1,6 @@
 // by hand: fix_network, 15.12.2026; the judge: weak
 #include "h5a9db0_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5a9db0 {
@@ -82,6 +83,10 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
         auto* object = &self->field_4F4;
         exe::function_5A1800(object, &local2.field_10, &local3);
         local2.field_68 = floatOf(object->field_4);
+        checked::checkIteratorOwner(bitsOf(local2.field_10), addressOf(object));
+        if (bitsOf(local2.field_14) != bitsOf(local2.field_68)) {
+            checked::checkIteratorNode(bitsOf(local2.field_10), bitsOf(local2.field_14));
+        }
         const s32 value_0 = local.field_0;
         const s32 value_58 = pointer<Object_13>(value_0)->field_58;
         local.field_8 = 0;
@@ -167,6 +172,7 @@ void HudMapScreen_BuildUnitOrderOverlays(HudMapScreen* self, Unit* unit2, s32 fl
         void* p = &self->field_78;
         local2.field_4 = floatOf(self->field_7C);
         auto* result3 = exe::function_5A16F0(p, &local2.field_64, &local3);
+        checked::checkIteratorOwner(at<u32>(result3, 0), addressOf(p));
         yes = result3->field_4 != s32(bitsOf(local2.field_4));
         if (!callVirtual<bool>(unit_0, 23, {69}) && !callVirtual<bool>(unit_0, 23, {70})) {
             if (!callVirtual<bool>(unit_0, 23, {9})) {

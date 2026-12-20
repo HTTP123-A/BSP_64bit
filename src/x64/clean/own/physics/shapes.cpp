@@ -27,8 +27,8 @@ void measureHull(HullShape* shape) {
 void measureTerrain(Terrain* t) {
     float low = FLT_MAX, high = -FLT_MAX;
     for (s32 i = 0; i < t->columns * t->rows; ++i) {
-        low = std::min(low, t->height(i));
-        high = std::max(high, t->height(i));
+        low = std::min(t->height(i), low);
+        high = std::max(t->height(i), high);
     }
     finish(*t, {{0.0f, low, 0.0f}, {static_cast<float>(t->columns - 1) * t->stepX, high, static_cast<float>(t->rows - 1) * t->stepZ}});
 }
@@ -45,9 +45,12 @@ template <class T> T* startShape(void* memory, u32 table, Body* body, const Shap
     return shape;
 }
 Pose poseAlong(Vec3 axis, Vec3 place) {                                   // up = the axis; the other two do not matter for a round thing
-    const Vec3 up = unit(axis);
-    const bool isFront = std::fabs(up.x) + std::fabs(up.y) < 1e-6f;
-    const Vec3 right = unit(cross(up, isFront ? Vec3{1.0f, 0.0f, 0.0f} : Vec3{0.0f, 0.0f, 1.0f}));
+    const auto direction = [](Vec3 v) {
+        const float size = length(v);
+        return Vec3{v.x / size, v.y / size, v.z / size};
+    };
+    const Vec3 up = direction(axis);
+    const Vec3 right = direction(cross(up, {0.0f, 0.0f, 1.0f}));
     return {{right, up, cross(right, up)}, place};
 }
 

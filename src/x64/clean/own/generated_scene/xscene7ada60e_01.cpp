@@ -1,5 +1,6 @@
 // xscene7ada60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7ada60e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -427,6 +428,7 @@ at7AECFA:
 
 // 7AED10
 s32 Point3PtrArray_NearestPointIndex(Point3PtrArray* self, Vector4f* vector4f, float* to) {
+    ::game::checked::checkIndex<4>(advance(self, 4), 0);
     auto* child_0 = self->field_8->items_0[0].get();
     const float x = vector4f->field_0 - child_0->x;
     const float x2 = vector4f->field_4 - child_0->y;
@@ -441,7 +443,8 @@ s32 Point3PtrArray_NearestPointIndex(Point3PtrArray* self, Vector4f* vector4f, f
         s32 value2 = 1;
         value = 0;
         do {
-            auto* child_02 = self->field_8->items_0[value2].get();
+            ::game::checked::checkIndex<4>(advance(self, 4), value2);
+            auto* child_02 = advance(&self->field_8->items_0[0], s32(u32(value2) * 4))->get();
             const float x6 = vector4f->field_4 - child_02->y;
             const float x7 = vector4f->field_0 - child_02->x;
             const float x8 = vector4f->field_8 - child_02->z;
@@ -468,7 +471,8 @@ s32 PathComponent_SavePoints(Path* self, Object_14* archive) {
 // 7AF740
 Vec3* ScenePath_PointToWorldCached(ScenePath* self, Vec3* to, s32 arg2) {
     auto* matrix = as<Matrix>(advance(self->entityPose_14.get(), 116));
-    auto* p = self->slots.get()[arg2].get();
+    ::game::checked::checkIndex<4>(advance(self, 4), arg2);
+    auto* p = advance(self->slots.get(), s32(u32(arg2) * 4))->get();
     const float y = p->y;
     const float z = p->z;
     Vector4f vector4f{};
@@ -492,7 +496,8 @@ Vec3* ScenePath_TransformPointToWorld(ScenePath* self, s32 extra, Vec3* to, s32 
     auto* entityPose_14 = self->entityPose_14.get();
     if (entityPose_14->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_14, extra);
     auto* matrix = &entityPose_14->world;
-    auto* p = self->slots.get()[arg2].get();
+    ::game::checked::checkIndex<4>(advance(self, 4), arg2);
+    auto* p = advance(self->slots.get(), s32(u32(arg2) * 4))->get();
     const float y = p->y;
     const float z = p->z;
     Vector4f vector4f{};

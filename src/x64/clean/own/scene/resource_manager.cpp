@@ -44,7 +44,8 @@ bool registerParser(ResourceManager* self, void* parser) {                // fal
     callVirtual(parser, 1, {&name});
     const bool isNew = !findName(self->parsers, ::game::exe::fn::scene::parserFind, &name);
     if (isNew) {
-        Named entry{name, {}};                                            // the tree makes its own copy of the text
+        Named entry{{}, {}};                                              // the tree makes its own copy of the text
+        callVirtual(parser, 1, {&entry.name});                            // B80AF5: the parser is asked for its name a second time
         setRef(entry.object, parser);
         u32 answer[3];
         call(::game::exe::fn::scene::parserInsert, &self->parsers, {answer, &entry});

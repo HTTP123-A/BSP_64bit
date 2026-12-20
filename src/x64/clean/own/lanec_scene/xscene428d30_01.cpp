@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xscene428d30_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
+#include "../weapons/parts/weapon_groups.h"   // HUD-DOTS: weapon_groups::isMissileLauncher
 
 namespace game::xscene428d30 {
 namespace {
@@ -24,6 +25,8 @@ void BitCursor_WriteSignedDwordBits(BitCursor* self, s32 value, s32 bits) {
 
 // 4552C0
 s32 function_4552C0(Object_62* self) {
+    if (at<u32>(self, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (at<u32>(self, 4) == at<u32>(at<u32>(self, 0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return self->field_4 + 8;
 }
 
@@ -49,9 +52,11 @@ Object_58* SceneClassMap_FindNode(SceneClassMap* self, String* string, s32* to) 
 // 48F290
 Object_55* STL_CheckedBitVector_End(Object_54* self, Object_55* object) {
     const s32 value_8 = self->field_8;
+    if (u32(value_8) > at<u32>(self, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
     object->field_0.address = 0;
     object->field_4 = value_8;
     object->field_8 = 0;
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     object->field_0.address = addressOf(self);
     const s32 value_0 = self->field_0;
     if (value_0 != 0) exe::STL_BitIterator_Advance(object, value_0);
@@ -350,6 +355,13 @@ void HudWeaponGroup_LayoutSightsForKind(HudWeaponGroup* self, s32 kind) {
                                         break;
                                     }
                                     }
+                                    // MOD (HUD-DOTS 20/12): a missile launcher of the mod is no gun of a stock group (its Function puts it in one, the player fires it from
+                                    // the missile groups 6 / 7): no icon, like the row 00547A20 of the weapon module that runs in the game (weapon_more4.h hud_layout_sights_t)
+                                    if (!leave && weapon_groups::isMissileLauncher(addressOf(gun_48))) {
+                                        gun_48 = gun_48->next.get();
+                                        if (gun_48) continue;
+                                        leave = true;
+                                    }
                                     if (leave) break;
                                     if (self->field_E4.field_4 == value) {
                                         cloneSubtree = exe::GuiWidget_CloneSubtree(self->guiWidget_FC, 0);
@@ -473,15 +485,15 @@ void HudWeaponGroup_LayoutSightsForKind(HudWeaponGroup* self, s32 kind) {
                         local.field_4 = float(value_4C - local.field_0 * 0.08399999141693115);
                         local.field_30 = float(value11);
                         local.field_34 = local.field_4;
-                        if (!child_5C2 || u32(value10) >= u32(local.field_60 - s32(addressOf(child_5C2)) >> 2)) child_5C2 = local.field_5C.get();
-                        auto* guiWidget = self->field_E4.field_0.get()[child_5C2[value10]].get();
+                        if (!child_5C2 || u32(value10) >= u32(local.field_60 - s32(addressOf(child_5C2)) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+                        auto* guiWidget = advance(self->field_E4.field_0, s32(u32(*advance(child_5C2, s32(u32(value10) << 2))) << 2))->get();
                         exe::GuiWidget_SetLocalPositionAndBounds(guiWidget, &local.field_30);
                         auto* child_5C3 = local.field_5C.get();
                         local.field_3C = float(value11);
                         local.field_40 = local.field_4;
                         local.field_44 = float(-0.10000000149011612);
-                        if (!child_5C3 || u32(value10) >= u32(local.field_60 - s32(addressOf(child_5C3)) >> 2)) child_5C3 = local.field_5C.get();
-                        auto* guiWidget2 = self->field_F0.field_0.get()[child_5C3[value10]].get();
+                        if (!child_5C3 || u32(value10) >= u32(local.field_60 - s32(addressOf(child_5C3)) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+                        auto* guiWidget2 = advance(self->field_F0.field_0, s32(u32(*advance(child_5C3, s32(u32(value10) << 2))) << 2))->get();
                         exe::GuiWidget_SetLocalPositionAndBounds(guiWidget2, &local.field_3C);
                         ++value10;
                         local.field_4 = floatOf(value10);
@@ -508,15 +520,15 @@ void HudWeaponGroup_LayoutSightsForKind(HudWeaponGroup* self, s32 kind) {
                         local.field_4 = float(local.field_0 * 0.08399999141693115 + self->field_4C);
                         local.field_3C = float(value14);
                         local.field_40 = local.field_4;
-                        if (!child_4C2 || u32(value13) >= u32(local.field_50 - s32(addressOf(child_4C2)) >> 2)) child_4C2 = local.field_4C.get();
-                        auto* guiWidget3 = self->field_E4.field_0.get()[child_4C2[value13]].get();
+                        if (!child_4C2 || u32(value13) >= u32(local.field_50 - s32(addressOf(child_4C2)) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+                        auto* guiWidget3 = advance(self->field_E4.field_0, s32(u32(*advance(child_4C2, s32(u32(value13) << 2))) << 2))->get();
                         exe::GuiWidget_SetLocalPositionAndBounds(guiWidget3, &local.field_3C);
                         auto* child_4C3 = local.field_4C.get();
                         local.field_30 = float(value14);
                         local.field_34 = local.field_4;
                         local.field_38 = float(-0.10000000149011612);
-                        if (!child_4C3 || u32(value13) >= u32(local.field_50 - s32(addressOf(child_4C3)) >> 2)) child_4C3 = local.field_4C.get();
-                        auto* guiWidget4 = self->field_F0.field_0.get()[child_4C3[value13]].get();
+                        if (!child_4C3 || u32(value13) >= u32(local.field_50 - s32(addressOf(child_4C3)) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+                        auto* guiWidget4 = advance(self->field_F0.field_0, s32(u32(*advance(child_4C3, s32(u32(value13) << 2))) << 2))->get();
                         exe::GuiWidget_SetLocalPositionAndBounds(guiWidget4, &local.field_30);
                         ++value13;
                         local.field_4 = floatOf(value13);
@@ -565,6 +577,7 @@ void HudWeaponGroupScreen_UpdateGroupSight(HudWeaponGroupScreen* self, s32 extra
 
 // 712B80
 Object_2* STL_PartGroupRows_EraseChecked(Object_1* self, Object_2* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (arg3 != arg5) {
         const s32 assignForward = exe::STL_PartGroupRows_AssignForward(arg5, self->field_8, arg3);
         exe::STL_PartGroupRows_DestroyRange(assignForward, self->field_8, self, object);
@@ -656,10 +669,13 @@ void STL_PartGroupRows_Resize(Object_5* self, u32 arg1, s32 arg2, s32 arg3, s32 
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (arg1 < u32(value_8 - value_4 >> 4)) {
+                if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
                 const s32 value_42 = self->field_4;
+                if (u32(value_42) > at<u32>(self, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
                 const s32 value2 = s32(arg1 * 16) + value_42;
                 Object_6 local{};
                 local.field_4 = value_42;
+                if (u32(value2) > at<u32>(self, 8) || u32(value2) < at<u32>(self, 4)) call(::game::exe::fn::crt::invalidParameter, 0);
                 exe::STL_PartGroupRows_EraseChecked(self, &local, self, value2, self, value_8);
             }
         }
@@ -667,6 +683,7 @@ void STL_PartGroupRows_Resize(Object_5* self, u32 arg1, s32 arg2, s32 arg3, s32 
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
         const s32 value_82 = self->field_8;
+        if (u32(value_4) > u32(value_82)) call(::game::exe::fn::crt::invalidParameter, 0);
         exe::STL_PartGroupRows_InsertCount(self, self, value_82, s32(arg1) - value3, &local2);
     }
     const s32 value_43 = local2.field_4;

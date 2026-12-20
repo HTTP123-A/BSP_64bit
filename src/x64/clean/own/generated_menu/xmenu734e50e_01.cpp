@@ -1,5 +1,6 @@
 // xmenu734e50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu734e50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -24,6 +25,8 @@ void NarrativeList_ReplaceAll(NarrativeList* self, String* string, String* strin
     exe::NarrativeEntry_Destruct(&narrativeEntry);
     auto* child_42 = narrativeList->field_4.get();
     auto* child_43 = child_42->field_4.get();
+    checked::checkIterator(addressOf(child_43) != addressOf(child_42));
+    checked::checkIterator(addressOf(child_43) != at<u32>(narrativeList, 4));
     auto* string3 = &child_43->field_C;
     string3->assign(*string);
     auto* string4 = &child_43->field_14;
@@ -113,6 +116,7 @@ u8 MissionNarrative_Update(MissionNarrative* self, u32) {
         auto* child_4 = self->field_4.field_4.get();
         auto* child_0 = child_4->field_0.get();
         auto* narrativeList = &self->field_4;
+        checked::checkIterator(addressOf(child_0) != addressOf(child_4));
         exe::MissionNarrative_StartEntry(self, advance(child_0, 12), advance(child_0, 20), child_0->field_1C);
         child_0->field_1C = 0;
         exe::function_734D20(narrativeList, &string, narrativeList, narrativeList->field_4->field_0);

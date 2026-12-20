@@ -1,5 +1,6 @@
 // xships930520e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships930520e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -132,7 +133,9 @@ Object_5* function_930CE0(Object_5* self, Object_6* object) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 20;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const u32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_92E170(value_42, value_8, self->field_4, self, value, value);
     return self;
@@ -218,6 +221,7 @@ void UnitController_PartNodeEntryVector_Resize(UnitController* self, u32 arg1, s
             value3 = value4;
         }
         const s32 blk = self->blk;
+        checked::checkIteratorRange(forceStaging, blk);
         exe::function_930780(self, self, blk, s32(arg1) - value3, &local);
         return;
     }
@@ -225,9 +229,12 @@ void UnitController_PartNodeEntryVector_Resize(UnitController* self, u32 arg1, s
         const s32 blk2 = self->blk;
         const u32 value5 = (blk2 - forceStaging) / 20;
         if (arg1 < value5) {
+            checked::checkIteratorRange(forceStaging, blk2);
             const s32 forceStaging2 = self->forceStaging;
-            const s32 value6 = forceStaging2 + s32(arg1 * 20);
+            checked::checkIteratorRange(forceStaging2, at<u32>(self, 8));
+            const s32 value6 = s32(u32(forceStaging2) + arg1 * 20);
             local.field_4 = forceStaging2;
+            checked::checkIteratorPoint(self, value6);
             exe::function_92FE20(self, &local, self, value6, self, blk2);
         }
     }

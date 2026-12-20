@@ -149,6 +149,20 @@ void options() {
         for (ScreenSize size : *to) s += say("%dx%d ", size.width, size.height);
         return s;
     });
+    // a count below 0 in the target (fault-sim 008D4EA0): the exe only sets it to 0 and writes no place below it (Array::resize(0) zeroes them)
+    compare("copySizes below 0", 0x8D4EA0, 20, [](Run& run, Random& r) {
+        World world(r);
+        auto *to = fresh<game::Array<ScreenSize>>(), *from = fresh<game::Array<ScreenSize>>();
+        auto* block = fresh<ScreenSize>(4);
+        for (int i = 0; i < 4; ++i) block[i] = {7, 7};
+        to->items.address = addressOf(block + 2); to->count = -1 - r.below(2); to->capacity = 2;
+        for (int i = r.below(3); i-- > 0;) from->append({r.below(9), r.below(9)});   // 2 at most: the room of the target is enough, its items (inside block) are never freed
+        run(0x8D4EA0, to, {from});
+        std::string s = say("%d %d ", to->count, to->capacity);
+        for (int i = 0; i < 2; ++i) s += say("%dx%d ", block[i].width, block[i].height);   // below the target's items
+        for (ScreenSize size : *to) s += say("%dx%d ", size.width, size.height);
+        return s;
+    });
     compare("findSize", 0x8D46C0, 100, [](Run& run, Random& r) {
         World world(r);
         auto* sizes = fresh<game::Array<ScreenSize>>();

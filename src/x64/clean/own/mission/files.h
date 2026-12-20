@@ -7,7 +7,7 @@
 namespace mission::files {
 bool exists(const std::string& path);
 // data = memory from game::allocate; nothing when the file cannot be read
-struct Content { void* data = nullptr; u32 size = 0; };
+struct Content { void* data = nullptr; u32 size = 0; bool isMeasured = false; };                          // isMeasured: the size is known, also when reading failed
 Content read(const std::string& path);
 bool write(const std::string& path, const void* data, u32 size);          // a new file or instead of the old one
 void erase(const std::string& path);

@@ -1,5 +1,6 @@
 // xnetwork783f20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xnetwork783f20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -262,11 +263,15 @@ void SessionTransport_BroadcastExcept(SessionTransport* self, SessionMessage* se
     auto* child_4 = self->field_8.field_4.get();
     auto* object2 = &self->field_8;
     auto* child_0 = child_4->field_0.get();
+    checked::checkIterator(child_0 != child_4);
     auto* child_02 = child_0->field_0.get();
     for (;;) {
         auto* child_42 = object2->field_4.get();
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_02 == child_42) return;
+        checked::checkIterator(child_02 != object2->field_4.get());
         auto* child_8 = child_02->field_8.get();
+        if (object) checked::checkIterator(child_02 != object2->field_4.get());
         if (!object || object != child_02->field_8.get()) {
             auto* child_43 = child_8->field_4.get();
             call(imported(kImport_EnterCriticalSection), 0, {child_43});
@@ -276,6 +281,7 @@ void SessionTransport_BroadcastExcept(SessionTransport* self, SessionMessage* se
             --child_44->field_18;
             call(imported(kImport_LeaveCriticalSection), 0, {child_44});
         }
+        checked::checkIterator(child_02 != object2->field_4.get());
         child_02 = child_02->field_0.get();
     }
 }

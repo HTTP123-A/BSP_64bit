@@ -2,6 +2,7 @@
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu458050e_calls.h"
 #include "../auto/plain_support.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu458050e {
@@ -118,7 +119,9 @@ Object_8* function_459FE0(Length_error_std* self, Object_8* object, s32 arg2, Ob
     exe::function_4599A0(self, 1);
     object2->field_4.address = addressOf(result);
     (*result->field_4.get()).address = addressOf(result);
+    checked::checkIterator(arg2 != 0);
     auto* child_4 = object2->field_4.get();
+    checked::checkIterator(addressOf(child_4) != at<u32>(u32(arg2), 4));
     object->field_4.address = addressOf(child_4);
     object->field_0 = floatOf(arg2);
     return object;
@@ -131,6 +134,7 @@ void MovieTrack_InsertActionSorted(MovieTrack* self, Object_10* object) {
     auto* child_4 = self->actions.field_4.get();
     auto* length_error_std = &self->actions;
     auto* child_0 = child_4->field_0.get();
+    checked::checkIterator(addressOf(length_error_std) == addressOf(&self->actions));
     if (child_0 == child_4) {
         auto* child_02 = length_error_std->field_4->field_0.get();
         auto* result = exe::function_455680(child_02, child_02->field_4, &local2);
@@ -141,6 +145,7 @@ void MovieTrack_InsertActionSorted(MovieTrack* self, Object_10* object) {
     }
     auto* child_42 = length_error_std->field_4.get();
     auto* child_03 = child_42->field_0.get();
+    checked::checkIterator(child_03 != child_42);
     auto* child_8 = child_03->field_8.get();
     Object_8 local{};
     local.field_0 = local2->field_4;
@@ -149,6 +154,7 @@ void MovieTrack_InsertActionSorted(MovieTrack* self, Object_10* object) {
         exe::EntityTrack_FindActionBefore(self, &local, x_0);
         const s32 value_0 = bitsOf(local.field_0);
         auto* child_43 = local.field_4.get();
+        checked::checkIteratorNode(value_0, local.field_4.address);
         exe::function_459FE0(length_error_std, &local, value_0, child_43->field_0, &local2);
         callVirtual(self, 2);
         return;
@@ -375,7 +381,9 @@ Object_17* function_45B0A0(Length_error_std* self, Object_17* object, s32 arg2, 
     exe::function_459900(self, 1);
     object2->field_4.address = addressOf(result);
     result->field_4->field_0.address = addressOf(result);
+    checked::checkIterator(arg2 != 0);
     auto* child_4 = object2->field_4.get();
+    checked::checkIterator(addressOf(child_4) != at<u32>(u32(arg2), 4));
     object->field_4.address = addressOf(child_4);
     object->field_0 = arg2;
     return object;
@@ -434,12 +442,15 @@ void MovieEntityTrack_Destroy(MovieEntityTrack* self) {
     for (;;) {
         self->field_118.address = addressOf(child_0);
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(self->field_114.address, addressOf(object));
         if (self->field_118.get() == child_4) break;
+        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         auto* movieAction_8 = self->field_118->movieAction_8.get();
         if (movieAction_8) {
             exe::MovieAction_DestructBase(movieAction_8);
             exe::free(movieAction_8);
         }
+        checked::checkIteratorNode(self->field_114.address, self->field_118.address);
         child_0 = self->field_118->field_0.get();
     }
     auto* child_42 = object->field_4.get();

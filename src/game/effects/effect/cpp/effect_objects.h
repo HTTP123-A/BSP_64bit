@@ -86,7 +86,10 @@ template <class T> inline void reserveRecords(Array<T>* self, int32_t wanted) {
 template <uint32_t RESERVE, class T> inline void resizeReferences(Array<Ptr32<T>>* self, int32_t count) {
     if (count > self->capacity) thiscall<void, RESERVE>(self, count);
     for (int32_t i = self->count; i < count; ++i) (*self)[i] = nullptr;
-    while (count < self->count) releaseField((*self)[--self->count]);
+    while (count < self->count) {                                         // 5B8FE0 / 8672E0: the users of the element first, then its slot is cleared (a null slot is left alone)
+        Ptr32<T>& slot = (*self)[--self->count];
+        if (T* const object = slot) { release(object); slot = nullptr; }
+    }
     self->count = count;
 }
 // the last element takes the place of **cursor

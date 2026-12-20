@@ -100,9 +100,11 @@ void vehicleKilled(Vehicle* vehicle) {
 }
 void drive(Drive* convoy, float seconds) {                                // the road is a ring
     if (!convoy->stands) {
-        const float length = convoy->road->length, along = convoy->along + convoy->step(seconds);
-        convoy->along = length > 0.0f ? along - length * std::floor(along / length) : 0.0f;
-        if (convoy->along >= length) convoy->along = 0.0f;
+        convoy->along += convoy->step(seconds);
+        const float length = convoy->road->length;
+        // Each lap rounds the distance back to float.
+        while (convoy->along < 0.0f) convoy->along += length;
+        while (convoy->along >= length) convoy->along -= length;
         convoy->driven += seconds * std::fabs(convoy->speed);
     }
     call(exe::fn::units::placeConvoy, addressOf(convoy) - Drive::kAt);

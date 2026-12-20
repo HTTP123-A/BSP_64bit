@@ -96,8 +96,14 @@ void getDraught(Call& call) {
     if (ship == nullptr) return;
     float deepest = 0.0f;
     const ShipClass* const kind = ship->shipClass.get();
-    if (kind->hullPoints)
-        for (const HullPoint* point = kind->hullPoints.get(); point < kind->hullPointsEnd.get(); ++point) deepest = std::max(deepest, point->draught);
+    // DIFFS1219: as 8937D0..89387F: an INDEX loop, count = (end - begin) / 0x24 signed (`imul 38E38E39; sar 3`) compared unsigned with the index (`jae`),
+    // both words read again each step, the place by 32-bit address arithmetic; a pointer walk `point < end` made one step more when the span is not whole points.
+    for (uint32_t i = 0; kind->hullPoints.address != 0; ++i) {
+        const int32_t points = static_cast<int32_t>(kind->hullPointsEnd.address - kind->hullPoints.address) / static_cast<int32_t>(sizeof(HullPoint));
+        if (i >= static_cast<uint32_t>(points)) break;
+        const float draught = ptr<const HullPoint>(kind->hullPoints.address + i * static_cast<uint32_t>(sizeof(HullPoint)))->draught;
+        if (draught > deepest) deepest = draught;
+    }
     call.push(deepest);
 }
 
@@ -111,7 +117,9 @@ struct CatapultMessage : Message {
     explicit CatapultMessage(float seconds_) : Message(123, ::game::exe::vtable::CatapultAction), seconds(seconds_) {}
 };
 void shipUseCatapult(Call& call) {
-    if (const Unit* const ship = call.pointed(0)) send(ship, CatapultMessage(call.isNumber(1) ? call.number(1) : 0.0f), kToHost);
+    // DIFFS1219: the seconds are read only when there are exactly 2 arguments (891E81 `cmp eax,2; jne`); a null ship: 77C2A0 returns while the game
+    // does not run and faults when it does, so skipping it is the same
+    if (const Unit* const ship = call.pointed(0)) send(ship, CatapultMessage(call.count() == 2 && call.isNumber(1) ? call.number(1) : 0.0f), kToHost);
 }
 void getLastCatapulted(Call& call) {
     const Unit* const ship = call.object(0);
@@ -156,6 +164,11 @@ void getSubmarineOnSurface(Call& call) {
     if (const Submarine* const submarine = call.object<Submarine>(0)) call.push(isSurfaced(submarine));
 }
 void nothing(Call&) {}                                                       // the publisher took the body out
+// SetPump(ship, on): the publisher took the body out, the game still reads both arguments (893240)
+void setPump(Call& call) {
+    (void)call.object(0);
+    (void)call.boolean(1);
+}
 
 const Row kRows[] = {
     ROW(0x890D30, "SetShipSpeed", setShipSpeed),
@@ -171,7 +184,7 @@ const Row kRows[] = {
     ROW(0x8914F0, "BreakShip", breakShip),
     ROW(0x891380, "DisablePhysics", disablePhysics),
     ROW(0x8936A0, "GetDraught", getDraught),
-    ROW(0x893240, "SetPump", nothing),
+    ROW(0x893240, "SetPump", setPump),
     ROW(0x89EEE0, "ShipSetTorpedoStock", shipSetTorpedoStock),
     ROW(0x891D50, "ShipUseCatapult", shipUseCatapult),
     ROW(0x892860, "GetLastCatapulted", getLastCatapulted),

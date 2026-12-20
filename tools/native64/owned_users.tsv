@@ -1,0 +1,49 @@
+# owned_users.tsv - for tools/checks/owned_fields.py: where the code of a class with a 64-bit owner lies in the exe, and hits there that are no reader of the moved word.
+# Each reason was read in the machine code (20/12).
+code	OceanLife	B98000	BA9000
+code	OcclusionQuery	B5FC00	B5FF00
+other	OcclusionQuery	8	B5FCF0	the class table of a card object (mov ecx,[eax]; [ecx+8] = Release), not a query
+other	OceanLife	124	BA1400	the base constructor writes 0 into the shell, before the owner has anything (bridge::constructBase runs first)
+other	OceanLife	498	BA1400	the base constructor writes 0 into the shell, before the owner has anything
+other	OceanLife	49C	BA1400	the base constructor writes 0 into the shell, before the owner has anything
+other	OceanLife	60C	BA1400	the base constructor writes 0 into the shell, before the owner has anything
+other	OceanLife	124	B9AE00	the camera it gets as an argument: its place +120, +124, +128
+other	OceanLife	124	BA2FF0	the camera it gets as an argument: its place +120, +124, +128
+other	OceanLife	124	BA40F0	the camera it gets as an argument: its place +120, +124, +128
+other	OceanLife	124	BA8EE0	the camera it gets as an argument: its place +120, +124, +128
+code	CloudPuffs	BBCCB0	BBE2B0
+code	CloudPuffs	BBF1A0	BBF9E0
+code	CloudPuffs	BC2FE0	BC4D20
+code	CloudPuffs	BC4D20	BC6600
+code	CloudPuffs	BC7A50	BC7B70
+other	CloudPuffs	1C	BBD510	the sky (CloudManager; its own words: +18 list of clouds, +1C their count, +20 their room; BBD510 and BBD770 read in the machine code: this = the sky), not a kind
+other	CloudPuffs	20	BBD770	the sky (CloudManager; its own words: +18 list of clouds, +1C their count, +20 their room; BBD510 and BBD770 read in the machine code: this = the sky), not a kind
+other	CloudPuffs	24	BBD950	the sky (CloudManager; its own words: +18 list of clouds, +1C their count, +20 their room; BBD510 and BBD770 read in the machine code: this = the sky), not a kind
+other	CloudPuffs	1C	BBDA50	the sky (CloudManager; its own words: +18 list of clouds, +1C their count, +20 their room; BBD510 and BBD770 read in the machine code: this = the sky), not a kind
+other	CloudPuffs	20	BBDA50	the sky (CloudManager; its own words: +18 list of clouds, +1C their count, +20 their room; BBD510 and BBD770 read in the machine code: this = the sky), not a kind
+other	CloudPuffs	24	BBDA50	the sky (CloudManager; its own words: +18 list of clouds, +1C their count, +20 their room; BBD510 and BBD770 read in the machine code: this = the sky), not a kind
+other	CloudPuffs	20	BBDD30	the atmosphere (fld [ecx+20], a getter of the atmosphere object), not a kind
+other	CloudPuffs	1C	BBDFF0	the constructor of the atmosphere writes its own words
+other	CloudPuffs	20	BBDFF0	the constructor of the atmosphere writes its own words
+other	CloudPuffs	24	BBDFF0	the constructor of the atmosphere writes its own words
+other	CloudPuffs	24	BBF590	the sky box (this = the sky box, esi): its own word
+other	CloudPuffs	1C	BBF6D0	the sky box (this = the sky box): its own words
+other	CloudPuffs	20	BBF6D0	the sky box (this = the sky box): its own words
+other	CloudPuffs	24	BBF6D0	the sky box (this = the sky box): its own words
+other	CloudPuffs	1C	BBF8A0	the sky box constructor writes its own words
+other	CloudPuffs	20	BBF8A0	the sky box constructor writes its own words
+other	CloudPuffs	24	BBF8A0	the sky box constructor writes its own words
+other	CloudPuffs	1C	BC3730	PuffTransmittance: its only caller is BC3930 (call graph of the exe), whose row does this work in cloud_puffs.cpp; dead
+other	CloudPuffs	1C	BC4A60	the constructor of a kind writes 0 into the empty list (+1C, +20, +24) before the owner has anything; puffsOf takes the kind over at the first row that asks
+other	CloudPuffs	20	BC4A60	the constructor of a kind writes 0 into the empty list before the owner has anything
+other	CloudPuffs	24	BC4A60	the constructor of a kind writes 0 into the empty list before the owner has anything
+other	CloudPuffs	24	BC4FB0	the pool of render models (class table D648D8, +28 its blocks, +2C their count): its own word
+other	CloudPuffs	24	BC5B20	the pool of plane models: its own word (as BC4FB0)
+other	CloudPuffs	1C	BC6060	the constructor of a plane model (this = the model) writes its own words
+other	CloudPuffs	20	BC6060	the constructor of a plane model (this = the model) writes its own words
+other	CloudPuffs	24	BC6060	the constructor of a plane model (this = the model) writes its own words
+other	CloudPuffs	1C	BC6430	the constructor of a puff writes the size of the puff (+1C), not a kind
+other	CloudPuffs	1C	BC64C0	a puff: +1C is its size
+other	CloudPuffs	1C	BC7AB0	a puff: +1C is its size (GetSize)
+other	CloudPuffs	20	BC7AF0	a puff: +20 is its light (SetLight)
+other	CloudPuffs	20	BC7B40	a puff: +20 is its light (GetLight)

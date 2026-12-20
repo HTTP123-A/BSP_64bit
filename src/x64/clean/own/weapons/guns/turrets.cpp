@@ -112,7 +112,9 @@ bool reaches(Gun* gun, Entity* target, Vec3* direction, float* yaw, float* pitch
 // The angles from the muzzle to a place, in the axes of the gun itself
 void anglesTo(Gun* gun, const Vec3* place, float* pitch, float* yaw) {
     const Vec3 way = unitOf(*place - positionOf(gun->muzzleNode.get()));
-    const Angles a = anglesOf(unitOf(turned(way, inverseOf(gun))));
+    const Vec3 local = unitOf(turned(way, inverseOf(gun)));
+    Angles a = anglesOf(local);
+    if (local.y > 1.0f || local.y < -1.0f) a.yaw = 0.0f;                   // 9558EE: straight up or down (rounded past 1) has no heading
     *pitch = wrapped(a.pitch);
     *yaw = wrapped(-a.yaw);
 }

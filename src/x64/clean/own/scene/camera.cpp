@@ -135,8 +135,8 @@ Camera* constructCamera(Camera* self, const String* name) {
     struct Screen { u8 a[0xC]; s32 width, height; };                      // the viewport takes all of it
     s32 corner[2]{0, 0};
     call(::game::exe::fn::scene::viewportSetOrigin, viewport, {corner});
-    const auto* screen = callVirtual<const Screen*>(renderer(), kScreen);
-    s32 size[2]{screen->width, screen->height};
+    const s32 height = callVirtual<const Screen*>(renderer(), kScreen)->height, width = callVirtual<const Screen*>(renderer(), kScreen)->width;   // B71B46, B71B4D: asked twice
+    s32 size[2]{width, height};
     call(::game::exe::fn::render::viewportSize, viewport, {size});
     call(::game::exe::fn::scene::viewportSetNearest, viewport, {0.0f});
     call(::game::exe::fn::scene::viewportSetFarthest, viewport, {1.0f});

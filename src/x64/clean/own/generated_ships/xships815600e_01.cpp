@@ -1,5 +1,6 @@
 // xships815600e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships815600e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -729,25 +730,32 @@ void UnitInstance_ApplyCamo(UnitInstance* self, u32 arg1) {
     auto* child_538 = self->field_538.get();
     auto* child_710 = child_538->field_710.get();
     if (child_710 && child_538->field_714 - s32(addressOf(child_710)) >> 2 != 0 && u32(child_538->field_714 - s32(addressOf(child_710)) >> 2) > arg1) {
-        auto* object = child_538->field_710.get()[s32(arg1)].get();
+        checked::checkIndex<4>(advance(child_538, 0x70C), arg1);
+        auto* object = advance(child_710, s32(arg1 << 2))->get();
         if (object) {
             s32 value_4 = object->field_8.field_4;
             auto* object2 = &object->field_8;
+            checked::checkIteratorRange(value_4, object2->field_8);
             for (;;) {
                 const s32 value_8 = object2->field_8;
+                checked::checkIteratorRange(object2->field_4, value_8);
+                checked::checkIterator(addressOf(object2) == addressOf(object2));
                 if (value_4 == value_8) break;
                 const s32 value_42 = object2->field_4;
                 if (value_42 != 0 && object2->field_8 - value_42 >> 4 != 0) {
                     auto* object_19 = g_F8D394.get();
+                    checked::checkIterator(u32(value_4) < u32(object2->field_8));
                     auto* result = callVirtual<Object_20*>(object_19, 25, {value_4, 0});
                     auto* object_192 = g_F8D394.get();
+                    checked::checkIterator(u32(value_4) < u32(object2->field_8));
                     auto* result2 = callVirtual<Object_21*>(object_192, 25, {value_4 + 8, 0});
                     auto* visualClassField160 = exe::Entity_GetVisualClassField160(self);
                     exe::Model_SetTextureSlotAll_Provisional(visualClassField160->model_C, result, result2);
                     if (result2 && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(result2, 4)}) == 0) callVirtual(result2, 0);
                     if (result && call<s32>(imported(kImport_InterlockedDecrement), 0, {advance(result, 4)}) == 0) callVirtual(result, 0);
                 }
-                value_4 += 16;
+                checked::checkIterator(u32(value_4) < u32(object2->field_8));
+                value_4 = s32(u32(value_4) + 16);
             }
             if (object->field_18 != 0) {
                 auto* allocate2 = as<Object_23>(allocate(24u));

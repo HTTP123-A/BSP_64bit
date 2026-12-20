@@ -72,7 +72,8 @@ void changeParent(FlightController* f, Unit* to) {                           // 
     if (from == to) return;
     if (from) {
         const Turn turn = worldPose(from).turn();
-        f->velocity = turn.apply(f->velocity) + *callVirtual<const Vec3*>(from, 13, {&room});
+        f->velocity = turn.apply(f->velocity);                                  // stored (7D9D30) before the parent is asked for its velocity
+        f->velocity = f->velocity + *callVirtual<const Vec3*>(from, 13, {&room});
         f->spin = turn.apply(f->spin);
     }
     if (to) {
@@ -273,18 +274,18 @@ void pushNoseDown(FlightController* f, float strength, float seconds, float most
     call(::game::exe::fn::planes::pushAt, f, {&nose, &down, strength, seconds, most});
 }
 bool isSpinning(const Plane* p) { return p->spinsDown || p->spinsRight || p->spinsFlat; }
-float stallOf(const FlightController* f, float speedShare) {                 // 0 .. 1: how much the nose falls
-    const Plane* plane = f->plane.get();
-    float stall = between(::game::exe::var::planes::stallFrom, 1.0f, ::game::exe::var::planes::stallTo, 0.0f, speedShare), steep;
-    if (!plane->dead) steep = between(::game::exe::var::planes::steepTo, 1.0f, ::game::exe::var::planes::steepFrom, 0.0f, plane->pitch);
-    else if (isSpinning(plane)) {
-        stall = std::max(stall, interpolateClamped(0.0f, 0.0f, tuned(::game::exe::var::planes::wreckStallSecondsA), tuned(::game::exe::var::planes::wreckStallA), plane->deadSeconds));
-        steep = between(::game::exe::var::planes::wreckSteepFromA, 1.0f, ::game::exe::var::planes::wreckSteepToA, 0.0f, plane->pitch);
-    } else {
-        stall = std::max(stall, interpolateClamped(0.0f, 0.0f, tuned(::game::exe::var::planes::wreckStallSecondsB), tuned(::game::exe::var::planes::wreckStallB), plane->deadSeconds));
-        steep = between(::game::exe::var::planes::wreckSteepFromB, 1.0f, ::game::exe::var::planes::wreckSteepToB, 0.0f, plane->pitch);
-    }
-    return steep * stall * std::clamp(plane->stateSeconds - 1.0f, 0.0f, 1.0f);
+float stallOf(const Plane* plane, float speedShare) {
+    const float stall = between(::game::exe::var::planes::stallFrom, 1.0f, ::game::exe::var::planes::stallTo, 0.0f, speedShare);
+    if (!plane->dead) return stall;
+    const float wreck = isSpinning(plane)
+        ? interpolateClamped(0.0f, 0.0f, tuned(::game::exe::var::planes::wreckStallSecondsA), tuned(::game::exe::var::planes::wreckStallA), plane->deadSeconds)
+        : interpolateClamped(0.0f, 0.0f, tuned(::game::exe::var::planes::wreckStallSecondsB), tuned(::game::exe::var::planes::wreckStallB), plane->deadSeconds);
+    return stall > wreck ? stall : wreck;
+}
+float stallPitchFactor(const Plane* plane) {
+    if (!plane->dead) return between(::game::exe::var::planes::steepTo, 1.0f, ::game::exe::var::planes::steepFrom, 0.0f, plane->pitch);
+    if (isSpinning(plane)) return between(::game::exe::var::planes::wreckSteepFromA, 1.0f, ::game::exe::var::planes::wreckSteepToA, 0.0f, plane->pitch);
+    return between(::game::exe::var::planes::wreckSteepFromB, 1.0f, ::game::exe::var::planes::wreckSteepToB, 0.0f, plane->pitch);
 }
 void freeFlight(FlightController* f, float seconds) {
     const Plane* plane = f->plane.get();
@@ -294,9 +295,12 @@ void freeFlight(FlightController* f, float seconds) {
     call(::game::exe::fn::planes::coreLaw, f, {seconds, 0, 0, 0});
     const float share = callFloat(::game::exe::fn::planes::forwardSpeed, f) / f->cls->stallSpeed;
     if (share < tuned(::game::exe::var::planes::stallTo) || plane->dead) {
-        const float stall = stallOf(f, share);
-        if (stall > 0.0f) pushNoseDown(f, stall * f->cls->stallTurn, seconds, 1.5f);
-        if (plane->dead) f->spin += f->tumble * seconds;
+        const float stall = stallOf(plane, share);
+        if (stall > 0.0f) {
+            const float pitch = stallPitchFactor(plane) * stall * std::clamp(plane->stateSeconds - 1.0f, 0.0f, 1.0f);
+            if (pitch > 0.0f) pushNoseDown(f, pitch * f->cls->stallTurn, seconds, 1.5f);
+            if (plane->dead) f->spin += f->tumble * seconds;
+        }
     }
     if (f->fallsDown) {                                                      // the faster and the more level, the harder the nose goes down
         Vec3 over = velocityOf(plane);

@@ -1,5 +1,6 @@
 // xaia0dc10_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia0dc10_lc1g_calls.h"
 
 namespace game::xaia0dc10_lc1g {
@@ -88,13 +89,14 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                 auto* child_54 = local.field_54.get();
                                 auto* child_502 = local.field_50.get();
                                 Object_5* child_542{};
-                                if (child_502 <= child_54) {
+                                if (addressOf(child_502) <= addressOf(child_54)) {
                                     child_542 = child_54;
                                 }
                                 else {
+                                    checked::checkIterator(false);
                                     child_542 = local.field_54.get();
                                     child_502 = local.field_50.get();
-                                    if (child_502 > child_542) child_542 = local.field_54.get();
+                                    checked::checkIteratorRange(addressOf(child_502), addressOf(child_542));
                                 }
                                 if (child_502 != child_54) {
                                     const s32 value6 = s32(addressOf(child_542) - addressOf(child_54)) >> 2;
@@ -110,9 +112,10 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                     value_682 = value_68;
                                 }
                                 else {
+                                    checked::checkIterator(false);
                                     value_682 = local.field_68;
                                     value_64 = local.field_64;
-                                    if (value_64 > value_682) value_682 = local.field_68;
+                                    checked::checkIteratorRange(value_64, value_682);
                                 }
                                 if (value_64 != value_68) {
                                     const s32 value8 = s32(value_682 - value_68) >> 2;
@@ -151,10 +154,11 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                         local.field_24.address = addressOf(&child_24->field_4);
                                     }
                                     else {
+                                        checked::checkIteratorRange(addressOf(child_20), addressOf(child_24));
                                         exe::function_947940(&local.field_1C, &local.field_44, &local.field_1C, child_24, &local);
                                     }
                                     u32 value_642 = local.field_64;
-                                    if (value_642 == 0u || value11 >= u32(s32(local.field_68 - value_642) >> 2)) value_642 = local.field_64;
+                                    checked::checkIndex<4>(&local.field_60, value11);
                                     auto* child_30 = local.field_30.get();
                                     auto* child_34 = local.field_34.get();
                                     s32* p = pointer<s32>(value_642 + value11 * 4);
@@ -164,6 +168,7 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                         ++value11;
                                     }
                                     else {
+                                        checked::checkIteratorRange(addressOf(child_30), addressOf(child_34));
                                         exe::function_441F30(&local.field_2C, &local.field_3C, &local.field_2C, child_34, p);
                                         ++value11;
                                     }
@@ -286,11 +291,9 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                     auto* child_202 = local.field_20.get();
                                     if (!child_202 || addressOf(string8) >= u32(s32(local.field_24.address - addressOf(child_202)) >> 2)) break;
                                     auto* child_302 = local.field_30.get();
-                                    auto* child_2022 = child_202[s32(addressOf(string8))].get();
-                                    if (!child_302 || addressOf(string8) >= u32(s32(local.field_34.address - addressOf(child_302)) >> 2)) {
-                                        child_302 = local.field_30.get();
-                                    }
-                                    const s32 child_3022 = child_302[s32(addressOf(string8))];
+                                    auto* child_2022 = advance(child_202, s32(addressOf(string8) << 2))->get();
+                                    checked::checkIndex<4>(&local.field_2C, addressOf(string8));
+                                    const s32 child_3022 = *advance(child_302, s32(addressOf(string8) << 2));
                                     string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
                                     local.field_4.construct(pointer<char>(kText_cost));
                                     local.field_C.construct(pointer<char>(kText_x));
@@ -373,20 +376,20 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                 for (;;) {
                                     auto* child_204 = local.field_20.get();
                                     if (!child_204 || value20 >= u32(s32(local.field_24.address - addressOf(child_204)) >> 2)) break;
-                                    local.field_4.length = bitsOf(exe::Ai_ClassWeightForClassId(callVirtual<Ai*>(child_204[s32(value20)].get(), 7)));
+                                    local.field_4.length = bitsOf(exe::Ai_ClassWeightForClassId(callVirtual<Ai*>(advance(child_204, s32(value20 << 2))->get(), 7)));
                                     auto* child_303 = local.field_30.get();
-                                    if (!child_303 || value20 >= u32(s32(local.field_34.address - addressOf(child_303)) >> 2)) child_303 = local.field_30.get();
+                                    checked::checkIndex<4>(&local.field_2C, value20);
                                     auto* child_205 = local.field_20.get();
-                                    auto* p2 = child_303 + s32(value20);
-                                    if (!child_205 || value20 >= u32(s32(local.field_24.address - addressOf(child_205)) >> 2)) child_205 = local.field_20.get();
-                                    auto* child_2052 = child_205[s32(value20)].get();
+                                    auto* p2 = advance(child_303, s32(value20 << 2));
+                                    checked::checkIndex<4>(&local.field_1C, value20);
+                                    auto* child_2052 = advance(child_205, s32(value20 << 2))->get();
                                     const s32 p22 = *p2;
                                     auto* activeModeTuning = exe::Ai_ActiveModeTuning();
                                     const s32 value_54 = activeModeTuning->field_54;
                                     auto* activeModeTuning2 = exe::Ai_ActiveModeTuning();
                                     local.field_F8 = exe::Random_UniformFloatRange(1, activeModeTuning2->field_50, value_54);
                                     s32 value_C8 = local.field_C8;
-                                    if (value_C8 == 0 || value20 >= u32(local.field_CC - value_C8 >> 5)) value_C8 = local.field_C8;
+                                    checked::checkIndexShift<5>(&local.field_C4, value20);
                                     Object_11* object2 = pointer<Object_11>(value_C8 + value21);
                                     object2->field_0.address = addressOf(child_2052);
                                     object2->field_4 = 0.0f;
@@ -422,24 +425,16 @@ AiDebug* AiDebug_EvaluateAttackerQuery(AiDebug* self, String* string) {
                                 at<s32>(&string3, 8) = 0;
                                 u32 value_04 = 0u;
                                 s32 value_84{};
-                                s32 value_88{};
                                 s32 value_842{};
                                 for (;;) {
                                     value_84 = local.field_84;
                                     local.field_0 = value_04;
                                     if (value_84 == 0 || value_04 >= u32(local.field_88 - value_84 >> 5)) break;
                                     string2.construct(pointer<char>(game::exe::var::rdata::rdata_CE4390));
-                                    do {
-                                        value_842 = local.field_84;
-                                        if (value_842 != 0) {
-                                            value_88 = local.field_88;
-                                            if (value_04 < u32(value_88 - value_842 >> 5)) break;
-                                        }
-                                        value_88 = local.field_88;
-                                        value_842 = local.field_84;
-                                    } while (false);
+                                    checked::checkIndexShift<5>(&local.field_80, value_04);
+                                    value_842 = local.field_84;
                                     Object_12* object3 = pointer<Object_12>(value_842 + at<s32>(&string3, 8));
-                                    if (value_842 == 0 || value_04 >= u32(value_88 - value_842 >> 5)) value_842 = local.field_84;
+                                    checked::checkIndexShift<5>(&local.field_80, value_04);
                                     auto* concat7 = exe::NativeString_Concat(exe::AiDebug_DescribeClass(&local.field_3C, at<s32>(pointer<u8>(at<s32>(&string3, 8)), value_842), 0, object3->field_10), &local.field_44, &string2);
                                     const s32 length14 = concat7->length;
                                     if (length14 != 0) {

@@ -136,14 +136,17 @@ template <u32 BYTES> ListNode* makeListEnd(ListObject*) {
     return node;
 }
 inline void destroyList(ListObject* list) {                               // elements without a destructor
-    for (ListNode* node = list->end->next.get(); node != list->end.get();) {
+    ListNode* node = list->end->next.get();
+    list->end->next = list->end;
+    list->end->previous = list->end;
+    list->count = 0;
+    while (node != list->end.get()) {
         ListNode* next = node->next.get();
         release(node);
         node = next;
     }
     release(list->end.get());
     list->end.address = 0;
-    list->count = 0;
 }
 template <u32 MAKE_NODE, u32 GROW> void insertRange(ListObject* list, ListObject*, ListNode* before, ListObject*, ListNode* from, ListObject*, ListNode* to, u32) {                          // the last argument is of no use
     for (; from != to; from = from->next.get()) {
@@ -173,7 +176,7 @@ inline void appendWord(Words* words, const u32* value) {
 }
 template <u32 RESERVE> void resizeWords(Words* words, s32 count) {
     if (count > words->capacity) call(RESERVE, words, {count});
-    for (s32 i = words->count; i < count; ++i) words->items[i] = 0;
+    for (s32 i = words->count; i < count; ++i) if (u32* slot = words->place(i)) *slot = 0;
     words->count = count;
 }
 template <u32 RESERVE, int LEAST> void appendReserved(Words* words, const u32* value) {

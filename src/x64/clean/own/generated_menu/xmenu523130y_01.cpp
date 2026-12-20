@@ -1,5 +1,6 @@
 // xmenu523130y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu523130y_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -114,7 +115,7 @@ void HudUnitPickScreen_CycleTarget(HudUnitPickScreen* self) {
                     }
                     const s32 value3 = u32(self->field_D4 + 1) % value4;
                     self->field_D4 = value3;
-                    auto* child_43 = self->field_C4.field_4.get();
+                    checked::checkIndex<24>(&self->field_C4, value3);
                     object = pointer<Object_11>(at<s32>(self->field_C4.field_4, value3 * 24 + 20));
                     if (object) {
                         do {
@@ -159,7 +160,9 @@ void HudUnitPickScreen_CycleTarget(HudUnitPickScreen* self) {
             auto* object3 = &self->field_C4;
             self->field_C0.address = 0;
             const s32 value_8 = object3->field_8;
+            checked::checkIteratorRange(at<u32>(object3, 4), value_8);
             auto* child_44 = object3->field_4.get();
+            checked::checkIteratorRange(addressOf(child_44), at<u32>(object3, 8));
             exe::function_524DC0(object3, local, object3, child_44, object3, value_8);
             self->field_D4 = -1;
         }
@@ -170,8 +173,8 @@ void HudUnitPickScreen_CycleTarget(HudUnitPickScreen* self) {
         if (child_45) {
             const s32 value7 = (self->field_C4.field_8 - s32(addressOf(child_45))) / 24;
             if (value7 != 0) {
-                auto* child_46 = self->field_C4.field_4.get();
                 const s32 value_D4 = self->field_D4;
+                checked::checkIndex<24>(&self->field_C4, value_D4);
                 result3 = callVirtual<s32>(pointer<void>(at<s32>(self->field_C4.field_4, value_D4 * 24 + 20)), 4);
                 break;
             }

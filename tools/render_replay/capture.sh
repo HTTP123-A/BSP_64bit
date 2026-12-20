@@ -8,8 +8,8 @@
 # One Lenovo user at a time: the common Lenovo lock (lenovo_lock.sh) is held around all flights of this script.
 TR=${TR:?train}; SCENES=${SCENES:-iowa dd}; SHOTCLK=${SHOTCLK:-2}
 . C:/BSP/g2d_wt/tools/lenovo/lenovo_lock.sh; lenovo_hold "wake-render_replay:${TR:-?}"   # 17/12 lane B: the ONE Lenovo lock (C:/BSP/g2d_wt/tools/lenovo/lenovo_lock.py); exit 3 if busy after 1 h
-AT="C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain"; MF="C:/BSP/Battlestation Pacifics/MOD/tools/model_fix"
-Q="C:/BSP/Battlestation Pacifics/MOD/agents/sub/LENOVO_QUEUE.txt"; OUT=D:/render_replay_cap
+AT="${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/autotrain"; MF="C:/BSP/Battlestation Pacifics/MOD/tools/model_fix"
+Q="${BSP_OPS_ROOT:-$([ -d C:/BSP/ops/agents ] && echo C:/BSP/ops || echo 'C:/BSP/Battlestation Pacifics/MOD')}/agents/sub/LENOVO_QUEUE.txt"; OUT=D:/render_replay_cap
 # the game runs in BSP64\bin (paths of [d3d9] are relative to it): absolute paths into the flight's out folder, which tour.py fetches
 FAR=${FAR:-D:/BSP_test/autotrain/pkg/out}
 cd "$AT"

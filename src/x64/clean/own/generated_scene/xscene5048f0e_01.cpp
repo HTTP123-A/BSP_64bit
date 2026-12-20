@@ -1,5 +1,6 @@
 // xscene5048f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene5048f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -145,6 +146,7 @@ s32 Profile_GetNamedCounter(Profile* self, s32 arg1) {
     void* p = &self->field_A0;
     u32 local[2]{};
     auto* result = exe::function_4C8B80(p, local, arg1);
+    ::game::checked::checkIteratorOwner(at<u32>(result, 0), addressOf(p));
     if (result->field_4 == value_A4) return 0;
     auto* index = exe::STL_CaseInsensitiveStringIntMap_Index(p, arg1);
     return *index;

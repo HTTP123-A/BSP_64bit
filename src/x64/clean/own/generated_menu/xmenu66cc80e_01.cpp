@@ -1,5 +1,6 @@
 // xmenu66cc80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu66cc80e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -404,6 +405,7 @@ void HudUnitOrder_UpdateDirectTurnControls(HudUnitOrder* self, s32 arg1) {
     if (child_70) {
         Singleton* singleton = pointer<Singleton>(object_58->field_74 - s32(addressOf(child_70)) >> 2);
         if (singleton) {
+            checked::checkIndex<4>(advance(object_58, 0x6C), 0);
             auto* object = (*object_58->field_70.get()).get();
             if (object) {
                 if (object->field_53 != 0 && object->field_153 == 0) {

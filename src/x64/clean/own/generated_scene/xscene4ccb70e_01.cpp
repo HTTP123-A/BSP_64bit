@@ -1,5 +1,6 @@
 // xscene4ccb70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4ccb70e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -304,8 +305,8 @@ void Game_ReceiveContactWorldPoints(Game* self, s32 arg1, s32 arg2) {
     s32 value = 0;
     s32 value2 = 0;
     while (value < arg2) {
-        const u32 value_4 = object->field_4;
-        Vec3* p = pointer<Vec3>(s32(object->field_4) + value2);
+        ::game::checked::checkIndex<12>(object, value);
+        Vec3* p = pointer<Vec3>(u32(object->field_4) + u32(value2));
         p->x = at<float>(object2, -8);
         ++value;
         value2 += 12;

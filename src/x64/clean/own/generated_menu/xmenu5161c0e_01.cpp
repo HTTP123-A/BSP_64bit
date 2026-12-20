@@ -1,5 +1,6 @@
 // xmenu5161c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5161c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -8,8 +9,8 @@ namespace game::xmenu5161c0e {
 namespace {
 // 5161C0
 void TacticalLibraryScreen_ApplyNoseArt(TacticalLibraryScreen* self, s32 extra) {
-    auto* child_448 = self->field_448.get();
     const s32 value_434 = self->field_434;
+    checked::checkIndex<108>(advance(self, 0x444), value_434);
     const s32 value = at<s32>(self->field_448, value_434 * 108 + 72);
     auto* result = callVirtual<Object_6*>(exe::function_A9CA00(g_E198AC->field_70->field_B8), 10);
     s32 value_4 = result->field_4;
@@ -812,6 +813,7 @@ void BriefingScreen_CountPages(BriefingScreen* self) {
     for (;;) {
         auto* historyPage2 = self->historyPage.get();
         if (!historyPage2 || value3 >= u32(self->field_118 - s32(addressOf(historyPage2)) >> 2)) return;
+        checked::checkIndex<4>(advance(self, 0x110), value3);
         auto* historyPage3 = self->historyPage.get();
         callVirtual(historyPage3[s32(value3)].get(), 13, {(addressOf(historyPage3) & 0xFFFFFF00u) | (value3 == self->currentPage)});
         ++value3;

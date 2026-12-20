@@ -103,6 +103,7 @@ float lumW(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }
 #include "wake_s2.hlsli"
 Texture2D tWakeFoam : register(t14);   // CS_WakeFoam: r thick, g thin, b slick (camera-centred, wkMap)
 SamplerState sWake : register(s13);    // linear clamp
+#include "wake_buf.hlsli"              // wakebuf (19/12, the only wake path): cbWakeBuf b4, tWakeBuf t16, wbSample
 #endif
 
 struct PSOUT { float4 oC0 : SV_Target0; };
@@ -217,40 +218,21 @@ PSOUT PS_OceanV5(DX9V IN) {
         float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
         [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
-            float3 hs = 0.0; float wkNear = 0.0, wkNearDir = 0.0, wkNearBest = 0.0, hbMax = 0.2; float3 wkArmF = 0.0;
             float2 fuv = (xz - wkMap.xy) * wkMap.w;
             // v8: past the foam history (1.5 km square round the camera) the stern wash comes from wkFarWash, blended over the last 150 m
             float wkCov = wkMap.w > 0.0 ? saturate(min(min(fuv.x, 1.0 - fuv.x), min(fuv.y, 1.0 - fuv.y)) / (150.0 * wkMap.w)) : 0.0;
-            float2 fw = 0.0; float fwBest = 0.0, fwDir = 0.0; float3 wkU = 0.0;   // v11: wkU = flow of the water (m/s) of the strongest wash here, weight
+            // v11: wkU = flow of the water (m/s) of the strongest wash here
+            WkSum ws = wkSumZero();
             [branch] if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {
                 wkIn = 1.0;
-                // 18/12: foam fixed to the hull (bow roll, stem, hull line, quarter) and the Kelvin arms (cusp foam line + short ripples).
-                // v9: one walk of the ship's path per ship and pixel (wkTrailA) serves the height, the arms and the far wash
-                [loop] for (int wi = 0; wi < (int)wkHead.x; wi++) {
-                    float2 q0 = xz - wkE[wi].xy;
-                    [branch] if (dot(q0, q0) < wkE[wi].z) {
-                        float tx, ty, tage; float2 tgx, tgy, ttg; wkTrailA(wi, xz, tx, ty, tgx, tgy, tage, ttg);
-                        hs += wkShipT(wi, xz, wkAa, tx, ty, tgx, tgy);
-                        float nf = wkNearFoam(wi, xz);
-                        float4 am = wkArmT(wi, xz, wkAa, tx, ty, tgx, tgy);
-                        wkNear = max(wkNear, nf);
-                        wkArmF = float3(max(wkArmF.x, am.x), wkArmF.yz + am.yz);
-                        hbMax = max(hbMax, wkC[wi].z);
-                        // v7: the flow angle of the ship whose own foam is here; v9: on the arms that of the path there (not the heading now)
-                        float own = max(nf, am.x);
-                        if (own > wkNearBest) { wkNearBest = own; wkNearDir = frac(atan2(nf >= am.x ? wkA[wi].w : ttg.y, nf >= am.x ? wkA[wi].z : ttg.x) / WK_PI + 1.0); }
-                        float3 uf = wkFlow(wi, tx, ty, tage, ttg); if (uf.z > wkU.z) wkU = uf;
-                        [branch] if (wkCov < 1.0) {
-                            float2 o = wkFarWashT(wi, tx, ty, tage); fw = max(fw, o);
-                            if (o.x > fwBest) { fwBest = o.x; fwDir = frac(atan2(ttg.y, ttg.x) / WK_PI + 1.0); }
-                        }
-                    }
-                }
-                hs.x = clamp(hs.x, -1.5, 4.5);   // as wkStruct: no wave climbs over a deck
-                float3 ru = wkRuffle(xz, length(hs.yz), wkAa); hs.yz += ru.yz; wkArmF.x = max(wkArmF.x, ru.x);   // v11 chop where the wake is steep
+                // wakebuf (19/12, the only path since the per-ship loop was removed): the ships' height / arms / near foam / flow / far wash from the world-space wake
+                // buffer (CS_WakeBuf, once per texel and frame): one read per pixel, no loop over the ships (tools/checks/ocean_ps_check.py)
+                ws = wbSample(xz, wkAa);
+                float3 ru = wkRuffle(xz, length(ws.hs.yz), wkAa); ws.hs.yz += ru.yz; ws.armF.x = max(ws.armF.x, ru.x);   // v11 chop where the wake is steep
             }
-            float aChurn = 0.0; [loop] for (int wj = 0; wj < (int)wkHead.x; wj++) aChurn += wkD[wj].w;   // v7: mean, not ship 0's (pops when the order swaps)
-            aChurn /= max(wkHead.x, 1.0);
+            float3 hs = ws.hs; float wkNear = ws.nearF, wkNearDir = ws.nearDir, hbMax = ws.hbMax; float3 wkArmF = ws.armF;
+            float2 fw = ws.fw; float fwBest = ws.fw.x, fwDir = ws.fwDir; float3 wkU = float3(ws.U, 0.0);
+            float aChurn = wbHead.z;   // the host's mean of wkD.w over the ships
             float4 fh = 0.0, fa = 0.0;
             float fpx = wkAa / 0.6;
             [branch] if (all(fuv > 0.0) && all(fuv < 1.0)) {

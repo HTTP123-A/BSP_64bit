@@ -29,9 +29,12 @@ void VFS_LeaveFileBlock(VFS* self, Object_5* object) {
     auto* child_4 = self->field_7C.field_4.get();
     auto* child_42 = child_4->field_4.get();
     auto* object2 = &self->field_7C;
+    if (addressOf(child_42) == addressOf(child_4)) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(child_42) == addressOf(object2->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
     self->field_79 = child_42->field_8;
     auto* child_43 = object2->field_4.get();
     auto* child_44 = child_43->field_4.get();
+    if (addressOf(child_44) == addressOf(child_43)) call(::game::exe::fn::crt::invalidParameter, 0);
     u32 local[2]{};
     exe::STL_list_EraseNode(object2, local, object2, child_44);
 }

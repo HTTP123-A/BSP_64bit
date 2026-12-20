@@ -1,5 +1,6 @@
 // xmenuac0280e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuac0280e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -97,7 +98,9 @@ FontRegistry* FontRegistry_FindByName(FontRegistry* self, Object_14* name) {
     auto* child_0 = self->field_4.field_4->field_0.get();
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return nullptr;
+        checked::checkIterator(child_0 != object->field_4.get());
         auto* fontRegistry_8 = child_0->fontRegistry_8.get();
         const s32 value_0 = name->field_0;
         const s32 value_8 = fontRegistry_8->field_4.field_8;
@@ -113,8 +116,12 @@ FontRegistry* FontRegistry_FindByName(FontRegistry* self, Object_14* name) {
             else {
                 stricmp = exe::stricmp(name->field_4, object2->field_4);
             }
-            if (stricmp == 0) return child_0->fontRegistry_8.get();
+            if (stricmp == 0) {
+                checked::checkIterator(child_0 != object->field_4.get());
+                return child_0->fontRegistry_8.get();
+            }
         }
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }
@@ -125,8 +132,11 @@ void FontRegistry_ReloadPaths(FontRegistry* self, s32 arg1, s32 arg2) {
     auto* object = &self->field_4;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return;
+        checked::checkIterator(child_0 != object->field_4.get());
         exe::FontRegistry_ReplacePath(child_0->fontRegistry_8, arg1, arg2);
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }
@@ -147,12 +157,15 @@ void FontRegistry_Destroy(FontRegistry* self) {
     auto* object = &self->field_4;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIterator(child_0 != object->field_4.get());
         auto* fontRegistry_8 = child_0->fontRegistry_8.get();
         if (fontRegistry_8) {
             exe::Font_Destroy(fontRegistry_8);
             exe::free(fontRegistry_8);
         }
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
     auto* child_42 = object->field_4.get();

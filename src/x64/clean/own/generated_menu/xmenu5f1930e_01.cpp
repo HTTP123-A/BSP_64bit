@@ -1,5 +1,6 @@
 // xmenu5f1930e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5f1930e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -203,6 +204,9 @@ void OptionsScreen_BuildSettingsPage(OptionsScreen* self, s32 extra, FrontEndFra
         callVirtual(self->guiWidget_258.get(), 13 /* SetVisible */, {g_E188A8->field_61F});
         auto* list2 = self->list.get();
         auto* secondPair = list2->secondPair.get();
+        checked::checkIteratorOwner(at<u32>(list2, 264), addressOf(advance(list2, 252)));
+        if (list2->field_10C.get() != secondPair)
+            checked::checkIteratorNode(at<u32>(list2, 264), list2->field_10C.address);
         const s32 value2 = list2->field_10C.get() == secondPair ? 0 : list2->field_10C->field_8;
         callVirtual(object, 2, {value2, self->list});
     }

@@ -1,5 +1,6 @@
 // xmenu5c0f20f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5c0f20f_calls.h"
 
 namespace game::xmenu5c0f20f {
@@ -293,9 +294,11 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
     Vec3* result3{};
     for (;;) {
         const s32 value_FC = self->field_FC;
+        checked::checkIteratorOwner(addressOf(child_28), addressOf(&self->markers));
         if (value_2C == value_FC) break;
         bool leave = false;
         do {
+            checked::checkIteratorNode(addressOf(child_28), value_2C);
             value_C2 = pointer<Object_23>(value_2C)->field_C;
             if (pointer<EntityPose>(value_C2)->field_5C != 0 && pointer<EntityPose>(value_C2)->field_5D == 0 && pointer<EntityPose>(value_C2)->field_60 == 0 && pointer<EntityPose>(value_C2)->field_5E == 0 && local.field_24 != value_C2) {
                 value7 = s32(bitsOf(local.field_0)) * 52;
@@ -318,6 +321,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
                         local.field_10 = x_A0 * x_A0 + x_A4 * x_A4 + x_A8 * x_A8;
                         if (local.field_10 > local2.field_30) break;
                     }
+                    checked::checkIterator(u32(value_2C) != at<u32>(child_28, 4));
                     x_10 = pointer<Object_23>(value_2C)->field_10;
                     callVirtual(pointer<void>(pointer<Object_24>(bitsOf(x_10))->field_4), 49, {&local2.field_10});
                     x_38 = local2.field_38;
@@ -430,6 +434,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
             }
         } while (false);
         if (leave) continue;
+        checked::checkIterator(u32(value_2C) != at<u32>(child_28, 4));
         const float x_104 = pointer<Object_23>(value_2C)->field_10;
         if (bitsOf(x_104) != 0u) callVirtual(pointer<void>(bitsOf(x_104)), 0, {1});
         exe::function_5BCF70(&local2.field_28);
@@ -487,16 +492,21 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
         local2.field_4 = value_05;
         const s32 result6 = exe::function_8DA180(value13);
         const s32 value_45 = pointer<Object_27>(result6)->field_4;
+        checked::checkIterator(result4 == result6);
         if (value_05 == value_45) break;
+        checked::checkIterator(u32(value_05) != at<u32>(pointer<u8>(result4), 4));
         s32 value_8 = pointer<Object_23>(value_05)->field_8;
         local.field_24 = value_8;
         if (exe::Objective_IsShownInHud(value_8) && exe::Objective_IsActive(value_8)) {
             s32 value_06 = at<s32>(pointer<u8>(pointer<EntityPose>(value_8)->field_20.field_4), 0);
             local2.field_2C = value_06;
+            const u32 entryOwner = u32(value_8) + 32;
             for (;;) {
                 object2 = pointer<Object_16>(value_8 + 32);
                 value_44 = object2->field_4;
+                checked::checkIteratorOwner(entryOwner, addressOf(object2));
                 if (value_06 == value_44) break;
+                checked::checkIteratorNode(entryOwner, value_06);
                 value10 = at<s32>(pointer<u8>(local2.field_2C), 8);
                 if (exe::ObjectiveEntry_IsRevealedToLocalSide_Provisional(value10)) {
                     table = pointer<EntityPose>(value10)->table;
@@ -608,6 +618,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
                     }
                 }
                 value_2C2 = local2.field_2C;
+                checked::checkIterator(u32(value_2C2) != at<u32>(pointer<u8>(entryOwner), 4));
                 value_06 = pointer<Object_23>(value_2C2)->field_0;
                 value_8 = local.field_24;
                 local2.field_2C = value_06;
@@ -615,6 +626,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
         }
         const s32 value_43 = local2.field_4;
         result4 = bitsOf(local.field_10);
+        checked::checkIterator(u32(value_43) != at<u32>(pointer<u8>(result4), 4));
         value_05 = pointer<Object_23>(value_43)->field_0;
     }
     exe::MapPingList_PruneExpired(g_E188A8->mapPingList_21C8);
@@ -678,6 +690,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
         auto* object3 = &self->pools;
         s32 construct2{};
         if (child_4 && u32(lastUsed) < u32(s32(object3->field_8.address - addressOf(child_4)) >> 2)) {
+            checked::checkIndex<4>(object3, lastUsed);
             construct2 = object3->field_4.get()[lastUsed];
         }
         else {
@@ -699,6 +712,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
             }
             else {
                 auto* child_82 = object3->field_8.get();
+                checked::checkIteratorRange(addressOf(child_42), addressOf(child_82));
                 exe::function_5C0450(object3, &local2.field_10, object3, child_82, &local2.field_28);
             }
         }
@@ -717,17 +731,21 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
         else {
             value_46 = local2.field_4;
             value_244 = local.field_24;
+            checked::checkIterator(u32(value_46) != at<u32>(pointer<u8>(value_244), 4));
             if (pointer<Object_23>(value_46)->field_C == 1) {
                 callVirtual(pointer<HudMinimapIconEntry>(construct2)->entity.get(), 34, {2, 0, 1.0f});
             }
+            checked::checkIterator(u32(value_46) != at<u32>(pointer<u8>(value_244), 4));
             auto* entity2 = pointer<HudMinimapIconEntry>(construct2)->entity.get();
             const s32 value15 = pointer<Object_23>(value_46)->field_C != 2 ? 0 : 3;
             callVirtual(entity2, 34, {value15, 0, 1.0f});
         }
         const s32 value_47 = pointer<EntityPose>(value_244)->field_4;
         local2.field_24 = bitsOf(1.0f);
-        float x_24 = value_46 != value_47 ? 1.0f : floatOf(local2.field_24);
+        checked::checkIterator(value_46 != value_47);
+        float x_24 = 1.0f;
         if (pointer<Object_23>(value_46)->field_18 + 2.0f > g_F876A4) {
+            checked::checkIterator(u32(value_46) != at<u32>(pointer<u8>(value_244), 4));
             local2.field_24 = bitsOf((pointer<Object_23>(value_46)->field_18 - g_F876A4) * 0.5f);
             x_24 = floatOf(local2.field_24);
         }
@@ -741,6 +759,7 @@ GlobalConfig* HudMinimapScreen_Update(HudMinimapScreen* self, float x1) {
         local2.field_5C = 1.0f;
         local2.field_60 = x_24;
         callVirtual(entity3, 20 /* SetColor */, {&local2.field_54});
+        checked::checkIterator(u32(value_46) != at<u32>(pointer<u8>(value_244), 4));
         value_07 = pointer<Object_23>(value_46)->field_0;
         value_243 = local.field_24;
         local2.field_4 = value_07;

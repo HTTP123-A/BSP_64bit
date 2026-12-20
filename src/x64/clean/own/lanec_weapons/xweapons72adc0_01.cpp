@@ -1,5 +1,6 @@
 // xweapons72adc0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xweapons72adc0_calls.h"
 
 namespace game::xweapons72adc0 {
@@ -24,11 +25,11 @@ void Gun_DebugDumpFields(Gun* self, Object_2* object) {
         const u32 value4 = (self->barrelsEnd - s32(addressOf(barrelsBegin))) / 20;
         if (value2 >= value4) break;
         callVirtual(object, 1, {1, value2});
-        auto* barrelsBegin2 = self->barrelsBegin.get();
+        checked::checkIndex<20>(advance(self, 0x3D0), value2);
         callVirtual(object, 3, {0, kText_dist, 2, at<s32>(self->barrelsBegin, value3 + 4)});
-        auto* barrelsBegin3 = self->barrelsBegin.get();
+        checked::checkIndex<20>(advance(self, 0x3D0), value2);
         callVirtual(object, 3, {0, kText_speed, 2, at<s32>(self->barrelsBegin, value3 + 8)});
-        auto* barrelsBegin4 = self->barrelsBegin.get();
+        checked::checkIndex<20>(advance(self, 0x3D0), value2);
         callVirtual(object, 3, {0, kText_DT, 2, at<s32>(self->barrelsBegin, value3 + 12)});
         callVirtual(object, 2);
         ++value2;
@@ -208,10 +209,11 @@ void GunClass_LoadFireNodeMuzzleOffsets(GunDescriptor* self) {
         const u32 value_8 = local2->field_44.field_8;
         auto* msvc = &self->field_98;
         auto* object = &local2->field_44;
+        checked::checkIteratorRange(object->field_4.address, value_8);
         auto* child_4 = object->field_4.get();
         const u32 value_82 = object->field_8;
         (*local).address = addressOf(child_4);
-        if (addressOf(child_4) > value_82) child_4 = (*local).get();
+        checked::checkIteratorRange(addressOf(child_4), value_82);
         exe::GunClass_CopyMuzzleOffsets(local, object, child_4, object, value_8, 0, msvc);
         return;
     }
@@ -221,12 +223,8 @@ void GunClass_LoadFireNodeMuzzleOffsets(GunDescriptor* self) {
         auto* child_42 = namedPointGroup->field_44.field_4.get();
         const u32 value_83 = namedPointGroup->field_44.field_8;
         (*local).address = addressOf(child_42);
-        bool yes = addressOf(child_42) < value_83;
-        if (addressOf(child_42) > value_83) {
-            child_42 = (*local).get();
-            yes = addressOf(child_42) < namedPointGroup->field_44.field_8;
-        }
-        if (!yes) child_42 = (*local).get();
+        checked::checkIteratorRange(addressOf(child_42), value_83);
+        checked::checkIterator(addressOf(child_42) < namedPointGroup->field_44.field_8);
         exe::MSVC_Vector12_PushBack(&self->field_98, child_42);
         ++value;
         characterString3.field_18 = 15u;
@@ -291,6 +289,8 @@ s32 MissionNarrative_Read(MissionNarrative* self, Object_19* object) {
         exe::NarrativeEntry_Destruct(&narrativeEntry);
         auto* child_42 = object2->field_4.get();
         auto* child_43 = child_42->field_4.get();
+        checked::checkIterator(addressOf(child_43) != addressOf(child_42));
+        checked::checkIterator(addressOf(child_43) != object2->field_4.address);
         auto* local23 = local2.get();
         callVirtual(local22, 1, {1, local23});
         callVirtual(local22, 4, {0, kText_text, 0, &child_43->field_C});

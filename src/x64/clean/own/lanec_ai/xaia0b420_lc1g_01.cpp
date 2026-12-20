@@ -1,5 +1,6 @@
 // xaia0b420_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia0b420_lc1g_calls.h"
 
 namespace game::xaia0b420_lc1g {
@@ -169,6 +170,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                                     local2.field_24.address = addressOf(isTable2);
                                 }
                                 else {
+                                    checked::checkIteratorRange(addressOf(child_20), addressOf(child_24));
                                     isTable2 = exe::function_441F30(&local2.field_1C, &local2.field_30, &local2.field_1C, child_24, &local);
                                 }
                             }
@@ -246,6 +248,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                                     local2.field_8.address = addressOf(isTable3);
                                 }
                                 else {
+                                    checked::checkIteratorRange(addressOf(child_42), addressOf(child_8));
                                     isTable3 = exe::function_441F30(&local2, &local2.field_30, &local2, child_8, &local);
                                 }
                             }
@@ -268,6 +271,7 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                 length2 = value7;
             }
             else {
+                checked::checkIteratorRange(addressOf(child_43), addressOf(child_82));
                 exe::function_441F30(&local2, &local2.field_30, &local2, child_82, &local.field_4);
                 length2 = value7;
             }
@@ -283,17 +287,14 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
         s32 value_103{};
         char* characters{};
         s32 value14{};
-        s32 value15{};
         s32 value16{};
         s32 length3{};
         Object_14* child_48{};
         s32 value_5C{};
         float x_64{};
         char* characters2{};
-        s32 value17{};
         s32 value18{};
         AiDebug* aiDebug_3C{};
-        u32 value19{};
         AiDebug* orCreate{};
         char* singleton5{};
         float x_50{};
@@ -306,7 +307,6 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
         bool leave4{};
         char* singleton6{};
         char* characters4{};
-        u32 value22{};
         s32 length4{};
         char* singleton7{};
         Object_6* object2{};
@@ -400,8 +400,11 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                         local5.field_34 = 0;
                         exe::function_A07B60(&local.field_8, &local5);
                         value_104 = local.field_10;
+                        checked::checkIteratorRange(local.field_C, value_104);
                         local2.field_4C = value_104;
                         object3 = pointer<Object_15>(value_104 - 120);
+                        checked::checkIteratorPoint(&local.field_8, addressOf(object3));
+                        checked::checkIterator(addressOf(object3) < u32(value_104));
                         value_5C = orCreate->field_5C;
                         if (value_5C == 0) value_5C = game::exe::var::data::data_F8A728;
                         exe::strncpy(object3, value_5C, 40);
@@ -415,7 +418,9 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                         object3->field_64 = classWeightForClassId * object3->field_50;
                     }
                     value_105 = local.field_10;
+                    checked::checkIteratorRange(local.field_C, value_105);
                     value_C2 = local.field_C;
+                    checked::checkIteratorRange(value_C2, local.field_10);
                     value14 = value_105 - value_C2;
                     value18 = value14 / 120;
                     exe::function_A04B40(value_C2, value_105, value18);
@@ -435,28 +440,13 @@ s32 AiDebug_WriteVsTableFrom(AiDebug* self) {
                         local2.field_10.address = 0;
                         characters5 = string.characters.get();
                         do {
-                            do {
-                                if (value_C != 0) {
-                                    value17 = value_103 - value_C;
-                                    value22 = value17 / 120;
-                                    if (u32(local2.field_18) < value22) break;
-                                }
-                                value_103 = local.field_10;
-                                value_C = local.field_C;
-                            } while (false);
+                            checked::checkIndex<120>(&local.field_8, local2.field_18);
                             child_10 = local2.field_10.get();
                             x = at<float>(child_10, value_C + 80);
-                            local2.field_48.address = addressOf(&child_10->items_0[value_C]);
+                            local2.field_48.address = addressOf(advance(child_10, value_C));
                             if (x > 0.001f) {
-                                do {
-                                    if (value_C != 0) {
-                                        value15 = value_103 - value_C;
-                                        value19 = value15 / 120;
-                                        if (u32(local2.field_18) < value19) break;
-                                    }
-                                    value_C = local.field_C;
-                                } while (false);
-                                exe::sprintf(as<Object_6>(local2.items_78), kText_s, &local2.field_10->items_0[value_C]);
+                                checked::checkIndex<120>(&local.field_8, local2.field_18);
+                                exe::sprintf(as<Object_6>(local2.items_78), kText_s, advance(local2.field_10.get(), value_C));
                                 local2.field_A0 = 0;
                                 object = as<Object_6>(local2.items_78);
                                 do {

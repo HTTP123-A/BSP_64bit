@@ -104,11 +104,12 @@ s32 MpakProvider_FindFileIndex(MpakProvider* self, Object_9* object) {
         if (!child_20) break;
         const u32 value3 = (self->field_24 - s32(addressOf(child_20))) / 36;
         if (u32(value) >= value3) break;
-        auto* child_202 = self->field_20.get();
+        const u32 first = self->field_20.address;
+        if (!first || u32(value) >= u32(s32(self->field_24 - first) / 36)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* child_203 = self->field_20.get();
         const s32 value4 = at<s32>(child_203, value2);
         const s32 value_0 = object->field_0;
-        auto* object2 = as<Object_11>(&child_203->items_0[value2]);
+        auto* object2 = as<Object_11>(advance(child_203, value2));
         if (value4 == value_0) {
             s32 stricmp{};
             if (value4 == 0) {

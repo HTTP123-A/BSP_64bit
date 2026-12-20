@@ -1,5 +1,6 @@
 // xplanes4a9bd0_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes4a9bd0_lc1g_calls.h"
 
 namespace game::xplanes4a9bd0_lc1g {
@@ -64,6 +65,7 @@ void PlanePartClasses_LoadGlobals() {
                 g_E18794.address = addressOf(&object_5->field_4);
             }
             else {
+                checked::checkIteratorRange(global_E18790, addressOf(object_5));
                 integer = exe::function_441F30(game::exe::var::data::data_E1878C, &local.field_40, game::exe::var::data::data_E1878C, object_5, &local);
             }
             exe::LuaObject_Destruct(&local.field_18, integer);
@@ -76,6 +78,7 @@ void PlanePartClasses_LoadGlobals() {
                 g_E187B4.address = addressOf(&object_6->field_4);
             }
             else {
+                checked::checkIteratorRange(global_E187B0, addressOf(object_6));
                 integer2 = exe::function_441F30(game::exe::var::data::data_E187AC, &local.field_160, game::exe::var::data::data_E187AC, object_6, &local);
             }
             exe::LuaObject_Destruct(&local.field_18, integer2);

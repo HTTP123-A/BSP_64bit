@@ -1,4 +1,4 @@
-005F0220	menu_menu_screens	safe	label of a row of the options: a row without a text gives no label, the game read address 0	own/menu/screens	menu_menu_screens	closed
-00A9C540	menu_widget_update	safe	a list without a highlight widget draws none, the game read address 0	own/menu/widgets	menu_widget_update	closed
-00ACCB90	menu_widget_models	safe	a model file that cannot be turned into a model shows nothing, the game read address Ch	own/menu/widgets	menu_widget_models	closed
-00ABA270	menu_text_lines	safe	a text box narrower than one space: the game never leaves the loop that breaks lines, ours goes on with one character a line	own/menu/widgets	menu_text_lines	closed
+005F0220	menu_menu_screens	safe	label of a row of the options: a row without a text gives no label, the game read address 0	own/menu/screens	menu_menu_screens	closed	menu/screens/menu_screens.cpp#rowLabel#if (labels[row]) to->assign(
+00A9C540	menu_widget_update	safe	a list without a highlight widget draws none, the game read address 0	own/menu/widgets	menu_widget_update	closed	menu/widgets/widget_update.cpp#placeHighlight#if (!h) return;
+00ACCB90	menu_widget_models	safe	a model file that cannot be turned into a model shows nothing, the game read address Ch	own/menu/widgets	menu_widget_models	closed	menu/widgets/widget_models.cpp#loadModel#if (!w->model) return false;
+00ABA270	menu_text_lines	safe	a text box narrower than one space: the game never leaves the loop that breaks lines, ours goes on with one character a line	own/menu/widgets	menu_text_lines	closed	menu/widgets/text_lines.cpp#*#if (*from && line.end <= from) line.end = from + 1;

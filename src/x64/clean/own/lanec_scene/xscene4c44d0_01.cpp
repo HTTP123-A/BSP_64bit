@@ -9,7 +9,9 @@ namespace {
 // 4C44D0
 Object_48* function_4C44D0(Object_47* self, Object_48* object) {
     const s32 value_8 = self->field_8;
+    const u32 value_4 = at<u32>(self, 4);
     object->field_0.address = 0;
+    if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     object->field_0.address = addressOf(self);
     object->field_4 = value_8;
     return object;
@@ -48,6 +50,7 @@ s32 STL_Tree_MapIndex_StringControllerNames_N24(Object_1* self, s32 arg1) {
     u32 local2[2]{};
     struct { Object_2 part; u8 rest[16]; } local3_{};
     Object_2& local3 = local3_.part;
+    if (self == nullptr) call(::game::exe::fn::crt::invalidParameter, 0);
     if (n24 == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, n24 + 12)) {
         auto* n1C = exe::STL_Tree_AllocateHeadNode_N1C();
         local3.field_4.address = addressOf(n1C);
@@ -69,6 +72,8 @@ s32 STL_Tree_MapIndex_StringControllerNames_N24(Object_1* self, s32 arg1) {
         local3.field_4.address = 0;
         local3.field_8 = 0;
     }
+    if (!self) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (n24 == self->field_4) call(::game::exe::fn::crt::invalidParameter, 0);
     return n24 + 20;
 }
 
@@ -308,6 +313,7 @@ s32 STL_TagDispatch(u32 value, s32 arg1, s32 arg2, s32 arg3) {
 
 // 6A7630
 Object_8* STL_CheckedStringVectorGroups_EraseRange(Object_7* self, Object_8* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (arg3 != arg5) {
         const s32 inst = exe::STL_inst(arg5, self->field_8, arg3);
         exe::STL_StringVectorGroupRange_Destroy(inst, self->field_8, self, object);
@@ -359,8 +365,11 @@ void STL_CheckedStringVectorGroups_Resize(Object_9* self, u32 arg1, s32 arg2, s3
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (arg1 < u32(value_8 - value_4 >> 4)) {
+                if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
                 const s32 value_42 = self->field_4;
-                const s32 value2 = s32(arg1 * 16) + value_42;
+                if (u32(value_42) > u32(self->field_8)) call(::game::exe::fn::crt::invalidParameter, 0);
+                const s32 value2 = s32(u32(value_42) + (arg1 << 4));
+                if (u32(value2) > u32(self->field_8) || u32(value2) < u32(self->field_4)) call(::game::exe::fn::crt::invalidParameter, 0);
                 Object_10 local{};
                 local.field_4 = value_42;
                 exe::STL_CheckedStringVectorGroups_EraseRange(self, &local, self, value2, self, value_8);
@@ -370,6 +379,7 @@ void STL_CheckedStringVectorGroups_Resize(Object_9* self, u32 arg1, s32 arg2, s3
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
         const s32 value_82 = self->field_8;
+        if (u32(value_4) > u32(value_82)) call(::game::exe::fn::crt::invalidParameter, 0);
         exe::STL_CheckedStringVectorGroups_InsertCount(self, self, value_82, s32(arg1) - value3, &local2);
     }
     const s32 value_43 = local2.field_4;
@@ -398,6 +408,7 @@ Object_34* function_8E65E0(Object_33* self, Object_34* object, s32 arg2) {
     const s32 lowerBound = exe::STL_NameVectorMap_LowerBound(self, arg2);
     Object_35 local{};
     local.field_4 = lowerBound;
+    if (self == nullptr) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_35 local2{};
@@ -583,7 +594,12 @@ void LuaGlobalVectors_ClearOwnedPayloads() {
     if (global_108FF34 != 0u) {
         const u32 global_108FF38 = g_108FF38;
         if (s32(global_108FF38 - global_108FF34) >> 3 != 0) {
-            if (global_108FF34 > global_108FF38) global_108FF34 = g_108FF34;
+            if (global_108FF34 > global_108FF38) {
+                call(::game::exe::fn::crt::invalidParameter, 0);
+                const u32 last = g_108FF38;
+                global_108FF34 = g_108FF34;
+                if (global_108FF34 > last) call(::game::exe::fn::crt::invalidParameter, 0);
+            }
             exe::STL_CheckedNativeStringVector_EraseRange(game::exe::var::data::data_108FF30, local, game::exe::var::data::data_108FF30, global_108FF34, game::exe::var::data::data_108FF30, global_108FF38);
             u32 value = 0u;
             s32 value2 = 0;
@@ -599,14 +615,15 @@ void LuaGlobalVectors_ClearOwnedPayloads() {
                 ++value;
                 value2 += 12;
             }
-            Object_38* object_383{};
-            if (object_382 <= object_38) {
-                object_383 = object_38;
-            }
-            else {
+            Object_38* object_383 = object_38;
+            if (addressOf(object_382) > addressOf(object_38)) {
+                call(::game::exe::fn::crt::invalidParameter, 0);
                 object_383 = g_108FF48.get();
                 object_382 = g_108FF44.get();
-                if (object_382 > object_383) object_383 = g_108FF48.get();
+                if (addressOf(object_382) > addressOf(object_383)) {
+                    call(::game::exe::fn::crt::invalidParameter, 0);
+                    object_383 = g_108FF48.get();
+                }
             }
             if (object_382 != object_38) {
                 *local = 0;

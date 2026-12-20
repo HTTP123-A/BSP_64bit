@@ -1,5 +1,6 @@
 // xscene95ba30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene95ba30e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -103,7 +104,7 @@ at95BFED:
 // 95C4D0
 void VehicleClassStockQueue_Append(VehicleClassStockQueue* self) {
     auto* singleton = exe::VehicleClassRegistry_GetSingleton(self);
-    auto* vehicleClass_10 = singleton->vehicleClass_10[s32(addressOf(self))].get();
+    auto* vehicleClass_10 = advance(&singleton->vehicleClass_10[0], s32(addressOf(self) * 4))->get();
     auto* object_7 = g_F8A0B0.get();
     auto* child_0 = object_7->field_0.get();
     Ref<VehicleClass> local{};
@@ -111,6 +112,7 @@ void VehicleClassStockQueue_Append(VehicleClassStockQueue* self) {
     bool yes = false;
     while (child_0 != object_7) {
         yes = child_0->vehicleClass_8.get() == vehicleClass_10;
+        ::game::checked::checkIterator(child_0 != object_7);
         child_0 = child_0->field_0.get();
         if (yes) return;
     }
@@ -130,26 +132,22 @@ void VehicleClassCensus_Append(VehicleClassCensus* self) {
     Object_10& local = local_.part;
     local.vehicleClassCensus_0.address = addressOf(self);
     bool yes{};
-    if (object_112 <= object_11) {
-        yes = false;
-    }
-    else {
-        object_11 = g_F8A0A4.get();
-        yes = false;
-    }
+    ::game::checked::checkIteratorRange(addressOf(object_112), addressOf(object_11));
     Object_11* object_113{};
     for (;;) {
-        object_113 = g_F8A0A0.get() <= object_11 ? object_11 : g_F8A0A4.get();
+        object_113 = object_11;
+        ::game::checked::checkIteratorRange(g_F8A0A0.address, addressOf(object_113));
         if (object_112 == object_11) break;
-        if (object_112 >= object_113) object_113 = g_F8A0A4.get();
+        ::game::checked::checkIterator(addressOf(object_112) < addressOf(object_113));
         yes = object_112->vehicleClassCensus_0.get() == self;
-        object_11 = object_112 < object_113 ? object_113 : g_F8A0A4.get();
+        ::game::checked::checkIterator(addressOf(object_112) < addressOf(object_113));
         object_112 = advance(object_112, 4);
         if (yes) return;
     }
     if (!yes) {
         auto* object_114 = g_F8A0A0.get();
         if (!object_114 || u32(s32(addressOf(object_113) - addressOf(object_114)) >> 2) >= u32(g_F8A0A8 - s32(g_F8A0A0.address) >> 2)) {
+            ::game::checked::checkIteratorRange(g_F8A0A0.address, addressOf(object_113));
             exe::function_441F30(game::exe::var::data::data_F8A09C, &local.field_4, game::exe::var::data::data_F8A09C, object_113, &local);
             return;
         }
@@ -425,6 +423,7 @@ void SceneFile_DrainStockClassQueue(s32 extra) {
     for (;;) {
         if (child_0 == g_F8A0B0.get()) return;
         exe::VehicleClass_RegisterPreload(child_0->vehicleClass_8, extra);
+        ::game::checked::checkIterator(child_0 != g_F8A0B0.get());
         child_0 = child_0->field_0.get();
     }
 }
@@ -475,13 +474,18 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
     exe::DamageableClass_BindModelPoints(self);
     auto* gameResource_50 = self->gameResource_50.get();
     auto* child_68 = gameResource_50->field_68.get();
+    const u32 owner = addressOf(gameResource_50) + 0x64;
+    ::game::checked::checkIteratorRange(addressOf(child_68), at<u32>(owner, 8));
     s32 value = -1;
     struct { Matrix part; u8 rest[8]; } matrix_{};
     Matrix& matrix = matrix_.part;
     for (;;) {
         auto* gameResource_502 = self->gameResource_50.get();
         auto* child_6C = gameResource_502->field_6C.get();
+        ::game::checked::checkIteratorRange(gameResource_502->field_68.address, addressOf(child_6C));
+        ::game::checked::checkIterator(owner == addressOf(gameResource_502) + 0x64);
         if (child_68 == child_6C) break;
+        ::game::checked::checkIterator(addressOf(child_68) < at<u32>(owner, 8));
         auto* child_0 = child_68->field_0.get();
         const u32 value_1C = child_0->field_1C;
         const u32 value2 = value_1C < 6u ? value_1C : 6u;
@@ -493,7 +497,6 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
                 if (value3 > 2) {
                     const s32 value4 = child_0->field_24 - 1;
                     if (value <= value4) value = value4;
-                    auto* child_482 = child_0->field_48.get();
                     matrix.field_64 = 1.0f;
                     matrix.field_68 = 0.0f;
                     matrix.field_6C = 0.0f;
@@ -510,21 +513,23 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
                     matrix.field_98 = 0.0f;
                     matrix.field_9C = 0.0f;
                     matrix.field_A0 = 1.0f;
+                    ::game::checked::checkIndex<12>(advance(child_0, 0x44), 0);
                     auto* child_483 = child_0->field_48.get();
                     const float x_4 = child_483->field_4;
                     const float x_8 = child_483->field_8;
                     matrix.field_94 = child_483->field_0;
                     matrix.field_98 = x_4;
                     matrix.field_9C = x_8;
+                    ::game::checked::checkIndex<12>(advance(child_0, 0x44), 0);
                     auto* child_484 = child_0->field_48.get();
                     matrix.field_4C = child_484->field_0;
                     matrix.field_50 = child_484->field_4;
                     matrix.field_54 = child_484->field_8;
+                    ::game::checked::checkIndex<12>(advance(child_0, 0x44), 2);
                     auto* child_485 = child_0->field_48.get();
                     auto* p = &child_485->field_18;
                     matrix.field_40 = child_485->field_18.x;
                     matrix.field_44 = p->y;
-                    auto* child_486 = child_0->field_48.get();
                     matrix.field_48 = p->z;
                     matrix.field_58 = matrix.field_40 - matrix.field_4C;
                     matrix.field_5C = matrix.field_44 - matrix.field_50;
@@ -532,22 +537,25 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
                     matrix.field_84 = matrix.field_58;
                     matrix.field_88 = matrix.field_5C;
                     matrix.field_8C = matrix.field_60;
+                    ::game::checked::checkIndex<12>(advance(child_0, 0x44), 0);
                     auto* child_487 = child_0->field_48.get();
                     const float x_0 = child_487->field_0;
                     const float x_42 = child_487->field_4;
                     const float x_82 = child_487->field_8;
+                    ::game::checked::checkIndex<12>(advance(child_0, 0x44), 1);
                     auto* child_488 = child_0->field_48.get();
                     auto* p2 = &child_488->field_C;
                     const float y = p2->y;
-                    auto* child_489 = child_0->field_48.get();
                     const float z = p2->z;
                     matrix.field_CC = child_488->field_C.x - x_0;
                     matrix.field_D0 = y - x_42;
                     matrix.field_D4 = z - x_82;
+                    ::game::checked::checkIndex<12>(advance(child_0, 0x44), 0);
                     auto* child_4810 = child_0->field_48.get();
                     const float x_02 = child_4810->field_0;
                     const float x_43 = child_4810->field_4;
                     const float x_83 = child_4810->field_8;
+                    ::game::checked::checkIndex<12>(advance(child_0, 0x44), 2);
                     auto* child_4811 = child_0->field_48.get();
                     auto* p3 = &child_4811->field_18;
                     const float y2 = p3->y;
@@ -564,11 +572,12 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
                     exe::Matrix_OrthonormalizeBasisRows(&matrix.field_64);
                     auto* vehicleClassModelData_BC = self->vehicleClassModelData_BC.get();
                     if (vehicleClassModelData_BC && value4 < vehicleClassModelData_BC->field_4) {
-                        exe::Matrix_Copy4x4X87(value4 * 92 + vehicleClassModelData_BC->field_0 + 8, &matrix.field_64);
+                        exe::Matrix_Copy4x4X87(s32(u32(value4) * 92 + u32(vehicleClassModelData_BC->field_0) + 8), &matrix.field_64);
                     }
                 }
             }
         }
+        ::game::checked::checkIterator(addressOf(child_68) < at<u32>(owner, 8));
         child_68 = advance(child_68, 4);
     }
     s32 value5{};
@@ -609,7 +618,6 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
                 if (child_4812) {
                     const s32 value7 = (lastNamedPointGroup->field_4C - s32(addressOf(child_4812))) / 12;
                     if (value7 > 2) {
-                        auto* child_4813 = lastNamedPointGroup->field_48.get();
                         matrix.row = 1.0f;
                         matrix.field_4 = 0.0f;
                         matrix.field_8 = 0.0f;
@@ -626,23 +634,30 @@ void VehicleClass_BindModelData(VehicleClassCFF790* self) {
                         matrix.field_34 = 0.0f;
                         matrix.field_38 = 0.0f;
                         matrix.one = 1.0f;
+                        ::game::checked::checkIndex<12>(advance(lastNamedPointGroup, 0x44), 0);
                         auto* child_4814 = lastNamedPointGroup->field_48.get();
                         matrix.place = child_4814->field_0;
                         matrix.field_34 = child_4814->field_4;
                         matrix.field_38 = child_4814->field_8;
+                        ::game::checked::checkIndex<12>(advance(lastNamedPointGroup, 0x44), 0);
                         auto* child_4815 = lastNamedPointGroup->field_48.get();
+                        ::game::checked::checkIndex<12>(advance(lastNamedPointGroup, 0x44), 2);
                         auto* child_4816 = lastNamedPointGroup->field_48.get();
                         const float x = child_4816->field_18.y - child_4815->field_4;
                         const float x2 = child_4816->field_18.z - child_4815->field_8;
                         matrix.forward = child_4816->field_18.x - child_4815->field_0;
                         matrix.field_24 = x;
                         matrix.field_28 = x2;
+                        ::game::checked::checkIndex<12>(advance(lastNamedPointGroup, 0x44), 0);
                         auto* child_4817 = lastNamedPointGroup->field_48.get();
+                        ::game::checked::checkIndex<12>(advance(lastNamedPointGroup, 0x44), 1);
                         auto* child_4818 = lastNamedPointGroup->field_48.get();
                         const float x3 = child_4818->field_C - child_4817->field_0;
                         const float x4 = child_4818->field_10 - child_4817->field_4;
                         const float x5 = child_4818->field_14 - child_4817->field_8;
+                        ::game::checked::checkIndex<12>(advance(lastNamedPointGroup, 0x44), 0);
                         auto* child_4819 = lastNamedPointGroup->field_48.get();
+                        ::game::checked::checkIndex<12>(advance(lastNamedPointGroup, 0x44), 2);
                         auto* child_4820 = lastNamedPointGroup->field_48.get();
                         auto* p5 = &child_4820->field_18;
                         const float x6 = child_4820->field_18.x - child_4819->field_0;

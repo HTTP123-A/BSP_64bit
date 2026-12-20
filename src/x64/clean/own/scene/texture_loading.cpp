@@ -201,20 +201,25 @@ template <class T> T* enlist(Array<Ref<T>>& list, T* made) {
     return made;
 }
 Texture* makeTexture(Renderer* self, s32 width, s32 height, s32 levels, u32 format, u32 flags) {
-    const RendererGuard guard;
+    const RendererGuard guard(self);
     const Ref<void> made = makeOrRenewDevice([&] {
         Ref<void> texture{0};
         cpu().eax = device(deviceOf(self), D::kCreateTexture, {width, height, levels, usageOf(flags), format, poolOf(flags), &texture, 0});
         return texture;
     });
     if (!made) return nullptr;                                            // the exe ended here
+    addDeviceUser(made);                                                  // B2A1F1: held by a second pointer for a moment
+    device(made, D::kRelease);
     auto* texture = call<Texture*>(::game::exe::fn::scene::flatMade, call(::game::exe::fn::scene::flatMemory, sizeof(FlatTexture)), {made, width, height, flags});
     if (flags & TextureFlags::kRenderTarget) countBytes(::game::exe::var::scene::targetTextureBytes, width, height, format);
+    enlist(madeTextures(self), texture);
+    addDeviceUser(made);                                                  // B2A314
+    device(made, D::kRelease);
     device(made, D::kRelease);                                            // the texture has its own use
-    return enlist(madeTextures(self), texture);
+    return texture;
 }
 Texture* makeCubeTexture(Renderer* self, s32 edge, s32 levels, u32 format, u32 flags) {
-    const RendererGuard guard;
+    const RendererGuard guard(self);
     const Ref<void> made = makeOrRenewDevice([&] {
         Ref<void> texture{0};
         cpu().eax = device(deviceOf(self), D::kCreateCubeTexture, {edge, levels, usageOf(flags), format, poolOf(flags), &texture, 0});
@@ -224,7 +229,7 @@ Texture* makeCubeTexture(Renderer* self, s32 edge, s32 levels, u32 format, u32 f
     return enlist(madeTextures(self), call<Texture*>(::game::exe::fn::scene::cubeMade, call(::game::exe::fn::scene::cubeMemory, sizeof(CubeTexture)), {made, flags}));
 }
 Texture* makeVolumeTexture(Renderer* self, s32 width, s32 height, s32 depth, s32 levels, u32 format, u32 flags) {
-    const RendererGuard guard;
+    const RendererGuard guard(self);
     const u32 usage = usageOf(flags & 0x00FFFFFF);                        // volumes cannot make their smaller levels themselves
     const Ref<void> made = makeOrRenewDevice([&] {
         Ref<void> texture{0};
@@ -235,7 +240,7 @@ Texture* makeVolumeTexture(Renderer* self, s32 width, s32 height, s32 depth, s32
     return enlist(madeTextures(self), call<Texture*>(::game::exe::fn::scene::volumeMade, call(::game::exe::fn::scene::volumeMemory, sizeof(VolumeTexture)), {made, flags}));
 }
 Surface* makeRenderTarget(Renderer* self, s32 width, s32 height, u32 format, u32 multisample) {
-    const RendererGuard guard;
+    const RendererGuard guard(self);
     const Ref<void> made = makeOrRenewDevice([&] {
         Ref<void> surface{0};
         cpu().eax = device(deviceOf(self), D::kCreateRenderTarget, {width, height, format, multisample, 0, 0, &surface, 0});
@@ -243,9 +248,10 @@ Surface* makeRenderTarget(Renderer* self, s32 width, s32 height, u32 format, u32
     });
     if (!made) return nullptr;
     auto* surface = call<Surface*>(::game::exe::fn::render::construct3, call(::game::exe::fn::render::take3, sizeof(Surface)), {made, TextureFlags::kRenderTarget, 0});
-    device(made, D::kRelease);
+    enlist(madeSurfaces(self), surface);
+    device(made, D::kRelease);                                            // B2A8DC: the surface has its own use
     countBytes(::game::exe::var::render::memoryUsed, width, height, format);
-    return enlist(madeSurfaces(self), surface);
+    return surface;
 }
 
 #define ROW(VA, NAME, F) {VA, "scene_texture_files", NAME, GAME_MEMBER(F)},

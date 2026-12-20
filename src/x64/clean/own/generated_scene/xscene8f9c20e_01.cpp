@@ -1,5 +1,6 @@
 // xscene8f9c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene8f9c20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -70,10 +71,13 @@ void function_8FA640(Object_6* self, u32 count, Object_7* holder) {
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (count < u32(value_8 - value_4 >> 2)) {
+                ::game::checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
+                ::game::checked::checkIteratorRange(value_42, self->field_8);
                 Object_8 local{};
                 local.field_4 = value_42;
-                const s32 value2 = value_42 + s32(count * 4);
+                const s32 value2 = s32(u32(value_42) + count * 4);
+                ::game::checked::checkIteratorPoint(self, value2);
                 exe::function_8F9FD0(self, &local, self, value2, self, value_8);
             }
         }
@@ -81,6 +85,7 @@ void function_8FA640(Object_6* self, u32 count, Object_7* holder) {
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 2;
         const s32 value_82 = self->field_8;
+        ::game::checked::checkIteratorRange(value_4, value_82);
         exe::STL_RefPtrVector_InsertN(self, self, value_82, s32(count) - value3, &local2);
     }
     auto* local22 = local2.get();
@@ -97,10 +102,13 @@ void function_8FAD80(Object_9* self, u32 count, Object_10* holder) {
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (count < u32(value_8 - value_4 >> 2)) {
+                ::game::checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
+                ::game::checked::checkIteratorRange(value_42, self->field_8);
                 Object_11 local{};
                 local.field_4 = value_42;
-                const s32 value2 = value_42 + s32(count * 4);
+                const s32 value2 = s32(u32(value_42) + count * 4);
+                ::game::checked::checkIteratorPoint(self, value2);
                 exe::function_8FA1A0(self, &local, self, value2, self, value_8);
             }
         }
@@ -108,6 +116,7 @@ void function_8FAD80(Object_9* self, u32 count, Object_10* holder) {
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 2;
         const s32 value_82 = self->field_8;
+        ::game::checked::checkIteratorRange(value_4, value_82);
         exe::STL_RefPtrVector_InsertN_8FA740(self, self, value_82, s32(count) - value3, &local2);
     }
     auto* local22 = local2.get();
@@ -124,10 +133,13 @@ void function_8FAE80(Object_12* self, u32 count, Object_13* holder) {
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (count < u32(value_8 - value_4 >> 2)) {
+                ::game::checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
+                ::game::checked::checkIteratorRange(value_42, self->field_8);
                 Object_14 local{};
                 local.field_4 = value_42;
-                const s32 value2 = value_42 + s32(count * 4);
+                const s32 value2 = s32(u32(value_42) + count * 4);
+                ::game::checked::checkIteratorPoint(self, value2);
                 exe::function_8FA220(self, &local, self, value2, self, value_8);
             }
         }
@@ -135,6 +147,7 @@ void function_8FAE80(Object_12* self, u32 count, Object_13* holder) {
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 2;
         const s32 value_82 = self->field_8;
+        ::game::checked::checkIteratorRange(value_4, value_82);
         exe::STL_RefPtrVector_InsertN_8FAA00(self, self, value_82, s32(count) - value3, &local2);
     }
     auto* local22 = local2.get();

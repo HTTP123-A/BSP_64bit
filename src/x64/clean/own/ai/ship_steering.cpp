@@ -114,7 +114,9 @@ bool isStillAtNode(Navigation* navigation, const Point* place) {
 }  // namespace
 float distanceToGoal(const void* task) {
     const ShipBrain* brain = static_cast<const Ref<ShipBrain>*>(task)[1].get();
-    return mapDistance(positionOf(brain->ship.get()), brain->goal);
+    const Vec3 place = positionOf(brain->ship.get());                        // 9DB820: x and z only; a square sum of 1e-10 or less counts as 0 (no root taken)
+    const float dx = place.x - brain->goal.x, dz = place.z - brain->goal.z, squares = dz * dz + dx * dx;
+    return squares > 1e-10 ? std::sqrt(squares) : 0.0f;
 }
 namespace {
 // a command's goal: a fixed place, or a place beside a unit that moves and turns with it
@@ -169,17 +171,26 @@ void setStation(Navigation* navigation, const Station* station) {
 }
 namespace {
 void saveSteering(Navigation* navigation) {
-    navigation->savedStation = navigation->station;
-    navigation->savedSteering = navigation->steering;
+    std::memcpy(&navigation->savedStation, &navigation->station, offsetof(Station, unknown1B));
+    Steering& saved = navigation->savedSteering;
+    const Steering& current = navigation->steering;
+    std::memcpy(&saved, &current, offsetof(Steering, unknown21));
+    saved.plannedGoal = current.plannedGoal;
+    saved.plannedLength = current.plannedLength;
 }
 void restoreSteering(Navigation* navigation) {
-    navigation->station = navigation->savedStation;
-    navigation->steering = navigation->savedSteering;
+    // The saved flags are bytes. Leave the padding after them alone.
+    std::memcpy(&navigation->station, &navigation->savedStation, offsetof(Station, unknown1B));
+    Steering& current = navigation->steering;
+    const Steering& saved = navigation->savedSteering;
+    std::memcpy(&current, &saved, offsetof(Steering, unknown21));
+    current.plannedGoal = saved.plannedGoal;
+    current.plannedLength = saved.plannedLength;
 }
 // the outer ship of a turning formation must go faster, the inner one slower: the part of its speed that is right for the leader
 }  // namespace
 float turnSpeedShare(float turnRate, float speed, float aside) {
-    if (std::fabs(turnRate) <= 0.0001f || std::fabs(speed) <= 1.0f) return 1.0f;
+    if (!(std::fabs(turnRate) > 0.0001f) || !(std::fabs(speed) > 1.0f)) return 1.0f;   // exe 9DAD03 / 9DAD2D: fcompi/comiss + jbe, NaN also returns 1
     const float radius = std::fabs(speed / turnRate);
     return (turnRate > 0.0f ? radius - aside : radius + aside) / radius;
 }
@@ -196,7 +207,7 @@ bool mayAvoidTorpedoes(const Navigation* navigation) {
 }
 void tickWarnings(ShipBrain* brain, float seconds) {
     constexpr s32 kCollision = 0x3F1, kTorpedo = 0x3F2;
-    if (seconds < brain->warningLeft) {
+    if (!(seconds >= brain->warningLeft)) {                                // 9DA8E8 jb: also when one of them is no number
         brain->warningLeft -= seconds;
         return;
     }

@@ -1,5 +1,6 @@
 // xaia03b00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia03b00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -9,6 +10,7 @@ namespace {
 s32 function_A03B00(Object_1* self) {
     auto* child_4 = self->field_4.get();
     const s32 child_42 = *child_4;
+    checked::checkIterator(u32(child_42) != addressOf(child_4));
     return child_42 + 8;
 }
 
@@ -22,6 +24,7 @@ Object_3* function_A03B90(Object_2* self, Object_3* outIterator, Object_4* key) 
     do {
         auto* result = exe::function_A00370(self, key);
         local.field_4.address = addressOf(result);
+        checked::checkIterator(self != nullptr);
         child_42 = self->field_4.get();
         local.field_0.address = addressOf(self);
         if (result != child_42) {
@@ -64,6 +67,7 @@ s32 function_A03CF0(Object_7* self, s32 arg1, u32 arg2, Object_8* object) {
 
 // A03DE0
 Object_10* function_A03DE0(Object_9* self, Object_10* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::function_A025A0(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;
@@ -77,6 +81,7 @@ void function_A03EA0(s32 arg1, s32 arg2, s32 arg3) {
 
 // A04400
 Object_12* function_A04400(Object_11* self, Object_12* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::function_A01770(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;

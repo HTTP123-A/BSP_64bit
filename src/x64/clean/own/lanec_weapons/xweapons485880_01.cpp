@@ -1,5 +1,6 @@
 // xweapons485880_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xweapons485880_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -19,13 +20,29 @@ Object_21* function_485880(s32 arg1, s32 arg2, s32* to) {
 
 // 4914E0
 Object_22* STL_BitVector_CopyRange(Object_22* object, s32 arg2, Object_23* object2, u32 arg4, u32, Object_23* object3, u32 arg7, s32 arg8, Object_24* object4, u32 arg10) {
+    const auto checkBit = [](u32 owner, u32 word, u32 bit, bool increment) {
+        const u32 first = at<u32>(owner, 8);
+        checked::checkIteratorRange(first, at<u32>(owner, 12));
+        const u32 position = (u32(s32(word - first) >> 2) << 5) + bit;
+        const u32 size = at<u32>(owner, 0);
+        checked::checkIterator(increment ? position + 1 <= size : position < size);
+    };
     while (object2 != object3 || arg4 != arg7) {
+        checked::checkIterator(arg2 != 0);
+        checked::checkIterator(arg8 != 0);
+        checked::checkIterator(arg2 && object2);
+        checkBit(arg2, addressOf(object2), arg4, false);
         if (!(object2->field_0 & (1u << s32(arg4 & 0x1Fu)))) {
+            checked::checkIterator(arg8 && object4);
+            checkBit(arg8, addressOf(object4), arg10, false);
             object4->field_0 = object4->field_0 & ~s32(1u << s32(arg10 & 0x1Fu));
         }
         else {
+            checked::checkIterator(arg8 && object4);
+            checkBit(arg8, addressOf(object4), arg10, false);
             object4->field_0 = object4->field_0 | (1u << s32(arg10 & 0x1Fu));
         }
+        checkBit(arg8, addressOf(object4), arg10, true);
         if (arg10 >= 31u) {
             object4 = advance(object4, 4);
             arg10 = 0u;
@@ -33,6 +50,7 @@ Object_22* STL_BitVector_CopyRange(Object_22* object, s32 arg2, Object_23* objec
         else {
             ++arg10;
         }
+        checkBit(arg2, addressOf(object2), arg4, true);
         if (arg4 >= 31u) {
             object2 = advance(object2, 4);
             arg4 = 0u;
@@ -44,6 +62,7 @@ Object_22* STL_BitVector_CopyRange(Object_22* object, s32 arg2, Object_23* objec
     object->field_0 = 0;
     object->field_4.address = addressOf(object4);
     object->field_8 = arg10;
+    checked::checkIterator(arg8 != 0);
     object->field_0 = arg8;
     return object;
 }
@@ -197,10 +216,13 @@ void STL_CheckedDwordVectorVector_Resize(Object_18* self, u32 arg1, s32 arg2, s3
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (arg1 < u32(value_8 - value_4 >> 4)) {
+                checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
-                const s32 value2 = s32(arg1 * 16) + value_42;
+                checked::checkIteratorRange(value_42, self->field_8);
+                const s32 value2 = s32(arg1 * 16 + u32(value_42));
                 Object_19 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, value2);
                 exe::function_6A2160(self, &local, self, value2, self, value_8);
             }
         }
@@ -208,6 +230,7 @@ void STL_CheckedDwordVectorVector_Resize(Object_18* self, u32 arg1, s32 arg2, s3
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(value_4, value_82);
         exe::STL_CheckedDwordVectorVector_InsertCount(self, self, value_82, s32(arg1) - value3, &local2);
     }
     const s32 value_43 = local2.field_4;
@@ -239,6 +262,7 @@ s32 STL_UninitFillN_MessageTimedKeys_Thunk(u32 value, s32 arg1, s32 arg2, s32 ar
 
 // 703B10
 Object_39* STL_MessageTimedKeys_Erase(Object_38* self, Object_39* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* messageTimedKeys = exe::STL_Copy_MessageTimedKeys(arg5, self->messageTimedKey_8, arg3);
         auto* messageTimedKey_8 = self->messageTimedKey_8.get();
@@ -409,8 +433,13 @@ void STL_DestroyRange(Object_34* self, Object_34* object, u32, u32) {
 // to polish: 6 places without a name
 void GunPlatform_ActivateDeviceClassesAndPruneArcs(GunPlatform* self) {
     auto* child_20 = self->field_20.get();
-    for (auto* child_0 = child_20->field_0.get(); child_0 != child_20; child_0 = child_0->field_0.get()) {
+    const u32 owner = addressOf(self) + 0x1C;
+    for (auto* child_0 = child_20->field_0.get(); ; child_0 = child_0->field_0.get()) {
+        checked::checkIteratorOwner(owner, owner);
+        if (child_0 == child_20) break;
+        checked::checkIteratorNode(owner, addressOf(child_0));
         exe::DeviceClass_ResolveAndActivate(child_0->field_8->deviceClass_6C, 0);
+        checked::checkIterator(child_0 != self->field_20.get());
     }
     auto* child_3C = self->field_3C.get();
     if (child_3C != advance(child_3C, self->field_40 * 20)) {

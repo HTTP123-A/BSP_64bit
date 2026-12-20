@@ -1,5 +1,6 @@
 // xai4224c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai4224c0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -175,7 +176,9 @@ void AvoidZoneRegistry_ResetLayers(AvoidZoneRegistry* self) {
     auto* child_4 = self->field_4.field_4.get();
     auto* child_0 = child_4->field_0.get();
     for (;;) {
+        checked::checkIterator(addressOf(&self->field_4) == addressOf(&self->field_4));
         if (child_0 == child_4) return;
+        checked::checkIterator(child_0 != self->field_4.field_4.get());
         auto* child_8 = child_0->field_8.get();
         child_8->field_4 = 1.2e+04f;
         auto* object = &child_8->field_18;
@@ -184,8 +187,11 @@ void AvoidZoneRegistry_ResetLayers(AvoidZoneRegistry* self) {
         child_8->field_10 = 2.0f;
         exe::STL_ByteVector_ResizeFill(object, 100, 0);
         const s32 value_8 = object->field_8;
+        checked::checkIteratorRange(object->field_4, value_8);
         const s32 value_4 = object->field_4;
+        checked::checkIteratorRange(value_4, object->field_8);
         if (value_4 != value_8) std::memset(pointer<void>(value_4), 0, u32(value_8 - value_4));
+        checked::checkIterator(child_0 != self->field_4.field_4.get());
         child_0 = child_0->field_0.get();
     }
 }
@@ -211,12 +217,9 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
         local.field_44.address = addressOf(colour);
         if (colour != object) {
             s32 value_C{};
-            u32 value{};
             s32 value2{};
-            u32 value3{};
             s32* child_02{};
             Object_29* child_8{};
-            u32 value4{};
             s32 value5{};
             Object_29* child_82{};
             Vec3* p{};
@@ -232,17 +235,14 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
             Length_error_std* length_error_std{};
             Object_32* hullHandle{};
             u32* child_28{};
-            u32 value10{};
             Object_31* child_42{};
             Object_32* child_43{};
             u32 value11{};
             Object_33* object3{};
-            s32 value_C2{};
             u32* child_282{};
             u32 child_2822{};
             s32 value_42{};
             s32 value12{};
-            u32 value13{};
             s32* new_{};
             s32 value_2C{};
             s32* p2{};
@@ -254,11 +254,9 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
             float* p3{};
             Object_27* object5{};
             s32 value15{};
-            u32 value16{};
             s32* child_D8{};
             s32* child_D82{};
             float x2{};
-            u32 value17{};
             float x_0{};
             Ref<Object_24>* p4{};
             Object_30* child_86{};
@@ -271,7 +269,6 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
             AvoidZoneManager* avoidZoneManager_4C2{};
             s32 value_43{};
             u32* child_284{};
-            u32 value20{};
             Object_4* object2{};
             u32 child_2842{};
             s32 value21{};
@@ -279,7 +276,6 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
             u32* child_285{};
             Object_30* child_89{};
             s32 value_382{};
-            s32 value22{};
             Object_35* object6{};
             u32 value23{};
             Object_30* child_83{};
@@ -321,93 +317,40 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
                                             value_2C = local.field_2C;
                                             value14 = child_282 ? value_2C - s32(addressOf(child_282)) >> 2 : 0;
                                             if (local.field_14 >= value14) break;
-                                            if (!child_282 || u32(local.field_14) >= u32(value_2C - s32(addressOf(child_282)) >> 2)) {
-                                                child_282 = local.field_28.get();
-                                                value_C = local.field_C;
-                                                child_83 = local.field_8.get();
-                                            }
-                                            child_2822 = child_282[local.field_14];
+                                            checked::checkIndex<4>(&local.field_24, local.field_14);
+                                            child_2822 = *advance(child_282, s32(u32(local.field_14) << 2));
                                             value_38 = local.field_38;
-                                            if (value_38 == 0 || child_2822 >= u32(local.field_3C - value_38 >> 3)) {
-                                                value_38 = local.field_38;
-                                                value_C = local.field_C;
-                                                child_83 = local.field_8.get();
-                                            }
-                                            do {
-                                                p3 = pointer<float>(value_38 + s32(child_2822 * 8));
-                                                if (child_83) {
-                                                    value16 = (value_C - s32(addressOf(child_83))) / 12;
-                                                    if (value18 < value16) break;
-                                                }
-                                                child_83 = local.field_8.get();
-                                            } while (false);
+                                            checked::checkIndexShift<3>(&local.field_34, child_2822);
+                                            p3 = pointer<float>(u32(value_38) + child_2822 * 8);
+                                            checked::checkIndex<12>(&local.field_4, value18);
                                             at<float>(pointer<u8>(local.field_0), s32(addressOf(child_83))) = *p3;
                                             child_284 = local.field_28.get();
-                                            if (!child_284 || u32(local.field_14) >= u32(local.field_2C - s32(addressOf(child_284)) >> 2)) child_284 = local.field_28.get();
-                                            child_2842 = child_284[local.field_14];
+                                            checked::checkIndex<4>(&local.field_24, local.field_14);
+                                            child_2842 = *advance(child_284, s32(u32(local.field_14) << 2));
                                             value_382 = local.field_38;
-                                            if (value_382 == 0 || child_2842 >= u32(local.field_3C - value_382 >> 3)) value_382 = local.field_38;
-                                            do {
-                                                object6 = pointer<Object_35>(value_382 + s32(child_2842 * 8));
-                                                child_84 = local.field_8.get();
-                                                if (child_84) {
-                                                    value4 = (local.field_C - s32(addressOf(child_84))) / 12;
-                                                    if (value18 < value4) break;
-                                                }
-                                                child_84 = local.field_8.get();
-                                            } while (false);
-                                            do {
-                                                at<float>(pointer<u8>(local.field_0), s32(addressOf(child_84)) + 8) = object6->field_4;
-                                                child_85 = local.field_8.get();
-                                                if (child_85) {
-                                                    value_C2 = local.field_C;
-                                                    value10 = (value_C2 - s32(addressOf(child_85))) / 12;
-                                                    if (value18 < value10) break;
-                                                }
-                                                value_C2 = local.field_C;
-                                                child_85 = local.field_8.get();
-                                            } while (false);
-                                            do {
-                                                object3 = pointer<Object_33>(s32(addressOf(child_85)) + local.field_0);
-                                                if (child_85) {
-                                                    value13 = (value_C2 - s32(addressOf(child_85))) / 12;
-                                                    if (value18 + 1 < value13) break;
-                                                }
-                                                child_85 = local.field_8.get();
-                                            } while (false);
-                                            do {
-                                                object4 = pointer<Object_34>(s32(addressOf(child_85)) + local.field_0 + 12);
-                                                object4->field_0 = object3->field_0;
-                                                object4->field_4 = object3->field_4;
-                                                object4->field_8 = object3->field_8;
-                                                child_87 = local.field_8.get();
-                                                if (child_87) {
-                                                    value17 = (local.field_C - s32(addressOf(child_87))) / 12;
-                                                    if (value18 < value17) break;
-                                                }
-                                                child_87 = local.field_8.get();
-                                            } while (false);
-                                            do {
-                                                value_0 = local.field_0;
-                                                at<float>(child_87, value_0 + 4) = -5e+02f;
-                                                child_89 = local.field_8.get();
-                                                if (child_89) {
-                                                    value20 = (local.field_C - s32(addressOf(child_89))) / 12;
-                                                    if (value18 + 1 < value20) break;
-                                                }
-                                                child_89 = local.field_8.get();
-                                            } while (false);
-                                            do {
-                                                at<float>(child_89, value_0 + 16) = 5e+02f;
-                                                child_83 = local.field_8.get();
-                                                if (child_83) {
-                                                    value_C = local.field_C;
-                                                    value3 = (value_C - s32(addressOf(child_83))) / 12;
-                                                    if (value18 < value3) break;
-                                                }
-                                                value_C = local.field_C;
-                                                child_83 = local.field_8.get();
-                                            } while (false);
+                                            checked::checkIndexShift<3>(&local.field_34, child_2842);
+                                            object6 = pointer<Object_35>(u32(value_382) + child_2842 * 8);
+                                            child_84 = local.field_8.get();
+                                            checked::checkIndex<12>(&local.field_4, value18);
+                                            at<float>(pointer<u8>(local.field_0), s32(addressOf(child_84)) + 8) = object6->field_4;
+                                            child_85 = local.field_8.get();
+                                            checked::checkIndex<12>(&local.field_4, value18);
+                                            object3 = pointer<Object_33>(s32(addressOf(child_85)) + local.field_0);
+                                            checked::checkIndex<12>(&local.field_4, value18 + 1);
+                                            object4 = pointer<Object_34>(s32(addressOf(child_85)) + local.field_0 + 12);
+                                            object4->field_0 = object3->field_0;
+                                            object4->field_4 = object3->field_4;
+                                            object4->field_8 = object3->field_8;
+                                            child_87 = local.field_8.get();
+                                            checked::checkIndex<12>(&local.field_4, value18);
+                                            value_0 = local.field_0;
+                                            at<float>(child_87, value_0 + 4) = -5e+02f;
+                                            child_89 = local.field_8.get();
+                                            checked::checkIndex<12>(&local.field_4, value18 + 1);
+                                            at<float>(child_89, value_0 + 16) = 5e+02f;
+                                            child_83 = local.field_8.get();
+                                            value_C = local.field_C;
+                                            checked::checkIndex<12>(&local.field_4, value18);
                                             x = at<float>(child_83, value_0);
                                             ++local.field_14;
                                             value8 = value_0 + 24;
@@ -435,13 +378,7 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
                                                 value21 = value19;
                                             }
                                             if (value2 >= value21) break;
-                                            do {
-                                                if (child_83) {
-                                                    value = (value_C - s32(addressOf(child_83))) / 12;
-                                                    if (u32(value2) < value) break;
-                                                }
-                                                child_83 = local.field_8.get();
-                                            } while (false);
+                                            checked::checkIndex<12>(&local.field_4, value2);
                                             p = as<Vec3>(advance(child_83, value12));
                                             ++value2;
                                             value7 = value12 + 12;
@@ -452,14 +389,7 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
                                             child_83 = local.field_8.get();
                                             value12 = value7;
                                         }
-                                        do {
-                                            if (child_83) {
-                                                value22 = (value_C - s32(addressOf(child_83))) / 12;
-                                                if (value22 != 0) break;
-                                            }
-                                            value_C = local.field_C;
-                                            child_83 = local.field_8.get();
-                                        } while (false);
+                                        checked::checkIndex<12>(&local.field_4, 0);
                                         if (!child_83) {
                                             value6 = 0;
                                         }
@@ -489,6 +419,8 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
                                         (*hullHandle->field_4.get()).address = addressOf(hullHandle);
                                         child_42 = length_error_std->field_4.get();
                                         child_43 = child_42->field_4.get();
+                                        checked::checkIterator(addressOf(child_43) != addressOf(child_42));
+                                        checked::checkIterator(addressOf(child_43) != length_error_std->field_4.address);
                                         local2.field_14 = addressOf(advance(child_43, 8));
                                         local2.field_38 = 1.0f;
                                         local2.field_28 = 1.0f;
@@ -565,6 +497,7 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
                                         }
                                         else {
                                             child_8 = object2->field_8.get();
+                                            checked::checkIteratorRange(value_43, addressOf(child_8));
                                             exe::function_420830(object2, local3, object2, child_8, &local);
                                         }
                                         value_4 = object2->field_4;
@@ -575,6 +508,8 @@ void AvoidZoneManager_BuildDraftPhysicsForExistingGroup(AvoidZoneManager* self, 
                                         characterString.field_4 = 0;
                                         exe::CharacterString_AssignCounted(&characterString, &polygonPartition.field_68, s32(std::strlen(as<char>(&polygonPartition.field_68))));
                                         value_42 = object2->field_4;
+                                        const u32 count = value_42 ? u32(s32(object2->field_8.address - u32(value_42)) >> 2) : 0u;
+                                        checked::checkIndex<4>(object2, count - 1);
                                         if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));
                                         child_D82 = local.field_D8.get();
                                         if (child_D82) exe::free_BF6989(child_D82);
@@ -887,15 +822,9 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
     exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     auto* child_18 = local.field_18.get();
     auto* child_14 = local.field_14.get();
-    Object_53* child_182{};
-    if (child_14 <= child_18) {
-        child_182 = child_18;
-    }
-    else {
-        child_182 = local.field_18.get();
-        child_14 = local.field_14.get();
-    }
-    if (child_14 > child_182) child_182 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_14), addressOf(child_18));
+    checked::checkIteratorRange(addressOf(child_14), addressOf(child_18));
+    auto* child_182 = child_18;
     local.field_C.address = addressOf(child_14);
     if (child_14 != child_18) {
         local.field_0 = float(shipTuningBlock->field_0);
@@ -905,25 +834,23 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_14 == child_18) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_182));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_14 == child_182) {
         local.field_8 = float(shipTuningBlock->field_0);
         local.field_C.address = addressOf(pointer<Object_53>(0x20));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_14) < local.field_18.address);
         child_14->items_0[0].field_4 |= 0x20u;
     }
     auto* child_183 = local.field_18.get();
     auto* child_142 = local.field_14.get();
-    Object_53* child_184{};
-    if (child_142 <= child_183) {
-        child_184 = child_183;
-    }
-    else {
-        child_184 = local.field_18.get();
-        child_142 = local.field_14.get();
-    }
-    if (child_142 > child_184) child_184 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_142), addressOf(child_183));
+    checked::checkIteratorRange(addressOf(child_142), addressOf(child_183));
+    auto* child_184 = child_183;
     local.field_C.address = addressOf(child_142);
     if (child_142 != child_183) {
         local.field_0 = float(shipTuningBlock->field_8);
@@ -933,25 +860,23 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_142 == child_183) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_184));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_142 == child_184) {
         local.field_8 = float(shipTuningBlock->field_8);
         local.field_C.address = addressOf(pointer<Object_53>(0x40));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_142) < local.field_18.address);
         child_142->items_0[0].field_4 |= 0x40u;
     }
     auto* child_185 = local.field_18.get();
     auto* child_143 = local.field_14.get();
-    Object_53* child_186{};
-    if (child_143 <= child_185) {
-        child_186 = child_185;
-    }
-    else {
-        child_186 = local.field_18.get();
-        child_143 = local.field_14.get();
-    }
-    if (child_143 > child_186) child_186 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_143), addressOf(child_185));
+    checked::checkIteratorRange(addressOf(child_143), addressOf(child_185));
+    auto* child_186 = child_185;
     local.field_C.address = addressOf(child_143);
     if (child_143 != child_185) {
         local.field_0 = float(shipTuningBlock->field_10);
@@ -961,25 +886,23 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_143 == child_185) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_186));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_143 == child_186) {
         local.field_8 = float(shipTuningBlock->field_10);
         local.field_C.address = addressOf(pointer<Object_53>(0x80));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_143) < local.field_18.address);
         child_143->items_0[0].field_4 |= 0x80u;
     }
     auto* child_187 = local.field_18.get();
     auto* child_144 = local.field_14.get();
-    Object_53* child_188{};
-    if (child_144 <= child_187) {
-        child_188 = child_187;
-    }
-    else {
-        child_188 = local.field_18.get();
-        child_144 = local.field_14.get();
-    }
-    if (child_144 > child_188) child_188 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_144), addressOf(child_187));
+    checked::checkIteratorRange(addressOf(child_144), addressOf(child_187));
+    auto* child_188 = child_187;
     local.field_C.address = addressOf(child_144);
     if (child_144 != child_187) {
         local.field_0 = float(shipTuningBlock->field_20);
@@ -989,25 +912,23 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_144 == child_187) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_188));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_144 == child_188) {
         local.field_8 = float(shipTuningBlock->field_20);
         local.field_C.address = addressOf(pointer<Object_53>(0x200));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_144) < local.field_18.address);
         child_144->items_0[0].field_4 |= 0x200u;
     }
     auto* child_189 = local.field_18.get();
     auto* child_145 = local.field_14.get();
-    Object_53* child_1810{};
-    if (child_145 <= child_189) {
-        child_1810 = child_189;
-    }
-    else {
-        child_1810 = local.field_18.get();
-        child_145 = local.field_14.get();
-    }
-    if (child_145 > child_1810) child_1810 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_145), addressOf(child_189));
+    checked::checkIteratorRange(addressOf(child_145), addressOf(child_189));
+    auto* child_1810 = child_189;
     local.field_C.address = addressOf(child_145);
     if (child_145 != child_189) {
         local.field_0 = float(shipTuningBlock->field_30);
@@ -1017,25 +938,23 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_145 == child_189) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_1810));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_145 == child_1810) {
         local.field_8 = float(shipTuningBlock->field_30);
         local.field_C.address = addressOf(pointer<Object_53>(0x400));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_145) < local.field_18.address);
         child_145->items_0[0].field_4 |= 0x400u;
     }
     auto* child_1811 = local.field_18.get();
     auto* child_146 = local.field_14.get();
-    Object_53* child_1812{};
-    if (child_146 <= child_1811) {
-        child_1812 = child_1811;
-    }
-    else {
-        child_1812 = local.field_18.get();
-        child_146 = local.field_14.get();
-    }
-    if (child_146 > child_1812) child_1812 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_146), addressOf(child_1811));
+    checked::checkIteratorRange(addressOf(child_146), addressOf(child_1811));
+    auto* child_1812 = child_1811;
     local.field_C.address = addressOf(child_146);
     if (child_146 != child_1811) {
         local.field_0 = float(shipTuningBlock->field_38);
@@ -1045,25 +964,23 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_146 == child_1811) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_1812));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_146 == child_1812) {
         local.field_8 = float(shipTuningBlock->field_38);
         local.field_C.address = addressOf(pointer<Object_53>(0x800));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_146) < local.field_18.address);
         child_146->items_0[0].field_4 |= 0x800u;
     }
     auto* child_1813 = local.field_18.get();
     auto* child_147 = local.field_14.get();
-    Object_53* child_1814{};
-    if (child_147 <= child_1813) {
-        child_1814 = child_1813;
-    }
-    else {
-        child_1814 = local.field_18.get();
-        child_147 = local.field_14.get();
-    }
-    if (child_147 > child_1814) child_1814 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_147), addressOf(child_1813));
+    checked::checkIteratorRange(addressOf(child_147), addressOf(child_1813));
+    auto* child_1814 = child_1813;
     local.field_C.address = addressOf(child_147);
     if (child_147 != child_1813) {
         local.field_0 = float(shipTuningBlock->field_40);
@@ -1073,25 +990,23 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_147 == child_1813) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_1814));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_147 == child_1814) {
         local.field_8 = float(shipTuningBlock->field_40);
         local.field_C.address = addressOf(pointer<Object_53>(0x1000));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_147) < local.field_18.address);
         child_147->items_0[0].field_4 |= 0x1000u;
     }
     auto* child_1815 = local.field_18.get();
     auto* child_148 = local.field_14.get();
-    Object_53* child_1816{};
-    if (child_148 <= child_1815) {
-        child_1816 = child_1815;
-    }
-    else {
-        child_1816 = local.field_18.get();
-        child_148 = local.field_14.get();
-    }
-    if (child_148 > child_1816) child_1816 = local.field_18.get();
+    checked::checkIteratorRange(addressOf(child_148), addressOf(child_1815));
+    checked::checkIteratorRange(addressOf(child_148), addressOf(child_1815));
+    auto* child_1816 = child_1815;
     local.field_C.address = addressOf(child_148);
     if (child_148 != child_1815) {
         local.field_0 = float(shipTuningBlock->field_5C);
@@ -1101,12 +1016,16 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             if (child_148 == child_1815) break;
         }
     }
+    checked::checkIteratorRange(local.field_14.address, addressOf(child_1816));
+    checked::checkIteratorOwner(addressOf(&local.field_10), addressOf(&local.field_10));
     if (child_148 == child_1816) {
         local.field_8 = float(shipTuningBlock->field_5C);
         local.field_C.address = addressOf(pointer<Object_53>(0x2000));
         exe::STL_Pod8Vector_Append(&local.field_10, &local.field_8);
     }
     else {
+        checked::checkIterator(addressOf(&local.field_10) != 0);
+        checked::checkIterator(addressOf(child_148) < local.field_18.address);
         child_148->items_0[0].field_4 |= 0x2000u;
     }
     auto* avoidZoneManager_4 = local.avoidZoneManager_4.get();
@@ -1118,8 +1037,9 @@ void AvoidZoneManager_RebuildFromScene(AvoidZoneManager* self) {
             exe::free(child_149);
             return;
         }
-        auto* object = as<Object_54>(advance(child_149, s32(value) * 8));
-        exe::AvoidZoneManager_BuildDraftPhysicsForExistingGroup(avoidZoneManager_4, s32(at<float>(&child_149->items_0, s32(value) * 8)), object->field_4);
+        checked::checkIndexShift<3>(&local.field_10, value);
+        auto* object = as<Object_54>(advance(child_149, s32(value << 3)));
+        exe::AvoidZoneManager_BuildDraftPhysicsForExistingGroup(avoidZoneManager_4, s32(at<float>(object, 0)), object->field_4);
         ++value;
     }
 }

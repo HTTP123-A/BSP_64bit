@@ -13,10 +13,11 @@
 # resolve: exe.tsv / batches.txt / batch*.tsv = both sides' lines (union, .gitattributes merge=union does it already); a generated source = git merge-file
 #   --ours (the other side's changes merge where they do not touch the same lines), then the K3 sites/thunks the other side made in it are made again
 #   (per target: as many direct sites as base + both sides' new ones), k3_direct.h/.cpp = both sides' targets; then every step. Then build + checks.
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import collections, hashlib, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
 X64 = ROOT + '/src/x64'; OWN = X64 + '/clean/own'; K3 = X64 + '/k3'; LIST = K3 + '/batches.txt'
-REF_TREE = 'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_x'      # K3 owners check: the register test rows (as player.py REF_TREE)
+REF_TREE = _OPS + '/agents/sub/autotrain_x'      # K3 owners check: the register test rows (as player.py REF_TREE)
 GENERATED = re.compile(r'^src/x64/clean/own/(generated_|lanec_)|^src/x64/clean/own/shared/k3_direct\.(h|cpp)$|^src/x64/clean/own/exe/addresses\.h$|^src/game/exe/(functions|globals|vtables)\.h$')
 TABLES = re.compile(r'^src/game/exe/exe\.tsv$|^src/x64/k3/(batches\.txt|batch\w*\.tsv)$')
 if not os.environ.get('BSP_GAME_EXE') and not os.path.exists(ROOT + '/assets/ref/bsp_hybrid.exe'): os.environ['BSP_GAME_EXE'] = 'C:/BSP/BSP_Source/assets/ref/bsp_hybrid.exe'

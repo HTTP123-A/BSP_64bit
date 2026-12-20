@@ -1,5 +1,6 @@
 // xscript921360_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript921360_lc1g_calls.h"
 
 namespace game::xscript921360_lc1g {
@@ -89,15 +90,18 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
     for (;;) {
         auto* child_4 = object->field_4.get();
         luaValue.field_C.address = addressOf(child_0);
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) break;
         do {
             globals = exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, &luaObject3);
+            checked::checkIterator(child_0 != object->field_4.get());
             luaWatchList = as<LuaWatchList>(advance(child_0, 8));
             at<s32>(&string4, 8) = addressOf(luaWatchList);
             exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_ResolveDotPath(globals, &luaObject2, luaWatchList, &local.field_3));
             if (local.field_3 == 0) {
                 string4.construct(pointer<char>(kText_invalid));
                 characters5 = string4.characters.get();
+                checked::checkIterator(child_0 != object->field_4.get());
                 value2 = at<s32>(pointer<u8>(at<s32>(&string4, 8)), 4);
                 if (value2 == 0) value2 = game::exe::var::data::data_F899A1;
                 string5.length = 0;
@@ -132,6 +136,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                     if (!exe::LuaObject_IsLightUserdata(&luaObject2)) {
                         exe::NativeString_Assign(&string17, s32(game::exe::var::rdata::rdata_CE4390));
                         exe::NativeString_Assign(&string15, kText_x);
+                        checked::checkIterator(child_0 != object->field_4.get());
                         value_02 = luaWatchList->field_4.field_0;
                         if (value_02 == 0) value_02 = game::exe::var::data::data_F899A1;
                         exe::NativeString_Assign(&string13, value_02);
@@ -160,6 +165,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                         if (!toUserdata) {
                             exe::NativeString_Assign(&string11, s32(game::exe::var::rdata::rdata_CE4390));
                             exe::NativeString_Assign(&string9, kText_ptr_x_invalid);
+                            checked::checkIterator(child_0 != object->field_4.get());
                             value_0 = luaWatchList->field_4.field_0;
                             if (value_0 == 0) value_0 = game::exe::var::data::data_F899A1;
                             exe::NativeString_Assign(&string8, value_0);
@@ -187,6 +193,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                             exe::NativeString_Assign(&string14, callVirtual<s32>(toUserdata, 4));
                             exe::NativeString_Assign(&string10, kText_x__);
                             exe::NativeString_Assign(&string16, kText_ptr);
+                            checked::checkIterator(child_0 != object->field_4.get());
                             value_03 = luaWatchList->field_4.field_0;
                             if (value_03 == 0) value_03 = game::exe::var::data::data_F899A1;
                             exe::NativeString_Assign(&string7, value_03);
@@ -227,6 +234,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
                     if (value_4 == 0) value_4 = game::exe::var::data::data_F899A1;
                     local.field_4.construct(pointer<char>(value_4));
                     string3.construct(pointer<char>(kText_table));
+                    checked::checkIterator(child_0 != object->field_4.get());
                     value = at<s32>(pointer<u8>(at<s32>(&string4, 8)), 4);
                     if (value == 0) value = game::exe::var::data::data_F899A1;
                     string6.length = 0;
@@ -270,6 +278,7 @@ void LuaWatchList_FormatValues(LuaWatchList* self, u32) {
         exe::LuaObject_Destruct(&luaObject2, resize);
         auto* child_C = luaValue.field_C.get();
         object = pointer<Object_2>(at<s32>(&string5, 8) + 4);
+        checked::checkIterator(child_C != object->field_4.get());
         child_0 = child_C->field_0.get();
         characters = string.characters.get();
     }

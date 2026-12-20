@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h5a8f50_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5a8f50 {
@@ -13,6 +14,7 @@ void HudMapScreen_AcquireLineModel(HudMapScreen* self, const Matrix* place, floa
         exe::STL_CheckedDwordVector_Append(models, &first);
     }
     while (self->field_4D8 >= count()) {                                   // copies of the first one, as many as are needed
+        checked::checkIndex<4>(models, 0);
         const s32 copy = callVirtual<s32>((*models->field_4.get()).get(), 4, {6, 0});
         const s32 first = s32(models->field_4.address);
         if (first != 0 && count() < u32((models->field_C - first) >> 2)) {
@@ -21,9 +23,11 @@ void HudMapScreen_AcquireLineModel(HudMapScreen* self, const Matrix* place, floa
         }
         else {
             u32 inserted[2]{};
+            checked::checkIteratorRange(first, models->field_8.address);
             exe::STL_CheckedDwordVector_InsertOne(models, inserted, models, models->field_8, &copy);
         }
     }
+    checked::checkIndex<4>(models, self->field_4D8);
     auto* model = as<GeneratedModel>(models->field_4.get()[s32(self->field_4D8)].get());
     const Matrix scale{{{width, 0, 0, 0}, {0, 1.0f, 0, 0}, {0, 0, width, 0}, {0, 0, 0, 1.0f}}};
     const Matrix lift{{{1.0f, 0, 0, 0}, {0, 1.0f, 0, 0}, {0, 0, 1.0f, 0}, {0, float(u32((order * 5 + 1500) * 2)), 0, 1.0f}}};

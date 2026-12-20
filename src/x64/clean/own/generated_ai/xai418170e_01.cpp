@@ -1,5 +1,6 @@
 // xai418170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai418170e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,7 +8,8 @@ namespace game::xai418170e {
 namespace {
 // 418170
 s32 function_418170(Object_12* self, s32 index) {
-    return self->field_4 + index * 8;
+    checked::checkIndexShift<3>(self, index);
+    return s32(u32(self->field_4) + (u32(index) << 3));
 }
 
 // 42A830

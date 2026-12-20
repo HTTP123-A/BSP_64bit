@@ -105,7 +105,8 @@ PoolText wordOf(const char* line, int number) { return partOf<&PoolText::takeWor
 PoolText restOf(const char* line, int number) { return partOf<&PoolText::takeRest>(line, number); }
 
 bool TextFile::next(PoolText& line) {
-    char* const buffer = &global<char>(exe::var::data::lineBuffer);             // the game's line buffer: no end is looked at
+    char* const buffer = &global<char>(exe::var::data::lineBuffer);             // the game's line buffer
+    constexpr u32 kLongest = 4095;                                             // guard: 4096 places (modelCount F8D2C8 comes behind them); the exe writes a longer line over the data behind them
     if (!data || place >= end) return false;
     const char* text = data.get();
     s32 from = place;
@@ -113,7 +114,7 @@ bool TextFile::next(PoolText& line) {
     while (from < place && !(static_cast<signed char>(text[from]) > ' ')) ++from;
     u32 length = 0;
     for (; static_cast<u32>(from) < static_cast<u32>(place); ++from)
-        if (static_cast<signed char>(text[from]) >= ' ') buffer[length++] = text[from];
+        if (static_cast<signed char>(text[from]) >= ' ' && length < kLongest) buffer[length++] = text[from];
     buffer[length] = 0;
     ++place;
     const PoolText read(buffer);

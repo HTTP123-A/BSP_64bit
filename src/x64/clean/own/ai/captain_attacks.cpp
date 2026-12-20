@@ -13,8 +13,9 @@ void enterRam(RamState* state) {
 }
 Point meetingPoint(const Unit* target, const Point& way, float distance, const Ship* ship) {
     constexpr float kLeastSpeed = 0.4f, kMostSeconds = 12.0f, kEarly = 2.0f;
-    const Point velocity = mapPoint(velocityOf(target)), direction = distance > 0.0f ? way * (1.0f / distance) : way;
-    const float closing = std::max(dot(mapPoint(velocityOf(ship)) - velocity, direction), kLeastSpeed);
+    const Point before = mapPoint(velocityOf(target)), direction = distance > 0.0f ? Point{way.x / distance, way.y / distance} : way;   // guard: 9E20FB, 9E2103 divide by distance 0, the goal becomes not-a-number
+    const float closing = std::max(dot(mapPoint(velocityOf(ship)) - before, direction), kLeastSpeed);
+    const Point velocity = mapPoint(velocityOf(target));                    // 9E21CD: the target is asked again
     return mapPoint(positionOf(target)) + velocity * std::clamp(distance / closing - kEarly, 0.0f, kMostSeconds);
 }
 void ram(RamState* state) {
@@ -170,10 +171,10 @@ struct AttackState : CaptainState {
 };
 AT(AttackState, shoot, 8); AT(AttackState, ram, 0x14C0); AT(AttackState, circle, 0x14CC); AT(AttackState, search, 0x14E0); AT(AttackState, period, 0x14FC); AT(AttackState, states, 0x1504);
 void setState(AttackState* attack, CaptainState* state) { callVia<u32>(k3_007B6EE0, ::game::exe::fn::stateMachine::setCurrentState, &attack->states, {state}); }
-bool canRam(const AttackState* attack) {                                     // ? a ship with something for it, the goal near and not on land
+bool canRam(const CaptainState* shoot) {                                     // asked of the state "shoot" (9E87C2). ? a ship with something for it, the goal near and not on land
     constexpr float kNear = 2000.0f;
     struct Loads { u8 unknown000[0x510]; float first, second; };
-    const ShipBrain* brain = attack->task.brain.get();
+    const ShipBrain* brain = shoot->task.brain.get();
     const Ship* ship = brain->ship.get();
     if (!ship) return false;
     const auto* loads = reinterpret_cast<const Loads*>(ship->type.get());
@@ -187,24 +188,27 @@ CaptainState* bestState(AttackState* attack, const Unit* target) {
         if (call<bool>(::game::exe::fn::entity::isBelowAltitudeThird, target)) return attack->task.brain->knowsGoal ? static_cast<CaptainState*>(&attack->circle) : &attack->search;        // it is deep
         return now == &attack->ram ? &attack->ram : &attack->shoot;
     }
-    return now == &attack->ram && !isKind(target, kHeadquarters) ? &attack->ram : &attack->shoot;
+    const bool isBase = isKind(target, kHeadquarters);                      // 9E8799: asked whatever runs now
+    return now == &attack->ram && !isBase ? &attack->ram : &attack->shoot;
 }
 void chooseAttack(AttackState* attack, float seconds) {
-    if (seconds < attack->left) {
+    if (!(seconds >= attack->left)) {                                        // 9E8708 jb: also when one of them is no number
         attack->left -= seconds;
         return;
     }
     attack->left += attack->period - seconds;
     const Unit* target = attack->task.brain->target.get();
     setState(attack, target ? bestState(attack, target) : &attack->shoot);
-    if (target && attack->states.current.get() == &attack->shoot && callVia<bool>(k3_009E85B0, ::game::exe::fn::shipAi::attackMoveEngageGate, attack)) setState(attack, &attack->ram);
+    if (target && attack->states.current.get() == &attack->shoot && callVia<bool>(k3_009E85B0, ::game::exe::fn::shipAi::attackMoveEngageGate, &attack->shoot)) setState(attack, &attack->ram);
 }
 bool hasOtherCarrier(const Formation* formation, const Ship* self) {
-    for (s32 i = 0; formation && i < formation->count; ++i) {
+    bool found = false;
+    const s32 count = formation ? formation->count : 0;
+    for (s32 i = 0; i < count; ++i) {                                        // 9E8870: every member is asked, also after the first carrier
         const Unit* member = call<const Unit*>(::game::exe::fn::unitGroup::memberAt, formation, {i});
-        if (member && member != self && isKind(member, static_cast<UnitKind>(kMotherShip))) return true;
+        if (member && member != self && isKind(member, static_cast<UnitKind>(kMotherShip))) found = true;
     }
-    return false;
+    return found;
 }
 void stepAttack(AttackState* attack, float seconds) {
     const Ship* ship = attack->task.brain->ship.get();

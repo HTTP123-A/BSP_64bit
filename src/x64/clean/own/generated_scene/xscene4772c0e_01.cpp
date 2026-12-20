@@ -1,5 +1,6 @@
 // xscene4772c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4772c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -117,7 +118,9 @@ void VehicleVisualClassRegistry_DeleteAllClasses(VehicleVisualClassRegistry* sel
     for (;;) {
         auto* singleton2 = exe::VehicleVisualClassRegistry_GetSingleton(0);
         auto* child_42 = singleton2->field_4.field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(child_02), addressOf(&singleton2->field_4));
         if (child_0 == child_42) break;
+        ::game::checked::checkIteratorNode(addressOf(child_02), addressOf(child_0));
         auto* child_10 = child_0->field_10.get();
         if (child_10) {
             callVirtual(child_10, 0, {1});

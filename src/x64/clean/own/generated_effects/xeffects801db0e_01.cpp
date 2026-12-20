@@ -1,5 +1,6 @@
 // xeffects801db0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects801db0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -21,7 +22,7 @@ u32 function_802170(Object_2* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
         value = 0u;
     }
     else {
-        const u32 value2 = (self->field_8 - value_4) / 20;
+        const u32 value2 = (s32(u32(self->field_8) - value_4)) / 20;
         value = value2;
     }
     if (value < arg1) {
@@ -30,20 +31,24 @@ u32 function_802170(Object_2* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
             value3 = 0;
         }
         else {
-            const s32 value4 = (self->field_8 - value_4) / 20;
+            const s32 value4 = (s32(u32(self->field_8) - value_4)) / 20;
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         return exe::STL_Vector_InsertN(self, self, value_8, s32(arg1) - value3, &local);
     }
     if (value_4 == 0) return value;
     const s32 value_82 = self->field_8;
-    const u32 value5 = (value_82 - value_4) / 20;
+    const u32 value5 = (s32(u32(value_82) - value_4)) / 20;
     const u32 value6 = value5;
     if (arg1 >= value6) return value6;
+    checked::checkIteratorRange(value_4, value_82);
     const s32 value_42 = self->field_4;
-    const s32 value7 = value_42 + s32(arg1 * 20);
+    checked::checkIteratorRange(value_42, self->field_8);
+    const s32 value7 = s32(value_42 + arg1 * 20);
     local.field_4 = value_42;
+    checked::checkIteratorPoint(self, value7);
     const u32 result = exe::function_801A50(self, &local, self, value7, self, value_82);
     return result;
 }
@@ -388,14 +393,17 @@ void ShipUnit_StopWreckEffects(ShipUnit* self) {
     u32 value3 = 0u;
     for (;;) {
         auto* child_1118 = self->field_1118.get();
-        if (!child_1118 || value3 >= u32(self->field_111C - s32(addressOf(child_1118)) >> 2)) break;
+        if (!child_1118 || value3 >= u32(s32(u32(self->field_111C) - addressOf(child_1118)) >> 2)) break;
+        checked::checkIndex<4>(advance(self, 0x1114), value3);
         auto* child_11182 = self->field_1118.get();
         const s32 value4 = value3 * 4;
-        if (at<s32>(child_11182, s32(value3) * 4) != 0) {
+        if (at<s32>(child_11182, value4) != 0) {
+            checked::checkIndex<4>(advance(self, 0x1114), value3);
             PointEffect* pointEffect = pointer<PointEffect>(at<s32>(self->field_1118, value4));
             exe::PointEffect_StopChildren(pointEffect);
             pointEffect->field_9 = 1;
-            auto* p2 = as<Ref<Object_28>>(&self->field_1118->items_0[value4]);
+            checked::checkIndex<4>(advance(self, 0x1114), value3);
+            auto* p2 = as<Ref<Object_28>>(advance(self->field_1118, value4));
             auto* p22 = (*p2).get();
             if (p22) {
                 letGo(p22);
@@ -517,6 +525,7 @@ void UnitInstance_ApplyControlledEffectScalar(SubmarineUnit* self, Object_36* ob
 
 // 81DBD0
 Object_40* function_81DBD0(Object_39* self, Object_40* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 value_8 = self->field_8;
         exe::STL_CopyRefPtr(arg5, value_8, arg3);

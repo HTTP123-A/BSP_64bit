@@ -1,0 +1,35 @@
+{
+  "_doc": "bsptool hosts sync laptop: dua laptop ve cung bo goi logic voi may chinh (DLL dong bang, bang class, Lua). Danh sach duoi la khac biet CO CHU DICH, sync khong dung toi. Sua file nay khi doi y.",
+  "keep_ini": [
+    "r4.*",
+    "speed.*",
+    "v.*",
+    "autostart.*",
+    "status.*"
+  ],
+  "_keep_ini": "goi nao co khoa ini khop mau nay thi KHONG cai/go tren laptop/LG: [r4] / [v] tren may thu do goi R4HOST_REMOTE cua DX11 quan (host DX11 rieng tren laptop+LG, 08/12 chieu), [speed] cua auto-test, autostart/status do runner tu bat",
+  "skip_packages": [
+    "AUTORUN_MAIN",
+    "SPEED_TEST_MAIN",
+    "BSPTOOL_TEST",
+    "BSPTOOL_INITEST"
+  ],
+  "_skip_packages": "goi chi danh cho may chinh hoac goi thu cua bsptool",
+  "laptop_keep": [
+    "AUTO",
+    "PLANEDMG_EMILY",
+    "PLANEDMG_JP",
+    "PLANEDMG_US1",
+    "PLANEDMG_US2",
+    "R4HOST_REMOTE",
+    "MSL_STABLE_LUA"
+  ],
+  "_laptop_keep": "goi dang cai tren laptop ma sync khong go. R4HOST_REMOTE: DX11 cai/go (host DX11 tren may thu), sync khong dung. AUTO: auto-test giu toi khi bao hang doi laptop xong (JETLAND/SHIPSTUCK build tu cay hien tai), sau do bo AUTO khoi day va sync voi --approved AUTO. PLANEDMG_*: model-fix co y de lai tren laptop (08/12). JETLAND_CPP/SHIPSTUCK tu go trong finally cua luot thu, khong can sync go. MSL_STABLE_LUA: smartweapons 2E1881E8 nhu may chinh (dieu phoi 08/12 19:10), cai tay tren laptop+LG, sync khong go; goi pipeline dung stage tu ban nay.",
+  "needs_approval": {
+    "AUTO": "auto-test (local_8c903549)",
+    "MSL2B_SHADOW": "native-logic (local_ca7451c7)"
+  },
+  "_needs_approval": "cai/go cac goi nay chi khi chu goi dong y: --apply --approved <TEN>[,<TEN>]",
+  "_targets": "\"targets\": {\"lggram\": {...}} ghi de rieng cho mot may (vd laptop_keep khac). Hien lggram dung chung ngoai le cua laptop. Ban chep game sang LG (08/12) mang theo file cua AUTO/PLANEDMG_* nhung khong co ban ghi cai: sync bao \"co file nhung khong co ban ghi\", khong go.",
+  "targets": {}
+}

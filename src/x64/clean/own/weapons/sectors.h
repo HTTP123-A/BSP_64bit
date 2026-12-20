@@ -14,8 +14,11 @@ inline bool holdsYaw(const Sector& s, float yaw) { return isWithin(yaw, s.yawMin
 
 inline bool sectorsAllow(const Sectors& sectors, float yaw, float pitch, SectorUse use) {
     const float y = held(yaw, -kPi, kPi);
-    for (int32_t i = 0; i < sectors.count; ++i) {
-        const Sector& s = sectors.first[i];
+    // exe 7F5FC0 / 7F60A0: a pointer walk from the first sector to first + count * 20 on 32-bit addresses (no sector when they are equal), not a loop over a signed count
+    const uint32_t begin = addressOf(sectors.first), end = begin + static_cast<uint32_t>(sectors.count) * static_cast<uint32_t>(sizeof(Sector));
+    if (begin == end) return false;
+    for (uint32_t at = begin; at != end; at += static_cast<uint32_t>(sizeof(Sector))) {
+        const Sector& s = *ptr<const Sector>(at);
         if (holdsYaw(s, y) && isWithin(pitch, s.pitchMin, s.pitchMax) && (s.allows & use) != 0) return true;
     }
     return false;

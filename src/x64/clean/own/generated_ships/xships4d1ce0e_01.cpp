@@ -1,5 +1,6 @@
 // xships4d1ce0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships4d1ce0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -13,8 +14,10 @@ void function_4D1CE0(s32 value, s32 arg1, s32 arg2) {
 // 4D3A70
 void function_4D3A70(Object_1* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
     u32 local[2]{};
+    checked::checkIteratorRange(value_4, self->field_8);
     exe::function_4D17C0(self, local, self, value_4, self, value_8);
 }
 

@@ -1,5 +1,6 @@
 // xships848de0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships848de0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -17,21 +18,18 @@ Object_2* function_848DE0(Object_1* self, Object_2* object, s32 arg2, s32 arg3, 
         const s32 value3 = value_8 - value_4;
         const s32 value4 = value3 / 28;
         if (value4 != 0) {
+            checked::checkIteratorRange(value_4, value_8);
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value5 = arg3 - value_4;
             const s32 value6 = value5 / 28;
             value = value6;
-            exe::STL_Vector_InsertN(self, arg2, arg3, 1, arg4);
-            value_42 = self->field_4;
-            value2 = value_42 + value * 28;
-            object->field_4 = value2;
-            object->field_0.address = addressOf(self);
-            return object;
         }
     }
-    value = 0;
     exe::STL_Vector_InsertN(self, arg2, arg3, 1, arg4);
     value_42 = self->field_4;
-    value2 = value_42 + value * 28;
+    checked::checkIteratorRange(value_42, self->field_8);
+    value2 = s32(u32(value_42) + u32(value) * 28);
+    checked::checkIteratorPoint(self, value2);
     object->field_4 = value2;
     object->field_0.address = addressOf(self);
     return object;
@@ -54,10 +52,13 @@ void function_848EA0(Object_3* self, ScenePropertyBag* scenePropertyBag, s32 arg
             const s32 value_8 = self->field_8;
             const u32 value3 = (value_8 - value_4) / 76;
             if (addressOf(scenePropertyBag) < value3) {
+                checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
-                const s32 value4 = s32(addressOf(scenePropertyBag)) * 76 + value_42;
+                checked::checkIteratorRange(value_42, at<u32>(self, 8));
+                const s32 value4 = s32(u32(value_42) + addressOf(scenePropertyBag) * 76);
                 Object_5 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, value4);
                 exe::function_848220(self, &local, self, value4, self, value_8);
             }
         }
@@ -72,6 +73,7 @@ void function_848EA0(Object_3* self, ScenePropertyBag* scenePropertyBag, s32 arg
             value5 = value6;
         }
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(value_4, value_82);
         exe::STL_Vector_InsertN_848A10(self, self, value_82, s32(addressOf(scenePropertyBag)) - value5, &unitSlotEntry);
     }
     exe::UnitSlotEntry_Destroy(&unitSlotEntry);

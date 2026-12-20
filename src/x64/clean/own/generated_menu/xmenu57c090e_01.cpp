@@ -1,5 +1,6 @@
 // xmenu57c090e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu57c090e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -68,14 +69,20 @@ void LoadingScreen_AdvanceHint(LoadingScreen* self, s32 extra) {
         local.field_4.address = 0;
         s32 global_E087842 = g_E08784;
         const s32 global_E0877C = g_E0877C;
-        if (global_E087842 == 0 || u32(global_E0877C) >= u32(g_E08788 - global_E087842 >> 3)) global_E087842 = g_E08784;
+        if (global_E087842 == 0 || u32(global_E0877C) >= u32(g_E08788 - global_E087842 >> 3)) {
+            checked::checkIterator(false);
+            global_E087842 = g_E08784;
+        }
         exe::Localization_ResolveKeyList(g_F8BC4C, &local, global_E087842 + global_E0877C * 8);
         float x = float(local.field_0);
         if (local.field_0 < 0) x += 4.2949673e+09f;
         self->field_48 = x * 0.0625f;
         s32 global_E087843 = g_E08784;
         const s32 global_E0877C2 = g_E0877C;
-        if (global_E087843 == 0 || u32(global_E0877C2) >= u32(g_E08788 - global_E087843 >> 3)) global_E087843 = g_E08784;
+        if (global_E087843 == 0 || u32(global_E0877C2) >= u32(g_E08788 - global_E087843 >> 3)) {
+            checked::checkIterator(false);
+            global_E087843 = g_E08784;
+        }
         exe::GuiText_SetLocalisedSource(at<s32>(self, 24), extra, global_E087843 + global_E0877C2 * 8, 1);
         auto* child_4 = local.field_4.get();
         if (child_4) {
@@ -217,9 +224,9 @@ bool function_57D3E0(u32, u32) {
 // 580650
 s32 function_580650() {
     auto* child_5C = g_E198AC->field_5C.get();
-    const s32 value_4 = child_5C->field_14.field_4;
     auto* object = &child_5C->field_14;
     const s32 global_E194D8 = g_E194D8;
+    checked::checkIndex<52>(object, global_E194D8);
     return global_E194D8 * 52 + object->field_4;
 }
 

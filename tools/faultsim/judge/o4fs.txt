@@ -1,0 +1,10 @@
+# o4fs.txt - recipe of the judge objects the tree's build_judge.sh names (poison1219 19.12). One line per objects dir: name, base source tree, eps patches in order.
+# Built on big by judge/mk_o4fs.sh (it writes o4fsNN/SOURCE.txt); gate U1 (gate/judge_pin.py) checks that the judge it links names the default of build_judge.sh
+# and that SOURCE.txt holds the md5 of these patch files as they are in the tree. Change a patch -> new NN line here + build_judge.sh default + mk_o4fs.sh run.
+o4fs31	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py
+o4fs32	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py
+o4fs38	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py
+o4fs40	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py
+o4fs41	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py patch_twin.py patch_caseshow.py
+o4fs42	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py patch_callmatch.py
+o4fs43	ora_fs28	patch_x87depth.py patch_blockpair.py patch_allocopt.py patch_poisonexe.py patch_capwrap.py patch_luapad.py patch_preset.py patch_crtio.py patch_exitstop.py patch_callmatch.py patch_twin.py patch_caseshow.py patch_onetext.py

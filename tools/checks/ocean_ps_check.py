@@ -7,6 +7,15 @@
 #   - (hash lattice, 19/12) the noise hash of integer lattice points comes from the 513x513 table at t11 (CS_HashLattice): no PS variant may
 #     compute hash21 / wkHash in ALU except Worley's off-lattice second hash (wkHashOff, 9 per Worley, 16 Worleys = 144 in the wake PS);
 #     every PS variant must read t11. Sources: hash21( / wkHash( may only be called by the lattice fill, wkHashOff and the non-lattice fallback.
+#   - (wakebuf, 19/12; one path since then) the wake PS 'PS_OceanV5 wake' (/D V5_WAKE=1, alpha test) and its
+#     no-discard twin (+ V5_ATEST=0): the per-ship wake terms come from the world-space wake buffer (Texture2DArray at t16, filled by CS_WakeBuf),
+#     so these two variants fail when the asm has a `loop` (the per-ship loop came back), dynamic indexing of cb3 (cb3[r..]: per-ship data read
+#     per pixel), or no t16 (the buffer is not read). Same 144 ALU hashes allowed (the foam lace stays per pixel), t11 still required.
+#   - (wakebuf v2, 19/12) CS_WakeBuf fills only the 8 x 8 tiles the PS can read this frame; the PS must take the tile mask (t17,
+#     R8_UINT, CORE bit) before it samples t16, else it reads tiles the fill skipped (stale texels of another frame / camera): a wake
+#     variant without a t17 read fails. (Runtime twin: BSPCHECK wakebuf, culled fill vs full fill + tile-mask scan at V5 init.)
+#     A variant that fxc cannot compile is reported as "fxc failed" (the other variants are still checked) and fails the check.
+#   Sources scanned for ALU hash calls: ocean_v5_game.hlsl, wake_s2.hlsli and wake_buf.hlsli (when present).
 #   python -B tools/checks/ocean_ps_check.py [--root WT] [--hlsl FILE]     exit 0 = ok, 1 = violation
 import glob, os, re, subprocess, sys, tempfile
 ROOT = os.environ.get('BSP_WT') or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -20,8 +29,9 @@ bad = []
 with tempfile.TemporaryDirectory() as d:
     for name, defs, want, aluMax in VARIANTS:
         asm = os.path.join(d, 'a.asm')
+        if os.path.exists(asm): os.remove(asm)   # never read the asm of the previous variant
         r = subprocess.run([fxc, '/nologo', '/T', 'ps_5_0', '/O3', '/E', 'PS_OceanV5'] + defs + ['/Fc', asm, HL], capture_output=True, cwd=os.path.dirname(HL))
-        if r.returncode: bad.append('%s: fxc failed: %s' % (name, (r.stdout + r.stderr).decode('mbcs', 'replace')[-300:])); continue
+        if r.returncode or not os.path.exists(asm): bad.append('%s: fxc failed (exit %d): %s' % (name, r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])); continue
         t = open(asm, errors='replace').read()
         if 'SV_SampleIndex' in t or 'linear sample' in t or 'constant sample' in t: bad.append('%s: shades per MSAA sample (SV_SampleIndex / sample interpolation)' % name)
         has = any(l.strip().startswith(('discard', 'discard_')) for l in t.splitlines())
@@ -29,10 +39,17 @@ with tempfile.TemporaryDirectory() as d:
         alu = len(re.findall(r'456\.2', t))   # the hash's literal 456.21: one per ALU hash
         if alu > aluMax: bad.append('%s: %d ALU noise hashes (allowed %d: Worley off-lattice only) - a lattice hash went back to ALU' % (name, alu, aluMax))
         if 't11' not in t: bad.append('%s: does not read the hash lattice (t11)' % name)
-src = open(HL, encoding='utf-8', errors='replace').read() + open(os.path.join(os.path.dirname(HL), 'wake_s2.hlsli'), encoding='utf-8', errors='replace').read()
-for n, line in enumerate(src.splitlines(), 1):
-    code = line.split('//')[0]
-    if re.search(r'\b(hash21|wkHash)\s*\(', code) and not re.search(r'^\s*float (hash21|wkHash|wkHashL|wkHashOff)\(|hash21\(float2\(id\.xy\)', code):
-        bad.append('source line %d calls the ALU hash outside the lattice fill / wkHashOff: %s' % (n, code.strip()[:120]))
-print('\n'.join(bad) if bad else 'ocean_ps_check: ok (4 variants: per pixel; discard only where the alpha test needs it)')
+        if 'V5_WAKE=1' in defs:   # one path (19/12): every wake variant reads the buffer   # wakebuf: no per-ship work per pixel
+            loops = len(re.findall(r'^\s*loop\b', t, re.M)); dyn = re.findall(r'cb3\[r\d[^\]]*\]', t)
+            if loops: bad.append('%s: %d loop instruction(s) in the asm - the per-ship loop is back (the wake buffer must replace it)' % (name, loops))
+            if dyn: bad.append('%s: %d dynamic cb3 reads (e.g. %s) - per-ship constants indexed per pixel' % (name, len(dyn), dyn[0]))
+            if 't16' not in t: bad.append('%s: does not read the wake buffer (t16)' % name)
+            if 't17' not in t: bad.append('%s: does not read the tile mask (t17) - it would sample tiles CS_WakeBuf skipped this frame' % name)
+for f in (HL, os.path.join(os.path.dirname(HL), 'wake_s2.hlsli'), os.path.join(os.path.dirname(HL), 'wake_buf.hlsli')):
+    if f.endswith('wake_buf.hlsli') and not os.path.exists(f): continue
+    for n, line in enumerate(open(f, encoding='utf-8', errors='replace').read().splitlines(), 1):
+        code = line.split('//')[0]
+        if re.search(r'\b(hash21|wkHash)\s*\(', code) and not re.search(r'^\s*float (hash21|wkHash|wkHashL|wkHashOff)\(|hash21\(float2\(id\.xy\)', code):
+            bad.append('%s line %d calls the ALU hash outside the lattice fill / wkHashOff: %s' % (os.path.basename(f), n, code.strip()[:120]))
+print('\n'.join(bad) if bad else 'ocean_ps_check: ok (%d variants: per pixel; discard only where the alpha test needs it; the 2 wake variants: no per-ship loop, no dynamic cb3, read t16 + the tile mask t17)' % len(VARIANTS))
 sys.exit(1 if bad else 0)

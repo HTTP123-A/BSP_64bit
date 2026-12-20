@@ -1,5 +1,6 @@
 // xmenu62c2c0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu62c2c0f_calls.h"
 
 namespace game::xmenu62c2c0f {
@@ -25,12 +26,14 @@ void RewardsScreen_Enter(RewardsScreen* self) {
     auto* p = &self->field_238;
     const s32 value2 = at<s32>(p, 4);
     Object_6 local2{};
-    checkRange(value2, value);
+    checked::checkIteratorRange(value2, value);
+    checked::checkIteratorRange(value2, at<u32>(p, 8));
     exe::function_625A50(p, &local2, p, value2, p, value);
     const s32 value3 = at<s32>(&self->field_238, 24);
     auto* p2 = &self->field_238 + 16;
     const s32 value4 = at<s32>(p2, 4);
-    checkRange(value4, value3);
+    checked::checkIteratorRange(value4, value3);
+    checked::checkIteratorRange(value4, at<u32>(p2, 8));
     exe::function_625A50(p2, &local2, p2, value4, p2, value3);
     const s32 commitRecord = exe::MissionScoring_GetCommitRecord(g_E188A8);
     const bool yes = at<float>(pointer<String>(commitRecord), 12) == 0.0;
@@ -109,13 +112,16 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 for (;;) {
                     auto* missionScoring4 = g_E188A8.get();
                     const s32 value13 = at<s32>(&missionScoring4->field_6C0, 16);
+                    checked::checkIteratorOwner(length2, addressOf(&missionScoring4->field_6C0) + 12);
                     if (addressOf(string2.characters.get()) == u32(value13)) break;
                     auto* missionScoring5 = g_E188A8.get();
                     const s32 value14 = at<s32>(&missionScoring5->field_6C0, 4);
                     const s32 value15 = addressOf(&missionScoring5->field_6C0);
-                    const s32 value16 = addressOf(string2.characters.get() + 12);
+                    checked::checkIteratorNode(string2.length, string2.characters.address);
+                    const s32 value16 = string2.characters.address + 12;
                     at<s32>(&string2, 20) = value16;
                     auto* find = exe::NativeStringSet_Find(&g_E188A8->field_6C0, local7, value16);
+                    checked::checkIteratorOwner(at<u32>(find, 0), value15);
                     if (find->field_4 == value14) {
                         s32 collectVehicleUnlocks = exe::RewardsScreen_CollectVehicleUnlocks(self, value15, exe::function_61E350(&string2), 1);
                         if (collectVehicleUnlocks != 0) {
@@ -135,6 +141,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                                     collectVehicleUnlocks = value12;
                                 }
                             }
+                            checked::checkIterator(u32(string2.characters.address) != at<u32>(string2.length, 4));
                             exe::RewardsScreen_CollectVehicleUnlocks(self, 0, at<s32>(&string2, 20), 0);
                         }
                     }
@@ -170,10 +177,13 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         s32 value24{};
         for (;;) {
             const s32 characters3 = pointer<String>(value19)->characters.address;
+            checked::checkIteratorOwner(commitRecord2, value19);
             if (characters2 == characters3) break;
+            checked::checkIteratorNode(commitRecord2, characters2);
             const s32 value25 = characters2 + 12;
             at<s32>(&string2, 20) = value25;
             if (exe::NativeString_HasPrefixAt(value25, kText_RANK_SR, 0)) {
+                checked::checkIterator(u32(characters2) != at<u32>(commitRecord2, 4));
                 const s32 collectVehicleUnlocks2 = exe::RewardsScreen_CollectVehicleUnlocks(self, characters2, value25, 1);
                 if (collectVehicleUnlocks2 != 0) {
                     if (collectVehicleUnlocks2 > 0) {
@@ -187,12 +197,14 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                             value23 = at<s32>(pointer<char>(characters2), 4);
                             value20 = value23 != 0 ? at<s32>(pointer<char>(characters2), 8) - value23 >> 4 : 0;
                             value22 = value20 - 1;
+                            checked::checkIterator(value23 != 0 && u32(value22) < u32(s32(at<u32>(characters2, 8) - u32(value23)) >> 4));
                             value24 = at<s32>(pointer<char>(characters2), 4);
                             value21 = at<s32>(&string2, 68);
                             at<s32>(&string2, 68) = value21 - 1;
-                            at<u8>(pointer<String>(value24), value22 * 16) = 1;
+                            at<u8>(pointer<String>(value24), s32(u32(value22) * 16)) = 1;
                         } while (value21 != 1);
                     }
+                    checked::checkIterator(u32(string2.characters.address) != at<u32>(string2.length, 4));
                     exe::RewardsScreen_CollectVehicleUnlocks(self, characters2, at<s32>(&string2, 20), 0);
                 }
             }
@@ -306,6 +318,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         const s32 value_228 = self->field_228;
         const s32 value30 = addressOf(&self->field_220);
         const s32 characters4 = pointer<String>(value30)->characters.address;
+        checked::checkIteratorRange(characters4, value_228);
+        checked::checkIteratorRange(characters4, at<u32>(value30, 8));
+        checked::checkIterator(u32(value30) == addressOf(&self->field_220));
         const s32 value31 = (value_228 - characters4) / 96;
         exe::STL_RewardsScoreRows_Sort(characters4, value_228, value31);
         auto* missionScoring7 = g_E188A8.get();
@@ -315,7 +330,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         if (value_614 == 7) {
             const s32 value33 = pointer<String>(value32)->length != 0 ? kText_FE_rewards_missioncompleted : kText_FE_rewards_missionfailed;
             s32 global_E196C0 = g_E196C0;
-            if (global_E196C0 == 0 || u32(g_E196C4 - global_E196C0 >> 3) <= 1u) global_E196C0 = g_E196C0;
+            checked::checkIterator(global_E196C0 != 0 && u32(s32(u32(g_E196C4) - u32(global_E196C0)) >> 3) > 1u);
             exe::NativeString_AssignCString(global_E196C0 + 8, value33);
             exe::NativeString_Assign(&local5.field_538, kText_END_Text);
             exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(self->guiWidget_44, &local5.field_538, 1), value30, value32 + 596, 1);
@@ -338,12 +353,12 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 if (characters5 == 0) break;
                 const u32 value35 = (self->field_228 - characters5) / 96;
                 if (u32(value34) >= value35) break;
-                const s32 characters6 = self->field_220.characters.address;
-                auto* object4 = as<Object_30>(self->field_220.characters.get() + at<s32>(&string2, 48));
+                checked::checkIndex<96>(&self->field_220, value34);
+                auto* object4 = as<Object_30>(advance(self->field_220.characters.get(), at<s32>(&string2, 48)));
                 auto* cloneSubtree = exe::GuiWidget_CloneSubtree(self->guiWidget_D8, 0);
                 callVirtual(cloneSubtree, 13 /* SetVisible */, {1});
                 exe::GuiListbox_InsertRowWithData(self->guiListbox_D4, cloneSubtree, value34, 0, 0);
-                self->items_22F[self->guiListbox_D4->rowCount] = object4->field_5C == 0;
+                at<u8>(self, s32(0x22Fu + u32(self->guiListbox_D4->rowCount))) = object4->field_5C == 0;
                 exe::NativeString_Assign(&local5.field_558, kText_rank_Text);
                 const s32 value36 = value34 + 1;
                 at<s32>(&string3, 16) = value36;
@@ -412,14 +427,14 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         else {
             bool yes4{};
             if (pointer<String>(value32)->length == 0) {
-                yes4 = missionScoring7->items_18CC[s32(missionScoring7->items_18CC[8].address)]->field_28 == 1;
+                yes4 = (*advance(&missionScoring7->items_18CC[0], s32(missionScoring7->items_18CC[8].address * 4)))->field_28 == 1;
             }
             else {
-                yes4 = missionScoring7->items_18CC[s32(missionScoring7->items_18CC[8].address)]->field_28 == 0;
+                yes4 = (*advance(&missionScoring7->items_18CC[0], s32(missionScoring7->items_18CC[8].address * 4)))->field_28 == 0;
             }
             const s32 value39 = yes4 ? kText_FE_scoring_USN_wins : kText_FE_scoring_IJN_wins;
             s32 global_E196C02 = g_E196C0;
-            if (global_E196C02 == 0 || u32(g_E196C4 - global_E196C02 >> 3) <= 1u) global_E196C02 = g_E196C0;
+            checked::checkIterator(global_E196C02 != 0 && u32(s32(u32(g_E196C4) - u32(global_E196C02)) >> 3) > 1u);
             exe::NativeString_AssignCString(global_E196C02 + 8, value39);
             exe::NativeString_Assign(&local5.field_F0, kText_END_Text);
             exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(self->guiWidget_44, &local5.field_F0, 1), value30, value32 + 596, 1);
@@ -448,13 +463,13 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 if (characters8 == 0) break;
                 const u32 value42 = (self->field_228 - characters8) / 96;
                 if (u32(value41) >= value42) break;
-                const s32 characters9 = self->field_220.characters.address;
-                auto* object6 = as<Object_34>(self->field_220.characters.get() + at<s32>(&string3, 8));
+                checked::checkIndex<96>(&self->field_220, value41);
+                auto* object6 = as<Object_34>(advance(self->field_220.characters.get(), at<s32>(&string3, 8)));
                 if (object6->field_18 == 0) {
                     auto* cloneSubtree2 = exe::GuiWidget_CloneSubtree(self->guiWidget_D8, 0);
                     callVirtual(cloneSubtree2, 13 /* SetVisible */, {1});
                     exe::GuiListbox_InsertRowWithData(self->guiListbox_D4, cloneSubtree2, value41, 0, 0);
-                    self->items_22F[self->guiListbox_D4->rowCount] = object6->field_5C == 0;
+                    at<u8>(self, s32(0x22Fu + u32(self->guiListbox_D4->rowCount))) = object6->field_5C == 0;
                     exe::NativeString_Assign(&local5.field_5A8, kText_rank_Text);
                     const s32 value43 = at<s32>(&string2, 44) + 1;
                     at<s32>(&string3, 16) = value43;
@@ -546,13 +561,13 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 if (characters10 == 0) break;
                 const u32 value47 = (self->field_228 - characters10) / 96;
                 if (u32(value46) >= value47) break;
-                const s32 characters11 = self->field_220.characters.address;
-                auto* object8 = as<Object_35>(self->field_220.characters.get() + at<s32>(&string3, 8));
+                checked::checkIndex<96>(&self->field_220, value46);
+                auto* object8 = as<Object_35>(advance(self->field_220.characters.get(), at<s32>(&string3, 8)));
                 if (object8->field_18 == 1) {
                     auto* cloneSubtree3 = exe::GuiWidget_CloneSubtree(self->guiWidget_D8, 0);
                     callVirtual(cloneSubtree3, 13 /* SetVisible */, {1});
                     exe::GuiListbox_InsertRowWithData(self->guiListbox_D4, cloneSubtree3, value46, 0, 0);
-                    self->items_22F[self->guiListbox_D4->rowCount] = object8->field_5C == 0;
+                    at<u8>(self, s32(0x22Fu + u32(self->guiListbox_D4->rowCount))) = object8->field_5C == 0;
                     exe::NativeString_Assign(&local5.field_5E8, kText_rank_Text);
                     const s32 fromInt5 = exe::NativeString_FromInt(&local5.field_780, at<s32>(&string2, 44) - 5);
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree3, &local5.field_5E8, 1), value46, fromInt5, 0);
@@ -633,7 +648,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         if (part<u8>(missionScoring11->items_18CC, 1559) == 0) {
             if (!missionScoring11->items_18CC[454] && self->saveSlot == 0) {
                 s32 global_E196C03 = g_E196C0;
-                if (global_E196C03 == 0 || u32(g_E196C4 - global_E196C03 >> 3) <= 2u) global_E196C03 = g_E196C0;
+                checked::checkIterator(global_E196C03 != 0 && u32(s32(u32(g_E196C4) - u32(global_E196C03)) >> 3) > 2u);
                 exe::NativeString_AssignCString(global_E196C03 + 16, kText_FE_scoring_missionfailed);
                 missionScoring11 = g_E188A8.get();
             }
@@ -730,7 +745,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 s32 value_0 = value53;
                 for (;;) {
                     part<s32>(local4.field_0, 4) = pointer<String>(value_0)->characters.address;
+                    checked::checkIteratorOwner(value53, value_0);
                     if (value59 == part<s32>(local4.field_0, 4)) break;
+                    checked::checkIteratorNode(value53, value59);
                     auto* guiWidget_DC2 = rewardsScreen->guiWidget_DC.get();
                     at<u8>(&string2, 11) = at<s32>(pointer<char>(value59), 28) != 0;
                     auto* cloneSubtree4 = exe::GuiWidget_CloneSubtree(guiWidget_DC2, 0);
@@ -743,6 +760,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     local5.field_450.destroy();
                     string3.destroy();
                     exe::NativeString_Assign(&local5.field_5C0, kText_primary_Text);
+                    checked::checkIterator(u32(value59) != at<u32>(value53, 4));
                     const s32 substring = exe::NativeString_Substring(value59 + 12, &local5.field_7D0, 1, 0x7fffffff);
                     exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree4, &local5.field_5C0, 1), rewardsScreen, substring, -1.0f, 1);
                     local5.field_7D0.destroy();
@@ -752,15 +770,18 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(cloneSubtree4, &local5.field_194, 1), rewardsScreen, value60, 1);
                     local5.field_194.destroy();
                     Object_36* object10 = pointer<Object_36>(at<s32>(&string2, 16) + 24);
+                    checked::checkIterator(u32(value59) != at<u32>(at<u32>(&string2, 28), 4));
                     exe::function_61EC70(object10, &string4, value59 + 20);
                     part<s32>(local2.field_0, 4) = object10->field_4;
                     const s32 characters12 = string4.characters.address;
                     s32 assign2{};
+                    checked::checkIteratorOwner(string4.length, addressOf(object10));
                     if (characters12 == part<s32>(local2.field_0, 4)) {
                         assign2 = exe::NativeString_Assign(&local5.field_758, s32(game::exe::var::rdata::rdata_CE43BC));
                         at<s32>(&string2, 12) |= 2;
                     }
                     else {
+                        checked::checkIteratorNode(string4.length, characters12);
                         assign2 = exe::NativeString_FromInt(&local5.field_948, at<s32>(pointer<char>(characters12), 20));
                         at<s32>(&string2, 12) |= 1;
                     }
@@ -848,7 +869,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         s32 value65 = value63;
         for (;;) {
             const s32 characters15 = pointer<String>(value65)->characters.address;
+            checked::checkIteratorOwner(value63, value65);
             if (value64 == characters15) break;
+            checked::checkIteratorNode(value63, value64);
             auto* guiWidget_DC3 = rewardsScreen->guiWidget_DC.get();
             at<u8>(&string2, 11) = at<s32>(pointer<char>(value64), 28) != 0;
             auto* cloneSubtree5 = exe::GuiWidget_CloneSubtree(guiWidget_DC3, 0);
@@ -861,6 +884,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             local5.field_6CC.destroy();
             string3.destroy();
             exe::NativeString_Assign(&local5.field_1B4, kText_primary_Text);
+            checked::checkIterator(u32(value64) != at<u32>(at<u32>(&string2, 28), 4));
             const s32 substring2 = exe::NativeString_Substring(value64 + 12, &local5.field_968, 1, 0x7fffffff);
             exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree5, &local5.field_1B4, 1), rewardsScreen, substring2, 1);
             local5.field_968.destroy();
@@ -870,15 +894,18 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(cloneSubtree5, &local5.field_470, 1), rewardsScreen, value66, 1);
             local5.field_470.destroy();
             Object_36* object11 = pointer<Object_36>(at<s32>(&string2, 16) + 24);
+            checked::checkIterator(u32(value64) != at<u32>(at<u32>(&string2, 28), 4));
             exe::function_61EC70(object11, &string4, value64 + 20);
             part<s32>(local2.field_0, 4) = object11->field_4;
             const s32 characters16 = string4.characters.address;
             s32 assign3{};
+            checked::checkIteratorOwner(string4.length, addressOf(object11));
             if (characters16 == part<s32>(local2.field_0, 4)) {
                 assign3 = exe::NativeString_Assign(&local5.field_788, s32(game::exe::var::rdata::rdata_CE43BC));
                 at<s32>(&string2, 12) |= 8;
             }
             else {
+                checked::checkIteratorNode(string4.length, characters16);
                 assign3 = exe::NativeString_FromInt(&local5.field_978, at<s32>(pointer<char>(characters16), 20));
                 at<s32>(&string2, 12) |= 4;
             }
@@ -963,17 +990,21 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         for (;;) {
             MissionScore* missionScore = pointer<MissionScore>(at<s32>(&string2, 36));
             part<s32>(local2.field_0, 4) = pointer<String>(value71)->characters.address;
+            checked::checkIteratorOwner(value69, value71);
             if (value70 == part<s32>(local2.field_0, 4)) break;
+            checked::checkIteratorNode(value69, value70);
             at<u8>(&string3, 15) = at<s32>(pointer<char>(value70), 28) != 0;
             String* string9{};
             void* p3{};
             Object_21* object12{};
             if (at<s32>(&string2, 44) == 0) {
+                checked::checkIterator(u32(value70) != at<u32>(value69, 4));
                 string9 = pointer<String>(value70 + 12);
                 object12 = &missionScore->field_21C;
                 p3 = local8;
             }
             else {
+                checked::checkIterator(u32(value70) != at<u32>(value69, 4));
                 string9 = pointer<String>(value70 + 12);
                 object12 = &missionScore->field_240;
                 p3 = local6;
@@ -983,9 +1014,13 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             auto* object13 = &missionScore->field_21C;
             if (at<s32>(&string2, 44) != 0) object13 = &missionScore->field_240;
             auto* child_42 = object13->field_4.get();
+            checked::checkIteratorOwner(at<u32>(result2, 0), addressOf(object13));
             const bool yes5 = child_4 != child_42;
             at<u8>(&string2, 11) = yes5;
-            if (yes5) at<u8>(&string2, 11) = child_4->field_1C != 0;
+            if (yes5) {
+                checked::checkIteratorNode(at<u32>(result2, 0), addressOf(child_4));
+                at<u8>(&string2, 11) = child_4->field_1C != 0;
+            }
             auto* cloneSubtree6 = exe::GuiWidget_CloneSubtree(rewardsScreen->guiWidget_DC, 0);
             exe::NativeString_Assign(&string3, s32(game::exe::var::strings::dot));
             exe::NativeString_Assign(&local5.field_1D4, kText_number_Text);
@@ -1004,6 +1039,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             }
             else {
                 value72 = at<s32>(&string2, 32);
+                checked::checkIterator(u32(value72) != at<u32>(at<u32>(&string2, 28), 4));
                 assign4 = exe::NativeString_Substring(value72 + 12, &local5.field_7B8, 1, 0x7fffffff);
                 at<s32>(&string2, 12) |= 0x10u;
             }
@@ -1033,15 +1069,18 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(cloneSubtree6, &local5.field_1E4, 1), rewardsScreen, value75, 1);
             local5.field_1E4.destroy();
             Object_36* object14 = pointer<Object_36>(at<s32>(&string2, 16) + 24);
+            checked::checkIterator(u32(value72) != at<u32>(at<u32>(&string2, 28), 4));
             exe::function_61EC70(object14, &string4, at<s32>(&string2, 32) + 20);
             part<s32>(local4.field_0, 4) = object14->field_4;
             const s32 characters21 = string4.characters.address;
             s32 assign5{};
+            checked::checkIteratorOwner(string4.length, addressOf(object14));
             if (characters21 == part<s32>(local4.field_0, 4)) {
                 assign5 = exe::NativeString_Assign(&local5.field_9A8, s32(game::exe::var::rdata::rdata_CE43BC));
                 at<s32>(&string2, 12) |= 0x80u;
             }
             else {
+                checked::checkIteratorNode(string4.length, characters21);
                 assign5 = exe::NativeString_FromInt(&local5.field_7C8, at<s32>(pointer<char>(characters21), 20));
                 at<s32>(&string2, 12) |= 0x40u;
             }
@@ -1294,11 +1333,13 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         for (;;) {
             const s32 value99 = at<s32>(&string2, 16);
             const s32 value100 = at<s32>(pointer<String>(value99), 160);
+            checked::checkIteratorOwner(value89, u32(value99) + 156);
             if (value90 == value100) break;
             RewardsScreen* rewardsScreen3 = pointer<RewardsScreen>(at<s32>(&string2, 64));
             auto* cloneSubtree9 = exe::GuiWidget_CloneSubtree(rewardsScreen3->guiWidget_110, rewardsScreen3->field_118);
             string2.length = addressOf(cloneSubtree9);
-            exe::NativeString_Assign(&local5.field_6DC, table_E0B5E0[at<s32>(pointer<char>(value90), 12)]);
+            checked::checkIteratorNode(value89, value90);
+            exe::NativeString_Assign(&local5.field_6DC, *advance(table_E0B5E0, s32(u32(at<s32>(pointer<char>(value90), 12)) * 4)));
             exe::NativeString_Assign(&local5.field_2A4, kText_done_by_value_Text);
             exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree9, &local5.field_2A4, 1), cloneSubtree9, &local5.field_6DC, -1.0f, 1);
             local5.field_2A4.destroy();
@@ -1308,22 +1349,32 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             at<float>(&local5, 2868) = place.z;
             exe::GuiWidget_SetResolvedPosition(cloneSubtree9, &local5.field_B20.missionRecord_C);
             callVirtual(cloneSubtree9, 13 /* SetVisible */, {1});
+            checked::checkIterator(u32(value90) != at<u32>(value89, 4));
             s32 value94 = at<s32>(pointer<u8>(at<s32>(pointer<char>(value90), 20)), 0);
             MissionScore* missionScore2 = pointer<MissionScore>(value90 + 16);
             at<s32>(&string2, 40) = value94;
             at<s32>(&string2, 36) = addressOf(missionScore2);
             for (;;) {
+                checked::checkIterator(u32(value90) != at<u32>(at<u32>(&string2, 20), 4));
                 string11 = pointer<String>(value90 + 12);
                 value93 = at<s32>(string11, 8);
+                checked::checkIteratorOwner(addressOf(missionScore2), u32(value90) + 16);
                 if (value94 == value93) break;
+                checked::checkIteratorNode(addressOf(missionScore2), value94);
                 value_4 = at<s32>(pointer<u8>(at<s32>(pointer<String>(value94), 20)), 0);
                 value_02 = value94 + 16;
                 local.field_4 = value_4;
                 local.field_0 = value_02;
                 for (;;) {
+                    checked::checkIterator(u32(value94) != at<u32>(at<u32>(&string2, 36), 4));
                     value98 = at<s32>(pointer<String>(value94), 20);
+                    checked::checkIteratorOwner(value_02, u32(value94) + 16);
                     if (value_4 == value98) break;
+                    checked::checkIteratorNode(value_02, value_4);
                     string12 = pointer<String>(value_4 + 12);
+                    checked::checkIterator(u32(value94) != at<u32>(at<u32>(&string2, 36), 4));
+                    checked::checkIterator(u32(value_4) != at<u32>(value_02, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
                     value95 = at<s32>(pointer<u8>(at<s32>(&string2, 40)), 12);
                     scoreTable_21A02 = g_E188A8->scoreTable_21A0.get();
                     value92 = at<s32>(pointer<u8>(at<s32>(&string2, 24)), 12);
@@ -1331,11 +1382,18 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     rewardsScreen2 = pointer<RewardsScreen>(at<s32>(&string2, 64));
                     cloneSubtree8 = exe::GuiWidget_CloneSubtree(rewardsScreen2->guiWidget_114, rewardsScreen2->field_118);
                     exe::NativeString_Assign(&local5.field_2B4, kText_damage_value_Text);
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_02, 4));
                     fromInt8 = exe::NativeString_FromInt(&local5.field_9B8, string12->characters);
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree8, &local5.field_2B4, 1), damagePoints, fromInt8, 0);
                     local5.field_9B8.destroy();
                     local5.field_2B4.destroy();
                     exe::function_593480(&local5.field_38, at<s32>(&string2, 16) + 180);
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_02, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_02, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
                     string13 = pointer<String>(at<s32>(&string2, 24) + 12);
                     result3 = exe::function_625900(exe::STL_Map_Subscript(exe::STL_Map_Subscript_62C170(&local5.field_38, at<s32>(&string2, 40) + 12), string13), string12);
                     value96 = at<s32>(pointer<u8>(at<s32>(&string2, 24)), 12);
@@ -1343,6 +1401,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     scoreTable_21A0 = g_E188A8->scoreTable_21A0.get();
                     guiWidget = pointer<GuiWidget>(damagePoints + exe::ScoreTable_KillPoints(scoreTable_21A0, value91, value96, string12->length, float(double(*result3)), at<s32>(&string2, 44), pointer<u8>(at<s32>(&string2, 16))[589]));
                     exe::NativeString_Assign(&local5.field_4F0, kText_kills_value_Text);
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_02, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
                     string10 = pointer<String>(at<s32>(&string2, 24) + 12);
                     result4 = exe::function_625900(exe::STL_Map_Subscript(exe::STL_Map_Subscript_62C170(&local5.field_38, at<s32>(&string2, 40) + 12), string10), string12);
                     fromInt7 = exe::NativeString_FromInt(&local5.field_7D8, *result4);
@@ -1360,9 +1421,11 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                         at<float>(&local5, 2700) = place3.z;
                         exe::GuiWidget_SetResolvedPosition(cloneSubtree8, &local5.field_A78.missionRecord_C);
                         callVirtual(cloneSubtree8, 13 /* SetVisible */, {1});
+                        checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
                         if (at<s32>(pointer<u8>(at<s32>(&string2, 40)), 12) == 0) {
                             exe::NativeString_Assign(&local5.field_610, kText_done_to_value_Text);
-                            constructPrefixedHeader = exe::NativeString_ConstructPrefixedHeader(&local5.field_950, kText_FE_scoring_friendlyhit, 0, exe::NativeString_Assign(&local5.field_7F0, table_E0B5E0[string12->length]));
+                            checked::checkIterator(u32(local.field_4) != at<u32>(value_02, 4));
+                            constructPrefixedHeader = exe::NativeString_ConstructPrefixedHeader(&local5.field_950, kText_FE_scoring_friendlyhit, 0, exe::NativeString_Assign(&local5.field_7F0, *advance(table_E0B5E0, s32(u32(string12->length) * 4))));
                             exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree8, &local5.field_610, 1), 0, constructPrefixedHeader, -1.0f, 1);
                             local5.field_950.destroy();
                             local5.field_7F0.destroy();
@@ -1393,7 +1456,8 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                             value97 = characters35;
                         }
                         else {
-                            exe::NativeString_Assign(&local5.field_2F4, table_E0B5E0[string12->length]);
+                            checked::checkIterator(u32(local.field_4) != at<u32>(value_02, 4));
+                            exe::NativeString_Assign(&local5.field_2F4, *advance(table_E0B5E0, s32(u32(string12->length) * 4)));
                             exe::NativeString_Assign(&local5.field_69C, kText_done_to_value_Text);
                             exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree8, &local5.field_69C, 1), 0, &local5.field_2F4, -1.0f, 1);
                             local5.field_69C.destroy();
@@ -1559,11 +1623,13 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         for (;;) {
             const s32 value113 = at<s32>(&string2, 16);
             const s32 value114 = at<s32>(pointer<String>(value113), 172);
+            checked::checkIteratorOwner(addressOf(rewardsScreen), u32(value113) + 168);
             if (value103 == value114) break;
             RewardsScreen* rewardsScreen6 = pointer<RewardsScreen>(at<s32>(&string2, 64));
             auto* cloneSubtree12 = exe::GuiWidget_CloneSubtree(rewardsScreen6->guiWidget_110, rewardsScreen6->field_118);
             string2.length = addressOf(cloneSubtree12);
-            exe::NativeString_Assign(&local5.field_638, table_E0B5E0[at<s32>(pointer<char>(value103), 12)]);
+            checked::checkIteratorNode(addressOf(rewardsScreen), value103);
+            exe::NativeString_Assign(&local5.field_638, *advance(table_E0B5E0, s32(u32(at<s32>(pointer<char>(value103), 12)) * 4)));
             exe::NativeString_Assign(&local5.field_384, kText_done_by_value_Text);
             exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree12, &local5.field_384, 1), rewardsScreen, &local5.field_638, -1.0f, 1);
             local5.field_384.destroy();
@@ -1573,24 +1639,34 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             at<float>(&local5, 2724) = place.z;
             exe::GuiWidget_SetResolvedPosition(cloneSubtree12, &local5.field_A90.missionRecord_C);
             callVirtual(cloneSubtree12, 13 /* SetVisible */, {1});
+            checked::checkIterator(u32(value103) != at<u32>(addressOf(rewardsScreen), 4));
             s32 value105 = at<s32>(&string2, 24);
             s32 value106 = at<s32>(pointer<u8>(at<s32>(pointer<char>(value105), 20)), 0);
             MissionScore* missionScore3 = pointer<MissionScore>(value105 + 16);
             at<s32>(&string2, 40) = value106;
             at<s32>(&string2, 36) = addressOf(missionScore3);
             for (;;) {
+                checked::checkIterator(u32(value105) != at<u32>(at<u32>(&string2, 20), 4));
                 string17 = pointer<String>(value105 + 12);
                 value110 = at<s32>(string17, 8);
+                checked::checkIteratorOwner(addressOf(missionScore3), u32(value105) + 16);
                 if (value106 == value110) break;
+                checked::checkIteratorNode(addressOf(missionScore3), value106);
                 value_03 = value106 + 16;
                 local.field_4 = at<s32>(pointer<u8>(at<s32>(pointer<String>(value106), 20)), 0);
                 local.field_0 = value_03;
                 for (;;) {
+                    checked::checkIterator(u32(value106) != at<u32>(at<u32>(&string2, 36), 4));
                     value107 = at<s32>(pointer<String>(value106), 20);
                     value_42 = local.field_4;
+                    checked::checkIteratorOwner(value_03, u32(value106) + 16);
                     if (value_42 == value107) break;
+                    checked::checkIteratorNode(value_03, value_42);
                     value_43 = local.field_4;
                     string14 = pointer<String>(value_43 + 12);
+                    checked::checkIterator(u32(value106) != at<u32>(at<u32>(&string2, 36), 4));
+                    checked::checkIterator(u32(value_42) != at<u32>(value_03, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
                     value111 = at<s32>(pointer<u8>(at<s32>(&string2, 40)), 12);
                     scoreTable_21A03 = g_E188A8->scoreTable_21A0.get();
                     value109 = at<s32>(pointer<u8>(at<s32>(&string2, 24)), 12);
@@ -1598,11 +1674,18 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     rewardsScreen5 = pointer<RewardsScreen>(at<s32>(&string2, 64));
                     cloneSubtree11 = exe::GuiWidget_CloneSubtree(rewardsScreen5->guiWidget_114, rewardsScreen5->field_118);
                     exe::NativeString_Assign(&local5.field_394, kText_damage_value_Text);
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_03, 4));
                     fromInt12 = exe::NativeString_FromInt(&local5.field_8F0, string14->characters);
                     exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree11, &local5.field_394, 1), damagePoints2, fromInt12, 0);
                     local5.field_8F0.destroy();
                     local5.field_394.destroy();
                     exe::function_593480(&local5.field_2C, at<s32>(&string2, 16) + 192);
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_03, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_03, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
                     string15 = pointer<String>(at<s32>(&string2, 24) + 12);
                     result5 = exe::function_625900(exe::STL_Map_Subscript(exe::STL_Map_Subscript_62C170(&local5.field_2C, at<s32>(&string2, 40) + 12), string15), string14);
                     value104 = at<s32>(pointer<u8>(at<s32>(&string2, 24)), 12);
@@ -1610,6 +1693,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     scoreTable_21A04 = g_E188A8->scoreTable_21A0.get();
                     guiWidget2 = pointer<GuiWidget>(damagePoints2 + exe::ScoreTable_KillPoints(scoreTable_21A04, value108, value104, string14->length, float(double(*result5)), at<s32>(&string2, 44), pointer<u8>(at<s32>(&string2, 16))[589]));
                     exe::NativeString_Assign(&local5.field_560, kText_kills_value_Text);
+                    checked::checkIterator(u32(local.field_4) != at<u32>(value_03, 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 24)) != at<u32>(at<u32>(&string2, 20), 4));
+                    checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
                     string16 = pointer<String>(at<s32>(&string2, 24) + 12);
                     result6 = exe::function_625900(exe::STL_Map_Subscript(exe::STL_Map_Subscript_62C170(&local5.field_2C, at<s32>(&string2, 40) + 12), string16), string14);
                     fromInt11 = exe::NativeString_FromInt(&local5.field_820, *result6);
@@ -1627,9 +1713,11 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                         local5.field_A00.field_8 = place3.z;
                         exe::GuiWidget_SetResolvedPosition(cloneSubtree11, &local5.field_A00);
                         callVirtual(cloneSubtree11, 13 /* SetVisible */, {1});
+                        checked::checkIterator(u32(at<u32>(&string2, 40)) != at<u32>(at<u32>(&string2, 36), 4));
                         if (at<s32>(pointer<u8>(at<s32>(&string2, 40)), 12) == 0) {
                             exe::NativeString_Assign(&local5.field_6F0, kText_done_to_value_Text);
-                            constructPrefixedHeader2 = exe::NativeString_ConstructPrefixedHeader(&local5.field_830, kText_FE_scoring_friendlyhit, 0, exe::NativeString_Assign(&local5.field_900, table_E0B5E0[string14->length]));
+                            checked::checkIterator(u32(local.field_4) != at<u32>(value_03, 4));
+                            constructPrefixedHeader2 = exe::NativeString_ConstructPrefixedHeader(&local5.field_830, kText_FE_scoring_friendlyhit, 0, exe::NativeString_Assign(&local5.field_900, *advance(table_E0B5E0, s32(u32(string14->length) * 4))));
                             exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree11, &local5.field_6F0, 1), 0, constructPrefixedHeader2, -1.0f, 1);
                             local5.field_830.destroy();
                             local5.field_900.destroy();
@@ -1667,7 +1755,8 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                             value112 = characters39;
                         }
                         else {
-                            exe::NativeString_Assign(&local5.field_580, table_E0B5E0[string14->length]);
+                            checked::checkIterator(u32(local.field_4) != at<u32>(value_03, 4));
+                            exe::NativeString_Assign(&local5.field_580, *advance(table_E0B5E0, s32(u32(string14->length) * 4)));
                             exe::NativeString_Assign(&local5.field_3D4, kText_done_to_value_Text);
                             exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree11, &local5.field_3D4, 1), 0, &local5.field_580, -1.0f, 1);
                             local5.field_3D4.destroy();
@@ -1837,15 +1926,25 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             for (;;) {
                 const s32 value121 = at<s32>(&string2, 16);
                 const s32 value122 = at<s32>(pointer<String>(value121), 208);
+                checked::checkIteratorOwner(addressOf(guiWidget3), u32(value121) + 204);
                 if (value118 == value122) break;
+                checked::checkIteratorNode(addressOf(guiWidget3), value118);
                 if (at<s32>(pointer<char>(value118), 12) == 0) {
+                    checked::checkIterator(u32(value118) != at<u32>(addressOf(guiWidget3), 4));
                     s32 characters42 = at<s32>(pointer<u8>(at<s32>(pointer<char>(value118), 20)), 0);
                     MissionScore* length3 = pointer<MissionScore>(value118 + 16);
                     string2.characters.address = characters42;
                     string2.length = addressOf(length3);
                     for (;;) {
+                        checked::checkIterator(u32(value118) != at<u32>(addressOf(guiWidget3), 4));
                         value119 = at<s32>(pointer<char>(value118), 20);
+                        checked::checkIteratorOwner(addressOf(length3), u32(value118) + 16);
                         if (characters42 == value119) break;
+                        checked::checkIterator(addressOf(length3) != 0);
+                        if (u32(characters42) == at<u32>(addressOf(length3), 4)) {
+                            checked::checkIterator(false);
+                            checked::checkIterator(u32(characters42) != at<u32>(addressOf(length3), 4));
+                        }
                         remainingUnitPoints = exe::ScoreTable_RemainingUnitPoints(g_E188A8->scoreTable_21A0, at<s32>(pointer<String>(characters42), 12), at<s32>(pointer<u8>(at<s32>(&string2, 16)), 8));
                         rewardsScreen9 = pointer<RewardsScreen>(at<s32>(&string2, 64));
                         value120 = remainingUnitPoints * at<s32>(pointer<String>(characters42), 16);
@@ -1867,7 +1966,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                         exe::NativeString_Assign(&local5.field_25C, kText_done_to_value_Text);
                         assign6 = exe::NativeString_Assign(&local5.field_9A0, s32(game::exe::var::rdata::rdata_CE584C));
                         assign7 = exe::NativeString_Assign(&local5.field_880, kText_x);
-                        constructPrefixedHeader3 = exe::NativeString_ConstructPrefixedHeader(&local5.field_920, table_E0B5E0[at<s32>(pointer<String>(characters42), 12)], assign6, assign7);
+                        checked::checkIterator(u32(characters42) != at<u32>(string2.length, 4));
+                        constructPrefixedHeader3 = exe::NativeString_ConstructPrefixedHeader(&local5.field_920, *advance(table_E0B5E0, s32(u32(at<s32>(pointer<String>(characters42), 12)) * 4)), assign6, assign7);
+                        checked::checkIterator(u32(characters42) != at<u32>(string2.length, 4));
                         concat6 = exe::NativeString_Concat(exe::NativeString_ConcatInt(constructPrefixedHeader3, &local5.field_870, at<s32>(pointer<String>(characters42), 16)), &local5.field_970, assign6);
                         exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree15, &local5.field_25C, 1), assign6, concat6, -1.0f, 1);
                         local5.field_970.destroy();
@@ -1927,7 +2028,13 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             for (;;) {
                 const s32 value125 = at<s32>(&string2, 16);
                 const s32 value126 = at<s32>(pointer<String>(value125), 220);
+                checked::checkIteratorOwner(addressOf(guiWidget4), u32(value125) + 216);
                 if (value124 == value126) break;
+                checked::checkIterator(addressOf(guiWidget4) != 0);
+                if (u32(value124) == at<u32>(addressOf(guiWidget4), 4)) {
+                    checked::checkIterator(false);
+                    checked::checkIterator(u32(value124) != at<u32>(addressOf(guiWidget4), 4));
+                }
                 const s32 suicidePoints = exe::ScoreTable_SuicidePoints(g_E188A8->scoreTable_21A0, at<s32>(pointer<char>(value124), 12), at<s32>(&string2, 44), at<s32>(pointer<u8>(at<s32>(&string2, 16)), 4));
                 RewardsScreen* rewardsScreen11 = pointer<RewardsScreen>(at<s32>(&string2, 64));
                 const s32 value127 = suicidePoints * at<s32>(pointer<char>(value124), 16);
@@ -1956,7 +2063,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 exe::NativeString_Assign(&local5.field_2FC, kText_done_to_value_Text);
                 const s32 assign8 = exe::NativeString_Assign(&local5.field_940, s32(game::exe::var::rdata::rdata_CE584C));
                 const s32 assign9 = exe::NativeString_Assign(&local5.field_8B0, kText_x);
-                const s32 constructPrefixedHeader4 = exe::NativeString_ConstructPrefixedHeader(&local5.field_980, table_E0B5E0[at<s32>(pointer<char>(value124), 12)], assign8, assign9);
+                checked::checkIterator(u32(value124) != at<u32>(at<u32>(&string2, 28), 4));
+                const s32 constructPrefixedHeader4 = exe::NativeString_ConstructPrefixedHeader(&local5.field_980, *advance(table_E0B5E0, s32(u32(at<s32>(pointer<char>(value124), 12)) * 4)), assign8, assign9);
+                checked::checkIterator(u32(value124) != at<u32>(at<u32>(&string2, 28), 4));
                 const s32 concat7 = exe::NativeString_Concat(exe::NativeString_ConcatInt(constructPrefixedHeader4, &local5.field_8A0, at<s32>(pointer<char>(value124), 16)), &local5.field_930, assign8);
                 exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree17, &local5.field_2FC, 1), assign8, concat7, -1.0f, 1);
                 local5.field_930.destroy();
@@ -2138,6 +2247,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             at<s32>(&string2, 36) = length4;
             for (;;) {
                 const s32 characters43 = pointer<String>(length4)->characters.address;
+                checked::checkIteratorOwner(at<u32>(&string2, 36), length4);
                 if (value138 == characters43) break;
                 RewardsScreen* rewardsScreen15 = pointer<RewardsScreen>(at<s32>(&string2, 64));
                 auto* cloneSubtree23 = exe::GuiWidget_CloneSubtree(rewardsScreen15->guiWidget_114, rewardsScreen15->field_118);
@@ -2148,6 +2258,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 callVirtual(exe::GuiWidget_FindChildByName(cloneSubtree23, &local5.field_498, 1), 13 /* SetVisible */, {0});
                 local5.field_498.destroy();
                 exe::NativeString_Assign(&local5.field_4A8, kText_total_value_Text);
+                checked::checkIteratorNode(at<u32>(&string2, 36), value138);
                 const s32 value139 = value138 + 12;
                 const s32 fromInt18 = exe::NativeString_FromInt(&local5.field_7E0, at<s32>(pointer<String>(value138), 20));
                 exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(cloneSubtree23, &local5.field_4A8, 1), -1, fromInt18, 0);
@@ -2157,6 +2268,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 callVirtual(exe::GuiWidget_FindChildByName(cloneSubtree23, &local5.field_4B8, 1), 22 /* SetSize */, {&local5.field_1C});
                 local5.field_4B8.destroy();
                 exe::NativeString_Assign(&local5.field_4C8, kText_done_to_value_Text);
+                checked::checkIterator(u32(value138) != at<u32>(at<u32>(&string2, 36), 4));
                 exe::GuiText_SetEllipsizedSource(exe::GuiWidget_FindChildByName(cloneSubtree23, &local5.field_4C8, 1), -1, value139, -1.0f, 1);
                 local5.field_4C8.destroy();
                 local5.field_B38.field_0 = place3.x;
@@ -2262,7 +2374,8 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             at<s32>(&string2, 12) |= 0x100u;
             auto* record = exe::AwardTable_FindRecord(g_E19900 + 16, &string3);
             const s32 value145 = value144 + 1;
-            value146 = record->field_48.get()[value145];
+            checked::checkIndex<4>(advance(record, 0x44), value145);
+            value146 = at<s32>(record->field_48.get(), s32(u32(value145) * 4));
         }
         if (at<s32>(&string2, 12) & 0x100u) {
             const s32 characters46 = string3.characters.address;
@@ -2281,7 +2394,8 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             exe::NativeString_Assign(&string3, kText_RANK);
             at<s32>(&string2, 12) |= 0x200u;
             auto* record2 = exe::AwardTable_FindRecord(g_E19900 + 16, &string3);
-            value147 = record2->field_48.get()[value144];
+            checked::checkIndex<4>(advance(record2, 0x44), value144);
+            value147 = at<s32>(record2->field_48.get(), s32(u32(value144) * 4));
         }
         if (at<s32>(&string2, 12) & 0x200u) string3.destroy();
         s32 sumMultiScores{};
@@ -2399,16 +2513,20 @@ void RewardsScreen_Enter(RewardsScreen* self) {
         exe::function_61E610(advance(&string2, 20), at<s32>(p4, 4), p4);
         for (;;) {
             exe::function_61E610(&string4, at<s32>(p4, 8), p4);
+            checked::checkIteratorOwner(at<u32>(&string2, 20), string4.length);
             if (at<s32>(&string2, 24) == s32(string4.characters.address)) break;
             auto* cloneSubtree24 = exe::GuiWidget_CloneSubtree(rewardsScreen16->guiWidget_18C, rewardsScreen16->field_188);
             exe::NativeString_Assign(&local5.field_B8, kText_award_Icon);
             auto* childByName28 = exe::GuiWidget_FindChildByName(cloneSubtree24, &local5.field_B8, 1);
             local5.field_B8.destroy();
+            checked::checkIterator(at<u32>(&string2, 20) != 0);
             const s32 value157 = at<s32>(&string2, 24);
+            checked::checkIterator(u32(value157) < at<u32>(at<u32>(&string2, 20), 8));
             exe::IconAtlas_ApplyById(g_E198AC->iconAtlas_70, at<s32>(pointer<char>(value157), 4), childByName28);
             exe::NativeString_Assign(&local5.field_C8, kText_award_title_Text);
             auto* childByName29 = exe::GuiWidget_FindChildByName(cloneSubtree24, &local5.field_C8, 1);
             local5.field_C8.destroy();
+            checked::checkIterator(u32(value157) < at<u32>(at<u32>(&string2, 20), 8));
             exe::GuiText_SetLocalisedSource(childByName29, childByName28, exe::NativeString_ConstructPrefixedHeader(&local5.field_878, kText_FE_scoring_unlockedunit, childByName28, value157 + 8), 1);
             local5.field_878.destroy();
             exe::NativeString_Assign(&local5.field_D8, kText_award_detail_Text);
@@ -2450,6 +2568,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             callVirtual(cloneSubtree24, 22 /* SetSize */, {&local5.field_888});
             auto* size18 = exe::GuiWidget_GetSize(cloneSubtree24);
             local5.field_C = float(size18->field_4 + 0.006944444444444444 + local5.field_C);
+            checked::checkIterator(u32(at<u32>(&string2, 24)) < at<u32>(at<u32>(&string2, 20), 8));
             at<s32>(&string2, 24) += 16;
             rewardsScreen16 = pointer<RewardsScreen>(at<s32>(&string2, 64));
             p4 = pointer<char>(at<s32>(&string2, 28));
@@ -2461,6 +2580,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             for (;;) {
                 auto* object15 = as<Object_41>(&g_E188A8->field_6C0 + 76);
                 exe::function_61EBC0(&string4, object15->field_8, object15);
+                checked::checkIteratorOwner(at<u32>(&string2, 28), string4.length);
                 if (value158 == s32(string4.characters.address)) break;
                 RewardsScreen* rewardsScreen17 = pointer<RewardsScreen>(at<s32>(&string2, 64));
                 auto* cloneSubtree25 = exe::GuiWidget_CloneSubtree(rewardsScreen17->guiWidget_18C, rewardsScreen17->field_188);
@@ -2473,19 +2593,25 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     auto* singleton32 = exe::SizedStoragePool_GetSingleton(value159);
                     exe::SizedStoragePool_ReturnBlock(singleton32, singleton32, characters50, value159, 1);
                 }
+                checked::checkIterator(at<u32>(&string2, 28) != 0);
+                checked::checkIterator(u32(value158) < at<u32>(at<u32>(&string2, 28), 8));
                 if (at<s32>(pointer<char>(value158), 24) == 0) {
+                    checked::checkIterator(u32(value158) < at<u32>(at<u32>(&string2, 28), 8));
                     exe::IconAtlas_ApplyByName(g_E198AC->iconAtlas_70, value158 + 16, childByName31);
                 }
                 else {
+                    checked::checkIterator(u32(value158) < at<u32>(at<u32>(&string2, 28), 8));
                     exe::IconAtlas_ApplyById(g_E198AC->iconAtlas_70, at<s32>(pointer<char>(value158), 24), childByName31);
                 }
                 exe::NativeString_Assign(&local5.field_F8, kText_award_title_Text);
                 auto* childByName32 = exe::GuiWidget_FindChildByName(cloneSubtree25, &local5.field_F8, 1);
                 local5.field_F8.destroy();
+                checked::checkIterator(u32(value158) < at<u32>(at<u32>(&string2, 28), 8));
                 exe::GuiText_SetLocalisedSource(childByName32, value158, value158, 1);
                 exe::NativeString_Assign(&local5.field_108, kText_award_detail_Text);
                 auto* childByName33 = exe::GuiWidget_FindChildByName(cloneSubtree25, &local5.field_108, 1);
                 local5.field_108.destroy();
+                checked::checkIterator(u32(value158) < at<u32>(at<u32>(&string2, 28), 8));
                 exe::GuiText_SetLocalisedSource(childByName33, value158, value158 + 8, 1);
                 auto* localPosition15 = exe::GuiWidget_GetLocalPosition(childByName32);
                 local2.field_0 = localPosition15->y;
@@ -2522,6 +2648,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                 callVirtual(cloneSubtree25, 22 /* SetSize */, {&local5.field_898});
                 auto* size22 = exe::GuiWidget_GetSize(cloneSubtree25);
                 local5.field_C = float(size22->field_4 + 0.006944444444444444 + local5.field_C);
+                checked::checkIterator(u32(value158) < at<u32>(at<u32>(&string2, 28), 8));
                 value158 += 28;
             }
             exe::function_6277C0(&g_E188A8->field_650);
@@ -2538,7 +2665,9 @@ void RewardsScreen_Enter(RewardsScreen* self) {
             s32 value163 = value162;
             for (;;) {
                 part<s32>(local2.field_0, 4) = pointer<String>(value163)->characters.address;
+                checked::checkIteratorOwner(value162, value163);
                 if (value161 == part<s32>(local2.field_0, 4)) break;
+                checked::checkIteratorNode(value162, value161);
                 String* string19 = pointer<String>(value161 + 12);
                 exe::NativeString_CopyConstruct(&string, string19);
                 if (exe::ScoreTable_IsBadgeEarned(string.length, string.characters)) {
@@ -2546,6 +2675,7 @@ void RewardsScreen_Enter(RewardsScreen* self) {
                     exe::NativeString_Assign(&local5.field_118, kText_award_Icon);
                     at<s32>(&string2, 68) = addressOf(exe::GuiWidget_FindChildByName(cloneSubtree26, &local5.field_118, 1));
                     local5.field_118.destroy();
+                    checked::checkIterator(u32(at<u32>(&string2, 32)) != at<u32>(value162, 4));
                     exe::AwardRecord_CopyConstruct(&awardRecord, exe::AwardTable_FindRecord(g_E19900 + 16, string19));
                     exe::NativeString_Assign(&string3, s32(game::exe::var::strings::empty));
                     const s32 value164 = (value162 & 0xFFFFFF00u) | exe::NativeString_NotEqualCaseInsensitive(&awardRecord.field_14, &string3);

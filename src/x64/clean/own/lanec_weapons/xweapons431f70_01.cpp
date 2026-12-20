@@ -1,5 +1,6 @@
 // xweapons431f70_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xweapons431f70_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -158,8 +159,8 @@ SoundReference* SoundReference_Adopt(SoundReference* self, Object_20* object) {
 
 // 5B5DA0
 s32 function_5B5DA0(Object_52* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
-    return self->field_4 + arg1 * 28;
+    checked::checkIndex<28>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 28);
 }
 
 // 71AD50
@@ -174,11 +175,20 @@ s32 Model_FindNoteNode(Model* self, s32 arg1) {
     exe::CharacterString_AssignCounted(&characterString, arg1, s32(std::strlen(as<char>(pointer<void>(arg1)))));
     auto* child_8 = self->field_7C.field_8.get();
     auto* object = &self->field_7C;
+    checked::checkIteratorRange(object->field_4, addressOf(child_8));
     const s32 value_4 = object->field_4;
+    checked::checkIteratorRange(value_4, object->field_8.address);
     exe::ModelNoteList_FindByName_placed(&modelNoteList, object, value_4, object, child_8, &characterString);
     auto* child_82 = object->field_8.get();
+    checked::checkIteratorRange(object->field_4, addressOf(child_82));
+    const u32 owner = modelNoteList.characterString_0.address;
+    checked::checkIteratorOwner(owner, addressOf(object));
     auto* child_4 = modelNoteList.field_4.get();
-    if (child_4 != child_82) return child_4->field_4;
+    if (child_4 != child_82) {
+        checked::checkIterator(owner != 0);
+        checked::checkIterator(addressOf(child_4) < at<u32>(owner, 8));
+        return child_4->field_4;
+    }
     return 0;
 }
 
@@ -540,26 +550,38 @@ s32 function_AB1520(Bad_alloc_std* self) {
 
 // ACEC40
 s32 STL_Vector_FrameBoxState_At(Object_26* self, s32 index) {
-    const s32 value_4 = self->field_4;
-    return index * 44 + self->field_4;
+    checked::checkIndex<44>(self, index);
+    return s32(u32(self->field_4) + u32(index) * 44);
 }
 
 // AD72A0
 void FoliageSystem_DebugDraw_Provisional(FoliageSystem* self) {
     auto* object = &self->field_64;
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(object) != 0);
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         exe::FoliageGroup_DebugDrawQuadtree(child_4->foliageGroup_0);
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 4);
     }
     auto* child_42 = self->field_54.field_4.get();
     auto* object2 = &self->field_54;
+    checked::checkIteratorRange(addressOf(child_42), object2->field_8.address);
     for (;;) {
         auto* child_82 = object2->field_8.get();
+        checked::checkIteratorRange(object2->field_4.address, addressOf(child_82));
+        checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (child_42 == child_82) return;
+        checked::checkIterator(addressOf(object2) != 0);
+        checked::checkIterator(addressOf(child_42) < object2->field_8.address);
         exe::FoliageEntry_DebugDrawQuadtree_Provisional(child_42->foliageEntry_0);
+        checked::checkIterator(addressOf(child_42) < object2->field_8.address);
         child_42 = advance(child_42, 4);
     }
 }
@@ -776,16 +798,20 @@ void FoliageQuadNode_DebugDraw(FoliageQuadNode* self, Object_40* object) {
             auto* child_143 = self->field_14.get();
             if (!child_143 || value5 >= u32(self->field_18 - s32(addressOf(child_143)) >> 2)) break;
             auto* object_42 = g_F8D394.get();
+            checked::checkIndex<4>(advance(self, 16), value5);
             auto* child_144 = self->field_14.get();
-            const float z = child_144[s32(value5)]->z;
+            const float z = (*advance(child_144, s32(value5 << 2)))->z;
+            checked::checkIndex<4>(advance(self, 16), value5);
             auto* child_145 = self->field_14.get();
-            const float x29 = child_145[s32(value5)]->x + x_120;
+            const float x29 = (*advance(child_145, s32(value5 << 2)))->x + x_120;
             local.field_10 = 2e+01f;
             local.field_C = x29;
             local.field_14 = z + x_128;
+            checked::checkIndex<4>(advance(self, 16), value5);
             auto* child_146 = self->field_14.get();
-            const float z2 = child_146[s32(value5)]->z;
-            local.field_0 = self->field_14.get()[s32(value5)]->x + x_120;
+            const float z2 = (*advance(child_146, s32(value5 << 2)))->z;
+            checked::checkIndex<4>(advance(self, 16), value5);
+            local.field_0 = (*advance(self->field_14.get(), s32(value5 << 2)))->x + x_120;
             local.field_4 = 0.0f;
             local.field_8 = z2 + x_128;
             callVirtual(object_42, 45, {&local, &local.field_C, value4, value4});

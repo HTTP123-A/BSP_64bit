@@ -1,5 +1,6 @@
 // xmenu5b9d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5b9d40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -57,6 +58,7 @@ void function_5BA6D0(Object_8* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::function_5BA1F0(self, self, value_8, s32(arg1) - value3, &local);
         return;
     }
@@ -64,9 +66,12 @@ void function_5BA6D0(Object_8* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         const s32 value_82 = self->field_8;
         const u32 value5 = (value_82 - value_4) / 52;
         if (arg1 < value5) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
+            checked::checkIteratorRange(value_42, self->field_8);
             const s32 value6 = s32(arg1 * 52) + value_42;
             local.field_4 = value_42;
+            checked::checkIteratorPoint(self, value6);
             exe::function_5B8E10(self, &local, self, value6, self, value_82);
         }
     }
@@ -142,11 +147,13 @@ Unknown* Unknown_VtCF0ED8_Construct(Unknown* self) {
 
 // 5BD050
 void function_5BD050(Object_12* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
     if (child_4->field_15 != 0) {
         auto* child_8 = child_4->field_8.get();
         self->field_4.address = addressOf(child_8);
         if (child_8->field_15 == 0) return;
+        checked::checkIterator(false);
         return;
     }
     auto* child_0 = child_4->field_0.get();
@@ -173,7 +180,10 @@ void function_5BD050(Object_12* self) {
             if (child_42->field_15 != 0) break;
         }
     }
-    if (self->field_4->field_15 != 0) return;
+    if (self->field_4->field_15 != 0) {
+        checked::checkIterator(false);
+        return;
+    }
     self->field_4.address = addressOf(child_42);
 }
 
@@ -383,6 +393,7 @@ Object_12* function_5C01D0(Length_error_std* self, Object_12* object, Length_err
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_29 local{};
     u32* child_8{};
@@ -395,6 +406,7 @@ Object_12* function_5C01D0(Length_error_std* self, Object_12* object, Length_err
     }
     else {
         auto* child_42 = self->field_4.get();
+        checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             auto* child_82 = self->field_4->field_8.get();

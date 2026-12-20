@@ -134,7 +134,7 @@ inline void __fastcall initialiseTypeInfo(TypeInfo* self, int /*edx*/) {
     uint8_t& done = global<uint8_t>(game::kTypeInfoMade);
     if (done) return;
     done = 1;
-    self->name = "cGuiElement";
+    self->name = ptr<const char>(::game::exe::var::text::cGuiElement);
     TypeInfo& root = global<TypeInfo>(game::kRootTypeInfo);
     game::typeInfoInitializeRoot(&root);
     self->rootId = root.id;

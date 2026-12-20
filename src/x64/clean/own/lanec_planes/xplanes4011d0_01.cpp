@@ -1,5 +1,6 @@
 // xplanes4011d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes4011d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -124,6 +125,7 @@ Ref<Object_8>* TMPL_RefPtr_Reset(Ref<Object_8>* self, Object_8* object) {
 
 // 644290
 s32 function_644290(Object_48* self, s32 arg1) {
+    checked::checkIndex<4>(self, arg1);
     return self->field_4 + arg1 * 4;
 }
 
@@ -141,6 +143,7 @@ RetainedReference* RetainedReference_AssignFromSlot(RetainedReference* self, Ref
 
 // 7DDF80
 s32 function_7DDF80(Object_9* self, s32 arg1) {
+    checked::checkIndex<4>(self, arg1);
     return self->field_4 + arg1 * 4;
 }
 

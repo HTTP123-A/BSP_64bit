@@ -95,8 +95,10 @@ void endFromMessage(Carrier* ship, const void* note) {
 struct PlaneNote { union { FIELD(0x0C, s32, step); FIELD(0x22, u8, slot); }; };                       // a plane came to the deck ?
 bool handleMessage(Carrier* ship, const PlaneNote* note) {
     constexpr s32 kPlaneNote = 135;
-    if (isKind(note, kRunwayBreaks) || isKind(note, kHangarBreaks)) vcall<void, exe::slot::ship::startFromMessage>(ship, note);
-    else if (isKind(note, kRunwayIsMended) || isKind(note, kHangarIsMended)) vcall<void, exe::slot::ship::endFromMessage>(ship, note);
+    if (isKind(note, kRunwayBreaks)) vcall<void, exe::slot::ship::startFromMessage>(ship, note);              // asked in this order: 758EBD, 758EE0, 758F03, 758F12
+    else if (isKind(note, kRunwayIsMended)) vcall<void, exe::slot::ship::endFromMessage>(ship, note);
+    else if (isKind(note, kHangarBreaks)) vcall<void, exe::slot::ship::startFromMessage>(ship, note);
+    else if (isKind(note, kHangarIsMended)) vcall<void, exe::slot::ship::endFromMessage>(ship, note);
     else if (isKind(note, kPlaneNote)) {
         const float late = static_cast<float>(stepNumber() - note->step);
         vcall<void, exe::slot::deck::planeArrived>(ship->deck.get(), static_cast<u32>(note->slot), thiscall<void*, ::game::exe::fn::deck::planeOfNote>(note), late);   // late: only a guest looks at it
@@ -111,6 +113,7 @@ DeckTraffic* createDeck(Carrier* ship) {
     return memory ? thiscall<DeckTraffic*, ::game::exe::fn::deck::construct>(memory, ship) : nullptr;
 }
 void destructDeck(DeckTraffic* deck) {
+    *reinterpret_cast<u32*>(deck) = exe::var::rdata::rdata_CF8A58;
     if (CountedObject* const sound = deck->liftSound.get()) {
         stopEffect(sound);
         reinterpret_cast<u8*>(sound)[9] = 1;                                 // ? it may go when it is silent

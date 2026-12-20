@@ -95,7 +95,7 @@ void setPeriscope(Submarine* submarine, Periscope wanted) { if (submarine->peris
 bool isAtPeriscopeDepth(const AttackState* state) {
     constexpr float kTolerance = 2.0f, kDeep = -4.0f;                        // metres
     const Submarine* submarine = state->task.brain->submarine.get();
-    if (submarine->depthLevel != 1 && submarine->wantedHeight <= kDeep) return false;
+    if (submarine->depthLevel != 1 && !(submarine->wantedHeight > kDeep)) return false;   // exe 9E4D1F: comiss + jbe, NaN also returns false before the place is asked
     return positionOf(submarine).y > submarine->scopeHeight - kTolerance;
 }
 void raisePeriscope(AttackState* state, bool wanted) {                       // not against another submarine

@@ -2719,6 +2719,8 @@ vtable	0xD22BE4	CautiousAttackRoute	-	lifted	ai
 vtable	0xD22C44	CloseAttack	-	lifted	ai
 vtable	0xD22C2C	CloseAttackObserver	-	lifted	ai
 fn	0xBF7030	libcrt::sqrt	-	lifted	LIBCRT_sqrt
+fn	0xBFE740	libcrt::cos	-	lifted	_CIcos: st(0) = x; the result in st(0)
+fn	0xBF857A	libcrt::fmod	-	lifted	_CIfmod: st(1) = x, st(0) = the divisor; the result in st(0)
 fn	0xBF701A	libcrt::atan2	-	lifted	_CIatan2: st(1) = y, st(0) = x; the result in st(0)
 fn	0xBF8490	libcrt::atan	-	lifted	_CIatan: st(0) = x; the result in st(0)
 fn	0xA2E720	aiGroups::composePass	-	lifted	BSP_AiGroups_ComposePass
@@ -3077,6 +3079,7 @@ vtable	0xD63F94	DestructTrailResourceTable	-	lifted	? named after where it is us
 vtable	0xD64094	WaterSprayResource	-	lifted	from src/x64/clean/own/generated_ocean/xocean4015a0e_calls.h
 vtable	0xD649DC	RefCountedBase	-	lifted	from src/x64/clean/own/generated_mixed/xsharedbbc4e0e_calls.h
 vtable	0xD64940	Puff	-	lifted	from src/x64/clean/tests/writer/effects_clouds_test.cpp
+vtable	0xD64860	CloudKind	-	port	the class table of a cloud kind (effects/clouds.h CloudKind): set by the constructor and again by the destructor BC4660
 var	0xE0AFFC	planes::makeWandererValue	-	lifted	? named after where it is used
 var	0xE0B000	planes::makeWandererValue2	-	lifted	? named after where it is used
 var	0xF87268	planes::makeWandererValue3	-	lifted	? named after where it is used
@@ -24446,7 +24449,6 @@ var	0xD6472C	text::n3dLightning_mshd	-	-	? auto: text "3dLightning.mshd"
 var	0xD647D0	rdata::rdata_D647D0	-	-	? auto: no name
 var	0xD64844	text::waterdrops_mshd	-	-	? auto: text "waterdrops.mshd"
 var	0xD64854	text::CloudSystem	-	-	? auto: text "CloudSystem"
-var	0xD64860	rdata::rdata_D64860	-	-	? auto: no name
 var	0xD64868	text::cloud_mshd	-	-	? auto: text "cloud.mshd"
 var	0xD64878	rdata::rdata_D64878	-	-	? auto: no name
 var	0xD648E0	rdata::rdata_D648E0	-	-	? auto: no name

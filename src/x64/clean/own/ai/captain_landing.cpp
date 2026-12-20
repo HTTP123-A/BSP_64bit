@@ -20,7 +20,7 @@ const LandingShip* landingShipOf(const ShipBrain* brain) {
 }
 void enterLand(LandState* state) {
     const ShipBrain* brain = state->task.brain.get();
-    const LandingShip* ship = landingShipOf(brain);
+    const LandingShip* ship = landingShipOf(brain) ? landingShipOf(brain) : nullptr;   // 9E18FC, 9E1919: asked twice
     state->patience = ship ? callVirtualFloat(ship, 146) : 0.0f;
     state->untilSearch = 1.0f;
     state->isLanding = 0;

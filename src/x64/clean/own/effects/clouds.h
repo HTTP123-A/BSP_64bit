@@ -3,6 +3,7 @@
 #include "effect_parts.h"
 
 namespace effects {
+using GameText = String;                                                 // the game's text of 8 bytes: length and characters
 struct Colour4 { float red, green, blue, alpha; };
 struct Puff {
     static constexpr int kWrite = 2;                                      // (corners, , )
@@ -41,24 +42,26 @@ struct Sky {
 };
 FIELD_AT(Sky, clouds, 0x18); FIELD_AT(Sky, axes, 0x38); FIELD_AT(Sky, shadowColour, 0x60); FIELD_AT(Sky, sun, 0x94);
 
-struct CloudKind : CountedObject {
+struct CloudKind : CountedObject {                                        // the shell (exe layout, 0x90 bytes, class table D64860); the puffs it holds live in its owner (cloud_puffs.h)
     u32 unknown08;
-    String name;
+    GameText name;
     Ref<Sky> sky;
     u32 unknown18;
-    Array<Ref<Puff>> puffs;
+    Array<Ref<Puff>> puffs;                                               // the owner holds the list once it has taken the kind over: these three words are then 0
     u8 unknown28[4];
     float radius;
-    u8 unknown30[0x14];
+    s32 spheres[3];                                                       // the game's own list of the spheres of the cloud system (items, count, room)
+    float unknown3C;
+    u8 unknown40[4];
     Vec3 lowest, highest;                                                 // corners of a box around all puffs
-    void addPuff(Vec3 place, float angle, float size);                    // not where one is already
-    void sortFrom(Vec3 way);                                              // the farthest first, seen from outside in this direction
-    float computeLight(int which, Vec3 toLight, float density, float blur);                                                  // answers how bright it is on the whole
-private:
-    float lightThrough(s32 puff, float density, const Matrix& view) const;
-    void blurLight(int which, float blur);
+    u8 unknown5C[4];
+    GameText texture;
+    u32 material;                                                         // a counted object of the game: its address
+    float unknown6C[6];                                                   // a box, as the exe's BC47D0 works it out; the table's function of the puff is given the part at +6C and the part at +84
+    float unknown84[3];
 };
 FIELD_AT(CloudKind, sky, 0x14); FIELD_AT(CloudKind, puffs, 0x1C); FIELD_AT(CloudKind, radius, 0x2C); FIELD_AT(CloudKind, lowest, 0x44); FIELD_AT(CloudKind, highest, 0x50);
+FIELD_AT(CloudKind, unknown6C, 0x6C); FIELD_AT(CloudKind, unknown84, 0x84); FIELD_AT(CloudKind, texture, 0x60); FIELD_AT(CloudKind, material, 0x68); static_assert(sizeof(CloudKind) == 0x90);
 
 struct Cloud : SceneNode {
     static constexpr int kSort = 23;

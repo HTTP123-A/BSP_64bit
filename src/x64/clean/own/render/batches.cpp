@@ -44,9 +44,14 @@ void addEntry(Batch* self, Entry* entry) {
     if (self->entries.count == self->entries.capacity) self->entries.reserve(std::max(2 * self->entries.capacity, kFirstRoom));
     self->entries.append({addressOf(entry)});
 }
-void destructBatch(Batch* self) {
+void destructBatch(Batch* self) {                                         // B51D50: the entries' own resize (B51C60) to 0 twice, then the block back
+    constexpr s32 kFirstRoom = 256;                                       // B51B50: the entries' reserve takes at least 256 (a capacity below 0 gets a block of 256)
     self->table = ::game::exe::vtable::DestructBatchTable;
-    self->entries.destroy();
+    for (int pass = 0; pass < 2; ++pass) {
+        if (self->entries.capacity < 0) self->entries.reserve(kFirstRoom);
+        self->entries.resize(0);
+    }
+    release(self->entries.items.get());
     call(::game::exe::fn::counted::end, self);
 }
 void sortEntries(Ref<Entry>* first, Ref<Entry>* last, s32, u32 isBefore) {                                                   // equal entries stay in the order they came: nothing flickers

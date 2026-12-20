@@ -1,5 +1,6 @@
 // xmenu5e76d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5e76d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -29,6 +30,7 @@ bool MainMenu_CheckLiveSignIn() {
     auto* result = callVirtual<Object_5*>(g_F8A2FC.get(), 32);
     auto* child_4 = result->field_4.get();
     auto* child_42 = (*child_4).get();
+    checked::checkIterator(addressOf(child_42) != addressOf(child_4));
     const s32 value_20 = child_42->field_C.field_20;
     auto* object = as<Object_10>(advance(g_E188A8.get(), 1616));
     object->field_48 = child_42->field_C.field_1C;
@@ -347,7 +349,9 @@ void MultiModeSelector_BeginJoin(MultiModeSelector* self) {
         self->field_F8 = 2;
         return;
     }
-    callVirtual(g_F8A2FC.get(), 32);
+    auto* list = callVirtual<u8*>(g_F8A2FC.get(), 32);
+    const u32 head = at<u32>(list, 4);
+    checked::checkIterator(at<u32>(head, 0) != at<u32>(list, 4));
     if (g_E08700 != 0) exe::MultiModeSelector_SetMode(5);
     object->field_38 = exe::Game_GetEffectiveGameMode(g_E188A8);
     const u32 value_740 = g_E188A8->field_740;

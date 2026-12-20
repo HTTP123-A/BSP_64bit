@@ -9,6 +9,8 @@ namespace {
 s32 STL_BitVector_Erase(Object_31* self, s32 arg1, Object_31* object, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     Object_35& local4 = argumentObject<Object_35>(2);
     const s32 value_8 = self->field_8;
+    if (u32(value_8) > at<u32>(self, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (!addressOf(self)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = local4.field_4;
     const s32 value_82 = local4.field_8;
     auto* child_0 = local4.field_0.get();
@@ -17,12 +19,15 @@ s32 STL_BitVector_Erase(Object_31* self, s32 arg1, Object_31* object, s32 arg3, 
     local3.field_0.address = 0;
     local3.field_4 = value_4;
     local3.field_8 = value_82;
+    if (!addressOf(child_0)) call(::game::exe::fn::crt::invalidParameter, 0);
     local3.field_0.address = addressOf(child_0);
     const s32 value_83 = self->field_8;
+    if (u32(value_83) > at<u32>(self, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
     Object_33 local2{};
     local2.field_0.address = 0;
     local2.field_4 = value_83;
     local2.field_8 = 0;
+    if (!addressOf(self)) call(::game::exe::fn::crt::invalidParameter, 0);
     local2.field_0.address = addressOf(self);
     const s32 value_0 = self->field_0;
     if (value_0 != 0) exe::STL_BitIterator_Advance(&local2, value_0);
@@ -31,14 +36,17 @@ s32 STL_BitVector_Erase(Object_31* self, s32 arg1, Object_31* object, s32 arg3, 
     local.field_0 = 0;
     local.field_4 = local4.field_10;
     local.field_8 = local4.field_14;
+    if (!value_C) call(::game::exe::fn::crt::invalidParameter, 0);
     local.field_0 = value_C;
     auto* child_02 = local3.field_0.get();
     const s32 value_42 = local3.field_4;
     const s32 value_84 = local3.field_8;
     exe::function_496670(&local4, local.field_0, local.field_4, local.field_8, local2.field_0, local2.field_4, local2.field_8, child_02, value_42, value_84);
     const s32 value_85 = self->field_8;
+    if (u32(value_85) > at<u32>(self, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
     exe::function_492E50(self, (local4.field_4 - value_85 >> 2) * 32 + local4.field_8);
     const s32 value_86 = self->field_8;
+    if (u32(value_86) > at<u32>(self, 12)) call(::game::exe::fn::crt::invalidParameter, 0);
     local4.field_0.address = addressOf(self);
     local4.field_4 = value_86;
     local4.field_8 = 0;
@@ -55,10 +63,13 @@ void STL_CheckedNativeStringVector_Resize(Object_39* self, u32 arg1, s32 arg2, c
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (arg1 < u32(value_8 - value_4 >> 3)) {
+                if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
                 const s32 value_42 = self->field_4;
+                if (u32(value_42) > at<u32>(self, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
                 Object_40 local{};
                 local.field_4 = value_42;
                 const s32 value2 = value_42 + s32(arg1 * 8);
+                if (u32(value2) > at<u32>(self, 8) || u32(value2) < at<u32>(self, 4)) call(::game::exe::fn::crt::invalidParameter, 0);
                 exe::STL_CheckedNativeStringVector_EraseRange(self, &local, self, value2, self, value_8);
             }
         }
@@ -66,6 +77,7 @@ void STL_CheckedNativeStringVector_Resize(Object_39* self, u32 arg1, s32 arg2, c
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 3;
         const s32 value_82 = self->field_8;
+        if (u32(value_4) > u32(value_82)) call(::game::exe::fn::crt::invalidParameter, 0);
         exe::STL_CheckedNativeStringVector_InsertCount(self, self, value_82, s32(arg1) - value3, &string);
     }
     string.destroy();
@@ -108,11 +120,12 @@ void function_4F7AC0(s32* to, s32* to2, s32 arg3) {
 
 // 4F7DB0
 Object_5* function_4F7DB0(Object_4* self, Object_5* object, Object_4* object2, s32* to, Object_4* object3, s32* to2) {
+    if (!addressOf(object2) || addressOf(object2) != addressOf(object3)) call(::game::exe::fn::crt::invalidParameter, 0);
     if (to != to2) {
         auto* child_8 = self->field_8.get();
-        auto* p = to + (s32(addressOf(child_8) - addressOf(to2)) >> 2);
+        auto* p = advance(to, s32((addressOf(child_8) - addressOf(to2)) & ~3u));
         Object_6* object4 = pointer<Object_6>(s32(addressOf(to) - addressOf(to2)));
-        for (; to2 != child_8; ++to2) at<s32>(object4, s32(addressOf(to2))) = *to2;
+        for (; to2 != child_8; to2 = advance(to2, 4)) at<s32>(object4, s32(addressOf(to2))) = *to2;
         self->field_8.address = addressOf(p);
     }
     object->field_4.address = addressOf(to);
@@ -123,7 +136,9 @@ Object_5* function_4F7DB0(Object_4* self, Object_5* object, Object_4* object2, s
 // 4F7E80
 void function_4F7E80(Object_4* self) {
     auto* child_8 = self->field_8.get();
+    if (at<u32>(self, 4) > addressOf(child_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_4 = self->field_4.get();
+    if (addressOf(child_4) > at<u32>(self, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
     Object_5 local{};
     exe::function_4F7DB0(self, &local, self, child_4, self, child_8);
 }

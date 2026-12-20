@@ -1,5 +1,6 @@
 // xscript871d00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript871d00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -157,10 +158,13 @@ void resize_native_damageable_fake_effect_vector(Object_7* self, u32 arg1, float
         if (damageableClass_4) {
             auto* damageableClass_8 = self->damageableClass_8.get();
             if (arg1 < u32(s32(addressOf(damageableClass_8) - addressOf(damageableClass_4)) >> 4)) {
+                checked::checkIteratorRange(addressOf(damageableClass_4), addressOf(damageableClass_8));
                 auto* damageableClass_42 = self->damageableClass_4.get();
-                const s32 value2 = addressOf(advance(damageableClass_42, s32(arg1) * 16));
+                checked::checkIteratorRange(addressOf(damageableClass_42), at<u32>(self, 8));
+                const s32 value2 = addressOf(advance(damageableClass_42, s32(arg1 * 16u)));
                 Object_13 local{};
                 local.damageableClass_4.address = addressOf(damageableClass_42);
+                checked::checkIteratorPoint(self, u32(value2));
                 exe::STL_DamageableFakeEffectVector_Erase(self, &local, self, value2, self, damageableClass_8);
             }
         }
@@ -168,6 +172,7 @@ void resize_native_damageable_fake_effect_vector(Object_7* self, u32 arg1, float
     else {
         const s32 value3 = !damageableClass_4 ? 0 : s32(self->damageableClass_8.address - addressOf(damageableClass_4)) >> 4;
         auto* damageableClass_82 = self->damageableClass_8.get();
+        checked::checkIteratorRange(addressOf(damageableClass_4), addressOf(damageableClass_82));
         exe::insert_native_damageable_fake_effect_vector(self, self, damageableClass_82, s32(arg1) - value3, &local2);
     }
     auto* child_C = local2.field_C.get();

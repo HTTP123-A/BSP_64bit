@@ -1,5 +1,6 @@
 // xmenu6529c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu6529c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -86,13 +87,14 @@ s32 function_653470(Object_10* self) {
 
 // 653490
 s32 function_653490(Object_11* self, s32 index) {
-    return index * 32 + self->field_4;
+    checked::checkIterator(self->field_4 != 0 && u32(index) < u32(s32(at<u32>(self, 8) - u32(self->field_4)) >> 5));
+    return s32(u32(index) * 32 + self->field_4);
 }
 
 // 6534E0
 s32 function_6534E0(Object_12* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
-    return arg1 * 76 + self->field_4;
+    checked::checkIndex<76>(self, arg1);
+    return s32(u32(arg1) * 76 + self->field_4);
 }
 
 // 656250

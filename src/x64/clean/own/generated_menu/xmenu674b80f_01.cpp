@@ -1,5 +1,6 @@
 // xmenu674b80f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu674b80f_calls.h"
 
 namespace game::xmenu674b80f {
@@ -94,6 +95,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
     if (self->field_34C == 0) exe::HudSupportManagerScreen_RebuildUnitMarkers(self);
     exe::HudSupportManager_SyncCursorIterators(self);
     if (self->field_34C != 0) {
+        checked::checkIteratorNode(at<u32>(self, 848), at<u32>(self, 852));
         auto* child_354 = self->field_354.get();
         auto* object = as<Object_11>(&child_354->field_8);
         self->field_358.address = child_354->field_8.field_0.address;
@@ -113,7 +115,10 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
     do {
         if (self->field_1F4 != 0) {
             auto* object4 = &self->entryCursor;
-            if (object4->field_4->field_8 && object4->field_4->field_8->field_5D == 0) {
+            checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
+            const bool hasEntry = bool(object4->field_4->field_8);
+            if (hasEntry) checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
+            if (hasEntry && object4->field_4->field_8->field_5D == 0) {
                 if (self->field_1F4 == 1) {
                     exe::HudSupportManagerScreen_BuildEntries(self);
                     Object_17* child_F4{};
@@ -130,9 +135,11 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                     }
                     callVirtual(child_F4, 13, {0});
                 }
+                checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                 const s32 result = callVirtual<s32>(object4->field_4->field_8.get(), 5);
                 exe::GuiText_SetLocalisedCString(self->guiText_170, 0, result, 1);
                 exe::HudSupportManager_LayoutNameLabel(self, 0);
+                checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                 if (callVirtual<bool>(object4->field_4->field_8.get(), 23, {70})) {
                     callVirtual(self->field_1CC.get(), 34, {0, 0, 1.0f});
                     child_7C = nullptr;
@@ -168,6 +175,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                 auto* game2 = g_E188A8.get();
                 Object_22* object5 = pointer<Object_22>(at<s32>(pointer<u8>(at<s32>(game2, game2->localPlayer * 4 + 6348)), 40));
                 string.length = addressOf(object5);
+                checked::checkIteratorNode(at<u32>(self, 848), at<u32>(self, 852));
                 auto* child_3542 = self->field_354.get();
                 auto* object6 = &child_3542->field_8;
                 at<s32>(&string5, 40) = child_3542->field_8.field_0.address;
@@ -187,12 +195,12 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                     char* p4 = pointer<char>(at<s32>(characters3, 0));
                     while (p4 != characters3) {
                         child_374 = self->field_374.get();
-                        buyNode = exe::STL_List_BuyNode(child_374, child_374->field_4, p4 + 8);
+                        buyNode = exe::STL_List_BuyNode(child_374, child_374->field_4, advance(p4, 8));
                         exe::function_662A70(&self->field_370, 1);
                         child_374->field_4.address = addressOf(buyNode);
                         (*buyNode->field_4.get()).address = addressOf(buyNode);
                         characters3 = string5.characters.get();
-                        if (p4 == characters3) characters3 = string5.characters.get();
+                        checked::checkIterator(p4 != characters3);
                         p4 = pointer<char>(at<s32>(p4, 0));
                         characters2 = string2.characters.get();
                     }
@@ -213,6 +221,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                     }
                     exe::free(characters5);
                     string5.characters.address = 0;
+                    checked::checkIterator(addressOf(characters2) != at<u32>(&string5, 16));
                     characters2 = pointer<char>(at<s32>(characters2, 0));
                 }
                 exe::HudSupportManagerScreen_BuildEntries(self);
@@ -243,6 +252,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                         }
                         auto* child_2E8 = self->field_2E8.get();
                         auto* child_2E82 = (*child_2E8).get();
+                        checked::checkIterator(addressOf(child_2E82) != addressOf(child_2E8));
                         self->field_2A0.address = child_2E82->field_8.address;
                         exe::HudSupportManagerScreen_SelectWeaponValue(self);
                         if (!callVirtual<bool>(self->field_2A0.get(), 6, {15})) break;
@@ -268,6 +278,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                         if (self->field_58 == 0) {
                             auto* child_380 = self->field_380.get();
                             auto* child_3802 = (*child_380).get();
+                            checked::checkIterator(addressOf(child_3802) != addressOf(child_380));
                             self->field_3A4.address = child_3802->field_8.address;
                         }
                         else {
@@ -280,6 +291,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                         string5.characters.address = self->sizedStoragePool_54.address;
                         auto* find = exe::STL_Tree_Find(child_7C, &string4, p5);
                         string.length = addressOf(find);
+                        checked::checkIteratorOwner(at<u32>(find, 0), addressOf(child_7C));
                         if (at<s32>(pointer<u8>(string.length), 4) == s32(string5.characters.address)) {
                             self->field_334 = p52->field_134;
                         }
@@ -327,6 +339,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                 exe::function_5A0B80(advance(&string5, 12));
                 break;
             }
+            checked::checkIteratorNode(at<u32>(self, 848), at<u32>(self, 852));
             auto* child_3543 = self->field_354.get();
             auto* object7 = &child_3543->field_8;
             at<s32>(&string5, 40) = child_3543->field_8.field_0.address;
@@ -410,6 +423,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
                     }
                 }
                 else {
+                    checked::checkIteratorNode(at<u32>(self, 848), at<u32>(self, 852));
                     auto* child_3544 = self->field_354.get();
                     auto* object8 = &child_3544->field_8;
                     at<s32>(&string5, 40) = child_3544->field_8.field_0.address;
@@ -441,6 +455,7 @@ void HudSupportManagerScreen_Enter(HudSupportManagerScreen* self) {
             char* characters6{};
             if (self->field_1F4 != 0 && effectiveGameMode2 == 8) {
                 auto* object9 = &self->entryCursor;
+                checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                 if (!callVirtual<bool>(object9->field_4->field_8.get(), 23, {9})) {
                     auto* result22 = exe::function_658A60(object9);
                     if (!callVirtual<bool>((*result22).get(), 23, {69})) {

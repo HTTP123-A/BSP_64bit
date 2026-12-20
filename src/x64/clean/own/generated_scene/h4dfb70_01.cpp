@@ -1,4 +1,5 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h4dfb70_calls.h"
 
 namespace game::h4dfb70 {
@@ -77,7 +78,8 @@ void resetParty(Game* self) {
     }
     auto* records = g_E198AC->records.get();
     const s32 kind = exe::MenuRecords_FindForEntryKind(self->entryKind);
-    exe::MissionStats_ResetForMission(records->first + kind * 0x434);
+    ::game::checked::checkIndex<1076>(advance(records, 0x24), kind);
+    exe::MissionStats_ResetForMission(records->first + u32(kind) * 0x434);
 }
 
 void closeMenus(Game* self) {
@@ -219,10 +221,18 @@ void registerTextTables(Frame& frame) {
     exe::CharacterString_AssignCounted(&frame.line, names, s32(std::strlen(names)));
     exe::split_command_line(&frame.lines, &frame.line, kText_Separator);
     release(frame.line);
-    for (auto* line = frame.lines.first.get(); line != frame.lines.last.get(); ++line) {
+    auto* line = frame.lines.first.get();
+    ::game::checked::checkIteratorRange(addressOf(line), frame.lines.last.address);
+    for (;;) {
+        const u32 end = frame.lines.last.address;
+        ::game::checked::checkIteratorRange(frame.lines.first.address, end);
+        if (addressOf(line) == end) break;
+        ::game::checked::checkIterator(addressOf(line) < frame.lines.last.address);
         frame.text.construct(textOf(*line));
         exe::Localization_RegisterTableName(g_F8BC4C, &frame.text);
         frame.text.destroy();
+        ::game::checked::checkIterator(addressOf(line) < frame.lines.last.address);
+        line = advance(line, 28);
     }
     exe::Localization_ReloadTables(g_F8BC4C, 0);
     if (!frame.lines.first) return;

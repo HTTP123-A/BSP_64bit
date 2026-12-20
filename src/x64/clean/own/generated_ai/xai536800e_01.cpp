@@ -1,5 +1,6 @@
 // xai536800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai536800e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -46,6 +47,7 @@ Ref<Object_9>* function_538910(Object_4* self, Object_14* object) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -259,8 +261,10 @@ void SupportSites_CollectNonEmpty(SupportSites* self, Object_47* list, s32 filte
     for (;;) {
         if (child_0 == list->field_4.get()) return;
         if (child_0->field_14 == 0) {
+            checked::checkIterator(child_0 != list->field_4.get());
             auto* child_02 = child_0->field_0.get();
-            if (child_0 == list->field_4.get() && child_0 == list->field_4.get()) {
+            checked::checkIteratorNode(addressOf(list), addressOf(child_0));
+            if (child_0 == list->field_4.get()) {
                 child_0 = child_02;
             }
             else {
@@ -273,6 +277,7 @@ void SupportSites_CollectNonEmpty(SupportSites* self, Object_47* list, s32 filte
             }
         }
         else {
+            checked::checkIterator(child_0 != list->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }

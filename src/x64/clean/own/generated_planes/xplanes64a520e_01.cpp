@@ -1,5 +1,6 @@
 // xplanes64a520e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes64a520e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -111,6 +112,7 @@ void HudSupportManager_HighlightHangarLoadout(HudSupportManager* self) {
             do {
                 if (!callVirtual<bool>(self->field_2A0.get(), 6, {16})) {
                     string2.construct(pointer<char>(kText_circle_HL_Icon));
+                    checked::checkIterator(addressOf(child_0) != self->field_160.address);
                     childByName = exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string2, 1);
                     callVirtual(childByName, 13, {value == self->field_334});
                     characters = string2.characters.get();
@@ -120,6 +122,7 @@ void HudSupportManager_HighlightHangarLoadout(HudSupportManager* self) {
                 else {
                     value2 = self->field_334 - 1;
                     string.construct(pointer<char>(kText_circle_HL_Icon));
+                    checked::checkIterator(addressOf(child_0) != self->field_160.address);
                     callVirtual(exe::GuiWidget_FindChildByName(child_0->guiWidget_8, &string, 1), 13, {value == value2});
                     characters = string.characters.get();
                     if (!characters) break;
@@ -129,6 +132,7 @@ void HudSupportManager_HighlightHangarLoadout(HudSupportManager* self) {
                 singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
                 exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
             } while (false);
+            checked::checkIterator(addressOf(child_0) != self->field_160.address);
             child_0 = child_0->field_0.get();
             ++value;
             if (value > exe::function_951F10(self->field_2A0)) break;

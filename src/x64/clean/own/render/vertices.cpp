@@ -20,6 +20,12 @@ AT(Stream, position, 0x10); AT(Stream, picture, 0x28); AT(Stream, colourAt, 0x34
 u32 placeOf(const Stream& s, const Place& place, u32 point) { return s.bytes.address + s.stride * point + static_cast<u32>(place.offset); }   // 32-bit, wraps like the exe
 const u8* numbersAt(const Stream& s, const Place& place, u32 point) { return reinterpret_cast<const u8*>(static_cast<uintptr_t>(placeOf(s, place, point))); }
 const Range& rangeOf(const Stream& s, s32 i) { return *reinterpret_cast<const Range*>(static_cast<uintptr_t>(s.ranges.address + static_cast<u32>(i) * 32u)); }
+// DIFFS1219: 476ACF..476ADC (readNormal 70FFE9, readPicturePlace 710215): `fmul; fadd; fstp dword` on the x87: the product is rounded to its precision (24 bits on the game's
+// thread, 53 on the workers) and only the sum to a float
+float inRange(float size, float part, float start) {
+    if ((game::cpu().cw & 0x300) == 0) return size * part + start;
+    return static_cast<float>(static_cast<double>(size) * part + start);
+}
 // half floats: the exe asks D3DX (D3DXFloat16To32Array through its import thunk A4C2AE, stdcall out, in, count; ecx = the numbers' address)
 template <int N> std::array<float, N> halves(const Stream& s, const Place& place, u32 point) {
     std::array<float, N> out{}; const u32 at = placeOf(s, place, point);
@@ -52,7 +58,7 @@ Vec3* readPosition(Stream* self, Vec3* out, u32 point) {
     if (!self->ranges) { *out = numberAt<Vec3>(numbersAt(*self, self->position, point), 0); return out; }
     const Range& range = rangeOf(*self, self->position.range);
     const Vec3 part = unpackPosition(*self, point);
-    *out = {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y, range.size.z * part.z + range.start.z};
+    *out = {inRange(range.size.x, part.x, range.start.x), inRange(range.size.y, part.y, range.start.y), inRange(range.size.z, part.z, range.start.z)};
     return out;
 }
 // readNormal / readPicturePlace (70FDB0 / 7100A0) know fewer packings than readPosition, each its own: a packing they do not know leaves the numbers
@@ -76,7 +82,7 @@ Vec3* readNormal(Stream* self, Vec3* out, u32 point) {
     if (!self->ranges) { *out = numberAt<Vec3>(numbersAt(*self, self->normal, point), 0); return out; }
     const Range& range = rangeOf(*self, self->normal.range);
     const Vec3 part = unpackNormal(*self, point);
-    *out = {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y, range.size.z * part.z + range.start.z};
+    *out = {inRange(range.size.x, part.x, range.start.x), inRange(range.size.y, part.y, range.start.y), inRange(range.size.z, part.z, range.start.z)};
     return out;
 }
 Vec2 unpackPicture(const Stream& s, const u8* bytes, s32 type, u32 point) {
@@ -97,7 +103,7 @@ Vec2* readPicturePlace(Stream* self, Vec2* out, u32 point) {
     } else {
         const Range& range = rangeOf(*self, self->picture.range);
         const Vec2 part = unpackPicture(*self, bytes, self->picture.type, point);
-        *out = {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y};
+        *out = {inRange(range.size.x, part.x, range.start.x), inRange(range.size.y, part.y, range.start.y)};
     }
     return out;
 }

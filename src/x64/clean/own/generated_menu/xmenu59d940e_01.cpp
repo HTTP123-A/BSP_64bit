@@ -1,5 +1,6 @@
 // xmenu59d940e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu59d940e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -103,7 +104,9 @@ Object_19* HudMapScreen_PickNearestUnit(HudMapScreen* self, s32 flag) {
     u32 local3[3]{};
     for (;;) {
         auto* child_4 = self->field_4F4.field_4.get();
+        checked::checkIteratorOwner(addressOf(child_02), addressOf(&self->field_4F4));
         if (child_0 == child_4) break;
+        checked::checkIteratorNode(addressOf(child_02), addressOf(child_0));
         auto* child_10 = child_0->field_10.get();
         if (child_10 && child_10->field_8 != 0 && callVirtual<bool>(child_10->field_4.get(), 23, {2}) && (value == 0u || callVirtual<u32>(child_10->field_4.get(), 80) != value) && !callVirtual<bool>(child_10->field_4.get(), 23, {43}) && !callVirtual<bool>(child_10->field_4.get(), 23, {52})) {
             auto* result = callVirtual<float*>(child_10->field_4.get(), 49, {local2});
@@ -230,8 +233,10 @@ Object_17* HudMapScreen_FindUnitIcon(HudMapScreen* self, u32 arg1) {
     Object_20 local{};
     exe::function_5A1800(object, &local, &local2);
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorOwner(at<u32>(&local, 0), addressOf(&self->field_4F4));
     auto* child_42 = local.field_4.get();
     if (child_42 == child_4) return nullptr;
+    checked::checkIteratorNode(at<u32>(&local, 0), addressOf(child_42));
     return child_42->field_10.get();
 }
 

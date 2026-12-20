@@ -1,5 +1,6 @@
 // xeffects47c210e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects47c210e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -231,6 +232,7 @@ void* function_48D330(u32 value, Record54* record54, s32 arg2, Object_3* object)
 
 // 48E100
 Object_20* function_48E100(Object_19* self, Object_20* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::STL_Record54Range_Copy(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;

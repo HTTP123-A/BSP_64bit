@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h45dca0_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h45dca0 {
@@ -11,6 +12,7 @@ MovieTrack* EngineMovie_FindCameraTrack(EngineMovie* self) {
     for (;;) {
         auto* child_68 = self->field_68.get();
         if (!child_68 || value >= u32(self->field_6C - s32(addressOf(child_68)) >> 2)) return nullptr;
+        checked::checkIndex<4>(advance(self, 100), value);
         auto* copyName = exe::MovieTrack_CopyName(self->field_68.get()[s32(value)], &string);
         const s32 value_4 = copyName->field_4;
         bool yes{};
@@ -21,7 +23,10 @@ MovieTrack* EngineMovie_FindCameraTrack(EngineMovie* self) {
             yes = exe::stricmp(value_4, kText_CameraPosition_01) == 0;
         }
         string.destroy();
-        if (yes) return self->field_68.get()[s32(value)].get();
+        if (yes) {
+            checked::checkIndex<4>(advance(self, 100), value);
+            return self->field_68.get()[s32(value)].get();
+        }
         ++value;
     }
 }

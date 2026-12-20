@@ -1,5 +1,6 @@
 // xcamera_and_input4bf010e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input4bf010e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -31,7 +32,7 @@ void function_4C3230(Object_3* self, s32 i, s32* to, u32, u32, u32) {
 // 4C4300
 // to polish: 2 places without a name
 void GameInputContexts_ApplyLevels(GameInputContexts* self, s32 level) {
-    auto* gameInputContexts = advance(self, (level + 86) * 16);
+    auto* gameInputContexts = advance(self, s32((u32(level) + 86) << 4));
     s32 value{};
     u32 i{};
     for (;;) {
@@ -42,7 +43,8 @@ void GameInputContexts_ApplyLevels(GameInputContexts* self, s32 level) {
             ++value2;
         } while (value2 < 26);
         for (i = 0u; i < exe::function_4B4C50(gameInputContexts); ++i) {
-            value = gameInputContexts->field_4.get()[i];
+            checked::checkIndex<4>(gameInputContexts, i);
+            value = at<s32>(gameInputContexts->field_4, s32(i << 2));
             if (exe::InputManager_GetContextLevel(singleton, value) < level) exe::InputManager_SetContextLevel(singleton, value, level);
         }
         if (level <= 1) return;
@@ -80,11 +82,12 @@ void function_4C5620(Object_1* object, Object_1* object2, Object_1* object3) {
 
 // 4C8630
 Object_9* function_4C8630(Object_8* self, Object_9* object, Object_8* object2, s32* to, Object_8* object3, s32* to2) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (to != to2) {
         auto* child_8 = self->field_8.get();
-        auto* p = to + (s32(addressOf(child_8) - addressOf(to2)) >> 2);
+        auto* p = advance(to, s32((addressOf(child_8) - addressOf(to2)) & 0xFFFFFFFCu));
         Object_10* object4 = pointer<Object_10>(s32(addressOf(to) - addressOf(to2)));
-        for (; to2 != child_8; ++to2) at<s32>(object4, s32(addressOf(to2))) = *to2;
+        for (; to2 != child_8; to2 = advance(to2, 4)) at<s32>(object4, s32(addressOf(to2))) = *to2;
         self->field_8.address = addressOf(p);
     }
     object->field_4.address = addressOf(to);
@@ -95,7 +98,9 @@ Object_9* function_4C8630(Object_8* self, Object_9* object, Object_8* object2, s
 // 4CB1E0
 void function_4CB1E0(Object_8* self) {
     auto* child_8 = self->field_8.get();
+    checked::checkIteratorRange(at<u32>(self, 4), addressOf(child_8));
     auto* child_4 = self->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(self, 8));
     Object_9 local{};
     exe::function_4C8630(self, &local, self, child_4, self, child_8);
 }

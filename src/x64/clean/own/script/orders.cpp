@@ -100,12 +100,14 @@ void pilotBomb(Call& call) {
     give(unit, canRam(unit) ? Order::Ram : unit->is(Kind::LevelBomber) ? Order::LevelBomb : Order::DiveBomb, call.target(1));
 }
 // PilotMoveToRange(plane, target [, metres]): the order is done within that distance
+// After the order the exe makes the world matrix of the plane fresh three times over (8A472F..8A475A: places it does not use)
 void pilotMoveToRange(Call& call) {
-    const Unit* const unit = call.object(0);
+    Unit* const unit = call.object(0);
     if (unit == nullptr) return;
     CommandTarget target = call.target(1);
     if (call.count() == 3) target.radius = call.number(2);
     give(unit, Order::Move, target);
+    for (int32_t i = 0; i < 3; ++i) (void)unit->matrix();
 }
 // PilotGunFire(squadron, target): a dogfight with planes, otherwise an attack on what is below
 void pilotGunFire(Call& call) {

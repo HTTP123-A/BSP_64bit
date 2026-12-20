@@ -122,10 +122,13 @@ bool UnmountNativeVfsName(BSP* self, Object_13* object, s32 arg2) {
     bool leave = false;
     for (;;) {
         auto* child_4 = vfsMountTree->field_4.get();
+        if (addressOf(vfsMountTree_0) == 0 || addressOf(vfsMountTree_0) != addressOf(vfsMountTree)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == child_4) {
             leave = true;
             break;
         }
+        if (addressOf(vfsMountTree_0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(child_0) == at<u32>(addressOf(vfsMountTree_0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* child_18 = child_0->field_18.get();
         const s32 value_0 = child_18->field_8.field_0;
         const s32 value_02 = object->field_0;
@@ -142,6 +145,7 @@ bool UnmountNativeVfsName(BSP* self, Object_13* object, s32 arg2) {
                 stricmp = exe::stricmp(object2->field_4, object->field_4);
             }
             if (stricmp == 0) {
+                if (addressOf(child_0) == addressOf(vfsMountTree_0->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
                 const s32 value_10 = child_0->field_10;
                 const s32 value = path.at;
                 if (value_10 == value) {
@@ -167,6 +171,7 @@ bool UnmountNativeVfsName(BSP* self, Object_13* object, s32 arg2) {
         as<String>(&path)->destroy();
         return false;
     }
+    if (addressOf(child_0) == addressOf(vfsMountTree_0->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_182 = child_0->field_18.get();
     letGo(child_182);
     exe::VfsMountTree_EraseIterator(vfsMountTree, &vfs, vfsMountTree_0, child_0);

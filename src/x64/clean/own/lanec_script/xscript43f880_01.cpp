@@ -1,5 +1,6 @@
 // xscript43f880_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript43f880_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -8,7 +9,8 @@ namespace game::xscript43f880 {
 namespace {
 // 43F880
 s32 function_43F880(Object_48* self, s32 arg1) {
-    return self->field_4 + arg1 * 4;
+    checked::checkIndex<4>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 4);
 }
 
 // 44CD80
@@ -94,14 +96,17 @@ void STL_IntIntTreeTree_DestroySubtree_N20(s32 value, Object_49* object) {
 // 5F6190
 void STL_BitVector_Clear(Object_13* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(value_8, at<u32>(self, 12));
     Object_15 local2{};
     local2.field_0.address = 0;
     local2.field_4 = value_8;
     local2.field_8 = 0;
+    checked::checkIterator(addressOf(self) != 0);
     local2.field_0.address = addressOf(self);
     const s32 value_0 = self->field_0;
     if (value_0 != 0) exe::STL_BitIterator_Advance(&local2, value_0);
     const s32 value_82 = self->field_8;
+    checked::checkIteratorRange(value_82, at<u32>(self, 12));
     Object_14 local{};
     local.field_0.address = 0;
     local.field_4 = value_82;
@@ -212,28 +217,48 @@ void HudPlaneScreen_UpdateDropIndicator(HudPlaneScreen* self) {
             if (value != 0 && value > 0) {
                 s32 value2 = 0;
                 do {
-                    callVirtual(self->field_98.get()[value2].get(), 13, {self->field_190});
+                    checked::checkIndex<4>(advance(self, 0x94), value2);
+                    callVirtual(advance(self->field_98, s32(u32(value2) * 4))->get(), 13, {self->field_190});
                     auto* child_50 = local.field_50.get();
+                    checked::checkIteratorRange(addressOf(child_50), local.field_54);
                     local.field_C.address = addressOf(&local.field_48);
                     local.field_10.address = addressOf(child_50);
                     local.field_14 = 0u;
                     exe::STL_BitIterator_Advance(&local.field_C, value2);
+                    const u32 bitOwner = local.field_C.address;
+                    if (!bitOwner) {
+                        checked::checkIterator(false);
+                        checked::checkIterator(false);
+                    }
+                    checked::checkIterator(bitOwner && local.field_10.address);
+                    const u32 firstWord = at<u32>(bitOwner, 8);
+                    checked::checkIteratorRange(firstWord, at<u32>(bitOwner, 12));
                     const u32 value_14 = local.field_14;
+                    checked::checkIterator((u32(s32(local.field_10.address - firstWord) >> 2) << 5) + value_14 < at<u32>(bitOwner, 0));
                     if (!(*local.field_10.get() & (1u << s32(value_14 & 0x1Fu)))) {
-                        callVirtual(self->field_98.get()[value2].get(), 34, {2, 0, 1.0f});
-                        callVirtual(self->field_A8.get()[value2].get(), 13 /* SetVisible */, {self->field_190});
-                        u32 value_28 = local.field_28;
-                        if (value_28 == 0u || u32(value2) >= u32(s32(local.field_2C - value_28) >> 2)) value_28 = local.field_28;
-                        s32* p = pointer<s32>(s32(value_28) + value2 * 4);
-                        exe::GuiWidget_SetQuadFloats(self->field_A8.get()[value2], *p, 0, 0, 1.0f);
+                        checked::checkIndex<4>(advance(self, 0x94), value2);
+                        callVirtual(advance(self->field_98, s32(u32(value2) * 4))->get(), 34, {2, 0, 1.0f});
+                        checked::checkIndex<4>(advance(self, 0xA4), value2);
+                        callVirtual(advance(self->field_A8, s32(u32(value2) * 4))->get(), 13 /* SetVisible */, {self->field_190});
+                        checked::checkIndex<4>(&local.field_24, value2);
+                        s32* p = pointer<s32>(local.field_28 + u32(value2) * 4);
+                        checked::checkIndex<4>(advance(self, 0xA4), value2);
+                        exe::GuiWidget_SetQuadFloats(*advance(self->field_A8, s32(u32(value2) * 4)), *p, 0, 0, 1.0f);
                     }
                     else {
-                        local.field_4.address = self->field_98.get()[value2].address;
+                        checked::checkIndex<4>(advance(self, 0x94), value2);
+                        local.field_4.address = advance(self->field_98, s32(u32(value2) * 4))->address;
                         auto* result2 = exe::function_48F930(&local.field_34, &local.field_18, value2);
+                        checked::checkIterator(at<u32>(result2, 0) && result2->field_4.address);
+                        const u32 owner = at<u32>(result2, 0);
+                        const u32 first = at<u32>(owner, 8);
                         local.field_0 = floatOf(result2->field_8);
+                        checked::checkIteratorRange(first, at<u32>(owner, 12));
+                        checked::checkIterator((u32(s32(result2->field_4.address - first) >> 2) << 5) + u32(result2->field_8) < at<u32>(owner, 0));
                         const s32 value3 = (1u << s32(result2->field_8 & 0x1Fu)) & *result2->field_4.get() ? -1 : 0;
                         callVirtual(local.field_4.get(), 34, {value3 + 1, 0, 1.0f});
-                        callVirtual(self->field_A8.get()[value2].get(), 13 /* SetVisible */, {0});
+                        checked::checkIndex<4>(advance(self, 0xA4), value2);
+                        callVirtual(advance(self->field_A8, s32(u32(value2) * 4))->get(), 13 /* SetVisible */, {0});
                     }
                     ++value2;
                 } while (value2 < local.field_8);
@@ -244,22 +269,10 @@ void HudPlaneScreen_UpdateDropIndicator(HudPlaneScreen* self) {
     exe::STL_BitVector_Clear(&local.field_34);
     const u32 value_2C = local.field_2C;
     u32 value_282 = local.field_28;
-    u32 value_2C2{};
-    if (value_282 <= value_2C) {
-        value_2C2 = value_2C;
-    }
-    else {
-        value_2C2 = local.field_2C;
-        value_282 = local.field_28;
-    }
-    u32 value_283{};
-    if (value_282 <= value_2C2) {
-        value_283 = value_282;
-    }
-    else {
-        value_2C2 = local.field_2C;
-        value_283 = local.field_28;
-    }
+    checked::checkIteratorRange(value_282, value_2C);
+    const u32 value_2C2 = local.field_2C;
+    checked::checkIteratorRange(value_282, value_2C2);
+    u32 value_283 = value_282;
     if (value_282 != value_2C) {
         const s32 value4 = s32(value_2C2 - value_2C) >> 2;
         const s32 value5 = value4 * 4;
@@ -294,7 +307,8 @@ s32 function_637790(Object_54* self) {
 
 // 6377B0
 s32 function_6377B0(Object_55* self, s32 index) {
-    return self->field_4 + index * 4;
+    checked::checkIndex<4>(self, index);
+    return s32(u32(self->field_4) + u32(index) * 4);
 }
 
 // 6A6D20
@@ -480,6 +494,7 @@ void function_82AF70(u32 arg1, u32 arg2, u32 arg3) {
 
 // 82C710
 Object_6* function_82C710(Object_5* self, Object_6* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 value_8 = self->field_8;
         exe::STL_CopyRefPtr(arg5, value_8, arg3);

@@ -1,5 +1,6 @@
 // xshared746e65m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared746e65m_calls.h"
 #include "../auto/plain_support.h"
 
@@ -21,7 +22,7 @@ void LandVehicleClass_BindModel(VehicleClass* self) {
         characterString.field_14 = 0;
         characterString.field_4 = 0;
         if (!namedPointGroup) return;
-        auto* child_48 = namedPointGroup->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
         auto* child_482 = namedPointGroup->field_48.get();
         const s32 value_148 = self->field_148;
         const float x = child_482->x;

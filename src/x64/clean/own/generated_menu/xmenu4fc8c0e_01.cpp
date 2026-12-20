@@ -1,5 +1,6 @@
 // xmenu4fc8c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu4fc8c0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -26,7 +27,7 @@ void TacticalLibraryScreen_SelectInitialEntry() {
         if (!child_448) break;
         const u32 value3 = (child_70->field_44C - s32(addressOf(child_448))) / 108;
         if (u32(value) >= value3) break;
-        auto* child_4482 = child_70->field_448.get();
+        checked::checkIndex<108>(advance(child_70, 0x444), value);
         if (at<s32>(child_70->field_448, value2 + 72) == value_734) {
             g_E198AC->field_70->field_434 = value;
             g_E198AC->field_70->field_438 = float(value) + 0.004f;
@@ -91,12 +92,13 @@ bool TacticalLibrary_CountAvailableMaps(TacticalLibrary* self, Ref<Object_17>* t
         if (!child_3F8) return false;
         const u32 value3 = (self->field_3FC - s32(addressOf(child_3F8))) / 108;
         if (value >= value3) return false;
-        auto* child_3F82 = self->field_3F8.get();
+        checked::checkIndex<108>(advance(self, 0x3F4), value);
         auto* child_3F83 = self->field_3F8.get();
         if (at<s32>(child_3F83, value2 + 72) == self->field_454) break;
         ++value;
         value2 += 108;
     }
+    checked::checkIndex<108>(advance(self, 0x3F4), value);
     const s32 value4 = value * 108;
     Object_17* object2 = pointer<Object_17>(at<s32>(self->field_3F8, value4));
     auto* to2 = (*to).get();
@@ -105,7 +107,7 @@ bool TacticalLibrary_CountAvailableMaps(TacticalLibrary* self, Ref<Object_17>* t
         hold(object2);
         if (to2 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&to2->field_4}) == 0) callVirtual(to2, 0);
     }
-    auto* child_3F84 = self->field_3F8.get();
+    checked::checkIndex<108>(advance(self, 0x3F4), value);
     auto* child_3F85 = self->field_3F8.get();
     auto* object3 = as<Object_20>(&child_3F85->items_4[value4]);
     object->field_0 = at<s32>(child_3F85, value4 + 4);
@@ -128,12 +130,13 @@ bool TacticalLibrary_CountAvailableMapsForSide(TacticalLibrary* self, Ref<Object
         if (!child_418) return false;
         const u32 value5 = (self->field_41C - s32(addressOf(child_418))) / 108;
         if (value3 >= value5) return false;
-        auto* child_4182 = self->field_418.get();
+        checked::checkIndex<108>(advance(self, 0x414), value3);
         auto* child_4183 = self->field_418.get();
         if (at<s32>(child_4183, value4 + 72) == value2) break;
         ++value3;
         value4 += 108;
     }
+    checked::checkIndex<108>(advance(self, 0x414), value3);
     const s32 value6 = value3 * 108;
     Object_21* object2 = pointer<Object_21>(at<s32>(self->field_418, value6));
     auto* to2 = (*to).get();
@@ -142,7 +145,7 @@ bool TacticalLibrary_CountAvailableMapsForSide(TacticalLibrary* self, Ref<Object
         hold(object2);
         if (to2 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&to2->field_4}) == 0) callVirtual(to2, 0);
     }
-    auto* child_4184 = self->field_418.get();
+    checked::checkIndex<108>(advance(self, 0x414), value3);
     auto* child_4185 = self->field_418.get();
     auto* object3 = as<Object_24>(&child_4185->items_4[value6]);
     object->field_0 = at<s32>(child_4185, value6 + 4);
@@ -370,7 +373,7 @@ void TacticalLibraryScreen_BuildNoseArtList(TacticalLibraryScreen* self) {
 // 500A90
 // to polish: 16 places without a name
 void TacticalLibraryScreen_FillOrderOfBattleRow(TacticalLibraryScreen* self, s32 arg1) {
-    auto* child_460 = self->field_460.get();
+    checked::checkIndex<44>(advance(self, 0x45C), arg1);
     TacticalLibraryScreen* tacticalLibraryScreen = pointer<TacticalLibraryScreen>(arg1 * 44);
     const s32 value = at<s32>(self->field_460, s32(addressOf(tacticalLibraryScreen)));
     struct { String part; u8 rest[4]; } string_{};
@@ -380,7 +383,7 @@ void TacticalLibraryScreen_FillOrderOfBattleRow(TacticalLibraryScreen* self, s32
     String string3{};
     string3.length = 0;
     string3.characters.address = 0;
-    auto* child_4602 = self->field_460.get();
+    checked::checkIndex<44>(advance(self, 0x45C), arg1);
     exe::VehicleClassLua_GetNameOrNoUnlock(at<s32>(self->field_460, s32(addressOf(tacticalLibraryScreen))), &string3);
     auto* cloneSubtree = exe::GuiWidget_CloneSubtree(self->rowTemplate, 0);
     string.construct(pointer<char>(kText_MenuItem_Text));
@@ -404,12 +407,13 @@ void TacticalLibraryScreen_FillOrderOfBattleRow(TacticalLibraryScreen* self, s32
         exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
     }
     callVirtual(childByName2, 13 /* SetVisible */, {1});
-    auto* child_4603 = self->field_460.get();
+    checked::checkIndex<44>(advance(self, 0x45C), arg1);
     auto* child_4604 = self->field_460.get();
     if (at<s32>(child_4604, at<s32>(&string, 8) + 8) <= 0) {
         exe::GuiText_SetLocalisedCString(childByName2, arg1, s32(game::exe::var::rdata::rdata_CE3A90), 1);
     }
     else {
+        checked::checkIndex<44>(advance(self, 0x45C), arg1);
         const s32 fromInt = exe::NativeString_FromInt(advance(&string4, 24), at<s32>(self->field_460, at<s32>(&string, 8) + 8));
         const s32 concat = exe::NativeString_Concat(exe::NativeString_Assign(advance(&string4, 16), s32(game::exe::var::rdata::rdata_CEB488)), advance(&string4, 8), fromInt);
         exe::GuiText_SetLocalisedSource(string.length, (arg1 & 0xFFFFFF00u) | 5, concat, 1);
@@ -419,7 +423,7 @@ void TacticalLibraryScreen_FillOrderOfBattleRow(TacticalLibraryScreen* self, s32
         childByName2 = pointer<GuiText>(string.length);
     }
     exe::GuiListbox_InsertRow(self->listbox, cloneSubtree, 0, 0);
-    auto* child_4605 = self->field_460.get();
+    checked::checkIndex<44>(advance(self, 0x45C), arg1);
     if (at<s32>(self->field_460, at<s32>(&string, 8) + 8) == -1) {
         cloneSubtree->field_77 = 1;
         exe::GuiText_SetLocalisedCString(childByName2, -1, s32(game::exe::var::strings::empty), 1);

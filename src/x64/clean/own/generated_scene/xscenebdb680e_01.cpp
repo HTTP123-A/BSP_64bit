@@ -156,10 +156,12 @@ Object_11* VFS_FindSearchGroup(VFS* self, Object_11* object, String* string) {
     bool leave = false;
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        if (addressOf(object2) != addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == child_4) {
             leave = true;
             break;
         }
+        if (addressOf(child_0) == addressOf(object2->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 value_8 = child_0->field_8;
         const s32 length2 = string2.length;
         if (value_8 == length2) {
@@ -175,6 +177,7 @@ Object_11* VFS_FindSearchGroup(VFS* self, Object_11* object, String* string) {
             }
             if (stricmp == 0) break;
         }
+        if (addressOf(child_0) == addressOf(object2->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         child_0 = child_0->field_0.get();
     }
     if (!leave) {
@@ -233,29 +236,36 @@ Object_13* VFS_FindExtensionPrefixPair(VFS* self, Object_13* object, String* str
     }
     exe::String_LowercaseAscii(&string3, exe::String_LowercaseAscii(&string4, resize));
     for (s32 i = 0; i < length2; ++i) {
-        if (characters[i] == 92) characters[i] = 47;
+        if (at<char>(characters, i) == 92) at<char>(characters, i) = 47;
     }
     if (!characters) characters = pointer<char>(game::exe::var::data::data_109CEF0);
-    if (characters[length2 - 1] != 47) exe::NativeString_AppendByte(&string3, 47);
+    if (at<char>(characters, s32(u32(length2) - 1)) != 47) exe::NativeString_AppendByte(&string3, 47);
     auto* vfs = advance(physicalDirectory.vfs_0.get(), 84);
     s32 result = exe::VFS_ExtensionPrefixUpperBound(vfs, &string4);
     at<s32>(&string4, 12) = result;
+    if (addressOf(vfs) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     s32 lowerBoundIndexedName = exe::PhysicalDirectory_LowerBoundIndexedName(vfs, &string4);
+    if (addressOf(vfs) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(vfs) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     if (lowerBoundIndexedName != result) {
         physicalDirectory.vfs_0.address = addressOf(vfs);
         physicalDirectory.field_4 = lowerBoundIndexedName;
         auto* vfs_0 = vfs;
         bool leave = false;
         for (;;) {
+            if (addressOf(vfs_0) == 0 || addressOf(vfs_0) != addressOf(vfs)) call(::game::exe::fn::crt::invalidParameter, 0);
             if (lowerBoundIndexedName == result) {
                 leave = true;
                 break;
             }
             const s32 length3 = vfs->field_4.length;
+            if (addressOf(vfs_0) == 0 || addressOf(vfs_0) != addressOf(vfs)) call(::game::exe::fn::crt::invalidParameter, 0);
             if (lowerBoundIndexedName == length3) {
                 leave = true;
                 break;
             }
+            if (addressOf(vfs_0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+            if (u32(lowerBoundIndexedName) == at<u32>(addressOf(vfs_0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
             if (exe::NativeString_EqualsInsensitive(lowerBoundIndexedName + 20, &string3)) break;
             exe::PhysicalDirectory_AdvanceIndexIterator(&physicalDirectory);
             lowerBoundIndexedName = physicalDirectory.field_4;

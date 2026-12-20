@@ -1,5 +1,6 @@
 // xscripta13a60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscripta13a60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -8,11 +9,12 @@ namespace {
 // A13A60
 void AiCommandAttack_DescribeLua(AiCommandAttack* self, LuaObject* luaObject) {
     const s32 result = callVirtual<s32>(self, 1);
-    exe::LuaObject_SetCString(luaObject, kText_commandType, table_E0E308[result]);
+    exe::LuaObject_SetCString(luaObject, kText_commandType, *advance(table_E0E308, s32(u32(result) << 2)));
     String string{};
     string.construct(pointer<char>(kText_target));
     auto* child_5640 = self->field_1C->field_5640.get();
     auto* child_56402 = (*child_5640).get();
+    checked::checkIterator(addressOf(child_56402) != addressOf(child_5640));
     struct { LuaObject part; u8 rest[16]; } luaObject2_{};
     LuaObject& luaObject2 = luaObject2_.part;
     exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_SetObject(luaObject, &string, exe::MissionEntity_LuaSelfObject(child_56402->missionEntity_8, &luaObject2)));
@@ -26,8 +28,10 @@ void AiGroup_CreateFromScript(AiGroup* self, Object_10* members) {
     auto* unit_8 = members->unit_8.get();
     String string{};
     string.length = addressOf(self);
+    checked::checkIteratorRange(addressOf(unit_4), addressOf(unit_8));
+    checked::checkIterator(addressOf(unit_4) < members->unit_8.address);
     const s32 lossCountingSlot = exe::Unit_LossCountingSlot(at<s32>(unit_4, 0));
-    auto* entry_F8A89C = table_F8A89C[lossCountingSlot].get();
+    auto* entry_F8A89C = advance(table_F8A89C, s32(u32(lossCountingSlot) << 2))->get();
     if (entry_F8A89C) {
         auto* allocate2 = as<AiGroup>(allocate(22112u));
         String string2{};
@@ -39,15 +43,23 @@ void AiGroup_CreateFromScript(AiGroup* self, Object_10* members) {
         else {
             auto* unit_42 = members->unit_4.get();
             auto* unit_82 = members->unit_8.get();
+            checked::checkIteratorRange(addressOf(unit_42), addressOf(unit_82));
+            checked::checkIterator(addressOf(unit_42) < members->unit_8.address);
             construct = exe::AiGroup_Construct(allocate2, at<s32>(unit_42, 0));
         }
         auto* unit_43 = members->unit_4.get();
+        checked::checkIteratorRange(addressOf(unit_43), members->unit_8.address);
+        checked::checkIterator(addressOf(unit_43) < members->unit_8.address);
         string2.characters.address = addressOf(unit_43);
         for (;;) {
             auto* unit_83 = members->unit_8.get();
-            unit_43 += 4;
+            unit_43 = advance(unit_43, 4);
+            checked::checkIteratorRange(members->unit_4.address, addressOf(unit_83));
+            checked::checkIterator(addressOf(members) == addressOf(members));
             if (unit_43 == unit_83) break;
+            checked::checkIterator(addressOf(unit_43) < members->unit_8.address);
             exe::AiGroup_AddEntity(construct, at<s32>(unit_43, 0));
+            checked::checkIterator(addressOf(unit_43) < members->unit_8.address);
         }
         const s32 effectiveGameMode = exe::Game_GetEffectiveGameMode(g_E188A8);
         if (effectiveGameMode == 4) {
@@ -101,6 +113,7 @@ void AiGroup_FillLuaInfo(AiGroup* self, LuaObject* luaObject) {
     auto* child_4 = self->field_563C.field_4.get();
     auto* child_0 = child_4->field_0.get();
     auto* object = &self->field_563C;
+    checked::checkIterator(child_0 != child_4);
     exe::LuaObject_Destruct(&aiGroup.field_1C, exe::LuaObject_SetObject(luaObject, &string2, exe::MissionEntity_LuaSelfObject(child_0->missionEntity_8, &aiGroup.field_1C)));
     string2.destroy();
     exe::NativeString_Assign(&string2, kText_members);
@@ -111,8 +124,11 @@ void AiGroup_FillLuaInfo(AiGroup* self, LuaObject* luaObject) {
     s32 value = 1;
     for (;;) {
         auto* child_42 = object->field_4.get();
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_02 == child_42) break;
+        checked::checkIteratorNode(addressOf(object), addressOf(child_02));
         exe::LuaObject_Destruct(&aiGroup.field_1C, exe::LuaObject_SetObjectAtIndex(&aiGroup.field_44, value, exe::MissionEntity_LuaSelfObject(child_02->missionEntity_8, &aiGroup.field_1C)));
+        checked::checkIterator(addressOf(child_02) != object->field_4.address);
         child_02 = child_02->field_0.get();
         ++value;
     }
@@ -141,8 +157,11 @@ void AiGroup_FillLuaInfo(AiGroup* self, LuaObject* luaObject) {
     s32 value2 = 1;
     for (;;) {
         auto* child_10 = aiGroup.field_10.get();
+        checked::checkIteratorOwner(addressOf(&aiGroup.field_C), addressOf(&aiGroup.field_C));
         if (child_03 == child_10) break;
+        checked::checkIteratorNode(addressOf(&aiGroup.field_C), addressOf(child_03));
         exe::LuaObject_Destruct(&aiGroup.field_1C, exe::LuaObject_SetObjectAtIndex(&aiGroup.field_58, value2, exe::MissionEntity_LuaSelfObject(child_03->missionEntity_8, &aiGroup.field_1C)));
+        checked::checkIterator(addressOf(child_03) != aiGroup.field_10.address);
         child_03 = child_03->field_0.get();
         ++value2;
     }
@@ -166,8 +185,11 @@ void AiGroup_FillLuaInfo(AiGroup* self, LuaObject* luaObject) {
     string2.characters.address = addressOf(characters);
     for (;;) {
         char* p4 = pointer<char>(part<s32>(aiGroup.items_1, 3));
+        checked::checkIteratorOwner(u32(string2.length), addressOf(&aiGroup));
         if (characters == p4) break;
-        const s32 entry_E0B590 = table_E0B590[at<s32>(characters, 12)];
+        checked::checkIteratorNode(u32(string2.length), addressOf(characters));
+        const s32 entry_E0B590 = *advance(table_E0B590, s32(at<u32>(characters, 12) << 2));
+        checked::checkIterator(addressOf(characters) != at<u32>(&aiGroup, 4));
         string.construct(pointer<char>(entry_E0B590));
         exe::LuaObject_SetNativeStringInteger(&aiGroup.field_30, &string, at<s32>(characters, 16));
         string.destroy();

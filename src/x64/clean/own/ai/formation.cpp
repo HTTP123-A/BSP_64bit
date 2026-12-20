@@ -44,8 +44,8 @@ static void sendPlaces(Unit* leader, const Formation* formation) {
     release(message.members.get());
 }
 static Formation* shipFormation(const Group* group) {                        // null when no ship leads or nobody has joined it yet
-    // as A11070 / A11690: front() of the list without a count test (an empty ring makes the checked library complain), the leader read twice
-    return isShip(frontMember(group)) ? frontMember(group)->formation.get() : nullptr;
+    // as A11070 / A11690: front() of the list, the leader read twice; guard: an empty group has none
+    return frontMember(group) && isShip(frontMember(group)) ? frontMember(group)->formation.get() : nullptr;
 }
 template <class NextPlace> static void placeShips(const Group* group, Formation* formation, NextPlace next) {         // next() = right and ahead of the leader, metres
     setFormationShape(formation, 0);
@@ -228,8 +228,8 @@ static void planRoute(Route* route, const Group* group, const Vec3& goal, Path* 
     route->isRunning = 1;
 }
 void runRoute(Route* route, const Group* group, const Vec3* goal) {
-    Unit* leader = frontMember(group);                                        // A14DD0: front(), no count test
-    if (!isMobile(leader)) return;
+    Unit* leader = frontMember(group);                                        // A14DD0: front(); guard: an empty group goes nowhere
+    if (!leader || !isMobile(leader)) return;
     Path* path = pathOf(leader);
     if (!path || !takesPoints(path) || route->attemptsLeft < 1) return sendTo(leader, goal);
     if (!isUnderWay(path)) route->isRunning = 0;

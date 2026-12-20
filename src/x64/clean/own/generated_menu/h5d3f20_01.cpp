@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h5d3f20_calls.h"
 
 namespace game::h5d3f20 {
@@ -28,10 +29,12 @@ u8 HudPauseMultiScreen_Update(s32 value, float x1) {
             for (;;) {
                 auto* singleton3 = exe::AwardTracker_GetSingleton(0);
                 auto* child_802 = singleton3->field_80.get();
+                checked::checkIteratorOwner(addressOf(p), addressOf(&singleton3->field_7C));
                 if (child_0 == child_802) {
                     leave = true;
                     break;
                 }
+                checked::checkIteratorNode(addressOf(p), addressOf(child_0));
                 auto* copyConstruct = exe::PooledStringList_CopyConstruct(advance(&string, 32), &child_0->field_14);
                 const bool yes = copyConstruct->field_8 != 0;
                 exe::PooledStringList_ClearStorage(advance(&string, 32));

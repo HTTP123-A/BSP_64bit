@@ -1,5 +1,6 @@
 // xai862820e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai862820e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -221,7 +222,9 @@ void UnitGunneryAi_Destruct(UnitGunneryAi* self) {
     u32 local2[2]{};
     for (;;) {
         local.field_C.address = object->field_4.address;
+        checked::checkIteratorOwner(addressOf(child_02), addressOf(object));
         if (child_0 == local.field_C.get()) break;
+        checked::checkIteratorNode(addressOf(child_02), addressOf(child_0));
         auto* child_10 = child_0->field_10.get();
         if (child_10) callVirtual(child_10, 0, {1});
         local.field_0.address = addressOf(child_02);

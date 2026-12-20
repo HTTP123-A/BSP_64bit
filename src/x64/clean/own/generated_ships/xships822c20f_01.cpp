@@ -1,5 +1,6 @@
 // xships822c20f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships822c20f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -360,15 +361,23 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
             auto* child_160 = groups->field_160.get();
             s32 value_44 = bitsOf(child_160->field_7C.field_4);
             const s32 value12 = addressOf(&child_160->field_7C);
+            checked::checkIteratorRange(value_44, at<u32>(u32(value12), 8));
             pointEffect.field_4 = floatOf(value12);
             for (;;) {
                 auto* child_1602 = self->groups->field_160.get();
                 const s32 value_83 = bitsOf(child_1602->field_7C.field_8);
+                checked::checkIteratorRange(bitsOf(child_1602->field_7C.field_4), value_83);
+                checked::checkIterator(u32(value12) == addressOf(&child_1602->field_7C));
                 if (value_44 == value_83) break;
+                checked::checkIterator(u32(value_44) < at<u32>(u32(value12), 8));
                 exe::PartNamedRecord_CopyLegacyName(pointer<Object_28>(value_44)->partNamedRecord_0, &local);
-                if (exe::STL_String_Find(&local, kText_waterclip, 0, 9) == 0) self->field_1170 = pointer<Object_28>(value_44)->field_4;
+                if (exe::STL_String_Find(&local, kText_waterclip, 0, 9) == 0) {
+                    checked::checkIterator(u32(value_44) < at<u32>(u32(value12), 8));
+                    self->field_1170 = pointer<Object_28>(value_44)->field_4;
+                }
                 if (local.field_18 >= 16u) exe::free(local.field_4);
-                value_44 += 8;
+                checked::checkIterator(u32(value_44) < at<u32>(u32(value12), 8));
+                value_44 = s32(u32(value_44) + 8);
             }
         }
         auto* child_4C2 = self->field_74.field_4C.get();
@@ -524,7 +533,6 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
     WeaponDirectorStateMessage* weaponDirectorStateMessage_5389{};
     Object_16* object2{};
     Object_34* child_42{};
-    s32 value23{};
     Object_35* object5{};
     Object_34* child_4{};
     for (;;) {
@@ -562,25 +570,28 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
         at<float>(&string, 84) = float(1.0);
         at<s32>(&string, 8) = value_47;
         callVirtual(pointer<void>(value_47), 38, {self, child_302, advance(&string, 24)});
-        const s32 value20 = at<s32>(&string, 12) * 16;
+        const u32 rowIndex = at<u32>(&string, 12);
+        const s32 value20 = s32(rowIndex << 4);
         pointEffect.field_0 = 0.0f;
         u32 value24 = 0u;
         for (;;) {
             weaponDirectorStateMessage_5389 = self->weaponDirectorStateMessage_538.get();
             object2 = &weaponDirectorStateMessage_5389->field_6CC;
+            checked::checkIndexShift<4>(object2, rowIndex);
             child_4 = object2->field_4.get();
-            value21 = at<s32>(child_4, value20 + 4);
-            object3 = as<Object_35>(&child_4->items_0[value20]);
+            value21 = at<s32>(child_4, s32(u32(value20) + 4));
+            object3 = as<Object_35>(advance(child_4, value20));
             if (value21 == 0) break;
             value22 = (object3->field_8 - value21) / 12;
             if (value24 >= value22) break;
             weaponDirectorStateMessage_5388 = self->weaponDirectorStateMessage_538.get();
             object4 = &weaponDirectorStateMessage_5388->field_6CC;
+            checked::checkIndexShift<4>(object4, rowIndex);
             child_42 = object4->field_4.get();
-            value23 = at<s32>(child_42, value20 + 4);
-            object5 = as<Object_35>(&child_42->items_0[value20]);
+            checked::checkIndex<12>(advance(child_42, value20), value24);
+            object5 = as<Object_35>(advance(child_42, value20));
             value_46 = bitsOf(pointEffect.field_4);
-            call(u32(pointer<Object_27>(value_46)->field_170->field_8), value_46 + 368, {object5->field_4 + s32(bitsOf(pointEffect.field_0))});
+            call(u32(pointer<Object_27>(value_46)->field_170->field_8), value_46 + 368, {s32(u32(object5->field_4) + bitsOf(pointEffect.field_0))});
             ++value24;
             pointEffect.field_0 = floatOf(s32(bitsOf(pointEffect.field_0)) + 12);
         }
@@ -596,6 +607,7 @@ void UnitInstance_SEntityInit(UnitInstance* self) {
         }
         else {
             auto* child_82 = object6->field_8.get();
+            checked::checkIteratorRange(value_48, addressOf(child_82));
             exe::function_81DA30(object6, &local, object6, child_82, advance(&string, 8));
             value_49 = bitsOf(pointEffect.field_4);
         }

@@ -160,6 +160,7 @@ void startOnGround(Plane* p, u32 brakes) {                                   // 
         call(::game::exe::fn::planes::toWorldVelocity, &p->flight);
         call(::game::exe::fn::planes::startTask, p->pilot.get());
     }
+    if (p->dead) return;                                                     // 7CA50F: a dead plane ends here, the flag below stays
     if (p->index == 0) at<u8>(theGame(), 0x193C) = 0;
 }
 enum Deed : s32 { kPlayerLanded = 0, kCarrierLanding = 1, kComputerLanded = 4 };

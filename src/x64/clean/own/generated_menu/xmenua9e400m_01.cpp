@@ -4,6 +4,9 @@
 
 namespace game::xmenua9e400m {
 namespace {
+// The exe's checked iterators (_invalid_parameter_noinfo, 00BF6713): erase(begin(), end()) of a vector whose first is past its last stops the game
+// before the erase frees anything (gate1095: A9E400 freed made-up blocks without it).
+void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
 // A9E400
 // to polish: 3 places without a name
 s32 GuiListbox_ReadProperties(GuiListbox* self, Object_3* object) {
@@ -17,6 +20,7 @@ s32 GuiListbox_ReadProperties(GuiListbox* self, Object_3* object) {
     const s32 value_4 = object2->field_4;
     struct { String part; u8 rest[8]; } string_{};
     String& string = string_.part;
+    if (u32(value_4) > u32(value_8)) checkedIteratorFailed();                      // A9E567 A9E578
     exe::STL_CheckedNativeStringVector_EraseRange(object2, advance(&string, 8), object2, value_4, object2, value_8);
     if (callVirtual<bool>(object, 5, {0, kText_LineDistance})) {
         callVirtual(object, 3, {0, kText_LineDistance, 2, &self->field_13C, 2, 0});

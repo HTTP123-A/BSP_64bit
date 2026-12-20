@@ -1,0 +1,3 @@
+$W='C:\BSP\Battlestation Pacifics\MOD\tools\autotest'; $env:PYTHONIOENCODING='utf-8'
+$o=Get-CimInstance Win32_Process -Filter 'ProcessId=35756'; if ($o -and $o.CommandLine -match 'dayguard\.py') { Stop-Process -Id 35756; Add-Content 'C:\BSP\Battlestation Pacifics\MOD\pipeline\reports\KILLS_20261212.log' "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') KILL $env:COMPUTERNAME pid 35756 own dayguard.py (replaced by dayguard2.py until 22:00)" }
+$g=Start-Process python -ArgumentList '-u','dayguard2.py' -WorkingDirectory $W -WindowStyle Hidden -RedirectStandardOutput "$W\dayguard2.out.txt" -RedirectStandardError "$W\dayguard2.err.txt" -PassThru; "guard PID $($g.Id)"

@@ -1,5 +1,6 @@
 // xmenu475df0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu475df0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,6 +16,8 @@ bool Vector4_ExactEquals(Vector4* self, Object_5* b) {
 
 // 4BF5A0
 Object_41* function_4BF5A0(Object_41* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(at<u32>(self, 4) != at<u32>(at<u32>(self, 0), 4));
     self->field_4.address = self->field_4->field_0.address;
     return self;
 }
@@ -80,7 +83,9 @@ Object_31* STL_CheckedNativeStringVector_CopyConstruct(Object_31* self, Object_3
     self->field_8 = allocate2;
     self->field_C = allocate2 + s32(value * 8);
     const s32 value_8 = source->field_8;
+    checked::checkIteratorRange(source->field_4, value_8);
     const u32 value_42 = source->field_4;
+    checked::checkIteratorRange(value_42, source->field_8);
     const s32 value2 = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::STL_NativeStringRange_UninitializedCopy(value_42, value_8, self->field_4, self, value2, value2);
     return self;
@@ -97,16 +102,24 @@ Object_21* HudMapScreen_FindIconCarryingUnit(HudMapScreen* self, s32 arg1) {
     s32 usableHangarObject{};
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == child_4) return nullptr;
+        checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
         do {
             if (!callVirtual<bool>(child_0->field_10->airField_4.get(), 23 /* IsKindOf */, {70})) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0.address, 4));
                 if (!callVirtual<bool>(child_0->field_10->airField_4.get(), 23 /* IsKindOf */, {69})) break;
+                checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0.address, 4));
                 usableHangarObject = exe::AirField_FindUsableHangarObject(child_0->field_10->airField_4);
             }
             else {
+                checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0.address, 4));
                 usableHangarObject = exe::Shipyard_FirstLiveHangarObject(child_0->field_10->airField_4);
             }
-            if (usableHangarObject == arg1) return child_0->field_10.get();
+            if (usableHangarObject == arg1) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0.address, 4));
+                return child_0->field_10.get();
+            }
         } while (false);
         exe::function_535110(&local);
         child_0 = local.field_4.get();
@@ -115,19 +128,22 @@ Object_21* HudMapScreen_FindIconCarryingUnit(HudMapScreen* self, s32 arg1) {
 
 // 637660
 s32 function_637660(Object_10* self, s32 index) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<44>(self, index);
     return index * 44 + self->field_4;
 }
 
 // 637850
 s32 function_637850(Object_11* self, s32 index) {
+    checked::checkIndex<4>(self, index);
     return self->field_4 + index * 4;
 }
 
 // 63AC70
 Object_13* function_63AC70(Object_12* self, Object_13* out) {
     const s32 value_4 = self->field_4;
+    const u32 value_8 = at<u32>(self, 8);
     out->field_0.address = 0;
+    checked::checkIteratorRange(value_4, value_8);
     out->field_0.address = addressOf(self);
     out->field_4 = value_4;
     return out;
@@ -135,9 +151,10 @@ Object_13* function_63AC70(Object_12* self, Object_13* out) {
 
 // 63ACE0
 u32 function_63ACE0(Object_14* self) {
+    checked::checkIterator(self->field_0.address != 0);
     const u32 value_4 = self->field_4;
-    if (value_4 < self->field_0->field_8) return value_4;
-    return self->field_4;
+    checked::checkIterator(value_4 < self->field_0->field_8);
+    return value_4;
 }
 
 // 63B5E0
@@ -175,6 +192,7 @@ Entity* Entity_AsKind0F(Entity* self) {
 
 // 728110
 s32 function_728110(Object_3* self, s32 arg1) {
+    checked::checkIndex<4>(self, arg1);
     return self->field_4 + arg1 * 4;
 }
 
@@ -187,9 +205,10 @@ float RepairTask_EngineJamSeconds(RepairTask* self) {
     for (;;) {
         auto* byte44 = self->byte44.get();
         if (!byte44 || value >= u32(self->field_1C - s32(addressOf(byte44)) >> 4)) return x_C;
+        checked::checkIndexShift<4>(advance(self, 0x14), value);
         auto* byte442 = self->byte44.get();
         const s32 value3 = at<s32>(byte442, value2 + 8);
-        auto* object = as<Object_27>(&byte442->items_0[value2]);
+        auto* object = as<Object_27>(advance(byte442, value2));
         if (value3 != 0 && exe::stricmp(value3, kText_EngineJam) == 0) x_C = object->field_C;
         ++value;
         value2 += 16;
@@ -295,6 +314,8 @@ void* SkinItem_GetAngles(SkinItem* self) {
 
 // BDAE40
 s32 function_BDAE40(Object_43* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(at<u32>(self, 4) != at<u32>(at<u32>(self, 0), 4));
     return self->field_4 + 8;
 }
 
@@ -313,6 +334,7 @@ Object_34* FileStore_FindNativeOpenName(FileStore* self, Object_34* object, s32 
     const s32 lowerBoundNativeName = exe::FileStore_LowerBoundNativeName(self, arg2);
     Object_35 local{};
     local.field_4 = lowerBoundNativeName;
+    checked::checkIterator(self != nullptr);
     const s32 value_4 = self->field_4;
     local.fileStore_0.address = addressOf(self);
     Object_35 local2{};

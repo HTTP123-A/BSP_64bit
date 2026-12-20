@@ -1,5 +1,6 @@
 // xscene8d97a0m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene8d97a0m_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -23,6 +24,7 @@ void PowerUpManager_RemoveItemsBoundTo(PowerUpManager* self, Object_4* binding) 
                 leave = true;
                 break;
             }
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             child_0 = child_0->field_0.get();
         }
         if (leave) break;
@@ -46,7 +48,11 @@ void PowerUpManager_RemoveItemsBoundTo(PowerUpManager* self, Object_4* binding) 
         Object_11* child_02{};
         for (;;) {
             for (child_02 = object2->field_0->field_0.get(); child_02 != object2->field_0.get(); child_02 = child_02->field_0.get()) {
-                if (child_02->powerupItem_8.get() == powerupItem) child_02->powerupItem_8.address = 0;
+                if (child_02->powerupItem_8.get() == powerupItem) {
+                    checked::checkIterator(child_02 != object2->field_0.get());
+                    child_02->powerupItem_8.address = 0;
+                }
+                checked::checkIterator(child_02 != object2->field_0.get());
             }
             object2 = advance(object2, 12);
             const s32 value3 = value2 - 1;
@@ -54,7 +60,12 @@ void PowerUpManager_RemoveItemsBoundTo(PowerUpManager* self, Object_4* binding) 
             value2 = value3;
         }
     }
-    if (child_0 != object->field_4.get() || child_0 != object->field_4.get()) {
+    bool erase = child_0 != object->field_4.get();
+    if (!erase) {
+        checked::checkIterator(false);
+        erase = child_0 != object->field_4.get();
+    }
+    if (erase) {
         (*child_0->field_4.get()).address = child_0->field_0.address;
         child_0->field_0->field_4.address = child_0->field_4.address;
         auto* child_1C = child_0->field_1C.get();

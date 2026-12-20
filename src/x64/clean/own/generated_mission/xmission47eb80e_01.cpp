@@ -1,5 +1,6 @@
 // xmission47eb80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission47eb80e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -53,6 +54,7 @@ void* function_48D370(u32 value, Record4C* record4C, s32 arg2, s32 arg3) {
 
 // 48E190
 Object_5* function_48E190(Object_4* self, Object_5* object, Object_4* object2, s32 arg3, Object_4* object3, s32 arg5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (arg3 != arg5) self->field_8 = exe::STL_Record4CRange_Copy(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0.address = addressOf(object2);
@@ -96,6 +98,7 @@ void function_495E20(Object_4* self, u32 arg1, Object_4* object, s32 arg3, s32 a
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::STL_Vector_InsertN_Record4C(self, self, value_8, s32(arg1) - value3, &local);
         return;
     }
@@ -103,9 +106,12 @@ void function_495E20(Object_4* self, u32 arg1, Object_4* object, s32 arg3, s32 a
         const s32 value_82 = self->field_8;
         const u32 value5 = (value_82 - value_4) / 76;
         if (arg1 < value5) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
-            const s32 value6 = s32(arg1 * 76) + value_42;
+            checked::checkIteratorRange(value_42, at<u32>(self, 8));
+            const s32 value6 = s32(arg1 * 76 + u32(value_42));
             local.field_4 = value_42;
+            checked::checkIteratorPoint(self, value6);
             exe::function_48E190(self, &local, self, value6, self, value_82);
         }
     }
@@ -114,10 +120,12 @@ void function_495E20(Object_4* self, u32 arg1, Object_4* object, s32 arg3, s32 a
 // 49F2D0
 s32 function_49F2D0(Object_8* self, s32 value) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(value_8, at<u32>(self, 12));
     Object_9 local{};
     local.field_0.address = 0;
     local.field_4 = value_8;
     local.field_8 = 0;
+    checked::checkIterator(addressOf(self) != 0);
     local.field_0.address = addressOf(self);
     const s32 value_0 = self->field_0;
     if (value_0 != 0) exe::STL_BitIterator_Advance(&local, value_0);
@@ -137,12 +145,15 @@ void GameClassRegistry_ClearGlobals(GameClassRegistry* self) {
     for (;;) {
         auto* singleton2 = exe::GameClassRegistry_GetSingleton(0);
         auto* child_42 = singleton2->field_4.field_4.get();
+        checked::checkIteratorOwner(local.field_0.address, addressOf(&singleton2->field_4));
         if (child_0 == child_42) break;
+        checked::checkIteratorNode(local.field_0.address, local.field_4.address);
         auto* child_14 = child_0->field_14.get();
         if (child_14) {
             callVirtual(child_14, 0, {1});
             child_0->field_14.address = 0;
         }
+        checked::checkIterator(local.field_4.address != at<u32>(local.field_0.address, 4));
         child_0->field_14.address = 0;
         exe::STL_ClassKeyTree_IncrementIterator(&local);
         child_0 = local.field_4.get();

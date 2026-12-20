@@ -515,6 +515,7 @@ constexpr u32 DestructTrailResourceTable = 0xD63F94;   // lifted; ? named after 
 constexpr u32 WaterSprayResource = 0xD64094;   // lifted; from src/x64/clean/own/generated_ocean/xocean4015a0e_calls.h
 constexpr u32 RefCountedBase = 0xD649DC;   // lifted; from src/x64/clean/own/generated_mixed/xsharedbbc4e0e_calls.h
 constexpr u32 Puff = 0xD64940;   // lifted; from src/x64/clean/tests/writer/effects_clouds_test.cpp
+constexpr u32 CloudKind = 0xD64860;   // port; the class table of a cloud kind (effects/clouds.h CloudKind): set by the constructor and again by the destructor BC4660
 constexpr u32 DestructBatchTable = 0xD62064;   // lifted; ? named after where it is used
 constexpr u32 FrameTargets = 0xD5E600;   // lifted; from src/x64/clean/own/generated_render/xrenderb1f330e_calls.h
 constexpr u32 ConstructDebugFlagsTable = 0xD63190;   // lifted; ? named after where it is used

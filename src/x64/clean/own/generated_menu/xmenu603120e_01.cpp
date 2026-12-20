@@ -1,5 +1,6 @@
 // xmenu603120e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu603120e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -28,10 +29,12 @@ void HudPauseScreen_Update(HudPauseScreen* self, u32) {
             for (;;) {
                 auto* singleton3 = exe::AwardTracker_GetSingleton(0);
                 char* p2 = pointer<char>(part<s32>(singleton3->field_7C.items_1, 3));
+                checked::checkIteratorOwner(length2, addressOf(&singleton3->field_7C));
                 if (characters == p2) {
                     leave = true;
                     break;
                 }
+                checked::checkIteratorNode(length2, addressOf(characters));
                 auto* copyConstruct = exe::PooledStringList_CopyConstruct(advance(&string, 32), characters + 20);
                 const bool yes = copyConstruct->field_8 != 0;
                 exe::PooledStringList_ClearStorage(advance(&string, 32));
@@ -242,32 +245,39 @@ void HudPauseScreen_OnListboxActivate(HudPauseScreen* self, GuiText* guiText, u3
         void* p = &self->field_114;
         string3.characters.address = addressOf(sizedStoragePool_118);
         auto* result = exe::function_5FD220(p, &string2, &local);
+        checked::checkIteratorOwner(at<u32>(result, 0), addressOf(p));
         if (result->sizedStoragePool_4.get() != string3.characters.get()) {
             local.address = self->stringListSize + self->stringListHead;
             String string4{};
             auto* result2 = exe::function_5FD220(p, &string4, &local);
+            checked::checkIteratorNode(at<u32>(result2, 0), result2->sizedStoragePool_4.address);
             exe::NativeString_CopyConstruct(&string3, result2->sizedStoragePool_4.get() + 16);
             char* p2 = pointer<char>(at<s32>(self->field_120.sizedStoragePool_4.get(), 0));
             auto* length_error_std = &self->field_120;
             bool leave = false;
             for (;;) {
                 string2.characters.address = length_error_std->sizedStoragePool_4.address;
+                checked::checkIterator(addressOf(length_error_std) == addressOf(length_error_std));
                 if (p2 == string2.characters.get()) {
                     leave = true;
                     break;
                 }
+                checked::checkIterator(u32(addressOf(p2)) != at<u32>(length_error_std, 4));
                 if (exe::NativeString_EqualsInsensitive(p2 + 8, &string3)) break;
+                checked::checkIterator(u32(addressOf(p2)) != at<u32>(length_error_std, 4));
                 p2 = pointer<char>(at<s32>(p2, 0));
             }
             if (!leave) {
                 local.address = self->stringListSize + self->stringListHead;
                 auto* result3 = exe::function_5FD220(&self->field_114, &string2, &local);
+                checked::checkIteratorNode(at<u32>(result3, 0), result3->sizedStoragePool_4.address);
                 exe::function_5FE8B0(length_error_std, result3->sizedStoragePool_4.get() + 16);
             }
             else {
                 local.address = self->stringListSize + self->stringListHead;
                 String string5{};
                 auto* result4 = exe::function_5FD220(&self->field_114, &string5, &local);
+                checked::checkIteratorNode(at<u32>(result4, 0), result4->sizedStoragePool_4.address);
                 auto* sizedStoragePool_4 = length_error_std->sizedStoragePool_4.get();
                 local.address = addressOf(exe::NativeRenderResourceAliasNode_AllocateCopy(sizedStoragePool_4, at<s32>(sizedStoragePool_4, 4), result4->sizedStoragePool_4.get() + 16));
                 exe::NativeAliasList_GrowCount(length_error_std, 1);

@@ -1,5 +1,6 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
 #include "h670020_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h670020 {
@@ -43,13 +44,16 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
         auto* object2 = &self->sites;
         for (s32 i = 0; i < self->field_30C; ++i) {
             auto* child_02 = object2->field_4->field_0.get();
+            checked::checkIteratorOwner(self->siteCursor.address, addressOf(&self->sites));
             if (self->field_354.get() == child_02) {
                 auto* child_4 = object2->field_4.get();
                 self->siteCursor.address = addressOf(object2);
                 self->field_354.address = addressOf(child_4);
             }
+            checked::checkIterator(self->siteCursor.address != 0);
             auto* child_42 = self->field_354->field_4.get();
             self->field_354.address = addressOf(child_42);
+            checked::checkIterator(self->field_354.address != at<u32>(self->siteCursor.address, 4));
         }
         if (u32(self->field_34C) <= 4u) {
             auto* object3 = &self->field_8C;
@@ -125,18 +129,25 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                         callVirtual(pointer<void>(at<s32>(&self->field_8C, value5 * 4)), 13, {1});
                         string.length = 0;
                         string.characters.address = 0;
+                        checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                         if (!self->field_354->field_8.field_0) {
+                            checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                             p = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                             p2 = (*p).get();
+                            checked::checkIterator(addressOf(p2) != addressOf(p));
                             if (!p2->field_8->field_3C) {
+                                checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                                 p8 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                                 p82 = (*p8).get();
+                                checked::checkIterator(addressOf(p82) != addressOf(p8));
                                 if (!p82->field_8) {
                                     leave3 = true;
                                     break;
                                 }
+                                checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                                 p6 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                                 p62 = (*p6).get();
+                                checked::checkIterator(addressOf(p62) != addressOf(p6));
                                 result = callVirtual<Object_12*>(p62->field_8.get(), 5);
                                 if (!result) {
                                     value13 = 0;
@@ -188,14 +199,18 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                                 length3 = local2.field_30.length;
                             }
                             else {
+                                checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                                 p5 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                                 p52 = (*p5).get();
+                                checked::checkIterator(addressOf(p52) != addressOf(p5));
                                 if (callVirtual<bool>(p52->field_8->field_3C.get(), 23, {9})) {
                                     leave3 = true;
                                     break;
                                 }
+                                checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                                 p3 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                                 p32 = (*p3).get();
+                                checked::checkIterator(addressOf(p32) != addressOf(p3));
                                 result = callVirtual<Object_12*>(p32->field_8->field_3C.get(), 5);
                                 if (!result) {
                                     value10 = 0;
@@ -248,6 +263,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                             }
                         }
                         else {
+                            checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                             result = callVirtual<Object_12*>(self->field_354->field_8.field_0.get(), 5);
                             if (!result) {
                                 value14 = 0;
@@ -339,9 +355,11 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                         exe::GuiText_SetLocalisedSource(at<s32>(&self->field_8C, value16 * 4 + 16), result, &string, 1);
                         callVirtual(pointer<void>(at<s32>(&self->field_8C, value16 * 4 + 16)), 13, {1});
                     }
+                    checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                     self->field_354.address = self->field_354->field_0.address;
                     auto* child_43 = self->sites.field_4.get();
                     auto* object9 = &self->sites;
+                    checked::checkIteratorOwner(self->siteCursor.address, addressOf(&self->sites));
                     if (self->field_354.get() == child_43) {
                         auto* child_03 = object9->field_4->field_0.get();
                         self->siteCursor.address = addressOf(object9);
@@ -422,18 +440,25 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                     callVirtual(pointer<void>(at<s32>(&self->field_8C, at<s32>(&string, 8) * 4)), 34, {0, 0, 1.0f});
                     string.length = 0;
                     string.characters.address = 0;
+                    checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                     if (!self->field_354->field_8.field_0) {
+                        checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                         p9 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                         p92 = (*p9).get();
+                        checked::checkIterator(addressOf(p92) != addressOf(p9));
                         if (!p92->field_8->field_3C) {
+                            checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                             p15 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                             p152 = (*p15).get();
+                            checked::checkIterator(addressOf(p152) != addressOf(p15));
                             if (!p152->field_8) {
                                 leave4 = true;
                                 break;
                             }
+                            checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                             p13 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                             p132 = (*p13).get();
+                            checked::checkIterator(addressOf(p132) != addressOf(p13));
                             result2 = callVirtual<Object_12*>(p132->field_8.get(), 5);
                             if (!result2) {
                                 value21 = 0;
@@ -485,14 +510,18 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                             length7 = local2.field_30.length;
                         }
                         else {
+                            checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                             p11 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                             p112 = (*p11).get();
+                            checked::checkIterator(addressOf(p112) != addressOf(p11));
                             if (callVirtual<bool>(p112->field_8->field_3C.get(), 23, {9})) {
                                 leave4 = true;
                                 break;
                             }
+                            checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                             p10 = pointer<Ref<Object_13>>(at<s32>(&self->field_354->field_8, 8));
                             p102 = (*p10).get();
+                            checked::checkIterator(addressOf(p102) != addressOf(p10));
                             result2 = callVirtual<Object_12*>(p102->field_8->field_3C.get(), 5);
                             if (!result2) {
                                 value20 = 0;
@@ -545,6 +574,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                         }
                     }
                     else {
+                        checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                         result2 = callVirtual<Object_12*>(self->field_354->field_8.field_0.get(), 5);
                         if (!result2) {
                             value24 = 0;
@@ -602,9 +632,11 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                     exe::GuiText_SetLocalisedSource(at<s32>(&self->field_8C, value27 * 4 + 16), result2, &string, 1);
                     callVirtual(pointer<void>(at<s32>(&self->field_8C, value27 * 4 + 16)), 13, {1});
                 }
+                checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
                 self->field_354.address = self->field_354->field_0.address;
                 auto* child_44 = self->sites.field_4.get();
                 auto* object14 = &self->sites;
+                checked::checkIteratorOwner(self->siteCursor.address, addressOf(&self->sites));
                 if (self->field_354.get() == child_44) {
                     auto* child_04 = object14->field_4->field_0.get();
                     self->siteCursor.address = addressOf(object14);
@@ -623,8 +655,11 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
         do {
             GuiIcon* guiIcon_1CC{};
             s32 addState{};
+            checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
             if (!callVirtual<bool>(self->selectedNode->field_8.get(), 23, {70})) {
+                checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                 if (!callVirtual<bool>(self->selectedNode->field_8.get(), 23, {9})) {
+                    checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                     if (!callVirtual<bool>(self->selectedNode->field_8.get(), 23, {69})) break;
                     guiIcon_1CC = self->guiIcon_1CC.get();
                     addState = 2;
@@ -632,17 +667,22 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                 else {
                     const s32 value_430 = self->field_430;
                     void* p16 = &self->field_42C;
+                    checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                     auto* find = exe::STL_IntMap_Find(p16, &local2.field_5C, &self->selectedNode->field_8->field_538->field_70);
+                    checked::checkIteratorOwner(at<u32>(find, 0), addressOf(p16));
                     if (find->field_4 == value_430) {
                         local2.field_4C = 0.0f;
                         local2.field_50 = bitsOf(0.0f);
                         local2.field_54 = 1.0f;
                         local2.field_58 = 1.0f;
+                        checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                         const s32 value_D4 = self->selectedNode->field_8->field_538->field_D4;
                         addState = exe::GuiIcon_AddState(self->guiIcon_1CC, value_D4, &local2.field_4C);
+                        checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                         *exe::STL_Map_Subscript(p16, &self->selectedNode->field_8->field_538->field_70) = addState;
                     }
                     else {
+                        checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
                         auto* subscript = exe::STL_Map_Subscript(p16, &self->selectedNode->field_8->field_538->field_70);
                         addState = *subscript;
                     }
@@ -663,19 +703,26 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
         Object_5 local{};
         for (;;) {
             auto* child_400 = self->field_400.get();
+            checked::checkIteratorOwner(value_40, addressOf(&self->markers));
             if (child_05 == child_400) break;
             s32 value28{};
             GuiWidget* guiWidget_10{};
+            checked::checkIteratorNode(value_40, addressOf(child_05));
+            checked::checkIteratorNode(at<u32>(self, 768), at<u32>(self, 772));
             if (child_05->field_C.get() == self->selectedNode->field_8.get()) {
+                checked::checkIterator(addressOf(child_05) != at<u32>(u32(value_40), 4));
                 guiWidget_10 = child_05->guiWidget_10.get();
                 value28 = 0;
             }
             else {
+                checked::checkIterator(addressOf(child_05) != at<u32>(u32(value_40), 4));
                 guiWidget_10 = child_05->guiWidget_10.get();
                 value28 = 1;
             }
             callVirtual(guiWidget_10, 34, {value28, 0, 1.0f});
+            checked::checkIterator(addressOf(child_05) != at<u32>(u32(value_40), 4));
             callVirtual(child_05->guiWidget_10.get(), 13 /* SetVisible */, {1});
+            checked::checkIterator(addressOf(child_05) != at<u32>(u32(value_40), 4));
             auto* child_C = child_05->field_C.get();
             if (child_C->field_C8 == 0) {
                 auto* entityPose_3C = child_C->entityPose_3C.get();
@@ -713,6 +760,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
             local.field_4 = bitsOf(x_100);
             local.field_8 = child_C->field_104;
             exe::HudSupportManagerScreen_WorldToMap(self, &local2.field_14, local.field_0, local.field_4, local.field_8);
+            checked::checkIterator(addressOf(child_05) != at<u32>(u32(value_40), 4));
             exe::GuiWidget_SetLocalXYAndBounds(child_05->guiWidget_10, local2.field_14.length, local2.field_14.characters);
             exe::function_654650(&local2.field_40);
             child_05 = local2.field_44.get();
@@ -720,6 +768,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
         }
     }
     if (self->field_34C != 0) {
+        checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
         auto* child_354 = self->field_354.get();
         auto* object15 = &child_354->field_8;
         local2.field_1C.address = child_354->field_8.field_0.address;
@@ -878,6 +927,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                             value30 = addressOf(&unitInstance_3C5->field_538->field_70);
                             local2.field_60 = self->field_430;
                             find2 = as<Object_30>(exe::STL_IntMap_Find(p17, &local2.field_64, value30));
+                            checked::checkIteratorOwner(at<u32>(find2, 0), addressOf(p17));
                             if (find2->field_4 == local2.field_60) {
                                 unitInstance_3C = object16->unitInstance_3C.get();
                                 local2.field_70 = 0.0f;
@@ -901,6 +951,7 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
                 if (!leave5 && self->field_204 == 0) self->field_204 = 1;
                 exe::function_4E8150(&local2.field_8);
                 const u32 characters15 = local2.field_14.characters.address;
+                checked::checkIterator(characters15 != local2.field_50);
                 value29 = at<s32>(pointer<char>(characters15), 0);
                 local2.field_14.characters.address = value29;
             }
@@ -983,34 +1034,42 @@ void HudSupportManagerScreen_RefreshView(HudSupportManagerScreen* self) {
             auto* object18 = &self->allSites;
             for (;;) {
                 auto* child_45 = object18->field_4.get();
+                checked::checkIterator(addressOf(object18) == addressOf(&self->allSites));
                 if (child_08 == child_45) break;
+                checked::checkIterator(child_08 != object18->field_4.get());
                 local2.field_1C.address = child_08->field_8.address;
                 exe::function_5AAAF0(&local2.field_20, &child_08->field_C);
                 auto* guiWidget_18 = child_08->guiWidget_18.get();
                 local2.guiWidget_2C.address = addressOf(guiWidget_18);
                 callVirtual(guiWidget_18, 13 /* SetVisible */, {0});
                 exe::function_5A0B80(&local2.field_20);
+                checked::checkIterator(child_08 != object18->field_4.get());
                 child_08 = child_08->field_0.get();
             }
             auto* child_09 = self->sites.field_4->field_0.get();
             auto* object19 = &self->sites;
             for (;;) {
                 auto* child_46 = object19->field_4.get();
+                checked::checkIterator(addressOf(object19) == addressOf(&self->sites));
                 if (child_09 == child_46) break;
+                checked::checkIterator(child_09 != object19->field_4.get());
                 local2.field_1C.address = child_09->field_8.field_0.address;
                 exe::function_5AAAF0(&local2.field_20, &child_09->field_8.field_4);
                 auto* guiWidget_102 = child_09->field_8.guiWidget_10.get();
                 local2.guiWidget_2C.address = addressOf(guiWidget_102);
                 callVirtual(guiWidget_102, 34, {1, 0, 1.0f});
                 exe::function_5A0B80(&local2.field_20);
+                checked::checkIterator(child_09 != object19->field_4.get());
                 local2.field_1C.address = child_09->field_8.field_0.address;
                 exe::function_5AAAF0(&local2.field_20, &child_09->field_8.field_4);
                 auto* guiWidget_103 = child_09->field_8.guiWidget_10.get();
                 local2.guiWidget_2C.address = addressOf(guiWidget_103);
                 callVirtual(guiWidget_103, 13 /* SetVisible */, {1});
                 exe::function_5A0B80(&local2.field_20);
+                checked::checkIterator(child_09 != object19->field_4.get());
                 child_09 = child_09->field_0.get();
             }
+            checked::checkIteratorNode(self->siteCursor.address, self->field_354.address);
             auto* child_3542 = self->field_354.get();
             auto* object20 = &child_3542->field_8;
             local2.field_1C.address = child_3542->field_8.field_0.address;

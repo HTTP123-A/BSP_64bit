@@ -10931,6 +10931,8 @@ inline constexpr uint32_t chooseDetail = 0xAE1FB0;   // lifted
 }  // namespace hotScene
 namespace libcrt {
 inline constexpr uint32_t sqrt = 0xBF7030;   // lifted; LIBCRT_sqrt
+inline constexpr uint32_t cos = 0xBFE740;   // lifted; _CIcos: st(0) = x; the result in st(0)
+inline constexpr uint32_t fmod = 0xBF857A;   // lifted; _CIfmod: st(1) = x, st(0) = the divisor; the result in st(0)
 inline constexpr uint32_t atan2 = 0xBF701A;   // lifted; _CIatan2: st(1) = y, st(0) = x; the result in st(0)
 inline constexpr uint32_t atan = 0xBF8490;   // lifted; _CIatan: st(0) = x; the result in st(0)
 }  // namespace libcrt
@@ -30754,7 +30756,6 @@ inline constexpr uint32_t rdata_D64518 = 0xD64518;   // ? auto: no name
 inline constexpr uint32_t rdata_D64528 = 0xD64528;   // ? auto: no name
 inline constexpr uint32_t rdata_D64618 = 0xD64618;   // ? auto: no name
 inline constexpr uint32_t rdata_D647D0 = 0xD647D0;   // ? auto: no name
-inline constexpr uint32_t rdata_D64860 = 0xD64860;   // ? auto: no name
 inline constexpr uint32_t rdata_D64878 = 0xD64878;   // ? auto: no name
 inline constexpr uint32_t rdata_D648E0 = 0xD648E0;   // ? auto: no name
 inline constexpr uint32_t rdata_D64950 = 0xD64950;   // ? auto: no name
@@ -42220,6 +42221,7 @@ inline constexpr uint32_t DestructTrailResourceTable = 0xD63F94;   // lifted; ? 
 inline constexpr uint32_t WaterSprayResource = 0xD64094;   // lifted; from src/x64/clean/own/generated_ocean/xocean4015a0e_calls.h
 inline constexpr uint32_t RefCountedBase = 0xD649DC;   // lifted; from src/x64/clean/own/generated_mixed/xsharedbbc4e0e_calls.h
 inline constexpr uint32_t Puff = 0xD64940;   // lifted; from src/x64/clean/tests/writer/effects_clouds_test.cpp
+inline constexpr uint32_t CloudKind = 0xD64860;   // port; the class table of a cloud kind (effects/clouds.h CloudKind): set by the constructor and again by the destructor BC4660
 inline constexpr uint32_t DestructBatchTable = 0xD62064;   // lifted; ? named after where it is used
 inline constexpr uint32_t FrameTargets = 0xD5E600;   // lifted; from src/x64/clean/own/generated_render/xrenderb1f330e_calls.h
 inline constexpr uint32_t ConstructDebugFlagsTable = 0xD63190;   // lifted; ? named after where it is used

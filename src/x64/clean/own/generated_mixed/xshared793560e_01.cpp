@@ -1,5 +1,6 @@
 // xshared793560e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared793560e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -66,7 +67,8 @@ HudMovieCamera* function_79A370(HudMovieCamera* self, u32 arg1) {
 
 // 7B05E0
 float function_7B05E0(Object_7* self, s32 index) {
-    return self->field_8.get()[index]->field_18;
+    checked::checkIndex<4>(advance(self, 4), index);
+    return (*advance(self->field_8, s32(u32(index) * 4)))->field_18;
 }
 
 // 7B32F0

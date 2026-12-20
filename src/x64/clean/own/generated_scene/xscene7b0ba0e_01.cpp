@@ -1,5 +1,6 @@
 // xscene7b0ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7b0ba0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -16,11 +17,10 @@ s32 PathOwner_SaveEntityAndPoints(PathOwner* self, Object_3* archive) {
 // 7B0DD0
 Vec3* function_7B0DD0(EntityPathSource* self, Vec3* to, s32 arg2) {
     auto* scenePath_8 = self->scenePath_8.get();
-    auto* child_0 = scenePath_8->pointers.field_0.get();
+    ::game::checked::checkIndex<12>(scenePath_8, arg2);
     auto* child_02 = scenePath_8->pointers.field_0.get();
-    const s32 value = arg2 * 3;
-    auto* p = as<Vec3>(child_02 + value);
-    to->x = at<float>(child_02, value * 4);
+    auto* p = as<Vec3>(advance(child_02, s32(u32(arg2) * 12)));
+    to->x = p->x;
     to->y = p->y;
     to->z = p->z;
     return to;
@@ -44,11 +44,10 @@ Vec3* PointList_LastPoint(EntityPathSource* self, Vec3* to) {
         child_0 = object;
     }
     void* p = as<void>(advance(child_0, -1));
-    auto* child_02 = scenePath_8->pointers.field_0.get();
+    ::game::checked::checkIndex<12>(scenePath_8, addressOf(p));
     auto* child_03 = scenePath_8->pointers.field_0.get();
-    const s32 value = s32(addressOf(p)) * 3;
-    auto* p2 = as<Vec3>(child_03 + value);
-    to->x = at<float>(child_03, value * 4);
+    auto* p2 = as<Vec3>(advance(child_03, s32(u32(addressOf(p)) * 12)));
+    to->x = p2->x;
     to->y = p2->y;
     to->z = p2->z;
     return to;

@@ -1,5 +1,6 @@
 // xmenu614600e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu614600e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -438,6 +439,7 @@ void HudPowerupCarousel_RefreshSelectedLabel(HudPowerupCarousel* self) {
     auto* child_C02 = g_E198C4->field_C0.get();
     const u32 value_4 = self->field_4;
     auto* object2 = &child_C02->field_144;
+    checked::checkIndex<4>(object2, value_4);
     auto* object_28 = g_E188A8.get();
     const s32 value3 = at<s32>(pointer<u8>(at<s32>(object_28, object_28->field_18EC * 4 + 6348)), 40);
     auto* child_42 = object2->field_4.get()[s32(value_4)]->field_4.get();
@@ -478,6 +480,7 @@ void HudPowerupCarousel_RefreshSelectedLabel(HudPowerupCarousel* self) {
             auto* child_C06 = g_E198C4->field_C0.get();
             auto* object4 = &child_C06->field_144;
             --value_42;
+            checked::checkIndex<4>(object4, value_42);
             auto* child_44 = object4->field_4.get()[s32(value_42)]->field_4.get();
             string->assign(*child_44);
             --value4;
@@ -487,6 +490,7 @@ void HudPowerupCarousel_RefreshSelectedLabel(HudPowerupCarousel* self) {
     auto* child_C07 = g_E198C4->field_C0.get();
     const u32 value_43 = self->field_4;
     auto* object5 = &child_C07->field_144;
+    checked::checkIndex<4>(object5, value_43);
     auto* child_45 = object5->field_4.get()[s32(value_43)]->field_4.get();
     auto* string2 = as<String>(advance(&local, self->field_0 * 8));
     string2->assign(*child_45);
@@ -500,6 +504,7 @@ void HudPowerupCarousel_RefreshSelectedLabel(HudPowerupCarousel* self) {
         ++value_44;
         const u32 value6 = child_C08->field_144.field_8 - s32(addressOf(child_46)) >> 2;
         if (value_44 == value6) value_44 = 0u;
+        checked::checkIndex<4>(&child_C08->field_144, value_44);
         auto* child_47 = child_C08->field_144.field_4.get()[s32(value_44)]->field_4.get();
         string3->assign(*child_47);
         ++value5;
@@ -599,14 +604,14 @@ void HudPowerupCarousel_Update(HudPowerupCarousel* self, float x1) {
     const u32 value_4 = self->field_4;
     auto* child_C0 = g_E198C4->field_C0.get();
     auto* object = &child_C0->field_144;
+    checked::checkIndex<4>(object, value_4);
     auto* string = advance(object->field_4.get()[s32(value_4)]->field_4.get(), 20);
     exe::GuiText_SetLocalisedSource(g_E198C4->supportManager_BC->guiWidget_178, 1, string, 1);
     auto* object_15 = g_E198C4.get();
     auto* child_C02 = object_15->field_C0.get();
-    auto* child_4 = child_C02->field_144.field_4.get();
     const u32 value_42 = self->field_4;
     auto* object2 = &child_C02->field_144;
-    if (!child_4 || value_42 >= u32(object2->field_8 - s32(addressOf(child_4)) >> 2)) object_15 = g_E198C4.get();
+    checked::checkIndex<4>(object2, value_42);
     const s32 value4 = at<s32>(object2->field_4.get()[s32(value_42)]->field_4, 8);
     if (value4 != 1) {
         callVirtual(object_15->supportManager_BC->field_F0.get(), 13, {1});
@@ -616,6 +621,7 @@ void HudPowerupCarousel_Update(HudPowerupCarousel* self, float x1) {
         auto* child_C03 = g_E198C4->field_C0.get();
         const u32 value_43 = self->field_4;
         auto* object3 = &child_C03->field_144;
+        checked::checkIndex<4>(object3, value_43);
         if (exe::NativeString_EqualsCStringInsensitive(object3->field_4.get()[s32(value_43)]->field_4, kText_radar_sweep)) {
             callVirtual(g_E198C4->field_C0->items_78[17].get(), 13, {1});
             return;
@@ -647,6 +653,7 @@ void HudPowerupCarousel_Update(HudPowerupCarousel* self, float x1) {
     auto* child_C04 = g_E198C4->field_C0.get();
     const u32 value_44 = self->field_4;
     auto* object4 = &child_C04->field_144;
+    checked::checkIndex<4>(object4, value_44);
     auto* object_28 = g_E188A8.get();
     const s32 value13 = at<s32>(pointer<u8>(at<s32>(object_28, object_28->field_18EC * 4 + 6348)), 40) * 7;
     auto* child_42 = object4->field_4.get()[s32(value_44)]->field_4.get();
@@ -803,19 +810,20 @@ void HudPowerupManagerScreen_UpdateSelection(HudPowerupManagerScreen* self, HudP
     const u32 value6 = child_45 ? u32(s32(self->lists144.field_8.address - addressOf(child_45)) >> 2) : 0u;
     const u32 value_1F4 = self->field_1F4;
     if (value6 <= value_1F4) return;
+    checked::checkIndex<4>(&self->lists144, value_1F4);
     String* string = pointer<String>(at<s32>(pointer<u8>(at<s32>(self->lists144.field_4, s32(value_1F4) * 4)), 4) + 20);
     exe::GuiText_SetLocalisedSource(g_E198C4->supportManager_BC->guiWidget_178, host, string, 1);
     auto* object_15 = g_E198C4.get();
     auto* child_C02 = object_15->field_C0.get();
-    auto* child_46 = child_C02->field_184.field_4.get();
     const u32 value_1F42 = self->field_1F4;
     auto* object2 = &child_C02->field_184;
-    if (!child_46 || value_1F42 >= u32(object2->field_8 - s32(addressOf(child_46)) >> 2)) object_15 = g_E198C4.get();
+    checked::checkIndex<4>(object2, value_1F42);
     const s32 value7 = at<s32>(object2->field_4.get()[s32(value_1F42)]->field_4, 8);
     if (value7 != 1) {
         auto* child_C03 = object_15->field_C0.get();
         const u32 value_1F43 = self->field_1F4;
         auto* object3 = &child_C03->field_184;
+        checked::checkIndex<4>(object3, value_1F43);
         if (exe::NativeString_EqualsCStringInsensitive(object3->field_4.get()[s32(value_1F43)]->field_4, kText_radar_sweep)) {
             callVirtual(g_E198C4->field_C0->items_78[17].get(), 13, {1});
             return;
@@ -851,6 +859,7 @@ void HudPowerupManagerScreen_UpdateSelection(HudPowerupManagerScreen* self, HudP
     auto* child_C04 = g_E198C4->field_C0.get();
     const u32 value_1F44 = self->field_1F4;
     auto* object4 = &child_C04->field_184;
+    checked::checkIndex<4>(object4, value_1F44);
     auto* object_282 = g_E188A8.get();
     const s32 value16 = at<s32>(pointer<u8>(at<s32>(object_282, object_282->field_18EC * 4 + 6348)), 40) * 7;
     auto* child_47 = object4->field_4.get()[s32(value_1F44)]->field_4.get();
@@ -881,6 +890,7 @@ void HudPowerupManagerScreen_UpdateSelection(HudPowerupManagerScreen* self, HudP
         const s32 value_430 = supportManager_BC->field_430;
         void* p = &supportManager_BC->field_42C;
         Object_57* find = pointer<Object_57>(exe::STL_IntMap_Find(p, &local, &child_20->field_70));
+        checked::checkIteratorOwner(at<u32>(find, 0), addressOf(p));
         if (find->field_4 != value_430) {
             auto* child_202 = object5->field_20.get();
             if (child_202->field_D4 != 0) {
@@ -899,6 +909,7 @@ void HudPowerupManagerScreen_UpdateSelection(HudPowerupManagerScreen* self, HudP
         const s32 value_4302 = supportManager_BC2->field_430;
         void* p2 = &supportManager_BC2->field_42C;
         Object_58* find2 = pointer<Object_58>(exe::STL_IntMap_Find(p2, &local, &child_203->field_70));
+        checked::checkIteratorOwner(at<u32>(find2, 0), addressOf(p2));
         if (find2->field_4 != value_4302) {
             auto* object_152 = g_E198C4.get();
             Object_49* table = pointer<Object_49>(object_152->supportManager_BC->guiIcon_1CC->table);
@@ -948,12 +959,7 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
     s32 value3{};
     String* child_44{};
     for (; object->field_4 && i < u32(object->field_8 - s32(object->field_4.address) >> 2); ++i) {
-        auto* child_45 = object->field_4.get();
-        if (!child_45 || i >= u32(object->field_8 - s32(addressOf(child_45)) >> 2)) {
-            value_1C = local9.field_1C;
-            child_18 = local9.field_18.get();
-            value_14 = local9.field_14;
-        }
+        checked::checkIndex<4>(object, i);
         const s32 value4 = value * 56;
         auto* p = as<s32>(advance(object->field_4.get()[i]->field_4.get(), value4 + 28));
         if (value_14 != 0 && u32(s32(addressOf(child_18)) - value_14 >> 2) < u32(value_1C - value_14 >> 2)) {
@@ -961,8 +967,10 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
             local9.field_18.address = addressOf(&child_18->field_4);
         }
         else {
+            checked::checkIteratorRange(value_14, addressOf(child_18));
             exe::function_441F30(&local9.field_10, local6, &local9.field_10, child_18, p);
         }
+        checked::checkIndex<4>(object, i);
         auto* p2 = as<s32>(advance(object->field_4.get()[i]->field_4.get(), value4 + 32));
         const s32 value_4 = local9.field_4;
         auto* child_8 = local9.field_8.get();
@@ -971,10 +979,12 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
             local9.field_8.address = addressOf(&child_8->field_4);
         }
         else {
+            checked::checkIteratorRange(value_4, addressOf(child_8));
             exe::function_441F30(&local9, local7, &local9, child_8, p2);
         }
         auto* child_C0 = g_E198C4->field_C0.get();
         auto* object5 = &child_C0->field_144;
+        checked::checkIndex<4>(object5, i);
         auto* object_282 = g_E188A8.get();
         const s32 value5 = at<s32>(pointer<u8>(at<s32>(object_282, object_282->field_18EC * 4 + 6348)), 40) * 7;
         auto* child_46 = object5->field_4.get()[i]->field_4.get();
@@ -985,6 +995,7 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
             void* p3 = &supportManager_BC->field_42C;
             local5.field_C = supportManager_BC->field_430;
             Object_65* find = pointer<Object_65>(exe::STL_IntMap_Find(p3, local8, value6 + 112));
+            checked::checkIteratorOwner(at<u32>(find, 0), addressOf(p3));
             if (find->field_4 == local5.field_C) {
                 auto* child_20 = object6->field_20.get();
                 local9.field_20.field_0 = 0.0f;
@@ -998,9 +1009,11 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
         do {
             object4 = &self->field_1B4;
             local5.field_14.address = self->field_1B4.field_4.address;
+            checked::checkIndex<4>(object, i);
             child_4 = object->field_4.get()[i]->field_4.get();
             lowerBound = exe::STL_StringMapCI_LowerBound(object4, child_4);
             local4.field_4.address = addressOf(lowerBound);
+            checked::checkIterator(addressOf(object4) != 0);
             child_42 = object4->field_4.get();
             local4.field_0.address = addressOf(object4);
             if (lowerBound != child_42) {
@@ -1024,14 +1037,18 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
             object3 = &local5;
         } while (false);
         auto* child_47 = object3->field_4.get();
+        checked::checkIteratorOwner(object3->field_0.address, addressOf(object4));
         if (child_47 == local5.field_14.get()) {
+            checked::checkIndex<4>(object, i);
             const s32 value7 = at<s32>(object->field_4.get()[i]->field_4, 208);
             if (value7 != 0) {
                 auto* object7 = &self->field_48;
                 s32 value8 = 4;
                 for (;;) {
+                    checked::checkIndex<4>(object, i);
                     child_43 = object->field_4.get();
                     child_44 = child_43[i]->field_4.get();
+                    checked::checkIndex<4>(object, i);
                     value2 = at<s32>(object->field_4.get()[i]->field_4, 208);
                     addState = exe::GuiIcon_AddState(object7->guiIcon_0, value2, advance(child_44, 212));
                     object7 = advance(object7, 4);
@@ -1040,7 +1057,9 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
                     if (value8 == 1) break;
                     value8 = value3;
                 }
+                checked::checkIndex<4>(object, i);
                 at<s32>(exe::STL_StringMapCI_Subscript(&self->field_1B4, object->field_4.get()[i]->field_4), 0) = addState;
+                checked::checkIndex<4>(object, i);
                 auto* child_48 = object->field_4.get()[i]->field_4.get();
                 (*exe::STL_Map_Subscript_6170F0(&self->field_1C0, &local3)).address = addressOf(child_48);
             }
@@ -1068,9 +1087,11 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
         do {
             object12 = &self->pictureOfName;
             local5.field_14.address = self->pictureOfName.field_4.address;
+            checked::checkIndex<4>(object8, value9);
             object10 = pointer<Object_66>(at<s32>(pointer<u8>(at<s32>(object8->field_4, s32(value9) * 4)), 4));
             lowerBound2 = exe::STL_StringMapCI_LowerBound(object12, object10);
             local5.field_4.address = addressOf(lowerBound2);
+            checked::checkIterator(addressOf(object12) != 0);
             child_410 = object12->field_4.get();
             local5.field_0.address = addressOf(object12);
             if (lowerBound2 != child_410) {
@@ -1094,14 +1115,18 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
             object11 = &local4;
         } while (false);
         auto* child_412 = object11->field_4.get();
+        checked::checkIteratorOwner(object11->field_0.address, addressOf(object12));
         if (child_412 == local5.field_14.get()) {
+            checked::checkIndex<4>(object8, value9);
             const s32 value12 = at<s32>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(object8->field_4, s32(value9) * 4)), 4)), 208);
             if (value12 != 0) {
                 auto* object13 = &self->icon;
                 s32 value13 = 4;
                 for (;;) {
+                    checked::checkIndex<4>(object8, value9);
                     child_49 = object8->field_4.get();
                     object9 = pointer<Object_66>(at<s32>(pointer<u8>(at<s32>(child_49, s32(value9) * 4)), 4));
+                    checked::checkIndex<4>(object8, value9);
                     value11 = at<s32>(pointer<u8>(at<s32>(pointer<u8>(at<s32>(object8->field_4, s32(value9) * 4)), 4)), 208);
                     addState3 = exe::GuiIcon_AddState(object13->guiIcon_0, value11, &object9->field_D4);
                     object13 = advance(object13, 4);
@@ -1110,7 +1135,9 @@ void HudPowerupManagerScreen_RebuildLists(HudPowerupManagerScreen* self) {
                     if (value13 == 1) break;
                     value13 = value10;
                 }
+                checked::checkIndex<4>(object8, value9);
                 at<s32>(exe::STL_StringMapCI_Subscript(object12, at<s32>(pointer<u8>(at<s32>(object8->field_4, s32(value9) * 4)), 4)), 0) = addState3;
+                checked::checkIndex<4>(object8, value9);
                 Object_66* object14 = pointer<Object_66>(at<s32>(pointer<u8>(at<s32>(object8->field_4, s32(value9) * 4)), 4));
                 (*exe::STL_Map_Subscript_6170F0(&self->field_1D8, &local3)).address = addressOf(object14);
             }
@@ -1187,6 +1214,7 @@ void HudPowerupManagerScreen_Enter(HudPowerupManagerScreen* self) {
         self->activeRow = 0;
         auto* child_C0 = g_E198C4->field_C0.get();
         auto* object = &child_C0->field_144;
+        checked::checkIndex<4>(object, 0);
         auto* object_28 = g_E188A8.get();
         const s32 value = at<s32>(pointer<u8>(at<s32>(object_28, object_28->field_18EC * 4 + 6348)), 40);
         auto* string2 = advance((*object->field_4.get())->field_4.get(), value * 56 + 12);
@@ -1211,6 +1239,7 @@ void HudPowerupManagerScreen_Enter(HudPowerupManagerScreen* self) {
         self->field_1F4 = 0u;
         auto* child_C02 = g_E198C4->field_C0.get();
         auto* object2 = &child_C02->field_184;
+        checked::checkIndex<4>(object2, 0);
         auto* object_282 = g_E188A8.get();
         const s32 value2 = at<s32>(pointer<u8>(at<s32>(object_282, object_282->field_18EC * 4 + 6348)), 40);
         auto* string3 = advance((*object2->field_4.get())->field_4.get(), value2 * 56 + 12);
@@ -1233,7 +1262,9 @@ void HudPowerupManagerScreen_Enter(HudPowerupManagerScreen* self) {
     self->secondFading = 0;
     self->secondFade = 0.0f;
     const s32 value_8 = self->field_1A4.field_8;
+    checked::checkIteratorRange(self->field_1A4.field_4, value_8);
     const s32 value_4 = self->field_1A4.field_4;
+    checked::checkIteratorRange(value_4, self->field_1A4.field_8);
     if (value_4 != value_8) {
         const s32 value5 = self->field_1A4.field_8 - value_8 >> 2;
         const s32 value6 = value5 * 4;
@@ -1559,13 +1590,14 @@ void HudPowerupManagerScreen_Update(HudPowerupManagerScreen* self, s32 arg1) {
 
 // 61C960
 s32 function_61C960(Object_72* self, s32 arg1) {
+    checked::checkIterator(at<u32>(self, 4) && u32(arg1) < u32(s32(at<u32>(self, 8) - at<u32>(self, 4)) >> 4));
     return arg1 * 16 + self->field_4;
 }
 
 // 61D710
 u64 function_61D710(Object_73* self) {
     const s32 selectedData = exe::GuiListbox_GetSelectedData(self->guiListbox_D4);
-    auto* child_224 = self->field_224.get();
+    checked::checkIndex<96>(advance(self, 544), selectedData);
     return at<u64>(self->field_224, selectedData * 96);
 }
 

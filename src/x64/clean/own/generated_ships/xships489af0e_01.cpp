@@ -1,5 +1,6 @@
 // xships489af0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships489af0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -8,8 +9,10 @@ namespace {
 // 489AF0
 void function_489AF0(Object_1* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
     u32 local[2]{};
+    checked::checkIteratorRange(value_4, self->field_8);
     exe::STL_EraseDwordRange(self, local, self, value_4, self, value_8);
 }
 
@@ -35,18 +38,25 @@ void LandingTroop_SpawnMissingMemberEntities(LandingTroop* self) {
         auto* child_0 = object->field_0->field_0.get();
         for (;;) {
             child_02 = object->field_0.get();
+            checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_0 == child_02) break;
+            checked::checkIterator(child_0 != object->field_0.get());
             if (!child_0->soldier_C) {
+                checked::checkIterator(child_0 != object->field_0.get());
                 if (child_0->field_8->field_38 == 0) {
+                    checked::checkIterator(child_0 != object->field_0.get());
                     result = callVirtual<Soldier*>(child_0->field_8->field_4.get(), 2);
                 }
                 else {
+                    checked::checkIterator(child_0 != object->field_0.get());
                     result = callVirtual<Soldier*>(child_0->field_8->field_4.get(), 2);
                 }
+                checked::checkIterator(child_0 != object->field_0.get());
                 child_0->soldier_C.address = addressOf(result);
                 value2 = *self->field_D8.get();
                 pathObject2 = value2 == 0 ? nullptr : pointer<PathObject>(value2 + 484);
                 pathObject = value2 == 0 ? nullptr : pointer<PathObject>(value2 + 484);
+                checked::checkIterator(child_0 != object->field_0.get());
                 soldier_C = child_0->soldier_C.get();
                 local.field_0 = 1.0f;
                 local.field_4 = 0.0f;
@@ -69,15 +79,22 @@ void LandingTroop_SpawnMissingMemberEntities(LandingTroop* self) {
                 value_30 = entity->field_30;
                 entity2 = exe::PathObject_GetEntity(pathObject);
                 call(u32(*p), soldier_C, {entity2->field_3C, value_30, &local});
+                checked::checkIterator(child_0 != object->field_0.get());
                 callVirtual(child_0->soldier_C.get(), 69, {self});
+                checked::checkIterator(child_0 != object->field_0.get());
                 callVirtual(child_0->soldier_C.get(), 40);
+                checked::checkIterator(child_0 != object->field_0.get());
                 if (child_0->field_8->field_38 != 0) {
+                    checked::checkIterator(child_0 != object->field_0.get());
                     child_8 = child_0->field_8.get();
                     object2 = &child_8->field_3C;
+                    checked::checkIndexShift<3>(object2, 0);
                     value_4 = object2->field_4;
+                    checked::checkIterator(child_0 != object->field_0.get());
                     exe::Soldier_StartAnimation(child_0->soldier_C, value_4, 1, 1);
                 }
             }
+            checked::checkIterator(child_0 != object->field_0.get());
             child_0 = child_0->field_0.get();
         }
         object = advance(object, 12);
@@ -97,9 +114,13 @@ void LandingTroop_OnShipLeft(LandingTroop* self) {
         auto* child_02 = object->field_0->field_0.get();
         for (;;) {
             child_0 = object->field_0.get();
+            checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_02 == child_0) break;
+            checked::checkIterator(child_02 != object->field_0.get());
             child_02->field_44 = 0.98f;
+            checked::checkIterator(child_02 != object->field_0.get());
             child_02->field_38 = exe::Random_UniformFloatRange(0, 3.0f, 1e+01f);
+            checked::checkIterator(child_02 != object->field_0.get());
             child_02 = child_02->field_0.get();
         }
         object = advance(object, 12);
@@ -132,13 +153,17 @@ void Manager21D0_CountEntryEvent(Manager21D0* self, Object_13* record, s32 flag)
     Object_14 local{};
     exe::STL_Tree_Find(object, &local, &local2);
     auto* child_42 = object->field_4.get();
+    const u32 owner = part<u32>(local, 0);
+    checked::checkIteratorOwner(owner, addressOf(object));
     auto* child_43 = local.field_4.get();
     if (child_43 != child_42) {
         if (local2.field_4 == 0) {
+            checked::checkIteratorNode(owner, addressOf(child_43));
             auto* child_D8 = child_43->field_10->field_D8.get();
             ++child_D8->field_14;
         }
         else {
+            checked::checkIteratorNode(owner, addressOf(child_43));
             auto* child_D82 = child_43->field_10->field_D8.get();
             ++child_D82->field_10;
         }
@@ -159,8 +184,13 @@ void Manager21D0_ClearEntryActive(Manager21D0* self, s32 arg1) {
     Object_20 local{};
     exe::STL_Tree_Find(object, &local, &local2);
     auto* child_42 = object->field_4.get();
+    const u32 owner = part<u32>(local, 0);
+    checked::checkIteratorOwner(owner, addressOf(object));
     auto* child_43 = local.field_4.get();
-    if (child_43 != child_42) child_43->field_10->field_DC = 0;
+    if (child_43 != child_42) {
+        checked::checkIteratorNode(owner, addressOf(child_43));
+        child_43->field_10->field_DC = 0;
+    }
     auto* child_44 = self->field_4.get();
     --child_44->field_18;
     call(imported(kImport_LeaveCriticalSection), 0, {child_44});

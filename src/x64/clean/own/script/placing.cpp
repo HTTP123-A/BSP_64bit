@@ -106,10 +106,11 @@ void removeUntouchableUnit(Call& call) {
     const Unit* const unit = call.object(0);
     if (unit != nullptr) targetInfo(unit)->untouchable = 0;
 }
+// the exe asks the unit for its target info twice (8AC540 tests it, 8AC550 reads the flag of the second answer)
 void isUnitUntouchable(Call& call) {
     const Unit* const unit = call.object(0);
-    const TargetInfo* const info = unit != nullptr ? targetInfo(unit) : nullptr;
-    call.push(info != nullptr && info->untouchable != 0);
+    if (unit == nullptr) return call.push(false);
+    call.push(targetInfo(unit) != nullptr && targetInfo(unit)->untouchable != 0);
 }
 // Force3dVisibility(on) for all, Force3dVisibility(unit, on). With nil for the unit it counts for all, too
 void force3dVisibility(Call& call) {
@@ -136,8 +137,11 @@ void getRoleOwner(Call& call) {
 }
 
 // ---- border of the map. Zones behind it belong to a side: its units may leave there
+// the exe reads both arguments before it looks for the zone (8AEC23, 8AEC52, then 489C40)
 void setBorderZoneParty(Call& call) {
-    if (BorderZone* const zone = borderZoneAt(call.vector(0))) zone->side = call.integer(1);
+    const Vec3 place = call.vector(0);
+    const int32_t side = call.integer(1);
+    if (BorderZone* const zone = borderZoneAt(place)) zone->side = side;
 }
 // GetClosestBorderZone(place [, metres behind the border]) -> place
 void getClosestBorderZone(Call& call) {
@@ -220,12 +224,24 @@ void repairAddTimeDelay(Call& call) {
 // GetFire(unit, zone, kind) -> 0 when there is such a fire, nothing without. ? words
 void getFire(Call& call) {
     const Vehicle* const unit = call.object<Vehicle>(0);
-    if (unit == nullptr || !unit->fires) return;
+    if (unit == nullptr) return;                                             // the exe faults at +348
     const int32_t zone = call.integer(1), kind = call.integer(2);
-    for (const Ref<Fire>* fire = unit->fires.get(); fire < unit->firesEnd.get(); ++fire)
-        if ((*fire)->zone == zone && (*fire)->kind == kind) return call.push(0.0f);
+    // DIFFS1219: as 8AD083..8AD0E3: an INDEX loop over the count of 43EC50 (0 without a begin, else (end - begin) >> 2 signed), asked again each step and
+    // compared unsigned: a span that runs backwards counts as a huge number; a pointer walk `fire < end` stopped at once there
+    const auto count = [unit]() { return unit->fires.address == 0 ? 0u : static_cast<uint32_t>(static_cast<int32_t>(unit->firesEnd.address - unit->fires.address) >> 2); };
+    for (uint32_t i = 0; i < count(); ++i) {
+        const Fire* const fire = ptr<const Ref<Fire>>(unit->fires.address + 4u * i)->get();
+        if (fire->zone == zone && fire->kind == kind) return call.push(0.0f);
+    }
 }
 void nothing(Call&) {}                                                       // the publisher took the body out
+// AddFire(unit, zone, kind, number): the publisher took the body out, the game still reads all four arguments (8ACD10)
+void addFire(Call& call) {
+    (void)call.object(0);
+    (void)call.integer(1);
+    (void)call.integer(2);
+    (void)call.number(3);
+}
 
 const Row kRows[] = {
     ROW(0x8A9F90, "PutTo", putTo),
@@ -263,7 +279,7 @@ const Row kRows[] = {
     ROW(0x8AD8D0, "SetRepairEffectivity", setRepairEffectivity),
     ROW(0x8ADA70, "RepairAddTimeDelay", repairAddTimeDelay),
     ROW(0x8ACF00, "GetFire", getFire),
-    ROW(0x8ACD10, "AddFire", nothing),
+    ROW(0x8ACD10, "AddFire", addFire),
 };
 }  // namespace
 SCRIPT_MODULE(script_placing, kRows)

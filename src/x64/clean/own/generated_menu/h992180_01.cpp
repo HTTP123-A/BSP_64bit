@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h992180_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h992180 {
@@ -21,6 +22,7 @@ bool Hardware_QueryProcessorInfo(Hardware* self) {
     const u8 zero = 0;
     CharVector name{};
     exe::function_991910(&name, size, &zero);
+    checked::checkIndex<1>(&name, 0);
     const bool known = call<s32>(imported(kImport_RegQueryValueExA), 0, {key, kText_ProcessorNameString, 0, &type, name.first, &size}) == 0;
     exe::sprintf(self->processorName, kText_s, name.first);
     call(imported(kImport_RegCloseKey), 0, {key});

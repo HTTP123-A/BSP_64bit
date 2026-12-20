@@ -19,7 +19,8 @@ One module per file (`particle_*`, `effect_*`, `weather_*` in `../modules.json`,
 | `particle_tracers.cpp` | `particle_tracers` | how a tracer begins: a bullet with a glowing tail, chosen by chance from what its kind allows. |
 | `effect_library.cpp` | `effect_library` | the kinds of effects, read from the Lua table "Effects" when they are first wanted, and the particle files that stay loaded. |
 | `lightning.cpp` | `weather_lightning` | thunderstorms: a storm shows one of seven ready-made models of a flash now and then, with a light that flickers (Storm); |
-| `clouds.cpp` | `weather_clouds` | puffs of clouds: how they are laid out, lit, sorted and drawn; how clouds drift with the wind. |
+| `clouds.cpp` | `weather_clouds` | the exe's rows of the clouds (a kind's puffs, a cloud, the sky), the owners' bridge to the 32-bit game, how clouds drift with the wind. |
+| `cloud_puffs.h`, `cloud_puffs.cpp` | `weather_clouds_native` | `CloudPuffs`, a native 64-bit object (S3b): the list of puffs of one kind of cloud, in owner memory with plain indices; adding, scattering, sorting (the game's own qsort), lighting, writing quads and indices, ending. `tools/native64/types/CloudPuffs.tsv` is its type table. |
 | `water_drops.cpp` | `weather_drops` | drops of water on the glass of the camera: they sit still, lose hold, run down and are pushed aside when the camera moves. |
 
 ## One text per address (17/12, lane E2)

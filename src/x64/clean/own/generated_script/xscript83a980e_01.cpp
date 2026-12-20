@@ -1,5 +1,6 @@
 // xscript83a980e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript83a980e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,6 +8,7 @@ namespace game::xscript83a980e {
 namespace {
 // 83A980
 Object_2* function_83A980(Object_1* self, Object_2* object, Object_1* object2, s32 arg3, Object_1* object3, s32 arg5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (arg3 != arg5) {
         const s32 result = exe::function_839C40(arg5, self->field_8, arg3);
         exe::function_421470(result, self->field_8, self, object);
@@ -19,6 +21,7 @@ Object_2* function_83A980(Object_1* self, Object_2* object, Object_1* object2, s
 
 // 83A9E0
 Object_4* function_83A9E0(Object_3* self, Object_4* object, Object_3* object2, CountedRecord* countedRecord, Object_3* object3, CountedRecord* countedRecord2) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (countedRecord != countedRecord2) {
         auto* result = exe::STL_UncheckedCopySettingsRecords30(countedRecord2, self->countedRecord_8, countedRecord);
         auto* countedRecord_8 = self->countedRecord_8.get();
@@ -49,10 +52,13 @@ void function_83B350(Object_1* self, u32 arg1, s32 arg2, s32 arg3, char* to, s32
             const s32 value_8 = self->field_8;
             const u32 value3 = (value_8 - value_4) / 20;
             if (arg1 < value3) {
+                checked::checkIteratorRange(u32(value_4), u32(value_8));
                 const s32 value_42 = self->field_4;
-                const s32 value4 = value_42 + s32(arg1 * 20);
+                checked::checkIteratorRange(u32(value_42), at<u32>(self, 8));
+                const s32 value4 = s32(u32(value_42) + arg1 * 20u);
                 Object_2 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, u32(value4));
                 exe::function_83A980(self, &local, self, value4, self, value_8);
             }
         }
@@ -67,6 +73,7 @@ void function_83B350(Object_1* self, u32 arg1, s32 arg2, s32 arg3, char* to, s32
             value5 = value6;
         }
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(u32(value_4), u32(value_82));
         exe::STL_Vector_InsertN(self, self, value_82, s32(arg1) - value5, &local2);
     }
     local2.field_4.destroy();
@@ -89,10 +96,13 @@ void function_83B480(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             auto* countedRecord_8 = self->countedRecord_8.get();
             const u32 value3 = s32(addressOf(countedRecord_8) - addressOf(countedRecord_4)) / 48;
             if (arg1 < value3) {
+                checked::checkIteratorRange(addressOf(countedRecord_4), addressOf(countedRecord_8));
                 auto* countedRecord_42 = self->countedRecord_4.get();
-                auto* countedRecord2 = countedRecord_42 + s32(arg1);
+                checked::checkIteratorRange(addressOf(countedRecord_42), at<u32>(self, 8));
+                auto* countedRecord2 = advance(countedRecord_42, s32(arg1 * 48u));
                 Object_4 local{};
                 local.countedRecord_4.address = addressOf(countedRecord_42);
+                checked::checkIteratorPoint(self, addressOf(countedRecord2));
                 exe::function_83A9E0(self, &local, self, countedRecord2, self, countedRecord_8);
             }
         }
@@ -107,6 +117,7 @@ void function_83B480(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             value4 = value5;
         }
         auto* countedRecord_82 = self->countedRecord_8.get();
+        checked::checkIteratorRange(addressOf(countedRecord_4), addressOf(countedRecord_82));
         exe::STL_Vector_InsertN_83AE40(self, self, countedRecord_82, s32(arg1) - value4, &countedRecord);
     }
     exe::CountedRecord_Destruct(&countedRecord);

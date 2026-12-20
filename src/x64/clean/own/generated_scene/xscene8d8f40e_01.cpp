@@ -1,5 +1,6 @@
 // xscene8d8f40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene8d8f40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -361,10 +362,15 @@ void ObjectiveSet_AddUnitExpandingGroups(ObjectiveSet* self, s32 arg1, Shipyard*
     if (callVirtual<bool>(shipyard, 23, {26})) {
         auto* child_4 = shipyard->field_394.field_4.get();
         auto* object2 = &shipyard->field_394;
+        ::game::checked::checkIteratorRange(addressOf(child_4), object2->field_8.address);
         for (;;) {
             auto* child_8 = object2->field_8.get();
+            ::game::checked::checkIteratorRange(object2->field_4.address, addressOf(child_8));
+            ::game::checked::checkIterator(addressOf(object2) == addressOf(object2));
             if (child_4 == child_8) return;
+            ::game::checked::checkIterator(addressOf(child_4) < object2->field_8.address);
             exe::ObjectiveSet_AddUnitToNamedObjective(self, arg1, child_4->shipyard_0);
+            ::game::checked::checkIterator(addressOf(child_4) < object2->field_8.address);
             child_4 = advance(child_4, 4);
         }
     }

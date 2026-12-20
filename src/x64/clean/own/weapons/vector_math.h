@@ -91,6 +91,16 @@ inline float wrapped(float angle) {
     if (a <= -kPi) return a + kTwoPi;
     return a > kPi ? a - kTwoPi : a;
 }
+// 438AA0 / 438B10: the sum or difference is wrapped one whole turn at a time (float after each add, the doubles of the float pi and 2 pi); NaN stays NaN
+inline float wrappedByTurns(float angle) {
+    constexpr double kPiD = 3.1415927410125732, kTwoPiD = 6.2831854820251465;
+    if (!(-kPiD < angle)) {
+        do angle = static_cast<float>(angle + kTwoPiD); while (-kPiD >= angle);
+    } else {
+        while (angle > kPiD) angle = static_cast<float>(angle - kTwoPiD);
+    }
+    return angle;
+}
 inline float turnBetween(float from, float to) { return wrapped(to - from); }                        // the short way round
 inline float gapBetween(float a, float b) { return sizeOf(wrapped(a - b)); }
 // straight line through (x0, y0) and (x1, y1), held between y0 and y1

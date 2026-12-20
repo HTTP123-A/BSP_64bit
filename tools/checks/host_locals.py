@@ -30,6 +30,7 @@ SKIP_PREFIX = ('generated', 'lanec', 'auto/', '_')
 # types that are the exe frame helpers themselves (they ARE the frame place)
 FRAME_TYPES = ('ExeFrame', 'FrameText', 'Cpu', 'Fpu')
 DECL = re.compile(r'(?:^|[{;])[ \t]*(?:const\s+)?([A-Z]\w*(?:<[^;>]*>)?)\s+(\w+)\s*(\{[^;]*\}|\([^;]*\))?\s*;', re.M)
+PARAM = re.compile(r'[(,]\s*(?:const\s+)?([A-Z]\w*(?:<[^;>()]*>)?)\s+(\w+)\s*(?=[,)])')   # a struct taken by value is a host local, too (20.12 S3a: a native object's bridge)
 AT_FRAME = re.compile(r'cpu\(\)\.esp|frameWord|\bentry\b')               # initialised from the exe frame: it IS the frame place
 CALL = re.compile(r'\bcall\w*(<[^>]*>)?\(')
 
@@ -37,12 +38,14 @@ def scan_text(text):
     """-> sorted list of (line, type, name) where the address of a declared local is on a line that calls the game"""
     if 'call' not in text: return []
     names = {m.group(2): m.group(1) for m in DECL.finditer(text) if m.group(1) not in FRAME_TYPES and not AT_FRAME.search(m.group(3) or '')}
+    for m in PARAM.finditer(text):
+        if m.group(1) not in FRAME_TYPES: names.setdefault(m.group(2), m.group(1))
     hits = set()
     for ln, line in enumerate(text.splitlines(), 1):
         if not CALL.search(line): continue
         code = line.split('//', 1)[0]
         for n, ty in names.items():
-            if re.search(r'&' + n + r'\b(?!\s*\()', code) or re.search(r'&' + n + r'\.', code):
+            if re.search(r'&' + n + r'\b(?!\s*(?:\(|->))', code) or re.search(r'&' + n + r'\.', code):
                 hits.add((ln, ty, n))
     return sorted(hits)
 
@@ -70,6 +73,9 @@ if SELF:
     bad = []
     good = 'void f() {\n    Vec3 place;\n    call(fn, self, {&place});\n}\n'
     ok = 'void f() {\n    ExeFrame frame(8);\n    FrameText t;\n    call(fn, self, {&t});\n    Vec3 v;\n    use(&v);\n}\n'
+    by_value = 'void f(View* v, Size size) { call(fn, v, {&size}); }\nvoid g(View* v, const Size& other) { call(fn, v, {&other}); }\n'
+    if scan_text('void h(Word self);\nvoid f(Engines* self) { call(fn, &self->throttle, {}); }\n'): bad.append('a field behind a pointer flagged')
+    if scan_text(by_value) != [(1, 'Size', 'size')]: bad.append('struct parameter by value not found (or a reference flagged)')
     if scan_text(good) != [(3, 'Vec3', 'place')]: bad.append('local Vec3 not found')
     if scan_text(ok): bad.append('frame helper or non-call flagged')
     print('self-test: ' + ('ok' if not bad else '; '.join(bad))); sys.exit(1 if bad else 0)

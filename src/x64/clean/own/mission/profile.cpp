@@ -61,6 +61,10 @@ void Profile::reset() {
     newProgress();
     selectedMission.assign("");
     for (Names* names : {&unlocks, &newUnlocks, &seenUnlocks}) names->clear();
+    // the exe empties the achievements here already (7FDCEB) and again below, and checks the range of the bonus names (first <= last,
+    // else _invalid_parameter_noinfo: the game ends) before it erases it (7FDD16): a made-up tree or vector stops it before any name is freed
+    achievements.clear();
+    if (bonusNames.first.address > bonusNames.last.address) call(exe::fn::crt::invalidParameter, 0);
     bonusNames.clear();
     checkpoints.clear();
     japaneseNoseArt = alliedNoseArt = 1;

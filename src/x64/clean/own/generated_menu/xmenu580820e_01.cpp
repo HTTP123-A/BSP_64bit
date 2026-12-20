@@ -1,5 +1,6 @@
 // xmenu580820e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu580820e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -145,8 +146,8 @@ u8 MainMenuWidgetListener_Current18(MainMenuScreen* self, s32 arg1, s32 arg2) {
 // to polish: 8 places without a name
 void MainMenuScreen_LayoutMissionRow(MainMenuScreen* self, s32 list) {
     const s32 global_E194DC = g_E194DC;
-    auto* object = &self->mapPoints[list];
-    auto* child_4 = object->field_4.get();
+    auto* object = advance(&self->mapPoints[0], s32(u32(list) << 4));   // the exe: shl eax,4 / lea edi,[eax+esi+0x134] wraps at 32 bits (list is made-up in the judge)
+    checked::checkIndex<12>(object, global_E194DC);
     auto* child_42 = object->field_4.get();
     const s32 value = global_E194DC * 3;
     auto* p = as<Vec3>(child_42 + value);
@@ -202,27 +203,36 @@ void MainMenu_ClearObjectiveRows(MainMenu* self) {
         auto* child_0 = self->field_280.field_4->field_0.get();
         for (;;) {
             auto* child_4 = object->field_4.get();
+            checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_0 == child_4) break;
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             auto* child_8 = child_0->field_8.get();
             if (child_8) callVirtual(child_8, 1, {1});
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             child_0 = child_0->field_0.get();
         }
         s32 value_0 = at<s32>(pointer<u8>(self->field_298.field_4), 0);
         auto* object2 = &self->field_298;
         for (;;) {
             local.field_4 = object2->field_4;
+            checked::checkIterator(addressOf(object2) == addressOf(object2));
             if (value_0 == local.field_4) break;
+            checked::checkIterator(u32(value_0) != at<u32>(object2, 4));
             auto* child_82 = pointer<Object_22>(value_0)->field_8.get();
             if (child_82) callVirtual(child_82, 1, {1});
+            checked::checkIterator(u32(value_0) != at<u32>(object2, 4));
             value_0 = pointer<Object_22>(value_0)->field_0;
         }
         auto* object3 = &self->field_2A4;
         s32 value_02 = at<s32>(pointer<u8>(self->field_2A4.field_4), 0);
         for (;;) {
             local.field_4 = object3->field_4;
+            checked::checkIterator(addressOf(object3) == addressOf(object3));
             if (value_02 == local.field_4) break;
+            checked::checkIterator(u32(value_02) != at<u32>(object3, 4));
             auto* child_83 = pointer<Object_22>(value_02)->field_8.get();
             if (child_83) callVirtual(child_83, 1, {1});
+            checked::checkIterator(u32(value_02) != at<u32>(object3, 4));
             value_02 = pointer<Object_22>(value_02)->field_0;
         }
         auto* child_42 = object->field_4.get();
@@ -468,7 +478,10 @@ void MainMenuWidgetListener_Current1C(MainMenuScreen* self) {
     s32 value = 5;
     for (;;) {
         const s32 value_0 = object->field_0;
+        checked::checkIteratorRange(at<u32>(object, -4), value_0);
         const s32 value2 = at<s32>(object, -4);
+        checked::checkIteratorRange(value2, object->field_0);
+        checked::checkIterator(addressOf(object) - 8 != 0);
         if (value2 != value_0) object->field_0 = exe::STL_Vector12_MoveForward(value_0, object->field_0, value2);
         object = advance(object, 16);
         const s32 value3 = value - 1;

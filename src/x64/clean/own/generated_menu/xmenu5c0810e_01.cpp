@@ -1,5 +1,6 @@
 // xmenu5c0810e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5c0810e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -59,13 +60,12 @@ Object_5* MissionTreeScreen_FindMissionByName(MissionTreeScreen* self, Object_5*
     s32 value_0{};
     Object_8* child_28{};
     Object_9* object2{};
-    Object_8* child_283{};
     for (;;) {
         const s32 groups = self->groups;
         if (groups == 0) break;
         const u32 value6 = (self->field_1C - groups) / 52;
         if (value >= value6) break;
-        const s32 groups2 = self->groups;
+        checked::checkIndex<52>(advance(self, 20), value);
         Object_7* object = pointer<Object_7>(self->groups + value2);
         s32 value7 = 0;
         s32 value3 = 0;
@@ -74,7 +74,7 @@ Object_5* MissionTreeScreen_FindMissionByName(MissionTreeScreen* self, Object_5*
             if (!child_282) break;
             value5 = (object->field_2C - s32(addressOf(child_282))) / 1076;
             if (u32(value7) >= value5) break;
-            child_283 = object->field_28.get();
+            checked::checkIndex<1076>(advance(object, 36), value7);
             child_28 = object->field_28.get();
             value4 = at<s32>(child_28, value3);
             value_0 = name->field_0;
@@ -107,8 +107,8 @@ Object_5* MissionTreeScreen_FindMissionByName(MissionTreeScreen* self, Object_5*
 bool MissionTreeScreen_IsGroupCompleted(MissionTreeScreen* self, Object_6* object) {
     Object_5 local{};
     exe::MissionTreeScreen_FindMissionByName(self, &local, object);
-    const s32 groups = self->groups;
     const u32 value_4 = local.field_4;
+    checked::checkIndex<52>(advance(self, 20), value_4);
     Object_10* object2 = pointer<Object_10>(s32(value_4 * 52) + self->groups);
     u32 value = 0u;
     s32 value2 = 0;
@@ -117,7 +117,7 @@ bool MissionTreeScreen_IsGroupCompleted(MissionTreeScreen* self, Object_6* objec
         if (value_28 == 0) break;
         const u32 value3 = (object2->field_2C - value_28) / 1076;
         if (value >= value3) break;
-        const s32 value_282 = object2->field_28;
+        checked::checkIndex<1076>(advance(object2, 36), value);
         if (!exe::MissionProgress_IsCompleted(g_E188A8->missionProgress_6B4, object2->field_28 + value2)) return false;
         ++value;
         value2 += 1076;
@@ -128,33 +128,51 @@ bool MissionTreeScreen_IsGroupCompleted(MissionTreeScreen* self, Object_6* objec
 // 5C5B40
 void MissionTree_AppendBriefingLayerNames(MissionTree* self, s32 arg1) {
     auto* groups = self->groups.get();
+    checked::checkIteratorRange(addressOf(groups), self->field_1C.address);
     s32 value{};
     Object_16* child_8{};
     void* p{};
     for (;;) {
         auto* child_1C = self->field_1C.get();
+        checked::checkIteratorRange(self->groups.address, addressOf(child_1C));
+        checked::checkIteratorOwner(addressOf(advance(self, 20)), addressOf(advance(self, 20)));
         if (groups == child_1C) break;
+        checked::checkIterator(addressOf(advance(self, 20)) != 0);
+        checked::checkIterator(addressOf(groups) < at<u32>(advance(self, 20), 8));
         auto* child_4 = groups->field_24.field_4.get();
         auto* object = &groups->field_24;
+        checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
         for (;;) {
+            checked::checkIterator(addressOf(groups) < at<u32>(advance(self, 20), 8));
             child_8 = object->field_8.get();
+            checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+            checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_4 == child_8) break;
+            checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
             value = (child_4->field_B8 == 0) * 340;
             p = as<void>(&child_4->items_BC[value]);
             if (at<s32>(child_4, value + 188) != 0) exe::STL_CheckedNativeStringVector_Append(arg1, p);
+            checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
             child_4 = advance(child_4, 1076);
         }
+        checked::checkIterator(addressOf(groups) < at<u32>(advance(self, 20), 8));
         groups = advance(groups, 52);
     }
     auto* child_42 = self->field_24.field_4.get();
     auto* object2 = &self->field_24;
+    checked::checkIteratorRange(addressOf(child_42), object2->field_8.address);
     for (;;) {
         auto* child_82 = object2->field_8.get();
+        checked::checkIteratorRange(object2->field_4.address, addressOf(child_82));
+        checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (child_42 == child_82) return;
+        checked::checkIterator(addressOf(object2) != 0);
+        checked::checkIterator(addressOf(child_42) < at<u32>(object2, 8));
         const s32 value2 = addressOf(&child_42->field_BC);
         if (child_42->field_BC != 0) exe::STL_CheckedNativeStringVector_Append(arg1, value2);
         auto* p2 = &child_42->field_210;
         if (child_42->field_210 != 0) exe::STL_CheckedNativeStringVector_Append(arg1, p2);
+        checked::checkIterator(addressOf(child_42) < at<u32>(object2, 8));
         child_42 = advance(child_42, 1076);
     }
 }

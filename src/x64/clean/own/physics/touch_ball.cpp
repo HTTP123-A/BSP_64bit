@@ -8,11 +8,12 @@ Vec3 middleOf(const Solid& s) { return s.body->toWorld(s.shape->local.place); }
 void addTouch(Touches& found, const Solid& a, const Solid& b, Vec3 onA, Vec3 onB, Vec3 normal) { found.points[found.count++] = {a.body->toLocal(onA), b.body->toLocal(onB), normal}; }
 // from inside a brick: out through the nearest side
 Vec3 nearestSide(Vec3 inside, Vec3 half, float& distance) {
-    const Vec3 left = half - magnitude(inside);
-    const int axis = left.x <= left.y && left.x <= left.z ? 0 : left.y <= left.z ? 1 : 2;
+    const Vec3 left = half - inside;
+    int axis = std::fabs(left.z) > std::fabs(left.y) ? 1 : 2;
+    if (std::fabs(axisOf(left, axis)) > std::fabs(left.x)) axis = 0;
     Vec3 out{0.0f, 0.0f, 0.0f};
-    axisOf(out, axis) = axisOf(inside, axis) < 0.0f ? -1.0f : 1.0f;
-    distance = axisOf(left, axis);
+    distance = std::fabs(axisOf(left, axis));
+    axisOf(out, axis) = axisOf(left, axis) / distance;
     return out;
 }
 }  // namespace
@@ -33,14 +34,15 @@ bool touchBrickBall(const Solid& brick, const Solid& ball, Touches& found) {
     const float radius = static_cast<const Ball*>(ball.shape)->radius;
     const Turn axes = brick.shape->local.turn.then(brick.body->turn);
     const Vec3 middle = middleOf(ball), inBrick = axes.applyInverse(middle - middleOf(brick));
-    const Vec3 outside = inBrick - least(most(inBrick, -half), half);     // from the nearest point of the brick to the ball
+    const auto excess = [](float p, float h) { return p < -h ? p + h : p > h ? p - h : 0.0f; };
+    const Vec3 outside{excess(inBrick.x, half.x), excess(inBrick.y, half.y), excess(inBrick.z, half.z)};     // from the nearest point of the brick to the ball
     const float squared = lengthSquared(outside);
     if (squared > radius * radius) return false;
     Vec3 normal;
     float distance;                                                       // of the ball's middle from the surface; below 0 inside
     if (squared > 0.0f) {
         distance = std::sqrt(squared);
-        normal = outside * (1.0f / distance);
+        normal = {outside.x / distance, outside.y / distance, outside.z / distance};
     } else {
         normal = nearestSide(inBrick, half, distance);
         distance = -distance;

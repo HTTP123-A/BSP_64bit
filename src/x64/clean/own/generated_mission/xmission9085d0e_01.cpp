@@ -1,5 +1,6 @@
 // xmission9085d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission9085d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -261,6 +262,7 @@ Object_8* function_90C100(Object_7* self, Object_8* object, s32 arg2) {
     const s32 result = exe::function_582460(self, arg2);
     Object_9 local{};
     local.field_4 = result;
+    checked::checkIterator(addressOf(self) != 0);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_9 local2{};
@@ -382,7 +384,9 @@ Object_15* function_90E290(Object_15* self, Object_16* object) {
     self->field_8 = allocate2;
     self->field_C = allocate2 + s32(value * 4);
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const s32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value_43 = self->field_4;
     const s32 value2 = value_8 - value_42 >> 2;
     const s32 value3 = value2 * 4;
@@ -823,6 +827,7 @@ Object_21* function_910920(Length_error_std* self, Object_21* object, Length_err
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_25 local{};
     u16* child_8{};
@@ -835,6 +840,7 @@ Object_21* function_910920(Length_error_std* self, Object_21* object, Length_err
     }
     else {
         auto* child_42 = self->field_4.get();
+        checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             auto* child_82 = self->field_4->field_8.get();

@@ -78,7 +78,12 @@ HeightTree* destroyAndFree(HeightTree* tree, u32 how) {
     return tree;
 }
 void growSquares(Array<TreeSquare>* squares, s32 room) { squares->reserve(room); }
-void resizeSquares(Array<TreeSquare>* squares, s32 count) { squares->resize(count); }
+void resizeSquares(Array<TreeSquare>* squares, s32 count) {
+    if (count > squares->capacity) growSquares(squares, count);
+    for (s32 i = squares->count; i < count; ++i)
+        if (TreeSquare* square = squares->place(i)) *square = {};
+    squares->count = count;
+}
 void appendSquare(Array<TreeSquare>* squares, const TreeSquare* square) { squares->append(*square); }
 
 // ---- a line through the tree. Numbers along the line are metres from its start

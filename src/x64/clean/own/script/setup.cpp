@@ -28,20 +28,33 @@ void showSafeZoneOf(Call&) { showSafeZone(); }
 void regionOf(Call& call) { call.pushText(region()); }
 
 // ---- classes of units
-// PrepareClass(numbers ...): loads them now. The voices of a side are needed too: side 1 for the nations 1 and 4, side 0 for the others
+// PrepareClass(numbers ...): loads them now. The voices of a side are needed too: side 1 for the nations 1 and 4, side 0 for the others.
+// As the exe (8C9075..8C92F3): each argument is read three times; the nation is the path "VehicleClass.<number>.Race" in the mission's
+// globals (ResolveDotPath: a field first, then the entry of that number), taken when it is a whole number, found or not
 void prepareClass(Call& call) {
-    LuaValue globals, classes;
-    lua_cpp::getGlobals(reinterpret_cast<lua_cpp::LuaStateOwner*>(&theGame()->missionLua), &globals);
-    lua_cpp::getByName(&globals, &classes, "VehicleClass");
-    const bool isKnown = thiscall<bool, ::game::exe::fn::luaObject::isTable>(&classes);
     for (int32_t k = 0; k < call.count(); ++k) {
+        (void)call.integer(k);                                               // for the "Prepare class %d" line (4254B0), whose body is empty
         const int32_t number = call.integer(k);
-        LuaValue entry, nation;
-        if (isKnown && thiscall<bool, ::game::exe::fn::luaObject::isTable>(lua_cpp::getByIndex(&classes, &entry, number)) && thiscall<bool, ::game::exe::fn::mission::isWhole>(lua_cpp::getByName(&entry, &nation, "Race"))) {
+        LuaValue nation;
+        {
+            const game::OwnedString tail(".Race"), head("VehicleClass.");
+            game::String withNumber, path;
+            thiscall<game::String*, ::game::exe::fn::other::BSP_NativeString_ConcatInt>(&head, &withNumber, number);
+            thiscall<game::String*, ::game::exe::fn::other::BSP_NativeString_Concat>(&withNumber, &path, &tail);
+            {
+                LuaValue globals;
+                uint8_t found = 0;
+                lua_cpp::getGlobals(reinterpret_cast<lua_cpp::LuaStateOwner*>(&theGame()->missionLua), &globals);
+                thiscall<LuaObject*, ::game::exe::fn::script::BSP_LuaObject_ResolveDotPath>(&globals, &nation, &path, &found);
+            }
+            path.destroy();
+            withNumber.destroy();
+        }
+        if (thiscall<bool, ::game::exe::fn::mission::isWhole>(&nation)) {
             const int32_t race = lua_cpp::toInteger(&nation);
             needClassFor(number, race == 1 || race == 4 ? 1 : 0);
         }
-        vehicleClass(number);
+        vehicleClass(call.integer(k));
     }
 }
 void unloadClass(Call& call) {
@@ -122,8 +135,12 @@ void addPartyLoss(Call& call) { addSideLoss(call.integer(0), Text(call, 1), call
 void grantUnlock(Call& call) { unlock(Text(call, 0)); }
 // ScoringGetUnitTypeShotDown(by this player ?, kind of unit) -> number
 void getShotDown(Call& call) {
-    const uint32_t lists = game::addressOf(commit()), byPlayer = 0x1EC, byAll = 0x1F8;
-    call.push(ptr<const NameCounts>(lists + (call.boolean(0) ? byPlayer : byAll))->at(Text(call, 1)));
+    constexpr uint32_t kByPlayer = 0x1EC, kByAll = 0x1F8;
+    // DIFFS1219: 8D0263 reads the flag before 4B4750 is asked for the lists. The exe then copies the whole map (58D930), finds the name in the copy and frees it;
+    // the name is looked up in the map itself here: same number, only the blocks given back differ
+    const bool byPlayer = call.boolean(0);
+    const uint32_t lists = game::addressOf(commit());
+    call.push(ptr<const NameCounts>(lists + (byPlayer ? kByPlayer : kByAll))->at(Text(call, 1)));
 }
 void clearAllMissionsScore(Call&) {
     ScoreSet& set = *theGame()->missionScores.get();
@@ -134,7 +151,11 @@ void clearAllMissionsScore(Call&) {
     resetRecords(theGame()->scoring.get());
 }
 void preparePowerupOf(Call& call) { if (call.count() == 1) call.read(0, [](const LuaObject* o) { preparePowerup(o); }); }
-void getAvailablePowerups(Call& call) { pushPowerupNames(call.integer(0, theGame()->localPlayer), &call.frame); }
+// the exe reads the local player before it looks at the arguments (8EB3F4)
+void getAvailablePowerups(Call& call) {
+    const int32_t local = theGame()->localPlayer;
+    pushPowerupNames(call.has(0) ? call.integer(0) : local, &call.frame);
+}
 // AddPowerup([player,] table)
 void addPowerup(Call& call) {
     const bool named = call.count() != 1;

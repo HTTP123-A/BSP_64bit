@@ -1,6 +1,7 @@
 // xmenu44a4c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xmenu44a4c0e_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::xmenu44a4c0e {
@@ -31,6 +32,7 @@ Object_6* PanelSequenceMap_Find(PanelSequenceMap* self, Object_6* object, s32 ar
     const s32 result = exe::function_44A790(self, arg2);
     Object_7 local{};
     local.field_4 = result;
+    checked::checkIterator(self != nullptr);
     const s32 head = self->head;
     local.panelSequenceMap_0.address = addressOf(self);
     Object_7 local2{};
@@ -86,9 +88,12 @@ void PanelSequence_SelectCurrent(PanelSequence* self) {
         float x_1C{};
         for (;;) {
             auto* child_4 = object->field_4.get();
+            checked::checkIteratorOwner(local.field_0.address, addressOf(object));
             if (child_0 == child_4) break;
+            checked::checkIteratorNode(local.field_0.address, local.field_4.address);
             const float x_182 = child_0->field_18;
             if (x_182 > x_18 || (x_182 == x_18 && x_1C > child_0->field_1C)) {
+                checked::checkIterator(local.field_4.address != at<u32>(local.field_0.address, 4));
                 auto* string3 = &child_0->field_C;
                 string.assign(*string3);
                 x_18 = child_0->field_18;
@@ -167,7 +172,9 @@ Object_17* function_44DC40(Object_17* self, Object_18* src) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
     const s32 value_8 = src->field_8;
+    checked::checkIteratorRange(src->field_4, value_8);
     const s32 value_42 = src->field_4;
+    checked::checkIteratorRange(value_42, src->field_8);
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 2;
     const s32 value2 = value * 4;
@@ -213,6 +220,7 @@ void* PanelPalette_ValueForKey(PanelPalette* self, s32* to) {
         self = insertHint->panelPalette_0.get();
         node = insertHint->field_4.get();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(node));
     return &node->field_10;
 }
 

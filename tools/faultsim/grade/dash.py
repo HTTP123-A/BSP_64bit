@@ -5,15 +5,16 @@ Inputs (all fetched/read, nothing written except the JSON):
   big ~/bsp_ci/agents/faultsim/formal/all_*/all.tsv (run_all.sh; newest)          -> z3 PROVEN / PROVEN-BOUNDED / DIFF / UNKNOWN, per module via the grades file
   big ~/bsp_ci/agents/faultsim/out/mut_*/table.json (mutate.py; newest)            -> catch rate per bug class
 """
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os, sys, json, glob, subprocess, collections, time
 def _big():   # Ubuntu host: BSP_BIG env, else faultsim_data/bsp_big.env (outside git), else the ssh alias "big"
-    import os as _o; e = _o.environ.get('BSP_BIG'); f = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data\bsp_big.env'
+    import os as _o; e = _o.environ.get('BSP_BIG'); f = _OPS + r'\agents\sub\faultsim_data\bsp_big.env'
     if e: return e
     if _o.path.exists(f):
         for l in open(f):
             if l.startswith('BSP_BIG='): return l.split('=', 1)[1].strip()
     return 'big'
-FD = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data'; OUT = r'C:\BSP\Battlestation Pacifics\MOD\analysis\dash\faultsim.json'; BIG = _big()
+FD = _OPS + r'\agents\sub\faultsim_data'; OUT = r'C:\BSP\Battlestation Pacifics\MOD\analysis\dash\faultsim.json'; BIG = _big()
 a = sys.argv[1:]; build = a[a.index('--build') + 1] if '--build' in a else None
 def ssh(cmd): return subprocess.run(['ssh', '-o', 'BatchMode=yes', BIG, cmd], capture_output=True, text=True, errors='replace').stdout
 G = [g for g in glob.glob(os.path.join(FD, 'grades', '*.tsv')) if not g.endswith('certified.tsv')]

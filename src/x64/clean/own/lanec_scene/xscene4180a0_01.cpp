@@ -65,6 +65,7 @@ void TerrainGridLayer_Serialize(TerrainGridLayer* self, Ref<Object_8>* stream) {
     callVirtual((*stream).get(), 22, {self->fileScalar, 0});
     callVirtual((*stream).get(), 22, {self->slopeLimit, 0});
     auto* stream2 = (*stream).get();
+    if (!at<u32>(self, 28) || at<u32>(self, 32) == at<u32>(self, 28)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 dimension = self->dimension;
     callVirtual(stream2, 10, {self->gridFirst, dimension * dimension, 0});
 }
@@ -79,8 +80,11 @@ void TerrainGrid_SaveLayers(TerrainGrid* self, Ref<Object_8>* stream) {
     auto* heightScale = self->heightScale.get();
     auto* child_0 = heightScale->field_0.get();
     for (;;) {
+        if (addressOf(self) + 4u != addressOf(self) + 4u) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == heightScale) return;
+        if (child_0 == self->heightScale.get()) call(::game::exe::fn::crt::invalidParameter, 0);
         exe::TerrainGridLayer_Serialize(child_0->terrainGridLayer_8, stream);
+        if (child_0 == self->heightScale.get()) call(::game::exe::fn::crt::invalidParameter, 0);
         child_0 = child_0->field_0.get();
     }
 }
@@ -103,6 +107,8 @@ void enter_4255C0(Cpu& c) {
 
 // 428260
 s32 function_428260(Object_12* self) {
+    if (at<u32>(self, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (at<u32>(self, 4) == at<u32>(at<u32>(self, 0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return self->field_4 + 8;
 }
 

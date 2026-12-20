@@ -1,5 +1,6 @@
 // xshared47b3c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared47b3c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -67,8 +68,10 @@ void scene_disable_if_byte5c_clear(BSP* self) {
 // 483E90
 void function_483E90(s32 arg1, Object_8* child_02, s32 arg3, Object_8* object, s32* to) {
     for (;;) {
+        checked::checkIteratorOwner(arg1, arg3);
         if (child_02 == object) return;
         ++*to;
+        checked::checkIteratorNode(arg1, addressOf(child_02));
         child_02 = child_02->field_0.get();
     }
 }
@@ -78,6 +81,7 @@ Object_9* function_488B80(Object_9* self, Object_10* object) {
     self->field_0 = 0;
     self->field_4 = object->field_4;
     self->field_8 = object->field_8;
+    checked::checkIterator(object->field_0 != 0);
     self->field_0 = object->field_0;
     return self;
 }
@@ -88,8 +92,7 @@ s32 function_489C40(World* self, s32 arg1) {
     local.field_0.address = 0;
     local.field_4.address = 0;
     exe::World_BorderZoneAtPoint(self, arg1, &local);
-    auto* child_4 = local.field_4.get();
-    if (child_4 != local.field_0->field_4.get()) return child_4->field_8;
+    checked::checkIteratorNode(local.field_0.address, local.field_4.address);
     return local.field_4->field_8;
 }
 

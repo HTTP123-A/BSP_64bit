@@ -3,7 +3,7 @@
 00419010	100	
 00419260	100	
 00419CC0	87	
-00424C40	12	getSingleton: the 7 uncovered branches are first-call construction; a singleton that exists never takes them. A boot capture with globals (A40 flight CAPFS4A, 6 real calls) kills the judge (signal 11 while loading the record): judge bug to fix, then 1 branch more is all a later call can give.
+00424C40	62	getSingleton: 5/8 (62 %), was 1/8. crit5_1219b: judge/starts/setup_00424C40.cpp puts the lifetime manager's lock object at F8753C-18, so the exe's own count increment (add [esi+18],1) makes the singleton place nonzero between the first and the second test (double-checked locking: the second test finds 'another thread was faster'); equal on both sides (the C++ Guard counts at +18 the same). Open: the 3 branches of the construction itself (lock object null, new = 0, constructor 424A10): the exe constructor runs the settings reader 83B5E0 = two Lua scripts through the file manager [109CEEC] in a Lua state of its own and ~330 named fields of ShipGlobals (effects by name): with the real text (369,000 steps, the judge budget is 60,000) or a made-up one it still ends the program (an unprotected Lua error = exit(1) at luaD_throw); a start model of the reader would need a bigger judge budget for this row and effect resources. Found while trying: the sized storage pool [1090AA8] is 9 MB (does not fit an arena object): a start can place it at 7D000000 (bump allocation).
 00427D10	100	
 0042AC60	100	
 0042B260	100	
@@ -45,7 +45,7 @@
 0084C5B0	100	
 008585D0	100	
 00859550	83	
-0085A270	31	TurningGun_Update: real states (A40 IJN12, 10+6 calls, depth 6-8, 3600-6000 objects) give the same 5/16 as made-up; the other branches are target tracking / firing, the captured turrets are idle or the graph is cut (exe runs too long at B6DB70). Needs a capture inside a sustained fight (TRN9/USN17 salvo) with a bigger object graph.
+0085A270	68	crit5_1219: 11/16 from judge/starts/setup_0085A270.cpp (no base-tick parts, 0..3 attachment points, mount position vector). Was 5/16.
 0085AD80	93	
 0085CAD0	100	
 0085DF60	100	
@@ -67,9 +67,9 @@
 008759B0	95	
 00877B90	100	
 00879070	95	
-00901C20	33	GunBot_InterceptSolution: never called in 4 A40 IJN12 flights (needs a target to intercept); tracked diff (open_baseline, exe throws near BF68B8). Needs a capture with a gun bot that has a target.
-00902920	23	GunBot_LeadAimTick: real states (IJN12, 10 calls at mission clock 15 and 28 s, 43-51 cases) give 17/72, equal, same as made-up: the bots have no target there; the exe faults at 901CB3 (object graph cut). Needs a flight with bots that track a target (planes in range).
-009030C0	30	GunBot_BallisticAimAndFireTick: same as 902920 (5/56 on real states, equal); needs bots with a target and a firing solution.
+00901C20	73	crit5_1219: 22/30 from judge/starts/setup_00901C20.cpp (target at a plain place, velocity filled, timing object). Was 3-10/30. Found: C++ velocitySoon asked isKind(0xF) once, the exe twice (901CD4): mirrored in own/weapons/aiming.h.
+00902920	70	GunBot_LeadAimTick: 52/72 (72 %), was 17/72. crit5_1219b: judge/starts/crew_model.h + setup_00902920.cpp = a crew model of the C++ twin (weapons/gunners.h, game_types.h): crew +34 level / +38 ordered target {isUnit, unit +3C} / +50 unit / +5C gun / error +60..+70, vtable slots +38 / +44 answered, unit (player 8 = the computer, parent alive, mount list [[unit+538]+94]), gun (class +3F4, ammunition +3F8 -> shot +34 -> speed +50, muzzle node +3CC, now angles), target (side 1, fresh world, velocity slot +34 filled, pointOnHull slot +100 filled), skill table [E19998], timing object [F8753C]. Found: the judge showed a diff at this+64 (error yaw) in 2 of 198 cases until the made-up callee pointOnHull (slot +100) got its out vector written (judge artifact 'made-up callee leaves an out vector unwritten', known class). The old fsset_hs/setup_902920.cpp (17.12, keeps 1 case in 4 made-up) was linked in front of the tree's starts: build_judge.sh links o_starts first now.
+009030C0	80	GunBot_BallisticAimAndFireTick: 47/56 (83 %), was 17/56. crit5_1219b: the same crew model (judge/starts/crew_model.h) with the ShellCrew fields (errorYaw +58, errorPitch +5C, errorSince +64, gun +68) and the shell error table [E1999C] (rows of 32 bytes).
 00955970	100	
 0098A750	100	
 00A799B0	91	
@@ -80,14 +80,14 @@
 00A89B80	100	
 00A8FCF0	100	
 00AA87B0	58	
-00AB1150	0	GuiIcon_Update: 2/6 (33 %) from 10 real IJN12 records (equal) and from earlier made-up runs; made-up runs time out in B10.89 (0/6). Rest needs icon states of other unit types (a UI capture in a mission with the unit list open).
+00AB1150	100	crit5_1219: 6/6 from judge/starts/setup_00AB1150.cpp (ring of 0..2 children, empty vector). Was 0/6.
 00ADC5F0	100	
 00AE9BD0	100	
 00AE9D80	79	walkHeightTree: coverage depends on the made-up case set (24/54 in B10.89, 27/54 and 47/54 in earlier gates, 211-254 cases, exe faults at AE9F1D); never reached by a capture hook (hot_math row called inside C++). Needs real height-tree states (a hand setup) to be stable.
 00AEE0F0	100	
 00AF1EB0	100	
 00AF5E90	100	
-00AF63A0	0	buildFrame (particle model). CANNOT now: same as B43410 (renderer global is a facade handle in x64 flights; real records fault at AF6450/B6DB70, vertex buffers come from the device). Needs the fake device start in the judge.
+00AF63A0	86	crit5_1219: 38/44 from judge/starts/setup_00AF63A0.cpp (fake renderer + device, nodes without parents, meshes + lock for the sprite buffers, no layers). Was 0/44.
 00AF6BE0	100	
 00AF6DD0	66	ParticleModel_Update: real states (A40 boot flight, 3 and 6 calls) stay at 16/48 and give a DIFF (this+188: exe C29A14F8, C++ 43106E78; the exe writes it last in block BF86AD = random stream), the known open_baseline diff of effects lane. Branches need other particle model types: a capture in an explosion-heavy mission.
 00AF73A0	85	
@@ -107,7 +107,7 @@
 00B08F60	90	
 00B09510	69	ParticleSprite_EmitQuad: 7 A40 capture flights (6 to 14 calls asked) never saw one call: the row is called from C++ to C++ (no exe entry, no K3 thunk), so capture_calls cannot hook it. Needs a K3/direct-call hook for it or a capture of its callers' states.
 00B0C8B0	100	
-00B0CA40	8	NativeParticleEmission_InitializeState: the 11 uncovered branches are allocation-failure paths (constructor-like); 1/12 on made-up AND on 21 real boot/mission records. Needs failure injection in the judge (fail an allocation), not states.
+00B0CA40	91	crit5_1219: 11/12 from judge/starts/setup_00B0CA40.cpp (the owner callee gives [this+60] a state object by fill, node with a fresh matrix). Was 1/12.
 00B17A80	100	
 00B18200	86	
 00B18B60	76	
@@ -120,7 +120,8 @@
 00B24A40	100	
 00B25300	90	
 00B287C0	87	
-00B43410	0	ApplyStateAndDraw. CANNOT now (19.12 faultsim4, 4 A40 flights): the exe code reads the exe's own renderer object through [F8D394]; in an x64 flight that global holds a facade handle (10003E29), not that object, so every real record faults at B24491; made-up starts have no device. Needs a fake renderer+device start in the judge (fakedev learn() wants [[F8D394]+1A10] with the facade mark) or a hybrid snapshot with a record of this.
+00B43410	96	crit5_1219: 27/28 (96 %) from judge/starts/setup_00B43410.cpp (fake renderer + device, pass model) and the C++ (render_core/apply_state.cpp) now linked into the judge (it was fs_unlinked). Was 0/28.
+00B44750	84	crit5_1219: 27/32 from judge/starts/setup_00B44750.cpp (pass_model.h) and render_core/bind_geometry*.cpp linked into the judge (was fs_unlinked: every case crash, 3/32).
 00B45360	100	
 00B47C90	100	
 00B49570	100	
@@ -160,7 +161,7 @@
 00B73BB0	100	
 00B73C10	100	
 00B73E60	100	
-00B74280	0	MeshObject_ScalarDeletingDestructor: 50 % (1/2) only on the B10.40 snapshot replay (a5/snap_pipeline.sh tag fs3c5, 65 real cases, equal); x64 flight records (10 calls) do not replay (exe runs too long at B73EC0, object cut). The second branch is the null/guard path, no real object takes it. The gate cannot run the snapshot replay.
+00B74280	100	crit5_1219: 2/2 from judge/starts/setup_00B74280.cpp (child count and arrays, mesh pool pages). Was 0/2.
 00B74750	100	
 00B74D00	90	
 00B750C0	87	

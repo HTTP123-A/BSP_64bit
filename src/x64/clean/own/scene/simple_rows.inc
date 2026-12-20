@@ -89,7 +89,7 @@ DELETE_WITH(0x8F6790, 0x8F56A0)
 DELETE_WITH(0x925C20, 0x925540)
 DELETE_WITH(0x925F00, 0x925780)  // Entity_ScalarDeletingDtor
 DELETE_WITH(0x93CC90, 0x93CC20, 0xD19724)
-DELETE_WITH(0x94CAB0, 0x94CA40)
+DELETE_WITH(0x94CAB0, ::game::exe::fn::ordered::mapDestruct, 0, releaseOrderedMap)
 DELETE_WITH(0xAD6CE0, 0xAD68B0)  // FoliageTypeTableBase_ScalarDeletingDestructor
 DELETE_WITH(0xAD6D00, 0xAD69F0)  // FoliageSystemBase_ScalarDeletingDestructor
 DELETE_WITH(0xAD97B0, 0xAD9570)  // FoliageSystem_ScalarDeletingDestructor

@@ -1,5 +1,6 @@
 // xmenu4cedc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu4cedc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -34,7 +35,9 @@ Object_5* function_4D35D0(Object_5* self, Object_6* object) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(at<u32>(object, 4), value_8);
     const s32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, at<u32>(object, 8));
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 2;
     const s32 value2 = value * 4;
@@ -81,6 +84,7 @@ void* function_4D69D0(Object_12* self, u32* to) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 

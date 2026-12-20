@@ -1,5 +1,6 @@
 // xships82e5a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships82e5a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -22,10 +23,13 @@ void function_82E990(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
             if (arg1 < u32(value_8 - value_4 >> 4)) {
+                checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
-                const s32 value2 = s32(arg1 * 16) + value_42;
+                checked::checkIteratorRange(value_42, at<u32>(self, 8));
+                const s32 value2 = s32(u32(value_42) + arg1 * 16);
                 Object_4 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, value2);
                 exe::function_82DD80(self, &local, self, value2, self, value_8);
             }
         }
@@ -33,6 +37,7 @@ void function_82E990(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     else {
         const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(value_4, value_82);
         exe::STL_Vector_InsertN(self, self, value_82, s32(arg1) - value3, &local2);
     }
     const s32 value_43 = local2.field_4;

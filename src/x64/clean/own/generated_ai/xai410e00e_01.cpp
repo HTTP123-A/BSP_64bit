@@ -1,5 +1,6 @@
 // xai410e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai410e00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -43,9 +44,18 @@ void BotStatePairs_ShiftBackward(Object_6* object, Object_6* object2, s32 arg3) 
 s32 BotStateRegistry_IndexOf(BotStateRegistry* self, s32 arg1) {
     auto* object = &self->field_4;
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return -1;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
+        if (child_4->field_4 == arg1) {
+            checked::checkIteratorRange(object->field_4.address, object->field_8.address);
+            checked::checkIterator(addressOf(object) == addressOf(object));
+        }
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 8);
     }
 }
@@ -54,10 +64,18 @@ s32 BotStateRegistry_IndexOf(BotStateRegistry* self, s32 arg1) {
 s32 BotStateRegistry_FindName(BotStateRegistry* self, s32 arg1) {
     auto* object = &self->field_4;
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return 0;
-        if (child_4->field_4 == arg1) return child_4->field_0;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
+        if (child_4->field_4 == arg1) {
+            checked::checkIterator(addressOf(child_4) < object->field_8.address);
+            return child_4->field_0;
+        }
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 8);
     }
 }

@@ -1,5 +1,6 @@
 // xcamera_and_input7900b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input7900b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -209,7 +210,8 @@ void OrbitInputModifier_Begin(OrbitInputModifier* self, s32 arg1, u32) {
 // 792500
 // to polish: 2 places without a name
 float GameCameraModifier_ResolveThetaKey(GameCameraModifier* self, s32 arg1) {
-    const double value = at<float>(self->field_1C, arg1 * 8 + 4);
+    checked::checkIndexShift<3>(advance(self, 24), arg1);
+    const double value = at<float>(self->field_1C, s32(u32(arg1) * 8 + 4));
     if (!(value >= 10000.0)) return float(value);
     const u32 value2 = u32(s64(value - 9999.900390625));
     auto* object = &self->field_58;
@@ -247,8 +249,10 @@ void GameCameraModifier_WriteBits(GameCameraModifier* self, BitCursor* bitCursor
     for (;;) {
         auto* child_1C2 = self->field_1C.get();
         if (!child_1C2 || value2 >= u32(self->field_20 - s32(addressOf(child_1C2)) >> 3)) break;
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_1C, s32(value2) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_1C, s32(value2) * 8 + 4), 0, 1, 1e+02f, 18);
+        checked::checkIndexShift<3>(advance(self, 24), value2);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_1C, s32(value2 * 8)), 0, 1, 256.0f, 18);
+        checked::checkIndexShift<3>(advance(self, 24), value2);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_1C, s32(value2 * 8) + 4), 0, 1, 1e+02f, 18);
         ++value2;
     }
     auto* child_2C = self->field_2C.get();
@@ -258,8 +262,10 @@ void GameCameraModifier_WriteBits(GameCameraModifier* self, BitCursor* bitCursor
     for (;;) {
         auto* child_2C2 = self->field_2C.get();
         if (!child_2C2 || value4 >= u32(self->field_30 - s32(addressOf(child_2C2)) >> 3)) return;
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_2C, s32(value4) * 8), 0, 1, 256.0f, 18);
-        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_2C, s32(value4) * 8 + 4), 0, 1, 1e+02f, 18);
+        checked::checkIndexShift<3>(advance(self, 40), value4);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_2C, s32(value4 * 8)), 0, 1, 256.0f, 18);
+        checked::checkIndexShift<3>(advance(self, 40), value4);
+        exe::BitCursor_WriteNumericFloat(bitCursor, at<s32>(self->field_2C, s32(value4 * 8) + 4), 0, 1, 1e+02f, 18);
         ++value4;
     }
 }

@@ -208,7 +208,9 @@ void Vector3f_MinMax(Vector3f* self, Vec3* b, Vec3* outMin, Vec3* outMax) {
 
 // 744020
 s32 function_744020(Object_29* self, s32 arg1) {
-    return self->field_4 + arg1 * 4;
+    const u32 first = at<u32>(self, 4);
+    if (!first || u32(arg1) >= u32(s32(at<u32>(self, 8) - first) >> 2)) call(::game::exe::fn::crt::invalidParameter, 0);
+    return s32(u32(self->field_4) + u32(arg1) * 4u);
 }
 
 // 852820
@@ -225,7 +227,9 @@ s32 function_A4D42E(s32 arg1, s32 arg2, s32 arg3) {
 
 // AB1230
 s32 function_AB1230(Object_11* self, s32 arg1) {
-    return arg1 * 64 + self->field_4;
+    const u32 first = at<u32>(self, 4);
+    if (!first || u32(arg1) >= u32(s32(at<u32>(self, 8) - first) >> 6)) call(::game::exe::fn::crt::invalidParameter, 0);
+    return s32(u32(self->field_4) + u32(arg1) * 64u);
 }
 
 // B1F730

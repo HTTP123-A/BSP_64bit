@@ -112,10 +112,10 @@ float radiusOf(const Soldier& soldier) {
     const Figure* figure = soldier.model->figure.get();
     return figure && figure->geometry ? callVirtual<const Sphere*>(figure->geometry.get(), 18)->radius : kUnknown;
 }
-bool updateSoldier(Soldier* self, const Vec3* at) {
+u8 updateSoldier(Soldier* self, const Vec3* at) {                        // al = the stored byte as it is when there is no camera (48A024)
     SeenGame* game = theGame();
     auto* camera = static_cast<CameraPlace*>(game->cameraPlace.get());
-    if (!camera) return self->isShown != 0;
+    if (!camera) return self->isShown;
     const float radius = radiusOf(*self);
     if (!camera->isFresh) call(::game::exe::fn::entity::refreshWorld, camera);
     const Vec3 way{at->x - camera->at.x, at->y - camera->at.y, at->z - camera->at.z};

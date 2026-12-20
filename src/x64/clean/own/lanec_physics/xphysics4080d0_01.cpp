@@ -1,5 +1,6 @@
 // xphysics4080d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xphysics4080d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -310,6 +311,7 @@ s32 STL_InputDeviceMap_Index_N9C(Object_40* self, s32 arg1) {
     u32 local[2]{};
     struct { Object_41 part; u8 rest[136]; } local2_{};
     Object_41& local2 = local2_.part;
+    checked::checkIterator(self != nullptr);
     if (lowerBound == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, lowerBound + 12)) {
         auto* insertHint = exe::STL_InputDeviceMap_InsertHint(self, local, self, lowerBound, exe::STL_InputDevicePair_Construct(&local2.field_84, arg1, exe::STL_InputDevice_ConstructEmpty(&local2)));
         self = insertHint->field_0.get();
@@ -317,6 +319,7 @@ s32 STL_InputDeviceMap_Index_N9C(Object_40* self, s32 arg1) {
         exe::STL_InputDevicePair_Destroy(&local2.field_84);
         exe::STL_InputDeviceRecord_Destroy(&local2);
     }
+    checked::checkIteratorNode(addressOf(self), lowerBound);
     return lowerBound + 20;
 }
 
@@ -426,6 +429,7 @@ s32 STL_WordVectorMap_Index_N28(Object_62* self, s32 arg1) {
     u32 local[2]{};
     Object_63 local2{};
     Object_64 local3{};
+    checked::checkIterator(self != nullptr);
     if (lowerBound == self->field_4 || exe::NativeString_LessCaseInsensitive(arg1, lowerBound + 12)) {
         local2.field_4 = 0;
         local2.field_8 = 0;
@@ -447,6 +451,7 @@ s32 STL_WordVectorMap_Index_N28(Object_62* self, s32 arg1) {
         const s32 value_4 = local2.field_4;
         if (value_4 != 0) exe::free_BF65AC(value_4);
     }
+    checked::checkIteratorNode(addressOf(self), lowerBound);
     return lowerBound + 20;
 }
 

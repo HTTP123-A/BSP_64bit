@@ -7,6 +7,7 @@
         guarded-heap judge, starting from the flight's captured states when there are any (ORA_CAPTURE), else from made-up states; prints verdicts and heap findings
 Case kinds: stop (STOP line: heap free failure, missing import ...), fault (guest fault C0000005), cap (a captured row: replay of its real calls).
 Capture switch for the gates: put boot\\capture_calls.txt beside the program (see src/x64/clean/capture_calls.cpp), e.g. the lines  *  per=3  mb=512"""
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import sys, os, re, glob, subprocess, shutil
 H = os.path.dirname(os.path.abspath(__file__)); UB = r'C:/BSP/Battlestation Pacifics/MOD/tools/autotest/ub.sh'; BASH = r'C:\Program Files\Git\bin\bash.exe'
 def ub(cmd, *files): return subprocess.run([BASH, UB, 'big', 'faultsim', cmd, *[f.replace('\\', '/') for f in files]], capture_output=True, text=True, errors='replace').stdout
@@ -23,7 +24,7 @@ def parse_log(p):
         t = re.search(r'\[\s*([\d.]+)', l)
         cases.append({'kind': 'stop' if what.startswith('STOP') else 'fault', 'time': t[1] if t else '', 'what': what, 'regs': regs, 'rets': rets, 'chain': chain})
     return cases
-FD = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data'
+FD = _OPS + r'\agents\sub\faultsim_data'
 def home(d, build=None):
     """where the case table of a flight lives: the flight folder itself when it lies in faultsim_data, else faultsim_data/<build> (other agents' folders stay as they are)"""
     d = os.path.abspath(d); b = re.sub(r'\W', '_', build or os.path.basename(d.rstrip('\\/')))

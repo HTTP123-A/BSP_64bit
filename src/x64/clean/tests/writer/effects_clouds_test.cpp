@@ -1,6 +1,6 @@
 // effects_clouds_test.cpp - own/effects: clouds against the exe.
 #include "effects_model_world.h"
-#include "../../own/effects/clouds.h"
+#include "../../own/effects/cloud_puffs.h"
 #include <map>
 
 namespace effects {
@@ -17,6 +17,11 @@ Puff* newPuff(Random& r, s32 number) {
 }
 std::string puffText(const Puff& p) { return say(" | %d %d: ", p.number, p.opacity) + floats(&p.place, 9); }
 std::string kindText(const CloudKind& k) {
+    if (CloudPuffs* owner = cloudKinds().of(addressOf(&k))) {                // the C++ side: the list lives in the owner (cloud_puffs.h); the exe's side keeps it in the shell
+        std::string text = say("%d/%d ", static_cast<s32>(owner->puffs.size()), owner->room) + about(k.radius) + floats(&k.lowest, 6);
+        for (const Puff* puff : owner->puffs) text += puffText(*puff);
+        return text;
+    }
     std::string text = say("%d/%d ", k.puffs.count, k.puffs.capacity) + about(k.radius) + floats(&k.lowest, 6);
     for (const Ref<Puff>& puff : k.puffs) text += puffText(*puff.get());
     return text;
@@ -35,6 +40,7 @@ void compareDistances(Cpu& c) {                                           // the
 CloudKind* newKind(Run& run, Random& r, s32 count) {
     static const bool isSet = x32::set_fn(0xBC2FE0, compareDistances, "compare distances");
     (void)isSet;
+    bsp_owners_reset();                                                       // an owner left at this address by the case before is not this kind's
     auto* kind = fresh<CloudKind>();
     kind->puffs.capacity = count + static_cast<s32>(r.below(2));
     kind->puffs.count = count;

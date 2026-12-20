@@ -1,5 +1,6 @@
 // xships84eb80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships84eb80e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -29,8 +30,8 @@ void Stationary_ApplyStateMessage(Stationary* self) {
     const u32 value = global_F87560 ? u32(global_F87564 - s32(addressOf(global_F87560)) >> 2) : 0u;
     const u32 value_18 = self->field_18;
     if (value_18 >= value) return;
-    if (!global_F87560 || value_18 >= u32(global_F87564 - s32(addressOf(global_F87560)) >> 2)) global_F87560 = g_F87560.get();
-    auto* global_F875602 = global_F87560[s32(value_18)].get();
+    checked::checkIterator(global_F87560 && value_18 < u32(s32(u32(global_F87564) - addressOf(global_F87560)) >> 2));
+    auto* global_F875602 = advance(global_F87560, s32(value_18 << 2))->get();
     if (self->field_1C != 0) global_F875602->field_1A4 = 1;
     if (global_F875602->field_5D == 0) {
         callVirtual(global_F875602, 28, {1});

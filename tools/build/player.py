@@ -11,11 +11,12 @@
 #   out/prebuilt        = env64.txt (MSVC 14.44.35207, SDK 10.0.26100.0)
 # Everything is written under out/player. The staged tree has a path of the same length as the reference tree, so the one __FILE__ string that ends up in
 # boot.exe (gen_src/dll/features/subai.cpp) has the same length and every later byte keeps its place.
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import base64, concurrent.futures as F, glob, hashlib, json, os, re, shutil, struct, subprocess, sys, threading, time
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
-REF_TREE = 'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_x'
+REF_TREE = 'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_x'   # kept literal (19/12 MOD consolidate): out/player/tree is padded to this length, the old path stays valid through the MOD\agents junction
 TREE = REPO + '/' + os.environ.get('G2_TREE', 'src/x64')                                            # the tree that is built
-REF_FREEZE = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\%s\freeze' % os.environ.get('G2_REF', 'G24')   # B10.15
+REF_FREEZE = _OPS + r'\agents\sub\autotrain\obj\trains\%s\freeze' % os.environ.get('G2_REF', 'G24')   # B10.15
 def ref_pdb():
     """the PDB path written into the reference boot.exe (B10.11/13: trains\\X\\freeze, B10.15: trains\\G24\\freeze); kept so the debug directory matches"""
     try: return re.search(rb'[A-Za-z]:\\[ -~]{1,240}?\\boot\.pdb(?=\0)', open(REF_FREEZE + '\\boot.exe', 'rb').read()).group().decode()
@@ -614,15 +615,51 @@ def names():
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/msl_rule_drift.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('msl_rule_drift', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-500:])   # 18/12: C++ missile rules (src/shared/msl_*.h) = shipped smartweapons.lua; 2 = no Lua here (build farm), not fatal
     if r.returncode == 1: sys.exit('msl_rule_drift.py failed: the shipped smartweapons.lua lacks a rule the C++ has (or the reverse); fix the Lua, then tools/msl_groups/msl_step_gate.sh')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/hud_group_dots.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('hud_group_dots selftest', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # 20/12: the planted breaks (exclusion removed, a launcher counted) must fail
+    if r.returncode: sys.exit('hud_group_dots.py --selftest failed: the check no longer catches its planted breaks')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/hud_group_dots.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('hud_group_dots', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 20/12: 0x547A20 (both C++ bodies) skips the missile launchers of groups 6 / 7; 2 = no game data here (build farm): the source part ran, the data part did not
+    if r.returncode == 1: sys.exit('hud_group_dots.py failed: a missile launcher would get an icon in a stock weapon group (see the log line), or a C++ body of 0x547A20 lost the exclusion')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/grade_retarget.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('grade_retarget selftest', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # 19/12: the RETARGET log line (missile_host.h) and its grader stay in step; planted breaks must fail
+    if r.returncode: sys.exit('grade_retarget.py --selftest failed: the RETARGET log format of missile_host.h and the grader differ')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/host_locals.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('host_locals', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # 18/12: a C++ local whose address goes to a game call must be at the exe's frame place or listed with a reason (host_locals_known.txt)
     if r.returncode: sys.exit('host_locals.py failed: a new host-local hit (see the log line; fix it with ExeFrame + frameWord or list it with a reason)')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/native64_ratchet.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('native64_ratchet', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 19/12 Step 2a S0: 32-bit dependency counts per own/ folder (Ref<>, at<>, raw reads, exe calls, exe::var ...) may only go down (native64_baseline.tsv); a folder in native64_done.tsv stays 0
+    if r.returncode: sys.exit('native64_ratchet.py failed: a 32-bit dependency count rose above tools/checks/native64_baseline.tsv or a native64_done.tsv folder is not 0 (see the log line); port the code to native objects, do not raise the baseline')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/test_utf8_widen.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('utf8_widen test', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-400:])   # 18/12: mod text is decoded as UTF-8 where the game widens it (own/text/utf8_widen.h); a broken decode or a changed single-byte case fails the build
     if r.returncode: sys.exit('test_utf8_widen.py failed: own/text/utf8_widen.h does not decode as the test says')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/kept_effects.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('kept_effects', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # 20/12: effects that scripts and C++ ask for = own/effects/kept_effects.h = effects.lua; 2 = no game data here (build farm), not fatal
+    if r.returncode not in (0, 2): sys.exit('kept_effects.py failed: an effect is asked for during a mission but not loaded with it (see the log line; add it to own/effects/kept_effects.h)')
+    r = subprocess.run([sys.executable, '-B', REPO + '/src/x64/clean/tests/limits/run.py', 'effect_null_kind'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('effect_null_kind test', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-400:])   # 20/12: both effect starters answer "no effect" for an effect that is not loaded (crash USN05, read at 0Ch)
+    if r.returncode: sys.exit('effect_null_kind test failed: an effect starter of own/effects/live_effects.cpp does not take a missing effect')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/guard_proofs.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('guard_proofs', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-1500:])   # 20/12 GUARDS1220: every safe/fix row of changes/*.tsv names the code of its guard; the judge cannot see a guard that a rewrite took out
+    if r.returncode: sys.exit('guard_proofs.py failed: a recorded guard is gone from the code, or a row has no proof (see the log line; how to write or retire one: head of tools/checks/guard_proofs.py)')
+    r = subprocess.run([sys.executable, '-B', REPO + '/src/x64/clean/tests/limits/run.py', 'effect_list_guards', 'curve_guards'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('guards test', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-600:])   # the restored guards do what their rows say: list of running parts, curves, long lines
+    if r.returncode: sys.exit('effect_list_guards / curve_guards test failed: a guard of own/effects is gone')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/adapter_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('adapter_check', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # 19/12: the renderer picks its GPU adapter and logs it; D3D11CreateDevice(nullptr, ...) fails the build
     if r.returncode: sys.exit('adapter_check.py failed: the live renderer creates its device on an unspecified adapter or does not log which one')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/owner_high.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('owner_high', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().splitlines()[-4:])   # Step 2a S2 19/12: native owner memory (own/shared/handles.h) is always >= 4 GB; unit test + its plants + the grader of the "native64: owner heap at" log line
+    if r.returncode: sys.exit('owner_high.py --selftest failed: owner memory below 4 GB, the owner heap log line, or a plant was not caught (see the log line)')
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/native64_unit.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('native64_unit', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-700:])   # Step 2a S3a 20/12: marshal rules + the life of the native objects without the game, and their plants
+    if os.path.isdir('C:/BSP/BSP_Source/out/game/scripts/missions'):   # the installed scripts are not part of the build: a warning here, fatal in install_missions.sh
+        r3 = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/mission_counts.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+        log('%smission scripts code %d %s' % ('' if r3.returncode == 0 else 'WARN ', r3.returncode, (r3.stdout + r3.stderr).decode('utf-8', 'replace').strip().replace('\n', ' | ')[-500:]))
+    r2 = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/owned_fields.py', '--selftest'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('owned_fields code %d %s' % (r2.returncode, (r2.stdout + r2.stderr).decode('utf-8', 'replace').strip().replace('\n', ' | ')[-600:]))
+    if r2.returncode: sys.exit('owned_fields.py failed: code of the exe still uses a word that moved into a 64-bit owner (see the log line)')
+    if r.returncode: sys.exit('native64_unit.py --selftest failed: a marshal rule, the life of a native object, or a plant that was not caught (see the log line)')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/ocean_ps_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('ocean_ps_check', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-300:])   # oceanopt 19/12: sea PS per pixel, no discard in the early-Z variants
     if r.returncode: sys.exit('ocean_ps_check.py failed: a sea pixel shader shades per MSAA sample or an early-Z variant has a discard')
@@ -631,17 +668,12 @@ def names():
     if r.returncode: sys.exit('inputs_check.py failed')
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/k3_names_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     log('k3 names', r.returncode, r.stdout.decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('k3_names_check.py failed')
-    # privacy (16/12): no machine addresses, user or account names in tracked files (they would reach the published source); docs/git_scan.md lists them on purpose
-    # 18/12 owner rule: the pattern list lives in the UNTRACKED file privacy_patterns.local.txt (one regex per line, # comments; REPO or C:/BSP/BSP_Source); the built-in list below is the fallback
-    pats = []
-    for d in (REPO, 'C:/BSP/BSP_Source'):
-        f = d + '/privacy_patterns.local.txt'
-        if os.path.exists(f): pats = [l.strip() for l in open(f, encoding='utf-8') if l.strip() and not l.startswith('#')]; break
-    if not pats: pats = [r'10\.119\.', r'140\.118\.', r'\bngq' r'ua\b', 'M113' '09813', 'phu' 'ong@']
-    r = subprocess.run(['git', 'grep', '-nIE', '|'.join(pats), '--', '.', ':!docs/git_scan.md'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
-    hits = r.stdout.decode('utf-8', 'replace').splitlines(); log('privacy', len(hits), 'tracked lines with a machine address or account name' + ''.join('\n  ' + h[:160] for h in hits[:10]))
-    if r.returncode not in (0, 1): sys.exit('privacy check: git grep failed')
-    if hits: sys.exit('privacy check failed: %d tracked lines name a machine or account (see above)' % len(hits))
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/lua64_natives_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('lua64 natives', r.returncode, r.stdout.decode('mbcs', 'replace').strip()[-300:]); r.returncode and sys.exit('lua64_natives_check.py failed')
+    # privacy (16/12, one path 19/12): tools/checks/privacy_check.py is the only implementation (build gate, publish, and the pre-commit hook tools/hooks)
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/checks/privacy_check.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('privacy', r.returncode, (r.stdout + r.stderr).decode('utf-8', 'replace').strip()[-900:])
+    if r.returncode: sys.exit('privacy check failed (see above); fix the lines, docs/git_scan.md is the only allowed place')
 
 def films():
     """bink64.dll (LGPL, the film decoder) from imports/films/bink64 (ffmpeg files + glue): build_bink64.py in the staged tree -> freeze"""

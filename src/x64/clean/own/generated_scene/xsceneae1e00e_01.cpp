@@ -1,5 +1,6 @@
 // xsceneae1e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsceneae1e00e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -145,10 +146,16 @@ void function_AE4E70(Object_15* self, s32 arg1) {
         s32 value_4 = self->field_10.field_4;
         auto* object = &self->field_10;
         if (value_4 != 0 && object->field_8 - value_4 >> 2 > 0) {
+            ::game::checked::checkIteratorRange(value_4, object->field_8);
             for (;;) {
                 value_8 = object->field_8;
+                ::game::checked::checkIteratorRange(object->field_4, value_8);
+                ::game::checked::checkIteratorOwner(addressOf(object), addressOf(object));
                 if (value_4 == value_8) break;
+                ::game::checked::checkIterator(addressOf(object) != 0);
+                ::game::checked::checkIterator(u32(value_4) < u32(object->field_8));
                 exe::TMPL_PointerArray_EraseValueSwapLast(arg1, value_4);
+                ::game::checked::checkIterator(u32(value_4) < u32(object->field_8));
                 value_4 += 4;
             }
         }

@@ -1,0 +1,25 @@
+# CloudPuffs (effects/cloud_puffs.h): the puffs of one kind of cloud. Shell = CloudKind = Legacy32_CloudKind (exe layout, class table D64860, 0x90 bytes), owner = CloudPuffs (S3b 20.12).
+# Owned: only the list of puffs (+1C items, +20 count, +24 room). Who else reads it (python tools/fieldscan.py + the call graph): BC3730/BC3580 PuffTransmittance, PuffEdgeFactor (generated, no live caller:
+# BC3930 does their work inline), BC4A60 construct (writes zeros), BC3DE0 and BC4600 (no caller), BC3180/BC3270 vector helpers (only BC3EF0 and BC4660 called them) - none of them touches the list any more.
+# Everything else (radius, the box, spheres, the material, texture and name) is read or written by BC47D0 Load, BC42E0 ReadSystemSpheres and BC4660 (generated or in the exe): it stays in the shell.
+# The puffs themselves stay game objects (shells): the game makes them (BC03C0), and their table slot 2 writes the quad (BC64C0). The owner holds pointers to them in plain indices.
+type	CloudPuffs
+shell	Legacy32_CloudKind	0x90
+native	CloudPuffs
+field	0x0	1C	-	-	ignore(class table, users, name, kind of sky: shared with other code, lives in the shell only)
+field	0x1C	C	puffs	puffs	Array->pointers(effects::Puff; room)
+field	0x28	68	-	-	ignore(radius, box, spheres, material, texture: read and written by Load and the destructor, lives in the shell only)
+row	BC3EF0	addPuff	use
+row	BC40F0	scatterPuffs	use
+row	BC3430	sortPuffs	use
+row	BC3930	computeLight	use
+row	BC33B0	drawLayers	use
+row	BC3410	layerNumber	use
+row	BC4660	destructBody	end
+row	BC3100	puffCount	use
+# rows of other objects that reach the list: the cloud of the kind, the sky of its clouds
+row	BBE640	lightCloud	use	through(cloud)
+row	BBE8B0	stepCloud	use	through(cloud)
+row	BC4D20	sortForCamera	use	through(cloud)
+row	BC54F0	constructRenderModel	use	arg(2)
+row	BBD310	stepSky	use	through(sky)

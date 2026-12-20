@@ -1,5 +1,6 @@
 // xships82fe30f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships82fe30f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -45,13 +46,13 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
     if (!namedPointGroup) {
         auto* object = &self->field_584;
         exe::STL_CheckedVector12_Resize(object, 12, local.field_34, local.field_38, local.field_3C);
-        auto* child_4 = object->field_4.get();
         characterString.field_20 = self->field_A4 * 0.5f;
         characterString.field_1C = self->field_A8 * 0.5f;
         characterString.field_24 = 0.5f * self->length;
         float x_0{};
         float x{};
         do {
+            checked::checkIndex<12>(object, 0);
             auto* child_42 = object->field_4.get();
             x = -0.0f - characterString.field_20;
             const float x2 = -0.0f - characterString.field_1C;
@@ -59,14 +60,9 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
             part<float>(child_42->items_0, 0) = x;
             part<float>(child_42->items_0, 4) = x2;
             part<float>(child_42->items_0, 8) = x_0;
-            auto* child_43 = object->field_4.get();
             local3.field_0 = x2;
             vector3f.field_0 = x_0;
-            if (child_43) {
-                const u32 value = (object->field_8 - s32(addressOf(child_43))) / 12;
-                if (value > 1u) break;
-            }
-            x_0 = vector3f.field_0;
+            checked::checkIndex<12>(object, 1);
         } while (false);
         do {
             const float x_02 = local3.field_0;
@@ -74,71 +70,61 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
             p->x = characterString.field_20;
             p->y = x_02;
             p->z = x_0;
-            auto* child_44 = object->field_4.get();
-            if (child_44) {
-                const u32 value2 = (object->field_8 - s32(addressOf(child_44))) / 12;
-                if (value2 > 2u) break;
-            }
-            x_0 = vector3f.field_0;
+            checked::checkIndex<12>(object, 2);
         } while (false);
         do {
             auto* p2 = &object->field_4->field_18;
             p2->x = x;
             p2->y = characterString.field_1C;
             p2->z = x_0;
-            auto* child_45 = object->field_4.get();
-            if (child_45) {
-                const u32 value3 = (object->field_8 - s32(addressOf(child_45))) / 12;
-                if (value3 > 3u) break;
-            }
-            x_0 = vector3f.field_0;
+            checked::checkIndex<12>(object, 3);
         } while (false);
         auto* p3 = &object->field_4->field_24;
         p3->x = characterString.field_20;
         p3->y = characterString.field_1C;
         p3->z = x_0;
-        auto* child_46 = object->field_4.get();
+        checked::checkIndex<12>(object, 4);
         const float x_03 = local3.field_0;
         auto* p4 = &object->field_4->field_30;
         p4->x = x;
         const float x_24 = characterString.field_24;
         p4->y = x_03;
         p4->z = x_24;
-        auto* child_47 = object->field_4.get();
+        checked::checkIndex<12>(object, 5);
         const float x_20 = characterString.field_20;
         auto* p5 = &object->field_4->field_3C;
         p5->y = local3.field_0;
         const float x_242 = characterString.field_24;
         p5->x = x_20;
         p5->z = x_242;
-        auto* child_48 = object->field_4.get();
+        checked::checkIndex<12>(object, 6);
         auto* p6 = &object->field_4->field_48;
         p6->x = x;
         p6->y = characterString.field_1C;
         p6->z = characterString.field_24;
-        auto* child_49 = object->field_4.get();
+        checked::checkIndex<12>(object, 7);
         auto* p7 = &object->field_4->field_54;
         p7->x = characterString.field_20;
         p7->y = characterString.field_1C;
         p7->z = characterString.field_24;
-        auto* child_410 = object->field_4.get();
+        checked::checkIndex<12>(object, 8);
         const float x_04 = local3.field_0;
         auto* p8 = &object->field_4->field_60;
         p8->x = x;
         p8->y = x_04;
         p8->z = 0.0f;
-        auto* child_411 = object->field_4.get();
+        checked::checkIndex<12>(object, 9);
         const float x_202 = characterString.field_20;
         auto* p9 = &object->field_4->field_6C;
         p9->y = local3.field_0;
         p9->x = x_202;
         p9->z = 0.0f;
-        auto* child_412 = object->field_4.get();
+        checked::checkIndex<12>(object, 10);
         auto* p10 = &object->field_4->field_78;
         p10->x = x;
         p10->y = characterString.field_1C;
         p10->z = 0.0f;
-        auto* child_413 = object->field_4.get();
+        checked::checkIndex<12>(object, 11);
         auto* p11 = &object->field_4->field_84;
         p11->x = characterString.field_20;
         p11->y = characterString.field_1C;
@@ -160,14 +146,14 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
             local3.field_0 = 0.0f;
             s32 value6 = 0;
             do {
-                auto* child_483 = namedPointGroup->field_48.get();
+                checked::checkIndex<12>(advance(namedPointGroup, 0x44), value6);
                 auto* p12 = as<Vec3>(advance(namedPointGroup->field_48.get(), s32(bitsOf(local3.field_0))));
                 vector3f.field_0 = p12->x;
                 vector3f.field_4 = p12->y;
-                auto* child_414 = object2->field_4.get();
                 vector3f.field_8 = p12->z;
+                checked::checkIndex<12>(object2, value6);
                 const s32 value_0 = bitsOf(local3.field_0);
-                auto* p13 = as<Vec3>(&object2->field_4->items_0[value_0]);
+                auto* p13 = as<Vec3>(advance(object2->field_4.get(), value_0));
                 p13->x = vector3f.field_0;
                 ++value6;
                 p13->y = vector3f.field_4;
@@ -230,18 +216,19 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
     Object_12 local2{};
     Vec3 place{};
     if (namedPointGroup2) {
-        auto* child_484 = namedPointGroup2->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 0);
         auto* child_485 = namedPointGroup2->field_48.get();
         const float x_4 = child_485->field_4;
         const float x_8 = child_485->field_8;
         self->field_5B0.place = child_485->field_0;
         self->field_5B0.field_34 = x_4;
         self->field_5B0.field_38 = x_8;
-        auto* child_486 = namedPointGroup2->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 0);
         auto* child_487 = namedPointGroup2->field_48.get();
         local2.field_0 = child_487->field_0;
         local2.field_4 = child_487->field_4;
         local2.field_8 = child_487->field_8;
+        checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 2);
         auto* child_488 = namedPointGroup2->field_48.get();
         auto* p14 = &child_488->field_18;
         local3.field_0 = child_488->field_18.x;
@@ -253,26 +240,28 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         self->field_5B0.up = vector3f.field_0;
         self->field_5B0.field_14 = x3;
         self->field_5B0.field_18 = local3.field_0;
-        auto* child_489 = namedPointGroup2->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 0);
         auto* child_4810 = namedPointGroup2->field_48.get();
         local3.field_0 = child_4810->field_0;
         local3.field_4 = child_4810->field_4;
         local3.field_8 = child_4810->field_8;
+        checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 1);
         auto* child_4811 = namedPointGroup2->field_48.get();
         auto* p15 = &child_4811->field_C;
         local2.field_0 = child_4811->field_C.x;
         local2.field_4 = p15->y;
-        auto* child_4812 = namedPointGroup2->field_48.get();
         local2.field_8 = p15->z;
         vector3f.field_0 = local2.field_0 - local3.field_0;
         local3.field_0 = local2.field_8 - local3.field_8;
         place.x = vector3f.field_0;
         place.y = local2.field_4 - local3.field_4;
         place.z = local3.field_0;
+        checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 0);
         auto* child_4813 = namedPointGroup2->field_48.get();
         local3.field_0 = child_4813->field_0;
         local3.field_4 = child_4813->field_4;
         local3.field_8 = child_4813->field_8;
+        checked::checkIndex<12>(advance(namedPointGroup2, 0x44), 2);
         auto* child_4814 = namedPointGroup2->field_48.get();
         auto* p16 = &child_4814->field_18;
         local2.field_0 = child_4814->field_18.x;
@@ -292,18 +281,19 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         exe::Matrix_OrthonormalizeBasisRows(matrix2);
     }
     if (namedPointGroup3) {
-        auto* child_4815 = namedPointGroup3->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup3, 0x44), 0);
         auto* child_4816 = namedPointGroup3->field_48.get();
         const float x_42 = child_4816->field_4;
         const float x_82 = child_4816->field_8;
         at<float>(&self->field_5B0.field_70, 0) = child_4816->field_0;
         at<float>(&self->field_5B0, 116) = x_42;
         at<float>(&self->field_5B0, 120) = x_82;
-        auto* child_4817 = namedPointGroup3->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup3, 0x44), 0);
         auto* child_4818 = namedPointGroup3->field_48.get();
         local3.field_0 = child_4818->field_0;
         local3.field_4 = child_4818->field_4;
         local3.field_8 = child_4818->field_8;
+        checked::checkIndex<12>(advance(namedPointGroup3, 0x44), 2);
         auto* child_4819 = namedPointGroup3->field_48.get();
         auto* p17 = &child_4819->field_18;
         local2.field_0 = child_4819->field_18.x;
@@ -315,26 +305,28 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         self->field_5B0.field_4C.field_4 = vector3f.field_0;
         self->field_5B0.field_4C.field_8 = x4;
         self->field_5B0.field_58 = local3.field_0;
-        auto* child_4820 = namedPointGroup3->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup3, 0x44), 0);
         auto* child_4821 = namedPointGroup3->field_48.get();
         local3.field_0 = child_4821->field_0;
         local3.field_4 = child_4821->field_4;
         local3.field_8 = child_4821->field_8;
+        checked::checkIndex<12>(advance(namedPointGroup3, 0x44), 1);
         auto* child_4822 = namedPointGroup3->field_48.get();
         auto* p18 = &child_4822->field_C;
         local2.field_0 = child_4822->field_C.x;
         local2.field_4 = p18->y;
-        auto* child_4823 = namedPointGroup3->field_48.get();
         local2.field_8 = p18->z;
         vector3f.field_0 = local2.field_0 - local3.field_0;
         local3.field_0 = local2.field_8 - local3.field_8;
         place.x = vector3f.field_0;
         place.y = local2.field_4 - local3.field_4;
         place.z = local3.field_0;
+        checked::checkIndex<12>(advance(namedPointGroup3, 0x44), 0);
         auto* child_4824 = namedPointGroup3->field_48.get();
         local3.field_0 = child_4824->field_0;
         local3.field_4 = child_4824->field_4;
         local3.field_8 = child_4824->field_8;
+        checked::checkIndex<12>(advance(namedPointGroup3, 0x44), 2);
         auto* child_4825 = namedPointGroup3->field_48.get();
         auto* p19 = &child_4825->field_18;
         local2.field_0 = child_4825->field_18.x;
@@ -362,14 +354,14 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
     characterString.field_18 = 15u;
     characterString.field_14 = 0;
     characterString.field_4 = 0;
-    auto* child_4826 = namedPointGroup4->field_48.get();
+    checked::checkIndex<12>(advance(namedPointGroup4, 0x44), 0);
     auto* child_4827 = namedPointGroup4->field_48.get();
     const float x_43 = child_4827->field_4;
     const float x_83 = child_4827->field_8;
     self->field_594 = child_4827->field_0;
     self->field_598 = x_43;
     self->field_59C = x_83;
-    auto* child_4828 = namedPointGroup4->field_48.get();
+    checked::checkIndex<12>(advance(namedPointGroup4, 0x44), 1);
     auto* child_4829 = namedPointGroup4->field_48.get();
     const float y3 = child_4829->field_C.y;
     const float z3 = child_4829->field_C.z;
@@ -392,7 +384,7 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         x_05 = 0.0f;
     }
     else {
-        auto* child_4831 = namedPointGroup5->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup5, 0x44), 0);
         auto* child_4830 = namedPointGroup5->field_48.get();
         x_05 = child_4830->field_0;
         const float x_84 = child_4830->field_8;
@@ -419,14 +411,14 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         x5 = 0.0f;
     }
     else {
-        auto* child_4833 = namedPointGroup6->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup6, 0x44), 0);
         auto* child_4834 = namedPointGroup6->field_48.get();
         const float x_44 = child_4834->field_4;
         const float x_85 = child_4834->field_8;
         at<float>(&self->field_5B0.field_88, 0) = child_4834->field_0;
         at<float>(self, 1596) = x_44;
         at<float>(self, 1600) = x_85;
-        auto* child_4835 = namedPointGroup6->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup6, 0x44), 1);
         auto* child_4832 = namedPointGroup6->field_48.get();
         x5 = child_4832->field_C.x;
         const float z4 = child_4832->field_C.z;
@@ -446,7 +438,7 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         characterString.field_14 = 0;
         characterString.field_4 = 0;
         if (!namedPointGroup7) break;
-        auto* child_4836 = namedPointGroup7->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup7, 0x44), 0);
         auto* child_4837 = namedPointGroup7->field_48.get();
         const s32 value_680 = self->field_680;
         const s32 value_4 = self->field_678.field_4;
@@ -481,7 +473,7 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         characterString.field_14 = 0;
         characterString.field_4 = 0;
         if (!namedPointGroup8) break;
-        auto* child_4838 = namedPointGroup8->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup8, 0x44), 0);
         auto* child_4839 = namedPointGroup8->field_48.get();
         const s32 value_658 = self->field_658;
         const s32 value_42 = self->field_650.field_4;
@@ -515,7 +507,7 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         characterString.field_14 = 0;
         characterString.field_4 = 0;
         if (!namedPointGroup9) break;
-        auto* child_4840 = namedPointGroup9->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup9, 0x44), 0);
         auto* child_4841 = namedPointGroup9->field_48.get();
         const s32 value_68C = self->field_68C;
         const s32 value_43 = self->field_684.field_4;
@@ -559,8 +551,11 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         auto* object4 = &self->field_6CC;
         exe::function_82E990(object4, value13, local.field_30, 0, 0, 0);
         const s32 value_8 = object4->field_8;
+        checked::checkIteratorRange(at<u32>(object4, 4), value_8);
         local3.field_4 = floatOf(value_8);
-        MSVC* msvc = pointer<MSVC>(value_8 - 16);
+        checked::checkIteratorPoint(object4, u32(value_8) - 16);
+        MSVC* msvc = pointer<MSVC>(u32(value_8) - 16);
+        checked::checkIterator(addressOf(msvc) < at<u32>(object4, 8));
         for (i = 0; i < exe::PointGroup_CountPoints(namedPointGroup10); ++i) {
             exe::MSVC_Vector12_PushBack(msvc, exe::STL_inst(namedPointGroup10, &place, i));
         }
@@ -570,7 +565,9 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
     if (bitsOf(vector3f.field_0) == 0u) {
         const s32 value_6E4 = self->field_6E4;
         auto* object5 = &self->field_6DC;
+        checked::checkIteratorRange(object5->field_4, value_6E4);
         const s32 value_44 = object5->field_4;
+        checked::checkIteratorRange(value_44, at<u32>(object5, 8));
         exe::function_82F4E0(object5, &vector3f, object5, value_44, object5, value_6E4);
     }
     s32 value15 = 1;
@@ -607,7 +604,7 @@ void ShipClass_BindModelData_Provisional(ShipClass* self) {
         matrix.field_34 = 0.0f;
         matrix.field_38 = 0.0f;
         matrix.one = 1.0f;
-        auto* child_4844 = namedPointGroup11->field_48.get();
+        checked::checkIndex<12>(advance(namedPointGroup11, 0x44), 0);
         auto* child_4845 = namedPointGroup11->field_48.get();
         const float x_45 = child_4845->field_4;
         const float x_86 = child_4845->field_8;

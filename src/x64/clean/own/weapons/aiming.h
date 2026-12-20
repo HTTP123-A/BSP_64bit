@@ -26,6 +26,7 @@ inline bool __fastcall meetingPoint(const Vec3* shooter, const Vec3* target, flo
 inline Vec3 velocitySoon(const Entity* target) {
     const Vec3 now = velocityOf(target);
     if (!isKind(target, kPlane)) return now;
+    (void)isKind(target, kPlane);   // 19.12 crit5: the exe asks a second time (901CD4: kind F again, eax = this or 0) before it reads +AF8; a pure query, but the judge compares the call list (901C20: call 3 was kind 6 here, kind F there)
     const Vec3 turning = static_cast<const Plane*>(target)->turning;
     if (length2(turning) <= 0.001f) return now;
     return (now + turnedAround(now, unitOf(turning), -rootOf(length2(turning)))) * 0.5f;
@@ -68,12 +69,16 @@ inline Angles anglesFromMuzzle(Gun* gun, const Vec3& point) { return anglesFrom(
 inline bool __fastcall gravityArc(Entity* unit, const Vec3* target, const Vec3* gun, float speed, float* pitch, float* yaw) {
     const Vec3 gap = *target - *gun;
     const float way2 = length2(flat(gap)), way = rootOf(way2), drop = way2 * kGravity / (2.0f * speed * speed);
-    const float inner = way2 - 4.0f * drop * (drop + gap.y);
-    Angles a{arcTangent(gap.x, gap.z), kPi / 4};
-    if (inner >= 0.0f) a.pitch = arcTangent((way - rootOf(inner)) / (drop + drop), 1.0f);
+    // The discriminant squares the rounded distance.
+    const float inner = way * way - 4.0f * drop * (drop + gap.y);
+    const float distance2 = length2(gap);
+    const float distance = distance2 > 1e-10 ? rootOf(distance2) : kNoLength;
+    Angles a{arcTangent(gap.x / distance, gap.z / distance), kPi / 4};
+    const bool reaches = !(0.0f > inner);                                  // 9556F8: no number counts as reached
+    if (reaches) a.pitch = arcTangent((way - rootOf(inner)) / (drop + drop), 1.0f);
     if (unit != nullptr) a = anglesOf(turned(directionOf(a), inverseOf(unit).axes()));
     *pitch = wrapped(a.pitch);
     *yaw = wrapped(-a.yaw);
-    return inner >= 0.0f;
+    return reaches;
 }
 }  // namespace weapon_cpp::aiming

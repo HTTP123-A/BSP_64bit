@@ -1,5 +1,6 @@
 // xshared685300e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared685300e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -86,6 +87,7 @@ void LogoSequence_LoadTable(LogoSequence* self) {
             }
             else {
                 auto* luaObject_82 = object->luaObject_8.get();
+                checked::checkIteratorRange(value_4, addressOf(luaObject_82));
                 insertOne = exe::STL_CheckedFloatVector_InsertOne(object, advance(&string, 112), object, luaObject_82, advance(&string, 48));
             }
             auto* destruct = exe::LuaObject_Destruct(local, insertOne);

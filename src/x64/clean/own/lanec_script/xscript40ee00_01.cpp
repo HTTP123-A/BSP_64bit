@@ -1,5 +1,6 @@
 // xscript40ee00_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript40ee00_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -17,7 +18,8 @@ void DYN_Vector4_SetCapacity(s32 extra, Object_25* object) {
 
 // 4391A0
 s32 function_4391A0(Object_24* self, s32 index) {
-    return self->field_4 + index * 4;
+    checked::checkIndex<4>(self, index);
+    return s32(u32(self->field_4) + u32(index) * 4);
 }
 
 // 59ADC0
@@ -34,7 +36,9 @@ s32 Color_StaticWhite() {
 // 63BCD0
 void function_63BCD0(Object_13* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::function_63AD10(self, local, self, value_4, self, value_8);
 }
@@ -410,6 +414,7 @@ Object_27* FileStore_FindNativeName(FileStore* self, Object_27* object, s32 arg2
     const s32 lowerBoundNativeName = exe::FileStore_LowerBoundNativeName(self, arg2);
     Object_28 local{};
     local.field_4 = lowerBoundNativeName;
+    checked::checkIterator(addressOf(self) != 0);
     const s32 value_4 = self->field_4;
     local.fileStore_0.address = addressOf(self);
     Object_28 local2{};

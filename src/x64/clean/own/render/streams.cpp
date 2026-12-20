@@ -229,7 +229,11 @@ void createIfMissing(Layout* self) {
     for (s32 i = 0; i < self->count; ++i) all[i] = self->streams[i].declaration.get();
     createLayout(self, all, self->count);
 }
-void loseLayout(Layout* self) { letGoOfCard(self->made); }
+void loseLayout(Layout* self) {                                          // B600B0: AddRef + Release of a copy first, then the release (as dropHandle B3D7C0)
+    constexpr int kAddRef = 1, kRelease = 2;
+    if (self->made) { tell(self->made, kAddRef); tell(self->made, kRelease); }
+    letGoOfCard(self->made);
+}
 LayoutStream* constructLayoutStream(LayoutStream* self) { return self->declaration.address = 0, self->repeats = 1, self->unknown8 = 0, self; }
 
 // ---- a model from code: its vertices are written later

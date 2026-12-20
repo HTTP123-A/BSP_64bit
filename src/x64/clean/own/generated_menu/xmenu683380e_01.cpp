@@ -1,5 +1,6 @@
 // xmenu683380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu683380e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -279,7 +280,8 @@ void LogoSequence_AdvanceOrFinish(LogoSequence* self, s32 extra) {
     }
     self->field_60 = value_60 + 1;
     exe::MoviePlayer_SetCompletion(g_E18D48, kFunction_LogoSequence_OnMovieComplete);
-    exe::MoviePlayer_Play(g_E18D48, self->field_44 + s32(value_60 * 8), 1, 0, 0);
+    checked::checkIterator(self->field_44 != 0 && value_60 < u32(s32(u32(self->field_48) - u32(self->field_44)) >> 3));
+    exe::MoviePlayer_Play(g_E18D48, s32(u32(self->field_44) + value_60 * 8), 1, 0, 0);
     auto* moviePlayer = g_E18D48.get();
     moviePlayer->visibility = 1;
     moviePlayer->field_5 = 1;
@@ -291,7 +293,8 @@ void LogoSequence_AdvanceOrFinish(LogoSequence* self, s32 extra) {
     self->field_6C = result->field_4;
     self->field_70 = result->field_8;
     self->field_74 = result->field_C;
-    self->field_78 = self->field_54.get()[s32(value_60)];
+    checked::checkIndex<4>(advance(self, 80), value_60);
+    self->field_78 = at<float>(self->field_54.get(), s32(value_60 * 4));
 }
 
 // 686380

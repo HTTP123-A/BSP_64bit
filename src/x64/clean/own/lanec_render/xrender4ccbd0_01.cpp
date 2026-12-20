@@ -1,5 +1,6 @@
 // xrender4ccbd0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xrender4ccbd0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -35,6 +36,7 @@ Object_7* STL_GameVectorHeader_InitializeEmpty(Object_7* self) {
 
 // 4D6EA0
 Object_9* STL_LocalisedEntryVector_EraseRange(Object_8* self, Object_9* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 result = exe::function_4CC7A0(arg5, self->field_8, arg3);
         exe::function_4D0B80(result, self->field_8, self, object);
@@ -62,10 +64,13 @@ void STL_LocalisedEntryVector_Resize(Object_10* self, u32 arg1, s32 arg2, s32 ar
             const s32 value_8 = self->field_8;
             const u32 value3 = (value_8 - value_4) / 96;
             if (arg1 < value3) {
+                checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
+                checked::checkIteratorRange(value_42, self->field_8);
                 const s32 value4 = s32(arg1 * 96) + value_42;
                 Object_12 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, value4);
                 exe::STL_LocalisedEntryVector_EraseRange(self, &local, self, value4, self, value_8);
             }
         }
@@ -80,6 +85,7 @@ void STL_LocalisedEntryVector_Resize(Object_10* self, u32 arg1, s32 arg2, s32 ar
             value5 = value6;
         }
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(value_4, value_82);
         exe::function_4D9E80(self, self, value_82, s32(arg1) - value5, &local2);
     }
     const s32 value_C = local2.field_C;

@@ -9,8 +9,8 @@ constexpr float kSlowDown = 10.0f * kDegree;                                 // 
 
 // ---- angles, used all over the game
 inline void __fastcall wrapInPlace(float* angle, Edx) { *angle = wrapped(*angle); }
-inline float __stdcall angleDifference(float a, float b) { return wrapped(a - b); }
-inline float __stdcall angleSum(float a, float b) { return wrapped(a + b); }
+inline float __stdcall angleDifference(float a, float b) { return wrappedByTurns(a - b); }
+inline float __stdcall angleSum(float a, float b) { return wrappedByTurns(a + b); }
 inline float __stdcall rampBetween(float x0, float y0, float x1, float y1, float x) { return ramp(x0, y0, x1, y1, x); }
 
 inline bool __fastcall mayTurnTo(const Mount* mount, Edx, float yaw, float pitch) { return sectorsAllow(Sectors(mount), yaw, pitch, kMayTurn); }

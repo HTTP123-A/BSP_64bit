@@ -1,5 +1,6 @@
 // xcamera_and_input7954a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input7954a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -8,7 +9,8 @@ namespace game::xcamera_and_input7954a0e {
 namespace {
 // 7954A0
 void CameraPosition_ApplyRecordMode(CameraPosition* self, s32 arg1) {
-    const s32 value = self->field_47C.get()[arg1];
+    checked::checkIndex<4>(advance(self, 0x478), arg1);
+    const s32 value = at<s32>(self->field_47C, s32(u32(arg1) << 2));
     const s32 value_48 = pointer<Object_3>(value)->field_48;
     Vector3f vector3f{};
     if (value_48 == 0) {
@@ -652,18 +654,25 @@ void MovCam_ClearPathRecords(MovCam* self) {
     if (self->field_474 != 0) self->field_474 = 0;
     auto* object = &self->field_478;
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         auto* child_0 = child_4->field_0.get();
         if (child_0) {
             callVirtual(child_0, 0, {1});
             child_4->field_0.address = 0;
         }
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         child_4 = advance(child_4, 4);
     }
     auto* child_82 = object->field_8.get();
+    checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_82));
     auto* child_42 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_42), at<u32>(object, 8));
     if (child_42 == child_82) return;
     const s32 value = s32(object->field_8.address - addressOf(child_82)) >> 2;
     const s32 value2 = value * 4;
@@ -824,12 +833,15 @@ void MovCam_Destruct(MovCam* self) {
     auto* object = &self->field_4D4;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         const s32 value_8 = child_0->field_8;
         if (value_8 != 0) {
             exe::free(value_8);
             child_0->field_8 = 0;
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
     exe::MovCam_ClearPathRecords(self);

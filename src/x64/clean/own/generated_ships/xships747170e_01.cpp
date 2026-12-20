@@ -1,5 +1,6 @@
 // xships747170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships747170e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -18,11 +19,14 @@ void LandFort_OnDestroyed(LandFort* self) {
             for (;;) {
                 auto* child_3603 = self->field_360.get();
                 auto* child_198 = child_3603->field_198.get();
+                checked::checkIteratorOwner(addressOf(advance(child_3602, 0x194)), addressOf(advance(child_3603, 0x194)));
                 if (child_0 == child_198) break;
+                checked::checkIteratorNode(addressOf(advance(child_3602, 0x194)), addressOf(child_0));
                 auto* child_3604 = self->field_360.get();
                 const s32 value_F8 = child_3604->field_F8;
                 at<s32>(child_3604, value_F8 * 4 + 208) = addressOf(&child_0->field_8);
                 ++child_3604->field_F8;
+                checked::checkIterator(child_0 != child_3602->field_198.get());
                 child_0 = child_0->field_0.get();
             }
         }
@@ -38,7 +42,7 @@ void LandFort_OnDestroyed(LandFort* self) {
             }
         }
         auto* child_538 = self->field_538.get();
-        const s32 value_1C = child_538->field_1C;
+        checked::checkIndex<48>(advance(child_538, 0x18), 0);
         local.field_10 = 0;
         local.field_C = 0;
         local.field_8 = 1;

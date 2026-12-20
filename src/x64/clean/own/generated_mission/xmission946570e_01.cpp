@@ -1,5 +1,6 @@
 // xmission946570e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission946570e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -180,7 +181,9 @@ Object_13* function_947810(Object_13* self, Object_14* source) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
     const s32 value_8 = source->field_8;
+    checked::checkIteratorRange(source->field_4, value_8);
     const s32 value_42 = source->field_4;
+    checked::checkIteratorRange(value_42, source->field_8);
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 2;
     const s32 value2 = value * 4;

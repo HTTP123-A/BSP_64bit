@@ -91,7 +91,9 @@ s32 STL_Tree_EraseKey(s32 value, s32 arg1) {
     local2 = arg1;
     const s32 local22 = local2;
     const s32 upperBound = exe::STL_Tree_UpperBound(value, local22);
+    if (value == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 lowerBound = exe::STL_Tree_LowerBound(value, local22);
+    if (value == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     local2 = 0;
     exe::function_7F8650(value, lowerBound, value, upperBound, &local2);
     u32 local[2]{};

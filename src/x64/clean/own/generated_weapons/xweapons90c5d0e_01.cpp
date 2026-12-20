@@ -36,6 +36,8 @@ s32 ScoreTable_RemainingUnitPoints(ScoreTable* self, s32 arg1, s32 arg2) {
     const s32 singleton = exe::GlobalConfig_GetSingleton(0);
     const s32 value_4 = local.field_4;
     Object_4* object = pointer<Object_4>(singleton + 44);
+    const s32 levels = object->field_4 ? (at<s32>(object, 8) - at<s32>(object, 4)) >> 2 : 0;
+    if (value_4 < 0 || value_4 >= levels) return 0;                       // guard by hand: a score level outside the table counts 0; the exe reads behind it
     local.field_0 = object->field_4.get()[value_4] * local.field_0;
     local.field_4 = s32(std::rint(local.field_0));
     return local.field_4;

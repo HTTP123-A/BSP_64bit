@@ -167,7 +167,7 @@ bool containerIsWhole(const std::string& path, std::string& bytes) {
 // XenonSystemManager state 7 for ever, the message of the failed load can not be shown yet; the owner's second PC shows the same stop). Looked at once per name.
 bool Storage::profileIsSound(const String& name) const {
     static std::set<std::string> looked;
-    const std::string key(name.view());
+    const std::string key(name.text());
     if (!looked.insert(key).second) return true;
     bool isSound = files::exists(pathOf(name, "player"));                       // "valid" without a player file is no profile (writeAll makes quick, player, then valid)
     for (const char* file : {"quick", "player", "game"}) {

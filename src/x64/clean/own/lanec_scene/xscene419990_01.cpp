@@ -408,6 +408,8 @@ s32 PointerVector_Count(PointerVector* self) {
 
 // BDAF40
 Object_2* STL_list_EraseNode(Object_1* self, Object_2* object, s32 arg2, Object_3* object2) {
+    if (!arg2) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(object2) == at<u32>(u32(arg2), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);

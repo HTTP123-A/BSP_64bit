@@ -83,8 +83,12 @@ Player* playerArgument(const Call& call) {
     return theGame() != nullptr && slot >= 0 && slot < kPlayers ? theGame()->players[slot].get() : nullptr;
 }
 void getPlayerIndexBySlot(Call& call) {
-    const Player* const player = playerArgument(call);
-    call.push(player != nullptr ? player->index : 0);
+    // DIFFS1219: as 8ABD86..8ABD99: the slot is NOT tested (any number reads the word at game + 18CC + 4 * slot, 32-bit address arithmetic); no game = 0
+    const int32_t slot = call.integer(0);
+    const Game* const game = theGame();
+    if (game == nullptr) return call.push(0);
+    const Player* const player = ptr<const Ref<Player>>(game::addressOf(&game->players[0]) + static_cast<uint32_t>(slot) * 4u)->get();
+    call.push(player != nullptr ? player->index : 0);                        // a null player: the exe faults at [0 + 1C]
 }
 void getValidPlayerInSlot(Call& call) {
     const Player* const player = playerArgument(call);

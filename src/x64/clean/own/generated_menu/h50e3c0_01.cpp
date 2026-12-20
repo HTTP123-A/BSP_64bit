@@ -4,6 +4,11 @@
 
 namespace game::h50e3c0 {
 namespace {
+// The exe's checked iterators (_invalid_parameter_noinfo, 00BF6713): a range whose first is past its last, or an index outside its vector,
+// stops the game there, before the vector is erased, read or written; a made-up vector must not reach the erase and frees below.
+void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
+template <class T> void checkIndex(const T* first, u32 index, u32 size) { if (!first || index >= size) checkedIteratorFailed(); }
+
 // 50E3C0
 // to polish: 61 places without a name, block left with break, long
 void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 arg1, s32 arg2, u32) {
@@ -27,6 +32,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
     auto* object = &self->unlockGroups;
     stringVector.field_90.address = addressOf(object);
     const s32 value_4 = object->field_4;
+    if (u32(value_4) > u32(value_474)) checkedIteratorFailed();                    // 50E450 / 50E45D
     exe::function_50A110(object, &stringVector.field_24, object, value_4, object, value_474);
     exe::TacticalLibrary_ReadVehicleClassRow(object, &stringVector.field_34, &stringVector.field_44, &stringVector.field_54, &stringVector.field_BC);
     at<s32>(&stringVector.field_74, 0) = 0;
@@ -153,9 +159,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
             exe::LuaObject_Destruct(&stringVector.field_FC);
             exe::LuaObject_Construct(&stringVector.field_94);
             auto* child_42 = stringVector.field_4.get();
-            if (!child_42 || u32(value3) >= u32(s32(stringVector.field_8.address - addressOf(child_42)) >> 3)) {
-                child_42 = stringVector.field_4.get();
-            }
+            checkIndex(child_42, u32(value3), u32(s32(stringVector.field_8.address - addressOf(child_42)) >> 3));   // 50E723
             s32 value6 = at<s32>(child_42, value3 * 8 + 4);
             if (value6 == 0) value6 = game::exe::var::data::emptyText;
             exe::LuaObject_Assign(&stringVector.field_94, exe::LuaObject_GetByIndex(&stringVector.field_CC, &stringVector.field_A8, exe::function_BF8417(value6)));
@@ -206,15 +210,13 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
         }
         if (!leave3) {
             auto* child_43 = stringVector.field_4.get();
-            if (!child_43 || u32(value3) >= u32(s32(stringVector.field_8.address - addressOf(child_43)) >> 3)) {
-                child_43 = stringVector.field_4.get();
-            }
+            checkIndex(child_43, u32(value3), u32(s32(stringVector.field_8.address - addressOf(child_43)) >> 3));   // 50E93D
             s32 value9 = at<s32>(child_43, value3 * 8 + 4);
             if (value9 == 0) value9 = game::exe::var::data::emptyText;
             const s32 result = exe::function_BF8417(value9);
             auto* child_44 = stringVector.field_4.get();
             auto* child_8 = stringVector.field_8.get();
-            if (child_44 > child_8) child_44 = stringVector.field_4.get();
+            if (child_44 > child_8) checkedIteratorFailed();                         // 50E96C / 50E981
             exe::STL_CheckedNativeStringVector_EraseRange(&stringVector, &stringVector.field_18, &stringVector, child_44, &stringVector, child_8);
             exe::STL_CheckedNativeStringVector_Append(&stringVector, exe::NativeString_FromInt(&stringVector.field_18, result));
             as<String>(&stringVector.field_18)->destroy();
@@ -232,6 +234,7 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
         stringVector.field_84.address = addressOf(&child_84->field_4);
     }
     else {
+        if (u32(value_80) > addressOf(child_84)) checkedIteratorFailed();            // 50EA9E
         exe::function_441F30(&stringVector.field_7C, &stringVector.field_24, &stringVector.field_7C, child_84, &stringVector.field_18);
     }
     at<s32>(&stringVector.field_18, 0) = 0;
@@ -257,9 +260,11 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
         if (!child_45) break;
         auto* child_82 = stringVector.field_8.get();
         if (u32(s32(addressOf(child_82) - addressOf(child_45)) >> 3) <= u32(value10)) break;
-        if (child_45 > child_82) child_82 = stringVector.field_8.get();
+        if (child_45 > child_82) checkedIteratorFailed();                            // 50EAE8
         at<s32>(&stringVector.field_24, 4) = addressOf(child_45);
         auto* object2 = as<Object_9>(advance(child_45, at<s32>(&stringVector.field_18, 0) * 8));
+        if (addressOf(object2) > addressOf(child_82) || addressOf(object2) < addressOf(child_45)) checkedIteratorFailed();   // 50EB0E
+        if (addressOf(object2) >= stringVector.field_8.address) checkedIteratorFailed();                                    // 50EB18
         s32 value_42 = object2->field_4;
         if (value_42 == 0) value_42 = game::exe::var::data::emptyText;
         const s32 result2 = exe::function_BF8417(value_42);
@@ -285,17 +290,17 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
                 }
                 if (stricmp2 == 0) {
                     child_383 = stringVector.field_38.get();
-                    if (!child_383 || value11 >= u32(stringVector.field_3C - s32(addressOf(child_383)) >> 2)) child_383 = stringVector.field_38.get();
+                    checkIndex(child_383, value11, u32(stringVector.field_3C - s32(addressOf(child_383)) >> 2));   // 50EBC9
                     value2 = (value2 & 0xFF00FFFFu) | exe::VehicleClassLua_IsHeavyCruiser(at<s32>(&stringVector.field_10, 0)) * 65536;
                     if (exe::VehicleClassLua_IsHeavyCruiser(child_383[s32(value11)]) == u8(value2 >> 16)) {
                         child_582 = stringVector.field_58.get();
-                        if (!child_582 || value11 >= u32(stringVector.field_5C - s32(addressOf(child_582)) >> 2)) child_582 = stringVector.field_58.get();
+                        checkIndex(child_582, value11, u32(stringVector.field_5C - s32(addressOf(child_582)) >> 2));   // 50EC10
                         if (arg2 == child_582[s32(value11)]) {
                             child_38 = stringVector.field_38.get();
-                            if (!child_38 || value11 >= u32(stringVector.field_3C - s32(addressOf(child_38)) >> 2)) child_38 = stringVector.field_38.get();
+                            checkIndex(child_38, value11, u32(stringVector.field_3C - s32(addressOf(child_38)) >> 2));   // 50EC3E
                             if (exe::TacticalLibrary_FindEntryById(tacticalLibraryScreen_20, child_38[s32(value11)]) != 0) {
                                 child_384 = stringVector.field_38.get();
-                                if (!child_384 || value11 >= u32(stringVector.field_3C - s32(addressOf(child_384)) >> 2)) child_384 = stringVector.field_38.get();
+                                checkIndex(child_384, value11, u32(stringVector.field_3C - s32(addressOf(child_384)) >> 2));   // 50EC6F
                                 value_802 = stringVector.field_80;
                                 child_842 = stringVector.field_84.get();
                                 p2 = child_384 + s32(value11);
@@ -304,15 +309,17 @@ void TacticalLibraryScreen_OpenEntryAsUnlocks(TacticalLibraryScreen* self, s32 a
                                     stringVector.field_84.address = addressOf(&child_842->field_4);
                                 }
                                 else {
+                                    if (u32(value_802) > addressOf(child_842)) checkedIteratorFailed();   // 50ECBA
                                     exe::function_441F30(&stringVector.field_7C, &stringVector.field_E0, &stringVector.field_7C, child_842, p2);
                                 }
                                 child_382 = stringVector.field_38.get();
-                                if (!child_382 || value11 >= u32(stringVector.field_3C - s32(addressOf(child_382)) >> 2)) child_382 = stringVector.field_38.get();
+                                checkIndex(child_382, value11, u32(stringVector.field_3C - s32(addressOf(child_382)) >> 2));   // 50ECF2
                                 child_382[s32(value11)] = -10;
                                 child_58 = stringVector.field_58.get();
-                                if (!child_58 || value11 >= u32(stringVector.field_5C - s32(addressOf(child_58)) >> 2)) child_58 = stringVector.field_58.get();
+                                checkIndex(child_58, value11, u32(stringVector.field_5C - s32(addressOf(child_58)) >> 2));   // 50ED17
                                 child_58[s32(value11)] = -10;
                                 sizedStoragePool_48 = stringVector.sizedStoragePool_48.get();
+                                checkIndex(sizedStoragePool_48, value11, u32(s32(stringVector.sizedStoragePool_4C.address - addressOf(sizedStoragePool_48)) >> 3));   // 50ED3C
                                 p3 = as<char>(advance(sizedStoragePool_48, s32(value11) * 8));
                                 if (at<s32>(&sizedStoragePool_48->config, s32(value11) * 8) != 5) {
                                     allocateBlock = exe::SizedStoragePool_AllocateBlock(exe::SizedStoragePool_GetSingleton(sizedStoragePool_48), 6, 1);

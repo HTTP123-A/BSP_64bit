@@ -1,5 +1,6 @@
 // xcamera_and_input69e860e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input69e860e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -30,6 +31,7 @@ s32 function_6A1CC0(s32 i, s32 arg2, s32 arg3) {
 
 // 6A2160
 Object_6* function_6A2160(Object_5* self, Object_6* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 result = exe::function_6A1CC0(arg5, self->field_8, arg3);
         exe::STL_DwordVectorRange_Destroy(result, self->field_8, self, object);
@@ -53,8 +55,8 @@ void InputSettings_SetBindingSlot(InputSettings* self, s32 arg1, Object_17* obje
         auto* n9C = exe::STL_InputDeviceMap_Index_N9C(&self->field_8, arg1);
         const s32 value = addressOf(advance(n9C, 12));
         auto* n28 = exe::STL_DescriptorVectorMap_Index_N28(value, object);
-        const s32 value_4 = n28->field_4;
-        const s32 value2 = arg3 * 20;
+        checked::checkIndex<20>(n28, arg3);
+        const u32 value2 = u32(arg3) * 20;
         Object_24* object2 = pointer<Object_24>(n28->field_4 + value2);
         object2->field_0 = inputSettings->scripts;
         object2->field_4 = inputSettings->field_4;
@@ -84,28 +86,30 @@ void InputSettings_SetBindingSlot(InputSettings* self, s32 arg1, Object_17* obje
         s32 value_0{};
         Object_28* n282{};
         Object_29* object4{};
-        s32 value_42{};
         s32 value_02{};
         s32 value5{};
         Object_30* object5{};
         s32 value6{};
         s32 stricmp{};
         Object_31* n283{};
-        s32 value_43{};
         Object_25* result4{};
         Object_32* n284{};
-        s32 value_44{};
         Object_33* object6{};
         Object_25* result5{};
         bool yes2{};
         Object_27* child_42{};
         u32 value7{};
+        checked::checkIteratorRange(addressOf(child_4), at<u32>(object3, 8));
         for (;;) {
             auto* child_8 = object3->field_8.get();
             local.field_4.address = addressOf(child_4);
+            checked::checkIteratorRange(at<u32>(object3, 4), addressOf(child_8));
+            checked::checkIterator(addressOf(object3) == addressOf(object3));
             if (child_4 == child_8) break;
             bool leave = false;
             do {
+                checked::checkIterator(addressOf(child_4) < at<u32>(object3, 8));
+                checked::checkIndexShift<3>(child_4, 0);
                 child_42 = child_4->field_4.get();
                 length2 = child_42->items_0[0].length;
                 value_0 = object->field_0;
@@ -124,7 +128,9 @@ void InputSettings_SetBindingSlot(InputSettings* self, s32 arg1, Object_17* obje
                         break;
                     }
                 }
-                if (!exe::NativeString_EqualsInsensitive(&child_4->field_4->field_8, object)) {
+                checked::checkIndexShift<3>(child_4, 1);
+                if (!exe::NativeString_EqualsInsensitive(as<decltype(child_42->field_8)>(advance(child_4->field_4, 8)), object)) {
+                    checked::checkIterator(addressOf(child_4) < at<u32>(object3, 8));
                     child_4 = advance(child_4, 16);
                     leave = true;
                     break;
@@ -133,6 +139,7 @@ void InputSettings_SetBindingSlot(InputSettings* self, s32 arg1, Object_17* obje
             } while (false);
             if (leave) continue;
             const bool yes3 = value5 == 0;
+            checked::checkIndexShift<3>(child_4, yes3);
             auto* string2 = as<String>(advance(child_4->field_4.get(), yes3 * 8));
             string.length = 0;
             string.characters.address = 0;
@@ -140,13 +147,13 @@ void InputSettings_SetBindingSlot(InputSettings* self, s32 arg1, Object_17* obje
             do {
                 if (!exe::InputSettings_SuppressAlternateBinding(inputSettings)) {
                     n283 = as<Object_31>(exe::STL_DescriptorVectorMap_Index_N28(value, &string));
-                    value_43 = n283->field_4;
+                    checked::checkIndex<20>(n283, arg3);
                     object4 = pointer<Object_29>(n283->field_4 + value2);
                     value_02 = object4->field_0;
                     if ((value_02 != 1 || object4->field_C < 8u) && (value_02 != 2 || object4->field_C < 60u)) break;
                     local3.field_1C = 0;
                     n284 = as<Object_32>(exe::STL_DescriptorVectorMap_Index_N28(value, &string));
-                    value_44 = n284->field_4;
+                    checked::checkIndex<20>(n284, arg3);
                     object5 = pointer<Object_30>(n284->field_4 + value2);
                     value6 = at<s32>(&local3, 28);
                     object5->field_0 = -1;
@@ -161,7 +168,7 @@ void InputSettings_SetBindingSlot(InputSettings* self, s32 arg1, Object_17* obje
                 }
                 else {
                     n282 = as<Object_28>(exe::STL_DescriptorVectorMap_Index_N28(value, &string));
-                    value_42 = n282->field_4;
+                    checked::checkIndex<20>(n282, arg3);
                     object6 = pointer<Object_33>(n282->field_4 + value2);
                     object6->field_0 = inputSettings->scripts;
                     object6->field_4 = inputSettings->field_4;
@@ -181,12 +188,14 @@ void InputSettings_SetBindingSlot(InputSettings* self, s32 arg1, Object_17* obje
             } while (false);
             auto* characters = string.characters.get();
             if (!characters) {
+                checked::checkIterator(addressOf(child_4) < at<u32>(object3, 8));
                 child_4 = advance(child_4, 16);
             }
             else {
                 SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(string.length + 1);
                 auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
                 exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
+                checked::checkIterator(addressOf(child_4) < at<u32>(object3, 8));
                 child_4 = advance(child_4, 16);
             }
         }
@@ -206,14 +215,15 @@ bool InputSettings_DeviceHasBindingKind2(InputSettings* self, s32 arg1) {
     Object_36 local{};
     local.field_4.address = addressOf(child_0);
     local.field_0.address = addressOf(object);
-    Object_40* child_18{};
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == child_4) return false;
         s32 value = 0;
         s32 value2 = 0;
         do {
-            child_18 = child_0->field_18.get();
+            checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
+            checked::checkIndex<20>(advance(child_0, 20), value);
             if (at<s32>(child_0->field_18, value2) == 2) return true;
             value2 += 20;
             ++value;
@@ -228,13 +238,18 @@ bool InputSettings_UseAlternateAxisSlots(InputSettings* self, s32 arg1, Object_4
     auto* n9C = as<Object_42>(exe::STL_InputDeviceMap_Index_N9C(&self->field_8, arg1));
     auto* child_4 = n9C->field_5C.field_4.get();
     auto* object2 = &n9C->field_5C;
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object2, 8));
     for (;;) {
         auto* child_8 = object2->field_8.get();
+        checked::checkIteratorRange(at<u32>(object2, 4), addressOf(child_8));
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_4 == child_8) return false;
+        checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
+        checked::checkIndexShift<3>(child_4, 1);
         auto* child_42 = child_4->field_4.get();
-        const s32 value_0 = child_42->field_8.field_0;
+        auto* object3 = as<decltype(child_42->field_8)>(advance(child_42, 8));
+        const s32 value_0 = object3->field_0;
         const s32 value_02 = object->field_0;
-        auto* object3 = &child_42->field_8;
         if (value_02 == value_0) {
             s32 stricmp{};
             if (value_02 == 0) {
@@ -247,13 +262,16 @@ bool InputSettings_UseAlternateAxisSlots(InputSettings* self, s32 arg1, Object_4
                 stricmp = exe::stricmp(object->field_4, object3->field_4);
             }
             if (stricmp == 0) {
+                checked::checkIndexShift<3>(child_4, 1);
                 auto* child_43 = child_4->field_4.get();
-                auto* object4 = &child_43->field_8;
+                auto* object4 = as<decltype(child_43->field_8)>(advance(child_43, 8));
+                checked::checkIndexShift<3>(child_4, 0);
                 auto* child_44 = child_4->field_4.get();
                 auto* n28 = exe::STL_WordVectorMap_Index_N28(n9C, object4);
                 if (exe::InputCodeVector_EqualsOrdered(exe::STL_WordVectorMap_Index_N28(n9C, child_44), n28)) return true;
             }
         }
+        checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
         child_4 = advance(child_4, 16);
     }
 }
@@ -270,7 +288,13 @@ void InputSettings_CopyPrimaryToShadow(InputSettings* self) {
     u32 local4[2]{};
     for (;;) {
         auto* child_4 = self->field_8.field_4.get();
+        checked::checkIteratorOwner(addressOf(child_0), addressOf(&self->field_8));
         if (child_02 == child_4) return;
+        checked::checkIterator(child_0 != nullptr);
+        if (addressOf(child_02) == at<u32>(child_0, 4)) {
+            checked::checkIterator(false);
+            checked::checkIterator(addressOf(child_02) != at<u32>(child_0, 4));
+        }
         const s32 n9C = addressOf(exe::STL_InputDeviceMap_Index_N9C(&self->field_6C, &child_02->field_C));
         auto* object = &child_02->field_20;
         Object_49* object2 = pointer<Object_49>(n9C + 12);
@@ -311,7 +335,13 @@ void InputSettings_CopyShadowToPrimary(InputSettings* self) {
     u32 local4[2]{};
     for (;;) {
         auto* child_4 = self->field_8.field_4.get();
+        checked::checkIteratorOwner(addressOf(child_0), addressOf(&self->field_8));
         if (child_02 == child_4) return;
+        checked::checkIterator(child_0 != nullptr);
+        if (addressOf(child_02) == at<u32>(child_0, 4)) {
+            checked::checkIterator(false);
+            checked::checkIterator(addressOf(child_02) != at<u32>(child_0, 4));
+        }
         const s32 n9C = addressOf(exe::STL_InputDeviceMap_Index_N9C(&self->field_6C, &child_02->field_C));
         Object_49* object = pointer<Object_49>(n9C + 12);
         auto* object2 = &child_02->field_20;

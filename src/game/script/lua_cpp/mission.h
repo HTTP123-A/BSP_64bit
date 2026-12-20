@@ -196,8 +196,10 @@ inline void __fastcall setPartyRace(Unit* self, Edx, int32_t side, int32_t natio
     setInteger(&table, "Party", self->side);
 }
 inline void __fastcall onKilledPlayerUnit(Unit* self, Edx) {
-    const uint32_t matrix = worldMatrix(self);
-    if (matrix != 0 && matrix == controlledObject()) controlledObjectIsGone();
+    if (worldMatrix(self) != 0) {                                            // 779AFA, 779B0D: asked twice, the controlled object is read in between
+        const uint32_t controlled = controlledObject();
+        if (worldMatrix(self) == controlled) controlledObjectIsGone();
+    }
     game()->controlsUnit = 0;
     for (uint32_t side = 0; side < 3; ++side) if (self->detectedBy[side].now() > 0) reconChanged(side);
     releaseScriptTable(self);
@@ -261,8 +263,13 @@ inline void __fastcall destroyGroup(MissionGroup* self, Edx) {
 inline void __fastcall fillGroups(MissionGroup* first, uint32_t count, const MissionGroup* from, uint32_t, uint32_t, uint32_t) {
     for (; count > 0; --count, ++first) if (first != nullptr) copyGroup(first, from);
 }
+// 5806A0. The exe's checked iterators (_invalid_parameter_noinfo, 00BF6713 at 5806D5 / 58070C): a group number outside the groups, or a mission number outside
+// that group's missions, stops the game before the element is used. gate1095 19.12: without them the C++ went on where the exe stops (58C010 / 592640 diff).
 inline Mission* __cdecl selectedMission() {
+    const auto* const groups = ptr<const Vector<MissionGroup>>(addressOf(&mainMenu()->missions->groups) - 4);   // the vector at +14 of the menu, first at +18
+    if (selectedGroupNumber() >= groups->size()) cdecl_<void, ::game::exe::fn::crt::invalidParameter>();
     const MissionGroup* const group = ptr<const MissionGroup>(mainMenu()->missions->groups) + selectedGroupNumber();
+    if (selectedMissionNumber() >= group->missions.size()) cdecl_<void, ::game::exe::fn::crt::invalidParameter>();
     return group->missions.first + selectedMissionNumber();
 }
 struct MissionTreeScreen { uint8_t unknown00[0x14]; Vector<MissionGroup> groups; Vector<Mission> missions; };

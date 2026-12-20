@@ -1,5 +1,6 @@
 // xmission947900e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission947900e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -41,7 +42,8 @@ void SpawnRequest_RunCompletion(SpawnRequest* self) {
             for (;;) {
                 auto* child_4 = self->field_CC.field_4.get();
                 if (!child_4 || value >= u32(s32(self->field_CC.field_8.address - addressOf(child_4)) >> 2)) break;
-                exe::variant_construct_entity(&missionLua, self->field_CC.field_4.get()[s32(value)]);
+                checked::checkIndex<4>(&self->field_CC, value);
+                exe::variant_construct_entity(&missionLua, *advance(self->field_CC.field_4, s32(value << 2)));
                 exe::LuaVariantVector_PushBack(allocate2, &missionLua);
                 exe::variant_destruct(&missionLua);
                 ++value;
@@ -86,7 +88,9 @@ SessionMessage66* spawn_message_construct(SessionMessage66* self, s32 arg1, Obje
             exe::STL_CheckedDwordVector_Resize(object6, value2, 0);
             for (u32 i = 0u; i < exe::function_415450(object3); ++i) {
                 const s32 value3 = i * 4;
-                s32* p = pointer<s32>(object3->field_4 + value3);
+                checked::checkIndex<4>(object3, i);
+                s32* p = pointer<s32>(u32(object3->field_4) + (i << 2));
+                checked::checkIndex<4>(object6, i);
                 at<s32>(object6->field_4, value3) = *p;
             }
         }
@@ -98,8 +102,10 @@ SessionMessage66* spawn_message_construct(SessionMessage66* self, s32 arg1, Obje
             exe::STL_CheckedDwordVector_Resize(&self->field_24, value4, 0);
             for (u32 j = 0u; j < exe::function_9413B0(object); ++j) {
                 auto* object7 = &self->field_24;
-                Ref<VehicleClass>* p2 = pointer<Ref<VehicleClass>>(object->field_4 + s32(j * 4));
-                s32* p3 = pointer<s32>(object7->field_4 + s32(j * 4));
+                checked::checkIndex<4>(object, j);
+                Ref<VehicleClass>* p2 = pointer<Ref<VehicleClass>>(u32(object->field_4) + (j << 2));
+                checked::checkIndex<4>(object7, j);
+                s32* p3 = pointer<s32>(u32(object7->field_4) + (j << 2));
                 *p3 = exe::VehicleClass_GetRegistryId(*p2);
             }
         }
@@ -110,8 +116,10 @@ SessionMessage66* spawn_message_construct(SessionMessage66* self, s32 arg1, Obje
         const s32 value5 = value_44 != 0 ? object4->field_8 - value_44 >> 2 : 0;
         exe::STL_CheckedDwordVector_Resize(&self->field_44, value5, 0);
         for (u32 k = 0u; k < exe::function_415450(object4); ++k) {
-            s32* p4 = pointer<s32>(object4->field_4 + s32(k * 4));
-            self->field_48.get()[k] = *p4;
+            checked::checkIndex<4>(object4, k);
+            s32* p4 = pointer<s32>(u32(object4->field_4) + (k << 2));
+            checked::checkIndex<4>(&self->field_44, k);
+            *advance(self->field_48, s32(k << 2)) = *p4;
         }
     }
     return self;
@@ -124,8 +132,8 @@ void SpawnRequest_CreateMembers(SpawnRequest* self, s32 arg1) {
     struct { Object_21 part; u8 rest[8]; } local_{};
     Object_21& local = local_.part;
     for (s32 i = 0; u32(i) < exe::function_941350(self); ++i) {
-        const s32 value_90 = self->field_90;
-        Vec3* p = pointer<Vec3>(self->field_90 + i * 12);
+        checked::checkIndex<12>(advance(self, 140), i);
+        Vec3* p = pointer<Vec3>(u32(self->field_90) + u32(i) * 12);
         const float x = p->x;
         const float y = p->y;
         const float z = p->z;
@@ -146,7 +154,8 @@ void SpawnRequest_CreateMembers(SpawnRequest* self, s32 arg1) {
         local.field_40 = z;
         local.field_44 = 1.0f;
         exe::Matrix_Multiply4x4(&local.field_8, &local.field_50, arg1);
-        Object_23* object = pointer<Object_23>(self->classes + i * 16);
+        checked::checkIndexShift<4>(self, i);
+        Object_23* object = pointer<Object_23>(u32(self->classes) + (u32(i) << 4));
         auto* child_0 = object->field_0.get();
         local.sceneUnit_4.address = object->sceneUnit_C.address;
         PlaneSquadronTickableEntity* construct{};
@@ -216,7 +225,10 @@ void SpawnRequest_CreateMembers(SpawnRequest* self, s32 arg1) {
             construct2 = exe::ScenePropertyBagRef_Construct(allocate2, local.sceneUnit_4);
         }
         construct->field_C0 = construct2;
-        if (callVirtual<bool>(child_0, 6, {6}) && i > 0) exe::Entity_RequestJoinFormation(construct, *self->field_CC.field_4.get());
+        if (callVirtual<bool>(child_0, 6, {6}) && i > 0) {
+            checked::checkIndex<4>(&self->field_CC, 0);
+            exe::Entity_RequestJoinFormation(construct, *self->field_CC.field_4.get());
+        }
         auto* child_4 = self->field_CC.field_4.get();
         auto* object2 = &self->field_CC;
         const u32 value3 = child_4 ? u32(s32(object2->field_8.address - addressOf(child_4)) >> 2) : 0u;
@@ -227,6 +239,7 @@ void SpawnRequest_CreateMembers(SpawnRequest* self, s32 arg1) {
         }
         else {
             auto* child_82 = object2->field_8.get();
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_82));
             exe::function_647A10(object2, &local.field_48, object2, child_82, &local);
         }
     }
@@ -250,7 +263,9 @@ Object_30* function_9487D0(Object_30* self, Object_31* object) {
     self->field_8 = result;
     self->field_C = s32(addressOf(bad_alloc_std)) * 16 + result;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const u32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::record_uninit_copy(value_42, value_8, self->field_4, self, value, value);
     return self;

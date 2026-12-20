@@ -1,5 +1,6 @@
 // xmenu5a6ad0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5a6ad0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -339,7 +340,9 @@ HudMap* HudMap_CreateUnitMarkerModel(HudMap* self, Unit* unit2, Node* node, u32 
     const u32 node_8 = self->field_E8.node_8.address;
     auto* object7 = &self->field_E8;
     at<s32>(&string, 8) = node_8;
+    checked::checkIteratorRange(object7->field_4, node_8);
     const u32 value_4 = object7->field_4;
+    checked::checkIteratorRange(value_4, object7->node_8.address);
     const u32 value6 = at<s32>(&string, 8);
     if (value_4 != value6) {
         const s32 value7 = s32(object7->node_8.address) - s32(value6) >> 2;
@@ -353,6 +356,7 @@ HudMap* HudMap_CreateUnitMarkerModel(HudMap* self, Unit* unit2, Node* node, u32 
     for (;;) {
         const u32 value_42 = object7->field_4;
         if (value_42 == 0u || value9 >= u32(s32(object7->node_8.address) - s32(value_42) >> 2)) break;
+        checked::checkIndex<4>(object7, value9);
         at<s32>(pointer<u8>(object7->field_4), s32(value9) * 4) = 0;
         ++value9;
     }
@@ -409,7 +413,7 @@ void HudMapArrowWidget_SetWaypointPath(u32 value, Object_25* object, Vec3* to, O
     s32 value5 = i * 12;
     Vec3 place3{};
     for (; i < exe::function_59CAC0(object2); ++i) {
-        auto* child_4 = object2->field_4.get();
+        checked::checkIndex<12>(object2, i);
         auto* child_42 = object2->field_4.get();
         auto* p = as<Vec3>(advance(child_42, value5));
         place3.x = at<float>(child_42, value5);
@@ -441,6 +445,7 @@ void HudMapArrowWidget_SetWaypointPath(u32 value, Object_25* object, Vec3* to, O
                 value8 = (msvc.field_8 - value_4) / 12;
                 if (u32(value6) < value8) break;
             }
+            checked::checkIterator(false);
             value_4 = msvc.field_4;
         } while (false);
         do {
@@ -449,6 +454,7 @@ void HudMapArrowWidget_SetWaypointPath(u32 value, Object_25* object, Vec3* to, O
                 value9 = (msvc.field_8 - value_4) / 12;
                 if (u32(value6 + 1) < value9) break;
             }
+            checked::checkIterator(false);
             value_4 = msvc.field_4;
         } while (false);
         Vec3* p3 = pointer<Vec3>(value7 + value_4 + 12);
@@ -522,6 +528,7 @@ Object_33* function_5A7AF0(Node* self, Object_30* object) {
         self = result->node_0.get();
         value_4 = result->field_4;
     }
+    checked::checkIteratorNode(addressOf(self), value_4);
     return pointer<Object_33>(value_4 + 16);
 }
 
@@ -546,6 +553,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
             for (;;) {
                 auto* child_4 = self->field_C8.field_4.get();
                 if (!child_4 || value2 >= u32(s32(self->field_C8.field_8.address - addressOf(child_4)) >> 2)) break;
+                checked::checkIndex<4>(&self->field_C8, value2);
                 auto* child_42 = self->field_C8.field_4.get();
                 Object_42* child_0 = pointer<Object_42>(child_42->items_0[s32(value2)]);
                 auto* p2 = as<s32>(advance(child_42, s32(value2) * 4));
@@ -556,7 +564,9 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                 ++value2;
             }
             auto* child_8 = self->field_C8.field_8.get();
+            checked::checkIteratorRange(self->field_C8.field_4.address, addressOf(child_8));
             auto* child_43 = self->field_C8.field_4.get();
+            checked::checkIteratorRange(addressOf(child_43), self->field_C8.field_8.address);
             if (child_43 != child_8) {
                 const s32 value3 = s32(self->field_C8.field_8.address - addressOf(child_8)) >> 2;
                 const s32 value4 = value3 * 4;
@@ -570,6 +580,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
             for (;;) {
                 auto* child_44 = self->field_88.field_4.get();
                 if (!child_44 || value5 >= u32(s32(self->field_88.field_8.address - addressOf(child_44)) >> 2)) break;
+                checked::checkIndex<4>(&self->field_88, value5);
                 auto* p3 = as<Ref<Object_43>>(advance(self->field_88.field_4.get(), s32(value5) * 4));
                 auto* p32 = (*p3).get();
                 if (p32) {
@@ -579,7 +590,9 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                 ++value5;
             }
             auto* child_82 = self->field_88.field_8.get();
+            checked::checkIteratorRange(self->field_88.field_4.address, addressOf(child_82));
             auto* child_45 = self->field_88.field_4.get();
+            checked::checkIteratorRange(addressOf(child_45), self->field_88.field_8.address);
             if (child_45 != child_82) {
                 const s32 value6 = s32(self->field_88.field_8.address - addressOf(child_82)) >> 2;
                 const s32 value7 = value6 * 4;
@@ -607,20 +620,28 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                 auto* child_47 = object3->field_4.get();
                 local.guiIcon_0.address = addressOf(guiIcon);
                 if (!child_47 || addressOf(guiIcon) >= u32(object3->field_8 - s32(addressOf(child_47)) >> 2)) break;
+                checked::checkIndex<4>(object3, addressOf(guiIcon));
                 if (!exe::PowerUp_AppliesToUnit(object3->field_4.get()[s32(addressOf(guiIcon))], self->field_4)) {
                     self = local.hudMapIcon_4.get();
                     guiIcon = advance(local.guiIcon_0.get(), 1);
                 }
                 else {
                     auto* child_48 = local3.field_4.get();
+                    checked::checkIteratorRange(addressOf(child_48), local3.field_8.address);
                     bool leave = false;
                     for (;;) {
                         child_84 = local3.field_8.get();
+                        checked::checkIteratorRange(local3.field_4.address, addressOf(child_84));
+                        checked::checkIteratorOwner(addressOf(&local3), addressOf(&local3));
                         if (child_48 == child_84) {
                             leave = true;
                             break;
                         }
+                        checked::checkIterator(addressOf(&local3) != 0);
+                        checked::checkIterator(addressOf(child_48) < at<u32>(&local3, 8));
+                        checked::checkIndex<4>(object3, local.guiIcon_0.address);
                         if (child_48->powerUp_0.get() == object3->field_4.get()[s32(local.guiIcon_0.address)].get()) break;
+                        checked::checkIterator(addressOf(child_48) < at<u32>(&local3, 8));
                         child_48 = advance(child_48, 4);
                     }
                     if (!leave) {
@@ -628,6 +649,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                         guiIcon = advance(local.guiIcon_0.get(), 1);
                     }
                     else {
+                        checked::checkIndex<4>(object3, local.guiIcon_0.address);
                         auto* child_49 = local3.field_4.get();
                         auto* child_85 = local3.field_8.get();
                         auto* p4 = object3->field_4.get() + s32(local.guiIcon_0.address);
@@ -639,6 +661,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                             guiIcon = advance(guiIcon_0, 1);
                         }
                         else {
+                            checked::checkIteratorRange(addressOf(child_49), addressOf(child_85));
                             exe::function_5A6580(&local3, &local.field_8, &local3, child_85, p4);
                             self = local.hudMapIcon_4.get();
                             guiIcon = advance(local.guiIcon_0.get(), 1);
@@ -652,21 +675,30 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
             for (;;) {
                 auto* child_154 = self->field_154.get();
                 if (!child_154 || addressOf(guiIcon_02) >= u32(self->field_158 - s32(addressOf(child_154)) >> 2)) break;
+                checked::checkIndex<4>(&self->field_180, addressOf(guiIcon_02));
                 if (self->field_184.get()[s32(addressOf(guiIcon_02))] - g_F876A4 > 0.0f) {
+                    checked::checkIndex<4>(&self->field_150, local.guiIcon_0.address);
                     if (!exe::PowerUp_AppliesToUnit(self->field_154.get()[s32(local.guiIcon_0.address)], self->field_4)) {
                         local.guiIcon_0.address = addressOf(advance(local.guiIcon_0.get(), 1));
                         guiIcon_02 = local.guiIcon_0.get();
                     }
                     else {
                         auto* child_410 = local3.field_4.get();
+                        checked::checkIteratorRange(addressOf(child_410), local3.field_8.address);
                         bool leave2 = false;
                         for (;;) {
                             child_86 = local3.field_8.get();
+                            checked::checkIteratorRange(local3.field_4.address, addressOf(child_86));
+                            checked::checkIteratorOwner(addressOf(&local3), addressOf(&local3));
                             if (child_410 == child_86) {
                                 leave2 = true;
                                 break;
                             }
+                            checked::checkIterator(addressOf(&local3) != 0);
+                            checked::checkIterator(addressOf(child_410) < at<u32>(&local3, 8));
+                            checked::checkIndex<4>(&self->field_150, local.guiIcon_0.address);
                             if (child_410->powerUp_0.get() == self->field_154.get()[s32(local.guiIcon_0.address)].get()) break;
+                            checked::checkIterator(addressOf(child_410) < at<u32>(&local3, 8));
                             child_410 = advance(child_410, 4);
                         }
                         if (!leave2) {
@@ -674,6 +706,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                             guiIcon_02 = local.guiIcon_0.get();
                         }
                         else {
+                            checked::checkIndex<4>(&self->field_150, local.guiIcon_0.address);
                             auto* child_411 = local3.field_4.get();
                             auto* child_87 = local3.field_8.get();
                             auto* p5 = self->field_154.get() + s32(local.guiIcon_0.address);
@@ -685,6 +718,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                                 local3.field_8.address = addressOf(&child_87->field_4);
                             }
                             else {
+                                checked::checkIteratorRange(addressOf(child_411), addressOf(child_87));
                                 exe::function_5A6580(&local3, &local.field_8, &local3, child_87, p5);
                                 local.guiIcon_0.address = addressOf(advance(local.guiIcon_0.get(), 1));
                                 guiIcon_02 = local.guiIcon_0.get();
@@ -706,6 +740,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
             exe::free(child_46);
             return value8;
         }
+        checked::checkIteratorRange(addressOf(child_46), addressOf(child_83));
         local.field_8.address = addressOf(&local3);
         Object_35* object4{};
         HudMapIcon* hudMapIcon_4{};
@@ -724,6 +759,8 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
         Object_41* child_810{};
         for (;;) {
             auto* child_811 = local3.field_8.get();
+            checked::checkIteratorRange(local3.field_4.address, addressOf(child_811));
+            checked::checkIteratorOwner(local.field_8.address, addressOf(&local3));
             if (child_46 == child_811) break;
             do {
                 cloneSubtree = exe::GuiWidget_CloneSubtree(guiWidget, 0);
@@ -735,7 +772,10 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                         world = g_E188A8.get();
                         recon_54 = pointer<Recon>(at<s32>(pointer<u8>(at<s32>(world, world->field_18EC * 4 + 6348)), 40));
                     }
+                    checked::checkIterator(local.field_8.address != 0);
+                    checked::checkIterator(addressOf(child_46) < at<u32>(pointer<u8>(local.field_8.address), 8));
                     kind = child_46->powerUp_0->kind.get();
+                    checked::checkIterator(addressOf(child_46) < at<u32>(pointer<u8>(local.field_8.address), 8));
                     value10 = s32(addressOf(recon_54)) * 56;
                     exe::GuiIcon_AddState(cloneSubtree, at<s32>(child_46->powerUp_0->kind, value10 + 48), &kind->items_34[value10]);
                     callVirtual(cloneSubtree, 34 /* SelectState */, {1, 0, 1.0f});
@@ -751,6 +791,7 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                             break;
                         }
                         child_89 = object4->field_8.get();
+                        checked::checkIteratorRange(addressOf(child_412), addressOf(child_89));
                         p6 = local2;
                     }
                     else {
@@ -764,11 +805,14 @@ s32 HudMapIcon_RefreshPowerUpIcons(HudMapIcon* self, GuiWidget* guiWidget, s32 a
                             break;
                         }
                         child_89 = object4->field_8.get();
+                        checked::checkIteratorRange(addressOf(child_413), addressOf(child_89));
                         p6 = &local.field_10;
                     }
                     exe::function_43DB60(object4, p6, object4, child_89, &local);
                 }
             } while (false);
+            checked::checkIterator(local.field_8.address != 0);
+            checked::checkIterator(addressOf(child_46) < at<u32>(pointer<u8>(local.field_8.address), 8));
             child_46 = advance(child_46, 4);
         }
         auto* child_414 = local3.field_4.get();
@@ -834,6 +878,7 @@ void HudMap_BuildCaptureRadiusModel(HudMap* self, float x1, Object_52* object, f
     for (;;) {
         auto* child_42 = object2->field_4.get();
         if (child_42 && self->field_4C4 < u32(s32(object2->field_8.address - addressOf(child_42)) >> 2)) break;
+        checked::checkIndex<4>(object2, 0);
         const u32 result = callVirtual<u32>((*(*object2->field_4.get()).get()).get(), 4, {6, 0});
         const u32 allocate2 = addressOf(allocate(28u));
         at<s32>(pointer<char>(allocate2), 0) = result;
@@ -847,10 +892,12 @@ void HudMap_BuildCaptureRadiusModel(HudMap* self, float x1, Object_52* object, f
         }
         else {
             auto* child_82 = object2->field_8.get();
+            checked::checkIteratorRange(addressOf(child_43), addressOf(child_82));
             exe::function_5A6650(object2, &string, object2, child_82, advance(&string, 8));
         }
     }
     const u32 value_4C4 = self->field_4C4;
+    checked::checkIndex<4>(object2, value_4C4);
     auto* object3 = as<Object_55>(object2->field_4.get()[s32(value_4C4)].get());
     const float x_4 = object->field_4;
     const u32 value2 = addressOf(advance(object3, 4));
@@ -986,9 +1033,10 @@ s32 HudMapIcon_RefreshCarriedUnitIcons(HudMapIcon* self, GuiWidget* guiWidget) {
                 local.guiIcon_0.address = addressOf(exe::Unit_GetHudIconIndex(0, exe::VehicleClass_GetOrCreate(child_03->vehicleClass_8, 1, child_04)));
                 exe::function_5A18E0(&local.field_10, &local.field_8, &local);
                 child_147 = local.field_14.get();
+                checked::checkIteratorOwner(local.field_8.address, addressOf(&local.field_10));
                 if (local.field_C.get() == child_147) exe::function_5A59C0(&local.field_10, &local.field_34, &local);
                 child_20 = local.field_20.get();
-                if (child_03 == child_20) child_20 = local.field_20.get();
+                checked::checkIterator(child_03 != child_20);
             }
             auto* child_0 = child_20->field_0.get();
             child_20->field_0.address = addressOf(child_20);
@@ -1008,7 +1056,7 @@ s32 HudMapIcon_RefreshCarriedUnitIcons(HudMapIcon* self, GuiWidget* guiWidget) {
             exe::free(child_203);
             child_2C = local.field_2C.get();
             local.field_20.address = 0;
-            if (child_04 == child_2C) child_2C = local.field_2C.get();
+            checked::checkIterator(child_04 != child_2C);
         }
         if (guiWidget) {
             auto* child_05 = local.field_14->field_0.get();
@@ -1016,11 +1064,13 @@ s32 HudMapIcon_RefreshCarriedUnitIcons(HudMapIcon* self, GuiWidget* guiWidget) {
             local.field_8.address = addressOf(&local.field_10);
             for (;;) {
                 auto* child_148 = local.field_14.get();
+                checked::checkIteratorOwner(local.field_8.address, addressOf(&local.field_10));
                 if (child_05 == child_148) break;
                 auto* cloneSubtree = exe::GuiWidget_CloneSubtree(guiWidget, 0);
                 local.guiIcon_0.address = addressOf(cloneSubtree);
                 if (cloneSubtree) {
                     callVirtual(cloneSubtree, 13 /* SetVisible */, {0});
+                    checked::checkIteratorNode(local.field_8.address, addressOf(child_05));
                     callVirtual(cloneSubtree, 34 /* SelectState */, {child_05->field_C, 0, 1.0f});
                     exe::function_43DCA0(&local.hudMapIcon_4->field_B8, &local);
                 }
@@ -1064,6 +1114,7 @@ void HudMapScreen_UpdateMarkerModels(s32 value, float x1, s32 arg2) {
     Objective* objective{};
     if (u8(value_5) != 0 && child_60->field_64 != 0) {
         const s32 value_60 = child_60->field_60;
+        checked::checkIndex<4>(advance(child_60, 80), value_60);
         objective = child_60->field_54.get()[value_60].get();
     }
     else {
@@ -1101,7 +1152,9 @@ void HudMapScreen_UpdateMarkerModels(s32 value, float x1, s32 arg2) {
         auto* world2 = g_E188A8.get();
         const s32 result2 = exe::function_8DA180(world2->szurkeNyil_21A4[world2->field_18EC]);
         auto* child_4 = pointer<Object_71>(result2)->field_4.get();
+        checked::checkIterator(result == result2);
         if (child_0 == child_4) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(pointer<Object_71>(result), 4));
         auto* objective_8 = child_0->objective_8.get();
         local2.objective_10.address = addressOf(objective_8);
         if (exe::Objective_IsShownInHud(objective_8) && exe::Objective_IsActive(objective_8)) {
@@ -1111,7 +1164,9 @@ void HudMapScreen_UpdateMarkerModels(s32 value, float x1, s32 arg2) {
             local2.field_24 = value_0;
             for (;;) {
                 local2.field_18 = floatOf(object->field_4);
+                checked::checkIteratorOwner(addressOf(object), addressOf(object));
                 if (value_0 == s32(bitsOf(local2.field_18))) break;
+                checked::checkIteratorNode(addressOf(object), value_0);
                 value_8 = pointer<Object_75>(value_0)->field_8;
                 local2.field_0 = value_8;
                 if (exe::ObjectiveEntry_IsRevealedToLocalSide_Provisional(value_8)) {
@@ -1171,12 +1226,14 @@ void HudMapScreen_UpdateMarkerModels(s32 value, float x1, s32 arg2) {
                 }
                 value_24 = local2.field_24;
                 object = &objective_8->field_20;
+                checked::checkIterator(value_24 != object->field_4);
                 value_0 = pointer<Object_75>(value_24)->field_0;
                 local2.field_24 = value_0;
             }
             result = bitsOf(local);
             child_0 = local3.field_4.get();
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(pointer<Object_71>(result), 4));
         child_0 = child_0->field_0.get();
         local3.field_4.address = addressOf(child_0);
     }
@@ -1207,6 +1264,7 @@ void HudMapScreen_UpdateMarkerModels(s32 value, float x1, s32 arg2) {
         auto* child_580 = pointer<HudMapScreen>(value)->field_580.get();
         local2.objective_10.address = addressOf(objective2);
         if (!child_580 || addressOf(objective2) >= u32(pointer<HudMapScreen>(value)->field_584 - s32(addressOf(child_580)) >> 2)) return;
+        checked::checkIndex<4>(pointer<u8>(value + 1404), addressOf(objective2));
         auto* object2 = pointer<HudMapScreen>(value)->field_580.get()[s32(addressOf(objective2))].get();
         const s32 value_2C = object2->field_2C;
         const float x2 = u8(value_2C) == 0 ? 0.4f : 1.0f;

@@ -1,5 +1,6 @@
 // xscript839640_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript839640_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -57,19 +58,29 @@ s32 Shipyard_CountAvailableOfClass(Shipyard* self, s32 arg1) {
     auto* object = &self->field_770;
     auto* child_4 = object->field_4.get();
     s32 value = 0;
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         if (child_4->field_4->field_70 == arg1) value += child_4->field_8;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 32);
     }
     auto* child_42 = self->field_790.field_4.get();
     auto* object2 = &self->field_790;
+    checked::checkIteratorRange(addressOf(child_42), object2->field_8.address);
     for (;;) {
         auto* child_82 = object2->field_8.get();
+        checked::checkIteratorRange(object2->field_4.address, addressOf(child_82));
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_42 == child_82) return value;
+        checked::checkIterator(addressOf(child_42) < object2->field_8.address);
         auto* child_83 = child_42->field_8.get();
         if (child_83 && child_83->field_70 == arg1 && child_42->field_4 == 1) ++value;
+        checked::checkIterator(addressOf(child_42) < object2->field_8.address);
         child_42 = advance(child_42, 76);
     }
 }

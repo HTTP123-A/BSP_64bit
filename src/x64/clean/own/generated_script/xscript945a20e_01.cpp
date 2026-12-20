@@ -1,5 +1,6 @@
 // xscript945a20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript945a20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -29,6 +30,7 @@ s32 SpawnManager_LuaRemoveByID(SpawnManager* self, LuaBinding* luaBinding) {
     auto* child_0 = self->field_4->field_0.get();
     while (child_0 != self->field_4.get()) {
         auto* child_02 = child_0->field_0.get();
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
         auto* child_8 = child_0->field_8.get();
         const s32 value_0 = child_8->field_B8.field_0;
         const s32 length2 = string.length;
@@ -45,15 +47,15 @@ s32 SpawnManager_LuaRemoveByID(SpawnManager* self, LuaBinding* luaBinding) {
                 stricmp = exe::stricmp(object->field_4, string.characters);
             }
             if (stricmp == 0) {
+                checked::checkIterator(child_0 != self->field_4.get());
                 exe::function_9442A0(child_0->field_8);
-                if (child_0 != self->field_4.get() || child_0 != self->field_4.get()) {
-                    (*child_0->field_4.get()).address = child_0->field_0.address;
-                    child_0->field_0->field_4.address = child_0->field_4.address;
-                    exe::free(child_0);
-                    --self->field_8;
-                    child_0 = child_02;
-                    continue;
-                }
+                checked::checkIterator(child_0 != self->field_4.get());
+                (*child_0->field_4.get()).address = child_0->field_0.address;
+                child_0->field_0->field_4.address = child_0->field_4.address;
+                exe::free(child_0);
+                --self->field_8;
+                child_0 = child_02;
+                continue;
             }
         }
         child_0 = child_02;
@@ -154,8 +156,11 @@ s32 SpawnManager_LuaSpawnNew(SpawnManager* self, s32 extra, LuaBinding* luaBindi
         exe::function_949610(&local2, exe::SpawnMember_Construct(&local2.field_6C, integerOrDefault, &local2.field_D8.field_68));
         as<String>(&local2.field_6C.kind)->destroy();
         auto* sizedStoragePool_8 = local2.sizedStoragePool_8.get();
+        checked::checkIteratorRange(at<u32>(&local2, 4), addressOf(sizedStoragePool_8));
         local2.field_14.characters.address = addressOf(sizedStoragePool_8);
-        auto* object = as<Object_16>(sizedStoragePool_8 - 16);
+        checked::checkIteratorPoint(&local2, addressOf(sizedStoragePool_8) - 16u);
+        auto* object = as<Object_16>(advance(sizedStoragePool_8, -16));
+        checked::checkIterator(addressOf(sizedStoragePool_8) - 16u < at<u32>(&local2, 8));
         exe::ScenePropertyBag_AddIntProperty(object->scenePropertyBag_C, kText_CamoColor, 1);
         exe::LuaObject_IterateNext(&local2.field_B0, &local2.field_9C, &local2.field_D8.field_68);
     }

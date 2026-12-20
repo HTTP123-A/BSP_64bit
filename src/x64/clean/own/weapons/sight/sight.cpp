@@ -90,11 +90,12 @@ bool isBlocked(LinePredicate* p, const Vec3* muzzle, Entity* shooter, Entity* ta
 }
 struct Seen { Ref<Entity> target; u8 isFree, unknown05[3]; float seconds; };                                                         // an answer that is kept for a while
 const Seen* findSeen(const Array<Seen>& memory, const Entity* target) {
-    for (const Seen& seen : memory) if (seen.target.get() == target) return &seen;
-    return nullptr;
+    return memory.findWalking([target](const Seen& seen) { return seen.target.get() == target; });
 }
-bool remember(Array<Seen>& memory, Entity* target, bool isFree, float seconds) {
+bool remember(Array<Seen>& memory, Entity* target, bool isFree, float seconds, float previousY = 0.0f) {
     Seen seen{};
+    // 864F1A replaces just the low byte of the adjusted height on the stack.
+    std::memcpy(seen.unknown05, reinterpret_cast<const u8*>(&previousY) + 1, sizeof seen.unknown05);
     setRef(seen.target, target);
     seen.isFree = isFree;
     seen.seconds = seconds * randomBetween(0.8f, 1.2f);                   // not all at the same time
@@ -131,7 +132,7 @@ bool sees(Lookout* lookout, Entity* target) {
     Vec3 place = positionOf(target);
     place.y += heightOf(target);
     const bool isFree = seesPlace(lookout, place);
-    return remember(lookout->memory, target, isFree, isFree ? settings().rememberSeen : settings().rememberHidden);
+    return remember(lookout->memory, target, isFree, isFree ? settings().rememberSeen : settings().rememberHidden, place.y);
 }
 void forgetOld(Lookout* lookout, float seconds) {
     lookout->seconds -= seconds;

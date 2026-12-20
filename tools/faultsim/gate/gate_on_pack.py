@@ -5,7 +5,7 @@ with the package's own replace.ini, which posts one '[fault-sim gate B10.NN ..]'
   'PENDING <time>' at start, then 'PASS|FAIL|INFRA <time> <wall> <report>' (+ the report's first lines).
 Skipped with FAULTSIM_GATE=0 (the package then says SKIPPED, on purpose). One gate runs at a time (gate_run.lock). Nothing runs on the main PC beyond
 git archive / scp / ssh: the sim work is on the Ubuntu hosts, nice 19, under ~/bsp_ci."""
-import os, sys, subprocess, time
+import os, sys, subprocess, time, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 a = sys.argv[1:]
 def opt(n, d=None): return a[a.index(n) + 1] if n in a else d
@@ -24,5 +24,6 @@ rp = os.path.join(auto_gate.SUB, 'faultsim_data', 'gate', 'g_%s.txt' % rev)
 v = [l for l in open(auto_gate.DONE, encoding='utf-8') if l.startswith(LABEL + ' ')][-1:] 
 txt = open(rp, encoding='utf-8', errors='replace').read() if os.path.exists(rp) else ''
 verdict = v[0].split()[2] if v else 'INFRA'
-note('%s %s wall %.0f s report faultsim_data/gate/g_%s.txt\n%s' % (verdict, time.strftime('%Y-%m-%d_%H:%M'), time.time() - t0, rev, '\n'.join(txt.splitlines()[:14])))
+missing = re.search(r'U4 NOT RUN: .*?(?=, wall )', txt.split('\n', 1)[0])
+note('%s%s %s wall %.0f s report faultsim_data/gate/g_%s.txt\n%s' % (verdict, ' ' + missing.group() if missing else '', time.strftime('%Y-%m-%d_%H:%M'), time.time() - t0, rev, '\n'.join(txt.splitlines()[:14])))
 sys.exit(0 if verdict == 'PASS' else 1)

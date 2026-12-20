@@ -1,5 +1,6 @@
 // xscene5c3de0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene5c3de0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -14,8 +15,8 @@ bool MissionTree_AdvanceToNextMission(MissionTree* self) {
     self->field_C = value_0;
     const s32 value_4 = missionByName->field_4;
     self->field_10 = value_4;
-    const s32 groups = self->groups;
-    Object_5* object = pointer<Object_5>(value_4 * 52 + self->groups);
+    ::game::checked::checkIndex<52>(advance(self, 0x14), value_4);
+    Object_5* object = pointer<Object_5>(u32(value_4) * 52u + self->groups);
     s32 value_28 = object->field_28;
     if (value_28 != 0) {
         const s32 value = (object->field_2C - value_28) / 1076;
@@ -23,8 +24,8 @@ bool MissionTree_AdvanceToNextMission(MissionTree* self) {
     }
     const s32 value_C = self->field_C;
     if (u32(value_C) < u32(value_28 - 1)) {
-        const s32 value_282 = object->field_28;
-        if (exe::MissionProgress_IsCompleted(g_E188A8->missionProgress_6B4, value_C * 1076 + object->field_28)) ++self->field_C;
+        ::game::checked::checkIndex<1076>(advance(object, 0x24), value_C);
+        if (exe::MissionProgress_IsCompleted(g_E188A8->missionProgress_6B4, u32(value_C) * 1076u + object->field_28)) ++self->field_C;
     }
     const s32 value_C2 = self->field_C;
     s32 value2 = value_0 + 1;
@@ -35,8 +36,8 @@ bool MissionTree_AdvanceToNextMission(MissionTree* self) {
         value2 = 0;
     }
     self->field_C = value2;
-    const s32 value_283 = object->field_28;
-    String* string = pointer<String>(value2 * 1076 + object->field_28);
+    ::game::checked::checkIndex<1076>(advance(object, 0x24), value2);
+    String* string = pointer<String>(u32(value2) * 1076u + object->field_28);
     auto* string2 = &g_E188A8->field_6B8;
     string2->assign(*string);
     return self->field_C > value_0;
@@ -50,23 +51,16 @@ u32 MissionTree_IncompleteMissionSideMask(MissionTree* self, u32) {
     u32 value2 = 0u;
     u32 value3 = 15u;
     String string2{};
-    Object_6* child_4{};
     bool yes{};
     Object_8* object2{};
     s32 value_4{};
     u32 value4{};
     s32 value5{};
-    s32 groups{};
     Object_9* object3{};
     Object_10* substring{};
-    s32 value_42{};
     s32 value_43{};
-    s32 groups2{};
     u32 value6{};
     Object_11* object4{};
-    s32 value_44{};
-    s32 groups3{};
-    s32 groups4{};
     s32 value8{};
     Object_7* object{};
     for (;;) {
@@ -78,24 +72,24 @@ u32 MissionTree_IncompleteMissionSideMask(MissionTree* self, u32) {
         u32 value11 = 0u;
         s32 value7 = 0;
         for (;;) {
-            groups2 = self->groups;
-            object2 = pointer<Object_8>(value + self->groups + 36);
+            ::game::checked::checkIndex<52>(advance(self, 0x14), value2);
+            object2 = pointer<Object_8>(u32(value) + self->groups + 36u);
             value_4 = object2->field_4;
             if (value_4 == 0) break;
             value5 = object2->field_8 - value_4;
             value6 = value5 / 1076;
             if (value11 >= value6) break;
-            groups4 = self->groups;
-            object3 = pointer<Object_9>(value + self->groups + 36);
-            value_42 = object3->field_4;
+            ::game::checked::checkIndex<52>(advance(self, 0x14), value2);
+            object3 = pointer<Object_9>(u32(value) + self->groups + 36u);
+            ::game::checked::checkIndex<1076>(object3, value11);
             if (!exe::MissionProgress_IsCompleted(g_E188A8->missionProgress_6B4, object3->field_4 + value7)) {
-                groups = self->groups;
-                object = pointer<Object_7>(value + self->groups + 36);
-                child_4 = object->field_4.get();
-                groups3 = self->groups;
+                ::game::checked::checkIndex<52>(advance(self, 0x14), value2);
+                object = pointer<Object_7>(u32(value) + self->groups + 36u);
+                ::game::checked::checkIndex<1076>(object, value11);
                 value8 = at<s32>(object->field_4, value7 + 104);
-                object4 = pointer<Object_11>(value + self->groups + 36);
-                value_44 = object4->field_4;
+                ::game::checked::checkIndex<52>(advance(self, 0x14), value2);
+                object4 = pointer<Object_11>(u32(value) + self->groups + 36u);
+                ::game::checked::checkIndex<1076>(object4, value11);
                 substring = exe::NativeString_Substring(object4->field_4 + value7, &string2, 0, string.length);
                 value_43 = substring->field_4;
                 if (value_43 == 0) {
@@ -175,7 +169,9 @@ void MissionTree_ReadIntVector(MissionTree* self, s32 arg1, s32 arg2, Object_16*
     local3.address = addressOf(object);
     auto* local32 = local3.get();
     auto* child_8 = local32->field_8.get();
+    ::game::checked::checkIteratorRange(at<u32>(local32, 4), addressOf(child_8));
     const s32 value_4 = local32->field_4;
+    ::game::checked::checkIteratorRange(value_4, at<u32>(local32, 8));
     u32 local[2]{};
     exe::STL_CheckedDwordVector_EraseRange(local32, local, local32, value_4, local32, child_8);
     callVirtual(self, 1, {local2.field_0, local2.field_4});
@@ -196,6 +192,7 @@ void MissionTree_ReadIntVector(MissionTree* self, s32 arg1, s32 arg2, Object_16*
         }
         else {
             auto* child_83 = local32->field_8.get();
+            ::game::checked::checkIteratorRange(value_42, addressOf(child_83));
             exe::function_441F30(local32, &local2, local32, child_83, &local3);
             ++value;
         }

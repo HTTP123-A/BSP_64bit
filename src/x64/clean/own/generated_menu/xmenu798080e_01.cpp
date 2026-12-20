@@ -1,5 +1,6 @@
 // xmenu798080e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu798080e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -14,9 +15,12 @@ void MovieCameraTrack_PairKeyframe(MovieCameraTrack* self, Object_3* object) {
     Object_5* child_8{};
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(object2), addressOf(child_0));
         child_8 = child_0->field_8.get();
         if (s16(child_8->field_DA) < 0 && child_8->field_F0 == object->field_F0) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
         child_0 = child_0->field_0.get();
     }
     const s32 value = at<u16>(pointer<u8>(self->field_74), 960);

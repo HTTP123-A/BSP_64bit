@@ -9,6 +9,7 @@ namespace {
 // lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
 void enter_84BF00(Cpu& c) {
     using namespace plain;
+    if (memory<u32>(c.esp + 8) == 0) { c.eax = 0; c.esp += 0x1C; return; }   // guard by hand: a step without a shot (second argument) hits nothing; the exe reads address 0
     u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
     u32& esp = c.esp;
     x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2];

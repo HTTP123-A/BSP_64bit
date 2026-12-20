@@ -1,5 +1,6 @@
 // xeffects4e9920e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects4e9920e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -285,8 +286,8 @@ SceneUnit* Wreck_CreateFromScene(s32 extra, s32 arg1, s32 arg2, s32 arg3, u32) {
 
 // 53D300
 Object_15* function_53D300(Object_13* self, s32 index) {
-    auto* inputManager_4 = self->inputManager_4.get();
-    return as<Object_15>(advance(self->inputManager_4.get(), index * 48));
+    checked::checkIndex<48>(self, index);
+    return as<Object_15>(advance(self->inputManager_4.get(), s32(u32(index) * 48)));
 }
 
 // 53DC70
@@ -407,6 +408,7 @@ Object_25* function_53E890(Object_25* object, Object_25* object2, FreeCameraEffe
 
 // 53EB10
 Object_27* function_53EB10(Object_26* self, Object_27* object, s32 arg2, Object_28* object2) {
+    checked::checkIteratorNode(arg2, addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);
@@ -423,9 +425,9 @@ Object_27* function_53EB10(Object_26* self, Object_27* object, s32 arg2, Object_
 // 53EE00
 void FreeCameraEffect_Update(FreeCameraEffect* self, float x1, Object_32* object) {
     if (self->field_28 > 0.0f) {
-        auto* inputManager_4 = self->field_4.inputManager_4.get();
         const s32 value_20 = self->field_20;
-        exe::GuiText_SetLocalisedSource(self->guiText_0, 0, advance(self->field_4.inputManager_4.get(), value_20 * 48 + 28), 1);
+        checked::checkIndex<48>(&self->field_4, value_20);
+        exe::GuiText_SetLocalisedSource(self->guiText_0, 0, advance(self->field_4.inputManager_4.get(), s32(u32(value_20) * 48 + 28)), 1);
         callVirtual(self->guiText_0.get(), 13 /* SetVisible */, {1});
         self->field_28 -= x1;
     }
@@ -447,12 +449,12 @@ void FreeCameraEffect_Update(FreeCameraEffect* self, float x1, Object_32* object
         }
         self->field_28 = 1.0f;
     }
-    auto* inputManager_43 = self->field_4.inputManager_4.get();
     const s32 value_202 = self->field_20;
+    checked::checkIndex<48>(&self->field_4, value_202);
     auto* object2 = &self->field_4;
     auto* inputManager_44 = object2->inputManager_4.get();
     s32 wasPressedThisFrame{};
-    if (at<u8>(inputManager_44, value_202 * 48 + 24) == 0) {
+    if (at<u8>(inputManager_44, s32(u32(value_202) * 48 + 24)) == 0) {
         auto* singleton = exe::InputManager_GetSingleton(inputManager_44);
         Object_37* object3 = pointer<Object_37>(singleton->field_4 + 4800);
         wasPressedThisFrame = object3->field_28 != 0 && object3->field_24 > 0.0f;

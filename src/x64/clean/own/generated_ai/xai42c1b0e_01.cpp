@@ -1,5 +1,6 @@
 // xai42c1b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai42c1b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -51,7 +52,9 @@ void Target_AccumulateClampedShake(Target* self, float contribution) {
 // 42EDD0
 Object_4* function_42EDD0(Object_3* self, Object_4* object) {
     const s32 value_8 = self->field_8;
+    const u32 first = at<u32>(self, 4);
     object->field_0.address = 0;
+    checked::checkIteratorRange(first, value_8);
     object->field_0.address = addressOf(self);
     object->field_4 = value_8;
     return object;
@@ -60,7 +63,9 @@ Object_4* function_42EDD0(Object_3* self, Object_4* object) {
 // 42EE00
 Object_6* function_42EE00(Object_5* self, Object_6* object) {
     const s32 value_4 = self->field_4;
+    const u32 last = at<u32>(self, 8);
     object->field_0.address = 0;
+    checked::checkIteratorRange(value_4, last);
     object->field_0.address = addressOf(self);
     object->field_4 = value_4;
     return object;

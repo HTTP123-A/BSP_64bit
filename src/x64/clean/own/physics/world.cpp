@@ -153,7 +153,7 @@ static void addTorque(Body* body, const Vec3* torque) {
 }
 static void setSpeedDamping(Body* body, float damping) { body->motion->speedDamping = damping; }
 static void setSpinDamping(Body* body, float damping) { body->motion->spinDamping = damping; }
-void setMass(Body* body, float mass) { body->motion->inverseMass = inverse(mass); }
+void setMass(Body* body, float mass) { body->motion->inverseMass = 1.0f / mass; }
 static float massOf(const Body* body) { return body->is(kFixed) ? 0.0f : inverse(body->motion->inverseMass); }
 static float inverseUnlessZero(float v) { return v == 0.0f ? 0.0f : 1.0f / v; }  // C37E70 tests for equal to 0 only: a negative number and a NaN are divided into
 void setInertia(Body* body, const Vec3* inertia) {

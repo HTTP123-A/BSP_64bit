@@ -1,5 +1,6 @@
 // xships723840e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships723840e_calls.h"
 
 namespace game::xships723840e {
@@ -17,10 +18,10 @@ void UnitPartCollision_WalkAllSegments(UnitPartCollision* self, s32 arg1) {
     }
     const s32 value3 = 0;
     for (s32 i = 0; i < value; ++i) {
-        const s32 value_C2 = self->field_C;
+        checked::checkIndex<44>(advance(self, 8), i);
         const s32 value4 = highProductUnsigned(0x24924925u, u32(i));
         const s32 value5 = u32(s32(u32(i - value4) >> 1) + value4) >> 2;
-        exe::UnitPartCollision_SegmentWalk(self->field_C + i * 44, arg1, i - value5 * 7);
+        exe::UnitPartCollision_SegmentWalk(s32(u32(self->field_C) + u32(i) * 44), arg1, i - value5 * 7);
     }
 }
 

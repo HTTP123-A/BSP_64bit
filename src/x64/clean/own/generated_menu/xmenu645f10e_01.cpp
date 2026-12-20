@@ -1,5 +1,6 @@
 // xmenu645f10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu645f10e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -114,10 +115,10 @@ char* InGameHudRootScreen_Exit(InGameHudRootScreen* self) {
         if (!child_108) break;
         characters = pointer<char>(s32(self->field_10C.address - addressOf(child_108)) >> 2);
         if (value >= addressOf(characters)) break;
-        characters = pointer<char>(s32(self->field_10C.address - addressOf(child_108)) >> 2);
+        checked::checkIndex<4>(advance(self, 0x104), value);
         auto* child_1082 = self->field_108.get();
-        Object_10* child_0 = pointer<Object_10>(child_1082->items_0[s32(value)]);
-        auto* p = &child_1082->items_0[s32(value)];
+        auto* p = pointer<s32>(addressOf(child_1082) + value * 4);
+        Object_10* child_0 = pointer<Object_10>(*p);
         if (child_0) {
             characters = callVirtual<char*>(child_0, 1, {1});
             *p = 0;
@@ -125,7 +126,9 @@ char* InGameHudRootScreen_Exit(InGameHudRootScreen* self) {
         ++value;
     }
     auto* child_10C = self->field_10C.get();
+    checked::checkIteratorRange(at<u32>(self, 0x108), addressOf(child_10C));
     auto* child_1083 = self->field_108.get();
+    checked::checkIteratorRange(at<u32>(self, 0x108), at<u32>(self, 0x10C));
     if (child_1083 == child_10C) return characters;
     char* s = pointer<char>(s32(self->field_10C.address - addressOf(child_10C)) >> 2);
     const s32 value2 = s32(addressOf(s)) * 4;

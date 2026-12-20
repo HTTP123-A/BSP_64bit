@@ -1,5 +1,6 @@
 // xmenu686900e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu686900e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -45,32 +46,36 @@ void MainMenu_Destroy(MainMenu* self) {
     exe::function_686C20(advance(&string, 24), &string);
     Object_5* object = pointer<Object_5>(at<s32>(&string, 28));
     Object_5* object2 = pointer<Object_5>(at<s32>(&string, 32));
-    if (object > object2) object2 = pointer<Object_5>(at<s32>(&string, 32));
+    checked::checkIteratorRange(addressOf(object), addressOf(object2));
     Object_5* object3{};
     for (;;) {
-        object3 = u32(at<s32>(&string, 28)) <= addressOf(object2) ? object2 : pointer<Object_5>(at<s32>(&string, 32));
+        checked::checkIteratorRange(at<u32>(&string, 28), addressOf(object2));
+        object3 = object2;
         if (object == object2) break;
+        checked::checkIterator(addressOf(object) < addressOf(object3));
         auto* frontEndScreen_0 = object->frontEndScreen_0.get();
         if (frontEndScreen_0->field_5 != 0) callVirtual(frontEndScreen_0, 7 /* BaseExit */);
         frontEndScreen_0->field_4 = 0;
         frontEndScreen_0->field_5 = 0;
         exe::FrontEndScreen_CommitVisibility(frontEndScreen_0);
         object2 = pointer<Object_5>(at<s32>(&string, 32));
-        if (object >= object2) object2 = pointer<Object_5>(at<s32>(&string, 32));
+        checked::checkIterator(addressOf(object) < addressOf(object2));
         object = advance(object, 4);
     }
     Object_5* object4 = pointer<Object_5>(at<s32>(&string, 28));
-    if (object4 > object3) object3 = pointer<Object_5>(at<s32>(&string, 32));
+    checked::checkIteratorRange(addressOf(object4), addressOf(object3));
     for (;;) {
-        auto* object5 = u32(at<s32>(&string, 28)) <= addressOf(object3) ? object3 : pointer<Object_5>(at<s32>(&string, 32));
+        checked::checkIteratorRange(at<u32>(&string, 28), addressOf(object3));
+        auto* object5 = object3;
         if (object4 == object3) break;
-        if (object4 >= object5) object5 = pointer<Object_5>(at<s32>(&string, 32));
+        checked::checkIterator(addressOf(object4) < addressOf(object5));
         auto* frontEndScreen_02 = object4->frontEndScreen_0.get();
         if (frontEndScreen_02) {
             callVirtual(frontEndScreen_02, 3, {1});
             object5 = pointer<Object_5>(at<s32>(&string, 32));
         }
-        object3 = object4 < object5 ? object5 : pointer<Object_5>(at<s32>(&string, 32));
+        checked::checkIterator(addressOf(object4) < addressOf(object5));
+        object3 = object5;
         object4 = advance(object4, 4);
     }
     exe::FrontEndManager_Deactivate(self);
@@ -185,7 +190,8 @@ bool MenuManager_HasScreen(MenuManager* self, s32 arg1, s32 arg2) {
         for (;;) {
             auto* child_5C = self->field_5C.get();
             if (!child_5C || value >= u32(self->field_60 - s32(addressOf(child_5C)) >> 2)) return false;
-            if (self->field_5C.get()[s32(value)] == arg1) break;
+            checked::checkIndex<4>(advance(self, 88), value);
+            if (at<s32>(self->field_5C.get(), s32(value * 4)) == arg1) break;
             ++value;
         }
     }
@@ -210,32 +216,36 @@ void OptionsMenu_Destroy(char* self) {
     exe::function_686C20(advance(&string, 8), &string);
     Object_14* object = pointer<Object_14>(at<s32>(&string, 12));
     Object_14* object2 = pointer<Object_14>(at<s32>(&string, 16));
-    if (object > object2) object2 = pointer<Object_14>(at<s32>(&string, 16));
+    checked::checkIteratorRange(addressOf(object), addressOf(object2));
     Object_14* object3{};
     for (;;) {
-        object3 = u32(at<s32>(&string, 12)) <= addressOf(object2) ? object2 : pointer<Object_14>(at<s32>(&string, 16));
+        checked::checkIteratorRange(at<u32>(&string, 12), addressOf(object2));
+        object3 = object2;
         if (object == object2) break;
+        checked::checkIterator(addressOf(object) < addressOf(object3));
         auto* frontEndScreen_0 = object->frontEndScreen_0.get();
         if (frontEndScreen_0->field_5 != 0) callVirtual(frontEndScreen_0, 7 /* BaseExit */);
         frontEndScreen_0->field_4 = 0;
         frontEndScreen_0->field_5 = 0;
         exe::FrontEndScreen_CommitVisibility(frontEndScreen_0);
         object2 = pointer<Object_14>(at<s32>(&string, 16));
-        if (object >= object2) object2 = pointer<Object_14>(at<s32>(&string, 16));
+        checked::checkIterator(addressOf(object) < addressOf(object2));
         object = advance(object, 4);
     }
     Object_14* object4 = pointer<Object_14>(at<s32>(&string, 12));
-    if (object4 > object3) object3 = pointer<Object_14>(at<s32>(&string, 16));
+    checked::checkIteratorRange(addressOf(object4), addressOf(object3));
     for (;;) {
-        auto* object5 = u32(at<s32>(&string, 12)) <= addressOf(object3) ? object3 : pointer<Object_14>(at<s32>(&string, 16));
+        checked::checkIteratorRange(at<u32>(&string, 12), addressOf(object3));
+        auto* object5 = object3;
         if (object4 == object3) break;
-        if (object4 >= object5) object5 = pointer<Object_14>(at<s32>(&string, 16));
+        checked::checkIterator(addressOf(object4) < addressOf(object5));
         auto* frontEndScreen_02 = object4->frontEndScreen_0.get();
         if (frontEndScreen_02) {
             callVirtual(frontEndScreen_02, 3, {1});
             object5 = pointer<Object_14>(at<s32>(&string, 16));
         }
-        object3 = object4 < object5 ? object5 : pointer<Object_14>(at<s32>(&string, 16));
+        checked::checkIterator(addressOf(object4) < addressOf(object5));
+        object3 = object5;
         object4 = advance(object4, 4);
     }
     Object_14* object6 = pointer<Object_14>(at<s32>(&string, 12));

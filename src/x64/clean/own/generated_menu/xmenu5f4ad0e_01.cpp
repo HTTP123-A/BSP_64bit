@@ -1,5 +1,6 @@
 // xmenu5f4ad0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5f4ad0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -261,9 +262,11 @@ void OptionsScreen_SyncProfileValues(OptionsScreen* self) {
             }
         } while (false);
         const s32 value_8 = object->field_8;
+        checked::checkIteratorRange(value_8, at<u32>(object, 12));
         local.field_0.address = 0;
         local.field_4 = value_8;
         local.field_8 = 0;
+        checked::checkIterator(addressOf(object) != 0);
         local.field_0.address = addressOf(object);
         const s32 value_0 = object->field_0;
         if (value_0 != 0) exe::STL_BitIterator_Advance(&local, value_0);

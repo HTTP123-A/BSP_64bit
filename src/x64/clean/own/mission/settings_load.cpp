@@ -201,7 +201,22 @@ void listUnits() {
         entry.factor = pair.factor;
     }
 }
-Sizes* copySizes(Sizes* to, const Sizes* from) { copyArray(*to, *from); return to; }
+// 8D4EA0, not copyArray: the old sizes are only counted away (a count below 0 is set to 0, no place is written), where the antialias copy
+// (8D4DF0) empties with resize(0) (86A430), which zeroes the places from a count below 0 up to 0. Each size's place is taken before the
+// room grows and read after it, as the exe does (8D4EE8)
+Sizes* copySizes(Sizes* to, const Sizes* from) {
+    if (to->capacity < 0) to->reserve(0);
+    to->count = 0;
+    to->reserve(from->count);
+    for (s32 i = 0; i < from->count; ++i) {
+        Ref<ScreenSize> item;
+        item.address = from->items.address + static_cast<u32>(i) * static_cast<u32>(sizeof(ScreenSize));
+        if (to->count == to->capacity) to->reserve(static_cast<s32>(2u * static_cast<u32>(to->capacity)));   // reserve: 1 at least
+        if (ScreenSize* place = to->place(to->count)) *place = *item.get();
+        ++to->count;
+    }
+    return to;
+}
 s32 findSize(const Sizes* sizes, const ScreenSize* size) { return placeOf(*sizes, *size); }
 
 x32::Rep rows[] = {

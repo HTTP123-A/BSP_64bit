@@ -1,5 +1,6 @@
 // xships82f8e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships82f8e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -24,10 +25,13 @@ void ShipClass_ResizeIdleRecords(ShipClass* self, u32 arg1, s32 arg2, s32 arg3, 
             const s32 value4 = maxSpeed - maxRotAngleChangeRatio;
             const u32 value5 = value4 / 28;
             if (arg1 < value5) {
+                checked::checkIteratorRange(maxRotAngleChangeRatio, maxSpeed);
                 const s32 maxRotAngleChangeRatio2 = self->maxRotAngleChangeRatio;
+                checked::checkIteratorRange(maxRotAngleChangeRatio2, at<u32>(self, 8));
                 Object_2 local{};
                 local.field_4 = maxRotAngleChangeRatio2;
-                const s32 value6 = maxRotAngleChangeRatio2 + s32(arg1 * 28);
+                const s32 value6 = s32(u32(maxRotAngleChangeRatio2) + arg1 * 28);
+                checked::checkIteratorPoint(self, value6);
                 exe::function_82F3C0(self, &local, self, value6, self, maxSpeed);
             }
         }
@@ -43,6 +47,7 @@ void ShipClass_ResizeIdleRecords(ShipClass* self, u32 arg1, s32 arg2, s32 arg3, 
             value7 = value9;
         }
         const s32 maxSpeed2 = self->maxSpeed;
+        checked::checkIteratorRange(maxRotAngleChangeRatio, maxSpeed2);
         exe::STL_Vector_InsertN(self, self, maxSpeed2, s32(arg1) - value7, &shipIdleRecord);
     }
     exe::ShipIdleRecord_Destruct(&shipIdleRecord);
@@ -65,10 +70,13 @@ void ShipClass_ResizeTrafficRecords(ShipClass* self, u32 arg1, s32 arg2, s32 arg
             const s32 maxSpeed = self->maxSpeed;
             const u32 value3 = (maxSpeed - maxRotAngleChangeRatio) / 80;
             if (arg1 < value3) {
+                checked::checkIteratorRange(maxRotAngleChangeRatio, maxSpeed);
                 const s32 maxRotAngleChangeRatio2 = self->maxRotAngleChangeRatio;
-                const s32 value4 = s32(arg1 * 80) + maxRotAngleChangeRatio2;
+                checked::checkIteratorRange(maxRotAngleChangeRatio2, at<u32>(self, 8));
+                const s32 value4 = s32(u32(maxRotAngleChangeRatio2) + arg1 * 80);
                 Object_4 local{};
                 local.field_4 = maxRotAngleChangeRatio2;
+                checked::checkIteratorPoint(self, value4);
                 exe::function_82F4E0(self, &local, self, value4, self, maxSpeed);
             }
         }
@@ -83,6 +91,7 @@ void ShipClass_ResizeTrafficRecords(ShipClass* self, u32 arg1, s32 arg2, s32 arg
             value5 = value6;
         }
         const s32 maxSpeed2 = self->maxSpeed;
+        checked::checkIteratorRange(maxRotAngleChangeRatio, maxSpeed2);
         exe::STL_Vector_InsertN_82FA00(self, self, maxSpeed2, s32(arg1) - value5, &trafficRecord);
     }
     exe::TrafficRecord_Destruct(&trafficRecord);

@@ -1,5 +1,6 @@
 // xocean6e2570e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xocean6e2570e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -165,11 +166,14 @@ void Plane_UpdateBowWaveEffect(Plane* self, Object_8* setWorldPoint) {
     if (14.0f > self->worldPosition.y) {
         auto* child_4 = self->field_A3C.field_4.get();
         auto* object = &self->field_A3C;
+        checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
         for (;;) {
             auto* child_8 = object->field_8.get();
+            checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
             if (child_4 == child_8) break;
             if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, setWorldPoint);
             auto* matrix = &self->axisX;
+            checked::checkIterator(addressOf(child_4) < object->field_8.address);
             exe::Vector3f_TransformAffinePoint(advance(child_4, 4), &place, matrix);
             place2.y = place.y;
             place2.x = place.x;
@@ -178,18 +182,24 @@ void Plane_UpdateBowWaveEffect(Plane* self, Object_8* setWorldPoint) {
             const float x = place2.y - sampleWaterHeight;
             const bool yes = 0.1f > x && x > -4.0f;
             place2.y = sampleWaterHeight + 0.1f;
+            checked::checkIterator(addressOf(child_4) < object->field_8.address);
             setWorldPoint = pointer<Object_8>(child_4->pointEffect_0 ? -1 : 0);
             if (addressOf(setWorldPoint) & 0xE186ECu) {
                 if (!yes) {
+                    checked::checkIterator(addressOf(child_4) < object->field_8.address);
                     exe::PointEffect_StopChildren(child_4->pointEffect_0);
                 }
                 else {
+                    checked::checkIterator(addressOf(child_4) < object->field_8.address);
                     exe::EffectHandle_RequestStop(child_4->pointEffect_0);
                 }
+                checked::checkIterator(addressOf(child_4) < object->field_8.address);
                 exe::PointEffect_SetWorldPoint(child_4->pointEffect_0, &place2);
+                checked::checkIterator(addressOf(child_4) < object->field_8.address);
                 auto* pointEffect_0 = child_4->pointEffect_0.get();
                 pointEffect_0->field_54 = exe::PlaneFlight_ForwardSpeed(&self->field_AB0);
             }
+            checked::checkIterator(addressOf(child_4) < object->field_8.address);
             child_4 = advance(child_4, 16);
         }
     }
@@ -198,10 +208,17 @@ void Plane_UpdateBowWaveEffect(Plane* self, Object_8* setWorldPoint) {
         if (2e+01f > self->worldPosition.y) {
             auto* child_42 = self->field_A3C.field_4.get();
             auto* object2 = &self->field_A3C;
+            checked::checkIteratorRange(addressOf(child_42), object2->field_8.address);
             for (;;) {
                 auto* child_82 = object2->field_8.get();
+                checked::checkIteratorRange(object2->field_4.address, addressOf(child_82));
                 if (child_42 == child_82) break;
-                if (child_42->pointEffect_0) exe::PointEffect_StopChildren(child_42->pointEffect_0);
+                checked::checkIterator(addressOf(child_42) < object2->field_8.address);
+                if (child_42->pointEffect_0) {
+                    checked::checkIterator(addressOf(child_42) < object2->field_8.address);
+                    exe::PointEffect_StopChildren(child_42->pointEffect_0);
+                }
+                checked::checkIterator(addressOf(child_42) < object2->field_8.address);
                 child_42 = advance(child_42, 16);
             }
         }

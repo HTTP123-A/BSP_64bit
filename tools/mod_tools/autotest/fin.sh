@@ -1,0 +1,3 @@
+# fin.sh PLAN RUN : waits for the plan's end, prints verdict + flight lines + the interesting log lines
+cd "/c/BSP/Battlestation Pacifics/MOD/tools/autotest"; timeout 2400 bash -c "until grep -qE 'ALL STEPS|END, NOT CLEAN|STOPPED|Error' $1.out.txt $1.err.txt 2>/dev/null; do sleep 4; done"; date; grep -hE "QUICK FAIL|frame time|CLEAN" $1.out.txt | cut -c1-230; cat $1.err.txt
+D=../../analysis/campaign_matrix/$2; cut -c1-220 $D/flight.txt; L=$D/cases/bsp_ultra.log; grep -aE "CRASH" $L | head -3 | cut -c1-400; [ -f $D/cases/bsp_entry.log ] && grep -aE "world: worker published|own=shadow, worker|own=OWNER|world_shots|ftab|CRASH" $D/cases/bsp_entry.log | tail -n 6 | cut -c1-420

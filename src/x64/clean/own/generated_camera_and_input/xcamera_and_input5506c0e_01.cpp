@@ -1,5 +1,6 @@
 // xcamera_and_input5506c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input5506c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -102,6 +103,7 @@ void TMPL_IdleCameraShot_DestroyRange(IdleCameraShot* idleCameraShot, IdleCamera
 
 // 550E70
 Object_8* IdleCameraShotVector_Erase(IdleCameraShotVector* self, Object_8* object, s32 arg2, IdleCameraShot* idleCameraShot, s32 arg4, IdleCameraShot* idleCameraShot2) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (idleCameraShot != idleCameraShot2) {
         auto* copy = exe::TMPL_IdleCameraShot_Copy(idleCameraShot2, self->idleCameraShot_8, idleCameraShot);
         auto* idleCameraShot_8 = self->idleCameraShot_8.get();

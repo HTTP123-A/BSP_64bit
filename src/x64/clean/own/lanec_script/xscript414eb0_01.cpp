@@ -1,5 +1,6 @@
 // xscript414eb0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript414eb0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -184,7 +185,8 @@ void UnitInstance_UpdateEngineAudio(UnitInstance* self, float x1) {
 
 // 8762A0
 s32 function_8762A0(Object_2* self, s32 arg1) {
-    return arg1 * 16 + self->field_4;
+    checked::checkIndexShift<4>(self, arg1);
+    return s32(u32(self->field_4) + u32(arg1) * 16);
 }
 
 // 92BE80
@@ -343,6 +345,8 @@ s32 luaM_toobig(s32 value) {
 
 // AD3E70
 s32 function_AD3E70(Object_25* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(u32(self->field_4) != at<u32>(at<u32>(self, 0), 4));
     return self->field_4 + 12;
 }
 

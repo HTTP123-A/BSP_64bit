@@ -1,0 +1,11 @@
+# probe of every marshal rule (tests/native64/native64_test.cpp); not a type of the game
+type	RuleProbe
+shell	ProbeShell	0x28
+native	ProbeNative
+field	0x0	4	-	-	ignore(class table)
+field	0x4	4	left	left	copy
+field	0x8	4	right	right	copy
+field	0xC	4	other	other	ptr->handle(others(); OtherShell; OtherProbeMarshal)
+field	0x10	8	text	text	String->std::string
+field	0x18	C	list	list	Array->vector(u32)
+field	0x24	4	plain	plain	ptr->ptr(16)

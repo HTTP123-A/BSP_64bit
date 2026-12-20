@@ -1,5 +1,6 @@
 // xmission735b40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission735b40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -28,6 +29,7 @@ void Application_ParseCommandLine(Application* self) {
     local2.field_4C = 15u;
     local2.field_48 = 0;
     local2.field_38 = 0;
+    checked::checkIteratorRange(addressOf(legacySboString_4), local2.legacySboString_8.address);
     local.field_0.address = addressOf(&local2);
     bool matchesToken{};
     u32 compare{};
@@ -49,7 +51,11 @@ void Application_ParseCommandLine(Application* self) {
     for (;;) {
         auto* legacySboString_8 = local2.legacySboString_8.get();
         local.legacySboString_4.address = addressOf(legacySboString_4);
+        checked::checkIteratorRange(local2.legacySboString_4.address, addressOf(legacySboString_8));
+        checked::checkIteratorOwner(local.field_0.address, addressOf(&local2));
         if (legacySboString_4 == legacySboString_8) break;
+        checked::checkIterator(local.field_0.address != 0);
+        checked::checkIterator(addressOf(legacySboString_4) < at<u32>(local.field_0.address, 8));
         const u32 value_14 = legacySboString_4->field_14;
         const u32 value4 = value_14 < 10u ? value_14 : 10u;
         const u32 value_18 = legacySboString_4->field_18;
@@ -165,6 +171,8 @@ void Application_ParseCommandLine(Application* self) {
                 }
             }
         } while (false);
+        checked::checkIterator(local.field_0.address != 0);
+        checked::checkIterator(addressOf(legacySboString_4) < at<u32>(local.field_0.address, 8));
         legacySboString_4 = advance(legacySboString_4, 28);
     }
     auto* legacySboString_42 = local2.legacySboString_4.get();

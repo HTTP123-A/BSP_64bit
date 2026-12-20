@@ -17,17 +17,17 @@ void setCoastMeshTime(CoastMesh* self, float time) { self->time = time; }
 
 CoastSegment* constructSegment(CoastSegment* self, const Vec3* from, const Vec3* to) {
     const Vec3 way = *to - *from;
-    const float size = length(way);
-    *self = {*from, *to, size > 0 ? cross({0, 1, 0}, way * (1 / size)) : Vec3{0, 0, 0}, 0, size};
+    const float size = lengthAsExe(way);
+    *self = {*from, *to, cross({0, 1, 0}, way * (size > 0 ? 1 / size : 0.0f)), 0, size};
     return self;
 }
 constexpr s32 kNone = -1;
 s32 findNeighbour(Coast* self, const Vec3* at, s32* index, s32 exceptFor) {       // answers which end of the found piece is near: 0, 1 or kNone
-    for (s32 i = 0; i < self->links.count; ++i) {
+    for (u32 i = 0; i < static_cast<u32>(self->links.count); ++i) {
         const CoastLink& link = self->links[i];
-        if (i == exceptFor) continue;
+        if (i == static_cast<u32>(exceptFor)) continue;
         for (s32 end = 0; end < 2; ++end) {
-            if (link.used >> end & 1 || length(*at - link.ends[end]) > self->reach) continue;
+            if (link.used >> end & 1 || !(lengthAsExe(*at - link.ends[end]) <= self->reach)) continue;
             *index = i;
             return end;
         }
@@ -36,10 +36,10 @@ s32 findNeighbour(Coast* self, const Vec3* at, s32* index, s32 exceptFor) {     
 }
 s32 findStart(Coast* self, s32* start) {                                  // of a line nobody has taken yet; answers the free end
     s32 first = 0;
-    while (first < self->links.count && self->links[first].used != 0) ++first;
-    if (first >= self->links.count) { *start = kNone; return kNone; }
+    while (static_cast<u32>(first) < static_cast<u32>(self->links.count) && self->links[first].used != 0) ++first;
+    if (first == self->links.count) { *start = kNone; return kNone; }
     s32 at = first, end = 0, next = 0, steps = 0;                         // the game goes round for ever in a ring that the first piece only touches
-    for (s32 near = findNeighbour(self, &self->links[first].ends[0], &next, first); near != kNone && next != first && steps < self->links.count; ++steps) {
+    for (s32 near = findNeighbour(self, &self->links[first].ends[0], &next, first); near != kNone && next != first && static_cast<u32>(steps) < static_cast<u32>(self->links.count); ++steps) {
         at = next;
         end = near == 0 ? 1 : 0;
         near = findNeighbour(self, &self->links[at].ends[end], &next, at);

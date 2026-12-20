@@ -1,5 +1,6 @@
 // xmenu5e7b10f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5e7b10f_calls.h"
 
 namespace game::xmenu5e7b10f {
@@ -127,9 +128,11 @@ void MultiMainMenuScreen_BindLayout(MultiMainMenuScreen* self) {
     struct { AwardRecord part; u8 rest[44]; } awardRecord_{};
     AwardRecord& awardRecord = awardRecord_.part;
     while (value < exe::function_6B8B10(g_E19900)) {
+        checked::checkIteratorNode(at<u32>(&local, 0), local.field_4);
         exe::AwardRecord_CopyConstruct(&awardRecord, local.field_4 + 20);
         if (awardRecord.field_24 != 0) {
             auto* cloneSubtree = exe::GuiWidget_CloneSubtree(self->firstIcon, self->achievements);
+            checked::checkIteratorNode(at<u32>(&local, 0), local.field_4);
             callVirtual(cloneSubtree, 11, {local.field_4 + 12});
             callVirtual(cloneSubtree, 13, {1});
             const s32 concat = exe::NativeString_Concat(&string2, &string3, &awardRecord.field_14);

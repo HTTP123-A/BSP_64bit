@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h5f3b50_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5f3b50 {
@@ -72,7 +73,12 @@ void OptionsScreen_BuildContentPage(OptionsScreen* self, s32 extra) {
     callVirtual(self->field_258.get(), 13, {g_E188A8->field_61F});
     auto* list2 = self->list.get();
     auto* secondPair = list2->secondPair.get();
-    const s32 value3 = list2->field_10C.get() == secondPair ? 0 : list2->field_10C->field_8;
+    checked::checkIteratorOwner(at<u32>(list2, 264), addressOf(advance(list2, 252)));
+    s32 value3 = 0;
+    if (list2->field_10C.get() != secondPair) {
+        checked::checkIteratorNode(at<u32>(list2, 264), list2->field_10C.address);
+        value3 = list2->field_10C->field_8;
+    }
     callVirtual(object, 2, {value3, self->list});
     if (self->field_251 == 0) {
         self->field_250 = 0;

@@ -1,4 +1,5 @@
 // by hand: fix_scene, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h4aed50_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -13,6 +14,7 @@ template <class T> void pushBack(PointerVector<T>& list, T* value) {
         list.end.address += 4;
         return;
     }
+    checked::checkIteratorRange(list.begin.address, list.end.address);
     Ref<T> item{addressOf(value)};
     u32 place[2]{};
     exe::PointerVector_Insert(list, place, &item);
@@ -77,8 +79,13 @@ ShipPartsTable* readTable(LuaObject* source, s32 explosion) {
 // Lua table ShipExplosion[number], read once; null when it is missing and not needed
 ShipPartsTable* ShipExplosion_ReadPartsTable(s32 explosion, u8 isNeeded) {
     for (u32 i = 0; i < g_tables.size(); ++i) {
-        ShipPartsTable* known = g_tables.begin[i].get();
-        if (known->explosion == explosion) return known;
+        ShipPartsTable* known = advance(g_tables.begin, s32(i * 4))->get();
+        if (known->explosion == explosion) {
+            checked::checkIndex<4>(&g_tables, i);
+            known = advance(g_tables.begin, s32(i * 4))->get();
+            if (known) return known;
+            break;
+        }
     }
     LuaObject globals{}, all{}, source{};
     exe::LuaStateOwner_GetGlobals(g_E188A8 + 0x1A0C, &globals);

@@ -1,5 +1,6 @@
 // xai8fdac0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai8fdac0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -337,6 +338,7 @@ s32 StringIntMap_SumNationMissions(StringIntMap* self, s32 arg1) {
         do {
             lowerBound = exe::STL_CaseInsensitiveStringIntMap_LowerBound(object, &string2);
             local2.field_4.address = addressOf(lowerBound);
+            checked::checkIterator(addressOf(object) != 0);
             child_4 = object->field_4.get();
             local2.field_0.address = addressOf(object);
             if (lowerBound != child_4) {
@@ -361,10 +363,12 @@ s32 StringIntMap_SumNationMissions(StringIntMap* self, s32 arg1) {
         } while (false);
         auto* child_42 = object2->field_4.get();
         auto* child_43 = object->field_4.get();
+        checked::checkIteratorOwner(object2->field_0.address, addressOf(object));
         if (child_42 == child_43) {
             leave = true;
             break;
         }
+        checked::checkIteratorNode(object2->field_0.address, addressOf(child_42));
         value3 += child_42->field_14;
         ++value;
     } while (value < 15);

@@ -1,5 +1,6 @@
 // xmenubf1b50_lc2_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenubf1b50_lc2_calls.h"
 
 namespace game::xmenubf1b50_lc2 {
@@ -30,9 +31,13 @@ String* ErrorReporter_ComposeMessage(ErrorReporter* self, String* out, Object_4*
     String string2{};
     String string3{};
     for (;;) {
+        const u32 owner = part<u32>(local2, 0);
+        checked::checkIterator(owner != 0);
         auto* child_42 = local2.field_4.get();
+        checked::checkIterator(addressOf(child_42) != at<u32>(owner, 4));
         if (value_0 >= child_42->field_14) break;
-        String* string5 = pointer<String>(child_42->field_10 + value_0 * 8);
+        checked::checkIterator(addressOf(child_42) != at<u32>(owner, 4));
+        String* string5 = pointer<String>(u32(child_42->field_10) + u32(value_0) * 8);
         string.length = 0;
         string.characters.address = 0;
         char* characters{};

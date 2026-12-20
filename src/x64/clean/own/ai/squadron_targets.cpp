@@ -13,8 +13,7 @@ constexpr u32 kAttackOrders[] = {::game::exe::var::ai::cmdBombDive, ::game::exe:
 // ---- questions about units
 const Unit* baseOf(const Unit* unit) { return callVirtual<const Unit*>(unit, 80); }                                    // ? the airfield or harbour to which it belongs; null = none
 bool isSpared(const Unit* unit) {                                            // ? its base may not be attacked
-    const Unit* base = baseOf(unit);
-    return base && base->isProtected;
+    return baseOf(unit) && baseOf(unit)->isProtected;                       // asked twice (9F7023, 9F7033)
 }
 struct Sighting { u32 unknown00; Ref<Unit> unit; };
 struct SightingNode { u32 unknown00; Ref<SightingNode> next; Ref<Sighting> sighting; };

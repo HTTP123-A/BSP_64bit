@@ -1,0 +1,171 @@
+# kept_effects.py - check: every effect that a script or our C++ asks for by name or number while a mission runs is in the list that is loaded with every
+# mission (src/x64/clean/own/effects/kept_effects.h), is defined in effects.lua, and has its particle and sound files.
+# Bug class (20/12, USN05, Burke torpedoes): Effect("BigBubbles") in a mission that loaded no submarine class. The game removes the table "Effects"
+# after loading, so the lookup gave nothing and the effect starter read address 0Ch. pcall in the script cannot catch that.
+# Callers read: scripts/global/*.lua and scripts/missions/**/*.lua (game data, not in git), src/x64/clean/own, src/game, src/shared.
+#   python -B tools/checks/kept_effects.py [game dir]      exit 0 = all kept, 1 = a hole (listed with its callers), 2 = INFRA (no game data here: build farm)
+#   python -B tools/checks/kept_effects.py --selftest      the real tree passes and six planted holes fail (used by player.py)
+#   python -B tools/checks/kept_effects.py --list          every effect and who asks for it
+import collections, os, re, sys
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+KEPT = 'src/x64/clean/own/effects/kept_effects.h'
+PRELOAD = 'src/x64/clean/own/effects/scene_record_preload_effects.cpp'
+def read(p): return open(p, encoding='latin-1').read()
+
+def game_dir(given=None):
+    for g in [given] if given else [os.path.join(R, 'out', 'game'), 'C:/BSP/BSP_Source/out/game']:
+        if os.path.isfile(g + '/scripts/datatables/autoload/effects.lua') and os.path.isfile(g + '/scripts/global/smartweapons.lua'): return g.replace('\\', '/')
+    return None
+
+def files(root, ends, skip=()):
+    for d, dn, fs in os.walk(root):
+        dn[:] = [x for x in dn if x not in skip]
+        for f in sorted(fs):
+            if f.lower().endswith(ends): yield os.path.join(d, f).replace('\\', '/')
+
+def lua_code(t):
+    """Lua text without comments, the lines kept; a "--" inside a string stays"""
+    return re.sub(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|--\[\[.*?\]\]|--[^\n]*', lambda m: m[0] if m[0][0] in '"\'' else '\n' * m[0].count('\n'), t, flags=re.S)
+def cpp_code(t):
+    return re.sub(r'"(?:\\.|[^"\\\n])*"|/\*.*?\*/|//[^\n]*', lambda m: m[0] if m[0][0] == '"' else '\n' * m[0].count('\n'), t, flags=re.S)
+
+def definitions(game):
+    """{number: (name, [particle files], [samples])} of effects.lua and the files loaded after it. efxPath as gamemode.lua sets it: the data have no
+    particles/realistic/gunshot_8inch.pes ... (GameMode = 1 is not supported by the mod); the choice of arcade / realistic class tables does not change it"""
+    out = {}; m = re.search(r'GameMode\s*=\s*(\d)', lua_code(read(game + '/gamemode.lua'))); efx = 'realistic/' if m and m[1] == '1' else 'arcade/'
+    for p in sorted(files(game + '/scripts/datatables/autoload', ('.lua',))):
+        t = lua_code(read(p))
+        if not re.search(r'\bEffects\b', t): continue
+        parts = re.split(r'(?m)^Effects\[(\d+)\]\s*=', t)
+        for n, b in zip(parts[1::2], parts[2::2]):
+            b = re.split(r'(?m)^\}', b)[0]
+            short = re.match(r'\s*\w+\("([^"]+)",\s*"([^"]+\.pes)"', b)           # zz_engine_fx.lua: flame("NAME", "FILE.pes", ...)
+            name = re.search(r'(?m)^(?:\t| {1,4})\["Name"\]\s*=\s*"([^"]+)"', b)
+            pes = [short[2]] if short else [x for a, f in re.findall(r'\["Particle"\]\s*=\s*(efxPath\s*\.\.\s*)?"([^"]+)"', b) for x in [efx + f if a else f]]
+            out[int(n)] = (short[1] if short else name[1] if name else None, pes, re.findall(r'\["Sample"\]\s*=\s*"([^"]+)"', b))
+    return out
+
+def lua_callers(texts, names):
+    """{effect name: [places]}: literal arguments of Effect, literals given to a function that passes a parameter on to Effect,
+    and any other text that is the name of an effect (tables of names, delayed calls)"""
+    want = collections.defaultdict(list); passers = {}
+    call = re.compile(r'(?<![\w.:"\'\[])Effect\s*[(,]\s*([^,)\n]+)')
+    for p, t in texts.items():
+        for m in call.finditer(t):
+            a = m[1].strip(); place = '%s:%d' % (p, t.count('\n', 0, m.start()) + 1)
+            q = re.fullmatch(r'["\']([^"\']*)["\']', a)
+            if q: want[q[1]].append(place); continue
+            f = list(re.finditer(r'\bfunction\s+([\w.:]+)\s*\(([^)]*)\)', t[:m.start()]))
+            ps = [x.strip() for x in f[-1][2].split(',')] if f else []
+            if a in ps: passers[f[-1][1]] = ps.index(a)
+        for m in re.finditer(r'"([^"\n]{3,60})"', t):
+            if m[1].lower() in names: want[m[1]].append('%s:%d' % (p, t.count('\n', 0, m.start()) + 1))
+    for fn, k in passers.items():
+        for p, t in texts.items():
+            for m in re.finditer(r'(?<!function )\b%s\s*\(([^()\n]*)\)' % re.escape(fn), t):
+                a = [x.strip() for x in m[1].split(',')]
+                q = re.fullmatch(r'"([^"]*)"', a[k]) if k < len(a) else None
+                if q: want[q[1]].append('%s:%d' % (p, t.count('\n', 0, m.start()) + 1))
+    return want
+
+def cpp_callers(texts, names, defs, engine_texts):
+    want = collections.defaultdict(list)
+    units = collections.defaultdict(str)                                       # a generated unit = its _calls.h and its .cpp files
+    for p, t in texts.items(): units[re.sub(r'(_calls\.h|_types\.h|_\d+\.cpp|\.\w+)$', '', p)] += t
+    for p, t in texts.items():
+        at = lambda m: '%s:%d' % (p, t.count('\n', 0, m.start()) + 1)
+        for m in re.finditer(r'(?<!\w)Effect\(\s*(?:[^"()\n?]*\?\s*"([^"]+)"\s*:\s*)?"([^"]+)"', t):         # Effect("X", ..), Effect(hit ? "X" : "Y", ..)
+            for x in (m[1], m[2]):
+                if x: want[x].append(at(m))
+        for m in re.finditer(r'PCall\w*\((?:c, )?"Effect",\s*\{c\.PushStr\("([^"]+)"\)', t): want[m[1]].append(at(m))
+        for m in re.finditer(r'"([^"\n]{3,60})"', t):
+            if m[1].lower() in names and 'Effect' in t: want[m[1]].append(at(m))
+        number = [(m, int(m[1], 0)) for m in re.finditer(r'\bk\w*Effect\w*\s*=\s*(\d+)\s*;', t) if int(m[1]) > 99 or 'Bubble' in m[0]]
+        number += [(m, int(m[1], 0)) for m in re.finditer(r'EffectHandle_Acquire\(&\w+,\s*(0x[0-9A-Fa-f]+|\d+)', t)]
+        number += [(m, int(m[1], 0)) for m in re.finditer(r'units::effectByName, \w+, \w+, 1, RET_EAX, (0x[0-9A-Fa-f]+|\d+)\)', t)]
+        number += [(m, int(k[1])) for m in re.finditer(r'EffectHandle_Acquire\(&\w+,\s*(k\w+)', t) for k in [re.search(r'\b%s = (\d+)' % m[1], t)] if k]
+        for m, n in number: want[defs[n][0] if n in defs and defs[n][0] else 'number %d' % n].append(at(m))
+        u = units[re.sub(r'(_calls\.h|_types\.h|_\d+\.cpp|\.\w+)$', '', p)]
+        if 'AcquireByName' in u:
+            for m in re.finditer(r'\btext::(\w+)', t):
+                x = engine_texts.get(m[1])
+                if x and x.lower() in names: want[x].append(at(m))
+    return want
+
+def load(game):
+    d = {}
+    d['defs'] = definitions(game)
+    d['have'] = {p[len(game) + 1:].lower() for s in ('particles', 'sound') for p in files(game + '/' + s, ('',))}
+    d['lua'] = {p[len(game) + 1:]: lua_code(read(p)) for s in ('global', 'missions') for p in files(game + '/scripts/' + s, ('.lua',))}
+    skip = ('tests', '_retired', 'exe')
+    d['cpp'] = {p[len(R) + 1:]: cpp_code(read(p)) for s in ('src/x64/clean/own', 'src/game', 'src/shared') for p in files(os.path.join(R, s), ('.cpp', '.h', '.inc'), skip)
+                if not p.endswith('kept_effects.h')}
+    d['cpp'] = {p: t for p, t in d['cpp'].items() if 'ffect' in t}
+    st = read(os.path.join(R, 'src/x64/patches/image/stubs.cpp')); d['stubs'] = cpp_code(st)
+    d['texts'] = dict(re.findall(r'constexpr uint32_t (\w+) = 0x[0-9A-F]+;\s*//.*?text "([^"]*)"', read(os.path.join(R, 'src/x64/clean/own/exe/addresses.h'))))
+    d['kept'] = read(os.path.join(R, KEPT)); d['preload'] = cpp_code(read(os.path.join(R, PRELOAD)))
+    return d
+
+def judge(d):
+    """(list of holes, {effect: callers})"""
+    bad = []; defs = d['defs']; by = {}
+    for n, (name, _, _) in sorted(defs.items()):
+        if name: by.setdefault(name.lower(), n)
+    kept = re.findall(r'(?m)^\s*\{"([^"]+)", "[^"]+"\},', d['kept'])
+    none = re.search(r'kNoSuchEffects\[\] = \{([^}]*)\}', d['kept']); none = {x.lower() for x in re.findall(r'"([^"]+)"', none[1])} if none else set()
+    low = {k.lower() for k in kept}
+    if 'callers' not in d: d['callers'] = [lua_callers(d['lua'], by), cpp_callers(d['cpp'], by, defs, d['texts'])]     # read once, the plants add to them
+    want = collections.defaultdict(list)
+    for part in d['callers'] + [lua_callers(d.get('more lua', {}), by), cpp_callers(d.get('more cpp', {}), by, defs, d['texts'])]:
+        for k, v in part.items(): want[k] += v
+    for n in re.findall(r'mov ecx, (\d{3})\b', d['stubs']):
+        if int(n) in defs and defs[int(n)][0]: want[defs[int(n)][0]].append('src/x64/patches/image/stubs.cpp')
+    for n in re.findall(r'"([^"\n]{3,60})"', d['stubs']):
+        if n.lower() in by: want[n].append('src/x64/patches/image/stubs.cpp')
+    asked = collections.defaultdict(list); spelled = {}
+    for k, v in want.items(): asked[k.lower()] += v; spelled.setdefault(k.lower(), k)
+    for k in sorted(asked):
+        who = '; '.join(sorted(set(asked[k]))[:3])
+        if k in none:
+            if k in by: bad.append('"%s" is in kNoSuchEffects but effects.lua has it now: move it to kKeptEffects' % spelled[k])
+        elif k not in by: bad.append('"%s" is not in effects.lua (no such effect), asked by %s' % (spelled[k], who))
+        elif k not in low: bad.append('"%s" (%d) is asked for but not kept, by %s: add it to %s' % (spelled[k], by[k], who, KEPT))
+    base = {f.rsplit('/', 1)[-1] for f in d['have']}
+    def there(f):                                                              # sounds are found by their file name; "planes.fev:EVENT" = an event of that project
+        f = f.replace('\\', '/').lower(); return f in d['have'] or not f.startswith('particles/') and f.split(':')[0].rsplit('/', 1)[-1] in base
+    for k in kept:
+        if k.lower() not in by: bad.append('kept "%s" is not in effects.lua' % k); continue
+        if k.lower() not in asked: bad.append('kept "%s": nobody asks for it any more, take it out' % k)
+        name, pes, snd = defs[by[k.lower()]]
+        bad += ['kept "%s": file %s is missing' % (k, f) for f in ['particles/' + x for x in pes] + snd if not there(f)]
+    if len(low) != len(kept): bad.append('an effect is in the list twice')
+    if not re.search(r'for \(const effects::KeptEffect& \w+ : effects::kKeptEffects\)', d['preload']): bad.append('%s does not load kKeptEffects' % PRELOAD)
+    return bad, asked
+
+def selftest(d):
+    plants = [
+        ('BigBubbles not in the list', {'kept': re.sub(r'(?m)^\s*\{"BigBubbles".*\n', '', d['kept'])}, '"BigBubbles" (63) is asked for but not kept'),
+        ('a script asks for a new effect', {'more lua': {'plant.lua': 'pcall(Effect, "NewName", p)\n'}}, '"NewName" is not in effects.lua'),
+        ('a script asks for an existing effect that is not listed', {'more lua': {'plant.lua': 'Effect("SubEmergeWater", p)\n'}}, '"SubEmergeWater" (392) is asked for but not kept'),
+        ('C++ asks for one that is not listed', {'more cpp': {'plant.cpp': 'h.Effect("SubEmergeWater", p);\n'}}, '"SubEmergeWater" (392) is asked for but not kept'),
+        ('a particle file is gone', {'have': d['have'] - {'particles/prop_bubbles.pes'}}, 'kept "BigBubbles": file particles/prop_bubbles.pes is missing'),
+        ('the preload does not use the list', {'preload': ''}, 'does not load kKeptEffects')]
+    ok = True
+    for what, change, expect in plants:
+        hit = any(expect in b for b in judge(dict(d, **change))[0]); ok &= hit
+        print('plant: %-58s %s' % (what, 'caught' if hit else 'NOT CAUGHT'))
+    return ok
+
+def main():
+    a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    game = game_dir(a[0] if a else None)
+    if not game: print('INFRA: no game data (effects.lua, smartweapons.lua) here: nothing compared'); return 2
+    d = load(game); bad, asked = judge(d)
+    if '--list' in sys.argv:
+        for k in sorted(asked): print('%-34s %3d places: %s' % (k, len(asked[k]), '; '.join(sorted(set(asked[k]))[:4])))
+    for b in bad: print('kept_effects:', b)
+    if not bad and '--selftest' in sys.argv and not selftest(d): bad = ['selftest']
+    print('kept_effects: %d effects asked for in %d scripts and %d C++ files, %s' % (len(asked), len(d['lua']), len(d['cpp']), 'FAIL (%d)' % len(bad) if bad else 'all kept, defined and with their files'))
+    return 1 if bad else 0
+
+if __name__ == '__main__': sys.exit(main())

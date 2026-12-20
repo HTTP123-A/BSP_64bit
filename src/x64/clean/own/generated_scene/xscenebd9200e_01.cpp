@@ -82,9 +82,12 @@ s32 VFS_CreateProviderForPath(VFS* self, s32 arg1, s32 arg2) {
     auto* object = &self->field_30;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        if (addressOf(object) != addressOf(object)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == child_4) return 0;
+        if (addressOf(child_0) == addressOf(object->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 result = callVirtual<s32>(child_0->field_8.get(), 1, {arg1, arg2});
         if (result != 0) return result;
+        if (addressOf(child_0) == addressOf(object->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         child_0 = child_0->field_0.get();
     }
 }
@@ -98,7 +101,10 @@ Object_14* VFS_FindMountedSystemName(VFS* self, Object_13* object) {
     vfs.field_0.address = addressOf(object2);
     for (;;) {
         auto* child_4 = object2->field_4.get();
+        if (vfs.field_0.address == 0 || vfs.field_0.address != addressOf(object2)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == child_4) return nullptr;
+        if (vfs.field_0.address == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(child_0) == at<u32>(vfs.field_0.address, 4)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* child_18 = child_0->field_18.get();
         const s32 value_0 = object->field_0;
         const s32 value_02 = child_18->field_8.field_0;
@@ -114,7 +120,10 @@ Object_14* VFS_FindMountedSystemName(VFS* self, Object_13* object) {
             else {
                 stricmp = exe::stricmp(object3->field_4, object->field_4);
             }
-            if (stricmp == 0) return child_0->field_18.get();
+            if (stricmp == 0) {
+                if (addressOf(child_0) == at<u32>(vfs.field_0.address, 4)) call(::game::exe::fn::crt::invalidParameter, 0);
+                return child_0->field_18.get();
+            }
         }
         exe::VFS_AdvanceMountIterator(&vfs);
         child_0 = vfs.field_4.get();
@@ -131,12 +140,17 @@ Object_16* VFS_FindFirstExtensionGroup(VFS* self, Object_16* object, Object_17* 
     Object_20* child_4{};
     for (;;) {
         auto* child_42 = object3->field_4.get();
+        if (addressOf(object3) != addressOf(object3)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == child_42) break;
+        if (addressOf(child_0) == addressOf(object3->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* child_02 = child_0->field_10.field_4->field_0.get();
         auto* object4 = &child_0->field_10;
         for (;;) {
+            if (addressOf(child_0) == addressOf(object3->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
             child_4 = object4->field_4.get();
+            if (addressOf(object4) != addressOf(object4)) call(::game::exe::fn::crt::invalidParameter, 0);
             if (child_02 == child_4) break;
+            if (addressOf(child_02) == addressOf(object4->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
             value_8 = child_02->field_8;
             value_0 = object2->field_0;
             if (value_8 == value_0) {
@@ -155,8 +169,10 @@ Object_16* VFS_FindFirstExtensionGroup(VFS* self, Object_16* object, Object_17* 
                     return object;
                 }
             }
+            if (addressOf(child_02) == addressOf(object4->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
             child_02 = child_02->field_0.get();
         }
+        if (addressOf(child_0) == addressOf(object3->field_4.get())) call(::game::exe::fn::crt::invalidParameter, 0);
         child_0 = child_0->field_0.get();
     }
     auto* child_43 = object3->field_4.get();
@@ -167,8 +183,16 @@ Object_16* VFS_FindFirstExtensionGroup(VFS* self, Object_16* object, Object_17* 
 
 // BDB2E0
 s32 VfsSearchGroup_SelectValueList(Object_21* object, s32 arg2) {
-    if (arg2 == 0) return object->field_4 + 16;
-    if (arg2 == 1) return object->field_4 + 28;
+    if (arg2 == 0) {
+        if (at<u32>(object, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (u32(object->field_4) == at<u32>(at<u32>(object, 0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
+        return object->field_4 + 16;
+    }
+    if (arg2 == 1) {
+        if (at<u32>(object, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (u32(object->field_4) == at<u32>(at<u32>(object, 0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
+        return object->field_4 + 28;
+    }
     return 0;
 }
 

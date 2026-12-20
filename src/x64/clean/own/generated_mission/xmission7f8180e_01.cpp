@@ -1,5 +1,6 @@
 // xmission7f8180e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission7f8180e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -176,8 +177,13 @@ bool SupportSite_CanSupplyClass(SupportSite* self, s32 arg1) {
         local.field_4.address = addressOf(child_0);
         for (;;) {
             auto* child_4 = object->field_4.get();
+            checked::checkIteratorOwner(local.field_0.address, addressOf(object));
             if (child_0 == child_4) break;
-            if (child_0->field_C == arg1 && child_0->field_10 == 0) return false;
+            checked::checkIteratorNode(local.field_0.address, local.field_4.address);
+            if (child_0->field_C == arg1) {
+                checked::checkIterator(local.field_4.address != at<u32>(local.field_0.address, 4));
+                if (child_0->field_10 == 0) return false;
+            }
             exe::function_4E6050(&local);
             child_0 = local.field_4.get();
         }

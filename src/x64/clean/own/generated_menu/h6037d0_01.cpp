@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h6037d0_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6037d0 {
@@ -28,6 +29,7 @@ void HudPauseScreen_UpdateHints(HudPauseScreen* self) {
             string.length = self->field_134 + selectedIndex;
             PooledStringList pooledStringList{};
             auto* result2 = exe::function_5FD220(object, &pooledStringList.field_C, &string);
+            checked::checkIteratorOwner(at<u32>(result2, 0), addressOf(object));
             if (result2->awardTracker_4.get() == p) {
                 string.length = self->field_138 + self->field_134;
                 Ref<char> local{};
@@ -43,12 +45,16 @@ void HudPauseScreen_UpdateHints(HudPauseScreen* self) {
                 for (;;) {
                     p2 = pointer<char>(part<s32>(object->items_1, 3));
                     pooledStringList.awardTracker_10.address = addressOf(p2);
+                    checked::checkIteratorOwner(addressOf(length2), addressOf(object));
                     if (characters2 == pooledStringList.awardTracker_10.get()) break;
+                    checked::checkIteratorNode(addressOf(length2), addressOf(characters2));
                     Object_2* length3 = pointer<Object_2>(string.length);
                     if (at<s32>(characters2, 12) < s32(addressOf(length3))) {
-                        if (addressOf(characters2) == u32(part<s32>(length2->items_1, 3))) length3 = pointer<Object_2>(string.length);
+                        checked::checkIterator(addressOf(characters2) != u32(part<s32>(length2->items_1, 3)));
                         if (s32(addressOf(length3) - local.address) >= s32(addressOf(length3)) - at<s32>(characters2, 12)) {
+                            checked::checkIterator(addressOf(characters2) != u32(part<s32>(length2->items_1, 3)));
                             local.address = at<s32>(characters2, 12);
+                            checked::checkIterator(addressOf(characters2) != u32(part<s32>(length2->items_1, 3)));
                             exe::NativeString_AssignHeader(&string4, characters2 + 16);
                         }
                     }
@@ -64,19 +70,23 @@ void HudPauseScreen_UpdateHints(HudPauseScreen* self) {
                 HintDefinition& hintDefinition = hintDefinition_.part;
                 exe::function_5FD650(&hintDefinition);
                 char* p3 = pointer<char>(at<s32>(pooledStringList.awardTracker_4.get(), 0));
+                const u32 listOwner = addressOf(&pooledStringList);
                 s32 value = 1;
                 bool leave = false;
                 for (;;) {
                     pooledStringList.awardTracker_10.address = pooledStringList.awardTracker_4.address;
+                    checked::checkIteratorOwner(listOwner, addressOf(&pooledStringList));
                     if (p3 == pooledStringList.awardTracker_10.get()) {
                         leave = true;
                         break;
                     }
                     if (string.length - s32(local.address) == value) break;
                     ++value;
+                    checked::checkIteratorNode(listOwner, addressOf(p3));
                     p3 = pointer<char>(at<s32>(p3, 0));
                 }
                 if (!leave) {
+                    checked::checkIteratorNode(listOwner, addressOf(p3));
                     auto* string5 = as<String>(p3 + 8);
                     string3.assign(*string5);
                 }

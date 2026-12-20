@@ -1,5 +1,6 @@
 // xmenu543bb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu543bb0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -362,14 +363,16 @@ void DebugTextList_Clear(DebugTextList* self) {
         if (!child_4) break;
         const u32 value3 = s32(object->field_8.address - addressOf(child_4)) / 36;
         if (value >= value3) break;
-        auto* child_42 = object->field_4.get();
+        checked::checkIndex<36>(object, value);
         Object_17* object2 = pointer<Object_17>(at<s32>(object->field_4, value2 + 32));
         if (object2) callVirtual(object2, 1, {1});
         ++value;
         value2 += 36;
     }
     auto* child_8 = object->field_8.get();
+    checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
     auto* child_43 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_43), at<u32>(object, 8));
     if (child_43 == child_8) return;
     auto* child_82 = object->field_8.get();
     exe::TMPL_ByteSboPair_Copy(child_8, child_82, child_43);

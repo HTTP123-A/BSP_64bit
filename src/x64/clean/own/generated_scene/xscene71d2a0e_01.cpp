@@ -1,5 +1,6 @@
 // xscene71d2a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene71d2a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -110,7 +111,9 @@ void RefPtr_Assign(RefPtr* self, Ref<Object_10>* to) {
 // 71F3E0
 s32 function_71F3E0(Object_11* self, s32 arg1) {
     const s32 value_4 = self->field_4;
-    const s32 value = value_4 + arg1 * 12;
+    ::game::checked::checkIteratorRange(value_4, self->field_8);
+    const s32 value = s32(u32(value_4) + u32(arg1) * 12u);
+    ::game::checked::checkIteratorPoint(self, value);
     const s32 moveForward = exe::STL_Vector12_MoveForward(value + 12, self->field_8, value);
     self->field_8 -= 12;
     return moveForward;

@@ -1,5 +1,6 @@
 // xscript87d7b0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript87d7b0f_calls.h"
 
 namespace game::xscript87d7b0f {
@@ -65,7 +66,7 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
         else {
             s32 value_82 = object->field_8;
             string.length = value_82;
-            if (value_4 > u32(value_82)) value_82 = string.length;
+            checked::checkIteratorRange(u32(value_4), u32(value_82));
             insertOne = exe::STL_CheckedFloatVector_InsertOne(object, advance(&string, 316), object, value_82, advance(&string, 8));
         }
         exe::LuaObject_Destruct(advance(&string, 36), insertOne);
@@ -83,6 +84,7 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
         else {
             const s32 value_84 = object2->field_8;
             string.length = value_84;
+            checked::checkIteratorRange(u32(value_42), u32(value_84));
             insertOne2 = exe::STL_CheckedFloatVector_InsertOne(object2, advance(&string, 332), object2, string.length, advance(&string, 8));
         }
         exe::LuaObject_Destruct(advance(&string, 36), insertOne2);
@@ -100,7 +102,7 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
         else {
             s32 value_86 = object3->field_8;
             string.length = value_86;
-            if (value_43 > u32(value_86)) value_86 = string.length;
+            checked::checkIteratorRange(u32(value_43), u32(value_86));
             insertOne3 = exe::STL_CheckedFloatVector_InsertOne(object3, advance(&string, 324), object3, value_86, advance(&string, 8));
         }
         exe::LuaObject_Destruct(advance(&string, 36), insertOne3);
@@ -118,6 +120,7 @@ void GlobalConfig_LoadFromLuaGlobals(GlobalConfig* self) {
         else {
             const s32 value_542 = self->field_54;
             void* p = &self->field_4C;
+            checked::checkIteratorRange(u32(value_50), u32(value_542));
             insertOne4 = exe::STL_CheckedFloatVector_InsertOne(p, advance(&string, 12), p, value_542, advance(&string, 8));
         }
         exe::LuaObject_Destruct(advance(&string, 36), insertOne4);

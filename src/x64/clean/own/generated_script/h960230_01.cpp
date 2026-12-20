@@ -1,4 +1,5 @@
 // by hand: fix_rest, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h960230_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -365,12 +366,17 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
             else {
                 char* child_84 = pointer<char>(construct->field_C.field_8);
                 char* p = pointer<char>(at<s32>(child_84, 0));
+                checked::checkIterator(p != child_84);
                 construct->deviceClass_38.address = at<s32>(p, 8);
             }
             char* p2 = pointer<char>(at<s32>(pointer<u8>(construct->field_C.field_8), 0));
             node = addressOf(p2);
             for (;;) {
-                if (p2 == pointer<char>(construct->field_C.field_8)) break;
+                const u32 listOwner = addressOf(construct) + 16u;
+                const u32 listEnd = u32(construct->field_C.field_8);
+                checked::checkIterator(listOwner == addressOf(construct) + 16u);
+                if (addressOf(p2) == listEnd) break;
+                checked::checkIterator(addressOf(p2) != at<u32>(pointer<char>(listOwner), 4));
                 effectHandle.field_0 = exe::DeviceClass_ResolveFromLua(at<s32>(pointer<char>(node), 8), 1);
                 gunPlatform = pointer<GunPlatform>(frame.current);
                 child_20 = gunPlatform->field_20.get();
@@ -384,6 +390,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                     letGo(pointer<void>(value_012));
                 }
                 characters = pointer<char>(node);
+                checked::checkIterator(addressOf(characters) != at<u32>(pointer<char>(frame.current), 20));
                 p2 = pointer<char>(at<s32>(characters, 0));
                 construct = pointer<GunPlatform>(frame.current);
                 node = addressOf(p2);
@@ -461,6 +468,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                     }
                     else {
                         child_82 = object->field_8.get();
+                        checked::checkIteratorRange(u32(value_4), addressOf(child_82));
                         u32 inserted[2]{};
                         exe::function_441F30(object, inserted, object, child_82, &frame.number);
                     }
@@ -527,7 +535,8 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
             const s32 value_44 = object3->field_4;
             const s32 value5 = value_44 != 0 ? object3->field_8 - value_44 >> 4 : 0;
             const s32 value6 = value5 - 1;
-            Object_19* object4 = pointer<Object_19>(value6 * 16 + object3->field_4);
+            checked::checkIndexShift<4>(object3, u32(value6));
+            Object_19* object4 = pointer<Object_19>(u32(value6) * 16u + u32(object3->field_4));
             exe::LuaObject_Construct(&frame.entryObject);
             exe::LuaObject_Construct(&frame.luaObject7);
             exe::LuaObject_IterateFirst(&frame.luaObject8, &frame.entryObject, &frame.luaObject7);
@@ -544,6 +553,7 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                     }
                     else {
                         child_85 = object4->field_8.get();
+                        checked::checkIteratorRange(u32(value_42), addressOf(child_85));
                         u32 inserted[2]{};
                         exe::function_441F30(object4, inserted, object4, child_85, &frame.number);
                     }
@@ -948,10 +958,10 @@ void VehicleClass_ReadLuaFields(VehicleClass* self, LuaObject* luaObject) {
                         value12 = s32(gunPlatform8->deviceClass_8.address - addressOf(child_44)) / 20;
                         if (value12 > addressOf(object15)) break;
                     }
-                    exe::function_95D850(gunPlatform8, &object15->field_1, 0, 0, 0, 0, 0);
+                    exe::function_95D850(gunPlatform8, advance(object15, 1), 0, 0, 0, 0, 0);
                 } while (false);
-                auto* child_45 = gunPlatform8->field_4.get();
-                auto* object16 = as<Object_29>(advance(gunPlatform8->field_4.get(), s32(addressOf(object15)) * 20));
+                checked::checkIndex<20>(gunPlatform8, addressOf(object15));
+                auto* object16 = as<Object_29>(advance(gunPlatform8->field_4.get(), s32(addressOf(object15) * 20u)));
                 object16->field_0 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&frame.luaObject4, &frame.luaObject5, kText_SizeHorizontal), 2.5f);
                 exe::LuaObject_Destruct(&frame.luaObject5);
                 object16->field_4 = exe::LuaReference_GetFloatOrDefault(exe::LuaObject_GetByName(&frame.luaObject4, &frame.luaObject5, kText_SizeVertical), 1.5f);

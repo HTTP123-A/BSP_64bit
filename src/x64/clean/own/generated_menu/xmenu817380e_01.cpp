@@ -1,5 +1,6 @@
 // xmenu817380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu817380e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -20,8 +21,8 @@ void Unit_BroadcastControlledPartFlag(Unit* self, s32 arg1) {
 
 // 846FD0
 ShipyardSlot* function_846FD0(Object_3* self, ShipyardSlot* out, s32 index) {
-    const s32 value_794 = self->field_794;
-    exe::ShipyardSlot_CopyConstruct(out, index * 76 + self->field_794);
+    checked::checkIndex<76>(advance(self, 1936), index);
+    exe::ShipyardSlot_CopyConstruct(out, s32(u32(index) * 76 + self->field_794));
     return out;
 }
 

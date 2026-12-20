@@ -1,5 +1,6 @@
 // xscript555060e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript555060e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -41,7 +42,9 @@ Object_3* function_5578C0(Object_3* self, Object_4* object) {
     self->field_8.address = addressOf(result);
     self->field_C = addressOf(advance(result, s32(addressOf(bad_alloc_std)) * 20));
     auto* child_8 = object->field_8.get();
+    checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
     auto* child_42 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_42), object->field_8.address);
     const s32 value = addressOf(child_42) & 0xFFFFFF00u;
     self->field_8.address = addressOf(exe::function_555060(child_42, child_8, self->field_4, self, value, value));
     return self;

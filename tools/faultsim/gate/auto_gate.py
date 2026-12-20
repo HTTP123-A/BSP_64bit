@@ -6,8 +6,9 @@ rows + sample against the previous gated build, see fastlist.py; a40 as the main
 Done builds: faultsim_data\\gate\\auto_done.txt (delete a line to gate it again). --loop: checks every 5 min; pid in faultsim_data\\gate\\auto_gate.pid (a second
 --loop refuses while it lives); stop = create faultsim_data\\gate\\auto_gate.STOP (checked every 5 min, removed on exit) or kill the pid. Runs on WINDOWS: gate.py needs the
 local trees (git archive, abi_check) and g2_status.txt; big only runs the shards. Start detached: see FAULT_SIM_PLAN.md "auto_gate"."""
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os, re, sys, time, subprocess
-HERE = os.path.dirname(os.path.abspath(__file__)); SUB = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub'
+HERE = os.path.dirname(os.path.abspath(__file__)); SUB = _OPS + r'\agents\sub'
 ST = SUB + r'\g2_status.txt'; DONE = SUB + r'\faultsim_data\gate\auto_done.txt'
 HOSTS = os.environ.get('GATE_HOSTS', 'a40:84,big:14,pctest:4')
 def packages():
@@ -62,8 +63,9 @@ def gate1(b, tree, rev):
         head = 'INFRA no report (exit %s): %s' % (r.returncode, (r.stderr.strip().splitlines() or ['?'])[-1][:200])
     steps = re.search(r': (PASS|FAIL \([^)]*\))', head); u3 = next((l for l in r.stdout.splitlines() if l.startswith('U3')), '')
     new = re.search(r'(\d+) NEW rows[^:(]*(?::([^()]*))?', u3)
-    post('[fault-sim gate %s %s] %s%s wall %.0f s%s, report faultsim_data\\gate\\g_%s.txt' % (b, time.strftime('%H:%M'), verdict,
-         (' ' + steps.group(1)[4:]) if steps and verdict == 'FAIL' else '', time.time() - t0, (', U3 NEW rows %s%s' % (new.group(1), (':' + new.group(2)[:120]) if new.group(2) else '')) if new else '', rev))
+    missing = next((' ' + l for l in r.stdout.splitlines() if l.startswith('U4 NOT RUN:')), '')
+    post('[fault-sim gate %s %s] %s%s%s wall %.0f s%s, report faultsim_data\\gate\\g_%s.txt' % (b, time.strftime('%H:%M'), verdict,
+         (' ' + steps.group(1)[4:]) if steps and verdict == 'FAIL' else '', missing, time.time() - t0, (', U3 NEW rows %s%s' % (new.group(1), (':' + new.group(2)[:120]) if new.group(2) else '')) if new else '', rev))
     with open(DONE, 'a', encoding='utf-8') as f: f.write('%s %s %s %s\n' % (b, rev, verdict, time.strftime('%Y-%m-%d_%H:%M')))
 def once(only=None):
     d = done()

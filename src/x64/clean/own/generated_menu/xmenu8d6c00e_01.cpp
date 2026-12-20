@@ -1,5 +1,6 @@
 // xmenu8d6c00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu8d6c00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -134,9 +135,12 @@ s32 function_8DD240(Object_5* self, Object_7* child_3D02) {
     auto* object = &self->field_24;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return 0;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         const s32 value_8 = child_0->field_8;
         if (exe::function_8DC4A0(value_8, child_3D02)) return value_8;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -658,12 +662,13 @@ void MissionScoring_CaptureAwards(MissionScoring* self, u32 arg1, s32 arg2, s32 
     if (arg1 <= 7u) {
         const s32 value = arg1 * 644;
         ++at<s32>(self, value + 376);
-        auto* object = as<Object_20>(&self->vtable[value]);
+        auto* object = as<Object_20>(advance(&self->vtable[0], value));
         exe::NativeString_Assign(&string, kText_GA_DN);
         const s32 value_4 = object->field_70.field_4;
         auto* object2 = &object->field_70;
         u32 local[2]{};
         auto* result = exe::function_4C8B80(object2, local, &string);
+        checked::checkIteratorOwner(at<u32>(result, 0), addressOf(object2));
         const bool yes = result->field_4 == value_4 && arg2 == 12;
         string.destroy();
         if (yes) {
@@ -674,6 +679,7 @@ void MissionScoring_CaptureAwards(MissionScoring* self, u32 arg1, s32 arg2, s32 
         exe::NativeString_Assign(&string, kText_GA_AI);
         const s32 value_42 = object2->field_4;
         auto* result2 = as<Object_23>(exe::function_4C8B80(object2, local, &string));
+        checked::checkIteratorOwner(at<u32>(result2, 0), addressOf(object2));
         const bool yes2 = result2->field_4 == value_42 && arg3 == 49;
         string.destroy();
         if (yes2) {

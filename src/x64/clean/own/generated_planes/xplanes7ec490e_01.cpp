@@ -1,5 +1,6 @@
 // xplanes7ec490e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes7ec490e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -161,7 +162,7 @@ void PlaneFxComponent_LoadFromClass(PlaneFxComponent* self, Entity* entity, s32 
         do {
             auto* child_4 = local.field_4.get();
             effectHandle.field_4 = float(double(s32(effectHandle.field_0.address)) / value5);
-            if (!child_4 || addressOf(object) >= u32(local.field_8 - s32(addressOf(child_4)) >> 2)) child_4 = local.field_4.get();
+            checked::checkIndex<4>(&local, addressOf(object));
             object = advance(object, 1);
             effectHandle.field_0.address = addressOf(object);
             at<float>(child_4, s32(addressOf(object)) * 4 + -4) = float(effectHandle.field_4 * at<double>(&string, 0) + uniformFloatRange);
@@ -170,27 +171,19 @@ void PlaneFxComponent_LoadFromClass(PlaneFxComponent* self, Entity* entity, s32 
     u32 value6 = 1u;
     Object_15* child_42{};
     u32 value7{};
-    s32 value_8{};
     Object_15* child_43{};
     u32 value8{};
     for (;;) {
         child_42 = local.field_4.get();
         if (!child_42 || value6 >= u32(local.field_8 - s32(addressOf(child_42)) >> 2)) break;
-        do {
-            value8 = value6 + 1;
-            value7 = exe::RandomThreads_NextU32(1) % value8;
-            child_43 = local.field_4.get();
-            if (child_43) {
-                value_8 = local.field_8;
-                if (value7 < u32(value_8 - s32(addressOf(child_43)) >> 2)) break;
-            }
-            value_8 = local.field_8;
-            child_43 = local.field_4.get();
-        } while (false);
-        auto* p3 = &child_43->items_0[s32(value7)];
-        if (!child_43 || value6 >= u32(value_8 - s32(addressOf(child_43)) >> 2)) child_43 = local.field_4.get();
-        const double value_0 = child_43->items_0[s32(value6)];
-        child_43->items_0[s32(value6)] = *p3;
+        value8 = value6 + 1;
+        value7 = exe::RandomThreads_NextU32(1) % value8;
+        checked::checkIndex<4>(&local, value7);
+        child_43 = local.field_4.get();
+        auto* p3 = as<float>(advance(child_43, s32(value7 << 2)));
+        checked::checkIndex<4>(&local, value6);
+        const double value_0 = at<float>(child_43, s32(value6 << 2));
+        at<float>(child_43, s32(value6 << 2)) = *p3;
         *p3 = float(value_0);
         value6 = value8;
     }
@@ -236,16 +229,16 @@ void PlaneFxComponent_LoadFromClass(PlaneFxComponent* self, Entity* entity, s32 
                     exe::PodArray4_Reserve(podArray4, value11);
                 }
             }
-            auto* p4 = as<Ref<Object_16>>(podArray4->field_0.get() + podArray4->field_4);
+            auto* p4 = as<Ref<Object_16>>(advance(podArray4->field_0, s32(u32(podArray4->field_4) << 2)));
             if (p4) (*p4).address = addressOf(allocate2);
             ++podArray4->field_4;
             const s32 value12 = value_140 <= 1 ? -1 : value9;
             auto* child_6F4 = entity->field_6F4.get();
             const s32 value13 = !child_6F4 ? 0 : child_6F4->field_160;
             auto* child_44 = local.field_4.get();
-            auto* object2 = podArray4->field_0.get()[value9].get();
-            if (!child_44 || u32(value9) >= u32(local.field_8 - s32(addressOf(child_44)) >> 2)) child_44 = local.field_4.get();
-            const s32 value_02 = bitsOf(child_44->items_0[value9]);
+            auto* object2 = advance(podArray4->field_0, s32(u32(value9) << 2))->get();
+            checked::checkIndex<4>(&local, value9);
+            const s32 value_02 = bitsOf(at<float>(child_44, s32(u32(value9) << 2)));
             callVirtual(object2, 0, {exe::Entity_GetVisualClassField160(entity), value13, value12, value_02});
             ++value9;
         } while (value9 < value_140);

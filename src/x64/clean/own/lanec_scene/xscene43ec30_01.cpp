@@ -236,6 +236,8 @@ void* STL_UnsignedByteMap_Subscript(Object_31* self, u32* to) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
+    if (!addressOf(self)) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(child_4) == at<u32>(u32(addressOf(self)), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return &child_4->field_10;
 }
 
@@ -285,8 +287,13 @@ s32 STL_inst(Object_28* self, s32 index) {
     s32 value = 0;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        if (addressOf(object) != addressOf(object)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == child_4) return 0;
-        if (value == index) return child_0->field_8;
+        if (value == index) {
+            if (child_0 == object->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
+            return child_0->field_8;
+        }
+        if (child_0 == object->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
         child_0 = child_0->field_0.get();
         ++value;
     }
@@ -347,6 +354,7 @@ Object_2* ResourceNameTree_FindEquivalent(ResourceNameTree* self, Object_2* obje
     const s32 lowerBound = exe::ResourceNameTree_LowerBound(self, arg2);
     Object_3 local{};
     local.field_4 = lowerBound;
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
     local.resourceNameTree_0.address = addressOf(self);
     Object_3 local2{};

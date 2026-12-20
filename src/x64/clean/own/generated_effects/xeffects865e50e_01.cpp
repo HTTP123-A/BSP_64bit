@@ -1,5 +1,6 @@
 // xeffects865e50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects865e50e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -21,6 +22,7 @@ void EffectManager_FlushPendingDeletes(EffectManager* self) {
     while (self->field_C != 0) {
         auto* child_8 = self->field_8.get();
         auto* child_0 = child_8->field_0.get();
+        checked::checkIterator(child_0 != child_8);
         auto* child_82 = child_0->field_8.get();
         if (child_82) {
             callVirtual(child_82, 1, {1});
@@ -28,6 +30,7 @@ void EffectManager_FlushPendingDeletes(EffectManager* self) {
         }
         auto* child_83 = self->field_8.get();
         auto* child_02 = child_83->field_0.get();
+        checked::checkIterator(child_02 != child_83);
         if (child_02 != self->field_8.get()) {
             (*child_02->field_4.get()).address = child_02->field_0.address;
             child_02->field_0->field_4.address = child_02->field_4.address;
@@ -231,13 +234,13 @@ at873DD2:
 // 876DA0
 Object_23* DamageableClass_FindFirstEffectRow(DamageableClass* self, s32 arg1, s32 arg2) {
     u32 value = 0u;
-    s32 value2 = 0;
+    u32 value2 = 0;
     for (;;) {
         const s32 pointsCapacitySign = self->pointsCapacitySign;
         if (pointsCapacitySign == 0) break;
-        const u32 value3 = (self->pointsBuf - pointsCapacitySign) / 48;
+        const u32 value3 = (s32(u32(self->pointsBuf) - pointsCapacitySign)) / 48;
         if (value >= value3) break;
-        const s32 pointsCapacitySign2 = self->pointsCapacitySign;
+        checked::checkIndex<48>(advance(self, 0x18), value);
         Object_23* object = pointer<Object_23>(self->pointsCapacitySign + value2);
         if (object->field_4 == arg1 && object->field_8 == arg2) return object;
         ++value;

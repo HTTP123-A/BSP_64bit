@@ -31,16 +31,16 @@ Content read(const std::string& path) {
     const File file(path, false);
     u32 size[2] = {};
     if (!file.isOpen() || !ask(exe::var::imports::fileSize, {file.handle(), &size})) return {};
-    Content content{game::allocate(size[0]), size[0]};
+    Content content{game::allocate(size[0]), size[0], true};
     u32 done = 0;
-    if (ask(exe::var::imports::readFile, {file.handle(), content.data, content.size, &done, 0}) && done == content.size) return content;
+    if (ask(exe::var::imports::readFile, {file.handle(), content.data, content.size, &done, 0})) return content;                          // BEAC63: only the answer is tested
     game::release(content.data);
-    return {nullptr, content.size};
+    return {nullptr, content.size, true};
 }
 bool write(const std::string& path, const void* data, u32 size) {
     const File file(path, true);
     u32 done = 0;
-    return file.isOpen() && ask(exe::var::imports::writeFile, {file.handle(), data, size, &done, 0}) && done == size;                           // a full disk is an error, too
+    return file.isOpen() && ask(exe::var::imports::writeFile, {file.handle(), data, size, &done, 0});                           // BEAD45: only the answer is tested; it is 0 on a full disk
 }
 void erase(const std::string& path) { ask(exe::var::imports::deleteFile, {Path(path).get()}); }
 bool touch(const std::string& path) {

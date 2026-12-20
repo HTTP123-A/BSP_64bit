@@ -56,7 +56,9 @@ SceneCamera& sceneCamera() {
 void cameraFromUnitWorld(Call& call) {
     Unit* const unit = call.object(0);
     if (unit == nullptr) return;
-    const Vec3 &from = unit->place(), &to = sceneCamera().world.place;
+    // DIFFS1219: as 8BF355..8BF3F4: the camera is brought up to date and its place COPIED before the unit's place is (414DB0 at 8BF3A9 may write over it)
+    const Vec3 to = sceneCamera().world.place;
+    const Vec3& from = unit->place();
     call.pushVector({to.x - from.x, to.y - from.y, to.z - from.z});
 }
 void cameraFromUnitLocal(Call& call) {
@@ -70,10 +72,16 @@ void cameraFromUnitLocal(Call& call) {
 // GetCameraState() -> {Position, Rotation in degrees 0 .. 360, Zoom}
 void getCameraState(Call& call) {
     SceneCamera& camera = sceneCamera();
-    constexpr double kManyTurns = 131.946899, kTurn = 6.28318548;            // keeps the angle above 0
+    constexpr double kManyTurns = 131.9468994140625, kTurn = 6.2831854820251465;            // keeps the angle above 0
     float angle[3];
     turnsOf(camera.world, angle);
-    for (float& a : angle) a = static_cast<float>(std::fmod(static_cast<double>(static_cast<float>(a + kManyTurns)), kTurn) / kPi * 180.0);
+    // DIFFS1219: as 8BF870..8BF8AF: the remainder of BF857A is stored as a float (fstp dword 8BF88D) before `fdiv qword pi; fmul qword 180`, and those two
+    // round at the x87 precision: at 24 bits each one to a float, at 53 bits to a double (fstp dword at the end)
+    const bool float24 = (game::cpu().cw & 0x300) == 0;
+    for (float& a : angle) {
+        const float turned = static_cast<float>(std::fmod(static_cast<double>(static_cast<float>(a + kManyTurns)), kTurn));
+        a = float24 ? static_cast<float>(static_cast<double>(static_cast<float>(turned / static_cast<double>(kPi))) * 180.0) : static_cast<float>(turned / static_cast<double>(kPi) * 180.0);
+    }
     lua_cpp::LuaTable table(call);
     const auto add = [&](const char* name, const Vec3& v) {
         addTable(&table.value, game::OwnedString(name));
@@ -85,9 +93,12 @@ void getCameraState(Call& call) {
     const game::OwnedString zoom("Zoom");
     lua_cpp::setNumber(&table.value, reinterpret_cast<const lua_cpp::NativeString*>(static_cast<const String*>(&zoom)), usualViewAngle() / camera.viewAngle);
 }
+// the exe reads the three arguments first, in their order (8BFBA6, 8BFC05, 8BFC60), then places and zooms the camera
 void movCamSetPosRotZoom(Call& call) {
-    setPositionAndTurn(movieCamera(), call.vector(0), call.vector(1));
-    setZoom(movieCamera(), call.number(2));
+    const Vec3 place = call.vector(0), turn = call.vector(1);
+    const float zoom = call.number(2);
+    setPositionAndTurn(movieCamera(), place, turn);
+    setZoom(movieCamera(), zoom);
 }
 // GetDistFromCrosshair(unit): how far from the middle of the picture, 1 = one view angle
 void getDistFromCrosshair(Call& call) {
@@ -190,7 +201,15 @@ void getConfiguredInput(Call& call) {
     pushTexts(call, second);
 }
 // HackPressInput(input [, value [, function [, seconds]]])
-void hackPressInput(Call& call) { pressInput(call.integer(0), call.number(1, 1.0f), game::OwnedString(call.has(2) ? call.text(2) : ""), call.number(3, 0.0f)); }
+// the exe reads the arguments in their order (8D0534, 8D0582, 8D05D6, 8D0658); the name is copied while its argument is still held
+void hackPressInput(Call& call) {
+    const int32_t input = call.integer(0);
+    const float value = call.number(1, 1.0f);
+    game::OwnedString name;
+    if (call.has(2)) call.read(2, [&name](const LuaObject* o) { const char* const text = lua_cpp::toText(o); name.assign(text != nullptr ? std::string_view(text) : std::string_view()); });
+    const float seconds = call.number(3, 0.0f);
+    pressInput(input, value, name, seconds);
+}
 // ForceEnableInput(input, forbid it again ?)
 void forceEnableInput(Call& call) {
     if (call.boolean(1)) forbidInput(call.integer(0));

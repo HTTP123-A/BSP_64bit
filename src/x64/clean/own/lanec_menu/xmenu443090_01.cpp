@@ -1,5 +1,6 @@
 // xmenu443090_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu443090_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -201,7 +202,9 @@ Object_19* STL_CheckedDwordVector_CopyConstruct_4F6210(Object_19* self, Object_2
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
     const s32 value_8 = source->field_8;
+    checked::checkIteratorRange(source->field_4, value_8);
     const s32 value_42 = source->field_4;
+    checked::checkIteratorRange(value_42, source->field_8);
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 2;
     const s32 value2 = value * 4;
@@ -213,6 +216,8 @@ Object_19* STL_CheckedDwordVector_CopyConstruct_4F6210(Object_19* self, Object_2
 
 // 519E00
 Object_22* function_519E00(Object_22* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(at<u32>(self, 4) != at<u32>(at<u32>(self, 0), 4));
     self->field_4.address = self->field_4->field_0.address;
     return self;
 }
@@ -258,7 +263,9 @@ Object_31* STL_CheckedDwordVector_CopyConstruct_712040(Object_31* self, Object_3
     self->field_8 = allocate2;
     self->field_C = allocate2 + s32(value * 4);
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const s32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value_43 = self->field_4;
     const s32 value2 = value_8 - value_42 >> 2;
     const s32 value3 = value2 * 4;
@@ -486,7 +493,7 @@ void luaC_freeall(Object_29* self) {
 
 // AAC930
 s32 function_AAC930(Object_1* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<20>(self, arg1);
     return self->field_4 + arg1 * 20;
 }
 

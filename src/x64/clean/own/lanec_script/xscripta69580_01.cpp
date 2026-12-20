@@ -1,5 +1,6 @@
 // xscripta69580_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscripta69580_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -615,12 +616,21 @@ void MaterialDiagnostics_RecordDraw(MaterialDiagnostics* self, Effect* effect, s
     auto* materialRecordVector = &self->field_68C;
     auto* child_4 = materialRecordVector->field_4.get();
     Object_36* object = nullptr;
+    checked::checkIteratorRange(addressOf(child_4), materialRecordVector->field_8.address);
     for (;;) {
         auto* child_8 = materialRecordVector->field_8.get();
+        checked::checkIteratorRange(materialRecordVector->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(materialRecordVector) == addressOf(materialRecordVector));
         if (child_4 == child_8) break;
-        if (child_4->effect_0.get() == effect && exe::NativeString_EqualsInsensitive(&child_4->field_11C, string.length + 1668)) {
-            object = child_4;
+        checked::checkIterator(addressOf(child_4) < materialRecordVector->field_8.address);
+        if (child_4->effect_0.get() == effect) {
+            checked::checkIterator(addressOf(child_4) < materialRecordVector->field_8.address);
+            if (exe::NativeString_EqualsInsensitive(&child_4->field_11C, string.length + 1668)) {
+                checked::checkIterator(addressOf(child_4) < materialRecordVector->field_8.address);
+                object = child_4;
+            }
         }
+        checked::checkIterator(addressOf(child_4) < materialRecordVector->field_8.address);
         child_4 = advance(child_4, 300);
     }
     MaterialDiagnosticsRecord materialDiagnosticsRecord{};
@@ -628,8 +638,11 @@ void MaterialDiagnostics_RecordDraw(MaterialDiagnostics* self, Effect* effect, s
         exe::MaterialDiagnosticsRecord_InitializeEmpty(&materialDiagnosticsRecord);
         exe::MaterialRecordVector_Append(materialRecordVector, &materialDiagnosticsRecord);
         auto* child_82 = materialRecordVector->field_8.get();
+        checked::checkIteratorRange(materialRecordVector->field_4.address, addressOf(child_82));
         at<s32>(&string, 12) = addressOf(child_82);
         object = advance(child_82, -300);
+        checked::checkIteratorPoint(materialRecordVector, addressOf(object));
+        checked::checkIterator(addressOf(object) < materialRecordVector->field_8.address);
         String* string2 = pointer<String>(string.length + 1668);
         auto* string3 = &object->field_11C;
         object->effect_0.address = addressOf(effect);
@@ -640,11 +653,11 @@ void MaterialDiagnostics_RecordDraw(MaterialDiagnostics* self, Effect* effect, s
         string.destroy();
         exe::RendererRecord_Destroy(&materialDiagnosticsRecord);
     }
-    at<s32>(object, arg2 * 4 + 60) += arg3;
-    at<s32>(object, arg2 * 4 + 116) += arg4;
-    ++object->items_4[arg2];
-    at<s32>(object, arg2 * 4 + 172) += arg5;
-    at<s32>(object, arg2 * 4 + 228) += arg6;
+    at<s32>(object, s32(u32(arg2) * 4 + 60)) += arg3;
+    at<s32>(object, s32(u32(arg2) * 4 + 116)) += arg4;
+    ++at<s32>(object, s32(u32(arg2) * 4 + 4));
+    at<s32>(object, s32(u32(arg2) * 4 + 172)) += arg5;
+    at<s32>(object, s32(u32(arg2) * 4 + 228)) += arg6;
 }
 
 // B172C0

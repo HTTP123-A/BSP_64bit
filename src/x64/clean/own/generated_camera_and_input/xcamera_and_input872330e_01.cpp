@@ -1,5 +1,6 @@
 // xcamera_and_input872330e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input872330e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -137,6 +138,7 @@ Object_2* function_8CFC10(Object_5* self, Object_6* object) {
         local2.field_20.destroy();
         local2.field_8.destroy();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return as<Object_2>(child_4->items_10);
 }
 

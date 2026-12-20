@@ -12,7 +12,8 @@ constexpr char kLoadFailed[] = "globals.loadfailed", kSaveFailed[] = "globals.sa
 }  // namespace
 
 static const char* textOf(const String& s) { return s.characters ? s.characters.get() : &game::global<char>(::game::exe::var::strings::missing); }   // what the exe hands to Windows
-std::string Storage::pathOf(const String& name, const char* file) const { return std::string(folder.view()) + "\\" + name.text() + "\\" + file; }
+// BEB0E7 / BEAB66: the exe formats the path with sprintf %s from the text pointer (+534, empty "" when 0), never from the length: text(), not view()
+std::string Storage::pathOf(const String& name, const char* file) const { return std::string(folder.text()) + "\\" + name.text() + "\\" + file; }
 void Storage::findFolder() {
     std::string path = files::documents();
     for (const char* part : {"\\Battlestations-Pacific", "\\save"}) files::makeFolder(path += part);
@@ -20,7 +21,7 @@ void Storage::findFolder() {
     pattern.assign(path + "\\*");
 }
 bool Storage::isPlayer(const String& name) const { return files::exists(pathOf(name, kValid)) && profileIsSound(name); }
-bool Storage::hasStoredFile(const String& name, s32 kind) const { return isPlayer(name) && files::exists(pathOf(name, kFileNames[kind])); }
+bool Storage::hasStoredFile(const String& name, s32 kind) const { return callVirtual<bool>(this, kIsPlayerSlot, {&name}) && files::exists(pathOf(name, kFileNames[kind])); }   // BEB1EE: through the table, as the three below
 bool Storage::hasRoom() const {                                         // as BEB810: asks every entry of the folder (answer unused), then the disk
     files::eachName(textOf(pattern), [this](const char* found) {             // the search is not closed, as the exe
         const OwnedString name(found);
@@ -46,17 +47,17 @@ void Storage::newestPlayer(String& newest) const {                      // as BE
         newest.assign(found);
     }));
 }
-void Storage::setValid(const String& name) { if (!files::touch(pathOf(name, kValid)) || !isPlayer(name)) hasFailed = 1; }
+void Storage::setValid(const String& name) { if (!files::touch(pathOf(name, kValid)) || !callVirtual<bool>(this, kIsPlayerSlot, {&name})) hasFailed = 1; }
 void Storage::clearValid(const String& name) {
     files::erase(pathOf(name, kValid));
-    if (isPlayer(name)) hasFailed = 1;
+    if (callVirtual<bool>(this, kIsPlayerSlot, {&name})) hasFailed = 1;
 }
-void Storage::makeFolder(const String& name) const { files::makeFolder(std::string(folder.view()) + "\\" + name.text()); }
+void Storage::makeFolder(const String& name) const { files::makeFolder(std::string(folder.text()) + "\\" + name.text()); }
 void Storage::erasePlayer(const String& name) {
     files::erase(pathOf(name, kValid));
     for (const char* file : kFileNames) files::erase(pathOf(name, file));
-    files::eraseFolder(std::string(folder.view()) + "\\" + name.text());
-    if (isPlayer(name)) hasFailed = 1;
+    files::eraseFolder(std::string(folder.text()) + "\\" + name.text());
+    if (callVirtual<bool>(this, kIsPlayerSlot, {&name})) hasFailed = 1;
 }
 void Storage::writeFile() {                                              // as BD37B0: the kind of storage writes (table slot 11), the block goes when it worked
     hasFailed = 0;
@@ -125,7 +126,7 @@ void Storage::updateErasing() {
 void Storage::update() {
     switch (request) {
     case kCheck:
-        canWrite = callVirtual<bool>(this, kCanWriteSlot);
+        canWrite = callVirtual<u8>(this, kCanWriteSlot);
         result = kReady;
         request = kNoRequest;
         break;
@@ -161,10 +162,10 @@ Storage* destructAndDelete(Storage* storage, u32 isOnHeap) {
     if (isOnHeap & 1) game::release(storage);
     return storage;
 }
-void readFile(Storage* storage, const String* name, s32 kind, void** data, u32* size) {
+void readFile(Storage* storage, const String* name, s32 kind, Ref<void>* data, u32* size) {                     // data: a 32-bit address of the game, not a pointer of ours
     const files::Content file = files::read(storage->pathOf(*name, kFileNames[kind]));
-    *data = file.data;
-    *size = file.size;
+    data->address = addressOf(file.data);
+    if (file.isMeasured) *size = file.size;                                // BEAC89: left alone without a file
     if (!file.data) storage->hasFailed = 1;
 }
 void writeFile(Storage* storage, const String* name, s32 kind, const void* data, u32 size) { if (!files::write(storage->pathOf(*name, kFileNames[kind]), data, size)) storage->hasFailed = 1; }

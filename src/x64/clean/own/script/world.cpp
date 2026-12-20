@@ -95,6 +95,11 @@ void isSupportManagerVisible(Call& call) { call.push(hud()->support->isVisible !
 void setSodaSquadHack(Call& call) { hud()->support->sodaSquadHack = call.integer(0); }
 void setForceSellableUnits(Call& call) { hud()->sell->sellableForced = call.boolean(0); }
 void nothing(Call&) {}                                                       // the publisher took the body out
+// SetBeachFight(unit, number): the publisher took the body out, the game still reads both arguments (89ADB0)
+void setBeachFight(Call& call) {
+    (void)call.object(0);
+    (void)call.integer(1);
+}
 
 const Row kRows[] = {
     ROW(0x894820, "IsLandscape", isLandscape),
@@ -121,7 +126,7 @@ const Row kRows[] = {
     ROW(0x88D2B0, "SetBPCsodaSquadMereteHack", setSodaSquadHack),
     ROW(0x891070, "SetForceSellableUnits", setForceSellableUnits),
     ROW(0x88D000, "UnlockAllMission", nothing),
-    ROW(0x89ADB0, "SetBeachFight", nothing),
+    ROW(0x89ADB0, "SetBeachFight", setBeachFight),
 };
 }  // namespace
 SCRIPT_MODULE(script_world, kRows)

@@ -1,5 +1,6 @@
 // xscene48a650e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene48a650e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -58,9 +59,13 @@ u8 Manager21D0_IsEntryActiveAndSet(Manager21D0* self, s32 arg1) {
     Object_9 local{};
     exe::STL_Tree_Find(object, &local, &local2);
     auto* child_42 = object->field_4.get();
+    const u32 owner = part<u32>(local, 0);
+    ::game::checked::checkIteratorOwner(owner, addressOf(object));
     auto* child_43 = local.field_4.get();
     s32 value{};
-    if (child_43 != child_42 && child_43->field_10->field_DC != 0 && child_43->field_10->field_BC != 0) {
+    if (child_43 != child_42 &&
+        (::game::checked::checkIteratorNode(owner, addressOf(child_43)), child_43->field_10->field_DC != 0) &&
+        (::game::checked::checkIterator(addressOf(child_43) != at<u32>(owner, 4)), child_43->field_10->field_BC != 0)) {
         value = 1;
     }
     else {
@@ -75,9 +80,11 @@ u8 Manager21D0_IsEntryActiveAndSet(Manager21D0* self, s32 arg1) {
 // 48D100
 Object_14* function_48D100(Object_13* self, Object_14* object) {
     const s32 value_8 = self->field_8;
+    ::game::checked::checkIteratorRange(value_8, at<u32>(self, 12));
     object->field_0.address = 0;
     object->field_4 = value_8;
     object->field_8 = 0;
+    ::game::checked::checkIterator(self != nullptr);
     object->field_0.address = addressOf(self);
     return object;
 }

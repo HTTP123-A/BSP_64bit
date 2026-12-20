@@ -1,5 +1,6 @@
 // xmenu50ce70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu50ce70e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -10,7 +11,9 @@ namespace {
 // to polish: block left with break
 void TacticalLibraryScreen_ClearList(TacticalLibraryScreen* self, void* to, Object_4* object) {
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(at<u32>(object, 4), value_8);
     const s32 value_4 = object->field_4;
+    checked::checkIteratorRange(value_4, at<u32>(object, 8));
     u32 local[2]{};
     exe::function_505DE0(object, local, object, value_4, object, value_8);
     Object_13* at2{};
@@ -171,11 +174,15 @@ Object_20* function_50DF40(Object_17* self, Object_20* object, s32 arg2, s32 arg
         const s32 value_8 = self->field_8;
         const s32 value3 = (value_8 - value_4) / 44;
         if (value3 != 0) {
+            checked::checkIteratorRange(value_4, value_8);
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = (arg3 - value_4) / 44;
             value = value4;
             exe::TMPL_Rec2CVector_InsertN(self, arg2, arg3, 1, arg4);
             value_42 = self->field_4;
+            checked::checkIteratorRange(value_42, at<u32>(self, 8));
             value2 = value * 44 + value_42;
+            checked::checkIteratorPoint(self, value2);
             object->field_0.address = addressOf(self);
             object->field_4 = value2;
             return object;
@@ -184,7 +191,9 @@ Object_20* function_50DF40(Object_17* self, Object_20* object, s32 arg2, s32 arg
     value = 0;
     exe::TMPL_Rec2CVector_InsertN(self, arg2, arg3, 1, arg4);
     value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, at<u32>(self, 8));
     value2 = value * 44 + value_42;
+    checked::checkIteratorPoint(self, value2);
     object->field_0.address = addressOf(self);
     object->field_4 = value2;
     return object;
@@ -271,7 +280,7 @@ bool TacticalLibrary_IsMapUnlocked(TacticalLibrary* self, s32 arg1, s32 arg2) {
     if (child_470) {
         const s32 value = (self->field_474 - s32(addressOf(child_470))) / 44;
         if (value != 0) {
-            auto* child_4702 = self->field_470.get();
+            checked::checkIndex<44>(advance(self, 0x46C), 0);
             auto* child_4703 = self->field_470.get();
             const s32 value_4 = child_4703->field_18.field_4;
             auto* object = &child_4703->field_18;

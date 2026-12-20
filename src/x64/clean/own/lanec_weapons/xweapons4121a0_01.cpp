@@ -1,5 +1,6 @@
 // xweapons4121a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xweapons4121a0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -17,6 +18,7 @@ Object_9* STL_CheckedBitIterator_CopyAdvance(Object_8* self, Object_9* object, s
     Object_10 local{};
     local.field_4 = self->field_4;
     local.field_8 = value_8;
+    checked::checkIterator(self->field_0 != 0);
     local.field_0 = self->field_0;
     exe::STL_BitIterator_Advance(&local, arg2);
     const s32 value_0 = local.field_0;
@@ -25,6 +27,7 @@ Object_9* STL_CheckedBitIterator_CopyAdvance(Object_8* self, Object_9* object, s
     object->field_0 = 0;
     object->field_4 = value_4;
     object->field_8 = value_82;
+    checked::checkIterator(value_0 != 0);
     object->field_0 = value_0;
     return object;
 }
@@ -1620,6 +1623,7 @@ void ShaderConstants_GatherAndUploadSystemPrefix(ShaderConstants* self, Transfor
         if (lightingOwner) {
             auto* child_1C = lightingOwner->field_1C.get();
             auto* child_1C2 = (*child_1C).get();
+            checked::checkIterator(addressOf(child_1C2) != addressOf(child_1C));
             auto* lightEnvironment_10 = lightingOwner->lightEnvironment_10.get();
             auto* light_8 = child_1C2->light_8.get();
             s32 value_1C0{};

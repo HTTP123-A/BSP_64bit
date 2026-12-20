@@ -1,5 +1,6 @@
 // xmission4462d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission4462d0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -54,6 +55,7 @@ s32 function_644270(Object_14* self) {
 Object_2* function_645C40(Object_1* self, Object_2* object) {
     const s32 value_4 = self->field_4;
     object->field_0.address = 0;
+    checked::checkIteratorRange(value_4, at<u32>(self, 8));
     object->field_0.address = addressOf(self);
     object->field_4 = value_4;
     return object;
@@ -63,6 +65,7 @@ Object_2* function_645C40(Object_1* self, Object_2* object) {
 Object_4* function_645C70(Object_3* self, Object_4* object) {
     const s32 value_8 = self->field_8;
     object->field_0.address = 0;
+    checked::checkIteratorRange(at<u32>(self, 4), value_8);
     object->field_0.address = addressOf(self);
     object->field_4 = value_8;
     return object;

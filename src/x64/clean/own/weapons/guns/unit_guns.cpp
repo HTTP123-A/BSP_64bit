@@ -69,15 +69,16 @@ void findAntiAirReach(Unit* unit) {
     float range = 0.0f;
     unit->aaShotSpeed = -1.0f;
     unit->aaLeadsTarget = 0;
-    forParts(unit, kGunKind, [&](const Gun& gun) {
-        const GunClass* cls = gun.cls.get();
-        if (cls->category != 0 && !isAntiAir(cls->category)) return;
+    for (Entity* part = unit->firstChild.get(); part; part = part->next.get()) {
+        const auto isGunOf = [part](auto test) { return part->isKindOf(kGunKind) && test(static_cast<Gun*>(part)->cls->category); };
+        if (!isGunOf(isAntiAir) && !isGunOf([](s32 category) { return category == 0; })) continue;                    // 953BC4, 953BEE: the kind is asked again for the second test
+        const GunClass* cls = static_cast<Gun*>(part)->cls.get();
         const Shot* shot = shotOf(cls, true);
-        if (!shot) return;
+        if (!shot) continue;
         range = std::max(range, shot->range);
         if (unit->aaShotSpeed < 0.0f) unit->aaShotSpeed = shot->speed;
         unit->aaLeadsTarget |= cls->leadsTarget;
-    });
+    }
     unit->aaRangeSquared = range * range;
 }
 float antiAirRange(const Unit* unit) { return std::max({unit->rangeOf[kMachineGun], unit->rangeOf[kFlak], unit->rangeOf[kDualPurpose]}); }

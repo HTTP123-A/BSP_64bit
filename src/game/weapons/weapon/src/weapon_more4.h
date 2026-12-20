@@ -5,6 +5,8 @@
 #pragma once
 #include "weapon_more3.h"
 
+namespace weapon_groups { bool isMissileLauncher(unsigned gun); }   // own/weapons/parts/weapon_groups.cpp, used by hud_layout_sights_t (0x547A20)
+
 namespace weapon {
 
 // ------------------------------------------------------------------ la nho (luot 4)
@@ -473,6 +475,10 @@ template <class R> inline float hud_arc_sub_mul(float b, float a, double k) {
     if (sizeof(R) == sizeof(float)) return (float)(b - (float)((double)a * k));
     return (float)((double)b - (double)a * k);
 }
+// MOD (HUD-DOTS 20/12): one icon per gun of the group, but a missile launcher of the mod is no gun of a stock group. Its device Function puts it in one
+// (Harpoon = TORPEDO, Tomahawk = LIGHTARTILLERY, SM-2 = FLAK) so that the missile code and the AI find it, yet the player fires it from the missile groups 6 / 7
+// (weapon_groups.h: Unit_HasWeaponGroup, the gun-aim filter and the missile keys ask the same missileGroupOf). The exe counted it: the Burke showed 2 gun and
+// 3 torpedo icons for 1 gun and 2 tubes (owner 20/12). The rule lives once, in own/weapons/parts/weapon_groups.cpp (the twin row in own/lanec_scene calls it too).
 template <class R, class E> inline void hud_layout_sights_t(E& e, u32 scr, u32 kind) {
     if (e.r32(scr + 0x24) == 0 || e.r32(e.r32(scr + 0x20) + 0x14) == 0) return;
     if (e.r32(scr + 0x40) == 0) return;
@@ -519,7 +525,7 @@ template <class R, class E> inline void hud_layout_sights_t(E& e, u32 scr, u32 k
                 break;
             default: break;
             }
-            if (!match) continue;
+            if (!match || ::weapon_groups::isMissileLauncher(gun)) continue;   // MOD: a missile launcher has no icon in a stock group
             if (e.r32(scr + 0xE8) == used) {
                 hud_ptrarray_push(e, E4, X_PTRARRAY_RESERVE_E4, call_i(e, X_GUI_WIDGET_CLONE_SUBTREE, e.r32(scr + 0xFC), {0u}));
                 hud_ptrarray_push(e, F0, X_PTRARRAY_RESERVE_F0, call_i(e, X_GUI_WIDGET_CLONE_SUBTREE, e.r32(scr + 0xD8), {0u}));

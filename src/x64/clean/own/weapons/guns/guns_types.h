@@ -22,7 +22,16 @@ inline float wrapped(float angle) {                                       // int
     if (!(angle > -kPi && angle <= kPi)) angle = std::fmod(angle, kTwoPi);
     return angle <= -kPi ? angle + kTwoPi : angle > kPi ? angle - kTwoPi : angle;
 }
-inline float gapBetween(float a, float b) { return std::fabs(wrapped(a - b)); }
+inline float gapBetween(float a, float b) {
+    // The difference rounds to float after each whole turn.
+    float gap = std::fabs(a - b);
+    while (gap > kPi) {
+        const float next = gap - kTwoPi;
+        if (next == gap) return std::fabs(wrapped(gap));                 // too large to lose a turn
+        gap = next;
+    }
+    return std::fabs(gap);
+}
 struct Angles { float yaw, pitch; };
 
 // ---- vectors

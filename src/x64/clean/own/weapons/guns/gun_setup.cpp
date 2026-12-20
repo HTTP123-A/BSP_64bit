@@ -18,9 +18,9 @@ s32 setGroup(Gun* gun, s32 size, s32 place) { gun->groupPlace = place; return gu
 void selectMode(ModeGun* gun, s32 index, bool isFirst) {                  // another ammunition: every barrel must be loaded anew
     if ((index == 0 && gun->modes().count == 0) || gun->modeIndex() == index) return;
     const GunClass* cls = gun->cls.get();
-    setRef(gun->mode(), &gun->modes()[index]);
+    gun->mode().address = gun->modes().items.address + static_cast<u32>(index) * sizeof(FireMode);         // 72D5F4: 32-bit address, wraps
     gun->modeIndex() = index;
-    setRef(gun->ammunition, cls->ammunition.get() + index);
+    gun->ammunition.address = cls->ammunition.address + static_cast<u32>(index) * sizeof(Ammunition);                    // 72D60D: the same
     for (s32 barrel = 0; !isFirst && barrel < gun->barrelCount; ++barrel) {
         if (callVirtual<bool>(gun->unit.get(), 125, {cls})) callVirtual(gun->unit.get(), 126, {cls});                                // a round from the store of the unit ?
         else call(exe::fn::gun::setReload, gun, {barrel, kNever, 0});
@@ -46,28 +46,38 @@ void init(ModeGun* gun) {
 
 // Guns of a group share their targets and barrels: rows = guns, columns = all barrels of the group. 3 = the first barrel of each gun, 1 = this gun
 // takes the turn, 0 = another one does. Every gun keeps its own row.
+u32 bytesOfWords(u32 count) { return count > 0x3FFFFFFFu ? 0xFFFFFFFFu : count * 4u; }   // the exe's new u32[count]: a size past 4 GB asks for 0xFFFFFFFF (729D9F seto)
 void makePatterns(ModeGun* gun) {
-    const s32 guns = gun->groupSize;
-    if (gun->groupPlace < 0 || gun->groupPlace >= guns) return;
-    for (FireMode& mode : gun->modes()) {
+    const s32 guns = gun->groupSize, place = gun->groupPlace;
+    if (place < 0) return;
+    Array<FireMode>& modes = gun->modes();
+    for (s32 m = 0; m < modes.count; ++m) {                               // an index loop over the modes, as the exe
+        FireMode& mode = modes[m];
+        const s32 own = mode.barrels, all = static_cast<s32>(static_cast<u32>(own) * static_cast<u32>(guns));
+        // ON PURPOSE (MOD_CHANGES 00729D30): the row of this gun lies behind the table, the exe copies all * 4 bytes from there; this mode keeps what it had.
+        // Only there: a gun outside its group with no columns (a group of 0, a mode without barrels) copies nothing, so it gets the exe's empty pattern.
+        if (place >= guns && all > 0) continue;
         game::release(mode.unknown0C.get());
         mode.unknown0C.address = 0;
-        const s32 own = mode.barrels, all = own * guns;
-        std::vector<u32> table(static_cast<size_t>(all) * static_cast<size_t>(guns));
-        const auto at = [&](s32 row, s32 column) -> u32& { return table[static_cast<size_t>(row) * static_cast<size_t>(all) + static_cast<size_t>(column)]; };
-        for (s32 i = 0; i < guns && all > 0; ++i) at(i, i * own) = 3;
+        setRef(mode.pattern, static_cast<u32*>(game::allocate(bytesOfWords(static_cast<u32>(all)))));   // first the pattern, then the table, from the game's heap as the exe;
+        const u32 cells = static_cast<u32>(all) * static_cast<u32>(guns);                                  // what was there before is left alone, as in the game
+        auto* table = static_cast<u32*>(game::allocate(bytesOfWords(cells)));
+        std::memset(table, 0, cells * 4u);
+        const auto at = [&](s32 row, s32 column) -> u32& { return global<u32>(addressOf(table) + 4u * (static_cast<u32>(row) * static_cast<u32>(all) + static_cast<u32>(column))); };
+        for (s32 i = 0; i < guns && all > 0; ++i) at(i, i * own) = 3;     // (the exe writes it also into an empty table)
         for (s32 column = 0; column < all; ++column) {
             if (column % own == 0) continue;
             const s32 salvo = column / guns * guns;                       // the group of columns in which every gun has one turn
             for (s32 row = 0; row < guns; ++row) {
-                const u32* first = &at(row, salvo);
-                if (std::any_of(first, first + guns, [](u32 turn) { return turn != 0; })) continue;
+                bool taken = false;
+                for (s32 k = 0; k < guns && !taken; ++k) taken = at(row, salvo + k) != 0;
+                if (taken) continue;
                 at(row, column) = 1;
                 break;
             }
         }
-        setRef(mode.pattern, game::allocateArray<u32>(all));              // what was there before is left alone, as in the game
-        if (all > 0) std::copy_n(&at(gun->groupPlace, 0), all, mode.pattern.get());
+        if (all > 0) std::memcpy(mode.pattern.get(), &at(place, 0), static_cast<u32>(all) * 4u);
+        game::release(table);
     }
 }
 

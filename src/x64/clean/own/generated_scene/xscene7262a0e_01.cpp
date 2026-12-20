@@ -1,5 +1,6 @@
 // xscene7262a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7262a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -16,7 +17,9 @@ void function_7262A0(Object_1* self, Bad_alloc_std* bad_alloc_std) {
     if (value_4 >= addressOf(bad_alloc_std)) return;
     const u32 result = exe::function_722840(bad_alloc_std);
     const s32 value_8 = self->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const u32 value_42 = self->field_4;
+    ::game::checked::checkIteratorRange(value_42, at<u32>(self, 8));
     exe::STL_UninitCopy6(value_42, value_8, result, self, bad_alloc_std, 0);
     const u32 value_43 = self->field_4;
     s32 value2{};
@@ -43,11 +46,15 @@ Object_4* function_726490(Object_3* self, Object_4* object, Object_3* object2, s
         const s32 value_8 = self->field_8;
         const s32 value3 = (value_8 - value_4) / 6;
         if (value3 != 0) {
+            ::game::checked::checkIteratorRange(value_4, value_8);
+            ::game::checked::checkIteratorOwner(addressOf(object2), addressOf(self));
             const s32 value4 = (arg3 - value_4) / 6;
             value2 = value4;
             exe::STL_Vector_InsertN6(self, object2, arg3, 1, arg4);
             value_42 = self->field_4;
-            value = value_42 + value2 * 6;
+            ::game::checked::checkIteratorRange(value_42, self->field_8);
+            value = s32(u32(value_42) + u32(value2) * 6u);
+            ::game::checked::checkIteratorPoint(self, value);
             object->field_4 = value;
             object->field_0.address = addressOf(self);
             return object;
@@ -56,7 +63,9 @@ Object_4* function_726490(Object_3* self, Object_4* object, Object_3* object2, s
     value2 = 0;
     exe::STL_Vector_InsertN6(self, object2, arg3, 1, arg4);
     value_42 = self->field_4;
-    value = value_42 + value2 * 6;
+    ::game::checked::checkIteratorRange(value_42, self->field_8);
+    value = s32(u32(value_42) + u32(value2) * 6u);
+    ::game::checked::checkIteratorPoint(self, value);
     object->field_4 = value;
     object->field_0.address = addressOf(self);
     return object;
@@ -85,6 +94,7 @@ void function_726670(Object_3* self, s32 arg1) {
         }
     }
     const s32 value_82 = self->field_8;
+    ::game::checked::checkIteratorRange(value_4, value_82);
     exe::function_726490(self, &local, self, value_82, arg1);
 }
 
@@ -121,7 +131,9 @@ void GeomMeshElementVector_Reserve(GeomMeshElementVector* self, Bad_alloc_std* b
     if (value_4 >= addressOf(bad_alloc_std)) return;
     const u32 result = exe::function_7227E0(bad_alloc_std);
     const s32 value_8 = self->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const u32 value_42 = self->field_4;
+    ::game::checked::checkIteratorRange(value_42, at<u32>(self, 8));
     exe::STL_UninitCopy_GeomMeshElements(value_42, value_8, result, self, bad_alloc_std, 0);
     const u32 value_43 = self->field_4;
     s32 value2{};
@@ -151,11 +163,15 @@ Object_8* function_7271B0(Object_7* self, Object_8* object, s32 arg2, s32 arg3, 
         const s32 value_8 = self->field_8;
         const s32 value3 = (value_8 - value_4) / 44;
         if (value3 != 0) {
+            ::game::checked::checkIteratorRange(value_4, value_8);
+            ::game::checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = (arg3 - value_4) / 44;
             value2 = value4;
             exe::STL_Vector_InsertN_GeomMeshElements(self, arg2, arg3, 1, arg4);
             value_42 = self->field_4;
-            value = value2 * 44 + value_42;
+            ::game::checked::checkIteratorRange(value_42, self->field_8);
+            value = s32(u32(value_42) + u32(value2) * 44u);
+            ::game::checked::checkIteratorPoint(self, value);
             object->field_0.address = addressOf(self);
             object->field_4 = value;
             return object;
@@ -164,7 +180,9 @@ Object_8* function_7271B0(Object_7* self, Object_8* object, s32 arg2, s32 arg3, 
     value2 = 0;
     exe::STL_Vector_InsertN_GeomMeshElements(self, arg2, arg3, 1, arg4);
     value_42 = self->field_4;
-    value = value2 * 44 + value_42;
+    ::game::checked::checkIteratorRange(value_42, self->field_8);
+    value = s32(u32(value_42) + u32(value2) * 44u);
+    ::game::checked::checkIteratorPoint(self, value);
     object->field_0.address = addressOf(self);
     object->field_4 = value;
     return object;

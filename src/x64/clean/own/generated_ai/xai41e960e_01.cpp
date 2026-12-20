@@ -1,5 +1,6 @@
 // xai41e960e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai41e960e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -12,11 +13,14 @@ void AvoidZoneManager_ClearBodyAndHullCaches(AvoidZoneManager* self) {
     for (;;) {
         auto* vectorFirst = self->vectorFirst.get();
         if (!vectorFirst || value >= u32(s32(self->vectorLast.address - addressOf(vectorFirst)) >> 2)) break;
-        exe::DYN_QueueBodyRelease_Provisional(g_E188A8->dyn_18, self->vectorFirst->items_0[s32(value)]);
+        checked::checkIndex<4>(advance(self, 0x5C), value);
+        exe::DYN_QueueBodyRelease_Provisional(g_E188A8->dyn_18, at<s32>(self->vectorFirst, s32(value << 2)));
         ++value;
     }
     auto* vectorLast = self->vectorLast.get();
+    checked::checkIteratorRange(self->vectorFirst.address, addressOf(vectorLast));
     auto* vectorFirst2 = self->vectorFirst.get();
+    checked::checkIteratorRange(addressOf(vectorFirst2), self->vectorLast.address);
     if (vectorFirst2 != vectorLast) {
         const s32 value2 = s32(self->vectorLast.address - addressOf(vectorLast)) >> 2;
         const s32 value3 = value2 * 4;
@@ -74,6 +78,7 @@ void enter_41F0D0(Cpu& c) {
 
 // 41F3F0
 Object_11* function_41F3F0(Object_10* self, Object_11* object, Object_10* object2, s32 arg3, Object_10* object3, s32 arg5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (arg3 != arg5) self->field_8 = exe::function_4195D0(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0.address = addressOf(object2);
@@ -316,6 +321,7 @@ void function_421AE0(Object_10* self, u32 arg1, Object_10* object, s32 arg3, s32
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::function_4211D0(self, self, value_8, s32(arg1) - value3, &local);
         return;
     }
@@ -323,9 +329,12 @@ void function_421AE0(Object_10* self, u32 arg1, Object_10* object, s32 arg3, s32
         const s32 value_82 = self->field_8;
         const u32 value5 = (value_82 - value_4) / 12;
         if (arg1 < value5) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
-            const s32 value6 = value_42 + s32(arg1 * 12);
+            checked::checkIteratorRange(value_42, self->field_8);
+            const s32 value6 = s32(u32(value_42) + arg1 * 12);
             local.field_4 = value_42;
+            checked::checkIteratorPoint(self, value6);
             exe::function_41F3F0(self, &local, self, value6, self, value_82);
         }
     }

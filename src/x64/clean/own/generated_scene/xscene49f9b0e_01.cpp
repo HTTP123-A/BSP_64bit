@@ -1,5 +1,6 @@
 // xscene49f9b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene49f9b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -125,14 +126,20 @@ SoldierType* SoldierType_ConstructWithAnims(SoldierType* self, s32 arg1, LuaObje
     object3->field_8 = 0;
     object3->field_C = 0;
     const s32 value_8 = object->field_8;
+    ::game::checked::checkIteratorRange(object->field_4, value_8);
     const s32 value_4 = object->field_4;
+    ::game::checked::checkIteratorRange(value_4, object->field_8);
     String string{};
     exe::STL_CheckedNativeStringVector_EraseRange(object, &string, object, value_4, object, value_8);
     const s32 value_82 = object2->field_8;
+    ::game::checked::checkIteratorRange(object2->field_4, value_82);
     const s32 value_42 = object2->field_4;
+    ::game::checked::checkIteratorRange(value_42, object2->field_8);
     exe::STL_CheckedNativeStringVector_EraseRange(object2, &string, object2, value_42, object2, value_82);
     const s32 value_64 = self->field_64;
+    ::game::checked::checkIteratorRange(self->field_60, value_64);
     const s32 value_60 = self->field_60;
+    ::game::checked::checkIteratorRange(value_60, self->field_64);
     void* p = &self->field_5C;
     exe::STL_CheckedNativeStringVector_EraseRange(p, &string, p, value_60, p, value_64);
     struct { LuaObject part; u8 rest[56]; } luaObject2_{};
@@ -483,10 +490,12 @@ UnitPathRuntime* UnitPathRuntime_Construct(UnitPathRuntime* self, s32 arg1, s32 
 void TrafficManager_BuildRuntime(TrafficManager* self) {
     auto* object_41 = g_F8A08C.get();
     auto* object_412 = g_F8A088.get();
-    if (object_412 > object_41) object_41 = g_F8A08C.get();
+    ::game::checked::checkIteratorRange(addressOf(object_412), addressOf(object_41));
     Object_40 local{};
     for (;;) {
+        ::game::checked::checkIteratorRange(g_F8A088.address, addressOf(object_41));
         if (object_412 == object_41) return;
+        ::game::checked::checkIterator(addressOf(object_412) < addressOf(object_41));
         const s32 value_0 = object_412->field_0;
         void* p = &self->field_10;
         local.field_0 = value_0;
@@ -504,7 +513,7 @@ void TrafficManager_BuildRuntime(TrafficManager* self) {
             (*exe::function_499320(p, &local)).address = addressOf(construct);
         }
         object_41 = g_F8A08C.get();
-        if (object_412 >= object_41) object_41 = g_F8A08C.get();
+        ::game::checked::checkIterator(addressOf(object_412) < addressOf(object_41));
         object_412 = advance(object_412, 4);
     }
 }
@@ -549,6 +558,7 @@ Object_47* function_4A5750(Object_42* self, Object_43* object) {
         local2.field_8 = 0;
         local2.field_C = 0;
     }
+    ::game::checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -558,6 +568,7 @@ void function_4A5B30(s32 value, s32 arg1, Aabb* aabb) {
     Object_42* object = pointer<Object_42>(value + 28);
     auto* result = exe::function_4A5750(object, &local);
     auto* child_4 = result->field_4.get();
+    if (addressOf(child_4) > u32(result->field_8)) call(::game::exe::fn::crt::invalidParameter, 0);   // 4A5B49: the exe's checked iterator (begin() past end()) stops the game before the erase
     auto* result2 = exe::function_4A5750(object, &local);
     const s32 value2 = addressOf(child_4 + 1);
     const s32 value3 = result2->field_8 - value2 >> 2;
@@ -577,12 +588,14 @@ void UnitTraffic_KillInBox(UnitTraffic* self, s32 arg1, Aabb* aabb) {
     if (value <= 0) return;
     s32 value2 = 0;
     for (;;) {
+        ::game::checked::checkIndex<4>(result, value2);
         child_4 = result->field_4.get();
-        if (child_4[value2]->field_4 == 3) break;
+        if ((*advance(child_4, s32(u32(value2) * 4u)))->field_4 == 3) break;
         ++value2;
         if (value2 >= value) return;
     }
-    auto* object = result->field_4.get()[value2].get();
+    ::game::checked::checkIndex<4>(result, value2);
+    auto* object = advance(result->field_4.get(), s32(u32(value2) * 4u))->get();
     const s32 value_24 = object->field_24;
     local5.field_0 = 0;
     if (value_24 > 0) {
@@ -593,13 +606,25 @@ void UnitTraffic_KillInBox(UnitTraffic* self, s32 arg1, Aabb* aabb) {
         u32 local4[16]{};
         for (;;) {
             auto* child_88 = object->field_88.get();
-            void* p = &object->field_80;
+            void* p = advance(object, 0x80);
+            ::game::checked::checkIteratorRange(addressOf(child_88), at<u32>(object, 0x8C));
+            ::game::checked::checkIterator(p != nullptr);
             local.field_4.address = addressOf(child_88);
             local.field_8 = 0u;
+            ::game::checked::checkIterator(p != nullptr);
             local.field_0.address = addressOf(p);
             exe::STL_BitIterator_Advance(&local, local5.field_0);
             auto* child_42 = local.field_4.get();
+            const u32 owner = local.field_0.address;
+            if (!owner) {
+                ::game::checked::checkIterator(false);
+                ::game::checked::checkIterator(false);
+            }
+            ::game::checked::checkIterator(owner && child_42);
+            const u32 first = at<u32>(owner, 8);
+            ::game::checked::checkIteratorRange(first, at<u32>(owner, 12));
             const u32 value_8 = local.field_8;
+            ::game::checked::checkIterator((u32(s32(addressOf(child_42) - first) >> 2) << 5) + value_8 < at<u32>(owner, 0));
             const s32 value4 = 1u << s32(value_8 & 0x1Fu);
             if (!(*child_42 & value4)) {
                 auto* child_20 = object->field_20.get();
@@ -625,13 +650,21 @@ void UnitTraffic_KillInBox(UnitTraffic* self, s32 arg1, Aabb* aabb) {
                 }
                 const s32 value_538 = object->field_20->field_538;
                 Object_54* object2 = pointer<Object_54>(value_538 + 1772);
+                ::game::checked::checkIndexShift<6>(object2, local5.field_0);
                 exe::Vector3f_TransformAffinePoint(value3 + object2->field_4 + 48, local2, matrix);
                 auto* aabb_4 = local5.aabb_4.get();
                 if (exe::Aabb_Overlaps(aabb_4, &aabb_4->hi, local2, local2)) {
                     auto* result2 = exe::function_48F930(&object->field_80, local3, local5.field_0);
+                    const u32 writeOwner = at<u32>(result2, 0);
+                    ::game::checked::checkIterator(writeOwner && result2->field_4.address);
+                    const u32 writeFirst = at<u32>(writeOwner, 8);
+                    const u32 bit = result2->field_8;
+                    ::game::checked::checkIteratorRange(writeFirst, at<u32>(writeOwner, 12));
+                    ::game::checked::checkIterator((u32(s32(result2->field_4.address - writeFirst) >> 2) << 5) + bit < at<u32>(writeOwner, 0));
                     auto* child_43 = result2->field_4.get();
                     *child_43 = *child_43 | (1u << s32(result2->field_8 & 0x1Fu));
-                    Ref<MissionEntity>* p2 = pointer<Ref<MissionEntity>>(object->field_74 + local5.field_0 * 4);
+                    ::game::checked::checkIndex<4>(advance(object, 0x70), local5.field_0);
+                    Ref<MissionEntity>* p2 = pointer<Ref<MissionEntity>>(object->field_74 + u32(local5.field_0) * 4u);
                     auto* p22 = (*p2).get();
                     if (p22) {
                         callVirtual(p22, 69, {0});

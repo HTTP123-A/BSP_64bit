@@ -1,5 +1,6 @@
 // xeffects822560e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects822560e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -10,23 +11,27 @@ namespace {
 u32 function_822560(Object_1* self, s32 arg1, Object_2* object, s32 arg3) {
     Object_4& local2 = argumentObject<Object_4>(2);
     const s32 value_4 = self->field_4;
-    u32 result = value_4 != 0 ? u32(self->field_8 - value_4 >> 3) : 0u;
+    u32 result = value_4 != 0 ? u32(s32(u32(self->field_8) - value_4) >> 3) : 0u;
     Object_3 local{};
     if (result >= u32(arg1)) {
         if (value_4 != 0) {
             const s32 value_8 = self->field_8;
-            result = value_8 - value_4 >> 3;
+            result = s32(u32(value_8) - value_4) >> 3;
             if (u32(arg1) < result) {
+                checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
+                checked::checkIteratorRange(value_42, self->field_8);
                 local.field_4 = value_42;
-                const s32 value = value_42 + arg1 * 8;
+                const s32 value = s32(value_42 + u32(arg1) * 8);
+                checked::checkIteratorPoint(self, value);
                 result = exe::function_81DBD0(self, &local, self, value, self, value_8);
             }
         }
     }
     else {
-        const s32 value2 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 3;
+        const s32 value2 = value_4 == 0 ? 0 : s32(u32(self->field_8) - value_4) >> 3;
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(value_4, value_82);
         result = exe::STL_Vector_InsertN(self, self, value_82, arg1 - value2, &local2);
     }
     auto* child_0 = local2.field_0.get();
@@ -342,9 +347,14 @@ void Explosion_ApplyRadialDamage(Explosion* self, s32* to, float* to2, s32 arg2,
         exe::Explosion_GatherHitRecords(&local, self, *to, arg2, arg4, arg3);
         auto* hitRecord_4 = local.hitRecord_4.get();
         Vec3 place{};
+        checked::checkIteratorRange(addressOf(hitRecord_4), local.hitRecord_8.address);
         for (;;) {
             auto* hitRecord_8 = local.hitRecord_8.get();
+            checked::checkIteratorRange(local.hitRecord_4.address, addressOf(hitRecord_8));
+            checked::checkIteratorOwner(addressOf(&local), addressOf(&local));
             if (hitRecord_4 == hitRecord_8) break;
+            checked::checkIterator(addressOf(&local) != 0);
+            checked::checkIterator(addressOf(hitRecord_4) < local.hitRecord_8.address);
             hitRecord_4->field_28 = *to2;
             exe::HitRecord_SetShot(hitRecord_4, arg4);
             hitRecord_4->place = self->field_0;
@@ -357,6 +367,7 @@ void Explosion_ApplyRadialDamage(Explosion* self, s32* to, float* to2, s32 arg2,
                 place.z = 0.0f;
                 exe::DeferredEntityEventQueue_Push(hitRecord_4, &place);
             }
+            checked::checkIterator(addressOf(hitRecord_4) < local.hitRecord_8.address);
             hitRecord_4 = advance(hitRecord_4, 84);
         }
         auto* hitRecord_42 = local.hitRecord_4.get();

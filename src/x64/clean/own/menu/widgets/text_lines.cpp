@@ -125,10 +125,9 @@ struct Writer {
     u32 count = 0;
     bool isFirst = true;
     Writer(WrittenText* text, DrawnElement* e) : w(text), element(e), geometry(geometryOfNode(text->node.get())), corners(geometry->streams[0].get()) {
-        const s32 length = w->written.length;
-        corners->lock(4 * length);
-        numbers = geometry->numbers->lock(6 * length);
-        setCount(static_cast<u32>(length));
+        corners->lock(4 * w->written.length);                             // ABA013, ABA032: the length is read again after each lock
+        numbers = geometry->numbers->lock(6 * w->written.length);
+        setCount(static_cast<u32>(w->written.length));
     }
     void setCount(u32 characters) { element->corners = static_cast<s32>(4 * characters); element->triangles = static_cast<s32>(2 * characters); }
     void add(const Glyph* g, float x, float y, u16 height, u16 character) {

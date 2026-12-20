@@ -1,5 +1,6 @@
 // xcamera_and_inputa93da0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_inputa93da0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -91,8 +92,10 @@ bool GamepadForce_SetRequestPayload(GamepadForce* self, GamepadForce* gamepadFor
     Object_5 local{};
     exe::function_A94AB0(object, &local, &local2);
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorOwner(local.field_0, addressOf(object));
     auto* child_42 = local.field_4.get();
     if (child_42 == child_4) return false;
+    checked::checkIteratorNode(local.field_0, addressOf(child_42));
     auto* child_10 = child_42->field_10.get();
     child_10->field_C = local2.field_4;
     exe::GamepadForce_RefreshChannel(self, callVirtual<s32>(child_10, 1));
@@ -108,10 +111,8 @@ void GamepadForce_SetEnabled(GamepadForce* self) {
     for (s32 i = 0; i < value; ++i) {
         auto* child_B82 = object_9->field_B8.get();
         if (child_B82 && u32(i) < u32(object_9->field_BC - s32(addressOf(child_B82)) >> 2)) {
-            auto* child_B83 = object_9->field_B8.get();
-            auto* p = &object_9->field_B8;
-            if (!child_B83 || u32(i) >= u32(object_9->field_BC - s32(addressOf(child_B83)) >> 2)) object_9 = g_F8BBF4.get();
-            auto* gamepadForce = (*p).get()[i].get();
+            checked::checkIndex<4>(advance(object_9, 180), i);
+            auto* gamepadForce = advance(object_9->field_B8, s32(u32(i) << 2))->get();
             if (gamepadForce) {
                 auto* object = as<Object_10>(advance(gamepadForce, 536));
                 s32 value2 = 0;
@@ -141,9 +142,12 @@ bool GamepadForce_RemoveRequest(GamepadForce* self, GamepadForce* gamepadForce) 
     exe::function_A94AB0(object, &local, &local2);
     const s32 value_0 = local.field_0;
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorOwner(value_0, addressOf(object));
     auto* child_42 = local.field_4.get();
     if (child_42 == child_4) return false;
+    checked::checkIteratorNode(value_0, addressOf(child_42));
     const s32 result = callVirtual<s32>(child_42->field_10.get(), 1);
+    checked::checkIterator(addressOf(child_42) != at<u32>(u32(value_0), 4));
     auto* child_10 = child_42->field_10.get();
     if (child_10) callVirtual(child_10, 0, {1});
     exe::STL_tree_erase(object, &local, value_0, child_42);
@@ -161,10 +165,8 @@ void GamepadForce_RemoveCurrentRequest(GamepadForce* self) {
     while (value2 < value) {
         auto* child_B82 = object_9->field_B8.get();
         if (child_B82 && u32(value2) < u32(object_9->field_BC - s32(addressOf(child_B82)) >> 2)) {
-            auto* child_B83 = object_9->field_B8.get();
-            auto* p = &object_9->field_B8;
-            if (!child_B83 || u32(value2) >= u32(object_9->field_BC - s32(addressOf(child_B83)) >> 2)) object_9 = g_F8BBF4.get();
-            auto* gamepadForce = (*p).get()[value2].get();
+            checked::checkIndex<4>(advance(object_9, 180), value2);
+            auto* gamepadForce = advance(object_9->field_B8, s32(u32(value2) << 2))->get();
             if (gamepadForce) {
                 const bool removeRequest = exe::GamepadForce_RemoveRequest(gamepadForce, self);
                 object_9 = g_F8BBF4.get();

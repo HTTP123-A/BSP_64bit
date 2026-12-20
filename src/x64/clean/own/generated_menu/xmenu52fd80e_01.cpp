@@ -1,5 +1,6 @@
 // xmenu52fd80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu52fd80e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -84,8 +85,11 @@ void CreditsScreen_Register(CreditsScreen* self) {
         exe::function_52FF10(object, advance(&string, 52));
         advance(&string, 56)->destroy();
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
         string.characters.address = addressOf(child_8);
+        checked::checkIteratorPoint(object, addressOf(child_8) - 36u);
         auto* creditsScreen = as<CreditsScreen>(child_8 - 36);
+        checked::checkIterator(addressOf(creditsScreen) < at<u32>(object, 8));
         const s32 value = at<s32>(&string, 8);
         callVirtual(advance(&string, 12), 1, {1, value});
         exe::CreditsScreen_ReadItemStyle(creditsScreen, advance(&string, 12));
@@ -419,6 +423,7 @@ void MenuPromptScreen_Raise(MenuPromptScreen* self, s32 arg1, String* string, s3
 
 // 531F10
 Object_25* function_531F10(Object_24* self, Object_25* object, s32 arg2, Object_26* object2) {
+    checked::checkIteratorNode(arg2, addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);

@@ -179,8 +179,8 @@ inline void __stdcall submitLayerPass(uint32_t scene, void* camera) {
 // updates only the given pages (a vector by value: 4 words, freed here); the first one alone gets
 // the pointer
 inline void __fastcall updatePageList(GuiManager* self, int /*edx*/, uint32_t /*proxy*/, PageSlot* first, PageSlot* last, uint32_t /*capacityEnd*/, float seconds) {
-    if (first >= last) invalidParameter();                                           // the exe checks the iterators (first > last) and reads *first (empty list): _invalid_parameter, the game ends
-    self->onlyPage = static_cast<GuiWidget*>(*first);
+    if (first > last) last = first;                                                  // guard: an empty list updates no page and nobody gets the pointer; the exe ends the game (_invalid_parameter)
+    self->onlyPage = first != last ? static_cast<GuiWidget*>(*first) : nullptr;
     game::guiManagerUpdatePointer(self);
     for (PageSlot* page = first; page != last; ++page)
         if (isVisible(*page)) updateWidget(*page, seconds);

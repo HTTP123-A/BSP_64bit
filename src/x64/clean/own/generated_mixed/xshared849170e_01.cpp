@@ -1,5 +1,6 @@
 // xshared849170e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared849170e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -31,6 +32,7 @@ void function_849170(Object_1* self, s32 arg1) {
         }
     }
     const s32 value_82 = self->field_8;
+    checked::checkIteratorRange(value_4, value_82);
     exe::function_848DE0(self, &local, self, value_82, arg1);
 }
 
@@ -89,8 +91,10 @@ Object_10* function_84FA30(Object_9* self, Object_10* object, Object_9* object2,
 StationaryProp* function_84FB80(StationaryProp* self) {
     auto* child_30 = g_E188A8->field_30.get();
     auto* child_8 = child_30->field_8.get();
+    checked::checkIteratorRange(child_30->field_4.address, addressOf(child_8));
     auto* child_302 = g_E188A8->field_30.get();
     auto* child_4 = child_302->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), child_302->field_8.address);
     Object_10 local{};
     local.field_4.address = addressOf(child_4);
     if (child_4 != child_8) {
@@ -102,6 +106,8 @@ StationaryProp* function_84FB80(StationaryProp* self) {
     }
     auto* child_303 = g_E188A8->field_30.get();
     auto* child_82 = child_303->field_8.get();
+    checked::checkIteratorRange(child_303->field_4.address, addressOf(child_82));
+    checked::checkIteratorOwner(addressOf(child_302), addressOf(child_303));
     if (child_4 != child_82) exe::function_84FA30(g_E188A8->field_30, &local, child_302, child_4);
     auto* child_19C2 = self->field_19C.get();
     StationaryProp* result{};

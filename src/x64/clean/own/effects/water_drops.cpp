@@ -9,7 +9,7 @@ struct Point {                                                            // on 
     Point operator+(Point o) const { return {x + o.x, y + o.y}; }
     Point operator*(float f) const { return {x * f, y * f}; }
 };
-Point unitOrNothing(Point p) { const float size = std::hypot(p.x, p.y); return size == 0.0f ? Point{0, 0} : p * (1.0f / size); }
+Point unitOrNothing(Point p) { const float size = std::sqrt(p.x * p.x + p.y * p.y); return size == 0.0f ? Point{0, 0} : p * (1.0f / size); }
 struct Drop {
     Point place;
     float width, height, speed;
@@ -103,7 +103,7 @@ void WaterDrops::step(SceneNode* camera, Vec3 place, float seconds) {
     lastCamera = place;
     const Matrix& view = *call<const Matrix*>(exe::fn::cameraInput::viewOfCamera, camera);
     const Point push = onScreen(moved, view), down = onScreen({0.0f, -1.0f, 0.0f}, view);
-    const float distance = length(moved);
+    const float distance = lengthAsExe(moved);
     call(exe::fn::node::setVisibility, this, {alive == 0 ? 0.0f : 1.0f, 0});
     alive = 0;
     for (Drop& drop : drops) {
@@ -115,13 +115,13 @@ void WaterDrops::step(SceneNode* camera, Vec3 place, float seconds) {
             shake.x = randomBetween(-1.0f, 1.0f);
             shake.y = randomBetween(-1.0f, 1.0f);
             shake = unitOrNothing(shake) * randomBetween(0.001f, 0.005f);
-            drop.place = drop.place + shake * (distance * drop.hold) + (drop.outwards + push) * (distance * drop.speed * seconds);
+            drop.place = drop.place + shake * distance * drop.hold + (drop.outwards + push) * distance * drop.speed * seconds;
         }
-        drop.hold = std::max(drop.hold - seconds * kLosesHold, 0.0f);
+        drop.hold = std::max(0.0f, drop.hold - seconds * kLosesHold);
         drop.way = {0.0f, -1.0f};
         const float angle = randomBetween(-kWobble, kWobble), s = std::sin(angle), c = std::cos(angle);
         const Point fall{c * down.x - s * down.y, c * down.y + s * down.x};
-        drop.place = drop.place + fall * (seconds * gravity * drop.speed * std::clamp(1.0f - drop.hold, 0.0f, 1.0f));
+        drop.place = drop.place + fall * seconds * gravity * drop.speed * std::clamp(1.0f - drop.hold, 0.0f, 1.0f);
     }
 }
 

@@ -1,5 +1,6 @@
 // xscene46b240m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene46b240m_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -65,18 +66,21 @@ void function_494850(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6,
     local3.field_0 = 0;
     local3.field_4 = local5.field_4;
     local3.field_8 = local5.field_8;
+    ::game::checked::checkIterator(value_0 != 0);
     local3.field_0 = value_0;
     Object_6 local2{};
     local2.field_4 = value_10;
     const s32 value_C = local4.field_C;
     local2.field_0 = 0;
     local2.field_8 = value_14;
+    ::game::checked::checkIterator(value_C != 0);
     local2.field_0 = value_C;
     const s32 value_02 = local4.field_0;
     Object_5 local{};
     local.field_0 = 0;
     local.field_4 = local4.field_4;
     local.field_8 = local4.field_8;
+    ::game::checked::checkIterator(value_02 != 0);
     local.field_0 = value_02;
     const s32 value_03 = local3.field_0;
     const s32 value_4 = local3.field_4;

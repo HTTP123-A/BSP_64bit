@@ -1,5 +1,6 @@
 // xaia1f5e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia1f5e0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -310,6 +311,7 @@ bool AiGroup_ShouldRouteCautiously(AiGroup* self, Vec3* to) {
         else {
             auto* aiGroup_5640 = self->aiGroup_5640.get();
             auto* vtable = aiGroup_5640->vtable.get();
+            checked::checkIterator(addressOf(vtable) != addressOf(aiGroup_5640));
             auto* place = vtable->place.get();
             if (place->worldValid == 0) exe::EntityPose_RefreshWorld(place, aiGroup_5640);
             p = &place->field_FC;
@@ -339,6 +341,7 @@ void AiGroup_OrderAttackOnGroup(AiGroup* self, AiGroup* aiGroup, float x2) {
         do {
             auto* aiGroup_5640 = self->aiGroup_5640.get();
             auto* vtable = aiGroup_5640->vtable.get();
+            checked::checkIterator(addressOf(vtable) != addressOf(aiGroup_5640));
             if (!callVirtual<bool>(vtable->place.get(), 23, {6}) && exe::AiGroup_ShouldRouteCautiously(self, exe::AiGroup_LeaderPoint(aiGroup)) && exe::RandomThreads_DrawUnsignedFraction(1) > x2) {
                 auto* allocate2 = as<AiCommand>(allocate(44u));
                 if (allocate2) {
@@ -373,9 +376,11 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
     struct { Object_19 part; u8 rest[4]; } local_{};
     Object_19& local = local_.part;
     local.aiGroup_4.address = addressOf(vtable);
+    checked::checkIterator(addressOf(vtable) != addressOf(aiGroup_4));
     auto* vtable2 = vtable->vtable.get();
     for (;;) {
         auto* aiGroup_42 = object->aiGroup_4.get();
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (vtable2 == aiGroup_42) break;
         if (!(g_F8AAA8 & 1)) {
             global<u32>(game::exe::var::data::data_F8AAA8) |= 1;
@@ -388,18 +393,23 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
         if (length2->field_5644 != 0) {
             auto* aiGroup_43 = object->aiGroup_4.get();
             auto* vtable3 = aiGroup_43->vtable.get();
+            checked::checkIterator(addressOf(vtable3) != addressOf(aiGroup_43));
             auto* place = vtable3->place.get();
             if (place->worldValid == 0) length2 = exe::EntityPose_RefreshWorld(place, length2);
         }
+        checked::checkIteratorNode(addressOf(object), addressOf(vtable2));
         auto* place2 = vtable2->place.get();
         if (place2->worldValid == 0) exe::EntityPose_RefreshWorld(place2, length2);
+        checked::checkIterator(addressOf(vtable2) != object->aiGroup_4.address);
         vtable2 = vtable2->vtable.get();
     }
     auto* vtable4 = object->aiGroup_4->vtable.get();
     auto* isFormationFollower = vtable4;
     for (;;) {
         auto* aiGroup_44 = object->aiGroup_4.get();
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (vtable4 == aiGroup_44) break;
+        checked::checkIteratorNode(addressOf(object), addressOf(vtable4));
         auto* place3 = vtable4->place.get();
         if (place3) {
             isFormationFollower = pointer<AiGroup>(exe::Unit_IsFormationFollower(place3));
@@ -421,6 +431,7 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
                 }
             }
         }
+        checked::checkIterator(addressOf(vtable4) != object->aiGroup_4.address);
         vtable4 = vtable4->vtable.get();
     }
     AiDebug* length3 = pointer<AiDebug>(string.length);
@@ -439,6 +450,7 @@ void AiDebug_GroupMembersOverlay(AiDebug* self) {
                 if (length3->field_5644 != 0) {
                     auto* aiGroup_45 = object->aiGroup_4.get();
                     auto* vtable5 = aiGroup_45->vtable.get();
+                    checked::checkIterator(addressOf(vtable5) != addressOf(aiGroup_45));
                     auto* place4 = vtable5->place.get();
                     if (place4->worldValid == 0) exe::EntityPose_RefreshWorld(place4, aiGroup_45);
                 }

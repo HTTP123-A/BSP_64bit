@@ -3,6 +3,8 @@
 #pragma once
 #include "lua_types.h"
 
+extern "C" void x64_effect_missing(const char* name, void* state);          // own/effects/effect_library.cpp: one line in the log
+
 namespace lua_cpp::script_bindings {
 
 // Log(text ...): switched off in this version of the game
@@ -62,6 +64,7 @@ inline int32_t __fastcall effect(LuaState* L, Edx) {
         Ptr32<EffectDescription> description;
         Ptr32<Effect> result;
         findEffect(&description, &name);
+        if (description == nullptr) x64_effect_missing(textOf(name), L);     // no effect then: both starters answer none
         started = onUnit ? startEffectOnUnit(&result, matrix, description, &place) : startEffectInWorld(&result, game()->effects, description, &place);
         release(result);
     }

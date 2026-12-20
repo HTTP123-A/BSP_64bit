@@ -1,5 +1,6 @@
 // xmenu58d9e0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu58d9e0f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -18,17 +19,21 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         return;
     }
     auto* child_5C = g_E198AC->field_5C.get();
-    const s32 value_18 = child_5C->field_18;
+    checked::checkIndex<52>(advance(child_5C, 20), 1);
     Object_7* object = pointer<Object_7>(child_5C->field_18 + 52);
     s32 value_4 = object->field_24.field_4;
     auto* object2 = &object->field_24;
     struct { Object_3 part; u8 rest[8]; } local_{};
     Object_3& local = local_.part;
+    checked::checkIteratorRange(value_4, object2->field_8);
     local.field_28 = value_4;
     s32 value = 1;
     for (;;) {
         const s32 value_8 = object2->field_8;
+        checked::checkIteratorRange(object2->field_4, value_8);
+        checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (value_4 == value_8) break;
+        checked::checkIterator(u32(value_4) < at<u32>(object2, 8));
         auto* cloneSubtree = exe::GuiWidget_CloneSubtree(self->guiWidget_114, self->field_314);
         local.guiWidget_0.address = addressOf(cloneSubtree);
         local.field_4.construct(pointer<char>(kText_Icon));
@@ -60,20 +65,25 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         }
         local.field_C.destroy();
         exe::GuiWidget_SetLocalPositionAndBounds(cloneSubtree2, value2);
+        checked::checkIterator(u32(local.field_28) < at<u32>(object2, 8));
         local.field_28 += 1076;
         ++value;
         value_4 = local.field_28;
     }
     auto* child_5C2 = g_E198AC->field_5C.get();
-    const s32 value_182 = child_5C2->field_18;
+    checked::checkIndex<52>(advance(child_5C2, 20), 2);
     Object_11* object3 = pointer<Object_11>(child_5C2->field_18 + 104);
     s32 value_42 = object3->field_24.field_4;
     auto* object4 = &object3->field_24;
+    checked::checkIteratorRange(value_42, object4->field_8);
     local.field_28 = value_42;
     s32 value3 = 1;
     for (;;) {
         const s32 value_82 = object4->field_8;
+        checked::checkIteratorRange(object4->field_4, value_82);
+        checked::checkIterator(addressOf(object4) == addressOf(object4));
         if (value_42 == value_82) break;
+        checked::checkIterator(u32(value_42) < at<u32>(object4, 8));
         auto* cloneSubtree3 = exe::GuiWidget_CloneSubtree(self->guiWidget_114, self->field_310);
         local.guiWidget_0.address = addressOf(cloneSubtree3);
         local.field_14.construct(pointer<char>(kText_Icon));
@@ -104,6 +114,7 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         }
         else {
             auto* child_82 = object5->field_8.get();
+            checked::checkIteratorRange(value_43, addressOf(child_82));
             exe::function_43DB60(object5, &local.field_5C, object5, child_82, &local);
         }
         auto* cloneSubtree4 = exe::GuiWidget_CloneSubtree(self->guiWidget_118, self->field_310);
@@ -127,19 +138,24 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         const s32 value_28 = local.field_28;
         exe::GuiWidget_SetLocalPositionAndBounds(cloneSubtree4, value_28 + 108);
         callVirtual(cloneSubtree4, 34, {1, 0, 1.0f});
+        checked::checkIterator(u32(value_28) < at<u32>(object4, 8));
         value_42 = value_28 + 1076;
         ++value3;
         local.field_28 = value_42;
     }
     auto* child_5C3 = g_E198AC->field_5C.get();
-    const s32 value_183 = child_5C3->field_18;
+    checked::checkIndex<52>(advance(child_5C3, 20), 0);
     Object_14* object6 = pointer<Object_14>(child_5C3->field_18 + 36);
     s32 value_44 = object6->field_4;
+    checked::checkIteratorRange(value_44, object6->field_8);
     local.field_28 = value_44;
     s32 value5 = 1;
     for (;;) {
         const s32 value_83 = object6->field_8;
+        checked::checkIteratorRange(object6->field_4, value_83);
+        checked::checkIterator(addressOf(object6) == addressOf(object6));
         if (value_44 == value_83) break;
+        checked::checkIterator(u32(value_44) < at<u32>(object6, 8));
         auto* cloneSubtree5 = exe::GuiWidget_CloneSubtree(self->guiWidget_114, self->field_320);
         local.guiWidget_0.address = addressOf(cloneSubtree5);
         local.field_14.construct(pointer<char>(kText_Icon));
@@ -170,6 +186,7 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         }
         else {
             auto* child_84 = object7->field_8.get();
+            checked::checkIteratorRange(value_45, addressOf(child_84));
             exe::function_43DB60(object7, &local.field_5C, object7, child_84, &local);
         }
         auto* cloneSubtree6 = exe::GuiWidget_CloneSubtree(self->guiWidget_118, self->field_320);
@@ -192,20 +209,25 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         }
         const s32 value_282 = local.field_28;
         exe::GuiWidget_SetLocalPositionAndBounds(cloneSubtree6, value_282 + 108);
+        checked::checkIterator(u32(value_282) < at<u32>(object6, 8));
         ++value5;
         local.field_28 = value_282 + 1076;
         value_44 = local.field_28;
     }
     auto* child_5C4 = g_E198AC->field_5C.get();
-    const s32 value_184 = child_5C4->field_18;
+    checked::checkIndex<52>(advance(child_5C4, 20), 3);
     Object_15* object8 = pointer<Object_15>(child_5C4->field_18 + 156);
     s32 value_46 = object8->field_24.field_4;
     auto* object9 = &object8->field_24;
+    checked::checkIteratorRange(value_46, object9->field_8);
     local.field_28 = value_46;
     s32 value7 = 1;
     for (;;) {
         const s32 value_84 = object9->field_8;
+        checked::checkIteratorRange(object9->field_4, value_84);
+        checked::checkIterator(addressOf(object9) == addressOf(object9));
         if (value_46 == value_84) break;
+        checked::checkIterator(u32(value_46) < at<u32>(object9, 8));
         auto* cloneSubtree7 = exe::GuiWidget_CloneSubtree(self->guiWidget_114, self->field_31C);
         local.guiWidget_0.address = addressOf(cloneSubtree7);
         local.field_14.construct(pointer<char>(kText_Icon));
@@ -236,6 +258,7 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         }
         else {
             auto* child_86 = object10->field_8.get();
+            checked::checkIteratorRange(value_47, addressOf(child_86));
             exe::function_43DB60(object10, &local.field_5C, object10, child_86, &local);
         }
         auto* cloneSubtree8 = exe::GuiWidget_CloneSubtree(self->guiWidget_118, self->field_31C);
@@ -258,20 +281,25 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         }
         const s32 value_283 = local.field_28;
         exe::GuiWidget_SetLocalPositionAndBounds(cloneSubtree8, value_283 + 108);
+        checked::checkIterator(u32(value_283) < at<u32>(object9, 8));
         ++value7;
         local.field_28 = value_283 + 1076;
         value_46 = local.field_28;
     }
     auto* child_5C5 = g_E198AC->field_5C.get();
-    const s32 value_185 = child_5C5->field_18;
+    checked::checkIndex<52>(advance(child_5C5, 20), 4);
     Object_17* object11 = pointer<Object_17>(child_5C5->field_18 + 208);
     s32 value_48 = object11->field_24.field_4;
     auto* object12 = &object11->field_24;
+    checked::checkIteratorRange(value_48, object12->field_8);
     local.field_28 = value_48;
     s32 value9 = 1;
     for (;;) {
         const s32 value_85 = object12->field_8;
+        checked::checkIteratorRange(object12->field_4, value_85);
+        checked::checkIterator(addressOf(object12) == addressOf(object12));
         if (value_48 == value_85) return;
+        checked::checkIterator(u32(value_48) < at<u32>(object12, 8));
         auto* cloneSubtree9 = exe::GuiWidget_CloneSubtree(self->guiWidget_114, self->field_318);
         local.guiWidget_0.address = addressOf(cloneSubtree9);
         local.field_14.construct(pointer<char>(kText_Icon));
@@ -302,6 +330,7 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         }
         else {
             auto* child_88 = object13->field_8.get();
+            checked::checkIteratorRange(value_49, addressOf(child_88));
             exe::function_43DB60(object13, &local.field_5C, object13, child_88, &local);
         }
         auto* cloneSubtree10 = exe::GuiWidget_CloneSubtree(self->guiWidget_118, self->field_318);
@@ -325,6 +354,7 @@ void MainMenuScreen_BuildMissionMapIcons(MainMenuScreen* self, s32 arg) {
         const s32 value_284 = local.field_28;
         exe::GuiWidget_SetLocalPositionAndBounds(cloneSubtree10, value_284 + 108);
         callVirtual(cloneSubtree10, 34, {1, 0, 1.0f});
+        checked::checkIterator(u32(value_284) < at<u32>(object12, 8));
         ++value9;
         local.field_28 = value_284 + 1076;
         value_48 = local.field_28;

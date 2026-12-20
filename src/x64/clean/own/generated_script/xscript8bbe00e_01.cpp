@@ -1,5 +1,6 @@
 // xscript8bbe00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript8bbe00e_calls.h"
 #include "../auto/plain_support.h"
 
@@ -251,9 +252,9 @@ EntityPose* LuaBinding_ScoringGetPlayerShotDown(LuaBinding* self) {
         exe::LuaObject_Destruct(&luaObject2, integerOrDefault);
     }
     Object_15* object2 = pointer<Object_15>(g_E188A8->field_21A0 + 4);
-    s32 value_8 = s32(addressOf(integerOrDefault)) * 644;
-    s32 characters2 = at<s32>(pointer<u8>(at<s32>(object2, value_8 + 184)), 0);
-    s32 length2 = addressOf(&object2->items_B4[value_8]);
+    s32 value_8 = s32(addressOf(integerOrDefault) * 644u);
+    s32 characters2 = at<s32>(pointer<u8>(at<s32>(object2, s32(u32(value_8) + 184u))), 0);
+    s32 length2 = addressOf(advance(&object2->items_B4[0], value_8));
     Object_14 local{};
     local.field_8 = value_8;
     string.length = length2;
@@ -266,24 +267,39 @@ EntityPose* LuaBinding_ScoringGetPlayerShotDown(LuaBinding* self) {
     Object_17* object3{};
     for (;;) {
         Object_18* object4 = pointer<Object_18>(g_E188A8->field_21A0 + 4);
-        const s32 value6 = at<s32>(object4, value_8 + 184);
+        const s32 value6 = at<s32>(object4, s32(u32(value_8) + 184u));
+        checked::checkIteratorOwner(u32(length2), addressOf(object4) + u32(value_8) + 180u);
         if (characters2 == value6) break;
+        checked::checkIteratorNode(u32(length2), u32(characters2));
         if (at<s32>(pointer<char>(characters2), 12) == 1) {
+            checked::checkIterator(u32(characters2) != at<u32>(pointer<char>(length2), 4));
             s32* child_0 = pointer<s32>(characters2 + 16);
             local.field_4.address = at<s32>(pointer<u8>(at<s32>(pointer<char>(characters2), 20)), 0);
             local.field_0.address = addressOf(child_0);
             for (;;) {
+                checked::checkIterator(u32(characters2) != at<u32>(pointer<char>(length2), 4));
                 object3 = pointer<Object_17>(at<s32>(pointer<char>(characters2), 20));
+                checked::checkIteratorOwner(addressOf(child_0), u32(characters2) + 16u);
                 child_4 = local.field_4.get();
                 if (child_4 == object3) break;
-                characters3 = at<s32>(pointer<u8>(part<s32>(child_4->field_10.items_1, 3)), 0);
-                value4 = addressOf(&child_4->field_10);
+                checked::checkIteratorNode(addressOf(child_0), addressOf(child_4));
+                characters3 = at<s32>(pointer<u8>(at<s32>(child_4, 20)), 0);
+                value4 = addressOf(child_4) + 16u;
                 string2.characters.address = characters3;
                 string2.length = value4;
                 for (;;) {
-                    value5 = part<s32>(pointer<Object_16>(value4)->items_1, 3);
+                    checked::checkIterator(local.field_4.address != at<u32>(child_0, 4));
+                    value5 = at<s32>(pointer<char>(value4), 4);
+                    checked::checkIteratorOwner(u32(string2.length), u32(value4));
                     if (characters3 == value5) break;
-                    if (at<s32>(pointer<char>(characters3), 12) == 7 || at<s32>(pointer<char>(characters3), 12) == 9 || at<s32>(pointer<char>(characters3), 12) == 8 || at<s32>(pointer<char>(characters3), 12) == 10 || at<s32>(pointer<char>(characters3), 12) == 11 || at<s32>(pointer<char>(characters3), 12) == 12) {
+                    checked::checkIteratorNode(u32(string2.length), u32(characters3));
+                    if (at<s32>(pointer<char>(characters3), 12) == 7 ||
+                            (checked::checkIterator(u32(characters3) != at<u32>(pointer<char>(string2.length), 4)), at<s32>(pointer<char>(characters3), 12) == 9) ||
+                            (checked::checkIterator(u32(characters3) != at<u32>(pointer<char>(string2.length), 4)), at<s32>(pointer<char>(characters3), 12) == 8) ||
+                            (checked::checkIterator(u32(characters3) != at<u32>(pointer<char>(string2.length), 4)), at<s32>(pointer<char>(characters3), 12) == 10) ||
+                            (checked::checkIterator(u32(characters3) != at<u32>(pointer<char>(string2.length), 4)), at<s32>(pointer<char>(characters3), 12) == 11) ||
+                            (checked::checkIterator(u32(characters3) != at<u32>(pointer<char>(string2.length), 4)), at<s32>(pointer<char>(characters3), 12) == 12)) {
+                        checked::checkIterator(u32(characters3) != at<u32>(pointer<char>(string2.length), 4));
                         value3 = value3 + at<s32>(pointer<char>(characters3), 16);
                     }
                     exe::function_57F4A0(&string2);

@@ -154,11 +154,12 @@ void STL_StringSensitivityTree_DestroySubtree_N2C(s32 value, Object_3* object) {
 
 // 6977F0
 Object_7* STL_Vector_EraseRange(Object_6* self, Object_7* object, s32 arg2, s32* to, s32 arg4, s32* to2) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (to != to2) {
         auto* child_8 = self->field_8.get();
-        auto* p = to + (s32(addressOf(child_8) - addressOf(to2)) >> 2);
+        auto* p = advance(to, s32((addressOf(child_8) - addressOf(to2)) & ~3u));
         Object_8* object2 = pointer<Object_8>(s32(addressOf(to) - addressOf(to2)));
-        for (; to2 != child_8; ++to2) at<s32>(object2, s32(addressOf(to2))) = *to2;
+        for (; to2 != child_8; to2 = advance(to2, 4)) at<s32>(object2, s32(addressOf(to2))) = *to2;
         self->field_8.address = addressOf(p);
     }
     object->field_4.address = addressOf(to);
@@ -234,6 +235,7 @@ Object_42* function_96D6F0(Object_41* self, Object_42* object, s32 arg2) {
     const s32 result = exe::function_96B730(self, arg2);
     Object_43 local{};
     local.field_4 = result;
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_43 local2{};
@@ -362,7 +364,9 @@ Object_13* STL_Vector_CopyConstruct(Object_13* self, Object_14* object) {
     self->field_8 = allocate2;
     self->field_C = s32(value * 44) + allocate2;
     const s32 value_8 = object->field_8;
+    if (at<u32>(object, 4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const u32 value_42 = object->field_4;
+    if (u32(value_42) > at<u32>(object, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value3 = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::STL_UninitCopy(value_42, value_8, self->field_4, self, value3, value3);
     return self;
@@ -389,8 +393,11 @@ s32 STL_Allocate18hElements(Bad_alloc_std* self) {
 // B820B0
 void SceneRegistry_CountIteratorRange(s32 arg1, Object_27* child_02, s32 arg3, Object_27* object, s32* to) {
     for (;;) {
+        if (!arg1 || arg1 != arg3) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_02 == object) return;
         ++*to;
+        if (!arg1) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(child_02) == at<u32>(u32(arg1), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
         child_02 = child_02->field_0.get();
     }
 }
@@ -447,11 +454,12 @@ void SceneRegistryVector_MovePairsBackward(Object_25* object, Object_25* object2
 // B82BF0
 // to polish: 2 places without a name
 Object_29* SceneRegistryVector_ErasePairRange(SceneRegistryVector* self, Object_29* object, s32 arg2, Object_30* object2, s32 arg4, Object_30* object3) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (object2 != object3) {
         auto* child_8 = self->field_8.get();
-        auto* object4 = object2 + (s32(addressOf(child_8) - addressOf(object3)) >> 3);
+        auto* object4 = advance(object2, s32((addressOf(child_8) - addressOf(object3)) & ~7u));
         Object_31* object5 = pointer<Object_31>(s32(addressOf(object2) - addressOf(object3)));
-        for (; object3 != child_8; ++object3) {
+        for (; object3 != child_8; object3 = advance(object3, 8)) {
             at<s32>(object5, s32(addressOf(object3))) = object3->field_0;
             at<s32>(object5, s32(addressOf(object3)) + 4) = object3->field_4;
         }
@@ -505,7 +513,6 @@ extern "C" const x32::Fn k3a_00B820B0 = GAME_CDECL(SceneRegistry_CountIteratorRa
 extern "C" const x32::Fn k3a_00B823B0 = GAME_STDCALL(SceneRegistry_AllocateListNode); extern "C" void k3_00B823B0(x32::Cpu& c) { k3a_00B823B0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B82570 = GAME_REGISTERS(SceneRegistry_FillIteratorPairs); extern "C" void k3_00B82570(x32::Cpu& c) { k3a_00B82570(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B82BF0 = GAME_MEMBER(SceneRegistryVector_ErasePairRange); extern "C" void k3_00B82BF0(x32::Cpu& c) { k3a_00B82BF0(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00BC3100 = GAME_MEMBER(NativeTaggedBCBD_ReadDword20); extern "C" void k3_00BC3100(x32::Cpu& c) { k3a_00BC3100(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace
 }

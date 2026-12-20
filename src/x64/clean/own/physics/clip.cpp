@@ -8,18 +8,27 @@ using Axis = float Flat::*;
 
 // keeps the part where sign * coordinate <= sign * limit
 template <Axis ACROSS, Axis ALONG, int SIGN> void cut(s32* count, Flat* out, const Flat* in, s32 corners, float limit) {
-    const auto isKept = [limit](const Flat& p) { return SIGN > 0 ? p.*ACROSS <= limit : p.*ACROSS >= limit; };
-    s32 n = 0;
+    const auto isKept = [limit](const Flat& p) { return SIGN > 0 ? !(p.*ACROSS > limit) : !(p.*ACROSS < limit); };
+    *count = 0;
+    bool wasKept = corners > 0 && isKept(in[corners - 1]);
     for (s32 i = 0; i < corners; ++i) {
         const Flat &before = in[i ? i - 1 : corners - 1], &corner = in[i];
-        if (isKept(before) != isKept(corner)) {
-            Flat& edge = out[n++];
-            edge.*ACROSS = limit;
-            edge.*ALONG = before.*ALONG + (corner.*ALONG - before.*ALONG) * ((limit - before.*ACROSS) / (corner.*ACROSS - before.*ACROSS));
+        const bool kept = isKept(corner);
+        if (wasKept != kept) {
+            const float from = before.*ACROSS, to = corner.*ACROSS;
+            out[*count].*ACROSS = limit;
+            const float part = (limit - from) / (to - from);
+            out[*count].*ALONG = before.*ALONG + (corner.*ALONG - before.*ALONG) * part;
+            ++*count;
         }
-        if (isKept(corner)) out[n++] = corner;
+        if (kept) {
+            Flat& point = out[*count];
+            point.x = corner.x;
+            point.y = corner.y;
+            ++*count;
+        }
+        wasKept = kept;
     }
-    *count = n;
 }
 }  // namespace
 

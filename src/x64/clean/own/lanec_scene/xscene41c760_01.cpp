@@ -18,6 +18,8 @@ void STL_Pod8Range_UninitializedFillN(Object_15* self, s32 i, Object_16* object,
 
 // 59FB60
 s32 function_59FB60(Object_11* self) {
+    if (at<u32>(self, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (at<u32>(self, 4) == at<u32>(at<u32>(self, 0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return self->field_4 + 8;
 }
 
@@ -84,11 +86,15 @@ void* STL_Map_Subscript(Object_40* self, s32* key) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
+    if (!addressOf(self)) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (addressOf(child_4) == at<u32>(u32(addressOf(self)), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return &child_4->field_10;
 }
 
 // 658B50
 s32 function_658B50(Object_12* self) {
+    if (at<u32>(self, 0) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (at<u32>(self, 4) == at<u32>(at<u32>(self, 0), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     return self->field_4 + 8;
 }
 
@@ -123,7 +129,9 @@ void STL_VectorU16_Reserve(Object_1* self, Bad_alloc_std* bad_alloc_std) {
     if (value >= addressOf(bad_alloc_std)) return;
     const s32 result = exe::function_5804B0(bad_alloc_std);
     const s32 value_8 = self->field_8;
+    if (at<u32>(self, 4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_42 = self->field_4;
+    if (u32(value_42) > at<u32>(self, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value2 = value_8 - value_42 >> 1;
     if (value2 != 0) {
         const s32 value3 = value2 * 2;
@@ -226,6 +234,7 @@ void Gun_StopLoopedEffect(Gun* self, u32 arg1) {
     exe::GunLoopedEffectTree_LowerBound(gunLoopedEffectTree, &local, &local2);
     auto* gunLoopedEffectTree_0 = local.gunLoopedEffectTree_0.get();
     auto* child_4 = gunLoopedEffectTree->field_4.get();
+    if (!addressOf(gunLoopedEffectTree_0) || addressOf(gunLoopedEffectTree_0) != addressOf(gunLoopedEffectTree)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* child_42 = local.field_4.get();
     if (child_42 != child_4) {
         exe::function_4414B0(gunLoopedEffectTree, &local, gunLoopedEffectTree_0, child_42);

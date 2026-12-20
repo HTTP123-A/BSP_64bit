@@ -87,18 +87,21 @@ UnitWarning* UnitWarning::constructExit(Unit* unit, u32 isInside) {
     call(exe::fn::mission::makeUnitWarning, this, {unit, 0});
     table = exe::vtable::ExitWarning;
     about.table = exe::vtable::ExitLink;
-    std::string name = "exitzone";
+    type.assign(std::string_view(x32::gp<char>(exe::var::text::exitzone), 8));
+    const auto append = [this](u32 text) {
+        const OwnedString suffix(x32::gp<char>(text));
+        type.append(suffix.view());
+    };
     if ((isInside & 0xFF) == 0) {
-        name += "enter";
+        append(exe::var::text::enter);
         if (unit) {
             const Unit* whole = unit->isA(kKind0F) ? reinterpret_cast<const Ref<Unit>*>(reinterpret_cast<const u8*>(unit) + 0x9D4)->get() : unit;                      // the squadron of a plane
             if (addressOf(whole) == game::global<u32>(exe::var::playerObject)) {
-                name += "player";
-                if (unit->isA(kShip)) name += "ship";
+                append(exe::var::text::player);
+                if (unit->isA(kShip)) append(exe::var::text::ship);
             }
         }
     }
-    type.assign(name);
     return this;
 }
 void HitWarning::start() {

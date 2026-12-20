@@ -4,27 +4,35 @@
 
 namespace game::menu_mission_tree_screen_get_selected_mission {
 namespace {
+// The exe's checked iterators and indexes (_invalid_parameter_noinfo, 00BF6713: the game ends there): an index outside its vector, a range
+// whose first lies behind its last, or an iterator at the end that is read; a made-up screen stops the game here, before a mission is used.
+void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
+
 // 5C3870
 Object_7* MissionTreeScreen_GetSelectedMission(MissionTreeScreen* self) {
     if (g_E188A8->field_1FE4 == 0) {
-        auto* groups = self->groups.get();
         const s32 kind = self->kind;
-        auto* groups2 = self->groups.get();
-        const s32 value = kind * 52;
+        const u32 groups = self->groups.address, groupsEnd = u32(at<s32>(self, 28));
+        if (groups == 0 || u32(kind) >= u32(s32(groupsEnd - groups) / 52)) checkedIteratorFailed();                    // 5C38A7
         const s32 selectedMission = self->selectedMission;
-        const s32 value2 = at<s32>(groups2, value + 40);
-        auto* object = as<Object_6>(&groups2->items_24[value]);
-        return pointer<Object_7>(selectedMission * 1076 + object->field_4);
+        const u32 group = self->groups.address + u32(kind * 52) + 36;                                                 // the missions of the group: first +4, last +8
+        const u32 first = u32(at<s32>(pointer<u8>(group), 4)), last = u32(at<s32>(pointer<u8>(group), 8));
+        if (first == 0 || u32(selectedMission) >= u32(s32(last - first) / 1076)) checkedIteratorFailed();              // 5C38DB
+        return pointer<Object_7>(u32(selectedMission * 1076) + u32(at<s32>(pointer<u8>(group), 4)));
     }
     auto* object2 = &self->field_24;
-    auto* child_4 = object2->field_4.get();
-    bool leave = false;
+    u32 at_ = object2->field_4.address;
+    if (at_ > object2->field_8.address) checkedIteratorFailed();                                                     // 5C38FA
     for (;;) {
-        auto* child_8 = object2->field_8.get();
-        if (child_4 == child_8) {
-            leave = true;
-            break;
+        const u32 last = object2->field_8.address;
+        if (object2->field_4.address > last) checkedIteratorFailed();                                                 // 5C3908: end() of the loop, read again every step
+        if (at_ == last) {                                                                                            // not found: the first one (front of the vector)
+            at_ = object2->field_4.address;
+            if (at_ >= object2->field_8.address) checkedIteratorFailed();                                             // 5C3980 / 5C398A
+            return pointer<Object_7>(at_);
         }
+        if (at_ >= object2->field_8.address) checkedIteratorFailed();                                                 // 5C392B
+        auto* child_4 = pointer<Object_7>(at_);
         auto* object3 = &g_E188A8->field_2198;
         const s32 value_0 = child_4->field_0;
         const s32 value_02 = object3->field_0;
@@ -39,15 +47,14 @@ Object_7* MissionTreeScreen_GetSelectedMission(MissionTreeScreen* self) {
             else {
                 stricmp = exe::stricmp(child_4->field_4, object3->field_4);
             }
-            if (stricmp == 0) break;
+            if (stricmp == 0) {
+                if (at_ >= object2->field_8.address) checkedIteratorFailed();                                         // 5C398A (found)
+                return child_4;
+            }
         }
-        child_4 = advance(child_4, 1076);
+        if (at_ >= object2->field_8.address) checkedIteratorFailed();                                                 // 5C396B: ++ past the end
+        at_ += 1076;
     }
-    if (leave) {
-        child_4 = object2->field_4.get();
-        auto* child_82 = object2->field_8.get();
-    }
-    return child_4;
 }
 
 x32::Rep rows[] = {

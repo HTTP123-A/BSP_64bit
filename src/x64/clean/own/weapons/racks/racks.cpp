@@ -22,7 +22,12 @@ s32 countOfKind(const Gun* rack, s32 kind) {
 }
 s32 roundsLeft(Gun* rack) { return looseRounds(rack) + stateOf(rack).ammo; }
 bool isEmpty(Gun* rack) { return roundsLeft(rack) == 0; }
-float fractionLeft(Gun* rack) { const s32 full = stateOf(rack).fullAmmo; return full == 0 ? 0.0f : static_cast<float>(roundsLeft(rack)) / static_cast<float>(full); }
+float fractionLeft(Gun* rack) {
+    if (!stateOf(rack).fullAmmo) return 0.0f;
+    const s32 left = roundsLeft(rack);
+    const s32 full = stateOf(rack).fullAmmo;                              // read again after the virtual call
+    return full ? static_cast<float>(static_cast<double>(left) / full) : 0.0f;
+}
 float secondsToEmpty(Gun* rack) { return static_cast<float>(std::max(roundsLeft(rack) - 1, 0)) * classOf(rack)->reloadSeconds; }
 s32 setAmmo(Gun* rack, s32 rounds) { return stateOf(rack).ammo = stateOf(rack).fullAmmo = rounds; }
 void setReloadTime(Gun* rack, float seconds) { stateOf(rack).reloadTime = stateOf(rack).reloadLeft = std::max(seconds, 1.0f); }
@@ -179,16 +184,16 @@ float nextReload(Gun* rack) {                                             // 0: 
     for (float seconds : stateOf(rack).reloads) if (seconds > 0.0f) least = std::min(least, seconds);
     return least == kNever ? 0.0f : least;
 }
-float rackFraction(Gun* rack) { const s32 full = stateOf(rack).fullAmmo; return full == 0 ? 0.0f : static_cast<float>(looseRounds(rack)) / static_cast<float>(full); }
+float rackFraction(Gun* rack) { const float loose = static_cast<float>(looseRounds(rack)); return loose / static_cast<float>(stateOf(rack).fullAmmo); }   // 6E3700: no test for a rack without rounds
 s32 rackCountOfKind(Gun* rack, s32 kind) {
     const s32 loose = countOfKind(rack, kind), hanging = stateOf(rack).hanging;
     return hanging > 0 && (loose > 0 || callVirtual<bool>(rack, 132, {kind, 0})) ? loose + hanging : loose;
 }
 const ShotClass* classOfRound(const Entity* round) { return callRegisters<const ShotClass*>(exe::fn::rack::bombClass, global<u32>(addressOf(round) + 0x188), 0); }
-bool rackHasRound(Gun* rack, s32 kind, u32 which) {
+u8 rackHasRound(Gun* rack, s32 kind, u32 which) {
     if (call<bool>(exe::fn::rack::hasRound, rack, {kind, which})) return true;
     const s32 i = firstRound(stateOf(rack));
-    return i >= 0 && callVirtual<bool>(classOfRound(stateOf(rack).rounds[i].get()), 2, {kind});
+    return i >= 0 ? callVirtual<u8>(classOfRound(stateOf(rack).rounds[i].get()), 2, {kind}) : 0;
 }
 const ShotClass* rackLoadedClass(Gun* rack, u32 which) {
     if (const auto* cls = call<const ShotClass*>(exe::fn::rack::loadedClass, rack, {which})) return cls;
@@ -220,9 +225,9 @@ void reloadRack(Gun* rack, float seconds) {
     RackState& s = stateOf(rack);
     seconds *= global<float>(exe::var::reloadSpeed);
     for (s32 i = 0; i < kPlaces; ++i) {
-        if (s.reloads[i] < 0.0f) continue;
+        if (!(s.reloads[i] >= 0.0f)) continue;                            // exe 6E4514: comiss, jb = also for NaN
         s.reloads[i] -= seconds;
-        if (s.reloads[i] >= 0.0f) continue;
+        if (!(s.reloads[i] < 0.0f)) continue;                             // exe 6E452C: fcomi, jbe = also for NaN
         constexpr float kNotLoading = -99.0f;
         s.reloads[i] = kNotLoading;
         ++s.rackAmmo;

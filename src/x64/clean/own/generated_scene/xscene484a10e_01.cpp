@@ -1,5 +1,6 @@
 // xscene484a10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene484a10e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -8,22 +9,21 @@ namespace {
 // 484A10
 // to polish: 2 places without a name
 void QuadTree_ResetCell(QuadTree* self, Ref<Object_2>* to, s32 arg2) {
+    ::game::checked::checkIndexShift<4>(advance(self, 0x48), addressOf(to));
     auto* child_4C = self->field_4C.get();
-    const s32 value = s32(addressOf(to)) * 16;
-    auto* object = as<Object_5>(&child_4C->items_0[value]);
-    auto* missionEntity = object->field_4.get()[arg2].get();
+    const s32 value = s32(addressOf(to) << 4);
+    auto* object = as<Object_5>(advance(child_4C, value));
+    ::game::checked::checkIndex<4>(object, arg2);
+    auto* missionEntity = advance(object->field_4, s32(u32(arg2) * 4))->get();
     if (missionEntity) {
         callVirtual(missionEntity, 69, {0});
         exe::MissionEntity_Kill(missionEntity, 2);
     }
+    ::game::checked::checkIndexShift<4>(advance(self, 0x48), addressOf(to));
     auto* child_4C2 = self->field_4C.get();
-    s32* p = pointer<s32>(at<s32>(child_4C2, value + 4));
-    auto* object2 = as<Object_4>(&child_4C2->items_0[value]);
-    if (p && u32(arg2) < u32(object2->field_8 - s32(addressOf(p)) >> 2)) {
-        p[arg2] = 0;
-        return;
-    }
-    object2->field_4.get()[arg2] = 0;
+    auto* object2 = as<Object_4>(advance(child_4C2, value));
+    ::game::checked::checkIndex<4>(object2, arg2);
+    at<u32>(object2->field_4.get(), s32(u32(arg2) * 4)) = 0;
 }
 
 // 484AE0
@@ -74,8 +74,11 @@ void ListNode_RemoveChild(ListNode* self, ListNode* listNode) {
     auto* child_0 = self->field_C.field_4->field_0.get();
     for (;;) {
         auto* child_4 = object->field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_0 == child_4) return;
+        ::game::checked::checkIteratorNode(addressOf(object), addressOf(child_0));
         if (child_0->listNode_8.get() == listNode) {
+            ::game::checked::checkIterator(child_0 != object->field_4.get());
             auto* child_02 = child_0->field_0.get();
             if (child_0 != object->field_4.get()) {
                 (*child_0->field_4.get()).address = addressOf(child_02);
@@ -86,6 +89,7 @@ void ListNode_RemoveChild(ListNode* self, ListNode* listNode) {
             child_0 = child_02;
         }
         else {
+            ::game::checked::checkIterator(child_0 != object->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }
@@ -133,19 +137,25 @@ void SceneTrafficRuntime_RemapSideTemplates(SceneTrafficRuntime* self) {
     for (;;) {
         const s32 value_F4 = self->field_F4;
         if (value_F4 == 0 || value2 >= u32(self->field_F8 - value_F4 >> 2)) break;
-        Ref<Object_20>* p = pointer<Ref<Object_20>>(self->field_F4 + s32(value2 * 4));
+        ::game::checked::checkIndex<4>(advance(self, 0xF0), value2);
+        auto* p = pointer<Ref<Object_20>>(u32(self->field_F4) + value2 * 4);
         auto* child_03 = object->field_4->field_0.get();
         local.field_4.address = addressOf(child_03);
         local.field_0.address = addressOf(object);
         for (;;) {
             child_4 = object->field_4.get();
+            ::game::checked::checkIteratorOwner(local.field_0.address, addressOf(object));
             if (child_03 == child_4) break;
             if (value >> 24 == 0u) {
+                ::game::checked::checkIteratorNode(local.field_0.address, addressOf(child_03));
                 soldierClass = &child_03->field_C;
+                ::game::checked::checkIterator(addressOf(child_03) != at<u32>(local.field_0.address, 4));
                 soldierClass2 = &child_03->field_14;
             }
             else {
+                ::game::checked::checkIteratorNode(local.field_0.address, addressOf(child_03));
                 soldierClass = &child_03->field_14;
+                ::game::checked::checkIterator(addressOf(child_03) != at<u32>(local.field_0.address, 4));
                 soldierClass2 = &child_03->field_C;
             }
             p2 = (*p).get();
@@ -187,21 +197,27 @@ void SceneTrafficRuntime_RemapSideTemplates(SceneTrafficRuntime* self) {
     for (;;) {
         auto* child_E4 = self->field_E4.get();
         if (!child_E4 || value3 >= u32(self->field_E8 - s32(addressOf(child_E4)) >> 2)) return;
+        ::game::checked::checkIndex<4>(advance(self, 0xE0), value3);
         auto* child_E42 = self->field_E4.get();
-        auto* p5 = child_E42 + s32(value3);
-        auto* result = exe::function_479BC0(child_E42[s32(value3)]);
+        auto* p5 = advance(child_E42, s32(value3 * 4));
+        auto* result = exe::function_479BC0(*p5);
         auto* child_04 = object3->field_4->field_0.get();
         local2.field_4.address = addressOf(child_04);
         local2.field_0.address = addressOf(object3);
         for (;;) {
             child_42 = object3->field_4.get();
+            ::game::checked::checkIteratorOwner(local2.field_0.address, addressOf(object3));
             if (child_04 == child_42) break;
             if (value >> 24 == 0u) {
+                ::game::checked::checkIteratorNode(local2.field_0.address, addressOf(child_04));
                 soldierClass3 = &child_04->field_C;
+                ::game::checked::checkIterator(addressOf(child_04) != at<u32>(local2.field_0.address, 4));
                 soldierClass4 = &child_04->field_14;
             }
             else {
+                ::game::checked::checkIteratorNode(local2.field_0.address, addressOf(child_04));
                 soldierClass3 = &child_04->field_14;
+                ::game::checked::checkIterator(addressOf(child_04) != at<u32>(local2.field_0.address, 4));
                 soldierClass4 = &child_04->field_C;
             }
             leave = false;
@@ -264,12 +280,18 @@ void TrafficBounds_IsInView(TrafficBounds* self, Ref<Object_2>* to, Object_2* ob
 void Manager21D0_DeleteKind1And2Objects(Manager21D0* self) {
     auto* child_8 = self->field_8.get();
     auto* child_0 = child_8->field_10->field_0.get();
+    const u32 owner = addressOf(child_8) + 12;
     for (;;) {
         auto* child_82 = self->field_8.get();
         auto* child_10 = child_82->field_10.get();
+        ::game::checked::checkIteratorOwner(owner, addressOf(child_82) + 12);
         if (child_0 == child_10) return;
+        ::game::checked::checkIteratorNode(owner, addressOf(child_0));
         auto* child_02 = child_0->field_0.get();
-        if (child_0->field_8->field_4 == 2 || child_0->field_8->field_4 == 1) {
+        ::game::checked::checkIteratorNode(owner, addressOf(child_0));
+        if (child_0->field_8->field_4 == 2 ||
+            (::game::checked::checkIterator(addressOf(child_0) != at<u32>(owner, 4)), child_0->field_8->field_4 == 1)) {
+            ::game::checked::checkIterator(addressOf(child_0) != at<u32>(owner, 4));
             auto* child_83 = child_0->field_8.get();
             if (child_83) {
                 callVirtual(child_83, 0, {1});
@@ -319,12 +341,14 @@ void ListNode_Destruct(ListNode* self) {
     for (;;) {
         auto* child_4 = object->field_4.get();
         auto* child_0 = child_4->field_0.get();
+        ::game::checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) {
             exe::function_485290(object);
             return;
         }
         auto* child_42 = object->field_4.get();
         auto* child_02 = child_42->field_0.get();
+        ::game::checked::checkIterator(child_02 != child_42);
         auto* listNode_8 = child_02->listNode_8.get();
         if (listNode_8) callVirtual(listNode_8, 0, {1});
     }
@@ -338,9 +362,16 @@ void TrafficRuntime_KillAllMembers(TrafficRuntime* self) {
         for (;;) {
             auto* child_4 = object->field_4.get();
             if (child_0 == child_4) break;
+            // 48A5CA 48A5E3 48A5F7 48A608: the exe's checked list iterator; dereferencing the list head (end()) stops the game (_invalid_parameter_noinfo).
+            // The head is read again after every call: a member that the kill takes out of the list ends the walk there (gate1095: C++-only frees in 4A6510 / 4A67C0)
+            const auto atEnd = [&] { if (child_0 == object->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0); };
+            atEnd();
             callVirtual(child_0->missionEntity_8.get(), 69, {0});
+            atEnd();
             exe::MissionEntity_Kill(child_0->missionEntity_8, 2);
+            atEnd();
             child_0->missionEntity_8.address = 0;
+            atEnd();
             child_0 = child_0->field_0.get();
         }
         auto* child_42 = object->field_4.get();

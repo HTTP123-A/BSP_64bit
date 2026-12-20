@@ -1,5 +1,6 @@
 // xscript7935e0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript7935e0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -20,6 +21,8 @@ Object_2* STL_Pod8Range_UninitializedCopy(Object_1* self, Object_1* object, Obje
 
 // 796610
 s32 function_796610(Object_3* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    checked::checkIterator(u32(self->field_4) != at<u32>(at<u32>(self, 0), 4));
     return self->field_4 + 8;
 }
 
@@ -29,8 +32,11 @@ Object_5* function_796680(Object_4* self, Object_5* object, u32) {
     auto* child_4 = self->field_4.get();
     object->field_0 = value_0;
     object->field_4.address = addressOf(child_4);
+    checked::checkIterator(value_0 != 0);
     auto* child_42 = self->field_4->field_4.get();
+    const u32 owner = self->field_0;
     self->field_4.address = addressOf(child_42);
+    checked::checkIterator(addressOf(child_42) != at<u32>(owner, 4));
     return object;
 }
 

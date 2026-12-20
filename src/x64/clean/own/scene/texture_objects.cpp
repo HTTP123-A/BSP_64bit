@@ -55,15 +55,15 @@ void describe(Texture* self, s32& width, s32& height) {
     width = d.width;
     height = d.height;
 }
-void describe(VolumeTexture* self) {
+void describe(VolumeTexture* self) {                                      // B3CFE6: the description of level 0 first, then the level count (as the exe asks the card)
     VolumeDescription d{};
     if (!self->device) return;
-    self->levels = device<s32>(self->device, D::kLevelCount);
     device(self->device, D::kLevelDescription, {0, &d});
-    self->format = d.format;
-    self->width = d.width;
     self->height = d.height;
+    self->width = d.width;
     self->depth = d.depth;
+    self->levels = device<s32>(self->device, D::kLevelCount);
+    self->format = d.format;
 }
 
 // ---- flat textures
@@ -158,14 +158,28 @@ void unlockLevel(Texture* self, s32 level) { device(self->device, D::kUnlock, {l
 void saveTexture(Texture* self, const String* path, u32 fileFormat) { call(::game::exe::fn::scene::saveTexture, 0, {path->text(), fileFormat, self->device, 0}); }
 
 // ---- cube textures
+void measureCube(CubeTexture* self) {
+    if (self->device) {                                                   // B3CF16: level 0 description first, then the level count; the exe keeps only the width (+24), never the height
+        SurfaceDescription d{};
+        device(self->device, D::kLevelDescription, {0, &d});
+        self->width = d.width;
+        self->levels = device<s32>(self->device, D::kLevelCount);
+        self->format = d.format;
+    }
+}
 CubeTexture* constructCube(CubeTexture* self, const String* name, Ref<void> handle, u32 flags) {
     begin(self, ::game::exe::var::scene::tableCube, name->view(), handle, flags);
-    self->width = self->height = 0;
     self->file.address = 0;
-    describe(self, self->width, self->height);
+    self->width = 0;                                                      // no device: no size (the exe faults there)
+    measureCube(self);
     return self;
 }
-CubeTexture* constructMadeCube(CubeTexture* self, Ref<void> handle, u32 flags) { const String none{}; return constructCube(self, &none, handle, flags); }
+CubeTexture* constructMadeCube(CubeTexture* self, Ref<void> handle, u32 flags) {                                 // B3D650: the height (+28) is left as it was
+    begin(self, ::game::exe::var::scene::tableCube, {}, handle, flags);
+    self->file.address = 0;
+    measureCube(self);
+    return self;
+}
 void endCube(CubeTexture* self) {
     self->table = ::game::exe::var::scene::tableCube;
     letGo(self->file.get());
@@ -197,11 +211,11 @@ void endVolume(VolumeTexture* self) {
     forgetName(self);
     letGo(self->file.get());
     self->file.address = 0;
-    releaseDevice(self->device);
+    releaseDeviceAsGame(self->device);                                    // B3EBD6: through a copy, as dropHandle
     endBase(self);
 }
 u32 lockBox(VolumeTexture* self, s32 level, void* locked, const void* box, u32 flags) { return lockLevel(self, level, locked, box, flags); }
-void dropHandle(Texture* self) { releaseDevice(self->device); }
+void dropHandle(Texture* self) { releaseDeviceAsGame(self->device); }                          // B3D7C0 / B3D800: AddRef + Release of a copy, then the release
 
 // ---- surfaces
 Surface* constructSurfaceEmpty(Surface* self) {

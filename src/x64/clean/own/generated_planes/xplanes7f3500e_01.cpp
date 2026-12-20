@@ -1,5 +1,6 @@
 // xplanes7f3500e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes7f3500e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -844,13 +845,18 @@ void UnitOrderRing_SetThrottleImmediate(UnitOrderRing* self, float throttle) {
 Object_21* Shipyard_FindFreeLiveHangar(Shipyard* self) {
     auto* child_4 = self->field_780.field_4.get();
     auto* object = &self->field_780;
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return nullptr;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         auto* child_42 = child_4->field_4.get();
         if (child_42->field_5C != 0 && child_42->field_5D == 0 && child_42->field_60 == 0 && child_42->field_5E == 0 && child_4->field_C == 0) {
             return child_4;
         }
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 16);
     }
 }
@@ -859,13 +865,19 @@ Object_21* Shipyard_FindFreeLiveHangar(Shipyard* self) {
 Object_22* Shipyard_FirstLiveHangarObject(Shipyard* self) {
     auto* child_4 = self->field_780.field_4.get();
     auto* object = &self->field_780;
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return nullptr;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         auto* child_42 = child_4->field_4.get();
         if (child_42->field_5C != 0 && child_42->field_5D == 0 && child_42->field_60 == 0 && child_42->field_5E == 0) {
+            checked::checkIterator(addressOf(child_4) < object->field_8.address);
             return child_4->field_4.get();
         }
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 16);
     }
 }
@@ -876,11 +888,16 @@ void Shipyard_OnHangarsLost(Shipyard* self) {
     auto* object = &self->field_780;
     String string{};
     string.length = addressOf(self);
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         auto* child_42 = child_4->field_4.get();
         if (child_42->field_5C != 0 && child_42->field_5D == 0 && child_42->field_60 == 0 && child_42->field_5E == 0) return;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 16);
     }
     Shipyard* length2 = pointer<Shipyard>(string.length);
@@ -897,14 +914,20 @@ void Shipyard_OnHangarsLost(Shipyard* self) {
 void Shipyard_CollectLiveHangarObjects(Shipyard* self, s32 arg1) {
     auto* child_4 = self->field_780.field_4.get();
     auto* object = &self->field_780;
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         auto* child_42 = child_4->field_4.get();
         auto* p = &child_4->field_4;
         if (child_42->field_5C != 0 && child_42->field_5D == 0 && child_42->field_60 == 0 && child_42->field_5E == 0) {
+            checked::checkIterator(addressOf(child_4) < object->field_8.address);
             exe::function_6D4E40(arg1, p);
         }
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 16);
     }
 }

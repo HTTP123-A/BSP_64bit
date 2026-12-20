@@ -1,5 +1,6 @@
 // xships8206f0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships8206f0f_calls.h"
 
 namespace game::xships8206f0f {
@@ -696,6 +697,7 @@ s32 TroopTransport_LaunchLandingCraft(SubmarineUnit* self) {
                     local.field_24.address = addressOf(&child_24->field_4);
                 }
                 else {
+                    checked::checkIteratorRange(at<u32>(&local.field_1C, 4), addressOf(child_24));
                     exe::function_81DAC0(&local.field_1C, &local.field_13C, &local.field_1C, child_24, &local);
                 }
                 takeLandingPad = exe::CommandBuilding_TakeLandingPad(value_45, 0);

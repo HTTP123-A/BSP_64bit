@@ -36,19 +36,23 @@ bool handleMessage(Fort* fort, const FireNote* note) {
     else vcall<void, exe::slot::unit::burnAsRuin>(fort, note->effect, note->unknown20);
     return true;
 }
-Fort* constructFort(Fort* fort, void* description) {                         // the memory is empty
-    constructBuilding(reinterpret_cast<Ship*>(fort), description);
-    thiscall<void, ::game::exe::fn::ship::constructFort>(&fort->repairZone);
+void setFortTables(Fort* fort) {
     const auto at = [fort](u32 offset) -> u32& { return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(fort) + offset); };
     const Tables& t = kFortTables;
     at(0) = t.at000; at(0x10) = t.at010; at(0x24) = t.at024; at(0x170) = t.at170; at(0x1E4) = t.at1E4; at(0x310) = t.at310; at(0x38C) = t.at38C; at(0x72C) = t.at72C;
-    at(196) = kFort;
+}
+Fort* constructFort(Fort* fort, void* description) {                         // the memory is empty
+    constructBuilding(reinterpret_cast<Ship*>(fort), description);
+    thiscall<void, ::game::exe::fn::ship::constructFort>(&fort->repairZone);
+    setFortTables(fort);
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(fort) + 196) = kFort;
     fort->master.address = fort->fire.address = fort->deathFire.address = 0;
     fort->numberInMaster = 0;
     fort->firePause = 0.0f;
     return fort;
 }
 void destructFort(Fort* fort) {
+    setFortTables(fort);
     if (CountedObject* const fire = fort->fire.get()) {
         stopEffect(fire);
         reinterpret_cast<u8*>(fire)[9] = 1;                                  // ? it goes when it has burnt down
@@ -74,8 +78,9 @@ void die(Fort* fort) {
 }
 s32 lastLook(const Living* unit) {                                           // number of the look "destroyed" of its model
     const HullLooks* const model = unit->wholeBody.get();
-    const auto count = model ? model->looksEnd.get() - model->looks.get() : 0;
-    return count ? static_cast<s32>(count) - 1 : 0;
+    // 72AB10: no looks list = 0; else (end - begin) >> 4 on 32-bit addresses (the shift of a pointer difference); 0 of them = 0, else the last number
+    const s32 count = model && model->looks.address != 0 ? static_cast<s32>(model->looksEnd.address - model->looks.address) >> 4 : 0;
+    return count != 0 ? count - 1 : 0;
 }
 struct Prop { union { FIELD(0x184, Counted<CountedObject>, model); FIELD(0x1A8, Ref<void>, physicsBody); }; };      // a thing that only stands there
 void destructProp(Prop* prop) {

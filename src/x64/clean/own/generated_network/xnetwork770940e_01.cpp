@@ -1,5 +1,6 @@
 // xnetwork770940e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xnetwork770940e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -75,6 +76,7 @@ void Session_SendMessageToNonlocalPeer(Session* self, s32 arg1, Object_10* objec
         else {
             auto* child_C = transport->field_C.get();
             auto* child_C2 = (*child_C).get();
+            ::game::checked::checkIterator(addressOf(child_C2) != addressOf(child_C));
             value_8 = child_C2->field_8;
         }
         if (value_8 != arg1) exe::SessionTransport_SendLocked(self->transport, arg1, object);

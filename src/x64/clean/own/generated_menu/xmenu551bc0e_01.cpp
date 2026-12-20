@@ -1,5 +1,6 @@
 // xmenu551bc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu551bc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -63,11 +64,13 @@ bool NativeString_HasPrefixAt(String* self, Object_8* object, u32 arg2) {
 
 // 554020
 void function_554020(Object_10* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
     if (child_4->field_99 != 0) {
         auto* child_8 = child_4->field_8.get();
         self->field_4.address = addressOf(child_8);
         if (child_8->field_99 == 0) return;
+        checked::checkIterator(false);
         return;
     }
     auto* child_0 = child_4->field_0.get();
@@ -94,7 +97,10 @@ void function_554020(Object_10* self) {
             if (child_42->field_99 != 0) break;
         }
     }
-    if (self->field_4->field_99 != 0) return;
+    if (self->field_4->field_99 != 0) {
+        checked::checkIterator(false);
+        return;
+    }
     self->field_4.address = addressOf(child_42);
 }
 
@@ -126,6 +132,7 @@ String* function_555940(String* self, String* string, String* string2) {
     auto* lowerBound = exe::STL_WordVectorMap_LowerBound(self, string2);
     Object_12 local{};
     local.field_4.address = addressOf(lowerBound);
+    checked::checkIterator(addressOf(self) != 0);
     auto* characters = self->characters.get();
     local.field_0.address = addressOf(self);
     Object_12 local2{};
@@ -346,6 +353,7 @@ Object_18* function_55BDE0(Length_error_std* self, Object_18* object, Object_15*
 void ControlBindingScreen_ShowConflictText(ControlBindingScreen* self) {
     auto* singleton = exe::InputSettings_GetSingleton(self);
     const s32 value_16C = self->field_16C;
+    checked::checkIterator(singleton->field_18 != 0 && u32(value_16C) < u32(s32(at<u32>(singleton, 28) - singleton->field_18) >> 3));
     const u32 value = singleton->field_18 + value_16C * 8;
     auto* n9C = exe::STL_InputDeviceMap_Index_N9C(&singleton->field_8, value);
     String string3{};
@@ -355,7 +363,7 @@ void ControlBindingScreen_ShowConflictText(ControlBindingScreen* self) {
     String* length2 = pointer<String>(result->length);
     String string{};
     string.length = addressOf(result);
-    if (!length2 || length2 != n9C) result = pointer<String>(string.length);
+    checked::checkIteratorOwner(addressOf(length2), addressOf(n9C));
     if (result->characters.get() == string3.characters.get()) {
         callVirtual(self->guiText_34.get(), 13 /* SetVisible */, {0});
         return;
@@ -381,6 +389,7 @@ void ControlBindingScreen_RefreshSelectedBinding(ControlBindingScreen* self) {
     if (exe::GuiListbox_GetSelectedIndex(self->guiListbox_20) < 0) return;
     auto* singleton = exe::InputSettings_GetSingleton(0);
     const s32 value_16C = self->field_16C;
+    checked::checkIterator(singleton->field_18 != 0 && u32(value_16C) < u32(s32(at<u32>(singleton, 28) - singleton->field_18) >> 3));
     auto* n9C = exe::STL_InputDeviceMap_Index_N9C(&singleton->field_8, singleton->field_18 + value_16C * 8);
     String string{};
     exe::NativeString_Assign(&string, g_E086A0);
@@ -391,6 +400,7 @@ void ControlBindingScreen_RefreshSelectedBinding(ControlBindingScreen* self) {
     auto* characters = n9C->characters.get();
     String string2{};
     auto* result = exe::function_555940(n9C, &string2, string4);
+    checked::checkIteratorOwner(result->length, addressOf(n9C));
     const bool yes = result->characters.get() == characters;
     self->field_18C = yes;
     String* length2{};

@@ -1,5 +1,6 @@
 // xscene467cc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene467cc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -206,8 +207,13 @@ s32 SceneDatabase_FindHiddenEntityRecord(SceneDatabase* self, s32 arg1) {
     exe::STL_MapNativeStringPtr_Find(object, &local, &string);
     string.destroy();
     auto* child_4 = object->field_4.get();
+    const u32 owner = part<u32>(local, 0);
+    ::game::checked::checkIteratorOwner(owner, addressOf(object));
     auto* child_42 = local.field_4.get();
-    if (child_42 != child_4) return child_42->field_14;
+    if (child_42 != child_4) {
+        ::game::checked::checkIteratorNode(owner, addressOf(child_42));
+        return child_42->field_14;
+    }
     return 0;
 }
 

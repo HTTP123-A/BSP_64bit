@@ -1,5 +1,6 @@
 // xscene5805a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene5805a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,7 +8,7 @@ namespace game::xscene5805a0e {
 namespace {
 // 5805A0
 bool MissionTree_HasIjnDlcMissions(MissionTree* self) {
-    auto* groups = self->groups.get();
+    ::game::checked::checkIndex<52>(advance(self, 0x14), 3);
     auto* groups2 = self->groups.get();
     const s32 value_4 = groups2->field_C0.field_4;
     auto* object = &groups2->field_C0;
@@ -18,6 +19,7 @@ bool MissionTree_HasIjnDlcMissions(MissionTree* self) {
 
 // 5811F0
 void function_5811F0(Object_4* self) {
+    ::game::checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
     if (child_4->field_29D != 0) {
         auto* child_8 = child_4->field_8.get();
@@ -56,7 +58,9 @@ void function_5811F0(Object_4* self) {
 // 585E70
 void function_585E70(Object_7* self) {
     const s32 value_8 = self->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const s32 value_4 = self->field_4;
+    ::game::checked::checkIteratorRange(value_4, at<u32>(self, 8));
     u32 local[2]{};
     exe::STL_CheckedVector12_Erase(self, local, self, value_4, self, value_8);
 }
@@ -308,6 +312,7 @@ Object_4* function_594860(Length_error_std* self, Object_4* object, Length_error
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_15 local{};
     Object_6* child_8{};
@@ -320,6 +325,7 @@ Object_4* function_594860(Length_error_std* self, Object_4* object, Length_error
     }
     else {
         auto* child_42 = self->field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             if (exe::NativeString_LessCaseInsensitive(&self->field_4->field_8->field_C, child_8)) {

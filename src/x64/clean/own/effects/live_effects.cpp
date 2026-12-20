@@ -89,6 +89,7 @@ void Effect::end() {
 bool Effect::stopPart(Part* part) {
     // as 8679D0: the places are walked by 32-bit address until the end met (!=); the found part stops, moves to the fading ones (append
     // 867320: twice the room, at least one) and its place lets go
+    if (!part) return false;                                              // guard: the exe finds an empty place for "no part" and reads address 0
     const Guard guard(effectLock());
     const u32 end = running.items.address + static_cast<u32>(running.count) * 4u;
     for (u32 at = running.items.address; at != end; at += 4u) {
@@ -109,13 +110,13 @@ bool Effect::stopPart(Part* part) {
 }
 Part* Effect::partNamed(const String& name) {
     // as 866CD0: the kind is found with a hold on it (findPart 86B100); a part that does not run yet is made by its kind (the new object
-    // counts its maker, so that hold goes); the place is read at the found number without a test, as the game does
+    // counts its maker, so that hold goes); guard: a kind with more parts than this effect has places gives nothing (the exe reads behind the places)
     const Guard guard(effectLock());
     Counted<PartKind> partKind;
     partKind.address = 0;
     s32 number = 0;
     Part* answer = nullptr;
-    if (call<bool>(exe::fn::effects::findPartOfKind, kind.get(), {&name, &partKind, &number})) {
+    if (call<bool>(exe::fn::effects::findPartOfKind, kind.get(), {&name, &partKind, &number}) && number >= 0 && number < running.count) {
         Ref<Counted<Part>> slot;
         slot.address = running.items.address + static_cast<u32>(number) * 4u;
         Counted<Part>& place = *slot.get();
@@ -148,12 +149,13 @@ void answer(Ref<Effect>* out, Effect* effect) {
     keep(effect);
     drop(effect);
 }
-// 8685E0: an effect at a place in the world, made only when the camera is near enough
+// 8685E0: an effect at a place in the world, made only when the camera is near enough. No kind (not loaded in this mission, or no such name): no effect,
+// as 8689C0 does; the game read address 0Ch there (crash 20 Dec 2026). Who wanted it is in the log (effect_library.cpp)
 Ref<Effect>* createAt(Ref<Effect>* out, SceneNode* other, EffectKind* kind, const Vec3* place, u32 isStopped, u32 unknown24) {
     {
         const Guard guard(effectLock());
         startMatrix().place.v = *place;
-        if (call<bool>(exe::fn::effects::isNearEnough, kind, {place, world()->camera})) answer(out, makeEffect(kind, nullptr, other, false, isStopped, unknown24));
+        if (kind && call<bool>(exe::fn::effects::isNearEnough, kind, {place, world()->camera})) answer(out, makeEffect(kind, nullptr, other, false, isStopped, unknown24));
         else out->address = 0;
     }
     drop(kind);

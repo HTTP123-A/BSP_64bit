@@ -1,5 +1,6 @@
 // xships90f1a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships90f1a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -27,6 +28,7 @@ void MissionScoring_RecordRepairCompleted(MissionScoring* self, UnitInstance* un
         else {
             exe::NativeString_Assign(&string, kText_GA_PL);
             auto* record = exe::AwardTable_FindRecord(g_E19900 + 16, &string);
+            checked::checkIndex<4>(advance(record, 0x44), 0);
             auto* child_48 = record->field_48.get();
             const float health = exe::UnitInstance_GetHealth(unitInstance);
             if (float(*child_48) >= health * 1e+02f && unitInstance->field_370 > 0.0f) {
@@ -41,12 +43,13 @@ void MissionScoring_RecordRepairCompleted(MissionScoring* self, UnitInstance* un
     if (value2 & 1) string.destroy();
     if (u8(value) != 0) {
         const s32 value_174 = unitInstance->field_174;
-        auto* object = &self->vtable[s32(value_180)];
+        auto* object = advance(&self->vtable[0], s32(value_180 * 0x284));
         u32 value3 = 0u;
         for (;;) {
             auto* child_144 = object->field_144.get();
             if (!child_144 || value3 >= u32(object->field_148 - s32(addressOf(child_144)) >> 1)) break;
-            if (object->field_144.get()[s32(value3)] == value_174) {
+            checked::checkIndexShift<1>(advance(object, 0x140), value3);
+            if (*advance(child_144, s32(value3 << 1)) == value_174) {
                 part<u16>(string.length, 0) = u16(value_174);
                 string.characters.address = bitsOf(g_F876A4);
                 exe::function_90E7C0(&object->field_150, &string);

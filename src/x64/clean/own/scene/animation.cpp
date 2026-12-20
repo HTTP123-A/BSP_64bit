@@ -162,7 +162,12 @@ static_assert(sizeof(NodeAnimator) == 0x30 && offsetof(NodeAnimator, groups) == 
 struct PackedAnimator : NodeAnimator { u8 ready; u8 fill[3]; Ref<void> track; };                 // ready-made matrices instead of curves
 static_assert(offsetof(PackedAnimator, track) == 0x34);
 
-AnimationGroup* groupOf(const NodeAnimator& animator, s32 movement) { return movement >= 0 && movement < animator.groups.count ? animator.groups[movement].get() : nullptr; }
+AnimationGroup* groupOf(const NodeAnimator& animator, s32 movement) {  // B77367 / B77434: an unsigned test of the movement (jbe), its slot a 32-bit place
+    if (static_cast<u32>(animator.groups.count) <= static_cast<u32>(movement)) return nullptr;
+    Ref<Ref<AnimationGroup>> slot;
+    slot.address = animator.groups.items.address + static_cast<u32>(movement) * 4u;
+    return slot.get()->get();
+}
 
 bool nodeMatrix(NodeAnimator* self, Matrix* to, s32 movement, float time) {
     AnimationGroup* group = groupOf(*self, movement);
@@ -226,9 +231,13 @@ AnimationGroup* constructGroup(AnimationGroup* self, const String* name) {
     return self;
 }
 template <class T> void deleteAll(Array<Ref<T>>& list) {                  // back to front, as the game does
-    while (list.count > 0) {
-        if (T* item = list[list.count - 1].get()) callVirtual(item, 1, {1});
-        --list.count;
+    while (list.count != 0) {
+        Ref<T>& slot = *list.place(static_cast<s32>(static_cast<u32>(list.count) - 1));
+        if (T* item = slot.get()) {
+            callVirtual(item, 1, {1});
+            slot = {};
+        }
+        if (list.count != 0) list.count = static_cast<s32>(static_cast<u32>(list.count) - 1);
     }
     list.destroy();
 }

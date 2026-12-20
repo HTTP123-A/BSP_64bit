@@ -1,5 +1,6 @@
 // xmenua97140e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenua97140e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -310,7 +311,8 @@ s32 GuiListbox_DescribeProperties(GuiListbox* self, Object_19* object) {
             const s32 result = callVirtual<s32>(object, 2);
             return result;
         }
-        Object_23* object2 = pointer<Object_23>(self->field_170 + s32(value * 8));
+        checked::checkIterator(value_1702 != 0 && value < u32(s32(u32(self->field_174) - u32(value_1702)) >> 3));
+        Object_23* object2 = pointer<Object_23>(u32(self->field_170) + value * 8);
         local.field_0 = 0;
         s32 value_4 = object2->field_4;
         if (value_4 == 0) value_4 = game::exe::var::data::data_F8BC48;

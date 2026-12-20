@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h6179d0_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h6179d0 {
@@ -81,11 +82,10 @@ void HudPowerupCarousel_RebuildSlots(HudPowerupCarousel* self) {
             child_C06 = object_4->field_C0.get();
         }
         auto* child_C07 = object_4->field_C0.get();
-        auto* child_4 = child_C07->field_144.field_4.get();
         auto* hudPowerupCarousel_4 = local.hudPowerupCarousel_4.get();
         const u32 value_4 = hudPowerupCarousel_4->field_4;
         auto* object = &child_C07->field_144;
-        if (!child_4 || value_4 >= u32(object->field_8 - s32(addressOf(child_4)) >> 2)) object_4 = g_E198C4.get();
+        checked::checkIndex<4>(object, value_4);
         void* p = &object_4->field_C0->field_1B4;
         s32* p2 = pointer<s32>(object_4->field_C0->guiWidget_54->table + 136);
         auto* subscript3 = exe::STL_StringMapCI_Subscript(p, object->field_4.get()[s32(value_4)]->field_4);
@@ -181,11 +181,10 @@ void HudPowerupCarousel_RebuildSlots(HudPowerupCarousel* self) {
             child_C012 = object_44->field_C0.get();
         }
         auto* child_C013 = object_44->field_C0.get();
-        auto* child_42 = child_C013->field_144.field_4.get();
         auto* hudPowerupCarousel_42 = local.hudPowerupCarousel_4.get();
         const u32 value_42 = hudPowerupCarousel_42->field_4;
         auto* object2 = &child_C013->field_144;
-        if (!child_42 || value_42 >= u32(object2->field_8 - s32(addressOf(child_42)) >> 2)) object_44 = g_E198C4.get();
+        checked::checkIndex<4>(object2, value_42);
         void* p3 = &object_44->field_C0->field_1B4;
         s32* p4 = pointer<s32>(object_44->field_C0->guiWidget_48->table + 136);
         auto* subscript6 = exe::STL_StringMapCI_Subscript(p3, object2->field_4.get()[s32(value_42)]->field_4);

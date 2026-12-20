@@ -1,0 +1,10 @@
+{
+  "name": "F-15X Test",
+  "from": 1024,
+  "set": {"MaxSpd": 190.0, "HP": 500},
+  "model": {"dst": "models/planes/us/f-15x_test.mmod"},
+  "hardpoints": {"52": [775], "53": [775]},
+  "loadouts": {"1": {"50": 775, "51": 775, "52": 775, "53": 775}, "3": null},
+  "devices": {"775": "new"},
+  "unitlib": {"name": "USA - F-15X (thu)", "description": ["", "", "F-15X: may bay thu cua bsptool new-plane --from 1024."]}
+}

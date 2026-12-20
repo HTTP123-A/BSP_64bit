@@ -1,5 +1,6 @@
 // xai479bc0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai479bc0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -490,6 +491,7 @@ void* STL_DamageableCrewTree_Subscript(Object_39* self, s32* key) {
         self = insertHint->field_0.get();
         child_4 = insertHint->field_4.get();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 

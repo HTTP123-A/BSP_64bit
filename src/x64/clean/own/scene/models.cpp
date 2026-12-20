@@ -134,9 +134,8 @@ void endSkinModel(SkinModel* self) {
     call(::game::exe::fn::effects::endModel, self);
 }
 void bind(SkinModel* self, s32 number, CountedObject* node, const Vec3* position, const Vec3* angles, float length) {
-    if (number < 0 || number >= self->bindings.count) return;             // the exe wrote behind the list
-    SkinBinding& b = self->bindings[number];
-    if (b.node.get() != node) b.node.set(node);
+    self->bindings.place(number)->node.set(node);
+    SkinBinding& b = *self->bindings.place(number);
     b.position = *position;
     b.angles = *angles;
     b.length = length;
@@ -175,7 +174,20 @@ void finishBindings(SkinModel* self) {                                    // put
 }
 // safe: when the list grew, the exe let the nodes go although the longer list still held them
 void reserveBindings(Array<SkinBinding>* self, s32 count) { self->reserve(count); }
-void resizeBindings(Array<SkinBinding>* self, s32 count) { self->resize(count); }
+void resizeBindings(Array<SkinBinding>* self, s32 count) {
+    if (count > self->capacity) self->reserve(count);
+    for (s32 i = self->count; i < count; ++i)
+        if (auto* b = self->place(i)) {
+            b->position = b->angles = {};
+            b->node.address = 0;
+            b->toBone = kNoChange;                                       // B914B7 skips length
+        }
+    while (self->count > count) {
+        auto* b = self->place(--self->count);
+        b->node.set(nullptr);                                            // the last user lets go
+    }
+    self->count = count;
+}
 
 // ---- quad trees
 QuadTreeNode* deleteQuadTree(QuadTreeNode* self, u32 how) { self->table = ::game::exe::var::scene::tableQuadTree; return deleteNode<QuadTreeNode, ::game::exe::fn::render::endNode, kQuadTrees>(self, how); }

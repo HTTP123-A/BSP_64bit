@@ -1,5 +1,6 @@
 // xscene469300e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene469300e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -50,6 +51,7 @@ u8 SceneDatabase_HasHiddenEntityRecord(SceneDatabase* self, s32 arg1) {
     auto* object = &self->field_18;
     u32 local[2]{};
     auto* find = exe::STL_MapNativeStringPtr_Find(object, local, &string);
+    ::game::checked::checkIteratorOwner(part<u32>(*find, 0), addressOf(object));
     auto* characters = string.characters.get();
     const bool yes = find->field_4.get() != child_4;
     if (characters) {
@@ -145,12 +147,15 @@ void SceneDatabase_DestroyPendingObjects(SceneDatabase* self) {
     for (;;) {
         auto* child_28 = self->field_28.get();
         if (!child_28 || value >= u32(s32(self->field_2C.address - addressOf(child_28)) >> 2)) break;
-        auto* child_0 = self->field_28->items_0[s32(value)].get();
+        ::game::checked::checkIndex<4>(advance(self, 0x24), value);
+        auto* child_0 = advance(&self->field_28->items_0[0], s32(value * 4))->get();
         if (child_0) callVirtual(child_0, 0, {1});
         ++value;
     }
     auto* child_2C = self->field_2C.get();
+    ::game::checked::checkIteratorRange(self->field_28.address, addressOf(child_2C));
     auto* child_282 = self->field_28.get();
+    ::game::checked::checkIteratorRange(addressOf(child_282), self->field_2C.address);
     if (child_282 == child_2C) return;
     const s32 value2 = s32(self->field_2C.address - addressOf(child_2C)) >> 2;
     const s32 value3 = value2 * 4;
@@ -303,8 +308,11 @@ void SceneDatabase_ClearHiddenRecords(SceneDatabase* self) {
     local.field_0.address = addressOf(object);
     for (;;) {
         auto* child_4 = object->field_4.get();
+        ::game::checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == child_4) break;
+        ::game::checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
         auto* child_14 = child_0->field_14.get();
+        ::game::checked::checkIterator(child_0 != local.field_0->field_4.get());
         child_0->field_14.address = 0;
         if (child_14) callVirtual(child_14, 0, {1});
         exe::STL_TreeIter_Inc(&local);

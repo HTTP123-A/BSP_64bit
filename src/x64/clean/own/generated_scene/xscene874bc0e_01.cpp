@@ -1,5 +1,6 @@
 // xscene874bc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene874bc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -138,6 +139,7 @@ void UnitTickableEntity_WriteState(UnitTickableEntity* self, Object_16* object) 
             callVirtual(object, 2);
             return;
         }
+        ::game::checked::checkIndex<4>(&self->field_344, value);
         ++value;
     }
 }
@@ -164,10 +166,22 @@ void UnitTickableEntity_SetDamagedGfxLevel(UnitTickableEntity* self, s32 level) 
 Object_19* UnitTickableEntity_FindDamageSection(UnitTickableEntity* self, s32 arg1, s32 arg2) {
     auto* child_4 = self->field_344.field_4.get();
     auto* object = &self->field_344;
+    ::game::checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        ::game::checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        ::game::checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_4 == child_8) return nullptr;
-        if (child_4->field_0->field_4 == arg1 && child_4->field_0->field_8 == arg2) return child_4;
+        ::game::checked::checkIterator(addressOf(object) != 0);
+        ::game::checked::checkIterator(addressOf(child_4) < object->field_8.address);
+        if (child_4->field_0->field_4 == arg1) {
+            ::game::checked::checkIterator(addressOf(child_4) < object->field_8.address);
+            if (child_4->field_0->field_8 == arg2) {
+                ::game::checked::checkIterator(addressOf(child_4) < object->field_8.address);
+                return child_4;
+            }
+        }
+        ::game::checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 4);
     }
 }

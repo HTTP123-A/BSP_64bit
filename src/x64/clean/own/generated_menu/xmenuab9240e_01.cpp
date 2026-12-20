@@ -1,11 +1,15 @@
 // xmenuab9240e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuab9240e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
 
 namespace game::xmenuab9240e {
 namespace {
+// The exe's checked iterators (_invalid_parameter_noinfo, 00BF6713): an index outside its vector stops the game before the element is read
+// or the curve's point list is written (gate1095: ABE1D0 wrote past a block end and freed made-up blocks without them).
+void checkedIteratorFailed() { call(::game::exe::fn::crt::invalidParameter, 0); }
 // AB9240
 // lane F 17.12: plain form (autocpp/plain.py, from the machine code); the typed text differed on the fault-sim judge (B10.64 U3); moved to tools/_retired/laneF_gen
 void enter_AB9240(Cpu& c) {
@@ -491,11 +495,13 @@ s32 GuiCurve_DescribeProperties(GuiCurve* self, Object_18* object) {
             auto* child_42 = self->field_130.field_4.get();
             if (!child_42 || value >= u32(s32(self->field_130.field_8.address - addressOf(child_42)) >> 3)) break;
             float* p = pointer<float>(self->field_F8.field_0 + s32(value * 4));
+            checked::checkIndexShift<3>(&self->field_130, value);
             const s32 value2 = value * 8;
             auto* object2 = as<Object_22>(advance(self->field_130.field_4.get(), value2));
+            checked::checkIndexShift<3>(&self->field_130, value);
+            place.x = at<float>(self->field_130.field_4.get(), value2);
             const float x_4 = object2->field_4;
             const float p2 = *p;
-            place.x = at<float>(&self->field_130.field_4->items_0, value2);
             place.y = x_4;
             place.z = p2;
             ++value;
@@ -1536,6 +1542,7 @@ s32 GuiCurve_ReadProperties(GuiCurve* self, Object_12* object) {
     auto* child_8 = self->field_130.field_8.get();
     auto* object2 = &self->field_130;
     auto* child_4 = object2->field_4.get();
+    if (addressOf(child_4) > addressOf(child_8)) checkedIteratorFailed();          // ABE1FB ABE20C: erase(begin(), end())
     if (child_4 != child_8) object2->field_8.address = addressOf(exe::STL_Pod8Range_Copy(child_8, object2->field_8, child_4));
     auto* floatArray = &self->field_F8;
     exe::FloatArray_Resize(floatArray, 0);
@@ -1577,6 +1584,10 @@ s32 GuiCurve_ReadProperties(GuiCurve* self, Object_12* object) {
     }
     auto* object3 = &self->field_EC;
     exe::NativeQwordVector_Reserve(object3, value2 + 2);
+    // index i of the 8-byte point list object2 (first +4, last +8): ABE384 (i 0), ABE39F (i 1), ABE4BD (size - 2), ABE4ED (size - 1)
+    const auto checkPoint = [&](u32 i) { auto* f = object2->field_4.get(); if (!f || i >= u32(s32(object2->field_8.address - addressOf(f)) >> 3)) checkedIteratorFailed(); };
+    checkPoint(0);
+    checkPoint(1);
     auto* child_43 = object2->field_4.get();
     auto* child_44 = object2->field_4.get();
     const float x = child_44->items_0[1].field_0 - child_43->items_0[0].field_0;
@@ -1623,10 +1634,12 @@ s32 GuiCurve_ReadProperties(GuiCurve* self, Object_12* object) {
     }
     const s32 value6 = leave ? 0 : s32(object2->field_8.address - addressOf(child_46)) >> 3;
     const s32 value7 = value6 - 2;
+    checkPoint(u32(value7));
     auto* child_47 = object2->field_4.get();
     auto* object7 = &child_47->items_0[value7];
     const s32 value8 = child_47 ? s32(object2->field_8.address - addressOf(child_47)) >> 3 : 0;
     const s32 value9 = value8 - 1;
+    checkPoint(u32(value9));
     auto* child_48 = object2->field_4.get();
     auto* child_49 = object2->field_4.get();
     const float x5 = child_48->items_0[value9].field_0 - object7->field_0;

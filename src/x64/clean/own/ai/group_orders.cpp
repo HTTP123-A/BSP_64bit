@@ -37,11 +37,13 @@ static void orderMove(Group* group, const Vec3* place, float boldness) {     // 
 
 // ---- every step of the game: the command hears what its members were ordered, and works when its time has come
 static void updateGroup(Group* group) {
-    Command* const before = group->command.get();
-    if (group->members.isEmpty() || !before) return;
+    if (group->members.isEmpty()) return;                                    // without a command the members are asked all the same (A2C833)
     for (Ref<Unit> unit : group->members)
-        if (Director* director = directorOf(unit.get())) forwardOrder(group, orderNow(director), orderedTarget(director));
-    if (group->nextTick > gameTime()) return;
+        if (directorOf(unit.get())) {                                        // A2C7FD, A2C80D, A2C822: asked for its director three times, the target first
+            auto* const target = orderedTarget(directorOf(unit.get()));
+            forwardOrder(group, orderNow(directorOf(unit.get())), target);
+        }
+    if (group->nextTick > gameTime() || !group->command) return;            // the exe ended here without a command
     tickCommand(group->command.get());
     float least, most;
     tickPeriod(group->command.get(), &least, &most);                         // the work may have brought a new command

@@ -1,5 +1,6 @@
 // xplanes6bfb90_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes6bfb90_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -102,6 +103,7 @@ s32 function_6C4D40(Object_14* self, s32 arg1, u32 arg2, Object_15* object) {
 
 // 6C6BB0
 Object_17* function_6C6BB0(Object_16* self, Object_17* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::function_6BE920(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;
@@ -110,6 +112,7 @@ Object_17* function_6C6BB0(Object_16* self, Object_17* object, s32 arg2, s32 arg
 
 // 6C6C10
 Object_19* function_6C6C10(Object_18* self, Object_19* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::function_6C0240(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;
@@ -125,7 +128,9 @@ Object_20* STL_ListIter_RemoveCopy(Object_20* self, s32* to, u32, Object_21* chi
             return self;
         }
         if (child_02->field_8 != *to) {
+            checked::checkIteratorNode(arg5, addressOf(object2));
             auto* child_03 = object2->field_0.get();
+            checked::checkIteratorNode(arg5, addressOf(object2));
             object2->field_8 = child_02->field_8;
             object2 = child_03;
         }

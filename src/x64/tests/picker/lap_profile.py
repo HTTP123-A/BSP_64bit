@@ -50,9 +50,15 @@ def main():
         remote.cool(m.name)
         while m.ps("(Get-Process | ? { $_.Name -match '^(bsp|battlestations|boot|replay)' }).Count").strip() not in ('', '0'):
             time.sleep(10)
-        m.ps(r"Remove-Item '%s' -Recurse -Force -EA 0; New-Item -ItemType Directory -Force '%s' | Out-Null" % (far, far))
+        # 20/12: the folder of the last pass must really be gone. A silent failure of Remove-Item (-EA 0: files still locked after the last game / virus scan) left its xlive_profiles.ini there:
+        # run 1 then found "1 profiles" instead of "0 profiles", waited 120 s for "screen open (0 profiles" and FAILED (3 of 5 passes of B10.96, 22:57). Retry, verify, else stop with the reason.
+        clean = m.ps(r"$d = '%s'; foreach ($i in 1..15) { if (Test-Path $d) { Remove-Item $d -Recurse -Force -EA 0 }; if (-not (Test-Path $d)) { break }; Start-Sleep 4 }; if (Test-Path $d) { 'NOTCLEAN' } else { New-Item -ItemType Directory -Force $d | Out-Null; 'CLEAN' }" % far)
+        if 'CLEAN' not in clean.split() or 'NOTCLEAN' in clean:
+            raise SystemExit('lap_profile.py: %s could not be removed on the laptop (locked files?): no pass started (%s)' % (far, clean.strip()[-200:]))
         m.cp([tar, TREE + '/obj/pkg/probe.exe'], m.far('profile/'))
         m.ps(r"tar -xf '%s\p.tar' -C '%s'; Remove-Item '%s\p.tar'; $f = '%s\BSP64\boot.ini'; (Get-Content $f -Encoding UTF8) -replace '^game=.*', 'game=%s' | Set-Content $f -Encoding UTF8" % (far, far, far, far, game))
+        if m.ps(r"Test-Path '%s\BSP64\user\xlive_profiles.ini'" % far).strip() == 'True':                 # a fresh install has no profile list (see above)
+            raise SystemExit('lap_profile.py: xlive_profiles.ini exists in the fresh package on the laptop: no pass started')
         plan = [('run1', RUN1, '')] + ([(r, RUN2, d) for r, d in DAMAGE] if o.damaged else [('run2', RUN2, '')]); listing = {}
         for run, steps, damage in plan:
             if damage:

@@ -1,5 +1,6 @@
 // xscript980e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript980e00e_calls.h"
 
 namespace game::xscript980e00e {
@@ -10,6 +11,7 @@ bool function_980E00(s32 value, s32 arg1, s32 arg2) {
     const s32 value_4 = channelIndex->field_4;
     u32 local[2]{};
     auto* result = exe::function_96D6F0(channelIndex, local, arg2);
+    checked::checkIteratorOwner(at<u32>(result, 0), addressOf(channelIndex));
     return result->field_4 != value_4;
 }
 

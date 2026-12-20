@@ -1,5 +1,6 @@
 // xmenuaaebd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuaaebd0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -86,6 +87,7 @@ s32 function_AAF4E0(Object_5* self, s32 arg1, u32 arg2, GuiStringRecord24* guiSt
 
 // AAF580
 Object_8* function_AAF580(Object_7* self, Object_8* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 result = exe::function_AAEC40(arg5, self->field_8, arg3);
         exe::STL_inst(result, self->field_8, self, object);
@@ -98,6 +100,7 @@ Object_8* function_AAF580(Object_7* self, Object_8* object, s32 arg2, s32 arg3, 
 
 // AAF620
 Object_10* function_AAF620(Object_9* self, Object_10* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 result = exe::function_AAECA0(arg5, self->field_8, arg3);
         exe::STL_inst_AAF120(result, self->field_8, self, object);

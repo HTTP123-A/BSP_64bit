@@ -1,5 +1,6 @@
 // xmenu5012f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5012f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -429,11 +430,11 @@ void TacticalLibraryScreen_RefreshUnlockRows(TacticalLibraryScreen* self, s32 ar
         if (result2 != -1 && result2 != 99999) {
             const s32 view = self->view;
             if (view == 5) {
-                const s32 value_460 = self->field_460;
+                checked::checkIndex<44>(advance(self, 0x45C), result2);
                 p = pointer<s32>(result2 * 44 + self->field_460);
             }
             else if (view == 6) {
-                const s32 value_470 = self->field_470;
+                checked::checkIndex<44>(advance(self, 0x46C), result2);
                 p = pointer<s32>(result2 * 44 + self->field_470);
             }
             s32 p2{};

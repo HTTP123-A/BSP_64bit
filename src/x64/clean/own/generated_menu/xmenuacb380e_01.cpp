@@ -1,5 +1,6 @@
 // xmenuacb380e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuacb380e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -28,10 +29,13 @@ void function_ACB870(Object_1* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             const s32 value_8 = self->field_8;
             const u32 value3 = (value_8 - value_4) / 20;
             if (u32(arg1) < value3) {
+                checked::checkIteratorRange(value_4, value_8);
                 const s32 value_42 = self->field_4;
-                const s32 value4 = value_42 + arg1 * 20;
+                checked::checkIteratorRange(value_42, self->field_8);
+                const s32 value4 = s32(u32(value_42) + u32(arg1) * 20);
                 Object_2 local{};
                 local.field_4 = value_42;
+                checked::checkIteratorPoint(self, value4);
                 exe::function_ACB170(self, &local, self, value4, self, value_8);
             }
         }
@@ -46,6 +50,7 @@ void function_ACB870(Object_1* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             value5 = value6;
         }
         const s32 value_82 = self->field_8;
+        checked::checkIteratorRange(value_4, value_82);
         exe::function_ACB550(self, self, value_82, arg1 - value5, &local2);
     }
     const s32 value_83 = local2.field_8;
@@ -58,33 +63,36 @@ void GuiGrid_SetCellCount(GuiGrid* self, s32 arg1) {
     s32 i = self->field_FC;
     if (arg1 != i) {
         self->field_FC = arg1;
-        s32 value = arg1 * 20;
+        u32 value = u32(arg1) * 20;
         for (s32 j = arg1; j < i; ++j) {
-            const s32 value_4 = self->columns.field_4;
+            checked::checkIndex<20>(&self->columns, j);
             exe::STL_inst(self->columns.field_4 + value);
             value += 20;
         }
         auto* object = &self->columns;
         exe::function_ACB870(object, self->field_FC, 0, 0, 0, 0, 0);
-        Object_5* object2 = pointer<Object_5>(i * 20);
+        Object_5* object2 = pointer<Object_5>(u32(i) * 20);
         Object_6* object3{};
-        s32 value_43{};
-        s32 value_42{};
         for (; i < self->field_FC; ++i) {
-            const s32 value_44 = object->field_4;
-            exe::function_5A5A80(advance(object2, object->field_4 + 4), self->secondPair, 0);
-            const s32 value_45 = object->field_4;
-            const s32 value_46 = object->field_4;
-            Object_6* object4 = pointer<Object_6>(at<s32>(object2, value_46 + 8));
+            checked::checkIndex<20>(object, i);
+            exe::function_5A5A80(advance(object2, s32(u32(object->field_4) + 4)), self->secondPair, 0);
+            checked::checkIndex<20>(object, i);
+            auto* cells = advance(object2, s32(u32(object->field_4) + 4));
+            Object_6* object4 = pointer<Object_6>(at<u32>(cells, 4));
+            checked::checkIteratorRange(addressOf(object4), at<u32>(cells, 8));
             for (;;) {
-                value_43 = object->field_4;
-                value_42 = object->field_4;
-                object3 = pointer<Object_6>(at<s32>(object2, value_42 + 12));
+                checked::checkIndex<20>(object, i);
+                auto* current = advance(object2, s32(u32(object->field_4) + 4));
+                object3 = pointer<Object_6>(at<u32>(current, 8));
+                checked::checkIteratorRange(at<u32>(current, 4), addressOf(object3));
+                checked::checkIterator(cells == current);
                 if (object4 == object3) break;
+                checked::checkIterator(addressOf(object4) < at<u32>(cells, 8));
                 object4->field_0 = 0;
+                checked::checkIterator(addressOf(object4) < at<u32>(cells, 8));
                 object4 = advance(object4, 4);
             }
-            const s32 value_47 = object->field_4;
+            checked::checkIndex<20>(object, i);
             at<float>(object2, object->field_4) = self->cellSize;
             object2 = advance(object2, 20);
         }
@@ -364,7 +372,7 @@ s32 GuiFrameBox_DescribeProperties(GuiFrameBox* self, Object_9* object) {
         const u32 value7 = value4 + 1;
         at<s32>(local, 0) = value7;
         callVirtual(object, 1, {1, value7});
-        const s32 firstPair4 = self->firstPair;
+        checked::checkIndex<44>(advance(self, 0xF0), value4);
         Object_24* object2 = pointer<Object_24>(self->firstPair + value5);
         s32 value_8 = object2->field_8;
         at<s32>(local5, 0) = 0;

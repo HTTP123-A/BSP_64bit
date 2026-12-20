@@ -1,5 +1,6 @@
 // xscene882ac0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene882ac0f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -128,14 +129,19 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
         const s32 value3 = addressOf(advance(landscape->field_420.get(), 76));
         landscape->field_418 = construct2;
         char* p2 = pointer<char>(part<s32>(pointer<TerrainHeightField>(value3)->items_1, 3));
+        ::game::checked::checkIteratorRange(addressOf(p2), at<u32>(u32(value3), 8));
         string3.length = value3;
         string3.characters.address = addressOf(p2);
         u32 i{};
         for (;;) {
             auto* child_420 = landscape->field_420.get();
             auto* child_54 = child_420->field_54.get();
+            ::game::checked::checkIteratorRange(at<u32>(child_420, 0x50), addressOf(child_54));
+            ::game::checked::checkIteratorOwner(string3.length, addressOf(child_420) + 0x4C);
             if (string3.characters.get() == child_54) break;
+            ::game::checked::checkIterator(string3.length != 0);
             const s32 length6 = string3.length;
+            ::game::checked::checkIterator(string3.characters.address < at<u32>(u32(string3.length), 8));
             Object_13* object3 = pointer<Object_13>(at<s32>(string3.characters.get(), 0));
             at<s32>(&string3, 248) = 4;
             at<float>(&string3, 232) = 0.0f;
@@ -222,7 +228,8 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
                 s32* p6 = pointer<s32>(at<s32>(&string3, 176));
                 if (p6) exe::free(p6);
             }
-            string3.characters.address = addressOf(string3.characters.get() + 8);
+            ::game::checked::checkIterator(string3.characters.address < at<u32>(u32(string3.length), 8));
+            string3.characters.address = addressOf(advance(string3.characters.get(), 8));
         }
         TerrainHeightField* terrainHeightField = pointer<TerrainHeightField>(at<s32>(pointer<u8>(at<s32>(&string3, 12)), 976));
         s32 result3 = exe::function_ADAC30(terrainHeightField);
@@ -378,6 +385,7 @@ void Landscape_LoadTerrain(Landscape* self, String* string) {
                             }
                             else {
                                 child_8 = object4->field_8.get();
+                                ::game::checked::checkIteratorRange(value_4, addressOf(child_8));
                                 exe::function_420830(object4, advance(&string3, 188), object4, child_8, advance(&string3, 40));
                             }
                             p9 = pointer<s32>(at<s32>(&string3, 464));

@@ -1,5 +1,6 @@
 // xmenu55c5a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu55c5a0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -15,6 +16,7 @@ void ControlBindingScreen_UpdateBindingRowText(ControlBindingScreen* self) {
     auto* singleton = exe::InputSettings_GetSingleton(self);
     const s32 value_16C = self->field_16C;
     at<s32>(&string7, 8) = addressOf(singleton);
+    checked::checkIterator(singleton->field_18 != 0 && u32(value_16C) < u32(s32(at<u32>(singleton, 28) - singleton->field_18) >> 3));
     GuiWidget* guiWidget = pointer<GuiWidget>(singleton->field_18 + value_16C * 8);
     struct { String part; u8 rest[4]; } string8_{};
     String& string8 = string8_.part;
@@ -48,10 +50,12 @@ void ControlBindingScreen_UpdateBindingRowText(ControlBindingScreen* self) {
     for (;;) {
         Object_9* object3 = pointer<Object_9>(at<s32>(pointer<u8>(at<s32>(&string7, 20)), 32));
         auto* guiWidget_150 = object3->guiWidget_150.get();
+        checked::checkIterator(addressOf(guiWidget2) == addressOf(object3) + 332);
         if (table == guiWidget_150) {
             exe::ControlBindingScreen_ShowConflictText(at<s32>(&string7, 20));
             return;
         }
+        checked::checkIterator(addressOf(table) != at<u32>(guiWidget2, 4));
         const s32 global_E086A0 = g_E086A0;
         auto* size = table->size.get();
         at<s32>(&string, 12) = addressOf(size);
@@ -100,6 +104,7 @@ void ControlBindingScreen_UpdateBindingRowText(ControlBindingScreen* self) {
                 object = &local2;
             } while (false);
             auto* child_43 = object->field_4.get();
+            checked::checkIteratorOwner(object->field_0.address, addressOf(object2));
             if (child_43 != child_4) {
                 const s32 global_E086A4 = g_E086A4;
                 string5.construct(pointer<char>(global_E086A4));
@@ -156,6 +161,7 @@ void ControlBindingScreen_UpdateBindingRowText(ControlBindingScreen* self) {
             guiWidget2 = pointer<GuiWidget>(at<s32>(&string7, 12));
         }
         GuiWidget* guiWidget3 = pointer<GuiWidget>(at<s32>(&string9, 12));
+        checked::checkIterator(addressOf(guiWidget3) != at<u32>(guiWidget2, 4));
         table = pointer<GuiWidget>(guiWidget3->table);
         at<s32>(&string9, 12) = addressOf(table);
     }
@@ -165,6 +171,7 @@ void ControlBindingScreen_UpdateBindingRowText(ControlBindingScreen* self) {
 void ControlBindingScreen_AdjustSetting(ControlBindingScreen* self, s32 arg1) {
     auto* singleton = exe::InputSettings_GetSingleton(self);
     const s32 value_16C = self->field_16C;
+    checked::checkIterator(singleton->field_18 != 0 && u32(value_16C) < u32(s32(at<u32>(singleton, 28) - singleton->field_18) >> 3));
     const s32 value = singleton->field_18 + value_16C * 8;
     const s32 n9C = addressOf(exe::STL_InputDeviceMap_Index_N9C(&singleton->field_8, value));
     auto* p = &self->field_184;

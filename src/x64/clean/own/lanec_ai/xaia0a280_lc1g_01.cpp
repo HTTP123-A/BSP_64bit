@@ -1,5 +1,6 @@
 // xaia0a280_lc1g_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia0a280_lc1g_calls.h"
 
 namespace game::xaia0a280_lc1g {
@@ -31,7 +32,6 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
     Object_7& local3 = local3_.part;
     struct { Object_8 part; u8 rest[116]; } local4_{};
     Object_8& local4 = local4_.part;
-    u32 value4{};
     char* singleton{};
     char* singleton2{};
     Object_6* object{};
@@ -53,7 +53,6 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
     s32 value_18{};
     char* characters3{};
     s32 value_102{};
-    s32 value6{};
     s32 length4{};
     s32 value7{};
     s32 length5{};
@@ -62,7 +61,6 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
     s32 length6{};
     AiDebug* aiDebug_C{};
     char* singleton5{};
-    u32 value9{};
     Object_10* object5{};
     s32 value10{};
     s32 length7{};
@@ -120,14 +118,12 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
     char* characters9{};
     s32 length10{};
     char* singleton13{};
-    s32 value17{};
     s32 value18{};
     bool result{};
     s32 value19{};
     char* allocateBlock2{};
     s32 length11{};
     s32 length12{};
-    u32 value20{};
     AiDebug* orCreate{};
     s32 value12{};
     Object_16* result2{};
@@ -146,7 +142,6 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
     char* characters10{};
     Object_5* object10{};
     s32 value_183{};
-    s32 value26{};
     s32 value27{};
     s32 entry_E0CD802{};
     AiDebug* aiDebug_C2{};
@@ -268,6 +263,7 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
                                             local.field_44.address = addressOf(isTable);
                                         }
                                         else {
+                                            checked::checkIteratorRange(addressOf(child_40), addressOf(child_44));
                                             isTable = exe::function_441F30(&local.field_3C, &local.field_4C, &local.field_3C, child_44, &local);
                                         }
                                     }
@@ -335,6 +331,7 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
                                             local.field_30.address = addressOf(isTable2);
                                         }
                                         else {
+                                            checked::checkIteratorRange(addressOf(child_2C), addressOf(child_30));
                                             isTable2 = exe::function_441F30(&local.field_28, &local.field_4C, &local.field_28, child_30, &local);
                                         }
                                     }
@@ -356,6 +353,7 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
                         local.field_30.address = addressOf(&child_302->field_4);
                     }
                     else {
+                        checked::checkIteratorRange(addressOf(child_2C3), addressOf(child_302));
                         exe::function_441F30(&local.field_28, &local.field_4C, &local.field_28, child_302, &local.field_4);
                     }
                 }
@@ -558,8 +556,11 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
                                 local4.field_34 = 0;
                                 exe::function_A07AB0(&local.field_10, &local4);
                                 value_183 = local.field_18;
+                                checked::checkIteratorRange(local.field_14, value_183);
                                 local.field_90 = value_183;
                                 object2 = pointer<Object_9>(value_183 - 120);
+                                checked::checkIteratorPoint(&local.field_10, addressOf(object2));
+                                checked::checkIterator(addressOf(object2) < u32(value_183));
                                 exe::strncpy(object2, exe::AiDebug_NameOrEmpty(orCreate2), 40);
                                 object4 = pointer<Object_16>(at<s32>(&string, 12));
                                 object2->field_34.address = addressOf(object4);
@@ -588,7 +589,9 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
                         child_8 = local.field_8.get();
                     }
                     value_182 = local.field_18;
+                    checked::checkIteratorRange(local.field_14, value_182);
                     value_14 = local.field_14;
+                    checked::checkIteratorRange(value_14, local.field_18);
                     value15 = value_182 - value_14;
                     value16 = value15 / 120;
                     exe::function_A04A10(value_14, value_182, value16);
@@ -608,28 +611,13 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
                         at<s32>(&string, 12) = 0;
                         child_42 = nullptr;
                         do {
-                            do {
-                                if (value_142 != 0) {
-                                    value26 = value_18 - value_142;
-                                    value4 = value26 / 120;
-                                    if (addressOf(child_42) < value4) break;
-                                }
-                                value_18 = local.field_18;
-                                value_142 = local.field_14;
-                            } while (false);
+                            checked::checkIndex<120>(&local.field_10, addressOf(child_42));
                             object3 = pointer<Object_14>(value_142 + at<s32>(&string, 12));
                             x_0 = object3->field_50.field_0;
                             local.field_8.address = addressOf(object3);
                             local.field_8C.address = addressOf(&object3->field_50);
                             if (x_0 > 0.001f) {
-                                do {
-                                    if (value_142 != 0) {
-                                        value6 = value_18 - value_142;
-                                        value9 = value6 / 120;
-                                        if (addressOf(child_42) < value9) break;
-                                    }
-                                    value_142 = local.field_14;
-                                } while (false);
+                                checked::checkIndex<120>(&local.field_10, addressOf(child_42));
                                 exe::sprintf(as<Object_6>(local.items_A8), kText_s, value_142 + at<s32>(&string, 12));
                                 local.field_D0 = 0;
                                 object6 = as<Object_6>(local.items_A8);
@@ -667,15 +655,8 @@ s32 AiDebug_WriteVsTableTo(AiDebug* self) {
                                     }
                                     if (characters6) std::memcpy(characters6, as<Object_6>(local.items_A8), u32(length8));
                                 } while (false);
-                                do {
-                                    value_143 = local.field_14;
-                                    if (value_143 != 0) {
-                                        value17 = local.field_18 - value_143;
-                                        value20 = value17 / 120;
-                                        if (addressOf(child_42) < value20) break;
-                                    }
-                                    value_143 = local.field_14;
-                                } while (false);
+                                checked::checkIndex<120>(&local.field_10, addressOf(child_42));
+                                value_143 = local.field_14;
                                 value27 = at<s32>(pointer<u8>(at<s32>(&string, 12)), value_143 + 76) == 1 ? kText_neutral : kText_enemy;
                                 exe::sprintf(as<Object_6>(local.items_A8), kText_s_, value27);
                                 local.field_5C.length = 0;

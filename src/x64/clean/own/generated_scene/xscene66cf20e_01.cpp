@@ -1,5 +1,6 @@
 // xscene66cf20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene66cf20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -72,6 +73,7 @@ Object_3* function_66D650(Length_error_std* self, Object_3* object, Length_error
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_2 local{};
     u16* child_8{};
@@ -84,6 +86,7 @@ Object_3* function_66D650(Length_error_std* self, Object_3* object, Length_error
     }
     else {
         auto* child_42 = self->field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             auto* child_82 = self->field_4->field_8.get();
@@ -204,6 +207,7 @@ Object_7* function_66E770(Length_error_std* self, Object_7* object, Length_error
     }
     auto* child_0 = self->field_4->field_0.get();
     auto* length_error_std_0 = local2.length_error_std_0.get();
+    ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
     auto* child_4 = local2.field_4.get();
     Object_6 local{};
     u16* child_8{};
@@ -216,6 +220,7 @@ Object_7* function_66E770(Length_error_std* self, Object_7* object, Length_error
     }
     else {
         auto* child_42 = self->field_4.get();
+        ::game::checked::checkIteratorOwner(addressOf(length_error_std_0), addressOf(self));
         child_8 = local2.field_8.get();
         if (child_4 == child_42) {
             auto* child_82 = self->field_4->field_8.get();
@@ -275,6 +280,7 @@ void function_684340(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32* to) {
     const s32 value_C = local.field_C;
     auto* child_10 = local.field_10.get();
     for (;;) {
+        ::game::checked::checkIteratorOwner(at<u32>(&local, 0), arg3);
         if (local.field_4 == value_C) return;
         ++*child_10;
         exe::STL_TreeIterator_Increment(&local);
@@ -297,9 +303,13 @@ ObserverLockOwner* ObserverLockOwner_Construct(ObserverLockOwner* self) {
 
 // 694760
 Object_12* function_694760(Object_12* self, s32* to, s32* to2, s32 arg2, s32* to3, s32* to4, u32) {
-    for (; to != to2; ++to) {
+    for (; to != to2; to = advance(to, 4)) {
         if (*to != *to4) {
-            auto* p = to3 + 1;
+            ::game::checked::checkIterator(arg2 != 0);
+            ::game::checked::checkIterator(addressOf(to3) < at<u32>(u32(arg2), 8));
+            auto* p = advance(to3, 4);
+            ::game::checked::checkIterator(arg2 != 0);
+            ::game::checked::checkIterator(addressOf(to3) < at<u32>(u32(arg2), 8));
             *to3 = *to;
             to3 = p;
         }
@@ -383,6 +393,7 @@ void ObserverDispatch_Slot0C(ObserverDispatch* self, s32 arg1, s32 arg2) {
             }
             else {
                 auto* child_8 = object_20->field_8.get();
+                ::game::checked::checkIteratorRange(addressOf(child_44), addressOf(child_8));
                 exe::STL_inst(object_20, &local.field_10, object_20, child_8, &local);
             }
             object_20 = g_E198E4.get();
@@ -392,10 +403,9 @@ void ObserverDispatch_Slot0C(ObserverDispatch* self, s32 arg1, s32 arg2) {
     auto* child_45 = object_20->field_4.get();
     const u32 value3 = child_45 ? u32(s32(object_20->field_8.address - addressOf(child_45)) >> 2) : 0u;
     for (u32 i = value; i != value3; ++i) {
-        auto* child_46 = object_20->field_4.get();
+        ::game::checked::checkIndex<4>(object_20, i);
         auto* p3 = &object_20->field_4;
-        if (!child_46 || i >= u32(s32(object_20->field_8.address - addressOf(child_46)) >> 2)) object_20 = g_E198E4.get();
-        auto* object = (*p3).get()[i].get();
+        auto* object = advance((*p3).get(), s32(i * 4u))->get();
         if (object) {
             callVirtual(object->field_8.get(), 3, {self, arg1, arg2});
             object_20 = g_E198E4.get();

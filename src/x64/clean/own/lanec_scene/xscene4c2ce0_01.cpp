@@ -46,21 +46,20 @@ void STL_Vector_ThrowSubscript() {
 // 5056C0
 s32 STL_LibraryEntryVector_At(Object_17* self, u32 extra, s32 value_8, u32 arg1) {
     const s32 value_4 = self->field_4;
-    s32 value{};
     if (value_4 == 0) {
         arg1 = extra;
+        exe::STL_Vector_ThrowSubscript();
     }
     else {
         value_8 = self->field_8;
-        const u32 value2 = (value_8 - value_4) / 108;
-        if (value2 > arg1) {
-            value = value_4 + s32(arg1 * 108);
-            return value;
-        }
+        const u32 value2 = s32(u32(value_8) - u32(value_4)) / 108;
+        if (value2 <= arg1) exe::STL_Vector_ThrowSubscript();
     }
-    exe::STL_Vector_ThrowSubscript();
-    value = value_4 + s32(arg1 * 108);
-    return value;
+    if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
+    const u32 value = u32(value_4) + arg1 * 108;
+    if (u32(value) > u32(self->field_8) || u32(value) < u32(self->field_4)) call(::game::exe::fn::crt::invalidParameter, 0);
+    if (value >= u32(self->field_8)) call(::game::exe::fn::crt::invalidParameter, 0);
+    return s32(value);
 }
 
 // 6A62D0
@@ -80,7 +79,9 @@ void STL_ControllerNameTree_DestroySubtree(s32 value, Object_21* object) {
 // 725020
 Object_36* function_725020(Object_35* self, Object_36* object) {
     const s32 value_4 = self->field_4;
+    const u32 value_8 = at<u32>(self, 8);
     object->field_0.address = 0;
+    if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     object->field_0.address = addressOf(self);
     object->field_4 = value_4;
     return object;
@@ -89,7 +90,9 @@ Object_36* function_725020(Object_35* self, Object_36* object) {
 // 725050
 Object_38* function_725050(Object_37* self, Object_38* object) {
     const s32 value_8 = self->field_8;
+    const u32 value_4 = at<u32>(self, 4);
     object->field_0.address = 0;
+    if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
     object->field_0.address = addressOf(self);
     object->field_4 = value_8;
     return object;
@@ -671,6 +674,7 @@ Object_40* FindNativeFileStorePendingName(BSP* self, Object_40* object, s32 arg2
     const s32 result = exe::LowerBoundNativeFileStorePendingName(self, arg2);
     Object_41 local{};
     local.field_4 = result;
+    if (self == nullptr) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 order = self->order;
     local.bsp_0.address = addressOf(self);
     Object_41 local2{};

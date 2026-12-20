@@ -1,5 +1,6 @@
 // xplanes6d4370e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes6d4370e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -36,11 +37,11 @@ void AirOpsStockSnapshot_Write(AirOpsStockSnapshot* self, BitCursor* bitCursor) 
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, value, 6);
     const s32 value3 = 0;
     for (u32 i = 0u; i < value; ++i) {
-        auto* child_C2 = self->field_C.get();
+        checked::checkIndex<12>(advance(self, 8), i);
         exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(self->field_C, s32(i) * 12), 10);
-        auto* child_C3 = self->field_C.get();
+        checked::checkIndex<12>(advance(self, 8), i);
         exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(self->field_C, s32(i) * 12 + 4), 8);
-        auto* child_C4 = self->field_C.get();
+        checked::checkIndex<12>(advance(self, 8), i);
         exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(self->field_C, s32(i) * 12 + 8), 3);
     }
     auto* child_1C = self->field_1C.get();
@@ -55,15 +56,15 @@ void AirOpsStockSnapshot_Write(AirOpsStockSnapshot* self, BitCursor* bitCursor) 
     exe::BitCursor_WriteUnsignedDwordBits(bitCursor, value4, 6);
     const s32 value6 = 0;
     for (u32 j = 0u; j < value4; ++j) {
-        auto* child_1C2 = self->field_1C.get();
+        checked::checkIndex<20>(advance(self, 24), j);
         exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(self->field_1C, s32(j) * 20), 10);
-        auto* child_1C3 = self->field_1C.get();
+        checked::checkIndex<20>(advance(self, 24), j);
         exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(self->field_1C, s32(j) * 20 + 4), 6);
-        auto* child_1C4 = self->field_1C.get();
+        checked::checkIndex<20>(advance(self, 24), j);
         exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(self->field_1C, s32(j) * 20 + 8), 4);
-        auto* child_1C5 = self->field_1C.get();
+        checked::checkIndex<20>(advance(self, 24), j);
         exe::BitCursor_WriteWordBits(bitCursor, at<u16>(self->field_1C, s32(j) * 20 + 12), 12);
-        auto* child_1C6 = self->field_1C.get();
+        checked::checkIndex<20>(advance(self, 24), j);
         exe::BitCursor_WriteUnsignedDwordBits(bitCursor, at<s32>(self->field_1C, s32(j) * 20 + 16), 3);
     }
 }

@@ -1,5 +1,6 @@
 // xmenu599340e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu599340e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -600,6 +601,7 @@ void MainMenuScreen_Update(MainMenuScreen* self, float x1) {
         auto* child_4 = object_35->field_90.field_4.get();
         auto* object5 = &object_35->field_90;
         if (child_4 && object5->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+            checked::checkIndex<4>(object5, 0);
             auto* object6 = (*object5->field_4.get()).get();
             if (object6) {
                 string2.length = bitsOf(callVirtualFloat(object6, 9, {10}));
@@ -798,6 +800,7 @@ void HudMapIcon_PlaceWidget(HudMapIcon* self, Object_55* object) {
     float x_4{};
     float x_0{};
     do {
+        checked::checkIndex<4>(advance(object, 232), 0);
         auto* size = exe::GuiWidget_GetSize(*object->field_EC.get());
         x_0 = size->field_0;
         const s32 value_11C = object->field_11C;
@@ -831,6 +834,7 @@ void HudMapIcon_PlaceWidget(HudMapIcon* self, Object_55* object) {
         x6 = place.y + 0.03f;
         place.y = x6;
         place.z += 0.0f;
+        checked::checkIndex<4>(advance(object, 232), 0);
         exe::GuiWidget_SetResolvedPosition(*object->field_EC.get(), &place);
         return;
     }
@@ -840,6 +844,7 @@ void HudMapIcon_PlaceWidget(HudMapIcon* self, Object_55* object) {
         x6 = place.y + 0.03f;
         place.y = x6;
         place.z += 0.0f;
+        checked::checkIndex<4>(advance(object, 232), 0);
         exe::GuiWidget_SetResolvedPosition(*object->field_EC.get(), &place);
         return;
     }
@@ -855,6 +860,7 @@ void HudMapIcon_PlaceWidget(HudMapIcon* self, Object_55* object) {
         break;
     }
     default: {
+        checked::checkIndex<4>(advance(object, 232), 0);
         exe::GuiWidget_SetResolvedPosition(*object->field_EC.get(), &place);
         return;
     }
@@ -863,6 +869,7 @@ void HudMapIcon_PlaceWidget(HudMapIcon* self, Object_55* object) {
     x6 = local.field_4 + place.y;
     place.y = x6;
     place.z += 0.0f;
+    checked::checkIndex<4>(advance(object, 232), 0);
     exe::GuiWidget_SetResolvedPosition(*object->field_EC.get(), &place);
 }
 

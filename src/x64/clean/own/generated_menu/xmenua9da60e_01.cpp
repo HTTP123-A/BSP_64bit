@@ -1,5 +1,6 @@
 // xmenua9da60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenua9da60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -19,6 +20,7 @@ s32 GuiListbox_Navigate(GuiListbox* self, s32 arg1) {
         bool leave = false;
         for (;;) {
             auto* child_0 = object->field_4->field_0.get();
+            checked::checkIteratorOwner(self->selection.field_0.address, addressOf(&self->items));
             if (self->selection.field_4.get() == child_0) {
                 const s32 value_EC = self->field_EC;
                 if (value_EC != 0) self->field_EC = value_EC - 1;
@@ -35,11 +37,15 @@ s32 GuiListbox_Navigate(GuiListbox* self, s32 arg1) {
                     auto* child_02 = object->field_4->field_0.get();
                     self->selection.field_0.address = addressOf(object);
                     self->selection.field_4.address = addressOf(child_02);
+                    checked::checkIteratorNode(self->selection.field_0.address, self->selection.field_4.address);
                     self->selection.field_4.address = self->selection.field_4->field_0.address;
                 }
             }
+            checked::checkIterator(self->selection.field_0.address != 0);
             auto* child_42 = self->selection.field_4->field_4.get();
             self->selection.field_4.address = addressOf(child_42);
+            checked::checkIterator(self->selection.field_4.address != at<u32>(self->selection.field_0.address, 4));
+            checked::checkIteratorNode(self->selection.field_0.address, self->selection.field_4.address);
             if (self->selection.field_4->field_8->field_77 == 0 || at<u8>(self, 289) != 0) {
                 leave = true;
                 break;
@@ -57,15 +63,18 @@ s32 GuiListbox_Navigate(GuiListbox* self, s32 arg1) {
         }
         else if (self->isPaged == 0) return callVirtual<s32>(self, 32 /* RefreshSelection */, {0});
         for (;;) {
+            checked::checkIteratorNode(self->selection.field_0.address, self->selection.field_4.address);
             if (self->selection.field_4->field_8->field_77 == 0 || at<u8>(self, 289) != 0) {
                 return callVirtual<s32>(self, 32 /* RefreshSelection */, {0});
             }
+            checked::checkIteratorNode(self->selection.field_0.address, self->selection.field_4.address);
             self->selection.field_4.address = self->selection.field_4->field_0.address;
         }
     }
     auto* object2 = &self->selection;
     auto* object3 = &self->items;
     auto* child_43 = object3->field_4.get();
+    checked::checkIteratorOwner(self->selection.field_0.address, addressOf(&self->items));
     if (object2->field_4.get() == child_43) {
         auto* child_03 = object3->field_4->field_0.get();
         object2->field_0.address = addressOf(object3);
@@ -73,8 +82,10 @@ s32 GuiListbox_Navigate(GuiListbox* self, s32 arg1) {
     }
     bool leave2 = false;
     for (;;) {
+        checked::checkIteratorNode(self->selection.field_0.address, self->selection.field_4.address);
         object2->field_4.address = object2->field_4->field_0.address;
         auto* child_44 = object3->field_4.get();
+        checked::checkIteratorOwner(self->selection.field_0.address, addressOf(&self->items));
         if (object2->field_4.get() == child_44) {
             const u32 pageSize = self->pageSize;
             const u32 itemCount = self->itemCount;
@@ -95,10 +106,13 @@ s32 GuiListbox_Navigate(GuiListbox* self, s32 arg1) {
                 auto* child_45 = object3->field_4.get();
                 object2->field_0.address = addressOf(object3);
                 object2->field_4.address = addressOf(child_45);
+                checked::checkIterator(self->selection.field_0.address != 0);
                 auto* child_46 = object2->field_4->field_4.get();
                 object2->field_4.address = addressOf(child_46);
+                checked::checkIterator(self->selection.field_4.address != at<u32>(self->selection.field_0.address, 4));
             }
         }
+        checked::checkIteratorNode(self->selection.field_0.address, self->selection.field_4.address);
         if (object2->field_4->field_8->field_77 == 0 || at<u8>(self, 289) != 0) {
             leave2 = true;
             break;
@@ -112,11 +126,14 @@ s32 GuiListbox_Navigate(GuiListbox* self, s32 arg1) {
     }
     if (self->isPaged == 0) return callVirtual<s32>(self, 32 /* RefreshSelection */, {0});
     for (;;) {
+        checked::checkIteratorNode(self->selection.field_0.address, self->selection.field_4.address);
         if (object2->field_4->field_8->field_77 == 0 || at<u8>(self, 289) != 0) {
             return callVirtual<s32>(self, 32 /* RefreshSelection */, {0});
         }
+        checked::checkIterator(self->selection.field_0.address != 0);
         auto* child_47 = object2->field_4->field_4.get();
         object2->field_4.address = addressOf(child_47);
+        checked::checkIterator(self->selection.field_4.address != at<u32>(self->selection.field_0.address, 4));
     }
 }
 
@@ -127,13 +144,14 @@ s32 Localization_UppercaseCodeUnit(Localization* self, s32 arg1) {
     for (;;) {
         auto* child_40242 = self->field_4024.get();
         if (!child_40242 || value >= u32(self->field_4028 - s32(addressOf(child_40242)) >> 1)) return exe::function_C0391C(arg1);
+        checked::checkIndexShift<1>(advance(self, 0x4020), value);
         child_4024 = self->field_4024.get();
-        if (u16(arg1) == child_4024[s32(value)]) break;
+        if (u16(arg1) == *advance(child_4024, s32(value << 1))) break;
         ++value;
     }
-    auto* child_4034 = self->field_4034.get();
-    if (child_4034) child_4024 = pointer<u16>(self->field_4038 - s32(addressOf(child_4034)) >> 1);
-    const s32 value2 = (addressOf(child_4024) & 0xFFFF0000u) | self->field_4034.get()[s32(value)];
+    checked::checkIndexShift<1>(advance(self, 0x4030), value);
+    const u32 count = u32(s32(u32(self->field_4038) - self->field_4034.address) >> 1);
+    const s32 value2 = (count & 0xFFFF0000u) | *advance(self->field_4034.get(), s32(value << 1));
     return value2;
 }
 

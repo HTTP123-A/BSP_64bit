@@ -1,5 +1,6 @@
 // xaia1b9f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia1b9f0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -165,6 +166,7 @@ u8 AiPlanner_EscortNeedsReplan(AiPlanner* self) {
     if (self->field_28 != 0) {
         auto* child_24 = self->field_24.get();
         auto* child_242 = (*child_24).get();
+        checked::checkIterator(addressOf(child_242) != addressOf(child_24));
         if (!exe::AiGroup_CommandIsEngaged(child_242->aiGroup_8)) {
             value = 1;
             return u8(value);
@@ -182,6 +184,7 @@ u8 AiPlanner_SiegeNeedsReplan(AiPlanner* self) {
     if (self->field_28 != 0) {
         auto* child_24 = self->field_24.get();
         auto* child_242 = (*child_24).get();
+        checked::checkIterator(addressOf(child_242) != addressOf(child_24));
         if (!exe::AiGroup_CommandIsEngaged(child_242->aiGroup_8)) {
             value = 1;
             return u8(value);
@@ -197,8 +200,11 @@ void function_A1D1D0(Object_15* self, s32* to) {
     const s32 to2 = *to;
     auto* child_0 = child_4->field_0.get();
     for (;;) {
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
         if (child_0->field_8 == to2) {
+            checked::checkIterator(child_0 != self->field_4.get());
             auto* child_02 = child_0->field_0.get();
             if (child_0 != self->field_4.get()) {
                 (*child_0->field_4.get()).address = addressOf(child_02);
@@ -209,6 +215,7 @@ void function_A1D1D0(Object_15* self, s32* to) {
             child_0 = child_02;
         }
         else {
+            checked::checkIterator(child_0 != self->field_4.get());
             child_0 = child_0->field_0.get();
         }
     }

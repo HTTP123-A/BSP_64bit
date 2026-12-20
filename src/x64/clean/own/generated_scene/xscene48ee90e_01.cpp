@@ -1,5 +1,6 @@
 // xscene48ee90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene48ee90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -95,12 +96,24 @@ void function_491100() {
 void function_4913B0(s32 arg1, Object_9* object, u32 arg3, u32, Object_9* object2, u32 arg6, u8* to) {
     for (;;) {
         if (object == object2 && arg3 == arg6) return;
+        ::game::checked::checkIterator(arg1 != 0);
         if (*to == 0) {
+            ::game::checked::checkIterator(arg1 && object);
+            const u32 first = at<u32>(u32(arg1), 8);
+            ::game::checked::checkIteratorRange(first, at<u32>(u32(arg1), 12));
+            ::game::checked::checkIterator((u32(s32(addressOf(object) - first) >> 2) << 5) + arg3 < at<u32>(u32(arg1), 0));
             object->field_0 = object->field_0 & ~s32(1u << s32(arg3 & 0x1Fu));
         }
         else {
+            ::game::checked::checkIterator(arg1 && object);
+            const u32 first = at<u32>(u32(arg1), 8);
+            ::game::checked::checkIteratorRange(first, at<u32>(u32(arg1), 12));
+            ::game::checked::checkIterator((u32(s32(addressOf(object) - first) >> 2) << 5) + arg3 < at<u32>(u32(arg1), 0));
             object->field_0 = object->field_0 | (1u << s32(arg3 & 0x1Fu));
         }
+        const u32 first = at<u32>(u32(arg1), 8);
+        ::game::checked::checkIteratorRange(first, at<u32>(u32(arg1), 12));
+        ::game::checked::checkIterator((u32(s32(addressOf(object) - first) >> 2) << 5) + arg3 + 1 <= at<u32>(u32(arg1), 0));
         if (arg3 >= 31u) {
             object = advance(object, 4);
             arg3 = 0u;
@@ -147,6 +160,7 @@ void function_495BA0(Object_12* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        ::game::checked::checkIteratorRange(value_4, value_8);
         exe::STL_Vector_InsertN_Pod18(self, self, value_8, s32(arg1) - value3, &local);
         return;
     }
@@ -154,9 +168,12 @@ void function_495BA0(Object_12* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
         const s32 value_82 = self->field_8;
         const u32 value5 = (value_82 - value_4) / 24;
         if (arg1 < value5) {
+            ::game::checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
-            const s32 value6 = value_42 + s32(arg1 * 24);
+            ::game::checked::checkIteratorRange(value_42, self->field_8);
+            const s32 value6 = s32(u32(value_42) + arg1 * 24);
             local.field_4 = value_42;
+            ::game::checked::checkIteratorPoint(self, value6);
             exe::STL_inst(self, &local, self, value6, self, value_82);
         }
     }
@@ -176,7 +193,9 @@ Object_14* function_496580(Object_14* self, Object_15* object) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 4;
     const s32 value_8 = object->field_8;
+    ::game::checked::checkIteratorRange(object->field_4, value_8);
     const s32 value_42 = object->field_4;
+    ::game::checked::checkIteratorRange(value_42, object->field_8);
     const s32 value_43 = self->field_4;
     const s32 value = value_8 - value_42 >> 2;
     const s32 value2 = value * 4;
@@ -192,16 +211,19 @@ s32 function_496670(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, 
     local3.field_0 = 0;
     local3.field_4 = arg9;
     local3.field_8 = arg10;
+    ::game::checked::checkIterator(arg8 != 0);
     local3.field_0 = arg8;
     Object_18 local2{};
     local2.field_0 = 0;
     local2.field_4 = arg6;
     local2.field_8 = arg7;
+    ::game::checked::checkIterator(arg5 != 0);
     local2.field_0 = arg5;
     Object_17 local{};
     local.field_0 = 0;
     local.field_4 = arg3;
     local.field_8 = arg4;
+    ::game::checked::checkIterator(arg2 != 0);
     local.field_0 = arg2;
     const s32 value_0 = local3.field_0;
     const s32 value_4 = local3.field_4;

@@ -18,6 +18,7 @@ struct String {
 
     void construct() { length = 0; characters.address = 0; }              // for raw memory: forgets what was there
     void construct(std::string_view from) { construct(); assign(from); }
+    void construct(const String& from) { construct(); assign(from); }     // the copy of the game: this string is emptied first, so a copy of itself is empty (B2FC60, B31C20)
     void destroy() { if (characters) poolRelease(characters.get(), static_cast<u32>(length) + 1); }      // like the game: the fields keep their values
     void resize(s32 newLength, bool keepText);                            // new characters are not set, only the end is
     void assign(std::string_view from);                                   // from may be a part of this string

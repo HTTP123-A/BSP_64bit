@@ -1,19 +1,19 @@
 // xshareda61b70_lc3_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
 #include "xshareda61b70_lc3_calls.h"
+#include "lua_math.h"
 
 namespace game::xshareda61b70_lc3 {
 namespace {
 // A61B70
 s32 function_A61B70(s32 value) {
     const s32 result = exe::function_A673D0(value);
-    float checknumber = exe::luaL_checknumber(value, 1);
+    double least = lua_math::check(value, 1);
     for (s32 i = 2; i <= result; ++i) {
-        const float checknumber2 = exe::luaL_checknumber(value, i);
-        if (checknumber > checknumber2) checknumber = checknumber2;
+        const double number = lua_math::check(value, i);
+        if (least > number) least = number;
     }
-    exe::function_A679D0(value, lowWord(checknumber), highWord(checknumber));
-    return 1;
+    return lua_math::push(value, least);
 }
 
 // A64520

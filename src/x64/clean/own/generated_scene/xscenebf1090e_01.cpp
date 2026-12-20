@@ -199,6 +199,7 @@ Object_16* PhysicalDirectory_FindIndexedName(PhysicalDirectory* self, Object_16*
     const s32 lowerBoundIndexedName = exe::PhysicalDirectory_LowerBoundIndexedName(self, arg2);
     Object_17 local{};
     local.field_4 = lowerBoundIndexedName;
+    if (addressOf(self) == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = self->field_4;
     local.physicalDirectory_0.address = addressOf(self);
     Object_17 local2{};

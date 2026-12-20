@@ -1,5 +1,6 @@
 // xmenuaa0020e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuaa0020e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -148,7 +149,9 @@ Object_23* GuiManager_FindCameraStore(GuiManager* self, Object_21* object) {
     guiCameraStoreTree.guiCameraStoreTree_0.address = addressOf(guiCameraStoreTree2);
     for (;;) {
         auto* child_4 = guiCameraStoreTree2->field_4.get();
+        checked::checkIteratorOwner(guiCameraStoreTree.guiCameraStoreTree_0.address, addressOf(guiCameraStoreTree2));
         if (child_0 == child_4) return nullptr;
+        checked::checkIteratorNode(guiCameraStoreTree.guiCameraStoreTree_0.address, addressOf(child_0));
         auto* child_10 = child_0->field_10.get();
         if (child_10->field_0 == object->field_0 && child_10->field_4 == object->field_4 && child_10->field_8 == object->field_8 && child_10->field_C == object->field_C && child_10->field_14 == object->field_14) {
             break;
@@ -156,10 +159,13 @@ Object_23* GuiManager_FindCameraStore(GuiManager* self, Object_21* object) {
         exe::GuiCameraStoreTree_IncrementIterator(&guiCameraStoreTree);
         child_0 = guiCameraStoreTree.field_4.get();
     }
+    checked::checkIterator(addressOf(child_0) != at<u32>(guiCameraStoreTree.guiCameraStoreTree_0.address, 4));
     auto* nameHeader = exe::Node_GetNameHeader(child_0->field_10->node_18);
     const s32 value_4 = nameHeader->field_4;
     const s32 value = value_4 != 0 ? value_4 : s32(game::exe::var::data::data_F8BC60);
+    checked::checkIterator(addressOf(child_0) != at<u32>(guiCameraStoreTree.guiCameraStoreTree_0.address, 4));
     exe::function_4254B0(value_4, kText_cGuiManager_Re_use_camera_store_0x_x_s, child_0->field_10, value);
+    checked::checkIterator(addressOf(child_0) != at<u32>(guiCameraStoreTree.guiCameraStoreTree_0.address, 4));
     return child_0->field_10.get();
 }
 
@@ -167,10 +173,15 @@ Object_23* GuiManager_FindCameraStore(GuiManager* self, Object_21* object) {
 void function_AA33A0(s32 value, s32 arg1) {
     Object_25* object = pointer<Object_25>(value + 20);
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         exe::function_AA8E40(child_4->field_0, arg1);
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 4);
     }
 }
@@ -205,8 +216,11 @@ void GuiManager_RefreshWidgetLocale(GuiManager* self, GuiText* guiText) {
     auto* object = &guiText->children;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return;
+        checked::checkIterator(child_0 != object->field_4.get());
         exe::GuiManager_RefreshWidgetLocale(self, child_0->guiText_8);
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
 }
@@ -224,17 +238,22 @@ void GuiManager_RemoveCameraStore(GuiManager* self, s32 extra, Object_23* object
     guiCameraStoreTree.field_4.address = addressOf(child_0);
     auto* guiCameraStoreTree_0 = guiCameraStoreTree2;
     for (;;) {
+        checked::checkIteratorOwner(guiCameraStoreTree.guiCameraStoreTree_0.address, addressOf(guiCameraStoreTree2));
         if (child_0 == local.field_4.get()) return;
+        checked::checkIteratorNode(guiCameraStoreTree.guiCameraStoreTree_0.address, addressOf(child_0));
         if (child_0->field_10.get() == object) break;
         exe::GuiCameraStoreTree_IncrementIterator(&guiCameraStoreTree);
         child_0 = guiCameraStoreTree.field_4.get();
         guiCameraStoreTree_0 = guiCameraStoreTree.guiCameraStoreTree_0.get();
     }
+    checked::checkIterator(addressOf(child_0) != at<u32>(guiCameraStoreTree.guiCameraStoreTree_0.address, 4));
     auto* nameHeader = exe::Node_GetNameHeader(child_0->field_10->node_18);
     s32 value_4 = nameHeader->field_4;
     if (value_4 == 0) value_4 = game::exe::var::data::data_F8BC60;
+    checked::checkIterator(addressOf(child_0) != at<u32>(guiCameraStoreTree.guiCameraStoreTree_0.address, 4));
     auto* child_10 = child_0->field_10.get();
     exe::function_4254B0(child_10, kText_cGuiManager_Deleting_camerastore_0x_x_s, child_10, value_4);
+    checked::checkIterator(addressOf(child_0) != at<u32>(guiCameraStoreTree.guiCameraStoreTree_0.address, 4));
     auto* child_102 = child_0->field_10.get();
     if (child_102) {
         exe::free_BF65AC(child_102);
@@ -288,19 +307,25 @@ void GuiManager_RegisterPageByPriority(GuiManager* self, Object_37* page) {
     auto* child_4 = self->pages.field_4.get();
     auto* object = &self->pages;
     u32 local[2]{};
+    checked::checkIteratorRange(addressOf(child_4), object->field_8.address);
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(object->field_4.address, addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         if (local22->field_FC < child_4->field_0->field_FC) {
             exe::function_4D3B70(object, local, object, child_4, &local2);
             return;
         }
+        checked::checkIterator(addressOf(child_4) < object->field_8.address);
         child_4 = advance(child_4, 4);
     }
     auto* child_42 = object->field_4.get();
     const u32 value = child_42 ? u32(s32(object->field_8.address - addressOf(child_42)) >> 2) : 0u;
     if (!child_42 || value >= u32(object->field_C - s32(addressOf(child_42)) >> 2)) {
         auto* child_82 = object->field_8.get();
+        checked::checkIteratorRange(addressOf(child_42), addressOf(child_82));
         exe::function_4D3B70(object, local, object, child_82, &local2);
         return;
     }
@@ -319,7 +344,9 @@ GuiWidget* GuiWidget_CollectSortedChildren(GuiWidget* self, s32 extra) {
     u32 local[2]{};
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) break;
+        checked::checkIterator(child_0 != object->field_4.get());
         const s32 head = self->head;
         auto* p = &child_0->field_8;
         const u32 value = head != 0 ? u32(s32(self->size.address) - head >> 2) : 0u;
@@ -330,13 +357,17 @@ GuiWidget* GuiWidget_CollectSortedChildren(GuiWidget* self, s32 extra) {
         }
         else {
             auto* size2 = self->size.get();
+            checked::checkIteratorRange(u32(head), addressOf(size2));
             exe::function_52EB90(self, local, self, size2, p);
         }
+        checked::checkIterator(child_0 != object->field_4.get());
         child_0 = child_0->field_0.get();
     }
     auto* size3 = self->size.get();
+    checked::checkIteratorRange(u32(self->head), addressOf(size3));
     const s32 value2 = addressOf(object) & 0xFFFFFF00u;
     const s32 head2 = self->head;
+    checked::checkIteratorRange(u32(head2), self->size.address);
     exe::STL_sort_loop(head2, size3, s32(addressOf(size3)) - head2 >> 2, value2);
     return self;
 }

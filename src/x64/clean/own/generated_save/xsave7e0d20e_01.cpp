@@ -1,5 +1,6 @@
 // xsave7e0d20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsave7e0d20e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -222,12 +223,16 @@ Object_24* function_7FC880(ProfileBonusVector* self, Object_24* object, ProfileB
         const s32 value3 = s32(addressOf(profileBonusRecord_8) - addressOf(profileBonusRecord_4));
         const s32 value4 = value3 / 28;
         if (value4 != 0) {
+            checked::checkIteratorRange(addressOf(profileBonusRecord_4), addressOf(profileBonusRecord_8));
+            checked::checkIteratorOwner(addressOf(profileBonusVector), addressOf(self));
             const s32 value5 = s32(addressOf(profileBonusRecord) - addressOf(profileBonusRecord_4));
             const s32 value6 = value5 / 28;
             value2 = value6;
             exe::STL_Vector_InsertN(self, profileBonusVector, profileBonusRecord, 1, arg4);
             profileBonusRecord_42 = self->profileBonusRecord_4.get();
+            checked::checkIteratorRange(addressOf(profileBonusRecord_42), self->profileBonusRecord_8.address);
             value = addressOf(advance(profileBonusRecord_42, value2 * 28));
+            checked::checkIteratorPoint(self, value);
             object->field_4 = value;
             object->profileBonusVector_0.address = addressOf(self);
             return object;
@@ -236,7 +241,9 @@ Object_24* function_7FC880(ProfileBonusVector* self, Object_24* object, ProfileB
     value2 = 0;
     exe::STL_Vector_InsertN(self, profileBonusVector, profileBonusRecord, 1, arg4);
     profileBonusRecord_42 = self->profileBonusRecord_4.get();
+    checked::checkIteratorRange(addressOf(profileBonusRecord_42), self->profileBonusRecord_8.address);
     value = addressOf(advance(profileBonusRecord_42, value2 * 28));
+    checked::checkIteratorPoint(self, value);
     object->field_4 = value;
     object->profileBonusVector_0.address = addressOf(self);
     return object;
@@ -267,6 +274,7 @@ void ProfileBonusVector_PushBack(ProfileBonusVector* self, s32 arg1) {
         }
     }
     auto* profileBonusRecord_82 = self->profileBonusRecord_8.get();
+    checked::checkIteratorRange(addressOf(profileBonusRecord_4), addressOf(profileBonusRecord_82));
     exe::function_7FC880(self, &local, self, profileBonusRecord_82, arg1);
 }
 

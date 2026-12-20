@@ -1,5 +1,6 @@
 // xai864bd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai864bd0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -56,6 +57,7 @@ void UnitGunneryAi_AddGunToTargetRecord(UnitGunneryAi* self, GunneryTargetRecord
     auto* gunneryTargetRecord_4 = object->gunneryTargetRecord_4.get();
     u32 local2[3]{};
     GunneryTargetRecord* construct{};
+    checked::checkIteratorOwner(local.gunneryTargetRecord_0.address, addressOf(object));
     if (local.gunneryTargetRecord_4.get() == gunneryTargetRecord_4) {
         auto* allocate2 = as<GunneryTargetRecord>(allocate(140u));
         local.gunneryTargetRecord_0.address = addressOf(allocate2);
@@ -71,6 +73,7 @@ void UnitGunneryAi_AddGunToTargetRecord(UnitGunneryAi* self, GunneryTargetRecord
         exe::function_864160(object, local2, &local);
     }
     else {
+        checked::checkIteratorNode(local.gunneryTargetRecord_0.address, local.gunneryTargetRecord_4.address);
         construct = local.gunneryTargetRecord_4->gunneryTargetRecord_10.get();
     }
     exe::GunneryTargetRecord_RegisterGun(construct, local3.field_4);

@@ -1,5 +1,6 @@
 // xmission4293f0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission4293f0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -279,6 +280,7 @@ void Game_EnterFrontEndShell(Game* self) {
     string.length = 1;
     String string3{};
     auto* result = exe::function_4C8B80(p, &string3, &string2);
+    checked::checkIteratorOwner(at<u32>(result, 0), addressOf(p));
     s32 value2{};
     if (result->field_4 == value_6F4 && exe::LegacySave_MidwayFolderPreexisted(5)) {
         value2 = 1;
@@ -873,7 +875,7 @@ at53C405:
 
 // 5663B0
 s32 function_5663B0(Object_43* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<160>(self, arg1);
     return arg1 * 160 + self->field_4;
 }
 
@@ -936,6 +938,7 @@ IHashable_iostdnet* STL_inst_752360(s32 value, s32 extra, IHashable_iostdnet* iH
 Object_42* STL_inst_7526D0(Object_41* self, Object_42* object) {
     const s32 value_4 = self->field_4;
     object->field_0.address = 0;
+    checked::checkIteratorRange(value_4, at<u32>(self, 8));
     object->field_0.address = addressOf(self);
     object->field_4 = value_4;
     return object;
@@ -985,7 +988,9 @@ Object_11* STL_inst_754380(Object_11* self, Object_12* object) {
     self->field_8 = allocate2;
     self->field_C = allocate2 + s32(value * 24);
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(at<u32>(object, 4), value_8);
     const u32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value3 = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::STL_inst(value_42, value_8, self->field_4, self, value3, value3);
     return self;
@@ -1037,6 +1042,7 @@ void* STL_inst_755520(Object_13* self, s32* key) {
         local2.field_8 = 0;
         local2.field_C = 0;
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -1049,6 +1055,7 @@ void function_76A750() {
 Object_45* function_783FA0(Object_44* self, Object_45* object) {
     const s32 value_4 = self->field_4;
     object->field_0.address = 0;
+    checked::checkIteratorRange(value_4, at<u32>(self, 8));
     object->field_0.address = addressOf(self);
     object->field_4 = value_4;
     return object;

@@ -1,5 +1,6 @@
 // xscene46bd10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene46bd10e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,7 +16,9 @@ void SceneDatabase_ReleaseRecordsAndPending(SceneDatabase* self) {
     local.field_0.address = addressOf(object);
     for (;;) {
         auto* sizedStoragePool_42 = object->sizedStoragePool_4.get();
+        ::game::checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (sizedStoragePool_4 == sizedStoragePool_42) break;
+        ::game::checked::checkIteratorNode(local.field_0.address, addressOf(sizedStoragePool_4));
         Object_8* object2 = pointer<Object_8>(at<s32>(sizedStoragePool_4, 20));
         if (object2) callVirtual(object2, 0, {1});
         exe::STL_TreeIter_Inc(&local);
@@ -23,11 +26,16 @@ void SceneDatabase_ReleaseRecordsAndPending(SceneDatabase* self) {
     }
     auto* child_4 = self->field_24.field_4.get();
     auto* object3 = &self->field_24;
+    ::game::checked::checkIteratorRange(addressOf(child_4), object3->field_8.address);
     for (;;) {
         auto* child_8 = object3->field_8.get();
+        ::game::checked::checkIteratorRange(object3->field_4.address, addressOf(child_8));
+        ::game::checked::checkIterator(addressOf(object3) == addressOf(object3));
         if (child_4 == child_8) break;
+        ::game::checked::checkIterator(addressOf(child_4) < object3->field_8.address);
         auto* child_0 = child_4->field_0.get();
         if (child_0) callVirtual(child_0, 0, {1});
+        ::game::checked::checkIterator(addressOf(child_4) < object3->field_8.address);
         child_4 = advance(child_4, 4);
     }
     exe::STL_Tree_Erase(object, at<s32>(object->sizedStoragePool_4.get(), 4));
@@ -39,7 +47,9 @@ void SceneDatabase_ReleaseRecordsAndPending(SceneDatabase* self) {
     auto* sizedStoragePool_45 = object->sizedStoragePool_4.get();
     at<s32>(sizedStoragePool_45, 8) = addressOf(sizedStoragePool_45);
     auto* child_82 = object3->field_8.get();
+    ::game::checked::checkIteratorRange(object3->field_4.address, addressOf(child_82));
     auto* child_42 = object3->field_4.get();
+    ::game::checked::checkIteratorRange(addressOf(child_42), object3->field_8.address);
     if (child_42 == child_82) return;
     const s32 value = s32(object3->field_8.address - addressOf(child_82)) >> 2;
     const s32 value2 = value * 4;
@@ -320,6 +330,7 @@ u8 SceneEntity_ShouldGenerate(SceneEntity* self, EntityPose* entityPose, char* t
     local3.entityPose_0.address = addressOf(classNameToId);
     string.characters.address = object->sizedStoragePool_4.address;
     auto* inst = exe::STL_inst(object, &local, &local3);
+    ::game::checked::checkIteratorOwner(part<u32>(*inst, 0), addressOf(object));
     if (inst->sizedStoragePool_4.get() != string.characters.get()) return 1;
     const s32 effectiveGameMode = exe::Game_GetEffectiveGameMode(g_E188A8);
     switch (effectiveGameMode) {
@@ -488,8 +499,11 @@ Object_29* SceneDatabase_CreateEntityByName(SceneDatabase* self, EntityPose* ent
     exe::STL_MapNativeStringPtr_Find(object, &local2, &string);
     string.destroy();
     auto* sizedStoragePool_4 = object->sizedStoragePool_4.get();
+    const u32 owner = part<u32>(local2, 0);
+    ::game::checked::checkIteratorOwner(owner, addressOf(object));
     auto* sizedStoragePool_42 = local2.sizedStoragePool_4.get();
     if (sizedStoragePool_42 != sizedStoragePool_4) {
+        ::game::checked::checkIteratorNode(owner, addressOf(sizedStoragePool_42));
         Object_8* object2 = pointer<Object_8>(at<s32>(sizedStoragePool_42, 20));
         exe::NativeString_Assign(&string, object2->entityPose_C);
         auto* node = exe::SceneClassMap_FindNode(&self->field_34, &string, &string2);
@@ -591,8 +605,11 @@ Object_32* SceneDatabase_CreateHiddenEntityAt(SceneDatabase* self, EntityPose* e
     exe::STL_MapNativeStringPtr_Find(object, &string2, &string);
     string.destroy();
     auto* sizedStoragePool_4 = object->sizedStoragePool_4.get();
+    const u32 owner = part<u32>(string2, 0);
+    ::game::checked::checkIteratorOwner(owner, addressOf(object));
     auto* characters = string2.characters.get();
     if (characters != sizedStoragePool_4) {
+        ::game::checked::checkIteratorNode(owner, addressOf(characters));
         Object_8* object2 = pointer<Object_8>(at<s32>(characters, 20));
         exe::NativeString_Assign(&string2, object2->entityPose_C);
         auto* node = exe::SceneClassMap_FindNode(&self->field_34, &string2, &string);

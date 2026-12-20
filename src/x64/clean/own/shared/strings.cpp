@@ -137,9 +137,10 @@ String* joined(String* out, std::string_view a, std::string_view b) {
     if (!b.empty()) std::memcpy(out->characters.get() + a.size(), b.data(), b.size());
     return out;
 }
-String* concat(String* s, String* out, const String* more) { return joined(out, s->view(), more->view()); }
-String* concatInteger(String* s, String* out, s32 value) { return joined(out, s->view(), NumberText(value)); }
-String* concatFloat(String* s, String* out, float value) { return joined(out, s->view(), NumberText(value)); }
+// the result is emptied before the texts are read (6AF2DE): it may be one of them
+String* concat(String* s, String* out, const String* more) { out->construct(); return joined(out, s->view(), more->view()); }
+String* concatInteger(String* s, String* out, s32 value) { out->construct(); return joined(out, s->view(), NumberText(value)); }
+String* concatFloat(String* s, String* out, float value) { out->construct(); return joined(out, s->view(), NumberText(value)); }
 String* concatPrefix(String* out, const char* prefix, const String* more) { return joined(out, viewOf(prefix), more->view()); }
 String* substring(String* s, String* out, s32 at, s32 count) {
     const std::string_view all = s->view();

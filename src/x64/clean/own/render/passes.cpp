@@ -1,6 +1,7 @@
 // passes.cpp - a pass of a material: the states of the graphics card it wants, its shaders and textures; shaders and questions about hidden things.
 #include "render_calls.h"
 #include "own/shared/handles.h"
+#include "own/native64/marshal_occlusion_query.h"   // the twin marshaller of Query <-> QueryOwner (tools/native64/types/OcclusionQuery.tsv)
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::render {
@@ -257,16 +258,18 @@ template <u32 TABLE, u32 FORGET, bool SUPPORT_FIRST> void destructShader(Shader*
 
 // ---- how many points of a thing were seen
 // The query's state lives in a 64-bit owner (shared/handles.h), found by the query's address; the game object keeps only its
-// class table and users. The words at +8..+13h are no longer written: tools/faultsim/gate/moved_fields.tsv tells the judge.
-// Whatever the card writes for us goes to a word on the stack first (the stack is below 4 GB, the owner is not).
+// class table and users. The words at +8..+13h are no longer written by the game. The judge runs the rows below as twins (s2a_s1): the generated
+// marshaller (own/native64/marshal_occlusion_query.h) imports the shell into the owner before a row and exports it after, and the shell is compared
+// with the exe. Whatever the card writes for us goes to a word on the stack first (the stack is below 4 GB, the owner is not).
 enum QueryState : u32 { kAsked = 0, kNew = 1, kAnswered = 2 };
 struct Query : CountedObject { u32 oldState, oldSeen; Ref<void> oldMade; };   // the layout the exe used: read once, to adopt a query made before us
 static_assert(offsetof(Query, oldState) == 0x8 && offsetof(Query, oldSeen) == 0xC && offsetof(Query, oldMade) == 0x10);
 struct QueryOwner { QueryState state = kNew; u32 seen = 0; Ref<void> made{}; };
 Owners<QueryOwner>& queries() { static Owners<QueryOwner> owners; return owners; }
 QueryOwner& ownerOf(Query* self) {
-    return *queries().adopt(addressOf(self), [self](QueryOwner& o) { o = {static_cast<QueryState>(self->oldState), self->oldSeen, self->oldMade}; });
+    return *queries().adopt(addressOf(self), [self](QueryOwner& o) { native64::Check game; native64::OcclusionQueryMarshal::importFrom(*self, o, game); });
 }
+const bool twinned = native64::registerTwin<Query, QueryOwner, native64::OcclusionQueryMarshal, &queries>();   // the rows the judge runs as twins (kRows)
 namespace query { constexpr int kMake = 118, kIssue = 6, kGetData = 7, kForget = 10; constexpr u32 kOcclusion = 9, kEnd = 1, kBegin = 2; }
 void makeQuery(Query* self) {
     Ref<void> made{};

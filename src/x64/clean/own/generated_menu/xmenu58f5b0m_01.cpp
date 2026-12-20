@@ -1,5 +1,6 @@
 // xmenu58f5b0m_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu58f5b0m_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -11,13 +12,17 @@ namespace {
 void MainMenu_BindObjectiveGroups(MainMenu* self) {
     auto* child_8 = self->field_2CC.field_8.get();
     auto* object = &self->field_2CC;
+    checked::checkIteratorRange(object->field_4, addressOf(child_8));
     const s32 value_4 = object->field_4;
+    checked::checkIteratorRange(value_4, object->field_8.address);
     struct { String part; u8 rest[92]; } string_{};
     String& string = string_.part;
     exe::function_51AEB0(object, advance(&string, 72), object, value_4, object, child_8);
     auto* child_82 = self->field_2DC.field_8.get();
     auto* object2 = &self->field_2DC;
+    checked::checkIteratorRange(object2->field_4, addressOf(child_82));
     const s32 value_42 = object2->field_4;
+    checked::checkIteratorRange(value_42, object2->field_8.address);
     exe::function_51AEB0(object2, advance(&string, 72), object2, value_42, object2, child_82);
     auto* selectedMission = exe::MainMenu_GetSelectedMission();
     at<s32>(&string, 12) = addressOf(selectedMission);
@@ -47,6 +52,7 @@ void MainMenu_BindObjectiveGroups(MainMenu* self) {
         else {
             auto* child_84 = self->field_2CC.field_8.get();
             auto* object3 = &self->field_2CC;
+            checked::checkIteratorRange(value_43, addressOf(child_84));
             exe::function_51C5F0(object3, advance(&string, 80), object3, child_84, &string);
         }
         const s32 value_44 = self->field_2DC.field_4;
@@ -59,6 +65,7 @@ void MainMenu_BindObjectiveGroups(MainMenu* self) {
         else {
             auto* child_86 = self->field_2DC.field_8.get();
             auto* object4 = &self->field_2DC;
+            checked::checkIteratorRange(value_44, addressOf(child_86));
             exe::function_51C5F0(object4, advance(&string, 88), object4, child_86, &string.characters);
         }
         callVirtual(childByName, 13, {0});
@@ -119,6 +126,7 @@ void MainMenu_BindObjectiveGroups(MainMenu* self) {
             }
             else {
                 auto* child_88 = object5->field_8.get();
+                checked::checkIteratorRange(value_45, addressOf(child_88));
                 exe::function_51C5F0(object5, advance(&string, 88), object5, child_88, &string);
                 childByName3 = pointer<char>(string.length);
             }
@@ -132,6 +140,7 @@ void MainMenu_BindObjectiveGroups(MainMenu* self) {
             }
             else {
                 auto* child_810 = object6->field_8.get();
+                checked::checkIteratorRange(value_46, addressOf(child_810));
                 exe::function_51C5F0(object6, advance(&string, 80), object6, child_810, &string.characters);
                 childByName3 = pointer<char>(string.length);
             }

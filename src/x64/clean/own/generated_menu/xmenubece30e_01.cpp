@@ -1,5 +1,6 @@
 // xmenubece30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenubece30e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -40,6 +41,7 @@ void Platform_PopTextEvent(Platform* self, u8* value, u8* category) {
     auto* child_4 = self->field_174.field_4.get();
     auto* textQueue = &self->field_174;
     auto* child_0 = child_4->field_0.get();
+    checked::checkIterator(addressOf(child_0) != addressOf(child_4));
     *value = child_0->field_8;
     *category = child_0->field_9;
     u32 local[2]{};

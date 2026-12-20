@@ -25,7 +25,7 @@ s32 leastUseful(const Manifold& m, Vec3 added) {
 }
 bool removeReference(Body* body, Manifold* m) {
     const s32 before = body->manifolds.count;
-    removeItem(body->manifolds, m);
+    replaceWithLast(body->manifolds, m);
     return body->manifolds.count != before;
 }
 void removeManifold(ManifoldPool& pool, Manifold* m) {

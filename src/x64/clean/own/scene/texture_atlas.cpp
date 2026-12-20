@@ -78,8 +78,16 @@ Text withoutType(Text name) {                                             // a p
     return point == Text::npos || point == 0 ? name : name.substr(0, point);
 }
 AtlasItem* constructItem(AtlasItem* self, const String* name, Texture* texture, const String* atlas) {
-    self->atlas.construct(atlas->view());
-    self->name.construct(withoutType(name->view()));
+    self->atlas.construct();
+    self->name.construct();
+    self->atlas.assign(*atlas);
+    self->name.assign(*name);
+    size_t point;
+    {
+        const OwnedString dot{"."};
+        point = self->name.view().rfind(dot.view());
+    }
+    if (point != Text::npos && point != 0) self->name.resize(static_cast<s32>(point), true);
     setRef(self->texture, texture);
     return self;
 }
@@ -168,18 +176,19 @@ void load(Atlases* self, const String* name) {                            // the
 // ---- forgetting
 void endItem(AtlasItem* self) { self->name.destroy(); self->atlas.destroy(); }
 void deleteItem(AtlasItem* item) { if (item) { call(::game::exe::fn::scene::endItem, item); release(item); } }
-void unload(Atlases* self, const String* name) {
-    for (s32 i = 0; i < self->items.count;) {
-        AtlasItem* item = self->items[i].get();
-        if (!isPartOf(name, &item->atlas)) { ++i; continue; }
+void unload(Atlases* self, const String* name) {                         // AEFA30: a pointer walk over the items, 32-bit places, while not at items + count
+    const auto endOf = [self] { return self->items.items.address + static_cast<u32>(self->items.count) * 4u; };
+    for (Ref<Ref<AtlasItem>> at = self->items.items; at.address != endOf();) {
+        if (!isPartOf(name, &at.get()->get()->atlas)) { at.address += 4u; continue; }
         for (s32 k = 0; k < self->textures.count;) {
-            if (self->textures[k].address != item->texture.address) { ++k; continue; }
+            if (self->textures[k].address != at.get()->get()->texture.address) { ++k; continue; }
             letGo(self->textures[k].get());
-            for (s32 m = k; m + 1 < self->textures.count; ++m) self->textures[m] = self->textures[m + 1];
+            for (s32 m = k; m < self->textures.count - 1; ++m) self->textures[m] = self->textures[m + 1];
             --self->textures.count;
         }
-        deleteItem(item);
-        self->items.removeUnordered(i);
+        deleteItem(at.get()->get());
+        if (const u32 last = endOf() - 4u; at.address != last) { Ref<Ref<AtlasItem>> from; from.address = last; *at.get() = *from.get(); }   // AEFAE8: the last item takes the place
+        --self->items.count;
     }
 }
 void endAtlases(Atlases* self) {
@@ -212,8 +221,8 @@ AtlasItem* findItem(Atlases* self, const char* asked) {                   // cal
     return nullptr;
 }
 Texture* findTexture(Atlases* self, const String* part) {                 // a picture with this text in its name. The exe answered nonsense when there is none
-    if (part->isEmpty()) return nullptr;
-    for (const Ref<Texture>& t : self->textures) if (t && t->name.view().find(part->view()) != Text::npos) return t.get();
+    for (const Ref<Texture>& t : self->textures)                          // AEE177: strstr on the texts, the lengths are not asked
+        if (t && t->name.characters && part->characters && std::strstr(t->name.text(), part->text())) return t.get();
     return nullptr;
 }
 

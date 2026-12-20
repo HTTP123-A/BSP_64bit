@@ -479,7 +479,7 @@
 /*
 @@ LUAL_BUFFERSIZE is the buffer size used by the lauxlib buffer system.
 */
-#define LUAL_BUFFERSIZE		BUFSIZ
+#define LUAL_BUFFERSIZE		512   /* DIFFS1219: the exe's BUFSIZ (A61F60 `sub esp,210`); glibc's is 8192 */
 
 /* }================================================================== */
 

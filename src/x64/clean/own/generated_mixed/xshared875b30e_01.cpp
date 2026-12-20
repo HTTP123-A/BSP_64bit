@@ -1,5 +1,6 @@
 // xshared875b30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared875b30e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -28,13 +29,16 @@ void TickSubnode_BaseCleanup(TickSubnode* self) {
 
 // 876710
 s32 function_876710(Object_4* self, Object_5* object) {
+    checked::checkIterator(at<u32>(self, 0) && at<u32>(self, 0) == at<u32>(object, 0));
     return self->field_4 - object->field_4 >> 2;
 }
 
 // 8774C0
 Object_6* function_8774C0(Object_6* self, s32 arg1) {
-    const s32 value = arg1 * 16;
-    self->field_4 += value;
+    checked::checkIterator(at<u32>(self, 0) != 0);
+    const u32 value = u32(arg1) << 4;
+    checked::checkIteratorPoint(pointer<u8>(at<u32>(self, 0)), u32(self->field_4) + value);
+    self->field_4 = s32(u32(self->field_4) + value);
     return self;
 }
 

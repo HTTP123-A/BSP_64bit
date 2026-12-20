@@ -1,5 +1,6 @@
 // xeffects933bb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects933bb0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -80,18 +81,22 @@ void RepairTask_SetSectionFailureEffect(RepairTask* self, s32 arg1, s32 arg2, s3
     PointEffect pointEffect{};
     pointEffect.field_0 = arg3;
     if (part<u8>(pointEffect.field_0, 0) == 0) {
+        checked::checkIndex<4>(&self->fireTick30, arg1);
         auto* child_4 = self->fireTick30.field_4.get();
-        const s32 value = arg1 * 4;
-        if (at<s32>(child_4, arg1 * 4) != 0) {
+        const s32 value = s32(u32(arg1) * 4);
+        if (at<s32>(child_4, value) != 0) {
+            checked::checkIndex<4>(&self->fireTick30, arg1);
             PointEffect* pointEffect2 = pointer<PointEffect>(at<s32>(self->fireTick30.field_4, value));
             exe::PointEffect_StopChildren(pointEffect2);
             pointEffect2->field_9 = 1;
-            exe::EffectReference_AdoptWithoutRetain(&self->fireTick30.field_4->items_0[value], 0);
+            checked::checkIndex<4>(&self->fireTick30, arg1);
+            exe::EffectReference_AdoptWithoutRetain(advance(self->fireTick30.field_4, value), 0);
         }
     }
     else {
         auto* object = &self->fireTick30;
-        const u32 value2 = at<s32>(object->field_4, arg1 * 4) != 0 ? game::exe::var::data::data_E186EC : 0u;
+        checked::checkIndex<4>(&self->fireTick30, arg1);
+        const u32 value2 = at<s32>(object->field_4, s32(u32(arg1) * 4)) != 0 ? game::exe::var::data::data_E186EC : 0u;
         if (value2 == 0u) {
             auto* damageSection = exe::UnitTickableEntity_FindDamageSection(self->waterTick2c, arg1, arg2);
             if (damageSection) {

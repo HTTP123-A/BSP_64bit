@@ -1,5 +1,6 @@
 // xscript7a0eb0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript7a0eb0f_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -33,6 +34,10 @@ void MovieCameraKeyframe_ParseLua(MovieCameraKeyframe* self, Object_4* object, L
                 auto* sizedStoragePool_480 = object->sizedStoragePool_480.get();
                 Object_7* object2 = pointer<Object_7>(at<s32>(sizedStoragePool_480, 4));
                 luaObject2.field_44.characters.address = addressOf(sizedStoragePool_480);
+                if (addressOf(object2) == object->sizedStoragePool_480.address) {
+                    checked::checkIterator(false);
+                    checked::checkIterator(addressOf(object2) != object->sizedStoragePool_480.address);
+                }
                 auto* child_8 = object2->field_8.get();
                 if (child_8) {
                     self->field_CC = child_8->field_CC;
@@ -51,6 +56,10 @@ void MovieCameraKeyframe_ParseLua(MovieCameraKeyframe* self, Object_4* object, L
                 auto* sizedStoragePool_504 = object->sizedStoragePool_504.get();
                 Object_7* object3 = pointer<Object_7>(at<s32>(sizedStoragePool_504, 4));
                 luaObject2.field_44.characters.address = addressOf(sizedStoragePool_504);
+                if (addressOf(object3) == object->sizedStoragePool_504.address) {
+                    checked::checkIterator(false);
+                    checked::checkIterator(addressOf(object3) != object->sizedStoragePool_504.address);
+                }
                 auto* child_82 = object3->field_8.get();
                 if (child_82) {
                     self->field_CC = child_82->field_CC;

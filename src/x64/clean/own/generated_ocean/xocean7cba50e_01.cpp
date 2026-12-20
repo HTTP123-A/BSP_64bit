@@ -1,5 +1,6 @@
 // xocean7cba50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xocean7cba50e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -77,7 +78,7 @@ void Plane_WaterSurfaceStep(Plane* self, float x1) {
             do {
                 if (self->poseIsFresh == 0) exe::EntityPose_RefreshWorld(self, child_5BC);
                 auto* child_5383 = self->field_538.get();
-                auto* child_5BC2 = child_5383->field_5BC.get();
+                checked::checkIndex<12>(advance(child_5383, 0x5B8), value5);
                 exe::Vector3f_TransformAffinePoint(advance(child_5383->field_5BC.get(), value6), advance(&string, 16), &self->axisX);
                 string.length = bitsOf(exe::GameWorld_SampleWaterHeight(g_E188A8->gameWorld_19F0, at<s32>(&string, 16), at<s32>(&string, 24)));
                 if (floatOf(string.length) > at<float>(&string, 20)) {
@@ -241,6 +242,7 @@ void PlaneBowWaveVector_InsertN(PlaneBowWaveVector* self, u32, s32 arg2, u32 arg
 void Plane_CreateBowWaveEffects(Plane* self) {
     auto* object = &self->field_538->field_550;
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     PointEffect pointEffect{};
     pointEffect.plane_4.address = addressOf(self);
     Ref<Object_8> local{};
@@ -249,6 +251,8 @@ void Plane_CreateBowWaveEffects(Plane* self) {
     for (;;) {
         auto* child_538 = self->field_538.get();
         auto* child_558 = child_538->field_558.get();
+        checked::checkIteratorRange(at<u32>(child_538, 0x554), addressOf(child_558));
+        checked::checkIteratorOwner(addressOf(object), addressOf(&child_538->field_550));
         if (child_4 == child_558) return;
         local2.field_0.address = 0;
         auto* object_8 = g_E188A8.get();
@@ -271,6 +275,7 @@ void Plane_CreateBowWaveEffects(Plane* self) {
         const s32 value_19EC = object_8->field_19EC;
         local.address = addressOf(object_8);
         local.address = 0;
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         auto* child_0 = child_4->field_0.get();
         if (child_0) {
             local.address = addressOf(child_0);
@@ -290,6 +295,7 @@ void Plane_CreateBowWaveEffects(Plane* self) {
             letGo(child_02);
             pointEffect.field_0.address = 0;
         }
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         local2.field_4 = child_4->field_4;
         local2.field_8 = child_4->field_8;
         local2.field_C = child_4->field_C;
@@ -301,6 +307,7 @@ void Plane_CreateBowWaveEffects(Plane* self) {
             local2.field_0.address = 0;
         }
         self = pointEffect.plane_4.get();
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         child_4 = advance(child_4, 16);
     }
 }

@@ -1,5 +1,6 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
 #include "h5a9770_calls.h"
+#include "own/auto/checked_iterators.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace game::h5a9770 {
@@ -18,6 +19,7 @@ void HudMapScreen_AcquireConeModel(HudMapScreen* self, Matrix* matrix, float x2,
     for (;;) {
         auto* child_42 = object->field_4.get();
         if (child_42 && self->field_4EC < u32(s32(object->field_8.address - addressOf(child_42)) >> 2)) break;
+        checked::checkIndex<4>(object, 0);
         const s32 result = callVirtual<s32>((*object->field_4.get()).get(), 4, {6, 0});
         auto* child_43 = object->field_4.get();
         local.field_0 = floatOf(result);
@@ -29,10 +31,12 @@ void HudMapScreen_AcquireConeModel(HudMapScreen* self, Matrix* matrix, float x2,
         }
         else {
             auto* child_82 = object->field_8.get();
+            checked::checkIteratorRange(addressOf(child_43), addressOf(child_82));
             exe::STL_CheckedDwordVector_InsertOne(object, &local.field_44, object, child_82, &local);
         }
     }
     const u32 value_4EC = self->field_4EC;
+    checked::checkIndex<4>(object, value_4EC);
     auto* generatedModel = as<GeneratedModel>(object->field_4.get()[s32(value_4EC)].get());
     struct { Matrix part; u8 rest[60]; } matrix2_{};
     Matrix& matrix2 = matrix2_.part;

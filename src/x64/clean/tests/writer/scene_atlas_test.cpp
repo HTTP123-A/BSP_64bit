@@ -61,6 +61,8 @@ void caches() {
         go(0xB31C20, c, {s, &keep(cacheName(r)), 0});
         return std::string(s->view()) + sayCache(*c, true) + fakeLog; });
     compare("copyName", 0xB2C280, 6, [](Run& go, Random& r) { World w(r); auto* s = fresh<String>(); go(0xB2C280, 0, {s, &keep(r.chance(30) ? "" : "Ship"), 0}); return std::string(s->view()); });
+    // the name IS the target (B10.94 gate, faultsim 00B2C280 case 7): the exe empties the target first and copies nothing -> "", no pool block
+    compare("copyNameSelf", 0xB2C280, 4, [](Run& go, Random& r) { World w(r); auto* s = &keep(r.chance(30) ? "" : "Ship"); go(0xB2C280, 0, {s, s, 0}); return test::say("%d %d ", s->length, s->characters ? 1 : 0) + std::string(s->view()); });
     for (u32 va : {0xB31D20u, 0xB31D80u}) compare("giveOut", va, 2, [va](Run& go, Random& r) { World w(r); const u32 c = counted("r"); go(va, 0, {c}); return test::say("%d", x32::m32(c + 4)); });
     for (u32 va : {0xB31D40u, 0xB31DA0u, 0xB32010u}) compare("takeBack", va, 6, [va](Run& go, Random& r) { World w(r); const u32 c = counted("r"); if (r.chance(50)) ++x32::m32(c + 4); go(va, 0, {c}); return test::say("%d", x32::m32(c + 4)) + fakeLog; });
 
@@ -87,6 +89,13 @@ void caches() {
     static const u32 resize[][2] = {{0xB30270, 0xB305C0}, {0xB30340, 0xB305D0}, {0xB30410, 0xB305E0}};
     for (const auto& f : resize) {
         compare("resizeEntries", f[0], 6, [f](Run& go, Random& r) { World w(r); auto* c = cacheOf(kTextures); for (int i = 0; i < 4; ++i) { const s32 n = r.below(9); go(f[0], &c->entries, {n}); } for (CachedResource& e : c->entries) e.resource.address = 0; return sayCache(*c, false); });
+        // a count below 0 (fault-sim 00B30270): the exe keeps it, makes no entry below it and takes no block; Array::resize would raise it to 0 first
+        compare("resizeEntries below 0", f[0], 4, [f](Run& go, Random& r) {
+            World w(r); auto* a = fresh<Array<CachedResource>>(); auto* block = fresh<CachedResource>(4);
+            const s32 count = -1 - r.below(2), wanted = r.chance(50) ? count : count + 1;   // the exe makes the entries from count up to wanted only, ends none
+            a->items.address = addressOf(block + 2); a->count = count; a->capacity = 2;
+            go(f[0], a, {wanted});
+            return test::say("count %d capacity %d at %d ", a->count, a->capacity, a->items.address - addressOf(block)) + std::string(block[0].names.head ? "made " : "") + (block[1].names.head ? "made" : ""); });
         compare("clearEntries", f[1], 3, [f](Run& go, Random& r) { World w(r); auto* c = cacheOf(kTextures); plain(f[0], &c->entries, {r.below(5)}); go(f[1], &c->entries); return sayCache(*c, false); });
     }
 }

@@ -1,5 +1,6 @@
 // xweapons4887a0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "../auto/checked_iterators.h"
 #include "xweapons4887a0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -8,6 +9,7 @@ namespace game::xweapons4887a0 {
 namespace {
 // 4887A0
 Object_63* function_4887A0(Object_62* self, Object_63* object, s32 arg2, Object_64* object2) {
+    checked::checkIteratorNode(arg2, addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);
@@ -22,6 +24,7 @@ Object_63* function_4887A0(Object_62* self, Object_63* object, s32 arg2, Object_
 
 // 4C4CC0
 Object_53* function_4C4CC0(Object_52* self, Object_53* object, s32 arg2, Object_54* object2) {
+    checked::checkIteratorNode(arg2, addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);
@@ -132,7 +135,8 @@ void* STL_Map_Subscript(Object_56* self, u32* to) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
-    return &child_4->field_10;
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
+    return advance(child_4, 16);
 }
 
 // 644240

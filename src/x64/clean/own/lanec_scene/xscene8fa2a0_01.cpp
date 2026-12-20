@@ -272,7 +272,11 @@ Object_14* function_B6C5D0(Object_14* object, Object_14* object2, Object_15* obj
 // B6C7B0
 bool STL_NativeStringRange_EqualChecked(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Object_16& local = argumentObject<Object_16>(3);
+    const s32 count = s32(u32(arg2) - u32(arg1)) >> 3;
+    if (arg3 == 0) call(::game::exe::fn::crt::invalidParameter, 0);
     const s32 value_4 = local.field_4;
+    const u32 point = u32(value_4) + (u32(count) << 3);
+    if (point > at<u32>(u32(arg3), 8) || point < at<u32>(u32(arg3), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
     auto* mismatch = exe::STL_NativeStringRange_Mismatch(&local, arg1, arg2, value_4);
     return *mismatch == arg2;
 }
@@ -290,8 +294,11 @@ bool STL_NativeStringVector_Equal(Object_17* self, Object_18* right) {
     const s32 value_42 = right->field_4;
     const s32 value2 = value_42 != 0 ? right->field_8 - value_42 >> 3 : 0;
     if (value == value2) {
+        if (u32(value_42) > u32(right->field_8)) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 value_8 = self->field_8;
+        if (u32(self->field_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
         const s32 value_43 = self->field_4;
+        if (u32(value_43) > u32(self->field_8)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (exe::STL_NativeStringRange_EqualChecked(value_43, value_8, right, value_42)) return true;
     }
     return false;

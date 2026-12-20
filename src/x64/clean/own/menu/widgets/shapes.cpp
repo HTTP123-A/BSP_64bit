@@ -1,5 +1,6 @@
 // shapes.cpp - lines, curves, sections of a circle, frames, models, layers, grids, clip boxes, buttons: making, deleting, properties and other short functions.
 #include "text_parts.h"
+#include "own/shared/x87_copy.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace menu {
@@ -23,7 +24,23 @@ void lineAddPoint(Line* w, float x, float y) { const Vec2 point{x, y}; call(::ga
 struct Curve : Widget { GAP(EC, F8); Array<float> widths; GAP(104, 10C); Array<Vec2> points; GAP(118, 124); float unknown124, unknown128; GAP(12C, 140); };
 AT_OFFSET(Curve, points, 0x10C); AT_OFFSET(Curve, unknown124, 0x124);
 void curveLoaded(Curve* w) { widgetLoaded(w); w->isActive = 1; }
-void curveClear(Curve* w) { w->points.count = 0; callVia<u32>(k3_00818030, ::game::exe::fn::floatArray::resize, &w->widths, {0}); }
+void reservePoints(Array<Vec2>& points, s32 wanted) {                   // 86A350: room for at least 1; the points are copied through the x87, the old block given back
+    wanted = std::max(wanted, 1);
+    if (points.capacity >= wanted) return;
+    Vec2* const larger = static_cast<Vec2*>(::game::allocate(static_cast<u32>(wanted) * 8u));
+    ::game::Ref<Vec2> to, from = points.items;
+    setRef(to, larger);
+    for (s32 i = 0; i < points.count; ++i, to.address += 8u, from.address += 8u)                  // 86A381: 32-bit places; a null place is skipped
+        if (to.address) *to.get() = {::game::x87Copy(from.get()->x), ::game::x87Copy(from.get()->y)};
+    ::game::release(points.items.get());
+    setRef(points.items, larger);
+    points.capacity = wanted;
+}
+void curveClear(Curve* w) {                                               // ABC920: the points resized to 0 (room first when the capacity is below 0), then the widths
+    if (w->points.capacity < 0) reservePoints(w->points, 0);
+    w->points.count = 0;
+    callVia<u32>(k3_00818030, ::game::exe::fn::floatArray::resize, &w->widths, {0});
+}
 void curveAdd(Curve* w, const Vec2* point, float width) { w->points.append(*point); w->widths.append(width); }
 void curveStart(Curve* w) {
     w->table = ::game::exe::vtable::GuiCurve;

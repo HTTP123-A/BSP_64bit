@@ -111,6 +111,7 @@ Object_7* function_4C2220(s32 arg1, s32 arg2, s32* to) {
 
 // 4C82B0
 Object_48* STL_CheckedVector12_Erase(Object_47* self, Object_48* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (arg3 != arg5) self->field_8 = exe::STL_Vector12_MoveForward(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;
@@ -139,6 +140,7 @@ void STL_CheckedVector12_Resize(Object_51* self, u32 arg1, s32 arg2, s32 arg3, s
             value3 = value4;
         }
         const s32 value_8 = self->field_8;
+        if (u32(value_4) > u32(value_8)) call(::game::exe::fn::crt::invalidParameter, 0);
         exe::STL_CheckedVector12_InsertFill(self, self, value_8, s32(arg1) - value3, &local);
         return;
     }
@@ -146,9 +148,12 @@ void STL_CheckedVector12_Resize(Object_51* self, u32 arg1, s32 arg2, s32 arg3, s
         const s32 value_82 = self->field_8;
         const u32 value5 = (value_82 - value_4) / 12;
         if (arg1 < value5) {
+            if (u32(value_4) > u32(value_82)) call(::game::exe::fn::crt::invalidParameter, 0);
             const s32 value_42 = self->field_4;
+            if (u32(value_42) > at<u32>(self, 8)) call(::game::exe::fn::crt::invalidParameter, 0);
             const s32 value6 = value_42 + s32(arg1 * 12);
             local.field_4 = value_42;
+            if (u32(value6) > at<u32>(self, 8) || u32(value6) < at<u32>(self, 4)) call(::game::exe::fn::crt::invalidParameter, 0);
             exe::STL_CheckedVector12_Erase(self, &local, self, value6, self, value_82);
         }
     }
@@ -178,8 +183,12 @@ void STL_List_Remove(Object_49* self, s32* value) {
     const s32 value2 = *value;
     auto* child_0 = child_4->field_0.get();
     for (;;) {
+        if (!addressOf(self) || addressOf(self) != addressOf(self)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0 == child_4) return;
+        if (!addressOf(self)) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (addressOf(child_0) == at<u32>(u32(addressOf(self)), 4)) call(::game::exe::fn::crt::invalidParameter, 0);
         if (child_0->field_8 == value2) {
+            if (child_0 == self->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
             auto* child_02 = child_0->field_0.get();
             if (child_0 != self->field_4.get()) {
                 (*child_0->field_4.get()).address = addressOf(child_02);
@@ -190,6 +199,7 @@ void STL_List_Remove(Object_49* self, s32* value) {
             child_0 = child_02;
         }
         else {
+            if (child_0 == self->field_4.get()) call(::game::exe::fn::crt::invalidParameter, 0);
             child_0 = child_0->field_0.get();
         }
     }
@@ -228,11 +238,12 @@ void STL_UnitPartPointerVector_CopyBackward(Object_9* object, Object_9* object2,
 
 // 8792C0
 Object_12* STL_UnitPartPointerVector_EraseRange(Object_11* self, Object_12* object, s32 arg2, s32* to, s32 arg4, s32* to2) {
+    if (!arg2 || arg2 != arg4) call(::game::exe::fn::crt::invalidParameter, 0);
     if (to != to2) {
         auto* child_8 = self->field_8.get();
-        auto* p = to + (s32(addressOf(child_8) - addressOf(to2)) >> 2);
+        auto* p = advance(to, s32((addressOf(child_8) - addressOf(to2)) & ~3u));
         Object_13* object2 = pointer<Object_13>(s32(addressOf(to) - addressOf(to2)));
-        for (; to2 != child_8; ++to2) at<s32>(object2, s32(addressOf(to2))) = *to2;
+        for (; to2 != child_8; to2 = advance(to2, 4)) at<s32>(object2, s32(addressOf(to2))) = *to2;
         self->field_8.address = addressOf(p);
     }
     object->field_4.address = addressOf(to);

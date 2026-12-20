@@ -1,5 +1,6 @@
 // xaia169c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xaia169c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -127,12 +128,16 @@ Object_6* function_A176A0(Object_2* self, Object_6* object, s32 arg2, Object_1* 
         const s32 value2 = s32(addressOf(child_8) - addressOf(child_4));
         const s32 value3 = value2 / 28;
         if (value3 != 0) {
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = s32(addressOf(object2) - addressOf(child_4));
             const s32 value5 = value4 / 28;
             value = value5;
             exe::function_A17390(self, arg2, object2, 1, arg4);
             child_42 = self->field_4.get();
-            p = as<void>(child_42 + value);
+            checked::checkIteratorRange(addressOf(child_42), self->field_8.address);
+            p = as<void>(advance(child_42, s32(u32(value) * 28)));
+            checked::checkIteratorPoint(self, addressOf(p));
             object->field_4.address = addressOf(p);
             object->field_0.address = addressOf(self);
             return object;
@@ -141,7 +146,9 @@ Object_6* function_A176A0(Object_2* self, Object_6* object, s32 arg2, Object_1* 
     value = 0;
     exe::function_A17390(self, arg2, object2, 1, arg4);
     child_42 = self->field_4.get();
-    p = as<void>(child_42 + value);
+    checked::checkIteratorRange(addressOf(child_42), self->field_8.address);
+    p = as<void>(advance(child_42, s32(u32(value) * 28)));
+    checked::checkIteratorPoint(self, addressOf(p));
     object->field_4.address = addressOf(p);
     object->field_0.address = addressOf(self);
     return object;
@@ -155,6 +162,7 @@ u8 AiPlanner_DuelNeedsReplan(AiPlanner* self) {
     if (self->field_28 != 0) {
         auto* child_24 = self->field_24.get();
         auto* child_242 = (*child_24).get();
+        checked::checkIterator(addressOf(child_242) != addressOf(child_24));
         if (!exe::AiGroup_CommandIsEngaged(child_242->aiGroup_8)) {
             value = 1;
             return u8(value);
@@ -174,7 +182,9 @@ Object_9* function_A1E990(Object_9* self) {
 // A1F9C0
 void function_A1F9C0(Object_10* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     if (value_4 != value_8) self->field_8 = exe::function_A025A0(value_8, self->field_8, value_4);
 }
 
@@ -247,7 +257,9 @@ Object_17* function_A214F0(Object_17* self, Object_18* object) {
     self->field_8 = result;
     self->field_C = s32(addressOf(bad_alloc_std)) * 32 + result;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const u32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_A1B8A0(value_42, value_8, self->field_4, self, value, value);
     return self;

@@ -29,6 +29,18 @@ template <class T> void removeItem(Array<Ref<T>>& list, const T* item) {  // the
     if (i >= 0) list[i] = list[--list.count];
 }
 
+// C37D30 and C55DF0 replace even the end slot when the search misses.
+template <class T> Ref<T> replaceWithLast(Array<Ref<T>>& list, const T* item) {
+    Ref<Ref<T>> at = list.items;
+    const u32 end = at.address + static_cast<u32>(list.count) * 4u;
+    while (at.address != end && at.get()->get() != item) at.address += 4;
+    const Ref<T> last = *Ref<Ref<T>>{end - 4}.get();
+    const Ref<T> removed = *at.get();
+    *at.get() = last;
+    --list.count;
+    return removed;
+}
+
 // ---- storage of equal objects: taken in pages of 1000, those in use form a list. T ends with previous and next
 template <class T> struct Pool {
     static constexpr s32 kPage = 1000;

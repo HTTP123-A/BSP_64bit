@@ -1,5 +1,6 @@
 // xscript887d90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript887d90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -124,6 +125,8 @@ void MissionLuaHost_CallNamedThreadSafe(MissionLuaHost* self, Object_6* object, 
             (*insertNode->field_4.get()).address = addressOf(insertNode);
             auto* child_43 = length_error_std->field_4.get();
             auto* child_44 = child_43->field_4.get();
+            checked::checkIterator(addressOf(child_44) != addressOf(child_43));
+            checked::checkIterator(addressOf(child_44) != length_error_std->field_4.address);
             auto* string2 = as<String>(advance(child_44, 8));
             if (object) exe::NativeString_AssignHeader(string2, object);
             auto* string3 = advance(string2, 8);

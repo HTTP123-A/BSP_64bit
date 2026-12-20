@@ -1,5 +1,6 @@
 // xships747ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships747ba0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -31,7 +32,9 @@ void function_747CC0(DynShapeDescVector48* self, Bad_alloc_std* bad_alloc_std) {
     if (value_4 >= addressOf(bad_alloc_std)) return;
     const u32 result = exe::function_7443D0(bad_alloc_std);
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const u32 value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, self->field_8);
     exe::function_745100(value_42, value_8, result, self, bad_alloc_std, 0);
     const u32 value_43 = self->field_4;
     s32 value2{};
@@ -141,6 +144,7 @@ void LandFort_InitSceneAndCreateStaticBody(LandFort* self) {
     auto* modelGroups_3602 = self->modelGroups_360.get();
     auto* object = !modelGroups_3602 ? nullptr : modelGroups_3602->field_160.get();
     auto* child_50 = object->field_50.get();
+    checked::checkIteratorRange(addressOf(child_50), at<u32>(object, 0x54));
     auto* unitGunneryAi_10 = &object->field_4C;
     dynShapeDescVector48.unitGunneryAi_10.address = addressOf(unitGunneryAi_10);
     dynShapeDescVector48.field_14.address = addressOf(child_50);
@@ -149,7 +153,11 @@ void LandFort_InitSceneAndCreateStaticBody(LandFort* self) {
     for (;;) {
         visualClassField160 = exe::Entity_GetVisualClassField160(self);
         auto* child_54 = visualClassField160->field_54.get();
+        checked::checkIteratorRange(at<u32>(visualClassField160, 0x50), addressOf(child_54));
+        checked::checkIteratorOwner(addressOf(unitGunneryAi_10), addressOf(advance(visualClassField160, 0x4C)));
         if (dynShapeDescVector48.field_14.get() == child_54) break;
+        checked::checkIterator(unitGunneryAi_10 != nullptr);
+        checked::checkIterator(dynShapeDescVector48.field_14.address < at<u32>(unitGunneryAi_10, 8));
         const s32 value_0 = dynShapeDescVector48.field_14->field_0;
         dynShapeDescVector48.field_B8 = 4;
         dynShapeDescVector48.field_A8 = 0.0f;
@@ -171,24 +179,39 @@ void LandFort_InitSceneAndCreateStaticBody(LandFort* self) {
         dynShapeDescVector48.field_E4 = 0.0f;
         exe::DynShapeDescVector48_PushBack(&dynShapeDescVector48, &dynShapeDescVector48.field_A8);
         const s32 value_8 = dynShapeDescVector48.field_8;
+        checked::checkIteratorRange(dynShapeDescVector48.field_4, value_8);
+        checked::checkIteratorPoint(&dynShapeDescVector48, u32(value_8) - 72);
+        checked::checkIterator(u32(value_8) - 72 < u32(dynShapeDescVector48.field_8));
         dynShapeDescVector48.field_1C = value_8;
-        Object_20* object2 = pointer<Object_20>(value_8 - 72);
+        Object_20* object2 = pointer<Object_20>(u32(value_8) - 72);
         object2->field_4 = 1.0f;
         const s32 value_82 = dynShapeDescVector48.field_8;
+        checked::checkIteratorRange(dynShapeDescVector48.field_4, value_82);
+        checked::checkIteratorPoint(&dynShapeDescVector48, u32(value_82) - 72);
+        checked::checkIterator(u32(value_82) - 72 < u32(dynShapeDescVector48.field_8));
         dynShapeDescVector48.field_1C = value_82;
-        Object_21* object3 = pointer<Object_21>(value_82 - 72);
+        Object_21* object3 = pointer<Object_21>(u32(value_82) - 72);
         object3->field_14 = value_0 + 12;
         const s32 value_83 = dynShapeDescVector48.field_8;
+        checked::checkIteratorRange(dynShapeDescVector48.field_4, value_83);
+        checked::checkIteratorPoint(&dynShapeDescVector48, u32(value_83) - 72);
+        checked::checkIterator(u32(value_83) - 72 < u32(dynShapeDescVector48.field_8));
         dynShapeDescVector48.field_1C = value_83;
-        Object_22* object4 = pointer<Object_22>(value_83 - 72);
+        Object_22* object4 = pointer<Object_22>(u32(value_83) - 72);
         object4->field_8 = 1;
         const s32 value_84 = dynShapeDescVector48.field_8;
+        checked::checkIteratorRange(dynShapeDescVector48.field_4, value_84);
+        checked::checkIteratorPoint(&dynShapeDescVector48, u32(value_84) - 72);
+        checked::checkIterator(u32(value_84) - 72 < u32(dynShapeDescVector48.field_8));
         dynShapeDescVector48.field_1C = value_84;
-        Object_23* object5 = pointer<Object_23>(value_84 - 72);
+        Object_23* object5 = pointer<Object_23>(u32(value_84) - 72);
         object5->field_C = 13;
         const s32 value_85 = dynShapeDescVector48.field_8;
+        checked::checkIteratorRange(dynShapeDescVector48.field_4, value_85);
+        checked::checkIteratorPoint(&dynShapeDescVector48, u32(value_85) - 72);
+        checked::checkIterator(u32(value_85) - 72 < u32(dynShapeDescVector48.field_8));
         dynShapeDescVector48.field_1C = value_85;
-        const s32 value2 = value_85 - 72;
+        const s32 value2 = u32(value_85) - 72;
         const u32 value_A4 = dynShapeDescVector48.field_A4;
         if (dynShapeDescVector48.field_A0 == value_A4) {
             const u32 value3 = value_A4 * 2 + 2;
@@ -205,6 +228,7 @@ void LandFort_InitSceneAndCreateStaticBody(LandFort* self) {
         auto* p3 = dynShapeDescVector48.field_9C.get() + s32(dynShapeDescVector48.field_A0);
         if (p3) *p3 = value2;
         ++dynShapeDescVector48.field_A0;
+        checked::checkIterator(dynShapeDescVector48.field_14.address < at<u32>(unitGunneryAi_10, 8));
         dynShapeDescVector48.field_14.address = addressOf(advance(dynShapeDescVector48.field_14.get(), 8));
         self = dynShapeDescVector48.landFort_20.get();
         unitGunneryAi_10 = dynShapeDescVector48.unitGunneryAi_10.get();

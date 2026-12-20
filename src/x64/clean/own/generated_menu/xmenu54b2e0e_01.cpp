@@ -1,5 +1,6 @@
 // xmenu54b2e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu54b2e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,10 +16,14 @@ Object_1* TMPL_ByteVector_Insert(s32 value, Object_1* object, Object_2* object2,
     if (child_4) {
         auto* child_8 = pointer<Object_2>(value)->field_8.get();
         if (child_8 != child_4) {
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
+            checked::checkIteratorOwner(addressOf(object2), value);
             value3 = s32(addressOf(object3) - addressOf(child_4));
             exe::TMPL_ByteVector_InsertN(value, object2, object3, 1, object4);
             child_42 = pointer<Object_2>(value)->field_4.get();
+            checked::checkIteratorRange(addressOf(child_42), at<u32>(pointer<Object_2>(value), 8));
             value2 = addressOf(advance(child_42, value3));
+            checked::checkIteratorPoint(pointer<Object_2>(value), value2);
             object->field_4 = value2;
             object->field_0 = value;
             return object;
@@ -27,7 +32,9 @@ Object_1* TMPL_ByteVector_Insert(s32 value, Object_1* object, Object_2* object2,
     value3 = 0;
     exe::TMPL_ByteVector_InsertN(value, object2, object3, 1, object4);
     child_42 = pointer<Object_2>(value)->field_4.get();
+    checked::checkIteratorRange(addressOf(child_42), at<u32>(pointer<Object_2>(value), 8));
     value2 = addressOf(advance(child_42, value3));
+    checked::checkIteratorPoint(pointer<Object_2>(value), value2);
     object->field_4 = value2;
     object->field_0 = value;
     return object;
@@ -92,6 +99,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
             local.field_14.field_8.address = addressOf(&child_8->field_1);
         }
         else {
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
             exe::TMPL_ByteVector_Insert(&local.field_14, &local.field_4C, &local.field_14, child_8, &local2.field_C);
         }
         exe::STL_CheckedNativeStringVector_Append(&local, local2.field_10);
@@ -108,6 +116,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
             local.field_14.field_8.address = addressOf(&child_8->field_1);
         }
         else {
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
             exe::TMPL_ByteVector_Insert(&local.field_14, &local.field_4C, &local.field_14, child_8, &local2.field_18);
         }
         exe::STL_CheckedNativeStringVector_Append(&local, local2.field_1C);
@@ -124,6 +133,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
             local.field_14.field_8.address = addressOf(&child_8->field_1);
         }
         else {
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
             exe::TMPL_ByteVector_Insert(&local.field_14, &local.field_4C, &local.field_14, child_8, &local2.field_24);
         }
         exe::STL_CheckedNativeStringVector_Append(&local, local2.field_28);
@@ -140,6 +150,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
             local.field_14.field_8.address = addressOf(&child_8->field_1);
         }
         else {
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
             exe::TMPL_ByteVector_Insert(&local.field_14, &local.field_4C, &local.field_14, child_8, &local2.field_30);
         }
         exe::STL_CheckedNativeStringVector_Append(&local, local2.field_34);
@@ -194,6 +205,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                 s32 value_0 = local.field_44->field_0;
                 auto* mainMenuCommandBar_102 = local.mainMenuCommandBar_10.get();
                 if (!child_30 || addressOf(mainMenuCommandBar_102) >= u32(local.field_34 - s32(addressOf(child_30)) >> 2)) {
+                    checked::checkIterator(false);
                     child_30 = local.field_30.get();
                 }
                 if (child_30[s32(addressOf(mainMenuCommandBar_102))] == 0) {
@@ -201,6 +213,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                 }
                 else {
                     if (!child_30 || addressOf(mainMenuCommandBar_102) >= u32(local.field_34 - s32(addressOf(child_30)) >> 2)) {
+                        checked::checkIterator(false);
                         child_30 = local.field_30.get();
                     }
                     if (child_30[s32(addressOf(mainMenuCommandBar_102))] == 2) value_0 = 4;
@@ -209,6 +222,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                 callVirtual(guiText, 13 /* SetVisible */, {1});
                 auto* child_47 = local.field_14.field_4.get();
                 if (!child_47 || addressOf(mainMenuCommandBar_102) >= u32(s32(local.field_14.field_8.address - addressOf(child_47)))) {
+                    checked::checkIterator(false);
                     child_47 = local.field_14.field_4.get();
                 }
                 do {
@@ -248,6 +262,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                                 child_82 = local.field_8.get();
                                 if (addressOf(mainMenuCommandBar_10) < u32(s32(addressOf(child_82) - addressOf(child_43)) >> 3)) break;
                             }
+                            checked::checkIterator(false);
                             child_82 = local.field_8.get();
                             child_43 = local.field_4.get();
                         } while (false);
@@ -259,6 +274,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                             child_43 = local.field_4.get();
                         }
                         if (!child_43 || addressOf(mainMenuCommandBar_10) >= u32(s32(addressOf(child_82) - addressOf(child_43)) >> 3)) {
+                            checked::checkIterator(false);
                             child_82 = local.field_8.get();
                             child_43 = local.field_4.get();
                         }
@@ -269,6 +285,7 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                             child_43 = local.field_4.get();
                         }
                         if (!child_43 || addressOf(mainMenuCommandBar_10) >= u32(s32(addressOf(child_82) - addressOf(child_43)) >> 3)) {
+                            checked::checkIterator(false);
                             child_43 = local.field_4.get();
                         }
                         value7 = at<s32>(object2, s32(addressOf(child_43)) + 4);
@@ -283,11 +300,13 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                             callVirtual(pointer<void>(at<s32>(mainMenuCommandBar_48, value_0 * 4 + 132)), 13, {1});
                             child_44 = local.field_4.get();
                             if (!child_44 || local.mainMenuCommandBar_10.address >= u32(s32(local.field_8.address - addressOf(child_44)) >> 3)) {
+                                checked::checkIterator(false);
                                 child_44 = local.field_4.get();
                             }
                             exe::GuiText_SetEllipsizedSource(at<s32>(mainMenuCommandBar_48, value_0 * 4 + 132), mainMenuCommandBar_48, &object2->items_0[s32(addressOf(child_44))], -1.0f, 1);
                             child_46 = local.field_4.get();
                             if (!child_46 || local.mainMenuCommandBar_10.address >= u32(s32(local.field_8.address - addressOf(child_46)) >> 3)) {
+                                checked::checkIterator(false);
                                 child_46 = local.field_4.get();
                             }
                             string4 = as<String>(&object2->items_0[s32(addressOf(child_46))]);
@@ -316,11 +335,13 @@ void MainMenuCommandBar_Rebuild(MainMenuCommandBar* self, s32 arg1, s32 arg2, s3
                         child_45 = local.field_4.get();
                         mainMenuCommandBar_10 = local.mainMenuCommandBar_10.get();
                         if (!child_45 || addressOf(mainMenuCommandBar_10) >= u32(s32(local.field_8.address - addressOf(child_45)) >> 3)) {
+                            checked::checkIterator(false);
                             child_45 = local.field_4.get();
                         }
                         exe::GuiText_SetEllipsizedSource(mainMenuCommandBar_482->commandTexts[value_0], mainMenuCommandBar_10, child_45 + s32(addressOf(mainMenuCommandBar_10)), -1.0f, 1);
                         child_42 = local.field_4.get();
                         if (!child_42 || addressOf(mainMenuCommandBar_10) >= u32(s32(local.field_8.address - addressOf(child_42)) >> 3)) {
+                            checked::checkIterator(false);
                             child_42 = local.field_4.get();
                         }
                         string2 = child_42 + s32(addressOf(mainMenuCommandBar_10));
@@ -528,7 +549,7 @@ void HudHintsScreen_Dismiss(HudHintsScreen* self) {
 
 // 54ED40
 Object_24* function_54ED40(Object_23* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
+    checked::checkIndex<28>(self, arg1);
     return pointer<Object_24>(self->field_4 + arg1 * 28);
 }
 
@@ -544,23 +565,25 @@ Object_29* HudIdleCameraScreen_Exit(HudIdleCameraScreen* self) {
         const s32 value3 = object->field_E19330 - s32(addressOf(child_E1932C));
         const u32 value4 = value3 / 28;
         if (value >= value4) break;
-        auto* child_E1932C2 = object->field_E1932C.get();
+        checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         auto* child_E1932C3 = object->field_E1932C.get();
         if (at<s32>(child_E1932C3, value2) != 0) {
             void* p = !self ? nullptr : &self->field_8;
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             if (exe::Observer_IsPairRegistered(at<s32>(object->field_E1932C, value2), p)) {
                 void* p2 = !self ? nullptr : &self->field_8;
-                auto* child_E1932C4 = object->field_E1932C.get();
+                checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
                 exe::Observer_UnregisterPair(at<s32>(object->field_E1932C, value2), p2);
             }
         }
-        auto* child_E1932C5 = object->field_E1932C.get();
+        checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         auto* child_E1932C6 = object->field_E1932C.get();
         if (at<s32>(child_E1932C6, value2 + 4) != 0) {
             void* p3 = !self ? nullptr : &self->field_8;
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             if (exe::Observer_IsPairRegistered(at<s32>(object->field_E1932C, value2 + 4), p3)) {
                 void* p4 = !self ? nullptr : &self->field_8;
-                auto* child_E1932C7 = object->field_E1932C.get();
+                checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
                 exe::Observer_UnregisterPair(at<s32>(object->field_E1932C, value2 + 4), p4);
             }
         }
@@ -576,23 +599,25 @@ Object_29* HudIdleCameraScreen_Exit(HudIdleCameraScreen* self) {
         Object_29* object2 = pointer<Object_29>(value7 / 28);
         auto* object3 = object2;
         if (value5 >= addressOf(object3)) return object3;
-        auto* child_E193AC2 = object->field_E193AC.get();
+        checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
         auto* child_E193AC3 = object->field_E193AC.get();
         if (at<s32>(child_E193AC3, value6) != 0) {
             void* p5 = !self ? nullptr : &self->field_8;
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
             if (exe::Observer_IsPairRegistered(at<s32>(object->field_E193AC, value6), p5)) {
                 void* p6 = !self ? nullptr : &self->field_8;
-                auto* child_E193AC4 = object->field_E193AC.get();
+                checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
                 exe::Observer_UnregisterPair(at<s32>(object->field_E193AC, value6), p6);
             }
         }
-        auto* child_E193AC5 = object->field_E193AC.get();
+        checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
         auto* child_E193AC6 = object->field_E193AC.get();
         if (at<s32>(child_E193AC6, value6 + 4) != 0) {
             void* p7 = !self ? nullptr : &self->field_8;
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
             if (exe::Observer_IsPairRegistered(at<s32>(object->field_E193AC, value6 + 4), p7)) {
                 void* p8 = !self ? nullptr : &self->field_8;
-                auto* child_E193AC7 = object->field_E193AC.get();
+                checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
                 exe::Observer_UnregisterPair(at<s32>(object->field_E193AC, value6 + 4), p8);
             }
         }
@@ -618,18 +643,20 @@ Object_26* HudIdleCameraScreen_OnObservedReleased(HudIdleCameraScreen* self, s32
         const s32 value3 = object->field_E19330 - s32(addressOf(child_E1932C));
         const u32 value4 = value3 / 28;
         if (value >= value4) break;
-        auto* child_E1932C2 = object->field_E1932C.get();
+        checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         auto* child_E1932C3 = object->field_E1932C.get();
         if (arg1 == at<s32>(child_E1932C3, value2)) {
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             at<s32>(object->field_E1932C, value2) = 0;
-            auto* child_E1932C4 = object->field_E1932C.get();
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             object->field_E1932C->items_18[value2] = 0;
         }
-        auto* child_E1932C5 = object->field_E1932C.get();
+        checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         auto* child_E1932C6 = object->field_E1932C.get();
         if (arg1 == at<s32>(child_E1932C6, value2 + 4)) {
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             at<s32>(object->field_E1932C, value2 + 4) = 0;
-            auto* child_E1932C7 = object->field_E1932C.get();
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             object->field_E1932C->items_18[value2] = 0;
         }
         ++value;
@@ -644,18 +671,20 @@ Object_26* HudIdleCameraScreen_OnObservedReleased(HudIdleCameraScreen* self, s32
         Object_26* object2 = pointer<Object_26>(value7 / 28);
         auto* object3 = object2;
         if (value5 >= addressOf(object3)) return object3;
-        auto* child_E193AC2 = object->field_E193AC.get();
+        checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
         auto* child_E193AC3 = object->field_E193AC.get();
         if (arg1 == at<s32>(child_E193AC3, value6)) {
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
             at<s32>(object->field_E193AC, value6) = 0;
-            auto* child_E193AC4 = object->field_E193AC.get();
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
             object->field_E193AC->items_18[value6] = 0;
         }
-        auto* child_E193AC5 = object->field_E193AC.get();
+        checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
         auto* child_E193AC6 = object->field_E193AC.get();
         if (arg1 == at<s32>(child_E193AC6, value6 + 4)) {
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
             at<s32>(object->field_E193AC, value6 + 4) = 0;
-            auto* child_E193AC7 = object->field_E193AC.get();
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value5);
             object->field_E193AC->items_18[value6] = 0;
         }
         ++value5;
@@ -712,40 +741,48 @@ Object_40* HudIdleCameraScreen_Enter(HudIdleCameraScreen* self) {
         const s32 value3 = object->field_E19330 - s32(addressOf(child_E1932C));
         const u32 value4 = value3 / 28;
         if (value >= value4) break;
-        auto* child_E1932C2 = object->field_E1932C.get();
+        checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         s32 value5 = at<s32>(object->field_E1932C, value2 + 12);
         if (value5 == 0) value5 = game::exe::var::data::data_E1931C;
-        auto* child_E1932C3 = object->field_E1932C.get();
+        checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         auto* object2 = as<Object_39>(advance(object->field_E1932C.get(), value2));
         object2->field_0 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value5);
-        auto* child_E1932C4 = object->field_E1932C.get();
+        checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         auto* child_E1932C5 = object->field_E1932C.get();
         if (at<s32>(child_E1932C5, value2) != 0) {
             void* p = &self->field_8;
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             if (!exe::Observer_IsPairRegistered(at<s32>(object->field_E1932C, value2), p)) {
-                auto* child_E1932C6 = object->field_E1932C.get();
+                checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
                 exe::Observer_RegisterPair(at<s32>(object->field_E1932C, value2), p);
             }
-            auto* child_E1932C7 = object->field_E1932C.get();
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             s32 value6 = at<s32>(object->field_E1932C, value2 + 20);
             if (value6 == 0) value6 = game::exe::var::data::data_E1931C;
-            auto* child_E1932C8 = object->field_E1932C.get();
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             auto* object3 = as<Object_39>(advance(object->field_E1932C.get(), value2));
             object3->field_4 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value6);
-            auto* child_E1932C9 = object->field_E1932C.get();
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
             auto* child_E1932C10 = object->field_E1932C.get();
             if (at<s32>(child_E1932C10, value2 + 4) != 0) {
                 void* p2 = &self->field_8;
+                checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
                 if (!exe::Observer_IsPairRegistered(at<s32>(object->field_E1932C, value2 + 4), p2)) {
-                    auto* child_E1932C11 = object->field_E1932C.get();
+                    checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
                     exe::Observer_RegisterPair(at<s32>(object->field_E1932C, value2 + 4), p2);
                 }
-                auto* child_E1932C12 = object->field_E1932C.get();
+                checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
                 object->field_E1932C->items_18[value2] = 1;
                 ++value;
                 value2 += 28;
                 continue;
             }
+            else {
+                checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
+            }
+        }
+        else {
+            checked::checkIndex<28>(advance(&object->field_E1932C, -4), value);
         }
         object->field_E1932C->items_18[value2] = 0;
         ++value;
@@ -760,34 +797,37 @@ Object_40* HudIdleCameraScreen_Enter(HudIdleCameraScreen* self) {
         Object_40* object4 = pointer<Object_40>(value9 / 28);
         auto* object5 = object4;
         if (value7 >= addressOf(object5)) return object5;
-        auto* child_E193AC2 = object->field_E193AC.get();
+        checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
         s32 value10 = at<s32>(object->field_E193AC, value8 + 12);
         if (value10 == 0) value10 = game::exe::var::data::data_E1931C;
-        auto* child_E193AC3 = object->field_E193AC.get();
+        checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
         auto* object6 = as<Object_41>(advance(object->field_E193AC.get(), value8));
         object6->field_0 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value10);
-        auto* child_E193AC4 = object->field_E193AC.get();
+        checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
         auto* child_E193AC5 = object->field_E193AC.get();
         if (at<s32>(child_E193AC5, value8) == 0) {
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
             object->field_E193AC->items_18[value8] = 0;
             ++value7;
             value8 += 28;
         }
         else {
             void* p3 = &self->field_8;
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
             if (!exe::Observer_IsPairRegistered(at<s32>(object->field_E193AC, value8), p3)) {
-                auto* child_E193AC6 = object->field_E193AC.get();
+                checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
                 exe::Observer_RegisterPair(at<s32>(object->field_E193AC, value8), p3);
             }
-            auto* child_E193AC7 = object->field_E193AC.get();
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
             s32 value11 = at<s32>(object->field_E193AC, value8 + 20);
             if (value11 == 0) value11 = game::exe::var::data::data_E1931C;
-            auto* child_E193AC8 = object->field_E193AC.get();
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
             auto* object7 = as<Object_41>(advance(object->field_E193AC.get(), value8));
             object7->field_4 = exe::EntityRegistry_FindEntityByName(g_E188A8->world, value11);
-            auto* child_E193AC9 = object->field_E193AC.get();
+            checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
             auto* child_E193AC10 = object->field_E193AC.get();
             if (at<s32>(child_E193AC10, value8 + 4) == 0) {
+                checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
                 ++value7;
                 const s32 value12 = value8 + 28;
                 object->field_E193AC->items_18[value8] = 0;
@@ -795,11 +835,12 @@ Object_40* HudIdleCameraScreen_Enter(HudIdleCameraScreen* self) {
             }
             else {
                 void* p4 = &self->field_8;
+                checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
                 if (!exe::Observer_IsPairRegistered(at<s32>(object->field_E193AC, value8 + 4), p4)) {
-                    auto* child_E193AC11 = object->field_E193AC.get();
+                    checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
                     exe::Observer_RegisterPair(at<s32>(object->field_E193AC, value8 + 4), p4);
                 }
-                auto* child_E193AC12 = object->field_E193AC.get();
+                checked::checkIndex<28>(advance(&object->field_E193AC, -4), value7);
                 ++value7;
                 const s32 value13 = value8 + 28;
                 object->field_E193AC->items_18[value8] = 1;

@@ -1,0 +1,23 @@
+{
+    "_": "bsptool pipeline spec: copy to MOD\\pipeline\\inbox\\<pkg>.json (or: bsptool pipeline submit <this file>). README section 'pipeline'.",
+    "package": "MSL_ASM0",
+    "owner": "native-logic",
+    "main": false,
+    "machines": ["laptop", "lggram"],
+    "build": [],
+    "offline": [
+        { "cmd": "py -3 tools/bsptool/bsptool.py verify MSL_ASM0 --offline", "cwd": ".", "timeout_min": 10 }
+    ],
+    "scenario": {
+        "script": "analysis/automation/scenarios/msl_shadow.ps1",
+        "args": ["-Parts", "air", "-Duration", "240", "-IgnoreIdle"],
+        "installs_package": true,
+        "timeout_min": 45
+    },
+    "pass": {
+        "rc": 0,
+        "must": ["MSLSTEP per class"],
+        "must_not": ["DLL mismatch", "MSLERR lines: [1-9]"],
+        "reports": "analysis/bench/*_mslshadow_*/report.md"
+    }
+}

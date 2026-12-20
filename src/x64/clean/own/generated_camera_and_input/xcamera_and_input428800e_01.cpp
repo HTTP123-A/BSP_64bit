@@ -1,5 +1,6 @@
 // xcamera_and_input428800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input428800e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -37,7 +38,9 @@ void Explosion_NotifyBlastSites(Explosion* self, float x1, u32) {
         s32 value4{};
         for (;;) {
             auto* child_42 = object->field_4.get();
+            checked::checkIteratorOwner(local.field_0.address, addressOf(object));
             if (child_0 == child_42) break;
+            checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
             auto* sceneEntity_10 = child_0->sceneEntity_10.get();
             if (x > exe::Aabb_PointDistanceSquared(self, &sceneEntity_10->field_74.field_28, &sceneEntity_10->field_74.field_34)) {
                 auto* object2 = as<Object_21>(advance(sceneEntity_10, 180));
@@ -46,9 +49,12 @@ void Explosion_NotifyBlastSites(Explosion* self, float x1, u32) {
                     child_02 = object2->field_4->field_0.get();
                     for (;;) {
                         child_4 = object2->field_4.get();
+                        checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
                         if (child_02 == child_4) break;
+                        checked::checkIteratorNode(addressOf(object2), addressOf(child_02));
                         sceneEntity_C = child_02->sceneEntity_C.get();
                         result = callVirtual<s32>(sceneEntity_C, 23, {58});
+                        if (u8(result) != 0) checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                         if (u8(result) != 0 && child_02->field_34 != 3) {
                             if (sceneEntity_C->field_C8 == 0) {
                                 entityPose_3C = sceneEntity_C->entityPose_3C.get();
@@ -86,21 +92,33 @@ void Explosion_NotifyBlastSites(Explosion* self, float x1, u32) {
                             x_8 = local.field_8;
                             x_10 = local.field_10;
                             if (x > x_C * x_C + x_8 * x_8 + x_10 * x_10) {
+                                checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                                 child_02->field_34 = 3;
+                                checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                                 child_02->field_38 = 2e+01f;
+                                checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                                 exe::SceneEntity_StopBlastEffect(child_02->sceneEntity_C);
+                                checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                                 child_82 = child_02->field_8.get();
                                 value_4 = child_82->field_5C.field_4;
                                 object4 = &child_82->field_5C;
                                 value3 = value_4 != 0 ? u32(object4->field_8 - value_4 >> 3) : 0u;
+                                checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                                 value4 = exe::RandomThreads_NextU32(0) % value3;
                                 child_8 = child_02->field_8.get();
                                 object3 = &child_8->field_5C;
-                                value2 = object3->field_4 + value4 * 8;
+                                checked::checkIndexShift<3>(object3, value4);
+                                value2 = s32(u32(object3->field_4) + u32(value4) * 8);
+                                checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                                 exe::Soldier_StartAnimation(child_02->sceneEntity_C, value2, 0, 0);
-                                if (child_02->field_8->field_39 == 0) exe::SceneEntity_ForwardBlastNotify(sceneEntity_10, child_02->field_8->field_1C);
+                                checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
+                                if (child_02->field_8->field_39 == 0) {
+                                    checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
+                                    exe::SceneEntity_ForwardBlastNotify(sceneEntity_10, child_02->field_8->field_1C);
+                                }
                             }
                         }
+                        checked::checkIterator(addressOf(child_02) != at<u32>(object2, 4));
                         child_02 = child_02->field_0.get();
                     }
                     object2 = advance(object2, 12);

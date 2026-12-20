@@ -1,5 +1,6 @@
 // xplanes7681f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xplanes7681f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -39,8 +40,14 @@ s32* function_77C6B0(Object_4* self, s32 arg1) {
     auto* object = &self->field_2A4;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return nullptr;
-        if (child_0->field_8 == arg1) return &child_0->field_8;
+        checked::checkIterator(addressOf(child_0) != object->field_4.address);
+        if (child_0->field_8 == arg1) {
+            checked::checkIterator(addressOf(child_0) != object->field_4.address);
+            return &child_0->field_8;
+        }
+        checked::checkIterator(addressOf(child_0) != object->field_4.address);
         child_0 = child_0->field_0.get();
     }
 }
@@ -333,7 +340,8 @@ void Plane_SendSyncAckBatch() {
     exe::Session_SendMessageToSecondaryFirstPeer(&g_E188A8->field_1EF0, &sessionMessage);
     const u32 global_F8728C = g_F8728C;
     u32 global_F872882 = g_F87288;
-    if (global_F872882 > global_F8728C) global_F872882 = g_F87288;
+    checked::checkIteratorRange(global_F872882, global_F8728C);
+    checked::checkIteratorRange(global_F872882, g_F8728C);
     u32 local[2]{};
     exe::function_489370(game::exe::var::data::data_F87284, local, game::exe::var::data::data_F87284, global_F872882, game::exe::var::data::data_F87284, global_F8728C);
 }

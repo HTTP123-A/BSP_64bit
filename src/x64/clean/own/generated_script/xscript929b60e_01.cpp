@@ -1,5 +1,6 @@
 // xscript929b60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript929b60e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -26,6 +27,7 @@ void function_93A390(Object_3* self) {
     for (;;) {
         auto* child_18 = self->field_18.get();
         if (!child_18 || value >= u32(self->field_1C - s32(addressOf(child_18)) >> 4)) return;
+        checked::checkIndexShift<4>(advance(self, 20), value);
         at<float>(self->field_18, value2 + 12) = 0.0f;
         ++value;
         value2 += 16;

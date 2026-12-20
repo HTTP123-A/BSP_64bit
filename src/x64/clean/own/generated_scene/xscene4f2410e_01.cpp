@@ -1,5 +1,6 @@
 // xscene4f2410e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4f2410e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -98,49 +99,62 @@ float Geometry_NormalizedSignedAngle2D(float x1, float x2, s32 arg3, s32 arg4, s
 // to polish: 18 places without a name
 bool PolygonPartition_CanExtendPrevious(PolygonPartition* self) {
     const s32 value_40 = self->field_40;
-    const s32 value = self->field_C.field_4.get()[value_40];
+    ::game::checked::checkIndex<4>(&self->field_C, value_40);
+    const s32 value = *advance(self->field_C.field_4.get(), s32(u32(value_40) * 4u));
     auto* child_8 = self->field_8.get();
+    ::game::checked::checkIndexShift<3>(child_8, value);
     auto* child_4 = child_8->field_4.get();
     Object_8 local{};
     local.field_0 = at<float>(child_4, value * 8);
     local.field_4 = at<float>(child_4, value * 8 + 4);
     auto* child_82 = self->field_8.get();
     const s32 value_402 = self->field_40;
+    ::game::checked::checkIndexShift<3>(child_82, value_402);
     auto* child_42 = child_82->field_4.get();
     const s32 value2 = at<s32>(child_42, value_402 * 8);
     const s32 value3 = at<s32>(child_42, value_402 * 8 + 4);
     const s32 value_403 = self->field_40;
-    const s32 value4 = self->field_1C.field_4.get()[value_403];
+    ::game::checked::checkIndex<4>(&self->field_1C, value_403);
+    const s32 value4 = *advance(self->field_1C.field_4.get(), s32(u32(value_403) * 4u));
     auto* child_83 = self->field_8.get();
+    ::game::checked::checkIndexShift<3>(child_83, value4);
     auto* child_43 = child_83->field_4.get();
     const s32 value5 = at<s32>(child_43, value4 * 8 + 4);
     const float normalizedSignedAngle2D = exe::Geometry_NormalizedSignedAngle2D(at<s32>(child_43, value4 * 8), value5, value2, value3, local.field_0, local.field_4);
     if (!(-self->field_64 > normalizedSignedAngle2D)) {
         const s32 value_404 = self->field_40;
-        const s32 value6 = self->field_1C.field_4.get()[value_404];
+        ::game::checked::checkIndex<4>(&self->field_1C, value_404);
+        const s32 value6 = *advance(self->field_1C.field_4.get(), s32(u32(value_404) * 4u));
         auto* child_84 = self->field_8.get();
+        ::game::checked::checkIndexShift<3>(child_84, value6);
         auto* child_44 = child_84->field_4.get();
         local.field_0 = at<float>(child_44, value6 * 8);
         local.field_4 = at<float>(child_44, value6 * 8 + 4);
         auto* child_85 = self->field_8.get();
         const s32 value_3C = self->field_3C;
+        ::game::checked::checkIndexShift<3>(child_85, value_3C);
         auto* child_45 = child_85->field_4.get();
         const s32 value7 = at<s32>(child_45, value_3C * 8);
         const s32 value8 = at<s32>(child_45, value_3C * 8 + 4);
         const s32 value_3C2 = self->field_3C;
-        const s32 value9 = self->field_1C.field_4.get()[value_3C2];
+        ::game::checked::checkIndex<4>(&self->field_1C, value_3C2);
+        const s32 value9 = *advance(self->field_1C.field_4.get(), s32(u32(value_3C2) * 4u));
         auto* child_86 = self->field_8.get();
+        ::game::checked::checkIndexShift<3>(child_86, value9);
         auto* child_46 = child_86->field_4.get();
         const s32 value10 = at<s32>(child_46, value9 * 8 + 4);
         const float normalizedSignedAngle2D2 = exe::Geometry_NormalizedSignedAngle2D(at<s32>(child_46, value9 * 8), value10, value7, value8, local.field_0, local.field_4);
         if (!(-self->field_64 > normalizedSignedAngle2D2)) {
             const s32 value_405 = self->field_40;
+            ::game::checked::checkIndex<4>(&self->field_1C, value_405);
             auto* child_47 = self->field_1C.field_4.get();
-            auto* p = child_47 + value_405;
+            auto* p = advance(child_47, s32(u32(value_405) * 4u));
             const s32 value_406 = self->field_40;
-            auto* p2 = self->field_1C.field_4.get() + value_406;
+            ::game::checked::checkIndex<4>(&self->field_1C, value_406);
+            auto* p2 = advance(self->field_1C.field_4.get(), s32(u32(value_406) * 4u));
             const s32 value_3C3 = self->field_3C;
-            const s32 value11 = self->field_C.field_4.get()[value_3C3];
+            ::game::checked::checkIndex<4>(&self->field_C, value_3C3);
+            const s32 value11 = *advance(self->field_C.field_4.get(), s32(u32(value_3C3) * 4u));
             return exe::PolygonPartition_ActiveChainOutsideTriangle(self, value11, *p2, *p, self->field_40, self->field_3C) != 0;
         }
     }
@@ -183,11 +197,13 @@ u8 PolygonPartition_StartPiece(PolygonPartition* self) {
     if (!selectAdmissibleSeed) return selectAdmissibleSeed;
     const s32 value_4 = self->field_4;
     auto* p = &self->field_4;
+    ::game::checked::checkIndex<4>(&self->field_1C, value_4);
     const s32 p2 = *p;
     auto* p3 = &self->field_40;
-    *p3 = self->field_1C.field_4.get()[value_4];
+    *p3 = *advance(self->field_1C.field_4.get(), s32(u32(value_4) * 4u));
     auto* p4 = &self->field_3C;
-    *p4 = self->field_C.field_4.get()[p2];
+    ::game::checked::checkIndex<4>(&self->field_C, p2);
+    *p4 = *advance(self->field_C.field_4.get(), s32(u32(p2) * 4u));
     void* p5 = &self->field_2C;
     exe::function_442190(p5, p3);
     exe::function_442190(p5, p);
@@ -209,20 +225,19 @@ void PolygonPartition_InitializeLinks(PolygonPartition* self) {
         s32 value2 = 0;
         for (;;) {
             const s32 value3 = value2 + 1;
-            object->field_4.get()[value2] = value3 - 2;
-            object2->field_4.get()[value2] = value3;
+            ::game::checked::checkIndex<4>(object, value2);
+            *advance(object->field_4.get(), s32(u32(value2) * 4u)) = value3 - 2;
+            ::game::checked::checkIndex<4>(object2, value2);
+            *advance(object2->field_4.get(), s32(u32(value2) * 4u)) = value3;
             if (value3 >= self->field_0) break;
             value2 = value3;
         }
     }
+    ::game::checked::checkIndex<4>(object, 0);
     *object->field_4.get() = self->field_0 - 1;
-    auto* child_42 = object2->field_4.get();
     const u32 value4 = self->field_0 - 1;
-    if (child_42 && value4 < u32(object2->field_8 - s32(addressOf(child_42)) >> 2)) {
-        child_42[s32(value4)] = 0;
-        return;
-    }
-    object2->field_4.get()[s32(value4)] = 0;
+    ::game::checked::checkIndex<4>(object2, value4);
+    *advance(object2->field_4.get(), s32(u32(s32(value4)) * 4u)) = 0;
 }
 
 // 4F6900

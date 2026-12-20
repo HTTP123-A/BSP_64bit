@@ -1,5 +1,6 @@
 // xshared8f7d00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared8f7d00e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -380,6 +381,7 @@ void* function_90E740(Object_12* self, s32* key) {
         self = result->field_0.get();
         child_4 = result->field_4.get();
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -430,6 +432,7 @@ void* function_911890(Object_16* self, s32* key) {
         local3.field_4.address = 0;
         local3.field_8 = 0;
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -480,6 +483,7 @@ void* function_915610(Object_21* self, s32* key) {
         local3.field_4.address = 0;
         local3.field_8 = 0;
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 

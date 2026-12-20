@@ -1,5 +1,6 @@
 // xscript9653b0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript9653b0_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -104,7 +105,9 @@ at9687EE:
 
 // 9688C0
 s32 LeakSubscription_Matches(LeakSubscription* self, Object_5* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->duration.get()), &self->duration, {object->field_4->field_4})) return 1;
     }
     return 0;
@@ -112,7 +115,9 @@ s32 LeakSubscription_Matches(LeakSubscription* self, Object_5* object) {
 
 // 9689C0
 s32 RepairSubscription_Matches(RepairSubscription* self, Object_8* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->repairSetting.get()), &self->repairSetting, {object->field_4->field_4})) return 1;
     }
     return 0;
@@ -120,8 +125,11 @@ s32 RepairSubscription_Matches(RepairSubscription* self, Object_8* object) {
 
 // 968A40
 s32 ZoneSubscription_Matches(ZoneSubscription* self, Object_11* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->zoneName.get()), &self->zoneName, {object->field_4->field_4})) {
+            checked::checkIndex<4>(object, 2);
             if (call<bool>(u32(*self->enter.get()), &self->enter, {object->field_4->field_8})) return 1;
         }
     }
@@ -130,9 +138,13 @@ s32 ZoneSubscription_Matches(ZoneSubscription* self, Object_11* object) {
 
 // 968AF0
 s32 EventSubscription_MatchFourParameters(CommandEventSubscription* self, Object_14* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->target.get()), &self->target, {object->field_4->field_4})) {
+            checked::checkIndex<4>(object, 2);
             if (call<bool>(u32(*self->command.get()), &self->command, {object->field_4->field_8})) {
+                checked::checkIndex<4>(object, 3);
                 if (call<bool>(u32(*self->status.get()), &self->status, {object->field_4->field_C})) return 1;
             }
         }
@@ -142,7 +154,9 @@ s32 EventSubscription_MatchFourParameters(CommandEventSubscription* self, Object
 
 // 968BD0
 s32 TargetSubscription_Matches(TargetSubscription* self, Object_17* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->target.get()), &self->target, {object->field_4->field_4})) return 1;
     }
     return 0;
@@ -150,7 +164,9 @@ s32 TargetSubscription_Matches(TargetSubscription* self, Object_17* object) {
 
 // 968C50
 s32 AmmoTypeSubscription_Matches(AmmoTypeSubscription* self, Object_20* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->ammoType.get()), &self->ammoType, {object->field_4->field_4})) return 1;
     }
     return 0;
@@ -158,8 +174,11 @@ s32 AmmoTypeSubscription_Matches(AmmoTypeSubscription* self, Object_20* object) 
 
 // 968CD0
 s32 StockSubscription_Matches(StockSubscription* self, Object_23* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->entity.get()), &self->entity, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->vehicleClass.get()), &self->vehicleClass, {object->field_4->field_4})) {
+            checked::checkIndex<4>(object, 2);
             if (call<bool>(u32(*self->stock.get()), &self->stock, {object->field_4->field_8})) return 1;
         }
     }
@@ -168,7 +187,9 @@ s32 StockSubscription_Matches(StockSubscription* self, Object_23* object) {
 
 // 968D80
 s32 GuiSubscription_Matches(GuiSubscription* self, Object_26* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->guiName.get()), &self->guiName, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->enter.get()), &self->enter, {object->field_4->field_4})) return 1;
     }
     return 0;
@@ -176,7 +197,9 @@ s32 GuiSubscription_Matches(GuiSubscription* self, Object_26* object) {
 
 // 968E80
 s32 PlayerSubscription_Matches(PlayerSubscription* self, Object_29* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->playerIndex.get()), &self->playerIndex, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->event.get()), &self->event, {object->field_4->field_4})) return 1;
     }
     return 0;
@@ -184,13 +207,17 @@ s32 PlayerSubscription_Matches(PlayerSubscription* self, Object_29* object) {
 
 // 968F00
 s32 function_968F00(MusicOverSubscription* self, Object_32* object) {
+    checked::checkIndex<4>(object, 0);
     return call<s32>(u32(*self->conditions.get()), &self->conditions, {*object->field_4.get()});
 }
 
 // 968F40
 s32 ChatSubscription_Matches(ChatSubscription* self, Object_34* object) {
+    checked::checkIndex<4>(object, 0);
     if (call<bool>(u32(*self->playerIndex.get()), &self->playerIndex, {object->field_4->field_0})) {
+        checked::checkIndex<4>(object, 1);
         if (call<bool>(u32(*self->message.get()), &self->message, {object->field_4->field_4})) {
+            checked::checkIndex<4>(object, 2);
             if (call<bool>(u32(*self->messageType.get()), &self->messageType, {object->field_4->field_8})) return 1;
         }
     }
@@ -199,6 +226,7 @@ s32 ChatSubscription_Matches(ChatSubscription* self, Object_34* object) {
 
 // 969070
 s32 ShipLandedSubscription_Matches(ShipLandedSubscription* self, Object_37* object) {
+    checked::checkIndex<4>(object, 0);
     return call<s32>(u32(*self->entity.get()), &self->entity, {*object->field_4.get()});
 }
 

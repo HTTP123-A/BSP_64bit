@@ -1,5 +1,6 @@
 // xscene7030d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7030d0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -15,12 +16,18 @@ void* MessageRefMap_FindKeyByValue(MessageRefMap* self, void* to) {
     local.field_0.address = addressOf(object);
     for (;;) {
         auto* child_4 = object->field_4.get();
+        ::game::checked::checkIteratorOwner(local.field_0.address, addressOf(object));
         if (child_0 == child_4) {
             auto* child_42 = object->field_4.get();
             auto* child_02 = child_42->field_0.get();
+            ::game::checked::checkIterator(child_02 != child_42);
             return &child_02->field_C;
         }
-        if (&child_0->field_14 == to) return &child_0->field_C;
+        ::game::checked::checkIteratorNode(local.field_0.address, addressOf(child_0));
+        if (&child_0->field_14 == to) {
+            ::game::checked::checkIterator(addressOf(child_0) != at<u32>(local.field_0.address, 4));
+            return &child_0->field_C;
+        }
         exe::function_701FC0(&local);
         child_0 = local.field_4.get();
     }

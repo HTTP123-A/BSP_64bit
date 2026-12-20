@@ -1,5 +1,6 @@
 // xmenu68f030f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu68f030f_calls.h"
 
 namespace game::xmenu68f030f {
@@ -190,8 +191,10 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
             if (p41) std::memcpy(p41, string16, u32(value3 + 1));
             do {
                 object29 = pointer<Object_2>(at<s32>(&string, 44));
+                checked::checkIterator(object29 != nullptr);
                 result = exe::function_5FD0C0(object29, advance(&string, 56));
                 at<s32>(&string, 412) = addressOf(result);
+                checked::checkIterator(object29 != nullptr);
                 child_4 = object29->field_4.get();
                 at<s32>(&string, 408) = addressOf(object29);
                 if (result != child_4) {
@@ -216,6 +219,7 @@ void AwardTracker_LoadHintDefinitions(AwardTracker* self, s32 arg1, s32 arg2, s3
             } while (false);
             char* p42 = pointer<char>(at<s32>(returnBlock6, 0));
             at<s32>(&string, 88) = part<s32>(returnBlock6->items_1, 3);
+            checked::checkIteratorOwner(addressOf(p42), addressOf(object29));
             if (p41) {
                 auto* singleton15 = exe::SizedStoragePool_GetSingleton(p42);
                 returnBlock6 = exe::SizedStoragePool_ReturnBlock(singleton15, singleton15, p41, value3 + 1, 1);

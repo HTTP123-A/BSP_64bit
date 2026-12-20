@@ -1,5 +1,6 @@
 // xsharedb0d1e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsharedb0d1e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -144,9 +145,14 @@ s32 function_B78670(s32 value, s32 arg1) {
     Object_16* object = pointer<Object_16>(value + 8);
     Object_15 local{};
     exe::STL_AnimationNameTree_Find(object, &local, arg1);
+    const u32 owner = at<u32>(&local, 0);
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorOwner(owner, addressOf(object));
     auto* child_42 = local.field_4.get();
-    if (child_42 != child_4) return child_42->field_14;
+    if (child_42 != child_4) {
+        checked::checkIteratorNode(owner, addressOf(child_42));
+        return child_42->field_14;
+    }
     return -1;
 }
 

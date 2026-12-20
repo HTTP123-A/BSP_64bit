@@ -16,3 +16,21 @@ SpriteKind	vtable::SpriteBase	0x8C	4	B08830	largestSize (verified): exe writes +
 TracerKind	vtable::EffectsTracer	0x80	24	B0A0B0	own fields before pictureList (verified +84): exe writes only +98,+9C,+A0 (+10)
 TracerKind	vtable::EffectsTracer	0xA4	68	B0A0B0	own fields +A4..+E7 (derived): the readers write the curves after
 ObjectKind	vtable::EffectsObject	0x88	4	AF89E0	sizeAtStart (derived): exe writes +80,+84,+8C,+90,+94
+# misc1219 19.12 (INIT-Z01/Z02): rows below were judged with ORA_MOVED=<this file> on o4fs40 (g_misc_t1): equal with the words ignored, so the diff of the row is ONLY these words (first-diff chain: each word 'before == exe, C++ 0').
+# Functions are by exe address; class_table '-' = by function list. known.tsv has one ON PURPOSE line per row (test_rules pins both).
+Planner	-	0x20	4	A1EE50 A1F0F0 A1F220 A1F390 A1F630 A1F760 A1F890	ai/planners.cpp constructPlanner: `*planner = {}` zeroes the whole object; the exe stores +4..+18, +24, +28 (the node at +20 is built by A168A0) and never +20
+Texture	-	0x18	4	B33FC0 B34020 B340A0 B34120 B34230 B34280 B342D0	scene/texture_objects.cpp begin(): levels / format = 0; the exe constructors store +4,+8,+C,+10,+14,+1C,+20 only
+Texture	-	0x14	4	B34120 B34230 B34280 B342D0	the named constructors: the same begin() zero of the second word
+TextureAnimation	-	0xC	4	C30470	scene/texture_animation.cpp construct: the zeroed word; the exe stores +0,+8,+10,+14,+18,+1C
+Section	-	0x3C	4	B85EF0 B860E0	scene/mesh.cpp beginSection `*self = {}` (0x60 bytes): the stream slots +3C..+48 stay as the pool left them in the exe
+Section	-	0x44	4	B85EF0 B860E0	the same
+Section	-	0x48	4	B85EF0 B860E0	the same
+Section	-	0x54	4	B860E0	the same (unknown54)
+Section	-	0x58	4	B85EF0	the exe copies the byte isVisible only (+58), the C++ zeroes the 3 bytes behind it
+OceanBeams	-	0x1C	4	BA3A60	ocean/under_water.cpp constructBeams memset(0, sizeof Beams = 0xFC): the exe constructor stores +10,+14,+20,+24,+28,+34,+38,+E4,+E8 (and the callees' settings), the rest stays
+OceanBeams	-	0x2C	8	BA3A60	the same
+OceanBeams	-	0x3C	0xA8	BA3A60	the same
+OceanBeams	-	0xEC	0x10	BA3A60	the same
+OceanDust	-	0x30	0xEC	BA43B0	ocean/under_water.cpp constructDust memset(0, sizeof Dust = 0x11C): the exe constructor stores +C,+10,+14,+18,+1C,+28,+2C only
+# misc1219b 19.12: appendLevel (B73270) with the start state of judge/starts/setup_00B73270.cpp (count 0..3): shared/mesh_levels.h MeshLevels::set zeroes longList (the 3 unused bytes +81..+83 of the mesh), the exe leaves them
+MeshLevels	-	0x80	4	B73270	mesh_levels.h set(): longList[3] = number (0 when no more than 4 levels); the exe appendLevel stores the level (+10 + 16 * count) and the count only. For count >= 4 the C++ keeps any number of levels ON PURPOSE (the start state does not make those cases)

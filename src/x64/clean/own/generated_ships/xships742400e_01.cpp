@@ -1,5 +1,6 @@
 // xships742400e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships742400e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -11,17 +12,18 @@ namespace {
 void LandConvoy_PlaceMembers(LandConvoy* self) {
     const s32 value_354 = self->field_354;
     auto* new_ = exe::operator_new((highProductUnsigned(u32(value_354), 4u) != 0u ? -1 : 0) | value_354 * 4);
-    for (s32 i = 0; i < self->field_354; ++i) new_[i].address = 0;
+    for (s32 i = 0; i < self->field_354; ++i) advance(new_, s32(u32(i) << 2))->address = 0;
     struct { Matrix part; u8 rest[60]; } matrix_{};
     Matrix& matrix = matrix_.part;
     for (s32 j = 0; j < self->field_358 * self->field_354; ++j) {
-        auto* entity = self->field_398.get()[j].get();
+        checked::checkIndex<4>(advance(self, 0x394), j);
+        auto* entity = advance(self->field_398.get(), s32(u32(j) << 2))->get();
         if (entity) {
             const s32 value_358 = self->field_358;
             const s32 value = j / value_358;
             const s32 value2 = j % value_358;
             s32 orthonormalizeBasisRows{};
-            if (!new_[value]) {
+            if (!*advance(new_, s32(u32(value) << 2))) {
                 auto* allocate2 = as<Matrix>(allocate(64u));
                 if (!allocate2) {
                     allocate2 = nullptr;
@@ -44,7 +46,7 @@ void LandConvoy_PlaceMembers(LandConvoy* self) {
                     allocate2->field_38 = 0.0f;
                     allocate2->one = 1.0f;
                 }
-                new_[value].address = addressOf(allocate2);
+                advance(new_, s32(u32(value) << 2))->address = addressOf(allocate2);
                 if (self->field_3A9 == 0) {
                     matrix.field_44 = 1.0f;
                 }
@@ -77,7 +79,7 @@ void LandConvoy_PlaceMembers(LandConvoy* self) {
             }
             const s32 value_3C8 = self->field_3C8;
             const float x2 = float(self->field_358) - 1.0f;
-            std::memcpy(&matrix, new_[value].get(), 64u);
+            std::memcpy(&matrix, advance(new_, s32(u32(value) << 2))->get(), 64u);
             const float x3 = (float(value2) - x2 * 0.5f) * self->field_360;
             const float x4 = matrix.row * x3;
             if (value_3C8 == 0) {
@@ -154,10 +156,10 @@ void LandConvoy_PlaceMembers(LandConvoy* self) {
         }
     }
     for (s32 k = 0; k < self->field_354; ++k) {
-        auto* new_2 = new_[k].get();
+        auto* new_2 = advance(new_, s32(u32(k) << 2))->get();
         if (new_2) {
             exe::free(new_2);
-            new_[k].address = 0;
+            advance(new_, s32(u32(k) << 2))->address = 0;
         }
     }
     exe::free_BF6989(new_);

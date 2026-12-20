@@ -1,5 +1,6 @@
 // xai533830e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xai533830e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -145,6 +146,7 @@ InGameInterface* HudFormationScreen_ReadNavigationActions(HudFormationScreen* se
     auto* inGameInterface2 = g_F8BBF4.get();
     const s32 value_94 = inGameInterface2->field_94;
     if (value_94 == 0 || inGameInterface2->field_98 - value_94 >> 2 == 0) return inGameInterface2;
+    checked::checkIndex<4>(advance(inGameInterface2, 0x90), 0);
     InGameInterface* inGameInterface3 = pointer<InGameInterface>(inGameInterface2->field_98 - value_94 >> 2);
     return inGameInterface3;
 }

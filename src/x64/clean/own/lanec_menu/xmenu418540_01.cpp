@@ -1,5 +1,6 @@
 // xmenu418540_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu418540_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -41,6 +42,7 @@ s32 STL_ByteRange_CopyBackwardMemmove(s32 arg1, s32 arg2, s32 arg3) {
 
 // 41D7D0
 Object_42* STL_inst_41D7D0(Object_41* self, Object_42* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 value = self->field_8 - arg5;
         const s32 value2 = value + arg3;
@@ -131,14 +133,18 @@ void STL_ByteVector_ResizeFill(Object_46* self, u32 arg1, s32 arg2) {
     if (value < arg1) {
         const s32 value2 = value_4 != 0 ? self->field_8 - value_4 : 0;
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::STL_inst(self, self, value_8, s32(arg1) - value2, &local2);
         return;
     }
     if (value_4 != 0) {
         const s32 value_82 = self->field_8;
         if (arg1 < u32(value_82 - value_4)) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
+            checked::checkIteratorRange(value_42, self->field_8);
             const s32 value3 = s32(arg1) + value_42;
+            checked::checkIteratorPoint(self, value3);
             Object_47 local{};
             local.field_4 = value_42;
             exe::STL_inst_41D7D0(self, &local, self, value3, self, value_82);
@@ -403,7 +409,9 @@ void STL_CopyDwords(s32* to, s32* to2, s32 arg3) {
 // 697890
 void STL_Vector_Clear(Object_50* self) {
     const s32 value_8 = self->field_8;
+    checked::checkIteratorRange(self->field_4, value_8);
     const s32 value_4 = self->field_4;
+    checked::checkIteratorRange(value_4, self->field_8);
     u32 local[2]{};
     exe::STL_Vector_EraseRange(self, local, self, value_4, self, value_8);
 }
@@ -696,6 +704,7 @@ Object_11* ResourceFactoryTree_Find(ResourceFactoryTree* self, Object_11* object
     const s32 lowerBound = exe::ResourceFactoryTree_LowerBound(self, arg2);
     Object_12 local{};
     local.field_4 = lowerBound;
+    checked::checkIterator(self != nullptr);
     const s32 value_4 = self->field_4;
     local.resourceFactoryTree_0.address = addressOf(self);
     Object_12 local2{};

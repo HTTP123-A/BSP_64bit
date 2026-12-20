@@ -1,5 +1,6 @@
 // xmission910f10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmission910f10e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -46,6 +47,7 @@ void* function_910F10(Object_1* self, u16* key) {
         local2.field_8 = 0;
         local2.field_C = 0;
     }
+    checked::checkIteratorNode(addressOf(self), addressOf(child_4));
     return &child_4->field_10;
 }
 
@@ -159,11 +161,19 @@ void SpawnManager_RemoveRequest(SpawnManager* self, s32 arg1) {
     auto* child_0 = self->field_4->field_0.get();
     for (;;) {
         auto* child_4 = self->field_4.get();
+        checked::checkIteratorOwner(addressOf(self), addressOf(self));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(self), addressOf(child_0));
         if (child_0->field_8->field_7C == arg1) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(self, 4));
         child_0 = child_0->field_0.get();
     }
-    if (child_0 != self->field_4.get() || child_0 != self->field_4.get()) {
+    bool erase = child_0 != self->field_4.get();
+    if (!erase) {
+        checked::checkIterator(false);
+        erase = child_0 != self->field_4.get();
+    }
+    if (erase) {
         (*child_0->field_4.get()).address = child_0->field_0.address;
         child_0->field_0->field_4.address = child_0->field_4.address;
         exe::free(child_0);

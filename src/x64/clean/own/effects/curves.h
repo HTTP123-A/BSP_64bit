@@ -34,6 +34,7 @@ static_assert(sizeof(Curve) == 12);
 
 Curve* newCurve();
 void endCurve(Ref<Curve>& curve);                                         // and forget it; null is allowed
+void giveBackCurve(const Ref<Curve>& curve);                              // DIFFS1219: the same, but the field keeps its word (AFFDF0 + B00090 with no store after: B00FB0, B088B0 ...)
 float randomFactor(const Curve* curve);                                   // 1 ... 1 + spread
 
 // the points of a curve while its line is read

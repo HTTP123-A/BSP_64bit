@@ -1,5 +1,6 @@
 // xcamera_and_input6971c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input6971c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -75,23 +76,34 @@ Object_7* InputConfiguration_DecodeDescriptor(InputConfiguration* self, Object_7
         auto* child_4 = self->field_4D0.field_4.get();
         auto* object2 = &self->field_4D0;
         bool leave = false;
+        checked::checkIteratorRange(addressOf(child_4), at<u32>(object2, 8));
         for (;;) {
             auto* child_8 = object2->field_8.get();
+            checked::checkIteratorRange(at<u32>(object2, 4), addressOf(child_8));
+            checked::checkIterator(addressOf(object2) == addressOf(object2));
             if (child_4 == child_8) {
                 leave = true;
                 break;
             }
+            checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
+            checked::checkIndex<4>(child_4, 0);
             auto* child_42 = child_4->field_4.get();
             if (integer2 == child_42->field_0) break;
+            checked::checkIndex<4>(child_4, 1);
             auto* child_43 = child_4->field_4.get();
             if (integer2 == child_43->field_4) {
+                checked::checkIndex<4>(child_4, 0);
                 integer2 = child_4->field_4->field_0;
                 leave = true;
                 break;
             }
+            checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
             child_4 = advance(child_4, 16);
         }
-        if (!leave) integer2 = child_4->field_4->field_4;
+        if (!leave) {
+            checked::checkIndex<4>(child_4, 1);
+            integer2 = child_4->field_4->field_4;
+        }
     }
     object->field_C = integer2;
     object->field_4 = integer3;
@@ -169,6 +181,8 @@ s32 function_69D580(s32 arg1, s32 arg2, s32 arg3) {
 
 // 69DD80
 bool function_69DD80(Object_12* object, Object_12* object2, s32 arg3, s32 arg4) {
+    checked::checkIterator(arg3 != 0);
+    checked::checkIteratorPoint(pointer<u8>(arg3), u32(arg4) + ((addressOf(object2) - addressOf(object)) & 0xFFFFFFFCu));
     if (object != object2) {
         const s32 value = arg4 - s32(addressOf(object));
         while (object->field_0 == at<s32>(object, value)) {
@@ -202,6 +216,7 @@ void InputBinding_GetDisplayName(String* string, Object_14* object) {
 
 // 69E750
 Object_17* function_69E750(Object_16* self, Object_17* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) self->field_8 = exe::function_69D580(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0 = arg2;

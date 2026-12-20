@@ -1,5 +1,6 @@
 // xeffects904470e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects904470e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -16,15 +17,24 @@ void Explosion_GatherHitRecords(Object_1* object, Vec3* to, float x3, s32 arg4, 
     }
     exe::SpatialIndex_QuerySphere(exe::SpatialIndex_GetSingleton(0), to, x3, result, object);
     auto* hitRecord_4 = object->hitRecord_4.get();
+    checked::checkIteratorRange(addressOf(hitRecord_4), object->hitRecord_8.address);
     for (;;) {
         auto* hitRecord_8 = object->hitRecord_8.get();
+        checked::checkIteratorRange(object->hitRecord_4.address, addressOf(hitRecord_8));
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (hitRecord_4 == hitRecord_8) return;
+        checked::checkIterator(addressOf(object) != 0);
+        checked::checkIterator(addressOf(hitRecord_4) < object->hitRecord_8.address);
         exe::HitRecord_SetShot(hitRecord_4, arg5);
+        checked::checkIterator(addressOf(hitRecord_4) < object->hitRecord_8.address);
         hitRecord_4->materialKind = to->x;
         hitRecord_4->partIndex = to->y;
         hitRecord_4->partHits = to->z;
+        checked::checkIterator(addressOf(hitRecord_4) < object->hitRecord_8.address);
         hitRecord_4->partHitCount = x3;
+        checked::checkIterator(addressOf(hitRecord_4) < object->hitRecord_8.address);
         hitRecord_4->field_2C = u8(arg4);
+        checked::checkIterator(addressOf(hitRecord_4) < object->hitRecord_8.address);
         hitRecord_4 = advance(hitRecord_4, 84);
     }
 }
@@ -277,7 +287,9 @@ Object_19* function_930DD0(Object_19* self, Object_24* object) {
     self->field_8 = result;
     self->field_C = result + s32(addressOf(bad_alloc_std)) * 20;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const u32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_92E1B0(value_42, value_8, self->field_4, self, value, value);
     return self;

@@ -1,5 +1,6 @@
 // xmenu4faa90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu4faa90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -18,7 +19,7 @@ void OwnedObject_Delete(OwnedObject* self) {
 s32 TacticalLibraryEntries_FindIndexById(Object_3* object, s32 arg2) {
     const s32 value = 0;
     for (s32 i = 0; u32(i) < exe::function_4F92E0(object); ++i) {
-        auto* child_4 = object->field_4.get();
+        checked::checkIndex<108>(object, i);
         if (at<s32>(object->field_4, i * 108 + 72) == arg2) return i;
     }
     return -1;
@@ -34,19 +35,19 @@ void TacticalLibraryScreen_BuildEntryIndex(TacticalLibraryScreen* self) {
         if (!child_3C8) break;
         const u32 value3 = (self->field_3CC - s32(addressOf(child_3C8))) / 108;
         if (value >= value3) break;
-        auto* child_3C82 = self->field_3C8.get();
+        checked::checkIndex<108>(advance(self, 0x3C4), value);
         const s32 value4 = at<s32>(self->field_3C8, value2 + 52);
         if (value4 != 0 && exe::stricmp(value4, s32(game::exe::var::strings::empty)) != 0) {
-            auto* child_3C83 = self->field_3C8.get();
+            checked::checkIndex<108>(advance(self, 0x3C4), value);
             if (!exe::Profile_IsUnlockSatisfied(g_E188A8 + 1616, advance(self->field_3C8.get(), value2 + 48))) {
-                auto* child_3C84 = self->field_3C8.get();
+                checked::checkIndex<108>(advance(self, 0x3C4), value);
                 self->field_3C8->items_45[value2] = 1;
                 ++value;
                 value2 += 108;
                 continue;
             }
         }
-        auto* child_3C85 = self->field_3C8.get();
+        checked::checkIndex<108>(advance(self, 0x3C4), value);
         self->field_3C8->items_45[value2] = 0;
         ++value;
         value2 += 108;
@@ -62,9 +63,12 @@ bool TacticalLibraryScreen_CountAcademyEntries(TacticalLibraryScreen* self, s32 
         if (!child_408) break;
         const u32 value3 = (self->field_40C - s32(addressOf(child_408))) / 108;
         if (value >= value3) break;
-        auto* child_4082 = self->field_408.get();
+        checked::checkIndex<108>(advance(self, 0x404), value);
         auto* child_4083 = self->field_408.get();
-        if (at<s32>(child_4083, value2 + 64) == arg1 && self->field_408->items_44[value2] != 0) return false;
+        if (at<s32>(child_4083, value2 + 64) == arg1) {
+            checked::checkIndex<108>(advance(self, 0x404), value);
+            if (self->field_408->items_44[value2] != 0) return false;
+        }
         ++value;
         value2 += 108;
     }
@@ -80,12 +84,13 @@ Object_10* TacticalLibrary_FindEntryById(TacticalLibrary* self, s32 arg1) {
         if (!child_3F8) return nullptr;
         const u32 value3 = (self->field_3FC - s32(addressOf(child_3F8))) / 108;
         if (value >= value3) return nullptr;
-        auto* child_3F82 = self->field_3F8.get();
+        checked::checkIndex<108>(advance(self, 0x3F4), value);
         auto* child_3F83 = self->field_3F8.get();
         if (at<s32>(&child_3F83->items_0, value2 + 72) == arg1) break;
         ++value;
         value2 += 108;
     }
+    checked::checkIndex<108>(advance(self, 0x3F4), value);
     return &self->field_3F8->items_0[s32(value)];
 }
 
@@ -116,15 +121,16 @@ void TacticalLibraryScreen_SetMapsAvailable(TacticalLibraryScreen* self, s32 arg
         u32 value = 0u;
         s32 value2 = 0;
         for (;;) {
-            auto* child_470 = self->field_470.get();
+            checked::checkIndex<44>(advance(self, 0x46C), 0);
             auto* child_4702 = self->field_470.get();
             auto* child_4 = child_4702->field_18.field_4.get();
             auto* object = &child_4702->field_18;
             if (!child_4 || value >= u32(object->field_8 - s32(addressOf(child_4)) >> 2)) break;
             if (u8(value2) != 0) return;
-            auto* child_4703 = self->field_470.get();
+            checked::checkIndex<44>(advance(self, 0x46C), 0);
             auto* child_4704 = self->field_470.get();
             auto* object2 = &child_4704->field_18;
+            checked::checkIndex<4>(object2, value);
             if (object2->field_4.get()[s32(value)] == self->unlockClass) value2 = 1;
             ++value;
         }
@@ -186,6 +192,7 @@ bool TacticalLibrary_OrderOfBattleContains(s32 arg1, s32 arg2, s32 arg3) {
     for (;;) {
         auto* child_4 = object->field_4.get();
         if (!child_4 || value >= u32(object->field_8 - s32(addressOf(child_4)) >> 3)) return false;
+        checked::checkIterator(at<u32>(object, 4) && u32(value) < u32(s32(at<u32>(object, 8) - at<u32>(object, 4)) >> 3));
         s32 value2 = at<s32>(object->field_4, s32(value) * 8 + 4);
         if (value2 == 0) value2 = game::exe::var::data::emptyText;
         if (arg3 == exe::function_BF8417(value2)) return true;

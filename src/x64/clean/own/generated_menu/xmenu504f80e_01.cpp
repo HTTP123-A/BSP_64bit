@@ -1,5 +1,6 @@
 // xmenu504f80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu504f80e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -75,6 +76,7 @@ void function_505AA0(TacticalLibraryEntry* tacticalLibraryEntry, TacticalLibrary
 
 // 505DE0
 Object_5* function_505DE0(Object_4* self, Object_5* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* n6C = exe::TMPL_Copy_N6C(arg5, self->tacticalLibraryEntry_8, arg3);
         auto* tacticalLibraryEntry_8 = self->tacticalLibraryEntry_8.get();

@@ -1,5 +1,6 @@
 // xmenu690cd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu690cd0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -37,6 +38,7 @@ void AwardTracker_RebuildHintHistory(AwardTracker* self) {
         void* p2 = &self->field_30;
         auto* result2 = exe::function_5FFB20(p2, p);
         if (result2->field_116 == 0) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
             auto* result3 = exe::function_5FFB20(p2, p);
             string.length = 0;
             string.characters.address = 0;
@@ -46,6 +48,7 @@ void AwardTracker_RebuildHintHistory(AwardTracker* self) {
                 local2.field_C.address = object->field_4.address;
                 result = exe::function_5FD120(object, &string);
                 local.field_4.address = addressOf(result);
+                checked::checkIterator(object != nullptr);
                 child_44 = object->field_4.get();
                 local.field_0.address = addressOf(object);
                 if (result != child_44) {
@@ -69,9 +72,11 @@ void AwardTracker_RebuildHintHistory(AwardTracker* self) {
                 object3 = &local2;
             } while (false);
             auto* child_45 = object3->field_4.get();
+            checked::checkIteratorOwner(object3->field_0.address, addressOf(object));
             if (child_45 == local2.field_C.get()) {
                 length_error_std.field_4.address = addressOf(exe::PooledStringList_AllocateSentinel());
                 length_error_std.field_8 = 0;
+                checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
                 auto* object4 = (*length_error_std.field_4.get()).get();
                 auto* allocateCopy = exe::NativeRenderResourceAliasNode_AllocateCopy(object4, object4->field_4, p);
                 exe::NativeAliasList_GrowCount(&length_error_std, 1);
@@ -89,6 +94,7 @@ void AwardTracker_RebuildHintHistory(AwardTracker* self) {
                 length_error_std.field_4.address = 0;
             }
             else {
+                checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
                 auto* subscript2 = exe::STL_StringMapCI_Subscript(object, &string);
                 auto* object5 = (*subscript2->field_4.get()).get();
                 auto* allocateCopy2 = exe::NativeRenderResourceAliasNode_AllocateCopy(object5, object5->field_4, p);
@@ -99,6 +105,7 @@ void AwardTracker_RebuildHintHistory(AwardTracker* self) {
             string.destroy();
             child_0 = pointer<Object_9>(at<s32>(&string, 12));
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object2, 4));
         child_0 = child_0->field_0.get();
         at<s32>(&string, 12) = addressOf(child_0);
     }
@@ -285,11 +292,11 @@ String* InputSettings_BindingSlotText(InputSettings* self, String* string, s32 a
     }
     const s32 n9C = exe::STL_InputDeviceMap_Index_N9C(&self->field_8, arg2);
     auto* n28 = exe::STL_DescriptorVectorMap_Index_N28(n9C + 12, arg3);
-    auto* child_4 = n28->field_4.get();
+    checked::checkIndex<20>(n28, arg4);
     auto* child_42 = n28->field_4.get();
-    const s32 value = arg4 * 5;
-    auto* object = as<Object_19>(child_42 + value);
-    if (child_42[value] == -1) {
+    const s32 value = s32(u32(arg4) * 20);
+    auto* object = as<Object_19>(advance(child_42, value));
+    if (object->field_0 == -1) {
         exe::NativeString_Assign(string, kText_FE_pc_cs_na);
         return string;
     }
@@ -347,6 +354,7 @@ Object_22* function_6B8CE0(Object_21* self, Object_22* object, s32 arg2) {
     auto* result = exe::function_4FBAD0(self, arg2);
     Object_23 local{};
     local.field_4.address = addressOf(result);
+    checked::checkIterator(self != nullptr);
     auto* child_4 = self->field_4.get();
     local.field_0.address = addressOf(self);
     Object_23 local2{};
@@ -372,7 +380,9 @@ s32 AwardRegistry_GetAchievementId(AwardRegistry* self, s32 arg1) {
     auto* result = exe::function_6B8CE0(object, &local, arg1);
     auto* child_4 = result->field_4.get();
     auto* child_42 = object->field_4.get();
+    checked::checkIteratorOwner(at<u32>(result, 0), addressOf(object));
     if (child_4 == child_42) return 0;
+    checked::checkIteratorNode(at<u32>(result, 0), addressOf(child_4));
     return child_4->field_54;
 }
 

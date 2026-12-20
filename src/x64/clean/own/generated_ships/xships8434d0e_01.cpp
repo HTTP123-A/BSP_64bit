@@ -1,5 +1,6 @@
 // xships8434d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships8434d0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,7 +16,7 @@ s32 Shipyard_CountIdleSlots(Shipyard* self) {
         if (!child_794) break;
         const u32 value4 = (self->field_798 - s32(addressOf(child_794))) / 76;
         if (value >= value4) break;
-        auto* child_7942 = self->field_794.get();
+        checked::checkIndex<76>(advance(self, 0x790), value);
         if (at<s32>(&self->field_794->items_0, value2 + 4) == 0) ++value3;
         ++value;
         value2 += 76;
@@ -25,8 +26,8 @@ s32 Shipyard_CountIdleSlots(Shipyard* self) {
 
 // 8436F0
 void Shipyard_ChangeSlotEquipment(Shipyard* self, s32 arg1, s32 arg2, s32 arg3) {
-    auto* child_794 = self->field_794.get();
-    auto* object = &self->field_794->items_0[arg2];
+    checked::checkIndex<76>(advance(self, 0x790), arg2);
+    auto* object = advance(&self->field_794->items_0[0], s32(u32(arg2) * 76));
     const s32 result = exe::function_951F10(object->field_8);
     const s32 value = u8(arg3);
     const s32 value2 = result + 1;
@@ -48,11 +49,12 @@ void Shipyard_ChangeSlotEquipment(Shipyard* self, s32 arg1, s32 arg2, s32 arg3) 
 // to polish: 5 places without a name
 void Shipyard_ApplySpawnMessage(Shipyard* self, Object_7* object) {
     const s32 value_20 = object->field_20;
-    auto* child_794 = self->field_794.get();
-    auto* object2 = &self->field_794->items_0[value_20];
+    checked::checkIndex<76>(advance(self, 0x790), value_20);
+    auto* object2 = advance(&self->field_794->items_0[0], s32(u32(value_20) * 76));
     object2->field_4 = 3;
     const s32 value_24 = object->field_24;
-    auto* object3 = as<Object_9>(advance(self->field_780.field_4.get(), value_24 * 16));
+    checked::checkIndexShift<4>(&self->field_780, value_24);
+    auto* object3 = as<Object_9>(advance(self->field_780.field_4.get(), s32(u32(value_24) << 4)));
     object2->field_2C.address = addressOf(object3);
     const s32 value_28 = object->field_28;
     Observer* observer{};
@@ -76,31 +78,41 @@ Vector3f* Shipyard_PickLaunchSlotPose(Shipyard* self, Vector3f* vector3f, u32, u
     auto* child_4 = object->field_4.get();
     s32 value = 0;
     Object_8* copy4x4X87 = nullptr;
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     for (;;) {
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) break;
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         const s32 value_4 = bitsOf(child_4->field_4);
         if (value_4 != 0 && pointer<Object_14>(value_4)->field_5C != 0 && pointer<Object_14>(value_4)->field_5D == 0 && pointer<Object_14>(value_4)->field_60 == 0 && pointer<Object_14>(value_4)->field_5E == 0) {
             if (value == 0) copy4x4X87 = child_4;
             ++value;
         }
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         child_4 = advance(child_4, 16);
     }
     if (value > 1) {
         s32 value2 = s32(exe::Random_UniformFloatRange(1, 0, float(value - 1)));
         auto* child_42 = object->field_4.get();
         bool leave = false;
+        checked::checkIteratorRange(addressOf(child_42), at<u32>(object, 8));
         for (;;) {
             auto* child_82 = object->field_8.get();
+            checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_82));
+            checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_42 == child_82) {
                 leave = true;
                 break;
             }
+            checked::checkIterator(addressOf(child_42) < at<u32>(object, 8));
             const s32 value_42 = bitsOf(child_42->field_4);
             if (value_42 != 0 && pointer<Object_14>(value_42)->field_5C != 0 && pointer<Object_14>(value_42)->field_5D == 0 && pointer<Object_14>(value_42)->field_60 == 0 && pointer<Object_14>(value_42)->field_5E == 0) {
                 if (value2 <= 0) break;
                 --value2;
             }
+            checked::checkIterator(addressOf(child_42) < at<u32>(object, 8));
             child_42 = advance(child_42, 16);
         }
         if (!leave) copy4x4X87 = child_42;
@@ -181,8 +193,8 @@ Vector3f* Shipyard_PickLaunchSlotPose(Shipyard* self, Vector3f* vector3f, u32, u
 
 // 844D60
 void Shipyard_ChangeSlotClass(Shipyard* self, s32 arg1, s32 arg2, s32 arg3) {
-    auto* child_794 = self->field_794.get();
-    auto* object = &self->field_794->items_0[arg2];
+    checked::checkIndex<76>(advance(self, 0x790), arg2);
+    auto* object = advance(&self->field_794->items_0[0], s32(u32(arg2) * 76));
     s32 value{};
     if (!object->field_8) {
         if (u8(arg3) == 0) {
@@ -195,13 +207,23 @@ void Shipyard_ChangeSlotClass(Shipyard* self, s32 arg1, s32 arg2, s32 arg3) {
     }
     else {
         auto* child_7742 = self->field_774.get();
+        auto* stock = advance(self, 0x770);
+        checked::checkIteratorRange(addressOf(child_7742), self->field_778.address);
         value = 0;
         for (;;) {
             auto* child_778 = self->field_778.get();
-            if (child_7742 == child_778 || child_7742->items_0[0].field_4.get() == object->field_8.get()) break;
+            checked::checkIteratorRange(self->field_774.address, addressOf(child_778));
+            checked::checkIteratorOwner(addressOf(stock), addressOf(advance(self, 0x770)));
+            if (child_7742 == child_778) break;
+            checked::checkIterator(addressOf(stock) != 0);
+            checked::checkIterator(addressOf(child_7742) < self->field_778.address);
+            if (child_7742->items_0[0].field_4.get() == object->field_8.get()) break;
+            checked::checkIterator(addressOf(child_7742) < self->field_778.address);
             child_7742 = advance(child_7742, 32);
             ++value;
         }
+        checked::checkIterator(addressOf(stock) != 0);
+        checked::checkIterator(addressOf(child_7742) < self->field_778.address);
         ++child_7742->items_0[0].field_8;
     }
     s32 value2 = value * 32;
@@ -222,6 +244,7 @@ void Shipyard_ChangeSlotClass(Shipyard* self, s32 arg1, s32 arg2, s32 arg3) {
             value2 += 32;
             if (!child_7743 || u32(value) >= u32(s32(self->field_778.address - addressOf(child_7743)) >> 5)) break;
         }
+        checked::checkIndexShift<5>(advance(self, 0x770), value);
     } while (at<s32>(&self->field_774->items_0, value2 + 8) == 0);
     if (!leave) {
         if (value < 0) {
@@ -231,7 +254,8 @@ void Shipyard_ChangeSlotClass(Shipyard* self, s32 arg1, s32 arg2, s32 arg3) {
         else {
             auto* child_7744 = self->field_774.get();
             if (child_7744 && u32(value) < u32(s32(self->field_778.address - addressOf(child_7744)) >> 5)) {
-                auto* object2 = as<Object_17>(advance(self->field_774.get(), value * 32));
+                checked::checkIndexShift<5>(advance(self, 0x770), value);
+                auto* object2 = as<Object_17>(advance(self->field_774.get(), s32(u32(value) << 5)));
                 --object2->field_8;
                 object->field_4 = 1;
                 auto* child_4 = object2->field_4.get();
@@ -384,6 +408,7 @@ void Shipyard_CreateLaunchedUnit(Shipyard* self, Object_19* object) {
     exe::Entity_IssueCommand(entity_30, game::exe::var::ai::followPath, &matrix.field_40, 1);
     exe::Observer_RegisterPair(object->entity_30, &self->field_10);
     const s32 number = object->entity_30->number;
+    checked::checkIndexShift<4>(&self->field_780, 0);
     const s32 value = s32(addressOf(freeLiveHangar) - self->field_780.field_4.address) >> 4;
     const s32 result = exe::function_843320(self, object);
     exe::SessionMessage_ConstructBase(&matrix.field_40, 170);

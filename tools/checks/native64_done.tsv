@@ -1,0 +1,6 @@
+# native64 done list: glob relative to src/x64/clean/own (a folder name = whole folder) <TAB> reason. Every matched file must count 0 in every metric. S3 adds render/passes.cpp (OcclusionQuery) and the pilots.
+ocean/field_life.cpp	S3a pilot: OceanLife, the native methods; its adapter is ocean/field_life_bridge.cpp (not done: the exe rows and calls live there until the shell goes)
+ocean/ocean_life.h	S3a pilot: the native sea and the list of what it asks of the 32-bit game
+ocean/ocean_settings.h	S3a pilot: the sea's fixed data as one owner
+effects/cloud_puffs.cpp	S3b pilot: CloudPuffs, the native methods and the owners of the kinds; its adapter is effects/clouds.cpp (not done: the exe rows and calls live there until the shell goes)
+effects/cloud_puffs.h	S3b pilot: the native puffs of a kind of cloud and the list of what they ask of the 32-bit game

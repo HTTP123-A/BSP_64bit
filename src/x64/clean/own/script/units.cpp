@@ -140,7 +140,11 @@ float closingSpeed(Unit* unit, const Unit* other) {
     }
     const Vec3 v = velocity(other);
     const Matrix& inverse = unit->inverse;
-    return speed(unit) + v.x * inverse.right[2] + v.y * inverse.up[2] + v.z * inverse.forward[2];
+    // DIFFS1219: 42D0D0 turns the velocity by the inverse at the x87 precision and stores it as floats (42D14A); 8A8419 / 8A8619 add its THIRD word (the place
+    // was taken at [esp+18] with two words still pushed: [esp+18] after `ret 8` is place + 8) to the speed asked after it
+    const auto turned = [&]<class T>(T) { return static_cast<float>(T(v.x) * inverse.right[2] + T(v.y) * inverse.up[2] + T(v.z) * inverse.forward[2]); };
+    const float along = (game::cpu().cw & 0x300) == 0 ? turned(0.0f) : turned(0.0);
+    return speed(unit) + along;
 }
 void getRelativeSpeed(Call& call) {
     Unit* const unit = call.object(0);
@@ -153,7 +157,7 @@ void getEta(Call& call) {
     Unit* const other = call.object(kOther);
     if (unit == nullptr || other == nullptr) return call.pushNil();
     const float speed = closingSpeed(unit, other);
-    if (!(speed > 0.001f)) return call.pushNil();
+    if (!(speed > 0.001)) return call.pushNil();                             // DIFFS1219: 8A8621 compares with the DOUBLE 0.001 (CF3F30)
     const Vec3 a = unit->place(), b = other->place();
     const float x = b.x - a.x, y = b.y - a.y, z = b.z - a.z;
     call.push(std::sqrt(x * x + y * y + z * z) / speed);

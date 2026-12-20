@@ -1,0 +1,1 @@
+# rows of changes/*.tsv without a proof (va, module, kind, difference). Only gets shorter: see guard_proofs.py OPEN_MOST

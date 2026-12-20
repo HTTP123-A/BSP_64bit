@@ -1,5 +1,6 @@
 // xmenu625a50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu625a50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -7,6 +8,7 @@ namespace game::xmenu625a50e {
 namespace {
 // 625A50
 RewardsScreen* function_625A50(Object_1* self, RewardsScreen* rewardsScreen, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         auto* result = exe::function_6230B0(arg5, self->field_8, arg3);
         exe::function_6243C0(result, self->field_8, self, rewardsScreen);
@@ -19,6 +21,7 @@ RewardsScreen* function_625A50(Object_1* self, RewardsScreen* rewardsScreen, s32
 
 // 625E40
 Object_8* function_625E40(Object_7* self, Object_8* object, Object_7* object2, ProfileBonusRecord* profileBonusRecord, Object_7* object3, ProfileBonusRecord* profileBonusRecord2) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (profileBonusRecord != profileBonusRecord2) {
         auto* record1C = exe::STL_Copy_Record1C(profileBonusRecord2, self->profileBonusRecord_8, profileBonusRecord);
         auto* profileBonusRecord_8 = self->profileBonusRecord_8.get();
@@ -123,11 +126,15 @@ Object_14* function_627660(Object_13* self, Object_14* object, s32 arg2, s32 arg
         const s32 value_8 = self->field_8;
         const s32 value3 = (value_8 - value_4) / 96;
         if (value3 != 0) {
+            checked::checkIteratorRange(value_4, value_8);
+            checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = (arg3 - value_4) / 96;
             value = value4;
             exe::STL_Vector_InsertN(self, arg2, arg3, 1, arg4);
             value_42 = self->field_4;
+            checked::checkIteratorRange(value_42, self->field_8);
             value2 = value * 96 + value_42;
+            checked::checkIteratorPoint(self, value2);
             object->field_4 = value2;
             object->field_0.address = addressOf(self);
             return object;
@@ -136,7 +143,9 @@ Object_14* function_627660(Object_13* self, Object_14* object, s32 arg2, s32 arg
     value = 0;
     exe::STL_Vector_InsertN(self, arg2, arg3, 1, arg4);
     value_42 = self->field_4;
+    checked::checkIteratorRange(value_42, self->field_8);
     value2 = value * 96 + value_42;
+    checked::checkIteratorPoint(self, value2);
     object->field_4 = value2;
     object->field_0.address = addressOf(self);
     return object;
@@ -146,8 +155,10 @@ Object_14* function_627660(Object_13* self, Object_14* object, s32 arg2, s32 arg
 void function_6277C0(s32 value) {
     Object_7* object = pointer<Object_7>(value + 188);
     auto* profileBonusRecord_8 = object->profileBonusRecord_8.get();
+    checked::checkIteratorRange(object->profileBonusRecord_4.address, addressOf(profileBonusRecord_8));
     auto* profileBonusRecord_4 = object->profileBonusRecord_4.get();
     Object_8 local{};
+    checked::checkIteratorRange(addressOf(profileBonusRecord_4), object->profileBonusRecord_8.address);
     exe::function_625E40(object, &local, object, profileBonusRecord_4, object, profileBonusRecord_8);
 }
 
@@ -156,7 +167,9 @@ void function_6277C0(s32 value) {
 void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
     auto* object = &self->field_220;
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4.address, value_8);
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), object->field_8);
     Object_16 local2{};
     exe::function_625980(object, &local2, object, child_4, object, value_8);
     auto* game2 = g_E188A8.get();
@@ -172,7 +185,6 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
     s32 value{};
     s32 value2{};
     s32 allocateBlock{};
-    Object_18* child_42{};
     String* string2{};
     Object_21* object2{};
     s32 characters{};
@@ -207,7 +219,6 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
     s32 characters5{};
     s32 length6{};
     s32 value10{};
-    Object_18* child_43{};
     Object_18* child_44{};
     Object_18* child_45{};
     Object_18* object8{};
@@ -219,9 +230,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
     s32 value14{};
     s32 value15{};
     Object_24* object9{};
-    Object_18* child_48{};
     String* string6{};
-    Object_18* child_49{};
     for (;;) {
         Object_23* object7 = pointer<Object_23>(at<s32>(g_E188A8, value_82 * 4 + 6348));
         if (object7 && object7->field_20 >= 0 && (object7->field_9 == 0 || object7->field_A != 0)) {
@@ -252,7 +261,9 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
             s32 value16 = 0;
             for (;;) {
                 local2.field_4.address = object11->field_4.address;
+                checked::checkIteratorOwner(local.field_0.address, addressOf(object11));
                 if (local.field_4.get() == local2.field_4.get()) break;
+                checked::checkIteratorNode(local.field_0.address, local.field_4.address);
                 string4 = as<String>(advance(local.field_4.get(), 12));
                 string.length = 0;
                 string.characters.address = 0;
@@ -271,7 +282,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                         value12 = value11;
                     }
                     value15 = value12 - 1;
-                    child_49 = object->field_4.get();
+                    checked::checkIndex<96>(object, value15);
                     entry_E08940 = &object7->field_58;
                     string3 = as<String>(advance(object->field_4.get(), value15 * 96 + 8));
                     if (!entry_E08940) {
@@ -316,7 +327,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                         value = value14;
                     }
                     value2 = value - 1;
-                    child_42 = object->field_4.get();
+                    checked::checkIndex<96>(object, value2);
                     string5 = as<String>(advance(object->field_4.get(), value2 * 96 + 8));
                     if (!entry_E08940) {
                         value5 = 0;
@@ -358,7 +369,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                         child_47 = object8;
                     }
                     value13 = addressOf(advance(child_47, -1));
-                    child_48 = object->field_4.get();
+                    checked::checkIndex<96>(object, value13);
                     object3 = &object7->field_78;
                     string2 = as<String>(advance(object->field_4.get(), value13 * 96 + 16));
                     if (!object3) {
@@ -405,7 +416,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                         child_47 = object6;
                     }
                     value10 = addressOf(advance(child_47, -1));
-                    child_43 = object->field_4.get();
+                    checked::checkIndex<96>(object, value10);
                     child_46 = object->field_4.get();
                     object9 = pointer<Object_24>(value10 * 96);
                     string6 = as<String>(advance(object9, s32(addressOf(child_46)) + 16));
@@ -431,7 +442,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                 child_410 = object12;
             }
             const s32 value17 = addressOf(advance(child_410, -1));
-            auto* child_411 = object->field_4.get();
+            checked::checkIndex<96>(object, value17);
             auto* child_412 = object->field_4.get();
             Object_28* object13 = pointer<Object_28>(value17 * 96);
             at<s32>(object13, s32(addressOf(child_412))) = value_80;
@@ -443,7 +454,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                 child_413 = object14;
             }
             const s32 value18 = addressOf(advance(child_413, -1));
-            auto* child_414 = object->field_4.get();
+            checked::checkIndex<96>(object, value18);
             at<u8>(object->field_4, value18 * 96 + 92) = u8(value_9);
             auto* child_415 = object->field_4.get();
             const s32 value_28 = object7->field_28;
@@ -452,7 +463,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                 child_415 = object15;
             }
             void* p = as<void>(advance(child_415, -1));
-            auto* child_416 = object->field_4.get();
+            checked::checkIndex<96>(object, addressOf(p));
             at<s32>(object->field_4, s32(addressOf(p)) * 96 + 24) = value_28;
             auto* child_417 = object->field_4.get();
             if (child_417) {
@@ -460,7 +471,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                 child_417 = object16;
             }
             void* p2 = as<void>(advance(child_417, -1));
-            auto* child_418 = object->field_4.get();
+            checked::checkIndex<96>(object, addressOf(p2));
             at<s32>(object->field_4, s32(addressOf(p2)) * 96 + 80) = local.field_C->field_1E0;
             auto* child_419 = object->field_4.get();
             if (child_419) {
@@ -468,7 +479,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                 child_419 = object17;
             }
             void* p3 = as<void>(advance(child_419, -1));
-            auto* child_420 = object->field_4.get();
+            checked::checkIndex<96>(object, addressOf(p3));
             at<s32>(object->field_4, s32(addressOf(p3)) * 96 + 52) = local.field_10;
             auto* child_421 = object->field_4.get();
             if (child_421) {
@@ -476,7 +487,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                 child_421 = object18;
             }
             void* p4 = as<void>(advance(child_421, -1));
-            auto* child_422 = object->field_4.get();
+            checked::checkIndex<96>(object, addressOf(p4));
             at<s32>(object->field_4, s32(addressOf(p4)) * 96 + 72) = value16;
             auto* game3 = g_E188A8.get();
             s32 value_90{};
@@ -492,7 +503,7 @@ void RewardsScreen_BuildScoreRows(RewardsScreen* self) {
                 child_423 = object19;
             }
             void* p5 = as<void>(advance(child_423, -1));
-            auto* child_424 = object->field_4.get();
+            checked::checkIndex<96>(object, addressOf(p5));
             value_14 = local.field_14;
             value_82 = local.field_8;
             at<s32>(object->field_4, s32(addressOf(p5)) * 96 + 88) = u8(value_90);
@@ -518,6 +529,7 @@ s32 RewardsScreen_FillRankPage(RewardsScreen* self) {
     string2.construct(pointer<char>(kText_B_Text));
     exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(self->guiWidget_25C, &string2, 1), 0, value, 1);
     string2.destroy();
+    checked::checkIterator(at<u32>(&self->field_238, 4) && u32(0) < u32(s32(at<u32>(&self->field_238, 8) - at<u32>(&self->field_238, 4)) >> 4));
     if (self->field_238.field_4->field_0 != 0) {
         exe::NativeString_Assign(&string2, kText_info_Text);
         exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(self->guiWidget_25C, &string2, 1), 0, kText_FE_scoring_unlock_text, 1);
@@ -526,6 +538,7 @@ s32 RewardsScreen_FillRankPage(RewardsScreen* self) {
         callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_25C, &string2, 1), 13 /* SetVisible */, {0});
         string2.destroy();
         exe::NativeString_Assign(&string, kText_rank_Text);
+        checked::checkIterator(at<u32>(&self->field_238, 4) && u32(0) < u32(s32(at<u32>(&self->field_238, 8) - at<u32>(&self->field_238, 4)) >> 4));
         void* p = &self->field_238.field_4->field_8;
         exe::GuiText_SetLocalisedSource(exe::GuiWidget_FindChildByName(self->guiWidget_25C, &string, 1), 0, p, 1);
         string.destroy();
@@ -533,10 +546,12 @@ s32 RewardsScreen_FillRankPage(RewardsScreen* self) {
         callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_25C, &string2, 1), 13 /* SetVisible */, {1});
         string2.destroy();
         exe::NativeString_Assign(&string, kText_unit_Icon);
+        checked::checkIterator(at<u32>(&self->field_238, 4) && u32(0) < u32(s32(at<u32>(&self->field_238, 8) - at<u32>(&self->field_238, 4)) >> 4));
         auto* child_4 = self->field_238.field_4.get();
         auto* childByName2 = exe::GuiWidget_FindChildByName(self->guiWidget_25C, &string, 1);
         exe::IconAtlas_ApplyById(g_E198AC->iconAtlas_70, child_4->field_4, childByName2);
         string.destroy();
+        checked::checkIterator(at<u32>(&self->field_238, 4) && u32(0) < u32(s32(at<u32>(&self->field_238, 8) - at<u32>(&self->field_238, 4)) >> 4));
         return exe::function_6278D0(&self->field_248, self->field_238.field_4);
     }
     exe::NativeString_Assign(&string2, kText_info_Text);
@@ -709,7 +724,7 @@ Game* HudSceneInitScreen_Enter(HudSceneInitScreen* self) {
             const u32 value2 = g_E08788 - global_E08784 >> 3;
             if (value2 != 0u) {
                 const u32 global_E0877C = g_E0877C;
-                if (global_E0877C >= value2) global_E08784 = g_E08784;
+                checked::checkIterator(global_E0877C < value2);
                 assign = pointer<void>(global_E08784 + s32(global_E0877C * 8));
                 break;
             }

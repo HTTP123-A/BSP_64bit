@@ -5,8 +5,9 @@ heapguard.py adds the guard layer (red zones, canaries, poison, owners, checks o
 writes them to obj/fsjudge/ora_fs of this tree and (without --local) compiles them on big into ~/bsp_ci/agents/autocpp_judge/ODIR.
 Relink a lane C judge with it:  relink_fs.sh FROM TO [ODIR]  (= laneC/relink_lc.sh with ODIR=o4fs).
 Nothing of lane C or aaa7 is written: their files are only read."""
+_OPS = (__import__('os').environ.get('BSP_OPS_ROOT') or ('C:/BSP/ops' if __import__('os').path.isdir('C:/BSP/ops/agents') else 'C:/BSP/Battlestation Pacifics/MOD'))   # agent state root (MOD consolidate 19/12); old MOD\agents is a junction to <ops>/agents
 import os,sys,shutil,subprocess,tarfile
-H=os.path.dirname(os.path.abspath(__file__)); SUB=r'C:/BSP/Battlestation Pacifics/MOD/agents/sub'
+H=os.path.dirname(os.path.abspath(__file__)); SUB=_OPS + '/agents/sub'
 LC=SUB+'/autocpp_laneC/laneC'; A=SUB+'/autocpp/autocpp'; W=A+'/../judge_src'; CS=r'C:/BSP/Battlestation Pacifics/MOD/tools/farm/cases'
 O=os.path.abspath(H+'/../../../obj/fsjudge/ora_fs')
 sys.path.insert(0,A); sys.path.insert(0,LC); sys.path.insert(0,H)

@@ -1,5 +1,6 @@
 // xmenu53ba60_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu53ba60_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -60,25 +61,28 @@ void DebugTextList_DeleteRows(DebugTextList* self) {
         if (!child_14) break;
         const u32 value2 = (self->field_18 - s32(addressOf(child_14))) / 36;
         if (addressOf(p) >= value2) break;
-        auto* child_142 = self->field_14.get();
+        checked::checkIndex<36>(advance(self, 0x10), addressOf(p));
         auto* child_143 = self->field_14.get();
         auto* object = as<Object_5>(advance(child_143, value + 4));
         auto* object2 = u32(at<s32>(child_143, value + 28)) < 16u ? &object->field_4 : object->field_4.field_0.get();
-        auto* child_144 = self->field_14.get();
+        checked::checkIndex<36>(advance(self, 0x10), addressOf(p));
         exe::GuiText_SetLocalisedCString(at<s32>(self->field_14, value + 32), object2, object2, 1);
-        auto* child_145 = self->field_14.get();
+        checked::checkIndex<36>(advance(self, 0x10), addressOf(p));
         auto* child_146 = self->field_14.get();
-        if (child_146->items_0[value] == 0) {
+        if (at<u8>(child_146, value) == 0) {
+            checked::checkIndex<36>(advance(self, 0x10), addressOf(p));
             callVirtual(pointer<void>(at<s32>(self->field_14, value + 32)), 20, {&self->field_48});
             p = advance(p, 1);
             value += 36;
         }
         else if (self->firstShown != 0 && self->selected.get() == p) {
+            checked::checkIndex<36>(advance(self, 0x10), addressOf(p));
             callVirtual(pointer<void>(at<s32>(self->field_14, value + 32)), 20, {&self->field_38});
             p = advance(p, 1);
             value += 36;
         }
         else {
+            checked::checkIndex<36>(advance(self, 0x10), addressOf(p));
             callVirtual(pointer<void>(at<s32>(self->field_14, value + 32)), 20, {&self->field_28});
             p = advance(p, 1);
             value += 36;
@@ -106,8 +110,8 @@ void DebugTextList_NextEnabled(DebugTextList* self) {
                     value2 = value3;
                 }
                 selected = pointer<void>(addressOf(advance(selected, 1)) % value2);
-                auto* child_143 = self->field_14.get();
-                if (at<u8>(self->field_14, s32(addressOf(selected)) * 36) != 0 || selected == self->selected.get()) {
+                checked::checkIndex<36>(advance(self, 0x10), addressOf(selected));
+                if (at<u8>(self->field_14, s32(addressOf(selected) * 36)) != 0 || selected == self->selected.get()) {
                     self->selected.address = addressOf(selected);
                     exe::DebugTextList_DeleteRows(self);
                     return;
@@ -138,8 +142,8 @@ void DebugTextList_PreviousEnabled(DebugTextList* self) {
                     }
                     selected = as<void>(advance(child_142, -1));
                 }
-                auto* child_143 = self->field_14.get();
-                if (at<u8>(self->field_14, s32(addressOf(selected)) * 36) != 0 || selected == self->selected.get()) {
+                checked::checkIndex<36>(advance(self, 0x10), addressOf(selected));
+                if (at<u8>(self->field_14, s32(addressOf(selected) * 36)) != 0 || selected == self->selected.get()) {
                     self->selected.address = addressOf(selected);
                     exe::DebugTextList_DeleteRows(self);
                     return;
@@ -228,6 +232,7 @@ Object_10* function_5446F0(Object_10* object, Object_10* object2, Object_10* obj
 
 // 544820
 Object_10* function_544820(Object_12* self, Object_10* object, Object_12* object2, Object_10* object3, Object_12* object4, Object_10* object5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object4));
     if (object3 != object5) {
         auto* result = exe::function_5446F0(object5, self->field_8, object3);
         exe::TMPL_ByteSboPair_DestroyRange(result, self->field_8, self, object);
@@ -363,8 +368,11 @@ void TMPL_ByteSboPairVector_Resize(Object_12* self, u32 arg1, s32 arg2, s32 arg3
             auto* child_8 = self->field_8.get();
             const u32 value3 = s32(addressOf(child_8) - addressOf(child_4)) / 36;
             if (arg1 < value3) {
+                checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
                 auto* child_42 = self->field_4.get();
-                auto* object = advance(child_42, s32(arg1) * 36);
+                checked::checkIteratorRange(addressOf(child_42), self->field_8.address);
+                auto* object = advance(child_42, s32(arg1 * 36));
+                checked::checkIteratorPoint(self, addressOf(object));
                 Object_10 local{};
                 local.field_4.field_0.address = addressOf(child_42);
                 exe::function_544820(self, &local, self, object, self, child_8);
@@ -381,6 +389,7 @@ void TMPL_ByteSboPairVector_Resize(Object_12* self, u32 arg1, s32 arg2, s32 arg3
             value4 = value5;
         }
         auto* child_82 = self->field_8.get();
+        checked::checkIteratorRange(addressOf(child_4), addressOf(child_82));
         exe::TMPL_ByteSboPairVector_InsertN(self, self, child_82, s32(arg1) - value4, &local2);
     }
     if (local2.field_4.field_18 >= 16u) exe::free(at<s32>(&local2.field_4, 4));

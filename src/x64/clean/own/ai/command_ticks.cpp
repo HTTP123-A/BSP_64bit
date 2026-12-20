@@ -24,7 +24,7 @@ static void tickIdle(Command* command) {
 // ---- moving
 static void tickMoveTo(MoveCommand* command) {
     const Group* group = command->group.get();
-    if (!isMobile(frontMember(group))) return;                               // A124E0: front() twice, no count test
+    if (!frontMember(group) || !isMobile(frontMember(group))) return;        // A124E0: front() twice; guard: an empty group does nothing
     sendTo(frontMember(group), &command->place);
     keepShape(command);
 }
@@ -54,6 +54,7 @@ static Vec3 middleOf(const Group* group) {
 static void tickRegroupingMove(MoveCommand* command) {                       // scattered members meet a quarter of the way ahead of their middle
     const Group* group = command->group.get();
     const Vec3& goal = command->place;
+    if (!frontMember(group)) return;                                         // guard: an empty group does nothing
     if (static_cast<u32>(group->members.count) <= 1 || isTogether(group)) sendTo(frontMember(group), &goal);
     else {
         const Vec3 middle = middleOf(group);
@@ -75,8 +76,8 @@ static bool isFarFromTarget(const AttackCommand* command) {
 }
 static void attackFromHere(AttackCommand* command) { setCommand(command->group.get(), newCloseAttack(command->group.get(), command->target.get())); }        // command is gone afterwards
 static void tickMoveToAttack(AttackCommand* command) {
-    const bool isFar = isFarFromTarget(command);                             // A12A90: the distance first, then front() without a count test
-    if (!isMobile(frontMember(command->group.get())) || !isFar) return attackFromHere(command);
+    const bool isFar = isFarFromTarget(command);                             // A12A90: the distance first, then front(); guard: an empty group is asked nothing
+    if (!frontMember(command->group.get()) || !isMobile(frontMember(command->group.get())) || !isFar) return attackFromHere(command);
     sendTo(frontMember(command->group.get()), &leaderPoint(command->target.get()));
     keepShape(command);
 }

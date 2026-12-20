@@ -62,7 +62,7 @@ float strengthOf(Spectrum* self, float x, float z) {
 }
 
 // ---- heights at a place, 0 ... 1 over the whole grid
-// B960C0 as the exe: corners clamped to the grid, every read through the checked library (past the heights: it complains, then reads anyway);
+// B960C0 as the exe: corners clamped to the grid, every read through a check. Guard: a place without a height (a sea that is not made yet) counts 0, the exe ends there;
 // the corners negated (the exe: -0 - height); the blends in x87 precision, each stored as a float.
 float sampleGrid(Spectrum* self, float x, float z) {
     const auto whole = [](float v) { return v > -2147483649.0 && v < 2147483648.0 ? static_cast<s32>(v) : static_cast<s32>(2147483648u); };   // fistp of a whole number
@@ -74,7 +74,7 @@ float sampleGrid(Spectrum* self, float x, float z) {
     const s32 right = inside((left + 1) % kGrid), lower = inside((upper + 1) % kGrid);
     const auto at = [&](s32 row, s32 column) {
         const u32 index = static_cast<u32>(row * kGrid + column), first = self->height.first.address;
-        if (first == 0 || index >= static_cast<u32>(static_cast<s32>(self->height.last.address - first) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (first == 0 || index >= static_cast<u32>(static_cast<s32>(self->height.last.address - first) >> 3)) return 0.0f;
         return self->height.first.get()[index].real;
     };
     const float v00 = -at(upper, left), v01 = -at(upper, right), v10 = -at(lower, left), v11 = -at(lower, right);
@@ -83,7 +83,7 @@ float sampleGrid(Spectrum* self, float x, float z) {
     return static_cast<float>(above + (static_cast<double>(below) - above) * restZ);
 }
 // the grid repeats, so every place is inside
-// B962E0 / B96450 as the exe: every corner read through the checked library (an index past the slopes complains, then reads anyway),
+// B962E0 / B96450 as the exe: every corner read through a check (guard: a place without a slope counts 0, the exe ends there),
 // the steps between corners in x87 precision, each blend stored as a float.
 template <float Complex::*PART> float sampleSlopePart(const Spectrum* self, float x, float z) {
     const auto truncated = [](float v) { return v > -2147483649.0 && v < 2147483648.0 ? static_cast<u32>(static_cast<s32>(v)) : 2147483648u; };   // cvttss2si
@@ -92,7 +92,7 @@ template <float Complex::*PART> float sampleSlopePart(const Spectrum* self, floa
     const u32 c0 = column & mask, c1 = (column + 1) & mask, r0 = (row & mask) * kGrid, r1 = ((row + 1) & mask) * kGrid;
     const auto at = [&](u32 index) {
         const u32 first = self->slope.first.address;
-        if (first == 0 || index >= static_cast<u32>(static_cast<s32>(self->slope.last.address - first) >> 3)) call(::game::exe::fn::crt::invalidParameter, 0);
+        if (first == 0 || index >= static_cast<u32>(static_cast<s32>(self->slope.last.address - first) >> 3)) return 0.0f;
         return self->slope.first.get()[index].*PART;
     };
     const float v00 = at(r0 + c0), v01 = at(r0 + c1), v10 = at(r1 + c0), v11 = at(r1 + c1);

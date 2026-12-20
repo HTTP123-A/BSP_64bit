@@ -1,5 +1,6 @@
 // xships82b970e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships82b970e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -185,18 +186,31 @@ void ShipClass_BuildBuoyancyElements(ShipClass* self, s32 arg1, s32 arg2, float 
         if (value2 == 0) break;
         vec3Vector.field_44 = float(3.4028234663852886e+38);
         local.field_0 = 0;
+        checked::checkIteratorRange(addressOf(child_4), vec3Vector.field_8.address);
         Object_13* object2 = nullptr;
         for (;;) {
             child_8 = vec3Vector.field_8.get();
+            checked::checkIteratorRange(vec3Vector.field_4.address, addressOf(child_8));
+            checked::checkIteratorOwner(addressOf(&vec3Vector), addressOf(&vec3Vector));
             if (child_4 == child_8) break;
+            checked::checkIterator(addressOf(&vec3Vector) != 0);
+            checked::checkIterator(addressOf(child_4) < vec3Vector.field_8.address);
             if (vec3Vector.field_44 > at<float>(child_4, 8)) {
+                checked::checkIterator(addressOf(child_4) < vec3Vector.field_8.address);
                 vec3Vector.field_44 = at<float>(child_4, 8);
                 local.field_0 = addressOf(&vec3Vector);
                 object2 = child_4;
             }
-            child_4 += 3;
+            checked::checkIterator(addressOf(child_4) < vec3Vector.field_8.address);
+            child_4 = advance(child_4, 12);
         }
-        if (at<float>(object2, 4) > vec3Vector.field_10) vec3Vector.field_10 = at<float>(object2, 4);
+        checked::checkIterator(local.field_0 != 0);
+        checked::checkIterator(addressOf(object2) < at<u32>(u32(local.field_0), 8));
+        if (at<float>(object2, 4) > vec3Vector.field_10) {
+            checked::checkIterator(addressOf(object2) < at<u32>(u32(local.field_0), 8));
+            vec3Vector.field_10 = at<float>(object2, 4);
+        }
+        checked::checkIterator(addressOf(object2) < at<u32>(u32(local.field_0), 8));
         exe::MSVC_Vector12_PushBack(&vec3Vector.field_18, object2);
         auto* child_83 = vec3Vector.field_8.get();
         auto* object3 = advance(object2, 12);
@@ -226,18 +240,31 @@ void ShipClass_BuildBuoyancyElements(ShipClass* self, s32 arg1, s32 arg2, float 
         auto* child_43 = vec3Vector.field_4.get();
         vec3Vector.field_10 = float(3.4028234663852886e+38);
         local.field_0 = 0;
+        checked::checkIteratorRange(addressOf(child_43), vec3Vector.field_8.address);
         Object_13* object5 = nullptr;
         for (;;) {
             child_84 = vec3Vector.field_8.get();
+            checked::checkIteratorRange(vec3Vector.field_4.address, addressOf(child_84));
+            checked::checkIteratorOwner(addressOf(&vec3Vector), addressOf(&vec3Vector));
             if (child_43 == child_84) break;
+            checked::checkIterator(addressOf(&vec3Vector) != 0);
+            checked::checkIterator(addressOf(child_43) < vec3Vector.field_8.address);
             if (vec3Vector.field_10 > at<float>(child_43, 8)) {
+                checked::checkIterator(addressOf(child_43) < vec3Vector.field_8.address);
                 vec3Vector.field_10 = at<float>(child_43, 8);
                 local.field_0 = addressOf(&vec3Vector);
                 object5 = child_43;
             }
-            child_43 += 3;
+            checked::checkIterator(addressOf(child_43) < vec3Vector.field_8.address);
+            child_43 = advance(child_43, 12);
         }
-        if (value3 > at<float>(object5, 4)) value3 = at<float>(object5, 4);
+        checked::checkIterator(local.field_0 != 0);
+        checked::checkIterator(addressOf(object5) < at<u32>(u32(local.field_0), 8));
+        if (value3 > at<float>(object5, 4)) {
+            checked::checkIterator(addressOf(object5) < at<u32>(u32(local.field_0), 8));
+            value3 = at<float>(object5, 4);
+        }
+        checked::checkIterator(addressOf(object5) < at<u32>(u32(local.field_0), 8));
         exe::MSVC_Vector12_PushBack(&vec3Vector.field_28, object5);
         auto* child_85 = vec3Vector.field_8.get();
         auto* object7 = advance(object5, 12);
@@ -272,12 +299,20 @@ void ShipClass_BuildBuoyancyElements(ShipClass* self, s32 arg1, s32 arg2, float 
             }
             const u32 value_30 = vec3Vector.field_30;
             u32 value_2C = vec3Vector.field_2C;
-            if (value_2C > value_30) value_2C = vec3Vector.field_2C;
+            if (value_2C > value_30) {
+                checked::checkIterator(false);
+                value_2C = vec3Vector.field_2C;
+            }
+            checked::checkIteratorRange(value_2C, vec3Vector.field_30);
             vec3Vector.field_7C = exe::ShipClass_SampleHullProfileY(&vec3Vector.field_28, value_2C, &vec3Vector.field_28, value_30, vec3Vector.field_80);
             const u32 value_20 = vec3Vector.field_20;
             u32 value_1C = vec3Vector.field_1C;
             vec3Vector.field_68 = vec3Vector.field_7C;
-            if (value_1C > value_20) value_1C = vec3Vector.field_1C;
+            if (value_1C > value_20) {
+                checked::checkIterator(false);
+                value_1C = vec3Vector.field_1C;
+            }
+            checked::checkIteratorRange(value_1C, vec3Vector.field_20);
             vec3Vector.field_6C = exe::ShipClass_SampleHullProfileY(&vec3Vector.field_18, value_1C, &vec3Vector.field_18, value_20, vec3Vector.field_80);
             const double value_7C = vec3Vector.field_7C;
             auto* shipClass_142 = vec3Vector.shipClass_14.get();
@@ -315,10 +350,14 @@ void ShipClass_AppendModelType54Pointers_Provisional(ShipClass* self) {
     auto* child_4 = object->field_4.get();
     struct { Object_15 part; u8 rest[4]; } local_{};
     Object_15& local = local_.part;
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     for (;;) {
         auto* damageToDeath = self->damageToDeath.get();
         auto* child_5C = damageToDeath->field_5C.get();
+        checked::checkIteratorRange(at<u32>(&damageToDeath->field_54, 4), addressOf(child_5C));
+        checked::checkIterator(addressOf(object) == addressOf(&damageToDeath->field_54));
         if (child_4 == child_5C) return;
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         const s32 context = self->field_6BC.context;
         const s32 value_0 = child_4->field_0;
         auto* gameResource = &self->field_6BC;
@@ -331,8 +370,10 @@ void ShipClass_AppendModelType54Pointers_Provisional(ShipClass* self) {
         }
         else {
             auto* child_82 = gameResource->field_8.get();
+            checked::checkIteratorRange(context, addressOf(child_82));
             exe::GameResource_Type54List_InsertOne(gameResource, &local.field_4, gameResource, child_82, &local);
         }
+        checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         child_4 = advance(child_4, 4);
     }
 }

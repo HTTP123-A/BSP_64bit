@@ -1,5 +1,6 @@
 // xmenu661b50y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu661b50y_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -48,10 +49,12 @@ void HudSupportManager_StepSlotRingScroll(HudSupportManager* self, float dt) {
                 auto* child_02 = (*self->field_3E4.get()).get();
                 if (self->field_2C4 > 0) {
                     do {
+                        checked::checkIterator(addressOf(child_02) != self->field_3E4.address);
                         child_02 = child_02->field_0.get();
                         ++value2;
                     } while (value2 < self->field_2C4);
                 }
+                checked::checkIterator(addressOf(child_02) != self->field_3E4.address);
                 if (child_02->field_14 != 0 || !(1.0f - self->field_2BC > 0.6f)) break;
                 string2.construct(pointer<char>(kText_icon_L_Icon));
                 callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_AC, &string2, 1), 19, {s32(floatBits(0.6f))});
@@ -85,10 +88,12 @@ void HudSupportManager_StepSlotRingScroll(HudSupportManager* self, float dt) {
                 auto* child_04 = (*self->field_3E4.get()).get();
                 if (self->field_2C4 > 0) {
                     do {
+                        checked::checkIterator(addressOf(child_04) != self->field_3E4.address);
                         child_04 = child_04->field_0.get();
                         ++value4;
                     } while (value4 < self->field_2C4);
                 }
+                checked::checkIterator(addressOf(child_04) != self->field_3E4.address);
                 if (child_04->field_14 != 0 || !(1.0f - self->field_2BC > 0.6f)) break;
                 string.construct(pointer<char>(kText_icon_L_Icon));
                 callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_B8, &string, 1), 19, {s32(floatBits(0.6f))});
@@ -138,17 +143,19 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
     s32 value2{};
     float x_14{};
     void* p{};
-    s32 value_18{};
     u32* child_42{};
     s32 value_103{};
     for (;;) {
         local6.field_10.address = object->field_4.address;
+        checked::checkIteratorOwner(local4.field_0.address, addressOf(object));
         if (child_0 == local6.field_10.get()) return;
+        checked::checkIteratorNode(local4.field_0.address, addressOf(child_0));
         local2.field_0 = 0;
         s32 value_104 = child_0->field_10;
         if (value_104 == 0) value_104 = game::exe::var::data::data_E198EC;
         local2.field_4 = value_104;
         callVirtual(writer, 1, {local2.field_0, local2.field_4});
+        checked::checkIterator(addressOf(child_0) != at<u32>(local4.field_0.address, 4));
         callVirtual(writer, 1, {0, kText_inputSettings});
         auto* child_02 = child_0->field_24->field_0.get();
         void* child_05 = &child_0->field_20;
@@ -157,9 +164,9 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
         for (;;) {
             p = &child_0->field_20;
             local6.field_18.address = child_0->field_24.address;
-            if (!child_05 || child_05 != p) child_05 = local3.field_0.get();
+            checked::checkIteratorOwner(addressOf(child_05), addressOf(p));
             if (child_02 == local6.field_18.get()) break;
-            if (!child_05) child_05 = local3.field_0.get();
+            checked::checkIteratorNode(addressOf(child_05), addressOf(child_02));
             local2.field_0 = 0;
             value_10 = child_02->field_10;
             if (value_10 == 0) value_10 = game::exe::var::data::data_E198EC;
@@ -168,8 +175,9 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
             value2 = 0;
             value = 0;
             for (;;) {
-                value_18 = child_02->field_18;
-                object2 = pointer<Object_25>(child_02->field_18 + value);
+                checked::checkIterator(addressOf(child_02) != at<u32>(local3.field_0.address, 4));
+                checked::checkIndex<20>(advance(child_02, 0x14), value2);
+                object2 = pointer<Object_25>(u32(child_02->field_18) + u32(value));
                 if (object2->field_0 != -1) {
                     callVirtual(writer, 1, {1, value2});
                     callVirtual(writer, 3, {0, kText_deviceType, 1, object2->field_0});
@@ -184,17 +192,27 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
                         callVirtual(writer, 3, {0, kText_slider, taggedValue.tag, at<s32>(&taggedValue, 4)});
                     }
                     child_4 = local3.field_4.get();
+                    checked::checkIterator(addressOf(child_4) != at<u32>(local3.field_0.address, 4));
                     n2C = exe::STL_BitVectorMap_Index_N2C(&local4.field_4->field_80, &child_4->field_C);
                     child_82 = n2C->field_8.get();
+                    checked::checkIteratorRange(addressOf(child_82), n2C->field_C);
+                    checked::checkIterator(n2C != nullptr);
                     local7.field_4.address = addressOf(child_82);
                     local7.field_8 = 0u;
+                    checked::checkIterator(n2C != nullptr);
                     local7.field_0.address = addressOf(n2C);
                     exe::STL_BitIterator_Advance(&local7, value2);
                     child_03 = local7.field_0.get();
                     child_42 = local7.field_4.get();
-                    if (!child_03 || !child_42) child_03 = local7.field_0.get();
+                    if (!child_03) {
+                        checked::checkIterator(false);
+                        checked::checkIterator(false);
+                    }
+                    checked::checkIterator(child_03 && child_42);
                     child_8 = child_03->field_8.get();
-                    if (addressOf(child_8) > child_03->field_C) child_03 = local7.field_0.get();
+                    checked::checkIteratorRange(addressOf(child_8), child_03->field_C);
+                    const u32 bit = (u32(s32(addressOf(child_42) - addressOf(child_8)) >> 2) << 5) + local7.field_8;
+                    checked::checkIterator(bit < at<u32>(child_03, 0));
                     local6.field_0 = 3;
                     taggedValue2.tag = 3;
                     local6.field_4 = 0;
@@ -223,10 +241,13 @@ void InputSettings_WriteKeyboardArchive(InputSettings* self, Object_12* writer) 
         bsp.model.address = addressOf(object3);
         for (;;) {
             local6.field_20.address = object3->field_4.address;
+            checked::checkIteratorOwner(bsp.model.address, addressOf(object3));
             if (child_04 == local6.field_20.get()) break;
+            checked::checkIteratorNode(bsp.model.address, addressOf(child_04));
             x_14 = child_04->field_14;
             local2.field_0 = 2;
             local2.field_4 = bitsOf(x_14);
+            checked::checkIterator(addressOf(child_04) != at<u32>(bsp.model.address, 4));
             local.field_0 = 0;
             value_103 = child_04->field_10;
             if (value_103 == 0) value_103 = game::exe::var::data::data_E198EC;

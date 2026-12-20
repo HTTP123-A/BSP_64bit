@@ -1,5 +1,6 @@
 // xsave6aedc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsave6aedc0e_calls.h"
 
 namespace game::xsave6aedc0e {
@@ -191,7 +192,9 @@ void MissionSave_NameTablesByIntKey(MissionSave* self, MissionSave* missionSave,
                 leave = true;
                 break;
             }
-            if (value5 >= u32(at<s32>(&string, 64) - s32(addressOf(p)) >> 2)) break;
+            const u32 count = u32((at<s32>(&string, 64) - s32(addressOf(p))) >> 2);
+            if (value5 >= count) break;
+            checked::checkIterator(value5 < count);
             luaObject.owned.characters.address = bitsOf(p[s32(value5)]);
             exe::LuaObject_CopyConstruct(&luaObject.kind, advance(&string, 92));
             exe::MissionSave_NameTablesByNumberKey_placed(advance(&string, 16), 0, &luaObject.kind);
@@ -631,7 +634,10 @@ void MissionSave_EncodeTableByNumberKey(MissionSave* self, s32 extra, s32 arg1, 
         u32 value10 = 0u;
         for (;;) {
             float* p2 = pointer<float>(at<s32>(&string, 192));
-            if (!p2 || value10 >= u32(at<s32>(&string, 196) - s32(addressOf(p2)) >> 2)) break;
+            if (!p2) break;
+            const u32 count = u32((at<s32>(&string, 196) - s32(addressOf(p2))) >> 2);
+            if (value10 >= count) break;
+            checked::checkIterator(value10 < count);
             value2 &= 0xFFFFFF00u;
             at<s32>(&luaObject, 28) = 0;
             luaObject.owned.characters.address = bitsOf(p2[s32(value10)]);

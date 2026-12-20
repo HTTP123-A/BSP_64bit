@@ -1,5 +1,6 @@
 // xships4ac990e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships4ac990e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -40,25 +41,19 @@ void function_4AD2A0() {
         object_5 = g_E187DC.get();
         object_52 = g_E187E0.get();
         if (!object_5 || value >= u32(s32(addressOf(object_52) - addressOf(object_5)) >> 2)) break;
-        auto* child_0 = object_5->items_0[s32(value)].get();
+        auto* child_0 = advance(&object_5->items_0[0], s32(value << 2))->get();
         if (child_0) {
             callVirtual(child_0, 0, {1});
             object_52 = g_E187E0.get();
             object_5 = g_E187DC.get();
         }
-        if (!object_5 || value >= u32(s32(addressOf(object_52) - addressOf(object_5)) >> 2)) object_5 = g_E187DC.get();
-        object_5->items_0[s32(value)].address = 0;
+        checked::checkIterator(object_5 && value < u32(s32(addressOf(object_52) - addressOf(object_5)) >> 2));
+        advance(&object_5->items_0[0], s32(value << 2))->address = 0;
         ++value;
     }
-    Object_5* object_53{};
-    if (object_5 <= object_52) {
-        object_53 = object_52;
-    }
-    else {
-        object_53 = g_E187E0.get();
-        object_5 = g_E187DC.get();
-    }
-    if (object_5 > object_53) object_53 = g_E187E0.get();
+    checked::checkIteratorRange(addressOf(object_5), addressOf(object_52));
+    auto* object_53 = object_52;
+    checked::checkIteratorRange(addressOf(object_5), addressOf(object_53));
     if (object_5 == object_52) return;
     const s32 value2 = s32(addressOf(object_53) - addressOf(object_52)) >> 2;
     const s32 value3 = value2 * 4;

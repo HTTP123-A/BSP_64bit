@@ -1,5 +1,6 @@
 // xmenu5f9cf0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu5f9cf0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -221,11 +222,12 @@ void HudOrder_LeaveUnit() {
 
 // 5FCF50
 void function_5FCF50(Object_11* self) {
+    checked::checkIterator(at<u32>(self, 0) != 0);
     auto* child_4 = self->field_4.get();
     if (child_4->field_13D != 0) {
         auto* child_8 = child_4->field_8.get();
         self->field_4.address = addressOf(child_8);
-        if (child_8->field_13D == 0) return;
+        checked::checkIterator(child_8->field_13D == 0);
         return;
     }
     auto* child_0 = child_4->field_0.get();
@@ -252,7 +254,7 @@ void function_5FCF50(Object_11* self) {
             if (child_42->field_13D != 0) break;
         }
     }
-    if (self->field_4->field_13D != 0) return;
+    checked::checkIterator(self->field_4->field_13D == 0);
     self->field_4.address = addressOf(child_42);
 }
 
@@ -298,6 +300,7 @@ Object_18* function_5FD4B0(Object_17* self, Object_18* object, s32 arg2) {
     const s32 result = exe::function_5FD120(self, arg2);
     Object_19 local{};
     local.field_4 = result;
+    checked::checkIterator(addressOf(self) != 0);
     const s32 value_4 = self->field_4;
     local.field_0.address = addressOf(self);
     Object_19 local2{};
@@ -384,9 +387,12 @@ void HudPauseScreen_ShowPage(HudPauseScreen* self, s32 secondPage, s32 multiplay
                 auto* object = &self->objectiveList;
                 for (;;) {
                     auto* child_4 = object->field_4.get();
+                    checked::checkIterator(addressOf(object) == addressOf(object));
                     if (child_0 == child_4) break;
+                    checked::checkIterator(u32(addressOf(child_0)) != at<u32>(object, 4));
                     auto* child_8 = child_0->field_8.get();
                     if (child_8) callVirtual(child_8, 1, {1});
+                    checked::checkIterator(u32(addressOf(child_0)) != at<u32>(object, 4));
                     child_0 = child_0->field_0.get();
                 }
                 auto* child_42 = object->field_4.get();
@@ -423,9 +429,12 @@ void HudPauseScreen_ShowPage(HudPauseScreen* self, s32 secondPage, s32 multiplay
                 auto* object2 = &self->objectiveList;
                 for (;;) {
                     auto* child_44 = object2->field_4.get();
+                    checked::checkIterator(addressOf(object2) == addressOf(object2));
                     if (child_04 == child_44) break;
+                    checked::checkIterator(u32(addressOf(child_04)) != at<u32>(object2, 4));
                     auto* child_82 = child_04->field_8.get();
                     if (child_82) callVirtual(child_82, 1, {1});
+                    checked::checkIterator(u32(addressOf(child_04)) != at<u32>(object2, 4));
                     child_04 = child_04->field_0.get();
                 }
                 auto* child_45 = object2->field_4.get();

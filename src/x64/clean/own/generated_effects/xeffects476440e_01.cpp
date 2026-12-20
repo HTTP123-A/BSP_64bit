@@ -1,5 +1,6 @@
 // xeffects476440e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects476440e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -203,7 +204,9 @@ void CloudClassRegistry_DeleteAllClasses(CloudClassRegistry* self) {
     for (;;) {
         auto* singleton2 = exe::CloudClassRegistry_GetSingleton(0);
         auto* child_42 = singleton2->field_4.field_4.get();
+        checked::checkIteratorOwner(addressOf(child_02), addressOf(singleton2) + 4);
         if (child_0 == child_42) break;
+        checked::checkIteratorNode(addressOf(child_02), addressOf(child_0));
         auto* child_14 = child_0->field_14.get();
         if (child_14) {
             callVirtual(child_14, 0, {1});
@@ -227,8 +230,8 @@ void CloudClassRegistry_DeleteAllClasses(CloudClassRegistry* self) {
 
 // 47BE80
 s32 function_47BE80(Object_34* self, s32 arg1) {
-    const s32 value_4 = self->field_4;
-    return arg1 * 84 + self->field_4;
+    checked::checkIndex<84>(self, arg1);
+    return s32(u32(arg1) * 84 + self->field_4);
 }
 
 x32::Rep rows[] = {

@@ -57,19 +57,20 @@ Holder* nearestSite(s32 side, const Plane* plane, float* distance, u32 forBigPla
 bool isOnFinalWay(const AirBase* base, const Plane* plane) {                 // low, in front of the runway and with the nose on it: it need not fly the circle
     if (!plane || (!plane->isLanding && (plane->state == kShown || plane->state == kTakingOffOrLanding))) return false;
     if (!plane->isFlying()) return true;
-    if (const Unit* below = call<const Unit*>(::game::exe::fn::entity::ancestor, plane, {1}); below && (isKind(below, kAirfieldKind) || isKind(below, kMotherShip))) return true;
+    const auto below = [plane] { return call<const Unit*>(::game::exe::fn::entity::ancestor, plane, {1}); };                                // 6C3B65, 6C3B72, 6C3B8A: asked each time
+    if (below() && (isKind(below(), kAirfieldKind) || isKind(below(), kMotherShip))) return true;
     const Holder* h = base->holder.get();
     const Vec3 place = placeOf(plane);
     Vec3 room, local = *call<const Vec3*>(::game::exe::fn::planes::fromTouchdown, h, {&room, &place});
-    const float back = callFloat(::game::exe::fn::planes::setback, h);
-    local.z -= back * 1.5f;
+    const auto back = [h] { return callFloat(::game::exe::fn::planes::setback, h); };                                                             // 6C3BD2, 6C3C80, 6C3D52: asked each time
+    local.z -= back() * 1.5f;
     if (local.y > 5.0f - 2.0f * std::tan(tuningNumber(0x4E4)) * local.z) return false;
     const float half = h->width * 0.5f;
     local.x = local.x > 0.0f ? std::max(0.0f, local.x - half) : std::min(0.0f, local.x + half);
-    const float away = length(local) - back * 1.5f;
+    const float away = length(local) - back() * 1.5f;
     if (away > tuningNumber(0x4F0) * 1.1f) return false;
     const float nose = callVirtualFloat(plane, 20);
-    const bool isAhead = std::fabs(local.x) < 1.0f && local.z > -2.0f * back;
+    const bool isAhead = std::fabs(local.x) < 1.0f && local.z > -2.0f * back();
     const float way = isAhead ? h->heading : headingOf(*call<const Vec3*>(::game::exe::fn::planes::touchdownInWorld, h, {&room}) - place);
     if (std::fabs(wrapAngle(nose - h->heading)) >= kQuarterTurn) return false;
     return std::fabs(wrapAngle(nose - way)) < interpolateClamped(0.0f, 0.5235988f, tuningNumber(0x4F0) * 1.25f, kQuarterTurn, away);
@@ -148,9 +149,17 @@ float landingStep(AirBase* base, Squadron* squadron, float) {                // 
 void onSquadronEnded(void* watcher, const void* news) {                      // it waited to land
     const void* ended = callVirtual<const void*>(news, 1);
     auto& queue = at<Array<QueuedSquadron>>(watcher, 0x14);
-    const auto* left = std::remove_if(queue.begin(), queue.end(), [ended](const QueuedSquadron& one) { return one.squadron.get() == ended; });
+    constexpr u32 stride = sizeof(QueuedSquadron);
+    const u32 end = queue.items.address + queue.count * stride;
+    Ref<QueuedSquadron> left = queue.items;
+    for (auto item = queue.items; item.address != end; item.address += stride) {
+        if (item.get()->squadron.get() == ended) continue;
+        if (left.address != item.address) *left.get() = *item.get();
+        left.address += stride;
+    }
     unwatch(ended, watcher);
-    queue.count = static_cast<s32>(left - queue.begin());
+    const u32 after = queue.items.address + queue.count * stride;
+    queue.count -= static_cast<s32>(after - left.address) / static_cast<s32>(stride);
 }
 
 // ---- slots
@@ -200,7 +209,7 @@ s32 freeSlot(AirBase* base) {                                                // 
     made.state = kSlotFree;
     made.unknown50 = 9;                                                      // ? belongs to no player
     setRef(made.base, base);
-    call(::game::exe::fn::planes::copySlot, base->slot(base->slotCount), {&made});
+    if (Slot* to = base->slot(base->slotCount)) call(::game::exe::fn::planes::copySlot, to, {&made});                                          // 6C73CB: the placement new skips a null place
     callVirtual(&made, 0, {0});                                              // as 6C7210: the model slot ends; its two watchers say goodbye to the observer list
     return base->slotCount++;
 }

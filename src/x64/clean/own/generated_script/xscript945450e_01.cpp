@@ -1,5 +1,6 @@
 // xscript945450e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript945450e_calls.h"
 
 namespace game::xscript945450e {
@@ -138,6 +139,7 @@ Object_7* SpawnManager_LuaIsIDRequested(SpawnManager* self, s32 arg1) {
             yes = false;
         }
         value2 = u8(value2) | yes;
+        checked::checkIterator(child_0 != self->field_4.get());
         child_0 = child_0->field_0.get();
         if (u8(value2) != 0) break;
     }

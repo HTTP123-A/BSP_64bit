@@ -1,5 +1,6 @@
 // xsharedbbc4e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsharedbbc4e0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -74,9 +75,11 @@ void SingletonLifetime_Unregister(SingletonLifetime* self, s32 arg1) {
     if (arg1 != 0 && exe::PointerVector_Count(self) != 0u) {
         u32 value = 0u;
         do {
+            checked::checkIndex<4>(self, value);
             auto* child_4 = self->field_4.get();
-            if (child_4[s32(value)] == arg1) {
-                self->field_4.get()[s32(value)] = 0;
+            if (*advance(child_4, s32(value * 4)) == arg1) {
+                checked::checkIndex<4>(self, value);
+                *advance(self->field_4, s32(value * 4)) = 0;
                 return;
             }
             ++value;
@@ -88,6 +91,7 @@ void SingletonLifetime_Unregister(SingletonLifetime* self, s32 arg1) {
 void SingletonLifetime_Register(SingletonLifetime* self, s32 arg1) {
     s32 local{};
     local = arg1;
+    checked::checkIteratorRange(at<u32>(self, 4), at<u32>(self, 8));
     if (local != 0) exe::PointerVector_Append(self, &local);
 }
 

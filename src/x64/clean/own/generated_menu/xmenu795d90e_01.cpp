@@ -1,5 +1,6 @@
 // xmenu795d90e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu795d90e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -85,6 +86,7 @@ void MovieCameraKeyframe_ConvertAnchorSpace(MovieCameraKeyframe* self, s32 arg1)
 s32 function_796EE0(Object_5* self) {
     auto* child_6C = self->field_6C.get();
     auto* child_6C2 = (*child_6C).get();
+    checked::checkIterator(addressOf(child_6C2) != addressOf(child_6C));
     return child_6C2->field_8;
 }
 
@@ -95,9 +97,15 @@ bool MovieCameraTrack_HasActiveKeyForEntity(MovieCameraTrack* self, s32 arg1) {
         auto* object = &self->field_68;
         for (;;) {
             auto* child_4 = object->field_4.get();
+            checked::checkIterator(addressOf(object) == addressOf(object));
             if (child_0 == child_4) break;
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             const s32 value_F8 = child_0->movieKeyframe_8->field_F8;
-            if (value_F8 != 0 && value_F8 != 3 && child_0->movieKeyframe_8->field_1C == arg1) return true;
+            if (value_F8 != 0 && value_F8 != 3) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+                if (child_0->movieKeyframe_8->field_1C == arg1) return true;
+            }
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             child_0 = child_0->field_0.get();
         }
     }
@@ -115,6 +123,7 @@ void MovieCameraTrack_SyncTimeToCurrentKey(MovieCameraTrack* self, s32 arg1) {
     auto* child_4 = self->field_68.field_4.get();
     auto* object = &self->field_68;
     auto* child_0 = child_4->field_0.get();
+    checked::checkIterator(addressOf(child_0) != addressOf(child_4));
     auto* movieKeyframe_7C2 = self->movieKeyframe_7C.get();
     if (movieKeyframe_7C2 == child_0->movieKeyframe_8.get() || self->field_74->field_3B0 != movieKeyframe_7C2->field_F0) {
         self->field_74->field_3B0 = movieKeyframe_7C2->field_F0;
@@ -124,7 +133,12 @@ void MovieCameraTrack_SyncTimeToCurrentKey(MovieCameraTrack* self, s32 arg1) {
     Object_11 local{};
     local.field_4.address = addressOf(child_02);
     local.field_0.address = addressOf(object);
-    while (child_02->movieKeyframe_8.get() != self->movieKeyframe_7C.get()) child_02 = child_02->field_0.get();
+    for (;;) {
+        checked::checkIterator(addressOf(child_02) != at<u32>(object, 4));
+        if (child_02->movieKeyframe_8.get() == self->movieKeyframe_7C.get()) break;
+        checked::checkIterator(addressOf(child_02) != at<u32>(object, 4));
+        child_02 = child_02->field_0.get();
+    }
     local.field_4.address = addressOf(child_02);
     u32 local2[2]{};
     exe::function_796680(&local, local2, 0);
@@ -139,17 +153,27 @@ void MovieCameraTrack_AdvanceCurrentKey(MovieCameraTrack* self) {
     if (!self->movieKeyframe_7C) return;
     auto* object = &self->field_68;
     auto* child_0 = self->field_68.field_4->field_0.get();
-    while (child_0->movieKeyframe_8.get() != self->movieKeyframe_7C.get()) child_0 = child_0->field_0.get();
+    for (;;) {
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+        if (child_0->movieKeyframe_8.get() == self->movieKeyframe_7C.get()) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+        child_0 = child_0->field_0.get();
+    }
+    checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
     auto* movieKeyframe_8 = child_0->movieKeyframe_8.get();
     const float x = movieKeyframe_8->field_F4 + movieKeyframe_8->field_F0;
+    checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
     auto* child_02 = child_0->field_0.get();
     auto* child_4 = object->field_4.get();
     float x_F0{};
+    checked::checkIterator(addressOf(object) == addressOf(object));
     if (child_02 == child_4) {
         child_02 = child_02->field_4.get();
+        checked::checkIterator(addressOf(child_02) != at<u32>(object, 4));
         x_F0 = 999999.0f;
     }
     else {
+        checked::checkIterator(addressOf(child_02) != at<u32>(object, 4));
         x_F0 = child_02->movieKeyframe_8->field_F0;
     }
     if (!(x > x_F0)) {
@@ -159,6 +183,7 @@ void MovieCameraTrack_AdvanceCurrentKey(MovieCameraTrack* self) {
             return;
         }
     }
+    checked::checkIterator(addressOf(child_02) != at<u32>(object, 4));
     auto* movieKeyframe_82 = child_02->movieKeyframe_8.get();
     self->movieKeyframe_7C.address = addressOf(movieKeyframe_82);
     self->field_74->field_3B0 = movieKeyframe_82->field_F0;
@@ -170,8 +195,14 @@ MovieKeyframe* MovieCameraTrack_FindKeyById(MovieCameraTrack* self, s32 id) {
     auto* object = &self->field_68;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return nullptr;
-        if (s16(child_0->movieKeyframe_8->field_DA) == id) return child_0->movieKeyframe_8.get();
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+        if (s16(child_0->movieKeyframe_8->field_DA) == id) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+            return child_0->movieKeyframe_8.get();
+        }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -181,6 +212,10 @@ float function_797CD0(Object_13* self) {
     if (self->field_70 == 0) return 0.0f;
     auto* object = &self->field_68;
     auto* child_4 = object->field_4->field_4.get();
+    if (addressOf(child_4) == at<u32>(object, 4)) {
+        checked::checkIterator(false);
+        checked::checkIterator(addressOf(child_4) != at<u32>(object, 4));
+    }
     auto* child_8 = child_4->field_8.get();
     return child_8->field_F4 + child_8->field_F0;
 }
@@ -191,9 +226,18 @@ s32 MovieCameraTrack_FirstActiveKeyEntity(MovieCameraTrack* self) {
     auto* object = &self->field_68;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return 0;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         const s32 value_F8 = child_0->movieKeyframe_8->field_F8;
-        if (value_F8 != 0 && value_F8 != 3 && child_0->movieKeyframe_8->field_1C != 0) return child_0->movieKeyframe_8->field_1C;
+        if (value_F8 != 0 && value_F8 != 3) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+            if (child_0->movieKeyframe_8->field_1C != 0) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+                return child_0->movieKeyframe_8->field_1C;
+            }
+        }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -204,13 +248,20 @@ void MovieCameraTrack_ResetCuesAfterRewind(MovieCameraTrack* self, float x1) {
     auto* object = &self->field_68;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_0 == child_4) return;
-        if (child_0->movieKeyframe_8->field_F8 != 0 && child_0->movieKeyframe_8->field_F0 > x1) {
-            auto* movieKeyframe_8 = child_0->movieKeyframe_8.get();
-            movieKeyframe_8->field_F8 = 0;
-            auto* child_E4 = movieKeyframe_8->field_E4.get();
-            if (child_E4) callVirtual(child_E4, 11);
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+        if (child_0->movieKeyframe_8->field_F8 != 0) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+            if (child_0->movieKeyframe_8->field_F0 > x1) {
+                checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+                auto* movieKeyframe_8 = child_0->movieKeyframe_8.get();
+                movieKeyframe_8->field_F8 = 0;
+                auto* child_E4 = movieKeyframe_8->field_E4.get();
+                if (child_E4) callVirtual(child_E4, 11);
+            }
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -221,12 +272,16 @@ void MovieCameraTrack_ForwardToKeyModifiers(MovieCameraTrack* self, float value)
     auto* object = &self->field_68;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(object), addressOf(child_0));
         const s32 value_F8 = child_0->movieKeyframe_8->field_F8;
         if (value_F8 != 0 && value_F8 != 3) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
             auto* movieKeyframe_8 = child_0->movieKeyframe_8.get();
             if (movieKeyframe_8->field_E4) callVirtual(movieKeyframe_8->field_E4.get(), 4, {value});
         }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -237,9 +292,15 @@ void MovieCameraTrack_TickActiveKeys(MovieCameraTrack* self, float x1) {
     auto* object = &self->field_68;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_0 == child_4) return;
+        checked::checkIteratorNode(addressOf(object), addressOf(child_0));
         const s32 value_F8 = child_0->movieKeyframe_8->field_F8;
-        if (value_F8 != 0 && value_F8 != 3) exe::MovieKeyframe_Tick(child_0->movieKeyframe_8, x1);
+        if (value_F8 != 0 && value_F8 != 3) {
+            checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
+            exe::MovieKeyframe_Tick(child_0->movieKeyframe_8, x1);
+        }
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
 }
@@ -257,22 +318,29 @@ void MovieCameraTrack_GetKeyTimeSpan(MovieCameraTrack* self, float* to, float* t
     *to2 = 999999.0f;
     for (;;) {
         auto* child_4 = object->field_4.get();
+        checked::checkIteratorOwner(addressOf(object), addressOf(object));
         if (child_0 == child_4) return;
         bool yes{};
         if (arg3 < 0) {
+            checked::checkIteratorNode(addressOf(object), addressOf(child_0));
             yes = child_0->movieKeyframe_8.get() == self->movieKeyframe_7C.get();
         }
         else {
+            checked::checkIteratorNode(addressOf(object), addressOf(child_0));
             yes = s16(child_0->movieKeyframe_8->field_DA) == arg3;
         }
         if (yes) break;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         *to = child_0->movieKeyframe_8->field_F0;
+        checked::checkIterator(addressOf(child_0) != at<u32>(object, 4));
         child_0 = child_0->field_0.get();
     }
     auto* child_42 = object->field_4.get();
+    checked::checkIterator(addressOf(object) == addressOf(object));
     if (child_0 != child_42) {
         u32 local[2]{};
         auto* result = exe::function_793400(local, object, child_0);
+        checked::checkIteratorNode(at<u32>(result, 0), at<u32>(result, 4));
         *to2 = result->field_4->field_8->field_F0;
     }
 }

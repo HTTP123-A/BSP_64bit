@@ -1,5 +1,6 @@
 // xscene7fd1c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7fd1c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -196,14 +197,18 @@ Object_2* function_7FD1C0(Out_of_range_std* self, Object_2* object, s32 arg2, Ob
 // 7FFD60
 void RaceRecords_DeleteAll() {
     auto* object_9 = g_F87464.get();
+    ::game::checked::checkIteratorRange(addressOf(object_9), addressOf(g_F87468.get()));
     for (;;) {
         auto* object_92 = g_F87468.get();
+        ::game::checked::checkIteratorRange(addressOf(g_F87464.get()), addressOf(object_92));
         if (object_9 == object_92) return;
+        ::game::checked::checkIterator(addressOf(object_9) < addressOf(g_F87468.get()));
         auto* child_0 = object_9->field_0.get();
         if (child_0) {
             callVirtual(child_0, 0, {1});
             object_9->field_0.address = 0;
         }
+        ::game::checked::checkIterator(addressOf(object_9) < addressOf(g_F87468.get()));
         object_9 = advance(object_9, 4);
     }
 }

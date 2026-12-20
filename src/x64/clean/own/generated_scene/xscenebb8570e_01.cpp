@@ -314,12 +314,13 @@ s32 MsarProvider_OpenEntryByIndex(MsarProvider* self, u32 index) {
     if (child_1C) {
         const u32 value = (self->field_20 - s32(addressOf(child_1C))) / 24;
         if (index < value) {
-            auto* child_1C2 = self->field_1C.get();
+            const u32 first = self->field_1C.address;
+            if (!first || u32(index) >= u32(s32(self->field_20 - first) / 24)) call(::game::exe::fn::crt::invalidParameter, 0);
             auto* child_1C3 = self->field_1C.get();
             const s32 value2 = index * 3;
-            auto* object = as<Object_22>(advance(child_1C3, value2 * 8));
+            auto* object = as<Object_22>(advance(child_1C3, s32(u32(value2) * 8)));
             const u32 value_8 = object->field_8;
-            if (at<u8>(child_1C3, value2 * 8 + 16) == 0) {
+            if (at<u8>(object, 16) == 0) {
                 const s32 copyRangeToMemory = exe::Stream_CopyRangeToMemory(self->stream_14, object->field_14, 0, value_8, 0);
                 return copyRangeToMemory;
             }
@@ -354,11 +355,12 @@ s32 MSARFile_FindFileIndex(MSARFile* self, Object_24* object) {
         if (!child_1C) break;
         const u32 value3 = (self->field_20 - s32(addressOf(child_1C))) / 24;
         if (u32(value) >= value3) break;
-        auto* child_1C2 = self->field_1C.get();
+        const u32 first = self->field_1C.address;
+        if (!first || u32(value) >= u32(s32(self->field_20 - first) / 24)) call(::game::exe::fn::crt::invalidParameter, 0);
         auto* child_1C3 = self->field_1C.get();
         const s32 value4 = at<s32>(child_1C3, value2);
         const s32 value_0 = object->field_0;
-        auto* object2 = as<Object_26>(&child_1C3->items_0[value2]);
+        auto* object2 = as<Object_26>(advance(child_1C3, value2));
         if (value4 == value_0) {
             s32 stricmp{};
             if (value4 == 0) {

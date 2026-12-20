@@ -1,5 +1,6 @@
 // clouds.cpp - puffs of clouds: how they are laid out, lit, sorted and drawn; how clouds drift with the wind.
-#include "clouds.h"
+#include "cloud_puffs.h"
+#include "own/native64/marshal_cloud_puffs.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include <algorithm>
 #include "../exe/addresses.h"
@@ -20,76 +21,17 @@ float blurRadius() { return global<float>(::game::exe::var::effects::blurRadiusV
 struct ElementOfCloud { u8 unknown00[0x20]; Ref<void> material; };
 struct IndexBuffer { enum { kOpen = 3, kClose = 4 }; };
 
-Vec3 unitOrNothing(Vec3 v) { const float size = length(v); return size > 0.0f ? v * (1.0f / size) : Vec3{0, 0, 0}; }
+// what the code of the cloud asks of the game more than once, in one place
+void release32(u32 block) { call(::game::exe::fn::crt::free, 0, {block}); }
+void letGoOf(u32 address) { if (address) { Counted<CountedObject> last; last.address = address; last.set(nullptr); } }
+void* geometryOf(const void* cloud) { return call<void*>(exe::fn::effects::geometry, cloud, {0}); }
+void show(const void* node, float opacity) { call(exe::fn::node::setVisibility, node, {opacity, 0}); }
+void placeAt(Cloud* cloud, const Vec3& at) { constexpr int kSetPlace = 12; callVirtual(cloud, kSetPlace, {&at}); }
+template <class T> T* lockOf(void* buffer, int slot) { return callVirtual<T*>(buffer, slot, {0, 0, 0}); }
+void unlockOf(void* buffer, int slot) { callVirtual(buffer, slot); }
 const Matrix& toLocal(const SceneNode* node) { return *call<const Matrix*>(exe::fn::physics::matrixToPart, node); }
 Vec3 turnedBy(Vec3 v, const Matrix& m) { return m.turn().right * v.x + m.turn().up * v.y + m.turn().front * v.z; }
 }  // namespace
-
-// ---- puffs of a kind
-void CloudKind::addPuff(Vec3 place, float angle, float size) {
-    constexpr int kMake = 3;
-    for (const Ref<Puff>& puff : puffs) if (length(place - puff->place) <= puff->size * 0.45f + size * 0.5f) return;
-    auto* made = callVirtual<Puff*>(global<Ref<void>>(exe::var::effects::puffFactory).get(), kMake, {puffs.count, &place, angle, size});
-    if (!made) return;
-    Ref<Puff> one;
-    setRef(one, made);
-    if (puffs.count == puffs.capacity) puffs.reserve(2 * puffs.capacity);
-    puffs.append(one);
-    radius = std::max(radius, length(place) + size);
-    lowest = {std::min(lowest.x, place.x - size), std::min(lowest.y, place.y - size), std::min(lowest.z, place.z - size)};
-    highest = {std::max(highest.x, place.x + size), std::max(highest.y, place.y + size), std::max(highest.z, place.z + size)};
-}
-void CloudKind::sortFrom(Vec3 way) {
-    const Vec3 eye = unitOrNothing(way) * radius;
-    for (Ref<Puff>& puff : puffs) puff->distance = length(eye - puff->place);
-    std::sort(puffs.items.get(), puffs.items.get() + puffs.count, [](const Ref<Puff>& a, const Ref<Puff>& b) { return a->distance > b->distance; });
-}
-float CloudKind::lightThrough(s32 number, float thinness, const Matrix& view) const {                                        // the puffs before it stand nearer to the light
-    const auto onScreen = [&view](const Puff& puff) { return view.pose().toWorld(puff.place); };
-    const Puff& puff = *puffs[number].get();
-    const Vec3 here = onScreen(puff);
-    float light = 1.0f;
-    for (s32 i = 0; i < number; ++i) {
-        const Puff& other = *puffs[i].get();
-        const Vec3 there = onScreen(other);
-        const float apart = std::hypot(here.x - there.x, here.y - there.y);
-        light *= std::clamp(apart / (other.size + puff.size) + thinness, 0.0f, 1.0f);
-    }
-    return light;
-}
-void CloudKind::blurLight(int which, float blur) {                        // the mean of the light of all puffs nearby; its own counts twice
-    for (const Ref<Puff>& puff : puffs) {
-        float sum = puff->light[which], count = 1.0f;
-        for (const Ref<Puff>& other : puffs) {
-            if (length(other->place - puff->place) >= puff->size * blur) continue;
-            sum += other->light[which];
-            count += 1.0f;
-        }
-        puff->shade[which] = sum / count;
-    }
-}
-float CloudKind::computeLight(int which, Vec3 toLight, float thinness, float blur) {
-    if (puffs.isEmpty()) return 0.0f;
-    constexpr float kLightDistance = 1000.0f;
-    sortFrom(toLight * -1.0f);
-    const Vec3 eye = toLight * kLightDistance, middle{0, 0, 0}, up = toLight.y > 0.9f ? Vec3{0, 0, 1} : Vec3{0, 1, 0};
-    Matrix view;
-    callRegisters(exe::fn::cameraInput::lookAt, &view, &eye, {&middle, up.x, up.y, up.z});
-    float sum = 0.0f;
-    for (s32 i = 0; i < puffs.count; ++i) {
-        puffs[i]->light[which] = lightThrough(i, thinness, view);
-        sum += puffs[i]->light[which];
-        puffs[i]->opacity = static_cast<u8>(static_cast<s32>(randomBetween(0.6f, 0.75f) * 255.0f));
-    }
-    blurLight(which, blur);
-    const float half = (highest.y - lowest.y) * 0.5f, middleHeight = lowest.y + half;                                         // the lower half gets dark
-    for (const Ref<Puff>& puff : puffs) {
-        const float depth = std::clamp(std::max(middleHeight - puff->place.y, 0.0f) / half, 0.0f, 1.0f);
-        puff->shade[0] *= 1.0f - depth;
-        puff->shade[1] = depth;
-    }
-    return sum / static_cast<float>(puffs.count);
-}
 
 // ---- a cloud in the sky
 void Cloud::light() {
@@ -97,31 +39,29 @@ void Cloud::light() {
     if (hasLight) return;
     const Matrix inverse = toLocal(this);
     const Vec3 ways[2] = {kind->sky->sun->direction, {0.0f, -1.0f, 0.0f}};
-    for (int which = 0; which < 2; ++which) brightness[which] = kind->computeLight(which, unit(turnedBy(unit(ways[which]), inverse)), density(), blurRadius());
-    auto* to = callVirtual<PuffCorner*>(corners.get(), kOpen, {0, 0, 0});
-    if (to) callVia<u32>(k3_00BC33B0, ::game::exe::fn::weatherLayerSet::forEachLayerSlot8, kind, {to});
-    callVirtual(corners.get(), kClose);
+    for (int which = 0; which < 2; ++which) brightness[which] = puffsOf(kind.get()).computeLight(which, normalizedAsExe(turnedBy(normalizedAsExe(ways[which]), inverse)), density(), blurRadius());
+    auto* to = lockOf<PuffCorner>(corners.get(), kOpen);
+    if (to) callVia<u32>(k3_00BC33B0, ::game::exe::fn::weatherLayerSet::forEachLayerSlot8, kind, {to});   // guard: no room from the card; the exe (BBE73B) writes the corners to address 0
+    unlockOf(corners.get(), kClose);
     hasLight = 1;
 }
 void Cloud::returnWhenUnseen(Vec3 camera) {                               // it begins its way again, but only when nobody sees that either
-    constexpr int kSetPlace = 12;
     constexpr float kUnseenFrom = 2500.0f;
     if (length(drifted) == 0.0f) return;
     const Vec3 start = place() - drifted;
     if (distanceFrom(camera, start) < kUnseenFrom) return;
-    callVirtual(this, kSetPlace, {&start});
+    placeAt(this, start);
     drifted = {0, 0, 0};
 }
 void Cloud::drift(const Sky& sky, float seconds) {
-    constexpr int kSetPlace = 12;
     constexpr float kWindFactor = 30.0f;
     const Vec3 way = sky.atmosphere->wind * (seconds * sky.atmosphere->windSpeed * kWindFactor);
     drifted = drifted + way;
     const Vec3 now = place() + way;
-    callVirtual(this, kSetPlace, {&now});
+    placeAt(this, now);
 }
 void Cloud::setMaterial() {
-    const auto* element = call<const ElementOfCloud*>(exe::fn::effects::part, call<void*>(exe::fn::effects::geometry, this, {0}), {0});
+    const auto* element = call<const ElementOfCloud*>(exe::fn::effects::part, geometryOf(this), {0});
     void* material = element->material.get();
     const auto set = [material](u32 function, const char* name, const void* value) { const OwnedString text(name); call(function, material, {&text, value}); };
     const Sky& sky = *static_cast<const Ref<Sky>*>(material)[3].get();    // whom the material belongs to
@@ -142,15 +82,16 @@ void Cloud::setMaterial() {
     l.ambient = {a.red * b.red, a.green * b.green, a.blue * b.blue, a.alpha * b.alpha};
     set(exe::fn::effects::colourOfMaterial, "cCloudAmbientColor", &l.ambient);
     void* renderer = global<Ref<void>>(exe::var::ship::updateSubmarine).get();
-    call(exe::fn::material::setTextureSlot, material, {3, call(exe::fn::effects::mapShadow, renderer)});
-    call(exe::fn::material::setTextureSlot, material, {4, call(exe::fn::effects::shipShadow, renderer)});
+    const auto bind = [material](u32 slot, u32 texture) { call(exe::fn::material::setTextureSlot, material, {slot, texture}); };
+    bind(3, call(exe::fn::effects::mapShadow, renderer));
+    bind(4, call(exe::fn::effects::shipShadow, renderer));
 }
 void Cloud::step(SceneNode* camera, float seconds) {
     constexpr float kFadesFrom = 2000.0f, kFadesWithin = 600.0f;
     light();
     const Vec3 eye = camera->world().place.v;
     const float faded = std::clamp((distanceFrom(eye, place()) - kFadesFrom) / kFadesWithin, 0.0f, 1.0f);
-    call(exe::fn::node::setVisibility, this, {opacity * (1.0f - faded), 0});
+    show(this, opacity * (1.0f - faded));
     if (faded == 1.0f) return returnWhenUnseen(eye);
     const Sky& sky = *kind->sky.get();
     if (sky.hasWind && movesWithWind) drift(sky, seconds);
@@ -159,7 +100,7 @@ void Cloud::step(SceneNode* camera, float seconds) {
 }
 
 void Sky::step(SceneNode* camera, float seconds) {
-    if (!isShown) { call(exe::fn::node::setVisibility, nodes, {0.0f, 0}); return; }
+    if (!isShown) { show(nodes.get(), 0.0f); return; }
     const Vec3 front = camera->world().front.v;
     Vec3 &right = axes[1], &up = axes[2];
     up = unit(cross(cross(front, up), front));
@@ -170,22 +111,51 @@ void Sky::step(SceneNode* camera, float seconds) {
     for (const Ref<Cloud>& cloud : clouds) cloud->step(camera, seconds);
 }
 
-// ---- the game's functions
-namespace {
-void addPuff(CloudKind* kind, const Vec3* place, float angle, float size) { kind->addPuff(*place, angle, size); }
-void scatterPuffs(CloudKind* kind, const Vec3* middle, float nearest, float farthest, float count, float size) {
-    constexpr float kAny = 100.0f;
-    for (s32 i = 0; static_cast<float>(i) < count; ++i) {
-        Vec3 way;
-        way.x = randomBetween(-kAny, kAny);
-        way.y = randomBetween(-kAny, kAny);
-        way.z = randomBetween(-kAny, kAny);
-        const float distance = randomBetween(nearest, farthest);
-        kind->addPuff(*middle + unitOrNothing(way) * distance, randomBetween(0.0f, kFullTurn), size);
-    }
+// ---- the owners of the kinds, and what the native puffs ask of the 32-bit game (cloud_puffs.h)
+namespace bridge {
+Puff* makePuff(s32 number, Vec3 place, float angle, float size) {
+    constexpr int kMake = 3;
+    return callVirtual<Puff*>(global<Ref<void>>(exe::var::effects::puffFactory).get(), kMake, {number, &place, angle, size});
 }
-void sortPuffs(CloudKind* kind, const Vec3* way) { kind->sortFrom(*way); }
-void computeLight(CloudKind* kind, u32 which, const Vec3* toLight, float density, float blur, float* brightness) { *brightness = kind->computeLight(static_cast<int>(which), *toLight, density, blur); }
+void letGoPuff(Puff* puff) { letGoOf(native64::shellAddress(puff)); }
+void releaseBlock(u32 block) { release32(block); }
+void lookAt(Matrix* view, Vec3 eye, Vec3 middle, Vec3 up) { callRegisters(exe::fn::cameraInput::lookAt, view, &eye, {&middle, up.x, up.y, up.z}); }
+float random(float low, float high) { return randomBetween(low, high); }
+void writeQuad(const Legacy32_CloudKind* kind, const Puff* puff, u32 buffer) {
+    constexpr int kWrite = 2;
+    const u32 first = native64::shellAddress(&kind->unknown6C[0]), second = native64::shellAddress(&kind->unknown84[0]);      // the two parts of the kind the table's function is given (it reads neither)
+    callVirtual(puff, kWrite, {(static_cast<u32>(puff->number) << 7) + buffer, first, second});
+}
+}  // namespace bridge
+
+namespace {
+// the shells a twin row of a Cloud or a Sky reaches (marshal.h ThroughTwin): the kind of the cloud, the kinds of the clouds of the sky
+bool kindOfCloud(std::uint32_t cloud, native64::Check& check, std::vector<std::uint32_t>& kinds) {
+    if (cloud == 0) return true;                                          // an empty place of the list: nothing to import (the exe's own run decides what it does there)
+    if (!check.pointer(cloud, offsetof(Cloud, kind) + 4, "cloud")) return false;
+    const std::uint32_t kind = reinterpret_cast<const Cloud*>(static_cast<std::uintptr_t>(cloud))->kind.address;
+    if (kind && !check.pointer(kind, sizeof(CloudKind), "cloud kind")) return false;
+    if (kind && std::find(kinds.begin(), kinds.end(), kind) == kinds.end()) kinds.push_back(kind);
+    return true;
+}
+bool kindsOfSky(std::uint32_t sky, native64::Check& check, std::vector<std::uint32_t>& kinds) {
+    if (!check.pointer(sky, offsetof(Sky, clouds) + 12, "sky")) return false;
+    const auto& list = reinterpret_cast<const Sky*>(static_cast<std::uintptr_t>(sky))->clouds;
+    if (list.count < 0 || list.count > list.capacity || (list.count > 0 && !list.items)) return check.fail("sky clouds", list.items.address, "is an array with a count below 0 or above its room");
+    if (list.count > 0 && !check.block(list.items.address, list.count, 4, "sky clouds items")) return false;
+    for (std::int32_t i = 0; i < list.count; ++i) if (!kindOfCloud(list.items.get()[i].address, check, kinds)) return false;
+    return true;
+}
+using Marshal = native64::CloudPuffsMarshal;
+const bool twinned = native64::registerTwin<Legacy32_CloudKind, CloudPuffs, Marshal, &cloudKinds>() &&
+                     native64::registerThrough<Legacy32_CloudKind, CloudPuffs, Marshal, &cloudKinds, &kindOfCloud>("cloud") &&
+                     native64::registerThrough<Legacy32_CloudKind, CloudPuffs, Marshal, &cloudKinds, &kindsOfSky>("sky");
+
+// ---- the game's functions
+void addPuff(CloudKind* kind, const Vec3* place, float angle, float size) { puffsOf(kind).addPuff(*place, angle, size); }
+void scatterPuffs(CloudKind* kind, const Vec3* middle, float nearest, float farthest, float count, float size) { puffsOf(kind).scatterPuffs(*middle, nearest, farthest, count, size); }
+void sortPuffs(CloudKind* kind, const Vec3* way) { puffsOf(kind).sortFrom(*way); }
+void computeLight(CloudKind* kind, u32 which, const Vec3* toLight, float density, float blur, float* brightness) { *brightness = puffsOf(kind).computeLight(static_cast<int>(which), *toLight, density, blur); }
 void writePuff(const Puff* puff, PuffCorner* corner, const void*, const void*) {
     static constexpr float kCorners[4][4] = {{-1, 1, 0, 0}, {1, 1, 1, 0}, {1, -1, 1, 1}, {-1, -1, 0, 1}};                     // x, y, u, v
     const float s = std::sin(puff->angle), c = std::cos(puff->angle);
@@ -209,32 +179,57 @@ void sortForCamera(Cloud* cloud, SceneNode* camera) {                     // the
     if (call(exe::fn::effects::isInView, camera, {callVirtual<void*>(cloud, kSphere)}) == kOutside) return;
     cloud->lastFront = front;
     cloud->lastCamera = eye.place.v;
-    cloud->kind->sortFrom(inverse.pose().toWorld(eye.place.v));
-    void* buffer = reinterpret_cast<Ref<void>*>(call<u8*>(exe::fn::effects::geometry, cloud, {0}) + 0x60)->get();
-    if (auto* index = callVirtual<u16*>(buffer, IndexBuffer::kOpen, {0, 0, 0}))
-        for (const Ref<Puff>& puff : cloud->kind->puffs)
-            for (int corner : {0, 1, 2, 2, 3, 0}) *index++ = static_cast<u16>(puff->number * 4 + corner);
-    callVirtual(buffer, IndexBuffer::kClose);
+    CloudPuffs& puffs = puffsOf(cloud->kind.get());
+    puffs.sortFrom(inverse.pose().toWorld(eye.place.v));
+    void* buffer = reinterpret_cast<Ref<void>*>(static_cast<u8*>(geometryOf(cloud)) + 0x60)->get();
+    if (auto* index = lockOf<u16>(buffer, IndexBuffer::kOpen)) puffs.writeIndices(index);
+    unlockOf(buffer, IndexBuffer::kClose);
 }
+// BC4660, the end of a kind: the table, then what it holds, in the exe's order. The puffs are let go by the owner; the game's own list is emptied and its block freed
+// as the exe does (the list is empty in the shell once the owner has taken the kind over: nothing then, as the exe on an empty list)
+void destructBody(CloudKind* self) {
+    CloudPuffs& puffs = puffsOf(self);
+    self->table = ::game::exe::vtable::CloudKind;
+    puffs.end();
+    for (s32 i = 0; i < self->puffs.count; ++i) self->puffs.items.get()[i].address = 0;
+    letGoOf(self->material);
+    self->material = 0;
+    self->texture.destroy();
+    if (self->spheres[2] < 0) call(::game::exe::fn::ocean::BSP_CloudSphereVector_Reserve, &self->spheres, {0});
+    while (self->spheres[1] > 0) --self->spheres[1];
+    self->spheres[1] = 0;
+    release32(static_cast<u32>(self->spheres[0]));
+    call(::game::exe::fn::ocean::BSP_CloudPuffPtrVector_Resize, &self->puffs, {0});
+    release32(self->puffs.items.address);
+    self->name.destroy();
+    call(::game::exe::fn::counted::end, self);
+    cloudKinds().drop(native64::shellAddress(self));
+}
+// BC3100: how many puffs the kind has (the exe's own getter of the word at +20: the shell's word is empty once the owner holds the list). The render model of a cloud (BC54F0) asks it
+// four times for the sizes of its vertex and index buffers.
+s32 puffCount(CloudKind* kind) { return static_cast<s32>(puffsOf(kind).puffs.size()); }
 void lightCloud(Cloud* cloud) { cloud->light(); }
 void stepCloud(Cloud* cloud, SceneNode* camera, const Vec3*, float, float, float seconds) { cloud->step(camera, seconds); }
 void stepSky(Sky* sky, SceneNode* camera, float seconds) { sky->step(camera, seconds); }
 
-x32::Rep rows[] = {
-    {0xBBD310, "weather_clouds", "stepSky", GAME_MEMBER(stepSky)},
-    {0xBBE640, "weather_clouds", "lightCloud", GAME_MEMBER(lightCloud)},
-    {0xBBE8B0, "weather_clouds", "stepCloud", GAME_MEMBER(stepCloud)},
-    {0xBC3430, "weather_clouds", "sortPuffs", GAME_MEMBER(sortPuffs)},
-    {0xBC3930, "weather_clouds", "computeLight", GAME_MEMBER(computeLight)},
-    {0xBC3EF0, "weather_clouds", "addPuff", GAME_MEMBER(addPuff)},
-    {0xBC40F0, "weather_clouds", "scatterPuffs", GAME_MEMBER(scatterPuffs)},
-    {0xBC4D20, "weather_clouds", "sortForCamera", GAME_MEMBER(sortForCamera)},
-    {0xBC64C0, "weather_clouds", "writePuff", GAME_MEMBER(writePuff)},
-};
 extern "C" const x32::Fn k3a_00BBD310 = GAME_MEMBER(stepSky); extern "C" void k3_00BBD310(x32::Cpu& c) { k3a_00BBD310(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BBE640 = GAME_MEMBER(lightCloud); extern "C" void k3_00BBE640(x32::Cpu& c) { k3a_00BBE640(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC3430 = GAME_MEMBER(sortPuffs); extern "C" void k3_00BC3430(x32::Cpu& c) { k3a_00BC3430(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00BC40F0 = GAME_MEMBER(scatterPuffs); extern "C" void k3_00BC40F0(x32::Cpu& c) { k3a_00BC40F0(c); }   // K3 direct target
+extern "C" const x32::Fn k3a_00BC3100 = GAME_MEMBER(puffCount); extern "C" void k3_00BC3100(x32::Cpu& c) { k3a_00BC3100(c); }   // K3 direct target
+x32::Rep rows[] = {
+    {0xBBD310, "weather_clouds", "stepSky", k3a_00BBD310},
+    {0xBBE640, "weather_clouds", "lightCloud", k3a_00BBE640},
+    {0xBBE8B0, "weather_clouds", "stepCloud", GAME_MEMBER(stepCloud)},
+    {0xBC3430, "weather_clouds", "sortPuffs", k3a_00BC3430},
+    {0xBC3930, "weather_clouds", "computeLight", GAME_MEMBER(computeLight)},
+    {0xBC3EF0, "weather_clouds", "addPuff", GAME_MEMBER(addPuff)},
+    {0xBC40F0, "weather_clouds", "scatterPuffs", k3a_00BC40F0},
+    {0xBC4D20, "weather_clouds", "sortForCamera", GAME_MEMBER(sortForCamera)},
+    {0xBC64C0, "weather_clouds", "writePuff", GAME_MEMBER(writePuff)},
+    {0xBC4660, "weather_clouds", "destructBody", GAME_MEMBER(destructBody)},
+    {0xBC3100, "weather_clouds", "puffCount", k3a_00BC3100},
+};
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects

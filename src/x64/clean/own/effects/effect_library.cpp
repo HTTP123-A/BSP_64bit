@@ -3,6 +3,9 @@
 #include "../mission/script_value.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "effect_parts.h"
+#include <mutex>
+#include <set>
+#include <string>
 
 namespace effects {
 using mission::ScriptGlobals;
@@ -74,9 +77,12 @@ EffectKind* newEffectKind(const ScriptValue& table, s32 number) {
     callVia<u32>(k3_0086B870, ::game::exe::fn::gameplayEffectDefinition::setIdentity, kind, {number, &nameText});
     return kind;
 }
-void tellMissing(s32 number) {                                            // in the log of the game, at most a few lines
-    static int told = 0;
-    if (told++ < 20) x32::glog("effects: number %d is wanted, but nobody kept it and the table Effects is gone: no effect", number);
+const char* nameOfNumber(s32 number);
+void tellMissing(s32 number) {                                            // in the log of the game, once for each number
+    static std::mutex lock;
+    static std::set<s32> told;
+    const std::lock_guard<std::mutex> guard(lock);
+    if (told.insert(number).second) x32::glog("effects: number %d \"%s\" is wanted, but nobody kept it and the table Effects is gone: no effect (add it to own/effects/kept_effects.h)", number, nameOfNumber(number));
 }
 Ref<EffectKind>* effectKind(EffectKinds* all, Ref<EffectKind>* out, s32 number, bool isSure) {                               // the caller becomes one of its users
     out->address = 0;
@@ -108,8 +114,8 @@ void destroyEffectKind(EffectKind* kind) {
     tellUnused(kind->number);
     kind->table = exe::vtable::EffectKind;
     auto& all = call<EffectKinds*>(exe::fn::effects::effectKinds, 0)->kinds;
-    // 870D00: equal_range, then erase(first) alone; when the number is not there, the first kind behind it goes (the exe throws at the end)
-    all.erase(all.lowerBound(kind->number, ByNumber()));
+    // 870D00: equal_range, then erase(first). Guard: a number that is not there erases nothing (the exe erases the next kind, or throws at the end)
+    if (auto* found = all.find(kind->number, ByNumber()); found != all.endNode()) all.erase(found);
     kind->name.destroy();
     kind->parts.resize(0);
     release(kind->parts.items.get());
@@ -156,6 +162,12 @@ Tree<NamedNumber>& namedNumbers() {                                       // fil
         else one.name.destroy();
     });
     return tree;
+}
+const char* nameOfNumber(s32 number) {                                    // only looks at the names that are known already
+    if (!(global<u32>(exe::var::effects::isMade) & 1)) return "?";
+    auto& tree = global<Tree<NamedNumber>>(exe::var::effects::tree);
+    for (const NamedNumber& one : tree) if (one.number == number) return one.name.text();
+    return "?";
 }
 s32 numberOfEffect(void*, const String* name) {                           // 0: no such effect
     auto& tree = namedNumbers();
@@ -306,7 +318,7 @@ void forgetFile(FileLibrary* library, const String* wanted) {
 }
 void clearFiles(FileLibrary* library) { library->clear(); }
 void destroyFiles(FileLibrary* library) {
-    library->table = exe::vtable::LoadedFiles;                                   // 871480: from here on the base class forgets the objects
+    library->table = exe::vtable::LoadedFiles;                                   // 871480: from here on the base class forgets the objects (its kForget is a plain release, 871420)
     library->clear();
     resizeFiles(&library->files, 0);
     release(library->files.items.get());
@@ -331,3 +343,15 @@ extern "C" const x32::Fn k3a_00870DD0 = GAME_MEMBER(acquireFile); extern "C" voi
 const bool installed = install(rows);
 }  // namespace
 }  // namespace effects
+
+// A script asked for an effect and gets none: its name and the line of the script, once for each name (script_bindings.h, 8A9730)
+extern "C" void x64_lua_where(void* state, char* out, unsigned size);
+extern "C" void x64_effect_missing(const char* name, void* state) {
+    static std::mutex lock;
+    static std::set<std::string> told;
+    const std::lock_guard<std::mutex> guard(lock);
+    if (!told.insert(name).second) return;
+    char where[120] = "?";
+    x64_lua_where(state, where, sizeof where);
+    x32::glog("effects: script %s asks for \"%s\": not loaded in this mission or no such name, no effect", where, name);
+}

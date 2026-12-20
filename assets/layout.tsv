@@ -102,8 +102,10 @@ effects\particles\missile_booster.pes	particles\missile_booster.pes	6810
 effects\particles\missile_heat.pes	particles\missile_heat.pes	3783
 effects\particles\missile_jet_blue.pes	particles\missile_jet_blue.pes	6289
 effects\particles\missile_standard_exhaust.pes	particles\missile_standard_exhaust.pes	7721
-effects\particles\msl_vls_flame.pes	particles\msl_vls_flame.pes	4775
-effects\particles\msl_vls_smoke.pes	particles\msl_vls_smoke.pes	4773
+effects\particles\msl_vls_booster.pes	particles\msl_vls_booster.pes	6814
+effects\particles\msl_vls_exhaust.pes	particles\msl_vls_exhaust.pes	7721
+effects\particles\msl_vls_flame.pes	particles\msl_vls_flame.pes	4787
+effects\particles\msl_vls_smoke.pes	particles\msl_vls_smoke.pes	4784
 effects\particles\object_small_smoke2.pes	particles\object_small_smoke2.pes	3700
 effects\particles\plane_damage_fire_big.pes	particles\plane_damage_fire_big.pes	6866
 effects\particles\plane_damage_fire_med.pes	particles\plane_damage_fire_med.pes	6816
@@ -1874,6 +1876,8 @@ models\vegetation\korall_stone_002.mmod	models\vegetation\korall_stone_002.mmod	
 models\vegetation\korall_stone_006.mmod	models\vegetation\korall_stone_006.mmod	9387
 models\vegetation\korall_stone_009.mmod	models\vegetation\korall_stone_009.mmod	10215
 models\vegetation\korall_stone_010.mmod	models\vegetation\korall_stone_010.mmod	9579
+models\vegetation\tree_lowpoly_a.mmod	models\vegetation\tree_lowpoly_a.mmod	48628
+models\vegetation\tree_lowpoly_b.mmod	models\vegetation\tree_lowpoly_b.mmod	46748
 models\vehicles\jap_aatruck.mmod	models\vehicles\jap_aatruck.mmod	26784
 models\vehicles\jap_ambulance.mmod	models\vehicles\jap_ambulance.mmod	20788
 models\vehicles\jap_amphibtank.mmod	models\vehicles\jap_amphibtank.mmod	19993
@@ -19826,6 +19830,7 @@ tables\autoload\stationaryclasses.lua	scripts\datatables\autoload\stationaryclas
 tables\autoload\vehicleclasses.lua	scripts\datatables\autoload\vehicleclasses.lua	4912459
 tables\autoload\wreckclasses.lua	scripts\datatables\autoload\wreckclasses.lua	1824
 tables\autoload\zz_engine_fx.lua	scripts\datatables\autoload\zz_engine_fx.lua	1256
+tables\autoload\zz_tree_props.lua	scripts\datatables\autoload\zz_tree_props.lua	810
 tables\classtables\arcade\bulletclasses.lua	scripts\datatables\classtables\arcade\bulletclasses.lua	110116
 tables\classtables\arcade\deviceclasses.lua	scripts\datatables\classtables\arcade\deviceclasses.lua	702263
 tables\classtables\arcade\reconclasses.lua	scripts\datatables\classtables\arcade\reconclasses.lua	15982
@@ -34667,6 +34672,8 @@ textures\models\Ishizuchi_1943_Hull.dds	models\textures\Ishizuchi_1943_Hull.dds	
 textures\models\Ishizuchi_1943_Hull1.dds	models\textures\Ishizuchi_1943_Hull1.dds	8388736
 textures\models\Ishizuchi_1943_Spec.dds	models\textures\Ishizuchi_1943_Spec.dds	11184952
 textures\models\Ishizuchi_1944_Deck.dds	models\textures\Ishizuchi_1944_Deck.dds	4194432
+textures\models\IslandFlakJP.dds	models\textures\IslandFlakJP.dds	349672
+textures\models\IslandFlakJP_bump.dds	models\textures\IslandFlakJP_bump.dds	87528
 textures\models\ItalianArc2021_gun_tile.dds	models\textures\ItalianArc2021_gun_tile.dds	174904
 textures\models\Italy_Disk_2Blade_01_alpha_a.dds	models\textures\Italy_Disk_2Blade_01_alpha_a.dds	87536
 textures\models\Italy_Disk_3Blade_01_alpha_a.dds	models\textures\Italy_Disk_3Blade_01_alpha_a.dds	87536
@@ -40266,6 +40273,7 @@ textures\models\transparent_glass_alpha_a.dds	models\textures\transparent_glass_
 textures\models\TrawlerUltra.dds	models\textures\TrawlerUltra.dds	699192
 textures\models\tree1.dds	models\textures\tree1.dds	7623504
 textures\models\tree2.dds	models\textures\tree2.dds	1341488
+textures\models\tree_lowpoly.dds	models\textures\tree_lowpoly.dds	87536
 textures\models\TroopIJNHD_camo.dds	models\textures\TroopIJNHD_camo.dds	11184952
 textures\models\TroopIJNHD_light.dds	models\textures\TroopIJNHD_light.dds	11184952
 textures\models\TroopUSHD_camo.dds	models\textures\TroopUSHD_camo.dds	11184952

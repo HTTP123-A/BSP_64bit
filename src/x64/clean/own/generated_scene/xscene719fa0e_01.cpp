@@ -1,5 +1,6 @@
 // xscene719fa0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene719fa0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -89,12 +90,19 @@ Object_9* Node_CollectChildrenByNamePrefix(Node* self, Object_9* object, s32 arg
     exe::CharacterString_AssignCounted(&characterString, arg2, s32(std::strlen(as<char>(pointer<void>(arg2)))));
     auto* modelNoteList_4 = self->field_7C.modelNoteList_4.get();
     auto* object2 = &self->field_7C;
+    ::game::checked::checkIteratorRange(addressOf(modelNoteList_4), at<u32>(object2, 8));
     for (;;) {
         auto* modelNoteList_8 = object2->modelNoteList_8.get();
+        ::game::checked::checkIteratorRange(at<u32>(object2, 4), addressOf(modelNoteList_8));
+        ::game::checked::checkIteratorOwner(addressOf(object2), addressOf(object2));
         if (modelNoteList_4 == modelNoteList_8) break;
+        ::game::checked::checkIterator(object2 != nullptr);
+        ::game::checked::checkIterator(addressOf(modelNoteList_4) < at<u32>(object2, 8));
         if (exe::ModelNoteNameEquals_Predicate(&characterString, modelNoteList_4)) {
+            ::game::checked::checkIterator(addressOf(modelNoteList_4) < at<u32>(object2, 8));
             exe::STL_CheckedDwordVector_Append(object, &modelNoteList_4->field_4);
         }
+        ::game::checked::checkIterator(addressOf(modelNoteList_4) < at<u32>(object2, 8));
         modelNoteList_4 = advance(modelNoteList_4, 8);
     }
     if (characterString.field_18 >= 16u) exe::free(at<s32>(&characterString, 4));

@@ -1,5 +1,6 @@
 // xcamera_and_input7af150e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xcamera_and_input7af150e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -13,7 +14,9 @@ void CameraPath_DeriveKnots(CameraPath* self) {
         const s32 value = parent142 ? self->wrapByte24 - s32(addressOf(parent142)) >> 2 : 0;
         const s32 value2 = value - 1;
         auto* parent143 = self->parent14.get();
-        auto* parent1432 = parent143[value2].get();
+        checked::checkIndex<4>(advance(self, 4), value2);
+        auto* parent1432 = (*advance(parent143, s32(u32(value2) << 2))).get();
+        checked::checkIndex<4>(advance(self, 4), 0);
         auto* object = as<Object_6>((*self->parent14.get()).get());
         Object_2 local{};
         local.field_0 = object->field_0 - parent1432->field_0;
@@ -45,6 +48,7 @@ void CameraPath_DeriveKnots(CameraPath* self) {
         for (s32 i = 0; i < exe::function_415870(self); ++i) {
             Vec3* p{};
             if (i == 0) {
+                checked::checkIndex<4>(advance(self, 4), 0);
                 auto* object2 = as<Object_6>((*self->parent14.get()).get());
                 place.x = object2->field_0;
                 place.y = object2->field_4;
@@ -52,7 +56,8 @@ void CameraPath_DeriveKnots(CameraPath* self) {
                 p = &place;
             }
             else {
-                auto* object3 = self->parent14.get()[i].get();
+                checked::checkIndex<4>(advance(self, 4), i);
+                auto* object3 = (*advance(self->parent14.get(), s32(u32(i) << 2))).get();
                 place6.x = object3->field_0;
                 place6.y = object3->field_4;
                 place6.z = object3->field_8;
@@ -67,6 +72,7 @@ void CameraPath_DeriveKnots(CameraPath* self) {
             local2.field_8 = p->z;
             Vec3* p2{};
             if (i == 0) {
+                checked::checkIndex<4>(advance(self, 4), 0);
                 auto* object4 = as<Object_6>((*self->parent14.get()).get());
                 place4.x = object4->field_0;
                 place4.y = object4->field_4;
@@ -74,7 +80,8 @@ void CameraPath_DeriveKnots(CameraPath* self) {
                 p2 = &place4;
             }
             else {
-                auto* object5 = self->parent14.get()[i].get();
+                checked::checkIndex<4>(advance(self, 4), i);
+                auto* object5 = (*advance(self->parent14.get(), s32(u32(i) << 2))).get();
                 place5.x = object5->field_0;
                 place5.y = object5->field_4;
                 place5.z = object5->field_8;
@@ -87,7 +94,8 @@ void CameraPath_DeriveKnots(CameraPath* self) {
             local.field_0 = p2->x;
             local.field_4 = p2->y;
             local.field_8 = p2->z;
-            self->parent14.get()[i]->field_18 = self->field_1C;
+            checked::checkIndex<4>(advance(self, 4), i);
+            (*advance(self->parent14.get(), s32(u32(i) << 2)))->field_18 = self->field_1C;
             s32 value3{};
             if (i >= exe::function_415870(self) - 1) {
                 value3 = self->field_24 != 0;
@@ -96,11 +104,13 @@ void CameraPath_DeriveKnots(CameraPath* self) {
                 value3 = i + 1;
             }
             auto* parent144 = self->parent14.get();
-            auto* parent1442 = parent144[i].get();
+            checked::checkIndex<4>(advance(self, 4), i);
+            auto* parent1442 = (*advance(parent144, s32(u32(i) << 2))).get();
             local2.field_18 = parent1442->field_0;
             local2.field_1C = parent1442->field_4;
             local2.field_20 = parent1442->field_8;
-            auto* object6 = self->parent14.get()[value3].get();
+            checked::checkIndex<4>(advance(self, 4), value3);
+            auto* object6 = (*advance(self->parent14.get(), s32(u32(value3) << 2))).get();
             local2.field_24 = object6->field_0;
             local2.field_28 = object6->field_4;
             local2.field_2C = object6->field_8;
@@ -112,25 +122,30 @@ void CameraPath_DeriveKnots(CameraPath* self) {
             const float x_14 = local.field_14;
             const float x = x_10 * x_10 + x_C * x_C + x_14 * x_14;
             const float x2 = !(x > 1e-10) ? 0.0f : std::sqrt(x);
-            self->parent14.get()[i]->field_1C = x2;
+            checked::checkIndex<4>(advance(self, 4), i);
+            (*advance(self->parent14.get(), s32(u32(i) << 2)))->field_1C = x2;
             auto* parent145 = self->parent14.get();
-            const float x_1C = parent145[i]->field_1C;
+            checked::checkIndex<4>(advance(self, 4), i);
+            const float x_1C = (*advance(parent145, s32(u32(i) << 2)))->field_1C;
             local2.field_C = local.field_C / x_1C;
             local2.field_10 = local.field_10 / x_1C;
             local2.field_14 = local.field_14 / x_1C;
-            auto* p3 = &self->parent14.get()[i]->field_C;
+            checked::checkIndex<4>(advance(self, 4), i);
+            auto* p3 = &(*advance(self->parent14.get(), s32(u32(i) << 2)))->field_C;
             p3->x = local2.field_C;
             p3->y = local2.field_10;
             p3->z = local2.field_14;
             if (i < exe::function_415870(self) - 1) {
-                const float x3 = self->parent14.get()[i]->field_1C + self->field_1C;
+                checked::checkIndex<4>(advance(self, 4), i);
+                const float x3 = (*advance(self->parent14.get(), s32(u32(i) << 2)))->field_1C + self->field_1C;
                 self->field_1C = x3;
             }
         }
         auto* parent146 = self->parent14.get();
         const s32 value4 = parent146 ? self->wrapByte24 - s32(addressOf(parent146)) >> 2 : 0;
         const s32 value5 = value4 - 1;
-        auto* object7 = self->parent14.get()[value5].get();
+        checked::checkIndex<4>(advance(self, 4), value5);
+        auto* object7 = (*advance(self->parent14.get(), s32(u32(value5) << 2))).get();
         const float x4 = self->field_24 == 0 ? object7->field_1C : 0.0f;
         self->field_28 = object7->field_18 + x4;
     }
@@ -139,6 +154,7 @@ void CameraPath_DeriveKnots(CameraPath* self) {
         self->field_1C = 0.0f;
         auto* parent147 = self->parent14.get();
         if (parent147 && self->wrapByte24 - s32(addressOf(parent147)) >> 2 == 1) {
+            checked::checkIndex<4>(advance(self, 4), 0);
             auto* object8 = as<Object_6>((*self->parent14.get()).get());
             object8->field_1C = 0.0f;
             object8->field_18 = 0.0f;
@@ -156,7 +172,9 @@ void CameraPath_SampleLocalLinear(CameraPath* self, float x1, Vec3* to, Vec3* to
     Ref<Object_5>* parent14{};
     for (;;) {
         auto* parent142 = self->parent14.get();
-        auto* parent1422 = parent142[value].get();
+        checked::checkIndex<4>(advance(self, 4), value);
+        auto* parent1422 = (*advance(parent142, s32(u32(value) << 2))).get();
+        checked::checkIndex<4>(advance(self, 4), value);
         parent14 = self->parent14.get();
         const float x = parent14[value]->field_1C + parent1422->field_18;
         if (!(x1 > x)) break;
@@ -165,15 +183,19 @@ void CameraPath_SampleLocalLinear(CameraPath* self, float x1, Vec3* to, Vec3* to
     const s32 value2 = parent14 ? self->wrapByte24 - s32(addressOf(parent14)) >> 2 : 0;
     const s32 value3 = value >= value2 - 1 ? 0 : value + 1;
     auto* parent143 = self->parent14.get();
-    auto* parent1432 = parent143[value].get();
-    const float x_1C = self->parent14.get()[value]->field_1C;
+    checked::checkIndex<4>(advance(self, 4), value);
+    auto* parent1432 = (*advance(parent143, s32(u32(value) << 2))).get();
+    checked::checkIndex<4>(advance(self, 4), value);
+    const float x_1C = (*advance(self->parent14.get(), s32(u32(value) << 2)))->field_1C;
     Object_7 local{};
     local.field_C = (x1 - parent1432->field_18) / x_1C;
-    auto* object = self->parent14.get()[value3].get();
+    checked::checkIndex<4>(advance(self, 4), value3);
+    auto* object = (*advance(self->parent14.get(), s32(u32(value3) << 2))).get();
     local.field_0 = object->field_0;
     local.field_4 = object->field_4;
     local.field_8 = object->field_8;
-    auto* object2 = self->parent14.get()[value].get();
+    checked::checkIndex<4>(advance(self, 4), value);
+    auto* object2 = (*advance(self->parent14.get(), s32(u32(value) << 2))).get();
     Vec3 place{};
     place.x = object2->field_0;
     place.y = object2->field_4;
@@ -185,7 +207,8 @@ void CameraPath_SampleLocalLinear(CameraPath* self, float x1, Vec3* to, Vec3* to
     to->y = lerpStaged->y;
     to->z = lerpStaged->z;
     if (!to2) return;
-    auto* object3 = self->parent14.get()[value].get();
+    checked::checkIndex<4>(advance(self, 4), value);
+    auto* object3 = (*advance(self->parent14.get(), s32(u32(value) << 2))).get();
     auto* p = &object3->field_C;
     to2->x = object3->field_C.x;
     to2->y = p->y;
@@ -290,7 +313,8 @@ void CameraPath_SampleWorld_7B04C0(CameraPath* self, float x1, Vec3* to, Vec3* t
 s32 function_7B0610(Object_12* self, float x1) {
     s32 value = 0;
     for (;;) {
-        if (!(x1 >= self->field_8.get()[value]->field_18)) return value - 1;
+        checked::checkIndex<4>(advance(self, 4), value);
+        if (!(x1 >= advance(self->field_8.get(), s32(u32(value) << 2))->get()->field_18)) return value - 1;
         ++value;
     }
 }
@@ -318,7 +342,8 @@ void CameraPath_LoadPathPoints(CameraPath* self, Object_15* object) {
         exe::FormatString128(local, kText_Point_002i, i);
         auto* find2 = exe::ScenePropertyBag_Find(value_C, local);
         const s32 value_C2 = find2->field_C;
-        auto* object2 = self->parent14.get()[i].get();
+        checked::checkIndex<4>(advance(self, 4), i);
+        auto* object2 = (*advance(self->parent14.get(), s32(u32(i) << 2))).get();
         auto* find3 = exe::ScenePropertyBag_Find(value_C2, kText_PathPointType);
         object2->field_20 = find3->field_C;
         const s32 stringValue = exe::SceneProperty_GetStringValue(exe::ScenePropertyBag_Find(value_C2, kText_RotRefEntity));

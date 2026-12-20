@@ -15,6 +15,7 @@ static Unit* leaderOf(const Group* group) { return group->leader(); }
 
 // ---- coming and going
 void addMember(Group* group, Unit* unit) {
+    call(::game::exe::fn::mission::isFixed, unit);                                 // A2D8EE: asked, the answer is dropped
     setRef(unit->group, group);
     watch(unit, &group->observer);
     const float weight = leaderWeight(unit);
@@ -105,10 +106,10 @@ void mergeGroups(Group* group, Group* other) {                               // 
     }
 }
 static bool mayMerge(const Group* group) { return group->mayMerge != 0 && !group->members.isEmpty(); }
-static bool mayMergeWith(Group* group, Group* other) {                       // never ships with aircraft
-    if (!other || other == group || !mayMerge(group) || !mayMerge(other)) return false;
-    if (hasShip(group) ? hasAircraft(other) : hasAircraft(group) && hasShip(other)) return false;
-    return other->command && acceptsMerge(other->command.get(), group);
+static u8 mayMergeWith(Group* group, Group* other) {                         // never ships with aircraft
+    if (!other || other == group || !mayMerge(group) || !mayMerge(other)) return 0;
+    if (hasShip(group) ? hasAircraft(other) : hasAircraft(group) && hasShip(other)) return 0;
+    return other->command ? callVirtual<u8>(other->command.get(), 5, {group}) : 0;   // A2C941: the command's answer as it is (al), not made 0 / 1
 }
 template <class Test> static Group* splitOff(Group* group, Test test) {      // nothing happens when all or none of them pass the test
     std::vector<Unit*> leaving;

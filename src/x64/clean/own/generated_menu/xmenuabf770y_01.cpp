@@ -1,5 +1,6 @@
 // xmenuabf770y_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenuabf770y_calls.h"
 #include "../auto/plain_support.h"
 
@@ -974,8 +975,8 @@ s32 GuiFrameBox_RebuildGeometry(GuiFrameBox* self, s32 arg1) {
         exe::Material_SetTextureSlot(forEffectName, 0, 0);
     }
     else {
-        const s32 firstPair = self->firstPair;
         const s32 value5 = s16(self->stateIndex);
+        checked::checkIndex<44>(&self->states, value5);
         Object_26* object = pointer<Object_26>(value5 * 44 + self->firstPair);
         exe::Material_SetTextureSlot(forEffectName, 0, object->field_0);
         self->size = object->field_14;

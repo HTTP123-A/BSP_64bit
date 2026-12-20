@@ -7,7 +7,7 @@ CORE?=o/core.a
 LUA?=lua51
 # our own sources compile as for the native port (16.12): plain g++, no -fpermissive, the MSVC words only in clean/linux/native/compat_gcc.h + inc/intrin.h
 # (the oracle's rt_gcc stays on the path after them, for its own headers)
-F=-std=c++20 -Iclean/linux/native/inc -I$(R)/rt_gcc -w -fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks -ffp-contract=off -fno-math-errno -fno-stack-protector -fcf-protection=none -fno-pie -DBSP_ORACLE_RUNTIME -include clean/linux/native/compat_gcc.h -include clean/pre_x64.h -Iclean -Iclean/lua/lua_cpp -Iclean/lua/gui -Iclean/lua -Iclean/gen_src -Iclean/gen_src/modules/render_core -Iclean/gen_src/modules/ocean/include
+F=-std=c++20 -DBSP_CHECK_ADDRESSES -Iclean/linux/native/inc -I$(R)/rt_gcc -w -fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks -ffp-contract=off -fno-math-errno -fno-stack-protector -fcf-protection=none -fno-pie -DBSP_ORACLE_RUNTIME -include clean/linux/native/compat_gcc.h -include clean/pre_x64.h -Iclean -Iclean/lua/lua_cpp -Iclean/lua/gui -Iclean/lua -Iclean/gen_src -Iclean/gen_src/modules/render_core -Iclean/gen_src/modules/ocean/include
 # (gen_src paths last: the player build's module include dirs for dll/features/..., rc_mem.h, bsp_ocean.h)
 S=$(shell cat linux_sources.txt)
 O=$(patsubst %.cpp,o/%.o,$(subst /,_,$(S)))

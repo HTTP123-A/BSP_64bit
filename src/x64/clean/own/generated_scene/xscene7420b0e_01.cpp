@@ -1,5 +1,6 @@
 // xscene7420b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene7420b0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -24,10 +25,18 @@ Object_3* LandConvoy_ResolvePathReference(LandConvoy* self) {
     auto* object = &self->field_394;
     auto* child_4 = object->field_4.get();
     auto* result = skill;
+    ::game::checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     for (;;) {
         auto* child_8 = object->field_8.get();
+        ::game::checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
+        ::game::checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return result;
-        if (child_4->field_0) result = callVirtual<Object_3*>(child_4->field_0.get(), 74, {skill});
+        ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
+        if (child_4->field_0) {
+            ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
+            result = callVirtual<Object_3*>(child_4->field_0.get(), 74, {skill});
+        }
+        ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         child_4 = advance(child_4, 4);
     }
 }
@@ -37,16 +46,22 @@ void EntityGroup_KillMembersVector(EntityGroup* self, s32 arg1) {
     auto* child_4 = self->field_394.field_4.get();
     auto* object = &self->field_394;
     const s32 value = u8(arg1);
+    ::game::checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     for (;;) {
         auto* child_8 = object->field_8.get();
+        ::game::checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
+        ::game::checked::checkIterator(addressOf(object) == addressOf(object));
         if (child_4 == child_8) return;
+        ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         if (child_4->missionEntity_0) {
+            ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
             auto* missionEntity_0 = child_4->missionEntity_0.get();
             if (missionEntity_0) {
                 exe::MissionEntity_Kill(missionEntity_0, (u8(value) != 0) + 1);
                 child_4->missionEntity_0.address = 0;
             }
         }
+        ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object, 8));
         child_4 = advance(child_4, 4);
     }
 }

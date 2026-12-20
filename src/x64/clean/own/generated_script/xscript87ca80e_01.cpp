@@ -1,5 +1,6 @@
 // xscript87ca80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript87ca80e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -87,8 +88,11 @@ void DamageableClass_ReadLuaFields(DamageableClass* self, LuaObject* luaObject) 
                     at<s32>(&string, 188) = 0;
                 }
                 const s32 value_8 = damageableSectionVector->field_8;
+                checked::checkIteratorRange(at<u32>(damageableSectionVector, 4), u32(value_8));
                 at<s32>(&string, 204) = value_8;
+                checked::checkIteratorPoint(damageableSectionVector, u32(value_8) - 48u);
                 Object_7* object2 = pointer<Object_7>(value_8 - 48);
+                checked::checkIterator(u32(value_8) - 48u < at<u32>(damageableSectionVector, 8));
                 auto* string4 = exe::LuaObject_GetString(exe::LuaObject_GetByName(advance(&string, 28), advance(&string, 208), kText_MshCategory));
                 at<s32>(&string, 8) = 0;
                 at<s32>(&string, 12) = 0;
@@ -169,21 +173,25 @@ void DamageableClass_ReadLuaFields(DamageableClass* self, LuaObject* luaObject) 
                 const s32 value2 = value_4 != 0 ? object3->field_8 - value_4 >> 4 : 0;
                 exe::resize_native_damageable_fake_effect_vector(object3, value2 + 1, -1.0f, -1, 0, 0);
                 at<s32>(&string, 8) = addressOf(exe::LuaObject_GetByIndex(advance(&string, 28), advance(&string, 92), 1));
-                const s32 value3 = value2 * 16;
+                checked::checkIndexShift<4>(object3, u32(value2));
+                const s32 value3 = s32(u32(value2) * 16u);
                 float* p = pointer<float>(object3->field_4 + value3);
                 *p = exe::LuaObject_GetNumber(at<s32>(&string, 8));
                 exe::LuaObject_Destruct(advance(&string, 92), 0);
                 at<s32>(&string, 8) = addressOf(exe::LuaObject_GetByIndex(advance(&string, 28), advance(&string, 92), 2));
+                checked::checkIndexShift<4>(object3, u32(value2));
                 Object_11* object4 = pointer<Object_11>(object3->field_4 + value3);
                 auto* integer2 = exe::LuaObject_GetInteger(at<s32>(&string, 8));
                 object4->field_8.address = addressOf(integer2);
                 exe::LuaObject_Destruct(advance(&string, 92), integer2);
                 at<s32>(&string, 8) = addressOf(exe::LuaObject_GetByIndex(advance(&string, 28), advance(&string, 92), 3));
+                checked::checkIndexShift<4>(object3, u32(value2));
                 Object_12* object5 = pointer<Object_12>(object3->field_4 + value3);
                 auto* integer3 = exe::LuaObject_GetInteger(at<s32>(&string, 8));
                 object5->field_4.address = addressOf(integer3);
                 exe::LuaObject_Destruct(advance(&string, 92), integer3);
                 auto* acquire3 = exe::EffectHandle_Acquire(advance(&string, 16), exe::LuaObject_GetInteger(exe::LuaObject_GetByIndex(advance(&string, 28), advance(&string, 92), 4)), 1);
+                checked::checkIndexShift<4>(object3, u32(value2));
                 Ref<Object_9>* p2 = pointer<Ref<Object_9>>(object3->field_4 + value3 + 12);
                 auto* acquire32 = (*acquire3).get();
                 auto* p22 = (*p2).get();

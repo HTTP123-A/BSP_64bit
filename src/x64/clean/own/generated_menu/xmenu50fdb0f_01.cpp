@@ -1,5 +1,6 @@
 // xmenu50fdb0f_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu50fdb0f_calls.h"
 
 namespace game::xmenu50fdb0f {
@@ -144,15 +145,17 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         exe::function_50AD00(object, advance(&string, 112));
         exe::TacticalLibraryEntry_Destruct(advance(&string, 112));
         auto* child_8 = object->field_8.get();
+        checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
         at<s32>(&string, 16) = addressOf(child_8);
+        checked::checkIteratorPoint(object, addressOf(child_8) - 108u);
         auto* object2 = advance(child_8, -108);
         at<s32>(&string, 16) = addressOf(object2);
+        checked::checkIterator(addressOf(object2) < at<u32>(object, 8));
         string.construct(pointer<char>(game::exe::var::strings::empty));
         auto* characters6 = string.characters.get();
         auto* object_72 = g_E19900.get();
-        const s32 value_42 = object_72->field_4;
         auto* p = &object_72->field_4;
-        if (value_42 == 0 || u32(at<s32>(&string, 8)) >= u32(object_72->field_8 - value_42 >> 3)) object_72 = g_E19900.get();
+        checked::checkIterator(at<u32>(object_72, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_72, 8) - at<u32>(object_72, 4)) >> 3));
         auto* record = exe::AwardTable_FindRecord(&object_72->field_10, *p + at<s32>(&string, 8) * 8);
         const s32 value_0 = record->field_14.field_0;
         auto* object3 = &record->field_14;
@@ -197,6 +200,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         object4->field_40 = 6;
         auto* object_73 = g_E19900.get();
         auto* p4 = &object_73->field_4;
+        checked::checkIterator(at<u32>(object_73, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_73, 8) - at<u32>(object_73, 4)) >> 3));
         const s32 value = at<s32>(&string, 8) * 8;
         auto* substring = exe::NativeString_Substring(*p4 + value, advance(&string, 40), 0, 5);
         const s32 value_43 = substring->field_4;
@@ -211,6 +215,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         if (yes) at<s32>(pointer<u8>(at<s32>(&string, 16)), 64) = 0;
         auto* object_74 = g_E19900.get();
         auto* p5 = &object_74->field_4;
+        checked::checkIterator(at<u32>(object_74, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_74, 8) - at<u32>(object_74, 4)) >> 3));
         auto* substring2 = exe::NativeString_Substring(*p5 + value, advance(&string, 88), 0, 3);
         const s32 value_44 = substring2->field_4;
         bool yes2{};
@@ -224,6 +229,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         if (yes2) at<s32>(pointer<u8>(at<s32>(&string, 16)), 64) = 1;
         auto* object_75 = g_E19900.get();
         auto* p6 = &object_75->field_4;
+        checked::checkIterator(at<u32>(object_75, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_75, 8) - at<u32>(object_75, 4)) >> 3));
         auto* substring3 = exe::NativeString_Substring(*p6 + value, advance(&string, 72), 0, 3);
         const s32 value_45 = substring3->field_4;
         bool yes3{};
@@ -237,6 +243,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         if (yes3) at<s32>(pointer<u8>(at<s32>(&string, 16)), 64) = 2;
         auto* object_76 = g_E19900.get();
         auto* p7 = &object_76->field_4;
+        checked::checkIterator(at<u32>(object_76, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_76, 8) - at<u32>(object_76, 4)) >> 3));
         auto* substring4 = exe::NativeString_Substring(*p7 + value, advance(&string, 104), 0, 3);
         const s32 value_46 = substring4->field_4;
         bool yes4{};
@@ -250,6 +257,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         if (yes4) at<s32>(pointer<u8>(at<s32>(&string, 16)), 64) = 2;
         auto* object_77 = g_E19900.get();
         auto* p8 = &object_77->field_4;
+        checked::checkIterator(at<u32>(object_77, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_77, 8) - at<u32>(object_77, 4)) >> 3));
         auto* substring5 = exe::NativeString_Substring(*p8 + value, advance(&string, 48), 0, 4);
         const s32 value_47 = substring5->field_4;
         bool yes5{};
@@ -263,6 +271,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         if (yes5) at<s32>(pointer<u8>(at<s32>(&string, 16)), 64) = 3;
         auto* object_78 = g_E19900.get();
         auto* p9 = &object_78->field_4;
+        checked::checkIterator(at<u32>(object_78, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_78, 8) - at<u32>(object_78, 4)) >> 3));
         auto* substring6 = exe::NativeString_Substring(*p9 + value, advance(&string, 64), 0, 3);
         const s32 value_48 = substring6->field_4;
         bool yes6{};
@@ -276,6 +285,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         if (yes6) at<s32>(pointer<u8>(at<s32>(&string, 16)), 64) = 4;
         auto* object_79 = g_E19900.get();
         auto* p10 = &object_79->field_4;
+        checked::checkIterator(at<u32>(object_79, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_79, 8) - at<u32>(object_79, 4)) >> 3));
         auto* substring7 = exe::NativeString_Substring(*p10 + value, advance(&string, 80), 0, 3);
         const s32 value_49 = substring7->field_4;
         bool yes7{};
@@ -289,6 +299,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         if (yes7) at<s32>(pointer<u8>(at<s32>(&string, 16)), 64) = 5;
         auto* object_710 = g_E19900.get();
         auto* p11 = &object_710->field_4;
+        checked::checkIterator(at<u32>(object_710, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_710, 8) - at<u32>(object_710, 4)) >> 3));
         auto* substring8 = exe::NativeString_Substring(*p11 + value, advance(&string, 96), 0, 1);
         const s32 value_410 = substring8->field_4;
         bool yes8{};
@@ -309,6 +320,7 @@ void TacticalLibraryScreen_Register(TacticalLibraryScreen* self) {
         }
         auto* object_711 = g_E19900.get();
         auto* p12 = &object_711->field_4;
+        checked::checkIterator(at<u32>(object_711, 4) && u32(at<s32>(&string, 8)) < u32(s32(at<u32>(object_711, 8) - at<u32>(object_711, 4)) >> 3));
         String* string7 = pointer<String>(*p12 + at<s32>(&string, 8) * 8);
         auto* string8 = &object5->field_28;
         string8->assign(*string7);

@@ -1,5 +1,6 @@
 // xships492e50e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships492e50e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -10,20 +11,24 @@ void function_492E50(Object_1* self, s32 arg1) {
     if (u32(arg1) > 0xFFFFFFFFu) exe::function_490CE0();
     const s32 value_4 = self->field_4.field_4;
     auto* object = &self->field_4;
-    const u32 value = u32(arg1 + 31) >> 5;
+    const u32 value = (u32(arg1) + 31) >> 5;
     if (value_4 != 0 && value < u32(object->field_8 - value_4 >> 2)) {
         const s32 value_8 = object->field_8;
+        checked::checkIteratorRange(object->field_4, value_8);
         const s32 value_42 = object->field_4;
+        checked::checkIteratorRange(value_42, object->field_8);
         Object_3 local{};
         local.field_4 = value_42;
         const s32 value2 = value_42 + s32(value * 4);
+        checked::checkIteratorPoint(object, value2);
         exe::function_489370(object, &local, object, value2, object, value_8);
     }
     self->field_0 = arg1;
     const u32 value3 = arg1 & 0x1Fu;
     if (value3 != 0u) {
         const s32 value4 = value - 1;
-        u32* p = pointer<u32>(object->field_4 + value4 * 4);
+        checked::checkIndex<4>(object, value4);
+        u32* p = pointer<u32>(u32(object->field_4) + u32(value4) * 4);
         *p = *p & ((1u << s32(value3 & 0x1Fu)) - 1);
     }
 }
@@ -42,7 +47,9 @@ Object_4* function_4942E0(Object_4* self, Object_5* object) {
     self->field_8 = allocate2;
     self->field_C = allocate2 + s32(value * 4);
     const s32 value_8 = object->field_8;
+    checked::checkIteratorRange(object->field_4, value_8);
     const s32 value_42 = object->field_4;
+    checked::checkIteratorRange(value_42, object->field_8);
     const s32 value_43 = self->field_4;
     const s32 value2 = value_8 - value_42 >> 2;
     const s32 value3 = value2 * 4;

@@ -1,5 +1,6 @@
 // xships8482f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships8482f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -39,7 +40,9 @@ Object_4* function_8484A0(Object_4* self, Object_5* object) {
     }
     if (exe::STL_Vector_Buy(self, value_4)) {
         const s32 value_8 = object->field_8;
+        checked::checkIteratorRange(object->field_4, value_8);
         const u32 value_42 = object->field_4;
+        checked::checkIteratorRange(value_42, object->field_8);
         const s32 value3 = value_42 & 0xFFFFFF00u;
         self->field_8 = exe::function_847340(value_42, value_8, self->field_4, self, value3, value3);
     }

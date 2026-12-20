@@ -1,5 +1,6 @@
 // xsceneb75820e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xsceneb75820e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -501,6 +502,7 @@ void AnimationRegistry_RegisterName(AnimationRegistry* self, String* string) {
     struct { String part; u8 rest[4]; } string3_{};
     String& string3 = string3_.part;
     string3.characters.address = object->field_4.address;
+    ::game::checked::checkIteratorOwner(string2.length, addressOf(object));
     if (string2.characters.get() == string3.characters.get()) {
         const s32 value_8 = self->field_8.field_8;
         string3.length = 0;
@@ -535,6 +537,10 @@ void AnimationRegistry_RegisterName(AnimationRegistry* self, String* string) {
             auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
             exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters, length2 + 1, 1);
         }
+    }
+    else {
+        ::game::checked::checkIteratorNode(string2.length, string2.characters.address);
+        (void)at<volatile u32>(string2.characters.address, 0x14);
     }
 }
 

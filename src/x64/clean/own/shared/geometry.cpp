@@ -113,18 +113,20 @@ bool isBeside(Vec3 point, Vec3 start, Vec3 end) {
     return (cpu().cw & 0x300) == 0 ? isBesideAs<float>(point, start, end) : isBesideAs<double>(point, start, end);
 }
 bool enterBox(const Box& box, const Way& way, Vec3& place, int* side) {   // between the two planes of every axis at once
+    // step by step as 85CDB0: the plane met first is chosen by the direction, so a box whose low side lies above its high side is never entered
     const Vec3 along = way.end - way.start;
     float first = 0.0f, last = 1.0f;
     int axis = 0;
     for (int i = 0; i < 3; ++i) {
-        const float from = axisOf(way.start, i), step = axisOf(along, i), low = axisOf(box.low, i), high = axisOf(box.high, i);
-        if (step == 0.0f) {
-            if (from < low || from > high) return false;
-            continue;
-        }
-        const float one = (low - from) / step, other = (high - from) / step;
-        if (std::min(one, other) > first) { first = std::min(one, other); axis = i; }
-        last = std::min(last, std::max(one, other));
+        const float from = axisOf(way.start, i), to = axisOf(way.end, i), low = axisOf(box.low, i), high = axisOf(box.high, i);
+        const bool isRising = to > from;
+        if ((isRising ? from : to) > high || low > (isRising ? to : from)) return false;
+        const float length = isRising ? to - from : from - to;
+        const auto share = [length](double way) { return static_cast<float>(way / length); };
+        const float enters = isRising ? (low > from ? share(double{low} - from) : 0.0f) : (from > high ? share(double{from} - high) : 0.0f);
+        const float leaves = isRising ? (to > high ? share(double{high} - from) : 1.0f) : (low > to ? share(double{from} - low) : 1.0f);
+        if (enters > first) { first = enters; axis = i; }
+        if (last > leaves) last = leaves;
         if (first > last) return false;
     }
     place = way.start + along * first;
@@ -199,10 +201,22 @@ static s32 nearestPointToLine(const PointList* list, const Vec3* start, const Ve
 }
 static bool boxesOverlap(const Vec3* lowA, const Vec3* highA, const Vec3* lowB, const Vec3* highB) { return Box{*lowA, *highA}.touches({*lowB, *highB}); }
 static void matrixOf(const Pose* pose, Matrix* m) { *m = Matrix::of(*pose); }
-static bool enterBoxEntry(Vec3* place, const Vec3* high, const Vec3* low, const Vec3* start, const Vec3* end) { return enterBox({*low, *high}, {*start, *end}, *place); }
+static bool enterBoxEntry(Vec3* place, const Vec3* low, const Vec3* high, const Vec3* start, const Vec3* end) { return enterBox({*low, *high}, {*start, *end}, *place); }
 static bool touchesBox(const Vec3* low, const Vec3* high, const Vec3* start, const Vec3* end) {
-    Vec3 place;
-    return enterBox({*low, *high}, {*start, *end}, place);
+    // 85CAD0: do the two overlap on the three axes of the box and on the three crosswise to the way (separating axes)? In extended precision between the stored halves
+    float half[3], size[3], apart[3];
+    const auto word = [](const Vec3* v, int i) { return double{axisOf(*v, i)}; };
+    for (const int i : {0, 2, 1}) {
+        half[i] = static_cast<float>((word(end, i) - word(start, i)) * 0.5);
+        size[i] = static_cast<float>((word(high, i) - word(low, i)) * 0.5);
+        apart[i] = static_cast<float>(((word(end, i) + word(start, i)) - (word(high, i) + word(low, i))) * 0.5);
+        if (std::fabs(apart[i]) > double{std::fabs(half[i])} + size[i]) return false;
+    }
+    for (const auto [a, b] : {std::pair{1, 2}, {0, 2}, {0, 1}}) {
+        const float across = static_cast<float>(double{half[a]} * apart[b] - double{apart[a]} * half[b]);
+        if (std::fabs(across) > double{std::fabs(half[b])} * size[a] + double{std::fabs(half[a])} * size[b]) return false;
+    }
+    return true;
 }
 static void makeUnit(Vec3* v) {                                           // without a length: stays short instead of growing endless
     const float squared = lengthSquared(*v);

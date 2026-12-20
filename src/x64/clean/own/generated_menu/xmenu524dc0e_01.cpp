@@ -1,5 +1,6 @@
 // xmenu524dc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu524dc0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -8,6 +9,7 @@ namespace game::xmenu524dc0e {
 namespace {
 // 524DC0
 Object_2* function_524DC0(Object_1* self, Object_2* object, Object_1* object2, Object_3* object3, Object_1* object4, Object_3* object5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object4));
     if (object3 != object5) {
         auto* result = exe::function_5249F0(object5, self->field_8, object3);
         auto* child_8 = self->field_8.get();
@@ -89,7 +91,9 @@ void function_525170(Object_9* self) {
     auto* object = as<Object_1>(advance(self, 4));
     self->field_0 = 0;
     auto* child_8 = object->field_8.get();
+    checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     Object_2 local{};
     exe::function_524DC0(object, &local, object, child_4, object, child_8);
     self->field_14 = -1;
@@ -100,7 +104,9 @@ void HudUnitPickScreen_ResetSelection(HudUnitPickScreen* self) {
     auto* object = &self->field_C4;
     self->field_C0 = 0;
     auto* child_8 = object->field_8.get();
+    checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     Object_2 local{};
     exe::function_524DC0(object, &local, object, child_4, object, child_8);
     self->field_D4 = -1;
@@ -224,7 +230,9 @@ UnitPickSelection* UnitPickSelection_Construct(UnitPickSelection* self) {
     object->field_C = 0;
     self->field_0 = 0;
     auto* child_8 = object->field_8.get();
+    checked::checkIteratorRange(at<u32>(object, 4), addressOf(child_8));
     auto* child_4 = object->field_4.get();
+    checked::checkIteratorRange(addressOf(child_4), at<u32>(object, 8));
     Object_2 local{};
     exe::function_524DC0(object, &local, object, child_4, object, child_8);
     self->field_14 = -1;
@@ -807,6 +815,7 @@ EntityPose* HudUnitPickScreen_PickUnit(HudUnitPickScreen* self, EntityPose* enti
                 auto* object_21 = g_E188A8.get();
                 const s32 value2 = object_21->field_1FE4 != 0 ? 2 : object_21->field_6AC;
                 auto* singleton2 = exe::GlobalConfig_GetSingleton(0);
+                checked::checkIndex<4>(advance(singleton2, 0x3C), value2);
                 auto* child_1974 = g_E188A8->field_1974.get();
                 const float x4 = singleton2->field_40.get()[value2] * 0.03f / x3;
                 float x5 = x4 * x4;

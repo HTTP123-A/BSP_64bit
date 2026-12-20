@@ -1,5 +1,6 @@
 // xshared43b2c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xshared43b2c0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -15,6 +16,7 @@ ScopedByteOverride* scoped_byte_override_scalar_delete(ScopedByteOverride* self,
 
 // 43BF10
 Object_4* function_43BF10(Object_3* self, Object_4* object, Object_3* object2, s32 arg3, Object_3* object3, s32 arg5) {
+    checked::checkIteratorOwner(addressOf(object2), addressOf(object3));
     if (arg3 != arg5) self->field_8 = exe::STL_Pod8Range_Copy(arg5, self->field_8, arg3);
     object->field_4 = arg3;
     object->field_0.address = addressOf(object2);
@@ -59,15 +61,19 @@ void function_43DAB0(Object_3* self, u32 arg1, Object_3* object, s32 arg3) {
     if (value < arg1) {
         const s32 value2 = value_4 != 0 ? self->field_8 - value_4 >> 3 : 0;
         const s32 value_8 = self->field_8;
+        checked::checkIteratorRange(value_4, value_8);
         exe::function_420B60(self, self, value_8, s32(arg1) - value2, &local);
         return;
     }
     if (value_4 != 0) {
         const s32 value_82 = self->field_8;
         if (arg1 < u32(value_82 - value_4 >> 3)) {
+            checked::checkIteratorRange(value_4, value_82);
             const s32 value_42 = self->field_4;
+            checked::checkIteratorRange(value_42, self->field_8);
             local.field_4 = value_42;
-            const s32 value3 = value_42 + s32(arg1 * 8);
+            const s32 value3 = s32(u32(value_42) + arg1 * 8);
+            checked::checkIteratorPoint(self, value3);
             exe::function_43BF10(self, &local, self, value3, self, value_82);
         }
     }

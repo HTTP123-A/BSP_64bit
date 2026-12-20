@@ -1,4 +1,5 @@
 // by hand: fix_menu, 15.12.2026; the judge: weak
+#include "own/auto/checked_iterators.h"
 #include "h5ab190_calls.h"
 
 namespace game::h5ab190 {
@@ -156,6 +157,7 @@ void HudMapScreen_Register(HudMapScreen* self) {
             else {
                 const s32 value_82 = object4->field_8;
                 local2.field_4 = floatOf(value_82);
+                checked::checkIteratorRange(value_42, value_82);
                 exe::STL_CheckedDwordVector_InsertOne(object4, &local2.field_18, object4, local2.field_4, &local2.field_8);
             }
             auto* simple3dScene = &self->field_8;
@@ -180,6 +182,7 @@ void HudMapScreen_Register(HudMapScreen* self) {
             else {
                 const s32 value_84 = object5->field_8;
                 local2.field_8 = floatOf(value_84);
+                checked::checkIteratorRange(value_43, value_84);
                 exe::STL_CheckedDwordVector_InsertOne(object5, &local3, object5, local2.field_8, &local2);
             }
             exe::Node_SetParent(local2.field_0, value2);
@@ -706,7 +709,9 @@ void HudMapScreen_Register(HudMapScreen* self) {
     self->field_128 = 0;
     self->field_12C = 0.0f;
     const s32 value_F8 = self->field_F8;
+    checked::checkIteratorRange(self->field_F4, value_F8);
     const s32 value_F4 = self->field_F4;
+    checked::checkIteratorRange(value_F4, self->field_F8);
     if (value_F4 != value_F8) {
         const s32 value63 = self->field_F8 - value_F8 >> 2;
         const s32 value64 = value63 * 4;

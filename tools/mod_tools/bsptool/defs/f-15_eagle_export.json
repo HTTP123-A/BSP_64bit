@@ -1,0 +1,1565 @@
+{
+ "name": "F-15 Eagle",
+ "vehicles": [
+  {
+   "id": 1024,
+   "comment": "* P-80 Shooting Star",
+   "base": 1009,
+   "set": {
+    "Accel": 7,
+    "AirBrakeDrag": 0.9,
+    "DogFightAimDistance": 900,
+    "DogFightShootDistance": 750,
+    "DropAngle": 0.261799,
+    "EngineEfxes": {
+     "2": 340
+    },
+    "Equipments": {
+     "1": {
+      "52": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "53": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      }
+     },
+     "2": {
+      "50": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "51": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "52": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "53": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "60": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      },
+      "61": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      }
+     },
+     "3": {
+      "50": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "51": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "52": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "53": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "58": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "59": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "62": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "63": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      }
+     },
+     "4": {
+      "50": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "51": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "52": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "53": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "54": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "55": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "60": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      },
+      "61": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      }
+     },
+     "5": {
+      "50": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "51": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "56": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      },
+      "57": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      },
+      "60": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      },
+      "61": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      }
+     },
+     "6": {
+      "50": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "51": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "54": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "55": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "58": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "59": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "62": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "63": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      }
+     },
+     "7": {
+      "56": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      },
+      "57": {
+       "Ammo": 1,
+       "Platform": 773,
+       "ReloadTime": 90
+      },
+      "58": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "59": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "62": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      },
+      "63": {
+       "Ammo": 1,
+       "Platform": 78,
+       "ReloadTime": 45
+      }
+     },
+     "8": {
+      "50": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "51": {
+       "Ammo": 1,
+       "Platform": 775,
+       "ReloadTime": 60
+      },
+      "52": {
+       "Ammo": 1,
+       "Platform": 2047,
+       "ReloadTime": 75
+      },
+      "53": {
+       "Ammo": 1,
+       "Platform": 2047,
+       "ReloadTime": 75
+      }
+     }
+    },
+    "Height": 5.6,
+    "HP": 450,
+    "HP_Realistic": 450,
+    "Length": 19.4,
+    "Mass": 3.0,
+    "MaxSpd": 185.0,
+    "Mesh": {
+     "$call": "Platform",
+     "args": [
+      "models/planes/us/f-15_eagle.mmod",
+      "models/planes/us/f-15_eagle.MMOD"
+     ]
+    },
+    "Name": "F-15 Eagle",
+    "PitchAccel": 1.6,
+    "PitchSpd": 0.62,
+    "Platforms": {
+     "52": {
+      "DefaultGun": -1,
+      "Gun": [
+       775,
+       2047
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "53": {
+      "DefaultGun": -1,
+      "Gun": [
+       775,
+       2047
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "54": {
+      "DefaultGun": -1,
+      "Gun": [
+       78
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "55": {
+      "DefaultGun": -1,
+      "Gun": [
+       78
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "56": {
+      "DefaultGun": -1,
+      "Gun": [
+       773
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "57": {
+      "DefaultGun": -1,
+      "Gun": [
+       773
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "58": {
+      "DefaultGun": -1,
+      "Gun": [
+       78
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "59": {
+      "DefaultGun": -1,
+      "Gun": [
+       78
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "60": {
+      "DefaultGun": -1,
+      "Gun": [
+       773
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "61": {
+      "DefaultGun": -1,
+      "Gun": [
+       773
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "62": {
+      "DefaultGun": -1,
+      "Gun": [
+       78
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     },
+     "63": {
+      "DefaultGun": -1,
+      "Gun": [
+       78
+      ],
+      "Name": "missile",
+      "PilotFires": false,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     }
+    },
+    "RollAccel": 3.0,
+    "RollSpd": 1.6,
+    "ShortName": "F-15 Eagle",
+    "SMIcon": "gui/units/f15eagle_sm.tga",
+    "StrafeAttackDistance": 2000,
+    "StrafeAttackHeight": 600,
+    "StrafeGoawayDistance": 3500,
+    "TurnCircleRadius": 1300,
+    "TurnRollSpd": 0.17,
+    "Width": 13.0,
+    "YawSpd": 0.3
+   }
+  },
+  {
+   "id": 1000,
+   "comment": "Tomahawk missile",
+   "fields": {
+    "Accel": 24,
+    "AirBrakeDrag": 0.01,
+    "ArmorIndexes": [
+     3,
+     2,
+     2
+    ],
+    "Armour": 1,
+    "BombControlLimit": 1,
+    "BombDelay": 0,
+    "BowWaves": [
+     185
+    ],
+    "Comment": "Tomahawk missile",
+    "Cost": 100,
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "lwing"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "rwing"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "fuselage"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "engine"
+      }
+     ]
+    },
+    "DamageSmokeEfx": [
+     135,
+     142
+    ],
+    "DragPitchRatio": 0,
+    "DropAngle": 0.558505,
+    "EngineEfxes": [
+     711,
+     711,
+     711,
+     711,
+     711,
+     711,
+     711,
+     711
+    ],
+    "EngineFireEfx": 139,
+    "ExplosionEfx": 158,
+    "ExtRotAccel": 0.523599,
+    "GlideRate": 1,
+    "GroundPitch": 0.174533,
+    "Height": 1.6,
+    "HP": 55,
+    "HP_Realistic": 55,
+    "JetEngines": true,
+    "KameraFolotte": 3,
+    "KameraMogotte": 15,
+    "KamikazeBulletClass": 179,
+    "Length": 6.7,
+    "Mass": 2,
+    "MaxSpd": 206,
+    "MaxWaterSpd": 33.333332,
+    "Mesh": {
+     "$call": "Platform",
+     "args": [
+      "models/planes/us/tomahawk_ultra.mmod",
+      "models/planes/us/tomahawk_ultra.MMOD"
+     ]
+    },
+    "MinWaterSpd": 22.222221,
+    "MovieCameraPositions": {
+     "Positions": [
+      {
+       "Name": "kabinban"
+      },
+      {
+       "Name": "bal szarny mogott fent"
+      },
+      {
+       "Name": "bal szarny elott fent"
+      },
+      {
+       "Name": "jobb szarny mogott kicsit hatul"
+      }
+     ],
+     "SnittPositions": {
+      "IncomingAttack": [
+       1,
+       2,
+       4
+      ]
+     }
+    },
+    "Name": "AGM-109 Tomahawk (air)",
+    "NegativePitchRatio": 0.8,
+    "NumEngines": 1,
+    "PartAnims": {},
+    "PitchAccel": 2,
+    "PitchLimitAngle": 0.5,
+    "PitchMaxforceLimit": 0.8,
+    "PitchSpd": 0.8,
+    "Platforms": [
+     {
+      "ForwardAim": 300,
+      "Gun": [
+       680
+      ],
+      "Name": "",
+      "PilotFires": true,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     }
+    ],
+    "Race": 2,
+    "ReconClass": 5,
+    "RollAccel": 2.2,
+    "RollMaxforceLimit": 0.174533,
+    "RollSpd": 1.38,
+    "ShellsEfx": 33,
+    "ShortName": "AGM-109",
+    "SlideRatio": 0.6,
+    "SMIcon": "gui/units/funryu_sm.tga",
+    "SoundEfx": {
+     "DeadMeatEfx": 116,
+     "EngineSoundEfx": 315,
+     "TooFastEfx": 118,
+     "WindEfx": 120
+    },
+    "StallRotAccel": 0.872665,
+    "StallSpd": 8,
+    "SwimHeight": 0.1,
+    "TravelSpeed": 196,
+    "TurboControlLimit": 0.9,
+    "TurboStrength": 1,
+    "TurboTime": 0,
+    "TurnCircleRadius": 350,
+    "TurnRoll": 1.396263,
+    "TurnRollLeader": 1.047198,
+    "TurnRollLowLimit": 0.558505,
+    "TurnRollSpd": 0.10472,
+    "Type": "Kamikaze",
+    "UnitlibViewDistance": 20,
+    "WaterDecel": 1.5,
+    "WaterPitch": 0.087266,
+    "WaterRotAccel": 0.872665,
+    "WaterUnSpring": 5,
+    "WheelBrake": 80,
+    "WheelHeight": 1.12,
+    "Width": 7,
+    "WingTipEfx": 153,
+    "XDrag": 8,
+    "YawAccel": 1.4,
+    "YawLimitAngle": 0.5,
+    "YawRollRatio": 0.8,
+    "YawSpd": 0.7,
+    "YDrag": 8
+   }
+  },
+  {
+   "id": 1010,
+   "comment": "AIM-9 Sidewinder",
+   "fields": {
+    "Accel": 200,
+    "AirBrakeDrag": 0.01,
+    "ArmorIndexes": [
+     3,
+     2,
+     2
+    ],
+    "Armour": 1,
+    "BombControlLimit": 1,
+    "BombDelay": 0,
+    "BowWaves": [
+     185
+    ],
+    "Comment": "AIM-9 Sidewinder",
+    "Cost": 100,
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "lwing"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "rwing"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "fuselage"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "engine"
+      }
+     ]
+    },
+    "DamageSmokeEfx": [
+     135,
+     142
+    ],
+    "DragPitchRatio": 0,
+    "DropAngle": 0.558505,
+    "EngineEfxes": [
+     713,
+     713,
+     713,
+     713,
+     713,
+     713,
+     713,
+     713
+    ],
+    "EngineFireEfx": 139,
+    "ExplosionEfx": 158,
+    "ExtRotAccel": 0.523599,
+    "GlideRate": 1,
+    "GroundPitch": 0.174533,
+    "Height": 1.6,
+    "HP": 55,
+    "HP_Realistic": 55,
+    "JetEngines": true,
+    "KameraFolotte": 3,
+    "KameraMogotte": 15,
+    "KamikazeBulletClass": 204,
+    "Length": 2.83,
+    "Mass": 2,
+    "MaxSpd": 490,
+    "MaxWaterSpd": 33.333332,
+    "Mesh": {
+     "$call": "Platform",
+     "args": [
+      "models/planes/us/aim9_plane.mmod",
+      "models/planes/us/aim9_plane.MMOD"
+     ]
+    },
+    "MinWaterSpd": 22.222221,
+    "MovieCameraPositions": {
+     "Positions": [
+      {
+       "Name": "kabinban"
+      },
+      {
+       "Name": "bal szarny mogott fent"
+      },
+      {
+       "Name": "bal szarny elott fent"
+      },
+      {
+       "Name": "jobb szarny mogott kicsit hatul"
+      }
+     ],
+     "SnittPositions": {
+      "IncomingAttack": [
+       1,
+       2,
+       4
+      ]
+     }
+    },
+    "Name": "AIM-9 Sidewinder",
+    "NegativePitchRatio": 0.8,
+    "NumEngines": 1,
+    "PartAnims": {},
+    "PitchAccel": 1.8,
+    "PitchLimitAngle": 0.5,
+    "PitchMaxforceLimit": 0.8,
+    "PitchSpd": 1.08,
+    "Platforms": [
+     {
+      "ForwardAim": 300,
+      "Gun": [
+       680
+      ],
+      "Name": "",
+      "PilotFires": true,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     }
+    ],
+    "Race": 2,
+    "ReconClass": 5,
+    "RollAccel": 2.2,
+    "RollMaxforceLimit": 0.174533,
+    "RollSpd": 1.38,
+    "ShellsEfx": 33,
+    "ShortName": "AIM-9 Sidewinder",
+    "SlideRatio": 0.6,
+    "SMIcon": "gui/units/funryu_sm.tga",
+    "SoundEfx": {
+     "DeadMeatEfx": 116,
+     "EngineSoundEfx": 315,
+     "TooFastEfx": 118,
+     "WindEfx": 120
+    },
+    "StallRotAccel": 0.872665,
+    "StallSpd": 8,
+    "SwimHeight": 0.1,
+    "TravelSpeed": 285,
+    "TurboControlLimit": 0.9,
+    "TurboStrength": 1,
+    "TurboTime": 0,
+    "TurnCircleRadius": 350,
+    "TurnRoll": 1.396263,
+    "TurnRollLeader": 1.047198,
+    "TurnRollLowLimit": 0.558505,
+    "TurnRollSpd": 0.10472,
+    "Type": "Kamikaze",
+    "UnitlibViewDistance": 20,
+    "WaterDecel": 1.5,
+    "WaterPitch": 0.087266,
+    "WaterRotAccel": 0.872665,
+    "WaterUnSpring": 5,
+    "WheelBrake": 80,
+    "WheelHeight": 1.12,
+    "Width": 7,
+    "WingTipEfx": 153,
+    "XDrag": 8,
+    "YawAccel": 1.26,
+    "YawLimitAngle": 0.5,
+    "YawRollRatio": 0.8,
+    "YawSpd": 0.99,
+    "YDrag": 8
+   }
+  },
+  {
+   "id": 1029,
+   "comment": "AIM-120C AMRAAM",
+   "fields": {
+    "Accel": 200,
+    "AirBrakeDrag": 0.01,
+    "ArmorIndexes": [
+     3,
+     2,
+     2
+    ],
+    "Armour": 1,
+    "BombControlLimit": 1,
+    "BombDelay": 0,
+    "BowWaves": [
+     185
+    ],
+    "Comment": "AIM-120C AMRAAM",
+    "Cost": 100,
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "lwing"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "rwing"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "fuselage"
+      },
+      {
+       "HPBlack": 60,
+       "Index": 0,
+       "MshCategory": "engine"
+      }
+     ]
+    },
+    "DamageSmokeEfx": [
+     135,
+     142
+    ],
+    "DragPitchRatio": 0,
+    "DropAngle": 0.558505,
+    "EngineEfxes": [
+     713,
+     713,
+     713,
+     713,
+     713,
+     713,
+     713,
+     713
+    ],
+    "EngineFireEfx": 139,
+    "ExplosionEfx": 158,
+    "ExtRotAccel": 0.523599,
+    "GlideRate": 1,
+    "GroundPitch": 0.174533,
+    "Height": 1.6,
+    "HP": 55,
+    "HP_Realistic": 55,
+    "JetEngines": true,
+    "KameraFolotte": 3,
+    "KameraMogotte": 15,
+    "KamikazeBulletClass": 204,
+    "Length": 3.66,
+    "Mass": 2,
+    "MaxSpd": 600,
+    "MaxWaterSpd": 33.333332,
+    "Mesh": {
+     "$call": "Platform",
+     "args": [
+      "models/planes/us/aim120_plane.mmod",
+      "models/planes/us/aim120_plane.MMOD"
+     ]
+    },
+    "MinWaterSpd": 22.222221,
+    "MovieCameraPositions": {
+     "Positions": [
+      {
+       "Name": "kabinban"
+      },
+      {
+       "Name": "bal szarny mogott fent"
+      },
+      {
+       "Name": "bal szarny elott fent"
+      },
+      {
+       "Name": "jobb szarny mogott kicsit hatul"
+      }
+     ],
+     "SnittPositions": {
+      "IncomingAttack": [
+       1,
+       2,
+       4
+      ]
+     }
+    },
+    "Name": "AIM-120C AMRAAM",
+    "NegativePitchRatio": 0.8,
+    "NumEngines": 1,
+    "PartAnims": {},
+    "PitchAccel": 1.8,
+    "PitchLimitAngle": 0.5,
+    "PitchMaxforceLimit": 0.8,
+    "PitchSpd": 1.08,
+    "Platforms": [
+     {
+      "ForwardAim": 300,
+      "Gun": [
+       680
+      ],
+      "Name": "",
+      "PilotFires": true,
+      "UseBayDoor": false,
+      "Windows": [
+       {
+        "MaxHorzAngle": 0,
+        "MaxVertAngle": 0,
+        "MinHorzAngle": 0,
+        "MinVertAngle": 0
+       }
+      ]
+     }
+    ],
+    "Race": 2,
+    "ReconClass": 5,
+    "RollAccel": 2.2,
+    "RollMaxforceLimit": 0.174533,
+    "RollSpd": 1.38,
+    "ShellsEfx": 33,
+    "ShortName": "AIM-120C AMRAAM",
+    "SlideRatio": 0.6,
+    "SMIcon": "gui/units/funryu_sm.tga",
+    "SoundEfx": {
+     "DeadMeatEfx": 116,
+     "EngineSoundEfx": 315,
+     "TooFastEfx": 118,
+     "WindEfx": 120
+    },
+    "StallRotAccel": 0.872665,
+    "StallSpd": 8,
+    "SwimHeight": 0.1,
+    "TravelSpeed": 330,
+    "TurboControlLimit": 0.9,
+    "TurboStrength": 1,
+    "TurboTime": 0,
+    "TurnCircleRadius": 350,
+    "TurnRoll": 1.396263,
+    "TurnRollLeader": 1.047198,
+    "TurnRollLowLimit": 0.558505,
+    "TurnRollSpd": 0.10472,
+    "Type": "Kamikaze",
+    "UnitlibViewDistance": 20,
+    "WaterDecel": 1.5,
+    "WaterPitch": 0.087266,
+    "WaterRotAccel": 0.872665,
+    "WaterUnSpring": 5,
+    "WheelBrake": 80,
+    "WheelHeight": 1.12,
+    "Width": 7,
+    "WingTipEfx": 153,
+    "XDrag": 8,
+    "YawAccel": 1.26,
+    "YawLimitAngle": 0.5,
+    "YawRollRatio": 0.8,
+    "YawSpd": 0.99,
+    "YDrag": 8
+   }
+  }
+ ],
+ "devices": [
+  {
+   "id": 78,
+   "mode": "arcade",
+   "comment": "Bomb platform 1000lbs US",
+   "fields": {
+    "AddsSpeed": false,
+    "AimFeedback": false,
+    "ArmorIndexes": [
+     0
+    ],
+    "Bullet": [
+     {
+      "Ammo": 9999,
+      "BarrelDelayTime": 0,
+      "Bullet": 71,
+      "FireEfx": 49,
+      "ReloadTime": 0,
+      "Throw": 0.01,
+      "TracerRatio": 0,
+      "Wind": 0.05
+     }
+    ],
+    "Comment": "Bomb platform 1000lbs US",
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 30,
+       "Index": 0,
+       "MshCategory": "body"
+      }
+     ]
+    },
+    "Function": "BOMBPLATFORM",
+    "HorzRotSpeed": 0,
+    "LaunchSpeed": 0,
+    "Name": "globals.ArcadeTable_1000lbsbomb",
+    "RepeatTime": 0.05,
+    "ShadowCastEnable": true,
+    "SlowRotLimit": 0,
+    "Type": "BombPlatform",
+    "VertRotSpeed": 0
+   }
+  },
+  {
+   "id": 78,
+   "mode": "realistic",
+   "comment": "Bomb platform 1000lbs US",
+   "fields": {
+    "AddsSpeed": false,
+    "AimFeedback": false,
+    "ArmorIndexes": [
+     0
+    ],
+    "Bullet": [
+     {
+      "Ammo": 9999,
+      "BarrelDelayTime": 0,
+      "Bullet": 71,
+      "FireEfx": 49,
+      "ReloadTime": 0,
+      "Throw": 0.01,
+      "TracerRatio": 0,
+      "Wind": 0.05
+     }
+    ],
+    "Comment": "Bomb platform 1000lbs US",
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 30,
+       "Index": 0,
+       "MshCategory": "body"
+      }
+     ]
+    },
+    "Function": "BOMBPLATFORM",
+    "HorzRotSpeed": 0,
+    "LaunchSpeed": 0,
+    "Name": "globals.RealisticTable_1000lbsbomb",
+    "RepeatTime": 0.05,
+    "ShadowCastEnable": true,
+    "SlowRotLimit": 0,
+    "Type": "BombPlatform",
+    "VertRotSpeed": 0
+   }
+  },
+  {
+   "id": 97,
+   "mode": "arcade",
+   "comment": "PlaneGun .50 cal BMG (P-80)",
+   "fields": {
+    "AddsSpeed": true,
+    "AimFeedback": false,
+    "ArmorIndexes": [
+     0
+    ],
+    "Bullet": [
+     {
+      "Ammo": 9999,
+      "BarrelDelayTime": 0,
+      "Bullet": 82,
+      "ContFireEfx": 719,
+      "ContFireRumble": 440,
+      "ReloadTime": {
+       "$call": "RPM_RT",
+       "args": [
+        700,
+        1
+       ]
+      },
+      "Throw": 0.015,
+      "TracerRatio": 0
+     }
+    ],
+    "Comment": "PlaneGun .50 cal BMG (P-80)",
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 30,
+       "Index": 0,
+       "MshCategory": "body"
+      }
+     ]
+    },
+    "Function": "PLANEGUN",
+    "HorzRotSpeed": 0,
+    "Name": ".50 cal BMG P80",
+    "ShadowCastEnable": true,
+    "SlowRotLimit": 0,
+    "Type": "Rapid_Fixed_Slave_Gun",
+    "VertRotSpeed": 0
+   }
+  },
+  {
+   "id": 97,
+   "mode": "realistic",
+   "comment": "PlaneGun .50 cal BMG (P-80)",
+   "fields": {
+    "AddsSpeed": true,
+    "AimFeedback": false,
+    "ArmorIndexes": [
+     0
+    ],
+    "Bullet": [
+     {
+      "Ammo": 9999,
+      "BarrelDelayTime": 0,
+      "Bullet": 82,
+      "ContFireEfx": 34,
+      "ContFireRumble": 440,
+      "ReloadTime": 0.05,
+      "Throw": 0.015,
+      "TracerRatio": 0
+     }
+    ],
+    "Comment": "PlaneGun .50 cal BMG (P-80)",
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 30,
+       "Index": 0,
+       "MshCategory": "body"
+      }
+     ]
+    },
+    "Function": "PLANEGUN",
+    "HorzRotSpeed": 0,
+    "Name": ".50 cal BMG P80",
+    "ShadowCastEnable": true,
+    "SlowRotLimit": 0,
+    "Type": "Rapid_Fixed_Slave_Gun",
+    "VertRotSpeed": 0
+   }
+  },
+  {
+   "id": 773,
+   "mode": "arcade",
+   "comment": "AGM-109 Tomahawk platform",
+   "fields": {
+    "AddsSpeed": true,
+    "AimFeedback": false,
+    "ArmorIndexes": [
+     0
+    ],
+    "Bullet": [
+     {
+      "Ammo": 9999,
+      "BarrelDelayTime": 0,
+      "Bullet": 200,
+      "FireEfx": 49,
+      "ReloadTime": 0,
+      "Throw": 0,
+      "TracerRatio": 0,
+      "Wind": 0.03
+     }
+    ],
+    "Comment": "AGM-109 Tomahawk platform",
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 30,
+       "Index": 0,
+       "MshCategory": "body"
+      }
+     ]
+    },
+    "Function": "BOMBPLATFORM",
+    "HorzRotSpeed": 0,
+    "LaunchSpeed": 0,
+    "Name": "AGM-109 Tomahawk",
+    "RepeatTime": 2,
+    "SlowRotLimit": 0,
+    "Type": "BombPlatform",
+    "VertRotSpeed": 0
+   }
+  },
+  {
+   "id": 775,
+   "mode": "arcade",
+   "comment": "AIM-9 Sidewinder pylon",
+   "fields": {
+    "AddsSpeed": true,
+    "AimFeedback": false,
+    "ArmorIndexes": [
+     0
+    ],
+    "Bullet": [
+     {
+      "Ammo": 9999,
+      "BarrelDelayTime": 0,
+      "Bullet": 194,
+      "FireEfx": 49,
+      "ReloadTime": 0,
+      "Throw": 0,
+      "TracerRatio": 0,
+      "Wind": 0.01
+     }
+    ],
+    "Comment": "AIM-9 Sidewinder pylon",
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 100,
+       "Index": 0,
+       "MshCategory": "body"
+      }
+     ]
+    },
+    "Function": "BOMBPLATFORM",
+    "HorzRotSpeed": 0,
+    "LaunchSpeed": 0,
+    "Name": "AIM-9 Sidewinder",
+    "RepeatTime": 2,
+    "SlowRotLimit": 0,
+    "Type": "BombPlatform",
+    "VertRotSpeed": 0
+   }
+  },
+  {
+   "id": 2047,
+   "mode": "arcade",
+   "comment": "AIM-120C AMRAAM pylon",
+   "fields": {
+    "AddsSpeed": true,
+    "AimFeedback": false,
+    "ArmorIndexes": [
+     0
+    ],
+    "Bullet": [
+     {
+      "Ammo": 9999,
+      "BarrelDelayTime": 0,
+      "Bullet": 1009,
+      "FireEfx": 49,
+      "ReloadTime": 0,
+      "Throw": 0,
+      "TracerRatio": 0,
+      "Wind": 0.01
+     }
+    ],
+    "Comment": "AIM-120C AMRAAM pylon",
+    "Damage": {
+     "Sections": [
+      {
+       "HPBlack": 100,
+       "Index": 0,
+       "MshCategory": "body"
+      }
+     ]
+    },
+    "Function": "BOMBPLATFORM",
+    "HorzRotSpeed": 0,
+    "LaunchSpeed": 0,
+    "Name": "AIM-120C AMRAAM",
+    "RepeatTime": 2,
+    "SlowRotLimit": 0,
+    "Type": "BombPlatform",
+    "VertRotSpeed": 0
+   }
+  }
+ ],
+ "bullets": [
+  {
+   "id": 71,
+   "mode": "arcade",
+   "comment": "500 kg bomb US",
+   "fields": {
+    "BigPayloadIcon": "common/icons/payload/1000lbs_bomb_l.tga",
+    "Blast": {
+     "BlastDamageMax": 80,
+     "BlastDamageMin": 80,
+     "BlastRange": 25
+    },
+    "Comment": "500 kg bomb US",
+    "DamageMax": 550,
+    "DamageMin": 450,
+    "Decals": {
+     "Landscape": "landscape_hole",
+     "Other": "explosion_hole"
+    },
+    "ExplArmorEfx": 45,
+    "ExplGroundEfx": 48,
+    "ExplLightArmorEfx": 45,
+    "ExplWaterEfx": 46,
+    "ExplWaterHit": true,
+    "FireChance": 150,
+    "FireDamage": 30,
+    "Mass": 500,
+    "Mesh": "bullets/us500.mmod",
+    "Name": "US 500 kg bomb",
+    "SmallPayloadIcon": "common/icons/payload/1000lbs_bomb_s.tga",
+    "Type": "Bomb"
+   }
+  },
+  {
+   "id": 71,
+   "mode": "realistic",
+   "comment": "500 kg bomb US",
+   "fields": {
+    "BigPayloadIcon": "common/icons/payload/1000lbs_bomb_l.tga",
+    "Blast": {
+     "BlastDamageMax": 80,
+     "BlastDamageMin": 80,
+     "BlastRange": 25
+    },
+    "Comment": "500 kg bomb US",
+    "DamageMax": 550,
+    "DamageMin": 450,
+    "Decals": {
+     "Landscape": "landscape_hole",
+     "Other": "explosion_hole"
+    },
+    "ExplArmorEfx": 45,
+    "ExplGroundEfx": 48,
+    "ExplLightArmorEfx": 45,
+    "ExplWaterEfx": 46,
+    "ExplWaterHit": true,
+    "FireChance": 150,
+    "FireDamage": 30,
+    "Mass": 500,
+    "Mesh": "bullets/us500.mmod",
+    "Name": "US 500 kg bomb",
+    "SmallPayloadIcon": "common/icons/payload/1000lbs_bomb_s.tga",
+    "Type": "Bomb"
+   }
+  },
+  {
+   "id": 82,
+   "mode": "arcade",
+   "comment": "* .50 cal BMG (P-80)",
+   "fields": {
+    "Comment": "* .50 cal BMG (P-80)",
+    "DamageMax": 20,
+    "DamageMin": 18,
+    "ExplArmorEfx": 41,
+    "ExplGroundEfx": 43,
+    "ExplLightArmorEfx": 42,
+    "ExplUnderWaterArmorEfx": 724,
+    "ExplWaterEfx": 44,
+    "ExplWaterHit": true,
+    "FlyTime": 1,
+    "Mass": 0.142,
+    "Name": "20mm type 99m1",
+    "NoGravity": true,
+    "TravelEfx": 82,
+    "Type": "Bullet",
+    "V0": 750
+   }
+  },
+  {
+   "id": 82,
+   "mode": "realistic",
+   "comment": "* .50 cal BMG (P-80)",
+   "fields": {
+    "Comment": "* .50 cal BMG (P-80)",
+    "DamageMax": 20,
+    "DamageMin": 18,
+    "ExplArmorEfx": 41,
+    "ExplGroundEfx": 43,
+    "ExplLightArmorEfx": 42,
+    "ExplUnderWaterArmorEfx": 724,
+    "ExplWaterEfx": 44,
+    "ExplWaterHit": true,
+    "FlyTime": 8.31,
+    "Mass": 0.142,
+    "Name": "20mm type 99m1",
+    "NoGravity": true,
+    "TravelEfx": 82,
+    "Type": "Bullet",
+    "V0": 890
+   }
+  },
+  {
+   "id": 194,
+   "mode": "arcade",
+   "comment": "AIM-9 Sidewinder release",
+   "fields": {
+    "BigPayloadIcon": "common/icons/payload/ohka_l.tga",
+    "Blast": {
+     "BlastDamageMax": 0,
+     "BlastDamageMin": 0,
+     "BlastRange": 30
+    },
+    "Comment": "AIM-9 Sidewinder release",
+    "ExplArmorEfx": 165,
+    "ExplGroundEfx": 714,
+    "ExplUnderWaterArmorEfx": 716,
+    "ExplLightArmorEfx": 165,
+    "ExplWaterEfx": 160,
+    "ExplWaterHit": true,
+    "KamikazePlaneClass": 1010,
+    "Mass": 50,
+    "Name": "AIM-9 Sidewinder",
+    "OpenAfterTime": 0.6,
+    "SmallPayloadIcon": "common/icons/payload/ohka_s.tga",
+    "Type": "DummyKamikazePlane",
+    "V0": 5,
+    "Range": 3600,
+    "Mesh": "bullets/aim9_ultra.mmod"
+   }
+  },
+  {
+   "id": 200,
+   "mode": "arcade",
+   "comment": "Releaseable Ohka",
+   "fields": {
+    "BigPayloadIcon": "common/icons/payload/ohka_l.tga",
+    "Blast": {
+     "BlastDamageMax": 400,
+     "BlastDamageMin": 400,
+     "BlastRange": 30
+    },
+    "Comment": "Releaseable Ohka",
+    "ExplArmorEfx": 165,
+    "ExplGroundEfx": 71,
+    "ExplLightArmorEfx": 165,
+    "ExplWaterEfx": 160,
+    "ExplWaterHit": true,
+    "KamikazePlaneClass": 1000,
+    "Mass": 50,
+    "Name": "globals.unitclass_kamikaze",
+    "OpenAfterTime": 0.6,
+    "SmallPayloadIcon": "common/icons/payload/ohka_s.tga",
+    "Type": "DummyKamikazePlane",
+    "V0": 5,
+    "Range": 18000,
+    "Mesh": "bullets/tomahawk_air_ultra.mmod"
+   }
+  },
+  {
+   "id": 1009,
+   "mode": "arcade",
+   "comment": "AIM-120C AMRAAM release",
+   "fields": {
+    "BigPayloadIcon": "common/icons/payload/ohka_l.tga",
+    "Blast": {
+     "BlastDamageMax": 0,
+     "BlastDamageMin": 0,
+     "BlastRange": 30
+    },
+    "Comment": "AIM-120C AMRAAM release",
+    "ExplArmorEfx": 165,
+    "ExplGroundEfx": 714,
+    "ExplUnderWaterArmorEfx": 716,
+    "ExplLightArmorEfx": 165,
+    "ExplWaterEfx": 160,
+    "ExplWaterHit": true,
+    "KamikazePlaneClass": 1029,
+    "Mass": 100,
+    "Name": "AIM-120C AMRAAM",
+    "OpenAfterTime": 0.6,
+    "SmallPayloadIcon": "common/icons/payload/ohka_s.tga",
+    "Type": "DummyKamikazePlane",
+    "V0": 5,
+    "Range": 5000,
+    "Mesh": "bullets/aim120_ultra.mmod"
+   }
+  }
+ ],
+ "unitlib": [
+  {
+   "vc": 1024,
+   "group": 4,
+   "comment": "",
+   "fields": {
+    "Name": "USA - McDonnell Douglas F-15 Eagle",
+    "VehicleClass": 1024,
+    "GUITextureBackGround": "f15eagle_ul.tga",
+    "GUITextureForeGround": "fighter_l.tga",
+    "Description": [
+     "",
+     "",
+     "F-15 Eagle, USAF, land based. Mach 2.5. 7 loadouts: 4 AIM-9 / + 2 Tomahawk / + 4 bombs 1000 lb / + 2 Tomahawk + 2 bombs / 2 AIM-9 + 4 Tomahawk / 2 AIM-9 + 6 bombs / 2 Tomahawk + 4 bombs. Model: Muhamad Mirza Arrafi (CC BY 4.0)."
+    ]
+   }
+  }
+ ]
+}

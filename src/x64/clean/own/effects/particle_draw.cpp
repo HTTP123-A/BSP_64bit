@@ -12,7 +12,10 @@ u32 packed(Vec3 colour, float opacity, bool isAdditive) {
     const float scale = opacity * 255.0f;
     return (isAdditive ? 1u : byteOf(scale)) << 24 | byteOf(colour.x * scale) << 16 | byteOf(colour.y * scale) << 8 | byteOf(colour.z * scale);
 }
-const Picture* pictureOf(const ParticleKind& kind, float number) { return &kind.pictures[kind.pictureNumber(static_cast<s32>(std::floor(number)))]; }
+// guard: B06A90 gives a number below 0 for a wanted one before the series, and one behind the list for a series that names more pictures than it has
+const Picture* pictureOf(const ParticleKind& kind, float number) {
+    return &kind.pictures[std::clamp(kind.pictureNumber(static_cast<s32>(std::floor(number))), 0, kind.pictures.count - 1)];
+}
 bool findLook(const ParticleKind& kind, Particle& p, float share, Look& look) {                                              // false: not to be seen
     if (kind.isAnimated) callFloat(exe::fn::effects::nextPictures, &p);
     const float opacity = kind.opacity->at(share) * p.opacityShare * p.layer->opacity;

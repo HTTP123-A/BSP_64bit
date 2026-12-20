@@ -1,5 +1,6 @@
 // xscene4f0eb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene4f0eb0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -290,7 +291,7 @@ void SceneHeader_AppendUnquotedNames(SceneHeader* self, Object_19* object) {
     local.field_30 = 15u;
     local.field_2C = 0;
     local.field_1C = 0;
-    if (child_4 > child_8) child_8 = local.field_8.get();
+    ::game::checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
     local.field_14.address = addressOf(child_4);
     bool leave{};
     s32 value{};
@@ -299,8 +300,10 @@ void SceneHeader_AppendUnquotedNames(SceneHeader* self, Object_19* object) {
     s32 value_0{};
     Object_23* object3{};
     for (;;) {
-        object3 = local.field_4.get() <= child_8 ? child_8 : local.field_8.get();
+        ::game::checked::checkIteratorRange(local.field_4.address, addressOf(child_8));
+        object3 = child_8;
         if (child_4 == child_8) break;
+        ::game::checked::checkIterator(addressOf(child_4) < addressOf(child_8));
         auto* object2 = child_4->field_18 < 16u ? as<Object_24>(child_4->items_4) : pointer<Object_24>(part<s32>(child_4->items_4, 0));
         auto* object4 = as<Object_22>(local.items_34);
         do {
@@ -360,7 +363,7 @@ void SceneHeader_AppendUnquotedNames(SceneHeader* self, Object_19* object) {
             exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
         }
         child_8 = local.field_8.get();
-        if (local.field_14.get() >= child_8) child_8 = local.field_8.get();
+        ::game::checked::checkIterator(local.field_14.address < addressOf(child_8));
         local.field_14.address = addressOf(advance(local.field_14.get(), 28));
         child_4 = local.field_14.get();
     }

@@ -1,5 +1,6 @@
 // xeffects879240e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects879240e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -160,7 +161,7 @@ void GlobalConfigEffectState_Destroy(GlobalConfigEffectState* self) {
 void PowerUpManager_OnPowerupEffectMessage(PowerUpManager* self, Object_17* object) {
     if (g_E188A8->field_1FE4 == 2) {
         const s32 value_38 = object->field_38;
-        auto* object2 = &self->items_80[object->field_18];
+        auto* object2 = advance(&self->items_80[0], s32(u32(object->field_18) * 12));
         if (value_38 == 0) {
             PowerupModifier powerupModifier{};
             exe::STL_List_PushBack(object2, exe::PowerupModifier_Construct(&powerupModifier));
@@ -173,14 +174,18 @@ void PowerUpManager_OnPowerupEffectMessage(PowerUpManager* self, Object_17* obje
             }
             auto* child_4 = object2->field_4.get();
             const s32 value_4 = child_4->field_4;
+            checked::checkIterator(u32(value_4) != addressOf(child_4));
+            checked::checkIterator(u32(value_4) != object2->field_4.address);
             exe::PowerupModifier_InitFromMessage68(value_4 + 8, object);
         }
         else if (value_38 == 2) {
             for (auto* child_0 = object2->field_4->field_0.get(); child_0 != object2->field_4.get(); child_0 = child_0->field_0.get()) {
                 if (exe::PowerupModifier_MatchesMessage68(&child_0->field_8, object)) {
+                    checked::checkIterator(child_0 != object2->field_4.get());
                     exe::PowerUpManager_ExpireModifier(self, &child_0->field_8);
                     return;
                 }
+                checked::checkIterator(child_0 != object2->field_4.get());
             }
         }
     }

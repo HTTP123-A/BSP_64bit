@@ -1,5 +1,6 @@
 // xmenu733bb0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xmenu733bb0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -111,6 +112,8 @@ void NarrativeList_Append(NarrativeList* self, String* entry, String* text2, s32
     exe::NarrativeEntry_Destruct(&narrativeEntry);
     auto* child_42 = object->field_4.get();
     auto* child_43 = child_42->field_4.get();
+    checked::checkIterator(addressOf(child_43) != addressOf(child_42));
+    checked::checkIterator(addressOf(child_43) != at<u32>(object, 4));
     auto* string = &child_43->field_8.field_4;
     string->assign(*entry);
     auto* string2 = &child_43->field_8.field_C;
@@ -282,6 +285,7 @@ void NarrativeList_Clear(NarrativeList* self) {
 
 // 734D20
 Object_17* function_734D20(Object_16* self, Object_17* object, s32 arg2, Object_18* object2) {
+    checked::checkIteratorNode(arg2, addressOf(object2));
     auto* child_0 = object2->field_0.get();
     if (object2 != self->field_4.get()) {
         (*object2->field_4.get()).address = addressOf(child_0);

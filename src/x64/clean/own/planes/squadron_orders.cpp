@@ -91,7 +91,7 @@ void leaveMap(Squadron* s) {
     }
 }
 void askForLeader(const Squadron* s, const Plane* plane) {
-    if (s->planes.count <= 1 || isGuest()) return;
+    if (s->planes.count <= 1 || s->planes.items[0].get() == plane || isGuest()) return;                                                         // 7EEE7E: the leader itself asks for nothing
     for (s32 i = s->planes.count - 1; i > 0; --i) {
         if (s->planes.items[i].get() != plane) continue;
         Message m(0xBE, ::game::exe::var::planes::leaderMessage);

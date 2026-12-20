@@ -1,5 +1,6 @@
 // xships853030e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xships853030e_calls.h"
 
 namespace game::xships853030e {
@@ -36,7 +37,7 @@ void SubmarineUnit_SEntityInit(SubmarineUnit* self) {
     if (p) {
         const s32 value = at<s32>(&string, 32) - s32(addressOf(p)) >> 2;
         if (value == 1) {
-            if (value == 0) p = pointer<Ref<SceneNode>>(at<s32>(&string, 28));
+            checked::checkIterator(u32(value) > 0);
             auto* p2 = (*p).get();
             self->sceneNode_118C.address = addressOf(p2);
             p2->field_138 &= 0xFFFFFFFCu;
@@ -73,7 +74,7 @@ void SubmarineUnit_SEntityInit(SubmarineUnit* self) {
     if (p5) {
         const s32 value2 = at<s32>(&string, 16) - s32(addressOf(p5)) >> 2;
         if (value2 == 1) {
-            if (value2 == 0) p5 = pointer<Ref<Node>>(at<s32>(&string, 12));
+            checked::checkIterator(u32(value2) > 0);
             auto* p52 = (*p5).get();
             self->node_1188.address = addressOf(p52);
             exe::Matrix_Copy4x4X87(&self->field_1194, exe::Node_GetLocalMatrix(p52));
@@ -218,7 +219,7 @@ void SubmarineUnit_SEntityInit(SubmarineUnit* self) {
                 if (child_48) {
                     const s32 value8 = (namedPointGroup->field_4C - s32(addressOf(child_48))) / 12;
                     if (value8 > 0) {
-                        auto* child_482 = namedPointGroup->field_48.get();
+                        checked::checkIndex<12>(advance(namedPointGroup, 0x44), 0);
                         auto* child_483 = namedPointGroup->field_48.get();
                         self->field_1218 = child_483->x;
                         self->field_121C = child_483->y;

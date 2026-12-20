@@ -1,5 +1,6 @@
 // xscene5c93c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene5c93c0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -27,7 +28,9 @@ Object_1* function_5C93C0(Object_1* self, Object_1* src) {
     self->field_8 = result;
     self->field_C = s32(addressOf(bad_alloc_std)) * 1076 + s32(result);
     const u32 value_8 = src->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(src, 4), value_8);
     const u32 value_42 = src->field_4;
+    ::game::checked::checkIteratorRange(value_42, at<u32>(src, 8));
     const s32 value = value_42 & 0xFFFFFF00u;
     self->field_8 = exe::function_5C8EF0(value_42, value_8, self->field_4, self, value, value);
     return self;
@@ -36,7 +39,9 @@ Object_1* function_5C93C0(Object_1* self, Object_1* src) {
 // 5C94F0
 void function_5C94F0(Object_1* self) {
     const u32 value_8 = self->field_8;
+    ::game::checked::checkIteratorRange(at<u32>(self, 4), value_8);
     const u32 value_4 = self->field_4;
+    ::game::checked::checkIteratorRange(value_4, at<u32>(self, 8));
     u32 local[2]{};
     exe::function_5C92F0(self, local, self, value_4, self, value_8);
 }
@@ -231,11 +236,15 @@ Object_6* function_5C9C10(Object_1* self, Object_6* object, s32 arg2, u32 arg3, 
         const u32 value_8 = self->field_8;
         const s32 value3 = s32(value_8 - value_4) / 1076;
         if (value3 != 0) {
+            ::game::checked::checkIteratorRange(value_4, value_8);
+            ::game::checked::checkIteratorOwner(arg2, addressOf(self));
             const s32 value4 = s32(arg3 - value_4) / 1076;
             value2 = value4;
             exe::function_5C9530(self, arg2, arg3, 1, arg4);
             value_42 = self->field_4;
-            value = value2 * 1076 + s32(value_42);
+            ::game::checked::checkIteratorRange(value_42, self->field_8);
+            value = s32(u32(value_42) + u32(value2) * 1076u);
+            ::game::checked::checkIteratorPoint(self, value);
             object->field_0.address = addressOf(self);
             object->field_4 = value;
             return object;
@@ -244,7 +253,9 @@ Object_6* function_5C9C10(Object_1* self, Object_6* object, s32 arg2, u32 arg3, 
     value2 = 0;
     exe::function_5C9530(self, arg2, arg3, 1, arg4);
     value_42 = self->field_4;
-    value = value2 * 1076 + s32(value_42);
+    ::game::checked::checkIteratorRange(value_42, self->field_8);
+    value = s32(u32(value_42) + u32(value2) * 1076u);
+    ::game::checked::checkIteratorPoint(self, value);
     object->field_0.address = addressOf(self);
     object->field_4 = value;
     return object;

@@ -22,8 +22,12 @@ inline EmissionContainer* __fastcall acquireContainer(Emitter* self, Edx) {
 inline void __fastcall moveRowBack(const Ptr32<EmissionRow>* self, Edx, int32_t from, int32_t to) {
     EmissionRow* const rows = *self;
     const EmissionRow moved = rows[from];
-    for (int32_t i = from; i < to; ++i) rows[i] = rows[i + 1];
-    rows[to] = moved;
+    for (int32_t i = from; i < to; ++i) {
+        rows[i].emission = rows[i + 1].emission;
+        rows[i].key = rows[i + 1].key;
+    }
+    rows[to].emission = moved.emission;
+    rows[to].key = moved.key;
 }
 inline uint8_t __fastcall cleanUp(Emission* self, Edx, uint32_t argument) {
     const uint8_t gone = mayEmissionGo(self->definition, self, argument);

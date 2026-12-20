@@ -1,5 +1,6 @@
 // xscript9596f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscript9596f0e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
@@ -52,6 +53,7 @@ void uninitialized_fill_n_14(Object_4* self, s32 extra, Object_5* object, u32, u
 
 // 95C090
 Object_7* function_95C090(Object_6* self, Object_7* object, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    checked::checkIteratorOwner(arg2, arg4);
     if (arg3 != arg5) {
         const s32 result = exe::function_9596F0(arg5, self->field_8, arg3);
         exe::function_7480A0(result, self->field_8, self, object);

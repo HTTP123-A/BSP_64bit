@@ -1,0 +1,9 @@
+# OceanSettings (ocean/ocean_life.h): what the making of the sea read from fixed data of the exe (S3a 20.12). One owner object, no shell.
+# hasHalfFloats: set once by the start of the program (73DACF in 73D410 Application_Initialize, the translated code: boot/hooks.cpp owns it); a sea takes the word when it is made); the setter 735940 has no caller.
+# quality: written by BA6BD0 and B9A330, read by nothing.
+type	OceanSettings
+native	OceanSettings
+fixed	F8D398	1	ocean::hasHalfFloats	hasHalfFloats	copy
+fixed	E130BC	4	ocean::quality	askedQuality	copy
+row	B9A330	forgetQuality	use
+row	78DAA0	environmentConstruct	use

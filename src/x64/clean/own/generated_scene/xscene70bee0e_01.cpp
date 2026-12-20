@@ -1,5 +1,6 @@
 // xscene70bee0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xscene70bee0e_calls.h"
 #include "../auto/plain_support.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
@@ -136,9 +137,13 @@ bool GameResource_ContainsNamedPointGroup(GameResource* self, Object_19* object,
     auto* child_4 = self->field_64.field_4.get();
     auto* object2 = &self->field_64;
     s32 value = 0;
+    ::game::checked::checkIteratorRange(addressOf(child_4), at<u32>(object2, 8));
     for (;;) {
         auto* child_8 = object2->field_8.get();
+        ::game::checked::checkIteratorRange(at<u32>(object2, 4), addressOf(child_8));
+        ::game::checked::checkIterator(addressOf(object2) == addressOf(object2));
         if (child_4 == child_8) return value != 0;
+        ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
         auto* child_0 = child_4->field_0.get();
         const u32 value_14 = object->field_14;
         auto* object3 = object->field_18 < 16u ? &object->field_4 : object->field_4.field_0.get();
@@ -149,6 +154,7 @@ bool GameResource_ContainsNamedPointGroup(GameResource* self, Object_19* object,
         if (compare == 0u && value_1C >= value_14 && ((compare & 0xFFFFFF00u) | (value_1C != value_14)) == 0u && child_0->field_24 == arg2) {
             ++value;
         }
+        ::game::checked::checkIterator(addressOf(child_4) < at<u32>(object2, 8));
         child_4 = advance(child_4, 4);
     }
 }

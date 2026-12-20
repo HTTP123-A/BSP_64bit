@@ -1,5 +1,6 @@
 // xeffects495d40e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
 // To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "own/auto/checked_iterators.h"
 #include "xeffects495d40e_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "../auto/plain_support.h"
@@ -28,6 +29,7 @@ void function_495D40(Object_1* self, s32 arg1, s32 arg2, Object_2* object, s32 a
             value3 = value4;
         }
         auto* child_8 = self->field_8.get();
+        checked::checkIteratorRange(addressOf(child_4), addressOf(child_8));
         exe::STL_Vector_InsertN_Record54(self, self, child_8, arg1 - value3, &local);
         return;
     }
@@ -35,9 +37,12 @@ void function_495D40(Object_1* self, s32 arg1, s32 arg2, Object_2* object, s32 a
         auto* child_82 = self->field_8.get();
         const u32 value5 = s32(addressOf(child_82) - addressOf(child_4)) / 84;
         if (u32(arg1) < value5) {
+            checked::checkIteratorRange(addressOf(child_4), addressOf(child_82));
             auto* child_42 = self->field_4.get();
-            const s32 value6 = addressOf(advance(child_42, arg1 * 84));
+            checked::checkIteratorRange(addressOf(child_42), self->field_8.address);
+            const s32 value6 = addressOf(advance(child_42, s32(u32(arg1) * 84)));
             local.field_4.address = addressOf(child_42);
+            checked::checkIteratorPoint(self, value6);
             exe::function_48E100(self, &local, self, value6, self, child_82);
         }
     }
